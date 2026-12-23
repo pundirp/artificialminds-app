@@ -175,7 +175,7 @@ final class DuetWalkTests: XCTestCase {
             return "swiped from the left edge"
         case "fling":
             let n = Int(num(s, "times", 1)), up = (s["dir"] as? String ?? "up") == "up"
-            for _ in 0..<max(n, 1) { if up { app.swipeUp(velocity: .fast) } else { app.swipeDown(velocity: .fast) } }
+            for _ in 0..<max(n, 1) { if up { stage.swipeUp(velocity: .fast) } else { stage.swipeDown(velocity: .fast) } }
             return "flung \(n)"
         case "walk": return walk(s, name)
         case "until":   // small swipes until the thing is in sight
@@ -198,7 +198,7 @@ final class DuetWalkTests: XCTestCase {
             stage.typeText(t)
             return "typed '\(t)', keyboard \(kb ? "shown" : "NOT shown") before"
         case "clear":
-            app.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: Int(num(s, "n", 30))))
+            stage.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: Int(num(s, "n", 30))))
             return "cleared"
         case "rotate":
             let o: [String: UIDeviceOrientation] = ["portrait": .portrait, "left": .landscapeLeft, "right": .landscapeRight]
@@ -329,7 +329,7 @@ final class DuetWalkTests: XCTestCase {
 
     private func find(_ s: [String: Any], wait: Double? = nil) -> (XCUIElement, String)? {
         let kinds: [String: XCUIElement.ElementType] = ["button": .button, "text": .staticText, "field": .textField, "link": .link, "image": .image,
-                                                        "view": .textView, "search": .searchField, "switch": .switch, "slider": .slider]
+                                                        "view": .textView, "cell": .cell, "search": .searchField, "switch": .switch, "slider": .slider]
         let kind = kinds[s["type"] as? String ?? ""] ?? .any
         var parts: [NSPredicate] = []
         if let v = s["label"] as? String { parts.append(NSPredicate(format: "label ==[c] %@", v)) }
@@ -349,6 +349,9 @@ final class DuetWalkTests: XCTestCase {
         // These open the live site, or hand its address to a service that would visit it. "exists" may look at them.
         let outside = ["send a message", "whatsapp", "linkedin", "x", "bluesky", "email"]
         if s["do"] as? String != "exists", outside.contains(e.label.lowercased()) || (other === safari && e.elementType == .link) { return nil }
+        // Spotlight lists the web's answers beside the app's: only a cell of the app's own is tapped there.
+        if s["in"] as? String == "spotlight", s["do"] as? String == "tap",
+           e.elementType != .cell || e.identifier.contains("Suggestion") || ["\u{203A}", ".org", ".com"].contains(where: { e.label.contains($0) }) { return nil }
         if e.label.localizedCaseInsensitiveContains("safari") || e.label.localizedCaseInsensitiveContains("website") || ["shareCell", "actionGroupCell"].contains(e.identifier) { return nil }
         return (e, "'\(e.label.prefix(80))' id=\(e.identifier) [\(Int(f.minX)),\(Int(f.minY)) \(Int(f.width))x\(Int(f.height))]")
     }
@@ -412,7 +415,7 @@ final class DuetWalkTests: XCTestCase {
         var out: [String] = ["window \(Int(snap.frame.width))x\(Int(snap.frame.height))"]
         func walk(_ e: XCUIElementSnapshot, _ depth: Int) {
             if out.count > 700 { return }
-            let v = (e.value as? String) ?? ""
+            let v = (e.value as? String) ?? e.placeholderValue.map { "(" + $0 + ")" } ?? ""
             if !e.label.isEmpty || !e.identifier.isEmpty || !v.isEmpty {
                 let f = e.frame
                 if f.intersects(snap.frame) {

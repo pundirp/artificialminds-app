@@ -1,5 +1,5 @@
-brief 3, run 3: the night's changes on the iPhone Duo, folded and open, and the iPad mini (steps mended)
+brief 3, run 3: iPhone Duo and iPad mini, and the site's pages of 17:57 on the iPhone 17 Pro
 app: main 12a3e0d
-devices: duo mini
-site: 017b590805d23a5b6fe08c7439e4111117ca88f5
+devices: duo mini pro
+site: a1e5db76049b2fd25582e92f19c343477a850820
 wait: 5

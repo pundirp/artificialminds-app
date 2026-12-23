@@ -1093,5 +1093,240 @@
 "name": "upright",
 "settle": 2.5
 }
+],
+"pro": [
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "l1-search",
+"label": "Search",
+"type": "button",
+"settle": 1.2,
+"shot": false
+},
+{
+"do": "clear",
+"n": 14,
+"name": "c",
+"shot": false
+},
+{
+"do": "type",
+"text": "octopus",
+"name": "l1-typed",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "l1-result",
+"id": "search-row",
+"settle": 2.5
+},
+{
+"do": "back",
+"name": "l1-back",
+"settle": 1.6
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2b",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2b",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "l1-menu-open",
+"id": "tile-2b",
+"settle": 2.5,
+"need": true,
+"group": "l1-menu",
+"hit": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "l2-open",
+"id": "tile-4",
+"settle": 2.5,
+"need": true,
+"group": "l2",
+"hit": true
+},
+{
+"do": "tap",
+"name": "l2-contents",
+"label": "Contents",
+"type": "button",
+"settle": 1.5,
+"wait": 3,
+"shot": false,
+"group": "l2"
+},
+{
+"do": "tap",
+"name": "l2-jump",
+"has": "Timeline",
+"type": "button",
+"wait": 3,
+"settle": 2,
+"group": "l2"
+},
+{
+"do": "wait",
+"seconds": 8,
+"name": "w",
+"shot": false,
+"settle": 0,
+"group": "l2"
+},
+{
+"do": "shot",
+"name": "l2-rested",
+"group": "l2"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.9,
+"hold": 0,
+"settle": 1.2,
+"name": "l2-1",
+"group": "l2"
+},
+{
+"do": "wait",
+"seconds": 6,
+"name": "w",
+"shot": false,
+"settle": 0,
+"group": "l2"
+},
+{
+"do": "shot",
+"name": "l2-1-rested",
+"group": "l2"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.9,
+"hold": 0,
+"settle": 1.2,
+"name": "l2-2",
+"group": "l2"
+},
+{
+"do": "wait",
+"seconds": 6,
+"name": "w",
+"shot": false,
+"settle": 0,
+"group": "l2"
+},
+{
+"do": "shot",
+"name": "l2-2-rested",
+"group": "l2"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-4",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-4",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "l5-open",
+"id": "tile-4",
+"settle": 2.5,
+"need": true,
+"group": "l5",
+"hit": true
+},
+{
+"do": "tap",
+"name": "l5-contents",
+"label": "Contents",
+"type": "button",
+"settle": 1.5,
+"shot": false,
+"group": "l5"
+},
+{
+"do": "tap",
+"name": "l5-jump",
+"id": "contents-humanizers",
+"wait": 3,
+"settle": 2.5,
+"group": "l5"
+},
+{
+"do": "walk",
+"name": "l5-cat",
+"max": 12,
+"group": "l5"
+}
 ]
 }
