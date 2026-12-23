@@ -1501,8 +1501,8 @@ final class StoreScreenshots: XCTestCase {
             XCUIDevice.shared.orientation = .portrait
             sleep(3)
         }
-        let ways: [(UIDeviceOrientation, String)] = [(.landscapeLeft, "28-home-card-open-toddler-landscape"),
-                                                     (.landscapeRight, "28-home-card-open-toddler-landscape-right")]
+        let ways: [(UIDeviceOrientation, String)] = [(.landscapeLeft, "28-home-card-open-toddler-landscape-camera-top-left"),
+                                                     (.landscapeRight, "28-home-card-open-toddler-landscape")]
         for (way, name) in ways {
             XCUIDevice.shared.orientation = way
             var turned = false

@@ -553,8 +553,8 @@ Not taken:
 | iphone-duo-outer/store-tiles/25-home-card-open-law.png | iphone-duo-outer | store-tiles | 25-home-card-open-law | 1398 x 2034 |
 | iphone-duo-outer/store-tiles/26-home-card-open-finch.png | iphone-duo-outer | store-tiles | 26-home-card-open-finch | 1398 x 2034 |
 | iphone-duo-outer/store-tiles/27-home-card-open-toddler.png | iphone-duo-outer | store-tiles | 27-home-card-open-toddler | 1398 x 2034 |
-| iphone-duo-outer/store-tiles/28-home-card-open-toddler-landscape-right.png | iphone-duo-outer | store-tiles | 28-home-card-open-toddler-landscape-right | 2034 x 1398 |
 | iphone-duo-outer/store-tiles/28-home-card-open-toddler-landscape.png | iphone-duo-outer | store-tiles | 28-home-card-open-toddler-landscape | 2034 x 1398 |
+| iphone-duo-outer/store-tiles/28-home-card-open-toddler-landscape-camera-top-left.png | iphone-duo-outer | store-tiles | 28-home-card-open-toddler-landscape-camera-top-left | 2034 x 1398 |
 
 Not taken:
 
