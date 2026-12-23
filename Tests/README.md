@@ -106,6 +106,11 @@ once, then run a level or a row as above:
 size (`by`: points, or lines for a broken word). Every run prints them. The check fails when such a fault grows, when it
 shows at another width or text size, when a second one like it comes, and when it is gone and its row is still there.
 
+A row of the kind `UNSTEADY` is for a page that comes to rest at a chance layout under Reduce Motion, so that its faults
+come and go from run to run. The check looks for the cause under Reduce Motion, which is the same in every run: a height
+that is set and reads as the old one. It prints the row, and measures the layout of that one window with ordinary
+motion. When the cause is gone the row fails the check. Take it out, and the window is measured like all others again.
+
 What the page checks do not see: words printed over a picture, and a part that keeps moving when it is no figure, panel,
 heading or ending.
 

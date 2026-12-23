@@ -41,10 +41,11 @@ const atEnd = (js) => `document.addEventListener('readystatechange', function f(
 const style = (css) => atStart(`var s=document.createElement('style');s.setAttribute('data-am','');s.textContent=${JSON.stringify(css)};(document.head||document.documentElement).appendChild(s);`);
 const handler = 'window.__am=[];window.webkit=window.webkit||{};window.webkit.messageHandlers={am:{postMessage:function(m){window.__am.push(JSON.parse(JSON.stringify(m)));}}};';
 
-export async function open(browser, s, target, size, factor) {
+// motion: 'reduce' (Reduce Motion on, as every page is measured) or 'no-preference'.
+export async function open(browser, s, target, size, factor, motion = 'reduce') {
   const experiment = target.kind === 'experiment', notes = [];
   const context = await browser.newContext({ viewport: { width: size.width, height: size.height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
-    reducedMotion: 'reduce', colorScheme: 'light', serviceWorkers: 'block' });
+    reducedMotion: motion, colorScheme: 'light', serviceWorkers: 'block' });
   await context.route('**/*', async (route) => {
     const url = new URL(route.request().url());
     if (url.origin !== SITE) return route.abort();     // the app's rule list refuses every other host too
@@ -68,7 +69,7 @@ export async function open(browser, s, target, size, factor) {
     await page.waitForFunction(() => window.__am.some((m) => m.type === 'ready'), null, { timeout: 15000 })
       .catch(() => { throw new Error('reader.js never said "ready"'); });
     const p = target.piece, textMax = (p && p.textMax) || 1.35;
-    await page.evaluate((m) => window.__amReceive(m), { v: 1, type: 'env', text: factor, textMax, insets: { top: size.top, bottom: size.bottom, side: 0 }, reduceMotion: true, assistive: false, platform: 'ios' });
+    await page.evaluate((m) => window.__amReceive(m), { v: 1, type: 'env', text: factor, textMax, insets: { top: size.top, bottom: size.bottom, side: 0 }, reduceMotion: motion === 'reduce', assistive: false, platform: 'ios' });
     if (p) {
       const links = (s.layer.next[target.at] || []).map((at) => s.pieces.get(at)).filter(Boolean)
         .map((n) => ({ url: new URL(n.url).pathname, title: n.title, art: new URL((n.card || n.image).url).pathname }));
@@ -88,6 +89,20 @@ export async function open(browser, s, target, size, factor) {
   return { page, notes, close: () => context.close() };
 }
 
+// How many points short a box reads right after it was made 100 points taller. A page that sizes its boxes from each other
+// needs 0: when a transition holds the new height back, it reads the old one and comes to rest at a chance layout.
+export async function heldBack(p, selector) {
+  return p.page.evaluate((q) => {
+    const e = document.querySelector(q);
+    if (!e) return -1;
+    const own = e.style.minHeight, before = e.getBoundingClientRect().height;
+    e.style.minHeight = before + 100 + 'px';
+    const short = Math.round(before + 100 - e.getBoundingClientRect().height);
+    e.style.minHeight = own;
+    return short;
+  }, selector);
+}
+
 export async function setText(p, target, factor) {
   await p.page.evaluate(({ experiment, factor }) => {
     if (experiment) window.__amExperimentType(factor); else window.__amReceive({ v: 1, type: 'text', factor });
@@ -95,16 +110,21 @@ export async function setText(p, target, factor) {
   await settle(p.page, p.notes);
 }
 
-// Until the page's boxes stand still for four looks in a row. After a new text size the app asks an experiment to measure
-// itself again every 100 ms until it agrees with itself (experimentType's remeasure, a resize event each time), and its
-// boxes can rest between two steps. So the page is still at work while those events come.
+// Until the page is at rest, by three signs together, for four looks in a row:
+//   1. No transition or animation with an end is still to finish. With Reduce Motion on, an experiment gives every element
+//      a transition of .01 ms on every property, so a new text size goes down the page one level a frame, for a second or
+//      more, and its boxes can rest between two levels.
+//   2. No resize event came. After a new text size the app asks an experiment to measure itself again every 100 ms until
+//      it agrees with itself (experimentType's remeasure).
+//   3. The boxes stand where they stood.
 async function settle(page, notes) {
   const still = await page.evaluate(async () => {
     await document.fonts.ready;
+    const moving = () => document.getAnimations().filter((a) => a.playState === 'running' && a.effect && Number.isFinite(a.effect.getComputedTiming().endTime)).length;
     const look = () => { let n = document.documentElement.scrollHeight, k = 0; document.querySelectorAll('figure, .panel, .stage, h2, #am-ending').forEach((e) => { const r = e.getBoundingClientRect(); n += (r.top + r.height * 3 + r.width * 7) * (++k % 97); }); return Math.round(n) + ' ' + window.__pageTestResizes; };
     let last = look(), calm = 0;
-    for (let i = 0; i < 100 && calm < 4; i++) { await new Promise((f) => setTimeout(f, 60)); const now = look(); calm = now === last ? calm + 1 : 0; last = now; }
+    for (const until = performance.now() + 20000; calm < 4 && performance.now() < until;) { await new Promise((f) => setTimeout(f, 60)); const now = look(); calm = now === last && !moving() ? calm + 1 : 0; last = now; }
     return calm >= 4;
   });
-  if (!still) notes.push('RESTLESS the page was still changing its layout 6 seconds after it had loaded');
+  if (!still) notes.push('RESTLESS the page was still changing its layout 20 seconds after it had loaded');
 }
