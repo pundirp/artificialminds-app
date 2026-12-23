@@ -83,8 +83,7 @@ final class LogoHomeTests: XCTestCase {
     private func openSecond(_ id: String) {
         app.buttons["Menu"].firstMatch.tap()
         let tile = app.buttons["tile-" + id].firstMatch
-        XCTAssertTrue(tile.waitForExistence(timeout: 10))
-        for _ in 0..<6 where !tile.isHittable { app.swipeUp(velocity: .slow) }
+        app.bringMenuRow(tile)
         tile.tap()
         XCTAssertTrue(tile.waitForNonExistence(timeout: 10))
         XCTAssertTrue(app.readerLogo.wait(for: \.isHittable, toEqual: true, timeout: 15))

@@ -134,14 +134,23 @@ extension FingerCase {
         return listAround(app.scrollViews.containing(.button, identifier: "tile-1"))
     }
 
+    /// Load more in the open Menu: all twelve articles. The first view has full rows alone, and the open article in the last place.
+    func loadMoreArticles(in list: CGRect, file: StaticString = #filePath, line: UInt = #line) {
+        let more = app.buttons["menu-more"].firstMatch, what = "Load more in the Menu"
+        bring(more, what, in: list, file: file, line: line)
+        tap(more, what, file: file, line: line)
+        goes(more, "Load more, after a tap on it", file: file, line: line)
+    }
+
     /// Any article of the list: one far up may have been put away as the list scrolled.
     var menuIsUp: Bool { app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tile-'")).firstMatch.exists }
 
     /// Opens Settings by the Menu and returns the part of the screen its list has.
     @discardableResult
     func openSettings(file: StaticString = #filePath, line: UInt = #line) -> CGRect {
-        openMenu(file: file, line: line)
-        tap(app.buttons["menu-settings"].firstMatch, "Settings in the Menu", file: file, line: line)
+        let menu = openMenu(file: file, line: line), row = app.buttons["menu-settings"].firstMatch
+        bring(row, "Settings in the Menu", in: menu, file: file, line: line)
+        tap(row, "Settings in the Menu", file: file, line: line)
         let title = any("settings-title")
         appears(title, "Settings", file: file, line: line)
         atRest(title)

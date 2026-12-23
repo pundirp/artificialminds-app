@@ -496,12 +496,14 @@ final class ShellFixTests: XCTestCase {
         shot("menu-largest-end")
         say("map \(map.frame), about \(about.frame), settings \(settings.frame)")
         for b in [about, settings] {
+            app.bringMenuRow(b)
             XCTAssertTrue(b.isHittable)
             XCTAssertLessThan(b.frame.height, 200, "\(b.label) breaks between words at most")
             XCTAssertGreaterThanOrEqual(b.frame.minX, 0)
             XCTAssertLessThanOrEqual(b.frame.maxX, app.frame.width + 0.5)
         }
         XCTAssertFalse(map.frame.insetBy(dx: 1, dy: 1).intersects(about.frame))
+        XCTAssertFalse(settings.frame.insetBy(dx: 1, dy: 1).intersects(about.frame))
         settings.tap()
         XCTAssertTrue(any("settings-title").waitForExistence(timeout: 10))
     }

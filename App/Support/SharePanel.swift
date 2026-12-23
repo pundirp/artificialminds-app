@@ -339,12 +339,17 @@ private struct SharePanelView: View {
     }
 }
 
-/// One row: the website's icon, its name, and a hair rule over it.
-private struct ShareRow: View {
+/// One row: the website's icon, its name, and a hair rule over it. The Menu's rows are the same (ReadingMenu).
+struct ShareRow: View {
     var title: String
     var icon: String
     var rem: CGFloat
     var rule: Bool
+    /// The Menu's rows: a rule under the last, the page's full letter size, the words a hair lower, an arrow that is turned.
+    var foot = false
+    var size: CGFloat = 0.92
+    var drop: CGFloat = 0
+    var turned: Double = 0
     var status: String?
     var action: (CGRect) -> Void
     @State private var frame = CGRect.zero
@@ -355,8 +360,8 @@ private struct ShareRow: View {
             HStack(spacing: 0) {
                 Button { action(frame) } label: {
                     HStack(spacing: 0.8 * rem) {
-                        InkIcon(icon, size: 24).frame(width: 28, height: 28).accessibilityHidden(true)
-                        Text(title).font(Theme.serif(0.92 * rem))
+                        InkIcon(icon, size: 24).rotationEffect(.degrees(turned)).frame(width: 28, height: 28).accessibilityHidden(true)
+                        Text(title).font(Theme.serif(size * rem)).multilineTextAlignment(.leading).offset(y: drop * rem)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     .foregroundStyle(Theme.ink)
@@ -368,6 +373,7 @@ private struct ShareRow: View {
                         .accessibilityIdentifier("share-status")
                 }
             }
+            if foot { Rectangle().fill(Theme.hair).frame(height: 1) }
         }
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame = $0 }
     }

@@ -172,7 +172,9 @@ struct ReaderView: View {
         let action: (() -> Void)? = hasContents ? { toggleContents() } : nil
         // It slides up inside its own room, cut at the foot of the clock's band, and while it is away its room lets every
         // touch through to the page.
-        return ReadingBar(back: { back() }, arrow: bookOpen || (behind ?? model.behindIsNotHome(target)), contents: action, piece: piece, url: target.withdrawn ? nil : pageURL)
+        return ReadingBar(back: { back() }, arrow: bookOpen || (behind ?? model.behindIsNotHome(target)), contents: action,
+                          openContents: hasContents ? { if !(columnFits && columnOpen) { toggleContents() } } : nil,
+                          piece: piece, url: target.withdrawn ? nil : pageURL)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { h in
                 if abs(h - barHeight) > 0.5 { barHeight = h }
             }
