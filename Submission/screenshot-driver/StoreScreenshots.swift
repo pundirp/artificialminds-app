@@ -1494,6 +1494,51 @@ final class StoreScreenshots: XCTestCase {
         }
     }
 
+    /// Home with the toddler's card open, the closed phone on its side, both ways round. The card is opened after the turn
+    /// (another one first), so the app itself brings it under the bar.
+    private func tilesHomeLandscape(_ s: String) {
+        defer {
+            XCUIDevice.shared.orientation = .portrait
+            sleep(3)
+        }
+        let ways: [(UIDeviceOrientation, String)] = [(.landscapeLeft, "28-home-card-open-toddler-landscape"),
+                                                     (.landscapeRight, "28-home-card-open-toddler-landscape-right")]
+        for (way, name) in ways {
+            XCUIDevice.shared.orientation = way
+            var turned = false
+            for _ in 0..<10 where !turned {
+                sleep(1)
+                let w = app.windows.firstMatch.frame
+                turned = w.width > w.height
+            }
+            sleep(2)
+            print("LIBRARY landscape \(name): window \(app.windows.firstMatch.frame), turned \(turned)")
+            guard turned else { libSkip(s, name, "the app did not turn on the cover screen"); continue }
+            guard goTab("Home") else { libSkip(s, name, "the Home tab was not found"); continue }
+            _ = tapIf(tab("Home"))
+            sleep(3)
+            _ = openHomeCard(3, "Artificial Minds and the Law")
+            sleep(2)
+            guard openHomeCard(4, "Who Learns Faster"), any("open-card-read").waitForExistence(timeout: 6) else {
+                libSkip(s, name, "the card did not open")
+                continue
+            }
+            sleep(3)
+            let read = any("open-card-read")
+            print("LIBRARY landscape \(name): Read at \(read.frame), title \(any("Read").frame), bar ends \(barBottom)")
+            libShot(s, name)
+            let at = read.frame.minY
+            for w in [20, 45, 66, 80, -20, -45] as [CGFloat] {
+                _ = settleFine(to: at + w) { read.frame.minY }
+                sleep(2)   // the scroll bar fades
+                let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+                a.name = "steps__\(name)__\(Int(w))"
+                a.lifetime = .keepAlways
+                add(a)
+            }
+        }
+    }
+
     /// The top of an essay as the app opens it.
     private func tilesTop(_ s: String, _ name: String, _ title: String) {
         guard openEssay(title) else {
@@ -1928,6 +1973,10 @@ final class StoreScreenshots: XCTestCase {
         if libraryPart == "gallery" {
             tilesGalleryLandscape("store-tiles")
             backToTabs()
+            return
+        }
+        if libraryPart == "home-landscape" {
+            tilesHomeLandscape("store-tiles")
             return
         }
         if libraryPart == "home-toddler" {
