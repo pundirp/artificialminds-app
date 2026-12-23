@@ -35,7 +35,7 @@ jobs:
         job: ${{ fromJSON(needs.plan.outputs.jobs) }}
     env:
       PLANTS: ${{ matrix.job == 'planted' && 'look-leaves-a-place,scrolled-row-stays-marked,picture-takes-no-pinch' || '' }}
-      TESTS: ${{ matrix.job == 'diag' && 'Diag10Tests GalleryTests ContentsTests SearchTests' || 'SearchTests ContentsTests GalleryTests ContinueReadingTests ReadingTests ExperimentsTests Diag10Tests' }}
+      TESTS: ${{ matrix.job == 'diag' && 'Diag10Tests' || 'SearchTests ContentsTests GalleryTests ContinueReadingTests ReadingTests ExperimentsTests Diag10Tests' }}
       LONG: ${{ contains(needs.plan.outputs.runner, 'pundir') && 26 || 38 }}
     steps:
       - name: Get the commit

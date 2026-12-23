@@ -1,35 +1,44 @@
 import XCTest
 
-/// Temporary (walk3-1223-h10). Never merged.
+/// Temporary (walk3-1223-h10): when does WebKit keep a row as hovered? Never merged.
 final class Diag10Tests: FingerCase {
-    func testPinches() {
-        launch(.fresh, [Self.namedPictures])
-        goTo("Gallery")
-        tap(any("gallery-today"), "today's picture")
-        appears(any("viewer-title"), "the picture's name")
-        func pic() -> XCUIElement {
-            app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'viewer-picture-'")).allElementsBoundByIndex
-                .first { abs($0.frame.midX - window.midX) < window.width / 2 && $0.frame.width > 20 } ?? any("viewer-title")
-        }
-        for round in ["today", "next"] {
-            if round == "next" { swipe(toNext: true, across: atRest(pic())); sleep(1) }
-            let whole = atRest(pic())
-            say("\(round): picture \(pic().identifier) \(whole), all \(app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'viewer-picture-'")).allElementsBoundByIndex.map(\.frame))")
-            for (scale, speed) in [(2.5, 2.0), (6.0, 2.0)] {
-                pic().pinch(withScale: scale, velocity: speed)
-                sleep(1)
-                say("\(round): tool pinch \(scale) at \(speed): \(atRest(pic()).width / whole.width)")
-                if atRest(pic()).width > whole.width * 1.05 { pic().doubleTap(); sleep(1) }
-                say("\(round): back to \(atRest(pic()).width / whole.width)")
-            }
-            for (from, to, seconds) in [(40.0, 100.0, 0.3), (40.0, 100.0, 0.5), (40.0, 100.0, 0.8), (60.0, 160.0, 0.4), (80.0, 160.0, 0.5), (20.0, 60.0, 0.5), (30.0, 60.0, 0.5)] {
-                let n: [NSNumber] = [NSNumber(value: Double(whole.midX)), NSNumber(value: Double(whole.midY)), NSNumber(value: from), NSNumber(value: to), NSNumber(value: seconds)]
-                (NSClassFromString("Diag10Touch") as AnyObject).perform(NSSelectorFromString("spread:"), with: n)
-                sleep(1)
-                say("\(round): two fingers \(from) to \(to) in \(seconds): \(atRest(pic()).width / whole.width)")
-                if atRest(pic()).width > whole.width * 1.05 { pic().doubleTap(); sleep(1) }
-                say("\(round): back to \(atRest(pic()).width / whole.width)")
-            }
+    static let script = """
+    (function () {
+      if (!window.amLog) {
+        window.amLog = []; window.amT = 0; var last = 'none', t0 = performance.now();
+        var say = function (s) { amLog.push(Math.round(performance.now() - amT) + ' ' + s); };
+        ['pointerdown','pointercancel','pointerup','touchstart','touchend','touchcancel','mousemove','mouseover','mousedown','click'].forEach(function (t) {
+          addEventListener(t, function (e) {
+            if (t === 'pointerdown' || t === 'touchstart') { if (t === 'pointerdown') { amLog = []; amT = performance.now(); } }
+            say(t + (e.pointerType ? ':' + e.pointerType : '') + ' ' + (e.target.tagName || ''));
+          }, { capture: true, passive: true });
+        });
+        (function look() {
+          var a = Array.from(document.querySelectorAll('a')).filter(function (x) { return x.matches(':hover'); });
+          var n = a.length ? a[0].textContent.trim().slice(0, 14) + '/' + getComputedStyle(a[0]).textDecorationLine : 'none';
+          if (n !== last) { last = n; say('HOVER ' + n); }
+          setTimeout(look, 30);
+        })();
+      }
+      return 'LOG ' + amLog.join(' | ') + ' y' + Math.round(scrollY);
+    })()
+    """
+    func testHover() {
+        launch(.fresh, environment: ["AM_PROBE": Self.script])
+        openEssay(.toddler)
+        log("reader-trace-tail", "45 million words against")
+        leaveTheReader()
+        openExperiment("stitched-movie")
+        log("experiment-trace-tail", "A change in plain sight")
+    }
+    private func log(_ trace: String, _ words: String) {
+        let row = app.webViews.links.matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch
+        for (n, speed, hold, dx, dy) in [("walk", 0.0, 0.0, 0.5, 0.5), ("walk text", 0.0, 0.0, 0.2, 0.2), ("mine", 400.0, 0.5, 0.2, 0.2), ("flick", 2400.0, 0.0, 0.2, 0.2), ("up", -1.0, 0.0, 0.2, 0.2)] {
+            let f = bringToTheMiddle(row, "the row")
+            let h = window.height, up = speed < 0
+            drag((up ? 0.3 : -0.3) * h, from: CGPoint(x: f.minX + f.width * dx, y: f.minY + f.height * dy), rest: 0.02, speed: speed > 0 ? speed : 0.42 * h / 0.9, hold: hold)
+            sleep(2)
+            say("\(words.prefix(10)) \(n) from \(f): " + (any(trace).label.components(separatedBy: "\n").last { $0.contains("LOG ") } ?? "nothing"))
         }
     }
 }
