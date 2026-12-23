@@ -135,7 +135,7 @@ jobs:
           set +e
           SIM="$(cat .vs/sim.txt)"
           for d in com.apple.Preferences com.apple.keyboard.preferences; do xcrun simctl spawn "$SIM" defaults write $d DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1; done
-          left() { echo $(( JOB_T0 + 20 * 60 - $(date +%s) )); }
+          left() { echo $(( JOB_T0 + 26 * 60 - $(date +%s) )); }
           one() { # name selection...
             n="$1"; shift; SEL=(); for s in "$@"; do SEL+=("-only-testing:ArtificialMindsUITests/$s"); done
             [ "$(left)" -gt 60 ] || { echo "VS no time left for $n"; return; }
