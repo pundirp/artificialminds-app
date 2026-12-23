@@ -263,6 +263,7 @@ struct SearchContent: View {
                     .font(OutlineType.sentence.font)
                     .underline(color: Theme.hair)
                     .foregroundStyle(Theme.grey)
+                    .padding(.vertical, OutlineType.sentence.pad)      // as the sentences over it, at every size
                     .frame(minWidth: 44, minHeight: 44, alignment: .leading)
                     .contentShape(Rectangle())
             }

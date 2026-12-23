@@ -22,7 +22,7 @@ final class PanelsTests: XCTestCase {
 
     // MARK: Helpers
 
-    private var device: String { ProcessInfo.processInfo.environment["AM_DEVICE"] ?? "device" }
+    private var device: String { (ProcessInfo.processInfo.environment["AM_DEVICE"] ?? "device") + (UIScreen.main.bounds.width > 430 && UIDevice.current.userInterfaceIdiom == .phone ? "-max" : "") }
     private func say(_ text: String) { print("PN|\(device)|\(text)") }
     private var window: CGRect { app.windows.firstMatch.frame }
 
