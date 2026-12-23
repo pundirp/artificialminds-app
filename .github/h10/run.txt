@@ -1,3 +1,0 @@
-on=mac
-jobs=main mine
-try=10
