@@ -95,14 +95,19 @@ extension FingerCase {
         return pageItems().filter { $0.type == .staticText && $0.frame.height > 4 && part.contains($0.middle) }
     }
 
-    /// A line the page has once, in the middle of the screen: something to find again.
+    /// A line the page has once, in the middle of the screen: something to find again. Where a picture or one long
+    /// paragraph fills the screen it reads on a little first.
     func lineBeingRead(file: StaticString = #filePath, line: UInt = #line) -> Seen? {
-        let items = pageItems().filter { $0.type == .staticText }
-        let times = Dictionary(items.map { ($0.label, 1) }, uniquingKeysWith: +)
-        let part = readable.insetBy(dx: 0, dy: readable.height * 0.15)
-        let found = items.first { times[$0.label] == 1 && (20...110).contains($0.label.count) && part.contains($0.middle) }
-        if found == nil { XCTFail("no line of the page stands in the middle of the screen", file: file, line: line) }
-        return found
+        let part = readable.insetBy(dx: 0, dy: readable.height * 0.15), end = Date().addingTimeInterval(20)
+        while Date() < end {
+            let items = pageItems().filter { $0.type == .staticText }
+            let times = Dictionary(items.map { ($0.label, 1) }, uniquingKeysWith: +)
+            if let found = items.first(where: { times[$0.label] == 1 && (20...110).contains($0.label.count) && part.contains($0.middle) }) { return found }
+            drag(-0.3 * readable.height)
+            settledLook(pagePart)
+        }
+        XCTFail("no line of the page stands in the middle of the screen", file: file, line: line)
+        return nil
     }
 
     // MARK: The picture
