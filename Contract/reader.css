@@ -90,23 +90,17 @@ html, body { overflow-x: clip !important; }
   margin-inline: 0; padding-inline: 0; text-align: left;
 }
 #am-ending { margin-block: 2rem; padding-bottom: var(--am-bottom, 0px); }
-#am-ending a, #am-ending button, #am-ending summary {
+#am-ending a, #am-ending button {
   box-sizing: border-box; width: 100%; min-height: 44px; padding: .75rem 0;
   color: inherit; background: transparent; text-align: left; font: inherit;
   border: 0; border-top: 1px solid var(--frame, #ddd); cursor: pointer;
 }
 #am-ending a { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
 #am-ending a img { width: 26%; height: 4.8rem; object-fit: contain; margin: 0; }
-#am-ending button { display: block; }
-/* Share opens, and a small chevron at the row's end says so. The browser's black triangle pushed the word out of
-   line with the rows above it (B17). */
-#am-ending summary { position: relative; display: block; list-style: none; padding-right: 2rem; }
-#am-ending summary::-webkit-details-marker { display: none; }
-#am-ending summary::after {
-  content: ""; position: absolute; right: .35rem; top: 50%; width: .5rem; height: .5rem; margin-top: -.42rem;
-  border: solid var(--ink-faint, #666); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
-}
-#am-ending details[open] > summary::after { margin-top: -.12rem; transform: rotate(-135deg); }
+/* "Share this article": the site's share icon and the words, on the rows' line. */
+/* Some pages space out the letters of every button and round its corners. */
+#am-ending button.am-share { display: flex; align-items: center; gap: .9rem; letter-spacing: inherit; text-transform: none; border-radius: 0; box-shadow: none; }
+#am-ending button.am-share img { width: 1.25rem; height: 1.25rem; margin: 0; flex: none; }
 #modal.am-book.open { padding: 0 !important; background: var(--paper, white); }
 #modal.am-book .modal-dialog { width: 100%; max-width: none; height: 100%; border: none; box-shadow: none; }
 #modal.am-book .modal-grid { max-width: 44rem; margin: auto; padding-bottom: calc(2rem + var(--am-bottom, 0px)); }

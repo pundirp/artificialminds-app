@@ -9,6 +9,8 @@ enum BridgeEvent {
     case restoredPosition(headingID: String?, progress: Double)
     case book(Bool)
     case bars(up: Bool)
+    /// The clock was tapped: to the top of the page.
+    case clock
     case note(SourceNote)
     case picture(src: URL)
     case selection(quote: String, fragment: String)
@@ -90,6 +92,10 @@ struct SiteWebView: UIViewRepresentable {
     /// A chapter to go to: its element id and a number that changes with every request (the Contents sheet).
     var dismissBook = 0
     var jump: ReaderJump? = nil
+    /// The page goes to its top (ReaderTop, a tap on the clock); the number changes each time.
+    var toTop = 0
+    /// How much of the bar's height the page has got back: 0 while the bar shows.
+    var barAway: CGFloat = 0
     /// A key asked the page to scroll (B-19).
     var keyScroll = KeyScroll(page: false, down: true, token: 0)
     /// The reader asks WebKit to draw: a loaded page has not said it is drawn (step 7c); the number changes each time.
@@ -213,6 +219,7 @@ struct SiteWebView: UIViewRepresentable {
             return
         }
         web.frame = p.bounds
+        web.scrollView.scrollsToTop = false      // behind the app: a tap on the clock is for the page in front
         web.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         p.addSubview(web)
         warmModel?.trace("spare \(spare[true] === web ? "essay" : "experiment") view in the window")
@@ -619,6 +626,8 @@ struct SiteWebView: UIViewRepresentable {
             installScripts(web.configuration.userContentController, coordinator: coordinator)
             web.navigationDelegate = coordinator
             web.uiDelegate = coordinator
+            web.scrollView.scrollsToTop = true
+            if bridge { web.scrollView.delegate = coordinator }
             coordinator.web = web
             // Each file of this page the app serves is a sign the load is alive (step 6, F2): under a slow connection
             // WebKit's commit came 32 s after the app had served the page (run 49787082719), and the wait's timer must
@@ -681,6 +690,15 @@ struct SiteWebView: UIViewRepresentable {
         if context.coordinator.sentTop != insets.top {
             context.coordinator.sentTop = insets.top
             context.coordinator.send(["type": "insets", "top": insets.top, "bottom": insets.bottom, "side": 0])
+        }
+        if barAway != context.coordinator.barAway {
+            context.coordinator.barAway = barAway
+            context.coordinator.send(["type": "bar", "up": barAway == 0, "height": barAway])
+        }
+        if toTop != context.coordinator.topToken {
+            context.coordinator.topToken = toTop
+            context.coordinator.send(["type": "top"])
+            context.coordinator.nudgeIfBlank(after: [0.6, 1.4], jump: true)
         }
         if drawKick != context.coordinator.drawKick {
             context.coordinator.drawKick = drawKick
@@ -766,6 +784,9 @@ struct SiteWebView: UIViewRepresentable {
         web.stopLoading()
         web.navigationDelegate = nil
         web.uiDelegate = nil
+        web.scrollView.delegate = nil
+        web.scrollView.scrollsToTop = false
+        coordinator.shareMenu?.removeFromSuperview()
         // A web view whose load WebKit never started is not kept as a spare (step 7e): its page process may never answer.
         if coordinator.stalled { answered.remove(web); return }
         // Back to the spares when there is room, with a blank page of the site, so its process stays warm.
@@ -837,7 +858,7 @@ struct SiteWebView: UIViewRepresentable {
     }
 
     @MainActor
-    final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
+    final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler, UIScrollViewDelegate {
         var parent: SiteWebView
         weak var web: WKWebView?
         var sentFactor: Double = 0
@@ -866,6 +887,10 @@ struct SiteWebView: UIViewRepresentable {
         }
 
         var bookToken = 0
+        var topToken = 0
+        var barAway: CGFloat = 0
+        /// The clear button whose menu opens at "Share this article".
+        weak var shareMenu: ShareMenuButton?
         var jumpToken = 0
         var sentTop: CGFloat = -1
         var reloads = 0
@@ -1045,34 +1070,34 @@ struct SiteWebView: UIViewRepresentable {
                 guard let p = essays.first(where: { $0.url.path == path }) else { return nil }
                 return ["url": p.url.path, "title": p.title, "art": p.listPicture?.url.path ?? ""]
             }
-            send(["type": "ending", "links": next,
+            send(["type": "ending", "links": next, "share": Words.shareArticle,
                   "chapters": page.chapters.map(\.id),
                   "sections": page.appendix.map { ["id": $0.id, "title": $0.title] }])
         }
 
-        private func shareArticle(_ choice: String) {
-            #if AM_ISOLATED_REGRESSION
-            return
-            #else
-            guard let page = parent.piece, page.kind == .essay || page.kind == .gallery else { return }
-            let link = page.url.absoluteString
-            let endpoint: String
-            let key: String
-            switch choice {
-            case "Copy link": UIPasteboard.general.url = page.url; return
-            case "Email": endpoint = "mailto:"; key = "body"
-            case "WhatsApp": endpoint = "https://wa.me/"; key = "text"
-            case "LinkedIn": endpoint = "https://www.linkedin.com/sharing/share-offsite/"; key = "url"
-            case "X": endpoint = "https://twitter.com/intent/tweet"; key = "url"
-            case "Bluesky": endpoint = "https://bsky.app/intent/compose"; key = "text"
-            default: return
+        /// "Share this article" at the end was tapped: the bar's own menu opens at those words. A clear button is laid over
+        /// them, on the page itself so that it scrolls with it, and opened; it goes when the menu closes.
+        private func showShareMenu(_ words: CGRect) {
+            guard let web, let page = parent.piece, page.kind == .essay || page.kind == .gallery else { return }
+            shareMenu?.removeFromSuperview()
+            let model = parent.model
+            let button = ShareMenuButton(heading: Words.shareArticle) {
+                ShareTarget.make(model, url: page.url, title: page.title, picture: page.listPicture?.url)
             }
-            var components = URLComponents(string: endpoint)
-            components?.queryItems = [URLQueryItem(name: key, value: link)]
-            // An email carries the piece's title as its subject.
-            if choice == "Email" { components?.queryItems?.insert(URLQueryItem(name: "subject", value: page.title), at: 0) }
-            if let url = components?.url, !TestSwitch.offline { UIApplication.shared.open(url) }
-            #endif
+            button.isAccessibilityElement = false      // the page's own button carries the name
+            button.frame = words.offsetBy(dx: web.scrollView.contentOffset.x, dy: web.scrollView.contentOffset.y)
+            button.onEnd = { [weak button] in button?.removeFromSuperview() }
+            web.scrollView.addSubview(button)
+            button.layoutIfNeeded()
+            shareMenu = button
+            button.performPrimaryAction()
+        }
+
+        /// A tap on the clock goes to the top the way the menu's row does, so the reader's place goes there with it.
+        func scrollViewShouldScrollToTop(_ scrollView: UIScrollView) -> Bool {
+            parent.model.trace("clock tapped")
+            parent.onEvent(.clock)
+            return false
         }
 
         #if DEBUG
@@ -1134,8 +1159,8 @@ struct SiteWebView: UIViewRepresentable {
             switch type {
             case "book":
                 parent.onEvent(.book(body["open"] as? Bool == true))
-            case "sendArticle":
-                if let choice = body["choice"] as? String { shareArticle(choice) }
+            case "shareArticle":
+                if let r = body["rect"] as? [Double], r.count == 4 { showShareMenu(CGRect(x: r[0], y: r[1], width: r[2], height: r[3])) }
             case "ready":
                 isReady = true
                 paintAsked = false
@@ -1213,11 +1238,9 @@ struct SiteWebView: UIViewRepresentable {
             case "bars":
                 // Bars never hide while VoiceOver, Voice Control or Switch Control runs.
                 if UIAccessibility.isVoiceOverRunning || UIAccessibility.isSwitchControlRunning { return }
-                // At the top of the page the bars always show (tester B-04).
-                if let dir = body["dir"] as? String { parent.onEvent(.bars(up: dir == "up" || (body["top"] as? Bool ?? false))) }
-                // A tap on the page (not a link or picture) brings the bars back, so a reader always finds Back, also
-                // over a pop-up that stops the page from scrolling (tester C-23).
-                else if body["tap"] as? Bool == true { parent.onEvent(.bars(up: true)) }
+                // The page's own rule (reader.js moveBar); a pop-up that opens on the page also asks for the bar, since it
+                // stops the page from scrolling (tester C-23).
+                if let up = body["up"] as? Bool { parent.onEvent(.bars(up: up)) }
             case "note":
                 let note = SourceNote(items: body["items"] as? [String] ?? [],
                                       links: body["links"] as? [[String: String]] ?? [])
@@ -1547,6 +1570,7 @@ struct SiteWebView: UIViewRepresentable {
             parent.model.trace("page process ended; reload \(reloads + 1)")
             isReady = false
             insetsResent = false
+            seenDrawn = false      // the page loaded again gets the blank check too
             // Three in a row: the screen starts again with its cover (the reader) or "This did not load." (an
             // experiment), never a white page (review R-01).
             guard reloads < 2 else { parent.onEvent(.processGone); return }
