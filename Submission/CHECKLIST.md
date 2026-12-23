@@ -1,51 +1,51 @@
-# From today to "Submitted for review"
+# Between build 17 and "Submit for Review"
 
-In order. **O** = owner (Pundir), **E** = engineer. "AUDIT #n" points to `Submission/AUDIT.md`. A step is done only when its check is true.
+Written on 23 December 2026. Build 17 is `main` cb65cb7, version 1.0, in internal testing. Apple has processed it, and it needs no export compliance answer.
 
-## 1. Website (before any build meant for review)
+**Agent** means an agent can do it. **Owner** means only Pundir can, in App Store Connect or on his devices. **Waits** names the change it waits for:
+- W1: the top bar hides on scroll. W2: the share menu. Both on `fable/build-reader-1223-h1`.
+- W3: the new "..." menu, on `fable/build-shell-1223-h2`.
+- W4: the new Search and Contents, on `fable/build-panels-1223-h3`.
 
-1. **O** Publish the privacy policy at `/privacy/privacy.html`, with a short paragraph about the app added (AUDIT #1, #2). Check: the address gives 200 in Safari.
-2. **O** Publish batch 2: `app.json` (built last, so every hash matches), `search-index.json` at the site root, and the gallery's small picture sizes (AUDIT #5, #18). Check: both JSON files give 200; a `-600w` picture opens.
-3. **O** Publish `/.well-known/apple-app-site-association` from `Website/apple-app-site-association`, served as JSON with no redirect (AUDIT #16). Or decide to leave universal links out of 1.0 and its review notes.
-4. **O** Decide Send a message: Safari or in-app (AUDIT #4; APP-PRIVACY.md, section B). Approve the draft words (NOTES decision 15) and the Photos permission line.
+## The build
 
-## 2. Code (the engineer, one commit each, CI green after each batch)
+1. **Agent, waits W1 to W4.** Merge the four changes and the fixes from Duet's second walk. An independent finger test passes on iPhone SE and one iPad.
+2. **Agent.** Refresh the essays inside the app. The app carries the site's pages as they were on 21 December or earlier. On 23 December the words of 15 of the 19 pages differed from the live site, with corrections of fact among them. The app cannot fetch the new text by itself, because `app.json` is not on the site (404). Run `tools/bundle-pages.py` and the tools that follow it on a current copy of the site, then check the reader's hooks with `tools/check-pages.py`.
+3. **Owner, with the website agent.** Decide whether `app.json` goes live before 1.0 or after approval. It must never go live for the first time during the review, because every installed copy follows it at once.
+4. **Agent.** Upload the final build to TestFlight and confirm that Apple has processed it. This list calls it build N.
 
-5. **E** Remove the "New essays" switch (AUDIT #3).
-6. **E** Send a message as the owner decided in step 4 (AUDIT #4). Hide the About page's form in the reader (AUDIT #7).
-7. **E** Run `tools/bundle.py` against the live site and extend it to bundle Home's pictures, the widget's pictures and the newest essay; commit `Starter/`; add the offline-first-launch-with-bundle UI test (AUDIT #6, #26).
-8. **E** Dynamic Type for every text, `Theme.sans` fixed, 44-point hit areas, the reader's "..." label, the iPad column trait, the viewer's "i" colour (AUDIT #9 to #11, #13).
-9. **E** Card motions stop after a few cycles, off screen and in the background (AUDIT #12).
-10. **E** Test switches behind `#if DEBUG`; regenerate and commit Info.plist; delete the two stray logs; Spotlight thumbnails or none (AUDIT #17, #22, #23, #25).
-11. **E** Add a CI job on the 13-inch iPad simulator for screenshots (SCREENSHOTS.md). One green CI run on `main` with all of the above.
+   Before it, the **owner** approves the words he has not seen: "Read next" over Home's strip, "All essays and experiments" in Settings, the Photos permission line ("Saves the picture you chose to your photo library."), and the new labels the fixers list.
 
-## 3. TestFlight
+## The website, before the review
 
-12. **O** In GitHub, create an Environment named `testflight` (repository Settings > Environments) with yourself as required reviewer. This matters because the repository is public (AUDIT #25).
-13. **O** Make the App Store Connect API key ([Apple's steps](https://developer.apple.com/documentation/appstoreconnectapi/creating-api-keys-for-app-store-connect-api)): App Store Connect > Users and Access > Integrations > App Store Connect API > Team Keys > Generate API Key. Name it "GitHub TestFlight"; role Admin (NOTES, sitting 4: cloud-managed signing needs it). Click Generate. Download the .p8 at once: "The private key is available for download a single time." Note the Key ID beside the key and the Issuer ID above the list.
-14. **O** In GitHub, in the `testflight` Environment's secrets (or repository secrets if no Environment): `ASC_KEY_ID` = the Key ID; `ASC_ISSUER_ID` = the Issuer ID; `ASC_KEY_P8` = the whole text of the .p8 file, BEGIN line to END line. Then delete the .p8 from the computer. Never paste it anywhere else; Apple: "Don't share your keys, store keys in a code repository".
-15. **E** If step 12 was done, add `environment: testflight` to the job in `.github/workflows/testflight.yml`; stop uploading the archive logs on success (AUDIT #25).
-16. **O** Run it: GitHub > Actions > TestFlight > Run workflow (and approve the Environment). Check: the build appears in App Store Connect > TestFlight after processing. If asked about encryption, answer that the app uses only exempt encryption (Info.plist already says NO, AUDIT #21).
-17. **O** Add yourself as an internal tester; install from TestFlight on an iPhone and, if possible, an iPad.
+5. **Website agent, words by the owner. Waits W2 and W3.** Update the App support page: Settings is in the "..." menu, text size is in Settings, and Save to Photos is under the picture's "..." button.
+6. Done: the privacy policy is live and describes the app. The universal links file is live, and Apple holds a copy.
 
-## 4. Checks on real devices (the build that will be submitted)
+## Checks on real devices, with build N
 
-18. **O** Fresh install, online: every step of REVIEW-NOTES.md works, word for word.
-19. **O** Delete the app, turn on Airplane Mode, install again from TestFlight (download it first, then go offline), open it: Home shows pictures and one essay opens (AUDIT #6).
-20. **O** Widget at three sizes shows today's picture; a tap opens the viewer (App Group working, AUDIT #15). Spotlight finds "Aldous Finch" (AUDIT #17).
-21. **O** On the Mac (Device Hub): the Duo folded and unfolded, each tab, the reader, a fold with an essay open. On an iPad: Split View at one-third and half, a small Stage Manager window (AUDIT #14). Report what breaks; **E** fixes; back to step 16.
-22. **O** VoiceOver on: open an essay from Home, use Contents, open a picture and save it, search. Reduce Motion on: Home cards stand still. Note which tasks pass; they decide the accessibility labels (step 27).
+7. **Owner.** Delete the app, install build N, and walk the eleven steps of `REVIEW-NOTES.md` on the iPhone. The widget, Spotlight and Airplane Mode have been checked on simulators at most.
+8. **Owner.** The same walk on an iPad, if he has one. Reviewers test on iPad too.
+9. **Owner.** Install build N from TestFlight on his Mac and open an essay, a picture and Search. Nobody has tried the app on a Mac.
 
-## 5. App Store Connect, the version page (the app record exists: bundle ID `org.artificial-minds.app`, SKU AM-001)
+## The store pictures
 
-23. **O** Fill in and submit the iOS version.
-24. **O** Agreements: in Business > Agreements, check that no agreement is pending acceptance (the free apps terms must be active).
-25. **O** App Information: name, subtitle, category (the build says Books; Primary category is chosen here), content rights (whether the app shows third-party content: the owner's call for AI-made pictures). Age rating questionnaire: Unrestricted Web Access No, User-Generated Content No (or Yes if published messages count, with in-app sending), Messaging and Chat No, Advertising No, Parental Controls and Age Assurance No; then each content question for the essays as written (violence, mature themes, medical topics) ([age ratings](https://developer.apple.com/help/app-store-connect/reference/age-ratings)). The plan expects 9+.
-26. **O** App Privacy: privacy policy URL, then the answers in APP-PRIVACY.md (section A, or B if in-app sending).
-27. **O** Accessibility (App Store Connect > the app > Accessibility): claim only what passed in step 22 ([overview](https://developer.apple.com/help/app-store-connect/manage-app-accessibility/overview-of-accessibility-nutrition-labels)). Never Dark Interface; Larger Text only if essays reach 200 percent.
-28. **O** Pricing and Availability: Free; countries. If App Store Connect asks for EU trader status, answer it (a personal choice with legal weight).
-29. **O** Version 1.0: screenshots (SCREENSHOTS.md: iPhone medium and iPad 13-inch at least), description, keywords, promotional text, support URL (required; for example the About page), marketing URL (optional), copyright line. All in the owner's words.
-30. **O** Build: choose the TestFlight build from step 16 that passed section 4.
-31. **O** App Review Information: no sign-in required; the owner's contact fields; the notes from REVIEW-NOTES.md, edited. Version release: "Manually release this version" (so the website patch and the release can be timed).
-32. **O** Freeze content: new essays stay `held` in `app.json` until approval (plan, risk table).
-33. **O** Add for Review, then Submit for Review. Check: status "Waiting for Review".
+10. **Agent, waits W1 to W3.** Fix and retake the tiles listed in `SCREENSHOTS.md`. One tile in each set shows the words "Google Pixel phones", which guideline 2.3.10 does not allow.
+11. **Owner.** Approve the final iPhone and iPad sets.
+
+## App Store Connect, all by the owner
+
+12. Business > Agreements: nothing waits for acceptance.
+13. App Information: name, subtitle, category (Education, then Books), and content rights. The app shows 70 book covers and one redrawn figure from Apple, so the answer is Yes, it shows third-party content (`LISTING.md` 9 and 11).
+14. Age rating: the answers in `LISTING.md` 10. They give 13+.
+15. App Privacy: the policy address, then "No, we do not collect data from this app", then Publish (`APP-PRIVACY.md` A).
+16. Pricing and Availability: free; countries, without China mainland unless he has its permits; Macs with Apple silicon on; Apple Vision Pro off (`LISTING.md` 15).
+17. If the form asks for an answer under the EU Digital Services Act, only the owner can give it.
+18. Version 1.0: both picture sets, promotional text, description, keywords, support address, copyright (`LISTING.md`).
+19. Build: choose build N.
+20. App Review Information: sign-in not required; his name, phone (with + and the country code) and email; the notes from `REVIEW-NOTES.md`.
+21. Version release: Manual, so that the "Download the free app" links go live on the same day.
+22. Add for Review, then **Submit for Review**. The status reads "Waiting for Review".
+
+The website publishes no new page address and no first `app.json` while the review runs.
+
+Optional and not needed to submit: accessibility labels, iPhone Duo screenshots (required from April 2027), an app preview video, external TestFlight testers.
