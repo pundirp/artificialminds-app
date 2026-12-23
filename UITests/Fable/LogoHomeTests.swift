@@ -252,7 +252,8 @@ final class LogoHomeTests: XCTestCase {
         sleep(1)
         assertArrow("from a result")
         plain("bar-from-search")
-        // It goes and comes with the bar.
+        // It goes and comes with the bar. (With the iPad's column open the bar stays.)
+        if app.scrollViews["contents-list"].firstMatch.exists { app.buttons["Contents"].firstMatch.tap(); sleep(2) }
         for _ in 0..<2 {
             let f = app.webViews.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75))
             f.press(forDuration: 0.05, thenDragTo: f.withOffset(CGVector(dx: 0, dy: -300)), withVelocity: .slow, thenHoldForDuration: 0.3)
@@ -307,6 +308,24 @@ final class LogoHomeTests: XCTestCase {
         sleep(2)
         XCTAssertTrue(app.readerLogo.isHittable)
         XCTAssertFalse(arrow.exists, "the first article again, with the logo alone")
+    }
+
+    /// From Home's Continue reading strip one step back is Home: the logo alone.
+    func testNoArrowFromHomesStrip() {
+        homeLogo.tap()
+        let strip = app.buttons["continue-reading"].firstMatch
+        XCTAssertTrue(strip.wait(for: \.isHittable, toEqual: true, timeout: 8))
+        strip.tap()
+        waitShown()
+        XCTAssertTrue(app.readerLogo.isHittable)
+        XCTAssertFalse(arrow.exists, "from the strip: no arrow")
+        plain("bar-from-the-strip")
+        // Nor from the Menu's own list over Home, whose way back is Home.
+        app.readerSwipeBack()
+        XCTAssertTrue(app.readerLogo.waitForNonExistence(timeout: 8))
+        sleep(1)
+        openSecond("2b")
+        XCTAssertFalse(arrow.exists, "from the Menu over Home: no arrow")
     }
 
     func testArrowInAnExperiment() {

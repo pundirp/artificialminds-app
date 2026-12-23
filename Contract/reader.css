@@ -94,6 +94,17 @@ html, body { overflow-x: clip !important; }
   html[data-am-large] .cr.cr.cr.cr .cr-list a > span:last-child { min-width: min(100%, calc(var(--u) * 8)); }
 }
 .sp-end { margin-left: auto !important; }
+/* "Load more" is quiet (the owner, 23 December 2026): the small grey capitals of the dates on the cards, a chevron that
+   opens downward, right under the cards. A finger has 44 points; the words stand 13 under the last card. */
+.cr.cr.cr.cr .cr-load {
+  display: flex; align-items: center; justify-content: center; gap: .5em; min-height: 44px; margin: 0 auto; padding: 0 1.2em;
+  font-size: calc(var(--u) * .82); line-height: 1.35; font-variant-caps: small-caps; letter-spacing: .06em; color: var(--grey); text-decoration: none;
+}
+.cr.cr.cr.cr .cr-load::after {
+  content: ""; box-sizing: border-box; width: .5em; height: .5em; margin-top: -.2em;
+  border: solid currentColor; border-width: 0 1.2px 1.2px 0; transform: rotate(45deg);
+}
+.cr.cr.cr.cr.is-open .cr-load { display: none; }
 /* The website lifts a card under a mouse. A finger that scrolls the page over a card left it lifted. */
 @media (hover: none) {
   .cr.cr.cr.cr li a:hover { transform: none; }

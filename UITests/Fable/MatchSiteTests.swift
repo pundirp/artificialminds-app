@@ -257,6 +257,10 @@ final class MatchSiteTests: XCTestCase {
         let load = app.webViews.buttons["Load more"].firstMatch
         bring(load)
         shot("end-\(tag)-foot")
+        let lowest = app.webViews.links.allElementsBoundByIndex.map(\.frame).filter { $0.height > 60 && $0.maxY <= load.frame.midY }.map(\.maxY).max() ?? 0
+        say("\(tag) Load more \(load.frame), last card ends at \(lowest)")
+        XCTAssertGreaterThanOrEqual(load.frame.height, 44, "\(tag): a finger's size")
+        XCTAssertFalse(app.buttons["reader-back"].exists, "\(tag): opened over Home, no arrow")
         load.tap()
         sleep(2)
         p = page()
@@ -272,6 +276,15 @@ final class MatchSiteTests: XCTestCase {
         XCTAssertEqual(next["path"] as? String, "/" + leads, "\(tag): the card opens its article in the app")
         XCTAssertEqual(next["band"] as? Int, 0)
         shot("end-\(tag)-opened")
+        // The card's article stands over this one: an arrow leads back to it, and there the next step back is Home.
+        let arrow = app.buttons["reader-back"].firstMatch
+        XCTAssertTrue(arrow.exists && arrow.isHittable, "\(tag): the arrow over the second article")
+        arrow.tap()
+        sleep(3)
+        XCTAssertTrue(app.readerLogo.exists, "\(tag): the first article again")
+        XCTAssertFalse(arrow.exists, "\(tag): with no arrow, as the next step back is Home")
+        XCTAssertEqual(page()["path"] as? String, "/" + path)
+        shot("end-\(tag)-back")
     }
 
     func test3ContinueReadingInTwoArticles() {
