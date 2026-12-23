@@ -2,7 +2,7 @@
 
 Brought over from branch `submission/kit` on 23 December 2026 and checked against `main` cb65cb7. The name, subtitle, promotional text and description are the owner's approved copy, set character for character. Nobody edits them here. The claims were checked one by one in `Submission/COPY-FACTCHECK.md` on that branch. The rest of this file is a draft for the owner.
 
-The approved words still fit the app: five experiments, 99 pictures, seven artificial minds, no account, no ads. "Independent publication" is the one claim only the owner can confirm.
+The approved words still fit the app: five experiments, 99 pictures, eight artificial minds, no account, no ads. "Independent publication" is the one claim only the owner can confirm.
 
 ## 1. Name (approved)
 
@@ -56,7 +56,7 @@ STILL POINT GALLERY
 
 Can an artificial mind make art that quiets a human mind?
 
-Seven artificial minds were given a deceptively simple question. What would make someone stop and look?
+Eight artificial minds were given a deceptively simple question. What would make someone stop and look?
 
 Still Point brings together ninety-nine original works of art, selected from the many hundreds created in pursuit of an answer. The collection is an exploration of stillness, of the fleeting moment between seeing something and giving it a name.
 

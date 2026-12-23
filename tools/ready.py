@@ -11,6 +11,8 @@ tested is the commit that main becomes. A new merge commit made afterwards is re
 Both steps print the "looser than main" list: every test, check, row and limit that the branch weakened
 (Tests/pipeline/looser.py). When it is not empty, a second agent who did not write the branch reads each line, and
 --read-by puts that agent's name into the merge commit. Without a name `prepare` prints the list and makes nothing.
+A loss that was accepted until a day (Tests/pipeline/accepted-losses.json) is printed above the list once that day has
+passed. It stops nothing.
 
 It asks GitHub with gh and fetches with git. It pushes nothing and changes no file: it prints the lines to push. Exit
 status 0 for prepared or READY, 1 for a no, 2 when it could not find out.
@@ -88,7 +90,8 @@ def ready_name(branch):
 
 
 def list_lines(made, main):
-    return ["", f"Looser than main {main[:8]}: {len(made)} line(s). A second agent reads them:" if made else "nothing made looser"] + ["  " + x for x in made]
+    late = looser.overdue(looser.FolderTree(ROOT))
+    return [""] * bool(late) + late + ["", f"Looser than main {main[:8]}: {len(made)} line(s). A second agent reads them:" if made else "nothing made looser"] + ["  " + x for x in made]
 
 
 def signed(message):

@@ -15,6 +15,7 @@ jobs:
   unit:
     runs-on: ubuntu-24.04
     steps:
+      - run: echo "AM_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - run: python3 tools/test.py quick --kind unit
       - run: python3 tools/test.py quick --kind check
       - run: python3 tools/test.py quick --kind pages
@@ -323,6 +324,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - run: python3 Tests/gate/join_main.py --join x
+      - run: echo "AM_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - run: python3 tools/test.py gate --kind pages
   leaks:
     needs: [mac, sizes]
@@ -368,6 +370,25 @@ jobs:
             with self.subTest(words):
                 self.gate(old, new)
                 self.assertBreaks("gate-workflow", words)
+
+    def test_a_slow_test_cannot_hide_before_the_clock(self):
+        clock = '      - run: echo "AM_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"\n'
+        npm = "      - name: Playwright\n        run: npm ci --no-audit --no-fund\n"
+        limit = "        timeout-minutes: 3\n"
+        for before, words in (("      - run: python3 Tests/a/slow.py\n", "its time would not count"),
+                              (npm.replace("no-fund", "no-fund && node slow.js") + limit, "its time would not count: Playwright"),
+                              ("      - uses: someone/slow@v1\n", "no known install step: someone/slow@v1"),
+                              (npm, "an install step has a limit of its own")):
+            with self.subTest(words):
+                self.put(".github/workflows/quick.yml", QUICK.replace(clock, before + clock))
+                self.assertBreaks("quick-workflow", "(unit)", words)
+        self.put(".github/workflows/quick.yml", QUICK.replace(clock, npm + limit + clock))
+        self.assertEqual(self.breaks(), [])
+        self.put(".github/workflows/quick.yml", QUICK.replace(clock, ""))
+        self.assertBreaks("quick-workflow", "(unit)", "no clock starts before its tests")
+        self.put(".github/workflows/quick.yml", QUICK)
+        self.gate(clock, "      - run: node slow.js\n" + clock)
+        self.assertBreaks("gate-workflow", "(sizes)", "its time would not count")
 
     def test_the_tries_of_the_gate_are_two(self):
         self.gate()

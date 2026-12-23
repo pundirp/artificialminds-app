@@ -84,9 +84,11 @@ jobs:
           key: webkit-ubuntu-24.04-${{ hashFiles('Tests/pages/package-lock.json') }}
       - name: Playwright
         working-directory: Tests/pages
+        timeout-minutes: 3
         run: npm ci --no-audit --no-fund
       - name: WebKit
         working-directory: Tests/pages
+        timeout-minutes: 5
         run: npx playwright install webkit
       - name: The system libraries WebKit needs
         working-directory: Tests/pages

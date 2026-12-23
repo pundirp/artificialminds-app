@@ -117,12 +117,11 @@ struct ReadingBar: View {
     }
 }
 
-/// The Menu (the owner, 22 December 2026): Search with Settings and Close beside it, Back to top over an article, then
-/// the twelve articles as plain rows, then the site map and About.
+/// The Menu (the owner, 22 and 23 December 2026): Search with Settings and Close beside it, Back to top over an article,
+/// then the twelve articles as the website's cards, then the site map and About in one line, as on the website.
 private struct ReadingMenu: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.dynamicTypeSize) private var size
     var current: String?
     var searching: Bool
     var overReader: Bool
@@ -137,12 +136,10 @@ private struct ReadingMenu: View {
     @State private var submitted = false
     @FocusState private var focus: Bool
     @State private var drag = DragGuard()
-    /// The list's height and the foot of the open article's row in it, for the one scroll to that row as the Menu opens.
-    @State private var listHeight: CGFloat?
+    /// The list's size and the foot of the open article's card in it, for the one scroll to that card as the Menu opens.
+    @State private var list: CGSize?
     @State private var currentFoot: CGFloat?
     @State private var placed = false
-    /// The numbers' column, wider as the text grows.
-    @ScaledMetric(relativeTo: .body) private var numberWidth: CGFloat = 26
 
     var body: some View {
         if resultsVisible {
@@ -191,7 +188,7 @@ private struct ReadingMenu: View {
                     InkIcon("am-close", size: 20).foregroundStyle(Theme.red).frame(width: 44, height: 44).contentShape(Rectangle())
                 }.accessibilityLabel(Words.close)
             }.padding(.top, 12)
-            // Over the list, not in it: the list opens at the open article's row, and this one stays in view.
+            // Over the list, not in it: the list opens at the open article's card, and this one stays in view.
             if overReader { row("am-back-short", Words.backToTop, id: "menu-top", turned: 90, action: toTop) }
             ScrollViewReader { proxy in
             ScrollView {
@@ -212,26 +209,30 @@ private struct ReadingMenu: View {
                                     .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
                             }.accessibilityIdentifier("menu-full-search")
                         }
-                    } else {
-                        Text(Words.articles).font(Theme.serif(15, relativeTo: .footnote)).foregroundStyle(Theme.grey)
-                            .padding(.top, 8).padding(.bottom, 6)
-                            .accessibilityAddTraits(.isHeader).accessibilityIdentifier("menu-heading")
-                        ForEach(Array(pages.enumerated()), id: \.element.id) { index, page in
-                            article(page, index + 1)
-                        }
+                    } else if let list {
+                        MenuCards(pages: pages, current: current, width: list.width, drag: drag,
+                                  currentFoot: { if !placed { currentFoot = $0 } }, select: select).padding(.top, 8)
                     }
-                    VStack(alignment: .leading, spacing: 0) {
-                        if !map || !filter.isEmpty {
-                            row("am-site-map", "Full site map", id: "menu-map") { focus = false; map = true; query = "" }
-                        }
-                        if showAbout {
-                            row("am-about", about, id: "menu-about") { select(SiteURL.root.appendingPathComponent("about/about.html")) }
+                    let mapLink = { row("am-site-map", "Full site map", id: "menu-map", foot: true) { focus = false; map = true; query = "" } }
+                    let aboutLink = { row("am-about", about, id: "menu-about", foot: true) { select(SiteURL.root.appendingPathComponent("about/about.html")) } }
+                    Group {
+                        if !map && filter.isEmpty {
+                            // In one line, and one under the other where the text is too large for that.
+                            ViewThatFits(in: .horizontal) {
+                                HStack(spacing: 24) { mapLink(); aboutLink() }.fixedSize()
+                                VStack(alignment: .leading, spacing: 0) { mapLink(); aboutLink() }
+                            }
+                        } else {
+                            VStack(alignment: .leading, spacing: 0) {
+                                if !filter.isEmpty { mapLink() }
+                                if showAbout { aboutLink() }
+                            }
                         }
                     }.padding(.vertical, 14)
                 }.frame(maxWidth: .infinity, alignment: .leading).watchesDrags(drag)
             }.scrollDismissesKeyboard(.interactively)
                 .coordinateSpace(.named("menu-list"))
-                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { listHeight = $0; showCurrent(proxy) }
+                .onGeometryChange(for: CGSize.self) { $0.size } action: { list = $0; showCurrent(proxy) }
                 .onChange(of: currentFoot) { showCurrent(proxy) }
                 .id("\(map) \(filter)")
             }
@@ -240,59 +241,23 @@ private struct ReadingMenu: View {
             .onAppear { focus = searching }
     }
 
-    /// Once, as the Menu opens: the open article's row comes into view where the first screen does not reach it.
+    /// Once, as the Menu opens: the open article's card comes into view where the first screen does not reach it.
     private func showCurrent(_ proxy: ScrollViewProxy) {
-        guard !placed, let current, let listHeight, let currentFoot, listHeight > 0 else { return }
+        guard !placed, let current, let list, let currentFoot, list.height > 0 else { return }
         placed = true
-        if currentFoot > listHeight { proxy.scrollTo(current, anchor: .center) }
+        if currentFoot > list.height { proxy.scrollTo(current, anchor: .center) }
     }
 
-    /// A row with an icon: Back to top, Full site map, About.
-    private func row(_ icon: String, _ name: String, id: String, turned: Double = 0, action: @escaping () -> Void) -> some View {
+    /// A row with an icon: Back to top, and at the foot, smaller and grey as on the website, Full site map and About.
+    private func row(_ icon: String, _ name: String, id: String, turned: Double = 0, foot: Bool = false, action: @escaping () -> Void) -> some View {
         Button { drag.tap(action) } label: {
-            HStack(spacing: 12) {
+            HStack(spacing: foot ? 8 : 12) {
                 InkIcon(icon, size: 20).rotationEffect(.degrees(turned)).opacity(0.62)
                 Text(name).multilineTextAlignment(.leading)
             }
-            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
+            .font(Theme.serif(foot ? 14 : 17)).foregroundStyle(foot ? Theme.grey : Theme.ink)
+            .frame(maxWidth: foot ? nil : .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
         }.accessibilityLabel(name).accessibilityIdentifier(id)
-    }
-
-    /// One article: its drawing on the paper, its number and its title. The open one has a black number, where the
-    /// others are grey, and a small dot at the right.
-    private func article(_ page: Piece, _ number: Int) -> some View {
-        let active = current == page.id
-        let count = Text(String(number)).font(Theme.serif(20).monospacedDigit()).foregroundStyle(active ? Theme.ink : Theme.grey)
-        let title = Text(page.title).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
-            .frame(maxWidth: .infinity, alignment: .leading)
-        let dot = Circle().fill(Theme.ink).frame(width: 9, height: 9).padding(.trailing, 4).accessibilityHidden(true)
-        return Button { drag.tap { select(page.url) } } label: {
-            Group {
-                if size.isAccessibilitySize {
-                    // The number over the title, which then has the row's whole width: beside it, "Transformer" broke.
-                    VStack(alignment: .leading, spacing: 0) {
-                        HStack(spacing: 12) { count; Spacer(minLength: 0); if active { dot } }
-                        title
-                    }
-                } else {
-                    HStack(spacing: 12) {
-                        Group {
-                            if let picture = page.listPicture {
-                                StoredImage(url: picture.url, tint: .clear, contentMode: .fit, alt: "")
-                            } else {
-                                Color.clear
-                            }
-                        }.frame(width: 96, height: 64)
-                        count.frame(minWidth: numberWidth, alignment: .trailing)
-                        title
-                        if active { dot }
-                    }
-                }
-            }.padding(.vertical, 6).frame(minHeight: size.isAccessibilitySize ? 44 : 76).contentShape(Rectangle())
-        }
-        .accessibilityLabel(Text("\(number), \(page.title)"))
-        .accessibilityAddTraits(active ? .isSelected : []).accessibilityIdentifier("tile-" + page.id)
-        .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named("menu-list")).maxY } action: { if active { currentFoot = $0 } }
     }
 }
 

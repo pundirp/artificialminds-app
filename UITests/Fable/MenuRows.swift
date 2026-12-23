@@ -1,14 +1,14 @@
 import XCTest
 
 /// The Menu as the tests reach it. Since 23 December 2026 it is a list: Settings and Close beside the search field, the
-/// articles, and "Full site map" and "About Artificial Minds" as its last rows, under the first screen on every phone.
+/// articles, and "Full site map" and "About Artificial Minds" after them, under the first screen on every phone.
 extension XCUIApplication {
     /// Drags the Menu's list, from its middle, until `row` can be tapped. The Menu must be up.
     func bringMenuRow(_ row: XCUIElement) {
         let field = textFields.firstMatch, settings = buttons["menu-settings"].firstMatch
         _ = settings.waitForExistence(timeout: 10)
         let w = windows.firstMatch
-        for _ in 0..<14 {
+        for _ in 0..<40 {   // at the largest text the twelve cards stand one under the other, about ten screens
             // On an iPad the sheet is a card about 660 points tall, which moves up while the keyboard shows.
             let top = field.frame.minY - 12
             let sheet = w.frame.width > 600 ? min(w.frame.maxY - top, top + 640) : w.frame.maxY
