@@ -152,6 +152,10 @@ if requests or (os.path.isdir(SRC) and os.path.exists(PW)):
 else:
     sys.exit("bundle-pages: the crawl needs the site copy and Playwright (PLAYWRIGHT_INDEX)")
 
+# The app's own cards draw these: every essay's menu drawing, under the address the app asks for.
+for path in DRAWINGS:
+    if SITE + path not in pages: keep(SITE + path, get(SITE + path))
+
 # The existing native Gallery disclosure uses only published words from this page.
 intro = get(SITE + "stillpoint/stillpoint.html").decode("utf-8")
 def plain(fragment):
