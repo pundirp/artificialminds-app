@@ -24,7 +24,7 @@ import check_rules
 SWIFT = ("UITests/", "AMCore/Tests/")
 # The programs and lists that judge everything else. A change here is listed whatever it is: read it.
 JUDGES = re.compile(r"^(\.github/workflows/(?!testflight|asc-status).*|tools/(test|ready|plant)\.py|Tests/pipeline/(?!test_).*\.py|Tests/gate/.*"
-                    r"|Tests/(pages|link|words|site)/.*\.(py|mjs|js)|Tests/site/(truth|waiting)\.json|tools/(check-pages|check-privacy|sync-index-words)\.py|tools/page-hooks\.json"
+                    r"|Tests/(pages|link|words|site)/.*\.(py|mjs|js)|Tests/site/truth\.json|tools/(check-pages|check-privacy|sync-index-words)\.py|tools/page-hooks\.json"
                     r"|Testing/isolated/.*|UITests/Finger/.*|Tests/plants/.*)$")
 ASSIGNS = re.compile(r"^(?!(?:if|guard|for|while|return|switch|case|else)\b)(?:(?:let|var) +)?\(?(\w[\w.]*)[^=<>!\"(]*[-+*]?(?<![=<>!])=(?!=)")
 ACCEPTED = "Tests/pipeline/accepted-losses.json"
@@ -201,6 +201,8 @@ def rows_added(old, new, path, key, word, same):
 
 def lists(old, new):
     out = rows_added(old, new, "Tests/pages/known-faults.json", "faults", "a known fault", ("check", "page", "kind", "where", "words", "width"))
+    out += rows_added(old, new, "Tests/site/known-faults.json", "faults", "a known fault of the website", ("id", "page", "key", "by", "widths", "engines"))
+    out += rows_added(old, new, "Tests/site/waiting.json", "waiting", "words of the website that may stay out of sight", ("page", "where", "above", "below"))
     out += rows_added(old, new, "Tests/pipeline/known-exceptions.json", "exceptions", "a known break of a rule", ("rule", "file", "where", "line"))
     out += rows_added(old, new, "Tests/pipeline/flaky-cleared.json", "cleared", "a flaky test forgiven", ("id",))
     out += rows_added(old, new, "Tests/words/words.json", "known", "a known word", ("place", "term"))

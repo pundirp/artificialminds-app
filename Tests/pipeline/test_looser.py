@@ -234,6 +234,12 @@ class Looser(unittest.TestCase):
         t.json("Tests/pages/known-faults.json", lambda d: d[0]["by"].update({k: v + 5 for k, v in d[0]["by"].items()}))
         self.assertListed(t, "grew at ", lines=1)
 
+    def test_a_known_fault_of_the_website_that_reaches_further(self):
+        t = Changed()
+        t.json("Tests/site/known-faults.json", lambda d: d.append({**d[0], "key": "CUT another", "says": "waits"}))
+        t.json("Tests/site/waiting.json", lambda d: d.append({"page": "*", "where": "main", "until": "x", "test": "site-menu"}))
+        self.assertListed(t, "a known fault of the website added: ", "words of the website that may stay out of sight added: *, main", lines=2)
+
     def test_the_judge_itself(self):
         t = Changed()
         t.swap(".github/workflows/gate.yml", "[main, ", "[")
