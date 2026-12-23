@@ -8,9 +8,9 @@ final class LinksTests: FingerCase {
         let link = app.webViews.links.matching(NSPredicate(format: "label CONTAINS %@", Essay.finch.title)).firstMatch
         let what = "the link to \(Essay.finch.title)"
         bring(link, what)
-        let stood = atRest(link), first = lastLoaded
+        let stood = atRest(link)
         tapLink(link, what)
-        pageShown(.finch, after: first)
+        pageShown(.finch)
         goBack()
         appears(link, what + ", after a swipe back")
         until(what + " can be reached again") { isInReach(link) }

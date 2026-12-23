@@ -6,12 +6,12 @@ extension FingerCase {
     static let site = "https://artificial-minds.org/"
 
     struct Essay {
-        let id: String, title: String, file: String
-        static let law = Essay(id: "2b", title: "Artificial Minds and the Law", file: "artificial-minds-and-the-law.html")
-        static let toddler = Essay(id: "3", title: "Who Learns Faster, a Toddler or a Chatbot?", file: "who-learns-faster-a-toddler-or-a-chatbot.html")
-        static let likelyStory = Essay(id: "4", title: "A Likely Story", file: "a-likely-story.html")
-        static let talkingMachine = Essay(id: "5", title: "A Talking Machine of Your Own", file: "a-talking-machine-of-your-own.html")
-        static let finch = Essay(id: "6a", title: "Who Killed Aldous Finch?", file: "who-killed-aldous-finch.html")
+        let id: String, title: String
+        static let law = Essay(id: "2b", title: "Artificial Minds and the Law")
+        static let toddler = Essay(id: "3", title: "Who Learns Faster, a Toddler or a Chatbot?")
+        static let likelyStory = Essay(id: "4", title: "A Likely Story")
+        static let talkingMachine = Essay(id: "5", title: "A Talking Machine of Your Own")
+        static let finch = Essay(id: "6a", title: "Who Killed Aldous Finch?")
     }
 
     // MARK: Tabs and lists
@@ -51,20 +51,18 @@ extension FingerCase {
 
     // MARK: Pages
 
-    /// The trace's newest "this page has loaded" line, which names the page.
-    var lastLoaded: String {
-        let tails = app.staticTexts.matching(identifier: "reader-trace-tail").allElementsBoundByIndex
-        return tails.last?.label.split(separator: "\n").last { $0.contains("finished: ") }.map(String.init) ?? ""
+    /// Whether the page in front is this essay, by its own first words: the page sets its title there, in one line or two.
+    func isPage(_ essay: Essay) -> Bool {
+        func plain(_ s: String) -> String { String(s.lowercased().unicodeScalars.filter { CharacterSet.alphanumerics.contains($0) }) }
+        let words = pageItems().filter { $0.type == .staticText && !$0.label.isEmpty }.prefix(10).map(\.label)
+        return plain(words.joined()).contains(plain(essay.title))
     }
 
-    /// The page of this essay is drawn, by a line newer than `old` when another page was up before.
-    func pageShown(_ essay: Essay, after old: String = "", file: StaticString = #filePath, line: UInt = #line) {
+    /// The page of this essay is drawn, and no other.
+    func pageShown(_ essay: Essay, file: StaticString = #filePath, line: UInt = #line) {
         let shown = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'state: shown'")).firstMatch
         appears(shown, "\(essay.title), its page", within: 40, file: file, line: line)
-        until("the page that opens is \(essay.title)", within: 25, file: file, line: line) {
-            let now = lastLoaded
-            return now != old && now.contains("/" + essay.file)
-        }
+        until("the page that opens is \(essay.title)", within: 25, file: file, line: line) { isPage(essay) }
         usleep(600_000)                      // the cover fades over the page
     }
 

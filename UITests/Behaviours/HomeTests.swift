@@ -31,12 +31,11 @@ final class HomeTests: FingerCase {
         bring(read, "the open card's Read")
         tap(read, "the open card's Read")
         pageShown(.talkingMachine)
-        let first = lastLoaded
         let list = openMenu()
         let tile = app.buttons["tile-" + Essay.law.id].firstMatch
         bring(tile, "the Menu's tile of the second article", in: list)
         tap(tile, "the Menu's tile of the second article")
-        pageShown(.law, after: first)
+        pageShown(.law)
 
         showTheBar()
         tap(app.readerLogo, "the logo in the reader's bar")
