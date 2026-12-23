@@ -20,11 +20,17 @@ final class HomeSearchTests: XCTestCase {
             field.typeText(phrase + "\n")
             let result = app.buttons.matching(identifier: "search-row")
                 .matching(NSPredicate(format: "label CONTAINS[c] %@", phrase)).firstMatch
-            // The list draws its rows as they come near: on a small phone the Home page's row is some way down.
+            // The Home page stands after all the articles.
             XCTAssertTrue(app.buttons.matching(identifier: "search-row").firstMatch.waitForExistence(timeout: 10))
-            for _ in 0..<12 where !(result.exists && result.isHittable) { app.swipeUp(velocity: .slow) }
-            XCTAssertTrue(result.exists)
-            result.tap()
+            // About has one of the two sentences as well: the Home page's row is the last.
+            let home = app.buttons.matching(identifier: "search-group").matching(NSPredicate(format: "label == 'Artificial Minds'")).firstMatch
+            for _ in 0..<60 where !(home.exists && home.isHittable) { app.swipeUp(velocity: .slow) }
+            XCTAssertTrue(home.exists)
+            app.swipeUp(velocity: .slow)
+            let own = app.buttons.matching(identifier: "search-row")
+                .matching(NSPredicate(format: "label CONTAINS[c] %@", phrase)).allElementsBoundByIndex.max { $0.frame.minY < $1.frame.minY }
+            XCTAssertNotNil(own)
+            own?.tap()
             XCTAssertTrue(field.waitForNonExistence(timeout: 10))
             let paragraph = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", phrase)).firstMatch
             XCTAssertTrue(paragraph.waitForExistence(timeout: 10))
