@@ -1,0 +1,19 @@
+name: Scratch Swift
+on:
+  push:
+    branches: ['fable/harden-scratch']
+permissions:
+  contents: read
+jobs:
+  swift:
+    runs-on: ubuntu-24.04
+    container: swift:6.4.3-noble
+    timeout-minutes: 10
+    defaults: {run: {shell: bash}}
+    steps:
+      - run: apt-get update -qq && apt-get install -y -qq python3 git >/dev/null
+      - uses: actions/checkout@v7
+      - run: find UITests App Widget -name '*.swift' -print0 | xargs -0 swiftc -frontend -parse
+      - run: |
+          python3 tools/plant.py --in-place all --lists /tmp/lists
+          find UITests App Widget AMCore/Sources -name '*.swift' -print0 | xargs -0 swiftc -frontend -parse
