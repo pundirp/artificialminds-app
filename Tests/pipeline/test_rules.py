@@ -7,7 +7,10 @@ import unittest
 import check_rules
 
 QUICK = """name: Quick
-on: push
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
 jobs:
   unit:
     runs-on: ubuntu-24.04
@@ -15,6 +18,11 @@ jobs:
       - run: python3 tools/test.py quick --kind unit
       - run: python3 tools/test.py quick --kind check
       - run: python3 tools/test.py quick --kind pages
+  last:
+    needs: [unit]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    steps:
       - run: python3 tools/test.py quick --combine parts
 """
 ROW = {"id": "a", "name": "a", "area": "a", "levels": ["quick"], "devices": [], "kind": "check", "run": ["true"],
@@ -27,10 +35,13 @@ class Rules(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.root = folder.name
         self.exceptions = []
+        self.pinned = False
         self.put(".github/workflows/quick.yml", QUICK)
         self.put("tools/test.py", "")
         self.put("Tests/a/test_a.py", "")
         self.register(ROW)
+        self.require(a=1)
+        self.pinned = False
         self.put(check_rules.OLD_LIST, "OldTests\n")
         self.put("UITests/OldTests.swift", "final class OldTests: XCTestCase {\n    func testOld() {}\n}\n")
 
@@ -41,7 +52,14 @@ class Rules(unittest.TestCase):
             f.write(text)
 
     def register(self, *rows, **more):
-        self.put("Tests/REGISTER.json", json.dumps({"rows": rows, **more}))
+        self.put("Tests/REGISTER.json", json.dumps({"rows": rows, "levels": {"quick": {"budget_seconds": 300}}, **more}))
+        if len(rows) > 1 and not self.pinned:                      # tests of other rules: the list follows the register
+            self.require(**{r["id"]: 1 for r in rows})
+            self.pinned = False
+
+    def require(self, **rows):
+        self.pinned = True
+        self.put("Tests/pipeline/required-quick.json", json.dumps({"budget_seconds": 300, "rows": rows}))
 
     def breaks(self):
         self.put(check_rules.EXCEPTIONS, json.dumps({"exceptions": self.exceptions}))
@@ -73,7 +91,7 @@ class Rules(unittest.TestCase):
 
     def test_a_known_one_passes_once_and_not_twice(self):
         self.exceptions = [{"rule": "continue-on-error", "file": ".github/workflows/new.yml", "where": "Loose step",
-                            "reason": "old", "date": "2026-12-22"}]
+                            "line": "continue-on-error: true", "reason": "old", "date": "2026-12-22"}]
         self.put(".github/workflows/new.yml", self.LOOSE)
         self.assertEqual(self.breaks(), [])
         step = self.LOOSE[self.LOOSE.index("      - name"):]
@@ -84,43 +102,129 @@ class Rules(unittest.TestCase):
         self.exceptions = [{"rule": "x", "file": "x", "where": "x", "reason": "", "date": "2026-12-22"}]
         self.assertBreaks("known-exceptions", "reason")
 
-    # the app's screen tests on GitHub's Macs
-    def mac(self, runs_on, run):
+    def test_a_known_one_that_grows_is_new(self):
+        step = self.LOOSE.replace("true", "${{ matrix.device == 'duo' }}")
+        self.exceptions = [{"rule": "continue-on-error", "file": ".github/workflows/new.yml", "where": "Loose step",
+                            "line": "continue-on-error: ${{ matrix.device == 'duo' }}", "reason": "old", "date": "2026-12-22"}]
+        self.put(".github/workflows/new.yml", step)
+        self.assertEqual(self.breaks(), [])
+        self.put(".github/workflows/new.yml", self.LOOSE)
+        self.assertBreaks("continue-on-error", "[continue-on-error: true]")
+        self.put(".github/workflows/new.yml", step.replace("Loose step", "Another step"))
+        self.assertBreaks("continue-on-error", "Another step")
+
+    # GitHub's Macs
+    def mac(self, runs_on, run="swift build"):
         self.put(".github/workflows/new.yml", f"jobs:\n  mac:\n    runs-on: {runs_on}\n    steps:\n      - run: {run}\n")
 
-    def test_screen_tests_on_a_hosted_mac(self):
-        for label in ("macos-26", "xcode-27", "[macos-latest]", "\n      - xcode-27"):
-            with self.subTest(label):
-                self.mac(label, "xcodebuild test -only-testing:ArtificialMindsUITests/A")
-                self.assertBreaks("screen-tests-on-hosted-mac", "(mac)")
+    def test_a_hosted_mac_whatever_it_runs(self):
+        for label in ("macos-26", "macOS-Latest", "xcode-27", "[macos-latest]", "\n      - xcode-27", '"macos-26-xlarge"'):
+            for run in ("xcodebuild test", "sh tools/some-script.sh"):
+                with self.subTest(label + run):
+                    self.mac(label, run)
+                    self.assertBreaks("hosted-mac", "(mac)")
 
-    def test_the_gate_on_a_hosted_mac(self):
-        self.mac("xcode-27", "python3 tools/test.py gate")
-        self.assertBreaks("screen-tests-on-hosted-mac")
+    def test_a_hosted_mac_in_a_file_with_deeper_steps(self):
+        self.put(".github/workflows/new.yml", "jobs:\n    mac:\n        runs-on: macos-26\n        steps:\n            - run: x\n")
+        self.assertBreaks("hosted-mac", "(mac)")
 
     def test_a_hosted_mac_named_by_the_matrix(self):
         self.put(".github/workflows/new.yml", "jobs:\n  mac:\n    runs-on: ${{ matrix.on }}\n    strategy:\n      matrix:\n"
-                 "        on: [xcode-27]\n    steps:\n      - run: |\n          xcrun simctl boot x\n          xcodebuild \\\n            test-without-building\n")
-        self.assertBreaks("screen-tests-on-hosted-mac")
+                 "        on: [xcode-27]\n    steps:\n      - run: x\n")
+        self.assertBreaks("hosted-mac")
 
-    def test_the_owners_mac_and_the_mac_app_are_fine(self):
-        self.mac("[self-hosted, pundir-mac]", "xcodebuild test -only-testing:ArtificialMindsUITests/A")
+    def test_a_machine_that_cannot_be_read(self):
+        for on in ("${{ inputs.machine }}", "${{ fromJSON(needs.plan.outputs.on) }}"):
+            with self.subTest(on):
+                self.mac(on)
+                self.assertBreaks("hosted-mac", "cannot be read")
+        self.put(".github/workflows/new.yml", "jobs:\n  x:\n    runs-on: ${{ matrix.on }}\n    strategy:\n"
+                 "      matrix: ${{ fromJSON(needs.plan.outputs.m) }}\n    steps:\n      - run: x\n")
+        self.assertBreaks("hosted-mac", "cannot be read")
+
+    def test_quick_itself_on_a_hosted_mac(self):
+        self.put(".github/workflows/quick.yml", QUICK.replace("ubuntu-24.04", "macos-26", 1))
+        self.assertBreaks("hosted-mac", "(unit)")
+
+    def test_a_machine_of_ones_own_is_fine_and_a_hosted_one_can_be_allowed(self):
+        self.mac("[self-hosted, example-mac]", "xcodebuild test -only-testing:ArtificialMindsUITests/A")
         self.assertEqual(self.breaks(), [])
-        self.mac("macos-26", "swift run walk")
+        self.mac("macos-26")
+        self.exceptions = [{"rule": "hosted-mac", "file": ".github/workflows/new.yml", "where": "mac",
+                            "line": "runs-on: macos-26", "reason": "the Mac app", "date": "2026-12-23"}]
         self.assertEqual(self.breaks(), [])
 
     # quick.yml
+    def quick(self, old, new):
+        self.assertIn(old, QUICK)
+        self.put(".github/workflows/quick.yml", QUICK.replace(old, new))
+
     def test_quick_leaves_out_a_kind(self):
-        self.put(".github/workflows/quick.yml", QUICK.replace("--kind pages", "--kind unit"))
-        self.assertBreaks("quick-runs-every-kind", "pages")
+        self.quick("--kind pages", "--kind unit")
+        self.assertBreaks("quick-workflow", "pages")
 
     def test_quick_never_joins_the_summaries(self):
-        self.put(".github/workflows/quick.yml", QUICK.replace("--combine", "--list"))
-        self.assertBreaks("quick-runs-every-kind", "joins")
+        self.quick("--combine", "--list")
+        self.assertIn("joins", " ".join(self.breaks()))
+
+    def test_quick_leaves_out_a_push(self):
+        self.quick("['**']", "['main']")
+        self.assertBreaks("quick-workflow", "every push")
+        self.quick("    branches: ['**']\n", "    branches: ['**']\n    paths: ['App/**']\n")
+        self.assertBreaks("quick-workflow", "no filter")
+        self.quick("  workflow_dispatch:\n", "  workflow_dispatch:\n  pull_request:\n")
+        self.assertBreaks("quick-workflow", "pull_request")
+
+    def test_quicks_last_job_is_silent(self):
+        for new in ("if: false", "if: ${{ success() }}"):
+            self.quick("if: ${{ !cancelled() }}", new)
+            self.assertIn("the last job must have", " ".join(self.breaks()))
+        self.quick("needs: [unit]", "needs: []")
+        self.assertBreaks("quick-workflow", "does not wait for the job unit")
+
+    def test_quick_may_leave_out_a_step(self):
+        self.quick("      - run: python3 tools/test.py quick --kind check\n",
+                   "      - run: python3 tools/test.py quick --kind check\n        if: ${{ github.actor == 'x' }}\n")
+        self.assertBreaks("quick-workflow", "left out")
+
+    def test_a_workflow_swallows_a_failure(self):
+        for after in (" || true", "; true", " | tee x", " && echo"):
+            with self.subTest(after):
+                self.quick("--combine parts", "--combine parts" + after)
+                self.assertBreaks("plain-runs")
 
     def test_a_workflow_passes_over_missing_swift(self):
-        self.put(".github/workflows/quick.yml", QUICK.replace("--kind unit", "--kind unit --allow-missing-toolchain"))
-        self.assertBreaks("quick-runs-every-kind", "developer")
+        self.quick("--kind unit", "--kind unit --allow-missing-toolchain")
+        self.assertBreaks("plain-runs", "developer")
+
+    # what quick must hold
+    def test_a_quick_row_that_leaves(self):
+        other = {**ROW, "id": "b", "tests": ["Tests/a/test_b.py"]}
+        self.put("Tests/a/test_b.py", "")
+        self.require(a=1, b=1)
+        self.register(ROW, other)
+        self.assertEqual(self.breaks(), [])
+        self.register(ROW, {**other, "levels": ["gate"]})
+        self.assertBreaks("required-quick", "b: the quick check must hold")
+        self.put("Tests/a/test_b.py", "")
+        self.register(ROW, helpers={"Tests/a/test_b.py": "x"})
+        self.assertBreaks("required-quick", "b: the quick check must hold")
+
+    def test_a_quick_row_that_shrinks_and_one_that_is_not_listed(self):
+        self.require(a=158)
+        self.assertBreaks("required-quick", "at least 158")
+        self.require(c=1)
+        self.assertEqual(len(self.breaks()), 2)
+
+    def test_a_budget_that_grows(self):
+        self.put("Tests/REGISTER.json", json.dumps({"rows": [ROW], "levels": {"quick": {"budget_seconds": 3000}}}))
+        self.assertBreaks("required-quick", "300 seconds")
+
+    def test_a_test_that_calls_an_outside_host(self):
+        for line in ("import urllib." + "request", "await fet" + "ch('https://example.org')", "cu" + "rl https://example.org"):
+            with self.subTest(line):
+                self.put("Tests/a/test_a.py", line + "\n")
+                self.assertBreaks("no-network", "line 1")
 
     # the register
     def test_a_file_with_no_row(self):
@@ -128,8 +232,11 @@ class Rules(unittest.TestCase):
         self.assertBreaks("register", "test_b.py", "no row")
 
     def test_a_check_tool_with_no_row(self):
-        self.put("tools/check-new.py", "")
-        self.assertBreaks("register", "check-new.py", "no row")
+        for path in ("tools/check-new.py", "tools/test_new.py", "Testing/new/check.py"):
+            with self.subTest(path):
+                self.put(path, "")
+                self.assertBreaks("register", path, "no row")
+                os.remove(os.path.join(self.root, path))
 
     def test_a_helper_needs_a_reason(self):
         self.put("Tests/a/lib.py", "")
@@ -170,6 +277,8 @@ class Rules(unittest.TestCase):
     def test_a_new_old_style_class(self):
         self.put("UITests/More/NewTests.swift", "final class NewTests: OldTests {\n    func testX() {}\n}\n")
         self.assertBreaks("old-screen-tests", "NewTests")
+        self.put("UITests/More/NewTests.swift", "@available(iOS 17, *) @MainActor final class NewTests: XCTestCase {}\n")
+        self.assertBreaks("old-screen-tests", "NewTests")
 
     # skips
     def test_skips_without_a_reason(self):
@@ -186,7 +295,7 @@ class Rules(unittest.TestCase):
 
     # what stands in the files
     def test_a_long_dash(self):
-        for path in ("Tests/a/test_a.py", "tools/test.py", ".github/workflows/new.yml"):
+        for path in ("Tests/a/test_a.py", "tools/test.py", ".github/workflows/new.yml", "UITests/Behaviours/Base.swift"):
             with self.subTest(path):
                 self.put(path, "a \u2014 b\n")
                 self.assertBreaks("long-dash", path)
@@ -197,6 +306,12 @@ class Rules(unittest.TestCase):
             with self.subTest(text):
                 self.put("Tests/a/test_a.py", f"x = '{text}'\n")
                 self.assertBreaks("home-folder", "line 1")
+        self.put("Tests/a/test_a.py", "")
+        for path in ("tools/test.py", "UITests/Behaviours/Base.swift", ".github/workflows/new.yml"):
+            with self.subTest(path):
+                self.put(path, "// /" + "Users/someone\n")
+                self.assertBreaks("home-folder", path)
+                self.put(path, "")
         self.put("Tests/a/test_a.py", "x = '/home/runner/work'\n")
         self.assertEqual(self.breaks(), [])
 

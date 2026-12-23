@@ -75,13 +75,18 @@
   document.head.append(lift);
   const full = document.documentElement.scrollWidth;
   if (full > W + 1) {
-    let far = document.body, right = W + 1;
+    // Every part that runs past the side, and not the widest alone: one that is known must not hide another. A part
+    // inside such a part counts when it reaches further still.
+    const reach = new Map();
+    let found = false;
     for (const e of document.body.querySelectorAll('*')) {
+      const up = reach.get(e.parentElement) || W;
+      reach.set(e, up);
       if (e.ownerSVGElement || out(e)) continue;
       const r = e.getBoundingClientRect(), x = r.width ? Math.min(r.right, ...cutters(e.parentElement).list.filter((c) => c.x !== 'visible').map((c) => c.r.right)) : 0;
-      if (x > right + 1) { far = e; right = x; }
+      if (x > up + 1) { reach.set(e, x); found = true; add('SIDEWAYS', e, 'runs past the side', x - W, r); }
     }
-    add('SIDEWAYS', far, 'the page is ' + full + ' wide in a window of ' + W, full - W, far.getBoundingClientRect());
+    if (!found) add('SIDEWAYS', document.body, 'the page is wider than its window', full - W, document.body.getBoundingClientRect());
   }
   lift.remove();
 
@@ -125,7 +130,7 @@
   texts.sort((x, y) => x.a - y.a);
   for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length && texts[j].a < texts[i].b - 1; j++) {
     const x = texts[i], y = texts[j];
-    if (x.n === y.n || x.tilt || y.tilt || x.home !== y.home || (!x.svg && (x.e.contains(y.e) || y.e.contains(x.e)))) continue;
+    if (x.n === y.n || x.tilt || y.tilt || (!x.svg && (x.e.contains(y.e) || y.e.contains(x.e)))) continue;
     if (x.e.closest('sup, sub, rt') || y.e.closest('sup, sub, rt')) continue;
     const wide = Math.min(x.r, y.r) - Math.max(x.l, y.l), high = Math.min(x.b, y.b) - y.a;
     if (wide <= 3 || high <= .25 * Math.min(x.b - x.a, y.b - y.a)) continue;

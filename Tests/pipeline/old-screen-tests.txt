@@ -1,6 +1,6 @@
 # Old screen test classes, to be replaced by the tests in UITests/Behaviours/ and then taken out.
 # Made by: python3 Tests/pipeline/check_rules.py --write-old-list
-# The rule checker fails on a class that is not here. Make the list again when a class goes, never to add one.
+# The rule checker fails on a class that is not here. Tests/README.md says when a class may join.
 AppListsTests
 Build9FixTests
 ContentsSelectionVisibilityTests

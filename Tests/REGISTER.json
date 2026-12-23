@@ -324,7 +324,7 @@
     "Tests/pages/layout-widths.mjs"
    ],
    "must_print": "^PASS layout-widths: \\d+ pages, 6 windows",
-   "limit_seconds": 360
+   "limit_seconds": 300
   },
   {
    "id": "layout-text-sizes",

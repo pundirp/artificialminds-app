@@ -79,6 +79,33 @@ def register_faults(reg):
     return faults
 
 
+def load_required(root):
+    """What the quick level must hold, by Tests/pipeline/required-quick.json: ({id: least amount}, budget)."""
+    try:
+        with open(os.path.join(root, "Tests", "pipeline", "required-quick.json"), encoding="utf-8") as f:
+            d = json.load(f)
+        if not d["rows"]:
+            raise ValueError("it holds no row")
+        return d["rows"], d["budget_seconds"]
+    except (OSError, ValueError, KeyError) as e:
+        raise Bad(f"Tests/pipeline/required-quick.json cannot be read: {e}")
+
+
+def required_faults(reg, required, budget):
+    """Where the register's quick level and the required list differ. The rule checker asks the same."""
+    rows, faults = {r["id"]: r for r in reg["rows"] if "quick" in r["levels"]}, []
+    for id, least in required.items():
+        row = rows.get(id)
+        if row is None:
+            faults.append(f"{id}: the quick check must hold this row and the register does not have it at quick")
+        elif (row.get("expect_tests") or row.get("at_least", 1)) < least:
+            faults.append(f"{id}: it must show at least {least}, the register asks for less")
+    faults += [f"{id}: a quick row that is not in required-quick.json: add it" for id in rows if id not in required]
+    if reg["levels"]["quick"].get("budget_seconds") != budget:
+        faults.append(f"the register's budget for quick is not the required {budget} seconds")
+    return faults
+
+
 # ---------------------------------------------------------------- running one row
 
 def run_command(command, cwd, limit, log):
@@ -145,7 +172,9 @@ def run_row(row, root, out):
     elif r.pop("said_skipped", False) and code == 0:
         r["status"] = "skipped"
     if r["status"] == "failed" and "tail" not in r:
-        r["tail"] = [x for x in text.splitlines() if x.strip()][-25:]
+        lines = [x for x in text.splitlines() if x.strip()]
+        faults = [x for x in lines[:-10] if re.match(r"\s*(FAIL|FAULT|ERROR|STOPPED|\w*Error:)", x)]
+        r["tail"] = faults[:15] + lines[-10:] if faults else lines[-25:]       # the faults first, notes can be many
     return r
 
 
@@ -156,6 +185,9 @@ def judge_check(row, root, text, r):
         if m:
             r["said_skipped"] = True
             r["why"].append("part of it was skipped: " + (m[1] or "no reason given"))
+    wrong = [x for x in text.splitlines() if re.match(r"(FAIL|FAILED|ERROR|FAULT)\b", x)]
+    if wrong:
+        r["why"].append(f"it printed {len(wrong)} line(s) that report a fault, the first: {wrong[0][:200]}")
     proof = row.get("must_print")
     if proof:
         need, got = row.get("at_least", 1), len(re.findall(proof, text, re.M))
@@ -168,7 +200,7 @@ def judge_check(row, root, text, r):
 
 def tests_in_tree(root, folder=UNIT_TESTS):
     """Every Class/testName written in the Swift files of a folder, by reading them."""
-    names = set()
+    names, modern = set(), False
     for base, _, files in os.walk(os.path.join(root, folder)):
         for file in files:
             if not file.endswith(".swift"):
@@ -176,12 +208,16 @@ def tests_in_tree(root, folder=UNIT_TESTS):
             current = None
             with open(os.path.join(base, file), encoding="utf-8") as f:
                 for line in f:
-                    m = re.match(r"(?:@\w+ +|final +|open +|public +)*(?:class|extension) +(\w+)", line)
+                    m = re.match(r"(?:@\w+(?:\([^)]*\))? +|final +|open +|public +)*(?:class|extension|struct) +(\w+)", line)
                     if m:
                         current = m[1]
-                    m = re.match(r" +(?:@\w+ +|final +)*func +(test\w*) *\( *\)", line)
-                    if m and current:
+                    # @Test is Swift Testing's mark: its tests have any name, and the runner cannot read their results,
+                    # so they show as "did not run".
+                    modern = modern or bool(re.match(r"\s*@Test\b", line))
+                    m = re.match(r"\s+(?:@\w+(?:\([^)]*\))? *|final +|nonisolated +)*func +(\w+) *\(( *\))?", line)
+                    if m and current and (modern or (m[1].startswith("test") and m[2])):
                         names.add(f"{current}/{m[1]}")
+                    modern = modern and not m
     return names
 
 
@@ -241,7 +277,7 @@ def summarise(level, scope, expected, results, seconds, budget, allow_missing=Fa
     """Compares what was to run with what ran. `expected` is a list of rows, `results` what came back."""
     by = {r["id"]: r for r in results}
     s = {"level": level, "scope": scope, "expected": len(expected), "seconds": round(seconds, 1),
-         "budget_seconds": budget, "results": [], "problems": []}
+         "budget_seconds": budget, "results": [], "problems": [], "notes": []}
     counts = dict(passed=0, failed=0, skipped=0, missing=0)
     for row in expected:
         r = by.get(row["id"])
@@ -286,6 +322,7 @@ def as_text(s, markdown=False):
             lines.append(f"{'  - ' if markdown else '      '}known: {k}")
         for n, why in (t["skipped"] if t else {}).items():
             lines.append(f"{'  - ' if markdown else '      '}skipped inside: {n}: {why}")
+    lines += [""] * bool(s["notes"]) + [item + n for n in s["notes"]]
     if s["problems"]:
         lines += ["", b("Not right:")] + [item + p for p in s["problems"]]
     return "\n".join(lines) + "\n"
@@ -317,8 +354,10 @@ def level_command(a, root):
             print(f"{r['kind']:6} {r['id']}: {r['name']}")
         print(f"{len(rows)} rows")
         return 0
+    # The unit jobs name their rows and leave this to the job that joins them.
+    lost = required_faults(reg, *load_required(root)) if a.command == "quick" and not a.only else []
     if a.combine:
-        return combine(a, rows, budget)
+        return combine(a, rows, budget, lost)
     scope = "whole level"
     if a.kind:
         rows, scope = [r for r in rows if r["kind"] == a.kind], f"kind {a.kind}"
@@ -342,11 +381,18 @@ def level_command(a, root):
             print(f"   slow: {sec:.1f} s {name}")
     ended = time.time()
     s = summarise(a.command, scope, rows, results, ended - began, budget, a.allow_missing_toolchain)
-    s["started_at"], s["ended_at"] = began, ended
+    s["started_at"], s["ended_at"], s["attempt"] = began, ended, attempt()
+    s["problems"] += lost
+    s["ok"] = not s["problems"]
     return finish(s, a.out, "-".join([a.command, *(a.only or [a.kind or "all"])]))
 
 
-def combine(a, rows, budget):
+def attempt():
+    """GitHub counts the attempts of a run: 1 at first, more after "Re-run"."""
+    return int(os.environ.get("GITHUB_RUN_ATTEMPT") or 1)
+
+
+def combine(a, rows, budget, lost):
     """The level's one summary from the summaries its jobs wrote. A job that wrote none shows as rows not run."""
     parts = []
     for base, _, files in os.walk(a.combine):
@@ -354,14 +400,31 @@ def combine(a, rows, budget):
             if file.startswith(a.command + "-") and file.endswith(".json"):
                 with open(os.path.join(base, file), encoding="utf-8") as f:
                     parts.append(json.load(f))
-    results = [r for p in parts for r in p["results"] if r["status"] != "missing"]
-    twice = sorted({r["id"] for r in results if sum(x["id"] == r["id"] for x in results) > 1})
-    if parts:
-        seconds = max(time.time(), *(p["ended_at"] for p in parts)) - min(p["started_at"] for p in parts)
-    else:
-        seconds = 0
-    s = summarise(a.command, "whole level", rows, results, seconds, budget)
-    s["problems"] += [f"{x}: two jobs ran it" for x in twice]
+    # After "Re-run failed jobs" the jobs that passed keep the summaries of the earlier attempt. Their results count and
+    # their hours do not: the clock is this attempt's own.
+    now, latest, twice = attempt(), {}, set()
+    for p in sorted(parts, key=lambda p: p.get("attempt", 1)):
+        for r in p["results"]:
+            if r["status"] == "missing":
+                continue
+            had = latest.get(r["id"])
+            if had and had[0] == p.get("attempt", 1):
+                twice.add(r["id"])
+            latest[r["id"]] = (p.get("attempt", 1), r)
+    results = [r for _, r in latest.values()]
+    starts = [p["started_at"] for p in parts if p.get("attempt", 1) == now]
+    starts.append(float(os.environ.get("AM_JOB_STARTED") or time.time()))
+    s = summarise(a.command, "whole level", rows, results, time.time() - min(starts), budget)
+    s["problems"] += lost + [f"{x}: two jobs ran it" for x in sorted(twice)]
+    for n in sorted({p.get("attempt", 1) for p in parts} - {now}):
+        old = [p for p in parts if p.get("attempt", 1) == n]
+        took = max(p["ended_at"] for p in old) - min(p["started_at"] for p in old)
+        s["notes"].append(f"{sum(k == n for k, _ in latest.values())} result(s) are from attempt {n} of this run, which "
+                          f"took {seconds_words(took)}; the time above is attempt {now}'s alone")
+        if budget and took > budget:       # else a second look at a slow run would make it green
+            s["problems"].append(f"attempt {n} was over budget itself: use \"Re-run all jobs\"")
+    if len(results) < len(rows):
+        s["problems"].append(f"{len(results)} rows ran, {len(rows)} are required")
     if not parts:
         s["problems"].append("no job left a summary")
     if not rows:

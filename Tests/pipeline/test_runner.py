@@ -34,15 +34,19 @@ class Runner(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.root = folder.name
-        clean = {k: v for k, v in os.environ.items() if k not in ("GITHUB_STEP_SUMMARY", "AM_JOB_STARTED")}
+        clean = {k: v for k, v in os.environ.items() if k not in ("GITHUB_STEP_SUMMARY", "AM_JOB_STARTED", "GITHUB_RUN_ATTEMPT")}
         patch = mock.patch.dict(os.environ, clean, clear=True)
         patch.start()
         self.addCleanup(patch.stop)
 
-    def run_level(self, rows, *args, levels=LEVELS):
+    def run_level(self, rows, *args, levels=LEVELS, required=None):
         os.makedirs(os.path.join(self.root, "Tests"), exist_ok=True)
         with open(os.path.join(self.root, "Tests", "REGISTER.json"), "w") as f:
             json.dump({"levels": levels, "rows": rows}, f)
+        os.makedirs(os.path.join(self.root, "Tests", "pipeline"), exist_ok=True)
+        with open(os.path.join(self.root, "Tests", "pipeline", "required-quick.json"), "w") as f:
+            json.dump({"budget_seconds": levels["quick"]["budget_seconds"],
+                       "rows": required or {r.get("id"): 1 for r in rows} or {"a": 1}}, f)
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             status = runner.main(["quick", *args], root=self.root)
@@ -118,9 +122,11 @@ class Runner(unittest.TestCase):
     def join(self, rows, parts):
         folder = os.path.join(self.root, "parts")
         for i, part in enumerate(parts):
+            more = {} if isinstance(part, list) else part
+            part = more.pop("results") if more else part
             os.makedirs(os.path.join(folder, str(i)))
             with open(os.path.join(folder, str(i), f"quick-{i}.json"), "w") as f:
-                json.dump({"started_at": 1000, "ended_at": 1010, "results": part}, f)
+                json.dump({"started_at": 1000, "ended_at": 1010, "attempt": 1, "results": part, **more}, f)
         os.makedirs(folder, exist_ok=True)
         with mock.patch.object(runner.time, "time", return_value=1020):
             return self.run_level(rows, "--combine", folder)
@@ -146,6 +152,51 @@ class Runner(unittest.TestCase):
     def test_a_failed_job_fails_the_join(self):
         self.assertEqual(self.join([row("a")], [[self.result("a", "failed")]])[0], 1)
 
+    def test_a_rerun_counts_its_own_time(self):
+        first = {"results": [self.result("a")], "started_at": -2000, "ended_at": -1900}
+        with mock.patch.dict(os.environ, {"GITHUB_RUN_ATTEMPT": "2"}):
+            status, out = self.join([row("a"), row("b")], [first, {"results": [self.result("b")], "attempt": 2}])
+        self.assertEqual(status, 0, out)
+        self.assertIn("Time 20 s", out)
+        self.assertIn("1 result(s) are from attempt 1", out)
+
+    def test_a_rerun_does_not_make_a_slow_run_green(self):
+        first = {"results": [self.result("a")], "started_at": -2000, "ended_at": -1600}
+        with mock.patch.dict(os.environ, {"GITHUB_RUN_ATTEMPT": "2"}):
+            status, out = self.join([row("a")], [first])
+        self.assertEqual(status, 1)
+        self.assertIn("attempt 1 was over budget itself", out)
+
+    def test_a_rerun_takes_the_newer_result(self):
+        first = {"results": [self.result("a", "failed")], "started_at": 0, "ended_at": 9}
+        with mock.patch.dict(os.environ, {"GITHUB_RUN_ATTEMPT": "2"}):
+            status, out = self.join([row("a")], [{"results": [self.result("a")], "attempt": 2}, first])
+        self.assertEqual(status, 0, out)
+
+    def test_two_jobs_that_ran_one_row(self):
+        self.assertIn("two jobs ran it", self.join([row("a")], [[self.result("a")], [self.result("a")]])[1])
+
+    # what quick must hold
+    def test_a_required_row_that_is_gone_fails_the_level_and_its_jobs(self):
+        for args in ((), ("--kind", "check")):
+            status, out = self.run_level([row("a")], *args, required={"a": 1, "b": 1})
+            self.assertEqual(status, 1)
+            self.assertIn("b: the quick check must hold this row", out)
+        moved = {**row("b"), "levels": ["gate"]}
+        self.assertEqual(self.run_level([row("a"), moved], required={"a": 1, "b": 1})[0], 1)
+
+    def test_a_required_row_that_is_gone_fails_the_join(self):
+        with mock.patch.object(runner, "load_required", return_value=({"a": 1, "b": 1}, 300)):
+            status, out = self.join([row("a")], [[self.result("a")]])
+        self.assertEqual(status, 1)
+        self.assertIn("b: the quick check must hold this row", out)
+
+    def test_a_check_that_reports_a_fault_and_ends_well(self):
+        for line in ("ERROR: one was wrong", "FAIL one"):
+            status, out = self.run_level([row(code=f"print({line!r}); print('done')", must_print="^done")])
+            self.assertEqual(status, 1)
+            self.assertIn("report a fault, the first: " + line, out)
+
     # the unit tests
     def unit(self, text=SWIFT, code=0, **more):
         """Runs a unit row with a stand-in for swift that prints `text`."""
@@ -154,7 +205,7 @@ class Runner(unittest.TestCase):
         os.makedirs(tests, exist_ok=True)
         with open(os.path.join(tests, "A.swift"), "w") as f:
             f.write("final class ATests: XCTestCase {\n    func testOne() {}\n    func testTwo() async throws {}\n"
-                    "    @MainActor func testThree() {}\n    #if canImport(X)\n    func testApple() {}\n    #endif\n"
+                    "\t@MainActor func testThree() {}\n    #if canImport(X)\n    func testApple() {}\n    #endif\n"
                     "    func testHelper(_ x: Int) {}\n}\n")
         with open(os.path.join(bin, "said.txt"), "w") as f:
             f.write(text)
@@ -185,6 +236,15 @@ class Runner(unittest.TestCase):
         status, out = self.unit(not_on_linux={})
         self.assertEqual(status, 1)
         self.assertIn("did not run: ATests/testApple", out)
+
+    def test_a_swift_testing_test_is_not_missed(self):
+        tests = os.path.join(self.root, runner.UNIT_TESTS)
+        os.makedirs(tests)
+        with open(os.path.join(tests, "B.swift"), "w") as f:
+            f.write('struct New {\n    @Test("it opens")\n    func opens() {}\n    func helper() {}\n    @Test func shuts() {}\n}\n')
+        status, out = self.unit()
+        self.assertEqual(status, 1)
+        self.assertIn("2 written in AMCore/Tests/AMCoreTests did not run: New/opens, New/shuts", out)
 
     def test_a_skip_that_is_not_listed(self):
         status, out = self.unit(allowed_skips={})

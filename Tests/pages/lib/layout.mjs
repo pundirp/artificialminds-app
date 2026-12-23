@@ -96,13 +96,16 @@ export async function layout(check, plan, { root, out, only }) {
 
   // One line for one kind of fault in one part of a page, with its windows and sizes, its worst number and an example.
   const groups = new Map();
-  // Faults that known-faults.json already holds are printed as KNOWN and do not fail the check, at the sizes they are known
-  // at and no other. One that is cured fails it, so that its row goes.
+  // Faults that known-faults.json already holds are printed as KNOWN and do not fail the check: the same words in the same
+  // part of the same page, at a width and a text size the row names, and no worse than its number there ("by": points, or
+  // lines for a broken word). A row answers for one fault at each size, so a second one like it is new. One that is cured
+  // fails the check, so that its row goes.
   const known = JSON.parse(fs.readFileSync(path.join(HERE, '../known-faults.json'), 'utf8')).filter((k) => k.check === check);
-  const same = (k, f) => k.page === f.page && k.kind === f.kind && k.where === f.where && k.words === f.words && k.width === f.width && k.text.includes(f.factor);
+  const SLACK = 1.5;      // points a known fault may grow: the same machine measures the same, another one may round
+  const same = (k, f) => k.page === f.page && k.kind === f.kind && k.where === f.where && k.words === f.words && k.width === f.width && String(f.factor) in k.by && f.by <= k.by[f.factor] + (k.kind === 'BROKEN' ? 0 : SLACK);
   const old = new Map();
   for (const f of faults) {
-    const k = known.find((x) => same(x, f)), group = [f.page, f.kind, f.where.split(' > ')[0]].join('|');
+    const k = known.find((x) => same(x, f) && !(old.get(x) || new Set()).has(f.factor)), group = [f.page, f.kind, f.where.split(' > ')[0]].join('|');
     if (k) { old.set(k, (old.get(k) || new Set()).add(f.factor)); continue; }
     const g = groups.get(group) || { ...f, at: new Set(), all: new Set() };
     if (f.by > g.by) Object.assign(g, { where: f.where, words: f.words, by: f.by, shot: f.shot || g.shot });
@@ -115,11 +118,11 @@ export async function layout(check, plan, { root, out, only }) {
   });
   if (ranked.length > 40) lines.push(`FAULT and ${ranked.length - 40} more; all of them are in ${check}.json`);
   for (const k of known) {
-    if (!/^\d{4}-\d\d-\d\d$/.test(k.date || '') || !k.seen) lines.push(`FAULT known-faults.json: the row of ${k.page} [${k.kind} ${k.where} "${k.words}"] needs its date and where it was seen`);
+    if (!/^\d{4}-\d\d-\d\d$/.test(k.date || '') || !k.seen || !Object.values(k.by || {}).length || Object.values(k.by).some((x) => typeof x !== 'number')) lines.push(`FAULT known-faults.json: the row of ${k.page} [${k.kind} ${k.where} "${k.words}"] needs its date, where it was seen and its size in points`);
     if (!pages.some((p) => p.id === k.page)) { if (!only) lines.push(`FAULT known-faults.json names the page ${k.page}, which is not in the bundle`); continue; }
-    const seen = old.get(k), gone = k.text.filter((f) => !seen || !seen.has(f));
-    if (gone.length) lines.push(`FAULT ${k.page}: the known fault [${k.kind} ${k.where} "${k.words}"] is not there at ${k.width} pt ${gone.map(percent).join(', ')}. If it is cured, take it out of known-faults.json.`);
-    else lines.unshift(`KNOWN ${k.page}: ${k.says} [${k.kind} ${k.where} "${k.words}"] at ${k.width} pt ${k.text.map(percent).join(', ')}. Since ${k.date}, ${k.seen}`);
+    const seen = old.get(k), sizes = Object.keys(k.by).map(Number), gone = sizes.filter((f) => !seen || !seen.has(f));
+    if (gone.length) lines.push(`FAULT ${k.page}: the known fault [${k.kind} ${k.where} "${k.words}"] is not there at ${k.width} pt ${gone.map(percent).join(', ')}. It is cured or it has grown: if it is cured, take it out of known-faults.json.`);
+    else lines.unshift(`KNOWN ${k.page}: ${k.says} [${k.kind} ${k.where} "${k.words}"] at ${k.width} pt ${sizes.map((f) => `${percent(f)} by ${k.by[f]}`).join(', ')}. Since ${k.date}, ${k.seen}`);
   }
   if (measured < planned) lines.push(`FAULT ${planned - measured} of ${planned} measurements were not made; the reasons stand above.`);
   fs.writeFileSync(path.join(out, check + '.json'), JSON.stringify({ check, planned, measured, texts, seconds, faults }, null, 1));
@@ -130,7 +133,7 @@ export async function layout(check, plan, { root, out, only }) {
 }
 
 const SAYS = {
-  SIDEWAYS: (g) => `the page is ${g.by} points wider than its window`,
+  SIDEWAYS: (g) => `a part of the page runs ${g.by} points past the side of the window`,
   OFFSCREEN: (g) => `words run ${g.by} points past the side of the window`,
   BOX: (g) => `a control or table stands ${g.by} points past the side of the window`,
   CUT: (g) => `words are cut by ${g.by} points`,

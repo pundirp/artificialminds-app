@@ -6,13 +6,12 @@
 #   pages:   the article layout in WebKit: every row of level quick and kind "pages" in Tests/REGISTER.json
 #   quick:   joins the summaries, and fails when a check did not run or the level took over its budget
 #
-# What runs is written in Tests/REGISTER.json; tools/test.py runs it. To run it on every push, change the one line
-# `branches: ['fable/testing-**']` to `branches: ['**']`.
+# What runs is written in Tests/REGISTER.json; tools/test.py runs it.
 name: Quick check
 
 on:
   push:
-    branches: ['fable/testing-**']
+    branches: ['**']
   workflow_dispatch:
 
 permissions:
@@ -108,6 +107,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
+      - name: Start the clock
+        run: echo "AM_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v7
         with:

@@ -6,19 +6,23 @@
 
 The rules, by the name each FAIL line starts with:
   continue-on-error           no job or step of a workflow may fail without failing its run
-  screen-tests-on-hosted-mac  no workflow runs the app's screen tests on a Mac of GitHub's
-  quick-runs-every-kind       quick.yml runs each kind of row, joins the summaries, and never passes over missing Swift
+  hosted-mac                  no workflow uses a Mac of GitHub's, but for the jobs in known-exceptions.json
+  quick-workflow              quick.yml runs each kind of row on every push, and its last job joins the summaries
+  plain-runs                  no workflow can swallow the runner's failure or pass over missing Swift
+  required-quick              the quick level holds what required-quick.json asks for, no less
   register                    every test has a row in Tests/REGISTER.json and every row has its test
   unit-rows                   every class of unit tests is in exactly one unit row
   old-screen-tests            no new test class joins the old ones in UITests/: new ones go in UITests/Behaviours/
   skip-reason                 a skip in the new test folders gives its reason
   long-dash                   the long dash stands in no file of the testing system
-  home-folder                 no path of a person's home folder stands in a file under Tests/
+  home-folder                 no path of a person's home folder stands in a file of the testing system
+  no-network                  no test asks an outside host for anything
 
-Breaks that are known are in known-exceptions.json, each with its reason and date. They are printed on every run.
+Breaks that are known are in known-exceptions.json, each with its exact line, its reason and its date. They are printed on every run.
 Python 3 standard library only.
 """
 import argparse
+import importlib.util
 import json
 import os
 import re
@@ -82,58 +86,92 @@ def continue_on_error(root):
         for i, line in enumerate(lines):
             m = re.search(r"[\"']?continue-on-error[\"']?\s*:\s*(.*)$", line)
             if m and m[1].strip().lower() != "false":
-                yield path, named(lines, i), f"line {i + 1}: this may fail and its run stays green"
+                yield path, named(lines, i), f"line {i + 1}: this may fail and its run stays green", line.strip()
 
 
 def jobs(text):
-    """Each job of a workflow: (its key, its text)."""
-    key, block, inside, out = None, [], False, []
+    """Each job of a workflow, at whatever depth it is written: (its key, its text). What stands outside is ("", text)."""
+    key, inside, deep, out = "", False, None, {"": []}
     for line in bare(text):
-        if re.match(r"\S", line):
-            inside = line.startswith("jobs:")
+        if not line.strip():
             continue
-        m = re.match(r"  ([\w-]+):\s*$", line) if inside else None
-        if m:
-            if key:
-                out.append((key, "\n".join(block)))
-            key, block = m[1], []
+        depth = len(line) - len(line.lstrip())
+        if depth == 0:
+            inside, key = bool(re.match(r"[\"']?jobs[\"']?\s*:", line)), ""
         elif inside:
-            block.append(line)
-    if key:
-        out.append((key, "\n".join(block)))
-    return out
+            deep = depth if deep is None else deep
+            m = re.match(r"\s*[\"']?([\w-]+)[\"']?\s*:", line)
+            if m and depth == deep:
+                key = m[1]
+        out.setdefault(key, []).append(line)
+    return [(k, "\n".join(v)) for k, v in out.items()]
 
 
 def hosted_mac(root):
-    label = r"\b(macos-(?:latest|\d+)[\w.-]*|xcode-\d+[\w.-]*)\b"
+    """Every job that could land on a Mac of GitHub's, whatever it runs: what it runs may stand in a script."""
+    label = re.compile(r"(?<![\w-])(macos-(?:latest|\d+)[\w.-]*|xcode-(?:latest|\d+)[\w.-]*)", re.I)
     for path in workflows(root):
         for key, text in jobs(read(root, path)):
-            m = re.search(r"^ {4}runs-on:(.*(?:\n {5,}.*)*)", text, re.M)
-            where = m[1] if m else ""
-            if "${{" in where:                      # the label comes from the matrix or an input: look at the whole job
-                where = text
-            if "self-hosted" in where or not re.search(label, where):
+            m = label.search(text)
+            if m:
+                line = next(x.strip() for x in text.splitlines() if label.search(x))
+                yield path, key or "outside the jobs", f"a job on a GitHub Mac ({m[1]}); screen tests belong on the owner's Mac", line
                 continue
-            screen = "ArtificialMindsUITests" in text or re.search(r"tools/test\.py +(gate|full)\b", text) or \
-                ("simctl" in text and re.search(r"xcodebuild\b[^\n]*(?:\\\n[^\n]*)*\btest(?:-without-building)?\b", text))
-            if screen:
-                yield path, key, "it runs the app's screen tests on a GitHub Mac; they belong on the owner's Mac"
+            # A label that comes from somewhere else cannot be read here. The matrix of the same job can, unless it is
+            # made while the workflow runs.
+            on = re.search(r"runs-on[\"']?\s*:(.*(?:\n\s*-.*)*)", text)
+            if on and "${{" in on[1] and "self-hosted" not in on[1]:
+                if not re.search(r"\$\{\{\s*matrix\.[\w-]+\s*\}\}", on[1]) or re.search(r"matrix[\"']?\s*:\s*\$\{\{|:\s*\$\{\{\s*fromJSON", text, re.I):
+                    yield path, key, "the machine of this job cannot be read from the workflow: write its label", on[1].strip()
 
 
-def quick_runs_every_kind(root):
+QUICK_IF = {"always()", "!cancelled()"}
+
+
+def quick_workflow(root):
+    """quick.yml runs everything on every push, and nothing in it can turn a failure green."""
     path = WORKFLOWS + "/quick.yml"
     if not os.path.exists(os.path.join(root, path)):
         yield path, "quick", "the workflow of the quick check is gone"
         return
-    text = "\n".join(bare(read(root, path)))
+    whole = bare(read(root, path))
+    text = "\n".join(whole)
     for kind in ("unit", "check", "pages"):
         if not re.search(rf"tools/test\.py quick --kind {kind}\b", text):
             yield path, "quick", f"no job runs the rows of kind {kind}"
-    if not re.search(r"tools/test\.py quick --combine\b", text):
+    parts = jobs(read(root, path))
+    last = [(k, t) for k, t in parts if re.search(r"tools/test\.py quick --combine\b", t)]
+    if not last:
         yield path, "quick", "no job joins the summaries, so a job that ran nothing would go unseen"
-    for other in workflows(root):
-        if "--allow-missing-toolchain" in "\n".join(bare(read(root, other))):
-            yield other, "workflow", "--allow-missing-toolchain is for a developer's machine alone"
+    for key, t in last:
+        if not re.search(r"^\s*if: \$\{\{ !cancelled\(\) \}\}$", t, re.M):
+            yield path, key, "the last job must have `if: ${{ !cancelled() }}`, or a failed job keeps it from speaking"
+        m = re.search(r"^\s*needs: *\[([^\]]*)\]", t, re.M)
+        waits = {x.strip() for x in m[1].split(",")} if m else set()
+        for k, _ in parts:
+            if k and k != key and k not in waits:
+                yield path, key, f"it does not wait for the job {k}"
+    head = parts[0][1]
+    if not re.search(r"^\s+branches: \['\*\*'\]$", head, re.M) or not re.search(r"^\s+push:", head, re.M):
+        yield path, "on", "it must run on every push: branches: ['**']"
+    if re.search(r"\b(paths|paths-ignore|branches-ignore|pull_request\w*)\s*:", head):
+        yield path, "on", "push and workflow_dispatch start it, with no filter and no pull_request"
+    for i, line in enumerate(whole, 1):
+        m = re.match(r"\s*(?:- +)?if:\s*(.*)", line)
+        if m and re.sub(r"^\$\{\{\s*|\s*\}\}$", "", m[1].strip()) not in QUICK_IF:
+            yield path, f"line {i}", "a step or job that may be left out"
+
+
+def plain_runs(root):
+    """A workflow calls the runner on a line of its own, so that nothing after it can swallow its exit status."""
+    for path in workflows(root):
+        text = "\n".join(bare(read(root, path)))
+        if "--allow-missing-toolchain" in text:
+            yield path, "workflow", "--allow-missing-toolchain is for a developer's machine alone"
+        for i, line in enumerate(text.splitlines(), 1):
+            if re.search(r"tools/test\.py|unittest discover", line) and \
+                    not re.fullmatch(r"\s*(?:- +)?(?:run: )?python3 (?:tools/test\.py|-m unittest discover)(?: (?:[\w./-]+|\$\{\{ [\w.]+ \}\}))*", line):
+                yield path, f"line {i}", "write the call of the runner alone on its line, with nothing before or after it"
 
 
 # ---------------------------------------------------------------- the register and the tree
@@ -144,12 +182,12 @@ def swift_tests(root, paths):
     for path in paths:
         current = None
         for line in read(root, path).splitlines():
-            m = re.match(r"(?:@\w+ +|final +|open +|public +)*(class|extension) +(\w+)(?: *: *(\w+))?", line)
+            m = re.match(r"\s*(?:@\w+(?:\([^)]*\))? *|final +|open +|public +)*(class|extension) +(\w+)(?: *: *(\w+))?", line)
             if m:
                 current = m[2]
                 if m[1] == "class":
                     parent[current], classes[current] = m[3], path
-            m = re.match(r" +(?:@\w+ +|final +)*func +(test\w*) *\( *\)", line)
+            m = re.match(r"\s+(?:@\w+(?:\([^)]*\))? *|final +)*func +(test\w*) *\( *\)", line)
             if m and current:
                 tests.setdefault(current, []).append(m[1])
 
@@ -172,9 +210,11 @@ def register(root):
                 listed.setdefault(t, []).append(row.get("id"))
     helpers = reg.get("helpers", {})
 
-    # Every script under Tests/, and every check in tools/, is a row's test or a helper with a reason.
+    # Every script under Tests/, and every file named check or test in tools/ and Testing/, is a row's test or a helper
+    # with a reason.
     scripts = [p for p in files_under(root, "Tests") if p.endswith(CODE)]
-    scripts += [p for p in files_under(root, "tools") if re.fullmatch(r"tools/(check|test)-[\w-]+\.(py|js|mjs|cjs)", p)]
+    scripts += [p for f in ("tools", "Testing") for p in files_under(root, f)
+                if re.search(r"/(check|test)([-_][\w-]+)?\.(py|js|mjs|cjs|sh)$", p) and p != "tools/test.py"]
     for p in scripts:
         if p not in listed and p not in helpers:
             yield p, "file", "this test has no row in Tests/REGISTER.json"
@@ -235,7 +275,7 @@ def write_old_list(root):
     found = old_classes(root)
     head = ["# Old screen test classes, to be replaced by the tests in UITests/Behaviours/ and then taken out.",
             "# Made by: python3 Tests/pipeline/check_rules.py --write-old-list",
-            "# The rule checker fails on a class that is not here. Make the list again when a class goes, never to add one."]
+            "# The rule checker fails on a class that is not here. Tests/README.md says when a class may join."]
     with open(os.path.join(root, OLD_LIST), "w", encoding="utf-8") as f:
         f.write("\n".join(head + sorted(found)) + "\n")
     print(f"{OLD_LIST}: {len(found)} classes")
@@ -285,7 +325,7 @@ def skip_reason(root):
 
 
 def testing_files(root):
-    out = files_under(root, "Tests") + ["tools/test.py"]
+    out = files_under(root, "Tests") + ["tools/test.py"] + files_under(root, NEW_SCREEN_TESTS)
     return out + [p for p in workflows(root) if os.path.basename(p) not in OLD_WORKFLOWS]
 
 
@@ -308,13 +348,36 @@ def long_dash(root):
 
 def home_folder(root):
     # In parts, so that this file does not hold what it looks for.
-    yield from find_in(root, files_under(root, "Tests"), "/" + r"Users/|/" + r"home/(?!runner\b)\w", "a path of a home folder")
+    yield from find_in(root, testing_files(root), "/" + r"Users/|/" + r"home/(?!runner\b)\w", "a path of a home folder")
 
 
-RULES = {"continue-on-error": continue_on_error, "screen-tests-on-hosted-mac": hosted_mac,
-         "quick-runs-every-kind": quick_runs_every_kind, "register": register,
+def no_network(root):
+    # Built in parts: this file and the runner's tests name what they look for. The page checks answer for the site's
+    # address from the bundle, so an address alone is no break, and a call is.
+    call = "|".join((r"\burllib\.request", r"\bhttp\.client", r"\bimport (?:requests|socket)\b", r"\bURL" + "Session",
+                     r"(?<![.\w])fet" + r"ch\(\s*['\"`]http", r"\bcu" + r"rl\s+\S*http", r"\bwg" + r"et\s"))
+    paths = [p for p in files_under(root, "Tests") + files_under(root, NEW_SCREEN_TESTS) if p.endswith(CODE)]
+    yield from find_in(root, paths, call, "a test that could call an outside host")
+
+
+def required_quick(root):
+    """The runner has this check too. Here it speaks in the same words when a row is gone or the runner is not asked."""
+    path = os.path.join(HERE, "tools", "test.py")
+    spec = importlib.util.spec_from_file_location("runner", path)
+    runner = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(runner)
+    try:
+        faults = runner.required_faults(json.loads(read(root, "Tests/REGISTER.json")), *runner.load_required(root))
+    except (OSError, ValueError, KeyError, TypeError, runner.Bad) as e:
+        faults = [str(e)]
+    for f in faults:
+        yield "Tests/REGISTER.json", "quick", f
+
+
+RULES = {"continue-on-error": continue_on_error, "hosted-mac": hosted_mac, "quick-workflow": quick_workflow,
+         "plain-runs": plain_runs, "required-quick": required_quick, "register": register,
          "unit-rows": unit_rows, "old-screen-tests": old_screen_tests,
-         "skip-reason": skip_reason, "long-dash": long_dash, "home-folder": home_folder}
+         "skip-reason": skip_reason, "long-dash": long_dash, "home-folder": home_folder, "no-network": no_network}
 
 
 def check(root):
@@ -328,13 +391,14 @@ def check(root):
         if not e.get("reason") or not re.fullmatch(r"\d{4}-\d\d-\d\d", e.get("date", "")):
             breaks.append(f"known-exceptions {e.get('file')} ({e.get('where')}): it needs a reason and a date")
     for rule, find in RULES.items():
-        for path, where, what in find(root):
+        for path, where, what, *exact in find(root):
             line = f"{rule} {path} ({where}): {what}"
+            exact = exact[0] if exact else None
             # One exception covers one break: a second one in the same place is new.
             i = next((i for i, e in enumerate(known) if i not in used and
-                      (e.get("rule"), e.get("file"), e.get("where")) == (rule, path, where)), None)
+                      (e.get("rule"), e.get("file"), e.get("where"), e.get("line")) == (rule, path, where, exact)), None)
             if i is None:
-                breaks.append(line)
+                breaks.append(line + (f" [{exact}]" if exact else ""))
             else:
                 used.add(i)
                 accepted.append(f"{line}. Known since {known[i].get('date')}: {known[i].get('reason')}")

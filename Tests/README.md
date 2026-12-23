@@ -22,6 +22,13 @@ What each run prints is also in `artifacts/test-results/`: the summary, and the 
 A level fails when a row fails, when a row that was to run did not, or when the level takes longer than its budget.
 Nothing is tried a second time.
 
+`Tests/pipeline/required-quick.json` lists the rows that the quick check must hold, and the least each must show. When a
+row leaves the quick check, or asks for less, the check fails until that list changes too. A new quick row goes in the
+list as well. A reviewer who sees the list change asks why.
+
+After "Re-run failed jobs" the summary counts the time of that attempt alone, and says which results are older. When
+the first attempt was over its budget, run all jobs again.
+
 ## How to add a row
 
 Every row has the five fields that describe the behaviour:
@@ -67,18 +74,26 @@ once, then run a level or a row as above:
     python3 tools/test.py quick --only layout-widths
     python3 tools/test.py gate --kind pages
 
-`Tests/pages/known-faults.json` lists faults that wait for their cure, each with its date and where it was seen. Every
-run prints them. The same fault at another size fails, and so does a row whose fault is gone, until the row is taken
-out.
+`Tests/pages/known-faults.json` lists faults that wait for their cure, each with its date, where it was seen and its
+size (`by`: points, or lines for a broken word). Every run prints them. The check fails when such a fault grows, when it
+shows at another width or text size, when a second one like it comes, and when it is gone and its row is still there.
+
+What the page checks do not see: words printed over a picture, and a part that keeps moving when it is no figure, panel,
+heading or ending.
 
 ## The rules
 
 `Tests/pipeline/check_rules.py` reads the workflows and the tests and fails on what the testing system does not allow.
-Its first lines list the rules. The breaks that are known are in `Tests/pipeline/known-exceptions.json`, each with a
-reason and a date, and every run prints them.
+Its first lines list the rules. The breaks that are known are in `Tests/pipeline/known-exceptions.json`, each with its
+exact line, a reason and a date, and every run prints them. A new workflow with a job on a GitHub Mac needs an entry
+there.
 
-`Tests/pipeline/old-screen-tests.txt` lists the old test classes in `UITests/`. No class may join them: new screen
-tests go in `UITests/Behaviours/`.
+Tests live in `Tests/`, `UITests/Behaviours/` and `AMCore/Tests/`. In `tools/` and `Testing/` the rule checker knows a
+test by its name: `check`, `check-...`, `test-...` or `test_...`.
+
+`Tests/pipeline/old-screen-tests.txt` lists the old test classes in `UITests/`. A branch that adds one fails the quick
+check: new screen tests go in `UITests/Behaviours/`. A branch that was at work before that folder is in use can add its
+class with `python3 Tests/pipeline/check_rules.py --write-old-list`, and the reviewer sees the list change.
 
 ## The bundle and the website
 
