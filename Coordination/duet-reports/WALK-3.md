@@ -2,6 +2,13 @@
 
 **No verdict yet.** The walk is under way. Each part is added here as its run is read.
 
+**Look at this first: the website's update of 17:57 UTC today may hide the top of every article in the app.** I have read this in the code and have not seen it on a screen yet. Run 51407547592 will show it.
+
+- `Contract/reader.css` line 9 makes room under the app's bar with `body::before { content: ""; display: block; height: var(--am-top, 0px); }`.
+- Website commit `a1e5db7` gives the same `body::before` another job, the white paper behind the page: `position: absolute; z-index: -1; height: 100%`. An absolute box makes no room, and the app's rule comes first in the page, so the website's rule wins.
+- The app fetches changed pages by itself. So the build that is already on TestFlight would show it as soon as it has the new pages, with no new upload.
+- A likely cure on the app's side is to make room in a way that a page can't take over, such as padding on `html`. The website could also give its paper to another element.
+
 - **Commit:** `12a3e0d` on `main`, an unchanged Debug build. It holds `2a37bc87` (TestFlight build 26). Between the two, the app's own code changed in four lines of three files.
 - **Machine:** the owner's Mac runner, Xcode 27.3, iOS 27.3, simulators made for each run and deleted after it.
 - **The site:** a copy of the public site repository at `017b590` on the same Mac. The live site was not visited.
