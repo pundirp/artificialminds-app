@@ -5,7 +5,7 @@
 - **Commit:** `12a3e0d` on `main`, an unchanged Debug build. It holds `2a37bc87` (TestFlight build 26). Between the two, the app's own code changed in four lines of three files.
 - **Machine:** the owner's Mac runner, Xcode 27.3, iOS 27.3, simulators made for each run and deleted after it.
 - **The site:** a copy of the public site repository at `017b590` on the same Mac. The live site was not visited.
-- **Runs:** 51390461802 (blind half hour, iPhone 17 Pro and iPad Pro 13-inch).
+- **Runs:** 51390461802 (blind half hour, iPhone 17 Pro and iPad Pro 13-inch), 51392251870 (the review steps, iPhone SE and iPhone 17 Pro).
 
 ## 1. The fresh blind half hour
 
@@ -26,3 +26,72 @@ iPhone 17 Pro and iPad Pro 13-inch, a fresh install, run 51390461802. I froze th
 **What an App Review reader would mark:** N2 first, because of guideline 4.2. The rest are matters of finish. Nothing crashed, no screen came up blank, every tab and every sheet opened, and with no connection the essay, the gallery and Home all opened with a clear line about it: [Home with no connection](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51390461802/round-4/pro/030-off-home.jpg).
 
 **What works well:** the bar that slides away and comes back, Search as one list that shrinks as you type, a swipe back that returns to the search with its words kept, and the gallery that comes back at the picture you closed.
+
+## 2. The eleven review steps, exactly as written
+
+iPhone SE and iPhone 17 Pro, run 51392251870. Steps marked "second try" are still being walked, because my tool missed them the first time.
+
+| Step | iPhone SE | iPhone 17 Pro | What I saw |
+|---|---|---|---|
+| 1. Offline | second try | second try | The essay and the gallery open with no connection: [essay](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-1/pro/004-r1-essay-000.jpg), [gallery](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-1/pro/013-r1-gallery.jpg). The experiment and Search are in the second try. |
+| 2. Home | second try | second try | |
+| 3. Reader | works as written | works as written | The bar slides away, a small scroll up brings it back, the list button opens Contents and the swipe from the left edge goes back: [down](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-1/se/022-r3-down-2.jpg), [up](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-1/se/023-r3-up.jpg), [Contents](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-1/se/024-r3-contents.jpg). |
+| 4. Share | works as written | works as written | The menu has the seven entries in the order of the notes, and the same menu opens at the end of the essay: [the menu](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-2/se/002-r4-share.jpg), [the system sheet](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-2/pro/006-r4-more.jpg), [at the end](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-2/pro/010-r4-end-share-menu.jpg). I did not press Email, WhatsApp, LinkedIn, X or Bluesky. |
+| 5. Menu | works as written | works as written | [the menu](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-2/se/013-r5-menu.jpg), [the site map](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-2/pro/018-r5-map.jpg). |
+| 6. Settings | works as written | works as written | "44 MB" stands beside the button before anything is fetched: [Settings](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-2/pro/020-r6-settings.jpg). The privacy policy opens in the app and a swipe returns to Settings: [the policy](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-2/pro/027-r6-privacy.jpg). I did not press Send a message, because it opens the live site. |
+| 7. Search | works as written | works as written | "thermostat" gives one result, in "Where the Light Begins", and it opens there: [the result](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-3/se/004-r7-list.jpg). |
+| 8. Gallery | works, saving still to prove | second try | The introduction, the note, Copy link and the question for Photos all appear: [the note](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-3/se/011-r8-note.jpg), [the question](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-3/se/016-r8-permission.jpg). My tool pressed "Don't Allow", and the app then said so clearly and offered Settings: [the refusal](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-3/se/018-r8-saved.jpg). |
+| 9. Experiments | line works, marker second try | line works, marker second try | [the red line dragged](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-3/pro/022-r9-line.jpg). |
+| 10. Widget | works as written | works as written | Three sizes, called "Today's picture", and the large one sits on the Home Screen: [in the gallery of widgets](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-4/pro/013-r10-large.jpg), [on the Home Screen](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-4/pro/016-r10-on-screen.jpg). On the iPhone SE the large picture has a white band on each side, and on the iPhone 17 Pro it fills the widget: [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-4/se/017-r11-home.jpg). |
+| 11. Spotlight | nothing of the app's | nothing of the app's | "Aldous Finch" gave a web suggestion, Shazam, Apple Music and Spotify, and no essay: [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-4/pro/021-r11-results.jpg), [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51392251870/round-4/se/021-r11-results.jpg). A simulator may simply not show an app's own items there, so the second try also asks the app what it has given to Spotlight. |
+
+**A slip of mine:** at step 11 my tool tapped the first line that held "aldous finch". That line was a web suggestion, so the simulator's Safari opened a web search for those two words, once on each phone. It did not open the live site. The tool now refuses every web line in Spotlight.
+
+## Added earlier, for the third walk of 22 December: the three faults before any fix
+
+These pictures were made on `e556ef3`, before the fixes were merged. The branch `coord/candidate-1` that the second half of that walk waited for never came. Its three fixes went to `main`, and the parts above test them there.
+
+Commit tested: `e556ef3` on `main`, an unchanged Debug build. Machine: the owner's Mac runner. System: iOS 27.3. Devices: iPhone SE (3rd generation) and iPhone 17 Pro. Pictures came from a copy of the site on the same Mac that answers as slowly as a phone's network: 0.15 seconds before each file, then 1,200 KB a second. All three faults show on both iPhones.
+
+### 1. Still Point, one picture open
+
+**Shown.** The title is squeezed between an empty box and two buttons, so it breaks into two lines. When you press the "i", the caption opens between the two arrows, in a window that is 112 points high on iPhone SE. The text scrolls inside that window, with a scroll bar of its own, and the last line is cut.
+
+| | iPhone SE | iPhone 17 Pro |
+|---|---|---|
+| Width of the caption, on a screen of | 191 of 375 points | 212 of 402 points |
+| Height of the text in its window | 203 points | 177 points |
+| Width at the largest text size | 163 points | 190 points |
+| The title alone | [picture 60 of 99](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51190874185/round-2/se/002-viewer.jpg) | [picture 60 of 99](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51184726051/round-3/pro/030-viewer-largest.jpg) |
+| The caption | [with its scroll bar, as a finger moves it](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51184726051/round-3/se/025-62-note-dragged-b02.jpg) | [with its scroll bar](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51184726051/round-3/pro/019-62-note-b03.jpg) |
+| At the largest text size | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51184726051/round-3/se/049-62-note-largest.jpg) | [picture 60 of 99, with its scroll bar](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51184726051/round-3/pro/036-note-largest.jpg) |
+
+### 2. The white film over pictures
+
+**Shown in all four places:** the gallery grid, the opening of a picture, a swipe, and Home. Each strip below is a row of moments from one film, with the seconds written over them.
+
+- **The gallery grid:** the first picture is an empty pale box as the tab opens, and then it comes in under the film: [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-3/before-grid-se.jpg). When the grid moves fast, as after a second press of the Gallery tab, whole screens of tiles are pale or empty as they pass: [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-3/before-grid-pro.jpg). With slow scrolls and five quick flings every tile was already drawn when it came into sight, so the grid needs speed to show it. I kept the site copy at 250 KB a second for one of those films, and it made no difference: the grid's small pictures are read from the phone, so this film is there without any slow network.
+- **A picture opens:** it comes up under a white film, clears, and then turns pale a second time when the larger copy arrives. The whole of it takes about 0.6 seconds: [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-3/before-open-se.jpg), [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-3/before-open-pro.jpg).
+- **A swipe to the next picture:** the new picture slides in almost white, clears, and then turns pale again: [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-3/before-swipe-se.jpg), [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-3/before-swipe-pro.jpg).
+- **Home, a card opens:** its row fades to white and leaves an empty gap for a moment, and then the drawing comes in under a white film: [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-3/before-home-card-se.jpg), [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-3/before-home-card-pro.jpg).
+- **Home, at a start:** every card stands without its picture for about 0.3 seconds, and the pictures then unroll from the top: [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-3/before-home-start-se.jpg), [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-3/before-home-start-pro.jpg). The unrolling is drawn on purpose, so the owner decides whether it belongs to this fault.
+
+The films themselves: [opening and swiping on iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51184726051/round-2/se/viewer-first.mp4), [the same on iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51184726051/round-2/pro/viewer-first.mp4), [Home on iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51184726051/round-1/se/home-cards.mp4), [Home on iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51184726051/round-1/pro/home-cards.mp4).
+
+### 3. The About page moves
+
+**Shown.** The page jumps up by exactly one point and is back 0.05 seconds later. It does this five times: about 0.5, 0.8, 1.0, 1.8 and 3.2 seconds after it has come to rest. I opened it twice on each iPhone.
+
+The page holds the owner's name and city, so no picture or film of it was kept. The Mac measured the films itself and then deleted them. What is left is a strip four points wide from the left edge of the text, one strip for each frame, side by side. Each small step in the lines is one jump: [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-3/before-about-pro.jpg), [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-3/before-about-se.jpg). The numbers: [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51184726051/round-4/pro/about-1-moves.csv), [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51184726051/round-4/se/about-2-moves.csv).
+
+It is not only the About page:
+
+| Page | iPhone SE | iPhone 17 Pro |
+|---|---|---|
+| About | 5 jumps, both times | 5 jumps, both times |
+| Essay "Can Artificial Minds Feel?" | 5 jumps | 5 jumps |
+| Essay "Same Camera, New Lens" | 3 or more jumps | 5 jumps |
+| Experiment 1, "The Mirror Search" | none seen | 1 jump |
+| Experiment 5, "Where the Light Begins" | 1 jump | 1 jump |
+
+Where it comes from, as I read the code: `SiteWebView.nudge` moves every page by one point and back, to make a page that loaded blank draw itself. It is asked for at 0.9, 1.4, 2.2 and 3.5 seconds after a page is ready, and at 0.3 and 1.2 seconds after it has loaded.
