@@ -52,7 +52,12 @@ struct ReaderView: View {
 
     @State private var machine = ReaderStateMachine(openedAt: Date())
     @State private var headings: [(id: String, text: String, level: Int)] = []
+    /// The bar slides away as the reader reads on and comes back on a small scroll up (the owner, 22 December 2026). Its
+    /// room at the top stays, so the page never moves when it does.
     @State private var barsShown = true
+    @State private var barHeight: CGFloat = 0
+    @State private var toTop = 0
+    @State private var readerID = UUID()
     @State private var progress: Double = 0
     @State private var note: SourceNote?
     @State private var noteRoute: Route?
@@ -170,7 +175,16 @@ struct ReaderView: View {
 
     private var header: some View {
         let action: (() -> Void)? = hasContents ? { toggleContents() } : nil
+        // It slides up inside its own room, cut at the foot of the clock's band, and while it is away its room lets every
+        // touch through to the page.
         return ReadingBar(back: { back() }, contents: action, piece: piece, url: target.withdrawn ? nil : pageURL)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { h in
+                if abs(h - barHeight) > 0.5 { barHeight = h }
+            }
+            .offset(y: barsShown ? 0 : -barHeight)
+            .clipShape(Rectangle())
+            .allowsHitTesting(barsShown)
+            .accessibilityHidden(!barsShown)
     }
 
     private var pageLayers: some View {
@@ -207,7 +221,7 @@ struct ReaderView: View {
                 SiteWebView(model: model, url: url, piece: piece, bridge: true, fragment: target.fragment, atTop: target.atTop,
                             textFactor: model.textFactor(for: piece, dynamicTypeScale: Double(bodySize / 17)),
                             insets: EdgeInsets(top: barTop, leading: 0, bottom: bottomInset + 16, trailing: 0),
-                            dismissBook: dismissBook, jump: jump, keyScroll: keyScroll, drawKick: drawKick,
+                            dismissBook: dismissBook, jump: jump, toTop: toTop, barAway: barsShown ? 0 : barHeight, keyScroll: keyScroll, drawKick: drawKick,
                             askAgain: !secondView, changeView: !secondView, onKey: { k in
                                 switch k {
                                 case "escape":
@@ -268,7 +282,7 @@ struct ReaderView: View {
             // fade at its foot, no line (tester A02, A03).
             if pageLoaded && liveSafeTop > 0 {
                 VStack(spacing: 0) {
-                    Theme.paper.frame(height: liveSafeTop)
+                    Theme.paper.frame(height: max(0, liveSafeTop - (barsShown ? 0 : barHeight)))
                     // The fade only once the page has scrolled: at the top it would wash out the page's first 10
                     // points, the picture's or the title's top (review R-23).
                     LinearGradient(colors: [Theme.paper, Theme.paper.opacity(0)], startPoint: .top, endPoint: .bottom)
@@ -344,7 +358,9 @@ struct ReaderView: View {
             model.traceOpen("reader \(piece?.id ?? pageURL?.lastPathComponent ?? "")")
             if piece == nil && !target.withdrawn && !TestSwitch.old("SPIN") { model.trace("cover with the spinner") }
             if Self.assistiveTechRunning { barsShown = true }
+            ReaderTop.opened(readerID) { goToTop() }
         }
+        .onDisappear { ReaderTop.closed(readerID) }
         // The bars never hide while VoiceOver or Switch Control runs (SiteWebView drops the page's "bars" messages
         // then), and when one is turned on with the bars hidden they come back, so Back is always there (hunt
         // app-review-3: turned on after a scroll, the bars stayed hidden for good).
@@ -578,6 +594,7 @@ struct ReaderView: View {
     private func handle(_ e: BridgeEvent) {
         switch e {
         case .ready(let h):
+            showBar(true)      // a page loaded again starts with its bar
             headings = h
             // The page is parsed and its text is there: if every picture has not arrived 0.8 s later, show it anyway
             // (testers A14, B-23, C-19; sitting 14: was 3 s, a wait the owner saw as a blank page). The pages are in
@@ -686,9 +703,11 @@ struct ReaderView: View {
             selectedChapter = p.headingID
             model.places.save(p)
             model.placesChanged()
-        case .book(let open): bookOpen = open
-        case .bars:
-            break // The owner chose a persistent reader header.
+        case .book(let open):
+            bookOpen = open
+            if open { showBar(true) }
+        case .bars(let up): showBar(up)
+        case .clock: goToTop()
         case .note(let t): note = t
         case .picture(let src):
             if let id = model.index?.pictures.first(where: { $0.file == SiteURL.toWeb(src) || $0.sizes.values.contains { $0 == SiteURL.toWeb(src) } })?.id {
@@ -701,6 +720,22 @@ struct ReaderView: View {
 
     private static var assistiveTechRunning: Bool {
         UIAccessibility.isVoiceOverRunning || UIAccessibility.isSwitchControlRunning
+    }
+
+    /// The bar never goes while VoiceOver or Switch Control runs, on a screen whose controls stand at its side, or while
+    /// Contents, a note or a book of the Canon is open.
+    private func showBar(_ up: Bool) {
+        let stays = Self.assistiveTechRunning || sideBars || systemSideBars || showContents || (columnFits && columnOpen)
+            || note != nil || bookOpen || !coverGone
+        let show = up || stays
+        guard show != barsShown else { return }
+        model.trace(show ? "bar back" : "bar away")
+        withAnimation(UIAccessibility.isReduceMotionEnabled ? nil : .easeOut(duration: 0.2)) { barsShown = show }
+    }
+
+    private func goToTop() {
+        showBar(true)
+        toTop += 1
     }
 
     private func showBarsForAssistiveTech() {
