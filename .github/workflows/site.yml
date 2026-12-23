@@ -1,11 +1,15 @@
 # The website, tested whole: every page in three browsers at three widths, against a copy, never against the live site.
 #
-#   look:     asks GitHub for the newest commit of the public website. When that commit has been tested, the run ends here
+#   look:     asks GitHub for the newest commit of the public website. When it passed before, the run ends here, green.
+#             When it failed before, the run ends here, red, with the faults: it stays red until a new commit passes
 #   browser:  two machines for each browser, which share the visits: each takes the copy of the site and runs tools/test.py site
-#   site:     joins the six results, writes the summary, and notes the commit as tested
+#   site:     joins the six results, writes the summary, and notes the commit as passed or failed
+#   issue:    after a failed run, opens one issue for that commit of the website, or brings it up to date
 #
-# The timer asks once an hour. GitHub runs timers from the default branch alone. The note of what was tested is an entry
-# in the Actions cache named after the commit: no token and no secret.
+# The timer asks once an hour. GitHub runs timers from the default branch alone. What is known about a commit is an entry
+# in the Actions cache, named after the commit and after these tests: when the tests change, the commit is tested again.
+# A run that lost a machine or its time leaves no note, so the next hour tries again. There is no secret. The issue is
+# written with the workflow's own token, by a job that may write issues and nothing else. A push to a branch opens none.
 name: Website
 
 on:
@@ -37,30 +41,46 @@ jobs:
     timeout-minutes: 3
     outputs:
       commit: ${{ steps.head.outputs.commit }}
+      name: ${{ steps.head.outputs.name }}
       go: ${{ steps.say.outputs.go }}
     steps:
+      - uses: actions/checkout@v7
       - name: The newest commit of the website
         id: head
         run: |
           commit=$(git ls-remote "$SITE" HEAD | cut -f1)
           [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "GitHub gave no commit for the website"; exit 1; }
           echo "commit=$commit" >> "$GITHUB_OUTPUT"
-      - name: Was it tested
-        id: mark
+          echo "name=$commit-$TESTS" >> "$GITHUB_OUTPUT"
+        env:
+          TESTS: ${{ hashFiles('Tests/site/**', 'Tests/pages/lib/**', 'Tests/pages/package-lock.json') }}
+      - name: Did it pass before
+        id: passed
         uses: actions/cache/restore@v5
         with:
-          path: site-tested.txt
-          key: site-tested-${{ steps.head.outputs.commit }}
+          path: site-mark.md
+          key: site-passed-${{ steps.head.outputs.name }}
           lookup-only: true
+      - name: Did it fail before
+        id: failed
+        uses: actions/cache/restore@v5
+        with:
+          path: site-mark.md
+          key: site-failed-${{ steps.head.outputs.name }}
       - name: Say so
         id: say
         env:
           COMMIT: ${{ steps.head.outputs.commit }}
-          TESTED: ${{ steps.mark.outputs.cache-hit }}
+          PASSED: ${{ steps.passed.outputs.cache-hit }}
+          FAILED: ${{ steps.failed.outputs.cache-hit }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$TESTED" = true ]; then
-            echo "Nothing changed: commit ${COMMIT:0:8} of the website was tested before." | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$PASSED" = true ]; then
+            echo "Nothing changed: commit ${COMMIT:0:8} of the website has passed." | tee -a "$GITHUB_STEP_SUMMARY"
             echo "go=false" >> "$GITHUB_OUTPUT"
+          elif [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$FAILED" = true ]; then
+            echo "Still red: commit ${COMMIT:0:8} of the website failed its tests, and no newer commit is there." | tee -a "$GITHUB_STEP_SUMMARY"
+            tee -a "$GITHUB_STEP_SUMMARY" < site-mark.md
+            exit 1
           else
             echo "Commit ${COMMIT:0:8} of the website is tested now." | tee -a "$GITHUB_STEP_SUMMARY"
             echo "go=true" >> "$GITHUB_OUTPUT"
@@ -124,20 +144,50 @@ jobs:
           path: artifacts/parts
       - name: Join the results
         run: python3 tools/test.py site --combine artifacts/parts
-      # A commit counts as tested when all six machines left a result, also when they found faults: the red run has said so.
-      - name: Note the commit as tested
+      # passed, failed or untested: Tests/site/level.py says which. An untested commit gets no note.
+      - name: What to note about the commit
         id: note
         if: always()
         run: |
-          n=$(find artifacts/parts -name webkit.json -o -name chromium.json -o -name firefox.json | wc -l)
-          if [ "$n" -eq 6 ]; then date -u > site-tested.txt; echo "done=true" >> "$GITHUB_OUTPUT"; fi
+          state=$(cat artifacts/test-results/site-state.txt 2>/dev/null || echo untested)
+          echo "The commit is noted as: $state"
+          echo "state=$state" >> "$GITHUB_OUTPUT"
+          cp artifacts/test-results/issue.md site-mark.md 2>/dev/null || echo "No faults were written down." > site-mark.md
       - uses: actions/cache/save@v5
-        if: ${{ always() && steps.note.outputs.done == 'true' }}
+        if: ${{ always() && (steps.note.outputs.state == 'passed' || steps.note.outputs.state == 'failed') }}
         with:
-          path: site-tested.txt
-          key: site-tested-${{ needs.look.outputs.commit }}
+          path: site-mark.md
+          key: site-${{ steps.note.outputs.state }}-${{ needs.look.outputs.name }}
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: website
           path: artifacts/test-results
+
+  issue:
+    name: Tell it in an issue
+    needs: [look, site]
+    if: ${{ !cancelled() && needs.look.outputs.go == 'true' && needs.site.result != 'success' && github.event_name != 'push' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: website
+          path: result
+      - name: Open the issue of this commit, or bring it up to date
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ needs.look.outputs.commit }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Website commit ${COMMIT:0:12} fails its tests"
+          { echo "The newest run: $RUN"; echo; cat result/website/issue.md result/issue.md 2>/dev/null || echo "The run ended before the results were joined. Its page shows where."; } > body.md
+          number=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues?state=all&per_page=100" --jq ".[] | select(.pull_request == null and .title == \"$title\") | .number" | head -1)
+          if [ -n "$number" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$number" -F body=@body.md -f state=open --jq .html_url
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$title" -F body=@body.md --jq .html_url
+          fi

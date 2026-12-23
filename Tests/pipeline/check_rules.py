@@ -291,6 +291,10 @@ def site_workflow(root):
                        (r"^\s*- cron: '\d+ \* \* \* \*'$", "it does not look once an hour")):
         if not re.search(need, text, re.M):
             yield path, "site", what
+    # The token of this workflow reads the code. One job may write issues, and nothing may write more.
+    writes = re.findall(r"^ *[\w-]+: *(?:write|write-all)\b.*$|^ *permissions: *\S+.*$", text, re.M)
+    if [w.strip() for w in writes] != ["issues: write"]:
+        yield path, "site", "its token may write issues in one job and nothing else"
 
 
 def unit_rows(root):

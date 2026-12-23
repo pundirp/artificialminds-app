@@ -39,6 +39,12 @@ While you work on one test:
 tests every page, with two machines for each browser. When it has not, the run ends in seconds and says so. A red run
 means that a reader can see a fault on the published site.
 
+A commit of the website that failed stays red: every later run ends red in seconds, with the same faults, until a newer
+commit passes. A failed run also opens an issue in this repository, one for each commit of the website, or brings it up
+to date. When these tests change, for example because a fault went into `known-faults.json`, the commit is tested again.
+A run that lost a machine says nothing about the site, so the next hour tries again. The issue is not closed by itself. Somebody who doubts a red result can start the
+workflow by hand: that run always tests the commit again.
+
 ## What is tested
 
 - `files.mjs` reads the files with no browser: links, the search's list, the lists for machines, private addresses, code

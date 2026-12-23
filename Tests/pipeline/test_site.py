@@ -4,7 +4,10 @@ import importlib.util
 import io
 import json
 import os
+import re
+import subprocess
 import tempfile
+import textwrap
 import unittest
 from unittest import mock
 
@@ -145,6 +148,78 @@ class Site(unittest.TestCase):
         self.assertEqual(list(rules.site_workflow(self.root)), [])
         self.put(".github/workflows/site.yml", text.replace("[webkit, chromium, firefox]", "[chromium]"))
         self.assertEqual([x[2] for x in rules.site_workflow(self.root)], ["it does not run in the three browsers"])
+
+    def note(self, parts):
+        out = os.path.join(self.root, "artifacts", "test-results")
+        self.combine(parts)
+        with open(os.path.join(out, "site-state.txt"), encoding="utf-8") as f, open(os.path.join(out, "issue.md"), encoding="utf-8") as g:
+            return f.read().strip(), g.read()
+
+    def test_a_commit_is_noted_as_passed_failed_or_untested(self):
+        clean = [result(e) for e in ENGINES]
+        self.assertEqual(self.note(clean)[0], "passed")
+        state, text = self.note([result("webkit", faults=[{**FAULT, "says": "words are cut @someone"}]), *clean[1:]])
+        self.assertEqual(state, "failed")
+        self.assertIn("about/about.html, 375, webkit: words are cut", text)
+        self.assertNotIn("@someone", text)
+        self.assertEqual(self.note([{"engine": "webkit", "error": "it died", "all": [], "planned": []}, *clean[1:]])[0], "untested")
+
+    def step(self, name, env, files):
+        """Runs a step of site.yml in a folder of its own, with a gh that writes down what it is asked."""
+        with open(os.path.join(ROOT, ".github", "workflows", "site.yml"), encoding="utf-8") as f:
+            text = f.read()
+        script = textwrap.dedent(re.search(r"- name: " + name + r"\n.*?run: \|\n((?: {10}[^\n]*\n|\n)+)", text, re.S)[1])
+        folder = tempfile.mkdtemp(dir=self.root)
+        for path, words in {**files, "bin/gh": "#!/bin/bash\necho \"$@\" >> \"$PWD/asked\"\n[[ \"$*\" == *--paginate* ]] && echo -n \"$HAVE\"\nexit 0\n"}.items():
+            os.makedirs(os.path.dirname(os.path.join(folder, path)), exist_ok=True)
+            with open(os.path.join(folder, path), "w", encoding="utf-8") as f:
+                f.write(words)
+        os.chmod(os.path.join(folder, "bin", "gh"), 0o755)
+        env = {"PATH": os.path.join(folder, "bin") + ":" + os.environ["PATH"], "GITHUB_STEP_SUMMARY": folder + "/sum",
+               "GITHUB_OUTPUT": folder + "/out", "GITHUB_REPOSITORY": "o/r", "COMMIT": "a" * 40, "RUN": "the-run", **env}
+        p = subprocess.run(["bash", "-e", "-o", "pipefail", "-c", script], cwd=folder, env=env, capture_output=True, text=True)
+
+        def read(name):
+            path = os.path.join(folder, name)
+            if not os.path.exists(path):
+                return ""
+            with open(path, encoding="utf-8") as f:
+                return f.read()
+        return p.returncode, p.stdout + p.stderr, read
+
+    def test_a_failed_commit_stays_red_and_a_passed_one_ends_green(self):
+        mark = {"site-mark.md": "words are cut\n"}
+        code, out, _ = self.step("Say so", {"GITHUB_EVENT_NAME": "schedule", "PASSED": "", "FAILED": "true"}, mark)
+        self.assertEqual(code, 1, out)
+        self.assertIn("words are cut", out)
+        code, out, read = self.step("Say so", {"GITHUB_EVENT_NAME": "schedule", "PASSED": "true", "FAILED": ""}, {})
+        self.assertEqual((code, read("out")), (0, "go=false\n"), out)
+        for event, failed in (("schedule", ""), ("workflow_dispatch", "true")):
+            code, out, read = self.step("Say so", {"GITHUB_EVENT_NAME": event, "PASSED": "", "FAILED": failed}, mark)
+            self.assertEqual((code, read("out")), (0, "go=true\n"), out)
+
+    def test_a_failed_run_opens_one_issue_and_then_updates_it(self):
+        name, files = "Open the issue of this commit, or bring it up to date", {"result/website/issue.md": "words are cut\n"}
+        code, out, read = self.step(name, {"HAVE": ""}, files)
+        self.assertEqual(code, 0, out)
+        self.assertIn("repos/o/r/issues -f title=Website commit aaaaaaaaaaaa fails its tests", read("asked"))
+        self.assertNotIn("PATCH", read("asked"))
+        self.assertIn("words are cut", read("body.md"))
+        code, out, read = self.step(name, {"HAVE": "7\n"}, files)
+        self.assertEqual(code, 0, out)
+        self.assertIn("-X PATCH repos/o/r/issues/7", read("asked"))
+        self.assertEqual(len(read("asked").splitlines()), 2)
+        code, out, read = self.step(name, {"HAVE": ""}, {"x": ""})
+        self.assertEqual(code, 0, out)
+        self.assertIn("ended before the results were joined", read("body.md"))
+
+    def test_the_rules_find_a_token_that_may_write_more(self):
+        self.put("Tests/site/a.mjs", "")
+        with open(os.path.join(ROOT, ".github", "workflows", "site.yml"), encoding="utf-8") as f:
+            text = f.read()
+        for wrong in (text.replace("contents: read", "contents: write"), text + "\npermissions: write-all\n"):
+            self.put(".github/workflows/site.yml", wrong)
+            self.assertEqual([x[2] for x in rules.site_workflow(self.root)], ["its token may write issues in one job and nothing else"])
 
 
 if __name__ == "__main__":

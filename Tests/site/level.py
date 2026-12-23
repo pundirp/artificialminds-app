@@ -57,7 +57,35 @@ def run(a, root, runner):
     s = join(rows, parts, engines, level, whole, a, runner, time.time() - began, budget)
     code = runner.finish(s, a.out, level if a.combine or engines == whole else f"{level}-{'-'.join(engines)}" + (a.part or "").replace("/", "-of-"))
     tell(parts)
+    if a.combine:
+        os.makedirs(a.out, exist_ok=True)
+        with open(os.path.join(a.out, "site-state.txt"), "w", encoding="utf-8") as f:
+            f.write(state(s, parts) + "\n")
+        with open(os.path.join(a.out, "issue.md"), "w", encoding="utf-8") as f:
+            f.write(short(s))
     return code
+
+
+def state(s, parts):
+    """What site.yml may note about the commit. passed: it need not be tested again. failed: the site has a fault, and
+    every later run stays red. untested: something else went wrong, such as a lost machine, so the next hour tries again."""
+    if s["ok"]:
+        return "passed"
+    whole = len(parts) == len(ENGINES["site-full"]) and not any(p.get("error") for p in parts)
+    return "failed" if whole and any(p["faults"] for p in parts) else "untested"
+
+
+def short(s):
+    """The faults alone, for the issue. Words of the site stand in it as text: no @name in them calls anyone."""
+    lines = []
+    for r in s["results"]:
+        if r["status"] != "passed":
+            lines += ["", f"**{r['name']}** (`{r['id']}`)"] + ["- " + w[:300] for w in r["why"][:5]]
+            if len(r["why"]) > 5:
+                lines.append(f"- and {len(r['why']) - 5} more")
+    lines += [""] + ["- " + p[:300] for p in s["problems"] if not p.endswith((": failed", ": missing"))]
+    text = "\n".join(lines).strip() + "\n"
+    return re.sub(r"@(?=\w)", "@\u200b", text)[:30000]
 
 
 def work(a, root, level, engines, out, began):
