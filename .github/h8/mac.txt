@@ -1,6 +1,2 @@
-# Run 5. tag | kind | device | tests
-se-named | ui | iPhone SE (3rd generation) | HomeCardMenuTests PanelsTests ViewerLayoutTests MatchSiteTests/test3ContinueReadingInTwoArticles
-se-seam | ui | iPhone SE (3rd generation) | SeamFixTests
-se-bar | ui | iPhone SE (3rd generation) | LogoHomeTests ReaderBarShareTests
-ipad-last | ui | iPad Pro 13-inch (M5) | MatchSiteTests/test3ContinueReadingInTwoArticles ReaderLayerFixTests/testOneColumnWithContentsOpenAndClosed ReaderLayerFixTests/testContentsMarksNothingAtTheTitle PanelsTests/testContentsShowsTheCardAndTheRows ReaderBarShareTests/testSharePanelAtTheTop ReaderBarShareTests/testSharePanelAtTheEnd Build9FixTests/testMenuChaptersAndRelatedReading
-se-older | ui | iPhone SE (3rd generation) | ShellFixTests/testAFinishedEssayGivesWayToTheOlderOne ShellFixTests/testAnEssayIsFinishedWhereItsTextEnds ShellFixTests/testWithNothingUnfinishedTheNextEssayIsOffered RefreshedPagesTests
+# Run 6. tag | kind | device | tests
+se-viewer | ui | iPhone SE (3rd generation) | ViewerLayoutTests ShareTests ReadingTests
