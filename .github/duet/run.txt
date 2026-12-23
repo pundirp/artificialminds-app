@@ -1,4 +1,4 @@
-brief 3, run 5: an iPad and an iPhone on their side, and what leaves the grey half
+brief 3, run 5: an iPad and an iPhone on their side, what leaves the grey half, and three last review steps
 app: main 12a3e0d
 devices: pro ipad
 site: a1e5db76049b2fd25582e92f19c343477a850820
