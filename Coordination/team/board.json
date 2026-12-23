@@ -3164,6 +3164,27 @@
       "note": "Temporary hosted-only workflow. Never merge. Offline WebKit measured layouts and checked actions. Native simulator walk remains separate. Base 9dbb4aead96e22912fceb643e6dfcf528ad3ee72 checked against c1eb05f266e6cd48c891855a9844e772a4916faf. Passed 408 WebKit checks at 135/150/175/200%, all five experiment interactions at 200%, 498 AMCore tests, privacy, bundle, unsigned Release and simulator test compilation. No native walk. https://github.com/pundirp/artificialminds-app/actions/runs/50969631814",
       "updated": "2026-12-22T04:26:10Z",
       "published": "6b599ee16bb5a7c81f4a6a19c421c468eedcbb16"
+    },
+    {
+      "id": "site-tracker-1223-f14",
+      "owner": "Fable / website tracker F14",
+      "branch": "coord/briefs",
+      "base": "coord/briefs",
+      "start": "911f9912ba5190fe7bcc296ecc452011d2f6ccd0",
+      "state": "review",
+      "scope": [
+        "app/Coordination/website/ASTRA-WEBSITE-TRACKER.md",
+        "app/Coordination/astra/ASTRA-BRIEF-WEBSITE-1223.md"
+      ],
+      "repository": "pundirp/artificialminds-app",
+      "dependencies": {
+        "main": "2a37bc879e4883083981983cfaf6704ab66675b1",
+        "site": "20a9256cf39ce5ca05838f425cf3f492bef39f2f"
+      },
+      "why": "One tracker for every change in Astra's website package, with status, reason, open decision and site commit. Pundir asked for it so that Astra and Claude coordinate through GitHub.",
+      "note": "Tracker and brief are on coord/briefs at 911f9912ba5190fe7bcc296ecc452011d2f6ccd0. The plain witness chair and the round 34 items are live in site commit 20a9256. Pundir said on 23 December to put the envelope (D03) and the Colonel and Ellen (D08) in. Open items for Astra are listed in the brief. Pundir allowed this one posting on astra/coordination.",
+      "updated": "2026-12-23T15:55:40Z",
+      "reports_commit": "68ee50af954357740dd367a973cffd062cd8646b"
     }
   ]
 }
