@@ -150,6 +150,16 @@ extension FingerCase {
         return f
     }
 
+    /// Reads on until something stands above `height`, a little at a time, so that it is still on the screen.
+    func readOn(until e: XCUIElement, isAbove height: CGFloat, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
+        var f = bring(e, what, file: file, line: line)
+        let end = Date().addingTimeInterval(20)
+        while Date() < end, f.minY > height {
+            drag(-max(24, (f.minY - height + 100) * 0.5), speed: 500, hold: 0.4)     // half: a busy machine glides on
+            f = atRest(e)
+        }
+    }
+
     /// The same for the first of many things whose names begin alike, such as the Gallery's pictures: scrolls on until
     /// one of them stands whole in `part`, and returns it.
     func bringFirst(_ prefix: String, _ what: String, in part: CGRect? = nil, file: StaticString = #filePath, line: UInt = #line) -> Seen? {

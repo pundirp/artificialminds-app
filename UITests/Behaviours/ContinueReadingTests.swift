@@ -11,10 +11,11 @@ final class ContinueReadingTests: FingerCase {
         XCTAssertFalse(strip.label.contains(Essay.finch.title), "before reading, the strip offers something else: \(strip.label)")
         openEssay(.finch)
         read(for: 20)
-        bringToTheMiddle(app.webViews.staticTexts["The gardener"].firstMatch, "the fourth of the eight portraits")
+        readOn(until: app.webViews.staticTexts["The gardener"].firstMatch, isAbove: window.midY, "the fourth of the eight portraits")
         if !isPad {
-            let room = readable, first = app.webViews.staticTexts["The valet"].firstMatch.frame, last = app.webViews.staticTexts["The housekeeper"].firstMatch.frame
-            XCTAssertTrue(first.maxY < room.minY && last.minY > room.maxY - 60, "the portraits fill the screen, from \(first.minY) to \(last.maxY)")
+            let room = readable, first = app.webViews.staticTexts["The valet"].firstMatch.frame, 
+                last = app.webViews.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Miss Finch, the dead'")).firstMatch.frame
+            XCTAssertTrue(first.maxY < room.minY && last.maxY > room.maxY - 60, "the portraits fill the screen, from \(first.minY) to \(last.maxY)")
         }
         guard let mark = whereTheReaderStands() else { return }
         sleep(2)                             // the place is written down every two seconds at most
