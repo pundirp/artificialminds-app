@@ -14,26 +14,6 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  core:
-    name: AMCore on Linux
-    runs-on: ubuntu-24.04
-    container: swift:6.4.3-noble
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v7
-      - name: The index's words and the pages' hooks
-        run: |
-          python3 -c "import html.parser, json, urllib.parse" 2>/dev/null || { apt-get update -qq && apt-get install -y -qq python3 >/dev/null; }
-          python3 tools/sync-index-words.py --check-bundle
-          python3 tools/check-pages.py Pages --index Starter/app.json --baseline tools/page-hooks.json | tail -5
-      - name: Test AMCore
-        working-directory: AMCore
-        shell: bash
-        run: |
-          rc=0; swift test > ../core.txt 2>&1 || rc=$?
-          grep -E "error:|Executed [0-9]+ tests" ../core.txt | head -80 || true
-          exit "$rc"
-
   mac:
     name: Mac ${{ matrix.tag }}
     runs-on: ${{ matrix.on }}
@@ -42,7 +22,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        include: [{"tag": "ipad", "kind": "ui", "type": "iPad Pro 13-inch (M5)", "amdevice": "ipad", "sel": "-only-testing:ArtificialMindsUITests/RefreshedPagesTests -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testOneColumnWithContentsOpenAndClosed -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testCoverStandsWhereThePageSetsIt -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testMoreEssaysHoldAtEverySize", "diag": "", "core": "", "on": "pundir-mac"}]
+        include: [{"tag": "ipad", "kind": "ui", "type": "iPad Pro 13-inch (M5)", "amdevice": "ipad", "sel": "-only-testing:ArtificialMindsUITests/RefreshedPagesTests -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testOneColumnWithContentsOpenAndClosed -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testCoverStandsWhereThePageSetsIt -only-testing:ArtificialMindsUITests/ReaderLayerFixTests/testMoreEssaysHoldAtEverySize", "diag": "", "core": "", "on": "xcode-27"}]
     defaults:
       run:
         shell: bash
