@@ -196,7 +196,7 @@ final class SiteRefreshProofTests: XCTestCase {
         let page = Data("<html><body><h1>A New Essay</h1></body></html>".utf8)
         let xpage = Data("<html><body><h1>A New Experiment</h1></body></html>".utf8)
         let essay = Self.site("new-essay/new-essay.html"), exp = Self.site("new-essay/x01.html")
-        let drawing = Self.site("img/menu/p11.webp")
+        let drawing = Self.site("img/menu/p13.webp")   // the site names drawings by number; the app holds 1 to 12
         await net.on(Self.indexAddress, Self.ok(Self.changed { top in
             var pieces = top["pieces"] as! [[String: Any]]
             var e = pieces.first { $0["id"] as? String == "10" }!

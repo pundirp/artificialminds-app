@@ -212,11 +212,11 @@ final class JourneyTests: XCTestCase {
         sleep(1)
         shot("04-search")
         XCTAssertTrue(app.staticTexts["1 result"].waitForExistence(timeout: 5))
-        // Sentences: "toddler" finds 8 lines on 4 pages, as the website's own search does (sitting 8).
+        // Sentences: "toddler" finds 5 lines on 2 pages, as the website's own search does (its index of 22 December).
         let field = app.textFields["search-field"]
         field.tap()
         field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 12) + "toddler\n")
-        XCTAssertTrue(app.staticTexts["8 results"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["5 results"].waitForExistence(timeout: 5))
         let tip = app.buttons["Continue"]
         if tip.exists { tip.tap() }
         sleep(1)
