@@ -155,6 +155,60 @@ def quick_workflow(root):
         m = re.match(r"\s*(?:- +)?if:\s*(.*)", line)
         if m and re.sub(r"^\$\{\{\s*|\s*\}\}$", "", m[1].strip()) not in QUICK_IF:
             yield path, f"line {i}", "a step or job that may be left out"
+    yield from clock(root, path)
+
+
+# What may stand before the clock of a job's tests, word for word: it brings what they need and tests nothing.
+INSTALLS = ("command -v python3 >/dev/null || { apt-get update -qq && apt-get install -y -qq python3-minimal >/dev/null; }",
+            "npm ci --no-audit --no-fund", "npx playwright install webkit", '''for try in 1 2 3; do
+if timeout -k 5 160 npx playwright install-deps webkit > /tmp/deps.txt 2>&1; then exit 0; fi
+echo "::notice::the system libraries did not come, try $try of 3"; sudo pkill apt-get || true; sleep 5
+done
+tail -20 /tmp/deps.txt; exit 1''')
+JOIN = re.compile(r"python3 Tests/gate/join_main\.py --join (\w+|\$\{\{ [\w.]+ \}\})")
+CLOCK = 'echo "AM_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"'
+ROWS = re.compile(r"python3 tools/test\.py (quick|gate) --kind (unit|check|pages)\b.*")
+
+
+def job_steps(text):
+    """[(name, the action it uses or "", its script, its whole text)] of a job's steps, in their order."""
+    lines, out = text.splitlines(), []
+    start = next((i for i, x in enumerate(lines) if re.match(r"\s*steps:\s*$", x)), len(lines))
+    deep = next((len(x) - len(x.lstrip()) for x in lines[start + 1:] if x.lstrip().startswith("- ")), 0)
+    for x in lines[start + 1:]:
+        if x.startswith(" " * deep + "- "):
+            out.append([])
+        if out:
+            out[-1].append(x)
+    found = []
+    for s in out:
+        whole = "\n".join(s)
+        name, uses = (re.search(rf"^\s*(?:- )?{k}: *(.+)$", whole, re.M) for k in ("name", "uses"))
+        found.append((name[1] if name else "no name", uses[1] if uses else "", "\n".join(y for _, script in run_steps(whole) for y in script), whole))
+    return found
+
+
+def clock(root, path):
+    """The clock of a job's tests starts before all that could be a test. A slow test in front of it would not count."""
+    for key, text in jobs(read(root, path)):
+        steps = job_steps(text)
+        tests = [i for i, s in enumerate(steps) if ROWS.search(s[2])]
+        if not tests or "self-hosted" in text:                 # the Mac job has a clock of its own, from its first step on
+            continue
+        start = next((i for i, s in enumerate(steps) if s[2] == CLOCK), None)
+        if start is None or start > tests[0]:
+            yield path, key, "no clock starts before its tests, so their time is not known: a step that runs " + CLOCK
+            continue
+        for name, uses, script, whole in steps[:start]:
+            if uses:
+                if not re.match(r"actions/(checkout|cache)@", uses):
+                    yield path, key, f"it stands before the clock and is no known install step: {uses}"
+            elif JOIN.fullmatch(script):
+                continue
+            elif script not in INSTALLS:
+                yield path, key, f"it stands before the clock and is no known install step, so its time would not count: {name}"
+            elif "timeout-minutes:" not in whole:
+                yield path, key, f"an install step has a limit of its own, or a server that hangs takes the whole job: {name}"
 
 
 def joined(root, path, level):
@@ -199,6 +253,7 @@ def gate_workflow(root):
         if "gate --kind pages" in t or "self-hosted" in t:
             if "join_main.py --join" not in t:
                 yield path, key, "it does not join main into the branch, so it tests another tree than the merge makes"
+    yield from clock(root, path)
     yield from joined(root, path, "gate")
     tries = RUN_TESTS_TRIES.findall(read(root, RUN_TESTS)) if os.path.exists(os.path.join(root, RUN_TESTS)) else []
     if tries != ["2"]:
@@ -430,8 +485,8 @@ RAW_IN_LIBRARY = {
 MEASURES = r"\bXCTAssert\w*\s*\(|\bXCTUnwrap\s*\(|\b(pageShown|articleShown|appears|goes|until|standsWhereItStood|check)\s*\("
 
 
-def swift_code(text):
-    """Swift text with its comments and the insides of its strings blanked, each line where it was."""
+def swift_code(text, keep_strings=False):
+    """Swift text with its comments blanked, and the insides of its strings unless they are to be kept, each line where it was."""
     out, i, n = [], 0, len(text)
     while i < n:
         two, three = text[i:i + 2], text[i:i + 3]
@@ -461,7 +516,10 @@ def swift_code(text):
             out.append(text[i])
             i += 1
             continue
-        out.append('""' + re.sub(r"[^\n]", "", text[i:j]) if text[i] == '"' else re.sub(r"[^\n]", " ", text[i:j]))
+        if keep_strings and text[i] == '"':
+            out.append(text[i:j])
+        else:
+            out.append('""' + re.sub(r"[^\n]", "", text[i:j]) if text[i] == '"' else re.sub(r"[^\n]", " ", text[i:j]))
         i = j
     return "".join(out)
 
@@ -603,8 +661,8 @@ def required_rows(root):
             pinned = os.path.exists(os.path.join(root, "Tests", "pipeline", f"required-{level}.json"))
             if level != "quick" and not pinned and not any(level in r["levels"] for r in reg["rows"]):
                 continue                            # a tree without that level
-            rows, budget, flaky_limit = runner.load_required(root, level)
-            faults = runner.required_faults(reg, rows, budget, level, flaky_limit)
+            rows, limits = runner.load_required(root, level)
+            faults = runner.required_faults(reg, rows, limits, level)
         except (OSError, ValueError, KeyError, TypeError, runner.Bad) as e:
             faults = [str(e)]
         for f in faults:

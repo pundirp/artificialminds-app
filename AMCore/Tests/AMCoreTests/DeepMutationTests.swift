@@ -47,6 +47,7 @@ final class DeepMutationStoreTests: XCTestCase {
     /// FileStore.swift:63 `if !(Self.isDiskFull(error))` survived: an ordinary write failure must be .io, never .full.
     func testAWriteThatFailsForAnotherReasonIsNotFull() throws {
         let root = tempDir()
+        defer { try? FileManager.default.removeItem(at: root) }
         let store = try FileStore(root: root)
         let files = root.appendingPathComponent("files")
         try FileManager.default.removeItem(at: files)
@@ -63,6 +64,7 @@ final class DeepMutationStoreTests: XCTestCase {
     func testTheStoreIsExcludedFromBackup() throws {
         #if canImport(Darwin)
         let root = tempDir()
+        defer { try? FileManager.default.removeItem(at: root) }
         let store = try FileStore(root: root)
         try store.put(Data("x".utf8))
         XCTAssertEqual(try root.resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup, true)

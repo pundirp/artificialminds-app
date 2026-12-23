@@ -5,6 +5,7 @@ import io
 import json
 import os
 import plistlib
+import re
 import subprocess
 import sys
 import tempfile
@@ -231,6 +232,44 @@ class ReleaseBuild(Folder):
             self.assertEqual(release_build.main([]), 1)
         self.assertIn("FAIL WS/App/A.swift:3: error: no such thing", out.getvalue())
         self.assertNotIn(self.root, out.getvalue())
+
+
+class TestsOnTheOwnersMac(unittest.TestCase):
+    """A unit test that runs on the owner's Mac leaves no folder there."""
+    MAKES = re.compile(r"\b(?:let|var) (\w+) = (?:tempDir\(\)|FileManager\.default\.temporaryDirectory\b)")
+
+    def left(self, text, classes):
+        """The lines that make a folder in the temporary folder and are not followed by the line that removes it."""
+        out, lines, owner = [], text.splitlines(), ""
+        for line, after in zip(lines, lines[1:] + [""]):
+            m = re.match(r"(?:final )?(?:class|extension|struct|enum) (\w+)", line)
+            owner = m[1] if m else owner
+            if owner in classes and re.search(r"\btempDir\(\)|\btemporaryDirectory\b", line):
+                m = self.MAKES.search(line)
+                if not m or after.strip() != f"defer {{ try? FileManager.default.removeItem(at: {m[1]}) }}":
+                    out.append(line.strip())
+        return out
+
+    def test_they_remove_the_folders_they_make(self):
+        root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        with open(os.path.join(root, "Tests", "REGISTER.json"), encoding="utf-8") as f:
+            classes = {r["run"][2] for r in json.load(f)["rows"] if r.get("run", [])[1:2] == ["Tests/gate/apple_pictures.py"]}
+        self.assertEqual(classes, {"ImageResponseTests", "DeepMutationStoreTests"})
+        seen, folder = "", os.path.join(root, "AMCore", "Tests", "AMCoreTests")
+        for name in sorted(os.listdir(folder)):
+            if name.endswith(".swift"):
+                with open(os.path.join(folder, name), encoding="utf-8") as f:
+                    text = f.read()
+                seen += text
+                self.assertEqual(self.left(text, classes), [], name)
+        for c in classes:
+            self.assertIn(f"class {c}:", seen)
+
+    def test_a_folder_that_stays_is_found(self):
+        good = "final class A: X {\n    let root = tempDir()\n    defer { try? FileManager.default.removeItem(at: root) }\n}\n"
+        self.assertEqual(self.left(good, {"A"}), [])
+        self.assertEqual(self.left(good.replace("at: root", "at: other"), {"A"}), ["let root = tempDir()"])
+        self.assertEqual(self.left("class A: X {\n    let s = try S(root: tempDir())\n}\n", {"A"}), ["let s = try S(root: tempDir())"])
 
 
 class Pictures(Folder):

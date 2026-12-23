@@ -1,16 +1,21 @@
 """What a branch made looser in the tests, against main. tools/ready.py prints it and a second agent signs it.
 
 looser(old, new) compares two trees and returns lines, each one thing that lets more through than before: a test, a check
-or a row that is gone, a limit that was raised, a fault that was listed as known, a new way out of a test. It cannot tell
-an honest change from a dishonest one, and does not try: it makes both visible. A row, a list or a limit that only gets
-stricter is not listed, and neither is a check that is only added. A line that changed inside an existing test is always
-shown, the old text and the new.
+or a row that is gone, a limit that was raised, a fault that was listed as known, a new way out of a test, a check that now
+stands behind a condition. It cannot tell an honest change from a dishonest one, and does not try: it makes both visible. A
+row, a list or a limit that only gets stricter is not listed. Neither is a new check that is one whole line and nothing
+else. Every other line that changed inside an existing test is listed, the text of a page script in it too.
 
-What it cannot see: whether a changed line is right, whether a new test measures what its name says, and what a value
-means that comes from the app's own code. It shows text, and somebody has to read it.
+It compares text, and somebody has to read it. What it cannot see:
+  - whether a changed line is right, and whether a new test or a new file measures what its name says
+  - a plain new check whose own argument does something: XCTAssertTrue(goBack()) looks like any other check
+  - a change of the app's code, or of a file the tests read (AMCore/Tests/AMCoreTests/Fixtures, a bundled page), that alters what
+    a test meets
+  - whether a condition, a loop or a closure that stands around a check ever lets it run
 A tree is anything with paths() and read(path), where read gives None for a file that is not there.
 """
 import collections
+import datetime
 import difflib
 import json
 import os
@@ -25,15 +30,17 @@ SWIFT = ("UITests/", "AMCore/Tests/")
 # The programs and lists that judge everything else. A change here is listed whatever it is: read it.
 JUDGES = re.compile(r"^(\.github/workflows/(?!testflight|asc-status).*|tools/(test|ready|plant)\.py|Tests/pipeline/(?!test_).*\.py|Tests/gate/.*"
                     r"|Tests/(pages|link|words)/.*\.(py|mjs|js)|tools/(check-pages|check-privacy|sync-index-words)\.py|tools/page-hooks\.json"
-                    r"|Testing/isolated/.*|UITests/Finger/.*|Tests/plants/.*)$")
+                    r"|Testing/isolated/.*|UITests/Finger/.*|Tests/plants/.*|Tests/pipeline/accepted-losses\.json)$")
 ASSIGNS = re.compile(r"^(?!(?:if|guard|for|while|return|switch|case|else)\b)(?:(?:let|var) +)?\(?(\w[\w.]*)[^=<>!\"(]*[-+*]?(?<![=<>!])=(?!=)")
 ACCEPTED = "Tests/pipeline/accepted-losses.json"
 SCRIPT_TESTS = re.compile(r"^(Tests/pipeline/test_\w+\.py|tools/test-[\w-]+\.js)$")
 CHECKS = check_rules.MEASURES + r"|\bXCTFail\s*\(|\b(bring|bringFirst|paste|typeWords)\s*\("
+# A new line that is one of these calls and nothing else can only make a test stricter. `bring` and `typeWords` act, so they are not here.
+PLAIN = re.compile(r"(?:try )?(?:await )?(?:" + check_rules.MEASURES + r"|\bXCTFail\s*\()")
 LIMITS = r"\b(accuracy|within|timeout|most|least|seconds|tolerance|limit|times|patience\w*)\b"
 WAYS_OUT = {r"\bXCTSkip\w*": "a skip", r"\bXCTExpectFailure\b": "an expected failure", r"\bcontinueAfterFailure\b": "continueAfterFailure",
             r"\breturn\b(?!\s*XCTFail)": "a return", r"\bisPad\b|\buserInterfaceIdiom\b": "a branch by device", r"^\s*#if\b": "an #if",
-            r"\bcatch\b|\btry\?": "a swallowed error"}
+            r"\bcatch\b|\btry\?": "a swallowed error", r"\b(break|continue)\b": "a way out of a loop"}
 
 
 class GitTree:
@@ -114,6 +121,18 @@ def brief(value):
     return text if len(text) < 160 else text[:157] + "..."
 
 
+def was_is(a, b):
+    """Two lines side by side. Long ones that begin alike are shown from shortly before the place where they part."""
+    same = len(os.path.commonprefix([a, b]))
+    if b and same > 100 and max(len(a), len(b)) >= 160:
+        a, b = ("..." + x[same - 40:] for x in (a, b))
+    return f"It was: {brief(a)} It is: {brief(b) if b else 'gone'}"
+
+
+def some(lines, most=12):
+    return " | ".join(brief(x) for x in lines[:most]) + (f" | and {len(lines) - most} more: read the diff" if len(lines) > most else "")
+
+
 # ---------------------------------------------------------------- the register and the lists
 
 def registers(old, new):
@@ -167,6 +186,8 @@ def registers(old, new):
         for key in ("budget_seconds", "flaky_limit"):
             if a.get(key) is not None and (b.get(key) is None or b[key] > a[key]):
                 out.append(f"{path}: {key} raised from {a[key]} to {b.get(key)}")
+        if a.get("budget_for") and a["budget_for"] != b.get("budget_for"):
+            out.append(f"{path}: the budget counts for {b.get('budget_for')}, it was {a.get('budget_for')}")
     return out
 
 
@@ -217,6 +238,17 @@ def lists(old, new):
         out.append(f"{path}: the list is new, with {len(joined)} classes for which none of the new rules holds")
     else:
         out += [f"{path}: the class {c} joined the old tests, so none of the new rules holds for it" for c in joined]
+    losses = [{r.get("gone"): r for r in data(t, ACCEPTED, {}).get("losses", [])} for t in (old, new)]
+    for gone, was in losses[0].items():
+        now = losses[1].get(gone)
+        if now is None:
+            out.append(f"{ACCEPTED}: the loss of {gone} is no longer written down. Is it made good? It was due on {was.get('until')}")
+            continue
+        if was.get("until") != now.get("until"):
+            out.append(f"{ACCEPTED}: the day for {gone} moved from {was.get('until')} to {now.get('until')}")
+        out += [f"{ACCEPTED}: {gone} no longer says: {x}" for x in was.get("lost", []) if x not in now.get("lost", [])]
+    out += [f"{ACCEPTED}: a loss is accepted: {gone}, until {r.get('until')}: {some(r.get('lost') or ['nothing is written down'])}"
+            for gone, r in losses[1].items() if gone not in losses[0]]
     path = "Tests/plants/plants.py"
 
     def plants(tree):
@@ -227,54 +259,128 @@ def lists(old, new):
 
 # ---------------------------------------------------------------- the tests themselves
 
+Line = collections.namedtuple("Line", "text inside quoted")       # inside: the openings of the blocks it stands in
+
+
 def functions(text):
-    """{Class/name: body} of a Swift file, comments out and strings kept."""
+    """({Class/name: its lines}, the lines outside all functions) of a Swift file, comments out and strings kept."""
     code, out = check_rules.swift_code(text), {}
-    lines, plain = text.splitlines(), code.splitlines()
+    lines, plain = check_rules.swift_code(text, keep_strings=True).splitlines(), code.splitlines()
+    free = [bool(x.strip()) for x in lines]
     places = [(m.start(), m[2]) for m in re.finditer(r"^(?:@\w+(?:\([^)]*\))?\s+|final |private |public |open )*(class|extension|struct|enum)\s+(\w+)", code, re.M)]
     for name, first, body in check_rules.swift_functions(code):
         at = sum(len(x) + 1 for x in plain[:first - 1])
         owner = next((c for start, c in reversed(places) if start <= at + len(plain[first - 1])), "")
         begin = code.find(body, at) if body else at
         top = code.count("\n", 0, begin)
-        # The lines as written, but none that is a comment alone.
-        kept = [re.sub(r"\s+//.*$", "", x).strip() for x, y in zip(lines[top:top + body.count("\n") + 1], plain[top:]) if y.strip()]
+        last = top + body.count("\n") + 1
         key, n = f"{owner}/{name}", 2
         while key in out:
             key, n = f"{owner}/{name} ({n})", n + 1
-        out[key] = [x for x in kept if x not in ("{", "}")]
+        head = [Line(x.strip(), (), False) for x in lines[first - 1:top] if x.strip()]         # a head may take several lines
+        out[key] = head + blocks(lines[top:last], body.split("\n"))
+        free[first - 1:last] = [False] * (last - first + 1)
+    return out, [x.strip() for x, y in zip(lines, free) if y]
+
+
+def blocks(lines, code):
+    """The lines of a function, each with the openings of the blocks around it: `if x {`, `for y in z {`, `let later = {`."""
+    out, stack, switches = [], [], []
+    for number, (line, bare) in enumerate(zip(lines, code)):
+        text, quoted = line.strip(), number > 0 and not bare.strip() and bool(line.strip())
+        closing = len(re.match(r"[\s})\]]*", bare)[0])
+        was = ""
+        for ch in bare[:closing]:
+            if ch == "}" and stack:
+                was = stack.pop()
+        if text.startswith(("#else", "#elseif", "#endif")) and switches and not quoted:
+            was = switches.pop()
+        if text and (quoted or text not in ("{", "}")):
+            out.append(Line(text, tuple(stack[1:] + switches), quoted))
+        opening = f"{was} ... {text}" if was and re.match(r"[}\s]*else|#else", text) else text
+        if text.startswith(("#if", "#else")) and not quoted:
+            switches.append(opening)
+        for ch in bare[closing:]:
+            if ch == "{":
+                stack.append(opening)
+            elif ch == "}" and stack:
+                stack.pop()
     return out
+
+
+def is_plain(line):
+    """Whether a line is one check and nothing else: no block, no second statement, nothing after its bracket."""
+    code = check_rules.swift_code(line)
+    m, depth = PLAIN.match(code), 0
+    if not m or "{" in code or ";" in code:
+        return False
+    for i, ch in enumerate(code):
+        depth += {"(": 1, ")": -1}.get(ch, 0)
+        if ch == ")" and depth == 0:
+            return i == len(code) - 1
+    return False
 
 
 def swift(old, new, had, has):
     out, was, now = [], {}, {}
-    for tree, paths, into in ((old, had, was), (new, has, now)):
-        for path in sorted(paths):
-            if path.startswith(SWIFT) and path.endswith(".swift"):
-                other = (new if tree is old else old).read(path)
-                text = tree.read(path)
-                if text != other:                               # most files are the same on both sides
-                    for key, body in functions(text).items():
-                        into[key] = (path, body)
-                    if other is not None and tree is old:
-                        out += constants(path, text, other)
+    for path in sorted(p for p in had | has if p.startswith(SWIFT) and p.endswith(".swift")):
+        a, b = old.read(path), new.read(path)
+        if a == b:                                              # most files are the same on both sides
+            continue
+        (before, outside), (after, there) = (functions(t or "") for t in (a, b))
+        was.update({key: (path, body) for key, body in before.items()})
+        now.update({key: (path, body) for key, body in after.items()})
+        if b is not None:
+            out += stand_ins(path, a, b, set(after) - set(before))
+        if a is not None and b is not None:
+            out += constants(path, a, b)
+            out += around(path, outside, there)
+            out += [f"{path}: the helper {key} is gone" for key in before if key not in after and not key.split("/")[1].startswith("test")]
     for key, (path, body) in was.items():
-        test = key.split("/")[1].startswith("test")
         if key not in now:
-            if test:
+            if key.split("/")[1].startswith("test"):
                 out.append(f"{path}: the test {key} is gone")
             continue
         # Two versions of one test under #if and #else: the one most like the old is its heir, the other is a way around it.
         heirs = [k for k in now if k == key or (re.fullmatch(re.escape(key) + r" \(\d+\)", k) and k not in was)]
-        heir = max(heirs, key=lambda k: difflib.SequenceMatcher(None, "\n".join(body), "\n".join(now[k][1])).ratio())
+
+        def words(lines):
+            return "\n".join(x.text for x in lines)
+        heir = max(heirs, key=lambda k: difflib.SequenceMatcher(None, words(body), words(now[k][1])).ratio())
         out += changed(now[heir][0], key, body, now[heir][1])
-        out += [f"{now[k][0]}: {key} has a second version: {brief(' '.join(now[k][1]))}" for k in heirs if k != heir]
+        out += [f"{now[k][0]}: {key} has a second version: {brief(' '.join(x.text for x in now[k][1]))}" for k in heirs if k != heir]
     return out
+
+
+def stand_ins(path, a, b, fresh):
+    """New functions that take the place of one the tests call already, so that no line of a test needs to change."""
+    out, before, code = [], check_rules.swift_code(a or ""), check_rules.swift_code(b)
+    for name in sorted({k.split("/")[1].split(" ")[0] for k in fresh}):
+        if name.startswith("test"):
+            continue
+        known = re.search(CHECKS, name + "(") or name.startswith("XCT")
+        if known or re.search(rf"(?<!func )\b{name}\s*\(", before) or re.search(rf"\boverride\b[^\n{{}}]*\bfunc\s+{name}\b", code):
+            out.append(f"{path}: a new function {name} takes the place of one that tests use already: read it")
+    return out
+
+
+def around(path, a, b):
+    """Lines outside the functions: a class's head, a kept value, an #if around a whole test. Numbers have their own lines."""
+    number = re.compile(NUMBER)
+    names = [{m[1] for x in lines if (m := number.match(x))} for lines in (a, b)]
+    order = [[x for x in lines if not number.match(x)] for lines in (a, b)]
+    out, come = ([x for x in lines if x not in ("{", "}") and not ((m := number.match(x)) and m[1] in names[0] & names[1])] for lines in (minus(a, b), minus(b, a)))
+    if not out and not come:
+        return [f"{path}: lines outside its functions stand in another order: read it"] if order[0] != order[1] else []
+    return [f"{path}: lines outside its functions changed, {len(out)} out, {len(come)} in: read it. Out: {some(out) or 'none'}. In: {some(come) or 'none'}"]
+
+
+NUMBER = r"^\s*(?:private |static |fileprivate )*(?:let|var) (\w+)(?:: *\w+)? *= *(-?[\d_.]+)\s*(?://.*)?$"
 
 
 def constants(path, old, new):
     def read(text):
-        return dict(re.findall(r"^\s*(?:private |static |fileprivate )*(?:let|var) (\w+)(?:: *\w+)? *= *(-?[\d_.]+)\s*(?://.*)?$", text, re.M))
+        return dict(re.findall(NUMBER, text, re.M))
     was, now = read(old), read(new)
     return [f"{path}: {name} was {was[name]}, now {now[name]}" for name in was if name in now and was[name] != now[name]
             and not (re.search(r"patience|limit|most|tolerance|accuracy", name, re.I) and float(now[name].replace("_", "")) < float(was[name].replace("_", "")))]
@@ -301,56 +407,113 @@ def minus(a, b):
     return out
 
 
+def paired(a, b):
+    """Which line of a is which line of b, by their text, in the same block where that is possible: {place in b: place in a}."""
+    pairs, taken = {}, set()
+    for same in (lambda x: (x.text, x.inside), lambda x: x.text):
+        free = {}
+        for i, x in enumerate(a):
+            if i not in taken:
+                free.setdefault(same(x), []).append(i)
+        for j, x in enumerate(b):
+            if j not in pairs and free.get(same(x)):
+                pairs[j] = free[same(x)].pop(0)
+                taken.add(pairs[j])
+    return pairs
+
+
 def changed(path, key, a, b):
-    """What a test, or a helper that tests use, lets through now and did not before."""
+    """What a test, or a helper that tests use, lets through now and did not before. a and b are lists of Line."""
     out, where = [], f"{path}: {key}"
     if a == b:
         return out
-    went, came, seen = minus(a, b), minus(b, a), set()
-    before, after = (sum(len(re.findall(CHECKS, x)) for x in body) for body in (a, b))
+    pairs = paired(a, b)
+    went = [i for i in range(len(a)) if i not in pairs.values()]
+    come = [j for j in range(len(b)) if j not in pairs]
+    told_a, told_b = set(), set()                                # the lines that stand in the list already
+    before, after = (sum(len(re.findall(CHECKS, x.text)) for x in body if not x.quoted) for body in (a, b))
     if after < before:
         out.append(f"{where}: {before} checks before, {after} now")
+    out += behind(where, a, b, pairs)
     for pattern, word in WAYS_OUT.items():
-        fresh = [x for x in came if re.search(pattern, x)]
-        if sum(bool(re.search(pattern, x)) for x in b) > sum(bool(re.search(pattern, x)) for x in a):
-            out += [f"{where}: {word} is new: {brief(x)}" for x in fresh[:4]]
-            seen.update(fresh[:4])
+        fresh = [j for j in come if re.search(pattern, b[j].text) and not b[j].quoted]
+        if sum(bool(re.search(pattern, x.text)) for x in b if not x.quoted) > sum(bool(re.search(pattern, x.text)) for x in a if not x.quoted):
+            for j in fresh:
+                below = sum(bool(re.search(CHECKS, x.text)) for x in b[j + 1:] if not x.quoted)
+                skips = f". THE {below} LINE(S) WITH A CHECK BELOW IT MAY NOT RUN" if below and word in ("a skip", "a return") else ""
+                out.append(f"{where}: {word} is new: {brief(b[j].text)}{inside(b[j])}{skips}")
+            told_b.update(fresh)
+    for body, places in ((a, went), (b, come)):
+        places[:] = [i for i in places if not body[i].quoted]
+
+    def near(i):
+        found = difflib.get_close_matches(a[i].text, [b[j].text for j in come], 1, 0.5)
+        return next((j for j in come if found and b[j].text == found[0]), None)
     watched = re.compile(CHECKS + "|" + LIMITS + r"|\babs\(|\bguard\b|\bwhile\b")
-    gone, come = [x for x in went if watched.search(x)], list(came)
-    for line in gone:
-        twin = next((x for x in come if shape(x) == shape(line)), None)
-        if twin:
-            come.remove(twin)
-            seen.update((line, twin))
-            softer = [f"{where}: {word or 'a number'} was {was:g}, now {now:g}: {brief(twin)}" for (word, was), (_, now) in zip(numbers(line), numbers(twin))
-                      if was != now and not (re.fullmatch(LIMITS, word) and word != "least" and now < was)]
-            out += softer or [f"{where}: assertion changed. It was: {brief(line)} It is: {brief(twin)}"]
-            continue
-        near = difflib.get_close_matches(line, come, 1, 0.5)
-        if near:
-            come.remove(near[0])
-        seen.update([line, *near])
-        out.append(f"{where}: assertion changed. It was: {brief(line)} It is: {brief(near[0]) if near else 'gone'}")
-    # The lines that feed the checks: a number that is now compared with itself, or a constant where a measurement was.
-    named = {m[1] for x in a if (m := ASSIGNS.match(x))}
-    for line in [x for x in went if x not in seen and ASSIGNS.match(x)]:
-        name = ASSIGNS.match(line)[1]
-        heir = next((x for x in come if (m := ASSIGNS.match(x)) and m[1] == name), None) or next(iter(difflib.get_close_matches(line, come, 1, 0.5)), None)
-        if heir:
+    for i in [i for i in went if watched.search(a[i].text)]:
+        line = a[i].text
+        twin = next((j for j in come if shape(b[j].text) == shape(line)), None)
+        heir = near(i) if twin is None else twin
+        told_a.add(i)
+        moved = ""
+        if heir is not None:
             come.remove(heir)
-        seen.update([line, heir])
-        out.append(f"{where}: a value changed. It was: {brief(line)} It is: {brief(heir) if heir else 'gone'}")
-    for line in come:
-        m = ASSIGNS.match(line)
-        if m and m[1] in named:
-            seen.add(line)
-            out.append(f"{where}: a value is set once more: {brief(line)}")
-    # All else that is not a check that was only added: what the test does on its way.
-    left = [sum(x not in seen for x in went), sum(x not in seen and not re.search(CHECKS, x) for x in came)]
-    if any(left):
-        out.append(f"{where}: its other lines changed, {left[0]} out, {left[1]} in: read it")
-    if minus(a, went) != minus(b, came):
+            told_b.add(heir)
+            if b[heir].inside != a[i].inside:
+                moved = inside(b[heir]) or ". It stands in no block now"
+        if twin is not None:
+            now = b[twin].text
+            softer = [f"{where}: {word or 'a number'} was {was:g}, now {new:g}: {brief(now)}{moved}" for (word, was), (_, new) in zip(numbers(line), numbers(now))
+                      if was != new and not (re.fullmatch(LIMITS, word) and word != "least" and new < was)]
+            out += softer or [f"{where}: assertion changed. {was_is(line, now)}{moved}"]
+        else:
+            out.append(f"{where}: assertion changed. {was_is(line, b[heir].text if heir is not None else '')}{moved}")
+    # The lines that feed the checks: a number that is now compared with itself, or a constant where a measurement was.
+    named = {m[1] for x in a if (m := ASSIGNS.match(x.text)) and not x.quoted}
+    for i in [i for i in went if i not in told_a and ASSIGNS.match(a[i].text)]:
+        name = ASSIGNS.match(a[i].text)[1]
+        heir = next((j for j in come if (m := ASSIGNS.match(b[j].text)) and m[1] == name), None)
+        heir = near(i) if heir is None else heir
+        told_a.add(i)
+        if heir is not None:
+            come.remove(heir)
+            told_b.add(heir)
+        out.append(f"{where}: a value changed. {was_is(a[i].text, b[heir].text if heir is not None else '')}")
+    for j in come:
+        m = ASSIGNS.match(b[j].text)
+        if m and m[1] in named and j not in told_b:
+            told_b.add(j)
+            out.append(f"{where}: a value is set once more: {brief(b[j].text)}{inside(b[j])}")
+    # All that is left, but for a new check that is one plain line: what the test does on its way, and the text in its strings.
+    left = [i for i in range(len(a)) if i not in pairs.values() and i not in told_a]
+    more = [j for j in range(len(b)) if j not in pairs and j not in told_b and (b[j].quoted or not is_plain(b[j].text))]
+    for quoted, what in ((True, "THE PAGE SCRIPT OR LONG TEXT IN IT CHANGED"), (False, "its other lines changed")):
+        gone, fresh = [a[i].text for i in left if a[i].quoted == quoted], [b[j].text for j in more if b[j].quoted == quoted]
+        if gone or fresh:
+            out.append(f"{where}: {what}, {len(gone)} out, {len(fresh)} in: read it. Out: {some(gone) or 'none'}. In: {some(fresh) or 'none'}")
+    if [a[i].text for i in sorted(pairs.values())] != [b[j].text for j in sorted(pairs)]:
         out.append(f"{where}: its lines stand in another order: read it")
+    return out
+
+
+def inside(line):
+    return f". It stands inside: {' > '.join(brief(x) for x in line.inside)}" if line.inside else ""
+
+
+def behind(where, a, b, pairs):
+    """Lines that are the same and stand in another block now: a check behind a condition, in a loop, in a closure."""
+    out, moves = [], {}
+    for j, i in sorted(pairs.items()):
+        if a[i].inside != b[j].inside:
+            moves.setdefault((a[i].inside, b[j].inside), []).append(b[j])
+    for (was, now), lines in moves.items():
+        checks = [x.text for x in lines if re.search(CHECKS, x.text) and not x.quoted]
+        gained = [x for x in now if x not in was]
+        words = f"{' > '.join(brief(x) for x in now) or 'no block'}. Before: {' > '.join(brief(x) for x in was) or 'no block'}"
+        if checks and gained:
+            out.append(f"{where}: {len(checks)} CHECK(S) MAY NOT RUN NOW: {some(checks)}. Now inside: {words}")
+        else:
+            out.append(f"{where}: {len(lines)} line(s) stand in another block now: {some([x.text for x in lines])}. Now inside: {words}")
     return out
 
 
@@ -360,15 +523,60 @@ def script_tests(path, a, b):
     if b is None:
         return [f"{path}: the test file is gone"]
     out = []
-    if path.endswith(".py"):
-        def names(text):
-            return re.findall(r"^\s+def (test_\w+)", text, re.M)
-        out += [f"{path}: the test {n} is gone" for n in names(a) if n not in names(b)]
-    pattern = r"\bself\.assert\w+\(" if path.endswith(".py") else r"\b(assert|check|ok|equal|expect|near|same)\w*\s*[.(]"
+    python = path.endswith(".py")
+    pattern = r"\bself\.assert\w+\(" if python else r"\b(assert|check|ok|equal|expect|near|same)\w*\s*[.(]"
+    was, now = pieces(a, python), pieces(b, python)
     before, after = len(re.findall(pattern, a)), len(re.findall(pattern, b))
     if after < before:
         out.append(f"{path}: {before} checks before, {after} now")
-    lines = [x.strip() for x in a.splitlines() if re.search(pattern, x)]
-    there = {x.strip() for x in b.splitlines()}
-    out += [f"{path}: a check changed or went: {brief(x)}" for x in [x for x in lines if x not in there][:6]]
+    for name, lines in was.items():
+        if name not in now:
+            out.append(f"{path}: the {'test' if name.split('.')[-1].startswith('test') else 'helper'} {name.split('.')[-1]} is gone")
+            continue
+        # With their indents: a check that is put behind a condition moves to the right.
+        gone, fresh = minus(lines, now[name]), minus(now[name], lines)
+        fresh = [x for x in fresh if not (re.match(r"\s*" + pattern, x) and x.rstrip(";").endswith(")") and x.count("(") == x.count(")")
+                                          and not re.search(r";.|\{", x) and indent(x) <= least(lines))]
+        if gone or fresh:
+            out.append(f"{path}: {name} changed, {len(gone)} line(s) out, {len(fresh)} in: read it. Out: {some([x.strip() for x in gone]) or 'none'}. "
+                       f"In: {some([x.strip() for x in fresh]) or 'none'}")
+        elif [x for x in now[name] if x in set(lines)] != lines:
+            out.append(f"{path}: the lines of {name} stand in another order: read it")
+    out += [f"{path}: a new function {n} takes the place of one that tests use already: read it" for n in sorted({x.split(".")[-1] for x in set(now) - set(was)})
+            if not n.startswith("test") and (re.match(r"assert|fail|setUp|tearDown|run$|skip", n) or re.search(rf"(?<!def )\b{n}\(", a))]
     return out
+
+
+def indent(line):
+    return len(line) - len(line.lstrip())
+
+
+def least(lines):
+    return min((indent(x) for x in lines[1:] if x.strip()), default=0)
+
+
+def pieces(text, python):
+    """{name: lines} of a script: each function of a Python file, and what stands outside them. Another script is one piece."""
+    out, name, owner, deep = {}, "the file", "", None
+    for line in text.splitlines():
+        if not line.strip() or line.strip().startswith("#" if python else "//"):
+            continue
+        m = re.match(r"( *)(?:async )?def (\w+)|class (\w+)", line) if python else None
+        if deep is not None and indent(line) <= deep and not re.match(r"\s*[)\]}]", line):
+            name, deep = owner or "the file", None
+        if m and m[3]:
+            name = owner = m[3]
+        elif m and deep is None:
+            owner = owner if m[1] else ""
+            name, deep = f"{owner}.{m[2]}" if owner else m[2], len(m[1])
+        elif deep is None and not line.startswith(" "):
+            name, owner = "the file", ""
+        out.setdefault(name, []).append(line)
+    return out
+
+
+def overdue(tree, today=None):
+    """What was accepted for a while and whose day has passed. tools/ready.py prints it in both steps."""
+    today = today or datetime.date.today().isoformat()
+    return [f"OVERDUE: {r.get('gone')} was accepted as lost until {r.get('until')}: {some(r.get('lost') or ['nothing is written down'])}"
+            for r in data(tree, ACCEPTED, {}).get("losses", []) if str(r.get("until") or "") < today]
