@@ -98,7 +98,9 @@ extension FingerCase {
     }
 
     /// Scrolls until all of `e` stands in `part` and a finger can reach it, however far that is: flicks while it is far
-    /// off, drags when it is near. It gives up when the list no longer moves, and the test fails. Returns where it stands.
+    /// off, drags when it is near. The aim is 12 points clear of the edges. The first or last thing of a list can stand nearer
+    /// to its edge than that: where the list moves no further, a thing is in sight when all of it stands in `part`, nothing
+    /// covers it and a finger can press it. Else the test fails and says which of these is not so. Returns where it stands.
     @discardableResult
     func bring(_ e: XCUIElement, _ what: String, in part: CGRect? = nil, file: StaticString = #filePath, line: UInt = #line) -> CGRect {
         let a = part ?? readable, clear = a.insetBy(dx: 0, dy: 12)
@@ -124,6 +126,11 @@ extension FingerCase {
             let whole = f.minY >= clear.minY && f.maxY <= clear.maxY
             if whole || (f.height > clear.height && clear.contains(CGPoint(x: clear.midX, y: f.midY))), isInReach(e) { return f }
             trail.append(Int(f.midY))
+            // Two drags toward it moved nothing, one over the thing and one in the margin: this is the list's end.
+            if stuck >= 2, notInSight(e, f, a) == nil {
+                say("\(what): the list ends here, and it stands in sight at \(f) in \(a)")
+                return f
+            }
             // To the middle; when something the page pins covers it, a little further.
             var gap = f.midY - clear.midY
             if whole { gap = gap < 0 ? min(gap, -60) : max(gap, 60) }
@@ -146,9 +153,43 @@ extension FingerCase {
             stuck = went < 2 ? stuck + 1 : 0
             if stuck > 0 { say("\(what): a drag over it moved nothing, at \(Int(f.midY))") }
         }
-        let place = e.exists ? "it stood at \(trail.suffix(8)), now \(e.frame)" : "it is not in the list"
-        XCTFail("\(what): scrolling does not bring it into sight; \(place), the room is \(a)", file: file, line: line)
+        let f = e.exists ? e.frame : .null
+        let why = f.isNull ? "it is not in the list" : (notInSight(e, f, a) ?? "it is nearer than 12 points to the edge and the list still moves")
+        let place = f.isNull ? "" : ", it stood at \(trail.suffix(8)), now \(f)"
+        XCTFail("\(what): scrolling does not bring it into sight; \(why)\(place), the room is \(a)", file: file, line: line)
         return .null
+    }
+
+    /// Why a reader does not have all of `e` in sight, which stands at `f`, in the part `a` of the screen; nil when they do.
+    private func notInSight(_ e: XCUIElement, _ f: CGRect, _ a: CGRect) -> String? {
+        let cut = max(a.minY - f.minY, f.maxY - a.maxY, a.minX - f.minX, f.maxX - a.maxX)
+        if cut > 0.5 { return "it is cut off: \(Int(cut.rounded(.up))) points of it stand outside" }
+        if let over = whatCovers(e, f) { return "it is covered by \(over)" }
+        return isInReach(e) ? nil : "a finger cannot reach it"
+    }
+
+    /// Something else that a finger can reach in the same place: a bar's button or words, a key of the keyboard, a sheet's row.
+    /// `isHittable` asks for the middle of a thing alone, so a bar over its edge would go unseen.
+    private func whatCovers(_ e: XCUIElement, _ f: CGRect) -> String? {
+        func same(_ x: CGRect, _ y: CGRect) -> Bool {
+            let apart: [CGFloat] = [x.minX - y.minX, x.minY - y.minY, x.width - y.width, x.height - y.height]
+            return apart.allSatisfy { abs($0) < 1 }
+        }
+        let all = everything(), type = e.elementType, id = e.identifier
+        guard let own = all.first(where: { $0.type == type && $0.id == id && same($0.frame, f) }) else { return "something: it is not where it was" }
+        let kinds: Set<XCUIElement.ElementType> = [.button, .key, .textField, .searchField, .staticText]
+        let place = f.insetBy(dx: 2, dy: 2)
+        let near = all.filter { (x: Seen) -> Bool in
+            guard kinds.contains(x.type), x.frame.intersects(place) else { return false }
+            if x.inPage, x.type == .staticText { return false }                                          // a page's words cover nothing
+            return !x.path.starts(with: own.path) && !own.path.starts(with: x.path)                    // its own parts, or what holds it
+        }
+        // What lies behind a sheet stands in the same place too, and no finger reaches it.
+        for x in near {
+            let named = app.descendants(matching: x.type).matching(NSPredicate(format: "identifier == %@ AND label == %@", x.id, x.label))
+            if named.allElementsBoundByIndex.contains(where: { same($0.frame, x.frame) && $0.isHittable }) { return "'\(x.label.prefix(40))' at \(x.frame)" }
+        }
+        return nil
     }
 
     /// Brings something to the middle of the screen, or near it. Returns where it stands.

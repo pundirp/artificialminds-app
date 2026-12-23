@@ -76,7 +76,9 @@ Every screen test is built on `FingerCase` in `UITests/Finger/` and acts through
 
 - `launch()` starts the app offline and refuses any other start, so no test can call the live site.
 - `tap`, `drag`, `flick`, `swipe`, `typeWords` and `turn` act as a finger does. A tap waits until the thing stands still.
-- `bring` scrolls until a thing stands in sight. No test counts swipes.
+- `bring` scrolls until a thing stands in sight, 12 points clear of the edges. At a list's end it takes less: all of the thing
+  must stand in the list, no button, field, key or line of words over it, and a finger must reach it. It cannot see a plain
+  surface with no words that lies over an edge of the thing. No test counts swipes.
 - `readable`, `pageItems`, `look` and `layoutFaults` read the screen.
 - `openEssay`, `openMenu`, `openSettings`, `goToChapter` and others are the ways through the app.
 

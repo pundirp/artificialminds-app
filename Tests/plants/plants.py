@@ -84,6 +84,9 @@ plant("page-opens-lower", "home-card-opens-essay", "The essay opens a screen dow
       page=ONCE % "scrollTo(0, 900);", says="title on the screen")
 plant("logo-leaves-card-open", "home-logo-from-anywhere", "The logo goes Home and the card stays open", says="as before|first card|no card stands open")
 plant("logo-goes-to-latest", "home-logo-from-anywhere", "The logo leads to another tab", says="first card|Home tab")
+# The last inch of a list, where `bring` accepts less than its 12 points: on the iPad the second article is in the Menu's first row.
+plant("menu-first-row-cut", "home-logo-from-anywhere", "The Menu's first row of cards is cut off, and no scrolling shows the rest", says="it is cut off", devices=("ipad",))
+plant("menu-first-row-covered", "home-logo-from-anywhere", "Back to top lies over the edge of the Menu's first row of cards", says="it is covered by 'Back to top", devices=("ipad",))
 plant("strip-forgets", "continue-reading-follows", "Home forgets what was read last", says="the strip names the essay just read")
 plant("place-lost-under-a-picture", "continue-reading-follows", "The place is lost where a picture stands at the top: the fault of build 17", says="another height")
 plant("a-stretch-is-not-drawn", "read-to-the-end", "A stretch of a long essay stays white",
@@ -190,6 +193,8 @@ APP = [
     ("App/Support/Theme.swift", "destination.wrappedValue = .offline", 'destination.wrappedValue = TestSwitch.plant == "offline-offer-leads-nowhere" ? nil : .offline'),
     ("App/Support/Theme.swift", "Text(Words.offlineLine)", 'Text(TestSwitch.plant == "offline-line-lost-in-gallery" && model.tab == .gallery ? " " : Words.offlineLine)'),
     ("App/Shell/MenuCards.swift", "return Button { drag.tap { select(page.url) } } label: {\n            VStack(", 'return Button { drag.tap { if TestSwitch.plant != "menu-row-dead" { select(page.url) } } } label: {\n            VStack('),
+    ("App/Shell/ReadingMenu.swift", "select: select).padding(.top, 8)", 'select: select).padding(.top, TestSwitch.plant == "menu-first-row-cut" ? -40 : 8)'),
+    ("App/Shell/ReadingMenu.swift", "turned: 90, action: toTop) }", 'turned: 90, action: toTop).padding(.bottom, TestSwitch.plant == "menu-first-row-covered" ? -30 : 0).zIndex(1) }'),
     ("App/Search/SearchView.swift", "        if let u = c.url {\n            // The native gallery",
      '        if TestSwitch.plant == "result-opens-at-the-top" { c.fragment = nil }\n        if let u = c.url {\n            // The native gallery'),
     ("App/Viewer/PictureViewer.swift", "        .tabViewStyle(.page(indexDisplayMode: .never))\n", '        .tabViewStyle(.page(indexDisplayMode: .never))\n        .allowsHitTesting(TestSwitch.plant != "viewer-takes-no-swipe")\n'),
