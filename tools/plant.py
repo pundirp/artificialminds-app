@@ -262,7 +262,7 @@ def judge(folder, words, out=None):
             row = {"id": plant["name"], "name": plant["what"], "kind": "build"}
             expected.append(row)
             with contextlib.suppress(ValueError, KeyError, IndexError):
-                r = json.loads(runner.found(folder, "gate-build.json"))["results"][0]
+                r = {x["id"]: x for x in json.loads(runner.found(folder, "gate-build.json"))["results"]}[plant["row"]]
                 said = " / ".join(r["why"] + r.get("tail", []))
                 good = r["status"] == "failed" and re.search(plant["says"], said)
                 results.append({**row, "status": "passed" if good else "failed", "seconds": r["seconds"], "why": [] if good else [said[:300] or "the check passed"],

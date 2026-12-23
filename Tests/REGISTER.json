@@ -57,8 +57,8 @@
     "DeepMutationStoreTests/testTheStoreIsExcludedFromBackup": "the backup exclusion exists on Apple's systems alone"
    },
    "not_on_linux": {
-    "ImageResponseTests/testPublishedPrivacyAVIFDownloadsAndSurvivesRelaunch": "it opens a picture with ImageIO, which Apple's systems alone have",
-    "ImageResponseTests/testTruncatedJPEGAndLegacyThumbnailApprovals": "it opens a picture with ImageIO, which Apple's systems alone have"
+    "ImageResponseTests/testPublishedPrivacyAVIFDownloadsAndSurvivesRelaunch": "it is written for macOS alone; the gate's row apple-avif-picture runs it there",
+    "ImageResponseTests/testTruncatedJPEGAndLegacyThumbnailApprovals": "it opens a picture with ImageIO, which Apple's systems alone have; the gate's row apple-cut-picture runs it"
    }
   },
   {
@@ -405,14 +405,17 @@
    "levels": [
     "gate"
    ],
-   "devices": [
-    "iPhone SE"
+   "devices": [],
+   "kind": "build",
+   "run": [
+    "python3",
+    "Tests/gate/apple_pictures.py"
    ],
-   "kind": "screen",
-   "bundle": "AMCoreTests",
    "tests": [
-    "ImageResponseTests/testPublishedPrivacyAVIFDownloadsAndSurvivesRelaunch"
-   ]
+    "Tests/gate/apple_pictures.py"
+   ],
+   "must_print": "testPublishedPrivacyAVIFDownloadsAndSurvivesRelaunch\\]' passed",
+   "limit_seconds": 240
   },
   {
    "id": "apple-cut-picture",

@@ -132,7 +132,7 @@ plant("swipe-keeps-the-experiment", "experiment-close-returns", "A swipe back do
 plant("titles-do-not-wrap", "largest-text-fits", "A long title in Latest runs off the side", says="off the side")
 plant("words-over-words", "largest-text-fits", "Two lines in Settings are printed over each other", says="over each other")
 plant("half-a-picture-passes", "apple-cut-picture", "A picture that came in half is taken for whole", says="", devices=("se",))
-plant("half-an-avif-passes", "apple-avif-picture", "A picture in the AVIF form that came in half is taken for whole", says="", devices=("se",))
+plant("half-an-avif-passes", "apple-avif-picture", "A picture in the AVIF form that came in half is taken for whole", says="", devices=())
 plant("a-switch-ships", "release-build", "A test switch is left on in the build for Apple", says="holds the test switch", devices=())
 
 HAS = 'TestSwitch.plant == "%s"'
