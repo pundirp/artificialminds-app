@@ -1,0 +1,75 @@
+# Duet, brief 4, part 3: walks a copy of the public website in WebKit and Chromium on GitHub's Linux machine.
+# Never the live site: a page may ask this machine alone. No Mac, no secret.
+name: duet-web
+on:
+  push:
+    branches: ['duet/web']
+permissions:
+  contents: read
+concurrency:
+  group: duet-web
+  cancel-in-progress: true
+jobs:
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        engine: [webkit, chromium]
+        width: [390, 700, 1440]
+    steps:
+      - name: Get this commit and the copy of the site
+        run: |
+          get() { git init -q "$1" && git -C "$1" fetch -q --depth 1 "https://github.com/pundirp/$2.git" "$3" && git -C "$1" checkout -q --detach FETCH_HEAD; }
+          get src artificialminds-app "$GITHUB_SHA"; get site artificialminds "$(cat src/web/site.txt)"
+      - name: Browser
+        run: |
+          cd src/web && npm init -y > /dev/null && npm i --no-audit --no-fund playwright@1.63.0 > /dev/null
+          for try in 1 2 3; do timeout -k 5 200 npx playwright install --with-deps ${{ matrix.engine }} > /tmp/deps.txt 2>&1 && break; sleep 5; done; tail -1 /tmp/deps.txt
+      - name: Walk
+        run: |
+          mkdir -p out
+          for w in $(cat src/web/what.txt); do timeout 420 node src/web/walk.mjs "$PWD/site" "$PWD/out" ${{ matrix.engine }} ${{ matrix.width }} $w > /tmp/$w.log 2>&1 & done; wait
+          tail -2 /tmp/*.log; ls out | wc -l
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: web-${{ matrix.engine }}-${{ matrix.width }}
+          path: out
+          retention-days: 1
+  publish:
+    needs: web
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: out
+          merge-multiple: true
+      - name: Pictures to duet/shots, in this run's own folder
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -c "import PIL" 2> /dev/null || python3 -m pip install -q pillow
+          python3 - <<'PY'
+          import glob
+          from PIL import Image
+          for f in glob.glob('out/*.jpg'):
+              m = Image.open(f).convert('RGB'); k = min(1, 900 / max(m.size)); m.resize((round(m.width * k), round(m.height * k)), Image.LANCZOS).save(f, quality=60, optimize=True)
+          PY
+          git init -q -b duet/shots shots && cd shots
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          for try in 1 2 3 4 5; do
+            git fetch -q --depth 1 origin duet/shots && git reset -q --hard FETCH_HEAD
+            mkdir -p "$GITHUB_RUN_ID/web" && cp -r ../out/. "$GITHUB_RUN_ID/web/" && git add -- "$GITHUB_RUN_ID"
+            git commit -q -m "[Duet] Website walk $GITHUB_RUN_ID"
+            git push -q origin HEAD:refs/heads/duet/shots && break; sleep 4
+          done

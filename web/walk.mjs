@@ -1,0 +1,112 @@
+// Duet, brief 4, part 3: walks a copy of the public website in WebKit and Chromium. Nothing reaches the network: a page may ask
+// this machine alone, every other address is refused, and the browser's proxy is a closed port besides. No picture of About.
+import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http';
+import * as pw from 'playwright';
+const [site, out, engine, widthArg, what] = process.argv.slice(2), W = +widthArg, H = { 390: 844, 700: 1000, 1440: 900 }[W], touch = W < 1000;
+fs.mkdirSync(out, { recursive: true });
+const MIME = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', json: 'application/json', webp: 'image/webp', avif: 'image/avif', jpg: 'image/jpeg', png: 'image/png', svg: 'image/svg+xml', woff2: 'font/woff2', ico: 'image/x-icon' };
+const missing = new Set();
+const srv = http.createServer((q, r) => { const p = decodeURIComponent(new URL(q.url, 'http://x').pathname), f = path.join(site, p); if (f.startsWith(site) && fs.existsSync(f) && fs.statSync(f).isFile()) { r.writeHead(200, { 'content-type': MIME[f.split('.').pop()] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); } else { missing.add(p); r.writeHead(404); r.end(); } });
+await new Promise((f) => srv.listen(0, '127.0.0.1', f));
+const base = `http://127.0.0.1:${srv.address().port}/`, lines = [], tag = `${engine}-${W}`;
+const say = (t) => { console.log(t); lines.push(t); fs.writeFileSync(`${out}/lines-${tag}-${what}.txt`, lines.join('\n') + '\n'); };
+const b = await pw[engine].launch({ proxy: { server: 'http://127.0.0.1:9', bypass: '127.0.0.1' } });
+const PAGES = { home: 'index.html', law: 'artificial-minds-and-the-law/artificial-minds-and-the-law.html', feel: 'can-artificial-minds-feel/can-artificial-minds-feel.html', toddler: 'why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html', likely: 'did-ai-write-this/a-likely-story.html', talking: 'artificial-mind-of-your-own/a-talking-machine-of-your-own.html', finch: 'A-Salon-of-Witnesses/who-killed-aldous-finch.html', attention: 'A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html', canon: 'AI-future-canon/ai-future-canon.html', truck: 'feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html', folding: 'folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html', camera: 'lora-fine-tuning/same-camera-new-lens.html', stillpoint: 'stillpoint/stillpoint.html', collection: 'stillpoint/collection.html', x1: 'can-artificial-minds-feel/c01-mirror-search.html', x2: 'can-artificial-minds-feel/c03-two-reports.html', x3: 'can-artificial-minds-feel/c05-grammar-trap.html', x4: 'can-artificial-minds-feel/c09-stitched-movie.html', x5: 'can-artificial-minds-feel/c08-where-light-begins.html', privacy: 'privacy/privacy.html', support: 'app/app-support.html', sitemap: 'site-map/site-map.html', notfound: '404.html', about: 'about/about.html' };
+async function open(id, hash = '') {
+  const c = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: W > 1000 ? 1 : 1.5, hasTouch: touch, ...(engine === 'chromium' || touch ? { isMobile: touch } : {}), serviceWorkers: 'block' });
+  if (engine === 'chromium') await c.grantPermissions(['clipboard-read', 'clipboard-write']).catch(() => {});
+  const refused = new Set(), errs = [];
+  await c.route('**/*', (r) => { const u = r.request().url(); if (u.startsWith(base) || u.startsWith('data:') || u.startsWith('blob:')) return r.continue(); refused.add(new URL(u).host); return r.abort(); });
+  const p = await c.newPage(); p.on('pageerror', (e) => errs.push(String(e.message).slice(0, 140)));
+  p.on('popup', (x) => x.close().catch(() => {}));
+  await p.goto(base + PAGES[id] + hash, { waitUntil: 'load', timeout: 45000 }); await p.waitForTimeout(700);
+  p.done = async () => { if (errs.length || refused.size) say(`${id}|errors ${errs.join(' ; ') || 'none'}|other hosts asked: ${[...refused].join(' ') || 'none'}`); await c.close(); };
+  return p;
+}
+const shot = async (p, n, o = {}) => { if (/about/.test(p.url())) return; await p.screenshot({ path: `${out}/${n}-${tag}.jpg`, type: 'jpeg', quality: 62, ...o }).catch((e) => say('no picture ' + n + ' ' + String(e.message).slice(0, 80))); };
+const press = (p, l) => touch ? l.tap({ timeout: 4000 }) : l.click({ timeout: 4000 });
+const seen = (p, s) => p.evaluate((q) => { const e = document.querySelector(q); if (!e) return 'absent'; const r = e.getBoundingClientRect(), c = getComputedStyle(e); return c.display === 'none' || r.width === 0 ? 'hidden' : `shown ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)}`; }, s);
+const focus = (p) => p.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return 'nothing'; const c = getComputedStyle(e), a = getComputedStyle(e, '::after'), r = e.getBoundingClientRect(); return `${e.tagName.toLowerCase()}.${String(e.className).split(' ')[0]} "${(e.getAttribute('aria-label') || e.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40)}" at ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)} ring ${c.outlineStyle} ${c.outlineWidth}${a.outlineStyle !== 'none' ? ' after ' + a.outlineStyle : ''} shadow ${c.boxShadow === 'none' ? 'none' : 'yes'}`; });
+const step = async (n, f) => { try { await f(); } catch (e) { say(`${n}|FAILED ${String(e.message).split('\n')[0].slice(0, 160)}`); } };
+
+if (what === 'panels') {
+  for (const id of ['law', 'home', 'canon']) await step(id, async () => {
+    let p = await open(id);
+    await shot(p, `${id}-top`);
+    // the menu: open, its foot, closed by its own button, by Escape, by a tap outside; where the focus goes
+    await press(p, p.locator('.am-burger')); await p.waitForTimeout(700); await shot(p, `${id}-menu`);
+    say(`${id}|menu|${await seen(p, '#am-mini')}|foot ${await seen(p, '.am-mini-foot')}|cards ${await p.evaluate(() => [...document.querySelectorAll('#am-mini .amv-list li')].map((l) => { const r = l.getBoundingClientRect(); return Math.round(r.left) + ',' + Math.round(r.top) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height); }).join(' / '))}`);
+    say(`${id}|menu text|${await p.evaluate(() => document.querySelector('#am-mini').innerText.replace(/\s+/g, ' ').slice(0, 900))}`);
+    say(`${id}|menu clipped words|${await p.evaluate(() => [...document.querySelectorAll('#am-mini *')].filter((e) => e.children.length === 0 && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map((e) => e.textContent.slice(0, 40)).join(' ; ') || 'none'}`);
+    await p.evaluate(() => { const m = document.querySelector('#am-mini'); [m, ...m.querySelectorAll('*')].forEach((e) => { if (e.scrollHeight > e.clientHeight + 4) e.scrollTop = 99999; }); }); await p.waitForTimeout(300); await shot(p, `${id}-menu-foot`);
+    say(`${id}|page behind the open menu scrolls to|${await p.evaluate(async () => { const y = scrollY; scrollBy(0, 300); await new Promise((f) => setTimeout(f, 200)); const z = scrollY; scrollTo(0, y); return `${y} -> ${z}, menu ${document.querySelector('#am-mini').matches(':popover-open') ? 'open' : 'shut'}`; })}`);
+    await press(p, p.locator('.am-burger')); await p.waitForTimeout(500); say(`${id}|menu after its button|${await seen(p, '#am-mini')}|focus ${await focus(p)}`);
+    await press(p, p.locator('.am-burger')); await p.waitForTimeout(500); await p.keyboard.press('Escape'); await p.waitForTimeout(500); say(`${id}|menu after Escape|${await seen(p, '#am-mini')}|focus ${await focus(p)}`); await shot(p, `${id}-after-escape`);
+    // from the menu straight to the share panel
+    await press(p, p.locator('.am-burger')); await p.waitForTimeout(500); await press(p, p.locator('.am-band-share')); await p.waitForTimeout(700);
+    say(`${id}|share while the menu is open|menu ${await seen(p, '#am-mini')}|panel ${await seen(p, '#share-panel')}`); await shot(p, `${id}-share`);
+    say(`${id}|share rows|${await p.evaluate(() => [...document.querySelectorAll('#share-panel li')].map((l) => { const r = l.getBoundingClientRect(); return l.innerText.trim() + ' ' + Math.round(r.top) + '+' + Math.round(r.height); }).join(' / '))}|focus ${await focus(p)}`);
+    await press(p, p.locator('.sp-copy')); await p.waitForTimeout(350); await shot(p, `${id}-share-copied`); say(`${id}|copied|${await p.evaluate(() => document.querySelector('.sp-status').textContent)}|field ${await seen(p, '.sp-field')}`);
+    await press(p, p.locator('.sp-close')); await p.waitForTimeout(500); say(`${id}|share after Close|${await seen(p, '#share-panel')}|focus ${await focus(p)}`); await shot(p, `${id}-share-shut`);
+    await press(p, p.locator('.am-band-share')); await p.waitForTimeout(500); if (touch) await p.touchscreen.tap(20, H * .3); else await p.mouse.click(120, H * .8); await p.waitForTimeout(500); say(`${id}|share after a tap outside|${await seen(p, '#share-panel')}|still on ${new URL(p.url()).pathname.split('/').pop()}`);
+    await p.done();
+  });
+  for (const id of ['law', 'collection']) await step(id + '-end', async () => {
+    const p = await open(id); await p.locator('#cr-h').scrollIntoViewIfNeeded(); await p.waitForTimeout(500); await p.evaluate(() => { const r = document.querySelector('#cr-h').getBoundingClientRect(); scrollBy(0, r.top - 120); }); await p.waitForTimeout(900); await shot(p, `${id}-continue`);
+    const y0 = await p.evaluate(() => scrollY); await p.locator('.cr-load').scrollIntoViewIfNeeded(); await press(p, p.locator('.cr-load')); await p.waitForTimeout(900);
+    say(`${id}|load more|rows shown ${await p.evaluate(() => [...document.querySelectorAll('.cr-row')].filter((r) => r.getBoundingClientRect().height > 0).length)} of ${await p.locator('.cr-row').count()}|button ${await seen(p, '.cr-load')}|focus ${await focus(p)}|page at ${y0} -> ${await p.evaluate(() => Math.round(scrollY))}`); await shot(p, `${id}-loaded`);
+    await p.evaluate(() => scrollTo(0, 9e9)); await p.waitForTimeout(900); await shot(p, `${id}-foot`);
+    const link = p.locator('.cr-later a').first(); await press(p, link); await p.waitForTimeout(1500); say(`${id}|a later card leads to|${new URL(p.url()).pathname}`); await p.goBack(); await p.waitForTimeout(1200);
+    say(`${id}|after Back|rows shown ${await p.evaluate(() => [...document.querySelectorAll('.cr-row')].filter((r) => r.getBoundingClientRect().height > 0).length)}|page at ${await p.evaluate(() => Math.round(scrollY))}`); await shot(p, `${id}-back`);
+    await p.done();
+  });
+}
+if (what === 'keys') {
+  const TAB = engine === 'webkit' ? 'Alt+Tab' : 'Tab';
+  for (const [id, n] of [['law', 26], ['home', 30], ['canon', 16], ['collection', 16], ['x5', 14], ['sitemap', 14]]) await step(id + '-keys', async () => {
+    const p = await open(id); const rings = [];
+    for (let i = 1; i <= n; i++) { await p.keyboard.press(TAB); await p.waitForTimeout(140); const f = await focus(p); rings.push(f); say(`${id}|tab ${i}|${f}`); if ([1, 2, 4, 5, 7, 10, 14, 20, 26].includes(i) || /ring none(?!.*after)/.test(f)) await shot(p, `${id}-tab-${String(i).padStart(2, '0')}`); }
+    // a click, then a key that is no Tab: no ring may show
+    await p.evaluate(() => scrollTo(0, 0)); await press(p, p.locator('.am-burger')); await p.waitForTimeout(500); say(`${id}|after a click on Menu|${await focus(p)}`); await shot(p, `${id}-click-ring`);
+    await p.keyboard.press('Shift'); say(`${id}|after a click and Shift|${await focus(p)}`); await p.keyboard.press('Escape'); await p.waitForTimeout(400); say(`${id}|after Escape|${await focus(p)}`); await shot(p, `${id}-escape-ring`);
+    // the menu and the panel by keys alone
+    await p.keyboard.press(TAB); say(`${id}|then a Tab|${await focus(p)}`);
+    await p.locator('.am-burger').focus(); await p.keyboard.press(TAB); await p.keyboard.press(engine === 'webkit' ? 'Alt+Shift+Tab' : 'Shift+Tab'); await p.keyboard.press('Enter'); await p.waitForTimeout(600); say(`${id}|Enter on Menu|${await seen(p, '#am-mini')}|${await focus(p)}`);
+    for (let i = 1; i <= 15; i++) { await p.keyboard.press(TAB); await p.waitForTimeout(110); say(`${id}|in the menu, tab ${i}|${await focus(p)}|menu ${(await seen(p, '#am-mini')).split(' ')[0]}`); if ([1, 5, 12, 13].includes(i)) await shot(p, `${id}-menu-tab-${i}`); }
+    await p.done();
+  });
+}
+if (what === 'pages') {
+  for (const id of Object.keys(PAGES)) await step(id, async () => {
+    const p = await open(id);
+    await shot(p, `${id}-first`);
+    await p.evaluate(async () => { const z = innerHeight * .8; for (let y = 0; y < document.documentElement.scrollHeight && y < 90000; y += z) { scrollTo(0, y); await new Promise((f) => setTimeout(f, 60)); } }); await p.waitForTimeout(700);
+    const m = await p.evaluate(() => {
+      const d = document.documentElement, w = innerWidth, over = [], seen = new Set();
+      for (const e of document.querySelectorAll('body *')) { const r = e.getBoundingClientRect(); if (r.width > 0 && r.right > w + 2 && getComputedStyle(e).position !== 'fixed') { let q = e.parentElement, cut = false; while (q && q !== document.body) { const o = getComputedStyle(q).overflowX; if (o !== 'visible') { cut = true; break; } q = q.parentElement; } if (!cut && over.length < 4) over.push(e.tagName + '.' + String(e.className.baseVal ?? e.className).split(' ')[0] + '+' + Math.round(r.right - w)); } }
+      const broken = [...document.images].filter((i) => i.complete && i.naturalWidth === 0 && (i.currentSrc || i.getAttribute('src'))).map((i) => (i.currentSrc || i.src).split('/').pop());
+      return { wide: d.scrollWidth - w, over, broken, height: d.scrollHeight, h1: document.querySelectorAll('h1').length, noalt: [...document.images].filter((i) => !i.hasAttribute('alt')).length };
+    });
+    say(`${id}|sideways ${m.wide}|over the edge ${m.over.join(' ') || 'none'}|broken pictures ${m.broken.join(' ') || 'none'}|height ${m.height}|h1 ${m.h1}|pictures with no alt ${m.noalt}`);
+    await shot(p, `${id}-foot`);
+    if (id === 'home') { for (const k of [0, 1, 2]) { await p.evaluate((n) => scrollTo(0, n * innerHeight * .9), k); await p.waitForTimeout(500); await shot(p, `home-scroll-${k}`); } }
+    await p.done();
+  });
+}
+if (what === 'pictures') {
+  const NEW = ['where-the-music-sits', 'the-rain-went-on', 'the-weather-at-our-feet', 'all-the-rooms-at-once', 'all-this-for-a-little-violet', 'a-little-further-into-august', 'two-kinds-of-air', 'where-the-tide-keeps-its-violet', 'borrowed-blue', 'the-table-after-everyone', 'the-night-shift', 'salt-keeps-the-shape', 'how-to-hold-a-river'];
+  await step('collection', async () => {
+    const p = await open('collection'); await shot(p, 'pictures-first');
+    say('collection structure|' + await p.evaluate(() => [...document.querySelectorAll('a,button')].slice(0, 400).filter((e) => e.querySelector('img')).slice(0, 3).map((e) => e.outerHTML.replace(/\s+/g, ' ').slice(0, 260)).join(' ## ')));
+    say('collection count|' + await p.evaluate(() => [...document.images].filter((i) => /_img\//.test(i.currentSrc + i.src)).length));
+    for (const n of NEW) await step(n, async () => {
+      const i = p.locator(`img[src*="${n}"]`).first(); if (!await i.count()) return say(`${n}|not on the page`);
+      await i.scrollIntoViewIfNeeded(); await p.waitForTimeout(400); await press(p, i); await p.waitForTimeout(1100); await shot(p, `pic-${n}`);
+      say(`${n}|opened, address ${new URL(p.url()).pathname.split('/').pop()}${new URL(p.url()).search}${new URL(p.url()).hash}|${await p.evaluate(() => { const d = document.querySelector('dialog[open],[role=dialog]:not([hidden]):not(#share-panel)'); return d ? d.innerText.replace(/\s+/g, ' ').slice(0, 260) : 'no dialog'; })}`);
+      await p.keyboard.press('Escape'); await p.waitForTimeout(400); if (!/collection/.test(p.url())) { await p.goBack(); await p.waitForTimeout(700); }
+    });
+    await p.done();
+  });
+}
+if (missing.size) say('files asked for and not in the site|' + [...missing].join(' '));
+say('over'); await b.close(); srv.close();
