@@ -293,7 +293,7 @@ jobs:
         timeout-minutes: 8
         run: |
           exec 2> /dev/null
-          case "$RUNNER_NAME" in am-mac|am-mac-2) echo "SHOTS runner ok";; *) echo "SHOTS STOP: unknown runner"; exit 1;; esac
+          case "$RUNNER_NAME" in am-mac|am-mac-2|am-mac-3) echo "SHOTS runner ok";; *) echo "SHOTS STOP: unknown runner"; exit 1;; esac
           [ -n "$GITHUB_WORKSPACE" ] && [ "$PWD" -ef "$GITHUB_WORKSPACE" ] || { echo "SHOTS STOP: not in the workspace"; exit 1; }
           find . -mindepth 1 -maxdepth 1 -exec rm -rf {} +
           echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
@@ -325,7 +325,7 @@ jobs:
               if len(v) > 2: reps.append((v, "MACHINE"))
           n = os.uname().nodename
           if len(n) > 2: reps.append((n, "MACHINE")); reps.append((n.split(".")[0], "MACHINE"))
-          reps = [r for r in reps if len(r[0]) > 2 and r[0] not in ("am-mac", "am-mac-2")]
+          reps = [r for r in reps if len(r[0]) > 2 and r[0] not in ("am-mac", "am-mac-2", "am-mac-3")]
           reps.sort(key=lambda r: -len(r[0]))
           try:
               for line in sys.stdin:
