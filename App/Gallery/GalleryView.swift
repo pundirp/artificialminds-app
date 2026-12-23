@@ -396,7 +396,7 @@ struct TodayBlock: View {
             .frame(width: picWidth, alignment: .leading)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(FullStrength())
         // One element, read once: the button's own label replaces what is inside it (tester A11).
         .accessibilityLabel(Text("\(Words.todaysPicture): \(picture.title)"))
         .accessibilityIdentifier("gallery-today")
@@ -436,6 +436,11 @@ struct GalleryPicture: View {
     }
 }
 
+/// A button whose picture stays as it is under a finger: the system's plain style shows it a quarter paler.
+private struct FullStrength: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View { configuration.label }
+}
+
 /// The tile stays a single button. Its tint alone means the picture is still
 /// loading. Indicate a failure only when both sizes have been tried.
 private struct GalleryTile: View {
@@ -465,7 +470,7 @@ private struct GalleryTile: View {
                     }
                 }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(FullStrength())
         .accessibilityLabel(picture.title)
         .accessibilityValue(Text(state.failure ?? ""), isEnabled: state.failure != nil)
         .accessibilityIdentifier("gallery-loaded-" + picture.id, isEnabled: Self.checkDecode && state == .loaded)

@@ -84,11 +84,12 @@ enum DecodedPictures {
         return image
     }
 
-    /// Decodes pictures that will soon be on the screen, off the main thread.
-    static func warm(_ pictures: [(url: URL, hash: String?)], _ fetcher: Fetcher) {
-        for p in pictures {
-            if let h = p.hash ?? byURL.object(forKey: p.url as NSURL) as String?, kept(h) != nil { continue }
-            Task.detached(priority: .userInitiated) {
+    /// Decodes pictures that will soon be on the screen, off the main thread. The work can be waited for.
+    @discardableResult
+    static func warm(_ pictures: [(url: URL, hash: String?)], _ fetcher: Fetcher) -> [Task<Void, Never>] {
+        pictures.compactMap { p in
+            if let h = p.hash ?? byURL.object(forKey: p.url as NSURL) as String?, kept(h) != nil { return nil }
+            return Task.detached(priority: .userInitiated) {
                 guard let (data, hash) = fetcher.imageOnDevice(p.url, expected: p.hash),
                       let image = UIImage(data: data)?.preparingForDisplay() else { return }
                 await MainActor.run { keep(image, hash, at: p.url) }
