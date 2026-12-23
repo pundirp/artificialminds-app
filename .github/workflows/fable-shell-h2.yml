@@ -10,14 +10,14 @@ permissions:
   contents: read
 
 concurrency:
-  group: fable-shell-h2-merged
+  group: fable-shell-h2-mac
   cancel-in-progress: false
 
 jobs:
   mac:
     name: Mac ${{ matrix.tag }}
-    runs-on: xcode-27
-    timeout-minutes: 60
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 32
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -27,8 +27,11 @@ jobs:
       run:
         shell: bash
     steps:
-      - name: Xcode 27.2
-        run: if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+      - name: The runner is am-mac
+        timeout-minutes: 1
+        run: |
+          exec 2> /dev/null
+          case "$RUNNER_NAME" in am-mac|am-mac-2) echo "SUITE runner ok";; *) echo "SUITE STOP: unknown runner"; exit 1;; esac
 
       # A quiet checkout of this commit (public repository, no credentials): actions/checkout prints the runner's
       # folders, which name the Mac's account; this step prints no path.
@@ -144,7 +147,7 @@ jobs:
 
       - name: Test (ci.yml's flags, this shard)
         if: matrix.kind == 'ui'
-        timeout-minutes: 28
+        timeout-minutes: 25
         env:
           TEST_RUNNER_AM_DEVICE: ${{ matrix.amdevice }}
         run: |
@@ -158,7 +161,7 @@ jobs:
           # The step 7 proofs skip themselves unless they get an output folder (inside the workspace, never printed).
           if [ "${{ matrix.diag }}" = yes ]; then mkdir -p .suite/s7; export TEST_RUNNER_S7_OUT="$PWD/.suite/s7"; echo "SUITE step 7 proofs switched on"; fi
           echo "SUITE selection: $SEL"
-          DEADLINE=$(( $(date +%s) + 1500 )); T0=$(date +%s)
+          DEADLINE=$(( $(date +%s) + 1320 )); T0=$(date +%s)
           # The simulator settles before the first test (run 51017699312: a busy Mac, and XCTest could not reach the
           # simulator's accessibility service in any test). If that happens again early on, this job's own simulator is
           # restarted once and the shard starts over; the log says so.
