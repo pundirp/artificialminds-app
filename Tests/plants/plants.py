@@ -52,8 +52,8 @@ plant("isolated-build-calls-out", "isolated-build", "New code asks the network b
       says=ASK)
 plant("title-older-than-the-page", "bundle-words", "The menu shows an essay's title in older words than its page",
       ("Starter/app.json", '"title": "A Talking Machine of Your Own"', '"title": "An Artificial Mind of Your Own"'), says="differ")
-plant("link-to-an-old-address", "bundle-complete", "A link inside an essay leads to a page that has moved",
-      ("page:about/about.html", "</main>", '<p><a href="../did-ai-write-this/did-ai-write-this.html">Did AI Write This?</a></p></main>'), says="did-ai-write-this/did-ai-write-this.html")
+plant("link-to-a-missing-page", "bundle-complete", "The site links to a new essay that did not come into the bundle",
+      ("page:about/about.html", "</main>", '<p><a href="../a-new-essay/a-new-essay.html">A New Essay</a></p></main>'), says="a-new-essay.html")
 plant("site-renames-its-bar", "bundle-hooks", "The site renames its bar, so the app shows the site's bar under its own",
       ("page:about/about.html", '<header class="am-band">', '<header class="site-band">'), says="runhead")
 plant("browser-words", "visible-words", "A new sentence speaks of a browser tab",

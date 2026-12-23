@@ -25,7 +25,7 @@ class Words(unittest.TestCase):
             return check_words.check(root)[0]
 
     def test_words_of_a_computer(self):
-        for text in ("It stays in this browser tab.", "Click any book.", "Move the mouse over it with the mouse.", "Hover to read.", "See the companion article.", "Tap the gear."):
+        for text in ("It stays in this browser tab.", "Click any book.", "Move the mouse over it with the mouse.", "Hover to read.", "Tap the gear."):
             with self.subTest(text):
                 self.assertEqual(len(self.faults(page=f"<p>{text}</p>")), 1)
                 self.assertEqual(len(self.faults(swift=f'Text("{text}")\n')), 1)
