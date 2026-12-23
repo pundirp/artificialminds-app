@@ -1,0 +1,6 @@
+# Run 3, on GitHub's Macs, while the owner's Mac has a long queue of mine.
+places-max-a | ui | iPhone 17 Pro Max | V3PlacesTests/testArticles02to05 V3PlacesTests/testArticles10to12
+walk-max | walk | iPhone 17 Pro Max |
+seams-max | ui | iPhone 17 Pro Max | V3SeamTests
+places-max-b | ui | iPhone 17 Pro Max | V3PlacesTests/testArticles06to09 V3PlacesTests/testGallery
+share-ipad | ui | iPad Pro 13-inch (M5) | V3PagesTests/testShareAddresses V3PagesTests/testSharePicture V3PagesTests/testShareAtTheEnd V3PagesTests/testMinutesOnTwelveCards
