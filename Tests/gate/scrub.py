@@ -21,7 +21,7 @@ def names():
             pass
     node = os.uname().nodename
     found += [(node, "MACHINE"), (node.split(".")[0], "MACHINE")]
-    return sorted({f for f in found if len(f[0]) > 2 and f[0] not in ("am-mac", "am-mac-2")}, key=lambda f: -len(f[0]))
+    return sorted({f for f in found if len(f[0]) > 2 and f[0] not in ("am-mac", "am-mac-2", "am-mac-3")}, key=lambda f: -len(f[0]))
 
 
 def main():

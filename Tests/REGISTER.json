@@ -23,6 +23,8 @@
  "helpers": {
   "Tests/pipeline/scan_log.py": "searches the logs and the files of a run; gate.yml calls it and test_scan_log.py tests it",
   "Tests/pages/run.mjs": "starts the page checks by name",
+  "Tests/pages/install.py": "brings Playwright, WebKit and its system files before the clock starts; test_install.py tests it",
+  "Tests/pages/starts.mjs": "starts WebKit once at the end of the install, so that a missing library shows there",
   "Tests/pages/lib/layout.mjs": "what the two layout checks share",
   "Tests/pages/lib/harness.mjs": "opens a bundled page in WebKit with the app's layer",
   "Tests/pages/lib/app-layer.mjs": "reads the app's layer from the app's own files",
@@ -356,6 +358,7 @@
     "Tests/pipeline/test_gate_tools.py",
     "Tests/pipeline/test_looser.py",
     "Tests/pipeline/test_plants.py",
+    "Tests/pipeline/test_install.py",
     "Tests/pipeline/test_words.py",
     "Tests/pipeline/test_site.py"
    ],

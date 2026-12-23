@@ -134,7 +134,7 @@ jobs:
           key: ${{ matrix.engine }}-site-ubuntu-24.04-${{ hashFiles('Tests/pages/package-lock.json') }}
       - name: Playwright
         working-directory: Tests/pages
-        run: npm ci --no-audit --no-fund
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: The browser
         working-directory: Tests/pages
         run: npx playwright install ${{ matrix.engine }}

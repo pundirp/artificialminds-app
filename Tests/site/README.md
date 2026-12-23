@@ -8,7 +8,7 @@ form's address is answered inside the test, so no message leaves.
 
 Install the browsers once, from the top of a fresh clone of this repository. Node 22 and Python 3 must be there.
 
-    cd Tests/pages && npm ci --no-audit --no-fund && npx playwright install --with-deps webkit chromium && cd ../..
+    cd Tests/pages && npm ci --ignore-scripts --no-audit --no-fund && npx playwright install --with-deps webkit chromium && cd ../..
 
 Then one command for each publish:
 

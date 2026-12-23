@@ -76,7 +76,9 @@ Every screen test is built on `FingerCase` in `UITests/Finger/` and acts through
 
 - `launch()` starts the app offline and refuses any other start, so no test can call the live site.
 - `tap`, `drag`, `flick`, `swipe`, `typeWords` and `turn` act as a finger does. A tap waits until the thing stands still.
-- `bring` scrolls until a thing stands in sight. No test counts swipes.
+- `bring` scrolls until a thing stands in sight, 12 points clear of the edges. At a list's end it takes less: all of the thing
+  must stand in the list, no button, field, key or line of words over it, and a finger must reach it. It cannot see a plain
+  surface with no words that lies over an edge of the thing. No test counts swipes.
 - `readable`, `pageItems`, `look` and `layoutFaults` read the screen.
 - `openEssay`, `openMenu`, `openSettings`, `goToChapter` and others are the ways through the app.
 
@@ -129,9 +131,11 @@ Both steps list what the branch made looser than main (`Tests/pipeline/looser.py
 - in a test that was there before: new skips and early returns, a check that now stands in another block (`CHECK(S) MAY NOT
   RUN NOW`, with the condition, loop or closure around it), and each other line that changed, a page script in the test
   too. One kind of line is left out: a new check that is one whole line and nothing else, since it only makes the test stricter
-- a new function that takes the place of one the tests call already
-- every change to the judge itself: the tools, the workflows, the finger library, the planted faults, and the dated list
-  of what is accepted for now
+- in any Swift test file, also a new one: a new function, value or type with a name that the tests use already, and every new
+  extension of a class that was there or is Apple's
+- every change to the judge itself: the tools, the workflows, the finger library, the planted faults, the dated list of what is
+  accepted for now, what an install brings or runs (`package.json`, `package-lock.json`, `.npmrc`, `install.py`), `project.yml`,
+  `AMCore/Package.swift`, and test code that is not in Swift
 
 When the list is not empty, a second agent who did not write the branch reads it. Then `prepare <branch> --read-by <agent>`
 writes that name into the commit. Without a name nothing is made.
@@ -142,13 +146,16 @@ The list compares text. These it cannot see, so the reader looks for them in the
 - whether a new test, or a new test file, measures what its name says
 - a new check on one line whose argument does something: `XCTAssertTrue(goBack())` looks like any other check
 - a change of the app, of a bundled page or of the files in `AMCore/Tests/AMCoreTests/Fixtures` that alters what a test meets
+- a new helper in a new test class, when a later branch lets an old test use it: the line that uses it is listed, not the helper
+- what a new version of a package does. The changed `package-lock.json` is listed, the package's own code is not
+- what a build setting or a macro does to a test, beyond the line of `project.yml` or `Package.swift` that changed
 - a change of the rules in this file or in AGENTS.md
 
 main takes the change with its own two checks, which run once more there, so each commit that is uploaded has a result.
 
 ## Who goes first on the owner's Mac
 
-The Mac takes two jobs at once. The concurrency groups in the workflows say who gives way:
+The Mac takes three jobs at once. The concurrency groups in the workflows say who gives way:
 
 - A new push to a branch ends the gate of its older commit. Each commit of main keeps its own gate.
 - A full run, when there is one, has two jobs at a time. One of them must be in the group `owners-mac-spare` with
@@ -165,8 +172,8 @@ The Mac takes two jobs at once. The concurrency groups in the workflows say who 
   merge commit then says `Gate: not run, <reason>`, and the gate runs on main as soon as the Mac is back.
 - **The Mac is off for two weeks.** The gate cannot run, and no other machine is set up for it. The owner decides about each
   merge as above, few and small. Before a build goes to Apple somebody walks through the app by hand. A new Mac needs
-  Xcode with an iPhone SE and an iPad Pro 13-inch simulator, 15 GB of free disk, and runners named `am-mac` and `am-mac-2`
-  with the label `pundir-mac`. The names say nothing about their owner, and must stay so, since GitHub prints them.
+  Xcode with an iPhone SE and an iPad Pro 13-inch simulator, 15 GB of free disk, and runners named `am-mac`, `am-mac-2` and
+  `am-mac-3` with the label `pundir-mac`. The names say nothing about their owner, and must stay so, since GitHub prints them.
 - **GitHub is down.** Nothing runs and nothing can be merged or uploaded. Wait. `tools/test.py quick` works on any
   computer. A build that is in TestFlight already can go to Apple without GitHub.
 - **A check is red on main.** The next merge is the repair, or takes back what broke it (`git revert`, on a branch that goes the same way). Nothing else goes in.
@@ -217,9 +224,15 @@ reason.
 `Tests/pages/` opens the bundled pages in WebKit with the app's own layer on them and measures them. Install its parts
 once, then run a level or a row as above:
 
-    cd Tests/pages && npm ci && npx playwright install webkit
+    cd Tests/pages && npm ci --ignore-scripts && npx playwright install webkit
     python3 tools/test.py quick --only layout-widths
     python3 tools/test.py gate --kind pages
+
+On GitHub's Linux machines `Tests/pages/install.py` does this before the clock starts, and brings the system files that WebKit
+uses. They come from GitHub's cache. The package servers are asked only when the cache has none that fit: after a change of
+`package-lock.json` or of `install.py`, on the first run of a branch or of main after that, or when GitHub has thrown it away,
+which it does after a week without use. When the install fails, the run is red and its summary says at the top "install failed,
+tests did not run: not a fault in the app or the tests". Every job that needs WebKit uses the same steps: copy them from `quick.yml`.
 
 `Tests/pages/known-faults.json` lists faults that wait for their cure, each with its date, where it was seen and its
 size (`by`: points, or lines for a broken word). Every run prints them. The check fails when such a fault grows, when it

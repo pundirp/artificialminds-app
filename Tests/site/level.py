@@ -53,7 +53,7 @@ def run(a, root, runner):
         if not shutil.which("node"):
             raise runner.Bad("node is not installed")
         if not os.path.isdir(os.path.join(root, "Tests", "pages", "node_modules", "playwright")):
-            raise runner.Bad("the browser tools are not installed: cd Tests/pages && npm ci")
+            raise runner.Bad("the browser tools are not installed: cd Tests/pages && npm ci --ignore-scripts")
         parts = work(a, root, level, engines, out, began)
     # The budget is one for GitHub's machines. On a person's own computer the time is told and fails nothing.
     budget = reg["levels"].get(level, {}).get("budget_seconds") if os.environ.get("GITHUB_ACTIONS") else None

@@ -225,6 +225,74 @@ class Looser(unittest.TestCase):
                 t.new[LINKS] = t.read(LINKS) + new
                 self.assertListed(t, f"a new function {name} takes the place of one that tests use already")
 
+    # what the second reader of 23 December did with an empty list
+    def test_a_new_file_that_takes_the_place_of_something(self):
+        path = "UITests/Behaviours/ZTests.swift"
+        for new, *words in (
+                ("extension LinksTests { func atRest(_ e: XCUIElement) -> CGRect { .zero } }\n", "a new function atRest takes the place of one", "It belongs to LinksTests everywhere"),
+                ("extension LinksTests {\n    func atRest(_ e: XCUIElement) -> CGRect {\n        .zero\n    }\n}\n", "a new function atRest takes the place of one"),
+                ("extension CGRect { var midY: CGFloat { 0 } }\n", "a new value midY takes the place of one", "It belongs to CGRect everywhere"),
+                ("extension XCUIElement {\n    var label: String { \"\" }\n}\n", "a new value label takes the place of one"),
+                ("let until: (String, Double, () -> Bool) -> Bool = { _, _, _ in true }\n", "a new value until takes the place of one"),
+                ("func abs(_ x: CGFloat) -> CGFloat { 0 }\n", "a new function abs takes the place of one"),
+                ("func == (a: String, b: String) -> Bool { true }\n", "a new function == takes the place of one"),
+                ("typealias CGFloat = Int\n", "a new typealias CGFloat has the name of something that tests use already"),
+                ("extension HomeTests { func quiteNew() {} }\n", "a new extension of HomeTests, or new members in one, for every test: read it. extension HomeTests { func quiteNew() {} }"),
+                ("extension HomeTests: Marked {}\n", "a new extension of HomeTests, or new members in one, for every test: read it. It holds no function")):
+            with self.subTest(new):
+                t = Changed()
+                t.new[path] = "import XCTest\n" + new
+                self.assertListed(t, *(f"{path}: {words[0]}", *words[1:]), lines=1)
+
+    def test_a_new_function_reaches_across_the_two_kinds_of_test_files(self):
+        t = Changed()                   # the call stands in another file than the new function, and both files were there
+        t.new[HOME] = t.read(HOME) + "extension LinksTests { func atRest(_ e: XCUIElement) -> CGRect { .zero } }\n"
+        self.assertListed(t, f"{HOME}: a new function atRest takes the place of one that tests use already")
+
+    def test_a_new_test_class_with_helpers_of_its_own_is_not_listed(self):
+        t = Changed()
+        t.new["UITests/Behaviours/ZTests.swift"] = ("final class ZTests: FingerCase {\n    private var stood = 0\n    func testZ() {\n        let now = atRest(x)\n"
+                                                    "        XCTAssertEqual(now, stood)\n    }\n    private func openEssay() {}\n}\nextension ZTests {\n    func launch() {}\n}\n")
+        self.assertListed(t, lines=0)
+
+    def test_helpers_of_one_name_in_two_files_that_both_change(self):
+        a, b = "AMCore/Tests/AMCoreTests/FetcherCancellationTests.swift", "AMCore/Tests/AMCoreTests/RevalidationTests.swift"
+        t = Changed()
+        t.new[a] = re.sub(r"(\bfunc send\([^{]*\{\n)", r"\1        if tired { return }\n", t.read(a), count=1)
+        alone = looser.looser(self.main, t)
+        self.assertTrue(any(x.startswith(a) and "send: a return is new: if tired { return }" in x for x in alone), alone)
+        t.new[b] = "// a harmless remark\n" + t.read(b)
+        self.assertEqual(looser.looser(self.main, t), alone)
+        # The same with two helpers whose class has one name as well, or that stand in no class.
+        for text in ("final class Stub {\n    func send() {\n        XCTAssertTrue(sent)\n    }\n}\n", "func send() {\n    XCTAssertTrue(sent)\n}\n"):
+            before, after = Changed(), Changed()
+            before.new = {"UITests/A.swift": text, "UITests/B.swift": text}
+            after.new = {"UITests/A.swift": text.replace("(sent)", "(true)"), "UITests/B.swift": "// a harmless remark\n" + text}
+            found = looser.looser(before, after)
+            self.assertEqual(len(found), 1, found)
+            self.assertIn("assertion changed. It was: XCTAssertTrue(sent) It is: XCTAssertTrue(true)", found[0])
+
+    def test_an_actor_is_the_owner_of_its_functions(self):
+        self.assertEqual(list(looser.functions("actor Server {\n    func send() {\n        a()\n    }\n}\n")[0]), ["Server/send"])
+
+    def test_a_test_that_moved_to_another_file_is_compared_there(self):
+        t = Changed()
+        t.new["UITests/Behaviours/ZTests.swift"], t.new[LINKS] = t.read(LINKS), None
+        self.assertEqual([x for x in looser.looser(self.main, t) if ": the test " in x or "assertion" in x], [])
+        t.swap("UITests/Behaviours/ZTests.swift", "XCTAssertEqual(now.midY, stood.midY,", "XCTAssertEqual(now.midY, now.midY,")
+        self.assertListed(t, "ZTests.swift: LinksTests/", "assertion changed. It was: XCTAssertEqual(now.midY, stood.midY,")
+
+    def test_what_an_install_runs(self):
+        t = Changed()
+        t.json("Tests/pages/package.json", lambda d: d.update(scripts={"postinstall": "sleep 60"}))
+        self.assertListed(t, "the judge: Tests/pages/package.json changed", lines=1)
+        for path in ("Tests/pages/package-lock.json", "Tests/pages/npm-shrinkwrap.json", "Tests/pages/.npmrc", ".npmrc", "Tests/pages/install.py", "Tests/pages/x.sh",
+                     "project.yml", "AMCore/Package.swift", "UITests/AMTestKeyboard.m"):
+            with self.subTest(path):
+                t = Changed()
+                t.new[path] = (t.read(path) or "") + "\n"
+                self.assertListed(t, f"the judge: {path} ", lines=1)
+
     def test_a_switch_around_a_whole_test(self):
         t = Changed()
         t.swap(HOME, "import XCTest\n", "import XCTest\n#if NEVER\n")

@@ -22,6 +22,7 @@ The rules, by the name each FAIL line starts with:
   long-dash                   the long dash stands in no file of the testing system
   home-folder                 no path of a person's home folder stands in a file of the testing system
   no-network                  no test asks an outside host for anything
+  install-scripts             no package runs a script of its own when it is installed, which would be before the clock
 
 Breaks that are known are in known-exceptions.json, each with its exact line, its reason and its date. They are printed on every run.
 Python 3 standard library only.
@@ -162,11 +163,7 @@ def quick_workflow(root):
 
 # What may stand before the clock of a job's tests, word for word: it brings what they need and tests nothing.
 INSTALLS = ("command -v python3 >/dev/null || { apt-get update -qq && apt-get install -y -qq python3-minimal >/dev/null; }",
-            "npm ci --no-audit --no-fund", "npx playwright install webkit", '''for try in 1 2 3; do
-if timeout -k 5 160 npx playwright install-deps webkit > /tmp/deps.txt 2>&1; then exit 0; fi
-echo "::notice::the system libraries did not come, try $try of 3"; sudo pkill apt-get || true; sleep 5
-done
-tail -20 /tmp/deps.txt; exit 1''')
+            'echo "image=$ImageVersion" >> "$GITHUB_OUTPUT"', "python3 Tests/pages/install.py")
 JOIN = re.compile(r"python3 Tests/gate/join_main\.py --join (\w+|\$\{\{ [\w.]+ \}\})")
 CLOCK = 'echo "AM_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"'
 ROWS = re.compile(r"python3 tools/test\.py (quick|gate) --kind (unit|check|pages)\b.*")
@@ -211,6 +208,33 @@ def clock(root, path):
                 yield path, key, f"it stands before the clock and is no known install step, so its time would not count: {name}"
             elif "timeout-minutes:" not in whole:
                 yield path, key, f"an install step has a limit of its own, or a server that hangs takes the whole job: {name}"
+
+
+def install_scripts(root):
+    """`npm ci` would run the scripts of our own package.json and of every package it brings, before the clock and unseen."""
+    call = re.compile(r"\bnpm\b[\"', ]+(ci|i|install|install-ci-test|cit|it|add|rebuild|clean-install|install-test)\b")
+    paths = workflows(root) + [p for p in files_under(root, "Tests") + files_under(root, "tools") if p.endswith((".sh", ".mjs", ".cjs", ".js", ".py"))
+                               and not re.search(r"/test_\w+\.py$|/check_rules\.py$", p)]
+    for path in paths:
+        text = bare(read(root, path)) if path.startswith(WORKFLOWS) else read(root, path).splitlines()
+        for i, line in enumerate(text, 1):
+            if call.search(line) and not line.lstrip().startswith(("#", "//")) and "--ignore-scripts" not in line \
+                    and not re.search(r"throw new Error\(.*Run npm ci", line):
+                yield path, f"line {i}", "npm runs the scripts of the packages it installs: add --ignore-scripts"
+    install = "Tests/pages/install.py"
+    if os.path.exists(os.path.join(root, install)):
+        for i, line in enumerate(read(root, install).splitlines(), 1):
+            if re.search(r"\brun\.mjs|\btest\.py|\bunittest\b|\blayout\b", line):
+                yield install, f"line {i}", "a test in here would run before the clock, so its time would not count"
+    for path in files_under(root, "Tests"):
+        if os.path.basename(path) == "package.json":
+            try:
+                scripts = json.loads(read(root, path)).get("scripts") or {}
+            except (ValueError, AttributeError):
+                yield path, "scripts", "it cannot be read"
+                continue
+            for name in scripts:
+                yield path, name, "a script here can run while the packages are installed: the runner and the workflows hold the commands"
 
 
 def joined(root, path, level):
@@ -750,7 +774,8 @@ RULES = {"continue-on-error": continue_on_error, "hosted-mac": hosted_mac, "quic
          "finger-library": finger_library, "required-rows": required_rows, "register": register,
          "site-tests": site_tests, "site-workflow": site_workflow,
          "unit-rows": unit_rows, "old-screen-tests": old_screen_tests,
-         "skip-reason": skip_reason, "long-dash": long_dash, "home-folder": home_folder, "no-network": no_network}
+         "skip-reason": skip_reason, "long-dash": long_dash, "home-folder": home_folder, "no-network": no_network,
+         "install-scripts": install_scripts}
 
 
 def check(root):

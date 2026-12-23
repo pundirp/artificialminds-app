@@ -373,22 +373,46 @@ jobs:
 
     def test_a_slow_test_cannot_hide_before_the_clock(self):
         clock = '      - run: echo "AM_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"\n'
-        npm = "      - name: Playwright\n        run: npm ci --no-audit --no-fund\n"
+        bring = "      - name: Playwright\n        run: python3 Tests/pages/install.py\n"
         limit = "        timeout-minutes: 3\n"
         for before, words in (("      - run: python3 Tests/a/slow.py\n", "its time would not count"),
-                              (npm.replace("no-fund", "no-fund && node slow.js") + limit, "its time would not count: Playwright"),
+                              (bring.replace("install.py", "install.py && node slow.js") + limit, "its time would not count: Playwright"),
                               ("      - uses: someone/slow@v1\n", "no known install step: someone/slow@v1"),
-                              (npm, "an install step has a limit of its own")):
+                              (bring, "an install step has a limit of its own")):
             with self.subTest(words):
                 self.put(".github/workflows/quick.yml", QUICK.replace(clock, before + clock))
                 self.assertBreaks("quick-workflow", "(unit)", words)
-        self.put(".github/workflows/quick.yml", QUICK.replace(clock, npm + limit + clock))
+        self.put(".github/workflows/quick.yml", QUICK.replace(clock, bring + limit + clock))
         self.assertEqual(self.breaks(), [])
         self.put(".github/workflows/quick.yml", QUICK.replace(clock, ""))
         self.assertBreaks("quick-workflow", "(unit)", "no clock starts before its tests")
         self.put(".github/workflows/quick.yml", QUICK)
         self.gate(clock, "      - run: node slow.js\n" + clock)
         self.assertBreaks("gate-workflow", "(sizes)", "its time would not count")
+
+    def test_no_package_runs_a_script_when_it_is_installed(self):
+        for path, text, words in (
+                ("Tests/pages/package.json", '{"scripts": {"postinstall": "node slow.js"}}', "(postinstall)"),
+                ("Tests/pages/package.json", '{"scripts": {"pretest": "node slow.js"}}', "(pretest)"),
+                ("Tests/pages/package.json", "{", "it cannot be read"),
+                (".github/workflows/site.yml", "jobs:\n  a:\n    steps:\n      - run: npm ci --no-audit\n", "add --ignore-scripts"),
+                ("tools/bring.sh", "npm install playwright\n", "add --ignore-scripts"),
+                ("tools/bring.py", 'call(["npm", "ci", "--no-audit"])\n', "add --ignore-scripts"),
+                ("tools/bring.js", "exec('npm rebuild')\n", "add --ignore-scripts")):
+            with self.subTest(words + path):
+                self.put(path, text)
+                self.assertBreaks("install-scripts", path, words)
+                os.remove(os.path.join(self.root, path))
+        self.put("Tests/pages/package.json", '{"dependencies": {"playwright": "1.63.0"}}')
+        self.put("tools/bring.py", 'call(["npm", "ci", "--ignore-scripts"])\n')
+        self.assertEqual(self.breaks(), [])
+
+    def test_the_install_runs_no_test(self):
+        for text in ("run([\"node\", \"run.mjs\"])\n", "run([\"python3\", \"tools/test.py\", \"quick\"])\n", "import layout\n"):
+            with self.subTest(text):
+                self.put("Tests/pages/install.py", text)
+                self.register(ROW, helpers={"Tests/pages/install.py": "brings WebKit"})
+                self.assertBreaks("install-scripts", "Tests/pages/install.py", "its time would not count")
 
     def test_the_tries_of_the_gate_are_two(self):
         self.gate()

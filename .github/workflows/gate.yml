@@ -88,7 +88,7 @@ jobs:
           JOIN: ${{ needs.tree.outputs.join }}
         run: |
           exec 2> /dev/null
-          case "$RUNNER_NAME" in am-mac|am-mac-2) ;; *) echo "GATE STOP: unknown runner"; exit 1;; esac
+          case "$RUNNER_NAME" in am-mac|am-mac-2|am-mac-3) ;; *) echo "GATE STOP: unknown runner"; exit 1;; esac
           echo "T0=$(date +%s)" >> "$GITHUB_ENV"
           find . -mindepth 1 -maxdepth 1 -exec rm -rf {} + || true
           git init -q . > /dev/null
@@ -254,7 +254,7 @@ jobs:
     needs: [tree]
     if: ${{ !inputs.plants }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 32             # up to 9 for the libraries; the check itself has 10
+    timeout-minutes: 32             # up to 11 for the install; the check itself has 10
     steps:
       - uses: actions/checkout@v7
         with:
@@ -267,25 +267,21 @@ jobs:
         with:
           path: ~/.cache/ms-playwright
           key: webkit-ubuntu-24.04-${{ hashFiles('Tests/pages/package-lock.json') }}
-      - name: Playwright
-        working-directory: Tests/pages
-        timeout-minutes: 3
-        run: npm ci --no-audit --no-fund
-      - name: WebKit
-        working-directory: Tests/pages
-        timeout-minutes: 5
-        run: npx playwright install webkit
-      - name: The system libraries WebKit needs
-        working-directory: Tests/pages
-        timeout-minutes: 9
-        # The package servers hang now and then (15 minutes in run 51358047478). It tests nothing, so it may be asked again,
-        # and it stands before the clock of the tests.
-        run: |
-          for try in 1 2 3; do
-            if timeout -k 5 160 npx playwright install-deps webkit > /tmp/deps.txt 2>&1; then exit 0; fi
-            echo "::notice::the system libraries did not come, try $try of 3"; sudo pkill apt-get || true; sleep 5
-          done
-          tail -20 /tmp/deps.txt; exit 1
+      - name: Which image this machine has
+        id: machine
+        timeout-minutes: 1
+        run: echo "image=$ImageVersion" >> "$GITHUB_OUTPUT"
+      # A new image, about once a week, takes the files of the one before when they fit. install.py finds out.
+      - name: The system files of WebKit, kept from an earlier run
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/webkit-system-files
+          key: webkit-files-ubuntu-24.04-${{ hashFiles('Tests/pages/package-lock.json', 'Tests/pages/install.py') }}-${{ steps.machine.outputs.image }}
+          restore-keys: webkit-files-ubuntu-24.04-${{ hashFiles('Tests/pages/package-lock.json', 'Tests/pages/install.py') }}-
+      # It tests nothing, so it stands before the clock of the tests. When it fails, the run fails and says why.
+      - name: Playwright, WebKit and its system files
+        timeout-minutes: 11
+        run: python3 Tests/pages/install.py
       - name: Start the clock
         run: echo "AM_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - name: Run the text size check

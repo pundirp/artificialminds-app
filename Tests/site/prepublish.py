@@ -16,7 +16,7 @@ import tempfile
 import time
 
 LINES = 15
-INSTALL = "cd Tests/pages && npm ci --no-audit --no-fund && npx playwright install --with-deps webkit chromium && cd ../.."
+INSTALL = "cd Tests/pages && npm ci --ignore-scripts --no-audit --no-fund && npx playwright install --with-deps webkit chromium && cd ../.."
 NAMES = {"webkit": "Safari's engine", "chromium": "Chrome's engine"}
 # Parts that a script of the site writes into every page. A page that changed in these alone gets the tests of every page.
 STAMPED = re.compile(r"<!-- (site-menu|print-view|continue-reading|focus ring guard|article-end css|article-end js) (?:begin|start)\b.*?-->.*?<!-- \1 end\b.*?-->", re.S)
