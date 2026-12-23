@@ -1467,6 +1467,96 @@ final class StoreScreenshots: XCTestCase {
         backToTabs()
     }
 
+    /// Scrolls until `now()` is `target`, to about a point. A finger's first points do not scroll; how many is learnt.
+    private func settleFine(to target: CGFloat, _ now: () -> CGFloat) -> Bool {
+        let h = app.windows.firstMatch.frame.height
+        guard h > 0 else { return false }
+        var slop: CGFloat = 10
+        for _ in 0..<14 {
+            let before = now()
+            let delta = before - target
+            if abs(delta) <= 1.2 { return true }
+            let want = max(-0.5 * h, min(0.5 * h, delta))
+            let drag = want + (want > 0 ? slop : -slop)
+            let fromY: CGFloat = drag > 0 ? 0.8 * h : 0.25 * h
+            let origin = app.coordinate(withNormalizedOffset: CGVector(dx: 0.35, dy: 0))
+            origin.withOffset(CGVector(dx: 0, dy: fromY)).press(forDuration: 0.05, thenDragTo: origin.withOffset(CGVector(dx: 0, dy: fromY - drag)),
+                                                               withVelocity: .slow, thenHoldForDuration: 0.5)
+            usleep(700_000)
+            let moved = before - now()
+            if abs(want) < 0.45 * h && abs(moved) > 0.5 { slop = max(0, min(24, slop + abs(want) - abs(moved))) }
+        }
+        return abs(now() - target) <= 4
+    }
+
+    /// Folding a Protein, Folding a Shirt on a closed phone, each picture ending between two lines: the top, the grid of
+    /// networks, network 1. Steps on either side of each stop go in the run's artifact and are not filed.
+    private func tilesFolding(_ s: String) {
+        let names = ["23-folding-top-clean", "21-folding-networks", "22-folding-network-1"]
+        guard openEssay("Folding a Protein") else {
+            for n in names { libSkip(s, n, "the essay was not found in Latest") }
+            return
+        }
+        closeContents()
+        let bar = barBottom, foot = app.windows.firstMatch.frame.maxY
+        func steps(_ name: String, _ ways: [CGFloat], _ at: CGFloat, _ now: () -> CGFloat) {
+            for w in ways {
+                _ = settleFine(to: at + w, now)
+                let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+                a.name = "steps__\(name)__\(Int(w))"
+                a.lifetime = .keepAlways
+                add(a)
+            }
+        }
+        func texts(_ format: String, _ v: String) -> XCUIElement {
+            app.webViews.staticTexts.matching(NSPredicate(format: format, v)).firstMatch
+        }
+        // The top: the essay's second line of small capitals ended in a cut row; 20 points show it whole.
+        let lead = texts("label CONTAINS[c] %@", "most famous win")
+        if lead.waitForExistence(timeout: 8) {
+            let at = lead.frame.minY - 20
+            print("LIBRARY folding: lead \(lead.frame), bar \(bar), foot \(foot)")
+            _ = settleFine(to: at) { lead.frame.minY }
+            libShot(s, names[0])
+            steps("top", [4, -4, -8], at) { lead.frame.minY }
+        } else { libSkip(s, names[0], "the opening lines were not found") }
+
+        let line = app.webViews.links.matching(NSPredicate(format: "label ==[c] %@", "The dozen networks")).firstMatch
+        if line.waitForExistence(timeout: 8) {
+            _ = settle(line, atY: bar + 40, x: 0.35)
+            // The fifth card's foot, from whatever of the card can be found below the heading.
+            var under: CGFloat = 0
+            for q in [app.webViews.links, app.webViews.staticTexts, app.webViews.otherElements] {
+                let found = q.matching(NSPredicate(format: "label CONTAINS %@ OR label CONTAINS %@", "Stable Diffusion", "Make a picture"))
+                for k in 0..<min(found.count, 6) where under == 0 {
+                    let e = found.element(boundBy: k), f = e.frame
+                    let down = f.minY - line.frame.minY
+                    print("LIBRARY folding: fifth card? '\(e.label.prefix(50))' \(f), \(down) under the heading")
+                    if down > 300 && down < 800 {
+                        under = f.maxY - line.frame.minY + (f.height > 60 ? 0 : e.label.contains("Stable") ? 12 : 34)
+                    }
+                }
+            }
+            print("LIBRARY folding: the fifth card ends \(under) under the heading")
+            let at = under > 0 ? foot - 3 - under : bar + 57
+            _ = settleFine(to: at) { line.frame.minY }
+            libShot(s, names[1])
+            steps("grid", [-45, -30, -16, -8, 8, 16, 24, 32], at) { line.frame.minY }
+        } else { libSkip(s, names[1], "the heading was not found") }
+
+        let dek = texts("label BEGINSWITH %@", "Now Playing runs in the background")
+        if dek.waitForExistence(timeout: 8) {
+            _ = settle(dek, atY: bar + 60, x: 0.35)
+            let at = bar - 12       // the card stands 20 points under these lines
+            _ = settleFine(to: at) { dek.frame.maxY }
+            print("LIBRARY folding: network 1's lines \(dek.frame)")
+            libShot(s, names[2])
+            steps("network", [12, 6, -4, -8], at) { dek.frame.maxY }
+        } else { libSkip(s, names[2], "network 1 was not found") }
+        pageToTop()
+        backToTabs()
+    }
+
     /// The screens for the App Store tiles that were put together by hand: first in the library, so the time budget
     /// never reaches them. All in one section, store-tiles.
     private func libraryTiles() {
@@ -1487,6 +1577,7 @@ final class StoreScreenshots: XCTestCase {
             tilesLaw(s)
         } else {
             tilesLawPhone(s)
+            tilesFolding(s)
             libSkip(s, "13-law-map-ohio", "taken on the iPad only")
         }
     }
@@ -1748,6 +1839,10 @@ final class StoreScreenshots: XCTestCase {
         if libraryPart == "gallery" {
             tilesGalleryLandscape("store-tiles")
             backToTabs()
+            return
+        }
+        if libraryPart == "folding" {
+            tilesFolding("store-tiles")
             return
         }
         if libraryPart == "inner" || libraryPart == "inner-tall" {

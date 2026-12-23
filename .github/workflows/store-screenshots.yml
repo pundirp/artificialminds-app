@@ -13,6 +13,7 @@
 # "store" the store set and CHECK.md are not touched. Example: "[devices: ipad] [parts: gallery]".
 # "[parts: tiles]", with one device named, takes the library's store-tiles section alone, about ten minutes, on the
 # owner's Mac for the iPhone and the Duo too. It is filed as gallery is. Example: "[devices: duo] [parts: tiles]".
+# "[parts: folding]", for the iPhone or the Duo, takes the three pictures of the folding essay from that section alone.
 # "[devices: duo] [parts: inner]" takes the Duo OPEN, on its inner screen (2853 x 2007), filed under iphone-duo-inner: the
 # driver turns the simulator's hinge itself (AMStorePose.m). "[parts: inner-tall]" takes the same with the open phone
 # turned (2007 x 2853).
@@ -77,13 +78,14 @@ jobs:
               sys.exit("[devices: ...] takes iphone, ipad and duo")
           # What the owner's Mac takes: (part, folder of the export, AM_LIBRARY_PART).
           ipad = {"store": ("ipad", ""), "library-1": ("ipad-library", "1"), "library-2": ("ipad-library-2", "2"),
-                  "gallery": ("ipad-gallery", "gallery"), "tiles": ("ipad-tiles", "tiles"),
+                  "gallery": ("ipad-gallery", "gallery"), "tiles": ("ipad-tiles", "tiles"), "folding": ("ipad-folding", "folding"),
                   "inner": ("duoin-inner", "inner"), "inner-tall": ("duoin-inner-tall", "inner-tall")}
           kind = {"ipad": "iPad Pro 13-inch (M5)", "iphone": "iPhone 17 Pro", "duo": "iPhone Duo"}
           p = re.search(r"\[parts:([^\]]*)\]", os.environ.get("MESSAGE", ""), re.I)
           parts = [x for x in re.split(r"[\s,]+", p.group(1).lower()) if x] if p else []
-          if p and not (parts and len(asked) == 1 and all(x in ipad for x in parts) and (asked == ["ipad"] and not any(x.startswith("inner") for x in parts)
-                         or parts == ["tiles"] or asked == ["duo"] and all(x in ("tiles", "inner", "inner-tall") for x in parts))):
+          if p and not (parts and len(asked) == 1 and all(x in ipad for x in parts) and (asked == ["ipad"] and not any(x == "folding" or x.startswith("inner") for x in parts)
+                         or parts == ["tiles"] or parts == ["folding"] and asked != ["ipad"]
+                         or asked == ["duo"] and all(x in ("tiles", "folding", "inner", "inner-tall") for x in parts))):
               sys.exit("[parts: ...] takes store, library-1, library-2, gallery and tiles with [devices: ipad], tiles with one other device, or inner and inner-tall with duo")
           def row(d, x): return {"slot": "duoin" if x.startswith("inner") else d, "type": kind[d], "part": x, "folder": ipad[x][0].replace("ipad", d), "library": ipad[x][1]}
           if parts: mac = [row(asked[0], x) for x in ipad if x in parts]
@@ -411,7 +413,7 @@ jobs:
           set +e
           T="-only-testing:ArtificialMindsUITests/StoreScreenshots"
           if [ "${{ matrix.part }}" = store ]; then SEL="$T/testStoreScreenshots $T/testStoreScreenshotsEditorial"; WANT=48
-          elif [ "${{ matrix.part }}" = gallery ]; then SEL="$T/testStoreScreenshotsLibrary"; WANT=3
+          elif [ "${{ matrix.part }}" = gallery ] || [ "${{ matrix.part }}" = folding ]; then SEL="$T/testStoreScreenshotsLibrary"; WANT=3
           else SEL="$T/testStoreScreenshotsLibrary"; WANT=10; fi
           OUT="out/${{ matrix.folder }}"; SIM="$(cat work/sim.txt)"
           # For the Duo's inner screen the test asks this loop for pictures from outside the simulator: NAME.ask in, NAME.done
