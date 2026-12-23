@@ -169,6 +169,24 @@ jobs:
           done
           echo "{\"started_at\": $T0, \"ended_at\": $(date +%s), \"attempt\": $GITHUB_RUN_ATTEMPT, \"build_seconds\": $(cat .gate/build-seconds || echo 0)}" > gate-out/mac.json
 
+      - name: SCRATCH, the plants, each must fail
+        if: always()
+        timeout-minutes: 7
+        run: |
+          exec 2> /dev/null
+          set +e
+          PLAN="$(ls DerivedData/Build/Products/*.xctestrun | head -1)"
+          while read -r short id; do
+            perl -e 'alarm shift; exec @ARGV' 360 xcodebuild test-without-building -xctestrun "$PLAN" -destination "id=$id" \
+              -derivedDataPath "$PWD/.gate/derived-$short" -only-testing:ArtificialMindsUITests/ScratchPlantTests > ".gate/plant-$short.log" 2>&1 < /dev/null &
+          done < .gate/sims.txt
+          wait
+          for short in se ipad; do
+            { grep -E "^Test Case .*(passed|failed|skipped)|: error: |^FINGER " ".gate/plant-$short.log" || true; } | python3 -u Tests/gate/scrub.py > "gate-out/plant-$short-lines.txt"
+            cut -c1-400 "gate-out/plant-$short-lines.txt"
+          done
+          exit 0
+
       - name: Delete this job's simulators
         if: always()
         timeout-minutes: 3
