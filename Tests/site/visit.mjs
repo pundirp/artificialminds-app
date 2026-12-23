@@ -38,6 +38,8 @@ export const report = async (t, id, f) => t.fault(`${SAYS[f.kind](f)} [${f.where
 export async function measure(t) {
   await t.rest();
   await t.p.evaluate(() => {
+    // What a closed list holds has a place on the page for the measuring, and none for the eye.
+    for (const e of document.querySelectorAll('details:not([open]) > :not(summary)')) if (!e.classList.contains('am-hide')) { e.classList.add('am-hide'); e.setAttribute('data-site-hid', ''); }
     for (const e of document.querySelectorAll('[aria-hidden=true],.col:not(.is-open) > .col-in > .panel,.c-text,a,.skip')) {
       const s = getComputedStyle(e);
       if (!e.classList.contains('am-hide') && (e.matches('.panel') || s.writingMode !== 'horizontal-tb' || s.backfaceVisibility === 'hidden' || (s.position === 'absolute' && e.getBoundingClientRect().right < -200))) { e.classList.add('am-hide'); e.setAttribute('data-site-hid', ''); }
@@ -152,19 +154,23 @@ test('site-loads', { pages: (s) => s.pages, also: ALSO }, async (t) => {
   if (t.asked.length > 2) await t.fault(`the visit counter was asked ${t.asked.length} times on one visit`, { shot: false });
 });
 
-// The sizes between and beyond the three: a small phone, most of today's phones, a small laptop, a wide screen, and a phone
-// on its side. The window changes while the page is open, as it does when a reader turns the phone. Layout alone.
+// The sizes between and beyond the three: a small phone, most of today's phones, a phone on its side, a small laptop, a wide
+// screen. Layout alone. Then the window grows while the page is open, as it does when a reader turns an iPad on its side.
 export const OTHER = [[320, 568], [430, 932], [844, 390], [1024, 768], [1920, 1080]];
 test('site-other-sizes', { pages: (s) => s.pages, widths: [1280], engines: ['chromium', 'webkit'] }, async (t) => {
   await t.open(t.page, { calm: true });
-  await t.readThrough(); await t.top();
-  await t.p.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
-  for (const [w, h] of OTHER) {
-    await t.p.setViewportSize({ width: w, height: h }); await t.pause(250);
-    const r = await measure(t);
+  const settle = async () => { await t.p.evaluate(() => document.fonts.ready.then(() => 0)); await t.readThrough(); await t.top(); return measure(t); };
+  for (const [width, height] of OTHER) {
+    await t.p.setViewportSize({ width, height }); await t.p.reload({ waitUntil: 'load' });
+    const r = await settle();
     t.did('site-other-sizes', r.texts);
-    for (const f of r.faults) if (SAYS[f.kind]) await t.fault(`${SAYS[f.kind](f)} in a window ${w} wide [${f.where} "${f.words}"]`, { key: `${w} ${f.kind} ${f.where} "${f.words}"`, by: f.by, box: f.box });
+    for (const f of r.faults) if (SAYS[f.kind]) await t.fault(`${SAYS[f.kind](f)} in a window ${width} wide [${f.where} "${f.words}"]`, { key: `${width} ${f.kind} ${f.where} "${f.words}"`, by: f.by, box: f.box });
   }
+  await t.p.setViewportSize({ width: 768, height: 1024 }); await t.p.reload({ waitUntil: 'load' });
+  const before = new Set((await settle()).faults.map((f) => f.kind + f.where + f.words));
+  await t.p.setViewportSize({ width: 1024, height: 768 }); await t.pause(500);
+  const turned = (await measure(t)).faults.filter((f) => SAYS[f.kind] && !before.has(f.kind + f.where + f.words));
+  if (turned.length) await t.fault(`when an iPad is turned on its side while the page is open, ${turned.length} place(s) of the page break, the first: ${SAYS[turned[0].kind](turned[0])} [${turned.at(-1).where} "${turned.at(-1).words}"]`, { key: `TURNED ${[...new Set(turned.map((f) => `${f.kind} ${f.where}`))].sort().join(', ')}`, box: turned.at(-1).box });
 });
 
 // Ten minutes later, and on a device set to dark: the page asks nobody outside for anything, no script stops, and it looks the same.

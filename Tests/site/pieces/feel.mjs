@@ -300,6 +300,18 @@ test('site-flicker-find', { pages: at('c09-stitched-movie') }, async (t) => {
   const two = await shown();
   await t.pause(1200);
   await t.expect(async () => one === 'varA' && two === 'varB' && await shown() === two, 'with less motion Next picture does not show the other picture and rest on it');
+  // The two pictures differ on the top shelf of the bookcase, where the answer lies, and nowhere else.
+  const picture = async () => (await t.p.locator('#scene').screenshot({ animations: 'disabled' })).toString('base64');
+  const B = await picture(); await t.press('#fStart', { calm: 700 }); const A = await picture();
+  const change = await t.p.evaluate(async ([a, b, W, H]) => {
+    const px = async (x) => { const i = new Image(); i.src = 'data:image/png;base64,' + x; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, c.width, c.height); };
+    const p = await px(a), q = await px(b); if (p.width !== q.width || p.height !== q.height) return { on: 0, off: 1 };
+    let on = 0, off = 0, area = 0, rest = 0;
+    for (let y = 0; y < p.height; y++) for (let x = 0; x < p.width; x++) { const k = (y * p.width + x) * 4, d = Math.abs(p.data[k] - q.data[k]) + Math.abs(p.data[k + 1] - q.data[k + 1]) + Math.abs(p.data[k + 2] - q.data[k + 2]) > 60, u = x / p.width * W, v = y / p.height * H, shelf = u > 18 && u < 254 && v > 58 && v < 157; if (shelf) { area++; on += d; } else { rest++; off += d; } }
+    return { on: on / area, off: off / rest };
+  }, [A, B, view.w, view.h]);
+  await t.expect(change.on > .05, `the shelf that is told to change is the same in both pictures (${Math.round(change.on * 100)} percent of it differs)`);
+  await t.expect(change.off < .002, `the two pictures differ in ${(change.off * 100).toFixed(1)} percent of the part that is told to stay put`);
   t.did();
 });
 test('site-close-the-gaps', { pages: at('c09-stitched-movie'), covers: ['#cBtn'] }, async (t) => {

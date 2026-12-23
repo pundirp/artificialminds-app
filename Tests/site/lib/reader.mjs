@@ -62,7 +62,9 @@ export class Reader {
 
   listen(p) {
     const ours = (u) => u && !u.startsWith(this.base);
-    p.on('pageerror', (e) => this.trouble.push(`a script on the page stopped with an error: ${String(e.message).slice(0, 160)}`));
+    // Safari's engine calls a picture that was still on its way when the reader left "an access control" error. The address is
+    // the site's own, so no such control exists.
+    p.on('pageerror', (e) => / due to access control checks/.test(e.message) && e.message.includes(new URL(this.base).host) ? 0 : this.trouble.push(`a script on the page stopped with an error: ${String(e.message).slice(0, 160)}`));
     p.on('console', (m) => { if (m.type() === 'error' && !ours(m.location().url) && !/goatcounter|gc\.zgo\.at/.test(m.text())) this.trouble.push(`the browser reports an error: ${m.text().replaceAll(this.base, '/').slice(0, 160)}`); });
     p.on('response', (r) => { if (r.status() >= 400 && r.url().startsWith(this.base)) this.trouble.push(`a file the page asks for is not there: ${decodeURI(r.url().slice(this.base.length))}`); });
     p.on('requestfailed', (r) => { if (r.url().startsWith(this.base) && !/abort|cancel|NS_BINDING/i.test(r.failure()?.errorText || '')) this.trouble.push(`a file did not load: ${decodeURI(r.url().slice(this.base.length))}`); });

@@ -155,6 +155,7 @@ test('site-form-refused', { pages: ['about/about.html'], covers: COVER }, async 
   }
 });
 test('site-form-offline', { pages: ['about/about.html'], covers: COVER }, async (t) => {
+  t.excuse(/Cross-Origin Request Blocked/);           // Firefox's words for the connection that this test cuts
   const sent = await form(t, null);
   await fill(t);
   await t.press('#f-send', { calm: 600 });

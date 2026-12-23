@@ -153,9 +153,9 @@ const search = async (t, word, key) => {
   if (!await t.expect(async () => await t.sees(first), `"${word}" stands on the site and the search finds no line with it`)) return;
   await t.expect(async () => (await t.words('.ams-results')).toLowerCase().includes(word), `the results for "${word}" do not show the word`);
   await t.expect(async () => /result/.test(await t.words('.ams-count').catch(() => '')) || await t.p.locator('.ams-count').count() === 0, 'the search does not say how many results it found');
-  // The page that the line leads to holds the word, by its file.
+  // The page that the line leads to holds the word, by its file. The search finds "institutions" for "institute" as well.
   const file = inside((await first.getAttribute('href')).replace(t.base, '/'), t.page)?.file;
-  await t.expect(file && t.site.files.has(file) && (words(t.site.text(file)) + (file.startsWith('stillpoint/') ? t.site.text('stillpoint/data.js') : '')).toLowerCase().includes(word), `the first result for "${word}" leads to ${file}, and the word does not stand there`);
+  await t.expect(file && t.site.files.has(file) && (words(t.site.text(file)) + (file.startsWith('stillpoint/') ? t.site.text('stillpoint/data.js') : '')).toLowerCase().includes(word.slice(0, Math.max(6, word.length - 3))), `the first result for "${word}" leads to ${file}, and the word does not stand there`);
   // What the reader reads in the line that is pressed: that sentence, or its part between the dots, must be in the window after.
   const line = (await first.evaluate((e) => e.textContent)).split('\u2026').sort((x, y) => y.length - x.length)[0];
   const href = await first.getAttribute('href'), to = inside(href.replace(t.base, '/'), t.page);
