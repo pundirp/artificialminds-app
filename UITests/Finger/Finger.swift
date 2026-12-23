@@ -161,11 +161,15 @@ extension FingerCase {
     /// Moves the page by slow drags, up or down, until the top of something stands at `height`, within 30 points. The
     /// finger goes down in the page's right margin, halfway down the screen: a drawing beside it, such as the map of the
     /// states, may keep a drag for itself, and a drag from the screen's top can open the system's own panel.
+    /// The test tool's short drags glide on, whatever they are told: one of 47 points moved the page by 232, one of 115
+    /// by 97 (run 51352886167). So a short way is gone as two long ones, first away and then back.
     func stand(_ e: XCUIElement, at height: CGFloat, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
         var f = bring(e, what, file: file, line: line), trail = [Int(f.minY)]
-        let end = Date().addingTimeInterval(40), w = window
+        let end = Date().addingTimeInterval(45), w = window, most = w.height * 0.5
         while Date() < end, abs(f.minY - height) > 30 {
-            let gap = f.minY - height, dy = -(gap < 0 ? min(gap * 0.7, -24) : max(gap * 0.7, 24))
+            let gap = f.minY - height, sign: CGFloat = gap < 0 ? -1 : 1
+            // About 15 points are lost before the page follows the finger.
+            let dy = abs(gap) < 130 ? sign * 170 : -sign * min(abs(gap) + 15, most)
             drag(dy, from: CGPoint(x: w.maxX - 12, y: w.midY - dy / 2), speed: 400, hold: 0.5)
             f = atRest(e)
             trail.append(Int(f.minY))
