@@ -766,7 +766,10 @@ struct HomeSplit: View {
             // Each selection needs a fresh viewport, not just a new panel inside a
             // scrolled viewport. Keep the list and the current card stable on Back.
             .id("\(open ?? "") \(closed)")
-            .transition(reduceMotion ? .identity : .asymmetric(insertion: AnyTransition(CardOpening(from: nil)), removal: .identity))
+            // The side before goes at once. Removed with no transition of its own, its words stood under the new ones for the
+            // whole change.
+            .transition(reduceMotion ? .identity : .asymmetric(insertion: AnyTransition(CardOpening(from: nil)),
+                                                               removal: AnyTransition.opacity.animation(.linear(duration: 0.01))))
         }
         .padding(.leading, 16)
         .padding(.trailing, 28 - reach)
