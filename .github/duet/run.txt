@@ -1,5 +1,5 @@
-brief 3, run 5: an iPad and an iPhone on their side, what leaves the grey half, three last review steps, the cat and mouse
-app: main 12a3e0d
+brief 3, run 6: as run 5, which a runner I don't know had stopped
+app: main 4a53c08
 devices: pro ipad
 site: a1e5db76049b2fd25582e92f19c343477a850820
 wait: 5
