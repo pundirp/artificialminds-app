@@ -440,7 +440,7 @@ final class PanelsTests: XCTestCase {
         shot("contents-1-top")
         let card = app.buttons["contents-card"].firstMatch
         XCTAssertEqual(card.label, "A Likely Story")
-        XCTAssertEqual(card.value as? String, "5")
+        XCTAssertEqual(card.value as? String, "artificial-minds.org")
         let rows = contentsRows.allElementsBoundByIndex
         XCTAssertEqual(rows.map(\.identifier), ["contents-clues", "contents-watermark", "contents-record", "contents-both", "contents-humanizers",
                                                 "contents-summary", "contents-visits", "contents-sources", "contents-timeline"])

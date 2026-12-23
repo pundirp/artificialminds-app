@@ -729,7 +729,7 @@ struct SiteWebView: UIViewRepresentable {
     /// `.runhead` home link, the site menu and its dots, the menu's fallback link) and the `data-site-chrome` mark the
     /// website will add (w6 contract), so it keeps working when that is live. reader.js filters obsolete project labels.
     static let chromeCSS = """
-    #site-menu, #site-menu-all, .site-menu, .menu-open, .menu-fallback, .runhead > a.home, [data-site-chrome], .am-hide, #share-panel, .sp-end { display: none !important; }
+    #site-menu, #site-menu-all, .site-menu, .menu-open, .menu-fallback, .runhead > a.home, [data-site-chrome], .am-hide, #share-panel { display: none !important; }
     section.write, #write-h, form#msg, #e-form, #done { display: none !important; }
     main:has(> section.about + section.write) {
         display: block !important;
@@ -786,7 +786,6 @@ struct SiteWebView: UIViewRepresentable {
         web.uiDelegate = nil
         web.scrollView.delegate = nil
         web.scrollView.scrollsToTop = false
-        coordinator.shareMenu?.removeFromSuperview()
         // A web view whose load WebKit never started is not kept as a spare (step 7e): its page process may never answer.
         if coordinator.stalled { answered.remove(web); return }
         // Back to the spares when there is room, with a blank page of the site, so its process stays warm.
@@ -889,8 +888,6 @@ struct SiteWebView: UIViewRepresentable {
         var bookToken = 0
         var topToken = 0
         var barAway: CGFloat = 0
-        /// The clear button whose menu opens at "Share this article".
-        weak var shareMenu: ShareMenuButton?
         var jumpToken = 0
         var sentTop: CGFloat = -1
         var reloads = 0
@@ -1049,48 +1046,17 @@ struct SiteWebView: UIViewRepresentable {
         #endif
 
         private func installEnding() {
-            guard let page = parent.piece, (page.kind == .essay || page.kind == .gallery), let index = parent.model.index else { return }
-            // The recommendations use addresses as keys so a renumbering cannot point to a different essay.
-            let essays = index.pieces.filter { $0.kind == .essay && $0.status.isShown }
-            let pairs: [String: [String]] = [
-                "/stillpoint/stillpoint.html": ["/lora-fine-tuning/same-camera-new-lens.html", "/can-artificial-minds-feel/can-artificial-minds-feel.html"],
-                "/can-artificial-minds-feel/can-artificial-minds-feel.html": ["/artificial-minds-and-the-law/artificial-minds-and-the-law.html", "/artificial-mind-of-your-own/a-talking-machine-of-your-own.html"],
-                "/artificial-minds-and-the-law/artificial-minds-and-the-law.html": ["/can-artificial-minds-feel/can-artificial-minds-feel.html", "/did-ai-write-this/a-likely-story.html"],
-                "/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html": ["/artificial-mind-of-your-own/a-talking-machine-of-your-own.html", "/A-Salon-of-Witnesses/who-killed-aldous-finch.html"],
-                "/did-ai-write-this/a-likely-story.html": ["/artificial-minds-and-the-law/artificial-minds-and-the-law.html", "/lora-fine-tuning/same-camera-new-lens.html"],
-                "/artificial-mind-of-your-own/a-talking-machine-of-your-own.html": ["/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html", "/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html"],
-                "/A-Salon-of-Witnesses/who-killed-aldous-finch.html": ["/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html", "/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html"],
-                "/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html": ["/A-Salon-of-Witnesses/who-killed-aldous-finch.html", "/lora-fine-tuning/same-camera-new-lens.html"],
-                "/AI-future-canon/ai-future-canon.html": ["/can-artificial-minds-feel/can-artificial-minds-feel.html", "/did-ai-write-this/a-likely-story.html"],
-                "/feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html": ["/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html", "/artificial-mind-of-your-own/a-talking-machine-of-your-own.html"],
-                "/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html": ["/feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html", "/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html"],
-                "/lora-fine-tuning/same-camera-new-lens.html": ["/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html", "/artificial-mind-of-your-own/a-talking-machine-of-your-own.html"]
-            ]
-            let next = (pairs[page.url.path] ?? []).compactMap { path -> [String: String]? in
-                guard let p = essays.first(where: { $0.url.path == path }) else { return nil }
-                return ["url": p.url.path, "title": p.title, "art": p.listPicture?.url.path ?? ""]
-            }
-            send(["type": "ending", "links": next, "share": Words.shareArticle,
+            guard let page = parent.piece, page.kind == .essay || page.kind == .gallery else { return }
+            send(["type": "ending",
                   "chapters": page.chapters.map(\.id),
                   "sections": page.appendix.map { ["id": $0.id, "title": $0.title] }])
         }
 
-        /// "Share this article" at the end was tapped: the bar's own menu opens at those words. A clear button is laid over
-        /// them, on the page itself so that it scrolls with it, and opened; it goes when the menu closes.
-        private func showShareMenu(_ words: CGRect) {
-            guard let web, let page = parent.piece, page.kind == .essay || page.kind == .gallery else { return }
-            shareMenu?.removeFromSuperview()
-            let model = parent.model
-            let button = ShareMenuButton(heading: Words.shareArticle) {
-                ShareTarget.make(model, url: page.url, title: page.title, picture: page.listPicture?.url)
-            }
-            button.isAccessibilityElement = false      // the page's own button carries the name
-            button.frame = words.offsetBy(dx: web.scrollView.contentOffset.x, dy: web.scrollView.contentOffset.y)
-            button.onEnd = { [weak button] in button?.removeFromSuperview() }
-            web.scrollView.addSubview(button)
-            button.layoutIfNeeded()
-            shareMenu = button
-            button.performPrimaryAction()
+        /// "Share this article" at the page's end was tapped: the same panel as Share in the bar, placed by those words.
+        private func sharePage(_ words: CGRect) {
+            guard let web, let page = parent.piece else { return }
+            SharePanel.present(SharedPage(parent.model, piece: page, url: page.url), model: parent.model,
+                               anchor: web.convert(words, to: nil), atEnd: true)
         }
 
         /// A tap on the clock goes to the top the way the menu's row does, so the reader's place goes there with it.
@@ -1160,7 +1126,7 @@ struct SiteWebView: UIViewRepresentable {
             case "book":
                 parent.onEvent(.book(body["open"] as? Bool == true))
             case "shareArticle":
-                if let r = body["rect"] as? [Double], r.count == 4 { showShareMenu(CGRect(x: r[0], y: r[1], width: r[2], height: r[3])) }
+                if let r = body["rect"] as? [Double], r.count == 4 { sharePage(CGRect(x: r[0], y: r[1], width: r[2], height: r[3])) }
             case "ready":
                 isReady = true
                 paintAsked = false

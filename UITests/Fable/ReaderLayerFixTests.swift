@@ -60,8 +60,12 @@ final class ReaderLayerFixTests: XCTestCase {
                 guard let g = r["text" + size] as? [Any], g.count >= 4 else { XCTFail("\(name): no geometry"); continue }
                 let head = ints(g[1]), end = ints(g[2]), quotes = ints(g[3])
                 say("\(name) \(size) width \(r["width"] ?? 0) text \(ints(g[0])) heading \(head) ending \(end) quotes \(Set(quotes))")
-                XCTAssertGreaterThanOrEqual(end.count, 3, "\(name): the rows at the end")
-                if let left = head.first { XCTAssertTrue(end.allSatisfy { abs($0 - left) <= 1 }, "\(name) at \(size): the ending starts at \(end), the essay at \(left)") }
+                XCTAssertGreaterThanOrEqual(end.count, 2, "\(name): Continue reading and the line under it")
+                // The site sets the end of the Canon, whose shelves run the page's whole width, in the middle of the page.
+                if name.contains("canon") {
+                    let off = g.count > 5 ? ints(g[5]) : []
+                    XCTAssertTrue(off.count >= 2 && off.allSatisfy { $0 <= 2 }, "\(name) at \(size): the ending is off the middle by \(off)")
+                } else if let left = head.first { XCTAssertTrue(end.allSatisfy { abs($0 - left) <= 1 }, "\(name) at \(size): the ending starts at \(end), the essay at \(left)") }
                 if head.count == 2, let w = r["width"] as? Int { XCTAssertLessThanOrEqual(abs(head[0] - (w - head[1])), 2, "\(name) at \(size): the column is in the middle") }
                 XCTAssertTrue(quotes.allSatisfy { $0 >= 0 }, "\(name): no word under a portrait")
             }
@@ -331,8 +335,8 @@ final class ReaderLayerFixTests: XCTestCase {
 
     private static let column = #"""
     (function () {
-      var h = Array.prototype.filter.call(document.querySelectorAll('h2'), function (e) { return e.getClientRects().length && !e.closest('details, figure, #am-ending, #site-menu, #share-panel'); }).pop();
-      var end = document.querySelectorAll('#am-ending > a, #am-ending > button, #am-ending > details');
+      var h = Array.prototype.filter.call(document.querySelectorAll('h2'), function (e) { return e.getClientRects().length && !e.closest('details, figure, nav.cr, #site-menu, #share-panel'); }).pop();
+      var end = document.querySelectorAll('nav.cr, .endlink');
       if (!h || !end.length) return '';
       var r = h.getBoundingClientRect();
       return JSON.stringify({ w: document.documentElement.clientWidth, text: [Math.round(r.left), Math.round(r.right)],
@@ -407,17 +411,17 @@ final class ReaderLayerFixTests: XCTestCase {
       }
       function geometry() {
         var g = {}, q = function (s) { var e = document.querySelector(s); if (!e || !e.getClientRects().length) return null; var r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right), Math.round(r.top), Math.round(r.bottom)]; };
-        var hs = Array.prototype.filter.call(root.querySelectorAll('h2'), function (h) { return h.getClientRects().length && !h.closest('details, figure, #am-ending, .modal, #site-menu, #share-panel'); });
+        var hs = Array.prototype.filter.call(root.querySelectorAll('h2'), function (h) { return h.getClientRects().length && !h.closest('details, figure, nav.cr, .modal, #site-menu, #share-panel'); });
         var m = {}, best = null;
         root.querySelectorAll('p').forEach(function (p) {
-          if (p.closest('details, figure, header, footer, nav, #am-ending, #site-menu, #share-panel, .modal') || !p.getClientRects().length) return;
+          if (p.closest('details, figure, header, footer, nav, #site-menu, #share-panel, .modal') || !p.getClientRects().length) return;
           var b = p.getBoundingClientRect(), k = Math.round(b.left) + ',' + Math.round(b.right); m[k] = (m[k] || 0) + p.textContent.length;
           if (!best || m[k] > m[best]) best = k;
         });
         g.text = best && best.split(',').map(Number);
         g.head = hs.length ? [Math.round(hs[hs.length - 1].getBoundingClientRect().left), Math.round(hs[hs.length - 1].getBoundingClientRect().right)] : null;
-        var end = document.querySelector('#am-ending');
-        g.end = end && Array.prototype.map.call(end.querySelectorAll(':scope > a, :scope > button, :scope > h3, :scope > details'), function (e) { return Math.round(e.getBoundingClientRect().left); });
+        g.end = Array.prototype.map.call(document.querySelectorAll('nav.cr, .endlink'), function (e) { return Math.round(e.getBoundingClientRect().left); });
+        g.offMiddle = Array.prototype.map.call(document.querySelectorAll('nav.cr, .endlink'), function (e) { var b = e.getBoundingClientRect(); return Math.round(Math.abs(b.left - (document.documentElement.clientWidth - b.right))); });
         g.appFolds = document.querySelectorAll('.am-fold, .am-appendix').length;
         g.sources = Array.prototype.map.call(document.querySelectorAll('#appx-b, .apx-sub, #sources, ol.refs, ol.notes'), function (e) { return e.closest('details') ? 0 : Math.round(e.getBoundingClientRect().height); });
         g.quotes = Array.prototype.map.call(document.querySelectorAll('#fig8 ul.says li > .u + p'), function (p) {
@@ -448,7 +452,7 @@ final class ReaderLayerFixTests: XCTestCase {
           var list = measure();
           if (i === 0) { base = list.map(function (x) { return x.k; }); P.out.base = base.filter(function (k) { return /^(CUT|SVGOUT|OVERLAP)/.test(k); }).slice(0, 8); }
           P.out.sizes[steps[i]] = fresh(list);
-          var g = geometry(); P.out['text' + steps[i]] = [g.text, g.head, g.end, g.quotes, g['#begin']];
+          var g = geometry(); P.out['text' + steps[i]] = [g.text, g.head, g.end, g.quotes, g['#begin'], g.offMiddle];
           next(i + 1);
         });
       }

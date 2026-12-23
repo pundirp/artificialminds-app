@@ -56,7 +56,6 @@ struct ContinueStrip: View {
     @Environment(AppModel.self) private var model
     var body: some View {
         if let c = model.homeStrip {
-            let label = c.isNext ? Words.readNext : Words.continueReading
             Button {
                 // Offered to read, it opens at its top, also when it was once read to its end.
                 model.nextReaderAtTop = c.isNext
@@ -64,7 +63,7 @@ struct ContinueStrip: View {
                 model.nextReaderAtTop = false
             } label: {
                 VStack(alignment: .leading, spacing: 5) {
-                    SmallCapsLabel(text: label)
+                    SmallCapsLabel(text: Words.continueReading)
                     Text(c.piece.title).font(Theme.serif(17)).foregroundStyle(Theme.ink).multilineTextAlignment(.leading)
                     if !c.isNext {
                         GeometryReader { g in
@@ -82,7 +81,7 @@ struct ContinueStrip: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(Text("\(label), \(c.piece.title)"))
+            .accessibilityLabel(Text("\(Words.continueReading), \(c.piece.title)"))
             .accessibilityIdentifier("continue-reading")
             .accessibilityHint(c.isNext ? Text("") : Text("\(Int(c.progress * 100)) percent read"))
             // UI tests only (step 6, A28): an option measured for the owner; the shipped strip grows with the text.

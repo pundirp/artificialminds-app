@@ -7,7 +7,7 @@ struct ContentsEntry: Identifiable, Hashable {
     var number: String?
 }
 
-/// Contents: the article's card, then its chapters, experiments and appendix in the rows Search has.
+/// Contents: the share panel's card, then its chapters, experiments and appendix in the rows Search has.
 struct ContentsSheet: View {
     @Environment(AppModel.self) private var model
     var piece: Piece?
@@ -57,10 +57,12 @@ struct ContentsSheet: View {
                     VStack(alignment: .leading, spacing: 0) {
                         if let piece {
                             Button { drag.tap { go("") } } label: {
-                                ContentsCard(piece: piece, number: model.index.map { SiteOutline.number(of: piece, in: $0) } ?? "")
+                                SharedPageCard(title: SharedPage.title(of: piece) ?? piece.title, drawing: SiteCard.drawing(for: piece), fallback: piece.card?.url)
                             }
                             .buttonStyle(.plain)
                             .accessibilityIdentifier("contents-card")
+                            // To the first label the website's site map leaves 30 points; the label brings 19.
+                            .padding(.top, 4).padding(.bottom, 11)
                         }
                         ForEach(SiteOutline.Part.allCases, id: \.rawValue) { part in
                             let own = rows.filter { $0.part == part }
@@ -134,41 +136,5 @@ struct ContentsSheet: View {
         .accessibilityIdentifier("contents-" + r.id)
         .accessibilityAddTraits(here ? .isSelected : [])
         .id(r.id)
-    }
-}
-
-/// The share sheet's card, with the article's number before its title.
-private struct ContentsCard: View {
-    @Environment(\.dynamicTypeSize) private var size
-    var piece: Piece
-    var number: String
-
-    var body: some View {
-        // At the accessibility sizes the words have the sheet's width, under the drawing.
-        let layout = size.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
-            : AnyLayout(HStackLayout(alignment: .center, spacing: 14))
-        layout {
-            StoredImage(url: piece.listPicture?.url, tint: .clear, contentMode: .fit, alt: "")
-                .blendMode(.multiply)
-                .frame(width: 52, height: 37)
-                .frame(width: 64, height: 46)
-                .background(Theme.red.opacity(0.045))
-                .compositingGroup()
-                .clipShape(RoundedRectangle(cornerRadius: 6))
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(verbatim: number.isEmpty ? piece.title : number + "  " + piece.title)
-                    .font(OutlineType.section.font).foregroundStyle(Theme.ink)
-                    .lineSpacing(OutlineType.section.lineSpacing(size))
-                Text(verbatim: ContentIndex.siteHost)
-                    .font(OutlineType.sentence.font).foregroundStyle(Theme.grey)
-            }
-            .multilineTextAlignment(.leading)
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .padding(.top, 4).padding(.bottom, 14)
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(piece.title)).accessibilityValue(Text(number))
     }
 }

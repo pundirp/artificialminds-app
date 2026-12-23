@@ -166,6 +166,8 @@ struct ExperimentRowCard: View {
 struct ExperimentScreen: View {
     /// The reader's states and timings (AMCore's ReaderStateMachine; step 4, F2: a page whose bytes have come is never
     /// left under "This did not load.").
+    /// Whether the screen behind is another than Home, kept while this one leaves.
+    @State private var behind: Bool?
     @State private var machine = ReaderStateMachine(openedAt: Date())
     @State private var attempt = 0
     @State private var sideRail = false
@@ -316,12 +318,16 @@ struct ExperimentScreen: View {
     private var wide: Bool { hSize == .regular }
 
     private var logo: some View {
-        BarLogo(label: Words.Tab.home, identifier: "reader-home", ownWidth: true).dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        HStack(spacing: 0) {
+            // As in the reader's bar. The cross at the right does the same and stays.
+            if behind ?? model.behindExperimentIsNotHome { BarBack(atMargin: true) { dismiss() }.padding(.trailing, 12) }
+            BarLogo(label: Words.Tab.home, identifier: "reader-home", ownWidth: true).dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        }
+        .onAppear { if behind == nil { behind = model.behindExperimentIsNotHome } }
     }
 
     @ViewBuilder private var closeButton: some View {
-        // Back to the essay or the list under it. No arrow in any bar (the owner, 22 December 2026): the logo at the left
-        // goes Home, and this closes the screen.
+        // Back to the essay or the list under it.
         Button { dismiss() } label: {
             InkIcon("am-close", size: 20).foregroundStyle(Theme.ink).frame(width: 44, height: 44).contentShape(Rectangle())
         }
@@ -339,9 +345,7 @@ struct ExperimentScreen: View {
 
     @ViewBuilder private func shareButton(_ piece: Piece?) -> some View {
         if let piece {
-            ShareMenuIcon(heading: "") {
-                ShareTarget.make(model, url: piece.url, title: piece.title, picture: piece.listPicture?.url)
-            }.frame(width: 44, height: 44)
+            ShareIcon(piece: piece, url: piece.url).frame(width: 44, height: 44)
         }
     }
 

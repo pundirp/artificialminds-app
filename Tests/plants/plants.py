@@ -92,8 +92,8 @@ plant("place-lost-under-a-picture", "continue-reading-follows", "The place is lo
 plant("a-stretch-is-not-drawn", "read-to-the-end", "A stretch of a long essay stays white",
       page="document.querySelectorAll('main *').forEach(function (e) { var y = e.getBoundingClientRect().top + scrollY; if (y > 5000 && y < 11000) e.style.setProperty('visibility', 'hidden', 'important'); }); return '';",
       says="the screen is empty")
-plant("read-next-is-empty", "read-to-the-end", "Read next stands at the end with no essay under it",
-      page="document.querySelectorAll('#am-ending a').forEach(function (a) { a.remove(); }); return '';", says="under Read next|links to other essays")
+plant("read-next-is-empty", "read-to-the-end", "Continue reading stands at the end with no essay under it",
+      page="document.querySelectorAll('nav.cr li').forEach(function (a) { a.remove(); }); return '';", says="under Continue reading|links to other essays")
 plant("quit-loses-place", "quit-and-come-back", "The reader's place is gone after a quit", says="another height|is not on the page")
 plant("quit-loses-text-size", "quit-and-come-back", "The chosen text size is forgotten after a quit", says="as large as the reader chose|enough short lines|the paragraph fills")
 plant("page-moves-a-point", "page-holds-still", "The page moves by a point after it has opened: the owner's comment on build 11",
@@ -187,9 +187,9 @@ APP = [
     ("App/Reader/ReaderView.swift", "        if bookOpen { dismissBook += 1; return }\n        model.saveState()\n", '        if bookOpen { dismissBook += 1; return }\n        if TestSwitch.plant == "search-word-lost-on-back" { model.searchQuery = "" }\n        model.saveState()\n'),
     ("App/Reader/ReaderView.swift", "Button(Words.tryAgain) { retry() }", 'Button(Words.tryAgain) { if TestSwitch.plant != "try-again-dead" { retry() } }'),
     ("App/Reader/ContentsSheet.swift", ".accessibilityAddTraits(here ? .isSelected : [])", '.accessibilityAddTraits(here && TestSwitch.plant != "contents-marks-nothing" ? .isSelected : [])'),
-    ("App/Support/ShareMenu.swift", "guard copied != now else", 'guard copied != now, TestSwitch.plant != "copy-link-says-nothing" else'),
-    ("App/Support/ShareMenu.swift", "else { return copy(t.url) }", "else { return copy(" + when("copy-link-wrong-address", "SiteURL.root", "t.url") + ") }"),
-    ("App/Support/ShareMenu.swift", "if let self, self.copies == mine {", 'if let self, self.copies == mine, TestSwitch.plant != "copy-link-never-says-it-again" {'),
+    ("App/Support/SharePanel.swift", "        state.copied = true\n", '        state.copied = TestSwitch.plant != "copy-link-says-nothing"\n'),
+    ("App/Support/SharePanel.swift", "else { return copy(link) }", "else { return copy(" + when("copy-link-wrong-address", "SiteURL.root", "link") + ") }"),
+    ("App/Support/SharePanel.swift", "if state.copies == mine {", 'if state.copies == mine, TestSwitch.plant != "copy-link-never-says-it-again" {'),
     ("App/Support/Theme.swift", "destination.wrappedValue = .offline", 'destination.wrappedValue = TestSwitch.plant == "offline-offer-leads-nowhere" ? nil : .offline'),
     ("App/Support/Theme.swift", "Text(Words.offlineLine)", 'Text(TestSwitch.plant == "offline-line-lost-in-gallery" && model.tab == .gallery ? " " : Words.offlineLine)'),
     ("App/Shell/MenuCards.swift", "return Button { drag.tap { select(page.url) } } label: {\n            VStack(", 'return Button { drag.tap { if TestSwitch.plant != "menu-row-dead" { select(page.url) } } } label: {\n            VStack('),
