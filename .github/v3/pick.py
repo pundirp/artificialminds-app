@@ -19,7 +19,7 @@ for p in a:
         if L[k][2] != 4 or not 10 <= len(w) <= 26 or low.count(t.lower()) != 1: continue
         for i in range(1, len(w) - 4):
             ph = w[i:i + 4]
-            if all(re.fullmatch(r"[A-Za-z]+", x) for x in ph) and len(" ".join(ph)) > 18 and low.count(" ".join(ph).lower()) == 1:
+            if all(re.fullmatch(r"[A-Za-z]+", x) for x in ph) and sum(len(x) > 5 for x in ph) >= 3 and len(" ".join(ph)) > 18 and low.count(" ".join(ph).lower()) == 1:
                 best = (" ".join(ph), t, q['x'][k][0] if isinstance(q['x'][k], list) else q['x'][k]); break
         if best: break
     rows.append((n, p['id'], path, c['id'], c['title'], apx[-1]['id'] if apx else '', best[0], best[1]))

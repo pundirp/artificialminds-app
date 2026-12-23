@@ -158,4 +158,40 @@ final class V3SeamTests: V3Base {
         pt(8, W.height * 0.7).press(forDuration: 0.05, thenDragTo: pt(W.width * 0.6, W.height * 0.7)); sleep(2)
         shot("sheet-share-swipe"); say("a swipe with the share menu open: menu \(app.buttons["More options"].firstMatch.exists), article \(app.webViews.count > 0)")
     }
+
+    /// Back to top where the open article stands low in the menu's list: is the row on the screen when the menu opens?
+    func test07BackToTopLowInTheList() {
+        for (n, path) in [(8, "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html"), (10, "feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html"), (12, "lora-fine-tuning/same-camera-new-lens.html")] {
+            open(path)
+            for _ in 0..<3 { app.webViews.firstMatch.swipeUp(velocity: .fast) }
+            openMenu(); shot("low-\(n)")
+            let row = app.buttons["menu-top"].firstMatch, f = app.textFields.firstMatch.frame
+            check(row.exists && row.frame.minY >= f.maxY - 4, "article \(n): Back to top is in view as the menu opens: \(row.exists ? row.frame : .zero), field \(f)")
+        }
+    }
+
+    /// A finger that moves sideways over Contents, the menu and Search opens nothing.
+    func test08SidewaysDragsOpenNothing() {
+        open(law); let y0 = num(page(), "y")
+        if !list.exists { app.buttons["Contents"].firstMatch.tap(); sleep(2) }
+        let r = app.buttons["contents-sec5"].firstMatch.frame
+        for (a, b) in [(8.0, 0.7), (60.0, 0.75)] {
+            guard list.exists else { break }
+            pt(r.minX + CGFloat(a) - 8, r.midY).press(forDuration: 0.05, thenDragTo: pt(r.minX + r.width * CGFloat(b), r.midY)); sleep(2)
+            shot("sideways-contents-\(Int(a))"); let y = num(page(), "y")
+            check(list.exists && abs(y - y0) < 10, "a sideways drag from \(Int(a)) over Contents opens nothing: Contents \(list.exists), page \(y0) then \(y)")
+        }
+        if !isPad, list.exists { app.buttons["Close"].firstMatch.tap(); sleep(1) }
+        openMenu(); let t = app.buttons["tile-3"].firstMatch.frame
+        pt(t.minX + 10, t.midY).press(forDuration: 0.05, thenDragTo: pt(t.minX + t.width * 0.7, t.midY)); sleep(2)
+        check(app.buttons["menu-settings"].firstMatch.exists, "a sideways drag over the menu opens nothing"); shot("sideways-menu")
+    }
+
+    /// The menu's Full site map beside Search's.
+    func test09SiteMapInTheMenu() {
+        open(nil); openMenu()
+        let f = app.textFields.firstMatch.frame, map = app.buttons["menu-map"].firstMatch
+        check(bring(map, x: f.midX, top: f.maxY, foot: isPad ? f.maxY + 460 : W.height - 10), "the row"); map.tap(); sleep(2); shot("map-in-menu")
+        app.buttons["Close"].firstMatch.tap(); sleep(2); app.buttons["Search"].firstMatch.tap(); sleep(3); shot("map-in-search")
+    }
 }
