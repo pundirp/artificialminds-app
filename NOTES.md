@@ -1084,7 +1084,7 @@ The owner reversed the 1.0 decision of sitting 14 (Task 4, "1.0 shows the pages 
 - For the site's publish step: `Contract/SITE-SIDE.md`, `tools/check-pages.py` (with `tools/page-hooks.json`), and `am-index-check` (AMCore's `SiteCheck`, the app's own decoder).
 - Proof: `FollowTheSiteTests` and `SiteCheckTests` (AMCore, Linux); `FollowTheSiteUITests` against a local test server (`Testing/follow-site/`, Debug switch `-uiTestingSiteAt <port>`), run on the owner's Mac.
 
-## The pages of 22 December 2026 (site commit c860028)
+## The pages of 22 December 2026 (site commit 7ccaaff)
 
 The bundle was refreshed on 23 December from the live site. That day's site differs in more than its words, so the tools and the reader learned five things:
 - One bar over every page (`header.am-band`, `nav#am-mini`) and the site's Continue reading (`nav.cr`) are hidden by `Contract/reader.css`; an experiment, which has no reader.css, by `tidyTop` in `reader.js`.
