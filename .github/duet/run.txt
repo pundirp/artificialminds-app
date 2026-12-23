@@ -1,5 +1,5 @@
-brief 3, run 7: as run 5; the Mac's third runner is known now
+brief 3, run 8: the largest text, Reduce Motion, and the ends of all articles at the largest text
 app: main 4a53c08
-devices: pro ipad
+devices: duo mini max
 site: a1e5db76049b2fd25582e92f19c343477a850820
 wait: 5
