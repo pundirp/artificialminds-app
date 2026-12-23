@@ -1,5 +1,45 @@
 # App Store review readiness audit: Artificial Minds 1.0
 
+> **State on 23 December 2026, `main` cb65cb7 (build 17).** The audit below is the record of 10 December, and its line numbers are of that day. Where the two differ, this table holds.
+>
+> | # | Now |
+> |---|---|
+> | 1, 2 | Done. The privacy policy is live and has a section on the app. |
+> | 3 | Done. The switch is gone. |
+> | 4 | Done. Send a message opens the site's form in Safari. |
+> | 5 | **Open.** `search-index.json` is live. `app.json` is still 404, and the words of 15 of the 19 pages inside the app differ from the live site (CHECKLIST 2 and 3). |
+> | 6 | Done. Every essay and experiment ships in the app. |
+> | 7 | Done. The form is hidden in the reader. |
+> | 8 | Better, and still the first risk. See below. |
+> | 9 | Done for the app's own text. Essays stop at 135 percent, so no Larger Text claim. |
+> | 10, 11 | Most of it done. No full VoiceOver walk on a device is on record. |
+> | 12 | Reduce Motion is honoured. Home's drawings still move without end while a card is open. Low risk. |
+> | 13 | Done. The "i" uses the darker grey. |
+> | 14 | iPad and Duo were walked on simulators (Duet's two walks), not on devices. |
+> | 15, 17 | **Open.** The widget and Spotlight have no recorded check on a real device. Spotlight shows no thumbnails. |
+> | 16 | Done. The links file is live and Apple's own copy answers. |
+> | 18 | Done, by a check of one file: the 600-pixel sizes answer. |
+> | 19 | Correct. The one undeclared clock call found on 15 December is gone. |
+> | 20 | Counting is off. |
+> | 21 | Correct. Apple reads "usesNonExemptEncryption False" for build 17. |
+> | 22 | Done, except that the Photos line is still marked as draft words. |
+> | 23 | Done. The switches compile in Debug only. |
+> | 24 | Answer No. |
+> | 25 | The stray logs are gone. The older `testflight.yml` still keeps its logs for 14 days. |
+> | 26 | **Open.** The upload still ships whatever `Pages/` and `Starter/` hold (CHECKLIST 2). |
+>
+> **The risks of rejection, most likely first**
+>
+> 1. **4.2, a repackaged website.** The essays are web pages, and a reviewer who opens one essay and leaves sees a website with an app's bar. The answer is everything around them: offline essays, native Home and Gallery, search, the picture viewer, the widget, Spotlight and the kept place. To lower it: the notes open with these, the first store pictures show the app, and every step works on a device. If it comes back, reply in App Review with the same list and a short screen recording.
+> 2. **2.3, 2.3.3 and 2.3.10, the store pictures.** Tiles show an older bar, two in each set show no screen of the app, and one in each set names Google Pixel phones. To lower it: SCREENSHOTS.md.
+> 3. **2.1, something does not work as the notes say.** To lower it: the owner walks the notes on build N on a real iPhone and iPad.
+> 4. **5.2.1, other people's work.** The Canon shows 70 book covers, and one essay redraws a figure from Apple. To lower it: answer the content rights question truthfully, and keep plain title cards in mind for the covers.
+> 5. **1.5, support.** The support page describes an older app. To lower it: CHECKLIST 5.
+> 6. **2.3.6, the age rating.** The law essay reports a teenager's suicide. To lower it: keep the 13+ answers.
+> 7. **2.5.2, new pages fetched later.** The app can show new essays from the site. They are content in the same reader, which is common. To lower it: no new page during the review.
+>
+> The sign-in rules, export compliance and tracking rules raise nothing: the app has no account, uses only the system's HTTPS and tracks no one. Links and share choices leave the app after a tap.
+
 Audited 10 December 2026, against `main` at commit 668367a. No code was changed. Line numbers refer to that commit.
 Apple's pages were read on 10 December 2026; each rule below links the page it comes from.
 

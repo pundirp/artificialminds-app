@@ -7,11 +7,13 @@ Apple's definitions used ([App privacy details](https://developer.apple.com/supp
 - Data processed only on the device is not collected; data sent to a server and discarded after the request (such as an IP address) need not be disclosed.
 - "Data collected via web traffic must be declared, unless you are enabling the user to navigate the open web."
 
+**Checked again on 23 December 2026 against `main` cb65cb7.** Section A stands: counting is off (`BuildFlags.swift:23`), both manifests list no collected data, and the app uses no third-party code. The policy at the address below is live, dated 15 December 2026, and has a section on the app. The share menu (W2 in CHECKLIST.md, not merged yet) changes nothing here if it opens each service's own address when the reader taps it, as the end of an article does today. The check for the person who merges it: no service's code is added, and nothing is sent before the tap.
+
 ## A. The answers for 1.0: the app counts no visits (owner's decision, 15 December 2026, 10:46 New York)
 
 The owner's words: "Lets turn off the counting for version 1. Don't take the code out, just use a flag to turn it off. We can turn it on in later releases." The counter's code stays in the app, and every build of version 1 runs it in mode "off" (`BuildFlags.countVisitsOnDevices` is false in `AMCore/Sources/AMCore/Util/BuildFlags.swift`). So this section is again the answer of 668367a: **Data Not Collected**. Send a message still opens the About page in Safari on a device (section B covers the in-app form).
 
-**Privacy Policy URL:** `https://artificial-minds.org/privacy/privacy.html` (enter it only once it is live; AUDIT #1, and the app paragraph, AUDIT #2).
+**Privacy Policy URL:** `https://artificial-minds.org/privacy/privacy.html` (live).
 
 **Do you or your third-party partners collect data from this app?** **No, we do not collect data from this app.**
 
@@ -25,7 +27,7 @@ The label then reads "Data Not Collected". Why each part of the app qualifies:
 | Puts essays and pictures in Spotlight | `App/Spotlight/SpotlightIndexer.swift` | The site's own public content, indexed on the device. |
 | Saves a picture to Photos | `App/Viewer/PictureViewer.swift` | Add-only permission; the app reads nothing from the library. |
 | Widget | `Widget/` | Reads the app's stored pictures on the device; no network of its own. |
-| Links to other sites, and Send a message | `App/Shell/AppModel.swift`; `App/Support/Provisional.swift`; `App/Settings/SettingsView.swift` | Open in Safari, outside the app. A visit there is the website's, under the website's policy. |
+| Links to other sites, sharing, and Send a message | `App/Shell/AppModel.swift`; `App/Reader/SiteWebView.swift` (`shareArticle`); `App/Settings/SettingsView.swift` | Open in Safari or in the service's own app, after a tap. A visit there is the website's, under the website's policy. |
 | Analytics, crash reporting, ads, sign-in, push | none that runs (the counter's code is off, see above) | No third-party SDK at all (`AMCore/Package.swift` has no dependencies). Apple's own crash reports, shared by users with developers, are Apple's and are not declared by the developer. |
 
 **Tracking:** No. `NSPrivacyTracking` is false and `NSPrivacyTrackingDomains` is empty in both manifests (`App/Resources/PrivacyInfo.xcprivacy`, `Widget/PrivacyInfo.xcprivacy`). Both list no collected data. The app shows no App Tracking Transparency prompt, and needs none.
