@@ -11,6 +11,8 @@
 # (only together with "[devices: ipad]"). The fourth part, gallery, is only taken when named: the gallery's grid with the
 # iPad on its side, a few minutes on the owner's Mac. New library screens then join the ones already filed, and without
 # "store" the store set and CHECK.md are not touched. Example: "[devices: ipad] [parts: gallery]".
+# "[parts: tiles]", with one device named, takes the library's store-tiles section alone, about ten minutes, on the
+# owner's Mac for the iPhone and the Duo too. It is filed as gallery is. Example: "[devices: duo] [parts: tiles]".
 #
 #   plan:   one Linux job. It reads the devices from the message and fixes the one commit of main that every job builds.
 #   shoot:  the iPhone and the Duo, on GitHub's Macs, one after the other. The iPhone job takes the iPhone 17 Pro set;
@@ -50,10 +52,9 @@ jobs:
     timeout-minutes: 5
     outputs:
       hosted: ${{ steps.p.outputs.hosted }}
-      ipad: ${{ steps.p.outputs.ipad }}
       only: ${{ steps.p.outputs.only }}
       main: ${{ steps.p.outputs.main }}
-      ipad_parts: ${{ steps.p.outputs.ipad_parts }}
+      mac: ${{ steps.p.outputs.mac }}
       parts: ${{ steps.p.outputs.parts }}
     steps:
       - id: p
@@ -71,21 +72,23 @@ jobs:
           asked = [d for d in re.split(r"[\s,]+", m.group(1).lower()) if d] if m else known
           if not asked or any(d not in known for d in asked):
               sys.exit("[devices: ...] takes iphone, ipad and duo")
-          mac = {"store": {"part": "store", "folder": "ipad", "library": ""},
-                 "library-1": {"part": "library-1", "folder": "ipad-library", "library": "1"},
-                 "library-2": {"part": "library-2", "folder": "ipad-library-2", "library": "2"},
-                 "gallery": {"part": "gallery", "folder": "ipad-gallery", "library": "gallery"}}
+          # What the owner's Mac takes: (part, folder of the export, AM_LIBRARY_PART).
+          ipad = {"store": ("ipad", ""), "library-1": ("ipad-library", "1"), "library-2": ("ipad-library-2", "2"),
+                  "gallery": ("ipad-gallery", "gallery"), "tiles": ("ipad-tiles", "tiles")}
+          kind = {"ipad": "iPad Pro 13-inch (M5)", "iphone": "iPhone 17 Pro", "duo": "iPhone Duo"}
           p = re.search(r"\[parts:([^\]]*)\]", os.environ.get("MESSAGE", ""), re.I)
           parts = [x for x in re.split(r"[\s,]+", p.group(1).lower()) if x] if p else []
-          if p and (not parts or any(x not in mac for x in parts) or asked != ["ipad"]):
-              sys.exit("[parts: ...] takes store, library-1, library-2 and gallery, with [devices: ipad]")
-          print("ipad_parts=" + json.dumps([mac[x] for x in mac if x in (parts or ["store", "library-1", "library-2"])]))
+          if p and not (parts and len(asked) == 1 and all(x in ipad for x in parts) and (asked == ["ipad"] or parts == ["tiles"])):
+              sys.exit("[parts: ...] takes store, library-1, library-2, gallery and tiles with [devices: ipad], or tiles with one other device")
+          def row(d, x): return {"slot": d, "type": kind[d], "part": x, "folder": ipad[x][0].replace("ipad", d), "library": ipad[x][1]}
+          if parts: mac = [row(asked[0], x) for x in ipad if x in parts]
+          else: mac = [row("ipad", x) for x in ("store", "library-1", "library-2")] if "ipad" in asked else []
+          print("mac=" + json.dumps(mac))
           print("parts=" + ",".join(parts))
           jobs = {"iphone": {"job": "iphone", "devices": "iphone:iPhone 17 Pro|iPhone 18 Pro|iPhone 17", "create": "iphone"},
                   # CI's Duo (ci.yml): found by name, or created from its device type if the image has one.
                   "duo": {"job": "duo", "devices": "duo:iPhone Duo", "create": "duo"}}
-          print("hosted=" + json.dumps([jobs[d] for d in ("iphone", "duo") if d in asked]))
-          print("ipad=" + ("yes" if "ipad" in asked else "no"))
+          print("hosted=" + json.dumps([jobs[d] for d in ("iphone", "duo") if d in asked and not parts]))
           print("only=" + ("" if set(asked) == set(known) else ",".join(d for d in known if d in asked)))
           PY
 
@@ -254,21 +257,21 @@ jobs:
           retention-days: 7
 
   # The owner's own Mac, a machine he works on. The rules (Coordination/astra/mac-runner-recipe.md on coord/briefs):
-  # everything is written inside the job's workspace; one simulator is made, named am-ci-ipad-<run>-<part>, and only
+  # everything is written inside the job's workspace; one simulator is made, named am-ci-<device>-<run>-<part>, and only
   # that one is deleted, also when a step fails; no sudo, no xcode-select, no defaults of the Mac's own, no download but
   # the pinned XcodeGen; no secret. This repository is public, so nothing that names the machine is printed: no
   # actions/checkout (it prints folders), no env block with a path, errors hidden, test output through a filter.
   mac:
-    name: Screenshots, ipad ${{ matrix.part }}
+    name: Screenshots, ${{ matrix.slot }} ${{ matrix.part }}
     needs: plan
-    if: needs.plan.outputs.ipad == 'yes'
+    if: needs.plan.outputs.mac != '[]'
     runs-on: [self-hosted, pundir-mac]
     timeout-minutes: 60
     strategy:
       fail-fast: false
       max-parallel: 1
       matrix:
-        include: ${{ fromJSON(needs.plan.outputs.ipad_parts) }}
+        include: ${{ fromJSON(needs.plan.outputs.mac) }}
     defaults:
       run:
         shell: bash
@@ -345,20 +348,20 @@ jobs:
         timeout-minutes: 8
         run: |
           exec 2> /dev/null
-          read -r RT TYPE NAMED <<< "$(python3 - <<'PY'
-          import json, re, subprocess
+          read -r RT TYPE NAMED <<< "$(python3 - "${{ matrix.type }}" <<'PY'
+          import json, re, subprocess, sys
           get = lambda k: json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", k]))[k]
           rts = sorted([x for x in get("runtimes") if x.get("isAvailable") and x["name"].startswith("iOS")],
                        key=lambda x: [int(v) for v in re.findall(r"\d+", x["version"])], reverse=True)
           for t in get("devicetypes"):
-              if not t["name"].startswith("iPad Pro 13-inch (M5)"): continue
+              if t["name"] != sys.argv[1] and not t["name"].startswith(sys.argv[1] + " ("): continue
               for x in rts:
                   if any(s.get("identifier") == t["identifier"] for s in x.get("supportedDeviceTypes", [])):
                       print(x["identifier"], t["identifier"], (t["name"] + " on " + x["name"]).replace(" ", "_")); raise SystemExit
           PY
           )"
-          [ -n "$TYPE" ] || { echo "::error::No iPad Pro 13-inch (M5) with a runtime on this Mac."; exit 1; }
-          id="$(xcrun simctl create "am-ci-ipad-${{ github.run_id }}-${{ matrix.part }}" "$TYPE" "$RT")" || true
+          [ -n "$TYPE" ] || { echo "::error::No ${{ matrix.type }} with a runtime on this Mac."; exit 1; }
+          id="$(xcrun simctl create "am-ci-${{ matrix.slot }}-${{ github.run_id }}-${{ matrix.part }}" "$TYPE" "$RT")" || true
           [ -n "$id" ] || { echo "::error::The simulator was not created."; exit 1; }
           echo "$id" > work/sim.txt
           echo "SHOTS simulator $NAMED"
@@ -395,7 +398,7 @@ jobs:
       - name: Take the pictures
         timeout-minutes: 54
         env:
-          TEST_RUNNER_AM_SLOT: ipad
+          TEST_RUNNER_AM_SLOT: ${{ matrix.slot }}
           TEST_RUNNER_AM_LIBRARY_MINUTES: "40"
           TEST_RUNNER_AM_LIBRARY_PART: ${{ matrix.library }}
         run: |
@@ -441,7 +444,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: raw-ipad-${{ matrix.part }}
+          name: raw-${{ matrix.slot }}-${{ matrix.part }}
           path: out
           if-no-files-found: warn
           retention-days: 7
@@ -501,7 +504,7 @@ jobs:
             git add -A Submission/screenshots
             msg="Store screenshots and library from main $sha"
             PARTS="${{ needs.plan.outputs.parts }}"
-            if [ -n "$PARTS" ]; then sha="${{ needs.plan.outputs.main }}"; msg="iPad screenshots ($PARTS) from main ${sha:0:7}"; fi
+            if [ -n "$PARTS" ]; then sha="${{ needs.plan.outputs.main }}"; msg="Screenshots (${{ needs.plan.outputs.only }}: $PARTS) from main ${sha:0:7}"; fi
           else
             git checkout -- Submission/screenshots/plain Submission/screenshots/sources Submission/screenshots/CHECK.md 2>/dev/null || true
             git clean -fdq Submission/screenshots/plain Submission/screenshots/sources || true

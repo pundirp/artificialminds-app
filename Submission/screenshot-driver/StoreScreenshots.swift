@@ -31,7 +31,10 @@ final class StoreScreenshots: XCTestCase {
     private func tab(_ name: String) -> XCUIElement {
         let inBar = app.tabBars.buttons[name]
         if inBar.exists { return inBar.firstMatch }
-        let b = app.buttons[name].firstMatch
+        // Over the tabs the bar's logo is a button called Home too (since 22 December 2026): it is no tab.
+        let b = app.buttons["reader-home"].firstMatch.exists
+            ? app.buttons.matching(NSPredicate(format: "label == %@ AND identifier != 'reader-home'", name)).firstMatch
+            : app.buttons[name].firstMatch
         if b.exists { return b }
         // On its side an iPad shows the tabs as the rows of a sidebar, which are cells and no buttons.
         let row = app.cells[name].firstMatch
@@ -75,7 +78,7 @@ final class StoreScreenshots: XCTestCase {
     private func backToTabs() {
         for _ in 0..<8 {
             if tab("Home").exists && tab("Home").isHittable { return }
-            for label in ["Done", "Close", "Back", "viewer-close"] {
+            for label in ["Done", "Close", "Back", "viewer-close", "reader-home"] {   // the reader has no Back: its logo leads out
                 let b = app.buttons[label].firstMatch
                 if b.exists && b.isHittable { b.tap(); break }
             }
@@ -322,7 +325,7 @@ final class StoreScreenshots: XCTestCase {
         return (asked ?? 55) * 60
     }()
     /// AM_LIBRARY_PART splits the library between two jobs: "1" is everything but the essays, "2" the essays.
-    /// "gallery" is the iPad's landscape gallery alone. Unset: all of it.
+    /// "gallery" is the iPad's landscape gallery alone, "tiles" the store-tiles section alone. Unset: all of it.
     private var libraryPart: String { ProcessInfo.processInfo.environment["AM_LIBRARY_PART"] ?? "" }
 
     private var overBudget: Bool { Date().timeIntervalSince(libraryStart) > libraryBudget }
@@ -1081,10 +1084,11 @@ final class StoreScreenshots: XCTestCase {
         return settle(e, atY: win.minY + win.height * fraction, bottom: bottom, x: x)
     }
 
-    /// Where the app's bar ends ("Artificial Minds" stands in the middle of its 48 points). The bar stays on every
+    /// Where the app's bar ends (the logo stands in the middle of its 48 points). The bar stays on every
     /// screen, the reader's too, and on an iPad's tabs it sits lower, under the tab bar.
     private var barBottom: CGFloat {
-        let title = app.staticTexts["bar-title"].firstMatch
+        let over = any("reader-home")
+        let title = over.exists ? over : any("bar-title")
         let win = app.windows.firstMatch.frame
         return title.exists && title.frame.height > 0 ? title.frame.midY + 24 : win.minY + win.height * 0.09
     }
@@ -1172,7 +1176,11 @@ final class StoreScreenshots: XCTestCase {
         }
         let marker = app.webViews.sliders.matching(NSPredicate(format: "label BEGINSWITH[c] %@", "Marker for artificial minds")).firstMatch
         let line = app.webViews.sliders.matching(NSPredicate(format: "label BEGINSWITH[c] %@", "The line where experience begins")).firstMatch
-        guard settle(marker, at: 0.86, bottom: true) else {
+        // The drags go between the plate's two bands (the line's at the left, the marker's at the right): on the Duo the
+        // middle of the screen is in the marker's band, and a drag there moved the marker.
+        let win = app.windows.firstMatch.frame
+        let clear: CGFloat = isPad || win.width <= 0 ? 0.5 : 145 / win.width
+        guard settle(marker, at: 0.86, bottom: true, x: clear) else {
             for n in names { libSkip(s, n, "the marker's slider was not found") }
             backToTabs()
             return
@@ -1303,7 +1311,7 @@ final class StoreScreenshots: XCTestCase {
         let win = app.windows.firstMatch.frame
         _ = settle(heading, atY: barBottom + 24)
         if !(pickA.exists && pickA.isHittable && pickA.frame.maxY < win.maxY - 40) {
-            _ = settle(pickA, at: 0.88, bottom: true)
+            _ = settle(pickA, at: slot == "duo" ? 0.8 : 0.88, bottom: true)
         }
         if pickA.exists && pickA.isHittable {
             pickA.tap()
@@ -1369,6 +1377,37 @@ final class StoreScreenshots: XCTestCase {
         backToTabs()
     }
 
+    /// The same map on a phone, where the key stands under it: its title just under the bar; the map just under the bar,
+    /// with the key below; the map in the middle of the screen.
+    private func tilesLawPhone(_ s: String) {
+        let names = ["12-law-map", "16-law-map-whole", "17-law-map-centred"]
+        guard openEssay("Artificial Minds and the Law") else {
+            for n in names { libSkip(s, n, "the essay was not found in Latest") }
+            return
+        }
+        closeContents()
+        _ = libJump("In the United States")
+        let title = app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", "laws and bills on AI personhood")).firstMatch
+        guard settle(title, atY: barBottom + 14) else {
+            for n in names { libSkip(s, n, "the map's title was not found") }
+            pageToTop()
+            backToTabs()
+            return
+        }
+        sleep(1)
+        libShot(s, names[0])
+        let map = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Map of AI personhood")).firstMatch
+        let edge = barBottom, foot = app.windows.firstMatch.frame.maxY
+        let found = map.exists && map.frame.height > 60
+        let top = found ? map.frame.minY - title.frame.minY : 113      // from the title's top to the map's
+        let height = found ? map.frame.height : 199
+        print("LIBRARY law map: found \(found), \(top) under its title, \(height) high, bar ends \(edge), screen ends \(foot)")
+        if settle(title, atY: edge + 10 - top) { sleep(1); libShot(s, names[1]) } else { libSkip(s, names[1], "the page did not settle") }
+        if settle(title, atY: (edge + foot - height) / 2 - top) { sleep(1); libShot(s, names[2]) } else { libSkip(s, names[2], "the page did not settle") }
+        pageToTop()
+        backToTabs()
+    }
+
     /// The screens for the App Store tiles that were put together by hand: first in the library, so the time budget
     /// never reaches them. All in one section, store-tiles.
     private func libraryTiles() {
@@ -1385,7 +1424,7 @@ final class StoreScreenshots: XCTestCase {
         if isPad {
             tilesLaw(s)
         } else {
-            libSkip(s, "12-law-map", "taken on the iPad only")
+            tilesLawPhone(s)
             libSkip(s, "13-law-map-ohio", "taken on the iPad only")
         }
     }
@@ -1406,6 +1445,11 @@ final class StoreScreenshots: XCTestCase {
         sleep(10)   // Home's pictures arrive from the site
         if libraryPart == "gallery" {
             tilesGalleryLandscape("store-tiles")
+            backToTabs()
+            return
+        }
+        if libraryPart == "tiles" {
+            libraryTiles()
             backToTabs()
             return
         }
