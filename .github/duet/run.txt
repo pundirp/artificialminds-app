@@ -1,4 +1,4 @@
-brief 3, run 8: the largest text, Reduce Motion, and the ends of all articles at the largest text
+brief 3, run 8: the largest text, Reduce Motion, the ends of all articles at the largest text, and two last review parts
 app: main 4a53c08
 devices: duo mini max
 site: a1e5db76049b2fd25582e92f19c343477a850820
