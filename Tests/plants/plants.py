@@ -187,15 +187,16 @@ APP = [
     ("App/Support/ShareMenu.swift", "if let self, self.copies == mine {", 'if let self, self.copies == mine, TestSwitch.plant != "copy-link-never-says-it-again" {'),
     ("App/Support/Theme.swift", "destination.wrappedValue = .offline", 'destination.wrappedValue = TestSwitch.plant == "offline-offer-leads-nowhere" ? nil : .offline'),
     ("App/Support/Theme.swift", "Text(Words.offlineLine)", 'Text(TestSwitch.plant == "offline-line-lost-in-gallery" && model.tab == .gallery ? " " : Words.offlineLine)'),
-    ("App/Shell/ReadingMenu.swift", "return Button { drag.tap { select(page.url) } } label: {\n            HStack(spacing: 12)", 'return Button { drag.tap { if TestSwitch.plant != "menu-row-dead" { select(page.url) } } } label: {\n            HStack(spacing: 12)'),
+    ("App/Shell/ReadingMenu.swift", "return Button { drag.tap { select(page.url) } } label: {\n            Group {", 'return Button { drag.tap { if TestSwitch.plant != "menu-row-dead" { select(page.url) } } } label: {\n            Group {'),
     ("App/Search/SearchView.swift", "        if let u = c.url {\n            // The native gallery",
      '        if TestSwitch.plant == "result-opens-at-the-top" { c.fragment = nil }\n        if let u = c.url {\n            // The native gallery'),
     ("App/Viewer/PictureViewer.swift", "        .tabViewStyle(.page(indexDisplayMode: .never))\n", '        .tabViewStyle(.page(indexDisplayMode: .never))\n        .allowsHitTesting(TestSwitch.plant != "viewer-takes-no-swipe")\n'),
     ("App/Viewer/PictureViewer.swift", "            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)\n            // The picture and the model's name",
      '            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)\n            .offset(x: TestSwitch.plant == "picture-off-centre" ? 20 : 0)\n            // The picture and the model\'s name'),
-    ("App/Gallery/GalleryView.swift", "                guard gridOrigin == nil, model.presentedPicture == nil else { return }\n                restore",
-     '''                guard gridOrigin == nil, model.presentedPicture == nil else { return }
-                if TestSwitch.plant == "turn-goes-to-the-top" || (TestSwitch.plant == "turn-back-goes-to-the-top" && g.size.height > g.size.width) {
+    ("App/Gallery/GalleryView.swift", "            .onChange(of: layout.width) { _, _ in\n                guard gridOrigin == nil, model.presentedPicture == nil else { return }\n                restore",
+     '''            .onChange(of: layout.width) { before, after in
+                guard gridOrigin == nil, model.presentedPicture == nil else { return }
+                if TestSwitch.plant == "turn-goes-to-the-top" || (TestSwitch.plant == "turn-back-goes-to-the-top" && after < before) {
                     proxy.scrollTo(BackToTop.anchor, anchor: .top)
                     return
                 }

@@ -41,6 +41,7 @@ RefreshedPagesTests
 RetestCTests
 S7CDrawTests
 S7SBase
+SeamFixTests
 SearchGalleryFixTests
 SearchRoutingTests
 SearchSubmissionTests
