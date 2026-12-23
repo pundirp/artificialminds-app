@@ -96,8 +96,8 @@ def flatten_png(src, dest):
 
 def outside_pictures(records):
     """The Duo's inner screen comes twice: the app's own picture, and one taken from outside the simulator (folder name
-    ending in -outside), which has the screen's full size but lies as the panel does. The outside one is turned as the
-    app's own says, and used when it is the right size; else the app's own stays."""
+    ending in -outside), which has the screen's full size. The outside one is used when it is the right size and stands as the app's
+    own does; else the app's own stays."""
     app = {r[:3]: r[4] for r in records if not r[3] and "-outside" not in os.path.dirname(r[4])}
     out = []
     for r in records:
@@ -110,16 +110,9 @@ def outside_pictures(records):
             im.load()
             if im.size not in (want, want[::-1]) or r[:3] not in app:
                 continue
-            twin = Image.open(app[r[:3]])
-            turn = twin.getexif().get(274, 1)
-            up = ImageOps.exif_transpose(twin)
-            if im.getexif().get(274, 1) != 1:
-                im = ImageOps.exif_transpose(im)
-            elif turn in (3, 6, 8):
-                im = im.transpose({3: Image.Transpose.ROTATE_180, 6: Image.Transpose.ROTATE_270, 8: Image.Transpose.ROTATE_90}[turn])
-            if (im.width > im.height) != (up.width > up.height):
+            up = ImageOps.exif_transpose(Image.open(app[r[:3]]))
+            if (im.width > im.height) != (up.width > up.height):   # it comes the right way up; anything else is not used
                 continue
-            im.convert("RGB").save(r[4], "PNG")
             out.append(r)
         except Exception as e:
             print(f"{r[2]}: the outside picture could not be used ({e!r})", file=sys.stderr)

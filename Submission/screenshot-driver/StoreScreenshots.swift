@@ -79,6 +79,13 @@ final class StoreScreenshots: XCTestCase {
         if duoOpen {   // whether a thing can be hit is judged on the cover there, so what exists is tapped
             for _ in 0..<4 {
                 if !any("reader-home").exists && tab("Latest").exists { return }
+                if !any("reader-home").exists && app.webViews.firstMatch.exists {
+                    // The reader with its bar gone (seen on the turned phone, run 51241722520): out by the edge swipe.
+                    print("LIBRARY inner: a page with no bar over it; out by the edge")
+                    point(3, area.midY).press(forDuration: 0.05, thenDragTo: point(area.width * 0.8, area.midY), withVelocity: .default, thenHoldForDuration: 0.1)
+                    sleep(4)
+                    continue
+                }
                 for id in ["Done", "viewer-close", "reader-home"] {
                     let b = app.buttons[id].firstMatch
                     if b.exists { b.tap(); break }
@@ -1495,7 +1502,7 @@ final class StoreScreenshots: XCTestCase {
     private func askHost(_ name: String) {
         guard let dir = ProcessInfo.processInfo.environment["AM_HOST_DIR"], !dir.isEmpty else { return }
         FileManager.default.createFile(atPath: dir + "/" + name + ".ask", contents: Data())
-        for _ in 0..<60 where !FileManager.default.fileExists(atPath: dir + "/" + name + ".done") { usleep(500_000) }
+        for _ in 0..<120 where !FileManager.default.fileExists(atPath: dir + "/" + name + ".done") { usleep(500_000) }
     }
 
     /// True while the Duo stands open and the app is on its inner screen. The test's own idea of the app then stays on the
@@ -1621,13 +1628,21 @@ final class StoreScreenshots: XCTestCase {
         }
         if goTab("Gallery") {
             sleep(3)
-            take(2, "gallery-collection", app.staticTexts["The Collection"].firstMatch, atY: barBottom + 22)
+            take(2, "gallery-collection", app.staticTexts["The Collection"].firstMatch, atY: barBottom + 14)
             sleep(2)
             for _ in 0..<2 {
                 let a = area
                 point(a.width * 0.4, a.height * 0.86).press(forDuration: 0.05, thenDragTo: point(a.width * 0.4, a.height * 0.5), withVelocity: .slow, thenHoldForDuration: 0.3)
                 sleep(1)
             }
+            let edge = barBottom
+            var row: XCUIElement? = nil
+            var top = CGFloat.greatestFiniteMagnitude
+            for b in app.scrollViews.buttons.allElementsBoundByIndex.prefix(80) {
+                let f = b.frame
+                if f.height > 90 && f.minY > edge && f.minY < top { row = b; top = f.minY }
+            }
+            if let row { _ = settle(row, atY: edge + 14, x: 0.4) }
             sleep(3)
             libShot(s, n(3, "gallery-down"))
         } else {
@@ -1638,10 +1653,6 @@ final class StoreScreenshots: XCTestCase {
         if essay(4, "finch-top", "Who Killed Aldous Finch") { backToTabs() }
         if essay(5, "attention-top", "How Attention Works") { backToTabs() }
         if essay(6, "feel-top", "Can Artificial Minds Feel") { backToTabs() }
-        if essay(8, "folding-top", "Folding a Protein") {
-            take(14, "folding-networks", app.webViews.staticTexts["Recognise a song"].firstMatch, atY: barBottom + 46)
-            backToTabs()
-        }
         if essay(9, "law-top", "Artificial Minds and the Law") {
             // Turned, the title, the key and the whole map fit; as the phone opens, the map with the key's tiles above it.
             if tall {
@@ -1649,7 +1660,7 @@ final class StoreScreenshots: XCTestCase {
             } else {
                 _ = settle(text("laws and bills on AI personhood"), atY: barBottom + 20, x: 0.4)
                 let map = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Map of AI personhood")).firstMatch
-                take(13, "law-map", map, atY: area.maxY - 14, bottom: true)
+                take(13, "law-map", map, atY: area.maxY - 34, bottom: true)
             }
             backToTabs()
         }
@@ -1688,8 +1699,16 @@ final class StoreScreenshots: XCTestCase {
             } else { libSkip(s, n(10, "light-marker-on-the-line"), "the marker was not found") }
             backToTabs()
         }
-        // For the next change of this driver: does the lit screen give its own picture? Last, since a refusal ends the test.
-        if let lit = XCUIScreen.screens.last { print("LIBRARY inner: the last screen gives \(lit.screenshot().image.size)") }
+        // Last: after a long way down this essay the turned phone had lost the app's bar.
+        if essay(8, "folding-top", "Folding a Protein") {
+            let grid = app.webViews.links.matching(NSPredicate(format: "label CONTAINS %@", "Recognise a song")).firstMatch
+            take(14, "folding-networks", grid, atY: barBottom + 78)
+            print("LIBRARY inner: the bar is there after the grid: \(any("reader-home").exists)")
+            let first = app.webViews.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Now Playing runs in the background")).firstMatch
+            take(18, "folding-network-1", first, atY: barBottom + 74)
+            print("LIBRARY inner: the bar is there after network 1: \(any("reader-home").exists), \(any("reader-home").frame)")
+            backToTabs()
+        }
     }
 
     // MARK: - The library test

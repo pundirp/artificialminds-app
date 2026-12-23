@@ -424,15 +424,13 @@ jobs:
                   [ -f "$a" ] || continue
                   n="$(basename "$a" .ask)"; rm -f "$a"
                   [ -f work/hostpics/enumerate.txt ] || xcrun simctl io "$SIM" enumerate > work/hostpics/enumerate.txt 2>&1
-                  # The first picture finds out which display is the inner one (2007 x 2853); the rest ask for it.
-                  for d in $(cat work/host/display 2> /dev/null || echo default internal external 0 1 2 3 4 5); do
-                    if [ "$d" = default ]; then W=""; else W="--display=$d"; fi
-                    xcrun simctl io "$SIM" screenshot --type=png $W work/hostpics/one.png > work/hostpics/one.txt 2>&1
-                    Z="$(sips -g pixelWidth -g pixelHeight work/hostpics/one.png 2> /dev/null | awk '/pixel/ {printf "%s ", $2}')"
-                    [ -f work/host/display ] || echo "display $d: ${Z:-no picture} $(head -c 300 work/hostpics/one.txt | tr '\n' ' ')" >> work/hostpics/displays.txt
-                    case "$Z" in "2007 2853 "|"2853 2007 ") echo "$d" > work/host/display; mv work/hostpics/one.png "work/hostpics/$n.png"; break;; esac
-                    rm -f work/hostpics/one.png
-                  done
+                  # simctl names its displays when it is not told which: the inner one is the one of 2007 x 2853.
+                  if [ ! -s work/host/display ]; then
+                    xcrun simctl io "$SIM" screenshot --type=png work/hostpics/one.png 2>&1 | grep -o -- '--display=[0-9]* .*2007x2853' \
+                      | head -1 | sed 's/--display=\([0-9]*\) .*/\1/' > work/host/display
+                    echo "display of the inner screen: $(cat work/host/display)" >> work/hostpics/displays.txt
+                  fi
+                  xcrun simctl io "$SIM" screenshot --type=png --display="$(cat work/host/display)" "work/hostpics/$n.png" > /dev/null 2>&1
                   touch "work/host/$n.done"
                 done
                 sleep 0.5
