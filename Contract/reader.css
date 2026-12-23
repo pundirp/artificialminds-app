@@ -76,7 +76,8 @@ html, body { overflow-x: clip !important; }
 #am-ending a { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
 #am-ending a img { width: 26%; height: 4.8rem; object-fit: contain; margin: 0; }
 /* "Share this article": the site's share icon and the words, on the rows' line. */
-#am-ending button.am-share { display: flex; align-items: center; gap: .9rem; }
+/* Some pages space out the letters of every button and round its corners. */
+#am-ending button.am-share { display: flex; align-items: center; gap: .9rem; letter-spacing: inherit; text-transform: none; border-radius: 0; box-shadow: none; }
 #am-ending button.am-share img { width: 1.25rem; height: 1.25rem; margin: 0; flex: none; }
 #modal.am-book.open { padding: 0 !important; background: var(--paper, white); }
 #modal.am-book .modal-dialog { width: 100%; max-width: none; height: 100%; border: none; box-shadow: none; }

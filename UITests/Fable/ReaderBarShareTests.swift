@@ -202,6 +202,21 @@ final class ReaderBarShareTests: XCTestCase {
         XCTAssertTrue(barShown)
     }
 
+    /// The iPad's Contents column has a list of its own, under the clock: the tap is still the article's.
+    func testClockWithTheColumnOpen() throws {
+        try XCTSkipUnless(isPad, "iPad")
+        open(keepColumn: true)
+        XCTAssertTrue(app.scrollViews["contents-list"].firstMatch.exists)
+        for _ in 0..<3 { finger(-350) }
+        let low = page().y
+        XCTAssertGreaterThan(low, 600)
+        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 40, dy: 8)).tap()
+        sleep(3)
+        let y = page().y
+        say("clock tap with the column open from \(low) to \(y)")
+        XCTAssertEqual(y, 0, "at the top")
+    }
+
     // MARK: E. Share
 
     func testShareMenuAtTheTop() {
