@@ -12,16 +12,21 @@ Where each field comes from (the table is FIELDS below; NOTES.md, sitting of ste
                              experiment: the site map's link to the experiment in its essay's "Experiments" list
   piece.card.line            the site map's <p class="blurb"> (the home page's card line; also search-index "b")
   piece.card.alt             the site map's picture for the piece (<div class="pic"> img alt; an experiment: its
-                             drawing in the "Experiments" list)
+                             drawing on the essay page's experiment card)
   piece.subtitle             essay, gallery: the page's <title>, the words after the piece's own title (and after
                              "by Pundir" and a colon); no words left means the piece has no subtitle
                              experiment: the site map's <span class="sl"> beside the experiment's link
   piece.label                experiment: the essay page's experiment card (<span class="no">, "Experiment 4")
   piece.description          the page's <meta name="description">
   piece.image.alt            the page's <meta property="og:image:alt">
-  piece.chapters[]           the site map's <ol class="ch">: each <li>'s <span class="cn"> to num, its link's
-                             words to title; the link's #fragment must equal the chapter's id
-  piece.appendix[]           the site map's <p class="appx">: each link's words to title; #fragment = id
+  piece.chapters[]           the site map's "Chapters" group: each <li>'s <span class="cn"> to num, its link's
+                             words to title; the link's #fragment must equal the chapter's id. A chapter of the
+                             index that the group leaves out stays while the site's search index has its heading,
+                             and takes its words from there. A row set one step in (class "in": essay 9's twelve
+                             networks) keeps an empty num
+  piece.appendix[]           the site map's "Appendix" group: the letter in <span class="cn">, ". " and the link's
+                             words to title; #fragment = id. The index's first entry, "Appendix", is the heading
+                             over them: its id is that heading's in the search index, else the first part's
   piece.gallery.title        the site map's link to the gallery's second page (The Collection)
   pictures[] title, maker, note
                              stillpoint/data.js, through tools/gallery-from-site.py (checked here, not written)
@@ -41,6 +46,8 @@ Rules:
 Usage, from the repository root:
   tools/sync-index-words.py SITE_DIR             rewrite Starter/app.json from a copy of the site (a clone)
   tools/sync-index-words.py SITE_DIR --dry-run   print what would change, write nothing
+  tools/sync-index-words.py SITE_DIR --structure also take appendix parts the site added, took out or moved (a change
+                                                 of structure, made on purpose; without this the tool stops)
   tools/sync-index-words.py --check-bundle       the drift check (CI, Linux): no network, no site copy. Reads the
                                                  bundled pages through Pages/manifest.json and the site's search
                                                  index as bundled in Starter/search-index.json, and fails when a
@@ -242,28 +249,28 @@ def site_map(site):
         pic = li.find("div", "pic")
         if pic is not None and pic.find("img") is not None:
             e["pic_alt"] = words(pic.find("img").attrs.get("alt", ""))
-        ch = li.find("ol", "ch")
-        if ch is not None:
-            for item in [k for k in ch.kids if isinstance(k, Node) and k.tag == "li"]:
+        for grp in li.find_all("div", "grp"):   # since 22 December 2026: named groups of links, each with its label
+            lbl = grp.find("p", "lbl")
+            name = lbl.text() if lbl is not None else ""
+            if name not in ("Chapters", "Appendix"):
+                continue
+            for item in grp.find_all("li"):
                 cn, link = item.find("span", "cn"), item.find("a")
-                e["chapters"].append({"num": cn.text() if cn else "", "title": link.text(),
-                                      "id": fragment(link.attrs["href"])})
-        ap = li.find("p", "appx")
-        if ap is not None:
-            for link in ap.find_all("a"):
-                e["appendix"].append({"title": link.text(), "id": fragment(link.attrs["href"])})
+                num, title, at = cn.text() if cn else "", link.text(), fragment(link.attrs["href"])
+                if "in" in item.classes():
+                    num = ""   # a chapter inside another (essay 9's networks): no number, which is how the app knows it
+                if name == "Chapters":
+                    e["chapters"].append({"num": num, "title": title, "id": at})
+                else:
+                    e["appendix"].append({"title": f"{num}. {title}" if num else title, "id": at})
         for sub in li.find_all("span", "tx"):
             link = sub.find("a")
             if link is None:
                 continue
             sl = sub.find("span", "sl")
-            row = sub.parent
-            ic = row.find("span", "ic") if row is not None else None
-            img = ic.find("img") if ic is not None else None
             e["subs"][absolute(link.attrs["href"], url)] = {
                 "title": words("".join(k if isinstance(k, str) else k.raw_text() for k in link.kids)),
-                "line": sl.text() if sl is not None else None,
-                "pic_alt": words(img.attrs.get("alt", "")) if img is not None else None}
+                "line": sl.text() if sl is not None else None}
         entries[addr] = e
     if not entries:
         stop("site map: no <li class=\"proj\"> entries")
@@ -278,8 +285,10 @@ def experiment_cards(site, essay_url):
         no, t, o = a.find("span", "no"), a.find("span", "t"), a.find("span", "o")
         if no is None or t is None:
             continue
+        img = a.find("img")
         out[absolute(a.attrs["href"], essay_url)] = {"label": no.text(), "title": t.text(),
-                                                     "line": o.text() if o is not None else None}
+                                                     "line": o.text() if o is not None else None,
+                                                     "alt": words(img.attrs.get("alt", "")) if img is not None else None}
     return out
 
 
@@ -288,6 +297,7 @@ def experiment_cards(site, essay_url):
 def expected_words(index, site):
     """For every piece: {(piece id, field path): (words, source)}. A value of None means the source holds no words."""
     smap = site_map(site)
+    heads = search_headings(site)
     want = {}
     by_id = {p["id"]: p for p in index["pieces"]}
 
@@ -309,10 +319,10 @@ def expected_words(index, site):
             s = e["subs"][url]
             put(pid, "title", s["title"], "site map: experiment link")
             put(pid, "subtitle", s["line"], "site map: <span class=\"sl\">")
-            put(pid, "card.alt", s["pic_alt"], "site map: experiment drawing alt")
             cards = experiment_cards(site, parent["url"])
             if url not in cards:
                 stop(f"piece {pid}: {parent['url']} has no experiment card for {url}")
+            put(pid, "card.alt", cards[url]["alt"], "essay page: experiment card img alt")
             put(pid, "label", cards[url]["label"], "essay page: experiment card <span class=\"no\">")
             continue
         e = smap.get(url)
@@ -323,14 +333,45 @@ def expected_words(index, site):
         put(pid, "card.alt", e["pic_alt"], "site map: <div class=\"pic\"> img alt")
         sub = subtitle_from_title(head_title(doc, url), e["title"])
         put(pid, "subtitle", sub, "page: <title> after the piece's title")
-        put(pid, "chapters", e["chapters"], "site map: <ol class=\"ch\">")
-        put(pid, "appendix", e["appendix"], "site map: <p class=\"appx\">")
+        put(pid, "chapters", with_kept_chapters(p.get("chapters") or [], e["chapters"], heads.get(url, [])),
+            "site map: the Chapters group")
+        put(pid, "appendix", with_appendix_heading(p.get("appendix") or [], e["appendix"], heads.get(url, [])),
+            "site map: the Appendix group")
         if "gallery" in p:
             g = e["subs"].get(p["gallery"]["url"])
             if g is None:
                 stop(f"piece {pid}: the site map lists no link to {p['gallery']['url']}")
             put(pid, "gallery.title", g["title"], "site map: link to the second page")
     return want
+
+
+def search_headings(site):
+    """Address to [(words, id)] of the page's headings, from the site's own search index."""
+    raw = site.read(SITE + "search-index.json")
+    if raw is None:
+        stop("search-index.json is not in the site copy")
+    return {SITE + e["u"]: [(words(h[0]), h[1]) for h in e.get("h", [])] for e in json.loads(raw)["pieces"]}
+
+
+def with_kept_chapters(have, new, heads):
+    """The site map's chapters, and in their places the index's own that the site map leaves out while the page still
+    has them."""
+    listed = {c["id"]: c for c in new}
+    by_id = {}
+    for t, i in heads:
+        by_id.setdefault(i, t)
+    if not {c["id"] for c in new} <= {c["id"] for c in have}:
+        return new
+    return [listed.get(c["id"]) or {"num": c.get("num", ""), "title": by_id[c["id"]], "id": c["id"]}
+            for c in have if c["id"] in listed or c["id"] in by_id]
+
+
+def with_appendix_heading(have, new, heads):
+    """The index opens its appendix entries with the heading over them; the site map gives the parts alone."""
+    if not new or not have or have[0]["title"] != "Appendix":
+        return new
+    at = next((i for t, i in heads if t == "Appendix"), new[0]["id"])
+    return [{"title": "Appendix", "id": at}] + new
 
 
 # ---------------------------------------------------------------- applying it
@@ -352,7 +393,7 @@ def set_(p, path, value):
     o[keys[-1]] = value
 
 
-def apply(index, want):
+def apply(index, want, structure=False):
     changes, unsourced, not_in_index = [], [], []
     compared = 0
     for p in index["pieces"]:
@@ -370,10 +411,15 @@ def apply(index, want):
                 have = have or []
                 if not have and not new:
                     continue
+                if structure and path == "appendix" and [c["id"] for c in have] != [c["id"] for c in new]:
+                    changes.append((pid, path, [c["title"] for c in have], [c["title"] for c in new], source))
+                    set_(p, path, [{k: c[k] for k in ("title", "id")} for c in new])
+                    compared += 2 * len(new)
+                    continue
                 if [c["id"] for c in have] != [expected_id(n, h) for h, n in zip(have, new)] or len(have) != len(new):
                     stop(f"piece {pid}: {path} ids differ from the site map ({[c['id'] for c in have]} against "
                          f"{[c['id'] for c in new]}); a chapter added, taken out or moved is a change of structure, "
-                         "made on purpose")
+                         "made on purpose (an appendix: --structure)")
                 compared += 2 * len(have)
                 for i, (h, n) in enumerate(zip(have, new)):
                     if n["id"].startswith(":~:text=") and slug(n["title"]) != h["id"]:
@@ -563,7 +609,7 @@ def main(argv):
         site = SiteDir(args[0])
         want = expected_words(index, site)
         before = json.loads(raw)
-        changes, unsourced, not_in_index, compared = apply(index, want)
+        changes, unsourced, not_in_index, compared = apply(index, want, "--structure" in argv)
         _, pic = pictures_check(index, site)
     except Stop as e:
         print(f"STOPPED: {e}")

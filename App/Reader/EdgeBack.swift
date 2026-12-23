@@ -64,8 +64,8 @@ struct EdgeBack: UIViewRepresentable {
             return true
         }
 
-        func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
-            guard let screen = g.view else { return false }
+        override func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
+            guard g === pan, let screen = g.view else { return true }
             let v = pan.velocity(in: screen)
             return v.x > 0 && v.x > abs(v.y)
         }

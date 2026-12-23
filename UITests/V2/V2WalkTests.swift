@@ -80,11 +80,23 @@ final class V2WalkTests: V2Base {
     func testFilmOpenings() throws {
         app.launchArguments = try args("AM_V2_SLOW", ["-uiTestingForgetPlace", "-latestLastVisit", "", "-introDismissed", "YES", "-uiTestingFreshFolder"])
         mark("launch"); app.launch(); _ = tab("Home").waitForExistence(timeout: 40); sleep(3)
-        for n in [2, 3] { any("band-\(n)").tap(); mark("card\(n)"); sleep(3) }
+        for n in [2, 3, 6] { any("band-\(n)").tap(); mark("card\(n)"); sleep(3) }
         any("open-card-line").tap(); mark("article"); sleep(5); logo.tap(); mark("logo"); sleep(3)
-        app.buttons["Menu"].firstMatch.tap(); sleep(2); app.buttons["tile-2a"].firstMatch.tap(); mark("article2"); sleep(6); logo.tap(); sleep(3)
+        app.buttons["Menu"].firstMatch.tap(); sleep(2); app.buttons["tile-4"].firstMatch.tap(); mark("article2"); sleep(6); logo.tap(); sleep(3)
         tab("Gallery").tap(); sleep(2); scroll(0.6); sleep(1)
         let tile = app.buttons.allElementsBoundByIndex.first { $0.isHittable && $0.frame.minY > 150 && $0.frame.maxY < W.height - 90 && $0.frame.width > 60 }
         tile?.tap(); mark("tile"); sleep(4); mark("end")
+    }
+
+    /// Each experiment opened from its tab, twice.
+    func testFilmExperiments() throws {
+        app.launchArguments = try args("AM_V2_SLOW", ["-uiTestingForgetPlace", "-latestLastVisit", "", "-introDismissed", "YES", "-uiTestingFreshFolder"])
+        mark("launch"); app.launch(); _ = tab("Home").waitForExistence(timeout: 40); sleep(3)
+        tab("Experiments").tap(); sleep(2)
+        for name in ["The Mirror Search", "Human or Machine?", "The Grammar Trap", "The Stitched Movie", "Where the Light Begins"] {
+            let row = button(name); _ = reach(row); row.tap(); mark("exp-" + name.replacingOccurrences(of: " ", with: "-")); sleep(4)
+            shot("exp-" + name); app.buttons["Close"].firstMatch.tap(); sleep(1)
+        }
+        mark("end")
     }
 }

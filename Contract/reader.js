@@ -904,6 +904,19 @@
   }
 
 
+  /* The site folds its appendix into rows since 22 December 2026. In the app it stays open, with no fold and no button
+     (the owner). The site's script folds the headings that carry this mark, and does nothing on a page without one, so
+     the mark comes off as the page is parsed, before that script at the page's end runs. */
+  var UNFOLD = 'data-apx2-part';
+  function unfold() {
+    Array.prototype.forEach.call(document.querySelectorAll('[' + UNFOLD + ']'), function (h) { h.removeAttribute(UNFOLD); });
+  }
+  if (document.readyState === 'loading' && typeof MutationObserver === 'function') {
+    var unfolder = new MutationObserver(unfold);
+    unfolder.observe(document, { childList: true, subtree: true });
+    document.addEventListener('DOMContentLoaded', function () { unfolder.disconnect(); });
+  }
+
   /* ------------------------------------------------------------ from the app */
   var anchors = [], chapterIDs = new WeakMap();
   function reveal(el) {
@@ -1295,6 +1308,10 @@
      to after the date line, or, on a page with none, to the end of the title's block, in small capitals. Obsolete project labels are dropped. The website's page is not changed; only the reader's copy. */
   /* am-top-begin */
   function tidyTop() {
+    /* An experiment has no reader.css: the site's bar and menu (22 December 2026) go here. */
+    Array.prototype.forEach.call(document.querySelectorAll('.am-band, #am-mini'), function (e) {
+      e.style.setProperty('display', 'none', 'important');
+    });
     var rh = document.querySelector('.runhead'), lines = [];
     if (rh) {
       if (rh.hasAttribute('data-am-moved')) return;

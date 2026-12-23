@@ -12,6 +12,17 @@ concurrency:
   group: fable-polish-hosted
   cancel-in-progress: false
 jobs:
+  core:
+    runs-on: ubuntu-24.04
+    container: swift:6.4.3-noble
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - working-directory: AMCore
+        shell: bash
+        run: |
+          set -o pipefail
+          swift test --parallel 2>&1 | grep -E "error|failed|Executed|tests passed" | tail -40
   plan:
     runs-on: ubuntu-24.04
     timeout-minutes: 5

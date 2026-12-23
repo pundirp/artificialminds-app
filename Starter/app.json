@@ -28,13 +28,13 @@
    "project": "1",
    "status": "live",
    "lang": "en",
-   "hash": "ee7e909fcfea6708cf7b9e043ebbd75f55f28ad43e869791a0df877cf505e509",
-   "bytes": 113402,
+   "hash": "2d1e66c6d249d5befeda94ff2afc8fd580061a395a3c724c6df2a7a88e083423",
+   "bytes": 166276,
    "gallery": {
     "url": "https://artificial-minds.org/stillpoint/collection.html",
     "title": "The Collection",
-    "hash": "94c6fae3b8f28a50674dd8bb790b9b37799bf3e74b60387d8811fb2c66d8b171",
-    "bytes": 298620
+    "hash": "d945c8470dc955c2437db1efeb1544f0f19647216c795043fd53f530dbadf58e",
+    "bytes": 368864
    }
   },
   {
@@ -62,8 +62,8 @@
    "project": "2",
    "status": "live",
    "lang": "en",
-   "hash": "167c317992b8c68269c209c57d2a7f669da2391e8e9992134989987581c5d3cd",
-   "bytes": 1043919,
+   "hash": "8fd1244dfaacb203002085b810c2b5efe788a77919748b13d7394b282449f295",
+   "bytes": 1134708,
    "chapters": [
     {
      "num": "I",
@@ -120,8 +120,8 @@
    "label": "Experiment 1",
    "status": "live",
    "lang": "en",
-   "hash": "5cb4c80db12331a743d2e6d6c6a43511e01130d5590d6e4c519ebd48e989f240",
-   "bytes": 106009
+   "hash": "880aaa6f34af4c66d6b226bd24c112af5840fa07b289ad7ccfcc0e26284abd8b",
+   "bytes": 147747
   },
   {
    "id": "human-or-machine",
@@ -149,8 +149,8 @@
    "label": "Experiment 2",
    "status": "live",
    "lang": "en",
-   "hash": "7b9960d3c0861ffdc7a9ecb4a608c377e8cc4b1f04ed254eb26571e654a6c18f",
-   "bytes": 180833
+   "hash": "a0f0e95782f8f3d93b2bf52696e058ae58dbec550271135387aed514420fb0e9",
+   "bytes": 225725
   },
   {
    "id": "grammar-trap",
@@ -178,8 +178,8 @@
    "label": "Experiment 3",
    "status": "live",
    "lang": "en",
-   "hash": "4008e3d4891181b91a7218f6a39df430790db567fb6f26a4e678eab142e50d12",
-   "bytes": 137058
+   "hash": "a2229f112f2b6383c747f6cdaa969e775ad3cf1ac98e8a3706e52536a78c92ed",
+   "bytes": 179523
   },
   {
    "id": "stitched-movie",
@@ -207,8 +207,8 @@
    "label": "Experiment 4",
    "status": "live",
    "lang": "en",
-   "hash": "4b68bdae4a12f00d5c74cb3716ea30af2ddffa233ee79fdd26c424218515f6ae",
-   "bytes": 115115
+   "hash": "7ed95121271b50a24c116ab537a9bbcca21711477e628dbeedd8425e1d5ebb23",
+   "bytes": 158025
   },
   {
    "id": "where-the-light-begins",
@@ -236,8 +236,8 @@
    "label": "Experiment 5",
    "status": "live",
    "lang": "en",
-   "hash": "c8498fbb28b1accbd22470633e9fca6eeae803460f22928b8e02d36788991a58",
-   "bytes": 142057
+   "hash": "55e045d90881cea86fe671314c5f65f4395f3e246eda64acd6ca610d6cfc2466",
+   "bytes": 185285
   },
   {
    "id": "2b",
@@ -263,8 +263,8 @@
    "project": "3",
    "status": "live",
    "lang": "en",
-   "hash": "d86f5fd56601cbb2bbaa59aee7554f8fb6dfac1e2cb507a1eab982b34aeaa487",
-   "bytes": 348976,
+   "hash": "43bf85ffe7c2ef035c121ef0759ca2c945870d69f569eaad7e6927d87d088645",
+   "bytes": 432008,
    "chapters": [
     {
      "num": "",
@@ -337,8 +337,8 @@
    "project": "4",
    "status": "live",
    "lang": "en",
-   "hash": "288cbf839d98f264fbac68c9101757c95c541d85261f264aeddf66fcdc9a72c7",
-   "bytes": 2356039,
+   "hash": "162072c7fa2e8f57cda4c23346378548754d585d0a6a12e0877ecb48c002c713",
+   "bytes": 2432348,
    "chapters": [
     {
      "num": "1",
@@ -374,11 +374,7 @@
    "appendix": [
     {
      "title": "Appendix",
-     "id": "readmore"
-    },
-    {
-     "title": "Where to read more",
-     "id": "readmore"
+     "id": "sources"
     },
     {
      "title": "Sources",
@@ -414,8 +410,8 @@
    "project": "5",
    "status": "live",
    "lang": "en",
-   "hash": "ff8bbf720028fadaee20b54d335f1c9d63a7e818f7ec3c491c378928e2f9a271",
-   "bytes": 681113,
+   "hash": "bd8479859ebf63b59f2554fe4571fb011844fa847e9ac26e33b1e1418f08d325",
+   "bytes": 762406,
    "chapters": [
     {
      "num": "1",
@@ -495,8 +491,8 @@
    "project": "6",
    "status": "live",
    "lang": "en",
-   "hash": "7325a3e52961574cf446e4b5aebaaf4e73e5da1bc30003b3e92cb0a4a92f4ca1",
-   "bytes": 3911369,
+   "hash": "ab87cf9c63614bdcd3fdd38cc995eadb12c41023c982147783c4a0b66e371bd6",
+   "bytes": 3991407,
    "chapters": [
     {
      "num": "1",
@@ -567,8 +563,8 @@
    "project": "7",
    "status": "live",
    "lang": "en",
-   "hash": "5e1923a0707a1a6c5850f687d5d923a01cbaa6685c563bcec834f1bbca8b5ca2",
-   "bytes": 127537,
+   "hash": "0dbb0bafd93021c08d939a24400909a5c98c316f15d18227d953485a8af28bfb",
+   "bytes": 180993,
    "chapters": [
     {
      "num": "",
@@ -632,8 +628,8 @@
    "project": "8",
    "status": "live",
    "lang": "en",
-   "hash": "8f69cba54e4f11b238bbb2d6dc4d38f52687176e3810201c9eff346216378f9c",
-   "bytes": 753858,
+   "hash": "b6cce15a36312db8442e61c65321e7a1e1ee01de3677caad00add55f24b17f9e",
+   "bytes": 830122,
    "chapters": [
     {
      "num": "1",
@@ -670,15 +666,11 @@
      "id": "glossary"
     },
     {
-     "title": "C. Further reading",
-     "id": "reading"
-    },
-    {
-     "title": "D. More advanced topics",
+     "title": "C. More advanced topics",
      "id": "advanced"
     },
     {
-     "title": "E. Sources",
+     "title": "D. Sources",
      "id": "sources"
     }
    ]
@@ -708,8 +700,8 @@
    "project": "9",
    "status": "live",
    "lang": "en",
-   "hash": "56bbf72470c1b680ca67eb96744e8e82cb6a06ea716a2d75b4103513bad68f9b",
-   "bytes": 473853,
+   "hash": "e8dc23fecfef08fbbdd14f98e47281430d46306baa6176bf1dd0a9a3e7ceb75e",
+   "bytes": 571592,
    "chapters": [
     {
      "num": "",
@@ -753,8 +745,8 @@
    "project": "10",
    "status": "live",
    "lang": "en",
-   "hash": "4684097ccc52776f12c579a1007b64b20a79030ad6bf5ac86c8baa988dd62505",
-   "bytes": 428141,
+   "hash": "a4980028df8f22b84cbddd4ea8e3b8cfd33bc36c4ac15423270fba98909c2ff7",
+   "bytes": 505071,
    "chapters": [
     {
      "num": "1",
@@ -816,11 +808,7 @@
      "id": "appx-b"
     },
     {
-     "title": "C. Further reading",
-     "id": "readmore"
-    },
-    {
-     "title": "D. Sources",
+     "title": "C. Sources",
      "id": "sources"
     }
    ],
@@ -853,8 +841,8 @@
    "project": "11",
    "status": "live",
    "lang": "en",
-   "hash": "16e9ff28938e89d611897772837a45cae84a772bc381364698f0d3ece7bdf8cb",
-   "bytes": 429453,
+   "hash": "5a670ae36d5998873c98d1ce089acac010e567d62072915e9e76eb83f82f0169",
+   "bytes": 508629,
    "chapters": [
     {
      "num": "I",
@@ -947,11 +935,7 @@
      "id": "technical-names"
     },
     {
-     "title": "B. More on how artificial minds are built and trained",
-     "id": "reading"
-    },
-    {
-     "title": "C. Sources",
+     "title": "B. Sources",
      "id": "sources"
     }
    ]
@@ -980,8 +964,8 @@
    "project": "12",
    "status": "live",
    "lang": "en",
-   "hash": "112e5cdb2878f6f56b7df3d6ade9d58045182d1779ce06d330fe64ca07631123",
-   "bytes": 235874,
+   "hash": "e797a9e7c638eb977a2edc6101c6d61ebc830272544c9c00e2b4bec92e492be9",
+   "bytes": 315028,
    "chapters": [
     {
      "num": "",
@@ -1027,12 +1011,8 @@
      "id": "apx-c"
     },
     {
-     "title": "D. Further reading",
+     "title": "D. Sources",
      "id": "apx-d"
-    },
-    {
-     "title": "E. Sources",
-     "id": "apx-e"
     }
    ]
   }

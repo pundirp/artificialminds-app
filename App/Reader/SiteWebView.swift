@@ -539,7 +539,7 @@ struct SiteWebView: UIViewRepresentable {
                 .flatMap({ try? String(contentsOf: $0, encoding: .utf8) }),
                let a = js.range(of: "/* am-top-begin */"), let b = js.range(of: "/* am-top-end */"), a.upperBound < b.lowerBound {
                 let fn = String(js[a.upperBound..<b.lowerBound])
-                let css = Self.experimentLayout + ".runhead, nav.topnav, p.backnav { display: none !important; } "   // from the first frame (tester B-31)
+                let css = Self.experimentLayout + ".runhead, nav.topnav, p.backnav, .am-band, #am-mini { display: none !important; } "   // from the first frame (tester B-31)
                     + "html, body { overflow-x: clip !important; } "   // the page never pans sideways (sweep D4)
                     // Mirror Search on phones. Keep the actions above the keyboard and let the meter yield to the dots.
                     + "@media(max-width: 540px) { .field:has(#rep) .fieldnote { margin-top: .5rem; line-height: 1.35; } "

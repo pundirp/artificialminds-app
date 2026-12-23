@@ -98,14 +98,22 @@ func monthLine(_ d: PieceDate?) -> String? {
     return "\(months[d.month - 1]) \(d.year)"
 }
 
-/// The open card's words and Read (bands, and beside the list). A tap on the open card's picture, title, words, date or Read opens
-/// the piece (the second tap; the first opened the card).
+/// The open card, on a phone and beside the iPad's list: the drawing, the title, the words, and one line with the date,
+/// the minutes and Read at its right end (the owner, 22 December 2026; Read had a line of its own before).
+/// The whole card is one button: a tap anywhere on it opens the piece, and under a finger all of it turns grey, the
+/// drawing too. A finger that scrolls Home opens nothing.
 struct OpenCardPanel: View {
     @Environment(AppModel.self) private var model
     var card: HomeCard
     var titleSize: CGFloat = 26
     /// The drawing's largest height, where the introduction stands over the card: Read then stays on the screen.
     var drawingHeight: CGFloat = .infinity
+    /// The card's own margins, which take the tap and the grey too.
+    var margins = EdgeInsets()
+    var corner: CGFloat = 0
+    /// The drags of the list the card stands in.
+    var drag: DragGuard
+    @State private var pressed = false
 
     var body: some View {
         let art = model.homeArt.card(for: card.piece.url)
@@ -114,15 +122,14 @@ struct OpenCardPanel: View {
                 ArtDrawing(card: art)
                     .frame(maxWidth: drawingHeight * CGFloat(art.far > 0 ? art.far : 1.5))
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .contentShape(Rectangle())
-                    .onTapGesture { open() }
                     .accessibilityHidden(true)
             } else if let pic = card.picture {
                 StoredImage(url: pic.url, contentMode: .fit, alt: pic.alt)
                     .aspectRatio(pic.aspect ?? 1.4, contentMode: .fit)
                     .frame(maxWidth: .infinity)
-                    .onTapGesture { open() }
             }
+            // The title and Read stay controls for VoiceOver, a keyboard and Voice Control; a finger meets the button
+            // that lies over the whole card.
             Button { open() } label: {
                 Text(openTitle(art))
                     .padding(.top, titleSize * 0.875)
@@ -136,38 +143,67 @@ struct OpenCardPanel: View {
                 .foregroundStyle(Theme.red)
                 .accessibilityAddTraits([.isHeader, .isLink])
                 .modifier(OpeningWords())
-            // The words and the date line open the piece too, with the space between them (the owner, 22 December 2026).
-            VStack(alignment: .leading, spacing: 0) {
-                if let line = card.piece.card?.line ?? card.piece.description {
-                    Text(line).font(Theme.serif(16)).lineSpacing(16 * 0.6 - 4).foregroundStyle(Theme.inkSoft)
-                        .accessibilityIdentifier("open-card-line")
-                }
-                if let when = art?.when ?? monthLine(card.piece.date) {
-                    Text(when).font(Theme.serif(16)).foregroundStyle(Theme.grey).padding(.top, 10)
-                        .accessibilityIdentifier("open-card-date")
-                }
+            if let line = card.piece.card?.line ?? card.piece.description {
+                Text(line).font(Theme.serif(16)).lineSpacing(16 * 0.6 - 4).foregroundStyle(Theme.inkSoft)
+                    .accessibilityIdentifier("open-card-line")
+                    .modifier(OpeningWords())
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .contentShape(Rectangle())
-            .onTapGesture { open() }
-            .modifier(OpeningWords())
-            // The way in, in words (Duet's B9). A quiet line of text, since the owner found the black pill too big
-            // (finding 9): 17 points, with a finger's 44 around it.
-            Button { open() } label: {
-                HStack(spacing: 4) {
-                    Text(card.opensGallery ? Words.openGallery : Words.read).font(Theme.sans(17, weight: .semibold))
-                    InkIcon("am-chevron-right", size: 16)
-                }
-                .frame(minWidth: 44, minHeight: 44, alignment: .leading)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .foregroundStyle(Theme.red)
-            .padding(.top, 4)
-            .accessibilityLabel(Text("\(card.opensGallery ? Words.openGallery : Words.read), \(card.piece.title)"))
-            .accessibilityIdentifier("open-card-read")
-            .modifier(OpeningWords())
+            foot(art).padding(.top, 10).modifier(OpeningWords())
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(margins)
+        .overlay {
+            RoundedRectangle(cornerRadius: corner).fill(Theme.ink.opacity(pressed ? 0.07 : 0))
+                .animation(.easeOut(duration: 0.12), value: pressed)
+                .allowsHitTesting(false).accessibilityHidden(true)
+        }
+        .overlay {
+            Button { drag.tap { open() } } label: { Color.clear.contentShape(Rectangle()) }
+                .buttonStyle(PressTold(pressed: $pressed))
+                .accessibilityHidden(true)
+        }
+    }
+
+    /// The date and the minutes at the left, Read at the right end of the same line. "Open the gallery" is longer and
+    /// keeps a line of its own, as Read does where large text leaves no room for both.
+    @ViewBuilder private func foot(_ art: HomeArt.Card?) -> some View {
+        if let when = whenLine(art) {
+            let date = Text(when).font(Theme.serif(16)).foregroundStyle(Theme.grey).accessibilityIdentifier("open-card-date")
+            let stacked = VStack(alignment: .leading, spacing: 6) { date; wayIn }
+            if card.opensGallery {
+                stacked
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .firstTextBaseline, spacing: 0) {
+                        date.lineLimit(1).fixedSize()
+                        Spacer(minLength: 12)
+                        wayIn.fixedSize()
+                    }
+                    stacked
+                }
+            }
+        } else {
+            wayIn
+        }
+    }
+
+    private var wayIn: some View {
+        Button { open() } label: {
+            HStack(spacing: 4) {
+                Text(card.opensGallery ? Words.openGallery : Words.read).font(Theme.sans(17, weight: .semibold))
+                InkIcon("am-chevron-right", size: 16)
+            }
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(Theme.ink)
+        .accessibilityLabel(Text("\(card.opensGallery ? Words.openGallery : Words.read), \(card.piece.title)"))
+        .accessibilityIdentifier("open-card-read")
+    }
+
+    /// "September 2026 · 21 min"; the date alone where the piece has no minutes.
+    private func whenLine(_ art: HomeArt.Card?) -> String? {
+        let parts = [art?.when ?? monthLine(card.piece.date), ReadingMinutes.of(card.piece).map(Words.minutes)].compactMap { $0 }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
     /// The open card's title in the website's lines ("Same Camera, New Lens" / "LoRA Fine-Tuning").
@@ -221,6 +257,14 @@ private struct OpeningWords: ViewModifier {
         content.animation(.easeOut(duration: HomeMotion.open - HomeMotion.wordsDelay).delay(HomeMotion.wordsDelay)) {
             $0.opacity(shown ? 1 : 0)
         }
+    }
+}
+
+/// Tells the view around a button when a finger is on it.
+private struct PressTold: ButtonStyle {
+    @Binding var pressed: Bool
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.onChange(of: configuration.isPressed) { _, down in pressed = down }
     }
 }
 
@@ -500,6 +544,7 @@ struct HomeBands: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// First paint: the slices unroll from the top, one after another (the website's hm-unroll).
     @State private var unrolled = false
+    @State private var drag = DragGuard()
 
     var bandHeight: CGFloat { CGFloat(model.homeArt.bandHeight(width: Double(width))) }
 
@@ -533,7 +578,7 @@ struct HomeBands: View {
                             VStack(spacing: 0) {
                                 if i > 0 { Rectangle().fill(Theme.hair).frame(height: 1) }
                                 if open == card.id {
-                                    OpenBand(card: card).transition(openTransition)
+                                    OpenBand(card: card, drag: drag).transition(openTransition)
                                 } else {
                                     closedBand(card, index: i, proxy: proxy).transition(closedTransition)
                                 }
@@ -549,6 +594,7 @@ struct HomeBands: View {
                     .padding(.top, 12)
                     .padding(.bottom, 24)
                 }
+                .watchesDrags(drag)
             }
             .modifier(NoteHomeTop(cards: cards))
             .onAppear {
@@ -635,6 +681,9 @@ struct HomeSplit: View {
     @State private var open: String?
     /// How often the logo has closed the card: the side beside the list starts at its top again each time.
     @State private var closed = 0
+    @State private var drag = DragGuard()
+    /// How far the open card's grey reaches past its words.
+    private let reach: CGFloat = 12
 
     var body: some View {
         let listWidth = width >= 1000 ? min(520, width * 0.4) : min(400, max(300, width * 0.42))
@@ -645,7 +694,7 @@ struct HomeSplit: View {
         // The introduction stays over the card the reader chooses where both fit (an iPad held upright).
         let bothFit = height >= 1000 && typeSize <= .xLarge
         let shown = cards.first { $0.id == open } ?? (roomy ? cards.first : nil)
-        HStack(alignment: .top, spacing: 28) {
+        HStack(alignment: .top, spacing: 28 - reach) {
             ScrollViewReader { proxy in
             ScrollView {
                 Color.clear.frame(height: 0).id(BackToTop.anchor)
@@ -690,9 +739,15 @@ struct HomeSplit: View {
                             .accessibilityIdentifier("home-intro")
                     }
                     ContinueStrip()
-                    if let shown { OpenCardPanel(card: shown, titleSize: 30, drawingHeight: open == nil || bothFit ? 330 : .infinity) }
+                    if let shown {
+                        OpenCardPanel(card: shown, titleSize: 30, drawingHeight: open == nil || bothFit ? 330 : .infinity,
+                                      margins: EdgeInsets(top: reach, leading: reach, bottom: reach, trailing: reach), corner: 10, drag: drag)
+                            .padding(-reach)
+                    }
                 }
+                .watchesDrags(drag)
                 .frame(maxWidth: 640, alignment: .leading)
+                .padding(.horizontal, reach)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.top, 22)
                 .padding(.bottom, 24)
@@ -703,7 +758,7 @@ struct HomeSplit: View {
             .transition(reduceMotion ? .identity : .asymmetric(insertion: AnyTransition(CardOpening(from: nil)), removal: .identity))
         }
         .padding(.leading, 16)
-        .padding(.trailing, 28)
+        .padding(.trailing, 28 - reach)
         .onAppear { open = model.openHomeCard }
     }
 }
@@ -765,13 +820,11 @@ struct Lamp: View {
 /// The mock's open band: the red line over it, its number in red, then the open card.
 struct OpenBand: View {
     var card: HomeCard
+    var drag: DragGuard
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Rectangle().fill(Theme.red).frame(height: 2)
-            OpenCardPanel(card: card, titleSize: 26)
-                .padding(.horizontal, 16)
-                .padding(.top, 14)
-                .padding(.bottom, 20)
+            OpenCardPanel(card: card, titleSize: 26, margins: EdgeInsets(top: 14, leading: 16, bottom: 20, trailing: 16), drag: drag)
         }
     }
 }

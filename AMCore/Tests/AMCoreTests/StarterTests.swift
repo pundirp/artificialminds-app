@@ -21,6 +21,19 @@ final class StarterTests: XCTestCase {
     }
 }
 
+/// The minutes on Home's open card: every essay has a number, and nothing else has (tools/reading-minutes.py).
+final class ReadingMinutesTests: XCTestCase {
+    func testEveryEssayHasMinutes() throws {
+        struct File: Decodable { var minutes: [String: Int] }
+        let d = try Data(contentsOf: StarterTests.starter.appendingPathComponent("reading-minutes.json"))
+        let m = try JSONDecoder().decode(File.self, from: d).minutes
+        let index = try IndexDecoder.decode(Data(contentsOf: StarterTests.starter.appendingPathComponent("app.json")))
+        let essays = index.pieces.filter { $0.kind == .essay && $0.status.isShown }
+        XCTAssertEqual(Set(m.keys), Set(essays.map(\.url.absoluteString)))
+        XCTAssertTrue(m.values.allSatisfy { (5...60).contains($0) }, "\(m)")
+    }
+}
+
 /// Settings' sizes before keeping (sitting 7): the measured sizes stand in while the index lists no files.
 final class KeepSizeTests: XCTestCase {
     func testMeasuredSizesStandInForTheIndex() throws {
