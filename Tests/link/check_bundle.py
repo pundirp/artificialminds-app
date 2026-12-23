@@ -69,7 +69,8 @@ class Page(HTMLParser):
             if h and not h.startswith("#"): self.files.append((h, tag, hidden, "load"))
         if tag == "link" and a.get("href"):
             rel = set(a.get("rel", "").lower().split())
-            if rel & {"stylesheet", "preload", "icon", "modulepreload", "apple-touch-icon", "preconnect", "dns-prefetch", "manifest", "prefetch"}:
+            # "manifest" is left out: a browser reads the web app manifest to install the site, and the app's reader never asks for it.
+            if rel & {"stylesheet", "preload", "icon", "modulepreload", "apple-touch-icon", "preconnect", "dns-prefetch", "prefetch"}:
                 self.files.append((a["href"], "link " + " ".join(sorted(rel)), hidden, "load"))
         if a.get("style"): self.css.append(a["style"])
         self.instyle = tag == "style"
