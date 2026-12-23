@@ -211,23 +211,35 @@ final class V2NavTests: V2Base {
 
     func test07SpotlightThenLogo() {
         app.launchArguments = ["-uiTesting", "-uiTestingOffline", "-uiTestingForgetPlace", "-latestLastVisit", "", "-introDismissed", "YES"]
-        app.launch(); sleep(12)
+        app.launch()
+        let trace = app.staticTexts.matching(NSPredicate(format: "identifier == 'app-trace' AND label CONTAINS 'spotlight query'")).firstMatch
+        say("the app's own index query answered: \(trace.waitForExistence(timeout: 40))")
+        sleep(20)
         XCUIDevice.shared.press(.home); sleep(2)
         let board = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let spot = XCUIApplication(bundleIdentifier: "com.apple.Spotlight")
         let pill = board.descendants(matching: .any)["spotlight-pill"].firstMatch
         if pill.waitForExistence(timeout: 3) { pill.tap() } else { board.swipeDown(velocity: .slow) }
-        let up = spot.wait(for: .runningForeground, timeout: 6) || spot.state == .runningBackground
-        guard up else { say("OPEN Spotlight did not open"); shot("spotlight-none"); return }
+        guard spot.wait(for: .runningForeground, timeout: 8) || spot.state == .runningBackground else { say("OPEN Spotlight did not open"); shot("spotlight-none"); return }
         let f = spot.searchFields.firstMatch.waitForExistence(timeout: 4) ? spot.searchFields.firstMatch : spot.textFields.firstMatch
         guard f.waitForExistence(timeout: 4) else { say("OPEN no search field"); shot("spotlight-none"); return }
-        f.typeText("Who Killed Aldous Finch")
-        sleep(7)
-        shot("spotlight")
-        let hit = spot.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Who Killed Aldous Finch?'")).firstMatch
-        guard hit.waitForExistence(timeout: 5), hit.isHittable else { say("OPEN the app's item was not shown by Spotlight"); return }
-        hit.tap()
-        if pageUp("from Spotlight") { shot("spotlight-article"); logo.tap(); homeNow("home-from-spotlight") }
+        for (k, words) in ["Your Order Is on the Truck", "Folding a Protein, Folding a Shirt"].enumerated() {
+            if k > 0, spot.buttons["Clear text"].firstMatch.exists { spot.buttons["Clear text"].firstMatch.tap() }
+            f.typeText(words); sleep(10)
+            shot("spotlight-\(k)")
+            let hit = spot.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@ AND elementType != 49 AND elementType != 45", words)).allElementsBoundByIndex
+            say("Spotlight for '\(words)': \(hit.prefix(6).map { "\($0.elementType.rawValue) '\($0.label.prefix(60))' \($0.isHittable)" })")
+            for h in hit where h.exists && h.isHittable {
+                h.tap()
+                if app.wait(for: .runningForeground, timeout: 6) { break }
+                break
+            }
+            if app.state == .runningForeground {
+                if pageUp("from Spotlight") { shot("spotlight-article"); logo.tap(); homeNow("home-from-spotlight") }
+                return
+            }
+            say("OPEN no item of the app for these words"); spot.activate(); sleep(2)
+        }
     }
 
     /// The logo during the opening of an article, twice in a row, and with the largest text and on its side.

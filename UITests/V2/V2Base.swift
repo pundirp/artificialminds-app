@@ -111,10 +111,16 @@ class V2Base: XCTestCase {
         walk(web)
         return best
     }
-    /// Every button on the screen as VoiceOver names it.
+    /// Every button on the screen as VoiceOver names it, from one picture of the tree (elements that go meanwhile cannot fail it).
     func buttons(_ what: String) {
         let w = W
-        let all = app.buttons.allElementsBoundByIndex.prefix(40).filter { $0.frame.intersects(w) }
-        say("\(what) buttons: " + all.map { "\($0.label.prefix(30)) [\(Int($0.frame.minX)),\(Int($0.frame.minY)) \(Int($0.frame.width))x\(Int($0.frame.height))]" }.joined(separator: "; "))
+        var all: [String] = []
+        func walk(_ s: XCUIElementSnapshot) {
+            let f = s.frame
+            if s.elementType == .button, f.intersects(w), !f.isEmpty { all.append("\(s.label.prefix(30)) [\(Int(f.minX)),\(Int(f.minY)) \(Int(f.width))x\(Int(f.height))]") }
+            s.children.forEach(walk)
+        }
+        if let tree = try? app.snapshot() { walk(tree) }
+        say("\(what) buttons: " + all.prefix(30).joined(separator: "; "))
     }
 }
