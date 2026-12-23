@@ -1,0 +1,3 @@
+# Run 1. tag | kind | device | tests
+ipad | ui | iPad Pro 13-inch (M5) | HomeTests/testTheLogoGoesHomeFromTheSecondArticleWithEveryCardClosed HomeCardMenuTests
+se | ui | iPhone SE (3rd generation) | HomeTests/testTheLogoGoesHomeFromTheSecondArticleWithEveryCardClosed HomeCardMenuTests

@@ -123,6 +123,9 @@ extension FingerCase {
             let f = atRest(e, most: 3)
             let whole = f.minY >= clear.minY && f.maxY <= clear.maxY
             if whole || (f.height > clear.height && clear.contains(CGPoint(x: clear.midX, y: f.midY))), isInReach(e) { return f }
+            // The first and the last thing of a list may stand nearer to its edge than those 12 points, and the list goes no
+            // further. The drag that has just moved nothing shows it; all of the thing still stands in the room.
+            if stuck > 0, a.contains(f), isInReach(e) { return f }
             trail.append(Int(f.midY))
             // To the middle; when something the page pins covers it, a little further.
             var gap = f.midY - clear.midY
