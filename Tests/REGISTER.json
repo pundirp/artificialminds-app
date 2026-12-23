@@ -12,7 +12,13 @@
   }
  },
  "helpers": {
-  "Tests/pipeline/scan_log.py": "a tool for the Mac jobs that come later; test_scan_log.py tests it"
+  "Tests/pipeline/scan_log.py": "a tool for the Mac jobs that come later; test_scan_log.py tests it",
+  "Tests/pages/run.mjs": "starts the page checks by name",
+  "Tests/pages/lib/layout.mjs": "what the two layout checks share",
+  "Tests/pages/lib/harness.mjs": "opens a bundled page in WebKit with the app's layer",
+  "Tests/pages/lib/app-layer.mjs": "reads the app's layer from the app's own files",
+  "Tests/pages/lib/fonts.mjs": "the stand-ins for the fonts of iOS",
+  "Tests/pages/lib/measure.js": "the measurements, run inside the page"
  },
  "rows": [
   {
@@ -299,6 +305,46 @@
     "Tests/pipeline/test_scan_log.py"
    ],
    "must_print": "^Ran [1-9]\\d* tests"
+  },
+  {
+   "id": "layout-widths",
+   "name": "Every article and experiment fits its window at six widths, with no word cut or printed over another",
+   "area": "Reading an article",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "pages",
+   "run": [
+    "node",
+    "Tests/pages/run.mjs",
+    "layout-widths"
+   ],
+   "tests": [
+    "Tests/pages/layout-widths.mjs"
+   ],
+   "must_print": "^PASS layout-widths: \\d+ pages, 6 windows",
+   "limit_seconds": 360
+  },
+  {
+   "id": "layout-text-sizes",
+   "name": "Every article and experiment holds at every text size that Settings offers",
+   "area": "Reading an article",
+   "levels": [
+    "gate"
+   ],
+   "devices": [],
+   "kind": "pages",
+   "run": [
+    "node",
+    "Tests/pages/run.mjs",
+    "layout-text-sizes"
+   ],
+   "tests": [
+    "Tests/pages/layout-text-sizes.mjs"
+   ],
+   "must_print": "^PASS layout-text-sizes: \\d+ pages, 3 windows",
+   "limit_seconds": 600
   }
  ]
 }

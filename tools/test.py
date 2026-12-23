@@ -137,6 +137,7 @@ def run_row(row, root, out):
         r["why"].append(f"it was stopped after its limit of {limit} seconds")
     elif code != 0:
         r["why"].append(f"it ended with exit status {code}")
+    r["known"] = re.findall(r"^KNOWN (.*)", text, re.M)       # faults that are listed and wait for their cure
     judge = judge_unit if row["kind"] == "unit" else judge_check
     judge(row, root, text, r)
     if not r["why"]:
@@ -272,16 +273,17 @@ def as_text(s, markdown=False):
     budget = f" of {seconds_words(s['budget_seconds'])}" if s["budget_seconds"] else ", no budget set yet"
     lines = [("### " if markdown else "==== ") + f"{title}: {verdict}", "",
              f"{s['expected']} to run, {s['ran']} ran, {s['passed']} passed, {s['failed']} failed, "
-             f"{s['skipped']} skipped, {s['missing']} did not run. Time {seconds_words(s['seconds'])}{budget}. "
+             f"{s['skipped']} skipped, {s['missing']} did not run, "
+             f"{sum(len(r.get('known', [])) for r in s['results'])} known fault(s). Time {seconds_words(s['seconds'])}{budget}. "
              f"Over budget: {over}.", ""]
-    if not s["expected"]:
-        lines += [f"0 rows: the register holds nothing for {title} yet.", ""]
     for r in s["results"]:
         t = r.get("tests")
         extra = f", {t['passed']} tests passed, {t['failed']} failed, {len(t['skipped'])} skipped" if t else ""
         lines.append(f"{item}{b(r['status'])}  {r['id']}: {r['name']} ({seconds_words(r['seconds'])}{extra})")
         for w in r["why"] + r.get("notes", []):
             lines.append(f"{'  - ' if markdown else '      '}{w}")
+        for k in r.get("known", []):
+            lines.append(f"{'  - ' if markdown else '      '}known: {k}")
         for n, why in (t["skipped"] if t else {}).items():
             lines.append(f"{'  - ' if markdown else '      '}skipped inside: {n}: {why}")
     if s["problems"]:
@@ -325,7 +327,7 @@ def level_command(a, root):
         if unknown:
             raise Bad("no such row in this level: " + ", ".join(sorted(unknown)))
         rows, scope = [r for r in rows if r["id"] in a.only], "chosen rows"
-    if not rows and a.kind != "pages":           # the page checks are being built; every other empty set is a mistake
+    if not rows:
         raise Bad(f"the register holds nothing for {a.command}, {scope}: nothing would be tested")
     began = float(os.environ.get("AM_JOB_STARTED") or time.time())
     results = []

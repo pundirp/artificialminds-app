@@ -115,10 +115,11 @@ export async function layout(check, plan, { root, out, only }) {
   });
   if (ranked.length > 40) lines.push(`FAULT and ${ranked.length - 40} more; all of them are in ${check}.json`);
   for (const k of known) {
+    if (!/^\d{4}-\d\d-\d\d$/.test(k.date || '') || !k.seen) lines.push(`FAULT known-faults.json: the row of ${k.page} [${k.kind} ${k.where} "${k.words}"] needs its date and where it was seen`);
     if (!pages.some((p) => p.id === k.page)) { if (!only) lines.push(`FAULT known-faults.json names the page ${k.page}, which is not in the bundle`); continue; }
     const seen = old.get(k), gone = k.text.filter((f) => !seen || !seen.has(f));
     if (gone.length) lines.push(`FAULT ${k.page}: the known fault [${k.kind} ${k.where} "${k.words}"] is not there at ${k.width} pt ${gone.map(percent).join(', ')}. If it is cured, take it out of known-faults.json.`);
-    else lines.unshift(`KNOWN ${k.page}: ${k.says} [${k.kind} ${k.where} "${k.words}"] at ${k.width} pt ${k.text.map(percent).join(', ')}`);
+    else lines.unshift(`KNOWN ${k.page}: ${k.says} [${k.kind} ${k.where} "${k.words}"] at ${k.width} pt ${k.text.map(percent).join(', ')}. Since ${k.date}, ${k.seen}`);
   }
   if (measured < planned) lines.push(`FAULT ${planned - measured} of ${planned} measurements were not made; the reasons stand above.`);
   fs.writeFileSync(path.join(out, check + '.json'), JSON.stringify({ check, planned, measured, texts, seconds, faults }, null, 1));

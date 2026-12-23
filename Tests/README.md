@@ -16,7 +16,7 @@ What each run prints is also in `artifacts/test-results/`: the summary, and the 
 ## The levels
 
 - `quick` runs on every push, on Linux alone, in at most 5 minutes.
-- `gate` runs when a branch is ready to merge. It has no rows yet.
+- `gate` runs when a branch is ready to merge. So far it holds one row, `layout-text-sizes`, which runs on Linux.
 - `full` runs after a build that the owner will look at. It has no rows yet.
 
 A level fails when a row fails, when a row that was to run did not, or when the level takes longer than its budget.
@@ -57,6 +57,19 @@ holds the classes with "Search" in their name and `unit-logic` holds the rest. W
 `expect_tests` of their row by as many. The runner also reads the test files, and fails when a test is written there and did not run.
 `not_on_linux` names the tests that need Apple's systems. `allowed_skips` names the tests that may skip. Each has a
 reason.
+
+## The article layout
+
+`Tests/pages/` opens the bundled pages in WebKit with the app's own layer on them and measures them. Install its parts
+once, then run a level or a row as above:
+
+    cd Tests/pages && npm ci && npx playwright install webkit
+    python3 tools/test.py quick --only layout-widths
+    python3 tools/test.py gate --kind pages
+
+`Tests/pages/known-faults.json` lists faults that wait for their cure, each with its date and where it was seen. Every
+run prints them. The same fault at another size fails, and so does a row whose fault is gone, until the row is taken
+out.
 
 ## The rules
 

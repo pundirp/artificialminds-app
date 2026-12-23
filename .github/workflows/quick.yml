@@ -3,7 +3,7 @@
 #   unit:    the app's unit tests (AMCore), in the same Swift container as ci.yml's Linux job. Search takes half of
 #            their time, so it has a machine of its own: on a slow machine all of them together took over 4 minutes
 #   checks:  the check tools, the bundle checks, the JavaScript reader tests, the rules and their own tests
-#   pages:   the article layout checks; it runs every row of kind "pages" in Tests/REGISTER.json
+#   pages:   the article layout in WebKit: every row of level quick and kind "pages" in Tests/REGISTER.json
 #   quick:   joins the summaries, and fails when a check did not run or the level took over its budget
 #
 # What runs is written in Tests/REGISTER.json; tools/test.py runs it. To run it on every push, change the one line
@@ -77,13 +77,29 @@ jobs:
       - name: Start the clock
         run: echo "AM_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
+      - name: WebKit kept from an earlier run
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: webkit-ubuntu-24.04-${{ hashFiles('Tests/pages/package-lock.json') }}
+      - name: Playwright
+        working-directory: Tests/pages
+        run: npm ci --no-audit --no-fund
+      - name: WebKit
+        working-directory: Tests/pages
+        run: npx playwright install webkit
+      - name: The system libraries WebKit needs
+        working-directory: Tests/pages
+        run: npx playwright install-deps webkit > /tmp/deps.txt 2>&1 || { tail -20 /tmp/deps.txt; exit 1; }
       - name: Run the page checks
         run: python3 tools/test.py quick --kind pages
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: quick-pages
-          path: artifacts/test-results
+          path: |
+            artifacts/test-results
+            artifacts/pages
 
   quick:
     name: Quick check

@@ -53,7 +53,7 @@ class Runner(unittest.TestCase):
         with mock.patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": summary}):
             status, out = self.run_level([row("a"), row("b")])
         self.assertEqual(status, 0, out)
-        self.assertIn("2 to run, 2 ran, 2 passed, 0 failed, 0 skipped, 0 did not run", out)
+        self.assertIn("2 to run, 2 ran, 2 passed, 0 failed, 0 skipped, 0 did not run, 0 known", out)
         with open(summary) as f:
             self.assertIn("2 passed", f.read())
         with open(os.path.join(self.root, "artifacts/test-results/quick-all.json")) as f:
@@ -93,12 +93,16 @@ class Runner(unittest.TestCase):
         self.assertEqual(status, 1)
         self.assertIn("Over budget: yes", out)
 
-    def test_a_level_with_no_rows_stops_and_the_pages_job_says_zero(self):
+    def test_a_level_or_a_kind_with_no_rows_stops(self):
         self.assertEqual(self.run_level([])[0], 2)
-        self.assertEqual(self.run_level([row()], "--kind", "unit")[0], 2)
-        status, out = self.run_level([row()], "--kind", "pages")
+        for kind in ("unit", "pages"):
+            self.assertEqual(self.run_level([row()], "--kind", kind)[0], 2)
+
+    def test_known_faults_are_printed_when_the_check_passes(self):
+        status, out = self.run_level([row(code="print('KNOWN about: a drawing is too wide')")])
         self.assertEqual(status, 0)
-        self.assertIn("0 rows", out)
+        self.assertIn("1 known fault(s)", out)
+        self.assertIn("known: about: a drawing is too wide", out)
 
     def test_a_faulty_register_stops(self):
         for wrong in ({"levels": []}, {"levels": ["quik"]}, {"kind": "other"}, {"run": []}, {"id": "Bad Id"}):
