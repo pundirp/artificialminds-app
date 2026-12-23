@@ -765,6 +765,7 @@ struct HomeSplit: View {
             }
             // Each selection needs a fresh viewport, not just a new panel inside a
             // scrolled viewport. Keep the list and the current card stable on Back.
+            .background(Theme.paper)      // one card at a time, also in the frame where they change places
             .id("\(open ?? "") \(closed)")
             // The side before goes at once. Removed with no transition of its own, its words stood under the new ones for the
             // whole change.

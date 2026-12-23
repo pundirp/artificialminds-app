@@ -212,14 +212,16 @@ final class PolishTests: XCTestCase {
             app.launchArguments = ["-uiTesting", "-uiTestingOffline", "-uiTestingForgetPlace", "-latestLastVisit", "", "-introDismissed", "YES"]
             app.open(URL(string: site + "stillpoint/collection.html#" + id)!)
             XCTAssertTrue(any("viewer-close").waitForExistence(timeout: 40)); sleep(2)
-            let picture = any("viewer-picture-" + id), before = picture.frame
+            let picture = any("viewer-picture-" + id), before = picture.frame, titleBefore = any("viewer-title").frame
             let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Picture '")).firstMatch.frame.minY - 12
             any("viewer-about").tap(); sleep(2)
             let note = any("viewer-note").frame, title = any("viewer-title").frame
             shot("caption-" + id)
             say("\(id): picture \(before) then \(picture.frame), title \(title), note \(note), row \(row)")
-            XCTAssertLessThanOrEqual(note.maxY, row + 0.5, "\(id): the last line stands over the row")
-            XCTAssertGreaterThanOrEqual(title.minY, picture.frame.maxY - 1, id)
+            // XCUITest can go on giving the words' first frames after they have moved; the picture's is the true one then.
+            let stale = title.minY == titleBefore.minY ? before.minY - picture.frame.minY : 0
+            XCTAssertLessThanOrEqual(note.maxY - stale, row + 0.5, "\(id): the last line stands over the row")
+            XCTAssertGreaterThanOrEqual(title.minY - stale + 0.5, picture.frame.maxY - 1, id)
             any("viewer-about").tap(); sleep(2)
             XCTAssertEqual(picture.frame.minY, before.minY, accuracy: 1, "\(id): the page goes back")
             app.terminate()

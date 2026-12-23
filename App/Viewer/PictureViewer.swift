@@ -60,6 +60,9 @@ struct PictureViewer: View {
     @State private var page = ScrollPosition(edge: .top)
     /// The height the page shows at once, over the advance row.
     @State private var shownHeight: CGFloat = 0
+    /// The height of the page itself, as the scroll view has it now, and the place it must be tall enough to move to.
+    @State private var pageHeight: CGFloat = 0
+    @State private var wanted: CGFloat?
     /// How far the open note has moved the picture and its words up, into the space over a wide picture.
     @State private var up: CGFloat = 0
 
@@ -71,11 +74,19 @@ struct PictureViewer: View {
     private func noteOpened(_ note: CGRect, spare: CGFloat) {
         guard showNote, shownHeight > 0 else { return }      // a note on its way out moves nothing
         if note.minY + noteLine * 2 > shownHeight {
-            withAnimation(.easeOut(duration: 0.3)) { page.scrollTo(y: note.minY - shownHeight * 0.3) }
+            wanted = min(note.minY - shownHeight * 0.3, note.maxY - shownHeight)
+            moveUp()
             return
         }
         let need = max(0, min(spare, note.maxY - shownHeight))
         if abs(need - up) > 0.5 { withAnimation(.easeOut(duration: 0.3)) { up = need } }
+    }
+
+    /// The note is laid out a moment before the page has grown by it, and a page moves no further than its own end.
+    private func moveUp() {
+        guard let to = wanted, pageHeight - shownHeight >= to - 1 else { return }
+        wanted = nil
+        withAnimation(.easeOut(duration: 0.3)) { page.scrollTo(y: to) }
     }
 
     /// The picture's box, from the window and the text size alone. It leaves room for the title and the longest note of
@@ -107,6 +118,7 @@ struct PictureViewer: View {
                                 .scrollBounceBehavior(.basedOnSize)
                                 .scrollPosition($page)
                                 .onScrollGeometryChange(for: CGFloat.self, of: \.containerSize.height) { _, h in shownHeight = h }
+                                .onScrollGeometryChange(for: CGFloat.self, of: \.contentSize.height) { _, h in pageHeight = h; moveUp() }
                             advance(pictures, i)
                         }
                     }
@@ -136,6 +148,7 @@ struct PictureViewer: View {
                         .scrollBounceBehavior(.basedOnSize)
                         .scrollPosition($page)
                         .onScrollGeometryChange(for: CGFloat.self, of: \.containerSize.height) { _, h in shownHeight = h }
+                        .onScrollGeometryChange(for: CGFloat.self, of: \.contentSize.height) { _, h in pageHeight = h; moveUp() }
                     }
                     if pictures.indices.contains(i) { advance(pictures, i).frame(width: max(0, text)) }
                 }
@@ -202,6 +215,7 @@ struct PictureViewer: View {
         .onChange(of: current) { _, id in
             showNote = false
             up = 0
+            wanted = nil
             page.scrollTo(edge: .top)
             // The gallery comes back at this picture's row, after the viewer closes or after a quit (C-21).
             LastPlace.save(id, LastPlace.galleryPicture)
@@ -272,7 +286,7 @@ struct PictureViewer: View {
     private func titleButtons(_ p: Picture) -> some View {
         HStack(spacing: Self.buttonGap) {
             if Self.noteText(p) != nil {
-                Button { withAnimation(.easeOut(duration: 0.2)) { showNote.toggle(); up = 0 } } label: {
+                Button { withAnimation(.easeOut(duration: 0.2)) { showNote.toggle(); up = 0; wanted = nil } } label: {
                     InkIcon("am-about", size: 18).foregroundStyle(Theme.grey)
                         .frame(width: 44, height: 44).contentShape(Rectangle())
                 }
