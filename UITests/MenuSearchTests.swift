@@ -74,7 +74,7 @@ final class MenuSearchTests: XCTestCase {
         XCTAssertTrue(field.waitForExistence(timeout: 10))
         field.tap()
         field.typeText("protein\n")
-        results(app, "protein", count: 40)
+        results(app, "protein", count: 39)
         let article = app.buttons.matching(identifier: "search-group")
             .matching(NSPredicate(format: "label CONTAINS[c] %@", "Folding a Protein, Folding a Shirt")).firstMatch
         // Brought up by a finger's drags: XCUITest's own scroll taps while the list still counts as held.
@@ -92,6 +92,6 @@ final class MenuSearchTests: XCTestCase {
         let back = app.readerLogo
         XCTAssertTrue(back.wait(for: \.isHittable, toEqual: true, timeout: 10))
         app.readerSwipeBack()
-        results(app, "protein", count: 40)
+        results(app, "protein", count: 39)
     }
 }

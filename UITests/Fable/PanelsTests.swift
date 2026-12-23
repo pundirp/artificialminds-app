@@ -197,6 +197,9 @@ final class PanelsTests: XCTestCase {
             let now = shown.map(\.label).joined()
             if now == last { ends += 1; if ends == 2 { break }; drag(min(260, v.height * 0.6)); continue }
             ends = 0; last = now
+            // Rows over the first article on the screen belong to the one before it.
+            let names = Self.titles + ["About Artificial Minds", "Privacy Policy"]
+            if let first = shown.first(where: { $0.id == "search-group" }), let k = names.firstIndex(of: first.label), k > 0 { current = names[k - 1] }
             for e in shown {
                 XCTAssertGreaterThanOrEqual(e.frame.height, 43.5, e.label)
                 let x = edges(e.frame, e.value, p)
@@ -222,7 +225,7 @@ final class PanelsTests: XCTestCase {
         XCTAssertEqual(seen, Self.titles + ["About Artificial Minds", "Privacy Policy"])
         XCTAssertEqual(numbers.count, 12)
         XCTAssertEqual(parts["Can Artificial Minds Feel? Search Me."]?.count, 9)
-        XCTAssertEqual(parts["Folding a Protein, Folding a Shirt"]?.count, 19)
+        XCTAssertEqual(parts["Folding a Protein, Folding a Shirt"]?.count, 18)
         XCTAssertEqual(parts["A Likely Story"]?.suffix(3), ["Most-visited tools", "Sources", "Timeline"])
         XCTAssertLessThan(numbers.max()! - numbers.min()!, 3, "the numbers end on one line")
         XCTAssertLessThan(titles.max()! - titles.min()!, 3, "the articles start on one line")
