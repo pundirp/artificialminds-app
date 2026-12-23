@@ -203,12 +203,11 @@ private struct MatchBands: TextRenderer {
     func draw(layout: Text.Layout, in context: inout GraphicsContext) {
         for line in layout {
             var bands: [CGRect] = []
-            var open = false
-            for run in line {
-                guard run[MatchMark.self] != nil else { open = false; continue }
+            for run in line where run[MatchMark.self] != nil {
                 let box = run.typographicBounds.rect
-                if open, let last = bands.popLast() { bands.append(last.union(box)) } else { bands.append(box) }
-                open = true
+                // Two words of the query side by side share one band, with the space between them.
+                if let last = bands.last, box.minX - last.maxX < box.height * 0.35 { bands[bands.count - 1] = last.union(box) }
+                else { bands.append(box) }
             }
             for b in bands {
                 context.fill(Path(roundedRect: b.insetBy(dx: -2, dy: -1), cornerRadius: 3), with: .color(Theme.red.opacity(0.11)))

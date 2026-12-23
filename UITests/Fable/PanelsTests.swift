@@ -135,7 +135,7 @@ final class PanelsTests: XCTestCase {
         edges(row.frame, (row.value as? String) ?? "", p)
     }
     private func edges(_ f: CGRect, _ number: String, _ p: Pixels) -> (number: CGFloat?, title: CGFloat) {
-        let runs = p.runs(CGRect(x: f.minX, y: f.minY + 8, width: f.width, height: 26), gap: 5)
+        let runs = p.runs(CGRect(x: f.minX, y: f.minY + 8, width: f.width, height: 26), gap: 8)
         return !number.isEmpty ? (runs[0].1, runs[1].0) : (nil, runs[0].0)
     }
 
@@ -194,6 +194,9 @@ final class PanelsTests: XCTestCase {
             let p = pixels
             // The rows wholly on the screen, from the top down.
             let shown = try rowsNow().filter { $0.frame.minY >= v.minY && $0.frame.maxY <= v.maxY }.sorted { $0.frame.minY < $1.frame.minY }
+            let now = shown.map(\.label).joined()
+            if now == last { ends += 1; if ends == 2 { break }; drag(min(260, v.height * 0.6)); continue }
+            ends = 0; last = now
             for e in shown {
                 XCTAssertGreaterThanOrEqual(e.frame.height, 43.5, e.label)
                 let x = edges(e.frame, e.value, p)
@@ -211,8 +214,6 @@ final class PanelsTests: XCTestCase {
                     if network { XCTAssertEqual(x.title, rows.min()! + 30, accuracy: 4, e.label) } else { rows.append(x.title) }
                 }
             }
-            let now = shown.map(\.label).joined()
-            if now == last { ends += 1; if ends == 2 { break } } else { ends = 0; last = now }
             drag(min(260, v.height * 0.6))
         }
         shot("search-1-empty-end")

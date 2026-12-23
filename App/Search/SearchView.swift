@@ -47,6 +47,7 @@ struct SearchContent: View {
     @State private var homeLine: String?
     @State private var fieldFocused = false
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.horizontalSizeClass) private var width
     @ScaledMetric(relativeTo: .body) private var fieldHeight: CGFloat = 44
 
     var body: some View {
@@ -83,11 +84,13 @@ struct SearchContent: View {
                     }
                     .padding(.top, 4)
                     .padding(.bottom, 44)
+                    .padding(.horizontal, 4)
                     .watchesDrags(drag)
                 }
                 .scrollPosition($resultsPosition)
                 .scrollDismissesKeyboard(.interactively)
                 .clipped()
+                .padding(.horizontal, -4)      // the band of a word at the edge is never cut
             }
             // A readable measure on a wide screen (blind A23: 150 characters a line on a phone on its side).
             .frame(maxWidth: 720)
@@ -176,7 +179,7 @@ struct SearchContent: View {
     /// the field's whole width (blind A29: "136 RESULTS" filled the field and Clear broke into "C / LE").
     private func field(status: SearchStatus) -> some View {
         let count = SearchWords.count(status)
-        let inside = !typeSize.isAccessibilitySize
+        let inside = typeSize < .xxLarge || (width == .regular && !typeSize.isAccessibilitySize)
         let box = HStack(spacing: 8) {
             InkIcon("am-search", size: 20).foregroundStyle(Theme.grey).accessibilityHidden(true)
             // The app's own UIKit field: SwiftUI's TextField cannot turn off the keyboard's shortcuts bar, whose

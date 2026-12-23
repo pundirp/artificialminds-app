@@ -145,7 +145,7 @@ private struct ContentsCard: View {
         let layout = size.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
             : AnyLayout(HStackLayout(alignment: .center, spacing: 14))
         layout {
-            StoredImage(url: SiteCard.drawing(for: piece), tint: .clear, contentMode: .fit, alt: "", fallback: piece.card?.url)
+            StoredImage(url: piece.listPicture?.url, tint: .clear, contentMode: .fit, alt: "")
                 .blendMode(.multiply)
                 .frame(width: 52, height: 37)
                 .frame(width: 64, height: 46)
