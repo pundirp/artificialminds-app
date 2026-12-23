@@ -1,9 +1,9 @@
 # Answers the walker's few requests to the simulator (text size, light or dark, a film, the site copy's speed), for this
-# job's simulator only. Usage: hostd.py UDID FOLDER. Ends when FOLDER/host.stop exists.
+# job's simulator only. Usage: hostd.py UDID FOLDER PORT. Ends when FOLDER/host.stop exists.
 # A film whose name begins with "private-" goes to FOLDER/private, which is never copied out of the job: round.sh measures
 # the movement in it on this machine and deletes it.
 import os, re, signal, subprocess, sys, time
-udid, d = sys.argv[1], sys.argv[2]
+udid, d, port = sys.argv[1], sys.argv[2], sys.argv[3]
 SIZES = {"extra-small", "small", "medium", "large", "extra-large", "extra-extra-large", "extra-extra-extra-large", "accessibility-medium",
          "accessibility-large", "accessibility-extra-large", "accessibility-extra-extra-large", "accessibility-extra-extra-extra-large"}
 film = None
@@ -32,6 +32,8 @@ while not os.path.exists(d + "/host.stop"):
                  for k in ("ReduceMotionEnabled", "ReduceMotionReduceSlideTransitionsPreference"))
         for n in ("com.apple.accessibility.cache.reduce.motion", "com.apple.accessibility.reduce.motion.status"):
             subprocess.run(["xcrun", "simctl", "spawn", udid, "notifyutil", "-p", n], capture_output=True)
+    elif len(ask) == 2 and ask[0] == "browse" and re.fullmatch(r"[A-Za-z0-9_/-]+\.html(#[A-Za-z0-9_-]+)?", ask[1]):   # the site's copy on this machine, in the simulator's Safari
+        ok = subprocess.run(["xcrun", "simctl", "openurl", udid, f"http://127.0.0.1:{port}/{ask[1]}"], capture_output=True).returncode == 0
     elif len(ask) == 2 and ask[0] == "net" and ask[1] in ("fast", "phone", "slow"):
         with open(d + "/net", "w") as f: f.write(ask[1])
         ok = True

@@ -9,6 +9,11 @@ class H(http.server.SimpleHTTPRequestHandler):
     def pace(self):
         try: return SPEED.get(open(walk + "/net").read().strip())
         except OSError: return None
+    def end_headers(self):
+        # A browser that looks at the copy may ask this machine alone: no counter, no other host, never the live site.
+        if "Safari/" in self.headers.get("User-Agent", "") if self.headers else False:
+            self.send_header("Content-Security-Policy", "default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; form-action 'none'")
+        super().end_headers()
     def send_head(self):
         p = self.pace()
         if p: time.sleep(p[0])

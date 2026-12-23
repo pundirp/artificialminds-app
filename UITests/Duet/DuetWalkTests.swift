@@ -13,7 +13,11 @@ final class DuetWalkTests: XCTestCase {
     private var app: XCUIApplication!
     private let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     private var onBoard = false                    // this step looks at the Home Screen, not at the app
-    private var stage: XCUIApplication { onBoard ? springboard : app }
+    private let spotlight = XCUIApplication(bundleIdentifier: "com.apple.Spotlight")
+    /// Safari on the copy of the website on this machine, for a look at a page beside the app's. Its answers forbid the page every other host.
+    private let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+    private var other: XCUIApplication?
+    private var stage: XCUIApplication { onBoard ? (other ?? springboard) : app }
     private var root = "", dir = "", port = "49173"
     private var issues: [String] = [], lines: [String] = []
     private var count = 0, duoOpen = false
@@ -67,7 +71,9 @@ final class DuetWalkTests: XCTestCase {
         let verb = s["do"] as? String ?? "shot"
         let name = s["name"] as? String ?? verb
         issues = []
-        onBoard = (s["in"] as? String) == "springboard"
+        let place = s["in"] as? String ?? ""
+        onBoard = ["springboard", "spotlight", "site"].contains(place)
+        other = place == "spotlight" ? spotlight : place == "site" ? safari : nil
         defer { onBoard = false }
         let t0 = Date()
         // Never a tap while the system's share sheet is up: its "Open in Safari" would visit the live site.
@@ -129,6 +135,17 @@ final class DuetWalkTests: XCTestCase {
             } else { return "OFF SCREEN \(what)" }
             if verb == "press" { p.press(forDuration: num(s, "seconds", 1.2)) } else if verb == "double" { p.doubleTap() } else { p.tap() }
             return "\(verb) \(what)"
+        case "pressxy":
+            at(num(s, "x", 0.5), num(s, "y", 0.5)).press(forDuration: num(s, "seconds", 1.5))
+            return "held \(num(s, "x", 0.5)), \(num(s, "y", 0.5))"
+        case "slide":    // a finger that comes down on a row and moves sideways or a little, then lifts
+            guard let (e, what) = find(s) else { return "NOT FOUND \(spec(s))" }
+            let f = e.frame, w = stage.frame, c = CGPoint(x: f.midX, y: f.midY)
+            guard w.contains(c) else { return "OFF SCREEN \(what)" }
+            let a = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: c.x - w.minX, dy: c.y - w.minY))
+            a.press(forDuration: num(s, "rest", 0.05), thenDragTo: a.withOffset(CGVector(dx: num(s, "dx", 40), dy: num(s, "dy", 0))),
+                    withVelocity: XCUIGestureVelocity(rawValue: CGFloat(num(s, "speed", 200))), thenHoldForDuration: num(s, "hold", 0))
+            return "slid over \(what)"
         case "tapxy":
             at(num(s, "x", 0.5), num(s, "y", 0.5)).tap()
             return "tapped \(num(s, "x", 0.5)), \(num(s, "y", 0.5))"
@@ -324,7 +341,7 @@ final class DuetWalkTests: XCTestCase {
         let f: CGRect = e.frame
         // These open the live site, or hand its address to a service that would visit it. "exists" may look at them.
         let outside = ["send a message", "whatsapp", "linkedin", "x", "bluesky", "email"]
-        if s["do"] as? String != "exists", outside.contains(e.label.lowercased()) { return nil }
+        if s["do"] as? String != "exists", outside.contains(e.label.lowercased()) || (other === safari && e.elementType == .link) { return nil }
         if e.label.localizedCaseInsensitiveContains("safari") || e.label.localizedCaseInsensitiveContains("website") || ["shareCell", "actionGroupCell"].contains(e.identifier) { return nil }
         return (e, "'\(e.label.prefix(80))' id=\(e.identifier) [\(Int(f.minX)),\(Int(f.minY)) \(Int(f.width))x\(Int(f.height))]")
     }

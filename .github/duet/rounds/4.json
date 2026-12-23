@@ -7,197 +7,191 @@
 "settle": 0.8
 },
 {
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
+"do": "home",
+"name": "r10-home",
+"settle": 2
+},
+{
+"do": "pressxy",
+"x": 0.5,
+"y": 0.62,
+"seconds": 2.2,
+"name": "r10-held",
+"settle": 1.5,
+"dump": true,
+"in": "springboard"
 },
 {
 "do": "tap",
-"name": "menu",
-"label": "Menu",
+"name": "r10-edit",
+"label": "Edit",
 "type": "button",
-"shot": false,
-"settle": 1.0
+"wait": 3,
+"settle": 1.5,
+"in": "springboard"
 },
 {
-"do": "until",
-"id": "tile-6b",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-6b",
-"shot": false,
-"settle": 0.3
+"do": "shot",
+"name": "r10-edit-menu",
+"settle": 0.3,
+"dump": true,
+"in": "springboard"
 },
 {
 "do": "tap",
-"name": "attention-open",
-"id": "tile-6b",
-"settle": 2.5,
-"need": true,
-"group": "attention",
-"hit": true
+"name": "r10-add",
+"label": "Add Widget",
+"type": "button",
+"wait": 3,
+"settle": 3,
+"in": "springboard"
 },
 {
-"do": "walk",
-"name": "attention",
-"max": 16,
-"group": "attention"
+"do": "shot",
+"name": "r10-gallery",
+"settle": 0.3,
+"dump": true,
+"in": "springboard"
 },
 {
-"do": "rotate",
-"to": "left",
-"name": "attention-left",
+"do": "tap",
+"name": "r10-field",
+"type": "search",
+"wait": 4,
+"settle": 1.5,
+"in": "springboard"
+},
+{
+"do": "type",
+"text": "Artificial",
+"name": "r10-typed",
 "settle": 2.5,
-"group": "attention"
+"in": "springboard"
+},
+{
+"do": "shot",
+"name": "r10-found",
+"settle": 0.3,
+"dump": true,
+"in": "springboard"
+},
+{
+"do": "tap",
+"name": "r10-ours",
+"has": "Artificial Minds",
+"wait": 4,
+"settle": 3,
+"in": "springboard"
+},
+{
+"do": "shot",
+"name": "r10-small",
+"settle": 1,
+"dump": true,
+"in": "springboard"
 },
 {
 "do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "attention-left-2",
-"settle": 0.9,
-"group": "attention"
+"x1": 0.8,
+"y1": 0.5,
+"x2": 0.2,
+"y2": 0.5,
+"seconds": 0.25,
+"hold": 0,
+"name": "r10-medium",
+"settle": 2,
+"in": "springboard"
+},
+{
+"do": "drag",
+"x1": 0.8,
+"y1": 0.5,
+"x2": 0.2,
+"y2": 0.5,
+"seconds": 0.25,
+"hold": 0,
+"name": "r10-large",
+"settle": 2,
+"in": "springboard"
 },
 {
 "do": "tap",
-"name": "attention-left-contents",
-"label": "Contents",
+"name": "r10-placed",
+"has": "Add Widget",
 "type": "button",
-"settle": 1.5,
-"group": "attention"
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "attention-upright",
-"settle": 2.5,
-"group": "attention"
+"wait": 3,
+"settle": 3,
+"in": "springboard"
 },
 {
 "do": "tap",
-"name": "shut",
-"label": "Close",
+"name": "r10-done",
+"label": "Done",
 "type": "button",
-"wait": 1,
-"shot": false,
-"group": "attention"
+"wait": 3,
+"settle": 2,
+"in": "springboard"
 },
 {
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
+"do": "shot",
+"name": "r10-on-screen",
+"settle": 1,
+"dump": true,
+"in": "springboard"
 },
 {
-"do": "rotate",
-"to": "left",
-"name": "home-left",
-"settle": 2.5
+"do": "home",
+"name": "r11-home",
+"settle": 2
 },
 {
-"do": "tap",
-"name": "latest-left",
-"label": "Latest",
-"type": "button",
-"settle": 1.5
+"do": "drag",
+"x1": 0.5,
+"y1": 0.4,
+"x2": 0.5,
+"y2": 0.75,
+"seconds": 0.3,
+"hold": 0,
+"name": "r11-pulled",
+"settle": 2,
+"in": "springboard"
 },
 {
-"do": "tap",
-"name": "gallery-left",
-"label": "Gallery",
-"type": "button",
-"settle": 1.5
+"do": "shot",
+"name": "r11-search-screen",
+"settle": 0.3,
+"dump": true,
+"in": "springboard"
 },
 {
-"do": "tap",
-"name": "experiments-left",
-"label": "Experiments",
-"type": "button",
-"settle": 1.5
+"do": "type",
+"text": "Aldous Finch",
+"name": "r11-typed",
+"settle": 4,
+"in": "spotlight"
 },
 {
-"do": "tap",
-"name": "menu-left",
-"label": "Menu",
-"type": "button",
-"settle": 1.5
+"do": "shot",
+"name": "r11-results",
+"settle": 3,
+"dump": true,
+"in": "spotlight"
 },
 {
-"do": "rotate",
-"to": "portrait",
-"name": "menu-upright",
-"settle": 2.5
-},
-{
-"do": "launch",
-"name": "off",
-"args": [
-"-uiTestingOffline"
-],
-"settle": 2.5
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
+"do": "shot",
+"name": "r11-results-board",
+"settle": 0.3,
+"dump": true,
+"in": "springboard"
 },
 {
 "do": "tap",
-"name": "off-home",
-"label": "Home",
-"type": "button",
-"settle": 1.5
-},
-{
-"do": "tap",
-"name": "off-gallery",
-"label": "Gallery",
-"type": "button",
-"settle": 1.5
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "until",
-"id": "tile-8",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-8",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "off-essay-open",
-"id": "tile-8",
-"settle": 2.5,
-"need": true,
-"group": "off-essay",
-"hit": true
-},
-{
-"do": "launch",
-"name": "on",
-"args": [],
-"settle": 2.5
+"name": "r11-open",
+"has": "Aldous Finch",
+"type": "",
+"wait": 3,
+"settle": 5,
+"in": "spotlight"
 }
 ]
 }

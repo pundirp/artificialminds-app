@@ -2,19 +2,17 @@
 "all": [
 {
 "do": "launch",
-"name": "first-open",
+"name": "r1-first-open",
 "args": [],
 "settle": 2.5
 },
 {
-"do": "shot",
-"name": "first-open-later",
-"settle": 0.5
-},
-{
-"do": "walk",
-"name": "home",
-"max": 4
+"do": "launch",
+"name": "r1-airplane",
+"args": [
+"-uiTestingOffline"
+],
+"settle": 2.5
 },
 {
 "do": "root",
@@ -24,29 +22,234 @@
 },
 {
 "do": "tap",
-"name": "home-top",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2b",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2b",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "r1-essay-open",
+"id": "tile-2b",
+"settle": 2.5,
+"need": true,
+"group": "r1-essay",
+"hit": true
+},
+{
+"do": "walk",
+"name": "r1-essay",
+"max": 4,
+"group": "r1-essay"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "r1-exp-open",
+"has": "The Mirror Search",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "r1-exp"
+},
+{
+"do": "tap",
+"name": "r1-exp-begun",
+"label": "Begin",
+"settle": 1.5,
+"group": "r1-exp"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
 "label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "r1-search",
+"label": "Search",
 "type": "button",
 "settle": 1.5
 },
 {
-"do": "tap",
-"name": "card",
-"id": "band-4",
-"wait": 2,
-"settle": 1.8
+"do": "type",
+"text": "memory\n",
+"name": "r1-search-typed",
+"settle": 1.3
 },
 {
 "do": "tap",
-"name": "card-read",
-"id": "open-card-read",
-"wait": 2,
+"name": "r1-search-open",
+"id": "search-row",
+"settle": 3
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "r1-gallery",
+"label": "Gallery",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "launch",
+"name": "r2-open",
+"args": [],
 "settle": 2.5
 },
 {
-"do": "walk",
-"name": "read-law-or-likely",
-"max": 9
+"do": "tap",
+"name": "r2-band",
+"id": "band-4",
+"wait": 3,
+"settle": 1.8
+},
+{
+"do": "shot",
+"name": "r2-card",
+"dump": true
+},
+{
+"do": "tapxy",
+"x": 0.5,
+"y": 0.45,
+"name": "r2-card-tapped",
+"settle": 2.5
+},
+{
+"do": "exists",
+"name": "r2-in-reader",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "reader-home"
+},
+{
+"do": "tap",
+"name": "r2-logo",
+"id": "reader-home",
+"wait": 3,
+"settle": 1.8
+},
+{
+"do": "exists",
+"name": "r2-card-shut",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "open-card-line"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2b",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2b",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "r3-law-open",
+"id": "tile-2b",
+"settle": 2.5,
+"need": true,
+"group": "r3-law",
+"hit": true
+},
+{
+"do": "shot",
+"name": "r3-law-top",
+"dump": true,
+"group": "r3-law"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "r3-down-1",
+"settle": 0.9,
+"group": "r3-law"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "r3-down-2",
+"settle": 0.9,
+"group": "r3-law"
+},
+{
+"do": "exists",
+"name": "r3-bar-while-down",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "reader-home",
+"group": "r3-law"
 },
 {
 "do": "drag",
@@ -54,173 +257,56 @@
 "y2": 0.56,
 "seconds": 0.4,
 "hold": 0.05,
-"name": "read-bar-back",
-"settle": 1.0
+"name": "r3-up",
+"settle": 1.0,
+"group": "r3-law"
+},
+{
+"do": "exists",
+"name": "r3-bar-after-up",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "reader-home",
+"group": "r3-law"
 },
 {
 "do": "tap",
-"name": "read-contents",
+"name": "r3-contents",
 "label": "Contents",
 "type": "button",
-"settle": 1.5
+"settle": 1.5,
+"wait": 3,
+"group": "r3-law"
 },
 {
-"do": "drag",
-"y1": 0.7,
-"y2": 0.45,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "read-contents-lower",
-"settle": 0.9
+"do": "shot",
+"name": "r3-contents-list",
+"dump": true,
+"group": "r3-law"
 },
 {
 "do": "tap",
-"name": "read-contents-shut",
+"name": "r3-contents-shut",
 "label": "Close",
 "type": "button",
-"wait": 2
-},
-{
-"do": "tap",
-"name": "read-share",
-"label": "Share",
-"type": "button",
-"settle": 1.5
-},
-{
-"do": "tapxy",
-"x": 0.5,
-"y": 0.85,
-"name": "read-share-shut",
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "read-menu",
-"label": "Menu",
-"type": "button",
-"settle": 1.5
-},
-{
-"do": "walk",
-"name": "read-menu",
-"max": 3
-},
-{
-"do": "tap",
-"name": "read-top",
-"id": "menu-top",
-"wait": 1,
-"settle": 2
-},
-{
-"do": "tapxy",
-"x": 0.13,
-"y": 0.012,
-"name": "read-clock",
-"settle": 1.6
+"wait": 2,
+"group": "r3-law"
 },
 {
 "do": "back",
-"name": "read-swiped-back",
-"settle": 1.6
+"name": "r3-edge-swipe",
+"settle": 1.6,
+"group": "r3-law"
 },
 {
-"do": "root",
-"name": "root",
+"do": "exists",
+"name": "r3-gone",
+"wait": 0.8,
 "shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "latest",
-"label": "Latest",
-"type": "button",
-"settle": 1.5
-},
-{
-"do": "walk",
-"name": "latest",
-"max": 3
-},
-{
-"do": "tap",
-"name": "gallery",
-"label": "Gallery",
-"type": "button",
-"settle": 1.5
-},
-{
-"do": "walk",
-"name": "gallery",
-"max": 2
-},
-{
-"do": "tap",
-"name": "experiments",
-"label": "Experiments",
-"type": "button",
-"settle": 1.5
-},
-{
-"do": "walk",
-"name": "experiments",
-"max": 3
-},
-{
-"do": "tap",
-"name": "menu-open",
-"label": "Menu",
-"type": "button",
-"settle": 1.5
-},
-{
-"do": "walk",
-"name": "menu",
-"max": 4
-},
-{
-"do": "tap",
-"name": "site-map",
-"label": "Full site map",
-"type": "button",
-"settle": 1.5,
-"wait": 3
-},
-{
-"do": "walk",
-"name": "site-map",
-"max": 3
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false
-},
-{
-"do": "tap",
-"name": "settings",
-"id": "menu-settings",
-"settle": 1.5
-},
-{
-"do": "walk",
-"name": "settings",
-"max": 3
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
+"settle": 0,
+"id": "reader-home",
+"group": "r3-law"
 }
 ]
 }

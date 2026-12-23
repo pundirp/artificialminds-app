@@ -134,7 +134,7 @@ jobs:
             nohup python3 -I .github/duet/site.py "$PORT" "$PWD/.duet/site" "$W" > "$W/mirror.log" 2>&1 < /dev/null &
             echo $! > "$W/mirror.pid"
             sleep 1; kill -0 "$(cat "$W/mirror.pid")" 2> /dev/null || { echo "DUET the site copy did not start"; exit 1; }
-            nohup python3 -I .github/duet/hostd.py "$id" "$W" > /dev/null 2>&1 < /dev/null &
+            nohup python3 -I .github/duet/hostd.py "$id" "$W" "$PORT" > /dev/null 2>&1 < /dev/null &
             TEST_RUNNER_DUET_DIR="$W" TEST_RUNNER_DUET_KEY="$key" TEST_RUNNER_DUET_SITE_PORT=$PORT TEST_RUNNER_DUET_MINUTES="$MIN" \
               nohup perl -e 'alarm shift; exec @ARGV' $(( MIN * 60 + 60 )) xcodebuild test-without-building \
               -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$id" -derivedDataPath "$PWD/DerivedData" \

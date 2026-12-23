@@ -1,153 +1,177 @@
 {
 "all": [
 {
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
 "do": "tap",
-"name": "e",
-"label": "Experiments",
+"name": "r7-home",
+"label": "Home",
 "type": "button",
-"settle": 1.5,
-"shot": false
+"settle": 1.5
 },
 {
 "do": "tap",
-"name": "x1-open",
-"has": "The Mirror Search",
+"name": "r7-search",
+"label": "Search",
 "type": "button",
-"settle": 2,
-"need": true,
-"group": "x1"
-},
-{
-"do": "tap",
-"name": "x1-begun",
-"label": "Begin",
-"group": "x1"
-},
-{
-"do": "tap",
-"name": "x1-c0",
-"label": "Continue",
-"type": "button",
-"shot": false,
-"settle": 1.2,
-"wait": 30,
-"group": "x1"
-},
-{
-"do": "tap",
-"name": "x1-c1",
-"label": "Continue",
-"type": "button",
-"shot": true,
-"settle": 1.2,
-"wait": 30,
-"group": "x1"
-},
-{
-"do": "tap",
-"name": "x1-c2",
-"label": "Continue",
-"type": "button",
-"shot": false,
-"settle": 1.2,
-"wait": 30,
-"group": "x1"
-},
-{
-"do": "tap",
-"name": "x1-c3",
-"label": "Continue",
-"type": "button",
-"shot": false,
-"settle": 1.2,
-"wait": 30,
-"group": "x1"
-},
-{
-"do": "tap",
-"name": "x1-c4",
-"label": "Continue",
-"type": "button",
-"shot": true,
-"settle": 1.2,
-"wait": 30,
-"group": "x1"
-},
-{
-"do": "tap",
-"name": "x1-c5",
-"label": "Continue",
-"type": "button",
-"shot": false,
-"settle": 1.2,
-"wait": 30,
-"group": "x1"
-},
-{
-"do": "tap",
-"name": "x1-c6",
-"label": "Continue",
-"type": "button",
-"shot": false,
-"settle": 1.2,
-"wait": 30,
-"group": "x1"
-},
-{
-"do": "tap",
-"name": "x1-c7",
-"label": "Continue",
-"type": "button",
-"shot": false,
-"settle": 1.2,
-"wait": 30,
-"group": "x1"
-},
-{
-"do": "tap",
-"name": "x1-c8",
-"label": "Continue",
-"type": "button",
-"shot": true,
-"settle": 1.2,
-"wait": 30,
-"group": "x1"
-},
-{
-"do": "tap",
-"name": "x1-field",
-"has": "One line",
-"type": "field",
-"wait": 8,
-"settle": 1.5,
-"group": "x1"
+"settle": 1.5
 },
 {
 "do": "type",
-"text": "a small hum behind the words",
-"name": "x1-typed",
-"settle": 1.3,
-"group": "x1"
+"text": "thermostat",
+"name": "r7-typed",
+"settle": 1.3
+},
+{
+"do": "shot",
+"name": "r7-list",
+"dump": true
 },
 {
 "do": "tap",
-"name": "x1-filed",
-"label": "File it",
-"type": "button",
-"settle": 2,
-"group": "x1"
+"name": "r7-open",
+"id": "search-row",
+"settle": 3.5
 },
 {
-"do": "walk",
-"name": "x1-after",
-"max": 6,
-"group": "x1"
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "r8-gallery",
+"label": "Gallery",
+"type": "button",
+"settle": 2.5
+},
+{
+"do": "tap",
+"name": "r8-about",
+"has": "About Still Point",
+"wait": 2,
+"settle": 2
+},
+{
+"do": "tap",
+"name": "r8-about-shut",
+"has": "About Still Point",
+"wait": 2,
+"settle": 1.5
+},
+{
+"do": "until",
+"label": "Nothing Was Poured Here",
+"type": "button",
+"name": "r8-found",
+"max": 60,
+"from": 0.72,
+"to": 0.4,
+"shot": false
+},
+{
+"do": "tap",
+"name": "r8-picture",
+"label": "Nothing Was Poured Here",
+"type": "button",
+"settle": 3
+},
+{
+"do": "shot",
+"name": "r8-picture-labels",
+"settle": 0.2,
+"dump": true
+},
+{
+"do": "tap",
+"name": "r8-note",
+"id": "viewer-about",
+"wait": 2,
+"settle": 1.5
+},
+{
+"do": "shot",
+"name": "r8-note-labels",
+"settle": 0.2,
+"dump": true
+},
+{
+"do": "tap",
+"name": "r8-more",
+"label": "More",
+"type": "button",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "r8-copied",
+"label": "Copy link",
+"type": "button",
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "r8-more-2",
+"label": "More",
+"type": "button",
+"settle": 1.2,
+"shot": false
+},
+{
+"do": "tap",
+"name": "r8-save",
+"label": "Save to Photos",
+"type": "button",
+"settle": 2.5
+},
+{
+"do": "shot",
+"name": "r8-permission",
+"dump": true,
+"in": "springboard"
+},
+{
+"do": "tap",
+"name": "r8-allowed",
+"has": "Allow",
+"type": "button",
+"wait": 3,
+"settle": 2,
+"in": "springboard"
+},
+{
+"do": "shot",
+"name": "r8-saved"
+},
+{
+"do": "tap",
+"name": "r8-more-3",
+"label": "More",
+"type": "button",
+"settle": 1.2,
+"shot": false
+},
+{
+"do": "tap",
+"name": "r8-share",
+"label": "Share",
+"type": "button",
+"settle": 3
+},
+{
+"do": "unshare",
+"name": "away"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
 },
 {
 "do": "root",
@@ -165,18 +189,18 @@
 },
 {
 "do": "tap",
-"name": "x5-open",
+"name": "r9-open",
 "has": "Where the Light Begins",
 "type": "button",
 "settle": 2,
 "need": true,
-"group": "x5"
+"group": "r9"
 },
 {
 "do": "until",
 "label": "Crow",
-"name": "x5-column",
-"group": "x5"
+"name": "r9-column",
+"group": "r9"
 },
 {
 "do": "dragel",
@@ -184,125 +208,23 @@
 "ox": -71,
 "oy": 18,
 "dy": 0.12,
-"name": "x5-line",
+"name": "r9-line",
 "settle": 1.5,
-"group": "x5"
+"group": "r9"
 },
 {
 "do": "dragel",
 "has": "minds go?",
 "dy": -0.2,
-"name": "x5-marker",
+"name": "r9-marker",
 "settle": 1.5,
-"group": "x5"
+"group": "r9"
 },
 {
-"do": "walk",
-"name": "x5-rest",
-"max": 5,
-"group": "x5"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "x2-open",
-"has": "Human or Machine",
-"type": "button",
-"settle": 2,
-"need": true,
-"group": "x2"
-},
-{
-"do": "tap",
-"name": "x2-choice",
-"label": "Human",
-"type": "button",
-"group": "x2"
-},
-{
-"do": "tap",
-"name": "x2-reveal",
-"has": "Reveal",
-"type": "button",
-"settle": 2,
-"group": "x2"
-},
-{
-"do": "walk",
-"name": "x2-after",
-"max": 5,
-"group": "x2"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "x3-open",
-"has": "Grammar Trap",
-"type": "button",
-"settle": 2,
-"need": true,
-"group": "x3"
-},
-{
-"do": "walk",
-"name": "x3",
-"max": 7,
-"group": "x3"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "x4-open",
-"has": "Stitched Movie",
-"type": "button",
-"settle": 2,
-"need": true,
-"group": "x4"
-},
-{
-"do": "walk",
-"name": "x4",
-"max": 6,
-"group": "x4"
+"do": "shot",
+"name": "r9-after",
+"dump": true,
+"group": "r9"
 }
 ]
 }
