@@ -1190,6 +1190,7 @@ struct SiteWebView: UIViewRepresentable {
                 #endif
             case "restoredPosition", "passing":   // "passing": the chapter going by while the page moves
                 guard let progress = body["progress"] as? Double, progress.isFinite else { return }
+                if type == "passing" { parent.model.trace("contents passing \(body["headingId"] as? String ?? "none")") }
                 parent.onEvent(.restoredPosition(headingID: body["headingId"] as? String,
                                                  progress: min(1, max(0, progress))))
             case "place":

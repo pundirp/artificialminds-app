@@ -1,1 +1,1 @@
-run 4: the timeline as merged, and the nearest older tests
+run 5: Contents under a moving finger

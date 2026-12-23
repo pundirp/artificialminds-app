@@ -248,6 +248,28 @@ final class SecondWalkTests: XCTestCase {
         }
     }
 
+    /// One finger that moves for six seconds and never lets the page rest. The chapter it passes in the first second is
+    /// marked while the finger still moves; it used to be marked once the page had stopped.
+    func test3ContentsIsMarkedUnderAMovingFinger() throws {
+        try XCTSkipUnless(isPad, "Contents stands beside the page on an iPad")
+        launch("A-Salon-of-Witnesses/who-killed-aldous-finch.html")
+        jump("plodd-had-every-fact-in-the-case-and-no-case-at-all")
+        sleep(2)
+        XCTAssertEqual(marked(), "plodd-had-every-fact-in-the-case-and-no-case-at-all")
+        let from = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.62, dy: 0.2))
+        let begin = Date().timeIntervalSince1970
+        from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: 900)), withVelocity: 150, thenHoldForDuration: 1)
+        let end = Date().timeIntervalSince1970
+        let want = "contents passing a-clockmaker-is-dead"
+        let trace = app.staticTexts.matching(NSPredicate(format: "identifier ENDSWITH '-trace' AND label CONTAINS %@", want)).firstMatch
+        XCTAssertTrue(trace.waitForExistence(timeout: 5), "the chapter above was marked")
+        let line = trace.exists ? trace.label.components(separatedBy: "\n").first { $0.contains(want) } ?? "" : ""
+        let at = Double(line.split(separator: " ").first ?? "") ?? .infinity
+        say("3 finger moved \(end - begin) s, marked \(end - at) s before it was lifted: \(line)")
+        XCTAssertLessThan(at, end - 3, "marked while the finger was still moving")
+        XCTAssertEqual(marked(), "a-clockmaker-is-dead-and-his-own-clock-stopped-at-twenty-past-eight")
+    }
+
     // MARK: 6 and 10. The Canon's cards
 
     private static let cards = """
