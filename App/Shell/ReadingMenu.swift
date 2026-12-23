@@ -54,10 +54,16 @@ struct ReadingBar: View {
                 }.keyboardShortcut("f", modifiers: .command)
             }
             if let url {
-                icon("am-share", Words.share) {
+                // In the reader, the website's choices as a menu (the owner, 22 December 2026). On the tabs, the system's sheet.
+                if back != nil {
+                    ShareMenuIcon(heading: piece?.kind == .essay || piece?.kind == .gallery ? Words.shareArticle : "") {
+                        ShareTarget.make(model, url: url, title: piece?.title ?? model.coverPlan.title(for: url) ?? Words.appName,
+                                         picture: piece?.listPicture?.url)
+                    }.frame(width: 44, height: 44)
+                } else { icon("am-share", Words.share) {
                     ShareSheet.present(ShareTarget.make(model, url: url, title: piece?.title ?? model.coverPlan.title(for: url) ?? Words.appName,
                                                         picture: piece?.listPicture?.url), anchor: anchor)
-                }.onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { anchor = $0 }
+                }.onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { anchor = $0 } }
             }
             icon("am-menu", "Menu") { searching = false; menu = true }
 
