@@ -1,13 +1,13 @@
 {
-"made": "tools/gallery-from-site.py from the website's stillpoint/data.js (sha256 0ce332b890a58a11)",
+"made": "tools/gallery-from-site.py from the website's stillpoint/data.js (sha256 0685d57faebe9796)",
 "marks": {
 "eight-hundred-years-on-one-stone": {
 "mark": "#adafa7",
 "lbl": "d"
 },
-"what-lay-here": {
-"mark": "#5d584f",
-"lbl": "l"
+"where-the-music-sits": {
+"mark": "#afa9a7",
+"lbl": "d"
 },
 "held-up-to-the-window": {
 "mark": "#555149",
@@ -21,9 +21,9 @@
 "mark": "#b4b1ab",
 "lbl": "d"
 },
-"a-trace-of-earth": {
-"mark": "#555149",
-"lbl": "l"
+"the-rain-went-on": {
+"mark": "#a7afab",
+"lbl": "d"
 },
 "dyed-before-it-was-cloth": {
 "mark": "#555555",
@@ -69,9 +69,9 @@
 "mark": "#555149",
 "lbl": "l"
 },
-"interior-dimension": {
-"mark": "#a8a6a1",
-"lbl": "d"
+"the-weather-at-our-feet": {
+"mark": "#555549",
+"lbl": "l"
 },
 "every-door-it-has-been": {
 "mark": "#a9afa7",
@@ -121,8 +121,8 @@
 "mark": "#555349",
 "lbl": "l"
 },
-"the-wall-beneath-the-water": {
-"mark": "#a7aaaf",
+"all-the-rooms-at-once": {
+"mark": "#dedce2",
 "lbl": "d"
 },
 "what-the-linen-drank": {
@@ -145,8 +145,8 @@
 "mark": "#afaaa7",
 "lbl": "d"
 },
-"moment-water-lets-go": {
-"mark": "#aba9a5",
+"all-this-for-a-little-violet": {
+"mark": "#afa7ae",
 "lbl": "d"
 },
 "what-the-knot-was-holding": {
@@ -161,7 +161,7 @@
 "mark": "#afada7",
 "lbl": "d"
 },
-"the-dark-noon": {
+"a-little-further-into-august": {
 "mark": "#555249",
 "lbl": "l"
 },
@@ -173,9 +173,9 @@
 "mark": "#afada7",
 "lbl": "d"
 },
-"before-the-violet": {
-"mark": "#b8adb4",
-"lbl": "d"
+"two-kinds-of-air": {
+"mark": "#49554f",
+"lbl": "l"
 },
 "two-families-under-the-elms-bark": {
 "mark": "#555249",
@@ -197,8 +197,8 @@
 "mark": "#cdcbc3",
 "lbl": "d"
 },
-"nobodys-yet": {
-"mark": "#aaa7a2",
+"where-the-tide-keeps-its-violet": {
+"mark": "#dedce2",
 "lbl": "d"
 },
 "most-of-the-way-back-to-nothing": {
@@ -209,8 +209,8 @@
 "mark": "#495155",
 "lbl": "l"
 },
-"the-shadow-of-warm-air": {
-"mark": "#555049",
+"borrowed-blue": {
+"mark": "#554d49",
 "lbl": "l"
 },
 "warm-room": {
@@ -277,9 +277,9 @@
 "mark": "#afbbbc",
 "lbl": "d"
 },
-"all-one-line": {
-"mark": "#59544d",
-"lbl": "l"
+"the-table-after-everyone": {
+"mark": "#a7abaf",
+"lbl": "d"
 },
 "a-lifetime-of-mending": {
 "mark": "#625c53",
@@ -289,9 +289,9 @@
 "mark": "#3a3631",
 "lbl": "l"
 },
-"one-burr-and-the-thread-it-lets-go": {
-"mark": "#535049",
-"lbl": "l"
+"the-night-shift": {
+"mark": "#afada7",
+"lbl": "d"
 },
 "open-past-what-it-can-hold": {
 "mark": "#aeaba6",
@@ -305,8 +305,8 @@
 "mark": "#a7abaf",
 "lbl": "d"
 },
-"the-warm-face-turned-inward": {
-"mark": "#afaea7",
+"salt-keeps-the-shape": {
+"mark": "#afa7ab",
 "lbl": "d"
 },
 "one-came-undone": {
@@ -357,9 +357,9 @@
 "mark": "#afa8a7",
 "lbl": "d"
 },
-"the-brightest-place-was-in-its-shadow": {
-"mark": "#afaba7",
-"lbl": "d"
+"how-to-hold-a-river": {
+"mark": "#515549",
+"lbl": "l"
 },
 "each-kept-a-different-noon": {
 "mark": "#55514b",
