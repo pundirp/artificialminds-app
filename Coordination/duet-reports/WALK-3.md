@@ -174,6 +174,15 @@ A finger that slid over the cards or rested on them opened nothing, and the way 
 
 **For the other three, this is what the website shows** on an iPad: ["Continue reading" with four cards and "Load more"](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51434632395/round-1/ipad/031-site-continue.jpg), and [after "Load more"](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51434632395/round-1/ipad/037-site-loaded-1.jpg). The website's Home has no "Continue reading" in these pictures: [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51434632395/round-1/pro/039-site-home.jpg).
 
+## 6. What I could not check
+
+- **A real iPhone or iPad.** Everything here ran on simulators. Spotlight (step 11) and the grey half on an iPad need a try on a device.
+- **The places a share row leads to.** I did not press Email, WhatsApp, LinkedIn, X, Bluesky or Send a message, because they leave the app and the last one opens the live site.
+- **VoiceOver as a person hears it.** I read the names the app gives its controls. Nobody listened to them.
+- **Whether every movement stops with Reduce Motion on.** My pictures are stills.
+- **A change of pages inside a new build.** That needs two builds in a row.
+- **The run logs.** `Tests/pipeline/scan_log.py` can't run where I work, because the address that serves the logs is refused there. I read the logs through the pictures branch, where each round's log is kept without the machine's name or paths.
+
 ## Added earlier, for the third walk of 22 December: the three faults before any fix
 
 These pictures were made on `e556ef3`, before the fixes were merged. The branch `coord/candidate-1` that the second half of that walk waited for never came. Its three fixes went to `main`, and the parts above test them there.
