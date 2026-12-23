@@ -1,0 +1,44 @@
+import XCTest
+
+final class SearchTests: FingerCase {
+    /// A word is typed, a result opens the article with the result's own line on the screen, and a swipe back returns to
+    /// the same results.
+    func testAResultOpensAtItsLineAndComesBackToTheResults() {
+        launch()
+        let field = search(for: "watermark")
+        pressSearchKey()
+        goes(app.keyboards.firstMatch, "the keyboard, after its Search key")
+        let rows = app.buttons.matching(identifier: "search-row")
+        let row = rows.firstMatch
+        appears(row, "a result for 'watermark'")
+        let around = app.scrollViews.containing(.button, identifier: "search-row").firstMatch
+        let list = around.exists ? around.frame.intersection(window) : readable
+        bring(row, "the first result", in: list)
+        let result = row.label, stood = atRest(row), count = rows.count
+        say("\(count) results made, the first: '\(result.prefix(100))'")
+        tap(row, "the first result")
+        articleShown("the article of the result")
+        until("the result's own line is on the screen: '\(result.prefix(80))'", within: 12) {
+            pageWordsInSight().contains { Self.wordsInCommon($0.label, result) >= 5 }
+        }
+        goBack()
+        goes(app.readerLogo, "the article, after a swipe back")
+        XCTAssertEqual(field.value as? String, "watermark", "the search still holds the word")
+        appears(row, "the results, after a swipe back")
+        XCTAssertEqual(row.label, result, "the first result is the same")
+        XCTAssertEqual(atRest(row).minY, stood.minY, accuracy: 2, "and stands where it stood")
+    }
+
+    /// The longest run of words that two texts share.
+    static func wordsInCommon(_ a: String, _ b: String) -> Int {
+        func split(_ s: String) -> [String] { s.lowercased().components(separatedBy: CharacterSet.alphanumerics.inverted).filter { !$0.isEmpty } }
+        let x = split(a), y = split(b)
+        var best = 0, row = [Int](repeating: 0, count: y.count + 1)
+        for word in x {
+            var next = [Int](repeating: 0, count: y.count + 1)
+            for (j, other) in y.enumerated() where other == word { next[j + 1] = row[j] + 1; best = max(best, row[j] + 1) }
+            row = next
+        }
+        return best
+    }
+}

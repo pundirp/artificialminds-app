@@ -45,7 +45,7 @@ def check():
         require(flags == ["OTHER_SWIFT_FLAGS = $(inherited) -D AM_ISOLATED_REGRESSION" + extra], variant)
     skipped = []
     forbidden = (
-        "UIApplication.shared.open(", "openURL(", "URLSessionHTTPClient()", "UIPasteboard.",
+        "UIApplication.shared.open(", "openURL(", "URLSessionHTTPClient()", "URLSession.shared", "URLSession(", "UIPasteboard.",
         "UIActivityViewController(", ".userActivity(", "PHPhotoLibrary.", "spotlight.update(",
         "app.open(", "XCUIApplication(bundleIdentifier: \"com.apple.Spotlight\")",
     )

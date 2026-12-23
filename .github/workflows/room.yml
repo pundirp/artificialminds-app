@@ -1,0 +1,24 @@
+# When a merge gate starts, a full run gives up one of its two places on the owner's Mac (Tests/README.md, "Who goes first").
+#
+# The full run's spare job is in the group owners-mac-spare. This job joins that group and ends what runs in it. It is a
+# workflow of its own because two gates that start together end each other's: inside gate.yml that made a gate red for
+# nothing (runs 51352879998 and 51352886167). It fetches no code, runs none of a branch, and has no rights at all.
+name: Room on the Mac
+
+on:
+  workflow_run:
+    workflows: [Merge gate]
+    types: [requested]
+
+permissions: {}
+
+jobs:
+  room:
+    name: Room for the gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    concurrency:
+      group: owners-mac-spare
+      cancel-in-progress: true
+    steps:
+      - run: echo "A full run gives up one of its two places on the Mac"

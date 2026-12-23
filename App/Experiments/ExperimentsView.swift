@@ -71,6 +71,7 @@ struct ExperimentsView: View {
                                     .buttonStyle(.plain)
                                     .id(card)
                                     .accessibilityLabel(Text("\(i + 1). \(e.title)" + (e.subtitle.map { ". \($0)" } ?? "")))   // the line too (S-19)
+                                    .accessibilityIdentifier("experiment-" + e.id)
                                 }
                             }
                         }

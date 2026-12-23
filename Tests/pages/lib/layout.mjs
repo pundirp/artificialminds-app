@@ -1,0 +1,167 @@
+// What layout-widths.mjs and layout-text-sizes.mjs share. Every page of the bundle opens in WebKit with the app's own
+// layer on it and its rectangles are measured (measure.js); no pictures are compared.
+//   plan.windows     the windows a page is opened in
+//   plan.live        true: opened at the page's own size, then set to the largest size on the open page, as Settings
+//                    does it. false: opened afresh at every size Settings offers, as a reader who has chosen one sees it.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { heldBack, launch, open, setText, site } from './harness.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const MEASURE = fs.readFileSync(path.join(HERE, 'measure.js'), 'utf8');
+const percent = (f) => Math.round(f * 100) + '%';
+
+export async function layout(check, plan, { root, out, only }) {
+  const started = Date.now(), s = site(root), offered = s.layer.sizes, { windows, live } = plan;
+  const factors = live ? [1, offered[offered.length - 1]] : offered;
+  const pages = only ? s.pages.filter((p) => only.includes(p.id)) : s.pages;
+  if (only && pages.length !== only.length) throw new Error('--pages names a page that is not in the bundle. It has: ' + s.pages.map((p) => p.id).join(', '));
+  // The app's layer is read before the browser starts: if a part of it cannot be found, the check says so once.
+  for (const p of pages) p.kind === 'experiment' ? s.layer.experiment : (s.layer.essay, s.layer.next);
+  // The longest pages first, so that no worker is left alone with one at the end.
+  const weight = (p) => fs.statSync(path.join(root, s.files[p.url])).size;
+  const jobs = [...pages].sort((a, b) => weight(b) - weight(a)).flatMap((page) => windows.map((window) => ({ page, window })));
+  const planned = jobs.length * factors.length, faults = [], seconds = {};
+  let measured = 0, texts = 0;
+  const known = JSON.parse(fs.readFileSync(path.join(HERE, '../known-faults.json'), 'utf8')).filter((k) => k.check === check);
+  fs.mkdirSync(out, { recursive: true });
+  const shot = new Set();
+
+  async function look(o, page, window, factor, base) {
+    const r = await o.page.evaluate(MEASURE);
+    if (!r.texts) r.faults.push({ kind: 'EMPTY', where: 'the page', words: 'no words were drawn', by: 0 });
+    for (const n of o.notes.splice(0)) r.faults.push({ kind: n.split(' ')[0], where: 'the page', words: n.slice(n.indexOf(' ') + 1), by: 0 });
+    // A drawing's labels stand on places set for the site's own letters, so they never grow with the text.
+    if (base) r.labels.forEach(([words, size, where], i) => {
+      if (base[i] && base[i][0] === words && base[i][1] && size > base[i][1] + .12) r.faults.push({ kind: 'GREW', where, words, by: Math.round((size - base[i][1]) * 10) / 10 });
+    });
+    if (page.at.endsWith('/c01-mirror-search.html')) {
+      const b = await o.page.evaluate(() => {
+        const e = document.querySelector('#p-intro.on #begin'), q = e && e.getBoundingClientRect();
+        return q ? { top: q.top, over: q.bottom - innerHeight, hit: e.contains(document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2)) } : null;
+      });
+      if (!b) r.faults.push({ kind: 'BEGIN', where: '#begin', words: 'the Begin button is not on the page', by: 0 });
+      else if (b.top < 0 || b.over > 1 || !b.hit) r.faults.push({ kind: 'BEGIN', where: '#begin', words: 'Begin cannot be pressed without a scroll', by: Math.round(b.over) });
+    }
+    for (const f of r.faults) {
+      const entry = { page: page.id, window: window.name, width: window.width, factor, ...f };
+      faults.push(entry);
+      const key = page.id + f.kind + f.where;
+      if (f.box && !shot.has(key) && shot.size < 60) { shot.add(key); entry.shot = await picture(o.page, page, window, factor, f, shot.size); }
+    }
+    measured++; texts += r.texts;
+    return r.labels;
+  }
+
+  // A picture of the fault with the words' box drawn in red.
+  async function picture(p, page, window, factor, f, n) {
+    const file = `${check}-${String(n).padStart(2, '0')}-${page.id}-${window.width}-${percent(factor).slice(0, -1)}-${f.kind}.png`;
+    await p.evaluate(([x, y, w, h]) => {
+      const d = document.createElement('div');
+      d.id = 'page-test-mark'; d.style.cssText = `position:absolute;left:${x - 2}px;top:${y - 2}px;width:${w}px;height:${h}px;outline:2px solid #d00;z-index:2147483647;pointer-events:none`;
+      document.documentElement.append(d); scrollTo(0, Math.max(0, y - innerHeight / 2));
+    }, f.box);
+    await p.screenshot({ path: path.join(out, file) });
+    await p.evaluate(() => { document.getElementById('page-test-mark').remove(); scrollTo(0, 0); });
+    return file;
+  }
+
+  async function work(browser) {
+    for (let job; (job = jobs.shift());) {
+      const { page, window } = job, t = Date.now();
+      let base = null, motion = 'reduce';
+      // A known UNSTEADY page rests at a chance layout under Reduce Motion, so its faults there come and go. The cause is
+      // the same in every run: it is looked for under Reduce Motion, and the layout of that window is then measured with
+      // ordinary motion. When the cause is gone, the row fails the check, and without the row the window is as all others.
+      const unsteady = known.find((k) => k.kind === 'UNSTEADY' && k.page === page.id && k.width === window.width);
+      if (unsteady) {
+        let o = null;
+        try {
+          o = await open(browser, s, page, window, 1);
+          const by = await heldBack(o, unsteady.where);
+          if (by < 0) throw new Error('the page has no ' + unsteady.where);
+          if (by > 0) faults.push({ page: page.id, window: window.name, width: window.width, factor: 1, kind: 'UNSTEADY', where: unsteady.where, words: unsteady.words, by });
+          motion = 'no-preference';
+        } catch (e) {
+          faults.push({ page: page.id, window: window.name, width: window.width, factor: 1, kind: 'FAILED', where: 'the page', words: String(e.message).split('\n')[0].slice(0, 300), by: 0 });
+        } finally { if (o) await o.close(); }
+      }
+      for (const factor of factors) {
+        let o = null;
+        try {
+          o = await open(browser, s, page, window, factor, motion);
+          const labels = await look(o, page, window, factor, base);
+          if (factor === 1) base = labels;
+          if (live) {        // the larger size on the open page, as Settings changes it
+            await setText(o, page, factors[1]);
+            await look(o, page, window, factors[1], base);
+            break;
+          }
+        } catch (e) {
+          faults.push({ page: page.id, window: window.name, width: window.width, factor, kind: 'FAILED', where: 'the page', words: String(e.message).split('\n')[0].slice(0, 300), by: 0 });
+          if (live) break;
+        } finally { if (o) await o.close(); }
+      }
+      seconds[page.id] = (seconds[page.id] || 0) + (Date.now() - t) / 1000;
+    }
+  }
+
+  const workers = Math.max(1, Math.min(4, os.availableParallelism())), browser = await launch();
+  try { await Promise.all(Array.from({ length: workers }, () => work(browser))); } finally { await browser.close(); }
+
+  // One line for one kind of fault in one part of a page, with its windows and sizes, its worst number and an example.
+  const groups = new Map();
+  // Faults that known-faults.json already holds are printed as KNOWN and do not fail the check: the same words in the same
+  // part of the same page, at a width and a text size the row names, and no worse than its number there ("by": points, or
+  // lines for a broken word). A row answers for one fault at each size, so a second one like it is new. One that is cured
+  // fails the check, so that its row goes.
+  const SLACK = 1.5;      // points a known fault may grow: the same machine measures the same, another one may round
+  const same = (k, f) => k.page === f.page && k.kind === f.kind && k.where === f.where && k.words === f.words && k.width === f.width && String(f.factor) in k.by && f.by <= k.by[f.factor] + (k.kind === 'BROKEN' ? 0 : SLACK);
+  const old = new Map();
+  for (const f of faults) {
+    const k = known.find((x) => same(x, f) && !(old.get(x) || new Set()).has(f.factor)), group = [f.page, f.kind, f.where.split(' > ')[0]].join('|');
+    if (k) { old.set(k, (old.get(k) || new Set()).add(f.factor)); continue; }
+    const g = groups.get(group) || { ...f, at: new Set(), all: new Set() };
+    if (f.by > g.by) Object.assign(g, { where: f.where, words: f.words, by: f.by, shot: f.shot || g.shot });
+    g.at.add(`${f.width} pt ${percent(f.factor)}`); g.all.add(f.where + f.words); g.shot = g.shot || f.shot; groups.set(group, g);
+  }
+  const order = Object.keys(SAYS), ranked = [...groups.values()].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
+  const lines = ranked.slice(0, 40).map((g) => {
+    const at = [...g.at];
+    return `FAULT ${g.page}: ${SAYS[g.kind](g)} [${g.kind} ${g.where} "${g.words}"${g.all.size > 1 ? ` and ${g.all.size - 1} more there` : ''}] at ${at.slice(0, 6).join(', ')}${at.length > 6 ? ` and ${at.length - 6} more` : ''}${g.shot ? ' (' + g.shot + ')' : ''}`;
+  });
+  if (ranked.length > 40) lines.push(`FAULT and ${ranked.length - 40} more; all of them are in ${check}.json`);
+  for (const k of known) {
+    if (!/^\d{4}-\d\d-\d\d$/.test(k.date || '') || !k.seen || !Object.values(k.by || {}).length || Object.values(k.by).some((x) => typeof x !== 'number')) lines.push(`FAULT known-faults.json: the row of ${k.page} [${k.kind} ${k.where} "${k.words}"] needs its date, where it was seen and its size in points`);
+    if (!pages.some((p) => p.id === k.page)) { if (!only) lines.push(`FAULT known-faults.json names the page ${k.page}, which is not in the bundle`); continue; }
+    const seen = old.get(k), sizes = Object.keys(k.by).map(Number), gone = sizes.filter((f) => !seen || !seen.has(f));
+    if (gone.length) lines.push(`FAULT ${k.page}: the known fault [${k.kind} ${k.where} "${k.words}"] is not there at ${k.width} pt ${gone.map(percent).join(', ')}. It is cured or it has grown: if it is cured, take it out of known-faults.json.`);
+    else lines.unshift(`KNOWN ${k.page}: ${k.says} [${k.kind} ${k.where} "${k.words}"] at ${k.width} pt ${sizes.map((f) => `${percent(f)} by ${k.by[f]}`).join(', ')}. Since ${k.date}, ${k.seen}`);
+  }
+  if (measured < planned) lines.push(`FAULT ${planned - measured} of ${planned} measurements were not made; the reasons stand above.`);
+  fs.writeFileSync(path.join(out, check + '.json'), JSON.stringify({ check, planned, measured, texts, seconds, faults }, null, 1));
+  return {
+    ok: !lines.some((l) => l.startsWith('FAULT')), lines,
+    summary: `${pages.length} pages${only ? ' (a part, chosen by hand)' : ''}, ${windows.length} windows (${windows.map((w) => w.width).join(', ')}), text ${factors.map(percent).join(', ')}: ${measured} of ${planned} measured, ${texts} pieces of text, ${groups.size} places with a fault, ${old.size} known, ${Math.round((Date.now() - started) / 1000)} s with ${workers} at a time`,
+  };
+}
+
+const SAYS = {
+  SIDEWAYS: (g) => `a part of the page runs ${g.by} points past the side of the window`,
+  OFFSCREEN: (g) => `words run ${g.by} points past the side of the window`,
+  BOX: (g) => `a control or table stands ${g.by} points past the side of the window`,
+  CUT: (g) => `words are cut by ${g.by} points`,
+  OVER: (g) => `words are printed over other words, ${g.by} points of them`,
+  BROKEN: (g) => `a word is broken over ${g.by} lines`,
+  SPILL: (g) => `words run ${g.by} points out of their button`,
+  GREW: (g) => `a drawing's label grew by ${g.by} points`,
+  BEGIN: () => 'the first button is out of reach',
+  EMPTY: () => 'nothing is drawn',
+  MISSING: () => 'a file the page asks for is not in the bundle',
+  SCRIPT: () => 'a script stopped with an error',
+  UNSTEADY: (g) => `under Reduce Motion a new height is held back by ${g.by} points, so the layout comes to rest by chance`,
+  RESTLESS: () => 'the layout never came to rest',
+  FAILED: () => 'could not be measured',
+};

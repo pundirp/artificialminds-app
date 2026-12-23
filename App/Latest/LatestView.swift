@@ -186,6 +186,7 @@ struct LatestRow: View {
         .buttonStyle(.plain)
         .opacity(setBack ? Availability.setBackOpacity : 1)
         .accessibilityHint(setBack ? Text(Words.needsConnection) : Text(""))
+        .accessibilityIdentifier("latest-" + row.piece.id)
         .task(id: model.online) { kept = await model.isKept(row.piece) }
     }
 
