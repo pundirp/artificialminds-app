@@ -1083,3 +1083,14 @@ The owner reversed the 1.0 decision of sitting 14 (Task 4, "1.0 shows the pages 
 - A download that does not match its hash never replaces a copy on the device (Fetcher). A file that removes more than half the shown pieces at once is refused (`IndexError.tooManyRemoved`).
 - For the site's publish step: `Contract/SITE-SIDE.md`, `tools/check-pages.py` (with `tools/page-hooks.json`), and `am-index-check` (AMCore's `SiteCheck`, the app's own decoder).
 - Proof: `FollowTheSiteTests` and `SiteCheckTests` (AMCore, Linux); `FollowTheSiteUITests` against a local test server (`Testing/follow-site/`, Debug switch `-uiTestingSiteAt <port>`), run on the owner's Mac.
+
+## The pages of 22 December 2026 (site commit c860028)
+
+The bundle was refreshed on 23 December from the live site. That day's site differs in more than its words, so the tools and the reader learned five things:
+- One bar over every page (`header.am-band`, `nav#am-mini`) and the site's Continue reading (`nav.cr`) are hidden by `Contract/reader.css`; an experiment, which has no reader.css, by `tidyTop` in `reader.js`.
+- The site's script folds the headings marked `data-apx2-part`. `reader.js` takes that mark off while the page is parsed, so the appendix stays open.
+- Five essays lost their Further reading. `tools/sync-index-words.py SITE_DIR --structure` takes such a change of the appendix lists from the site map; without the flag it stops, as before. It reads the site map's named groups.
+- The site names the menu drawings by the article's number (`p1` to `p12`), the app asks by the piece's id. `tools/bundle-pages.py` and `tools/bundle-cards.py` keep each drawing under the address the app asks for. Before `app.json` lists these files, `App/Support/SiteCards.swift` must ask by number.
+- The site's search index has the numbers 1 to 12 itself, so it is bundled byte for byte.
+
+Order, on one copy of the site: copy `search-index.json`, `gallery-from-site.py`, `bundle-files.py`, `bundle-pages.py`, `bundle-cards.py`, `sync-index-words.py`, then `check-pages.py Pages --index Starter/app.json --baseline tools/page-hooks.json`.
