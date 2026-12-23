@@ -92,7 +92,7 @@ struct MenuCards: View {
 }
 
 /// The website's measures for these cards, on a phone (its page up to 560 points wide) and on a wide list, and how many
-/// cards stand in a row: as many as fit at the website's width, and fewer where the longest word of a title would break.
+/// cards stand in a row: as many as fit at the website's width (three on an iPad's sheet), and fewer where the longest word of a title would break.
 @MainActor
 struct MenuCardLook {
     var wide: Bool
@@ -115,7 +115,7 @@ struct MenuCardLook {
         let longest = titles.flatMap { $0.split(separator: " ") }
             .map { (String($0) as NSString).size(withAttributes: [.font: font]).width }.max() ?? 0
         let need = longest * (UIAccessibility.isBoldTextEnabled ? 1.12 : 1.02)
-        var n = wide ? max(2, Int((width + gap) / (190 + gap))) : 2
+        var n = wide ? max(2, Int((width + gap) / (165 + gap))) : 2
         func words(_ n: Int) -> CGFloat { (width - CGFloat(n - 1) * gap) / CGFloat(n) - 2 * side - numberWidth - columnGap }
         while n > 1, words(n) < need { n -= 1 }
         columns = n

@@ -190,8 +190,10 @@ final class SeamFixTests: XCTestCase {
         menu()
         for id in ["tile-3", "tile-4"] {
             let r = app.buttons[id].firstMatch.frame
-            for (from, to) in [(10.0, 0.7), (150, 0.9), (200, 0.1)] as [(CGFloat, CGFloat)] {
-                drag(r.minX + from, r.midY, r.minX + r.width * to, r.midY)
+            // From the card's left, middle and right part, 140 points towards the side that has room.
+            for part in [0.08, 0.5, 0.92] as [CGFloat] {
+                let from = r.minX + r.width * part
+                drag(from, r.midY, from + (from + 150 < menuList.maxX ? 140 : -140), r.midY)
                 let ok = settings.exists
                 say("Menu, \(id) sideways from \(Int(from)): \(ok ? "nothing opened" : "OPENED")")
                 XCTAssertTrue(ok, "Menu: a sideways finger opens nothing")

@@ -322,12 +322,13 @@ final class HomeCardMenuTests: XCTestCase {
 
     /// At every text size no word of a title is broken: the longest one fits beside its number.
     func testNoWordBreaksAtLargeText() {
-        for (category, body) in [("XXXL", 23.0), ("AccessibilityM", 28), ("AccessibilityXXXL", 53)] {
+        for category in ["XXXL", "AccessibilityM", "AccessibilityXXXL"] {
             launch(category: category)
             menu()
             shot("menu-\(category)")
             let one = app.buttons["tile-1"].firstMatch.frame, two = app.buttons["tile-2a"].firstMatch.frame, list = app.textFields.firstMatch.frame
-            let rem = isPad ? 19.0 : 17, scale = body / 17
+            let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(rawValue: "UICTContentSizeCategory" + category))
+            let rem = isPad ? 19.0 : 17, scale = UIFontMetrics(forTextStyle: .body).scaledValue(for: 100, compatibleWith: traits) / 100
             let font = UIFont(name: "Iowan Old Style", size: rem * 0.82 * scale)!
             let word = ("Transformer" as NSString).size(withAttributes: [.font: font]).width
             let room = one.width - 2 * (isPad ? 7.5 : 5) - rem * (isPad ? 1.55 : 1.4) * scale
