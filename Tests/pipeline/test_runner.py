@@ -50,7 +50,7 @@ class Runner(unittest.TestCase):
             with open(os.path.join(self.root, "Tests", "pipeline", name), "w") as f:
                 json.dump(what, f)
         with open(os.path.join(self.root, "Tests", "pipeline", f"required-{level}.json"), "w") as f:
-            json.dump({"budget_seconds": levels[level].get("budget_seconds"), "flaky_limit": levels[level].get("flaky_limit"),
+            json.dump({"budget_seconds": levels[level].get("budget_seconds"), **{k: levels[level].get(k) for k in ("flaky_limit", "budget_for")},
                        "rows": required or {r.get("id"): 1 for r in rows} or {"a": 1}}, f)
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
@@ -438,10 +438,17 @@ class Runner(unittest.TestCase):
         self.assertEqual(self.run_level([row("a"), moved], required={"a": 1, "b": 1})[0], 1)
 
     def test_a_required_row_that_is_gone_fails_the_join(self):
-        with mock.patch.object(runner, "load_required", return_value=({"a": 1, "b": 1}, 300, None)):
+        with mock.patch.object(runner, "load_required", return_value=({"a": 1, "b": 1}, {"budget_seconds": 300})):
             status, out = self.join([row("a")], [[self.result("a")]])
         self.assertEqual(status, 1)
         self.assertIn("b: the quick check must hold this row", out)
+
+    def test_what_the_budget_counts_for_is_pinned(self):
+        for level in runner.PINNED:             # the repository's own files, with the setting taken out of the register
+            reg, required = runner.load_register(runner.ROOT), runner.load_required(runner.ROOT, level)
+            self.assertEqual(runner.required_faults(reg, *required, level), [])
+            del reg["levels"][level]["budget_for"]
+            self.assertEqual(runner.required_faults(reg, *required, level), [f"the register's budget_for for {level} is None, not the required each job"])
 
     def test_a_check_that_reports_a_fault_and_ends_well(self):
         for line in ("ERROR: one was wrong", "FAIL one"):

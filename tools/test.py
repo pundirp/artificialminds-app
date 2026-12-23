@@ -95,17 +95,18 @@ def register_faults(reg):
     return faults
 
 
+LIMITS = ("budget_seconds", "budget_for", "flaky_limit")
 PINNED = ("quick", "gate")       # the levels whose rows are pinned in Tests/pipeline/required-<level>.json
 
 
 def load_required(root, level="quick"):
-    """What a level must hold, by Tests/pipeline/required-<level>.json: ({id: least amount}, budget, flaky limit)."""
+    """What a level must hold, by Tests/pipeline/required-<level>.json: ({id: least amount}, {the level's limits})."""
     try:
         with open(os.path.join(root, "Tests", "pipeline", f"required-{level}.json"), encoding="utf-8") as f:
             d = json.load(f)
         if not d["rows"]:
             raise ValueError("it holds no row")
-        return d["rows"], d["budget_seconds"], d.get("flaky_limit")
+        return d["rows"], {"budget_seconds": d["budget_seconds"], **{k: d.get(k) for k in LIMITS if k != "budget_seconds"}}
     except (OSError, ValueError, KeyError) as e:
         raise Bad(f"Tests/pipeline/required-{level}.json cannot be read: {e}")
 
@@ -115,7 +116,7 @@ def amount(row):
     return len(row["devices"]) if row.get("kind") == "screen" else row.get("expect_tests") or row.get("at_least", 1)
 
 
-def required_faults(reg, required, budget, level="quick", flaky_limit=None):
+def required_faults(reg, required, limits, level="quick"):
     """Where a level in the register and its required list differ. The rule checker asks the same."""
     rows, faults = {r["id"]: r for r in reg["rows"] if level in r["levels"]}, []
     for id, least in required.items():
@@ -125,10 +126,8 @@ def required_faults(reg, required, budget, level="quick", flaky_limit=None):
         elif amount(row) < least:
             faults.append(f"{id}: it must show at least {least}, the register asks for less")
     faults += [f"{id}: a {level} row that is not in required-{level}.json: add it" for id in rows if id not in required]
-    if reg["levels"][level].get("flaky_limit") != flaky_limit:
-        faults.append(f"the register's flaky_limit for {level} is not the required {flaky_limit}")
-    if reg["levels"][level].get("budget_seconds") != budget:
-        faults.append(f"the register's budget for {level} is not the required {budget} seconds")
+    faults += [f"the register's {k} for {level} is {reg['levels'][level].get(k)}, not the required {limits.get(k)}{' seconds' if k == 'budget_seconds' else ''}" for k in LIMITS
+               if reg["levels"][level].get(k) != limits.get(k)]
     return faults
 
 
@@ -520,8 +519,7 @@ def level_command(a, root):
     # The unit jobs name their rows and leave this to the job that joins them.
     lost = []
     if a.command in PINNED and not a.only:
-        rows_, budget_, flaky_ = load_required(root, a.command)
-        lost = required_faults(reg, rows_, budget_, a.command, flaky_)
+        lost = required_faults(reg, *load_required(root, a.command), a.command)
     if a.screen_lists:
         return screen_lists(rows, os.path.abspath(a.screen_lists))
     if a.combine:

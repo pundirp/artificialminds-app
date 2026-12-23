@@ -6,7 +6,8 @@
 
 testPublishedPrivacyAVIF... is written for macOS alone, and testTheStoreIsExcludedFromBackup skips itself on Linux. Each
 has a row in the gate that asks for its own "passed" line. The program prints the result of each test and the errors,
-filtered. All that Swift writes stays in this copy of the repository.
+filtered. Swift builds inside this copy of the repository. The tests make folders in the system's temporary
+folder, and each removes its own: test_gate_tools.py holds them to that.
 """
 import os
 import re

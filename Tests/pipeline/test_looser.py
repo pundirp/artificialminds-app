@@ -143,6 +143,145 @@ class Looser(unittest.TestCase):
         for words in ("ci.yml is gone", "LOST WITH IT, until 2026-12-30", "349 older screen tests in 62 classes", "no longer run on an iPhone simulator"):
             self.assertIn(words, line[0])
 
+    # one check, put where it may never run: the old line stands there still, word for word
+    LAST = '        XCTAssertEqual(now.midY, stood.midY, accuracy: 12, "the article comes back at the same point")\n'
+
+    def behind(self, before, after, *words):
+        t = Changed()
+        t.swap(LINKS, self.LAST, before + self.LAST + after)
+        self.assertListed(t, "testALinkToAnotherEssayComesBackToTheSamePoint: 1 CHECK(S) MAY NOT RUN NOW: XCTAssertEqual(now.midY, stood.midY", *words)
+
+    def test_a_check_behind_a_condition(self):
+        self.behind("        if stood.midY > 99 {\n", "        }\n", "Now inside: if stood.midY > 99 {. Before: no block", "In: if stood.midY > 99 {")
+        # the same with a check of its own beside it, and on one line: both kept it out of the list
+        self.behind("        if stood.midY > 99 { XCTAssertTrue(link.exists, what)\n", "        }\n", "In: if stood.midY > 99 { XCTAssertTrue(link.exists, what)")
+        t = Changed()
+        t.swap(LINKS, self.LAST, "        if stood.midY > 99 { " + self.LAST.strip() + " }\n")
+        self.assertListed(t, "It is: if stood.midY > 99 { XCTAssertEqual(now.midY")
+
+    def test_a_check_in_a_loop_that_may_not_turn(self):
+        self.behind("        for _ in app.alerts.allElements {\n", "        }\n", "Now inside: for _ in app.alerts.allElements {")
+
+    def test_a_check_in_a_closure_that_nobody_calls(self):
+        self.behind("        let later = {\n", "        }\n", "Now inside: let later = {", "In: let later = {")
+        self.behind("        func later() {\n", "        }\n", "Now inside: func later() {")
+
+    def test_a_check_behind_a_compiler_switch(self):
+        self.behind("        #if NEVER\n", "        #endif\n", "Now inside: #if NEVER", "an #if is new")
+
+    def test_a_check_below_a_guard_that_leaves(self):
+        for new in ("        guard stood.midY > 99 else { return }\n", "        guard stood.midY > 99 else {\n            return\n        }\n"):
+            t = Changed()
+            t.swap(LINKS, self.LAST, new + self.LAST)
+            self.assertListed(t, "a return is new", "THE 1 LINE(S) WITH A CHECK BELOW IT MAY NOT RUN", "guard stood.midY > 99 else {")
+
+    def test_a_bracket_that_moves(self):
+        # Not one line is new and none is gone: the end of a block moved below the check.
+        path, body = "UITests/Behaviours/XTests.swift", "    func testX() {\n        launch()\n        if isPad {\n            goBack()\n%s        }\n%s    }\n"
+        check = '        XCTAssertTrue(link.exists, "x")\n'
+        before, after = Changed(), Changed()
+        before.new[path] = "final class XTests: FingerCase {\n" + body % ("", check) + "}\n"
+        after.new[path] = "final class XTests: FingerCase {\n" + body % (check, "") + "}\n"
+        found = looser.looser(before, after)
+        self.assertEqual(len(found), 1, found)
+        self.assertIn('1 CHECK(S) MAY NOT RUN NOW: XCTAssertTrue(link.exists, "x"). Now inside: if isPad {. Before: no block', found[0])
+
+    def test_another_condition_for_the_same_check(self):
+        path, text = "UITests/Behaviours/XTests.swift", "final class XTests: FingerCase {\n    func testX() {\n        if a {\n            XCTAssertTrue(b)\n        }\n    }\n}\n"
+        before, after = Changed(), Changed()
+        before.new[path], after.new[path] = text, text.replace("if a", "if a && c")
+        self.assertIn("1 CHECK(S) MAY NOT RUN NOW: XCTAssertTrue(b). Now inside: if a && c {. Before: if a {", "\n".join(looser.looser(before, after)))
+
+    def test_a_check_that_brings_something_along(self):
+        for new in ("appears(link, what); launch()", "until(what) { startAgain() }", 'typeWords("x", into: link)'):
+            with self.subTest(new):
+                t = Changed()
+                t.swap(LINKS, self.LAST, f"        {new}\n" + self.LAST)
+                self.assertListed(t, f"its other lines changed, 0 out, 1 in: read it. Out: none. In: {new}", lines=1)
+
+    def test_a_page_script_inside_a_test(self):
+        t = Changed()
+        t.swap(LINKS, "if (!a) return '';", "return '';")
+        self.assertListed(t, "THE PAGE SCRIPT OR LONG TEXT IN IT CHANGED, 1 out, 1 in: read it. Out: if (!a) return '';. In: return '';", lines=1)
+        t = Changed()                   # a bracket of the script alone
+        t.swap(LINKS, "              return JSON.stringify({ local: a.href });\n", "              }\n              return JSON.stringify({ local: a.href });\n")
+        self.assertListed(t, "THE PAGE SCRIPT OR LONG TEXT IN IT CHANGED, 0 out, 1 in", lines=1)
+
+    def test_text_that_looks_like_a_comment_and_the_end_of_a_long_line(self):
+        path, text = "UITests/Behaviours/XTests.swift", 'final class XTests: FingerCase {\n    func testX() {\n        XCTAssertEqual(a, "one // two")\n    }\n}\n'
+        before, after = Changed(), Changed()
+        before.new[path], after.new[path] = text, text.replace("two", "three")
+        self.assertIn('It was: XCTAssertEqual(a, "one // two") It is: XCTAssertEqual(a, "one // three")', "\n".join(looser.looser(before, after)))
+        long = text.replace("one // two", "x" * 200 + " end")
+        before.new[path], after.new[path] = long, long.replace(" end", " another")
+        self.assertRegex("\n".join(looser.looser(before, after)), r'It was: \.\.\.x+ end"\) It is: \.\.\.x+ another"\)')
+
+    def test_a_new_function_in_the_place_of_one_that_tests_use(self):
+        for new, name in (("private func XCTAssertEqual(_ a: CGFloat, _ b: CGFloat, accuracy: CGFloat, _ s: String) {}\n", "XCTAssertEqual"),
+                          ("extension LinksTests { func atRest(_ e: XCUIElement) -> CGRect { .zero } }\n", "atRest"),
+                          ("extension LinksTests {\n    override func setUp() {}\n}\n", "setUp")):
+            with self.subTest(name):
+                t = Changed()
+                t.new[LINKS] = t.read(LINKS) + new
+                self.assertListed(t, f"a new function {name} takes the place of one that tests use already")
+
+    def test_a_switch_around_a_whole_test(self):
+        t = Changed()
+        t.swap(HOME, "import XCTest\n", "import XCTest\n#if NEVER\n")
+        t.new[HOME] += "#endif\n"
+        self.assertListed(t, "HomeTests.swift: lines outside its functions changed, 0 out, 2 in: read it. Out: none. In: #if NEVER | #endif", lines=1)
+
+    def test_a_self_test_behind_a_condition(self):
+        path = "Tests/pipeline/test_words.py"
+        text = "class A(unittest.TestCase):\n    def test_x(self):\n        a = 1\n        self.assertEqual(a, 1)\n"
+        for new, words in ((text.replace("        self", "        if a > 1:\n            self"), "In: if a > 1: | self.assertEqual(a, 1)"),
+                           (text.replace("a = 1", "a = 1\n        return"), "In: return"),
+                           (text.replace("    def", '    @unittest.skip("x")\n    def'), 'In: @unittest.skip("x")'),
+                           (text + "\n    def assertEqual(self, a, b):\n        pass\n", "a new function assertEqual takes the place")):
+            with self.subTest(words):
+                before, after = Changed(), Changed()
+                before.new[path], after.new[path] = text, new
+                self.assertIn(words, "\n".join(looser.looser(before, after)))
+        before.new[path], after.new[path] = text, text + "        self.assertTrue(a)\n"
+        self.assertEqual(looser.looser(before, after), [])
+
+    # the dated list of what is accepted for now
+    LOSSES = {"losses": [{"gone": "x.yml", "until": "2026-12-30", "lost": ["the first thing", "the second"]}]}
+
+    def losses(self, change):
+        """The list when the list of losses above is changed."""
+        before, after = Changed(), Changed()
+        before.new[looser.ACCEPTED] = after.new[looser.ACCEPTED] = json.dumps(self.LOSSES)
+        if callable(change):
+            after.json(looser.ACCEPTED, change)
+        else:
+            after.new[looser.ACCEPTED] = change
+        return looser.looser(before, after)
+
+    def test_the_accepted_losses_are_watched(self):
+        name = looser.ACCEPTED
+        gone = f"{name}: the loss of x.yml is no longer written down. Is it made good? It was due on 2026-12-30"
+        for change, words in ((lambda d: d["losses"][0].update(until="2030-12-30"), f"{name}: the day for x.yml moved from 2026-12-30 to 2030-12-30"),
+                              (lambda d: d["losses"].pop(), gone), ("", gone), ("{}", gone), (None, gone),
+                              (lambda d: d["losses"][0]["lost"].pop(0), f"{name}: x.yml no longer says: the first thing"),
+                              (lambda d: d["losses"].append({"gone": "y", "until": "2027-01-01", "lost": ["z"]}), f"{name}: a loss is accepted: y, until 2027-01-01: z")):
+            with self.subTest(words):
+                found = self.losses(change)
+                self.assertEqual(len(found), 2, found)
+                self.assertEqual(found[0], words)
+                self.assertIn(f"the judge: {name} " + ("is gone" if change is None else "changed"), found[1])
+
+    def test_a_loss_whose_day_has_passed(self):
+        t = Changed()
+        t.new[looser.ACCEPTED] = json.dumps(self.LOSSES)
+        self.assertEqual(looser.overdue(t, "2026-12-30"), [])
+        self.assertEqual(looser.overdue(t, "2026-12-31"), ["OVERDUE: x.yml was accepted as lost until 2026-12-30: the first thing | the second"])
+        with mock.patch.object(looser, "overdue", return_value=["OVERDUE: x.yml"]):
+            self.assertIn("OVERDUE: x.yml", ready.list_lines([], MAIN))
+        for r in json.loads(self.main.read(looser.ACCEPTED))["losses"]:
+            self.assertRegex(r["until"], r"^20\d\d-\d\d-\d\d$")
+            self.assertTrue(r["lost"])
+
     def test_an_early_return_on_the_iphone(self):
         t = Changed()
         t.swap(LINKS, "        launch()\n", "        if !isPad { return }\n        launch()\n")
@@ -165,6 +304,11 @@ class Looser(unittest.TestCase):
         t.json("Tests/pipeline/required-quick.json", lambda d: d["rows"].update({"unit-logic": 1}))
         self.assertListed(t, "expect_tests of unit-logic lowered from ", "unit-logic must show 1, it was", "budget_seconds of gate raised from ",
                           "required-gate.json: budget_seconds raised", lines=4)
+
+    def test_what_the_budget_counts_for(self):
+        t = Changed()
+        t.json("Tests/pipeline/required-quick.json", lambda d: d.pop("budget_for"))
+        self.assertListed(t, "required-quick.json: the budget counts for None, it was each job", lines=1)
 
     def test_a_behaviour_that_goes_everywhere(self):
         t = Changed()
