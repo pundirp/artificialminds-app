@@ -102,6 +102,21 @@ class Install(unittest.TestCase):
         with mock.patch.object(install, "installed", lambda: {"libdrm2"}), self.assertRaisesRegex(install.Failed, "lacks what an earlier one had: fonts-unifont"):
             install.put_in_place()
 
+    def test_it_ends_as_an_install_ends(self):
+        # Without these three lists every page opens five times as slowly, and nothing says why.
+        os.makedirs(install.KEPT)
+        with open(os.path.join(install.KEPT, "packages.json"), "w") as f:
+            json.dump({"wanted": ["libwoff1"], "came": ["libwoff1"]}, f)
+        ran = []
+
+        def run(command, limit, cwd=None, env=None):
+            ran.append(" ".join(command))
+            return ""
+        with mock.patch.object(install, "run", run), mock.patch.object(install, "installed", set):
+            self.quietly(install.put_in_place)
+        order = [next(i for i, x in enumerate(ran) if word in x) for word in ("--skip-old-files", "ldconfig", "glib-compile-schemas", "gio-querymodules", "fc-cache", "starts.mjs")]
+        self.assertEqual(order, sorted(order), ran)
+
     def test_a_webkit_that_does_not_start_fails_the_install(self):
         def run(command, limit, cwd=None, env=None):
             if command[0] == "node":

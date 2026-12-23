@@ -228,9 +228,9 @@ once, then run a level or a row as above:
 
 On GitHub's Linux machines `Tests/pages/install.py` does this before the clock starts, and brings the system files that WebKit
 uses. They come from GitHub's cache. The package servers are asked only when the cache has none that fit: after a change of
-`package-lock.json` or of `install.py`, on the first run of a branch or of main after that, or when nobody ran the check for a
-week. When the install fails, the run is red and its summary begins with "install failed, tests did not run: not a fault in the
-app or the tests". Every job that needs WebKit uses the same steps: copy them from `quick.yml`.
+`package-lock.json` or of `install.py`, on the first run of a branch or of main after that, or when GitHub has thrown it away,
+which it does after a week without use. When the install fails, the run is red and its summary says at the top "install failed,
+tests did not run: not a fault in the app or the tests". Every job that needs WebKit uses the same steps: copy them from `quick.yml`.
 
 `Tests/pages/known-faults.json` lists faults that wait for their cure, each with its date, where it was seen and its
 size (`by`: points, or lines for a broken word). Every run prints them. The check fails when such a fault grows, when it

@@ -31,10 +31,8 @@ FAILED = os.path.join(ROOT, "artifacts", "test-results", "install-failed.json")
 WORDS = "install failed, tests did not run: not a fault in the app or the tests"
 LONGEST = 600           # seconds for all of it. The step in the workflow has a minute more, so that this file has the last word
 # GitHub's machines stand in several clouds, and each names the server nearest to it in this file. That one brings all of it in 5
-# to 40 s, or hangs: on 1 machine of 6, measured on 23 December 2026, 2 minutes were not enough, and the other then took 19 s.
+# to 40 s, or hangs: it did on 3 machines of 12 on 23 December 2026, on two of them for 15 minutes. The other then took 19 s.
 NEAREST, OTHER = "/etc/apt/apt-mirrors.txt", "archive.ubuntu.com"
-
-
 ENDS = time.time() + LONGEST
 
 
@@ -191,7 +189,11 @@ def put_in_place():
     # Two packages leave their library in a folder of its own, and an install then points to it.
     folders = [f"/usr/lib/x86_64-linux-gnu/{x}" for x in ("blas", "lapack")]
     run(as_root("sh", "-c", f"printf '%s\\n' {' '.join(folders)} > /etc/ld.so.conf.d/webkit-system-files.conf && ldconfig"), 60)
-    # An install ends with this too. Without the list every page reads all fonts anew, and the page checks take twice as long.
+    # What Ubuntu's own install does at its end: the lists of settings, of network parts and of fonts are made anew. Without the
+    # first two every page took five times as long to open, and the page checks ran into their limit.
+    glib = "/usr/lib/x86_64-linux-gnu/glib-2.0"
+    run(as_root(f"{glib}/glib-compile-schemas", "/usr/share/glib-2.0/schemas"), 60)
+    run(as_root(f"{glib}/gio-querymodules", "/usr/lib/x86_64-linux-gnu/gio/modules"), 60)
     run(as_root("fc-cache", "--system-only"), 60)
     lost = loose_ends()
     if lost:
