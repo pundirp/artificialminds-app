@@ -11,7 +11,7 @@ What it looks at:
   1. Every link and every #anchor inside the bundle leads somewhere.
   2. Every file a page or a stylesheet names is in the bundle.
   3. Which outside hosts a page would ask for on load (a note: the app blocks them).
-  4. Each piece has its card picture, its search entry and its read-next row.
+  4. Each piece has its card picture, its search entry and its Continue reading.
   5. The article numbers agree in the index, on Home, in the Menu and in Search.
   6. The old addresses lead to live pieces.
   7. With --site: each bundled file and the links file equal the site's own copy.
@@ -29,7 +29,7 @@ READER_PAGES = {"about/about.html", "privacy/privacy.html"}     # LinkRouter.rea
 HOME = {"", "index.html", "404.html"}
 # What the reader hides (SiteWebView.chromeCSS, reader.css): a link in here is never tapped in the app.
 HIDDEN = {"id": {"site-menu", "site-menu-all", "share-panel", "write-h", "msg", "e-form", "done"},
-          "class": {"site-menu", "menu-open", "menu-fallback", "runhead", "sp-end", "topnav", "backnav"}}
+          "class": {"site-menu", "menu-open", "menu-fallback", "runhead", "topnav", "backnav"}}
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
 out, results = [], {}
 
@@ -190,7 +190,7 @@ def main():
         say("note", "outside", ", ".join(sorted(ps)) if len(ps) < 4 else f"{len(ps)} pages", f"<{tag}> {u} asked for on {when}; the app's rule list blocks it")
     results["outside on load"] = {f"{u} ({tag}, {when})": sorted(v) for (u, tag, when), v in onload.items()}
 
-    # 4. Each piece's art, search entry and read-next row.
+    # 4. Each piece's art, search entry and Continue reading.
     art = json.load(open("Starter/home-art.json", encoding="utf-8"))
     cards = {key(c["address"]): c for c in art["cards"]}
     starter = set(os.listdir("Starter/files"))
@@ -200,10 +200,14 @@ def main():
     entries = {}
     for q in search["pieces"]:
         entries[key(urljoin(SITE, q.get("u", "")))] = q
-    swift = open("App/Reader/SiteWebView.swift", encoding="utf-8").read()
-    table = dict((k.lstrip("/"), [x.lstrip("/") for x in re.findall(r'"([^"]+)"', v)])
-                 for k, v in re.findall(r'"(/[^"]+\.html)":\s*\[([^\]]*)\]', swift))
-    results["read-next table"] = table
+    # The site's own cards at an article's end: every other article, once.
+    def cards_at_end(k):
+        path = os.path.join("Pages", hashlib.sha256((SITE + k).encode()).hexdigest()[:20] + ".html")
+        if not os.path.exists(path): return []
+        nav = re.search(r'<nav class="cr[ "].*?</nav>', open(path, encoding="utf-8").read(), re.S)
+        return [key(urljoin(SITE + k, h)) for h in re.findall(r'<a href="([^"]+)"', nav.group(0))] if nav else []
+    table = {key(p["url"]): cards_at_end(key(p["url"])) for p in pieces if p["kind"] == "essay"}
+    results["continue-reading cards"] = table
     shown = [p for p in pieces if p["kind"] in ("essay", "gallery")]
     for p in pieces:
         k = key(p["url"])
@@ -212,18 +216,17 @@ def main():
             else:
                 for q in cards[k]["pics"]:
                     if not have(q["url"]): say("FAIL", "card art", k, f"picture not in the app: {q['url']}")
-            if k not in table: say("FAIL", "read next", k, "no row in installEnding")
-            elif len(table[k]) != 2 or k in table[k]: say("FAIL", "read next", k, f"row is {table[k]}")
         if not (p.get("card") or {}).get("url"): say("FAIL", "card art", k, "no card picture in app.json")
         elif not have(p["card"]["url"]): say("FAIL", "card art", k, f"app.json's card picture is not in the app: {p['card']['url']}")
         if k not in entries: say("FAIL", "search entry", k, "no entry in search-index.json")
         for c in p.get("chapters", []) + p.get("appendix", []):
             if k in ids and c["id"] not in ids[k]: say("note", "contents", k, f"Contents id \"{c['id']}\" is not on the page (found by its words, or not at all)")
     for k, v in table.items():
-        if k not in by: say("FAIL", "read next", k, "a row for a page that is no live piece")
-        for t in v:
-            if t not in by: say("FAIL", "read next", k, f"leads to {t}, no live piece")
-            elif by[t]["kind"] != "essay": say("FAIL", "read next", k, f"leads to {t}, which installEnding drops (not an essay)")
+        want = {key(p["url"]) for p in shown} - {k}
+        if not v: say("FAIL", "continue reading", k, "the page has no Continue reading cards")
+        for t in sorted(want - set(v)): say("FAIL", "continue reading", k, f"no card for {t}")
+        for t in sorted(set(v) - want): say("FAIL", "continue reading", k, f"a card leads to {t}, no other live article")
+        if len(v) != len(set(v)): say("FAIL", "continue reading", k, "a card stands twice")
     for k in sorted(set(cards) - set(by)): say("FAIL", "card art", k, "a card for no live piece")
     for k, q in sorted(entries.items()):
         if k not in by and k not in pages: say("note", "search entry", k, "searched, but not a bundled page")

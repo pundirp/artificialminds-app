@@ -20,15 +20,14 @@ public enum Words {
     public static let openGallery = "Open the gallery"
     public static let alsoInProject = "Companion article"
     public static let continueReading = "Continue reading"
-    /// The heading over the next essays at an essay's end, here over Home's strip when no essay is part read.
-    public static let readNext = "Read next"
     public static let new = "New"
     public static let updated = "Updated"
     public static let share = "Share"
     public static let copyLink = "Copy link"
     public static let linkCopied = "Link copied"
-    /// Over the share choices, and the control at an article's end. The website's words, in the website's order.
+    /// The titles of the website's share panel: over an article, and over any other page. NEW STRING: the second.
     public static let shareArticle = "Share this article"
+    public static let sharePage = "Share this page"
     public static let email = "Email"
     public static let whatsApp = "WhatsApp"
     public static let linkedIn = "LinkedIn"
@@ -62,7 +61,6 @@ public enum Words {
 
     // Settings, Keep for offline (round 7).
     public static let keepForOffline = "Keep for offline"
-    public static let keepEssays = "All essays and experiments"
     public static let keepGallery = "The gallery's pictures"
     public static let keep = "Keep"
     public static let stop = "Stop"

@@ -1,8 +1,8 @@
 import XCTest
 
 /// The pages of 22 December 2026 in the app (task refresh-pages-1223-h5). The site then put its own bar over every
-/// page, folded its appendix into rows and closed each essay with its own Continue reading. In the app none of the three
-/// shows: the app has its bar and its Read next, and the appendix stands open (the owner). Every launch is offline, so
+/// page, folded its appendix into rows and closed each essay with its own Continue reading. The app shows the last of the
+/// three (the owner, 23 December); it has its own bar, and the appendix stands open. Every launch is offline, so
 /// a page and all it loads come from the app's bundle. Lines starting "RP|" carry the numbers.
 final class RefreshedPagesTests: XCTestCase {
     private var app: XCUIApplication!
@@ -39,12 +39,13 @@ final class RefreshedPagesTests: XCTestCase {
         return (try? JSONSerialization.jsonObject(with: Data(line[at.upperBound...].utf8))) as? [String: Any]
     }
 
-    /// What the page shows of the site's own controls: nothing. And every picture that has come has its pixels.
+    /// What the page shows of the site's own controls: Continue reading alone. And every picture that has come has its pixels.
     private func check(_ path: String) {
         let name = (path as NSString).lastPathComponent
         guard let r = answer() else { shot("none-" + name); return XCTFail("\(name): no measurement") }
         say("\(name) \(r)")
-        for part in ["band", "menu", "reading", "rows", "folded"] { XCTAssertEqual(r[part] as? Int, 0, "\(name): \(part)") }
+        XCTAssertEqual(r["reading"] as? Int, path.contains("/c0") ? 0 : 1, "\(name): Continue reading")
+        for part in ["band", "menu", "rows", "folded"] { XCTAssertEqual(r[part] as? Int, 0, "\(name): \(part)") }
         XCTAssertEqual(r["broken"] as? [String], [], "\(name): pictures that did not come")
     }
 
@@ -97,7 +98,7 @@ final class RefreshedPagesTests: XCTestCase {
       function n(s) { return Array.prototype.filter.call(document.querySelectorAll(s), function (e) { return e.getClientRects().length > 0; }).length; }
       var broken = Array.prototype.filter.call(document.images, function (i) { return i.getClientRects().length && i.complete && !i.naturalWidth; })
         .map(function (i) { return (i.currentSrc || i.src).split('/').pop(); });
-      return JSON.stringify({ band: n('.am-band'), menu: n('#am-mini, #share-panel, .sp-end'), reading: n('nav.cr'), rows: n('.apx2-row, .apx2-bar'),
+      return JSON.stringify({ band: n('.am-band'), menu: n('#am-mini, #share-panel'), reading: n('nav.cr'), rows: n('.apx2-row, .apx2-bar'),
         folded: document.querySelectorAll('.apx2-off, .apx2-gone, .apx2-js').length, broken: broken });
     })()
     """#

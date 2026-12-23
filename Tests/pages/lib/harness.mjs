@@ -71,9 +71,7 @@ export async function open(browser, s, target, size, factor, motion = 'reduce') 
     const p = target.piece, textMax = (p && p.textMax) || 1.35;
     await page.evaluate((m) => window.__amReceive(m), { v: 1, type: 'env', text: factor, textMax, insets: { top: size.top, bottom: size.bottom, side: 0 }, reduceMotion: motion === 'reduce', assistive: false, platform: 'ios' });
     if (p) {
-      const links = (s.layer.next[target.at] || []).map((at) => s.pieces.get(at)).filter(Boolean)
-        .map((n) => ({ url: new URL(n.url).pathname, title: n.title, art: new URL((n.card || n.image).url).pathname }));
-      await page.evaluate((m) => window.__amReceive(m), { v: 1, type: 'ending', links, chapters: (p.chapters || []).map((c) => c.id), sections: (p.appendix || []).map((a) => ({ id: a.id, title: a.title })) });
+      await page.evaluate((m) => window.__amReceive(m), { v: 1, type: 'ending', chapters: (p.chapters || []).map((c) => c.id), sections: (p.appendix || []).map((a) => ({ id: a.id, title: a.title })) });
     }
   }
   // Read once from top to bottom, so that pictures and parts that wait for the reader are there. Then every fold opens.
@@ -123,7 +121,7 @@ async function settle(page, notes) {
   const still = await page.evaluate(async () => {
     await document.fonts.ready;
     const moving = () => document.getAnimations().filter((a) => a.playState === 'running' && a.effect && Number.isFinite(a.effect.getComputedTiming().endTime)).length;
-    const look = () => { let n = document.documentElement.scrollHeight, k = 0; document.querySelectorAll('figure, .panel, .stage, h2, #am-ending').forEach((e) => { const r = e.getBoundingClientRect(); n += (r.top + r.height * 3 + r.width * 7) * (++k % 97); }); return Math.round(n) + ' ' + window.__pageTestResizes; };
+    const look = () => { let n = document.documentElement.scrollHeight, k = 0; document.querySelectorAll('figure, .panel, .stage, h2, nav.cr').forEach((e) => { const r = e.getBoundingClientRect(); n += (r.top + r.height * 3 + r.width * 7) * (++k % 97); }); return Math.round(n) + ' ' + window.__pageTestResizes; };
     const frame = () => new Promise((f) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(f, 60))));
     let last = look(), calm = 0;
     for (const until = performance.now() + 20000; calm < 4 && performance.now() < until;) { await frame(); const now = look(); calm = now === last && !moving() ? calm + 1 : 0; last = now; }

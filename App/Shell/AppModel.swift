@@ -909,6 +909,16 @@ final class AppModel {
         navigate(router.route(url), galleryLine: galleryLine, experimentFragment: fragment)
     }
 
+    /// The screen under a page of the reader is another page, a list of results, Settings or a tab that is not Home.
+    func behindIsNotHome(_ t: ReaderTarget) -> Bool {
+        // The same article can stand twice in the stack: a page over another is the last one as it comes.
+        if readerPath.count > 1, readerPath.first != t || readerPath.last == t { return true }
+        return readerIsOverSearch || readerReturn != .none || tab != .home
+    }
+
+    /// The same for an experiment, which can stand over an article too.
+    var behindExperimentIsNotHome: Bool { !readerPath.isEmpty || experimentIsOverSearch || tab != .home }
+
     func go(_ route: Route) { navigate(route, galleryLine: nil) }
 
     /// The logo in every bar: Home as it is when the app is new, every card closed and the list at its top, in one step
@@ -937,6 +947,7 @@ final class AppModel {
     }
 
     private func navigate(_ route: Route, galleryLine: String?, experimentFragment: String? = nil) {
+        SharePanel.close(now: true)      // a link from outside: nothing opens over the panel
         gallerySearchLine = nil
         // Back belongs to the reader stack. A picture or experiment presented over
         // that stack leaves it intact. A standalone cover has no reader to return from.

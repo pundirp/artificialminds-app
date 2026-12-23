@@ -2,7 +2,8 @@ import XCTest
 
 /// The owner's comments on build 11 (22 December 2026): the logo in the reader's bar goes Home from any depth with every
 /// card closed, the logo on Home closes the open card, and the open card's words and date line open the article. Each
-/// done as a finger does it, offline, from the pages in the app's bundle.
+/// done as a finger does it, offline, from the pages in the app's bundle. Since 23 December an arrow stands before the
+/// logo where the page behind is not Home, and goes one page back.
 final class LogoHomeTests: XCTestCase {
     private var app: XCUIApplication!
     private var isPad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
@@ -190,7 +191,8 @@ final class LogoHomeTests: XCTestCase {
         shot("reader-bar")
         let logo = app.readerLogo.frame
         XCTAssertEqual(app.readerLogo.label, "Home")
-        XCTAssertFalse(app.buttons["Back"].exists, "no Back")
+        XCTAssertFalse(app.buttons["Back"].exists, "opened from Home: no arrow")
+        plain("bar-from-home")
         let bar = CGRect(x: 0, y: logo.minY - 4, width: app.frame.width, height: logo.height + 8)
         // One picture of the tree, so an element that goes meanwhile (the page still loads) cannot fail the reading.
         var parts: [XCUIElementSnapshot] = []
@@ -214,6 +216,131 @@ final class LogoHomeTests: XCTestCase {
         sleep(2)
         XCTAssertEqual(homeLogo.frame.minX, logo.minX, accuracy: 1, "the logo stands where Home's does")
         XCTAssertEqual(homeLogo.frame.width, logo.width, accuracy: 1, "and is the same size")
+    }
+
+    private var arrow: XCUIElement { app.buttons["reader-back"].firstMatch }
+
+    /// The whole screen, for the owner.
+    private func plain(_ label: String) {
+        let a = XCTAttachment(screenshot: app.screenshot())
+        a.name = "h8-\(isPad ? "ipad" : "se")-\(label)"
+        a.lifetime = .keepAlways
+        add(a)
+    }
+
+    private func assertArrow(_ what: String) {
+        XCTAssertTrue(arrow.wait(for: \.isHittable, toEqual: true, timeout: 5), "\(what): the arrow is there")
+        XCTAssertEqual(arrow.label, "Back")
+        let a = arrow.frame, l = app.readerLogo.frame
+        print("LH|\(isPad ? "ipad" : "phone") \(what): arrow \(a) logo \(l)")
+        XCTAssertGreaterThanOrEqual(min(a.width, a.height), 43.5, "\(what): a finger's size")
+        XCTAssertTrue(a.minX <= 20 && a.maxX < l.minX, "\(what): at the left, before the logo")
+        XCTAssertTrue(app.readerLogo.isHittable)
+    }
+
+    func testArrowGoesBackToTheResults() {
+        openCard(4)
+        app.buttons["Search"].firstMatch.tap()
+        let field = app.textFields["search-field"].firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        field.tap()
+        field.typeText("toddler\n")
+        let row = app.buttons.matching(identifier: "search-row").firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 15))
+        row.tap()
+        waitShown()
+        sleep(1)
+        assertArrow("from a result")
+        plain("bar-from-search")
+        // It goes and comes with the bar. (With the iPad's column open the bar stays.)
+        if app.scrollViews["contents-list"].firstMatch.exists { app.buttons["Contents"].firstMatch.tap(); sleep(2) }
+        for _ in 0..<2 {
+            let f = app.webViews.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75))
+            f.press(forDuration: 0.05, thenDragTo: f.withOffset(CGVector(dx: 0, dy: -300)), withVelocity: .slow, thenHoldForDuration: 0.3)
+        }
+        sleep(1)
+        XCTAssertFalse(arrow.exists && arrow.isHittable, "the arrow leaves with the bar")
+        app.readerBarBack()
+        arrow.tap()
+        XCTAssertTrue(app.readerLogo.waitForNonExistence(timeout: 8), "one tap leaves the article")
+        XCTAssertTrue(field.wait(for: \.isHittable, toEqual: true, timeout: 5), "the results are back")
+        XCTAssertEqual(field.value as? String, "toddler", "with the word")
+        XCTAssertTrue(row.exists)
+        plain("back-in-the-results")
+    }
+
+    func testArrowTwoArticlesDeep() {
+        tab("Latest").tap()
+        let row = app.buttons.matching(NSPredicate(format: "label CONTAINS 'A Likely Story'")).firstMatch
+        for _ in 0..<12 where !(row.exists && row.isHittable) { app.swipeUp(velocity: .slow) }
+        row.tap()
+        waitShown()
+        assertArrow("from Latest")
+        openSecond("2b")
+        assertArrow("a second article")
+        arrow.tap()
+        sleep(2)
+        XCTAssertTrue(app.readerLogo.exists && current("4"), "the first tap: the first article")
+        arrow.tap()
+        XCTAssertTrue(app.readerLogo.waitForNonExistence(timeout: 8), "the second tap: out of the reader")
+        XCTAssertTrue(tab("Latest").isSelected && row.isHittable, "Latest, where it was opened")
+        // The logo and the edge swipe, with the arrow there.
+        row.tap()
+        waitShown()
+        app.readerSwipeBack()
+        XCTAssertTrue(app.readerLogo.waitForNonExistence(timeout: 8), "the edge swipe goes back too")
+        row.tap()
+        waitShown()
+        openSecond("2b")
+        app.readerLogo.tap()
+        assertFreshHome("home-from-two-deep")
+    }
+
+    /// From Home: the first article has none, the second has one, which leads to the first.
+    func testArrowInASecondArticleFromHome() {
+        openCard(5)
+        any("open-card-read").tap()
+        waitShown()
+        XCTAssertFalse(arrow.exists, "from Home the logo stands alone")
+        openSecond("2b")
+        assertArrow("a second article from Home")
+        arrow.tap()
+        sleep(2)
+        XCTAssertTrue(app.readerLogo.isHittable)
+        XCTAssertFalse(arrow.exists, "the first article again, with the logo alone")
+    }
+
+    /// From Home's Continue reading strip one step back is Home: the logo alone.
+    func testNoArrowFromHomesStrip() {
+        homeLogo.tap()
+        let strip = app.buttons["continue-reading"].firstMatch
+        XCTAssertTrue(strip.wait(for: \.isHittable, toEqual: true, timeout: 8))
+        strip.tap()
+        waitShown()
+        XCTAssertTrue(app.readerLogo.isHittable)
+        XCTAssertFalse(arrow.exists, "from the strip: no arrow")
+        plain("bar-from-the-strip")
+        // Nor from the Menu's own list over Home, whose way back is Home.
+        app.readerSwipeBack()
+        XCTAssertTrue(app.readerLogo.waitForNonExistence(timeout: 8))
+        sleep(1)
+        openSecond("2b")
+        XCTAssertFalse(arrow.exists, "from the Menu over Home: no arrow")
+    }
+
+    func testArrowInAnExperiment() {
+        tab("Experiments").tap()
+        let row = app.buttons.matching(NSPredicate(format: "label CONTAINS 'The Mirror Search'")).firstMatch
+        for _ in 0..<6 where !(row.exists && row.isHittable) { app.swipeUp(velocity: .slow) }
+        row.tap()
+        XCTAssertTrue(any("experiment-trace").waitForExistence(timeout: 20))
+        sleep(3)
+        assertArrow("an experiment")
+        XCTAssertTrue(app.buttons["Close"].firstMatch.isHittable, "the cross stays")
+        plain("bar-experiment")
+        arrow.tap()
+        XCTAssertTrue(app.readerLogo.waitForNonExistence(timeout: 8))
+        XCTAssertTrue(tab("Experiments").isSelected && row.isHittable)
     }
 
     private func ink(_ image: UIImage, _ rect: CGRect, _ scale: CGFloat) -> Int {

@@ -1,7 +1,7 @@
 import XCTest
 
 /// The owner's choices D-A, E-A and the way to the top (build of 23 December 2026), as a finger does them: the reader's
-/// bar slides away on a scroll down and comes back on a small scroll up; Share opens the website's choices as a menu, at
+/// bar slides away on a scroll down and comes back on a small scroll up; Share opens the website's panel, at
 /// the top and at the article's end; a tap on the clock goes to the top. Lines starting "RB|" carry what was measured.
 final class ReaderBarShareTests: XCTestCase {
     private var app: XCUIApplication!
@@ -91,25 +91,29 @@ final class ReaderBarShareTests: XCTestCase {
 
     /// To the article's end, by Contents' last row and flings.
     private func toEnd() -> XCUIElement {
-        let end = app.webViews.buttons["Share this article"].firstMatch
+        let end = app.pageShare
         for _ in 0..<45 where !(end.exists && end.isHittable && end.frame.maxY < app.frame.maxY - 20) { app.webViews.firstMatch.swipeUp(velocity: 5000) }
         sleep(2)
         return end
     }
 
-    private func menuRows() -> [XCUIElement] { rows.map { app.buttons[$0].firstMatch } }
+    private func panelRows() -> [XCUIElement] { rows.map { app.buttons[$0].firstMatch } }
 
-    private func checkMenu(_ place: String) {
-        XCTAssertTrue(app.buttons["More options"].firstMatch.waitForExistence(timeout: 5), "\(place): the menu opens")
+    private func checkPanel(_ place: String) {
+        XCTAssertTrue(app.buttons["More options"].firstMatch.waitForExistence(timeout: 5), "\(place): the panel opens")
         sleep(1)
-        shot("menu-" + place)
-        let all = menuRows()
+        shot("panel-" + place)
+        let all = panelRows()
         for (n, r) in zip(rows, all) { XCTAssertTrue(r.exists && r.isHittable, "\(place): \(n)") }
         let tops = all.map { $0.exists ? $0.frame.midY : -1 }
-        say("\(place) menu rows at \(tops.map { Int($0) })")
+        say("\(place) panel rows at \(tops.map { Int($0) })")
         XCTAssertEqual(tops, tops.sorted(), "\(place): the site's order, top to bottom")
         XCTAssertEqual(Set(tops).count, 7, "\(place): seven rows")
         XCTAssertFalse(sheetShown, "\(place): not the system's sheet")
+        XCTAssertTrue(app.staticTexts["Share this article"].firstMatch.exists, "\(place): the site's title")
+        let card = app.descendants(matching: .any).matching(identifier: "share-card").firstMatch
+        XCTAssertEqual(card.label, "A Likely Story", "\(place): the card")
+        XCTAssertTrue(card.frame.maxY <= all[0].frame.minY + 1, "\(place): the card stands over the rows")
     }
 
     private var sheetShown: Bool {
@@ -242,11 +246,11 @@ final class ReaderBarShareTests: XCTestCase {
 
     // MARK: E. Share
 
-    func testShareMenuAtTheTop() {
+    func testSharePanelAtTheTop() {
         open()
         let share = app.buttons["Share"].firstMatch
         share.tap()
-        checkMenu("top")
+        checkPanel("top")
         copyAndPaste("top")
         share.tap()
         XCTAssertTrue(app.buttons["More options"].firstMatch.waitForExistence(timeout: 5))
@@ -254,13 +258,13 @@ final class ReaderBarShareTests: XCTestCase {
         systemSheet("top")
     }
 
-    func testShareMenuAtTheEnd() {
+    func testSharePanelAtTheEnd() {
         open()
         let end = toEnd()
         guard end.exists, end.isHittable else { shot("no-end"); return XCTFail("no Share this article at the end") }
         XCTAssertFalse(app.webViews.buttons["Copy link"].exists, "no Copy link row")
         end.tap()
-        checkMenu("end")
+        checkPanel("end")
         copyAndPaste("end")
         XCTAssertTrue(end.isHittable)
         end.tap()
@@ -272,13 +276,12 @@ final class ReaderBarShareTests: XCTestCase {
     /// Copy link stays and says so; what it put on the pasteboard is pasted into the menu's search field.
     private func copyAndPaste(_ place: String) {
         app.buttons["Copy link"].firstMatch.tap()
-        let said = app.buttons["Link copied"].firstMatch.waitForExistence(timeout: 1.9)
+        let said = app.staticTexts["Link copied"].firstMatch.waitForExistence(timeout: 1.9)
         shot("copied-" + place)
         XCTAssertTrue(said, "\(place): Link copied")
-        XCTAssertTrue(app.buttons["Email"].firstMatch.exists, "\(place): the menu stays")
-        XCTAssertTrue(app.buttons["Copy link"].firstMatch.waitForExistence(timeout: 5), "\(place): and goes back to its words")
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: 0.5)).tap()
-        XCTAssertTrue(app.buttons["More options"].firstMatch.waitForNonExistence(timeout: 5), "\(place): a tap outside closes the menu")
+        XCTAssertTrue(app.buttons["Email"].firstMatch.exists, "\(place): the panel stays")
+        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 12, dy: 90)).tap()
+        XCTAssertTrue(app.buttons["More options"].firstMatch.waitForNonExistence(timeout: 5), "\(place): a tap outside closes the panel")
         app.buttons["Menu"].firstMatch.tap()
         let field = app.textFields["Search"].firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 8))
@@ -308,19 +311,19 @@ final class ReaderBarShareTests: XCTestCase {
     func testEachChoiceLeadsWhereTheSiteDoes() {
         open()
         let link = "did-ai-write-this/a-likely-story.html"
-        for (row, wanted) in [("Email", "mailto:?subject=A%20Likely%20Story&body=https://artificial-minds.org/" + link),
+        for (row, wanted) in [("Email", "mailto:?subject=A%20Likely%20Story&body=Two%20passages,%20and%20an%20AI%20model%20wrote%20one%20of%20them."),
                               ("WhatsApp", "https://wa.me/?text=A%20Likely%20Story%20https://artificial-minds.org/" + link),
                               ("LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?url=https://artificial-minds.org/" + link),
                               ("X", "https://x.com/intent/tweet?text=A%20Likely%20Story&url=https://artificial-minds.org/" + link),
                               ("Bluesky", "https://bsky.app/intent/compose?text=A%20Likely%20Story%20https://artificial-minds.org/" + link)] {
-            app.buttons["Share"].firstMatch.tap()
             let r = app.buttons[row].firstMatch
+            if !r.exists { app.buttons["Share"].firstMatch.tap() }
             XCTAssertTrue(r.waitForExistence(timeout: 5), row)
             r.tap()
             sleep(1)
             let line = app.staticTexts["reader-trace-tail"].firstMatch.label.components(separatedBy: "\n").last { $0.contains("share opens") } ?? ""
             say("\(row): \(line)")
-            XCTAssertTrue(line.hasSuffix(wanted), "\(row): \(line)")
+            XCTAssertTrue(line.contains(wanted) && line.hasSuffix("https://artificial-minds.org/" + link), "\(row): \(line)")
         }
     }
 }
