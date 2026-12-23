@@ -9,10 +9,12 @@
   'use strict';
   var V = 1;
   var handler = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.am;
+  var markedChapter;   /* the chapter the app was told last */
   function post(type, body) {
     if (!handler) return;
     var m = { v: V, type: type };
     for (var k in body) m[k] = body[k];
+    if (type === 'place' || type === 'restoredPosition' || type === 'passing') markedChapter = m.headingId;
     try { handler.postMessage(m); } catch (e) {}
   }
 
@@ -451,12 +453,19 @@
   /* The Canon's shelf label stays pinned while a book passes underneath.
      Keep the book and its fractional offset, including the gaps between its text. */
   var placeBlocks = BLOCKS + ', article.shelf-card';
+  /* Words folded away in a closed box have a height all the same: WebKit lays them out without drawing them. The
+     last screen of the Canon then took a row of its closed ranking table as the place, and coming back to that row
+     opened the table (second walk, 7). */
+  function folded(el) {
+    var d = el.closest('details:not([open])');
+    return !!d && !el.closest('summary');
+  }
   function blockAt(y, scope) {
     var list = (scope || article()).querySelectorAll(placeBlocks), best = null;
     for (var i = 0; i < list.length; i++) {
       var r = textBox(list[i]);
       if (r.height === 0 || r.bottom <= y) continue;
-      if (list[i].closest('.shelf-sticky')) continue;
+      if (list[i].closest('.shelf-sticky') || folded(list[i])) continue;
       var side = list[i].closest('.netside > .stick');
       if (side && getComputedStyle(side).position === 'sticky') continue;
       if (list[i].matches('article.shelf-card') && r.top <= y) return list[i];
@@ -1200,6 +1209,17 @@
 
   /* ------------------------------------------------------------ to the app */
   var placeT = 0, pendingLine = null;
+  /* Contents follows the page while it moves. The place itself is worked out once the page rests, so a reader who
+     kept swiping saw the chapter of the last rest marked, or none (second walk, 3). Only the mark and the progress go
+     to the app here, and only when the chapter changes; no place is kept. */
+  var markedAt = 0;
+  function markChapter(now, sample) {
+    if (!sample || now - markedAt < 200) return;
+    markedAt = now;
+    var h = headingAbove(sample.el), id = h ? (chapterIDs.get(h) || h.id) : null;
+    if (id === markedChapter) return;
+    post('passing', { headingId: id, progress: Math.min(1, Math.max(0, sample.y / sample.max)) });
+  }
   function flushPlace() {
     clearTimeout(placeT);
     var sample = pendingLine;
@@ -1232,6 +1252,7 @@
     clearTimeout(keepT);
     clearTimeout(placeT);
     pendingLine = sampleLine();
+    markChapter(now, pendingLine);
     placeT = setTimeout(flushPlace, 150);
   }
   /* The app's bar slides away as the reader reads on and comes back on a small scroll up, as the website's band does
@@ -1398,8 +1419,16 @@
   }
   /* am-top-end */
 
+  /* The drawings on A Likely Story's old paper load with the page and are decoded as they are drawn. Asked for late and
+     decoded apart, they had arrived and were still not drawn, a different set on every visit (second walk, 2). The
+     sheet keeps its own layer: without it hairlines show where the pieces of its torn edge meet. */
+  function steadyPictures() {
+    document.querySelectorAll('.paper img').forEach(function (i) { i.decoding = 'sync'; i.loading = 'eager'; });
+  }
+
   function ready() {
     setupCanon();
+    try { steadyPictures(); } catch (e) {}
     /* 'ready' is posted even if the page's markup surprises tidyTop (review R-14) */
     try { oneColumn(); } catch (e) {}
     try { tidyTop(); } catch (e) {}

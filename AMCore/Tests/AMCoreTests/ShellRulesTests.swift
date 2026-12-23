@@ -154,6 +154,30 @@ final class ContinueReadingRuleTests: XCTestCase {
         XCTAssertEqual(book.place(for: essay("3").url)?.progress, 0.42)
     }
 
+    /// Second walk, 1: a search result in the sources, then the same essay from the Menu.
+    func testALookAtTheSourcesOfAnEssayNotOpenedBeforeLeavesNoPlace() {
+        for seconds in [6.0, PlaceBook.meaningfulSeconds + 10] {
+            book = PlaceBook()
+            scroll("4", to: 0.88, at: 0, inBack: true)   // the page can post before it is said to be open
+            book.opened(essay("4"), at: at(1)); scroll("4", to: 0.88, at: 2, inBack: true)
+            book.closed(atLine: true, at: at(seconds))
+            scroll("4", to: 0.88, at: seconds + 0.3, inBack: true)   // the last post while it slides away
+            XCTAssertNil(book.place(for: essay("4").url), "after \(seconds) s it opens at its start")
+            XCTAssertEqual(strip, "4", "it is still the essay opened last")
+            XCTAssertEqual(book.continueReading(router: router)?.place.progress, 0)
+        }
+        // From the sources up into the text: that is a place to come back to.
+        book = PlaceBook()
+        book.opened(essay("4"), at: at(0)); scroll("4", to: 0.88, at: 1, inBack: true); scroll("4", to: 0.3, at: 9)
+        book.closed(atLine: true, at: at(10))
+        XCTAssertEqual(book.place(for: essay("4").url)?.progress, 0.3)
+        // An essay being read keeps its own place.
+        read("3", to: 0.4, start: 100, seconds: 120)
+        book.opened(essay("3"), at: at(300)); scroll("3", to: 0.9, at: 301, inBack: true)
+        book.closed(atLine: true, at: at(303))
+        XCTAssertEqual(book.place(for: essay("3").url)?.progress ?? 0, 0.4, accuracy: 0.0001)
+    }
+
     func testTimeAwayDoesNotCount() {
         read("3", to: 0.4, start: 0, seconds: 120)
         book.opened(essay("4"), at: at(200)); scroll("4", to: 0.1, at: 202)
