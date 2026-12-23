@@ -1,11 +1,13 @@
 # The website, tested whole: every page in three browsers at three widths, against a copy, never against the live site.
 #
-#   look:     asks GitHub for the newest commit of the public website. When it passed before, the run ends here, green.
+#   look:     picks one commit of the public website, and all nine machines test that one: the newest for the timer, the one in
+#             Tests/site/pinned.txt for a push of the tests, the one that was typed for a run by hand. For the timer: when it passed before, the run ends here, green.
 #             When it failed before, the run ends here, red, with the faults: it stays red until a new commit passes
 #   browser:  three machines for each browser, which share the visits: each takes the copy of the site and runs tools/test.py site
 #   site:     joins the nine results, writes the summary, and notes the commit as passed or failed
 #   issue:    keeps one issue: opened when a commit fails, brought up to date while it lasts, closed when a commit passes
 #
+# A website that is published while a run is under way does not touch that run. The next hour takes the newest commit then.
 # The timer asks once an hour. GitHub runs timers from the default branch alone. What is known about a commit is an entry
 # in the Actions cache, named after the commit and after these tests: when the tests change, the commit is tested again.
 # A commit that has both notes, because one run saw a fault and another did not, is red: a new commit of the website or a
@@ -21,6 +23,10 @@ on:
     branches: ['fable/testing-**']
     paths: ['Tests/site/**', 'Tests/pages/lib/**', 'Tests/pages/package-lock.json', 'tools/*.py', '.github/workflows/site.yml']
   workflow_dispatch:
+    inputs:
+      commit:
+        description: 'A commit of the website, 40 letters and digits. Empty: the newest'
+        default: ''
 
 permissions:
   contents: read
@@ -49,14 +55,17 @@ jobs:
       lost: ${{ steps.lost.outputs.cache-hit }}
     steps:
       - uses: actions/checkout@v7
-      - name: The newest commit of the website
+      - name: The commit of the website to test
         id: head
         run: |
-          commit=$(git ls-remote "$SITE" HEAD | cut -f1)
-          [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "GitHub gave no commit for the website"; exit 1; }
+          if [ "$GITHUB_EVENT_NAME" = push ]; then commit=$(tr -d '[:space:]' < Tests/site/pinned.txt)
+          elif [ -n "$TYPED" ]; then commit=$TYPED
+          else commit=$(git ls-remote "$SITE" HEAD | cut -f1); fi
+          [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "No commit of the website to test: '${commit:0:60}'"; exit 1; }
           echo "commit=$commit" >> "$GITHUB_OUTPUT"
           echo "name=$commit-$TESTS" >> "$GITHUB_OUTPUT"
         env:
+          TYPED: ${{ inputs.commit }}
           TESTS: ${{ hashFiles('Tests/site/**', 'Tests/pages/lib/**', 'Tests/pages/package-lock.json') }}
       - name: Did it pass before
         id: passed
@@ -189,10 +198,10 @@ jobs:
   issue:
     name: The issue
     needs: [look, site]
-    # From the default branch alone. A lost run is told the second time. A commit that failed before and passes now keeps its
+    # From the default branch alone, and never for a commit that was typed by hand: it may be an old one. A lost run is told the second time. A commit that failed before and passes now keeps its
     # issue: one of the two runs saw a fault.
     if: >-
-      ${{ !cancelled() && github.event_name != 'push' && github.ref_name == github.event.repository.default_branch
+      ${{ !cancelled() && github.event_name != 'push' && !inputs.commit && github.ref_name == github.event.repository.default_branch
       && needs.look.outputs.go == 'true'
       && (needs.site.outputs.state == 'failed'
       || (needs.site.outputs.state == 'passed' && needs.look.outputs.failed != 'true')

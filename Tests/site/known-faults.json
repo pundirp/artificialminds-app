@@ -60,7 +60,7 @@
  {
   "id": "site-other-sizes",
   "page": "AI-future-canon/ai-future-canon.html",
-  "key": "TURNED OVER .cr-tt, SIDEWAYS a",
+  "key": "TURNED OFFSCREEN .cr-tt, OVER .cr-tt, SIDEWAYS a",
   "widths": [
    1280
   ],
@@ -348,7 +348,7 @@
  {
   "id": "site-other-sizes",
   "page": "feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html",
-  "key": "TURNED OVER .cr-tt, SIDEWAYS a",
+  "key": "TURNED OFFSCREEN .cr-tt, OVER .cr-tt, SIDEWAYS a",
   "widths": [
    1280
   ],
@@ -361,7 +361,7 @@
  {
   "id": "site-other-sizes",
   "page": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html",
-  "key": "TURNED OVER .cr-tt",
+  "key": "TURNED CUT .cr-tt, OVER .cr-tt",
   "widths": [
    1280
   ],
@@ -575,7 +575,7 @@
  {
   "id": "site-other-sizes",
   "page": "stillpoint/collection.html",
-  "key": "TURNED SIDEWAYS a",
+  "key": "TURNED OFFSCREEN .cr-tt, SIDEWAYS a",
   "widths": [
    1280
   ],

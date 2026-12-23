@@ -22,6 +22,8 @@ export const checks = {
       }
       return ids.get(f);
     };
+    // A word behind the # that is no place but a sign for a script of the page it leads to, which asks for that very word.
+    const asked = (f, name) => [`'#${name}'`, `"#${name}"`].some((x) => ['!==', '===', '==', '!='].some((is) => s.text(f).includes(`location.hash ${is} ${x}`)));
     const look = (href, page, what) => {
       const to = inside(href.trim(), page);
       if (!to || !href.trim()) return;
@@ -29,7 +31,7 @@ export const checks = {
       if (to.broken || !s.files.has(to.file)) return faults.push({ page, says: `${what} leads to a file that is not there: ${href.slice(0, 110)}` });
       const [id] = to.hash.split(':~:');
       if (id.startsWith('apx2-')) { if (!s.text(to.file).includes(`data-apx2-part="${decodeURIComponent(id.slice(5))}"`)) faults.push({ page, says: `${what} leads to a part of the appendix that is not there: ${href.slice(0, 110)}` }); }
-      else if (id && to.file.endsWith('.html') && !MADE.test(id)) { const name = decodeURIComponent(id); if (!idsOf(to.file).has(name)) faults.push({ page, says: `${what} leads to a place that is not on the page: ${href.slice(0, 110)}` }); }
+      else if (id && to.file.endsWith('.html') && !MADE.test(id)) { const name = decodeURIComponent(id); if (!idsOf(to.file).has(name) && !asked(to.file, name)) faults.push({ page, says: `${what} leads to a place that is not on the page: ${href.slice(0, 110)}` }); }
     };
     for (const page of [...s.pages, ...s.redirects]) {
       const p = parts(s.text(page));

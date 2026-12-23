@@ -277,6 +277,8 @@ def _(s): s.sub(HOME,'pictures made by eight of these minds','pictures made by s
 def _(s): s.sub(LORA,'min-height:100dvh;background:#ffffff;pointer-events:none','min-height:100dvh;background:#d8d8d8;pointer-events:none')
 @p('New: the white layer is gone and the pink ground shows behind the words','site-contrast',LORA)
 def _(s): s.sub(LORA,'body::before{content:"";position:absolute;z-index:-1','body::before{position:absolute;z-index:-1')
+@p('New: the site map no longer asks for the sign that the menu sends','site-links',SM)
+def _(s): s.sub(SM,"location.hash !== '#from-menu'","location.hash !== '#from-the-menu'")
 @p('New: the table of the canon gives another score than the open book','site-facts-agree',CANON)
 def _(s): t=s.read(CANON); i=t.index('id="full-table"'); j=t.index('>87%<',i); s.write(CANON,t[:j]+'>78%<'+t[j+5:])
 @p('New: the app link file names a page that is gone','site-root-files',HOME)

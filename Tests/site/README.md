@@ -83,6 +83,12 @@ fault. A run that lost a machine says nothing about the site, so the next hour t
 There is one issue, and never a second open one: the first failed run opens it, later runs bring it up to date, also for a
 newer commit, and the first commit that passes closes it with a comment. `issue.py` does this, from the default branch alone.
 
+All nine machines of a run test one commit, which the first job picks. A website that is published while a run is under way does
+not touch that run, and the next hour takes the commit that is newest then. A push of the tests themselves tests the commit in
+`pinned.txt`, so that a new version of the site cannot turn a change of the tests red. When `truth.json` or `known-faults.json`
+is brought up to date with the site, write the same commit of the site into `pinned.txt`. A run by hand takes a commit or, when
+none is typed, the newest. A commit that was typed never opens or closes the issue.
+
 ## The right answers: truth.json
 
 A page cannot say whether its own answer is right: two captions that changed places agree with themselves. So the facts stand
@@ -100,7 +106,8 @@ When a caption, a book, a state or a figure changed on purpose:
     node Tests/site/truth.mjs --site FOLDER            prints every fact that differs
     node Tests/site/truth.mjs --site FOLDER --write    writes them
 
-Read each line it prints before you write: a line that nobody meant is a fault of the site.
+Read each line it prints before you write: a line that nobody meant is a fault of the site. Whoever publishes the change does
+this in the same publish, before it, and sends `truth.json` to this repository: until then the hourly run is red.
 
 ## Words that wait: waiting.json
 

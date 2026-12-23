@@ -195,7 +195,8 @@ class Site(unittest.TestCase):
             os.makedirs(os.path.dirname(os.path.join(folder, path)), exist_ok=True)
             with open(os.path.join(folder, path), "w", encoding="utf-8") as f:
                 f.write(words)
-        os.chmod(os.path.join(folder, "bin", "gh"), 0o755)
+        for tool in os.listdir(os.path.join(folder, "bin")):
+            os.chmod(os.path.join(folder, "bin", tool), 0o755)
         env = {"PATH": os.path.join(folder, "bin") + ":" + os.environ["PATH"], "GITHUB_STEP_SUMMARY": folder + "/sum",
                "GITHUB_OUTPUT": folder + "/out", "GITHUB_REPOSITORY": "o/r", "COMMIT": "a" * 40, "RUN": "the-run", **env}
         p = subprocess.run(["bash", "-e", "-o", "pipefail", "-c", script], cwd=folder, env=env, capture_output=True, text=True)
@@ -207,6 +208,20 @@ class Site(unittest.TestCase):
             with open(path, encoding="utf-8") as f:
                 return f.read()
         return p.returncode, p.stdout + p.stderr, read
+
+    def test_a_push_tests_the_pinned_commit_and_the_timer_the_newest(self):
+        pin, new, git = "c" * 40, "d" * 40, "#!/bin/bash\necho \"$NEW HEAD\" | tr ' ' '\\t'\n"
+
+        def picked(event, typed="", pinned=pin + "\n"):
+            code, out, read = self.step("The commit of the website to test", {"GITHUB_EVENT_NAME": event, "TYPED": typed, "TESTS": "t", "NEW": new, "SITE": "x"},
+                                        {"Tests/site/pinned.txt": pinned, "bin/git": git})
+            return read("out").split("\n")[0].removeprefix("commit=") if code == 0 else "stopped"
+        self.assertEqual(picked("push"), pin)
+        self.assertEqual(picked("schedule"), new)
+        self.assertEqual(picked("workflow_dispatch"), new)
+        self.assertEqual(picked("workflow_dispatch", "e" * 40), "e" * 40)
+        self.assertEqual(picked("workflow_dispatch", "main; ls"), "stopped")
+        self.assertEqual(picked("push", pinned=""), "stopped")
 
     def test_a_failed_commit_stays_red_and_a_passed_one_ends_green(self):
         mark = {"site-mark.md": "words are cut\n"}
@@ -247,7 +262,8 @@ class Site(unittest.TestCase):
                         all[int(last[-1]) - 1].update(data)
                 json.dump(all, open(STORE, "w"))
                 """))
-        os.chmod(os.path.join(folder, "bin", "gh"), 0o755)
+        for tool in os.listdir(os.path.join(folder, "bin")):
+            os.chmod(os.path.join(folder, "bin", tool), 0o755)
         env = {"PATH": os.path.join(folder, "bin") + ":" + os.environ["PATH"], "GITHUB_REPOSITORY": "o/r"}
         p = subprocess.run([sys.executable, os.path.join(ROOT, "Tests", "site", "issue.py"), state, "--commit", commit, "--run",
                             "the-run", "--faults", os.path.join(folder, "issue.md")], env=env, capture_output=True, text=True)
