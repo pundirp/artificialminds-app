@@ -36,10 +36,11 @@ export class Reader {
     }, letters ||= standIns());
     this.p = await this.context.newPage();
     this.listen(this.p);
-    this.p.setDefaultTimeout(6000);
+    this.p.setDefaultTimeout(9000);
     await this.p.goto(this.base + address, { waitUntil: 'load', timeout: 45000 });
-    await this.p.evaluate(() => document.fonts.ready.then(() => 0)).catch(() => {});
-    if (scripts) await this.pause(250);
+    // Firefox never answers a question that waits when scripts are off, so the letters are waited for with scripts alone.
+    if (scripts) await this.p.evaluate(() => document.fonts.ready.then(() => 0)).catch(() => {});
+    await this.pause(250);
     return this.p;
   }
 
@@ -102,8 +103,9 @@ export class Reader {
   }
   // The point of a control that a finger or the mouse can hit. Throws in a reader's words when something lies over it.
   async spot(where) {
-    const l = this.at(where), b = await this.reach(l);
-    const hit = await l.evaluate((e) => {
+    const l = this.at(where);
+    let b = await this.reach(l);
+    const look = () => l.evaluate((e) => {
       const list = [...e.getClientRects()].filter((r) => r.width > 1 && r.height > 1).concat(e.getBoundingClientRect());
       for (const r of list) for (const [u, v] of [[.5, .5], [.3, .5], [.7, .5], [.5, .25], [.5, .75]]) {
         const x = r.left + r.width * u, y = r.top + r.height * v, h = document.elementFromPoint(x, y);
@@ -112,13 +114,19 @@ export class Reader {
       const r = list.at(-1), h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
       return { over: h ? h.tagName.toLowerCase() + (h.id ? '#' + h.id : '') + (h.getAttribute('class') ? '.' + h.getAttribute('class').split(' ')[0] : '') : 'the edge of the window' };
     });
+    // What covers a control may be on its way out, on a slow machine for a second or two. A reader waits as well.
+    let hit = await look();
+    for (let i = 0; hit.over && i < 10; i++) { await this.pause(250); b = await this.reach(l); hit = await look(); }
     if (hit.over) throw new Error(`cannot be pressed: ${hit.over} lies over it at ${Math.round(b.x)}, ${Math.round(b.y)}`);
     return hit;
   }
   async press(where, { calm = 260 } = {}) {
     const { x, y } = await this.spot(where);
+    const had = await this.p.evaluate(() => { if (window.siteTestClicks === undefined) { window.siteTestClicks = 0; addEventListener('click', () => { window.siteTestClicks++; }, true); } return new Promise((f) => requestAnimationFrame(() => requestAnimationFrame(() => f(window.siteTestClicks)))); }).catch(() => 0);
     if (this.touch) await this.p.touchscreen.tap(x, y);
     else { await this.p.mouse.move(x - 6, y - 4); await this.pause(60); await this.p.mouse.move(x, y); await this.pause(60); await this.p.mouse.down(); await this.pause(90); await this.p.mouse.up(); }
+    // A busy machine hands the press to the page late: the pause a reader makes starts when the page has it.
+    await this.p.waitForFunction((n) => window.siteTestClicks !== n, had, { timeout: 2500, polling: 40 }).catch(() => {});
     await this.pause(calm);
   }
   async tapAt(x, y) {
@@ -133,7 +141,9 @@ export class Reader {
     if (hold) await hold();
     await this.pause(120); await this.p.mouse.up(); await this.pause(350);
   }
-  async type(where, text) { await this.press(where); await this.at(where).pressSequentially(text, { delay: 45 }); }
+  async type(where, text) { await this.press(where); await this.at(where).pressSequentially(text, { delay: 45, timeout: 25000 }); }
+  // Until a thing has stopped moving: its box is the same three looks in a row.
+  async still(where) { let last = '', same = 0; for (let i = 0; i < 50 && same < 3; i++) { const now = JSON.stringify(await this.at(where).boundingBox()); same = now === last ? same + 1 : 0; last = now; await this.pause(80); } return JSON.parse(last); }
   async key(name, calm = 180) { await this.p.keyboard.press(name); await this.pause(calm); }
 
   // From the top of the page to its foot, a little less than a window at a time, as reading does it.
@@ -147,8 +157,11 @@ export class Reader {
   async top() { await this.p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await this.pause(150); }
   // The band with Menu hides on the way down and comes back on the way up.
   async band() {
-    await this.p.evaluate(() => scrollBy({ top: -160, behavior: 'instant' })); await this.pause(250);
-    if (!await this.until(() => { const b = document.querySelector('.am-band'); return b && b.getBoundingClientRect().top > -2; }, null, 3000)) throw new Error('the bar at the top of the page did not come back after a scroll up');
+    for (let i = 0; i < 4; i++) {
+      await this.p.evaluate(() => scrollBy({ top: -160, behavior: 'instant' })); await this.pause(250);
+      if (await this.until(() => { const b = document.querySelector('.am-band'); return b && b.getBoundingClientRect().top > -2; }, null, 1500)) return;
+    }
+    throw new Error('the bar at the top of the page did not come back after a scroll up');
   }
 
   // A sentence that tells the reader what to do must be there to read, above the thing it is about.
@@ -163,8 +176,8 @@ export class Reader {
   async follow(f, file) {
     // The front page answers at the bare address as well.
     const there = (u) => u.startsWith(this.base + encodeURI(file)) || (file === 'index.html' && u.split('#')[0] === this.base), from = this.p.url();
-    const tab = this.context.waitForEvent('page', { timeout: 7000 }).then(async (p) => { this.listen(p); await p.waitForLoadState('domcontentloaded'); return p; });
-    const same = this.p.waitForURL((u) => u.href !== from && there(u.href), { timeout: 7000, waitUntil: 'domcontentloaded' }).then(() => this.p);
+    const tab = this.context.waitForEvent('page', { timeout: 15000 }).then(async (p) => { this.listen(p); await p.waitForLoadState('domcontentloaded'); return p; });
+    const same = this.p.waitForURL((u) => u.href !== from && there(u.href), { timeout: 15000, waitUntil: 'domcontentloaded' }).then(() => this.p);
     tab.catch(() => {}); same.catch(() => {});
     await f();
     const p = await Promise.any([tab, same]).catch(() => null);

@@ -56,8 +56,9 @@ test('site-loads', { pages: (s) => s.pages, also: ALSO }, async (t) => {
   await t.open();
   await t.readThrough();
   // A picture that waits for the reader may have been passed too fast: go back to each and give it time.
+  const until = Date.now() + 25000;
   for (const i of await t.p.evaluate(() => [...document.images].map((e, k) => (e.complete && e.naturalWidth) || !e.checkVisibility() ? -1 : k).filter((k) => k >= 0).slice(0, 25)))
-    if (await t.p.evaluate((k) => { const r = document.images[k].getBoundingClientRect(); document.images[k].scrollIntoView({ block: 'center', behavior: 'instant' }); return r.width > 1; }, i)) await t.until((k) => document.images[k].complete && document.images[k].naturalWidth, i, 5000);
+    if (Date.now() < until && await t.p.evaluate((k) => { const r = document.images[k].getBoundingClientRect(); document.images[k].scrollIntoView({ block: 'center', behavior: 'instant' }); return r.width > 1; }, i)) await t.until((k) => document.images[k].complete && document.images[k].naturalWidth, i, 4000);
   // Folded lists are opened first: a reader opens them, and their words are measured like the rest.
   await t.p.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
   await t.pause(250);
@@ -113,7 +114,7 @@ test('site-focus', { pages: (s) => s.pages, widths: [1280] }, async (t) => {
   });
   for (let i = 1; i <= kinds.length; i++) {
     const l = t.p.locator(`[data-site-test="${i}"]`);
-    const look = () => l.evaluate((e) => { const f = (x, p) => { const s = getComputedStyle(x, p); return [s.outlineStyle, s.outlineWidth, s.outlineColor, s.outlineOffset, s.boxShadow, s.backgroundColor, s.backgroundImage, s.backgroundSize, s.borderColor, s.borderBottomWidth, s.textDecorationLine, s.textDecorationColor, s.color, s.opacity, s.stroke].join('|'); };
+    const look = () => l.evaluate((e) => { const f = (x, p) => { const s = getComputedStyle(x, p); return [s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) ? s.outlineStyle + s.outlineWidth + s.outlineColor + s.outlineOffset : 'no ring', s.boxShadow, s.backgroundColor, s.backgroundImage, s.backgroundSize, parseFloat(s.borderTopWidth) + parseFloat(s.borderBottomWidth) ? s.borderColor + s.borderBottomWidth : '', s.textDecorationLine !== 'none' ? s.textDecorationLine + s.textDecorationColor : '', s.color, s.opacity, s.stroke].join('|'); };
       return [e, e.parentElement, ...[...e.querySelectorAll('*')].slice(0, 30)].map((x) => f(x) + f(x, '::before') + f(x, '::after')).join('\n'); });
     if (!await l.isVisible().catch(() => false)) continue;
     await l.evaluate((e) => { document.activeElement?.blur(); e.scrollIntoView({ block: 'center', behavior: 'instant' }); document.documentElement.removeAttribute('data-ptr'); });

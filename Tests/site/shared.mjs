@@ -38,9 +38,9 @@ test('site-menu', { pages: has('id="am-mini"'), covers: ['.am-band button', '#am
   const free = await t.p.evaluate((m) => { for (let y = innerHeight - 12; y > 90; y -= 20) for (let x = 12; x < innerWidth; x += 24) { const e = document.elementFromPoint(x, y); if (!e || !e.closest(m + ',.am-band')) return { x, y }; } return null; }, MENU);
   if (free) { await t.tapAt(free.x, free.y); await t.expect(await shut(t), 'a press outside the menu does not close it'); await t.expect(t.p.url().startsWith(t.base + encodeURI(t.page)), 'a press outside the menu followed a link that lay under it'); }
   else { await t.press(burger(t)); await t.expect(await shut(t), 'the Close button does not close the menu, which fills the window'); }
-  // One row is followed to its page. Each page takes the next row, and the front page takes them all, so every row is pressed.
+  // One row is followed to its page. Each page takes the next row, and the front page takes them all once, so every row is pressed.
   const turn = t.site.pages.indexOf(t.page) + Object.values([375, 768, 1280]).indexOf(t.width) * 5;
-  const list = t.page === 'index.html' ? rows.map((_, i) => i) : [turn % rows.length];
+  const list = t.page === 'index.html' && t.width === 1280 ? rows.map((_, i) => i) : [turn % rows.length];
   for (const i of list) {
     const to = inside(rows[i].href, t.page);
     if (!to || to.file === t.page) continue;
@@ -101,8 +101,7 @@ test('site-share', { pages: has('id="share-panel"'), covers: ['.sp-endbtn'] }, a
     if (door === '.am-band-share') await t.band();
     await t.press(door);
     if (!await t.expect(await isOpen(), 'the share button opens nothing')) continue;
-    await t.pause(200);
-    const box = await t.p.locator('#share-panel').boundingBox();
+    const box = await t.still('#share-panel');
     await t.expect(box.x >= -1 && box.x + box.width <= t.width + 1 && box.y >= -1 && box.y + box.height <= t.p.viewportSize().height + 1, 'the share card stands partly outside the window');
     await t.press('#share-panel .sp-copy');
     await t.expect(await t.until(() => /copied/i.test(document.querySelector('#share-panel .sp-status').textContent), null, 3000), 'Copy link says nothing after it is pressed');
@@ -239,7 +238,7 @@ test('site-redirects', { pages: ['index.html'], widths: [1280] }, async (t) => {
     const said = inside(/url=([^"'>]+)/i.exec(t.site.text(f))?.[1] || '', f);
     await t.open('about/about.html');
     await t.p.goto(t.base + f, { waitUntil: 'commit' }).catch(() => {});
-    const ok = said && await t.p.waitForURL((u) => u.href.startsWith(t.base + encodeURI(said.file)), { timeout: 6000 }).then(() => true, () => false);
+    const ok = said && t.site.files.has(said.file) && await t.p.waitForURL((u) => u.href.startsWith(t.base + encodeURI(said.file)), { timeout: 6000 }).then(() => true, () => false);
     await t.expect(ok, `the old address ${f} does not lead to ${said && said.file}`, { page: f });
     t.did();
   }

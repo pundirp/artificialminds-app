@@ -314,7 +314,8 @@
    "tests": [
     "Tests/pipeline/test_runner.py",
     "Tests/pipeline/test_rules.py",
-    "Tests/pipeline/test_scan_log.py"
+    "Tests/pipeline/test_scan_log.py",
+    "Tests/pipeline/test_site.py"
    ],
    "must_print": "^Ran [1-9]\\d* tests"
   },

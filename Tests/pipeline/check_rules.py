@@ -12,6 +12,7 @@ The rules, by the name each FAIL line starts with:
   required-quick              the quick level holds what required-quick.json asks for, no less
   register                    every test has a row in Tests/REGISTER.json and every row has its test
   site-tests                  every test of the website has a row that names its file, and every such row its test
+  site-workflow               site.yml tests the website in the three browsers, once an hour, and joins their results
   unit-rows                   every class of unit tests is in exactly one unit row
   old-screen-tests            no new test class joins the old ones in UITests/: new ones go in UITests/Behaviours/
   skip-reason                 a skip in the new test folders gives its reason
@@ -275,6 +276,23 @@ def site_tests(root):
         yield "Tests/REGISTER.json", n, "its test is not in the tree"
 
 
+def site_workflow(root):
+    path = WORKFLOWS + "/site.yml"
+    if not os.path.isdir(os.path.join(root, SITE)):
+        return
+    if not os.path.exists(os.path.join(root, path)):
+        yield path, "site", "the workflow of the website's tests is gone"
+        return
+    text = "\n".join(bare(read(root, path)))
+    for need, what in ((r"engine: \[webkit, chromium, firefox\]", "it does not run in the three browsers"),
+                       (r"^\s*run: python3 tools/test\.py site --site site-copy --engines \$\{\{ matrix\.engine \}\} --part \$\{\{ matrix\.part \}\}$",
+                        "no job tests every page"),
+                       (r"^\s*run: python3 tools/test\.py site --combine artifacts/parts$", "no job joins the results"),
+                       (r"^\s*- cron: '\d+ \* \* \* \*'$", "it does not look once an hour")):
+        if not re.search(need, text, re.M):
+            yield path, "site", what
+
+
 def unit_rows(root):
     """Every class of unit tests belongs to exactly one unit row, so that none is left out and none runs twice."""
     try:
@@ -411,7 +429,7 @@ def required_quick(root):
 
 
 RULES = {"continue-on-error": continue_on_error, "hosted-mac": hosted_mac, "quick-workflow": quick_workflow,
-         "plain-runs": plain_runs, "required-quick": required_quick, "register": register, "site-tests": site_tests,
+         "plain-runs": plain_runs, "required-quick": required_quick, "register": register, "site-tests": site_tests, "site-workflow": site_workflow,
          "unit-rows": unit_rows, "old-screen-tests": old_screen_tests,
          "skip-reason": skip_reason, "long-dash": long_dash, "home-folder": home_folder, "no-network": no_network}
 

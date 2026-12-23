@@ -61,7 +61,7 @@ test('site-names-of-minds', { pages: ['stillpoint/stillpoint.html'], covers: ['.
   await t.expect(!await shown(), 'the list of the seven minds is open before anyone asks');
   await t.press('.who', { calm: 500 });
   await t.expect(await shown() && await t.p.locator('#who-names > span').count() === 7, 'the words "seven artificial minds" were pressed and seven names do not show');
-  const b = await t.p.locator('#who-names').boundingBox();
+  const b = await t.still('#who-names');
   await t.expect(b.x >= -1 && b.x + b.width <= t.width + 1, 'the list of names stands partly outside the window');
   await t.p.mouse.move(5, 5);
   await t.press('h1,h2,.text p:last-of-type', { calm: 500 });
@@ -75,7 +75,10 @@ test('site-moving-drawings', { pages: Object.keys(HEROES), widths: [1280] }, asy
   const box = HEROES[t.page];
   const frames = async (n, gap) => { const l = t.p.locator(box).first(), set = new Set(); await t.reach(l); for (let i = 0; i < n; i++) { set.add((await l.screenshot({ timeout: 8000 })).toString('base64')); await t.pause(gap); if (set.size > 2) break; } return set.size; };
   await t.open(); await t.pause(700);
-  await t.expect(await frames(26, 260) > 1, 'the drawing at the top does not move');
+  // Three of the drawings move by WebGL. A browser without it gets the still drawing, as the pages promise.
+  const still = /getContext\(['"]webgl/.test(t.site.text(t.page)) && !await t.p.evaluate(() => !!document.createElement('canvas').getContext('webgl'));
+  if (still) t.note(`${t.engine} here has no WebGL: the drawing stays still, as it should then`);
+  await t.expect(await frames(still ? 6 : 26, 260) > 1 === !still, still ? 'without WebGL the drawing at the top does not stay as it is' : 'the drawing at the top does not move');
   await t.open(t.page, { calm: true }); await t.pause(900);
   await t.expect(await frames(6, 300) === 1, 'the drawing at the top moves although the reader asked for less motion');
   t.did();

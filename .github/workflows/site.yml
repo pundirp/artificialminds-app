@@ -1,8 +1,8 @@
 # The website, tested whole: every page in three browsers at three widths, against a copy, never against the live site.
 #
 #   look:     asks GitHub for the newest commit of the public website. When that commit has been tested, the run ends here
-#   browser:  one machine for each browser: takes the copy of the site and runs tools/test.py site
-#   site:     joins the three results, writes the summary, and notes the commit as tested
+#   browser:  two machines for each browser, which share the visits: each takes the copy of the site and runs tools/test.py site
+#   site:     joins the six results, writes the summary, and notes the commit as tested
 #
 # The timer asks once an hour. GitHub runs timers from the default branch alone. The note of what was tested is an entry
 # in the Actions cache named after the commit: no token and no secret.
@@ -67,7 +67,7 @@ jobs:
           fi
 
   browser:
-    name: ${{ matrix.engine }}
+    name: ${{ matrix.engine }} ${{ matrix.part }}
     needs: look
     if: ${{ needs.look.outputs.go == 'true' }}
     runs-on: ubuntu-24.04
@@ -76,6 +76,7 @@ jobs:
       fail-fast: false
       matrix:
         engine: [webkit, chromium, firefox]
+        part: ['1/2', '2/2']
     steps:
       - name: Start the clock
         run: echo "AM_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
@@ -102,11 +103,11 @@ jobs:
         working-directory: Tests/pages
         run: npx playwright install-deps ${{ matrix.engine }} > /tmp/deps.txt 2>&1 || { tail -20 /tmp/deps.txt; exit 1; }
       - name: Test the website
-        run: python3 tools/test.py site --site site-copy --engines ${{ matrix.engine }}
+        run: python3 tools/test.py site --site site-copy --engines ${{ matrix.engine }} --part ${{ matrix.part }}
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: site-${{ matrix.engine }}
+          name: site-${{ matrix.engine }}-${{ strategy.job-index }}
           path: artifacts/test-results
 
   site:
@@ -123,13 +124,13 @@ jobs:
           path: artifacts/parts
       - name: Join the results
         run: python3 tools/test.py site --combine artifacts/parts
-      # A commit counts as tested when all three browsers left a result, also when they found faults: the red run has said so.
+      # A commit counts as tested when all six machines left a result, also when they found faults: the red run has said so.
       - name: Note the commit as tested
         id: note
         if: always()
         run: |
           n=$(find artifacts/parts -name webkit.json -o -name chromium.json -o -name firefox.json | wc -l)
-          if [ "$n" -eq 3 ]; then date -u > site-tested.txt; echo "done=true" >> "$GITHUB_OUTPUT"; fi
+          if [ "$n" -eq 6 ]; then date -u > site-tested.txt; echo "done=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/cache/save@v5
         if: ${{ always() && steps.note.outputs.done == 'true' }}
         with:

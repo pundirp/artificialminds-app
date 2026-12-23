@@ -1,6 +1,6 @@
 // Runs the website's tests in one or more browsers against a local copy of the site. Started by tools/test.py site.
 //   node Tests/site/run.mjs --site FOLDER [--level quick|full] [--pages changed.txt] [--engines webkit,chromium,firefox]
-//        [--widths 375,768,1280] [--only id,id] [--page file.html] [--workers N] [--out DIR]
+//        [--widths 375,768,1280] [--only id,id] [--page file.html] [--part 1/2] [--workers N] [--out DIR]
 // It writes one results file for each browser (ENGINE.json) and pictures of the faults into --out, prints a line for each
 // fault and ends with status 1 when there is one. A browser that is not installed is a failure, never a skip.
 import fs from 'node:fs';
@@ -21,13 +21,15 @@ const LIMIT = 150000;            // no single test on one page takes longer
 const opt = {};
 for (let i = 2; i < process.argv.length; i += 2) {
   const k = process.argv[i].slice(2);
-  if (!['site', 'level', 'pages', 'engines', 'widths', 'only', 'page', 'workers', 'out'].includes(k) || !process.argv[i + 1]) stop('unknown option ' + process.argv[i]);
+  if (!['site', 'level', 'pages', 'engines', 'widths', 'only', 'page', 'workers', 'part', 'out'].includes(k) || !process.argv[i + 1]) stop('unknown option ' + process.argv[i]);
   opt[k] = process.argv[i + 1];
 }
 function stop(why) { console.log('ERROR the website tests could not run: ' + why); process.exit(2); }
 if (!opt.site || !fs.existsSync(path.join(opt.site, 'index.html'))) stop('--site must name a folder that holds the website (its index.html is not there)');
 for (const f of fs.readdirSync(path.join(HERE, 'pieces')).sort()) if (f.endsWith('.mjs')) await import('./pieces/' + f);
 
+const [part, ofParts] = (opt.part || '1/1').split('/').map(Number);      // one half of the visits, for a second machine
+if (!(part >= 1 && part <= ofParts)) stop('--part is written 1/2 or 2/2');
 const quick = opt.level === 'quick', out = path.resolve(opt.out || path.join(HERE, '../../artifacts/site'));
 const engines = (opt.engines || (quick ? 'webkit,chromium' : ENGINES.join(','))).split(','), widths = (opt.widths || '375,768,1280').split(',').map(Number);
 for (const e of engines) if (!ENGINES.includes(e)) stop(`there is no browser called ${e}; the three are ${ENGINES.join(', ')}`);
@@ -71,7 +73,7 @@ async function inBrowser(engine) {
   // ---- the files, which need no browser
   const planned = new Set();
   for (const [id, check] of Object.entries(checks)) {
-    if (only && !only.includes(id) || opt.page) continue;
+    if (only && !only.includes(id) || opt.page || part !== 1) continue;
     planned.add(id);
     try {
       const [n, faults, more = []] = check(site);
@@ -94,21 +96,28 @@ async function inBrowser(engine) {
   for (const t of tests) {
     if (!wanted(t) || (t.engines && !t.engines.includes(engine))) continue;
     for (const page of pagesOf(t, site).filter((p) => set.has(p))) for (const width of t.widths.filter((w) => widths.includes(w))) jobs.push({ test: t, page, width });
-    if (jobs.some((j) => j.test === t)) [t.id, ...t.also].forEach((x) => { if (!only || only.includes(x)) planned.add(x); });
   }
-  if (!jobs.length && !planned.size) stop('nothing was chosen, so nothing would be tested');
   // Long pages first, so that no worker is left alone with one at the end.
   const weight = (j) => fs.statSync(path.join(site.root, j.page)).size * (j.test.id === 'site-loads' ? 2 : 1);
   jobs.sort((a, b) => weight(b) - weight(a));
+  jobs.splice(0, jobs.length, ...jobs.filter((_, i) => i % ofParts === part - 1));
+  for (const { test: t } of jobs) for (const x of [t.id, ...t.also]) if (!only || only.includes(x)) planned.add(x);
+  if (!planned.size) stop('nothing was chosen, so nothing would be tested');
   const count = jobs.length, seconds = {};
-  const work = async () => {
+  const start = () => kind.launch({ proxy: { server: 'http://127.0.0.1:9', bypass: '127.0.0.1,localhost' } });
+  // Two pages in one Firefox take the mouse from each other in the middle of a drag, so there each worker has its own.
+  const work = async (shared) => {
+    const browser = shared || await start();
+    try { await visits(browser); } finally { if (!shared) await browser.close().catch(() => {}); }
+  };
+  const visits = async (browser) => {
     for (let j; (j = jobs.shift());) {
       if (!browser.isConnected()) {
         report.faults.push({ id: j.test.id, page: 'the browser', width: 0, engine, says: `the browser closed itself, and ${jobs.length + 1} visits were not made`, key: 'CLOSED' });
         jobs.length = 0;
         return;
       }
-      const t = new Reader({ site, base, browser, engine, out, report }, j), start = Date.now(), had = report.faults.length, did = report.did[j.test.id] || 0;
+      const t = new Reader({ site, base, browser, engine, out, report }, j), then = Date.now(), had = report.faults.length, did = report.did[j.test.id] || 0;
       let clock;
       try {
         await Promise.race([j.test.run(t), new Promise((_, no) => { clock = setTimeout(() => no(new Error(`was not over after ${LIMIT / 1000} seconds`)), LIMIT); })]);
@@ -118,12 +127,12 @@ async function inBrowser(engine) {
         const line = (String(e.stack).match(/(\w[\w-]*\.mjs):(\d+)/g) || []).find((x) => !/^(reader|run)\.mjs/.test(x)) || '';
         await t.fault(`the test could not go on: ${words} (${line})`, { key: 'STUCK ' + line.split(':')[0] });
       } finally { clearTimeout(clock); await t.close(); }
-      seconds[j.test.id] = (seconds[j.test.id] || 0) + (Date.now() - start) / 1000;
-      if (process.env.SITE_SHOW) console.log(`${((Date.now() - start) / 1000).toFixed(1)} s ${j.test.id} ${j.page} ${j.width}`);
+      seconds[j.test.id] = (seconds[j.test.id] || 0) + (Date.now() - then) / 1000;
+      if (process.env.SITE_SHOW) console.log(`${((Date.now() - then) / 1000).toFixed(1)} s ${j.test.id} ${j.page} ${j.width}`);
     }
   };
-  const workers = +opt.workers || Math.max(2, Math.min(6, Math.round(os.availableParallelism() * 1.5)));
-  await Promise.all(Array.from({ length: workers }, work));
+  const workers = +opt.workers || Math.max(2, Math.min(5, os.availableParallelism() + 1));
+  await Promise.all(Array.from({ length: workers }, () => work(engine === 'firefox' ? null : browser)));
   await browser.close().catch(() => {});
 
   // ---- known faults are printed and do not fail; a second one like it, or a larger one, is new
@@ -140,7 +149,7 @@ async function inBrowser(engine) {
   };
   const faults = group(fresh, () => ({})), old = group(chosen.filter((f) => f.known), (g) => ({ known: g.known }));
   const cured = known.filter((k) => k.engines.includes(engine) && planned.has(k.id) && (k.page.endsWith('.html') && !checks[k.id] ? set.has(k.page) : true) && !used.has(k) && k.widths.some((w) => !w || widths.includes(w)));
-  const result = { engine, version, level: quick ? 'quick' : 'full', pages: set.size, widths, all: [...new Set(all)], planned: [...planned], did: report.did, jobs: count, seconds: Math.round((Date.now() - began) / 1000), each: Object.fromEntries(Object.entries(seconds).map(([k, v]) => [k, Math.round(v)]).sort((a, b) => b[1] - a[1])),
+  const result = { engine, version, part, of: ofParts, level: quick ? 'quick' : 'full', pages: set.size, widths, all: [...new Set(all)], planned: [...planned], did: report.did, jobs: count, seconds: Math.round((Date.now() - began) / 1000), each: Object.fromEntries(Object.entries(seconds).map(([k, v]) => [k, Math.round(v)]).sort((a, b) => b[1] - a[1])),
     faults, known: old, cured: cured.map((k) => ({ id: k.id, page: k.page, says: k.says })), notes: report.notes, questions: report.questions, remarks: notes };
   fs.writeFileSync(path.join(out, engine + '.json'), JSON.stringify(result, null, 1));
   for (const f of old) console.log(`KNOWN ${f.page}: ${f.says}, at ${f.widths.join(', ') || 'any width'}, ${engine}. ${f.known}`);

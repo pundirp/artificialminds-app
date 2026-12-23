@@ -111,11 +111,12 @@ const value = (t, id) => t.p.locator(id).getAttribute('aria-valuenow').then(Numb
 test('site-light-line', { pages: at('c08-where-light-begins'), covers: ['#line', '#amark'] }, async (t) => {
   await t.open();
   await t.orientation('.orient', '#spectrum', /Drag the red line/);
+  await t.until(() => [...document.querySelectorAll('#spectrum img')].every((i) => i.complete && i.naturalWidth));
   await t.reach('#spectrum .cell[data-i="5"]');
   const middle = async (sel) => { const b = await t.p.locator(sel).boundingBox(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; };
   // The line: from its handle to just above the dog, so that the dog is outside and the infant is in.
   await t.p.locator('#handle').evaluate((e) => { const r = e.getBoundingClientRect(); if (r.top < 120 || r.bottom > innerHeight - 200) e.scrollIntoView({ block: 'center', behavior: 'instant' }); });
-  await t.pause(200);
+  await t.pause(400); await t.still('#handle');
   const h = await middle('#handle'), dog = await middle('.cell[data-i="7"]'), infant = await middle('.cell[data-i="8"]'), goal = { x: h.x, y: (dog.y + infant.y) / 2 };
   let held = 0;
   await t.drag(h, goal, { hold: async () => { held = Math.abs((await middle('#handle')).y - goal.y); } });
@@ -126,10 +127,11 @@ test('site-light-line', { pages: at('c08-where-light-begins'), covers: ['#line',
   await t.expect(await t.p.locator('.cell[data-i="8"].inside').count() === 1 && await t.p.locator('.cell[data-i="7"].inside').count() === 0, 'the things above the line are not lit, or one below it is');
   await t.expect(await t.p.locator('#closing').isVisible(), 'the closing words do not open after the line is placed');
   // The marker: from where it waits to the fish.
-  const chip = await middle('#amark .chip'), fish = await middle('.cell[data-i="5"]');
-  if (chip.y > t.p.viewportSize().height - 20) { await t.p.evaluate(() => scrollBy({ top: 220, behavior: 'instant' })); await t.pause(200); }
+  await t.still('#amark .chip');
+  const chip = await middle('#amark .chip');
+  if (chip.y > t.p.viewportSize().height - 20) { await t.p.evaluate(() => scrollBy({ top: 220, behavior: 'instant' })); await t.pause(300); await t.still('#amark .chip'); }
   const c2 = await middle('#amark .chip'), f2 = await middle('.cell[data-i="5"]');
-  await t.drag(c2, { x: c2.x, y: f2.y - (chip.y - chip.y) });
+  await t.drag(c2, { x: c2.x, y: f2.y });
   await t.expect((await t.words('#ptitle')).includes('counted as not feeling'), `the marker lies below the line and its answer reads "${await t.words('#ptitle')}"`);
   await t.expect(/The line: from the infant up\. The marker: between the/.test(await t.words('#psource')), 'the words under the marker do not tell both places');
   t.did();

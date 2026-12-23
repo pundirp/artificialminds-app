@@ -55,7 +55,7 @@ def run(a, root, runner):
         parts = work(a, root, level, engines, out, began)
     budget = reg["levels"].get(level, {}).get("budget_seconds")
     s = join(rows, parts, engines, level, whole, a, runner, time.time() - began, budget)
-    code = runner.finish(s, a.out, level if a.combine or engines == whole else f"{level}-{'-'.join(engines)}")
+    code = runner.finish(s, a.out, level if a.combine or engines == whole else f"{level}-{'-'.join(engines)}" + (a.part or "").replace("/", "-of-"))
     tell(parts)
     return code
 
@@ -69,6 +69,8 @@ def work(a, root, level, engines, out, began):
                level.split("-")[1], "--engines", ",".join(engines), "--out", out]
     if a.pages:
         command += ["--pages", os.path.abspath(a.pages)]
+    if a.part:
+        command += ["--part", a.part]
     if a.only:
         command += ["--only", ",".join(a.only)]
     code = subprocess.call(command, cwd=root, stdin=subprocess.DEVNULL)
@@ -101,7 +103,29 @@ def read_parts(folder):
             if file in [e + ".json" for e in NAMES]:
                 with open(os.path.join(base, file), encoding="utf-8") as f:
                     parts.append(json.load(f))
-    return parts
+    return [together([p for p in parts if p["engine"] == e]) for e in NAMES if any(p["engine"] == e for p in parts)]
+
+
+def together(halves):
+    """One browser's result from the machines that shared its visits. A machine that left nothing makes an error."""
+    bad = [p for p in halves if p.get("error")]
+    if bad:
+        return bad[0]
+    p, need = dict(halves[0]), halves[0].get("of", 1)
+    have = sorted(h.get("part", 1) for h in halves)
+    if have != list(range(1, need + 1)):
+        return {"engine": p["engine"], "error": f"it ran on {need} machines and results came from {len(set(have))}"}
+    for h in halves[1:]:
+        p["planned"] = sorted(set(p["planned"]) | set(h["planned"]))
+        p["did"] = {k: p["did"].get(k, 0) + h["did"].get(k, 0) for k in {*p["did"], *h["did"]}}
+        p["each"] = {k: p["each"].get(k, 0) + h["each"].get(k, 0) for k in {*p["each"], *h["each"]}}
+        for k in ("faults", "known", "notes", "questions", "remarks"):
+            p[k] = p[k] + h[k]
+        p["jobs"], p["seconds"] = p["jobs"] + h["jobs"], max(p["seconds"], h["seconds"])
+        p["began"] = min(p.get("began", time.time()), h.get("began", time.time()))
+    # A known fault is gone when no machine has seen it.
+    p["cured"] = [k for k in p["cured"] if all(k in h["cured"] for h in halves)]
+    return p
 
 
 def words(f):
@@ -118,7 +142,7 @@ def join(rows, parts, engines, level, whole, a, runner, seconds, budget):
             continue
         ran = [p for p in by.values() if id in p.get("planned", [])]
         here = [p for p in by.values() if not p.get("error")]
-        if level == "site-quick" and here and not ran and all(id in p["all"] for p in here):
+        if (level == "site-quick" or a.part) and here and not ran and all(id in p["all"] for p in here):
             away.append(id)                        # none of the chosen pages holds what this row tests
             continue
         expected.append(row)
@@ -149,7 +173,7 @@ def join(rows, parts, engines, level, whole, a, runner, seconds, budget):
         if r["why"]:
             r["status"] = "failed"
         results.append(r)
-    scope = "whole level" if engines == whole and not a.only else ", ".join(engines) + (", chosen rows" if a.only else "")
+    scope = "whole level" if engines == whole and not a.only and not a.part else ", ".join(engines) + (", chosen rows" if a.only else "")
     s = runner.summarise(level, scope, expected, results, seconds, budget)
     for e in engines:
         p = by.get(e)
@@ -169,7 +193,8 @@ def join(rows, parts, engines, level, whole, a, runner, seconds, budget):
     s["results"].sort(key=lambda r: r["status"] == "passed")
     s["notes"] = list(dict.fromkeys(s["notes"]))
     if away:
-        s["notes"].append(f"{len(away)} tests belong to pages that did not change and were not run")
+        s["notes"].append(f"{len(away)} tests belong to " + ("the other machines" if a.part else "pages that did not change")
+                          + " and were not run")
     s["ok"] = not s["problems"]
     return s
 

@@ -487,6 +487,7 @@ def main(argv=None, root=ROOT):
     ap.add_argument("--site", metavar="FOLDER")
     ap.add_argument("--pages", metavar="FILE", help="site: a list of changed files, one on each line")
     ap.add_argument("--engines", metavar="NAMES", help="site: webkit,chromium,firefox or some of them")
+    ap.add_argument("--part", metavar="1/2", help="site: one half of the visits, for a machine that shares the work")
     ap.add_argument("--level", choices=("quick", "full"), help="site: quick when --pages is given, else full")
     ap.add_argument("--out", default=os.path.join(root, "artifacts", "test-results"))
     ap.add_argument("--allow-missing-toolchain", action="store_true",

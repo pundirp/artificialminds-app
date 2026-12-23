@@ -29,7 +29,6 @@ test('site-story-twain', { pages: page, covers: ['#twain .sent', '#twbtn'] }, as
   t.did();
 });
 
-const dial = (row) => row.locator('.dcol .dial .num').innerText();
 async function runPangram(t, fig, i) {
   const row = t.p.locator(`${fig} [data-row]`).nth(i), n = i + 1;
   if (await row.getAttribute('data-hum') !== null) {
@@ -40,6 +39,9 @@ async function runPangram(t, fig, i) {
   await t.press(row.locator('.pbtn.run'), { calm: 1300 });
   const svg = row.locator('.dcol .dial'), want = await svg.evaluate((e) => Math.round(+e.getAttribute(e.getAttribute('data-word') === 'AI' ? 'data-ai' : 'data-hu')));
   await t.expect((await svg.evaluate((e) => e.querySelector('.num').textContent)).startsWith(String(want)), `Pangram was run on text ${n} and the dial does not show its score, ${want}`);
+  const ring = await svg.evaluate((e) => ({ idle: e.classList.contains('isidle'), num: e.querySelector('.num').checkVisibility({ opacityProperty: true, visibilityProperty: true }), ai: parseFloat(e.querySelector('.arc.ai').getAttribute('stroke-dasharray')), want: +e.getAttribute('data-ai') }));
+  await t.expect(!ring.idle && ring.num, `Pangram was run on text ${n} and its dial still looks as if nothing had run`);
+  await t.expect(Math.abs(ring.ai - ring.want) < 4, `the ring of text ${n} is drawn to ${ring.ai}% and the score is ${ring.want}%`);
   await t.expect(await row.locator('.meta').isVisible() && /24 September 2026/.test(await t.words(row.locator('.meta'))), `the result of text ${n} does not say when it was measured`);
 }
 for (const [id, fig] of [['site-story-pangram', '#pangram-both'], ['site-story-pangram-mixed', '#pangram-mixed'], ['site-story-humanize', '#pangram-humanized']]) {
