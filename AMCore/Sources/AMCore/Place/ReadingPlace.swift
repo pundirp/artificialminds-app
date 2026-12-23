@@ -237,7 +237,9 @@ public struct PlaceBook: Codable, Sendable, Equatable {
         closing = nil
         if visit?.url == url { tick(date); return }
         tick(date)
-        let before = early.flatMap { $0.url == url ? $0.before : nil } ?? places[url]
+        // A first post that replaced nothing leaves nothing before the visit. Taken for the place before it, a line in the
+        // sources looked at for 20 seconds made an essay nobody had read a finished one.
+        let before: ReadingPlace? = if let e = early, e.url == url { e.before } else { places[url] }
         early = nil
         visit = Visit(url: url, last: date, finished: read?[url]?.finished ?? false, end: read?[url]?.end, before: before)
     }
