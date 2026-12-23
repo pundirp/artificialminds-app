@@ -2,17 +2,16 @@
 
 **No verdict yet.** The walk is under way. Each part is added here as its run is read.
 
-**Look at this first: the website's update of 17:57 UTC today may hide the top of every article in the app.** I have read this in the code and have not seen it on a screen yet. Run 51407547592 will show it.
+**Before anyone puts the website's newest pages into the app:** the update of 17:57 UTC today (website commit `a1e5db7`) hides the top 108 points of every article behind the app's bar. The title of "The AI-Future Canon" disappears whole. `main` and build 26 are safe today, because they show the pages they were built with and the website has no `app.json` that would bring newer ones.
 
-- `Contract/reader.css` line 9 makes room under the app's bar with `body::before { content: ""; display: block; height: var(--am-top, 0px); }`.
-- Website commit `a1e5db7` gives the same `body::before` another job, the white paper behind the page: `position: absolute; z-index: -1; height: 100%`. An absolute box makes no room, and the app's rule comes first in the page, so the website's rule wins.
-- The app fetches changed pages by itself. So the build that is already on TestFlight would show it as soon as it has the new pages, with no new upload.
-- A likely cure on the app's side is to make room in a way that a page can't take over, such as padding on `html`. The website could also give its paper to another element.
+- **Seen in** WebKit with the app's own `reader.css` and `reader.js`, at 402 by 874 points, run 51407990593: all eleven articles and the privacy policy move up by 108 points, and the experiments don't. The pink band in these pictures stands where the app's bar is: [the Canon today](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51407990593/top/ai-future-canon-bundle.jpg) and [with the new page](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51407990593/top/ai-future-canon-site-new.jpg), ["Who Killed Aldous Finch?" with the new page](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51407990593/top/who-killed-aldous-finch-site-new.jpg).
+- **Why:** `Contract/reader.css` line 9 makes room under the bar with `body::before`. The website now uses the same `body::before` for the white paper behind the page, with `position: absolute`, so it takes no room any more.
+- **A cure in the app:** make the room in a way a page can't take over, such as `padding-top` on `html`, and measure it on a page of the new kind.
 
 - **Commit:** `12a3e0d` on `main`, an unchanged Debug build. It holds `2a37bc87` (TestFlight build 26). Between the two, the app's own code changed in four lines of three files.
 - **Machine:** the owner's Mac runner, Xcode 27.3, iOS 27.3, simulators made for each run and deleted after it.
 - **The site:** a copy of the public site repository at `017b590` on the same Mac. The live site was not visited.
-- **Runs:** 51390461802 (blind half hour, iPhone 17 Pro and iPad Pro 13-inch), 51392251870 (the review steps, iPhone SE and iPhone 17 Pro).
+- **Runs:** 51390461802 (blind half hour, iPhone 17 Pro and iPad Pro 13-inch), 51392251870 (the review steps, iPhone SE and iPhone 17 Pro), 51407990593 (the website's new pages in WebKit on Linux).
 
 ## 1. The fresh blind half hour
 
