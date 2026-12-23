@@ -280,6 +280,55 @@ class Site(unittest.TestCase):
         self.assertEqual([i["state"] for i in issues], ["open", "closed"])
         self.assertEqual(issues[0]["title"], "The website could not be tested")
 
+    def lay(self, over, deleted=None):
+        """The site to be, from a small published site with `over` laid on it: (what changed, the folder)."""
+        pre = load("prepublish", "Tests", "site", "prepublish.py")
+        page = "<p>{}</p><!-- site-menu begin (stamped) -->{}<!-- site-menu end -->"
+        base, overlay, to = (tempfile.mkdtemp(dir=self.root) for _ in range(3))
+        for folder, files in ((base, {"index.html": page.format("home", "menu"), "a/b.html": page.format("b", "menu"), "a/s.css": "p{}", ".git/HEAD": "x"}), (overlay, over)):
+            for f, words in files.items():
+                os.makedirs(os.path.dirname(os.path.join(folder, f)), exist_ok=True)
+                with open(os.path.join(folder, f), "w", encoding="utf-8") as g:
+                    g.write(words)
+        gone = None
+        if deleted is not None:
+            gone = os.path.join(self.root, "deleted.txt")
+            with open(gone, "w", encoding="utf-8") as g:
+                g.write(deleted)
+        return pre, page, lambda: pre.build(base, overlay, gone, to), to
+
+    def test_before_a_publish_the_changed_files_lie_over_the_published_site(self):
+        _, page, build, to = self.lay({})
+        same = {"a/b.html": page.format("b", "menu")}
+        menu = {"a/b.html": page.format("b", "another menu")}
+        words = {"a/b.html": page.format("other words", "menu"), "new.html": "new"}
+        self.assertEqual(self.lay({**same, **words})[2](), ["a/b.html", "new.html"])
+        self.assertEqual(self.lay(menu)[2](), ["S a/b.html"])                       # stamped alone
+        pre, _, build, to = self.lay(words, "a/s.css\n")
+        self.assertEqual(build(), ["a/b.html", "new.html", "D a/s.css"])
+        self.assertFalse(os.path.exists(os.path.join(to, "a", "s.css")) or os.path.exists(os.path.join(to, ".git")))
+        for over, gone, says in ((same, None, "nothing changed"), ({}, None, "nothing changed"), (words, "a/none.css", "not in the site"),
+                                 (words, "../../secret", "not in the site"), ({"A/B.html": "x"}, None, "capitals")):
+            pre, _, build, _ = self.lay(over, gone)
+            with self.assertRaisesRegex(pre.Stop, says):
+                build()
+
+    def test_before_a_publish_the_summary_is_short_and_says_pass_or_fail_first(self):
+        pre = self.lay({})[0]
+        many = [result(e, faults=[{**FAULT, "page": f"p{i}.html", "engine": e} for i in range(30)]) for e in ENGINES[:2]]
+        lines = pre.faults_of(many)
+        self.assertEqual(len(lines), 30)
+        self.assertEqual(lines[0], "p0.html, 375, Safari's engine and Chrome's engine: words are cut")
+        a = mock.Mock(out=self.root, base="nowhere", overlay="nowhere", deleted=None)
+        for check, code, first in (((1, ["FAIL: 30 faults.", *lines]), 1, "FAIL"), ((0, ["PASS: 1 changed file(s)"]), 0, "PASS"), (pre.Stop("no browser"), 2, "FAIL: the test could not run: no browser")):
+            out = io.StringIO()
+            with mock.patch.object(pre, "check", side_effect=[check]), contextlib.redirect_stdout(out):
+                self.assertEqual(pre.run(a, self.root), code)
+            said = out.getvalue().splitlines()
+            self.assertTrue(said[0].startswith(first), said[0])
+            self.assertLessEqual(len(said), 15)
+            self.assertRegex(said[-1], r"It took \d+ seconds")
+
     def test_the_known_faults_that_let_more_through_are_named(self):
         diff = load("known_faults_diff", "Tests", "site", "known_faults_diff.py")
         one = {"id": "site-a", "page": "a.html", "key": "CUT", "widths": [375], "engines": ["webkit"], "date": "2026-12-23", "says": "cut", "by": 4}

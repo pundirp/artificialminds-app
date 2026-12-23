@@ -36,6 +36,8 @@
     // (WebKit gives the lines of an upright text in a drawing in the wrong place, so a drawing's words are taken as one box.)
     range.selectNodeContents(n);
     const list = (e.ownerSVGElement ? [e.getBoundingClientRect()] : [...range.getClientRects()]).filter((r) => r.width > .5 && r.height > .5);
+    // A drawing that holds two sets of labels, for a wide window and for a narrow one, puts one of them away.
+    if (!list.length && e.ownerSVGElement && [...e.ownerSVGElement.querySelectorAll('text')].some((x) => x.textContent.trim() === e.textContent.trim() && x !== e && x.getBoundingClientRect().width > 1)) continue;
     if (!list.length) { add('has no size', e, count, words); continue; }
     const all = list.reduce((s, r) => s + r.width, 0);
     list.forEach((r, k) => lines.push({ e, n: n, k, words, count: count * r.width / all, y: r.top + scrollY }));

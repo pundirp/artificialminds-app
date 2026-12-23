@@ -6,11 +6,13 @@ const loaded = (t) => t.until(() => { const i = document.getElementById('bimg');
 // The picture that shows against the site's list: its name, its note, its file and its number.
 const wrong = async (t, id) => {
   const w = t.facts.pictures[id], n = Object.keys(t.facts.pictures).indexOf(id) + 1;
-  const is = await t.p.evaluate(() => { const i = document.getElementById('bimg'); return { name: document.querySelector('#bcap .nm').textContent, note: document.getElementById('bnote').textContent, file: decodeURI(i.currentSrc || i.src), words: i.alt, number: document.getElementById('measure').getAttribute('aria-valuenow') || document.querySelector('[aria-valuenow]').getAttribute('aria-valuenow') }; });
+  const is = await t.p.evaluate(() => { const i = document.getElementById('bimg'); return { name: document.querySelector('#bcap .nm').textContent, note: document.getElementById('bnote').textContent, file: decodeURI(i.currentSrc || i.src), whole: decodeURI(i.src), words: i.alt, number: document.getElementById('measure').getAttribute('aria-valuenow') || document.querySelector('[aria-valuenow]').getAttribute('aria-valuenow') }; });
   const own = w.file.replace(/\.\w+$/, ''), bad = [];
   if (!t.same(is.name, `"${w.title}"`)) bad.push(`it is called ${is.name}, and its name is "${w.title}"`);
   if (!t.same(is.note, w.note)) bad.push(`its note reads "${is.note.slice(0, 60)}", and its own is "${w.note.slice(0, 60)}"`);
   if (!new RegExp(`/${own.replace(/[.*+?^$()|[\]\\{}]/g, '\\$&')}(-\\d+w)?\\.\\w+$`).test(is.file)) bad.push(`the file ${is.file.split('/').slice(-2).join('/')} shows, and its own is ${w.file}`);
+  // The file that shows when the smaller copies fail, and that a reader saves.
+  if (!is.whole.endsWith('/stillpoint/' + w.file)) bad.push(`its whole picture is ${is.whole.split('/').slice(-2).join('/')}, and its own is ${w.file}`);
   if (!t.same(is.words, w.title)) bad.push(`a screen reader says "${is.words}"`);
   if (+is.number !== n) bad.push(`it is number ${n} and the ruler says ${is.number}`);
   return bad;

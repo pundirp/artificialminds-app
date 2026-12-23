@@ -139,7 +139,8 @@ fault that grew, moved to another width or has a second one beside it fails. Whe
 go. The website lives in another repository, so a cure there does not turn these tests red.
 
 A row has `id` (the test), `page`, `key` (copy it from the results file), `widths`, `engines`, `date` (first seen), `says`
-(what a reader sees), and `by` when the fault has a size. Before a merge, a person reads what the list lets through now:
+(what a reader sees), and `by` when the fault has a size. `within` is for a size that differs from machine to machine, and
+`sometimes` says why a fault does not show on every machine. Before a merge, a person reads what the list lets through now:
 
     python3 Tests/site/known_faults_diff.py origin/main
 

@@ -172,7 +172,7 @@ async function inBrowser(engine) {
   };
   const faults = group(fresh, () => ({})), old = group(chosen.filter((f) => f.known), (g) => ({ known: g.known }));
   // Gone: this run looked where the fault was, and it was not there.
-  const cured = known.filter((k) => (!only || only.includes(k.id)) && k.engines.includes(engine) && !used.has(k) && (checks[k.id] ? planned.has(k.id) : k.widths.some((w) => made.has([k.id, k.page, w].join('|')))));
+  const cured = known.filter((k) => !k.sometimes && (!only || only.includes(k.id)) && k.engines.includes(engine) && !used.has(k) && (checks[k.id] ? planned.has(k.id) : k.widths.some((w) => made.has([k.id, k.page, w].join('|')))));
   const result = { engine, version, part, of: ofParts, level: quick ? 'quick' : 'full', pages: set.size, widths, all: [...new Set(all)], planned: [...planned], did: report.did, jobs: count, seconds: Math.round((Date.now() - began) / 1000), each: Object.fromEntries(Object.entries(seconds).map(([k, v]) => [k, Math.round(v)]).sort((a, b) => b[1] - a[1])),
     faults, known: old, cured: cured.map((k) => ({ id: k.id, page: k.page, says: k.says })), notes: report.notes, questions: report.questions, remarks: notes };
   fs.writeFileSync(path.join(out, engine + '.json'), JSON.stringify(result, null, 1));

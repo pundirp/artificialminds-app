@@ -42,7 +42,7 @@ def compare(old, new, key, wide, words):
             more = [f"{w} {', '.join(str(v) for v in y.get(w, []) if v not in x.get(w, []))}" for w in wide
                     if set(map(str, y.get(w, []))) - set(map(str, x.get(w, [])))]
             other = [f"{f}: {x.get(f)} -> {y.get(f)}" for f in {**x, **y} if f not in wide and x.get(f) != y.get(f)]
-            if more or any(o.startswith(("by:", "above:", "below:", "pair:")) for o in other):
+            if more or any(o.startswith(("by:", "within:", "above:", "below:", "pair:")) for o in other):
                 yield True, f"WIDENED  {words(y)}: {'; '.join(more + other)}"
             elif other or any(x.get(w) != y.get(w) for w in wide):
                 yield False, f"changed  {words(y)}: {'; '.join(other) or 'it reaches less far'}"

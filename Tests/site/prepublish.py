@@ -36,7 +36,7 @@ def names(folder):
                 raise Stop(f"{os.path.relpath(path, folder)} is a link and not a file")
             if f != ".DS_Store":
                 found.append(os.path.relpath(path, folder).replace(os.sep, "/"))
-    return found
+    return sorted(found)
 
 
 def text(path):
