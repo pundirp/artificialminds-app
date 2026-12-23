@@ -1,0 +1,29 @@
+import XCTest
+
+/// The Menu as the tests reach it. Since 23 December 2026 it is a list: Settings and Close beside the search field, the
+/// articles, and "Full site map" and "About Artificial Minds" as its last rows, under the first screen on every phone.
+extension XCUIApplication {
+    /// Drags the Menu's list, from its middle, until `row` can be tapped. The Menu must be up.
+    func bringMenuRow(_ row: XCUIElement) {
+        let field = textFields.firstMatch, settings = buttons["menu-settings"].firstMatch
+        _ = settings.waitForExistence(timeout: 10)
+        let w = windows.firstMatch
+        for _ in 0..<14 {
+            let foot = w.frame.maxY - (w.frame.width > 600 ? field.frame.minY - 12 : 0)
+            if row.exists && row.isHittable && row.frame.maxY < foot - 8 { return }
+            let up = !(row.exists && row.frame.maxY < field.frame.maxY)
+            let from = w.coordinate(withNormalizedOffset: .zero)
+                .withOffset(CGVector(dx: field.frame.midX, dy: field.frame.maxY + (foot - field.frame.maxY) * (up ? 0.75 : 0.35)))
+            from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: (foot - field.frame.maxY) * (up ? -0.5 : 0.4))),
+                       withVelocity: .slow, thenHoldForDuration: 0.2)
+        }
+    }
+
+    /// From the open Menu, the site map by its row.
+    func openMenuSiteMap() {
+        let map = buttons["menu-map"].firstMatch
+        bringMenuRow(map)
+        map.tap()
+        XCTAssertTrue(buttons["menu-articles"].firstMatch.waitForExistence(timeout: 5), "the site map is shown")
+    }
+}

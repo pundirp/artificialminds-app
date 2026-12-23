@@ -115,7 +115,9 @@ final class IndexDecodingTests: XCTestCase {
                 p["files"] = [["url": "lora-fine-tuning/x.webp", "hash": hash, "bytes": 10], ["url": "https://cdn.example/x.js"]]
                 p["text"] = ["url": "lora-fine-tuning/text.txt", "hash": hash]
                 p["textMax"] = 1.35
+                p["minutes"] = 16
             }
+            Fixture.piece(&top, "9") { $0["minutes"] = 0 }
         })
         XCTAssertEqual(i.rotation?.ids, ["resting", "nope"])
         XCTAssertEqual(i.warnings, ["rotation: 1 ids name no picture"])
@@ -125,6 +127,9 @@ final class IndexDecodingTests: XCTestCase {
         XCTAssertEqual(p.files[0].url.absoluteString, "https://artificial-minds.org/lora-fine-tuning/x.webp")
         XCTAssertEqual(p.text?.hash, hash)
         XCTAssertEqual(p.textCeiling, 1.35)
+        XCTAssertEqual(p.minutes, 16)
+        XCTAssertNil(i.pieces.first { $0.id == "9" }!.minutes, "no essay takes no time")
+        XCTAssertNil(i.pieces.first { $0.id == "8" }!.minutes, "absent until the website publishes it")
     }
 
     func testDates() {

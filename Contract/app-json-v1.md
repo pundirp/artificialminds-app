@@ -90,6 +90,7 @@ Rules that hold for every hash in the file, `files` included (section 5 has the 
 | `gallery` | `{url, title, hash, bytes}` | On the gallery piece only: its second page, The Collection | `{"url": ".../stillpoint/collection.html", "title": "The Collection", "hash": "58be...e385", "bytes": 286069}` | NOW, optional |
 | `lang` | string | Language | `"en"` | read, not used |
 | `textMax` | number, 1.00 to 2.00 | The largest text factor at which the page still fits 320 CSS px with no sideways scrolling, measured by the publish tool | not published | LATER. Default 1.35 (today's measured ceiling). Needed before the app can claim Larger Text |
+| `minutes` | integer, 1 to 600 | Minutes to read the essay, for Home's open card ("September 2026 · 21 min"). The app's own count is the words before the appendix at 230 a minute | not published | LATER, read by the app when present. Stand-in: `Starter/reading-minutes.json`, made by `tools/reading-minutes.py` from the bundled pages |
 | `files` | array of File | Every file the page loads (pictures with every srcset size, style sheets, fonts, scripts), with hash and bytes | not published | LATER. Today the app learns them by reading the page (`PageAssets`). Gives Settings true sizes and checked files |
 | `text` | File | Reserved: a text-only copy of the piece | not published | LATER, read but nothing depends on it; do not publish in 1.0 |
 
