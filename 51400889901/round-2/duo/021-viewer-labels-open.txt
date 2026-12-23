@@ -1,0 +1,13 @@
+window 669x951
+2 'Artificial Minds' id= v='' [0,0 669x951]
+                43 'The Lip of the Far Field' id=viewer-picture-the-lip-of-the-far-field v='' [312,56 242x330]
+                 43 'The Lip of the Far Field' id= v='' [312,56 242x330]
+                 48 'Opus 4.8' id= v='' [488,363 54x12]
+       48 '“The Lip of the Far Field”' id=viewer-title v='' [113,400 200x27]
+     43 'am-position-marker' id= v='' [113,571 640x12]
+     9 'Picture 86' id= v='' [113,583 72x48]
+      48 '86' id= v='' [113,583 72x48]
+      43 'am-back' id= v='' [113,594 26x26]
+     48 '87,  of 99' id= v='' [403,596 60x20]
+      48 '87' id= v='' [403,596 17x20]
+      48 ' of 99' id= v='' [420,596 43x20]
