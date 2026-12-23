@@ -269,4 +269,38 @@ final class V2NavTests: V2Base {
         if reach(any("open-card-line"), x: isPad ? 0.75 : 0.5, 4) { any("open-card-line").tap() }
         if pageUp("largest text") { shot("ax5-article"); buttons("ax5 article"); logo.tap(); sleep(2); shot("ax5-home-after") }
     }
+
+    /// The words' place in the page before leaving and after coming back, by the logo and by the edge swipe, at three depths.
+    func test09PlaceByLogoAndBySwipe() {
+        func place(of words: String) -> CGFloat? {
+            guard let web = try? app.webViews.firstMatch.snapshot() else { return nil }
+            var y: CGFloat?
+            func walk(_ s: XCUIElementSnapshot) {
+                if y == nil, s.elementType == .staticText, s.label.hasPrefix(words) { y = s.frame.minY }
+                s.children.forEach(walk)
+            }
+            walk(web)
+            return y
+        }
+        start(Self.quiet)
+        for depth in 1...3 {
+            for way in ["logo", "swipe"] {
+                openCard(3); any("open-card-read").tap()
+                guard pageUp("depth \(depth), \(way)") else { return }
+                sleep(2)
+                if way == "logo" { for _ in 0..<4 { scroll(0.5) } } else { scroll(0.2) }
+                sleep(6)
+                guard let w = topWords(), let y0 = place(of: w.0) else { say("OPEN no words"); continue }
+                shot("place-\(depth)-\(way)-a")
+                if way == "logo" { logo.tap() } else { edgeBack() }
+                sleep(3)
+                if any("open-card-read").exists { any("open-card-read").tap() } else { openCard(3); any("open-card-read").tap() }
+                pageUp("back, depth \(depth), \(way)"); sleep(3)
+                shot("place-\(depth)-\(way)-b")
+                let y1 = place(of: w.0)
+                say("PLACE depth \(depth) \(way): '\(w.0.prefix(30))' \(y0) then \(y1.map { "\($0)" } ?? "gone"), moved \(y1.map { "\($0 - y0)" } ?? "?")")
+                logo.tap(); sleep(2)
+            }
+        }
+    }
 }

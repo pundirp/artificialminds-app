@@ -1,4 +1,5 @@
-# Run 2. tag | kind (ui, walk, film) | device | tests
+# Run 3. tag | kind (ui, walk, film) | device | tests
 again-ipad | ui | iPad Pro 13-inch (M5) | V2ViewerTests/test04Hands V2NavTests/test08LogoCorners V2NavTests/test07SpotlightThenLogo
 open-se | film | iPhone SE (3rd generation) | testFilmOpenings
 open-ipad | film | iPad Pro 13-inch (M5) | testFilmOpenings
+place-max | ui | iPhone 17 Pro Max | V2NavTests/test09PlaceByLogoAndBySwipe V2NavTests/test01LogoFromDepth V2NavTests/test08LogoCorners
