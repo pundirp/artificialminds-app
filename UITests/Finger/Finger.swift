@@ -1,0 +1,172 @@
+import XCTest
+
+/// What a finger does. Every act waits, as a reader's eye does, until the thing it is after stands still.
+extension FingerCase {
+    private func at(_ p: CGPoint) -> XCUICoordinate {
+        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: p.x, dy: p.y))
+    }
+
+    // MARK: Waiting
+
+    /// Waits for something to be there; fails with `what` when it does not come.
+    func appears(_ e: XCUIElement, _ what: String, within seconds: Double = 10, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(e.waitForExistence(timeout: seconds), "\(what): it did not come within \(Int(seconds)) seconds", file: file, line: line)
+    }
+
+    func goes(_ e: XCUIElement, _ what: String, within seconds: Double = 8, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(e.waitForNonExistence(timeout: seconds), "\(what): it was still there after \(Int(seconds)) seconds", file: file, line: line)
+    }
+
+    /// Waits until `holds`; fails with `what`.
+    func until(_ what: @autoclosure () -> String, within seconds: Double = 8, file: StaticString = #filePath, line: UInt = #line, _ holds: () -> Bool) {
+        let end = Date().addingTimeInterval(seconds)
+        while !holds() {
+            guard Date() < end else { return XCTFail("\(what()): not so after \(Int(seconds)) seconds", file: file, line: line) }
+            usleep(200_000)
+        }
+    }
+
+    /// Its frame, once two looks in a row agree: a list that glides, or a sheet on its way up, has come to rest.
+    @discardableResult
+    func atRest(_ e: XCUIElement, most: Double = 5) -> CGRect {
+        let end = Date().addingTimeInterval(most)
+        var last = e.exists ? e.frame : .null
+        while Date() < end {
+            usleep(120_000)
+            let now = e.exists ? e.frame : .null
+            if !now.isNull, abs(now.minX - last.minX) < 0.5, abs(now.minY - last.minY) < 0.5, now.size == last.size { return now }
+            last = now
+        }
+        return last
+    }
+
+    // MARK: Taps
+
+    /// A tap as a finger makes it: the thing is on the screen, at rest and not covered, and the press lasts 0.07 seconds.
+    func tap(_ e: XCUIElement, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
+        guard e.waitForExistence(timeout: 10) else { return XCTFail("\(what): it is not there to tap", file: file, line: line) }
+        let f = atRest(e)
+        if !e.isHittable { _ = e.wait(for: \.isHittable, toEqual: true, timeout: 3) }
+        guard e.isHittable, f.width > 1, f.height > 1 else {
+            return XCTFail("\(what): a finger cannot reach it, it is covered or off the screen, at \(f) in \(window)", file: file, line: line)
+        }
+        tap(at: CGPoint(x: f.midX, y: f.midY))
+    }
+
+    func tap(at p: CGPoint) { at(p).press(forDuration: 0.07) }
+
+    /// A link in an article. One that runs over two lines has nothing under its middle: the end of its first line is tapped.
+    func tapLink(_ e: XCUIElement, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
+        guard e.waitForExistence(timeout: 10) else { return XCTFail("\(what): it is not there to tap", file: file, line: line) }
+        let f = atRest(e)
+        tap(at: f.height > 34 ? CGPoint(x: f.maxX - 16, y: f.minY + 10) : CGPoint(x: f.midX, y: f.midY))
+    }
+
+    // MARK: Drags
+
+    /// One drag that rests at first (`rest`, in seconds), moves, and stops before the finger lifts, so the list does not
+    /// glide. Negative: reading on. It starts at `from`, or low (or high) in `part`, right of the middle.
+    func drag(_ dy: CGFloat, in part: CGRect? = nil, from: CGPoint? = nil, x: CGFloat? = nil, rest: Double = 0.05,
+              speed: CGFloat = 900, hold: Double = 0.25) {
+        let a = part ?? readable
+        let d = max(20 - a.height, min(a.height - 20, dy))
+        let low = min(a.maxY - 10, window.height * 0.9)      // never from the screen's foot, where the system listens
+        let start = from ?? CGPoint(x: x ?? a.minX + a.width * 0.62, y: d < 0 ? low : a.minY + 10)
+        at(start).press(forDuration: rest, thenDragTo: at(CGPoint(x: start.x, y: start.y + d)),
+                        withVelocity: XCUIGestureVelocity(speed), thenHoldForDuration: hold)
+    }
+
+    /// A flick: quick, with no stop at its end, so the list glides on.
+    func flick(down: Bool = true, in part: CGRect? = nil, x: CGFloat? = nil) {
+        let a = part ?? readable
+        drag((down ? -0.55 : 0.55) * a.height, in: a, x: x, rest: 0.02, speed: 2400, hold: 0)
+    }
+
+    /// Sideways across a picture: to the next one, or back.
+    func swipe(toNext: Bool, across f: CGRect) {
+        let y = f.midY, near = f.minX + f.width * 0.15, far = f.maxX - f.width * 0.15
+        at(CGPoint(x: toNext ? far : near, y: y)).press(forDuration: 0.05, thenDragTo: at(CGPoint(x: toNext ? near : far, y: y)),
+                                                       withVelocity: 1200, thenHoldForDuration: 0)
+    }
+
+    /// Scrolls until all of `e` stands in `part` and a finger can reach it, however far that is: flicks while it is far
+    /// off, drags when it is near. It gives up when the list no longer moves, and the test fails. Returns where it stands.
+    @discardableResult
+    func bring(_ e: XCUIElement, _ what: String, in part: CGRect? = nil, file: StaticString = #filePath, line: UInt = #line) -> CGRect {
+        let a = part ?? readable, clear = a.insetBy(dx: 0, dy: 12)
+        let end = Date().addingTimeInterval(80)
+        // The finger goes down over the thing's own column: an iPad's Home has two lists side by side.
+        let column = e.exists ? min(max(e.frame.midX, a.minX + 14), a.maxX - 14) : a.minX + a.width * 0.62
+        var stuck = 0, down = true, turned = false, trail: [Int] = []
+        while Date() < end, stuck < 4 {
+            guard e.exists, e.frame.height > 1 else {
+                // Not made yet: a long list makes its rows as they come near. Down to the list's end, then up once.
+                let before = look(a)
+                drag((down ? -0.7 : 0.7) * a.height, in: a)
+                if settledLook(a, most: 1.5).differs(from: before) < Self.sameLook {
+                    if turned { break }
+                    turned = true
+                    down = false
+                }
+                continue
+            }
+            let f = atRest(e, most: 3)
+            let whole = f.minY >= clear.minY && f.maxY <= clear.maxY
+            if whole || (f.height > clear.height && clear.contains(CGPoint(x: clear.midX, y: f.midY))), isInReach(e) { return f }
+            trail.append(Int(f.midY))
+            // To the middle; when something the page pins covers it, a little further.
+            var gap = f.midY - clear.midY
+            if whole { gap = gap < 0 ? min(gap, -60) : max(gap, 60) }
+            if abs(gap) > a.height * 1.6 { flick(down: gap > 0, in: a, x: column) } else {
+                let least: CGFloat = 40
+                // Something under the finger may take the drag for itself: when nothing moved, once from the margin.
+                drag(-(gap < 0 ? min(gap, -least) : max(gap, least)), in: a, x: stuck % 2 == 1 ? a.maxX - 12 : column)
+            }
+            stuck = abs(atRest(e, most: 3).midY - f.midY) < 2 ? stuck + 1 : 0
+        }
+        let place = e.exists ? "it stood at \(trail.suffix(8)), now \(e.frame)" : "it is not in the list"
+        XCTFail("\(what): scrolling does not bring it into sight; \(place), the room is \(a)", file: file, line: line)
+        return .null
+    }
+
+    // MARK: Typing
+
+    /// Taps a field and types on the keyboard on the screen, one key after the other. `pause`: seconds to wait first, as
+    /// a reader who thinks does.
+    func typeWords(_ words: String, into field: XCUIElement, _ what: String, pause: UInt32 = 0, file: StaticString = #filePath, line: UInt = #line) {
+        tap(field, what, file: file, line: line)
+        let keys = app.keyboards.firstMatch
+        XCTAssertTrue(keys.waitForExistence(timeout: 6), "\(what): a tap brings no keyboard", file: file, line: line)
+        if pause > 0 {
+            sleep(pause)
+            XCTAssertTrue(keys.exists, "\(what): the keyboard went away before the first letter", file: file, line: line)
+        }
+        for ch in words {
+            let names = ch == " " ? ["space", "Space"] : [String(ch).lowercased(), String(ch).uppercased()]
+            guard let key = names.map({ keys.keys[$0] }).first(where: { $0.exists }) else {
+                return XCTFail("\(what): no key for '\(ch)' on the keyboard", file: file, line: line)
+            }
+            let f = key.frame
+            tap(at: CGPoint(x: f.midX, y: f.midY))
+        }
+    }
+
+    /// The keyboard's own Search key.
+    func pressSearchKey(file: StaticString = #filePath, line: UInt = #line) {
+        tap(app.keyboards.buttons.matching(NSPredicate(format: "label ==[c] 'search'")).firstMatch, "the keyboard's Search key", file: file, line: line)
+    }
+
+    // MARK: The device
+
+    /// Turns the device and waits for the window to follow. From here on the test tool's own wait is off (ToolWaits).
+    func turn(_ to: UIDeviceOrientation, file: StaticString = #filePath, line: UInt = #line) {
+        ToolWaits.off()
+        XCUIDevice.shared.orientation = to
+        until("the window follows the turn", file: file, line: line) {
+            knownWindow = nil
+            return (window.width > window.height) == to.isLandscape
+        }
+        sleep(2)
+        knownWindow = nil
+    }
+}

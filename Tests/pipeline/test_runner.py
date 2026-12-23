@@ -39,17 +39,17 @@ class Runner(unittest.TestCase):
         patch.start()
         self.addCleanup(patch.stop)
 
-    def run_level(self, rows, *args, levels=LEVELS, required=None):
+    def run_level(self, rows, *args, levels=LEVELS, required=None, level="quick"):
         os.makedirs(os.path.join(self.root, "Tests"), exist_ok=True)
         with open(os.path.join(self.root, "Tests", "REGISTER.json"), "w") as f:
             json.dump({"levels": levels, "rows": rows}, f)
         os.makedirs(os.path.join(self.root, "Tests", "pipeline"), exist_ok=True)
-        with open(os.path.join(self.root, "Tests", "pipeline", "required-quick.json"), "w") as f:
-            json.dump({"budget_seconds": levels["quick"]["budget_seconds"],
+        with open(os.path.join(self.root, "Tests", "pipeline", f"required-{level}.json"), "w") as f:
+            json.dump({"budget_seconds": levels[level].get("budget_seconds"),
                        "rows": required or {r.get("id"): 1 for r in rows} or {"a": 1}}, f)
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            status = runner.main(["quick", *args], root=self.root)
+            status = runner.main([level, *args], root=self.root)
         return status, out.getvalue()
 
     def test_passing_checks_pass_and_leave_a_summary(self):
@@ -175,6 +175,115 @@ class Runner(unittest.TestCase):
 
     def test_two_jobs_that_ran_one_row(self):
         self.assertIn("two jobs ran it", self.join([row("a")], [[self.result("a")], [self.result("a")]])[1])
+
+    # the screen tests
+    BOTH = ("iPhone SE", "iPad Pro 13-inch")
+
+    def screen_row(self, id="s", test="HomeTests/testOpens", devices=BOTH):
+        r = row(id, kind="screen", devices=list(devices), levels=["gate"], tests=[test])
+        del r["run"]
+        return r
+
+    @staticmethod
+    def case(result="Passed", name="HomeTests/testOpens", tries=(), said=(), seconds=12.5):
+        told = [{"nodeType": "Failure Message", "name": m} for m in said]
+        again = [{"nodeType": "Repetition", "name": str(i), "result": t, "children": told if t == "Failed" else []} for i, t in enumerate(tries)]
+        return {"nodeType": "Test Case", "nodeIdentifier": name + "()", "result": result, "durationInSeconds": seconds,
+                "children": again or told}
+
+    def gate(self, cases, rows=None, mac=(100, 700), budget=1200):
+        """The gate's last job: `cases` is what Xcode said for each device, by its short name."""
+        folder = os.path.join(self.root, "parts")
+        os.makedirs(folder, exist_ok=True)
+        for short, nodes in cases.items():
+            with open(os.path.join(folder, f"screen-{short}.json"), "w") as f:
+                json.dump({"testNodes": [{"nodeType": "Test Plan", "children": [{"nodeType": "Test Suite", "children": nodes}]}]}, f)
+        if mac:
+            with open(os.path.join(folder, "mac.json"), "w") as f:
+                json.dump({"started_at": mac[0], "ended_at": mac[1], "attempt": 1, "build_seconds": 27}, f)
+        with open(os.path.join(folder, "gate-pages.json"), "w") as f:
+            json.dump({"started_at": 40, "ended_at": 440, "attempt": 1, "scope": "kind pages", "results": [{**self.result("p"), "kind": "pages"}]}, f)
+        rows = rows or [self.screen_row()]
+        levels = {**LEVELS, "gate": {"budget_seconds": budget, "budget_for": "each job"}}
+        return self.run_level([row("p", kind="pages", levels=["gate"]), *rows], "--combine", folder, levels=levels, level="gate",
+                              required={"p": 1, **{r["id"]: len(r["devices"]) for r in rows}})
+
+    def test_screen_tests_that_pass_on_both_devices(self):
+        status, out = self.gate({"se": [self.case()], "ipad": [self.case()]})
+        self.assertEqual(status, 0, out)
+        self.assertIn("3 to run, 3 ran, 3 passed", out)
+        self.assertIn("Time 10 min 00 s of 20 min 00 s", out)                 # the longest job, not the wait for the Mac
+        self.assertIn("it waited 60 s for the Mac, which does not count", out)
+        self.assertIn("s on iPhone SE", out)
+
+    def test_a_screen_test_that_fails_on_one_device(self):
+        status, out = self.gate({"se": [self.case()], "ipad": [self.case("Failed", tries=("Failed", "Failed"), said=["the card did not open"])]})
+        self.assertEqual(status, 1)
+        self.assertIn("s on iPad Pro 13-inch: failed", out)
+        self.assertIn("the card did not open", out)
+        self.assertIn("each of 2 tries", out)
+
+    def test_a_pass_on_the_second_try_is_called_flaky(self):
+        for last in ("Passed", "Failed"):                       # whatever Xcode calls the whole
+            status, out = self.gate({"se": [self.case()], "ipad": [self.case(last, tries=("Failed", "Passed"), said=["too slow"])]})
+            self.assertEqual(status, 0, out)
+            self.assertIn("2 passed, 1 flaky, 0 failed", out)
+            self.assertIn("PASSED, with 1 flaky", out)
+            self.assertIn("flaky  s on iPad Pro 13-inch", out)
+            self.assertIn("passed on the second try: too slow", out)
+
+    def test_a_screen_test_that_did_not_run_fails_the_gate(self):
+        status, out = self.gate({"se": [self.case()], "ipad": []})
+        self.assertEqual(status, 1)
+        self.assertIn("s on iPad Pro 13-inch: missing", out)
+        os.remove(os.path.join(self.root, "parts", "screen-ipad.json"))
+        status, out = self.gate({"se": [self.case()]})
+        self.assertEqual(status, 1)
+        self.assertIn("left no results for iPad Pro 13-inch", out)
+
+    def test_a_screen_test_that_skips_fails_the_gate_with_its_reason(self):
+        skip = {**self.case("Skipped"), "children": [{"nodeType": "Skip Message", "name": "Test skipped - no pencil"}]}
+        status, out = self.gate({"se": [self.case()], "ipad": [skip]})
+        self.assertEqual(status, 1)
+        self.assertIn("1 skipped", out)
+        self.assertIn("no pencil", out)
+
+    def test_a_screen_test_with_no_row_is_named(self):
+        status, out = self.gate({"se": [self.case(), self.case(name="HomeTests/testMore")], "ipad": [self.case()]})
+        self.assertEqual(status, 1)
+        self.assertIn("HomeTests/testMore ran on iPhone SE and has no row for it", out)
+
+    def test_a_slow_mac_job_is_over_budget_and_one_with_no_clock_fails(self):
+        both = {"se": [self.case()], "ipad": [self.case()]}
+        status, out = self.gate(both, mac=(100, 1400))
+        self.assertEqual(status, 1)
+        self.assertIn("over budget: 21 min 40 s", out)
+        os.remove(os.path.join(self.root, "parts", "mac.json"))
+        status, out = self.gate(both, mac=None)
+        self.assertEqual(status, 1)
+        self.assertIn("left no clock", out)
+
+    def test_a_faulty_screen_row_stops(self):
+        for wrong in ({"devices": []}, {"devices": ["iPhone 4"]}, {"tests": ["Home.swift"]}, {"run": ["true"]}):
+            with self.subTest(wrong):
+                self.assertEqual(self.gate({}, rows=[{**self.screen_row(), **wrong}])[0], 2)
+
+    def test_the_lists_for_the_mac(self):
+        lists = os.path.join(self.root, "lists")
+        rows = [self.screen_row(), self.screen_row("t", "MenuTests/testRests", ["iPhone SE"])]
+        status, out = self.run_level(rows, "--screen-lists", lists, level="gate", required={"s": 2, "t": 1})
+        self.assertEqual(status, 0, out)
+        with open(os.path.join(lists, "tests-se.txt")) as f:
+            self.assertEqual(f.read(), "-only-testing:ArtificialMindsUITests/HomeTests/testOpens\n-only-testing:ArtificialMindsUITests/MenuTests/testRests\n")
+        with open(os.path.join(lists, "tests-ipad.txt")) as f:
+            self.assertEqual(f.read().count("\n"), 1)
+
+    def test_screen_tests_without_a_mac_do_not_pass(self):
+        rows = [self.screen_row(), row("p", levels=["gate"])]
+        status, out = self.run_level(rows, level="gate", required={"s": 2, "p": 1})
+        self.assertEqual(status, 1)
+        self.assertIn("2 did not run", out)
+        self.assertEqual(self.run_level(rows, "--kind", "screen", level="gate", required={"s": 2, "p": 1})[0], 2)
 
     # what quick must hold
     def test_a_required_row_that_is_gone_fails_the_level_and_its_jobs(self):

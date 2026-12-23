@@ -9,7 +9,10 @@ The rules, by the name each FAIL line starts with:
   hosted-mac                  no workflow uses a Mac of GitHub's, but for the jobs in known-exceptions.json
   quick-workflow              quick.yml runs each kind of row on every push, and its last job joins the summaries
   plain-runs                  no workflow can swallow the runner's failure or pass over missing Swift
-  required-quick              the quick level holds what required-quick.json asks for, no less
+  gate-workflow               gate.yml runs both kinds of gate row, and its last job joins them and reads the Mac's log
+  owners-mac                  a job on the owner's Mac keeps the rules of that Mac: no pull_request, no word of its paths
+  finger-library              a screen test acts through UITests/Finger/ alone, and finds nothing by its position
+  required-rows               the quick level and the gate hold what required-<level>.json asks for, no less
   register                    every test has a row in Tests/REGISTER.json and every row has its test
   unit-rows                   every class of unit tests is in exactly one unit row
   old-screen-tests            no new test class joins the old ones in UITests/: new ones go in UITests/Behaviours/
@@ -33,6 +36,7 @@ OLD_WORKFLOWS = {"ci.yml", "testflight-api.yml", "testflight.yml", "asc-status.y
 OLD_LIST = "Tests/pipeline/old-screen-tests.txt"
 EXCEPTIONS = "Tests/pipeline/known-exceptions.json"
 NEW_SCREEN_TESTS = "UITests/Behaviours"
+FINGER = "UITests/Finger"
 UNIT_TESTS = "AMCore/Tests/AMCoreTests"
 CODE = (".py", ".js", ".mjs", ".cjs", ".swift", ".sh", ".html")
 HERE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -139,19 +143,8 @@ def quick_workflow(root):
     for kind in ("unit", "check", "pages"):
         if not re.search(rf"tools/test\.py quick --kind {kind}\b", text):
             yield path, "quick", f"no job runs the rows of kind {kind}"
-    parts = jobs(read(root, path))
-    last = [(k, t) for k, t in parts if re.search(r"tools/test\.py quick --combine\b", t)]
-    if not last:
-        yield path, "quick", "no job joins the summaries, so a job that ran nothing would go unseen"
-    for key, t in last:
-        if not re.search(r"^\s*if: \$\{\{ !cancelled\(\) \}\}$", t, re.M):
-            yield path, key, "the last job must have `if: ${{ !cancelled() }}`, or a failed job keeps it from speaking"
-        m = re.search(r"^\s*needs: *\[([^\]]*)\]", t, re.M)
-        waits = {x.strip() for x in m[1].split(",")} if m else set()
-        for k, _ in parts:
-            if k and k != key and k not in waits:
-                yield path, key, f"it does not wait for the job {k}"
-    head = parts[0][1]
+    yield from joined(root, path, "quick")
+    head = jobs(read(root, path))[0][1]
     if not re.search(r"^\s+branches: \['\*\*'\]$", head, re.M) or not re.search(r"^\s+push:", head, re.M):
         yield path, "on", "it must run on every push: branches: ['**']"
     if re.search(r"\b(paths|paths-ignore|branches-ignore|pull_request\w*)\s*:", head):
@@ -160,6 +153,66 @@ def quick_workflow(root):
         m = re.match(r"\s*(?:- +)?if:\s*(.*)", line)
         if m and re.sub(r"^\$\{\{\s*|\s*\}\}$", "", m[1].strip()) not in QUICK_IF:
             yield path, f"line {i}", "a step or job that may be left out"
+
+
+def joined(root, path, level):
+    """The last job of a level's workflow waits for every other job and joins their summaries, whatever they did."""
+    parts = jobs(read(root, path))
+    last = [(k, t) for k, t in parts if re.search(rf"tools/test\.py {level} --combine\b", t)]
+    if not last:
+        yield path, level, "no job joins the summaries, so a job that ran nothing would go unseen"
+    for key, t in last:
+        if not re.search(r"^\s*if: \$\{\{ !cancelled\(\) \}\}$", t, re.M):
+            yield path, key, "the last job must have `if: ${{ !cancelled() }}`, or a failed job keeps it from speaking"
+        m = re.search(r"^\s*needs: *\[([^\]]*)\]", t, re.M)
+        waits = {x.strip() for x in m[1].split(",")} if m else set()
+        for k, _ in parts:
+            if k and k != key and k not in waits:
+                yield path, key, f"it does not wait for the job {k}"
+
+
+def gate_workflow(root):
+    """gate.yml runs the page checks and the screen tests, joins them, and looks for a path in the Mac's log."""
+    path = WORKFLOWS + "/gate.yml"
+    if not os.path.exists(os.path.join(root, path)):
+        if any("gate" in r.get("levels", []) for r in json.loads(read(root, "Tests/REGISTER.json")).get("rows", [])):
+            yield path, "gate", "the register has rows for the gate and no workflow runs them"
+        return
+    text = "\n".join(bare(read(root, path)))
+    for call, what in (("gate --kind pages", "no job runs the page checks"), ("gate --screen-lists", "the Mac job does not take its tests from the register"),
+                       ("Tests/pipeline/scan_log.py", "nothing looks for a path in the Mac's log")):
+        if call not in text:
+            yield path, "gate", what
+    yield from joined(root, path, "gate")
+
+
+OWNERS_MAC = {
+    r"actions/checkout": "actions/checkout prints the Mac's folders: fetch quietly",
+    r"\bsudo\b|\bbrew\b": "nothing is installed on the owner's Mac",
+    r"shutdown all|erase all|\bkillall\b": "it touches simulators that are not its own",
+    r"\bscreencapture\b": "no picture of the owner's desktop",
+    r"\bhostname\b|\bwhoami\b|\bprintenv\b|^\s*(run: )?(env|id|pwd)\s*$": "it prints a name or a path of the Mac",
+}
+
+
+def owners_mac(root):
+    """The rules of the owner's Mac, which runs jobs of a public repository and writes public logs."""
+    for path in workflows(root):
+        parts = jobs(read(root, path))
+        for key, text in parts:
+            if not key or not re.search(r"runs-on.*self-hosted|runs-on[\"']?\s*:\s*\n(?:\s*-.*\n)*\s*- self-hosted", text):
+                continue
+            if re.search(r"\bpull_request\w*\b", parts[0][1]):
+                yield path, key, "pull_request would let a stranger's code run on the owner's Mac"
+            for pattern, what in OWNERS_MAC.items():
+                if re.search(pattern, text, re.M):
+                    yield path, key, what
+            limit = re.search(r"timeout-minutes: *(\d+)", text)
+            if not limit or int(limit[1]) >= 30:
+                yield path, key, "a job on the owner's Mac ends within 30 minutes: give it timeout-minutes under 30"
+            for m in re.finditer(r"^\s*(?:- +)?run: *(.*)\n?(.*)", text, re.M):
+                if "exec 2> /dev/null" not in (m[2] if m[1].strip() in ("|", ">", "|-", ">-") else m[1]):
+                    yield path, key, f"a step that a timer ends prints the Mac's path: start it with exec 2> /dev/null [{(m[2] or m[1]).strip()[:60]}]"
 
 
 def plain_runs(root):
@@ -254,7 +307,7 @@ def unit_rows(root):
 
 
 def old_classes(root):
-    paths = [p for p in files_under(root, "UITests") if p.endswith(".swift") and not p.startswith(NEW_SCREEN_TESTS + "/")]
+    paths = [p for p in files_under(root, "UITests") if p.endswith(".swift") and not p.startswith((NEW_SCREEN_TESTS + "/", FINGER + "/"))]
     return swift_tests(root, paths)
 
 
@@ -279,6 +332,38 @@ def write_old_list(root):
     with open(os.path.join(root, OLD_LIST), "w", encoding="utf-8") as f:
         f.write("\n".join(head + sorted(found)) + "\n")
     print(f"{OLD_LIST}: {len(found)} classes")
+
+
+RAW_TOUCH = {
+    r"\bXCUIApplication\(\s*\)|\.launch\(|\blaunchArguments\b|\blaunchEnvironment\b": "start the app with launch(), which keeps it off the live site",
+    r"\.(tap|doubleTap|twoFingerTap|press|swipe\w+|typeText|typeKey|pinch|rotate|adjust|scroll)\(": "act through the finger library: tap, bring, drag, flick, type",
+    r"\bcoordinate\(|\btap\(at:": "find the thing and tap it: a place on the screen moves with the device",
+    r"boundBy|\bBoundByIndex\b|\ballElementsBoundByIndex\b": "find things by name, never by their position in a list",
+    r"\bin\s+\d+\s*\.\.[.<]\s*\d+": "no loop with a set number of swipes: bring() scrolls until the thing is there",
+    r"\bXCTExpectFailure\b": "a test that expects its own failure cannot fail",
+    r"\bXCUIDevice\b": "use turn() and quitAndComeBack()",
+}
+RAW_IN_LIBRARY = {
+    r"element\(boundBy:": "find things by name, never by their position in a list",
+    r"withNormalizedOffset:(?!\s*\.zero)": "a point is counted from the thing itself, never as a share of the screen",
+    r"\bin\s+\d+\s*\.\.[.<]\s*\d+": "no loop with a set number of swipes",
+    r"\bfunc\s+test\w*\s*\(\s*\)": "the library holds no test: tests go in " + NEW_SCREEN_TESTS + "/",
+}
+
+
+def finger_library(root):
+    for folder, rules in ((NEW_SCREEN_TESTS, RAW_TOUCH), (FINGER, RAW_IN_LIBRARY)):
+        for path in files_under(root, folder):
+            if not path.endswith(".swift"):
+                continue
+            for i, line in enumerate(read(root, path).splitlines(), 1):
+                code = re.sub(r"(^|\s)//.*$", "", line)
+                for pattern, what in rules.items():
+                    if re.search(pattern, code):
+                        yield path, f"line {i}", what
+                m = re.match(r"\s*(?:@\w+ +|final +|public +)*class +(\w+) *: *(\w+)", code)
+                if folder == NEW_SCREEN_TESTS and m and m[2] == "XCTestCase":
+                    yield path, m[1], "a screen test is built on FingerCase"
 
 
 # ---------------------------------------------------------------- what stands in the files
@@ -314,7 +399,7 @@ def arguments(text, start):
 
 
 def skip_reason(root):
-    paths = [p for f in ("Tests", NEW_SCREEN_TESTS) for p in files_under(root, f) if p.endswith(".swift")]
+    paths = [p for f in ("Tests", NEW_SCREEN_TESTS, FINGER) for p in files_under(root, f) if p.endswith(".swift")]
     for path in paths:
         text = read(root, path)
         for m in re.finditer(r"\bXCTSkip(If|Unless)?\s*\(", text):
@@ -325,7 +410,7 @@ def skip_reason(root):
 
 
 def testing_files(root):
-    out = files_under(root, "Tests") + ["tools/test.py"] + files_under(root, NEW_SCREEN_TESTS)
+    out = files_under(root, "Tests") + ["tools/test.py"] + files_under(root, NEW_SCREEN_TESTS) + files_under(root, FINGER)
     return out + [p for p in workflows(root) if os.path.basename(p) not in OLD_WORKFLOWS]
 
 
@@ -356,26 +441,32 @@ def no_network(root):
     # address from the bundle, so an address alone is no break, and a call is.
     call = "|".join((r"\burllib\.request", r"\bhttp\.client", r"\bimport (?:requests|socket)\b", r"\bURL" + "Session",
                      r"(?<![.\w])fet" + r"ch\(\s*['\"`]http", r"\bcu" + r"rl\s+\S*http", r"\bwg" + r"et\s"))
-    paths = [p for p in files_under(root, "Tests") + files_under(root, NEW_SCREEN_TESTS) if p.endswith(CODE)]
+    paths = [p for p in files_under(root, "Tests") + files_under(root, NEW_SCREEN_TESTS) + files_under(root, FINGER) if p.endswith(CODE)]
     yield from find_in(root, paths, call, "a test that could call an outside host")
 
 
-def required_quick(root):
+def required_rows(root):
     """The runner has this check too. Here it speaks in the same words when a row is gone or the runner is not asked."""
     path = os.path.join(HERE, "tools", "test.py")
     spec = importlib.util.spec_from_file_location("runner", path)
     runner = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(runner)
-    try:
-        faults = runner.required_faults(json.loads(read(root, "Tests/REGISTER.json")), *runner.load_required(root))
-    except (OSError, ValueError, KeyError, TypeError, runner.Bad) as e:
-        faults = [str(e)]
-    for f in faults:
-        yield "Tests/REGISTER.json", "quick", f
+    for level in runner.PINNED:
+        try:
+            reg = json.loads(read(root, "Tests/REGISTER.json"))
+            pinned = os.path.exists(os.path.join(root, "Tests", "pipeline", f"required-{level}.json"))
+            if level != "quick" and not pinned and not any(level in r["levels"] for r in reg["rows"]):
+                continue                            # a tree without that level
+            faults = runner.required_faults(reg, *runner.load_required(root, level), level)
+        except (OSError, ValueError, KeyError, TypeError, runner.Bad) as e:
+            faults = [str(e)]
+        for f in faults:
+            yield "Tests/REGISTER.json", level, f
 
 
 RULES = {"continue-on-error": continue_on_error, "hosted-mac": hosted_mac, "quick-workflow": quick_workflow,
-         "plain-runs": plain_runs, "required-quick": required_quick, "register": register,
+         "plain-runs": plain_runs, "gate-workflow": gate_workflow, "owners-mac": owners_mac,
+         "finger-library": finger_library, "required-rows": required_rows, "register": register,
          "unit-rows": unit_rows, "old-screen-tests": old_screen_tests,
          "skip-reason": skip_reason, "long-dash": long_dash, "home-folder": home_folder, "no-network": no_network}
 

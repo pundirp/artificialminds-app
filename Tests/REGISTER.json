@@ -5,7 +5,8 @@
    "budget_seconds": 300
   },
   "gate": {
-   "budget_seconds": 1200
+   "budget_seconds": 1200,
+   "budget_for": "each job"
   },
   "full": {
    "budget_seconds": null
@@ -18,7 +19,9 @@
   "Tests/pages/lib/harness.mjs": "opens a bundled page in WebKit with the app's layer",
   "Tests/pages/lib/app-layer.mjs": "reads the app's layer from the app's own files",
   "Tests/pages/lib/fonts.mjs": "the stand-ins for the fonts of iOS",
-  "Tests/pages/lib/measure.js": "the measurements, run inside the page"
+  "Tests/pages/lib/measure.js": "the measurements, run inside the page",
+  "Tests/gate/scrub.py": "the filter for what a job on the owner's Mac prints and keeps",
+  "Tests/gate/pictures.py": "keeps the pictures of failed screen tests"
  },
  "rows": [
   {
@@ -345,6 +348,363 @@
    ],
    "must_print": "^PASS layout-text-sizes: \\d+ pages, 3 windows",
    "limit_seconds": 600
+  },
+  {
+   "id": "home-card-opens-essay",
+   "name": "A card on Home opens in its place and its words open the essay",
+   "area": "Home",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "HomeTests/testACardOpensAndItsWordsOpenTheEssay"
+   ]
+  },
+  {
+   "id": "home-logo-from-anywhere",
+   "name": "The logo goes Home from the second article in one step, with every card closed",
+   "area": "Home",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "HomeTests/testTheLogoGoesHomeFromTheSecondArticleWithEveryCardClosed"
+   ]
+  },
+  {
+   "id": "continue-reading-follows",
+   "name": "Home offers the essay last read, at the line that was left",
+   "area": "Continue reading and return to place",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ContinueReadingTests/testHomeOffersTheEssayLastReadAtTheLineLeft"
+   ]
+  },
+  {
+   "id": "read-to-the-end",
+   "name": "An essay opens from Latest and can be read to its end, with no empty screen on the way",
+   "area": "Reading an article",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ReadingTests/testAnEssayCanBeReadToItsEnd"
+   ]
+  },
+  {
+   "id": "quit-and-come-back",
+   "name": "After a quit the app comes back to the same essay at the same line",
+   "area": "Continue reading and return to place",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ReadingTests/testAQuitComesBackToTheSameLine"
+   ]
+  },
+  {
+   "id": "page-holds-still",
+   "name": "A page does not move after it has opened",
+   "area": "Reading an article",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ReadingTests/testAPageHoldsStillAfterItOpens"
+   ]
+  },
+  {
+   "id": "link-and-back",
+   "name": "A link to another essay opens it, and a swipe back returns to the same point",
+   "area": "Links and addresses",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "LinksTests/testALinkToAnotherEssayComesBackToTheSamePoint"
+   ]
+  },
+  {
+   "id": "outside-link",
+   "name": "A link to another website opens the browser, and the article waits at the same point",
+   "area": "Links and addresses",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "LinksTests/testALinkToAnotherSiteLeavesTheAppAndKeepsThePlace"
+   ]
+  },
+  {
+   "id": "contents-to-chapter",
+   "name": "A chapter chosen in Contents lands under the bar and is marked",
+   "area": "Contents",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ContentsTests/testAChapterLandsUnderTheBarAndIsMarked"
+   ]
+  },
+  {
+   "id": "copy-link-says-so",
+   "name": "Copy link at an essay's end says that the link is copied",
+   "area": "Share",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ShareTests/testCopyLinkSaysThatItCopied"
+   ]
+  },
+  {
+   "id": "offline-notice",
+   "name": "With no connection every tab says so, and the notice leads to Keep for offline",
+   "area": "First launch, loading and offline",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ConnectionTests/testTheOfflineNoticeLeadsToKeepForOffline"
+   ]
+  },
+  {
+   "id": "page-fails-says-so",
+   "name": "A page that does not load says so, and Try again asks again",
+   "area": "First launch, loading and offline",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ConnectionTests/testAPageThatDoesNotLoadSaysSoAndTriesAgain"
+   ]
+  },
+  {
+   "id": "menu-opens-article",
+   "name": "An article in the Menu opens at a tap",
+   "area": "Menu",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "MenuTests/testAnArticleInTheMenuOpens"
+   ]
+  },
+  {
+   "id": "menu-scroll-opens-nothing",
+   "name": "A finger that rests on an article in the Menu and then scrolls opens nothing",
+   "area": "Menu",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "MenuTests/testAFingerThatRestsAndThenScrollsOpensNothing"
+   ]
+  },
+  {
+   "id": "search-result-and-back",
+   "name": "A search result opens at its line, and a swipe back returns to the same results",
+   "area": "Search",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SearchTests/testAResultOpensAtItsLineAndComesBackToTheResults"
+   ]
+  },
+  {
+   "id": "gallery-open-and-swipe",
+   "name": "A picture of the Gallery opens and a swipe shows the next",
+   "area": "Gallery (Still Point)",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "GalleryTests/testAPictureOpensAndASwipeShowsTheNext"
+   ]
+  },
+  {
+   "id": "gallery-turn-keeps-place",
+   "name": "A turn of the device keeps the Gallery's pictures in sight",
+   "area": "Gallery (Still Point)",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "GalleryTests/testATurnKeepsThePicturesInSight"
+   ]
+  },
+  {
+   "id": "text-size-grows-lines",
+   "name": "A larger text size in Settings makes the lines of the open article grow",
+   "area": "Settings and text size",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SettingsTests/testALargerTextSizeMakesTheLinesOfTheOpenArticleGrow"
+   ]
+  },
+  {
+   "id": "mirror-search-typing",
+   "name": "The Mirror Search takes a typed line, and File it can be reached and pressed",
+   "area": "Experiments",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ExperimentsTests/testTheMirrorSearchTakesATypedLineAndFilesIt"
+   ]
+  },
+  {
+   "id": "experiment-close-returns",
+   "name": "Close leaves an experiment and returns to its row in the list",
+   "area": "Experiments",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ExperimentsTests/testCloseReturnsToTheSameRow"
+   ]
+  },
+  {
+   "id": "largest-text-fits",
+   "name": "At the largest text nothing on Home, Latest, the Gallery and Settings is wider than the screen",
+   "area": "Layout at every size",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "LargestTextTests/testNothingIsWiderThanTheScreen"
+   ]
   }
  ]
 }

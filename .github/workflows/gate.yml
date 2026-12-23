@@ -1,0 +1,251 @@
+# The merge gate: is this branch ready for main?
+#
+#   mac:    builds the app once on the owner's Mac and runs the screen tests of level gate on an iPhone SE and an
+#           iPad Pro 13-inch simulator, side by side. Its budget is 20 minutes, and the wait for the Mac does not count
+#   sizes:  the article layout at every text size of Settings, in WebKit on Linux
+#   gate:   joins both into one summary, and fails when a required test failed, skipped or did not run
+#
+# What runs is written in Tests/REGISTER.json (level gate). By hand: gh workflow run gate.yml -f ref=<branch or commit>
+#
+# The logs are public. On the Mac nothing prints a machine name, an account, the environment or a path: each step throws
+# away its stderr (a step that a timer ends prints the path of its own script there), everything printed goes through
+# Tests/gate/scrub.py, and the last job searches the Mac's log and fails when it finds a path. The Mac job makes its own
+# simulators, am-ci-<run id>-<device>, and deletes those alone. No secret, no sudo, nothing installed, signed or uploaded.
+name: Merge gate
+
+on:
+  push:
+    # The one line that makes this the merge gate: change it to the branches that are ready, for example ['ready/**'].
+    branches: ['fable/testing-**']
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: The branch or commit to test
+        required: true
+
+permissions:
+  contents: read
+  actions: read          # for the last job, which reads the Mac job's log
+
+concurrency:
+  group: gate-${{ inputs.ref || github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  mac:
+    name: Screen tests
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 29
+    steps:
+      # actions/checkout prints the Mac's folders. This prints none.
+      - name: Get the commit
+        timeout-minutes: 3
+        env:
+          REF: ${{ inputs.ref || github.sha }}
+        run: |
+          exec 2> /dev/null
+          case "$RUNNER_NAME" in am-mac|am-mac-2) ;; *) echo "GATE STOP: unknown runner"; exit 1;; esac
+          echo "T0=$(date +%s)" >> "$GITHUB_ENV"
+          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} + || true
+          git init -q . > /dev/null
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "$REF" > /dev/null || { echo "GATE the commit cannot be fetched"; exit 1; }
+          git checkout -q FETCH_HEAD > /dev/null
+          mkdir -p .gate gate-out
+          echo "GATE commit $(git rev-parse --short HEAD)"
+
+      - name: The tests to run and the Xcode project
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          xcodebuild -version
+          python3 tools/test.py gate --screen-lists .gate
+          BIN="$(sh tools/install-xcodegen.sh)"
+          "$BIN/xcodegen" generate --spec project.yml > .gate/xcodegen.log || { python3 Tests/gate/scrub.py .gate/xcodegen.log | tail -5; exit 1; }
+
+      - name: This job's two simulators
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          python3 - > .gate/kinds.txt <<'PY'
+          import json, re, subprocess
+          def simctl(what): return json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", what]))[what]
+          systems = sorted((r for r in simctl("runtimes") if r.get("isAvailable") and r["name"].startswith("iOS")),
+                           key=lambda r: [int(n) for n in re.findall(r"\d+", r["version"])], reverse=True)
+          types = simctl("devicetypes")
+          for short, start in (("se", "iPhone SE ("), ("ipad", "iPad Pro 13-inch (")):
+              named = [t for t in types if t["name"].startswith(start)]
+              found = [(r["identifier"], t["identifier"], r["version"], t["name"]) for r in systems for t in reversed(named)
+                       if any(s.get("identifier") == t["identifier"] for s in r.get("supportedDeviceTypes", []))]
+              print("|".join((short, *(found[0] if found else ("-", "-", "-", "-")))))
+          PY
+          while IFS="|" read -r short system type version name; do
+            [ "$type" != "-" ] || { echo "::error::This Mac has no simulator for $short"; exit 1; }
+            id="$(xcrun simctl create "am-ci-${{ github.run_id }}-$short" "$type" "$system")" || { echo "::error::The simulator $short cannot be made"; exit 1; }
+            echo "$short $id" >> .gate/sims.txt
+            xcrun simctl boot "$id" > /dev/null || true
+            echo "GATE simulator am-ci-${{ github.run_id }}-$short: $name, iOS $version"
+          done < .gate/kinds.txt
+
+      - name: Build once
+        timeout-minutes: 12
+        run: |
+          exec 2> /dev/null
+          SE="$(awk '$1 == "se" { print $2 }' .gate/sims.txt)"
+          began=$(date +%s); rc=0
+          xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$SE" \
+            -derivedDataPath "$PWD/DerivedData" CODE_SIGNING_ALLOWED=NO > .gate/build.log 2>&1 || rc=$?
+          { grep -E "error:|\*\* (TEST )?BUILD" .gate/build.log || true; } | sort -u | head -60 | python3 -u Tests/gate/scrub.py
+          echo $(( $(date +%s) - began )) > .gate/build-seconds
+          echo "GATE build ended with $rc after $(cat .gate/build-seconds) s"
+          exit "$rc"
+
+      # Each device has its own xcodebuild. A test that fails is tried once more, and the summary calls a pass on the
+      # second try flaky. A test that hangs is ended after three minutes.
+      - name: The screen tests, both devices side by side
+        timeout-minutes: 23
+        run: |
+          exec 2> /dev/null
+          set +e
+          LAST=$(( T0 + 24 * 60 ))                       # leaves the job time to write down what ran
+          PLAN="$(ls DerivedData/Build/Products/*.xctestrun | head -1)"
+          test_on() {
+            short="$1"; id="$2"
+            for try in 1 2; do
+              # The simulator settles first. On a busy Mac the test tool once could not reach a fresh one at all.
+              xcrun simctl bootstatus "$id" -b > /dev/null
+              xcrun simctl spawn "$id" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true > /dev/null
+              xcrun simctl spawn "$id" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true > /dev/null
+              xcrun simctl launch "$id" com.apple.Preferences > /dev/null; sleep 12
+              xcrun simctl terminate "$id" com.apple.Preferences > /dev/null; sleep 2
+              rm -rf ".gate/$short.xcresult"
+              perl -e 'alarm shift; exec @ARGV' $(( LAST - $(date +%s) )) \
+                xcodebuild test-without-building -xctestrun "$PLAN" -destination "id=$id" -derivedDataPath "$PWD/.gate/derived-$short" \
+                -resultBundlePath "$PWD/.gate/$short.xcresult" -retry-tests-on-failure -test-iterations 2 \
+                -test-timeouts-enabled YES -maximum-test-execution-time-allowance 180 -default-test-execution-time-allowance 180 \
+                $(cat ".gate/tests-$short.txt") > ".gate/$short.log" 2>&1 &
+              tests=$!; again=0
+              while kill -0 "$tests"; do
+                sleep 5
+                if [ "$try" = 1 ] && [ $(( LAST - $(date +%s) )) -gt 900 ] && [ "$(grep -c kAXErrorIPCTimeout ".gate/$short.log")" -ge 2 ]; then
+                  kill -INT "$tests"; sleep 8; kill -9 "$tests"; again=1; break
+                fi
+              done
+              wait "$tests"; rc=$?
+              [ "$again" = 1 ] || break
+              echo "GATE $short: the simulator did not answer the test tool, it is started again once"
+              xcrun simctl shutdown "$id" > /dev/null; xcrun simctl boot "$id" > /dev/null
+            done
+            echo "$rc" > ".gate/$short.rc"
+          }
+          while read -r short id; do test_on "$short" "$id" < /dev/null & done < .gate/sims.txt
+          wait
+          worst=0
+          for short in se ipad; do
+            rc="$(cat ".gate/$short.rc")"; [ "$rc" = 0 ] || worst=1
+            echo "GATE $short ended with ${rc:-nothing}"
+            { grep -E "^Test Case .*(passed|failed|skipped)|: error: |^FINGER " ".gate/$short.log" || true; } | python3 -u Tests/gate/scrub.py > "gate-out/$short-lines.txt"
+            { grep -E "^Test Case .*(passed|failed|skipped)|: error: " "gate-out/$short-lines.txt" || true; } | cut -c1-400
+          done
+          exit "$worst"
+
+      - name: What ran, for the summary
+        if: always()
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          for short in se ipad; do
+            [ -d ".gate/$short.xcresult" ] || continue
+            xcrun xcresulttool get test-results tests --path ".gate/$short.xcresult" > ".gate/$short.json" || true
+            python3 Tests/gate/scrub.py ".gate/$short.json" > "gate-out/screen-$short.json"
+            xcrun xcresulttool export attachments --path ".gate/$short.xcresult" --output-path ".gate/pictures-$short" > /dev/null || true
+            python3 Tests/gate/pictures.py ".gate/pictures-$short" "gate-out/screen-$short.json" "gate-out/pictures-$short"
+          done
+          echo "{\"started_at\": $T0, \"ended_at\": $(date +%s), \"attempt\": $GITHUB_RUN_ATTEMPT, \"build_seconds\": $(cat .gate/build-seconds || echo 0)}" > gate-out/mac.json
+
+      - name: Delete this job's simulators
+        if: always()
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          [ -f .gate/sims.txt ] || { echo "GATE no simulator was made"; exit 0; }
+          while read -r short id; do
+            xcrun simctl shutdown "$id" > /dev/null || true
+            if xcrun simctl delete "$id" > /dev/null; then echo "GATE deleted the simulator $short"; else echo "GATE could not delete the simulator $short"; fi
+          done < .gate/sims.txt
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: gate-screens
+          path: gate-out
+          if-no-files-found: warn
+
+  sizes:
+    name: Text sizes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Start the clock
+        run: echo "AM_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - name: WebKit kept from an earlier run
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: webkit-ubuntu-24.04-${{ hashFiles('Tests/pages/package-lock.json') }}
+      - name: Playwright
+        working-directory: Tests/pages
+        run: npm ci --no-audit --no-fund
+      - name: WebKit
+        working-directory: Tests/pages
+        run: npx playwright install webkit
+      - name: The system libraries WebKit needs
+        working-directory: Tests/pages
+        run: npx playwright install-deps webkit > /tmp/deps.txt 2>&1 || { tail -20 /tmp/deps.txt; exit 1; }
+      - name: Run the text size check
+        run: python3 tools/test.py gate --kind pages
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: gate-sizes
+          path: |
+            artifacts/test-results
+            artifacts/pages
+
+  gate:
+    name: Merge gate
+    needs: [mac, sizes]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: gate-*
+          path: artifacts/parts
+      - name: One summary
+        run: python3 tools/test.py gate --combine artifacts/parts
+      - name: Get the Mac's log
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          job="$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}/jobs" --jq '.jobs[] | select(.name == "Screen tests") | .id')"
+          gh api "repos/${{ github.repository }}/actions/jobs/$job/logs" > mac.log
+      - name: The Mac's log holds no path of the Mac
+        if: always()
+        run: python3 Tests/pipeline/scan_log.py mac.log
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: summary
+          path: artifacts/test-results

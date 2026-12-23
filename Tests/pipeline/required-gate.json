@@ -1,0 +1,28 @@
+{
+ "about": "The rows the merge gate must hold, and the least each must show: for a screen test, its devices. A row that leaves the gate, or shows on fewer devices, fails the quick check until this list changes too.",
+ "budget_seconds": 1200,
+ "rows": {
+  "layout-text-sizes": 1,
+  "home-card-opens-essay": 2,
+  "home-logo-from-anywhere": 2,
+  "continue-reading-follows": 2,
+  "read-to-the-end": 2,
+  "quit-and-come-back": 2,
+  "page-holds-still": 2,
+  "link-and-back": 2,
+  "outside-link": 2,
+  "contents-to-chapter": 2,
+  "copy-link-says-so": 2,
+  "offline-notice": 2,
+  "page-fails-says-so": 2,
+  "menu-opens-article": 2,
+  "menu-scroll-opens-nothing": 2,
+  "search-result-and-back": 2,
+  "gallery-open-and-swipe": 2,
+  "gallery-turn-keeps-place": 2,
+  "text-size-grows-lines": 2,
+  "mirror-search-typing": 2,
+  "experiment-close-returns": 2,
+  "largest-text-fits": 2
+ }
+}
