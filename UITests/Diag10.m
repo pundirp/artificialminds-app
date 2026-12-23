@@ -10,8 +10,9 @@
     id rec = ((id(*)(id, SEL, id, NSInteger))objc_msgSend)([R alloc], NSSelectorFromString(@"initWithName:interfaceOrientation:"), @"spread", 1);
     for (int side = -1; side <= 1; side += 2) {
         id p = ((id(*)(id, SEL, CGPoint, double))objc_msgSend)([P alloc], NSSelectorFromString(@"initForTouchAtPoint:offset:"), CGPointMake(x + side * a, y), 0);
-        for (int i = 1; i <= 40; i++)
-            ((void(*)(id, SEL, CGPoint, double))objc_msgSend)(p, NSSelectorFromString(@"moveToPoint:atOffset:"), CGPointMake(x + side * (a + (b - a) * i / 40.0), y), 0.05 + s * i / 40.0);
+        int n = MAX(3, (int)round(s / 0.033));   // a sample every 33 ms, as the slow spread that worked had
+        for (int i = 1; i <= n; i++)
+            ((void(*)(id, SEL, CGPoint, double))objc_msgSend)(p, NSSelectorFromString(@"moveToPoint:atOffset:"), CGPointMake(x + side * (a + (b - a) * i / (double)n), y), 0.05 + s * i / (double)n);
         ((void(*)(id, SEL, double))objc_msgSend)(p, NSSelectorFromString(@"liftUpAtOffset:"), s + 0.15);
         ((void(*)(id, SEL, id))objc_msgSend)(rec, NSSelectorFromString(@"addPointerEventPath:"), p);
     }

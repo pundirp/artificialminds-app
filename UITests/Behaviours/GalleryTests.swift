@@ -39,7 +39,7 @@ final class GalleryTests: FingerCase {
         tap(app.buttons[first.id].firstMatch, "the picture \(first.label)")
         appears(any("viewer-title"), "the picture's name")
         let picture = any("viewer-picture-" + first.id.dropFirst("gallery-loaded-".count)), whole = atRest(picture)
-        pinch(picture, by: 2.5)
+        pinch(picture, by: 6)                // the tool's shorter spreads do not reach an iPad's recogniser
         let large = atRest(picture)
         say("the picture is \(Int(whole.width)) wide, and \(Int(large.width)) after the pinch")
         XCTAssertGreaterThan(large.width, whole.width * 1.3, "two fingers that move apart make the picture larger")
