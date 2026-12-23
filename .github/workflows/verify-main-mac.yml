@@ -46,7 +46,7 @@ jobs:
           git checkout -q FETCH_HEAD > /dev/null
           echo "VS checked out $(git rev-parse --short HEAD)"
           mkdir -p .vs vs-out artifacts
-          if [ "${{ matrix.kind }}" = upgrade ]; then
+          if [ "${{ matrix.kind }}" = upgrade ] || [ "${{ matrix.kind }}" = ab ]; then
             git fetch -q --depth 1 $URL cb65cb7414b0b58879297379d575db78fd516bac > /dev/null || { echo "VS fetch of the old main failed"; exit 1; }
             git worktree add -q --detach old FETCH_HEAD > /dev/null || exit 1
             cp -R UITests/V3 old/UITests/V3
@@ -142,11 +142,12 @@ jobs:
             one walk V3WalkTests/testColdWalk
             kill "$SRV"
           fi
-          if [ "${{ matrix.kind }}" = upgrade ]; then
+          if [ "${{ matrix.kind }}" = upgrade ] || [ "${{ matrix.kind }}" = ab ]; then
+            BEFORE=testUpgradeBefore; [ "${{ matrix.kind }}" = ab ] && BEFORE=testLowCardsBefore
             xcrun simctl uninstall "$SIM" org.artificial-minds.app > /dev/null 2>&1
             TOP="$PWD"
             perl -e 'alarm shift; exec @ARGV' 700 xcodebuild test-without-building -project old/ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$SIM" \
-              -derivedDataPath "$TOP/old/DerivedData" -resultBundlePath "$TOP/artifacts/before.xcresult" -only-testing:ArtificialMindsUITests/V3ClaimTests/testUpgradeBefore > .vs/t.log 2>&1 < /dev/null
+              -derivedDataPath "$TOP/old/DerivedData" -resultBundlePath "$TOP/artifacts/before.xcresult" -only-testing:ArtificialMindsUITests/V3ClaimTests/$BEFORE > .vs/t.log 2>&1 < /dev/null
             echo "VS before rc=$?"
             { grep -E "^V3\||^Test Case .*(passed|failed|skipped)|: error: " .vs/t.log || true; } | cut -c1-900 | python3 -u .vs/scrub.py | tee vs-out/before.txt
             mkdir -p .vs/att-before; xcrun xcresulttool export attachments --path artifacts/before.xcresult --output-path .vs/att-before > /dev/null 2>&1

@@ -103,4 +103,57 @@ final class V3ClaimTests: V3Base {
             barBack(); logo.tap(); sleep(3)
         }
     }
+
+    /// Home's low cards, opened from where a reader finds them: does Home bring the opened card's words up? Run on both builds.
+    private func low(_ side: String) {
+        app = XCUIApplication(); app.launchArguments = Self.quiet; app.launch(); _ = tab("Home").waitForExistence(timeout: 60); sleep(2)
+        for n in [6, 8, 9, 10, 11, 12] {
+            homeLogo.tap(); sleep(2)
+            let b = any("band-\(n)")
+            for _ in 0..<8 where !(b.isHittable && b.frame.maxY < W.height - 100) { drag(W.midX, W.height * 0.7, W.midX, W.height * 0.45, hold: 0.3) }
+            let y0 = b.frame.minY; b.tap(); sleep(3)
+            let r = any("open-card-read"), l = any("open-card-line")
+            say("\(side) card \(n): tapped at \(Int(y0)), its words at \(l.exists ? Int(l.frame.minY) : -1), Read at \(r.exists ? Int(r.frame.minY) : -1) of \(Int(W.height))")
+            shot("lowcard-\(side)-\(n)")
+        }
+    }
+    func testLowCardsBefore() { low("old") }
+    func testLowCardsAfter() { low("new") }
+
+    /// Contents scrolled by a finger that rests on a row first.
+    func testContentsScrollOpensNothing() {
+        open("feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html")
+        if !list.exists { app.buttons["Contents"].firstMatch.tap(); sleep(2) }
+        let l = list.frame
+        for rest in [0.05, 0.15, 0.4] {
+            guard list.exists else { break }
+            pt(l.midX, l.minY + l.height * 0.7).press(forDuration: rest, thenDragTo: pt(l.midX, l.minY + l.height * 0.7 - 30)); sleep(1)
+            check(list.exists && num(page(), "y") <= 0, "a finger that rests \(rest) s on Contents and scrolls 30 points opens nothing"); shot("rest-\(Int(rest * 100))")
+        }
+    }
+    /// A long pull on experiment pages and the last screen of an article under the hidden bar: Read next, then back.
+    func testReadNextAndBack() {
+        open("why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html")
+        for _ in 0..<14 { app.webViews.firstMatch.swipeUp(velocity: 6000) }
+        sleep(1); shot("next-1")
+        let next = app.webViews.links.matching(NSPredicate(format: "label CONTAINS 'Likely Story' OR label CONTAINS 'Talking Machine' OR label CONTAINS 'Attention' OR label CONTAINS 'LoRA' OR label CONTAINS 'Protein'")).allElementsBoundByIndex.last { $0.isHittable }
+        check(next != nil, "a Read next row"); next?.tap(); sleep(6); shot("next-2")
+        check(barShown, "the bar over the next article"); say("top words \(String(describing: topWords()))")
+        edgeBack(from: 24); shot("next-3"); check(logo.exists, "the swipe shows the first article")
+        check(app.webViews.buttons["Share this article"].firstMatch.isHittable, "at its end, as it was left")
+    }
+
+    /// A source found by Search, looked at for a moment; then the essay chosen from the menu opens at its start.
+    func testGlanceAtASource() {
+        open(nil)
+        app.buttons["Search"].firstMatch.tap(); search("Gilkerson")
+        let r = app.buttons.matching(identifier: "search-row").firstMatch
+        check(r.waitForExistence(timeout: 8) && reach(r), "a source in the results"); r.tap()
+        guard pageUp("article 4 at a source") else { return }
+        sleep(3); shot("glance-1"); let y0 = num(page(), "y"); check(y0 > 20000, "in the sources: \(y0)")
+        logo.tap(); sleep(3); shot("glance-2-home"); say("strip: \(any("continue-reading").exists ? any("continue-reading").label : "none")")
+        openMenu(); let t = app.buttons["tile-3"].firstMatch; let f = app.textFields.firstMatch.frame
+        _ = bring(t, x: f.midX, top: f.maxY, foot: isPad ? f.maxY + 460 : W.height - 10); t.tap()
+        if pageUp("article 4 from the menu") { let y = num(page(), "y"); shot("glance-3"); check(y >= 0 && y < 60, "it opens at its start: \(y)") }
+    }
 }

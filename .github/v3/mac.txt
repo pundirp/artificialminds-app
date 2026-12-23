@@ -1,20 +1,3 @@
-# Run 2. tag | kind (ui, walk, film, upgrade, release) | device | tests
-walk-se | walk | iPhone SE (3rd generation) |
-release | release | iPhone SE (3rd generation) |
-seams-ipad | ui | iPad Pro 13-inch (M5) | V3SeamTests
-places-ipad | ui | iPad Pro 13-inch (M5) | V3PlacesTests
-bars-se | ui | iPhone SE (3rd generation) | V3PagesTests/testSiteBarEssaysA V3PagesTests/testSiteBarEssaysB V3PagesTests/testSiteBarOthers
-claims-se | ui | iPhone SE (3rd generation) | V3ClaimTests/test01PlaceAndContinue V3ClaimTests/test02NotInTheSources V3ClaimTests/test03TimelineAndCanon V3ClaimTests/test04ContentsFollows V3ClaimTests/test05Captions
-large-se | ui | iPhone SE (3rd generation) | V3LargeTests V3SeamTests/test07BackToTopLowInTheList V3SeamTests/test08SidewaysDragsOpenNothing V3SeamTests/test09SiteMapInTheMenu V3PlacesTests/testArticles10to12
-large-ipad | ui | iPad Pro 13-inch (M5) | V3LargeTests
-share-se | ui | iPhone SE (3rd generation) | V3PagesTests/testShareAddresses V3PagesTests/testSharePicture V3PagesTests/testShareAtTheEnd V3PagesTests/testMinutesOnTwelveCards
-film-se | film | iPhone SE (3rd generation) | testFilm
-upgrade-se | upgrade | iPhone SE (3rd generation) | V3ClaimTests/testUpgradeAfter
-walk-ipad | walk | iPad Pro 13-inch (M5) |
-claims-ipad | ui | iPad Pro 13-inch (M5) | V3ClaimTests/test01PlaceAndContinue V3ClaimTests/test02NotInTheSources V3ClaimTests/test03TimelineAndCanon V3ClaimTests/test04ContentsFollows V3ClaimTests/test05Captions
-film-ipad | film | iPad Pro 13-inch (M5) | testFilm
-places-max | ui | iPhone 17 Pro Max | V3PlacesTests
-seams-max | ui | iPhone 17 Pro Max | V3SeamTests
-share-ipad | ui | iPad Pro 13-inch (M5) | V3PagesTests/testShareAddresses V3PagesTests/testSharePicture V3PagesTests/testShareAtTheEnd V3PagesTests/testMinutesOnTwelveCards
-bars-ipad | ui | iPad Pro 13-inch (M5) | V3PagesTests/testSiteBarEssaysA V3PagesTests/testSiteBarEssaysB V3PagesTests/testSiteBarOthers
-walk-max | walk | iPhone 17 Pro Max |
+# Run 4: what the first runs left open. tag | kind | device | tests
+ab-se | ab | iPhone SE (3rd generation) | V3ClaimTests/testLowCardsAfter V3ClaimTests/testContentsScrollOpensNothing V3ClaimTests/testGlanceAtASource V3ClaimTests/testReadNextAndBack
+ab-max | ab | iPhone 17 Pro Max | V3ClaimTests/testLowCardsAfter V3SeamTests/test07BackToTopLowInTheList V3ClaimTests/testGlanceAtASource
