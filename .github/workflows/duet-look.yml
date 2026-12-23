@@ -1,0 +1,48 @@
+# Duet, third walk. Measures the app's reader layer over two copies of the public site, in WebKit on GitHub's Linux machine.
+# Never the live site: every request is answered from a copy of the public repository or refused. No Mac, no secret.
+name: duet-look
+on:
+  push:
+    branches: ['duet/look']
+permissions:
+  contents: read
+concurrency:
+  group: duet-look
+  cancel-in-progress: true
+jobs:
+  look:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - name: Get this commit, the app and the two copies of the site
+        run: |
+          get() { git init -q "$1" && git -C "$1" fetch -q --depth 1 "https://github.com/pundirp/$2.git" "$3" && git -C "$1" checkout -q --detach FETCH_HEAD; }
+          get src artificialminds-app "$GITHUB_SHA"; . src/look/what.txt
+          get app artificialminds-app "$APP"; get app/site-old artificialminds "$OLD"; get app/site-new artificialminds "$NEW"
+          cp src/look/look.mjs app/Tests/pages/look.mjs
+      - name: WebKit
+        working-directory: app/Tests/pages
+        run: |
+          npm ci --no-audit --no-fund > /dev/null
+          npx playwright install webkit > /dev/null
+          for try in 1 2 3; do timeout -k 5 160 npx playwright install-deps webkit > /tmp/deps.txt 2>&1 && break; sleep 5; done
+      - name: Look
+        working-directory: app
+        run: mkdir -p "$PWD/out" && node Tests/pages/look.mjs "$PWD" "$PWD/out"
+      - name: Pictures to duet/shots, in this run's own folder
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init -q -b duet/shots shots && cd shots
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          for try in 1 2 3 4; do
+            git fetch -q --depth 1 origin duet/shots && git reset -q --hard FETCH_HEAD
+            mkdir -p "$GITHUB_RUN_ID" && cp -r ../app/out/. "$GITHUB_RUN_ID/" && git add -- "$GITHUB_RUN_ID"
+            git commit -q -m "[Duet] Look $GITHUB_RUN_ID, WebKit on Linux"
+            git push -q origin HEAD:refs/heads/duet/shots && break; sleep 4
+          done
