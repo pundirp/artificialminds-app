@@ -76,9 +76,15 @@ Every screen test is built on `FingerCase` in `UITests/Finger/` and acts through
 
 - `launch()` starts the app offline and refuses any other start, so no test can call the live site.
 - `tap`, `drag`, `flick`, `swipe`, `typeWords` and `turn` act as a finger does. A tap waits until the thing stands still.
-- `bring` scrolls until a thing stands in sight, 12 points clear of the edges. At a list's end it takes less: all of the thing
-  must stand in the list, no button, field, key or line of words over it, and a finger must reach it. It cannot see a plain
-  surface with no words that lies over an edge of the thing. No test counts swipes.
+- `bring` scrolls until a thing stands in sight, 12 points clear of the edges. What lies under the keyboard, or in the 20 points
+  at the screen's foot where the home indicator is, is never in sight. At a list's end it takes less than 12 points: all of the
+  thing must stand in the list, nothing that the tool knows may lie over any part of it (a button, link, switch, field, key,
+  picture, words, a bar, a surface at the side), and a finger must reach it. Then the list is moved a little and back, and the
+  two pictures show whether something without a name lies over it, such as a bar's plain ground or a half clear shade. No test
+  counts swipes. It cannot see: such a surface over a thing that already stands 12 points clear, where the middle of the thing
+  is free; a surface of the same shade as the thing under it; and one over a list that does not scroll at all.
+- `appears`, `goes` and `until` look at once and then several times a second. Do not use the tool's own `waitForExistence`: it
+  looks for the first time after a full second.
 - `readable`, `pageItems`, `look` and `layoutFaults` read the screen.
 - `openEssay`, `openMenu`, `openSettings`, `goToChapter` and others are the ways through the app.
 
@@ -95,7 +101,8 @@ On a branch `ready/...` it tests the commit as it is, and stops when that commit
 other branch it joins the newest main first, in the job's own copy, and tests that. Nothing of it is pushed. A conflict
 ends the run and names the files. On the Mac it also makes the build that Apple would get, and looks for a test
 switch and for the icon. Its last job prints one summary, and the first lines name what stopped the run, if something did.
-The artifact `gate-screens` holds the measured lines and a picture of each failure, but none of a share sheet or of the
+The artifact `gate-screens` holds the measured lines, how busy the Mac was (`load.txt`), where the time of each test went
+(`se-times.txt`, and every step in `se-steps.txt`) and a picture of each failure, but none of a share sheet or of the
 page with the message form. `Tests/gate/` holds what the jobs need.
 
 ## The planted faults
@@ -122,6 +129,9 @@ and then becomes main. From a checkout of main:
 
 1. `python3 tools/ready.py prepare <branch>` makes one commit, main plus the branch, and prints a push line.
 2. Push it. It goes to `ready/<name>`, and both checks start. The gate takes about 20 minutes and the wait for the Mac.
+   A branch `ready/<name>` is a scratch pointer: `prepare` may put a newer commit in its place, and its push line then forces
+   that one branch alone, if it still holds what `prepare` saw. Nothing else is ever forced. When the commit on `ready/<name>`
+   is in main already, `prepare` leaves it there and asks for another name.
 3. `python3 tools/ready.py check <branch>` says READY or why not. At READY it prints the line that moves main to that
    commit. When main has moved in the meantime, go back to step 1. Put several finished branches into one, to save gates.
 
@@ -135,7 +145,9 @@ Both steps list what the branch made looser than main (`Tests/pipeline/looser.py
   extension of a class that was there or is Apple's
 - every change to the judge itself: the tools, the workflows, the finger library, the planted faults, the dated list of what is
   accepted for now, what an install brings or runs (`package.json`, `package-lock.json`, `.npmrc`, `install.py`), `project.yml`,
-  `AMCore/Package.swift`, and test code that is not in Swift
+  `AMCore/Package.swift`, a test plan or scheme of Xcode, and test code that is not in Swift
+- in any Swift test file, also a new one: a new line that can change results from outside a test. Such a line watches XCTest,
+  puts another body into a call, ends the program, or overrides something for a whole class
 
 When the list is not empty, a second agent who did not write the branch reads it. Then `prepare <branch> --read-by <agent>`
 writes that name into the commit. Without a name nothing is made.
