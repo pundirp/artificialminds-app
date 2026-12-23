@@ -1,4 +1,4 @@
-# Temporary: AMCore's tests for this branch, with every failure printed.
+# Temporary: AMCore tests for this branch, with every failure printed. Second try.
 name: fable-refresh-core
 on:
   push:
