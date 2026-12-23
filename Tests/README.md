@@ -100,7 +100,7 @@ quick check and the gate, and the quick check fails for a row that has none.
 
     python3 tools/test.py plant --list
     python3 tools/test.py plant <name>       in a scratch copy, for a check that runs on Linux
-    python3 tools/test.py plant checks       all that Linux can show, about 5 minutes
+    python3 tools/test.py plant checks       all that Linux can show, about 12 minutes (Swift: the unit tests too)
     gh workflow run gate.yml -f ref=<branch> -f plants=<name>       for a screen test, on the owner's Mac
 
 Several names stand with commas between them. All screen faults together take longer than one job may, so run them by
