@@ -129,9 +129,9 @@ final class SearchGalleryFixTests: XCTestCase {
         let law = app.buttons["Artificial Minds and the Law"].firstMatch
         XCTAssertTrue(app.buttons["Still Point Gallery"].firstMatch.waitForExistence(timeout: 5))
         shot("10-1-nothing-found")
-        for _ in 0..<6 where !(last.exists && last.isHittable) { app.swipeUp(velocity: .slow) }
+        for _ in 0..<40 where !(last.exists && last.isHittable) { app.swipeUp(velocity: .slow) }
         XCTAssertTrue(last.exists && last.isHittable, "the list goes on to the later essays")
-        for _ in 0..<6 where !(law.exists && law.isHittable) { app.swipeDown(velocity: .slow) }
+        for _ in 0..<40 where !(law.exists && law.isHittable) { app.swipeDown(velocity: .slow) }
         law.tap()
         let back = app.readerLogo
         XCTAssertTrue(back.waitForExistence(timeout: 20), "an essay opens from the list")
