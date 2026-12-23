@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: fable-shell-h2-near
+  group: fable-shell-h2-merged
   cancel-in-progress: false
 
 jobs:
@@ -22,7 +22,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        include: [{"tag": "se-near", "type": "iPhone SE (3rd generation)", "amdevice": "iphone", "sel": "-only-testing:ArtificialMindsUITests/MenuScrollTests/testTwelveDragsOnTheTiles -only-testing:ArtificialMindsUITests/MenuScrollTests/testATapOpensAndAPullCloses -only-testing:ArtificialMindsUITests/MenuScrollTests/testTenTapsOnAboutAfterAScroll -only-testing:ArtificialMindsUITests/LogoHomeTests/testWordsAndDateOpenTheArticle -only-testing:ArtificialMindsUITests/LogoHomeTests/testLogoClosesTheOpenCard -only-testing:ArtificialMindsUITests/LogoHomeTests/testLogoGoesHomeFromAnExperimentInsideAnEssay", "kind": "ui", "mini": false, "diag": ""}]
+        include: [{"tag": "ipad-merged", "type": "iPad Pro 13-inch (M5)", "amdevice": "ipad", "sel": "-only-testing:ArtificialMindsUITests/HomeCardMenuTests/testBackToTopReachesTheTop -only-testing:ArtificialMindsUITests/HomeCardMenuTests/testMenuFromHome -only-testing:ArtificialMindsUITests/HomeCardMenuTests/testReadStandsAtTheEndOfTheDateLine -only-testing:ArtificialMindsUITests/HomeCardMenuTests/testATapAnywhereOnTheCardOpensIt", "kind": "ui", "mini": false, "diag": ""}]
     defaults:
       run:
         shell: bash

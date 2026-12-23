@@ -215,6 +215,9 @@ final class ReaderFlowUITests: XCTestCase {
         guard share.exists else { say(tag, "no Share button"); return (false, -1) }
         let t0 = Date()
         share.tap()
+        // In the reader the sheet is the last row of a menu; an experiment's Share opens it at once.
+        let more = app.buttons["More options"].firstMatch
+        if tag.hasPrefix("F4"), more.waitForExistence(timeout: 3) { more.tap() }
         let tapped = Date().timeIntervalSince(t0)
         var shots: [(Double, XCUIScreenshot)] = []
         for at in [0.5, 1.0, 2.0, 3.0, 5.0, 8.0] {
@@ -286,6 +289,7 @@ final class ReaderFlowUITests: XCTestCase {
         XCTAssertTrue(traceHas("reader-trace", "state: shown").waitForExistence(timeout: 40))
         let web = app.webViews.firstMatch
         for _ in 0..<3 { web.swipeUp(velocity: .slow) }
+        app.readerBarBack()
         sleep(3)
         let first = timedShare("F4-reader-share-1", pointsWide: wide)
         sleep(2)
