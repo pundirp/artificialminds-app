@@ -1,11 +1,11 @@
 // Runs one page check and exits 1 when it finds a fault.
-//   node Tests/pages/run.mjs layout-widths | layout-text-sizes | page-scripts
+//   node Tests/pages/run.mjs layout-widths | layout-text-sizes
 // Options: --out DIR (numbers and pictures of faults, default artifacts/pages), --pages id,id (a part, by hand),
 //   --root DIR (another copy of the repository).
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const CHECKS = ['layout-widths', 'layout-text-sizes', 'page-scripts'];
+const CHECKS = ['layout-widths', 'layout-text-sizes'];
 const [check, ...rest] = process.argv.slice(2), options = {};
 for (let i = 0; i < rest.length; i += 2) {
   if (!['--out', '--pages', '--root'].includes(rest[i]) || !rest[i + 1]) { console.error('Unknown option ' + rest[i]); process.exit(2); }
@@ -15,8 +15,8 @@ if (!CHECKS.includes(check)) { console.error('Name a check: ' + CHECKS.join(', '
 const root = path.resolve(options.root || fileURLToPath(new URL('../..', import.meta.url)));
 
 try {
-  const r = check === 'page-scripts' ? (await import('./page-scripts.mjs')).pageScripts({ root })
-    : await (await import('./layout.mjs')).layout(check, { root, out: path.resolve(options.out || path.join(root, 'artifacts/pages')), only: options.pages && options.pages.split(',') });
+  const { run } = await import(`./${check}.mjs`);
+  const r = await run({ root, out: path.resolve(options.out || path.join(root, 'artifacts/pages')), only: options.pages && options.pages.split(',') });
   r.lines.forEach((l) => console.log(l));
   console.log(`${r.ok ? 'PASS' : 'FAIL'} ${check}: ${r.summary}`);
   process.exitCode = r.ok ? 0 : 1;

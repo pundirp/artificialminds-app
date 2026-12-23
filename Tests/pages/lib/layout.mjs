@@ -1,35 +1,21 @@
-// The two layout checks. Both open every page of the bundle in WebKit with the app's own layer on it and measure
-// rectangles (lib/measure.js); neither compares pictures.
-//   layout-widths      six windows, at the page's own size and at the largest size Settings offers
-//   layout-text-sizes  every size Settings offers, each opened afresh, at two phone widths and one tablet width
+// What layout-widths.mjs and layout-text-sizes.mjs share. Every page of the bundle opens in WebKit with the app's own
+// layer on it and its rectangles are measured (measure.js); no pictures are compared.
+//   plan.windows     the windows a page is opened in
+//   plan.live        true: opened at the page's own size, then set to the largest size on the open page, as Settings
+//                    does it. false: opened afresh at every size Settings offers, as a reader who has chosen one sees it.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { launch, open, setText, site } from './lib/harness.mjs';
+import { launch, open, setText, site } from './harness.mjs';
 
-// The six windows of tools/reader-fit.cjs: the part of the screen left for a page. top and bottom: what the app's bar
-// and the home indicator cover of an essay.
-const WIDTHS = [
-  { name: 'iPhone SE, zoomed display', width: 320, height: 460, top: 74, bottom: 16 },
-  { name: 'iPhone SE', width: 375, height: 560, top: 68, bottom: 16 },
-  { name: 'iPhone Pro Max', width: 440, height: 820, top: 116, bottom: 50 },
-  { name: 'iPhone on its side', width: 740, height: 340, top: 44, bottom: 37 },
-  { name: 'iPad 11-inch upright', width: 834, height: 1050, top: 86, bottom: 36 },
-  { name: 'iPad 11-inch on its side', width: 1194, height: 740, top: 86, bottom: 36 },
-];
-const SIZES = [
-  { name: 'iPhone SE', width: 375, height: 667, top: 68, bottom: 16 },
-  { name: 'iPhone Pro', width: 402, height: 874, top: 110, bottom: 50 },
-  { name: 'iPad 13-inch beside Contents', width: 725, height: 1376, top: 80, bottom: 36 },
-];
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const MEASURE = fs.readFileSync(path.join(HERE, 'lib/measure.js'), 'utf8');
+const MEASURE = fs.readFileSync(path.join(HERE, 'measure.js'), 'utf8');
 const percent = (f) => Math.round(f * 100) + '%';
 
-export async function layout(check, { root, out, only }) {
-  const started = Date.now(), s = site(root), offered = s.layer.sizes, widths = check === 'layout-widths';
-  const windows = widths ? WIDTHS : SIZES, factors = widths ? [1, offered[offered.length - 1]] : offered;
+export async function layout(check, plan, { root, out, only }) {
+  const started = Date.now(), s = site(root), offered = s.layer.sizes, { windows, live } = plan;
+  const factors = live ? [1, offered[offered.length - 1]] : offered;
   const pages = only ? s.pages.filter((p) => only.includes(p.id)) : s.pages;
   if (only && pages.length !== only.length) throw new Error('--pages names a page that is not in the bundle. It has: ' + s.pages.map((p) => p.id).join(', '));
   // The app's layer is read before the browser starts: if a part of it cannot be found, the check says so once.
@@ -91,14 +77,14 @@ export async function layout(check, { root, out, only }) {
           o = await open(browser, s, page, window, factor);
           const labels = await look(o, page, window, factor, base);
           if (factor === 1) base = labels;
-          if (widths) {        // the larger size on the open page, as Settings changes it
+          if (live) {        // the larger size on the open page, as Settings changes it
             await setText(o, page, factors[1]);
             await look(o, page, window, factors[1], base);
             break;
           }
         } catch (e) {
           faults.push({ page: page.id, window: window.name, width: window.width, factor, kind: 'FAILED', where: 'the page', words: String(e.message).split('\n')[0].slice(0, 300), by: 0 });
-          if (widths) break;
+          if (live) break;
         } finally { if (o) await o.close(); }
       }
       seconds[page.id] = (seconds[page.id] || 0) + (Date.now() - t) / 1000;
@@ -112,7 +98,7 @@ export async function layout(check, { root, out, only }) {
   const groups = new Map();
   // Faults that known-faults.json already holds are printed as KNOWN and do not fail the check, at the sizes they are known
   // at and no other. One that is cured fails it, so that its row goes.
-  const known = JSON.parse(fs.readFileSync(path.join(HERE, 'known-faults.json'), 'utf8')).filter((k) => k.check === check);
+  const known = JSON.parse(fs.readFileSync(path.join(HERE, '../known-faults.json'), 'utf8')).filter((k) => k.check === check);
   const same = (k, f) => k.page === f.page && k.kind === f.kind && k.where === f.where && k.words === f.words && k.width === f.width && k.text.includes(f.factor);
   const old = new Map();
   for (const f of faults) {

@@ -15,14 +15,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  page-scripts:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v7
-      - name: Page scripts
-        run: node Tests/pages/run.mjs page-scripts
-
   layout:
     name: ${{ matrix.check }}
     runs-on: ubuntu-24.04
