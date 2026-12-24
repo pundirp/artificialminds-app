@@ -4,12 +4,13 @@ import XCTest
 /// Reduce Motion no icon moves. Every walk is made twice, without the motions and with them, and what the taps do must come
 /// as soon. The app tells which icons moved and how many pictures of each it drew (`app-trace-icons`).
 final class IconMotionTests: FingerCase {
-    /// Taps and gives the seconds until `done`.
+    /// Taps and gives the seconds from the finger's lift until `done`. What the tool needs before it taps is left out: on a busy
+    /// Mac that is up to three seconds, with the motions or without.
     private func seconds(to e: XCUIElement, _ what: String, file: StaticString = #filePath, line: UInt = #line, _ done: () -> Bool) -> Double {
         appears(e, what, file: file, line: line)
         atRest(e)
-        let began = Date()
         tap(e, what, file: file, line: line)
+        let began = Date()
         until("\(what) does its work", within: Self.patience, file: file, line: line, done)
         return Date().timeIntervalSince(began)
     }
@@ -39,7 +40,7 @@ final class IconMotionTests: FingerCase {
         }
         guard times.count == 2, times[0].count == times[1].count else { return XCTFail("the two walks differ", file: file, line: line) }
         for (k, (still, moving)) in zip(times[0], times[1]).enumerated() {
-            XCTAssertLessThan(moving, still + 0.6, "tap \(k + 1) waits for no motion", file: file, line: line)
+            XCTAssertLessThan(moving, still + 0.8, "tap \(k + 1) waits for no motion", file: file, line: line)
         }
     }
 

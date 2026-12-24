@@ -276,7 +276,7 @@ private struct PlantedFoot: ViewModifier {
     ("App/Support/MovingInk.swift", "|| TestSwitch.still }", '|| (TestSwitch.still && TestSwitch.plant != "icons-ignore-reduce-motion") }'),
     ("App/Support/MovingInk.swift", "guard UIDevice.current.userInterfaceIdiom == .pad else", 'guard UIDevice.current.userInterfaceIdiom == .pad, TestSwitch.plant != "icons-move-by-themselves" else'),
     ("App/Shell/RootView.swift", "            else { model.tab = new }\n", '''            else if TestSwitch.plant == "tab-waits-for-its-icon", !InkPlay.still {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 1) { model.tab = new }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2) { model.tab = new }
             } else { model.tab = new }
 '''),
     ("App/Search/SearchView.swift", "        if let u = c.url {\n            // The native gallery",
