@@ -252,6 +252,7 @@ struct ExperimentScreen: View {
                             CountTraceLabel()
                         }
                     }
+                    .roomForKeyboard()
                     .onAppear { model.traceOpen("experiment \(piece.id)") }
                     .task(id: attempt) {
                         try? await Task.sleep(for: .seconds(1))
