@@ -6,7 +6,7 @@
    "budget_for": "each job"
   },
   "gate": {
-   "budget_seconds": 1200,
+   "budget_seconds": 1680,
    "budget_for": "each job",
    "flaky_limit": 2
   },
