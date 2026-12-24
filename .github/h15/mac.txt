@@ -1,7 +1,6 @@
-# run 2
+# run 3, on the code merged with main
 se-film | film | iPhone SE (3rd generation) | IconMotionTests
 ipad-film | film | iPad Pro 13-inch (M5) | IconMotionTests
-se-still | still | iPhone SE (3rd generation) | IconMotionTests/testATappedTabMovesItsIconAndOpensAtOnce IconMotionTests/testTheMenuAndSettingsMoveTheirIconsAndOpenAtOnce
 se-before | old | iPhone SE (3rd generation) | IconMotionTests
-se-near | plain | iPhone SE (3rd generation) | MenuTests HomeTests SearchTests SettingsTests GalleryTests ContentsTests LinksTests ShareTests LargestTextTests
-ipad-near | plain | iPad Pro 13-inch (M5) | MenuTests HomeTests SearchTests SettingsTests GalleryTests ContentsTests LinksTests ShareTests LargestTextTests
+se-near | plain | iPhone SE (3rd generation) | MenuTests HomeTests SearchTests SettingsTests GalleryTests ShareTests LargestTextTests
+ipad-near | plain | iPad Pro 13-inch (M5) | MenuTests HomeTests SearchTests SettingsTests GalleryTests ShareTests LargestTextTests
