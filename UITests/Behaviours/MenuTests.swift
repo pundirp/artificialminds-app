@@ -80,13 +80,72 @@ final class MenuTests: FingerCase {
         checkActions(["Full site map", "About Artificial Minds", "Settings"], over: "Home")
         closeMenu()
         openEssay(.law)
-        checkActions(["Top of page", "Contents", "Full site map", "About Artificial Minds", "Settings"], over: "an article")
+        checkActions(["Contents", "Full site map", "About Artificial Minds", "Settings"], over: "an article at its start")
         tap(app.buttons["menu-about"].firstMatch, "About in the Menu")
         articleShown("About, by its row in the Menu")
         sleep(1)
-        checkActions(["Top of page", "Full site map", "About Artificial Minds", "Settings"], over: "About, which has no contents")
+        checkActions(["Full site map", "Settings"], over: "About, which has no contents and no row to itself")
         tap(app.buttons["menu-map"].firstMatch, "Full site map in the Menu")
         appears(app.buttons["menu-articles"].firstMatch, "the site map, with its way back")
+        XCTAssertFalse(app.buttons["menu-map"].exists, "the site map has no row to itself")
+    }
+
+    /// The hair line that a row has over it when another stands above: the share of its place that is not paper.
+    private func line(over row: Seen, in list: CGRect) -> Double {
+        let near = row.frame.height / 12, wide = list.width * 0.4
+        return look(CGRect(x: list.midX, y: row.frame.minY - near, width: wide, height: near + near)).ink
+    }
+
+    /// Reads on by more than one screen, in drags that stop before the finger lifts.
+    private func readPastOneScreen() {
+        var gone: CGFloat = 0
+        while gone < window.height * 1.5 { let step = readable.height * 0.6; drag(-step, speed: 1200); gone += step }
+        settledLook(pagePart)
+    }
+
+    /// Top of page is there on an article and in the Gallery, and there alone more than one screen down. Without it the next
+    /// row is the first, with no line over it. Home and About have it at no place.
+    func testTopOfPageIsThereFarDownAlone() {
+        launch()
+        openEssay(.law)
+        func check(_ expected: Bool, _ place: String, line at: UInt = #line) {
+            let list = openMenu(), rows = actions()
+            guard let first = rows.first, let last = rows.last else { return XCTFail("no rows \(place)", line: at) }
+            say("\(place): \(rows.map(\.label)), ink over the first \(line(over: first, in: list)), over the last \(line(over: last, in: list))")
+            XCTAssertEqual(first.id == "menu-top", expected, "Top of page \(place)", line: at)
+            XCTAssertEqual(rows.contains { $0.id == "menu-top" }, expected, "Top of page \(place)", line: at)
+            XCTAssertLessThan(line(over: first, in: list), Self.blankInk, "no line stands over the first row \(place)", line: at)
+            XCTAssertGreaterThan(line(over: last, in: list), 0.03, "a line stands over the last row \(place)", line: at)
+        }
+        drag(-0.4 * readable.height)
+        check(false, "less than one screen down an article")
+        closeMenu()
+        readPastOneScreen()
+        check(true, "far down an article")
+        closeMenu()
+        checkActions(["Top of page", "Contents", "Full site map", "About Artificial Minds", "Settings"], over: "an article far down")
+        tap(app.buttons["menu-about"].firstMatch, "About in the Menu")
+        articleShown("About, by its row in the Menu")
+        sleep(1)
+        readPastOneScreen()
+        check(false, "far down About")
+        closeMenu()
+        showTheBar()
+        tap(app.readerLogo, "the logo")
+        goes(app.readerLogo, "the page, after a tap on the logo")
+        readPastOneScreen()
+        check(false, "far down Home")
+        closeMenu()
+        goTo("Gallery")
+        settledLook(readable)
+        let start = app.staticTexts["Still Point Gallery"].firstMatch, stood = start.frame.minY
+        check(false, "at the Gallery's start")
+        closeMenu()
+        readPastOneScreen()
+        check(true, "far down the Gallery")
+        tap(app.buttons["menu-top"].firstMatch, "Top of page in the Menu")
+        goes(app.buttons["tile-1"].firstMatch, "the Menu, after Top of page")
+        until("the Gallery is at its start again") { start.exists && abs(start.frame.minY - stood) < 2 }
     }
 
     /// At first the Menu shows full rows alone, the open article in the last place. Load more shows all twelve in order and
@@ -136,8 +195,7 @@ final class MenuTests: FingerCase {
         launch()
         openEssay(.law)
         guard let mark = pageWordsInSight().first(where: { $0.label.count > 3 }) else { return XCTFail("no words at the page's top") }
-        read(for: 6)
-        settledLook(pagePart)
+        readPastOneScreen()
         let away = pageItems().first { $0.type == .staticText && $0.label == mark.label }?.frame.minY ?? -.infinity
         XCTAssertLessThan(away, mark.frame.minY - 300, "the page has moved")
         openMenu()
@@ -167,6 +225,7 @@ final class MenuTests: FingerCase {
     func testTheMenuAtTheLargestText() {
         launch(textSize: "AccessibilityXXXL")
         openEssay(.law)
+        readPastOneScreen()
         let list = openMenu(), cards = articles()
         XCTAssertEqual(cards.count, 4, "four articles at the largest text")
         if !isPad { for (a, b) in zip(cards, cards.dropFirst()) { XCTAssertGreaterThan(b.frame.minY, a.frame.maxY, "one card in a row") } }

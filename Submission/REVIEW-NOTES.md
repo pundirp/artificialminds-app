@@ -21,7 +21,7 @@ How to see each feature:
 2. Home: tap a band to open its card. Tap the card to open the essay. The Artificial Minds logo at the top left always returns to Home.
 3. Reader: open "Artificial Minds and the Law". The top bar slides away as you scroll down and returns as you scroll up. The list button opens Contents. Swipe from the left edge to go back. When the page behind is not Home, a back arrow also stands before the logo.
 4. Share: tap the share button at the top of an essay, an experiment or a tab. The panel has Copy link, Email, WhatsApp, LinkedIn, X, Bluesky, and More options for the system share sheet. "Share this article" at the end of each essay opens the same panel. The app holds no social accounts and posts nothing itself.
-5. Menu: tap "..." at the top right. Full site map, About Artificial Minds and Settings are rows at the top, with the articles below. Load more shows all twelve.
+5. Menu: on Home, tap "..." at the top right. Full site map, About Artificial Minds and Settings are rows at the top, with the articles below. Load more shows all twelve.
 6. Settings: text size, Keep for offline (the gallery's full-size pictures, with the size shown first), Send a message and Privacy policy. Send a message opens the contact form on my website in Safari.
 7. Search: tap the magnifying glass on Home and type "thermostat".
 8. Gallery: "About Still Point" at the top opens the introduction. Tap a picture to open it. On a picture that has a note, the "i" shows it, and "..." has Share, Copy link and Save to Photos.
@@ -49,7 +49,7 @@ No line of the block waits on a change. The four changes that an earlier version
 | Contents, edge swipe, back arrow | `ReadingBar`, `BarBack`, `ReaderView`. An article shows the Contents button where Home shows Search |
 | Continue reading | `ContinueStrip`, `ReadingPlace.strip`. Its one label is "Continue reading", as on the website |
 | Share targets | `SharePanel`: each choice opens the service's own web address, as the website's panel does |
-| Menu | `ReadingMenu` (the rows at the top: Full site map, About Artificial Minds, Settings), `MenuCards` (the articles, Load more); `MenuTests` |
+| Menu | `ReadingMenu` (the rows at the top: Full site map, About Artificial Minds, Settings; on the About page the row to it is not there), `MenuCards` (the articles, Load more); `MenuTests` |
 | "About Still Point", picture viewer | `GalleryView`, `PictureViewer` |
 | Widget in three sizes, Spotlight | `TodaysPictureWidget`, `SpotlightIndexer`. Neither has a recorded check on a real iPhone or iPad |
 | Reader loads only the site | The rule list in `SiteWebView` and the refusals in `SchemeHandler` |

@@ -141,6 +141,13 @@ plant("menu-opens-at-the-card", "menu-actions-on-top", "The Menu opens scrolled 
 plant("menu-half-a-row", "menu-load-more", "The first view ends with a row that is not full", says="the first view from Home")
 plant("menu-open-article-left-out", "menu-load-more", "The open article is missing from the first view", says="over article 6")
 plant("menu-top-of-page-dead", "menu-top-and-contents", "Top of page closes the Menu and the page stays where it was", says="stands at another height")
+plant("menu-top-everywhere", "menu-top-far-down-alone", "Top of page is offered at a page's start, as until 23 December", says="Top of page less than one screen down")
+plant("menu-line-over-the-first-row", "menu-top-far-down-alone", "Without Top of page, a line stands over the first row", says="no line stands over the first row")
+plant("menu-about-on-about", "menu-actions-on-top", "The Menu over About has a row to About", says="the rows over About")
+plant("page-pulled-shows-white", "page-pink-past-the-ends", "Past the ends of a page there is white, as until 23 December", says="pink where the page is pulled past its start")
+plant("selection-lost", "page-selection-and-copy", "Selected words lose their selection within half a second: found on 24 December", says="Copy in the system")
+plant("foot-words-hidden", "foot-words-go-home", "The words at an essay's end are not shown, as until 23 December", says="the words Artificial Minds at the essay's end")
+plant("foot-words-leave-the-card-open", "foot-words-go-home", "The words at an essay's end go Home and leave its card open", says="every card is closed|first card is on the screen")
 plant("menu-contents-closes-the-column", "menu-top-and-contents", "Contents in the Menu closes the iPad's open column", says="the open column stays", devices=("ipad",))
 plant("icons-ignore-reduce-motion", "icons-tabs-move-once", "The tab's icons move with Reduce Motion switched on", says="with Reduce Motion no icon moves", devices=("se",))
 plant("tab-waits-for-its-icon", "icons-tabs-move-once", "A tapped tab opens when its icon has come to rest", says="waits for no motion", devices=("se",))
@@ -246,6 +253,13 @@ APP = [
     ("App/Shell/MenuCards.swift", "return Button { drag.tap { select(page.url) } } label: {\n            VStack(", 'return Button { drag.tap { if TestSwitch.plant != "menu-row-dead" { select(page.url) } } } label: {\n            VStack('),
     ("App/Shell/MenuCards.swift", "min(count, columns >= 3 ? columns : 4)", 'min(count, (columns >= 3 ? columns : 4) + (TestSwitch.plant == "menu-half-a-row" ? 1 : 0))'),
     ("App/Shell/MenuCards.swift", "guard let open, open >= n else {", 'guard let open, open >= n, TestSwitch.plant != "menu-open-article-left-out" else {'),
+    ("App/Shell/ReadingMenu.swift", "top = back != nil ? farDown()", 'top = back != nil ? farDown() || TestSwitch.plant == "menu-top-everywhere"'),
+    ("App/Shell/ReadingMenu.swift", "rem, first: toTop == nil, contents)", 'rem, first: toTop == nil && TestSwitch.plant != "menu-line-over-the-first-row", contents)'),
+    ("App/Shell/ReadingMenu.swift", "if !onAbout { action(", 'if !onAbout || TestSwitch.plant == "menu-about-on-about" { action('),
+    ("App/Reader/SiteWebView.swift", "let colour = y < -1 || y > foot + 1 ?", 'let colour = (y < -1 || y > foot + 1) && TestSwitch.plant != "page-pulled-shows-white" ?'),
+    ("App/Support/KeyCatcher.swift", "if editing { return }", 'if editing, TestSwitch.plant != "selection-lost" { return }'),
+    ("App/Reader/SiteWebView.swift", "WKUserScript(source: Self.chromeJS, injectionTime", "WKUserScript(source: " + when("foot-words-hidden", "Self.chromeJS.replacingOccurrences(of: \"querySelector('.sp-endbtn')\", with: \"querySelector('.none')\")", "Self.chromeJS") + ", injectionTime"),
+    ("App/Reader/ReaderView.swift", "case .navigate(.home): model.goHome()", 'case .navigate(.home): if TestSwitch.plant == "foot-words-leave-the-card-open" { model.go(.home) } else { model.goHome() }'),
     ("App/Shell/ReadingMenu.swift", "afterClose = { ReaderTop.scroll() }", 'afterClose = { if TestSwitch.plant != "menu-top-of-page-dead" { ReaderTop.scroll() } }'),
     ("App/Reader/ReaderView.swift", "openContents: hasContents ? { if !(columnFits && columnOpen) {",
      'openContents: hasContents || TestSwitch.plant == "menu-contents-everywhere" ? { if !(columnFits && columnOpen) || TestSwitch.plant == "menu-contents-closes-the-column" {'),
