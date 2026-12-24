@@ -1,4 +1,0 @@
-# tag | app | device | tests
-pro | new | iPad Pro 13-inch (M5) | SearchTests GalleryTests PanelsTests HomeCardMenuTests
-se | new | iPhone SE (3rd generation) | SearchTests GalleryTests MatchSiteTests PanelsTests
-mini | new | iPad mini (A17 Pro) | SearchTests
