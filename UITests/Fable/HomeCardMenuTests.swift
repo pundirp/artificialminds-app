@@ -196,10 +196,17 @@ final class HomeCardMenuTests: XCTestCase {
         launch()
         menu()
         shot("menu-home")
-        XCTAssertFalse(app.staticTexts["Articles"].exists, "no heading, as on the website")
-        XCTAssertFalse(app.buttons["menu-top"].exists, "no Back to top on Home")
-        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tile-'")).count, 12)
-        let columns = isPad ? 3 : 2
+        XCTAssertTrue(app.staticTexts["Articles"].exists, "the website's heading")
+        XCTAssertFalse(app.buttons["menu-top"].exists, "no Top of page on Home")
+        let tiles = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tile-'"))
+        let columns = isPad ? 3 : 2, one = tiles.allElementsBoundByIndex.map(\.frame)
+        XCTAssertEqual(one.count, isPad ? 3 : 4, "full rows alone")
+        say("first view \(one), list to \(menuFoot)")
+        XCTAssertGreaterThanOrEqual(one.filter { $0.maxY < menuFoot }.count, columns, "a whole row of cards on the first screen")
+        app.loadMenuArticles()
+        sleep(1)
+        XCTAssertEqual(tiles.count, 12)
+        shot("menu-home-all")
         let cards = ids.map { app.buttons["tile-" + $0].firstMatch }, frames = cards.map(\.frame)
         for (k, f) in frames.enumerated() {
             XCTAssertTrue(cards[k].label.hasPrefix("\(k + 1), "), cards[k].label)
@@ -212,13 +219,14 @@ final class HomeCardMenuTests: XCTestCase {
             else if k > 0 { XCTAssertEqual(f.minY - frames[k - columns].maxY, isPad ? 15.75 : 12, accuracy: 1, "the website's gap") }
         }
         say("cards \(frames[0]), \(frames[1]), last \(frames[11]), window \(app.frame)")
-        XCTAssertGreaterThanOrEqual(frames.filter { $0.maxY < menuFoot }.count, isPad ? 6 : 4, "whole cards on the first screen")
         for k in ids.indices { checkCard(k, selected: false) }
         for _ in 0..<6 where !cards[0].isHittable { app.scrollViews.containing(.button, identifier: "tile-1").firstMatch.swipeDown(velocity: .slow) }
 
-        // Settings stands beside Close, on the search field's line.
+        // Settings is the last of the rows over the articles.
         let settings = app.buttons["Settings"].firstMatch
-        XCTAssertEqual(settings.frame.midY, app.textFields.firstMatch.frame.midY, accuracy: 3)
+        app.bringMenuRow(settings)
+        XCTAssertGreaterThan(settings.frame.minY, app.buttons["menu-about"].firstMatch.frame.maxY - 1)
+        XCTAssertLessThan(settings.frame.maxY, app.staticTexts["Articles"].firstMatch.frame.minY)
         settings.tap()
         XCTAssertTrue(any("settings-title").waitForExistence(timeout: 10), "Settings opens")
         shot("settings")
@@ -236,9 +244,9 @@ final class HomeCardMenuTests: XCTestCase {
         app.bringMenuRow(about)
         shot("menu-end")
         let map = app.buttons["menu-map"].firstMatch.frame
-        XCTAssertGreaterThan(map.minY, app.buttons["tile-10"].firstMatch.frame.maxY - 1, "after the articles")
-        XCTAssertEqual(about.frame.midY, map.midY, accuracy: 1, "the site map and About in one line, as on the website")
-        XCTAssertGreaterThan(about.frame.minX, map.maxX + 10)
+        XCTAssertLessThan(map.maxY, app.buttons["tile-1"].firstMatch.frame.minY, "over the articles, as on the website")
+        XCTAssertEqual(about.frame.minY, map.maxY + 0.5, accuracy: 1, "About right under the site map, a hair line between")
+        XCTAssertEqual(about.frame.minX, map.minX, accuracy: 1)
         about.tap()
         waitShown()
         shot("about")
@@ -289,7 +297,7 @@ final class HomeCardMenuTests: XCTestCase {
         XCTAssertFalse(c.all(CGRect(x: f.maxX - 4, y: words.minY, width: 2, height: words.height)).contains(where: dark), "card \(n): and at its right edge")
     }
 
-    /// Over article 10 the Menu opens with its card on the screen: grey under the drawing, the number black like the others.
+    /// Over article 10 its card has the last place of the first view: grey under the drawing, the number black like the others.
     func testTheOpenArticlesCardIsGreyAndInView() {
         launch()
         openCard(10)
@@ -299,25 +307,36 @@ final class HomeCardMenuTests: XCTestCase {
         let card = app.buttons["tile-8"].firstMatch
         shot("menu-article-10")
         say("card 10 \(card.frame), list to \(menuFoot)")
-        XCTAssertTrue(card.isSelected && card.isHittable, "in view without a scroll")
-        XCTAssertGreaterThanOrEqual(card.frame.minY, app.buttons["menu-top"].firstMatch.frame.maxY - 1, "the whole card")
+        checkLast(card)
+        app.bringMenuRow(card)
+        XCTAssertGreaterThanOrEqual(card.frame.minY, app.textFields.firstMatch.frame.maxY - 1, "the whole card")
         XCTAssertLessThanOrEqual(card.frame.maxY, menuFoot)
         checkCard(9, selected: true)
         checkCard(10, selected: false)
         // Each card opens its own article.
         for k in [10, 1, 6] {
-            let other = app.buttons["tile-" + ids[k]].firstMatch, list = app.scrollViews.containing(.button, identifier: "tile-1").firstMatch
-            for _ in 0..<5 where other.frame.minY < app.buttons["menu-top"].firstMatch.frame.maxY { list.swipeDown(velocity: .slow) }
+            let other = app.buttons["tile-" + ids[k]].firstMatch
             app.bringMenuRow(other)
             other.tap()
             XCTAssertTrue(other.waitForNonExistence(timeout: 10))
             sleep(4)
             XCTAssertTrue(app.readerLogo.exists)
             menu()
-            XCTAssertTrue(other.isSelected && other.isHittable, "article \(k + 1) is open, its card in view")
-            XCTAssertFalse(card.isSelected)
+            XCTAssertTrue(other.isSelected, "article \(k + 1) is open")
+            if k > 3 { checkLast(other) }
+            XCTAssertFalse(card.exists && card.isSelected)
         }
         shot("menu-article-7")
+    }
+
+    /// The open article's card, one that is not among the first, is the last of the first view, and the Menu stands at its top.
+    private func checkLast(_ card: XCUIElement) {
+        let tiles = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tile-'")).allElementsBoundByIndex
+        XCTAssertEqual(tiles.count, isPad ? 3 : 4, "full rows alone")
+        XCTAssertTrue(card.isSelected, "the open article is marked")
+        XCTAssertEqual(tiles.last?.identifier, card.identifier, "in the last place of the first view")
+        let under = app.buttons["menu-top"].firstMatch.frame.minY - app.textFields.firstMatch.frame.maxY
+        XCTAssertTrue((0...18).contains(under), "the Menu opens at its top: its first row is \(under) under the field")
     }
 
     /// At every text size no word of a title is broken: the longest one fits beside its number.
@@ -327,6 +346,7 @@ final class HomeCardMenuTests: XCTestCase {
             menu()
             shot("menu-\(category)")
             let one = app.buttons["tile-1"].firstMatch.frame, two = app.buttons["tile-2a"].firstMatch.frame, list = app.textFields.firstMatch.frame
+            XCTAssertEqual(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tile-'")).count, isPad && category == "XXXL" ? 3 : 4, "\(category): the first view")
             let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(rawValue: "UICTContentSizeCategory" + category))
             let rem = isPad ? 17.5 : 17, scale = UIFontMetrics(forTextStyle: .body).scaledValue(for: 100, compatibleWith: traits) / 100
             let font = UIFont(name: "Iowan Old Style", size: rem * 0.82 * scale)!
@@ -343,7 +363,7 @@ final class HomeCardMenuTests: XCTestCase {
         }
     }
 
-    /// Over article 12 the Menu opens with its card on the screen.
+    /// Over article 12 its card has the last place of the first view.
     func testCurrentRowIsMarkedAndInView() {
         launch()
         openCard(12)
@@ -353,17 +373,16 @@ final class HomeCardMenuTests: XCTestCase {
         let row = app.buttons["tile-10"].firstMatch
         shot("menu-article-12")
         say("card 12 \(row.frame)")
-        XCTAssertTrue(row.isSelected)
-        XCTAssertTrue(row.isHittable, "in view without a scroll")
-        XCTAssertLessThanOrEqual(row.frame.maxY, menuFoot)
+        checkLast(row)
 
         // Another card opens that article, and the mark moves with it.
         let nine = app.buttons["tile-9"].firstMatch
+        app.bringMenuRow(nine)
         nine.tap()
         XCTAssertTrue(nine.waitForNonExistence(timeout: 10))
         sleep(4)
         menu()
-        XCTAssertTrue(nine.isSelected && !row.isSelected)
+        XCTAssertTrue(nine.isSelected && !(row.exists && row.isSelected))
         shot("menu-article-11")
     }
 
@@ -378,7 +397,7 @@ final class HomeCardMenuTests: XCTestCase {
         menu()
         let top = app.buttons["menu-top"].firstMatch
         XCTAssertTrue(top.isHittable)
-        XCTAssertEqual(top.label, "Back to top")
+        XCTAssertEqual(top.label, "Top of page")
         XCTAssertLessThan(top.frame.maxY, app.buttons["tile-1"].firstMatch.frame.minY + 1, "above the articles")
         XCTAssertTrue(app.buttons["tile-2b"].firstMatch.isSelected)
         shot("menu-back-to-top")
@@ -412,7 +431,7 @@ final class HomeCardMenuTests: XCTestCase {
         XCTAssertTrue(app.buttons["menu-top"].firstMatch.waitForNonExistence(timeout: 8))
         sleep(4)
         shot("top-again")
-        say("after Back to top \(words.frame.minY)")
+        say("after Top of page \(words.frame.minY)")
         XCTAssertEqual(words.frame.minY, start, accuracy: 6, "at the start of the article")
         XCTAssertTrue(app.readerLogo.isHittable, "with its bar")
     }

@@ -89,9 +89,11 @@ plant("page-opens-lower", "home-card-opens-essay", "The essay opens a screen dow
       page=ONCE % "scrollTo(0, 900);", says="title on the screen")
 plant("logo-leaves-card-open", "home-logo-from-anywhere", "The logo goes Home and the card stays open", says="as before|first card|no card stands open")
 plant("logo-goes-to-latest", "home-logo-from-anywhere", "The logo leads to another tab", says="first card|Home tab")
-# The last inch of a list, where `bring` accepts less than its 12 points: on the iPad the second article is in the Menu's first row.
+# The last inch of a list, where `bring` accepts less than its 12 points: on the iPad the second
+# article is in the Menu's first row. For the faults from here to menu-ends-at-the-foot the rows over the cards are left out, so that the
+# cards or Load more stand at the list's very edge.
 plant("menu-first-row-cut", "home-logo-from-anywhere", "The Menu's first row of cards is cut off, and no scrolling shows the rest", says="it is cut off", devices=("ipad",))
-plant("menu-first-row-covered", "home-logo-from-anywhere", "Back to top lies over the edge of the Menu's first row of cards", says="it is covered by the button 'Back to top", devices=("ipad",))
+plant("menu-first-row-covered", "home-logo-from-anywhere", "Settings lies over the edge of the Menu's first row of cards", says="it is covered by the button 'Settings", devices=("ipad",))
 plant("menu-first-row-under-a-link", "home-logo-from-anywhere", "A link lies over the edge of the Menu's first row of cards", says="it is covered by the link 'Site map'", devices=("ipad",))
 plant("menu-first-row-under-a-switch", "home-logo-from-anywhere", "A switch lies over the edge of the Menu's first row of cards", says="it is covered by the switch 'Large cards'", devices=("ipad",))
 plant("menu-first-row-under-a-picture", "home-logo-from-anywhere", "A picture lies over the edge of the Menu's first row of cards", says="it is covered by the picture 'A drawing'", devices=("ipad",))
@@ -134,6 +136,12 @@ plant("page-opens-empty", "menu-opens-article", "The page opens and shows nothin
 plant("page-is-slow", "menu-opens-article", "A page takes far longer than a reader waits", switches=("-uiTestingForce", "NOPAINT"), says="did not come within")
 plant("rest-opens-article", "menu-scroll-opens-nothing", "A finger that rests on a row and then scrolls opens it: found on 22 December",
       switches=("-uiTestingOld", "DRAG"), says="opened an article")
+plant("menu-contents-everywhere", "menu-actions-on-top", "The Menu offers Contents over About, which has none", says="the rows over About")
+plant("menu-opens-at-the-card", "menu-actions-on-top", "The Menu opens scrolled to the articles, as until build 24", says="opens at its top")
+plant("menu-half-a-row", "menu-load-more", "The first view ends with a row that is not full", says="the first view from Home")
+plant("menu-open-article-left-out", "menu-load-more", "The open article is missing from the first view", says="over article 6")
+plant("menu-top-of-page-dead", "menu-top-and-contents", "Top of page closes the Menu and the page stays where it was", says="stands at another height")
+plant("menu-contents-closes-the-column", "menu-top-and-contents", "Contents in the Menu closes the iPad's open column", says="the open column stays", devices=("ipad",))
 plant("result-opens-at-the-top", "search-result-and-back", "A search result opens its article at the top", says="own line is on the screen")
 plant("search-word-lost-on-back", "search-result-and-back", "Back from a result, the search is empty", says="still holds the word|the results, after")
 plant("look-leaves-a-place", "search-look-leaves-no-place", "An article once looked at from a search opens near its end: found on 23 December", says="opens at its title")
@@ -217,10 +225,17 @@ APP = [
     ("App/Support/Theme.swift", "destination.wrappedValue = .offline", 'destination.wrappedValue = TestSwitch.plant == "offline-offer-leads-nowhere" ? nil : .offline'),
     ("App/Support/Theme.swift", "Text(Words.offlineLine)", 'Text(TestSwitch.plant == "offline-line-lost-in-gallery" && model.tab == .gallery ? " " : Words.offlineLine)'),
     ("App/Shell/MenuCards.swift", "return Button { drag.tap { select(page.url) } } label: {\n            VStack(", 'return Button { drag.tap { if TestSwitch.plant != "menu-row-dead" { select(page.url) } } } label: {\n            VStack('),
-    ("App/Shell/ReadingMenu.swift", "MenuCards(pages: pages, current:", 'MenuCards(pages: TestSwitch.plant == "menu-ends-at-the-foot" ? Array(pages.prefix(4)) : pages, current:'),
-    ("App/Shell/ReadingMenu.swift", "select: select).padding(.top, 8)", """select: select)
-                            .padding(.top, PlantedCover.top).frame(height: PlantedCover.height(list.height), alignment: .bottom)"""),
+    ("App/Shell/MenuCards.swift", "min(count, columns >= 3 ? columns : 4)", 'min(count, (columns >= 3 ? columns : 4) + (TestSwitch.plant == "menu-half-a-row" ? 1 : 0))'),
+    ("App/Shell/MenuCards.swift", "guard let open, open >= n else {", 'guard let open, open >= n, TestSwitch.plant != "menu-open-article-left-out" else {'),
+    ("App/Shell/ReadingMenu.swift", "afterClose = { ReaderTop.scroll() }", 'afterClose = { if TestSwitch.plant != "menu-top-of-page-dead" { ReaderTop.scroll() } }'),
+    ("App/Reader/ReaderView.swift", "openContents: hasContents ? { if !(columnFits && columnOpen) {",
+     'openContents: hasContents || TestSwitch.plant == "menu-contents-everywhere" ? { if !(columnFits && columnOpen) || TestSwitch.plant == "menu-contents-closes-the-column" {'),
+    ("App/Shell/ReadingMenu.swift", "MenuCards(pages: pages, current:", 'MenuCards(pages: TestSwitch.plant == "menu-ends-at-the-foot" ? Array(pages.prefix(5)) : pages, current:'),
+    ("App/Shell/ReadingMenu.swift", "all: $all, select: select)\n", "all: $all, select: select)\n                            .padding(.top, PlantedCover.top).modifier(PlantedFoot())\n"),
+    ("App/Shell/ReadingMenu.swift", "                        actions(rem)\n                        Text(Words.articles)", "                        if !PlantedCover.bare { actions(rem) }\n                        if !PlantedCover.bare { Text(Words.articles)"),
+    ("App/Shell/ReadingMenu.swift", ".padding(.top, 1.1 * rem).padding(.bottom, 0.55 * rem)\n", ".padding(.top, 1.1 * rem).padding(.bottom, 0.55 * rem) }\n"),
     ("App/Shell/ReadingMenu.swift", "            }.scrollDismissesKeyboard(.interactively)\n", """            }.scrollDismissesKeyboard(.interactively)
+                .defaultScrollAnchor(TestSwitch.plant == "menu-opens-at-the-card" ? .bottom : nil)
                 .scrollDisabled(["menu-under-the-keyboard", "menu-ends-at-the-foot"].contains(TestSwitch.plant))
                 .overlay(alignment: .top) { PlantedCover() }
 """),
@@ -231,12 +246,14 @@ APP = [
     ("App/Shell/ReadingMenu.swift", "/// The titles and chapters that have the words typed in the Menu's field.\n", """private struct PlantedCover: View {
     static var top: CGFloat {
         if TestSwitch.plant == "menu-first-row-cut" { return -40 }
-        return TestSwitch.plant == "menu-under-the-keyboard" ? 48 : 8
+        return TestSwitch.plant == "menu-under-the-keyboard" ? 48 : bare ? 8 : 0
     }
-    static func height(_ list: CGFloat) -> CGFloat? { TestSwitch.plant == "menu-ends-at-the-foot" ? list - 6 : nil }
+    /// The faults that need the cards at the list's edge.
+    static var bare: Bool { ["menu-first-row", "menu-under", "menu-ends"].contains { TestSwitch.plant.hasPrefix($0) } }
 
     var body: some View {
         switch TestSwitch.plant {
+        case "menu-first-row-covered": Button {} label: { Text(Words.settings).frame(maxWidth: .infinity, minHeight: 40).background(Theme.paper) }
         case "menu-first-row-under-a-link":
             Text("Site map").frame(maxWidth: .infinity, minHeight: 40).background(Theme.paper)
                 .accessibilityElement().accessibilityLabel(Text("Site map")).accessibilityAddTraits(.isLink)
@@ -254,9 +271,14 @@ APP = [
     }
 }
 
+private struct PlantedFoot: ViewModifier {
+    func body(content: Content) -> some View {
+        if TestSwitch.plant == "menu-ends-at-the-foot" { content.containerRelativeFrame(.vertical, alignment: .bottom) { h, _ in h - 6 } } else { content }
+    }
+}
+
 /// The titles and chapters that have the words typed in the Menu's field.
 """),
-    ("App/Shell/ReadingMenu.swift", "turned: 90, action: toTop) }", 'turned: 90, action: toTop).padding(.bottom, TestSwitch.plant == "menu-first-row-covered" ? -30 : 0).zIndex(1) }'),
     ("App/Search/SearchView.swift", "        if let u = c.url {\n            // The native gallery",
      '        if TestSwitch.plant == "result-opens-at-the-top" { c.fragment = nil }\n        if let u = c.url {\n            // The native gallery'),
     ("App/Viewer/PictureViewer.swift", "        .tabViewStyle(.page(indexDisplayMode: .never))\n", '        .tabViewStyle(.page(indexDisplayMode: .never))\n        .allowsHitTesting(TestSwitch.plant != "viewer-takes-no-swipe")\n'),

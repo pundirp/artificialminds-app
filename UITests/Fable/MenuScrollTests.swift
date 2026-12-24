@@ -19,7 +19,7 @@ final class MenuScrollTests: XCTestCase {
     private var device: String { ProcessInfo.processInfo.environment["AM_DEVICE"] ?? "-" }
     private func log(_ s: String) { print("SG|\(device)|\(s)") }
     /// On the Menu's first line, which never scrolls.
-    private var line: XCUIElement { app.buttons["menu-settings"].firstMatch }
+    private var line: XCUIElement { app.textFields.firstMatch }
 
     /// The Menu's bottom edge. On an iPad it is a card in the middle of the window, as far from the foot as from the
     /// top, and a touch under it closes the Menu; XCUITest calls a row there hittable all the same.
@@ -54,6 +54,7 @@ final class MenuScrollTests: XCTestCase {
 
     private func twelve(siteMap: Bool, _ name: String) {
         openMenu(siteMap: siteMap)
+        if !siteMap { app.loadMenuArticles() }           // a list long enough to scroll on an iPad too
         var opened = 0, closed = 0
         let kinds: [(TimeInterval, XCUIGestureVelocity)] = [(0.1, .slow), (0.1, .fast), (0.4, .slow), (0.8, .slow), (0.4, .fast), (0.05, .slow)]
         for k in 0..<12 {
@@ -67,6 +68,7 @@ final class MenuScrollTests: XCTestCase {
             if !still {
                 if article { opened += 1; app.readerSwipeBack(); sleep(2) } else { closed += 1 }
                 openMenu(siteMap: siteMap)
+                if !siteMap { app.loadMenuArticles() }
             }
         }
         let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); a.name = "\(device)-menu-\(name)"; a.lifetime = .keepAlways; add(a)
@@ -153,16 +155,21 @@ final class MenuScrollTests: XCTestCase {
         }
     }
 
-    /// A tap on a list at rest always opens. Ten times: the Menu scrolled down to About, by a finger (slowly and with a
+    /// A tap on a list at rest always opens. Ten times: the Menu scrolled to About (up from the articles, down the map), by a finger (slowly and with a
     /// fling) or by the test's own scroll to the row, which no finger makes, then one tap on About at once.
     func testTenTapsOnAboutAfterAScroll() {
         var opened = 0
         for k in 0..<10 {
             openMenu(siteMap: k % 2 == 1)
-            let about = app.buttons["About Artificial Minds"].firstMatch
+            let about = app.buttons["About Artificial Minds"].firstMatch, down = k % 2 == 1
+            if !down {
+                app.loadMenuArticles()
+                for _ in 0..<4 where about.isHittable { drag(0.85, 0.2, rest: 0.1, .slow) }
+                XCTAssertFalse(about.isHittable, "the list has scrolled past About")
+            }
             if k % 5 != 4 {
                 let fling = k % 5 >= 2
-                for _ in 0..<12 where !(about.exists && about.isHittable && about.frame.maxY < foot) { drag(0.85, 0.2, rest: fling ? 0.02 : 0.1, fling ? .fast : .slow, settle: 0) }
+                for _ in 0..<40 where !(about.exists && about.isHittable && about.frame.maxY < foot) { drag(down ? 0.85 : 0.2, down ? 0.2 : 0.85, rest: fling ? 0.02 : 0.1, fling ? .fast : .slow, settle: 0) }
                 let f = about.frame
                 app.windows.firstMatch.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.minX + 40, dy: f.midY)).tap()
             } else {
