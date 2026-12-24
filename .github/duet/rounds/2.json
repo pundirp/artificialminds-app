@@ -1,3 +1,1228 @@
 {
-"end": []
+"pro": [
+{
+"do": "host",
+"what": "motion",
+"to": "reduced",
+"name": "motion-reduced",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "launch",
+"name": "i-still",
+"args": [],
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "film",
+"name": "home-ink-tabs-still",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "ink-latest-still",
+"label": "Latest",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "ink-gallery-still",
+"label": "Gallery",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "ink-experiments-still",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "ink-home-still",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "ink-latest-still",
+"label": "Latest",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "ink-home-still",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "film",
+"name": "home-ink-menu-still",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "ink-menu-still",
+"label": "Menu",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "ink-gear-still",
+"id": "menu-settings",
+"settle": 2,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "shot",
+"name": "ink-settings-still"
+},
+{
+"do": "film",
+"name": "home-ink-rows-still",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "ink-privacy-still",
+"has": "Privacy policy",
+"hit": true,
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "shot",
+"name": "ink-privacy-open-still"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "ink-card-still",
+"id": "band-4",
+"wait": 3,
+"settle": 1.8
+},
+{
+"do": "film",
+"name": "home-ink-read-still",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "ink-read-still",
+"id": "open-card-read",
+"wait": 2,
+"settle": 3,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "shot",
+"name": "ink-reader-still"
+},
+{
+"do": "film",
+"name": "home-ink-contents-still",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "ink-contents-still",
+"label": "Contents",
+"type": "button",
+"settle": 2,
+"wait": 3,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "shot",
+"name": "ink-contents-open-still"
+},
+{
+"do": "tap",
+"name": "c",
+"label": "Close",
+"type": "button",
+"wait": 2,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "ink-search-still",
+"label": "Search",
+"type": "button",
+"settle": 1.6
+},
+{
+"do": "tap",
+"id": "search-field",
+"name": "f",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "film",
+"name": "home-ink-lens-still",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "type",
+"text": "mem",
+"name": "ink-mem-still",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "type",
+"text": "zq",
+"name": "ink-none-still",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "shot",
+"name": "ink-lens-end-still"
+},
+{
+"do": "clear",
+"n": 12,
+"name": "c",
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "g",
+"label": "Gallery",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "ink-viewer-still",
+"id": "gallery-today",
+"wait": 3,
+"settle": 3
+},
+{
+"do": "film",
+"name": "viewer-ink-arrows-still",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "ink-back-still",
+"has": "Picture 87",
+"type": "button",
+"wait": 2,
+"settle": 1.6,
+"shot": false
+},
+{
+"do": "tap",
+"name": "ink-next-still",
+"has": "Picture 88",
+"type": "button",
+"wait": 2,
+"settle": 1.6,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "audit",
+"name": "ink-viewer-labels-still",
+"settle": 0.2,
+"dump": true,
+"all": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "ink-corner-still",
+"label": "Menu",
+"type": "button",
+"settle": 1.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "film",
+"name": "home-ink-more-still",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "ink-more-still",
+"id": "menu-more",
+"wait": 2,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "shot",
+"name": "ink-more-open-still"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "film",
+"name": "home-ink-share-still",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "ink-share-still",
+"label": "Share",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "ink-share-shut-still",
+"id": "share-close",
+"wait": 2,
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2b",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2b",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "ink-law-still-open",
+"id": "tile-2b",
+"settle": 2.5,
+"need": true,
+"group": "ink-law-still",
+"hit": true
+},
+{
+"do": "film",
+"name": "home-ink-back-still",
+"shot": false,
+"settle": 0.8,
+"group": "ink-law-still"
+},
+{
+"do": "tap",
+"name": "ink-logo-still",
+"id": "reader-home",
+"wait": 2,
+"settle": 2,
+"shot": false,
+"group": "ink-law-still"
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3,
+"group": "ink-law-still"
+},
+{
+"do": "shot",
+"name": "ink-logo-home-still",
+"group": "ink-law-still"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "film",
+"name": "home-ink-logo-still",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "ink-title-still",
+"id": "bar-title",
+"wait": 2,
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "g",
+"label": "Gallery",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "ink-v2-still",
+"id": "gallery-today",
+"wait": 3,
+"settle": 3,
+"shot": false
+},
+{
+"do": "tap",
+"name": "mo",
+"label": "More",
+"type": "button",
+"settle": 1.2,
+"shot": false
+},
+{
+"do": "film",
+"name": "viewer-ink-save-still",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "ink-save-still",
+"label": "Save to Photos",
+"type": "button",
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "tap",
+"name": "ink-allow-still",
+"id": "kTCCServicePhotosAdd-allow-button",
+"type": "button",
+"wait": 2,
+"settle": 2,
+"shot": false,
+"in": "springboard"
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "shot",
+"name": "ink-saved-still"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+}
+],
+"se": [
+{
+"do": "host",
+"what": "motion",
+"to": "reduced",
+"name": "motion-reduced",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "launch",
+"name": "i-still",
+"args": [],
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "film",
+"name": "home-ink-tabs-still",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "ink-latest-still",
+"label": "Latest",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "ink-gallery-still",
+"label": "Gallery",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "ink-experiments-still",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "ink-home-still",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "ink-latest-still",
+"label": "Latest",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "ink-home-still",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "film",
+"name": "home-ink-menu-still",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "ink-menu-still",
+"label": "Menu",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "ink-gear-still",
+"id": "menu-settings",
+"settle": 2,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "shot",
+"name": "ink-settings-still"
+},
+{
+"do": "film",
+"name": "home-ink-rows-still",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "ink-privacy-still",
+"has": "Privacy policy",
+"hit": true,
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "shot",
+"name": "ink-privacy-open-still"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "ink-card-still",
+"id": "band-4",
+"wait": 3,
+"settle": 1.8
+},
+{
+"do": "film",
+"name": "home-ink-read-still",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "ink-read-still",
+"id": "open-card-read",
+"wait": 2,
+"settle": 3,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "shot",
+"name": "ink-reader-still"
+},
+{
+"do": "film",
+"name": "home-ink-contents-still",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "ink-contents-still",
+"label": "Contents",
+"type": "button",
+"settle": 2,
+"wait": 3,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "shot",
+"name": "ink-contents-open-still"
+},
+{
+"do": "tap",
+"name": "c",
+"label": "Close",
+"type": "button",
+"wait": 2,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "ink-search-still",
+"label": "Search",
+"type": "button",
+"settle": 1.6
+},
+{
+"do": "tap",
+"id": "search-field",
+"name": "f",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "film",
+"name": "home-ink-lens-still",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "type",
+"text": "mem",
+"name": "ink-mem-still",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "type",
+"text": "zq",
+"name": "ink-none-still",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "shot",
+"name": "ink-lens-end-still"
+},
+{
+"do": "clear",
+"n": 12,
+"name": "c",
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "g",
+"label": "Gallery",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "ink-viewer-still",
+"id": "gallery-today",
+"wait": 3,
+"settle": 3
+},
+{
+"do": "film",
+"name": "viewer-ink-arrows-still",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "ink-back-still",
+"has": "Picture 87",
+"type": "button",
+"wait": 2,
+"settle": 1.6,
+"shot": false
+},
+{
+"do": "tap",
+"name": "ink-next-still",
+"has": "Picture 88",
+"type": "button",
+"wait": 2,
+"settle": 1.6,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "audit",
+"name": "ink-viewer-labels-still",
+"settle": 0.2,
+"dump": true,
+"all": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "ink-corner-still",
+"label": "Menu",
+"type": "button",
+"settle": 1.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "film",
+"name": "home-ink-more-still",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "ink-more-still",
+"id": "menu-more",
+"wait": 2,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "shot",
+"name": "ink-more-open-still"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "film",
+"name": "home-ink-share-still",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "ink-share-still",
+"label": "Share",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "ink-share-shut-still",
+"id": "share-close",
+"wait": 2,
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2b",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2b",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "ink-law-still-open",
+"id": "tile-2b",
+"settle": 2.5,
+"need": true,
+"group": "ink-law-still",
+"hit": true
+},
+{
+"do": "film",
+"name": "home-ink-back-still",
+"shot": false,
+"settle": 0.8,
+"group": "ink-law-still"
+},
+{
+"do": "tap",
+"name": "ink-logo-still",
+"id": "reader-home",
+"wait": 2,
+"settle": 2,
+"shot": false,
+"group": "ink-law-still"
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3,
+"group": "ink-law-still"
+},
+{
+"do": "shot",
+"name": "ink-logo-home-still",
+"group": "ink-law-still"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "film",
+"name": "home-ink-logo-still",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "ink-title-still",
+"id": "bar-title",
+"wait": 2,
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "g",
+"label": "Gallery",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "ink-v2-still",
+"id": "gallery-today",
+"wait": 3,
+"settle": 3,
+"shot": false
+},
+{
+"do": "tap",
+"name": "mo",
+"label": "More",
+"type": "button",
+"settle": 1.2,
+"shot": false
+},
+{
+"do": "film",
+"name": "viewer-ink-save-still",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "ink-save-still",
+"label": "Save to Photos",
+"type": "button",
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "tap",
+"name": "ink-allow-still",
+"id": "kTCCServicePhotosAdd-allow-button",
+"type": "button",
+"wait": 2,
+"settle": 2,
+"shot": false,
+"in": "springboard"
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "shot",
+"name": "ink-saved-still"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+}
+]
 }

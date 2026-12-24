@@ -1,7 +1,7 @@
-Part 4: a swipe and a tap by one finger
-app: main 0167f13
-devices: sea seb
-commit: 0167f1314979d786a9a4b48daa5974742b342069
-site: 9e15eb23fc6ce2029e8269b037a1ed360dbec42c
+Part 5: the icon motions
+app: h15 3b23f26
+devices: pro se
+commit: 3b23f26c6ed8f0b1134660c36c79d2d49a8d4663
+site: 383135399cb019b9a4a2bb2bb6768121254857cc
 wait: 5
 where: mac
