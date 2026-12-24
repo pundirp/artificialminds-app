@@ -1,2 +1,0 @@
-# Run 7: the test drags until About is there. tag | kind | device | tests
-ten-ipad | ui | iPad Pro 13-inch (M5) | MenuScrollTests/testTenTapsOnAboutAfterAScroll
