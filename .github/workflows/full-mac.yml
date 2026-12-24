@@ -121,12 +121,12 @@ jobs:
       # Red tests do not make this step red: the last job of the run reads every result and speaks for all jobs. The step is
       # red when a simulator's share left nothing at all.
       - name: The tests, all simulators side by side
-        timeout-minutes: 25
+        timeout-minutes: 26
         run: |
           exec 2> /dev/null
           {
             set +e
-            LAST=$(( T0 + 25 * 60 ))                     # the job has 29 minutes, the rest is to write down what ran
+            LAST=$(( T0 + 26 * 60 ))                     # the job has 29 minutes, the rest is to write down what ran
             waits=""
             while read -r slot id; do
               bash Tests/full/run_slot.sh "$slot" "$id" "$LAST" < /dev/null &

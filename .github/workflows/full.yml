@@ -44,7 +44,7 @@ defaults:
     shell: bash
 
 env:
-  AM_PICK: 'gallery-grip; home-card-opens-essay; OfflineNoticeTests; GalleryFailureTests; FollowTheSiteUITests; F18AddressTests; ShellRetestTests; Step7eStartTests@iPhone SE; ViewerFilmTests@iPhone SE; ImageResponseTests'
+  AM_PICK: ''
 
 jobs:
   plan:
@@ -77,7 +77,7 @@ jobs:
     with:
       shard: ${{ matrix.shard }}
       head: ${{ needs.plan.outputs.head }}
-      pick: 'gallery-grip; home-card-opens-essay; OfflineNoticeTests; GalleryFailureTests; FollowTheSiteUITests; F18AddressTests; ShellRetestTests; Step7eStartTests@iPhone SE; ViewerFilmTests@iPhone SE; ImageResponseTests'
+      pick: ''
 
   b:
     name: Shard ${{ matrix.shard }}
@@ -95,7 +95,7 @@ jobs:
     with:
       shard: ${{ matrix.shard }}
       head: ${{ needs.plan.outputs.head }}
-      pick: 'gallery-grip; home-card-opens-essay; OfflineNoticeTests; GalleryFailureTests; FollowTheSiteUITests; F18AddressTests; ShellRetestTests; Step7eStartTests@iPhone SE; ViewerFilmTests@iPhone SE; ImageResponseTests'
+      pick: ''
 
   gave-way:
     name: What gave way to a gate
@@ -133,12 +133,12 @@ jobs:
     with:
       shard: ${{ matrix.shard }}
       head: ${{ needs.plan.outputs.head }}
-      pick: 'gallery-grip; home-card-opens-essay; OfflineNoticeTests; GalleryFailureTests; FollowTheSiteUITests; F18AddressTests; ShellRetestTests; Step7eStartTests@iPhone SE; ViewerFilmTests@iPhone SE; ImageResponseTests'
+      pick: ''
 
   linux:
     name: ${{ matrix.kind == 'check' && 'The bundle and the public site' || 'Text sizes' }}
     needs: [plan]
-    if: ${{ false }}
+    if: ${{ true }}
     runs-on: ubuntu-24.04
     timeout-minutes: 32             # up to 11 for the install; the check itself has 10
     strategy:

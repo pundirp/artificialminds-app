@@ -10,6 +10,8 @@ The rules, by the name each FAIL line starts with:
   quick-workflow              quick.yml runs each kind of row on every push, and its last job joins the summaries
   plain-runs                  no workflow can swallow the runner's failure or pass over missing Swift
   gate-workflow               gate.yml runs both kinds of gate row, and its last job joins them and reads the Mac's log
+  full-run                    full.yml is started by hand alone, runs every older class, has two jobs on the Mac at most, one
+                              of them ready to give way, and its last job joins them
   owners-mac                  a job on the owner's Mac keeps the rules of that Mac: no pull_request, no word of its paths
   finger-library              a screen test acts through UITests/Finger/ alone, and finds nothing by its position
   required-rows               the quick level and the gate hold what required-<level>.json asks for, no less
@@ -284,6 +286,46 @@ def gate_workflow(root):
         yield RUN_TESTS, "tries", f"a test is tried twice at most, here it says {' and '.join(tries) or 'nothing'}"
     if re.search(r"simctl +(shutdown|boot|erase)\b", text_of_script(root)):
         yield RUN_TESTS, "device", "a device that is started again hides what failed before"
+
+
+def full_run(root):
+    """full.yml and full-mac.yml, and that no class of the older tests is left out of the register."""
+    path, mac = WORKFLOWS + "/full.yml", WORKFLOWS + "/full-mac.yml"
+    rows = json.loads(read(root, "Tests/REGISTER.json")).get("rows", [])
+    if not any("full" in r.get("levels", []) for r in rows):
+        return
+    for p in (path, mac):
+        if not os.path.exists(os.path.join(root, p)):
+            yield p, "full", "the register has rows for the full run and this workflow is gone"
+            return
+    suites = [r for r in rows if r.get("kind") == "suite" and not r.get("folder")]
+    for c, (p, tests) in sorted(old_classes(root).items()):
+        n = sum(bool(re.search(r.get("classes", ""), c)) for r in suites)
+        if tests and n != 1:
+            yield p, c, f"this older class is in {n} suite rows of Tests/REGISTER.json, must be in one: else its tests run nowhere"
+    parts = jobs(read(root, path))
+    text = "\n".join(bare(read(root, path)))
+    if re.search(r"^\s+(push|schedule|pull_request\w*|workflow_run|workflow_call|repository_dispatch)\s*:", parts[0][1], re.M):
+        yield path, "on", "a full run is started by hand and by nothing else"
+    for call, what in (("full --kind", "no job runs the rows that need no Mac"), ("full --plan", "no job cuts the tests from the register"),
+                       ("Tests/gate/ask_github.py", "the summary cannot say what stopped a job"), ("Tests/pipeline/scan_log.py --run", "nothing looks for a path in the run's logs and files")):
+        if call not in text:
+            yield path, "full", what
+    if "full --shard" not in "\n".join(bare(read(root, mac))):
+        yield mac, "mac", "the Mac job does not take its tests from the register"
+    if re.search(r"\.xcresult\s*$", "\n".join(t for _, u, _, t in (s for _, j in jobs(read(root, mac)) for s in job_steps(j)) if u), re.M):
+        yield mac, "mac", "a result bundle holds the Mac's paths: it is not uploaded"
+    callers = [(k, t) for k, t in parts if "full-mac.yml" in t]
+    for k, t in callers:
+        if not re.search(r"^\s*max-parallel: 1$", t, re.M):
+            yield path, k, "its jobs run one after the other (max-parallel: 1), so that a gate finds a free runner"
+    spare = [k for k, t in callers if re.search(r"group: owners-mac-spare\s*\n\s*cancel-in-progress: false", t)]
+    if len(spare) != 1:
+        yield path, "full", "one half of a full run, and one alone, is in the group owners-mac-spare and gives way to a gate"
+    side = [k for k, t in callers if not any(re.search(rf"^\s*needs: *\[[^\]]*\b{re.escape(w)}\b", t, re.M) for w in ["gave-way"])]
+    if len(side) > 2:
+        yield path, "full", "more than two of its jobs can stand on the Mac at once"
+    yield from joined(root, path, "full")
 
 
 RUN_TESTS = "Tests/gate/run_tests.sh"
@@ -694,7 +736,7 @@ def required_rows(root):
 
 
 RULES = {"continue-on-error": continue_on_error, "hosted-mac": hosted_mac, "quick-workflow": quick_workflow,
-         "plain-runs": plain_runs, "gate-workflow": gate_workflow, "owners-mac": owners_mac,
+         "plain-runs": plain_runs, "gate-workflow": gate_workflow, "full-run": full_run, "owners-mac": owners_mac,
          "finger-library": finger_library, "required-rows": required_rows, "register": register,
          "unit-rows": unit_rows, "old-screen-tests": old_screen_tests,
          "skip-reason": skip_reason, "long-dash": long_dash, "home-folder": home_folder, "no-network": no_network,

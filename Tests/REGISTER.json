@@ -345,9 +345,11 @@
     "Tests/pipeline/test_looser.py",
     "Tests/pipeline/test_plants.py",
     "Tests/pipeline/test_install.py",
-    "Tests/pipeline/test_words.py"
+    "Tests/pipeline/test_words.py",
+    "Tests/pipeline/test_full.py"
    ],
-   "must_print": "^Ran [1-9]\\d* tests"
+   "must_print": "^Ran [1-9]\\d* tests",
+   "at_least": 1
   },
   {
    "id": "layout-widths",
@@ -1773,7 +1775,23 @@
    "classes": "^F18AddressTests$",
    "tests": [
     "UITests/F18AddressTests.swift"
-   ]
+   ],
+   "leave_out": {
+    "F18AddressTests/testAddressInThePauseBefore": {
+     "on": [
+      "iPad Pro 13-inch",
+      "iPhone Duo"
+     ],
+     "reason": "an old fault switched back on (-uiTestingOld), to see it: it asserts nothing, and one device shows that it still runs"
+    },
+    "F18AddressTests/testAddressAfterTheEssayCameBackBefore": {
+     "on": [
+      "iPad Pro 13-inch",
+      "iPhone Duo"
+     ],
+     "reason": "an old fault switched back on (-uiTestingOld), to see it: it asserts nothing, and one device shows that it still runs"
+    }
+   }
   },
   {
    "id": "older-follow-the-site-tests",
@@ -2313,7 +2331,16 @@
    "classes": "^ReaderOutsideTests$",
    "tests": [
     "UITests/Fable/ReaderOutsideTests.swift"
-   ]
+   ],
+   "leave_out": {
+    "ReaderOutsideTests/testAddressBefore": {
+     "on": [
+      "iPad Pro 13-inch",
+      "iPhone Duo"
+     ],
+     "reason": "an old fault switched back on (-uiTestingOld), to see it: it asserts nothing, and one device shows that it still runs"
+    }
+   }
   },
   {
    "id": "older-reading-menu-navigation-tests",
@@ -2385,7 +2412,16 @@
    "classes": "^S7CDrawTests$",
    "tests": [
     "UITests/Step7c/S7CDrawTests.swift"
-   ]
+   ],
+   "leave_out": {
+    "S7CDrawTests/test_c_draw": {
+     "on": [
+      "iPad Pro 13-inch",
+      "iPhone Duo"
+     ],
+     "reason": "a measuring tool for one old fault: it asserts nothing, and one device shows that it still runs"
+    }
+   }
   },
   {
    "id": "older-seam-fix-tests",
@@ -2475,7 +2511,23 @@
    "classes": "^SecondWalkTests$",
    "tests": [
     "UITests/Fable/SecondWalkTests.swift"
-   ]
+   ],
+   "leave_out": {
+    "SecondWalkTests/test2WaysToDrawTheTimeline": {
+     "on": [
+      "iPad Pro 13-inch",
+      "iPhone Duo"
+     ],
+     "reason": "a comparison of ways to draw a timeline, for the eye: one device is enough"
+    },
+    "SecondWalkTests/test0PicturesOfTheWebsitesOwn": {
+     "on": [
+      "iPad Pro 13-inch",
+      "iPhone Duo"
+     ],
+     "reason": "pictures to compare by eye: one device is enough"
+    }
+   }
   },
   {
    "id": "older-settings-return-tests",
@@ -2622,7 +2674,30 @@
    "classes": "^Step4ShellFixTests$",
    "tests": [
     "UITests/Step4ShellFixTests.swift"
-   ]
+   ],
+   "leave_out": {
+    "Step4ShellFixTests/testF1SearchLandingBefore": {
+     "on": [
+      "iPad Pro 13-inch",
+      "iPhone Duo"
+     ],
+     "reason": "an old fault switched back on (-uiTestingOld), to see it: it asserts nothing, and one device shows that it still runs"
+    },
+    "Step4ShellFixTests/testF21ViewerPictureBefore": {
+     "on": [
+      "iPad Pro 13-inch",
+      "iPhone Duo"
+     ],
+     "reason": "an old fault switched back on (-uiTestingOld), to see it: it asserts nothing, and one device shows that it still runs"
+    },
+    "Step4ShellFixTests/testF18AddressForgetsBefore": {
+     "on": [
+      "iPad Pro 13-inch",
+      "iPhone Duo"
+     ],
+     "reason": "an old fault switched back on (-uiTestingOld), to see it: it asserts nothing, and one device shows that it still runs"
+    }
+   }
   },
   {
    "id": "older-step6-shell-fix-tests",
@@ -2640,7 +2715,16 @@
    "classes": "^Step6ShellFixTests$",
    "tests": [
     "UITests/Step6ShellFixTests.swift"
-   ]
+   ],
+   "leave_out": {
+    "Step6ShellFixTests/testF1OwnerSearchLandingBefore": {
+     "on": [
+      "iPad Pro 13-inch",
+      "iPhone Duo"
+     ],
+     "reason": "an old fault switched back on (-uiTestingOld), to see it: it asserts nothing, and one device shows that it still runs"
+    }
+   }
   },
   {
    "id": "older-step7-shell-fix-tests",
@@ -2658,7 +2742,37 @@
    "classes": "^Step7ShellFixTests$",
    "tests": [
     "UITests/Step7Shell/Step7ShellFixTests.swift"
-   ]
+   ],
+   "leave_out": {
+    "Step7ShellFixTests/test0b_S703PrivacyAboutRepeatedOld": {
+     "on": [
+      "iPad Pro 13-inch",
+      "iPhone Duo"
+     ],
+     "reason": "an old fault switched back on (-uiTestingOld), to see it: it asserts nothing, and one device shows that it still runs"
+    },
+    "Step7ShellFixTests/test2_S704PlaceOverQuitsOld": {
+     "on": [
+      "iPad Pro 13-inch",
+      "iPhone Duo"
+     ],
+     "reason": "an old fault switched back on (-uiTestingOld), to see it: it asserts nothing, and one device shows that it still runs"
+    },
+    "Step7ShellFixTests/test4_S701SearchBackOld": {
+     "on": [
+      "iPad Pro 13-inch",
+      "iPhone Duo"
+     ],
+     "reason": "an old fault switched back on (-uiTestingOld), to see it: it asserts nothing, and one device shows that it still runs"
+    },
+    "Step7ShellFixTests/test6_S702ExperimentOld": {
+     "on": [
+      "iPad Pro 13-inch",
+      "iPhone Duo"
+     ],
+     "reason": "an old fault switched back on (-uiTestingOld), to see it: it asserts nothing, and one device shows that it still runs"
+    }
+   }
   },
   {
    "id": "older-step7b-cover-tests",
@@ -2676,7 +2790,23 @@
    "classes": "^Step7bCoverTests$",
    "tests": [
     "UITests/Step7Shell/Step7bCoverTests.swift"
-   ]
+   ],
+   "leave_out": {
+    "Step7bCoverTests/testA2_ForcedNoPaintNoStartOld": {
+     "on": [
+      "iPad Pro 13-inch",
+      "iPhone Duo"
+     ],
+     "reason": "an old fault switched back on (-uiTestingOld), to see it: it asserts nothing, and one device shows that it still runs"
+    },
+    "Step7bCoverTests/testB2_SettingsSpinnerOld": {
+     "on": [
+      "iPad Pro 13-inch",
+      "iPhone Duo"
+     ],
+     "reason": "an old fault switched back on (-uiTestingOld), to see it: it asserts nothing, and one device shows that it still runs"
+    }
+   }
   },
   {
    "id": "older-step7e-start-tests",

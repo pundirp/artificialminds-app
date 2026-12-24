@@ -17,14 +17,14 @@ import os
 import re
 
 DEVICES = {"iPhone SE": "se", "iPad Pro 13-inch": "ipad", "iPhone Duo": "duo", "iPad mini": "mini"}
-MODELS = {"iPhone SE": "iPhone SE (", "iPad Pro 13-inch": "iPad Pro 13-inch (", "iPhone Duo": "iPhone Duo", "iPad mini": "iPad mini"}
+MODELS = {"iPhone SE": "iPhone SE (", "iPad Pro 13-inch": "iPad Pro 13-inch (", "iPhone Duo": "iPhone", "iPad mini": "iPad mini"}      # the Duo calls itself "iPhone"
 STATES = {"": "", "turned": "turned", "largest text": "largest"}
 OLD_NAMES = {"iPhone SE": "iphone", "iPad Pro 13-inch": "ipad", "iPhone Duo": "duo", "iPad mini": "ipadmini"}   # what the older tests call them
 KNOWN = "Tests/full/known-red.json"
 SECONDS = "Tests/full/seconds.json"
 SORTS = ("test to update", "duplicate", "asserts nothing", "not on this device")
 SIMULATORS = 3           # at once in one job. Two jobs make six; when a gate starts, one of the two gives way
-HOLDS = 17 * 60          # seconds of tests that one simulator gets in one job; a failed test runs twice, and a job ends at 26 minutes
+HOLDS = 15 * 60          # seconds of tests that one simulator gets in one job; a failed test runs twice, and a job ends at 26 minutes
 PART = 20                # seconds that each further call of the test tool costs
 GUESS = 35               # a test that nobody has measured
 
@@ -123,7 +123,7 @@ def picked(all_items, words, rows):
 
 def shards(all_items):
     """[{"slots": [{"device", "parts": [{"place", "old", "tests": [item]}], "seconds"}], "seconds"}]: a job has three simulators
-    at most, and each gets about 17 minutes of tests. The tests of a class stay together: some lean on the one before."""
+    at most, and each gets about 15 minutes of tests. The tests of a class stay together: some lean on the one before."""
     slots = []
     for device in DEVICES:
         groups = collections.OrderedDict()
@@ -260,7 +260,9 @@ def read_jobs(runner, folder):
             with open(os.path.join(base, f"screen-{tag}.json"), encoding="utf-8") as f:
                 said = json.load(f)
             models = [d.get("modelName", "no name") for d in said.get("devices", [])]
-            if models and not all(x.startswith(MODELS[what["device"]]) for x in models):
+            names = [d.get("deviceName", "") for d in said.get("devices", [])]
+            right = all(x.startswith(MODELS[what["device"]]) and (what["device"] != "iPhone Duo" or x in ("iPhone", "iPhone Duo")) for x in models)
+            if models and not (right and all(n.endswith(tag.rsplit("-", 1)[0]) for n in names if n)):
                 wrong.append(f"the results for {what['device']} in job {tag[:2]} come from {', '.join(models)}")
                 continue
             for bundle in bundles(said.get("testNodes", [])):
@@ -277,7 +279,9 @@ def read_jobs(runner, folder):
             pass
         for key, id in what["tests"].items():
             if key in cases and started >= when.get(id, 0):
-                results[id], when[id] = runner.judge_case(cases[key]), started
+                r = runner.judge_case(cases[key])
+                if r["why"][:1] != ["Testing was canceled"]:          # the job's time was over: it has no result
+                    results[id], when[id] = r, started
     return results, clocks, wrong
 
 

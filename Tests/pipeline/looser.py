@@ -30,7 +30,7 @@ import check_rules
 SWIFT = ("UITests/", "AMCore/Tests/")
 # The programs and lists that judge everything else. A change here is listed whatever it is: read it.
 JUDGES = re.compile(r"^(\.github/workflows/(?!testflight|asc-status).*|tools/(test|ready|plant)\.py|Tests/pipeline/(?!test_).*\.py|Tests/gate/.*"
-                    r"|Tests/(pages|link|words)/(?!known-faults\.json$|words\.json$).*|tools/(check-pages|check-privacy|sync-index-words)\.py|tools/page-hooks\.json"
+                    r"|Tests/(pages|link|words)/(?!known-faults\.json$|words\.json$).*|Tests/full/(?!known-red\.json$|seconds\.json$).*|tools/(check-pages|check-privacy|sync-index-words)\.py|tools/page-hooks\.json"
                     r"|Testing/isolated/.*|UITests/Finger/.*|Tests/plants/.*|Tests/pipeline/accepted-losses\.json"
                     # What an install runs or brings, and what decides which files are compiled into the tests.
                     r"|(.*/)?(package|package-lock|npm-shrinkwrap)\.json|(.*/)?\.npmrc|Tests/.*\.sh|project\.yml|AMCore/Package\.swift"
@@ -156,7 +156,7 @@ def registers(old, new):
         return [f"{path}: gone, or it cannot be read"]
     for level, was in a.get("levels", {}).items():
         now = b.get("levels", {}).get(level, {})
-        for key in ("budget_seconds", "flaky_limit"):
+        for key in ("budget_seconds", "flaky_limit", "machine_minutes"):
             if was.get(key) is not None and (now.get(key) is None or now[key] > was[key]):
                 out.append(f"{path}: {key} of {level} raised from {was[key]} to {now.get(key)}")
         if was.get("budget_for") != now.get("budget_for"):
@@ -167,7 +167,7 @@ def registers(old, new):
         if now is None:
             out.append(f"{path}: the row {id} is gone ({was['name']})")
             continue
-        for key in ("levels", "devices", "tests"):
+        for key in ("levels", "devices", "also_at_full", "tests"):
             lost = [x for x in was.get(key, []) if x not in now.get(key, [])]
             if lost:
                 out.append(f"{path}: {id} lost {key} {', '.join(lost)}")
@@ -185,6 +185,13 @@ def registers(old, new):
             for test, why in (now.get(key) or {}).items():
                 if test not in (was.get(key) or {}):
                     out.append(f"{path}: {id} may pass over {test} ({key}): {why}")
+        for key, what in (("leave_out", "does not run"), ("may_skip", "may skip")):
+            for test, now_ in (now.get(key) or {}).items():
+                more = [p for p in now_.get("on", []) if p not in ((was.get(key) or {}).get(test) or {}).get("on", [])]
+                if more:
+                    out.append(f"{path}: {test} {what} on {', '.join(more)} ({key} of {id}): {now_.get('reason')}")
+        if was and sorted(was.get("no_pictures", [])) != sorted(now.get("no_pictures", [])):
+            out.append(f"{path}: no_pictures of {id} changed to {brief(now.get('no_pictures'))}")
     for helper, why in b.get("helpers", {}).items():
         if any(helper in r.get("tests", []) for r in a.get("rows", [])):
             out.append(f"{path}: {helper} was a test and is called a helper now: {why}")
@@ -197,7 +204,7 @@ def registers(old, new):
                 out.append(f"{path}: {id} is no longer required")
             elif now < least:
                 out.append(f"{path}: {id} must show {now}, it was {least}")
-        for key in ("budget_seconds", "flaky_limit"):
+        for key in ("budget_seconds", "flaky_limit", "machine_minutes"):
             if a.get(key) is not None and (b.get(key) is None or b[key] > a[key]):
                 out.append(f"{path}: {key} raised from {a[key]} to {b.get(key)}")
         if a.get("budget_for") and a["budget_for"] != b.get("budget_for"):
@@ -238,6 +245,11 @@ def lists(old, new):
     out = rows_added(old, new, "Tests/pages/known-faults.json", "faults", "a known fault", ("check", "page", "kind", "where", "words", "width"))
     out += rows_added(old, new, "Tests/pipeline/known-exceptions.json", "exceptions", "a known break of a rule", ("rule", "file", "where", "line"))
     out += rows_added(old, new, "Tests/pipeline/flaky-cleared.json", "cleared", "a flaky test forgiven", ("id",))
+    path = "Tests/full/known-red.json"
+    out += rows_added(old, new, path, "known", "an older test may be red", ("test", "on", "says"))
+    for key, word in (("asserts_nothing", "is said to prove nothing"), ("duplicates", "is said to be covered by another")):
+        had = data(old, path, {}).get(key, {})
+        out += [f"{path}: {t} {word}: {why}" for t, why in data(new, path, {}).get(key, {}).items() if t not in had]
     out += rows_added(old, new, "Tests/words/words.json", "known", "a known word", ("place", "term"))
     terms = {t["id"]: t for t in data(new, "Tests/words/words.json", {}).get("terms", [])}
     for t in data(old, "Tests/words/words.json", {}).get("terms", []):

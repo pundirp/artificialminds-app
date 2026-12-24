@@ -85,6 +85,8 @@ final class OfflineNoticeTests: XCTestCase {
         launch(large: false)
         tab("Latest").tap()
         XCUIDevice.shared.orientation = .landscapeLeft
+        // The window needs a moment to follow the turn. Read at once it was still upright, and the test skipped on the phone it is for.
+        for _ in 0..<20 where app.windows.firstMatch.frame.width < app.windows.firstMatch.frame.height { usleep(250_000) }
         try XCTSkipUnless(app.windows.firstMatch.frame.height <= 440, "Requires a short landscape window")
         checkNoticeInList()
         capture("short-landscape")

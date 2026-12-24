@@ -1,6 +1,7 @@
 """Each rule of check_rules.py, once on a small tree that keeps it and once on a tree that breaks it."""
 import json
 import os
+import shutil
 import tempfile
 import unittest
 
@@ -211,7 +212,7 @@ class Rules(unittest.TestCase):
         self.register(ROW, other)
         self.assertEqual(self.breaks(), [])
         self.register(ROW, {**other, "levels": ["full"]})
-        self.assertBreaks("required-rows", "b: the quick check must hold")
+        self.assertEqual(sum("b: the quick check must hold" in b for b in self.breaks()), 1)      # the full run asks for its own files as well
         self.put("Tests/a/test_b.py", "")
         self.register(ROW, helpers={"Tests/a/test_b.py": "x"})
         self.assertBreaks("required-rows", "b: the quick check must hold")
@@ -582,6 +583,50 @@ jobs:
                 self.put(path, "")
         self.put("Tests/a/test_a.py", "x = '/home/runner/work'\n")
         self.assertEqual(self.breaks(), [])
+
+
+class FullRun(unittest.TestCase):
+    """The repository's own full run, spoilt in one place at a time."""
+    REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = folder.name
+        for path in (".github/workflows", "UITests"):
+            shutil.copytree(os.path.join(self.REPO, path), os.path.join(self.root, path))
+        os.makedirs(os.path.join(self.root, "Tests"))
+        shutil.copy(os.path.join(self.REPO, "Tests/REGISTER.json"), os.path.join(self.root, "Tests"))
+
+    def spoil(self, path, old, new):
+        file = os.path.join(self.root, path)
+        with open(file, encoding="utf-8") as f:
+            text = f.read()
+        self.assertIn(old, text)
+        with open(file, "w", encoding="utf-8") as f:
+            f.write(text.replace(old, new, 1))
+        return " | ".join(f"{p} ({w}): {what}" for p, w, what in check_rules.full_run(self.root))
+
+    def test_as_it_is(self):
+        self.assertEqual(list(check_rules.full_run(self.root)), [])
+
+    def test_a_class_that_no_row_names(self):
+        self.assertIn("JourneyTests): this older class is in 0 suite rows", self.spoil("Tests/REGISTER.json", '"^JourneyTests$"', '"^JourneyTest$"'))
+
+    def test_something_else_starts_it(self):
+        self.assertIn("by nothing else", self.spoil(".github/workflows/full.yml", "  workflow_dispatch:", "  push:\n  workflow_dispatch:"))
+
+    def test_more_than_two_at_once(self):
+        self.assertIn("max-parallel: 1", self.spoil(".github/workflows/full.yml", "max-parallel: 1", "max-parallel: 2"))
+
+    def test_no_half_gives_way(self):
+        self.assertIn("gives way to a gate", self.spoil(".github/workflows/full.yml", "group: owners-mac-spare", "group: mine"))
+
+    def test_the_last_job_forgets_one(self):
+        self.assertIn("does not wait for the job linux", self.spoil(".github/workflows/full.yml", "again, linux, leaks]", "again, leaks]"))
+
+    def test_a_bundle_is_uploaded(self):
+        self.assertIn("paths", self.spoil(".github/workflows/full-mac.yml", "path: full-out", "path: .gate/01.xcresult"))
 
 
 if __name__ == "__main__":
