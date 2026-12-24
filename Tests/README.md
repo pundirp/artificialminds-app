@@ -20,8 +20,8 @@ What each run prints is also in `artifacts/test-results/`: the summary, and the 
   install steps word for word, and nothing else may stand before the clock.
 - `gate` runs when a branch is ready to merge: the screen tests on the owner's Mac, and the article layout at every text
   size on Linux beside them. Each job has at most 26 minutes. The wait for the Mac does not count.
-- `full` runs after a build that the owner will look at. The gate's screen tests belong to it too. It has no workflow yet.
-  Its row `link-drift` compares the bundle with the website and needs a copy of the site in `artifacts/site`.
+- `full` runs by hand, before the owner is told that a build is ready to look at: "The full run" below. The gate's tests
+  belong to it too, on more devices and in more states, and so does every older screen test.
 
 A level fails when a row fails, when a row that was to run did not, or when a job takes longer than its budget.
 In the quick check nothing is tried a second time. A screen test that fails is tried once more, and a pass on the second
@@ -31,7 +31,7 @@ that was flaky in both fails the gate until it is cured and has a row in `Tests/
 is pulled from the gate. Both changes can be seen.
 
 `Tests/pipeline/required-quick.json` lists the rows that the quick check must hold, and the least each must show.
-`required-gate.json` does the same for the gate, where a screen test shows on so many devices. When a row leaves its
+`required-gate.json` does the same for the gate, where a screen test shows on so many devices, and `required-full.json` for the full run. When a row leaves its
 level, or asks for less, the quick check fails until that list changes too. A new row goes in the list as well. A
 reviewer who sees the list change asks why.
 
@@ -51,13 +51,22 @@ Every row has the five fields that describe the behaviour:
 The rest tells the runner what to do:
 
 - `kind`: `unit` for the Swift tests, `check` for a check tool, `pages` for article layout in a browser, `screen` for a
-  test on a simulator. In the workflows each kind has a job of its own.
+  test on a simulator, `suite` for all tests of the classes it names, in the full run alone. In the workflows each kind has a job of its own.
 - `run`: the command, as a list of words. It runs from the top of the repository, or from `cwd`.
 - `tests`: the files that hold the test. A screen test in `UITests/Behaviours/` is named `Class/testName`.
 - `must_print`: a pattern that the output holds when the check did its work, with `at_least` for how many times. It
   stops a check that ends well and checked nothing.
 - `classes` and `classes_not`: for unit rows, a pattern of the class names the row holds or leaves out.
 - `limit_seconds`: when to stop a check that hangs. The default is 120.
+
+For the full run:
+
+- `also_at_full`: more places for a screen test. A place is a device, or a device in a state: `"iPhone Duo"`,
+  `"iPad mini, turned"`, `"iPhone SE, largest text"`. The test is the same. `FingerCase.launch` turns the device after the
+  start, or starts the app at the system's largest text size when the test asks for no size of its own.
+- `leave_out` and `may_skip`: tests of a suite that do not run at some place, or may skip there: `{test: {"on": [places],
+  "reason": "..."}}`. A place left out is printed in every summary.
+- `no_pictures`: tests of a suite that open a share sheet or the page with the message form.
 
 A check passes with exit status 0. When it cannot do its work it prints a line that starts with `SKIPPED:` and the
 reason, and the level fails.
@@ -123,6 +132,45 @@ halves. The id of a row stands for all its faults. Keep the list under 300 lette
 says "workflow file issue". Plant a bug that somebody could really make: the right thing, slightly wrong. When the quick check says that a
 planted fault no longer fits, the code has moved. Move the fault to where the behaviour lives now.
 
+## The full run
+
+The third level: every screen test there is, on an iPhone SE, an iPad Pro 13-inch, a folded iPhone Duo and an iPad mini. Tell
+the owner "ready to look at" when it is green on the commit of the build, or when each red is explained to him.
+
+    gh workflow run full.yml --ref main -f ref=main
+    gh workflow run full.yml --ref <branch> -f ref=<branch> -f pick="gallery-grip@iPhone Duo; JourneyTests"      a part of it
+    python3 tools/test.py full --plan                                                      its jobs, without running them
+
+It holds nothing back and nothing starts it but a person. FULLTIME
+
+**How to read it.** The last job, "Full run", has the one summary. Its first line is the whole answer: "full run on <commit>:
+green", or RED and what is red. Then comes what stopped a job, if something did, then how many results were expected and how
+many ran, then each red with its message, then the flaky ones, the known ones and the skips, and a table by device and state.
+The pictures of a failure are in the artifact `full-mac-<job>-...`, the same numbers for a program in `summary/full.json`.
+
+**When it is red.**
+
+1. "Did not run" stands first. A job that gave its place to a gate runs again by itself at the end. For one that died, use
+   "Re-run failed jobs" once the cause is gone.
+2. A failure of a test in `UITests/Behaviours/`: a fault of the app, until its picture shows otherwise. Report it.
+3. A failure of an older test: look at the picture first. A fault of the app stays red. When the app is right and the test looks
+   in an old place, the test is to be updated: add it to `Tests/full/known-red.json` with the place, the words it fails with, the
+   reason and the date. It is then printed as known. With other words, or at another place, it is red again.
+4. `link-drift` is red when the website moved on and the bundle did not: refresh the pages.
+5. Do not start it again to make it green. A pass on the second try is printed as flaky. What is flaky in two full runs is
+   cured or taken out before the next build: compare the two summaries.
+
+**The older tests** are the classes of `Tests/pipeline/old-screen-tests.txt`. Each has a row of kind `suite`, and the runner reads
+their files: a test that is written there and did not run fails the level. They run cut off from the live site: `UITests/AMCutOff.m`
+stands in front of every start of the app and sends it to a copy of the bundle on this machine (`Tests/full/servers.py`)
+when the test gave no such switch. The switches that made 40 of them skip are set by `Tests/full/run_slot.sh`. When a newer test
+covers one and has failed on a planted fault, delete the older one: `duplicates` in `known-red.json` lists the candidates.
+
+**How it is cut.** `Tests/full/full.py` reads the register and `Tests/full/seconds.json`, the times of an earlier run, and fills jobs
+of three simulators with about 15 minutes of tests each. After a whole run, download its `summary` and write the times down:
+`python3 tools/test.py full --keep-seconds full.json`. The two halves of the run stand side by side on the Mac, each one job after
+the other, so the third runner is always free for a gate.
+
 ## Before a merge
 
 main takes a commit only when a push has made its two checks, "Quick check" and "Merge gate", green on that very commit.
@@ -172,9 +220,10 @@ main takes the change with its own two checks, which run once more there, so eac
 The Mac takes three jobs at once. The concurrency groups in the workflows say who gives way:
 
 - A new push to a branch ends the gate of its older commit. Each commit of main keeps its own gate.
-- A full run, when there is one, has two jobs at a time. One of them must be in the group `owners-mac-spare` with
-  `cancel-in-progress: false`. When a gate starts, `room.yml` starts one small job in that same group, which ends the spare
-  job. The other half of the full run goes on. Start the ended part again later with "Re-run failed jobs".
+- A full run has two jobs at a time and leaves the third runner alone. One of the two is in the group `owners-mac-spare`.
+  When a gate starts, `room.yml` starts one small job in that same group, which ends the spare job. The other half of the full
+  run goes on, and the ended job runs again by itself when the rest is done. On 24 December a gate that found all three
+  runners taken got one 50 seconds after it had asked (gate 51640494704, full run 51639910964).
 - An upload to Apple shares no group with a test and waits for none.
 
 ## Bad days
@@ -207,7 +256,7 @@ The Mac takes three jobs at once. The concurrency groups in the workflows say wh
 4. To repair it: the tools have tests of their own in `Tests/pipeline/test_*.py`. They run first in the quick check.
 
 What nothing here covers yet stands in the next section. Nor does any test see a phone with a Dynamic Island, an iPad window, an older iOS, an update over an older version, or a
-page that arrives from the live site. Those need a person, or the full run.
+page that arrives from the live site. Those need a person.
 
 ## Accepted for now (23 December 2026)
 
@@ -287,4 +336,4 @@ with the website is a command of its own. It needs a copy of the published websi
 
     python3 tools/test.py link-drift --site <folder>
 
-The quick check does not run it. The full run will.
+The quick check does not run it. The full run does, against the public repository of the website as it is at that moment.

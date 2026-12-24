@@ -22,6 +22,7 @@ for list in .gate/part-"$slot"-*.txt; do
     # shellcheck disable=SC1090
     . "${list%.txt}.env"
     export TEST_RUNNER_AM_STATE="$AM_STATE"
+    [ -z "$PLANTS" ] || export TEST_RUNNER_AM_PLANT_ROUND=1
     if [ "$OLD" = yes ]; then
       # The older tests skip unless these are set, or then ask the live site. Every one of them runs here.
       while IFS="=" read -r name port; do export "TEST_RUNNER_$name=$port"; done < ".gate/servers-$slot/ports.env"

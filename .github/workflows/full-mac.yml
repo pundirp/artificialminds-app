@@ -19,6 +19,10 @@ on:
         type: string
         required: false
         default: ''
+      plants:
+        type: string
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -29,6 +33,7 @@ defaults:
 
 env:
   AM_PICK: ${{ inputs.pick }}
+  PLANTS: ${{ inputs.plants }}
   SHARD: ${{ inputs.shard }}
 
 jobs:
@@ -70,6 +75,7 @@ jobs:
             xcodebuild -version
             python3 tools/test.py full --shard ${{ inputs.shard }} --screen-lists .gate
             cp .gate/part-*.json full-out/
+            [ -z "$PLANTS" ] || python3 tools/plant.py --in-place "$PLANTS" --lists .gate/planted
             BIN="$(sh tools/install-xcodegen.sh)"
             "$BIN/xcodegen" generate --spec project.yml > .gate/xcodegen.log || { tail -5 .gate/xcodegen.log; exit 1; }
           } | python3 -u Tests/gate/scrub.py
@@ -149,7 +155,7 @@ jobs:
             worst=0
             for log in .gate/log-*.log; do
               tag="$(basename "$log" .log)"; tag="${tag#log-}"
-              { grep -hE "^Test Case .*(started|passed|failed|skipped)|: error: |^(FINGER|FOLLOW|CUTOFF|S7ESTART|HUNT)" "$log" || true; } | python3 -u Tests/gate/scrub.py > "full-out/lines-$tag.txt"
+              { grep -hE "^Test Case .*(started|passed|failed|skipped)|: error: |^(FINGER |FOLLOW |CUTOFF |HUNT|[A-Z][A-Z0-9]+[|])" "$log" || true; } | python3 -u Tests/gate/scrub.py > "full-out/lines-$tag.txt"
               python3 Tests/gate/times.py "$log" --steps ".gate/$tag.steps" | python3 -u Tests/gate/scrub.py > "full-out/times-$tag.txt"
               lost="$(grep -c kAXErrorIPCTimeout "$log")"
               [ "$lost" = 0 ] || echo "FULL $tag: the simulator did not answer the test tool $lost time(s)"

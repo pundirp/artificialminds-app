@@ -26,7 +26,7 @@ SORTS = ("test to update", "duplicate", "asserts nothing", "not on this device")
 SIMULATORS = 3           # at once in one job. Two jobs make six; when a gate starts, one of the two gives way
 HOLDS = 15 * 60          # seconds of tests that one simulator gets in one job; a failed test runs twice, and a job ends at 26 minutes
 PART = 20                # seconds that each further call of the test tool costs
-GUESS = 35               # a test that nobody has measured
+GUESS = 60               # a test that nobody has measured
 
 Item = collections.namedtuple("Item", "id row name place bundle seconds")
 
@@ -430,6 +430,8 @@ def summary(runner, root, level, all_items, left, cut, folder, asked, others, sc
     head = (asked.get("head") or "")[:8] or "an unknown commit"
     if scope != "whole level":
         head += f", a part alone ({scope})"
+    if os.environ.get("AM_PLANTS"):
+        head += f", with the planted fault {os.environ['AM_PLANTS']} in the app"
     line = f"full run on {head}: " + ("green" if not red else "RED: " + "; ".join(red))
     s = {"level": "full", "scope": scope, "head": asked.get("head", ""), "ok": not red, "line": line, "expected": total,
          "ran": total - missing - skipped - count.get("may skip", 0), "passed": good, "failed": bad, "skipped": skipped, "missing": missing,

@@ -14,15 +14,17 @@ Then move the plant with the code: find where that behaviour lives now. "page:<a
 A screen plant has no edits of its own. All of them are built into one app (APP), and each wakes only for its own test, so
 one build on the Mac proves them all. `switches` are launch switches the app already has for an old fault; `page` is a script
 that the app runs in its page twice a second.
+A fault with `places` shows in the full run alone: its test is played again there, on another device or in another state, and the
+gate must not see it (`devices=()`).
 """
 PLANTS = {}
 ASK = "URL" + "Session"         # in two parts: a rule looks for the whole word in the tests
 
 
-def plant(name, row, what, *edits, says, switches=(), page="", devices=("se", "ipad"), needs=""):
+def plant(name, row, what, *edits, says, switches=(), page="", devices=("se", "ipad"), needs="", places=()):
     assert name not in PLANTS, name
     PLANTS[name] = {"name": name, "row": row, "what": what, "edits": edits, "says": says, "switches": list(switches),
-                    "page": page, "devices": devices, "needs": needs}
+                    "page": page, "devices": devices, "needs": needs, "places": places}
 
 
 # ---------------------------------------------------------------- the quick check
@@ -112,6 +114,10 @@ plant("place-lost-under-a-picture", "continue-reading-follows", "The place is lo
 plant("a-stretch-is-not-drawn", "read-to-the-end", "A stretch of a long essay stays white",
       page="document.querySelectorAll('main *').forEach(function (e) { var y = e.getBoundingClientRect().top + scrollY; if (y > 5000 && y < 11000) e.style.setProperty('visibility', 'hidden', 'important'); }); return '';",
       says="the screen is empty")
+plant("a-turned-article-goes-white", "read-to-the-end", "On its side alone, a long stretch of every article is empty", devices=(),
+      places=("iPhone SE, turned", "iPad mini, turned"),
+      page="if (innerWidth > innerHeight) document.querySelectorAll('main *').forEach(function (e) { var y = e.getBoundingClientRect().top + scrollY; if (y > 5000 && y < 11000) e.style.setProperty('visibility', 'hidden', 'important'); }); return '';",
+      says="empty|nothing")
 plant("read-next-is-empty", "read-to-the-end", "Continue reading stands at the end with no essay under it",
       page="document.querySelectorAll('nav.cr li').forEach(function (a) { a.remove(); }); return '';", says="under Continue reading|links to other essays")
 plant("quit-loses-place", "quit-and-come-back", "The reader's place is gone after a quit", says="another height|is not on the page")

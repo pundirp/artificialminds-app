@@ -182,6 +182,10 @@ def run(words):
                 folder = folder or scratch(ROOT)
                 apply(folder, book.APP, dry=True)
                 print("   it still fits the code. To see its test fail on the owner's Mac:")
+                if plant["places"]:
+                    print(f"   gh workflow run full.yml --ref {here()} -f ref={here()} -f plants={plant['name']} -f pick=\"{plant['row']}\"")
+                    print(f"   The run must be red on {' and '.join(plant['places'])}, and green elsewhere")
+                    continue
                 print(f"   gh workflow run gate.yml --ref {here()} -f ref={here()} -f plants={plant['name']}")
                 continue
             folder = folder or scratch(ROOT)
@@ -225,6 +229,10 @@ def in_place(words, lists):
                 now[f"{n} {row['tests'][0].split('/')[1]}"] = plant["name"]
                 f.write(f"-only-testing:{row.get('bundle', runner.SCREEN_BUNDLE)}/{row['tests'][0]}\n")
         print(f"round {n} on {short}: {len(some)} planted fault(s)")
+    for plant in plants:
+        if plant["places"]:                       # for the full run, which makes its own lists
+            now[f"1 {row_of(plant)['tests'][0].split('/')[1]}"] = plant["name"]
+            print(f"for the full run: {plant['name']}")
 
     def table(name, kind, pairs):
         return f"    static let {name}: {kind} = [" + (", ".join(f"{swift(k)}: {v}" for k, v in pairs) or ":") + "]\n"

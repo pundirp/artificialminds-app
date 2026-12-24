@@ -31,6 +31,10 @@ on:
         description: Leave empty for everything. Rows, classes or tests, each with @ and a place if you like, with ; between them
         required: false
         default: ''
+      plants:
+        description: Leave empty. A planted fault with places (Tests/plants/), to see that the full run turns red
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -45,6 +49,7 @@ defaults:
 
 env:
   AM_PICK: ''
+  AM_PLANTS: ${{ inputs.plants }}
 
 jobs:
   plan:
@@ -78,6 +83,7 @@ jobs:
       shard: ${{ matrix.shard }}
       head: ${{ needs.plan.outputs.head }}
       pick: ''
+      plants: ${{ inputs.plants }}
 
   b:
     name: Shard ${{ matrix.shard }}
@@ -96,6 +102,7 @@ jobs:
       shard: ${{ matrix.shard }}
       head: ${{ needs.plan.outputs.head }}
       pick: ''
+      plants: ${{ inputs.plants }}
 
   gave-way:
     name: What gave way to a gate
@@ -134,6 +141,7 @@ jobs:
       shard: ${{ matrix.shard }}
       head: ${{ needs.plan.outputs.head }}
       pick: ''
+      plants: ${{ inputs.plants }}
 
   linux:
     name: ${{ matrix.kind == 'check' && 'The bundle and the public site' || 'Text sizes' }}

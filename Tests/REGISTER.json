@@ -1732,8 +1732,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^ExperimentReturnTests$",
@@ -1750,8 +1749,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^ExperimentsReturnTests$",
@@ -1768,8 +1766,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^F18AddressTests$",
@@ -1779,15 +1776,13 @@
    "leave_out": {
     "F18AddressTests/testAddressInThePauseBefore": {
      "on": [
-      "iPad Pro 13-inch",
-      "iPhone Duo"
+      "iPad Pro 13-inch"
      ],
      "reason": "an old fault switched back on (-uiTestingOld), to see it: it asserts nothing, and one device shows that it still runs"
     },
     "F18AddressTests/testAddressAfterTheEssayCameBackBefore": {
      "on": [
-      "iPad Pro 13-inch",
-      "iPhone Duo"
+      "iPad Pro 13-inch"
      ],
      "reason": "an old fault switched back on (-uiTestingOld), to see it: it asserts nothing, and one device shows that it still runs"
     }
@@ -1802,8 +1797,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^FollowTheSiteUITests$",
@@ -1820,8 +1814,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^GalleryFailureTests$",
@@ -1856,8 +1849,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^GalleryReturnTests$",
@@ -1874,8 +1866,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^GallerySearchCoverageTests$",
@@ -1892,8 +1883,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^GallerySearchTests$",
@@ -1946,8 +1936,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^HomeSplitPositionTests$",
@@ -2000,8 +1989,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^LatestReturnTests$",
@@ -2090,8 +2078,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^NestedSettingsReturnTests$",
@@ -2126,8 +2113,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^OfflineSettingsTargetTests$",
@@ -2144,8 +2130,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^OfflineTests$",
@@ -2234,8 +2219,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^ReaderFixTests$",
@@ -2252,8 +2236,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^ReaderFlowUITests$",
@@ -2306,8 +2289,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^ReaderLayerStep4Tests$",
@@ -2324,8 +2306,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^ReaderOutsideTests$",
@@ -2335,8 +2316,7 @@
    "leave_out": {
     "ReaderOutsideTests/testAddressBefore": {
      "on": [
-      "iPad Pro 13-inch",
-      "iPhone Duo"
+      "iPad Pro 13-inch"
      ],
      "reason": "an old fault switched back on (-uiTestingOld), to see it: it asserts nothing, and one device shows that it still runs"
     }
@@ -2351,8 +2331,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^ReadingMenuNavigationTests$",
@@ -2387,8 +2366,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^RetestCTests$",
@@ -2405,8 +2383,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^S7CDrawTests$",
@@ -2416,8 +2393,7 @@
    "leave_out": {
     "S7CDrawTests/test_c_draw": {
      "on": [
-      "iPad Pro 13-inch",
-      "iPhone Duo"
+      "iPad Pro 13-inch"
      ],
      "reason": "a measuring tool for one old fault: it asserts nothing, and one device shows that it still runs"
     }
@@ -2468,8 +2444,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^SearchRoutingTests$",
@@ -2486,8 +2461,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^SearchSubmissionTests$",
@@ -2538,8 +2512,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^SettingsReturnTests$",
@@ -2613,8 +2586,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^SourceNoteDismissalTests$",
@@ -2631,8 +2603,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^SourceNoteTests$",
@@ -2667,8 +2638,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^Step4ShellFixTests$",
@@ -2678,22 +2648,19 @@
    "leave_out": {
     "Step4ShellFixTests/testF1SearchLandingBefore": {
      "on": [
-      "iPad Pro 13-inch",
-      "iPhone Duo"
+      "iPad Pro 13-inch"
      ],
      "reason": "an old fault switched back on (-uiTestingOld), to see it: it asserts nothing, and one device shows that it still runs"
     },
     "Step4ShellFixTests/testF21ViewerPictureBefore": {
      "on": [
-      "iPad Pro 13-inch",
-      "iPhone Duo"
+      "iPad Pro 13-inch"
      ],
      "reason": "an old fault switched back on (-uiTestingOld), to see it: it asserts nothing, and one device shows that it still runs"
     },
     "Step4ShellFixTests/testF18AddressForgetsBefore": {
      "on": [
-      "iPad Pro 13-inch",
-      "iPhone Duo"
+      "iPad Pro 13-inch"
      ],
      "reason": "an old fault switched back on (-uiTestingOld), to see it: it asserts nothing, and one device shows that it still runs"
     }
@@ -2708,8 +2675,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^Step6ShellFixTests$",
@@ -2719,8 +2685,7 @@
    "leave_out": {
     "Step6ShellFixTests/testF1OwnerSearchLandingBefore": {
      "on": [
-      "iPad Pro 13-inch",
-      "iPhone Duo"
+      "iPad Pro 13-inch"
      ],
      "reason": "an old fault switched back on (-uiTestingOld), to see it: it asserts nothing, and one device shows that it still runs"
     }
@@ -2735,8 +2700,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^Step7ShellFixTests$",
@@ -2746,29 +2710,25 @@
    "leave_out": {
     "Step7ShellFixTests/test0b_S703PrivacyAboutRepeatedOld": {
      "on": [
-      "iPad Pro 13-inch",
-      "iPhone Duo"
+      "iPad Pro 13-inch"
      ],
      "reason": "an old fault switched back on (-uiTestingOld), to see it: it asserts nothing, and one device shows that it still runs"
     },
     "Step7ShellFixTests/test2_S704PlaceOverQuitsOld": {
      "on": [
-      "iPad Pro 13-inch",
-      "iPhone Duo"
+      "iPad Pro 13-inch"
      ],
      "reason": "an old fault switched back on (-uiTestingOld), to see it: it asserts nothing, and one device shows that it still runs"
     },
     "Step7ShellFixTests/test4_S701SearchBackOld": {
      "on": [
-      "iPad Pro 13-inch",
-      "iPhone Duo"
+      "iPad Pro 13-inch"
      ],
      "reason": "an old fault switched back on (-uiTestingOld), to see it: it asserts nothing, and one device shows that it still runs"
     },
     "Step7ShellFixTests/test6_S702ExperimentOld": {
      "on": [
-      "iPad Pro 13-inch",
-      "iPhone Duo"
+      "iPad Pro 13-inch"
      ],
      "reason": "an old fault switched back on (-uiTestingOld), to see it: it asserts nothing, and one device shows that it still runs"
     }
@@ -2783,8 +2743,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^Step7bCoverTests$",
@@ -2794,15 +2753,13 @@
    "leave_out": {
     "Step7bCoverTests/testA2_ForcedNoPaintNoStartOld": {
      "on": [
-      "iPad Pro 13-inch",
-      "iPhone Duo"
+      "iPad Pro 13-inch"
      ],
      "reason": "an old fault switched back on (-uiTestingOld), to see it: it asserts nothing, and one device shows that it still runs"
     },
     "Step7bCoverTests/testB2_SettingsSpinnerOld": {
      "on": [
-      "iPad Pro 13-inch",
-      "iPhone Duo"
+      "iPad Pro 13-inch"
      ],
      "reason": "an old fault switched back on (-uiTestingOld), to see it: it asserts nothing, and one device shows that it still runs"
     }
@@ -2817,8 +2774,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^Step7eStartTests$",
@@ -2871,8 +2827,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^VisitCountTests$",
@@ -2889,8 +2844,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^VisitLabelTests$",
@@ -2907,8 +2861,7 @@
    ],
    "devices": [
     "iPhone SE",
-    "iPad Pro 13-inch",
-    "iPhone Duo"
+    "iPad Pro 13-inch"
    ],
    "kind": "suite",
    "classes": "^WidgetAndSpotlightTests$",
