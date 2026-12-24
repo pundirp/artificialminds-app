@@ -133,15 +133,8 @@ jobs:
             echo "$key $id" >> .duet/sims.txt
             mkdir -p ".duet/$key/in" ".duet/$key/out"
             echo "DUET simulator am-ci-$GITHUB_RUN_ID-$key: $NAMED"
-            xcrun simctl boot "$id" > /dev/null 2>&1 < /dev/null || true
+            nohup xcrun simctl boot "$id" > /dev/null 2>&1 < /dev/null &
           done
-          while read -r key id; do
-            xcrun simctl bootstatus "$id" -b > /dev/null 2>&1 < /dev/null || true
-            for dom in com.apple.Preferences com.apple.keyboard.preferences; do
-              xcrun simctl spawn "$id" defaults write "$dom" DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1 < /dev/null || true
-            done
-            xcrun simctl status_bar "$id" override --time '9:41' --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 > /dev/null 2>&1 < /dev/null || true
-          done < .duet/sims.txt
           if pgrep -x Simulator > /dev/null 2>&1; then echo "DUET the Simulator app is running"; else echo "DUET the Simulator app is not running: no hardware keyboard"; fi
 
       - name: Build for testing
@@ -174,9 +167,17 @@ jobs:
           exit "$rc"
 
       - name: Start the site copy and the walkers
-        timeout-minutes: 5
+        timeout-minutes: 16
         run: |
           exec 2> /dev/null
+          while read -r key id; do
+            perl -e 'alarm shift; exec @ARGV' 260 xcrun simctl bootstatus "$id" -b > /dev/null 2>&1 < /dev/null || true
+            for dom in com.apple.Preferences com.apple.keyboard.preferences; do
+              perl -e 'alarm shift; exec @ARGV' 40 xcrun simctl spawn "$id" defaults write "$dom" DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1 < /dev/null || true
+            done
+            perl -e 'alarm shift; exec @ARGV' 40 xcrun simctl status_bar "$id" override --time '9:41' --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 > /dev/null 2>&1 < /dev/null || true
+            echo "DUET $key has started, $(( $(date +%s) - JOB_T0 )) s into the job"
+          done < .duet/sims.txt
           MIN=$(( (JOB_T0 + BUDGET * 60 - $(date +%s)) / 60 ))
           while read -r key id; do
             W="$PWD/.duet/$key"; PORT=$(( ${PORT:-49272} + 1 )); echo fast > "$W/net"
@@ -190,7 +191,7 @@ jobs:
               -resultBundlePath "$PWD/.duet/results/$key.xcresult" -only-testing:ArtificialMindsUITests/DuetWalkTests/testWalk \
               > "$W/test-raw.log" 2>&1 < /dev/null &
             echo $! > "$W/pid"
-            for i in $(seq 1 90); do [ -f "$W/READY" ] && break; sleep 1; done
+            for i in $(seq 1 240); do [ -f "$W/READY" ] && break; sleep 1; done
             if [ -f "$W/READY" ]; then echo "DUET $key ready"; else echo "DUET $key NOT ready"; { grep -E "error|Failed|failed" "$W/test-raw.log" || true; } | head -12 | python3 -I -u .github/duet/scrub.py; fi
           done < .duet/sims.txt
 
