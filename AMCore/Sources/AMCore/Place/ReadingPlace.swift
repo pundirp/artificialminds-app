@@ -31,6 +31,10 @@ public struct ReadingPlace: Codable, Sendable, Equatable {
     public var quote: String
     /// The nearest heading above, by id.
     public var headingID: String?
+    /// The part of the page with an id of its own around the block (reader.js `anchorAt`), and how far down it the reading
+    /// line is, 0 to 1. Nil in places saved before 24 December 2026, and where the page has no such part.
+    public var anchorID: String?
+    public var anchorFraction: Double?
     /// Where the reading line sits, in heights of the block from its top: 0 to 1 within it, below 0 when the block starts
     /// under the line (the words under a picture at the top of the screen).
     public var fraction: Double
@@ -116,7 +120,11 @@ public enum RestoreStep: Sendable, Equatable {
     case path([Int], fraction: Double)
     case key(String, fraction: Double)
     case quote(String, fraction: Double)
+    /// The part of the page around the words, when the words themselves are gone.
+    case anchor(String, fraction: Double)
     case heading(String)
+    /// As far down the page as the reader was: 0 to 1 of the way to its end, so never past it.
+    case progress(Double)
     case top
 
     public static func ladder(for place: ReadingPlace, currentPageHash: String?) -> [RestoreStep] {
@@ -126,9 +134,31 @@ public enum RestoreStep: Sendable, Equatable {
         }
         steps.append(.key(place.key, fraction: place.fraction))
         if !place.quote.isEmpty { steps.append(.quote(place.quote, fraction: place.fraction)) }
+        if let a = place.anchorID, !a.isEmpty { steps.append(.anchor(a, fraction: min(1, max(0, place.anchorFraction ?? 0)))) }
         if let h = place.headingID, !h.isEmpty { steps.append(.heading(h)) }
+        if place.progress > 0 { steps.append(.progress(min(1, place.progress))) }
         steps.append(.top)
         return steps
+    }
+
+    /// The ladder as reader.js takes it (`goto`, `steps`). A page can hold the same words many times, so each search for
+    /// them also says where they stood; a heading also says how far down the page the reader was.
+    public static func messages(for place: ReadingPlace, currentPageHash: String?) -> [[String: any Sendable]] {
+        var stood: [String: any Sendable] = ["progress": min(1, max(0, place.progress)), "depth": place.path.count]
+        if let a = place.anchorID, !a.isEmpty { stood["anchor"] = a }
+        if let h = place.headingID, !h.isEmpty { stood["heading"] = h }
+        func words(_ own: [String: any Sendable]) -> [String: any Sendable] { own.merging(stood) { mine, _ in mine } }
+        return ladder(for: place, currentPageHash: currentPageHash).map { s in
+            switch s {
+            case .path(let p, let f): words(["kind": "path", "path": p, "fraction": f, "key": place.key])
+            case .key(let k, let f): words(["kind": "key", "key": k, "fraction": f])
+            case .quote(let q, let f): words(["kind": "quote", "quote": q, "fraction": f])
+            case .anchor(let a, let f): ["kind": "anchor", "id": a, "fraction": f]
+            case .heading(let h): ["kind": "heading", "id": h, "progress": min(1, max(0, place.progress))]
+            case .progress(let p): ["kind": "progress", "progress": p]
+            case .top: ["kind": "top"]
+            }
+        }
     }
 
     /// When to apply the ladder again after a load or a change of size, unless the reader has scrolled.

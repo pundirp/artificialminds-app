@@ -36,7 +36,12 @@ enum AppPaths {
     /// The copies bundled with the app (`Starter/`, refreshed from the live site at build time).
     static var starterIndex: Data? {
         if firstLaunch { return nil }
-        return Bundle.main.url(forResource: "app", withExtension: "json", subdirectory: "Starter").flatMap { try? Data(contentsOf: $0) }
+        let index = Bundle.main.url(forResource: "app", withExtension: "json", subdirectory: "Starter").flatMap { try? Data(contentsOf: $0) }
+        #if DEBUG
+        return EditedPage.put(into: index)
+        #else
+        return index
+        #endif
     }
     /// The files bundled for a first launch with no connection (tools/bundle-files.py): address and data.
     static func starterFiles(only keys: Set<String>? = nil) -> [(url: URL, data: Data)] {
@@ -56,7 +61,11 @@ enum AppPaths {
     /// served read-only from the bundle (sitting 14). None under the first-launch test switch.
     static var bundledPages: [String: BundledFile] {
         guard !firstLaunch, let dir = Bundle.main.url(forResource: "Pages", withExtension: nil) else { return [:] }
+        #if DEBUG
+        return EditedPage.put(into: BundledFile.manifest(in: dir))
+        #else
         return BundledFile.manifest(in: dir)
+        #endif
     }
 
     /// The bytes of every file the app carries in Pages/ (the size key only: no file timestamps are read).

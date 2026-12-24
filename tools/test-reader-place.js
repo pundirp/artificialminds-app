@@ -756,5 +756,72 @@
     p.advance(2000);
     check('detached title falls back to original offset', p.env.scrollY, 3000);
   }
+  // An update brought another page under a kept place. Steps are as RestoreStep.messages in AMCore writes them; the block
+  // at 2000 points of 39100 stood under the reading line, which is 80 points down.
+  function changed(height, chapters = []) {
+    const p = page();
+    p.env.document.documentElement.scrollHeight = height || 40000;
+    p.add = (id, text, y, h, flags) => { const b = p.block(id, y, h, flags); b.textContent = text; return b; };
+    p.open = steps => {
+      p.start();
+      p.send({ type: 'ending', chapters, links: [], sections: [] });
+      p.send({ type: 'goto', steps, restore: true });
+      return p.env.scrollY;
+    };
+    return p;
+  }
+  const words = 'Tennessee', stood = { fraction: 0.5, progress: 0.5, depth: 1 };
+  const byWords = { kind: 'quote', quote: words, ...stood }, share = { kind: 'progress', progress: 0.5 }, top = { kind: 'top' };
+  {
+    const p = changed();
+    const shut = p.add('list', words, 0, 20);
+    shut.getClientRects = () => [];
+    shut.getBoundingClientRect = () => ({ top: 0, bottom: 0, height: 0 });
+    p.add('section', words, 21000, 40);
+    check('a changed page: words with no box are passed over', p.open([byWords, top]), 20940);
+  }
+  {
+    const p = changed();
+    p.add('one', words, 3000, 40); p.add('two', words, 19000, 40); p.add('three', words, 33000, 40);
+    check('a changed page: of the same words the nearest', p.open([byWords, top]), 18940);
+  }
+  {
+    const p = changed(0, ['ch1', 'ch2']);
+    p.add('ch1', 'First', 2000, 40); p.add('one', words, 3000, 40);
+    p.add('ch2', 'Second', 18000, 40); p.add('two', words, 19000, 40);
+    check('a changed page: the same words under the same heading', p.open([{ ...byWords, heading: 'ch1' }, top]), 2940);
+  }
+  {
+    const p = changed(0, ['ch1', 'ch2']);
+    p.add('ch1', 'First', 2000, 40); p.add('ch2', 'Second', 18000, 40); p.add('else', 'Other words', 19000, 40);
+    const at = share => [byWords, { kind: 'heading', id: 'ch1', progress: share }, top];
+    check('a changed page: the words are gone, as far under the heading', p.open(at(0.25)), 9775);
+    p.send({ type: 'goto', steps: at(0.75), restore: true });
+    check('a changed page: the heading, when that far is another chapter', p.env.scrollY, 1920);
+  }
+  {
+    const p = changed();
+    p.add('st-tennessee', 'New words', 5000, 400);
+    check('a changed page: the part with an id of its own', p.open([byWords, { kind: 'anchor', id: 'st-tennessee', fraction: 0.5 }, share, top]), 5120);
+    p.send({ type: 'goto', steps: [{ kind: 'anchor', id: 'gone', fraction: 0.5 }, share, top], restore: true });
+    check('a changed page: nothing is left but how far', p.env.scrollY, 19550);
+  }
+  {
+    const p = changed(3000);
+    p.add('all', 'Other words', 500, 40);
+    check('a much shorter page is not opened past its end', p.open([byWords, { kind: 'progress', progress: 1 }, top]), 2100);
+  }
+  {
+    const p = changed();
+    p.add('empty', '', 3000, 300);
+    check('a changed page: a picture without words is not taken for another', p.open([{ kind: 'quote', quote: '', ...stood }, share, top]), 19550);
+  }
+  {
+    const p = changed();
+    p.add('new', 'New first words', 480, 40); p.add('old', words, 1000, 40);
+    const key = '00000000';
+    check('a path is not trusted when other words stand there',
+      p.open([{ kind: 'path', path: [0], key, heading: 'ch1', ...stood }, byWords, top]), 940);
+  }
   if (failed) throw Error(failed + ' reader place checks failed');
 })();

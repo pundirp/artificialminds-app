@@ -57,7 +57,7 @@
    "cwd": "AMCore",
    "classes_not": "Search",
    "limit_seconds": 280,
-   "expect_tests": 471,
+   "expect_tests": 475,
    "allowed_skips": {
     "DeepMutationStoreTests/testTheStoreIsExcludedFromBackup": "the backup exclusion exists on Apple's systems alone; the gate's row apple-store-no-backup runs it on macOS"
    },
@@ -222,7 +222,7 @@
     "tools/test-reader-place.js"
    ],
    "must_print": "^PASS ",
-   "at_least": 158
+   "at_least": 168
   },
   {
    "id": "reader-clipping",
@@ -565,6 +565,23 @@
    "kind": "screen",
    "tests": [
     "ReadingTests/testAQuitKeepsThePlaceAndTheTextSize"
+   ]
+  },
+  {
+   "id": "changed-page-keeps-place",
+   "name": "After an update that changed an article the reader is still at the same heading in it",
+   "area": "Continue reading and return to place",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ReadingTests/testAChangedPageKeepsThePlace"
    ]
   },
   {

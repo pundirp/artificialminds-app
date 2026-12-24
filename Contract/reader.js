@@ -686,7 +686,9 @@
     if (!el) return null;
     var h = chapter || headingAbove(el);
     var max = sample ? sample.max : Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    var anchor = anchorAt(el);
     var place = {
+      anchor: anchor && anchor.id, anchorFraction: anchor && anchor.fraction,
       key: placeKey(el.textContent), path: pathOf(el), quote: quote(el.textContent),
       headingId: h ? (chapterIDs.get(h) || h.id) : null,
       fraction: sample ? sample.fraction : fractionAt(el.getBoundingClientRect()),
@@ -727,18 +729,78 @@
        the bars, and a restore after a turn was dropped (sweep D2-08, D2-09) */
     scrollTo({ top: Math.max(0, scrollY + r.top + (fraction || 0) * r.height - readingLine), behavior: 'instant' });
   }
-  function findBy(test) {
-    var list = article().querySelectorAll(placeBlocks);
-    for (var i = 0; i < list.length; i++) if (test(list[i])) return list[i];
-    return null;
+  function headingID(el) { var h = headingAbove(el); return h ? (chapterIDs.get(h) || h.id) : null; }
+  function rendered(el) { return !!el && el.getClientRects().length > 0; }
+  /* The part of the page with an id of its own around a block (the Law's section "st-tennessee"), and how far down it
+     the reading line is. Its id outlives an edit of its words. A part that holds chapters says too little. */
+  function anchorAt(el) {
+    var a = el.closest('[id]'), root = article();
+    if (!a || a === root || !root.contains(a) || a.querySelectorAll('h1, h2').length > 1) return null;
+    var r = a.getBoundingClientRect();
+    return r.height ? { id: a.id, fraction: Math.min(1, Math.max(0, (readingLine - r.top) / r.height)) } : null;
+  }
+  /* The block with the words of a kept place. A page can hold the same words many times: the Law has "Tennessee" in its
+     closed list of the states, over the section and in a table, and an update that changed the page opened it at its top,
+     because the first of them has no box (Duet's fifth walk, December 2026). So: a block with no box is none, and of the
+     others the first choice stands in the same part, then under the same heading, then in sight, then as deep in the
+     page as the old one, and then nearest to how far down the reader was. */
+  function findPlace(s, test) {
+    var list = article().querySelectorAll(placeBlocks), part = s.anchor ? document.getElementById(s.anchor) : null;
+    var goal = s.progress * Math.max(1, document.documentElement.scrollHeight - innerHeight), best = null, most = -1, least = 0;
+    for (var i = 0; i < list.length; i++) {
+      var b = list[i];
+      if (!test(b) || past(b)) continue;
+      var shut = folded(b), at = shut ? b.closest('details:not([open])') : b;
+      if (!rendered(at)) continue;
+      var rank = (part && part.contains(b) ? 8 : 0) + (s.heading && headingID(at) === s.heading ? 4 : 0);
+      if (!rank && !quote(b.textContent)) continue;   /* a picture has no words: any other would do as well */
+      rank += (!shut && seen(b) ? 2 : 0) + (s.depth && pathOf(b).length === s.depth ? 1 : 0);
+      var r = at.getBoundingClientRect(), off = Math.abs(scrollY + r.top + (shut ? 0 : s.fraction * r.height) - readingLine - goal);
+      if (rank > most || (rank === most && off < least)) { best = b; most = rank; least = off; }
+    }
+    return best;
+  }
+  /* The path is right for the page it was made on alone. The words there are looked at too, in case the page is another
+     than the app's index says; words that the page itself changes are taken under the same heading. */
+  function placeAt(s) {
+    var el = byPath(s.path);
+    if (!el || s.key === undefined) return el;
+    if (!rendered(folded(el) ? el.closest('details:not([open])') : el)) return null;
+    return placeKey(el.textContent) === s.key || headingID(el) === s.heading ? el : null;
+  }
+  function scrollToShare(progress) {
+    jumpUntil = Date.now() + 700;
+    scrollTo({ top: progress * Math.max(0, document.documentElement.scrollHeight - innerHeight), behavior: 'instant' });
+  }
+  /* A kept place whose words are gone: as far down the page as the reader was, if that is still under the heading. */
+  function underHeading(el, progress) {
+    var y = progress * Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    var line = y - scrollY + readingLine, top = el.getBoundingClientRect().top;
+    if (line <= top) return false;
+    /* The headings of its own kind: a chapter ends at the next chapter, not at its own next heading. */
+    var hs = anchors.indexOf(el) >= 0 ? anchors : article().querySelectorAll('h1[id], h2[id], h3[id], [data-chapter][id]');
+    for (var i = 0; i < hs.length; i++) {
+      if (hs[i] === el || !rendered(hs[i]) || past(hs[i])) continue;
+      var t = hs[i].getBoundingClientRect().top;
+      if (t > top + 1 && t <= line) return false;
+    }
+    return true;
   }
   function applySteps(steps) {
     for (var i = 0; i < steps.length; i++) {
       var s = steps[i], el = null;
-      if (s.kind === 'path') { el = byPath(s.path); }
-      else if (s.kind === 'key') { el = findBy(function (b) { return placeKey(b.textContent) === s.key; }); }
-      else if (s.kind === 'quote') { el = findBy(function (b) { return quote(b.textContent).indexOf(s.quote) === 0; }); }
-      else if (s.kind === 'heading') { el = document.getElementById(s.id) || headingBySlug(s.id); }
+      if (s.kind === 'path') { el = placeAt(s); }
+      else if (s.kind === 'key') { el = findPlace(s, function (b) { return placeKey(b.textContent) === s.key; }); }
+      else if (s.kind === 'quote') { el = findPlace(s, function (b) { return quote(b.textContent).indexOf(s.quote) === 0; }); }
+      else if (s.kind === 'anchor') { el = document.getElementById(s.id); if (!rendered(el)) el = null; }
+      else if (s.kind === 'heading') {
+        el = document.getElementById(s.id) || headingBySlug(s.id);
+        if (el && s.progress !== undefined) {
+          if (!rendered(el)) el = null;
+          else if (underHeading(el, s.progress)) { scrollToShare(s.progress); return { kind: 'progress' }; }
+        }
+      }
+      else if (s.kind === 'progress') { scrollToShare(s.progress); return { kind: 'progress' }; }
       else if (s.kind === 'top') { scrollTo({ top: 0, behavior: 'instant' }); return { kind: 'top' }; }
       if (el) { scrollToEl(el, s.fraction); return { kind: s.kind, el: el }; }
     }
