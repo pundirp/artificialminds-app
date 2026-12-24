@@ -125,7 +125,7 @@ final class GalleryTests: FingerCase {
         // Beside the grip a press goes to that place. The arrows and a swipe work as before.
         pressLine(grip, at: 20)
         until("a press beside the grip goes to that place") { placeInCollection() == 20 }
-        tap(app.buttons["Picture 21"].firstMatch, "the arrow to picture 21")
+        tap(app.buttons.matching(NSPredicate(format: "label == 'Picture 21' OR label BEGINSWITH 'Next picture, 21 '")).firstMatch, "the arrow to picture 21")
         until("the arrow goes on by one") { placeInCollection() == 21 }
         swipe(toNext: false, across: upper)
         until("a swipe goes back by one") { placeInCollection() == 20 }

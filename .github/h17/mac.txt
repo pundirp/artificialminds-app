@@ -1,4 +1,0 @@
-# the final run: the viewer's old tests and the two new ones that are not in the gate
-se | mac | film | iPhone SE (3rd generation) | ViewerLayoutTests GalleryReflowTests GalleryReturnTests GalleryFailureTests GalleryTests/testADragTakenAwayChangesNothing GalleryTests/testCornersShowTheLastZoomedArea
-ipad | mac | film | iPad Pro 13-inch (M5) | ViewerLayoutTests GalleryReflowTests GalleryReturnTests GalleryFailureTests GalleryTests/testADragTakenAwayChangesNothing GalleryTests/testCornersShowTheLastZoomedArea
-i390 | mac | film | iPhone 17e | GalleryTests/testTheGripGoesThroughTheCollection
