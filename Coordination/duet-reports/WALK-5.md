@@ -1,6 +1,6 @@
 # Walk 5, for brief 5: the things nobody had checked before submission
 
-**This report is being built part by part.** The verdict goes here when the last part is done. Finished so far: part 2 (privacy). Begun: part 3 (a reader who cannot see), without the largest text yet. Parts 1 and 4 are in the queue for the Macs.
+**This report is being built part by part.** The verdict goes here when the last part is done. Finished so far: part 2 (privacy) and part 3 (VoiceOver and the largest text). Parts 1 and 4 are running or in the queue for the Macs. Part 5 waits for the Mac as well, now that h14 is on `main`.
 
 ## For Pundir's ten minutes with a real iPhone
 
@@ -63,30 +63,42 @@ The website's host sees an IP address with each request to `artificial-minds.org
 - **Links to other sites** go to Safari through one table. The bundled pages hold 703 https links, one plain http link and 30 mail links. The mail links belong to the website's own share panel, which the app hides.
 - **No loop back into the app.** The website's link file opens the About page in the app, and it leaves out the form's address on purpose. So a tap on Send a message should stay in Safari. That can only be seen on a real iPhone, and it is on the short list at the top.
 
-## Part 3. A reader who cannot see
+## Part 3. A reader who cannot see, and a reader who needs the largest text
 
-How this was tested: I walked `main` `13c8a33` on simulators of the iPhone 17 Pro and the 13-inch iPad Pro, and wrote down every element of each screen in reading order with its name. I also ran Apple's own accessibility check on each screen and read the code. A simulator does not speak, so the words here are the names that VoiceOver would read. How it sounds is still for a real iPhone.
+I walked `main` `13c8a33` on simulators of the iPhone SE, the iPhone 17 Pro and the 13-inch iPad Pro. On each screen I wrote down every element that VoiceOver stops at, in its order, with the name it would read. I also ran Apple's own accessibility check on each screen and read the code. A simulator does not speak, so how it sounds is still for a real iPhone.
 
-### The app's own screens
+### VoiceOver on the app's own screens
 
-**Every button, link and field has a name.** That holds for Home, a Home card, Latest, Gallery, Experiments, Menu, the full site map, Search with and without results, Settings, the privacy policy and the picture viewer. The order is the order on the screen: the top bar, then the page from top to bottom, then the four tabs. Apple's check reported no control without a name on any of them.
+**Every button, link and field has a name.** That holds for Home, a Home card, Latest, Gallery, Experiments, Menu, the full site map, Search with and without results, Settings, the privacy policy, Contents, the share panel and the picture viewer. The order is the order on the screen: the top bar, the page from top to bottom, then the four tabs. The small drawings inside buttons are silent, as they should be. Apple's check reported no control without a name.
 
-These are the things I would change. None of them stops a reader, and none is a reason for Apple to say no.
+I would change these. None of them stops a reader, and I see no reason in them for Apple to say no.
 
-1. **The two arrows under a gallery picture say "Picture 83" and "Picture 85".** Nothing in those words says which one goes back and which goes on, or what the picture is. "Previous picture, 83 of 99" and "Next picture, 85 of 99" would. ([code](https://raw.githubusercontent.com/pundirp/artificialminds-app/13c8a334bd64648d44b2bad1d535ddf3678d6ced/App/Viewer/PictureViewer.swift))
-2. **Search does not speak how many results it found.** The count is on the screen and a reader can move to it. Nothing is spoken while they type, also when nothing was found.
-3. **A gallery picture is described by its title alone.** Someone who cannot see "The Distance Between" hears those three words. Pictures with a note have more under the "i", and 17 of the 99 pictures have no note.
-4. **After an arrow changes the picture, the app does not speak the new title.** The reader has to move back up to find it.
+1. **The two arrows under a gallery picture say "Picture 83" and "Picture 85".** Nothing in those words says which one goes back and which goes on. "Previous picture, 83 of 99" and "Next picture, 85 of 99" would. ([code](https://raw.githubusercontent.com/pundirp/artificialminds-app/13c8a334bd64648d44b2bad1d535ddf3678d6ced/App/Viewer/PictureViewer.swift))
+2. **After an arrow changes the picture, the app does not speak the new title.** The reader has to move up to find it. This is from the code.
+3. **Search does not speak how many results it found.** The count is on the screen and a reader can move to it. Nothing is spoken while they type, also when nothing was found. This is from the code.
+4. **A gallery picture is described by its title alone.** Someone who cannot see "The Distance Between" hears those three words. The pictures with a note have more under the "i", and 17 of the 99 pictures have no note.
 
-### The articles and experiments
+### VoiceOver in the articles and experiments
 
-I walked the law article from top to end, a book card in The AI-Future Canon and all five experiments on the iPhone 17 Pro. The bundled files of all 19 pages were checked too. Every button, link and field has a name there, every page has one main heading, and every picture has either a description or a mark that says it is decoration. The law article alone gives 245 links, 50 states on its map and 13 described drawings, and all of them have names.
+I read the element lists of ten of the eleven articles, one book card of The AI-Future Canon and the first screens of all five experiments. The files of all 19 bundled pages were checked too. Every button, link and field has a name, and every page has one main heading. The law article alone has 245 links, 50 states on its map and 13 drawings, and each has a name.
 
-5. **Experiment 3 gives its answers away.** Under each sentence of The Grammar Trap sits a line that appears after the reader taps the red word, for example "There was never an it." The page hides that line by making it transparent. VoiceOver reads it anyway, before the tap. The line needs `visibility: hidden` until it is shown.
-6. **Experiment 5 tells the reader to "use the up and down arrow keys".** Its two sliders have good names and values, but an iPhone has no arrow keys. VoiceOver moves a slider with a swipe up or down, and "swipe up or down" would be true there. Whether that swipe moves the red line needs a real iPhone, so it is on the ten-minute list.
-
-**One fault that a sighted reader sees.** On a book's card in The AI-Future Canon, the arrow after "Find on Amazon" shows as a blue picture button, the emoji for "up and to the right". The rest of the card is black and grey. Apple's devices draw that character as an emoji unless the page asks for the plain form (the character `&#8599;` followed by `&#xFE0E;`). It is on the website's page as well, so the cure belongs there. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51515328846/round-2/pro/014-book-open.jpg)
+5. **Figure 1 of "Your Order Is on the Truck" has seven pictures without a name.** VoiceOver stops at the clipboard's clip and at each of the six small drawings beside the rows and has nothing to read there. The page marks them as decoration with an empty `alt`, and the system still counts them. `aria-hidden="true"` on the seven pictures would silence them. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51521562471/round-2/sec/015-truck-b-012.jpg)
+6. **Experiment 3 gives its answers away.** Under each sentence of The Grammar Trap sits a line that appears after the reader taps the red word, for example "There was never an it." The page hides that line by making it transparent, and VoiceOver reads it before the tap. The line needs `visibility: hidden` until it is shown.
+7. **Experiment 5 tells the reader to "use the up and down arrow keys".** Its two sliders have good names and values, but an iPhone has no arrow keys. VoiceOver moves a slider with a swipe up or down, and "swipe up or down" would be true there. Whether that swipe moves the red line needs a real iPhone, so it is on the ten-minute list.
 
 ### When a sheet closes
 
-The Menu, Search, Settings and Contents are the system's own sheets, so the system puts VoiceOver back on the button that opened them. The share panel is the app's own. It holds VoiceOver inside while it is open, closes with the two-finger scrub and says "Link copied". I cannot see from a simulator where VoiceOver lands after it closes, so this is on the ten-minute list.
+The Menu, Search, Settings and Contents are the system's own sheets, so the system decides where VoiceOver stands after they close. The share panel is the app's own. It holds VoiceOver inside while it is open, closes with the two-finger scrub and says "Link copied". A simulator cannot show me where VoiceOver lands, so this is on the ten-minute list.
+
+### The largest text on iPhone SE
+
+I set the system's largest accessibility text and walked the four tabs, an open Home card, Menu, Search, Settings, Contents, the share panel, the viewer, the privacy policy and ten articles. **No word is cut and no two words overlap.** Titles wrap by whole words, the sheets scroll, and every button stays within reach. The articles stop growing at 135%, which was the owner's decision after the first walk.
+
+I read the first 90 screens of each article, which is between a quarter and two thirds of it. The rest of them was read at 135% in the second and third walks, on larger devices and with older pages. "Who Killed Aldous Finch?" and the experiments were not reached this time.
+
+- **The words inside some drawings stay small.** In "How Attention Works in a Transformer" the letters in figures 7, 8 and 10 are far smaller than the text around them: [figure 10](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51521562471/round-1/sec/091-attention-b-087.jpg). The page allows a pinch to enlarge it, and I have not tried that here.
+- **The AI-Future Canon is set smaller than the other articles.** Its paragraphs are clearly smaller than an essay's at the same setting: [the Canon](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51521562471/round-1/sec/098-canon-b-001.jpg), [an essay](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51521562471/round-1/seb/006-feel-b-002.jpg).
+
+### One fault that every reader sees
+
+**The arrow on "Find on Amazon" is a blue emoji.** On a book's card in The AI-Future Canon, the arrow after the words shows as a blue picture button. The rest of the card is black and grey. Apple's devices draw that character as an emoji unless the page asks for the plain form (`&#8599;` followed by `&#xFE0E;`). The website's page has the same character, so the cure belongs there. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51515328846/round-2/pro/014-book-open.jpg)
