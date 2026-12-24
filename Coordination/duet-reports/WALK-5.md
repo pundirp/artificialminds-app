@@ -1,6 +1,6 @@
 # Walk 5, for brief 5: the things nobody had checked before submission
 
-**This report is being built part by part.** The verdict goes here when the last part is done. Finished so far: part 2 (privacy) and part 3 (VoiceOver and the largest text). Parts 1 and 4 are running or in the queue for the Macs. Part 5 waits for the Mac as well, now that h14 is on `main`.
+**This report is being built part by part.** The verdict goes here when the last part is done. Finished so far: part 1 (an update over build 26), part 2 (privacy) and part 3 (VoiceOver and the largest text). Part 4 (the dead tap) and part 5 (the new Menu, now on `main`) are in the queue for the Mac.
 
 ## For Pundir's ten minutes with a real iPhone
 
@@ -11,6 +11,39 @@
 5. **A slider by VoiceOver.** In experiment 5, move to the red line and swipe up with one finger. The line should move and its new place should be spoken.
 6. **After the share panel.** Open Share with VoiceOver and close it. VoiceOver should stand on the Share button again.
 7. **Send a message.** Tap the row in Settings and see that Safari opens with the form, and not the app again.
+
+## Part 1. An update over an older build
+
+I installed the app from `2a37bc87` (build 26), used it like a reader, and installed a newer build over it without deleting anything. The iPhone SE went to build 32 (`ae3e337`), and the iPhone 17 Pro went to `main` with the newer website pages (`13c8a33`, h12). The reader on build 26 had read a part of two articles, kept the gallery, saved a picture, chosen the largest text and added the widget. Each step was checked twice: on the screen and in the app's own files, which name the installed build. The run is 51522795406, rounds 3 and 4.
+
+**Everything that a reader made on build 26 survives, with one exception: a reading place can be lost when the article itself has changed.**
+
+| What | iPhone SE, 26 to 32 | iPhone 17 Pro, 26 to h12 |
+|---|---|---|
+| Reading place in A Likely Story | kept | [kept](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51522795406/round-4/pro/015-b-likely-2-open.jpg) |
+| Reading place in the law article | [kept](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51522795406/round-4/se/014-b-strip-open-2.jpg) | **lost**: the article opens [at its top](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51522795406/round-4/pro/014-b-strip-open-2.jpg) |
+| Home's "Continue reading" strip | kept, with the right article and line | [kept](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51522795406/round-4/pro/013-b-strip-2.jpg), and it still shows the old progress |
+| Text size | kept at 135% | [kept at 135%](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51522795406/round-4/pro/019-b-settings-2.jpg) |
+| The gallery, kept for offline | kept, 44 MB, and it opens with no connection | [kept](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51522795406/round-4/pro/033-c-gallery-2-002.jpg), and it opens with no connection |
+| The note that a picture was saved to Photos | kept: a second save asks first | [kept](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51522795406/round-4/pro/023-b-2-save.jpg) |
+| The widget | still on the Home Screen | [still there, with today's picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51522795406/round-4/pro/027-b-2-widget.jpg) |
+
+**What a returning reader sees first.** Someone who left the app on Home comes back to Home, with nothing new to read or close. Someone who left it inside an article comes back into that article. Its opening picture and title stand for about a second, and then the page fades to the place where the reader stopped: [first](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51522795406/round-4/se/002-b-first-open-2-b01.jpg), [then](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51522795406/round-4/se/006-b-first-open-2-b05.jpg).
+
+### The lost place
+
+The law article opened at its top although Home's strip still said that about a fifth was read. It did so from the strip and from the Menu. The reader had stopped at the small heading "Tennessee".
+
+I found the cause in the code. When an article's file has changed, the app looks for the words where the reader stopped and takes the first element of the page that has them. In the law article the first "Tennessee" stands in the closed list of all 50 states, which has no position on the screen, so the page goes to its top. The function is `findBy` in [reader.js](https://raw.githubusercontent.com/pundirp/artificialminds-app/13c8a334bd64648d44b2bad1d535ddf3678d6ced/Contract/reader.js), near line 728. It has no check that the element can be seen, and the same file already has one, `seen`.
+
+The same rule can land a reader in the wrong section where a page repeats a short heading. "Folding a Protein, Folding a Shirt" has "The job" and "In use" once for each of its twelve networks, and all of them lead to the first. I counted this in the files and did not walk it.
+
+**What this means for the submission:** nothing for a first version, because a new reader has no older place. It will matter with the second version, and today for people who test through TestFlight.
+
+### What I could not see
+
+- On the iPhone SE the widget's square stays blank on the simulator, before and after the update. The same widget shows its picture on the iPhone 17 Pro. Earlier walks saw it on the SE as well, so I take this for the simulator.
+- The first open after the update had a connection. I did not try an update whose first open is offline.
 
 ## Part 2. What the app tells Apple about privacy, against the code
 
