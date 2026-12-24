@@ -86,7 +86,7 @@ jobs:
             python3 Testing/bad-gallery/server.py .vs/bad > /dev/null & BAD=$!; sleep 1
             export TEST_RUNNER_AM_FILM_PORT="$(cat .vs/port)" TEST_RUNNER_AM_BAD_GALLERY_PORT="$(cat .vs/bad)"
             perl -e 'alarm shift; exec @ARGV' "$(( T0 + 23 * 60 - $(date +%s) ))" xcodebuild test-without-building -project ArtificialMinds.xcodeproj \
-              -scheme ArtificialMinds -destination "id=$SIM" -derivedDataPath "$PWD/DerivedData" -resultBundlePath "$PWD/.vs/t.xcresult" "${SEL[@]}" > .vs/t.log 2>&1 < /dev/null
+              -scheme ArtificialMinds -destination "id=$SIM" -derivedDataPath "$PWD/DerivedData" -resultBundlePath "$PWD/.vs/t.xcresult" "${SEL[@]}" -test-iterations 4 > .vs/t.log 2>&1 < /dev/null
             rc=$?; echo "VS tests rc=$rc, $(( $(date +%s) - T0 )) s"
             { grep -E "^[A-Z]{2,4}\||^FINGER |^Test Case .*(passed|failed|skipped)|: error: |Executed [0-9]+ test|Restarting after" .vs/t.log || true; } | cut -c1-700 | python3 -u Tests/gate/scrub.py | tee vs-out/tests.txt
             mkdir -p .vs/att; xcrun xcresulttool export attachments --path .vs/t.xcresult --output-path .vs/att > /dev/null

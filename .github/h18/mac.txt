@@ -1,5 +1,3 @@
-# run 4: with h15 in; and one test of an unreadable picture on the iPad, on main's app and here
-se | new | iPhone SE (3rd generation) | SpokenTests SearchTests ViewerLayoutTests PanelsTests
-ipad | new | iPad Pro 13-inch (M5) | SpokenTests SearchTests ViewerLayoutTests PanelsTests
-ipad-bad-main | old | iPad Pro 13-inch (M5) | GalleryFailureTests
-ipad-bad-mine | new | iPad Pro 13-inch (M5) | GalleryFailureTests
+# run 5: the viewer test that the clock cut, and the unreadable picture four times on main's app and here
+mine | new | iPad Pro 13-inch (M5) | ViewerLayoutTests/testZoomAndPull GalleryFailureTests/testConfirmedBadPictureAfterClosingViewer
+main | old | iPad Pro 13-inch (M5) | GalleryFailureTests/testConfirmedBadPictureAfterClosingViewer
