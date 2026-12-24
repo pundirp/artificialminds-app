@@ -19,6 +19,9 @@ struct MenuCards: View {
     var select: (URL) -> Void
 
     @AccessibilityFocusState private var spoken: String?
+    /// Where Load more stood: its point still presses down there for a moment while the new cards come in.
+    @State private var foot: CGFloat = 0
+    @State private var pressing: Date?
 
     var body: some View {
         let look = MenuCardLook(width: width, size: size, titles: pages.map(\.title))
@@ -40,16 +43,25 @@ struct MenuCards: View {
                     }.fixedSize(horizontal: false, vertical: true)
                 }
             }
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { if !all { foot = $0 } }
             if shown.count < pages.count {
                 LoadMore(rem: look.rem) {
                     drag.tap {
                         all = true
+                        if !InkPlay.still {
+                            pressing = Date()
+                            InkPlay.note(InkMotion.down.rawValue, InkMotion.down.milliseconds)
+                            DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(InkMotion.down.milliseconds)) { pressing = nil }
+                        }
                         // VoiceOver goes on at the first new card, as the website's focus does.
                         let new = pages.indices.first { !first.contains($0) }.map { pages[$0].id }
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { spoken = new }
                     }
                 }
             }
+        }
+        .overlay(alignment: .top) {
+            if let pressing { LoadMore.Pressing(rem: look.rem, began: pressing).offset(y: foot) }
         }
     }
 
@@ -93,6 +105,7 @@ struct MenuCards: View {
             }
             .compositingGroup()
             .clipShape(RoundedRectangle(cornerRadius: SiteCard.tileCorner))
+            .overlay(alignment: .topTrailing) { if active { FoldedCorner() } }
             .accessibilityHidden(true)
     }
 
@@ -124,20 +137,43 @@ private struct LoadMore: View {
             .accessibilityIdentifier("menu-more")
     }
 
+    /// The same line with its chevron alone, which presses down, flattens and springs back, and is gone by the end. The cards
+    /// are there already and take every tap.
+    struct Pressing: View {
+        var rem: CGFloat
+        var began: Date
+        var body: some View {
+            TimelineView(.animation) { now in
+                Button {} label: { Text(Words.loadMore) }
+                    .buttonStyle(Look(letter: rem * 0.82, moment: now.date.timeIntervalSince(began) * 1000 / Double(InkMotion.down.milliseconds)))
+            }
+            .frame(maxWidth: .infinity)
+            .allowsHitTesting(false).accessibilityHidden(true)
+        }
+    }
+
     private struct Look: ButtonStyle {
         var letter: CGFloat
+        /// Set after the tap: how far the chevron is in its motion, from 0 to 1.
+        var moment: Double?
         /// How much larger than usual the reader's text is.
         @ScaledMetric(relativeTo: .body) private var scale: CGFloat = 1
 
         func makeBody(configuration: Configuration) -> some View {
             let em = letter * scale
+            // It starts from where the finger held it.
+            let held = moment.map { $0 < 0.38 ? 1 : max(0, Ease.press($0)) } ?? (configuration.isPressed && !InkPlay.still ? 1 : 0)
+            let flat = moment.map { min(1, max(0, $0)) }.map(Ease.press) ?? 0
+            let _ = moment.map { _ in InkPlay.drawn += 1 }
             HStack(spacing: 0.4 * em) {
-                configuration.label.font(Theme.serif(letter).lowercaseSmallCaps()).tracking(0.06 * em)
+                configuration.label.font(Theme.serif(letter).lowercaseSmallCaps()).tracking(0.06 * em).opacity(moment == nil ? 1 : 0)
                 Chevron().stroke(style: StrokeStyle(lineWidth: 0.75 * em * 1.8 / 24, lineCap: .round, lineJoin: .round))
                     .frame(width: 0.75 * em, height: 0.75 * em)
-                    .offset(y: configuration.isPressed ? 3 : 1)
+                    .scaleEffect(x: 1 + 0.1 * flat, y: 1 - 0.22 * flat)
+                    .offset(y: 1 + 2 * held)
             }
-            .foregroundStyle(configuration.isPressed ? Theme.ink : Theme.grey)
+            .opacity(1 - Ease.rise(moment ?? 0, 0.7, 1))
+            .foregroundStyle(configuration.isPressed || moment != nil ? Theme.ink : Theme.grey)
             .padding(.horizontal, 12)
             .frame(minHeight: 44).contentShape(Rectangle())
         }

@@ -350,6 +350,8 @@ struct ShareRow: View {
     var size: CGFloat = 0.92
     var drop: CGFloat = 0
     var turned: Double = 0
+    /// Goes up with a tap, for an icon that moves.
+    var plays = 0
     var status: String?
     var action: (CGRect) -> Void
     @State private var frame = CGRect.zero
@@ -360,7 +362,7 @@ struct ShareRow: View {
             HStack(spacing: 0) {
                 Button { action(frame) } label: {
                     HStack(spacing: 0.8 * rem) {
-                        InkIcon(icon, size: 24).rotationEffect(.degrees(turned)).frame(width: 28, height: 28).accessibilityHidden(true)
+                        MovingInk(icon, size: 24, plays: plays).rotationEffect(.degrees(turned)).frame(width: 28, height: 28).accessibilityHidden(true)
                         Text(title).font(Theme.serif(size * rem)).multilineTextAlignment(.leading).offset(y: drop * rem)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }

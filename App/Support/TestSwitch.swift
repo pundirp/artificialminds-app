@@ -26,6 +26,8 @@ enum TestSwitch {
     /// A bare system tab view with the app's four tab names and nothing else: what the system itself does with them at
     /// a large text size (blind B-16: Experiments behind a chevron at XXXL and AX3 on the iPad mini).
     static let plainTabs = has("-uiTestingPlainTabs")
+    /// The icons behave as with the system's Reduce Motion, which a test cannot switch on (MovingInk).
+    static let still = has("-uiTestingReduceMotion")
     /// Pictures from the network answer only after 20 s (step 4, F21: the viewer must not wait blank for them).
     static let picturesSlow = has("-uiTestingPicturesSlow")
     /// Step 6, F3 (iPads): `-uiTestingCutAt 25 -uiTestingCutFor 40`: every request fails as with no connection from 25 s
@@ -97,6 +99,7 @@ enum TestSwitch {
     static let forgetPlace = false
     static let siteDown = false
     static let plainTabs = false
+    static let still = false
     static let picturesSlow = false
     static let a28CapContinue = false
     static let drawTrace = false

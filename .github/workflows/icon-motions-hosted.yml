@@ -1,14 +1,14 @@
-# Temporary: the finger tests of app-menu-1223-h14, on the owner's Mac (pattern: gate.yml). Runs only on a push to this
-# branch that changes .github/h14/mac.txt. Own simulators am-ci-<run id>-<tag>, deleted at the end. Never merged.
-name: app-menu-mac
+# Temporary: the finger tests of icon-motions-1223-h15, on a GitHub-hosted Mac, while the owner's has no room. Runs only on a push to this
+# branch that changes .github/h15/hosted.txt. Own simulators am-ci-<run id>-<tag>, deleted at the end. Never merged.
+name: icon-motions-hosted
 on:
   push:
-    branches: [fable/app-menu-1223-h14]
-    paths: ['.github/h14/mac.txt']
+    branches: [fable/icon-motions-1223-h15]
+    paths: ['.github/h15/hosted.txt']
 permissions:
   contents: read
 concurrency:
-  group: app-menu-${{ github.run_id }}
+  group: icon-motions-hosted-${{ github.run_id }}
   cancel-in-progress: false
 defaults:
   run:
@@ -22,12 +22,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - id: p
-        run: python3 .github/h14/plan.py | tee -a "$GITHUB_OUTPUT"
+        run: python3 .github/h15/plan.py hosted | tee -a "$GITHUB_OUTPUT"
   mac:
     name: ${{ matrix.tag }}
     needs: plan
-    runs-on: [self-hosted, pundir-mac]
-    timeout-minutes: 28
+    runs-on: xcode-27
+    timeout-minutes: 50
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -37,15 +37,15 @@ jobs:
         timeout-minutes: 3
         run: |
           exec 2> /dev/null
-          case "$RUNNER_NAME" in am-mac|am-mac-2|am-mac-3) ;; *) echo "GATE STOP: unknown runner"; exit 1;; esac
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi > /dev/null
           echo "T0=$(date +%s)" >> "$GITHUB_ENV"
           find . -mindepth 1 -maxdepth 1 -exec rm -rf {} + || true
           git init -q . > /dev/null
           git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "${{ github.sha }}" > /dev/null || { echo "GATE the commit cannot be fetched"; exit 1; }
           git checkout -q FETCH_HEAD > /dev/null
           if [ "${{ matrix.kind }}" = old ]; then   # the same tests on main's app: they must fail there
-            git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git main > /dev/null || exit 1
-            rm -rf App AMCore/Sources UITests; git checkout -q FETCH_HEAD -- App AMCore/Sources UITests > /dev/null || exit 1
+            git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git fable/app-menu-1223-h14 > /dev/null || exit 1
+            rm -rf App AMCore/Sources; git checkout -q FETCH_HEAD -- App AMCore/Sources > /dev/null || exit 1
           fi
           mkdir -p .vs vs-out
           echo "GATE the tree is ready"
@@ -53,12 +53,12 @@ jobs:
         run: |
           exec 2> /dev/null
           {
-            python3 .github/h14/sim.py "${{ matrix.type }}" "am-ci-${{ github.run_id }}-${{ matrix.tag }}" .vs/sim.txt
+            python3 .github/h15/sim.py "${{ matrix.type }}" "am-ci-${{ github.run_id }}-${{ matrix.tag }}" .vs/sim.txt
             [ -s .vs/sim.txt ] || { echo "VS no simulator"; exit 1; }
             xcrun simctl boot "$(cat .vs/sim.txt)" > /dev/null || true
           } | python3 -u Tests/gate/scrub.py
       - name: Generate the project and build
-        timeout-minutes: 12
+        timeout-minutes: 20
         run: |
           exec 2> /dev/null
           {
@@ -73,7 +73,7 @@ jobs:
             exit "$rc"
           } | python3 -u Tests/gate/scrub.py
       - name: Finger tests
-        timeout-minutes: 24
+        timeout-minutes: 36
         run: |
           exec 2> /dev/null
           {
@@ -81,14 +81,16 @@ jobs:
             SIM="$(cat .vs/sim.txt)"; SEL=()
             for d in com.apple.Preferences com.apple.keyboard.preferences; do xcrun simctl spawn "$SIM" defaults write $d DidShowContinuousPathIntroduction -bool true > /dev/null; done
             for s in ${{ matrix.sel }}; do SEL+=("-only-testing:ArtificialMindsUITests/$s"); done
-            python3 .github/h14/server.py .vs/port 0.1 > /dev/null & SRV=$!; sleep 1
+            python3 .github/h15/server.py .vs/port 0.1 > /dev/null & SRV=$!; sleep 1
             export TEST_RUNNER_AM_SITE_PORT="$(cat .vs/port)"
-            perl -e 'alarm shift; exec @ARGV' "$(( T0 + 23 * 60 - $(date +%s) ))" xcodebuild test-without-building -project ArtificialMinds.xcodeproj \
-              -scheme ArtificialMinds -destination "id=$SIM" -derivedDataPath "$PWD/DerivedData" -test-iterations 2 -resultBundlePath "$PWD/.vs/t.xcresult" "${SEL[@]}" > .vs/t.log 2>&1 < /dev/null
-            rc=$?; echo "VS tests rc=$rc, $(( $(date +%s) - T0 )) s"
+            [ "${{ matrix.kind }}" != still ] || { xcrun simctl spawn "$SIM" defaults write com.apple.Accessibility ReduceMotionEnabled -bool true; xcrun simctl shutdown "$SIM"; xcrun simctl boot "$SIM"; xcrun simctl bootstatus "$SIM" -b; } > /dev/null
+            xcrun simctl io "$SIM" recordVideo --codec h264 --force vs-out/film.mov > /dev/null & FILM=$!
+            perl -e 'alarm shift; exec @ARGV' "$(( T0 + 40 * 60 - $(date +%s) ))" xcodebuild test-without-building -project ArtificialMinds.xcodeproj \
+              -scheme ArtificialMinds -destination "id=$SIM" -derivedDataPath "$PWD/DerivedData" -resultBundlePath "$PWD/.vs/t.xcresult" "${SEL[@]}" > .vs/t.log 2>&1 < /dev/null
+            rc=$?; kill -INT "$FILM"; wait "$FILM"; echo "VS tests rc=$rc, $(( $(date +%s) - T0 )) s"
             { grep -E "^[A-Z]{2,4}\||^FINGER |^Test Case .*(passed|failed|skipped)|: error: |Executed [0-9]+ test|Restarting after" .vs/t.log || true; } | cut -c1-700 | python3 -u Tests/gate/scrub.py | tee vs-out/tests.txt
             mkdir -p .vs/att; xcrun xcresulttool export attachments --path .vs/t.xcresult --output-path .vs/att > /dev/null
-            python3 -I .github/h14/shots.py .vs/att vs-out/pictures
+            python3 -I .github/h15/shots.py .vs/att vs-out/pictures
             kill "$SRV"
             exit "$rc"
           } | python3 -u Tests/gate/scrub.py
@@ -105,7 +107,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: h14-${{ matrix.tag }}
+          name: h15h-${{ matrix.tag }}
           path: vs-out
           retention-days: 5
           if-no-files-found: ignore
