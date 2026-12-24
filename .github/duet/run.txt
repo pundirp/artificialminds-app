@@ -1,7 +1,7 @@
-Every article opened, its first screens, its end and its last line, on GitHub's own Mac
+Every article opened, its first screens, its end and its last line, on the owner's Mac
 app: main 68d666d
 devices: se pro
 commit: 68d666d5b910c9c3fd2f97b4d49acf33a1e335c1
 site: a1e2cf5af37b7f71b3fc4ad3e52978e05adba8d3
 wait: 5
-where: hosted
+where: mac
