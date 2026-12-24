@@ -157,6 +157,14 @@ final class ReaderLayerFixTests: XCTestCase {
         file.tap()
         let mine = web.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'blue sky'")).firstMatch
         XCTAssertTrue(mine.waitForExistence(timeout: 6))
+        // Since 23 December 2026 the page asks a question before it goes on.
+        XCTAssertTrue(web.staticTexts["Did you find the one doing the looking?"].firstMatch.waitForExistence(timeout: 8), "the question")
+        for name in ["Yes", "No", "Skip"] { XCTAssertTrue(web.buttons[name].firstMatch.exists, "the answer \(name)") }
+        let unsure = web.buttons["I'm not sure"].firstMatch
+        for _ in 0..<4 where !(unsure.exists && unsure.isHittable) { app.swipeUp(velocity: .slow) }
+        shot("mirror-question")
+        unsure.tap()
+        XCTAssertTrue(web.staticTexts.matching(NSPredicate(format: "label CONTAINS 'I find only more describing'")).firstMatch.waitForExistence(timeout: 8), "report 2 comes after the answer")
         app.swipeUp()
         sleep(1)
         shot("mirror-swiped")

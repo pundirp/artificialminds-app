@@ -70,6 +70,8 @@ plant("a-wide-table", "layout-widths", "A table on About is wider than a phone, 
 plant("page-takes-the-room-under-the-bar", "layout-widths", "The site's white paper takes the room under the bar, so every essay begins behind it: found on 23 December",
       ("Contract/reader.css", "html { padding-top: var(--am-top, 0px) !important; padding-bottom: var(--am-bottom, 0px) !important; }",
        'body::before { content: ""; display: block; height: var(--am-top, 0px); }'), says="behind the app's bar")
+plant("drawing-fills-the-ipad", "layout-widths", "At Extra large on an iPad a drawing takes the whole width, its letters twice as large as the caption",
+      ("Contract/reader.css", "html[data-am-large] figure svg.ff { max-inline-size: min(100%, calc(var(--ff-w) * 1rem)); }", ""), says="larger than its caption")
 plant("extra-large-breaks-a-row", "layout-text-sizes", "At Extra large a row of buttons grows past the side",
       ("page:about/about.html", "</main>", '<p style="white-space:nowrap;width:max-content">A row of words that does not wrap at all when the letters grow to Extra large on a small phone</p></main>'),
       says="about")

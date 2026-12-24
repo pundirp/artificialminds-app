@@ -160,5 +160,8 @@ html[data-am-large] th { overflow-wrap: normal; }
 html[data-am-large] figure :is(svg[viewBox], img, video, canvas) {
   max-inline-size: 100%;
 }
+/* The essay on feeling: the site draws its Figures 1 to 5 as SVG since 23 December 2026 and holds each at a width of its
+   own, by which it sizes the lettering. At the full width of an iPad the letters stood twice as large as the captions. */
+html[data-am-large] figure svg.ff { max-inline-size: min(100%, calc(var(--ff-w) * 1rem)); }
 
 html[data-am-large] .portraits .portrait figcaption { white-space: normal; }
