@@ -1,9 +1,9 @@
 /// How many pixels a picture may have when the widget hands it to the system.
 ///
 /// WidgetKit refuses a picture whose area is over a limit, and the refusal takes the whole timeline with it, all seven
-/// days. Its log named the limit twice (Duet's fifth walk, 24 December 2026): 642.4 x 584 pixels for the small widget on
-/// iPhone SE and 620.4 x 564 on iPad mini. That is 2.2 times the widget's own width by twice its height in pixels, so the
-/// limit follows the widget's size, and so does the rule here: a new screen or widget size needs no new number.
+/// days. Its log names the limit (24 December 2026, iOS 27.3): 642.4 x 584 pixels for the small widget on iPhone SE,
+/// 620.4 x 564 on iPad mini, 1344.2 x 1222 for the large one there. Each is 2.2 times the widget's own width by twice its
+/// height in pixels, so the limit follows the widget's size, and so does the rule here: a new screen needs no new number.
 public enum WidgetPicture {
     /// The system's limit, as a share of the widget's own area in pixels.
     static let systemShare = 2.2 * 2.0

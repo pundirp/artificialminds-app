@@ -4,18 +4,17 @@ import XCTest
 /// No picture that the widget hands to the system may be over the system's limit, or the whole week stays a grey square,
 /// as it did on iPhone SE and iPad mini (Duet's fifth walk, 24 December 2026).
 final class WidgetPictureTests: XCTestCase {
-    /// The two limits that the system wrote in its log, in pixels. They are measured, and not worked out by the rule.
+    /// The widget's sizes in points on the two smallest screens, and the limit in pixels that the system wrote in its own
+    /// log when it was handed a picture far too large (simulators with iOS 27.3, run 51590553235). They are measured, and
+    /// not worked out by the rule. The log did not name the large one's limit on iPhone SE: the medium one's stands in.
     static let limitOnSE = 375_161.6, limitOnMini = 349_905.6
-
-    /// The widget's sizes in points on the smallest screens. `limit` is the measured one of the small widget. The medium
-    /// and the large one have a larger limit, and stay under the small one's share of their own area.
     static let widgets: [(name: String, w: Double, h: Double, limit: Double)] = [
         ("small on iPad mini", 141, 141, limitOnMini),
-        ("medium on iPad mini", 305.5, 141, limitOnMini * 305.5 / 141),
-        ("large on iPad mini", 305.5, 305.5, limitOnMini * (305.5 * 305.5) / (141 * 141)),
-        ("small on iPhone SE", 148, 148, limitOnSE),
-        ("medium on iPhone SE", 321, 148, limitOnSE * 321 / 148),
-        ("large on iPhone SE", 321, 324, limitOnSE * (321 * 324) / (148 * 148)),
+        ("medium on iPad mini", 305.5, 141, 758_128.8),
+        ("large on iPad mini", 305.5, 305.5, 1_642_612.4),
+        ("small on iPhone SE", 146, 146, limitOnSE),
+        ("medium on iPhone SE", 319, 146, 819_702.4),
+        ("large on iPhone SE", 319, 318, 819_702.4),
     ]
 
     /// Every bundled picture: the small copy as its file is, and the original that stands in when no small copy is kept.
@@ -63,7 +62,8 @@ final class WidgetPictureTests: XCTestCase {
         }
     }
 
-    /// The cut costs no sharpness: a picture has a pixel for each one the screen shows, or all that its file has.
+    /// The cut costs no sharpness: a picture has a pixel for each one the screen shows, or all that its file has. A large
+    /// original that stands in for a missing small copy may have fewer, when it uses all that the memory allows.
     func testTheCutStaysSharp() throws {
         for p in try bundled() {
             for box in Self.widgets {
@@ -73,6 +73,7 @@ final class WidgetPictureTests: XCTestCase {
                 if case .fill = WidgetFit.fit(pictureWidth: Double(p.w), pictureHeight: Double(p.h), boxWidth: box.w, boxHeight: box.h) { fill = true } else { fill = false }
                 let across = box.w * 2 / Double(p.w), down = box.h * 2 / Double(p.h)
                 let needed = (fill ? max(across, down) : min(across, down)) * Double(p.w)
+                if p.id.hasSuffix(", original"), Double(c.w * c.h) > 0.98 * WidgetPicture.most { continue }
                 XCTAssertGreaterThanOrEqual(Double(c.w) + 1, min(needed, Double(p.w)), "\(p.id) in the \(box.name) widget")
             }
         }
@@ -83,7 +84,7 @@ final class WidgetPictureTests: XCTestCase {
         let days = Array(0..<7)
         for bad in days {
             for unreadable in [true, false] {
-                let week = WidgetPicture.week(days, boxWidth: 148, boxHeight: 148) { d -> WidgetPicture.Read<Int>? in
+                let week = WidgetPicture.week(days, boxWidth: 146, boxHeight: 146) { d -> WidgetPicture.Read<Int>? in
                     if d == bad { return unreadable ? nil : .init(d, width: 560, height: 700) }
                     return .init(d, width: 500, height: 625)
                 }
@@ -95,7 +96,7 @@ final class WidgetPictureTests: XCTestCase {
     }
 
     func testAPictureOverTheMeasuredLimitIsNeverHandedOver() {
-        XCTAssertFalse(WidgetPicture.isAccepted(pixelWidth: 560, pixelHeight: 700, boxWidth: 148, boxHeight: 148))
+        XCTAssertFalse(WidgetPicture.isAccepted(pixelWidth: 560, pixelHeight: 700, boxWidth: 146, boxHeight: 146))
         XCTAssertFalse(WidgetPicture.isAccepted(pixelWidth: 560, pixelHeight: 700, boxWidth: 141, boxHeight: 141))
         XCTAssertFalse(WidgetPicture.isAccepted(pixelWidth: 0, pixelHeight: 0, boxWidth: 141, boxHeight: 141))
         XCTAssertTrue(WidgetPicture.isAccepted(pixelWidth: 500, pixelHeight: 625, boxWidth: 141, boxHeight: 141))
