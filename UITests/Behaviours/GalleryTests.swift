@@ -69,6 +69,16 @@ final class GalleryTests: FingerCase {
         return line.minX + CGFloat(a + b + 1) / 2
     }
 
+    /// The middle of the white grip, by its dark dots, when it stands within a few points of `x`.
+    private func restingGrip(on line: CGRect, near x: CGFloat, in shot: UIImage) -> CGFloat? {
+        let part = line.insetBy(dx: line.width / 2 - 13, dy: line.height / 2 - 5).offsetBy(dx: x - line.midX, dy: 0).integral
+        let rows = points(part, in: shot)
+        guard let first = rows.first else { return nil }
+        let dark = first.indices.filter { c in rows.contains { $0[c] < 150 } }
+        guard let a = dark.first, let b = dark.last, b - a >= 9, b - a <= 16 else { return nil }
+        return part.minX + CGFloat(a + b + 1) / 2
+    }
+
     /// A finger takes the grip through the collection: the grip stays under it, the large picture stays as it is, a small
     /// picture stands over the finger, and the viewer moves once, when the finger lifts. A press on the grip changes nothing.
     func testTheGripGoesThroughTheCollection() {
@@ -105,8 +115,7 @@ final class GalleryTests: FingerCase {
         settledLook(window, most: 2)
         let rest = XCUIScreen.main.screenshot().image
         XCTAssertNil(heldGrip(on: line, in: rest), "the grip is white again")
-        func grey(_ number: Int, _ shot: UIImage) -> Look { look(line.insetBy(dx: line.width / 2 - 14, dy: 13).offsetBy(dx: place(number) - line.midX, dy: 0), in: shot) }
-        XCTAssertLessThan(grey(goal, rest).differs(from: grey(n, film[0])), 0.15, "the grip rests at picture \(goal)")
+        XCTAssertEqual(restingGrip(on: line, near: place(goal), in: rest) ?? 0, place(goal), accuracy: 1.5, "the grip rests at picture \(goal)")
         // Over the line, from the grip to the window's edge: the lift never throws the grip that way.
         let beyond = CGRect(x: place(goal) + 34, y: line.midY - 10, width: window.maxX - place(goal) - 34, height: 6)
         for shot in film { XCTAssertLessThan(look(beyond, in: shot).differs(from: look(beyond, in: film[0])), Self.sameLook, "the grip goes no further than the finger, also as it lifts") }
@@ -134,8 +143,7 @@ final class GalleryTests: FingerCase {
             XCTAssertTrue(held.contains { $0.map { abs($0 - place(80)) < 2 } ?? false }, "the finger had the grip at picture 80")
             XCTAssertNil(held.last ?? nil, "the grip is let go")
             XCTAssertEqual(placeInCollection(), n, "a drag that is taken away changes nothing")
-            let home = CGRect(x: place(n) - 12, y: line.midY - 8, width: 24, height: 16)
-            XCTAssertLessThan(look(home, in: film[film.count - 1]).differs(from: look(home, in: film[0])), 0.02, "the grip is back at picture \(n)")
+            XCTAssertEqual(restingGrip(on: line, near: place(n), in: film[film.count - 1]) ?? 0, place(n), accuracy: 1.5, "the grip is back at picture \(n)")
             let picture = frame.divided(atDistance: frame.height * 0.6, from: .minYEdge).slice
             for shot in film { XCTAssertLessThan(look(picture, in: shot).differs(from: look(picture, in: film[0])), Self.sameLook, "the large picture stays") }
         }

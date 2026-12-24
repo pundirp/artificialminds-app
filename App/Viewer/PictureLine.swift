@@ -188,6 +188,7 @@ private struct Grip: View {
             .frame(width: 34, height: 22)
             .shadow(color: Theme.ink.opacity(held ? 0.22 : 0.12), radius: held ? 3 : 1, y: held ? 2 : 1)
             .shadow(color: Theme.ink.opacity(held ? 0 : 0.07), radius: 3.5, y: 3)
+            .animation(nil, value: held)       // white the moment it is let go: only its way to a new place takes time
             .overlay(alignment: .leading) { point.opacity(travels && !first ? 1 : 0).offset(x: -10) }
             .overlay(alignment: .trailing) { point.rotationEffect(.degrees(180)).opacity(travels && !last ? 1 : 0).offset(x: 10) }
             .animation(Calm.on ? nil : .easeOut(duration: 0.2), value: travels)
