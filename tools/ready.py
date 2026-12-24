@@ -11,6 +11,10 @@ tested is the commit that main becomes. A new merge commit made afterwards is re
 Both steps print the "looser than main" list: every test, check, row and limit that the branch weakened
 (Tests/pipeline/looser.py). When it is not empty, a second agent who did not write the branch reads each line, and
 --read-by puts that agent's name into the merge commit. Without a name `prepare` prints the list and makes nothing.
+One rule on force: a branch ready/<name> is a scratch pointer, and `prepare` may put a newer commit in its place. Nothing
+else is ever forced, main least of all. The line for it names that one branch and the commit it holds now, so a push that
+somebody else made in between is not lost. A ready branch whose commit is in main already stays: it shows what was merged.
+
 A loss that was accepted until a day (Tests/pipeline/accepted-losses.json) is printed above the list once that day has
 passed. It stops nothing.
 
@@ -149,9 +153,33 @@ def look_up(branch):
             "holds_branch": not newest or holds(head, newest), "message": git("log", "-1", "--format=%B", head)}
 
 
+def in_main(commit, main):
+    """Whether main holds this commit already."""
+    def asked():
+        return subprocess.run(["git", "merge-base", "--is-ancestor", commit, main], cwd=ROOT, capture_output=True).returncode
+    if asked() and git("rev-parse", "--is-shallow-repository") == "true":           # a shallow copy may miss it
+        git("fetch", "-q", "--filter=tree:0", "--unshallow", "origin", main, commit)
+    answer = asked()
+    if answer not in (0, 1):
+        raise Unknown(f"git could not say whether main holds {commit[:8]}")
+    return answer == 0
+
+
+def push_line(commit, name, old):
+    """The line that puts the commit on ready/<name>. `old` is what stands there now, or "". Nothing else is ever forced."""
+    ref = f"refs/heads/{name}"
+    assert name.startswith("ready/") and len(name) > len("ready/"), name
+    return "git push " + (f"--force-with-lease={ref}:{old} " if old else "") + f"origin {commit}:{ref}"
+
+
 def prepare(branch, reader, trees=None):
     """(whether the commit was made, the lines to print)"""
-    fetch("main", branch)
+    name = ready_name(branch)
+    old = there(name)
+    fetch("main", branch, *[name] * bool(old))
+    if old and in_main(old, git("rev-parse", "refs/remotes/origin/main")):
+        return False, [f"NOT PREPARED: {name} holds {old[:8]}, which is in main already. It shows what was merged and stays. "
+                       "Give the branch another name and prepare that"]
     main, head = git("rev-parse", "refs/remotes/origin/main"), git("rev-parse", f"refs/remotes/origin/{branch}")
     if subprocess.run(["git", "merge-base", main, head], cwd=ROOT, capture_output=True).returncode:       # a shallow copy
         git("fetch", "-q", "--filter=blob:none", "--unshallow", "origin", main, head)
@@ -167,9 +195,9 @@ def prepare(branch, reader, trees=None):
     message = f"Merge {branch}\n\nmain {main[:8]} and {head[:8]}, made by tools/ready.py.\n" + (f"Looser: {len(made)}, read by {reader}\n" if made else "Nothing made looser.\n")
     who = [] if git("config", "--default", "", "user.email") else ["-c", "user.name=Claude", "-c", "user.email=noreply@anthropic.com"]
     commit = git(*who, "commit-tree", tree, "-p", main, "-p", head, "-m", message)
-    name = ready_name(branch)
     return True, [f"PREPARED: {commit[:8]}, main {main[:8]} plus {branch} {head[:8]}"] + list_lines(made, main) + [
-        "", "Push it, and both checks start on it:", f"  git push -f origin {commit}:refs/heads/{name}",
+        "", "Push it, and both checks start on it:" if not old else f"Push it, and both checks start on it. It takes the place of {old[:8]}, which is not in main:",
+        "  " + push_line(commit, name, old),
         "", f"When they have ended: python3 tools/ready.py check {branch}"]
 
 

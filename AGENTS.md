@@ -9,6 +9,7 @@ Before you push
 Into main, from a checkout of main. main takes a commit only when a push made both of its checks green
 - `python3 tools/ready.py prepare <branch>`, push the line it prints, wait for both checks on ready/<name>.
 - `python3 tools/ready.py check <branch>`. At READY, push the line it prints: main becomes the tested commit.
+- Never force a push. One exception: the line that `prepare` prints for its own scratch branch ready/<name>, as it stands.
 - The owner's Mac is asleep: nothing merges until it wakes. Only the owner can lift the rule, in an emergency.
 
 Tests

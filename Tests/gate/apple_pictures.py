@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 
 def main(name):
     keep = os.path.join(ROOT, ".gate", "swiftpm")
-    p = subprocess.run(["swift", "test", "--filter", name, "--cache-path", keep + "/cache", "--config-path", keep + "/config",
+    p = subprocess.run(["nice", "-n", "10", "swift", "test", "--filter", name, "--cache-path", keep + "/cache", "--config-path", keep + "/config",
                         "--security-path", keep + "/security"], cwd=os.path.join(ROOT, "AMCore"), stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     lines = p.stdout.decode("utf-8", "replace").splitlines()
     said = [x.strip() for x in lines if re.match(r"Test Case .* (passed|failed|skipped)", x) or "error:" in x]
