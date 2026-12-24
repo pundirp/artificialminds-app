@@ -1,5 +1,5 @@
-Brief 4: the articles not yet read whole
+Brief 4: the articles not yet read whole, and a turn with the keyboard up
 app: h10 (ae3e337), h12 (4d880b7) and h13 (699fdf4) on main bb6ff12
-devices: se ipad
+devices: se mini ipad
 site: 414f1fe437f0f0b823cc95776e52c6fdee67e967
 wait: 5
