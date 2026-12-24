@@ -1,0 +1,11 @@
+000 root [root] 3116 ms: at the tabs after 1 taps
+000 tap [menu] 1993 ms: tap 'Menu' id= [327,22 44x44]
+000 until [menu-to-2b] 997 ms: in sight after 0 swipes: '3, Artificial Minds and the Law' id=tile-2b [16,264 165x188]
+001 tap [law-f-open] 2313 ms: tap '3, Artificial Minds and the Law' id=tile-2b [16,264 165x188]
+077 walk [law-f] 256999 ms: stopped at 75 screens, the end not reached
+077 root [root] 8293 ms: at the tabs after 1 taps
+077 tap [menu] 1720 ms: tap 'Menu' id= [327,22 44x44]
+077 until [menu-to-8] 3552 ms: in sight after 2 swipes: '10, Your Order Is on the Truck' id=tile-8 [193,302 165x169]
+078 tap [truck-f-open] 1848 ms: tap '10, Your Order Is on the Truck' id=tile-8 [193,236 165x169]
+154 walk [truck-f] 284973 ms: stopped at 75 screens, the end not reached
+time is up

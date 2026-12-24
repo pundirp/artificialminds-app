@@ -1,0 +1,20 @@
+000 root [root] 9644 ms: at the tabs after 2 taps
+000 tap [menu] 2102 ms: tap 'Menu' id= [984,98 44x44]
+000 until [menu-to-5] 1353 ms: in sight after 0 swipes: '6, A Talking Machine of Your Own' id=tile-5 [618,610 172x191]
+001 tap [talking-f-open] 2345 ms: tap '6, A Talking Machine of Your Own' id=tile-5 [618,610 172x191]
+040 walk [talking-f] 106321 ms: end after 38 screens
+040 root [root] 5312 ms: at the tabs after 2 taps
+040 tap [menu] 1761 ms: tap 'Menu' id= [984,98 44x44]
+040 until [menu-to-6a] 754 ms: in sight after 0 swipes: '7, Who Killed Aldous Finch? A Transformer Explainer' id=tile-6a [242,817 172x210]
+041 tap [finch-f-open] 1926 ms: tap '7, Who Killed Aldous Finch? A Transformer Explainer' id=tile-6a [242,817 172x210]
+061 walk [finch-f] 47278 ms: end after 19 screens
+061 root [root] 4149 ms: at the tabs after 2 taps
+061 tap [menu] 1712 ms: tap 'Menu' id= [984,98 44x44]
+061 until [menu-to-6b] 686 ms: in sight after 0 swipes: '8, How Attention Works in a Transformer' id=tile-6b [430,817 172x210]
+062 tap [attention-f-open] 1968 ms: tap '8, How Attention Works in a Transformer' id=tile-6b [430,817 172x210]
+095 walk [attention-f] 86404 ms: end after 32 screens
+095 root [root] 5249 ms: at the tabs after 2 taps
+095 tap [menu] 1815 ms: tap 'Menu' id= [984,98 44x44]
+095 until [menu-to-7] 723 ms: in sight after 0 swipes: '9, The AI-Future Canon' id=tile-7 [618,817 172x210]
+096 tap [canon-f-open] 1917 ms: tap '9, The AI-Future Canon' id=tile-7 [618,817 172x210]
+126 walk [canon-f] 69154 ms: end after 29 screens
