@@ -44,7 +44,6 @@ struct RootView: View {
                 .allowsHitTesting(false).accessibilityHidden(true)
             }
         }
-        .background(KeyDiagInset(name: "root"))
         .overlay(alignment: .topLeading) {
             if AppModel.uiTesting {
                 // UI tests only: the app's trace (Spotlight's indexing, sitting 7), read by the tests.
@@ -99,9 +98,6 @@ struct RootView: View {
         // Back where the reader left the app (C-21): the tab, Home's place and open card; the gallery keeps its row.
         .onAppear {
             model.trace("root view appeared")
-            #if DEBUG
-            KeyDiag.start()
-            #endif
             if let t = LastPlace.read(LastPlace.tab).flatMap(AppTab.init(rawValue:)) { model.tab = t }
             if model.openHomeCard == nil { model.openHomeCard = LastPlace.read(LastPlace.homeOpen) }
             if model.homeTopCard == nil { model.homeTopCard = LastPlace.read(LastPlace.homeTop) }
@@ -223,6 +219,7 @@ struct TabScreen<Content: View>: View {
                 content()
             }
             .background(Theme.paper)
+            .ignoresSafeArea(.keyboard)        // no tab has a field (KeyboardRoom)
             .toolbar(.hidden, for: .navigationBar)
         }
     }

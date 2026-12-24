@@ -166,6 +166,8 @@ struct ReaderView: View {
                 if abs(w - outerWidth) > 0.5 { outerWidth = w }
             }
             .safeAreaInset(edge: .top, spacing: 0) { header }
+            // The page makes its own room for a keyboard; the bars and the Contents column need none (KeyboardRoom).
+            .ignoresSafeArea(.keyboard)
     }
 
     private var header: some View {
@@ -329,6 +331,7 @@ struct ReaderView: View {
                 if id.isEmpty { goToTop(); return }
                 jump = ReaderJump(id: id, token: (jump?.token ?? 0) + 1)
             }
+            .ignoresSafeArea(.keyboard)        // no field here (KeyboardRoom)
             .presentationDetents([.large])
             .presentationContentInteraction(.scrolls)
         }
@@ -350,6 +353,7 @@ struct ReaderView: View {
             }
             .accessibilityIdentifier("reader-note")
             .modifier(SourceNoteChrome())
+            .ignoresSafeArea(.keyboard)        // no field here (KeyboardRoom)
             .presentationDetents([.fraction(0.4), .large])
         }
         .task(id: attempt) { await watchSlow() }

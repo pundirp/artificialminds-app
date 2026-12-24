@@ -161,6 +161,7 @@ enum SharePanel {
         host.onEnd = onEnd
         host.modalPresentationStyle = .overFullScreen
         host.view.backgroundColor = .clear
+        host.safeAreaRegions = .container      // no field here (KeyboardRoom)
         shown = host
         top.present(host, animated: false)
     }

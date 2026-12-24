@@ -121,6 +121,9 @@ plant("rest-opens-article", "menu-scroll-opens-nothing", "A finger that rests on
       switches=("-uiTestingOld", "DRAG"), says="opened an article")
 plant("result-opens-at-the-top", "search-result-and-back", "A search result opens its article at the top", says="own line is on the screen")
 plant("search-word-lost-on-back", "search-result-and-back", "Back from a result, the search is empty", says="still holds the word|the results, after")
+plant("grey-foot-after-a-turn", "sheets-fill-after-a-turn", "After typing and a turn the lower part of Search and of the Menu is grey: Duet's third walk",
+      says="is grey from", devices=("ipad",))
+plant("list-under-the-keyboard", "sheets-fill-after-a-turn", "The last results stand under the keyboard", says="ends over the keyboard", devices=("ipad",))
 plant("viewer-takes-no-swipe", "gallery-open-and-swipe", "A swipe does not show the next picture", says="goes on by one picture")
 plant("picture-off-centre", "gallery-open-and-swipe", "Pictures stand 20 points to the right", says="in the middle")
 plant("turn-goes-to-the-top", "gallery-turn-keeps-place", "A turn of the device shows the Gallery's top", says="on its side")
@@ -197,6 +200,8 @@ APP = [
     ("App/Shell/ReadingMenu.swift", "turned: 90, action: toTop) }", 'turned: 90, action: toTop).padding(.bottom, TestSwitch.plant == "menu-first-row-covered" ? -30 : 0).zIndex(1) }'),
     ("App/Search/SearchView.swift", "        if let u = c.url {\n            // The native gallery",
      '        if TestSwitch.plant == "result-opens-at-the-top" { c.fragment = nil }\n        if let u = c.url {\n            // The native gallery'),
+    ("App/Support/KeyboardRoom.swift", ".ignoresSafeArea(.keyboard, edges: .bottom)", '.ignoresSafeArea(TestSwitch.plant == "grey-foot-after-a-turn" ? [] : .keyboard, edges: .bottom)'),
+    ("App/Support/KeyboardRoom.swift", ".padding(.bottom, room)", '.padding(.bottom, TestSwitch.plant == "list-under-the-keyboard" ? 0 : room)'),
     ("App/Viewer/PictureViewer.swift", "        .tabViewStyle(.page(indexDisplayMode: .never))\n", '        .tabViewStyle(.page(indexDisplayMode: .never))\n        .allowsHitTesting(TestSwitch.plant != "viewer-takes-no-swipe")\n'),
     ("App/Viewer/PictureViewer.swift", "            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)\n            // The picture and the model's name",
      '            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)\n            .offset(x: TestSwitch.plant == "picture-off-centre" ? 20 : 0)\n            // The picture and the model\'s name'),

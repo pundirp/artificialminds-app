@@ -98,8 +98,7 @@ struct SearchContent: View {
             .padding(.top, 4)
             .frame(maxWidth: .infinity)
             }
-            .background(Theme.paper)
-            .h13Room("search")
+            .roomForKeyboard()
             // Position and expanded groups belong to this query. Keep both on Back,
             // keyboard changes and later search passes for the same words.
             .onChange(of: query) {
@@ -153,13 +152,7 @@ struct SearchContent: View {
             Text(Words.search).accessibilityAddTraits(.isHeader)
             HStack {
                 Spacer()
-                Button {
-                    #if DEBUG
-                    if KeyDiag.mode == "resign" { putKeyboardAway() }
-                    if KeyDiag.mode == "later" { putKeyboardAway(); DispatchQueue.main.asyncAfter(deadline: .now() + 1) { dismiss() }; return }
-                    #endif
-                    dismiss()
-                } label: {
+                Button { dismiss() } label: {
                     Text("Done").frame(minWidth: 44, minHeight: 44, alignment: .trailing).contentShape(Rectangle())
                 }.buttonStyle(.plain)   // the mock's word
                     .keyboardShortcut(.cancelAction)                  // Escape closes search (B-19)
@@ -319,6 +312,7 @@ struct SearchContent: View {
                 .frame(maxWidth: .infinity)
             }
             .background(Theme.paper)
+            .ignoresSafeArea(.keyboard)        // no field here (KeyboardRoom)
             .onAppear {
                 if let target { proxy.scrollTo(target, anchor: .center) }
             }
