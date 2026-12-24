@@ -144,6 +144,8 @@ plant("menu-top-of-page-dead", "menu-top-and-contents", "Top of page closes the 
 plant("menu-top-everywhere", "menu-top-far-down-alone", "Top of page is offered at a page's start, as until 23 December", says="Top of page less than one screen down")
 plant("menu-line-over-the-first-row", "menu-top-far-down-alone", "Without Top of page, a line stands over the first row", says="no line stands over the first row")
 plant("menu-about-on-about", "menu-actions-on-top", "The Menu over About has a row to About", says="the rows over About")
+plant("page-pulled-shows-white", "page-pink-past-the-ends", "Past the ends of a page there is white, as until 23 December", says="pink where the page is pulled past its start")
+plant("selection-lost", "page-selection-and-copy", "Selected words lose their selection within half a second: found on 24 December", says="Copy in the system")
 plant("foot-words-hidden", "foot-words-go-home", "The words at an essay's end are not shown, as until 23 December", says="the words Artificial Minds at the essay's end")
 plant("foot-words-leave-the-card-open", "foot-words-go-home", "The words at an essay's end go Home and leave its card open", says="every card is closed|first card is on the screen")
 plant("menu-contents-closes-the-column", "menu-top-and-contents", "Contents in the Menu closes the iPad's open column", says="the open column stays", devices=("ipad",))
@@ -235,6 +237,8 @@ APP = [
     ("App/Shell/ReadingMenu.swift", "top = back != nil ? farDown()", 'top = back != nil ? farDown() || TestSwitch.plant == "menu-top-everywhere"'),
     ("App/Shell/ReadingMenu.swift", "rem, first: toTop == nil, contents)", 'rem, first: toTop == nil && TestSwitch.plant != "menu-line-over-the-first-row", contents)'),
     ("App/Shell/ReadingMenu.swift", "if !onAbout { action(", 'if !onAbout || TestSwitch.plant == "menu-about-on-about" { action('),
+    ("App/Reader/SiteWebView.swift", "let colour = y < -1 || y > foot + 1 ?", 'let colour = (y < -1 || y > foot + 1) && TestSwitch.plant != "page-pulled-shows-white" ?'),
+    ("App/Support/KeyCatcher.swift", "if editing { return }", 'if editing, TestSwitch.plant != "selection-lost" { return }'),
     ("App/Reader/SiteWebView.swift", "WKUserScript(source: Self.chromeJS, injectionTime", "WKUserScript(source: " + when("foot-words-hidden", "Self.chromeJS.replacingOccurrences(of: \"querySelector('.sp-endbtn')\", with: \"querySelector('.none')\")", "Self.chromeJS") + ", injectionTime"),
     ("App/Reader/ReaderView.swift", "case .navigate(.home): model.goHome()", 'case .navigate(.home): if TestSwitch.plant == "foot-words-leave-the-card-open" { model.go(.home) } else { model.goHome() }'),
     ("App/Shell/ReadingMenu.swift", "afterClose = { ReaderTop.scroll() }", 'afterClose = { if TestSwitch.plant != "menu-top-of-page-dead" { ReaderTop.scroll() } }'),

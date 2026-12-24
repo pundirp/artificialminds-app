@@ -1128,8 +1128,10 @@ A full refresh in the order above, with `reading-minutes.py`. Every page's HTML 
 - A number that opens into its digits holds them in `data-full`, which the bundling tools and `check_bundle.py` took for a
   picture's address, and so did `PageAssets`, which would have asked the site for two files that do not exist. They pass
   over a value of digits alone.
-- The site's pink past a page's ends is the page's own colour, set during the pull. The app's web view is not opaque, so
-  its background follows `underPageBackgroundColor`. A selection takes the web view's tint, the site's red: WebKit on iOS
-  draws it without the page's `::selection`.
+- The site's script colours the page pink during a pull past its ends. The page can colour only itself and the app's web
+  view is not opaque, so the app gives the room past the ends the same pink (`pastTheEnd`), and white at all other times. A
+  selection takes the web view's tint, the site's red: WebKit on iOS draws it without the page's `::selection`.
+- Words selected in an article lost their selection, and the system's menu with Copy, within half a second: `KeyCatcher`
+  took the keys back from the page. It leaves them there now while words are selected.
 - `reader.js` tells the app when the reader goes more than one screen down (`far`), and the Menu offers Top of page there alone.
 - `bundle-pages.py` needs Playwright's WebKit. Where it lies elsewhere, set `PLAYWRIGHT_BROWSERS_PATH`.

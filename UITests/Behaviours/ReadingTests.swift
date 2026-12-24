@@ -52,10 +52,10 @@ final class ReadingTests: FingerCase {
         appears(words, "the words Artificial Minds at the essay's end")
         let w = atRest(words), s = atRest(share)
         say("the words \(w), Share \(s)")
-        XCTAssertGreaterThanOrEqual(w.height, 43.5, "a finger has room on the words")
         XCTAssertEqual(w.midY, s.midY, accuracy: 3, "the words stand on the line of Share this article")
         XCTAssertLessThan(w.maxX, s.minX, "the words stand at the left, Share at the right")
-        tapLink(words, "the words Artificial Minds")
+        // The link's frame is that of its words. Its room is 44 points high: a finger near its upper edge reaches it too.
+        tapOver(words, up: 20, "the words Artificial Minds, near the upper edge of their room")
         goes(app.readerLogo, "the essay, after a tap on the words")
         XCTAssertTrue(tab("Home").isSelected, "Home is shown")
         until("Home's first card is on the screen") { isInReach(any("band-1")) }

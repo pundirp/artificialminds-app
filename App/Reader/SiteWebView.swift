@@ -112,6 +112,8 @@ struct SiteWebView: UIViewRepresentable {
     var onEvent: (BridgeEvent) -> Void
 
     static let world = WKContentWorld.world(name: "am")
+    /// The site's #fceeeb.
+    static let pastTheEnd = UIColor(red: 252 / 255, green: 238 / 255, blue: 235 / 255, alpha: 1)
     /// One private (nothing written to disk) data store for every page.
     @MainActor static let dataStore = WKWebsiteDataStore.nonPersistent()
     #if DEBUG
@@ -638,9 +640,14 @@ struct SiteWebView: UIViewRepresentable {
             web.scrollView.scrollsToTop = true
             if bridge { web.scrollView.delegate = coordinator }
             coordinator.web = web
-            // Past the page's end the page's own colour shows: the site makes it pink during a pull (23 December 2026).
-            coordinator.paper = web.observe(\.underPageBackgroundColor) { [weak web] _, _ in
-                MainActor.assumeIsolated { web?.backgroundColor = web?.underPageBackgroundColor ?? .white; model.trace("paper \(String(describing: web?.underPageBackgroundColor))") }
+            // Past the page's start and end the site's pink paper shows (23 December 2026). The page can colour only itself, and
+            // this web view is not opaque. White again on the page, so no pink shows where WebKit is late to draw.
+            coordinator.paper = web.scrollView.observe(\.contentOffset) { [weak web] list, _ in
+                MainActor.assumeIsolated {
+                    let y = list.contentOffset.y, foot = max(0, list.contentSize.height + list.contentInset.bottom - list.bounds.height)
+                    let colour = y < -1 || y > foot + 1 ? Self.pastTheEnd : UIColor.white
+                    if web?.backgroundColor != colour { web?.backgroundColor = colour }
+                }
             }
             // Each file of this page the app serves is a sign the load is alive (step 6, F2): under a slow connection
             // WebKit's commit came 32 s after the app had served the page (run 49787082719), and the wait's timer must
@@ -1015,7 +1022,7 @@ struct SiteWebView: UIViewRepresentable {
 
         init(parent: SiteWebView) { self.parent = parent }
 
-        /// Watches the colour behind the page.
+        /// Watches the scroll for the colour past the page's ends.
         var paper: NSKeyValueObservation?
 
         #if DEBUG

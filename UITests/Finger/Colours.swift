@@ -24,6 +24,13 @@ extension FingerCase {
         return all.map { share(of: part, in: $0, holds) }.max() ?? 0
     }
 
+    /// A finger lands `up` points over the middle of a link, inside the room the page gives it round its words.
+    func tapOver(_ e: XCUIElement, up: CGFloat, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
+        guard isThere(e, within: 10) else { return XCTFail("\(what): it is not there to tap", file: file, line: line) }
+        let f = atRest(e)
+        tap(at: CGPoint(x: f.midX, y: f.midY - up))
+    }
+
     /// A finger rests on a word until the system selects it.
     func restOn(_ p: CGPoint) {
         app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: p.x, dy: p.y)).press(forDuration: 1.2)
