@@ -669,6 +669,23 @@
    ]
   },
   {
+   "id": "contents-row-stays-plain",
+   "name": "A finger that scrolls over a row of an article's or an experiment's own contents leaves no mark on it",
+   "area": "Contents",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ContentsTests/testAFingerThatScrollsOverARowLeavesNoMark"
+   ]
+  },
+  {
    "id": "copy-link-says-so",
    "name": "Share at an essay's end opens the choices, Copy link says so, and what it copied is the essay's address",
    "area": "Share",
@@ -772,6 +789,23 @@
    ]
   },
   {
+   "id": "search-look-leaves-no-place",
+   "name": "A search result looked at for a moment leaves no reading place: the article later opens at its title",
+   "area": "Continue reading and return to place",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SearchTests/testALookAtAResultLeavesNoPlaceInTheArticle"
+   ]
+  },
+  {
    "id": "gallery-open-and-swipe",
    "name": "A picture of the Gallery opens and a swipe shows the next",
    "area": "Gallery (Still Point)",
@@ -786,6 +820,23 @@
    "kind": "screen",
    "tests": [
     "GalleryTests/testAPictureOpensAndASwipeShowsTheNext"
+   ]
+  },
+  {
+   "id": "gallery-pinch-enlarges",
+   "name": "Two fingers make a picture of the Gallery larger, and small again",
+   "area": "Gallery (Still Point)",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "GalleryTests/testAPinchMakesThePictureLarger"
    ]
   },
   {
