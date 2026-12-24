@@ -1,10 +1,12 @@
 # Walk 4, for brief 4: the walk before the submission build, and the website
 
-**Hand this commit to App Review? No, not yet.** `main` at `bb6ff12` lacks the three cures. With them merged the app is ready: I walked `main` with `ready/walk3-1223-h10` (`ae3e337`), `fable/refresh-1223-h12` (`4d880b7`) and `fable/ipad-grey-1223-h13` (`699fdf4`) together, and I found no fault in it that App Review would stop at. The pictures for the App Store are what is left.
+**Hand this commit to App Review? No, not yet.** The commit is `main` at `ae3e337`. h10 reached it while I walked, and h12 and h13 have not. With those two merged the app is ready: I walked all three together and found no fault that App Review would stop at. The App Store pictures are what is left.
+
+The app I walked is, file for file, what `main` becomes when `fable/refresh-1223-h12` (`0f0437f`) and `fable/ipad-grey-1223-h13` (`c803c8c`) are merged into it. I compared the two trees at 3:25 UTC on 24 December.
 
 ## What must be fixed first, most serious first
 
-1. **Merge h10, h12 and h13, and pass the gate.** Without h13 the lower half of Search and the Menu stays grey on a turned iPad. All three work: [the sheet now](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51481549618/round-2/mini/006-g-left-search.jpg). h13's branch was still being worked on when I stopped, so walk its last commit once more if its code changes after `699fdf4`.
+1. **Merge h13 and h12, and pass the gate.** Without h13 the lower half of Search and the Menu stays grey on a turned iPad. Without h12 the app holds older pages, and its review notes are the old ones. Both work: [Search on a turned iPad now](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51481549618/round-2/mini/006-g-left-search.jpg). If the code of either branch changes after the commits above, look at that part once more.
 2. **Make the App Store pictures again.** Seventeen of thirty show something the app no longer has. The worst are the gallery tiles, which show the pictures in black, white and red: [the tile](https://raw.githubusercontent.com/pundirp/artificialminds-app/57df726/Submission/screenshots/app-store/iphone-6.3/02-gallery.png), [the app](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51468357655/round-1/pro/032-gal-000.jpg). Three tiles also carry the words "Google Pixel phones" ([one of them](https://raw.githubusercontent.com/pundirp/artificialminds-app/57df726/Submission/screenshots/app-store/iphone-6.3/08-networks.png)), which guideline 2.3.10 does not allow. Part 4 has the list.
 3. **Try step 11 of the review notes on a real iPhone, or take it out.** On both simulators Spotlight [lists web pages alone](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51481549618/round-4/se/037-r11-typed.jpg). If a reviewer sees the same, the notes promise something the app does not show.
 4. **Read step 5 again if h14 goes into the same build.** The notes say "with the site map and About below them", and h14 puts them on top. The branch does not change the notes. [The Menu that the notes describe](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51481549618/round-2/se/019-r5-menu-foot.jpg).
@@ -26,7 +28,7 @@
 
 ## 1. Are the cures good?
 
-**Yes. All of them work, and one leaves a small rest.** None is on `main` yet. I tested h10 on `ready/walk3-1223-h10` (`c00d476`), and then h10, h12 (`c965c0c`) and h13 (`c618b57`) together on `main` `52eec054`.
+**Yes. All of them work, and one leaves a small rest.** h10 is on `main` since `ae3e337`. h12 and h13 still wait on their branches, so I tested the branches: h10 alone (`c00d476`), then the three together, and the iPad's sheets once more with the last version of h13 ([iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51487118373/round-1/mini/006-g-left-search.jpg), [iPad Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51487118373/round-2/ipad/006-g-left-search.jpg)).
 
 | What | State | Seen on |
 |---|---|---|
