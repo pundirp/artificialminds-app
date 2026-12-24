@@ -1,6 +1,7 @@
-# Run 1. tag | kind | device | tests
-se-new | ui | iPhone SE (3rd generation) | MenuTests HomeCardMenuTests ShellFixTests/testMenuNamesStayWholeAtTheLargestText ShellFixTests/testBarAndLatestAndMenuPictures
-ipad-new | ui | iPad Pro 13-inch (M5) | MenuTests HomeCardMenuTests
-se-old | old | iPhone SE (3rd generation) | MenuTests/testTheActionsStandOverTheArticles MenuTests/testTheFirstViewHoldsFullRowsAndLoadMoreShowsTheRest MenuTests/testTopOfPageAndContentsDoTheirWork MenuTests/testTheMenuAtTheLargestText MenuTests/testTypingInTheMenuFindsArticlesAndChapters
-ipad-old | old | iPad Pro 13-inch (M5) | MenuTests/testTheActionsStandOverTheArticles MenuTests/testTheFirstViewHoldsFullRowsAndLoadMoreShowsTheRest MenuTests/testTopOfPageAndContentsDoTheirWork MenuTests/testTheMenuAtTheLargestText MenuTests/testTypingInTheMenuFindsArticlesAndChapters
-p390 | ui | iPhone 17e/iPhone 16e/iPhone 14 | HomeCardMenuTests/testTheOpenArticlesCardIsGreyAndInView HomeCardMenuTests/testMenuFromHome
+# Run 2. tag | kind | device | tests
+se-a | ui | iPhone SE (3rd generation) | MenuTests HomeTests SettingsTests LargestTextTests HomeCardMenuTests/testTheOpenArticlesCardIsGreyAndInView HomeCardMenuTests/testCurrentRowIsMarkedAndInView SeamFixTests
+ipad-a | ui | iPad Pro 13-inch (M5) | MenuTests HomeTests SettingsTests LargestTextTests HomeCardMenuTests/testTheOpenArticlesCardIsGreyAndInView HomeCardMenuTests/testCurrentRowIsMarkedAndInView SeamFixTests
+se-b | ui | iPhone SE (3rd generation) | LogoHomeTests PanelsTests MatchSiteTests
+ipad-b | ui | iPad Pro 13-inch (M5) | LogoHomeTests PanelsTests MatchSiteTests
+se-c | ui | iPhone SE (3rd generation) | MenuScrollTests ReadingMenuNavigationTests MenuSearchTests SecondWalkTests/test1ArticleFromTheMenuAfterAGlanceAtItsSources
+ipad-c | ui | iPad Pro 13-inch (M5) | MenuScrollTests ReadingMenuNavigationTests MenuSearchTests
