@@ -789,7 +789,7 @@
     const p = changed(0, ['ch1', 'ch2']);
     p.add('ch1', 'First', 2000, 40); p.add('one', words, 3000, 40);
     p.add('ch2', 'Second', 18000, 40); p.add('two', words, 19000, 40);
-    check('a changed page: the same words under the same heading', p.open([{ ...byWords, heading: 'ch1' }, top]), 2940);
+    check('a changed page: the same words under the same heading', p.open([{ ...byWords, heading: 'ch1', progress: 0.1 }, top]), 2940);
   }
   {
     const p = changed(0, ['ch1', 'ch2']);
@@ -837,6 +837,33 @@
     p.add('else', words, 19000, 40);
     check('a changed page: the same words outside the kept chapter are others, ' + id,
       p.open([{ ...byWords, heading: id }, { kind: 'heading', id, progress: 0.25 }, top]), 9775);
+  }
+  // A place of an earlier build has no part. Its short words are followed near by and in sight alone.
+  {
+    const p = changed(0, ['ch1', 'ch2']);
+    p.add('ch1', 'First', 2000, 40); p.add('ch2', 'Second', 30000, 40);
+    const fold = { getClientRects: () => [1], getBoundingClientRect: () => ({ top: 19000 - p.env.scrollY, bottom: 19040 - p.env.scrollY, height: 40 }) };
+    const row = p.add('row', words + ' and more', 26000, 40);
+    row.closest = s => s === 'details:not([open])' ? fold : null;
+    const at = [{ ...byWords, heading: 'ch1' }, { kind: 'heading', id: 'ch1', progress: 0.5 }, top];
+    check('an old place: short words in a closed list near by are others', p.open(at), 19550);
+    p.add('far', words, 26000, 40);
+    p.send({ type: 'goto', steps: at, restore: true });
+    check('an old place: short words far down the chapter are others', p.env.scrollY, 19550);
+    p.add('near', words, 20000, 40);
+    p.send({ type: 'goto', steps: at.map(s => s.kind === 'quote' ? { ...s, depth: 3 } : s), restore: true });
+    check('an old place: short words at another depth are others', p.env.scrollY, 19550);
+    p.send({ type: 'goto', steps: at, restore: true });
+    check('an old place: short words near by are the kept ones', p.env.scrollY, 19940);
+  }
+  {
+    const long = 'A whole line of words that no label on the page would ever hold';
+    const kept = { kind: 'quote', quote: long.slice(0, 40), ...stood };
+    const p = changed(0, ['ch1', 'ch2']);
+    p.add('ch1', 'First', 2000, 40); p.add('ch2', 'Second', 30000, 40); p.add('moved', long, 26000, 40);
+    check('an old place: a whole line is followed through its chapter', p.open([{ ...kept, heading: 'ch1' }, share, top]), 25940);
+    p.send({ type: 'goto', steps: [kept, share, top], restore: true });
+    check('an old place: and not far into another one', p.env.scrollY, 19550);
   }
   {
     const p = changed();

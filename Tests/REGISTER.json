@@ -222,7 +222,7 @@
     "tools/test-reader-place.js"
    ],
    "must_print": "^PASS ",
-   "at_least": 174
+   "at_least": 180
   },
   {
    "id": "reader-clipping",
@@ -361,7 +361,7 @@
    "tests": [
     "Tests/pages/kept-places.mjs"
    ],
-   "must_print": "^PASS kept-places: \\d+ pages, [89]\\d\\d places",
+   "must_print": "^PASS kept-places: \\d+ pages, 1?\\d\\d\\d places, [89]\\d of an earlier build",
    "limit_seconds": 300
   },
   {

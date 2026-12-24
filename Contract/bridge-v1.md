@@ -23,7 +23,9 @@ Contents and progress without changing the saved place. Retries use `unlessMoved
 are null where the page has no such part, and missing in places saved before 24 December 2026.
 The steps of a saved place also say where the words stood: `heading`, `anchor`, `progress` and `depth` (the length of
 `path`). A page can hold the same words many times, and these choose among them: where the `anchor` or else the `heading`
-is still on the page, the same words outside it are not taken. `path` comes for an unchanged page alone and decides
+is still on the page, the same words outside it are not taken. With no `anchor`, as in
+places of earlier builds, words shorter than the quote's 40 characters count in sight, at the same `depth` and within two
+screens alone. `path` comes for an unchanged page alone and decides
 there by itself. When the words are gone, the page goes to the `anchor`, then as far down
 as `progress` says if that is still under the `heading`, else to the heading, and with no heading left to `progress`.
 

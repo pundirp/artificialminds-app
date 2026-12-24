@@ -762,8 +762,18 @@
       if (part ? !part.contains(b) : !rank && chapter) continue;
       /* a picture has no words, and a cell with a dash alone has the same key: any other would do as well */
       if (!rank && !normalise(b.textContent)) continue;
-      rank += (!shut && seen(b) ? 2 : 0) + (s.depth && pathOf(b).length === s.depth ? 1 : 0);
+      var level = !s.depth || pathOf(b).length === s.depth;
       var r = at.getBoundingClientRect(), off = Math.abs(scrollY + r.top + (shut ? 0 : s.fraction * r.height) - readingLine - goal);
+      /* No part to go by, as in a place of an earlier build. A label or a small heading is easily found again elsewhere:
+         with "Tennessee" reworded, the row of the closed list was opened, seven thousand points down. So short words
+         count in sight, as deep in the page as they were and within two screens of there. A whole line of words may have
+         moved any way inside its chapter, and two screens outside it. If nothing is left, the heading and how far down
+         the reader was say more. */
+      if (!part && s.progress !== undefined) {
+        var near = off <= 2 * innerHeight, short = (s.quote || quote(b.textContent)).length < 40;
+        if (short ? shut || !level || !near : !near && (headingID(at) || undefined) !== s.heading) continue;
+      }
+      rank += (!shut && seen(b) ? 2 : 0) + (s.depth && level ? 1 : 0);
       if (rank > most || (rank === most && off < least)) { best = b; most = rank; least = off; }
     }
     return best;

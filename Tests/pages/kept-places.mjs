@@ -3,6 +3,9 @@
 //     left in and at the largest. MAIN below is how the app did that until 24 December 2026, before the search for the words
 //     on a changed page was made better. That change must never show on a page that stayed as it was.
 //   A page under another hash, so without the path: it comes back less than a screen from where it was left.
+//   A place of an earlier build, which names no part of the page, in the Law and in A Likely Story, on a phone and a small
+//     iPad, when the update has reworded the very words the reader was at: less than two screens away, and less than one
+//     for the places in OLD, whose words stand elsewhere on the page too.
 // The experiments keep no place in the app. They are read here all the same, with the reader's script put on them.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -34,15 +37,52 @@ export function steps(p, same) {
     ...(p.progress > 0 ? [{ kind: 'progress', progress: p.progress }] : []), { kind: 'top' }];
 }
 
+const SIZES = [window_, { name: 'small iPad', width: 820, height: 1180, top: 64, bottom: 16 }];
+const OLD = {
+  'artificial-minds-and-the-law': [['h3', 'Tennessee']],
+  'a-likely-story': [['p', 'One summer blizzard'], ['#contents *', 'In summary']],
+};
+
 // The folds of the page as its file has them: the harness opens them all.
 const FOLD = `document.querySelectorAll('details').forEach(function (d) { d.open = d.hasAttribute('data-was-open'); });`;
 const MARK = `document.addEventListener('DOMContentLoaded', function () { document.querySelectorAll('details[open]').forEach(function (d) { d.setAttribute('data-was-open', ''); }); });`;
 
-export async function openPage(browser, s, target) {
+export async function openPage(browser, s, target, size = window_) {
   const wrapped = { newContext: async (o) => { const c = await browser.newContext(o); await c.addInitScript({ content: MARK }); return c; } };
-  const o = await open(wrapped, s, { ...target, kind: 'page' }, window_, 1);
+  const o = await open(wrapped, s, { ...target, kind: 'page' }, size, 1);
   await o.page.evaluate(FOLD);
   return o;
+}
+
+// Puts the reader at a block with these words and returns the place that is sent.
+const stopAt = (o, [selector, words]) => o.page.evaluate(async ([selector, words, line]) => {
+  const e = [...document.querySelectorAll(selector)].find((x) => x.getClientRects().length && x.textContent.trim().startsWith(words));
+  if (!e) return null;
+  window.__am.length = 0;
+  dispatchEvent(new Event('touchstart'));
+  scrollTo({ top: scrollY + e.getBoundingClientRect().top - line + 3, behavior: 'instant' });
+  for (let t = 0; t < 60; t++) {
+    await new Promise((f) => setTimeout(f, 50));
+    const sent = window.__am.filter((m) => m.type === 'place').pop();
+    if (sent) return { ...sent, y: scrollY };
+  }
+  return null;
+}, [selector, words, window_.top + 16]);
+
+// Comes back to a page whose words at the place are others, and makes it as it was again.
+async function reworded(o, p) {
+  await o.page.evaluate((path) => {
+    const m = document.querySelector('[data-piece] main, main'), a = document.querySelectorAll('article');
+    let e = m || (a.length === 1 ? a[0] : document.body), n;
+    for (const i of path) e = e.children[i];
+    const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+    while ((n = w.nextNode()) && !n.data.trim());
+    window.__was = [n, n.data];
+    n.data = 'Zq ' + n.data;
+  }, p.path);
+  const back = await comeBack(o, { ...p, anchor: null, anchorFraction: null }, false);
+  await o.page.evaluate((fold) => { window.__was[0].data = window.__was[1]; (0, eval)(fold); }, FOLD);
+  return back.y;
 }
 
 // Goes down the page and returns the places the reader's script sends, each with how far down it was.
@@ -78,7 +118,7 @@ export async function run({ root, only, browser: given }) {
   if (only && pages.length !== only.length) throw new Error('--pages names a page that is not in the bundle');
   const weight = (p) => fs.statSync(path.join(root, s.files[p.url])).size, jobs = [...pages].sort((a, b) => weight(b) - weight(a));
   const browser = given || await launch();
-  let looked = 0;
+  let looked = 0, old = 0;
   async function one(target) {
     const left = await openPage(browser, s, target), sent = await leave(left), places = sent.filter((p) => p && p !== 'short');
     await left.close();
@@ -99,8 +139,21 @@ export async function run({ root, only, browser: given }) {
       }
     }
     await back.close();
+    for (const size of OLD[target.id] ? SIZES : []) {
+      const o = await openPage(browser, s, target, size);
+      const there = [];
+      for (const at of OLD[target.id]) there.push(await stopAt(o, at));
+      if (there.some((p) => !p)) faults.push(`FAIL kept-places ${target.id}: the words of OLD are not on the page at ${size.width}`);
+      const down = (await leave(o)).filter((p) => p && p !== 'short' && p.quote);
+      for (const [places, most] of [[there.filter(Boolean), 1], [down, 2]]) for (const p of places) {
+        const y = await reworded(o, p);
+        old++;
+        if (Math.abs(y - p.y) > most * size.height) wrong(p, `a place of an earlier build, ${size.width} wide, its words changed, comes back at ${Math.round(y)}`);
+      }
+      await o.close();
+    }
   }
   await Promise.all(Array.from({ length: Math.min(4, os.cpus().length) }, async () => { while (jobs.length) await one(jobs.shift()); }));
   if (!given) await browser.close();
-  return { ok: !faults.length, lines: faults, summary: `${pages.length} pages, ${looked} places, ${faults.length} fault(s), ${Math.round((Date.now() - started) / 1000)} s` };
+  return { ok: !faults.length, lines: faults, summary: `${pages.length} pages, ${looked} places, ${old} of an earlier build, ${faults.length} fault(s), ${Math.round((Date.now() - started) / 1000)} s` };
 }
