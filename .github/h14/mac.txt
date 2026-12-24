@@ -1,0 +1,1 @@
+se-final | ui | iPhone SE (3rd generation) | MenuTests/testTheActionsStandOverTheArticles MenuTests/testTheFirstViewHoldsFullRowsAndLoadMoreShowsTheRest MenuTests/testTopOfPageAndContentsDoTheirWork MenuTests/testTheMenuAtTheLargestText MenuTests/testTypingInTheMenuFindsArticlesAndChapters
