@@ -203,9 +203,20 @@ struct LensIcon: View {
     }
 }
 
+/// The last tap on the drawn name. Every bar has a name of its own, and a tap leads from one bar to Home's, so the dots hop
+/// in the bar that is left and in the bar that comes.
+@Observable @MainActor
+final class LogoTap {
+    static let shared = LogoTap()
+    private(set) var count = 0
+    @ObservationIgnored private var at: CFTimeInterval = 0
+    func tapped() { at = CACurrentMediaTime(); count += 1 }
+    /// A bar that was hidden hears of a tap when it next shows, which may be much later: it stays still then.
+    var isNew: Bool { CACurrentMediaTime() - at < 0.6 }
+}
+
 /// The app's drawn name in the bars. On a tap the dots of its i's hop one after the other.
 struct LogoInk: View {
-    var plays: Int
     @State private var run: InkRun?
 
     var body: some View {
@@ -221,8 +232,8 @@ struct LogoInk: View {
                 }
             }
             .transaction { $0.animation = nil }
-            .onChange(of: plays) {
-                guard !InkPlay.still else { return }
+            .onChange(of: LogoTap.shared.count) {
+                guard !InkPlay.still, LogoTap.shared.isNew else { return }
                 let now = InkRun("logo", LogoHop.milliseconds)
                 run = now
                 now.atItsEnd { if run === now { run = nil } }

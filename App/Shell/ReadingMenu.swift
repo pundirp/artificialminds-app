@@ -10,13 +10,12 @@ struct BarLogo: View {
     var identifier: String
     /// In a system toolbar, which offers an item no width: the drawing then keeps its own.
     var ownWidth = false
-    @State private var plays = 0
     /// The website's height on a wide page. It grows with the reader's text; the bar caps that.
     @ScaledMetric(relativeTo: .headline) private var height: CGFloat = 16
 
     var body: some View {
-        Button { plays += 1; model.goHome() } label: {
-            LogoInk(plays: plays)
+        Button { LogoTap.shared.tapped(); model.goHome() } label: {
+            LogoInk()
                 .frame(maxWidth: height * 2203 / 276, maxHeight: height, alignment: .leading)
                 .frame(width: ownWidth ? height * 2203 / 276 : nil)
                 .frame(minHeight: 44).contentShape(Rectangle())

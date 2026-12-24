@@ -44,7 +44,7 @@ jobs:
           git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "${{ github.sha }}" > /dev/null || { echo "GATE the commit cannot be fetched"; exit 1; }
           git checkout -q FETCH_HEAD > /dev/null
           if [ "${{ matrix.kind }}" = old ]; then   # the same tests on main's app: they must fail there
-            git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git fable/app-menu-1223-h14 > /dev/null || exit 1
+            git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git main > /dev/null || exit 1
             rm -rf App AMCore/Sources AMCore/Tests/AMCoreTests/InkMotionTests.swift; git checkout -q FETCH_HEAD -- App AMCore/Sources > /dev/null || exit 1
           fi
           mkdir -p .vs vs-out

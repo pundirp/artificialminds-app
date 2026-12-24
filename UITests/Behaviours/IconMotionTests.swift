@@ -57,7 +57,7 @@ final class IconMotionTests: FingerCase {
 
     /// Load more and Settings in the Menu, and the two rows of Settings that lead out of it.
     func testTheMenuAndSettingsMoveTheirIconsAndOpenAtOnce() {
-        twice(["am-chevron-down", "am-settings", "am-open-external", "am-chevron-right"]) {
+        twice(["am-chevron-down", "am-settings", "am-open-external", "am-chevron-right", "logo"]) {
             launch(.fresh, $0)
             var times: [Double] = []
             var list = openMenu()
@@ -185,7 +185,9 @@ final class IconMotionTests: FingerCase {
             settledLook(readable, most: 2)
             tap(app.buttons[first.id].firstMatch, "the picture \(first.label)")
             appears(any("viewer-title"), "the picture's name")
-            tap(app.buttons["More"].firstMatch, "More")
+            let more = inFront(buttons("More"))
+            say("More at \(atRest(more)), \(everything().filter { $0.label == "More" }.map { "\($0.type.rawValue) \($0.frame)" })")
+            tap(more, "More")
             tap(app.buttons["Save to Photos"].firstMatch, "Save to Photos")
             sleep(1)
             // The system may ask first, or the app says that it may not save: either goes away before the viewer does.
