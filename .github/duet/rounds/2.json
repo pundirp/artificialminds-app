@@ -14,6 +14,34 @@
 },
 {
 "do": "tap",
+"name": "g",
+"label": "Gallery",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "still-point-open",
+"has": "About Still Point",
+"wait": 2,
+"settle": 2
+},
+{
+"do": "tap",
+"name": "still-point-shut",
+"has": "About Still Point",
+"wait": 2,
+"settle": 1.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
 "name": "menu",
 "label": "Menu",
 "type": "button",
@@ -398,6 +426,34 @@
 "name": "a-open",
 "args": [],
 "settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "g",
+"label": "Gallery",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "still-point-open",
+"has": "About Still Point",
+"wait": 2,
+"settle": 2
+},
+{
+"do": "tap",
+"name": "still-point-shut",
+"has": "About Still Point",
+"wait": 2,
+"settle": 1.5
 },
 {
 "do": "root",
