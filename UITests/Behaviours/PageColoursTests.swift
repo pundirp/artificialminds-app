@@ -10,7 +10,9 @@ final class PageColoursTests: FingerCase {
         func pink(_ r: Int, _ g: Int, _ b: Int) -> Bool { abs(r - 252) < 5 && abs(g - 238) < 5 && abs(b - 235) < 5 }
         let page = pagePart, band = page.height * 0.06
         let head = page.divided(atDistance: band, from: .minYEdge).slice
-        let foot = window.insetBy(dx: window.width * 0.1, dy: band).divided(atDistance: band, from: .maxYEdge).slice
+        // As wide as the page: an iPad's Contents column at its side is not pulled.
+        let low = window.insetBy(dx: 0, dy: band).divided(atDistance: band, from: .maxYEdge).slice
+        let foot = CGRect(x: page.minX, y: low.minY, width: page.width, height: low.height)
         let rest = share(of: head, pink), atStart = mostOf(head, whileDragging: 0.6 * page.height, pink)
         goToChapter("summary")
         let end = app.pageShare

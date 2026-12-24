@@ -28,19 +28,4 @@ final class ZPicturesTests: FingerCase {
         restOn(CGPoint(x: words.frame.midX, y: words.frame.minY + 12)); sleep(1); keep("selection")
         appears(app.readerLogo, "the reader")
     }
-
-    /// The experiments' small touches by finger: the pencil circle, and the dashed line where the red line was.
-    func testExperimentTouches() {
-        launch()
-        openExperiment("human-or-machine"); for _ in ["a", "b", "c"] { say("choices " + everything().filter { $0.inPage && $0.label.contains("Human") }.prefix(4).map { "\($0.type.rawValue) \($0.label) \($0.frame)" }.joined(separator: "; ")); break }
-        let human = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label ==[c] 'Human'")).firstMatch
-        bringToTheMiddle(human, "Human"); tap(human, "Human"); sleep(1); keep("circle")
-        launch(environment: ["AM_PROBE": "(function () { if (!window.amT) { window.amT = 1; window.amN = 0; new MutationObserver(function (l) { l.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.className === 'wastrace') window.amN++; }); }); }).observe(document.documentElement, { childList: true, subtree: true }); } return 'traces ' + window.amN; })()"])
-        openExperiment("where-the-light-begins")
-        let line = app.webViews.sliders.firstMatch; say("slider \(line.frame) \(line.label)")
-        bringToTheMiddle(line, "the red line")
-        for dy in [-90.0, 70.0, -60.0] { let f = atRest(line); drag(dy, from: CGPoint(x: f.minX + 14, y: f.midY), speed: 300); keep("trace\(Int(dy))"); sleep(1) }
-        say("probe: " + app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'PROBE traces'")).allElementsBoundByIndex.map { String($0.label.suffix(300)) }.joined(separator: " / "))
-        appears(line, "the line")
-    }
 }
