@@ -7,7 +7,7 @@
 - **What a reader sees:** a plain grey square in place of the picture: [while adding it](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51563140278/round-1/sea/011-after-a.jpg), [on the Home Screen](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51563140278/round-1/sea/017-on-after-a.jpg).
 - **Where:** the small size on both. The medium and large ones show the picture on iPhone SE once they stand on the Home Screen. iPhone 17 Pro and iPad Pro are fine.
 - **Why:** iOS refuses the picture. Its own log on the iPhone SE says "Widget archival failed due to image being too large (560, 700), totalArea: 392000 > max 375161.6".
-- **How often:** 35 of the 99 pictures are over that limit, and on the iPad mini 58 are. The widget hands iOS seven days at once, and one refused picture fails the whole week.
+- **How often:** 35 of the 99 pictures are over that limit, and on the iPad mini 58 are. The widget hands iOS seven days at once, and as I read the log, one refused picture fails the whole week.
 - **Cure:** `maxPixels: 700` in two lines of [TodayViews.swift](https://raw.githubusercontent.com/pundirp/artificialminds-app/3b23f26c6ed8f0b1134660c36c79d2d49a8d4663/Widget/TodayViews.swift). With 560 no picture has more than 313,600 pixels, and that is under the limit of both.
 
 **What I would mend after that. None of it has to come before review:**
