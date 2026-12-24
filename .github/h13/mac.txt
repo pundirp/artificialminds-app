@@ -2,7 +2,6 @@
 pro | new | iPad Pro 13-inch (M5) | SearchTests ExperimentsTests HomeCardMenuTests
 mini | new | iPad mini (A17 Pro) | SearchTests H13ShotsTests
 se | new | iPhone SE (3rd generation) | SearchTests ExperimentsTests H13ShotsTests HomeCardMenuTests
-proold | old | iPad Pro 13-inch (M5) | SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn
 pro2 | new | iPad Pro 13-inch (M5) | MatchSiteTests
 se2 | new | iPhone SE (3rd generation) | MatchSiteTests PanelsTests
-# last
+# on ae3e337b
