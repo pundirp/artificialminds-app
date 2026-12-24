@@ -50,13 +50,12 @@ final class ReadingTests: FingerCase {
         // Its name for VoiceOver is the website's: "Artificial Minds, the main site".
         let words = app.webViews.links.matching(NSPredicate(format: "label BEGINSWITH 'Artificial Minds'")).firstMatch
         appears(words, "the words Artificial Minds at the essay's end")
-        bring(words, "the words Artificial Minds at the essay's end")
         let w = atRest(words), s = atRest(share)
         say("the words \(w), Share \(s)")
         XCTAssertGreaterThanOrEqual(w.height, 43.5, "a finger has room on the words")
         XCTAssertEqual(w.midY, s.midY, accuracy: 3, "the words stand on the line of Share this article")
         XCTAssertLessThan(w.maxX, s.minX, "the words stand at the left, Share at the right")
-        tap(words, "the words Artificial Minds")
+        tapLink(words, "the words Artificial Minds")
         goes(app.readerLogo, "the essay, after a tap on the words")
         XCTAssertTrue(tab("Home").isSelected, "Home is shown")
         until("Home's first card is on the screen") { isInReach(any("band-1")) }

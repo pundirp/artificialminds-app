@@ -94,6 +94,10 @@ html, body { overflow-x: clip !important; }
   html[data-am-large] .cr.cr.cr.cr .cr-list a { flex-wrap: wrap; row-gap: calc(var(--u) * .4); }
   html[data-am-large] .cr.cr.cr.cr .cr-list a > span:last-child { min-width: min(100%, calc(var(--u) * 8)); }
 }
+/* The two stand side by side on an iPhone at the site's own text size: Iowan Old Style is a little too wide there for the
+   site's own gap. At a larger text Share goes under the words. */
+html:not([data-am-large]) p.endlink.endlink.endlink:has(> .sp-end) { column-gap: .6rem; }
+@media (max-width: 380px) { html:not([data-am-large]) p.endlink.endlink.endlink:has(> .sp-end) { letter-spacing: .03em; } }
 /* One style for the dates on the cards and for "Load more", which has no size of its own (the owner, 23 December 2026);
    the site's "Share this article" under them is set the same. */
 .cr.cr.cr.cr :is(.cr-when, .cr-load) {

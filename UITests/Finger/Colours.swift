@@ -24,6 +24,11 @@ extension FingerCase {
         return all.map { share(of: part, in: $0, holds) }.max() ?? 0
     }
 
+    /// A finger rests on a word until the system selects it.
+    func restOn(_ p: CGPoint) {
+        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: p.x, dy: p.y)).press(forDuration: 1.2)
+    }
+
     /// The share of a part of the screen, as it is now, with a colour that `holds` says yes to (red, green, blue, 0 to 255).
     func share(of part: CGRect, _ holds: (Int, Int, Int) -> Bool) -> Double { share(of: part, in: XCUIScreen.main.screenshot().image, holds) }
 

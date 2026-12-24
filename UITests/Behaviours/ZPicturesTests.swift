@@ -25,7 +25,7 @@ final class ZPicturesTests: FingerCase {
         launch()
         openEssay(.likelyStory)
         guard let words = pageWordsInSight().filter({ $0.label.count > 90 && readable.contains($0.frame) }).max(by: { $0.label.count < $1.label.count }) else { return XCTFail("no words") }
-        drag(0, from: CGPoint(x: words.frame.midX, y: words.frame.minY + 12), rest: 1.2); sleep(1); keep("selection")
+        restOn(CGPoint(x: words.frame.midX, y: words.frame.minY + 12)); sleep(1); keep("selection")
         appears(app.readerLogo, "the reader")
     }
 
@@ -37,10 +37,26 @@ final class ZPicturesTests: FingerCase {
         bringToTheMiddle(human, "Human"); tap(human, "Human"); sleep(1); keep("circle")
         launch(environment: ["AM_PROBE": "(function () { if (!window.amT) { window.amT = 1; window.amN = 0; new MutationObserver(function (l) { l.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.className === 'wastrace') window.amN++; }); }); }).observe(document.documentElement, { childList: true, subtree: true }); } return 'traces ' + window.amN; })()"])
         openExperiment("where-the-light-begins")
-        let line = app.webViews.sliders.firstMatch
+        let line = app.webViews.sliders.firstMatch; say("slider \(line.frame) \(line.label)")
         bringToTheMiddle(line, "the red line")
-        for dy in [-90.0, 70.0, -60.0] { let f = atRest(line); drag(dy, from: CGPoint(x: f.midX, y: f.midY), speed: 300); keep("trace\(Int(dy))"); sleep(1) }
+        for dy in [-90.0, 70.0, -60.0] { let f = atRest(line); drag(dy, from: CGPoint(x: f.minX + 14, y: f.midY), speed: 300); keep("trace\(Int(dy))"); sleep(1) }
         say("probe: " + app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'PROBE traces'")).allElementsBoundByIndex.map { String($0.label.suffix(300)) }.joined(separator: " / "))
         appears(line, "the line")
+    }
+
+    /// What the page and the web view do during a pull past the start.
+    func testPull() {
+        launch(environment: ["AM_PROBE": "(function () { var w = window; if (!w.amP) { w.amP = { lo: 0, hi: 0, c: [], n: 0, k: 'GestureEvent' in w }; (function f() { var y = scrollY, m = document.documentElement.scrollHeight - innerHeight, c = getComputedStyle(document.body).backgroundColor; w.amP.lo = Math.min(w.amP.lo, y); w.amP.hi = Math.max(w.amP.hi, y - m); if (w.amP.c.indexOf(c) < 0) w.amP.c.push(c); requestAnimationFrame(f); })(); } return JSON.stringify(w.amP); })()"])
+        openEssay(.likelyStory)
+        let page = pagePart
+        for (n, d) in [(1, CGFloat(0.6)), (2, CGFloat(0.35))] {
+            DispatchQueue.global().asyncAfter(deadline: .now() + 0.9) { let s = XCUIScreen.main.screenshot(); DispatchQueue.main.async { let a = XCTAttachment(screenshot: s); a.name = "h1-pull\(n)"; a.lifetime = .keepAlways; self.add(a) } }
+            drag(d * page.height, speed: 900, hold: 1.5); sleep(1)
+        }
+        sleep(1)
+        say("pull " + app.staticTexts["reader-trace-tail"].firstMatch.label.suffix(260))
+        restOn(CGPoint(x: page.midX, y: page.midY)); sleep(1); keep("rest")
+        say("menu " + everything().filter { [.menuItem, .menu, .button].contains($0.type) }.map(\.label).joined(separator: ", "))
+        appears(app.readerLogo, "the reader")
     }
 }

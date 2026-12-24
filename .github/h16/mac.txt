@@ -1,5 +1,3 @@
-# tag | kind | device | tests. Mac run 1.
-se-mine | ui | iPhone SE (3rd generation) | ReadingTests/testTheWordsAtTheFootGoHome PageColoursTests MenuTests/testTopOfPageIsThereFarDownAlone MenuTests/testTheActionsStandOverTheArticles MenuTests/testTopOfPageAndContentsDoTheirWork MenuTests/testTheMenuAtTheLargestText ZPicturesTests
-ipad-mine | ui | iPad Pro 13-inch (M5) | ReadingTests/testTheWordsAtTheFootGoHome PageColoursTests MenuTests/testTopOfPageIsThereFarDownAlone MenuTests/testTheActionsStandOverTheArticles MenuTests/testTopOfPageAndContentsDoTheirWork MenuTests/testTheMenuAtTheLargestText ZPicturesTests
-se-main | old | iPhone SE (3rd generation) | ReadingTests/testTheWordsAtTheFootGoHome PageColoursTests MenuTests/testTopOfPageIsThereFarDownAlone MenuTests/testTheActionsStandOverTheArticles
-ipad-main | old | iPad Pro 13-inch (M5) | ReadingTests/testTheWordsAtTheFootGoHome PageColoursTests MenuTests/testTopOfPageIsThereFarDownAlone MenuTests/testTheActionsStandOverTheArticles
+# tag | kind | device | tests. Mac run 2.
+se-mine | ui | iPhone SE (3rd generation) | ReadingTests/testTheWordsAtTheFootGoHome PageColoursTests ZPicturesTests/testPull ZPicturesTests/testExperimentTouches ZPicturesTests/testPictures
+ipad-mine | ui | iPad Pro 13-inch (M5) | ReadingTests/testTheWordsAtTheFootGoHome PageColoursTests ZPicturesTests/testPull ZPicturesTests/testExperimentTouches ZPicturesTests/testPictures

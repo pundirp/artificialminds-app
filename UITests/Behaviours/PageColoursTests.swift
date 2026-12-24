@@ -42,7 +42,7 @@ final class PageColoursTests: FingerCase {
         guard let words = pageWordsInSight().filter({ $0.label.count > 90 && readable.contains($0.frame) }).max(by: { $0.label.count < $1.label.count }) else { return XCTFail("no words to select") }
         // A finger rests on the middle of the paragraph's first line.
         let line = words.frame.divided(atDistance: min(words.frame.height, 28), from: .minYEdge).slice
-        drag(0, from: CGPoint(x: line.midX, y: line.midY), rest: 1.2)
+        restOn(CGPoint(x: line.midX, y: line.midY))
         let copy = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Copy' AND (elementType == %d OR elementType == %d)",
                                                                         XCUIElement.ElementType.menuItem.rawValue, XCUIElement.ElementType.button.rawValue)).firstMatch
         appears(copy, "Copy in the system's menu over the selected word")
