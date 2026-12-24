@@ -28,4 +28,19 @@ final class ZPicturesTests: FingerCase {
         drag(0, from: words.middle, rest: 1.2); sleep(1); keep("selection")
         appears(app.readerLogo, "the reader")
     }
+
+    /// The experiments' small touches by finger: the pencil circle, and the dashed line where the red line was.
+    func testExperimentTouches() {
+        launch()
+        openExperiment("human-or-machine")
+        let human = app.buttons.matching(NSPredicate(format: "label == 'Human'")).firstMatch
+        bringToTheMiddle(human, "Human"); tap(human, "Human"); sleep(1); keep("circle")
+        launch(environment: ["AM_PROBE": "(function () { if (!window.amT) { window.amT = 1; window.amN = 0; new MutationObserver(function (l) { l.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.className === 'wastrace') window.amN++; }); }); }).observe(document.documentElement, { childList: true, subtree: true }); } return 'traces ' + window.amN; })()"])
+        openExperiment("where-the-light-begins")
+        let line = app.webViews.sliders.firstMatch
+        bringToTheMiddle(line, "the red line")
+        for dy in [-90.0, 70.0, -60.0] { let f = atRest(line); drag(dy, from: CGPoint(x: f.midX, y: f.midY), speed: 300); keep("trace\(Int(dy))"); sleep(1) }
+        say("probe: " + app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'PROBE traces'")).allElementsBoundByIndex.map { String($0.label.suffix(300)) }.joined(separator: " / "))
+        appears(line, "the line")
+    }
 }

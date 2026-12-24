@@ -1124,9 +1124,10 @@ A full refresh in the order above: every bundled page and file and the search in
 A full refresh in the order above, with `reading-minutes.py`. Every page's HTML changed, no picture did.
 - An article's last line has the words "Artificial Minds" in type where the site had its drawn logo (`svg.am-mark`, gone).
   The app shows them now: `chromeJS` in `SiteWebView.swift` leaves them, and `ReaderView` takes any link to the site's front
-  page Home as the logo in the bar does. The Canon has no `.runhead` any more; nothing in the app asked for it there.
+  page Home as the logo in the bar does.
 - A number that opens into its digits holds them in `data-full`, which the bundling tools and `check_bundle.py` took for a
-  picture's address. They pass over a value of digits alone.
+  picture's address, and so did `PageAssets`, which would have asked the site for two files that do not exist. They pass
+  over a value of digits alone.
 - The site's pink past a page's ends is the page's own colour, set during the pull. The app's web view is not opaque, so
   its background follows `underPageBackgroundColor`. A selection takes the web view's tint, the site's red: WebKit on iOS
   draws it without the page's `::selection`.
