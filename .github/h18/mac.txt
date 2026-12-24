@@ -1,3 +1,5 @@
-# run 3: the Menu's search over a result, and the older tests whose lookups changed
-se | new | iPhone SE (3rd generation) | SpokenTests/testTheMenusSearchOverAResultSaysItsCount GalleryReflowTests/testSwipedPictureFollowsLayoutAfterClosing GalleryFailureTests/testConfirmedBadPictureAfterClosingViewer GalleryReturnTests Build9FixTests/testViewerHardwareKeysWithoutEditing Build9FixTests/testViewerTitleAndButtonsFixed ShellTests/testB06ViewerNoteZoomKeys PolishTests/testWholeCaptionOverTheRow ViewerFilmTests/testFilmViewer SearchGalleryFixTests/testNoteKeepsTheArrowsAndTheCount SearchGalleryFixTests/testMenuSearchOverSearch
-ipad | new | iPad Pro 13-inch (M5) | SpokenTests/testTheMenusSearchOverAResultSaysItsCount GalleryReflowTests/testSwipedPictureFollowsLayoutAfterClosing GalleryFailureTests/testConfirmedBadPictureAfterClosingViewer GalleryReturnTests Build9FixTests/testViewerHardwareKeysWithoutEditing Build9FixTests/testViewerTitleAndButtonsFixed ShellTests/testB06ViewerNoteZoomKeys SearchGalleryFixTests/testNoteKeepsTheArrowsAndTheCount SearchGalleryFixTests/testMenuSearchOverSearch
+# run 4: with h15 in; and one test of an unreadable picture on the iPad, on main's app and here
+se | new | iPhone SE (3rd generation) | SpokenTests SearchTests ViewerLayoutTests PanelsTests
+ipad | new | iPad Pro 13-inch (M5) | SpokenTests SearchTests ViewerLayoutTests PanelsTests
+ipad-bad-main | old | iPad Pro 13-inch (M5) | GalleryFailureTests
+ipad-bad-mine | new | iPad Pro 13-inch (M5) | GalleryFailureTests
