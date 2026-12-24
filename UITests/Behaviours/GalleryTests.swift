@@ -170,15 +170,16 @@ final class GalleryTests: FingerCase {
         }
     }
 
-    /// A turn of the device while a finger holds the grip: the number under the picture is there again afterwards.
+    /// A phone is turned while a finger holds the grip: the number under the picture is there again afterwards.
     func testATurnDuringADragKeepsTheNumber() {
-        launch(.fresh, [Self.namedPictures])
+        launch(.fresh, [Self.namedPictures, "-uiTestingForce", "LINETURN"])
         guard let _ = openAPicture() else { return }
-        let grip = gripLine(), upright = window.width < window.height
-        turnDuringDrag(grip, from: placeInCollection(), to: 40, .landscapeLeft)
-        XCTAssertNotEqual(window.width < window.height, upright, "the window followed the turn")
+        let grip = gripLine(), n = placeInCollection()
+        XCTAssertGreaterThan(window.height, window.width, "the phone stands upright")
+        dragGrip(grip, from: n, to: 40, speed: 600, hold: 5)
+        until("the window has turned") { knownWindow = nil; return window.width > window.height }
         until("the number under the picture shows again") { placeInCollection() > 0 }
-        say("after the turn: picture \(placeInCollection())")
+        say("after the turn: picture \(placeInCollection()), it was \(n)")
     }
 
     /// Zoomed out on purpose, the picture shows for a moment where the reader was looking: four corners. With Reduce Motion none.

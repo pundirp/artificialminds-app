@@ -338,6 +338,9 @@ private struct LineTouch: UIViewRepresentable {
             pressed = abs(x - grip) <= (finger ? 22 : PictureLine.inset) ? x : nil
             off = pressed != nil ? grip - x : 0
             touch(.hold, x + off, finger)
+            if TestSwitch.force("LINETURN"), let scene = window?.windowScene {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2) { scene.requestGeometryUpdate(.iOS(interfaceOrientations: .landscapeRight)) }
+            }
         }
         override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
             guard holding, let t = hand, touches.contains(t) else { return }
