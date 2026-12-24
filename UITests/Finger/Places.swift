@@ -190,6 +190,18 @@ extension FingerCase {
 
     // MARK: Search and the Gallery
 
+    /// The picture viewer's line for its 99 pictures, and where the grip's middle belongs for each: 17 points or more inside its ends.
+    struct GripLine {
+        let frame: CGRect
+        func place(_ number: Int) -> CGFloat { frame.minX + 17 + (frame.width - 34) * CGFloat(number - 1) / 98 }
+    }
+
+    func gripLine(file: StaticString = #filePath, line: UInt = #line) -> GripLine {
+        let e = any("viewer-line")
+        appears(e, "the line under the picture", file: file, line: line)
+        return GripLine(frame: atRest(e))
+    }
+
     /// Opens Search and types a word on the keyboard.
     func search(for word: String, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
         tap(inFront(buttons("Search")), "the Search button", file: file, line: line)

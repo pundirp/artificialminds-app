@@ -26,6 +26,8 @@ enum TestSwitch {
     /// A bare system tab view with the app's four tab names and nothing else: what the system itself does with them at
     /// a large text size (blind B-16: Experiments behind a chevron at XXXL and AX3 on the iPad mini).
     static let plainTabs = has("-uiTestingPlainTabs")
+    /// The icons behave as with the system's Reduce Motion, which a test cannot switch on (MovingInk).
+    static let still = has("-uiTestingReduceMotion")
     /// Pictures from the network answer only after 20 s (step 4, F21: the viewer must not wait blank for them).
     static let picturesSlow = has("-uiTestingPicturesSlow")
     /// Step 6, F3 (iPads): `-uiTestingCutAt 25 -uiTestingCutFor 40`: every request fails as with no connection from 25 s
@@ -75,6 +77,7 @@ enum TestSwitch {
     /// the first web view are not asked for, and the second web view starts it (SiteWebView.swallowLeft).
     /// SPARESILENT (step 7e): a spare's blank page never counts as loaded, so its page process seems never to answer.
     /// SLOWCOVERS: screens go up and down five times slower, as on a phone that is short of time (fix-reader2, F7R).
+    /// LINECANCEL: the picture viewer's line loses its touch to another gesture after 1.2 s (PictureLine).
     /// BUSY: the main thread is held most of the time for 6 s from an address's arrival, as on a slow machine.
     static func force(_ name: String) -> Bool { forced.contains(name) }
     private static let forced: Set<String> = list("-uiTestingForce")
@@ -97,6 +100,7 @@ enum TestSwitch {
     static let forgetPlace = false
     static let siteDown = false
     static let plainTabs = false
+    static let still = false
     static let picturesSlow = false
     static let a28CapContinue = false
     static let drawTrace = false

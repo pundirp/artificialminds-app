@@ -1,0 +1,3 @@
+# run 1: does it build, and what do the fingers find
+se | xcode-27 | film | iPhone SE (3rd generation) | GalleryTests ViewerLayoutTests
+ipad | xcode-27 | film | iPad Pro 13-inch (M5) | GalleryTests ViewerLayoutTests

@@ -923,6 +923,72 @@
    ]
   },
   {
+   "id": "gallery-grip",
+   "name": "The grip of the picture viewer's line stays under the finger, and the viewer moves once when it lifts",
+   "area": "Gallery (Still Point)",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "GalleryTests/testTheGripGoesThroughTheCollection"
+   ]
+  },
+  {
+   "id": "gallery-opens-from-thumbnail",
+   "name": "A picture opens from its own thumbnail and goes back into it, and with Reduce Motion nothing moves",
+   "area": "Gallery (Still Point)",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "GalleryTests/testAPictureOpensFromItsThumbnail"
+   ]
+  },
+  {
+   "id": "gallery-drag-taken-away",
+   "name": "A drag of the grip that the system takes away changes nothing",
+   "area": "Gallery (Still Point)",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "GalleryTests/testADragTakenAwayChangesNothing"
+   ]
+  },
+  {
+   "id": "gallery-zoom-corners",
+   "name": "Four corners show for a moment where the reader was looking before a zoom out",
+   "area": "Gallery (Still Point)",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "GalleryTests/testCornersShowTheLastZoomedArea"
+   ]
+  },
+  {
    "id": "gallery-turn-keeps-place",
    "name": "A turn of the device keeps a third or more of the Gallery's pictures in sight",
    "area": "Gallery (Still Point)",

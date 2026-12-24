@@ -147,6 +147,12 @@ plant("search-word-lost-on-back", "search-result-and-back", "Back from a result,
 plant("look-leaves-a-place", "search-look-leaves-no-place", "An article once looked at from a search opens near its end: found on 23 December", says="opens at its title")
 plant("scrolled-row-stays-marked", "contents-row-stays-plain", "A finger counts as a mouse, so a row it scrolled over stays marked: found on 23 December", says="looks other than before")
 plant("picture-takes-no-pinch", "gallery-pinch-enlarges", "Two fingers do nothing to a picture", says="make the picture larger")
+plant("grip-jumps-to-the-finger", "gallery-grip", "The grip's middle jumps to the finger, so a press on it can change the picture", says="a press on the grip changes nothing|no more and no less")
+plant("picture-changes-during-drag", "gallery-grip", "The large picture changes all through a drag", says="stays as it is during the drag")
+plant("picture-comes-from-the-foot", "gallery-opens-from-thumbnail", "The viewer slides up from the screen's foot, as until build 26", says="it opens from its thumbnail|is seen on its way in")
+plant("picture-moves-all-the-same", "gallery-opens-from-thumbnail", "A picture grows out of its thumbnail with Reduce Motion switched on", says="with Reduce Motion nothing moves")
+plant("taken-drag-counts", "gallery-drag-taken-away", "A drag that the system takes away goes to the picture under it", says="taken away changes nothing")
+plant("no-corners-after-a-zoom", "gallery-zoom-corners", "No corners show after a zoom out", says="four corners show for a moment")
 plant("viewer-takes-no-swipe", "gallery-open-and-swipe", "A swipe does not show the next picture", says="goes on by one picture")
 plant("picture-off-centre", "gallery-open-and-swipe", "Pictures stand 20 points to the right", says="in the middle")
 plant("turn-goes-to-the-top", "gallery-turn-keeps-place", "A turn of the device shows the Gallery's top", says="on its side")
@@ -282,6 +288,13 @@ private struct PlantedFoot: ViewModifier {
     ("App/Viewer/PictureViewer.swift", "        .tabViewStyle(.page(indexDisplayMode: .never))\n", '        .tabViewStyle(.page(indexDisplayMode: .never))\n        .allowsHitTesting(TestSwitch.plant != "viewer-takes-no-swipe")\n'),
     ("App/Viewer/PictureViewer.swift", "            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)\n            // The picture and the model's name",
      '            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)\n            .offset(x: TestSwitch.plant == "picture-off-centre" ? 20 : 0)\n            // The picture and the model\'s name'),
+    ("App/Viewer/PictureLine.swift", "? grip - x : 0\n", '&& TestSwitch.plant != "grip-jumps-to-the-finger" ? grip - x : 0\n'),
+    ("App/Viewer/PictureLine.swift", "            hand = Hand(x: inside(x, w), n: number(at: x, w), held: true, finger: finger)\n",
+     '            hand = Hand(x: inside(x, w), n: number(at: x, w), held: true, finger: finger)\n            if TestSwitch.plant == "picture-changes-during-drag" { go(number(at: x, w)) }\n'),
+    ("App/Viewer/PictureLine.swift", "            touch(.away, 0, finger)\n", '            touch(TestSwitch.plant == "taken-drag-counts" ? .lift : .away, (hand?.location(in: self).x ?? 0) + off, finger)\n'),
+    ("App/Viewer/PictureFlight.swift", "let from = drawn ? place(key) : nil", 'let from = drawn && TestSwitch.plant != "picture-comes-from-the-foot" ? place(key) : nil'),
+    ("App/Viewer/PictureFlight.swift", "from: Calm.on ? nil : from)", 'from: Calm.on && TestSwitch.plant != "picture-moves-all-the-same" ? nil : from)'),
+    ("App/Viewer/PictureViewer.swift", "guard last.zoom >= 1.2,", 'guard last.zoom >= 1.2, TestSwitch.plant != "no-corners-after-a-zoom",'),
     ("App/Gallery/GalleryView.swift", "            .onChange(of: layout.width) { _, _ in\n                guard gridOrigin == nil, model.presentedPicture == nil else { return }\n                restore",
      '''            .onChange(of: layout.width) { before, after in
                 guard gridOrigin == nil, model.presentedPicture == nil else { return }

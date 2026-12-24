@@ -43,6 +43,8 @@ public enum Words {
     public static let settings = "Settings"
     public static let galleryName = "Still Point Gallery"
     public static let todaysPicture = "Today's picture"
+    /// What VoiceOver calls the picture viewer's line, in the website's own words. NEW STRING.
+    public static let whereInCollection = "Where you are in the collection."
     public static let todaysPictureDescription = "See one picture from the Still Point Gallery each day."
     public static let fromTheEssay = "From the essay"
     /// The website's heading over the experiments' cards (c01 to c09 pages, 11 December 2026).
