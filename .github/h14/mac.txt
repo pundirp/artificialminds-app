@@ -1,7 +1,6 @@
-# Run 2. tag | kind | device | tests
-se-a | ui | iPhone SE (3rd generation) | MenuTests HomeTests SettingsTests LargestTextTests HomeCardMenuTests/testTheOpenArticlesCardIsGreyAndInView HomeCardMenuTests/testCurrentRowIsMarkedAndInView SeamFixTests
-ipad-a | ui | iPad Pro 13-inch (M5) | MenuTests HomeTests SettingsTests LargestTextTests HomeCardMenuTests/testTheOpenArticlesCardIsGreyAndInView HomeCardMenuTests/testCurrentRowIsMarkedAndInView SeamFixTests
-se-b | ui | iPhone SE (3rd generation) | LogoHomeTests PanelsTests MatchSiteTests
-ipad-b | ui | iPad Pro 13-inch (M5) | LogoHomeTests PanelsTests MatchSiteTests
-se-c | ui | iPhone SE (3rd generation) | MenuScrollTests ReadingMenuNavigationTests MenuSearchTests SecondWalkTests/test1ArticleFromTheMenuAfterAGlanceAtItsSources
-ipad-c | ui | iPad Pro 13-inch (M5) | MenuScrollTests ReadingMenuNavigationTests MenuSearchTests
+# Run 3, with testing-mend-3. tag | kind | device | tests
+se-1 | ui | iPhone SE (3rd generation) | MenuTests HomeTests PanelsTests SeamFixTests/test8MenuAtTheLargestText SeamFixTests/test7CoversMatchTheirPages
+ipad-1 | ui | iPad Pro 13-inch (M5) | MenuTests HomeTests PanelsTests SeamFixTests/test8MenuAtTheLargestText ReadingMenuNavigationTests
+se-2 | ui | iPhone SE (3rd generation) | HomeCardMenuTests/testMenuFromHome ReadingMenuNavigationTests MenuSearchTests SecondWalkTests/test1ArticleFromTheMenuAfterAGlanceAtItsSources MenuScrollTests
+ipad-2 | ui | iPad Pro 13-inch (M5) | LogoHomeTests MatchSiteTests
+ipad-3 | ui | iPad Pro 13-inch (M5) | HomeCardMenuTests/testMenuFromHome MenuSearchTests MenuScrollTests
