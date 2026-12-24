@@ -422,6 +422,153 @@
 "name": "root",
 "shot": false,
 "settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "home",
+"name": "r10b-home",
+"settle": 2,
+"shot": false
+},
+{
+"do": "pressxy",
+"x": 0.5,
+"y": 0.62,
+"seconds": 2.2,
+"name": "r10b-held",
+"settle": 1.5,
+"dump": true,
+"in": "springboard",
+"shot": false
+},
+{
+"do": "tap",
+"name": "r10b-edit",
+"label": "Edit",
+"type": "button",
+"wait": 3,
+"settle": 1.5,
+"in": "springboard",
+"shot": false
+},
+{
+"do": "shot",
+"name": "r10b-edit-menu",
+"settle": 0.3,
+"dump": true,
+"in": "springboard",
+"shot": false
+},
+{
+"do": "tap",
+"name": "r10b-add",
+"label": "Add Widget",
+"type": "button",
+"wait": 3,
+"settle": 3,
+"in": "springboard",
+"shot": false
+},
+{
+"do": "shot",
+"name": "r10b-gallery",
+"settle": 0.3,
+"dump": true,
+"in": "springboard",
+"shot": false
+},
+{
+"do": "tap",
+"name": "r10b-field",
+"type": "search",
+"wait": 4,
+"settle": 1.5,
+"in": "springboard",
+"shot": false
+},
+{
+"do": "type",
+"text": "Artificial",
+"name": "r10b-typed",
+"settle": 2.5,
+"in": "springboard",
+"shot": false
+},
+{
+"do": "shot",
+"name": "r10b-found",
+"settle": 0.3,
+"dump": true,
+"in": "springboard",
+"shot": false
+},
+{
+"do": "tap",
+"name": "r10b-ours",
+"has": "Artificial Minds",
+"wait": 4,
+"settle": 3,
+"in": "springboard",
+"shot": true
+},
+{
+"do": "shot",
+"name": "r10b-wait-0",
+"settle": 3
+},
+{
+"do": "shot",
+"name": "r10b-wait-1",
+"settle": 3
+},
+{
+"do": "shot",
+"name": "r10b-wait-2",
+"settle": 3
+},
+{
+"do": "shot",
+"name": "r10b-wait-3",
+"settle": 3
+},
+{
+"do": "shot",
+"name": "r10b-small",
+"settle": 1,
+"dump": true,
+"in": "springboard",
+"shot": true
+},
+{
+"do": "drag",
+"x1": 0.8,
+"y1": 0.5,
+"x2": 0.2,
+"y2": 0.5,
+"seconds": 0.25,
+"hold": 0,
+"name": "r10b-medium",
+"settle": 2,
+"in": "springboard",
+"shot": true
+},
+{
+"do": "drag",
+"x1": 0.8,
+"y1": 0.5,
+"x2": 0.2,
+"y2": 0.5,
+"seconds": 0.25,
+"hold": 0,
+"name": "r10b-large",
+"settle": 2,
+"in": "springboard",
+"shot": true
 }
 ],
 "se": [
@@ -847,6 +994,153 @@
 "name": "root",
 "shot": false,
 "settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "home",
+"name": "r10b-home",
+"settle": 2,
+"shot": false
+},
+{
+"do": "pressxy",
+"x": 0.5,
+"y": 0.62,
+"seconds": 2.2,
+"name": "r10b-held",
+"settle": 1.5,
+"dump": true,
+"in": "springboard",
+"shot": false
+},
+{
+"do": "tap",
+"name": "r10b-edit",
+"label": "Edit",
+"type": "button",
+"wait": 3,
+"settle": 1.5,
+"in": "springboard",
+"shot": false
+},
+{
+"do": "shot",
+"name": "r10b-edit-menu",
+"settle": 0.3,
+"dump": true,
+"in": "springboard",
+"shot": false
+},
+{
+"do": "tap",
+"name": "r10b-add",
+"label": "Add Widget",
+"type": "button",
+"wait": 3,
+"settle": 3,
+"in": "springboard",
+"shot": false
+},
+{
+"do": "shot",
+"name": "r10b-gallery",
+"settle": 0.3,
+"dump": true,
+"in": "springboard",
+"shot": false
+},
+{
+"do": "tap",
+"name": "r10b-field",
+"type": "search",
+"wait": 4,
+"settle": 1.5,
+"in": "springboard",
+"shot": false
+},
+{
+"do": "type",
+"text": "Artificial",
+"name": "r10b-typed",
+"settle": 2.5,
+"in": "springboard",
+"shot": false
+},
+{
+"do": "shot",
+"name": "r10b-found",
+"settle": 0.3,
+"dump": true,
+"in": "springboard",
+"shot": false
+},
+{
+"do": "tap",
+"name": "r10b-ours",
+"has": "Artificial Minds",
+"wait": 4,
+"settle": 3,
+"in": "springboard",
+"shot": true
+},
+{
+"do": "shot",
+"name": "r10b-wait-0",
+"settle": 3
+},
+{
+"do": "shot",
+"name": "r10b-wait-1",
+"settle": 3
+},
+{
+"do": "shot",
+"name": "r10b-wait-2",
+"settle": 3
+},
+{
+"do": "shot",
+"name": "r10b-wait-3",
+"settle": 3
+},
+{
+"do": "shot",
+"name": "r10b-small",
+"settle": 1,
+"dump": true,
+"in": "springboard",
+"shot": true
+},
+{
+"do": "drag",
+"x1": 0.8,
+"y1": 0.5,
+"x2": 0.2,
+"y2": 0.5,
+"seconds": 0.25,
+"hold": 0,
+"name": "r10b-medium",
+"settle": 2,
+"in": "springboard",
+"shot": true
+},
+{
+"do": "drag",
+"x1": 0.8,
+"y1": 0.5,
+"x2": 0.2,
+"y2": 0.5,
+"seconds": 0.25,
+"hold": 0,
+"name": "r10b-large",
+"settle": 2,
+"in": "springboard",
+"shot": true
 }
 ]
 }
