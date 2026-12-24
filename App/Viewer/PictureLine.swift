@@ -37,7 +37,7 @@ struct PictureLine: View {
     /// The line's room in the row's layout. The grip is taller and the hand's band taller still: both stand over it.
     static let strip: CGFloat = 12
     static let inset: CGFloat = 17
-    private static let glide = Animation.timingCurve(0.2, 0.6, 0.3, 1, duration: 0.45)
+    private static let glide = Animation.timingCurve(0.2, 0.6, 0.3, 1, duration: 0.45 * Calm.second)
 
     /// As long as the website's: 84 percent of a narrow window, 56 percent of a wide one.
     static func length(in window: CGFloat) -> CGFloat { window < 780 ? min(window * 0.84, 440) : min(window * 0.56, 500) }

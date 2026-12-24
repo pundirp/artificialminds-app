@@ -82,8 +82,10 @@ final class GalleryTests: FingerCase {
     /// A finger takes the grip through the collection: the grip stays under it, the large picture stays as it is, a small
     /// picture stands over the finger, and the viewer moves once, when the finger lifts. A press on the grip changes nothing.
     func testTheGripGoesThroughTheCollection() {
-        launch(.fresh, [Self.namedPictures])
+        // Ten times as slow, a jump of the grip as the finger lifts is seen: it lasts a fifth of a second.
+        launch(.fresh, [Self.namedPictures, "-uiTestingForce", "SLOWPICTURES"])
         guard let (_, _, frame) = openAPicture() else { return }
+        sleep(4)                             // the picture is three seconds on its way from its thumbnail
         let n = placeInCollection(), grip = gripLine(), line = grip.frame, place = grip.place, goal = 61
         let title = any("viewer-title").label
         say("the line stands at \(line), its value is '\(any("viewer-line").value as? String ?? "")', picture \(n)")
@@ -95,7 +97,7 @@ final class GalleryTests: FingerCase {
 
         let upper = frame.divided(atDistance: frame.height * 0.6, from: .minYEdge).slice
         let card = CGRect(x: place(goal) - 28, y: line.midY - 34 - 78, width: 56, height: 56)
-        let film = watching(after: 1.2) { dragGrip(grip, from: n, to: goal, off: 6, speed: 160, hold: 2) }
+        let film = watching(after: 5) { dragGrip(grip, from: n, to: goal, off: 6, speed: 160, hold: 2) }
         let held = film.compactMap { shot in heldGrip(on: line, in: shot).map { (x: $0, shot: shot) } }
         say("the grip in \(held.count) of \(film.count) pictures: \(held.map { Int($0.x) }), from \(Int(place(n))) to \(Int(place(goal)))")
         guard let last = held.last else { return XCTFail("the grip is black while a finger holds it: it is in none of \(film.count) pictures") }
@@ -164,7 +166,7 @@ final class GalleryTests: FingerCase {
                 let now = points(part, in: shot)
                 var xs: [Int] = [], ys: [Int] = []
                 for (y, row) in now.enumerated() { for (x, p) in row.enumerated() where abs(Int(p) - Int(rest[y][x])) > 40 { xs.append(x); ys.append(y) } }
-                guard xs.count > 30, xs.count < 600, let a = xs.min(), let b = xs.max(), let c = ys.min(), let d = ys.max() else { return nil }
+                guard xs.count > 30, xs.count < 600, let a = xs.min(), let b = xs.max(), CGFloat(b - a) < part.width * 0.8, let c = ys.min(), let d = ys.max() else { return nil }
                 return CGRect(x: part.minX + CGFloat(a), y: part.minY + CGFloat(c), width: CGFloat(b - a + 1), height: CGFloat(d - c + 1))
             }
             say("\(still ? "still" : "moving"): corners in \(boxes.count) of \(film.count) pictures: \(boxes)")

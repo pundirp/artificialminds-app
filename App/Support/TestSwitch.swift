@@ -78,7 +78,7 @@ enum TestSwitch {
     /// SPARESILENT (step 7e): a spare's blank page never counts as loaded, so its page process seems never to answer.
     /// SLOWCOVERS: screens go up and down five times slower, as on a phone that is short of time (fix-reader2, F7R).
     /// LINECANCEL: the picture viewer's line loses its touch to another gesture after 2.5 s (PictureLine).
-    /// SLOWPICTURES: a picture on its way from its thumbnail or back, and the corners after a zoom, take ten times as long, so that a
+    /// SLOWPICTURES: a picture on its way from its thumbnail or back, the corners after a zoom and the grip's way to a new place take ten times as long, so that a
     /// test on a busy Mac sees them (Calm).
     /// BUSY: the main thread is held most of the time for 6 s from an address's arrival, as on a slow machine.
     static func force(_ name: String) -> Bool { forced.contains(name) }
