@@ -16,6 +16,9 @@ private struct KeyboardRoom: ViewModifier {
         // The reader of the size takes the place it is offered and no more, so that the guide under it measures that place
         // however tall the screen in it wants to be, and the screen's top never moves.
         GeometryReader { place in
+            #if DEBUG
+            let _ = H13.log("body place \(place.size) insets \(place.safeAreaInsets) room \(room)")
+            #endif
             content.frame(width: place.size.width, height: max(0, place.size.height - room), alignment: .top)
         }
             .background(Theme.paper)
@@ -68,6 +71,9 @@ private struct KeyboardGuide: UIViewRepresentable {
         private func tell() {
             guard window != nil else { return }
             let now = max(0, bounds.height - keyboardLayoutGuide.layoutFrame.minY)
+            #if DEBUG
+            H13.log("tell bounds \(bounds) in window \(convert(bounds, to: nil)) guide \(keyboardLayoutGuide.layoutFrame) edge \(edge.frame) now \(now) last \(last)")
+            #endif
             guard abs(now - last) > 0.5 else { return }
             last = now
             // After this pass of the layout: a change of state inside it would be lost.
@@ -78,3 +84,14 @@ private struct KeyboardGuide: UIViewRepresentable {
         }
     }
 }
+
+#if DEBUG
+enum H13 {
+    static func log(_ s: String) {
+        guard let p = ProcessInfo.processInfo.environment["AM_H13_LOG"] else { return }
+        let line = "H13 \(String(format: "%.2f", CACurrentMediaTime())) \(s)\n"
+        if let h = FileHandle(forWritingAtPath: p) { h.seekToEndOfFile(); h.write(Data(line.utf8)); try? h.close() }
+        else { try? Data(line.utf8).write(to: URL(fileURLWithPath: p)) }
+    }
+}
+#endif
