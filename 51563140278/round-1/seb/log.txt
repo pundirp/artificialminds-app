@@ -1,0 +1,61 @@
+001 launch [w-open] 4587 ms: launched with []
+002 shot [w-first] 0 ms: picture only
+002 root [root] 132 ms: at the tabs after 0 taps
+002 home [r10b-home-a] 592 ms: home
+    SPEAK ready
+002 pressxy [r10b-held-a] 2573 ms: held 0.5, 0.62
+002 tap [r10b-edit-a] 1690 ms: tap 'Edit' id= [323,3 50x24]
+002 shot [r10b-edit-menu-a] 0 ms: picture only
+002 tap [r10b-add-a] 1974 ms: tap 'Add Widget' id= [117,18 250x42]
+002 shot [r10b-gallery-a] 0 ms: picture only
+002 tap [r10b-field-a] 1784 ms: tap 'Search Widgets' id= [28,94 319x44]
+002 type [r10b-typed-a] 644 ms: typed 'Artificial', keyboard shown before
+002 shot [r10b-found-a] 0 ms: picture only
+003 tap [r10b-ours-a] 2090 ms: tap 'Artificial Minds' id= [0,160 375x72]
+004 shot [r10b-wait-0-a] 0 ms: picture only | APP NOT IN FRONT (state 3)
+005 shot [r10b-wait-1-a] 0 ms: picture only | APP NOT IN FRONT (state 3)
+006 shot [r10b-wait-2-a] 0 ms: picture only | APP NOT IN FRONT (state 3)
+007 shot [r10b-wait-3-a] 0 ms: picture only | APP NOT IN FRONT (state 3)
+008 shot [wm-a-0] 0 ms: picture only | APP NOT IN FRONT (state 3)
+009 shot [wm-a-1] 0 ms: picture only | APP NOT IN FRONT (state 3)
+010 shot [wm-a-2] 0 ms: picture only | APP NOT IN FRONT (state 3)
+010 host [log-p-a] 6244 ms: host widgetlog preview-a: ok
+011 shot [after-a] 0 ms: picture only | APP NOT IN FRONT (state 3)
+012 tap [placed-a] 2015 ms: tap ' Add Widget' id= [24,593 327x50]
+013 home [h-a] 473 ms: home
+014 shot [on-a-0] 0 ms: picture only | APP NOT IN FRONT (state 3)
+015 shot [on-a-1] 0 ms: picture only | APP NOT IN FRONT (state 3)
+016 shot [on-a-2] 0 ms: picture only | APP NOT IN FRONT (state 3)
+016 host [log-o-a] 4123 ms: host widgetlog placed-a: ok
+017 shot [on-after-a] 0 ms: picture only | APP NOT IN FRONT (state 3)
+018 launch [w-again] 4377 ms: launched with []
+018 root [root] 129 ms: at the tabs after 0 taps
+019 tap [g] 1716 ms: tap 'Gallery' id= [161,588 96x54]
+020 shot [w-g] 0 ms: picture only
+021 home [home2] 472 ms: home
+021 home [r10b-home-b] 474 ms: home
+021 pressxy [r10b-held-b] 2627 ms: held 0.5, 0.62
+021 tap [r10b-edit-b] 1554 ms: tap 'Edit' id= [323,3 50x24]
+021 shot [r10b-edit-menu-b] 0 ms: picture only
+021 tap [r10b-add-b] 1782 ms: tap 'Add Widget' id= [117,18 250x42]
+021 shot [r10b-gallery-b] 0 ms: picture only
+021 tap [r10b-field-b] 1776 ms: tap 'Search Widgets' id= [28,94 319x44]
+021 type [r10b-typed-b] 559 ms: typed 'Artificial', keyboard shown before
+021 shot [r10b-found-b] 0 ms: picture only
+022 tap [r10b-ours-b] 2003 ms: tap 'Artificial Minds' id= [0,160 375x72]
+023 shot [r10b-wait-0-b] 0 ms: picture only | APP NOT IN FRONT (state 3)
+024 shot [r10b-wait-1-b] 0 ms: picture only | APP NOT IN FRONT (state 3)
+025 shot [r10b-wait-2-b] 0 ms: picture only | APP NOT IN FRONT (state 3)
+026 shot [r10b-wait-3-b] 0 ms: picture only | APP NOT IN FRONT (state 3)
+027 shot [wm-b-0] 0 ms: picture only | APP NOT IN FRONT (state 3)
+028 shot [wm-b-1] 0 ms: picture only | APP NOT IN FRONT (state 3)
+029 shot [wm-b-2] 0 ms: picture only | APP NOT IN FRONT (state 3)
+029 host [log-p-b] 4471 ms: host widgetlog preview-b: ok
+030 shot [after-b] 0 ms: picture only | APP NOT IN FRONT (state 3)
+031 tap [placed-b] 1910 ms: tap ' Add Widget' id= [24,593 327x50]
+032 home [h-b] 474 ms: home
+033 shot [on-b-0] 0 ms: picture only | APP NOT IN FRONT (state 3)
+034 shot [on-b-1] 0 ms: picture only | APP NOT IN FRONT (state 3)
+035 shot [on-b-2] 0 ms: picture only | APP NOT IN FRONT (state 3)
+035 host [log-o-b] 4515 ms: host widgetlog placed-b: ok
+036 shot [on-after-b] 0 ms: picture only | APP NOT IN FRONT (state 3)

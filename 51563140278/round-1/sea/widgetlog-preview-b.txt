@@ -1,0 +1,36 @@
+21758 lines read
+1 x TodaysPictureWidget>:50741] is not RunningBoard jetsam managed.
+1 x TodaysPictureWidget>:50741] Ignoring jetsam update because this process is not memory-managed
+3 x TodaysPicture:systemSmall::(null)~(null)] currentViewableEntry: No content - failed to load - before inital lookup performed: Using url `file:
+2 x TodaysPicture:systemSmall::(null)~(null)] currentViewableEntry: No content - failed to load - after inital lookup performed: Using url `file:
+1 x TodaysPictureWidget[55081:14b7af9] [com.apple.chrono:archiving] Widget archival failed due to image being too large [2] - (560, 700), totalArea: 392000 > max[375161.6
+15 x TodaysPicture:systemSmall:(noIntent) - error: WidgetKit.WidgetArchiver.ArchivingError.imageTooLarge(size: (560.0, 700.0), maximumSize: (642.4000000000001, 584.0))
+15 x TodaysPicture] reload: failed
+3 x TodaysPicture] Reload failed; 1 retries remaining: CHSErrorDomain (1050) Error Domain=CHSErrorDomain Code=1050 "timelineReloadFailed" UserInfo={NSDebugDescription=timelineRel
+2 x TodaysPicture:systemMedium::(null)~(null)] currentViewableEntry: No content - failed to load - before inital lookup performed: Using url `file:
+2 x TodaysPicture:systemLarge::(null)~(null)] currentViewableEntry: No content - failed to load - before inital lookup performed: Using url `file:
+1 x TodaysPictureWidget[55081:14b7af9] [com.apple.chrono:archiving] Widget archival failed due to image being too large [4] - (560, 700), totalArea: 392000 > max[375161.6
+1 x TodaysPictureWidget[55081:14b7af9] [com.apple.chrono:archiving] Widget archival failed due to image being too large [8] - (560, 700), totalArea: 392000 > max[375161.6
+1 x TodaysPicture] Reload failed; 1 retries remaining: CHSErrorDomain (1050) Error Domain=CHSErrorDomain Code=1050 "timelineReloadFailed" UserInfo={NSUnderlyingError=0x1086c66d0 
+1 x TodaysPictureWidget[55081:14b7af9] [com.apple.chrono:archiving] Widget archival failed due to image being too large [14] - (560, 700), totalArea: 392000 > max[375161.
+1 x TodaysPicture] Reload failed; 0 retries remaining: CHSErrorDomain (1050) Error Domain=CHSErrorDomain Code=1050 "timelineReloadFailed" UserInfo={NSUnderlyingError=0x1086c7870 
+1 x TodaysPictureWidget[55081:14b7af9] [com.apple.chrono:archiving] Widget archival failed due to image being too large [18] - (560, 700), totalArea: 392000 > max[375161.
+1 x TodaysPicture] Reload failed: CHSErrorDomain (1050) Error Domain=CHSErrorDomain Code=1050 "timelineReloadFailed" UserInfo={NSUnderlyingError=0x1083f85d0 
+4 x TodaysPicture] New state: failed
+1 x Archive Failed loading the binary archive from ~
+1 x TodaysPictureWidget[55081:14b7af9] [com.apple.chrono:archiving] Widget archival failed due to image being too large [20] - (560, 700), totalArea: 392000 > max[375161.
+1 x TodaysPictureWidget[55081:14b7af9] [com.apple.chrono:archiving] Widget archival failed due to image being too large [34] - (560, 700), totalArea: 392000 > max[375161.
+1 x TodaysPicture] Reload failed; 0 retries remaining: CHSErrorDomain (1050) Error Domain=CHSErrorDomain Code=1050 "timelineReloadFailed" UserInfo={NSUnderlyingError=0x1083fa3a0 
+1 x TodaysPictureWidget[55081:14b7af9] [com.apple.chrono:archiving] Widget archival failed due to image being too large [48] - (560, 700), totalArea: 392000 > max[375161.
+1 x TodaysPicture] Reload failed; next attempt due at 2026-12-24T06:22:40-05:00: CHSErrorDomain (1050) Error Domain=CHSErrorDomain Code=1050 "timelineReloadFailed" UserI
+1 x TodaysPictureWidget[55081:14b7af9] [com.apple.chrono:archiving] Widget archival failed due to image being too large [62] - (560, 700), totalArea: 392000 > max[375161.
+1 x TodaysPicture] Reload failed; 0 retries remaining: CHSErrorDomain (1050) Error Domain=CHSErrorDomain Code=1050 "timelineReloadFailed" UserInfo={NSUnderlyingError=0x10875ad90 
+1 x TodaysPictureWidget[55081:14b7af9] [com.apple.chrono:archiving] Widget archival failed due to image being too large [76] - (560, 700), totalArea: 392000 > max[375161.
+1 x TodaysPicture] Reload failed; next attempt due at 2026-12-24T06:23:20-05:00: CHSErrorDomain (1050) Error Domain=CHSErrorDomain Code=1050 "timelineReloadFailed" UserI
+1 x TodaysPictureWidget[55081:14b7af9] [com.apple.chrono:archiving] Widget archival failed due to image being too large [90] - (560, 700), totalArea: 392000 > max[375161.
+1 x TodaysPictureWidget[55081:14b7af9] [com.apple.chrono:archiving] Widget archival failed due to image being too large [94] - (560, 700), totalArea: 392000 > max[375161.
+1 x TodaysPictureWidget[55081:14b7af9] [com.apple.chrono:archiving] Widget archival failed due to image being too large [96] - (560, 700), totalArea: 392000 > max[375161.
+1 x TodaysPictureWidget[55081:14b7af9] [com.apple.chrono:archiving] Widget archival failed due to image being too large [100] - (560, 700), totalArea: 392000 > max[375161
+1 x TodaysPicture] Reload failed; 0 retries remaining: CHSErrorDomain (1050) Error Domain=CHSErrorDomain Code=1050 "timelineReloadFailed" UserInfo={NSDebugDescription=timelineRel
+1 x TodaysPictureWidget[55081:14b7af9] [com.apple.chrono:archiving] Widget archival failed due to image being too large [104] - (560, 700), totalArea: 392000 > max[375161
+1 x TodaysPicture] Reload failed: CHSErrorDomain (1050) Error Domain=CHSErrorDomain Code=1050 "timelineReloadFailed" UserInfo={NSUnderlyingError=0x10875aeb0 
