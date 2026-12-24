@@ -1,5 +1,5 @@
-Brief 4: the eleven steps, the grey half and the last three articles, on the newest branches
+Brief 4: the articles not yet read whole
 app: h10 (ae3e337), h12 (4d880b7) and h13 (699fdf4) on main bb6ff12
-devices: se pro mini ipad
+devices: se ipad
 site: 414f1fe437f0f0b823cc95776e52c6fdee67e967
 wait: 5
