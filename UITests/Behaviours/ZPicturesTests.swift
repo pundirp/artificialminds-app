@@ -44,19 +44,33 @@ final class ZPicturesTests: FingerCase {
         appears(line, "the line")
     }
 
-    /// What the page and the web view do during a pull past the start.
-    func testPull() {
-        launch(environment: ["AM_PROBE": "(function () { var w = window; if (!w.amP) { w.amP = { lo: 0, hi: 0, c: [], n: 0, k: 'GestureEvent' in w }; (function f() { var y = scrollY, m = document.documentElement.scrollHeight - innerHeight, c = getComputedStyle(document.body).backgroundColor; w.amP.lo = Math.min(w.amP.lo, y); w.amP.hi = Math.max(w.amP.hi, y - m); if (w.amP.c.indexOf(c) < 0) w.amP.c.push(c); requestAnimationFrame(f); })(); } return JSON.stringify(w.amP); })()"])
-        openEssay(.likelyStory)
-        let page = pagePart
-        for (n, d) in [(1, CGFloat(0.6)), (2, CGFloat(0.35))] {
-            DispatchQueue.global().asyncAfter(deadline: .now() + 0.9) { let s = XCUIScreen.main.screenshot(); DispatchQueue.main.async { let a = XCTAttachment(screenshot: s); a.name = "h1-pull\(n)"; a.lifetime = .keepAlways; self.add(a) } }
-            drag(d * page.height, speed: 900, hold: 1.5); sleep(1)
+    private func film(_ name: String, _ act: () -> Void) {
+        final class Film: @unchecked Sendable { let l = NSLock(); var s: [(Date, XCUIScreenshot)] = []; var over = false }
+        let f = Film(), done = DispatchSemaphore(value: 0), t = Date()
+        DispatchQueue.global(qos: .userInitiated).async {
+            while !f.l.withLock({ f.over }) { let x = XCUIScreen.main.screenshot(); f.l.withLock { f.s.append((Date(), x)) } }
+            done.signal()
         }
-        sleep(1)
-        say("pull " + app.staticTexts["reader-trace-tail"].firstMatch.label.suffix(260))
-        restOn(CGPoint(x: page.midX, y: page.midY)); sleep(1); keep("rest")
-        say("menu " + everything().filter { [.menuItem, .menu, .button].contains($0.type) }.map(\.label).joined(separator: ", "))
+        act(); f.l.withLock { f.over = true }; _ = done.wait(timeout: .now() + 5)
+        say("film \(name) \(f.s.count) " + f.s.map { String(format: "%.2f", $0.0.timeIntervalSince(t)) }.joined(separator: " "))
+        for k in stride(from: 0, to: f.s.count, by: max(1, f.s.count / 10)) {
+            let a = XCTAttachment(screenshot: f.s[k].1); a.name = "h2-\(name)-\(100 + k)" + (isPad ? "-ipad" : "-se"); a.lifetime = .keepAlways; add(a)
+        }
+    }
+    /// What the page and the web view do during a pull past the start, a long press, and at the foot.
+    func testDiag() {
+        let js = "(function () { var w = window; if (!w.amP) { w.amP = { lo: 0, hi: 0, s: 0, w: '', e: [] }; ['contextmenu','selectstart','touchcancel','click'].forEach(function (n) { document.addEventListener(n, function (e) { w.amP.e.push(n + (e.defaultPrevented ? '!' : '')); }); }); document.addEventListener('selectionchange', function () { var t = String(getSelection()); w.amP.s++; if (t) w.amP.w = t.slice(0, 20); }); (function f() { var y = scrollY, m = document.documentElement.scrollHeight - innerHeight; w.amP.lo = Math.min(w.amP.lo, y); w.amP.hi = Math.max(w.amP.hi, y - m); requestAnimationFrame(f); })(); } var l = document.querySelector('.endlink'), q = function (e) { var r = e.getBoundingClientRect(); return Math.round(r.left * 10) / 10 + '+' + Math.round(r.width * 10) / 10; }; return JSON.stringify([w.amP, l ? [q(l), q(l.children[0]), q(l.children[1]), q(l.querySelector('.sp-endbtn')), getComputedStyle(l).columnGap, getComputedStyle(l).letterSpacing] : 0]); })()"
+        for (k, essay) in [Essay.camera, .likelyStory, .law].enumerated() {
+            launch(environment: ["AM_PROBE": js])
+            openEssay(essay)
+            if k == 0 { film("top") { drag(0.6 * pagePart.height, hold: 1.5) } }
+            guard let words = pageWordsInSight().filter({ $0.label.count > 40 }).max(by: { $0.label.count < $1.label.count }) else { continue }
+            say("press \(words.frame) \(words.label.prefix(50))")
+            let line = words.frame.divided(atDistance: min(words.frame.height, 28), from: .minYEdge).slice
+            film("press\(k)") { restOn(CGPoint(x: line.midX, y: line.midY)); sleep(2) }
+            say("menu " + everything().filter { $0.type == .menuItem || $0.label == "Copy" || $0.label == "Look Up" }.map { "\($0.type.rawValue) \($0.label)" }.joined(separator: ", "))
+            say("told " + app.staticTexts["reader-trace-tail"].firstMatch.label.suffix(520).replacingOccurrences(of: "\n", with: " | "))
+        }
         appears(app.readerLogo, "the reader")
     }
 }

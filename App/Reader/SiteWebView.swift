@@ -640,7 +640,7 @@ struct SiteWebView: UIViewRepresentable {
             coordinator.web = web
             // Past the page's end the page's own colour shows: the site makes it pink during a pull (23 December 2026).
             coordinator.paper = web.observe(\.underPageBackgroundColor) { [weak web] _, _ in
-                MainActor.assumeIsolated { web?.backgroundColor = web?.underPageBackgroundColor ?? .white }
+                MainActor.assumeIsolated { web?.backgroundColor = web?.underPageBackgroundColor ?? .white; model.trace("paper \(String(describing: web?.underPageBackgroundColor))") }
             }
             // Each file of this page the app serves is a sign the load is alive (step 6, F2): under a slow connection
             // WebKit's commit came 32 s after the app had served the page (run 49787082719), and the wait's timer must
