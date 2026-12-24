@@ -1,6 +1,6 @@
 # Walk 5, for brief 5: the things nobody had checked before submission
 
-**This report is being built part by part.** The verdict goes here when the last part is done. Finished so far: part 1 (an update over build 26), part 2 (privacy), part 3 (VoiceOver and the largest text) and part 4 (the dead tap). Part 5 is half done: the new Menu (h14) is walked, and the icon motions (h15) are not on `main` yet.
+**This report is being built part by part.** The verdict goes here when the last part is done. Finished so far: part 1 (an update over build 26), part 2 (privacy), part 3 (VoiceOver and the largest text) and part 4 (the dead tap). Part 5 is nearly done: the new Menu (h14) and most of the icon motions (h15) are in it. All four changes are on `main` now (`3b23f26`), and the last walk is next on the Mac.
 
 ## For Pundir's ten minutes with a real iPhone
 
@@ -183,4 +183,25 @@ For VoiceOver the rows, the heading "Articles", the cards and Load more all have
 
 ### The icon motions (h15)
 
-Not on `main` yet when this was written.
+Filmed on iPhone SE and iPhone 17 Pro at `main` `3b23f26`, first as the app comes and then with the system's Reduce Motion on. I read the films moment by moment.
+
+**Each icon moves once, the tap acts at once, and with Reduce Motion on no icon moves.** The new screen starts to come while the icon still moves, or before it. No motion lasts longer than half a second, and none came back a second time.
+
+| Icon | What it does once | On film |
+|---|---|---|
+| Latest, Gallery, Experiments, Home | The clock's hand turns, the sun crosses the hill, a bubble goes up the flask, the door opens | [SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-5/icons-se-1.jpg), [Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-5/icons-pro-1.jpg) |
+| Load more, the arrow after Read | Presses and springs back | The same two sheets |
+| Contents in the reader's bar | Its three lines slide one after the other | [SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-5/icons-se-2.jpg), [Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-5/icons-pro-2.jpg) |
+| The lens in the search field, when the last result goes | A red pupil looks left, then right | The same two sheets |
+| The name Artificial Minds | The three dots of the i's hop one after the other | The same two sheets |
+| Share | Its arrow rises while the panel is open | The same two sheets |
+| Save to Photos | A small picture falls into a tray where the three dots are | The same two sheets |
+
+With Reduce Motion on the same taps give the same screens as soon, and the icons only change their color: [SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-5/still-se-1.jpg), [and its second sheet](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-5/still-se-2.jpg), [Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-5/still-pro-1.jpg), [and its second sheet](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-5/still-pro-2.jpg).
+
+The two arrows of the picture viewer, Search in the bar and Contents in the Menu are being filmed now.
+
+Two small things:
+
+- **The arrow of Load more stands on a new card for a quarter of a second.** The words go at once and the cards come, and the arrow stays on top of card 6 until its motion ends. [Film](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51549684250/round-1/pro/home-ink-more.mp4), from 2.6 seconds.
+- **On the first save the falling picture is partly hidden.** iOS asks for the Photos permission at that moment, and the question covers part of it on iPhone SE. It happens once in the life of the app.
