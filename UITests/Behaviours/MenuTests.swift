@@ -122,6 +122,8 @@ final class MenuTests: FingerCase {
         closeMenu()
         readPastOneScreen()
         check(true, "far down an article")
+        closeMenu()
+        checkActions(["Top of page", "Contents", "Full site map", "About Artificial Minds", "Settings"], over: "an article far down")
         tap(app.buttons["menu-about"].firstMatch, "About in the Menu")
         articleShown("About, by its row in the Menu")
         sleep(1)
