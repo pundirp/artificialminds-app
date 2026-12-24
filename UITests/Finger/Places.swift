@@ -12,7 +12,6 @@ extension FingerCase {
         static let likelyStory = Essay(id: "4", title: "A Likely Story", path: "did-ai-write-this/a-likely-story.html")
         static let talkingMachine = Essay(id: "5", title: "A Talking Machine of Your Own", path: "artificial-mind-of-your-own/a-talking-machine-of-your-own.html")
         static let finch = Essay(id: "6a", title: "Who Killed Aldous Finch?", path: "A-Salon-of-Witnesses/who-killed-aldous-finch.html")
-        static let attention = Essay(id: "6b", title: "How Attention Works in a Transformer", path: "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html")
         static let searchMe = Essay(id: "2a", title: "Can Artificial Minds Feel? Search Me.", path: "can-artificial-minds-feel/can-artificial-minds-feel.html")
         static let attention = Essay(id: "6b", title: "How Attention Works in a Transformer", path: "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html")
         static let canon = Essay(id: "7", title: "The AI-Future Canon", path: "AI-future-canon/ai-future-canon.html")
