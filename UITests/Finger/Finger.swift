@@ -75,6 +75,16 @@ extension FingerCase {
         tap(at: f.height > 34 ? CGPoint(x: f.maxX - 16, y: f.minY + 10) : CGPoint(x: f.midX, y: f.midY))
     }
 
+    /// The system's own question, such as whether the app may add to the photo library, stands over the app and is no part of
+    /// it. When it asks within so many seconds, the answer is Allow.
+    func allowIfTheSystemAsks(within seconds: Double) {
+        let system = XCUIApplication(bundleIdentifier: "com.apple.springboard"), allow = system.buttons["Allow"].firstMatch
+        guard isThere(allow, within: seconds) else { return }
+        let f = atRest(allow)
+        tap(at: CGPoint(x: f.midX, y: f.midY))
+        goes(allow, "the system's question, after Allow")
+    }
+
     // MARK: Drags
 
     /// One drag that rests at first (`rest`, in seconds), moves, and stops before the finger lifts, so the list does not

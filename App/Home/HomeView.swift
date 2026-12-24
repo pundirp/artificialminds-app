@@ -115,6 +115,8 @@ struct OpenCardPanel: View {
     /// The drags of the list the card stands in.
     var drag: DragGuard
     @State private var pressed = false
+    /// Goes up with each tap: the chevron beside Read moves once.
+    @State private var plays = 0
 
     var body: some View {
         let art = model.homeArt.card(for: card.piece.url)
@@ -200,7 +202,7 @@ struct OpenCardPanel: View {
         Button { open() } label: {
             HStack(spacing: 4) {
                 Text(card.opensGallery ? Words.openGallery : Words.read).font(Theme.sans(17, weight: .semibold))
-                InkIcon("am-chevron-right", size: 16)
+                MovingInk("am-chevron-right", size: 16, plays: plays)
             }
         }
         .buttonStyle(.plain)
@@ -223,6 +225,7 @@ struct OpenCardPanel: View {
     }
 
     func open() {
+        plays += 1
         model.openHomeCard = card.id
         model.go(card.opensGallery ? .gallery : .reader(pieceID: card.piece.id, fragment: nil))
     }
