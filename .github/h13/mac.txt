@@ -1,4 +1,4 @@
-# tag | app | device | tests
+# tag | app | device | tests (2)
 proold | old | iPad Pro 13-inch (M5) | SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn H13ShotsTests
 pro | new | iPad Pro 13-inch (M5) | SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn SearchTests MenuTests ExperimentsTests H13ShotsTests
 mini | new | iPad mini (A17 Pro) | SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn H13ShotsTests
