@@ -1,0 +1,10 @@
+000 host [textsize-accessibility-extra-extra-extra-large] 209 ms: host textsize accessibility-extra-extra-extra-large: ok
+001 launch [big] 4487 ms: launched with []
+001 root [root] 137 ms: at the tabs after 0 taps
+001 tap [menu] 1961 ms: tap 'Menu' id= [327,22 44x44]
+001 tap [menu-all] 1840 ms: tapped after a scroll by the test: 'Load more' id=menu-more [28,2168 318x53]
+001 until [menu-to-6a] 6496 ms: in sight after 4 swipes: '7, Who Killed Aldous Finch? A Transformer Explainer' id=tile-6a [16,175 343x467]
+002 tap [finch-b-open] 1882 ms: tap '7, Who Killed Aldous Finch? A Transformer Explainer' id=tile-6a [16,109 343x467]
+    SPEAK ready
+003 audit [v-finch-b] 2412 ms: audit: 0 remarks
+094 walk [finch-b] 180004 ms: stopped at 90 screens, the end not reached
