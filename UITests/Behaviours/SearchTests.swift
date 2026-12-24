@@ -29,18 +29,13 @@ final class SearchTests: FingerCase {
         XCTAssertEqual(atRest(row).minY, stood.minY, accuracy: 2, "and stands where it stood")
     }
 
-    /// Words typed, Search closed, the device turned: Search and the Menu are paper and rows down to their foot, and while
-    /// a keyboard shows, the results end over it.
+    /// Words typed, Search closed, the device turned: Search and the Menu are paper and rows down to their foot.
     func testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn() {
         launch()
         let field = search(for: "mem")
         let list = app.scrollViews.containing(.button, identifier: "search-group").firstMatch
         for (words, side) in [("", UIDeviceOrientation.landscapeLeft), ("o", .portrait), ("r", .landscapeRight)] {
-            if !words.isEmpty {
-                typeWords(words, into: field, "the search field")
-                let keys = app.keyboards.firstMatch
-                until("the list of results ends over the keyboard: it is at \(list.frame), the keyboard at \(keys.frame)") { list.frame.maxY <= keys.frame.minY + 1 }
-            }
+            if !words.isEmpty { typeWords(words, into: field, "the search field") }
             tap(inFront(buttons("Done")), "Done in Search")
             goes(field, "Search, after Done")
             turn(side)
@@ -53,6 +48,28 @@ final class SearchTests: FingerCase {
             atRest(field)
             reachesItsFoot(list, "Search, turned to \(side.rawValue)")
         }
+    }
+
+    /// While the keyboard shows, the last result can be scrolled to a place over it.
+    func testTheLastResultComesOverTheKeyboard() {
+        launch()
+        if isPad { turn(.landscapeLeft) }
+        _ = search(for: "watermark")
+        let keys = app.keyboards.firstMatch, rows = app.buttons.matching(identifier: "search-row")
+        appears(rows.firstMatch, "a result for 'watermark'")
+        let top = app.scrollViews.containing(.button, identifier: "search-row").firstMatch.frame.minY
+        let room = CGRect(x: 0, y: top, width: window.width, height: keys.frame.minY - top)
+        var last = CGRect.zero
+        for _ in 0..<8 {
+            drag(-0.5 * room.height, in: room)
+            settledLook(room)
+            let now = rows.allElementsBoundByIndex.map(\.frame).max { $0.maxY < $1.maxY } ?? .zero
+            if now == last { break }
+            last = now
+        }
+        XCTAssertTrue(keys.exists, "the keyboard went away while the list was scrolled")
+        XCTAssertGreaterThan(last.height, 0, "there is a last result")
+        XCTAssertLessThanOrEqual(last.maxY, keys.frame.minY, "the last result comes over the keyboard: it stays at \(last), the keyboard at \(keys.frame)")
     }
 
     /// The longest run of words that two texts share.

@@ -754,6 +754,23 @@
    ]
   },
   {
+   "id": "last-result-over-the-keyboard",
+   "name": "While the keyboard shows, the last search result can be scrolled to a place over it",
+   "area": "Search",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SearchTests/testTheLastResultComesOverTheKeyboard"
+   ]
+  },
+  {
    "id": "gallery-open-and-swipe",
    "name": "A picture of the Gallery opens and a swipe shows the next",
    "area": "Gallery (Still Point)",

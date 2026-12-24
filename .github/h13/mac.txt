@@ -1,3 +1,7 @@
-# probe of the room
-pro | new | iPad Pro 13-inch (M5) | H13ShotsTests/testRoom
-miniold | old | iPad mini (A17 Pro) | H13ShotsTests/testRoom H13ShotsTests/testMenuTurnedWithTheKeyboardUp SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn
+# tag | app | device | tests
+pro | new | iPad Pro 13-inch (M5) | SearchTests ExperimentsTests HomeCardMenuTests
+mini | new | iPad mini (A17 Pro) | SearchTests H13ShotsTests
+se | new | iPhone SE (3rd generation) | SearchTests ExperimentsTests H13ShotsTests HomeCardMenuTests
+proold | old | iPad Pro 13-inch (M5) | SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn
+pro2 | new | iPad Pro 13-inch (M5) | MatchSiteTests
+se2 | new | iPhone SE (3rd generation) | MatchSiteTests PanelsTests

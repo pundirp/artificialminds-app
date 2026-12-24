@@ -48,17 +48,4 @@ final class H13ShotsTests: FingerCase {
         tap(inFront(buttons("Done")), "Done"); sleep(1)
         openMenu(); shot("menu-after")
     }
-    /// Search with the keyboard up, upright and on its side: the list is drawn to its end and measured.
-    func testRoom() {
-        continueAfterFailure = true
-        let log = NSTemporaryDirectory() + "h13-\(UUID().uuidString).txt"
-        launch(environment: ["AM_H13_LOG": log])
-        _ = search(for: "watermark"); sleep(1); shot("room-up")
-        let rows = app.scrollViews.containing(.button, identifier: "search-group").firstMatch
-        for _ in 0..<14 { drag(-150, from: CGPoint(x: window.midX, y: rows.frame.minY + 190), speed: 900) }
-        sleep(1); shot("room-end")
-        turn(.landscapeLeft); sleep(1); shot("room-side")
-        for e in app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'search-'")).allElementsBoundByIndex.suffix(3) { say("last \(e.identifier) \(e.frame)") }
-        for l in ((try? String(contentsOfFile: log, encoding: .utf8)) ?? "no log").split(separator: "\n") { print(l) }
-    }
 }
