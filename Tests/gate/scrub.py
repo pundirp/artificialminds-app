@@ -6,9 +6,8 @@
 It replaces the workspace path, the home folder, the account's name and the machine's names in each line. It prints
 nothing about itself: a closed pipe or an error ends it without a word, since a traceback would print a path.
 """
-import os
+import os, sys; sys.path[:] = [p for p in sys.path if __name__ != "__main__" or os.path.realpath(p) not in (os.path.dirname(os.path.realpath(__file__)), os.getcwd())]   # Python's own modules alone
 import subprocess
-import sys
 
 
 def names():

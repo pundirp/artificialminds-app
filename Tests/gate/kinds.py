@@ -3,6 +3,7 @@
 
 It lists the systems and the kinds of device that this Mac has. It lists no simulator, and changes nothing.
 """
+import os, sys; sys.path[:] = [p for p in sys.path if __name__ != "__main__" or os.path.realpath(p) not in (os.path.dirname(os.path.realpath(__file__)), os.getcwd())]   # Python's own modules alone
 import json
 import re
 import subprocess

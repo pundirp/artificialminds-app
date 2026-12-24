@@ -1,9 +1,9 @@
 """The runner of tools/test.py: a failure, a skip, a check that did not run and a slow level all end in a failure."""
+import os, sys; sys.path.sort(key=lambda p: os.path.realpath(p) in (os.path.dirname(os.path.realpath(__file__)), os.getcwd()))   # Python's own modules first
 import contextlib
 import importlib.util
 import io
 import json
-import os
 import re
 import shutil
 import tempfile
@@ -544,6 +544,16 @@ class Runner(unittest.TestCase):
             self.assertEqual(status, 0)
             self.assertIn("no Swift toolchain", out)
             self.assertIn("for this part of the level alone", out)
+
+
+class Isolated(unittest.TestCase):
+    def test_a_row_starts_python_cut_off_from_the_folders_around_it(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.dict(os.environ, {"PYTHONPATH": folder}):
+            with open(os.path.join(folder, "json.py"), "w", encoding="utf-8") as f:
+                f.write("raise SystemExit('REPLACED')\n")
+            r = runner.run_row({"id": "a", "name": "a", "kind": "check", "run": ["python3", "-c", "import json; print(json.dumps(1), 'fine')"], "must_print": "fine"},
+                               folder, os.path.join(folder, "out"))
+        self.assertEqual(r["status"], "passed", r)
 
 
 if __name__ == "__main__":

@@ -10,6 +10,7 @@ final class MenuTests: FingerCase {
         bring(tile, what, in: list)
         tap(tile, what)
         pageShown(.toddler)
+        stays("\(Essay.toddler.title) is on the screen") { look(pagePart).ink > Self.blankInk && isPage(.toddler) }
     }
 
     /// A finger that rests on an article and then scrolls the list opens nothing, however long it rested.
@@ -86,7 +87,7 @@ final class MenuTests: FingerCase {
         sleep(1)
         checkActions(["Full site map", "Settings"], over: "About, which has no contents and no row to itself")
         tap(app.buttons["menu-map"].firstMatch, "Full site map in the Menu")
-        appears(app.buttons["menu-articles"].firstMatch, "the site map, with its way back")
+        stays(app.buttons["menu-articles"].firstMatch, "the site map, with its way back")
         XCTAssertFalse(app.buttons["menu-map"].exists, "the site map has no row to itself")
     }
 
@@ -145,7 +146,7 @@ final class MenuTests: FingerCase {
         check(true, "far down the Gallery")
         tap(app.buttons["menu-top"].firstMatch, "Top of page in the Menu")
         goes(app.buttons["tile-1"].firstMatch, "the Menu, after Top of page")
-        until("the Gallery is at its start again") { start.exists && abs(start.frame.minY - stood) < 2 }
+        stays("the Gallery is at its start again") { start.exists && abs(start.frame.minY - stood) < 2 }
     }
 
     /// At first the Menu shows full rows alone, the open article in the last place. Load more shows all twelve in order and
@@ -217,7 +218,7 @@ final class MenuTests: FingerCase {
         }
         openMenu()
         tap(app.buttons["menu-contents"].firstMatch, "Contents in the Menu")
-        appears(list, "the contents, by their row in the Menu")
+        stays(list, "the contents, by their row in the Menu")
         XCTAssertFalse(menuIsUp, "the Menu is closed")
     }
 

@@ -7,12 +7,11 @@ The words, each with its reason, and the places where they are known to stand ar
 strings in the app's own code, Starter/app.json, and the text, the picture descriptions and the names for VoiceOver in the
 bundled pages. A sentence that a page's script puts together while it runs is not seen. Python 3 standard library only.
 """
+import os, sys; sys.path[:] = [p for p in sys.path if __name__ != "__main__" or os.path.realpath(p) not in (os.path.dirname(os.path.realpath(__file__)), os.getcwd())]   # Python's own modules alone
 import argparse
 import html.parser
 import json
-import os
 import re
-import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 APP = ("App", "Widget", "AMCore/Sources")       # most of the app's words stand in AMCore, in Words.swift

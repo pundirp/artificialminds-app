@@ -19,7 +19,8 @@ What it looks at:
 Prints one line per finding: "FAIL <check> <page>: <what>" or "note ...". Exit status 1 when there is a FAIL.
 Taken from tools/fable-corners/check-bundle.py of the corners round (December 2026). Standard library only.
 """
-import argparse, collections, hashlib, json, os, re, sys
+import os, sys; sys.path[:] = [p for p in sys.path if __name__ != "__main__" or os.path.realpath(p) not in (os.path.dirname(os.path.realpath(__file__)), os.getcwd())]   # Python's own modules alone
+import argparse, collections, hashlib, json, re
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit, unquote
 

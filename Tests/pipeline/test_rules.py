@@ -1,6 +1,9 @@
 """Each rule of check_rules.py, once on a small tree that keeps it and once on a tree that breaks it."""
+import os, sys; sys.path.sort(key=lambda p: os.path.realpath(p) in (os.path.dirname(os.path.realpath(__file__)), os.getcwd()))   # Python's own modules first
+import importlib.util
 import json
-import os
+import re
+import subprocess
 import tempfile
 import unittest
 
@@ -227,7 +230,7 @@ class Rules(unittest.TestCase):
         self.assertBreaks("required-rows", "300 seconds")
 
     def test_a_test_that_calls_an_outside_host(self):
-        for line in ("import urllib." + "request", "await fet" + "ch('https://example.org')", "cu" + "rl https://example.org"):
+        for line in ("x = urllib." + "request", "await fet" + "ch('https://example.org')", "cu" + "rl https://example.org"):
             with self.subTest(line):
                 self.put("Tests/a/test_a.py", line + "\n")
                 self.assertBreaks("no-network", "line 1")
@@ -408,7 +411,7 @@ jobs:
         self.assertEqual(self.breaks(), [])
 
     def test_the_install_runs_no_test(self):
-        for text in ("run([\"node\", \"run.mjs\"])\n", "run([\"python3\", \"tools/test.py\", \"quick\"])\n", "import layout\n"):
+        for text in ("run([\"node\", \"run.mjs\"])\n", "run([\"python3\", \"tools/test.py\", \"quick\"])\n", check_rules.FIRST_LINE + "\nimport layout\n"):
             with self.subTest(text):
                 self.put("Tests/pages/install.py", text)
                 self.register(ROW, helpers={"Tests/pages/install.py": "brings WebKit"})
@@ -562,6 +565,71 @@ jobs:
         self.assertEqual(self.breaks(), [])
 
     # what stands in the files
+    # the names of Python's own modules
+    def test_a_file_that_takes_the_place_of_a_module_of_pythons(self):
+        for path in ("tools/json.py", "tools/json/__init__.py", "Tests/pipeline/Difflib.py", "Tests/a/zipfile.cpython-312-x86_64-linux-gnu.so", ".github/actions/x/re.py",
+                     "Testing/x/subprocess.pyc", "argparse.py", "unittest/__init__.py", "tools/imp.py", "tools/sitecustomize.py"):
+            with self.subTest(path):
+                self.put(path, "")
+                self.assertTrue([x for x in self.breaks() if x.startswith(f"python-names {path} ")], self.breaks())
+                os.remove(os.path.join(self.root, path))
+        self.put("tools/jsons.py", "")
+        self.put("tools/json.mjs", "")               # Python does not load it
+        self.assertEqual(self.breaks(), [])
+
+    def test_a_tool_that_imports_before_pythons_own_modules_are_first(self):
+        self.put("tools/plant.py", '"""What it does."""\n' + check_rules.FIRST_LINE + "\nimport json\n")
+        self.assertEqual(self.breaks(), [])
+        for text in ("import json\n" + check_rules.FIRST_LINE + "\n", "import os, sys\n", "    from json import load\n"):
+            self.put("tools/plant.py", text)
+            self.assertBreaks("python-path", "tools/plant.py", "its first import")
+
+    def test_a_self_test_has_a_line_of_its_own(self):
+        self.register(ROW, helpers={"Tests/pipeline/test_x.py": "a"})
+        for line, faults in ((check_rules.FIRST_LINE_OF_A_TEST, 0), (check_rules.FIRST_LINE, 1)):
+            self.put("Tests/pipeline/test_x.py", line + "\nimport json\n")
+            self.assertEqual(len(self.breaks()), faults, self.breaks())
+
+    def test_no_tool_loads_a_file_beside_it_in_the_place_of_a_module(self):
+        """The second reader's escape of 24 December, for every tool and every module: files with the names of Python's own modules stand beside
+        each tool, in the folder it is started from and in PYTHONPATH. Each says so when it runs."""
+        tools = [p for p in map(os.path.normpath, check_rules.files_under(check_rules.HERE, ".")) if p.endswith(".py")
+                 and re.match(r"Tests/|Testing/isolated/|tools/(test|plant|ready|check-|sync-index)", p)]
+        # Those of other systems too: subprocess asks for msvcrt on every system, and only Windows has it.
+        names = sorted(n for n in getattr(sys, "stdlib_module_names", ["json", "re", "argparse", "zipfile", "difflib", "subprocess"]) if not n.startswith("_"))
+        folders = {os.path.dirname(p) for p in tools} | {"."}
+        for path in tools:
+            with open(os.path.join(check_rules.HERE, path), encoding="utf-8") as f:
+                text = f.read()
+            self.put(path, re.split(r"\n(?=if __name__ ==)", text)[0] + "\n")
+        self.put("Tests/REGISTER.json", "{}")
+        for folder in folders:
+            for name in names:
+                self.put(f"{folder}/{name}.py", "import os\nos.write(1, b'REPLACED ' + __file__.encode() + b'\\n')\nraise SystemExit(0)\n")
+
+        def said(*words, cwd=".", **more):
+            p = subprocess.run([sys.executable, *words], cwd=os.path.join(self.root, cwd), env={**os.environ, **more}, capture_output=True, text=True, timeout=60)
+            return p.stdout + p.stderr
+        self.assertGreater(len(tools), 20)
+        for path in tools:
+            if path == "Testing/isolated/check.py":          # it does its work as it loads, and needs the app's files
+                continue
+            for cwd in (".", os.path.dirname(path)):
+                with self.subTest(path, cwd=cwd):
+                    ran = re.findall(r"REPLACED .*/(\w+)\.py", said(os.path.relpath(path, cwd), cwd=cwd))
+                    if "/test_" in path:                     # its folder stays at the end, so what this system lacks is found: the rule python-names is red then
+                        ran = [n for n in ran if importlib.util.find_spec(n)]
+                    self.assertEqual(ran, [])
+        self.assertNotIn("REPLACED", said("Testing/isolated/check.py"))
+        # The runner starts each row with -I, so PYTHONPATH counts for nothing, and the workflow starts the self tests so.
+        self.assertIn("REPLACED", said("-m", "unittest", "discover", "-s", "Tests/a"))
+        self.assertNotIn("REPLACED", said("-I", "-m", "unittest", "discover", "-s", "Tests/a", PYTHONPATH="tools"))
+        # Without the line the same files do run: else this test would prove nothing.
+        with open(os.path.join(self.root, "tools/test.py"), encoding="utf-8") as f:
+            text = f.read()
+        self.put("tools/test.py", text.replace(check_rules.FIRST_LINE, "import os, sys"))
+        self.assertIn("REPLACED", said("tools/test.py"))
+
     def test_a_long_dash(self):
         for path in ("Tests/a/test_a.py", "tools/test.py", ".github/workflows/new.yml", "UITests/Behaviours/Base.swift"):
             with self.subTest(path):

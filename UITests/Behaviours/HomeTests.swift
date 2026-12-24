@@ -17,7 +17,7 @@ final class HomeTests: FingerCase {
         pageShown(essay)
         XCTAssertTrue(pageWordsInSight().contains { $0.label.contains(essay.title) }, "the page opens with its title on the screen")
         leaveTheReader()
-        appears(read, "the open card, after a swipe back")
+        stays(read, "the open card, after a swipe back")
     }
 
     /// The logo in the reader's bar goes Home in one step from the second article, with every card closed.

@@ -1,10 +1,9 @@
 """Tests/pages/install.py: what the page checks need arrives, or the run fails and says that it was the install."""
+import os, sys; sys.path.sort(key=lambda p: os.path.realpath(p) in (os.path.dirname(os.path.realpath(__file__)), os.getcwd()))   # Python's own modules first
 import importlib.util
 import io
 import json
-import os
 import subprocess
-import sys
 import tempfile
 import time
 import unittest

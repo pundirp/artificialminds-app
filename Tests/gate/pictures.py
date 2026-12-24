@@ -6,11 +6,10 @@
 No text file and no path is copied. RESULTS.json is what `xcresulttool get test-results tests` said. A row of the
 register with "pictures": false keeps none: its test opens a share sheet or the page with the message form.
 """
+import os, sys; sys.path[:] = [p for p in sys.path if __name__ != "__main__" or os.path.realpath(p) not in (os.path.dirname(os.path.realpath(__file__)), os.getcwd())]   # Python's own modules alone
 import json
-import os
 import re
 import shutil
-import sys
 
 
 def failed(node, out):

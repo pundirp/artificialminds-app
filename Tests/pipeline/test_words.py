@@ -1,7 +1,7 @@
 """The words that make no sense in the app: a new one fails, a known one is printed, and one that is gone must leave the list."""
+import os, sys; sys.path.sort(key=lambda p: os.path.realpath(p) in (os.path.dirname(os.path.realpath(__file__)), os.getcwd()))   # Python's own modules first
 import importlib.util
 import json
-import os
 import tempfile
 import unittest
 

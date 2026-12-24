@@ -10,10 +10,9 @@ anything else is refused before a Mac sees it, so no stranger's pull request can
 the branch it came by. A branch ready/... holds the very commit that main will become (tools/ready.py makes it), so nothing
 is joined into that one: when it does not hold the newest main, the run ends and says so.
 """
-import os
+import os, sys; sys.path[:] = [p for p in sys.path if __name__ != "__main__" or os.path.realpath(p) not in (os.path.dirname(os.path.realpath(__file__)), os.getcwd())]   # Python's own modules alone
 import re
 import subprocess
-import sys
 
 REPO = "https://github.com/pundirp/artificialminds-app.git"
 

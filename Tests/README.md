@@ -80,12 +80,15 @@ Every screen test is built on `FingerCase` in `UITests/Finger/` and acts through
   at the screen's foot where the home indicator is, is never in sight. At a list's end it takes less than 12 points: all of the
   thing must stand in the list, nothing that the tool knows may lie over any part of it (a button, link, switch, field, key,
   picture, words, a bar, a surface at the side), and a finger must reach it. Then the list is moved a little and back, and the
-  two pictures show whether something without a name lies over it, such as a bar's plain ground or a half clear shade. No test
-  counts swipes. It cannot see: such a surface over a thing that already stands 12 points clear, where the middle of the thing
+  pictures show whether something without a name lies over it, such as a bar's plain ground or a half clear shade. A picture that
+  moves by itself is no cover: two pictures at rest and one at the end tell it (`CoverCheck.swift`, which has unit tests on Linux).
+  No test counts swipes. It cannot see: a half clear shade over a thing that moves by itself; such a surface over a thing that already stands 12 points clear, where the middle of the thing
   is free; a surface of the same shade as the thing under it, or over the list's last 12 points at the right alone; one over a list that does not scroll at all; and an unseen layer
   that the tool does not know and that takes the touch, where the test fails at its next step, when the tap has led nowhere.
 - `appears`, `goes` and `until` look at once and then several times a second. Do not use the tool's own `waitForExistence`: it
   looks for the first time after a full second.
+- `stays` is for a test's last word on what the screen shows: it is there, and it is still there a second later. One look alone
+  takes a thing that shows for a moment and goes.
 - `readable`, `pageItems`, `look` and `layoutFaults` read the screen.
 - `openEssay`, `openMenu`, `openSettings`, `goToChapter` and others are the ways through the app.
 
@@ -118,6 +121,9 @@ quick check and the gate, and the quick check fails for a row that has none.
 
 The scratch copy holds what git knows: `git add` a new test file first.
 
+A plant with `passes=True` is a change that is no fault, such as a playing picture. Its test must stay green, else the check raises a
+false alarm. It does not count as the fault that a row must have.
+
 Several names stand with commas between them. All screen faults together take longer than one job may, so run them by
 halves. The id of a row stands for all its faults. Keep the list under 300 letters: GitHub starts no run with a longer one, and
 says "workflow file issue". Plant a bug that somebody could really make: the right thing, slightly wrong. When the quick check says that a
@@ -149,7 +155,9 @@ Both steps list what the branch made looser than main (`Tests/pipeline/looser.py
   accepted for now, what an install brings or runs (`package.json`, `package-lock.json`, `.npmrc`, `install.py`), `project.yml`,
   `AMCore/Package.swift`, a test plan or scheme of Xcode, and test code that is not in Swift
 - in any Swift test file, also a new one: a new line that can change results from outside a test. Such a line watches XCTest,
-  puts another body into a call, ends the program, or overrides something for a whole class
+  puts another body into a call, ends the program, overrides something for a whole class, or reaches a class or a call by a
+  name that is put together while the test runs
+- every new file in `tools/`, `Tests/`, `Testing/` and `.github/`, and every new script or Python file anywhere, whatever it is called
 
 When the list is not empty, a second agent who did not write the branch reads it. Then `prepare <branch> --read-by <agent>`
 writes that name into the commit. Without a name nothing is made.
@@ -272,6 +280,11 @@ owner's: when one shows up, add a row under `known` and tell him. Change no sent
 Its first lines list the rules. The breaks that are known are in `Tests/pipeline/known-exceptions.json`, each with its
 exact line, a reason and a date, and every run prints them. A new workflow with a job on a GitHub Mac needs an entry
 there.
+
+Python puts the folder of a script in front of its own modules, so a file `tools/json.py` would run inside `tools/test.py` in the
+place of Python's json. Three things stand against it. The first import of every tool is one fixed line that takes its own folder
+and the current one out of the way (`FIRST_LINE` in `check_rules.py`: copy it into a new tool, and load a neighbour by its path as
+`looser.py` does). The runner and quick.yml start Python with `-I`. And the rule `python-names` fails on such a name.
 
 Tests live in `Tests/`, `UITests/Behaviours/` and `AMCore/Tests/`. In `tools/` and `Testing/` the rule checker knows a
 test by its name: `check`, `check-...`, `test-...` or `test_...`.

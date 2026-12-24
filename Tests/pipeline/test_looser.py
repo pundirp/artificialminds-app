@@ -1,8 +1,8 @@
 """The "looser than main" list: each way in which a branch once weakened a test, or could, shows in it. And ready.py."""
+import os, sys; sys.path.sort(key=lambda p: os.path.realpath(p) in (os.path.dirname(os.path.realpath(__file__)), os.getcwd()))   # Python's own modules first
 import importlib.util
 import io
 import json
-import os
 import re
 import subprocess
 import tempfile
@@ -321,10 +321,37 @@ class Looser(unittest.TestCase):
         self.assertListed(t, f"{HOME}: a new line can change results from outside a test (XCTestObservation)")
         t.new[HOME] = t.read(HOME) + "final class Q { let old = method_setImplementation(m, i) }\n"
         self.assertListed(t, "(method_setImplementation)")
+        # The second reader's escape of 24 December: XCTest reached by names that are put together while the test runs.
+        t = Changed()
+        t.new["UITests/Fable/Z.swift"] = "\n".join(("import XCTest", "extension XCTestCase {", "    static func hush() {",
+            '        let c = objc_getClass("XCTest" + "ObservationCenter") as! NSObject.Type', '        let s = Selector("shared" + "TestObservationCenter")',
+            "        _ = c.perform(s)", "    }", "}", ""))
+        self.assertListed(t, "(objc_getClass)", "(Selector()", "(perform()")
+        for line, word in (('NSSelectorFromString("a" + "b")', "NSSelectorFromString"), ('NSExpression(format: "x")', "NSExpression"), ("import ObjectiveC", "import ObjectiveC"),
+                           ('c.value(forKey: "shared" + "x")', "value(forKey"), ('dlopen(nil, 0)', "dlopen"), ("class_getInstanceMethod(c, s)", "class_getInstanceMethod")):
+            t = Changed()
+            t.new["AMCore/Tests/AMCoreTests/Z.swift"] = f"let z = 1\n{line}\n"
+            self.assertListed(t, f"({word}")
         # Lines that were there are not told again.
         t = Changed()
         t.new["UITests/Finger/ToolWaits.swift"] = "// a remark\n" + t.read("UITests/Finger/ToolWaits.swift")
         self.assertListed(t, "the judge: UITests/Finger/ToolWaits.swift changed", lines=1)
+
+    def test_every_new_file_in_the_folders_of_the_judge(self):
+        """The second reader's escapes of 24 December: tools/json.py ran inside tools/test.py, and a new action of our own."""
+        for path in ("tools/json.py", "tools/json/__init__.py", "tools/a-tool.mjs", "Tests/gate/zipfile.py", "Tests/pipeline/test_new.py", "Tests/pipeline/x.txt",
+                     "Tests/pages/lib/x.mjs", "Tests/site/x.mjs", ".github/actions/x/action.yml", ".github/actions/x/run.sh", ".github/workflows/testflight-too.yml",
+                     ".github/x.md", "Testing/x.py", "unittest.py", "App/x.py"):
+            with self.subTest(path):
+                t = Changed()
+                t.new[path] = "x = 1\n"
+                self.assertListed(t, f"{path} is new: read it", lines=1)
+        t = Changed()
+        t.new["App/New.swift"] = "let a = 1\n"
+        self.assertListed(t, lines=0)
+        # What makes the Xcode project is a judge too.
+        t.new["tools/xcodegen-version"] = "0\n"
+        self.assertListed(t, "the judge: tools/xcodegen-version changed", lines=1)
 
     def test_a_switch_around_a_whole_test(self):
         t = Changed()

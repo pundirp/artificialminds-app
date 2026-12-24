@@ -27,7 +27,7 @@ final class GalleryTests: FingerCase {
         XCTAssertEqual(atRest(next).midX, window.midX, accuracy: 4, "the next picture stands in the middle")
         tap(close, "Close")
         goes(close, "the picture, after Close")
-        until("the collection is back") { !picturesInSight().isEmpty }
+        stays("the collection is back") { !picturesInSight().isEmpty }
     }
 
     /// Two fingers that move apart on a picture make it larger, and moved together they bring the whole picture back.
@@ -147,7 +147,7 @@ final class GalleryTests: FingerCase {
         tap(app.buttons.matching(NSPredicate(format: "label == 'Picture 21' OR label BEGINSWITH 'Next picture, 21 '")).firstMatch, "the arrow to picture 21")
         until("the arrow goes on by one") { placeInCollection() == 21 }
         swipe(toNext: false, across: upper)
-        until("a swipe goes back by one") { placeInCollection() == 20 }
+        stays("a swipe goes back by one") { placeInCollection() == 20 }
     }
 
     /// A drag that the system takes away changes nothing: the grip goes back to the picture on show.
@@ -300,7 +300,7 @@ final class GalleryTests: FingerCase {
         for (side, name) in [(UIDeviceOrientation.landscapeLeft, "on its side"), (.portrait, "upright again")] {
             turn(side)
             var now: Set<String> = []
-            until("\(name), a third of the pictures that were in sight still are", within: 6) {
+            stays("\(name), a third of the pictures that were in sight still are", within: 6) {
                 now = picturesInSight()
                 return before.intersection(now).count * 3 >= before.count
             }

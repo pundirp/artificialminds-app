@@ -10,11 +10,10 @@ It writes into FOLDER:
                 throws caches away, and a branch cannot be sure to see main's
 A question that GitHub does not answer is written down as such, and the summary then fails: it never guesses.
 """
+import os, sys; sys.path[:] = [p for p in sys.path if __name__ != "__main__" or os.path.realpath(p) not in (os.path.dirname(os.path.realpath(__file__)), os.getcwd())]   # Python's own modules alone
 import io
 import json
-import os
 import subprocess
-import sys
 import time
 import zipfile
 

@@ -13,15 +13,14 @@ The gate's workflow calls these two:
   python3 tools/plant.py --judge FOLDER NAMES                 reads what the Mac left: did each test fail as it should?
 NAMES is a plant, several with commas, the id of a row, or "all".
 """
+import os, sys; sys.path[:] = [p for p in sys.path if __name__ != "__main__" or os.path.realpath(p) not in (os.path.dirname(os.path.realpath(__file__)), os.getcwd())]   # Python's own modules alone
 import contextlib
 import hashlib
 import importlib.util
 import io
 import json
-import os
 import re
 import subprocess
-import sys
 import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -120,6 +119,8 @@ def faults(root=ROOT):
             apply(root, plant["edits"], dry=True)
         except Stale as e:
             out.append(f"{plant['name']}: {e}")
+        if plant["passes"] and rows[plant["row"]]["kind"] != "screen":
+            out.append(f"{plant['name']}: only a screen test can be asked to stay green")
         if on_the_mac(plant) and not (plant["switches"] or plant["page"] or plant["edits"]) and rows[plant["row"]]["area"] != "Logic with no screen" \
                 and plant["row"] != "release-build" and not any(f'"{plant["name"]}"' in new for _, _, new, *_ in book.APP):
             out.append(f"{plant['name']}: nothing in APP plants it")
@@ -127,7 +128,7 @@ def faults(root=ROOT):
         apply(root, book.APP, dry=True)
     except Stale as e:
         out.append(f"the screen plants: {e}")
-    has = {p["row"] for p in book.PLANTS.values()}
+    has = {p["row"] for p in book.PLANTS.values() if not p["passes"]}
     out += [f"{id}: a row of the quick check or the gate with no planted fault, so nobody has seen it fail" for id, r in rows.items()
             if {"quick", "gate"} & set(r["levels"]) and id not in has]
     return out
@@ -253,6 +254,11 @@ def judge(folder, words, out=None):
                 continue                                    # it shows as "did not run"
             r = runner.judge_case(case)
             said = " / ".join(r["why"])
+            if plant["passes"]:
+                good = r["status"] == "passed"
+                results.append({**row, "status": "passed" if good else "failed", "seconds": r["seconds"], "notes": ["no fault, and the test stayed green, as it should"] if good else [],
+                                "why": [] if good else [f"a false alarm: this change is no fault, and {plant['row']} said: {said[:300]}"]})
+                continue
             good = r["status"] == "failed" and re.search(plant["says"], said)
             why = f"{plant['row']} said: {said[:300]}" if r["status"] == "failed" else f"{plant['row']} {r['status']} with the fault in the app"
             results.append({**row, "status": "passed" if good else "failed", "seconds": r["seconds"], "notes": [why] if good else [],

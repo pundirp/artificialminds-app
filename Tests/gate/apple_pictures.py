@@ -9,13 +9,16 @@ has a row in the gate that asks for its own "passed" line. The program prints th
 filtered. Swift builds inside this copy of the repository. The tests make folders in the system's temporary
 folder, and each removes its own: test_gate_tools.py holds them to that.
 """
-import os
+import os, sys; sys.path[:] = [p for p in sys.path if __name__ != "__main__" or os.path.realpath(p) not in (os.path.dirname(os.path.realpath(__file__)), os.getcwd())]   # Python's own modules alone
+import importlib.util
 import re
 import subprocess
-import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import scrub
+if "scrub" not in sys.modules:                  # by its path: nothing else can stand in for it
+    spec = importlib.util.spec_from_file_location("scrub", os.path.join(os.path.dirname(os.path.abspath(__file__)), "scrub.py"))
+    sys.modules["scrub"] = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sys.modules["scrub"])
+scrub = sys.modules["scrub"]
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 

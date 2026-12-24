@@ -58,7 +58,7 @@ final class ReadingTests: FingerCase {
         tapOver(words, up: 20, "the words Artificial Minds, near the upper edge of their room")
         goes(app.readerLogo, "the essay, after a tap on the words")
         XCTAssertTrue(tab("Home").isSelected, "Home is shown")
-        until("Home's first card is on the screen") { isInReach(any("band-1")) }
+        stays("Home's first card is on the screen") { isInReach(any("band-1")) }
         XCTAssertFalse(read.exists, "every card is closed")
     }
 

@@ -21,18 +21,24 @@ The rules, by the name each FAIL line starts with:
   home-folder                 no path of a person's home folder stands in a file of the testing system
   no-network                  no test asks an outside host for anything
   install-scripts             no package runs a script of its own when it is installed, which would be before the clock
+  python-names                no file beside the tools has the name of one of Python's own modules, which it would replace
+  python-path                 every Python tool puts Python's own modules first, before it imports anything
 
 Breaks that are known are in known-exceptions.json, each with its exact line, its reason and its date. They are printed on every run.
 Python 3 standard library only.
 """
+import os, sys; sys.path[:] = [p for p in sys.path if __name__ != "__main__" or os.path.realpath(p) not in (os.path.dirname(os.path.realpath(__file__)), os.getcwd())]   # Python's own modules alone
 import argparse
 import importlib.util
 import json
-import os
 import re
-import sys
 
 WORKFLOWS = ".github/workflows"
+# The first import of every Python tool, word for word. Python puts the folder of a script in front of its own modules, so a new
+# tools/json.py would run inside tools/test.py in the place of json. os and sys are there before any script starts. The self
+# tests are loaded by name from their folder, so there it goes to the end.
+FIRST_LINE = """import os, sys; sys.path[:] = [p for p in sys.path if __name__ != "__main__" or os.path.realpath(p) not in (os.path.dirname(os.path.realpath(__file__)), os.getcwd())]   # Python's own modules alone"""
+FIRST_LINE_OF_A_TEST = """import os, sys; sys.path.sort(key=lambda p: os.path.realpath(p) in (os.path.dirname(os.path.realpath(__file__)), os.getcwd()))   # Python's own modules first"""
 OLD_WORKFLOWS = {"testflight-api.yml", "testflight.yml", "asc-status.yml"}   # here before the testing system
 OLD_LIST = "Tests/pipeline/old-screen-tests.txt"
 EXCEPTIONS = "Tests/pipeline/known-exceptions.json"
@@ -361,8 +367,8 @@ def plain_runs(root):
             yield path, "workflow", "--allow-missing-toolchain is for a developer's machine alone"
         for i, line in enumerate(text.splitlines(), 1):
             if re.search(r"tools/test\.py|unittest discover", line) and \
-                    not re.fullmatch(r"\s*(?:- +)?(?:run: )?python3 (?:tools/test\.py|-m unittest discover)(?: (?:[\w./-]+|\$\{\{ [\w.]+ \}\}))*", line):
-                yield path, f"line {i}", "write the call of the runner alone on its line, with nothing before or after it"
+                    not re.fullmatch(r"\s*(?:- +)?(?:run: )?python3 (?:tools/test\.py|-I -m unittest discover)(?: (?:[\w./-]+|\$\{\{ [\w.]+ \}\}))*", line):
+                yield path, f"line {i}", "write the call of the runner alone on its line, with nothing before or after it, and python3 -I before -m unittest"
 
 
 # ---------------------------------------------------------------- the register and the tree
@@ -506,7 +512,7 @@ RAW_IN_LIBRARY = {
     r"\bfunc\s+test\w*\s*\(\s*\)": "the library holds no test: tests go in " + NEW_SCREEN_TESTS + "/",
 }
 # What makes a test able to fail. One that names none of these proves nothing.
-MEASURES = r"\bXCTAssert\w*\s*\(|\bXCTUnwrap\s*\(|\b(pageShown|articleShown|appears|goes|until|standsWhereItStood|check)\s*\("
+MEASURES = r"\bXCTAssert\w*\s*\(|\bXCTUnwrap\s*\(|\b(pageShown|articleShown|appears|goes|until|stays|standsWhereItStood|check)\s*\("
 
 
 def swift_code(text, keep_strings=False):
@@ -673,6 +679,38 @@ def no_network(root):
     yield from find_in(root, paths, call, "a test that could call an outside host")
 
 
+def own_modules():
+    """The names of Python's own modules, of this Python and of the older one on the Mac, and what Python runs by itself as it starts."""
+    folder = os.path.dirname(os.__file__)
+    names = set(sys.builtin_module_names) | set(getattr(sys, "stdlib_module_names", ())) | {x.split(".")[0] for x in os.listdir(folder)}
+    names |= {"asynchat", "asyncore", "binhex", "cgi", "cgitb", "crypt", "distutils", "formatter", "imghdr", "imp", "mailcap", "nntplib", "parser", "pipes",
+              "smtpd", "sndhdr", "spwd", "sunau", "symbol", "telnetlib", "uu", "xdrlib", "sitecustomize", "usercustomize"}
+    return {x.lower() for x in names} - {"test", "", "site-packages", "dist-packages", "__pycache__", "lib", "config"}      # tools/test.py is ours
+
+
+def python_names(root):
+    """`import json` takes the first json that Python finds. A module can be a file, a compiled one or a folder."""
+    own = own_modules()
+    paths = [p for f in ("tools", "Tests", "Testing", ".github") for p in files_under(root, f)]
+    paths += [p for p in sorted(os.listdir(root)) if os.path.isfile(os.path.join(root, p))]
+    paths += [f"{d}/__init__.py" for d in sorted(os.listdir(root)) if os.path.isfile(os.path.join(root, d, "__init__.py"))]
+    for path in paths:
+        if path.lower().endswith((".py", ".pyc", ".pyw", ".so", ".pyd")):
+            name = next((x for x in path.lower().split("/") if x.split(".")[0] in own), None)
+            if name:
+                yield path, name.split(".")[0], "it has the name of one of Python's own modules and could run in its place: give it another name"
+
+
+def python_path(root):
+    paths = [p for p in files_under(root, "Tests") + files_under(root, "Testing/isolated") + files_under(root, "tools") if p.endswith(".py")
+             and (not p.startswith("tools/") or re.match(r"tools/(test|plant|ready|check-[\w-]+|sync-index-words)\.py$", p))]
+    for path in paths:
+        first = next((x for x in read(root, path).splitlines() if re.match(r"\s*(import\s+\w|from\s+[\w.]+\s+import\b)", x)), None)
+        name = "FIRST_LINE_OF_A_TEST" if re.match(r"Tests/pipeline/test_\w+\.py$", path) else "FIRST_LINE"
+        if first not in (None, globals()[name]):
+            yield path, "import", f"a file beside it could replace a module of Python's: its first import must be the line {name} of check_rules.py"
+
+
 def required_rows(root):
     """The runner has this check too. Here it speaks in the same words when a row is gone or the runner is not asked."""
     path = os.path.join(HERE, "tools", "test.py")
@@ -698,7 +736,7 @@ RULES = {"continue-on-error": continue_on_error, "hosted-mac": hosted_mac, "quic
          "finger-library": finger_library, "required-rows": required_rows, "register": register,
          "unit-rows": unit_rows, "old-screen-tests": old_screen_tests,
          "skip-reason": skip_reason, "long-dash": long_dash, "home-folder": home_folder, "no-network": no_network,
-         "install-scripts": install_scripts}
+         "install-scripts": install_scripts, "python-names": python_names, "python-path": python_path}
 
 
 def check(root):

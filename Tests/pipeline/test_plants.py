@@ -1,9 +1,9 @@
 """The planted faults still fit the code, every row has one, and the tool that plants them can say no."""
+import os, sys; sys.path.sort(key=lambda p: os.path.realpath(p) in (os.path.dirname(os.path.realpath(__file__)), os.getcwd()))   # Python's own modules first
 import contextlib
 import importlib.util
 import io
 import json
-import os
 import tempfile
 import unittest
 from unittest import mock
@@ -59,6 +59,20 @@ class Plants(unittest.TestCase):
         self.assertEqual(status, 1)
         self.assertIn("passed with the fault in the app", out)
         self.assertEqual(self.judged(name, None)[0], 1)
+
+    def test_a_change_that_is_no_fault_must_leave_the_test_green(self):
+        name = "menu-first-row-moves"
+        self.assertEqual(self.judged(name, {"result": "Passed"})[0], 0)
+        status, out = self.judged(name, {"result": "Failed", "children": [{"nodeType": "Failure Message", "name": "it is covered"}]})
+        self.assertEqual(status, 1)
+        self.assertIn("a false alarm", out)
+        self.assertEqual(self.judged(name, None)[0], 1)
+        # It is not the fault that a row of the gate must have.
+        row = plant.book.PLANTS[name]["row"]
+        with mock.patch.dict(plant.book.PLANTS):
+            for other in [k for k, p in plant.book.PLANTS.items() if p["row"] == row and not p["passes"]]:
+                del plant.book.PLANTS[other]
+            self.assertIn(f"{row}: a row of the quick check or the gate with no planted fault", " ".join(plant.faults()))
 
     def test_a_test_has_one_fault_in_each_round(self):
         for (n, short), some in plant.rounds(plant.chosen(["all"])).items():

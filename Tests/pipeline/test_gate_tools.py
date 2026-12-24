@@ -1,13 +1,12 @@
 """The tools of the gate's jobs: the joined tree, the questions to GitHub, the build for Apple, the pictures."""
+import os, sys; sys.path.sort(key=lambda p: os.path.realpath(p) in (os.path.dirname(os.path.realpath(__file__)), os.getcwd()))   # Python's own modules first
 import contextlib
 import importlib.util
 import io
 import json
-import os
 import plistlib
 import re
 import subprocess
-import sys
 import tempfile
 import unittest
 import zipfile

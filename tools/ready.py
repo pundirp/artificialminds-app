@@ -21,18 +21,21 @@ passed. It stops nothing.
 It asks GitHub with gh and fetches with git. It pushes nothing and changes no file: it prints the lines to push. Exit
 status 0 for prepared or READY, 1 for a no, 2 when it could not find out.
 """
+import os, sys; sys.path[:] = [p for p in sys.path if __name__ != "__main__" or os.path.realpath(p) not in (os.path.dirname(os.path.realpath(__file__)), os.getcwd())]   # Python's own modules alone
 import argparse
+import importlib.util
 import io
 import json
-import os
 import re
 import subprocess
-import sys
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "Tests", "pipeline"))
-import looser
+if "looser" not in sys.modules:                  # by its path: nothing else can stand in for it
+    spec = importlib.util.spec_from_file_location("looser", os.path.join(ROOT, "Tests", "pipeline", "looser.py"))
+    sys.modules["looser"] = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sys.modules["looser"])
+looser = sys.modules["looser"]
 
 REPO = "pundirp/artificialminds-app"
 LEVELS = {"quick": ("quick.yml", "the quick check"), "gate": ("gate.yml", "the merge gate")}

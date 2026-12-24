@@ -15,10 +15,9 @@ difference fails with exit status 1 and says which file and line, or which categ
 
 Usage: python3 tools/check-privacy.py   (from the repository root; Python 3 standard library only)
 """
-import os
+import os, sys; sys.path[:] = [p for p in sys.path if __name__ != "__main__" or os.path.realpath(p) not in (os.path.dirname(os.path.realpath(__file__)), os.getcwd())]   # Python's own modules alone
 import plistlib
 import re
-import sys
 
 # Shipping targets: the manifest, and the code compiled into that target (project.yml, targets ArtificialMinds and
 # TodaysPictureWidget; both link the AMCore package).

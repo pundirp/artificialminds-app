@@ -14,15 +14,14 @@ What a level holds is written in Tests/REGISTER.json (Tests/README.md says how).
 with what ran and prints one summary. The exit status is 1 when a check failed, when a check that was to run did not,
 or when the level took longer than its budget. Python 3 standard library only.
 """
+import os, sys; sys.path[:] = [p for p in sys.path if __name__ != "__main__" or os.path.realpath(p) not in (os.path.dirname(os.path.realpath(__file__)), os.getcwd())]   # Python's own modules alone
 import argparse
 import importlib.util
 import json
-import os
 import re
 import shutil
 import signal
 import subprocess
-import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -172,7 +171,7 @@ def run_row(row, root, out):
     r = {"id": row["id"], "name": row["name"], "kind": row["kind"], "status": "failed", "seconds": 0.0, "why": []}
     command = list(row["run"])
     if command[0] == "python3":
-        command[0] = sys.executable
+        command[:1] = [sys.executable, "-I"]       # nothing in the folder it starts in, or in PYTHONPATH, can stand in for a module of Python's
     elif not shutil.which(command[0]):
         r["status"] = "skipped"
         r["why"] = ["no Swift toolchain" if command[0] == "swift" else f"{command[0]} is not installed"]
@@ -722,7 +721,7 @@ def link_drift(a, root):
     """Not part of the quick check: the website changes on its own days, so this can fail with no change in the app."""
     if not a.site or not os.path.isfile(os.path.join(a.site, "index.html")):
         raise Bad("link-drift needs --site FOLDER, a copy of the published website")
-    site, py = os.path.abspath(a.site), sys.executable
+    site, py = os.path.abspath(a.site), "python3"
     rows = [
         {"id": "drift-bundle", "name": "Every bundled file is the website's own copy", "kind": "check",
          "run": [py, "Tests/link/check_bundle.py", "--site", site], "must_print": r"^RESULT 0 FAIL"},

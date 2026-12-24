@@ -14,13 +14,12 @@ machine had already, compilers among them, because a new package can ask for the
   - what arrived stays for the next try, and the second try asks another server
 The packages are Playwright's own list, unpacked to the places where an install would put them. Then WebKit must start.
 """
+import os, sys; sys.path[:] = [p for p in sys.path if __name__ != "__main__" or os.path.realpath(p) not in (os.path.dirname(os.path.realpath(__file__)), os.getcwd())]   # Python's own modules alone
 import json
-import os
 import re
 import shutil
 import signal
 import subprocess
-import sys
 import tempfile
 import time
 

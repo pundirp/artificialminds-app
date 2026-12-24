@@ -1,0 +1,1 @@
+../../../UITests/Finger/CoverCheck.swift

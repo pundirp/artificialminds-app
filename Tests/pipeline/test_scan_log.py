@@ -1,7 +1,7 @@
 """The log scan finds a home folder path and a killed step's line, and never repeats them."""
+import os, sys; sys.path.sort(key=lambda p: os.path.realpath(p) in (os.path.dirname(os.path.realpath(__file__)), os.getcwd()))   # Python's own modules first
 import contextlib
 import io
-import os
 import tempfile
 import unittest
 

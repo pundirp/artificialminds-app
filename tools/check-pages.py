@@ -25,10 +25,9 @@ With --baseline, a hook a page had in the baseline and has lost is a FAIL and th
 something the app relies on. A hook gained, or one a page never had, is a note. --write-baseline writes the current
 state as the new baseline. Standard library only. No network.
 """
+import os, sys; sys.path[:] = [p for p in sys.path if __name__ != "__main__" or os.path.realpath(p) not in (os.path.dirname(os.path.realpath(__file__)), os.getcwd())]   # Python's own modules alone
 import argparse
 import json
-import os
-import sys
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 

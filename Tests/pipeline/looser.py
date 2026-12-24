@@ -15,22 +15,27 @@ It compares text, and somebody has to read it. What it cannot see:
   - whether a condition, a loop or a closure that stands around a check ever lets it run
 A tree is anything with paths() and read(path), where read gives None for a file that is not there.
 """
+import os, sys; sys.path[:] = [p for p in sys.path if __name__ != "__main__" or os.path.realpath(p) not in (os.path.dirname(os.path.realpath(__file__)), os.getcwd())]   # Python's own modules alone
 import collections
 import datetime
 import difflib
+import importlib.util
 import json
-import os
 import re
 import subprocess
-import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import check_rules
+if "check_rules" not in sys.modules:                  # by its path: nothing else can stand in for it
+    spec = importlib.util.spec_from_file_location("check_rules", os.path.join(os.path.dirname(os.path.abspath(__file__)), "check_rules.py"))
+    sys.modules["check_rules"] = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sys.modules["check_rules"])
+check_rules = sys.modules["check_rules"]
 
 SWIFT = ("UITests/", "AMCore/Tests/")
 # The programs and lists that judge everything else. A change here is listed whatever it is: read it.
-JUDGES = re.compile(r"^(\.github/workflows/(?!testflight|asc-status).*|tools/(test|ready|plant)\.py|Tests/pipeline/(?!test_).*\.py|Tests/gate/.*"
+JUDGES = re.compile(r"^(\.github/(?!workflows/(?:testflight|testflight-api|asc-status)\.yml$).*|tools/(test|ready|plant)\.py|Tests/pipeline/(?!test_).*\.py|Tests/gate/.*"
                     r"|Tests/(pages|link|words)/(?!known-faults\.json$|words\.json$).*|tools/(check-pages|check-privacy|sync-index-words)\.py|tools/page-hooks\.json"
+                    # What makes the Xcode project on the owner's Mac.
+                    r"|tools/install-xcodegen\.sh|tools/xcodegen-version"
                     r"|Testing/isolated/.*|UITests/Finger/.*|Tests/plants/.*|Tests/pipeline/accepted-losses\.json"
                     # What an install runs or brings, and what decides which files are compiled into the tests.
                     r"|(.*/)?(package|package-lock|npm-shrinkwrap)\.json|(.*/)?\.npmrc|Tests/.*\.sh|project\.yml|AMCore/Package\.swift"
@@ -38,10 +43,16 @@ JUDGES = re.compile(r"^(\.github/workflows/(?!testflight|asc-status).*|tools/(te
                     r"|.*\.(xctestplan|xcscheme|xctestrun|xcconfig)|.*\.xcodeproj/.*"
                     # What stands beside the Swift tests in another language, or is no code: nothing below can read it.
                     r"|UITests/(?!.*\.swift$).*|AMCore/Tests/(?!.*\.swift$|AMCoreTests/Fixtures/).*)$")
+# Where every new file is listed, whatever it is called: a tool, or something that a tool may load or run. A new script anywhere too.
+WATCHED = re.compile(r"^((tools|Tests|Testing|\.github)/.*|(.*/)?[^/]+\.(py|pyc|pyw|pth|so|pyd|sh|js|mjs|cjs))$")
 ASSIGNS = re.compile(r"^(?!(?:if|guard|for|while|return|switch|case|else)\b)(?:(?:let|var) +)?\(?(\w[\w.]*)[^=<>!\"(]*[-+*]?(?<![=<>!])=(?!=)")
 # What gets between a test and its result with no line of the test changed: it watches XCTest, or changes what a call does.
 WATCHES = re.compile(r"\bXCTestObserv\w*|\b(?:add|remove)TestObserver\b|\bmethod_(?:setImplementation|exchangeImplementations)\b"
                      r"|\bclass_(?:replaceMethod|addMethod)\b|\bimp_implementationWithBlock\b|\bobject_setClass\b|@_dynamicReplacement|@_silgen_name|@_cdecl|\bdlsym\b"
+                     # The same with names that are put together while the test runs: the runtime of Objective-C, and calls by name.
+                     r"|\b(?:objc|class|object|method|sel|imp|ivar|protocol|property)_\w+|\bimport\s+ObjectiveC\b|\bNSSelectorFromString\b|\bSelector\s*\(|#selector\b"
+                     r"|\bperform(?:Selector)?\s*\(|\bNSExpression\b|\bNSInvocation\b|\bdlopen\b|\bunsafeBitCast\b"
+                     r"|\b(?:set)?[vV]alue\s*\([^\n]*\bforKey"
                      r"|\boverride\s+(?:class|static)\s+(?:var|func)\s+\w+|\bNSClassFromString\b|\b_?exit\s*\(|\babort\s*\(|\bsignal\s*\(")
 ACCEPTED = "Tests/pipeline/accepted-losses.json"
 SCRIPT_TESTS = re.compile(r"^(Tests/pipeline/test_\w+\.py|tools/test-[\w-]+\.js)$")
@@ -104,6 +115,7 @@ def looser(old, new):
         if a != b:
             what = "is gone" if b is None else "is new" if a is None else "changed, " + size_of_change(a, b)
             out.append(f"the judge: {path} {what}: read it" + (f". {lost(new, path)}" if b is None else ""))
+    out += [f"the judge's folders: {path} is new: read it" for path in sorted(p for p in has - had if WATCHED.match(p) and not JUDGES.match(p))]
     return out
 
 

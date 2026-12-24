@@ -24,7 +24,7 @@ final class SearchTests: FingerCase {
         goBack()
         goes(app.readerLogo, "the article, after a swipe back")
         XCTAssertEqual(field.value as? String, "watermark", "the search still holds the word")
-        appears(row, "the results, after a swipe back")
+        stays(row, "the results, after a swipe back")
         XCTAssertEqual(row.label, result, "the first result is the same")
         XCTAssertEqual(atRest(row).minY, stood.minY, accuracy: 2, "and stands where it stood")
     }

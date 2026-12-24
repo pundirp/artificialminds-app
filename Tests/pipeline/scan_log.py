@@ -13,12 +13,11 @@ read and for an empty file. When it fails, delete that run's logs, and its artif
   gh api -X DELETE repos/pundirp/artificialminds-app/actions/runs/ID/logs
   gh api -X DELETE repos/pundirp/artificialminds-app/actions/artifacts/ARTIFACT
 """
+import os, sys; sys.path[:] = [p for p in sys.path if __name__ != "__main__" or os.path.realpath(p) not in (os.path.dirname(os.path.realpath(__file__)), os.getcwd())]   # Python's own modules alone
 import io
 import json
-import os
 import re
 import subprocess
-import sys
 import time
 import zipfile
 

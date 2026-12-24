@@ -7,14 +7,17 @@
 Every other test runs a Debug build. A switch that is missing in the other half of App/Support/TestSwitch.swift breaks
 the Release build alone, and Apple refuses an app with no icon. Prints fixed words and the compiler's errors, filtered.
 """
-import os
+import os, sys; sys.path[:] = [p for p in sys.path if __name__ != "__main__" or os.path.realpath(p) not in (os.path.dirname(os.path.realpath(__file__)), os.getcwd())]   # Python's own modules alone
+import importlib.util
 import plistlib
 import re
 import subprocess
-import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import scrub
+if "scrub" not in sys.modules:                  # by its path: nothing else can stand in for it
+    spec = importlib.util.spec_from_file_location("scrub", os.path.join(os.path.dirname(os.path.abspath(__file__)), "scrub.py"))
+    sys.modules["scrub"] = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sys.modules["scrub"])
+scrub = sys.modules["scrub"]
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BUILT = "DerivedData-release"

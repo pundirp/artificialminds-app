@@ -1,4 +1,5 @@
 """Read-only policy checks. No network, simulator, workflow or build invocation."""
+import os, sys; sys.path[:] = [p for p in sys.path if __name__ != "__main__" or os.path.realpath(p) not in (os.path.dirname(os.path.realpath(__file__)), os.getcwd())]   # Python's own modules alone
 import json
 import re
 from pathlib import Path

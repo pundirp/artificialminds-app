@@ -13,16 +13,17 @@ Then move the plant with the code: find where that behaviour lives now. "page:<a
 
 A screen plant has no edits of its own. All of them are built into one app (APP), and each wakes only for its own test, so
 one build on the Mac proves them all. `switches` are launch switches the app already has for an old fault; `page` is a script
-that the app runs in its page twice a second.
+that the app runs in its page twice a second. `passes`: a change that is no fault, in which the test must stay green. It shows
+that a check raises no false alarm, and does not count as the fault that its row needs.
 """
 PLANTS = {}
 ASK = "URL" + "Session"         # in two parts: a rule looks for the whole word in the tests
 
 
-def plant(name, row, what, *edits, says, switches=(), page="", devices=("se", "ipad"), needs=""):
+def plant(name, row, what, *edits, says, switches=(), page="", devices=("se", "ipad"), needs="", passes=False):
     assert name not in PLANTS, name
     PLANTS[name] = {"name": name, "row": row, "what": what, "edits": edits, "says": says, "switches": list(switches),
-                    "page": page, "devices": devices, "needs": needs}
+                    "page": page, "devices": devices, "needs": needs, "passes": passes}
 
 
 # ---------------------------------------------------------------- the quick check
@@ -63,6 +64,8 @@ plant("a-step-may-fail", "pipeline-rules", "A failing step of a workflow leaves 
       (".github/workflows/quick.yml", "      - name: Run the checks\n", "      - name: Run the checks\n        continue-on-error: true\n"), says="continue-on-error")
 plant("a-tap-by-position", "pipeline-rules", "A new screen test taps a place on the screen",
       ("UITests/Behaviours/MenuTests.swift", "        tap(tile, what)\n", "        tap(at: CGPoint(x: 100, y: 300))\n"), says="finger-library")
+plant("a-tool-loads-what-lies-beside-it", "pipeline-rules", "A tool no longer takes its own folder out of the way, so a new tools/json.py would run inside it: the second reader's escape of 24 December",
+      ("tools/test.py", "import os, sys; sys.path[:] = [p for p in sys.path if", "import os, sys; sys.path[:] = [p for p in sys.path if True or"), says="python-path")
 plant("the-runner-forgets-failures", "pipeline-self-tests", "The runner calls a level with a failed check a pass",
       ("tools/test.py", '        s["problems"].append(f"{r[\'id\']}: {r[\'status\']}")\n', "        pass\n"), says="FAIL")
 plant("a-wide-table", "layout-widths", "A table on About is wider than a phone, so the page slides sideways",
@@ -104,6 +107,9 @@ plant("menu-first-row-under-a-switch", "home-logo-from-anywhere", "A switch lies
 plant("menu-first-row-under-a-picture", "home-logo-from-anywhere", "A picture lies over the edge of the Menu's first row of cards", says="it is covered by the picture 'A drawing'", devices=("ipad",))
 plant("menu-first-row-under-a-plain-strip", "home-logo-from-anywhere", "A bar's plain ground, without a word, lies over the edge of the Menu's first row", says="something without a name: .* stand still", devices=("ipad",))
 plant("menu-first-row-under-a-wash", "home-logo-from-anywhere", "A half clear shade lies over the edge of the Menu's first row", says="something without a name: .* stand still", devices=("ipad",))
+# The last inch again, with a picture that plays in the first row: by itself it covers nothing, and a strip over it still does.
+plant("menu-first-row-moves", "home-logo-from-anywhere", "A picture plays in the Menu's first row of cards, which is no fault", says="nothing: the test passes", devices=("ipad",), passes=True)
+plant("menu-first-row-moves-under-a-strip", "home-logo-from-anywhere", "A plain strip without a name lies over the edge of a playing picture", says="covered by something without a name", devices=("ipad",))
 plant("menu-under-glass", "home-logo-from-anywhere", "An empty layer that nobody sees lies over the Menu's list and takes every touch", says="a finger cannot reach it", devices=("ipad",))
 plant("menu-under-the-keyboard", "menu-opens-article", "The Menu opens with its keyboard up, and the list neither moves nor makes room for it", says="points of it are under the keyboard", devices=("se",))
 plant("menu-ends-at-the-foot", "menu-opens-article", "The Menu's last row stands at the very foot of the screen, under the home indicator, and no scrolling lifts it", says="in the strip at the screen's foot", devices=("se",))
@@ -143,6 +149,20 @@ plant("rest-opens-article", "menu-scroll-opens-nothing", "A finger that rests on
       switches=("-uiTestingOld", "DRAG"), says="opened an article")
 plant("menu-contents-everywhere", "menu-actions-on-top", "The Menu offers Contents over About, which has none", says="the rows over About")
 plant("menu-opens-at-the-card", "menu-actions-on-top", "The Menu opens scrolled to the articles, as until build 24", says="opens at its top")
+# Four things that show for half a second and go, again and again, so that one look finds each of them at some time.
+FLASH = "(Date.now() % 3500 < 500)"
+plant("card-goes-away", "home-card-opens-essay", "After the swipe back the open card's Read shows for half a second and goes", says="after a swipe back: it came, and a second later it was gone")
+plant("filed-line-goes-away", "mirror-search-typing", "The filed line shows on the page for half a second and goes",
+      page="if (!window.amPlanted) { window.amPlanted = 1; var held = []; setInterval(function () {"
+           " var w = document.createTreeWalker(document.body, 4), n; while ((n = w.nextNode())) { if (/blue sky/i.test(n.data) && !held.some(function (h) { return h[0] === n; })) held.push([n, n.data]); }"
+           " held.forEach(function (h) { var t = " + FLASH + " ? h[1] : ''; if (h[0].data !== t) h[0].data = t; }); }, 50); } return '';",
+      says="the filed line on the page: it came, and a second later it was gone")
+plant("offline-part-goes-away", "offline-notice", "The heading of Settings' offline part shows for half a second and goes", says="about keeping for offline: it was so, and a second later it was not")
+plant("page-goes-white", "menu-opens-article", "White paper falls over the page that opened, half a second after each time it shows",
+      page="if (!window.amPlanted) { window.amPlanted = 1; var d = document.createElement('div'); d.setAttribute('aria-hidden', 'true');"
+           " d.style.cssText = 'position:fixed;inset:0;background:#fff;z-index:2147483647;pointer-events:none'; document.documentElement.appendChild(d);"
+           " setInterval(function () { d.style.display = " + FLASH + " ? 'none' : 'block'; }, 50); } return '';",
+      says="is on the screen: it was so, and a second later it was not")
 plant("menu-half-a-row", "menu-load-more", "The first view ends with a row that is not full", says="the first view from Home")
 plant("menu-open-article-left-out", "menu-load-more", "The open article is missing from the first view", says="over article 6")
 plant("menu-top-of-page-dead", "menu-top-and-contents", "Top of page closes the Menu and the page stays where it was", says="stands at another height")
@@ -227,6 +247,8 @@ APP = [
         backToTop = BackToTop(tab: .home, count: backToTop.count + 1, collapse: !planted)
         tab = TestSwitch.plant == "logo-goes-to-latest" ? .latest : .home
 """),
+    ("App/Home/HomeView.swift", '.accessibilityIdentifier("open-card-read")\n', '.accessibilityIdentifier("open-card-read").modifier(PlantedFlash(name: "card-goes-away"))\n'),
+    ("App/Settings/SettingsView.swift", '.accessibilityIdentifier("settings-offline")\n', '.accessibilityIdentifier("settings-offline").modifier(PlantedFlash(name: "offline-part-goes-away"))\n'),
     ("App/Shell/AppModel.swift", "router.flatMap { places.strip(router: $0) }", "router.flatMap { " + when("strip-forgets", "PlaceBook()", "places") + ".strip(router: $0) }"),
     ("App/Shell/AppModel.swift", "if let d = try? Data(contentsOf: AppPaths.places), let", 'if TestSwitch.plant != "quit-loses-place", let d = try? Data(contentsOf: AppPaths.places), let'),
     ("App/Shell/AppModel.swift", 'private(set) var textStep = ReadingSize.kept(UserDefaults.standard.double(forKey: "textStep"))',
@@ -269,7 +291,7 @@ APP = [
     ("App/Reader/ReaderView.swift", "openContents: hasContents ? { if !(columnFits && columnOpen) {",
      'openContents: hasContents || TestSwitch.plant == "menu-contents-everywhere" ? { if !(columnFits && columnOpen) || TestSwitch.plant == "menu-contents-closes-the-column" {'),
     ("App/Shell/ReadingMenu.swift", "MenuCards(pages: pages, current:", 'MenuCards(pages: TestSwitch.plant == "menu-ends-at-the-foot" ? Array(pages.prefix(5)) : pages, current:'),
-    ("App/Shell/ReadingMenu.swift", "all: $all, select: select)\n", "all: $all, select: select)\n                            .padding(.top, PlantedCover.top).modifier(PlantedFoot())\n"),
+    ("App/Shell/ReadingMenu.swift", "all: $all, select: select)\n", "all: $all, select: select)\n                            .overlay(alignment: .top) { PlantedMotion() }.padding(.top, PlantedCover.top).modifier(PlantedFoot())\n"),
     ("App/Shell/ReadingMenu.swift", "                        actions(rem)\n                        Text(Words.articles)", "                        if !PlantedCover.bare { actions(rem) }\n                        if !PlantedCover.bare { Text(Words.articles)"),
     ("App/Shell/ReadingMenu.swift", ".padding(.top, 1.1 * rem).padding(.bottom, 0.55 * rem)\n", ".padding(.top, 1.1 * rem).padding(.bottom, 0.55 * rem) }\n"),
     ("App/Shell/ReadingMenu.swift", "            }.scrollDismissesKeyboard(.interactively)\n", """            }.scrollDismissesKeyboard(.interactively)
@@ -299,13 +321,41 @@ APP = [
             Toggle("Large cards", isOn: .constant(true)).frame(minHeight: 40).background(Theme.paper)
         case "menu-first-row-under-a-picture":
             Image("am-logo").resizable().frame(maxWidth: .infinity).frame(height: 40).background(Theme.paper).accessibilityLabel(Text("A drawing"))
-        case "menu-first-row-under-a-plain-strip":
+        case "menu-first-row-under-a-plain-strip", "menu-first-row-moves-under-a-strip":
             Theme.paper.frame(height: 40).allowsHitTesting(false).accessibilityHidden(true)
         case "menu-first-row-under-a-wash":
             Theme.ink.opacity(0.2).frame(height: 40).allowsHitTesting(false).accessibilityHidden(true)
         case "menu-under-glass": Color.clear.contentShape(Rectangle()).accessibilityElement().accessibilityIdentifier("glass")
         default: EmptyView()
         }
+    }
+}
+
+/// Stripes that run over the first row of cards, as a playing picture would. It is no animation for the system, so the tool need not wait.
+private struct PlantedMotion: View {
+    var body: some View {
+        if TestSwitch.plant.hasPrefix("menu-first-row-moves") {
+            TimelineView(.periodic(from: .now, by: 0.2)) { time in
+                Canvas { context, size in
+                    let step = Int((time.date.timeIntervalSinceReferenceDate * 5).rounded()) * 7 % 24
+                    context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(.white))
+                    for x in stride(from: CGFloat(step) - 24, to: size.width, by: 24) { context.fill(Path(CGRect(x: x, y: 0, width: 12, height: size.height)), with: .color(.black)) }
+                }
+            }.frame(height: 280).allowsHitTesting(false).accessibilityHidden(true)
+        }
+    }
+}
+
+/// Shows a thing for half a second of every three and a half.
+struct PlantedFlash: ViewModifier {
+    var name: String
+    func body(content: Content) -> some View {
+        if TestSwitch.plant == name {
+            TimelineView(.periodic(from: Date(timeIntervalSinceReferenceDate: 0), by: 0.5)) { time in
+                let shows = Int((time.date.timeIntervalSinceReferenceDate * 2).rounded()) % 7 == 0
+                content.opacity(shows ? 1 : 0).accessibilityHidden(!shows)
+            }
+        } else { content }
     }
 }
 
@@ -353,9 +403,11 @@ private struct PlantedFoot: ViewModifier {
     ("App/Viewer/PictureFlight.swift", "from: Calm.on ? nil : from)", 'from: Calm.on && TestSwitch.plant != "picture-moves-all-the-same" ? nil : from)'),
     ("App/Viewer/PictureViewer.swift", "guard last.zoom >= 1.2,", 'guard last.zoom >= 1.2, TestSwitch.plant != "no-corners-after-a-zoom",'),
     ("App/Gallery/GalleryView.swift", "            .onChange(of: layout.width) { _, _ in\n                guard gridOrigin == nil, model.presentedPicture == nil else { return }\n                restore",
-     '''            .onChange(of: layout.width) { before, after in
+     '''            .onChange(of: layout.width) { _, _ in
                 guard gridOrigin == nil, model.presentedPicture == nil else { return }
-                if TestSwitch.plant == "turn-goes-to-the-top" || (TestSwitch.plant == "turn-back-goes-to-the-top" && after < before) {
+                if TestSwitch.plant == "turn-goes-to-the-top" || (TestSwitch.plant == "turn-back-goes-to-the-top" && g.size.height > g.size.width) {
+                    // An iPad on its side has a side bar, so on the turn back the list first gets narrower and then wider: each time.
+                    rest.move?.cancel()
                     proxy.scrollTo(BackToTop.anchor, anchor: .top)
                     return
                 }

@@ -23,7 +23,7 @@ final class ExperimentsTests: FingerCase {
         XCTAssertTrue(keys.exists && f.maxY <= keys.frame.minY + 1 && f.minY >= readable.minY - 1, "File it stands above the keyboard: it is at \(f), the keyboard at \(keys.frame)")
         tap(file, "File it")
         let shown = page.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", line)).firstMatch
-        appears(shown, "the filed line on the page", within: 6)
+        stays(shown, "the filed line on the page", within: 6)
     }
 
     /// Close leaves an experiment and returns to its row in the list, where it stood. So does a swipe back.
@@ -34,7 +34,7 @@ final class ExperimentsTests: FingerCase {
             let stood = openExperiment(id)
             if way == "Close" { tap(app.buttons["Close"].firstMatch, "Close") } else { goBack() }
             goes(app.readerLogo, "the experiment, after \(way)")
-            appears(row, "the row of the experiment, after \(way)")
+            stays(row, "the row of the experiment, after \(way)")
             XCTAssertEqual(atRest(row).minY, stood.minY, accuracy: 2, "the list stands where it was left, after \(way)")
         }
     }

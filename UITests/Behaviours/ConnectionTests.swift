@@ -19,7 +19,7 @@ final class ConnectionTests: FingerCase {
         tap(keep, "Keep for offline in the notice")
         appears(any("settings-title"), "Settings")
         let heading = any("settings-offline"), list = settingsList
-        until("Settings shows its part about keeping for offline") { heading.exists && list.contains(heading.frame) }
+        stays("Settings shows its part about keeping for offline") { heading.exists && list.contains(heading.frame) }
     }
 
     /// A page whose files do not come says so, and Try again asks for it again. Each try takes 20 seconds to fail, so that

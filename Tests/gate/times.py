@@ -7,9 +7,9 @@ The tool writes a line as each step begins ("t = 12.34s Tap ..."), so a step las
 together by what the tool did: waited for the app to be idle, looked for a thing, took a picture, moved the finger. What a
 test slept by itself counts for the step before it. It judges nothing: it is there to be read when the gate grows slow.
 """
+import os, sys; sys.path[:] = [p for p in sys.path if __name__ != "__main__" or os.path.realpath(p) not in (os.path.dirname(os.path.realpath(__file__)), os.getcwd())]   # Python's own modules alone
 import collections
 import re
-import sys
 
 STARTED = re.compile(r"Test Case '-\[(?:\w+\.)?(\w+) (\w+)\]' started")
 ENDED = re.compile(r"Test Case '-\[(?:\w+\.)?(\w+) (\w+)\]' (passed|failed|skipped) \(([\d.]+) seconds\)")

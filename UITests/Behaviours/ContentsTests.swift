@@ -14,7 +14,7 @@ final class ContentsTests: FingerCase {
             return at.contains { $0.minY >= bar - 2 && $0.midY < middle }
         }
         let row = openContents().buttons["contents-sec3"].firstMatch
-        until("Contents marks the chapter '\(chapter)'") { row.exists && row.isSelected }
+        stays("Contents marks the chapter '\(chapter)'") { row.exists && row.isSelected }
     }
 
     /// Duet's third walk, N4: a row of an article's own list of contents stayed underlined after a finger had scrolled over

@@ -40,6 +40,21 @@ extension FingerCase {
         }
     }
 
+    /// A test's last word on a thing: it comes, and it is still there a second later. One look alone would take a thing that shows
+    /// for a moment and goes.
+    func stays(_ e: XCUIElement, _ what: String, within seconds: Double = 10, file: StaticString = #filePath, line: UInt = #line) {
+        guard isThere(e, within: seconds) else { return XCTFail("\(what): it did not come within \(Int(seconds)) seconds", file: file, line: line) }
+        usleep(1_000_000)
+        XCTAssertTrue(e.exists, "\(what): it came, and a second later it was gone", file: file, line: line)
+    }
+
+    /// The same for something that a look at the screen has to tell.
+    func stays(_ what: @autoclosure () -> String, within seconds: Double = 8, file: StaticString = #filePath, line: UInt = #line, _ holds: () -> Bool) {
+        guard comes(within: seconds, holds) else { return XCTFail("\(what()): not so after \(Int(seconds)) seconds", file: file, line: line) }
+        usleep(1_000_000)
+        XCTAssertTrue(holds(), "\(what()): it was so, and a second later it was not", file: file, line: line)
+    }
+
     /// Its frame, once two looks in a row agree: a list that glides, or a sheet on its way up, has come to rest.
     @discardableResult
     func atRest(_ e: XCUIElement, most: Double = 5) -> CGRect {
@@ -311,42 +326,32 @@ extension FingerCase {
     }
 
     /// What has no name for the tool: a plain or half clear surface over the thing. The list is moved away from its end and
-    /// the two pictures are laid over each other. What belongs to the list has moved with it, and what lies over it has not.
-    /// Then the list goes back. nil when all has moved. Where a list does not scroll at all there is nothing to compare.
+    /// goes back, and the pictures are laid over each other (CoverCheck). What belongs to the list has moved with it, and what lies
+    /// over it has not. nil when all has moved. Where a list does not scroll at all there is nothing to compare.
     private func whatStandsStill(_ e: XCUIElement, _ f: CGRect, _ a: CGRect) -> String? {
         // The list's own scroll mark shows for a moment at its right side after each drag. It is left out.
         let right = min(f.maxX - 2, a.maxX - 12)
         let k = CGFloat(2), strip = CGRect(x: f.minX + 2, y: a.minY, width: right - f.minX - 2, height: a.height)
         let up = f.midY < a.midY, column = min(max(f.midX, a.minX + 14), a.maxX - 14)
-        let first = lines(strip, to: k)
+        // Two pictures at rest a moment apart, and a third when the list is back: what moves by itself shows in them.
+        var rest = [lines(strip, to: k)]
+        usleep(300_000)
+        rest.append(lines(strip, to: k))
         drag(up ? -170 : 170, in: a, x: column, speed: 400, hold: 0.5)
         let moved = atRest(e, most: 3), second = lines(strip, to: k)
         guard !moved.isNull, abs(moved.minY - f.minY) >= 24 else {
             say("the list does not scroll, so no picture can show what lies over it")
             return nil
         }
-        // A line of the second picture that lies where the thing stood, beside the line of the first that is the same part of the list.
-        let by = Int(((moved.minY - f.minY) * k).rounded()), top = Int(((f.minY - a.minY) * k).rounded()), foot = Int(((f.maxY - a.minY) * k).rounded())
-        var still = 0, seen = 0
-        let start = max(0, top)
-        for y in start..<max(start, min(foot, second.count)) {
-            let same = [y - by - 1, y - by, y - by + 1].filter { first.indices.contains($0) }
-            guard same.count == 3 else { continue }
-            seen += 1
-            if same.allSatisfy({ Self.differ(first[$0], second[y]) > 0.04 }) { still += 1 }
-        }
         drag(up ? 0.6 * a.height : -0.6 * a.height, in: a, x: column, speed: 700, hold: 0.35)
         let back = atRest(e, most: 3)
-        if seen * 4 < foot - top { say("the list moved too far for its two pictures to be compared") }
-        say("at the list's end: moved by \(Int(moved.minY - f.minY)) and back by \(Int(back.minY - moved.minY)), \(still) of \(seen) lines of the picture stand still")
-        if CGFloat(still) >= 4 * k { return "it is covered by something without a name: \(Int(CGFloat(still) / k)) points of its picture stand still while the list moves" }
+        rest.append(lines(strip, to: k))
+        let by = Int(((moved.minY - f.minY) * k).rounded()), top = Int(((f.minY - a.minY) * k).rounded()), foot = Int(((f.maxY - a.minY) * k).rounded())
+        let found = CoverCheck(rest: rest, moved: second, top: top, foot: foot, by: by)
+        if found.seen * 4 < foot - top { say("the list moved too far for its pictures to be compared") }
+        say("at the list's end: moved by \(Int(moved.minY - f.minY)) and back by \(Int(back.minY - moved.minY)), \(found.still) of \(found.seen) lines of the picture stand still, \(found.alive) move by themselves")
+        if CGFloat(found.still) >= 4 * k { return "it is covered by something without a name: \(Int(CGFloat(found.still) / k)) points of its picture stand still while the list moves" }
         return abs(back.minY - f.minY) < 1 ? nil : "the list did not come back to its end"
-    }
-
-    /// The share of points that are another shade in the other line.
-    private static func differ(_ a: ArraySlice<UInt8>, _ b: ArraySlice<UInt8>) -> Double {
-        guard a.count == b.count, !a.isEmpty else { return 1 }
-        return Double(zip(a, b).filter { abs(Int($0) - Int($1)) > 20 }.count) / Double(a.count)
     }
 
     /// Brings something to the middle of the screen, or near it. Returns where it stands.

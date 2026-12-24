@@ -57,7 +57,8 @@ Usage, from the repository root:
                                                  experiment cards, which carry the same words.
 Standard library only.
 """
-import html, json, os, re, sys, urllib.parse
+import os, sys; sys.path[:] = [p for p in sys.path if __name__ != "__main__" or os.path.realpath(p) not in (os.path.dirname(os.path.realpath(__file__)), os.getcwd())]   # Python's own modules alone
+import html, json, re, urllib.parse
 from html.parser import HTMLParser
 
 INDEX = "Starter/app.json"
