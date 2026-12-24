@@ -28,12 +28,12 @@ Guideline 2.3 asks that screenshots reflect the app, 2.3.3 that they show the ap
 |---|---|---|---|
 | iPhone 08, iPad 08 | The words "Google Pixel phones" on the first network card | Crop that card out or show other cards | Now |
 | iPhone 04, iPad 04 | "Companion to ..." lines. The twelve articles have no companions now | Retake, and drop the line under iPad 04's headline | Now |
-| iPhone 04, 05, 07, 10; iPad 04, 07, 10 | The old bar with a back arrow | Retake with the logo alone | After W1 to W3 |
+| iPhone 04, 05, 07, 10; iPad 04, 07, 10 | The old bar with a back arrow | Retake. An essay opened from Home has the logo alone, and one opened from elsewhere has the arrow before the logo | Now |
 | iPad 06 | The old "Close" word on the experiment | Retake | Now |
 | iPhone 02 | The old gear on the Duo, and a straight break in the brush stroke behind it | Retake the screen, mend the stroke | Now |
 | iPhone 01, 03; iPad 01, 03 | Artwork and words, with no screen of the app | The owner's choice. Guideline 2.3.3 asks for the app in use | Before upload |
 
-W1 is the top bar that hides on scroll, W2 the share menu, W3 the new "..." menu and W4 the new Search and Contents. None is merged on 23 December.
+The changes these tiles waited for (the bar that hides on scroll, the share panel, the "..." menu, Search and Contents) are on `main` since 23 December. A tile that shows the "..." menu, the share panel or the end of an essay needs a retake too, since all three look different now. Thirteen gallery pictures were also swapped on 23 December, so look for the old ones.
 
 ## How to take a screen
 

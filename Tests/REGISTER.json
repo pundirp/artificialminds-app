@@ -586,6 +586,38 @@
    "pictures": false
   },
   {
+   "id": "essays-begin-under-the-bar",
+   "name": "The first six essays begin under the reader's bar, with their titles in sight",
+   "area": "Reading an article",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ReadingTests/testEssaysBeginUnderTheBar"
+   ]
+  },
+  {
+   "id": "other-pages-begin-under-the-bar",
+   "name": "The other five essays and the privacy policy begin under the reader's bar, with their titles in sight",
+   "area": "Reading an article",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ReadingTests/testTheOtherPagesBeginUnderTheBar"
+   ]
+  },
+  {
    "id": "link-and-back",
    "name": "A link to another essay opens it, and a swipe back returns to the same point",
    "area": "Links and addresses",

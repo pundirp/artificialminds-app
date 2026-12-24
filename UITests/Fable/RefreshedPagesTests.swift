@@ -90,6 +90,33 @@ final class RefreshedPagesTests: XCTestCase {
         }
     }
 
+    /// The Stitched Movie of 22 December 2026: a tap on the room looks for the change, and the blank goes and comes back.
+    func testStitchedMovieByFinger() {
+        open("can-artificial-minds-feel/c09-stitched-movie.html")
+        let web = app.webViews.firstMatch, window = app.windows.firstMatch.frame
+        let start = web.buttons["Start the flicker"].firstMatch
+        XCTAssertTrue(start.waitForExistence(timeout: 45), "the start button")
+        for _ in 0..<30 where !(start.isHittable && start.frame.maxY < window.maxY - 90) {
+            let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.7))
+            from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: -0.2 * window.height)), withVelocity: .default, thenHoldForDuration: 0.2)
+        }
+        let room = web.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'A room at night'")).firstMatch
+        XCTAssertTrue(room.exists, "the picture of the room")
+        start.tap()
+        XCTAssertTrue(web.buttons["Remove the blank"].firstMatch.waitForExistence(timeout: 6))
+        shot("movie-1-started")
+        // The picture is 640 by 409 units; the shelf that changes is its part from 22 to 250 and from 63 to 152.
+        room.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.7)).tap()
+        XCTAssertTrue(web.staticTexts["That part stays put. Try another spot."].firstMatch.waitForExistence(timeout: 6), "a tap beside the change")
+        room.coordinate(withNormalizedOffset: CGVector(dx: 136.0 / 640, dy: 107.0 / 409)).tap()
+        XCTAssertTrue(web.staticTexts["Yes, there."].firstMatch.waitForExistence(timeout: 6), "a tap on the shelf")
+        let back = web.buttons["Put the blank back"].firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 6))
+        shot("movie-2-found")
+        back.tap()
+        XCTAssertTrue(web.buttons["Remove the blank"].firstMatch.waitForExistence(timeout: 6), "the blank is back")
+    }
+
     private static let probe = #"""
     (function () {
       if (document.readyState !== 'complete') return '';

@@ -37,6 +37,24 @@ export async function layout(check, plan, { root, out, only }) {
     if (base) r.labels.forEach(([words, size, where], i) => {
       if (base[i] && base[i][0] === words && base[i][1] && size > base[i][1] + .12) r.faults.push({ kind: 'GREW', where, words, by: Math.round((size - base[i][1]) * 10) / 10 });
     });
+    // At its top a page begins under the app's bar: the room for it is the app's (Contract/reader.css), and no style of
+    // the site may take it away. An experiment stands under a bar of the system's and needs none.
+    if (page.kind !== 'experiment' && !base) {
+      const top = await o.page.evaluate(() => {
+        const h = [...document.querySelectorAll('h1')].find((e) => e.getBoundingClientRect().height > 0), g = document.createRange();
+        if (!h || scrollY) return null;
+        g.selectNodeContents(h);
+        return g.getBoundingClientRect().top;
+      });
+      if (top === null) r.faults.push({ kind: 'BAR', where: 'h1', words: 'the page has no title at its top', by: 0 });
+      else if (top < window.top) r.faults.push({ kind: 'BAR', where: 'h1', words: 'the title begins behind the bar', by: Math.round(window.top - top) });
+    }
+    // The site sizes the lettering of these drawings to match the captions. It may stand smaller where the column is
+    // narrow, never larger.
+    for (const f of await o.page.evaluate(() => [...document.querySelectorAll('figure svg.ff')].map((v) => {
+      const t = v.querySelector('text'), c = v.closest('figure').querySelector('figcaption'), size = (e) => parseFloat(getComputedStyle(e).fontSize);
+      return t && c ? { words: t.textContent.trim(), by: size(t) * v.getScreenCTM().a - size(c) } : { words: 'no lettering or no caption', by: 99 };
+    }))) if (f.by > 1) r.faults.push({ kind: 'LETTERS', where: 'svg.ff', words: f.words, by: Math.round(f.by * 10) / 10 });
     if (page.at.endsWith('/c01-mirror-search.html')) {
       const b = await o.page.evaluate(() => {
         const e = document.querySelector('#p-intro.on #begin'), q = e && e.getBoundingClientRect();
@@ -157,7 +175,9 @@ const SAYS = {
   BROKEN: (g) => `a word is broken over ${g.by} lines`,
   SPILL: (g) => `words run ${g.by} points out of their button`,
   GREW: (g) => `a drawing's label grew by ${g.by} points`,
+  LETTERS: (g) => `the lettering of a drawing is ${g.by} points larger than its caption`,
   BEGIN: () => 'the first button is out of reach',
+  BAR: (g) => `the page begins ${g.by} points too high, behind the app's bar`,
   EMPTY: () => 'nothing is drawn',
   MISSING: () => 'a file the page asks for is not in the bundle',
   SCRIPT: () => 'a script stopped with an error',
