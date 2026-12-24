@@ -194,7 +194,7 @@ extension FingerCase {
     /// keyboard or in the strip at the screen's foot is never in sight. Returns where it stands.
     @discardableResult
     func bring(_ e: XCUIElement, _ what: String, in part: CGRect? = nil, file: StaticString = #filePath, line: UInt = #line) -> CGRect {
-        let whole = part ?? readable, a = room(in: whole), clear = a.insetBy(dx: 0, dy: 12)
+        var whole = part ?? readable, a = room(in: whole), clear = a.insetBy(dx: 0, dy: 12)
         let end = Date().addingTimeInterval(45)
         // On a long article every question to the tool takes up to half a second, so each place is asked for once.
         func place() -> CGRect { e.exists ? atRest(e, most: 3) : .null }
@@ -250,7 +250,15 @@ extension FingerCase {
             if asked > 0, went > 2, went.isFinite { gain = min(6, max(gain, went / asked)) }
             stuck = went < 2 ? stuck + 1 : 0
             if stuck == 0 { why = nil }
-            if stuck > 0 { say("\(what): a drag over it moved nothing, at \(Int(stood.midY))") }
+            if stuck > 0 {
+                say("\(what): a drag over it moved nothing, at \(Int(stood.midY))")
+                // The reader's bar comes back when the page is pulled down. The next finger must go down under it, not on it.
+                if part == nil {
+                    whole = readable
+                    a = room(in: whole)
+                    clear = a.insetBy(dx: 0, dy: 12)
+                }
+            }
         }
         f = e.exists ? e.frame : .null
         why = f.isNull ? "it is not in the list" : why ?? notInSight(e, f, whole) ?? "it is nearer than 12 points to the edge and the list still moves"
