@@ -519,6 +519,49 @@
 ],
 "ipad": [
 {
+"do": "launch",
+"name": "open-p",
+"args": [],
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false
+},
+{
+"do": "tap",
+"name": "st",
+"id": "menu-settings",
+"settle": 1.8
+},
+{
+"do": "tap",
+"name": "privacy-top",
+"has": "Privacy policy",
+"hit": true,
+"settle": 3
+},
+{
+"do": "walk",
+"name": "privacy",
+"max": 4
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
 "do": "rotate",
 "to": "portrait",
 "name": "up",
