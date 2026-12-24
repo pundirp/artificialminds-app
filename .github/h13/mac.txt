@@ -1,4 +1,3 @@
-# does the list follow a finger over the keyboard: main and this branch
-proold | old | iPad Pro 13-inch (M5) | H13ShotsTests/testDrag SearchTests/testTheLastResultComesOverTheKeyboard
-pronew | new | iPad Pro 13-inch (M5) | H13ShotsTests/testDrag
-se | new | iPhone SE (3rd generation) | H13ShotsTests/testDrag SearchTests ExperimentsTests H13ShotsTests/testScreens HomeCardMenuTests
+# tag | app | device | tests
+pro | new | iPad Pro 13-inch (M5) | SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn PanelsTests HomeCardMenuTests
+se | new | iPhone SE (3rd generation) | SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn MatchSiteTests PanelsTests

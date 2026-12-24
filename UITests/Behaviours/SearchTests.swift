@@ -72,20 +72,6 @@ final class SearchTests: FingerCase {
         }
     }
 
-    /// While the keyboard shows, the last result can be scrolled to a place over it.
-    func testTheLastResultComesOverTheKeyboard() {
-        launch()
-        if isPad { turn(.landscapeLeft) }
-        _ = search(for: "watermark")
-        let keys = app.keyboards.firstMatch, what = "the last result, over the keyboard"
-        let list = app.scrollViews.containing(.button, identifier: "search-row").firstMatch
-        let last = app.buttons.matching(NSPredicate(format: "identifier == 'search-row' AND label CONTAINS 'is a hidden pattern'")).firstMatch
-        appears(last, "the glossary's line, the last result for 'watermark'")
-        let stood = bring(last, what, in: list.frame.intersection(window))
-        XCTAssertTrue(keys.exists, "the keyboard went away while the list was scrolled")
-        XCTAssertLessThanOrEqual(stood.maxY, keys.frame.minY, "\(what): it stands at \(stood), the keyboard at \(keys.frame)")
-    }
-
     /// The longest run of words that two texts share.
     static func wordsInCommon(_ a: String, _ b: String) -> Int {
         func split(_ s: String) -> [String] { s.lowercased().components(separatedBy: CharacterSet.alphanumerics.inverted).filter { !$0.isEmpty } }

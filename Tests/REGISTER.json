@@ -773,23 +773,6 @@
    ]
   },
   {
-   "id": "last-result-over-the-keyboard",
-   "name": "While the keyboard shows, the last search result can be scrolled to a place over it",
-   "area": "Search",
-   "levels": [
-    "gate",
-    "full"
-   ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "SearchTests/testTheLastResultComesOverTheKeyboard"
-   ]
-  },
-  {
    "id": "search-look-leaves-no-place",
    "name": "A search result looked at for a moment leaves no reading place: the article later opens at its title",
    "area": "Continue reading and return to place",

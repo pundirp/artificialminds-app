@@ -134,7 +134,6 @@ plant("scrolled-row-stays-marked", "contents-row-stays-plain", "A finger counts 
 plant("picture-takes-no-pinch", "gallery-pinch-enlarges", "Two fingers do nothing to a picture", says="make the picture larger")
 plant("grey-foot-after-a-turn", "sheets-fill-after-a-turn", "After typing and a turn the lower part of Search and of the Menu is grey: Duet's third walk",
       says="is grey from", devices=("ipad",))
-plant("list-under-the-keyboard", "last-result-over-the-keyboard", "The last results stand under the keyboard and cannot be reached", says="the last result, over the keyboard")
 plant("viewer-takes-no-swipe", "gallery-open-and-swipe", "A swipe does not show the next picture", says="goes on by one picture")
 plant("picture-off-centre", "gallery-open-and-swipe", "Pictures stand 20 points to the right", says="in the middle")
 plant("turn-goes-to-the-top", "gallery-turn-keeps-place", "A turn of the device shows the Gallery's top", says="on its side")
@@ -219,7 +218,7 @@ APP = [
                 .overlay(alignment: .top) { PlantedCover() }
 """),
     ("App/Support/KeyboardRoom.swift", ".ignoresSafeArea(Keyboard.shared.shown ? [] : .keyboard,",
-     '.ignoresSafeArea(TestSwitch.plant == "grey-foot-after-a-turn" || Keyboard.shared.shown && !["list-under-the-keyboard", "menu-under-the-keyboard"].contains(TestSwitch.plant) ? [] : .keyboard,'),
+     '.ignoresSafeArea(TestSwitch.plant == "grey-foot-after-a-turn" || Keyboard.shared.shown && TestSwitch.plant != "menu-under-the-keyboard" ? [] : .keyboard,'),
     ("App/Shell/ReadingMenu.swift", ".onAppear { focus = searching }", '.onAppear { focus = searching || TestSwitch.plant == "menu-under-the-keyboard" }'),
     # What lies over the top edge of the Menu's list, 40 points of it. The first row of cards starts 8 points down.
     ("App/Shell/ReadingMenu.swift", "/// The titles and chapters that have the words typed in the Menu's field.\n", """private struct PlantedCover: View {

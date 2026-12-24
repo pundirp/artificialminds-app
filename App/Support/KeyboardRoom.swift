@@ -4,9 +4,9 @@ import UIKit
 /// Room for the keyboard on a screen where the reader types, and none when there is no keyboard.
 ///
 /// An iPad that is turned after its keyboard went away tells the app that a keyboard shows, with no height, at the foot
-/// of the turned window. SwiftUI measures that against the height from before the turn, and from then on keeps a third of
-/// every screen that opens free for a keyboard that is not there, until one comes up again: the lower part of Search and
-/// of the Menu was grey (Duet's third walk; iOS 27.3). While a keyboard is up SwiftUI's room is right, so these screens
+/// of the turned window. From then on SwiftUI keeps a third of every screen that opens free for a keyboard that is not
+/// there, until one comes up again (344 points on an iPad 1376 by 1032: it seems to measure against the height from before
+/// the turn). The lower part of Search and of the Menu was grey (Duet's third walk; iOS 27.3). While a keyboard is up SwiftUI's room is right, so these screens
 /// take it then and at no other time. A screen with no field of its own never takes it: `.ignoresSafeArea(.keyboard)`.
 private struct KeyboardRoom: ViewModifier {
     func body(content: Content) -> some View {
