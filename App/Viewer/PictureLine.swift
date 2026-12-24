@@ -97,9 +97,11 @@ struct PictureLine: View {
             let over = abs(x - place(index, w)) <= Self.inset, n = over ? index : number(at: x, w)
             hand = Hand(x: place(n, w), n: n, held: false, finger: false, over: over)
         case .lift:
+            // The picture first, while the grip is still held: let go first, the grip set out for its old place, and the new
+            // place then threw it past the line's end for a moment (seen on film, 24 December 2026).
             let n = number(at: x, w)
-            hand = nil
             if n != index { go(n) }
+            hand = nil
         case .away:
             hand = nil
         }

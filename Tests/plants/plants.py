@@ -148,6 +148,7 @@ plant("look-leaves-a-place", "search-look-leaves-no-place", "An article once loo
 plant("scrolled-row-stays-marked", "contents-row-stays-plain", "A finger counts as a mouse, so a row it scrolled over stays marked: found on 23 December", says="looks other than before")
 plant("picture-takes-no-pinch", "gallery-pinch-enlarges", "Two fingers do nothing to a picture", says="make the picture larger")
 plant("grip-jumps-to-the-finger", "gallery-grip", "The grip's middle jumps to the finger, so a press on it can change the picture", says="a press on the grip changes nothing|no more and no less")
+plant("grip-flies-off-on-the-lift", "gallery-grip", "On the lift the grip jumps past the end of the line and glides back: seen on film on 24 December", says="also as it lifts")
 plant("picture-changes-during-drag", "gallery-grip", "The large picture changes all through a drag", says="stays as it is during the drag")
 plant("picture-comes-from-the-foot", "gallery-opens-from-thumbnail", "The viewer slides up from the screen's foot, as until build 26", says="it opens from its thumbnail|is seen on its way in")
 plant("slide-runs-under-the-picture", "gallery-opens-from-thumbnail", "The system slides the viewer up and down while the picture moves by itself: seen on film on 24 December", says="with Reduce Motion nothing moves")
@@ -294,6 +295,7 @@ private struct PlantedFoot: ViewModifier {
     ("App/Viewer/PictureLine.swift", "? grip - x : 0\n", '&& TestSwitch.plant != "grip-jumps-to-the-finger" ? grip - x : 0\n'),
     ("App/Viewer/PictureLine.swift", "            hand = Hand(x: inside(x, w), n: number(at: x, w), held: true, finger: finger)\n",
      '            hand = Hand(x: inside(x, w), n: number(at: x, w), held: true, finger: finger)\n            if TestSwitch.plant == "picture-changes-during-drag" { go(number(at: x, w)) }\n'),
+    ("App/Viewer/PictureLine.swift", "            let n = number(at: x, w)\n", '            let n = number(at: x, w)\n            if TestSwitch.plant == "grip-flies-off-on-the-lift" { hand = nil }\n'),
     ("App/Viewer/PictureLine.swift", "            touch(.away, 0, finger)\n", '            touch(TestSwitch.plant == "taken-drag-counts" ? .lift : .away, (hand?.location(in: self).x ?? 0) + off, finger)\n'),
     ("App/Viewer/PictureFlight.swift", "let from = drawn ? place(key) : nil", 'let from = drawn && TestSwitch.plant != "picture-comes-from-the-foot" ? place(key) : nil'),
     ("App/Viewer/PictureFlight.swift", "        UIView.setAnimationsEnabled(false)\n", '        UIView.setAnimationsEnabled(TestSwitch.plant == "slide-runs-under-the-picture")\n'),

@@ -85,7 +85,7 @@ final class GalleryTests: FingerCase {
 
         let upper = frame.divided(atDistance: frame.height * 0.6, from: .minYEdge).slice
         let card = CGRect(x: place(goal) - 28, y: line.midY - 34 - 78, width: 56, height: 56)
-        let film = watching { dragGrip(grip, from: n, to: goal, off: 6, speed: 160, hold: 2) }
+        let film = watching(after: 1.2) { dragGrip(grip, from: n, to: goal, off: 6, speed: 160, hold: 2) }
         let held = film.compactMap { shot in heldGrip(on: line, in: shot).map { (x: $0, shot: shot) } }
         say("the grip in \(held.count) of \(film.count) pictures: \(held.map { Int($0.x) }), from \(Int(place(n))) to \(Int(place(goal)))")
         guard let last = held.last else { return XCTFail("the grip is black while a finger holds it: it is in none of \(film.count) pictures") }
@@ -103,7 +103,13 @@ final class GalleryTests: FingerCase {
         let value = any("viewer-line").value as? String ?? ""
         XCTAssertEqual(value, "Picture \(goal) of 99, " + name.trimmingCharacters(in: CharacterSet(charactersIn: "\u{201C}\u{201D}")), "what VoiceOver reads on the line")
         settledLook(window, most: 2)
-        XCTAssertNil(heldGrip(on: line, in: XCUIScreen.main.screenshot().image), "the grip is white again")
+        let rest = XCUIScreen.main.screenshot().image
+        XCTAssertNil(heldGrip(on: line, in: rest), "the grip is white again")
+        func grey(_ number: Int, _ shot: UIImage) -> Look { look(line.insetBy(dx: line.width / 2 - 14, dy: 13).offsetBy(dx: place(number) - line.midX, dy: 0), in: shot) }
+        XCTAssertLessThan(grey(goal, rest).differs(from: grey(n, film[0])), 0.15, "the grip rests at picture \(goal)")
+        // Over the line, from the grip to the window's edge: the lift never throws the grip that way.
+        let beyond = CGRect(x: place(goal) + 34, y: line.midY - 10, width: window.maxX - place(goal) - 34, height: 6)
+        for shot in film { XCTAssertLessThan(look(beyond, in: shot).differs(from: look(beyond, in: film[0])), Self.sameLook, "the grip goes no further than the finger, also as it lifts") }
 
         // Beside the grip a press goes to that place. The arrows and a swipe work as before.
         pressLine(grip, at: 20)
@@ -202,6 +208,7 @@ final class GalleryTests: FingerCase {
             XCTAssertTrue(back.count == 2 && same(back[0], frame) && same(back[1], tile.frame), "it goes back from there into its thumbnail: \(back)")
             // Another picture, far away: it goes back into its own thumbnail.
             tap(app.buttons[tile.id].firstMatch, "the picture \(tile.label) again")
+            sleep(4)                         // ten times as slow, the picture is three seconds on its way, and the line comes after it
             pressLine(gripLine(), at: 50)
             until("a press on the line goes to picture 50") { placeInCollection() == 50 }
             let name = any("viewer-title").label.trimmingCharacters(in: CharacterSet(charactersIn: "\u{201C}\u{201D}"))
