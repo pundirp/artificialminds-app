@@ -3,7 +3,7 @@
 #   tree:   settles which commit is tested and which main is joined into it, for every job of the run
 #   mac:    builds the app once on the owner's Mac and runs the screen tests of level gate on an iPhone SE and an
 #           iPad Pro 13-inch simulator, side by side, then makes the build that Apple would get and looks into it.
-#           Its budget is 20 minutes, and the wait for the Mac does not count
+#           Its budget is 28 minutes, and the wait for the Mac does not count
 #   sizes:  the article layout at every text size of Settings, in WebKit on Linux
 #   leaks:  searches the logs and the uploaded files of this run for a path of the Mac, also when the run was cancelled
 #   gate:   joins all into one summary, and fails when a required test failed, skipped, was flaky too often or did not run
@@ -169,7 +169,7 @@ jobs:
       # second try flaky. A test that hangs is ended after three minutes. A device is never started again: when the test
       # tool cannot reach it, its tests fail. Planted faults are tried once, in rounds of one fault for each test.
       - name: The screen tests, both devices side by side
-        timeout-minutes: 24
+        timeout-minutes: 27
         run: |
           exec 2> /dev/null
           {

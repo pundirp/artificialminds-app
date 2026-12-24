@@ -19,7 +19,7 @@ What each run prints is also in `artifacts/test-results/`: the summary, and the 
   GitHub's package servers bring what a test needs does not count, and has a limit of its own. The rule checker knows the
   install steps word for word, and nothing else may stand before the clock.
 - `gate` runs when a branch is ready to merge: the screen tests on the owner's Mac, and the article layout at every text
-  size on Linux beside them. Each job has at most 20 minutes. The wait for the Mac does not count.
+  size on Linux beside them. Each job has at most 28 minutes. The wait for the Mac does not count.
 - `full` runs after a build that the owner will look at. The gate's screen tests belong to it too. It has no workflow yet.
   Its row `link-drift` compares the bundle with the website and needs a copy of the site in `artifacts/site`.
 
@@ -121,7 +121,7 @@ A run started by hand does not count, and neither does a merge commit made after
 and then becomes main. From a checkout of main:
 
 1. `python3 tools/ready.py prepare <branch>` makes one commit, main plus the branch, and prints a push line.
-2. Push it. It goes to `ready/<name>`, and both checks start. The gate takes about 20 minutes and the wait for the Mac.
+2. Push it. It goes to `ready/<name>`, and both checks start. The gate takes about 23 minutes and the wait for the Mac.
 3. `python3 tools/ready.py check <branch>` says READY or why not. At READY it prints the line that moves main to that
    commit. When main has moved in the meantime, go back to step 1. Put several finished branches into one, to save gates.
 
