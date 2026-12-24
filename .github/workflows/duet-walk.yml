@@ -101,6 +101,7 @@ jobs:
           exec 2> /dev/null
           BIN="$(sh tools/install-xcodegen.sh 2> /dev/null)"
           rc=0
+          python3 -I -c 'p="project.yml"; s=open(p).read(); a="        TEST_TARGET_NAME: ArtificialMinds\n"; assert a in s; open(p,"w").write(s.replace(a, a + "        GENERATE_INFOPLIST_FILE: YES\n"))'   # the test bundle is signed too
           "$BIN/xcodegen" generate --spec project.yml > .duet/xcodegen.log 2>&1 || rc=$?
           tail -2 .duet/xcodegen.log | python3 -I -u .github/duet/scrub.py || true
           python3 -I .github/duet/nolinks.py App/Resources/ArtificialMinds.entitlements
