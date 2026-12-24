@@ -1,0 +1,162 @@
+# Temporary: the finger tests of refresh-1223-h12, on the owner's Mac (pattern: gate-mac.yml, 6362b7a).
+# Runs only on a push to this branch that changes .github/h12/mac.txt. Quiet fetch, every line filtered, own simulators
+# am-ci-<run id>-<tag>, deleted at the end. Never merged.
+name: refresh-h12-mac
+on:
+  push:
+    branches: [fable/refresh-1223-h12-runs]
+    paths: ['.github/h12/mac.txt']
+permissions:
+  contents: read
+concurrency:
+  group: refresh-h12-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: p
+        run: python3 .github/h12/plan.py | tee -a "$GITHUB_OUTPUT"
+  core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container: swift:6.4.3-noble
+    steps:
+      - uses: actions/checkout@v7
+      - name: AMCore
+        working-directory: AMCore
+        shell: bash
+        run: |
+          set -o pipefail
+          swift test --parallel 2>&1 | grep -E "error:|Executed|failed|Build complete" | tail -40
+  mac:
+    name: ${{ matrix.tag }}
+    needs: plan
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 29
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Get the commits (quiet)
+        timeout-minutes: 5
+        run: |
+          exec 2> /dev/null
+          case "$RUNNER_NAME" in am-mac|am-mac-2|am-mac-3) ;; *) echo "VS STOP: another runner"; exit 1;; esac
+          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} + || true
+          git init -q . > /dev/null
+          URL=https://github.com/pundirp/artificialminds-app.git
+          git fetch -q --depth 1 $URL "${{ github.sha }}" > /dev/null || { echo "VS fetch failed"; exit 1; }
+          git checkout -q FETCH_HEAD > /dev/null
+          echo "VS checked out $(git rev-parse --short HEAD)"
+          mkdir -p .vs vs-out artifacts
+          echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
+      - name: The log filter
+        run: |
+          exec 2> /dev/null
+          cat > .vs/scrub.py <<'PY'
+          # Replaces the workspace path, the home folder, the account name and the machine's names in each line.
+          import os, subprocess, sys
+          reps = []
+          for v, tag in ((os.environ.get("GITHUB_WORKSPACE", ""), "WS"), (os.environ.get("HOME", ""), "HOME")):
+              if len(v) > 3: reps.append((v, tag))
+          home = os.environ.get("HOME", "").rstrip("/")
+          if home: reps.append((os.path.basename(home), "ACCOUNT"))
+          for k in ("ComputerName", "LocalHostName", "HostName"):
+              try: v = subprocess.run(["scutil", "--get", k], capture_output=True, text=True).stdout.strip()
+              except Exception: v = ""
+              if len(v) > 2: reps.append((v, "MACHINE"))
+          n = os.uname().nodename
+          if len(n) > 2: reps.append((n, "MACHINE")); reps.append((n.split(".")[0], "MACHINE"))
+          reps = [r for r in reps if len(r[0]) > 2 and r[0] not in ("am-mac", "am-mac-2", "am-mac-3")]
+          reps.sort(key=lambda r: -len(r[0]))
+          src = open(sys.argv[1], errors="replace") if len(sys.argv) > 1 else sys.stdin
+          try:
+              for line in src:
+                  for a, b in reps: line = line.replace(a, b)
+                  sys.stdout.write(line); sys.stdout.flush()
+          except BaseException:
+              os._exit(0)
+          PY
+      - name: Create this job's simulator
+        run: |
+          exec 2> /dev/null
+          python3 - "${{ matrix.type }}" "am-ci-${{ github.run_id }}-${{ matrix.tag }}" <<'PY' | python3 -u .vs/scrub.py
+          import json, re, subprocess, sys
+          def sim(*a): return subprocess.check_output(["xcrun", "simctl", *a], text=True, stderr=subprocess.DEVNULL)
+          t = next(t for t in json.loads(sim("list", "--json", "devicetypes"))["devicetypes"] if t["name"] == sys.argv[1])
+          rts = sorted([x for x in json.loads(sim("list", "--json", "runtimes"))["runtimes"] if x.get("isAvailable") and x["name"].startswith("iOS")],
+                       key=lambda x: [int(v) for v in re.findall(r"\d+", x["version"])], reverse=True)
+          rt = next(x for x in rts if any(s.get("identifier") == t["identifier"] for s in x.get("supportedDeviceTypes", [])))
+          open(".vs/sim.txt", "w").write(sim("create", sys.argv[2], t["identifier"], rt["identifier"]).strip())
+          print("VS simulator", t["name"], rt["name"])
+          PY
+          [ -s .vs/sim.txt ]
+      - name: Generate the projects and build
+        timeout-minutes: 15
+        run: |
+          exec 2> /dev/null
+          SIM="$(cat .vs/sim.txt)"
+          xcrun simctl boot "$SIM" > /dev/null 2>&1
+          BIN="$(sh tools/install-xcodegen.sh)"
+          case "$BIN" in /*) ;; *) BIN="$PWD/$BIN";; esac
+          ROOT="$PWD"; bad=0
+          for tree in .; do
+            cd "$ROOT/$tree"
+            "$BIN/xcodegen" generate --spec project.yml > "$ROOT/.vs/xcodegen.log" 2>&1 || { echo "VS xcodegen failed"; exit 1; }
+            rc=0
+            xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$SIM" \
+              -derivedDataPath "$PWD/DerivedData" CODE_SIGNING_ALLOWED=NO > "$ROOT/.vs/build.log" 2>&1 || rc=$?
+            cd "$ROOT"
+            { grep -E "error:|\*\* (TEST )?BUILD" .vs/build.log || true; } | head -30 | python3 -u .vs/scrub.py
+            echo "VS build of ${tree/#./fix} rc=$rc, $(( $(date +%s) - JOB_T0 )) s"; [ "$rc" = 0 ] || bad=1
+          done
+          xcrun simctl bootstatus "$SIM" -b > /dev/null 2>&1
+          exit "$bad"
+      - name: Finger tests
+        timeout-minutes: 27
+        run: |
+          exec 2> /dev/null
+          set +e
+          SIM="$(cat .vs/sim.txt)"
+          for d in com.apple.Preferences com.apple.keyboard.preferences; do xcrun simctl spawn "$SIM" defaults write $d DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1; done
+          left() { echo $(( JOB_T0 + 26 * 60 - $(date +%s) )); }
+          one() { # name selection...
+            n="$1"; shift; SEL=(); for s in "$@"; do SEL+=("-only-testing:ArtificialMindsUITests/$s"); done
+            [ "$(left)" -gt 60 ] || { echo "VS no time left for $n"; return; }
+            perl -e 'alarm shift; exec @ARGV' "$(left)" xcodebuild test-without-building -project ArtificialMinds.xcodeproj -scheme ArtificialMinds \
+              -destination "id=$SIM" -derivedDataPath "$PWD/DerivedData" -resultBundlePath "$PWD/artifacts/$n.xcresult" "${SEL[@]}" > .vs/t.log 2>&1 < /dev/null
+            echo "VS $n rc=$?, $(( $(date +%s) - JOB_T0 )) s"
+            { grep -E "^(MS|RL|FG|SF|PN|HCM|RB|VL|LH|VW|RP)\||^Test Case .*(passed|failed|skipped)|: error: |Executed [0-9]+ test|Restarting after" .vs/t.log || true; } | cut -c1-900 | python3 -u .vs/scrub.py | tee "vs-out/$n.txt"
+            mkdir -p ".vs/att-$n"; xcrun xcresulttool export attachments --path "artifacts/$n.xcresult" --output-path ".vs/att-$n" > /dev/null 2>&1
+            python3 -I .github/h12/shots.py ".vs/att-$n" "vs-out/$n"
+          }
+          python3 .github/h12/server.py .vs/port 0.1 > /dev/null 2>&1 & SRV=$!; sleep 1
+          export TEST_RUNNER_AM_SITE_PORT="$(cat .vs/port)"
+          python3 Testing/bad-gallery/server.py .vs/badport > /dev/null 2>&1 & BAD=$!; sleep 1
+          export TEST_RUNNER_AM_BAD_GALLERY_PORT="$(cat .vs/badport)"
+          [ -z "${{ matrix.sel }}" ] || one tests ${{ matrix.sel }}
+          kill "$SRV" "$BAD"
+          true
+      - name: Delete this job's simulator only
+        if: always()
+        run: |
+          exec 2> /dev/null
+          [ -s .vs/sim.txt ] || exit 0
+          xcrun simctl shutdown "$(cat .vs/sim.txt)" > /dev/null 2>&1
+          xcrun simctl delete "$(cat .vs/sim.txt)" > /dev/null 2>&1 && echo "VS simulator deleted" || echo "VS simulator NOT deleted"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: h12-${{ matrix.tag }}
+          path: vs-out
+          retention-days: 5
+          if-no-files-found: ignore

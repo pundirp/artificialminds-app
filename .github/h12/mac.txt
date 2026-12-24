@@ -1,0 +1,3 @@
+# Run 5. tag | kind | device | tests
+ipad-again | new | iPad Pro 13-inch (M5) | MatchSiteTests/test3ContinueReadingInTwoArticles RefreshedPagesTests ReaderBarShareTests/testClockGoesToTheTop
+se-match | new | iPhone SE (3rd generation) | MatchSiteTests RefreshedPagesTests ReaderLayerFixTests/testEssaysHoldAtEverySize ReaderLayerFixTests/testMoreEssaysHoldAtEverySize ReaderLayerFixTests/testMirrorSearchByFinger ReaderBarShareTests/testClockGoesToTheTop
