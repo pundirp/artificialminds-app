@@ -1,4 +1,0 @@
-# the corner test, mended
-ipad | mac | plain | iPad Pro 13-inch (M5) | GalleryTests/testCornersShowTheLastZoomedArea
-se | mac | plain | iPhone SE (3rd generation) | GalleryTests/testCornersShowTheLastZoomedArea
-# corners, strictly
