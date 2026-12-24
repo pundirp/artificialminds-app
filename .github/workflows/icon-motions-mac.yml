@@ -1,0 +1,114 @@
+# Temporary: the finger tests of icon-motions-1223-h15, on the owner's Mac (pattern: gate.yml). Runs only on a push to this
+# branch that changes .github/h15/mac.txt. Own simulators am-ci-<run id>-<tag>, deleted at the end. Never merged.
+name: icon-motions-mac
+on:
+  push:
+    branches: [fable/icon-motions-1223-h15]
+    paths: ['.github/h15/mac.txt']
+permissions:
+  contents: read
+concurrency:
+  group: icon-motions-${{ github.run_id }}
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: p
+        run: python3 .github/h15/plan.py | tee -a "$GITHUB_OUTPUT"
+  mac:
+    name: ${{ matrix.tag }}
+    needs: plan
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Get the commit
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          case "$RUNNER_NAME" in am-mac|am-mac-2|am-mac-3) ;; *) echo "GATE STOP: unknown runner"; exit 1;; esac
+          echo "T0=$(date +%s)" >> "$GITHUB_ENV"
+          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} + || true
+          git init -q . > /dev/null
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "${{ github.sha }}" > /dev/null || { echo "GATE the commit cannot be fetched"; exit 1; }
+          git checkout -q FETCH_HEAD > /dev/null
+          if [ "${{ matrix.kind }}" = old ]; then   # the same tests on main's app: they must fail there
+            git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git main > /dev/null || exit 1
+            rm -rf App AMCore/Sources AMCore/Tests/AMCoreTests/InkMotionTests.swift; git checkout -q FETCH_HEAD -- App AMCore/Sources > /dev/null || exit 1
+          fi
+          mkdir -p .vs vs-out
+          echo "GATE the tree is ready"
+      - name: Create this job's simulator
+        run: |
+          exec 2> /dev/null
+          {
+            python3 .github/h15/sim.py "${{ matrix.type }}" "am-ci-${{ github.run_id }}-${{ matrix.tag }}" .vs/sim.txt
+            [ -s .vs/sim.txt ] || { echo "VS no simulator"; exit 1; }
+            xcrun simctl boot "$(cat .vs/sim.txt)" > /dev/null || true
+          } | python3 -u Tests/gate/scrub.py
+      - name: Generate the project and build
+        timeout-minutes: 12
+        run: |
+          exec 2> /dev/null
+          {
+            SIM="$(cat .vs/sim.txt)"; BIN="$(sh tools/install-xcodegen.sh)"
+            "$BIN/xcodegen" generate --spec project.yml > .vs/xcodegen.log || { echo "VS xcodegen failed"; exit 1; }
+            rc=0
+            xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$SIM" \
+              -derivedDataPath "$PWD/DerivedData" CODE_SIGNING_ALLOWED=NO > .vs/build.log 2>&1 || rc=$?
+            { grep -E "error:|\*\* (TEST )?BUILD" .vs/build.log || true; } | sort -u | head -30
+            echo "VS build rc=$rc, $(( $(date +%s) - T0 )) s"
+            perl -e 'alarm shift; exec @ARGV' 160 xcrun simctl bootstatus "$SIM" -b > /dev/null || true
+            exit "$rc"
+          } | python3 -u Tests/gate/scrub.py
+      - name: Finger tests
+        timeout-minutes: 24
+        run: |
+          exec 2> /dev/null
+          {
+            set +e
+            SIM="$(cat .vs/sim.txt)"; SEL=()
+            for d in com.apple.Preferences com.apple.keyboard.preferences; do xcrun simctl spawn "$SIM" defaults write $d DidShowContinuousPathIntroduction -bool true > /dev/null; done
+            for s in ${{ matrix.sel }}; do SEL+=("-only-testing:ArtificialMindsUITests/$s"); done
+            xcrun simctl privacy "$SIM" grant photos-add org.artificial-minds.app > /dev/null
+            python3 .github/h15/server.py .vs/port 0.1 > /dev/null & SRV=$!; sleep 1
+            export TEST_RUNNER_AM_SITE_PORT="$(cat .vs/port)"
+            [ "${{ matrix.kind }}" != still ] || { xcrun simctl spawn "$SIM" defaults write com.apple.Accessibility ReduceMotionEnabled -bool true; xcrun simctl shutdown "$SIM"; xcrun simctl boot "$SIM"; xcrun simctl bootstatus "$SIM" -b; } > /dev/null
+            FILM=""; case "${{ matrix.kind }}" in film|still) xcrun simctl io "$SIM" recordVideo --codec hevc --force vs-out/film.mov > /dev/null & FILM=$!;; esac
+            perl -e 'alarm shift; exec @ARGV' "$(( T0 + 23 * 60 - $(date +%s) ))" xcodebuild test-without-building -project ArtificialMinds.xcodeproj \
+              -scheme ArtificialMinds -destination "id=$SIM" -derivedDataPath "$PWD/DerivedData" -resultBundlePath "$PWD/.vs/t.xcresult" "${SEL[@]}" > .vs/t.log 2>&1 < /dev/null
+            rc=$?; [ -z "$FILM" ] || { kill -INT "$FILM"; wait "$FILM"; }; echo "VS tests rc=$rc, $(( $(date +%s) - T0 )) s"
+            { grep -E "^[A-Z]{2,4}\||^FINGER |^Test Case .*(passed|failed|skipped)|: error: |Executed [0-9]+ test|Restarting after" .vs/t.log || true; } | cut -c1-700 | python3 -u Tests/gate/scrub.py | tee vs-out/tests.txt
+            mkdir -p .vs/att; xcrun xcresulttool export attachments --path .vs/t.xcresult --output-path .vs/att > /dev/null
+            python3 -I .github/h15/shots.py .vs/att vs-out/pictures
+            kill "$SRV"
+            exit "$rc"
+          } | python3 -u Tests/gate/scrub.py
+      - name: Delete this job's simulator only
+        if: always()
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          {
+            [ -s .vs/sim.txt ] || exit 0
+            xcrun simctl shutdown "$(cat .vs/sim.txt)" > /dev/null || true
+            if xcrun simctl delete "$(cat .vs/sim.txt)" > /dev/null; then echo "VS simulator deleted"; else echo "VS simulator NOT deleted"; fi
+          } | python3 -u Tests/gate/scrub.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: h15-${{ matrix.tag }}
+          path: vs-out
+          retention-days: 5
+          if-no-files-found: ignore

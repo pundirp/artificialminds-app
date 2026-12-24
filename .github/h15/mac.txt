@@ -1,0 +1,3 @@
+# run 8: the save's arrow gives way to the picture
+se-save | film | iPhone SE (3rd generation) | IconMotionTests/testASaveThatStartsDropsAPicture IconMotionTests/testATappedTabMovesItsIconAndOpensAtOnce IconMotionTests/testTheBarsNameSearchAndShareMoveAndActAtOnce
+ipad-all | plain | iPad Pro 13-inch (M5) | IconMotionTests

@@ -83,15 +83,16 @@ enum InkPlay {
             g.scaleBy(x: size / 128, y: size / 128)
             g.interpolationQuality = .high                  // a turned drawing keeps its round edges
             g.setLineCap(.round); g.setLineJoin(.round)
+            var strength = 1.0                              // a picture draws at full strength unless it is told
             for step in steps {
-                if case .strength(let s) = step { g.setAlpha(min(1, max(0, s))); continue }
+                if case .strength(let s) = step { strength = min(1, max(0, s)); g.setAlpha(strength); continue }
                 g.saveGState()
                 switch step {
                 case .picture(let part, let without, let m):
                     g.concatenate(CGAffineTransform(a: m.a, b: m.b, c: m.c, d: m.d, tx: m.tx, ty: m.ty))
                     if let part { g.addPath(path(part.corners, closed: true)); g.clip() }
                     if let without { g.addRect(whole); g.addPath(path(without.corners, closed: true)); g.clip(using: .evenOdd) }
-                    ink.draw(in: whole)
+                    ink.draw(in: whole, blendMode: .normal, alpha: strength)
                 case .line(let width, let points), .cut(let width, let points):
                     if case .cut = step { g.setBlendMode(.clear) }
                     g.setLineWidth(width); g.addPath(path(points, closed: false)); g.strokePath()
