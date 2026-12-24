@@ -4,16 +4,26 @@
 
 ## 1. Are the cures good?
 
-None of the three cures is on `main` yet. I tested h10 on `ready/walk3-1223-h10` (`c00d476`), and then all three together: h10, h12 (`c965c0c`) and h13 (`c618b57`) on `main` `52eec054`.
+**Yes, all of them.** None is on `main` yet. I tested h10 on `ready/walk3-1223-h10` (`c00d476`), and then h10, h12 (`c965c0c`) and h13 (`c618b57`) together on `main` `52eec054`.
 
-| What | State |
-|---|---|
-| A row that a finger scrolled over keeps no mark (h10) | **Fixed** |
-| A place you had in an article survives a look at a search result (h10) | **Fixed** |
+| What | State | Seen on |
+|---|---|---|
+| A look at a search result leaves no reading place (h10) | **Fixed** | iPhone 17 Pro, iPad mini, iPad Pro |
+| A row that a finger scrolled over keeps no mark (h10) | **Fixed** | iPhone 17 Pro |
+| The grey lower half of a turned iPad (h13) | **Fixed** | iPad mini and iPad Pro, turned left, right and back |
+| The tops of the eleven articles and the privacy policy (h12) | **Right** | iPhone SE and iPad Pro, pictures in part 2 |
+| The new sentence in experiment 1 (h12) | **There** | iPhone SE and iPad Pro, pictures in part 2 |
+
+**The glanced article.** On a new iPad mini I looked for two seconds at a result in the law article ([a paragraph near its start](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51481549618/round-1/mini/008-h2-c-result.jpg)) and at one in the middle of the toddler article ([picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51481549618/round-1/mini/013-h3-c-result.jpg)), went back, and opened both from the Menu. Each came up at its title: [law](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51481549618/round-1/mini/011-h2-later-c.jpg), [toddler](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51481549618/round-1/mini/016-h3-later-c.jpg). A real place survives a glance too. I read A Likely Story for half a minute and [left it at its contents](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51468357655/round-1/pro/018-h4-left.jpg), looked at [a result further down](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51468357655/round-1/pro/020-h4-result.jpg), and the article [opened where I had left it](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51468357655/round-1/pro/023-h4-later.jpg). A glance at another article followed by quitting the app left no trace: Home still [offered A Likely Story](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51468357655/round-1/pro/029-h5-strip.jpg).
 
 **The row that kept a mark.** In article 4 and in experiment 4 I put a finger on a row of the contents and scrolled, twice each. Before, the row stayed red and underlined. Now it looks like the others: [article 4 after the first drag](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51466423170/round-1/pro/030-n4-dragged.jpg), [after the second](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51466423170/round-1/pro/031-n4-dragged-2.jpg), [experiment 4](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51466423170/round-1/pro/035-n4x-dragged-2.jpg).
 
-**The glanced article.** I read A Likely Story for half a minute and [left it at its contents](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51468357655/round-1/pro/018-h4-left.jpg). Then I searched for "watermark", [looked at a result further down](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51468357655/round-1/pro/020-h4-result.jpg) for two seconds and went back. The article [opened where I had left it](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51468357655/round-1/pro/023-h4-later.jpg). A look at another article followed by quitting the app left no trace: Home still [offered A Likely Story](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51468357655/round-1/pro/029-h5-strip.jpg), at [the right place](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51468357655/round-1/pro/030-h5-strip-open.jpg). iPad Pro did the same.
+**The grey half.** I typed three letters in Search with the iPad upright, closed Search, turned the iPad, and opened the Menu and Search. Then I opened an article, turned the iPad back and opened both again. Every sheet is paper and rows down to its foot.
+
+| | Turned left | Turned right | Upright again |
+|---|---|---|---|
+| iPad mini | [Menu](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51481549618/round-2/mini/005-g-left-menu.jpg) [Search](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51481549618/round-2/mini/006-g-left-search.jpg) | [Menu](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51481549618/round-2/mini/016-g-right-menu.jpg) [Search](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51481549618/round-2/mini/017-g-right-search.jpg) | [Menu](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51481549618/round-2/mini/010-g-left-back-menu.jpg) [Search](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51481549618/round-2/mini/022-g-right-back-search.jpg) |
+| iPad Pro | [Menu](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51481549618/round-3/ipad/005-g-left-menu.jpg) [Search](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51481549618/round-3/ipad/006-g-left-search.jpg) | [Menu](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51481549618/round-3/ipad/016-g-right-menu.jpg) [Search](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51481549618/round-3/ipad/017-g-right-search.jpg) | [Menu](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51481549618/round-3/ipad/010-g-left-back-menu.jpg) [Search](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51481549618/round-3/ipad/022-g-right-back-search.jpg) |
 
 ## 2. The refreshed pages, one by one
 
