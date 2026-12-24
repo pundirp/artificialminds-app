@@ -1,3 +1,0 @@
-# run 9: the save where the system asks first, on the newest main
-se-save | plain | iPhone SE (3rd generation) | IconMotionTests/testASaveThatStartsDropsAPicture IconMotionTests/testATappedTabMovesItsIconAndOpensAtOnce
-ipad-save | plain | iPad Pro 13-inch (M5) | IconMotionTests/testASaveThatStartsDropsAPicture IconMotionTests/testTheMenuAndSettingsMoveTheirIconsAndOpenAtOnce IconMotionTests/testTheReadersIconsMoveAndActAtOnce SearchTests
