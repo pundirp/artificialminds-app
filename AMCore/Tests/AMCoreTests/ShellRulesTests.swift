@@ -32,7 +32,36 @@ final class ContinueReadingRuleTests: XCTestCase {
         book.closed(atLine: true, at: at(210))
         XCTAssertEqual(strip, "3")
         XCTAssertEqual(book.continueReading(router: router)?.place.progress ?? 0, 0.4, accuracy: 0.0001)
-        XCTAssertEqual(book.place(for: essay("4").url)?.progress, 0.88, "the glanced essay still opens where it was left")
+        XCTAssertNil(book.place(for: essay("4").url), "the glanced essay opens at its start, not at the line of the search")
+    }
+
+    /// Duet's third walk, N1: a search result looked at for two seconds, then the same essay from the Menu: it opened at
+    /// its Conclusion.
+    func testAVisitTooShortToReadLeavesNoPlace() {
+        // The page can post its landing before it is said to be open, and once more while it slides away.
+        scroll("4", to: 0.88, at: 0); book.opened(essay("4"), at: at(0.2)); scroll("4", to: 0.88, at: 1)
+        book.closed(atLine: true, at: at(2)); scroll("4", to: 0.88, at: 2.3)
+        XCTAssertNil(book.place(for: essay("4").url))
+        XCTAssertEqual(strip, "4", "it is still the essay opened last")
+        // Opened from a list, moved by one flick and left at once.
+        book.opened(essay("5"), at: at(10)); scroll("5", to: 0.3, at: 11); book.closed(at: at(12))
+        XCTAssertNil(book.place(for: essay("5").url))
+        // Covered by a page it links to, it is still open: Back returns to it.
+        book.opened(essay("5"), at: at(20)); scroll("5", to: 0.3, at: 21); book.closed(covered: true, at: at(22))
+        XCTAssertEqual(book.place(for: essay("5").url)?.progress, 0.3)
+        // Read for a while: the place is where the reader was.
+        book.opened(essay("3"), at: at(30)); scroll("3", to: 0.3, at: 36); book.closed(at: at(38))
+        XCTAssertEqual(book.place(for: essay("3").url)?.progress, 0.3)
+        // A result read for longer than a glance is a place of its own.
+        book.opened(essay("4"), at: at(100)); scroll("4", to: 0.88, at: 101); book.closed(atLine: true, at: at(125))
+        XCTAssertEqual(book.place(for: essay("4").url)?.progress, 0.88)
+    }
+
+    /// The place kept before a glance comes back, also when that essay was never read for long.
+    func testAGlanceGivesBackThePlaceOfAShortReading() {
+        book.opened(essay("4"), at: at(0)); scroll("4", to: 0.2, at: 8); book.closed(at: at(10))
+        book.opened(essay("4"), at: at(50)); scroll("4", to: 0.88, at: 51); book.closed(atLine: true, at: at(53))
+        XCTAssertEqual(book.place(for: essay("4").url)?.progress, 0.2)
     }
 
     func testReadingTheSecondEssayTakesTheStrip() {
@@ -169,7 +198,7 @@ final class ContinueReadingRuleTests: XCTestCase {
         // From the sources up into the text: that is a place to come back to.
         book = PlaceBook()
         book.opened(essay("4"), at: at(0)); scroll("4", to: 0.88, at: 1, inBack: true); scroll("4", to: 0.3, at: 9)
-        book.closed(atLine: true, at: at(10))
+        book.closed(atLine: true, at: at(PlaceBook.meaningfulSeconds + 1))
         XCTAssertEqual(book.place(for: essay("4").url)?.progress, 0.3)
         // An essay being read keeps its own place.
         read("3", to: 0.4, start: 100, seconds: 120)
