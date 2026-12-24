@@ -872,6 +872,22 @@
    ]
   },
   {
+   "id": "sheets-fill-after-a-turn",
+   "name": "After typing and a turn of the device, Search and the Menu fill their sheets to the foot",
+   "area": "Search",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn"
+   ]
+  },
+  {
    "id": "search-look-leaves-no-place",
    "name": "A search result looked at for a moment leaves no reading place: the article later opens at its title",
    "area": "Continue reading and return to place",

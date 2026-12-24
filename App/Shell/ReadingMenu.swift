@@ -239,7 +239,7 @@ private struct ReadingMenu: View {
             }.scrollDismissesKeyboard(.interactively)
                 .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
                 .id("\(map) \(filter)")
-        }.padding(.horizontal, 16).background(Theme.paper).foregroundStyle(Theme.ink)
+        }.padding(.horizontal, 16).background(Theme.paper).roomForKeyboard().foregroundStyle(Theme.ink)
             .font(Theme.serif(17)).buttonStyle(.plain)
             .onAppear { focus = searching }
     }
