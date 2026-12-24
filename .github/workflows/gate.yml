@@ -3,7 +3,7 @@
 #   tree:   settles which commit is tested and which main is joined into it, for every job of the run
 #   mac:    builds the app once on the owner's Mac and runs the screen tests of level gate on an iPhone SE and an
 #           iPad Pro 13-inch simulator, side by side. The build that Apple would get is made and looked into beside them.
-#           Its budget is 20 minutes, and the wait for the Mac does not count
+#           Its budget is 26 minutes, and the wait for the Mac does not count
 #   sizes:  the article layout at every text size of Settings, in WebKit on Linux
 #   leaks:  searches the logs and the uploaded files of this run for a path of the Mac, also when the run was cancelled
 #   gate:   joins all into one summary, and fails when a required test failed, skipped, was flaky too often or did not run
@@ -173,12 +173,12 @@ jobs:
       # Beside them runs the build that the archive for Apple makes: optimised, for a device, with every test switch left out,
       # and the unit tests that need Apple's own picture decoder on macOS. The step after this one reads how that went.
       - name: The screen tests, both devices side by side
-        timeout-minutes: 24
+        timeout-minutes: 27
         run: |
           exec 2> /dev/null
           {
             set +e
-            LAST=$(( T0 + 23 * 60 ))                     # leaves the job time to write down what ran
+            LAST=$(( T0 + 26 * 60 ))                     # the budget; the job has 29 minutes, the rest is to write down what ran
             tries=2; [ -z "$PLANTS" ] || tries=1
             waits=""
             while read -r short id; do

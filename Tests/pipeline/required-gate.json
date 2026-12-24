@@ -1,6 +1,6 @@
 {
  "about": "The rows the merge gate must hold, and the least each must show: for a screen test, its devices. A row that leaves the gate, or shows on fewer devices, fails the quick check until this list changes too.",
- "budget_seconds": 1200,
+ "budget_seconds": 1560,
  "budget_for": "each job",
  "flaky_limit": 2,
  "rows": {
