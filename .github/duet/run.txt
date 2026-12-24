@@ -1,5 +1,5 @@
-Brief 4: the glanced article once more, with the right search results, and the gallery
-app: ready/walk3-1223-h10 c00d476
-devices: pro ipad duo
-site: 631d9d514c1bfe4d752cb17fa430cc7422a243c9
+Brief 4: every refreshed page, top and end
+app: h10, h12 and h13 on main 52eec05
+devices: se ipad
+site: ad8316228bbe59cb31474911667aa7b810b3b380
 wait: 5

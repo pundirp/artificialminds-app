@@ -1,0 +1,315 @@
+{
+"all": [
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "x1-open",
+"has": "The Mirror Search",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "x1"
+},
+{
+"do": "tap",
+"name": "x1-begun",
+"label": "Begin",
+"group": "x1"
+},
+{
+"do": "tap",
+"name": "x1-c0",
+"label": "Continue",
+"type": "button",
+"shot": false,
+"settle": 1.2,
+"wait": 30,
+"group": "x1"
+},
+{
+"do": "tap",
+"name": "x1-c1",
+"label": "Continue",
+"type": "button",
+"shot": true,
+"settle": 1.2,
+"wait": 30,
+"group": "x1"
+},
+{
+"do": "tap",
+"name": "x1-c2",
+"label": "Continue",
+"type": "button",
+"shot": false,
+"settle": 1.2,
+"wait": 30,
+"group": "x1"
+},
+{
+"do": "tap",
+"name": "x1-c3",
+"label": "Continue",
+"type": "button",
+"shot": false,
+"settle": 1.2,
+"wait": 30,
+"group": "x1"
+},
+{
+"do": "tap",
+"name": "x1-c4",
+"label": "Continue",
+"type": "button",
+"shot": true,
+"settle": 1.2,
+"wait": 30,
+"group": "x1"
+},
+{
+"do": "tap",
+"name": "x1-c5",
+"label": "Continue",
+"type": "button",
+"shot": false,
+"settle": 1.2,
+"wait": 30,
+"group": "x1"
+},
+{
+"do": "tap",
+"name": "x1-c6",
+"label": "Continue",
+"type": "button",
+"shot": false,
+"settle": 1.2,
+"wait": 30,
+"group": "x1"
+},
+{
+"do": "tap",
+"name": "x1-c7",
+"label": "Continue",
+"type": "button",
+"shot": false,
+"settle": 1.2,
+"wait": 30,
+"group": "x1"
+},
+{
+"do": "tap",
+"name": "x1-c8",
+"label": "Continue",
+"type": "button",
+"shot": true,
+"settle": 1.2,
+"wait": 30,
+"group": "x1"
+},
+{
+"do": "tap",
+"name": "x1-field",
+"has": "One line",
+"type": "field",
+"wait": 8,
+"settle": 1.5,
+"group": "x1"
+},
+{
+"do": "type",
+"text": "a small hum behind the words",
+"name": "x1-typed",
+"settle": 1.3,
+"group": "x1"
+},
+{
+"do": "tap",
+"name": "x1-filed",
+"label": "File it",
+"type": "button",
+"settle": 2,
+"group": "x1"
+},
+{
+"do": "walk",
+"name": "x1-after",
+"max": 6,
+"group": "x1"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false
+},
+{
+"do": "tap",
+"name": "st",
+"id": "menu-settings",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "until",
+"has": "Privacy policy",
+"name": "set",
+"max": 4,
+"from": 0.7,
+"to": 0.4,
+"shot": false
+},
+{
+"do": "tap",
+"name": "privacy-top",
+"has": "Privacy policy",
+"settle": 3
+},
+{
+"do": "walk",
+"name": "privacy",
+"max": 6
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "x2-open",
+"has": "Human or Machine",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "x2"
+},
+{
+"do": "walk",
+"name": "x2",
+"max": 7,
+"group": "x2"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "x3-open",
+"has": "Grammar Trap",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "x3"
+},
+{
+"do": "walk",
+"name": "x3",
+"max": 7,
+"group": "x3"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "x4-open",
+"has": "Stitched Movie",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "x4"
+},
+{
+"do": "walk",
+"name": "x4",
+"max": 7,
+"group": "x4"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "x5-open",
+"has": "Where the Light Begins",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "x5"
+},
+{
+"do": "walk",
+"name": "x5",
+"max": 7,
+"group": "x5"
+}
+]
+}
