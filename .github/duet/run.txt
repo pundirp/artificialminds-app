@@ -1,4 +1,4 @@
-Part 4: a swipe and a tap in one event
+Part 4: a swipe and a tap by one finger
 app: main 0167f13
 devices: sea seb
 commit: 0167f1314979d786a9a4b48daa5974742b342069

@@ -18,11 +18,14 @@
     int n = 8;
     for (int i = 1; i <= n; i++) ((void (*)(id, SEL, CGPoint, double))objc_msgSend)(one, move, CGPointMake(x, a + (b - a) * i / n), s * i / n);
     ((void (*)(id, SEL, double))objc_msgSend)(one, lift, s + 0.005);
-    id two = ((id (*)(id, SEL, CGPoint, double))objc_msgSend)([P alloc], begin, CGPointMake([d[@"tapX"] doubleValue], [d[@"tapY"] doubleValue]), s + 0.005 + gap);
-    ((void (*)(id, SEL, double))objc_msgSend)(two, lift, s + 0.005 + gap + hold);
+    SEL press = NSSelectorFromString(@"pressDownAtOffset:");
+    if (![P instancesRespondToSelector:press]) return @"no second touch here";
+    double t = s + 0.005 + gap;
+    ((void (*)(id, SEL, CGPoint, double))objc_msgSend)(one, move, CGPointMake([d[@"tapX"] doubleValue], [d[@"tapY"] doubleValue]), t - 0.002);
+    ((void (*)(id, SEL, double))objc_msgSend)(one, press, t);
+    ((void (*)(id, SEL, double))objc_msgSend)(one, lift, t + hold);
     id r = ((id (*)(id, SEL, NSString *, long long))objc_msgSend)([R alloc], make, @"swipe, then tap", 1);
     ((void (*)(id, SEL, id))objc_msgSend)(r, add, one);
-    ((void (*)(id, SEL, id))objc_msgSend)(r, add, two);
     NSError *e = nil;
     if (![R instancesRespondToSelector:go]) {
         Class D = NSClassFromString(@"XCUIDevice");

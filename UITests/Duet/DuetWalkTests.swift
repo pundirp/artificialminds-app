@@ -325,8 +325,9 @@ final class DuetWalkTests: XCTestCase {
             let answer = hand.perform(NSSelectorFromString("swipeThenTap:"), with: finger as NSDictionary)
             let done: String = (answer?.takeUnretainedValue() as? String) ?? "nothing"
             let took = Date().timeIntervalSince(t0)
-            Thread.sleep(forTimeInterval: 1.3)
+            Thread.sleep(forTimeInterval: 1.6 + num(s, "gap", 0.1))
             let there = q.exists && q.isHittable
+            if !there, q.exists, Double(q.frame.midY) > high * 3 { return String(format: "ANOTHER PAGE gap %.2f, rest y %.0f, away %.0f, event %@ in %.2f s", num(s, "gap", 0.1), rest.midY, away.midY, done, took) }
             return String(format: "%@ gap %.2f, rest y %.0f, away %.0f, now %.0f, event %@ in %.2f s", there ? "DEAD TAP" : "opened", num(s, "gap", 0.1), rest.midY, away.midY, q.exists ? q.frame.midY : 0, done, took)
         case "probe":      // where XCTest says the thing is, again and again after a swipe past the page's end
             let q = app.webViews.buttons.matching(NSPredicate(format: "label ==[c] %@", s["label"] as? String ?? "Load more")).firstMatch
