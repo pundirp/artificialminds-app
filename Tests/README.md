@@ -79,7 +79,7 @@ Every screen test is built on `FingerCase` in `UITests/Finger/` and acts through
 - `bring` scrolls until a thing stands in sight, 12 points clear of the edges. What lies under the keyboard, or in the 20 points
   at the screen's foot where the home indicator is, is never in sight. At a list's end it takes less than 12 points: all of the
   thing must stand in the list, nothing that the tool knows may lie over any part of it (a button, link, switch, field, key,
-  picture, words, a bar, a surface at the side), and a finger must reach it. Then the list is moved a little and back, and the
+  picture, words, a bar, a surface at the side), and a finger must reach it. Then the list is moved to two places and back, and the
   pictures show whether something without a name lies over it, such as a bar's plain ground or a half clear shade. A picture that
   moves by itself is no cover: two pictures at rest and one at the end tell it (`CoverCheck.swift`, which has unit tests on Linux).
   No test counts swipes. It cannot see: a half clear shade over a thing that moves by itself; such a surface over a thing that already stands 12 points clear, where the middle of the thing

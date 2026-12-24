@@ -337,20 +337,28 @@ extension FingerCase {
         var rest = [lines(strip, to: k)]
         usleep(300_000)
         rest.append(lines(strip, to: k))
-        drag(up ? -170 : 170, in: a, x: column, speed: 400, hold: 0.5)
-        let moved = atRest(e, most: 3), second = lines(strip, to: k)
-        guard !moved.isNull, abs(moved.minY - f.minY) >= 24 else {
+        // Moved to two places, one after the other: at one of them blank paper may come under a cover of the same paper.
+        var moved: [(by: CGFloat, look: [ArraySlice<UInt8>])] = []
+        for way: CGFloat in [-170, 90] {
+            drag(up ? way : -way, in: a, x: column, speed: 400, hold: 0.5)
+            let now = atRest(e, most: 3)
+            if !now.isNull, abs(now.minY - f.minY) >= 24 { moved.append((now.minY - f.minY, lines(strip, to: k))) }
+        }
+        guard !moved.isEmpty else {
             say("the list does not scroll, so no picture can show what lies over it")
             return nil
         }
         drag(up ? 0.6 * a.height : -0.6 * a.height, in: a, x: column, speed: 700, hold: 0.35)
         let back = atRest(e, most: 3)
         rest.append(lines(strip, to: k))
-        let by = Int(((moved.minY - f.minY) * k).rounded()), top = Int(((f.minY - a.minY) * k).rounded()), foot = Int(((f.maxY - a.minY) * k).rounded())
-        let found = CoverCheck(rest: rest, moved: second, top: top, foot: foot, by: by)
-        if found.seen * 4 < foot - top { say("the list moved too far for its pictures to be compared") }
-        say("at the list's end: moved by \(Int(moved.minY - f.minY)) and back by \(Int(back.minY - moved.minY)), \(found.still) of \(found.seen) lines of the picture stand still, \(found.alive) move by themselves")
-        if CGFloat(found.still) >= 4 * k { return "it is covered by something without a name: \(Int(CGFloat(found.still) / k)) points of its picture stand still while the list moves" }
+        let top = Int(((f.minY - a.minY) * k).rounded()), foot = Int(((f.maxY - a.minY) * k).rounded())
+        let found = moved.map { CoverCheck(rest: rest, moved: $0.look, top: top, foot: foot, by: Int(($0.by * k).rounded())) }
+        for (one, m) in zip(found, moved) {
+            say("at the list's end, moved by \(Int(m.by)): \(one.still) of \(one.seen) lines of the picture stand still, \(one.alive) move by themselves")
+        }
+        if found.allSatisfy({ $0.seen * 4 < foot - top }) { say("the list moved too far for its pictures to be compared") }
+        let still = CGFloat(found.map(\.still).max() ?? 0)
+        if still >= 4 * k { return "it is covered by something without a name: \(Int(still / k)) points of its picture stand still while the list moves" }
         return abs(back.minY - f.minY) < 1 ? nil : "the list did not come back to its end"
     }
 

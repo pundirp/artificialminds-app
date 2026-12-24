@@ -1,5 +1,5 @@
 /// Whether something without a name lies over a thing at its list's end. The list is moved and goes back, and four pictures of
-/// the same part of the screen are laid over each other: two at rest, one while it is moved, one when it is back. A picture is
+/// the same part of the screen are laid over each other: two at rest, one while it is moved, and one when it is back. A picture is
 /// a list of lines, a line a list of shades.
 ///
 /// This file asks for nothing of Apple's, so the unit tests run it on Linux with every push: CoverCheckTests in
