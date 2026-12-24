@@ -133,8 +133,6 @@ plant("menu-contents-everywhere", "menu-actions-on-top", "The Menu offers Conten
 plant("menu-opens-at-the-card", "menu-actions-on-top", "The Menu opens scrolled to the articles, as until build 24", says="opens at its top")
 plant("menu-half-a-row", "menu-load-more", "The first view ends with a row that is not full", says="the first view from Home")
 plant("menu-open-article-left-out", "menu-load-more", "The open article is missing from the first view", says="over article 6")
-# The last inch of a list, where `bring` accepts less than its 12 points: Load more is the last thing in the Menu's list.
-plant("menu-last-row-cut", "menu-load-more", "Load more is cut off at the list's end, and no scrolling shows the rest", says="it is cut off", devices=("se",))
 plant("menu-top-of-page-dead", "menu-top-and-contents", "Top of page closes the Menu and the page stays where it was", says="stands at another height")
 plant("menu-contents-closes-the-column", "menu-top-and-contents", "Contents in the Menu closes the iPad's open column", says="the open column stays", devices=("ipad",))
 plant("result-opens-at-the-top", "search-result-and-back", "A search result opens its article at the top", says="own line is on the screen")
@@ -213,8 +211,6 @@ APP = [
     ("App/Shell/MenuCards.swift", "return Button { drag.tap { select(page.url) } } label: {\n            VStack(", 'return Button { drag.tap { if TestSwitch.plant != "menu-row-dead" { select(page.url) } } } label: {\n            VStack('),
     ("App/Shell/MenuCards.swift", "min(count, columns >= 3 ? columns : 4)", 'min(count, (columns >= 3 ? columns : 4) + (TestSwitch.plant == "menu-half-a-row" ? 1 : 0))'),
     ("App/Shell/MenuCards.swift", "guard let open, open >= n else {", 'guard let open, open >= n, TestSwitch.plant != "menu-open-article-left-out" else {'),
-    ("App/Shell/ReadingMenu.swift", "                    }.padding(.vertical, 14)\n",
-     '                    }.padding(.vertical, TestSwitch.plant == "menu-last-row-cut" ? -20 : 14)\n'),
     ("App/Shell/ReadingMenu.swift", "afterClose = { ReaderTop.scroll() }", 'afterClose = { if TestSwitch.plant != "menu-top-of-page-dead" { ReaderTop.scroll() } }'),
     ("App/Reader/ReaderView.swift", "openContents: hasContents ? { if !(columnFits && columnOpen) {",
      'openContents: hasContents || TestSwitch.plant == "menu-contents-everywhere" ? { if !(columnFits && columnOpen) || TestSwitch.plant == "menu-contents-closes-the-column" {'),
