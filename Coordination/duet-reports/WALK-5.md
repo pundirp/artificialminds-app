@@ -11,7 +11,7 @@
 5. **A slider by VoiceOver.** In experiment 5, move to the red line and swipe up with one finger. The line should move and its new place should be spoken.
 6. **After the share panel.** Open Share with VoiceOver and close it. VoiceOver should stand on the Share button again.
 7. **Send a message.** Tap the row in Settings and see that Safari opens with the form, and not the app again.
-8. **Load more after a fast swipe.** Swipe fast to the end of an article and tap Load more as soon as the page stands still. Nine more cards should open at the first tap.
+8. **Load more after a fast swipe.** Swipe fast to the end of an article and tap Load more as soon as the page stands still. The rest of the cards should open at the first tap.
 
 ## Part 1. An update over an older build
 
@@ -150,7 +150,7 @@ I tapped "Load more" under "Continue reading" on three iPhone SE at once, at `ma
 | Five other taps during the bounce | 475 to 486 points down | about 452 | The cards opened |
 | The other 45 | At its place at rest, or up to 14 points off | 438 to 454 | The cards opened |
 
-**Then I filmed the bounce and asked the tool for the button's place at the same time.** On the film the button moves up by 64 points and comes back from above. It never stands lower than its place at rest. In the same half second the tool said 485 to 491 again and again, in five films out of five: [film](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51546488548/round-1/sea/home-probe-700.mp4). A reader's finger goes to the button on the screen, so a reader does not meet this fault.
+**Then I filmed the bounce and asked the tool for the button's place at the same time.** On the film the button moves up by 64 points and comes back from above. It never stands lower than its place at rest. In the same half second the tool said 485 to 491 again and again, in all six bounces that I filmed: [film](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51546488548/round-1/sea/home-probe-700.mp4). A reader's finger goes to the button on the screen, so a reader does not meet this fault.
 
 - **To see it again:** on iPhone SE, swipe fast to the end of an article, read the button's frame within 0.6 seconds and tap the middle of that frame.
 - **For the tests:** wait 0.8 seconds after the last swipe before the button's place is read. Two equal readings in a row are not enough, because the wrong place was read twice in a row as well (490 and 491). `MatchSiteTests/test3` on the iPad may fail for the same reason. I infer that and have not tested it.
