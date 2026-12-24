@@ -1,0 +1,2 @@
+# does the test see the fault of the lift
+lift | mac | lift | iPhone SE (3rd generation) | GalleryTests/testTheGripGoesThroughTheCollection
