@@ -1,0 +1,16 @@
+001 launch [open] 4390 ms: launched with []
+001 root [root] 139 ms: at the tabs after 0 taps
+001 tap [menu] 1878 ms: tap 'Menu' id= [327,22 44x44]
+001 until [menu-to-9] 3463 ms: in sight after 2 swipes: '11, Folding a Protein, Folding a Shirt' id=tile-9 [16,486 166x188]
+002 tap [folding-f-open] 1911 ms: tap '11, Folding a Protein, Folding a Shirt' id=tile-9 [16,410 166x188]
+078 walk [folding-f] 260523 ms: stopped at 75 screens, the end not reached
+078 root [root] 8467 ms: at the tabs after 1 taps
+078 tap [menu] 1618 ms: tap 'Menu' id= [327,22 44x44]
+078 until [menu-to-10] 3245 ms: in sight after 2 swipes: '12, Same Camera, New Lens LoRA Fine‑Tuning' id=tile-10 [193,499 165x188]
+079 tap [camera-f-open] 1793 ms: tap '12, Same Camera, New Lens LoRA Fine‑Tuning' id=tile-10 [193,431 165x188]
+155 walk [camera-f] 194769 ms: stopped at 75 screens, the end not reached
+155 root [root] 6274 ms: at the tabs after 1 taps
+155 tap [menu] 1651 ms: tap 'Menu' id= [327,22 44x44]
+155 until [menu-to-6b] 1952 ms: in sight after 1 swipes: '8, How Attention Works in a Transformer' id=tile-6b [193,393 165x207]
+156 tap [attention-f-open] 1788 ms: tap '8, How Attention Works in a Transformer' id=tile-6b [193,324 165x207]
+232 walk [attention-f] 168002 ms: stopped at 75 screens, the end not reached
