@@ -6,6 +6,7 @@ final class ReadingTests: FingerCase {
     func testAnEssayCanBeReadToItsEnd() {
         launch()
         openEssay(.finch)
+        XCTAssertGreaterThanOrEqual(roomOverTheTitle(Essay.finch.title), 0, "the title begins behind the bar")
         let end = app.webViews.staticTexts["Continue reading"].firstMatch
         appears(end, "the end of the essay, somewhere down the page")
         let part = pagePart, room = readable, far = end.frame.minY
@@ -67,7 +68,9 @@ final class ReadingTests: FingerCase {
     }
 
     /// Every essay begins under the reader's bar, its title in sight. The site's pages of 23 December 2026 took the room
-    /// for the bar away, and the first 108 points of each lay behind it. Two tests, since one may take three minutes.
+    /// for the bar away, and the first 108 points of each lay behind it. These two belong to the
+    /// full run, since they take four minutes. In the gate the test above looks at one essay, and on every push
+    /// layout-widths looks at every page in WebKit.
     func testEssaysBeginUnderTheBar() {
         launch()
         for essay in Essay.all.prefix(6) {

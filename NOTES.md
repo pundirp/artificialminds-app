@@ -1110,5 +1110,5 @@ delete them after a swap.
 A full refresh in the order above: every bundled page and file and the search index are the site's, byte for byte.
 - The site's pages now use `body::before` for the white paper behind them. `Contract/reader.css` made the room under the
   app's bar with the same `body::before`, so every essay would have begun behind the bar. The room is padding on `html` now,
-  and `reader.js` (`postHead`) reads it there. `layout-widths` and two screen tests in `ReadingTests` watch each page's title.
+  and `reader.js` (`postHead`) reads it there. `layout-widths` and three screen tests in `ReadingTests` watch the titles; two of them, over every essay, belong to the full run.
 - `Testing/bad-gallery/server.py` is the test site of `GalleryFailureTests`.

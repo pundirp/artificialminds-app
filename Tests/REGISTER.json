@@ -588,7 +588,6 @@
    "name": "The first six essays begin under the reader's bar, with their titles in sight",
    "area": "Reading an article",
    "levels": [
-    "gate",
     "full"
    ],
    "devices": [
@@ -605,7 +604,6 @@
    "name": "The other five essays and the privacy policy begin under the reader's bar, with their titles in sight",
    "area": "Reading an article",
    "levels": [
-    "gate",
     "full"
    ],
    "devices": [
