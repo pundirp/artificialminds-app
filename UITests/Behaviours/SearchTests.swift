@@ -59,7 +59,7 @@ final class SearchTests: FingerCase {
         let list = app.scrollViews.containing(.button, identifier: "search-row").firstMatch
         let last = app.buttons.matching(NSPredicate(format: "identifier == 'search-row' AND label CONTAINS 'is a hidden pattern'")).firstMatch
         appears(last, "the glossary's line, the last result for 'watermark'")
-        let top = list.frame.minY, stood = bring(last, what, in: CGRect(x: 0, y: top, width: window.width, height: keys.frame.minY - top))
+        let stood = bring(last, what, in: list.frame.intersection(window))
         XCTAssertTrue(keys.exists, "the keyboard went away while the list was scrolled")
         XCTAssertLessThanOrEqual(stood.maxY, keys.frame.minY, "\(what): it stands at \(stood), the keyboard at \(keys.frame)")
     }
