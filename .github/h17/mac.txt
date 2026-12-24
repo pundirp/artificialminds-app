@@ -1,2 +1,2 @@
-# run 4: the same tests on main's app, on the same slow kind of machine
-se-old | xcode-27 | old | iPhone SE (3rd generation) | GalleryTests/testAPictureOpensFromItsThumbnail GalleryTests/testTheGripGoesThroughTheCollection GalleryTests/testADragTakenAwayChangesNothing GalleryTests/testCornersShowTheLastZoomedArea GalleryReflowTests ViewerLayoutTests/testExtraExtraLargeText
+# run 4: the same tests on main's app, on the owner's Mac
+se-old | mac | old | iPhone SE (3rd generation) | GalleryTests/testAPictureOpensFromItsThumbnail GalleryTests/testTheGripGoesThroughTheCollection GalleryTests/testADragTakenAwayChangesNothing GalleryTests/testCornersShowTheLastZoomedArea GalleryReflowTests ViewerLayoutTests/testExtraExtraLargeText
