@@ -1,3 +1,3 @@
-# run 6: the save, and the name's dots
-se-save | film | iPhone SE (3rd generation) | IconMotionTests/testASaveThatStartsDropsAPicture IconMotionTests/testTheBarsNameSearchAndShareMoveAndActAtOnce IconMotionTests/testTheMenuAndSettingsMoveTheirIconsAndOpenAtOnce
-se-save-before | old | iPhone SE (3rd generation) | IconMotionTests/testASaveThatStartsDropsAPicture
+# run 7: all of them, with the save after its menu
+se-film | film | iPhone SE (3rd generation) | IconMotionTests
+ipad-film | film | iPad Pro 13-inch (M5) | IconMotionTests

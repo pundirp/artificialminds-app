@@ -379,7 +379,7 @@ struct PictureViewer: View {
     private func store(_ p: Picture) {
         guard !saving.contains(p.id) else { return }
         saving.insert(p.id)
-        saves += 1
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { saves += 1 }      // the menu closes into the three dots first
         Task { @MainActor in
             defer { saving.remove(p.id) }
             // Add-only: asks for NSPhotoLibraryAddUsageDescription, never for reading the library.

@@ -81,6 +81,7 @@ enum InkPlay {
         return UIGraphicsImageRenderer(size: CGSize(width: size, height: size)).image { r in
             let g = r.cgContext
             g.scaleBy(x: size / 128, y: size / 128)
+            g.interpolationQuality = .high                  // a turned drawing keeps its round edges
             g.setLineCap(.round); g.setLineJoin(.round)
             for step in steps {
                 if case .strength(let s) = step { g.setAlpha(min(1, max(0, s))); continue }
