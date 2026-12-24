@@ -4,7 +4,8 @@
   python3 Tests/gate/pictures.py EXPORTED RESULTS.json OUT
 
 No text file and no path is copied. RESULTS.json is what `xcresulttool get test-results tests` said. A row of the
-register with "pictures": false keeps none: its test opens a share sheet or the page with the message form.
+register with "pictures": false keeps none: its test opens a share sheet or the page with the message form. A suite of older
+tests names such tests in "no_pictures".
 """
 import json
 import os
@@ -25,7 +26,8 @@ def failed(node, out):
 
 def private(root):
     with open(os.path.join(root, "Tests", "REGISTER.json"), encoding="utf-8") as f:
-        return {t for r in json.load(f)["rows"] if r.get("pictures") is False for t in r["tests"]}
+        rows = json.load(f)["rows"]
+    return {t for r in rows for t in (r["tests"] if r.get("pictures") is False else r.get("no_pictures", []))}
 
 
 def main(exported, results, out, root=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))):

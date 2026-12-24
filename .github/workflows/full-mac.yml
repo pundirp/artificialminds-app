@@ -1,0 +1,200 @@
+# One job of the full run on the owner's Mac. full.yml alone calls it, once for each job of the plan.
+#
+# It builds the app, makes up to three simulators (am-ci-<run id>-<job>-<n>), runs each one's share of the tests side by
+# side and writes down what ran. It keeps the rules of the gate's Mac job, and for the same reasons (gate.yml's first lines):
+# no actions/checkout, no secret, nothing installed, nothing signed or uploaded to Apple, and all that a step prints goes
+# through Tests/gate/scrub.py. No result bundle, crash log or simulator log is uploaded: they hold the Mac's paths.
+name: A job of the full run
+
+on:
+  workflow_call:
+    inputs:
+      shard:
+        type: string
+        required: true
+      head:
+        type: string
+        required: true
+      pick:
+        type: string
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  AM_PICK: ${{ inputs.pick }}
+  SHARD: ${{ inputs.shard }}
+
+jobs:
+  mac:
+    name: Mac
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 29
+    steps:
+      - name: Get the commit
+        timeout-minutes: 3
+        env:
+          HEAD: ${{ inputs.head }}
+        run: |
+          exec 2> /dev/null
+          case "$RUNNER_NAME" in am-mac|am-mac-2|am-mac-3) ;; *) echo "FULL STOP: unknown runner"; exit 1;; esac
+          echo "T0=$(date +%s)" >> "$GITHUB_ENV"
+          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} + || true
+          git init -q . > /dev/null
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "$HEAD" > /dev/null || { echo "FULL the commit cannot be fetched"; exit 1; }
+          git checkout -q FETCH_HEAD > /dev/null
+          mkdir -p .gate full-out
+          echo "FULL the tree is ready"
+
+      - name: Room on the disk
+        timeout-minutes: 1
+        run: |
+          exec 2> /dev/null
+          {
+            free="$(df -Pk . | awk 'NR == 2 { print int($4 / 1048576) }')"
+            echo "FULL free on the disk: $free GB"
+            [ "$free" -ge 15 ] || { echo "::error::Less than 15 GB are free on the owner's Mac. Nothing was built"; exit 1; }
+          } | python3 -u Tests/gate/scrub.py
+
+      - name: The tests to run and the Xcode project
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          {
+            xcodebuild -version
+            python3 tools/test.py full --shard ${{ inputs.shard }} --screen-lists .gate
+            cp .gate/part-*.json full-out/
+            BIN="$(sh tools/install-xcodegen.sh)"
+            "$BIN/xcodegen" generate --spec project.yml > .gate/xcodegen.log || { tail -5 .gate/xcodegen.log; exit 1; }
+          } | python3 -u Tests/gate/scrub.py
+
+      - name: This job's simulators
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          {
+            while read -r slot short; do
+              IFS="|" read -r _ system type version name <<< "$(python3 Tests/gate/kinds.py "$short")"
+              [ "${type:--}" != "-" ] || { echo "::error::This Mac has no simulator for $short"; exit 1; }
+              id="$(xcrun simctl create "am-ci-${{ github.run_id }}-$slot" "$type" "$system")" || { echo "::error::The simulator $slot cannot be made"; exit 1; }
+              echo "$slot $id" >> .gate/sims.txt
+              xcrun simctl boot "$id" > /dev/null || true
+              bash Tests/gate/settle.sh "$slot" "$id" < /dev/null > /dev/null &      # it settles while the app is built
+              echo "FULL simulator am-ci-${{ github.run_id }}-$slot: $name, iOS $version"
+            done < .gate/slots.txt
+          } | python3 -u Tests/gate/scrub.py
+
+      - name: Build once
+        id: build
+        timeout-minutes: 12
+        run: |
+          exec 2> /dev/null
+          {
+            FIRST="$(awk 'NR == 1 { print $2 }' .gate/sims.txt)"
+            began=$(date +%s); rc=0
+            xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$FIRST" \
+              -derivedDataPath "$PWD/DerivedData" -enableCodeCoverage NO COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > .gate/build.log 2>&1 || rc=$?
+            { grep -E "error:|\*\* (TEST )?BUILD" .gate/build.log || true; } | sort -u | head -60 | python3 -u Tests/gate/scrub.py | tee "full-out/build-errors-$SHARD.txt"
+            echo $(( $(date +%s) - began )) > .gate/build-seconds
+            echo "FULL build ended with $rc after $(cat .gate/build-seconds) s"
+            exit "$rc"
+          } | python3 -u Tests/gate/scrub.py
+
+      - name: The simulators are up
+        timeout-minutes: 6
+        run: |
+          exec 2> /dev/null
+          {
+            while read -r slot id; do
+              for _ in $(seq 180); do [ ! -f ".gate/$slot.up" ] || break; sleep 1; done
+              [ -f ".gate/$slot.up" ] || { echo "::error::The simulator $slot did not boot"; exit 1; }
+              echo "FULL the simulator $slot is up"
+            done < .gate/sims.txt
+          } | python3 -u Tests/gate/scrub.py
+
+      # Red tests do not make this step red: the last job of the run reads every result and speaks for all jobs. The step is
+      # red when a simulator's share left nothing at all.
+      - name: The tests, all simulators side by side
+        timeout-minutes: 25
+        run: |
+          exec 2> /dev/null
+          {
+            set +e
+            LAST=$(( T0 + 25 * 60 ))                     # the job has 29 minutes, the rest is to write down what ran
+            waits=""
+            while read -r slot id; do
+              bash Tests/full/run_slot.sh "$slot" "$id" "$LAST" < /dev/null &
+              waits="$waits $!"
+            done < .gate/sims.txt
+            if [ "$SHARD" = 01 ] && [ -z "$AM_PICK" ]; then
+              # Beside the first job's tests: the build that Apple would get, and the unit tests that need macOS.
+              (
+                python3 tools/test.py full --kind build --out full-out/build
+              ) > .gate/apple.txt < /dev/null &
+              waits="$waits $!"
+            fi
+            ( echo "cores and memory: $(sysctl -n hw.ncpu hw.memsize | tr '\n' ' ')"
+              while sleep 30; do echo "$(date +%s) $(sysctl -n vm.loadavg) $(xcrun simctl list devices booted | grep -c Booted)"; done ) > .gate/load.txt < /dev/null &
+            busy=$!
+            wait $waits
+            kill "$busy"
+            python3 Tests/gate/scrub.py .gate/load.txt > "full-out/load-$SHARD.txt"
+            [ ! -f .gate/apple.txt ] || tail -40 .gate/apple.txt
+            worst=0
+            for log in .gate/log-*.log; do
+              tag="$(basename "$log" .log)"; tag="${tag#log-}"
+              { grep -hE "^Test Case .*(started|passed|failed|skipped)|: error: |^(FINGER|FOLLOW|CUTOFF|S7ESTART|HUNT)" "$log" || true; } | python3 -u Tests/gate/scrub.py > "full-out/lines-$tag.txt"
+              python3 Tests/gate/times.py "$log" --steps ".gate/$tag.steps" | python3 -u Tests/gate/scrub.py > "full-out/times-$tag.txt"
+              lost="$(grep -c kAXErrorIPCTimeout "$log")"
+              [ "$lost" = 0 ] || echo "FULL $tag: the simulator did not answer the test tool $lost time(s)"
+              echo "FULL $tag: $(grep -c "^Test Case .* passed" "full-out/lines-$tag.txt") passes, $(grep -c "^Test Case .* failed" "full-out/lines-$tag.txt") failures, $(grep -c "^Test Case .* skipped" "full-out/lines-$tag.txt") skips"
+              grep -q "^Test Case .*\(passed\|failed\|skipped\)" "full-out/lines-$tag.txt" || worst=1
+            done
+            { grep -hE "^Test Case .* failed|: error: " full-out/lines-*.txt || true; } | cut -c1-300 | head -150
+            exit "$worst"
+          } | python3 -u Tests/gate/scrub.py
+
+      - name: What ran, for the summary
+        if: always()
+        timeout-minutes: 4
+        run: |
+          exec 2> /dev/null
+          {
+            for bundle in .gate/*.xcresult; do
+              [ -d "$bundle" ] || continue
+              tag="$(basename "$bundle" .xcresult)"
+              xcrun xcresulttool get test-results tests --path "$bundle" > ".gate/$tag.json" || true
+              python3 Tests/gate/scrub.py ".gate/$tag.json" > "full-out/screen-$tag.json"
+              xcrun xcresulttool export attachments --path "$bundle" --output-path ".gate/pictures-$tag" > /dev/null || true
+              python3 Tests/gate/pictures.py ".gate/pictures-$tag" "full-out/screen-$tag.json" "full-out/pictures-$tag"
+            done
+            echo "{\"started_at\": ${T0:-0}, \"ended_at\": $(date +%s), \"attempt\": $GITHUB_RUN_ATTEMPT, \"shard\": \"$SHARD\", \"build_seconds\": $(cat .gate/build-seconds || echo 0)}" > "full-out/mac-$SHARD.json"
+          } | python3 -u Tests/gate/scrub.py
+
+      - name: Delete this job's simulators
+        if: always()
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          {
+            [ -f .gate/sims.txt ] || { echo "FULL no simulator was made"; exit 0; }
+            left=0
+            while read -r slot id; do
+              xcrun simctl shutdown "$id" > /dev/null || true
+              if xcrun simctl delete "$id" > /dev/null; then echo "FULL deleted the simulator $slot"; else echo "::error::The simulator $slot of this job could not be deleted"; left=1; fi
+            done < .gate/sims.txt
+            exit "$left"
+          } | python3 -u Tests/gate/scrub.py
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: full-mac-${{ inputs.shard }}-${{ github.run_attempt }}-${{ job.status }}
+          path: full-out
+          if-no-files-found: warn

@@ -11,7 +11,9 @@
    "flaky_limit": 2
   },
   "full": {
-   "budget_seconds": null
+   "budget_seconds": 1680,
+   "budget_for": "each job",
+   "machine_minutes": null
   }
  },
  "helpers": {
@@ -33,7 +35,10 @@
   "Tests/gate/run_tests.sh": "runs one device's list of screen tests on the Mac",
   "Tests/gate/ask_github.py": "asks GitHub how the jobs of a run ended and what was flaky before; test_gate_tools.py tests it",
   "Tests/pipeline/looser.py": "compares two trees and lists what was made looser; tools/ready.py calls it and test_looser.py tests it",
-  "Tests/plants/plants.py": "the planted faults; tools/plant.py applies them and test_plants.py tests that each still fits"
+  "Tests/plants/plants.py": "the planted faults; tools/plant.py applies them and test_plants.py tests that each still fits",
+  "Tests/full/full.py": "cuts the full run into jobs for the Mac and makes its one summary; test_full.py tests it",
+  "Tests/full/servers.py": "the made-up sites on this machine for the older screen tests; test_full.py tests it",
+  "Tests/full/run_slot.sh": "runs one simulator's share of a job of the full run on the Mac"
  },
  "rows": [
   {
@@ -369,7 +374,8 @@
    "name": "Every article and experiment holds at every text size that Settings offers",
    "area": "Reading an article",
    "levels": [
-    "gate"
+    "gate",
+    "full"
    ],
    "devices": [],
    "kind": "pages",
@@ -389,7 +395,8 @@
    "name": "The build that Apple would get compiles, holds no test switch, and has its icon and its widget",
    "area": "Pipelines",
    "levels": [
-    "gate"
+    "gate",
+    "full"
    ],
    "devices": [],
    "kind": "build",
@@ -409,7 +416,8 @@
    "name": "A picture in the AVIF form, whole or cut off, is judged right by Apple's own decoder",
    "area": "Logic with no screen",
    "levels": [
-    "gate"
+    "gate",
+    "full"
    ],
    "devices": [],
    "kind": "build",
@@ -429,7 +437,8 @@
    "name": "What the app keeps on the phone stays out of the iCloud backup",
    "area": "Logic with no screen",
    "levels": [
-    "gate"
+    "gate",
+    "full"
    ],
    "devices": [],
    "kind": "build",
@@ -497,6 +506,16 @@
    "kind": "screen",
    "tests": [
     "HomeTests/testACardOpensAndItsWordsOpenTheEssay"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini",
+    "iPhone SE, turned",
+    "iPad Pro 13-inch, turned",
+    "iPad mini, turned",
+    "iPhone SE, largest text",
+    "iPad Pro 13-inch, largest text",
+    "iPhone Duo, largest text"
    ]
   },
   {
@@ -514,6 +533,16 @@
    "kind": "screen",
    "tests": [
     "HomeTests/testTheLogoGoesHomeFromTheSecondArticleWithEveryCardClosed"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini",
+    "iPhone SE, turned",
+    "iPad Pro 13-inch, turned",
+    "iPad mini, turned",
+    "iPhone SE, largest text",
+    "iPad Pro 13-inch, largest text",
+    "iPhone Duo, largest text"
    ]
   },
   {
@@ -531,6 +560,13 @@
    "kind": "screen",
    "tests": [
     "ContinueReadingTests/testHomeOffersTheEssayLastReadWhereItWasLeft"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini",
+    "iPhone SE, largest text",
+    "iPad Pro 13-inch, largest text",
+    "iPhone Duo, largest text"
    ]
   },
   {
@@ -548,6 +584,16 @@
    "kind": "screen",
    "tests": [
     "ReadingTests/testAnEssayCanBeReadToItsEnd"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini",
+    "iPhone SE, turned",
+    "iPad Pro 13-inch, turned",
+    "iPad mini, turned",
+    "iPhone SE, largest text",
+    "iPad Pro 13-inch, largest text",
+    "iPhone Duo, largest text"
    ]
   },
   {
@@ -565,6 +611,13 @@
    "kind": "screen",
    "tests": [
     "ReadingTests/testAQuitKeepsThePlaceAndTheTextSize"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini",
+    "iPhone SE, turned",
+    "iPad Pro 13-inch, turned",
+    "iPad mini, turned"
    ]
   },
   {
@@ -583,7 +636,14 @@
    "tests": [
     "ReadingTests/testAPageHoldsStillAfterItOpens"
    ],
-   "pictures": false
+   "pictures": false,
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini",
+    "iPhone SE, turned",
+    "iPad Pro 13-inch, turned",
+    "iPad mini, turned"
+   ]
   },
   {
    "id": "essays-begin-under-the-bar",
@@ -599,6 +659,13 @@
    "kind": "screen",
    "tests": [
     "ReadingTests/testEssaysBeginUnderTheBar"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini",
+    "iPhone SE, turned",
+    "iPad Pro 13-inch, turned",
+    "iPad mini, turned"
    ]
   },
   {
@@ -615,6 +682,10 @@
    "kind": "screen",
    "tests": [
     "ReadingTests/testTheOtherPagesBeginUnderTheBar"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini"
    ]
   },
   {
@@ -632,6 +703,13 @@
    "kind": "screen",
    "tests": [
     "LinksTests/testALinkToAnotherEssayComesBackToTheSamePoint"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini",
+    "iPhone SE, turned",
+    "iPad Pro 13-inch, turned",
+    "iPad mini, turned"
    ]
   },
   {
@@ -649,6 +727,10 @@
    "kind": "screen",
    "tests": [
     "LinksTests/testALinkToAnotherSiteLeavesTheAppAndKeepsThePlace"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini"
    ]
   },
   {
@@ -666,6 +748,16 @@
    "kind": "screen",
    "tests": [
     "ContentsTests/testAChapterLandsUnderTheBarAndIsMarked"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini",
+    "iPhone SE, turned",
+    "iPad Pro 13-inch, turned",
+    "iPad mini, turned",
+    "iPhone SE, largest text",
+    "iPad Pro 13-inch, largest text",
+    "iPhone Duo, largest text"
    ]
   },
   {
@@ -683,6 +775,10 @@
    "kind": "screen",
    "tests": [
     "ContentsTests/testAFingerThatScrollsOverARowLeavesNoMark"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini"
    ]
   },
   {
@@ -701,7 +797,14 @@
    "tests": [
     "ShareTests/testShareAtAnEssaysEndCopiesTheLinkAndSaysSo"
    ],
-   "pictures": false
+   "pictures": false,
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini",
+    "iPhone SE, largest text",
+    "iPad Pro 13-inch, largest text",
+    "iPhone Duo, largest text"
+   ]
   },
   {
    "id": "offline-notice",
@@ -718,6 +821,16 @@
    "kind": "screen",
    "tests": [
     "ConnectionTests/testTheOfflineNoticeLeadsToKeepForOffline"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini",
+    "iPhone SE, turned",
+    "iPad Pro 13-inch, turned",
+    "iPad mini, turned",
+    "iPhone SE, largest text",
+    "iPad Pro 13-inch, largest text",
+    "iPhone Duo, largest text"
    ]
   },
   {
@@ -735,6 +848,16 @@
    "kind": "screen",
    "tests": [
     "ConnectionTests/testAPageThatDoesNotLoadSaysSoAndTriesAgain"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini",
+    "iPhone SE, turned",
+    "iPad Pro 13-inch, turned",
+    "iPad mini, turned",
+    "iPhone SE, largest text",
+    "iPad Pro 13-inch, largest text",
+    "iPhone Duo, largest text"
    ]
   },
   {
@@ -752,6 +875,16 @@
    "kind": "screen",
    "tests": [
     "MenuTests/testAnArticleInTheMenuOpens"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini",
+    "iPhone SE, turned",
+    "iPad Pro 13-inch, turned",
+    "iPad mini, turned",
+    "iPhone SE, largest text",
+    "iPad Pro 13-inch, largest text",
+    "iPhone Duo, largest text"
    ]
   },
   {
@@ -769,6 +902,10 @@
    "kind": "screen",
    "tests": [
     "MenuTests/testAFingerThatRestsAndThenScrollsOpensNothing"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini"
    ]
   },
   {
@@ -786,6 +923,13 @@
    "kind": "screen",
    "tests": [
     "MenuTests/testTheActionsStandOverTheArticles"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini",
+    "iPhone SE, turned",
+    "iPad Pro 13-inch, turned",
+    "iPad mini, turned"
    ]
   },
   {
@@ -803,6 +947,10 @@
    "kind": "screen",
    "tests": [
     "MenuTests/testTheFirstViewHoldsFullRowsAndLoadMoreShowsTheRest"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini"
    ]
   },
   {
@@ -820,6 +968,13 @@
    "kind": "screen",
    "tests": [
     "MenuTests/testTopOfPageAndContentsDoTheirWork"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini",
+    "iPhone SE, turned",
+    "iPad Pro 13-inch, turned",
+    "iPad mini, turned"
    ]
   },
   {
@@ -837,6 +992,10 @@
    "kind": "screen",
    "tests": [
     "MenuTests/testTopOfPageIsThereFarDownAlone"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini"
    ]
   },
   {
@@ -854,6 +1013,13 @@
    "kind": "screen",
    "tests": [
     "ReadingTests/testTheWordsAtTheFootGoHome"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini",
+    "iPhone SE, turned",
+    "iPad Pro 13-inch, turned",
+    "iPad mini, turned"
    ]
   },
   {
@@ -870,6 +1036,10 @@
    "kind": "screen",
    "tests": [
     "PageColoursTests/testAPullPastThePagesEndsShowsPink"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini"
    ]
   },
   {
@@ -886,6 +1056,10 @@
    "kind": "screen",
    "tests": [
     "PageColoursTests/testSelectedWordsArePaleRedAndCopyReachesThePage"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini"
    ]
   },
   {
@@ -902,6 +1076,10 @@
    "kind": "screen",
    "tests": [
     "MenuTests/testTheMenuAtTheLargestText"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini"
    ]
   },
   {
@@ -918,6 +1096,13 @@
    "kind": "screen",
    "tests": [
     "MenuTests/testTypingInTheMenuFindsArticlesAndChapters"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini",
+    "iPhone SE, largest text",
+    "iPad Pro 13-inch, largest text",
+    "iPhone Duo, largest text"
    ]
   },
   {
@@ -935,6 +1120,16 @@
    "kind": "screen",
    "tests": [
     "SearchTests/testAResultOpensAtItsLineAndComesBackToTheResults"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini",
+    "iPhone SE, turned",
+    "iPad Pro 13-inch, turned",
+    "iPad mini, turned",
+    "iPhone SE, largest text",
+    "iPad Pro 13-inch, largest text",
+    "iPhone Duo, largest text"
    ]
   },
   {
@@ -951,6 +1146,9 @@
    "kind": "screen",
    "tests": [
     "SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn"
+   ],
+   "also_at_full": [
+    "iPad mini"
    ]
   },
   {
@@ -968,6 +1166,10 @@
    "kind": "screen",
    "tests": [
     "SearchTests/testALookAtAResultLeavesNoPlaceInTheArticle"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini"
    ]
   },
   {
@@ -984,6 +1186,10 @@
    "kind": "screen",
    "tests": [
     "SpokenTests/testSearchSaysHowManyResultsItFound"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini"
    ]
   },
   {
@@ -1000,6 +1206,10 @@
    "kind": "screen",
    "tests": [
     "SpokenTests/testTheMenusSearchOverAResultSaysItsCount"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini"
    ]
   },
   {
@@ -1017,6 +1227,16 @@
    "kind": "screen",
    "tests": [
     "GalleryTests/testAPictureOpensAndASwipeShowsTheNext"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini",
+    "iPhone SE, turned",
+    "iPad Pro 13-inch, turned",
+    "iPad mini, turned",
+    "iPhone SE, largest text",
+    "iPad Pro 13-inch, largest text",
+    "iPhone Duo, largest text"
    ]
   },
   {
@@ -1034,6 +1254,10 @@
    "kind": "screen",
    "tests": [
     "GalleryTests/testAPinchMakesThePictureLarger"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini"
    ]
   },
   {
@@ -1051,6 +1275,16 @@
    "kind": "screen",
    "tests": [
     "GalleryTests/testTheGripGoesThroughTheCollection"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini",
+    "iPhone SE, turned",
+    "iPad Pro 13-inch, turned",
+    "iPad mini, turned",
+    "iPhone SE, largest text",
+    "iPad Pro 13-inch, largest text",
+    "iPhone Duo, largest text"
    ]
   },
   {
@@ -1068,6 +1302,10 @@
    "kind": "screen",
    "tests": [
     "GalleryTests/testAPictureOpensFromItsThumbnail"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini"
    ]
   },
   {
@@ -1084,6 +1322,10 @@
    "kind": "screen",
    "tests": [
     "GalleryTests/testADragTakenAwayChangesNothing"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini"
    ]
   },
   {
@@ -1100,6 +1342,10 @@
    "kind": "screen",
    "tests": [
     "GalleryTests/testCornersShowTheLastZoomedArea"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini"
    ]
   },
   {
@@ -1132,6 +1378,10 @@
    "kind": "screen",
    "tests": [
     "GalleryTests/testATurnKeepsThePicturesInSight"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini"
    ]
   },
   {
@@ -1148,6 +1398,10 @@
    "kind": "screen",
    "tests": [
     "SpokenTests/testTheViewerSaysWhereItsArrowsGoAndEachNewTitle"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini"
    ]
   },
   {
@@ -1165,6 +1419,16 @@
    "kind": "screen",
    "tests": [
     "SettingsTests/testALargerTextSizeMakesTheLinesOfTheOpenArticleGrow"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini",
+    "iPhone SE, turned",
+    "iPad Pro 13-inch, turned",
+    "iPad mini, turned",
+    "iPhone SE, largest text",
+    "iPad Pro 13-inch, largest text",
+    "iPhone Duo, largest text"
    ]
   },
   {
@@ -1182,6 +1446,13 @@
    "kind": "screen",
    "tests": [
     "ExperimentsTests/testTheMirrorSearchTakesATypedLineAndFilesIt"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini",
+    "iPhone SE, largest text",
+    "iPad Pro 13-inch, largest text",
+    "iPhone Duo, largest text"
    ]
   },
   {
@@ -1199,6 +1470,16 @@
    "kind": "screen",
    "tests": [
     "ExperimentsTests/testCloseReturnsToTheSameRow"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini",
+    "iPhone SE, turned",
+    "iPad Pro 13-inch, turned",
+    "iPad mini, turned",
+    "iPhone SE, largest text",
+    "iPad Pro 13-inch, largest text",
+    "iPhone Duo, largest text"
    ]
   },
   {
@@ -1216,6 +1497,13 @@
    "kind": "screen",
    "tests": [
     "LargestTextTests/testNothingIsWiderThanTheScreen"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini",
+    "iPhone SE, turned",
+    "iPad Pro 13-inch, turned",
+    "iPad mini, turned"
    ]
   },
   {
@@ -1233,6 +1521,10 @@
    "kind": "screen",
    "tests": [
     "IconMotionTests/testATappedTabMovesItsIconAndOpensAtOnce"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini"
    ]
   },
   {
@@ -1249,6 +1541,10 @@
    "kind": "screen",
    "tests": [
     "IconMotionTests/testTheMenuAndSettingsMoveTheirIconsAndOpenAtOnce"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini"
    ]
   },
   {
@@ -1265,6 +1561,10 @@
    "kind": "screen",
    "tests": [
     "IconMotionTests/testTheReadersIconsMoveAndActAtOnce"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini"
    ]
   },
   {
@@ -1281,6 +1581,10 @@
    "kind": "screen",
    "tests": [
     "IconMotionTests/testReadOnHomeMovesItsPointAndOpensAtOnce"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini"
    ]
   },
   {
@@ -1297,6 +1601,10 @@
    "kind": "screen",
    "tests": [
     "IconMotionTests/testTheViewersArrowsMoveAndTurnThePageAtOnce"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini"
    ]
   },
   {
@@ -1313,6 +1621,10 @@
    "kind": "screen",
    "tests": [
     "IconMotionTests/testTheLensLooksWhenTheLastResultGoes"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini"
    ]
   },
   {
@@ -1329,6 +1641,10 @@
    "kind": "screen",
    "tests": [
     "IconMotionTests/testTheBarsNameSearchAndShareMoveAndActAtOnce"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini"
    ]
   },
   {
@@ -1345,6 +1661,1147 @@
    "kind": "screen",
    "tests": [
     "IconMotionTests/testASaveThatStartsDropsAPicture"
+   ],
+   "also_at_full": [
+    "iPhone Duo",
+    "iPad mini"
+   ]
+  },
+  {
+   "id": "older-app-lists-tests",
+   "name": "The older tests of AppListsTests hold",
+   "area": "Latest",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^AppListsTests$",
+   "tests": [
+    "UITests/AppListsTests.swift"
+   ]
+  },
+  {
+   "id": "older-build9-fix-tests",
+   "name": "The older tests of Build9FixTests hold",
+   "area": "Keyboard",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^Build9FixTests$",
+   "tests": [
+    "UITests/Build9FixTests.swift"
+   ]
+  },
+  {
+   "id": "older-contents-selection-visibility-tests",
+   "name": "The older tests of ContentsSelectionVisibilityTests hold",
+   "area": "Contents",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^ContentsSelectionVisibilityTests$",
+   "tests": [
+    "UITests/ContentsSelectionVisibilityTests.swift"
+   ]
+  },
+  {
+   "id": "older-experiment-return-tests",
+   "name": "The older tests of ExperimentReturnTests hold",
+   "area": "Experiments",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^ExperimentReturnTests$",
+   "tests": [
+    "UITests/ExperimentReturnTests.swift"
+   ]
+  },
+  {
+   "id": "older-experiments-return-tests",
+   "name": "The older tests of ExperimentsReturnTests hold",
+   "area": "Experiments",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^ExperimentsReturnTests$",
+   "tests": [
+    "UITests/ExperimentsReturnTests.swift"
+   ]
+  },
+  {
+   "id": "older-f18-address-tests",
+   "name": "The older tests of F18AddressTests hold",
+   "area": "Links and addresses",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^F18AddressTests$",
+   "tests": [
+    "UITests/F18AddressTests.swift"
+   ]
+  },
+  {
+   "id": "older-follow-the-site-tests",
+   "name": "The older tests of FollowTheSiteUITests hold",
+   "area": "Site and app link",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^FollowTheSiteUITests$",
+   "tests": [
+    "UITests/FollowTheSiteUITests.swift"
+   ]
+  },
+  {
+   "id": "older-gallery-failure-tests",
+   "name": "The older tests of GalleryFailureTests hold",
+   "area": "Gallery",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^GalleryFailureTests$",
+   "tests": [
+    "UITests/GalleryFailureTests.swift"
+   ]
+  },
+  {
+   "id": "older-gallery-reflow-tests",
+   "name": "The older tests of GalleryReflowTests hold",
+   "area": "Gallery",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^GalleryReflowTests$",
+   "tests": [
+    "UITests/GalleryReflowTests.swift"
+   ]
+  },
+  {
+   "id": "older-gallery-return-tests",
+   "name": "The older tests of GalleryReturnTests hold",
+   "area": "Gallery",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^GalleryReturnTests$",
+   "tests": [
+    "UITests/GalleryReturnTests.swift"
+   ]
+  },
+  {
+   "id": "older-gallery-search-coverage-tests",
+   "name": "The older tests of GallerySearchCoverageTests hold",
+   "area": "Gallery",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^GallerySearchCoverageTests$",
+   "tests": [
+    "UITests/GallerySearchCoverageTests.swift"
+   ]
+  },
+  {
+   "id": "older-gallery-search-tests",
+   "name": "The older tests of GallerySearchTests hold",
+   "area": "Gallery",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^GallerySearchTests$",
+   "tests": [
+    "UITests/GallerySearchTests.swift"
+   ]
+  },
+  {
+   "id": "older-home-card-menu-tests",
+   "name": "The older tests of HomeCardMenuTests hold",
+   "area": "Home",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^HomeCardMenuTests$",
+   "tests": [
+    "UITests/Fable/HomeCardMenuTests.swift"
+   ]
+  },
+  {
+   "id": "older-home-search-tests",
+   "name": "The older tests of HomeSearchTests hold",
+   "area": "Home",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^HomeSearchTests$",
+   "tests": [
+    "UITests/HomeSearchTests.swift"
+   ]
+  },
+  {
+   "id": "older-home-split-position-tests",
+   "name": "The older tests of HomeSplitPositionTests hold",
+   "area": "Home",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^HomeSplitPositionTests$",
+   "tests": [
+    "UITests/HomeSplitPositionTests.swift"
+   ]
+  },
+  {
+   "id": "older-hunt-device-tests",
+   "name": "The older tests of HuntDeviceTests hold",
+   "area": "Layout at every size",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^HuntDeviceTests$",
+   "tests": [
+    "UITests/HuntDeviceTests.swift"
+   ]
+  },
+  {
+   "id": "older-journey-tests",
+   "name": "The older tests of JourneyTests hold",
+   "area": "Journeys",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^JourneyTests$",
+   "tests": [
+    "UITests/JourneyTests.swift"
+   ]
+  },
+  {
+   "id": "older-latest-return-tests",
+   "name": "The older tests of LatestReturnTests hold",
+   "area": "Latest",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^LatestReturnTests$",
+   "tests": [
+    "UITests/LatestReturnTests.swift"
+   ]
+  },
+  {
+   "id": "older-logo-home-tests",
+   "name": "The older tests of LogoHomeTests hold",
+   "area": "Home",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^LogoHomeTests$",
+   "tests": [
+    "UITests/Fable/LogoHomeTests.swift"
+   ]
+  },
+  {
+   "id": "older-match-site-tests",
+   "name": "The older tests of MatchSiteTests hold",
+   "area": "Reading an article",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^MatchSiteTests$",
+   "tests": [
+    "UITests/Fable/MatchSiteTests.swift"
+   ]
+  },
+  {
+   "id": "older-menu-scroll-tests",
+   "name": "The older tests of MenuScrollTests hold",
+   "area": "Menu",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^MenuScrollTests$",
+   "tests": [
+    "UITests/Fable/MenuScrollTests.swift"
+   ]
+  },
+  {
+   "id": "older-menu-search-tests",
+   "name": "The older tests of MenuSearchTests hold",
+   "area": "Menu",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^MenuSearchTests$",
+   "tests": [
+    "UITests/MenuSearchTests.swift"
+   ]
+  },
+  {
+   "id": "older-nested-settings-return-tests",
+   "name": "The older tests of NestedSettingsReturnTests hold",
+   "area": "Settings and text size",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^NestedSettingsReturnTests$",
+   "tests": [
+    "UITests/NestedSettingsReturnTests.swift"
+   ]
+  },
+  {
+   "id": "older-offline-notice-tests",
+   "name": "The older tests of OfflineNoticeTests hold",
+   "area": "First launch, loading and offline",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^OfflineNoticeTests$",
+   "tests": [
+    "UITests/OfflineNoticeTests.swift"
+   ]
+  },
+  {
+   "id": "older-offline-settings-target-tests",
+   "name": "The older tests of OfflineSettingsTargetTests hold",
+   "area": "First launch, loading and offline",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^OfflineSettingsTargetTests$",
+   "tests": [
+    "UITests/OfflineSettingsTargetTests.swift"
+   ]
+  },
+  {
+   "id": "older-offline-tests",
+   "name": "The older tests of OfflineTests hold",
+   "area": "First launch, loading and offline",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^OfflineTests$",
+   "tests": [
+    "UITests/OfflineTests.swift"
+   ]
+  },
+  {
+   "id": "older-panels-tests",
+   "name": "The older tests of PanelsTests hold",
+   "area": "Gallery",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^PanelsTests$",
+   "tests": [
+    "UITests/Fable/PanelsTests.swift"
+   ]
+  },
+  {
+   "id": "older-polish-tests",
+   "name": "The older tests of PolishTests hold",
+   "area": "Reading an article",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^PolishTests$",
+   "tests": [
+    "UITests/Fable/PolishTests.swift"
+   ]
+  },
+  {
+   "id": "older-reader-bar-share-tests",
+   "name": "The older tests of ReaderBarShareTests hold",
+   "area": "Share",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^ReaderBarShareTests$",
+   "tests": [
+    "UITests/Fable/ReaderBarShareTests.swift"
+   ]
+  },
+  {
+   "id": "older-reader-column-tests",
+   "name": "The older tests of ReaderColumnTests hold",
+   "area": "Reading an article",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^ReaderColumnTests$",
+   "tests": [
+    "UITests/Fable/ReaderColumnTests.swift"
+   ]
+  },
+  {
+   "id": "older-reader-fix-tests",
+   "name": "The older tests of ReaderFixTests hold",
+   "area": "First launch, loading and offline",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^ReaderFixTests$",
+   "tests": [
+    "UITests/ReaderFixTests.swift"
+   ]
+  },
+  {
+   "id": "older-reader-flow-tests",
+   "name": "The older tests of ReaderFlowUITests hold",
+   "area": "First launch, loading and offline",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^ReaderFlowUITests$",
+   "tests": [
+    "UITests/ReaderFlowUITests.swift"
+   ]
+  },
+  {
+   "id": "older-reader-inset-tests",
+   "name": "The older tests of ReaderInsetTests hold",
+   "area": "Contents",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^ReaderInsetTests$",
+   "tests": [
+    "UITests/ReaderInsetTests.swift"
+   ]
+  },
+  {
+   "id": "older-reader-layer-fix-tests",
+   "name": "The older tests of ReaderLayerFixTests hold",
+   "area": "Reading an article",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^ReaderLayerFixTests$",
+   "tests": [
+    "UITests/Fable/ReaderLayerFixTests.swift"
+   ]
+  },
+  {
+   "id": "older-reader-layer-step4-tests",
+   "name": "The older tests of ReaderLayerStep4Tests hold",
+   "area": "Reading an article",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^ReaderLayerStep4Tests$",
+   "tests": [
+    "UITests/ReaderLayerStep4Tests.swift"
+   ]
+  },
+  {
+   "id": "older-reader-outside-tests",
+   "name": "The older tests of ReaderOutsideTests hold",
+   "area": "Reading an article",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^ReaderOutsideTests$",
+   "tests": [
+    "UITests/Fable/ReaderOutsideTests.swift"
+   ]
+  },
+  {
+   "id": "older-reading-menu-navigation-tests",
+   "name": "The older tests of ReadingMenuNavigationTests hold",
+   "area": "Menu",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^ReadingMenuNavigationTests$",
+   "tests": [
+    "UITests/ReadingMenuNavigationTests.swift"
+   ]
+  },
+  {
+   "id": "older-refreshed-pages-tests",
+   "name": "The older tests of RefreshedPagesTests hold",
+   "area": "Reading an article",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^RefreshedPagesTests$",
+   "tests": [
+    "UITests/Fable/RefreshedPagesTests.swift"
+   ]
+  },
+  {
+   "id": "older-retest-c-tests",
+   "name": "The older tests of RetestCTests hold",
+   "area": "Journeys",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^RetestCTests$",
+   "tests": [
+    "UITests/RetestCTests.swift"
+   ]
+  },
+  {
+   "id": "older-s7-c-draw-tests",
+   "name": "The older tests of S7CDrawTests hold",
+   "area": "Reading an article",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^S7CDrawTests$",
+   "tests": [
+    "UITests/Step7c/S7CDrawTests.swift"
+   ]
+  },
+  {
+   "id": "older-seam-fix-tests",
+   "name": "The older tests of SeamFixTests hold",
+   "area": "Home",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^SeamFixTests$",
+   "tests": [
+    "UITests/Fable/SeamFixTests.swift"
+   ]
+  },
+  {
+   "id": "older-search-gallery-fix-tests",
+   "name": "The older tests of SearchGalleryFixTests hold",
+   "area": "Search",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^SearchGalleryFixTests$",
+   "tests": [
+    "UITests/Fable/SearchGalleryFixTests.swift"
+   ]
+  },
+  {
+   "id": "older-search-routing-tests",
+   "name": "The older tests of SearchRoutingTests hold",
+   "area": "Search",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^SearchRoutingTests$",
+   "tests": [
+    "UITests/SearchRoutingTests.swift"
+   ]
+  },
+  {
+   "id": "older-search-submission-tests",
+   "name": "The older tests of SearchSubmissionTests hold",
+   "area": "Search",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^SearchSubmissionTests$",
+   "tests": [
+    "UITests/SearchSubmissionTests.swift"
+   ]
+  },
+  {
+   "id": "older-second-walk-tests",
+   "name": "The older tests of SecondWalkTests hold",
+   "area": "Reading an article",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^SecondWalkTests$",
+   "tests": [
+    "UITests/Fable/SecondWalkTests.swift"
+   ]
+  },
+  {
+   "id": "older-settings-return-tests",
+   "name": "The older tests of SettingsReturnTests hold",
+   "area": "Settings and text size",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^SettingsReturnTests$",
+   "tests": [
+    "UITests/SettingsReturnTests.swift"
+   ]
+  },
+  {
+   "id": "older-shell-fix-tests",
+   "name": "The older tests of ShellFixTests hold",
+   "area": "Home",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^ShellFixTests$",
+   "tests": [
+    "UITests/Fable/ShellFixTests.swift"
+   ]
+  },
+  {
+   "id": "older-shell-retest-tests",
+   "name": "The older tests of ShellRetestTests hold",
+   "area": "Home",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^ShellRetestTests$",
+   "tests": [
+    "UITests/ShellRetestTests.swift"
+   ],
+   "also_at_full": [
+    "iPad mini"
+   ]
+  },
+  {
+   "id": "older-shell-tests",
+   "name": "The older tests of ShellTests hold",
+   "area": "Home",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^ShellTests$",
+   "tests": [
+    "UITests/ShellTests.swift"
+   ]
+  },
+  {
+   "id": "older-source-note-dismissal-tests",
+   "name": "The older tests of SourceNoteDismissalTests hold",
+   "area": "Reading an article",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^SourceNoteDismissalTests$",
+   "tests": [
+    "UITests/SourceNoteDismissalTests.swift"
+   ]
+  },
+  {
+   "id": "older-source-note-tests",
+   "name": "The older tests of SourceNoteTests hold",
+   "area": "Reading an article",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^SourceNoteTests$",
+   "tests": [
+    "UITests/SourceNoteTests.swift"
+   ]
+  },
+  {
+   "id": "older-steady-page-tests",
+   "name": "The older tests of SteadyPageTests hold",
+   "area": "Reading an article",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^SteadyPageTests$",
+   "tests": [
+    "UITests/Fable/SteadyPageTests.swift"
+   ]
+  },
+  {
+   "id": "older-step4-shell-fix-tests",
+   "name": "The older tests of Step4ShellFixTests hold",
+   "area": "First launch, loading and offline",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^Step4ShellFixTests$",
+   "tests": [
+    "UITests/Step4ShellFixTests.swift"
+   ]
+  },
+  {
+   "id": "older-step6-shell-fix-tests",
+   "name": "The older tests of Step6ShellFixTests hold",
+   "area": "Search",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^Step6ShellFixTests$",
+   "tests": [
+    "UITests/Step6ShellFixTests.swift"
+   ]
+  },
+  {
+   "id": "older-step7-shell-fix-tests",
+   "name": "The older tests of Step7ShellFixTests hold",
+   "area": "Continue reading and return to place",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^Step7ShellFixTests$",
+   "tests": [
+    "UITests/Step7Shell/Step7ShellFixTests.swift"
+   ]
+  },
+  {
+   "id": "older-step7b-cover-tests",
+   "name": "The older tests of Step7bCoverTests hold",
+   "area": "First launch, loading and offline",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^Step7bCoverTests$",
+   "tests": [
+    "UITests/Step7Shell/Step7bCoverTests.swift"
+   ]
+  },
+  {
+   "id": "older-step7e-start-tests",
+   "name": "The older tests of Step7eStartTests hold",
+   "area": "First launch, loading and offline",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^Step7eStartTests$",
+   "tests": [
+    "UITests/Step7Shell/Step7eStartTests.swift"
+   ]
+  },
+  {
+   "id": "older-viewer-film-tests",
+   "name": "The older tests of ViewerFilmTests hold",
+   "area": "Gallery",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^ViewerFilmTests$",
+   "tests": [
+    "UITests/Fable/ViewerFilmTests.swift"
+   ]
+  },
+  {
+   "id": "older-viewer-layout-tests",
+   "name": "The older tests of ViewerLayoutTests hold",
+   "area": "Gallery",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^ViewerLayoutTests$",
+   "tests": [
+    "UITests/Fable/ViewerLayoutTests.swift"
+   ]
+  },
+  {
+   "id": "older-visit-count-tests",
+   "name": "The older tests of VisitCountTests hold",
+   "area": "Privacy",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^VisitCountTests$",
+   "tests": [
+    "UITests/VisitCountTests.swift"
+   ]
+  },
+  {
+   "id": "older-visit-label-tests",
+   "name": "The older tests of VisitLabelTests hold",
+   "area": "Privacy",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^VisitLabelTests$",
+   "tests": [
+    "UITests/VisitLabelTests.swift"
+   ]
+  },
+  {
+   "id": "older-widget-and-spotlight-tests",
+   "name": "The older tests of WidgetAndSpotlightTests hold",
+   "area": "Widget and Spotlight",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch",
+    "iPhone Duo"
+   ],
+   "kind": "suite",
+   "classes": "^WidgetAndSpotlightTests$",
+   "tests": [
+    "UITests/WidgetAndSpotlightTests.swift"
+   ]
+  },
+  {
+   "id": "unit-tests-on-a-phone",
+   "name": "The app's logic holds on a phone's own system too, not on Linux alone",
+   "area": "Logic with no screen",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE"
+   ],
+   "kind": "suite",
+   "bundle": "AMCoreTests",
+   "folder": "AMCore/Tests/AMCoreTests",
+   "classes": "Tests$",
+   "tests": [
+    "AMCore/Tests/AMCoreTests"
    ]
   }
  ]

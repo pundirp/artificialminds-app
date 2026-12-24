@@ -7,6 +7,8 @@
   python3 tools/test.py quick --combine FOLDER      join the jobs' summaries into the level's one summary
   python3 tools/test.py quick --list                what the level holds, without running it
   python3 tools/test.py gate --screen-lists FOLDER  for a Mac job: a file for each device with the screen tests to run
+  python3 tools/test.py full --plan                 the full run's jobs on the Mac (Tests/full/full.py, .github/workflows/full.yml)
+  python3 tools/test.py full --shard 07 --screen-lists FOLDER    for one of those jobs: what each of its simulators runs
   python3 tools/test.py plant NAME                  plant a known fault and see its test fail (--list names them)
   python3 tools/test.py link-drift --site FOLDER    the bundle and the app's words against a copy of the website
 
@@ -27,7 +29,7 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEVELS = ("quick", "gate", "full")
-KINDS = ("unit", "check", "pages", "screen", "build")
+KINDS = ("unit", "check", "pages", "screen", "build", "suite")
 # The simulators of the screen tests, and the short names their files have: screen-se.json holds what ran on the SE.
 SCREENS = {"iPhone SE": "se", "iPad Pro 13-inch": "ipad"}
 SCREEN_BUNDLE = "ArtificialMindsUITests"          # a row whose test lives elsewhere names its own bundle
@@ -40,6 +42,12 @@ DEFAULT_LIMIT = 120          # seconds a row may take when it gives no limit of 
 
 class Bad(Exception):
     """The register or the call is wrong: nothing can be said about the tests."""
+
+
+_full = importlib.util.spec_from_file_location("full_run", os.path.join(ROOT, "Tests", "full", "full.py"))
+full_run = importlib.util.module_from_spec(_full)
+_full.loader.exec_module(full_run)
+ME = type("Runner", (), {"__getattr__": lambda self, name: globals()[name]})()       # this file, for full.py
 
 
 # ---------------------------------------------------------------- the register
@@ -78,7 +86,10 @@ def register_faults(reg):
         faults += [f"{name}: no level is called {x}" for x in levels if x not in LEVELS]
         if row.get("kind") not in KINDS:
             faults.append(f"{name}: kind is {row.get('kind')}, not one of {', '.join(KINDS)}")
-        if row.get("kind") == "screen":
+        faults += [f"{name}: {f}" for f in full_run.row_faults(row)]
+        if row.get("kind") == "suite":
+            faults += [f"{name}: a suite row has no command, the Mac job runs its tests"] if row.get("run") else []
+        elif row.get("kind") == "screen":
             faults += [f"{name}: no simulator is called {d}" for d in row.get("devices") or [] if d not in SCREENS]
             if not row.get("devices"):
                 faults.append(f"{name}: a screen row names its devices")
@@ -95,8 +106,8 @@ def register_faults(reg):
     return faults
 
 
-LIMITS = ("budget_seconds", "budget_for", "flaky_limit")
-PINNED = ("quick", "gate")       # the levels whose rows are pinned in Tests/pipeline/required-<level>.json
+LIMITS = ("budget_seconds", "budget_for", "flaky_limit", "machine_minutes")
+PINNED = ("quick", "gate", "full")       # the levels whose rows are pinned in Tests/pipeline/required-<level>.json
 
 
 def load_required(root, level="quick"):
@@ -111,8 +122,11 @@ def load_required(root, level="quick"):
         raise Bad(f"Tests/pipeline/required-{level}.json cannot be read: {e}")
 
 
-def amount(row):
-    """How much a row shows: the devices of a screen test, the tests of a unit row, the proof lines of a check."""
+def amount(row, level="quick"):
+    """How much a row shows: the devices of a screen test, the tests of a unit row, the proof lines of a check. At the full
+    run a row of the screen shows at all its places."""
+    if level == "full" and row.get("kind") in ("screen", "suite"):
+        return len(full_run.places(row))
     return len(row["devices"]) if row.get("kind") == "screen" else row.get("expect_tests") or row.get("at_least", 1)
 
 
@@ -123,7 +137,7 @@ def required_faults(reg, required, limits, level="quick"):
         row = rows.get(id)
         if row is None:
             faults.append(f"{id}: the {'quick check' if level == 'quick' else level} must hold this row and the register does not have it at {level}")
-        elif amount(row) < least:
+        elif amount(row, level) < least:
             faults.append(f"{id}: it must show at least {least}, the register asks for less")
     faults += [f"{id}: a {level} row that is not in required-{level}.json: add it" for id in rows if id not in required]
     faults += [f"the register's {k} for {level} is {reg['levels'][level].get(k)}, not the required {limits.get(k)}{' seconds' if k == 'budget_seconds' else ''}" for k in LIMITS
@@ -516,6 +530,8 @@ def level_command(a, root):
             print(f"{r['kind']:6} {r['id']}: {r['name']}")
         print(f"{len(rows)} rows")
         return 0
+    if a.command == "full" and (a.plan or a.screen_lists or a.combine or a.keep_seconds):
+        return full_command(a, rows, reg["levels"]["full"], root)
     # The unit jobs name their rows and leave this to the job that joins them.
     lost = []
     if a.command in PINNED and not a.only:
@@ -534,11 +550,13 @@ def level_command(a, root):
         rows, scope = [r for r in rows if r["id"] in a.only], "chosen rows"
     if not rows:
         raise Bad(f"the register holds nothing for {a.command}, {scope}: nothing would be tested")
-    if a.kind == "screen":
+    if a.command == "full" and a.kind == "screen":
+        raise Bad("the screen tests of the full run need a Mac: full.yml runs them, and --combine reads what they left")
+    if a.kind in ("screen", "suite"):
         raise Bad("the screen tests need a Mac: gate.yml's Mac job runs them, and --combine reads what they left")
     began = float(os.environ.get("AM_JOB_STARTED") or time.time())
     results, rows = [], by_device(rows)
-    for row in [r for r in rows if r["kind"] != "screen"]:       # the others show as "did not run"
+    for row in [r for r in rows if r["kind"] not in ("screen", "suite")]:       # the others show as "did not run"
         print(f"-- {row['id']}: {row['name']}", flush=True)
         r = run_row(row, root, a.out)
         results.append(r)
@@ -553,6 +571,60 @@ def level_command(a, root):
     s["problems"] += lost
     s["ok"] = not s["problems"]
     return finish(s, a.out, "-".join([a.command, *(a.only or [a.kind or "all"])]))
+
+
+def full_command(a, rows, level, root):
+    """The parts of the full run that its workflow calls: the plan, one job's lists, and the one summary."""
+    if a.keep_seconds:
+        full_run.keep_seconds(root, a.keep_seconds, time.strftime("%Y-%m-%d"))
+        return 0
+    all_items, left = full_run.items(ME, root, rows)
+    pick = os.environ.get("AM_PICK", "")
+    try:
+        all_items = full_run.picked(all_items, pick, rows)
+        cut = full_run.shards(all_items)
+        if a.screen_lists:
+            full_run.write_shard(cut, a.shard, os.path.abspath(a.screen_lists))
+            return 0
+    except ValueError as e:
+        raise Bad(str(e)) from None
+    if a.plan:
+        lanes = full_run.plan(cut)
+        if a.after:             # what a merge gate ended, for the job after the two halves
+            lanes = [full_run.gave_way(json.loads(found(a.after, "jobs.json") or "{}"), cut), []]
+            print(f"to run again, since a gate took their place: {', '.join(lanes[0]) or 'none'}")
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+                f.write(f"a={json.dumps(lanes[0])}\nb={json.dumps(lanes[1])}\n")
+        return 0
+    lost = required_faults({"rows": rows, "levels": {"full": level}}, *load_required(root, "full"), "full")
+    others, expected = {}, [r for r in rows if r["kind"] not in ("screen", "suite")] if not pick.strip() else []
+    for base, _, files in os.walk(a.combine):
+        for file in files:
+            if re.fullmatch(r"full-(check|pages|build)\.json", file):
+                with open(os.path.join(base, file), encoding="utf-8") as f:
+                    others.update({r["id"]: r for r in json.load(f)["results"] if r["status"] != "missing"})
+    others = [others.get(r["id"]) or {"id": r["id"], "name": r["name"], "kind": r["kind"], "status": "missing", "seconds": 0,
+                                      "why": ["it was to run and did not"]} for r in expected]
+    try:
+        asked = json.loads(found(a.combine, "jobs.json") or '{"error": "no job asked GitHub"}')
+    except ValueError:
+        asked = {"error": "jobs.json cannot be read"}
+    s, text = full_run.summary(ME, root, level, all_items, left if not pick.strip() else [], cut, a.combine, asked, others,
+                               "whole level" if not pick.strip() else pick)
+    if lost:
+        s["ok"], s["line"] = False, s["line"].replace(": green", ": RED: ") + "; ".join(lost)
+        text = f"### {s['line']}\n\n" + text
+    os.makedirs(a.out, exist_ok=True)
+    for name, what in (("full.json", json.dumps(s, indent=1) + "\n"), ("full.md", text)):
+        with open(os.path.join(a.out, name), "w", encoding="utf-8") as f:
+            f.write(what)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write(text.encode()[:1_000_000].decode("utf-8", "ignore"))       # GitHub takes a megabyte
+    print(text)
+    print(s["line"])
+    return 0 if s["ok"] else 1
 
 
 def attempt():
@@ -758,6 +830,10 @@ def main(argv=None, root=ROOT):
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--combine", metavar="FOLDER")
     ap.add_argument("--screen-lists", metavar="FOLDER")
+    ap.add_argument("--plan", action="store_true", help="full: print the jobs of the full run")
+    ap.add_argument("--after", metavar="FOLDER", help="full --plan: name the jobs that gave way to a gate, from jobs.json in this folder")
+    ap.add_argument("--shard", metavar="NN", default="", help="full --screen-lists: which job")
+    ap.add_argument("--keep-seconds", metavar="SUMMARY", help="full: write the times of a run's full.json into Tests/full/seconds.json")
     ap.add_argument("--site", metavar="FOLDER")
     ap.add_argument("--out", default=os.path.join(root, "artifacts", "test-results"))
     ap.add_argument("--allow-missing-toolchain", action="store_true",

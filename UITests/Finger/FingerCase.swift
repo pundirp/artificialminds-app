@@ -64,6 +64,9 @@ class FingerCase: XCTestCase {
         case .keeping: arguments += ["-uiTestingRestore", "-uiTestingForgetPlace"]
         case .comingBack: arguments.append("-uiTestingRestore")
         }
+        // The full run plays a test again in another state of the device (also_at_full in Tests/REGISTER.json).
+        let state = ProcessInfo.processInfo.environment["AM_STATE"] ?? ""
+        let textSize = textSize ?? (state == "largest" ? "AccessibilityXXXL" : nil)
         if let textSize { arguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategory" + textSize] }
         guard Self.isCutOff(arguments) else {
             return XCTFail("refused to start the app: these switches would let it ask the live site: \(arguments)", file: file, line: line)
@@ -76,6 +79,7 @@ class FingerCase: XCTestCase {
         if start != .comingBack {
             XCTAssertTrue(comes(within: 60) { tab("Home").exists }, "the app did not come up with its Home tab", file: file, line: line)
             settledLook(window, most: 1.5)
+            if state == "turned" { turn(.landscapeLeft, file: file, line: line) }
         }
     }
 

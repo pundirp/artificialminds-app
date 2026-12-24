@@ -60,7 +60,7 @@ def memory(repo, this_run, ask=api):
 def jobs(repo, run, ask=api):
     return [{"name": j["name"], "conclusion": j["conclusion"], "runner": bool(j.get("runner_name")),
              "steps": [[s["name"], s["conclusion"]] for s in j.get("steps") or []]}
-            for j in ask(f"repos/{repo}/actions/runs/{run}/jobs?per_page=50")["jobs"] if j["status"] == "completed"]
+            for j in ask(f"repos/{repo}/actions/runs/{run}/jobs?per_page=100")["jobs"] if j["status"] == "completed"]
 
 
 def main(folder):

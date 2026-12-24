@@ -1,0 +1,232 @@
+# The full run: every screen test there is, on every shape of device, for a build that the owner will look at.
+#
+#   gh workflow run full.yml --ref main -f ref=main                    everything
+#   gh workflow run full.yml --ref <branch> -f ref=<branch> -f pick="gallery-grip@iPhone Duo; JourneyTests"      a part of it
+#
+# It holds nothing back: it reports. Its last job says "full run on <commit>: green", or what is red (Tests/README.md, "The
+# full run"). It is started by hand and by nothing else.
+#
+#   plan:     settles the commit and cuts the tests into jobs of under 30 minutes (Tests/full/full.py)
+#   a, b:     the two halves, side by side, each one job after the other on the owner's Mac. The third runner stays free
+#   again:    the jobs of half b that gave their place to a merge gate, once more
+#   linux:    the bundle against the public site, and the article layout at every text size
+#   leaks:    searches the logs and the uploaded files of this run for a path of the Mac
+#   full:     joins all into one summary. A test that was to run and did not fails it
+#
+# Half b is in the group owners-mac-spare: when a merge gate starts, room.yml ends its running job, and the next one waits
+# behind the gate (Tests/README.md, "Who goes first on the owner's Mac").
+name: Full run
+run-name: Full run ${{ inputs.ref }} ${{ inputs.pick }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: The branch or commit to test
+        required: true
+        default: main
+      pick:
+        description: Leave empty for everything. Rows, classes or tests, each with @ and a place if you like, with ; between them
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: full
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  AM_PICK: ${{ inputs.pick }}
+
+jobs:
+  plan:
+    name: The plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      head: ${{ steps.head.outputs.head }}
+      a: ${{ steps.plan.outputs.a }}
+      b: ${{ steps.plan.outputs.b }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+      - id: head
+        run: echo "head=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - id: plan
+        run: python3 tools/test.py full --plan
+
+  a:
+    name: Shard ${{ matrix.shard }}
+    needs: [plan]
+    if: ${{ needs.plan.outputs.a != '[]' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.a) }}
+    uses: ./.github/workflows/full-mac.yml
+    with:
+      shard: ${{ matrix.shard }}
+      head: ${{ needs.plan.outputs.head }}
+      pick: ${{ inputs.pick }}
+
+  b:
+    name: Shard ${{ matrix.shard }}
+    needs: [plan]
+    if: ${{ needs.plan.outputs.b != '[]' }}
+    concurrency:
+      group: owners-mac-spare
+      cancel-in-progress: false
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.b) }}
+    uses: ./.github/workflows/full-mac.yml
+    with:
+      shard: ${{ matrix.shard }}
+      head: ${{ needs.plan.outputs.head }}
+      pick: ${{ inputs.pick }}
+
+  gave-way:
+    name: What gave way to a gate
+    needs: [plan, a, b]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      again: ${{ steps.plan.outputs.a }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.plan.outputs.head }}
+      - name: How the jobs ended
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD: ${{ needs.plan.outputs.head }}
+        run: python3 Tests/gate/ask_github.py artifacts/parts
+      - id: plan
+        run: python3 tools/test.py full --plan --after artifacts/parts
+
+  again:
+    name: Shard ${{ matrix.shard }}
+    needs: [plan, gave-way]
+    if: ${{ !cancelled() && needs.gave-way.outputs.again != '' && needs.gave-way.outputs.again != '[]' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        shard: ${{ fromJSON(needs.gave-way.outputs.again) }}
+    uses: ./.github/workflows/full-mac.yml
+    with:
+      shard: ${{ matrix.shard }}
+      head: ${{ needs.plan.outputs.head }}
+      pick: ${{ inputs.pick }}
+
+  linux:
+    name: ${{ matrix.kind == 'check' && 'The bundle and the public site' || 'Text sizes' }}
+    needs: [plan]
+    if: ${{ !inputs.pick }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 32             # up to 11 for the install; the check itself has 10
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [check, pages]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.plan.outputs.head }}
+      - name: WebKit kept from an earlier run
+        if: matrix.kind == 'pages'
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: webkit-ubuntu-24.04-${{ hashFiles('Tests/pages/package-lock.json') }}
+      - name: Which image this machine has
+        id: machine
+        timeout-minutes: 1
+        run: echo "image=$ImageVersion" >> "$GITHUB_OUTPUT"
+      - name: The system files of WebKit, kept from an earlier run
+        if: matrix.kind == 'pages'
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/webkit-system-files
+          key: webkit-files-ubuntu-24.04-${{ hashFiles('Tests/pages/package-lock.json', 'Tests/pages/install.py') }}-${{ steps.machine.outputs.image }}
+          restore-keys: webkit-files-ubuntu-24.04-${{ hashFiles('Tests/pages/package-lock.json', 'Tests/pages/install.py') }}-
+      - name: Playwright, WebKit and its system files
+        if: matrix.kind == 'pages'
+        timeout-minutes: 11
+        run: python3 Tests/pages/install.py
+      - name: Start the clock
+        run: echo "AM_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
+      # The public repository of the website, as it is now. Its pages are never asked for.
+      - name: A copy of the website
+        if: matrix.kind == 'check'
+        timeout-minutes: 5
+        run: git clone -q --depth 1 https://github.com/pundirp/artificialminds.git artifacts/site
+      - name: Run the rows
+        run: python3 tools/test.py full --kind ${{ matrix.kind }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: full-${{ matrix.kind }}
+          path: |
+            artifacts/test-results
+            artifacts/pages
+
+  leaks:
+    name: No path of the Mac in public
+    needs: [a, b, again, linux]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Search this run's logs and uploaded files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 Tests/pipeline/scan_log.py --run ${{ github.run_id }}
+
+  full:
+    name: Full run
+    needs: [plan, a, b, gave-way, again, linux, leaks]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.plan.outputs.head || github.sha }}
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: full-*
+          path: artifacts/parts
+      - name: How the jobs ended
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD: ${{ needs.plan.outputs.head }}
+        run: python3 Tests/gate/ask_github.py artifacts/parts
+      - name: One summary
+        run: python3 tools/test.py full --combine artifacts/parts
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: summary
+          path: artifacts/test-results

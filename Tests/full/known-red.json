@@ -1,0 +1,6 @@
+{
+ "about": "Older screen tests whose red is known and is no fault of the app, each for the place where it was seen, with the words it fails with: a test that fails with other words is red. `sort` says what it is. asserts_nothing names tests that pass and prove nothing, duplicates those that a newer test covers. Tests/README.md, \"The full run\".",
+ "known": [],
+ "asserts_nothing": {},
+ "duplicates": {}
+}
