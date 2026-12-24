@@ -1,0 +1,17 @@
+000 root [root] 4529 ms: at the tabs after 1 taps
+000 tap [menu] 2199 ms: tap 'Menu' id= [327,22 44x44]
+000 until [menu-to-8] 20761 ms: in sight after 11 swipes: '10, Your Order Is on the Truck' id=tile-8 [16,382 343x361]
+001 tap [truck-b-open] 2948 ms: tap '10, Your Order Is on the Truck' id=tile-8 [16,326 343x361]
+002 audit [v-truck-b] 6390 ms: audit: 0 remarks
+093 walk [truck-b] 306418 ms: stopped at 90 screens, the end not reached
+093 root [root] 8888 ms: at the tabs after 1 taps
+093 tap [menu] 1759 ms: tap 'Menu' id= [327,22 44x44]
+093 until [menu-to-9] 18469 ms: in sight after 13 swipes: '11, Folding a Protein, Folding a Shirt' id=tile-9 [16,355 343x415]
+094 tap [folding-b-open] 1815 ms: tap '11, Folding a Protein, Folding a Shirt' id=tile-9 [16,288 343x415]
+095 audit [v-folding-b] 2991 ms: audit: 0 remarks
+186 walk [folding-b] 298396 ms: stopped at 90 screens, the end not reached
+186 root [root] 8545 ms: at the tabs after 1 taps
+186 tap [menu] 1713 ms: tap 'Menu' id= [327,22 44x44]
+186 until [menu-to-10] 19340 ms: NEVER IN SIGHT id=tile-10
+187 tap [camera-b-open] 1867 ms: tap '12, Same Camera, New Lens LoRA Fine‑Tuning' id=tile-10 [16,430 343x467]
+188 audit [v-camera-b] 2441 ms: audit: 0 remarks

@@ -1,0 +1,18 @@
+000 root [root] 12014 ms: at the tabs after 1 taps
+000 tap [menu] 2123 ms: tap 'Menu' id= [327,22 44x44]
+000 until [menu-to-3] 7863 ms: in sight after 4 swipes: '4, Who Learns Faster, a Toddler or a Chatbot?' id=tile-3 [16,73 343x468]
+001 tap [toddler-b-open] 2626 ms: tap '4, Who Learns Faster, a Toddler or a Chatbot?' id=tile-3 [16,38 343x468]
+002 audit [v-toddler-b] 3182 ms: audit: 0 remarks
+093 walk [toddler-b] 241559 ms: stopped at 90 screens, the end not reached
+093 root [root] 6315 ms: at the tabs after 1 taps
+093 tap [menu] 1721 ms: tap 'Menu' id= [327,22 44x44]
+093 until [menu-to-4] 7315 ms: in sight after 5 swipes: '5, A Likely Story' id=tile-4 [16,329 343x311]
+094 tap [likely-b-open] 1787 ms: tap '5, A Likely Story' id=tile-4 [16,261 343x311]
+095 audit [v-likely-b] 2478 ms: audit: 0 remarks
+186 walk [likely-b] 235493 ms: stopped at 90 screens, the end not reached
+186 root [root] 6364 ms: at the tabs after 1 taps
+186 tap [menu] 1733 ms: tap 'Menu' id= [327,22 44x44]
+186 until [menu-to-5] 8841 ms: in sight after 6 swipes: '6, A Talking Machine of Your Own' id=tile-5 [16,365 343x414]
+187 tap [talking-b-open] 1825 ms: tap '6, A Talking Machine of Your Own' id=tile-5 [16,301 343x414]
+188 audit [v-talking-b] 2183 ms: audit: 0 remarks
+279 walk [talking-b] 217369 ms: stopped at 90 screens, the end not reached
