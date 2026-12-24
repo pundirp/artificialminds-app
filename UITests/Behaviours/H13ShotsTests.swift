@@ -3,9 +3,8 @@ import XCTest
 /// Temporary: every kind of screen after typing and a turn (h13).
 final class H13ShotsTests: FingerCase {
     private func shot(_ name: String) {
-        let raw = app.screenshot().image
-        let up = UIGraphicsImageRenderer(size: raw.size).image { _ in raw.draw(at: .zero) }
-        let a = XCTAttachment(image: up); a.name = "h13-\(name)"; a.lifetime = .keepAlways; add(a)
+        let a = XCTAttachment(screenshot: app.screenshot()), o = XCUIDevice.shared.orientation
+        a.name = "h13-\(name)-\(o == .landscapeLeft ? "L" : o == .landscapeRight ? "R" : "P")"; a.lifetime = .keepAlways; add(a)
     }
     func testScreens() {
         continueAfterFailure = true
@@ -34,7 +33,7 @@ final class H13ShotsTests: FingerCase {
         _ = search(for: "mem")
         tap(inFront(buttons("Done")), "Done")
         turn(.landscapeLeft)
-        openExperiment("c01"); sleep(2); shot("experiment")
+        openExperiment("mirror-search"); sleep(2); shot("experiment")
         turn(.portrait); sleep(1); shot("experiment-up")
     }
     /// The Mirror Search with a keyboard, upright and turned with the keyboard up.
