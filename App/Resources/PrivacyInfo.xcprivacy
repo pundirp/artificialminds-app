@@ -3,8 +3,10 @@
 <!-- Artificial Minds, the app. It tracks no one and collects nothing (plan, section 1; store listing,
      Table 5, first row). Version 1 counts no visits (Pundir, 15 December 2026): the reader's counter code stays, off
      in every build by AMCore's BuildFlags.countVisitsOnDevices. The release that turns it on lists the three types of
-     Submission/APP-PRIVACY.md, section D, here in the same commit; AMCore's BuildFlagsTests check the pair. The one required-reason API it uses is UserDefaults, for the reader's own
-     text size and two small switches, read only by the app itself (CA92.1). File sizes are read
+     Submission/APP-PRIVACY.md, section D, here in the same commit; AMCore's BuildFlagsTests check the pair. The one
+     required-reason API it uses is UserDefaults, for the reader's text size, the last visit to Latest, the closed
+     introduction, the last open tab, card and screen with the place in each list, and the pictures saved to Photos. The
+     app alone reads them (CA92.1). File sizes are read
      with the size key only; no file timestamps, boot time, disk space or keyboard APIs are used. -->
 <plist version="1.0">
 <dict>
