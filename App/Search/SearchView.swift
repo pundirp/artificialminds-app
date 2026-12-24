@@ -137,7 +137,8 @@ struct SearchContent: View {
             // typist does not hear a count at each letter. The fuller pass above is done by then.
             .task(id: SpokenFor(query: query, submitted: submitted, ready: model.search != nil)) {
                 try? await Task.sleep(for: .milliseconds(1500))
-                guard !Task.isCancelled, homeLine == nil, !model.coverIsOverSearch else { return }
+                // Search under an article is silent. The Menu's own search stands over that article and speaks.
+                guard !Task.isCancelled, homeLine == nil, readerDestination != nil || !model.coverIsOverSearch else { return }
                 Spoken.shared.say(SearchWords.spoken(results.status))
             }
             .task {

@@ -147,6 +147,7 @@ plant("search-word-lost-on-back", "search-result-and-back", "Back from a result,
 plant("look-leaves-a-place", "search-look-leaves-no-place", "An article once looked at from a search opens near its end: found on 23 December", says="opens at its title")
 plant("results-unsaid", "search-says-the-count", "Search says nothing by itself, as until build 26", says="is spoken after the last letter")
 plant("nothing-found-unsaid", "search-says-the-count", "Search says a count, and nothing when it found nothing", says="nothing was found is spoken")
+plant("menu-search-silent", "menu-search-says-the-count", "Over an article opened from Search the Menu's search says nothing", says="count of the Menu's search is spoken")
 plant("arrows-say-a-number", "gallery-says-the-title", "Both arrows say Picture and a number: Duet's fifth walk", says="the arrow on at picture")
 plant("arrows-the-wrong-way", "gallery-says-the-title", "The arrow back says Next picture", says="the arrow (on|back) at picture")
 plant("new-title-unsaid", "gallery-says-the-title", "An arrow changes the picture and nothing is said", says="the new title is spoken")
@@ -289,6 +290,7 @@ private struct PlantedFoot: ViewModifier {
     ("App/Viewer/PictureViewer.swift", "Text(forward ? Words.nextPicture(number, of: count) : Words",
      'Text(TestSwitch.plant == "arrows-say-a-number" ? "Picture \\(number)" : forward || TestSwitch.plant == "arrows-the-wrong-way" ? Words.nextPicture(number, of: count) : Words'),
     ("App/Support/Spoken.swift", "        guard !text.isEmpty else { return }\n", '        guard !text.isEmpty, TestSwitch.plant != "new-title-unsaid" else { return }\n'),
+    ("App/Search/SearchView.swift", "readerDestination != nil || !model.coverIsOverSearch else", 'readerDestination != nil && TestSwitch.plant != "menu-search-silent" || !model.coverIsOverSearch else'),
     ("App/Search/SearchView.swift", "Spoken.shared.say(SearchWords.spoken(results.status))",
      'if TestSwitch.plant != "results-unsaid" { Spoken.shared.say(TestSwitch.plant == "nothing-found-unsaid" ? SearchWords.count(results.status) : SearchWords.spoken(results.status)) }'),
     ("App/Viewer/PictureViewer.swift", "        .tabViewStyle(.page(indexDisplayMode: .never))\n", '        .tabViewStyle(.page(indexDisplayMode: .never))\n        .allowsHitTesting(TestSwitch.plant != "viewer-takes-no-swipe")\n'),

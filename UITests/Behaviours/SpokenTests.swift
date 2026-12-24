@@ -59,6 +59,32 @@ final class SpokenTests: FingerCase {
         say("spoken: \(spoken)")
     }
 
+    /// An article opened from Search keeps that search under it. The Menu's search over the article says its own count, and
+    /// says so when it found nothing.
+    func testTheMenusSearchOverAResultSaysItsCount() {
+        launch()
+        _ = search(for: "watermark")
+        pressSearchKey()
+        goes(app.keyboards.firstMatch, "the keyboard, after its Search key")
+        let row = app.buttons.matching(identifier: "search-row").firstMatch
+        bring(row, "the first result")
+        tap(row, "the first result")
+        articleShown("the article of the result")
+        openMenu()
+        typeWords("octopus", into: inFront(app.textFields.matching(NSPredicate(format: "identifier != 'search-field'"))), "the Menu's search field")
+        let before = spoken.count
+        pressSearchKey()
+        let counts = app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "^[0-9,]+ results?$"))
+        let field = inFront(app.textFields.matching(identifier: "search-field"))
+        until("the Menu's search shows its results") { field.value as? String == "octopus" }
+        until("the count of the Menu's search is spoken") { spoken.count > before && spoken.last == inFront(counts).label }
+        say("spoken: \(spoken)")
+        tap(inFront(buttons("Clear")), "Clear")
+        typeWords("qzxqzx", into: inFront(app.textFields.matching(identifier: "search-field")), "the search field")
+        until("the Menu's search says that nothing was found") { spoken.last == "Nothing on Artificial Minds has this word." }
+        say("spoken: \(spoken)")
+    }
+
     private func arrow(_ way: String) -> XCUIElement {
         app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", way)).firstMatch
     }
