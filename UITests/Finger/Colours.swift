@@ -1,0 +1,43 @@
+import UIKit
+import XCTest
+
+/// The colours on the screen, for what a place or a shade of grey cannot tell.
+extension FingerCase {
+    /// Reads on (negative) or back past the page's end, rests there for a second with the finger down, and gives the largest
+    /// share of `part` that had a colour `holds` says yes to, in the pictures taken on the way.
+    func mostOf(_ part: CGRect, whileDragging dy: CGFloat, _ holds: @escaping (Int, Int, Int) -> Bool) -> Double {
+        final class Film: @unchecked Sendable {
+            private let lock = NSLock()
+            private var shots: [XCUIScreenshot] = [], over = false
+            var isOver: Bool { lock.withLock { over } }
+            func add(_ s: XCUIScreenshot) { lock.withLock { shots.append(s) } }
+            func end() -> [UIImage] { lock.withLock { over = true; return shots.map(\.image) } }
+        }
+        let film = Film(), ended = DispatchSemaphore(value: 0)
+        DispatchQueue.global(qos: .userInitiated).async {
+            while !film.isOver { film.add(XCUIScreen.main.screenshot()) }
+            ended.signal()
+        }
+        drag(dy, hold: 1)
+        let all = film.end()
+        _ = ended.wait(timeout: .now() + 5)
+        return all.map { share(of: part, in: $0, holds) }.max() ?? 0
+    }
+
+    /// The share of a part of the screen, as it is now, with a colour that `holds` says yes to (red, green, blue, 0 to 255).
+    func share(of part: CGRect, _ holds: (Int, Int, Int) -> Bool) -> Double { share(of: part, in: XCUIScreen.main.screenshot().image, holds) }
+
+    private func share(of part: CGRect, in shot: UIImage, _ holds: (Int, Int, Int) -> Bool) -> Double {
+        let w = Int(part.width), h = Int(part.height)
+        guard let cg = shot.cgImage, w > 0, h > 0 else { return 0 }
+        let k = CGFloat(cg.width) / max(1, window.width)
+        var px = [UInt8](repeating: 0, count: w * h * 4)
+        guard let cut = cg.cropping(to: CGRect(x: part.minX * k, y: part.minY * k, width: part.width * k, height: part.height * k)),
+              let c = CGContext(data: &px, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { return 0 }
+        c.interpolationQuality = .none
+        c.draw(cut, in: CGRect(x: 0, y: 0, width: w, height: h))
+        let n = (0..<(w * h)).filter { holds(Int(px[$0 * 4]), Int(px[$0 * 4 + 1]), Int(px[$0 * 4 + 2])) }.count
+        return Double(n) / Double(w * h)
+    }
+}

@@ -9,6 +9,8 @@ enum BridgeEvent {
     case restoredPosition(headingID: String?, progress: Double)
     case book(Bool)
     case bars(up: Bool)
+    /// The page, or the Canon's open book, went more than one screen down, or came back from there.
+    case far(Bool)
     /// The clock was tapped: to the top of the page.
     case clock
     case note(SourceNote)
@@ -247,6 +249,9 @@ struct SiteWebView: UIViewRepresentable {
         web.isFindInteractionEnabled = true
         web.isOpaque = false
         web.backgroundColor = .white
+        // What the system draws over the page's words, a selection and its handles, in the site's red. WebKit on iOS does
+        // not take the page's own colour for them.
+        web.tintColor = UIColor(Theme.red)
         web.scrollView.contentInsetAdjustmentBehavior = .never
         #if DEBUG
         web.isInspectable = true
@@ -633,6 +638,10 @@ struct SiteWebView: UIViewRepresentable {
             web.scrollView.scrollsToTop = true
             if bridge { web.scrollView.delegate = coordinator }
             coordinator.web = web
+            // Past the page's end the page's own colour shows: the site makes it pink during a pull (23 December 2026).
+            coordinator.paper = web.observe(\.underPageBackgroundColor) { [weak web] _, _ in
+                MainActor.assumeIsolated { web?.backgroundColor = web?.underPageBackgroundColor ?? .white }
+            }
             // Each file of this page the app serves is a sign the load is alive (step 6, F2): under a slow connection
             // WebKit's commit came 32 s after the app had served the page (run 49787082719), and the wait's timer must
             // not count that time as "nothing came".
@@ -751,8 +760,8 @@ struct SiteWebView: UIViewRepresentable {
 
     """
 
-    /// Links that only lead to the site's home, in its header, running head, top navigation, end links, footer or
-    /// navigation, hidden as the mock hides them (app.js injectReader): the app's own bar goes home.
+    /// Links that only lead to the site's home, in its header, running head, top navigation, footer or navigation, hidden
+    /// as the mock hides them (app.js injectReader): the app's own bar goes home. The words at the page's foot stay.
     static let chromeJS = """
     (function () {
       var home = /^\\/(index\\.html)?$/;
@@ -761,6 +770,9 @@ struct SiteWebView: UIViewRepresentable {
         var a = list[i], u;
         try { u = new URL(a.href); } catch (e) { continue; }
         if (u.host !== 'artificial-minds.org' || !home.test(u.pathname) || u.hash) continue;
+        // The page's last line: the words "Artificial Minds", beside "Share this article" and set the same, go home as
+        // on the website (the owner, 23 December 2026).
+        if (a.matches('.endlink > .am-logo') && a.parentElement.querySelector('.sp-endbtn')) continue;
         var par = a.parentElement, alone = par && par !== document.body && par.textContent.trim() === a.textContent.trim();
         var host = alone ? par : a;   // only the home link, not its whole line (sweep D-P03)
         if (alone || a.closest('.runhead, header, .topnav, .endlink, footer, nav, .masthead')) host.classList.add('am-hide');
@@ -790,6 +802,8 @@ struct SiteWebView: UIViewRepresentable {
         web.uiDelegate = nil
         web.scrollView.delegate = nil
         web.scrollView.scrollsToTop = false
+        coordinator.paper = nil
+        web.backgroundColor = .white
         // A web view whose load WebKit never started is not kept as a spare (step 7e): its page process may never answer.
         if coordinator.stalled { answered.remove(web); return }
         // Back to the spares when there is room, with a blank page of the site, so its process stays warm.
@@ -1001,6 +1015,9 @@ struct SiteWebView: UIViewRepresentable {
 
         init(parent: SiteWebView) { self.parent = parent }
 
+        /// Watches the colour behind the page.
+        var paper: NSKeyValueObservation?
+
         #if DEBUG
         /// Tests of a still page (SteadyWatch): on only with AM_STEADY.
         private var steady: SteadyWatch?
@@ -1129,6 +1146,8 @@ struct SiteWebView: UIViewRepresentable {
             switch type {
             case "book":
                 parent.onEvent(.book(body["open"] as? Bool == true))
+            case "far":
+                if let far = body["far"] as? Bool { parent.onEvent(.far(far)) }
             case "shareArticle":
                 if let r = body["rect"] as? [Double], r.count == 4 { sharePage(CGRect(x: r[0], y: r[1], width: r[2], height: r[3])) }
             case "ready":

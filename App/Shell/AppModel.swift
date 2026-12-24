@@ -126,6 +126,8 @@ final class AppModel {
     private func hostNewCover() {
         if !coverUp { coversOverSearch = showSearch && !showSettings && Self.searchHostsCovers }
     }
+    /// The Gallery stands more than one screen down (GalleryView notes it as it scrolls, ReadingBar reads it as the Menu opens).
+    @ObservationIgnored var galleryFarDown = false
     /// Paper over the tabs between a sheet going and a screen coming (R2-a-02).
     var curtain = false
     var showSettings = false

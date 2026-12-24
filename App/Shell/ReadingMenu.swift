@@ -54,12 +54,17 @@ struct ReadingBar: View {
     var openContents: (() -> Void)? = nil
     var piece: Piece? = nil
     var url: URL? = SiteURL.root
+    /// Over a page: the reader is more than one screen down an article. The Gallery is asked for on the tabs.
+    var farDown: () -> Bool = { false }
     @State private var menu = false
+    /// Top of page is offered: settled as the Menu opens.
+    @State private var top = false
     @State private var settings = false
     @State private var afterClose: (() -> Void)?
     @State private var searching = false
 
     var body: some View {
+        let offersTop = top      // read here, so that the sheet never opens with the answer of the time before
         HStack(spacing: 0) {
             if let back, arrow { BarBack(action: back) }
             BarLogo(label: back == nil ? Words.appName : Words.Tab.home, identifier: back == nil ? "bar-title" : "reader-home")
@@ -70,13 +75,12 @@ struct ReadingBar: View {
             else {
                 icon("am-search", Words.search) {
                     if back == nil { model.showSearch = true }
-                    else { searching = true; menu = true }
+                    else { openMenu(searching: true) }
                 }.keyboardShortcut("f", modifiers: .command)
             }
             // The website's share panel, on the tabs too: the website's front page has one.
             if let url { ShareIcon(piece: piece, url: url).frame(width: 44, height: 44) }
-            icon("am-menu", "Menu") { searching = false; menu = true }
-
+            icon("am-menu", "Menu") { openMenu(searching: false) }
         }
         .foregroundStyle(Theme.ink).buttonStyle(.plain)
         .padding(.leading, back == nil ? 16 : 2).padding(.trailing, 4)
@@ -87,7 +91,7 @@ struct ReadingBar: View {
             afterClose = nil
             next?()
         }) {
-            ReadingMenu(current: piece?.id, searching: searching, overReader: back != nil, submit: { query in
+            ReadingMenu(current: piece?.id, page: back == nil ? nil : url, searching: searching, overReader: back != nil, submit: { query in
                 afterClose = {
                     model.searchQuery = query
                     model.searchSubmitted = true
@@ -103,10 +107,11 @@ struct ReadingBar: View {
             }, settings: {
                 afterClose = { if back == nil { model.showSettings = true } else { settings = true } }
                 menu = false
-            }, toTop: {
+            }, toTop: offersTop ? {
                 afterClose = { ReaderTop.scroll() }
+                if back == nil { afterClose = { model.backToTop = BackToTop(tab: .gallery, count: model.backToTop.count + 1) } }
                 menu = false
-            }, contents: openContents.map { open in {
+            } : nil, contents: openContents.map { open in {
                 afterClose = open
                 menu = false
             } }, select: { destination in
@@ -128,6 +133,12 @@ struct ReadingBar: View {
             InkIcon(name, size: 20).frame(width: 44, height: 44).contentShape(Rectangle())
         }.accessibilityLabel(Text(label))
     }
+
+    private func openMenu(searching: Bool) {
+        self.searching = searching
+        top = back != nil ? farDown() : model.tab == .gallery && model.galleryFarDown
+        menu = true
+    }
 }
 
 /// The Menu, as the website's (the owner, 23 December 2026): Search with Close beside it, the rows of what can be done in the
@@ -136,12 +147,15 @@ private struct ReadingMenu: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     var current: String?
+    /// The address of the page under the Menu; none on the tabs.
+    var page: URL?
     var searching: Bool
     var overReader: Bool
     var submit: (String) -> Void
     var destination: (URL, String?, Bool) -> Void
     var settings: () -> Void
-    var toTop: () -> Void
+    /// On an article, an experiment or the Still Point collection, and there more than one screen down (the owner, 23 December 2026).
+    var toTop: (() -> Void)?
     /// None where the open page has no contents, and on the tabs.
     var contents: (() -> Void)?
     var select: (URL) -> Void
@@ -187,7 +201,7 @@ private struct ReadingMenu: View {
         let pages = shown.filter { $0.kind == .essay || $0.kind == .gallery }
         let filter = query.trimmingCharacters(in: .whitespacesAndNewlines)
         let about = "About Artificial Minds"
-        let showAbout = !filter.isEmpty && ReaderSearch.matches(about, query: filter)
+        let showAbout = !filter.isEmpty && !onAbout && ReaderSearch.matches(about, query: filter)
         return VStack(spacing: 0) {
             HStack {
                 InkIcon("am-search", size: 20)
@@ -239,15 +253,18 @@ private struct ReadingMenu: View {
     }
 
     private func openMap() { focus = false; map = true; query = "" }
-    private func openAbout() { select(SiteURL.root.appendingPathComponent("about/about.html")) }
+    private func openAbout() { select(Self.about) }
+    private static let about = SiteURL.root.appendingPathComponent("about/about.html")
+    /// No row leads to the page it is on. The site map has none of these rows: it takes their place in the Menu.
+    private var onAbout: Bool { page.map(SiteURL.key) == SiteURL.key(Self.about) }
 
     /// What can be done, in the website's order, with Settings, which the app has of its own, at the end.
     private func actions(_ rem: CGFloat) -> some View {
         VStack(spacing: 0) {
-            if overReader { action("am-back-short", Words.topOfPage, id: "menu-top", rem, first: true, turned: 90, toTop) }
-            if let contents { action("am-contents", Words.contents, id: "menu-contents", rem, contents) }
-            action("am-site-map", "Full site map", id: "menu-map", rem, first: !overReader, openMap)
-            action("am-about", "About Artificial Minds", id: "menu-about", rem, openAbout)
+            if let toTop { action("am-back-short", Words.topOfPage, id: "menu-top", rem, first: true, turned: 90, toTop) }
+            if let contents { action("am-contents", Words.contents, id: "menu-contents", rem, first: toTop == nil, contents) }
+            action("am-site-map", "Full site map", id: "menu-map", rem, first: toTop == nil && contents == nil, openMap)
+            if !onAbout { action("am-about", "About Artificial Minds", id: "menu-about", rem, openAbout) }
             action("am-settings", Words.settings, id: "menu-settings", rem, last: true, settings)
         }.padding(.top, 0.2 * rem)
     }

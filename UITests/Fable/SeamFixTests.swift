@@ -436,7 +436,7 @@ final class SeamFixTests: XCTestCase {
         menu()
         shot("8-menu-largest")
         let row = app.buttons["tile-6b"].firstMatch
-        XCTAssertTrue(app.buttons["menu-top"].firstMatch.isHittable)
+        XCTAssertTrue(app.buttons["menu-contents"].firstMatch.isHittable)
         app.bringMenuRow(row)
         let l = menuList
         // The card's drawing stands over its title: the title is brought to the middle of the list.

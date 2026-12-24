@@ -31,6 +31,38 @@ final class ReadingTests: FingerCase {
         XCTAssertFalse(next.isEmpty, "links to other essays stand on the screen under Continue reading")
     }
 
+    /// The words "Artificial Minds" at an essay's end stand beside "Share this article", with room for a finger, and go Home as
+    /// the logo does: with every card closed.
+    func testTheWordsAtTheFootGoHome() {
+        launch()
+        let essay = Essay.finch
+        let card = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'band-' AND label == %@", essay.title)).firstMatch
+        bring(card, "the card of \(essay.title)")
+        tap(card, "the card of \(essay.title)")
+        let read = app.buttons.matching(NSPredicate(format: "identifier == 'open-card-read' AND label CONTAINS %@", essay.title)).firstMatch
+        appears(read, "the open card's Read")
+        bring(read, "the open card's Read")
+        tap(read, "the open card's Read")
+        pageShown(essay)
+        goToChapter("the-story-was-a-transformer-acted-out-in-a-country-house")
+        let share = app.pageShare
+        bring(share, "Share this article at the essay's end")
+        // Its name for VoiceOver is the website's: "Artificial Minds, the main site".
+        let words = app.webViews.links.matching(NSPredicate(format: "label BEGINSWITH 'Artificial Minds'")).firstMatch
+        appears(words, "the words Artificial Minds at the essay's end")
+        bring(words, "the words Artificial Minds at the essay's end")
+        let w = atRest(words), s = atRest(share)
+        say("the words \(w), Share \(s)")
+        XCTAssertGreaterThanOrEqual(w.height, 43.5, "a finger has room on the words")
+        XCTAssertEqual(w.midY, s.midY, accuracy: 3, "the words stand on the line of Share this article")
+        XCTAssertLessThan(w.maxX, s.minX, "the words stand at the left, Share at the right")
+        tap(words, "the words Artificial Minds")
+        goes(app.readerLogo, "the essay, after a tap on the words")
+        XCTAssertTrue(tab("Home").isSelected, "Home is shown")
+        until("Home's first card is on the screen") { isInReach(any("band-1")) }
+        XCTAssertFalse(read.exists, "every card is closed")
+    }
+
     /// The app is quit in the middle of an essay and comes back to the same essay at the same place, in the text size the
     /// reader chose. The reader stands in a paragraph that is longer than a phone's screen, so no line starts in sight.
     func testAQuitKeepsThePlaceAndTheTextSize() {

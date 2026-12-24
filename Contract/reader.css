@@ -85,7 +85,7 @@ html, body { overflow-x: clip !important; }
 .modal .modal-dialog { max-height: 100% !important; }
 
 /* The page ends as on the site: its Continue reading cards, then its line with "Share this article" at the right end.
-   The logo at the left of that line goes home, which the app's bar does, so it is not shown (SiteWebView.chromeJS).
+   The words "Artificial Minds" at the left of that line go home, as the logo in the app's bar does (the owner, 23 December 2026).
    The site sets the cards in pixels, by its own letter size: 19, 17.5 or 17 by the window. In the app they follow the
    page's own size, which is that one times the reader's, so the cards and the line under them stay alike. */
 .cr.cr.cr.cr { --u: 1rem; }
@@ -94,7 +94,6 @@ html, body { overflow-x: clip !important; }
   html[data-am-large] .cr.cr.cr.cr .cr-list a { flex-wrap: wrap; row-gap: calc(var(--u) * .4); }
   html[data-am-large] .cr.cr.cr.cr .cr-list a > span:last-child { min-width: min(100%, calc(var(--u) * 8)); }
 }
-.sp-end { margin-left: auto !important; }
 /* One style for the dates on the cards and for "Load more", which has no size of its own (the owner, 23 December 2026);
    the site's "Share this article" under them is set the same. */
 .cr.cr.cr.cr :is(.cr-when, .cr-load) {

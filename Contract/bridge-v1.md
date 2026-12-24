@@ -7,6 +7,7 @@ as the technical design's section 4 lists them, as built in sitting 1. Every mes
 Page to app: `ready` (piece, exp, headings [{id, text, level}], markers {end, siteChrome, interactive}),
 `place` (key, path, quote, headingId, fraction, progress, inBack, optional canonFilter and canonBook),
 `restoredPosition` (headingId, progress), `bars` (dir up or down, top, end; or tap),
+`far` (far: more than one screen down the page or an open Canon book; sent when it changes),
 `note` (heading, items, links), `picture` (src, alt, width, height, rect), `selection` (quote up to 300
 characters, fragment), `layout` (height), `error` (message, source), `key` (key: "escape", for Escape or
 Command-[ pressed while the page holds the keys; the app goes back).

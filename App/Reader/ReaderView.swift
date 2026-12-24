@@ -56,6 +56,8 @@ struct ReaderView: View {
     /// room at the top stays, so the page never moves when it does.
     @State private var barsShown = true
     @State private var barHeight: CGFloat = 0
+    /// The reader is more than one screen down the page: the Menu offers Top of page.
+    @State private var farDown = false
     @State private var toTop = 0
     @State private var readerID = UUID()
     @State private var progress: Double = 0
@@ -174,7 +176,9 @@ struct ReaderView: View {
         // touch through to the page.
         return ReadingBar(back: { back() }, arrow: bookOpen || (behind ?? model.behindIsNotHome(target)), contents: action,
                           openContents: hasContents ? { if !(columnFits && columnOpen) { toggleContents() } } : nil,
-                          piece: piece, url: target.withdrawn ? nil : pageURL)
+                          piece: piece, url: target.withdrawn ? nil : pageURL,
+                          // An article alone: not About or the privacy policy.
+                          farDown: { piece != nil && farDown })
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { h in
                 if abs(h - barHeight) > 0.5 { barHeight = h }
             }
@@ -727,6 +731,7 @@ struct ReaderView: View {
             bookOpen = open
             if open { showBar(true) }
         case .bars(let up): showBar(up)
+        case .far(let far): farDown = far
         case .clock: goToTop()
         case .note(let t): note = t
         case .picture(let src):
@@ -734,6 +739,8 @@ struct ReaderView: View {
                 model.go(.picture(id: id))
             }
         case .selection: break
+        // The words at the page's foot, or any link to the site's front page: as the logo in the bar.
+        case .navigate(.home): model.goHome()
         case .navigate(let route): model.nextReaderAtTop = true; model.go(route); model.nextReaderAtTop = false
         }
     }
