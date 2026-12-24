@@ -89,15 +89,22 @@ extension FingerCase {
 
     /// One drag that rests at first (`rest`, in seconds), moves, and stops before the finger lifts, so the list does not
     /// glide. Negative: reading on. It starts at `from`, or low (or high) in `part`, right of the middle.
+    /// A pull down starts under the place of the app's bar, also while the bar is away (`barFoot`).
     func drag(_ dy: CGFloat, in part: CGRect? = nil, from: CGPoint? = nil, x: CGFloat? = nil, rest: Double = 0.05,
               speed: CGFloat = 900, hold: Double = 0.25) {
         let a = part ?? readable
-        let d = max(20 - a.height, min(a.height - 20, dy))
+        let high = a.maxY > barFoot + 200 ? max(a.minY + 10, barFoot + 10) : a.minY + 10
+        let d = max(20 - a.height, min(from == nil ? a.maxY - 10 - high : a.height - 20, dy))
         let low = min(a.maxY - 10, window.height * 0.9)      // never from the screen's foot, where the system listens
-        let start = from ?? CGPoint(x: x ?? a.minX + a.width * 0.62, y: d < 0 ? low : a.minY + 10)
+        let start = from ?? CGPoint(x: x ?? a.minX + a.width * 0.62, y: d < 0 ? low : high)
         at(start).press(forDuration: rest, thenDragTo: at(CGPoint(x: start.x, y: start.y + d)),
                         withVelocity: XCUIGestureVelocity(speed), thenHoldForDuration: hold)
     }
+
+    /// Where the reader's bar ends when it is there. The bar goes away as the page is read and leaves its room to the page,
+    /// and still a finger that went down there moved nothing: `bring` pulled four times from 34 points and gave up, on an
+    /// iPhone SE, once in some six runs (24 December 2026).
+    private var barFoot: CGFloat { window.minY + (isPad ? 86 : window.height < 700 ? 68 : 116) }
 
     /// A flick: quick, with no stop at its end, so the list glides on.
     func flick(down: Bool = true, in part: CGRect? = nil, x: CGFloat? = nil) {
