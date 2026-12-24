@@ -210,7 +210,7 @@ final class VisitCountTests: XCTestCase {
         XCTAssertFalse(h.contains("count.js served: 0 "), "count.js came from the app's copy: \(h)")
         XCTAssertTrue(h.contains("mode: dryRun"), h)
 
-        // 2. A link in the essay to another essay: Read next at the end. The next reader is pushed.
+        // 2. A link in the essay to another essay: Continue reading at the end. The next reader is pushed.
         let (recommendation, lawPage) = link("Can Artificial Minds Feel")
         var pushed = false
         if scrollIntoView(recommendation, in: lawPage) {

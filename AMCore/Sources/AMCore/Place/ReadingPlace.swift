@@ -332,7 +332,7 @@ public struct PlaceBook: Codable, Sendable, Equatable {
     public struct Strip: Sendable, Equatable {
         public var piece: Piece
         public var progress: Double
-        /// Not opened yet: the strip says Read next.
+        /// Not opened yet: the strip offers it.
         public var isNext: Bool
     }
 

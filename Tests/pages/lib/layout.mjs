@@ -19,7 +19,7 @@ export async function layout(check, plan, { root, out, only }) {
   const pages = only ? s.pages.filter((p) => only.includes(p.id)) : s.pages;
   if (only && pages.length !== only.length) throw new Error('--pages names a page that is not in the bundle. It has: ' + s.pages.map((p) => p.id).join(', '));
   // The app's layer is read before the browser starts: if a part of it cannot be found, the check says so once.
-  for (const p of pages) p.kind === 'experiment' ? s.layer.experiment : (s.layer.essay, s.layer.next);
+  for (const p of pages) p.kind === 'experiment' ? s.layer.experiment : s.layer.essay;
   // The longest pages first, so that no worker is left alone with one at the end.
   const weight = (p) => fs.statSync(path.join(root, s.files[p.url])).size;
   const jobs = [...pages].sort((a, b) => weight(b) - weight(a)).flatMap((page) => windows.map((window) => ({ page, window })));

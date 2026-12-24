@@ -528,7 +528,7 @@ final class DeepWordsTests: XCTestCase {
                    Words.settings, Words.galleryName, Words.todaysPicture, Words.todaysPictureDescription, Words.fromTheEssay,
                    Words.fiveExperiments, Words.experiment, Words.offlineLine, Words.needsConnection, Words.didNotLoad,
                    Words.tryAgain, Words.firstVisitNeedsConnection, Words.essayWithdrawn, Words.pageWithdrawn, Words.keepForOffline,
-                   Words.keepEssays, Words.keepGallery, Words.keep, Words.stop, Words.remove, Words.deviceFull, Words.savedToPhotos,
+                   Words.shareArticle, Words.sharePage, Words.keepGallery, Words.keep, Words.stop, Words.remove, Words.deviceFull, Words.savedToPhotos,
                    Words.alreadySaved, Words.saveAgain, Words.photosNotAllowed, Words.notSaved, Words.cancel, Words.ok,
                    Words.openInSafari, Words.sendMessage, Words.privacyPolicy, Words.about, MessageCheck.couldNotSend, MessageCheck.thanks]
         for w in all {

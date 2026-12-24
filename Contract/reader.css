@@ -21,9 +21,9 @@ html[data-am-paused] *, html[data-am-paused] *::before, html[data-am-paused] *::
 /* Hidden from the first frame, not only once tidyTop has run: a long page can draw before it is parsed (tester
    B-31: one frame of "\2190 ARTIFICIAL MINDS" over a white gap). tidyTop still moves the line it holds. */
 .runhead, nav.topnav, p.backnav { display: none !important; }
-/* The site's own bar, menu and Continue reading (its pages of 22 December 2026): the app has its own bar, its own menu
-   and its own Read next. With the band gone, nothing on the page leaves room for it. */
-.am-band, #am-mini, nav.cr { display: none !important; }
+/* The site's own bar and menu (its pages of 22 December 2026): the app has its own. With the band gone, nothing on the
+   page leaves room for it. */
+.am-band, #am-mini { display: none !important; }
 html { --am-band: 0px !important; }
 /* The Canon's ranking table stacks into cards in a narrow box, and a little above that width it is wider than the screen
    (an iPad beside Contents at 110 percent). It scrolls inside its box there, as it did on the site before. */
@@ -82,24 +82,41 @@ html, body { overflow-x: clip !important; }
 .modal { padding-bottom: calc(1.2rem + var(--am-bottom, 0px)) !important; }
 .modal .modal-dialog { max-height: 100% !important; }
 
-/* The reader owns these controls. Keep the page's fonts, paper and inks. */
-/* On the essay's text column: reader.js alignEnding measures it and sets the left edge and the width. */
-#am-ending {
-  grid-column: 1 / -1; box-sizing: border-box; width: 100%; max-width: 100%;
-  margin-inline: 0; padding-inline: 0; text-align: left;
+/* The page ends as on the site: its Continue reading cards, then its line with "Share this article" at the right end.
+   The logo at the left of that line goes home, which the app's bar does, so it is not shown (SiteWebView.chromeJS).
+   The site sets the cards in pixels, by its own letter size: 19, 17.5 or 17 by the window. In the app they follow the
+   page's own size, which is that one times the reader's, so the cards and the line under them stay alike. */
+.cr.cr.cr.cr { --u: 1rem; }
+/* Much larger: the words go under the drawing before a word would break. */
+@media (max-width: 560px) {
+  html[data-am-large] .cr.cr.cr.cr .cr-list a { flex-wrap: wrap; row-gap: calc(var(--u) * .4); }
+  html[data-am-large] .cr.cr.cr.cr .cr-list a > span:last-child { min-width: min(100%, calc(var(--u) * 8)); }
 }
-#am-ending { margin-block: 2rem; padding-bottom: var(--am-bottom, 0px); }
-#am-ending a, #am-ending button {
-  box-sizing: border-box; width: 100%; min-height: 44px; padding: .75rem 0;
-  color: inherit; background: transparent; text-align: left; font: inherit;
-  border: 0; border-top: 1px solid var(--frame, #ddd); cursor: pointer;
+.sp-end { margin-left: auto !important; }
+/* One style for the dates on the cards and for "Load more", which has no size of its own (the owner, 23 December 2026);
+   the site's "Share this article" under them is set the same. */
+.cr.cr.cr.cr :is(.cr-when, .cr-load) {
+  font-family: inherit; font-weight: 400; font-style: normal; font-size: calc(var(--u) * .82); line-height: 1.35;
+  font-variant-caps: small-caps; letter-spacing: .06em; color: var(--grey);
 }
-#am-ending a { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
-#am-ending a img { width: 26%; height: 4.8rem; object-fit: contain; margin: 0; }
-/* "Share this article": the site's share icon and the words, on the rows' line. */
-/* Some pages space out the letters of every button and round its corners. */
-#am-ending button.am-share { display: flex; align-items: center; gap: .9rem; letter-spacing: inherit; text-transform: none; border-radius: 0; box-shadow: none; }
-#am-ending button.am-share img { width: 1.25rem; height: 1.25rem; margin: 0; flex: none; }
+/* "Load more": its words, and a chevron that opens downward, right under the cards. A finger has 44 points. */
+.cr.cr.cr.cr .cr-load {
+  display: flex; align-items: center; justify-content: center; gap: .4em; min-height: 44px; margin: 0 auto; padding: 0 1.2em; text-decoration: none;
+}
+/* The site draws its own chevron since the evening of 23 December; the pages in the app until then have none. */
+.cr.cr.cr.cr .cr-load:not(:has(svg))::after {
+  content: ""; flex: none; width: .75em; height: .75em; background: currentColor; transition: transform .16s ease;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 9 12 15.5 18.5 9'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.cr.cr.cr.cr .cr-load:active { color: #111111; }
+.cr.cr.cr.cr .cr-load:active::after { transform: translateY(2px); }
+.cr.cr.cr.cr.is-open .cr-load { display: none; }
+/* The website lifts a card under a mouse. A finger that scrolls the page over a card left it lifted. */
+@media (hover: none) {
+  .cr.cr.cr.cr li a:hover { transform: none; }
+  .cr.cr.cr.cr li a:hover:not(:focus-visible) { border-color: var(--cline); box-shadow: none; }
+}
+
 #modal.am-book.open { padding: 0 !important; background: var(--paper, white); }
 #modal.am-book .modal-dialog { width: 100%; max-width: none; height: 100%; border: none; box-shadow: none; }
 #modal.am-book .modal-grid { max-width: 44rem; margin: auto; padding-bottom: calc(2rem + var(--am-bottom, 0px)); }

@@ -340,7 +340,7 @@ final class SeamFixTests: XCTestCase {
 
     private var more: XCUIElement { app.buttons["More options"].firstMatch }
 
-    func test5ExperimentShareIsTheSharedMenu() {
+    func test5ExperimentShareIsTheSharedPanel() {
         open(mirror)
         let share = app.buttons["Share"].firstMatch
         share.tap()
@@ -355,18 +355,16 @@ final class SeamFixTests: XCTestCase {
         let told = app.staticTexts["experiment-trace-tail"].firstMatch.label.components(separatedBy: "\n").last { $0.contains("share opens") } ?? ""
         say("LinkedIn: \(told)")
         XCTAssertTrue(told.hasSuffix("share-offsite/?url=https://artificial-minds.org/" + mirror), told)
-        share.tap()
-        XCTAssertTrue(app.buttons["Copy link"].firstMatch.waitForExistence(timeout: 5))
         app.buttons["Copy link"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["Link copied"].firstMatch.waitForExistence(timeout: 1.9), "it says so and stays")
-        XCTAssertTrue(app.buttons["Copy link"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Link copied"].firstMatch.waitForExistence(timeout: 1.9), "it says so and stays")
+        XCTAssertTrue(app.staticTexts["Link copied"].firstMatch.waitForNonExistence(timeout: 7))
         more.tap()
         let sheet = app.descendants(matching: .any).matching(NSPredicate(format: "identifier == 'ActivityListView' OR label == 'Add to Reading List' OR label == 'Reminders'")).firstMatch
         XCTAssertTrue(sheet.waitForExistence(timeout: 40), "More options is the system's sheet")
         shot("5-experiment-more")
     }
 
-    func test6EdgeSwipeWithTheShareMenuUp() {
+    func test6EdgeSwipeWithTheSharePanelUp() {
         for path in [law, mirror] {
             open(path)
             for x in [4, 22] as [CGFloat] {
@@ -378,8 +376,8 @@ final class SeamFixTests: XCTestCase {
                 shot("6-after-swipe-\(path == law ? "article" : "experiment")-\(Int(x))")
                 let stays = app.readerLogo.exists && app.webViews.count > 0
                 say("\(path) from \(Int(x)): the page \(stays ? "stays" : "LEFT"), menu \(more.exists)")
-                XCTAssertTrue(stays, "\(path): the swipe closes the menu alone")
-                if more.exists { pt(W.width * 0.04, W.height * 0.85).tap(); sleep(1) }
+                XCTAssertTrue(stays, "\(path): the swipe leaves the page")
+                if more.exists { pt(W.width * 0.04, 60).tap(); sleep(1) }
                 XCTAssertFalse(more.exists)
             }
             guard app.readerLogo.exists else { continue }
