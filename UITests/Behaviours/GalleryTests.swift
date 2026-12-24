@@ -180,7 +180,14 @@ final class GalleryTests: FingerCase {
                 let now = points(part, in: shot)
                 var xs: [Int] = [], ys: [Int] = []
                 for (y, row) in now.enumerated() { for (x, p) in row.enumerated() where abs(Int(p) - Int(rest[y][x])) > 40 { xs.append(x); ys.append(y) } }
-                guard xs.count > 30, xs.count < 600, let a = xs.min(), let b = xs.max(), CGFloat(b - a) < part.width * 0.8, CGFloat(b - a) > part.width * 0.2, let c = ys.min(), let d = ys.max() else { return nil }
+                guard xs.count > 30, xs.count < 600, let a = xs.min(), let b = xs.max(), let c = ys.min(), let d = ys.max(), b - a > 60, d - c > 60 else { return nil }
+                // All of it at the four corners of its own box, and something at each: the end of the zoom itself is not that.
+                var at = Set<Int>()
+                for (x, y) in zip(xs, ys) {
+                    guard min(x - a, b - x) < 14, min(y - c, d - y) < 14 else { return nil }
+                    at.insert((x - a < 14 ? 0 : 1) + (y - c < 14 ? 0 : 2))
+                }
+                guard at.count == 4 else { return nil }
                 return CGRect(x: part.minX + CGFloat(a), y: part.minY + CGFloat(c), width: CGFloat(b - a + 1), height: CGFloat(d - c + 1))
             }
             say("\(still ? "still" : "moving"): corners in \(boxes.count) of \(film.count) pictures: \(boxes)")
