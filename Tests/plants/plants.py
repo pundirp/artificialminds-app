@@ -77,6 +77,11 @@ plant("extra-large-breaks-a-row", "layout-text-sizes", "At Extra large a row of 
       says="about")
 plant("progress-runs-backwards", "unit-logic", "Continue reading counts what is left as what is read",
       ("AMCore/Sources/AMCore/Place/ReadingPlace.swift", "min(1, max(0, progress))", "min(1, max(0, 1 - progress))"), says="failed", needs="swift")
+plant("widget-picture-too-large", "unit-logic", "The widget hands the system a picture of 700 pixels again, and iPhone SE shows a grey square: found on 24 December",
+      ("AMCore/Sources/AMCore/Today/WidgetPicture.swift", "return max(1, Int(min(long, side)))", "return max(1, Int(min(long, 700)))"), says="failed", needs="swift")
+plant("widget-week-keeps-a-bad-picture", "unit-logic", "One picture that the system refuses empties the widget for the whole week",
+      ("AMCore/Sources/AMCore/Today/WidgetPicture.swift", "if let r = read(day), isAccepted(pixelWidth: r.width, pixelHeight: r.height, boxWidth: boxWidth, boxHeight: boxHeight) {",
+       "if let r = read(day) {"), says="failed", needs="swift")
 plant("search-forgets-stems", "unit-search", "Search finds only the exact word",
       ("AMCore/Sources/AMCore/Search/SearchEngine.swift", "for y in stemOf[x].flatMap({ group[$0] }) ?? [] { add(y, wt) }", "for y in [x] { add(y, wt) }"),
       says="failed", needs="swift")

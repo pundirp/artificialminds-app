@@ -6,6 +6,8 @@ import AMCore
 /// three sizes it offers, on a home-screen grey, from what the app keeps. The simulator cannot be made to place a
 /// widget on its home screen from a test, so this is the nearest picture of the widget CI can take (NOTES, sitting 4).
 struct WidgetPreview: View {
+    /// One picture is read for all three sizes: the large one's.
+    private static let large = CGSize(width: 364, height: 382)
     @Environment(AppModel.self) private var model
     @State private var entry: TodayEntry?
     @State private var bundleOnly = "not read"
@@ -46,17 +48,17 @@ struct WidgetPreview: View {
         .task {
             let empty = FileManager.default.temporaryDirectory.appendingPathComponent("widget-empty-\(UUID().uuidString)")
             WidgetData.supportOverride = empty
-            if let e = WidgetData.entries(count: 1).first {
+            if let e = WidgetData.entries(count: 1, box: Self.large).first {
                 bundleOnly = e.image != nil ? "picture \(e.title)" : "no picture"
                 bundleEntry = e
             } else { bundleOnly = "no entry" }
             WidgetData.supportOverride = AppPaths.support
             // The picture may not be kept yet on a fresh simulator: wait for the app's keeping to bring it.
             for _ in 0..<40 {
-                if let e = WidgetData.entries(count: 1).first, e.image != nil { entry = e; return }
+                if let e = WidgetData.entries(count: 1, box: Self.large).first, e.image != nil { entry = e; return }
                 try? await Task.sleep(for: .milliseconds(500))
             }
-            entry = WidgetData.entries(count: 1).first ?? .placeholder
+            entry = WidgetData.entries(count: 1, box: Self.large).first ?? .placeholder
         }
     }
 
