@@ -16,7 +16,7 @@ final class IconMotionTests: FingerCase {
 
     /// The icons that moved, in their order, with the pictures drawn of each. To be read on the tabs, with nothing over them.
     private func moved() -> [(icon: String, pictures: Int)] {
-        sleep(1)
+        sleep(2)
         let told = any("app-trace-icons")
         guard told.exists else { return [] }
         return told.label.components(separatedBy: ", ").compactMap {

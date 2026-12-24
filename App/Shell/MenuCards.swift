@@ -21,7 +21,7 @@ struct MenuCards: View {
     @AccessibilityFocusState private var spoken: String?
     /// Where Load more stood: its point still presses down there for a moment while the new cards come in.
     @State private var foot: CGFloat = 0
-    @State private var pressing: Date?
+    @State private var pressing: InkRun?
 
     var body: some View {
         let look = MenuCardLook(width: width, size: size, titles: pages.map(\.title))
@@ -49,9 +49,9 @@ struct MenuCards: View {
                     drag.tap {
                         all = true
                         if !InkPlay.still {
-                            pressing = Date()
-                            InkPlay.note(InkMotion.down.rawValue, InkMotion.down.milliseconds)
-                            DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(InkMotion.down.milliseconds)) { pressing = nil }
+                            let run = InkRun(InkMotion.down.rawValue, InkMotion.down.milliseconds)
+                            pressing = run
+                            run.atItsEnd { pressing = nil }
                         }
                         // VoiceOver goes on at the first new card, as the website's focus does.
                         let new = pages.indices.first { !first.contains($0) }.map { pages[$0].id }
@@ -61,7 +61,7 @@ struct MenuCards: View {
             }
         }
         .overlay(alignment: .top) {
-            if let pressing { LoadMore.Pressing(rem: look.rem, began: pressing).offset(y: foot) }
+            if let pressing { LoadMore.Pressing(rem: look.rem, run: pressing).offset(y: foot) }
         }
     }
 
@@ -141,11 +141,11 @@ private struct LoadMore: View {
     /// are there already and take every tap.
     struct Pressing: View {
         var rem: CGFloat
-        var began: Date
+        var run: InkRun
         var body: some View {
             TimelineView(.animation) { now in
                 Button {} label: { Text(Words.loadMore) }
-                    .buttonStyle(Look(letter: rem * 0.82, moment: now.date.timeIntervalSince(began) * 1000 / Double(InkMotion.down.milliseconds)))
+                    .buttonStyle(Look(letter: rem * 0.82, moment: run.part(now.date)))
             }
             .frame(maxWidth: .infinity)
             .allowsHitTesting(false).accessibilityHidden(true)

@@ -1,2 +1,0 @@
-# run 1
-se | ui | iPhone SE (3rd generation) | IconMotionTests

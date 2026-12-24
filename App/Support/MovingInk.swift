@@ -8,15 +8,15 @@ struct MovingInk: View {
     var name: String
     var size: CGFloat = 24
     var plays: Int
-    @State private var began: Date?
+    @State private var run: InkRun?
 
     init(_ name: String, size: CGFloat = 24, plays: Int) { self.name = name; self.size = size; self.plays = plays }
 
     var body: some View {
         ZStack {
-            if let began, let motion = InkMotion(rawValue: name) {
+            if let run, let motion = InkMotion(rawValue: name) {
                 TimelineView(.animation) { now in
-                    Image(uiImage: InkPlay.picture(motion, at: now.date.timeIntervalSince(began) * 1000 / Double(motion.milliseconds), size: size))
+                    Image(uiImage: InkPlay.picture(motion, at: run.part(now.date), size: size))
                         .renderingMode(.template)
                         .frame(width: size, height: size)
                         .accessibilityHidden(true)
@@ -28,10 +28,35 @@ struct MovingInk: View {
         .transaction { $0.animation = nil }          // the two drawings never fade into each other
         .onChange(of: plays) {
             guard let motion = InkMotion(rawValue: name), !InkPlay.still else { return }
-            let start = Date()
-            began = start
-            InkPlay.note(motion.rawValue, motion.milliseconds)
-            DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(motion.milliseconds)) { if began == start { began = nil } }
+            let now = InkRun(motion.rawValue, motion.milliseconds)
+            run = now
+            now.atItsEnd { if run === now { run = nil } }
+        }
+    }
+}
+
+/// One motion under way. Its clock starts with its first picture: when the tap keeps the app busy for a moment, as when it
+/// opens an article, the motion begins after that and loses nothing.
+@MainActor
+final class InkRun {
+    private let seconds: Double
+    private var first: Date?
+
+    init(_ name: String, _ milliseconds: Int) {
+        seconds = Double(milliseconds) / 1000
+        InkPlay.note(name, milliseconds)
+    }
+
+    /// How much of the motion has passed, from 0 to 1.
+    func part(_ now: Date) -> Double {
+        if first == nil { first = now }
+        return now.timeIntervalSince(first ?? now) / seconds
+    }
+
+    func atItsEnd(_ done: @escaping @MainActor () -> Void) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + seconds) { [self] in
+            let left = first.map { seconds - Date().timeIntervalSince($0) } ?? 0
+            if left > 0.005 { DispatchQueue.main.asyncAfter(deadline: .now() + left, execute: done) } else { done() }
         }
     }
 }
@@ -81,10 +106,15 @@ enum InkPlay {
 
     // UI tests only: which motions began and how many pictures each has drawn (RootView shows it to them).
     static var drawn = 0
+    private static var noted: (name: String, at: CFTimeInterval) = ("", 0)
     static func note(_ name: String, _ milliseconds: Int) {
         guard AppModel.uiTesting else { return }
+        // A view that SwiftUI holds twice, to measure it, is one icon on the screen.
+        let now = CACurrentMediaTime(), again = noted.name == name && now - noted.at < 0.1
+        noted = (name, now)
+        if again { return }
         let before = drawn
-        DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(milliseconds + 100)) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(milliseconds + 500)) {
             InkRecord.shared.played.append("\(name) \(drawn - before) pictures")
         }
     }
@@ -156,14 +186,15 @@ final class TabInk {
 struct LensIcon: View {
     var size: CGFloat = 20
     var plays: Int
-    @State private var began: Date?
+    @State private var run: InkRun?
 
     var body: some View {
         InkIcon("am-search", size: size).foregroundStyle(Theme.grey)
             .overlay {
-                if let began {
+                if let run {
                     TimelineView(.animation) { now in
-                        let p = LensGlance.pupil(at: now.date.timeIntervalSince(began) * 1000 / Double(LensGlance.milliseconds)), k = size / 128
+                        let p = LensGlance.pupil(at: run.part(now.date)), k = size / 128
+                        let _ = InkPlay.drawn += 1
                         // The glass is a ring of radius 38 around (53, 54) in the drawing's square.
                         Circle().fill(Theme.red).frame(width: 22.8 * k, height: 22.8 * k)
                             .position(x: (53 + 38 * p.x) * k, y: 54 * k).opacity(p.clear)
@@ -173,10 +204,9 @@ struct LensIcon: View {
             .accessibilityHidden(true)
             .onChange(of: plays) {
                 guard !InkPlay.still else { return }
-                let start = Date()
-                began = start
-                InkPlay.note("lens", LensGlance.milliseconds)
-                DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(LensGlance.milliseconds)) { if began == start { began = nil } }
+                let now = InkRun("lens", LensGlance.milliseconds)
+                run = now
+                now.atItsEnd { if run === now { run = nil } }
             }
     }
 }
