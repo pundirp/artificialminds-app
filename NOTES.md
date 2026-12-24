@@ -1104,3 +1104,17 @@ stems of `Starter/search-index.json`, the Still Point page and introduction, and
 other bundled pages are still those of site commit 7ccaaff, so `Starter/search-index.json` is not the site's file byte
 for byte until the next full refresh. `tools/bundle-files.py` leaves files behind that its manifest no longer names;
 delete them after a swap.
+
+## The pages of 23 December 2026 (site commit f03c21b)
+
+A full refresh in the order above: every bundled page and file and the search index are the site's, byte for byte.
+- The site's pages now use `body::before` for the white paper behind them. `Contract/reader.css` made the room under the
+  app's bar with the same `body::before`, so every essay would have begun behind the bar. The room is padding on `html` now,
+  and `reader.js` (`postHead`) reads it there. `layout-widths` and three screen tests in `ReadingTests` watch the titles; two of them, over every essay, belong to the full run.
+- The essay on feeling draws its Figures 1 to 5 as SVG (`svg.ff`) and sizes their lettering by a width of their own.
+  `reader.css` keeps that width at a larger text size; `layout-widths` compares the lettering with the caption.
+- When a picture's words change on the site, `tools/gallery-from-site.py` stops. Copy the words from `data.js` into the
+  picture's record in `Starter/app.json` after `bundle-pages.py` has ended, since that tool writes the file too.
+- `Website/apple-app-site-association` is the site's own copy now.
+- `link-drift` still lists the menu drawings, on purpose: the app asks for them by the piece's id, the site names them by number.
+- `Testing/bad-gallery/server.py` is the test site of `GalleryFailureTests`.

@@ -48,6 +48,7 @@ export async function open(browser, s, target, size, factor, motion = 'reduce') 
     reducedMotion: motion, colorScheme: 'light', serviceWorkers: 'block' });
   await context.route('**/*', async (route) => {
     const url = new URL(route.request().url());
+    if (url.protocol === 'blob:') return route.continue();     // a picture the page itself made, no file of the site
     if (url.origin !== SITE) return route.abort();     // the app's rule list refuses every other host too
     const font = fontFile(url.pathname);
     if (font) return route.fulfill({ status: 200, contentType: MIME.woff2, body: fs.readFileSync(font) });
