@@ -114,15 +114,16 @@ export class Walk {
     if (r.lay > lay && kind !== 'link') { this.openers = (this.openers || new Set()).add(name); return; }        // what it opened is looked at first
     if (!did.length && kind === 'thing' && c.cls !== 'card') { await this.around(c, name); }
     // Pressed again while something new comes: a sequence is walked to its end. A switch is pressed twice.
+    const bald = (l) => l.join('\n').replace(/\[\d+ letters, \w+\]/g, '').replace(/\d+/g, '0'), said = ['', bald(r.lines)];
     const signs = [before, r.sign]; this.seenSigns.add(before).add(r.sign);
     for (let k = 2; did.length && k <= SEVERAL; k++) {
       const s = await this.in((n) => siteEyes.spot(n), c.n);
       if (s.x === undefined || (await this.in((n) => siteEyes.describe(n)?.disabled, c.n))) break;
       const again = await this.press(c.n, `${name}, pressed ${k} times`, { by: c });
       if (again.over) break;
-      const novel = !this.seenSigns.has(again.sign); this.seenSigns.add(again.sign); signs.push(again.sign);
+      const novel = !this.seenSigns.has(again.sign); this.seenSigns.add(again.sign); signs.push(again.sign); said.push(bald(again.lines));
       this.last = [name, k];
-      if (again.lines[0] === 'nothing changes' || k === 2 && again.sign === signs[0] || k >= 4 && !novel) break;
+      if (again.lines[0] === 'nothing changes' || k === 2 && again.sign === signs[0] || k >= 4 && (!novel || said[k] === said[k - 2])) break;
     }
   }
   over(c, why, final = false) { this.missed.set(c.name, why); if (final) this.done.set(c.name, false); return 'over'; }
@@ -206,6 +207,7 @@ export class Walk {
     await this.pointing();
     await this.keys();
     await this.pairs();
+    if ([...this.info.keys()].some((x) => !this.done.has(x) && !this.skipped(x))) { await this.open({}); this.blocked = new Set(); await this.explore(); }      // what showed for the first time on the way
     for (const g of this.hints.games || []) await this.game(g);
     return this.result();
   }
@@ -237,14 +239,15 @@ export class Walk {
       }
       if (fresh.length && stuck < 2 && (this.cleared = (this.cleared || 0) + 1) < 12) { stuck++; this.blocked = new Set(); if (await this.putAway()) stuck = 0; continue; }
       // Things that were in sight once and are not now: the way to them is walked again from the start.
-      const lost = [...this.info.keys()].find((name) => !this.done.has(name) && (replayed.get(name) || 0) < 2 && !this.skipped(name));
+      const lost = [...this.info.keys()].find((name) => !this.done.has(name) && (replayed.get(name) || 0) < 4 && !this.skipped(name));
       if (!lost) break;
       stuck = 0; this.blocked = new Set();
       if (await this.reopen(this.paths.get(lost), lost)) { this.wanted = lost; continue; }
       replayed.set(lost, (replayed.get(lost) || 0) + 1);
       // The bar that floats over an opened part of the appendix was perhaps first seen on another way: the part's own button knows the way.
       const twin = /^button "(Back to the essay|Close)"$/.test(lost) && [...this.paths].find(([x, p]) => /^#apx2-\w+ button "Back to the essay"$/.test(x) && p.length), path = this.paths.get(lost);
-      await this.again(twin ? twin[1] : replayed.get(lost) > 1 ? path.slice(0, -1) : path); if (await this.lookFor(lost)) this.wanted = lost;
+      // Then: one step less; without waiting at each step, for what shows only until its time is over; and from the middle of the page.
+      const k = replayed.get(lost); await this.again(twin ? twin[1] : k === 2 ? path.slice(0, -1) : path, { patience: k === 3 ? 0 : 12000, down: k === 4 }); if (await this.lookFor(lost)) this.wanted = lost;
     }
   }
   // A panel that closed at the last press is opened again by the thing that opened it, once for each thing that is still in it.
@@ -264,9 +267,10 @@ export class Walk {
     return false;
   }
   // Loads the page anew and takes the same steps without writing them down.
-  async again(path, storage) {
-    await this.open({ storage });
-    for (const name of path || []) await this.redo(name, 12000);
+  async again(path, { patience = 12000, down = false } = {}) {
+    await this.open({});
+    if (down) await this.in(async () => { scrollTo({ top: document.documentElement.scrollHeight / 2, behavior: 'instant' }); await siteClock.settle(300); scrollBy({ top: -260, behavior: 'instant' }); await siteClock.settle(600); });
+    for (const name of path || []) await this.redo(name, patience);
   }
   // One step that was taken before, without a word about it. A step whose thing is not there was not needed.
   async redo(name, patience) {
@@ -274,7 +278,7 @@ export class Walk {
     await this.in(() => siteStep.ready());
     if (c.kind === 'field') await this.type(c, (this.hints.type?.[c.id] || this.hints.type?.['*'] || ['a small test']).at(-1)).then(() => this.enters?.has(name) && this.p.keyboard.press('Enter'));
     else { const s = await this.spot(c.n); if (s.x === undefined) return; await this.click(s.x, s.y); }
-    await this.in((patience) => siteStep.done({ patience }), patience);
+    await this.in((patience) => siteStep.done({ patience }), patience); this.last = [name, 1];
   }
   async number(name) { return (await this.controls()).find((c) => c.name === name)?.n; }
 

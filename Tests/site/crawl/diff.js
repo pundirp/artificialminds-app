@@ -73,9 +73,11 @@
     let now = E.see(); res.lines = changes(was, now); was = now;
     if (!calm) res.lines.push('the page does not come to rest');
     // What was set for later: a reply that comes by itself, a line that offers to go on.
-    for (let t = ms, k = 0; t < patience && C.next() < patience && k < 40; k++) {
+    const again = {}; let restless = '';
+    for (let t = ms, k = 0; !restless && t < patience && C.next() < patience && k < 40; k++) {
       const n = C.moved, step = Math.min(patience - t, Math.max(100, Math.ceil(C.next() / 100) * 100)); await C.settle(step, 250); t += step;
-      if (C.moved !== n) { now = E.see(); const more = changes(was, now); was = now; if (more.length) res.lines.push(...more.map((l) => `after ${Math.round(t / 100) / 10} seconds: ${l}`)); }
+      if (C.moved !== n) { now = E.see(); const more = changes(was, now); was = now; for (const l of more) { const w = l.replace(/^gone: /, '').split(' ').slice(0, 2).join(' '); if ((again[w] = (again[w] || 0) + 1) === 4) restless = w; }
+        res.lines.push(...more.map((l) => `after ${Math.round(t / 100) / 10} seconds: ${l}`)); if (restless) res.lines.push(`and so it goes on by itself: ${restless}`); }
     }
     res.lines = cut(res.lines);
     if (Math.abs(scrollY - mark.scroll) > 40 || location.hash !== mark.hash) { const l = E.landing(); res.stands = { scroll: Math.abs(scrollY - mark.scroll) > 40, heading: l.heading, words: l.words || '', away: l.away, lost: l.lost, hash: decodeURIComponent(location.hash) }; }
