@@ -66,14 +66,14 @@ final class PlaceTests: XCTestCase {
         p.anchorID = "st-tennessee"; p.anchorFraction = 0.6
         let steps = RestoreStep.messages(for: p, currentPageHash: "h1")
         XCTAssertEqual(steps.map { $0["kind"] as? String }, ["path", "key", "quote", "anchor", "heading", "progress", "top"])
-        for step in steps.prefix(3) {
+        for step in steps[1...2] {
             XCTAssertEqual(step["heading"] as? String, "ch2")
             XCTAssertEqual(step["anchor"] as? String, "st-tennessee")
             XCTAssertEqual(step["progress"] as? Double, 0.3)
             XCTAssertEqual(step["depth"] as? Int, 2)
             XCTAssertEqual(step["fraction"] as? Double, 0.4)
         }
-        XCTAssertEqual(steps[0]["key"] as? String, p.key, "the words at the path are looked at too")
+        XCTAssertEqual(Set(steps[0].keys), ["kind", "path", "fraction"], "on the same page the path alone decides")
         XCTAssertEqual(steps[4]["id"] as? String, "ch2")
         XCTAssertEqual(steps[4]["progress"] as? Double, 0.3)
         XCTAssertTrue(JSONSerialization.isValidJSONObject(steps))

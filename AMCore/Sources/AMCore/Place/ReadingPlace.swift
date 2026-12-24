@@ -150,7 +150,7 @@ public enum RestoreStep: Sendable, Equatable {
         func words(_ own: [String: any Sendable]) -> [String: any Sendable] { own.merging(stood) { mine, _ in mine } }
         return ladder(for: place, currentPageHash: currentPageHash).map { s in
             switch s {
-            case .path(let p, let f): words(["kind": "path", "path": p, "fraction": f, "key": place.key])
+            case .path(let p, let f): ["kind": "path", "path": p, "fraction": f]
             case .key(let k, let f): words(["kind": "key", "key": k, "fraction": f])
             case .quote(let q, let f): words(["kind": "quote", "quote": q, "fraction": f])
             case .anchor(let a, let f): ["kind": "anchor", "id": a, "fraction": f]

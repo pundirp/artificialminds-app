@@ -5,6 +5,7 @@
  "flaky_limit": 2,
  "rows": {
   "layout-text-sizes": 1,
+  "kept-places": 1,
   "release-build": 3,
   "apple-avif-picture": 1,
   "apple-store-no-backup": 1,

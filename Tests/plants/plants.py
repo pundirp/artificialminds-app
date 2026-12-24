@@ -35,6 +35,8 @@ plant("place-lost-under-picture-script", "reader-place", "The place is lost wher
       says="FAIL")
 plant("first-same-words-win", "reader-place", "On a changed page the first of the same words is taken, as until 24 December: the Law opened at its top",
       ("Contract/reader.js", "if (rank > most || (rank === most && off < least))", "if (!best)"), says="FAIL")
+plant("path-is-second-guessed", "kept-places", "On a page that did not change the kept path is not followed when a picture without words stands there: such a guard stood in the first cure of 24 December",
+      ("Contract/reader.js", "el = byPath(s.path); }", "el = byPath(s.path); if (el && !quote(el.textContent)) el = null; }"), says="kept-places .* left at")
 plant("newspaper-keeps-its-step", "reader-clipping", "After the full-size newspaper Back must be pressed twice",
       ("Contract/reader.js", "if (!wasOpen && !(history.state && history.state.clipOverlay)) return false;", "return false;"),
       says="FAIL")

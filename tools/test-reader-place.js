@@ -818,10 +818,47 @@
   }
   {
     const p = changed();
-    p.add('new', 'New first words', 480, 40); p.add('old', words, 1000, 40);
-    const key = '00000000';
-    check('a path is not trusted when other words stand there',
-      p.open([{ kind: 'path', path: [0], key, heading: 'ch1', ...stood }, byWords, top]), 940);
+    p.add('dash', '\u2014', 19000, 40);
+    check('a changed page: a dash alone is not taken for a picture',
+      p.open([{ kind: 'key', key: '811c9dc5', fraction: 0.5, progress: 0.01, depth: 1 }, { kind: 'progress', progress: 0.01 }, top]), 391);
+  }
+  {
+    const p = changed();
+    const part = p.add('st-tennessee', 'New words', 5000, 400);
+    part.contains = b => b === part;
+    p.add('table', words, 13000, 40);
+    check('a changed page: the same words outside the kept part are others',
+      p.open([{ ...byWords, anchor: 'st-tennessee' }, { kind: 'anchor', id: 'st-tennessee', fraction: 0.5 }, top]), 5120);
+  }
+  for (const id of ['ch1', 'the-first-chapter']) {
+    const p = changed(0, [id, 'ch2']);
+    const first = p.add('ch1', 'The first chapter', 2000, 40), second = p.add('ch2', 'Second', 18000, 40);
+    first.tagName = second.tagName = 'H2';
+    p.add('else', words, 19000, 40);
+    check('a changed page: the same words outside the kept chapter are others, ' + id,
+      p.open([{ ...byWords, heading: id }, { kind: 'heading', id, progress: 0.25 }, top]), 9775);
+  }
+  {
+    const p = changed();
+    p.add('one', 'Words that the page has changed by itself', 3000, 40);
+    p.add('two', words, 19000, 40);
+    check('an unchanged page: the path decides alone, whatever words stand there',
+      p.open([{ kind: 'path', path: [0], fraction: 0.5 }, byWords, top]), 2940);
+  }
+  {
+    const p = page();
+    const part = p.block('part', 1000, 1000);
+    p.env.document.body.contains = el => el === part;
+    part.querySelectorAll = () => [];
+    part.closest = s => s === '[id]' ? part : null;
+    p.start();
+    p.fire('touchstart');
+    p.scroll(1420);
+    part.y = 3000; part.height = 4000;          // a turn before the place is written down
+    p.advance(200);
+    const saved = p.posted.filter(m => m.type === 'place').pop();
+    check('both fractions are of the same layout', saved.anchorFraction, saved.fraction);
+    check('and of the one the reader saw', saved.anchorFraction, 0.5);
   }
   if (failed) throw Error(failed + ' reader place checks failed');
 })();

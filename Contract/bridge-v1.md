@@ -22,8 +22,9 @@ Contents and progress without changing the saved place. Retries use `unlessMoved
 `anchor` is the id of the part of the page around the block, `anchorFraction` how far down it the reading line is. Both
 are null where the page has no such part, and missing in places saved before 24 December 2026.
 The steps of a saved place also say where the words stood: `heading`, `anchor`, `progress` and `depth` (the length of
-`path`). A page can hold the same words many times, and these choose among them. `path` carries the block's `key`: other
-words at that path are not taken for the place. When the words are gone, the page goes to the `anchor`, then as far down
+`path`). A page can hold the same words many times, and these choose among them: where the `anchor` or else the `heading`
+is still on the page, the same words outside it are not taken. `path` comes for an unchanged page alone and decides
+there by itself. When the words are gone, the page goes to the `anchor`, then as far down
 as `progress` says if that is still under the `heading`, else to the heading, and with no heading left to `progress`.
 
 `canonFilter` is `fiction` or `nonfiction` for the Canon’s Next 50. All 50 and older saved places omit it.

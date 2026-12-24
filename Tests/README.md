@@ -248,6 +248,9 @@ uses. They come from GitHub's cache. The package servers are asked only when the
 which it does after a week without use. When the install fails, the run is red and its summary says at the top "install failed,
 tests did not run: not a fault in the app or the tests". Every job that needs WebKit uses the same steps: copy them from `quick.yml`.
 
+`kept-places` leaves every page at 24 places and comes back to it: on the same page exactly where the kept path says, as the
+app did before 24 December 2026, and on a page under another hash less than a screen away.
+
 `Tests/pages/known-faults.json` lists faults that wait for their cure, each with its date, where it was seen and its
 size (`by`: points, or lines for a broken word). Every run prints them. The check fails when such a fault grows, when it
 shows at another width or text size, when a second one like it comes, and when it is gone and its row is still there.
