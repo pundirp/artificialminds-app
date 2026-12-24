@@ -1,3 +1,2 @@
-# run 1: what is spoken, and the nearest tests of the gate
-se | new | iPhone SE (3rd generation) | SpokenTests GalleryTests SearchTests
-ipad | new | iPad Pro 13-inch (M5) | SpokenTests GalleryTests SearchTests
+# run 2: older tests that find the arrows by their label
+se | new | iPhone SE (3rd generation) | GalleryReturnTests GalleryReflowTests/testSwipedPictureFollowsLayoutAfterClosing Build9FixTests/testViewerHardwareKeysWithoutEditing SearchGalleryFixTests/testNoteKeepsTheArrowsAndTheCount

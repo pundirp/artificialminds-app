@@ -1,3 +1,3 @@
-# run 1: the viewer and the panels
-se | new | iPhone SE (3rd generation) | SpokenTests ViewerLayoutTests PanelsTests
-ipad | new | iPad Pro 13-inch (M5) | SpokenTests ViewerLayoutTests PanelsTests
+# run 2: with main 79dd00cd in, the last code
+se | new | iPhone SE (3rd generation) | SpokenTests SearchTests ViewerLayoutTests PanelsTests
+ipad | new | iPad Pro 13-inch (M5) | SpokenTests SearchTests ViewerLayoutTests PanelsTests
