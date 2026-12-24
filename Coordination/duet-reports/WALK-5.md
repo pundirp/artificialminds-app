@@ -1,6 +1,6 @@
 # Walk 5, for brief 5: the things nobody had checked before submission
 
-**This report is being built part by part.** The verdict goes here when the last part is done. Finished so far: part 1 (an update over build 26), part 2 (privacy) and part 3 (VoiceOver and the largest text). Part 5 is half done: the new Menu (h14) is walked, and the icon motions (h15) are not on `main` yet. Part 4 (the dead tap) is in the queue for the Mac.
+**This report is being built part by part.** The verdict goes here when the last part is done. Finished so far: part 1 (an update over build 26), part 2 (privacy) and part 3 (VoiceOver and the largest text). Part 4 (the dead tap) has its cause, and one more test of it is running. Part 5 is half done: the new Menu (h14) is walked, and the icon motions (h15) are not on `main` yet.
 
 ## For Pundir's ten minutes with a real iPhone
 
@@ -115,7 +115,7 @@ I would change these. None of them stops a reader, and I see no reason in them f
 
 I read the element lists of ten of the eleven articles, one book card of The AI-Future Canon and the first screens of all five experiments. The files of all 19 bundled pages were checked too. Every button, link and field has a name, and every page has one main heading. The law article alone has 245 links, 50 states on its map and 13 drawings, and each has a name.
 
-5. **Figure 1 of "Your Order Is on the Truck" has seven pictures without a name.** VoiceOver stops at the clipboard's clip and at each of the six small drawings beside the rows and has nothing to read there. The page marks them as decoration with an empty `alt`, and the system still counts them. `aria-hidden="true"` on the seven pictures would silence them. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51521562471/round-2/sec/015-truck-b-012.jpg)
+5. **Sixteen small pictures have no name.** Seven are in figure 1 of "Your Order Is on the Truck", and nine are the portraits of the numbered people in "Who Killed Aldous Finch?" ([picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51536036465/round-1/sea/015-finch-b-011.jpg)). The person's name stands beside each portrait, so nothing is lost there. In the Truck VoiceOver stops at the clipboard's clip and at each of the six small drawings beside the rows and has nothing to read there. The page marks them as decoration with an empty `alt`, and the system still counts them. `aria-hidden="true"` on all sixteen would silence them. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51521562471/round-2/sec/015-truck-b-012.jpg)
 6. **Experiment 3 gives its answers away.** Under each sentence of The Grammar Trap sits a line that appears after the reader taps the red word, for example "There was never an it." The page hides that line by making it transparent, and VoiceOver reads it before the tap. The line needs `visibility: hidden` until it is shown.
 7. **Experiment 5 tells the reader to "use the up and down arrow keys".** Its two sliders have good names and values, but an iPhone has no arrow keys. VoiceOver moves a slider with a swipe up or down, and "swipe up or down" would be true there. Whether that swipe moves the red line needs a real iPhone, so it is on the ten-minute list.
 
@@ -125,9 +125,9 @@ The Menu, Search, Settings and Contents are the system's own sheets, so the syst
 
 ### The largest text on iPhone SE
 
-I set the system's largest accessibility text and walked the four tabs, an open Home card, Menu, Search, Settings, Contents, the share panel, the viewer, the privacy policy and ten articles. **No word is cut and no two words overlap.** Titles wrap by whole words, the sheets scroll, and every button stays within reach. The articles stop growing at 135%, which was the owner's decision after the first walk.
+I set the system's largest accessibility text and walked the four tabs, an open Home card, Menu, Search, Settings, Contents, the share panel, the viewer, the privacy policy, eleven articles and the five experiments. **No word is cut and no two words overlap.** Titles wrap by whole words, the sheets scroll, and every button stays within reach. The articles stop growing at 135%, which was the owner's decision after the first walk.
 
-I read the first 90 screens of each article, which is between a quarter and two thirds of it. The rest of them was read at 135% in the second and third walks, on larger devices and with older pages. "Who Killed Aldous Finch?" and the experiments were not reached this time.
+I read the first 90 screens of ten articles, which is between a quarter and two thirds of each. The rest was read at 135% in the second and third walks, on larger devices and with older pages. "Who Killed Aldous Finch?" I read from its first screen to Continue reading, and all five experiments after it. The Mirror Search was done to its end with a typed line at this size. The other four were read for their first twelve screens. Nothing is cut there either.
 
 - **The words inside some drawings stay small.** In "How Attention Works in a Transformer" the letters in figures 7, 8 and 10 are far smaller than the text around them: [figure 10](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51521562471/round-1/sec/091-attention-b-087.jpg). The page allows a pinch to enlarge it, and I have not tried that here.
 - **The AI-Future Canon is set smaller than the other articles.** Its paragraphs are clearly smaller than an essay's at the same setting: [the Canon](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51521562471/round-1/sec/098-canon-b-001.jpg), [an essay](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51521562471/round-1/seb/006-feel-b-002.jpg).
@@ -135,6 +135,21 @@ I read the first 90 screens of each article, which is between a quarter and two 
 ### One fault that every reader sees
 
 **The arrow on "Find on Amazon" is a blue emoji.** On a book's card in The AI-Future Canon, the arrow after the words shows as a blue picture button. The rest of the card is black and grey. Apple's devices draw that character as an emoji unless the page asks for the plain form (`&#8599;` followed by `&#xFE0E;`). The website's page has the same character, so the cure belongs there. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51515328846/round-2/pro/014-book-open.jpg)
+
+## Part 4. The tap on "Load more" that did nothing
+
+**It happened again, twice in 52 taps, and both times the tap missed the button.** The page was still gliding to its end when the test took aim. The button moved up 39 points before the tap came down, so the tap landed on the white space under it. A second tap worked both times.
+
+I tapped "Load more" under "Continue reading" on three iPhone SE at once, at `main` `13c8a33`. The taps came at once after a swipe and after waits up to 0.9 seconds, some single and some double, some while the three pictures were still loading, in nine articles. Another 13 tries do not count, because the test's own last swipe moved the button off the screen.
+
+| | Where the test saw the button | Where the button came to rest | What the tap did |
+|---|---|---|---|
+| [A Talking Machine of Your Own](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51531132176/round-1/seb/006-t204-tap.jpg) | 491 points down | 452 | Nothing |
+| [Artificial Minds and the Law](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51531132176/round-1/sec/013-t311-tap.jpg) | 491 points down | 452 | Nothing |
+| Five other taps that met a gliding page | 475 to 486 points down | about 452 | The cards opened, because the tap came down in time |
+| The other 45 | At its place at rest, or up to 14 points off | 438 to 454 | The cards opened |
+
+The button is 45 points high, so a tap that is 39 points off falls outside it. In every tap where the button stood still, the cards opened. Double taps, waiting pictures and short waits made no difference there.
 
 ## Part 5. The two changes that came to `main` tonight
 
@@ -155,7 +170,7 @@ Walked at `main` `0167f13` on iPhone SE, iPhone 17 Pro and iPad Pro 13-inch, bes
 
 Three small things:
 
-- **"Contents" does nothing on an iPad whose Contents column is open.** The Menu closes and the page stays as it was: [the Menu over the open column](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51528126169/round-1/ipad/008-m-law-menu.jpg). The code opens the column and never closes it. I read this in the code. The row could be left out while the column stands there.
+- **"Contents" does nothing on an iPad whose Contents column is open.** The Menu closes and the page stays as it was: [before](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51536036465/round-1/ipad/012-m-law-again.jpg), [after](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51536036465/round-1/ipad/013-m-contents.jpg). The code opens the column and never closes it. The row could be left out while the column stands there.
 - **"Top of page" also shows when the page is at its top.** The website leaves the row out there.
 - **Typing in the Menu's field finds titles alone.** "mem" gives [one red word, "Search", and an empty sheet](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51528126169/round-1/se/021-m-typed.jpg), while the Search screen finds "memory" 33 times. A tap on that word leads on to the full search. This was so before h14.
 
