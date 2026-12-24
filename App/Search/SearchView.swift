@@ -132,9 +132,10 @@ struct SearchContent: View {
                 guard !Task.isCancelled, !submitted else { return }
                 results = model.search?.searchForReader(q, pass: .paused) ?? .empty
             }
-            // VoiceOver says what was found a second after the last letter, or after Search: later than the fuller pass above.
+            // VoiceOver says what was found a second and a half after the last letter, or after Search, so a slow
+            // typist does not hear a count at each letter. The fuller pass above is done by then.
             .task(id: SpokenFor(query: query, submitted: submitted, ready: model.search != nil)) {
-                try? await Task.sleep(for: .seconds(1))
+                try? await Task.sleep(for: .milliseconds(1500))
                 guard !Task.isCancelled, homeLine == nil, !model.coverIsOverSearch else { return }
                 Spoken.shared.say(SearchWords.spoken(results.status))
             }

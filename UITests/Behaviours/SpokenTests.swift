@@ -3,10 +3,12 @@ import XCTest
 /// What VoiceOver is given to say by itself (Duet's fifth walk, part 3). A simulator does not speak, so these tests read the
 /// words that the app handed over, and the screen beside them.
 final class SpokenTests: FingerCase {
-    /// The words handed over so far on the screen in front, the newest last.
-    private var spoken: [String] {
+    /// The last words handed over, and how many times something was, from the app's own list: "3 Nearer Now".
+    private var spoken: (count: Int, last: String) {
         let trace = any("spoken-trace")
-        return trace.exists ? trace.label.split(separator: "\n").map(String.init) : []
+        guard trace.exists, let line = trace.label.split(separator: "\n").last else { return (0, "") }
+        let number = line.prefix { $0.isNumber }
+        return (Int(number) ?? 0, String(line.dropFirst(number.count + 1)))
     }
 
     /// The arrows under a picture say which way they go, and a new picture's title is spoken after an arrow and after a swipe.
@@ -19,7 +21,7 @@ final class SpokenTests: FingerCase {
         let title = any("viewer-title")
         appears(title, "the picture's name")
         atRest(any("viewer-close"))
-        XCTAssertEqual(spoken, [], "nothing is said by itself as a picture opens")
+        XCTAssertEqual(spoken.last, "", "nothing is said by itself as a picture opens")
         let n = place()
         XCTAssertGreaterThan(n, 0, "the picture's number shows")
         XCTAssertLessThan(n, 96, "three more pictures follow this one")
@@ -33,7 +35,7 @@ final class SpokenTests: FingerCase {
         arrows(at: n + 2)
         tap(arrow("Previous picture"), "the arrow to the picture before")
         says(title, after: "the arrow to the picture before", number: n + 1)
-        XCTAssertEqual(spoken.count, 3, "three changes, three titles: \(spoken)")
+        XCTAssertEqual(spoken.count, 3, "three changes, three titles")
     }
 
     /// Search says how many results it found once the reader has stopped typing, in the words on the screen, and says so too
@@ -45,6 +47,7 @@ final class SpokenTests: FingerCase {
         appears(count, "the count of the results")
         until("the count on the screen is spoken after the last letter") { spoken.last == count.label }
         say("spoken: \(spoken)")
+        sleep(2)                             // the last letters can have the same count, each said by itself
         let before = spoken.count
         pressSearchKey()
         until("the count is spoken again after the Search key") { spoken.count == before + 1 && spoken.last == count.label }
@@ -77,6 +80,6 @@ final class SpokenTests: FingerCase {
     private func says(_ title: XCUIElement, after what: String, number: Int, file: StaticString = #filePath, line: UInt = #line) {
         until("\(what) leads to picture \(number)", file: file, line: line) { place() == number }
         until("the new title is spoken after \(what)", file: file, line: line) { spoken.last == name(title) }
-        say("after \(what), picture \(number), spoken: \(spoken.last ?? "")")
+        say("after \(what), picture \(number), spoken: \(spoken.last)")
     }
 }

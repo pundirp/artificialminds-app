@@ -5,7 +5,7 @@ import UIKit
 @MainActor @Observable
 final class Spoken {
     static let shared = Spoken()
-    /// UI tests only: a simulator does not speak, so a test reads here what was handed to VoiceOver.
+    /// UI tests only: a simulator does not speak, so a test reads here what was handed to VoiceOver, each with its number.
     private(set) var lines: [String] = []
     @ObservationIgnored private var waiting: Task<Void, Never>?
 
@@ -14,7 +14,7 @@ final class Spoken {
         guard !text.isEmpty else { return }
         UIAccessibility.post(notification: .announcement,
                              argument: NSAttributedString(string: text, attributes: [.accessibilitySpeechQueueAnnouncement: true]))
-        if AppModel.uiTesting { lines.append(text) }
+        if AppModel.uiTesting { lines.append("\(lines.count + 1) \(text)") }
     }
 
     /// The viewer went: a title that still waits is not said over the Gallery.
