@@ -91,7 +91,15 @@ plant("logo-leaves-card-open", "home-logo-from-anywhere", "The logo goes Home an
 plant("logo-goes-to-latest", "home-logo-from-anywhere", "The logo leads to another tab", says="first card|Home tab")
 # The last inch of a list, where `bring` accepts less than its 12 points: on the iPad the second article is in the Menu's first row.
 plant("menu-first-row-cut", "home-logo-from-anywhere", "The Menu's first row of cards is cut off, and no scrolling shows the rest", says="it is cut off", devices=("ipad",))
-plant("menu-first-row-covered", "home-logo-from-anywhere", "Back to top lies over the edge of the Menu's first row of cards", says="it is covered by 'Back to top", devices=("ipad",))
+plant("menu-first-row-covered", "home-logo-from-anywhere", "Back to top lies over the edge of the Menu's first row of cards", says="it is covered by the button 'Back to top", devices=("ipad",))
+plant("menu-first-row-under-a-link", "home-logo-from-anywhere", "A link lies over the edge of the Menu's first row of cards", says="it is covered by the link 'Site map'", devices=("ipad",))
+plant("menu-first-row-under-a-switch", "home-logo-from-anywhere", "A switch lies over the edge of the Menu's first row of cards", says="it is covered by the switch 'Large cards'", devices=("ipad",))
+plant("menu-first-row-under-a-picture", "home-logo-from-anywhere", "A picture lies over the edge of the Menu's first row of cards", says="it is covered by the picture 'A drawing'", devices=("ipad",))
+plant("menu-first-row-under-a-plain-strip", "home-logo-from-anywhere", "A bar's plain ground, without a word, lies over the edge of the Menu's first row", says="something without a name: .* stand still", devices=("ipad",))
+plant("menu-first-row-under-a-wash", "home-logo-from-anywhere", "A half clear shade lies over the edge of the Menu's first row", says="something without a name: .* stand still", devices=("ipad",))
+plant("menu-under-glass", "home-logo-from-anywhere", "An empty layer that nobody sees lies over the Menu's list and takes every touch", says="a finger cannot reach it", devices=("ipad",))
+plant("menu-under-the-keyboard", "menu-opens-article", "The Menu opens with its keyboard up, and the list neither moves nor makes room for it", says="points of it are under the keyboard", devices=("se",))
+plant("menu-ends-at-the-foot", "menu-opens-article", "The Menu's last row stands at the very foot of the screen, under the home indicator, and no scrolling lifts it", says="in the strip at the screen's foot", devices=("se",))
 plant("strip-forgets", "continue-reading-follows", "Home forgets what was read last", says="the strip names the essay just read")
 plant("place-lost-under-a-picture", "continue-reading-follows", "The place is lost where a picture stands at the top: the fault of build 17", says="another height")
 plant("a-stretch-is-not-drawn", "read-to-the-end", "A stretch of a long essay stays white",
@@ -210,7 +218,45 @@ APP = [
     ("App/Support/Theme.swift", "destination.wrappedValue = .offline", 'destination.wrappedValue = TestSwitch.plant == "offline-offer-leads-nowhere" ? nil : .offline'),
     ("App/Support/Theme.swift", "Text(Words.offlineLine)", 'Text(TestSwitch.plant == "offline-line-lost-in-gallery" && model.tab == .gallery ? " " : Words.offlineLine)'),
     ("App/Shell/MenuCards.swift", "return Button { drag.tap { select(page.url) } } label: {\n            VStack(", 'return Button { drag.tap { if TestSwitch.plant != "menu-row-dead" { select(page.url) } } } label: {\n            VStack('),
-    ("App/Shell/ReadingMenu.swift", "select: select).padding(.top, 8)", 'select: select).padding(.top, TestSwitch.plant == "menu-first-row-cut" ? -40 : 8)'),
+    ("App/Shell/ReadingMenu.swift", "MenuCards(pages: pages, current:", 'MenuCards(pages: TestSwitch.plant == "menu-ends-at-the-foot" ? Array(pages.prefix(4)) : pages, current:'),
+    ("App/Shell/ReadingMenu.swift", "select: select).padding(.top, 8)", """select: select)
+                            .padding(.top, PlantedCover.top).frame(height: PlantedCover.height(list.height), alignment: .bottom)"""),
+    ("App/Shell/ReadingMenu.swift", "            }.scrollDismissesKeyboard(.interactively)\n", """            }.scrollDismissesKeyboard(.interactively)
+                .scrollDisabled(["menu-under-the-keyboard", "menu-ends-at-the-foot"].contains(TestSwitch.plant))
+                .overlay(alignment: .top) { PlantedCover() }
+"""),
+    ("App/Shell/ReadingMenu.swift", "        }.padding(.horizontal, 16).background(Theme.paper).foregroundStyle(Theme.ink)\n",
+     '        }.padding(.horizontal, 16).background(Theme.paper).foregroundStyle(Theme.ink)\n            .ignoresSafeArea(TestSwitch.plant == "menu-under-the-keyboard" ? .keyboard : [], edges: .bottom)\n'),
+    ("App/Shell/ReadingMenu.swift", ".onAppear { focus = searching }", '.onAppear { focus = searching || TestSwitch.plant == "menu-under-the-keyboard" }'),
+    # What lies over the top edge of the Menu's list, 40 points of it. The first row of cards starts 8 points down.
+    ("App/Shell/ReadingMenu.swift", "/// The titles and chapters that have the words typed in the Menu's field.\n", """private struct PlantedCover: View {
+    static var top: CGFloat {
+        if TestSwitch.plant == "menu-first-row-cut" { return -40 }
+        return TestSwitch.plant == "menu-under-the-keyboard" ? 48 : 8
+    }
+    static func height(_ list: CGFloat) -> CGFloat? { TestSwitch.plant == "menu-ends-at-the-foot" ? list - 6 : nil }
+
+    var body: some View {
+        switch TestSwitch.plant {
+        case "menu-first-row-under-a-link":
+            Text("Site map").frame(maxWidth: .infinity, minHeight: 40).background(Theme.paper)
+                .accessibilityElement().accessibilityLabel(Text("Site map")).accessibilityAddTraits(.isLink)
+        case "menu-first-row-under-a-switch":
+            Toggle("Large cards", isOn: .constant(true)).frame(minHeight: 40).background(Theme.paper)
+        case "menu-first-row-under-a-picture":
+            Image("am-logo").resizable().frame(maxWidth: .infinity).frame(height: 40).background(Theme.paper).accessibilityLabel(Text("A drawing"))
+        case "menu-first-row-under-a-plain-strip":
+            Theme.paper.frame(height: 40).allowsHitTesting(false).accessibilityHidden(true)
+        case "menu-first-row-under-a-wash":
+            Theme.ink.opacity(0.2).frame(height: 40).allowsHitTesting(false).accessibilityHidden(true)
+        case "menu-under-glass": Color.clear.contentShape(Rectangle()).accessibilityElement().accessibilityIdentifier("glass")
+        default: EmptyView()
+        }
+    }
+}
+
+/// The titles and chapters that have the words typed in the Menu's field.
+"""),
     ("App/Shell/ReadingMenu.swift", "turned: 90, action: toTop) }", 'turned: 90, action: toTop).padding(.bottom, TestSwitch.plant == "menu-first-row-covered" ? -30 : 0).zIndex(1) }'),
     ("App/Search/SearchView.swift", "        if let u = c.url {\n            // The native gallery",
      '        if TestSwitch.plant == "result-opens-at-the-top" { c.fragment = nil }\n        if let u = c.url {\n            // The native gallery'),

@@ -28,6 +28,8 @@
   "Tests/gate/pictures.py": "keeps the pictures of failed screen tests",
   "Tests/gate/join_main.py": "makes the tree that the gate tests: the branch with the newest main in it; test_gate_tools.py tests it",
   "Tests/gate/kinds.py": "chooses the kinds of simulator on the Mac",
+  "Tests/gate/settle.sh": "lets a new simulator settle while the app is built",
+  "Tests/gate/times.py": "says where the time of the screen tests went; test_gate_tools.py tests it",
   "Tests/gate/run_tests.sh": "runs one device's list of screen tests on the Mac",
   "Tests/gate/ask_github.py": "asks GitHub how the jobs of a run ended and what was flaky before; test_gate_tools.py tests it",
   "Tests/pipeline/looser.py": "compares two trees and lists what was made looser; tools/ready.py calls it and test_looser.py tests it",
