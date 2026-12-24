@@ -147,15 +147,15 @@ plant("search-word-lost-on-back", "search-result-and-back", "Back from a result,
 plant("look-leaves-a-place", "search-look-leaves-no-place", "An article once looked at from a search opens near its end: found on 23 December", says="opens at its title")
 plant("results-unsaid", "search-says-the-count", "Search says nothing by itself, as until build 26", says="is spoken after the last letter")
 plant("nothing-found-unsaid", "search-says-the-count", "Search says a count, and nothing when it found nothing", says="nothing was found is spoken")
+plant("arrows-say-a-number", "gallery-says-the-title", "Both arrows say Picture and a number: Duet's fifth walk", says="the arrow on at picture")
+plant("arrows-the-wrong-way", "gallery-says-the-title", "The arrow back says Next picture", says="the arrow (on|back) at picture")
+plant("new-title-unsaid", "gallery-says-the-title", "An arrow changes the picture and nothing is said", says="the new title is spoken")
 plant("scrolled-row-stays-marked", "contents-row-stays-plain", "A finger counts as a mouse, so a row it scrolled over stays marked: found on 23 December", says="looks other than before")
 plant("picture-takes-no-pinch", "gallery-pinch-enlarges", "Two fingers do nothing to a picture", says="make the picture larger")
 plant("viewer-takes-no-swipe", "gallery-open-and-swipe", "A swipe does not show the next picture", says="goes on by one picture")
 plant("picture-off-centre", "gallery-open-and-swipe", "Pictures stand 20 points to the right", says="in the middle")
 plant("turn-goes-to-the-top", "gallery-turn-keeps-place", "A turn of the device shows the Gallery's top", says="on its side")
 plant("turn-back-goes-to-the-top", "gallery-turn-keeps-place", "The turn back shows the Gallery's top", says="upright again")
-plant("arrows-say-a-number", "gallery-says-the-title", "Both arrows say Picture and a number: Duet's fifth walk", says="the arrow on at picture")
-plant("arrows-the-wrong-way", "gallery-says-the-title", "The arrow back says Next picture", says="the arrow (on|back) at picture")
-plant("new-title-unsaid", "gallery-says-the-title", "An arrow changes the picture and nothing is said", says="the new title is spoken")
 plant("text-size-stays", "text-size-grows-lines", "The open page keeps its text size", says="35 percent wider|wider at 135")
 plant("text-size-grows-half", "text-size-grows-lines", "Extra large makes the lines 15 percent wider", says="wider at 135")
 plant("keys-taken-from-the-page", "mirror-search-typing", "The Mirror Search takes no typing: the owner's comment on build 11", says="keyboard")
@@ -282,16 +282,16 @@ private struct PlantedFoot: ViewModifier {
 
 /// The titles and chapters that have the words typed in the Menu's field.
 """),
-    ("App/Search/SearchView.swift", "        if let u = c.url {\n            // The native gallery",
-     '        if TestSwitch.plant == "result-opens-at-the-top" { c.fragment = nil }\n        if let u = c.url {\n            // The native gallery'),
-    ("App/Viewer/PictureViewer.swift", "        .tabViewStyle(.page(indexDisplayMode: .never))\n", '        .tabViewStyle(.page(indexDisplayMode: .never))\n        .allowsHitTesting(TestSwitch.plant != "viewer-takes-no-swipe")\n'),
-    ("App/Viewer/PictureViewer.swift", "            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)\n            // The picture and the model's name",
-     '            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)\n            .offset(x: TestSwitch.plant == "picture-off-centre" ? 20 : 0)\n            // The picture and the model\'s name'),
     ("App/Viewer/PictureViewer.swift", "Text(forward ? Words.nextPicture(number, of: count) : Words",
      'Text(TestSwitch.plant == "arrows-say-a-number" ? "Picture \\(number)" : forward || TestSwitch.plant == "arrows-the-wrong-way" ? Words.nextPicture(number, of: count) : Words'),
     ("App/Support/Spoken.swift", "        guard !text.isEmpty else { return }\n", '        guard !text.isEmpty, TestSwitch.plant != "new-title-unsaid" else { return }\n'),
     ("App/Search/SearchView.swift", "Spoken.shared.say(SearchWords.spoken(results.status))",
      'if TestSwitch.plant != "results-unsaid" { Spoken.shared.say(TestSwitch.plant == "nothing-found-unsaid" ? SearchWords.count(results.status) : SearchWords.spoken(results.status)) }'),
+    ("App/Search/SearchView.swift", "        if let u = c.url {\n            // The native gallery",
+     '        if TestSwitch.plant == "result-opens-at-the-top" { c.fragment = nil }\n        if let u = c.url {\n            // The native gallery'),
+    ("App/Viewer/PictureViewer.swift", "        .tabViewStyle(.page(indexDisplayMode: .never))\n", '        .tabViewStyle(.page(indexDisplayMode: .never))\n        .allowsHitTesting(TestSwitch.plant != "viewer-takes-no-swipe")\n'),
+    ("App/Viewer/PictureViewer.swift", "            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)\n            // The picture and the model's name",
+     '            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)\n            .offset(x: TestSwitch.plant == "picture-off-centre" ? 20 : 0)\n            // The picture and the model\'s name'),
     ("App/Gallery/GalleryView.swift", "            .onChange(of: layout.width) { _, _ in\n                guard gridOrigin == nil, model.presentedPicture == nil else { return }\n                restore",
      '''            .onChange(of: layout.width) { before, after in
                 guard gridOrigin == nil, model.presentedPicture == nil else { return }
