@@ -30,13 +30,19 @@ import check_rules
 SWIFT = ("UITests/", "AMCore/Tests/")
 # The programs and lists that judge everything else. A change here is listed whatever it is: read it.
 JUDGES = re.compile(r"^(\.github/workflows/(?!testflight|asc-status).*|tools/(test|ready|plant)\.py|Tests/pipeline/(?!test_).*\.py|Tests/gate/.*"
-                    r"|Tests/(pages|link|words)/.*\.(py|mjs|js)|tools/(check-pages|check-privacy|sync-index-words)\.py|tools/page-hooks\.json"
+                    r"|Tests/(pages|link|words)/(?!known-faults\.json$|words\.json$).*|tools/(check-pages|check-privacy|sync-index-words)\.py|tools/page-hooks\.json"
                     r"|Testing/isolated/.*|UITests/Finger/.*|Tests/plants/.*|Tests/pipeline/accepted-losses\.json"
                     # What an install runs or brings, and what decides which files are compiled into the tests.
                     r"|(.*/)?(package|package-lock|npm-shrinkwrap)\.json|(.*/)?\.npmrc|Tests/.*\.sh|project\.yml|AMCore/Package\.swift"
-                    # Test code in another language: nothing below can read it.
-                    r"|UITests/.*\.(m|mm|h|c|cpp)|AMCore/Tests/.*\.(m|mm|h|c|cpp))$")
+                    # What tells Xcode which tests to run, and how.
+                    r"|.*\.(xctestplan|xcscheme|xctestrun|xcconfig)|.*\.xcodeproj/.*"
+                    # What stands beside the Swift tests in another language, or is no code: nothing below can read it.
+                    r"|UITests/(?!.*\.swift$).*|AMCore/Tests/(?!.*\.swift$|AMCoreTests/Fixtures/).*)$")
 ASSIGNS = re.compile(r"^(?!(?:if|guard|for|while|return|switch|case|else)\b)(?:(?:let|var) +)?\(?(\w[\w.]*)[^=<>!\"(]*[-+*]?(?<![=<>!])=(?!=)")
+# What gets between a test and its result with no line of the test changed: it watches XCTest, or changes what a call does.
+WATCHES = re.compile(r"\bXCTestObserv\w*|\b(?:add|remove)TestObserver\b|\bmethod_(?:setImplementation|exchangeImplementations)\b"
+                     r"|\bclass_(?:replaceMethod|addMethod)\b|\bimp_implementationWithBlock\b|\bobject_setClass\b|@_dynamicReplacement|@_silgen_name|@_cdecl|\bdlsym\b"
+                     r"|\boverride\s+(?:class|static)\s+(?:var|func)\s+\w+|\bNSClassFromString\b|\b_?exit\s*\(|\babort\s*\(|\bsignal\s*\(")
 ACCEPTED = "Tests/pipeline/accepted-losses.json"
 SCRIPT_TESTS = re.compile(r"^(Tests/pipeline/test_\w+\.py|tools/test-[\w-]+\.js)$")
 CHECKS = check_rules.MEASURES + r"|\bXCTFail\s*\(|\b(bring|bringFirst|paste|typeWords)\s*\("
@@ -90,6 +96,7 @@ def looser(old, new):
     out += lists(old, new)
     out += swift(old, new, had, has)
     out += stand_ins(old, new, had, has, whole)
+    out += watchers(old, new, has)
     for path in sorted(p for p in had | has if SCRIPT_TESTS.match(p)):
         out += script_tests(path, old.read(path), new.read(path))
     for path in sorted(p for p in had | has if JUDGES.match(p)):
@@ -442,6 +449,18 @@ def stand_ins(old, new, had, has, whole):
     for (path, name), lines in told.items():
         if lines is not None:
             out.append(f"{path}: a new extension of {name}, or new members in one, for every test: read it. {some(lines) or 'It holds no function'}")
+    return out
+
+
+def watchers(old, new, has):
+    """New lines, in whatever test file, that can change a result from outside the test: a class that watches XCTest."""
+    out = []
+    for path in sorted(p for p in has if is_swift_test(p)):
+        a, b = old.read(path), new.read(path)
+        if a == b or b is None:
+            continue
+        lines = [[" ".join(x.split()) for x in check_rules.swift_code(t or "").splitlines() if WATCHES.search(x)] for t in (a, b)]
+        out += [f"{path}: a new line can change results from outside a test ({WATCHES.search(x)[0]}): read it. {brief(x)}" for x in minus(lines[1], lines[0])]
     return out
 
 
