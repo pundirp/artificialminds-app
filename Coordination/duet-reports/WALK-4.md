@@ -37,6 +37,7 @@ I walked a copy of `pundirp/artificialminds` on GitHub's Linux machine, in WebKi
 - **Load more at the foot of an article** shows the other articles, moves to the first new card, and Back brings the same place and the same rows.
 - **The focus ring.** A reader on the keyboard sees it at every stop. A click leaves none, also after Shift or Escape. Item 1 is an underline and no ring.
 - **The new pictures.** All thirteen of 23 December are on the page, open large, and carry the right number and name. "Nothing Caught Yet" is grey since `ad83162`.
+- **Links.** Every link between the site's own pages, and every link to a chapter, leads to something that is there.
 - **Search** opens with the cursor in the field, and "memory" finds 33 lines.
 
 Line breaks in these pictures can differ from Apple's devices, because the Linux machine has stand-in fonts.
@@ -55,3 +56,15 @@ I compared all thirty tiles in `Submission/screenshots/app-store/` on `submissio
 8. **iPhone 02 shows an iPhone Duo in the slot for the iPhone.** The phone in it has the old gear among its buttons, and the brush stroke behind it breaks in a straight line.
 
 **Tiles that still hold:** iPhone 01, 03, 06 and 09, iPad 01, 03, 05 and 09, iPhone Duo 01, 04, 06, 07 and 10. The words on them are in the app's pages. iPhone 01 and 03, iPad 01, 03 and 05 and iPhone Duo 04 and 06 show drawings and no screen of the app.
+
+## 6. For a person with the real devices
+
+Ten minutes, on the build that goes to Apple.
+
+1. **iPhone, Spotlight (step 11).** Open the app once, wait a minute, swipe down on the Home Screen and type "Aldous Finch". The article should show under the app's name and open in the app. A simulator lists the site's web pages and leaves the app's own out, so nobody has seen this step work there.
+2. **iPhone, Airplane Mode (step 1).** Open an essay, an experiment and Search with the radio really off. I used the app's own test switch.
+3. **iPhone, sharing (step 4).** Tap Email and then WhatsApp in the panel and see that each opens with the link in it. I never leave the app from a simulator.
+4. **iPad, the turn.** Tap Search, type three letters, turn the iPad left, then right, with the keyboard up and with it down. No part of the sheet may be grey.
+5. **iPad with a mouse or trackpad.** Move the pointer over the contents of an article. A row under the pointer should be marked and lose the mark when the pointer leaves.
+6. **iPhone, one long read.** Scroll an article fast for half a minute with a thumb. A simulator cannot show whether a real screen stays smooth.
+7. **Send a message (step 6)** opens the contact form in Safari. I looked at the row and never tapped it, because it visits the live site.
