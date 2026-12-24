@@ -99,6 +99,7 @@ struct SearchContent: View {
             .frame(maxWidth: .infinity)
             }
             .background(Theme.paper)
+            .roomForKeyboard()
             // Position and expanded groups belong to this query. Keep both on Back,
             // keyboard changes and later search passes for the same words.
             .onChange(of: query) {
@@ -323,6 +324,7 @@ struct SearchContent: View {
                 .frame(maxWidth: .infinity)
             }
             .background(Theme.paper)
+            .ignoresSafeArea(.keyboard)        // no field here (KeyboardRoom)
             .onAppear {
                 if let target { proxy.scrollTo(target, anchor: .center) }
             }
