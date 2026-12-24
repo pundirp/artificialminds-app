@@ -176,13 +176,22 @@
     font-family:var(--sans);font-size:.8em;font-weight:400;line-height:1.45;letter-spacing:0;text-align:left;white-space:nowrap;
     visibility:hidden;opacity:0;transition:opacity .15s}
   .who:hover .tip,.who:focus-visible .tip,.who.open .tip{visibility:visible;opacity:1}
+  /* Focus ring: Escape closes the box of names and the keyboard stays on the word. 23 December 2026, site-consistency round 53. */
+  .who.shut:focus-visible .tip{visibility:hidden;opacity:0}
 /* Round 7: Pundir, 2 December 2026 begin. Rounded corners, round-6 home spec. 13px on an outer box, 8px on a panel or tile inside one. Look only. */
 /* the tooltip that lists the eight minds: 3px to the panel corner */
 .who .tip{border-radius:8px}
 /* Round 7 end */
 </style>
-<!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
-<style>html[data-ptr] :focus-visible:not(input,textarea,select,[contenteditable]){outline:none!important}</style>
+<!-- focus ring guard begin. One focus style for the whole site (Pundir, 23 December 2026). The ring belongs to a reader on the keyboard. A click or a tap never shows one, also when a key such as Escape or Shift follows it. While the html element has data-ptr, every ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. The keyboard's ring is a thin line in the page's ink, close to the thing and round at the corners. A page may move or reshape a ring. Its width and color are set here alone. Without JavaScript the browser decides when a ring shows. The same block is on every page. focus_ring.py writes it. -->
+<style>
+:where(:focus-visible){outline:1.5px solid;outline-offset:2px}
+:where(a,button,summary,[role=button]):where(:focus-visible){border-radius:4px}
+:focus-visible{outline-width:1.5px!important;outline-color:var(--c-ink,var(--ink,#111))!important}
+a:has(.am-ar):focus-visible{border-radius:0}
+html[data-ptr] :focus-visible{outline:none!important}
+html[data-ptr] :is(input,textarea,select):focus{box-shadow:none!important}
+</style>
 <script>(function(){var r=document.documentElement,nav={ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1,Home:1,End:1};function ptr(){r.setAttribute('data-ptr','')}ptr();addEventListener('pointerdown',ptr,true);addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||(e.altKey&&e.key!=='Tab'))return;if(e.key==='Tab'||(nav[e.key]&&e.defaultPrevented))r.removeAttribute('data-ptr')});})();</script>
 <!-- focus ring guard end -->
 <style>
@@ -191,7 +200,7 @@
 .sp,.sp-end{--m-paper:var(--paper);--m-ink:var(--ink);--m-soft:var(--ink-soft);--m-faint:var(--soft);--m-rule:var(--line)}
 .site-menu,.sp{--m-lab:var(--soft);--m-labsoft:var(--ink-soft)}
 .site-menu,.sp,.sp-end{--ic:28px;--im:24px;--sp-gap:.8rem;--sp-rowh:48px}
-:is(#site-menu,#site-menu-all,#share-panel) .m-sc{font-variant-caps:small-caps;letter-spacing:.06em}
+:is(#site-menu,#site-menu-all,#share-panel,#am-mini) .m-sc{font-variant-caps:small-caps;letter-spacing:.06em}
 p.endlink.endlink{font-variant-caps:small-caps;letter-spacing:.06em;font-size:.82rem}
 /* a page's own rules for its small-capitals class (sc, r-drop-lead) may carry a colour; the labels take theirs from the rules below */
 :is(#site-menu,#site-menu-all,#share-panel) .m-sc{color:inherit;background:none}
@@ -205,6 +214,9 @@ p.endlink.endlink{font-variant-caps:small-caps;letter-spacing:.06em;font-size:.8
 :is(#site-menu,#share-panel,.sp-end) .sp-ic{flex:0 0 var(--ic);width:var(--ic);height:var(--ic);box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
 :is(#site-menu,#share-panel,.sp-end) .sp-ic img{display:block;flex:none;width:var(--im);height:var(--im);max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;object-fit:contain}
 .sp-end .sp-ic.sp-ic-ft{--ic:20px;--im:17px}
+
+/* the parts of an icon stand on it while it moves (icon-script.js) */
+#share-panel .sp-row .sp-ic{position:relative}
 
 /* the short menu: Previous, Read next, All articles, then four entries about the site */
 /* batch 2 (11 December 2026): the chevrons are Astra's ink, filling the old 14px box; the old chevron's faint grey, and its ink under the hand, by opacity */
@@ -258,10 +270,38 @@ p.endlink .sp-end{flex:none;margin:0;padding:0}
 p.endlink.endlink.endlink .sp-end .sp-endbtn{position:relative;display:inline;line-height:inherit;letter-spacing:inherit;text-decoration:none}
 /* 22 December 2026 (round 24 QA fix 3): the button's own box is at least 44px tall, by padding and the same negative margin, so the line does not move */
 p.endlink.endlink.endlink .sp-end .sp-endbtn{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 2));padding-bottom:max(0px,calc((44.5px - 1lh) / 2));margin-top:min(0px,calc((1lh - 44.5px) / 2));margin-bottom:min(0px,calc((1lh - 44.5px) / 2))}
-p.endlink.endlink.endlink .sp-end .sp-endbtn:hover,p.endlink.endlink.endlink .sp-end .sp-endbtn:focus-visible{color:var(--m-ink);text-decoration:underline;text-decoration-color:var(--m-ink);text-decoration-thickness:1px;text-underline-offset:.15em;outline:none}
+p.endlink.endlink.endlink .sp-end .sp-endbtn:hover,p.endlink.endlink.endlink .sp-end .sp-endbtn:focus-visible{color:var(--m-ink);text-decoration:underline;text-decoration-color:var(--m-ink);text-decoration-thickness:1px;text-underline-offset:.15em}
 p.endlink .sp-end .sp-endbtn::after{content:"";position:absolute;left:-.4rem;right:-.4rem;top:50%;height:44px;transform:translateY(-50%)}
 p.endlink :is(#share-panel,.sp-end) .sp-endbtn .sp-ic{display:inline-flex;vertical-align:middle;position:relative;top:-.08em;margin-right:.5rem}
 p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
+/* its icon does what the share icon of the band does (Pundir, 23 December 2026: "At the bottom of all articles, the icon does not animate"):
+   the arrow lifts 2px under the pointer or the keyboard and stays up until it leaves, and while the panel this link has opened shows, the
+   arrow is up and the whole icon is the site red. The tray never moves. At rest the page's one picture shows. For the lift two copies
+   of it, cut to the tray and the arrow, take its place (marks.py, end_share). On a touch screen only the red state shows. */
+:is(#share-panel,.sp-end) .sp-ic.sp-ic-ft :is(img.sh-t,img.sh-a,.sh-red){position:absolute;left:calc((var(--ic) - var(--im)) / 2);top:calc((var(--ic) - var(--im)) / 2)}
+.sp-end .sp-ic-ft :is(.sh-t,img.sh-a){visibility:hidden}
+.sp-end .sp-ic-ft img.sh-a{clip-path:polygon(28% -20%,72% -20%,72% 39%,59% 39%,59% 69%,41% 69%,41% 39%,28% 39%)}
+.sp-end .sp-ic-ft .sh-t{clip-path:polygon(evenodd,-20% -20%,120% -20%,120% 120%,-20% 120%,-20% -20%,28% -20%,72% -20%,72% 39%,59% 39%,59% 69%,41% 69%,41% 39%,28% 39%,28% -20%,-20% -20%)}
+.sp-end .sp-ic-ft .sh-red{display:block;width:var(--im);height:var(--im);overflow:visible;fill:#c3261c;opacity:0;pointer-events:none}
+html:has(#share-panel.sp-atend:popover-open) .sp-end .sp-ic-ft .sh-red{opacity:1}
+html:has(#share-panel.sp-atend:popover-open) .sp-end .sp-ic-ft :is(.sh-t,img.sh-a){visibility:visible;opacity:0}
+html:has(#share-panel.sp-atend:popover-open) .sp-end .sp-ic-ft img:not(.sh-t,.sh-a){visibility:hidden}
+html:has(#share-panel.sp-atend:popover-open) .sp-end .sp-ic-ft .sh-a{translate:0 -2px}
+@media (prefers-reduced-motion:no-preference){
+ /* the way back takes .2s, and the one picture returns when the arrow is down */
+ .sp-end .sp-ic-ft img{transition:translate .2s cubic-bezier(.215,.61,.355,1),opacity .2s ease,visibility 0s .2s}
+ .sp-end .sp-ic-ft .sh-red{transition:translate .2s cubic-bezier(.215,.61,.355,1),opacity .2s ease}
+ .sp-end .sp-ic-ft g.sh-a{transition:translate .2s cubic-bezier(.215,.61,.355,1)}
+ html:has(#share-panel.sp-atend:popover-open) .sp-end .sp-ic-ft :is(img,.sh-red){transition-duration:.2s,.15s,0s;transition-delay:0s}
+ html:not([data-ptr]) .sp-endbtn:focus-visible .sp-ic-ft .sh-a{translate:0 -2px}
+ html:not([data-ptr]) .sp-endbtn:focus-visible .sp-ic-ft :is(.sh-t,img.sh-a){visibility:visible;transition-delay:0s}
+ html:not([data-ptr]) .sp-endbtn:focus-visible .sp-ic-ft img:not(.sh-t,.sh-a){visibility:hidden;transition-delay:0s}
+ @media (hover:hover){
+  .sp-endbtn:hover .sp-ic-ft .sh-a{translate:0 -2px}
+  .sp-endbtn:hover .sp-ic-ft :is(.sh-t,img.sh-a){visibility:visible;transition-delay:0s}
+  .sp-endbtn:hover .sp-ic-ft img:not(.sh-t,.sh-a){visibility:hidden;transition-delay:0s}
+ }
+}
 
 /* touch screens: every row in the menus is at least 44px tall, and the dots' tap area is 46px tall, so at least 44px of it answers a tap after the browser rounds its edges */
 @media (pointer:coarse) and (min-width:420px){
@@ -447,6 +487,7 @@ html:has(#share-panel:popover-open) .am-band-share .sh-arrow{translate:0 -2px}
  .am-share-ic{transition:color .2s ease,opacity .2s ease}
  .sh-arrow{transition:translate .2s cubic-bezier(.215,.61,.355,1)}
  html:has(#share-panel:popover-open) .am-band-share .am-share-ic{transition-duration:.15s}
+ html:not([data-ptr]) .am-band-share:focus-visible .sh-arrow{translate:0 -2px}
  @media (hover:hover){.am-band-share:hover .sh-arrow{translate:0 -2px}}
 }
 @media (forced-colors:active){.am-band-btn .am-share-ic{color:ButtonText;opacity:1}}
@@ -526,7 +567,7 @@ html[data-ptr] :is(.am-band,#am-mini) :focus-visible{outline:none}
  :is(.am-mini-on,html:has(#am-mini:popover-open)) .am-burger .amb-m::before{transition:translate .1s ease-out,opacity .1s ease-out .12s}
  :is(.am-mini-on,html:has(#am-mini:popover-open)) .am-burger .amb-m::after{transition:translate .1s ease-out,rotate .22s cubic-bezier(.215,.61,.355,1) .12s}
 }
-@media (forced-colors:active){.am-burger .amb{color:ButtonText;opacity:1}}
+@media (forced-colors:active){.am-burger .amb{color:ButtonText;opacity:1}.am-burger .amb-m,.am-burger .amb-m::before,.am-burger .amb-m::after{forced-color-adjust:none;background:ButtonText}}
 
 /* the panel: full window width under the band, on the page's paper, with a hairline and a soft shadow under it; content on the band's span */
 #am-mini.am-mini{position:fixed;inset:auto;top:calc(var(--band-h) + var(--am-top, 0px));left:0;right:0;width:auto;max-width:none;height:auto;max-height:calc(100dvh - var(--band-h) - var(--am-top, 0px));margin:0;padding:0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;background:var(--c-paper);color:var(--c-ink);border:0;box-shadow:0 10px 24px -6px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.06);clip-path:inset(0 0 -80px 0);font-family:var(--serif)}
@@ -534,30 +575,68 @@ html[data-ptr] :is(.am-band,#am-mini) :focus-visible{outline:none}
    ink at 30%, from the band's bottom edge down, so the band itself stays clear. The popover closes on a click there (light
    dismiss), as on Escape. The scrim fades in and out with the panel; with reduced motion it simply appears. */
 #am-mini::backdrop{top:calc(var(--band-h, 48px) + var(--am-top, 0px));background:color-mix(in srgb, var(--c-ink) 30%, transparent)}
-.am-mini-in{max-width:var(--band-w);margin:0 auto;padding:calc(1 * var(--amu)) 0 calc(calc(1.6 * var(--amu)) + var(--am-bottom, 0px))}
+.am-mini-in{max-width:var(--band-w);margin:0 auto;padding:calc(.2 * var(--amu)) 0 calc(calc(1.6 * var(--amu)) + var(--am-bottom, 0px))}
 .am-mini ol,.am-mini ul{list-style:none;margin:0;padding:0}
 .am-mini li{margin:0;padding:0}
 .am-mini li::before,.am-mini li::marker{content:none}
-/* mock A, under the cards: a quiet row of two matching text links, each with its small icon; space alone sets it off */
-.am-mini-foot{display:flex;flex-wrap:wrap;align-items:center;gap:0 calc(2 * var(--amu));margin-top:calc(1.3 * var(--amu))}
-.am-mini-foot a{display:inline-flex;align-items:center;gap:calc(.5 * var(--amu));min-height:44px;font-family:var(--serif);font-size:calc(.82 * var(--amu));color:var(--c-grey);text-decoration:none}
-.am-mini-foot a img{display:block;width:20px;height:20px;opacity:.6}
-.am-mini-foot a:is(:hover,:focus-visible){color:var(--c-ink)}
-.am-mini-foot a:is(:hover,:focus-visible) img{opacity:1}
-.am-mini-foot a:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
-.am-mini-foot a:focus-visible{outline:2px solid var(--c-ink);outline-offset:2px;border-radius:2px}
+/* the actions on top (Pundir, 23 December 2026: the menu "is primarily to get to other actions and navigating to the articles is just
+   one purpose"). Rows of the share panel's kind: a 24px icon in a 28px box, calc(.8 * var(--amu)), the words at the body size, 48px high, a hairline
+   between two rows and one under the last. From 1001px, where the page's column is wider, the rows stand side by side, over one hairline. */
+#am-mini .am-mini-acts{border-bottom:1px solid var(--c-hairline)}
+#am-mini .am-mini-acts li:not(:last-child){border-bottom:1px solid var(--c-hairline)}
+/* Top of page shows when the menu opens more than one window down an article (band-script.js, am-down). It and Contents need the script */
+#am-mini .am-mini-acts :is(.am-act-top,.am-act-js){display:none}
+.am-js #am-mini .am-mini-acts .am-act-js,.am-js #am-mini.am-down .am-mini-acts .am-act-top{display:block}
+#am-mini .am-mini-acts a{display:flex;align-items:center;gap:calc(.8 * var(--amu));box-sizing:border-box;min-height:48px;margin:0;padding:0;border:0;background:none;font-family:var(--serif);font-size:calc(1 * var(--amu));line-height:1.3;color:var(--c-ink);text-align:left;text-decoration:none;-webkit-tap-highlight-color:transparent}
+#am-mini .am-act-ic{position:relative;flex:0 0 28px;width:28px;height:28px;display:flex;align-items:center;justify-content:center}
+#am-mini .am-act-ic img{display:block;flex:none;width:24px;height:24px;max-width:none;margin:0;padding:0;border:0;background:none}
+#am-mini .am-act-ic .am-up{rotate:90deg}
+/* the arrow of Top of page leans 3px the way it points, as the back links' arrows do (23 December 2026, evening) */
+@media (prefers-reduced-motion:no-preference){
+ #am-mini .am-act-ic .am-up{transition:translate .16s cubic-bezier(.215,.61,.355,1)}
+ html:not([data-ptr]) #am-mini a:focus-visible .am-up{translate:0 -3px}
+ @media (hover:hover){#am-mini a:hover .am-up{translate:0 -3px}}
+}
+#am-mini .am-act-l{position:relative;top:.06em}
+#am-mini .am-mini-acts a:hover .am-act-l{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+#am-mini .am-mini-acts a:focus-visible{outline:2px solid var(--c-ink);outline-offset:-2px;border-radius:4px}
+@media (min-width:1001px){
+ #am-mini .am-mini-acts{display:flex;flex-wrap:wrap;gap:0 calc(2.2 * var(--amu));padding-bottom:calc(.3 * var(--amu))}
+ #am-mini .am-mini-acts li:not(:last-child){border-bottom:0}
+ #am-mini .am-mini-acts a{gap:calc(.55 * var(--amu));white-space:nowrap}
+ #am-mini .am-mini-acts a:focus-visible{outline-offset:2px}
+}
+/* the heading over the cards, in the grey small capitals of the share panel's Close. The class that makes small capitals is the page's
+   own, on the span in it, and may carry a colour */
+#am-mini .m-sc{color:inherit;background:none}
+/* a page's own space under its sections (c09) does not reach the menu */
+#am-mini .am-mini-sec{margin:0}
+#am-mini .am-mini-h{margin:0;padding:calc(1.1 * var(--amu)) 0 calc(.55 * var(--amu));border:0;max-width:none;font-family:var(--serif);font-size:calc(1 * var(--amu));line-height:1.3;color:var(--c-grey);text-align:left}
+/* Load more (Pundir, 23 December 2026: "do the Load more thing we do at the bottom of the articles"): the measures of .cr-load in
+   article-end/continue.css, 44px high against the cards. The cards it brings stay out of sight only where the script runs. */
+#am-mini .am-more{display:none;appearance:none;-webkit-appearance:none;align-items:center;justify-content:center;box-sizing:border-box;width:max-content;max-width:none;min-width:44px;height:44px;min-height:44px;margin:0 auto;padding:0 12px;border:0;background:none;box-shadow:none;color:var(--c-grey);text-transform:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.am-js #am-mini .am-more{display:flex}
+.am-js #am-mini.am-all .am-more{display:none}
+/* the first view is full rows alone (Pundir, 23 December 2026): one row of three, four or six cards, two rows of two on a phone. The
+   widths are those of the columns of .amv-list, below */
+@media (max-width:560px),(min-width:901px) and (max-width:1199px){.am-js #am-mini:not(.am-all) .am-not-4{display:none}}
+@media (min-width:561px) and (max-width:900px){.am-js #am-mini:not(.am-all) .am-not-3{display:none}}
+@media (min-width:1200px){.am-js #am-mini:not(.am-all) .am-not-6{display:none}}
+#am-mini .am-more .cr-when{display:flex;align-items:center;gap:.4em;font-family:var(--serif);font-size:calc(.82 * var(--amu));line-height:1.35;color:var(--c-grey);white-space:nowrap}
+#am-mini .am-more .cr-chev{display:block;flex:none;width:.75em;height:.75em;margin:0;padding:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;overflow:visible;position:relative;top:1px}
+#am-mini .am-more:is(:hover,:focus-visible,:active) .cr-when{color:var(--c-ink)}
+#am-mini .am-more:focus-visible{outline:2px solid var(--c-ink);outline-offset:-6px;border-radius:3px}
+#am-mini .am-more:active .cr-chev{transform:translateY(2px)}
+@media (prefers-reduced-motion:no-preference){
+ #am-mini .am-more .cr-when,#am-mini .am-more .cr-chev{transition:color .16s ease,transform .16s ease}
+ #am-mini.am-all .am-new{animation:am-later-in .3s ease both}
+ @keyframes am-later-in{from{opacity:0}}
+}
 /* round 24 QA, fix 4: while the panel or the share card is open, the page under it stays still, at every width */
 html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hidden}
 /* phones: the panel fills the screen under the band and scrolls inside itself */
 @media (max-width:560px){
  #am-mini.am-mini{height:calc(100dvh - var(--band-h) - var(--am-top, 0px));padding-bottom:env(safe-area-inset-bottom, 0px);box-shadow:none}
- .am-mini-foot{gap:0 calc(1.5 * var(--amu));margin-top:calc(.9 * var(--amu))}
-}
-/* 22 December 2026 (QA): at 360px and below the two foot links stay on one line in every browser */
-@media (max-width:360px){
- .am-mini-foot{column-gap:calc(.75 * var(--amu))}
- .am-mini-foot a{gap:calc(.35 * var(--amu))}
- .am-mini-foot a img{width:18px;height:18px}
 }
 /* the slide: the panel opens down from under the band, quickly, and closes the same way; none under reduced motion */
 @media (prefers-reduced-motion:no-preference){
@@ -579,6 +658,8 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
    too small for the size of the cards"): titles at the small size, numbers at the body size, both serif, regular, roman, ink; lining tabular figures, so 1 and 12 take the same width. */
 #am-mini{--card-pink:#fdf5f3;--card-line:#d9d0cc;--card-line-hover:#c2b6b1}
 #am-mini .amv-list{list-style:none;margin:0;padding:0}
+/* room for the focus ring when the keyboard scrolls the panel to a card (23 December 2026) */
+#am-mini.am-mini{scroll-padding:12px 0}
 #am-mini .amv-list li{margin:0;padding:0}
 #am-mini .amv-list li::before,#am-mini .amv-list li::marker{content:none}
 #am-mini .amv-list a{color:var(--c-ink);text-decoration:none}
@@ -586,13 +667,19 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
 #am-mini .amv-t{display:block;font-family:var(--serif);font-size:calc(.82 * var(--amu));font-weight:var(--w-regular, 400);line-height:1.3;color:var(--c-ink);text-wrap:pretty;text-decoration-line:none;text-decoration-thickness:1px;text-underline-offset:.16em}
 #am-mini .amv-sub{display:block}
 #am-mini .amv-nw{white-space:nowrap}
-/* the article the reader is on: the white card, with its picture area light grey in place of the pink, the same grey as the
-   three-dot menu's band for the current page; it does not lift or take a click (Pundir, 22 December 2026: "make the background of
-   the picture area grey instead of pink, instead of making the background of the tile grey"). Its number is in the
-   same ink as the others: the grey alone marks the card (Pundir, 23 December 2026: "we don't need to make a number red") */
+/* the article the reader is on: a card like the others, and the folded corner below alone marks it (Pundir, 23 December 2026: "Just the
+   dog ear thing is enough to indicate what article you're on. The gray background needs to go"). It does not lift or take a click. */
 #am-mini .amv-list a[aria-current="page"]{pointer-events:none;cursor:default}
-#am-mini .amv-list a[aria-current="page"] .amv-pic{background:color-mix(in srgb, var(--c-ink) 5%, var(--c-paper))}
 #am-mini .amv-pic img{display:block;border:0;background:none}
+/* the top right corner of that picture is folded over, as a reader folds the corner of a page to keep the place (Pundir, 23 December 2026;
+   Astra's drawing). It is 15px, a red flap with paper where the corner was, so it covers the picture's round corner. It folds each time the menu
+   opens, in .21s, .12s after the panel starts to come down, so the panel does not hide the move. It stays folded while the menu is open. */
+#am-mini .amv-list a[aria-current="page"] .amv-pic::after{content:"";position:absolute;top:0;right:0;width:15px;height:15px;background:linear-gradient(45deg,var(--c-red) calc(50% - .4px),var(--c-paper) calc(50% + .4px));transform-origin:100% 0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+ #am-mini:popover-open .amv-list a[aria-current="page"] .amv-pic::after{animation:am-corner .21s ease-out .12s backwards}
+ @keyframes am-corner{from{transform:scale(0)}}
+}
+@media (forced-colors:active){#am-mini .amv-list a[aria-current="page"] .amv-pic::after{forced-color-adjust:none;background:linear-gradient(45deg,var(--c-red) 50%,Canvas 50%)}}
 #am-mini .amv-list a:focus-visible{outline:2px solid var(--c-ink);outline-offset:3px;border-radius:13px}
 /* three columns from 561px to 900px (four rows), four up to 1199px (three rows), six from 1200px (two rows; Pundir, 22 December 2026: "they should all fit in two rows") */
 #am-mini .amv-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(.9 * var(--amu))}
@@ -601,8 +688,6 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
 @media (min-width:1200px){#am-mini .amv-list{grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(.8 * var(--amu))}}
 /* the panel's content keeps the band's span at every width: the cards' left edge under the lettering, their right edge under the X
    (Pundir, 22 December 2026) */
-/* where six cards are still under about 215px wide, a subtitle runs on after its title, so no title takes four lines */
-@media (min-width:1200px) and (max-width:1499px){#am-mini .amv-sub{display:inline}}
 @media (min-width:1200px){#am-mini .amv-list{gap:calc(.7 * var(--amu))}#am-mini .amv-list li a{grid-template-columns:calc(1.1 * var(--amu)) minmax(0,1fr);column-gap:calc(.3 * var(--amu));padding-left:calc(.3 * var(--amu));padding-right:calc(.3 * var(--amu))}}
 /* every card the height of its row; the text block sits at the top under the picture; a fixed number column, so every title
    starts at the same x, and number and title share the baseline of the title's first line */
@@ -615,6 +700,8 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
 #am-mini .amv-n{grid-area:n;align-self:baseline;justify-self:end}
 #am-mini .amv-t{grid-area:t;align-self:baseline}
 #am-mini .amv-list a:is(:hover,:focus-visible){border-color:var(--card-line-hover);box-shadow:0 1px 2px rgba(60,30,24,.05),0 8px 20px rgba(60,30,24,.11)}
+/* Load more gives the first new card the focus: after a click it does not stand raised */
+html[data-ptr] #am-mini .amv-list a:focus-visible:not(:hover){border-color:var(--card-line);box-shadow:none}
 @media (prefers-reduced-motion:no-preference){#am-mini .amv-list a{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}#am-mini .amv-list a:hover{transform:translateY(-3px)}}
 /* phones: the same card as on a wide screen, two in a row (Pundir, 23 December 2026: "The cards dont look like cards. When the
    resolution is big ... the card looks great"). The gap, the side padding and the number column are those of the wide cards, and
@@ -627,15 +714,14 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
  #am-mini .amv-sub{display:inline}
 }
 
-/* short windows with three or four columns (22 December 2026, QA): flatter picture boxes and less padding, so three rows of four and the two
-   foot links fit in about 720px at 1024 by 768; the type keeps its size */
+/* short windows with three or four columns (22 December 2026, QA): flatter picture boxes and less padding, so the actions, the heading and
+   three rows of four fit in about 720px at 1024 by 768; the type keeps its size */
 @media (min-width:561px) and (max-width:1199px) and (max-height:850px){
- .am-mini-in{padding-top:calc(.7 * var(--amu))}
+ #am-mini .am-mini-h{padding:calc(.6 * var(--amu)) 0 calc(.4 * var(--amu))}
  #am-mini .amv-list{gap:calc(.6 * var(--amu))}
  #am-mini .amv-list a{padding:calc(.3 * var(--amu)) calc(.3 * var(--amu)) calc(.4 * var(--amu))}
  #am-mini .amv-pic{aspect-ratio:2 / 1;margin-bottom:calc(.4 * var(--amu))}
  #am-mini .amv-pic img{inset:calc(.35 * var(--amu)) calc(.35 * var(--amu)) calc(.3 * var(--amu));width:calc(100% - calc(.7 * var(--amu)));height:calc(100% - calc(.65 * var(--amu)))}
- .am-mini-foot{margin-top:calc(.6 * var(--amu))}
 }
 @media (min-width:561px) and (max-width:1199px) and (max-height:720px){#am-mini .amv-pic{aspect-ratio:5 / 2}}
 
@@ -654,7 +740,7 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
  #share-panel.sp:not(:popover-open){transform:translateY(100%)}
  @starting-style{#share-panel.sp:popover-open{transform:translateY(100%)}}
 }
-@media (forced-colors:active){.am-band-mark{fill:LinkText}.am-band-btn img,.am-mini-foot a img{forced-color-adjust:none;background:#fff;opacity:1}.am-burger-ic path{stroke:ButtonText}#am-mini{border:1px solid CanvasText}}
+@media (forced-colors:active){.am-band-mark{fill:LinkText}.am-band-btn img,#am-mini .am-act-ic img{forced-color-adjust:none;background:#fff;opacity:1}.am-burger-ic path{stroke:ButtonText}#am-mini.am-mini{border:1px solid CanvasText}}
 @media print{.am-band,#am-mini{display:none}}
 
 /* past the end of the page (Pundir, 23 December 2026: "Past the end of the page is also good, do that one too"). When a reader pulls past
@@ -671,10 +757,9 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
 /* the drawn line that stands in for the rule while it bends, on a layer of its own, so that a bend repaints this strip alone */
 .am-string{position:absolute;display:block;height:40px;margin:0;overflow:hidden;opacity:0;pointer-events:none;contain:strict;will-change:transform}
 .am-string path{fill:none;stroke-width:1px}
-@media print{.am-string{display:none}}
+@media print{.am-string,.am-quotes{display:none}}
 :root{--band-w:1320px}
 @media (min-width:1001px){:root{--band-w:1320px}}
-@media (min-width:1200px){html #am-mini.am-mini{padding-left:max(40px, env(safe-area-inset-left, 0px));padding-right:max(40px, env(safe-area-inset-right, 0px))}.am-mini-in{max-width:max(var(--band-w), min(1600px, 100vw - 80px))}}
 .am-band,#am-mini,#share-panel{--c-paper:var(--paper);--c-ink:var(--ink);--c-hairline:var(--line);--c-grey:var(--soft);--c-frame:#cccccc;--c-red:#c3261c}
 :root{--amu:19px}
 @media (max-width:760px){:root{--amu:17.5px}}
@@ -687,16 +772,8 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
 #am-mini.am-mini{padding-left:max(var(--amb-px), env(safe-area-inset-left, 0px));padding-right:max(var(--amb-px), env(safe-area-inset-right, 0px))}
 #share-panel.sp{right:max(var(--amb-px), calc((100vw - var(--band-w)) / 2))}
 ::target-text{background-color:#fbe3de;color:inherit}
-/* site-logo: the back links to the main site keep their arrow; the words are Astra's lettering (site_logo.py) */
-a.am-logo{--am-h:12px}
-/* the footer links (am-u, outside a running head) are 14px tall, so the lettering reads at the size of the small capitals beside it
-   (Pundir, 22 December 2026: "we have to make the Artificial Minds bigger") */
-a.am-logo.am-u:not(.runhead *){--am-h:14px}
-a.am-logo svg.am-mark{display:inline-block;height:var(--am-h);width:calc(var(--am-h) * 7.982);max-width:none;max-height:none;margin:0 0 0 .5em;padding:0;border:0;vertical-align:-.04em;fill:currentColor;overflow:visible;box-shadow:none;background:none}
-a.am-logo.am-u:hover svg.am-mark,a.am-logo.am-u:focus-visible svg.am-mark{box-shadow:0 2px 0 -1px currentColor}
-a.am-logo.am-tap{padding-top:max(0px,calc((44.5px - 1lh) / 2));padding-bottom:max(0px,calc((44.5px - 1lh) / 2));margin-top:min(0px,calc((1lh - 44.5px) / 2));margin-bottom:min(0px,calc((1lh - 44.5px) / 2))}
-a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
-@media (forced-colors:active){a.am-logo svg.am-mark{fill:LinkText}}
+/* the link home at the foot of the page (site_logo.py): set in words, with a tap target of 44px */
+a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 2));padding-bottom:max(0px,calc((44.5px - 1lh) / 2));margin-top:min(0px,calc((1lh - 44.5px) / 2));margin-bottom:min(0px,calc((1lh - 44.5px) / 2))}
 /* site-menu end */
 </style>
 </head>
@@ -704,6 +781,242 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 <!-- site-menu begin -->
 <script>document.documentElement.classList.add('am-js')</script>
 <script>
+/* The icons beside the share panel's rows, Full site map and About in the menu, the appendix marks and Load more each have one small
+   move (Pundir, 23 December 2026; the moves and their times are Astra's). stamp_menu.py puts this script before press-script.js, so
+   a move is off before the press reads the icon.
+   A move plays once when a mouse arrives and once when the keyboard arrives. It never loops, and a finger never starts one. It is taken
+   off the moment a button or a key goes down, so the click finds the control as it is at rest. A mouse that leaves lets the move finish.
+   At rest the page holds the site's own icon and nothing else. For the length of a move the icon is out of sight and copies of the same
+   picture, each cut to one part by clip-path, stand in its place. The cuts run through white, or through ink where
+   the parts overlap, so the first and the last frame are the icon at rest. Every point below is on Astra's square of 128. */
+(function () {
+  'use strict';
+  if (!window.matchMedia || !window.Map || !window.PointerEvent) return;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
+  var CONTROLS = '#share-panel .sp-row,#po .po-share,#po .po-copy,#ibtn,.sig .in,.ams-open,.am-mini-acts a,.apx2-rowbtn,.apx2-xb,.cr-load,.am-more';
+  var live = new Map();
+
+  /* Astra's curves: a half cosine, and a beat that goes out by b and is back by c */
+  function rise(t, a, b) { t = Math.min(1, Math.max(0, (t - a) / (b - a))); return .5 - .5 * Math.cos(Math.PI * t); }
+  function beat(t, a, b, c) { return rise(t, a, b) - rise(t, b, c); }
+  function pct(x) { return +(x / 1.28).toFixed(3) + '%'; }
+  function shape(p) { var o = []; for (var i = 0; i < p.length; i += 2) o.push(pct(p[i]) + ' ' + pct(p[i + 1])); return o.join(','); }
+  function poly(p) { return 'polygon(' + shape(p) + ')'; }
+  function box(l, t, r, b) { return poly([l, t, r, t, r, b, l, b]); }
+  /* everything but the shape p */
+  function not(p) { return 'polygon(evenodd,' + shape([-20, -20, 148, -20, 148, 148, -20, 148, -20, -20].concat(p, p.slice(0, 2), [-20, -20])) + ')'; }
+  function ring(x, y, r) { for (var o = [], i = 0; i < 32; i++) o.push(x + r * Math.cos(i * Math.PI / 16), y + r * Math.sin(i * Math.PI / 16)); return o; }
+
+  /* one move on a control: ms is its length. look(t) gives the style of a part at t, 0 to 1. The styles are written frame by frame. A
+     browser puts an animation on a layer of its own, and there a thin line is drawn a little heavier or lighter than at rest. */
+  /* Firefox puts a picture on whole pixels of the screen, but a turned or scaled one on whole CSS pixels, so on a sharp screen a part stood
+     half a pixel from its icon. This is the way back. The tiny turn keeps Firefox to the one rule for the whole move. */
+  var FIREFOX = window.CSS && CSS.supports && CSS.supports('-moz-appearance', 'none');
+  function nudge(img) {
+    var r = img.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    function n(v) { return Math.round(v * d) / d - Math.round(v); }
+    return FIREFOX && (n(r.left) || n(r.top)) ? 'translate(' + n(r.left) + 'px,' + n(r.top) + 'px) rotate(.01deg) ' : '';
+  }
+  function Move(el, ms) { this.el = el; this.ms = ms; this.parts = []; this.extra = []; }
+  Move.prototype.run = function (node, look) { this.parts.push([node, look]); };
+  Move.prototype.at = function (t) {
+    /* the first frame and a last one are the icon itself, with no parts */
+    if (t < .015 || t > .985) return this.rest();
+    this.extra.forEach(function (x) { x.style.display = 'block'; });
+    this.parts.forEach(function (p) { var k = p[1](t), n; for (n in k) p[0].style.setProperty(n, k[n]); });
+  };
+  Move.prototype.rest = function () {
+    this.extra.forEach(function (x) { x.style.display = 'none'; });
+    this.parts.forEach(function (p) { for (var n in p[1](0)) p[0].style.removeProperty(n); if (!p[0].getAttribute('style')) p[0].removeAttribute('style'); });
+  };
+  Move.prototype.go = function () {
+    var m = this, from = performance.now();
+    live.set(m.el, m);
+    m.at(0);
+    (function next() {
+      m.frame = requestAnimationFrame(function () {
+        var t = Math.max(0, performance.now() - from) / m.ms;
+        if (t < 1) { m.at(t); next(); } else m.off();
+      });
+    })();
+  };
+  Move.prototype.off = function () {
+    cancelAnimationFrame(this.frame);
+    live.delete(this.el);
+    this.rest();
+    this.extra.forEach(function (x) { x.remove(); });
+  };
+  Move.prototype.lay = function (img, node) {
+    var h = img.parentNode, r = img.getBoundingClientRect(), p = h.getBoundingClientRect();
+    node.setAttribute('aria-hidden', 'true');
+    node.style.cssText = 'position:absolute;margin:0;pointer-events:none;overflow:visible;left:' + (r.left - p.left) + 'px;top:' + (r.top - p.top) + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
+    h.appendChild(node);
+    /* where the icon's own parent does not carry the place (a link with a picture in it), the copy is brought onto the icon */
+    var q = node.getBoundingClientRect(), dx = r.left - q.left, dy = r.top - q.top;
+    if (Math.abs(dx) > 2 || Math.abs(dy) > 2) { node.style.left = parseFloat(node.style.left) + dx + 'px'; node.style.top = parseFloat(node.style.top) + dy + 'px'; }
+    this.extra.push(node);
+    return node;
+  };
+  /* a part that keeps still */
+  Move.prototype.cut = function (img, clip) { this.part(img, clip, 64, 64, function () { return 'none'; }); };
+  /* a part: a copy of the picture the browser already shows. The first part takes the icon itself out of sight. */
+  Move.prototype.part = function (img, clip, x, y, look) {
+    if (!this.parts.length) this.run(img, function () { return { 'clip-path': 'polygon(0 0,0 0,0 0)' }; });
+    var c = new Image(), by = nudge(img);
+    c.alt = ''; c.decoding = 'sync'; c.src = img.currentSrc || img.src;
+    this.lay(img, c);
+    c.style.clipPath = clip;
+    c.style.transformOrigin = pct(x) + ' ' + pct(y);
+    this.run(c, function (t) { var k = look(t); return { transform: k === 'none' ? k : by + k }; });
+  };
+  /* ink drawn over the icon */
+  Move.prototype.draw = function (img, inside) {
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 128 128');
+    s.innerHTML = inside;
+    return this.lay(img, s);
+  };
+
+  var MOVES = {
+    /* the handset shakes three times inside the still bubble */
+    'whatsapp': [460, function (m, img) {
+      m.cut(img, not(ring(64, 64, 38)));
+      m.part(img, poly(ring(64, 64, 38)), 64, 64, function (t) {
+        /* the first and the last shake are nearly as wide as the middle one, so all three are seen */
+        var k = Math.sin(6 * Math.PI * t) * Math.pow(Math.max(0, Math.sin(Math.PI * t)), .3);
+        return 'translate(' + pct(5 * k) + ',' + pct(-2.5 * k) + ') rotate(' + 17 * k + 'deg)';
+      });
+    }],
+    /* the flap opens over the top edge, a sheet looks out, and both go back */
+    'email': [480, function (m, img) {
+      var L = 19, T = 36.3, R = 109, B = 75;
+      m.cut(img, not([L, T, R, T, R, B, L, B]));
+      /* the picture's own flap for the start and the end, and a drawn one in between, because a picture pressed flat loses its line */
+      function open(t) { return 1 - 1.82 * beat(t, 0, .38, .93); }
+      m.part(img, box(L, T, R, B), 64, 35.5, function (t) { return 'scaleY(' + (open(t) > .75 ? open(t) : 0) + ')'; });
+      var s = m.draw(img, '<path vector-effect="non-scaling-stroke" fill="none" stroke="#000" stroke-linejoin="round" d="M18.5 35.5L64 68.5L109.5 35.5"/>' +
+        '<svg width="128" height="35" viewBox="0 0 128 35"><g fill="#fff" stroke="#000" stroke-width="3"><path d="M34 60V37H94V60"/><path stroke-width="2.4" d="M44 44H76"/></g></svg>');
+      s.firstChild.style.cssText = 'transform-origin:64px 35.5px;stroke-width:' + 3.6 / 128 * img.width + 'px';
+      m.run(s.firstChild, function (t) { return { transform: 'scaleY(' + open(t) + ')', visibility: open(t) > .75 ? 'hidden' : 'visible' }; });
+      m.run(s.querySelector('g'), function (t) { return { transform: 'translateY(' + -15 * beat(t, .18, .53, .85) + 'px)' }; });
+    }],
+    /* the dot of the i sends a second dot across to the n on a fine line */
+    'linkedin': [465, function (m, img) {
+      var s = m.draw(img, '<path d="M43 42H82" stroke="#000" stroke-width="2.85"/><circle cx="43" cy="42" r="6.1"/>');
+      s.firstChild.style.transformOrigin = s.lastChild.style.transformOrigin = '43px 42px';
+      m.run(s.firstChild, function (t) { return { transform: 'scaleX(' + beat(t, .03, .39, .98) + ')' }; });
+      m.run(s.lastChild, function (t) { var k = beat(t, .03, .39, .98); return { transform: 'translateX(' + 39 * k + 'px) scale(' + Math.min(1, .7 + 3 * k) + ')' }; });
+    }],
+    /* the wings fold in once, then flutter */
+    'bluesky': [450, function (m, img) {
+      m.part(img, box(-20, -20, 148, 148), 64, 66, function (t) {
+        var k = .64 * beat(t, 0, .34, .74) + .19 * beat(t, .64, .81, 1);
+        return 'scale(' + (1 - k) + ',' + (1 + .075 * k) + ')';
+      });
+    }],
+    /* the two strokes turn at their crossing, as scissors do */
+    'x': [360, function (m, img) {
+      var BAR = [10.5, 14, 48, 14, 117.5, 113.5, 82.5, 113.5];
+      function turn(d) { return function (t) { return 'rotate(' + d * beat(t, .01, .42, .95) + 'deg)'; }; }
+      m.part(img, poly([99, 13, 118, 13, 118, 20, 76.5, 58.5, 70.6, 55.8, 69.8, 49.8]), 64, 64, turn(12));
+      m.part(img, poly([10, 114, 10, 108, 50.8, 64.3, 56, 67.2, 58.9, 73.8, 28, 114]), 64, 64, turn(12));
+      m.part(img, poly(BAR), 64, 64, turn(-12));
+    }],
+    /* the two branches open from the point they share, the lower a moment later */
+    'more-options': [405, function (m, img) {
+      m.part(img, box(36, -20, 148, 64), 28, 64, function (t) { return 'rotate(' + -10.3 * beat(t, 0, .42, 1) + 'deg)'; });
+      m.part(img, box(36, 64, 148, 148), 28, 64, function (t) { return 'rotate(' + 10.3 * beat(t, .065, .48, 1) + 'deg)'; });
+      m.cut(img, poly(ring(27.8, 64.4, 11.6)));     /* the point they share is the picture's own dot */
+    }],
+    /* the dot lifts, then nods towards the tip of the i. The nod alone is 1.5px, because the tip is that near; the lift makes it 4px */
+    'about': [420, function (m, img) {
+      m.cut(img, box(0, 37, 128, 128));
+      m.part(img, box(0, 0, 128, 37), 64, 64, function (t) { var up = beat(t, 0, .28, .6), k = beat(t, .42, .7, 1); return 'translate(' + pct(2 * up - 7 * k) + ',' + pct(8 * k - 13 * up) + ')'; });
+    }],
+    /* the three lines of the list step 2.4px to the right, one after the other from the top. The dots keep still. (23 December
+       2026; of the kind of Full site map's move, because Astra has drawn none for this icon.) */
+    'contents': [420, function (m, img) {
+      m.cut(img, box(-20, -20, 32, 148));
+      [[-20, 47.5, 0], [47.5, 80, .12], [80, 148, .24]].forEach(function (q) {
+        m.part(img, box(32, q[0], 148, q[1]), 64, 64, function (t) { return 'translateX(' + pct(12.8 * beat(t, q[2], q[2] + .34, q[2] + .74)) + ')'; });
+      });
+    }],
+    /* the magnifying glass tips round its lens and springs back, as the one in the band does */
+    'search': [340, function (m, img) {
+      m.part(img, box(-20, -20, 148, 148), 53.5, 54.7, function (t) { return 'rotate(' + (-20 * beat(t, 0, .44, .78) + 2 * beat(t, .7, .82, 1)) + 'deg)'; });
+    }],
+    /* the two links of the chain slide into each other, as in the share panel */
+    'copy-link': [335, function (m, img) {
+      var LOW = [-20, -20, 40, -20, 50, 44, 81, 44, 81, 64, 48, 64, 48, 84, 90, 84, 148, 148, -20, 148];
+      [[not(LOW), -1], [poly(LOW), 1]].forEach(function (q) {
+        m.part(img, q[0], 64, 64, function (t) { var k = q[1] * LINK * (beat(t, 0, .37, .8) - .14 * beat(t, .73, .86, 1)); return 'translate(' + pct(k) + ',' + pct(-k) + ')'; });
+      });
+    }],
+    /* the arrow lifts out of the tray by the 2px of the band's share icon and comes back */
+    'share': [400, function (m, img) {
+      var ARROW = [35.8, -25.6, 92.2, -25.6, 92.2, 50, 75.5, 50, 75.5, 88.3, 52.5, 88.3, 52.5, 50, 35.8, 50];
+      m.cut(img, not(ARROW));
+      m.part(img, poly(ARROW), 64, 64, function (t) { return 'translateY(' + pct(-10.7 * beat(t, 0, .42, 1)) + ')'; });
+    }],
+    /* the two lower boxes move apart, and the line that joins them grows with them */
+    'site-map': [420, function (m, img) {
+      var A = 51.2, B = 76.8;
+      m.cut(img, box(0, 0, 128, A));
+      [[0, 64, -1, .03, .4, .96], [64, 128, 1, .08, .48, 1]].forEach(function (q) {
+        function k(t) { return 18 * beat(t, q[3], q[4], q[5]); }
+        m.part(img, box(q[0], A, q[1], B), 64, 64, function (t) { return 'scaleX(' + (1 + k(t) / 34) + ')'; });
+        m.part(img, box(q[0], B, q[1], 128), 64, 64, function (t) { return 'translateX(' + pct(q[2] * k(t)) + ')'; });
+      });
+    }]
+  };
+
+  function play(el) {
+    if (calm.matches || live.has(el) || el.matches('[aria-current],:disabled')) return;
+    var m, x, chain;
+    if ((x = el.querySelector('.apx2-x'))) {
+      /* the mark is still turning from the plus to the X, or back */
+      if (!x.getAnimations || x.getAnimations({ subtree: true }).some(function (a) { return a.effect && a.effect.pseudoElement; })) return;
+      /* the X: its two strokes fold shut into one line and open again. The plus: the upright folds into the level stroke. appendix.css
+         draws both from --x-fold, 0 at rest and 1 when folded. */
+      var X = el.closest('.apx2-open,.apx2-xb');
+      m = new Move(el, X ? 310 : 325);
+      m.run(x, function (t) { return { '--x-fold': X ? beat(t, 0, .46, 1) : beat(t, 0, .36, .96) }; });
+    } else if (el.matches('.cr-load,.am-more')) {
+      /* the arrow of Load more drops 2.5px, and its tip dips below the two ends */
+      m = new Move(el, 330);
+      m.run(el.querySelector('.cr-chev path'), function (t) { var k = beat(t, 0, .45, 1); return { transform: 'translateY(' + 6 * k + 'px) scaleY(' + (1 + .3 * k) + ')', 'transform-origin': '12px 9px' }; });
+    } else if ((chain = el.querySelector('.sp-fall'))) {
+      /* the two links of the chain slide into each other. The clipboard belongs to a copy that has worked, so nothing moves while it shows. */
+      if (el.classList.contains('sp-copied') || (chain.getAnimations && chain.getAnimations().length)) return;
+      m = new Move(el, 335);
+      [-1, 1].forEach(function (d, i) {
+        m.run(chain.children[i], function (t) { var k = d * LINK * (beat(t, 0, .37, .8) - .14 * beat(t, .73, .86, 1)); return { translate: k + 'px ' + -k + 'px' }; });
+      });
+    } else {
+      x = el.querySelector('img.am-ic,img[src*="/icons/"]');
+      var name = x && /\/am-([\w-]+)\.png/.exec(x.currentSrc || x.src), move = name && MOVES[name[1]];
+      if (!move || !x.complete || !x.naturalWidth) return;
+      m = new Move(el, move[0]);
+      move[1](m, x);
+    }
+    m.go();
+  }
+  var LINK = 7;   /* each link moves 1.9px at 24px. Astra's 5 is 1.3px, which is hard to see on a screen of ordinary density */
+  function stop() { live.forEach(function (m) { m.off(); }); }
+  function control(e) { return e.target && e.target.closest && e.target.closest(CONTROLS); }
+
+  document.addEventListener('pointerover', function (e) {
+    var el = e.pointerType === 'mouse' && !e.buttons && control(e);
+    if (el && !el.contains(e.relatedTarget)) play(el);
+  });
+  document.addEventListener('focusin', function (e) {
+    var el = control(e);
+    try { if (el && el.matches(':focus-visible') && !document.documentElement.hasAttribute('data-ptr')) play(el); } catch (x) {}
+  });
+  ['pointerdown', 'click', 'pagehide', 'beforeprint'].forEach(function (n) { window.addEventListener(n, stop, true); });
+  window.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') stop(); }, true);
+  if (calm.addEventListener) calm.addEventListener('change', stop);
+})();
 /* Buttons give a little when pressed, on the whole page (22 December 2026). stamp_menu.py puts this script first in the page, so its
    listeners run before any other.
    The size of the give fits the size of what the reader sees: the button's box where it has one, else its words or icon, and the button
@@ -723,7 +1036,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
    painted, so the reader sees one move with no jump. */
 (function () {
   'use strict';
-  var PRESS = 'button,summary,[role=button],input:is([type=button],[type=submit],[type=reset]),a:is(.am-band-btn,.sp-row),#am-mini .amv-list a', NOT = ':disabled,[aria-disabled=true],[role=slider],.imgwrap,#bf,.c-open', EASE = 'cubic-bezier(.25,.46,.45,.94)', DOWN = 90, BACK = 160;
+  var PRESS = 'button,summary,[role=button],input:is([type=button],[type=submit],[type=reset]),a:is(.am-band-btn,.sp-row,.sig .in),#am-mini :is(.amv-list,.am-mini-acts) a', NOT = ':disabled,[aria-disabled=true],[role=slider],.imgwrap,#bf,.c-open', EASE = 'cubic-bezier(.25,.46,.45,.94)', DOWN = 90, BACK = 160;
   if (!window.ResizeObserver || !Element.prototype.animate || !window.matchMedia) return;
   var held = null, last = null, live = [], at = { x: 0, y: 0 };
 
@@ -873,24 +1186,30 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   window.addEventListener('click', pause, true);
 })();
 </script>
-<header class="am-band"><div class="am-band-in"><a class="am-band-home" href="../index.html" aria-label="Artificial Minds, home"><svg class="am-band-mark" viewBox="0 0 2203 276" aria-hidden="true" focusable="false"><use href="#am-logo-w"/><g transform="translate(509 0)"><path class="am-dot" style="--i:0" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g><g transform="translate(943 0)"><path class="am-dot" style="--i:1" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g><g transform="translate(1626 0)"><path class="am-dot" style="--i:2" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g></svg></a><div class="am-band-tools"><a class="am-band-btn" href="../site-map/site-map.html#search" aria-label="Search the site"><img class="am-ic am-lens" src="../img/icons/48/am-search.png" srcset="../img/icons/24/am-search.png 24w, ../img/icons/32/am-search.png 32w, ../img/icons/48/am-search.png 48w, ../img/icons/64/am-search.png 64w, ../img/icons/128/am-search.png 128w" sizes="24px" width="24" height="24" alt=""></a><button type="button" class="am-band-btn am-band-share" popovertarget="share-panel" aria-label="Share this article"><svg class="am-share-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M18.33 21.54C20.17 21.47 20.59 20.85 20.41 18.52C20.36 17.87 20.36 17.44 20.40 16.89C20.43 16.48 20.43 16.27 20.42 16.05C20.41 15.88 20.41 15.11 20.42 14.12C20.44 12.36 20.44 11.98 20.38 11.81C20.14 11.07 19.67 10.78 18.73 10.80C18.22 10.81 17.73 10.81 17.00 10.80C16.49 10.79 16.49 10.79 16.35 10.86C16.13 10.97 16.08 11.15 16.24 11.30C16.40 11.45 16.39 11.45 17.70 11.40C18.77 11.36 19.32 11.59 19.51 12.17C19.66 12.60 19.68 13.04 19.67 16.43C19.66 20.53 19.50 20.81 17.13 20.81C16.81 20.81 16.39 20.83 16.16 20.85C15.82 20.88 15.63 20.88 15.21 20.87C14.92 20.86 14.29 20.85 13.82 20.85C13.32 20.85 12.77 20.83 12.53 20.82C12.18 20.79 12.02 20.79 11.60 20.81C11.27 20.83 10.93 20.84 10.59 20.83C9.56 20.79 7.92 20.79 7.48 20.82C5.16 20.97 4.51 20.61 4.44 19.14C4.43 18.96 4.41 18.62 4.38 18.39C4.34 17.99 4.30 16.27 4.31 15.07C4.32 12.12 4.33 12.10 4.72 11.77C5.12 11.42 5.48 11.37 6.88 11.42C7.56 11.45 7.78 11.37 7.78 11.11C7.78 10.89 7.58 10.80 7.15 10.80C5.92 10.80 5.64 10.80 5.36 10.80C4.33 10.80 3.76 11.10 3.60 11.74C3.50 12.13 3.50 12.49 3.63 14.83C3.63 14.98 3.63 15.39 3.61 15.75C3.58 16.33 3.58 16.46 3.62 16.95C3.67 17.68 3.67 18.19 3.64 18.96C3.54 20.83 3.92 21.40 5.33 21.47C5.55 21.48 5.92 21.51 6.16 21.53C6.53 21.56 6.82 21.56 8.37 21.55C10.46 21.53 11.10 21.53 11.96 21.54C12.31 21.54 13.37 21.54 14.32 21.54C15.35 21.53 16.24 21.54 16.55 21.56C17.06 21.58 17.37 21.58 18.33 21.54Z"/><path class="sh-arrow" d="M12.23 15.03C12.57 14.93 12.58 14.87 12.56 13.63C12.55 13.06 12.54 11.78 12.54 10.78C12.54 9.78 12.53 8.83 12.52 8.66C12.51 8.48 12.51 8.13 12.52 7.80C12.53 7.50 12.54 6.95 12.53 6.57C12.48 4.76 12.47 4.77 13.09 5.38C13.43 5.72 13.82 6.06 14.01 6.19C14.04 6.21 14.16 6.30 14.28 6.39C14.99 6.92 15.90 7.38 16.01 7.25C16.06 7.19 15.97 7.07 15.69 6.84C15.40 6.60 14.78 6.00 14.50 5.70C14.15 5.31 13.82 4.93 13.75 4.84C13.49 4.50 13.29 4.22 13.26 4.18C13.25 4.15 13.18 4.06 13.12 3.97C12.99 3.79 12.87 3.60 12.68 3.26C12.29 2.56 12.21 2.47 12.03 2.49C11.88 2.51 11.77 2.63 11.64 2.88C11.26 3.68 10.47 4.74 9.56 5.68C9.45 5.79 9.27 5.97 9.15 6.10C8.95 6.31 8.46 6.76 8.22 6.94C8.01 7.12 7.96 7.27 8.13 7.27C8.29 7.26 9.16 6.79 9.61 6.47C9.66 6.43 9.76 6.36 9.84 6.30C9.93 6.24 10.05 6.15 10.11 6.10C10.29 5.97 10.86 5.46 11.10 5.22C11.37 4.96 11.50 4.92 11.55 5.06C11.59 5.15 11.59 5.66 11.58 10.48C11.57 14.68 11.57 14.68 11.62 14.78C11.68 14.89 11.81 15.02 11.90 15.04C11.94 15.04 11.98 15.05 11.99 15.06C12.04 15.08 12.11 15.07 12.23 15.03Z"/></svg></button><button type="button" class="am-band-btn am-burger" popovertarget="am-mini" aria-controls="am-mini" aria-label="Menu"><span class="amb" aria-hidden="true"><span class="amb-m"></span></span></button><a class="am-band-btn am-burger-fb" href="../site-map/site-map.html" aria-label="Site map"><svg class="am-burger-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path class="b1" d="M3.5 6.5h17"/><path class="b2" d="M3.5 12h17"/><path class="b3" d="M3.5 17.5h17"/></svg></a></div></div></header>
+<header class="am-band"><div class="am-band-in"><a class="am-band-home" href="../index.html" aria-label="Artificial Minds, home"><svg class="am-band-mark" viewBox="0 0 2203 276" aria-hidden="true" focusable="false"><use href="#am-logo-w"/><g transform="translate(509 0)"><path class="am-dot" style="--i:0" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g><g transform="translate(943 0)"><path class="am-dot" style="--i:1" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g><g transform="translate(1626 0)"><path class="am-dot" style="--i:2" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g></svg></a><div class="am-band-tools"><a class="am-band-btn" href="../site-map/site-map.html#search" aria-label="Search the site"><img class="am-ic am-lens" src="../img/icons/48/am-search.png" srcset="../img/icons/24/am-search.png 24w, ../img/icons/32/am-search.png 32w, ../img/icons/48/am-search.png 48w, ../img/icons/64/am-search.png 64w, ../img/icons/128/am-search.png 128w" sizes="24px" width="24" height="24" alt=""></a><button type="button" class="am-band-btn am-band-share" popovertarget="share-panel" aria-label="Share this article"><svg class="am-share-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path id="am-sh-tray" d="M18.33 21.54C20.17 21.47 20.59 20.85 20.41 18.52C20.36 17.87 20.36 17.44 20.40 16.89C20.43 16.48 20.43 16.27 20.42 16.05C20.41 15.88 20.41 15.11 20.42 14.12C20.44 12.36 20.44 11.98 20.38 11.81C20.14 11.07 19.67 10.78 18.73 10.80C18.22 10.81 17.73 10.81 17.00 10.80C16.49 10.79 16.49 10.79 16.35 10.86C16.13 10.97 16.08 11.15 16.24 11.30C16.40 11.45 16.39 11.45 17.70 11.40C18.77 11.36 19.32 11.59 19.51 12.17C19.66 12.60 19.68 13.04 19.67 16.43C19.66 20.53 19.50 20.81 17.13 20.81C16.81 20.81 16.39 20.83 16.16 20.85C15.82 20.88 15.63 20.88 15.21 20.87C14.92 20.86 14.29 20.85 13.82 20.85C13.32 20.85 12.77 20.83 12.53 20.82C12.18 20.79 12.02 20.79 11.60 20.81C11.27 20.83 10.93 20.84 10.59 20.83C9.56 20.79 7.92 20.79 7.48 20.82C5.16 20.97 4.51 20.61 4.44 19.14C4.43 18.96 4.41 18.62 4.38 18.39C4.34 17.99 4.30 16.27 4.31 15.07C4.32 12.12 4.33 12.10 4.72 11.77C5.12 11.42 5.48 11.37 6.88 11.42C7.56 11.45 7.78 11.37 7.78 11.11C7.78 10.89 7.58 10.80 7.15 10.80C5.92 10.80 5.64 10.80 5.36 10.80C4.33 10.80 3.76 11.10 3.60 11.74C3.50 12.13 3.50 12.49 3.63 14.83C3.63 14.98 3.63 15.39 3.61 15.75C3.58 16.33 3.58 16.46 3.62 16.95C3.67 17.68 3.67 18.19 3.64 18.96C3.54 20.83 3.92 21.40 5.33 21.47C5.55 21.48 5.92 21.51 6.16 21.53C6.53 21.56 6.82 21.56 8.37 21.55C10.46 21.53 11.10 21.53 11.96 21.54C12.31 21.54 13.37 21.54 14.32 21.54C15.35 21.53 16.24 21.54 16.55 21.56C17.06 21.58 17.37 21.58 18.33 21.54Z"/><path id="am-sh-arrow" class="sh-arrow" d="M12.23 15.03C12.57 14.93 12.58 14.87 12.56 13.63C12.55 13.06 12.54 11.78 12.54 10.78C12.54 9.78 12.53 8.83 12.52 8.66C12.51 8.48 12.51 8.13 12.52 7.80C12.53 7.50 12.54 6.95 12.53 6.57C12.48 4.76 12.47 4.77 13.09 5.38C13.43 5.72 13.82 6.06 14.01 6.19C14.04 6.21 14.16 6.30 14.28 6.39C14.99 6.92 15.90 7.38 16.01 7.25C16.06 7.19 15.97 7.07 15.69 6.84C15.40 6.60 14.78 6.00 14.50 5.70C14.15 5.31 13.82 4.93 13.75 4.84C13.49 4.50 13.29 4.22 13.26 4.18C13.25 4.15 13.18 4.06 13.12 3.97C12.99 3.79 12.87 3.60 12.68 3.26C12.29 2.56 12.21 2.47 12.03 2.49C11.88 2.51 11.77 2.63 11.64 2.88C11.26 3.68 10.47 4.74 9.56 5.68C9.45 5.79 9.27 5.97 9.15 6.10C8.95 6.31 8.46 6.76 8.22 6.94C8.01 7.12 7.96 7.27 8.13 7.27C8.29 7.26 9.16 6.79 9.61 6.47C9.66 6.43 9.76 6.36 9.84 6.30C9.93 6.24 10.05 6.15 10.11 6.10C10.29 5.97 10.86 5.46 11.10 5.22C11.37 4.96 11.50 4.92 11.55 5.06C11.59 5.15 11.59 5.66 11.58 10.48C11.57 14.68 11.57 14.68 11.62 14.78C11.68 14.89 11.81 15.02 11.90 15.04C11.94 15.04 11.98 15.05 11.99 15.06C12.04 15.08 12.11 15.07 12.23 15.03Z"/></svg></button><button type="button" class="am-band-btn am-burger" popovertarget="am-mini" aria-controls="am-mini" aria-label="Menu"><span class="amb" aria-hidden="true"><span class="amb-m"></span></span></button><a class="am-band-btn am-burger-fb" href="../site-map/site-map.html" aria-label="Site map"><svg class="am-burger-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path class="b1" d="M3.5 6.5h17"/><path class="b2" d="M3.5 12h17"/><path class="b3" d="M3.5 17.5h17"/></svg></a></div></div></header>
 <nav id="am-mini" class="am-mini" popover aria-label="Site" data-here="1"><div class="am-mini-in">
+<ul class="am-mini-acts">
+<li class="am-act-top"><a class="am-mini-top" href="#" data-act="top"><span class="am-act-ic"><img class="am-ic am-up" src="../img/icons/48/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="24px" width="24" height="24" alt=""></span><span class="am-act-l">Top of page</span></a></li>
+<li><a class="am-mini-map" href="../site-map/site-map.html#from-menu"><span class="am-act-ic"><img class="am-ic" src="../img/icons/48/am-site-map.png" srcset="../img/icons/24/am-site-map.png 24w, ../img/icons/32/am-site-map.png 32w, ../img/icons/48/am-site-map.png 48w, ../img/icons/64/am-site-map.png 64w, ../img/icons/128/am-site-map.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="am-act-l">Full site map</span></a></li>
+<li><a class="am-mini-about" href="../about/about.html"><span class="am-act-ic"><img class="am-ic" src="../img/icons/48/am-about.png" srcset="../img/icons/24/am-about.png 24w, ../img/icons/32/am-about.png 32w, ../img/icons/48/am-about.png 48w, ../img/icons/64/am-about.png 64w, ../img/icons/128/am-about.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="am-act-l">About Artificial Minds</span></a></li>
+</ul>
 <!-- room for a later section (Just read, Continue reading): another am-mini-sec before this one -->
-<section class="am-mini-sec" aria-label="Articles"><ol class="amv-list">
+<section class="am-mini-sec" aria-labelledby="am-mini-h"><p id="am-mini-h" class="am-mini-h"><span class="m-sc">Articles</span></p>
+<ol class="amv-list">
 <li><a data-id="1" aria-current="page"><span class="amv-n">1</span><span class="amv-pic"><img src="../img/carved/01-stillpoint-knot-trimmed-700-carved.webp" width="472" height="466" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Still Point Gallery</span></a></li>
 <li><a href="../can-artificial-minds-feel/can-artificial-minds-feel.html" data-id="2"><span class="amv-n">2</span><span class="amv-pic"><img src="../img/carved/10-feel-search-me-g20-700-carved.webp" width="472" height="315" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Can Artificial Minds Feel? Search Me.</span></a></li>
 <li><a href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html" data-id="3"><span class="amv-n">3</span><span class="amv-pic"><img src="../img/carved/hero-cutter-white-trimmed-740-carved.webp" width="472" height="325" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Artificial Minds and the Law</span></a></li>
-<li><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html" data-id="4"><span class="amv-n">4</span><span class="amv-pic"><img src="../img/carved/24-toddler-boy-and-robot-700-carved.webp" width="472" height="270" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Who Learns Faster, a Toddler or a Chatbot?</span></a></li>
-<li><a href="../did-ai-write-this/a-likely-story.html" data-id="5"><span class="amv-n">5</span><span class="amv-pic"><img src="../img/carved/11-writing-ink-hands-700-carved.webp" width="472" height="266" alt="" loading="lazy" decoding="async"></span><span class="amv-t">A Likely Story</span></a></li>
-<li><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html" data-id="6"><span class="amv-n">6</span><span class="amv-pic"><img src="../img/carved/14-mind-brain-ink-700-carved.webp" width="472" height="461" alt="" loading="lazy" decoding="async"></span><span class="amv-t">A Talking Machine of Your Own</span></a></li>
-<li><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html" data-id="7"><span class="amv-n">7</span><span class="amv-pic"><img src="../img/carved/16-aldous-finch-manor-700-carved.webp" width="472" height="270" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Who Killed Aldous Finch?<span class="amv-sub"> A Transformer Explainer</span></span></a></li>
-<li><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html" data-id="8"><span class="amv-n">8</span><span class="amv-pic"><img src="../img/carved/f3d0c8c8af4f9039-carved.webp" width="472" height="297" alt="" loading="lazy" decoding="async"></span><span class="amv-t">How Attention Works in a Transformer</span></a></li>
-<li><a href="../AI-future-canon/ai-future-canon.html" data-id="9"><span class="amv-n">9</span><span class="amv-pic"><img src="../img/carved/17-canon-reader-trimmed-700-carved.webp" width="472" height="253" alt="" loading="lazy" decoding="async"></span><span class="amv-t">The <span class="amv-nw">AI-Future</span> Canon</span></a></li>
-<li><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html" data-id="10"><span class="amv-n">10</span><span class="amv-pic"><img src="../img/carved/25-truck-drawing-700-carved.webp" width="472" height="345" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Your Order Is on the Truck</span></a></li>
-<li><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html" data-id="11"><span class="amv-n">11</span><span class="amv-pic"><img src="../img/carved/26-folding-arm-shirt-700-carved.webp" width="472" height="436" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Folding a Protein, Folding a Shirt</span></a></li>
-<li><a href="../lora-fine-tuning/same-camera-new-lens.html" data-id="12"><span class="amv-n">12</span><span class="amv-pic"><img src="../img/carved/27-lora-camera-700-carved.webp" width="472" height="263" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Same Camera, New Lens<span class="amv-sub"> LoRA Fine‑Tuning</span></span></a></li>
-</ol></section>
-<div class="am-mini-foot"><a class="am-mini-map" href="../site-map/site-map.html"><img class="am-ic" src="../img/icons/48/am-site-map.png" srcset="../img/icons/24/am-site-map.png 24w, ../img/icons/32/am-site-map.png 32w, ../img/icons/48/am-site-map.png 48w, ../img/icons/64/am-site-map.png 64w, ../img/icons/128/am-site-map.png 128w" sizes="20px" width="20" height="20" alt=""><span>Full site map</span></a><a class="am-mini-about" href="../about/about.html"><img class="am-ic" src="../img/icons/48/am-about.png" srcset="../img/icons/24/am-about.png 24w, ../img/icons/32/am-about.png 32w, ../img/icons/48/am-about.png 48w, ../img/icons/64/am-about.png 64w, ../img/icons/128/am-about.png 128w" sizes="20px" width="20" height="20" alt=""><span>About Artificial Minds</span></a></div>
+<li class="am-not-3"><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html" data-id="4"><span class="amv-n">4</span><span class="amv-pic"><img src="../img/carved/24-toddler-boy-and-robot-700-carved.webp" width="472" height="270" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Who Learns Faster, a Toddler or a Chatbot?</span></a></li>
+<li class="am-not-3 am-not-4"><a href="../did-ai-write-this/a-likely-story.html" data-id="5"><span class="amv-n">5</span><span class="amv-pic"><img src="../img/carved/11-writing-ink-hands-700-carved.webp" width="472" height="266" alt="" loading="lazy" decoding="async"></span><span class="amv-t">A Likely Story</span></a></li>
+<li class="am-not-3 am-not-4"><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html" data-id="6"><span class="amv-n">6</span><span class="amv-pic"><img src="../img/carved/14-mind-brain-ink-700-carved.webp" width="472" height="461" alt="" loading="lazy" decoding="async"></span><span class="amv-t">A Talking Machine of Your Own</span></a></li>
+<li class="am-not-3 am-not-4 am-not-6"><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html" data-id="7"><span class="amv-n">7</span><span class="amv-pic"><img src="../img/carved/16-aldous-finch-manor-700-carved.webp" width="472" height="270" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Who Killed Aldous Finch?<span class="amv-sub"> A Transformer Explainer</span></span></a></li>
+<li class="am-not-3 am-not-4 am-not-6"><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html" data-id="8"><span class="amv-n">8</span><span class="amv-pic"><img src="../img/carved/f3d0c8c8af4f9039-carved.webp" width="472" height="297" alt="" loading="lazy" decoding="async"></span><span class="amv-t">How Attention Works in a Transformer</span></a></li>
+<li class="am-not-3 am-not-4 am-not-6"><a href="../AI-future-canon/ai-future-canon.html" data-id="9"><span class="amv-n">9</span><span class="amv-pic"><img src="../img/carved/17-canon-reader-trimmed-700-carved.webp" width="472" height="253" alt="" loading="lazy" decoding="async"></span><span class="amv-t">The <span class="amv-nw">AI-Future</span> Canon</span></a></li>
+<li class="am-not-3 am-not-4 am-not-6"><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html" data-id="10"><span class="amv-n">10</span><span class="amv-pic"><img src="../img/carved/25-truck-drawing-700-carved.webp" width="472" height="345" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Your Order Is on the Truck</span></a></li>
+<li class="am-not-3 am-not-4 am-not-6"><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html" data-id="11"><span class="amv-n">11</span><span class="amv-pic"><img src="../img/carved/26-folding-arm-shirt-700-carved.webp" width="472" height="436" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Folding a Protein, Folding a Shirt</span></a></li>
+<li class="am-not-3 am-not-4 am-not-6"><a href="../lora-fine-tuning/same-camera-new-lens.html" data-id="12"><span class="amv-n">12</span><span class="amv-pic"><img src="../img/carved/27-lora-camera-700-carved.webp" width="472" height="263" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Same Camera, New Lens<span class="amv-sub"> LoRA Fine‑Tuning</span></span></a></li>
+</ol>
+<button type="button" class="am-more"><span class="cr-when m-sc">Load more<svg class="cr-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9 12 15.5 18.5 9"/></svg></span></button></section>
 </div></nav>
 <!-- site-menu end -->
 <!-- site-menu begin -->
@@ -919,7 +1238,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
         <p class="epi">&ldquo;At the still point of the turning world, there the dance is.&rdquo;
           <span class="by">T. S. Eliot &middot; Four Quartets</span></p>
       </div>
-      <p class="home"><a href="../index.html" class="am-logo am-u" aria-label="Artificial Minds, the main site"><span class="ar" aria-hidden="true"><span class="am-ar am-ar-still" aria-hidden="true"><span class="am-ar-b"><img src="../img/icons/24/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="16px" width="16" height="16" alt=""></span></span></span><svg class="am-mark" viewBox="0 0 2203 276" aria-hidden="true" focusable="false"><use href="#am-logo"/></svg></a></p>
+      <p class="home"><a href="../index.html" class="am-logo am-u" aria-label="Artificial Minds, the main site"><span class="ar" aria-hidden="true"><span class="am-ar am-ar-still" aria-hidden="true"><span class="am-ar-b"><img src="../img/icons/24/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="16px" width="16" height="16" alt=""></span></span></span>&nbsp; Artificial Minds</a></p>
     </section>
     <section class="text">
       <div>
@@ -937,10 +1256,11 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 (function(){
   var w=document.querySelector('.who'); if(!w) return;
   function set(o){w.classList.toggle('open',o);w.setAttribute('aria-expanded',String(o));}
-  w.addEventListener('click',function(e){e.stopPropagation();set(!w.classList.contains('open'));});
+  w.addEventListener('click',function(e){e.stopPropagation();w.classList.remove('shut');set(!w.classList.contains('open'));});
+  w.addEventListener('blur',function(){w.classList.remove('shut');});
   w.addEventListener('keydown',function(e){
-    if(e.key==='Enter'||e.key===' '){e.preventDefault();set(!w.classList.contains('open'));}
-    if(e.key==='Escape'){set(false);w.blur();}
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();w.classList.remove('shut');set(!w.classList.contains('open'));}
+    if(e.key==='Escape'){set(false);w.classList.add('shut');}
   });
   document.addEventListener('click',function(){set(false);});
 })();
@@ -1137,7 +1457,8 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
        reach a link under the veil. A click from the keyboard (detail 0) is never stopped. */
     var downOut = false;
     window.addEventListener('pointerdown', function (e) {
-      downOut = panel.matches(':popover-open') && !panel.contains(e.target);
+      /* the menu button is let through: one press closes this panel and opens the menu */
+      downOut = panel.matches(':popover-open') && !panel.contains(e.target) && !(e.target.closest && e.target.closest('.am-burger'));
     }, true);
     window.addEventListener('pointercancel', function () { downOut = false; }, true);
     window.addEventListener('click', function (e) {
@@ -1225,13 +1546,14 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     home.addEventListener('focus', function () { try { if (home.matches(':focus-visible') && !root.hasAttribute('data-ptr')) hop(); } catch (e) {} });
   }
 
-  /* the magnifying glass tips once when a mouse arrives and on a press. The link to the search is followed at once. */
+  /* the magnifying glass tips once when a mouse or the keyboard arrives and on a press. The link to the search is followed at once. */
   var lens = band.querySelector('.am-lens'), search = lens && lens.closest('a');
   if (search) {
     var tip = function () { if (!still()) search.classList.add('am-tip'); };
     ['animationend', 'animationcancel'].forEach(function (t) { lens.addEventListener(t, function () { search.classList.remove('am-tip'); }); });
     search.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') tip(); });
     onPress(search, tip);
+    search.addEventListener('focus', function () { try { if (search.matches(':focus-visible') && !root.hasAttribute('data-ptr')) tip(); } catch (e) {} });
   }
 
   var lastY = window.scrollY, acc = 0, queued = false;
@@ -1322,7 +1644,25 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
 
   burger.setAttribute('aria-expanded', 'false');
-  var byKey = false;
+  /* Load more (Pundir, 23 December 2026): every opening starts with the first full row of cards, and a press shows them all and takes
+     the button away. The focus goes to the first new card, as under Continue reading. How many cards the first view holds is a matter of
+     the window's width (band.css), so the new cards are those out of sight at the press. Without this script every card shows. */
+  var more = mini.querySelector('.am-more'), cards = Array.prototype.slice.call(mini.querySelectorAll('.amv-list li'));
+  if (more) more.addEventListener('click', function () {
+    var fresh = cards.filter(function (li) { return !li.getClientRects().length; });
+    fresh.forEach(function (li) { li.classList.add('am-new'); });
+    mini.classList.add('am-all');
+    var a = fresh[0] && fresh[0].querySelector('a[href]');
+    if (a) a.focus({ preventScroll: true });
+  });
+  mini.addEventListener('beforetoggle', function (e) {
+    if (e.newState !== 'open') return;
+    /* Top of page is for a reader more than one window down an article (Pundir, 23 December 2026); band.css shows the row */
+    mini.classList.toggle('am-down', window.scrollY > window.innerHeight);
+    mini.classList.remove('am-all');
+    cards.forEach(function (li) { li.classList.remove('am-new'); });
+  });
+  var byKey = false, keyAt = 0;
   burger.addEventListener('click', function (e) { byKey = e.detail === 0; load(); });
   mini.addEventListener('toggle', function (e) {
     var on = e.newState === 'open';
@@ -1331,8 +1671,13 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     root.classList.toggle('am-mini-on', on);
     if (on) {
       show();
-      /* opened from the keyboard, focus goes to the first article */
-      if (byKey) { var f = mini.querySelector('.amv-list a[href]'); if (f) f.focus({ preventScroll: true }); }
+      mini.scrollTop = 0;
+      /* opened from the keyboard, focus goes to the first row in sight */
+      if (byKey) {
+        keyAt = Date.now();
+        var f = Array.prototype.filter.call(mini.querySelectorAll('a[href]'), visible)[0];
+        if (f) f.focus({ preventScroll: true });
+      }
     } else {
       var a = document.activeElement;
       if (!a || a === document.body || mini.contains(a)) burger.focus({ preventScroll: true });
@@ -1345,9 +1690,25 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     var t = e.relatedTarget;
     if (t && isOpen(mini) && !mini.contains(t) && !band.contains(t)) mini.hidePopover();
   });
+  /* a second quick Enter on the button would press the row that has just got the focus */
+  mini.addEventListener('click', function (e) {
+    if (Date.now() - keyAt < 400) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
   mini.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
-    if (a && !a.hasAttribute('aria-current')) mini.hidePopover();
+    if (!a || a.hasAttribute('aria-current')) return;
+    mini.hidePopover();
+    /* Top of page and Contents: the menu has closed, the page goes there, and the focus goes with it, to the lettering or to the first
+       line of the contents list. The address stays as it was. */
+    var act = a.getAttribute('data-act');
+    if (!act || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var toc = act === 'contents' && document.getElementById(a.getAttribute('href').slice(1)), how = still() ? 'instant' : 'smooth';
+    if (act === 'contents' && !toc) return;
+    e.preventDefault();
+    var to = toc ? toc.querySelector('a[href]') : home;
+    if (to) to.focus({ preventScroll: true });
+    if (toc) toc.scrollIntoView({ block: 'start', behavior: how });
+    else window.scrollTo({ top: 0, left: 0, behavior: how });
   });
   /* a click outside the open panel and outside the band only closes it, so it cannot follow a link under it */
   var downOut = false;
@@ -1559,6 +1920,95 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     body.appendChild(m);
     io.observe(m);
   });
+})();
+/* quotation marks round copied words (Pundir, 23 December 2026; Astra's idea). When a reader copies a passage of the page with the
+   browser's own Copy, a red opening mark shows before its first character and a red closing mark after its last: in over .08s, still
+   for .3s, gone at .5s. Every copy of reading text shows both. Until this evening a mark that would cover a neighbouring word was left out,
+   so two sentences in five copied from a paragraph showed no mark at all.
+   The marks are raised, as a small figure above the line is, into the white between two lines. For half a second one may touch a letter
+   there. At the edge of the window, or under the band, a mark moves in until all of it shows.
+   The script reads where the selection is and touches neither the selection nor the clipboard. The marks are drawn in the next frame, when
+   the copy is done, as shapes with no text in them. Words in a field, a button, a menu or a panel get no marks. A card of text that
+   opens on a click (the canon's shelves) is reading text. */
+(function () {
+  'use strict';
+  if (!window.matchMedia || !Element.prototype.animate) return;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
+  var OUT = 'input,textarea,select,button,form,nav,[popover],[contenteditable],[role=slider],.am-band';
+  /* a closing mark. Turned half round it is the opening mark. */
+  var MARK = 'M12 3.2Q12 4.4 11.6 5.4Q11.1 6.5 10.5 7.3Q9.8 8.1 9.2 8.6Q8.6 9.2 8.3 9.5L7 9.2Q8 8.2 8.9 6.9Q9.9 5.6 9.9 4.1Q9.9 3.9 9.8 3.4H7.7Q7.1 2.7 7.1 2Q7.1 1.2 7.7 .6Q8.3 0 9.2 0Q10.5 0 11.2 .9Q12 1.7 12 3.2ZM5 3.2Q5 4.4 4.6 5.4Q4.1 6.5 3.5 7.3Q2.8 8.1 2.2 8.6Q1.6 9.2 1.3 9.5L0 9.2Q1 8.2 1.9 6.9Q2.9 5.6 2.9 4.1Q2.9 3.9 2.8 3.4H.7Q.1 2.7 .1 2Q.1 1.2 .7 .6Q1.3 0 2.2 0Q3.5 0 4.2 .9Q5 1.7 5 3.2Z';
+  var MS = 500, layer = null;
+  function off() { if (layer) { layer.remove(); layer = null; } }
+
+  /* true when el holds words that a reader sees and can copy */
+  function reading(el) {
+    var b = el.closest('[role=button]'), c = getComputedStyle(el), r;
+    if (el.closest(OUT) || (b && b.textContent.trim().length < 25)) return false;
+    if (c.visibility !== 'visible' || (c.userSelect || c.webkitUserSelect) === 'none') return false;
+    r = el.getBoundingClientRect();
+    return c.display === 'contents' || (r.width > 2 && r.height > 2);      /* words for screen readers alone sit in a box of 1px */
+  }
+  /* the box of the first or the last character of the passage that is reading text, or null when there is none */
+  function end(range, last) {
+    var top = range.commonAncestorContainer, n, i, a, b, t, box, one = document.createRange();
+    var walk = document.createTreeWalker(top.nodeType === 3 ? top.parentNode : top, NodeFilter.SHOW_TEXT);
+    if (last) { while (walk.lastChild()) {} n = walk.currentNode; } else n = walk.nextNode();
+    for (; n; n = last ? walk.previousNode() : walk.nextNode()) {
+      if (n.nodeType !== 3 || !range.intersectsNode(n)) continue;
+      a = n === range.startContainer ? range.startOffset : 0;
+      b = n === range.endContainer ? range.endOffset : n.length;
+      t = n.data.slice(a, b);
+      i = last ? t.replace(/\s+$/, '').length - 1 : t.search(/\S/);
+      if (i < 0 || !reading(n.parentElement)) continue;
+      one.setStart(n, a + i); one.setEnd(n, a + i + 1);
+      box = one.getBoundingClientRect();
+      if (box.width && box.height) return box;
+      /* Firefox gives no box for a letter in some drawings: there the whole label stands for it */
+      if (n.parentElement.ownerSVGElement) return n.parentElement.getBoundingClientRect();
+    }
+    return null;
+  }
+  function mark(box, closing) {
+    var band = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--am-band')) || 0, zero = layer.getBoundingClientRect();
+    /* 19px by 15px beside the words of an essay, larger beside a title */
+    var w = Math.min(30, Math.max(18, box.height * .8)), h = w * 9.5 / 12;
+    var x = closing ? box.right + 1 : box.left - w - 1, y = box.top + box.height * .15 - h;
+    x = Math.max(3, Math.min(x, document.documentElement.clientWidth - w - 3));
+    y = Math.max(band + 3, Math.min(y, window.innerHeight - h - 3));
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 12 9.5');
+    s.innerHTML = '<path fill="#c3261c" d="' + MARK + '"' + (closing ? '' : ' transform="rotate(180 6 4.75)"') + '/>';
+    s.style.cssText = 'position:absolute;display:block;max-width:none;margin:0;overflow:visible;width:' + w + 'px;height:' + h + 'px;left:' + (x - zero.left) + 'px;top:' + (y - zero.top) + 'px';
+    layer.appendChild(s);
+    /* it comes in from the outside, and starts nearer at the edge of the window */
+    var from = closing ? Math.min(8, document.documentElement.clientWidth - x - w) : -Math.min(8, x);
+    s.animate([{ opacity: 0, transform: 'translateX(' + from + 'px)', easing: 'ease-out' }, { opacity: 1, transform: 'none', offset: 80 / MS },
+      { opacity: 1, transform: 'none', offset: 380 / MS, easing: 'ease-in' }, { opacity: 0, transform: 'none' }], { duration: MS, fill: 'both' });
+  }
+  document.addEventListener('copy', function (e) {
+    off();
+    var sel = window.getSelection(), a = document.activeElement;
+    if (calm.matches || e.defaultPrevented || !sel || sel.isCollapsed || !sel.rangeCount || (a && a.matches('input,textarea,select,[contenteditable]'))) return;
+    /* Firefox can hold several ranges, one for each cell of a table */
+    var one = sel.getRangeAt(0).cloneRange(), two = sel.getRangeAt(sel.rangeCount - 1).cloneRange();
+    requestAnimationFrame(function () {
+      var first = end(one), last = end(two, true);
+      if (!first || !last) return;
+      off();
+      /* a point at the top of the page with no size, so the marks stay with the words when the page scrolls and never make it longer */
+      layer = document.createElement('div');
+      layer.className = 'am-quotes';
+      layer.setAttribute('aria-hidden', 'true');
+      layer.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;margin:0;padding:0;border:0;z-index:2147483000;pointer-events:none;-webkit-user-select:none;user-select:none';
+      document.body.appendChild(layer);
+      mark(first, false);
+      mark(last, true);
+      var mine = layer;
+      mine.lastChild.getAnimations()[0].onfinish = function () { if (layer === mine) off(); };
+    });
+  });
+  ['resize', 'beforeprint'].forEach(function (n) { window.addEventListener(n, off, { passive: true }); });
+  if (calm.addEventListener) calm.addEventListener('change', off);
 })();
 </script>
 <!-- site-menu end -->

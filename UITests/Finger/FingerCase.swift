@@ -74,7 +74,8 @@ class FingerCase: XCTestCase {
         app.launch()
         // What the app brings back may stand over the tabs.
         if start != .comingBack {
-            XCTAssertTrue(tab("Home").waitForExistence(timeout: 60), "the app did not come up with its Home tab", file: file, line: line)
+            XCTAssertTrue(comes(within: 60) { tab("Home").exists }, "the app did not come up with its Home tab", file: file, line: line)
+            settledLook(window, most: 1.5)
         }
     }
 

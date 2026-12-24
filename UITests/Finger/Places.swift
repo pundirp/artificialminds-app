@@ -12,6 +12,14 @@ extension FingerCase {
         static let likelyStory = Essay(id: "4", title: "A Likely Story", path: "did-ai-write-this/a-likely-story.html")
         static let talkingMachine = Essay(id: "5", title: "A Talking Machine of Your Own", path: "artificial-mind-of-your-own/a-talking-machine-of-your-own.html")
         static let finch = Essay(id: "6a", title: "Who Killed Aldous Finch?", path: "A-Salon-of-Witnesses/who-killed-aldous-finch.html")
+        static let searchMe = Essay(id: "2a", title: "Can Artificial Minds Feel? Search Me.", path: "can-artificial-minds-feel/can-artificial-minds-feel.html")
+        static let attention = Essay(id: "6b", title: "How Attention Works in a Transformer", path: "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html")
+        static let canon = Essay(id: "7", title: "The AI-Future Canon", path: "AI-future-canon/ai-future-canon.html")
+        static let truck = Essay(id: "8", title: "Your Order Is on the Truck", path: "feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html")
+        static let folding = Essay(id: "9", title: "Folding a Protein, Folding a Shirt", path: "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html")
+        static let camera = Essay(id: "10", title: "Same Camera, New Lens", path: "lora-fine-tuning/same-camera-new-lens.html")
+        /// Every essay of the bundle.
+        static let all = [searchMe, law, toddler, likelyStory, talkingMachine, finch, attention, canon, truck, folding, camera]
         var address: String { FingerCase.site + path }
     }
 
@@ -134,14 +142,23 @@ extension FingerCase {
         return listAround(app.scrollViews.containing(.button, identifier: "tile-1"))
     }
 
+    /// Load more in the open Menu: all twelve articles. The first view has full rows alone, and the open article in the last place.
+    func loadMoreArticles(in list: CGRect, file: StaticString = #filePath, line: UInt = #line) {
+        let more = app.buttons["menu-more"].firstMatch, what = "Load more in the Menu"
+        bring(more, what, in: list, file: file, line: line)
+        tap(more, what, file: file, line: line)
+        goes(more, "Load more, after a tap on it", file: file, line: line)
+    }
+
     /// Any article of the list: one far up may have been put away as the list scrolled.
     var menuIsUp: Bool { app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tile-'")).firstMatch.exists }
 
     /// Opens Settings by the Menu and returns the part of the screen its list has.
     @discardableResult
     func openSettings(file: StaticString = #filePath, line: UInt = #line) -> CGRect {
-        openMenu(file: file, line: line)
-        tap(app.buttons["menu-settings"].firstMatch, "Settings in the Menu", file: file, line: line)
+        let menu = openMenu(file: file, line: line), row = app.buttons["menu-settings"].firstMatch
+        bring(row, "Settings in the Menu", in: menu, file: file, line: line)
+        tap(row, "Settings in the Menu", file: file, line: line)
         let title = any("settings-title")
         appears(title, "Settings", file: file, line: line)
         atRest(title)
@@ -172,6 +189,18 @@ extension FingerCase {
     }
 
     // MARK: Search and the Gallery
+
+    /// The picture viewer's line for its 99 pictures, and where the grip's middle belongs for each: 17 points or more inside its ends.
+    struct GripLine {
+        let frame: CGRect
+        func place(_ number: Int) -> CGFloat { frame.minX + 17 + (frame.width - 34) * CGFloat(number - 1) / 98 }
+    }
+
+    func gripLine(file: StaticString = #filePath, line: UInt = #line) -> GripLine {
+        let e = any("viewer-line")
+        appears(e, "the line under the picture", file: file, line: line)
+        return GripLine(frame: atRest(e))
+    }
 
     /// Opens Search and types a word on the keyboard.
     func search(for word: String, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {

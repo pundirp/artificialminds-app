@@ -21,6 +21,7 @@ struct SettingsView: View {
     @Environment(\.openURL) private var openURL
     /// A finger that scrolls Settings sets nothing in it.
     @State private var drag = DragGuard()
+    @State private var outsidePlays = 0
 
     var body: some View {
         @Bindable var model = model
@@ -96,6 +97,7 @@ struct SettingsView: View {
                         // (Pundir, 14 December 2026), so the row opens nothing and the address goes to the trace.
                         Button {
                             drag.tap {
+                            outsidePlays += 1
                             #if AM_ISOLATED_REGRESSION
                             model.trace("isolated regression: message handoff disabled")
                             #else
@@ -103,7 +105,7 @@ struct SettingsView: View {
                             else { model.trace("send a message: not opened, openMessageForm off: \(Provisional.messageFormURL.absoluteString)") }
                             #endif
                             }
-                        } label: { NavRowLabel(title: Words.sendMessage, icon: "am-open-external") }
+                        } label: { NavRowLabel(title: Words.sendMessage, icon: "am-open-external", plays: outsidePlays) }
                             .buttonStyle(.plain)
                             .accessibilityHint("Opens in Safari")
                     case .inApp:
@@ -130,6 +132,7 @@ struct SettingsView: View {
             .clipped()
             }
             .background(Theme.paper)
+            .ignoresSafeArea(.keyboard)        // no field here (KeyboardRoom)
             .toolbar(.hidden, for: .navigationBar)
         }
         .presentationSizing(SettingsSizing(large: typeSize.isAccessibilitySize))
@@ -263,6 +266,7 @@ struct NavRowLabel: View {
     var title: String
     /// The chevron, or the opens-outside icon for a row that leaves the app.
     var icon = "am-chevron-right"
+    var plays = 0
     var body: some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
@@ -272,7 +276,7 @@ struct NavRowLabel: View {
                 }
             }
             Spacer()
-            InkIcon(icon, size: 18).foregroundStyle(Theme.grey)
+            MovingInk(icon, size: 18, plays: plays).foregroundStyle(Theme.grey)
         }
         .settingsRow()
         .contentShape(Rectangle())
@@ -283,8 +287,9 @@ struct NavRow: View {
     var title: String
     var drag: DragGuard
     var action: () -> Void
+    @State private var plays = 0
     var body: some View {
-        Button { drag.tap(action) } label: { NavRowLabel(title: title) }.buttonStyle(.plain)
+        Button { drag.tap { plays += 1; action() } } label: { NavRowLabel(title: title, plays: plays) }.buttonStyle(.plain)
     }
 }
 

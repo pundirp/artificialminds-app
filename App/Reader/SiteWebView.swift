@@ -9,6 +9,8 @@ enum BridgeEvent {
     case restoredPosition(headingID: String?, progress: Double)
     case book(Bool)
     case bars(up: Bool)
+    /// The page, or the Canon's open book, went more than one screen down, or came back from there.
+    case far(Bool)
     /// The clock was tapped: to the top of the page.
     case clock
     case note(SourceNote)
@@ -110,6 +112,8 @@ struct SiteWebView: UIViewRepresentable {
     var onEvent: (BridgeEvent) -> Void
 
     static let world = WKContentWorld.world(name: "am")
+    /// The site's #fceeeb.
+    static let pastTheEnd = UIColor(red: 252 / 255, green: 238 / 255, blue: 235 / 255, alpha: 1)
     /// One private (nothing written to disk) data store for every page.
     @MainActor static let dataStore = WKWebsiteDataStore.nonPersistent()
     #if DEBUG
@@ -247,6 +251,9 @@ struct SiteWebView: UIViewRepresentable {
         web.isFindInteractionEnabled = true
         web.isOpaque = false
         web.backgroundColor = .white
+        // What the system draws over the page's words, a selection and its handles, in the site's red. WebKit on iOS does
+        // not take the page's own colour for them.
+        web.tintColor = UIColor(Theme.red)
         web.scrollView.contentInsetAdjustmentBehavior = .never
         #if DEBUG
         web.isInspectable = true
@@ -538,7 +545,11 @@ struct SiteWebView: UIViewRepresentable {
             if let js = Bundle.main.url(forResource: "reader", withExtension: "js", subdirectory: "Contract")
                 .flatMap({ try? String(contentsOf: $0, encoding: .utf8) }),
                let a = js.range(of: "/* am-top-begin */"), let b = js.range(of: "/* am-top-end */"), a.upperBound < b.lowerBound {
-                let fn = String(js[a.upperBound..<b.lowerBound])
+                var fn = String(js[a.upperBound..<b.lowerBound])
+                // No row stays marked after a finger has scrolled over it, as in the reader.
+                if let c = js.range(of: "/* am-mouse-begin */"), let d = js.range(of: "/* am-mouse-end */"), c.upperBound < d.lowerBound {
+                    fn += String(js[c.upperBound..<d.lowerBound]) + "\ntry { stylesForAMouseAlone(); } catch (e) {}"
+                }
                 let css = Self.experimentLayout + ".runhead, nav.topnav, p.backnav, .am-band, #am-mini { display: none !important; } "   // from the first frame (tester B-31)
                     + "html, body { overflow-x: clip !important; } "   // the page never pans sideways (sweep D4)
                     // Mirror Search on phones. Keep the actions above the keyboard and let the meter yield to the dots.
@@ -629,6 +640,15 @@ struct SiteWebView: UIViewRepresentable {
             web.scrollView.scrollsToTop = true
             if bridge { web.scrollView.delegate = coordinator }
             coordinator.web = web
+            // Past the page's start and end the site's pink paper shows (23 December 2026). The page can colour only itself, and
+            // this web view is not opaque. White again on the page, so no pink shows where WebKit is late to draw.
+            coordinator.paper = web.scrollView.observe(\.contentOffset) { [weak web] list, _ in
+                MainActor.assumeIsolated {
+                    let y = list.contentOffset.y, foot = max(0, list.contentSize.height + list.contentInset.bottom - list.bounds.height)
+                    let colour = y < -1 || y > foot + 1 ? Self.pastTheEnd : UIColor.white
+                    if web?.backgroundColor != colour { web?.backgroundColor = colour }
+                }
+            }
             // Each file of this page the app serves is a sign the load is alive (step 6, F2): under a slow connection
             // WebKit's commit came 32 s after the app had served the page (run 49787082719), and the wait's timer must
             // not count that time as "nothing came".
@@ -747,8 +767,8 @@ struct SiteWebView: UIViewRepresentable {
 
     """
 
-    /// Links that only lead to the site's home, in its header, running head, top navigation, end links, footer or
-    /// navigation, hidden as the mock hides them (app.js injectReader): the app's own bar goes home.
+    /// Links that only lead to the site's home, in its header, running head, top navigation, footer or navigation, hidden
+    /// as the mock hides them (app.js injectReader): the app's own bar goes home. The words at the page's foot stay.
     static let chromeJS = """
     (function () {
       var home = /^\\/(index\\.html)?$/;
@@ -757,6 +777,9 @@ struct SiteWebView: UIViewRepresentable {
         var a = list[i], u;
         try { u = new URL(a.href); } catch (e) { continue; }
         if (u.host !== 'artificial-minds.org' || !home.test(u.pathname) || u.hash) continue;
+        // The page's last line: the words "Artificial Minds", beside "Share this article" and set the same, go home as
+        // on the website (the owner, 23 December 2026).
+        if (a.matches('.endlink > .am-logo') && a.parentElement.querySelector('.sp-endbtn')) continue;
         var par = a.parentElement, alone = par && par !== document.body && par.textContent.trim() === a.textContent.trim();
         var host = alone ? par : a;   // only the home link, not its whole line (sweep D-P03)
         if (alone || a.closest('.runhead, header, .topnav, .endlink, footer, nav, .masthead')) host.classList.add('am-hide');
@@ -786,6 +809,8 @@ struct SiteWebView: UIViewRepresentable {
         web.uiDelegate = nil
         web.scrollView.delegate = nil
         web.scrollView.scrollsToTop = false
+        coordinator.paper = nil
+        web.backgroundColor = .white
         // A web view whose load WebKit never started is not kept as a spare (step 7e): its page process may never answer.
         if coordinator.stalled { answered.remove(web); return }
         // Back to the spares when there is room, with a blank page of the site, so its process stays warm.
@@ -997,6 +1022,9 @@ struct SiteWebView: UIViewRepresentable {
 
         init(parent: SiteWebView) { self.parent = parent }
 
+        /// Watches the scroll for the colour past the page's ends.
+        var paper: NSKeyValueObservation?
+
         #if DEBUG
         /// Tests of a still page (SteadyWatch): on only with AM_STEADY.
         private var steady: SteadyWatch?
@@ -1125,6 +1153,8 @@ struct SiteWebView: UIViewRepresentable {
             switch type {
             case "book":
                 parent.onEvent(.book(body["open"] as? Bool == true))
+            case "far":
+                if let far = body["far"] as? Bool { parent.onEvent(.far(far)) }
             case "shareArticle":
                 if let r = body["rect"] as? [Double], r.count == 4 { sharePage(CGRect(x: r[0], y: r[1], width: r[2], height: r[3])) }
             case "ready":

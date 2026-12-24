@@ -2,8 +2,8 @@
 #
 #   tree:   settles which commit is tested and which main is joined into it, for every job of the run
 #   mac:    builds the app once on the owner's Mac and runs the screen tests of level gate on an iPhone SE and an
-#           iPad Pro 13-inch simulator, side by side, then makes the build that Apple would get and looks into it.
-#           Its budget is 20 minutes, and the wait for the Mac does not count
+#           iPad Pro 13-inch simulator, side by side. The build that Apple would get is made and looked into beside them.
+#           Its budget is 26 minutes, and the wait for the Mac does not count
 #   sizes:  the article layout at every text size of Settings, in WebKit on Linux
 #   leaks:  searches the logs and the uploaded files of this run for a path of the Mac, also when the run was cancelled
 #   gate:   joins all into one summary, and fails when a required test failed, skipped, was flaky too often or did not run
@@ -134,6 +134,7 @@ jobs:
               id="$(xcrun simctl create "am-ci-${{ github.run_id }}-$short" "$type" "$system")" || { echo "::error::The simulator $short cannot be made"; exit 1; }
               echo "$short $id" >> .gate/sims.txt
               xcrun simctl boot "$id" > /dev/null || true
+              bash Tests/gate/settle.sh "$short" "$id" < /dev/null > /dev/null &      # it settles while the app is built
               echo "GATE simulator am-ci-${{ github.run_id }}-$short: $name, iOS $version"
             done < .gate/kinds.txt
           } | python3 -u Tests/gate/scrub.py
@@ -147,7 +148,7 @@ jobs:
             SE="$(awk '$1 == "se" { print $2 }' .gate/sims.txt)"
             began=$(date +%s); rc=0
             xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$SE" \
-              -derivedDataPath "$PWD/DerivedData" CODE_SIGNING_ALLOWED=NO > .gate/build.log 2>&1 || rc=$?
+              -derivedDataPath "$PWD/DerivedData" -enableCodeCoverage NO COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > .gate/build.log 2>&1 || rc=$?
             { grep -E "error:|\*\* (TEST )?BUILD" .gate/build.log || true; } | sort -u | head -60 | python3 -u Tests/gate/scrub.py | tee gate-out/build-errors.txt
             echo $(( $(date +%s) - began )) > .gate/build-seconds
             echo "GATE build ended with $rc after $(cat .gate/build-seconds) s"
@@ -160,7 +161,8 @@ jobs:
           exec 2> /dev/null
           {
             while read -r short id; do
-              perl -e 'alarm shift; exec @ARGV' 160 xcrun simctl bootstatus "$id" -b > /dev/null || { echo "::error::The simulator $short did not boot"; exit 1; }
+              for _ in $(seq 180); do [ ! -f ".gate/$short.up" ] || break; sleep 1; done
+              [ -f ".gate/$short.up" ] || { echo "::error::The simulator $short did not boot"; exit 1; }
               echo "GATE the simulator $short is up"
             done < .gate/sims.txt
           } | python3 -u Tests/gate/scrub.py
@@ -168,24 +170,42 @@ jobs:
       # Each device has its own xcodebuild. A test that fails is tried once more, and the summary calls a pass on the
       # second try flaky. A test that hangs is ended after three minutes. A device is never started again: when the test
       # tool cannot reach it, its tests fail. Planted faults are tried once, in rounds of one fault for each test.
+      # Beside them runs the build that the archive for Apple makes: optimised, for a device, with every test switch left out,
+      # and the unit tests that need Apple's own picture decoder on macOS. The step after this one reads how that went.
       - name: The screen tests, both devices side by side
-        timeout-minutes: 24
+        timeout-minutes: 27
         run: |
           exec 2> /dev/null
           {
             set +e
-            LAST=$(( T0 + 23 * 60 ))                     # leaves the job time to write down what ran
+            LAST=$(( T0 + 26 * 60 ))                     # the budget; the job has 29 minutes, the rest is to write down what ran
             tries=2; [ -z "$PLANTS" ] || tries=1
+            waits=""
             while read -r short id; do
               bash Tests/gate/run_tests.sh "$short" "$id" "$tries" "$LAST" < /dev/null &
+              waits="$waits $!"
             done < .gate/sims.txt
-            wait
+            (
+              [ -z "$PLANTS" ] || export AM_PLANT_ROUND=1
+              python3 tools/test.py gate --kind build --out gate-out/build
+              echo $? > .gate/apple.rc
+            ) > .gate/apple.txt < /dev/null &
+            waits="$waits $!"
+            # How busy the Mac was: the time, its load, and how many simulators were up, of this job and of others.
+            ( echo "cores and memory: $(sysctl -n hw.ncpu hw.memsize | tr '\n' ' ')"
+              while sleep 30; do echo "$(date +%s) $(sysctl -n vm.loadavg) $(xcrun simctl list devices booted | grep -c Booted)"; done ) > .gate/load.txt < /dev/null &
+            busy=$!
+            wait $waits
+            kill "$busy"
+            python3 Tests/gate/scrub.py .gate/load.txt > gate-out/load.txt
             worst=0
             for short in se ipad; do
               rc="$(cat ".gate/$short.rc")"; [ "$rc" = 0 ] || worst=1
               echo "GATE $short ended with ${rc:-nothing}"
               { grep -hE "^Test Case .*(passed|failed|skipped)|: error: |^FINGER " .gate/$short-*.log || true; } | python3 -u Tests/gate/scrub.py > "gate-out/$short-lines.txt"
               { grep -E "^Test Case .*(passed|failed|skipped)|: error: " "gate-out/$short-lines.txt" || true; } | cut -c1-400
+              python3 Tests/gate/times.py .gate/$short-*.log --steps ".gate/$short.steps" | python3 -u Tests/gate/scrub.py > "gate-out/$short-times.txt"
+              python3 Tests/gate/scrub.py ".gate/$short.steps" > "gate-out/$short-steps.txt"
               lost="$(cat .gate/$short-*.log | grep -c kAXErrorIPCTimeout)"
               [ "$lost" = 0 ] || echo "GATE $short: the simulator did not answer the test tool $lost time(s)" | tee -a gate-out/notes.txt
             done
@@ -193,19 +213,14 @@ jobs:
             exit "$worst"
           } | python3 -u Tests/gate/scrub.py
 
-      # What the archive for Apple compiles: optimised, for a device, with every test switch left out. The unit tests that
-      # need Apple's own picture decoder on macOS run here too.
-      - name: The build for Apple
+      - name: The build for Apple, which was made beside the tests
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        timeout-minutes: 6
-        env:
-          AM_PLANT_ROUND: ${{ inputs.plants && '1' || '' }}
+        timeout-minutes: 1
         run: |
           exec 2> /dev/null
           {
-            set +e
-            python3 tools/test.py gate --kind build --out gate-out/build
-            rc=$?
+            cat .gate/apple.txt || true
+            rc="$(cat .gate/apple.rc || echo 1)"
             [ -z "$PLANTS" ] || rc=0                     # there it must fail, and the last job looks for that
             exit "$rc"
           } | python3 -u Tests/gate/scrub.py

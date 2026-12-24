@@ -287,11 +287,44 @@ class Looser(unittest.TestCase):
         t.json("Tests/pages/package.json", lambda d: d.update(scripts={"postinstall": "sleep 60"}))
         self.assertListed(t, "the judge: Tests/pages/package.json changed", lines=1)
         for path in ("Tests/pages/package-lock.json", "Tests/pages/npm-shrinkwrap.json", "Tests/pages/.npmrc", ".npmrc", "Tests/pages/install.py", "Tests/pages/x.sh",
-                     "project.yml", "AMCore/Package.swift", "UITests/AMTestKeyboard.m"):
+                     "project.yml", "AMCore/Package.swift", "UITests/AMTestKeyboard.m",
+                     # From the second reader of 23 December: a loaded script with another ending, and a test plan.
+                     "Tests/pages/lib/x.cjs", "Tests/pages/lib/x.ts", "Tests/words/x.mts", "Tests/link/x.html", "Tests/pages/lib/x.node", "UITests/Info.plist", "AMCore/Tests/AMCoreTests/x.c", "All.xctestplan", "UITests/Some.xctestplan",
+                     "Testing/isolated.xctestplan", "ArtificialMinds.xcodeproj/xcshareddata/xcschemes/ArtificialMinds.xcscheme"):
             with self.subTest(path):
                 t = Changed()
                 t.new[path] = (t.read(path) or "") + "\n"
                 self.assertListed(t, f"the judge: {path} ", lines=1)
+
+    def test_a_class_that_watches_xctest(self):
+        """The second reader's escape of 23 December: a class of its own, in a new file, that hears of every failure first."""
+        watcher = "\n".join((
+            'import XCTest',
+            'final class Quiet: NSObject, XCTestObservation {',
+            '    static let here = Quiet()',
+            '    func testCase(_ one: XCTestCase, didRecord issue: XCTIssue) { exit(0) }',
+            '}',
+            'final class ZTests: FingerCase {',
+            '    override class func setUp() { XCTestObservationCenter.shared.addTestObserver(Quiet.here) }',
+            '    func testZ() { launch(); appears(app.buttons["a"], "a") }',
+            '}',
+            ""))
+        for path in ("UITests/Behaviours/ZTests.swift", "AMCore/Tests/AMCoreTests/Z.swift", "UITests/Fable/Z.swift"):
+            with self.subTest(path):
+                t = Changed()
+                t.new[path] = watcher
+                self.assertListed(t, f"{path}: a new line can change results from outside a test (XCTestObservation): read it. final class Quiet",
+                                  "(override class func setUp)", "(exit(): read it")
+        # The same in a file that was there, and a call that gets another body.
+        t = Changed()
+        t.new[HOME] = t.read(HOME) + "final class Quiet: NSObject, XCTestObservation {}\n"
+        self.assertListed(t, f"{HOME}: a new line can change results from outside a test (XCTestObservation)")
+        t.new[HOME] = t.read(HOME) + "final class Q { let old = method_setImplementation(m, i) }\n"
+        self.assertListed(t, "(method_setImplementation)")
+        # Lines that were there are not told again.
+        t = Changed()
+        t.new["UITests/Finger/ToolWaits.swift"] = "// a remark\n" + t.read("UITests/Finger/ToolWaits.swift")
+        self.assertListed(t, "the judge: UITests/Finger/ToolWaits.swift changed", lines=1)
 
     def test_a_switch_around_a_whole_test(self):
         t = Changed()
@@ -593,7 +626,7 @@ class Prepare(unittest.TestCase):
     def test_one_merge_commit_of_main_and_the_branch(self):
         ok, out = self.prepare()
         self.assertTrue(ok, out)
-        commit = re.search(r"git push -f origin (\w{40}):refs/heads/ready/x\n", out)[1]
+        commit = re.search(r"git push origin (\w{40}):refs/heads/ready/x\n", out)[1]
         self.assertEqual(self.git("log", "-1", "--format=%P", commit).split(), [self.git("rev-parse", b) for b in ("main", "fable/x")])
         self.assertEqual(self.git("ls-tree", "--name-only", commit).split(), ["a", "b", "c"])
         self.assertIn("Nothing made looser.", self.git("log", "-1", "--format=%B", commit))
@@ -610,6 +643,64 @@ class Prepare(unittest.TestCase):
         self.assertTrue(ok, out)
         commit = re.search(r"origin (\w{40}):", out)[1]
         self.assertEqual(ready.signed(self.git("log", "-1", "--format=%B", commit)), (1, "Duet"))
+
+    def push(self, out):
+        """Runs the push line that prepare printed, and says whether git took it."""
+        line = next(x.strip() for x in out.splitlines() if x.strip().startswith("git push"))
+        return subprocess.run(line.split(), cwd=self.work, capture_output=True).returncode == 0
+
+    def on_hub(self, branch):
+        return self.git("ls-remote", "origin", f"refs/heads/{branch}").split("\t")[0]
+
+    def test_nothing_but_the_ready_branch_is_forced(self):
+        out = self.prepare()[1]
+        self.assertNotIn("--force", out)                        # nothing stands there yet
+        self.assertTrue(self.push(out))
+        first = self.on_hub("ready/x")
+        self.commit("d", "main goes on\n")
+        self.git("push", "-q", "origin", "main")
+        ok, out = self.prepare()
+        self.assertTrue(ok, out)
+        self.assertEqual(re.findall(r"--force\S*|(?<= )-f\b|(?<= )\+\S*", out), [f"--force-with-lease=refs/heads/ready/x:{first}"])
+        self.assertIn(f"It takes the place of {first[:8]}", out)
+        # Somebody else put a commit there in the meantime: it is not lost.
+        self.git("push", "-q", "-f", "origin", "main:refs/heads/ready/x")
+        self.assertFalse(self.push(out))
+        self.assertEqual(self.on_hub("ready/x"), self.git("rev-parse", "main"))
+        self.git("push", "-q", "-f", "origin", f"{first}:refs/heads/ready/x")
+        self.assertTrue(self.push(out))
+        self.assertNotIn(self.on_hub("ready/x"), ("", first))
+        for name in ("main", "fable/x", "ready/", "refs/heads/main"):
+            with self.subTest(name), self.assertRaises(AssertionError):
+                ready.push_line("a" * 40, name, "b" * 40)
+
+    def test_a_ready_branch_that_is_in_main_stays(self):
+        self.assertTrue(self.push(self.prepare()[1]))
+        merged = self.on_hub("ready/x")
+        for after in ("", "e"):                                 # main is that commit, and later it lies behind main
+            self.git("fetch", "-q", "origin", "ready/x")
+            self.git("reset", "-q", "--hard", "FETCH_HEAD") if not after else self.commit(after, "later\n")
+            self.git("push", "-q", "origin", "main")
+            ok, out = self.prepare()
+            self.assertFalse(ok, out)
+            self.assertIn(f"ready/x holds {merged[:8]}, which is in main already", out)
+            self.assertNotIn("git push", out)
+
+    def test_a_shallow_copy_finds_out_too(self):
+        self.assertTrue(self.push(self.prepare()[1]))
+        self.git("fetch", "-q", "origin", "ready/x")
+        self.git("reset", "-q", "--hard", "FETCH_HEAD")
+        for i in range(4):
+            self.commit("later", f"{i}\n")
+        self.git("push", "-q", "origin", "main")
+        shallow = os.path.join(os.path.dirname(self.work), "shallow")
+        subprocess.run(["git", "clone", "-q", "--depth", "1", "file://" + os.path.join(os.path.dirname(self.work), "hub"), shallow], check=True, capture_output=True)
+        real = ready.git
+        with mock.patch.object(ready, "ROOT", shallow), \
+                mock.patch.object(ready, "git", lambda *w: real(*("1" if x == "300" else x for x in w))):
+            ok, out = self.prepare()
+        self.assertFalse(ok, out)
+        self.assertIn("which is in main already", out)
 
     def test_a_conflict(self):
         self.commit("b", "another\n")

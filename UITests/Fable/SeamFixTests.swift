@@ -71,18 +71,19 @@ final class SeamFixTests: XCTestCase {
     }
     private func y() -> Int { page()["y"] ?? -9999 }
 
-    private var settings: XCUIElement { app.buttons["menu-settings"].firstMatch }
+    /// The Menu's search field, which never scrolls: the Menu is up.
+    private var field: XCUIElement { app.textFields.firstMatch }
     private func menu() {
         if app.webViews.count > 0 { app.readerBarBack() }
         app.buttons["Menu"].firstMatch.tap()
-        XCTAssertTrue(settings.waitForExistence(timeout: 10), "the Menu is up")
+        XCTAssertTrue(field.waitForExistence(timeout: 10), "the Menu is up")
         sleep(1)
     }
     /// The part of the screen the Menu's list has.
     private var menuList: CGRect {
         let f = app.textFields.firstMatch.frame
         let top = f.maxY, foot = isPad ? W.maxY - (f.minY - 12) : W.maxY
-        return CGRect(x: f.minX - 32, y: top, width: settings.frame.maxX + 60 - f.minX + 32, height: foot - top)
+        return CGRect(x: f.minX - 32, y: top, width: f.maxX + 60 - f.minX + 32, height: foot - top)
     }
     private var contents: XCUIElement { app.scrollViews["contents-list"].firstMatch }
     private func openContents() {
@@ -120,9 +121,9 @@ final class SeamFixTests: XCTestCase {
     }
     private var ink: Ink { Ink(XCUIScreen.main.screenshot(), width: W.width) }
 
-    // MARK: 1. Back to top
+    // MARK: 1. Top of page, which was Back to top until the evening of 23 December 2026
 
-    /// The Menu opens at the open article's row. Back to top is in view all the same, also after the list has scrolled.
+    /// The Menu opens at its top, with Top of page right under the search field. After the list has scrolled it still works.
     func test1BackToTopIsInView() {
         for (n, path) in [(8, attention), (10, truck), (12, lens)] {
             open(path)
@@ -131,16 +132,17 @@ final class SeamFixTests: XCTestCase {
             menu()
             let row = app.buttons["menu-top"].firstMatch, field = app.textFields.firstMatch.frame
             shot("1-menu-\(n)")
-            say("article \(n): Back to top \(row.exists ? row.frame : .zero), field \(field), page \(deep)")
+            say("article \(n): Top of page \(row.exists ? row.frame : .zero), field \(field), page \(deep)")
             let inView = row.exists && row.frame.minY >= field.maxY - 6 && row.frame.maxY < field.maxY + 90
             XCTAssertTrue(inView, "article \(n): in view, right under the search field")
             guard inView else { continue }
             let mine = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tile-' AND selected == true")).firstMatch
-            XCTAssertTrue(mine.isHittable, "the open article's row is in view too")
-            let was = row.frame, l = menuList
-            drag(l.midX, l.minY + l.height * 0.4, l.midX, l.minY + l.height * 0.8)
+            XCTAssertTrue(mine.exists, "the open article is in the first view too")
+            app.bringMenuRow(mine)
+            XCTAssertTrue(mine.isHittable, "and a finger reaches it")
+            let l = menuList
             drag(l.midX, l.minY + l.height * 0.8, l.midX, l.minY + l.height * 0.3)
-            XCTAssertEqual(row.frame.minY, was.minY, accuracy: 1, "it stays as the list scrolls")
+            app.bringMenuRow(row)
             row.tap()
             sleep(3)
             let now = y()
@@ -189,12 +191,13 @@ final class SeamFixTests: XCTestCase {
         open(law)
         menu()
         for id in ["tile-3", "tile-4"] {
+            app.bringMenuRow(app.buttons[id].firstMatch)
             let r = app.buttons[id].firstMatch.frame
             // From the card's left, middle and right part, 140 points towards the side that has room.
             for part in [0.08, 0.5, 0.92] as [CGFloat] {
                 let from = r.minX + r.width * part
                 drag(from, r.midY, from + (from + 150 < menuList.maxX ? 140 : -140), r.midY)
-                let ok = settings.exists
+                let ok = field.exists
                 say("Menu, \(id) sideways from \(Int(from)): \(ok ? "nothing opened" : "OPENED")")
                 XCTAssertTrue(ok, "Menu: a sideways finger opens nothing")
                 if !ok { shot("2-menu-opened"); open(law); menu() }
@@ -251,9 +254,9 @@ final class SeamFixTests: XCTestCase {
         let l = menuList
         drag(l.midX, l.minY + l.height * 0.85, l.midX, l.minY + l.height * 0.15)
         shot("3-map-in-menu-2")
-        XCTAssertTrue(settings.exists, "a scroll opens nothing")
+        XCTAssertTrue(field.exists, "a scroll opens nothing")
         app.buttons["Close"].firstMatch.tap()
-        XCTAssertTrue(settings.waitForNonExistence(timeout: 8))
+        XCTAssertTrue(field.waitForNonExistence(timeout: 8))
         sleep(1)
         app.buttons["Search"].firstMatch.tap()
         XCTAssertTrue(app.buttons["search-group"].firstMatch.waitForExistence(timeout: 20))
@@ -433,7 +436,8 @@ final class SeamFixTests: XCTestCase {
         menu()
         shot("8-menu-largest")
         let row = app.buttons["tile-6b"].firstMatch
-        XCTAssertTrue(app.buttons["menu-top"].firstMatch.isHittable)
+        XCTAssertTrue(app.buttons["menu-contents"].firstMatch.isHittable)
+        app.bringMenuRow(row)
         let l = menuList
         // The card's drawing stands over its title: the title is brought to the middle of the list.
         let title = { row.frame.minY + 16 + (row.frame.width - 12) / 1.5 }

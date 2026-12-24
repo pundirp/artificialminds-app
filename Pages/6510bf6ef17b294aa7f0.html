@@ -6,6 +6,9 @@
 <link rel="icon" type="image/png" sizes="192x192" href="../icon-brain-192.png">
 <link rel="icon" href="../favicon-brain.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<!-- site-head begin -->
+<link rel="manifest" href="../manifest.json">
+<!-- site-head end -->
 <title>Folding a Protein, Folding a Shirt: a dozen deep learning networks and how they are built</title>
 <!-- discoverability:start -->
 <meta name="keywords" content="what is deep learning, deep learning examples beyond chatbots, how AlphaFold works, how Stable Diffusion works, how GraphCast forecasts weather, Vesuvius Challenge ink detection, how Now Playing recognises a song, how a recommendation feed ranks posts, convolutional network explained, U-Net explained, graph neural network explained, multilayer perceptron explained, embedding table explained, transformer outside language, supervised learning, self-supervised learning, reinforcement learning, robot folding laundry pi0, DINOv3, MuZero video compression, why robots are harder than protein folding">
@@ -229,6 +232,8 @@ a.mini svg{display:block}
 .mini .on,.backtop .on{fill:var(--ink);stroke:var(--ink);stroke-width:1}
 a.mini:hover .off,p.backtop a:hover .off{stroke:var(--ink)}
 p.backtop{display:none;margin:0}
+/* room for the small move of the icon (23 December 2026) */
+:is(.mini,.backtop) svg{overflow:visible}
 p.backtop a{display:inline-flex;align-items:center;gap:.6rem;color:var(--ink-faint);text-decoration:none}
 p.backtop a:hover{color:var(--ink)}
 /* the contents: a row for each part of the page, and the grid of the dozen networks inside the second row */
@@ -319,6 +324,9 @@ figure.mfig>.figbox{padding:1rem .7rem;border:1px solid var(--frame)}
 figure.f26>.figbox svg{max-width:25rem;margin:0 auto}
 figcaption{line-height:1.5;color:var(--ink-faint);margin:.6rem 0 0;text-wrap:pretty}
 .fig-no{margin-right:.25rem}
+/* Chapter IV, the archive drawers: a drawing in the text column, no caption, at most 640px wide. 22 December 2026, Pundir agreed */
+.col figure.inset-art{margin:var(--s3) auto;max-width:640px}
+.col figure.inset-art img{display:block;width:100%;height:auto}
 /* the framework: the diagram and the five parts beside it */
 .fwrow{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,24rem) minmax(0,1fr);column-gap:var(--gutter);align-items:start}
 figure.fw{margin:0}
@@ -548,8 +556,15 @@ figure.mfig>.figbox{border-radius:13px}
 a.mini::after{border-radius:8px}
 /* ===== end of round 7 ===== */
 </style>
-<!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
-<style>html[data-ptr] :focus-visible:not(input,textarea,select,[contenteditable]){outline:none!important}</style>
+<!-- focus ring guard begin. One focus style for the whole site (Pundir, 23 December 2026). The ring belongs to a reader on the keyboard. A click or a tap never shows one, also when a key such as Escape or Shift follows it. While the html element has data-ptr, every ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. The keyboard's ring is a thin line in the page's ink, close to the thing and round at the corners. A page may move or reshape a ring. Its width and color are set here alone. Without JavaScript the browser decides when a ring shows. The same block is on every page. focus_ring.py writes it. -->
+<style>
+:where(:focus-visible){outline:1.5px solid;outline-offset:2px}
+:where(a,button,summary,[role=button]):where(:focus-visible){border-radius:4px}
+:focus-visible{outline-width:1.5px!important;outline-color:var(--c-ink,var(--ink,#111))!important}
+a:has(.am-ar):focus-visible{border-radius:0}
+html[data-ptr] :focus-visible{outline:none!important}
+html[data-ptr] :is(input,textarea,select):focus{box-shadow:none!important}
+</style>
 <script>(function(){var r=document.documentElement,nav={ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1,Home:1,End:1};function ptr(){r.setAttribute('data-ptr','')}ptr();addEventListener('pointerdown',ptr,true);addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||(e.altKey&&e.key!=='Tab'))return;if(e.key==='Tab'||(nav[e.key]&&e.defaultPrevented))r.removeAttribute('data-ptr')});})();</script>
 <!-- focus ring guard end -->
 <!-- article-end css begin -->
@@ -565,7 +580,7 @@ a.mini::after{border-radius:8px}
 [data-apx2-ui] .apx2-caps,[data-apx2-ui].apx2-caps{font-variant:small-caps;letter-spacing:.06em;font-size:.82em;color:var(--x-grey)}
 [data-apx2-ui] button{font-family:inherit;font-size:inherit;font-weight:inherit;line-height:inherit;font-style:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;border-radius:0;-webkit-appearance:none;appearance:none}
 [data-apx2-ui] a{color:inherit;text-decoration:none}
-[data-apx2-ui] :focus-visible{outline:2px solid var(--x-ink);outline-offset:3px}
+[data-apx2-ui] :focus-visible{outline:1.5px solid var(--x-ink);outline-offset:3px;border-radius:4px}
 .apx2-zh{font-size:1.5em;line-height:1.2;margin:0}
 @media screen{
   .apx2-js .apx2-gone{display:none!important}
@@ -597,15 +612,23 @@ a.mini::after{border-radius:8px}
   .apx2-row.apx2-next{margin-top:4.2em}
   .apx2-row.apx2-open.apx2-last{margin-bottom:.9em}
   .apx2-rowbtn{display:flex!important;align-items:baseline;width:100%;padding:.62em 0 .68em!important;-webkit-tap-highlight-color:transparent}
+  /* the keyboard's ring of a row (23 December 2026): inside the row, so it never crosses the open part's border or the line above */
+  [data-apx2-ui] .apx2-rowbtn{position:relative}
+  [data-apx2-ui] .apx2-rowbtn:focus-visible{outline:none}
+  html:not([data-ptr]) .apx2-rowbtn:focus-visible::after{content:"";position:absolute;inset:6px -5px;border-radius:8px;outline:1.5px solid var(--x-ink);pointer-events:none}
+  /* a picture link that is itself a closed block is no stop for the keyboard */
+  .apx2-js a.apx2-off{visibility:hidden}
   .apx2-let{flex:0 0 1.55em;font-size:1em;line-height:1.35;color:var(--x-faint)}
   .apx2-tt{flex:1 1 0;min-width:0;font-size:1em;line-height:1.35}
   .apx2-title{font-size:inherit}
   .apx2-desc{display:block;font-size:.82em;color:var(--x-grey);margin-top:.12em}
-  .apx2-open .apx2-title{font-size:1.12em}
   .apx2-rowbtn:hover .apx2-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
   .apx2-open .apx2-rowbtn:hover .apx2-title{text-decoration:none}
   .apx2-back{display:block;margin:-.2em 0 .5em}
   .apx2-row:not(.apx2-linked) .apx2-back{display:none}
+  /* Back to the essay: ink and a line under the pointer or the keyboard, as the other words that act as links here (23 December 2026, evening) */
+  [data-apx2-ui] :is(.apx2-back,.apx2-bback):focus-visible{color:var(--x-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+  @media (hover:hover){[data-apx2-ui] :is(.apx2-back,.apx2-bback):hover{color:var(--x-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}}
   .apx2-box{position:absolute;box-sizing:border-box;border:1px solid var(--x-frame);border-radius:13px;pointer-events:none;z-index:0}
   .apx2-box[hidden]{display:none}
   /* the mark: a thin plus that turns into the menu's red X */
@@ -616,10 +639,14 @@ a.mini::after{border-radius:8px}
   .apx2-open .apx2-x,.apx2-xb .apx2-x{color:var(--c-red,#c3261c);opacity:1}
   .apx2-open .apx2-x::before,.apx2-xb .apx2-x::before{left:0;width:20px;rotate:-135deg}
   .apx2-open .apx2-x::after,.apx2-xb .apx2-x::after{left:0;width:20px;rotate:-45deg}
+  /* one small move when a mouse or the keyboard arrives (23 December 2026): the upright of the plus folds into the level stroke, and the X
+     folds shut into one line. Both open again. ../menu-tool/icon-script.js writes --x-fold for the length of the move and then takes it off. */
+  .apx2-x[style*="--x-fold"]::after{transform:scaleX(calc(1 - var(--x-fold)))}
+  :is(.apx2-open,.apx2-xb) .apx2-x[style*="--x-fold"]::before{transform:rotate(calc(var(--x-fold)*-45deg)) scaleX(calc(1 - .23*var(--x-fold)))}
+  :is(.apx2-open,.apx2-xb) .apx2-x[style*="--x-fold"]::after{transform:rotate(calc(var(--x-fold)*45deg)) scaleX(calc(1 - .23*var(--x-fold)))}
   @media (prefers-reduced-motion:no-preference){
     .apx2-x{transition:color .2s ease,opacity .2s ease}
     .apx2-x::before,.apx2-x::after{transition:rotate .3s cubic-bezier(.215,.61,.355,1),width .2s ease-out,left .2s ease-out}
-    .apx2-title{transition:font-size .2s ease-out}
   }
   .c8-bar .apx2-bl{flex:0 0 auto;color:var(--x-faint)}
   .c8-bar .apx2-bt{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -649,11 +676,18 @@ a.mini::after{border-radius:8px}
 .cr.cr.cr :is(a,button):focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:3px}
 .cr.cr.cr img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 .cr.cr.cr::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--ink)}
-/* Load more: plain text under the cards. A press puts the other articles into the same list and takes the words away */
+/* Load more (Pundir, 23 December 2026: smaller, with a mark that shows the list will open, and in the font of the dates). Its words
+   carry the dates' own class, cr-when, so there is no type value here and a change to the dates moves both. A press puts the other
+   articles into the same list and takes the control away. The button is 44px high for a finger and stands against the cards. */
 .cr.cr.cr .cr-later{display:none}
 .cr.cr.cr.is-open .cr-later{display:flex}
-.cr.cr.cr .cr-load{appearance:none;-webkit-appearance:none;display:block;margin:calc(var(--u)*.9) auto 0;padding:calc(var(--u)*.6) calc(var(--u)*1);cursor:pointer;font-size:var(--u);line-height:1.3;color:var(--ink);text-align:center;-webkit-tap-highlight-color:transparent}
-.cr.cr.cr .cr-load:is(:hover,:focus-visible){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+.cr.cr.cr .cr-load{appearance:none;-webkit-appearance:none;display:flex;align-items:center;justify-content:center;width:max-content;min-width:44px;height:44px;min-height:44px;margin:0 auto;padding:0 12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cr.cr.cr .cr-load .cr-chev{display:block;flex:none;width:.75em;height:.75em;margin:0;padding:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;overflow:visible;position:relative;top:1px}
+.cr.cr.cr .cr-load:is(:hover,:focus-visible,:active) .cr-when{color:var(--ink)}
+.cr.cr.cr .cr-load:focus-visible{outline-offset:-6px}
+.cr.cr.cr .cr-load:active .cr-chev{transform:translateY(2px)}
+/* under the pointer the arrow has one small move of its own (23 December 2026, ../menu-tool/icon-script.js) */
+@media (prefers-reduced-motion:no-preference){.cr.cr.cr .cr-load .cr-when,.cr.cr.cr .cr-load .cr-chev{transition:color .16s ease,transform .16s ease}}
 .cr.cr.cr.is-open .cr-load{display:none}
 @media (scripting:none){.cr.cr.cr .cr-later{display:flex}.cr.cr.cr .cr-load{display:none}}
 @media (prefers-reduced-motion:no-preference){.cr.cr.cr.is-open:not(.cr-now) .cr-later{animation:cr-in .3s ease both}}
@@ -679,10 +713,12 @@ a.mini::after{border-radius:8px}
 .cr.cr.cr .cr-pic{display:block;position:relative;aspect-ratio:3/2;background:var(--tile);border-radius:8px}
 .cr.cr.cr .cr-pic img{position:absolute;inset:7%;width:86%;height:86%;object-position:50% 60%}
 .cr.cr.cr li a>span:last-child{display:block;padding:calc(var(--u)*.65) calc(var(--u)*.35) calc(var(--u)*.4)}
-.cr.cr.cr .cr-t{display:block;font-size:calc(var(--u)*.95);line-height:1.28}
+/* the titles are at the section's body size, with no size of their own (Pundir, 23 December 2026) */
+.cr.cr.cr .cr-t{display:block;line-height:1.28}
 /* the second line of a name is part of the name: same letters, its own line */
 .cr.cr.cr .cr-sub{display:block}
 .cr.cr.cr .cr-when{display:block;margin-top:calc(var(--u)*.25)}
+.cr.cr.cr .cr-load .cr-when{display:flex;align-items:center;gap:.4em;margin:0}
 @media (prefers-reduced-motion:no-preference){.cr.cr.cr li a{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}.cr.cr.cr li a:hover{transform:translateY(-3px)}}
 @media (min-width:561px) and (max-width:1000px){.cr.cr.cr .cr-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){
@@ -712,6 +748,9 @@ a.mini::after{border-radius:8px}
 :is(#site-menu,#share-panel,.sp-end) .sp-ic{flex:0 0 var(--ic);width:var(--ic);height:var(--ic);box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
 :is(#site-menu,#share-panel,.sp-end) .sp-ic img{display:block;flex:none;width:var(--im);height:var(--im);max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;object-fit:contain}
 .sp-end .sp-ic.sp-ic-ft{--ic:20px;--im:17px}
+
+/* the parts of an icon stand on it while it moves (icon-script.js) */
+#share-panel .sp-row .sp-ic{position:relative}
 
 /* the short menu: Previous, Read next, All articles, then four entries about the site */
 /* batch 2 (11 December 2026): the chevrons are Astra's ink, filling the old 14px box; the old chevron's faint grey, and its ink under the hand, by opacity */
@@ -765,10 +804,38 @@ p.endlink .sp-end{flex:none;margin:0;padding:0}
 p.endlink.endlink.endlink .sp-end .sp-endbtn{position:relative;display:inline;line-height:inherit;letter-spacing:inherit;text-decoration:none}
 /* 22 December 2026 (round 24 QA fix 3): the button's own box is at least 44px tall, by padding and the same negative margin, so the line does not move */
 p.endlink.endlink.endlink .sp-end .sp-endbtn{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 2));padding-bottom:max(0px,calc((44.5px - 1lh) / 2));margin-top:min(0px,calc((1lh - 44.5px) / 2));margin-bottom:min(0px,calc((1lh - 44.5px) / 2))}
-p.endlink.endlink.endlink .sp-end .sp-endbtn:hover,p.endlink.endlink.endlink .sp-end .sp-endbtn:focus-visible{color:var(--m-ink);text-decoration:underline;text-decoration-color:var(--m-ink);text-decoration-thickness:1px;text-underline-offset:.15em;outline:none}
+p.endlink.endlink.endlink .sp-end .sp-endbtn:hover,p.endlink.endlink.endlink .sp-end .sp-endbtn:focus-visible{color:var(--m-ink);text-decoration:underline;text-decoration-color:var(--m-ink);text-decoration-thickness:1px;text-underline-offset:.15em}
 p.endlink .sp-end .sp-endbtn::after{content:"";position:absolute;left:-.4rem;right:-.4rem;top:50%;height:44px;transform:translateY(-50%)}
 p.endlink :is(#share-panel,.sp-end) .sp-endbtn .sp-ic{display:inline-flex;vertical-align:middle;position:relative;top:-.08em;margin-right:.5rem}
 p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
+/* its icon does what the share icon of the band does (Pundir, 23 December 2026: "At the bottom of all articles, the icon does not animate"):
+   the arrow lifts 2px under the pointer or the keyboard and stays up until it leaves, and while the panel this link has opened shows, the
+   arrow is up and the whole icon is the site red. The tray never moves. At rest the page's one picture shows. For the lift two copies
+   of it, cut to the tray and the arrow, take its place (marks.py, end_share). On a touch screen only the red state shows. */
+:is(#share-panel,.sp-end) .sp-ic.sp-ic-ft :is(img.sh-t,img.sh-a,.sh-red){position:absolute;left:calc((var(--ic) - var(--im)) / 2);top:calc((var(--ic) - var(--im)) / 2)}
+.sp-end .sp-ic-ft :is(.sh-t,img.sh-a){visibility:hidden}
+.sp-end .sp-ic-ft img.sh-a{clip-path:polygon(28% -20%,72% -20%,72% 39%,59% 39%,59% 69%,41% 69%,41% 39%,28% 39%)}
+.sp-end .sp-ic-ft .sh-t{clip-path:polygon(evenodd,-20% -20%,120% -20%,120% 120%,-20% 120%,-20% -20%,28% -20%,72% -20%,72% 39%,59% 39%,59% 69%,41% 69%,41% 39%,28% 39%,28% -20%,-20% -20%)}
+.sp-end .sp-ic-ft .sh-red{display:block;width:var(--im);height:var(--im);overflow:visible;fill:#c3261c;opacity:0;pointer-events:none}
+html:has(#share-panel.sp-atend:popover-open) .sp-end .sp-ic-ft .sh-red{opacity:1}
+html:has(#share-panel.sp-atend:popover-open) .sp-end .sp-ic-ft :is(.sh-t,img.sh-a){visibility:visible;opacity:0}
+html:has(#share-panel.sp-atend:popover-open) .sp-end .sp-ic-ft img:not(.sh-t,.sh-a){visibility:hidden}
+html:has(#share-panel.sp-atend:popover-open) .sp-end .sp-ic-ft .sh-a{translate:0 -2px}
+@media (prefers-reduced-motion:no-preference){
+ /* the way back takes .2s, and the one picture returns when the arrow is down */
+ .sp-end .sp-ic-ft img{transition:translate .2s cubic-bezier(.215,.61,.355,1),opacity .2s ease,visibility 0s .2s}
+ .sp-end .sp-ic-ft .sh-red{transition:translate .2s cubic-bezier(.215,.61,.355,1),opacity .2s ease}
+ .sp-end .sp-ic-ft g.sh-a{transition:translate .2s cubic-bezier(.215,.61,.355,1)}
+ html:has(#share-panel.sp-atend:popover-open) .sp-end .sp-ic-ft :is(img,.sh-red){transition-duration:.2s,.15s,0s;transition-delay:0s}
+ html:not([data-ptr]) .sp-endbtn:focus-visible .sp-ic-ft .sh-a{translate:0 -2px}
+ html:not([data-ptr]) .sp-endbtn:focus-visible .sp-ic-ft :is(.sh-t,img.sh-a){visibility:visible;transition-delay:0s}
+ html:not([data-ptr]) .sp-endbtn:focus-visible .sp-ic-ft img:not(.sh-t,.sh-a){visibility:hidden;transition-delay:0s}
+ @media (hover:hover){
+  .sp-endbtn:hover .sp-ic-ft .sh-a{translate:0 -2px}
+  .sp-endbtn:hover .sp-ic-ft :is(.sh-t,img.sh-a){visibility:visible;transition-delay:0s}
+  .sp-endbtn:hover .sp-ic-ft img:not(.sh-t,.sh-a){visibility:hidden;transition-delay:0s}
+ }
+}
 
 /* touch screens: every row in the menus is at least 44px tall, and the dots' tap area is 46px tall, so at least 44px of it answers a tap after the browser rounds its edges */
 @media (pointer:coarse) and (min-width:420px){
@@ -831,6 +898,43 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
  :is(#site-menu,#share-panel,.sp-end) .sp-ic{forced-color-adjust:none;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px CanvasText}
 }
 @media print{.sp,.sp-end{display:none !important}}
+/* Copy link, onto the clipboard (Pundir, 22 December 2026: "Use B"). The row's chain is drawn as lines (COPY_SVG in marks.py; a 128 square
+   shown at 24px, line width 4.7). Once the link has been copied, menu-script.js gives the row sp-copied for 2 seconds: the chain shrinks
+   and lifts, a red clipboard is drawn round it from the top, the chain drops onto the board and turns red, and the clip comes down on
+   it. .46s in, .24s back. With reduced motion the end state shows at once and leaves at once. */
+#share-panel .sp-chain{display:block;flex:none;width:var(--im);height:var(--im);overflow:visible;pointer-events:none;color:#000}
+#share-panel .sp-chain path{fill:none;stroke:currentColor;stroke-width:4.7;stroke-linecap:round;stroke-linejoin:round}
+/* a line under one pixel wide comes out patchy on a screen of ordinary density, so there the lines are one full pixel, a little lighter */
+@media (max-resolution:1.49dppx){#share-panel .sp-chain path{stroke-width:5.4;stroke-opacity:.83}}
+#share-panel .sp-link{transform-origin:63.9px 64.1px}
+#share-panel .sp-board{color:var(--c-red);opacity:0}
+#share-panel .sp-board path{stroke-dasharray:1 2}
+#share-panel .sp-board .sp-clip{stroke-dasharray:none}
+#share-panel .sp-copied .sp-link{translate:0 -6px;scale:.7;color:var(--c-red)}
+#share-panel .sp-copied .sp-fall{translate:0 27.9px} /* 19.5 down at .7 of full size */
+#share-panel .sp-copied .sp-link path{stroke-width:6.7} /* 4.7 over .7: the line keeps its width when the chain is small */
+#share-panel .sp-copied .sp-board{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+ #share-panel .sp-half{stroke-dashoffset:1}
+ #share-panel .sp-clip{translate:0 -9px;opacity:0}
+ #share-panel .sp-copied .sp-half{stroke-dashoffset:0}
+ #share-panel .sp-copied .sp-clip{translate:0 0;opacity:1}
+ /* back: the board is drawn away upward, and the chain grows into its place */
+ #share-panel .sp-link{transition:translate .16s cubic-bezier(.215,.61,.355,1) .08s,scale .16s cubic-bezier(.215,.61,.355,1) .08s,color .12s ease .08s}
+ #share-panel .sp-fall{transition:translate .16s cubic-bezier(.215,.61,.355,1) .08s}
+ #share-panel .sp-link path{transition:stroke-width .16s cubic-bezier(.215,.61,.355,1) .08s}
+ #share-panel .sp-board{transition:opacity 0s linear .15s}
+ #share-panel .sp-half{transition:stroke-dashoffset .15s ease-in}
+ #share-panel .sp-clip{transition:translate .1s ease-in,opacity .1s ease-in}
+ /* in */
+ #share-panel .sp-copied .sp-link{transition:translate .16s cubic-bezier(.215,.61,.355,1),scale .16s cubic-bezier(.215,.61,.355,1),color .1s ease .24s}
+ #share-panel .sp-copied .sp-fall{transition:translate .24s cubic-bezier(.5,0,.5,1.3) .16s}
+ #share-panel .sp-copied .sp-link path{transition:stroke-width .16s cubic-bezier(.215,.61,.355,1)}
+ #share-panel .sp-copied .sp-board{transition:opacity 0s linear .06s}
+ #share-panel .sp-copied .sp-half{transition:stroke-dashoffset .22s cubic-bezier(.215,.61,.355,1) .06s}
+ #share-panel .sp-copied .sp-clip{transition:translate .12s cubic-bezier(.55,.055,.675,.19) .34s,opacity .06s linear .32s}
+}
+@media (max-resolution:1.49dppx){#share-panel .sp-copied .sp-chain path{stroke-opacity:1}#share-panel .sp-copied .sp-link path{stroke-width:7.7}}
 
 /* Round 12 (Pundir, 11 December 2026): the card look of the folding essay in the menu and the share panel.
    Menu: option A, each Previous and Read next article is a short card with its drawing on a pink tile.
@@ -917,6 +1021,7 @@ html:has(#share-panel:popover-open) .am-band-share .sh-arrow{translate:0 -2px}
  .am-share-ic{transition:color .2s ease,opacity .2s ease}
  .sh-arrow{transition:translate .2s cubic-bezier(.215,.61,.355,1)}
  html:has(#share-panel:popover-open) .am-band-share .am-share-ic{transition-duration:.15s}
+ html:not([data-ptr]) .am-band-share:focus-visible .sh-arrow{translate:0 -2px}
  @media (hover:hover){.am-band-share:hover .sh-arrow{translate:0 -2px}}
 }
 @media (forced-colors:active){.am-band-btn .am-share-ic{color:ButtonText;opacity:1}}
@@ -927,6 +1032,39 @@ html:has(#share-panel:popover-open) .am-band-share .sh-arrow{translate:0 -2px}
 ::selection{background-color:#f8d9d3;color:#111111}
 svg text::selection,svg tspan::selection{fill:#111111}
 input,textarea{caret-color:#c3261c}
+
+/* the end mark (Pundir, 22 December 2026): a small red square after the last word of an essay, as printed magazines set it. It belongs to the
+   paragraph with the class am-last and needs no script. It is an empty stretch of the last line, .42em wide and .42em tall with its foot on the
+   baseline, .2em after the last character, and the word joiner in it (U+2060) keeps it from ever starting a line alone. Its own type size is 0,
+   so nothing but its padding has a size; --am-em carries the paragraph's em into it, and a browser too old for that takes the
+   page's rem. It prints.
+   Every time the last line comes into view, a text cursor stands after the last word, blinks once and shrinks down to the square (Pundir,
+   23 December 2026): .12s of standing, then the .5s of am-end-cursor. For the move the empty stretch is twice as tall, --am-up, which
+   changes neither the line nor its height; the cursor is .24 of the square's width and twice its height, and its foot stays in place.
+   Nothing is left over when the move ends, so the square at rest is the rule above alone. band-script.js says when.
+   .am-end and .am-end-room are what that script watches: 1px wide, moved back by the same 1px, so they take no room. The first is as
+   tall as the last line. The second reaches above the line by the height of the band, which would cover the cursor, and below it by a
+   tenth of the window, so the reader sees the cursor. */
+@property --am-em{syntax:"<length>";inherits:true;initial-value:0px}
+p.am-last{--am-up:.84rem}
+p.am-last::after{content:"\2060";font-size:0;margin-left:.2rem;padding:.42rem .42rem 0 0;background:linear-gradient(#c3261c,#c3261c) 0 100%/100% 100% no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact;forced-color-adjust:none}
+@supports (text-wrap-style:balance){
+ p.am-last{--am-em:1em;--am-up:calc(.84 * var(--am-em))}
+ p.am-last::after{margin-left:calc(.2 * var(--am-em));padding:calc(.42 * var(--am-em)) calc(.42 * var(--am-em)) 0 0}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ p.am-last :is(.am-end,.am-end-room){margin-left:-1px;padding-left:1px;pointer-events:none}
+ p.am-last .am-end-room{padding-top:calc(var(--band-h, 48px) + var(--am-top, 0px));padding-bottom:10vh}
+ p.am-last.am-wait::after{background-size:0% 0%}
+ p.am-last.am-drawn::after{animation:am-end-cursor .5s .12s backwards}
+ @keyframes am-end-cursor{
+  0%,22%{padding-top:var(--am-up);background-size:24% 100%;animation-timing-function:step-end}
+  23%{padding-top:var(--am-up);background-size:0% 0%;animation-timing-function:step-end}
+  44%{padding-top:var(--am-up);background-size:24% 100%;animation-timing-function:linear}
+  62%{padding-top:var(--am-up);background-size:24% 100%;animation-timing-function:cubic-bezier(.215,.61,.355,1)}
+  100%{padding-top:var(--am-up);background-size:100% 50%}
+ }
+}
 
 /* the site's focus ring guard (Pundir, 22 December 2026: "a weird black thing around the icon"): after a click or a tap the root
    carries data-ptr, and the band's and the panel's rings stay hidden; Tab takes data-ptr off, so a keyboard reader sees every ring.
@@ -963,7 +1101,7 @@ html[data-ptr] :is(.am-band,#am-mini) :focus-visible{outline:none}
  :is(.am-mini-on,html:has(#am-mini:popover-open)) .am-burger .amb-m::before{transition:translate .1s ease-out,opacity .1s ease-out .12s}
  :is(.am-mini-on,html:has(#am-mini:popover-open)) .am-burger .amb-m::after{transition:translate .1s ease-out,rotate .22s cubic-bezier(.215,.61,.355,1) .12s}
 }
-@media (forced-colors:active){.am-burger .amb{color:ButtonText;opacity:1}}
+@media (forced-colors:active){.am-burger .amb{color:ButtonText;opacity:1}.am-burger .amb-m,.am-burger .amb-m::before,.am-burger .amb-m::after{forced-color-adjust:none;background:ButtonText}}
 
 /* the panel: full window width under the band, on the page's paper, with a hairline and a soft shadow under it; content on the band's span */
 #am-mini.am-mini{position:fixed;inset:auto;top:calc(var(--band-h) + var(--am-top, 0px));left:0;right:0;width:auto;max-width:none;height:auto;max-height:calc(100dvh - var(--band-h) - var(--am-top, 0px));margin:0;padding:0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;background:var(--c-paper);color:var(--c-ink);border:0;box-shadow:0 10px 24px -6px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.06);clip-path:inset(0 0 -80px 0);font-family:var(--serif)}
@@ -971,30 +1109,68 @@ html[data-ptr] :is(.am-band,#am-mini) :focus-visible{outline:none}
    ink at 30%, from the band's bottom edge down, so the band itself stays clear. The popover closes on a click there (light
    dismiss), as on Escape. The scrim fades in and out with the panel; with reduced motion it simply appears. */
 #am-mini::backdrop{top:calc(var(--band-h, 48px) + var(--am-top, 0px));background:color-mix(in srgb, var(--c-ink) 30%, transparent)}
-.am-mini-in{max-width:var(--band-w);margin:0 auto;padding:1rem 0 calc(1.6rem + var(--am-bottom, 0px))}
+.am-mini-in{max-width:var(--band-w);margin:0 auto;padding:.2rem 0 calc(1.6rem + var(--am-bottom, 0px))}
 .am-mini ol,.am-mini ul{list-style:none;margin:0;padding:0}
 .am-mini li{margin:0;padding:0}
 .am-mini li::before,.am-mini li::marker{content:none}
-/* mock A, under the cards: a quiet row of two matching text links, each with its small icon; space alone sets it off */
-.am-mini-foot{display:flex;flex-wrap:wrap;align-items:center;gap:0 2rem;margin-top:1.3rem}
-.am-mini-foot a{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-family:var(--serif);font-size:var(--t-small);color:var(--c-grey);text-decoration:none}
-.am-mini-foot a img{display:block;width:20px;height:20px;opacity:.6}
-.am-mini-foot a:is(:hover,:focus-visible){color:var(--c-ink)}
-.am-mini-foot a:is(:hover,:focus-visible) img{opacity:1}
-.am-mini-foot a:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
-.am-mini-foot a:focus-visible{outline:2px solid var(--c-ink);outline-offset:2px;border-radius:2px}
+/* the actions on top (Pundir, 23 December 2026: the menu "is primarily to get to other actions and navigating to the articles is just
+   one purpose"). Rows of the share panel's kind: a 24px icon in a 28px box, .8rem, the words at the body size, 48px high, a hairline
+   between two rows and one under the last. From 1001px, where the page's column is wider, the rows stand side by side, over one hairline. */
+#am-mini .am-mini-acts{border-bottom:1px solid var(--c-hairline)}
+#am-mini .am-mini-acts li:not(:last-child){border-bottom:1px solid var(--c-hairline)}
+/* Top of page shows when the menu opens more than one window down an article (band-script.js, am-down). It and Contents need the script */
+#am-mini .am-mini-acts :is(.am-act-top,.am-act-js){display:none}
+.am-js #am-mini .am-mini-acts .am-act-js,.am-js #am-mini.am-down .am-mini-acts .am-act-top{display:block}
+#am-mini .am-mini-acts a{display:flex;align-items:center;gap:.8rem;box-sizing:border-box;min-height:48px;margin:0;padding:0;border:0;background:none;font-family:var(--serif);font-size:var(--t-body);line-height:1.3;color:var(--c-ink);text-align:left;text-decoration:none;-webkit-tap-highlight-color:transparent}
+#am-mini .am-act-ic{position:relative;flex:0 0 28px;width:28px;height:28px;display:flex;align-items:center;justify-content:center}
+#am-mini .am-act-ic img{display:block;flex:none;width:24px;height:24px;max-width:none;margin:0;padding:0;border:0;background:none}
+#am-mini .am-act-ic .am-up{rotate:90deg}
+/* the arrow of Top of page leans 3px the way it points, as the back links' arrows do (23 December 2026, evening) */
+@media (prefers-reduced-motion:no-preference){
+ #am-mini .am-act-ic .am-up{transition:translate .16s cubic-bezier(.215,.61,.355,1)}
+ html:not([data-ptr]) #am-mini a:focus-visible .am-up{translate:0 -3px}
+ @media (hover:hover){#am-mini a:hover .am-up{translate:0 -3px}}
+}
+#am-mini .am-act-l{position:relative;top:.06em}
+#am-mini .am-mini-acts a:hover .am-act-l{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+#am-mini .am-mini-acts a:focus-visible{outline:2px solid var(--c-ink);outline-offset:-2px;border-radius:4px}
+@media (min-width:1001px){
+ #am-mini .am-mini-acts{display:flex;flex-wrap:wrap;gap:0 2.2rem;padding-bottom:.3rem}
+ #am-mini .am-mini-acts li:not(:last-child){border-bottom:0}
+ #am-mini .am-mini-acts a{gap:.55rem;white-space:nowrap}
+ #am-mini .am-mini-acts a:focus-visible{outline-offset:2px}
+}
+/* the heading over the cards, in the grey small capitals of the share panel's Close. The class that makes small capitals is the page's
+   own, on the span in it, and may carry a colour */
+#am-mini .m-sc{color:inherit;background:none}
+/* a page's own space under its sections (c09) does not reach the menu */
+#am-mini .am-mini-sec{margin:0}
+#am-mini .am-mini-h{margin:0;padding:1.1rem 0 .55rem;border:0;max-width:none;font-family:var(--serif);font-size:var(--t-body);line-height:1.3;color:var(--c-grey);text-align:left}
+/* Load more (Pundir, 23 December 2026: "do the Load more thing we do at the bottom of the articles"): the measures of .cr-load in
+   article-end/continue.css, 44px high against the cards. The cards it brings stay out of sight only where the script runs. */
+#am-mini .am-more{display:none;appearance:none;-webkit-appearance:none;align-items:center;justify-content:center;box-sizing:border-box;width:max-content;max-width:none;min-width:44px;height:44px;min-height:44px;margin:0 auto;padding:0 12px;border:0;background:none;box-shadow:none;color:var(--c-grey);text-transform:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.am-js #am-mini .am-more{display:flex}
+.am-js #am-mini.am-all .am-more{display:none}
+/* the first view is full rows alone (Pundir, 23 December 2026): one row of three, four or six cards, two rows of two on a phone. The
+   widths are those of the columns of .amv-list, below */
+@media (max-width:560px),(min-width:901px) and (max-width:1199px){.am-js #am-mini:not(.am-all) .am-not-4{display:none}}
+@media (min-width:561px) and (max-width:900px){.am-js #am-mini:not(.am-all) .am-not-3{display:none}}
+@media (min-width:1200px){.am-js #am-mini:not(.am-all) .am-not-6{display:none}}
+#am-mini .am-more .cr-when{display:flex;align-items:center;gap:.4em;font-family:var(--serif);font-size:var(--t-small);line-height:1.35;color:var(--c-grey);white-space:nowrap}
+#am-mini .am-more .cr-chev{display:block;flex:none;width:.75em;height:.75em;margin:0;padding:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;overflow:visible;position:relative;top:1px}
+#am-mini .am-more:is(:hover,:focus-visible,:active) .cr-when{color:var(--c-ink)}
+#am-mini .am-more:focus-visible{outline:2px solid var(--c-ink);outline-offset:-6px;border-radius:3px}
+#am-mini .am-more:active .cr-chev{transform:translateY(2px)}
+@media (prefers-reduced-motion:no-preference){
+ #am-mini .am-more .cr-when,#am-mini .am-more .cr-chev{transition:color .16s ease,transform .16s ease}
+ #am-mini.am-all .am-new{animation:am-later-in .3s ease both}
+ @keyframes am-later-in{from{opacity:0}}
+}
 /* round 24 QA, fix 4: while the panel or the share card is open, the page under it stays still, at every width */
 html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hidden}
 /* phones: the panel fills the screen under the band and scrolls inside itself */
 @media (max-width:560px){
  #am-mini.am-mini{height:calc(100dvh - var(--band-h) - var(--am-top, 0px));padding-bottom:env(safe-area-inset-bottom, 0px);box-shadow:none}
- .am-mini-foot{gap:0 1.5rem;margin-top:.9rem}
-}
-/* 22 December 2026 (QA): at 360px and below the two foot links stay on one line in every browser */
-@media (max-width:360px){
- .am-mini-foot{column-gap:.75rem}
- .am-mini-foot a{gap:.35rem}
- .am-mini-foot a img{width:18px;height:18px}
 }
 /* the slide: the panel opens down from under the band, quickly, and closes the same way; none under reduced motion */
 @media (prefers-reduced-motion:no-preference){
@@ -1016,6 +1192,8 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
    too small for the size of the cards"): titles at the small size, numbers at the body size, both serif, regular, roman, ink; lining tabular figures, so 1 and 12 take the same width. */
 #am-mini{--card-pink:#fdf5f3;--card-line:#d9d0cc;--card-line-hover:#c2b6b1}
 #am-mini .amv-list{list-style:none;margin:0;padding:0}
+/* room for the focus ring when the keyboard scrolls the panel to a card (23 December 2026) */
+#am-mini.am-mini{scroll-padding:12px 0}
 #am-mini .amv-list li{margin:0;padding:0}
 #am-mini .amv-list li::before,#am-mini .amv-list li::marker{content:none}
 #am-mini .amv-list a{color:var(--c-ink);text-decoration:none}
@@ -1023,21 +1201,27 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
 #am-mini .amv-t{display:block;font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular, 400);line-height:1.3;color:var(--c-ink);text-wrap:pretty;text-decoration-line:none;text-decoration-thickness:1px;text-underline-offset:.16em}
 #am-mini .amv-sub{display:block}
 #am-mini .amv-nw{white-space:nowrap}
-/* the article the reader is on: the white card, with its picture area light grey in place of the pink, the same grey as the
-   three-dot menu's band for the current page; it does not lift or take a click (Pundir, 22 December 2026: "make the background of
-   the picture area grey instead of pink, instead of making the background of the tile grey") */
+/* the article the reader is on: a card like the others, and the folded corner below alone marks it (Pundir, 23 December 2026: "Just the
+   dog ear thing is enough to indicate what article you're on. The gray background needs to go"). It does not lift or take a click. */
 #am-mini .amv-list a[aria-current="page"]{pointer-events:none;cursor:default}
-#am-mini .amv-list a[aria-current="page"] .amv-pic{background:color-mix(in srgb, var(--c-ink) 5%, var(--c-paper))}
-#am-mini .amv-list a[aria-current="page"] .amv-n{color:var(--c-red)}
 #am-mini .amv-pic img{display:block;border:0;background:none}
+/* the top right corner of that picture is folded over, as a reader folds the corner of a page to keep the place (Pundir, 23 December 2026;
+   Astra's drawing). It is 15px, a red flap with paper where the corner was, so it covers the picture's round corner. It folds each time the menu
+   opens, in .21s, .12s after the panel starts to come down, so the panel does not hide the move. It stays folded while the menu is open. */
+#am-mini .amv-list a[aria-current="page"] .amv-pic::after{content:"";position:absolute;top:0;right:0;width:15px;height:15px;background:linear-gradient(45deg,var(--c-red) calc(50% - .4px),var(--c-paper) calc(50% + .4px));transform-origin:100% 0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+ #am-mini:popover-open .amv-list a[aria-current="page"] .amv-pic::after{animation:am-corner .21s ease-out .12s backwards}
+ @keyframes am-corner{from{transform:scale(0)}}
+}
+@media (forced-colors:active){#am-mini .amv-list a[aria-current="page"] .amv-pic::after{forced-color-adjust:none;background:linear-gradient(45deg,var(--c-red) 50%,Canvas 50%)}}
 #am-mini .amv-list a:focus-visible{outline:2px solid var(--c-ink);outline-offset:3px;border-radius:13px}
-/* four columns up to 1199px (three rows), six from 1200px (two rows; Pundir, 22 December 2026: "they should all fit in two rows") */
+/* three columns from 561px to 900px (four rows), four up to 1199px (three rows), six from 1200px (two rows; Pundir, 22 December 2026: "they should all fit in two rows") */
 #am-mini .amv-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem}
+@media (min-width:561px) and (max-width:900px){#am-mini .amv-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}}
+@media (min-width:561px) and (max-width:700px){#am-mini .amv-sub{display:inline}}
 @media (min-width:1200px){#am-mini .amv-list{grid-template-columns:repeat(6,minmax(0,1fr));gap:.8rem}}
 /* the panel's content keeps the band's span at every width: the cards' left edge under the lettering, their right edge under the X
    (Pundir, 22 December 2026) */
-/* where six cards are still under about 215px wide, a subtitle runs on after its title, so no title takes four lines */
-@media (min-width:1200px) and (max-width:1499px){#am-mini .amv-sub{display:inline}}
 @media (min-width:1200px){#am-mini .amv-list{gap:.7rem}#am-mini .amv-list li a{grid-template-columns:1.1rem minmax(0,1fr);column-gap:.3rem;padding-left:.3rem;padding-right:.3rem}}
 /* every card the height of its row; the text block sits at the top under the picture; a fixed number column, so every title
    starts at the same x, and number and title share the baseline of the title's first line */
@@ -1050,28 +1234,28 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
 #am-mini .amv-n{grid-area:n;align-self:baseline;justify-self:end}
 #am-mini .amv-t{grid-area:t;align-self:baseline}
 #am-mini .amv-list a:is(:hover,:focus-visible){border-color:var(--card-line-hover);box-shadow:0 1px 2px rgba(60,30,24,.05),0 8px 20px rgba(60,30,24,.11)}
+/* Load more gives the first new card the focus: after a click it does not stand raised */
+html[data-ptr] #am-mini .amv-list a:focus-visible:not(:hover){border-color:var(--card-line);box-shadow:none}
 @media (prefers-reduced-motion:no-preference){#am-mini .amv-list a{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}#am-mini .amv-list a:hover{transform:translateY(-3px)}}
-/* phones: one column of rows, a small picture on a pale pink tile on the left, then number and title, so many fit on a screen.
-   On a phone the root is 17px, so the type steps up one role (small titles, body numbers) to stay readable. */
+/* phones: the same card as on a wide screen, two in a row (Pundir, 23 December 2026: "The cards dont look like cards. When the
+   resolution is big ... the card looks great"). The gap, the side padding and the number column are those of the wide cards, and
+   the picture, border, corners and type come from the rules above. A subtitle runs on after its title, and where the type is
+   enlarged so far that a card would be under 7.6rem wide, the cards stand one in a row. */
 @media (max-width:560px){
- #am-mini .amv-list{grid-template-columns:minmax(0,1fr);gap:.3rem}
- #am-mini .amv-list a{grid-template-columns:76px 1.6rem minmax(0,1fr);grid-template-rows:1fr auto 1fr;grid-template-areas:"pic . ." "pic n t" "pic . .";column-gap:.4rem;padding:.45rem 0;border:0;border-radius:0;background:none}
- #am-mini .amv-list a:is(:hover,:focus-visible){box-shadow:none}
- #am-mini .amv-pic{width:76px;margin:0 .15rem 0 0;align-self:center}
- #am-mini .amv-pic img{inset:.3rem .3rem .25rem;width:calc(100% - .6rem);height:calc(100% - .55rem)}
- #am-mini .amv-n{font-size:var(--t-body)}
- #am-mini .amv-t{font-size:var(--t-small)}
+ #am-mini .amv-list{grid-template-columns:repeat(auto-fill,minmax(max(calc(50% - .36rem),min(100%,7.6rem)),1fr));gap:.7rem}
+ #am-mini .amv-list a{grid-template-columns:minmax(1.1rem,max-content) minmax(0,1fr);column-gap:.3rem;padding-left:.3rem;padding-right:.3rem}
+ #am-mini .amv-t{overflow-wrap:break-word}
+ #am-mini .amv-sub{display:inline}
 }
 
-/* short windows with four columns (22 December 2026, QA): flatter picture boxes and less padding, so three rows and the two foot
-   links fit in about 720px at 1024 by 768; the type keeps its size */
+/* short windows with three or four columns (22 December 2026, QA): flatter picture boxes and less padding, so the actions, the heading and
+   three rows of four fit in about 720px at 1024 by 768; the type keeps its size */
 @media (min-width:561px) and (max-width:1199px) and (max-height:850px){
- .am-mini-in{padding-top:.7rem}
+ #am-mini .am-mini-h{padding:.6rem 0 .4rem}
  #am-mini .amv-list{gap:.6rem}
  #am-mini .amv-list a{padding:.3rem .3rem .4rem}
  #am-mini .amv-pic{aspect-ratio:2 / 1;margin-bottom:.4rem}
  #am-mini .amv-pic img{inset:.35rem .35rem .3rem;width:calc(100% - .7rem);height:calc(100% - .65rem)}
- .am-mini-foot{margin-top:.6rem}
 }
 @media (min-width:561px) and (max-width:1199px) and (max-height:720px){#am-mini .amv-pic{aspect-ratio:5 / 2}}
 
@@ -1090,27 +1274,34 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
  #share-panel.sp:not(:popover-open){transform:translateY(100%)}
  @starting-style{#share-panel.sp:popover-open{transform:translateY(100%)}}
 }
-@media (forced-colors:active){.am-band-mark{fill:LinkText}.am-band-btn img,.am-mini-foot a img{forced-color-adjust:none;background:#fff;opacity:1}.am-burger-ic path{stroke:ButtonText}#am-mini{border:1px solid CanvasText}}
+@media (forced-colors:active){.am-band-mark{fill:LinkText}.am-band-btn img,#am-mini .am-act-ic img{forced-color-adjust:none;background:#fff;opacity:1}.am-burger-ic path{stroke:ButtonText}#am-mini.am-mini{border:1px solid CanvasText}}
 @media print{.am-band,#am-mini{display:none}}
+
+/* past the end of the page (Pundir, 23 December 2026: "Past the end of the page is also good, do that one too"). When a reader pulls past
+   the top or the foot of a page and the browser lets it bounce, pale pink paper shows behind the white page, and the thin rule above the
+   footer bends with the pull. band-script.js does the moving part. The page's own white moves to a layer as tall as the page and never
+   shorter than the window. It is the lowest thing in the body, so nothing on the page looks different while the page is still. Chrome and
+   Firefox show the root's colour in the bounce, and am-paper on the root makes that pink while an end of the page is near. Safari shows
+   the body's colour and tints its own bars with it, so there the script colours the body for the length of a bounce alone. On paper there is none of this. */
+@media screen{
+ body{position:relative;isolation:isolate}
+ body::before{content:"";position:absolute;z-index:-1;top:0;left:0;right:0;height:100%;min-height:100vh;min-height:100dvh;background:#ffffff;pointer-events:none}
+ html.am-paper,html.am-paper body{background:#fceeeb}
+}
+/* the drawn line that stands in for the rule while it bends, on a layer of its own, so that a bend repaints this strip alone */
+.am-string{position:absolute;display:block;height:40px;margin:0;overflow:hidden;opacity:0;pointer-events:none;contain:strict;will-change:transform}
+.am-string path{fill:none;stroke-width:1px}
+@media print{.am-string,.am-quotes{display:none}}
 :root{--band-w:var(--measure)}
 @media (min-width:1001px){:root{--band-w:max(var(--sheet), min(75vw, 1440px))}}
-@media (min-width:1200px){html #am-mini.am-mini{padding-left:max(40px, env(safe-area-inset-left, 0px));padding-right:max(40px, env(safe-area-inset-right, 0px))}.am-mini-in{max-width:max(var(--band-w), min(1600px, 100vw - 80px))}}
 .am-band,#am-mini,#share-panel{--c-paper:var(--paper);--c-ink:var(--ink);--c-hairline:var(--rule);--c-grey:var(--ink-faint);--c-frame:#cccccc;--c-red:#c3261c}
 :root{--am-band:var(--band-h)}
 .netside>.stick{top:calc(.6rem + var(--am-band, 0px) + var(--am-top, 0px))}
 @media (min-width:1001px) and (min-height:718px){.netside>.stick{max-height:calc(100vh - 1.2rem - var(--am-top,0px) - var(--am-bottom,0px) - var(--am-band, 0px))}}
 @media (prefers-reduced-motion:no-preference){.netside>.stick{transition:top .2s ease}}
 ::target-text{background-color:#fbe3de;color:inherit}
-/* site-logo: the back links to the main site keep their arrow; the words are Astra's lettering (site_logo.py) */
-a.am-logo{--am-h:12px}
-/* the footer links (am-u, outside a running head) are 14px tall, so the lettering reads at the size of the small capitals beside it
-   (Pundir, 22 December 2026: "we have to make the Artificial Minds bigger") */
-a.am-logo.am-u:not(.runhead *){--am-h:14px}
-a.am-logo svg.am-mark{display:inline-block;height:var(--am-h);width:calc(var(--am-h) * 7.982);max-width:none;max-height:none;margin:0 0 0 .5em;padding:0;border:0;vertical-align:-.04em;fill:currentColor;overflow:visible;box-shadow:none;background:none}
-a.am-logo.am-u:hover svg.am-mark,a.am-logo.am-u:focus-visible svg.am-mark{box-shadow:0 2px 0 -1px currentColor}
-a.am-logo.am-tap{padding-top:max(0px,calc((44.5px - 1lh) / 2));padding-bottom:max(0px,calc((44.5px - 1lh) / 2));margin-top:min(0px,calc((1lh - 44.5px) / 2));margin-bottom:min(0px,calc((1lh - 44.5px) / 2))}
-a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
-@media (forced-colors:active){a.am-logo svg.am-mark{fill:LinkText}}
+/* the link home at the foot of the page (site_logo.py): set in words, with a tap target of 44px */
+a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 2));padding-bottom:max(0px,calc((44.5px - 1lh) / 2));margin-top:min(0px,calc((1lh - 44.5px) / 2));margin-bottom:min(0px,calc((1lh - 44.5px) / 2))}
 /* site-menu end */
 </style>
 </head>
@@ -1118,6 +1309,242 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 <!-- site-menu begin -->
 <script>document.documentElement.classList.add('am-js')</script>
 <script>
+/* The icons beside the share panel's rows, Full site map and About in the menu, the appendix marks and Load more each have one small
+   move (Pundir, 23 December 2026; the moves and their times are Astra's). stamp_menu.py puts this script before press-script.js, so
+   a move is off before the press reads the icon.
+   A move plays once when a mouse arrives and once when the keyboard arrives. It never loops, and a finger never starts one. It is taken
+   off the moment a button or a key goes down, so the click finds the control as it is at rest. A mouse that leaves lets the move finish.
+   At rest the page holds the site's own icon and nothing else. For the length of a move the icon is out of sight and copies of the same
+   picture, each cut to one part by clip-path, stand in its place. The cuts run through white, or through ink where
+   the parts overlap, so the first and the last frame are the icon at rest. Every point below is on Astra's square of 128. */
+(function () {
+  'use strict';
+  if (!window.matchMedia || !window.Map || !window.PointerEvent) return;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
+  var CONTROLS = '#share-panel .sp-row,#po .po-share,#po .po-copy,#ibtn,.sig .in,.ams-open,.am-mini-acts a,.apx2-rowbtn,.apx2-xb,.cr-load,.am-more';
+  var live = new Map();
+
+  /* Astra's curves: a half cosine, and a beat that goes out by b and is back by c */
+  function rise(t, a, b) { t = Math.min(1, Math.max(0, (t - a) / (b - a))); return .5 - .5 * Math.cos(Math.PI * t); }
+  function beat(t, a, b, c) { return rise(t, a, b) - rise(t, b, c); }
+  function pct(x) { return +(x / 1.28).toFixed(3) + '%'; }
+  function shape(p) { var o = []; for (var i = 0; i < p.length; i += 2) o.push(pct(p[i]) + ' ' + pct(p[i + 1])); return o.join(','); }
+  function poly(p) { return 'polygon(' + shape(p) + ')'; }
+  function box(l, t, r, b) { return poly([l, t, r, t, r, b, l, b]); }
+  /* everything but the shape p */
+  function not(p) { return 'polygon(evenodd,' + shape([-20, -20, 148, -20, 148, 148, -20, 148, -20, -20].concat(p, p.slice(0, 2), [-20, -20])) + ')'; }
+  function ring(x, y, r) { for (var o = [], i = 0; i < 32; i++) o.push(x + r * Math.cos(i * Math.PI / 16), y + r * Math.sin(i * Math.PI / 16)); return o; }
+
+  /* one move on a control: ms is its length. look(t) gives the style of a part at t, 0 to 1. The styles are written frame by frame. A
+     browser puts an animation on a layer of its own, and there a thin line is drawn a little heavier or lighter than at rest. */
+  /* Firefox puts a picture on whole pixels of the screen, but a turned or scaled one on whole CSS pixels, so on a sharp screen a part stood
+     half a pixel from its icon. This is the way back. The tiny turn keeps Firefox to the one rule for the whole move. */
+  var FIREFOX = window.CSS && CSS.supports && CSS.supports('-moz-appearance', 'none');
+  function nudge(img) {
+    var r = img.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    function n(v) { return Math.round(v * d) / d - Math.round(v); }
+    return FIREFOX && (n(r.left) || n(r.top)) ? 'translate(' + n(r.left) + 'px,' + n(r.top) + 'px) rotate(.01deg) ' : '';
+  }
+  function Move(el, ms) { this.el = el; this.ms = ms; this.parts = []; this.extra = []; }
+  Move.prototype.run = function (node, look) { this.parts.push([node, look]); };
+  Move.prototype.at = function (t) {
+    /* the first frame and a last one are the icon itself, with no parts */
+    if (t < .015 || t > .985) return this.rest();
+    this.extra.forEach(function (x) { x.style.display = 'block'; });
+    this.parts.forEach(function (p) { var k = p[1](t), n; for (n in k) p[0].style.setProperty(n, k[n]); });
+  };
+  Move.prototype.rest = function () {
+    this.extra.forEach(function (x) { x.style.display = 'none'; });
+    this.parts.forEach(function (p) { for (var n in p[1](0)) p[0].style.removeProperty(n); if (!p[0].getAttribute('style')) p[0].removeAttribute('style'); });
+  };
+  Move.prototype.go = function () {
+    var m = this, from = performance.now();
+    live.set(m.el, m);
+    m.at(0);
+    (function next() {
+      m.frame = requestAnimationFrame(function () {
+        var t = Math.max(0, performance.now() - from) / m.ms;
+        if (t < 1) { m.at(t); next(); } else m.off();
+      });
+    })();
+  };
+  Move.prototype.off = function () {
+    cancelAnimationFrame(this.frame);
+    live.delete(this.el);
+    this.rest();
+    this.extra.forEach(function (x) { x.remove(); });
+  };
+  Move.prototype.lay = function (img, node) {
+    var h = img.parentNode, r = img.getBoundingClientRect(), p = h.getBoundingClientRect();
+    node.setAttribute('aria-hidden', 'true');
+    node.style.cssText = 'position:absolute;margin:0;pointer-events:none;overflow:visible;left:' + (r.left - p.left) + 'px;top:' + (r.top - p.top) + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
+    h.appendChild(node);
+    /* where the icon's own parent does not carry the place (a link with a picture in it), the copy is brought onto the icon */
+    var q = node.getBoundingClientRect(), dx = r.left - q.left, dy = r.top - q.top;
+    if (Math.abs(dx) > 2 || Math.abs(dy) > 2) { node.style.left = parseFloat(node.style.left) + dx + 'px'; node.style.top = parseFloat(node.style.top) + dy + 'px'; }
+    this.extra.push(node);
+    return node;
+  };
+  /* a part that keeps still */
+  Move.prototype.cut = function (img, clip) { this.part(img, clip, 64, 64, function () { return 'none'; }); };
+  /* a part: a copy of the picture the browser already shows. The first part takes the icon itself out of sight. */
+  Move.prototype.part = function (img, clip, x, y, look) {
+    if (!this.parts.length) this.run(img, function () { return { 'clip-path': 'polygon(0 0,0 0,0 0)' }; });
+    var c = new Image(), by = nudge(img);
+    c.alt = ''; c.decoding = 'sync'; c.src = img.currentSrc || img.src;
+    this.lay(img, c);
+    c.style.clipPath = clip;
+    c.style.transformOrigin = pct(x) + ' ' + pct(y);
+    this.run(c, function (t) { var k = look(t); return { transform: k === 'none' ? k : by + k }; });
+  };
+  /* ink drawn over the icon */
+  Move.prototype.draw = function (img, inside) {
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 128 128');
+    s.innerHTML = inside;
+    return this.lay(img, s);
+  };
+
+  var MOVES = {
+    /* the handset shakes three times inside the still bubble */
+    'whatsapp': [460, function (m, img) {
+      m.cut(img, not(ring(64, 64, 38)));
+      m.part(img, poly(ring(64, 64, 38)), 64, 64, function (t) {
+        /* the first and the last shake are nearly as wide as the middle one, so all three are seen */
+        var k = Math.sin(6 * Math.PI * t) * Math.pow(Math.max(0, Math.sin(Math.PI * t)), .3);
+        return 'translate(' + pct(5 * k) + ',' + pct(-2.5 * k) + ') rotate(' + 17 * k + 'deg)';
+      });
+    }],
+    /* the flap opens over the top edge, a sheet looks out, and both go back */
+    'email': [480, function (m, img) {
+      var L = 19, T = 36.3, R = 109, B = 75;
+      m.cut(img, not([L, T, R, T, R, B, L, B]));
+      /* the picture's own flap for the start and the end, and a drawn one in between, because a picture pressed flat loses its line */
+      function open(t) { return 1 - 1.82 * beat(t, 0, .38, .93); }
+      m.part(img, box(L, T, R, B), 64, 35.5, function (t) { return 'scaleY(' + (open(t) > .75 ? open(t) : 0) + ')'; });
+      var s = m.draw(img, '<path vector-effect="non-scaling-stroke" fill="none" stroke="#000" stroke-linejoin="round" d="M18.5 35.5L64 68.5L109.5 35.5"/>' +
+        '<svg width="128" height="35" viewBox="0 0 128 35"><g fill="#fff" stroke="#000" stroke-width="3"><path d="M34 60V37H94V60"/><path stroke-width="2.4" d="M44 44H76"/></g></svg>');
+      s.firstChild.style.cssText = 'transform-origin:64px 35.5px;stroke-width:' + 3.6 / 128 * img.width + 'px';
+      m.run(s.firstChild, function (t) { return { transform: 'scaleY(' + open(t) + ')', visibility: open(t) > .75 ? 'hidden' : 'visible' }; });
+      m.run(s.querySelector('g'), function (t) { return { transform: 'translateY(' + -15 * beat(t, .18, .53, .85) + 'px)' }; });
+    }],
+    /* the dot of the i sends a second dot across to the n on a fine line */
+    'linkedin': [465, function (m, img) {
+      var s = m.draw(img, '<path d="M43 42H82" stroke="#000" stroke-width="2.85"/><circle cx="43" cy="42" r="6.1"/>');
+      s.firstChild.style.transformOrigin = s.lastChild.style.transformOrigin = '43px 42px';
+      m.run(s.firstChild, function (t) { return { transform: 'scaleX(' + beat(t, .03, .39, .98) + ')' }; });
+      m.run(s.lastChild, function (t) { var k = beat(t, .03, .39, .98); return { transform: 'translateX(' + 39 * k + 'px) scale(' + Math.min(1, .7 + 3 * k) + ')' }; });
+    }],
+    /* the wings fold in once, then flutter */
+    'bluesky': [450, function (m, img) {
+      m.part(img, box(-20, -20, 148, 148), 64, 66, function (t) {
+        var k = .64 * beat(t, 0, .34, .74) + .19 * beat(t, .64, .81, 1);
+        return 'scale(' + (1 - k) + ',' + (1 + .075 * k) + ')';
+      });
+    }],
+    /* the two strokes turn at their crossing, as scissors do */
+    'x': [360, function (m, img) {
+      var BAR = [10.5, 14, 48, 14, 117.5, 113.5, 82.5, 113.5];
+      function turn(d) { return function (t) { return 'rotate(' + d * beat(t, .01, .42, .95) + 'deg)'; }; }
+      m.part(img, poly([99, 13, 118, 13, 118, 20, 76.5, 58.5, 70.6, 55.8, 69.8, 49.8]), 64, 64, turn(12));
+      m.part(img, poly([10, 114, 10, 108, 50.8, 64.3, 56, 67.2, 58.9, 73.8, 28, 114]), 64, 64, turn(12));
+      m.part(img, poly(BAR), 64, 64, turn(-12));
+    }],
+    /* the two branches open from the point they share, the lower a moment later */
+    'more-options': [405, function (m, img) {
+      m.part(img, box(36, -20, 148, 64), 28, 64, function (t) { return 'rotate(' + -10.3 * beat(t, 0, .42, 1) + 'deg)'; });
+      m.part(img, box(36, 64, 148, 148), 28, 64, function (t) { return 'rotate(' + 10.3 * beat(t, .065, .48, 1) + 'deg)'; });
+      m.cut(img, poly(ring(27.8, 64.4, 11.6)));     /* the point they share is the picture's own dot */
+    }],
+    /* the dot lifts, then nods towards the tip of the i. The nod alone is 1.5px, because the tip is that near; the lift makes it 4px */
+    'about': [420, function (m, img) {
+      m.cut(img, box(0, 37, 128, 128));
+      m.part(img, box(0, 0, 128, 37), 64, 64, function (t) { var up = beat(t, 0, .28, .6), k = beat(t, .42, .7, 1); return 'translate(' + pct(2 * up - 7 * k) + ',' + pct(8 * k - 13 * up) + ')'; });
+    }],
+    /* the three lines of the list step 2.4px to the right, one after the other from the top. The dots keep still. (23 December
+       2026; of the kind of Full site map's move, because Astra has drawn none for this icon.) */
+    'contents': [420, function (m, img) {
+      m.cut(img, box(-20, -20, 32, 148));
+      [[-20, 47.5, 0], [47.5, 80, .12], [80, 148, .24]].forEach(function (q) {
+        m.part(img, box(32, q[0], 148, q[1]), 64, 64, function (t) { return 'translateX(' + pct(12.8 * beat(t, q[2], q[2] + .34, q[2] + .74)) + ')'; });
+      });
+    }],
+    /* the magnifying glass tips round its lens and springs back, as the one in the band does */
+    'search': [340, function (m, img) {
+      m.part(img, box(-20, -20, 148, 148), 53.5, 54.7, function (t) { return 'rotate(' + (-20 * beat(t, 0, .44, .78) + 2 * beat(t, .7, .82, 1)) + 'deg)'; });
+    }],
+    /* the two links of the chain slide into each other, as in the share panel */
+    'copy-link': [335, function (m, img) {
+      var LOW = [-20, -20, 40, -20, 50, 44, 81, 44, 81, 64, 48, 64, 48, 84, 90, 84, 148, 148, -20, 148];
+      [[not(LOW), -1], [poly(LOW), 1]].forEach(function (q) {
+        m.part(img, q[0], 64, 64, function (t) { var k = q[1] * LINK * (beat(t, 0, .37, .8) - .14 * beat(t, .73, .86, 1)); return 'translate(' + pct(k) + ',' + pct(-k) + ')'; });
+      });
+    }],
+    /* the arrow lifts out of the tray by the 2px of the band's share icon and comes back */
+    'share': [400, function (m, img) {
+      var ARROW = [35.8, -25.6, 92.2, -25.6, 92.2, 50, 75.5, 50, 75.5, 88.3, 52.5, 88.3, 52.5, 50, 35.8, 50];
+      m.cut(img, not(ARROW));
+      m.part(img, poly(ARROW), 64, 64, function (t) { return 'translateY(' + pct(-10.7 * beat(t, 0, .42, 1)) + ')'; });
+    }],
+    /* the two lower boxes move apart, and the line that joins them grows with them */
+    'site-map': [420, function (m, img) {
+      var A = 51.2, B = 76.8;
+      m.cut(img, box(0, 0, 128, A));
+      [[0, 64, -1, .03, .4, .96], [64, 128, 1, .08, .48, 1]].forEach(function (q) {
+        function k(t) { return 18 * beat(t, q[3], q[4], q[5]); }
+        m.part(img, box(q[0], A, q[1], B), 64, 64, function (t) { return 'scaleX(' + (1 + k(t) / 34) + ')'; });
+        m.part(img, box(q[0], B, q[1], 128), 64, 64, function (t) { return 'translateX(' + pct(q[2] * k(t)) + ')'; });
+      });
+    }]
+  };
+
+  function play(el) {
+    if (calm.matches || live.has(el) || el.matches('[aria-current],:disabled')) return;
+    var m, x, chain;
+    if ((x = el.querySelector('.apx2-x'))) {
+      /* the mark is still turning from the plus to the X, or back */
+      if (!x.getAnimations || x.getAnimations({ subtree: true }).some(function (a) { return a.effect && a.effect.pseudoElement; })) return;
+      /* the X: its two strokes fold shut into one line and open again. The plus: the upright folds into the level stroke. appendix.css
+         draws both from --x-fold, 0 at rest and 1 when folded. */
+      var X = el.closest('.apx2-open,.apx2-xb');
+      m = new Move(el, X ? 310 : 325);
+      m.run(x, function (t) { return { '--x-fold': X ? beat(t, 0, .46, 1) : beat(t, 0, .36, .96) }; });
+    } else if (el.matches('.cr-load,.am-more')) {
+      /* the arrow of Load more drops 2.5px, and its tip dips below the two ends */
+      m = new Move(el, 330);
+      m.run(el.querySelector('.cr-chev path'), function (t) { var k = beat(t, 0, .45, 1); return { transform: 'translateY(' + 6 * k + 'px) scaleY(' + (1 + .3 * k) + ')', 'transform-origin': '12px 9px' }; });
+    } else if ((chain = el.querySelector('.sp-fall'))) {
+      /* the two links of the chain slide into each other. The clipboard belongs to a copy that has worked, so nothing moves while it shows. */
+      if (el.classList.contains('sp-copied') || (chain.getAnimations && chain.getAnimations().length)) return;
+      m = new Move(el, 335);
+      [-1, 1].forEach(function (d, i) {
+        m.run(chain.children[i], function (t) { var k = d * LINK * (beat(t, 0, .37, .8) - .14 * beat(t, .73, .86, 1)); return { translate: k + 'px ' + -k + 'px' }; });
+      });
+    } else {
+      x = el.querySelector('img.am-ic,img[src*="/icons/"]');
+      var name = x && /\/am-([\w-]+)\.png/.exec(x.currentSrc || x.src), move = name && MOVES[name[1]];
+      if (!move || !x.complete || !x.naturalWidth) return;
+      m = new Move(el, move[0]);
+      move[1](m, x);
+    }
+    m.go();
+  }
+  var LINK = 7;   /* each link moves 1.9px at 24px. Astra's 5 is 1.3px, which is hard to see on a screen of ordinary density */
+  function stop() { live.forEach(function (m) { m.off(); }); }
+  function control(e) { return e.target && e.target.closest && e.target.closest(CONTROLS); }
+
+  document.addEventListener('pointerover', function (e) {
+    var el = e.pointerType === 'mouse' && !e.buttons && control(e);
+    if (el && !el.contains(e.relatedTarget)) play(el);
+  });
+  document.addEventListener('focusin', function (e) {
+    var el = control(e);
+    try { if (el && el.matches(':focus-visible') && !document.documentElement.hasAttribute('data-ptr')) play(el); } catch (x) {}
+  });
+  ['pointerdown', 'click', 'pagehide', 'beforeprint'].forEach(function (n) { window.addEventListener(n, stop, true); });
+  window.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') stop(); }, true);
+  if (calm.addEventListener) calm.addEventListener('change', stop);
+})();
 /* Buttons give a little when pressed, on the whole page (22 December 2026). stamp_menu.py puts this script first in the page, so its
    listeners run before any other.
    The size of the give fits the size of what the reader sees: the button's box where it has one, else its words or icon, and the button
@@ -1137,7 +1564,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
    painted, so the reader sees one move with no jump. */
 (function () {
   'use strict';
-  var PRESS = 'button,summary,[role=button],input:is([type=button],[type=submit],[type=reset]),a:is(.am-band-btn,.sp-row),#am-mini .amv-list a', NOT = ':disabled,[aria-disabled=true],[role=slider],.imgwrap,#bf,.c-open', EASE = 'cubic-bezier(.25,.46,.45,.94)', DOWN = 90, BACK = 160;
+  var PRESS = 'button,summary,[role=button],input:is([type=button],[type=submit],[type=reset]),a:is(.am-band-btn,.sp-row,.sig .in),#am-mini :is(.amv-list,.am-mini-acts) a', NOT = ':disabled,[aria-disabled=true],[role=slider],.imgwrap,#bf,.c-open', EASE = 'cubic-bezier(.25,.46,.45,.94)', DOWN = 90, BACK = 160;
   if (!window.ResizeObserver || !Element.prototype.animate || !window.matchMedia) return;
   var held = null, last = null, live = [], at = { x: 0, y: 0 };
 
@@ -1287,24 +1714,31 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   window.addEventListener('click', pause, true);
 })();
 </script>
-<header class="am-band"><div class="am-band-in"><a class="am-band-home" href="../index.html" aria-label="Artificial Minds, home"><svg class="am-band-mark" viewBox="0 0 2203 276" aria-hidden="true" focusable="false"><use href="#am-logo-w"/><g transform="translate(509 0)"><path class="am-dot" style="--i:0" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g><g transform="translate(943 0)"><path class="am-dot" style="--i:1" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g><g transform="translate(1626 0)"><path class="am-dot" style="--i:2" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g></svg></a><div class="am-band-tools"><a class="am-band-btn" href="../site-map/site-map.html#search" aria-label="Search the site"><img class="am-ic am-lens" src="../img/icons/48/am-search.png" srcset="../img/icons/24/am-search.png 24w, ../img/icons/32/am-search.png 32w, ../img/icons/48/am-search.png 48w, ../img/icons/64/am-search.png 64w, ../img/icons/128/am-search.png 128w" sizes="24px" width="24" height="24" alt=""></a><button type="button" class="am-band-btn am-band-share" popovertarget="share-panel" aria-label="Share this article"><svg class="am-share-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M18.33 21.54C20.17 21.47 20.59 20.85 20.41 18.52C20.36 17.87 20.36 17.44 20.40 16.89C20.43 16.48 20.43 16.27 20.42 16.05C20.41 15.88 20.41 15.11 20.42 14.12C20.44 12.36 20.44 11.98 20.38 11.81C20.14 11.07 19.67 10.78 18.73 10.80C18.22 10.81 17.73 10.81 17.00 10.80C16.49 10.79 16.49 10.79 16.35 10.86C16.13 10.97 16.08 11.15 16.24 11.30C16.40 11.45 16.39 11.45 17.70 11.40C18.77 11.36 19.32 11.59 19.51 12.17C19.66 12.60 19.68 13.04 19.67 16.43C19.66 20.53 19.50 20.81 17.13 20.81C16.81 20.81 16.39 20.83 16.16 20.85C15.82 20.88 15.63 20.88 15.21 20.87C14.92 20.86 14.29 20.85 13.82 20.85C13.32 20.85 12.77 20.83 12.53 20.82C12.18 20.79 12.02 20.79 11.60 20.81C11.27 20.83 10.93 20.84 10.59 20.83C9.56 20.79 7.92 20.79 7.48 20.82C5.16 20.97 4.51 20.61 4.44 19.14C4.43 18.96 4.41 18.62 4.38 18.39C4.34 17.99 4.30 16.27 4.31 15.07C4.32 12.12 4.33 12.10 4.72 11.77C5.12 11.42 5.48 11.37 6.88 11.42C7.56 11.45 7.78 11.37 7.78 11.11C7.78 10.89 7.58 10.80 7.15 10.80C5.92 10.80 5.64 10.80 5.36 10.80C4.33 10.80 3.76 11.10 3.60 11.74C3.50 12.13 3.50 12.49 3.63 14.83C3.63 14.98 3.63 15.39 3.61 15.75C3.58 16.33 3.58 16.46 3.62 16.95C3.67 17.68 3.67 18.19 3.64 18.96C3.54 20.83 3.92 21.40 5.33 21.47C5.55 21.48 5.92 21.51 6.16 21.53C6.53 21.56 6.82 21.56 8.37 21.55C10.46 21.53 11.10 21.53 11.96 21.54C12.31 21.54 13.37 21.54 14.32 21.54C15.35 21.53 16.24 21.54 16.55 21.56C17.06 21.58 17.37 21.58 18.33 21.54Z"/><path class="sh-arrow" d="M12.23 15.03C12.57 14.93 12.58 14.87 12.56 13.63C12.55 13.06 12.54 11.78 12.54 10.78C12.54 9.78 12.53 8.83 12.52 8.66C12.51 8.48 12.51 8.13 12.52 7.80C12.53 7.50 12.54 6.95 12.53 6.57C12.48 4.76 12.47 4.77 13.09 5.38C13.43 5.72 13.82 6.06 14.01 6.19C14.04 6.21 14.16 6.30 14.28 6.39C14.99 6.92 15.90 7.38 16.01 7.25C16.06 7.19 15.97 7.07 15.69 6.84C15.40 6.60 14.78 6.00 14.50 5.70C14.15 5.31 13.82 4.93 13.75 4.84C13.49 4.50 13.29 4.22 13.26 4.18C13.25 4.15 13.18 4.06 13.12 3.97C12.99 3.79 12.87 3.60 12.68 3.26C12.29 2.56 12.21 2.47 12.03 2.49C11.88 2.51 11.77 2.63 11.64 2.88C11.26 3.68 10.47 4.74 9.56 5.68C9.45 5.79 9.27 5.97 9.15 6.10C8.95 6.31 8.46 6.76 8.22 6.94C8.01 7.12 7.96 7.27 8.13 7.27C8.29 7.26 9.16 6.79 9.61 6.47C9.66 6.43 9.76 6.36 9.84 6.30C9.93 6.24 10.05 6.15 10.11 6.10C10.29 5.97 10.86 5.46 11.10 5.22C11.37 4.96 11.50 4.92 11.55 5.06C11.59 5.15 11.59 5.66 11.58 10.48C11.57 14.68 11.57 14.68 11.62 14.78C11.68 14.89 11.81 15.02 11.90 15.04C11.94 15.04 11.98 15.05 11.99 15.06C12.04 15.08 12.11 15.07 12.23 15.03Z"/></svg></button><button type="button" class="am-band-btn am-burger" popovertarget="am-mini" aria-controls="am-mini" aria-label="Menu"><span class="amb" aria-hidden="true"><span class="amb-m"></span></span></button><a class="am-band-btn am-burger-fb" href="../site-map/site-map.html" aria-label="Site map"><svg class="am-burger-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path class="b1" d="M3.5 6.5h17"/><path class="b2" d="M3.5 12h17"/><path class="b3" d="M3.5 17.5h17"/></svg></a></div></div></header>
+<header class="am-band"><div class="am-band-in"><a class="am-band-home" href="../index.html" aria-label="Artificial Minds, home"><svg class="am-band-mark" viewBox="0 0 2203 276" aria-hidden="true" focusable="false"><use href="#am-logo-w"/><g transform="translate(509 0)"><path class="am-dot" style="--i:0" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g><g transform="translate(943 0)"><path class="am-dot" style="--i:1" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g><g transform="translate(1626 0)"><path class="am-dot" style="--i:2" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g></svg></a><div class="am-band-tools"><a class="am-band-btn" href="../site-map/site-map.html#search" aria-label="Search the site"><img class="am-ic am-lens" src="../img/icons/48/am-search.png" srcset="../img/icons/24/am-search.png 24w, ../img/icons/32/am-search.png 32w, ../img/icons/48/am-search.png 48w, ../img/icons/64/am-search.png 64w, ../img/icons/128/am-search.png 128w" sizes="24px" width="24" height="24" alt=""></a><button type="button" class="am-band-btn am-band-share" popovertarget="share-panel" aria-label="Share this article"><svg class="am-share-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path id="am-sh-tray" d="M18.33 21.54C20.17 21.47 20.59 20.85 20.41 18.52C20.36 17.87 20.36 17.44 20.40 16.89C20.43 16.48 20.43 16.27 20.42 16.05C20.41 15.88 20.41 15.11 20.42 14.12C20.44 12.36 20.44 11.98 20.38 11.81C20.14 11.07 19.67 10.78 18.73 10.80C18.22 10.81 17.73 10.81 17.00 10.80C16.49 10.79 16.49 10.79 16.35 10.86C16.13 10.97 16.08 11.15 16.24 11.30C16.40 11.45 16.39 11.45 17.70 11.40C18.77 11.36 19.32 11.59 19.51 12.17C19.66 12.60 19.68 13.04 19.67 16.43C19.66 20.53 19.50 20.81 17.13 20.81C16.81 20.81 16.39 20.83 16.16 20.85C15.82 20.88 15.63 20.88 15.21 20.87C14.92 20.86 14.29 20.85 13.82 20.85C13.32 20.85 12.77 20.83 12.53 20.82C12.18 20.79 12.02 20.79 11.60 20.81C11.27 20.83 10.93 20.84 10.59 20.83C9.56 20.79 7.92 20.79 7.48 20.82C5.16 20.97 4.51 20.61 4.44 19.14C4.43 18.96 4.41 18.62 4.38 18.39C4.34 17.99 4.30 16.27 4.31 15.07C4.32 12.12 4.33 12.10 4.72 11.77C5.12 11.42 5.48 11.37 6.88 11.42C7.56 11.45 7.78 11.37 7.78 11.11C7.78 10.89 7.58 10.80 7.15 10.80C5.92 10.80 5.64 10.80 5.36 10.80C4.33 10.80 3.76 11.10 3.60 11.74C3.50 12.13 3.50 12.49 3.63 14.83C3.63 14.98 3.63 15.39 3.61 15.75C3.58 16.33 3.58 16.46 3.62 16.95C3.67 17.68 3.67 18.19 3.64 18.96C3.54 20.83 3.92 21.40 5.33 21.47C5.55 21.48 5.92 21.51 6.16 21.53C6.53 21.56 6.82 21.56 8.37 21.55C10.46 21.53 11.10 21.53 11.96 21.54C12.31 21.54 13.37 21.54 14.32 21.54C15.35 21.53 16.24 21.54 16.55 21.56C17.06 21.58 17.37 21.58 18.33 21.54Z"/><path id="am-sh-arrow" class="sh-arrow" d="M12.23 15.03C12.57 14.93 12.58 14.87 12.56 13.63C12.55 13.06 12.54 11.78 12.54 10.78C12.54 9.78 12.53 8.83 12.52 8.66C12.51 8.48 12.51 8.13 12.52 7.80C12.53 7.50 12.54 6.95 12.53 6.57C12.48 4.76 12.47 4.77 13.09 5.38C13.43 5.72 13.82 6.06 14.01 6.19C14.04 6.21 14.16 6.30 14.28 6.39C14.99 6.92 15.90 7.38 16.01 7.25C16.06 7.19 15.97 7.07 15.69 6.84C15.40 6.60 14.78 6.00 14.50 5.70C14.15 5.31 13.82 4.93 13.75 4.84C13.49 4.50 13.29 4.22 13.26 4.18C13.25 4.15 13.18 4.06 13.12 3.97C12.99 3.79 12.87 3.60 12.68 3.26C12.29 2.56 12.21 2.47 12.03 2.49C11.88 2.51 11.77 2.63 11.64 2.88C11.26 3.68 10.47 4.74 9.56 5.68C9.45 5.79 9.27 5.97 9.15 6.10C8.95 6.31 8.46 6.76 8.22 6.94C8.01 7.12 7.96 7.27 8.13 7.27C8.29 7.26 9.16 6.79 9.61 6.47C9.66 6.43 9.76 6.36 9.84 6.30C9.93 6.24 10.05 6.15 10.11 6.10C10.29 5.97 10.86 5.46 11.10 5.22C11.37 4.96 11.50 4.92 11.55 5.06C11.59 5.15 11.59 5.66 11.58 10.48C11.57 14.68 11.57 14.68 11.62 14.78C11.68 14.89 11.81 15.02 11.90 15.04C11.94 15.04 11.98 15.05 11.99 15.06C12.04 15.08 12.11 15.07 12.23 15.03Z"/></svg></button><button type="button" class="am-band-btn am-burger" popovertarget="am-mini" aria-controls="am-mini" aria-label="Menu"><span class="amb" aria-hidden="true"><span class="amb-m"></span></span></button><a class="am-band-btn am-burger-fb" href="../site-map/site-map.html" aria-label="Site map"><svg class="am-burger-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path class="b1" d="M3.5 6.5h17"/><path class="b2" d="M3.5 12h17"/><path class="b3" d="M3.5 17.5h17"/></svg></a></div></div></header>
 <nav id="am-mini" class="am-mini" popover aria-label="Site" data-here="11"><div class="am-mini-in">
+<ul class="am-mini-acts">
+<li class="am-act-top"><a class="am-mini-top" href="#" data-act="top"><span class="am-act-ic"><img class="am-ic am-up" src="../img/icons/48/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="24px" width="24" height="24" alt=""></span><span class="am-act-l">Top of page</span></a></li>
+<li class="am-act-js"><a class="am-mini-toc" href="#contents" data-act="contents"><span class="am-act-ic"><img class="am-ic" src="../img/icons/48/am-contents.png" srcset="../img/icons/24/am-contents.png 24w, ../img/icons/32/am-contents.png 32w, ../img/icons/48/am-contents.png 48w, ../img/icons/64/am-contents.png 64w, ../img/icons/128/am-contents.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="am-act-l">Contents</span></a></li>
+<li><a class="am-mini-map" href="../site-map/site-map.html#from-menu"><span class="am-act-ic"><img class="am-ic" src="../img/icons/48/am-site-map.png" srcset="../img/icons/24/am-site-map.png 24w, ../img/icons/32/am-site-map.png 32w, ../img/icons/48/am-site-map.png 48w, ../img/icons/64/am-site-map.png 64w, ../img/icons/128/am-site-map.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="am-act-l">Full site map</span></a></li>
+<li><a class="am-mini-about" href="../about/about.html"><span class="am-act-ic"><img class="am-ic" src="../img/icons/48/am-about.png" srcset="../img/icons/24/am-about.png 24w, ../img/icons/32/am-about.png 32w, ../img/icons/48/am-about.png 48w, ../img/icons/64/am-about.png 64w, ../img/icons/128/am-about.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="am-act-l">About Artificial Minds</span></a></li>
+</ul>
 <!-- room for a later section (Just read, Continue reading): another am-mini-sec before this one -->
-<section class="am-mini-sec" aria-label="Articles"><ol class="amv-list">
+<section class="am-mini-sec" aria-labelledby="am-mini-h"><p id="am-mini-h" class="am-mini-h"><span class="m-sc sc">Articles</span></p>
+<ol class="amv-list">
 <li><a href="../stillpoint/stillpoint.html" data-id="1"><span class="amv-n">1</span><span class="amv-pic"><img src="../img/carved/01-stillpoint-knot-trimmed-700-carved.webp" width="472" height="466" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Still Point Gallery</span></a></li>
 <li><a href="../can-artificial-minds-feel/can-artificial-minds-feel.html" data-id="2"><span class="amv-n">2</span><span class="amv-pic"><img src="../img/carved/10-feel-search-me-g20-700-carved.webp" width="472" height="315" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Can Artificial Minds Feel? Search Me.</span></a></li>
-<li><a href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html" data-id="3"><span class="amv-n">3</span><span class="amv-pic"><img src="../img/carved/hero-cutter-white-trimmed-740-carved.webp" width="472" height="325" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Artificial Minds and the Law</span></a></li>
-<li><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html" data-id="4"><span class="amv-n">4</span><span class="amv-pic"><img src="../img/carved/24-toddler-boy-and-robot-700-carved.webp" width="472" height="270" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Who Learns Faster, a Toddler or a Chatbot?</span></a></li>
-<li><a href="../did-ai-write-this/a-likely-story.html" data-id="5"><span class="amv-n">5</span><span class="amv-pic"><img src="../img/carved/11-writing-ink-hands-700-carved.webp" width="472" height="266" alt="" loading="lazy" decoding="async"></span><span class="amv-t">A Likely Story</span></a></li>
-<li><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html" data-id="6"><span class="amv-n">6</span><span class="amv-pic"><img src="../img/carved/14-mind-brain-ink-700-carved.webp" width="472" height="461" alt="" loading="lazy" decoding="async"></span><span class="amv-t">A Talking Machine of Your Own</span></a></li>
-<li><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html" data-id="7"><span class="amv-n">7</span><span class="amv-pic"><img src="../img/carved/16-aldous-finch-manor-700-carved.webp" width="472" height="270" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Who Killed Aldous Finch?<span class="amv-sub"> A Transformer Explainer</span></span></a></li>
-<li><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html" data-id="8"><span class="amv-n">8</span><span class="amv-pic"><img src="../img/carved/f3d0c8c8af4f9039-carved.webp" width="472" height="297" alt="" loading="lazy" decoding="async"></span><span class="amv-t">How Attention Works in a Transformer</span></a></li>
-<li><a href="../AI-future-canon/ai-future-canon.html" data-id="9"><span class="amv-n">9</span><span class="amv-pic"><img src="../img/carved/17-canon-reader-trimmed-700-carved.webp" width="472" height="253" alt="" loading="lazy" decoding="async"></span><span class="amv-t">The <span class="amv-nw">AI-Future</span> Canon</span></a></li>
-<li><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html" data-id="10"><span class="amv-n">10</span><span class="amv-pic"><img src="../img/carved/25-truck-drawing-700-carved.webp" width="472" height="345" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Your Order Is on the Truck</span></a></li>
+<li class="am-not-3"><a href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html" data-id="3"><span class="amv-n">3</span><span class="amv-pic"><img src="../img/carved/hero-cutter-white-trimmed-740-carved.webp" width="472" height="325" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Artificial Minds and the Law</span></a></li>
+<li class="am-not-3 am-not-4"><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html" data-id="4"><span class="amv-n">4</span><span class="amv-pic"><img src="../img/carved/24-toddler-boy-and-robot-700-carved.webp" width="472" height="270" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Who Learns Faster, a Toddler or a Chatbot?</span></a></li>
+<li class="am-not-3 am-not-4"><a href="../did-ai-write-this/a-likely-story.html" data-id="5"><span class="amv-n">5</span><span class="amv-pic"><img src="../img/carved/11-writing-ink-hands-700-carved.webp" width="472" height="266" alt="" loading="lazy" decoding="async"></span><span class="amv-t">A Likely Story</span></a></li>
+<li class="am-not-3 am-not-4 am-not-6"><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html" data-id="6"><span class="amv-n">6</span><span class="amv-pic"><img src="../img/carved/14-mind-brain-ink-700-carved.webp" width="472" height="461" alt="" loading="lazy" decoding="async"></span><span class="amv-t">A Talking Machine of Your Own</span></a></li>
+<li class="am-not-3 am-not-4 am-not-6"><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html" data-id="7"><span class="amv-n">7</span><span class="amv-pic"><img src="../img/carved/16-aldous-finch-manor-700-carved.webp" width="472" height="270" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Who Killed Aldous Finch?<span class="amv-sub"> A Transformer Explainer</span></span></a></li>
+<li class="am-not-3 am-not-4 am-not-6"><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html" data-id="8"><span class="amv-n">8</span><span class="amv-pic"><img src="../img/carved/f3d0c8c8af4f9039-carved.webp" width="472" height="297" alt="" loading="lazy" decoding="async"></span><span class="amv-t">How Attention Works in a Transformer</span></a></li>
+<li class="am-not-3 am-not-4 am-not-6"><a href="../AI-future-canon/ai-future-canon.html" data-id="9"><span class="amv-n">9</span><span class="amv-pic"><img src="../img/carved/17-canon-reader-trimmed-700-carved.webp" width="472" height="253" alt="" loading="lazy" decoding="async"></span><span class="amv-t">The <span class="amv-nw">AI-Future</span> Canon</span></a></li>
+<li class="am-not-3 am-not-4 am-not-6"><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html" data-id="10"><span class="amv-n">10</span><span class="amv-pic"><img src="../img/carved/25-truck-drawing-700-carved.webp" width="472" height="345" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Your Order Is on the Truck</span></a></li>
 <li><a data-id="11" aria-current="page"><span class="amv-n">11</span><span class="amv-pic"><img src="../img/carved/26-folding-arm-shirt-700-carved.webp" width="472" height="436" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Folding a Protein, Folding a Shirt</span></a></li>
-<li><a href="../lora-fine-tuning/same-camera-new-lens.html" data-id="12"><span class="amv-n">12</span><span class="amv-pic"><img src="../img/carved/27-lora-camera-700-carved.webp" width="472" height="263" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Same Camera, New Lens<span class="amv-sub"> LoRA Fine‑Tuning</span></span></a></li>
-</ol></section>
-<div class="am-mini-foot"><a class="am-mini-map" href="../site-map/site-map.html"><img class="am-ic" src="../img/icons/48/am-site-map.png" srcset="../img/icons/24/am-site-map.png 24w, ../img/icons/32/am-site-map.png 32w, ../img/icons/48/am-site-map.png 48w, ../img/icons/64/am-site-map.png 64w, ../img/icons/128/am-site-map.png 128w" sizes="20px" width="20" height="20" alt=""><span>Full site map</span></a><a class="am-mini-about" href="../about/about.html"><img class="am-ic" src="../img/icons/48/am-about.png" srcset="../img/icons/24/am-about.png 24w, ../img/icons/32/am-about.png 32w, ../img/icons/48/am-about.png 48w, ../img/icons/64/am-about.png 64w, ../img/icons/128/am-about.png 128w" sizes="20px" width="20" height="20" alt=""><span>About Artificial Minds</span></a></div>
+<li class="am-not-3 am-not-4 am-not-6"><a href="../lora-fine-tuning/same-camera-new-lens.html" data-id="12"><span class="amv-n">12</span><span class="amv-pic"><img src="../img/carved/27-lora-camera-700-carved.webp" width="472" height="263" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Same Camera, New Lens<span class="amv-sub"> LoRA Fine‑Tuning</span></span></a></li>
+</ol>
+<button type="button" class="am-more"><span class="cr-when m-sc sc">Load more<svg class="cr-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9 12 15.5 18.5 9"/></svg></span></button></section>
 </div></nav>
 <!-- site-menu end -->
 <!-- site-menu begin -->
@@ -1389,10 +1823,10 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 <div class="col">
 <p>The size of a network is its number of parameters. The networks below come in four sizes. The figure shows each size beside an animal.</p>
 </div>
-<figure class="mfig sizesfig" id="f-sizes"><div class="sizes4" role="group" aria-label="The four sizes, each beside an animal brain"><div class="sz-cell"><div class="sz-art"><img src="folding-art/size-bee.webp" width="440" height="297" style="width:86.5%" alt="A pencil drawing of a honeybee." loading="lazy" decoding="async"></div><span class="sz"><span class="szb" aria-hidden="true"><span class="on"></span><span class=""></span><span class=""></span><span class=""></span></span>Small</span><p class="sz-range">Under 1 million parameters</p><p class="sz-animal"><b>A honeybee</b> has just under 1 million neurons.</p></div><div class="sz-cell"><div class="sz-art"><img src="folding-art/size-mouse.webp" width="440" height="246" style="width:100.0%" alt="A pencil drawing of a mouse." loading="lazy" decoding="async"></div><span class="sz"><span class="szb" aria-hidden="true"><span class="on"></span><span class="on"></span><span class=""></span><span class=""></span></span>Medium</span><p class="sz-range">1 million to 100 million</p><p class="sz-animal"><b>A mouse</b> has about 70 million neurons.</p></div><div class="sz-cell"><div class="sz-art"><img src="folding-art/size-dog.webp" width="306" height="340" style="width:65.0%" alt="A pencil drawing of a beagle sitting." loading="lazy" decoding="async"></div><span class="sz"><span class="szb" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class=""></span></span>Large</span><p class="sz-range">100 million to 10 billion</p><p class="sz-animal"><b>A dog</b> has about 2 billion neurons.</p></div><div class="sz-cell"><div class="sz-art"><img src="folding-art/size-person.webp" width="108" height="340" style="width:35.2%" alt="A pencil drawing of a young woman who stands and reads a book." loading="lazy" decoding="async"></div><span class="sz"><span class="szb" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></span>Huge</span><p class="sz-range">Over 10 billion</p><p class="sz-animal"><b>A person</b> has about 86 billion neurons.</p></div></div><figcaption><span class="fig-no">Figure 2.</span> The four sizes of network. For this figure, the parameters in a network are set beside the neurons in a brain. A parameter and a neuron are different things, so the figure compares the two counts and nothing else. A parameter is closer to one connection between two neurons. A person’s brain has about 100 trillion connections.</figcaption></figure>
+<figure class="mfig sizesfig" id="f-sizes"><div class="sizes4" role="group" aria-label="The four sizes, each beside an animal brain"><div class="sz-cell"><div class="sz-art"><img src="folding-art/size-bee.webp" width="440" height="297" style="width:86.5%" alt="A pen drawing of a honeybee." loading="lazy" decoding="async"></div><span class="sz"><span class="szb" aria-hidden="true"><span class="on"></span><span class=""></span><span class=""></span><span class=""></span></span>Small</span><p class="sz-range">Under 1 million parameters</p><p class="sz-animal"><b>A honeybee</b> has just under 1 million neurons.</p></div><div class="sz-cell"><div class="sz-art"><img src="folding-art/size-mouse.webp" width="440" height="246" style="width:100.0%" alt="A pen drawing of a mouse." loading="lazy" decoding="async"></div><span class="sz"><span class="szb" aria-hidden="true"><span class="on"></span><span class="on"></span><span class=""></span><span class=""></span></span>Medium</span><p class="sz-range">1 million to 100 million</p><p class="sz-animal"><b>A mouse</b> has about 70 million neurons.</p></div><div class="sz-cell"><div class="sz-art"><img src="folding-art/size-dog.webp" width="306" height="340" style="width:65.0%" alt="A pen drawing of a beagle sitting." loading="lazy" decoding="async"></div><span class="sz"><span class="szb" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class=""></span></span>Large</span><p class="sz-range">100 million to 10 billion</p><p class="sz-animal"><b>A dog</b> has about 2 billion neurons.</p></div><div class="sz-cell"><div class="sz-art"><img src="folding-art/size-person.webp" width="108" height="340" style="width:35.2%" alt="A pencil drawing of a young woman who stands and reads a book." loading="lazy" decoding="async"></div><span class="sz"><span class="szb" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></span>Huge</span><p class="sz-range">Over 10 billion</p><p class="sz-animal"><b>A person</b> has about 86 billion neurons.</p></div></div><figcaption><span class="fig-no">Figure 2.</span> The four sizes of network. For this figure, the parameters in a network are set beside the neurons in a brain. A parameter and a neuron are different things, so the figure compares the two counts and nothing else. A parameter is closer to one connection between two neurons. A person’s brain has about 100 trillion connections.</figcaption></figure>
 <aside class="closer wide" id="six-architectures-of-deep-learning-network"><span class="closer-lbl">A closer look</span><p class="closer-title">Six architectures of deep learning network</p>
 <p>Every architecture is built from layers. The six differ in the rule for what each layer connects, and in the kind of input they suit.</p>
-<ul class="archlist"><li><div class="ar-pic" style="aspect-ratio:1 / 0.815"><img class="ag-pic" src="folding-art/arch-1-mlp-360.webp" width="347" height="360" style="width:74.2%" alt="Columns of points, with every point joined to every point in the next column" loading="lazy" decoding="async"></div><p class="ar-n"><span class="ar-no">1</span><b>Multilayer perceptron</b></p><dl><dt>Rule</dt><dd>Every value connects to every value in the next layer.</dd><dt>Suits</dt><dd>A short list of values with no order</dd><dt>Used by</dt><dd><a href="#n3">Cool a data centre</a></dd></dl></li><li><div class="ar-pic" style="aspect-ratio:1 / 0.815"><img class="ag-pic" src="folding-art/arch-2-conv-360.webp" width="360" height="242" style="width:100.0%" alt="A small window sliding along a row of squares" loading="lazy" decoding="async"></div><p class="ar-n"><span class="ar-no">2</span><b>Convolutional network</b></p><dl><dt>Rule</dt><dd>Each value connects to its close neighbours. One small filter is reused at every position.</dd><dt>Suits</dt><dd>Sound and pictures, where a pattern can turn up anywhere</dd><dt>Used by</dt><dd><a href="#n1">Recognise a song</a>, <a href="#n4">Check eyes for disease</a></dd></dl></li><li><div class="ar-pic" style="aspect-ratio:1 / 0.815"><img class="ag-pic" src="folding-art/arch-3-gnn-360.webp" width="360" height="347" style="width:72.8%" alt="Scattered points joined to their neighbours by lines" loading="lazy" decoding="async"></div><p class="ar-n"><span class="ar-no">3</span><b>Graph neural network</b></p><dl><dt>Rule</dt><dd>Each point connects to the points it is linked to.</dd><dt>Suits</dt><dd>Webs of linked points, such as a molecule or a map of the globe</dd><dt>Used by</dt><dd><a href="#n6">Forecast the weather</a></dd></dl></li><li><div class="ar-pic" style="aspect-ratio:1 / 0.815"><img class="ag-pic" src="folding-art/arch-4-transformer-360.webp" width="360" height="276" style="width:78.7%" alt="Five points in a row, with an arc joining every pair" loading="lazy" decoding="async"></div><p class="ar-n"><span class="ar-no">4</span><b>Transformer</b></p><dl><dt>Rule</dt><dd>In each layer, every piece of the input is weighed against every other piece. The network works out how much each piece counts, fresh for each input. This is called <b>attention</b>.</dd><dt>Suits</dt><dd>Inputs where far-apart parts affect each other</dd><dt>Used by</dt><dd><a href="#n2">Rank the posts in a feed</a>, <a href="#n7">Decipher a burnt scroll</a>, <a href="#n8">Predict how a protein folds</a>, <a href="#n9">Shrink video</a>, <a href="#n10">Describe photographs</a>, <a href="#n11">Fold a shirt</a></dd></dl></li><li><div class="ar-pic" style="aspect-ratio:1 / 0.815"><img class="ag-pic" src="folding-art/arch-5-unet-360.webp" width="360" height="339" style="width:86.5%" alt="Boxes stepping down and back up in a U, with lines straight across" loading="lazy" decoding="async"></div><p class="ar-n"><span class="ar-no">5</span><b>U-Net</b></p><dl><dt>Rule</dt><dd>The layers shrink a picture step by step, then grow it back. Shortcuts connect each early layer to the late layer of the same size.</dd><dt>Suits</dt><dd>Jobs where a picture goes in and a picture comes out</dd><dt>Used by</dt><dd><a href="#n5">Make a picture from text</a></dd></dl></li><li><div class="ar-pic" style="aspect-ratio:1 / 0.815"><img class="ag-pic" src="folding-art/arch-6-embedding-360.webp" width="360" height="324" style="width:71.8%" alt="A table with one row picked out" loading="lazy" decoding="async"></div><p class="ar-n"><span class="ar-no">6</span><b>Embedding table</b></p><dl><dt>Rule</dt><dd>Each item connects to its own row of parameters. The network looks up the row.</dd><dt>Suits</dt><dd>Long lists of separate items, such as users or words</dd><dt>Used by</dt><dd><a href="#n2">Rank the posts in a feed</a></dd></dl></li></ul>
+<ul class="archlist"><li><div class="ar-pic" style="aspect-ratio:1 / 0.815"><img class="ag-pic" src="folding-art/arch-1-mlp-360.webp" width="347" height="360" style="width:74.2%" alt="Columns of points, with every point joined to every point in the next column" loading="lazy" decoding="async"></div><p class="ar-n"><span class="ar-no">1</span><b>Multilayer perceptron</b></p><dl><dt>Rule</dt><dd>Every value connects to every value in the next layer.</dd><dt>Suits</dt><dd>A short list of values with no order</dd><dt>Used by</dt><dd><a href="#n3">Cool a data centre</a></dd></dl></li><li><div class="ar-pic" style="aspect-ratio:1 / 0.815"><img class="ag-pic" src="folding-art/arch-2-conv-360.webp" width="360" height="242" style="width:100.0%" alt="A small window sliding along a row of squares" loading="lazy" decoding="async"></div><p class="ar-n"><span class="ar-no">2</span><b>Convolutional network</b></p><dl><dt>Rule</dt><dd>Each value connects to its close neighbours. One small filter is reused at every position.</dd><dt>Suits</dt><dd>Sound and pictures, where a pattern can turn up anywhere</dd><dt>Used by</dt><dd><a href="#n1">Recognise a song</a>, <a href="#n4">Check eyes for disease</a></dd></dl></li><li><div class="ar-pic" style="aspect-ratio:1 / 0.815"><img class="ag-pic" src="folding-art/arch-3-gnn-360.webp" width="360" height="347" style="width:72.8%" alt="Scattered points joined to their neighbours by lines" loading="lazy" decoding="async"></div><p class="ar-n"><span class="ar-no">3</span><b>Graph neural network</b></p><dl><dt>Rule</dt><dd>Each point connects to the points it is linked to.</dd><dt>Suits</dt><dd>Webs of linked points, such as a molecule or a map of the globe</dd><dt>Used by</dt><dd><a href="#n6">Forecast the weather</a></dd></dl></li><li><div class="ar-pic" style="aspect-ratio:1 / 0.815"><img class="ag-pic" src="folding-art/arch-4-transformer-360.webp" width="360" height="276" style="width:78.7%" alt="Six points in a row, with an arc joining every pair" loading="lazy" decoding="async"></div><p class="ar-n"><span class="ar-no">4</span><b>Transformer</b></p><dl><dt>Rule</dt><dd>In each layer, every piece of the input is weighed against every other piece. The network works out how much each piece counts, fresh for each input. This is called <b>attention</b>.</dd><dt>Suits</dt><dd>Inputs where far-apart parts affect each other</dd><dt>Used by</dt><dd><a href="#n2">Rank the posts in a feed</a>, <a href="#n7">Decipher a burnt scroll</a>, <a href="#n8">Predict how a protein folds</a>, <a href="#n9">Shrink video</a>, <a href="#n10">Describe photographs</a>, <a href="#n11">Fold a shirt</a></dd></dl></li><li><div class="ar-pic" style="aspect-ratio:1 / 0.815"><img class="ag-pic" src="folding-art/arch-5-unet-360.webp" width="360" height="339" style="width:86.5%" alt="Boxes stepping down and back up in a U, with lines straight across" loading="lazy" decoding="async"></div><p class="ar-n"><span class="ar-no">5</span><b>U-Net</b></p><dl><dt>Rule</dt><dd>The layers shrink a picture step by step, then grow it back. Shortcuts connect each early layer to the late layer of the same size.</dd><dt>Suits</dt><dd>Jobs where a picture goes in and a picture comes out</dd><dt>Used by</dt><dd><a href="#n5">Make a picture from text</a></dd></dl></li><li><div class="ar-pic" style="aspect-ratio:1 / 0.815"><img class="ag-pic" src="folding-art/arch-6-embedding-360.webp" width="360" height="324" style="width:71.8%" alt="A table with one row picked out" loading="lazy" decoding="async"></div><p class="ar-n"><span class="ar-no">6</span><b>Embedding table</b></p><dl><dt>Rule</dt><dd>Each item connects to its own row of parameters. The network looks up the row.</dd><dt>Suits</dt><dd>Long lists of separate items, such as users or words</dd><dt>Used by</dt><dd><a href="#n2">Rank the posts in a feed</a></dd></dl></li></ul>
 <p>A network can combine two architectures. The network in <a href="#n2">Rank the posts in a feed</a> uses embedding tables and then a transformer.</p>
 </aside>
 </section>
@@ -1870,10 +2304,11 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 <h2>Why protein folding was solved before shirt folding</h2>
 <p>The protein network and the shirt network were trained with the same five parts. The protein came first, by several years. The gap comes from the training data.</p>
 <p>Scientists had spent fifty years working out protein shapes in laboratories. They had put the shapes in a public archive. When AlphaFold arrived, the answers were already written down.</p>
+<figure class="inset-art"><img src="folding-art/13-archive-640.webp" srcset="folding-art/13-archive-640.webp 640w, folding-art/13-archive-1280.webp 1280w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" width="1280" height="640" alt="A pen drawing of two archive drawers. One is full of cards with protein shapes on them. The other holds one folded shirt and no cards." loading="lazy" decoding="async"></figure>
 <p>For the shirt, no archive existed. People had to steer robots by hand for about 10,000 hours to make one, and the robot still fails on some shirts.</p>
 <div class="has-thumb beside"><a class="thumb" href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html" target="_blank" rel="noopener"><img src="../img/home/24-toddler-boy-and-robot-700.webp" width="700" height="400" alt="A child and a small robot read at matching desks. Roots full of small animals spread under the child’s desk, and stacks of books fill the ground under the robot’s." loading="lazy" decoding="async"></a><p>Researchers who build robots know this gap well. In <a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html" target="_blank" rel="noopener">Who Learns Faster, a Toddler or a Chatbot?</a>, Jim Fan of Nvidia says it in one line: “We cannot download the motor control signals of the robots from the internet.”</p></div>
 <p>The weather had almost forty years of records. The eye photographs had doctors who could grade them. The burnt scroll had a few broken pieces where the ink showed.</p>
-<p>So to guess what deep learning will do next, ask one question about the job. Where are the answers already written down?</p>
+<p class="am-last">So to guess what deep learning will do next, ask one question about the job. Where are the answers already written down?</p>
 </div>
 </section>
 <section class="chapter leaf appx" id="s-appendix">
@@ -1908,12 +2343,12 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 <li class="cr-row cr-later"><a href="../AI-future-canon/ai-future-canon.html"><span class="cr-pic"><img src="../img/home/17-canon-reader-trimmed-700.webp" width="700" height="396" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">The <span class="cr-nw">AI-Future</span> Canon</span></span><span class="cr-when">August 2026</span></span></a></li>
 <li class="cr-row cr-later"><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html"><span class="cr-pic"><img src="../img/home/25-truck-drawing-700.webp" width="700" height="521" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Your Order Is on the Truck</span></span><span class="cr-when">October 2026</span></span></a></li>
 </ol>
-<button class="cr-load" type="button">Load more</button>
+<button class="cr-load" type="button"><span class="cr-when">Load more<svg class="cr-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9 12 15.5 18.5 9"/></svg></span></button>
 </nav>
 <!-- continue-reading end -->
 <footer class="leaf">
   <div class="col">
-    <p class="endlink t-label"><a href="../index.html" class="am-logo am-u am-tap" aria-label="Artificial Minds, the main site"><span class="am-ar" aria-hidden="true"><span class="am-ar-b"><img src="../img/icons/24/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="16px" width="16" height="16" alt=""></span></span><svg class="am-mark" viewBox="0 0 2203 276" aria-hidden="true" focusable="false"><use href="#am-logo"/></svg></a><!-- site-menu begin --><span class="sp-end"><button type="button" class="sp-endbtn" popovertarget="share-panel"><span class="sp-ic sp-ic-ft"><img class="am-ic" src="../img/icons/24/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="17px" width="17" height="17" alt=""></span>Share this article</button><a class="sp-endmail" href="mailto:?subject=Folding%20a%20Protein%2C%20Folding%20a%20Shirt&amp;body=Deep%20learning%E2%80%99s%20most%20famous%20win%20is%20a%20folded%20protein.%20Its%20most%20stubborn%20chore%20is%20a%20folded%20shirt.%20Look%20inside%20a%20dozen%20real%20deep%20learning%20networks%20and%20see%20how%20each%20one%20is%20built.%0D%0Ahttps%3A%2F%2Fartificial-minds.org%2Ffolding-a-protein-folding-a-shirt%2Ffolding-a-protein-folding-a-shirt.html">Email this article</a></span><!-- site-menu end --></p>
+    <p class="endlink t-label"><a href="../index.html" class="am-logo am-u am-tap" aria-label="Artificial Minds, the main site"><span class="am-ar" aria-hidden="true"><span class="am-ar-b"><img src="../img/icons/24/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="16px" width="16" height="16" alt=""></span></span>&nbsp; Artificial Minds</a><!-- site-menu begin --><span class="sp-end"><button type="button" class="sp-endbtn" popovertarget="share-panel"><span class="sp-ic sp-ic-ft"><img class="am-ic" src="../img/icons/24/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="17px" width="17" height="17" alt=""><img class="am-ic sh-t" src="../img/icons/24/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="17px" width="17" height="17" alt=""><img class="am-ic sh-a" src="../img/icons/24/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="17px" width="17" height="17" alt=""><svg class="sh-red" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><use href="#am-sh-tray"/><g class="sh-a"><use href="#am-sh-arrow"/></g></svg></span>Share this article</button><a class="sp-endmail" href="mailto:?subject=Folding%20a%20Protein%2C%20Folding%20a%20Shirt&amp;body=Deep%20learning%E2%80%99s%20most%20famous%20win%20is%20a%20folded%20protein.%20Its%20most%20stubborn%20chore%20is%20a%20folded%20shirt.%20Look%20inside%20a%20dozen%20real%20deep%20learning%20networks%20and%20see%20how%20each%20one%20is%20built.%0D%0Ahttps%3A%2F%2Fartificial-minds.org%2Ffolding-a-protein-folding-a-shirt%2Ffolding-a-protein-folding-a-shirt.html">Email this article</a></span><!-- site-menu end --></p>
   </div>
 </footer>
 </div>
@@ -2093,6 +2528,36 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     if (document.readyState === "complete") { later(); }
     else { window.addEventListener("load", later); }
   } catch (e) { /* the still drawing stays */ }
+})();
+</script>
+<script>
+/* All twelve networks: the arrow points up and the squares lift in a wave (23 December 2026, after Astra's Icons in Motion). The filled
+   square, the network the reader is in, stays still. It plays once when a mouse comes onto the link or the keyboard reaches it, and stops at a
+   press, a key, a click, or when the pointer or the focus leaves. No move for a finger, or for a reader who asks for less motion. */
+(function(){
+  if(!Element.prototype.animate)return;
+  var root=document.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)');
+  function rise(t,a,b){return .5-.5*Math.cos(Math.PI*Math.min(1,Math.max(0,(t-a)/(b-a))))}
+  function move(el,up,a,b,c){
+    var frames=[];
+    for(var k=0;k<=24;k++)frames.push({transform:'translateY('+-up*(rise(k/24,a,b)-rise(k/24,b,c))+'px)'});
+    return el.animate(frames,455);
+  }
+  [].forEach.call(document.querySelectorAll('a.mini,p.backtop a'),function(link){
+    var runs=[];
+    function stop(){runs.forEach(function(r){r.cancel()});runs=[]}
+    function go(){
+      if(calm.matches||runs.some(function(r){return r.playState==='running'}))return;
+      runs=[move(link.querySelector('.up'),4,0,.45,1)];
+      [].forEach.call(link.querySelectorAll('rect'),function(sq,i){
+        var d=.09*(i%4);
+        if(!sq.classList.contains('on'))runs.push(move(sq,1.6,d,.26+d,.69+d));
+      });
+    }
+    link.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&!e.buttons&&matchMedia('(hover: hover)').matches)go()});
+    link.addEventListener('focus',function(){if(link.matches(':focus-visible')&&!root.hasAttribute('data-ptr'))go()});
+    ['pointerleave','pointerdown','keydown','click','blur'].forEach(function(t){link.addEventListener(t,function(e){if(t!=='pointerleave'||e.target===link)stop()},true)});
+  });
 })();
 </script>
 <!-- discoverability:analytics:start -->
@@ -2383,7 +2848,7 @@ M.start();
 <div class="sp-head"><p id="sp-title" class="sp-title">Share this article</p><button type="button" class="sp-close" popovertarget="share-panel" popovertargetaction="hide"><span class="m-sc sc">Close</span></button></div>
 <p class="sp-what"><span class="sp-brain"><img src="../img/menu/p11.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="sp-wt"><cite>Folding a Protein, Folding a Shirt</cite><span class="sp-host">artificial-minds.org</span></span></p>
 <ul class="sp-list">
-<li class="sp-js sp-copyrow"><button type="button" class="sp-row sp-copy"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-copy-link.png" srcset="../img/icons/24/am-copy-link.png 24w, ../img/icons/32/am-copy-link.png 32w, ../img/icons/48/am-copy-link.png 48w, ../img/icons/64/am-copy-link.png 64w, ../img/icons/128/am-copy-link.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">Copy link</span></button><span class="sp-status" role="status"></span></li>
+<li class="sp-js sp-copyrow"><button type="button" class="sp-row sp-copy"><span class="sp-ic"><svg class="sp-chain" viewBox="0 0 128 128" width="24" height="24" aria-hidden="true" focusable="false"><g class="sp-board"><path class="sp-half" pathLength="1" d="M44 18H27A9 9 0 0 0 18 27V115A9 9 0 0 0 27 124H64"/><path class="sp-half" pathLength="1" d="M84 18H101A9 9 0 0 1 110 27V115A9 9 0 0 1 101 124H64"/><path class="sp-clip" d="M50 6H78A6 6 0 0 1 84 12V22A6 6 0 0 1 78 28H50A6 6 0 0 1 44 22V12A6 6 0 0 1 50 6Z"/></g><g class="sp-link"><g class="sp-fall"><path d="M60.4 38.1L75.9 22.1A20.2 20.2 0 0 1 104.9 50.2L84.2 71.5A20.2 20.2 0 0 1 53.4 69.4"/><path d="M67.3 90.1L51.8 106.1A20.2 20.2 0 0 1 22.8 78L43.6 56.7A20.2 20.2 0 0 1 74.3 58.8"/></g></g></svg></span><span class="sp-l">Copy link</span></button><span class="sp-status" role="status"></span></li>
 <li><a class="sp-row" href="mailto:?subject=Folding%20a%20Protein%2C%20Folding%20a%20Shirt&amp;body=Deep%20learning%E2%80%99s%20most%20famous%20win%20is%20a%20folded%20protein.%20Its%20most%20stubborn%20chore%20is%20a%20folded%20shirt.%20Look%20inside%20a%20dozen%20real%20deep%20learning%20networks%20and%20see%20how%20each%20one%20is%20built.%0D%0Ahttps%3A%2F%2Fartificial-minds.org%2Ffolding-a-protein-folding-a-shirt%2Ffolding-a-protein-folding-a-shirt.html"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-email.png" srcset="../img/icons/24/am-email.png 24w, ../img/icons/32/am-email.png 32w, ../img/icons/48/am-email.png 48w, ../img/icons/64/am-email.png 64w, ../img/icons/128/am-email.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">Email</span></a></li>
 <li><a class="sp-row" href="https://wa.me/?text=Folding%20a%20Protein%2C%20Folding%20a%20Shirt%20https%3A%2F%2Fartificial-minds.org%2Ffolding-a-protein-folding-a-shirt%2Ffolding-a-protein-folding-a-shirt.html" target="_blank" rel="noopener"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-whatsapp.png" srcset="../img/icons/24/am-whatsapp.png 24w, ../img/icons/32/am-whatsapp.png 32w, ../img/icons/48/am-whatsapp.png 48w, ../img/icons/64/am-whatsapp.png 64w, ../img/icons/128/am-whatsapp.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">WhatsApp</span></a></li>
 <li><a class="sp-row" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fartificial-minds.org%2Ffolding-a-protein-folding-a-shirt%2Ffolding-a-protein-folding-a-shirt.html" target="_blank" rel="noopener"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-linkedin.png" srcset="../img/icons/24/am-linkedin.png 24w, ../img/icons/32/am-linkedin.png 32w, ../img/icons/48/am-linkedin.png 48w, ../img/icons/64/am-linkedin.png 64w, ../img/icons/128/am-linkedin.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">LinkedIn</span></a></li>
@@ -2464,7 +2929,17 @@ M.start();
       status.textContent = text;
       if (!long) timer = setTimeout(function () { status.textContent = ''; }, 4000);
     }
+    /* the Copy link icon: onto the clipboard for half a second of moving and 1.5 seconds of rest, then back. A second press while it
+       shows starts the time again. menu-short.css has the move. */
+    var chainTimer = 0;
+    function chain(on) {
+      clearTimeout(chainTimer);
+      copyBtn.classList.toggle('sp-copied', on);
+      if (on) chainTimer = setTimeout(function () { chain(false); }, 2000);
+    }
+    function copied() { say('Link copied'); chain(true); }
     function manual() {
+      chain(false);
       /* both ways of copying failed: show the address, selected, and say how to copy it */
       field.classList.add('sp-show');
       input.focus();
@@ -2481,14 +2956,14 @@ M.start();
       if (ok) {
         field.classList.remove('sp-show');
         copyBtn.focus({ preventScroll: true });
-        say('Link copied');
+        copied();
       } else {
         manual();
       }
     }
     copyBtn.addEventListener('click', function () {
       if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(function () { say('Link copied'); }, fallback);
+        navigator.clipboard.writeText(url).then(copied, fallback);
       } else {
         fallback();
       }
@@ -2520,6 +2995,7 @@ M.start();
       field.classList.remove('sp-show');
       status.textContent = '';
       status.classList.remove('sp-long');
+      chain(false);
       panel.classList.toggle('sp-atend', from.classList.contains('sp-endbtn'));
       panel.showPopover();
       place();
@@ -2557,7 +3033,8 @@ M.start();
        reach a link under the veil. A click from the keyboard (detail 0) is never stopped. */
     var downOut = false;
     window.addEventListener('pointerdown', function (e) {
-      downOut = panel.matches(':popover-open') && !panel.contains(e.target);
+      /* the menu button is let through: one press closes this panel and opens the menu */
+      downOut = panel.matches(':popover-open') && !panel.contains(e.target) && !(e.target.closest && e.target.closest('.am-burger'));
     }, true);
     window.addEventListener('pointercancel', function () { downOut = false; }, true);
     window.addEventListener('click', function (e) {
@@ -2579,6 +3056,9 @@ M.start();
     panel.addEventListener('toggle', function (e) {
       if (e.newState !== 'closed') return;
       clearTimeout(timer);
+      /* the icon goes back out of sight, once the panel has faded */
+      clearTimeout(chainTimer);
+      chainTimer = setTimeout(function () { chain(false); }, 200);
       var a = document.activeElement;
       if (opener && (!a || a === document.body || panel.contains(a))) opener.focus({ preventScroll: true });
       opener = null;
@@ -2642,13 +3122,14 @@ M.start();
     home.addEventListener('focus', function () { try { if (home.matches(':focus-visible') && !root.hasAttribute('data-ptr')) hop(); } catch (e) {} });
   }
 
-  /* the magnifying glass tips once when a mouse arrives and on a press. The link to the search is followed at once. */
+  /* the magnifying glass tips once when a mouse or the keyboard arrives and on a press. The link to the search is followed at once. */
   var lens = band.querySelector('.am-lens'), search = lens && lens.closest('a');
   if (search) {
     var tip = function () { if (!still()) search.classList.add('am-tip'); };
     ['animationend', 'animationcancel'].forEach(function (t) { lens.addEventListener(t, function () { search.classList.remove('am-tip'); }); });
     search.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') tip(); });
     onPress(search, tip);
+    search.addEventListener('focus', function () { try { if (search.matches(':focus-visible') && !root.hasAttribute('data-ptr')) tip(); } catch (e) {} });
   }
 
   var lastY = window.scrollY, acc = 0, queued = false;
@@ -2739,7 +3220,25 @@ M.start();
   if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
 
   burger.setAttribute('aria-expanded', 'false');
-  var byKey = false;
+  /* Load more (Pundir, 23 December 2026): every opening starts with the first full row of cards, and a press shows them all and takes
+     the button away. The focus goes to the first new card, as under Continue reading. How many cards the first view holds is a matter of
+     the window's width (band.css), so the new cards are those out of sight at the press. Without this script every card shows. */
+  var more = mini.querySelector('.am-more'), cards = Array.prototype.slice.call(mini.querySelectorAll('.amv-list li'));
+  if (more) more.addEventListener('click', function () {
+    var fresh = cards.filter(function (li) { return !li.getClientRects().length; });
+    fresh.forEach(function (li) { li.classList.add('am-new'); });
+    mini.classList.add('am-all');
+    var a = fresh[0] && fresh[0].querySelector('a[href]');
+    if (a) a.focus({ preventScroll: true });
+  });
+  mini.addEventListener('beforetoggle', function (e) {
+    if (e.newState !== 'open') return;
+    /* Top of page is for a reader more than one window down an article (Pundir, 23 December 2026); band.css shows the row */
+    mini.classList.toggle('am-down', window.scrollY > window.innerHeight);
+    mini.classList.remove('am-all');
+    cards.forEach(function (li) { li.classList.remove('am-new'); });
+  });
+  var byKey = false, keyAt = 0;
   burger.addEventListener('click', function (e) { byKey = e.detail === 0; load(); });
   mini.addEventListener('toggle', function (e) {
     var on = e.newState === 'open';
@@ -2748,8 +3247,13 @@ M.start();
     root.classList.toggle('am-mini-on', on);
     if (on) {
       show();
-      /* opened from the keyboard, focus goes to the first article */
-      if (byKey) { var f = mini.querySelector('.amv-list a[href]'); if (f) f.focus({ preventScroll: true }); }
+      mini.scrollTop = 0;
+      /* opened from the keyboard, focus goes to the first row in sight */
+      if (byKey) {
+        keyAt = Date.now();
+        var f = Array.prototype.filter.call(mini.querySelectorAll('a[href]'), visible)[0];
+        if (f) f.focus({ preventScroll: true });
+      }
     } else {
       var a = document.activeElement;
       if (!a || a === document.body || mini.contains(a)) burger.focus({ preventScroll: true });
@@ -2762,9 +3266,25 @@ M.start();
     var t = e.relatedTarget;
     if (t && isOpen(mini) && !mini.contains(t) && !band.contains(t)) mini.hidePopover();
   });
+  /* a second quick Enter on the button would press the row that has just got the focus */
+  mini.addEventListener('click', function (e) {
+    if (Date.now() - keyAt < 400) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
   mini.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
-    if (a && !a.hasAttribute('aria-current')) mini.hidePopover();
+    if (!a || a.hasAttribute('aria-current')) return;
+    mini.hidePopover();
+    /* Top of page and Contents: the menu has closed, the page goes there, and the focus goes with it, to the lettering or to the first
+       line of the contents list. The address stays as it was. */
+    var act = a.getAttribute('data-act');
+    if (!act || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var toc = act === 'contents' && document.getElementById(a.getAttribute('href').slice(1)), how = still() ? 'instant' : 'smooth';
+    if (act === 'contents' && !toc) return;
+    e.preventDefault();
+    var to = toc ? toc.querySelector('a[href]') : home;
+    if (to) to.focus({ preventScroll: true });
+    if (toc) toc.scrollIntoView({ block: 'start', behavior: how });
+    else window.scrollTo({ top: 0, left: 0, behavior: how });
   });
   /* a click outside the open panel and outside the band only closes it, so it cannot follow a link under it */
   var downOut = false;
@@ -2777,6 +3297,861 @@ M.start();
     if (stop) { e.preventDefault(); e.stopPropagation(); }
   }, true);
 })();
+/* the end mark, the red square after an essay's last word (band.css, p.am-last). The square is there without this script. The script
+   says when it is drawn: every time the last line comes into view, a text cursor blinks once and shrinks down to the square. The line has
+   to leave the window completely before that can happen again. The square is taken away while the line is out of sight. */
+(function () {
+  'use strict';
+  Array.prototype.forEach.call(document.querySelectorAll('p.am-last'), function (p) {
+    /* a space or a line break left after the last word in the source would push the square away */
+    for (var t = p.lastChild; t && t.nodeType === 1; ) t = t.lastChild;
+    if (t && t.nodeType === 3 && /\S/.test(t.data) && /\s$/.test(t.data)) t.data = t.data.replace(/\s+$/, '');
+    if (!window.IntersectionObserver) return;
+    /* two marks at the end of the last line, one as tall as the line, one with room above and below it (band.css, .am-end-room). The line
+       wholly out of view makes ready for the next time. The line and its room wholly in view draw the square. In between nothing
+       changes, so a small scroll at the edge of the window draws nothing. */
+    var io = new IntersectionObserver(function (list) {
+      list.forEach(function (e) {
+        var wait = p.classList.contains('am-wait'), room = e.target.className === 'am-end-room';
+        if (room ? !wait || e.intersectionRatio < .95 : wait || e.isIntersecting) return;
+        p.classList.toggle('am-wait', !wait);
+        p.classList.toggle('am-drawn', wait);
+      });
+    }, { threshold: [0, .95] });
+    p.classList.add('am-wait');
+    ['am-end', 'am-end-room'].forEach(function (name) {
+      var mark = document.createElement('span');
+      mark.className = name;
+      p.appendChild(mark);
+      io.observe(mark);
+    });
+  });
+})();
+/* past the end of the page (band.css): the space behind the page is pale pink, and the thin rule above the footer bends with the pull and
+   springs straight on release. Safari gives the length of the pull as a window.scrollY below 0 at the top and past the last possible
+   place at the foot. Chrome and Firefox do not give it, so there the paper is all.
+   Two marks, at the top and the foot of the page, say when an end is near. Away from the ends no scroll listener is on and nothing is
+   pink, so no pink can show through when a browser is late to paint a page that is scrolled fast.
+   With reduced motion the rule stays straight. It needs neither the band nor the menu. */
+(function () {
+  'use strict';
+  var root = document.documentElement, body = document.body;
+  if (!window.IntersectionObserver) return;
+  /* Safari on iPhone, iPad and Mac, every browser on an iPhone, and the app's web view */
+  var webkit = 'GestureEvent' in window;
+
+  var PINK = '#fceeeb';
+  var MAX = 14;        /* the deepest bend, in px */
+  var REACH = 70;      /* a pull of this many px gives about two thirds of it */
+  var SPRING = 300;    /* ms from letting go to straight */
+  var NEAR = 1.5;      /* a pull shorter than this is rounding */
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* how far past the end the page is: below 0 at the top, above 0 at the foot, 0 in between. A place where the page comes to rest past
+     an end (a browser bar has changed the window's height) counts as the end from then on. */
+  var restTop = 0, restFoot = 0;
+  function pull() {
+    var y = window.scrollY, v = window.visualViewport, past;
+    if (v && v.scale > 1.01) return 0;                                       /* pinched in: not a pull */
+    if (y < 0) { past = y - restTop; return past < -NEAR ? past : 0; }
+    past = y - Math.max(0, root.scrollHeight - window.innerHeight);
+    if (past < -NEAR) restFoot = 0;                                          /* back on the page: measure afresh */
+    past -= restFoot;
+    return past > NEAR ? past : 0;
+  }
+
+  /* the last rule on the page: the top border of the footer, or of the one row inside it. Some pages have none. */
+  function lastRule() {
+    var all = document.querySelectorAll('footer,footer .leaf,nav.leaf.home'), i, c;
+    for (i = all.length - 1; i >= 0; i--) {
+      c = getComputedStyle(all[i]);
+      if (parseFloat(c.borderTopWidth) > 0 && c.borderTopStyle === 'solid' && all[i].offsetWidth) return { el: all[i], colour: c.borderTopColor };
+    }
+    return null;
+  }
+
+  /* the drawn line is made when the foot of the page first comes near, and the rule's own colour is written on the rule then, so that
+     during a pull the browser only has to repaint them */
+  var NS = 'http://www.w3.org/2000/svg', line = null, bent = false;
+  function make() {
+    var r = lastRule();
+    if (!r) return;
+    var svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path');
+    svg.setAttribute('class', 'am-string');
+    svg.setAttribute('aria-hidden', 'true');
+    path.style.stroke = r.colour;
+    svg.appendChild(path);
+    svg.style.opacity = 0;
+    r.el.style.borderTopColor = r.colour;
+    line = { el: r.el, colour: r.colour, svg: svg, path: path, left: 0, w: 0 };
+    place();
+    draw(0);
+    body.appendChild(svg);
+  }
+  /* measured from the sides and the foot of the page, so a turned phone or a drawing that arrives late leaves the line inside the
+     page; every pull measures again */
+  function place() {
+    var a = line.el.getBoundingClientRect(), b = body.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    var low = b.height - (Math.round((a.top - b.top) * dpr) / dpr + 20), right = b.right - a.right, left = a.left - b.left;
+    if (line.w !== a.width || line.left !== left || line.low !== low) {
+      line.svg.style.left = left + 'px';
+      line.svg.style.bottom = low + 'px';
+      line.svg.style.width = 'calc(100% - ' + (left + right) + 'px)';
+      line.left = left; line.w = a.width; line.low = low;
+    }
+  }
+  function lineOn() {
+    if (!line) make();
+    if (!line) return;
+    place();
+    bent = true;
+    line.svg.style.opacity = 1;
+    line.el.style.borderTopColor = 'transparent';
+  }
+  function lineOff() {
+    if (!bent) return;
+    bent = false;
+    line.svg.style.opacity = 0;
+    line.el.style.borderTopColor = line.colour;
+  }
+  /* one curve, its two ends held; the top of the curve is under the finger, or in the middle for a trackpad */
+  var fingerX = null, down = false;
+  function draw(d) {
+    var at = fingerX === null ? 0.5 : Math.min(0.8, Math.max(0.2, (fingerX - line.left) / line.w));
+    var w = line.w, x = w * at, y = 20.5 - d;
+    line.path.setAttribute('d', 'M0 20.5Q' + (x / 2).toFixed(1) + ' ' + y.toFixed(2) + ' ' + x.toFixed(1) + ' ' + y.toFixed(2) +
+      'Q' + ((x + w) / 2).toFixed(1) + ' ' + y.toFixed(2) + ' ' + w.toFixed(1) + ' 20.5');
+  }
+
+  /* one loop, alive only while the page is past its end */
+  var running = false, white = null, mode, depth, from, t0, peak, low, last, lastP, quiet;
+  function start() {
+    running = true; mode = 'follow'; depth = 0; peak = 0; last = quiet = performance.now(); lastP = null;
+    body.style.backgroundColor = PINK;
+    requestAnimationFrame(tick);
+  }
+  function stop() {
+    running = false;
+    lineOff();
+    if (!down) fingerX = null;
+    body.style.backgroundColor = white;
+  }
+  function tick(now) {
+    var p = pull(), foot = Math.max(0, p), dt = Math.max(0, Math.min(50, now - last));
+    last = now;
+    if (p !== lastP) { lastP = p; quiet = now; }
+    /* a bounce does not rest this long with no finger down: this is simply the end of the page */
+    else if (p && !down && now - quiet > 3000) { if (p > 0) restFoot += p; else restTop += p; stop(); return; }
+
+    if (mode === 'follow') {
+      peak = Math.max(peak, foot);
+      if (foot && !still.matches) {
+        if (!bent) lineOn();
+        depth += (MAX * (1 - Math.exp(-foot / REACH)) - depth) * (1 - Math.exp(-dt / 30));
+        if (bent) draw(depth);
+      }
+      /* let go: the finger has left, or, on a trackpad or after a flick, the page has begun to come back */
+      if (bent && !down && foot < peak - NEAR) { mode = 'spring'; from = depth; t0 = now; }
+    }
+    if (mode === 'spring') {
+      var s = Math.min(1, (now - t0) / SPRING);
+      draw(from * Math.pow(1 - s, 3) * Math.cos(2 * Math.PI * s));       /* once past straight, by about a sixth, then still */
+      if (s === 1) { mode = 'spent'; low = foot; lineOff(); }
+    } else if (mode === 'spent') {
+      low = Math.min(low, foot);
+      if (foot > low + 8) { mode = 'follow'; depth = 0; peak = foot; }     /* pulled again before the page got home */
+    }
+    if (!p && mode !== 'spring') { stop(); return; }
+    requestAnimationFrame(tick);
+  }
+
+  function onScroll() { if (!running && pull()) start(); }
+  function onTouch(e) { down = true; fingerX = e.touches[0].clientX; }
+  function onLift(e) { if (!e.touches.length) down = false; }
+  function onSize() { restTop = restFoot = 0; }
+  var ON = [['scroll', onScroll], ['touchstart', onTouch], ['touchmove', onTouch], ['touchend', onLift], ['touchcancel', onLift], ['resize', onSize]];
+  var near = [false, false], on = false;
+  function listen(yes) {
+    if (yes === on) return;
+    on = yes; down = false;
+    ON.forEach(function (l) { window[yes ? 'addEventListener' : 'removeEventListener'](l[0], l[1], { passive: true }); });
+  }
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (e) { near[e.target.am] = e.isIntersecting; });
+    if (!webkit) { root.classList.toggle('am-paper', near[0] || near[1]); return; }
+    if ((near[0] || near[1]) && white === null) {
+      /* the body's own colour, written on the body from here on: then a pull changes one colour, and WebKit does not work out the
+         style of the whole page again */
+      white = getComputedStyle(body).backgroundColor;
+      body.style.backgroundColor = white;
+    }
+    if (near[1] && !line) make();
+    listen(near[0] || near[1]);
+  }, { rootMargin: '50% 0px' });
+  ['top', 'bottom'].forEach(function (side, i) {
+    var m = document.createElement('i');
+    m.setAttribute('aria-hidden', 'true');
+    m.style.cssText = 'position:absolute;left:0;' + side + ':0;width:1px;height:1px;pointer-events:none';
+    m.am = i;
+    body.appendChild(m);
+    io.observe(m);
+  });
+})();
+/* quotation marks round copied words (Pundir, 23 December 2026; Astra's idea). When a reader copies a passage of the page with the
+   browser's own Copy, a red opening mark shows before its first character and a red closing mark after its last: in over .08s, still
+   for .3s, gone at .5s. Every copy of reading text shows both. Until this evening a mark that would cover a neighbouring word was left out,
+   so two sentences in five copied from a paragraph showed no mark at all.
+   The marks are raised, as a small figure above the line is, into the white between two lines. For half a second one may touch a letter
+   there. At the edge of the window, or under the band, a mark moves in until all of it shows.
+   The script reads where the selection is and touches neither the selection nor the clipboard. The marks are drawn in the next frame, when
+   the copy is done, as shapes with no text in them. Words in a field, a button, a menu or a panel get no marks. A card of text that
+   opens on a click (the canon's shelves) is reading text. */
+(function () {
+  'use strict';
+  if (!window.matchMedia || !Element.prototype.animate) return;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
+  var OUT = 'input,textarea,select,button,form,nav,[popover],[contenteditable],[role=slider],.am-band';
+  /* a closing mark. Turned half round it is the opening mark. */
+  var MARK = 'M12 3.2Q12 4.4 11.6 5.4Q11.1 6.5 10.5 7.3Q9.8 8.1 9.2 8.6Q8.6 9.2 8.3 9.5L7 9.2Q8 8.2 8.9 6.9Q9.9 5.6 9.9 4.1Q9.9 3.9 9.8 3.4H7.7Q7.1 2.7 7.1 2Q7.1 1.2 7.7 .6Q8.3 0 9.2 0Q10.5 0 11.2 .9Q12 1.7 12 3.2ZM5 3.2Q5 4.4 4.6 5.4Q4.1 6.5 3.5 7.3Q2.8 8.1 2.2 8.6Q1.6 9.2 1.3 9.5L0 9.2Q1 8.2 1.9 6.9Q2.9 5.6 2.9 4.1Q2.9 3.9 2.8 3.4H.7Q.1 2.7 .1 2Q.1 1.2 .7 .6Q1.3 0 2.2 0Q3.5 0 4.2 .9Q5 1.7 5 3.2Z';
+  var MS = 500, layer = null;
+  function off() { if (layer) { layer.remove(); layer = null; } }
+
+  /* true when el holds words that a reader sees and can copy */
+  function reading(el) {
+    var b = el.closest('[role=button]'), c = getComputedStyle(el), r;
+    if (el.closest(OUT) || (b && b.textContent.trim().length < 25)) return false;
+    if (c.visibility !== 'visible' || (c.userSelect || c.webkitUserSelect) === 'none') return false;
+    r = el.getBoundingClientRect();
+    return c.display === 'contents' || (r.width > 2 && r.height > 2);      /* words for screen readers alone sit in a box of 1px */
+  }
+  /* the box of the first or the last character of the passage that is reading text, or null when there is none */
+  function end(range, last) {
+    var top = range.commonAncestorContainer, n, i, a, b, t, box, one = document.createRange();
+    var walk = document.createTreeWalker(top.nodeType === 3 ? top.parentNode : top, NodeFilter.SHOW_TEXT);
+    if (last) { while (walk.lastChild()) {} n = walk.currentNode; } else n = walk.nextNode();
+    for (; n; n = last ? walk.previousNode() : walk.nextNode()) {
+      if (n.nodeType !== 3 || !range.intersectsNode(n)) continue;
+      a = n === range.startContainer ? range.startOffset : 0;
+      b = n === range.endContainer ? range.endOffset : n.length;
+      t = n.data.slice(a, b);
+      i = last ? t.replace(/\s+$/, '').length - 1 : t.search(/\S/);
+      if (i < 0 || !reading(n.parentElement)) continue;
+      one.setStart(n, a + i); one.setEnd(n, a + i + 1);
+      box = one.getBoundingClientRect();
+      if (box.width && box.height) return box;
+      /* Firefox gives no box for a letter in some drawings: there the whole label stands for it */
+      if (n.parentElement.ownerSVGElement) return n.parentElement.getBoundingClientRect();
+    }
+    return null;
+  }
+  function mark(box, closing) {
+    var band = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--am-band')) || 0, zero = layer.getBoundingClientRect();
+    /* 19px by 15px beside the words of an essay, larger beside a title */
+    var w = Math.min(30, Math.max(18, box.height * .8)), h = w * 9.5 / 12;
+    var x = closing ? box.right + 1 : box.left - w - 1, y = box.top + box.height * .15 - h;
+    x = Math.max(3, Math.min(x, document.documentElement.clientWidth - w - 3));
+    y = Math.max(band + 3, Math.min(y, window.innerHeight - h - 3));
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 12 9.5');
+    s.innerHTML = '<path fill="#c3261c" d="' + MARK + '"' + (closing ? '' : ' transform="rotate(180 6 4.75)"') + '/>';
+    s.style.cssText = 'position:absolute;display:block;max-width:none;margin:0;overflow:visible;width:' + w + 'px;height:' + h + 'px;left:' + (x - zero.left) + 'px;top:' + (y - zero.top) + 'px';
+    layer.appendChild(s);
+    /* it comes in from the outside, and starts nearer at the edge of the window */
+    var from = closing ? Math.min(8, document.documentElement.clientWidth - x - w) : -Math.min(8, x);
+    s.animate([{ opacity: 0, transform: 'translateX(' + from + 'px)', easing: 'ease-out' }, { opacity: 1, transform: 'none', offset: 80 / MS },
+      { opacity: 1, transform: 'none', offset: 380 / MS, easing: 'ease-in' }, { opacity: 0, transform: 'none' }], { duration: MS, fill: 'both' });
+  }
+  document.addEventListener('copy', function (e) {
+    off();
+    var sel = window.getSelection(), a = document.activeElement;
+    if (calm.matches || e.defaultPrevented || !sel || sel.isCollapsed || !sel.rangeCount || (a && a.matches('input,textarea,select,[contenteditable]'))) return;
+    /* Firefox can hold several ranges, one for each cell of a table */
+    var one = sel.getRangeAt(0).cloneRange(), two = sel.getRangeAt(sel.rangeCount - 1).cloneRange();
+    requestAnimationFrame(function () {
+      var first = end(one), last = end(two, true);
+      if (!first || !last) return;
+      off();
+      /* a point at the top of the page with no size, so the marks stay with the words when the page scrolls and never make it longer */
+      layer = document.createElement('div');
+      layer.className = 'am-quotes';
+      layer.setAttribute('aria-hidden', 'true');
+      layer.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;margin:0;padding:0;border:0;z-index:2147483000;pointer-events:none;-webkit-user-select:none;user-select:none';
+      document.body.appendChild(layer);
+      mark(first, false);
+      mark(last, true);
+      var mine = layer;
+      mine.lastChild.getAnimations()[0].onfinish = function () { if (layer === mine) off(); };
+    });
+  });
+  ['resize', 'beforeprint'].forEach(function (n) { window.addEventListener(n, off, { passive: true }); });
+  if (calm.addEventListener) calm.addEventListener('change', off);
+})();
 </script>
-<!-- site-menu end --></body>
+<!-- site-menu end -->
+<!-- print-view begin -->
+<style>
+/* The printed page of Artificial Minds. One style sheet for every page. On the screen nothing changes.
+   The design is one column that fills the sheet, 20mm from either edge: 6mm of page margin and 14mm inside the page (Pundir, 23
+   December 2026, "this print view is too narrow"). The title, the text, the figures, the boxes and the tables share its two edges.
+   No width is named, so the column still fills the sheet when a reader prints at 75 percent or with the narrowest margins.
+   Everything that sits in the side column on a screen is set in the column on paper, as a box, above the paragraph it belongs to.
+   Sizes are in rem: body text is 12pt, about 90 characters a line, and captions, notes and small capitals follow it. */
+/* 1. The sheet. No size is named, so the reader's own paper (A4 or US Letter) decides. A @page rule is for paper alone, so it stands
+   outside @media print. No rule here is nested deeper than one level inside @media print, because the search index
+   (build_search_index.py) skips print rules of that depth alone. */
+/* A reader can set the margins in the print dialog. Chrome then drops the margins named here and keeps the running title and the sheet
+   number. So each is a box 3mm high in the middle of the margin there is. In a margin under 3mm it goes off the edge of the
+   sheet, and never onto the text. */
+@page{
+ margin:23mm 6mm 21mm;
+ @top-center{content:var(--pv-title,"Artificial Minds");height:3mm;margin-top:auto;margin-bottom:auto;vertical-align:middle;line-height:1;font-family:var(--serif,serif);font-size:8.5pt;font-style:italic;color:#555}
+ @bottom-center{content:counter(page) " of " counter(pages);height:3mm;margin-top:auto;margin-bottom:auto;vertical-align:middle;line-height:1;font-family:var(--serif,serif);font-size:8.5pt;color:#555}
+ /* empty boxes keep Chrome's own date, title and address away */
+ @top-left{content:""}@top-right{content:""}@bottom-left{content:""}@bottom-right{content:""}
+}
+@page :first{margin-top:15mm;@top-center{content:""}}
+
+@media print{
+
+
+
+
+ :root{font-size:12pt !important;--pv-col:100%;--pv-wide:100%;--pv-out:0px}
+ html{background:#fff !important}
+ body{background:none !important}
+ html,body{margin:0 !important;padding:0 !important;max-width:none !important;width:auto !important;min-width:0 !important;min-height:0 !important;height:auto !important;overflow:visible !important}
+ body{padding:0 14mm !important;box-sizing:border-box !important}
+
+ /* 2. The column */
+ .sheet,main,main.sheet,.wrap,.pv-links{display:block;max-width:var(--pv-col) !important;width:auto !important;margin:0 auto !important;padding:0 !important;overflow:visible !important}
+ .sheet .sheet,main .sheet{max-width:none !important}
+ .leaf,.leaf>.col,.sheet>.col{display:block !important;margin-left:0 !important;margin-right:0 !important;max-width:none !important;width:auto !important}
+ .leaf>*{max-width:none}
+ .leaf>.col+.col{margin-top:1rem !important}
+ .leaf>.netside+h3.shoulder,.leaf>.col+h3.shoulder{margin-top:1.4rem !important}
+ ol.refs,ol.notes{line-height:1.4 !important}ol.refs li,ol.notes li{line-height:1.4 !important;margin-bottom:.35rem !important}
+ .hero,.fwrow,.col>.wide,.leaf>figure,.leaf>.wide,.leaf>.netside,.pv-w{width:var(--pv-wide) !important;max-width:none !important;margin-left:var(--pv-out) !important;margin-right:var(--pv-out) !important;box-sizing:border-box}
+ .wide .wide,.hero .hero{width:auto !important;margin-left:0 !important;margin-right:0 !important}
+
+ /* 3. The first sheet: wordmark and month on a red line, the picture, the title, the opening */
+ .pv-mast{display:flex;justify-content:space-between;align-items:flex-end;max-width:var(--pv-wide);margin:0 auto 7mm;padding:0 0 2.6mm;border-bottom:1.5pt solid var(--c-red,#c3261c)}
+ .pv-mast svg{display:block;width:44mm;height:auto;fill:#111}
+ .pv-mast span{font-size:8.5pt;line-height:1;color:#555}
+ .hero{margin-top:0 !important;margin-bottom:6mm !important}
+ .hero-text{max-width:none !important;margin-top:0 !important;text-align:left}
+ .hero .hero-text{width:var(--pv-col) !important;margin-left:auto !important;margin-right:auto !important}
+ .hero img{max-height:92mm;width:auto !important;max-width:100% !important;margin-left:auto !important;margin-right:auto !important;object-fit:contain}
+ .hero canvas,.hero i{display:none !important}
+ h1,p.sub,.deck,.section-head p{text-wrap:balance}
+
+ /* 4. What paper has no use for */
+ .am-band,#am-mini,.nojs,.jsonly,.sp,.sp-end,.endlink,.runhead,.toc-more,.apx-line,.partnav,.controls,.open-hint,.skip,.backtop,noscript,.cr,
+ .sheet>footer,footer.leaf,button,dialog,[role=dialog],[popover]:not(:popover-open),video,audio,iframe,input,textarea,select,[data-apx2-ui]{display:none !important}
+ [hidden=until-found]{display:block !important;content-visibility:visible !important}
+ *,*::before,*::after{animation:none !important;transition:none !important;box-shadow:none !important;text-shadow:none !important}
+
+ /* 5. Headings. The rail labels of the screen become headings in the column. A heading keeps three lines of text with it */
+ p,li,blockquote,dd{orphans:3;widows:3}
+ h1,h2,h3,h4,.chap-num,.dek,.chap-tag,div.chapter,header.chapter,.part.leaf,.section.leaf:has(>.chap-num):not(:has(.col p)),.sect:not(:has(.col p)),.r-fig-title,.section-head,summary,.toc-label,nav.contents>.label{break-after:avoid;break-after:avoid-page;break-inside:avoid}
+ .leaf>.chap-num,.leaf>.shoulder,.leaf>.label,.leaf>.side,.leaf>.eyebrow{display:block !important;float:none !important;position:static !important;width:auto !important;text-align:left !important}
+ .chapter{margin-top:2.6rem !important;padding-top:.8rem !important;border-top:.75pt solid var(--ink,#111)}
+ .chap-num{margin:0 0 .3rem !important;padding:0 !important}
+ .leaf>.chap-num:empty{display:none !important}
+ .leaf>h3.shoulder{margin:1.5rem 0 .5rem !important;padding:0 !important}
+ .section.leaf{margin-top:1.1rem !important;padding-top:0 !important;border-top:0 !important}
+ .section.leaf.ruled{margin-top:1.4rem !important}
+ .section.leaf>h3.shoulder:first-child{margin-top:0 !important}
+ .col>h2,.col>h3,.col>h4{margin-bottom:.5rem !important}
+ /* Safari and Firefox do not keep a heading with the text after it. There each heading carries 5rem of empty space inside its
+    own box and gives the space back below. The box cannot split, so the heading moves on unless three lines fit under it */
+ }
+@supports (-webkit-nbsp-mode:space) or (-moz-appearance:none){@media print{
+  .leaf>.chap-num:has(*),.leaf>.chap-num:not(:empty){padding-bottom:9rem !important;margin-bottom:-8.7rem !important}
+  .leaf>h3.shoulder,.col>h2,.col>h3,.col>h4,.col>.dek{padding-bottom:5rem !important;margin-bottom:-4.5rem !important}
+}}
+@media print{
+
+ /* the red square after the last word is drawn as the reader arrives on a screen. On paper it is always there */
+ p.am-last::after{background-size:100% 100% !important;-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+
+ /* 6. Notes and small drawings in the column */
+ .col .gloss{float:none !important;width:auto !important;margin:.2rem 0 1.1rem !important;padding:.55rem .8rem .65rem !important;text-align:left !important;background:none !important;border:.5pt solid #c9c4c1 !important;border-radius:8px !important}
+ .gloss br{display:none}
+ .gloss b{display:inline !important;margin:0 .35rem 0 0 !important}
+ .gloss .lbl{margin-bottom:.15rem}
+ .gloss .d+.d{margin-top:.4rem !important}
+ .col .spot{float:right !important;clear:right !important;width:auto !important;margin:.25rem 0 .8rem 1.5rem !important;text-align:right}
+ .col .spot :is(img,svg){width:9rem !important;max-width:none !important;max-height:11rem !important;height:auto !important;margin:0 !important;object-fit:contain}
+ .col .spot.face :is(img,svg){width:4.2rem !important}
+ .quoted .spot.face{float:left !important;margin:.2rem 1rem .4rem 0 !important}
+
+ /* 7. Figures, boxes and rows stay in one piece */
+ figure,blockquote,ul.says>li,.quoted,.mail,.testimony,.placard,.gloss,.reply-check,.callouts li,.spot,.scene,.closer,.closer>*,.g4-row,.g4-word,[class*="card"]:not([class*="cards"]):not([class*="card-g"]),.cmp,.note,tr,.pv-end,nav.contents li,ol.toc>li{break-inside:avoid}
+ figure{margin-top:1.2rem;margin-bottom:1.4rem}
+ figcaption{break-before:avoid;break-inside:avoid}
+ /* a drop cap stands a little above its line. The padding keeps the tip of the letter on the same sheet as the letter */
+ .drop,.r-drop{padding-top:.4rem !important;margin-top:-.4rem !important}
+ /* the same for the big quote mark of a quotation */
+ .quoted,.testimony{padding-top:.5rem !important}.quoted{margin-top:.2rem !important}
+ .leaf>.closer.wide{margin-top:1.2rem !important}
+ .co-lead,.pv-lead{break-after:avoid;break-after:avoid-page}
+ nav.contents{break-inside:auto !important}
+ .pv-tall{break-inside:auto !important;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+ .pv-beside,.pv-short{break-inside:avoid}
+ /* a table or box shorter than a sheet never splits (the script finds them). A longer table keeps three rows on either side of a cut */
+ .pv-whole{break-inside:avoid !important}
+ /* a table or a box of cards that would leave half a sheet empty may run on to the next sheet, between two rows */
+ .pv-cut.pv-cut,.pv-cut.pv-cut :is(table,ul,.tbox,.figbox,.closer){break-inside:auto !important;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+ tr.pv-keep{break-after:avoid;break-after:avoid-page}
+ .pv-holds{display:flow-root}
+ .gloss,.g4-word,.g4-head{break-after:avoid;break-after:avoid-page}
+ .gloss.pv-loose{break-after:auto}
+ .spot.trio{display:flex !important;justify-content:center;gap:1rem}.spot.trio .trio-i{flex:0 0 7rem !important;width:7rem !important;max-width:none !important;margin:0 !important}
+ .col .spot.pv-alone:not(.face){float:none !important;text-align:center;margin:.4rem 0 1rem !important}
+ .col .spot.pv-alone:not(.face) :is(img,svg){margin:0 auto !important;width:8rem !important}
+ thead{display:table-header-group}
+ img,svg{max-width:100%}
+ figure.mfig .figbox>:is(img,svg){max-height:108mm;object-fit:contain;object-position:left top}
+ figure,figure *,.sz,.sz *,.closer,.closer *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ /* a drawing that scrolls sideways on a phone fits the column on paper */
+ .scroll{overflow:visible !important}.scroll>*{min-width:0 !important;max-width:100% !important}.scroll-note{display:none !important}
+ .scene img{max-height:70mm;object-fit:contain}
+ /* a picture that has not arrived gives up its place. Only Safari ever sets this class: Chrome and Firefox wait for the picture */
+ .pv-gone,.pv-missing,.spot:has(>.pv-missing),.spot:has(>picture>.pv-missing){display:none !important}
+
+ /* 8. Links: ink with no line, and a small number. The addresses are in the list at the end */
+ a{color:inherit !important;text-decoration:none !important;border-bottom-color:transparent}
+ .pv-n{display:inline;font-size:.68em;line-height:0;vertical-align:.42em;margin-left:.08em;color:#555;font-weight:400;font-style:normal;letter-spacing:0}
+ .pv-host{font-size:0 !important}
+ .pv-url{display:inline;overflow-wrap:anywhere;font-size:7.6pt;color:#555}
+ .pv-links{margin-top:5mm !important;font-size:7.8pt;line-height:1.45}
+ .pv-links p{margin:0 0 1.5mm;font-variant:small-caps;letter-spacing:.06em;font-size:9pt;color:#555;break-after:avoid;break-after:avoid-page}
+ .pv-links ol{margin:0;padding:0;list-style:none}
+ .pv-links li{break-inside:avoid;margin:0 0 .8mm;padding-left:6mm;text-indent:-6mm;overflow-wrap:anywhere}
+ .pv-links li b{display:inline-block;width:6mm;text-indent:0;font-weight:400;color:#555}
+ .pv-live{display:block !important;grid-column:1/-1;margin:1.5mm 0 0;font-size:7.6pt;line-height:1.4;color:#555;overflow-wrap:anywhere}
+
+ /* 9. The last block: a red line, the address, the day, the licence and a code for a phone */
+ .pv-end{display:flex;justify-content:space-between;align-items:flex-start;gap:10mm;max-width:var(--pv-col);margin:5mm auto 0;padding-top:3mm;border-top:1.5pt solid var(--c-red,#c3261c);break-before:avoid;
+  font-size:8.5pt;line-height:1.5;color:#333}
+ .pv-end p{margin:0;font-size:inherit}
+ .pv-end .pv-addr{color:#111}
+ /* the code comes from the page's own lines */
+ .pv-end::after{display:block;flex:none;line-height:0}
+ /* when the last sheet would hold a few lines only, the sources close up a little and pull them back */
+ .pv-tight :is(ol.refs,ol.notes),.pv-tight :is(ol.refs,ol.notes) li{line-height:1.27 !important}
+ .pv-tight :is(ol.refs,ol.notes) li{margin-bottom:.22rem !important}
+ .pv-tight .pv-links li{margin-bottom:.2mm;line-height:1.32}
+
+ /* 10. With scripts off there is no closing block, so one line stands in for it */
+}
+@media print and (scripting:none){body::after{content:"Printed from the Artificial Minds website";display:block;max-width:var(--pv-col);margin:7mm auto 0;padding-top:3mm;border-top:1.5pt solid var(--c-red,#c3261c);font-size:8.5pt;line-height:1.5;color:#333}}
+
+/* this page */
+@media print{
+ :root{--pv-title:"Folding a Protein, Folding a Shirt"}
+ .pv-end::after{content:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%2260%22 viewBox=%220 0 41 41%22 shape-rendering=%22crispEdges%22%3E%3Cpath d=%22M0 0h7v1h-7zM8 0h7v1h-7zM17 0h2v1h-2zM23 0h2v1h-2zM26 0h5v1h-5zM32 0h1v1h-1zM34 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h2v1h-2zM12 1h1v1h-1zM14 1h1v1h-1zM17 1h1v1h-1zM19 1h2v1h-2zM25 1h2v1h-2zM31 1h2v1h-2zM34 1h1v1h-1zM40 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM12 2h5v1h-5zM20 2h2v1h-2zM23 2h1v1h-1zM26 2h2v1h-2zM29 2h2v1h-2zM32 2h1v1h-1zM34 2h1v1h-1zM36 2h3v1h-3zM40 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM13 3h1v1h-1zM16 3h3v1h-3zM21 3h3v1h-3zM25 3h3v1h-3zM30 3h1v1h-1zM34 3h1v1h-1zM36 3h3v1h-3zM40 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM15 4h2v1h-2zM18 4h1v1h-1zM21 4h3v1h-3zM27 4h2v1h-2zM30 4h1v1h-1zM34 4h1v1h-1zM36 4h3v1h-3zM40 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM11 5h2v1h-2zM16 5h5v1h-5zM22 5h1v1h-1zM25 5h2v1h-2zM30 5h3v1h-3zM34 5h1v1h-1zM40 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM34 6h7v1h-7zM8 7h3v1h-3zM17 7h2v1h-2zM20 7h2v1h-2zM23 7h1v1h-1zM26 7h7v1h-7zM0 8h1v1h-1zM4 8h1v1h-1zM6 8h6v1h-6zM17 8h2v1h-2zM21 8h4v1h-4zM29 8h1v1h-1zM32 8h6v1h-6zM40 8h1v1h-1zM0 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM11 9h3v1h-3zM18 9h1v1h-1zM21 9h1v1h-1zM23 9h6v1h-6zM34 9h4v1h-4zM40 9h1v1h-1zM2 10h2v1h-2zM6 10h1v1h-1zM9 10h10v1h-10zM23 10h1v1h-1zM25 10h1v1h-1zM27 10h2v1h-2zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM36 10h1v1h-1zM40 10h1v1h-1zM1 11h3v1h-3zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM15 11h3v1h-3zM20 11h5v1h-5zM29 11h7v1h-7zM37 11h1v1h-1zM40 11h1v1h-1zM0 12h3v1h-3zM6 12h1v1h-1zM9 12h1v1h-1zM15 12h3v1h-3zM19 12h1v1h-1zM21 12h1v1h-1zM23 12h2v1h-2zM29 12h2v1h-2zM32 12h2v1h-2zM39 12h2v1h-2zM0 13h1v1h-1zM3 13h3v1h-3zM9 13h2v1h-2zM14 13h3v1h-3zM18 13h4v1h-4zM26 13h5v1h-5zM32 13h1v1h-1zM34 13h3v1h-3zM38 13h1v1h-1zM40 13h1v1h-1zM1 14h3v1h-3zM5 14h2v1h-2zM8 14h1v1h-1zM11 14h1v1h-1zM13 14h2v1h-2zM16 14h3v1h-3zM20 14h2v1h-2zM27 14h2v1h-2zM30 14h1v1h-1zM32 14h3v1h-3zM36 14h5v1h-5zM1 15h2v1h-2zM4 15h2v1h-2zM9 15h6v1h-6zM17 15h2v1h-2zM21 15h1v1h-1zM24 15h1v1h-1zM26 15h7v1h-7zM36 15h1v1h-1zM0 16h3v1h-3zM4 16h3v1h-3zM8 16h2v1h-2zM11 16h2v1h-2zM14 16h4v1h-4zM19 16h1v1h-1zM21 16h4v1h-4zM27 16h1v1h-1zM29 16h1v1h-1zM31 16h1v1h-1zM35 16h1v1h-1zM37 16h1v1h-1zM39 16h1v1h-1zM0 17h2v1h-2zM4 17h1v1h-1zM8 17h3v1h-3zM12 17h2v1h-2zM16 17h1v1h-1zM18 17h1v1h-1zM21 17h3v1h-3zM25 17h4v1h-4zM30 17h1v1h-1zM33 17h4v1h-4zM40 17h1v1h-1zM0 18h3v1h-3zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h4v1h-4zM14 18h1v1h-1zM16 18h2v1h-2zM20 18h1v1h-1zM23 18h3v1h-3zM27 18h3v1h-3zM35 18h1v1h-1zM37 18h1v1h-1zM40 18h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM7 19h7v1h-7zM16 19h5v1h-5zM22 19h3v1h-3zM27 19h1v1h-1zM29 19h3v1h-3zM33 19h3v1h-3zM37 19h1v1h-1zM39 19h1v1h-1zM0 20h1v1h-1zM2 20h2v1h-2zM5 20h2v1h-2zM9 20h2v1h-2zM12 20h1v1h-1zM14 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM22 20h3v1h-3zM27 20h7v1h-7zM37 20h1v1h-1zM0 21h1v1h-1zM3 21h3v1h-3zM8 21h1v1h-1zM11 21h3v1h-3zM17 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM25 21h1v1h-1zM27 21h2v1h-2zM30 21h1v1h-1zM34 21h3v1h-3zM38 21h1v1h-1zM40 21h1v1h-1zM0 22h3v1h-3zM5 22h3v1h-3zM11 22h1v1h-1zM13 22h2v1h-2zM18 22h1v1h-1zM20 22h2v1h-2zM23 22h3v1h-3zM27 22h1v1h-1zM32 22h2v1h-2zM35 22h1v1h-1zM38 22h1v1h-1zM40 22h1v1h-1zM0 23h4v1h-4zM9 23h3v1h-3zM14 23h2v1h-2zM17 23h1v1h-1zM19 23h3v1h-3zM23 23h2v1h-2zM26 23h2v1h-2zM29 23h1v1h-1zM33 23h2v1h-2zM36 23h2v1h-2zM39 23h2v1h-2zM1 24h2v1h-2zM4 24h1v1h-1zM6 24h1v1h-1zM10 24h2v1h-2zM14 24h1v1h-1zM17 24h1v1h-1zM20 24h3v1h-3zM24 24h1v1h-1zM27 24h1v1h-1zM29 24h1v1h-1zM32 24h2v1h-2zM35 24h1v1h-1zM37 24h1v1h-1zM1 25h2v1h-2zM9 25h1v1h-1zM11 25h2v1h-2zM14 25h2v1h-2zM17 25h2v1h-2zM21 25h1v1h-1zM23 25h1v1h-1zM26 25h4v1h-4zM32 25h1v1h-1zM34 25h3v1h-3zM38 25h1v1h-1zM40 25h1v1h-1zM0 26h1v1h-1zM4 26h1v1h-1zM6 26h3v1h-3zM11 26h1v1h-1zM17 26h1v1h-1zM21 26h1v1h-1zM23 26h5v1h-5zM29 26h2v1h-2zM32 26h2v1h-2zM39 26h2v1h-2zM0 27h2v1h-2zM3 27h2v1h-2zM9 27h1v1h-1zM11 27h1v1h-1zM15 27h1v1h-1zM17 27h5v1h-5zM23 27h1v1h-1zM26 27h7v1h-7zM34 27h1v1h-1zM36 27h2v1h-2zM39 27h1v1h-1zM3 28h1v1h-1zM6 28h2v1h-2zM9 28h1v1h-1zM11 28h1v1h-1zM14 28h2v1h-2zM17 28h1v1h-1zM20 28h3v1h-3zM24 28h1v1h-1zM27 28h1v1h-1zM29 28h1v1h-1zM32 28h2v1h-2zM39 28h2v1h-2zM0 29h1v1h-1zM2 29h4v1h-4zM8 29h4v1h-4zM13 29h7v1h-7zM24 29h1v1h-1zM27 29h2v1h-2zM30 29h1v1h-1zM34 29h3v1h-3zM40 29h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM9 30h1v1h-1zM12 30h2v1h-2zM15 30h1v1h-1zM17 30h1v1h-1zM19 30h1v1h-1zM21 30h3v1h-3zM25 30h3v1h-3zM30 30h1v1h-1zM33 30h1v1h-1zM35 30h4v1h-4zM40 30h1v1h-1zM3 31h2v1h-2zM7 31h1v1h-1zM10 31h4v1h-4zM15 31h1v1h-1zM17 31h7v1h-7zM28 31h2v1h-2zM31 31h3v1h-3zM37 31h1v1h-1zM39 31h1v1h-1zM0 32h2v1h-2zM4 32h1v1h-1zM6 32h2v1h-2zM9 32h1v1h-1zM11 32h1v1h-1zM13 32h2v1h-2zM16 32h2v1h-2zM20 32h3v1h-3zM24 32h1v1h-1zM29 32h1v1h-1zM32 32h6v1h-6zM39 32h2v1h-2zM8 33h1v1h-1zM13 33h1v1h-1zM15 33h4v1h-4zM22 33h9v1h-9zM32 33h1v1h-1zM36 33h5v1h-5zM0 34h7v1h-7zM8 34h1v1h-1zM13 34h2v1h-2zM18 34h1v1h-1zM21 34h4v1h-4zM26 34h2v1h-2zM29 34h4v1h-4zM34 34h1v1h-1zM36 34h2v1h-2zM40 34h1v1h-1zM0 35h1v1h-1zM6 35h1v1h-1zM10 35h1v1h-1zM12 35h3v1h-3zM16 35h1v1h-1zM19 35h1v1h-1zM21 35h1v1h-1zM24 35h1v1h-1zM29 35h4v1h-4zM36 35h1v1h-1zM0 36h1v1h-1zM2 36h3v1h-3zM6 36h1v1h-1zM8 36h1v1h-1zM11 36h1v1h-1zM13 36h3v1h-3zM19 36h2v1h-2zM24 36h4v1h-4zM29 36h1v1h-1zM31 36h7v1h-7zM39 36h2v1h-2zM0 37h1v1h-1zM2 37h3v1h-3zM6 37h1v1h-1zM10 37h3v1h-3zM16 37h1v1h-1zM18 37h1v1h-1zM21 37h3v1h-3zM26 37h2v1h-2zM32 37h1v1h-1zM35 37h1v1h-1zM40 37h1v1h-1zM0 38h1v1h-1zM2 38h3v1h-3zM6 38h1v1h-1zM9 38h1v1h-1zM11 38h1v1h-1zM13 38h4v1h-4zM21 38h3v1h-3zM27 38h1v1h-1zM29 38h2v1h-2zM32 38h2v1h-2zM37 38h2v1h-2zM40 38h1v1h-1zM0 39h1v1h-1zM6 39h1v1h-1zM9 39h3v1h-3zM14 39h2v1h-2zM17 39h5v1h-5zM23 39h2v1h-2zM26 39h4v1h-4zM32 39h1v1h-1zM34 39h2v1h-2zM37 39h1v1h-1zM39 39h2v1h-2zM0 40h7v1h-7zM8 40h2v1h-2zM13 40h1v1h-1zM16 40h1v1h-1zM19 40h4v1h-4zM24 40h1v1h-1zM29 40h1v1h-1zM32 40h1v1h-1zM35 40h3v1h-3zM39 40h1v1h-1z%22/%3E%3C/svg%3E")}
+ /* title beside the drawing, as on the screen */
+ .hero-d{display:grid !important;grid-template-columns:19rem 1fr !important;column-gap:2rem;align-items:center}
+ .hero-d .hero-img{margin:0}.hero-d .deck{grid-column:1/-1;margin:1.5rem 0 0}
+ /* the contents: twelve cards become twelve lines, because the same drawings come again later */
+ ol.netgrid{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:.45rem 1.4rem !important;margin:.5rem 0 0}
+ ol.netgrid li{break-inside:avoid}
+ ol.netgrid a{display:block;border:0;padding:0}
+ ol.netgrid img,ol.netgrid .g-art{display:none}
+ nav.pagetoc{width:var(--pv-wide);margin-left:var(--pv-out)}
+ /* each network's card is a panel across the sheet, right under the network's title */
+ .leaf.net>.netside{margin-top:1rem !important;margin-bottom:0 !important}
+ .netside>.stick{position:static !important;display:grid !important;grid-template-columns:11rem minmax(0,1fr);column-gap:1rem;max-height:none !important;overflow:visible !important;margin:0 !important;padding:.7rem !important;border:.5pt solid #c9c4c1 !important;border-radius:13px;break-inside:avoid}
+ figure.art{background:none !important;height:auto !important;min-height:0 !important;margin:0 !important}
+ figure.art img{position:static !important;width:100% !important;height:auto !important;max-height:11rem}
+ aside.card26 .card-no{display:none}
+ aside.card26 .card-gs{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:.4rem !important}
+ aside.card26 dl{display:block !important}aside.card26 :is(dt,dd){display:inline !important;margin:0 !important}aside.card26 dt::after{content:" "}aside.card26 dd::after{content:"";display:block;height:.32rem}aside.card26 dd .sz{display:flex !important;margin:.1rem 0}
+ aside.card26 .card-g{padding:.45rem .55rem .2rem !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .fwrow{display:grid !important;grid-template-columns:21rem minmax(0,1fr) !important;column-gap:1.6rem;margin-bottom:1.2rem;break-inside:avoid}
+ .sizes4{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+ ul.archlist{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+ .sz-art{height:8rem}
+ .ar-pic{height:5.6rem}
+ ul.learn{border-top:0}
+ nav.pagetoc{margin-top:1.2rem !important}ol.toc>li:has(.netgrid){break-inside:auto !important}ol.toc a,ol.toc p{break-inside:avoid}.g-prod{display:none !important}.hero-d .hero-img img{max-height:78mm}
+ /* the table of the twelve networks is a table on paper, on one sheet */
+ table.sumt{display:table !important;border-spacing:0 .22rem !important}table.sumt thead{display:table-header-group !important;position:static !important;width:auto !important;height:auto !important;clip:auto !important}table.sumt tbody{display:table-row-group !important}
+ table.sumt tr{display:table-row !important;padding:0 !important}table.sumt td{display:table-cell !important;position:static !important;padding:.35rem .7rem .35rem 0 !important;background:var(--card-grey) !important;font-size:7.6pt !important}table.sumt td::before{content:none !important}
+ table.sumt td.s-n{padding-left:.7rem !important;width:1.6rem !important}table.sumt td.s-pic{width:4rem !important}table.sumt td.s-pic img{width:3.3rem !important;height:2.5rem !important}table.sumt td.s-arch{width:8.6rem !important}table.sumt td.s-tr{width:6.4rem !important}
+ .closer.pv-tall>ul{break-inside:auto !important}ul.archlist li{break-inside:avoid;padding:.7rem .8rem !important}.closer-lbl,.closer-title,.closer.wide>p:not(:last-child){break-after:avoid;break-after:avoid-page}
+ .netside>.stick:has(.pv-missing),.who:has(.pv-missing){display:block !important}figure.art:has(.pv-missing),.who>figure:has(.pv-missing){display:none}
+ /* the title sheet holds the whole list of twelve networks, and the six architectures fit on one sheet */
+ .hero-d .hero-img img{max-height:47mm !important}.hero-d .deck{margin-top:.8rem !important}ul.archlist li{padding:.45rem .7rem !important}.ar-pic{height:4.6rem !important}
+ ol.toc>li{padding-top:.45rem !important;padding-bottom:.45rem !important}ol.toc .toc-n{font-size:1.7rem !important}.fwrow{margin-top:1.4rem !important}
+ .hero-d .hero-img img{max-height:38mm !important}ol.netgrid{gap:.2rem 1.4rem !important}ol.toc>li{padding-top:.32rem !important;padding-bottom:.32rem !important}nav.pagetoc{margin-top:.7rem !important}.ar-pic{height:3.7rem !important}ul.archlist li{padding:.3rem .6rem !important}
+ /* the title and the contents have the first sheet to themselves */
+ nav.pagetoc{break-after:page}.fwrow{grid-template-columns:15.5rem minmax(0,1fr) !important}
+ .fwbox{padding:.6rem .9rem !important}.fwbox :is(li,p){font-size:.75rem !important;line-height:1.4 !important}.fwbox li{margin-bottom:.4rem !important}
+ /* the tallest of the twelve drawings */
+ figure#f-song .figbox>:is(img,svg){max-height:84mm !important}
+}
+</style>
+<script>
+/* The printed page (print.css). Stamped, never edited here. A page that is only read runs two small things: one listener for
+   Command+P, and the picture fetch in part 6, seconds after the page has loaded. The rest waits for the reader to print, and
+   afterprint puts every change back. The page's own settings are data attributes on this script's tag. */
+(function(){
+  'use strict';
+  var root=document.documentElement,undo=[],kept=[],SET=(document.currentScript&&document.currentScript.dataset)||{};
+  function safe(f){try{return f();}catch(e){}}
+  function all(q,f,r){[].forEach.call((r||document).querySelectorAll(q),f);}
+  /* the three ways this script changes the page. Each one notes how to take the change back */
+  function hold(e,k){var v=e.getAttribute(k);undo.push(function(){if(v===null)e.removeAttribute(k);else e.setAttribute(k,v);});}
+  function mark(e,c){if(!e.classList.contains(c)){hold(e,'class');e.classList.add(c);}}
+  function add(p,n,ref){p.insertBefore(n,ref||null);undo.push(function(){n.remove();});return n;}
+  var DESK={width:900};
+  /* The page is laid out for paper and back, so it scrolls a little by itself. The menu band would take that for a reader who scrolls
+     up and would show itself. While the reader prints, and for a moment after, nobody hears those scrolls, and the band is put back as it was. */
+  var quiet=0;addEventListener('scroll',function(e){if(quiet)e.stopImmediatePropagation();},true);
+  function hush(){
+    quiet++;var b=document.querySelector('.am-band'),c=b&&b.getAttribute('class'),h=root.style.getPropertyValue('--am-band');
+    function same(){if(b&&b.getAttribute('class')!==c)b.setAttribute('class',c);if(h&&root.style.getPropertyValue('--am-band')!==h)root.style.setProperty('--am-band',h);}
+    undo.push(function(){same();setTimeout(function(){same();quiet--;},300);});}
+  /* 1. A sheet of A4 is 660 pixels wide to a browser, so it would get the phone layout. This keeps every phone rule on the
+        screen and gives paper the rules of a 900 pixel window, where the site has one column. On the screen each rule still means what it meant. */
+  function truth(q){
+    var ok=true,hit=false;
+    var rest=q.replace(/\(\s*(min|max)-width\s*:\s*([\d.]+)(px|r?em)\s*\)/g,function(m,k,n,u){
+      hit=true;n=+n*(u==='px'?1:16);if(k==='min'?DESK.width<n:DESK.width>n)ok=false;return '';});
+    return {hit:hit,ok:ok,rest:rest.replace(/^\s*(and\s+)+|(\s+and)+\s*$/g,'').replace(/and\s+(and\s+)+/g,'and ').trim()};
+  }
+  function deskRules(list){
+    for(var i=0;i<list.length;i++){
+      var r=list[i];
+      if(r.media&&r.cssRules&&!/print|screen/.test(r.media.mediaText)){
+        var add=[],keep=[],any=false;
+        r.media.mediaText.split(',').forEach(function(q){
+          var t=truth(q);if(!t.hit){keep.push(q);return;}
+          any=true;keep.push('screen and '+q.trim());if(t.ok)add.push('print'+(t.rest?' and '+t.rest:''));});
+        if(any)r.media.mediaText=keep.concat(add).join(', ');
+      }
+      if(r.cssRules&&r.cssRules.length)deskRules(r.cssRules);
+    }
+  }
+  /* 2. The address without https:// and .html, which the site's server also answers */
+  function plain(u){return u.replace(/^https?:\/\/(www\.)?/,'').replace(/^(artificial-minds\.org\/.*?)(index)?\.html(?=$|#)/,'$1').replace(/\/$/,'');}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function quote(s){return '"'+s.replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\s+/g,' ').trim()+'"';}
+  /* 3. Links get a number. A link that is already a source gets that source's number. The rest go in a list at the end */
+  function links(){
+    var seen={},next=1,SRC='ol.notes,ol.refs',more=[];
+    document.querySelectorAll(SRC).forEach(function(ol){
+      var n=ol.hasAttribute('start')?ol.start:next;
+      [].forEach.call(ol.children,function(li){
+        if(li.hasAttribute('value'))n=li.value;
+        li.querySelectorAll('a[href]').forEach(function(a){
+          if(!/^http/.test(a.href)||a.getAttribute('href').charAt(0)==='#')return;
+          if(!(a.href in seen))seen[a.href]=n;
+          /* a link that shows a bare site name, or its own address, is replaced by the full address */
+          var t=a.textContent.trim(),u=el('span','pv-url',plain(a.href));
+          if(/^[\w-]+(\.[\w-]+)+$/.test(t)||plain(t)===plain(a.href))mark(a,'pv-host');else u.textContent=' '+u.textContent;
+          add(a,u);});
+        n++;});
+      next=Math.max(next,n);});
+    var skip=SRC+',nav,.am-band,#am-mini,.sp,[popover],[role=dialog],.pv-mast,.pv-end,.pv-links,.endlink,.runhead,.signature,.cr,.am-end,svg';
+    document.querySelectorAll('a[href]').forEach(function(a){
+      var h=a.getAttribute('href');
+      if(h.charAt(0)==='#'||!/^http/.test(a.href)||a.closest(skip)||!a.textContent.trim()||a.querySelector('.pv-live'))return;
+      if(!(a.href in seen)){seen[a.href]=next++;more.push(a.href);}
+      /* a note right after the link may already give the same number */
+      var s=a.nextSibling,near='';while(s&&near.length<14){near+=s.textContent;if(s.nodeType===1)break;s=s.nextSibling;}
+      if(s&&s.nodeType===1&&/^(SUP|A)$/.test(s.tagName)&&s.textContent.split(/\D+/).indexOf(String(seen[a.href]))>=0)return;
+      add(a,el('sup','pv-n',seen[a.href]));});
+    if(!more.length)return;
+    var box=el('div','pv-links'),ol=el('ol');box.appendChild(el('p','','Links in the text'));
+    more.forEach(function(u){var li=el('li');li.appendChild(el('b','',seen[u]));li.appendChild(document.createTextNode(plain(u)));ol.appendChild(li);});
+    box.appendChild(ol);add(document.body,box);
+  }
+  function home(){var c=document.querySelector('link[rel=canonical]');return c?c.href:location.href.split('#')[0];}
+  /* 4. A part that needs a screen gets one line with the address of the live version: data-live lists those parts.
+        A list of links, such as the home page, prints each address in its place: data-addr */
+  function live(){
+    function each(sel,words){if(sel)all(sel,function(x){
+      var to=x.tagName==='A'?x.href:home()+(x.id?'#'+x.id:'');add(x,el('span','pv-live',words+plain(to)));});}
+    each(SET.live,'Try it at ');each(SET.addr,'');
+  }
+  /* A sentence that tells the reader to press something is left off the paper: data-cut, with | between the sentences */
+  function cut0(){
+    if(!SET.cut)return;var w=document.createTreeWalker(document.body,4),n,L=SET.cut.split('|');
+    while((n=w.nextNode()))L.forEach(function(s){var i=n.data.indexOf(s);if(i<0||/^(SCRIPT|STYLE)$/.test(n.parentNode.tagName))return;
+      var was=n.data,k=n;undo.push(function(){k.data=was;});n.data=was.slice(0,i)+was.slice(i+s.length);});
+  }
+  /* 5. The title block at the top and the block at the end */
+  function frame(){
+    var m=el('div','pv-mast'),e=el('div','pv-end'),d=el('div'),M='January February March April May June July August September October November December'.split(' '),x='',s;
+    if(document.getElementById('am-logo')){m.innerHTML='<svg viewBox="0 0 2203 276" aria-hidden="true"><use href="#am-logo"/></svg>';}else m.appendChild(el('span','','Artificial Minds'));
+    all('script[type="application/ld+json"]',function(j){var r=/"datePublished":\s*"(20\d\d)-(\d\d)/g,q;while((q=r.exec(j.textContent)))x=M[q[2]-1]+' '+q[1];});
+    m.appendChild(el('span','',x));
+    s=document.querySelector(SET.top||'.nothing')||document.body.firstChild;add(s.parentNode,m,s);
+    d.appendChild(el('p','pv-addr',plain(home())));
+    d.appendChild(el('p','','Printed '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})));
+    if(document.querySelector('link[rel=license]'))d.appendChild(el('p','','By Pundir. Free to share under CC BY 4.0.'));
+    e.appendChild(d);links();add(document.body,e);
+  }
+  /* 6. Pictures. Safari prints a page the moment it is asked to, and a picture it has not fetched prints as a hole. So four
+        seconds after the page has loaded (a second and a half in the gallery), when the browser is idle, the pictures that were waiting for a scroll are fetched, three
+        at a time and at low priority. The fetch stands still while the reader scrolls, taps or types, and goes on when the page has
+        been quiet for a second and a half. It does not run on a slow line or for a reader who saves data, and data-still turns it off. */
+  function mine(i){return !i.closest('.am-band,#am-mini,.sp,[popover],.cr');}
+  function ready(i){return kept.some(function(p){return p[0]===i&&p[1].complete&&p[1].naturalWidth;});}
+  function swap(){kept.forEach(function(p){var i=p[0],k=p[1];if(i.complete||!ready(i)||!i.parentNode)return;
+    ['class','alt','style'].forEach(function(n){if(i.hasAttribute(n))k.setAttribute(n,i.getAttribute(n));});
+    i.parentNode.insertBefore(k,i);var par=i.parentNode;i.remove();undo.push(function(){par.insertBefore(i,k);k.remove();});});}
+  /* data-small: the gallery. A sheet needs the smallest file of each picture, so that one is fetched, never the file the screen would take */
+  var SMALL=SET.small!==undefined,going=false;
+  function small(i){var w=0,u=i.src;(i.srcset||'').split(/,\s+/).forEach(function(s){var p=s.trim().split(/\s+/),n=parseFloat(p[1]);if(n&&(!w||n<w)){w=n;u=p[0];}});return u;}
+  function grab(i,done){fetch(SMALL?small(i):i.src,{priority:'low'}).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){
+    var k=new Image();k.onload=k.onerror=done;k.src=URL.createObjectURL(b);kept.push([i,k]);}).catch(done);}
+  function late(){return [].filter.call(document.images,function(i){
+    if(ready(i))return false;
+    if(!SMALL&&i.loading==='lazy'&&mine(i))i.loading='eager';
+    return !i.complete&&mine(i);});}
+  function ahead(){
+    var c=navigator.connection;if(SET.still!==undefined||(c&&(c.saveData||(c.effectiveType&&c.effectiveType!=='4g'))))return;
+    var q=[].filter.call(document.images,function(i){return i.loading==='lazy'&&!i.complete&&mine(i);}),busy=0,
+      EV=['scroll','wheel','touchmove','pointerdown','keydown'],opt={passive:true,capture:true};
+    function stir(){busy=Date.now();}
+    function stop(){EV.forEach(function(k){removeEventListener(k,stir,opt);});}
+    function next(){
+      if(!q.length)return stop();
+      if(Date.now()-busy<1500)return void setTimeout(next,500);
+      var i=q.shift();if(i.complete||i.loading!=='lazy'||ready(i))return next();
+      if(!SMALL&&i.getAttribute('width')&&i.getAttribute('height')){i.addEventListener('load',next,{once:true});i.addEventListener('error',next,{once:true});
+        i.fetchPriority='low';i.loading='eager';return;}
+      /* a picture with no size of its own could push the page about. A copy is fetched beside the page and kept in memory, and
+         takes the picture's place when the reader prints. The copy has its own address, because a browser puts a picture it has
+         on every lazy picture with the same address */
+      grab(i,next);}
+    EV.forEach(function(k){addEventListener(k,stir,opt);});next();next();next();}
+  function idle(){setTimeout(function(){(window.requestIdleCallback||function(f){setTimeout(f,300);})(function(){safe(ahead);},{timeout:1500});},SMALL?1500:4000);}
+  if(document.readyState==='complete')idle();else addEventListener('load',idle);
+  /* A reader who prints in the first seconds: Command+P waits for the last pictures, four seconds at most, and eight in the gallery. The menu bar cannot be
+     held, so there Safari closes up the space of a picture that is still on its way. Chrome waits too, for about two seconds. */
+  function print(){
+    if(going)return;going=true;
+    var wait=late().map(function(i){return new Promise(function(ok){if(SMALL)return grab(i,ok);i.addEventListener('load',ok);i.addEventListener('error',ok);});});
+    Promise.race([Promise.all(wait),new Promise(function(ok){setTimeout(ok,SMALL?8000:4000);})]).then(function(){going=false;window.print();});
+  }
+  var SAFARI=window.CSS&&CSS.supports('-webkit-nbsp-mode','space');
+  /* data-whole: the parts that go with their picture. In the gallery a picture that is not here yet is left out with its title and its
+     label. This is settled before the sheets are laid out, so a picture that comes in later changes nothing */
+  function whole(){if(SET.whole)all(SET.whole,function(x){
+    if([].some.call(x.querySelectorAll('img'),function(i){return !i.complete||!i.naturalWidth;}))mark(x,'pv-gone');});}
+  /* In Chrome and Firefox a picture still on its way keeps no space of its own: it prints at its own shape if it arrives in time,
+     and closes up if it does not. Either way there is no hole. */
+  function loose(){[].forEach.call(document.images,function(i){
+    if(i.complete||!mine(i))return;
+    if(SAFARI)return mark(i,'pv-missing');
+    ['width','height'].forEach(function(k){if(i.hasAttribute(k)){hold(i,k);i.removeAttribute(k);}});
+    if(i.alt){hold(i,'alt');i.alt='';}});}
+  /* 7. A responsive picture would be chosen again for the width of a sheet, and the new file would arrive too late.
+        So each picture keeps the file it already shows. */
+  function pin(){[].forEach.call(document.images,function(i){
+    var u=i.currentSrc;if(!u||!i.complete||!mine(i))return;
+    var p=i.closest('picture');
+    if(!i.srcset&&!(p&&p.querySelector('source')))return;
+    if(p)all('source',function(s){hold(s,'srcset');s.removeAttribute('srcset');},p);
+    ['src','sizes','srcset'].forEach(function(k){hold(i,k);});
+    i.removeAttribute('srcset');i.removeAttribute('sizes');i.src=u;});}
+  addEventListener('keydown',function(e){safe(function(){
+    if((e.metaKey||e.ctrlKey)&&!e.shiftKey&&!e.altKey&&(e.key==='p'||e.key==='P')&&late().length){e.preventDefault();print();}});});
+  /* 8. Every page has a finished state for a reader with scripts off: each answer shown, each picture in place. Paper gets
+        that state. */
+  function still(){
+    if(root.classList.contains('js')){hold(root,'class');root.classList.remove('js');}
+    all('details',function(x){if(!x.open&&mine(x)){hold(x,'open');x.open=true;}});}
+  /* 9. Composing the sheets. A figure that does not fit at the foot of a sheet moves to the next one and leaves a hole. A person
+        laying out a book would let the text run on, or draw the figure a little smaller. compose() does that. It lays the page out
+        once with the print rules, works out where the sheets will end, and for each hole it looks for the cheapest cure: the figure
+        up to a fifth smaller, the figure in front of a few paragraphs of its own section, or the figure after the next few. A
+        paragraph that ends in a colon, or that speaks of something above or below, stays where it is. Nothing here forces a sheet
+        to end, so a wrong guess about the paper costs nothing but a hole. afterprint puts it all back. */
+  function swapMedia(list){ /* print rules on, screen rules off, and the same call again turns them back */
+    for(var i=0;i<list.length;i++){var r=list[i];
+      if(r.media&&r.cssRules&&/print|screen/.test(r.media.mediaText))
+        r.media.mediaText=r.media.mediaText.replace(/print|screen/g,function(w){return w==='print'?'screen':'print';});
+      if(r.cssRules&&r.cssRules.length)swapMedia(r.cssRules);}}
+  function swapAll(){[].forEach.call(document.styleSheets,function(s){try{swapMedia(s.cssRules);}catch(e){}});}
+  function sheetHeight(){ /* pixels of text on the first sheet and on the others. Letter in the Americas, A4 elsewhere */
+    var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+    var mm=(/^America\/|^US\/|^Canada\/|Honolulu/.test(z)&&!/Sao_Paulo|Argentina|Buenos/.test(z))?279.4:297;
+    var h=SAFARI?[(mm-12.7)/.28222,(mm-12.7)/.28222]:[(mm-36)*96/25.4-.5,(mm-44)*96/25.4-.5];
+    h.wide=SAFARI?((mm>290?210:215.9)-12.7)/.28222:((mm>290?210:215.9)-12)*96/25.4;return h;}   /* a few pixels spare, so a sheet that is full here is not too full in print */
+  var HEAD=/^(H[1-6]|SUMMARY)$/;
+  function atoms(){ /* the stretches of the page that no sheet may end inside */
+    var out=[],top=scrollY;out.brk=[];
+    function put(el,a,b,head){if(b-a>1)out.push({el:el,a:a+top,b:b+top,head:head});}
+    (function walk(p){
+      [].forEach.call(p.children,function(e){
+        if(/^(SCRIPT|STYLE|TEMPLATE|BR)$/.test(e.tagName))return;
+        var c=getComputedStyle(e);if(c.display==='none'||c.position==='absolute'||c.position==='fixed'||c.display==='contents')return;
+        var r=e.getBoundingClientRect();if(r.height<1)return;
+        if(c.breakBefore==='page')out.brk.push(r.top+top);if(c.breakAfter==='page')out.brk.push(r.bottom+top+1);
+        var head=HEAD.test(e.tagName)||/avoid/.test(c.breakAfter);
+        if(head&&!e.querySelector('p,h1,h2,h3'))return put(e,r.top,r.bottom-parseFloat(c.paddingBottom),1);
+        if(e.matches('.pv-beside')){var s=e.querySelector('.spot').getBoundingClientRect();return put(e,r.top,Math.max(r.bottom,s.bottom));}
+        if(/avoid/.test(c.breakInside)||/^(IMG|svg|CANVAS|PICTURE|TR)$/i.test(e.tagName)||/inline/.test(c.display))return put(e,r.top,r.bottom,head);
+        if([].some.call(e.childNodes,function(n){return n.nodeType===3&&n.data.trim();})){
+          var pt=parseFloat(c.paddingTop),pb=parseFloat(c.paddingBottom),h=r.height-pt-pb,l=parseFloat(c.lineHeight)||20,n=Math.round(h/l),y=r.top+pt;
+          if(n<6)return put(e,r.top,r.bottom,head);
+          put(e,r.top,y+3*l);for(var i=3;i<n-3;i++)put(e,y+i*l,y+(i+1)*l);put(e,y+(n-3)*l,r.bottom);return;}
+        if(+c.columnCount>1||(c.columnWidth!=='auto'&&c.columnWidth)){for(var z=r.top;z<r.bottom;z+=18)put(e,z,Math.min(z+18,r.bottom));return;}   /* newspaper columns can end anywhere */
+        var was=out.length;walk(e);if(/avoid/.test(c.breakAfter)&&out.length>was)out[out.length-1].head=1;});
+    })(document.body);
+    out.sort(function(x,y){return x.a-y.a;});
+    for(var i=out.length-2;i>=0;i--)if(out[i].head){out[i].b=Math.max(out[i].b,out[i+1].b);}
+    return out;
+  }
+  function cut(A,y0,H){ /* where the sheet that starts at y0 ends, and which piece did not fit */
+    var lim=y0+H,s=null,el=null,i,again=true;
+    for(i=0;i<A.length;i++)if(A[i].a>y0+1&&A[i].b>lim+.5){s=A[i].a;el=A[i];break;}
+    for(i=0;i<A.brk.length;i++)if(A.brk[i]>y0+1&&(s===null||A.brk[i]<=s)&&A.brk[i]<=lim+1)return {next:A.brk[i],hole:0,el:document.body,over:0};   /* a sheet the page itself ends */
+    if(s===null)return null;
+    while(again){again=false;for(i=0;i<A.length;i++)if(A[i].a>y0+1&&A[i].a<s-.5&&A[i].b>s+4){s=A[i].a;el=A[i];again=true;}}
+    var foot=y0;for(i=0;i<A.length;i++)if(A[i].b<=s+.5)foot=Math.max(foot,A[i].b);
+    return {next:Math.min(s,lim),hole:lim-foot,el:el.el,over:el.b-lim};
+  }
+  function shrink(f,k){[].forEach.call(f.children,function(c){
+    if(/^(FIGCAPTION|P|H\d)$/.test(c.tagName)||!c.offsetWidth)return;var w=c.getBoundingClientRect().width;hold(c,'style');
+    /* a box keeps the width of the column and what is inside gets smaller, in the middle. A table fills the box */
+    var cs=getComputedStyle(c),box=parseFloat(cs.borderLeftWidth)>0||c.matches('table')||c.querySelector('table'),tab=c.matches('table')||c.querySelector('table'),pad=(w/k-w)/2;
+    /* the width is a share of the column, because this window does not know the sheet: A4 is 6mm narrower than Letter */
+    var share=w/(c.parentNode.getBoundingClientRect().width||w)*100;
+    c.style.boxSizing='border-box';c.style.setProperty('width',Math.min(100,box?share:share*k)+'%','important');c.style.setProperty('max-width','none','important');c.style.zoom=k;
+    if(box&&!tab){c.style.setProperty('padding-left',parseFloat(cs.paddingLeft)+pad+'px','important');c.style.setProperty('padding-right',parseFloat(cs.paddingRight)+pad+'px','important');}
+    if(!box)c.style.marginLeft=c.style.marginRight='auto';});}
+  function move(n,parent,ref){var p=n.parentNode,s=n.nextSibling;undo.push(function(){p.insertBefore(n,s);});parent.insertBefore(n,ref);}
+  /* what a figure may trade places with: a plain paragraph, a word note, or a small drawing's paragraph */
+  function passable(p){
+    if(!p||p.pvDone)return false;if(p.matches('.gloss'))return true;
+    return p.tagName==='P'&&!/drop|lede|src|label|mail|co-|thing/.test(p.className)&&!/:\s*$/.test(p.textContent)&&!/\b(above|below|this (figure|picture|chart|drawing))\b/i.test(p.textContent);}
+  function span(a,b){return b.getBoundingClientRect().bottom-a.getBoundingClientRect().top;}
+  function fix(c,y0,H){
+    var f=c.el,offers=[],most=c.hole/H*100-2,lim=y0+H;if(!f.closest)return [];
+    var here=[].filter.call(document.querySelectorAll('figure'),function(g){var q=g.getBoundingClientRect(),t0=q.top+scrollY;return !g.pvDone&&!g.closest('.closer,.netside,.who,header,.hero')&&!g.querySelector('.closer')&&q.height>150&&t0>y0-1&&t0+q.height<c.next;});
+    function offer(cost,go,g){if(cost<most)offers.push({f:g||f,cost:cost,go:go});}
+    /* a figure already on this sheet gives up a little of its height, so that the next piece fits as well */
+    here.forEach(function(g){var cp=g.querySelector('figcaption'),ink=g.getBoundingClientRect().height-(cp?cp.offsetHeight+10:0);
+      [.96,.92,.88,.84,.8].forEach(function(k){if(ink*(1-k)>=c.over+4)offer((1-k)*60+4,function(){shrink(g,k);},g);});});
+    f=f.closest('.clip-sheetwrap')||f.closest('figure,.closer,.fwrow,.cards')||f;
+    /* a chapter whose facts card would not fit under its title: the first sections start here, and the card comes after them */
+    var card=f.closest('.leaf');card=card&&f.matches('.chap-num,.netside')&&card.querySelector(':scope>.netside');
+    if(card&&!card.pvDone){var s=card,sum=card.previousElementSibling.getBoundingClientRect().bottom-f.getBoundingClientRect().top;
+      for(var v=1;v<4;v++){var a1=s.nextElementSibling,b1=a1&&a1.nextElementSibling;if(!b1||!b1.matches('.col'))break;sum+=span(a1,b1)+30;s=b1;
+        (function(to,g,w){offer(Math.max(0,c.hole-g)/H*100+5+w*2,function(){move(card,to.parentNode,to.nextSibling);},card);})(s,sum,v);}}
+    /* a table that would leave a third of the sheet empty may run on, with three rows or more on either side of the cut */
+    var big=c.hole>.3*H,sib=HEAD.test(f.tagName)&&f.nextElementSibling,T=[f,sib].map(function(x){return x?x.matches('table')?x:x.querySelector('table'):null;}).filter(Boolean)[0];
+    if(big&&!f.pvDone&&T&&T.rows.length>6)offer(14,function(){mark(f.contains(T)?f:sib,'pv-cut');var R=T.rows,n=R.length;[0,1,2,n-3,n-2].concat(T.tHead?[3]:[]).forEach(function(i){mark(R[i],'pv-keep');});});
+    /* a word note may stand at the foot of the sheet, with its paragraph overleaf, when a third of the sheet would be empty */
+    if(big)all('.col .gloss:not(.pv-loose)',function(g){var q=g.getBoundingClientRect();if(q.bottom+scrollY<lim&&q.top+scrollY>=lim-c.hole-2)offer(12,function(){mark(g,'pv-loose');},g);});
+    if(f.pvDone||!f.matches('figure,.closer,.scene,.fwrow,.cards,.clip-sheetwrap'))return offers.sort(function(a,b){return a.cost-b.cost;}).slice(0,14);
+    var r=f.getBoundingClientRect(),fh=r.height,cap=f.querySelector('figcaption'),ch=cap&&cap.offsetWidth>f.offsetWidth*.6?cap.offsetHeight+10:0,
+      avail=lim-(r.top+scrollY)-10,sizes=f.matches('figure,.clip-sheetwrap')&&!f.querySelector('.closer')?[1,.96,.92,.88,.84,.8,.77].concat(big?[.72,.67,.62]:[]):[1],inCol=f.parentNode.matches('.col');
+    function spill(g){return g>c.hole&&g-c.hole+fh+50>H?60:0;}                /* it would not fit on the next sheet either */
+    function tall(k){return ch+(fh-ch)*k;}
+    function scaled(k,go){return function(){if(k<1)shrink(f,k);if(go)go();};}
+    sizes.forEach(function(k){
+      var pen=(1-k)*60,p,i,got;
+      if(tall(k)<=avail)offer(pen,scaled(k));                                   /* smaller, in its place */
+      if(inCol){
+        for(p=f.previousElementSibling,i=1;passable(p)&&i<7&&p.getBoundingClientRect().top+scrollY>y0-1;p=p.previousElementSibling,i++){
+          var q=p.previousElementSibling;if(!q||q.matches('.gloss')||HEAD.test(q.tagName))continue;   /* a word note stays with its paragraph, and text comes first under a heading */
+          got=r.top-p.getBoundingClientRect().top;
+          if(tall(k)<=avail+got)(function(at){offer(pen+4+i*2,scaled(k,function(){move(f,at.parentNode,at);}));})(p);}   /* before its paragraphs */
+      }
+    });
+    /* a figure that is a whole section by itself goes in front of the last paragraphs before it, in the same chapter */
+    var sec=f.closest('.section.leaf'),pre=sec&&sec.previousElementSibling;
+    if(inCol&&!f.previousElementSibling&&!f.nextElementSibling&&pre&&pre.matches('.section.leaf')){
+      var run=[],step=0;for(var bk=0;bk<3&&pre&&pre.matches('.section.leaf');bk++,pre=pre.previousElementSibling)
+        run=run.concat([].slice.call(pre.querySelectorAll(':scope>.col>*,:scope>h3.shoulder')).reverse());
+      for(var ri=0;ri<run.length&&step<6;ri++){var e1=run[ri],up=run[ri+1],top1=e1.getBoundingClientRect().top;
+        if(top1+scrollY<y0||!up||!(passable(e1)||HEAD.test(e1.tagName)))break;
+        step++;if(HEAD.test(up.tagName)||up.matches('.gloss')||/:\s*$/.test(up.textContent))continue;
+        sizes.forEach(function(k){if(tall(k)<=avail+r.top-top1)(function(at){offer((1-k)*60+6+step*2,scaled(k,function(){move(f,at.parentNode,at.nextSibling);}));})(up);});}}
+    var led=f.previousElementSibling&&/:\s*$/.test(f.previousElementSibling.textContent);   /* a line that ends in a colon keeps its figure, unless the hole would be very large */
+    if(inCol)for(var p=f.nextElementSibling,i=1;passable(p)&&i<7;p=p.nextElementSibling,i++){
+      if(p.matches('.gloss'))continue;
+      (function(at,g){offer(Math.max(0,c.hole-g)/H*100+5+i*2+(led?15:0)+spill(g),function(){move(f,at.parentNode,at.nextSibling);});})(p,span(f.nextElementSibling,p)+14);}
+    /* a wide figure between two runs of text goes into the next run */
+    var nx=f.nextElementSibling;
+    if(!inCol&&nx&&nx.matches('.col'))for(var p2=nx.firstElementChild,j=1;passable(p2)&&j<7;p2=p2.nextElementSibling,j++)
+      (function(at,g){offer(Math.max(0,c.hole-g)/H*100+5+j*2+spill(g),function(){mark(f,'pv-w');move(f,at.parentNode,at.nextSibling);});})(p2,span(nx,p2)+14);
+    /* the last piece of a short section waits until the next short section of the same chapter has ended */
+    var col=f.parentNode,h=col.nextElementSibling,n2=h&&h.nextElementSibling,sum2=0,m=1;
+    if(inCol&&!f.nextElementSibling&&f.previousElementSibling)while(h&&n2&&h.matches('h3.shoulder')&&n2.matches('.col')&&[].every.call(n2.children,function(x){return passable(x)||x.matches('.who');})){
+      sum2+=span(h,n2)+20;if(sum2>c.hole+4)break;
+      (function(to,g){offer((c.hole-g)/H*100+4,function(){move(f,to,null);});})(n2,sum2);h=n2.nextElementSibling;n2=h&&h.nextElementSibling;m++;}
+    /* a box of small cards as tall as a sheet may split between two rows of cards */
+    if(f.matches('.closer.wide'))offer(c.hole/H*50,function(){mark(f,'pv-tall');});
+    return offers.sort(function(a,b){return a.cost-b.cost;}).slice(0,14);
+  }
+  function compose(){
+    var at=[scrollX,scrollY],H=sheetHeight(),log=[],bs=document.body.getAttribute('style');
+    swapAll();
+    document.body.style.setProperty('width',H.wide+'px','important');   /* the column is as wide as the sheet allows, and here there is a window in place of a sheet */
+    try{
+      /* a folded appendix pulls itself up with a margin in its own style */
+      document.querySelectorAll('.apx2-flat').forEach(function(x){hold(x,'style');x.style.setProperty('margin-top','1.6rem','important');});
+      /* a small drawing goes inside the paragraph it stands beside, so the two can never part */
+      document.querySelectorAll('.col>.spot').forEach(function(s){
+        var p=s.nextElementSibling;while(p&&p.matches('.gloss,.spot'))p=p.nextElementSibling;
+        if(s.matches('.face,.trio')||!p||p.tagName!=='P'||p.querySelector('.spot')){mark(s,'pv-alone');return;}
+        move(s,p,/drop/.test(p.className)?p.firstChild.nextSibling:p.firstChild);   /* after a drop cap, because Safari looks for the first letter first */
+        mark(p,'pv-beside');if(!passable(p.nextElementSibling)||p.nextElementSibling.matches('.gloss'))mark(p,'pv-holds');});
+      document.querySelectorAll('figure,.closer,.card').forEach(function(f){if(f.offsetHeight>H[1]*.98)mark(f,'pv-tall');});
+      all('table,dl,.tbox,.figbox,.pcard,.sgrid,.paper,.notebox,.panel,.grail',function(f){if(f.rows&&f.rows.length>10&&!f.closest('figure,.tbox,.closer,.figbox'))return;if(f.offsetHeight>30&&f.offsetHeight<H[1]*(f.tagName==='DL'?.5:.98))mark(f,'pv-whole');});
+      /* a table of more than ten rows in an appendix may run on. A longer table keeps its header, and three rows on either side of a cut unless its rows are very tall */
+      all('table',function(t){var R=t.rows,n=R.length,k=n>7&&!t.matches('.pv-whole')&&span(R[0],R[3])<H[1]*.26;
+        if(n>1&&!t.tHead&&!R[0].querySelector('td'))mark(R[0],'pv-keep');
+        if(k)[t.tHead?1:0,t.tHead?2:1,n-3,n-2].forEach(function(i){mark(R[i],'pv-keep');});});
+      /* a paragraph of five lines or fewer never splits */
+      document.querySelectorAll('.col p,.col li').forEach(function(q){var l=parseFloat(getComputedStyle(q).lineHeight)||20;if(q.offsetHeight&&q.offsetHeight<l*5.6)mark(q,'pv-short');});
+      document.querySelectorAll('.col>p').forEach(function(q){var x=q.nextElementSibling;if(x&&!x.matches('figure')&&/:\s*[\d,]*$/.test(q.textContent))mark(q,'pv-lead');});
+      /* how bad a sheet and the one after it look: big holes count for much more than small ones */
+      /* and the same for a sheet a line and a half shorter: a piece that fits by a hair here may miss on paper and leave a hole */
+      function pain(S,q,y0,h){var w=cut(S,q.next,H[1]),l=cut(S,y0,h-36),u=100/H[1];return Math.pow(q.hole*u,2)+(w?Math.pow(w.hole*u,2):0)+(l?Math.pow(Math.max(0,l.hole*u-20),2)*.7:0);}
+      var A=atoms(),y=A.length?A[0].a:0,n=0,tries=0,c;
+      while((c=cut(A,y,H[n?1:0]))&&n<200){
+        var near=cut(A,y,H[n?1:0]-36),risk=near&&near.hole>H[1]*.33&&near.hole>c.hole+H[1]*.1;
+        if((c.hole>H[1]*.11||risk)&&tries<4){
+          /* try each cure, look at this sheet and the next one, take the cure back, and keep the best */
+          var hs=H[n?1:0],best=null,least=pain(A,c,y,hs)*.9,B,d;tries++;
+          (risk?fix(near,y,hs-36):fix(c,y,hs)).forEach(function(o){var mark=undo.length;o.go();B=atoms();d=cut(B,y,hs);
+            var p=d?pain(B,d,y,hs)+o.cost*6:o.cost*6;if(p<least){least=p;best=o;}
+            while(undo.length>mark)undo.pop()();});
+          if(best){best.go();A=atoms();best.f.pvDone=1;(function(f){undo.push(function(){delete f.pvDone;});})(best.f);continue;}
+        }
+        log.push(Math.round(100*c.hole/H[1]));tries=0;y=c.next;n++;}
+      if(n&&A.length&&A.reduce(function(m,x){return Math.max(m,x.b);},0)-y<H[1]*.27){
+        var m0=undo.length;mark(root,'pv-tight');var T=atoms(),ty=T[0].a,tn=0,tc;while((tc=cut(T,ty,H[tn?1:0]))&&tn<200){ty=tc.next;tn++;}
+        if(tn>=n)while(undo.length>m0)undo.pop()();}   /* it did not save a sheet */
+      if(SAFARI)document.querySelectorAll('.col>h2,.col>h3,.leaf>h3').forEach(function(h){ /* Safari: room for the whole figure under a heading */
+        var x=h.nextElementSibling;if(x&&x.matches('.col'))x=x.firstElementChild;
+        if(x&&/avoid/.test(getComputedStyle(x).breakInside)&&x.offsetHeight>60&&x.offsetHeight<H[1]*.8){var e=x.offsetHeight+20,mb=parseFloat(getComputedStyle(h).marginBottom),pb=parseFloat(getComputedStyle(h).paddingBottom);
+          hold(h,'style');h.style.setProperty('padding-bottom',e+'px','important');h.style.setProperty('margin-bottom',(mb+pb-e)+'px','important');}});
+    }finally{if(bs===null)document.body.removeAttribute('style');else document.body.setAttribute('style',bs);swapAll();try{scrollTo({left:at[0],top:at[1],behavior:'instant'});}catch(e){scrollTo(at[0],at[1]);}}
+    root.pvHoles=log;   /* the empty share of each sheet, for testing */
+  }
+  function before(){
+    if(undo.length)return;
+    hush();
+    var x=scrollX,y=scrollY;   /* the first note is the last to be undone: the reader is back where they were, also once the page has settled */
+    undo.push(function(){function back(){if(scrollX!==x||scrollY!==y)scrollTo({left:x,top:y,behavior:'instant'});}back();setTimeout(back,60);});
+    safe(swap);safe(late);safe(whole);safe(still);safe(pin);safe(cut0);safe(live);safe(frame);
+    [].forEach.call(document.styleSheets,function(s){safe(function(){deskRules(s.cssRules);});});
+    safe(compose);safe(loose);
+  }
+  function after(){while(undo.length)safe(undo.pop());}
+  addEventListener('beforeprint',before);addEventListener('afterprint',after);
+})();
+</script>
+<!-- print-view end --></body>
 </html>

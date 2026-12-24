@@ -132,6 +132,7 @@ final class DeepPageAssetsTests: XCTestCase {
              ["s.css", "t.css"]),
             ("<div style=\"background-image:url( 'bg.webp' )\"></div><style>.x{background:URL(\"/u.png\")}</style>", ["a/bg.webp", "u.png"]),
             ("<div data-full=\"/big.webp\" data-layers='/l.webp'></div>", ["big.webp", "l.webp"]),
+            ("<span class=\"dg\" data-full=\"45000000\">45 million</span>", []),
             ("<img src=\"my pic.webp\">", ["a/my%20pic.webp"]),
             ("<img src=\"https://www.artificial-minds.org/w.webp\">", ["https://www.artificial-minds.org/w.webp"]),
             ("<img src=\"amsite://artificial-minds.org/m.webp\">", ["m.webp"]),

@@ -1104,3 +1104,34 @@ stems of `Starter/search-index.json`, the Still Point page and introduction, and
 other bundled pages are still those of site commit 7ccaaff, so `Starter/search-index.json` is not the site's file byte
 for byte until the next full refresh. `tools/bundle-files.py` leaves files behind that its manifest no longer names;
 delete them after a swap.
+
+## The pages of 23 December 2026 (site commit f03c21b)
+
+A full refresh in the order above: every bundled page and file and the search index are the site's, byte for byte.
+- The site's pages now use `body::before` for the white paper behind them. `Contract/reader.css` made the room under the
+  app's bar with the same `body::before`, so every essay would have begun behind the bar. The room is padding on `html` now,
+  and `reader.js` (`postHead`) reads it there. `layout-widths` and three screen tests in `ReadingTests` watch the titles; two of them, over every essay, belong to the full run.
+- The essay on feeling draws its Figures 1 to 5 as SVG (`svg.ff`) and sizes their lettering by a width of their own.
+  `reader.css` keeps that width at a larger text size; `layout-widths` compares the lettering with the caption.
+- When a picture's words change on the site, `tools/gallery-from-site.py` stops. Copy the words from `data.js` into the
+  picture's record in `Starter/app.json` after `bundle-pages.py` has ended, since that tool writes the file too.
+- `Website/apple-app-site-association` is the site's own copy now.
+- `link-drift` still lists the menu drawings, on purpose: the app asks for them by the piece's id, the site names them by number.
+- `Testing/bad-gallery/server.py` is the test site of `GalleryFailureTests`.
+
+## The pages of 24 December 2026 (site commit 9e15eb2)
+
+A full refresh in the order above, with `reading-minutes.py`. Every page's HTML changed, no picture did.
+- An article's last line has the words "Artificial Minds" in type where the site had its drawn logo (`svg.am-mark`, gone).
+  The app shows them now: `chromeJS` in `SiteWebView.swift` leaves them, and `ReaderView` takes any link to the site's front
+  page Home as the logo in the bar does.
+- A number that opens into its digits holds them in `data-full`, which the bundling tools and `check_bundle.py` took for a
+  picture's address, and so did `PageAssets`, which would have asked the site for two files that do not exist. They pass
+  over a value of digits alone.
+- The site's script colours the page pink during a pull past its ends. The page can colour only itself and the app's web
+  view is not opaque, so the app gives the room past the ends the same pink (`pastTheEnd`), and white at all other times. A
+  selection takes the web view's tint, the site's red: WebKit on iOS draws it without the page's `::selection`.
+- Words selected in an article lost their selection, and the system's menu with Copy, within half a second: `KeyCatcher`
+  took the keys back from the page. It leaves them there now while words are selected.
+- `reader.js` tells the app when the reader goes more than one screen down (`far`), and the Menu offers Top of page there alone.
+- `bundle-pages.py` needs Playwright's WebKit. Where it lies elsewhere, set `PLAYWRIGHT_BROWSERS_PATH`.

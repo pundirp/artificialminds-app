@@ -93,7 +93,7 @@ final class AppModel {
     /// another covers it, and when Back uncovers it. A page tells it by itself that it has opened (ReaderView).
     private func readerMoved(from old: [ReaderTarget]) {
         guard old.last != readerPath.last else { return }
-        if let gone = old.last { places.closed(atLine: gone.fragment != nil) }
+        if let gone = old.last { places.closed(atLine: gone.fragment != nil, covered: readerPath.count > old.count) }
         if readerPath.count < old.count, let id = readerPath.last?.pieceID, let p = piece(id) { places.opened(p) }
         if !old.isEmpty { saveState() }
     }
@@ -126,6 +126,8 @@ final class AppModel {
     private func hostNewCover() {
         if !coverUp { coversOverSearch = showSearch && !showSettings && Self.searchHostsCovers }
     }
+    /// The Gallery stands more than one screen down (GalleryView notes it as it scrolls, ReadingBar reads it as the Menu opens).
+    @ObservationIgnored var galleryFarDown = false
     /// Paper over the tabs between a sheet going and a screen coming (R2-a-02).
     var curtain = false
     var showSettings = false

@@ -6,6 +6,7 @@ final class ReadingTests: FingerCase {
     func testAnEssayCanBeReadToItsEnd() {
         launch()
         openEssay(.finch)
+        XCTAssertGreaterThanOrEqual(roomOverTheTitle(Essay.finch.title), 0, "the title begins behind the bar")
         let end = app.webViews.staticTexts["Continue reading"].firstMatch
         appears(end, "the end of the essay, somewhere down the page")
         let part = pagePart, room = readable, far = end.frame.minY
@@ -28,6 +29,37 @@ final class ReadingTests: FingerCase {
         drag(-0.6 * room.height)
         let next = pageItems().filter { $0.type == .link && $0.frame.minY > end.frame.minY && room.contains($0.middle) }
         XCTAssertFalse(next.isEmpty, "links to other essays stand on the screen under Continue reading")
+    }
+
+    /// The words "Artificial Minds" at an essay's end stand beside "Share this article", with room for a finger, and go Home as
+    /// the logo does: with every card closed.
+    func testTheWordsAtTheFootGoHome() {
+        launch()
+        let essay = Essay.likelyStory
+        let card = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'band-' AND label == %@", essay.title)).firstMatch
+        bring(card, "the card of \(essay.title)")
+        tap(card, "the card of \(essay.title)")
+        let read = app.buttons.matching(NSPredicate(format: "identifier == 'open-card-read' AND label CONTAINS %@", essay.title)).firstMatch
+        appears(read, "the open card's Read")
+        bring(read, "the open card's Read")
+        tap(read, "the open card's Read")
+        pageShown(essay)
+        goToChapter("summary")
+        let share = app.pageShare
+        bring(share, "Share this article at the essay's end")
+        // Its name for VoiceOver is the website's: "Artificial Minds, the main site".
+        let words = app.webViews.links.matching(NSPredicate(format: "label BEGINSWITH 'Artificial Minds'")).firstMatch
+        appears(words, "the words Artificial Minds at the essay's end")
+        let w = atRest(words), s = atRest(share)
+        say("the words \(w), Share \(s)")
+        XCTAssertEqual(w.midY, s.midY, accuracy: 3, "the words stand on the line of Share this article")
+        XCTAssertLessThan(w.maxX, s.minX, "the words stand at the left, Share at the right")
+        // The link's frame is that of its words. Its room is 44 points high: a finger near its upper edge reaches it too.
+        tapOver(words, up: 20, "the words Artificial Minds, near the upper edge of their room")
+        goes(app.readerLogo, "the essay, after a tap on the words")
+        XCTAssertTrue(tab("Home").isSelected, "Home is shown")
+        until("Home's first card is on the screen") { isInReach(any("band-1")) }
+        XCTAssertFalse(read.exists, "every card is closed")
     }
 
     /// The app is quit in the middle of an essay and comes back to the same essay at the same place, in the text size the
@@ -64,5 +96,51 @@ final class ReadingTests: FingerCase {
             let least = v.first as? Double ?? 0, most = v.count > 1 ? v[1] as? Double ?? .infinity : least
             XCTAssertLessThanOrEqual(most - least, 0.5, "\(name) moved by \(most - least) points with no finger on it")
         }
+    }
+
+    /// Every essay begins under the reader's bar, its title in sight. The site's pages of 23 December 2026 took the room
+    /// for the bar away, and the first 108 points of each lay behind it. These two belong to the
+    /// full run, since they take four minutes. In the gate the test above looks at one essay, and on every push
+    /// layout-widths looks at every page in WebKit.
+    func testEssaysBeginUnderTheBar() {
+        launch()
+        for essay in Essay.all.prefix(6) {
+            openEssay(essay)
+            XCTAssertGreaterThanOrEqual(roomOverTheTitle(essay.title), 0, "\(essay.title): the title begins behind the bar")
+            leaveTheReader()
+        }
+    }
+
+    /// The other essays, and the privacy policy by its row in Settings.
+    func testTheOtherPagesBeginUnderTheBar() {
+        launch()
+        for essay in Essay.all.dropFirst(6) {
+            openEssay(essay)
+            XCTAssertGreaterThanOrEqual(roomOverTheTitle(essay.title), 0, "\(essay.title): the title begins behind the bar")
+            leaveTheReader()
+        }
+        let list = openSettings(), row = buttons("Privacy policy").firstMatch
+        bring(row, "Privacy policy in Settings", in: list)
+        tap(row, "Privacy policy in Settings")
+        articleShown("the privacy policy, its page")
+        XCTAssertGreaterThanOrEqual(roomOverTheTitle("Privacy Policy"), 0, "the privacy policy: its title begins behind the bar")
+    }
+
+    /// How far under the bar's end the title of the open page begins. The title is the first of the page's words that
+    /// belong to it; a long one stands there in several lines.
+    private func roomOverTheTitle(_ title: String) -> CGFloat {
+        func plain(_ s: String) -> String { String(s.lowercased().unicodeScalars.filter { CharacterSet.alphanumerics.contains($0) }) }
+        var words: Seen?
+        until("\(title): its title is on the page") {
+            words = pageItems().filter { $0.type == .staticText && plain($0.label).count > 2 }.prefix(10)
+                .first { plain(title).contains(plain($0.label)) || plain($0.label).contains(plain(title)) }
+            return words != nil
+        }
+        guard let words else { return -1 }
+        let bar = app.readerLogo.frame.maxY
+        say("\(title): the bar ends at \(Int(bar)), the title begins at \(Int(words.frame.minY))")
+        XCTAssertTrue(isInReach(app.readerLogo), "\(title): the bar stands over a page at its top")
+        XCTAssertLessThan(words.frame.maxY, window.maxY, "\(title): the title is on the first screen")
+        return words.frame.minY - bar
     }
 }

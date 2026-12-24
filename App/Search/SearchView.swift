@@ -46,6 +46,8 @@ struct SearchContent: View {
     @State private var expanded = Set<String>()
     @State private var homeLine: String?
     @State private var fieldFocused = false
+    @State private var lens = LensGlance()
+    @State private var glances = 0
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.horizontalSizeClass) private var width
     @ScaledMetric(relativeTo: .body) private var fieldHeight: CGFloat = 44
@@ -99,6 +101,7 @@ struct SearchContent: View {
             .frame(maxWidth: .infinity)
             }
             .background(Theme.paper)
+            .roomForKeyboard()
             // Position and expanded groups belong to this query. Keep both on Back,
             // keyboard changes and later search passes for the same words.
             .onChange(of: query) {
@@ -110,6 +113,7 @@ struct SearchContent: View {
             .onChange(of: model.search.map(ObjectIdentifier.init)) {
                 let q = String(query.prefix(SearchCap.characters))
                 results = model.search?.searchForReader(q, pass: submitted ? .searchKey : .paused) ?? .empty
+                _ = lens.looks(after: results.status)       // the catalog changed, the reader did nothing
             }
             // As the website: a quick pass while typing, a fuller one after a 400 ms pause. Search runs the
             // fuller one at once, so it never takes away results already on the screen (B13).
@@ -125,12 +129,23 @@ struct SearchContent: View {
                     if results == .empty {
                         results = model.search?.searchForReader(q, pass: .searchKey) ?? .empty
                     }
+                    _ = lens.looks(after: results.status)
                     return
                 }
                 results = model.search?.searchForReader(q, pass: .typing) ?? .empty
+                if results.status == .tooShort { _ = lens.looks(after: .tooShort) }      // cleared: it starts anew
                 try? await Task.sleep(for: .milliseconds(400))
                 guard !Task.isCancelled, !submitted else { return }
                 results = model.search?.searchForReader(q, pass: .paused) ?? .empty
+                if lens.looks(after: results.status) { glances += 1 }
+            }
+            // VoiceOver says what was found a second and a half after the last letter, or after Search, so a slow
+            // typist does not hear a count at each letter. The fuller pass above is done by then.
+            .task(id: SpokenFor(query: query, submitted: submitted, ready: model.search != nil)) {
+                try? await Task.sleep(for: .milliseconds(1500))
+                // Search under an article is silent. The Menu's own search stands over that article and speaks.
+                guard !Task.isCancelled, homeLine == nil, readerDestination != nil || !model.coverIsOverSearch else { return }
+                Spoken.shared.say(SearchWords.spoken(results.status))
             }
             .task {
                 try? await Task.sleep(for: .milliseconds(350))
@@ -143,7 +158,11 @@ struct SearchContent: View {
         .background { KeyCatcher(escape: {
             if homeLine != nil { homeLine = nil } else { dismiss() }
         }).frame(width: 1, height: 1).accessibilityHidden(true) }   // Escape (B-19)
+        .modifier(SpokenTrace())
     }
+
+    /// What was found is said once for each of these.
+    private struct SpokenFor: Equatable { var query: String, submitted: Bool, ready: Bool }
 
     /// The title and Done, over the list and never on it, as Settings has them: on the folded Duo the system's bar slid
     /// away as the results scrolled, and Done with it (Duet's walk, item 14).
@@ -181,7 +200,7 @@ struct SearchContent: View {
         let count = SearchWords.count(status)
         let inside = typeSize < .xxLarge || (width == .regular && !typeSize.isAccessibilitySize)
         let box = HStack(spacing: 8) {
-            InkIcon("am-search", size: 20).foregroundStyle(Theme.grey).accessibilityHidden(true)
+            LensIcon(size: 20, plays: glances)
             // The app's own UIKit field: SwiftUI's TextField cannot turn off the keyboard's shortcuts bar, whose
             // AutoFill chip showed under the empty field on the iPad (blind B-26). Return runs the full search and puts
             // the keyboard away, so the results have the screen (B-24, a phone or an iPad on its side).
@@ -189,6 +208,7 @@ struct SearchContent: View {
                              label: SearchWords.label, onSubmit: {
                 submitted = true
                 results = model.search?.searchForReader(String(query.prefix(SearchCap.characters)), pass: .searchKey) ?? .empty
+                if lens.looks(after: results.status) { glances += 1 }
                 fieldFocused = false
             }, onEscape: { dismiss() })
             // A UIKit view takes all the height it is offered: the field is one line high, growing with the text size
@@ -312,6 +332,7 @@ struct SearchContent: View {
                 .frame(maxWidth: .infinity)
             }
             .background(Theme.paper)
+            .ignoresSafeArea(.keyboard)        // no field here (KeyboardRoom)
             .onAppear {
                 if let target { proxy.scrollTo(target, anchor: .center) }
             }

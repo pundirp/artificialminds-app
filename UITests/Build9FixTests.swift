@@ -195,8 +195,8 @@ final class Build9FixTests: XCTestCase {
         guard title.waitForExistence(timeout: 10) else { return XCTFail("No title") }
         sleep(1)
         // Today can be the last picture in the collection.
-        let arrows = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Picture '"))
-        let forward = arrows.count > 1 || arrows.firstMatch.label == "Picture 2"
+        let arrows = app.buttons.matching(NSPredicate(format: "label MATCHES '(Previous|Next) picture, .*'"))
+        let forward = arrows.count > 1 || arrows.firstMatch.label.hasPrefix("Next")
         let first = title.label
         XCTAssertFalse(first.isEmpty)
         shot("14-keys-start")
@@ -248,18 +248,18 @@ final class Build9FixTests: XCTestCase {
         let close = any("viewer-close")
         guard more.exists, close.exists else { return nil }
         let about = any("viewer-about")
-        let arrows = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Picture '"))
+        let arrows = app.buttons.matching(NSPredicate(format: "label MATCHES '(Previous|Next) picture, .*'"))
         var a: [CGRect] = []
         for k in 0..<min(arrows.count, 4) { a.append(arrows.element(boundBy: k).frame) }
         return ViewerFrames(title: title.frame, more: more.frame, close: close.frame, about: about.exists ? about.frame : nil, arrows: a)
     }
 
     private func nextArrow() -> XCUIElement? {
-        let arrows = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Picture '"))
+        let arrows = app.buttons.matching(NSPredicate(format: "label MATCHES '(Previous|Next) picture, .*'"))
         var best: (Int, XCUIElement)?
         for k in 0..<min(arrows.count, 4) {
             let e = arrows.element(boundBy: k)
-            if let n = Int(e.label.dropFirst("Picture ".count)), n > (best?.0 ?? -1) { best = (n, e) }
+            if let n = Int(e.label.drop { !$0.isNumber }.prefix { $0.isNumber }), n > (best?.0 ?? -1) { best = (n, e) }
         }
         return best?.1
     }
@@ -297,7 +297,7 @@ final class Build9FixTests: XCTestCase {
         if let about = a.about {
             XCTAssertEqual(about.maxX + 8, a.more.minX, accuracy: 1, "\(tag): About this picture just left of More")
         }
-        // The arrow to the next picture is the rightmost "Picture N" on both.
+        // The arrow to the next picture is the rightmost of the arrows on both.
         if let ra = a.arrows.max(by: { $0.midX < $1.midX }), let rb = b.arrows.max(by: { $0.midX < $1.midX }) {
             XCTAssertEqual(ra, rb, "\(tag): the next arrow in one place on both pictures")
         }

@@ -8,13 +8,27 @@ extension FingerCase {
 
     // MARK: Waiting
 
+    /// Whether `holds` comes true within so many seconds. It looks at once and then every 0.15 seconds. The tool's own
+    /// waits look for the first time after a whole second, also when the thing stands there already: that was 200 seconds of
+    /// each device's tests (run 51455669155).
+    func comes(within seconds: Double, _ holds: () -> Bool) -> Bool {
+        let end = Date().addingTimeInterval(seconds)
+        while !holds() {
+            guard Date() < end else { return false }
+            usleep(150_000)
+        }
+        return true
+    }
+
+    func isThere(_ e: XCUIElement, within seconds: Double) -> Bool { comes(within: seconds) { e.exists } }
+
     /// Waits for something to be there; fails with `what` when it does not come.
     func appears(_ e: XCUIElement, _ what: String, within seconds: Double = 10, file: StaticString = #filePath, line: UInt = #line) {
-        XCTAssertTrue(e.waitForExistence(timeout: seconds), "\(what): it did not come within \(Int(seconds)) seconds", file: file, line: line)
+        XCTAssertTrue(isThere(e, within: seconds), "\(what): it did not come within \(Int(seconds)) seconds", file: file, line: line)
     }
 
     func goes(_ e: XCUIElement, _ what: String, within seconds: Double = 8, file: StaticString = #filePath, line: UInt = #line) {
-        XCTAssertTrue(e.waitForNonExistence(timeout: seconds), "\(what): it was still there after \(Int(seconds)) seconds", file: file, line: line)
+        XCTAssertTrue(comes(within: seconds) { !e.exists }, "\(what): it was still there after \(Int(seconds)) seconds", file: file, line: line)
     }
 
     /// Waits until `holds`; fails with `what`.
@@ -44,10 +58,9 @@ extension FingerCase {
 
     /// A tap as a finger makes it: the thing is on the screen, at rest and not covered, and the press lasts 0.07 seconds.
     func tap(_ e: XCUIElement, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
-        guard e.waitForExistence(timeout: 10) else { return XCTFail("\(what): it is not there to tap", file: file, line: line) }
+        guard isThere(e, within: 10) else { return XCTFail("\(what): it is not there to tap", file: file, line: line) }
         let f = atRest(e)
-        if !e.isHittable { _ = e.wait(for: \.isHittable, toEqual: true, timeout: 3) }
-        guard e.isHittable, f.width > 1, f.height > 1 else {
+        guard comes(within: 3, { e.isHittable }), f.width > 1, f.height > 1 else {
             return XCTFail("\(what): a finger cannot reach it, it is covered or off the screen, at \(f) in \(window)", file: file, line: line)
         }
         tap(at: CGPoint(x: f.midX, y: f.midY))
@@ -57,9 +70,19 @@ extension FingerCase {
 
     /// A link in an article. One that runs over two lines has nothing under its middle: the end of its first line is tapped.
     func tapLink(_ e: XCUIElement, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
-        guard e.waitForExistence(timeout: 10) else { return XCTFail("\(what): it is not there to tap", file: file, line: line) }
+        guard isThere(e, within: 10) else { return XCTFail("\(what): it is not there to tap", file: file, line: line) }
         let f = atRest(e)
         tap(at: f.height > 34 ? CGPoint(x: f.maxX - 16, y: f.minY + 10) : CGPoint(x: f.midX, y: f.midY))
+    }
+
+    /// The system's own question, such as whether the app may add to the photo library, stands over the app and is no part of
+    /// it. When it asks within so many seconds, the answer is Allow.
+    func allowIfTheSystemAsks(within seconds: Double) {
+        let system = XCUIApplication(bundleIdentifier: "com.apple.springboard"), allow = system.buttons["Allow"].firstMatch
+        guard isThere(allow, within: seconds) else { return }
+        let f = atRest(allow)
+        tap(at: CGPoint(x: f.midX, y: f.midY))
+        goes(allow, "the system's question, after Allow")
     }
 
     // MARK: Drags
@@ -89,29 +112,84 @@ extension FingerCase {
                                                        withVelocity: 1200, thenHoldForDuration: 0)
     }
 
+    /// A press on the picture viewer's line at the place of the picture with this number, `off` points beside it.
+    func pressLine(_ line: GripLine, at number: Int, off: CGFloat = 0) { tap(at: CGPoint(x: line.place(number) + off, y: line.frame.midY)) }
+
+    /// Takes the grip, `off` points from its middle, from one picture's place to another's, and rests there for `hold`
+    /// seconds before the finger lifts.
+    func dragGrip(_ line: GripLine, from a: Int, to b: Int, off: CGFloat = 0, speed: CGFloat, hold: Double) {
+        at(CGPoint(x: line.place(a) + off, y: line.frame.midY)).press(forDuration: 0.1, thenDragTo: at(CGPoint(x: line.place(b) + off, y: line.frame.midY)),
+                                                                     withVelocity: XCUIGestureVelocity(speed), thenHoldForDuration: hold)
+    }
+
+    /// A press on the grip in which the finger rolls a few points and lifts.
+    func rollOnGrip(_ line: GripLine, at number: Int, by dx: CGFloat) {
+        let p = CGPoint(x: line.place(number) + 6, y: line.frame.midY)
+        at(p).press(forDuration: 0.2, thenDragTo: at(CGPoint(x: p.x + dx, y: p.y)), withVelocity: 60, thenHoldForDuration: 0.3)
+    }
+
+    /// Two quick taps in the middle of a thing.
+    func tapTwice(_ e: XCUIElement, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
+        guard isThere(e, within: 10) else { return XCTFail("\(what): it is not there to tap", file: file, line: line) }
+        let f = atRest(e)
+        at(CGPoint(x: f.midX, y: f.midY)).doubleTap()
+    }
+
+    /// Does something and keeps a picture of the screen as often as the tool can take one, from before it until `after` seconds
+    /// later. The pictures are taken beside the act, so they show the screen while a finger is still on it.
+    func watching(after: Double = 0, _ act: () -> Void) -> [UIImage] {
+        final class Film: @unchecked Sendable {
+            private let lock = NSLock()
+            private var shots: [XCUIScreenshot] = [], over = false
+            var isOver: Bool { lock.withLock { over } }
+            func add(_ s: XCUIScreenshot) { lock.withLock { shots.append(s) } }
+            func end() -> [UIImage] { lock.withLock { over = true; return shots.map(\.image) } }
+        }
+        let film = Film(), ended = DispatchSemaphore(value: 0)
+        film.add(XCUIScreen.main.screenshot())
+        DispatchQueue.global(qos: .userInitiated).async {
+            while !film.isOver { film.add(XCUIScreen.main.screenshot()) }
+            ended.signal()
+        }
+        act()
+        usleep(UInt32(after * 1_000_000))
+        let all = film.end()
+        _ = ended.wait(timeout: .now() + 5)
+        return all
+    }
+
+    /// Two fingers on a thing move apart: `scale` 2.5 leaves them two and a half times as far from each other.
+    func pinch(_ e: XCUIElement, by scale: CGFloat) {
+        e.pinch(withScale: scale, velocity: scale > 1 ? 2 : -2)
+    }
+
     /// One page back, or out of the reader from its first page: a finger lands 24 points in from the left edge, where a
     /// thumb does, and moves across. The app once took this swipe from the outer 16 points alone.
     func goBack() {
         let w = window
         at(CGPoint(x: w.minX + 24, y: w.midY)).press(forDuration: 0.05, thenDragTo: at(CGPoint(x: w.minX + w.width * 0.8, y: w.midY)))
         usleep(700_000)
+        settledLook(window, most: 2)         // what lies under it has its place before anybody measures it
     }
 
     /// Scrolls until all of `e` stands in `part` and a finger can reach it, however far that is: flicks while it is far
     /// off, drags when it is near. The aim is 12 points clear of the edges. The first or last thing of a list can stand nearer
     /// to its edge than that: where the list moves no further, a thing is in sight when all of it stands in `part`, nothing
-    /// covers it and a finger can press it. Else the test fails and says which of these is not so. Returns where it stands.
+    /// covers it and a finger can press it. Else the test fails and says which of these is not so. What lies under the
+    /// keyboard or in the strip at the screen's foot is never in sight. Returns where it stands.
     @discardableResult
     func bring(_ e: XCUIElement, _ what: String, in part: CGRect? = nil, file: StaticString = #filePath, line: UInt = #line) -> CGRect {
-        let a = part ?? readable, clear = a.insetBy(dx: 0, dy: 12)
+        let whole = part ?? readable, a = room(in: whole), clear = a.insetBy(dx: 0, dy: 12)
         let end = Date().addingTimeInterval(45)
+        // On a long article every question to the tool takes up to half a second, so each place is asked for once.
+        func place() -> CGRect { e.exists ? atRest(e, most: 3) : .null }
+        var f = isThere(e, within: 1) ? place() : .null
         // The finger goes down over the thing's own column: an iPad's Home has two lists side by side.
-        let column = e.exists ? min(max(e.frame.midX, a.minX + 14), a.maxX - 14) : a.minX + a.width * 0.62
-        _ = e.waitForExistence(timeout: 1)
+        let column = f.isNull ? a.minX + a.width * 0.62 : min(max(f.midX, a.minX + 14), a.maxX - 14)
         // `gain`: how far the list went for each point of the last drag. On a busy machine it glides on a little.
-        var gain: CGFloat = 1, before: CGFloat = 0, stuck = 0, down = true, turned = false, away = false, trail: [Int] = []
+        var gain: CGFloat = 1, before: CGFloat = 0, stuck = 0, down = true, turned = false, away = false, trail: [Int] = [], why: String?
         while Date() < end, stuck < 4 {
-            guard e.exists, e.frame.height > 1 else {
+            guard !f.isNull, f.height > 1 else {
                 // Not made yet: a long list makes its rows as they come near. Down to the list's end, then up once.
                 let before = look(a)
                 drag((down ? -0.7 : 0.7) * a.height, in: a)
@@ -120,20 +198,23 @@ extension FingerCase {
                     turned = true
                     down = false
                 }
+                f = place()
                 continue
             }
-            let f = atRest(e, most: 3)
-            let whole = f.minY >= clear.minY && f.maxY <= clear.maxY
-            if whole || (f.height > clear.height && clear.contains(CGPoint(x: clear.midX, y: f.midY))), isInReach(e) { return f }
+            let inside = f.minY >= clear.minY && f.maxY <= clear.maxY
+            if inside || (f.height > clear.height && clear.contains(CGPoint(x: clear.midX, y: f.midY))), isInReach(e) { return f }
             trail.append(Int(f.midY))
             // Two drags toward it moved nothing, one over the thing and one in the margin: this is the list's end.
-            if stuck >= 2, notInSight(e, f, a) == nil {
-                say("\(what): the list ends here, and it stands in sight at \(f) in \(a)")
-                return f
+            if stuck >= 2 {
+                why = notInSight(e, f, whole)
+                if why == nil {
+                    say("\(what): the list ends here, and it stands in sight at \(f) in \(a)")
+                    return f
+                }
             }
             // To the middle; when something the page pins covers it, a little further.
             var gap = f.midY - clear.midY
-            if whole { gap = gap < 0 ? min(gap, -60) : max(gap, 60) }
+            if inside { gap = gap < 0 ? min(gap, -60) : max(gap, 60) }
             var asked: CGFloat = 0
             // The tool's short drags glide on (see `stand`). When one went past, the way back is one long drag away first.
             let goAway = abs(gap) < 130 && before * gap < 0 && !away
@@ -148,28 +229,59 @@ extension FingerCase {
                 drag(gap < 0 ? asked : -asked, in: a, x: stuck % 2 == 1 ? a.maxX - 12 : column, speed: 700, hold: 0.35)
             }
             before = gap
-            let went = abs(atRest(e, most: 3).midY - f.midY)
+            let stood = f
+            f = place()
+            let went = abs(f.midY - stood.midY)
             if asked > 0, went > 2, went.isFinite { gain = min(6, max(gain, went / asked)) }
             stuck = went < 2 ? stuck + 1 : 0
-            if stuck > 0 { say("\(what): a drag over it moved nothing, at \(Int(f.midY))") }
+            if stuck == 0 { why = nil }
+            if stuck > 0 { say("\(what): a drag over it moved nothing, at \(Int(stood.midY))") }
         }
-        let f = e.exists ? e.frame : .null
-        let why = f.isNull ? "it is not in the list" : (notInSight(e, f, a) ?? "it is nearer than 12 points to the edge and the list still moves")
-        let place = f.isNull ? "" : ", it stood at \(trail.suffix(8)), now \(f)"
-        XCTFail("\(what): scrolling does not bring it into sight; \(why)\(place), the room is \(a)", file: file, line: line)
+        f = e.exists ? e.frame : .null
+        why = f.isNull ? "it is not in the list" : why ?? notInSight(e, f, whole) ?? "it is nearer than 12 points to the edge and the list still moves"
+        let path = f.isNull ? "" : ", it stood at \(trail.suffix(8)), now \(f)"
+        XCTFail("\(what): scrolling does not bring it into sight; \(why ?? "")\(path), the room is \(a)", file: file, line: line)
         return .null
     }
 
-    /// Why a reader does not have all of `e` in sight, which stands at `f`, in the part `a` of the screen; nil when they do.
-    private func notInSight(_ e: XCUIElement, _ f: CGRect, _ a: CGRect) -> String? {
-        let cut = max(a.minY - f.minY, f.maxY - a.maxY, a.minX - f.minX, f.maxX - a.maxX)
-        if cut > 0.5 { return "it is cut off: \(Int(cut.rounded(.up))) points of it stand outside" }
-        if let over = whatCovers(e, f) { return "it is covered by \(over)" }
-        return isInReach(e) ? nil : "a finger cannot reach it"
+    /// The strip at the screen's foot, in points: the home indicator lies there on an iPad, and the system listens in it.
+    static let footStrip: CGFloat = 20
+
+    /// The top of the keyboard, when one stands on the screen.
+    private var keyboardTop: CGFloat? {
+        let keys = app.keyboards.firstMatch
+        guard keys.exists else { return nil }
+        let f = keys.frame.intersection(window)
+        return f.height > 60 ? f.minY : nil
     }
 
-    /// Something else that a finger can reach in the same place: a bar's button or words, a key of the keyboard, a sheet's row.
-    /// `isHittable` asks for the middle of a thing alone, so a bar over its edge would go unseen.
+    /// What a reader has of a part of the screen: nothing under the keyboard, and nothing in the strip at the screen's foot.
+    private func room(in part: CGRect) -> CGRect {
+        let foot = min(part.maxY, window.maxY - Self.footStrip, keyboardTop ?? .infinity)
+        return CGRect(x: part.minX, y: part.minY, width: part.width, height: max(1, foot - part.minY))
+    }
+
+    /// Why a reader does not have all of `e` in sight, which stands at `f`, in a part of the screen; nil when they do.
+    private func notInSight(_ e: XCUIElement, _ f: CGRect, _ part: CGRect) -> String? {
+        func points(_ x: CGFloat) -> Int { Int(x.rounded(.up)) }
+        let cut = max(part.minY - f.minY, f.maxY - part.maxY, part.minX - f.minX, f.maxX - part.maxX)
+        if cut > 0.5 { return "it is cut off: \(points(cut)) points of it stand outside" }
+        if let top = keyboardTop, f.maxY - top > 0.5 { return "\(points(f.maxY - top)) points of it are under the keyboard" }
+        let low = f.maxY - (window.maxY - Self.footStrip)
+        if low > 0.5 { return "\(points(low)) points of it are in the strip at the screen's foot, under the home indicator" }
+        if let over = whatCovers(e, f) { return "it is covered by \(over)" }
+        if !isInReach(e) { return "a finger cannot reach it" }
+        return whatStandsStill(e, f, room(in: part))
+    }
+
+    private static let kinds: [XCUIElement.ElementType: String] = [
+        .button: "the button", .key: "the key", .textField: "the field", .secureTextField: "the field", .searchField: "the field", .textView: "the field",
+        .staticText: "the words", .link: "the link", .switch: "the switch", .toggle: "the switch", .slider: "the slider", .segmentedControl: "the choice",
+        .stepper: "the stepper", .image: "the picture", .icon: "the picture", .tabBar: "the tab bar", .toolbar: "the bar", .navigationBar: "the bar",
+        .statusBar: "the status bar", .keyboard: "the keyboard", .alert: "the alert", .sheet: "the sheet", .popover: "the panel", .other: "the surface"]
+
+    /// Something else that a finger can reach in the same place: a bar or what stands in it, a key, a link, a switch, a
+    /// picture, a sheet. `isHittable` asks for the middle of a thing alone, so a bar over its edge would go unseen.
     private func whatCovers(_ e: XCUIElement, _ f: CGRect) -> String? {
         func same(_ x: CGRect, _ y: CGRect) -> Bool {
             let apart: [CGFloat] = [x.minX - y.minX, x.minY - y.minY, x.width - y.width, x.height - y.height]
@@ -177,19 +289,64 @@ extension FingerCase {
         }
         let all = everything(), type = e.elementType, id = e.identifier
         guard let own = all.first(where: { $0.type == type && $0.id == id && same($0.frame, f) }) else { return "something: it is not where it was" }
-        let kinds: Set<XCUIElement.ElementType> = [.button, .key, .textField, .searchField, .staticText]
         let place = f.insetBy(dx: 2, dy: 2)
         let near = all.filter { (x: Seen) -> Bool in
-            guard kinds.contains(x.type), x.frame.intersects(place) else { return false }
-            if x.inPage, x.type == .staticText { return false }                                          // a page's words cover nothing
+            guard Self.kinds[x.type] != nil, x.frame.intersects(place) else { return false }
+            if x.inPage, [.staticText, .image, .other].contains(x.type) { return false }                 // a page's words and pictures cover nothing
+            // A surface with a name and no kind counts when it lies over a part of the thing and stands outside its list, such as
+            // a strip at the side. What holds the whole screen lies around everything. One without a name shows in the picture.
+            if x.type == .other, (x.label + x.id).isEmpty || x.frame.contains(f) || (x.inList && own.inList) { return false }
             return !x.path.starts(with: own.path) && !own.path.starts(with: x.path)                    // its own parts, or what holds it
         }
         // What lies behind a sheet stands in the same place too, and no finger reaches it.
         for x in near {
-            let named = app.descendants(matching: x.type).matching(NSPredicate(format: "identifier == %@ AND label == %@", x.id, x.label))
-            if named.allElementsBoundByIndex.contains(where: { same($0.frame, x.frame) && $0.isHittable }) { return "'\(x.label.prefix(40))' at \(x.frame)" }
+            var named = app.descendants(matching: x.type)
+            if !x.id.isEmpty { named = named.matching(identifier: x.id) }
+            if !x.label.isEmpty { named = named.matching(NSPredicate(format: "label == %@", x.label)) }
+            if named.allElementsBoundByIndex.contains(where: { $0.exists && same($0.frame, x.frame) && $0.isHittable }) {
+                return "\(Self.kinds[x.type] ?? "something") '\(x.label.prefix(40))' at \(x.frame)"
+            }
         }
         return nil
+    }
+
+    /// What has no name for the tool: a plain or half clear surface over the thing. The list is moved away from its end and
+    /// the two pictures are laid over each other. What belongs to the list has moved with it, and what lies over it has not.
+    /// Then the list goes back. nil when all has moved. Where a list does not scroll at all there is nothing to compare.
+    private func whatStandsStill(_ e: XCUIElement, _ f: CGRect, _ a: CGRect) -> String? {
+        // The list's own scroll mark shows for a moment at its right side after each drag. It is left out.
+        let right = min(f.maxX - 2, a.maxX - 12)
+        let k = CGFloat(2), strip = CGRect(x: f.minX + 2, y: a.minY, width: right - f.minX - 2, height: a.height)
+        let up = f.midY < a.midY, column = min(max(f.midX, a.minX + 14), a.maxX - 14)
+        let first = lines(strip, to: k)
+        drag(up ? -170 : 170, in: a, x: column, speed: 400, hold: 0.5)
+        let moved = atRest(e, most: 3), second = lines(strip, to: k)
+        guard !moved.isNull, abs(moved.minY - f.minY) >= 24 else {
+            say("the list does not scroll, so no picture can show what lies over it")
+            return nil
+        }
+        // A line of the second picture that lies where the thing stood, beside the line of the first that is the same part of the list.
+        let by = Int(((moved.minY - f.minY) * k).rounded()), top = Int(((f.minY - a.minY) * k).rounded()), foot = Int(((f.maxY - a.minY) * k).rounded())
+        var still = 0, seen = 0
+        let start = max(0, top)
+        for y in start..<max(start, min(foot, second.count)) {
+            let same = [y - by - 1, y - by, y - by + 1].filter { first.indices.contains($0) }
+            guard same.count == 3 else { continue }
+            seen += 1
+            if same.allSatisfy({ Self.differ(first[$0], second[y]) > 0.04 }) { still += 1 }
+        }
+        drag(up ? 0.6 * a.height : -0.6 * a.height, in: a, x: column, speed: 700, hold: 0.35)
+        let back = atRest(e, most: 3)
+        if seen * 4 < foot - top { say("the list moved too far for its two pictures to be compared") }
+        say("at the list's end: moved by \(Int(moved.minY - f.minY)) and back by \(Int(back.minY - moved.minY)), \(still) of \(seen) lines of the picture stand still")
+        if CGFloat(still) >= 4 * k { return "it is covered by something without a name: \(Int(CGFloat(still) / k)) points of its picture stand still while the list moves" }
+        return abs(back.minY - f.minY) < 1 ? nil : "the list did not come back to its end"
+    }
+
+    /// The share of points that are another shade in the other line.
+    private static func differ(_ a: ArraySlice<UInt8>, _ b: ArraySlice<UInt8>) -> Double {
+        guard a.count == b.count, !a.isEmpty else { return 1 }
+        return Double(zip(a, b).filter { abs(Int($0) - Int($1)) > 20 }.count) / Double(a.count)
     }
 
     /// Brings something to the middle of the screen, or near it. Returns where it stands.
@@ -256,7 +413,8 @@ extension FingerCase {
     func typeWords(_ words: String, into field: XCUIElement, _ what: String, pause: UInt32 = 0, file: StaticString = #filePath, line: UInt = #line) {
         tap(field, what, file: file, line: line)
         let keys = app.keyboards.firstMatch
-        XCTAssertTrue(keys.waitForExistence(timeout: 6), "\(what): a tap brings no keyboard", file: file, line: line)
+        XCTAssertTrue(isThere(keys, within: 6), "\(what): a tap brings no keyboard", file: file, line: line)
+        atRest(keys)
         if pause > 0 {
             sleep(pause)
             XCTAssertTrue(keys.exists, "\(what): the keyboard went away before the first letter", file: file, line: line)

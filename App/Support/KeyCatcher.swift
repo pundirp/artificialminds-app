@@ -110,9 +110,12 @@ struct KeyCatcher: UIViewRepresentable {
         }
 
         /// True when the page's focused element takes typing: a text field of any kind, a text area, a menu, an editable
-        /// region, or a frame (whose inside this cannot see). Asked in the app's own script world, which the page cannot touch.
+        /// region, or a frame (whose inside this cannot see). True too while words are selected: taken then, the selection and the
+        /// system's menu with Copy went away within half a second (24 December 2026). Asked in the app's own script world, which the page cannot touch.
         static let editingScript = """
         (function () {
+          var s = getSelection();
+          if (s && !s.isCollapsed) return true;
           var e = document.activeElement;
           if (!e || e === document.body || e === document.documentElement) return false;
           if (e.isContentEditable) return true;
@@ -127,7 +130,7 @@ struct KeyCatcher: UIViewRepresentable {
         /// One question to the page at a time.
         private var asking = false
 
-        /// The keys come back from a page only when nothing in it is being edited: Escape and the arrows then work
+        /// The keys come back from a page only when nothing in it is being edited or selected: Escape and the arrows then work
         /// again after a tap on a page's words or buttons, and a page's text field keeps its keyboard for as long as it
         /// has the focus. When the field loses the focus, WebKit puts its keyboard away and the keys come back here at
         /// the next turn, with no keyboard (this view's input view is empty).

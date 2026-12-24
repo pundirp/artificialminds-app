@@ -27,7 +27,8 @@ def build(root):
     log = os.path.join(root, ".gate", "release.log")
     os.makedirs(os.path.dirname(log), exist_ok=True)
     with open(log, "wb") as f:
-        p = subprocess.run(["xcodebuild", "build", "-project", "ArtificialMinds.xcodeproj", "-scheme", "ArtificialMinds",
+        # The screen tests run at the same time: they go first.
+        p = subprocess.run(["nice", "-n", "10", "xcodebuild", "build", "-project", "ArtificialMinds.xcodeproj", "-scheme", "ArtificialMinds",
                             "-configuration", "Release", "-destination", "generic/platform=iOS",
                             "-derivedDataPath", os.path.join(root, BUILT), "CODE_SIGNING_ALLOWED=NO"],
                            cwd=root, stdout=f, stderr=subprocess.STDOUT)

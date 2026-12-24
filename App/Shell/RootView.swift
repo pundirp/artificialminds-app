@@ -59,6 +59,8 @@ struct RootView: View {
                     .font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)
                     .accessibilityIdentifier("app-trace-return")
                 CountTraceLabel()
+                Text(InkRecord.shared.played.joined(separator: ", ")).font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)
+                    .accessibilityIdentifier("app-trace-icons")
             }
         }
         // The reader, an experiment and a picture over the tabs; over Search, the search sheet presents them (SearchView,
@@ -98,6 +100,7 @@ struct RootView: View {
         // Back where the reader left the app (C-21): the tab, Home's place and open card; the gallery keeps its row.
         .onAppear {
             model.trace("root view appeared")
+            _ = Keyboard.shared                // it listens from the start
             if let t = LastPlace.read(LastPlace.tab).flatMap(AppTab.init(rawValue:)) { model.tab = t }
             if model.openHomeCard == nil { model.openHomeCard = LastPlace.read(LastPlace.homeOpen) }
             if model.homeTopCard == nil { model.homeTopCard = LastPlace.read(LastPlace.homeTop) }
@@ -117,6 +120,7 @@ struct RootView: View {
         // A tap on the tab already shown asks that tab to go back to its top (blind A09): the system's own scroll to
         // top stopped short in the gallery, whose list sits inside a GeometryReader.
         let selection = Binding<AppTab>(get: { model.tab }, set: { new in
+            defer { TabInk.shared.play(new.motion) }      // after the tab is chosen, which waits for nothing
             if new == model.tab { model.backToTop = BackToTop(tab: new, count: model.backToTop.count + 1) }
             else { model.tab = new }
         })
@@ -174,17 +178,32 @@ private struct TabBarTextCap: UIViewControllerRepresentable {
     func updateUIViewController(_ finder: Finder, context: Context) { finder.large = size > .large }
 }
 
+private extension AppTab {
+    var motion: InkMotion {
+        switch self {
+        case .home: .home
+        case .latest: .latest
+        case .gallery: .gallery
+        case .experiments: .experiments
+        }
+    }
+}
+
 /// A tab's label with Astra's ink icon: the outline drawing, and its filled "current" drawing for the selected tab,
 /// which the bar tints in the app's red (sitting 13).
 struct AppTabLabel: View {
     var title: String
     var icon: String
     var selected: Bool
+    static let size: CGFloat = 28
+    /// This tab's picture of the moment, while it moves.
+    private var moving: UIImage? { selected && TabInk.shared.motion?.rawValue == icon + "-current" ? TabInk.shared.picture : nil }
     var body: some View {
         // The selected tab's drawing is a template, so the bar tints it in the one red (and the sidebar draws it white on
         // its red row); the others are drawn in ink, not tinted, so the sidebar no longer shows four red icons (B-11).
         Label { Text(title) } icon: {
-            Image(uiImage: selected ? InkIcon.uiImage(icon + "-current", size: 28) : InkIcon.uiImage(icon, size: 28, colour: UIColor(Theme.ink)))
+            Image(uiImage: selected ? moving ?? InkIcon.uiImage(icon + "-current", size: Self.size)
+                : InkIcon.uiImage(icon, size: Self.size, colour: UIColor(Theme.ink)))
         }
     }
 }
@@ -219,6 +238,7 @@ struct TabScreen<Content: View>: View {
                 content()
             }
             .background(Theme.paper)
+            .ignoresSafeArea(.keyboard)        // no tab has a field (KeyboardRoom)
             .toolbar(.hidden, for: .navigationBar)
         }
     }

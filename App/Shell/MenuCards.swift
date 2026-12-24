@@ -3,8 +3,9 @@ import UIKit
 import AMCore
 
 /// The Menu's twelve articles as the website's menu shows them (its `#am-mini .amv-list`): white cards with a thin border,
-/// the drawing on a pink ground, the number and the title under it. The open article's drawing stands on grey, and its
-/// number is black like the others (the owner, 23 December 2026). Two cards in a row on a phone, as on the website's.
+/// the drawing on a pink ground, the number and the title under it. The open article's card is like the
+/// others but for its folded corner (the owner, 23 December 2026). Two cards in a row on a phone, as on the website's.
+/// At first full rows alone, and "Load more" under them, which shows all twelve and goes.
 struct MenuCards: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var size
@@ -13,22 +14,54 @@ struct MenuCards: View {
     /// The width the cards share.
     var width: CGFloat
     var drag: DragGuard
-    /// Where the open article's card ends, in the space "menu-list".
-    var currentFoot: (CGFloat) -> Void
+    /// After Load more: all the articles, in order.
+    @Binding var all: Bool
     var select: (URL) -> Void
+
+    @AccessibilityFocusState private var spoken: String?
+    /// Where Load more stood: its point still presses down there for a moment while the new cards come in.
+    @State private var foot: CGFloat = 0
+    @State private var pressing: InkRun?
 
     var body: some View {
         let look = MenuCardLook(width: width, size: size, titles: pages.map(\.title))
-        VStack(spacing: look.gap) {
-            ForEach(Array(stride(from: 0, to: pages.count, by: look.columns)), id: \.self) { first in
-                // Every card is as tall as the tallest of its row.
-                HStack(alignment: .top, spacing: look.gap) {
-                    ForEach(first..<(first + look.columns), id: \.self) { index in
-                        if index < pages.count { card(pages[index], index + 1, look).id(pages[index].id) }
-                        else { Color.clear.frame(maxWidth: .infinity, maxHeight: 0) }
-                    }
-                }.fixedSize(horizontal: false, vertical: true)
+        let first = MenuCardLook.firstView(of: pages.count, open: pages.firstIndex { $0.id == current }, columns: look.columns)
+        let shown = all ? Array(pages.indices) : first
+        VStack(spacing: 0) {
+            VStack(spacing: look.gap) {
+                ForEach(Array(stride(from: 0, to: shown.count, by: look.columns)), id: \.self) { start in
+                    // Every card is as tall as the tallest of its row.
+                    HStack(alignment: .top, spacing: look.gap) {
+                        ForEach(start..<(start + look.columns), id: \.self) { slot in
+                            if slot < shown.count {
+                                card(pages[shown[slot]], shown[slot] + 1, look)
+                                    .modifier(ComesIn(late: !first.contains(shown[slot])))
+                                    .accessibilityFocused($spoken, equals: pages[shown[slot]].id)
+                                    .id(pages[shown[slot]].id)
+                            } else { Color.clear.frame(maxWidth: .infinity, maxHeight: 0) }
+                        }
+                    }.fixedSize(horizontal: false, vertical: true)
+                }
             }
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { if !all { foot = $0 } }
+            if shown.count < pages.count {
+                LoadMore(rem: look.rem) {
+                    drag.tap {
+                        all = true
+                        if !InkPlay.still {
+                            let run = InkRun(InkMotion.down.rawValue, InkMotion.down.milliseconds)
+                            pressing = run
+                            run.atItsEnd { pressing = nil }
+                        }
+                        // VoiceOver goes on at the first new card, as the website's focus does.
+                        let new = pages.indices.first { !first.contains($0) }.map { pages[$0].id }
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { spoken = new }
+                    }
+                }
+            }
+        }
+        .overlay(alignment: .top) {
+            if let pressing { LoadMore.Pressing(rem: look.rem, run: pressing).offset(y: foot) }
         }
     }
 
@@ -57,14 +90,13 @@ struct MenuCards: View {
         }
         .accessibilityLabel(Text("\(number), \(page.title)"))
         .accessibilityAddTraits(active ? .isSelected : []).accessibilityIdentifier("tile-" + page.id)
-        .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named("menu-list")).maxY } action: { if active { currentFoot($0) } }
     }
 
     /// The website's drawing with its white parts filled in, as its menu has it. An article that has none here shows the
     /// index's picture, whose white sheet takes the ground's color.
     private func drawing(_ page: Piece, _ active: Bool, _ look: MenuCardLook) -> some View {
         let filled = Self.filled[page.id].flatMap { URL(string: "https://artificial-minds.org/img/carved/\($0)-carved.webp") }
-        return (active ? SiteCard.here : SiteCard.tile)
+        return SiteCard.tile
             .aspectRatio(3 / 2, contentMode: .fit)
             .overlay {
                 StoredImage(url: filled ?? page.listPicture?.url, tint: .clear, contentMode: .fit, alt: "", fallback: page.listPicture?.url)
@@ -73,6 +105,7 @@ struct MenuCards: View {
             }
             .compositingGroup()
             .clipShape(RoundedRectangle(cornerRadius: SiteCard.tileCorner))
+            .overlay(alignment: .topTrailing) { if active { FoldedCorner() } }
             .accessibilityHidden(true)
     }
 
@@ -91,6 +124,80 @@ struct MenuCards: View {
     ]
 }
 
+/// "Load more" as under an article's Continue reading (Contract/reader.css, `.cr-load`): the dates' small capitals in grey and
+/// a chevron that opens downward, both black under the finger, which has 44 points.
+private struct LoadMore: View {
+    var rem: CGFloat
+    var action: () -> Void
+
+    var body: some View {
+        Button(action: action) { Text(Words.loadMore) }
+            .buttonStyle(Look(letter: rem * 0.82))
+            .frame(maxWidth: .infinity)
+            .accessibilityIdentifier("menu-more")
+    }
+
+    /// The same line with its chevron alone, which presses down, flattens and springs back, and is gone by the end. The cards
+    /// are there already and take every tap.
+    struct Pressing: View {
+        var rem: CGFloat
+        var run: InkRun
+        var body: some View {
+            TimelineView(.animation) { now in
+                Button {} label: { Text(Words.loadMore) }
+                    .buttonStyle(Look(letter: rem * 0.82, moment: run.part(now.date)))
+            }
+            .frame(maxWidth: .infinity)
+            .allowsHitTesting(false).accessibilityHidden(true)
+        }
+    }
+
+    private struct Look: ButtonStyle {
+        var letter: CGFloat
+        /// Set after the tap: how far the chevron is in its motion, from 0 to 1.
+        var moment: Double?
+        /// How much larger than usual the reader's text is.
+        @ScaledMetric(relativeTo: .body) private var scale: CGFloat = 1
+
+        func makeBody(configuration: Configuration) -> some View {
+            let em = letter * scale
+            // It starts from where the finger held it.
+            let held = moment.map { $0 < 0.38 ? 1 : max(0, Ease.press($0)) } ?? (configuration.isPressed && !InkPlay.still ? 1 : 0)
+            let flat = moment.map { min(1, max(0, $0)) }.map(Ease.press) ?? 0
+            let _ = moment.map { _ in InkPlay.drawn += 1 }
+            HStack(spacing: 0.4 * em) {
+                configuration.label.font(Theme.serif(letter).lowercaseSmallCaps()).tracking(0.06 * em).opacity(moment == nil ? 1 : 0)
+                Chevron().stroke(style: StrokeStyle(lineWidth: 0.75 * em * 1.8 / 24, lineCap: .round, lineJoin: .round))
+                    .frame(width: 0.75 * em, height: 0.75 * em)
+                    .scaleEffect(x: 1 + 0.1 * flat, y: 1 - 0.22 * flat)
+                    .offset(y: 1 + 2 * held)
+            }
+            .opacity(1 - Ease.rise(moment ?? 0, 0.7, 1))
+            .foregroundStyle(configuration.isPressed || moment != nil ? Theme.ink : Theme.grey)
+            .padding(.horizontal, 12)
+            .frame(minHeight: 44).contentShape(Rectangle())
+        }
+    }
+
+    /// The website's path, in its box of 24.
+    private struct Chevron: Shape {
+        func path(in r: CGRect) -> Path {
+            func at(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: r.minX + r.width * x / 24, y: r.minY + r.height * y / 24) }
+            return Path { p in p.addLines([at(5.5, 9), at(12, 15.5), at(18.5, 9)]) }
+        }
+    }
+}
+
+/// A card that Load more brings fades in, as on the website.
+private struct ComesIn: ViewModifier {
+    var late: Bool
+    @State private var here = false
+    func body(content: Content) -> some View {
+        content.opacity(!late || here || UIAccessibility.isReduceMotionEnabled ? 1 : 0)
+            .onAppear { withAnimation(.easeOut(duration: 0.3)) { here = true } }
+    }
+}
+
 /// The website's measures for these cards, on a phone (its page up to 560 points wide) and on a wide list, and how many
 /// cards stand in a row: as many as fit at the website's width (three on an iPad's sheet), and fewer where the longest word of a title would break.
 @MainActor
@@ -99,12 +206,23 @@ struct MenuCardLook {
     var columns: Int
     /// The number over the title: even one card in a row is too narrow for both in one line.
     var stacked: Bool
-    var gap, side, top, bottom, under, inset, numberSize, titleSize, numberWidth, columnGap, lineSpacing: CGFloat
+    var rem, gap, side, top, bottom, under, inset, numberSize, titleSize, numberWidth, columnGap, lineSpacing: CGFloat
+
+    /// The website's own letter height at these widths: on a phone, on a page as wide as an iPad's sheet, and wider.
+    static func rem(_ width: CGFloat) -> CGFloat { width > 730 ? 19 : width > 528 ? 17.5 : 17 }
+
+    /// The places of the cards in the first view, by the website's rule: full rows alone. One row where three or more stand in
+    /// it, else four cards. The open article has the last place when it is not among them.
+    static func firstView(of count: Int, open: Int?, columns: Int) -> [Int] {
+        let n = min(count, columns >= 3 ? columns : 4)
+        guard let open, open >= n else { return Array(0..<n) }
+        return Array(0..<(n - 1)) + [open]
+    }
 
     init(width: CGFloat, size: DynamicTypeSize, titles: [String]) {
         wide = width > 528
-        // The website's own letter height at these widths: on a phone, on a page as wide as an iPad's sheet, and wider.
-        let rem: CGFloat = width > 730 ? 19 : wide ? 17.5 : 17
+        let rem = Self.rem(width)
+        self.rem = rem
         let gap: CGFloat = rem * (wide ? 0.9 : 0.7), side: CGFloat = rem * (wide ? 0.4 : 0.3), columnGap = rem * (wide ? 0.35 : 0.3)
         top = rem * 0.4; bottom = rem * 0.5; under = rem * 0.5; inset = rem * 0.45
         numberSize = rem; titleSize = rem * 0.82

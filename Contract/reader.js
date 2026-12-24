@@ -584,6 +584,7 @@
     });
     dialog.addEventListener('scroll', function () {
       if (!active) return;
+      tellFar();
       clearTimeout(saveTimer);
       saveTimer = setTimeout(save, 120);
     }, { passive: true });
@@ -636,6 +637,7 @@
       },
       save: save,
       showing: function () { return !!active; },
+      top: function () { return dialog.scrollTop; },
       scroll: function (dy) { cancel(); dialog.scrollTop += dy; }
     };
   }
@@ -1014,6 +1016,7 @@
           }
         }
         post('book', { open: open });
+        tellFar();
       };
       new MutationObserver(notify).observe(modal, { attributes: true, attributeFilter: ['class'] });
       notify();
@@ -1236,6 +1239,15 @@
     if (barSum < -4) tellBar('up');
     else if (barSum > 8 && now < userUntil) tellBar('down');
   }
+  /* More than one screen down the page, or down an open book of the Canon: the app's Menu offers Top of page there alone,
+     as the website's does (the owner, 23 December 2026). */
+  var farTold = null;
+  function tellFar() {
+    var y = canonDetail && canonDetail.showing() ? canonDetail.top() : scrollY, far = y > innerHeight;
+    if (farTold === far) return;
+    farTold = far;
+    post('far', { far: far });
+  }
   /* Back to the top of the article: the row in the app's menu, and a tap on the clock. Where it ends is a place the
      reader chose, and nothing on its way there (a place still being put back) may stop it. */
   function toTop() {
@@ -1381,8 +1393,38 @@
     document.querySelectorAll('.paper img').forEach(function (i) { i.decoding = 'sync'; i.loading = 'eager'; });
   }
 
+  /* A finger that scrolls leaves WebKit's :hover on the row it touched, so the row stayed underlined, and red in an
+     experiment, as if it had been chosen. The page's hover styles count for a mouse or a trackpad alone. An experiment
+     gets this part too (SiteWebView). */
+  /* am-mouse-begin */
+  function stylesForAMouseAlone() {
+    var mouse = ':hover:where([data-am-pointer] *)', root = document.documentElement;
+    function walk(rules) {
+      for (var i = 0; i < rules.length; i++) {
+        var r = rules[i];
+        if (r.selectorText && /:hover(?!:where\(\[data-am-pointer\])/.test(r.selectorText)) {
+          r.selectorText = r.selectorText.replace(/:hover(?!:where\(\[data-am-pointer\])/g, mouse);
+        }
+        if (r.cssRules) walk(r.cssRules);
+      }
+    }
+    function all() {
+      for (var j = 0; j < document.styleSheets.length; j++) {
+        try { walk(document.styleSheets[j].cssRules); } catch (e) {}
+      }
+    }
+    function by(e) {
+      var is = e.pointerType === 'mouse';
+      if (is !== root.hasAttribute('data-am-pointer')) root.toggleAttribute('data-am-pointer', is);
+    }
+    all();
+    addEventListener('load', all);   /* a style sheet that came late */
+    ['pointerdown', 'pointermove'].forEach(function (t) { addEventListener(t, by, { capture: true, passive: true }); });
+  }
+  /* am-mouse-end */
   function ready() {
     setupCanon();
+    try { stylesForAMouseAlone(); } catch (e) {}
     try { steadyPictures(); } catch (e) {}
     /* 'ready' is posted even if the page's markup surprises tidyTop (review R-14) */
     try { oneColumn(); } catch (e) {}
@@ -1398,6 +1440,8 @@
       markers: { end: !!document.querySelector('[data-end]'), siteChrome: !!document.querySelector('[data-site-chrome]'),
                  interactive: !!document.querySelector('[data-interactive]') }
     });
+    farTold = null;      /* a page loaded again in the same view says it anew */
+    tellFar();
     var ro = new ResizeObserver(function () {
       // A page reflow can finish without another window resize. Height-only
       // changes (e.g. opening a disclosure) must not move the reading line.
@@ -1442,7 +1486,7 @@
         if (r.width >= 120 && (imgs[j].compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING)) pic = imgs[j];
       }
     }
-    post('head', { title: contentBox(h), picture: box(pic), lines: h ? lineTops(h) : [], top: parseFloat(getComputedStyle(document.body, '::before').height) || 0, sy: scrollY });
+    post('head', { title: contentBox(h), picture: box(pic), lines: h ? lineTops(h) : [], top: parseFloat(getComputedStyle(document.documentElement).paddingTop) || 0, sy: scrollY });
   }
   var headSent = false;
   function headOnce() { if (headSent) return; headSent = true; postHead(); }
@@ -1518,6 +1562,8 @@
 
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('scroll', moveBar, { passive: true });
+  addEventListener('scroll', tellFar, { passive: true });
+  addEventListener('resize', tellFar);
   addEventListener('click', onClick, true);
   addEventListener('error', function (e) { post('error', { message: String(e.message || ''), source: String(e.filename || '') }); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();

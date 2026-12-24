@@ -83,8 +83,7 @@ final class LogoHomeTests: XCTestCase {
     private func openSecond(_ id: String) {
         app.buttons["Menu"].firstMatch.tap()
         let tile = app.buttons["tile-" + id].firstMatch
-        XCTAssertTrue(tile.waitForExistence(timeout: 10))
-        for _ in 0..<6 where !tile.isHittable { app.swipeUp(velocity: .slow) }
+        app.bringMenuRow(tile)
         tile.tap()
         XCTAssertTrue(tile.waitForNonExistence(timeout: 10))
         XCTAssertTrue(app.readerLogo.wait(for: \.isHittable, toEqual: true, timeout: 15))
@@ -93,11 +92,12 @@ final class LogoHomeTests: XCTestCase {
 
     private func current(_ id: String) -> Bool {
         app.buttons["Menu"].firstMatch.tap()
-        let tile = app.buttons["tile-" + id].firstMatch
-        XCTAssertTrue(tile.waitForExistence(timeout: 10))
-        let yes = tile.isSelected
+        // The open article is always in the first view; another need not be.
+        let first = app.buttons["tile-1"].firstMatch, tile = app.buttons["tile-" + id].firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout: 10))
+        let yes = tile.exists && tile.isSelected
         app.buttons.matching(NSPredicate(format: "label == 'Close'")).allElementsBoundByIndex.first { $0.isHittable && $0.frame.minX > 200 }?.tap()
-        XCTAssertTrue(tile.waitForNonExistence(timeout: 10))
+        XCTAssertTrue(first.waitForNonExistence(timeout: 10))
         return yes
     }
 

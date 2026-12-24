@@ -14,9 +14,10 @@ public enum Words {
     public static let read = "Read"
     /// The open card's reading time, after its date: "September 2026 · 21 min". NEW STRING.
     public static func minutes(_ n: Int) -> String { "\(n)\u{00A0}min" }
-    /// The Menu (owner, 22 December 2026).
+    /// The Menu, in the website's own words (owner, 22 and 23 December 2026).
     public static let articles = "Articles"
-    public static let backToTop = "Back to top"
+    public static let topOfPage = "Top of page"
+    public static let loadMore = "Load more"
     public static let openGallery = "Open the gallery"
     public static let alsoInProject = "Companion article"
     public static let continueReading = "Continue reading"
@@ -39,9 +40,14 @@ public enum Words {
     public static let contents = "Contents"
     public static let textSize = "Text size"
     public static let search = "Search"
+    /// The picture viewer's two arrows, as VoiceOver says them. The screen shows the number alone.
+    public static func previousPicture(_ n: Int, of count: Int) -> String { "Previous picture, \(n) of \(count)" }
+    public static func nextPicture(_ n: Int, of count: Int) -> String { "Next picture, \(n) of \(count)" }
     public static let settings = "Settings"
     public static let galleryName = "Still Point Gallery"
     public static let todaysPicture = "Today's picture"
+    /// What VoiceOver calls the picture viewer's line, in the website's own words. NEW STRING.
+    public static let whereInCollection = "Where you are in the collection."
     public static let todaysPictureDescription = "See one picture from the Still Point Gallery each day."
     public static let fromTheEssay = "From the essay"
     /// The website's heading over the experiments' cards (c01 to c09 pages, 11 December 2026).

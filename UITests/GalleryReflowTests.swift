@@ -73,10 +73,10 @@ final class GalleryReflowTests: XCTestCase {
         let card = app.buttons["Empty, All Three"].firstMatch
         reveal(card)
         card.tap()
-        let next = app.buttons["Picture 10"].firstMatch
+        let next = app.buttons["Next picture, 10 of 99"].firstMatch
         XCTAssertTrue(next.waitForExistence(timeout: 8))
         next.tap()
-        XCTAssertTrue(app.buttons["Picture 9"].firstMatch.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["Previous picture, 9 of 99"].firstMatch.waitForExistence(timeout: 8))
         let close = app.buttons["viewer-close"].firstMatch
         close.tap()
         XCTAssertTrue(close.waitForNonExistence(timeout: 8))

@@ -67,11 +67,21 @@ plant("the-runner-forgets-failures", "pipeline-self-tests", "The runner calls a 
       ("tools/test.py", '        s["problems"].append(f"{r[\'id\']}: {r[\'status\']}")\n', "        pass\n"), says="FAIL")
 plant("a-wide-table", "layout-widths", "A table on About is wider than a phone, so the page slides sideways",
       ("page:about/about.html", "</main>", '<table style="width:520px"><tr><td>a</td><td>b</td></tr></table></main>'), says="about")
+plant("page-takes-the-room-under-the-bar", "layout-widths", "The site's white paper takes the room under the bar, so every essay begins behind it: found on 23 December",
+      ("Contract/reader.css", "html { padding-top: var(--am-top, 0px) !important; padding-bottom: var(--am-bottom, 0px) !important; }",
+       'body::before { content: ""; display: block; height: var(--am-top, 0px); }'), says="behind the app's bar")
+plant("drawing-fills-the-ipad", "layout-widths", "At Extra large on an iPad a drawing takes the whole width, its letters twice as large as the caption",
+      ("Contract/reader.css", "html[data-am-large] figure svg.ff { max-inline-size: min(100%, calc(var(--ff-w) * 1rem)); }", ""), says="larger than its caption")
 plant("extra-large-breaks-a-row", "layout-text-sizes", "At Extra large a row of buttons grows past the side",
       ("page:about/about.html", "</main>", '<p style="white-space:nowrap;width:max-content">A row of words that does not wrap at all when the letters grow to Extra large on a small phone</p></main>'),
       says="about")
 plant("progress-runs-backwards", "unit-logic", "Continue reading counts what is left as what is read",
       ("AMCore/Sources/AMCore/Place/ReadingPlace.swift", "min(1, max(0, progress))", "min(1, max(0, 1 - progress))"), says="failed", needs="swift")
+plant("widget-picture-too-large", "unit-logic", "The widget hands the system a picture of 700 pixels again, and iPhone SE shows a grey square: found on 24 December",
+      ("AMCore/Sources/AMCore/Today/WidgetPicture.swift", "return max(1, Int(min(long, side)))", "return max(1, Int(min(long, 700)))"), says="failed", needs="swift")
+plant("widget-week-keeps-a-bad-picture", "unit-logic", "One picture that the system refuses empties the widget for the whole week",
+      ("AMCore/Sources/AMCore/Today/WidgetPicture.swift", "if let r = read(day), isAccepted(pixelWidth: r.width, pixelHeight: r.height, boxWidth: boxWidth, boxHeight: boxHeight) {",
+       "if let r = read(day) {"), says="failed", needs="swift")
 plant("search-forgets-stems", "unit-search", "Search finds only the exact word",
       ("AMCore/Sources/AMCore/Search/SearchEngine.swift", "for y in stemOf[x].flatMap({ group[$0] }) ?? [] { add(y, wt) }", "for y in [x] { add(y, wt) }"),
       says="failed", needs="swift")
@@ -84,9 +94,19 @@ plant("page-opens-lower", "home-card-opens-essay", "The essay opens a screen dow
       page=ONCE % "scrollTo(0, 900);", says="title on the screen")
 plant("logo-leaves-card-open", "home-logo-from-anywhere", "The logo goes Home and the card stays open", says="as before|first card|no card stands open")
 plant("logo-goes-to-latest", "home-logo-from-anywhere", "The logo leads to another tab", says="first card|Home tab")
-# The last inch of a list, where `bring` accepts less than its 12 points: on the iPad the second article is in the Menu's first row.
+# The last inch of a list, where `bring` accepts less than its 12 points: on the iPad the second
+# article is in the Menu's first row. For the faults from here to menu-ends-at-the-foot the rows over the cards are left out, so that the
+# cards or Load more stand at the list's very edge.
 plant("menu-first-row-cut", "home-logo-from-anywhere", "The Menu's first row of cards is cut off, and no scrolling shows the rest", says="it is cut off", devices=("ipad",))
-plant("menu-first-row-covered", "home-logo-from-anywhere", "Back to top lies over the edge of the Menu's first row of cards", says="it is covered by 'Back to top", devices=("ipad",))
+plant("menu-first-row-covered", "home-logo-from-anywhere", "Settings lies over the edge of the Menu's first row of cards", says="it is covered by the button 'Settings", devices=("ipad",))
+plant("menu-first-row-under-a-link", "home-logo-from-anywhere", "A link lies over the edge of the Menu's first row of cards", says="it is covered by the link 'Site map'", devices=("ipad",))
+plant("menu-first-row-under-a-switch", "home-logo-from-anywhere", "A switch lies over the edge of the Menu's first row of cards", says="it is covered by the switch 'Large cards'", devices=("ipad",))
+plant("menu-first-row-under-a-picture", "home-logo-from-anywhere", "A picture lies over the edge of the Menu's first row of cards", says="it is covered by the picture 'A drawing'", devices=("ipad",))
+plant("menu-first-row-under-a-plain-strip", "home-logo-from-anywhere", "A bar's plain ground, without a word, lies over the edge of the Menu's first row", says="something without a name: .* stand still", devices=("ipad",))
+plant("menu-first-row-under-a-wash", "home-logo-from-anywhere", "A half clear shade lies over the edge of the Menu's first row", says="something without a name: .* stand still", devices=("ipad",))
+plant("menu-under-glass", "home-logo-from-anywhere", "An empty layer that nobody sees lies over the Menu's list and takes every touch", says="a finger cannot reach it", devices=("ipad",))
+plant("menu-under-the-keyboard", "menu-opens-article", "The Menu opens with its keyboard up, and the list neither moves nor makes room for it", says="points of it are under the keyboard", devices=("se",))
+plant("menu-ends-at-the-foot", "menu-opens-article", "The Menu's last row stands at the very foot of the screen, under the home indicator, and no scrolling lifts it", says="in the strip at the screen's foot", devices=("se",))
 plant("strip-forgets", "continue-reading-follows", "Home forgets what was read last", says="the strip names the essay just read")
 plant("place-lost-under-a-picture", "continue-reading-follows", "The place is lost where a picture stands at the top: the fault of build 17", says="another height")
 plant("a-stretch-is-not-drawn", "read-to-the-end", "A stretch of a long essay stays white",
@@ -101,6 +121,8 @@ plant("page-moves-a-point", "page-holds-still", "The page moves by a point after
 plant("heading-settles-late", "page-holds-still", "The heading moves down when a late style arrives",
       page=ONCE % "var h = document.querySelector('h1'); setTimeout(function () { h.style.setProperty('margin-top', (parseFloat(getComputedStyle(h).marginTop) + 4) + 'px', 'important'); }, 1500);",
       says="moved by .* with no finger on it")
+plant("essay-behind-the-bar", "read-to-the-end", "The site's white paper takes the room under the bar, so every essay begins behind it: found on 23 December",
+      page="document.documentElement.style.setProperty('padding-top', '0px', 'important'); return '';", says="begins behind the bar")
 plant("back-is-60-points-off", "link-and-back", "Coming back from a link, the page stands 60 points off", says="same point")
 plant("swipe-from-the-edge-alone", "link-and-back", "The swipe back starts in the outer 16 points alone, so most thumbs miss it: the fault of build 17", says="swipe back|reached again|same point")
 plant("outside-link-moves-the-page", "outside-link", "The article moves by 60 points while the browser is open", says="same point")
@@ -119,8 +141,45 @@ plant("page-opens-empty", "menu-opens-article", "The page opens and shows nothin
 plant("page-is-slow", "menu-opens-article", "A page takes far longer than a reader waits", switches=("-uiTestingForce", "NOPAINT"), says="did not come within")
 plant("rest-opens-article", "menu-scroll-opens-nothing", "A finger that rests on a row and then scrolls opens it: found on 22 December",
       switches=("-uiTestingOld", "DRAG"), says="opened an article")
+plant("menu-contents-everywhere", "menu-actions-on-top", "The Menu offers Contents over About, which has none", says="the rows over About")
+plant("menu-opens-at-the-card", "menu-actions-on-top", "The Menu opens scrolled to the articles, as until build 24", says="opens at its top")
+plant("menu-half-a-row", "menu-load-more", "The first view ends with a row that is not full", says="the first view from Home")
+plant("menu-open-article-left-out", "menu-load-more", "The open article is missing from the first view", says="over article 6")
+plant("menu-top-of-page-dead", "menu-top-and-contents", "Top of page closes the Menu and the page stays where it was", says="stands at another height")
+plant("menu-top-everywhere", "menu-top-far-down-alone", "Top of page is offered at a page's start, as until 23 December", says="Top of page less than one screen down")
+plant("menu-line-over-the-first-row", "menu-top-far-down-alone", "Without Top of page, a line stands over the first row", says="no line stands over the first row")
+plant("menu-about-on-about", "menu-actions-on-top", "The Menu over About has a row to About", says="the rows over About")
+plant("page-pulled-shows-white", "page-pink-past-the-ends", "Past the ends of a page there is white, as until 23 December", says="pink where the page is pulled past its start")
+plant("selection-lost", "page-selection-and-copy", "Selected words lose their selection within half a second: found on 24 December", says="Copy in the system")
+plant("foot-words-hidden", "foot-words-go-home", "The words at an essay's end are not shown, as until 23 December", says="the words Artificial Minds at the essay's end")
+plant("foot-words-leave-the-card-open", "foot-words-go-home", "The words at an essay's end go Home and leave its card open", says="every card is closed|first card is on the screen")
+plant("menu-contents-closes-the-column", "menu-top-and-contents", "Contents in the Menu closes the iPad's open column", says="the open column stays", devices=("ipad",))
+plant("icons-ignore-reduce-motion", "icons-tabs-move-once", "The tab's icons move with Reduce Motion switched on", says="with Reduce Motion no icon moves", devices=("se",))
+plant("tab-waits-for-its-icon", "icons-tabs-move-once", "A tapped tab opens when its icon has come to rest", says="waits for no motion", devices=("se",))
+plant("icons-move-by-themselves", "icons-tabs-move-once", "On an iPad, whose bar has no icons, the tabs draw them all the same", says="each tap moves its icon once", devices=("ipad",))
 plant("result-opens-at-the-top", "search-result-and-back", "A search result opens its article at the top", says="own line is on the screen")
 plant("search-word-lost-on-back", "search-result-and-back", "Back from a result, the search is empty", says="still holds the word|the results, after")
+plant("look-leaves-a-place", "search-look-leaves-no-place", "An article once looked at from a search opens near its end: found on 23 December", says="opens at its title")
+plant("results-unsaid", "search-says-the-count", "Search says nothing by itself, as until build 26", says="is spoken after the last letter")
+plant("nothing-found-unsaid", "search-says-the-count", "Search says a count, and nothing when it found nothing", says="nothing was found is spoken")
+plant("menu-search-silent", "menu-search-says-the-count", "Over an article opened from Search the Menu's search says nothing", says="count of the Menu's search is spoken")
+plant("arrows-say-a-number", "gallery-says-the-title", "Both arrows say Picture and a number: Duet's fifth walk", says="the arrow on at picture")
+plant("arrows-the-wrong-way", "gallery-says-the-title", "The arrow back says Next picture", says="the arrow (on|back) at picture")
+plant("new-title-unsaid", "gallery-says-the-title", "An arrow changes the picture and nothing is said", says="the new title is spoken")
+plant("scrolled-row-stays-marked", "contents-row-stays-plain", "A finger counts as a mouse, so a row it scrolled over stays marked: found on 23 December", says="looks other than before")
+plant("picture-takes-no-pinch", "gallery-pinch-enlarges", "Two fingers do nothing to a picture", says="make the picture larger")
+plant("grip-jumps-to-the-finger", "gallery-grip", "The grip's middle jumps to the finger, so a press on it can change the picture", says="a press on the grip changes nothing|no more and no less")
+plant("press-that-rolls-counts", "gallery-grip", "A press on the grip in which the finger rolls 2 points goes to the next picture: found by the second reader on 24 December", says="a press that rolls")
+plant("grip-goes-home-first", "gallery-grip", "On the lift the grip sets out for its old place and then turns round", says="nothing of the grip stands away from it")
+plant("points-leave-the-grip", "gallery-grip", "The two small points stand away from the grip: seen on film on 24 December", says="nothing of the grip stands away from it")
+plant("picture-changes-during-drag", "gallery-grip", "The large picture changes all through a drag", says="stays as it is during the drag")
+plant("picture-comes-from-the-foot", "gallery-opens-from-thumbnail", "The viewer slides up from the screen's foot, as until build 26", says="it opens from its thumbnail|is seen on its way in")
+plant("slide-runs-under-the-picture", "gallery-opens-from-thumbnail", "The system slides the viewer up and down while the picture moves by itself: seen on film on 24 December", says="with Reduce Motion nothing moves")
+plant("picture-moves-all-the-same", "gallery-opens-from-thumbnail", "A picture grows out of its thumbnail with Reduce Motion switched on", says="with Reduce Motion nothing moves")
+plant("taken-drag-counts", "gallery-drag-taken-away", "A drag that the system takes away goes to the picture under it", says="taken away changes nothing")
+plant("no-corners-after-a-zoom", "gallery-zoom-corners", "No corners show after a zoom out", says="four corners show for a moment")
+plant("grey-foot-after-a-turn", "sheets-fill-after-a-turn", "After typing and a turn the lower part of Search and of the Menu is grey: Duet's third walk",
+      says="is grey from", devices=("ipad",))
 plant("viewer-takes-no-swipe", "gallery-open-and-swipe", "A swipe does not show the next picture", says="goes on by one picture")
 plant("picture-off-centre", "gallery-open-and-swipe", "Pictures stand 20 points to the right", says="in the middle")
 plant("turn-goes-to-the-top", "gallery-turn-keeps-place", "A turn of the device shows the Gallery's top", says="on its side")
@@ -175,6 +234,10 @@ APP = [
     ("App/Shell/AppModel.swift", "        ReadingSize.factor(step: textStep, scale: dynamicTypeScale, ceiling",
      '        TestSwitch.plant == "text-size-stays" ? 1 : ReadingSize.factor(step: TestSwitch.plant == "text-size-grows-half" ? min(textStep, 1.15) : textStep, scale: dynamicTypeScale, ceiling'),
     ("AMCore/Sources/AMCore/Place/ReadingPlace.swift", "max(Self.farthest, fraction)", 'max(ProcessInfo.processInfo.arguments.contains("place-lost-under-a-picture") ? 0 : Self.farthest, fraction)'),
+    ("AMCore/Sources/AMCore/Place/ReadingPlace.swift", "          atLine ? v.seconds < Self.meaningfulSeconds :", '          !ProcessInfo.processInfo.arguments.contains("look-leaves-a-place"), atLine ? v.seconds < Self.meaningfulSeconds :'),
+    ("App/Reader/SiteWebView.swift", "WKUserScript(source: js, injectionTime", "WKUserScript(source: " + when("scrolled-row-stays-marked", "js.replacingOccurrences(of: \"=== 'mouse'\", with: \"!== ''\")", "js") + ", injectionTime"),
+    ("App/Reader/SiteWebView.swift", "WKUserScript(source: src, injectionTime", "WKUserScript(source: " + when("scrolled-row-stays-marked", "src.replacingOccurrences(of: \"=== 'mouse'\", with: \"!== ''\")", "src") + ", injectionTime"),
+    ("App/Viewer/PictureViewer.swift", "sv.maximumZoomScale = 4", 'sv.maximumZoomScale = TestSwitch.plant == "picture-takes-no-pinch" ? 1 : 4'),
     ("AMCore/Sources/AMCore/Sync/Fetcher.swift", "        guard !data.isEmpty else { return false }\n        let boxed", '        guard !data.isEmpty else { return false }\n        if ProcessInfo.processInfo.environment["AM_PLANT_ROUND"] == "1" { return true }\n        let boxed'),
     ("AMCore/Sources/AMCore/Store/FileStore.swift", "v.isExcludedFromBackup = true", 'v.isExcludedFromBackup = ProcessInfo.processInfo.environment["AM_PLANT_ROUND"] != "1"'),
     ("App/Reader/SiteWebView.swift", "            parent.onEvent(.navigate(route))\n            return .cancel\n",
@@ -193,13 +256,102 @@ APP = [
     ("App/Support/Theme.swift", "destination.wrappedValue = .offline", 'destination.wrappedValue = TestSwitch.plant == "offline-offer-leads-nowhere" ? nil : .offline'),
     ("App/Support/Theme.swift", "Text(Words.offlineLine)", 'Text(TestSwitch.plant == "offline-line-lost-in-gallery" && model.tab == .gallery ? " " : Words.offlineLine)'),
     ("App/Shell/MenuCards.swift", "return Button { drag.tap { select(page.url) } } label: {\n            VStack(", 'return Button { drag.tap { if TestSwitch.plant != "menu-row-dead" { select(page.url) } } } label: {\n            VStack('),
-    ("App/Shell/ReadingMenu.swift", "select: select).padding(.top, 8)", 'select: select).padding(.top, TestSwitch.plant == "menu-first-row-cut" ? -40 : 8)'),
-    ("App/Shell/ReadingMenu.swift", "turned: 90, action: toTop) }", 'turned: 90, action: toTop).padding(.bottom, TestSwitch.plant == "menu-first-row-covered" ? -30 : 0).zIndex(1) }'),
+    ("App/Shell/MenuCards.swift", "min(count, columns >= 3 ? columns : 4)", 'min(count, (columns >= 3 ? columns : 4) + (TestSwitch.plant == "menu-half-a-row" ? 1 : 0))'),
+    ("App/Shell/MenuCards.swift", "guard let open, open >= n else {", 'guard let open, open >= n, TestSwitch.plant != "menu-open-article-left-out" else {'),
+    ("App/Shell/ReadingMenu.swift", "top = back != nil ? farDown()", 'top = back != nil ? farDown() || TestSwitch.plant == "menu-top-everywhere"'),
+    ("App/Shell/ReadingMenu.swift", "rem, first: toTop == nil, contents)", 'rem, first: toTop == nil && TestSwitch.plant != "menu-line-over-the-first-row", contents)'),
+    ("App/Shell/ReadingMenu.swift", "if !onAbout { action(", 'if !onAbout || TestSwitch.plant == "menu-about-on-about" { action('),
+    ("App/Reader/SiteWebView.swift", "let colour = y < -1 || y > foot + 1 ?", 'let colour = (y < -1 || y > foot + 1) && TestSwitch.plant != "page-pulled-shows-white" ?'),
+    ("App/Support/KeyCatcher.swift", "if editing { return }", 'if editing, TestSwitch.plant != "selection-lost" { return }'),
+    ("App/Reader/SiteWebView.swift", "WKUserScript(source: Self.chromeJS, injectionTime", "WKUserScript(source: " + when("foot-words-hidden", "Self.chromeJS.replacingOccurrences(of: \"querySelector('.sp-endbtn')\", with: \"querySelector('.none')\")", "Self.chromeJS") + ", injectionTime"),
+    ("App/Reader/ReaderView.swift", "case .navigate(.home): model.goHome()", 'case .navigate(.home): if TestSwitch.plant == "foot-words-leave-the-card-open" { model.go(.home) } else { model.goHome() }'),
+    ("App/Shell/ReadingMenu.swift", "afterClose = { ReaderTop.scroll() }", 'afterClose = { if TestSwitch.plant != "menu-top-of-page-dead" { ReaderTop.scroll() } }'),
+    ("App/Reader/ReaderView.swift", "openContents: hasContents ? { if !(columnFits && columnOpen) {",
+     'openContents: hasContents || TestSwitch.plant == "menu-contents-everywhere" ? { if !(columnFits && columnOpen) || TestSwitch.plant == "menu-contents-closes-the-column" {'),
+    ("App/Shell/ReadingMenu.swift", "MenuCards(pages: pages, current:", 'MenuCards(pages: TestSwitch.plant == "menu-ends-at-the-foot" ? Array(pages.prefix(5)) : pages, current:'),
+    ("App/Shell/ReadingMenu.swift", "all: $all, select: select)\n", "all: $all, select: select)\n                            .padding(.top, PlantedCover.top).modifier(PlantedFoot())\n"),
+    ("App/Shell/ReadingMenu.swift", "                        actions(rem)\n                        Text(Words.articles)", "                        if !PlantedCover.bare { actions(rem) }\n                        if !PlantedCover.bare { Text(Words.articles)"),
+    ("App/Shell/ReadingMenu.swift", ".padding(.top, 1.1 * rem).padding(.bottom, 0.55 * rem)\n", ".padding(.top, 1.1 * rem).padding(.bottom, 0.55 * rem) }\n"),
+    ("App/Shell/ReadingMenu.swift", "            }.scrollDismissesKeyboard(.interactively)\n", """            }.scrollDismissesKeyboard(.interactively)
+                .defaultScrollAnchor(TestSwitch.plant == "menu-opens-at-the-card" ? .bottom : nil)
+                .scrollDisabled(["menu-under-the-keyboard", "menu-ends-at-the-foot"].contains(TestSwitch.plant))
+                .overlay(alignment: .top) { PlantedCover() }
+"""),
+    ("App/Support/KeyboardRoom.swift", ".ignoresSafeArea(Keyboard.shared.shown ? [] : .keyboard,",
+     '.ignoresSafeArea(TestSwitch.plant == "grey-foot-after-a-turn" || Keyboard.shared.shown && TestSwitch.plant != "menu-under-the-keyboard" ? [] : .keyboard,'),
+    ("App/Shell/ReadingMenu.swift", ".onAppear { focus = searching }", '.onAppear { focus = searching || TestSwitch.plant == "menu-under-the-keyboard" }'),
+    # What lies over the top edge of the Menu's list, 40 points of it. The first row of cards starts 8 points down.
+    ("App/Shell/ReadingMenu.swift", "/// The titles and chapters that have the words typed in the Menu's field.\n", """private struct PlantedCover: View {
+    static var top: CGFloat {
+        if TestSwitch.plant == "menu-first-row-cut" { return -40 }
+        return TestSwitch.plant == "menu-under-the-keyboard" ? 48 : bare ? 8 : 0
+    }
+    /// The faults that need the cards at the list's edge.
+    static var bare: Bool { ["menu-first-row", "menu-under", "menu-ends"].contains { TestSwitch.plant.hasPrefix($0) } }
+
+    var body: some View {
+        switch TestSwitch.plant {
+        case "menu-first-row-covered": Button {} label: { Text(Words.settings).frame(maxWidth: .infinity, minHeight: 40).background(Theme.paper) }
+        case "menu-first-row-under-a-link":
+            Text("Site map").frame(maxWidth: .infinity, minHeight: 40).background(Theme.paper)
+                .accessibilityElement().accessibilityLabel(Text("Site map")).accessibilityAddTraits(.isLink)
+        case "menu-first-row-under-a-switch":
+            Toggle("Large cards", isOn: .constant(true)).frame(minHeight: 40).background(Theme.paper)
+        case "menu-first-row-under-a-picture":
+            Image("am-logo").resizable().frame(maxWidth: .infinity).frame(height: 40).background(Theme.paper).accessibilityLabel(Text("A drawing"))
+        case "menu-first-row-under-a-plain-strip":
+            Theme.paper.frame(height: 40).allowsHitTesting(false).accessibilityHidden(true)
+        case "menu-first-row-under-a-wash":
+            Theme.ink.opacity(0.2).frame(height: 40).allowsHitTesting(false).accessibilityHidden(true)
+        case "menu-under-glass": Color.clear.contentShape(Rectangle()).accessibilityElement().accessibilityIdentifier("glass")
+        default: EmptyView()
+        }
+    }
+}
+
+private struct PlantedFoot: ViewModifier {
+    func body(content: Content) -> some View {
+        if TestSwitch.plant == "menu-ends-at-the-foot" { content.containerRelativeFrame(.vertical, alignment: .bottom) { h, _ in h - 6 } } else { content }
+    }
+}
+
+/// The titles and chapters that have the words typed in the Menu's field.
+"""),
+    ("App/Support/MovingInk.swift", "|| TestSwitch.still }", '|| (TestSwitch.still && TestSwitch.plant != "icons-ignore-reduce-motion") }'),
+    ("App/Support/MovingInk.swift", "guard UIDevice.current.userInterfaceIdiom == .pad else", 'guard UIDevice.current.userInterfaceIdiom == .pad, TestSwitch.plant != "icons-move-by-themselves" else'),
+    ("App/Shell/RootView.swift", "            else { model.tab = new }\n", '''            else if TestSwitch.plant == "tab-waits-for-its-icon", !InkPlay.still {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2) { model.tab = new }
+            } else { model.tab = new }
+'''),
     ("App/Search/SearchView.swift", "        if let u = c.url {\n            // The native gallery",
      '        if TestSwitch.plant == "result-opens-at-the-top" { c.fragment = nil }\n        if let u = c.url {\n            // The native gallery'),
+    ("App/Viewer/PictureViewer.swift", "Text(forward ? Words.nextPicture(number, of: count) : Words",
+     'Text(TestSwitch.plant == "arrows-say-a-number" ? "Picture \\(number)" : forward || TestSwitch.plant == "arrows-the-wrong-way" ? Words.nextPicture(number, of: count) : Words'),
+    ("App/Support/Spoken.swift", "        guard !text.isEmpty else { return }\n", '        guard !text.isEmpty, TestSwitch.plant != "new-title-unsaid" else { return }\n'),
+    ("App/Search/SearchView.swift", "readerDestination != nil || !model.coverIsOverSearch else", 'readerDestination != nil && TestSwitch.plant != "menu-search-silent" || !model.coverIsOverSearch else'),
+    ("App/Search/SearchView.swift", "Spoken.shared.say(SearchWords.spoken(results.status))",
+     'if TestSwitch.plant != "results-unsaid" { Spoken.shared.say(TestSwitch.plant == "nothing-found-unsaid" ? SearchWords.count(results.status) : SearchWords.spoken(results.status)) }'),
     ("App/Viewer/PictureViewer.swift", "        .tabViewStyle(.page(indexDisplayMode: .never))\n", '        .tabViewStyle(.page(indexDisplayMode: .never))\n        .allowsHitTesting(TestSwitch.plant != "viewer-takes-no-swipe")\n'),
     ("App/Viewer/PictureViewer.swift", "            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)\n            // The picture and the model's name",
      '            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)\n            .offset(x: TestSwitch.plant == "picture-off-centre" ? 20 : 0)\n            // The picture and the model\'s name'),
+    ("App/Viewer/PictureLine.swift", "? grip - x : 0\n", '&& TestSwitch.plant != "grip-jumps-to-the-finger" ? grip - x : 0\n            if ["grip-jumps-to-the-finger", "press-that-rolls-counts"].contains(TestSwitch.plant) { pressed = nil }\n'),
+    ("App/Viewer/PictureLine.swift", "            hand = Hand(x: inside(x, w), n: number(at: x, w), held: true, finger: finger)\n",
+     '            hand = Hand(x: inside(x, w), n: number(at: x, w), held: true, finger: finger)\n            if TestSwitch.plant == "picture-changes-during-drag" { go(number(at: x, w)) }\n'),
+    ("App/Viewer/PictureLine.swift", "            if n != index { go(n) }\n            hand = nil\n",
+     '''            if TestSwitch.plant == "grip-goes-home-first" {
+                hand = nil
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { go(n) }
+                return peek.stop()
+            }
+            if n != index { go(n) }
+            hand = nil
+'''),
+    ("App/Viewer/PictureLine.swift", ".offset(x: -10) }", '.offset(x: TestSwitch.plant == "points-leave-the-grip" ? -40 : -10) }'),
+    ("App/Viewer/PictureLine.swift", "            touch(.away, 0, finger)\n", '            touch(TestSwitch.plant == "taken-drag-counts" ? .lift : .away, (hand?.location(in: self).x ?? 0) + off, finger)\n'),
+    ("App/Viewer/PictureFlight.swift", "let from = drawn ? place(key) : nil", 'let from = drawn && TestSwitch.plant != "picture-comes-from-the-foot" ? place(key) : nil'),
+    ("App/Viewer/PictureFlight.swift", "        UIView.setAnimationsEnabled(false)\n", '        UIView.setAnimationsEnabled(TestSwitch.plant == "slide-runs-under-the-picture")\n'),
+    ("App/Viewer/PictureFlight.swift", "from: Calm.on ? nil : from)", 'from: Calm.on && TestSwitch.plant != "picture-moves-all-the-same" ? nil : from)'),
+    ("App/Viewer/PictureViewer.swift", "guard last.zoom >= 1.2,", 'guard last.zoom >= 1.2, TestSwitch.plant != "no-corners-after-a-zoom",'),
     ("App/Gallery/GalleryView.swift", "            .onChange(of: layout.width) { _, _ in\n                guard gridOrigin == nil, model.presentedPicture == nil else { return }\n                restore",
      '''            .onChange(of: layout.width) { before, after in
                 guard gridOrigin == nil, model.presentedPicture == nil else { return }

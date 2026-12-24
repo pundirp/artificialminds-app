@@ -161,15 +161,55 @@ extension FingerCase {
     /// Less than 2 points in 1,000 changed: nothing moved.
     static let sameLook = 0.002
 
-    func look(_ part: CGRect) -> Look {
-        guard let cg = app.screenshot().image.cgImage else { return Look(px: []) }
+    /// The same from a picture taken earlier (`watching`).
+    func look(_ part: CGRect, in shot: UIImage) -> Look { Look(px: grey(part, Int(part.width / 2), Int(part.height / 2), of: shot)) }
+
+    /// A part of a picture taken earlier, one shade for each point of the screen, line by line.
+    func points(_ part: CGRect, in shot: UIImage) -> [[UInt8]] {
+        let w = Int(part.width), h = Int(part.height), px = grey(part, w, h, of: shot)
+        return px.isEmpty ? [] : (0..<h).map { Array(px[($0 * w)..<(($0 + 1) * w)]) }
+    }
+
+    func look(_ part: CGRect) -> Look { Look(px: grey(part, Int(part.width / 2), Int(part.height / 2))) }
+
+    /// The lines of a part of the screen from its top down, `k` for each point, each at a quarter of the width.
+    func lines(_ part: CGRect, to k: CGFloat) -> [ArraySlice<UInt8>] {
+        let w = Int(part.width / 4), h = Int((part.height * k).rounded()), px = grey(part, w, h)
+        return px.isEmpty ? [] : (0..<h).map { px[($0 * w)..<(($0 + 1) * w)] }
+    }
+
+    /// A part of the screen in grey, `w` by `h`, line by line. The screen's own picture is asked for: a picture of the app
+    /// makes the tool read the whole page first, a third of a second on a long article. On its side the screen's picture may lie
+    /// turned, so there it is the app's.
+    private func grey(_ part: CGRect, _ w: Int, _ h: Int, of kept: UIImage? = nil) -> [UInt8] {
+        let shot = kept ?? (window.width < window.height ? XCUIScreen.main.screenshot() : app.screenshot()).image
+        guard let cg = shot.cgImage else { return [] }
         let k = CGFloat(cg.width) / max(1, window.width)
-        let w = Int(part.width / 2), h = Int(part.height / 2)
-        guard w > 0, h > 0, let cut = cg.cropping(to: CGRect(x: part.minX * k, y: part.minY * k, width: part.width * k, height: part.height * k)) else { return Look(px: []) }
+        guard w > 0, h > 0, let cut = cg.cropping(to: CGRect(x: part.minX * k, y: part.minY * k, width: part.width * k, height: part.height * k)) else { return [] }
         var px = [UInt8](repeating: 0, count: w * h)
         guard let c = CGContext(data: &px, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w, space: CGColorSpaceCreateDeviceGray(),
-                                bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return Look(px: []) }
+                                bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return [] }
         c.draw(cut, in: CGRect(x: 0, y: 0, width: w, height: h))
+        return px
+    }
+
+    /// A part of the screen as the reader sees it, a point for a point, also when the device stands on its side. The
+    /// app's own picture is cut off then (iOS 27.3), so this takes the screen's, which comes as the panel has it.
+    func upright(_ part: CGRect) -> Look {
+        guard let cg = XCUIScreen.main.screenshot().image.cgImage else { return Look(px: []) }
+        let all = window, turned = (cg.width > cg.height) != (all.width > all.height), left = XCUIDevice.shared.orientation == .landscapeLeft
+        let w = Int(part.width), h = Int(part.height), k = CGFloat(cg.width) / (turned ? all.height : all.width)
+        let place = !turned ? part : left ? CGRect(x: all.height - part.maxY, y: part.minX, width: part.height, height: part.width)
+            : CGRect(x: part.minY, y: all.width - part.maxX, width: part.height, height: part.width)
+        let rw = turned ? h : w, rh = turned ? w : h
+        guard w > 0, h > 0, let cut = cg.cropping(to: CGRect(x: place.minX * k, y: place.minY * k, width: place.width * k, height: place.height * k)) else { return Look(px: []) }
+        var raw = [UInt8](repeating: 0, count: w * h)
+        guard let c = CGContext(data: &raw, width: rw, height: rh, bitsPerComponent: 8, bytesPerRow: rw, space: CGColorSpaceCreateDeviceGray(),
+                                bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return Look(px: []) }
+        c.draw(cut, in: CGRect(x: 0, y: 0, width: rw, height: rh))
+        guard turned else { return Look(px: raw) }
+        var px = raw
+        for y in 0..<h { for x in 0..<w { px[y * w + x] = left ? raw[x * rw + (h - 1 - y)] : raw[(w - 1 - x) * rw + y] } }
         return Look(px: px)
     }
 
@@ -188,6 +228,25 @@ extension FingerCase {
     }
 
     // MARK: Layout
+
+    /// The sheet round this list is one shade of paper beside the rows from the list's top to its foot, the rows go on to
+    /// there, and under the list's foot there is no more of the sheet.
+    func reachesItsFoot(_ list: XCUIElement, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
+        let f = atRest(list), foot = f.maxY, dark = 225
+        settledLook(window)
+        let beside = upright(CGRect(x: f.minX - 6, y: f.minY, width: 2, height: f.height - 30)).px
+        guard let paper = beside.first else { return XCTFail("\(what): no picture of it", file: file, line: line) }
+        say("\(what): the list \(f) in \(window.size), paper \(paper)")
+        if let at = beside.firstIndex(where: { abs(Int($0) - Int(paper)) > 5 }) {
+            return XCTFail("\(what): the sheet is grey from \(Int(f.minY) + at / 2) on, and its foot is at \(Int(foot))", file: file, line: line)
+        }
+        XCTAssertGreaterThan(upright(CGRect(x: f.minX, y: foot - f.height / 5, width: f.width, height: f.height / 5)).ink, Self.blankInk,
+                             "\(what): no row stands in the last fifth of its list", file: file, line: line)
+        if foot + 8 < window.maxY {
+            let under = upright(CGRect(x: f.midX - 1, y: foot + 5, width: 2, height: 2)).px.first ?? 255
+            XCTAssertLessThan(Int(under), dark, "\(what): the sheet goes on under its list", file: file, line: line)
+        }
+    }
 
     /// Words, buttons and fields of the app's own screens that run off the sides of the window or lie over each other.
     func layoutFaults() -> (looked: Int, faults: [String]) {

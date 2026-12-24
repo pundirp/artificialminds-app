@@ -41,15 +41,15 @@ enum WidgetData {
     }
 
     /// The picture's small copy from what the app keeps; while the website's small sizes are missing, the original
-    /// file the app keeps in their place, cut down to 700 px as it is read so the widget stays well inside its
-    /// memory limit. Then the bundled copy, if the build has one.
-    static func image(for p: Picture) -> UIImage? {
+    /// file the app keeps in their place, cut down as it is read to what the system takes in a widget of this size
+    /// (WidgetPicture). Then the bundled copy, if the build has one.
+    static func image(for p: Picture, box: CGSize) -> UIImage? {
         if let s = support {
             let ledger = Ledger.load(from: s.appendingPathComponent("ledger.json"))
             for u in [p.smallFile, p.file] {
                 if let h = ledger.files[SiteURL.key(u)] {
                     let f = s.appendingPathComponent("store/files/\(h)")
-                    if let img = downsampled(f, maxPixels: 700) { return img }
+                    if let img = downsampled(f, box: box) { return img }
                 }
             }
         }
@@ -58,7 +58,7 @@ enum WidgetData {
         // R2-C-12: a blank tile; the old look-up asked for Starter/pictures, which no build has).
         if let name = bundledNames[SiteURL.key(p.smallFile)] ?? bundledNames[SiteURL.key(p.file)],
            let dir = Bundle.main.url(forResource: "files", withExtension: nil, subdirectory: "Starter") {
-            return downsampled(dir.appendingPathComponent(name), maxPixels: 700)
+            return downsampled(dir.appendingPathComponent(name), box: box)
         }
         return nil
     }
@@ -74,27 +74,33 @@ enum WidgetData {
         return out
     }()
 
-    static func downsampled(_ url: URL, maxPixels: Int) -> UIImage? {
-        guard let src = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
+    static func downsampled(_ url: URL, box: CGSize) -> UIImage? {
+        guard let src = CGImageSourceCreateWithURL(url as CFURL, nil),
+              let about = CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [CFString: Any],
+              let width = about[kCGImagePropertyPixelWidth] as? Int,
+              let height = about[kCGImagePropertyPixelHeight] as? Int else { return nil }
+        let maxPixels = WidgetPicture.longSide(pictureWidth: width, pictureHeight: height, boxWidth: box.width, boxHeight: box.height)
         let opts: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true,
                                      kCGImageSourceThumbnailMaxPixelSize: maxPixels,
                                      kCGImageSourceCreateThumbnailWithTransform: true]
         return CGImageSourceCreateThumbnailAtIndex(src, 0, opts as CFDictionary).map { UIImage(cgImage: $0) }
     }
 
-    static func entries(count: Int) -> [TodayEntry] {
+    /// The next `count` days for a widget of this size in points. No picture in them is larger than the system takes.
+    static func entries(count: Int, box: CGSize) -> [TodayEntry] {
         guard let index = index() else { return [] }
         let byID = Dictionary(index.pictures.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
-        var last: TodayEntry?
-        return TodaysPicture.timeline(index: index, count: count).compactMap { e in
-            guard let p = byID[e.pictureID] else { return last.map { var x = $0; x.date = e.date; return x } }
-            let img = image(for: p)
+        let days = TodaysPicture.timeline(index: index, count: count)
+        let shown = WidgetPicture.week(days, boxWidth: box.width, boxHeight: box.height) { day in
+            byID[day.pictureID].flatMap { p in
+                image(for: p, box: box).map { WidgetPicture.Read((p, $0), width: Int($0.size.width), height: Int($0.size.height)) }
+            }
+        }
+        return zip(days, shown).map { day, shown in
             // A picture whose file the widget lacks: the last picture shown, with no message.
-            if img == nil, var l = last { l.date = e.date; return l }
-            let entry = TodayEntry(date: e.date, title: p.title, image: img, pictureSize: CGSize(width: p.width, height: p.height),
-                                   focus: p.focus, link: p.url)
-            last = entry
-            return entry
+            guard let p = shown?.0 ?? byID[day.pictureID] else { var x = TodayEntry.placeholder; x.date = day.date; return x }
+            return TodayEntry(date: day.date, title: p.title, image: shown?.1, pictureSize: CGSize(width: p.width, height: p.height),
+                              focus: p.focus, link: p.url)
         }
     }
 }

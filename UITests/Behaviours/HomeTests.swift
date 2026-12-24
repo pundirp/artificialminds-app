@@ -36,6 +36,7 @@ final class HomeTests: FingerCase {
         tap(read, "the open card's Read")
         pageShown(.talkingMachine)
         let list = openMenu()
+        loadMoreArticles(in: list)
         let tile = app.buttons["tile-" + Essay.law.id].firstMatch
         bring(tile, "the Menu's tile of the second article", in: list)
         tap(tile, "the Menu's tile of the second article")
