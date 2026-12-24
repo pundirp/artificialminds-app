@@ -225,10 +225,12 @@ struct GalleryView: View {
                             HStack(alignment: .top, spacing: 10) {
                                 ForEach(row.pictureIDs, id: \.self) { id in
                                     if let p = byID[id] {
-                                        GalleryTile(picture: p, height: CGFloat(row.height)) {
+                                        GalleryTile(picture: p, height: CGFloat(row.height)) { drawn in
                                             gridOrigin = GridOrigin(picture: id, layout: layout)
                                             openedPicture = id
-                                            model.presentedPicture = PictureTarget(pictureID: id)
+                                            PictureFlight.shared.open(p, from: id, drawn: drawn) {
+                                                model.presentedPicture = PictureTarget(pictureID: id)
+                                            }
                                         }
                                     }
                                 }
@@ -308,6 +310,12 @@ struct GalleryView: View {
                 gridOrigin = GridOrigin(picture: picture, layout: layout)
                 proxy.scrollTo(r, anchor: .center)
             }
+            // The viewer is about to go back to the thumbnail of this picture: its row comes into sight first, at the place
+            // it has once the viewer is gone.
+            .onChange(of: PictureFlight.shared.landing) { _, id in
+                guard let id, id != openedPicture || (gridOrigin.map { $0.layout != layout } ?? false), let r = rowOf(id) else { return }
+                proxy.scrollTo(r, anchor: .center)
+            }
             .onChange(of: model.presentedPicture == nil) { _, closed in
                 // Back from the viewer at the row of the picture last shown, which may not be the one first tapped.
                 // A swipe in the viewer overrides the tapped row.
@@ -329,6 +337,13 @@ struct GalleryView: View {
                 withAnimation(reduceMotion ? nil : .default) { proxy.scrollTo(BackToTop.anchor, anchor: .top) }
             }
             }
+            }
+        }
+        .overlay(alignment: .topLeading) {
+            if AppModel.uiTesting {
+                // UI tests only: the pictures that came from their thumbnails and went back.
+                Text(model.readerTrace.filter { $0.contains("picture opens from") || $0.contains("picture closes from") }.suffix(6).joined(separator: "\n"))
+                    .font(.system(size: 1)).opacity(0.01).allowsHitTesting(false).accessibilityIdentifier("gallery-trace")
             }
         }
         // The day's turn can be posted off the main thread; the picture is reckoned on it.
@@ -390,10 +405,17 @@ struct TodayBlock: View {
         let wide = width >= 560
         let aspect = CGFloat(picture.aspect)
         let picWidth = wide ? min(width, min(760, max(300, height * 0.58)) * aspect) : width
-        Button { model.presentedPicture = PictureTarget(pictureID: picture.id) } label: {
+        Button {
+            let small = DecodedPictures.atHand(picture.smallFile, model.listedHash(picture.smallFile))
+            PictureFlight.shared.open(picture, from: PictureFlight.today, drawn: small != nil) {
+                model.presentedPicture = PictureTarget(pictureID: picture.id)
+            }
+        } label: {
             VStack(alignment: .leading, spacing: 0) {
                 GalleryPicture(picture: picture, large: true)
                     .frame(width: picWidth, height: picWidth / aspect)
+                    .opacity(PictureFlight.shared.away == PictureFlight.today ? 0 : 1)
+                    .background { ThumbnailPlace(key: PictureFlight.today) }
                 words.padding(.top, 12)
             }
             .frame(width: picWidth, alignment: .leading)
@@ -449,7 +471,8 @@ private struct FullStrength: ButtonStyle {
 private struct GalleryTile: View {
     let picture: Picture
     let height: CGFloat
-    let open: () -> Void
+    /// Whether the picture is drawn when the reader taps it.
+    let open: (Bool) -> Void
     @State private var state = GalleryTileState.loading
     #if DEBUG
     private static let checkDecode = AppModel.uiTesting &&
@@ -459,9 +482,11 @@ private struct GalleryTile: View {
     #endif
 
     var body: some View {
-        Button(action: open) {
+        Button { open(state == .loaded) } label: {
             GalleryPicture(picture: picture, tileState: $state)
                 .frame(width: height * CGFloat(picture.aspect), height: height)
+                .opacity(PictureFlight.shared.away == picture.id ? 0 : 1)
+                .background { ThumbnailPlace(key: picture.id) }
                 .overlay {
                     if state.failure != nil {
                         Image(systemName: "exclamationmark.triangle")

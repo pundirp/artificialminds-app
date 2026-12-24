@@ -112,6 +112,52 @@ extension FingerCase {
                                                        withVelocity: 1200, thenHoldForDuration: 0)
     }
 
+    /// A press on the picture viewer's line at the place of the picture with this number, `off` points beside it.
+    func pressLine(_ line: GripLine, at number: Int, off: CGFloat = 0) { tap(at: CGPoint(x: line.place(number) + off, y: line.frame.midY)) }
+
+    /// Takes the grip, `off` points from its middle, from one picture's place to another's, and rests there for `hold`
+    /// seconds before the finger lifts.
+    func dragGrip(_ line: GripLine, from a: Int, to b: Int, off: CGFloat = 0, speed: CGFloat, hold: Double) {
+        at(CGPoint(x: line.place(a) + off, y: line.frame.midY)).press(forDuration: 0.1, thenDragTo: at(CGPoint(x: line.place(b) + off, y: line.frame.midY)),
+                                                                     withVelocity: XCUIGestureVelocity(speed), thenHoldForDuration: hold)
+    }
+
+    /// A press on the grip in which the finger rolls a few points and lifts.
+    func rollOnGrip(_ line: GripLine, at number: Int, by dx: CGFloat) {
+        let p = CGPoint(x: line.place(number) + 6, y: line.frame.midY)
+        at(p).press(forDuration: 0.2, thenDragTo: at(CGPoint(x: p.x + dx, y: p.y)), withVelocity: 60, thenHoldForDuration: 0.3)
+    }
+
+    /// Two quick taps in the middle of a thing.
+    func tapTwice(_ e: XCUIElement, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
+        guard isThere(e, within: 10) else { return XCTFail("\(what): it is not there to tap", file: file, line: line) }
+        let f = atRest(e)
+        at(CGPoint(x: f.midX, y: f.midY)).doubleTap()
+    }
+
+    /// Does something and keeps a picture of the screen as often as the tool can take one, from before it until `after` seconds
+    /// later. The pictures are taken beside the act, so they show the screen while a finger is still on it.
+    func watching(after: Double = 0, _ act: () -> Void) -> [UIImage] {
+        final class Film: @unchecked Sendable {
+            private let lock = NSLock()
+            private var shots: [XCUIScreenshot] = [], over = false
+            var isOver: Bool { lock.withLock { over } }
+            func add(_ s: XCUIScreenshot) { lock.withLock { shots.append(s) } }
+            func end() -> [UIImage] { lock.withLock { over = true; return shots.map(\.image) } }
+        }
+        let film = Film(), ended = DispatchSemaphore(value: 0)
+        film.add(XCUIScreen.main.screenshot())
+        DispatchQueue.global(qos: .userInitiated).async {
+            while !film.isOver { film.add(XCUIScreen.main.screenshot()) }
+            ended.signal()
+        }
+        act()
+        usleep(UInt32(after * 1_000_000))
+        let all = film.end()
+        _ = ended.wait(timeout: .now() + 5)
+        return all
+    }
+
     /// Two fingers on a thing move apart: `scale` 2.5 leaves them two and a half times as far from each other.
     func pinch(_ e: XCUIElement, by scale: CGFloat) {
         e.pinch(withScale: scale, velocity: scale > 1 ? 2 : -2)

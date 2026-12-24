@@ -7,8 +7,8 @@ import AMCore
 ///
 /// The owner, 22 December 2026: "Move the advance thing to the bottom and lay out the info below 'I' above. It's
 /// rendering a weird scroll bar". So:
-/// - The advance row (the arrows with their numbers, "60 of 99" between them, and the line that shows where this picture
-///   is) stands at the bottom of the screen and never moves.
+/// - The advance row (the arrows with their numbers, "60 of 99" between them, and over them the line with its grip, which
+///   shows where this picture is and takes a drag through all of them: PictureLine) stands at the bottom of the screen and never moves.
 /// - Under the picture, at the full width of the text column: the title with the "i" and the dots at the right of its
 ///   line, then the note the "i" opens, whole. Nothing scrolls inside itself: when picture, title and note together are
 ///   taller than the space over the advance row, all three scroll as one page, with no scroll bar.
@@ -30,8 +30,24 @@ struct PictureViewer: View {
 
     init(startID: String) {
         self.startID = startID
+        let start = PictureFlight.shared.start.flatMap { $0.picture == startID ? $0 : nil }
+        _start = State(initialValue: start)
+        _ground = State(initialValue: start?.from == nil ? 1 : 0)
+        _controls = State(initialValue: start?.from == nil ? 1 : 0)
         _current = State(initialValue: startID)   // the first frame shows the chosen picture, not picture 1 (S-22)
     }
+    /// The thumbnail this viewer came from, and the picture on its way from it or back (PictureFlight).
+    @State private var start: PictureFlight.Start?
+    @State private var trip: FlyingPicture.Trip?
+    @State private var arrived = false
+    @State private var leaving = false
+    /// The picture goes with the rest of the viewer: there is no thumbnail for it to go back to.
+    @State private var fading = false
+    @State private var ground: Double
+    @State private var controls: Double
+    @State private var place = ViewerPlace()
+    /// A hand is at the line: its own number shows, so "21 of 99" steps aside.
+    @State private var lineRead = false
     @State private var showNote = false
     /// Taps on the two arrows: each moves once for a tap.
     @State private var backPlays = 0
@@ -125,7 +141,7 @@ struct PictureViewer: View {
                                 .scrollPosition($page)
                                 .onScrollGeometryChange(for: CGFloat.self, of: \.containerSize.height) { _, h in shownHeight = h }
                                 .onScrollGeometryChange(for: CGFloat.self, of: \.contentSize.height) { _, h in pageHeight = h; moveUp() }
-                            advance(pictures, i)
+                            advance(pictures, i, window: size.width)
                         }
                     }
                     .frame(width: min(320, size.width * 0.38))
@@ -156,19 +172,28 @@ struct PictureViewer: View {
                         .onScrollGeometryChange(for: CGFloat.self, of: \.containerSize.height) { _, h in shownHeight = h }
                         .onScrollGeometryChange(for: CGFloat.self, of: \.contentSize.height) { _, h in pageHeight = h; moveUp() }
                     }
-                    if pictures.indices.contains(i) { advance(pictures, i).frame(width: max(0, text)) }
+                    if pictures.indices.contains(i) { advance(pictures, i, window: size.width).frame(width: max(0, text)) }
                 }
                 .frame(width: size.width, height: size.height)
             }
         }
         // Nothing moves because a keyboard shows (blind C retest R2-C-01): the window's size alone sets the boxes.
         .ignoresSafeArea(.keyboard)
-        .background(Theme.paper.ignoresSafeArea())
-        .onKeyPress(.escape) { dismiss(); return .handled }
-        .accessibilityAction(.escape) { dismiss() }   // VoiceOver's two-finger scrub closes the viewer (S-20)
+        .background(Theme.paper.opacity(ground).ignoresSafeArea())
+        .overlay {
+            if let trip { GeometryReader { _ in FlyingPicture(state: trip) }.ignoresSafeArea() }
+        }
+        .modifier(OverTheGallery(on: start?.from != nil))
+        .onAppear { arrive(pictures) }
+        .onDisappear {
+            PictureFlight.shared.moveAgain()
+            if let start, PictureFlight.shared.start == start { PictureFlight.shared.done() }
+        }
+        .onKeyPress(.escape) { close(); return .handled }
+        .accessibilityAction(.escape) { close() }   // VoiceOver's two-finger scrub closes the viewer (S-20)
         // Escape and the arrow keys, with the note open or not (B-07, S-21), through a UIKit key catcher.
         .background {
-            KeyCatcher(escape: { dismiss() },
+            KeyCatcher(escape: { close() },
                        left: { if i > 0 { withAnimation { current = pictures[i - 1].id } } },
                        right: { if i + 1 < pictures.count { withAnimation { current = pictures[i + 1].id } } })
                 .frame(width: 1, height: 1).accessibilityHidden(true)
@@ -199,10 +224,81 @@ struct PictureViewer: View {
         .modifier(SpokenTrace())
     }
 
+    // MARK: From the thumbnail and back
+
+    /// The picture moves from its thumbnail to its place, and the rest of the viewer comes up round it.
+    private func arrive(_ pictures: [Picture]) {
+        guard !arrived, trip == nil, let start, let from = start.from, let p = pictures.first(where: { $0.id == startID }),
+              let image = drawing(of: p) else {
+            ground = 1; controls = 1; arrived = true
+            if start != nil { Task { @MainActor in try? await Task.sleep(for: .milliseconds(50)); PictureFlight.shared.moveAgain() } }
+            return
+        }
+        trip = .init(picture: p, image: image, rect: from, mark: 0)
+        PictureFlight.shared.away = start.key
+        Task { @MainActor in
+            // The first layout tells where the picture belongs.
+            try? await Task.sleep(for: .milliseconds(16))
+            for _ in 0..<6 where place.home(p) == nil { try? await Task.sleep(for: .milliseconds(16)) }
+            PictureFlight.shared.moveAgain()
+            guard !leaving else { return }
+            guard let home = place.home(p) else { return land() }
+            model.trace("picture opens from \(NSCoder.string(for: from)) to \(NSCoder.string(for: home))")
+            withAnimation(.timingCurve(0.2, 0.6, 0.3, 1, duration: 0.3 * Calm.second)) { trip?.rect = home; trip?.mark = 1 }
+            withAnimation(.easeOut(duration: 0.3 * Calm.second)) { ground = 1 }
+            withAnimation(.easeOut(duration: 0.18 * Calm.second).delay(0.12 * Calm.second)) { controls = 1 }
+            try? await Task.sleep(for: .seconds(0.32 * Calm.second))
+            if !leaving { land() }
+        }
+    }
+
+    private func land() {
+        PictureFlight.still { trip = nil; arrived = true; ground = 1; controls = 1 }
+        PictureFlight.shared.away = nil
+    }
+
+    private func drawing(of p: Picture) -> UIImage? {
+        let large = p.file(atLeast: 1200)
+        return DecodedPictures.atHand(large, model.listedHash(large)) ?? DecodedPictures.atHand(p.smallFile, model.listedHash(p.smallFile))
+    }
+
+    /// Every way out of the viewer. Opened from the Gallery, the picture on show goes back into its own thumbnail there. One
+    /// that is zoomed, or whose thumbnail cannot be seen, fades where it is.
+    private func close(pulled: CGFloat = 0) {
+        guard !leaving else { return }
+        guard let start else { return dismiss() }
+        leaving = true
+        let flight = PictureFlight.shared
+        guard start.from != nil, !Calm.on else { flight.holdStill(); return dismiss() }
+        let p = model.index?.pictures.first { $0.id == current }
+        let home = trip?.rect ?? p.flatMap { place.home($0) }?.offsetBy(dx: 0, dy: pulled)
+        let key = current == start.picture ? start.key : current
+        flight.landing = current
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(34))        // the Gallery's row comes into sight under the viewer
+            if let p, let home, let image = drawing(of: p), !place.zoomed, !home.intersects(place.bar.insetBy(dx: 0, dy: 1)), let to = flight.place(key) {
+                model.trace("picture closes from \(NSCoder.string(for: home)) to \(NSCoder.string(for: to))")
+                if trip == nil { PictureFlight.still { trip = .init(picture: p, image: image, rect: home, mark: 1) } }
+                flight.away = key
+                await Task.yield()
+                withAnimation(.timingCurve(0.2, 0.6, 0.3, 1, duration: 0.26 * Calm.second)) { trip?.rect = to; trip?.mark = 0 }
+                withAnimation(.easeOut(duration: 0.26 * Calm.second)) { ground = 0 }
+                withAnimation(.easeOut(duration: 0.15 * Calm.second)) { controls = 0 }
+                try? await Task.sleep(for: .seconds(0.28 * Calm.second))
+            } else {
+                withAnimation(.easeOut(duration: 0.2)) { ground = 0; controls = 0; fading = true }
+                try? await Task.sleep(for: .milliseconds(210))
+            }
+            flight.holdStill()
+            dismiss()
+            flight.done()
+        }
+    }
+
     private var closeBar: some View {
         HStack {
             Spacer()
-            Button { dismiss() } label: {
+            Button { close() } label: {
                 InkIcon("am-close", size: 28).foregroundStyle(Theme.ink)
                     .frame(width: 44, height: 44).contentShape(Rectangle())
             }
@@ -211,17 +307,23 @@ struct PictureViewer: View {
             .keyboardShortcut(.cancelAction)     // Escape (B-07, B-19)
         }
         .padding(.horizontal, 12)
+        .opacity(controls)
+        .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .global) }) { place.bar = $0 }
     }
 
     private func pages(_ pictures: [Picture]) -> some View {
         TabView(selection: $current) {
             ForEach(pictures) { p in
-                ZoomablePicture(picture: p, isCurrent: p.id == current, onPullDown: { dismiss() }).tag(p.id)
+                ZoomablePicture(picture: p, isCurrent: p.id == current, place: place, onPullDown: { close(pulled: $0) }).tag(p.id)
             }
         }
         .tabViewStyle(.page(indexDisplayMode: .never))
+        // Never quite clear while a copy of the picture is on its way: a finger that is quicker still finds the pages.
+        .opacity(fading ? 0 : trip == nil && (arrived || start?.from == nil) ? 1 : 0.011)
+        .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .global) }) { place.pages = $0 }
         .onChange(of: current) { _, id in
             showNote = false
+            place.zoomed = false
             up = 0
             wanted = nil
             page.scrollTo(edge: .top)
@@ -269,24 +371,36 @@ struct PictureViewer: View {
                     .transition(.opacity)
             }
         }
+        .opacity(controls)
     }
 
     /// The advance row, at the bottom of the screen: the picture before, "60 of 99", the picture after, under the line
     /// that shows where this picture is in the collection. Its text stops growing at XXL, so the three stay on one row.
-    private func advance(_ pictures: [Picture], _ i: Int) -> some View {
+    private func advance(_ pictures: [Picture], _ i: Int, window: CGFloat) -> some View {
         VStack(spacing: 0) {
-            PlaceLine(index: i, count: pictures.count)
+            GeometryReader { g in
+                // As long as the website's line, in the middle of the row.
+                PictureLine(pictures: pictures, index: i, window: window, row: g.size.width, reading: $lineRead) { n in
+                    guard pictures.indices.contains(n), !leaving else { return }
+                    PictureFlight.still { current = pictures[n].id }
+                }
+                .frame(width: min(g.size.width, PictureLine.length(in: window)))
+                .frame(maxWidth: .infinity)
+            }
+            .frame(height: PictureLine.strip)
             ZStack {
                 HStack(spacing: 0) {
                     arrow(to: i > 0 ? pictures[i - 1] : nil, number: i, of: pictures.count, forward: false)
                     Spacer(minLength: 0)
                     arrow(to: i + 1 < pictures.count ? pictures[i + 1] : nil, number: i + 2, of: pictures.count, forward: true)
                 }
-                PlaceCount(index: i, count: pictures.count, status: status).padding(.horizontal, Self.arrowWidth + 4)
+                PlaceCount(index: i, count: pictures.count, status: status, aside: lineRead).padding(.horizontal, Self.arrowWidth + 4)
             }
             .frame(height: 48)
+            .zIndex(1)               // the arrows keep all of their room where the line's band ends over them
         }
         .padding(.bottom, 4)
+        .opacity(controls)
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
     }
 
@@ -426,23 +540,31 @@ enum SavedPictures {
     }
 }
 
-/// The line with the mark where this picture is in the collection (the mock's slider, shown, not dragged yet).
-private struct PlaceLine: View {
-    var index: Int
-    var count: Int
-
-    var body: some View {
-        GeometryReader { g in
-            let x = count > 1 ? g.size.width * CGFloat(index) / CGFloat(count - 1) : 0
-            ZStack(alignment: .leading) {
-                Rectangle().fill(Theme.hair).frame(height: 1)
-                InkIcon("am-position-marker", size: 12).foregroundStyle(Theme.ink).offset(x: x - 6)
-            }
-            .frame(height: 12)
-        }
-        .frame(height: 12)
-        .accessibilityHidden(true)
+/// The Gallery shows through while a picture comes from it or goes back to it. From anywhere else the viewer comes up as before.
+private struct OverTheGallery: ViewModifier {
+    var on: Bool
+    func body(content: Content) -> some View {
+        if on { content.presentationBackground(.clear) } else { content }
     }
+}
+
+/// Four corners, 10 points long, white with a dark edge, so they show on a light picture and on a dark one.
+private final class CornerMarks: UIView {
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        isUserInteractionEnabled = false
+        isAccessibilityElement = false
+        let b = bounds.insetBy(dx: 2, dy: 2), n: CGFloat = 9, path = UIBezierPath()
+        for (x, y, dx, dy) in [(b.minX, b.minY, n, n), (b.maxX, b.minY, -n, n), (b.maxX, b.maxY, -n, -n), (b.minX, b.maxY, n, -n)] {
+            path.move(to: CGPoint(x: x + dx, y: y)); path.addLine(to: CGPoint(x: x, y: y)); path.addLine(to: CGPoint(x: x, y: y + dy))
+        }
+        for (width, colour) in [(3.6, UIColor(white: 0, alpha: 0.75)), (2, .white)] as [(CGFloat, UIColor)] {
+            let l = CAShapeLayer()
+            l.path = path.cgPath; l.fillColor = nil; l.lineWidth = width; l.lineCap = .square; l.strokeColor = colour.cgColor
+            layer.addSublayer(l)
+        }
+    }
+    required init?(coder: NSCoder) { fatalError("not from a file") }
 }
 
 /// "1 of 99". A status ("Saved to Photos") stands in its place for a moment, so nothing moves to make room for it.
@@ -450,6 +572,8 @@ private struct PlaceCount: View {
     var index: Int
     var count: Int
     var status: String?
+    /// The line shows its own number under a hand.
+    var aside: Bool
 
     var body: some View {
         ZStack {
@@ -458,7 +582,7 @@ private struct PlaceCount: View {
                 Text(" of \(count)").font(Theme.serif(15).lowercaseSmallCaps()).foregroundStyle(Theme.grey)
             }
             .accessibilityElement(children: .combine)
-            .opacity(status == nil ? 1 : 0)
+            .opacity(status == nil && !aside ? 1 : 0)
             if let status {
                 Text(status).font(Theme.serif(15)).foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.center)
@@ -476,10 +600,12 @@ struct ZoomablePicture: View {
     @Environment(AppModel.self) private var model
     var picture: Picture
     var isCurrent: Bool
-    var onPullDown: () -> Void
+    var place: ViewerPlace
+    var onPullDown: (CGFloat) -> Void
 
     var body: some View {
-        ZoomHost(content: AnyView(PictureFace(picture: picture).environment(model)), isCurrent: isCurrent, onPullDown: onPullDown)
+        ZoomHost(content: AnyView(PictureFace(picture: picture).environment(model)), isCurrent: isCurrent,
+                 aspect: picture.aspect, place: place, onPullDown: onPullDown)
             .padding(.horizontal, 12)
             .accessibilityElement(children: .contain)
     }
@@ -515,7 +641,10 @@ private struct PictureFace: View {
 struct ZoomHost: UIViewRepresentable {
     var content: AnyView
     var isCurrent: Bool
-    var onPullDown: () -> Void
+    var aspect: Double
+    var place: ViewerPlace
+    /// How far the picture had been pulled down when the finger let it go.
+    var onPullDown: (CGFloat) -> Void
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
@@ -563,7 +692,11 @@ struct ZoomHost: UIViewRepresentable {
         context.coordinator.parent = self
         context.coordinator.host?.rootView = content
         // A picture swiped away goes back to its whole view.
-        if !isCurrent, sv.zoomScale > 1.001 { sv.setZoomScale(1, animated: false) }
+        if !isCurrent {
+            if sv.zoomScale > 1.001 { sv.setZoomScale(1, animated: false) }
+            context.coordinator.lastArea = nil
+            sv.marks?.removeFromSuperview()
+        }
     }
 
     @MainActor
@@ -576,6 +709,42 @@ struct ZoomHost: UIViewRepresentable {
 
         init(_ parent: ZoomHost) { self.parent = parent }
 
+        // MARK: The last zoomed area (the website's `#zmark`, 23 December 2026)
+
+        /// The part of the box that showed before the reader zoomed out, and how large it was drawn.
+        struct Area { var rect: CGRect; var zoom: CGFloat }
+        var lastArea: Area?
+
+        private func area(_ sv: UIScrollView) -> Area? {
+            let z = sv.zoomScale, box = sv.bounds.size
+            guard z > 1.001 else { return nil }
+            let w = box.width / z, h = box.height / z
+            return Area(rect: CGRect(x: min(box.width - w, max(0, sv.contentOffset.x / z)), y: min(box.height - h, max(0, sv.contentOffset.y / z)),
+                                     width: w, height: h), zoom: z)
+        }
+
+        /// While two fingers close, the area near the pinch's largest zoom is the one that counts.
+        func scrollViewDidZoom(_ sv: UIScrollView) {
+            if parent.isCurrent { parent.place.zoomed = sv.zoomScale > 1.01 }
+            guard let pinch = sv.pinchGestureRecognizer, [.began, .changed].contains(pinch.state), let now = area(sv) else { return }
+            if lastArea.map({ now.zoom >= $0.zoom * 0.97 }) ?? true { lastArea = now }
+        }
+
+        /// The whole picture is back and at rest: four corners show where the reader was looking, for under half a second. Not
+        /// after a zoom of less than 1.2 times, whose corners would be the picture's own, and not with Reduce Motion.
+        private func showLastArea() {
+            guard let last = lastArea, let sv = scrollView else { return }
+            lastArea = nil
+            let box = sv.bounds.size, w = min(box.width, box.height * parent.aspect), h = w / parent.aspect
+            let rect = last.rect.intersection(CGRect(x: (box.width - w) / 2, y: box.height - h, width: w, height: h))
+            guard last.zoom >= 1.2, !Calm.on, parent.isCurrent, !rect.isNull, rect.width > 24, rect.height > 24 else { return }
+            sv.marks?.removeFromSuperview()
+            let marks = CornerMarks(frame: rect.insetBy(dx: -1, dy: -1))
+            sv.addSubview(marks)
+            sv.marks = marks
+            UIView.animate(withDuration: 0.25 * Calm.second, delay: 0.19 * Calm.second, options: .curveEaseInOut, animations: { marks.alpha = 0 }, completion: { _ in marks.removeFromSuperview() })
+        }
+
         func viewForZooming(in scrollView: UIScrollView) -> UIView? { host?.view }
 
         /// Back at the whole picture: exactly the box again.
@@ -583,10 +752,11 @@ struct ZoomHost: UIViewRepresentable {
             // Pinched back almost to the whole picture: the rest of the way, so it is never left a little enlarged, where
             // a pull down does not close it.
             if scale > sv.minimumZoomScale + 0.001, scale < 1.12 { sv.setZoomScale(sv.minimumZoomScale, animated: true); return }
-            guard scale <= sv.minimumZoomScale + 0.001, let v = view else { return }
+            guard scale <= sv.minimumZoomScale + 0.001, let v = view else { lastArea = nil; return }
             v.center = CGPoint(x: sv.bounds.width / 2, y: sv.bounds.height / 2)
             sv.contentSize = sv.bounds.size
             sv.contentOffset = .zero
+            showLastArea()
         }
 
         /// The scroll view that holds the picture and its words as one page, when they need to scroll.
@@ -602,6 +772,7 @@ struct ZoomHost: UIViewRepresentable {
         @objc func doubleTap(_ r: UITapGestureRecognizer) {
             guard let sv = scrollView, let v = host?.view else { return }
             if sv.zoomScale > 1.01 {
+                lastArea = area(sv)
                 sv.setZoomScale(1, animated: true)
             } else {
                 let p = r.location(in: v)
@@ -626,7 +797,7 @@ struct ZoomHost: UIViewRepresentable {
                 v.transform = CGAffineTransform(translationX: 0, y: max(0, t.y))
             case .ended, .cancelled, .failed:
                 if g.state == .ended && (t.y > 120 || g.velocity(in: sv).y > 900) {
-                    parent.onPullDown()
+                    parent.onPullDown(max(0, t.y))
                 } else {
                     UIView.animate(withDuration: 0.25, animations: { v.transform = .identity }, completion: { _ in sv.pulling = false })
                 }
@@ -657,12 +828,20 @@ struct ZoomHost: UIViewRepresentable {
 final class ZoomScrollView: UIScrollView {
     weak var content: UIView?
     var pulling = false
+    weak var marks: UIView?
     private var laidOutFor: CGSize = .zero
+
+    /// The reader's next touch takes the corner marks away.
+    override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        if event?.type == .touches { marks?.removeFromSuperview() }
+        return super.hitTest(point, with: event)
+    }
 
     override func layoutSubviews() {
         super.layoutSubviews()
         guard let content, bounds.size != laidOutFor, !isZooming, !pulling else { return }
         laidOutFor = bounds.size
+        marks?.removeFromSuperview()
         if zoomScale > minimumZoomScale + 0.001 { setZoomScale(minimumZoomScale, animated: false) }
         content.transform = .identity
         content.bounds = CGRect(origin: .zero, size: bounds.size)

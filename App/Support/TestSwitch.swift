@@ -77,6 +77,11 @@ enum TestSwitch {
     /// the first web view are not asked for, and the second web view starts it (SiteWebView.swallowLeft).
     /// SPARESILENT (step 7e): a spare's blank page never counts as loaded, so its page process seems never to answer.
     /// SLOWCOVERS: screens go up and down five times slower, as on a phone that is short of time (fix-reader2, F7R).
+    /// LINECANCEL: the picture viewer's line loses its touch to another gesture after 2.5 s (PictureLine).
+    /// LINETURN: the window turns on its side 2 s after a finger takes hold of that line. The test tool cannot turn the device while
+    /// it holds a finger down.
+    /// SLOWPICTURES: a picture on its way from its thumbnail or back, the corners after a zoom and the grip's way to a new place take ten times as long, so that a
+    /// test on a busy Mac sees them (Calm).
     /// BUSY: the main thread is held most of the time for 6 s from an address's arrival, as on a slow machine.
     static func force(_ name: String) -> Bool { forced.contains(name) }
     private static let forced: Set<String> = list("-uiTestingForce")

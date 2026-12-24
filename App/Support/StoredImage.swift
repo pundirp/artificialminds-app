@@ -61,6 +61,11 @@ enum DecodedPictures {
 
     static func kept(_ hash: String) -> UIImage? { cache.object(forKey: hash as NSString) }
 
+    /// The picture at this address if it is decoded already. Nothing is read or decoded for it.
+    static func atHand(_ url: URL, _ expected: String?) -> UIImage? {
+        (expected ?? byURL.object(forKey: url as NSURL) as String?).flatMap(kept)
+    }
+
     static func keep(_ image: UIImage, _ hash: String, at url: URL) {
         byURL.setObject(hash as NSString, forKey: url as NSURL)
         cache.setObject(image, forKey: hash as NSString, cost: Int(image.size.width * image.size.height * image.scale * image.scale) * 4)

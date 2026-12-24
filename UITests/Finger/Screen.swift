@@ -161,6 +161,15 @@ extension FingerCase {
     /// Less than 2 points in 1,000 changed: nothing moved.
     static let sameLook = 0.002
 
+    /// The same from a picture taken earlier (`watching`).
+    func look(_ part: CGRect, in shot: UIImage) -> Look { Look(px: grey(part, Int(part.width / 2), Int(part.height / 2), of: shot)) }
+
+    /// A part of a picture taken earlier, one shade for each point of the screen, line by line.
+    func points(_ part: CGRect, in shot: UIImage) -> [[UInt8]] {
+        let w = Int(part.width), h = Int(part.height), px = grey(part, w, h, of: shot)
+        return px.isEmpty ? [] : (0..<h).map { Array(px[($0 * w)..<(($0 + 1) * w)]) }
+    }
+
     func look(_ part: CGRect) -> Look { Look(px: grey(part, Int(part.width / 2), Int(part.height / 2))) }
 
     /// The lines of a part of the screen from its top down, `k` for each point, each at a quarter of the width.
@@ -172,9 +181,9 @@ extension FingerCase {
     /// A part of the screen in grey, `w` by `h`, line by line. The screen's own picture is asked for: a picture of the app
     /// makes the tool read the whole page first, a third of a second on a long article. On its side the screen's picture may lie
     /// turned, so there it is the app's.
-    private func grey(_ part: CGRect, _ w: Int, _ h: Int) -> [UInt8] {
-        let shot = window.width < window.height ? XCUIScreen.main.screenshot() : app.screenshot()
-        guard let cg = shot.image.cgImage else { return [] }
+    private func grey(_ part: CGRect, _ w: Int, _ h: Int, of kept: UIImage? = nil) -> [UInt8] {
+        let shot = kept ?? (window.width < window.height ? XCUIScreen.main.screenshot() : app.screenshot()).image
+        guard let cg = shot.cgImage else { return [] }
         let k = CGFloat(cg.width) / max(1, window.width)
         guard w > 0, h > 0, let cut = cg.cropping(to: CGRect(x: part.minX * k, y: part.minY * k, width: part.width * k, height: part.height * k)) else { return [] }
         var px = [UInt8](repeating: 0, count: w * h)
