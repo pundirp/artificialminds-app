@@ -28,8 +28,8 @@
    "project": "1",
    "status": "live",
    "lang": "en",
-   "hash": "69989bdca063978d36a33be28fef9c728ad1a57d4f592388457035cc904744be",
-   "bytes": 206575,
+   "hash": "03606e8c3918069c10b5608bcc0615aedffa79b87f9b8dfbce66689ec6c6c707",
+   "bytes": 214412,
    "gallery": {
     "url": "https://artificial-minds.org/stillpoint/collection.html",
     "title": "The Collection",
@@ -62,8 +62,8 @@
    "project": "2",
    "status": "live",
    "lang": "en",
-   "hash": "4abc532ac5d6345fb2fbd32c18e20f3d658e82b1c9c97da3557084a89957dd3c",
-   "bytes": 655205,
+   "hash": "a45cff3e1de5f3a270b63a282eb8ff2dab41fac44d06bdd19d7a5812e5750f84",
+   "bytes": 664021,
    "chapters": [
     {
      "num": "I",
@@ -120,8 +120,8 @@
    "label": "Experiment 1",
    "status": "live",
    "lang": "en",
-   "hash": "8cf3ea7e62f965de06a892b2304843640ca8638df99f22f64430d52286995718",
-   "bytes": 240725
+   "hash": "c1c63a55a87cb01b62b6022ec0bd4e68a7b1372b7205803d9895db0dc74f5ea1",
+   "bytes": 248755
   },
   {
    "id": "human-or-machine",
@@ -149,8 +149,8 @@
    "label": "Experiment 2",
    "status": "live",
    "lang": "en",
-   "hash": "bbb46b4703cf477fcdef96b2e471c9d74d0fe3347f554488d98d57f844222895",
-   "bytes": 324696
+   "hash": "7e345eaf368d30e4a6ae6b28050e74005f25ddbc07d368b5d2ce2389c536f752",
+   "bytes": 332809
   },
   {
    "id": "grammar-trap",
@@ -178,8 +178,8 @@
    "label": "Experiment 3",
    "status": "live",
    "lang": "en",
-   "hash": "2ddfd8ab889b9940a3b82d05bc0f137339c696c20668a7dcf0f274d8d6c27dca",
-   "bytes": 279072
+   "hash": "eb4d1b56d80f5656c723785d8c346961cf4c43cdeec2047644adeb2010db89ea",
+   "bytes": 287639
   },
   {
    "id": "stitched-movie",
@@ -207,8 +207,8 @@
    "label": "Experiment 4",
    "status": "live",
    "lang": "en",
-   "hash": "d43172bdebbcb194a20377e07cb253c0169b276471deccd23ae4556e7ec976fc",
-   "bytes": 253118
+   "hash": "b83695c74dc9f108a3238710cfce839907ed08a46fd4202d2cf1606438234f0f",
+   "bytes": 261753
   },
   {
    "id": "where-the-light-begins",
@@ -236,8 +236,8 @@
    "label": "Experiment 5",
    "status": "live",
    "lang": "en",
-   "hash": "4c80c21c49a1a6e845bbc41acf9840a976dd4e6e7e5e6f89804b410cbae7383c",
-   "bytes": 277036
+   "hash": "2ade8df3272d412620837f0624efa20056e041b9d9bc268e6df245c762a55c8a",
+   "bytes": 285062
   },
   {
    "id": "2b",
@@ -263,8 +263,8 @@
    "project": "3",
    "status": "live",
    "lang": "en",
-   "hash": "15700f4210c94069c5b886ae12b463ce15f3e9d0b873703fffb25be4c787cdf1",
-   "bytes": 527395,
+   "hash": "b0fc3dc13f15a78f03673f5cb4e7ffb0a9bdcf8e0518d6f0459c214acd8c7669",
+   "bytes": 535917,
    "chapters": [
     {
      "num": "",
@@ -337,8 +337,8 @@
    "project": "4",
    "status": "live",
    "lang": "en",
-   "hash": "e21f9aac2b37cb657d63d4f796f361e9adcedbf0c00271fd7ec20287f4ba8c26",
-   "bytes": 3227885,
+   "hash": "3ced835e07ed811b568b8c9d2c7631e79f4e1638fd207e94e5f9bf27f276c23f",
+   "bytes": 2455730,
    "chapters": [
     {
      "num": "1",
@@ -410,8 +410,8 @@
    "project": "5",
    "status": "live",
    "lang": "en",
-   "hash": "903dad60e017d715f088ed106d6da328ac9c970a223a523e5b20d46d9646463d",
-   "bytes": 883409,
+   "hash": "f477f00175c91cd723e8359c98463800e0ffa69e204fba7dc59aa279e0eb6efc",
+   "bytes": 892151,
    "chapters": [
     {
      "num": "1",
@@ -491,8 +491,8 @@
    "project": "6",
    "status": "live",
    "lang": "en",
-   "hash": "733cf3a84d0263c7d18f543198b768a10f69584faba70f9e28772b226a6a0402",
-   "bytes": 3903923,
+   "hash": "a6cd5cfbadf3e37532fab9d15be27c3b6e990d16c23e396f8ca415fbb54d6278",
+   "bytes": 3912512,
    "chapters": [
     {
      "num": "1",
@@ -563,8 +563,8 @@
    "project": "7",
    "status": "live",
    "lang": "en",
-   "hash": "c3f023f89ab1f5210a7aa3237f69c6fe30263e90c5d8bb2e5f9c9e4f41cf58bc",
-   "bytes": 274743,
+   "hash": "e44c2f2be926b02a642f61dd266aa918be7da05e6d1bc472e655bbca8118c686",
+   "bytes": 282776,
    "chapters": [
     {
      "num": "",
@@ -628,8 +628,8 @@
    "project": "8",
    "status": "live",
    "lang": "en",
-   "hash": "57d917b1a687dee489d99bfa0a93df6194a5210ab9be4168ca550cf81d11ddf3",
-   "bytes": 868250,
+   "hash": "081b43e00500428ae0e470c26c5cb4fb7469b3fe11f76aadfef60716f83bd716",
+   "bytes": 876739,
    "chapters": [
     {
      "num": "1",
@@ -700,8 +700,8 @@
    "project": "9",
    "status": "live",
    "lang": "en",
-   "hash": "71e4e4efc39920d8ad99d3edbeecbdfc1538abd6a7b7005fce9482bbc97113b1",
-   "bytes": 666998,
+   "hash": "dbae4b8237f46dc2660be3abe375a0f1d9cc67d7f477ed51b5907c8247e8ce60",
+   "bytes": 675024,
    "chapters": [
     {
      "num": "",
@@ -745,8 +745,8 @@
    "project": "10",
    "status": "live",
    "lang": "en",
-   "hash": "38d512fcc3dca11700ae26b2880d9fcd03fbc678422542a5ba56868ceb32d352",
-   "bytes": 604738,
+   "hash": "225eb5e2fdbb9b876df35c0981bd80f25affd26934bcb602bc24783be34123b7",
+   "bytes": 613897,
    "chapters": [
     {
      "num": "1",
@@ -841,8 +841,8 @@
    "project": "11",
    "status": "live",
    "lang": "en",
-   "hash": "9f58d5e4ec3091b0f22c348f5cead5e91800a135ddb4470eed2806ccb2e80a13",
-   "bytes": 609646,
+   "hash": "11534ba5d9e7b06cd122a0b7bcdf0adfdb83225e74ed9cacce37064c5eb0799b",
+   "bytes": 618124,
    "chapters": [
     {
      "num": "I",
@@ -964,8 +964,8 @@
    "project": "12",
    "status": "live",
    "lang": "en",
-   "hash": "6e0f5c7d35001f86f84604997b6cd10f54c5f7a4a5e8a8e3ebaf1cb97dbe6842",
-   "bytes": 408632,
+   "hash": "006ca9434839e717e1d90f5c58f81c59cb94040c85d7b7a3533b94e02c3b96ef",
+   "bytes": 417424,
    "chapters": [
     {
      "num": "",
@@ -1038,8 +1038,8 @@
  "gallery": {
   "url": "https://artificial-minds.org/stillpoint/collection.html",
   "data": "https://artificial-minds.org/stillpoint/data.js",
-  "hash": "0685d57faebe979617ea7e0fdebb388573eed2c8b8e5c6e81f8b19dddf3c3568",
-  "bytes": 47432
+  "hash": "e2801a41b207de66761b2b1bb18b3c2faa9748026894ea0a8a04435cd96fbedd",
+  "bytes": 47417
  },
  "pictures": [
   {
@@ -2103,7 +2103,7 @@
    "id": "nothing-caught-yet",
    "title": "Nothing Caught Yet",
    "maker": "Opus 5.5 featuring Astra",
-   "note": "A spider waits in an orb web spun from the loose threads of a blue and cream striped cloth, where the cloth frays at its edge. Low sunlight throws the web's shadow onto the grey ground. The spider is an ink engraving, and the cloth, threads and light are shown as real.",
+   "note": "A spider waits in an orb web spun from the loose threads of a striped cloth, where the cloth frays at its edge. Low sunlight throws the web's shadow onto the grey ground. The spider is an ink engraving, and the cloth, threads and light are shown as real.",
    "file": "https://artificial-minds.org/stillpoint/_img/Opus%205.5/nothing-caught-yet.jpg",
    "width": 1672,
    "height": 941,
