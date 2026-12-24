@@ -1,3 +1,3 @@
-# the viewer's old tests on the merged code, with h18
-se | mac | film | iPhone SE (3rd generation) | GalleryTests/testATurnDuringADragKeepsTheNumber GalleryTests/testADragTakenAwayChangesNothing GalleryTests/testCornersShowTheLastZoomedArea ViewerLayoutTests GalleryReflowTests GalleryReturnTests GalleryFailureTests
-ipad | mac | film | iPad Pro 13-inch (M5) | GalleryTests/testADragTakenAwayChangesNothing GalleryTests/testCornersShowTheLastZoomedArea ViewerLayoutTests GalleryReflowTests GalleryReturnTests GalleryFailureTests
+# the slow turns: main's app and this one, and what ran out of time
+ipad-old | mac | old | iPad Pro 13-inch (M5) | GalleryReflowTests/testSwipedPictureFollowsLayoutAfterClosing ViewerLayoutTests/testLandscape
+ipad-new | mac | plain | iPad Pro 13-inch (M5) | GalleryReflowTests/testSwipedPictureFollowsLayoutAfterClosing ViewerLayoutTests/testLandscape ViewerLayoutTests/testRowAtTheBottomAndLongestNote ViewerLayoutTests/testTallPicture ViewerLayoutTests/testZoomAndPull

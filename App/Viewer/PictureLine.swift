@@ -75,7 +75,8 @@ struct PictureLine: View {
         .padding(.top, Self.strip / 2 - LineTouch.line)
         .padding(.bottom, Self.strip / 2 - (LineTouch.height - LineTouch.line))
         .onChange(of: hand == nil) { _, gone in reading = !gone }
-        // A turn of the phone during a drag puts the row in another place, and this line goes without a word.
+        // A turn of the phone during a drag puts the row in another place. SwiftUI resets this line by itself there, as far as a
+        // test can see (24 December 2026). This makes sure of it.
         .onDisappear { reading = false }
     }
 
