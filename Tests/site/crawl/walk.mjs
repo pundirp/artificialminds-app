@@ -325,7 +325,7 @@ export class Walk {
         if (!fresh.length) { await this.redo(name, 3000); last = name; continue; }
         const what = `after ${last}: ${name}`; tried.add(last + '|' + name); idle = 0; loads = 0;
         const r = await this.press(there.get(name), what, { patience: this.hints.patience ?? 5000 }); if (r.over) this.write(what, [`${r.over} lies over it`]);
-        last = name;
+        last = name; this.last = [name, 1];
         if (r.stored && stores.size < 6 && !stores.has(r.sign)) { stores.add(r.sign); await this.reloaded(`after ${name}`); }
       }
       const m = met.size, pairs = [...met].flatMap((x) => [...met].map((y) => x + '|' + y)).filter((x) => tried.has(x)).length;
