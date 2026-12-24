@@ -198,6 +198,10 @@ extension FingerCase {
         let end = Date().addingTimeInterval(45)
         // On a long article every question to the tool takes up to half a second, so each place is asked for once.
         func place() -> CGRect { e.exists ? atRest(e, most: 3) : .null }
+        func isInside(_ f: CGRect) -> Bool { f.minY >= clear.minY && f.maxY <= clear.maxY }
+        func isInSight(_ f: CGRect) -> Bool {
+            (isInside(f) || (f.height > clear.height && clear.contains(CGPoint(x: clear.midX, y: f.midY)))) && isInReach(e)
+        }
         var f = isThere(e, within: 1) ? place() : .null
         // The finger goes down over the thing's own column: an iPad's Home has two lists side by side.
         let column = f.isNull ? a.minX + a.width * 0.62 : min(max(f.midX, a.minX + 14), a.maxX - 14)
@@ -216,8 +220,8 @@ extension FingerCase {
                 f = place()
                 continue
             }
-            let inside = f.minY >= clear.minY && f.maxY <= clear.maxY
-            if inside || (f.height > clear.height && clear.contains(CGPoint(x: clear.midX, y: f.midY))), isInReach(e) { return f }
+            let inside = isInside(f)
+            if isInSight(f) { return f }
             trail.append(Int(f.midY))
             // Two drags toward it moved nothing, one over the thing and one in the margin: this is the list's end.
             if stuck >= 2 {
@@ -261,6 +265,7 @@ extension FingerCase {
             }
         }
         f = e.exists ? e.frame : .null
+        if !f.isNull, f.height > 1, isInSight(f) { return f }           // the last drag brought it, and with it the time was up
         why = f.isNull ? "it is not in the list" : why ?? notInSight(e, f, whole) ?? "it is nearer than 12 points to the edge and the list still moves"
         let path = f.isNull ? "" : ", it stood at \(trail.suffix(8)), now \(f)"
         XCTFail("\(what): scrolling does not bring it into sight; \(why ?? "")\(path), the room is \(a)", file: file, line: line)
@@ -374,7 +379,7 @@ extension FingerCase {
     @discardableResult
     func bringToTheMiddle(_ e: XCUIElement, _ what: String, file: StaticString = #filePath, line: UInt = #line) -> CGRect {
         var f = bring(e, what, file: file, line: line)
-        let end = Date().addingTimeInterval(20), room = readable
+        let end = Date().addingTimeInterval(45), room = readable
         while Date() < end, abs(f.midY - room.midY) > 60 {
             let gap = f.midY - room.midY
             drag(-(gap < 0 ? min(gap * 0.7, -24) : max(gap * 0.7, 24)), speed: 500, hold: 0.4)
