@@ -215,7 +215,7 @@ APP = [
     ("App/Search/SearchView.swift", "        if let u = c.url {\n            // The native gallery",
      '        if TestSwitch.plant == "result-opens-at-the-top" { c.fragment = nil }\n        if let u = c.url {\n            // The native gallery'),
     ("App/Support/KeyboardRoom.swift", ".ignoresSafeArea(.keyboard, edges: .bottom)", '.ignoresSafeArea(TestSwitch.plant == "grey-foot-after-a-turn" ? [] : .keyboard, edges: .bottom)'),
-    ("App/Support/KeyboardRoom.swift", ".padding(.bottom, room)", '.padding(.bottom, TestSwitch.plant == "list-under-the-keyboard" ? 0 : room)'),
+    ("App/Support/KeyboardRoom.swift", "place.size.height - room)", 'place.size.height - (TestSwitch.plant == "list-under-the-keyboard" ? 0 : room))'),
     ("App/Viewer/PictureViewer.swift", "        .tabViewStyle(.page(indexDisplayMode: .never))\n", '        .tabViewStyle(.page(indexDisplayMode: .never))\n        .allowsHitTesting(TestSwitch.plant != "viewer-takes-no-swipe")\n'),
     ("App/Viewer/PictureViewer.swift", "            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)\n            // The picture and the model's name",
      '            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)\n            .offset(x: TestSwitch.plant == "picture-off-centre" ? 20 : 0)\n            // The picture and the model\'s name'),

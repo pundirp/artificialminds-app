@@ -1,5 +1,8 @@
 # tag | app | device | tests
-proold | old | iPad Pro 13-inch (M5) | SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn H13ShotsTests
-pro | new | iPad Pro 13-inch (M5) | SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn SearchTests MenuTests ExperimentsTests H13ShotsTests
+pro | new | iPad Pro 13-inch (M5) | SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn H13ShotsTests PanelsTests
 mini | new | iPad mini (A17 Pro) | SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn H13ShotsTests
-se | new | iPhone SE (3rd generation) | SearchTests ExperimentsTests H13ShotsTests
+se | new | iPhone SE (3rd generation) | SearchTests ExperimentsTests H13ShotsTests PanelsTests
+proold | old | iPad Pro 13-inch (M5) | SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn
+miniold | old | iPad mini (A17 Pro) | H13ShotsTests SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn
+pro2 | new | iPad Pro 13-inch (M5) | HomeCardMenuTests MatchSiteTests
+se2 | new | iPhone SE (3rd generation) | HomeCardMenuTests MatchSiteTests

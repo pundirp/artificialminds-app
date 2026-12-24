@@ -173,19 +173,23 @@ extension FingerCase {
         return Look(px: px)
     }
 
-    /// A part of the screen drawn upright, a point for a point, also when the device stands on its side.
+    /// A part of the screen as the reader sees it, a point for a point, also when the device stands on its side. The
+    /// app's own picture is cut off then (iOS 27.3), so this takes the screen's, which comes as the panel has it.
     func upright(_ part: CGRect) -> Look {
-        let picture = app.screenshot().image, w = Int(part.width), h = Int(part.height)
-        // Turned the wrong way, or not of this window: no look at all.
-        guard w > 0, h > 0, abs(picture.size.width / picture.size.height - window.width / window.height) < 0.02 else { return Look(px: []) }
-        var px = [UInt8](repeating: 0, count: w * h)
-        guard let c = CGContext(data: &px, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w, space: CGColorSpaceCreateDeviceGray(),
+        guard let cg = XCUIScreen.main.screenshot().image.cgImage else { return Look(px: []) }
+        let all = window, turned = (cg.width > cg.height) != (all.width > all.height), left = XCUIDevice.shared.orientation == .landscapeLeft
+        let w = Int(part.width), h = Int(part.height), k = CGFloat(cg.width) / (turned ? all.height : all.width)
+        let place = !turned ? part : left ? CGRect(x: all.height - part.maxY, y: part.minX, width: part.height, height: part.width)
+            : CGRect(x: part.minY, y: all.width - part.maxX, width: part.height, height: part.width)
+        let rw = turned ? h : w, rh = turned ? w : h
+        guard w > 0, h > 0, let cut = cg.cropping(to: CGRect(x: place.minX * k, y: place.minY * k, width: place.width * k, height: place.height * k)) else { return Look(px: []) }
+        var raw = [UInt8](repeating: 0, count: w * h)
+        guard let c = CGContext(data: &raw, width: rw, height: rh, bitsPerComponent: 8, bytesPerRow: rw, space: CGColorSpaceCreateDeviceGray(),
                                 bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return Look(px: []) }
-        c.translateBy(x: 0, y: CGFloat(h))
-        c.scaleBy(x: 1, y: -1)
-        UIGraphicsPushContext(c)
-        picture.draw(in: CGRect(x: -part.minX, y: -part.minY, width: window.width, height: window.height))
-        UIGraphicsPopContext()
+        c.draw(cut, in: CGRect(x: 0, y: 0, width: rw, height: rh))
+        guard turned else { return Look(px: raw) }
+        var px = raw
+        for y in 0..<h { for x in 0..<w { px[y * w + x] = left ? raw[x * rw + (h - 1 - y)] : raw[(w - 1 - x) * rw + y] } }
         return Look(px: px)
     }
 

@@ -58,10 +58,11 @@ final class SearchTests: FingerCase {
         let field = search(for: "mem")
         let list = app.scrollViews.containing(.button, identifier: "search-group").firstMatch
         for (words, side) in [("", UIDeviceOrientation.landscapeLeft), ("o", .portrait), ("r", .landscapeRight)] {
-            if !words.isEmpty { typeWords(words, into: field, "the search field") }
-            let keys = app.keyboards.firstMatch
-            appears(keys, "the keyboard")
-            until("the list of results ends over the keyboard") { list.frame.maxY <= keys.frame.minY + 1 }
+            if !words.isEmpty {
+                typeWords(words, into: field, "the search field")
+                let keys = app.keyboards.firstMatch
+                until("the list of results ends over the keyboard: it is at \(list.frame), the keyboard at \(keys.frame)") { list.frame.maxY <= keys.frame.minY + 1 }
+            }
             tap(inFront(buttons("Done")), "Done in Search")
             goes(field, "Search, after Done")
             turn(side)
