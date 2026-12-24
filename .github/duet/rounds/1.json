@@ -72,6 +72,80 @@
 "settle": 1.5
 },
 {
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "r9d-open",
+"has": "Where the Light Begins",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "r9d"
+},
+{
+"do": "until",
+"label": "Crow",
+"name": "r9d-column",
+"shot": false,
+"group": "r9d"
+},
+{
+"do": "dragel",
+"label": "Crow",
+"ox": -71,
+"oy": 18,
+"dy": 0.12,
+"name": "r9d-line",
+"settle": 1.5,
+"group": "r9d"
+},
+{
+"do": "until",
+"has": "Marker for artificial",
+"type": "slider",
+"name": "r9d-found",
+"max": 4,
+"from": 0.5,
+"to": 0.35,
+"shot": false,
+"group": "r9d"
+},
+{
+"do": "dragel",
+"has": "Marker for artificial",
+"type": "slider",
+"dy": -0.2,
+"name": "r9d-marker",
+"settle": 1.5,
+"group": "r9d"
+},
+{
 "do": "launch",
 "name": "a-open",
 "args": [],
@@ -421,6 +495,80 @@
 "id": "bar-title",
 "wait": 2,
 "settle": 1.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "r9d-open",
+"has": "Where the Light Begins",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "r9d"
+},
+{
+"do": "until",
+"label": "Crow",
+"name": "r9d-column",
+"shot": false,
+"group": "r9d"
+},
+{
+"do": "dragel",
+"label": "Crow",
+"ox": -71,
+"oy": 18,
+"dy": 0.12,
+"name": "r9d-line",
+"settle": 1.5,
+"group": "r9d"
+},
+{
+"do": "until",
+"has": "Marker for artificial",
+"type": "slider",
+"name": "r9d-found",
+"max": 4,
+"from": 0.5,
+"to": 0.35,
+"shot": false,
+"group": "r9d"
+},
+{
+"do": "dragel",
+"has": "Marker for artificial",
+"type": "slider",
+"dy": -0.2,
+"name": "r9d-marker",
+"settle": 1.5,
+"group": "r9d"
 },
 {
 "do": "launch",

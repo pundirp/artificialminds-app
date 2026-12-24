@@ -1,4 +1,4 @@
-Part 6: review step 2, and the viewer's arrows
+Part 6: review step 2, the marker, and the viewer's arrows
 app: main 3b23f26
 devices: pro se
 commit: 3b23f26c6ed8f0b1134660c36c79d2d49a8d4663
