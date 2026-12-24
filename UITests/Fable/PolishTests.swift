@@ -218,7 +218,7 @@ final class PolishTests: XCTestCase {
             app.open(URL(string: site + "stillpoint/collection.html#" + id)!)
             XCTAssertTrue(any("viewer-close").waitForExistence(timeout: 40)); sleep(2)
             let picture = any("viewer-picture-" + id), before = picture.frame, titleBefore = any("viewer-title").frame
-            let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Picture '")).firstMatch.frame.minY - 12
+            let row = app.buttons.matching(NSPredicate(format: "label MATCHES '(Previous|Next) picture, .*'")).firstMatch.frame.minY - 12
             any("viewer-about").tap(); sleep(2)
             let note = any("viewer-note").frame, title = any("viewer-title").frame
             shot("caption-" + id)

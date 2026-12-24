@@ -40,6 +40,9 @@ public enum Words {
     public static let contents = "Contents"
     public static let textSize = "Text size"
     public static let search = "Search"
+    /// The picture viewer's two arrows, as VoiceOver says them. The screen shows the number alone.
+    public static func previousPicture(_ n: Int, of count: Int) -> String { "Previous picture, \(n) of \(count)" }
+    public static func nextPicture(_ n: Int, of count: Int) -> String { "Next picture, \(n) of \(count)" }
     public static let settings = "Settings"
     public static let galleryName = "Still Point Gallery"
     public static let todaysPicture = "Today's picture"

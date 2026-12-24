@@ -49,7 +49,7 @@ final class GalleryReturnTests: XCTestCase {
         XCTAssertTrue(card.isHittable)
         card.tap()
         verifyTitle(first)
-        app.buttons["Picture 22"].firstMatch.tap()
+        app.buttons["Next picture, 22 of 99"].firstMatch.tap()
         verifyTitle(second)
         let close = app.buttons["viewer-close"].firstMatch
         close.tap()
