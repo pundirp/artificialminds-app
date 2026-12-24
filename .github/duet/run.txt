@@ -1,5 +1,5 @@
-Brief 4: every article from top to end, newest pages
+Brief 4: every article from top to end, on the newest pages
 app: h10, h12 (091f62b) and h13 (699fdf4) on main 52eec05
 devices: se ipad
-site: 414f1fe
+site: 414f1fe437f0f0b823cc95776e52c6fdee67e967
 wait: 5
