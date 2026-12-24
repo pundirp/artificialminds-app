@@ -1,0 +1,27 @@
+installed: 1.0 (22), pages 8d5c380dd978
+data/./.com.apple.mobile_container_manager.metadata.plist: 601 bytes
+data/Library/Saved Application State/org.artificial-minds.app.savedState/80403DD7-B638-47DD-A3DA-2C2A47E460F4/data.data: 2136 bytes
+data/Library/Saved Application State/org.artificial-minds.app.savedState/80403DD7-B638-47DD-A3DA-2C2A47E460F4/userInfo.data: 1302 bytes
+data/Library/Saved Application State/org.artificial-minds.app.savedState/KnownSceneSessions/data.data: 1246 bytes
+data/Library/WebKit/org.artificial-minds.app/ContentRuleLists/ContentRuleList-am-site-only: 922 bytes
+data/Library/WebKit/org.artificial-minds.app/ContentRuleLists/ContentRuleList-com.apple.WebPrivacy.DefaultContentRuleList: 4075 bytes
+data/Library/Preferences/org.artificial-minds.app.plist: 205 bytes
+    {'lastTab': 'home', 'savedToPhotos': ['the-distance-between'], 'com.apple.WebPrivacy.DefaultContentRuleListVersion': 'qrsAAAGhoX68gMF3DI0=', 'textStep': 1.35}
+data/Library/SplashBoard/Snapshots/org.artificial-minds.app - {DEFAULT GROUP}/507007DC-2DE8-436D-AFF6-1C10B97900F3@3x.ktx: 2316 bytes
+data/Library/SplashBoard/Snapshots/org.artificial-minds.app - {DEFAULT GROUP}/C864E396-EB9A-4549-BB8D-A7AC8CCC52E6@3x.ktx: 2316 bytes
+data/Library/SplashBoard/Snapshots/sceneID:org.artificial-minds.app-default/4F110414-1E0C-41C5-9C02-DE4EA8A81357@3x.ktx: 1137022 bytes
+data/Library/SplashBoard/Snapshots/sceneID:org.artificial-minds.app-default/83DC048F-DE33-4238-AA27-CF8251AF3FE3@3x.ktx: 1137022 bytes
+data/Library/Caches/com.apple.WebKit.GPU/functions.data: 327680 bytes
+data/Library/Caches/com.apple.WebKit.GPU/functions.list: 3180 bytes
+data/Library/Caches/com.apple.WebKit.GPU/libraries.data: 344064 bytes
+data/Library/Caches/com.apple.WebKit.GPU/libraries.list: 1388 bytes
+data/Library/Caches/com.apple.WebKit.GPU/modules.timestamp: 0 bytes
+data/Library/Caches/com.apple.WebKit.GPU/299FC8IWT5E20/modules.idx: 148132 bytes
+data/Library/Caches/com.apple.WebKit.GPU/299FC8IWT5E20/monolithic_metal.pcm: 17994324 bytes
+group/./.com.apple.mobile_container_manager.metadata.plist: 610 bytes
+group/Library/Application Support/ArtificialMinds/ledger.json: 77541 bytes
+group/Library/Application Support/ArtificialMinds/places.json: 1381 bytes
+    {"places":{"https:\/\/artificial-minds.org\/did-ai-write-this\/a-likely-story.html":{"quote":"3.2What an editing history cannot do","inBack":false,"savedAt":819787425.28771,"pageHash":"68a1f15e39152c0454f1645a78523df5698480ab6bc6ecdcf5a5e71158157413","url":"https:\/\/artificial-minds.org\/did-ai-write-this\/a-likely-story.html","progress":0.16515337423312884,"path":[5,3,9,1,2,3,1],"key":"673994fb","fraction":-0.0061693774537296695,"atEnd":false},"https:\/\/artificial-minds.org\/artificial-minds-and-the-law\/artificial-minds-and-the-law.html":{"quote":"Utah’s ban reaches well beyond machines ","inBack":false,"savedAt":819787440.645127,"pageHash":"f0f5a7b1010019a88e046f6b4aa1a19ae7a154cc0d37844af0acc8b71090737e","url":"https:\/\/artificial-minds.org\/artificial-minds-and-the-law\/artificial-minds-and-the-law.html","progress":0.1863890441587479,"path":[5,14,1,1],"headingID":"sec2","key":"b81fc3f8","fraction":1,"atEnd":false}},"read":{"https:\/\/artificial-minds.org\/artificial-minds-and-the-law\/artificial-minds-and-the-law.html":{"at":819787243.847171,"finished":false},"https:\/\/artificial-minds.org\/did-ai-write-this\/a-likely-story.html":{"at":819787173.547202,"finished":false}},"seen":["https:\/\/artificial-minds.org\/did-ai-write-this\/a-likely-story.html","https:\/\/artificial-minds.org\/artificial-minds-and-the-law\/artificial-minds-and-the-law.html"]}
+group/Library/Application Support/ArtificialMinds/index/index-meta.json: 32 bytes
+    {"lastAttempt":819787389.547768}
+group/Library/Application Support/ArtificialMinds/store/files: 318 files, 56515521 bytes
