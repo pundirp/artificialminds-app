@@ -19,7 +19,7 @@ What each run prints is also in `artifacts/test-results/`: the summary, and the 
   GitHub's package servers bring what a test needs does not count, and has a limit of its own. The rule checker knows the
   install steps word for word, and nothing else may stand before the clock.
 - `gate` runs when a branch is ready to merge: the screen tests on the owner's Mac, and the article layout at every text
-  size on Linux beside them. Each job has at most 20 minutes. The wait for the Mac does not count.
+  size on Linux beside them. Each job has at most 26 minutes. The wait for the Mac does not count.
 - `full` runs after a build that the owner will look at. The gate's screen tests belong to it too. It has no workflow yet.
   Its row `link-drift` compares the bundle with the website and needs a copy of the site in `artifacts/site`.
 
