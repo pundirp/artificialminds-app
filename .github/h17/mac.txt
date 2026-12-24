@@ -1,4 +1,0 @@
-# the one that failed: on main's app and here
-se-old | mac | old | iPhone SE (3rd generation) | GalleryReflowTests/testCollectionHeadingAtMaximumType GalleryReflowTests
-se-new | mac | film | iPhone SE (3rd generation) | GalleryReflowTests/testCollectionHeadingAtMaximumType GalleryReflowTests
-ipad-new | mac | film | iPad Pro 13-inch (M5) | GalleryReflowTests/testCollectionHeadingAtMaximumType GalleryReflowTests
