@@ -1,0 +1,43 @@
+// XCTest only, and only in Duet's walk (DUET_DIR set): one swipe and one tap in a single event, so the tap comes a known
+// time after the finger lifted. Two calls of XCTest's own cannot do that: half a second and more passes between them.
+#import <Foundation/Foundation.h>
+#import <CoreGraphics/CoreGraphics.h>
+#import <objc/message.h>
+@interface AMDuetFinger : NSObject
+@end
+@implementation AMDuetFinger
+/// d: x, from, to, swipe (seconds), gap (seconds), tapX, tapY, hold (seconds). Points of the screen, portrait.
++ (NSString *)swipeThenTap:(NSDictionary *)d {
+    if (![NSProcessInfo.processInfo.environment[@"DUET_DIR"] length]) return @"not here";
+    Class P = NSClassFromString(@"XCPointerEventPath"), R = NSClassFromString(@"XCSynthesizedEventRecord");
+    SEL begin = NSSelectorFromString(@"initForTouchAtPoint:offset:"), move = NSSelectorFromString(@"moveToPoint:atOffset:"), lift = NSSelectorFromString(@"liftUpAtOffset:");
+    SEL make = NSSelectorFromString(@"initWithName:interfaceOrientation:"), add = NSSelectorFromString(@"addPointerEventPath:"), go = NSSelectorFromString(@"synthesizeWithError:");
+    if (!P || !R || ![P instancesRespondToSelector:begin] || ![R instancesRespondToSelector:make]) return @"no such event here";
+    double x = [d[@"x"] doubleValue], a = [d[@"from"] doubleValue], b = [d[@"to"] doubleValue], s = [d[@"swipe"] doubleValue], gap = [d[@"gap"] doubleValue], hold = [d[@"hold"] doubleValue];
+    id one = ((id (*)(id, SEL, CGPoint, double))objc_msgSend)([P alloc], begin, CGPointMake(x, a), 0);
+    int n = 8;
+    for (int i = 1; i <= n; i++) ((void (*)(id, SEL, CGPoint, double))objc_msgSend)(one, move, CGPointMake(x, a + (b - a) * i / n), s * i / n);
+    ((void (*)(id, SEL, double))objc_msgSend)(one, lift, s + 0.005);
+    id two = ((id (*)(id, SEL, CGPoint, double))objc_msgSend)([P alloc], begin, CGPointMake([d[@"tapX"] doubleValue], [d[@"tapY"] doubleValue]), s + 0.005 + gap);
+    ((void (*)(id, SEL, double))objc_msgSend)(two, lift, s + 0.005 + gap + hold);
+    id r = ((id (*)(id, SEL, NSString *, long long))objc_msgSend)([R alloc], make, @"swipe, then tap", 1);
+    ((void (*)(id, SEL, id))objc_msgSend)(r, add, one);
+    ((void (*)(id, SEL, id))objc_msgSend)(r, add, two);
+    NSError *e = nil;
+    if (![R instancesRespondToSelector:go]) {
+        Class D = NSClassFromString(@"XCUIDevice");
+        id dev = D ? ((id (*)(id, SEL))objc_msgSend)(D, NSSelectorFromString(@"sharedDevice")) : nil;
+        SEL maker = NSSelectorFromString(@"eventSynthesizer"), send = NSSelectorFromString(@"synthesizeEvent:completion:");
+        if (![dev respondsToSelector:maker]) return @"no way to send the event here";
+        id synth = ((id (*)(id, SEL))objc_msgSend)(dev, maker);
+        if (![synth respondsToSelector:send]) return @"no way to send the event here";
+        __block int said = 0;
+        ((void (*)(id, SEL, id, id))objc_msgSend)(synth, send, r, ^(BOOL yes, NSError *why) { said = yes ? 1 : 2; });
+        NSDate *end = [NSDate dateWithTimeIntervalSinceNow:8];
+        while (!said && end.timeIntervalSinceNow > 0) [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.02]];
+        return said == 1 ? @"done" : said == 2 ? @"refused" : @"no answer";
+    }
+    BOOL ok = ((BOOL (*)(id, SEL, NSError **))objc_msgSend)(r, go, &e);
+    return ok ? @"done" : [NSString stringWithFormat:@"refused: %@", e.localizedDescription];
+}
+@end

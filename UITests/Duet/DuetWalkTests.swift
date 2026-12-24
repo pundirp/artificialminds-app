@@ -298,6 +298,42 @@ final class DuetWalkTests: XCTestCase {
             Thread.sleep(forTimeInterval: 1.2)
             let there = q.exists && q.isHittable, last = q.exists ? q.frame : .zero
             return String(format: "%@ y %.0f before, %.0f read %.2f s after the finger, tapped by %.2f s, %.0f just after, %.0f at rest", there ? "DEAD TAP" : "opened", before.midY, f.midY, a, b, after.midY, last.midY)
+        case "flicktap":   // at the page's end: a swipe down the page and a tap on the button where it comes to rest, a known time after the finger lifted
+            let q = app.webViews.buttons.matching(NSPredicate(format: "label ==[c] %@", s["label"] as? String ?? "Load more")).firstMatch
+            guard q.waitForExistence(timeout: 3) else { return "NOT FOUND" }
+            for _ in 0..<110 {
+                if Double(q.frame.midY) > Double(app.frame.height) * 1.6 { stage.swipeUp(velocity: .fast) } else { break }
+            }
+            for _ in 0..<3 { stage.swipeUp(velocity: .fast) }
+            Thread.sleep(forTimeInterval: 1.6)
+            let rest = q.frame, w = app.frame
+            guard rest.midY > 80, rest.midY < w.maxY - 30 else { return "OFF SCREEN at the page's end: \(rest)" }
+            drag(0.5, 0.42, 0.5, 0.42 + num(s, "off", 0.2), 0.5, 0.1); Thread.sleep(forTimeInterval: 0.9)
+            let away = q.frame
+            guard let hand = NSClassFromString("AMDuetFinger") as? NSObject.Type else { return "no finger" }
+            let wide = Double(w.width), high = Double(w.height)
+            var finger: [String: Double] = [:]
+            finger["x"] = wide * 0.9
+            finger["from"] = high * num(s, "from", 0.72)
+            finger["to"] = high * num(s, "to", 0.38)
+            finger["swipe"] = num(s, "swipe", 0.1)
+            finger["gap"] = num(s, "gap", 0.1)
+            finger["tapX"] = Double(rest.midX)
+            finger["tapY"] = Double(rest.midY)
+            finger["hold"] = num(s, "hold", 0.06)
+            let t0 = Date()
+            let answer = hand.perform(NSSelectorFromString("swipeThenTap:"), with: finger as NSDictionary)
+            let done: String = (answer?.takeUnretainedValue() as? String) ?? "nothing"
+            let took = Date().timeIntervalSince(t0)
+            Thread.sleep(forTimeInterval: 1.3)
+            let there = q.exists && q.isHittable
+            return String(format: "%@ gap %.2f, rest y %.0f, away %.0f, now %.0f, event %@ in %.2f s", there ? "DEAD TAP" : "opened", num(s, "gap", 0.1), rest.midY, away.midY, q.exists ? q.frame.midY : 0, done, took)
+        case "probe":      // where XCTest says the thing is, again and again after a swipe past the page's end
+            let q = app.webViews.buttons.matching(NSPredicate(format: "label ==[c] %@", s["label"] as? String ?? "Load more")).firstMatch
+            drag(0.5, num(s, "y1", 0.62), 0.5, num(s, "y2", 0.4), num(s, "seconds", 0.12), 0)
+            let t0 = Date(); var out: [String] = []
+            for _ in 0..<14 { let y = q.frame.midY; out.append(String(format: "%.2f:%.0f", Date().timeIntervalSince(t0), y)) }
+            return "probe " + out.joined(separator: " ")
         case "duo":
             guard let pose = NSClassFromString("AMDuetPose") as? NSObject.Type else { return "no pose helper" }
             _ = pose.perform(NSSelectorFromString("pose:"), with: NSNumber(value: num(s, "degrees", 180)))

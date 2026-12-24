@@ -1,6 +1,6 @@
-Brief 5: the rest at the largest text, and the iPad
-app: main with h14 (0167f13)
-devices: sea ipad
+Part 4: a swipe and a tap in one event
+app: main 0167f13
+devices: sea seb
 commit: 0167f1314979d786a9a4b48daa5974742b342069
 site: 9e15eb23fc6ce2029e8269b037a1ed360dbec42c
 wait: 5
