@@ -1,3 +1,0 @@
-# tag | kind | device | tests. Last run, main with h18 in.
-se-menu | ui | iPhone SE (3rd generation) | MenuTests ReadingTests/testTheWordsAtTheFootGoHome PageColoursTests
-ipad-menu | ui | iPad Pro 13-inch (M5) | MenuTests ReadingTests/testTheWordsAtTheFootGoHome PageColoursTests
