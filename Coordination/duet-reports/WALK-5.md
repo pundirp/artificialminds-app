@@ -1,6 +1,6 @@
 # Walk 5, for brief 5: the things nobody had checked before submission
 
-**This report is being built part by part.** The verdict goes here when the last part is done. Finished so far: part 1 (an update over build 26), part 2 (privacy) and part 3 (VoiceOver and the largest text). Part 4 (the dead tap) and part 5 (the new Menu, now on `main`) are in the queue for the Mac.
+**This report is being built part by part.** The verdict goes here when the last part is done. Finished so far: part 1 (an update over build 26), part 2 (privacy) and part 3 (VoiceOver and the largest text). Part 5 is half done: the new Menu (h14) is walked, and the icon motions (h15) are not on `main` yet. Part 4 (the dead tap) is in the queue for the Mac.
 
 ## For Pundir's ten minutes with a real iPhone
 
@@ -135,3 +135,32 @@ I read the first 90 screens of each article, which is between a quarter and two 
 ### One fault that every reader sees
 
 **The arrow on "Find on Amazon" is a blue emoji.** On a book's card in The AI-Future Canon, the arrow after the words shows as a blue picture button. The rest of the card is black and grey. Apple's devices draw that character as an emoji unless the page asks for the plain form (`&#8599;` followed by `&#xFE0E;`). The website's page has the same character, so the cure belongs there. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51515328846/round-2/pro/014-book-open.jpg)
+
+## Part 5. The two changes that came to `main` tonight
+
+### The Menu with its rows on top (h14)
+
+Walked at `main` `0167f13` on iPhone SE, iPhone 17 Pro and iPad Pro 13-inch, beside the website's own menu at the same widths (375, 402 and 1032 points, WebKit, website at `ddf9097`; the later `9e15eb2` changes no line of the menu's layout).
+
+**It is the website's menu, and review step 5 is true as written.** The notes on `main` already have the new step 5. Full site map, About Artificial Minds and Settings stand at the top, the articles below, and Load more shows all twelve. Every row opens what it names, on both iPhones.
+
+| | Website | App |
+|---|---|---|
+| On Home | Full site map, About Artificial Minds: [402](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51512846338/web/m5-home-webkit-402.jpg) | The same two, then Settings: [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51528126169/round-1/pro/002-m-home.jpg), [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51528126169/round-1/se/002-m-home.jpg) |
+| In an article | Contents, Full site map, About; and Top of page above them once the reader has scrolled: [402](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51512846338/web/m5-law-far-webkit-402.jpg) | Top of page, Contents, Full site map, About, Settings: [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51528126169/round-1/pro/010-m-law-far.jpg) |
+| Height of a row | 49 points | 49 points |
+| Cards at first | Four on a phone, one row of four on a wide page | Four on an iPhone, one row of three [on the iPad](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51528126169/round-1/ipad/002-m-home.jpg), because its sheet is narrower than the website's page |
+| The open article | A red folded corner on its card | A grey ground behind its drawing. The corner comes with h15. |
+| Load more | Shows all twelve and goes | The same: [after the tap](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51528126169/round-1/pro/004-m-home-more.jpg) |
+
+Three small things:
+
+- **"Contents" does nothing on an iPad whose Contents column is open.** The Menu closes and the page stays as it was: [the Menu over the open column](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51528126169/round-1/ipad/008-m-law-menu.jpg). The code opens the column and never closes it. I read this in the code. The row could be left out while the column stands there.
+- **"Top of page" also shows when the page is at its top.** The website leaves the row out there.
+- **Typing in the Menu's field finds titles alone.** "mem" gives [one red word, "Search", and an empty sheet](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51528126169/round-1/se/021-m-typed.jpg), while the Search screen finds "memory" 33 times. A tap on that word leads on to the full search. This was so before h14.
+
+For VoiceOver the rows, the heading "Articles", the cards and Load more all have names and stand in the order of the screen.
+
+### The icon motions (h15)
+
+Not on `main` yet when this was written.
