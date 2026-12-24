@@ -81,7 +81,6 @@ jobs:
             SIM="$(cat .vs/sim.txt)"; SEL=()
             for d in com.apple.Preferences com.apple.keyboard.preferences; do xcrun simctl spawn "$SIM" defaults write $d DidShowContinuousPathIntroduction -bool true > /dev/null; done
             for s in ${{ matrix.sel }}; do SEL+=("-only-testing:ArtificialMindsUITests/$s"); done
-            xcrun simctl privacy "$SIM" grant photos-add org.artificial-minds.app > /dev/null
             python3 .github/h15/server.py .vs/port 0.1 > /dev/null & SRV=$!; sleep 1
             export TEST_RUNNER_AM_SITE_PORT="$(cat .vs/port)"
             [ "${{ matrix.kind }}" != still ] || { xcrun simctl spawn "$SIM" defaults write com.apple.Accessibility ReduceMotionEnabled -bool true; xcrun simctl shutdown "$SIM"; xcrun simctl boot "$SIM"; xcrun simctl bootstatus "$SIM" -b; } > /dev/null

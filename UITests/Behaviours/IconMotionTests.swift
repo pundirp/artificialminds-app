@@ -189,10 +189,7 @@ final class IconMotionTests: FingerCase {
             say("More at \(atRest(more)), \(everything().filter { $0.label == "More" }.map { "\($0.type.rawValue) \($0.frame)" })")
             tap(more, "More")
             tap(app.buttons["Save to Photos"].firstMatch, "Save to Photos")
-            sleep(1)
-            // The system may ask first, or the app says that it may not save: either goes away before the viewer does.
-            let no = app.alerts.buttons["Cancel"].firstMatch
-            if no.exists { tap(no, "Cancel") }
+            allowIfTheSystemAsks(within: 3)
             tap(any("viewer-close"), "Close")
             goes(any("viewer-close"), "the picture, after Close")
             return []
