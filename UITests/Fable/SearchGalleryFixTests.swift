@@ -62,7 +62,7 @@ final class SearchGalleryFixTests: XCTestCase {
     }
 
     private var arrows: [XCUIElement] {
-        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Picture '")).allElementsBoundByIndex
+        app.buttons.matching(NSPredicate(format: "label MATCHES '(Previous|Next) picture, .*'")).allElementsBoundByIndex
             .sorted { $0.frame.midX < $1.frame.midX }
     }
 

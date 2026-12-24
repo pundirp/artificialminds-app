@@ -28,7 +28,7 @@ final class ViewerFilmTests: XCTestCase {
         app.buttons["gallery-today"].firstMatch.tap()
         sleep(5)
         // Back from Today's picture, which can be the last; four by the arrow, three by a swipe.
-        let back = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Picture '")).element(boundBy: 0)
+        let back = app.buttons.matching(NSPredicate(format: "label MATCHES '(Previous|Next) picture, .*'")).element(boundBy: 0)
         for _ in 0..<4 { back.tap(); sleep(4) }
         for _ in 0..<3 {
             app.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.35))

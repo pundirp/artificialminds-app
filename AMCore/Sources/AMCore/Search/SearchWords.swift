@@ -68,6 +68,11 @@ public enum SearchWords {
         return total == 1 ? one : many(total)
     }
 
+    /// What VoiceOver says once the reader has stopped typing: the two lines as they stand on the screen.
+    public static func spoken(_ s: SearchStatus) -> String {
+        [note(s), count(s)].filter { !$0.isEmpty }.joined(separator: " ")
+    }
+
     /// 12,345: commas between thousands, as the website writes the count.
     static func grouped(_ n: Int) -> String {
         let d = Array(String(n))

@@ -132,6 +132,12 @@ struct SearchContent: View {
                 guard !Task.isCancelled, !submitted else { return }
                 results = model.search?.searchForReader(q, pass: .paused) ?? .empty
             }
+            // VoiceOver says what was found a second after the last letter, or after Search: later than the fuller pass above.
+            .task(id: SpokenFor(query: query, submitted: submitted, ready: model.search != nil)) {
+                try? await Task.sleep(for: .seconds(1))
+                guard !Task.isCancelled, homeLine == nil, !model.coverIsOverSearch else { return }
+                Spoken.shared.say(SearchWords.spoken(results.status))
+            }
             .task {
                 try? await Task.sleep(for: .milliseconds(350))
                 // Back from a result, the query is there and the list is what the reader came back to: no keyboard over it.
@@ -143,7 +149,11 @@ struct SearchContent: View {
         .background { KeyCatcher(escape: {
             if homeLine != nil { homeLine = nil } else { dismiss() }
         }).frame(width: 1, height: 1).accessibilityHidden(true) }   // Escape (B-19)
+        .modifier(SpokenTrace())
     }
+
+    /// What was found is said once for each of these.
+    private struct SpokenFor: Equatable { var query: String, submitted: Bool, ready: Bool }
 
     /// The title and Done, over the list and never on it, as Settings has them: on the folded Duo the system's bar slid
     /// away as the results scrolled, and Done with it (Duet's walk, item 14).

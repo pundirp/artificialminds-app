@@ -48,10 +48,10 @@ final class GalleryFailureTests: XCTestCase {
         }
         failureVisible()
         card.tap()
-        let next = app.buttons["Picture 2"].firstMatch
+        let next = app.buttons["Next picture, 2 of 99"].firstMatch
         XCTAssertTrue(next.waitForExistence(timeout: 8))
         next.tap()
-        let previous = app.buttons["Picture 1"].firstMatch
+        let previous = app.buttons["Previous picture, 1 of 99"].firstMatch
         XCTAssertTrue(previous.waitForExistence(timeout: 8))
         previous.tap()
         let close = app.buttons["viewer-close"].firstMatch

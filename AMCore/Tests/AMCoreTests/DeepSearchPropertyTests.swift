@@ -308,6 +308,7 @@ final class DeepSearchPropertyTests: XCTestCase {
                 if p == .chaptersOnly { want.append("No sentence has all these words. These chapters do.") }
                 XCTAssertEqual(SearchWords.note(s), want.joined(separator: " "))
                 XCTAssertEqual(SearchWords.count(s), "3 results")
+                XCTAssertEqual(SearchWords.spoken(s), (want + ["3 results"]).joined(separator: " "))
             }
         }
         XCTAssertEqual(SearchWords.note(.noMatch(severalWords: true)), "Nothing on Artificial Minds has these words.")

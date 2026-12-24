@@ -889,6 +889,22 @@
    ]
   },
   {
+   "id": "search-says-the-count",
+   "name": "Search says how many results it found, for VoiceOver, and says so when it found nothing",
+   "area": "Search",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SpokenTests/testSearchSaysHowManyResultsItFound"
+   ]
+  },
+  {
    "id": "gallery-open-and-swipe",
    "name": "A picture of the Gallery opens and a swipe shows the next",
    "area": "Gallery (Still Point)",
@@ -937,6 +953,22 @@
    "kind": "screen",
    "tests": [
     "GalleryTests/testATurnKeepsThePicturesInSight"
+   ]
+  },
+  {
+   "id": "gallery-says-the-title",
+   "name": "The arrows under a picture say which way they go, and VoiceOver is given each new picture's title",
+   "area": "Gallery (Still Point)",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SpokenTests/testTheViewerSaysWhereItsArrowsGoAndEachNewTitle"
    ]
   },
   {

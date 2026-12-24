@@ -190,6 +190,8 @@ struct PictureViewer: View {
             Button(Words.saveAgain) { store(p) }
             Button(Words.cancel, role: .cancel) {}
         }
+        .onDisappear { Spoken.shared.pictureClosed() }
+        .modifier(SpokenTrace())
     }
 
     private var closeBar: some View {
@@ -220,6 +222,7 @@ struct PictureViewer: View {
             page.scrollTo(edge: .top)
             // The gallery comes back at this picture's row, after the viewer closes or after a quit (C-21).
             LastPlace.save(id, LastPlace.galleryPicture)
+            Spoken.shared.pictureChanged(to: pictures.first { $0.id == id }?.title ?? "")
         }
     }
 
@@ -270,9 +273,9 @@ struct PictureViewer: View {
             PlaceLine(index: i, count: pictures.count)
             ZStack {
                 HStack(spacing: 0) {
-                    arrow(to: i > 0 ? pictures[i - 1] : nil, number: i, forward: false)
+                    arrow(to: i > 0 ? pictures[i - 1] : nil, number: i, of: pictures.count, forward: false)
                     Spacer(minLength: 0)
-                    arrow(to: i + 1 < pictures.count ? pictures[i + 1] : nil, number: i + 2, forward: true)
+                    arrow(to: i + 1 < pictures.count ? pictures[i + 1] : nil, number: i + 2, of: pictures.count, forward: true)
                 }
                 PlaceCount(index: i, count: pictures.count, status: status).padding(.horizontal, Self.arrowWidth + 4)
             }
@@ -331,7 +334,7 @@ struct PictureViewer: View {
     static let arrowWidth: CGFloat = 72
 
     @ViewBuilder
-    private func arrow(to p: Picture?, number: Int, forward: Bool) -> some View {
+    private func arrow(to p: Picture?, number: Int, of count: Int, forward: Bool) -> some View {
         if let p {
             Button { withAnimation { current = p.id } } label: {
                 HStack(spacing: 8) {
@@ -344,7 +347,7 @@ struct PictureViewer: View {
                 .contentShape(Rectangle())
             }
             .keyboardShortcut(forward ? .rightArrow : .leftArrow, modifiers: [])
-            .accessibilityLabel(Text("Picture \(number)"))
+            .accessibilityLabel(Text(forward ? Words.nextPicture(number, of: count) : Words.previousPicture(number, of: count)))
         }
     }
 
