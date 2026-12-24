@@ -1,6 +1,2 @@
-# run 3, on the code merged with main
-se-film | film | iPhone SE (3rd generation) | IconMotionTests
-ipad-film | film | iPad Pro 13-inch (M5) | IconMotionTests
-se-before | old | iPhone SE (3rd generation) | IconMotionTests
-se-near | plain | iPhone SE (3rd generation) | MenuTests HomeTests SearchTests SettingsTests GalleryTests ShareTests LargestTextTests
-ipad-near | plain | iPad Pro 13-inch (M5) | MenuTests HomeTests SearchTests SettingsTests GalleryTests ShareTests LargestTextTests
+# run 4, the one test that changed
+ipad-read | plain | iPad Pro 13-inch (M5) | IconMotionTests/testReadOnHomeMovesItsPointAndOpensAtOnce
