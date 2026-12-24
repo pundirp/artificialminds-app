@@ -119,7 +119,8 @@ quick check and the gate, and the quick check fails for a row that has none.
 The scratch copy holds what git knows: `git add` a new test file first.
 
 Several names stand with commas between them. All screen faults together take longer than one job may, so run them by
-halves. Plant a bug that somebody could really make: the right thing, slightly wrong. When the quick check says that a
+halves. The id of a row stands for all its faults. Keep the list under 300 letters: GitHub starts no run with a longer one, and
+says "workflow file issue". Plant a bug that somebody could really make: the right thing, slightly wrong. When the quick check says that a
 planted fault no longer fits, the code has moved. Move the fault to where the behaviour lives now.
 
 ## Before a merge
