@@ -16,7 +16,8 @@ final class InkMotionTests: XCTestCase {
 
     func testTheTimesAreThoseOfTheCatalog() {
         let times: [InkMotion: Int] = [.settings: 390, .experiments: 475, .gallery: 470, .latest: 380, .home: 450, .contents: 445,
-                                       .openExternal: 360, .down: 310, .right: 310, .left: 310, .next: 325, .back: 325]
+                                       .openExternal: 360, .down: 310, .right: 310, .left: 310, .next: 325, .back: 325,
+                                       .search: 340, .save: 420]
         XCTAssertEqual(times.count, InkMotion.allCases.count)
         for m in InkMotion.allCases { XCTAssertEqual(m.milliseconds, times[m], "\(m)") }
     }
@@ -97,6 +98,60 @@ final class InkMotionTests: XCTestCase {
         XCTAssertLessThan(bubbles[36][0].y, 32, "it goes up the neck")
         XCTAssertEqual(bubbles[40][0].r, 0, accuracy: 0.01, "and pops")
         XCTAssertEqual(bubbles.last?[1].r ?? 0, 4.5, accuracy: 0.1, "the next one stands where the first did")
+    }
+
+    func testTheGlassTipsAroundItsLensAndSpringsBack() {
+        let angles = moments(.search).compactMap { steps -> Double? in
+            if case .picture(_, _, let m) = steps[0] { atan2(m.b, m.a) * 180 / .pi } else { nil }
+        }
+        XCTAssertEqual(angles.min() ?? 0, -20, accuracy: 0.1)
+        XCTAssertEqual(angles.max() ?? 0, 2, accuracy: 0.1, "a little past its place")
+        XCTAssertEqual(angles.last ?? 9, 0, accuracy: 0.1)
+        let lens = InkMove.turn(-20, around: 53.5, 54.7).at(53.5, 54.7)
+        XCTAssertEqual(lens.x, 53.5, accuracy: 0.001)
+        XCTAssertEqual(lens.y, 54.7, accuracy: 0.001)
+    }
+
+    func testTheSharesArrowRisesAndItsTrayStays() {
+        XCTAssertEqual(InkMotion.share(raised: 0), [.picture()])
+        let up = InkMotion.share(raised: 12.8)
+        guard up.count == 2, case .picture(_, _, let tray) = up[0], case .picture(_, _, let arrow) = up[1] else { return XCTFail("a tray and an arrow") }
+        XCTAssertEqual(tray, .none)
+        XCTAssertEqual(arrow.at(64, 40).y, 27.2, accuracy: 0.001)
+    }
+
+    func testTheSmallPictureFallsIntoTheTray() {
+        let tops = moments(.save).compactMap { steps -> Double? in
+            for case .line(6, let points) in steps { return points[1] }
+            return nil
+        }
+        XCTAssertEqual(tops.first ?? 0, 8, accuracy: 0.5)
+        XCTAssertEqual(tops.last ?? 0, 52, accuracy: 0.5, "it lies in the tray, whose floor is at 104 and more")
+        XCTAssertEqual(tops, tops.sorted(), "it falls and never rises")
+    }
+
+    // MARK: The drawn name
+
+    func testTheDotsHopOneAfterTheOtherAndLand() {
+        XCTAssertEqual(LogoHop.letters.count, 3, "the drawing's three i's with a dot")
+        let times = stride(from: 0.0, through: 1, by: 0.01).map { $0 }
+        let peaks = LogoHop.letters.indices.map { dot -> Double in
+            let way = times.map { LogoHop.height(of: dot, at: $0) }
+            XCTAssertEqual(way.max() ?? 0, 64, accuracy: 1.5, "dot \(dot)")
+            XCTAssertGreaterThanOrEqual(way.min() ?? -1, 0, "dot \(dot) never sinks")
+            XCTAssertEqual(way.first, 0)
+            XCTAssertEqual(way.last ?? 9, 0, accuracy: 0.01, "dot \(dot) lands")
+            return times[way.firstIndex(of: way.max()!)!]
+        }
+        XCTAssertLessThan(peaks[0], peaks[1])
+        XCTAssertLessThan(peaks[1], peaks[2])
+    }
+
+    func testTheWebsitesCurves() {
+        XCTAssertEqual(Ease.curve(0, 0, 1, 1, 0.3), 0.3, accuracy: 0.001)
+        XCTAssertEqual(Ease.inOut(0.5), 0.5, accuracy: 0.001)
+        XCTAssertGreaterThan(Ease.out(0.3), 0.6)
+        XCTAssertEqual(Ease.out(1), 1)
     }
 
     // MARK: The lens of the search field

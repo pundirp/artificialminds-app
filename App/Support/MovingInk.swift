@@ -8,9 +8,13 @@ struct MovingInk: View {
     var name: String
     var size: CGFloat = 24
     var plays: Int
+    /// The icon that stands here at rest, when it is another one.
+    var rest: String?
     @State private var run: InkRun?
 
-    init(_ name: String, size: CGFloat = 24, plays: Int) { self.name = name; self.size = size; self.plays = plays }
+    init(_ name: String, rest: String? = nil, size: CGFloat = 24, plays: Int) {
+        self.name = name; self.rest = rest; self.size = size; self.plays = plays
+    }
 
     var body: some View {
         ZStack {
@@ -22,7 +26,7 @@ struct MovingInk: View {
                         .accessibilityHidden(true)
                 }
             } else {
-                InkIcon(name, size: size)
+                InkIcon(rest ?? name, size: size)
             }
         }
         .transaction { $0.animation = nil }          // the two drawings never fade into each other
@@ -68,15 +72,18 @@ enum InkPlay {
     static var still: Bool { UIAccessibility.isReduceMotionEnabled || TestSwitch.still }
 
     /// The icon at `t` of its motion, as a template.
-    static func picture(_ motion: InkMotion, at t: Double, size: CGFloat) -> UIImage {
-        guard let ink = UIImage(named: motion.rawValue) else { return UIImage() }
+    static func picture(_ motion: InkMotion, at t: Double, size: CGFloat) -> UIImage { draw(motion.steps(at: t), of: motion.rawValue, size: size) }
+
+    static func draw(_ steps: [InkStep], of name: String, size: CGFloat) -> UIImage {
+        guard let ink = UIImage(named: name) else { return UIImage() }
         drawn += 1
         let whole = CGRect(x: 0, y: 0, width: 128, height: 128)
         return UIGraphicsImageRenderer(size: CGSize(width: size, height: size)).image { r in
             let g = r.cgContext
             g.scaleBy(x: size / 128, y: size / 128)
             g.setLineCap(.round); g.setLineJoin(.round)
-            for step in motion.steps(at: t) {
+            for step in steps {
+                if case .strength(let s) = step { g.setAlpha(min(1, max(0, s))); continue }
                 g.saveGState()
                 switch step {
                 case .picture(let part, let without, let m):
@@ -89,6 +96,7 @@ enum InkPlay {
                     g.setLineWidth(width); g.addPath(path(points, closed: false)); g.strokePath()
                 case .dot(let x, let y, let r):
                     g.fillEllipse(in: CGRect(x: x - r, y: y - r, width: 2 * r, height: 2 * r))
+                case .strength: break
                 case .ink(let part):
                     g.addPath(path(part.corners, closed: true)); g.fillPath()
                 }
@@ -133,31 +141,21 @@ final class TabInk {
     static let shared = TabInk()
     private(set) var motion: InkMotion?
     private(set) var picture: UIImage?
-    @ObservationIgnored private var clock: CADisplayLink?
-    @ObservationIgnored private var began: CFTimeInterval = 0
+    @ObservationIgnored private let clock = InkClock()
 
     func play(_ motion: InkMotion) {
         stop()
         guard !InkPlay.still, Self.iconsShow else { return }
         self.motion = motion
         InkPlay.note(motion.rawValue, motion.milliseconds)
-        let clock = CADisplayLink(target: Beat { [weak self] in self?.tick($0) }, selector: #selector(Beat.tick(_:)))
-        clock.add(to: .main, forMode: .common)
-        self.clock = clock
-    }
-
-    /// The first picture comes with the first look at the clock, so a tab that takes a moment to appear loses nothing.
-    private func tick(_ clock: CADisplayLink) {
-        if began == 0 { began = clock.timestamp }
-        guard let motion else { return stop() }
-        let t = (clock.targetTimestamp - began) * 1000 / Double(motion.milliseconds)
-        if t >= 1 { stop() } else { picture = InkPlay.picture(motion, at: t, size: AppTabLabel.size) }
+        // The clock starts with its first picture, so a tab that takes a moment to appear loses nothing.
+        clock.run(Double(motion.milliseconds) / 1000) { [weak self] t in
+            if t >= 1 { self?.stop() } else { self?.picture = InkPlay.picture(motion, at: t, size: AppTabLabel.size) }
+        }
     }
 
     private func stop() {
-        clock?.invalidate()
-        clock = nil
-        began = 0
+        clock.stop()
         if motion != nil { motion = nil; picture = nil }
     }
 
@@ -173,12 +171,6 @@ final class TabInk {
         }
         guard let bar = tabs(scenes.first { $0.activationState == .foregroundActive }?.keyWindow?.rootViewController) else { return false }
         return bar.traitCollection.horizontalSizeClass == .compact || !bar.sidebar.isHidden
-    }
-
-    private final class Beat: NSObject {
-        let each: (CADisplayLink) -> Void
-        init(_ each: @escaping (CADisplayLink) -> Void) { self.each = each }
-        @objc func tick(_ clock: CADisplayLink) { each(clock) }
     }
 }
 
@@ -208,6 +200,87 @@ struct LensIcon: View {
                 run = now
                 now.atItsEnd { if run === now { run = nil } }
             }
+    }
+}
+
+/// The app's drawn name in the bars. On a tap the dots of its i's hop one after the other.
+struct LogoInk: View {
+    var plays: Int
+    @State private var run: InkRun?
+
+    var body: some View {
+        Image("am-logo").renderingMode(.template).resizable().aspectRatio(contentMode: .fit)
+            .mask { if run == nil { Rectangle() } else { Dots(heights: nil).fill(style: FillStyle(eoFill: true)) } }
+            .overlay {
+                if let run {
+                    TimelineView(.animation) { now in
+                        let t = run.part(now.date)
+                        let _ = InkPlay.drawn += 1
+                        Dots(heights: LogoHop.letters.indices.map { LogoHop.height(of: $0, at: t) }).fill()
+                    }
+                }
+            }
+            .transaction { $0.animation = nil }
+            .onChange(of: plays) {
+                guard !InkPlay.still else { return }
+                let now = InkRun("logo", LogoHop.milliseconds)
+                run = now
+                now.atItsEnd { if run === now { run = nil } }
+            }
+    }
+
+    /// The dots at their heights, as the drawing has them, or, with none given, everything but the dots' places.
+    private struct Dots: Shape {
+        var heights: [Double]?
+        func path(in r: CGRect) -> Path {
+            let k = r.width / 2203
+            func at(_ x: Double, _ y: Double) -> CGPoint { CGPoint(x: r.minX + x * k, y: r.minY + y * k) }
+            return Path { p in
+                if heights == nil { p.addRect(r) }
+                for (i, x) in LogoHop.letters.enumerated() {
+                    guard let heights else {
+                        p.addRect(CGRect(x: r.minX + (x + 11) * k, y: r.minY + 26 * k, width: 54 * k, height: 54 * k))
+                        continue
+                    }
+                    let y = 53 - heights[i]
+                    p.move(to: at(x + 15, y))
+                    p.addCurve(to: at(x + 61, y), control1: at(x + 15, y - 30), control2: at(x + 61, y - 30))
+                    p.addCurve(to: at(x + 15, y), control1: at(x + 61, y + 30), control2: at(x + 15, y + 30))
+                }
+            }
+        }
+    }
+}
+
+/// Moves something from 0 to 1 in so many seconds, and says so at each picture of the screen.
+@MainActor
+final class InkClock {
+    private var clock: CADisplayLink?
+    private var began: CFTimeInterval = 0
+
+    func run(_ seconds: Double, _ each: @escaping (Double) -> Void) {
+        clock?.invalidate()
+        began = 0
+        let clock = CADisplayLink(target: Beat { [weak self] c in
+            guard let self else { return c.invalidate() }
+            if began == 0 { began = c.timestamp }
+            let t = min(1, (c.targetTimestamp - began) / seconds)
+            if t >= 1 { stop() }
+            each(t)
+        }, selector: #selector(Beat.tick(_:)))
+        clock.add(to: .main, forMode: .common)
+        self.clock = clock
+    }
+
+    func stop() {
+        clock?.invalidate()
+        clock = nil
+    }
+
+    private final class Beat: NSObject {
+        let each: (CADisplayLink) -> Void
+        init(_ each: @escaping (CADisplayLink) -> Void) { self.each = each }
+        @objc func tick(_ clock: CADisplayLink) { each(clock) }
     }
 }
 

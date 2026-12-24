@@ -3,8 +3,8 @@ import UIKit
 import AMCore
 
 /// The Menu's twelve articles as the website's menu shows them (its `#am-mini .amv-list`): white cards with a thin border,
-/// the drawing on a pink ground, the number and the title under it. The open article's drawing stands on grey, and its
-/// number is black like the others (the owner, 23 December 2026). Two cards in a row on a phone, as on the website's.
+/// the drawing on a pink ground, the number and the title under it. The open article's card is like the
+/// others but for its folded corner (the owner, 23 December 2026). Two cards in a row on a phone, as on the website's.
 /// At first full rows alone, and "Load more" under them, which shows all twelve and goes.
 struct MenuCards: View {
     @Environment(AppModel.self) private var model
@@ -96,7 +96,7 @@ struct MenuCards: View {
     /// index's picture, whose white sheet takes the ground's color.
     private func drawing(_ page: Piece, _ active: Bool, _ look: MenuCardLook) -> some View {
         let filled = Self.filled[page.id].flatMap { URL(string: "https://artificial-minds.org/img/carved/\($0)-carved.webp") }
-        return (active ? SiteCard.here : SiteCard.tile)
+        return SiteCard.tile
             .aspectRatio(3 / 2, contentMode: .fit)
             .overlay {
                 StoredImage(url: filled ?? page.listPicture?.url, tint: .clear, contentMode: .fit, alt: "", fallback: page.listPicture?.url)

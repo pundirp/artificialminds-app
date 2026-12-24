@@ -36,6 +36,8 @@ struct PictureViewer: View {
     /// Taps on the two arrows: each moves once for a tap.
     @State private var backPlays = 0
     @State private var nextPlays = 0
+    /// Saves that have started: a small picture falls into a tray for each, in the place of the three dots.
+    @State private var saves = 0
     /// The share sheet asked for from the More menu.
     @State private var shareTarget: ShareTarget?
     /// A short line in place of "1 of 99" for a moment: "Saved to Photos", "Link copied".
@@ -322,7 +324,7 @@ struct PictureViewer: View {
                 }
                 Button { save(p) } label: { InkLabel(title: "Save to Photos", icon: "am-download") }   // Draft words.
             } label: {
-                InkIcon("am-menu", size: 22).foregroundStyle(Theme.inkSoft)
+                MovingInk("am-download", rest: "am-menu", size: 22, plays: saves).foregroundStyle(Theme.inkSoft)
                     .frame(width: 44, height: 44, alignment: .trailing).contentShape(Rectangle())
             }
             .background { ShareAnchor(target: $shareTarget).accessibilityHidden(true) }
@@ -377,6 +379,7 @@ struct PictureViewer: View {
     private func store(_ p: Picture) {
         guard !saving.contains(p.id) else { return }
         saving.insert(p.id)
+        saves += 1
         Task { @MainActor in
             defer { saving.remove(p.id) }
             // Add-only: asks for NSPhotoLibraryAddUsageDescription, never for reading the library.

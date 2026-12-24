@@ -57,7 +57,7 @@
    "cwd": "AMCore",
    "classes_not": "Search",
    "limit_seconds": 280,
-   "expect_tests": 461,
+   "expect_tests": 466,
    "allowed_skips": {
     "DeepMutationStoreTests/testTheStoreIsExcludedFromBackup": "the backup exclusion exists on Apple's systems alone; the gate's row apple-store-no-backup runs it on macOS"
    },
@@ -1102,6 +1102,38 @@
    "kind": "screen",
    "tests": [
     "IconMotionTests/testTheLensLooksWhenTheLastResultGoes"
+   ]
+  },
+  {
+   "id": "icons-bar",
+   "name": "The drawn name, Search and Share in the bar move once and act as soon as without",
+   "area": "Icon motions",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "IconMotionTests/testTheBarsNameSearchAndShareMoveAndActAtOnce"
+   ]
+  },
+  {
+   "id": "icons-save",
+   "name": "A small picture falls into a tray as a save starts",
+   "area": "Icon motions",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "IconMotionTests/testASaveThatStartsDropsAPicture"
    ]
   }
  ]

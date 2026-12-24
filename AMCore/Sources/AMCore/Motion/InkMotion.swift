@@ -11,6 +11,10 @@ public enum InkMotion: String, CaseIterable, Sendable {
     case down = "am-chevron-down", right = "am-chevron-right", left = "am-chevron-left"
     /// The picture viewer's long arrows.
     case next = "am-next", back = "am-back"
+    /// Search in the bars: the website's own move, around the middle of the lens.
+    case search = "am-search"
+    /// Shown in the place of the viewer's three dots as a save starts: the icon of Save to Photos is in a menu, which has gone by then.
+    case save = "am-download"
 
     public var milliseconds: Int {
         switch self {
@@ -23,6 +27,8 @@ public enum InkMotion: String, CaseIterable, Sendable {
         case .openExternal: 360
         case .down, .right, .left: 310
         case .next, .back: 325
+        case .search: 340
+        case .save: 420
         }
     }
 
@@ -66,6 +72,46 @@ public enum InkMotion: String, CaseIterable, Sendable {
             let d = 12 * Ease.beat(t)
             return [.picture(part: .box(0, 0, 78, 128), move: .stretch(x: 1 + d / 78, about: 0, 0)),
                     .picture(part: .box(77, 0, 51, 128), move: .shift(d, 0))]
+        case .search:
+            let a = t < 0.44 ? -20 * Ease.out(t / 0.44) : t < 0.78 ? -20 + 22 * Ease.inOut((t - 0.44) / 0.34) : 2 - 2 * Ease.rise(t, 0.78, 1)
+            return [.picture(move: .turn(a, around: 53.5, 54.7))]
+        case .save:                                         // a small picture falls in the arrow's stead, and the tray gives a little
+            let arrow = InkShape.box(36, 12, 56, 78), fall = 44 * Ease.rise(t, 0.12, 0.55), give = 8 * Ease.beat(t, 0.5, 0.69, 0.88)
+            func at(_ x: Double, _ y: Double) -> [Double] { [x, y + 8 + fall] }
+            return [.strength(1 - Ease.rise(t, 0, 0.12) + Ease.rise(t, 0.78, 1)), .picture(part: arrow),
+                    .strength(1), .picture(without: arrow, move: .shift(0, give)),
+                    .strength(Ease.rise(t, 0, 0.12) - Ease.rise(t, 0.55, 0.72)),
+                    .line(6, at(32, 0) + at(96, 0) + at(96, 52) + at(32, 52) + at(32, 0)),
+                    .line(5, at(36, 44) + at(56, 24) + at(72, 40) + at(84, 28) + at(92, 40))]
+        }
+    }
+}
+
+extension InkMotion {
+    /// Share while its panel is open: the arrow stands `units` higher and the tray stays.
+    public static func share(raised units: Double) -> [InkStep] {
+        guard units > 0 else { return [.picture()] }
+        let arrow = InkShape([38, 6, 90, 6, 90, 42, 74, 42, 74, 84, 54, 84, 54, 42, 38, 42])
+        return [.picture(without: arrow), .picture(part: arrow, move: .shift(0, -units))]
+    }
+}
+
+/// The dots of the i's in the app's drawn name hop one after the other, as the website's (its `am-dot-hop`). The drawing is 2203
+/// by 276 and has three i's with a dot: the second i of "Artificial" is joined to its f and has none.
+public enum LogoHop {
+    public static let milliseconds = 460
+    /// Where the letters of the three i's start. Each dot reaches from 15 to 61 beside that and from 30.5 to 75.5 down.
+    public static let letters: [Double] = [509, 943, 1626]
+
+    /// How high a dot stands over its place at `t`, from 0 to 1 of the whole.
+    public static func height(of dot: Int, at t: Double) -> Double {
+        let own = (t * Double(milliseconds) - 60 * Double(dot)) / 340
+        switch own {
+        case ..<0, 1...: return 0
+        case ..<0.38: return 64 * Ease.out(own / 0.38)
+        case ..<0.76: return 64 * (1 - Ease.inOut((own - 0.38) / 0.38))
+        case ..<0.87: return 8 * Ease.curve(0, 0, 0.58, 1, (own - 0.76) / 0.11)
+        default: return 8 * (1 - Ease.curve(0.42, 0, 1, 1, (own - 0.87) / 0.13))
         }
     }
 }
@@ -75,6 +121,21 @@ public enum Ease {
     /// 0 up to `a`, 1 from `b` on, and smooth between them.
     public static func rise(_ t: Double, _ a: Double = 0, _ b: Double = 1) -> Double {
         0.5 - 0.5 * cos(.pi * min(1, max(0, (t - a) / (b - a))))
+    }
+    /// The website's curves: quick at first, and slow at both ends.
+    public static func out(_ t: Double) -> Double { curve(0.215, 0.61, 0.355, 1, t) }
+    public static func inOut(_ t: Double) -> Double { curve(0.45, 0.05, 0.55, 0.95, t) }
+    /// A style sheet's cubic-bezier.
+    static func curve(_ x1: Double, _ y1: Double, _ x2: Double, _ y2: Double, _ t: Double) -> Double {
+        guard t > 0 else { return 0 }
+        guard t < 1 else { return 1 }
+        func at(_ p: Double, _ q: Double, _ s: Double) -> Double { 3 * (1 - s) * (1 - s) * s * p + 3 * (1 - s) * s * s * q + s * s * s }
+        var low = 0.0, high = 1.0
+        while high - low > 0.00001 {
+            let s = (low + high) / 2
+            if at(x1, x2, s) < t { low = s } else { high = s }
+        }
+        return at(y1, y2, low)
     }
     /// There by `b` and back by `c`.
     public static func beat(_ t: Double, _ a: Double = 0, _ b: Double = 0.45, _ c: Double = 1) -> Double { rise(t, a, b) - rise(t, b, c) }
@@ -91,6 +152,8 @@ public enum InkStep: Equatable, Sendable {
     case dot(Double, Double, Double)
     /// A part filled with ink.
     case ink(InkShape)
+    /// How clearly all that follows shows, from 0 to 1.
+    case strength(Double)
 }
 
 /// A part of the drawing, by its corners.
@@ -107,10 +170,10 @@ public struct InkMove: Equatable, Sendable {
     public var a = 1.0, b = 0.0, c = 0.0, d = 1.0, tx = 0.0, ty = 0.0
     public static let none = InkMove()
     public static func shift(_ x: Double, _ y: Double) -> InkMove { InkMove(tx: x, ty: y) }
-    /// Around the drawing's middle, clockwise, in degrees.
-    public static func turn(_ degrees: Double) -> InkMove {
+    /// Around a point, the drawing's middle if none is given, clockwise, in degrees.
+    public static func turn(_ degrees: Double, around x: Double = 64, _ y: Double = 64) -> InkMove {
         let r = degrees * .pi / 180, s = sin(r), k = cos(r)
-        return InkMove(a: k, b: s, c: -s, d: k, tx: 64 - 64 * k + 64 * s, ty: 64 - 64 * s - 64 * k)
+        return InkMove(a: k, b: s, c: -s, d: k, tx: x - x * k + y * s, ty: y - x * s - y * k)
     }
     /// Shifted, then made wider or flatter around the drawing's middle.
     static func squash(_ x: Double, _ y: Double, _ dx: Double, _ dy: Double) -> InkMove {

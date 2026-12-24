@@ -156,9 +156,50 @@ final class IconMotionTests: FingerCase {
         }
     }
 
+    /// The bar over the tabs: the drawn name, Search and Share.
+    func testTheBarsNameSearchAndShareMoveAndActAtOnce() {
+        twice((isPad ? [] : ["am-latest-current"]) + ["logo", "am-search", "am-share"]) {
+            launch(.fresh, $0)
+            goTo("Latest")
+            let home = seconds(to: inFront(app.buttons.matching(identifier: "bar-title")), "the name in the bar") { tab("Home").isSelected }
+            let field = app.textFields["search-field"].firstMatch, heading = any("share-heading")
+            let search = seconds(to: inFront(buttons("Search")), "Search in the bar") { field.exists }
+            atRest(field)
+            tap(inFront(buttons("Done")), "Done in Search")
+            goes(field, "Search, after Done")
+            let share = seconds(to: inFront(buttons("Share")), "Share in the bar") { heading.exists }
+            atRest(heading)
+            tap(inFront(buttons("Close")), "Close in Share")
+            goes(heading, "Share, after Close")
+            return [home, search, share]
+        }
+    }
+
+    /// A small picture falls into a tray where the viewer's three dots are, as a save starts. With no connection nothing is
+    /// saved, and the app says so.
+    func testASaveThatStartsDropsAPicture() {
+        twice((isPad ? [] : ["am-gallery-current"]) + ["am-download"]) {
+            launch(.fresh, $0 + [Self.namedPictures])
+            goTo("Gallery")
+            guard let first = bringFirst("gallery-loaded-", "a picture of the collection") else { return [] }
+            settledLook(readable, most: 2)
+            tap(app.buttons[first.id].firstMatch, "the picture \(first.label)")
+            appears(any("viewer-title"), "the picture's name")
+            tap(app.buttons["More"].firstMatch, "More")
+            tap(app.buttons["Save to Photos"].firstMatch, "Save to Photos")
+            sleep(1)
+            // The system may ask first, or the app says that it may not save: either goes away before the viewer does.
+            let no = app.alerts.buttons["Cancel"].firstMatch
+            if no.exists { tap(no, "Cancel") }
+            tap(any("viewer-close"), "Close")
+            goes(any("viewer-close"), "the picture, after Close")
+            return []
+        }
+    }
+
     /// The lens in the search field looks left and right when the last result goes, and not before.
     func testTheLensLooksWhenTheLastResultGoes() {
-        twice(["lens"]) {
+        twice(["am-search", "lens"]) {
             launch(.fresh, $0)
             let field = search(for: "shirt")
             appears(app.buttons.matching(identifier: "search-row").firstMatch, "results")

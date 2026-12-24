@@ -1,0 +1,5 @@
+# run 5: the four touches more, the pink card
+se-film | film | iPhone SE (3rd generation) | IconMotionTests
+ipad-film | film | iPad Pro 13-inch (M5) | IconMotionTests
+se-near | plain | iPhone SE (3rd generation) | HomeCardMenuTests MenuTests HomeTests ShareTests
+ipad-near | plain | iPad Pro 13-inch (M5) | HomeCardMenuTests MenuTests HomeTests ShareTests

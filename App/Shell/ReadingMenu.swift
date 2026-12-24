@@ -10,12 +10,13 @@ struct BarLogo: View {
     var identifier: String
     /// In a system toolbar, which offers an item no width: the drawing then keeps its own.
     var ownWidth = false
+    @State private var plays = 0
     /// The website's height on a wide page. It grows with the reader's text; the bar caps that.
     @ScaledMetric(relativeTo: .headline) private var height: CGFloat = 16
 
     var body: some View {
-        Button { model.goHome() } label: {
-            Image("am-logo").renderingMode(.template).resizable().aspectRatio(contentMode: .fit)
+        Button { plays += 1; model.goHome() } label: {
+            LogoInk(plays: plays)
                 .frame(maxWidth: height * 2203 / 276, maxHeight: height, alignment: .leading)
                 .frame(width: ownWidth ? height * 2203 / 276 : nil)
                 .frame(minHeight: 44).contentShape(Rectangle())
@@ -60,6 +61,7 @@ struct ReadingBar: View {
     @State private var afterClose: (() -> Void)?
     @State private var searching = false
     @State private var contentsPlays = 0
+    @State private var searchPlays = 0
 
     var body: some View {
         HStack(spacing: 0) {
@@ -70,7 +72,8 @@ struct ReadingBar: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             if let contents { icon("am-contents", Words.contents, plays: contentsPlays) { contentsPlays += 1; contents() } }
             else {
-                icon("am-search", Words.search) {
+                icon("am-search", Words.search, plays: searchPlays) {
+                    searchPlays += 1
                     if back == nil { model.showSearch = true }
                     else { searching = true; menu = true }
                 }.keyboardShortcut("f", modifiers: .command)

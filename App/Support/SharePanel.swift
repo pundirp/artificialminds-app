@@ -387,15 +387,19 @@ private struct ShareRowPress: ButtonStyle {
     }
 }
 
-/// Share in a bar. Red while its panel is open, as the website's.
+/// Share in a bar. While its panel is open it is red and its arrow stands 2 points higher, as the website's.
 final class ShareButton: UIButton {
     var page: (() -> SharedPage)?
     weak var model: AppModel?
     private var mine = false
+    private static let size: CGFloat = 20
+    /// How far the arrow is up, from 0 to 1.
+    private var raised = 0.0
+    private let clock = InkClock()
 
     init() {
         super.init(frame: .zero)
-        setImage(InkIcon.uiImage("am-share", size: 20), for: .normal)
+        setImage(InkIcon.uiImage("am-share", size: Self.size), for: .normal)
         tintColor = UIColor(Theme.ink)
         tintAdjustmentMode = .normal
         accessibilityLabel = Words.share
@@ -410,7 +414,22 @@ final class ShareButton: UIButton {
         tintColor = UIColor(Theme.red)
         SharePanel.present(page(), model: model, anchor: convert(bounds, to: nil)) { [weak self] in
             self?.mine = false
+            self?.arrow(up: false)
             self?.tintColor = UIColor(Theme.ink)
+        }
+        arrow(up: true)
+    }
+
+    /// The arrow alone moves, in a fifth of a second, and the tray stays. With Reduce Motion it stays where it is.
+    private func arrow(up: Bool) {
+        guard up ? !InkPlay.still : raised > 0 else { return }
+        if up { InkPlay.note("am-share", 200) }
+        let from = raised, to = up ? 1.0 : 0
+        clock.run(0.2) { [weak self] t in
+            guard let self else { return }
+            raised = from + (to - from) * Ease.out(t)
+            setImage(raised == 0 ? InkIcon.uiImage("am-share", size: Self.size)
+                     : InkPlay.draw(InkMotion.share(raised: raised * 2 * 128 / Self.size), of: "am-share", size: Self.size), for: .normal)
         }
     }
 
