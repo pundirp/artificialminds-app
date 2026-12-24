@@ -178,7 +178,12 @@ final class GalleryTests: FingerCase {
         XCTAssertGreaterThan(window.height, window.width, "the phone stands upright")
         dragGrip(grip, from: n, to: 40, speed: 600, hold: 5)
         until("the window has turned") { knownWindow = nil; return window.width > window.height }
-        until("the number under the picture shows again") { placeInCollection() > 0 }
+        let number = app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES %@", "^[0-9]+,? +of [0-9]+$")).firstMatch
+        appears(number, "the number under the picture shows again")
+        // An unseen number can still have its place for the tool, so the screen is asked.
+        let ink = upright(atRest(number).integral).ink
+        say("ink where the number stands: \(ink)")
+        XCTAssertGreaterThan(ink, 0.05, "the number under the picture shows again")
         say("after the turn: picture \(placeInCollection()), it was \(n)")
     }
 

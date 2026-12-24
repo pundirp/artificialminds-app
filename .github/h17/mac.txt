@@ -1,3 +1,3 @@
-# a press that rolls, and a turn during a drag, second try
-se | mac | film | iPhone SE (3rd generation) | GalleryTests/testTheGripGoesThroughTheCollection GalleryTests/testATurnDuringADragKeepsTheNumber
-ipad | mac | film | iPad Pro 13-inch (M5) | GalleryTests/testTheGripGoesThroughTheCollection
+# the viewer's old tests on the merged code, with h18
+se | mac | film | iPhone SE (3rd generation) | GalleryTests/testATurnDuringADragKeepsTheNumber GalleryTests/testADragTakenAwayChangesNothing GalleryTests/testCornersShowTheLastZoomedArea ViewerLayoutTests GalleryReflowTests GalleryReturnTests GalleryFailureTests
+ipad | mac | film | iPad Pro 13-inch (M5) | GalleryTests/testADragTakenAwayChangesNothing GalleryTests/testCornersShowTheLastZoomedArea ViewerLayoutTests GalleryReflowTests GalleryReturnTests GalleryFailureTests
