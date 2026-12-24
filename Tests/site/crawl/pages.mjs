@@ -1,0 +1,32 @@
+// What the walk must be told about a page: words to type, whole games to play, and what is left alone, with the reason.
+// `skip`: a pattern of names, and why. With `few` the first ones of a kind are used and the rest are not.
+const ALWAYS = [
+  { what: '^link "Skip to ', why: 'it shows for a reader with a keyboard alone: site-focus looks at it' },
+];
+const LONG = 'I read the essay twice, on a train and then at home, and one thing stayed with me: the part about the toddler. ' .repeat(9) + 'That was the end of my long message.';
+// The message form: the Worker is played here, and what would leave is written down. Nothing leaves.
+const worker = async (w) => {
+  const action = await w.p.evaluate(() => document.getElementById('msg')?.action || ''); if (!/^https:/.test(action)) return;
+  await w.p.route((u) => u.href.startsWith(new URL(action).origin), async (route) => {
+    const q = route.request(), open = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'POST' };
+    if (q.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: open });
+    const b = q.postDataJSON() || {}; (w.sent ||= []).push(`the form: ${Object.entries(b).map(([k, v]) => `${k} ${typeof v === 'string' && v.length > 60 ? `"${v.slice(0, 30)}\u2026${v.slice(-20)}" of ${v.length} letters` : JSON.stringify(v)}`).join(', ')}`);
+    return route.fulfill({ status: 200, headers: open, contentType: 'application/json', body: '{"ok":true}' });
+  });
+};
+const FEEL = 'can-artificial-minds-feel/';
+const HINTS = {
+  'site-map/site-map.html': { type: { '*': ['toddler', 'watermark', 'Frankenstein', 'Ohio', 'zzqx', '10', 'LoRA', 'sure'] }, skip: [{ what: '^#(map|ams-g\\d+) link ', few: 9, why: 'one more line of the search: its words and its address stand under the word that was typed, and site-landings opens the address' }] },
+  '404.html': { type: { '*': ['toddler', 'zzqx', 'sure'] }, skip: [{ what: '^#(map|ams-g\\d+|am-search) link ', few: 9, why: 'one more line of the search: its words and its address stand under the word that was typed, and site-landings opens the address' }] },
+  'about/about.html': { stub: worker, type: { 'f-email': ['reader@example', 'reader@example.com'], 'f-phone': ['12ab', '5550', '2025550143'], 'f-message': ['Hello', LONG] }, skip: [{ what: 'field "(Website|f-website|Leave)', why: 'the hidden trap for machines that fill in every field: no reader sees it' }],
+    games: [{ name: 'a message is sent', steps: [{ type: '#f-email', words: 'reader@example.com' }, { choose: '#f-country', cc: 'DE' }, { type: '#f-phone', words: '3012345678' }, { type: '#f-message', words: LONG }, { wait: 6000 }, '#f-send'] },
+      { name: 'a message with no telephone and no tick', steps: [{ type: '#f-email', words: 'reader@example.com' }, { type: '#f-message', words: 'Hello there.\nTwo lines.' }, { press: '#f-public' }, { wait: 6000 }, '#f-send'] }] },
+};
+HINTS['AI-future-canon/ai-future-canon.html'] = { skip: [{ what: '^#modal thing "modalBackdrop"|^thing "modalBackdrop"', why: 'the open book lies in a layer above it, so a press beside the book falls on that layer: the walk makes that press' }] };
+const answers = (f) => Array.from({ length: 10 }, (_, i) => [`#grid .card:nth-of-type(${i + 1}) .choice[data-choice=${f(i)}]`]);
+HINTS[FEEL + 'c03-two-reports.html'] = { noPairs: ['^#grid '], games: [
+  { name: 'every sentence is called human', steps: [...answers(() => 'person'), '#revealBtn', '#revealBtn'] },
+  { name: 'every sentence is called machine', steps: [...answers(() => 'machine'), '#revealBtn'] },
+  { name: 'answers in turn', steps: [...answers((i) => i % 2 ? 'person' : 'machine'), ...answers((i) => i % 3 ? 'person' : 'machine').slice(0, 4), '#revealBtn'] }] };
+HINTS[FEEL + 'c01-mirror-search.html'] = { type: { rep: ['only more looking, and then a second look that found the looking itself'] }, enter: true };
+export function hintsFor(page) { const h = HINTS[page] || {}; return { ...h, skip: [...ALWAYS, ...(h.skip || [])], type: h.type || {} }; }

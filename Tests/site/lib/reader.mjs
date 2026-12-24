@@ -40,7 +40,7 @@ export class Reader {
     // Nothing leaves this machine: an address that is not the local copy is written down and refused.
     await this.context.route((u) => /^https?:$/.test(u.protocol) && !u.href.startsWith(this.base), (route) => {
       const u = new URL(route.request().url());
-      if (COUNTER.test(u.host)) this.asked.push(u.host); else this.outside.push({ host: u.host, kind: route.request().resourceType(), top: route.request().isNavigationRequest() });
+      if (COUNTER.test(u.host)) this.asked.push(u.host); else this.outside.push({ host: u.host, url: u.href, kind: route.request().resourceType(), top: route.request().isNavigationRequest() });
       return route.abort();
     });
     await this.context.route((u) => u.pathname.startsWith(LETTERS), (route) => { const f = fontFile(new URL(route.request().url()).pathname); return f ? route.fulfill({ status: 200, contentType: 'font/woff2', body: fs.readFileSync(f) }) : route.abort(); });
