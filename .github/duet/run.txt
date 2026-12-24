@@ -1,4 +1,4 @@
-Last walk again: the eleven review steps
+Every article opened, its first screens, its end and its last line
 app: main 68d666d
 devices: se pro
 commit: 68d666d5b910c9c3fd2f97b4d49acf33a1e335c1
