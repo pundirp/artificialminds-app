@@ -37,18 +37,17 @@ jobs:
                       let bar = barBottom
                       let line = app.webViews.links.matching(NSPredicate(format: "label ==[c] %@", "The dozen networks")).firstMatch
                       _ = settle(line, atY: bar + 40, x: 0.35)
-                      let q = NSPredicate(format: "label CONTAINS %@", "Forecast the weather")
-                      let link = app.webViews.links.matching(q).firstMatch
-                      let card = link.waitForExistence(timeout: 5) ? link : app.webViews.staticTexts.matching(q).firstMatch
-                      print("LIBRARY six: bar \\(bar), line \\(line.frame), card \\(card.frame) '\\(card.label.prefix(60))'")
-                      for k in [2, 4, 6, 8, 10, 13, 16, 19, 22] as [CGFloat] {
-                          let ok = settleFine(to: bar + k) { card.frame.minY }
-                          sleep(1)
-                          print("LIBRARY six: \\(k) \\(ok) \\(card.frame)")
-                          let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-                          a.name = "six__\\(Int(k))"
-                          a.lifetime = .keepAlways
-                          add(a)
+                      print("LIBRARY stops: bar \\(bar), line \\(line.frame)")
+                      for (n, under) in [(5, 486), (6, 578)] as [(Int, CGFloat)] {
+                          for k in [0, 2, 4, 6, 8, 10, 12, 14] as [CGFloat] {
+                              let ok = settleFine(to: bar + k - under) { line.frame.minY }
+                              sleep(1)
+                              print("LIBRARY stops: \\(n) \\(k) \\(ok) \\(line.frame)")
+                              let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+                              a.name = "card\\(n)__\\(Int(k))"
+                              a.lifetime = .keepAlways
+                              add(a)
+                          }
                       }
                       return
                   }
