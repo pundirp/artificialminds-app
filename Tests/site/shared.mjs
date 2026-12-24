@@ -13,6 +13,8 @@ async function openMenu(t) {
   await t.band();
   await t.press(burger(t));
   if (!await open(t)) throw new Error('the Menu button was pressed and no menu opened');
+  // It unrolls. Until that is over a place that the menu will cover looks free, and a press there falls on the menu.
+  await t.expect(async () => t.until(() => !document.getElementById('am-mini').getAnimations({ subtree: true }).some((a) => a.playState === 'running')), 'the menu does not come to rest after it opened');
   await t.pause(250);
 }
 

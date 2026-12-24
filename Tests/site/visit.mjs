@@ -175,15 +175,18 @@ test('site-other-sizes', { pages: (s) => s.pages, widths: [1280], engines: ['chr
 
 // Ten minutes later, and on a device set to dark: the page asks nobody outside for anything, no script stops, and it looks the same.
 test('site-later', { pages: (s) => s.pages, widths: [1280], engines: ['chromium'] }, async (t) => {
-  const look = () => t.p.evaluate(() => [...document.querySelectorAll('html,body,body *')].filter((e) => !e.closest('svg *,script,style')).map((e) => { const s = getComputedStyle(e); return s.color + s.backgroundColor + s.filter + s.colorScheme; }).join('|'));
+  const look = () => t.p.evaluate(() => [...document.querySelectorAll('html,body,body *')].filter((e) => !e.closest('svg *,script,style')).map((e) => { const s = getComputedStyle(e); return `${e.tagName.toLowerCase()} ${s.color} ${s.backgroundColor} ${s.filter} ${s.colorScheme}`; }).join('|'));
   await t.open(t.page, { clock: true });
   await t.p.clock.fastForward('10:00').catch(() => {}); await t.pause(300);
   await t.p.clock.fastForward('10:00').catch(() => {}); await t.pause(300);
   t.did();
-  await t.open(t.page, { calm: true }); const day = await look();
-  await t.open(t.page, { calm: true, dark: true }); const night = await look();
-  const a = day.split('|'), b = night.split('|'), n = a.length === b.length ? a.filter((x, i) => x !== b[i]).length : -1;
-  await t.expect(n === 0, n < 0 ? 'on a device set to dark the page has other parts' : `on a device set to dark ${n} parts of the page change their colours: the page has one mode`, { key: 'DARK' });
+  // The pages colour the paper past their two ends when an observer says that an end is near, which it does a moment after the
+  // page has loaded. An observer that starts later is told later, so after its word and one more frame the page's own have run.
+  const told = () => t.p.evaluate(() => new Promise((f) => new IntersectionObserver((_, o) => { o.disconnect(); requestAnimationFrame(() => setTimeout(f, 50)); }).observe(document.body)));
+  await t.open(t.page, { calm: true }); await told(); const day = await look();
+  await t.open(t.page, { calm: true, dark: true }); await told(); const night = await look();
+  const a = day.split('|'), b = night.split('|'), other = b.filter((x, i) => x !== a[i]), n = a.length === b.length ? other.length : -1;
+  await t.expect(n === 0, n < 0 ? 'on a device set to dark the page has other parts' : `on a device set to dark ${n} parts of the page change their colours: the page has one mode. The first: ${other[0]}`, { key: 'DARK' });
 });
 
 // The mark that shows where the keyboard is.

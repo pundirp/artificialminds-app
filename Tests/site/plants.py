@@ -87,7 +87,7 @@ def _(s): s.sub(C01,'paintDots(n);','paintDots(n + 1);')
 @p('Mirror search: a long report is cut at 40 letters','site-mirror-search',C01)
 def _(s): s.sub(C01,"line.textContent = '“' + t + '”';","line.textContent = '“' + t.slice(0, 40) + '”';")
 @p('Human or Machine: a second choice is ignored','site-human-or-machine',C03)
-def _(s): s.sub(C03,'if (revealed) return;\n        card.dataset.guess','if (revealed || card.dataset.guess) return;\n        card.dataset.guess')
+def _(s): s.sub(C03,'if (revealed) return;\n        var fresh','if (revealed || card.dataset.guess) return;\n        var fresh')
 @p('Human or Machine: Hume\'s sentence marked as a machine\'s','site-facts',C03)
 def _(s):
     t=s.read(C03); m=re.search(r'<li class="card" data-truth="person">.*?</li>',t,re.S); c=m[0]; s.write(C03,t.replace(c,c.replace('data-truth="person"','data-truth="machine"').replace('Human.','Machine.')))
