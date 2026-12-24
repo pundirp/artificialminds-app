@@ -247,6 +247,9 @@ struct GalleryView: View {
                 .padding(.horizontal, side)
                 .coordinateSpace(.named("gallery"))
             }
+            .onScrollGeometryChange(for: Bool.self, of: { $0.contentOffset.y + $0.contentInsets.top > $0.bounds.height }) { _, far in
+                model.galleryFarDown = far
+            }
             // A scroll by the reader wins over the picture last viewed (review S-08).
             .onScrollPhaseChange { old, phase, context in
                 if phase == .tracking || phase == .interacting { gridOrigin = nil; rest.move?.cancel() }

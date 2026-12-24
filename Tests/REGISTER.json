@@ -823,6 +823,72 @@
    ]
   },
   {
+   "id": "menu-top-far-down-alone",
+   "name": "Top of page is in the Menu more than one screen down an article or the Gallery, and nowhere else",
+   "area": "Menu",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "MenuTests/testTopOfPageIsThereFarDownAlone"
+   ]
+  },
+  {
+   "id": "foot-words-go-home",
+   "name": "The words Artificial Minds at an essay's end stand beside Share this article and go Home",
+   "area": "Reading",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ReadingTests/testTheWordsAtTheFootGoHome"
+   ]
+  },
+  {
+   "id": "page-pink-past-the-ends",
+   "name": "The website's pink paper shows where a page is pulled past its ends, and nowhere else",
+   "area": "Reading",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "PageColoursTests/testAPullPastThePagesEndsShowsPink"
+   ]
+  },
+  {
+   "id": "page-selection-and-copy",
+   "name": "Selected words stand on pale red, and Copy in the system's menu reaches the page",
+   "area": "Reading",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "PageColoursTests/testSelectedWordsArePaleRedAndCopyReachesThePage"
+   ]
+  },
+  {
    "id": "menu-largest-text",
    "name": "At the largest text the Menu shows four articles, and its rows hold their words whole",
    "area": "Menu",

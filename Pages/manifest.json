@@ -2,7 +2,7 @@
 "made": "tools/bundle-pages.py from the site copy",
 "pages": {
 "https://artificial-minds.org/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html": {
-"hash": "774d0642049bc45b6c80a48282ca8d1a361c69e2f87f9fa4b9b2c20661717df5",
+"hash": "4e388ad6ff2bbdefa58e51fdce744dc20de7b5026a234ce53364416048cd92ae",
 "name": "f1444717d15a93c69827.html"
 },
 "https://artificial-minds.org/A-Salon-of-Witnesses/img/0986cbdfde8ac43c.jpg": {
@@ -134,11 +134,11 @@
 "name": "a6b37e7a224328d497c1.jpg"
 },
 "https://artificial-minds.org/A-Salon-of-Witnesses/who-killed-aldous-finch.html": {
-"hash": "32ccb49acb696e17140ba8637879a4cca9a46c5e9f91b0c26596554920180595",
+"hash": "1e354588b94d76ba87c21486ce5334df16d3564eafc9dba0e7da15b468b4fa78",
 "name": "939ec25399a6ffa0ef99.html"
 },
 "https://artificial-minds.org/AI-future-canon/ai-future-canon.html": {
-"hash": "c5a06fe40ef30648cd836d2af1fc2cab04978b5034b9003aa9a81487ad1a8f84",
+"hash": "5eb3cd8df87255cae1fd0454651f6e6bfd40da3de08310c071b24747d89c0655",
 "name": "e423dc07209f90673d26.html"
 },
 "https://artificial-minds.org/AI-future-canon/elders/elder-builder-120.webp": {
@@ -554,7 +554,7 @@
 "name": "dbab468f4ac38f895d3d.jpg"
 },
 "https://artificial-minds.org/about/about.html": {
-"hash": "968512c607215ddd12371c76c947c2602913917ccdcc0f75920c3fdb441aa244",
+"hash": "e1c230324bca9e6d486eb2e97aa15548b01706f9c87f4de86f27a39f66d0edc4",
 "name": "f86e93b691ddb2127de9.html"
 },
 "https://artificial-minds.org/about/globe-heights.webp": {
@@ -582,7 +582,7 @@
 "name": "90e91980790ca420a810.webp"
 },
 "https://artificial-minds.org/artificial-mind-of-your-own/a-talking-machine-of-your-own.html": {
-"hash": "18abd3fafc55bc3ca6a72c620cc4d2c21b11e032982347e8f0e5f9e32e19d332",
+"hash": "d721cbd738e358c48b03481a371d89f4f52de6dd6af57674183b5029ab419148",
 "name": "6f64d223d040132a6311.html"
 },
 "https://artificial-minds.org/artificial-minds-and-the-law/ai-personhood-art/hero-cutter-layers-1536.webp": {
@@ -682,7 +682,7 @@
 "name": "bba6b12edf857384e122.webp"
 },
 "https://artificial-minds.org/artificial-minds-and-the-law/artificial-minds-and-the-law.html": {
-"hash": "f0f5a7b1010019a88e046f6b4aa1a19ae7a154cc0d37844af0acc8b71090737e",
+"hash": "40e8e6785e3d4f5ea5a2380f0002091279f5baad939a27d81c007e549d82c394",
 "name": "3ea2eabdb6a74ba6e50a.html"
 },
 "https://artificial-minds.org/can-artificial-minds-feel/7c6d40c49818a3e1.webp": {
@@ -690,23 +690,23 @@
 "name": "9cf760903a8fc8838c44.webp"
 },
 "https://artificial-minds.org/can-artificial-minds-feel/c01-mirror-search.html": {
-"hash": "e2f070a21efee1c63dafab3dc7e0dbf14881d6d7393f33c858eab1798ecfcb65",
+"hash": "352eda9d2eb4a11b0534a4d4ed16b923572210389c9b27dbf94f264c1ffaef2d",
 "name": "0bd420830474db6b87e9.html"
 },
 "https://artificial-minds.org/can-artificial-minds-feel/c03-two-reports.html": {
-"hash": "ddb9af21d466eef2a89798f4dd94f43fb8ef395a27ab3a36ca4d8727a744fc88",
+"hash": "a46993f6a279c9b2110bfa6ab1e35d061dd69657cf549a284c53ae35c3c6b17f",
 "name": "35fc048de0386ebe14cd.html"
 },
 "https://artificial-minds.org/can-artificial-minds-feel/c05-grammar-trap.html": {
-"hash": "e3e563b0712f15ed744be38aee0351cf1a046c884be4bf5a026e83b3db0e1421",
+"hash": "9490aeb8cc56d3daf2d09a7e44e02859580039d212d6fd9e074aaf1436b606d7",
 "name": "3832d3da3ee3225507ff.html"
 },
 "https://artificial-minds.org/can-artificial-minds-feel/c08-where-light-begins.html": {
-"hash": "bdde5ce18320ceeb1b8df6f01e644a9bd4337efe759cba121e8dfa767461a40b",
+"hash": "4a42cbdd09c2ecbad925f0c697e3f5ebfab84bbf99b865f667e11dad0ddaf927",
 "name": "7c4662c8a24b912745d5.html"
 },
 "https://artificial-minds.org/can-artificial-minds-feel/c09-stitched-movie.html": {
-"hash": "8ddc78e8aa7f9a32bdd66a22637232e761739372a352e13b8854db95c462a129",
+"hash": "ee71f9b02700a2523090da45c5cf838c63b6558e0914039d04571745c44d8d1e",
 "name": "76e024b34eda91d35cf2.html"
 },
 "https://artificial-minds.org/can-artificial-minds-feel/can-artificial-minds-feel-search-me-g20-1024.avif": {
@@ -734,7 +734,7 @@
 "name": "8b55f52366f9c49030b3.webp"
 },
 "https://artificial-minds.org/can-artificial-minds-feel/can-artificial-minds-feel.html": {
-"hash": "d081691b827e4bfbdc394cbcbbfbc2b92778b626c6103abc7bd30f4ce84e513a",
+"hash": "225174a85b5e4dace7179faca6b55cc861570cc5993527cd421a892bd312031e",
 "name": "5be1fa9cf285873e4d82.html"
 },
 "https://artificial-minds.org/can-artificial-minds-feel/ink-01-adult.webp": {
@@ -946,7 +946,7 @@
 "name": "05d5dc13c2686ab74484.woff2"
 },
 "https://artificial-minds.org/did-ai-write-this/a-likely-story.html": {
-"hash": "68a1f15e39152c0454f1645a78523df5698480ab6bc6ecdcf5a5e71158157413",
+"hash": "497c1775dcede52b951fd684c0e39e8f1582a7116da1f00c8be7fcf3627bac73",
 "name": "3788663d3b3ddc686677.html"
 },
 "https://artificial-minds.org/did-ai-write-this/img/sources-chat-640.webp": {
@@ -1206,11 +1206,11 @@
 "name": "8cf32c4ab5616086fa79.webp"
 },
 "https://artificial-minds.org/feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html": {
-"hash": "2ade7e01e5a0a6ded41ba312c52290851443b9b0d595d7dd57a747467d8b7397",
+"hash": "35733f2b8bc1c11d90816da55847372f600a6075adfe6b592ca015862aa14614",
 "name": "b9ab2eeee8b562ba943c.html"
 },
 "https://artificial-minds.org/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html": {
-"hash": "ae111db71905d7a9f456414f6ef16a47e8a37533d44bf6b2c2b174a93a02c2de",
+"hash": "3945d4d7a3e2a33b3dfacdef29ac284fecfdde7860f25c6c770732edf31c102a",
 "name": "6510bf6ef17b294aa7f0.html"
 },
 "https://artificial-minds.org/folding-a-protein-folding-a-shirt/folding-art/00-hero-1258.webp": {
@@ -2194,7 +2194,7 @@
 "name": "8a17f45572cdd74ff7f5.webp"
 },
 "https://artificial-minds.org/lora-fine-tuning/same-camera-new-lens.html": {
-"hash": "26f52722735637cdef0ce06d794b652d8fa5303ee6979f5ab58c6d1b6d420c38",
+"hash": "8d83b04ac2aa1eb59c955d9e556822f991a2f07a969526850ca65bbb16df6591",
 "name": "21733584940a6af6c76e.html"
 },
 "https://artificial-minds.org/manifest.json": {
@@ -2202,15 +2202,15 @@
 "name": "e579ae9e0b63716b73f8.json"
 },
 "https://artificial-minds.org/privacy/privacy.html": {
-"hash": "51089853ee2aca8c95518ad696521751138dbdee8d37b2fbeea04c315a506e25",
+"hash": "46e106c6d7cf2c7dbacf7d4b8b72db6a8be0de0e54ea5fb799a7a1671c9a283f",
 "name": "5c087ff09ff143034622.html"
 },
 "https://artificial-minds.org/stillpoint/stillpoint.html": {
-"hash": "4201b154452a61c2cfee689b540a80fc83943b7444136f03e3a87fa487418831",
+"hash": "adafb42775ab885d51065359f0705a4ad57638dc78072ab7eff7d43d81281dda",
 "name": "c2720b34bc03cb868d83.html"
 },
 "https://artificial-minds.org/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html": {
-"hash": "4a64c88d9216ebdb47aebf68b14b7b0e50d92916e3ba0ce1ae042fa12a7ccbd9",
+"hash": "bf15ccd88e5aded0f64b3445421e3a035b81befb0d747fc35137bc8a9a17dc0f",
 "name": "0c54cebf3df8cf97467a.html"
 }
 }

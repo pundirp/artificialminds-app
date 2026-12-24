@@ -59,7 +59,7 @@ html = get(page).decode("utf-8")
 keep(page, html.encode("utf-8"), ".html")
 urls = set()
 for m in re.finditer(r'\s(?:src|data-full|data-layers)\s*=\s*"([^"]+)"', html):
-    urls.add(m.group(1))
+    if not m.group(1).isdigit(): urls.add(m.group(1))
 for m in re.finditer(r'srcset\s*=\s*"([^"]+)"', html):
     urls.update(c.strip().split()[0] for c in m.group(1).split(",") if c.strip())
 for m in re.finditer(r'<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"', html):

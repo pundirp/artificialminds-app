@@ -11,8 +11,11 @@ public enum PageAssets {
         var out: [String] = []
         let tags = tags(in: html)
         // Attributes that hold one address.
+        // A value of digits alone is no address: a number that opens into its digits holds them in data-full (the site,
+        // 24 December 2026).
         for attr in ["src", "poster", "data-full", "data-layers"] {
             out += values(of: attr, in: tags, tagFilter: attr == "src" ? ["img", "script", "source", "video", "audio"] : nil)
+                .filter { !($0.allSatisfy(\.isNumber) && attr == "data-full") }
         }
         // srcset: every candidate. Any white space separates a candidate's address from its size; isWhitespace also
         // covers a CR LF line break, which Swift reads as one Character ("\r\n" != "\n").
