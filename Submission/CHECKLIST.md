@@ -7,7 +7,7 @@ Written on 23 December 2026. Build 31 is `main` 52eec054, version 1.0, uploaded 
 ## The build
 
 1. Done: the bar that hides on scroll, the share panel, the "..." menu with the articles as cards, Search and Contents, the back arrow and the fixes from Duet's second walk are on `main`. **Agent.** Merge what is still in work, and pass the merge gate on iPhone SE and iPad Pro 13-inch.
-2. Done on 23 December for site commit 07f5d0c: every page, picture and the search index inside the app are the live site's. **Agent.** Do it again if the site publishes before build N. The app cannot fetch the new text by itself, because `app.json` is not on the site (404). Run `tools/bundle-pages.py` and the tools that follow it on a current copy of the site, then check the reader's hooks with `tools/check-pages.py`.
+2. Done on 23 December for site commit f03c21b: every page, picture and the search index inside the app are the live site's. **Agent.** Do it again if the site publishes before build N. The app cannot fetch the new text by itself, because `app.json` is not on the site (404). Run `tools/bundle-pages.py` and the tools that follow it on a current copy of the site, then check the reader's hooks with `tools/check-pages.py`.
 3. **Owner, with the website agent.** Decide whether `app.json` goes live before 1.0 or after approval. It must never go live for the first time during the review, because every installed copy follows it at once.
 4. **Agent.** Upload the final build to TestFlight and confirm that Apple has processed it. This list calls it build N.
 

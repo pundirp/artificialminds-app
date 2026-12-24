@@ -1105,7 +1105,7 @@ other bundled pages are still those of site commit 7ccaaff, so `Starter/search-i
 for byte until the next full refresh. `tools/bundle-files.py` leaves files behind that its manifest no longer names;
 delete them after a swap.
 
-## The pages of 23 December 2026 (site commit 07f5d0c)
+## The pages of 23 December 2026 (site commit f03c21b)
 
 A full refresh in the order above: every bundled page and file and the search index are the site's, byte for byte.
 - The site's pages now use `body::before` for the white paper behind them. `Contract/reader.css` made the room under the
