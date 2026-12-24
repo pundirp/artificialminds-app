@@ -32,8 +32,8 @@ final class ZPicturesTests: FingerCase {
     /// The experiments' small touches by finger: the pencil circle, and the dashed line where the red line was.
     func testExperimentTouches() {
         launch()
-        openExperiment("human-or-machine")
-        let human = app.buttons.matching(NSPredicate(format: "label == 'Human'")).firstMatch
+        openExperiment("human-or-machine"); for _ in ["a", "b", "c"] { say("choices " + everything().filter { $0.inPage && $0.label.contains("Human") }.prefix(4).map { "\($0.type.rawValue) \($0.label) \($0.frame)" }.joined(separator: "; ")); break }
+        let human = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label ==[c] 'Human'")).firstMatch
         bringToTheMiddle(human, "Human"); tap(human, "Human"); sleep(1); keep("circle")
         launch(environment: ["AM_PROBE": "(function () { if (!window.amT) { window.amT = 1; window.amN = 0; new MutationObserver(function (l) { l.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.className === 'wastrace') window.amN++; }); }); }).observe(document.documentElement, { childList: true, subtree: true }); } return 'traces ' + window.amN; })()"])
         openExperiment("where-the-light-begins")
