@@ -3,8 +3,8 @@ import UIKit
 import AMCore
 
 /// The Menu's twelve articles as the website's menu shows them (its `#am-mini .amv-list`): white cards with a thin border,
-/// the drawing on a pink ground, the number and the title under it. The open article's drawing stands on grey, and its
-/// number is black like the others (the owner, 23 December 2026). Two cards in a row on a phone, as on the website's.
+/// the drawing on a pink ground, the number and the title under it. The open article's card is like the
+/// others but for its folded corner (the owner, 23 December 2026). Two cards in a row on a phone, as on the website's.
 /// At first full rows alone, and "Load more" under them, which shows all twelve and goes.
 struct MenuCards: View {
     @Environment(AppModel.self) private var model
@@ -19,6 +19,9 @@ struct MenuCards: View {
     var select: (URL) -> Void
 
     @AccessibilityFocusState private var spoken: String?
+    /// Where Load more stood: its point still presses down there for a moment while the new cards come in.
+    @State private var foot: CGFloat = 0
+    @State private var pressing: InkRun?
 
     var body: some View {
         let look = MenuCardLook(width: width, size: size, titles: pages.map(\.title))
@@ -40,16 +43,25 @@ struct MenuCards: View {
                     }.fixedSize(horizontal: false, vertical: true)
                 }
             }
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { if !all { foot = $0 } }
             if shown.count < pages.count {
                 LoadMore(rem: look.rem) {
                     drag.tap {
                         all = true
+                        if !InkPlay.still {
+                            let run = InkRun(InkMotion.down.rawValue, InkMotion.down.milliseconds)
+                            pressing = run
+                            run.atItsEnd { pressing = nil }
+                        }
                         // VoiceOver goes on at the first new card, as the website's focus does.
                         let new = pages.indices.first { !first.contains($0) }.map { pages[$0].id }
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { spoken = new }
                     }
                 }
             }
+        }
+        .overlay(alignment: .top) {
+            if let pressing { LoadMore.Pressing(rem: look.rem, run: pressing).offset(y: foot) }
         }
     }
 
@@ -84,7 +96,7 @@ struct MenuCards: View {
     /// index's picture, whose white sheet takes the ground's color.
     private func drawing(_ page: Piece, _ active: Bool, _ look: MenuCardLook) -> some View {
         let filled = Self.filled[page.id].flatMap { URL(string: "https://artificial-minds.org/img/carved/\($0)-carved.webp") }
-        return (active ? SiteCard.here : SiteCard.tile)
+        return SiteCard.tile
             .aspectRatio(3 / 2, contentMode: .fit)
             .overlay {
                 StoredImage(url: filled ?? page.listPicture?.url, tint: .clear, contentMode: .fit, alt: "", fallback: page.listPicture?.url)
@@ -93,6 +105,7 @@ struct MenuCards: View {
             }
             .compositingGroup()
             .clipShape(RoundedRectangle(cornerRadius: SiteCard.tileCorner))
+            .overlay(alignment: .topTrailing) { if active { FoldedCorner() } }
             .accessibilityHidden(true)
     }
 
@@ -124,20 +137,43 @@ private struct LoadMore: View {
             .accessibilityIdentifier("menu-more")
     }
 
+    /// The same line with its chevron alone, which presses down, flattens and springs back, and is gone by the end. The cards
+    /// are there already and take every tap.
+    struct Pressing: View {
+        var rem: CGFloat
+        var run: InkRun
+        var body: some View {
+            TimelineView(.animation) { now in
+                Button {} label: { Text(Words.loadMore) }
+                    .buttonStyle(Look(letter: rem * 0.82, moment: run.part(now.date)))
+            }
+            .frame(maxWidth: .infinity)
+            .allowsHitTesting(false).accessibilityHidden(true)
+        }
+    }
+
     private struct Look: ButtonStyle {
         var letter: CGFloat
+        /// Set after the tap: how far the chevron is in its motion, from 0 to 1.
+        var moment: Double?
         /// How much larger than usual the reader's text is.
         @ScaledMetric(relativeTo: .body) private var scale: CGFloat = 1
 
         func makeBody(configuration: Configuration) -> some View {
             let em = letter * scale
+            // It starts from where the finger held it.
+            let held = moment.map { $0 < 0.38 ? 1 : max(0, Ease.press($0)) } ?? (configuration.isPressed && !InkPlay.still ? 1 : 0)
+            let flat = moment.map { min(1, max(0, $0)) }.map(Ease.press) ?? 0
+            let _ = moment.map { _ in InkPlay.drawn += 1 }
             HStack(spacing: 0.4 * em) {
-                configuration.label.font(Theme.serif(letter).lowercaseSmallCaps()).tracking(0.06 * em)
+                configuration.label.font(Theme.serif(letter).lowercaseSmallCaps()).tracking(0.06 * em).opacity(moment == nil ? 1 : 0)
                 Chevron().stroke(style: StrokeStyle(lineWidth: 0.75 * em * 1.8 / 24, lineCap: .round, lineJoin: .round))
                     .frame(width: 0.75 * em, height: 0.75 * em)
-                    .offset(y: configuration.isPressed ? 3 : 1)
+                    .scaleEffect(x: 1 + 0.1 * flat, y: 1 - 0.22 * flat)
+                    .offset(y: 1 + 2 * held)
             }
-            .foregroundStyle(configuration.isPressed ? Theme.ink : Theme.grey)
+            .opacity(1 - Ease.rise(moment ?? 0, 0.7, 1))
+            .foregroundStyle(configuration.isPressed || moment != nil ? Theme.ink : Theme.grey)
             .padding(.horizontal, 12)
             .frame(minHeight: 44).contentShape(Rectangle())
         }

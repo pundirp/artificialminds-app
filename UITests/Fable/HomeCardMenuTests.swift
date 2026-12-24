@@ -288,7 +288,9 @@ final class HomeCardMenuTests: XCTestCase {
         let number = CGRect(x: words.minX, y: words.minY, width: side + (isPad ? 21 : 19), height: isPad ? 26 : 24)
         say("card \(n) \(f): edge \(edge), ground \(ground), \(drawn) dark points in the drawing")
         for (a, b) in zip(edge, [217, 208, 204]) { XCTAssertEqual(a, b, accuracy: 14, "card \(n): the website's border") }
-        for (a, b) in zip(ground, selected ? [243, 243, 243] : [253, 245, 243]) { XCTAssertEqual(a, b, accuracy: 3, "card \(n): \(selected ? "grey" : "pink") under the drawing") }
+        for (a, b) in zip(ground, [253, 245, 243]) { XCTAssertEqual(a, b, accuracy: 3, "card \(n): pink under the drawing") }
+        let fold = c.at(picture.maxX - 12, picture.minY + 11)
+        XCTAssertEqual(fold[0] - fold[1] > 100, selected, "card \(n): \(selected ? "its corner is folded over, in red" : "no folded corner"), \(fold)")
         XCTAssertGreaterThan(drawn, 60, "card \(n) has its drawing")
         XCTAssertTrue(c.all(number).contains(where: dark), "card \(n): its number, black")
         XCTAssertTrue(c.all(words.divided(atDistance: number.width + 4, from: .minXEdge).remainder).contains(where: dark), "card \(n): its title")
@@ -297,8 +299,9 @@ final class HomeCardMenuTests: XCTestCase {
         XCTAssertFalse(c.all(CGRect(x: f.maxX - 4, y: words.minY, width: 2, height: words.height)).contains(where: dark), "card \(n): and at its right edge")
     }
 
-    /// Over article 10 its card has the last place of the first view: grey under the drawing, the number black like the others.
-    func testTheOpenArticlesCardIsGreyAndInView() {
+    /// Over article 10 its card has the last place of the first view and a folded corner. Its ground is pink and
+    /// its number black, like the others.
+    func testTheOpenArticlesCardHasAFoldedCornerAndIsInView() {
         launch()
         openCard(10)
         read.tap()

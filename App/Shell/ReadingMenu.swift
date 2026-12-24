@@ -14,8 +14,8 @@ struct BarLogo: View {
     @ScaledMetric(relativeTo: .headline) private var height: CGFloat = 16
 
     var body: some View {
-        Button { model.goHome() } label: {
-            Image("am-logo").renderingMode(.template).resizable().aspectRatio(contentMode: .fit)
+        Button { LogoTap.shared.tapped(); model.goHome() } label: {
+            LogoInk()
                 .frame(maxWidth: height * 2203 / 276, maxHeight: height, alignment: .leading)
                 .frame(width: ownWidth ? height * 2203 / 276 : nil)
                 .frame(minHeight: 44).contentShape(Rectangle())
@@ -31,10 +31,11 @@ struct BarBack: View {
     /// In a system toolbar, which keeps its own margin: the chevron then stands at the margin itself.
     var atMargin = false
     var action: () -> Void
+    @State private var plays = 0
     var body: some View {
         HStack(spacing: 0) {
-            Button(action: action) {
-                InkIcon("am-chevron-left", size: 20).frame(width: 44, height: 44, alignment: atMargin ? .leading : .center).contentShape(Rectangle())
+            Button { plays += 1; action() } label: {
+                MovingInk("am-chevron-left", size: 20, plays: plays).frame(width: 44, height: 44, alignment: atMargin ? .leading : .center).contentShape(Rectangle())
             }
             .buttonStyle(.plain).foregroundStyle(Theme.ink)
             .accessibilityLabel(Text(Words.back)).accessibilityIdentifier("reader-back")
@@ -62,6 +63,8 @@ struct ReadingBar: View {
     @State private var settings = false
     @State private var afterClose: (() -> Void)?
     @State private var searching = false
+    @State private var contentsPlays = 0
+    @State private var searchPlays = 0
 
     var body: some View {
         let offersTop = top      // read here, so that the sheet never opens with the answer of the time before
@@ -71,9 +74,10 @@ struct ReadingBar: View {
                 .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // the logo stays a label at the largest text
                 .padding(.leading, back == nil ? 0 : arrow ? 12 : 14)        // the same 16 points from the edge as on the tabs
                 .frame(maxWidth: .infinity, alignment: .leading)
-            if let contents { icon("am-contents", Words.contents, contents) }
+            if let contents { icon("am-contents", Words.contents, plays: contentsPlays) { contentsPlays += 1; contents() } }
             else {
-                icon("am-search", Words.search) {
+                icon("am-search", Words.search, plays: searchPlays) {
+                    searchPlays += 1
                     if back == nil { model.showSearch = true }
                     else { openMenu(searching: true) }
                 }.keyboardShortcut("f", modifiers: .command)
@@ -128,9 +132,9 @@ struct ReadingBar: View {
         .sheet(isPresented: $settings) { SettingsView().environment(model) }
     }
 
-    private func icon(_ name: String, _ label: String, _ action: @escaping () -> Void) -> some View {
+    private func icon(_ name: String, _ label: String, plays: Int = 0, _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            InkIcon(name, size: 20).frame(width: 44, height: 44).contentShape(Rectangle())
+            MovingInk(name, size: 20, plays: plays).frame(width: 44, height: 44).contentShape(Rectangle())
         }.accessibilityLabel(Text(label))
     }
 
@@ -168,6 +172,8 @@ private struct ReadingMenu: View {
     @State private var width: CGFloat?
     /// After Load more, until the Menu closes.
     @State private var all = false
+    /// How often each row was tapped: its icon moves once for each.
+    @State private var plays: [String: Int] = [:]
 
     var body: some View {
         if resultsVisible {
@@ -272,7 +278,9 @@ private struct ReadingMenu: View {
     /// One of them, a row of the share panel at the website's size for its menu.
     private func action(_ icon: String, _ name: String, id: String, _ rem: CGFloat, first: Bool = false, last: Bool = false, turned: Double = 0,
                         _ run: @escaping () -> Void) -> some View {
-        ShareRow(title: name, icon: icon, rem: rem, rule: !first, foot: last, size: 1, drop: 0.06, turned: turned) { _ in drag.tap(run) }
+        ShareRow(title: name, icon: icon, rem: rem, rule: !first, foot: last, size: 1, drop: 0.06, turned: turned, plays: plays[id] ?? 0) { _ in
+            drag.tap { plays[id, default: 0] += 1; run() }
+        }
             .accessibilityIdentifier(id)
     }
 

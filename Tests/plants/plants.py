@@ -149,6 +149,9 @@ plant("selection-lost", "page-selection-and-copy", "Selected words lose their se
 plant("foot-words-hidden", "foot-words-go-home", "The words at an essay's end are not shown, as until 23 December", says="the words Artificial Minds at the essay's end")
 plant("foot-words-leave-the-card-open", "foot-words-go-home", "The words at an essay's end go Home and leave its card open", says="every card is closed|first card is on the screen")
 plant("menu-contents-closes-the-column", "menu-top-and-contents", "Contents in the Menu closes the iPad's open column", says="the open column stays", devices=("ipad",))
+plant("icons-ignore-reduce-motion", "icons-tabs-move-once", "The tab's icons move with Reduce Motion switched on", says="with Reduce Motion no icon moves", devices=("se",))
+plant("tab-waits-for-its-icon", "icons-tabs-move-once", "A tapped tab opens when its icon has come to rest", says="waits for no motion", devices=("se",))
+plant("icons-move-by-themselves", "icons-tabs-move-once", "On an iPad, whose bar has no icons, the tabs draw them all the same", says="each tap moves its icon once", devices=("ipad",))
 plant("result-opens-at-the-top", "search-result-and-back", "A search result opens its article at the top", says="own line is on the screen")
 plant("search-word-lost-on-back", "search-result-and-back", "Back from a result, the search is empty", says="still holds the word|the results, after")
 plant("look-leaves-a-place", "search-look-leaves-no-place", "An article once looked at from a search opens near its end: found on 23 December", says="opens at its title")
@@ -293,6 +296,12 @@ private struct PlantedFoot: ViewModifier {
 
 /// The titles and chapters that have the words typed in the Menu's field.
 """),
+    ("App/Support/MovingInk.swift", "|| TestSwitch.still }", '|| (TestSwitch.still && TestSwitch.plant != "icons-ignore-reduce-motion") }'),
+    ("App/Support/MovingInk.swift", "guard UIDevice.current.userInterfaceIdiom == .pad else", 'guard UIDevice.current.userInterfaceIdiom == .pad, TestSwitch.plant != "icons-move-by-themselves" else'),
+    ("App/Shell/RootView.swift", "            else { model.tab = new }\n", '''            else if TestSwitch.plant == "tab-waits-for-its-icon", !InkPlay.still {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2) { model.tab = new }
+            } else { model.tab = new }
+'''),
     ("App/Search/SearchView.swift", "        if let u = c.url {\n            // The native gallery",
      '        if TestSwitch.plant == "result-opens-at-the-top" { c.fragment = nil }\n        if let u = c.url {\n            // The native gallery'),
     ("App/Viewer/PictureViewer.swift", "        .tabViewStyle(.page(indexDisplayMode: .never))\n", '        .tabViewStyle(.page(indexDisplayMode: .never))\n        .allowsHitTesting(TestSwitch.plant != "viewer-takes-no-swipe")\n'),

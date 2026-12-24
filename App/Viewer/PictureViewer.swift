@@ -33,6 +33,11 @@ struct PictureViewer: View {
         _current = State(initialValue: startID)   // the first frame shows the chosen picture, not picture 1 (S-22)
     }
     @State private var showNote = false
+    /// Taps on the two arrows: each moves once for a tap.
+    @State private var backPlays = 0
+    @State private var nextPlays = 0
+    /// Saves that have started: a small picture falls into a tray for each, in the place of the three dots.
+    @State private var saves = 0
     /// The share sheet asked for from the More menu.
     @State private var shareTarget: ShareTarget?
     /// A short line in place of "1 of 99" for a moment: "Saved to Photos", "Link copied".
@@ -319,7 +324,7 @@ struct PictureViewer: View {
                 }
                 Button { save(p) } label: { InkLabel(title: "Save to Photos", icon: "am-download") }   // Draft words.
             } label: {
-                InkIcon("am-menu", size: 22).foregroundStyle(Theme.inkSoft)
+                MovingInk("am-download", rest: "am-menu", size: 22, plays: saves).foregroundStyle(Theme.inkSoft)
                     .frame(width: 44, height: 44, alignment: .trailing).contentShape(Rectangle())
             }
             .background { ShareAnchor(target: $shareTarget).accessibilityHidden(true) }
@@ -333,11 +338,14 @@ struct PictureViewer: View {
     @ViewBuilder
     private func arrow(to p: Picture?, number: Int, forward: Bool) -> some View {
         if let p {
-            Button { withAnimation { current = p.id } } label: {
+            Button {
+                if forward { nextPlays += 1 } else { backPlays += 1 }
+                withAnimation { current = p.id }
+            } label: {
                 HStack(spacing: 8) {
-                    if !forward { InkIcon("am-back", size: 26) }
+                    if !forward { MovingInk("am-back", size: 26, plays: backPlays) }
                     Text("\(number)").font(Theme.serif(15))
-                    if forward { InkIcon("am-next", size: 26) }
+                    if forward { MovingInk("am-next", size: 26, plays: nextPlays) }
                 }
                 .foregroundStyle(Theme.ink)
                 .frame(width: Self.arrowWidth, height: 48, alignment: forward ? .trailing : .leading)
@@ -371,6 +379,7 @@ struct PictureViewer: View {
     private func store(_ p: Picture) {
         guard !saving.contains(p.id) else { return }
         saving.insert(p.id)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { saves += 1 }      // the menu closes into the three dots first
         Task { @MainActor in
             defer { saving.remove(p.id) }
             // Add-only: asks for NSPhotoLibraryAddUsageDescription, never for reading the library.
