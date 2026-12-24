@@ -244,7 +244,7 @@ APP = [
 
     var body: some View {
         switch TestSwitch.plant {
-        case "menu-first-row-covered": Button(Words.settings) {}.frame(maxWidth: .infinity, minHeight: 40).background(Theme.paper)
+        case "menu-first-row-covered": Button {} label: { Text(Words.settings).frame(maxWidth: .infinity, minHeight: 40).background(Theme.paper) }
         case "menu-first-row-under-a-link":
             Text("Site map").frame(maxWidth: .infinity, minHeight: 40).background(Theme.paper)
                 .accessibilityElement().accessibilityLabel(Text("Site map")).accessibilityAddTraits(.isLink)

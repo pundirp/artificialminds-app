@@ -1,3 +1,0 @@
-# Run 5, with main ae3e337b. tag | kind | device | tests
-se-4 | ui | iPhone SE (3rd generation) | HomeTests MenuTests LogoHomeTests/testEdgeSwipeStillGoesOnePageBack LogoHomeTests/testLogoGoesHomeFromASecondArticle HomeCardMenuTests/testMenuFromHome SettingsTests
-ipad-4 | ui | iPad Pro 13-inch (M5) | HomeTests MenuTests LogoHomeTests/testEdgeSwipeStillGoesOnePageBack LogoHomeTests/testLogoGoesHomeFromASecondArticle HomeCardMenuTests/testMenuFromHome SettingsTests
