@@ -806,6 +806,22 @@
    ]
   },
   {
+   "id": "sheets-fill-after-a-turn",
+   "name": "After typing and a turn of the device, Search and the Menu fill their sheets to the foot",
+   "area": "Search",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn"
+   ]
+  },
+  {
    "id": "gallery-open-and-swipe",
    "name": "A picture of the Gallery opens and a swipe shows the next",
    "area": "Gallery (Still Point)",

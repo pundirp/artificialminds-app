@@ -51,6 +51,31 @@ final class SearchTests: FingerCase {
         XCTAssertTrue(window.contains(at), "the article opens at its title, which stands at \(Int(at.minY)) in a window \(Int(window.height)) high")
     }
 
+    /// Words typed, Search closed, the device turned: Search and the Menu are paper and rows down to their foot, and while
+    /// a keyboard shows, the results end over it.
+    func testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn() {
+        launch()
+        let field = search(for: "mem")
+        let list = app.scrollViews.containing(.button, identifier: "search-group").firstMatch
+        for (words, side) in [("", UIDeviceOrientation.landscapeLeft), ("o", .portrait), ("r", .landscapeRight)] {
+            if !words.isEmpty { typeWords(words, into: field, "the search field") }
+            let keys = app.keyboards.firstMatch
+            appears(keys, "the keyboard")
+            until("the list of results ends over the keyboard") { list.frame.maxY <= keys.frame.minY + 1 }
+            tap(inFront(buttons("Done")), "Done in Search")
+            goes(field, "Search, after Done")
+            turn(side)
+            openMenu()
+            reachesItsFoot(app.scrollViews.containing(.button, identifier: "tile-1").firstMatch, "the Menu, turned to \(side.rawValue)")
+            tap(inFront(buttons("Close")), "Close in the Menu")
+            goes(app.buttons["tile-1"].firstMatch, "the Menu, after Close")
+            tap(inFront(buttons("Search")), "the Search button")
+            appears(field, "the search field")
+            atRest(field)
+            reachesItsFoot(list, "Search, turned to \(side.rawValue)")
+        }
+    }
+
     /// The longest run of words that two texts share.
     static func wordsInCommon(_ a: String, _ b: String) -> Int {
         func split(_ s: String) -> [String] { s.lowercased().components(separatedBy: CharacterSet.alphanumerics.inverted).filter { !$0.isEmpty } }

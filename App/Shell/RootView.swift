@@ -219,6 +219,7 @@ struct TabScreen<Content: View>: View {
                 content()
             }
             .background(Theme.paper)
+            .ignoresSafeArea(.keyboard)        // no tab has a field (KeyboardRoom)
             .toolbar(.hidden, for: .navigationBar)
         }
     }

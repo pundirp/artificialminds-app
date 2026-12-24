@@ -244,7 +244,7 @@ private struct ReadingMenu: View {
                 .onChange(of: currentFoot) { showCurrent(proxy) }
                 .id("\(map) \(filter)")
             }
-        }.padding(.horizontal, 16).background(Theme.paper).foregroundStyle(Theme.ink)
+        }.padding(.horizontal, 16).roomForKeyboard().foregroundStyle(Theme.ink)
             .font(Theme.serif(17)).buttonStyle(.plain)
             .onAppear { focus = searching }
     }

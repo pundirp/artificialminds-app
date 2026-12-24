@@ -173,6 +173,22 @@ extension FingerCase {
         return Look(px: px)
     }
 
+    /// A part of the screen drawn upright, a point for a point, also when the device stands on its side.
+    func upright(_ part: CGRect) -> Look {
+        let picture = app.screenshot().image, w = Int(part.width), h = Int(part.height)
+        // Turned the wrong way, or not of this window: no look at all.
+        guard w > 0, h > 0, abs(picture.size.width / picture.size.height - window.width / window.height) < 0.02 else { return Look(px: []) }
+        var px = [UInt8](repeating: 0, count: w * h)
+        guard let c = CGContext(data: &px, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w, space: CGColorSpaceCreateDeviceGray(),
+                                bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return Look(px: []) }
+        c.translateBy(x: 0, y: CGFloat(h))
+        c.scaleBy(x: 1, y: -1)
+        UIGraphicsPushContext(c)
+        picture.draw(in: CGRect(x: -part.minX, y: -part.minY, width: window.width, height: window.height))
+        UIGraphicsPopContext()
+        return Look(px: px)
+    }
+
     /// The picture once it stands still, or after `most` seconds: some pages have a drawing that never does.
     @discardableResult
     func settledLook(_ part: CGRect, most: Double = 4) -> Look {
@@ -188,6 +204,25 @@ extension FingerCase {
     }
 
     // MARK: Layout
+
+    /// The sheet round this list is one shade of paper beside the rows from the list's top to its foot, the rows go on to
+    /// there, and under the list's foot there is no more of the sheet.
+    func reachesItsFoot(_ list: XCUIElement, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
+        let f = atRest(list), foot = f.maxY, dark = 225
+        settledLook(window)
+        let beside = upright(CGRect(x: f.minX - 6, y: f.minY, width: 2, height: f.height - 30)).px
+        guard let paper = beside.first else { return XCTFail("\(what): no picture of it", file: file, line: line) }
+        say("\(what): the list \(f) in \(window.size), paper \(paper)")
+        if let at = beside.firstIndex(where: { abs(Int($0) - Int(paper)) > 5 }) {
+            return XCTFail("\(what): the sheet is grey from \(Int(f.minY) + at / 2) on, and its foot is at \(Int(foot))", file: file, line: line)
+        }
+        XCTAssertGreaterThan(upright(CGRect(x: f.minX, y: foot - f.height / 5, width: f.width, height: f.height / 5)).ink, Self.blankInk,
+                             "\(what): no row stands in the last fifth of its list", file: file, line: line)
+        if foot + 8 < window.maxY {
+            let under = upright(CGRect(x: f.midX - 1, y: foot + 5, width: 2, height: 2)).px.first ?? 255
+            XCTAssertLessThan(Int(under), dark, "\(what): the sheet goes on under its list", file: file, line: line)
+        }
+    }
 
     /// Words, buttons and fields of the app's own screens that run off the sides of the window or lie over each other.
     func layoutFaults() -> (looked: Int, faults: [String]) {
