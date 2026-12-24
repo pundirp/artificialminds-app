@@ -53,8 +53,9 @@ struct PictureLine: View {
                         .animation(Calm.on ? nil : .easeOut(duration: 0.2), value: hand == nil)
                         .offset(y: LineTouch.line - 0.5)
                     Grip(held: held, travels: hand != nil, first: x < Self.inset + 13, last: x > w - Self.inset - 13)
-                        .position(x: x, y: LineTouch.line)
-                        .animation(held || Calm.on ? nil : Self.glide, value: x)
+                        // The way to a new place alone takes time. With `.animation(value:)` over all of it, the points beside
+                        // the grip and its color took times of their own, and flew apart as the finger lifted (seen on film).
+                        .animation(held || Calm.on ? nil : Self.glide) { $0.offset(x: x - 17, y: LineTouch.line - 11) }
                     if let hand {
                         if !hand.held, !hand.over {
                             Rectangle().fill(Theme.ink).frame(width: 1, height: 11).position(x: hand.x, y: LineTouch.line)
@@ -97,8 +98,7 @@ struct PictureLine: View {
             let over = abs(x - place(index, w)) <= Self.inset, n = over ? index : number(at: x, w)
             hand = Hand(x: place(n, w), n: n, held: false, finger: false, over: over)
         case .lift:
-            // The picture first, while the grip is still held: let go first, the grip set out for its old place, and the new
-            // place then threw it past the line's end for a moment (seen on film, 24 December 2026).
+            // The picture first, while the grip is still held, so the grip never sets out for its old place.
             let n = number(at: x, w)
             if n != index { go(n) }
             hand = nil
@@ -188,11 +188,11 @@ private struct Grip: View {
             .frame(width: 34, height: 22)
             .shadow(color: Theme.ink.opacity(held ? 0.22 : 0.12), radius: held ? 3 : 1, y: held ? 2 : 1)
             .shadow(color: Theme.ink.opacity(held ? 0 : 0.07), radius: 3.5, y: 3)
-            .animation(nil, value: held)       // white the moment it is let go: only its way to a new place takes time
-            .overlay(alignment: .leading) { point.opacity(travels && !first ? 1 : 0).offset(x: -10) }
-            .overlay(alignment: .trailing) { point.rotationEffect(.degrees(180)).opacity(travels && !last ? 1 : 0).offset(x: 10) }
-            .animation(Calm.on ? nil : .easeOut(duration: 0.2), value: travels)
+            .overlay(alignment: .leading) { point.animation(fade) { $0.opacity(travels && !first ? 1 : 0) }.offset(x: -10) }
+            .overlay(alignment: .trailing) { point.rotationEffect(.degrees(180)).animation(fade) { $0.opacity(travels && !last ? 1 : 0) }.offset(x: 10) }
     }
+
+    private var fade: Animation? { Calm.on ? nil : .easeOut(duration: 0.2 * Calm.second) }
 
     private var point: some View {
         Path { p in

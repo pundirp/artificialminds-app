@@ -69,6 +69,22 @@ final class GalleryTests: FingerCase {
         return line.minX + CGFloat(a + b + 1) / 2
     }
 
+    /// In every picture the grip is whole and in one place: under the finger while it is held, before that where it was and
+    /// after that where it was let go. Nothing of it stands elsewhere on the line.
+    private func nothingStrays(_ film: [UIImage], on line: CGRect, from a: CGFloat, to b: CGFloat, file: StaticString = #filePath, line at: UInt = #line) {
+        let band = line.insetBy(dx: -28, dy: line.height / 2 - 5).integral
+        var before = true, bad: [String] = []
+        for (k, shot) in film.enumerated() {
+            let held = heldGrip(on: line, in: shot)
+            if held != nil { before = false }
+            // The rule itself lies in the middle rows. A quick press can end between two pictures.
+            let rows = points(band, in: shot).prefix(4), places = [held ?? (before ? a : b)] + (before ? [b] : [])
+            let dark = (rows.first?.indices ?? 0..<0).filter { c in rows.contains { $0[c] < 190 } }.map { band.minX + CGFloat($0) }
+            if !places.contains(where: { x in dark.allSatisfy { abs($0 - x) < 32 } }) { bad.append("\(k): \(Int(dark.first ?? 0)) to \(Int(dark.last ?? 0)) for \(places.map { Int($0) })") }
+        }
+        XCTAssertTrue(bad.isEmpty, "nothing of the grip stands away from it, in \(bad.count) of \(film.count) pictures: \(bad.prefix(5))", file: file, line: at)
+    }
+
     /// The middle of the white grip, by its dark dots, when it stands within a few points of `x`.
     private func restingGrip(on line: CGRect, near x: CGFloat, in shot: UIImage) -> CGFloat? {
         let part = line.insetBy(dx: line.width / 2 - 13, dy: line.height / 2 - 5).offsetBy(dx: x - line.midX, dy: 0).integral
@@ -118,12 +134,10 @@ final class GalleryTests: FingerCase {
         let rest = XCUIScreen.main.screenshot().image
         XCTAssertNil(heldGrip(on: line, in: rest), "the grip is white again")
         XCTAssertEqual(restingGrip(on: line, near: place(goal), in: rest) ?? 0, place(goal), accuracy: 1.5, "the grip rests at picture \(goal)")
-        // Over the line, from the grip to the window's edge: the lift never throws the grip that way.
-        let beyond = CGRect(x: place(goal) + 34, y: line.midY - 10, width: window.maxX - place(goal) - 34, height: 6)
-        for shot in film { XCTAssertLessThan(look(beyond, in: shot).differs(from: look(beyond, in: film[0])), Self.sameLook, "the grip goes no further than the finger, also as it lifts") }
+        nothingStrays(film, on: line, from: place(n), to: place(goal))
 
         // Beside the grip a press goes to that place. The arrows and a swipe work as before.
-        pressLine(grip, at: 20)
+        nothingStrays(watching(after: 4) { pressLine(grip, at: 20) }, on: line, from: place(goal), to: place(20))
         until("a press beside the grip goes to that place") { placeInCollection() == 20 }
         tap(app.buttons.matching(NSPredicate(format: "label == 'Picture 21' OR label BEGINSWITH 'Next picture, 21 '")).firstMatch, "the arrow to picture 21")
         until("the arrow goes on by one") { placeInCollection() == 21 }
