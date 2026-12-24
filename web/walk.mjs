@@ -23,7 +23,7 @@ async function open(id, hash = '') {
   p.done = async () => { if (errs.length || refused.size) say(`${id}|errors ${errs.join(' ; ') || 'none'}|other hosts asked: ${[...refused].join(' ') || 'none'}`); await c.close(); };
   return p;
 }
-const shot = async (p, n, o = {}) => { if (/about/.test(p.url())) return; await p.screenshot({ path: `${out}/${n}-${tag}.jpg`, type: 'jpeg', quality: 62, ...o }).catch((e) => say('no picture ' + n + ' ' + String(e.message).slice(0, 80))); };
+const shot = async (p, n, o = {}) => { if (/about/.test(p.url())) return; if (engine === 'webkit') { await p.screenshot({ type: 'jpeg', quality: 10 }).catch(() => {}); await p.evaluate(() => new Promise((f) => requestAnimationFrame(() => requestAnimationFrame(f)))); await p.waitForTimeout(250); } await p.screenshot({ path: `${out}/${n}-${tag}.jpg`, type: 'jpeg', quality: 62, ...o }).catch((e) => say('no picture ' + n + ' ' + String(e.message).slice(0, 80))); };
 const press = (p, l) => touch ? l.tap({ timeout: 4000 }) : l.click({ timeout: 4000 });
 const seen = (p, s) => p.evaluate((q) => { const e = document.querySelector(q); if (!e) return 'absent'; const r = e.getBoundingClientRect(), c = getComputedStyle(e); return c.display === 'none' || r.width === 0 ? 'hidden' : `shown ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)}`; }, s);
 const focus = (p) => p.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return 'nothing'; const c = getComputedStyle(e), a = getComputedStyle(e, '::after'), r = e.getBoundingClientRect(); return `${e.tagName.toLowerCase()}.${String(e.className).split(' ')[0]} "${(e.getAttribute('aria-label') || e.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40)}" at ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)} ring ${c.outlineStyle} ${c.outlineWidth}${a.outlineStyle !== 'none' ? ' after ' + a.outlineStyle : ''} shadow ${c.boxShadow === 'none' ? 'none' : 'yes'}`; });
@@ -107,6 +107,33 @@ if (what === 'pictures') {
     });
     await p.done();
   });
+}
+
+const bottom = async (p) => { for (let i = 0; i < 6; i++) { await p.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight - innerHeight)); await p.waitForTimeout(350); } };
+if (what === 'second') {
+  // the menu once more, and on short windows
+  for (const [id, h] of [['law', H], ['home', H], ['law', W === 390 ? 600 : 560]]) await step(`${id}-menu2-${h}`, async () => {
+    const p = await open(id); await p.setViewportSize({ width: W, height: h }); await p.waitForTimeout(300);
+    await press(p, p.locator('.am-burger')); await p.waitForTimeout(900); await shot(p, `s-${id}-menu-${h}`);
+    const last = p.locator('.am-mini-about'); await last.scrollIntoViewIfNeeded(); await p.waitForTimeout(400); say(`${id} ${h}|About in the menu at|${await seen(p, '.am-mini-about')}|menu ${await seen(p, '#am-mini')}`); await shot(p, `s-${id}-menu-${h}-foot`);
+    await press(p, p.locator('.am-band-share')); await p.waitForTimeout(900); await shot(p, `s-${id}-menu-share-${h}`); say(`${id} ${h}|share|${await seen(p, '#share-panel')}|last row ${await p.evaluate(() => { const r = [...document.querySelectorAll('#share-panel li')].filter((l) => l.getBoundingClientRect().height > 0).pop().getBoundingClientRect(); return Math.round(r.bottom); })}`);
+    await p.done();
+  });
+  // the end of every article: the heading, the share row, the panel that opens there
+  for (const id of ['law', 'feel', 'toddler', 'likely', 'talking', 'finch', 'attention', 'canon', 'truck', 'folding', 'camera', 'collection']) await step(id + '-end2', async () => {
+    const p = await open(id); await p.evaluate(async () => { const z = innerHeight * .9; for (let y = 0; y < document.documentElement.scrollHeight; y += z) { scrollTo(0, y); await new Promise((f) => setTimeout(f, 25)); } });
+    await bottom(p); await shot(p, `end-${id}`);
+    const t = await p.evaluate(() => { const c = [...document.querySelectorAll('.cr-row')].filter((r) => r.getBoundingClientRect().height > 0).map((r) => { const b = r.getBoundingClientRect(); return `${Math.round(b.width)}x${Math.round(b.height)}`; }); const h = document.querySelector('#cr-h').getBoundingClientRect(), hr = [...document.querySelectorAll('.cr-row .cr-tt')].map((e) => getComputedStyle(e).fontSize); return `cards ${c.join(' ')}|heading ${Math.round(h.left)}|sizes ${[...new Set(hr)].join(' ')}`; }); say(`${id}|end|${t}`);
+    const s = p.locator('button:has-text("Share this article"), a:has-text("Share this article")').last(); if (await s.count()) { await press(p, s); await p.waitForTimeout(700); say(`${id}|share at the end|${await seen(p, '#share-panel')}`); if (['law', 'canon', 'folding'].includes(id)) await shot(p, `end-share-${id}`); await p.keyboard.press('Escape'); await p.waitForTimeout(300); say(`${id}|after Escape|${await seen(p, '#share-panel')}|page still at the end ${await p.evaluate(() => Math.round(document.documentElement.scrollHeight - scrollY - innerHeight))}`); } else say(`${id}|no share at the end`);
+    await p.done();
+  });
+  // Load more by the keyboard: the ring lands on the first new card
+  await step('load-key', async () => { const p = await open('law'); await p.locator('.cr-load').scrollIntoViewIfNeeded(); await p.locator('.cr-row a').nth(3).focus(); await p.keyboard.press(engine === 'webkit' ? 'Alt+Tab' : 'Tab'); await p.waitForTimeout(200); say(`load|tab to|${await focus(p)}`); await shot(p, 'key-load'); await p.keyboard.press('Enter'); await p.waitForTimeout(900); say(`load|after Enter|${await focus(p)}`); await shot(p, 'key-loaded'); await p.done(); });
+  // the rows of Home: their sizes; the table of the Canon, open
+  await step('home-rows', async () => { const p = await open('home'); say('home rows|' + await p.evaluate(() => [...document.querySelectorAll('.c-open')].map((b) => { const t = [...b.querySelectorAll('*')].filter((e) => e.children.length === 0 && e.textContent.trim().length > 6 && e.getBoundingClientRect().height > 0)[0]; return t ? t.textContent.trim().slice(0, 18) + ' ' + getComputedStyle(t).fontSize : '?'; }).join(' / '))); await bottom(p); await shot(p, 'home-end');
+    for (const n of [1, 2, 7, 12]) { await p.evaluate((k) => document.querySelector('#b-' + k).scrollIntoView({ block: 'center' }), n); await press(p, p.locator('#b-' + n)); await p.waitForTimeout(1100); await shot(p, `home-card-${n}`); } await p.done(); });
+  await step('canon-table', async () => { const p = await open('canon'); const s = p.locator('summary', { hasText: /full ranking/i }).first(); await s.scrollIntoViewIfNeeded(); await press(p, s); await p.waitForTimeout(700); await p.evaluate(() => { const t = document.querySelector('details[open] table'); if (t) scrollBy(0, t.getBoundingClientRect().top - 120); }); await p.waitForTimeout(500); say('canon table|' + await p.evaluate(() => { const t = document.querySelector('details[open] table'); if (!t) return 'not found'; const r = t.getBoundingClientRect(); let q = t.parentElement, o = []; while (q && q !== document.body) { const x = getComputedStyle(q).overflowX; if (x !== 'visible') o.push(q.className + ':' + x); q = q.parentElement; } return `${Math.round(r.left)} to ${Math.round(r.right)} of ${innerWidth}, page ${document.documentElement.scrollWidth}, scrollers ${o.join(' ') || 'none'}`; })); await shot(p, 'canon-table'); await p.done(); });
+  await step('search', async () => { const p = await open('home'); await press(p, p.locator('.am-band-btn').first()); await p.waitForTimeout(1500); say(`search|${new URL(p.url()).pathname}${new URL(p.url()).hash}|${await focus(p)}`); await shot(p, 'search-open'); await p.keyboard.type('memory'); await p.waitForTimeout(1200); await shot(p, 'search-memory'); await p.done(); });
 }
 if (missing.size) say('files asked for and not in the site|' + [...missing].join(' '));
 say('over'); await b.close(); srv.close();

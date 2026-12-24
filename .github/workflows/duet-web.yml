@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir -p out
           for w in $(cat src/web/what.txt); do timeout 420 node src/web/walk.mjs "$PWD/site" "$PWD/out" ${{ matrix.engine }} ${{ matrix.width }} $w > /tmp/$w.log 2>&1 & done; wait
-          tail -2 /tmp/*.log; ls out | wc -l
+          for l in /tmp/*.log; do tail -n 2 $l; done; ls out | wc -l
       - uses: actions/upload-artifact@v7
         if: always()
         with:
