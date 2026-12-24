@@ -1,0 +1,101 @@
+# Temporary, for fable/widget-1224-h19: the widget on a real Home Screen in simulators, on the owner's Mac. No secret.
+name: h19-widget
+on:
+  push:
+    branches: ['fable/widget-1224-h19']
+    paths: ['.github/h19/**']
+permissions:
+  contents: read
+concurrency:
+  group: h19-widget
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  widget:
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 29
+    steps:
+      - name: Get the commit
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          case "$RUNNER_NAME" in am-mac|am-mac-2|am-mac-3) ;; *) echo "H19 STOP: unknown runner"; exit 1;; esac
+          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} + || true
+          git init -q . > /dev/null
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "$GITHUB_SHA" > /dev/null || { echo "H19 the commit cannot be fetched"; exit 1; }
+          git checkout -q FETCH_HEAD > /dev/null
+          mkdir -p .gate h19-out
+          echo "H19 the tree is ready"
+      - name: Simulators
+        timeout-minutes: 4
+        run: |
+          exec 2> /dev/null
+          {
+            python3 -I - > .gate/kinds.txt <<'PY'
+          import json, re, subprocess
+          get = lambda w: json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", w]))[w]
+          rts = sorted((r for r in get("runtimes") if r.get("isAvailable") and r["name"].startswith("iOS")), key=lambda r: [int(n) for n in re.findall(r"\d+", r["version"])], reverse=True)
+          types = get("devicetypes")
+          for short, start in (("se", "iPhone SE (3rd"), ("mini", "iPad mini"), ("pro", "iPhone 17 Pro")):
+              named = [t for t in types if t["name"].startswith(start) and "Max" not in t["name"]]
+              found = [(r["identifier"], t["identifier"], t["name"], r["version"]) for r in rts for t in reversed(named) if any(s.get("identifier") == t["identifier"] for s in r.get("supportedDeviceTypes", []))]
+              if found: print("|".join((short, *found[0])))
+          PY
+            while IFS="|" read -r short system type name version; do
+              id="$(xcrun simctl create "am-ci-${{ github.run_id }}-$short" "$type" "$system")" || { echo "::error::no simulator $short"; exit 1; }
+              echo "$short $id" >> .gate/sims.txt
+              xcrun simctl boot "$id" > /dev/null < /dev/null || true
+              bash Tests/gate/settle.sh "$short" "$id" < /dev/null > /dev/null &
+              echo "H19 simulator $short: $name, iOS $version"
+            done < .gate/kinds.txt
+          } | python3 -u Tests/gate/scrub.py
+      - name: Build the fix, then the probe
+        timeout-minutes: 14
+        run: |
+          exec 2> /dev/null
+          {
+            BIN="$(sh tools/install-xcodegen.sh)"
+            read -r _ SE < .gate/sims.txt
+            python3 .github/h19/say.py
+            for tag in fix probe; do
+              [ "$tag" = fix ] || python3 .github/h19/probe.py
+              "$BIN/xcodegen" generate --spec project.yml > .gate/xcodegen.log || { tail -5 .gate/xcodegen.log; exit 1; }
+              rc=0
+              xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$SE" \
+                -derivedDataPath "$PWD/DD-$tag" -enableCodeCoverage NO COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > ".gate/build-$tag.log" 2>&1 || rc=$?
+              { grep -E "error:|\*\* (TEST )?BUILD" ".gate/build-$tag.log" || true; } | sort -u | head -30
+              echo "H19 build $tag ended with $rc"
+              [ "$rc" = 0 ] || exit 1
+            done
+          } | python3 -u Tests/gate/scrub.py
+      - name: The widget on the Home Screen
+        timeout-minutes: 18
+        run: |
+          exec 2> /dev/null
+          {
+            while read -r short id; do
+              for _ in $(seq 180); do [ ! -f ".gate/$short.up" ] || break; sleep 1; done
+              ( bash .github/h19/device.sh "$short" "$id" fix "0 1 2"; bash .github/h19/device.sh "$short" "$id" probe "0" ) < /dev/null &
+            done < .gate/sims.txt
+            wait
+          } | python3 -u Tests/gate/scrub.py
+      - name: Delete this job's simulators
+        if: always()
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          {
+            [ -f .gate/sims.txt ] || exit 0
+            while read -r short id; do
+              xcrun simctl shutdown "$id" > /dev/null || true
+              xcrun simctl delete "$id" > /dev/null && echo "H19 deleted the simulator $short" || echo "::error::$short not deleted"
+            done < .gate/sims.txt
+          } | python3 -u Tests/gate/scrub.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: h19
+          path: h19-out
+          if-no-files-found: warn
