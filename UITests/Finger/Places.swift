@@ -13,6 +13,14 @@ extension FingerCase {
         static let talkingMachine = Essay(id: "5", title: "A Talking Machine of Your Own", path: "artificial-mind-of-your-own/a-talking-machine-of-your-own.html")
         static let finch = Essay(id: "6a", title: "Who Killed Aldous Finch?", path: "A-Salon-of-Witnesses/who-killed-aldous-finch.html")
         static let attention = Essay(id: "6b", title: "How Attention Works in a Transformer", path: "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html")
+        static let searchMe = Essay(id: "2a", title: "Can Artificial Minds Feel? Search Me.", path: "can-artificial-minds-feel/can-artificial-minds-feel.html")
+        static let attention = Essay(id: "6b", title: "How Attention Works in a Transformer", path: "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html")
+        static let canon = Essay(id: "7", title: "The AI-Future Canon", path: "AI-future-canon/ai-future-canon.html")
+        static let truck = Essay(id: "8", title: "Your Order Is on the Truck", path: "feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html")
+        static let folding = Essay(id: "9", title: "Folding a Protein, Folding a Shirt", path: "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html")
+        static let camera = Essay(id: "10", title: "Same Camera, New Lens", path: "lora-fine-tuning/same-camera-new-lens.html")
+        /// Every essay of the bundle.
+        static let all = [searchMe, law, toddler, likelyStory, talkingMachine, finch, attention, canon, truck, folding, camera]
         var address: String { FingerCase.site + path }
     }
 

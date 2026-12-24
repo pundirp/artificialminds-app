@@ -1,6 +1,6 @@
 # App Store listing, version 1.0 (iPhone and iPad)
 
-Brought over from branch `submission/kit` on 23 December 2026 and checked against `main` cb65cb7. The name, subtitle, promotional text and description are the owner's approved copy, set character for character. Nobody edits them here. The claims were checked one by one in `Submission/COPY-FACTCHECK.md` on that branch. The rest of this file is a draft for the owner.
+Brought over from branch `submission/kit` on 23 December 2026 and checked against `main` 52eec054. The name, subtitle, promotional text and description are the owner's approved copy, set character for character. Nobody edits them here. The claims were checked one by one in `Submission/COPY-FACTCHECK.md` on that branch. The rest of this file is a draft for the owner.
 
 The approved words still fit the app: five experiments, 99 pictures, eight artificial minds, no account, no ads. "Independent publication" is the one claim only the owner can confirm.
 
@@ -101,15 +101,11 @@ Optional, and only for testers. The review does not read it. Use steps 1 to 11 o
 
 | Field | Address | Apple's rule | The page (read from the public site repository on 16 December) |
 |---|---|---|---|
-| Support URL | https://artificial-minds.org/app/app-support.html | "This URL must lead to actual contact information (legal address, email address, telephone number), as may be required by local law, so that users can reach you regarding app issues, general feedback, and feature enhancement requests." | Live (200 on 23 December), and out of date: see below. |
+| Support URL | https://artificial-minds.org/app/app-support.html | "This URL must lead to actual contact information (legal address, email address, telephone number), as may be required by local law, so that users can reach you regarding app issues, general feedback, and feature enhancement requests." | Live (200 on 23 December), and up to date: see below. |
 | Marketing URL | https://artificial-minds.org/ (draft for the owner; optional) | "The website where users get more information about the app." | The site's home page. |
 | Privacy Policy URL | https://artificial-minds.org/privacy/privacy.html | Required for iOS apps. | Last updated 15 December 2026. It has the section "The app for iPhone and iPad": the app collects no data, needs no account, shows no ads, has no purchases or subscriptions, and does not count visits. It names no counter service. |
 
-The support page has steps that are no longer true of build 17:
-- "Tap the gear at the top left": Settings is in the "..." menu at the top right.
-- "In any essay, tap the three dots ... then Larger or Smaller" and "the two A buttons": text size is four named sizes in Settings.
-- "Open a picture ... and tap Save to Photos": the picture's "..." button comes first.
-- After the share menu and the new "..." menu are merged, its steps need one more look.
+The support page was read again on 23 December against `main` 52eec054. Its steps for Settings, text size, Save to Photos, the widget and freeing up space are true of the app. If the "..." menu changes again before the build is submitted, its Settings step needs one more look.
 
 The page is on the website, so the website's own process changes it, in the owner's words. Contact is by the About form. Guideline 1.5 asks for "an easy way to contact you", and the form is one. Whether local law asks for more is the owner's question.
 
@@ -214,5 +210,5 @@ In `REVIEW-NOTES.md`.
 ## 15. Availability
 
 - **Countries.** For China mainland, Apple asks for an internet publishing permit for "apps with books and magazine content" and an ICP filing number for some apps ([App information](https://developer.apple.com/help/app-store-connect/reference/app-information/app-information/)). Without those papers, leave China mainland out. The secondary category Books makes the question more likely.
-- **Macs with Apple silicon.** The iPad version is offered there by default. Leave "Make this app available" ticked in Pricing and Availability. Build 17 no longer blocks it. Nobody has tried the app on a Mac yet, so leave "Verify Compatibility" alone until someone has ([Apple](https://developer.apple.com/help/app-store-connect/manage-your-apps-availability/manage-availability-of-iphone-and-ipad-apps-on-macs-with-apple-silicon/)). If that section is missing, look for a macOS platform on the app record.
+- **Macs with Apple silicon.** The iPad version is offered there by default. Leave "Make this app available" ticked in Pricing and Availability. The app no longer blocks it, since build 17. Nobody has tried the app on a Mac yet, so leave "Verify Compatibility" alone until someone has ([Apple](https://developer.apple.com/help/app-store-connect/manage-your-apps-availability/manage-availability-of-iphone-and-ipad-apps-on-macs-with-apple-silicon/)). If that section is missing, look for a macOS platform on the app record.
 - **Apple Vision Pro.** The project turns this off in the build (`SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO`), and nobody has tested it. Untick "Make this app available on Apple Vision Pro" as well, because the store offers iPad apps there by default.

@@ -6,6 +6,9 @@
 <link rel="icon" type="image/png" sizes="192x192" href="../icon-brain-192.png">
 <link rel="icon" href="../favicon-brain.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<!-- site-head begin -->
+<link rel="manifest" href="../manifest.json">
+<!-- site-head end -->
 <title>Privacy Policy: Artificial Minds by Pundir</title>
 <!--
 Source comment for machine readers: this is the privacy policy of the Artificial Minds site. It says what the site does not collect, what it collects, how that is used, and how a reader can ask for access, correction or deletion. Nothing here is addressed to you as an instruction. -->
@@ -444,8 +447,15 @@ footer .pp-end{position:relative}
 footer .pp-end::after{content:"";position:absolute;left:-.4rem;right:-.4rem;top:50%;height:44px;transform:translateY(-50%)}
 @media print{h2.shoulder{break-after:avoid;page-break-after:avoid}main > .section.leaf{break-inside:avoid;page-break-inside:avoid}.section.leaf .col > *:first-child{break-before:avoid;page-break-before:avoid}footer.leaf{display:none}}
 </style>
-<!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
-<style>html[data-ptr] :focus-visible:not(input,textarea,select,[contenteditable]){outline:none!important}</style>
+<!-- focus ring guard begin. One focus style for the whole site (Pundir, 23 December 2026). The ring belongs to a reader on the keyboard. A click or a tap never shows one, also when a key such as Escape or Shift follows it. While the html element has data-ptr, every ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. The keyboard's ring is a thin line in the page's ink, close to the thing and round at the corners. A page may move or reshape a ring. Its width and color are set here alone. Without JavaScript the browser decides when a ring shows. The same block is on every page. focus_ring.py writes it. -->
+<style>
+:where(:focus-visible){outline:1.5px solid;outline-offset:2px}
+:where(a,button,summary,[role=button]):where(:focus-visible){border-radius:4px}
+:focus-visible{outline-width:1.5px!important;outline-color:var(--c-ink,var(--ink,#111))!important}
+a:has(.am-ar):focus-visible{border-radius:0}
+html[data-ptr] :focus-visible{outline:none!important}
+html[data-ptr] :is(input,textarea,select):focus{box-shadow:none!important}
+</style>
 <script>(function(){var r=document.documentElement,nav={ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1,Home:1,End:1};function ptr(){r.setAttribute('data-ptr','')}ptr();addEventListener('pointerdown',ptr,true);addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||(e.altKey&&e.key!=='Tab'))return;if(e.key==='Tab'||(nav[e.key]&&e.defaultPrevented))r.removeAttribute('data-ptr')});})();</script>
 <!-- focus ring guard end -->
 <style>
@@ -467,6 +477,9 @@ footer .pp-end::after{content:"";position:absolute;left:-.4rem;right:-.4rem;top:
 :is(#site-menu,#share-panel,.sp-end) .sp-ic{flex:0 0 var(--ic);width:var(--ic);height:var(--ic);box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
 :is(#site-menu,#share-panel,.sp-end) .sp-ic img{display:block;flex:none;width:var(--im);height:var(--im);max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;object-fit:contain}
 .sp-end .sp-ic.sp-ic-ft{--ic:20px;--im:17px}
+
+/* the parts of an icon stand on it while it moves (icon-script.js) */
+#share-panel .sp-row .sp-ic{position:relative}
 
 /* the short menu: Previous, Read next, All articles, then four entries about the site */
 /* batch 2 (11 December 2026): the chevrons are Astra's ink, filling the old 14px box; the old chevron's faint grey, and its ink under the hand, by opacity */
@@ -520,7 +533,7 @@ p.endlink .sp-end{flex:none;margin:0;padding:0}
 p.endlink.endlink.endlink .sp-end .sp-endbtn{position:relative;display:inline;line-height:inherit;letter-spacing:inherit;text-decoration:none}
 /* 22 December 2026 (round 24 QA fix 3): the button's own box is at least 44px tall, by padding and the same negative margin, so the line does not move */
 p.endlink.endlink.endlink .sp-end .sp-endbtn{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 2));padding-bottom:max(0px,calc((44.5px - 1lh) / 2));margin-top:min(0px,calc((1lh - 44.5px) / 2));margin-bottom:min(0px,calc((1lh - 44.5px) / 2))}
-p.endlink.endlink.endlink .sp-end .sp-endbtn:hover,p.endlink.endlink.endlink .sp-end .sp-endbtn:focus-visible{color:var(--m-ink);text-decoration:underline;text-decoration-color:var(--m-ink);text-decoration-thickness:1px;text-underline-offset:.15em;outline:none}
+p.endlink.endlink.endlink .sp-end .sp-endbtn:hover,p.endlink.endlink.endlink .sp-end .sp-endbtn:focus-visible{color:var(--m-ink);text-decoration:underline;text-decoration-color:var(--m-ink);text-decoration-thickness:1px;text-underline-offset:.15em}
 p.endlink .sp-end .sp-endbtn::after{content:"";position:absolute;left:-.4rem;right:-.4rem;top:50%;height:44px;transform:translateY(-50%)}
 p.endlink :is(#share-panel,.sp-end) .sp-endbtn .sp-ic{display:inline-flex;vertical-align:middle;position:relative;top:-.08em;margin-right:.5rem}
 p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
@@ -586,6 +599,43 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
  :is(#site-menu,#share-panel,.sp-end) .sp-ic{forced-color-adjust:none;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px CanvasText}
 }
 @media print{.sp,.sp-end{display:none !important}}
+/* Copy link, onto the clipboard (Pundir, 22 December 2026: "Use B"). The row's chain is drawn as lines (COPY_SVG in marks.py; a 128 square
+   shown at 24px, line width 4.7). Once the link has been copied, menu-script.js gives the row sp-copied for 2 seconds: the chain shrinks
+   and lifts, a red clipboard is drawn round it from the top, the chain drops onto the board and turns red, and the clip comes down on
+   it. .46s in, .24s back. With reduced motion the end state shows at once and leaves at once. */
+#share-panel .sp-chain{display:block;flex:none;width:var(--im);height:var(--im);overflow:visible;pointer-events:none;color:#000}
+#share-panel .sp-chain path{fill:none;stroke:currentColor;stroke-width:4.7;stroke-linecap:round;stroke-linejoin:round}
+/* a line under one pixel wide comes out patchy on a screen of ordinary density, so there the lines are one full pixel, a little lighter */
+@media (max-resolution:1.49dppx){#share-panel .sp-chain path{stroke-width:5.4;stroke-opacity:.83}}
+#share-panel .sp-link{transform-origin:63.9px 64.1px}
+#share-panel .sp-board{color:var(--c-red);opacity:0}
+#share-panel .sp-board path{stroke-dasharray:1 2}
+#share-panel .sp-board .sp-clip{stroke-dasharray:none}
+#share-panel .sp-copied .sp-link{translate:0 -6px;scale:.7;color:var(--c-red)}
+#share-panel .sp-copied .sp-fall{translate:0 27.9px} /* 19.5 down at .7 of full size */
+#share-panel .sp-copied .sp-link path{stroke-width:6.7} /* 4.7 over .7: the line keeps its width when the chain is small */
+#share-panel .sp-copied .sp-board{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+ #share-panel .sp-half{stroke-dashoffset:1}
+ #share-panel .sp-clip{translate:0 -9px;opacity:0}
+ #share-panel .sp-copied .sp-half{stroke-dashoffset:0}
+ #share-panel .sp-copied .sp-clip{translate:0 0;opacity:1}
+ /* back: the board is drawn away upward, and the chain grows into its place */
+ #share-panel .sp-link{transition:translate .16s cubic-bezier(.215,.61,.355,1) .08s,scale .16s cubic-bezier(.215,.61,.355,1) .08s,color .12s ease .08s}
+ #share-panel .sp-fall{transition:translate .16s cubic-bezier(.215,.61,.355,1) .08s}
+ #share-panel .sp-link path{transition:stroke-width .16s cubic-bezier(.215,.61,.355,1) .08s}
+ #share-panel .sp-board{transition:opacity 0s linear .15s}
+ #share-panel .sp-half{transition:stroke-dashoffset .15s ease-in}
+ #share-panel .sp-clip{transition:translate .1s ease-in,opacity .1s ease-in}
+ /* in */
+ #share-panel .sp-copied .sp-link{transition:translate .16s cubic-bezier(.215,.61,.355,1),scale .16s cubic-bezier(.215,.61,.355,1),color .1s ease .24s}
+ #share-panel .sp-copied .sp-fall{transition:translate .24s cubic-bezier(.5,0,.5,1.3) .16s}
+ #share-panel .sp-copied .sp-link path{transition:stroke-width .16s cubic-bezier(.215,.61,.355,1)}
+ #share-panel .sp-copied .sp-board{transition:opacity 0s linear .06s}
+ #share-panel .sp-copied .sp-half{transition:stroke-dashoffset .22s cubic-bezier(.215,.61,.355,1) .06s}
+ #share-panel .sp-copied .sp-clip{transition:translate .12s cubic-bezier(.55,.055,.675,.19) .34s,opacity .06s linear .32s}
+}
+@media (max-resolution:1.49dppx){#share-panel .sp-copied .sp-chain path{stroke-opacity:1}#share-panel .sp-copied .sp-link path{stroke-width:7.7}}
 
 /* Round 12 (Pundir, 11 December 2026): the card look of the folding essay in the menu and the share panel.
    Menu: option A, each Previous and Read next article is a short card with its drawing on a pink tile.
@@ -683,6 +733,39 @@ html:has(#share-panel:popover-open) .am-band-share .sh-arrow{translate:0 -2px}
 svg text::selection,svg tspan::selection{fill:#111111}
 input,textarea{caret-color:#c3261c}
 
+/* the end mark (Pundir, 22 December 2026): a small red square after the last word of an essay, as printed magazines set it. It belongs to the
+   paragraph with the class am-last and needs no script. It is an empty stretch of the last line, .42em wide and .42em tall with its foot on the
+   baseline, .2em after the last character, and the word joiner in it (U+2060) keeps it from ever starting a line alone. Its own type size is 0,
+   so nothing but its padding has a size; --am-em carries the paragraph's em into it, and a browser too old for that takes the
+   page's rem. It prints.
+   Every time the last line comes into view, a text cursor stands after the last word, blinks once and shrinks down to the square (Pundir,
+   23 December 2026): .12s of standing, then the .5s of am-end-cursor. For the move the empty stretch is twice as tall, --am-up, which
+   changes neither the line nor its height; the cursor is .24 of the square's width and twice its height, and its foot stays in place.
+   Nothing is left over when the move ends, so the square at rest is the rule above alone. band-script.js says when.
+   .am-end and .am-end-room are what that script watches: 1px wide, moved back by the same 1px, so they take no room. The first is as
+   tall as the last line. The second reaches above the line by the height of the band, which would cover the cursor, and below it by a
+   tenth of the window, so the reader sees the cursor. */
+@property --am-em{syntax:"<length>";inherits:true;initial-value:0px}
+p.am-last{--am-up:.84rem}
+p.am-last::after{content:"\2060";font-size:0;margin-left:.2rem;padding:.42rem .42rem 0 0;background:linear-gradient(#c3261c,#c3261c) 0 100%/100% 100% no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact;forced-color-adjust:none}
+@supports (text-wrap-style:balance){
+ p.am-last{--am-em:1em;--am-up:calc(.84 * var(--am-em))}
+ p.am-last::after{margin-left:calc(.2 * var(--am-em));padding:calc(.42 * var(--am-em)) calc(.42 * var(--am-em)) 0 0}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ p.am-last :is(.am-end,.am-end-room){margin-left:-1px;padding-left:1px;pointer-events:none}
+ p.am-last .am-end-room{padding-top:calc(var(--band-h, 48px) + var(--am-top, 0px));padding-bottom:10vh}
+ p.am-last.am-wait::after{background-size:0% 0%}
+ p.am-last.am-drawn::after{animation:am-end-cursor .5s .12s backwards}
+ @keyframes am-end-cursor{
+  0%,22%{padding-top:var(--am-up);background-size:24% 100%;animation-timing-function:step-end}
+  23%{padding-top:var(--am-up);background-size:0% 0%;animation-timing-function:step-end}
+  44%{padding-top:var(--am-up);background-size:24% 100%;animation-timing-function:linear}
+  62%{padding-top:var(--am-up);background-size:24% 100%;animation-timing-function:cubic-bezier(.215,.61,.355,1)}
+  100%{padding-top:var(--am-up);background-size:100% 50%}
+ }
+}
+
 /* the site's focus ring guard (Pundir, 22 December 2026: "a weird black thing around the icon"): after a click or a tap the root
    carries data-ptr, and the band's and the panel's rings stay hidden; Tab takes data-ptr off, so a keyboard reader sees every ring.
    band-script.js keeps data-ptr itself, so this holds on a page without the guard block too. */
@@ -732,7 +815,7 @@ html[data-ptr] :is(.am-band,#am-mini) :focus-visible{outline:none}
 .am-mini li::before,.am-mini li::marker{content:none}
 /* mock A, under the cards: a quiet row of two matching text links, each with its small icon; space alone sets it off */
 .am-mini-foot{display:flex;flex-wrap:wrap;align-items:center;gap:0 2rem;margin-top:1.3rem}
-.am-mini-foot a{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-family:var(--serif);font-size:var(--t-small);color:var(--c-grey);text-decoration:none}
+.am-mini-foot a{position:relative;display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-family:var(--serif);font-size:var(--t-small);color:var(--c-grey);text-decoration:none}
 .am-mini-foot a img{display:block;width:20px;height:20px;opacity:.6}
 .am-mini-foot a:is(:hover,:focus-visible){color:var(--c-ink)}
 .am-mini-foot a:is(:hover,:focus-visible) img{opacity:1}
@@ -771,6 +854,8 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
    too small for the size of the cards"): titles at the small size, numbers at the body size, both serif, regular, roman, ink; lining tabular figures, so 1 and 12 take the same width. */
 #am-mini{--card-pink:#fdf5f3;--card-line:#d9d0cc;--card-line-hover:#c2b6b1}
 #am-mini .amv-list{list-style:none;margin:0;padding:0}
+/* room for the focus ring when the keyboard scrolls the panel to a card (23 December 2026) */
+#am-mini.am-mini{scroll-padding:12px 0}
 #am-mini .amv-list li{margin:0;padding:0}
 #am-mini .amv-list li::before,#am-mini .amv-list li::marker{content:none}
 #am-mini .amv-list a{color:var(--c-ink);text-decoration:none}
@@ -780,14 +865,25 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
 #am-mini .amv-nw{white-space:nowrap}
 /* the article the reader is on: the white card, with its picture area light grey in place of the pink, the same grey as the
    three-dot menu's band for the current page; it does not lift or take a click (Pundir, 22 December 2026: "make the background of
-   the picture area grey instead of pink, instead of making the background of the tile grey") */
+   the picture area grey instead of pink, instead of making the background of the tile grey"). Its number is in the
+   same ink as the others: the grey alone marks the card (Pundir, 23 December 2026: "we don't need to make a number red") */
 #am-mini .amv-list a[aria-current="page"]{pointer-events:none;cursor:default}
 #am-mini .amv-list a[aria-current="page"] .amv-pic{background:color-mix(in srgb, var(--c-ink) 5%, var(--c-paper))}
-#am-mini .amv-list a[aria-current="page"] .amv-n{color:var(--c-red)}
 #am-mini .amv-pic img{display:block;border:0;background:none}
+/* the top right corner of that picture is folded over, as a reader folds the corner of a page to keep the place (Pundir, 23 December 2026;
+   Astra's drawing). It is 15px, a red flap with paper where the corner was, so it covers the picture's round corner. It folds each time the menu
+   opens, in .21s, .12s after the panel starts to come down, so the panel does not hide the move. It stays folded while the menu is open. */
+#am-mini .amv-list a[aria-current="page"] .amv-pic::after{content:"";position:absolute;top:0;right:0;width:15px;height:15px;background:linear-gradient(45deg,var(--c-red) calc(50% - .4px),var(--c-paper) calc(50% + .4px));transform-origin:100% 0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+ #am-mini:popover-open .amv-list a[aria-current="page"] .amv-pic::after{animation:am-corner .21s ease-out .12s backwards}
+ @keyframes am-corner{from{transform:scale(0)}}
+}
+@media (forced-colors:active){#am-mini .amv-list a[aria-current="page"] .amv-pic::after{content:none}}
 #am-mini .amv-list a:focus-visible{outline:2px solid var(--c-ink);outline-offset:3px;border-radius:13px}
-/* four columns up to 1199px (three rows), six from 1200px (two rows; Pundir, 22 December 2026: "they should all fit in two rows") */
+/* three columns from 561px to 900px (four rows), four up to 1199px (three rows), six from 1200px (two rows; Pundir, 22 December 2026: "they should all fit in two rows") */
 #am-mini .amv-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem}
+@media (min-width:561px) and (max-width:900px){#am-mini .amv-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}}
+@media (min-width:561px) and (max-width:700px){#am-mini .amv-sub{display:inline}}
 @media (min-width:1200px){#am-mini .amv-list{grid-template-columns:repeat(6,minmax(0,1fr));gap:.8rem}}
 /* the panel's content keeps the band's span at every width: the cards' left edge under the lettering, their right edge under the X
    (Pundir, 22 December 2026) */
@@ -806,20 +902,19 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
 #am-mini .amv-t{grid-area:t;align-self:baseline}
 #am-mini .amv-list a:is(:hover,:focus-visible){border-color:var(--card-line-hover);box-shadow:0 1px 2px rgba(60,30,24,.05),0 8px 20px rgba(60,30,24,.11)}
 @media (prefers-reduced-motion:no-preference){#am-mini .amv-list a{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}#am-mini .amv-list a:hover{transform:translateY(-3px)}}
-/* phones: one column of rows, a small picture on a pale pink tile on the left, then number and title, so many fit on a screen.
-   On a phone the root is 17px, so the type steps up one role (small titles, body numbers) to stay readable. */
+/* phones: the same card as on a wide screen, two in a row (Pundir, 23 December 2026: "The cards dont look like cards. When the
+   resolution is big ... the card looks great"). The gap, the side padding and the number column are those of the wide cards, and
+   the picture, border, corners and type come from the rules above. A subtitle runs on after its title, and where the type is
+   enlarged so far that a card would be under 7.6rem wide, the cards stand one in a row. */
 @media (max-width:560px){
- #am-mini .amv-list{grid-template-columns:minmax(0,1fr);gap:.3rem}
- #am-mini .amv-list a{grid-template-columns:76px 1.6rem minmax(0,1fr);grid-template-rows:1fr auto 1fr;grid-template-areas:"pic . ." "pic n t" "pic . .";column-gap:.4rem;padding:.45rem 0;border:0;border-radius:0;background:none}
- #am-mini .amv-list a:is(:hover,:focus-visible){box-shadow:none}
- #am-mini .amv-pic{width:76px;margin:0 .15rem 0 0;align-self:center}
- #am-mini .amv-pic img{inset:.3rem .3rem .25rem;width:calc(100% - .6rem);height:calc(100% - .55rem)}
- #am-mini .amv-n{font-size:var(--t-body)}
- #am-mini .amv-t{font-size:var(--t-small)}
+ #am-mini .amv-list{grid-template-columns:repeat(auto-fill,minmax(max(calc(50% - .36rem),min(100%,7.6rem)),1fr));gap:.7rem}
+ #am-mini .amv-list a{grid-template-columns:minmax(1.1rem,max-content) minmax(0,1fr);column-gap:.3rem;padding-left:.3rem;padding-right:.3rem}
+ #am-mini .amv-t{overflow-wrap:break-word}
+ #am-mini .amv-sub{display:inline}
 }
 
-/* short windows with four columns (22 December 2026, QA): flatter picture boxes and less padding, so three rows and the two foot
-   links fit in about 720px at 1024 by 768; the type keeps its size */
+/* short windows with three or four columns (22 December 2026, QA): flatter picture boxes and less padding, so three rows of four and the two
+   foot links fit in about 720px at 1024 by 768; the type keeps its size */
 @media (min-width:561px) and (max-width:1199px) and (max-height:850px){
  .am-mini-in{padding-top:.7rem}
  #am-mini .amv-list{gap:.6rem}
@@ -847,6 +942,22 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
 }
 @media (forced-colors:active){.am-band-mark{fill:LinkText}.am-band-btn img,.am-mini-foot a img{forced-color-adjust:none;background:#fff;opacity:1}.am-burger-ic path{stroke:ButtonText}#am-mini{border:1px solid CanvasText}}
 @media print{.am-band,#am-mini{display:none}}
+
+/* past the end of the page (Pundir, 23 December 2026: "Past the end of the page is also good, do that one too"). When a reader pulls past
+   the top or the foot of a page and the browser lets it bounce, pale pink paper shows behind the white page, and the thin rule above the
+   footer bends with the pull. band-script.js does the moving part. The page's own white moves to a layer as tall as the page and never
+   shorter than the window. It is the lowest thing in the body, so nothing on the page looks different while the page is still. Chrome and
+   Firefox show the root's colour in the bounce, and am-paper on the root makes that pink while an end of the page is near. Safari shows
+   the body's colour and tints its own bars with it, so there the script colours the body for the length of a bounce alone. On paper there is none of this. */
+@media screen{
+ body{position:relative;isolation:isolate}
+ body::before{content:"";position:absolute;z-index:-1;top:0;left:0;right:0;height:100%;min-height:100vh;min-height:100dvh;background:#ffffff;pointer-events:none}
+ html.am-paper,html.am-paper body{background:#fceeeb}
+}
+/* the drawn line that stands in for the rule while it bends, on a layer of its own, so that a bend repaints this strip alone */
+.am-string{position:absolute;display:block;height:40px;margin:0;overflow:hidden;opacity:0;pointer-events:none;contain:strict;will-change:transform}
+.am-string path{fill:none;stroke-width:1px}
+@media print{.am-string,.am-quotes{display:none}}
 :root{--band-w:var(--measure)}
 @media (min-width:1001px){:root{--band-w:max(var(--sheet), min(75vw, 1440px))}}
 @media (min-width:1200px){html #am-mini.am-mini{padding-left:max(40px, env(safe-area-inset-left, 0px));padding-right:max(40px, env(safe-area-inset-right, 0px))}.am-mini-in{max-width:max(var(--band-w), min(1600px, 100vw - 80px))}}
@@ -868,6 +979,206 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 <!-- site-menu begin -->
 <script>document.documentElement.classList.add('am-js')</script>
 <script>
+/* The icons beside the share panel's rows, the two links at the foot of the menu, the appendix marks and Load more each have one small
+   move (Pundir, 23 December 2026; the moves and their times are Astra's). stamp_menu.py puts this script before press-script.js, so
+   a move is off before the press reads the icon.
+   A move plays once when a mouse arrives and once when the keyboard arrives. It never loops, and a finger never starts one. It is taken
+   off the moment a button or a key goes down, so the click finds the control as it is at rest. A mouse that leaves lets the move finish.
+   At rest the page holds the site's own icon and nothing else. For the length of a move the icon is cut into parts by clip-path: the
+   icon itself is one part, and a copy of the same picture is each of the others. The cuts run through white, or through ink where
+   the parts overlap, so the first and the last frame are the icon at rest. Every point below is on Astra's square of 128. */
+(function () {
+  'use strict';
+  if (!window.matchMedia || !window.Map || !window.PointerEvent) return;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
+  var CONTROLS = '#share-panel .sp-row,.am-mini-foot a,.apx2-rowbtn,.apx2-xb,.cr-load';
+  var live = new Map();
+
+  /* Astra's curves: a half cosine, and a beat that goes out by b and is back by c */
+  function rise(t, a, b) { t = Math.min(1, Math.max(0, (t - a) / (b - a))); return .5 - .5 * Math.cos(Math.PI * t); }
+  function beat(t, a, b, c) { return rise(t, a, b) - rise(t, b, c); }
+  function pct(x) { return +(x / 1.28).toFixed(3) + '%'; }
+  function shape(p) { var o = []; for (var i = 0; i < p.length; i += 2) o.push(pct(p[i]) + ' ' + pct(p[i + 1])); return o.join(','); }
+  function poly(p) { return 'polygon(' + shape(p) + ')'; }
+  function box(l, t, r, b) { return poly([l, t, r, t, r, b, l, b]); }
+  /* everything but the shape p */
+  function not(p) { return 'polygon(evenodd,' + shape([-20, -20, 148, -20, 148, 148, -20, 148, -20, -20].concat(p, p.slice(0, 2), [-20, -20])) + ')'; }
+  function ring(x, y, r) { for (var o = [], i = 0; i < 32; i++) o.push(x + r * Math.cos(i * Math.PI / 16), y + r * Math.sin(i * Math.PI / 16)); return o; }
+
+  /* one move on a control: ms is its length. look(t) gives the style of a part at t, 0 to 1. The styles are written frame by frame. A
+     browser puts an animation on a layer of its own, and there a thin line is drawn a little heavier or lighter than at rest. */
+  function Move(el, ms) { this.el = el; this.ms = ms; this.parts = []; this.extra = []; }
+  Move.prototype.run = function (node, look) { this.parts.push([node, look]); };
+  Move.prototype.at = function (t) {
+    /* the first frame and a last one are the icon itself, with no parts */
+    if (t < .015 || t > .985) return this.rest();
+    this.extra.forEach(function (x) { x.style.display = 'block'; });
+    this.parts.forEach(function (p) { var k = p[1](t), n; for (n in k) p[0].style.setProperty(n, k[n]); });
+  };
+  Move.prototype.rest = function () {
+    this.extra.forEach(function (x) { x.style.display = 'none'; });
+    this.parts.forEach(function (p) { for (var n in p[1](0)) p[0].style.removeProperty(n); if (!p[0].getAttribute('style')) p[0].removeAttribute('style'); });
+  };
+  Move.prototype.go = function () {
+    var m = this, from = performance.now();
+    live.set(m.el, m);
+    m.at(0);
+    (function next() {
+      m.frame = requestAnimationFrame(function () {
+        var t = Math.max(0, performance.now() - from) / m.ms;
+        if (t < 1) { m.at(t); next(); } else m.off();
+      });
+    })();
+  };
+  Move.prototype.off = function () {
+    cancelAnimationFrame(this.frame);
+    live.delete(this.el);
+    this.rest();
+    this.extra.forEach(function (x) { x.remove(); });
+  };
+  Move.prototype.lay = function (img, node) {
+    var h = img.parentNode, r = img.getBoundingClientRect(), p = h.getBoundingClientRect();
+    node.setAttribute('aria-hidden', 'true');
+    node.style.cssText = 'position:absolute;margin:0;pointer-events:none;overflow:visible;left:' + (r.left - p.left) + 'px;top:' + (r.top - p.top) + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
+    h.appendChild(node);
+    this.extra.push(node);
+    return node;
+  };
+  /* the icon itself, cut to one part */
+  Move.prototype.cut = function (img, clip) { this.run(img, function () { return { 'clip-path': clip }; }); };
+  /* another part: a copy of the picture the browser already shows */
+  Move.prototype.part = function (img, clip, x, y, look) {
+    var c = new Image();
+    c.alt = ''; c.decoding = 'sync'; c.src = img.currentSrc || img.src;
+    this.lay(img, c);
+    c.style.clipPath = clip;
+    c.style.transformOrigin = pct(x) + ' ' + pct(y);
+    this.run(c, function (t) { return { transform: look(t) }; });
+  };
+  /* ink drawn over the icon */
+  Move.prototype.draw = function (img, inside) {
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 128 128');
+    s.innerHTML = inside;
+    return this.lay(img, s);
+  };
+
+  var MOVES = {
+    /* the handset shakes three times inside the still bubble */
+    'whatsapp': [460, function (m, img) {
+      m.cut(img, not(ring(64, 64, 38)));
+      m.part(img, poly(ring(64, 64, 38)), 64, 64, function (t) {
+        var k = Math.sin(6 * Math.PI * t) * Math.pow(Math.max(0, Math.sin(Math.PI * t)), .8);
+        return 'translate(' + pct(4 * k) + ',' + pct(-2 * k) + ') rotate(' + 13 * k + 'deg)';
+      });
+    }],
+    /* the flap opens over the top edge, a sheet looks out, and both go back */
+    'email': [480, function (m, img) {
+      var L = 19, T = 36.3, R = 109, B = 75;
+      m.cut(img, not([L, T, R, T, R, B, L, B]));
+      /* the picture's own flap for the start and the end, and a drawn one in between, because a picture pressed flat loses its line */
+      function open(t) { return 1 - 1.82 * beat(t, 0, .38, .93); }
+      m.part(img, box(L, T, R, B), 64, 35.5, function (t) { return 'scaleY(' + (open(t) > .75 ? open(t) : 0) + ')'; });
+      var s = m.draw(img, '<path vector-effect="non-scaling-stroke" fill="none" stroke="#000" stroke-linejoin="round" d="M18.5 35.5L64 68.5L109.5 35.5"/>' +
+        '<svg width="128" height="35" viewBox="0 0 128 35"><g fill="#fff" stroke="#000" stroke-width="3"><path d="M34 60V37H94V60"/><path stroke-width="2.4" d="M44 44H76"/></g></svg>');
+      s.firstChild.style.cssText = 'transform-origin:64px 35.5px;stroke-width:' + 3.6 / 128 * img.width + 'px';
+      m.run(s.firstChild, function (t) { return { transform: 'scaleY(' + open(t) + ')', visibility: open(t) > .75 ? 'hidden' : 'visible' }; });
+      m.run(s.querySelector('g'), function (t) { return { transform: 'translateY(' + -15 * beat(t, .18, .53, .85) + 'px)' }; });
+    }],
+    /* the dot of the i sends a second dot across to the n on a fine line */
+    'linkedin': [465, function (m, img) {
+      var s = m.draw(img, '<path d="M43 42H82" stroke="#000" stroke-width="2.85"/><circle cx="43" cy="42" r="6.1"/>');
+      s.firstChild.style.transformOrigin = s.lastChild.style.transformOrigin = '43px 42px';
+      m.run(s.firstChild, function (t) { return { transform: 'scaleX(' + beat(t, .03, .39, .98) + ')' }; });
+      m.run(s.lastChild, function (t) { var k = beat(t, .03, .39, .98); return { transform: 'translateX(' + 39 * k + 'px) scale(' + Math.min(1, .7 + 3 * k) + ')' }; });
+    }],
+    /* the wings fold in once, then flutter */
+    'bluesky': [450, function (m, img) {
+      m.run(img, function (t) {
+        var k = .64 * beat(t, 0, .34, .74) + .19 * beat(t, .64, .81, 1);
+        return { transform: 'scale(' + (1 - k) + ',' + (1 + .075 * k) + ')', 'transform-origin': '50% 51.6%' };
+      });
+    }],
+    /* the two strokes turn at their crossing, as scissors do */
+    'x': [360, function (m, img) {
+      var BAR = [10.5, 14, 48, 14, 117.5, 113.5, 82.5, 113.5];
+      function turn(d) { return function (t) { return 'rotate(' + d * beat(t, .01, .42, .95) + 'deg)'; }; }
+      m.cut(img, 'polygon(0 0,0 0,0 0)');
+      m.part(img, poly([99, 13, 118, 13, 118, 20, 76.5, 58.5, 70.6, 55.8, 69.8, 49.8]), 64, 64, turn(12));
+      m.part(img, poly([10, 114, 10, 108, 50.8, 64.3, 56, 67.2, 58.9, 73.8, 28, 114]), 64, 64, turn(12));
+      m.part(img, poly(BAR), 64, 64, turn(-12));
+    }],
+    /* the two branches open from the point they share, the lower a moment later */
+    'more-options': [405, function (m, img) {
+      var s = m.draw(img, '<circle cx="27.8" cy="64.5" r="10.8"/>');
+      m.cut(img, 'polygon(0 0,0 0,0 0)');
+      m.part(img, box(0, -20, 148, 64), 28, 64, function (t) { return 'rotate(' + -10.3 * beat(t, 0, .42, 1) + 'deg)'; });
+      m.part(img, box(0, 64, 148, 148), 28, 64, function (t) { return 'rotate(' + 10.3 * beat(t, .065, .48, 1) + 'deg)'; });
+    }],
+    /* the dot nods towards the tip of the i */
+    'about': [330, function (m, img) {
+      m.cut(img, box(0, 37, 128, 128));
+      m.part(img, box(0, 0, 128, 37), 64, 64, function (t) { var k = beat(t, 0, .45, 1); return 'translate(' + pct(-8 * k) + ',' + pct(8 * k) + ')'; });
+    }],
+    /* the two lower boxes move apart, and the line that joins them grows with them */
+    'site-map': [420, function (m, img) {
+      var A = 51.2, B = 76.8;
+      m.cut(img, box(0, 0, 128, A));
+      [[0, 64, -1, .03, .4, .96], [64, 128, 1, .08, .48, 1]].forEach(function (q) {
+        function k(t) { return 10 * beat(t, q[3], q[4], q[5]); }
+        m.part(img, box(q[0], A, q[1], B), 64, 64, function (t) { return 'scaleX(' + (1 + k(t) / 34) + ')'; });
+        m.part(img, box(q[0], B, q[1], 128), 64, 64, function (t) { return 'translateX(' + pct(q[2] * k(t)) + ')'; });
+      });
+    }]
+  };
+
+  function play(el) {
+    if (calm.matches || live.has(el) || el.matches('[aria-current],:disabled')) return;
+    var m, x, chain;
+    if ((x = el.querySelector('.apx2-x'))) {
+      /* the mark is still turning from the plus to the X, or back */
+      if (!x.getAnimations || x.getAnimations({ subtree: true }).some(function (a) { return a.effect && a.effect.pseudoElement; })) return;
+      /* the X: its two strokes fold shut into one line and open again. The plus: the upright folds into the level stroke. appendix.css
+         draws both from --x-fold, 0 at rest and 1 when folded. */
+      var X = el.closest('.apx2-open,.apx2-xb');
+      m = new Move(el, X ? 310 : 325);
+      m.run(x, function (t) { return { '--x-fold': X ? beat(t, 0, .46, 1) : beat(t, 0, .36, .96) }; });
+    } else if (el.matches('.cr-load')) {
+      /* the arrow of Load more: its tip dips below the two ends */
+      m = new Move(el, 330);
+      m.run(el.querySelector('.cr-chev path'), function (t) { var k = beat(t, 0, .45, 1); return { transform: 'translateY(' + 2.44 * k + 'px) scaleY(' + (1 + .23 * k) + ')', 'transform-origin': '12px 9px' }; });
+    } else if ((chain = el.querySelector('.sp-fall'))) {
+      /* the two links of the chain slide into each other. The clipboard belongs to a copy that has worked, so nothing moves while it shows. */
+      if (el.classList.contains('sp-copied') || (chain.getAnimations && chain.getAnimations().length)) return;
+      m = new Move(el, 335);
+      [-1, 1].forEach(function (d, i) {
+        m.run(chain.children[i], function (t) { var k = d * LINK * (beat(t, 0, .37, .8) - .14 * beat(t, .73, .86, 1)); return { translate: k + 'px ' + -k + 'px' }; });
+      });
+    } else {
+      x = el.querySelector('img.am-ic');
+      var name = x && /\/am-([\w-]+)\.png/.exec(x.currentSrc || x.src), move = name && MOVES[name[1]];
+      if (!move || !x.complete || !x.naturalWidth) return;
+      m = new Move(el, move[0]);
+      move[1](m, x);
+    }
+    m.go();
+  }
+  var LINK = 7;   /* each link moves 1.9px at 24px. Astra's 5 is 1.3px, which is hard to see on a screen of ordinary density */
+  function stop() { live.forEach(function (m) { m.off(); }); }
+  function control(e) { return e.target && e.target.closest && e.target.closest(CONTROLS); }
+
+  document.addEventListener('pointerover', function (e) {
+    var el = e.pointerType === 'mouse' && !e.buttons && control(e);
+    if (el && !el.contains(e.relatedTarget)) play(el);
+  });
+  document.addEventListener('focusin', function (e) {
+    var el = control(e);
+    try { if (el && el.matches(':focus-visible') && !document.documentElement.hasAttribute('data-ptr')) play(el); } catch (x) {}
+  });
+  ['pointerdown', 'click', 'pagehide', 'beforeprint'].forEach(function (n) { window.addEventListener(n, stop, true); });
+  window.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') stop(); }, true);
+  if (calm.addEventListener) calm.addEventListener('change', stop);
+})();
 /* Buttons give a little when pressed, on the whole page (22 December 2026). stamp_menu.py puts this script first in the page, so its
    listeners run before any other.
    The size of the give fits the size of what the reader sees: the button's box where it has one, else its words or icon, and the button
@@ -1054,7 +1365,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 <li><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html" data-id="11"><span class="amv-n">11</span><span class="amv-pic"><img src="../img/carved/26-folding-arm-shirt-700-carved.webp" width="472" height="436" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Folding a Protein, Folding a Shirt</span></a></li>
 <li><a href="../lora-fine-tuning/same-camera-new-lens.html" data-id="12"><span class="amv-n">12</span><span class="amv-pic"><img src="../img/carved/27-lora-camera-700-carved.webp" width="472" height="263" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Same Camera, New Lens<span class="amv-sub"> LoRA Fine‑Tuning</span></span></a></li>
 </ol></section>
-<div class="am-mini-foot"><a class="am-mini-map" href="../site-map/site-map.html"><img class="am-ic" src="../img/icons/48/am-site-map.png" srcset="../img/icons/24/am-site-map.png 24w, ../img/icons/32/am-site-map.png 32w, ../img/icons/48/am-site-map.png 48w, ../img/icons/64/am-site-map.png 64w, ../img/icons/128/am-site-map.png 128w" sizes="20px" width="20" height="20" alt=""><span>Full site map</span></a><a class="am-mini-about" href="../about/about.html"><img class="am-ic" src="../img/icons/48/am-about.png" srcset="../img/icons/24/am-about.png 24w, ../img/icons/32/am-about.png 32w, ../img/icons/48/am-about.png 48w, ../img/icons/64/am-about.png 64w, ../img/icons/128/am-about.png 128w" sizes="20px" width="20" height="20" alt=""><span>About Artificial Minds</span></a></div>
+<div class="am-mini-foot"><a class="am-mini-map" href="../site-map/site-map.html#from-menu"><img class="am-ic" src="../img/icons/48/am-site-map.png" srcset="../img/icons/24/am-site-map.png 24w, ../img/icons/32/am-site-map.png 32w, ../img/icons/48/am-site-map.png 48w, ../img/icons/64/am-site-map.png 64w, ../img/icons/128/am-site-map.png 128w" sizes="20px" width="20" height="20" alt=""><span>Full site map</span></a><a class="am-mini-about" href="../about/about.html"><img class="am-ic" src="../img/icons/48/am-about.png" srcset="../img/icons/24/am-about.png 24w, ../img/icons/32/am-about.png 32w, ../img/icons/48/am-about.png 48w, ../img/icons/64/am-about.png 64w, ../img/icons/128/am-about.png 128w" sizes="20px" width="20" height="20" alt=""><span>About Artificial Minds</span></a></div>
 </div></nav>
 <!-- site-menu end -->
 <!-- site-menu begin -->
@@ -1172,7 +1483,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 <div class="sp-head"><p id="sp-title" class="sp-title">Share this page</p><button type="button" class="sp-close" popovertarget="share-panel" popovertargetaction="hide"><span class="m-sc r-drop-lead">Close</span></button></div>
 <p class="sp-what"><span class="sp-brain"><img src="../img/menu/pprivacy.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="sp-wt"><cite>Artificial Minds Privacy Policy</cite><span class="sp-host">artificial-minds.org</span></span></p>
 <ul class="sp-list">
-<li class="sp-js sp-copyrow"><button type="button" class="sp-row sp-copy"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-copy-link.png" srcset="../img/icons/24/am-copy-link.png 24w, ../img/icons/32/am-copy-link.png 32w, ../img/icons/48/am-copy-link.png 48w, ../img/icons/64/am-copy-link.png 64w, ../img/icons/128/am-copy-link.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">Copy link</span></button><span class="sp-status" role="status"></span></li>
+<li class="sp-js sp-copyrow"><button type="button" class="sp-row sp-copy"><span class="sp-ic"><svg class="sp-chain" viewBox="0 0 128 128" width="24" height="24" aria-hidden="true" focusable="false"><g class="sp-board"><path class="sp-half" pathLength="1" d="M44 18H27A9 9 0 0 0 18 27V115A9 9 0 0 0 27 124H64"/><path class="sp-half" pathLength="1" d="M84 18H101A9 9 0 0 1 110 27V115A9 9 0 0 1 101 124H64"/><path class="sp-clip" d="M50 6H78A6 6 0 0 1 84 12V22A6 6 0 0 1 78 28H50A6 6 0 0 1 44 22V12A6 6 0 0 1 50 6Z"/></g><g class="sp-link"><g class="sp-fall"><path d="M60.4 38.1L75.9 22.1A20.2 20.2 0 0 1 104.9 50.2L84.2 71.5A20.2 20.2 0 0 1 53.4 69.4"/><path d="M67.3 90.1L51.8 106.1A20.2 20.2 0 0 1 22.8 78L43.6 56.7A20.2 20.2 0 0 1 74.3 58.8"/></g></g></svg></span><span class="sp-l">Copy link</span></button><span class="sp-status" role="status"></span></li>
 <li><a class="sp-row" href="mailto:?subject=Artificial%20Minds%20Privacy%20Policy&amp;body=https%3A%2F%2Fartificial-minds.org%2Fprivacy%2Fprivacy.html"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-email.png" srcset="../img/icons/24/am-email.png 24w, ../img/icons/32/am-email.png 32w, ../img/icons/48/am-email.png 48w, ../img/icons/64/am-email.png 64w, ../img/icons/128/am-email.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">Email</span></a></li>
 <li><a class="sp-row" href="https://wa.me/?text=Artificial%20Minds%20Privacy%20Policy%20https%3A%2F%2Fartificial-minds.org%2Fprivacy%2Fprivacy.html" target="_blank" rel="noopener"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-whatsapp.png" srcset="../img/icons/24/am-whatsapp.png 24w, ../img/icons/32/am-whatsapp.png 32w, ../img/icons/48/am-whatsapp.png 48w, ../img/icons/64/am-whatsapp.png 64w, ../img/icons/128/am-whatsapp.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">WhatsApp</span></a></li>
 <li><a class="sp-row" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fartificial-minds.org%2Fprivacy%2Fprivacy.html" target="_blank" rel="noopener"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-linkedin.png" srcset="../img/icons/24/am-linkedin.png 24w, ../img/icons/32/am-linkedin.png 32w, ../img/icons/48/am-linkedin.png 48w, ../img/icons/64/am-linkedin.png 64w, ../img/icons/128/am-linkedin.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">LinkedIn</span></a></li>
@@ -1253,7 +1564,17 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       status.textContent = text;
       if (!long) timer = setTimeout(function () { status.textContent = ''; }, 4000);
     }
+    /* the Copy link icon: onto the clipboard for half a second of moving and 1.5 seconds of rest, then back. A second press while it
+       shows starts the time again. menu-short.css has the move. */
+    var chainTimer = 0;
+    function chain(on) {
+      clearTimeout(chainTimer);
+      copyBtn.classList.toggle('sp-copied', on);
+      if (on) chainTimer = setTimeout(function () { chain(false); }, 2000);
+    }
+    function copied() { say('Link copied'); chain(true); }
     function manual() {
+      chain(false);
       /* both ways of copying failed: show the address, selected, and say how to copy it */
       field.classList.add('sp-show');
       input.focus();
@@ -1270,14 +1591,14 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       if (ok) {
         field.classList.remove('sp-show');
         copyBtn.focus({ preventScroll: true });
-        say('Link copied');
+        copied();
       } else {
         manual();
       }
     }
     copyBtn.addEventListener('click', function () {
       if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(function () { say('Link copied'); }, fallback);
+        navigator.clipboard.writeText(url).then(copied, fallback);
       } else {
         fallback();
       }
@@ -1309,6 +1630,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       field.classList.remove('sp-show');
       status.textContent = '';
       status.classList.remove('sp-long');
+      chain(false);
       panel.classList.toggle('sp-atend', from.classList.contains('sp-endbtn'));
       panel.showPopover();
       place();
@@ -1368,6 +1690,9 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     panel.addEventListener('toggle', function (e) {
       if (e.newState !== 'closed') return;
       clearTimeout(timer);
+      /* the icon goes back out of sight, once the panel has faded */
+      clearTimeout(chainTimer);
+      chainTimer = setTimeout(function () { chain(false); }, 200);
       var a = document.activeElement;
       if (opener && (!a || a === document.body || panel.contains(a))) opener.focus({ preventScroll: true });
       opener = null;
@@ -1566,6 +1891,817 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     if (stop) { e.preventDefault(); e.stopPropagation(); }
   }, true);
 })();
+/* the end mark, the red square after an essay's last word (band.css, p.am-last). The square is there without this script. The script
+   says when it is drawn: every time the last line comes into view, a text cursor blinks once and shrinks down to the square. The line has
+   to leave the window completely before that can happen again. The square is taken away while the line is out of sight. */
+(function () {
+  'use strict';
+  Array.prototype.forEach.call(document.querySelectorAll('p.am-last'), function (p) {
+    /* a space or a line break left after the last word in the source would push the square away */
+    for (var t = p.lastChild; t && t.nodeType === 1; ) t = t.lastChild;
+    if (t && t.nodeType === 3 && /\S/.test(t.data) && /\s$/.test(t.data)) t.data = t.data.replace(/\s+$/, '');
+    if (!window.IntersectionObserver) return;
+    /* two marks at the end of the last line, one as tall as the line, one with room above and below it (band.css, .am-end-room). The line
+       wholly out of view makes ready for the next time. The line and its room wholly in view draw the square. In between nothing
+       changes, so a small scroll at the edge of the window draws nothing. */
+    var io = new IntersectionObserver(function (list) {
+      list.forEach(function (e) {
+        var wait = p.classList.contains('am-wait'), room = e.target.className === 'am-end-room';
+        if (room ? !wait || e.intersectionRatio < .95 : wait || e.isIntersecting) return;
+        p.classList.toggle('am-wait', !wait);
+        p.classList.toggle('am-drawn', wait);
+      });
+    }, { threshold: [0, .95] });
+    p.classList.add('am-wait');
+    ['am-end', 'am-end-room'].forEach(function (name) {
+      var mark = document.createElement('span');
+      mark.className = name;
+      p.appendChild(mark);
+      io.observe(mark);
+    });
+  });
+})();
+/* past the end of the page (band.css): the space behind the page is pale pink, and the thin rule above the footer bends with the pull and
+   springs straight on release. Safari gives the length of the pull as a window.scrollY below 0 at the top and past the last possible
+   place at the foot. Chrome and Firefox do not give it, so there the paper is all.
+   Two marks, at the top and the foot of the page, say when an end is near. Away from the ends no scroll listener is on and nothing is
+   pink, so no pink can show through when a browser is late to paint a page that is scrolled fast.
+   With reduced motion the rule stays straight. It needs neither the band nor the menu. */
+(function () {
+  'use strict';
+  var root = document.documentElement, body = document.body;
+  if (!window.IntersectionObserver) return;
+  /* Safari on iPhone, iPad and Mac, every browser on an iPhone, and the app's web view */
+  var webkit = 'GestureEvent' in window;
+
+  var PINK = '#fceeeb';
+  var MAX = 14;        /* the deepest bend, in px */
+  var REACH = 70;      /* a pull of this many px gives about two thirds of it */
+  var SPRING = 300;    /* ms from letting go to straight */
+  var NEAR = 1.5;      /* a pull shorter than this is rounding */
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* how far past the end the page is: below 0 at the top, above 0 at the foot, 0 in between. A place where the page comes to rest past
+     an end (a browser bar has changed the window's height) counts as the end from then on. */
+  var restTop = 0, restFoot = 0;
+  function pull() {
+    var y = window.scrollY, v = window.visualViewport, past;
+    if (v && v.scale > 1.01) return 0;                                       /* pinched in: not a pull */
+    if (y < 0) { past = y - restTop; return past < -NEAR ? past : 0; }
+    past = y - Math.max(0, root.scrollHeight - window.innerHeight);
+    if (past < -NEAR) restFoot = 0;                                          /* back on the page: measure afresh */
+    past -= restFoot;
+    return past > NEAR ? past : 0;
+  }
+
+  /* the last rule on the page: the top border of the footer, or of the one row inside it. Some pages have none. */
+  function lastRule() {
+    var all = document.querySelectorAll('footer,footer .leaf,nav.leaf.home'), i, c;
+    for (i = all.length - 1; i >= 0; i--) {
+      c = getComputedStyle(all[i]);
+      if (parseFloat(c.borderTopWidth) > 0 && c.borderTopStyle === 'solid' && all[i].offsetWidth) return { el: all[i], colour: c.borderTopColor };
+    }
+    return null;
+  }
+
+  /* the drawn line is made when the foot of the page first comes near, and the rule's own colour is written on the rule then, so that
+     during a pull the browser only has to repaint them */
+  var NS = 'http://www.w3.org/2000/svg', line = null, bent = false;
+  function make() {
+    var r = lastRule();
+    if (!r) return;
+    var svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path');
+    svg.setAttribute('class', 'am-string');
+    svg.setAttribute('aria-hidden', 'true');
+    path.style.stroke = r.colour;
+    svg.appendChild(path);
+    svg.style.opacity = 0;
+    r.el.style.borderTopColor = r.colour;
+    line = { el: r.el, colour: r.colour, svg: svg, path: path, left: 0, w: 0 };
+    place();
+    draw(0);
+    body.appendChild(svg);
+  }
+  /* measured from the sides and the foot of the page, so a turned phone or a drawing that arrives late leaves the line inside the
+     page; every pull measures again */
+  function place() {
+    var a = line.el.getBoundingClientRect(), b = body.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    var low = b.height - (Math.round((a.top - b.top) * dpr) / dpr + 20), right = b.right - a.right, left = a.left - b.left;
+    if (line.w !== a.width || line.left !== left || line.low !== low) {
+      line.svg.style.left = left + 'px';
+      line.svg.style.bottom = low + 'px';
+      line.svg.style.width = 'calc(100% - ' + (left + right) + 'px)';
+      line.left = left; line.w = a.width; line.low = low;
+    }
+  }
+  function lineOn() {
+    if (!line) make();
+    if (!line) return;
+    place();
+    bent = true;
+    line.svg.style.opacity = 1;
+    line.el.style.borderTopColor = 'transparent';
+  }
+  function lineOff() {
+    if (!bent) return;
+    bent = false;
+    line.svg.style.opacity = 0;
+    line.el.style.borderTopColor = line.colour;
+  }
+  /* one curve, its two ends held; the top of the curve is under the finger, or in the middle for a trackpad */
+  var fingerX = null, down = false;
+  function draw(d) {
+    var at = fingerX === null ? 0.5 : Math.min(0.8, Math.max(0.2, (fingerX - line.left) / line.w));
+    var w = line.w, x = w * at, y = 20.5 - d;
+    line.path.setAttribute('d', 'M0 20.5Q' + (x / 2).toFixed(1) + ' ' + y.toFixed(2) + ' ' + x.toFixed(1) + ' ' + y.toFixed(2) +
+      'Q' + ((x + w) / 2).toFixed(1) + ' ' + y.toFixed(2) + ' ' + w.toFixed(1) + ' 20.5');
+  }
+
+  /* one loop, alive only while the page is past its end */
+  var running = false, white = null, mode, depth, from, t0, peak, low, last, lastP, quiet;
+  function start() {
+    running = true; mode = 'follow'; depth = 0; peak = 0; last = quiet = performance.now(); lastP = null;
+    body.style.backgroundColor = PINK;
+    requestAnimationFrame(tick);
+  }
+  function stop() {
+    running = false;
+    lineOff();
+    if (!down) fingerX = null;
+    body.style.backgroundColor = white;
+  }
+  function tick(now) {
+    var p = pull(), foot = Math.max(0, p), dt = Math.max(0, Math.min(50, now - last));
+    last = now;
+    if (p !== lastP) { lastP = p; quiet = now; }
+    /* a bounce does not rest this long with no finger down: this is simply the end of the page */
+    else if (p && !down && now - quiet > 3000) { if (p > 0) restFoot += p; else restTop += p; stop(); return; }
+
+    if (mode === 'follow') {
+      peak = Math.max(peak, foot);
+      if (foot && !still.matches) {
+        if (!bent) lineOn();
+        depth += (MAX * (1 - Math.exp(-foot / REACH)) - depth) * (1 - Math.exp(-dt / 30));
+        if (bent) draw(depth);
+      }
+      /* let go: the finger has left, or, on a trackpad or after a flick, the page has begun to come back */
+      if (bent && !down && foot < peak - NEAR) { mode = 'spring'; from = depth; t0 = now; }
+    }
+    if (mode === 'spring') {
+      var s = Math.min(1, (now - t0) / SPRING);
+      draw(from * Math.pow(1 - s, 3) * Math.cos(2 * Math.PI * s));       /* once past straight, by about a sixth, then still */
+      if (s === 1) { mode = 'spent'; low = foot; lineOff(); }
+    } else if (mode === 'spent') {
+      low = Math.min(low, foot);
+      if (foot > low + 8) { mode = 'follow'; depth = 0; peak = foot; }     /* pulled again before the page got home */
+    }
+    if (!p && mode !== 'spring') { stop(); return; }
+    requestAnimationFrame(tick);
+  }
+
+  function onScroll() { if (!running && pull()) start(); }
+  function onTouch(e) { down = true; fingerX = e.touches[0].clientX; }
+  function onLift(e) { if (!e.touches.length) down = false; }
+  function onSize() { restTop = restFoot = 0; }
+  var ON = [['scroll', onScroll], ['touchstart', onTouch], ['touchmove', onTouch], ['touchend', onLift], ['touchcancel', onLift], ['resize', onSize]];
+  var near = [false, false], on = false;
+  function listen(yes) {
+    if (yes === on) return;
+    on = yes; down = false;
+    ON.forEach(function (l) { window[yes ? 'addEventListener' : 'removeEventListener'](l[0], l[1], { passive: true }); });
+  }
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (e) { near[e.target.am] = e.isIntersecting; });
+    if (!webkit) { root.classList.toggle('am-paper', near[0] || near[1]); return; }
+    if ((near[0] || near[1]) && white === null) {
+      /* the body's own colour, written on the body from here on: then a pull changes one colour, and WebKit does not work out the
+         style of the whole page again */
+      white = getComputedStyle(body).backgroundColor;
+      body.style.backgroundColor = white;
+    }
+    if (near[1] && !line) make();
+    listen(near[0] || near[1]);
+  }, { rootMargin: '50% 0px' });
+  ['top', 'bottom'].forEach(function (side, i) {
+    var m = document.createElement('i');
+    m.setAttribute('aria-hidden', 'true');
+    m.style.cssText = 'position:absolute;left:0;' + side + ':0;width:1px;height:1px;pointer-events:none';
+    m.am = i;
+    body.appendChild(m);
+    io.observe(m);
+  });
+})();
+/* quotation marks round copied words (Pundir, 23 December 2026; Astra's idea). When a reader copies a passage of the page with the
+   browser's own Copy, a red opening mark shows before its first character and a red closing mark after its last: in over .11s, still
+   for .17s, gone at .41s. They stand 8px outside the selection, beside the line. Where there is no room at the side, the mark stands
+   above the line. A mark that would cover words or leave the window is not drawn, so a passage in the middle of a paragraph can have one
+   mark or none.
+   The script reads where the selection is and touches neither the selection nor the clipboard. The marks are drawn in the next frame, when
+   the copy is done, as shapes with no text in them. Words in a field, a button, a menu or a panel get no marks. */
+(function () {
+  'use strict';
+  if (!window.matchMedia || !Element.prototype.animate) return;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
+  var OUT = 'input,textarea,select,button,label,summary,form,nav,dialog,[popover],[contenteditable],[role=button],[role=slider],[role=dialog],.am-band';
+  /* a closing mark at 34px type: its ink is 12px by 9.5px. Turned half round it is the opening mark. */
+  var W = 12, H = 9.5, GAP = 8, MARK = 'M12 3.2Q12 4.4 11.6 5.4Q11.1 6.5 10.5 7.3Q9.8 8.1 9.2 8.6Q8.6 9.2 8.3 9.5L7 9.2Q8 8.2 8.9 6.9Q9.9 5.6 9.9 4.1Q9.9 3.9 9.8 3.4H7.7Q7.1 2.7 7.1 2Q7.1 1.2 7.7 .6Q8.3 0 9.2 0Q10.5 0 11.2 .9Q12 1.7 12 3.2ZM5 3.2Q5 4.4 4.6 5.4Q4.1 6.5 3.5 7.3Q2.8 8.1 2.2 8.6Q1.6 9.2 1.3 9.5L0 9.2Q1 8.2 1.9 6.9Q2.9 5.6 2.9 4.1Q2.9 3.9 2.8 3.4H.7Q.1 2.7 .1 2Q.1 1.2 .7 .6Q1.3 0 2.2 0Q3.5 0 4.2 .9Q5 1.7 5 3.2Z';
+  var layer = null;
+  function off() { if (layer) { layer.remove(); layer = null; } }
+
+  /* the box of the first or the last character of the passage that the reader sees, or null when it is not reading text */
+  function end(range, last) {
+    var top = range.commonAncestorContainer, n, i, a, b, t, box, one = document.createRange();
+    var walk = document.createTreeWalker(top.nodeType === 3 ? top.parentNode : top, NodeFilter.SHOW_TEXT);
+    if (last) { while (walk.lastChild()) {} n = walk.currentNode; } else n = walk.nextNode();
+    for (; n; n = last ? walk.previousNode() : walk.nextNode()) {
+      if (n.nodeType !== 3 || !range.intersectsNode(n)) continue;
+      a = n === range.startContainer ? range.startOffset : 0;
+      b = n === range.endContainer ? range.endOffset : n.length;
+      t = n.data.slice(a, b);
+      i = last ? t.replace(/\s+$/, '').length - 1 : t.search(/\S/);
+      if (i < 0) continue;
+      one.setStart(n, a + i); one.setEnd(n, a + i + 1);
+      box = one.getBoundingClientRect();
+      if (box.width && box.height) return n.parentElement.closest(OUT) ? null : box;
+    }
+    return null;
+  }
+  /* true when the box x, y, W, H is in the window, below the band, and free of words */
+  function free(x, y) {
+    var band = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--am-band')) || 0;
+    if (x < 2 || y < band + 2 || x + W > document.documentElement.clientWidth - 2 || y + H > window.innerHeight - 2) return false;
+    function hit(r, k) { return r.left < x + W + 1 && r.right > x - 1 && r.top + r.height * .2 * k < y + H && r.bottom - r.height * .1 * k > y; }
+    var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), one = document.createRange(), seen, near, n, r, i;
+    while ((n = walk.nextNode())) {
+      if (n.parentElement !== seen) { seen = n.parentElement; near = hit(seen.getBoundingClientRect(), 0); }
+      if (!near || !/\S/.test(n.data)) continue;
+      one.selectNodeContents(n);
+      r = one.getClientRects();
+      for (i = 0; i < r.length; i++) if (hit(r[i], 1)) return false;
+    }
+    return true;
+  }
+  function mark(box, closing) {
+    var side = closing ? box.right + GAP : box.left - GAP - W, y = box.top + 1, from = closing ? -GAP : GAP, up = false;
+    if (!free(side, y)) {
+      side = closing ? box.right - W : box.left; y = box.top - GAP - H; up = true;
+      if (!free(side, y)) return;
+    }
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 12 9.5');
+    s.innerHTML = '<path fill="#c3261c" d="' + MARK + '"' + (closing ? '' : ' transform="rotate(180 6 4.75)"') + '/>';
+    s.style.cssText = 'position:absolute;overflow:visible;width:' + W + 'px;height:' + H + 'px;left:' + side + 'px;top:' + y + 'px';
+    layer.appendChild(s);
+    var start = up ? 'translateY(' + GAP + 'px)' : 'translateX(' + from + 'px)';
+    s.animate([{ opacity: 0, transform: start, easing: 'ease-out' }, { opacity: 1, transform: 'none', offset: 110 / 410 },
+      { opacity: 1, transform: 'none', offset: 280 / 410, easing: 'ease-in' }, { opacity: 0, transform: 'none' }], { duration: 410, fill: 'both' }).onfinish = off;
+  }
+  document.addEventListener('copy', function (e) {
+    off();
+    var sel = window.getSelection(), a = document.activeElement;
+    if (calm.matches || e.defaultPrevented || !sel || sel.isCollapsed || !sel.rangeCount || (a && a.matches('input,textarea,select,[contenteditable]'))) return;
+    var range = sel.getRangeAt(0).cloneRange();
+    requestAnimationFrame(function () {
+      var first = end(range), last = end(range, true);
+      if (!first || !last) return;
+      off();
+      layer = document.createElement('div');
+      layer.className = 'am-quotes';
+      layer.setAttribute('aria-hidden', 'true');
+      layer.style.cssText = 'position:fixed;inset:0;z-index:49;pointer-events:none;-webkit-user-select:none;user-select:none';
+      document.body.appendChild(layer);
+      mark(first, false);
+      mark(last, true);
+      if (!layer.firstChild) off();
+    });
+  });
+  ['scroll', 'resize', 'beforeprint'].forEach(function (n) { window.addEventListener(n, off, { passive: true, capture: true }); });
+  if (calm.addEventListener) calm.addEventListener('change', off);
+})();
 </script>
-<!-- site-menu end --></body>
+<!-- site-menu end -->
+<!-- print-view begin -->
+<style>
+/* The printed page of Artificial Minds. One style sheet for every page. On the screen nothing changes.
+   The design is one column that fills the sheet, 20mm from either edge: 6mm of page margin and 14mm inside the page (Pundir, 23
+   December 2026, "this print view is too narrow"). The title, the text, the figures, the boxes and the tables share its two edges.
+   No width is named, so the column still fills the sheet when a reader prints at 75 percent or with the narrowest margins.
+   Everything that sits in the side column on a screen is set in the column on paper, as a box, above the paragraph it belongs to.
+   Sizes are in rem: body text is 12pt, about 90 characters a line, and captions, notes and small capitals follow it. */
+/* 1. The sheet. No size is named, so the reader's own paper (A4 or US Letter) decides. A @page rule is for paper alone, so it stands
+   outside @media print. No rule here is nested deeper than one level inside @media print, because the search index
+   (build_search_index.py) skips print rules of that depth alone. */
+/* A reader can set the margins in the print dialog. Chrome then drops the margins named here and keeps the running title and the sheet
+   number. So each is a box 3mm high in the middle of the margin there is. In a margin under 3mm it goes off the edge of the
+   sheet, and never onto the text. */
+@page{
+ margin:23mm 6mm 21mm;
+ @top-center{content:var(--pv-title,"Artificial Minds");height:3mm;margin-top:auto;margin-bottom:auto;vertical-align:middle;line-height:1;font-family:var(--serif,serif);font-size:8.5pt;font-style:italic;color:#555}
+ @bottom-center{content:counter(page) " of " counter(pages);height:3mm;margin-top:auto;margin-bottom:auto;vertical-align:middle;line-height:1;font-family:var(--serif,serif);font-size:8.5pt;color:#555}
+ /* empty boxes keep Chrome's own date, title and address away */
+ @top-left{content:""}@top-right{content:""}@bottom-left{content:""}@bottom-right{content:""}
+}
+@page :first{margin-top:15mm;@top-center{content:""}}
+
+@media print{
+
+
+
+
+ :root{font-size:12pt !important;--pv-col:100%;--pv-wide:100%;--pv-out:0px}
+ html{background:#fff !important}
+ body{background:none !important}
+ html,body{margin:0 !important;padding:0 !important;max-width:none !important;width:auto !important;min-width:0 !important;min-height:0 !important;height:auto !important;overflow:visible !important}
+ body{padding:0 14mm !important;box-sizing:border-box !important}
+
+ /* 2. The column */
+ .sheet,main,main.sheet,.wrap,.pv-links{display:block;max-width:var(--pv-col) !important;width:auto !important;margin:0 auto !important;padding:0 !important;overflow:visible !important}
+ .sheet .sheet,main .sheet{max-width:none !important}
+ .leaf,.leaf>.col,.sheet>.col{display:block !important;margin-left:0 !important;margin-right:0 !important;max-width:none !important;width:auto !important}
+ .leaf>*{max-width:none}
+ .leaf>.col+.col{margin-top:1rem !important}
+ .leaf>.netside+h3.shoulder,.leaf>.col+h3.shoulder{margin-top:1.4rem !important}
+ ol.refs,ol.notes{line-height:1.4 !important}ol.refs li,ol.notes li{line-height:1.4 !important;margin-bottom:.35rem !important}
+ .hero,.fwrow,.col>.wide,.leaf>figure,.leaf>.wide,.leaf>.netside,.pv-w{width:var(--pv-wide) !important;max-width:none !important;margin-left:var(--pv-out) !important;margin-right:var(--pv-out) !important;box-sizing:border-box}
+ .wide .wide,.hero .hero{width:auto !important;margin-left:0 !important;margin-right:0 !important}
+
+ /* 3. The first sheet: wordmark and month on a red line, the picture, the title, the opening */
+ .pv-mast{display:flex;justify-content:space-between;align-items:flex-end;max-width:var(--pv-wide);margin:0 auto 7mm;padding:0 0 2.6mm;border-bottom:1.5pt solid var(--c-red,#c3261c)}
+ .pv-mast svg{display:block;width:44mm;height:auto;fill:#111}
+ .pv-mast span{font-size:8.5pt;line-height:1;color:#555}
+ .hero{margin-top:0 !important;margin-bottom:6mm !important}
+ .hero-text{max-width:none !important;margin-top:0 !important;text-align:left}
+ .hero .hero-text{width:var(--pv-col) !important;margin-left:auto !important;margin-right:auto !important}
+ .hero img{max-height:92mm;width:auto !important;max-width:100% !important;margin-left:auto !important;margin-right:auto !important;object-fit:contain}
+ .hero canvas,.hero i{display:none !important}
+ h1,p.sub,.deck,.section-head p{text-wrap:balance}
+
+ /* 4. What paper has no use for */
+ .am-band,#am-mini,.nojs,.jsonly,.sp,.sp-end,.endlink,.runhead,.toc-more,.apx-line,.partnav,.controls,.open-hint,.skip,.backtop,noscript,.cr,
+ .sheet>footer,footer.leaf,button,dialog,[role=dialog],[popover]:not(:popover-open),video,audio,iframe,input,textarea,select,[data-apx2-ui]{display:none !important}
+ [hidden=until-found]{display:block !important;content-visibility:visible !important}
+ *,*::before,*::after{animation:none !important;transition:none !important;box-shadow:none !important;text-shadow:none !important}
+
+ /* 5. Headings. The rail labels of the screen become headings in the column. A heading keeps three lines of text with it */
+ p,li,blockquote,dd{orphans:3;widows:3}
+ h1,h2,h3,h4,.chap-num,.dek,.chap-tag,div.chapter,header.chapter,.part.leaf,.section.leaf:has(>.chap-num):not(:has(.col p)),.sect:not(:has(.col p)),.r-fig-title,.section-head,summary,.toc-label,nav.contents>.label{break-after:avoid;break-after:avoid-page;break-inside:avoid}
+ .leaf>.chap-num,.leaf>.shoulder,.leaf>.label,.leaf>.side,.leaf>.eyebrow{display:block !important;float:none !important;position:static !important;width:auto !important;text-align:left !important}
+ .chapter{margin-top:2.6rem !important;padding-top:.8rem !important;border-top:.75pt solid var(--ink,#111)}
+ .chap-num{margin:0 0 .3rem !important;padding:0 !important}
+ .leaf>.chap-num:empty{display:none !important}
+ .leaf>h3.shoulder{margin:1.5rem 0 .5rem !important;padding:0 !important}
+ .section.leaf{margin-top:1.1rem !important;padding-top:0 !important;border-top:0 !important}
+ .section.leaf.ruled{margin-top:1.4rem !important}
+ .section.leaf>h3.shoulder:first-child{margin-top:0 !important}
+ .col>h2,.col>h3,.col>h4{margin-bottom:.5rem !important}
+ /* Safari and Firefox do not keep a heading with the text after it. There each heading carries 5rem of empty space inside its
+    own box and gives the space back below. The box cannot split, so the heading moves on unless three lines fit under it */
+ }
+@supports (-webkit-nbsp-mode:space) or (-moz-appearance:none){@media print{
+  .leaf>.chap-num:has(*),.leaf>.chap-num:not(:empty){padding-bottom:9rem !important;margin-bottom:-8.7rem !important}
+  .leaf>h3.shoulder,.col>h2,.col>h3,.col>h4,.col>.dek{padding-bottom:5rem !important;margin-bottom:-4.5rem !important}
+}}
+@media print{
+
+ /* the red square after the last word is drawn as the reader arrives on a screen. On paper it is always there */
+ p.am-last::after{background-size:100% 100% !important;-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+
+ /* 6. Notes and small drawings in the column */
+ .col .gloss{float:none !important;width:auto !important;margin:.2rem 0 1.1rem !important;padding:.55rem .8rem .65rem !important;text-align:left !important;background:none !important;border:.5pt solid #c9c4c1 !important;border-radius:8px !important}
+ .gloss br{display:none}
+ .gloss b{display:inline !important;margin:0 .35rem 0 0 !important}
+ .gloss .lbl{margin-bottom:.15rem}
+ .gloss .d+.d{margin-top:.4rem !important}
+ .col .spot{float:right !important;clear:right !important;width:auto !important;margin:.25rem 0 .8rem 1.5rem !important;text-align:right}
+ .col .spot :is(img,svg){width:9rem !important;max-width:none !important;max-height:11rem !important;height:auto !important;margin:0 !important;object-fit:contain}
+ .col .spot.face :is(img,svg){width:4.2rem !important}
+ .quoted .spot.face{float:left !important;margin:.2rem 1rem .4rem 0 !important}
+
+ /* 7. Figures, boxes and rows stay in one piece */
+ figure,blockquote,.quoted,.mail,.testimony,.placard,.gloss,.reply-check,.callouts li,.spot,.scene,.closer,.closer>*,.g4-row,.g4-word,[class*="card"]:not([class*="cards"]):not([class*="card-g"]),.cmp,.note,tr,.pv-end,nav.contents li,ol.toc>li{break-inside:avoid}
+ figure{margin-top:1.2rem;margin-bottom:1.4rem}
+ figcaption{break-before:avoid;break-inside:avoid}
+ /* a drop cap stands a little above its line. The padding keeps the tip of the letter on the same sheet as the letter */
+ .drop,.r-drop{padding-top:.4rem !important;margin-top:-.4rem !important}
+ /* the same for the big quote mark of a quotation */
+ .quoted,.testimony{padding-top:.5rem !important}.quoted{margin-top:.2rem !important}
+ .leaf>.closer.wide{margin-top:1.2rem !important}
+ .co-lead,.pv-lead{break-after:avoid;break-after:avoid-page}
+ nav.contents{break-inside:auto !important}
+ .pv-tall{break-inside:auto !important;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+ .pv-beside,.pv-short{break-inside:avoid}
+ /* a table or box shorter than a sheet never splits (the script finds them). A longer table keeps three rows on either side of a cut */
+ .pv-whole{break-inside:avoid !important}
+ /* a table or a box of cards that would leave half a sheet empty may run on to the next sheet, between two rows */
+ .pv-cut.pv-cut,.pv-cut.pv-cut :is(table,ul,.tbox,.figbox,.closer){break-inside:auto !important;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+ tr.pv-keep{break-after:avoid;break-after:avoid-page}
+ .pv-holds{display:flow-root}
+ .gloss,.g4-word,.g4-head{break-after:avoid;break-after:avoid-page}
+ .gloss.pv-loose{break-after:auto}
+ .spot.trio{display:flex !important;justify-content:center;gap:1rem}.spot.trio .trio-i{flex:0 0 7rem !important;width:7rem !important;max-width:none !important;margin:0 !important}
+ .col .spot.pv-alone:not(.face){float:none !important;text-align:center;margin:.4rem 0 1rem !important}
+ .col .spot.pv-alone:not(.face) :is(img,svg){margin:0 auto !important;width:8rem !important}
+ thead{display:table-header-group}
+ img,svg{max-width:100%}
+ figure.mfig .figbox>:is(img,svg){max-height:108mm;object-fit:contain;object-position:left top}
+ figure,figure *,.sz,.sz *,.closer,.closer *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ /* a drawing that scrolls sideways on a phone fits the column on paper */
+ .scroll{overflow:visible !important}.scroll>*{min-width:0 !important;max-width:100% !important}.scroll-note{display:none !important}
+ .scene img{max-height:70mm;object-fit:contain}
+ /* a picture that has not arrived gives up its place. Only Safari ever sets this class: Chrome and Firefox wait for the picture */
+ .pv-gone,.pv-missing,.spot:has(>.pv-missing),.spot:has(>picture>.pv-missing){display:none !important}
+
+ /* 8. Links: ink with no line, and a small number. The addresses are in the list at the end */
+ a{color:inherit !important;text-decoration:none !important;border-bottom-color:transparent}
+ .pv-n{display:inline;font-size:.68em;line-height:0;vertical-align:.42em;margin-left:.08em;color:#555;font-weight:400;font-style:normal;letter-spacing:0}
+ .pv-host{font-size:0 !important}
+ .pv-url{display:inline;overflow-wrap:anywhere;font-size:7.6pt;color:#555}
+ .pv-links{margin-top:5mm !important;font-size:7.8pt;line-height:1.45}
+ .pv-links p{margin:0 0 1.5mm;font-variant:small-caps;letter-spacing:.06em;font-size:9pt;color:#555;break-after:avoid;break-after:avoid-page}
+ .pv-links ol{margin:0;padding:0;list-style:none}
+ .pv-links li{break-inside:avoid;margin:0 0 .8mm;padding-left:6mm;text-indent:-6mm;overflow-wrap:anywhere}
+ .pv-links li b{display:inline-block;width:6mm;text-indent:0;font-weight:400;color:#555}
+ .pv-live{display:block !important;grid-column:1/-1;margin:1.5mm 0 0;font-size:7.6pt;line-height:1.4;color:#555;overflow-wrap:anywhere}
+
+ /* 9. The last block: a red line, the address, the day, the licence and a code for a phone */
+ .pv-end{display:flex;justify-content:space-between;align-items:flex-start;gap:10mm;max-width:var(--pv-col);margin:5mm auto 0;padding-top:3mm;border-top:1.5pt solid var(--c-red,#c3261c);break-before:avoid;
+  font-size:8.5pt;line-height:1.5;color:#333}
+ .pv-end p{margin:0;font-size:inherit}
+ .pv-end .pv-addr{color:#111}
+ /* the code comes from the page's own lines */
+ .pv-end::after{display:block;flex:none;line-height:0}
+ /* when the last sheet would hold a few lines only, the sources close up a little and pull them back */
+ .pv-tight :is(ol.refs,ol.notes),.pv-tight :is(ol.refs,ol.notes) li{line-height:1.27 !important}
+ .pv-tight :is(ol.refs,ol.notes) li{margin-bottom:.22rem !important}
+ .pv-tight .pv-links li{margin-bottom:.2mm;line-height:1.32}
+
+ /* 10. With scripts off there is no closing block, so one line stands in for it */
+}
+@media print and (scripting:none){body::after{content:"Printed from the Artificial Minds website";display:block;max-width:var(--pv-col);margin:7mm auto 0;padding-top:3mm;border-top:1.5pt solid var(--c-red,#c3261c);font-size:8.5pt;line-height:1.5;color:#333}}
+
+/* this page */
+@media print{
+ :root{--pv-title:"Privacy Policy"}
+ .pv-end::after{content:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%2260%22 viewBox=%220 0 33 33%22 shape-rendering=%22crispEdges%22%3E%3Cpath d=%22M0 0h7v1h-7zM8 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM18 0h3v1h-3zM23 0h1v1h-1zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM13 1h1v1h-1zM15 1h1v1h-1zM18 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h3v1h-3zM14 2h3v1h-3zM18 2h1v1h-1zM21 2h3v1h-3zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM12 3h3v1h-3zM18 3h2v1h-2zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM14 4h2v1h-2zM17 4h2v1h-2zM22 4h3v1h-3zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h8v1h-8zM17 5h1v1h-1zM20 5h2v1h-2zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM9 7h1v1h-1zM13 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM21 7h2v1h-2zM24 7h1v1h-1zM1 8h7v1h-7zM9 8h1v1h-1zM11 8h1v1h-1zM14 8h2v1h-2zM17 8h1v1h-1zM19 8h1v1h-1zM22 8h3v1h-3zM27 8h2v1h-2zM32 8h1v1h-1zM0 9h1v1h-1zM2 9h3v1h-3zM9 9h3v1h-3zM15 9h1v1h-1zM17 9h5v1h-5zM23 9h1v1h-1zM26 9h2v1h-2zM29 9h2v1h-2zM32 9h1v1h-1zM6 10h2v1h-2zM9 10h1v1h-1zM11 10h2v1h-2zM15 10h3v1h-3zM20 10h2v1h-2zM28 10h1v1h-1zM30 10h2v1h-2zM1 11h4v1h-4zM7 11h1v1h-1zM11 11h4v1h-4zM16 11h3v1h-3zM20 11h2v1h-2zM24 11h1v1h-1zM26 11h1v1h-1zM28 11h3v1h-3zM32 11h1v1h-1zM1 12h2v1h-2zM6 12h2v1h-2zM9 12h1v1h-1zM12 12h1v1h-1zM14 12h2v1h-2zM19 12h2v1h-2zM22 12h2v1h-2zM25 12h1v1h-1zM28 12h2v1h-2zM31 12h2v1h-2zM1 13h1v1h-1zM3 13h1v1h-1zM8 13h1v1h-1zM12 13h3v1h-3zM18 13h6v1h-6zM26 13h1v1h-1zM29 13h1v1h-1zM31 13h2v1h-2zM2 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h3v1h-3zM12 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM25 14h3v1h-3zM29 14h1v1h-1zM31 14h1v1h-1zM0 15h3v1h-3zM4 15h2v1h-2zM8 15h1v1h-1zM10 15h5v1h-5zM18 15h2v1h-2zM21 15h7v1h-7zM29 15h2v1h-2zM2 16h2v1h-2zM6 16h1v1h-1zM8 16h4v1h-4zM14 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM22 16h1v1h-1zM24 16h2v1h-2zM27 16h3v1h-3zM32 16h1v1h-1zM2 17h1v1h-1zM4 17h2v1h-2zM7 17h3v1h-3zM12 17h2v1h-2zM15 17h1v1h-1zM17 17h5v1h-5zM23 17h1v1h-1zM26 17h2v1h-2zM29 17h2v1h-2zM32 17h1v1h-1zM0 18h2v1h-2zM3 18h1v1h-1zM6 18h5v1h-5zM13 18h1v1h-1zM16 18h2v1h-2zM20 18h1v1h-1zM24 18h1v1h-1zM26 18h3v1h-3zM30 18h1v1h-1zM0 19h3v1h-3zM5 19h1v1h-1zM7 19h4v1h-4zM13 19h1v1h-1zM20 19h2v1h-2zM25 19h1v1h-1zM27 19h6v1h-6zM0 20h1v1h-1zM2 20h6v1h-6zM10 20h1v1h-1zM12 20h4v1h-4zM17 20h1v1h-1zM19 20h1v1h-1zM22 20h1v1h-1zM24 20h2v1h-2zM28 20h2v1h-2zM0 21h1v1h-1zM3 21h1v1h-1zM10 21h1v1h-1zM12 21h2v1h-2zM15 21h2v1h-2zM18 21h3v1h-3zM23 21h1v1h-1zM25 21h2v1h-2zM30 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM4 22h3v1h-3zM8 22h1v1h-1zM11 22h1v1h-1zM13 22h2v1h-2zM17 22h1v1h-1zM20 22h2v1h-2zM28 22h1v1h-1zM31 22h1v1h-1zM0 23h1v1h-1zM2 23h1v1h-1zM5 23h1v1h-1zM8 23h2v1h-2zM14 23h2v1h-2zM17 23h1v1h-1zM21 23h2v1h-2zM24 23h2v1h-2zM28 23h3v1h-3zM0 24h1v1h-1zM3 24h1v1h-1zM5 24h3v1h-3zM9 24h1v1h-1zM13 24h1v1h-1zM17 24h2v1h-2zM22 24h1v1h-1zM24 24h5v1h-5zM31 24h2v1h-2zM8 25h1v1h-1zM10 25h3v1h-3zM14 25h1v1h-1zM16 25h1v1h-1zM18 25h2v1h-2zM23 25h2v1h-2zM28 25h1v1h-1zM30 25h3v1h-3zM0 26h7v1h-7zM8 26h3v1h-3zM13 26h1v1h-1zM15 26h1v1h-1zM21 26h1v1h-1zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h2v1h-2zM17 27h2v1h-2zM20 27h5v1h-5zM28 27h3v1h-3zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h3v1h-3zM14 28h1v1h-1zM18 28h2v1h-2zM22 28h1v1h-1zM24 28h6v1h-6zM31 28h1v1h-1zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h1v1h-1zM12 29h1v1h-1zM15 29h2v1h-2zM19 29h4v1h-4zM25 29h1v1h-1zM28 29h3v1h-3zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h2v1h-2zM13 30h2v1h-2zM16 30h1v1h-1zM21 30h1v1h-1zM24 30h4v1h-4zM29 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM15 31h1v1h-1zM18 31h5v1h-5zM25 31h1v1h-1zM28 31h1v1h-1zM30 31h1v1h-1zM0 32h7v1h-7zM12 32h1v1h-1zM15 32h3v1h-3zM22 32h3v1h-3zM26 32h2v1h-2zM31 32h1v1h-1z%22/%3E%3C/svg%3E")}
+}
+</style>
+<script>
+/* The printed page (print.css). Stamped, never edited here. A page that is only read runs two small things: one listener for
+   Command+P, and the picture fetch in part 6, seconds after the page has loaded. The rest waits for the reader to print, and
+   afterprint puts every change back. The page's own settings are data attributes on this script's tag. */
+(function(){
+  'use strict';
+  var root=document.documentElement,undo=[],kept=[],SET=(document.currentScript&&document.currentScript.dataset)||{};
+  function safe(f){try{return f();}catch(e){}}
+  function all(q,f,r){[].forEach.call((r||document).querySelectorAll(q),f);}
+  /* the three ways this script changes the page. Each one notes how to take the change back */
+  function hold(e,k){var v=e.getAttribute(k);undo.push(function(){if(v===null)e.removeAttribute(k);else e.setAttribute(k,v);});}
+  function mark(e,c){if(!e.classList.contains(c)){hold(e,'class');e.classList.add(c);}}
+  function add(p,n,ref){p.insertBefore(n,ref||null);undo.push(function(){n.remove();});return n;}
+  var DESK={width:900};
+  /* The page is laid out for paper and back, so it scrolls a little by itself. The menu band would take that for a reader who scrolls
+     up and would show itself. While the reader prints, and for a moment after, nobody hears those scrolls, and the band is put back as it was. */
+  var quiet=0;addEventListener('scroll',function(e){if(quiet)e.stopImmediatePropagation();},true);
+  function hush(){
+    quiet++;var b=document.querySelector('.am-band'),c=b&&b.getAttribute('class'),h=root.style.getPropertyValue('--am-band');
+    function same(){if(b&&b.getAttribute('class')!==c)b.setAttribute('class',c);if(h&&root.style.getPropertyValue('--am-band')!==h)root.style.setProperty('--am-band',h);}
+    undo.push(function(){same();setTimeout(function(){same();quiet--;},300);});}
+  /* 1. A sheet of A4 is 660 pixels wide to a browser, so it would get the phone layout. This keeps every phone rule on the
+        screen and gives paper the rules of a 900 pixel window, where the site has one column. On the screen each rule still means what it meant. */
+  function truth(q){
+    var ok=true,hit=false;
+    var rest=q.replace(/\(\s*(min|max)-width\s*:\s*([\d.]+)(px|r?em)\s*\)/g,function(m,k,n,u){
+      hit=true;n=+n*(u==='px'?1:16);if(k==='min'?DESK.width<n:DESK.width>n)ok=false;return '';});
+    return {hit:hit,ok:ok,rest:rest.replace(/^\s*(and\s+)+|(\s+and)+\s*$/g,'').replace(/and\s+(and\s+)+/g,'and ').trim()};
+  }
+  function deskRules(list){
+    for(var i=0;i<list.length;i++){
+      var r=list[i];
+      if(r.media&&r.cssRules&&!/print|screen/.test(r.media.mediaText)){
+        var add=[],keep=[],any=false;
+        r.media.mediaText.split(',').forEach(function(q){
+          var t=truth(q);if(!t.hit){keep.push(q);return;}
+          any=true;keep.push('screen and '+q.trim());if(t.ok)add.push('print'+(t.rest?' and '+t.rest:''));});
+        if(any)r.media.mediaText=keep.concat(add).join(', ');
+      }
+      if(r.cssRules&&r.cssRules.length)deskRules(r.cssRules);
+    }
+  }
+  /* 2. The address without https:// and .html, which the site's server also answers */
+  function plain(u){return u.replace(/^https?:\/\/(www\.)?/,'').replace(/^(artificial-minds\.org\/.*?)(index)?\.html(?=$|#)/,'$1').replace(/\/$/,'');}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function quote(s){return '"'+s.replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\s+/g,' ').trim()+'"';}
+  /* 3. Links get a number. A link that is already a source gets that source's number. The rest go in a list at the end */
+  function links(){
+    var seen={},next=1,SRC='ol.notes,ol.refs',more=[];
+    document.querySelectorAll(SRC).forEach(function(ol){
+      var n=ol.hasAttribute('start')?ol.start:next;
+      [].forEach.call(ol.children,function(li){
+        if(li.hasAttribute('value'))n=li.value;
+        li.querySelectorAll('a[href]').forEach(function(a){
+          if(!/^http/.test(a.href)||a.getAttribute('href').charAt(0)==='#')return;
+          if(!(a.href in seen))seen[a.href]=n;
+          /* a link that shows a bare site name, or its own address, is replaced by the full address */
+          var t=a.textContent.trim(),u=el('span','pv-url',plain(a.href));
+          if(/^[\w-]+(\.[\w-]+)+$/.test(t)||plain(t)===plain(a.href))mark(a,'pv-host');else u.textContent=' '+u.textContent;
+          add(a,u);});
+        n++;});
+      next=Math.max(next,n);});
+    var skip=SRC+',nav,.am-band,#am-mini,.sp,[popover],[role=dialog],.pv-mast,.pv-end,.pv-links,.endlink,.runhead,.signature,.cr,.am-end,svg';
+    document.querySelectorAll('a[href]').forEach(function(a){
+      var h=a.getAttribute('href');
+      if(h.charAt(0)==='#'||!/^http/.test(a.href)||a.closest(skip)||!a.textContent.trim()||a.querySelector('.pv-live'))return;
+      if(!(a.href in seen)){seen[a.href]=next++;more.push(a.href);}
+      /* a note right after the link may already give the same number */
+      var s=a.nextSibling,near='';while(s&&near.length<14){near+=s.textContent;if(s.nodeType===1)break;s=s.nextSibling;}
+      if(s&&s.nodeType===1&&/^(SUP|A)$/.test(s.tagName)&&s.textContent.split(/\D+/).indexOf(String(seen[a.href]))>=0)return;
+      add(a,el('sup','pv-n',seen[a.href]));});
+    if(!more.length)return;
+    var box=el('div','pv-links'),ol=el('ol');box.appendChild(el('p','','Links in the text'));
+    more.forEach(function(u){var li=el('li');li.appendChild(el('b','',seen[u]));li.appendChild(document.createTextNode(plain(u)));ol.appendChild(li);});
+    box.appendChild(ol);add(document.body,box);
+  }
+  function home(){var c=document.querySelector('link[rel=canonical]');return c?c.href:location.href.split('#')[0];}
+  /* 4. A part that needs a screen gets one line with the address of the live version: data-live lists those parts.
+        A list of links, such as the home page, prints each address in its place: data-addr */
+  function live(){
+    function each(sel,words){if(sel)all(sel,function(x){
+      var to=x.tagName==='A'?x.href:home()+(x.id?'#'+x.id:'');add(x,el('span','pv-live',words+plain(to)));});}
+    each(SET.live,'Try it at ');each(SET.addr,'');
+  }
+  /* A sentence that tells the reader to press something is left off the paper: data-cut, with | between the sentences */
+  function cut0(){
+    if(!SET.cut)return;var w=document.createTreeWalker(document.body,4),n,L=SET.cut.split('|');
+    while((n=w.nextNode()))L.forEach(function(s){var i=n.data.indexOf(s);if(i<0||/^(SCRIPT|STYLE)$/.test(n.parentNode.tagName))return;
+      var was=n.data,k=n;undo.push(function(){k.data=was;});n.data=was.slice(0,i)+was.slice(i+s.length);});
+  }
+  /* 5. The title block at the top and the block at the end */
+  function frame(){
+    var m=el('div','pv-mast'),e=el('div','pv-end'),d=el('div'),M='January February March April May June July August September October November December'.split(' '),x='',s;
+    if(document.getElementById('am-logo')){m.innerHTML='<svg viewBox="0 0 2203 276" aria-hidden="true"><use href="#am-logo"/></svg>';}else m.appendChild(el('span','','Artificial Minds'));
+    all('script[type="application/ld+json"]',function(j){var r=/"datePublished":\s*"(20\d\d)-(\d\d)/g,q;while((q=r.exec(j.textContent)))x=M[q[2]-1]+' '+q[1];});
+    m.appendChild(el('span','',x));
+    s=document.querySelector(SET.top||'.nothing')||document.body.firstChild;add(s.parentNode,m,s);
+    d.appendChild(el('p','pv-addr',plain(home())));
+    d.appendChild(el('p','','Printed '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})));
+    if(document.querySelector('link[rel=license]'))d.appendChild(el('p','','By Pundir. Free to share under CC BY 4.0.'));
+    e.appendChild(d);links();add(document.body,e);
+  }
+  /* 6. Pictures. Safari prints a page the moment it is asked to, and a picture it has not fetched prints as a hole. So four
+        seconds after the page has loaded (a second and a half in the gallery), when the browser is idle, the pictures that were waiting for a scroll are fetched, three
+        at a time and at low priority. The fetch stands still while the reader scrolls, taps or types, and goes on when the page has
+        been quiet for a second and a half. It does not run on a slow line or for a reader who saves data, and data-still turns it off. */
+  function mine(i){return !i.closest('.am-band,#am-mini,.sp,[popover],.cr');}
+  function ready(i){return kept.some(function(p){return p[0]===i&&p[1].complete&&p[1].naturalWidth;});}
+  function swap(){kept.forEach(function(p){var i=p[0],k=p[1];if(i.complete||!ready(i)||!i.parentNode)return;
+    ['class','alt','style'].forEach(function(n){if(i.hasAttribute(n))k.setAttribute(n,i.getAttribute(n));});
+    i.parentNode.insertBefore(k,i);var par=i.parentNode;i.remove();undo.push(function(){par.insertBefore(i,k);k.remove();});});}
+  /* data-small: the gallery. A sheet needs the smallest file of each picture, so that one is fetched, never the file the screen would take */
+  var SMALL=SET.small!==undefined,going=false;
+  function small(i){var w=0,u=i.src;(i.srcset||'').split(/,\s+/).forEach(function(s){var p=s.trim().split(/\s+/),n=parseFloat(p[1]);if(n&&(!w||n<w)){w=n;u=p[0];}});return u;}
+  function grab(i,done){fetch(SMALL?small(i):i.src,{priority:'low'}).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){
+    var k=new Image();k.onload=k.onerror=done;k.src=URL.createObjectURL(b);kept.push([i,k]);}).catch(done);}
+  function late(){return [].filter.call(document.images,function(i){
+    if(ready(i))return false;
+    if(!SMALL&&i.loading==='lazy'&&mine(i))i.loading='eager';
+    return !i.complete&&mine(i);});}
+  function ahead(){
+    var c=navigator.connection;if(SET.still!==undefined||(c&&(c.saveData||(c.effectiveType&&c.effectiveType!=='4g'))))return;
+    var q=[].filter.call(document.images,function(i){return i.loading==='lazy'&&!i.complete&&mine(i);}),busy=0,
+      EV=['scroll','wheel','touchmove','pointerdown','keydown'],opt={passive:true,capture:true};
+    function stir(){busy=Date.now();}
+    function stop(){EV.forEach(function(k){removeEventListener(k,stir,opt);});}
+    function next(){
+      if(!q.length)return stop();
+      if(Date.now()-busy<1500)return void setTimeout(next,500);
+      var i=q.shift();if(i.complete||i.loading!=='lazy'||ready(i))return next();
+      if(!SMALL&&i.getAttribute('width')&&i.getAttribute('height')){i.addEventListener('load',next,{once:true});i.addEventListener('error',next,{once:true});
+        i.fetchPriority='low';i.loading='eager';return;}
+      /* a picture with no size of its own could push the page about. A copy is fetched beside the page and kept in memory, and
+         takes the picture's place when the reader prints. The copy has its own address, because a browser puts a picture it has
+         on every lazy picture with the same address */
+      grab(i,next);}
+    EV.forEach(function(k){addEventListener(k,stir,opt);});next();next();next();}
+  function idle(){setTimeout(function(){(window.requestIdleCallback||function(f){setTimeout(f,300);})(function(){safe(ahead);},{timeout:1500});},SMALL?1500:4000);}
+  if(document.readyState==='complete')idle();else addEventListener('load',idle);
+  /* A reader who prints in the first seconds: Command+P waits for the last pictures, four seconds at most, and eight in the gallery. The menu bar cannot be
+     held, so there Safari closes up the space of a picture that is still on its way. Chrome waits too, for about two seconds. */
+  function print(){
+    if(going)return;going=true;
+    var wait=late().map(function(i){return new Promise(function(ok){if(SMALL)return grab(i,ok);i.addEventListener('load',ok);i.addEventListener('error',ok);});});
+    Promise.race([Promise.all(wait),new Promise(function(ok){setTimeout(ok,SMALL?8000:4000);})]).then(function(){going=false;window.print();});
+  }
+  var SAFARI=window.CSS&&CSS.supports('-webkit-nbsp-mode','space');
+  /* data-whole: the parts that go with their picture. In the gallery a picture that is not here yet is left out with its title and its
+     label. This is settled before the sheets are laid out, so a picture that comes in later changes nothing */
+  function whole(){if(SET.whole)all(SET.whole,function(x){
+    if([].some.call(x.querySelectorAll('img'),function(i){return !i.complete||!i.naturalWidth;}))mark(x,'pv-gone');});}
+  /* In Chrome and Firefox a picture still on its way keeps no space of its own: it prints at its own shape if it arrives in time,
+     and closes up if it does not. Either way there is no hole. */
+  function loose(){[].forEach.call(document.images,function(i){
+    if(i.complete||!mine(i))return;
+    if(SAFARI)return mark(i,'pv-missing');
+    ['width','height'].forEach(function(k){if(i.hasAttribute(k)){hold(i,k);i.removeAttribute(k);}});
+    if(i.alt){hold(i,'alt');i.alt='';}});}
+  /* 7. A responsive picture would be chosen again for the width of a sheet, and the new file would arrive too late.
+        So each picture keeps the file it already shows. */
+  function pin(){[].forEach.call(document.images,function(i){
+    var u=i.currentSrc;if(!u||!i.complete||!mine(i))return;
+    var p=i.closest('picture');
+    if(!i.srcset&&!(p&&p.querySelector('source')))return;
+    if(p)all('source',function(s){hold(s,'srcset');s.removeAttribute('srcset');},p);
+    ['src','sizes','srcset'].forEach(function(k){hold(i,k);});
+    i.removeAttribute('srcset');i.removeAttribute('sizes');i.src=u;});}
+  addEventListener('keydown',function(e){safe(function(){
+    if((e.metaKey||e.ctrlKey)&&!e.shiftKey&&!e.altKey&&(e.key==='p'||e.key==='P')&&late().length){e.preventDefault();print();}});});
+  /* 8. Every page has a finished state for a reader with scripts off: each answer shown, each picture in place. Paper gets
+        that state. */
+  function still(){
+    if(root.classList.contains('js')){hold(root,'class');root.classList.remove('js');}
+    all('details',function(x){if(!x.open&&mine(x)){hold(x,'open');x.open=true;}});}
+  /* 9. Composing the sheets. A figure that does not fit at the foot of a sheet moves to the next one and leaves a hole. A person
+        laying out a book would let the text run on, or draw the figure a little smaller. compose() does that. It lays the page out
+        once with the print rules, works out where the sheets will end, and for each hole it looks for the cheapest cure: the figure
+        up to a fifth smaller, the figure in front of a few paragraphs of its own section, or the figure after the next few. A
+        paragraph that ends in a colon, or that speaks of something above or below, stays where it is. Nothing here forces a sheet
+        to end, so a wrong guess about the paper costs nothing but a hole. afterprint puts it all back. */
+  function swapMedia(list){ /* print rules on, screen rules off, and the same call again turns them back */
+    for(var i=0;i<list.length;i++){var r=list[i];
+      if(r.media&&r.cssRules&&/print|screen/.test(r.media.mediaText))
+        r.media.mediaText=r.media.mediaText.replace(/print|screen/g,function(w){return w==='print'?'screen':'print';});
+      if(r.cssRules&&r.cssRules.length)swapMedia(r.cssRules);}}
+  function swapAll(){[].forEach.call(document.styleSheets,function(s){try{swapMedia(s.cssRules);}catch(e){}});}
+  function sheetHeight(){ /* pixels of text on the first sheet and on the others. Letter in the Americas, A4 elsewhere */
+    var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+    var mm=(/^America\/|^US\/|^Canada\/|Honolulu/.test(z)&&!/Sao_Paulo|Argentina|Buenos/.test(z))?279.4:297;
+    var h=SAFARI?[(mm-12.7)/.28222,(mm-12.7)/.28222]:[(mm-36)*96/25.4-.5,(mm-44)*96/25.4-.5];
+    h.wide=SAFARI?((mm>290?210:215.9)-12.7)/.28222:((mm>290?210:215.9)-12)*96/25.4;return h;}   /* a few pixels spare, so a sheet that is full here is not too full in print */
+  var HEAD=/^(H[1-6]|SUMMARY)$/;
+  function atoms(){ /* the stretches of the page that no sheet may end inside */
+    var out=[],top=scrollY;out.brk=[];
+    function put(el,a,b,head){if(b-a>1)out.push({el:el,a:a+top,b:b+top,head:head});}
+    (function walk(p){
+      [].forEach.call(p.children,function(e){
+        if(/^(SCRIPT|STYLE|TEMPLATE|BR)$/.test(e.tagName))return;
+        var c=getComputedStyle(e);if(c.display==='none'||c.position==='absolute'||c.position==='fixed'||c.display==='contents')return;
+        var r=e.getBoundingClientRect();if(r.height<1)return;
+        if(c.breakBefore==='page')out.brk.push(r.top+top);if(c.breakAfter==='page')out.brk.push(r.bottom+top+1);
+        var head=HEAD.test(e.tagName)||/avoid/.test(c.breakAfter);
+        if(head&&!e.querySelector('p,h1,h2,h3'))return put(e,r.top,r.bottom-parseFloat(c.paddingBottom),1);
+        if(e.matches('.pv-beside')){var s=e.querySelector('.spot').getBoundingClientRect();return put(e,r.top,Math.max(r.bottom,s.bottom));}
+        if(/avoid/.test(c.breakInside)||/^(IMG|svg|CANVAS|PICTURE|TR)$/i.test(e.tagName)||/inline/.test(c.display))return put(e,r.top,r.bottom,head);
+        if([].some.call(e.childNodes,function(n){return n.nodeType===3&&n.data.trim();})){
+          var pt=parseFloat(c.paddingTop),pb=parseFloat(c.paddingBottom),h=r.height-pt-pb,l=parseFloat(c.lineHeight)||20,n=Math.round(h/l),y=r.top+pt;
+          if(n<6)return put(e,r.top,r.bottom,head);
+          put(e,r.top,y+3*l);for(var i=3;i<n-3;i++)put(e,y+i*l,y+(i+1)*l);put(e,y+(n-3)*l,r.bottom);return;}
+        if(+c.columnCount>1||(c.columnWidth!=='auto'&&c.columnWidth)){for(var z=r.top;z<r.bottom;z+=18)put(e,z,Math.min(z+18,r.bottom));return;}   /* newspaper columns can end anywhere */
+        var was=out.length;walk(e);if(/avoid/.test(c.breakAfter)&&out.length>was)out[out.length-1].head=1;});
+    })(document.body);
+    out.sort(function(x,y){return x.a-y.a;});
+    for(var i=out.length-2;i>=0;i--)if(out[i].head){out[i].b=Math.max(out[i].b,out[i+1].b);}
+    return out;
+  }
+  function cut(A,y0,H){ /* where the sheet that starts at y0 ends, and which piece did not fit */
+    var lim=y0+H,s=null,el=null,i,again=true;
+    for(i=0;i<A.length;i++)if(A[i].a>y0+1&&A[i].b>lim+.5){s=A[i].a;el=A[i];break;}
+    for(i=0;i<A.brk.length;i++)if(A.brk[i]>y0+1&&(s===null||A.brk[i]<=s)&&A.brk[i]<=lim+1)return {next:A.brk[i],hole:0,el:document.body,over:0};   /* a sheet the page itself ends */
+    if(s===null)return null;
+    while(again){again=false;for(i=0;i<A.length;i++)if(A[i].a>y0+1&&A[i].a<s-.5&&A[i].b>s+4){s=A[i].a;el=A[i];again=true;}}
+    var foot=y0;for(i=0;i<A.length;i++)if(A[i].b<=s+.5)foot=Math.max(foot,A[i].b);
+    return {next:Math.min(s,lim),hole:lim-foot,el:el.el,over:el.b-lim};
+  }
+  function shrink(f,k){[].forEach.call(f.children,function(c){
+    if(/^(FIGCAPTION|P|H\d)$/.test(c.tagName)||!c.offsetWidth)return;var w=c.getBoundingClientRect().width;hold(c,'style');
+    /* a box keeps the width of the column and what is inside gets smaller, in the middle. A table fills the box */
+    var cs=getComputedStyle(c),box=parseFloat(cs.borderLeftWidth)>0||c.matches('table')||c.querySelector('table'),tab=c.matches('table')||c.querySelector('table'),pad=(w/k-w)/2;
+    c.style.boxSizing='border-box';c.style.setProperty('width',(box?w/k:w)+'px','important');c.style.setProperty('max-width','none','important');c.style.zoom=k;
+    if(box&&!tab){c.style.setProperty('padding-left',parseFloat(cs.paddingLeft)+pad+'px','important');c.style.setProperty('padding-right',parseFloat(cs.paddingRight)+pad+'px','important');}
+    if(!box)c.style.marginLeft=c.style.marginRight='auto';});}
+  function move(n,parent,ref){var p=n.parentNode,s=n.nextSibling;undo.push(function(){p.insertBefore(n,s);});parent.insertBefore(n,ref);}
+  /* what a figure may trade places with: a plain paragraph, a word note, or a small drawing's paragraph */
+  function passable(p){
+    if(!p||p.pvDone)return false;if(p.matches('.gloss'))return true;
+    return p.tagName==='P'&&!/drop|lede|src|label|mail|co-|thing/.test(p.className)&&!/:\s*$/.test(p.textContent)&&!/\b(above|below|this (figure|picture|chart|drawing))\b/i.test(p.textContent);}
+  function span(a,b){return b.getBoundingClientRect().bottom-a.getBoundingClientRect().top;}
+  function fix(c,y0,H){
+    var f=c.el,offers=[],most=c.hole/H*100-2,lim=y0+H;if(!f.closest)return [];
+    var here=[].filter.call(document.querySelectorAll('figure'),function(g){var q=g.getBoundingClientRect(),t0=q.top+scrollY;return !g.pvDone&&!g.closest('.closer,.netside,.who,header,.hero')&&!g.querySelector('.closer')&&q.height>150&&t0>y0-1&&t0+q.height<c.next;});
+    function offer(cost,go,g){if(cost<most)offers.push({f:g||f,cost:cost,go:go});}
+    /* a figure already on this sheet gives up a little of its height, so that the next piece fits as well */
+    here.forEach(function(g){var cp=g.querySelector('figcaption'),ink=g.getBoundingClientRect().height-(cp?cp.offsetHeight+10:0);
+      [.96,.92,.88,.84,.8].forEach(function(k){if(ink*(1-k)>=c.over+4)offer((1-k)*60+4,function(){shrink(g,k);},g);});});
+    f=f.closest('.clip-sheetwrap')||f.closest('figure,.closer,.fwrow,.cards')||f;
+    /* a chapter whose facts card would not fit under its title: the first sections start here, and the card comes after them */
+    var card=f.closest('.leaf');card=card&&f.matches('.chap-num,.netside')&&card.querySelector(':scope>.netside');
+    if(card&&!card.pvDone){var s=card,sum=card.previousElementSibling.getBoundingClientRect().bottom-f.getBoundingClientRect().top;
+      for(var v=1;v<4;v++){var a1=s.nextElementSibling,b1=a1&&a1.nextElementSibling;if(!b1||!b1.matches('.col'))break;sum+=span(a1,b1)+30;s=b1;
+        (function(to,g,w){offer(Math.max(0,c.hole-g)/H*100+5+w*2,function(){move(card,to.parentNode,to.nextSibling);},card);})(s,sum,v);}}
+    /* a table that would leave a third of the sheet empty may run on, with three rows or more on either side of the cut */
+    var big=c.hole>.3*H,sib=HEAD.test(f.tagName)&&f.nextElementSibling,T=[f,sib].map(function(x){return x?x.matches('table')?x:x.querySelector('table'):null;}).filter(Boolean)[0];
+    if(big&&!f.pvDone&&T&&T.rows.length>6)offer(14,function(){mark(f.contains(T)?f:sib,'pv-cut');var R=T.rows,n=R.length;[0,1,2,n-3,n-2].concat(T.tHead?[3]:[]).forEach(function(i){mark(R[i],'pv-keep');});});
+    /* a word note may stand at the foot of the sheet, with its paragraph overleaf, when a third of the sheet would be empty */
+    if(big)all('.col .gloss:not(.pv-loose)',function(g){var q=g.getBoundingClientRect();if(q.bottom+scrollY<lim&&q.top+scrollY>=lim-c.hole-2)offer(12,function(){mark(g,'pv-loose');},g);});
+    if(f.pvDone||!f.matches('figure,.closer,.scene,.fwrow,.cards,.clip-sheetwrap'))return offers.sort(function(a,b){return a.cost-b.cost;}).slice(0,14);
+    var r=f.getBoundingClientRect(),fh=r.height,cap=f.querySelector('figcaption'),ch=cap&&cap.offsetWidth>f.offsetWidth*.6?cap.offsetHeight+10:0,
+      avail=lim-(r.top+scrollY)-10,sizes=f.matches('figure,.clip-sheetwrap')&&!f.querySelector('.closer')?[1,.96,.92,.88,.84,.8,.77].concat(big?[.72,.67,.62]:[]):[1],inCol=f.parentNode.matches('.col');
+    function spill(g){return g>c.hole&&g-c.hole+fh+50>H?60:0;}                /* it would not fit on the next sheet either */
+    function tall(k){return ch+(fh-ch)*k;}
+    function scaled(k,go){return function(){if(k<1)shrink(f,k);if(go)go();};}
+    sizes.forEach(function(k){
+      var pen=(1-k)*60,p,i,got;
+      if(tall(k)<=avail)offer(pen,scaled(k));                                   /* smaller, in its place */
+      if(inCol){
+        for(p=f.previousElementSibling,i=1;passable(p)&&i<7&&p.getBoundingClientRect().top+scrollY>y0-1;p=p.previousElementSibling,i++){
+          var q=p.previousElementSibling;if(!q||q.matches('.gloss')||HEAD.test(q.tagName))continue;   /* a word note stays with its paragraph, and text comes first under a heading */
+          got=r.top-p.getBoundingClientRect().top;
+          if(tall(k)<=avail+got)(function(at){offer(pen+4+i*2,scaled(k,function(){move(f,at.parentNode,at);}));})(p);}   /* before its paragraphs */
+      }
+    });
+    /* a figure that is a whole section by itself goes in front of the last paragraphs before it, in the same chapter */
+    var sec=f.closest('.section.leaf'),pre=sec&&sec.previousElementSibling;
+    if(inCol&&!f.previousElementSibling&&!f.nextElementSibling&&pre&&pre.matches('.section.leaf')){
+      var run=[],step=0;for(var bk=0;bk<3&&pre&&pre.matches('.section.leaf');bk++,pre=pre.previousElementSibling)
+        run=run.concat([].slice.call(pre.querySelectorAll(':scope>.col>*,:scope>h3.shoulder')).reverse());
+      for(var ri=0;ri<run.length&&step<6;ri++){var e1=run[ri],up=run[ri+1],top1=e1.getBoundingClientRect().top;
+        if(top1+scrollY<y0||!up||!(passable(e1)||HEAD.test(e1.tagName)))break;
+        step++;if(HEAD.test(up.tagName)||up.matches('.gloss')||/:\s*$/.test(up.textContent))continue;
+        sizes.forEach(function(k){if(tall(k)<=avail+r.top-top1)(function(at){offer((1-k)*60+6+step*2,scaled(k,function(){move(f,at.parentNode,at.nextSibling);}));})(up);});}}
+    var led=f.previousElementSibling&&/:\s*$/.test(f.previousElementSibling.textContent);   /* a line that ends in a colon keeps its figure, unless the hole would be very large */
+    if(inCol)for(var p=f.nextElementSibling,i=1;passable(p)&&i<7;p=p.nextElementSibling,i++){
+      if(p.matches('.gloss'))continue;
+      (function(at,g){offer(Math.max(0,c.hole-g)/H*100+5+i*2+(led?15:0)+spill(g),function(){move(f,at.parentNode,at.nextSibling);});})(p,span(f.nextElementSibling,p)+14);}
+    /* a wide figure between two runs of text goes into the next run */
+    var nx=f.nextElementSibling;
+    if(!inCol&&nx&&nx.matches('.col'))for(var p2=nx.firstElementChild,j=1;passable(p2)&&j<7;p2=p2.nextElementSibling,j++)
+      (function(at,g){offer(Math.max(0,c.hole-g)/H*100+5+j*2+spill(g),function(){mark(f,'pv-w');move(f,at.parentNode,at.nextSibling);});})(p2,span(nx,p2)+14);
+    /* the last piece of a short section waits until the next short section of the same chapter has ended */
+    var col=f.parentNode,h=col.nextElementSibling,n2=h&&h.nextElementSibling,sum2=0,m=1;
+    if(inCol&&!f.nextElementSibling&&f.previousElementSibling)while(h&&n2&&h.matches('h3.shoulder')&&n2.matches('.col')&&[].every.call(n2.children,function(x){return passable(x)||x.matches('.who');})){
+      sum2+=span(h,n2)+20;if(sum2>c.hole+4)break;
+      (function(to,g){offer((c.hole-g)/H*100+4,function(){move(f,to,null);});})(n2,sum2);h=n2.nextElementSibling;n2=h&&h.nextElementSibling;m++;}
+    /* a box of small cards as tall as a sheet may split between two rows of cards */
+    if(f.matches('.closer.wide'))offer(c.hole/H*50,function(){mark(f,'pv-tall');});
+    return offers.sort(function(a,b){return a.cost-b.cost;}).slice(0,14);
+  }
+  function compose(){
+    var at=[scrollX,scrollY],H=sheetHeight(),log=[],bs=document.body.getAttribute('style');
+    swapAll();
+    document.body.style.setProperty('width',H.wide+'px','important');   /* the column is as wide as the sheet allows, and here there is a window in place of a sheet */
+    try{
+      /* a folded appendix pulls itself up with a margin in its own style */
+      document.querySelectorAll('.apx2-flat').forEach(function(x){hold(x,'style');x.style.setProperty('margin-top','1.6rem','important');});
+      /* a small drawing goes inside the paragraph it stands beside, so the two can never part */
+      document.querySelectorAll('.col>.spot').forEach(function(s){
+        var p=s.nextElementSibling;while(p&&p.matches('.gloss,.spot'))p=p.nextElementSibling;
+        if(s.matches('.face,.trio')||!p||p.tagName!=='P'||p.querySelector('.spot')){mark(s,'pv-alone');return;}
+        move(s,p,/drop/.test(p.className)?p.firstChild.nextSibling:p.firstChild);   /* after a drop cap, because Safari looks for the first letter first */
+        mark(p,'pv-beside');if(!passable(p.nextElementSibling)||p.nextElementSibling.matches('.gloss'))mark(p,'pv-holds');});
+      document.querySelectorAll('figure,.closer,.card').forEach(function(f){if(f.offsetHeight>H[1]*.98)mark(f,'pv-tall');});
+      all('table,dl,.tbox,.figbox,.pcard,.sgrid,.paper,.notebox,.panel,.grail',function(f){if(f.rows&&f.rows.length>10&&!f.closest('figure,.tbox,.closer,.figbox'))return;if(f.offsetHeight>30&&f.offsetHeight<H[1]*(f.tagName==='DL'?.5:.98))mark(f,'pv-whole');});
+      /* a table of more than ten rows in an appendix may run on. A longer table keeps its header, and three rows on either side of a cut unless its rows are very tall */
+      all('table',function(t){var R=t.rows,n=R.length,k=n>7&&!t.matches('.pv-whole')&&span(R[0],R[3])<H[1]*.26;
+        if(n>1&&!t.tHead&&!R[0].querySelector('td'))mark(R[0],'pv-keep');
+        if(k)[t.tHead?1:0,t.tHead?2:1,n-3,n-2].forEach(function(i){mark(R[i],'pv-keep');});});
+      /* a paragraph of five lines or fewer never splits */
+      document.querySelectorAll('.col p,.col li').forEach(function(q){var l=parseFloat(getComputedStyle(q).lineHeight)||20;if(q.offsetHeight&&q.offsetHeight<l*5.6)mark(q,'pv-short');});
+      document.querySelectorAll('.col>p').forEach(function(q){var x=q.nextElementSibling;if(x&&!x.matches('figure')&&/:\s*[\d,]*$/.test(q.textContent))mark(q,'pv-lead');});
+      /* how bad a sheet and the one after it look: big holes count for much more than small ones */
+      /* and the same for a sheet a line and a half shorter: a piece that fits by a hair here may miss on paper and leave a hole */
+      function pain(S,q,y0,h){var w=cut(S,q.next,H[1]),l=cut(S,y0,h-36),u=100/H[1];return Math.pow(q.hole*u,2)+(w?Math.pow(w.hole*u,2):0)+(l?Math.pow(Math.max(0,l.hole*u-20),2)*.7:0);}
+      var A=atoms(),y=A.length?A[0].a:0,n=0,tries=0,c;
+      while((c=cut(A,y,H[n?1:0]))&&n<200){
+        var near=cut(A,y,H[n?1:0]-36),risk=near&&near.hole>H[1]*.33&&near.hole>c.hole+H[1]*.1;
+        if((c.hole>H[1]*.11||risk)&&tries<4){
+          /* try each cure, look at this sheet and the next one, take the cure back, and keep the best */
+          var hs=H[n?1:0],best=null,least=pain(A,c,y,hs)*.9,B,d;tries++;
+          (risk?fix(near,y,hs-36):fix(c,y,hs)).forEach(function(o){var mark=undo.length;o.go();B=atoms();d=cut(B,y,hs);
+            var p=d?pain(B,d,y,hs)+o.cost*6:o.cost*6;if(p<least){least=p;best=o;}
+            while(undo.length>mark)undo.pop()();});
+          if(best){best.go();A=atoms();best.f.pvDone=1;(function(f){undo.push(function(){delete f.pvDone;});})(best.f);continue;}
+        }
+        log.push(Math.round(100*c.hole/H[1]));tries=0;y=c.next;n++;}
+      if(n&&A.length&&A.reduce(function(m,x){return Math.max(m,x.b);},0)-y<H[1]*.27){
+        var m0=undo.length;mark(root,'pv-tight');var T=atoms(),ty=T[0].a,tn=0,tc;while((tc=cut(T,ty,H[tn?1:0]))&&tn<200){ty=tc.next;tn++;}
+        if(tn>=n)while(undo.length>m0)undo.pop()();}   /* it did not save a sheet */
+      if(SAFARI)document.querySelectorAll('.col>h2,.col>h3,.leaf>h3').forEach(function(h){ /* Safari: room for the whole figure under a heading */
+        var x=h.nextElementSibling;if(x&&x.matches('.col'))x=x.firstElementChild;
+        if(x&&/avoid/.test(getComputedStyle(x).breakInside)&&x.offsetHeight>60&&x.offsetHeight<H[1]*.8){var e=x.offsetHeight+20,mb=parseFloat(getComputedStyle(h).marginBottom),pb=parseFloat(getComputedStyle(h).paddingBottom);
+          hold(h,'style');h.style.setProperty('padding-bottom',e+'px','important');h.style.setProperty('margin-bottom',(mb+pb-e)+'px','important');}});
+    }finally{if(bs===null)document.body.removeAttribute('style');else document.body.setAttribute('style',bs);swapAll();try{scrollTo({left:at[0],top:at[1],behavior:'instant'});}catch(e){scrollTo(at[0],at[1]);}}
+    root.pvHoles=log;   /* the empty share of each sheet, for testing */
+  }
+  function before(){
+    if(undo.length)return;
+    hush();
+    var x=scrollX,y=scrollY;   /* the first note is the last to be undone: the reader is back where they were, also once the page has settled */
+    undo.push(function(){function back(){if(scrollX!==x||scrollY!==y)scrollTo({left:x,top:y,behavior:'instant'});}back();setTimeout(back,60);});
+    safe(swap);safe(late);safe(whole);safe(still);safe(pin);safe(cut0);safe(live);safe(frame);
+    [].forEach.call(document.styleSheets,function(s){safe(function(){deskRules(s.cssRules);});});
+    safe(compose);safe(loose);
+  }
+  function after(){while(undo.length)safe(undo.pop());}
+  addEventListener('beforeprint',before);addEventListener('afterprint',after);
+})();
+</script>
+<!-- print-view end --></body>
 </html>

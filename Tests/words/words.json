@@ -9,7 +9,6 @@
  ],
  "known": [
   {"place": "AI-future-canon/ai-future-canon.html", "term": "click", "times": 71, "why": "the site's own words, 'Click any book' and 'Click for the full story'; they wait for the owner", "date": "2026-12-23"},
-  {"place": "can-artificial-minds-feel/c01-mirror-search.html", "term": "browser", "times": 1, "why": "the site's own words, 'stays in this browser tab'; they wait for the owner", "date": "2026-12-23"},
   {"place": "can-artificial-minds-feel/can-artificial-minds-feel.html", "term": "browser", "times": 1, "why": "the site's own words, 'runs in the browser'; they wait for the owner", "date": "2026-12-23"},
   {"place": "did-ai-write-this/a-likely-story.html", "term": "click", "times": 1, "why": "right as it is: the line shows only with scripts off", "date": "2026-12-23"},
   {"place": "feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html", "term": "click", "times": 1, "why": "right as it is: it tells of somebody at a computer", "date": "2026-12-23"}
