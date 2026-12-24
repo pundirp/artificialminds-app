@@ -1,13 +1,13 @@
 # App Store review readiness audit: Artificial Minds 1.0
 
-> **State on 23 December 2026, `main` cb65cb7 (build 17).** The audit below is the record of 10 December, and its line numbers are of that day. Where the two differ, this table holds.
+> **State on 23 December 2026, `main` 52eec054 (build 31).** The audit below is the record of 10 December, and its line numbers are of that day. Where the two differ, this table holds.
 >
 > | # | Now |
 > |---|---|
 > | 1, 2 | Done. The privacy policy is live and has a section on the app. |
 > | 3 | Done. The switch is gone. |
 > | 4 | Done. Send a message opens the site's form in Safari. |
-> | 5 | **Open.** `search-index.json` is live. `app.json` is still 404, and the words of 15 of the 19 pages inside the app differ from the live site (CHECKLIST 2 and 3). |
+> | 5 | **Open.** `search-index.json` is live. `app.json` is still 404 (CHECKLIST 3). The pages inside the app were refreshed on 23 December and are the live site's. |
 > | 6 | Done. Every essay and experiment ships in the app. |
 > | 7 | Done. The form is hidden in the reader. |
 > | 8 | Better, and still the first risk. See below. |
@@ -34,7 +34,7 @@
 > 2. **2.3, 2.3.3 and 2.3.10, the store pictures.** Tiles show an older bar, two in each set show no screen of the app, and one in each set names Google Pixel phones. To lower it: SCREENSHOTS.md.
 > 3. **2.1, something does not work as the notes say.** To lower it: the owner walks the notes on build N on a real iPhone and iPad.
 > 4. **5.2.1, other people's work.** The Canon shows 70 book covers, and one essay redraws a figure from Apple. To lower it: answer the content rights question truthfully, and keep plain title cards in mind for the covers.
-> 5. **1.5, support.** The support page describes an older app. To lower it: CHECKLIST 5.
+> 5. **1.5, support.** The support page has the app's current steps. To lower it: read it once more against build N.
 > 6. **2.3.6, the age rating.** The law essay reports a teenager's suicide. To lower it: keep the 13+ answers.
 > 7. **2.5.2, new pages fetched later.** The app can show new essays from the site. They are content in the same reader, which is common. To lower it: no new page during the review.
 >

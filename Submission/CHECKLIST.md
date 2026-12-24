@@ -1,24 +1,21 @@
-# Between build 17 and "Submit for Review"
+# Between build 31 and "Submit for Review"
 
-Written on 23 December 2026. Build 17 is `main` cb65cb7, version 1.0, in internal testing. Apple has processed it, and it needs no export compliance answer.
+Written on 23 December 2026. Build 31 is `main` 52eec054, version 1.0, uploaded to TestFlight on 23 December. The app needs no export compliance answer.
 
-**Agent** means an agent can do it. **Owner** means only Pundir can, in App Store Connect or on his devices. **Waits** names the change it waits for:
-- W1: the top bar hides on scroll. W2: the share menu. Both on `fable/build-reader-1223-h1`.
-- W3: the new "..." menu, on `fable/build-shell-1223-h2`.
-- W4: the new Search and Contents, on `fable/build-panels-1223-h3`.
+**Agent** means an agent can do it. **Owner** means only Pundir can, in App Store Connect or on his devices.
 
 ## The build
 
-1. **Agent, waits W1 to W4.** Merge the four changes and the fixes from Duet's second walk. An independent finger test passes on iPhone SE and one iPad.
-2. **Agent.** Refresh the essays inside the app. The app carries the site's pages as they were on 21 December or earlier. On 23 December the words of 15 of the 19 pages differed from the live site, with corrections of fact among them. The app cannot fetch the new text by itself, because `app.json` is not on the site (404). Run `tools/bundle-pages.py` and the tools that follow it on a current copy of the site, then check the reader's hooks with `tools/check-pages.py`.
+1. Done: the bar that hides on scroll, the share panel, the "..." menu with the articles as cards, Search and Contents, the back arrow and the fixes from Duet's second walk are on `main`. **Agent.** Merge what is still in work, and pass the merge gate on iPhone SE and iPad Pro 13-inch.
+2. Done on 23 December for site commit f03c21b: every page, picture and the search index inside the app are the live site's. **Agent.** Do it again if the site publishes before build N. The app cannot fetch the new text by itself, because `app.json` is not on the site (404). Run `tools/bundle-pages.py` and the tools that follow it on a current copy of the site, then check the reader's hooks with `tools/check-pages.py`.
 3. **Owner, with the website agent.** Decide whether `app.json` goes live before 1.0 or after approval. It must never go live for the first time during the review, because every installed copy follows it at once.
 4. **Agent.** Upload the final build to TestFlight and confirm that Apple has processed it. This list calls it build N.
 
-   Before it, the **owner** approves the words he has not seen: "Read next" over Home's strip, "All essays and experiments" in Settings, the Photos permission line ("Saves the picture you chose to your photo library."), and the new labels the fixers list.
+   Before it, the **owner** approves the words he has not seen: the Photos permission line ("Saves the picture you chose to your photo library."), and the new labels the fixers list.
 
 ## The website, before the review
 
-5. **Website agent, words by the owner. Waits W2 and W3.** Update the App support page: Settings is in the "..." menu, text size is in Settings, and Save to Photos is under the picture's "..." button.
+5. Done: the App support page has the app's current steps for Settings, text size and Save to Photos.
 6. Done: the privacy policy is live and describes the app. The universal links file is live, and Apple holds a copy.
 
 ## Checks on real devices, with build N
@@ -29,7 +26,7 @@ Written on 23 December 2026. Build 17 is `main` cb65cb7, version 1.0, in interna
 
 ## The store pictures
 
-10. **Agent, waits W1 to W3.** Fix and retake the tiles listed in `SCREENSHOTS.md`. One tile in each set shows the words "Google Pixel phones", which guideline 2.3.10 does not allow.
+10. **Agent.** Fix and retake the tiles listed in `SCREENSHOTS.md`. One tile in each set shows the words "Google Pixel phones", which guideline 2.3.10 does not allow.
 11. **Owner.** Approve the final iPhone and iPad sets.
 
 ## App Store Connect, all by the owner

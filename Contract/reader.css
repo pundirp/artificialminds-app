@@ -6,8 +6,10 @@ html { -webkit-text-size-adjust: 100%; }
 /* Only when the app covers a side edge (reader.js sets data-am-side): otherwise the page keeps its own side
    padding (sitting 8: 6b, whose body carries its margins, ran to the screen's edges). */
 html[data-am-side] body { padding-left: var(--am-side, 0px) !important; padding-right: var(--am-side, 0px) !important; }
-body::before { content: ""; display: block; height: var(--am-top, 0px); }
-body::after { content: ""; display: block; height: var(--am-bottom, 0px); }
+/* The room under the app's bars stands outside the page's own body, where no page has anything of its own. It was made
+   with body::before until 23 December 2026: the site's pages now use that for the white paper behind them, and every
+   article then began behind the bar. */
+html { padding-top: var(--am-top, 0px) !important; padding-bottom: var(--am-bottom, 0px) !important; }
 /* Links that only lead home or to the site map: the app's own bars do that. */
 [data-site-chrome] { display: none !important; }
 /* A block the app jumped to: a short tint, as the mock. */
@@ -158,5 +160,8 @@ html[data-am-large] th { overflow-wrap: normal; }
 html[data-am-large] figure :is(svg[viewBox], img, video, canvas) {
   max-inline-size: 100%;
 }
+/* The essay on feeling: the site draws its Figures 1 to 5 as SVG since 23 December 2026 and holds each at a width of its
+   own, by which it sizes the lettering. At the full width of an iPad the letters stood twice as large as the captions. */
+html[data-am-large] figure svg.ff { max-inline-size: min(100%, calc(var(--ff-w) * 1rem)); }
 
 html[data-am-large] .portraits .portrait figcaption { white-space: normal; }

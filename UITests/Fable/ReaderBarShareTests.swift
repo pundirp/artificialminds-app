@@ -25,7 +25,7 @@ final class ReaderBarShareTests: XCTestCase {
 
     private static let probe = """
     JSON.stringify({ y: Math.round(scrollY), h: document.documentElement.scrollHeight,
-      pad: getComputedStyle(document.body, '::before').height })
+      pad: getComputedStyle(document.documentElement).paddingTop })
     """
 
     private func open(_ address: String? = nil, keepColumn: Bool = false) {
