@@ -1,0 +1,3 @@
+# a press that rolls, and a turn during a drag
+se | mac | film | iPhone SE (3rd generation) | GalleryTests/testTheGripGoesThroughTheCollection GalleryTests/testATurnDuringADragKeepsTheNumber GalleryTests/testADragTakenAwayChangesNothing
+ipad | mac | film | iPad Pro 13-inch (M5) | GalleryTests/testTheGripGoesThroughTheCollection GalleryTests/testATurnDuringADragKeepsTheNumber GalleryTests/testADragTakenAwayChangesNothing
