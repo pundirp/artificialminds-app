@@ -142,6 +142,9 @@ plant("menu-half-a-row", "menu-load-more", "The first view ends with a row that 
 plant("menu-open-article-left-out", "menu-load-more", "The open article is missing from the first view", says="over article 6")
 plant("menu-top-of-page-dead", "menu-top-and-contents", "Top of page closes the Menu and the page stays where it was", says="stands at another height")
 plant("menu-contents-closes-the-column", "menu-top-and-contents", "Contents in the Menu closes the iPad's open column", says="the open column stays", devices=("ipad",))
+plant("icons-ignore-reduce-motion", "icons-tabs-move-once", "The tab's icons move with Reduce Motion switched on", says="with Reduce Motion no icon moves", devices=("se",))
+plant("tab-waits-for-its-icon", "icons-tabs-move-once", "A tapped tab opens when its icon has come to rest", says="waits for no motion", devices=("se",))
+plant("icons-move-by-themselves", "icons-tabs-move-once", "On an iPad, whose bar has no icons, the tabs draw them all the same", says="each tap moves its icon once", devices=("ipad",))
 plant("result-opens-at-the-top", "search-result-and-back", "A search result opens its article at the top", says="own line is on the screen")
 plant("search-word-lost-on-back", "search-result-and-back", "Back from a result, the search is empty", says="still holds the word|the results, after")
 plant("look-leaves-a-place", "search-look-leaves-no-place", "An article once looked at from a search opens near its end: found on 23 December", says="opens at its title")
@@ -285,6 +288,12 @@ private struct PlantedFoot: ViewModifier {
 
 /// The titles and chapters that have the words typed in the Menu's field.
 """),
+    ("App/Support/MovingInk.swift", "|| TestSwitch.still }", '|| (TestSwitch.still && TestSwitch.plant != "icons-ignore-reduce-motion") }'),
+    ("App/Support/MovingInk.swift", "guard UIDevice.current.userInterfaceIdiom == .pad else", 'guard UIDevice.current.userInterfaceIdiom == .pad, TestSwitch.plant != "icons-move-by-themselves" else'),
+    ("App/Shell/RootView.swift", "            else { model.tab = new }\n", '''            else if TestSwitch.plant == "tab-waits-for-its-icon", !InkPlay.still {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2) { model.tab = new }
+            } else { model.tab = new }
+'''),
     ("App/Search/SearchView.swift", "        if let u = c.url {\n            // The native gallery",
      '        if TestSwitch.plant == "result-opens-at-the-top" { c.fragment = nil }\n        if let u = c.url {\n            // The native gallery'),
     ("App/Viewer/PictureViewer.swift", "Text(forward ? Words.nextPicture(number, of: count) : Words",
