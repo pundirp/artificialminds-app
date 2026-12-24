@@ -16,9 +16,11 @@
 # Half b is in the group owners-mac-spare: when a merge gate starts, room.yml ends its running job, and the next one waits
 # behind the gate (Tests/README.md, "Who goes first on the owner's Mac").
 name: Full run
-run-name: Full run ${{ inputs.ref }} ${{ inputs.pick }}
+run-name: Full run, a try
 
 on:
+  push:
+    branches: ['fable/full-trial']
   workflow_dispatch:
     inputs:
       ref:
@@ -42,7 +44,7 @@ defaults:
     shell: bash
 
 env:
-  AM_PICK: ${{ inputs.pick }}
+  AM_PICK: 'gallery-grip; home-card-opens-essay; OfflineNoticeTests; GalleryFailureTests; FollowTheSiteUITests; F18AddressTests; ShellRetestTests; Step7eStartTests@iPhone SE; ViewerFilmTests@iPhone SE; ImageResponseTests'
 
 jobs:
   plan:
@@ -56,7 +58,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
+          ref: ${{ github.sha }}
       - id: head
         run: echo "head=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - id: plan
@@ -75,7 +77,7 @@ jobs:
     with:
       shard: ${{ matrix.shard }}
       head: ${{ needs.plan.outputs.head }}
-      pick: ${{ inputs.pick }}
+      pick: 'gallery-grip; home-card-opens-essay; OfflineNoticeTests; GalleryFailureTests; FollowTheSiteUITests; F18AddressTests; ShellRetestTests; Step7eStartTests@iPhone SE; ViewerFilmTests@iPhone SE; ImageResponseTests'
 
   b:
     name: Shard ${{ matrix.shard }}
@@ -93,7 +95,7 @@ jobs:
     with:
       shard: ${{ matrix.shard }}
       head: ${{ needs.plan.outputs.head }}
-      pick: ${{ inputs.pick }}
+      pick: 'gallery-grip; home-card-opens-essay; OfflineNoticeTests; GalleryFailureTests; FollowTheSiteUITests; F18AddressTests; ShellRetestTests; Step7eStartTests@iPhone SE; ViewerFilmTests@iPhone SE; ImageResponseTests'
 
   gave-way:
     name: What gave way to a gate
@@ -131,12 +133,12 @@ jobs:
     with:
       shard: ${{ matrix.shard }}
       head: ${{ needs.plan.outputs.head }}
-      pick: ${{ inputs.pick }}
+      pick: 'gallery-grip; home-card-opens-essay; OfflineNoticeTests; GalleryFailureTests; FollowTheSiteUITests; F18AddressTests; ShellRetestTests; Step7eStartTests@iPhone SE; ViewerFilmTests@iPhone SE; ImageResponseTests'
 
   linux:
     name: ${{ matrix.kind == 'check' && 'The bundle and the public site' || 'Text sizes' }}
     needs: [plan]
-    if: ${{ !inputs.pick }}
+    if: ${{ false }}
     runs-on: ubuntu-24.04
     timeout-minutes: 32             # up to 11 for the install; the check itself has 10
     strategy:
