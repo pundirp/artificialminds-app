@@ -1,7 +1,0 @@
-# Run 1. tag | kind | device | tests
-p390 | ui | iPhone 17e/iPhone 16e/iPhone 14 | HomeCardMenuTests/testTheOpenArticlesCardIsGreyAndInView HomeCardMenuTests/testMenuFromHome
-ipad-match | ui | iPad Pro 13-inch (M5)/iPad Pro 13-inch (M4) | MatchSiteTests SeamFixTests/test8MenuAtTheLargestText
-ipad-logo | ui | iPad Pro 13-inch (M5)/iPad Pro 13-inch (M4) | LogoHomeTests
-ipad-panels | ui | iPad Pro 13-inch (M5)/iPad Pro 13-inch (M4) | PanelsTests ReadingMenuNavigationTests
-se-c | ui | iPhone SE (3rd generation) | MenuScrollTests ReadingMenuNavigationTests MenuSearchTests SecondWalkTests/test1ArticleFromTheMenuAfterAGlanceAtItsSources
-ipad-c | ui | iPad Pro 13-inch (M5)/iPad Pro 13-inch (M4) | MenuScrollTests MenuSearchTests

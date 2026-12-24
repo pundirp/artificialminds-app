@@ -228,7 +228,7 @@ private struct ReadingMenu: View {
                     VStack(alignment: .leading, spacing: 0) {
                         if !filter.isEmpty { row("am-site-map", "Full site map", id: "menu-map", foot: true, action: openMap) }
                         if showAbout { row("am-about", about, id: "menu-about", foot: true, action: openAbout) }
-                    }.padding(.vertical, 14)
+                    }.padding(.top, 14).padding(.bottom, 24)      // Load more stands clear of the screen's foot
                 }.frame(maxWidth: .infinity, alignment: .leading).watchesDrags(drag)
             }.scrollDismissesKeyboard(.interactively)
                 .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
