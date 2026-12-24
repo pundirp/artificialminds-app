@@ -1,10 +1,15 @@
 # Walk 5, for brief 5: the things nobody had checked before submission
 
-**Hand this commit to App Review: yes.** It is `main` at `3b23f26`, with h12, h13, h14 and h15 in it. The eleven steps in the review notes are true on iPhone SE and iPhone 17 Pro. I found nothing that crashes or stops a reader, and no wrong answer on Apple's privacy form.
+**Hand this commit to App Review: no, not yet. One fault stands in the way, and its cure is small.** The commit is `main` at `3b23f26`, with h12, h13, h14 and h15 in it. On iPhone SE the widget "Today's picture" stays empty, so step 10 of the review notes is not true there. The other ten steps are true on iPhone SE and iPhone 17 Pro. I found nothing that crashes or stops a reader, and no wrong answer on Apple's privacy form. With the widget mended, my answer is yes.
 
-**One question is open, and it can change the answer.** On iPhone SE the widget stays empty with today's picture: [the previews after 20 seconds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51556576065/round-1/se/009-r10b-wait-3.jpg), [on the Home Screen](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51522795406/round-4/se/027-b-2-widget.jpg). With yesterday's picture it worked, and on iPhone 17 Pro it works every time. My guess is that iOS refuses a picture above a certain size on the smaller phone. A test that reads iOS's own words is next in line on the Mac.
+**The widget, in short** (all of it in part 6):
 
-**What I would mend first, though none of it has to wait for review:**
+- **What a reader sees:** a plain grey square in place of the picture: [while adding it](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51563140278/round-1/sea/011-after-a.jpg), [on the Home Screen](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51563140278/round-1/sea/017-on-after-a.jpg).
+- **Why:** iOS refuses the picture. Its own log on the iPhone SE says "Widget archival failed due to image being too large (560, 700), totalArea: 392000 > max 375161.6".
+- **How often:** 35 of the 99 pictures are over that limit. The widget hands iOS seven days at once, and one refused picture fails the whole week.
+- **Cure:** `maxPixels: 700` in two lines of [TodayViews.swift](https://raw.githubusercontent.com/pundirp/artificialminds-app/3b23f26c6ed8f0b1134660c36c79d2d49a8d4663/Widget/TodayViews.swift). With 560 the largest picture has 313,600 pixels.
+
+**What I would mend after that. None of it has to come before review:**
 
 1. **Privacy papers.** "Data Not Collected" is true, and seven sentences in the papers need better words. One of them is public: the policy says that the app downloads new essays, and that starts only when `app.json` is on the site (part 2).
 2. **A lost reading place.** After an update with a changed article, the law article opens at its top. A first version has no older readers, so this matters for TestFlight today and for the second version (part 1).
@@ -56,7 +61,7 @@ The same rule can land a reader in the wrong section where a page repeats a shor
 
 ### What I could not see
 
-- On the iPhone SE the widget's square stays blank on the simulator, before and after the update. The same widget shows its picture on the iPhone 17 Pro. Earlier walks saw it on the SE as well, with another picture. The last walk met the same thing, so it is now an open question at the top of this report.
+- On the iPhone SE the widget's square stays blank, before and after the update. The same widget shows its picture on the iPhone 17 Pro. Earlier walks saw it on the SE as well, with another picture. The last walk found the reason: iOS refuses today's picture on that phone. It is at the top of this report.
 - The first open after the update had a connection. I did not try an update whose first open is offline.
 
 ## Part 2. What the app tells Apple about privacy, against the code
@@ -223,7 +228,7 @@ Two small things:
 
 `main` is `3b23f26` and holds h12, h13, h14 and h15. I walked the eleven steps of `Submission/REVIEW-NOTES.md` on a fresh install, on iPhone SE and iPhone 17 Pro, with the website's public copy of today (`3831353`).
 
-**Ten steps are true as written on both phones, and step 10 is open on iPhone SE.**
+**Ten steps are true as written on both phones, and step 10 is not true on iPhone SE.** So the answer is no, until the widget is mended.
 
 | Step | What it asks | What I saw | Pictures |
 |---|---|---|---|
@@ -236,5 +241,19 @@ Two small things:
 | 7 | Search | **Holds.** "thermostat" gives one result, and a tap opens the experiment at that word. | SE [result](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-3/se/003-r7-typed.jpg) [opened](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-3/se/005-r7-open.jpg), Pro [result](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-3/pro/003-r7-typed.jpg) [opened](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-3/pro/005-r7-open.jpg) |
 | 8 | Gallery | **Holds.** About Still Point opens. The "i" shows the note. Share, Copy link and Save to Photos work, and the app asks iOS once for permission to add pictures. | SE [note](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-3/se/011-r8-note.jpg) [saved](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-3/se/016-r8-allowed.jpg), Pro [note](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-3/pro/011-r8-note.jpg) [saved](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-3/pro/016-r8-allowed.jpg) |
 | 9 | Experiments | **Holds.** The red line moves under the finger, then the marker, and the text under them changes with each. | SE [line](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51556576065/round-1/se/003-r9d-line.jpg) [marker](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51556576065/round-1/se/004-r9d-marker.jpg), Pro [line](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51556576065/round-1/pro/003-r9d-line.jpg) [marker](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51556576065/round-1/pro/004-r9d-marker.jpg) |
-| 10 | Widget | **Holds on iPhone 17 Pro. Open on iPhone SE.** Edit, Add Widget and the search find the app on both. On iPhone SE the previews stay empty with today's picture, and the large widget showed it once it stood on the Home Screen. | SE [preview](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51556576065/round-1/se/012-r10b-large.jpg) [placed](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-4/se/017-r11-home.jpg), Pro [preview](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51556576065/round-1/pro/012-r10b-large.jpg) [placed](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-4/pro/016-r10-on-screen.jpg) |
+| 10 | Widget | **Holds on iPhone 17 Pro. Fails on iPhone SE.** Edit, Add Widget and the search find the app on both. On iPhone SE the previews and the small widget stay empty. The large one showed the picture once it stood on the Home Screen. | SE [preview](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51563140278/round-1/sea/011-after-a.jpg) [small](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51563140278/round-1/sea/017-on-after-a.jpg) [large](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-4/se/017-r11-home.jpg), Pro [preview](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51556576065/round-1/pro/012-r10b-large.jpg) [large](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-4/pro/016-r10-on-screen.jpg) |
 | 11 | Spotlight | **Holds, for the first time on a simulator.** Under the heading "Artificial Minds" both lists hold "Who Killed Aldous Finch? A Transformer Explainer". It stands below three websites, so a reviewer has to scroll. The keyboard covers it in the pictures, and I read it in the screen's own list of elements. I did not tap it, because a missed tap there opens a website. | SE [list](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-4/se/021-r11-results.jpg) [elements](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-4/se/021-r11-results.txt), Pro [list](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-4/pro/021-r11-results.jpg) [elements](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-4/pro/021-r11-results.txt) |
+
+### The empty widget on iPhone SE
+
+I put the small widget on two iPhone SE and one iPhone 17 Pro, twice each, waited half a minute at each look, opened the app and looked again. On both iPhone SE it stayed empty every time. On the iPhone 17 Pro it showed the picture every time: [there](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51563140278/round-1/proa/017-on-after-a.jpg).
+
+Then I read what iOS writes down when it draws a widget. On both iPhone SE it says for the small size: `imageTooLarge(size: (560.0, 700.0), maximumSize: (642.4, 584.0))`, then "Reload failed". On the iPhone 17 Pro there is no such line. [The lines of one phone](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51563140278/round-1/sea/widgetlog-placed-a.txt).
+
+- **The limit depends on the phone.** On the iPhone SE it is 375,161 pixels for the small widget. The app cuts each picture to 700 pixels on its longer side, so a picture of 4 by 5 comes to 392,000.
+- **35 of the 99 pictures are over the limit.** I counted that in the files that ship with the app. Yesterday's picture had 300,000 pixels, and that is why the fourth walk saw it.
+- **One refused picture takes the whole week with it.** The widget gives iOS seven days in one piece, and iOS refuses the piece. Only 2 of the 99 days start a week without such a picture. The refusal is in the log. That it counts for every later day of the week is my reading of it.
+- **Why the app's own tests miss it.** They draw the widget's view inside the app (`WidgetPreview.swift`), and iOS checks no size there.
+- **After the cure** a test can hold it: no picture that the widget hands over may have more than 375,161 pixels.
+
+The medium and large sizes on iPhone SE and the small one on two iPads are being looked at now.
