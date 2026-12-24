@@ -1,2 +1,0 @@
-# run 4, the one test that changed
-ipad-read | plain | iPad Pro 13-inch (M5) | IconMotionTests/testReadOnHomeMovesItsPointAndOpensAtOnce
