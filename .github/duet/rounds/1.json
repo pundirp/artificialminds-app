@@ -2,14 +2,14 @@
 "sea": [
 {
 "do": "launch",
-"name": "w-open",
+"name": "w",
 "args": [],
 "settle": 2.5
 },
 {
 "do": "shot",
-"name": "w-first",
-"settle": 8
+"name": "w1",
+"settle": 5
 },
 {
 "do": "root",
@@ -19,7 +19,7 @@
 },
 {
 "do": "home",
-"name": "r10b-home-a",
+"name": "r10b-home-medium",
 "settle": 2,
 "shot": false
 },
@@ -28,7 +28,7 @@
 "x": 0.5,
 "y": 0.62,
 "seconds": 2.2,
-"name": "r10b-held-a",
+"name": "r10b-held-medium",
 "settle": 1.5,
 "dump": true,
 "in": "springboard",
@@ -36,7 +36,7 @@
 },
 {
 "do": "tap",
-"name": "r10b-edit-a",
+"name": "r10b-edit-medium",
 "label": "Edit",
 "type": "button",
 "wait": 3,
@@ -46,7 +46,7 @@
 },
 {
 "do": "shot",
-"name": "r10b-edit-menu-a",
+"name": "r10b-edit-menu-medium",
 "settle": 0.3,
 "dump": true,
 "in": "springboard",
@@ -54,7 +54,7 @@
 },
 {
 "do": "tap",
-"name": "r10b-add-a",
+"name": "r10b-add-medium",
 "label": "Add Widget",
 "type": "button",
 "wait": 3,
@@ -64,7 +64,7 @@
 },
 {
 "do": "shot",
-"name": "r10b-gallery-a",
+"name": "r10b-gallery-medium",
 "settle": 0.3,
 "dump": true,
 "in": "springboard",
@@ -72,7 +72,7 @@
 },
 {
 "do": "tap",
-"name": "r10b-field-a",
+"name": "r10b-field-medium",
 "type": "search",
 "wait": 4,
 "settle": 1.5,
@@ -82,14 +82,14 @@
 {
 "do": "type",
 "text": "Artificial",
-"name": "r10b-typed-a",
+"name": "r10b-typed-medium",
 "settle": 2.5,
 "in": "springboard",
 "shot": false
 },
 {
 "do": "shot",
-"name": "r10b-found-a",
+"name": "r10b-found-medium",
 "settle": 0.3,
 "dump": true,
 "in": "springboard",
@@ -97,7 +97,7 @@
 },
 {
 "do": "tap",
-"name": "r10b-ours-a",
+"name": "r10b-ours-medium",
 "has": "Artificial Minds",
 "wait": 4,
 "settle": 3,
@@ -106,55 +106,29 @@
 },
 {
 "do": "shot",
-"name": "r10b-wait-0-a",
+"name": "r10b-wait-0-medium",
 "settle": 3
 },
 {
-"do": "shot",
-"name": "r10b-wait-1-a",
-"settle": 3
+"do": "drag",
+"x1": 0.8,
+"y1": 0.5,
+"x2": 0.2,
+"y2": 0.5,
+"seconds": 0.25,
+"hold": 0,
+"name": "next0-medium",
+"settle": 4,
+"in": "springboard"
 },
 {
 "do": "shot",
-"name": "r10b-wait-2-a",
-"settle": 3
-},
-{
-"do": "shot",
-"name": "r10b-wait-3-a",
-"settle": 3
-},
-{
-"do": "shot",
-"name": "wm-a-0",
+"name": "size-medium",
 "settle": 6
-},
-{
-"do": "shot",
-"name": "wm-a-1",
-"settle": 6
-},
-{
-"do": "shot",
-"name": "wm-a-2",
-"settle": 6
-},
-{
-"do": "host",
-"what": "widgetlog",
-"to": "preview-a",
-"name": "log-p-a",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "shot",
-"name": "after-a",
-"settle": 8
 },
 {
 "do": "tap",
-"name": "placed-a",
+"name": "placed-medium",
 "has": "Add Widget",
 "type": "button",
 "wait": 3,
@@ -163,255 +137,44 @@
 },
 {
 "do": "home",
-"name": "h-a",
+"name": "h-medium",
 "settle": 3
 },
 {
 "do": "shot",
-"name": "on-a-0",
-"settle": 5
+"name": "on-medium",
+"settle": 8
 },
 {
 "do": "shot",
-"name": "on-a-1",
-"settle": 5
-},
-{
-"do": "shot",
-"name": "on-a-2",
-"settle": 5
+"name": "on2-medium",
+"settle": 8
 },
 {
 "do": "host",
 "what": "widgetlog",
-"to": "placed-a",
-"name": "log-o-a",
+"to": "w-medium",
+"name": "log-medium",
 "settle": 1.5,
 "shot": false
 },
 {
 "do": "shot",
-"name": "on-after-a",
-"settle": 8
-},
-{
-"do": "launch",
-"name": "w-again",
-"args": [],
-"settle": 2.5
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "g",
-"label": "Gallery",
-"type": "button",
-"settle": 1.5
-},
-{
-"do": "shot",
-"name": "w-g",
+"name": "on3-medium",
 "settle": 6
-},
-{
-"do": "home",
-"name": "home2",
-"settle": 5
-},
-{
-"do": "home",
-"name": "r10b-home-b",
-"settle": 2,
-"shot": false
-},
-{
-"do": "pressxy",
-"x": 0.5,
-"y": 0.62,
-"seconds": 2.2,
-"name": "r10b-held-b",
-"settle": 1.5,
-"dump": true,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "tap",
-"name": "r10b-edit-b",
-"label": "Edit",
-"type": "button",
-"wait": 3,
-"settle": 1.5,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "shot",
-"name": "r10b-edit-menu-b",
-"settle": 0.3,
-"dump": true,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "tap",
-"name": "r10b-add-b",
-"label": "Add Widget",
-"type": "button",
-"wait": 3,
-"settle": 3,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "shot",
-"name": "r10b-gallery-b",
-"settle": 0.3,
-"dump": true,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "tap",
-"name": "r10b-field-b",
-"type": "search",
-"wait": 4,
-"settle": 1.5,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "type",
-"text": "Artificial",
-"name": "r10b-typed-b",
-"settle": 2.5,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "shot",
-"name": "r10b-found-b",
-"settle": 0.3,
-"dump": true,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "tap",
-"name": "r10b-ours-b",
-"has": "Artificial Minds",
-"wait": 4,
-"settle": 3,
-"in": "springboard",
-"shot": true
-},
-{
-"do": "shot",
-"name": "r10b-wait-0-b",
-"settle": 3
-},
-{
-"do": "shot",
-"name": "r10b-wait-1-b",
-"settle": 3
-},
-{
-"do": "shot",
-"name": "r10b-wait-2-b",
-"settle": 3
-},
-{
-"do": "shot",
-"name": "r10b-wait-3-b",
-"settle": 3
-},
-{
-"do": "shot",
-"name": "wm-b-0",
-"settle": 6
-},
-{
-"do": "shot",
-"name": "wm-b-1",
-"settle": 6
-},
-{
-"do": "shot",
-"name": "wm-b-2",
-"settle": 6
-},
-{
-"do": "host",
-"what": "widgetlog",
-"to": "preview-b",
-"name": "log-p-b",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "shot",
-"name": "after-b",
-"settle": 8
-},
-{
-"do": "tap",
-"name": "placed-b",
-"has": "Add Widget",
-"type": "button",
-"wait": 3,
-"settle": 4,
-"in": "springboard"
-},
-{
-"do": "home",
-"name": "h-b",
-"settle": 3
-},
-{
-"do": "shot",
-"name": "on-b-0",
-"settle": 5
-},
-{
-"do": "shot",
-"name": "on-b-1",
-"settle": 5
-},
-{
-"do": "shot",
-"name": "on-b-2",
-"settle": 5
-},
-{
-"do": "host",
-"what": "widgetlog",
-"to": "placed-b",
-"name": "log-o-b",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "shot",
-"name": "on-after-b",
-"settle": 8
 }
 ],
 "seb": [
 {
 "do": "launch",
-"name": "w-open",
+"name": "w",
 "args": [],
 "settle": 2.5
 },
 {
 "do": "shot",
-"name": "w-first",
-"settle": 8
+"name": "w1",
+"settle": 5
 },
 {
 "do": "root",
@@ -421,7 +184,7 @@
 },
 {
 "do": "home",
-"name": "r10b-home-a",
+"name": "r10b-home-large",
 "settle": 2,
 "shot": false
 },
@@ -430,7 +193,7 @@
 "x": 0.5,
 "y": 0.62,
 "seconds": 2.2,
-"name": "r10b-held-a",
+"name": "r10b-held-large",
 "settle": 1.5,
 "dump": true,
 "in": "springboard",
@@ -438,7 +201,7 @@
 },
 {
 "do": "tap",
-"name": "r10b-edit-a",
+"name": "r10b-edit-large",
 "label": "Edit",
 "type": "button",
 "wait": 3,
@@ -448,7 +211,7 @@
 },
 {
 "do": "shot",
-"name": "r10b-edit-menu-a",
+"name": "r10b-edit-menu-large",
 "settle": 0.3,
 "dump": true,
 "in": "springboard",
@@ -456,7 +219,7 @@
 },
 {
 "do": "tap",
-"name": "r10b-add-a",
+"name": "r10b-add-large",
 "label": "Add Widget",
 "type": "button",
 "wait": 3,
@@ -466,7 +229,7 @@
 },
 {
 "do": "shot",
-"name": "r10b-gallery-a",
+"name": "r10b-gallery-large",
 "settle": 0.3,
 "dump": true,
 "in": "springboard",
@@ -474,7 +237,7 @@
 },
 {
 "do": "tap",
-"name": "r10b-field-a",
+"name": "r10b-field-large",
 "type": "search",
 "wait": 4,
 "settle": 1.5,
@@ -484,14 +247,14 @@
 {
 "do": "type",
 "text": "Artificial",
-"name": "r10b-typed-a",
+"name": "r10b-typed-large",
 "settle": 2.5,
 "in": "springboard",
 "shot": false
 },
 {
 "do": "shot",
-"name": "r10b-found-a",
+"name": "r10b-found-large",
 "settle": 0.3,
 "dump": true,
 "in": "springboard",
@@ -499,7 +262,7 @@
 },
 {
 "do": "tap",
-"name": "r10b-ours-a",
+"name": "r10b-ours-large",
 "has": "Artificial Minds",
 "wait": 4,
 "settle": 3,
@@ -508,55 +271,41 @@
 },
 {
 "do": "shot",
-"name": "r10b-wait-0-a",
+"name": "r10b-wait-0-large",
 "settle": 3
 },
 {
-"do": "shot",
-"name": "r10b-wait-1-a",
-"settle": 3
+"do": "drag",
+"x1": 0.8,
+"y1": 0.5,
+"x2": 0.2,
+"y2": 0.5,
+"seconds": 0.25,
+"hold": 0,
+"name": "next0-large",
+"settle": 4,
+"in": "springboard"
+},
+{
+"do": "drag",
+"x1": 0.8,
+"y1": 0.5,
+"x2": 0.2,
+"y2": 0.5,
+"seconds": 0.25,
+"hold": 0,
+"name": "next1-large",
+"settle": 4,
+"in": "springboard"
 },
 {
 "do": "shot",
-"name": "r10b-wait-2-a",
-"settle": 3
-},
-{
-"do": "shot",
-"name": "r10b-wait-3-a",
-"settle": 3
-},
-{
-"do": "shot",
-"name": "wm-a-0",
+"name": "size-large",
 "settle": 6
-},
-{
-"do": "shot",
-"name": "wm-a-1",
-"settle": 6
-},
-{
-"do": "shot",
-"name": "wm-a-2",
-"settle": 6
-},
-{
-"do": "host",
-"what": "widgetlog",
-"to": "preview-a",
-"name": "log-p-a",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "shot",
-"name": "after-a",
-"settle": 8
 },
 {
 "do": "tap",
-"name": "placed-a",
+"name": "placed-large",
 "has": "Add Widget",
 "type": "button",
 "wait": 3,
@@ -565,255 +314,44 @@
 },
 {
 "do": "home",
-"name": "h-a",
+"name": "h-large",
 "settle": 3
 },
 {
 "do": "shot",
-"name": "on-a-0",
-"settle": 5
+"name": "on-large",
+"settle": 8
 },
 {
 "do": "shot",
-"name": "on-a-1",
-"settle": 5
-},
-{
-"do": "shot",
-"name": "on-a-2",
-"settle": 5
+"name": "on2-large",
+"settle": 8
 },
 {
 "do": "host",
 "what": "widgetlog",
-"to": "placed-a",
-"name": "log-o-a",
+"to": "w-large",
+"name": "log-large",
 "settle": 1.5,
 "shot": false
 },
 {
 "do": "shot",
-"name": "on-after-a",
-"settle": 8
-},
-{
-"do": "launch",
-"name": "w-again",
-"args": [],
-"settle": 2.5
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "g",
-"label": "Gallery",
-"type": "button",
-"settle": 1.5
-},
-{
-"do": "shot",
-"name": "w-g",
+"name": "on3-large",
 "settle": 6
-},
-{
-"do": "home",
-"name": "home2",
-"settle": 5
-},
-{
-"do": "home",
-"name": "r10b-home-b",
-"settle": 2,
-"shot": false
-},
-{
-"do": "pressxy",
-"x": 0.5,
-"y": 0.62,
-"seconds": 2.2,
-"name": "r10b-held-b",
-"settle": 1.5,
-"dump": true,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "tap",
-"name": "r10b-edit-b",
-"label": "Edit",
-"type": "button",
-"wait": 3,
-"settle": 1.5,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "shot",
-"name": "r10b-edit-menu-b",
-"settle": 0.3,
-"dump": true,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "tap",
-"name": "r10b-add-b",
-"label": "Add Widget",
-"type": "button",
-"wait": 3,
-"settle": 3,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "shot",
-"name": "r10b-gallery-b",
-"settle": 0.3,
-"dump": true,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "tap",
-"name": "r10b-field-b",
-"type": "search",
-"wait": 4,
-"settle": 1.5,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "type",
-"text": "Artificial",
-"name": "r10b-typed-b",
-"settle": 2.5,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "shot",
-"name": "r10b-found-b",
-"settle": 0.3,
-"dump": true,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "tap",
-"name": "r10b-ours-b",
-"has": "Artificial Minds",
-"wait": 4,
-"settle": 3,
-"in": "springboard",
-"shot": true
-},
-{
-"do": "shot",
-"name": "r10b-wait-0-b",
-"settle": 3
-},
-{
-"do": "shot",
-"name": "r10b-wait-1-b",
-"settle": 3
-},
-{
-"do": "shot",
-"name": "r10b-wait-2-b",
-"settle": 3
-},
-{
-"do": "shot",
-"name": "r10b-wait-3-b",
-"settle": 3
-},
-{
-"do": "shot",
-"name": "wm-b-0",
-"settle": 6
-},
-{
-"do": "shot",
-"name": "wm-b-1",
-"settle": 6
-},
-{
-"do": "shot",
-"name": "wm-b-2",
-"settle": 6
-},
-{
-"do": "host",
-"what": "widgetlog",
-"to": "preview-b",
-"name": "log-p-b",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "shot",
-"name": "after-b",
-"settle": 8
-},
-{
-"do": "tap",
-"name": "placed-b",
-"has": "Add Widget",
-"type": "button",
-"wait": 3,
-"settle": 4,
-"in": "springboard"
-},
-{
-"do": "home",
-"name": "h-b",
-"settle": 3
-},
-{
-"do": "shot",
-"name": "on-b-0",
-"settle": 5
-},
-{
-"do": "shot",
-"name": "on-b-1",
-"settle": 5
-},
-{
-"do": "shot",
-"name": "on-b-2",
-"settle": 5
-},
-{
-"do": "host",
-"what": "widgetlog",
-"to": "placed-b",
-"name": "log-o-b",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "shot",
-"name": "on-after-b",
-"settle": 8
 }
 ],
-"proa": [
+"mini": [
 {
 "do": "launch",
-"name": "w-open",
+"name": "w",
 "args": [],
 "settle": 2.5
 },
 {
 "do": "shot",
-"name": "w-first",
-"settle": 8
+"name": "w1",
+"settle": 5
 },
 {
 "do": "root",
@@ -823,7 +361,7 @@
 },
 {
 "do": "home",
-"name": "r10b-home-a",
+"name": "r10b-home-mini",
 "settle": 2,
 "shot": false
 },
@@ -832,7 +370,7 @@
 "x": 0.5,
 "y": 0.62,
 "seconds": 2.2,
-"name": "r10b-held-a",
+"name": "r10b-held-mini",
 "settle": 1.5,
 "dump": true,
 "in": "springboard",
@@ -840,7 +378,7 @@
 },
 {
 "do": "tap",
-"name": "r10b-edit-a",
+"name": "r10b-edit-mini",
 "label": "Edit",
 "type": "button",
 "wait": 3,
@@ -850,7 +388,7 @@
 },
 {
 "do": "shot",
-"name": "r10b-edit-menu-a",
+"name": "r10b-edit-menu-mini",
 "settle": 0.3,
 "dump": true,
 "in": "springboard",
@@ -858,7 +396,7 @@
 },
 {
 "do": "tap",
-"name": "r10b-add-a",
+"name": "r10b-add-mini",
 "label": "Add Widget",
 "type": "button",
 "wait": 3,
@@ -868,7 +406,7 @@
 },
 {
 "do": "shot",
-"name": "r10b-gallery-a",
+"name": "r10b-gallery-mini",
 "settle": 0.3,
 "dump": true,
 "in": "springboard",
@@ -876,7 +414,7 @@
 },
 {
 "do": "tap",
-"name": "r10b-field-a",
+"name": "r10b-field-mini",
 "type": "search",
 "wait": 4,
 "settle": 1.5,
@@ -886,14 +424,14 @@
 {
 "do": "type",
 "text": "Artificial",
-"name": "r10b-typed-a",
+"name": "r10b-typed-mini",
 "settle": 2.5,
 "in": "springboard",
 "shot": false
 },
 {
 "do": "shot",
-"name": "r10b-found-a",
+"name": "r10b-found-mini",
 "settle": 0.3,
 "dump": true,
 "in": "springboard",
@@ -901,7 +439,7 @@
 },
 {
 "do": "tap",
-"name": "r10b-ours-a",
+"name": "r10b-ours-mini",
 "has": "Artificial Minds",
 "wait": 4,
 "settle": 3,
@@ -910,55 +448,17 @@
 },
 {
 "do": "shot",
-"name": "r10b-wait-0-a",
+"name": "r10b-wait-0-mini",
 "settle": 3
 },
 {
 "do": "shot",
-"name": "r10b-wait-1-a",
-"settle": 3
-},
-{
-"do": "shot",
-"name": "r10b-wait-2-a",
-"settle": 3
-},
-{
-"do": "shot",
-"name": "r10b-wait-3-a",
-"settle": 3
-},
-{
-"do": "shot",
-"name": "wm-a-0",
+"name": "size-mini",
 "settle": 6
-},
-{
-"do": "shot",
-"name": "wm-a-1",
-"settle": 6
-},
-{
-"do": "shot",
-"name": "wm-a-2",
-"settle": 6
-},
-{
-"do": "host",
-"what": "widgetlog",
-"to": "preview-a",
-"name": "log-p-a",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "shot",
-"name": "after-a",
-"settle": 8
 },
 {
 "do": "tap",
-"name": "placed-a",
+"name": "placed-mini",
 "has": "Add Widget",
 "type": "button",
 "wait": 3,
@@ -967,42 +467,44 @@
 },
 {
 "do": "home",
-"name": "h-a",
+"name": "h-mini",
 "settle": 3
 },
 {
 "do": "shot",
-"name": "on-a-0",
-"settle": 5
+"name": "on-mini",
+"settle": 8
 },
 {
 "do": "shot",
-"name": "on-a-1",
-"settle": 5
-},
-{
-"do": "shot",
-"name": "on-a-2",
-"settle": 5
+"name": "on2-mini",
+"settle": 8
 },
 {
 "do": "host",
 "what": "widgetlog",
-"to": "placed-a",
-"name": "log-o-a",
+"to": "w-mini",
+"name": "log-mini",
 "settle": 1.5,
 "shot": false
 },
 {
 "do": "shot",
-"name": "on-after-a",
-"settle": 8
-},
+"name": "on3-mini",
+"settle": 6
+}
+],
+"ipad": [
 {
 "do": "launch",
-"name": "w-again",
+"name": "w",
 "args": [],
 "settle": 2.5
+},
+{
+"do": "shot",
+"name": "w1",
+"settle": 5
 },
 {
 "do": "root",
@@ -1011,25 +513,8 @@
 "settle": 0.8
 },
 {
-"do": "tap",
-"name": "g",
-"label": "Gallery",
-"type": "button",
-"settle": 1.5
-},
-{
-"do": "shot",
-"name": "w-g",
-"settle": 6
-},
-{
 "do": "home",
-"name": "home2",
-"settle": 5
-},
-{
-"do": "home",
-"name": "r10b-home-b",
+"name": "r10b-home-ipad",
 "settle": 2,
 "shot": false
 },
@@ -1038,7 +523,7 @@
 "x": 0.5,
 "y": 0.62,
 "seconds": 2.2,
-"name": "r10b-held-b",
+"name": "r10b-held-ipad",
 "settle": 1.5,
 "dump": true,
 "in": "springboard",
@@ -1046,7 +531,7 @@
 },
 {
 "do": "tap",
-"name": "r10b-edit-b",
+"name": "r10b-edit-ipad",
 "label": "Edit",
 "type": "button",
 "wait": 3,
@@ -1056,7 +541,7 @@
 },
 {
 "do": "shot",
-"name": "r10b-edit-menu-b",
+"name": "r10b-edit-menu-ipad",
 "settle": 0.3,
 "dump": true,
 "in": "springboard",
@@ -1064,7 +549,7 @@
 },
 {
 "do": "tap",
-"name": "r10b-add-b",
+"name": "r10b-add-ipad",
 "label": "Add Widget",
 "type": "button",
 "wait": 3,
@@ -1074,7 +559,7 @@
 },
 {
 "do": "shot",
-"name": "r10b-gallery-b",
+"name": "r10b-gallery-ipad",
 "settle": 0.3,
 "dump": true,
 "in": "springboard",
@@ -1082,7 +567,7 @@
 },
 {
 "do": "tap",
-"name": "r10b-field-b",
+"name": "r10b-field-ipad",
 "type": "search",
 "wait": 4,
 "settle": 1.5,
@@ -1092,14 +577,14 @@
 {
 "do": "type",
 "text": "Artificial",
-"name": "r10b-typed-b",
+"name": "r10b-typed-ipad",
 "settle": 2.5,
 "in": "springboard",
 "shot": false
 },
 {
 "do": "shot",
-"name": "r10b-found-b",
+"name": "r10b-found-ipad",
 "settle": 0.3,
 "dump": true,
 "in": "springboard",
@@ -1107,7 +592,7 @@
 },
 {
 "do": "tap",
-"name": "r10b-ours-b",
+"name": "r10b-ours-ipad",
 "has": "Artificial Minds",
 "wait": 4,
 "settle": 3,
@@ -1116,55 +601,17 @@
 },
 {
 "do": "shot",
-"name": "r10b-wait-0-b",
+"name": "r10b-wait-0-ipad",
 "settle": 3
 },
 {
 "do": "shot",
-"name": "r10b-wait-1-b",
-"settle": 3
-},
-{
-"do": "shot",
-"name": "r10b-wait-2-b",
-"settle": 3
-},
-{
-"do": "shot",
-"name": "r10b-wait-3-b",
-"settle": 3
-},
-{
-"do": "shot",
-"name": "wm-b-0",
+"name": "size-ipad",
 "settle": 6
-},
-{
-"do": "shot",
-"name": "wm-b-1",
-"settle": 6
-},
-{
-"do": "shot",
-"name": "wm-b-2",
-"settle": 6
-},
-{
-"do": "host",
-"what": "widgetlog",
-"to": "preview-b",
-"name": "log-p-b",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "shot",
-"name": "after-b",
-"settle": 8
 },
 {
 "do": "tap",
-"name": "placed-b",
+"name": "placed-ipad",
 "has": "Add Widget",
 "type": "button",
 "wait": 3,
@@ -1173,36 +620,31 @@
 },
 {
 "do": "home",
-"name": "h-b",
+"name": "h-ipad",
 "settle": 3
 },
 {
 "do": "shot",
-"name": "on-b-0",
-"settle": 5
+"name": "on-ipad",
+"settle": 8
 },
 {
 "do": "shot",
-"name": "on-b-1",
-"settle": 5
-},
-{
-"do": "shot",
-"name": "on-b-2",
-"settle": 5
+"name": "on2-ipad",
+"settle": 8
 },
 {
 "do": "host",
 "what": "widgetlog",
-"to": "placed-b",
-"name": "log-o-b",
+"to": "w-ipad",
+"name": "log-ipad",
 "settle": 1.5,
 "shot": false
 },
 {
 "do": "shot",
-"name": "on-after-b",
-"settle": 8
+"name": "on3-ipad",
+"settle": 6
 }
 ]
 }
