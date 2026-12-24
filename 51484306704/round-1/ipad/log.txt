@@ -1,0 +1,27 @@
+001 launch [open] 4431 ms: launched with []
+001 root [root] 179 ms: at the tabs after 0 taps
+001 tap [m] 2024 ms: tap 'Menu' id= [984,98 44x44]
+002 tap [st] 2081 ms: tap 'Settings' id=menu-settings [694,370 44x44]
+003 tap [privacy-top] 2385 ms: tapped after a scroll by the test: 'Privacy policy' id= [248,1031 536x52]
+007 walk [privacy] 8535 ms: stopped at 4 screens, the end not reached
+007 root [root] 3190 ms: at the tabs after 2 taps
+007 root [root] 168 ms: at the tabs after 0 taps
+007 tap [menu] 1808 ms: tap 'Menu' id= [984,98 44x44]
+007 until [menu-to-2a] 716 ms: in sight after 0 swipes: '2, Can Artificial Minds Feel? Search Me.' id=tile-2a [430,422 172x172]
+008 tap [feel-f-open] 1956 ms: tap '2, Can Artificial Minds Feel? Search Me.' id=tile-2a [430,422 172x172]
+036 walk [feel-f] 68546 ms: end after 27 screens
+036 root [root] 4640 ms: at the tabs after 2 taps
+036 tap [menu] 1736 ms: tap 'Menu' id= [984,98 44x44]
+036 until [menu-to-2b] 637 ms: in sight after 0 swipes: '3, Artificial Minds and the Law' id=tile-2b [618,422 172x172]
+037 tap [law-f-open] 1860 ms: tap '3, Artificial Minds and the Law' id=tile-2b [618,422 172x172]
+075 walk [law-f] 146706 ms: end after 37 screens
+075 root [root] 8813 ms: at the tabs after 2 taps
+075 tap [menu] 1769 ms: tap 'Menu' id= [984,98 44x44]
+075 until [menu-to-3] 638 ms: in sight after 0 swipes: '4, Who Learns Faster, a Toddler or a Chatbot?' id=tile-3 [242,610 172x191]
+076 tap [toddler-f-open] 1860 ms: tap '4, Who Learns Faster, a Toddler or a Chatbot?' id=tile-3 [242,610 172x191]
+114 walk [toddler-f] 107525 ms: end after 37 screens
+114 root [root] 6134 ms: at the tabs after 2 taps
+114 tap [menu] 1755 ms: tap 'Menu' id= [984,98 44x44]
+114 until [menu-to-4] 677 ms: in sight after 0 swipes: '5, A Likely Story' id=tile-4 [430,610 172x191]
+115 tap [likely-f-open] 2016 ms: tap '5, A Likely Story' id=tile-4 [430,610 172x191]
+155 walk [likely-f] 130212 ms: end after 39 screens

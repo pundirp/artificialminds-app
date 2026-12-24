@@ -1,0 +1,21 @@
+001 launch [open] 4395 ms: launched with []
+001 root [root] 151 ms: at the tabs after 0 taps
+001 tap [menu] 1902 ms: tap 'Menu' id= [327,22 44x44]
+001 until [menu-to-4] 826 ms: in sight after 0 swipes: '5, A Likely Story' id=tile-4 [16,464 166x169]
+002 tap [likely-f-open] 1994 ms: tap '5, A Likely Story' id=tile-4 [16,464 166x169]
+078 walk [likely-f] 211767 ms: stopped at 75 screens, the end not reached
+078 root [root] 7322 ms: at the tabs after 1 taps
+078 tap [menu] 1723 ms: tap 'Menu' id= [327,22 44x44]
+078 until [menu-to-7] 3519 ms: in sight after 2 swipes: '9, The AI-Future Canon' id=tile-7 [16,310 166x169]
+079 tap [canon-f-open] 1842 ms: tap '9, The AI-Future Canon' id=tile-7 [16,246 166x169]
+155 walk [canon-f] 146251 ms: stopped at 75 screens, the end not reached
+155 root [root] 3662 ms: at the tabs after 1 taps
+155 tap [menu] 1650 ms: tap 'Menu' id= [327,22 44x44]
+155 until [menu-to-3] 561 ms: in sight after 0 swipes: '4, Who Learns Faster, a Toddler or a Chatbot?' id=tile-3 [193,264 166x188]
+156 tap [toddler-f-open] 1811 ms: tap '4, Who Learns Faster, a Toddler or a Chatbot?' id=tile-3 [193,264 166x188]
+232 walk [toddler-f] 216348 ms: stopped at 75 screens, the end not reached
+232 root [root] 9026 ms: at the tabs after 1 taps
+232 tap [menu] 3630 ms: tap 'Menu' id= [327,22 44x44]
+232 until [menu-to-6a] 8773 ms: in sight after 1 swipes: '7, Who Killed Aldous Finch? A Transformer Explainer' id=tile-6a [16,343 166x207]
+233 tap [finch-f-open] 4379 ms: tap '7, Who Killed Aldous Finch? A Transformer Explainer' id=tile-6a [16,316 166x207]
+292 walk [finch-f] 139927 ms: end after 58 screens

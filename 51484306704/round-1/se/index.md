@@ -1,0 +1,324 @@
+# Run 51484306704, round-1, se
+
+App: h10, h12 (091f62b) and h13 (699fdf4) on main 52eec05. Each picture's name is its step's name in the list below.
+
+## Steps and what the walker did
+
+```
+001 launch [open] 4395 ms: launched with []
+001 root [root] 151 ms: at the tabs after 0 taps
+001 tap [menu] 1902 ms: tap 'Menu' id= [327,22 44x44]
+001 until [menu-to-4] 826 ms: in sight after 0 swipes: '5, A Likely Story' id=tile-4 [16,464 166x169]
+002 tap [likely-f-open] 1994 ms: tap '5, A Likely Story' id=tile-4 [16,464 166x169]
+078 walk [likely-f] 211767 ms: stopped at 75 screens, the end not reached
+078 root [root] 7322 ms: at the tabs after 1 taps
+078 tap [menu] 1723 ms: tap 'Menu' id= [327,22 44x44]
+078 until [menu-to-7] 3519 ms: in sight after 2 swipes: '9, The AI-Future Canon' id=tile-7 [16,310 166x169]
+079 tap [canon-f-open] 1842 ms: tap '9, The AI-Future Canon' id=tile-7 [16,246 166x169]
+155 walk [canon-f] 146251 ms: stopped at 75 screens, the end not reached
+155 root [root] 3662 ms: at the tabs after 1 taps
+155 tap [menu] 1650 ms: tap 'Menu' id= [327,22 44x44]
+155 until [menu-to-3] 561 ms: in sight after 0 swipes: '4, Who Learns Faster, a Toddler or a Chatbot?' id=tile-3 [193,264 166x188]
+156 tap [toddler-f-open] 1811 ms: tap '4, Who Learns Faster, a Toddler or a Chatbot?' id=tile-3 [193,264 166x188]
+232 walk [toddler-f] 216348 ms: stopped at 75 screens, the end not reached
+232 root [root] 9026 ms: at the tabs after 1 taps
+232 tap [menu] 3630 ms: tap 'Menu' id= [327,22 44x44]
+232 until [menu-to-6a] 8773 ms: in sight after 1 swipes: '7, Who Killed Aldous Finch? A Transformer Explainer' id=tile-6a [16,343 166x207]
+233 tap [finch-f-open] 4379 ms: tap '7, Who Killed Aldous Finch? A Transformer Explainer' id=tile-6a [16,316 166x207]
+292 walk [finch-f] 139927 ms: end after 58 screens
+```
+
+## Pictures
+
+- 001-open.jpg
+- 002-likely-f-open.jpg
+- 003-likely-f-000.jpg
+- 004-likely-f-001.jpg
+- 005-likely-f-002.jpg
+- 006-likely-f-003.jpg
+- 007-likely-f-004.jpg
+- 008-likely-f-005.jpg
+- 009-likely-f-006.jpg
+- 010-likely-f-007.jpg
+- 011-likely-f-008.jpg
+- 012-likely-f-009.jpg
+- 013-likely-f-010.jpg
+- 014-likely-f-011.jpg
+- 015-likely-f-012.jpg
+- 016-likely-f-013.jpg
+- 017-likely-f-014.jpg
+- 018-likely-f-015.jpg
+- 019-likely-f-016.jpg
+- 020-likely-f-017.jpg
+- 021-likely-f-018.jpg
+- 022-likely-f-019.jpg
+- 023-likely-f-020.jpg
+- 024-likely-f-021.jpg
+- 025-likely-f-022.jpg
+- 026-likely-f-023.jpg
+- 027-likely-f-024.jpg
+- 028-likely-f-025.jpg
+- 029-likely-f-026.jpg
+- 030-likely-f-027.jpg
+- 031-likely-f-028.jpg
+- 032-likely-f-029.jpg
+- 033-likely-f-030.jpg
+- 034-likely-f-031.jpg
+- 035-likely-f-032.jpg
+- 036-likely-f-033.jpg
+- 037-likely-f-034.jpg
+- 038-likely-f-035.jpg
+- 039-likely-f-036.jpg
+- 040-likely-f-037.jpg
+- 041-likely-f-038.jpg
+- 042-likely-f-039.jpg
+- 043-likely-f-040.jpg
+- 044-likely-f-041.jpg
+- 045-likely-f-042.jpg
+- 046-likely-f-043.jpg
+- 047-likely-f-044.jpg
+- 048-likely-f-045.jpg
+- 049-likely-f-046.jpg
+- 050-likely-f-047.jpg
+- 051-likely-f-048.jpg
+- 052-likely-f-049.jpg
+- 053-likely-f-050.jpg
+- 054-likely-f-051.jpg
+- 055-likely-f-052.jpg
+- 056-likely-f-053.jpg
+- 057-likely-f-054.jpg
+- 058-likely-f-055.jpg
+- 059-likely-f-056.jpg
+- 060-likely-f-057.jpg
+- 061-likely-f-058.jpg
+- 062-likely-f-059.jpg
+- 063-likely-f-060.jpg
+- 064-likely-f-061.jpg
+- 065-likely-f-062.jpg
+- 066-likely-f-063.jpg
+- 067-likely-f-064.jpg
+- 068-likely-f-065.jpg
+- 069-likely-f-066.jpg
+- 070-likely-f-067.jpg
+- 071-likely-f-068.jpg
+- 072-likely-f-069.jpg
+- 073-likely-f-070.jpg
+- 074-likely-f-071.jpg
+- 075-likely-f-072.jpg
+- 076-likely-f-073.jpg
+- 077-likely-f-074.jpg
+- 078-likely-f-075.jpg
+- 079-canon-f-open.jpg
+- 080-canon-f-000.jpg
+- 081-canon-f-001.jpg
+- 082-canon-f-002.jpg
+- 083-canon-f-003.jpg
+- 084-canon-f-004.jpg
+- 085-canon-f-005.jpg
+- 086-canon-f-006.jpg
+- 087-canon-f-007.jpg
+- 088-canon-f-008.jpg
+- 089-canon-f-009.jpg
+- 090-canon-f-010.jpg
+- 091-canon-f-011.jpg
+- 092-canon-f-012.jpg
+- 093-canon-f-013.jpg
+- 094-canon-f-014.jpg
+- 095-canon-f-015.jpg
+- 096-canon-f-016.jpg
+- 097-canon-f-017.jpg
+- 098-canon-f-018.jpg
+- 099-canon-f-019.jpg
+- 100-canon-f-020.jpg
+- 101-canon-f-021.jpg
+- 102-canon-f-022.jpg
+- 103-canon-f-023.jpg
+- 104-canon-f-024.jpg
+- 105-canon-f-025.jpg
+- 106-canon-f-026.jpg
+- 107-canon-f-027.jpg
+- 108-canon-f-028.jpg
+- 109-canon-f-029.jpg
+- 110-canon-f-030.jpg
+- 111-canon-f-031.jpg
+- 112-canon-f-032.jpg
+- 113-canon-f-033.jpg
+- 114-canon-f-034.jpg
+- 115-canon-f-035.jpg
+- 116-canon-f-036.jpg
+- 117-canon-f-037.jpg
+- 118-canon-f-038.jpg
+- 119-canon-f-039.jpg
+- 120-canon-f-040.jpg
+- 121-canon-f-041.jpg
+- 122-canon-f-042.jpg
+- 123-canon-f-043.jpg
+- 124-canon-f-044.jpg
+- 125-canon-f-045.jpg
+- 126-canon-f-046.jpg
+- 127-canon-f-047.jpg
+- 128-canon-f-048.jpg
+- 129-canon-f-049.jpg
+- 130-canon-f-050.jpg
+- 131-canon-f-051.jpg
+- 132-canon-f-052.jpg
+- 133-canon-f-053.jpg
+- 134-canon-f-054.jpg
+- 135-canon-f-055.jpg
+- 136-canon-f-056.jpg
+- 137-canon-f-057.jpg
+- 138-canon-f-058.jpg
+- 139-canon-f-059.jpg
+- 140-canon-f-060.jpg
+- 141-canon-f-061.jpg
+- 142-canon-f-062.jpg
+- 143-canon-f-063.jpg
+- 144-canon-f-064.jpg
+- 145-canon-f-065.jpg
+- 146-canon-f-066.jpg
+- 147-canon-f-067.jpg
+- 148-canon-f-068.jpg
+- 149-canon-f-069.jpg
+- 150-canon-f-070.jpg
+- 151-canon-f-071.jpg
+- 152-canon-f-072.jpg
+- 153-canon-f-073.jpg
+- 154-canon-f-074.jpg
+- 155-canon-f-075.jpg
+- 156-toddler-f-open.jpg
+- 157-toddler-f-000.jpg
+- 158-toddler-f-001.jpg
+- 159-toddler-f-002.jpg
+- 160-toddler-f-003.jpg
+- 161-toddler-f-004.jpg
+- 162-toddler-f-005.jpg
+- 163-toddler-f-006.jpg
+- 164-toddler-f-007.jpg
+- 165-toddler-f-008.jpg
+- 166-toddler-f-009.jpg
+- 167-toddler-f-010.jpg
+- 168-toddler-f-011.jpg
+- 169-toddler-f-012.jpg
+- 170-toddler-f-013.jpg
+- 171-toddler-f-014.jpg
+- 172-toddler-f-015.jpg
+- 173-toddler-f-016.jpg
+- 174-toddler-f-017.jpg
+- 175-toddler-f-018.jpg
+- 176-toddler-f-019.jpg
+- 177-toddler-f-020.jpg
+- 178-toddler-f-021.jpg
+- 179-toddler-f-022.jpg
+- 180-toddler-f-023.jpg
+- 181-toddler-f-024.jpg
+- 182-toddler-f-025.jpg
+- 183-toddler-f-026.jpg
+- 184-toddler-f-027.jpg
+- 185-toddler-f-028.jpg
+- 186-toddler-f-029.jpg
+- 187-toddler-f-030.jpg
+- 188-toddler-f-031.jpg
+- 189-toddler-f-032.jpg
+- 190-toddler-f-033.jpg
+- 191-toddler-f-034.jpg
+- 192-toddler-f-035.jpg
+- 193-toddler-f-036.jpg
+- 194-toddler-f-037.jpg
+- 195-toddler-f-038.jpg
+- 196-toddler-f-039.jpg
+- 197-toddler-f-040.jpg
+- 198-toddler-f-041.jpg
+- 199-toddler-f-042.jpg
+- 200-toddler-f-043.jpg
+- 201-toddler-f-044.jpg
+- 202-toddler-f-045.jpg
+- 203-toddler-f-046.jpg
+- 204-toddler-f-047.jpg
+- 205-toddler-f-048.jpg
+- 206-toddler-f-049.jpg
+- 207-toddler-f-050.jpg
+- 208-toddler-f-051.jpg
+- 209-toddler-f-052.jpg
+- 210-toddler-f-053.jpg
+- 211-toddler-f-054.jpg
+- 212-toddler-f-055.jpg
+- 213-toddler-f-056.jpg
+- 214-toddler-f-057.jpg
+- 215-toddler-f-058.jpg
+- 216-toddler-f-059.jpg
+- 217-toddler-f-060.jpg
+- 218-toddler-f-061.jpg
+- 219-toddler-f-062.jpg
+- 220-toddler-f-063.jpg
+- 221-toddler-f-064.jpg
+- 222-toddler-f-065.jpg
+- 223-toddler-f-066.jpg
+- 224-toddler-f-067.jpg
+- 225-toddler-f-068.jpg
+- 226-toddler-f-069.jpg
+- 227-toddler-f-070.jpg
+- 228-toddler-f-071.jpg
+- 229-toddler-f-072.jpg
+- 230-toddler-f-073.jpg
+- 231-toddler-f-074.jpg
+- 232-toddler-f-075.jpg
+- 233-finch-f-open.jpg
+- 234-finch-f-000.jpg
+- 235-finch-f-001.jpg
+- 236-finch-f-002.jpg
+- 237-finch-f-003.jpg
+- 238-finch-f-004.jpg
+- 239-finch-f-005.jpg
+- 240-finch-f-006.jpg
+- 241-finch-f-007.jpg
+- 242-finch-f-008.jpg
+- 243-finch-f-009.jpg
+- 244-finch-f-010.jpg
+- 245-finch-f-011.jpg
+- 246-finch-f-012.jpg
+- 247-finch-f-013.jpg
+- 248-finch-f-014.jpg
+- 249-finch-f-015.jpg
+- 250-finch-f-016.jpg
+- 251-finch-f-017.jpg
+- 252-finch-f-018.jpg
+- 253-finch-f-019.jpg
+- 254-finch-f-020.jpg
+- 255-finch-f-021.jpg
+- 256-finch-f-022.jpg
+- 257-finch-f-023.jpg
+- 258-finch-f-024.jpg
+- 259-finch-f-025.jpg
+- 260-finch-f-026.jpg
+- 261-finch-f-027.jpg
+- 262-finch-f-028.jpg
+- 263-finch-f-029.jpg
+- 264-finch-f-030.jpg
+- 265-finch-f-031.jpg
+- 266-finch-f-032.jpg
+- 267-finch-f-033.jpg
+- 268-finch-f-034.jpg
+- 269-finch-f-035.jpg
+- 270-finch-f-036.jpg
+- 271-finch-f-037.jpg
+- 272-finch-f-038.jpg
+- 273-finch-f-039.jpg
+- 274-finch-f-040.jpg
+- 275-finch-f-041.jpg
+- 276-finch-f-042.jpg
+- 277-finch-f-043.jpg
+- 278-finch-f-044.jpg
+- 279-finch-f-045.jpg
+- 280-finch-f-046.jpg
+- 281-finch-f-047.jpg
+- 282-finch-f-048.jpg
+- 283-finch-f-049.jpg
+- 284-finch-f-050.jpg
+- 285-finch-f-051.jpg
+- 286-finch-f-052.jpg
+- 287-finch-f-053.jpg
+- 288-finch-f-054.jpg
+- 289-finch-f-055.jpg
+- 290-finch-f-056.jpg
+- 291-finch-f-057.jpg
+- 292-finch-f-058.jpg
