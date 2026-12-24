@@ -171,6 +171,7 @@ final class MenuScrollTests: XCTestCase {
                 let fling = k % 5 >= 2
                 for _ in 0..<12 where !(about.exists && about.isHittable && about.frame.maxY < foot) { drag(down ? 0.85 : 0.2, down ? 0.2 : 0.85, rest: fling ? 0.02 : 0.1, fling ? .fast : .slow, settle: 0) }
                 let f = about.frame
+                let g = about.frame; log("about \(k + 1) at \(f), then \(g), foot \(foot)")
                 app.windows.firstMatch.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.minX + 40, dy: f.midY)).tap()
             } else {
                 about.tap()
