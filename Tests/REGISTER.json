@@ -57,7 +57,7 @@
    "cwd": "AMCore",
    "classes_not": "Search",
    "limit_seconds": 280,
-   "expect_tests": 451,
+   "expect_tests": 466,
    "allowed_skips": {
     "DeepMutationStoreTests/testTheStoreIsExcludedFromBackup": "the backup exclusion exists on Apple's systems alone; the gate's row apple-store-no-backup runs it on macOS"
    },
@@ -1021,6 +1021,135 @@
    "kind": "screen",
    "tests": [
     "LargestTextTests/testNothingIsWiderThanTheScreen"
+   ]
+  },
+  {
+   "id": "icons-tabs-move-once",
+   "name": "A tapped tab moves its icon once and opens as soon as without, and nothing moves with Reduce Motion",
+   "area": "Icon motions",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "IconMotionTests/testATappedTabMovesItsIconAndOpensAtOnce"
+   ]
+  },
+  {
+   "id": "icons-menu-and-settings",
+   "name": "Load more, Settings, the way to Safari and the points in Settings move once and open as soon as without",
+   "area": "Icon motions",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "IconMotionTests/testTheMenuAndSettingsMoveTheirIconsAndOpenAtOnce"
+   ]
+  },
+  {
+   "id": "icons-reader",
+   "name": "Contents and the arrow back move once and act as soon as without, and the open article's card has a folded corner",
+   "area": "Icon motions",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "IconMotionTests/testTheReadersIconsMoveAndActAtOnce"
+   ]
+  },
+  {
+   "id": "icons-home-read",
+   "name": "The point beside Read on Home moves once and the essay opens as soon as without",
+   "area": "Icon motions",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "IconMotionTests/testReadOnHomeMovesItsPointAndOpensAtOnce"
+   ]
+  },
+  {
+   "id": "icons-viewer",
+   "name": "The picture viewer's arrows move once and turn the page as soon as without",
+   "area": "Icon motions",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "IconMotionTests/testTheViewersArrowsMoveAndTurnThePageAtOnce"
+   ]
+  },
+  {
+   "id": "icons-search-lens",
+   "name": "The lens in the search field looks left and right when the last result goes",
+   "area": "Icon motions",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "IconMotionTests/testTheLensLooksWhenTheLastResultGoes"
+   ]
+  },
+  {
+   "id": "icons-bar",
+   "name": "The drawn name, Search and Share in the bar move once and act as soon as without",
+   "area": "Icon motions",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "IconMotionTests/testTheBarsNameSearchAndShareMoveAndActAtOnce"
+   ]
+  },
+  {
+   "id": "icons-save",
+   "name": "A small picture falls into a tray as a save starts",
+   "area": "Icon motions",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "IconMotionTests/testASaveThatStartsDropsAPicture"
    ]
   }
  ]
