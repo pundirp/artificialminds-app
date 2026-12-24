@@ -1,0 +1,140 @@
+home|rows Top of page 24,49 342x48 / Full site map 24,97 342x49 / About Artificial Minds 24,146 342x49
+home|cards 4: 1@24,245 165x185 / 2@201,245 165x185 / 3@24,442 165x203 / 4@201,442 165x203|more shown 137,645 117x44 1|menu shown 0,46 390x798
+home|no Contents row
+home|no Top row at 587
+home|errors none|other hosts asked: gc.zgo.at
+law|rows Top of page 16,49 358x48 / Contents 16,97 358x49 / Full site map 16,146 358x49 / About Artificial Minds 16,195 358x49
+law|cards 4: 1@16,294 173x190 / 2@201,294 173x190 / 3@16,496 173x190 / 4@201,496 173x190|more shown 137,685 117x44 1|menu shown 0,46 390x798
+law|Contents leads to|no hash, y 2372, the word Contents at 62|menu hidden
+law|the bar is away at 4000: -47
+law|errors none|other hosts asked: gc.zgo.at
+feel|rows Top of page 16,49 358x48 / Contents 16,97 358x49 / Full site map 16,146 358x49 / About Artificial Minds 16,195 358x49
+feel|cards 4: 1@16,294 173x190 / 2@201,294 173x190 / 3@16,496 173x190 / 4@201,496 173x190|more shown 137,685 117x44 1|menu shown 0,46 390x798
+feel|Contents leads to|no hash, y 2333, the word Contents at 62|menu hidden
+feel|the bar is away at 4000: -47
+feel|errors none|other hosts asked: gc.zgo.at
+toddler|rows Top of page 16,49 358x48 / Contents 16,97 358x49 / Full site map 16,146 358x49 / About Artificial Minds 16,195 358x49
+toddler|cards 4: 1@16,294 173x190 / 2@201,294 173x190 / 3@16,496 173x190 / 4@201,496 173x190|more shown 137,685 117x44 1|menu shown 0,46 390x798
+toddler|Contents leads to|no hash, y 2882, the word Contents at not found|menu hidden
+toddler|the bar is away at 4000: -47
+toddler|errors none|other hosts asked: gc.zgo.at
+likely|rows Top of page 16,49 358x48 / Contents 16,97 358x49 / Full site map 16,146 358x49 / About Artificial Minds 16,195 358x49
+likely|cards 4: 1@16,294 173x190 / 2@201,294 173x190 / 3@16,496 173x172 / 5@201,496 173x172|more shown 137,667 117x44 1|menu shown 0,46 390x798
+likely|Contents leads to|no hash, y 4280, the word Contents at not found|menu hidden
+likely|Top of page|4000 -> 0|menu hidden|a-likely-story.html
+likely|errors none|other hosts asked: gc.zgo.at
+talking|rows Top of page 16,49 358x48 / Contents 16,97 358x49 / Full site map 16,146 358x49 / About Artificial Minds 16,195 358x49
+talking|cards 4: 1@16,294 173x190 / 2@201,294 173x190 / 3@16,496 173x190 / 6@201,496 173x190|more shown 137,685 117x44 1|menu shown 0,46 390x798
+talking|Contents leads to|no hash, y 1822, the word Contents at not found|menu hidden
+talking|the bar is away at 4000: -47
+talking|errors none|other hosts asked: gc.zgo.at
+finch|rows Top of page 16,49 358x48 / Full site map 16,97 358x49 / About Artificial Minds 16,146 358x49
+finch|cards 4: 1@16,245 173x190 / 2@201,245 173x190 / 3@16,447 173x208 / 7@201,447 173x208|more shown 137,655 117x44 1|menu shown 0,46 390x798
+finch|no Contents row
+finch|no Top row at 4000
+finch|errors none|other hosts asked: gc.zgo.at
+attention|rows Top of page 16,49 358x48 / Contents 16,97 358x49 / Full site map 16,146 358x49 / About Artificial Minds 16,195 358x49
+attention|cards 4: 1@16,294 173x190 / 2@201,294 173x190 / 3@16,496 173x190 / 8@201,496 173x190|more shown 137,685 117x44 1|menu shown 0,46 390x798
+attention|Contents leads to|no hash, y 1760, the word Contents at not found|menu hidden
+attention|the bar is away at 4000: -47
+attention|errors none|other hosts asked: gc.zgo.at
+canon|rows Top of page 16,49 358x48 / Full site map 16,97 358x49 / About Artificial Minds 16,146 358x49
+canon|cards 4: 1@16,245 173x190 / 2@201,245 173x190 / 3@16,447 173x172 / 9@201,447 173x172|more shown 137,619 117x44 1|menu shown 0,46 390x798
+canon|no Contents row
+canon|no Top row at 4000
+canon|errors none|other hosts asked: gc.zgo.at
+truck|rows Top of page 16,49 358x48 / Contents 16,97 358x49 / Full site map 16,146 358x49 / About Artificial Minds 16,195 358x49
+truck|cards 4: 1@16,294 173x190 / 2@201,294 173x190 / 3@16,496 173x172 / 10@201,496 173x172|more shown 137,667 117x44 1|menu shown 0,46 390x798
+truck|Contents leads to|no hash, y 4562, the word Contents at not found|menu hidden
+truck|Top of page|4000 -> 0|menu hidden|your-order-is-on-the-truck.html
+truck|errors none|other hosts asked: gc.zgo.at
+folding|rows Top of page 16,49 358x48 / Contents 16,97 358x49 / Full site map 16,146 358x49 / About Artificial Minds 16,195 358x49
+folding|cards 4: 1@16,294 173x190 / 2@201,294 173x190 / 3@16,496 173x172 / 11@201,496 173x172|more shown 137,667 117x44 1|menu shown 0,46 390x798
+folding|Contents leads to|no hash, y 725, the word Contents at 62|menu hidden
+folding|the bar is away at 4000: -47
+folding|errors none|other hosts asked: gc.zgo.at
+camera|rows Top of page 16,49 358x48 / Contents 16,97 358x49 / Full site map 16,146 358x49 / About Artificial Minds 16,195 358x49
+camera|cards 4: 1@16,294 173x190 / 2@201,294 173x190 / 3@16,496 173x190 / 12@201,496 173x190|more shown 137,685 117x44 1|menu shown 0,46 390x798
+camera|Contents leads to|no hash, y 2270, the word Contents at 62|menu hidden
+camera|the bar is away at 4000: -47
+camera|errors none|other hosts asked: gc.zgo.at
+stillpoint|rows Top of page 24,49 342x48 / Full site map 24,97 342x49 / About Artificial Minds 24,146 342x49
+stillpoint|cards 4: 1@24,245 165x184 / 2@201,245 165x184 / 3@24,442 165x203 / 4@201,442 165x203|more shown 137,644 117x44 1|menu shown 0,46 390x798
+stillpoint|no Contents row
+stillpoint|no Top row at 750
+stillpoint|errors none|other hosts asked: gc.zgo.at
+collection|rows Top of page 30,49 338x48 / Full site map 30,97 338x49 / About Artificial Minds 30,146 338x49
+collection|cards 4: 1@30,245 163x183 / 2@205,245 163x183 / 3@30,440 163x201 / 4@205,440 163x201|more shown 141,642 117x44 1|menu shown 0,46 390x798
+collection|no Contents row
+collection|no Top row at 4000
+collection|errors none|other hosts asked: gc.zgo.at
+x1|rows Top of page 16,49 358x48 / Full site map 16,97 358x49 / About Artificial Minds 16,146 358x49
+x1|cards 4: 1@16,245 173x172 / 2@201,245 173x172 / 3@16,429 173x190 / 4@201,429 173x190|more shown 141,619 109x44 1|menu shown 0,46 390x798
+x1|no Contents row
+x1|no Top row at 0
+x1|errors none|other hosts asked: gc.zgo.at
+x2|rows Top of page 20,49 350x48 / Full site map 20,97 350x49 / About Artificial Minds 20,146 350x49
+x2|cards 4: 1@20,245 169x169 / 2@201,245 169x169 / 3@20,426 169x187 / 4@201,426 169x187|more shown 141,613 109x44 1|menu shown 0,46 390x798
+x2|no Contents row
+x2|no Top row at 1622
+x2|errors none|other hosts asked: gc.zgo.at
+x3|rows Top of page 16,49 358x48 / Full site map 16,97 358x49 / About Artificial Minds 16,146 358x49
+x3|cards 4: 1@16,245 173x172 / 2@201,245 173x172 / 3@16,429 173x190 / 4@201,429 173x190|more shown 141,619 109x44 1|menu shown 0,46 390x798
+x3|no Contents row
+x3|no Top row at 2489
+x3|errors none|other hosts asked: gc.zgo.at
+x4|rows Top of page 16,49 358x48 / Contents 16,97 358x49 / Full site map 16,146 358x49 / About Artificial Minds 16,195 358x49
+x4|cards 4: 1@16,294 173x190 / 2@201,294 173x190 / 3@16,496 173x190 / 4@201,496 173x190|more shown 137,685 117x44 1|menu shown 0,46 390x798
+x4|Contents leads to|no hash, y 502, the word Contents at 79|menu hidden
+x4|the bar is away at 4000: -47
+x4|errors none|other hosts asked: gc.zgo.at
+x5|rows Top of page 16,49 358x48 / Full site map 16,97 358x49 / About Artificial Minds 16,146 358x49
+x5|cards 4: 1@16,245 173x172 / 2@201,245 173x172 / 3@16,429 173x190 / 4@201,429 173x190|more shown 141,619 109x44 1|menu shown 0,46 390x798
+x5|no Contents row
+x5|no Top row at 1330
+x5|errors none|other hosts asked: gc.zgo.at
+privacy|rows Top of page 16,49 358x48 / Full site map 16,97 358x49 / About Artificial Minds 16,146 358x49
+privacy|cards 4: 1@16,245 173x190 / 2@201,245 173x190 / 3@16,447 173x190 / 4@201,447 173x190|more shown 137,637 117x44 1|menu shown 0,46 390x798
+privacy|no Contents row
+privacy|no Top row at 1886
+privacy|errors none|other hosts asked: gc.zgo.at
+support|rows Top of page 16,49 358x48 / Full site map 16,97 358x49 / About Artificial Minds 16,146 358x49
+support|cards 4: 1@16,245 173x190 / 2@201,245 173x190 / 3@16,447 173x190 / 4@201,447 173x190|more shown 137,637 117x44 1|menu shown 0,46 390x798
+support|no Contents row
+support|no Top row at 1284
+support|errors none|other hosts asked: gc.zgo.at
+sitemap|rows Top of page 16,49 358x48 / Full site map 16,97 358x49 / About Artificial Minds 16,146 358x49
+sitemap|cards 4: 1@16,245 173x190 / 2@201,245 173x190 / 3@16,447 173x190 / 4@201,447 173x190|more shown 137,637 117x44 1|menu shown 0,46 390x798
+sitemap|no Contents row
+sitemap|no Top row at 4000
+sitemap|errors none|other hosts asked: gc.zgo.at
+notfound|rows Top of page 16,49 358x48 / Full site map 16,97 358x49 / About Artificial Minds 16,146 358x49
+notfound|cards 4: 1@16,245 173x190 / 2@201,245 173x190 / 3@16,447 173x190 / 4@201,447 173x190|more shown 137,637 117x44 1|menu shown 0,46 390x798
+notfound|no Contents row
+notfound|no Top row at 9
+notfound|errors none|other hosts asked: gc.zgo.at
+law 844|after Load more|12: 1@16,294 173x190 / 2@201,294 173x190 / 3@16,496 173x190 / 4@201,496 173x190 / 5@16,697 173x190 / 6@201,697 173x190 / 7@16,899 173x208 / 8@201,899 173x208 / 9@16,1119 173x172 / 10@201,1119 173x172 / 11@16,1302 173x190 / 12@201,1302 173x190|focus a. "5A Likely Story" at 16,697 173x190 ring none 3px shadow none|button false
+law 844|opened again|4 cards
+law|errors none|other hosts asked: gc.zgo.at
+camera 844|after Load more|12: 1@16,294 173x190 / 2@201,294 173x190 / 3@16,496 173x190 / 4@201,496 173x190 / 5@16,697 173x190 / 6@201,697 173x190 / 7@16,899 173x208 / 8@201,899 173x208 / 9@16,1119 173x172 / 10@201,1119 173x172 / 11@16,1302 173x190 / 12@201,1302 173x190|focus a. "4Who Learns Faster, a Toddler or a Chatb" at 201,496 173x190 ring none 3px shadow none|button false
+camera 844|opened again|4 cards
+camera|errors none|other hosts asked: gc.zgo.at
+law 600|after Load more|12: 1@16,137 173x190 / 2@201,137 173x190 / 3@16,339 173x190 / 4@201,339 173x190 / 5@16,540 173x190 / 6@201,540 173x190 / 7@16,742 173x208 / 8@201,742 173x208 / 9@16,962 173x172 / 10@201,962 173x172 / 11@16,1145 173x190 / 12@201,1145 173x190|focus a. "5A Likely Story" at 16,540 173x190 ring none 3px shadow none|button false
+law 600|opened again|4 cards
+law|errors none|other hosts asked: gc.zgo.at
+keys|before Enter|button.am-band-btn "Menu" at 340,1 44x44 ring solid 1.333333px shadow none
+keys|menu open|a.am-mini-top "Top of page" at 16,49 358x48 ring solid 1.333333px shadow none
+keys|tab 1|a.am-mini-toc "Contents" at 16,98 358x48 ring solid 1.333333px shadow none|menu shown
+keys|tab 2|a.am-mini-map "Full site map" at 16,147 358x48 ring solid 1.333333px shadow none|menu shown
+keys|tab 3|a.am-mini-about "About Artificial Minds" at 16,195 358x48 ring solid 1.333333px shadow none|menu shown
+keys|tab 4|a. "1Still Point Gallery" at 16,294 173x190 ring solid 1.333333px shadow yes|menu shown
+keys|tab 5|a. "2Can Artificial Minds Feel? Search Me." at 201,294 173x190 ring solid 1.333333px shadow yes|menu shown
+keys|tab 6|a. "4Who Learns Faster, a Toddler or a Chatb" at 201,496 173x190 ring solid 1.333333px shadow yes|menu shown
+keys|tab 7|button.am-more "Load more" at 137,685 117x44 ring solid 1.333333px shadow none|menu shown
+keys|Enter on Load more|a. "5A Likely Story" at 16,697 173x190 ring solid 1.333333px shadow yes|12 cards
+keys|after Escape|button.am-band-btn "Menu" at 340,1 44x44 ring solid 1.333333px shadow none
+keys|second row|a.am-mini-toc "Contents" at 16,98 358x48 ring solid 1.333333px shadow none
+keys|Enter on it|a.r-contents-entry "Legal person" at 67,112 307x25 ring solid 1.333333px shadow none|y 2372|menu hidden
+keys|then Tab|a.r-contents-entry "What a legal person is" at 81,141 293x25 ring solid 1.333333px shadow none
+law|errors none|other hosts asked: gc.zgo.at
+over
