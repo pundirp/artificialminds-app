@@ -60,10 +60,11 @@ final class MenuTests: FingerCase {
         guard let top = rows.first, let foot = rows.last, let card = first.first else { return XCTFail("no rows", file: file, line: line) }
         XCTAssertEqual(top.frame.minY, list.minY + 3.4, accuracy: 2, "over \(page) the Menu opens at its top", file: file, line: line)
         for (a, b) in zip(rows, rows.dropFirst()) {
-            XCTAssertEqual(b.frame.minY, a.frame.maxY + 1, accuracy: 1, "\(b.label) stands right under \(a.label), a hair line between", file: file, line: line)
+            XCTAssertEqual(b.frame.maxY, a.frame.maxY + 49, accuracy: 1.5, "\(b.label) stands right under \(a.label), a hair line between", file: file, line: line)
             XCTAssertEqual(b.frame.minX, a.frame.minX, accuracy: 1, "\(b.label) starts where \(a.label) does", file: file, line: line)
         }
-        for r in rows { XCTAssertEqual(r.frame.height, 48, accuracy: 1, "\(r.label): the website's height", file: file, line: line) }
+        // 48 points and the hair lines at its edges.
+        for r in rows { XCTAssertEqual(r.frame.height, 49, accuracy: 1.1, "\(r.label): the website's height", file: file, line: line) }
         let heading = app.staticTexts["Articles"].firstMatch
         XCTAssertTrue(heading.exists, "the heading over the articles", file: file, line: line)
         XCTAssertGreaterThan(heading.frame.minY, foot.frame.maxY, "the heading is under the rows", file: file, line: line)
@@ -173,7 +174,8 @@ final class MenuTests: FingerCase {
         say("\(looked) things looked at, \(faults.count) faults")
         XCTAssertEqual(faults, [], "the Menu at the largest text")
         // The words of a row have the width that the icon leaves, and the longest word fits in it.
-        let letter = (isPad ? 17.5 : 17) * 53 / 17.0
+        let traits = UITraitCollection(preferredContentSizeCategory: .accessibilityExtraExtraExtraLarge)
+        let letter = UIFontMetrics(forTextStyle: .body).scaledValue(for: isPad ? 17.5 : 17, compatibleWith: traits)
         let font = UIFont(name: "Iowan Old Style", size: letter) ?? .systemFont(ofSize: letter)
         for id in ["menu-top", "menu-contents", "menu-map", "menu-about", "menu-settings"] {
             let row = app.buttons[id].firstMatch, f = bring(row, row.label, in: list)

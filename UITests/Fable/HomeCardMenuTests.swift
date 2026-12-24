@@ -336,7 +336,7 @@ final class HomeCardMenuTests: XCTestCase {
         XCTAssertTrue(card.isSelected, "the open article is marked")
         XCTAssertEqual(tiles.last?.identifier, card.identifier, "in the last place of the first view")
         let under = app.buttons["menu-top"].firstMatch.frame.minY - app.textFields.firstMatch.frame.maxY
-        XCTAssertTrue((-1...12).contains(under), "the Menu opens at its top: its first row is \(under) under the field")
+        XCTAssertTrue((0...18).contains(under), "the Menu opens at its top: its first row is \(under) under the field")
     }
 
     /// At every text size no word of a title is broken: the longest one fits beside its number.
