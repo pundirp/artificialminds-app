@@ -1,0 +1,23 @@
+000 root [root] 1928 ms: at the tabs after 1 taps
+001 home [r10-home] 474 ms: home
+002 pressxy [r10-held] 3460 ms: held 0.5, 0.62
+003 tap [r10-edit] 1609 ms: tap 'Edit' id= [323,3 50x24]
+004 shot [r10-edit-menu] 0 ms: picture only
+005 tap [r10-add] 1987 ms: tap 'Add Widget' id= [117,18 250x42]
+006 shot [r10-gallery] 0 ms: picture only
+007 tap [r10-field] 1680 ms: tap 'Search Widgets' id= [28,94 319x44]
+008 type [r10-typed] 639 ms: typed 'Artificial', keyboard shown before
+009 shot [r10-found] 0 ms: picture only
+010 tap [r10-ours] 2135 ms: tap 'Artificial Minds' id= [0,160 375x72]
+011 shot [r10-small] 0 ms: picture only
+012 drag [r10-medium] 852 ms: dragged
+013 drag [r10-large] 884 ms: dragged
+014 tap [r10-placed] 2436 ms: tap ' Add Widget' id= [24,593 327x50]
+015 tap [r10-done] 3105 ms: NOT FOUND label=Done type=button
+016 shot [r10-on-screen] 0 ms: picture only
+017 home [r11-home] 471 ms: home
+018 drag [r11-pulled] 859 ms: dragged
+019 shot [r11-search-screen] 0 ms: picture only
+020 type [r11-typed] 599 ms: typed 'Aldous Finch', keyboard shown before
+021 shot [r11-results] 0 ms: picture only
+022 shot [r11-results-board] 0 ms: picture only
