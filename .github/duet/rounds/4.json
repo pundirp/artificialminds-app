@@ -370,5 +370,52 @@
 "dump": true,
 "in": "springboard"
 }
+],
+"ipad": [
+{
+"do": "launch",
+"name": "open",
+"args": [],
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-8",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-8",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "truck-f-open",
+"id": "tile-8",
+"settle": 2.5,
+"need": true,
+"group": "truck-f",
+"hit": true
+},
+{
+"do": "walk",
+"name": "truck-f",
+"max": 75,
+"group": "truck-f"
+}
 ]
 }

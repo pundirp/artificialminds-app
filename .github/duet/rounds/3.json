@@ -514,5 +514,91 @@
 "dump": true,
 "group": "r9c"
 }
+],
+"ipad": [
+{
+"do": "launch",
+"name": "open",
+"args": [],
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-9",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-9",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "folding-f-open",
+"id": "tile-9",
+"settle": 2.5,
+"need": true,
+"group": "folding-f",
+"hit": true
+},
+{
+"do": "walk",
+"name": "folding-f",
+"max": 75,
+"group": "folding-f"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-10",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-10",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "camera-f-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "camera-f",
+"hit": true
+},
+{
+"do": "walk",
+"name": "camera-f",
+"max": 75,
+"group": "camera-f"
+}
 ]
 }
