@@ -1,6 +1,6 @@
 # Walk 4, for brief 4: the walk before the submission build, and the website
 
-**The walk is still running, so there is no verdict yet.** The parts below are finished one by one.
+**The walk is nearly over. The verdict comes when the last two runs on the Mac are read.** What it rests on so far: the cures work, all eleven articles, five experiments and the privacy policy are right in the app, and nine of the eleven review steps hold. Two steps and a read of whole articles are still running.
 
 ## 1. Are the cures good?
 
@@ -95,6 +95,10 @@ I compared all thirty tiles in `Submission/screenshots/app-store/` on `submissio
 8. **iPhone 02 shows an iPhone Duo in the slot for the iPhone.** The phone in it has the old gear among its buttons, and the brush stroke behind it breaks in a straight line.
 
 **Tiles that still hold:** iPhone 01, 03, 06 and 09, iPad 01, 03, 05 and 09, iPhone Duo 01, 04, 06, 07 and 10. The words on them are in the app's pages. iPhone 01 and 03, iPad 01, 03 and 05 and iPhone Duo 04 and 06 show drawings and no screen of the app.
+
+## 5. The review notes once more
+
+I followed the eleven steps of `Submission/REVIEW-NOTES.md` as h12 now words them, on iPhone SE and iPhone 17 Pro, in the app with h10, h12 and h13 together.
 
 ## 6. For a person with the real devices
 
