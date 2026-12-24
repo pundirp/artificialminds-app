@@ -5,13 +5,14 @@ final class PageColoursTests: FingerCase {
     /// The site's pink paper shows where a page is pulled past its start or its end, and nowhere else.
     func testAPullPastThePagesEndsShowsPink() {
         launch()
-        openEssay(.camera)
+        openEssay(.likelyStory)
         // #fceeeb, the site's own.
         func pink(_ r: Int, _ g: Int, _ b: Int) -> Bool { abs(r - 252) < 5 && abs(g - 238) < 5 && abs(b - 235) < 5 }
         let page = pagePart, band = page.height * 0.06
         let head = page.divided(atDistance: band, from: .minYEdge).slice
         let foot = window.insetBy(dx: window.width * 0.1, dy: band).divided(atDistance: band, from: .maxYEdge).slice
         let rest = share(of: head, pink), atStart = mostOf(head, whileDragging: 0.6 * page.height, pink)
+        goToChapter("summary")
         let end = app.pageShare
         bring(end, "the page's last line")
         drag(-0.5 * page.height)
@@ -37,9 +38,11 @@ final class PageColoursTests: FingerCase {
               .observe(document.documentElement, { childList: true, subtree: true }); }
           return JSON.stringify(w.amMarks); })()
         """])
-        openEssay(.camera)
-        guard let words = pageWordsInSight().filter({ $0.label.count > 40 }).max(by: { $0.label.count < $1.label.count }) else { return XCTFail("no words to select") }
-        drag(0, from: words.middle, rest: 1.2)
+        openEssay(.likelyStory)
+        guard let words = pageWordsInSight().filter({ $0.label.count > 90 && readable.contains($0.frame) }).max(by: { $0.label.count < $1.label.count }) else { return XCTFail("no words to select") }
+        // A finger rests on the middle of the paragraph's first line.
+        let line = words.frame.divided(atDistance: min(words.frame.height, 28), from: .minYEdge).slice
+        drag(0, from: CGPoint(x: line.midX, y: line.midY), rest: 1.2)
         let copy = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Copy' AND (elementType == %d OR elementType == %d)",
                                                                         XCUIElement.ElementType.menuItem.rawValue, XCUIElement.ElementType.button.rawValue)).firstMatch
         appears(copy, "Copy in the system's menu over the selected word")

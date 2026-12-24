@@ -20,12 +20,12 @@ final class ZPicturesTests: FingerCase {
         openMenu(); sleep(1); keep("menu-about")
         tap(app.buttons["menu-map"].firstMatch, "Map"); sleep(1); keep("menu-map")
         launch()
-        openEssay(.camera)
+        openEssay(.likelyStory); goToChapter("summary")
         bring(app.pageShare, "Share"); drag(-0.5 * pagePart.height); sleep(2); keep("foot")
         launch()
-        openEssay(.camera)
-        guard let words = pageWordsInSight().filter({ $0.label.count > 40 }).max(by: { $0.label.count < $1.label.count }) else { return XCTFail("no words") }
-        drag(0, from: words.middle, rest: 1.2); sleep(1); keep("selection")
+        openEssay(.likelyStory)
+        guard let words = pageWordsInSight().filter({ $0.label.count > 90 && readable.contains($0.frame) }).max(by: { $0.label.count < $1.label.count }) else { return XCTFail("no words") }
+        drag(0, from: CGPoint(x: words.frame.midX, y: words.frame.minY + 12), rest: 1.2); sleep(1); keep("selection")
         appears(app.readerLogo, "the reader")
     }
 

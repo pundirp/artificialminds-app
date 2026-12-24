@@ -47,6 +47,7 @@ jobs:
             git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git main > /dev/null || exit 1
             rm -rf App AMCore/Sources Contract; git checkout -q FETCH_HEAD -- App AMCore/Sources Contract > /dev/null || exit 1
           fi
+          sed -i '' 's/static let patience = 5.0/static let patience = 30.0/' UITests/Finger/Places.swift   # a hosted Mac is four times as slow
           mkdir -p .vs vs-out
           echo "GATE the tree is ready"
       - name: Create this job's simulator

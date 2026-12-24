@@ -35,7 +35,7 @@ final class ReadingTests: FingerCase {
     /// the logo does: with every card closed.
     func testTheWordsAtTheFootGoHome() {
         launch()
-        let essay = Essay.finch
+        let essay = Essay.likelyStory
         let card = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'band-' AND label == %@", essay.title)).firstMatch
         bring(card, "the card of \(essay.title)")
         tap(card, "the card of \(essay.title)")
@@ -44,7 +44,7 @@ final class ReadingTests: FingerCase {
         bring(read, "the open card's Read")
         tap(read, "the open card's Read")
         pageShown(essay)
-        goToChapter("the-story-was-a-transformer-acted-out-in-a-country-house")
+        goToChapter("summary")
         let share = app.pageShare
         bring(share, "Share this article at the essay's end")
         // Its name for VoiceOver is the website's: "Artificial Minds, the main site".
