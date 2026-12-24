@@ -1,5 +1,0 @@
-# the reading tests, and the new one with main's reader.js, where it must fail
-se-new | mac | new | iPhone SE (3rd generation) | ReadingTests/testAChangedPageKeepsThePlace ReadingTests ContinueReadingTests SearchTests
-ipad-new | mac | new | iPad Pro 13-inch (M5) | ReadingTests/testAChangedPageKeepsThePlace ReadingTests ContinueReadingTests SearchTests
-se-old | mac | old | iPhone SE (3rd generation) | ReadingTests/testAChangedPageKeepsThePlace
-ipad-old | mac | old | iPad Pro 13-inch (M5) | ReadingTests/testAChangedPageKeepsThePlace
