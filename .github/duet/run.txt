@@ -1,7 +1,9 @@
-Brief 5: every screen as VoiceOver would speak it
-app: main with the newer pages (13c8a33)
-devices: pro ipad
+Brief 5: an update over build 26
+app: main now (13c8a33) and build 32 (ae3e337) over build 26 (2a37bc8)
+devices: se pro
 commit: 13c8a334bd64648d44b2bad1d535ddf3678d6ced
 site: ddf90973cbea70b854d050b73ccca14bef4a0bc5
 wait: 5
-where: mac
+where: hosted
+apps: b26=2a37bc879e4883083981983cfaf6704ab66675b1 next=ae3e337b26fe91d6075288980e9c267b8962849f
+site2: f088ecec0dc5cc82aa5100edb34387f0db55b250
