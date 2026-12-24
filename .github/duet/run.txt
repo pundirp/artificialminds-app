@@ -1,6 +1,6 @@
-Part 6: the last walk, eleven review steps
-app: h12 h13 h14 h15 3b23f26
-devices: se pro
+Part 5: the viewer's arrows, Search and Contents
+app: main 3b23f26
+devices: pro se
 commit: 3b23f26c6ed8f0b1134660c36c79d2d49a8d4663
 site: 383135399cb019b9a4a2bb2bb6768121254857cc
 wait: 5
