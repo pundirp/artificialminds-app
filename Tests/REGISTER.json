@@ -54,7 +54,16 @@
   "Tests/site/issue.py": "the one issue of the website's tests; Tests/pipeline/test_site.py tests it",
   "Tests/site/known_faults_diff.py": "what the known faults let through that they did not at another commit",
   "Tests/site/prepublish.py": "the short test before a publish; Tests/pipeline/test_site.py tests it",
-  "Tests/site/plants.py": "the planted faults of the website; each must be caught by the test it names"
+  "Tests/site/plants.py": "the planted faults of the website; each must be caught by the test it names",
+  "Tests/site/crawl/accept.mjs": "prints what a publish changes for a reader and writes the new recording",
+  "Tests/site/crawl/checks.mjs": "what a page shows after an act against the site's own data: the rules behind site-cross",
+  "Tests/site/crawl/clock.js": "makes the page's time stand still until the walk lets it run, run inside the page",
+  "Tests/site/crawl/diff.js": "what one act changed, in lines of words, run inside the page",
+  "Tests/site/crawl/eyes.js": "what a reader sees and what can be acted on, run inside the page",
+  "Tests/site/crawl/pages.mjs": "words to type, games to play and what the walk leaves alone, with the reason",
+  "Tests/site/crawl/record.mjs": "reads, compares and writes the recordings in Tests/site/outcomes",
+  "Tests/site/crawl/walk.mjs": "the walk that acts on everything a page offers",
+  "Tests/site/crawl/words.mjs": "the words of a link against the place where it leads: the rule behind site-link-words"
  },
  "rows": [
   {
@@ -2427,6 +2436,25 @@
    "kind": "site",
    "tests": [
     "Tests/site/files.mjs#site-link-words"
+   ]
+  },
+  {
+   "id": "site-home-layout",
+   "name": "The words and the drawing of an open card on the front page stand whole in the card",
+   "area": "Website: Front page",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/pieces/home-about-stats.mjs#site-home-layout"
+   ],
+   "widths": [
+    375,
+    768,
+    1280
    ]
   }
  ]

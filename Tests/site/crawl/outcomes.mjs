@@ -4,8 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { test } from '../lib/tests.mjs';
 import { inside, parts, tags } from '../lib/site.mjs';
-import { compare, load, pagesRecorded } from './record.mjs';
-import { EYES, SHARED, Walk } from './walk.mjs';
+import { compare, load, pagesRecorded, SHARED } from './record.mjs';
+import { EYES, Walk } from './walk.mjs';
 
 // A walk is kept in a file as soon as it is over. With SITE_RESUME=1 a run that was cut off takes the finished ones as they are, when
 // neither the walk's own files nor the site have changed since: a stop loses one page and not the run.
@@ -16,7 +16,8 @@ const kept = (file, sign) => { if (!process.env.SITE_RESUME || !fs.existsSync(fi
 const keep = (file, data) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file + '.part', JSON.stringify(data)); fs.renameSync(file + '.part', file); };
 
 export const MOST = 14;          // changes that are told of one page in one browser and width; all of them are in the file
-test('site-outcomes', { pages: (s) => s.pages, covers: ['*'], widths: [375, 1280], also: ['site-reach', 'site-cross'], limit: 600000, weight: (page) => { const r = load(page); return r ? Object.keys(r.acts).length : 400; } }, async (t) => {
+const ALSO = ['site-reach', 'site-cross'];
+test('site-outcomes', { pages: (s) => s.pages, covers: ['*'], widths: [375, 1280], also: ALSO, limit: 600000, weight: (page) => { const r = load(page); return r ? Object.keys(r.acts).length : 400; } }, async (t) => {
   const part = !t.quick || !t.extra ? 'whole' : t.lead ? 'shared' : 'opening', rec = load(t.page), name = `${t.page.replace(/\.html$/, '').replaceAll('/', '--')}-${t.engine}-${t.width}`;
   const file = path.join(t.out, 'walks', name + '.json'), sign = part + signOf(t.site, t.page), w = kept(file, sign) || Object.assign(await new Walk(t).all(part), { sign, part, page: t.page, engine: t.engine, width: t.width });
   keep(file, w);

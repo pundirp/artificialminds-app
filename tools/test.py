@@ -789,6 +789,7 @@ def main(argv=None, root=ROOT):
     ap.add_argument("--base", metavar="FOLDER", help="site-prepublish: a clone of the published site")
     ap.add_argument("--overlay", metavar="FOLDER", help="site-prepublish: the changed files alone, at their paths in the site")
     ap.add_argument("--deleted", metavar="FILE", help="site-prepublish: a list of the files that go, one on each line")
+    ap.add_argument("--accept", action="store_true", help="site-prepublish: write the new recording and print what changes for a reader")
     ap.add_argument("--engines", metavar="NAMES", help="site: webkit,chromium,firefox or some of them")
     ap.add_argument("--part", metavar="1/2", help="site: one half of the visits, for a machine that shares the work")
     ap.add_argument("--level", choices=("quick", "full"), help="site: quick when --pages is given, else full")

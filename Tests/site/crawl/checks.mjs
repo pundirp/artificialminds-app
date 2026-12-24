@@ -102,12 +102,15 @@ export async function reports(w, { r }) {
 
 // ---- A Likely Story: the answer to the guess, and Twain's four sentences
 export async function story(w, { r }) {
-  if (!touched(r, /^#(pick1|sure1|rev1|twain|rev4|twline|ex\d)/)) return;
+  if (!touched(r, /^#(pick1|sure1|rev1|twain|rev4|twline|ex\d|pangram)/)) return;
   const { t } = w, is = await w.in(() => { const on = (q) => document.querySelector(q + ' button.on'), line = (i) => { const e = document.getElementById(i); return e && e.checkVisibility() ? e.innerText.replace(/\s+/g, ' ').trim() : ''; }; return { p: on('#pick1')?.dataset.p, s: on('#sure1')?.dataset.s, says: line('rev1line'), tw: line('twline'), sent: [...document.querySelectorAll('#twain .sent')].map((e) => [e.getAttribute('aria-pressed') === 'true' || e.classList.contains('pk'), e.classList.contains('tw')]) }; }), bad = [];
   if (is.says && is.p && is.s) {
     const right = TRUTH.fixed.quiz['the machine wrote'], sure = is.s === 'sure', ok = is.p === right;
     if (!is.says.startsWith(`You picked Passage ${is.p} and said you were ${sure ? 'sure' : 'not sure'}. The machine wrote Passage ${right}, so your pick was ${ok ? 'right' : 'wrong'}.`)) bad.push(`Passage ${is.p} and "${sure ? 'sure' : 'not sure'}" are marked, and the answer reads "${is.says.slice(0, 130)}"`);
   }
+  // Pangram's dials: the number is the score that the page keeps for that text, and nothing shows before it was run.
+  const dials = await w.in(() => [...document.querySelectorAll('[data-row] .dcol .dial')].map((e) => ({ idle: e.classList.contains('isidle'), num: e.querySelector('.num')?.textContent || '', word: e.querySelector('.cw')?.textContent || '', ai: parseFloat(e.querySelector('.arc.ai')?.getAttribute('stroke-dasharray')) })));
+  dials.forEach((d, i) => { const f = t.facts.scores[i + 1]; if (d.idle || !f) return; const n = Math.round(f.word === 'AI' ? f.machine : f.human); if (!d.num.startsWith(String(n)) || !t.same(d.word, f.word) || Math.abs(d.ai - f.machine) > 4) bad.push(`the dial of text ${i + 1} shows ${d.num} ${d.word}, its ring ${d.ai}%, and its score is ${n} ${f.word}, ${f.machine}%`); });
   if (is.tw) is.sent.forEach(([, tw], i) => { if (tw !== (TRUTH.fixed.twain[i] === 'Mark Twain')) bad.push(`sentence ${i + 1} is marked as ${tw ? "Twain's" : "the model's"}, and ${TRUTH.fixed.twain[i]} wrote it`); });
   return bad;
 }

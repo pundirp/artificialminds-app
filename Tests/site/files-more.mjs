@@ -2,7 +2,7 @@
 // what search engines and feed readers get, and private things. Same shape as in files.mjs.
 import fs from 'node:fs';
 import path from 'node:path';
-import { compare, factsOf, PAGE } from './lib/facts.mjs';
+import { compare, factsOf, literalOf, PAGE } from './lib/facts.mjs';
 import { ADDRESS, inside, parts, tags, unescape, words } from './lib/site.mjs';
 
 export const TRUTH = JSON.parse(fs.readFileSync(new URL('truth.json', import.meta.url), 'utf8'));
@@ -86,6 +86,21 @@ export const more = {
     const law = s.text(PAGE.law);
     for (const m of law.matchAll(/class="fm-tile ([\w-]+)" data-st="(\w\w)"[^>]*aria-label="([^"]+)"/g)) { n++; const st = f.states[m[2]]; if (!st || st.group !== m[1] || st.name !== m[3]) bad(PAGE.law, `the key puts ${m[3]} in the group ${m[1]}, and the list of all states has ${st?.name} in ${st?.group}`); }
     for (const m of law.matchAll(/<use class="fm-st ([\w-]+)[^"]*"[^>]*data-st="(\w\w)"/g)) { n++; if (f.states[m[2]] && m[1] !== f.states[m[2]].group) bad(PAGE.law, `the map colours ${f.states[m[2]].name} as ${m[1]}, and its line in the list is ${f.states[m[2]].group}`); }
+    // The canon: the open book has the words of canon-data.json, and the card the numbers of the book.
+    const books = literalOf(canon, 'BOOKS'), big = (x) => new Set(said(String(x)).toLowerCase().match(/[\p{L}\p{N}]{3,}/gu)), near = (a, b) => { const p = big(a), q = big(b); return [...p].filter((v) => q.has(v)).length / Math.max(1, Math.min(p.size, q.size)); };
+    for (const [id, b] of Object.entries(books)) {
+      const d = list[id], card = (cards[id] || '').split('</article>')[0]; if (!d) continue; n++;
+      const text = (x) => typeof x === 'string' ? x : x.q ?? x.quote ?? Object.values(x).filter((v) => typeof v === 'string').sort((p, q) => q.length - p.length)[0];
+      for (const [what, mine, theirs] of [['praise', b.reviews, d.reviews], ['predictions', b.preds, d.key_predictions], ["elders' words", b.verdicts, d.elder_verdicts]]) if ((mine || []).length !== (theirs || []).length || (mine || []).some((x, i) => near(text(x), text(theirs[i])) < .5)) bad(PAGE.canon, `the ${what} of "${said(b.title)}" in the open book are not those of canon-data.json`);
+      const scores = [...card.matchAll(/class="meter-val">(\d+)/g)].map((m) => +m[1]), year = /class="year">(\d+)/.exec(card)?.[1], bars = [...card.matchAll(/class="meter-fill[^"]*" style="width:(\d+)%/g)].map((m) => +m[1]), who = /class="book-author">([^<]*)/.exec(card)?.[1];
+      if (scores.length && (scores[0] !== b.pp || scores[1] !== b.prep) || bars.length && (bars[0] !== b.pp || bars[1] !== b.prep) || year && +year !== b.year || who && !said(who).includes(said(b.author))) bad(PAGE.canon, `the card of "${said(b.title)}" says ${scores.join('% and ')}%${year ? ', ' + year : ''}, and its open book ${b.pp}% and ${b.prep}%, ${b.year}`);
+    }
+    // The gallery: the small pictures of the page against its list.
+    const grid = [...s.text(PAGE.gallery).matchAll(/<figure[^>]*class="item[\s\S]*?<\/figure>/g)].map((m) => m[0]);
+    Object.values(f.pictures).forEach((p, i) => { const g = grid[i]; n++; if (!g) { if (grid.length) bad(PAGE.gallery, `picture ${i + 1}, "${p.title}", has no place on the page`); return; } const src = unescape(/<img[^>]* src="([^"]+)"/.exec(g)?.[1] || ''), cap = said(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/.exec(g)?.[1] || ''); if (decodeURI(src) !== p.file || !cap.includes(p.title)) bad(PAGE.gallery, `under ${src.split('/').pop()}, picture ${i + 1}, stands ${cap}, and the list has "${p.title}", ${p.file}`); });
+    // The makers named on the first page of the gallery are the makers of the pictures.
+    const block = s.text(PAGE.still), from = block.indexOf('id="who-names"'), named = [...block.slice(from, block.indexOf('</p>', from)).matchAll(/<span(?: [^>]*)?>([^<]+)<\/span>/g)].map((m) => said(m[1])), makers = [...new Set(Object.values(f.pictures).flatMap((x) => x.artist.split(/ featuring | and |, /)))];
+    n++; if (named.slice().sort().join() !== makers.sort().join()) bad(PAGE.still, `the list of the minds names ${named.join(', ')}, and the pictures were made by ${makers.join(', ')}`);
     // Numbers in sentences.
     const NUMBER = { six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, seventy: 70, fifty: 50, 'ninety-nine': 99, 'one hundred': 100 }, num = (x) => NUMBER[x.toLowerCase()] ?? +x;
     const counts = [[/\b(\d+|ninety-nine|one hundred) (?:AI )?(?:pictures|artworks)\b/gi, f.counts.pictures, 'pictures'], [/\b(\d\d|seventy) books\b/gi, f.counts.books, 'books'],

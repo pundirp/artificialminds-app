@@ -24,7 +24,7 @@ const LIMIT = 300000;            // no single test on one page takes longer
 const opt = {};
 for (let i = 2; i < process.argv.length; i += 2) {
   const k = process.argv[i].slice(2);
-  if (!['site', 'level', 'pages', 'engines', 'widths', 'only', 'page', 'workers', 'part', 'out'].includes(k) || !process.argv[i + 1]) stop('unknown option ' + process.argv[i]);
+  if (!['site', 'level', 'pages', 'engines', 'widths', 'only', 'page', 'workers', 'part', 'out', 'accept'].includes(k) || !process.argv[i + 1]) stop('unknown option ' + process.argv[i]);
   opt[k] = process.argv[i + 1];
 }
 function stop(why) { console.log('ERROR the website tests could not run: ' + why); process.exit(2); }
@@ -35,7 +35,7 @@ for (const f of fs.readdirSync(path.join(HERE, 'pieces')).sort()) if (f.endsWith
 const [part, ofParts] = (opt.part || '1/1').split('/').map(Number);      // one half of the visits, for a second machine
 if (!(part >= 1 && part <= ofParts)) stop('--part is written 1/2 or 2/2');
 const quick = opt.level === 'quick', out = path.resolve(opt.out || path.join(HERE, '../../artifacts/site'));
-const engines = (opt.engines || (quick ? 'webkit,chromium' : ENGINES.join(','))).split(','), widths = (opt.widths || '375,768,1280').split(',').map(Number);
+const engines = (opt.engines || (quick && !opt.accept ? 'webkit,chromium' : ENGINES.join(','))).split(','), widths = (opt.widths || '375,768,1280').split(',').map(Number);
 for (const e of engines) if (!ENGINES.includes(e)) stop(`there is no browser called ${e}; the three are ${ENGINES.join(', ')}`);
 const site = readSite(path.resolve(opt.site)), notes = [];
 fs.mkdirSync(out, { recursive: true });
@@ -43,7 +43,7 @@ fs.mkdirSync(out, { recursive: true });
 // ---- which pages: all of them, or the changed ones with Home, About and the site map
 let set = new Set(site.pages), extra = new Set(), first = 'index.html';
 if (quick) {
-  set = new Set(ALWAYS);
+  set = new Set(opt.accept ? [] : ALWAYS);
   const { touched, shared, remarks } = chosenPages(opt.pages, site, stop);
   notes.push(...remarks);
   touched.forEach((p) => set.add(p)); shared.forEach((p) => set.add(p));
@@ -68,6 +68,8 @@ if (fs.existsSync(path.join(HERE, '../REGISTER.json'))) {
     if (!pagesOf(t, site).length) stop(`${id} finds no page of the site that holds what it tests`);
   }
 }
+// --accept yes: the walks alone, in every browser and at every width, for a new recording.
+if (opt.accept && !only) stop('--accept needs --only site-outcomes,site-landings');
 const wanted = (t) => !only || [t.id, ...t.also].some((x) => only.includes(x));
 
 const known = JSON.parse(fs.readFileSync(path.join(HERE, 'known-faults.json'), 'utf8'));
@@ -109,8 +111,8 @@ async function inBrowser(engine) {
   for (const t of tests) {
     if (!wanted(t) || (t.engines && !t.engines.includes(engine))) continue;
     for (const page of pagesOf(t, site).filter((p) => set.has(p) && (common.has(t.id) && t.id !== 'site-landings' || !extra.has(p)))) for (const width of t.widths.filter((w) => widths.includes(w))) {
-      if (quick && !opt.page && !inCut(t, common.has(t.id), page, width, engine, { first, extra })) continue;
-      jobs.push({ test: t, page, width, quick, extra: extra.has(page), lead: page === first });
+      if (quick && !opt.page && !opt.accept && !inCut(t, common.has(t.id), page, width, engine, { first, extra })) continue;
+      jobs.push({ test: t, page, width, quick, extra: extra.has(page), lead: page === first || !!opt.accept });
     }
   }
   // Long pages first, so that no worker is left alone with one at the end.

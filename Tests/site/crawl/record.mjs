@@ -5,6 +5,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// The bar, the menu, the share card: the same on every page, written into each by a script.
+export const SHARED = /^((after .*?: )?(#am-mini|#share-panel) |(after .*?: )?(button|link) "(Menu|Close menu|Share this (page|article)|Artificial Minds, home|Search the site)")/;
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const FOLDER = process.env.SITE_OUTCOMES || path.join(HERE, '../outcomes');
 export const WALKS = ['chromium 1280', 'webkit 1280', 'firefox 1280', 'chromium 375', 'webkit 375', 'firefox 375'];
@@ -100,7 +103,14 @@ export function merge(old, page, walks) {
   const by = {}, order = [];
   const all = Object.fromEntries(WALKS.map((w) => [w, null]));
   if (old) for (const w of WALKS) { const l = Object.entries(old.acts).filter(([, a]) => where(a).includes(w)).map(([what, a]) => [what, linesOf(a, w)]); if (l.length) all[w] = l; }
-  for (const w of walks) all[place(w.engine, w.width)] = w.acts.map((a) => [a.what, a.lines]);
+  // A walk of a part (the bar and the menu, the opening) takes the place of that part alone.
+  for (const w of walks) {
+    const k = place(w.engine, w.width), now = w.acts.map((a) => [a.what, a.lines]), was = all[k];
+    if (!was || !w.part || w.part === 'whole') { all[k] = now; continue; }
+    const covered = (what) => what === 'the page opens' || w.part === 'shared' && SHARED.test(what), fresh = new Map(now.filter(([what]) => covered(what))), out = [];
+    for (const [what, lines] of was) if (!covered(what)) out.push([what, lines]); else if (fresh.has(what)) { out.push([what, fresh.get(what)]); fresh.delete(what); }
+    all[k] = [...out, ...fresh];
+  }
   for (const w of WALKS) { let last = -1; for (const [what, lines] of all[w] || []) { if (!by[what]) { by[what] = {}; order.splice(++last, 0, what); } else last = Math.max(last, order.indexOf(what)); by[what][w] = lines; } }
   const made = WALKS.filter((w) => all[w]), acts = {};
   for (const what of order) {
@@ -110,7 +120,7 @@ export function merge(old, page, walks) {
     acts[what] = Object.keys(act).length === 1 ? lines : act;
   }
   const canvases = { ...(old?.canvases || {}) }, reach = { ...(old?.reach || {}) };
-  for (const w of walks) { const k = place(w.engine, w.width); canvases[k] = w.canvases; const why = {}; for (const n of w.not) why[n.why] = (why[n.why] || 0) + 1; reach[k] = { found: w.found, acted: w.acted, left: why, notes: w.notes }; if (!w.canvases.length) delete canvases[k]; }
+  for (const w of walks) { const k = place(w.engine, w.width); canvases[k] = w.canvases; if (!w.canvases.length) delete canvases[k]; if (w.part && w.part !== 'whole' && reach[k]) continue; const why = {}; for (const n of w.not) why[n.why] = (why[n.why] || 0) + 1; reach[k] = { found: w.found, acted: w.acted, left: why, notes: w.notes }; }
   return { page, reach, canvases, acts };
 }
 export function save(rec) { fs.mkdirSync(FOLDER, { recursive: true }); fs.writeFileSync(fileOf(rec.page), JSON.stringify(folded(rec), null, 1) + '\n'); known.delete(fileOf(rec.page)); }

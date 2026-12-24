@@ -1,11 +1,13 @@
 """The short test of the website before a publish: the published site with the changed files laid over it.
 
     python3 tools/test.py site-prepublish --base CLONE --overlay CHANGED [--deleted deleted.txt]
+    python3 tools/test.py site-prepublish --base CLONE --overlay CHANGED [--deleted deleted.txt] --accept
 
 CLONE is a clone of the published site. CHANGED holds the changed files alone, each at its path in the site. deleted.txt names
 the files that go, one on each line. The two folders are read and never changed: the site to be is built in a scratch folder.
 At most fifteen lines come out. The first says PASS or FAIL. Exit status 0 passes, 1 is a fault of the site, 2 means that the
-test itself could not run. Tests/site/README.md, "Before a publish", has the lines that install the browsers.
+test itself could not run. With --accept it writes the new recording of the changed pages (Tests/site/outcomes/ and truth.json)
+and prints every outcome that changes for a reader. Tests/site/README.md, "Before a publish", has the lines that install the browsers.
 """
 import json
 import os
@@ -16,7 +18,7 @@ import tempfile
 import time
 
 LINES = 15
-INSTALL = "cd Tests/pages && npm ci --ignore-scripts --no-audit --no-fund && npx playwright install --with-deps webkit chromium && cd ../.."
+INSTALL = "cd Tests/pages && npm ci --ignore-scripts --no-audit --no-fund && npx playwright install --with-deps webkit chromium firefox && cd ../.."
 NAMES = {"webkit": "Safari's engine", "chromium": "Chrome's engine"}
 # Parts that a script of the site writes into every page. A page that changed in these alone gets the tests of every page.
 STAMPED = re.compile(r"<!-- (site-menu|print-view|continue-reading|focus ring guard|article-end css|article-end js) (?:begin|start)\b.*?-->.*?<!-- \1 end\b.*?-->", re.S)
@@ -102,13 +104,20 @@ def faults_of(results):
         at = " and ".join(str(w) for w in sorted(f["widths"])) if f["widths"] else "any width"
         engines = " and ".join(NAMES.get(e, e) for e in f["engines"]) if f["widths"] else "the file itself"
         lines.append(f"{page}, {at}, {engines}: {' '.join(f['says'].split())}"[:230])
-    return lines
+    # The first fault of each page comes first, so that fifteen lines name every page they can.
+    first, later, pages = [], [], set()
+    for (page, _, _), line in zip(seen, lines):
+        (later if page in pages else first).append(line)
+        pages.add(page)
+    return first + later
 
 
 def run(a, root):
     began, scratch = time.time(), tempfile.mkdtemp(prefix="site-prepublish-")
     out = os.path.join(a.out, "site")
     try:
+        if getattr(a, "accept", False) is True:
+            return accept(a, root, os.path.join(scratch, "site"), scratch, out)
         code, lines = check(a, root, os.path.join(scratch, "site"), scratch, out)
     except Stop as e:
         code, lines = 2, [f"FAIL: the test could not run: {e}"]
@@ -122,7 +131,7 @@ def run(a, root):
     return code
 
 
-def check(a, root, site, scratch, out):
+def prepare(a, root, site, scratch, out):
     if not shutil.which("node"):
         raise Stop("node is not installed")
     if not os.path.isdir(os.path.join(root, "Tests", "pages", "node_modules", "playwright")):
@@ -130,8 +139,38 @@ def check(a, root, site, scratch, out):
     changed = build(a.base, a.overlay, a.deleted, site)
     with open(os.path.join(scratch, "changed.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(changed) + "\n")
-    shutil.rmtree(out, ignore_errors=True)
-    os.makedirs(out)
+    if not (getattr(a, "accept", False) is True and os.environ.get("SITE_RESUME")):     # the finished walks of a run that was cut off
+        shutil.rmtree(out, ignore_errors=True)
+    os.makedirs(out, exist_ok=True)
+    return changed
+
+
+def accept(a, root, site, scratch, out):
+    """The new recording: the changed pages are walked in every browser at both widths, what changes for a reader is printed in
+    full, and the recording and truth.json are written. A page that disagrees with the site's own data is not recorded."""
+    prepare(a, root, site, scratch, out)
+    node, here = ["node"], os.path.join(root, "Tests", "site")
+    with open(os.path.join(out, "run.log"), "w", encoding="utf-8") as log:
+        subprocess.call(node + [os.path.join(here, "run.mjs"), "--site", site, "--level", "quick", "--accept", "yes", "--only", "site-outcomes,site-landings",
+                                "--pages", os.path.join(scratch, "changed.txt"), "--out", out], cwd=root, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
+    stopped = []
+    for e in ("webkit", "chromium", "firefox"):
+        path = os.path.join(out, e + ".json")
+        r = json.loads(text(path)) if os.path.exists(path) else {"error": f"{e} left no result, see {os.path.join(out, 'run.log')}"}
+        stopped += [r["error"]] if r.get("error") else [f"{f['page']}: {f['says']}" for f in r["faults"] if f["key"].startswith("STUCK")]
+    if stopped:
+        raise Stop(f"{stopped[0]}. A new recording needs all three browsers and whole walks. {INSTALL}")
+    if not os.path.isdir(os.path.join(out, "walks")):
+        print("No page changed for a reader: nothing is recorded anew.")
+        return 0
+    code = subprocess.call(node + [os.path.join(here, "crawl", "accept.mjs"), "--site", site, "--walks", os.path.join(out, "walks"), "--write"], cwd=root)
+    if not code:
+        code = subprocess.call(node + [os.path.join(here, "truth.mjs"), "--site", site, "--write"], cwd=root)
+    return code
+
+
+def check(a, root, site, scratch, out):
+    changed = prepare(a, root, site, scratch, out)
     with open(os.path.join(out, "run.log"), "w", encoding="utf-8") as log:
         code = subprocess.call(["node", os.path.join(root, "Tests", "site", "run.mjs"), "--site", site, "--level", "quick",
                                 "--engines", "webkit,chromium", "--pages", os.path.join(scratch, "changed.txt"), "--out", out],
@@ -158,5 +197,7 @@ def check(a, root, site, scratch, out):
     what = f"{len(changed)} changed file(s), {pages} pages opened, {visits} visits in two browsers"
     known = len({(k["page"], k["key"]) for r in results for k in r["known"]})
     if faults:
-        return 1, [f"FAIL: {len(faults)} fault{s}. {what}.", *faults]
+        moved = [f for f in faults if " (was: " in f or "no recording" in f or "stands now" in f]
+        hint = ["When every change of what a page shows is meant, run the same command with --accept."] if len(moved) == len(faults) else []
+        return 1, [f"FAIL: {len(faults)} fault{s}. {what}.", *hint, *faults]
     return 0, [f"PASS: {what}, no new fault.", f"{known} known fault(s) of the site were seen again and do not count."]

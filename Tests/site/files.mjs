@@ -16,7 +16,7 @@ const bare = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/@supports[^{
 const HONEST = JSON.parse(fs.readFileSync(new URL('crawl/honest.json', import.meta.url), 'utf8'));
 
 export const checks = {
-  'site-link-words': linkWords(HONEST),
+  'site-link-words': (s) => linkWords(HONEST)(s),
   'site-links': (s) => {
     const faults = [], ids = new Map(); let n = 0;
     const idsOf = (f) => {

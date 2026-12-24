@@ -8,7 +8,7 @@ form's address is answered inside the test, so no message leaves.
 
 Install the browsers once, from the top of a fresh clone of this repository. Node 22 and Python 3 must be there.
 
-    cd Tests/pages && npm ci --ignore-scripts --no-audit --no-fund && npx playwright install --with-deps webkit chromium && cd ../..
+    cd Tests/pages && npm ci --ignore-scripts --no-audit --no-fund && npx playwright install --with-deps webkit chromium firefox && cd ../..
 
 Then one command for each publish:
 
@@ -26,15 +26,18 @@ It prints at most fifteen lines.
 - Each line after `FAIL` is one fault: the page, the width, the browser, and what a visitor would see.
 - All faults, with pictures, are in `artifacts/test-results/site/`.
 
-When a line ends with `If that is meant, see "truth.json"`, a caption, a title, a score or another fact became a different one.
-Ask the person who made the change. If they meant it, write the new fact down, read what the first command prints, run the test
-again, and give `Tests/site/truth.json` to this repository with the publish:
+When the site changed on purpose, some lines tell what a reader sees now and what was there before: `now opens "A Likely Story" (was:
+opens "Who Learns Faster, a Toddler or a Chatbot?")`. Ask the person who made the change. If all of it is meant, one more command makes
+the new recording of the changed pages. It prints every outcome that changes, in full, which is the list of what the publish changes
+for a reader:
 
-    node Tests/site/truth.mjs --site CLONE --overlay CHANGED
-    node Tests/site/truth.mjs --site CLONE --overlay CHANGED --write
+    python3 tools/test.py site-prepublish --base CLONE --overlay CHANGED --deleted deleted.txt --accept
 
-On a machine with two cores one changed essay takes about 1 minute, a changed `fonts.css` with its 19 pages 2 minutes 40
-seconds, and a menu written anew into all 24 pages 2 minutes 50 seconds.
+It writes `Tests/site/outcomes/` and `Tests/site/truth.json`. Give both to this repository with the publish: until then the hourly run
+is red. Where a page does not agree with the site's own data, nothing is written and the command ends with status 1. It needs all three
+browsers and takes three to eight minutes for one essay. When it was cut off, put `SITE_RESUME=1` before it: finished pages are kept.
+
+TIMES
 
 The same cut for a whole folder of the site, and the whole run:
 
@@ -89,6 +92,43 @@ not touch that run, and the next hour takes the commit that is newest then. A pu
 is brought up to date with the site, write the same commit of the site into `pinned.txt`. A run by hand takes a commit or, when
 none is typed, the newest. A commit that was typed never opens or closes the issue.
 
+## What a reader sees after each act: outcomes/
+
+`site-outcomes` does not ask for answers that somebody thought of. It walks through each page as a curious reader and compares what it
+sees with a recording of the same walk, made from the site as the owner published it. A wrong result that nobody foresaw is found, as
+long as the walk acts on the thing.
+
+- **The walk** (`crawl/walk.mjs`) finds everything that can be pressed, typed in, dragged or pointed at: links, buttons, fields,
+  lists, sliders, and whatever a script listens to. It acts on each, on what each opens, and on each again while something new comes, so
+  a sequence is walked to its end. A slider goes to every place, by key, by a press on its track and by a drag. Controls that change the
+  same part of a page are pressed in every order of two, up to 14 of them. What a page keeps for the reader is looked at after a
+  reload. `crawl/pages.mjs` holds the words to type and the whole games to play.
+- **Time** stands still between two acts (`crawl/clock.js`): the test lets it run, ends every movement and waits until nothing is on
+  its way. Chance is always the same. So the same site gives the same outcomes in every run.
+- **An outcome** is written in lines: the words that came or went and where they stand, looks that changed, the file of a picture, the
+  shapes of a drawing that moved, what follows by itself and after how long, where a link leads, what would leave the page.
+- **The recording** is `outcomes/<page>.json`, one act after another. An act like an earlier one names it and the lines that differ. Where
+  a browser or a width shows something else, its lines stand beside. Numbers of places in a drawing may differ by a point.
+- **Addresses.** `site-landings` opens every address that a link or the search leads to, and compares the heading and the first words
+  where the reader comes out. They stand under `places` in the recording of the page they lead to.
+- **Nothing is left out in silence.** `site-reach` fails for a thing that the walk found and could not use. What is left alone has its
+  reason in `crawl/pages.mjs`, and each recording counts what was found and used under `reach`. A new control fails with "new control,
+  no recording". A new thing to press needs no new test: run the accept step.
+
+A recording cannot know that the site was wrong on the day it was made. These rules need no recording:
+
+- `site-link-words`: the words of a link in a list, card, menu or row against the heading where it leads, and the number of a note
+  against the place of its source. Links that differ for a good reason stand in `crawl/honest.json`, each read by a person.
+- `site-cross` (`crawl/checks.mjs`), after each act: the open book against `canon-data.json`, the large picture against the gallery's
+  list, the state against the list of all fifty, the score against the marked answers, the line and the marker against the page's own
+  table, Pangram's dials, the share of the weights, the number of results, the country codes, the title of a card closed and open.
+- `site-facts-agree` and `site-facts`, in the files. `truth.json` stays beside the recording: it holds what no file of the site can say
+  (`fixed`), and its check of captions, books and laws covers the whole site in a second, also the pages that a publish did not touch.
+
+**What the walk does not see:** the width of 768 points; two presses within a tenth of a second; a second and third visit, beyond the one
+reload; another day than 24 December 2026; the printed page; a wrong picture under a right name of a file; three acts that go wrong in one order alone; pinches.
+The stats page is walked with a fixed file of numbers (`crawl/stats-data.json`), because its own is new every day.
+
 ## The right answers: truth.json
 
 A page cannot say whether its own answer is right: two captions that changed places agree with themselves. So the facts stand
@@ -127,44 +167,20 @@ press needs a row there.
   checks.
 - `shared.mjs` tests what many pages share: the menu, the bar, the share card, the search, the appendix, Load more, the
   old addresses and the page for a wrong address.
-- `pieces/` holds a test for each thing a reader can press on one page.
+- `crawl/` holds the walk, its recording and the rules that go with it.
+- `pieces/` holds what a recording cannot tell of one page: fits, fingers, the form, moving drawings.
 
 After every test, whatever it pressed, `run.mjs` reports script errors, lost files and requests to anybody outside
 (`site-after-a-press`).
 
 `Tests/REGISTER.json` has a row for each of them, with its widths and browsers: a test that is cut down to fewer stops the run. The rule checker fails when a test has no row or a row has no test.
 
-## When a page gains something to press
+## When a page changes on purpose, or gains something to press
 
-The test `site-controls-known` fails and names the new control. Then:
+Run the accept step. A test of its own in `pieces/` is for what a recording cannot hold: whether something fits in the window, a real
+finger, the message form, a drawing that moves. Such a test needs a row in `Tests/REGISTER.json` and a planted fault in `plants.py`:
 
-1. Open the file in `pieces/` for that page, or start one. All files there are read.
-2. Write the test. It does what the page's own sentence tells the reader to do, then looks at what the page shows.
-
-       test('site-new-thing', { pages: ['folder/page.html'], covers: ['#thing button'] }, async (t) => {
-         await t.open();
-         await t.orientation('#thing .orient', '#thing button', /Press the button/);
-         await t.press('#thing button');
-         await t.expect(async () => t.same(await t.words('#thing .answer'), t.facts.things.one), 'the button was pressed and the answer is another one');
-         t.did();
-       });
-
-   Compare with what the file says (`t.facts`), never with what the page has just said. A condition that is given as a
-   function is asked again until it comes true, so a slow machine is no fault. `covers` names the controls that the test
-   presses. The words in `expect` are what a reader would see when it goes
-   wrong. `t.did()` says that the test looked at something. A test that never says so fails.
-3. Add a row to `Tests/REGISTER.json`: kind `site`, levels `site-quick` and `site-full`, and `tests` with the file and the
-   name: `Tests/site/pieces/file.mjs#site-new-thing`.
-4. Break the page in a copy of the site and see the test fail with clear words. Add the fault to `plants.py`, which makes each
-   of its faults alone in a scratch copy and runs the test that must notice:
-
-       python3 Tests/site/plants.py --site FOLDER "words of its name"
-
-## When a page changes on purpose
-
-A test holds the words and the steps of its page. When a button gets a new name or a game gets a new step, the test
-fails, and it should. Change the test on the same day as the page. This happened on the first day: the mirror search
-gained a question while these tests were being written, and three tests named it within the hour.
+    python3 Tests/site/plants.py --site FOLDER "words of its name"
 
 ## Faults that are known
 
@@ -186,7 +202,7 @@ A row has `id` (the test), `page`, `key` (copy it from the results file), `width
 - At phone width WebKit and Chromium get real taps. A finger's drag is real in Chromium alone, for the red line, the marker and
   the gallery. WebKit gets the events of one, and the test asks for the page's rule about scrolling. Pinches are not made.
   Firefox has no phone mode here, so it gets a narrow window and the mouse.
-- Whether a caption describes its picture. truth.json holds the pairs as they stood when a person looked at them.
+- Whether a caption describes its picture. truth.json and the recording hold the pairs as they stood when a person looked at them.
 - The letters are stand-ins with the widths of Apple's letters, not the letters themselves.
 - Larger text set on the device, a slow network, a lost connection in the middle of a page, and a real screen reader are
   not tested.

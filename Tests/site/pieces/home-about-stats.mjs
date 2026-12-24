@@ -5,6 +5,19 @@ import { TRUTH } from '../files-more.mjs';
 import { inside } from '../lib/site.mjs';
 
 
+// What the twelve cards say and open is in outcomes/. Here: the open card holds its words and shows its drawing.
+test('site-home-layout', { pages: ['index.html'] }, async (t) => {
+  await t.open(); await t.readThrough(); await t.top();
+  const n = await t.p.locator('.col').count();
+  for (let i = 1; i <= n; i++) {
+    await t.press('#b-' + i, { calm: 1150 });
+    if (!await t.expect(async () => await t.sees(`#p-${i} .blurb`, 2500), `card ${i} was pressed and does not open`)) continue;
+    await t.expect(() => t.p.evaluate((k) => { const w = document.querySelector(`#p-${k} .words`).getBoundingClientRect(), c = document.querySelector('#col-' + k).getBoundingClientRect(); return w.left >= c.left - 2 && w.right <= c.right + 2 && w.right <= innerWidth + 1; }, i), `the words of the open card ${i} run out of the card`);
+    await t.expect(() => t.p.evaluate((k) => [...document.querySelectorAll(`#p-${k} .art img`)].filter((m) => m.checkVisibility()).every((m) => m.complete && m.naturalWidth > 0), i), `the open card ${i} shows no drawing`);
+    t.did();
+  }
+});
+
 // ---- the message form. The Worker's address is read from the page, each request to it is answered here, and none leaves.
 const GOOD = { email: 'reader@example.com', message: 'A test message. The globe is lovely.' };
 async function form(t, answer) {

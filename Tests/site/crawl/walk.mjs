@@ -2,14 +2,12 @@
 // and writes down what the page then shows. What it writes is compared with the recording in Tests/site/outcomes/.
 import { code } from '../lib/reader.mjs';
 import { hintsFor } from './pages.mjs';
+import { SHARED } from './record.mjs';
 
 export const EYES = ['../crawl/clock.js', '../crawl/eyes.js', '../crawl/diff.js'].map(code).join('\n');
 const LAST = /^(close|done|back|cancel|\u00d7|skip)\b|close$/i, SEVERAL = 120;
 const short = (s, n = 60) => s.length > n + 50 ? `${s.slice(0, n)}\u2026 [${s.length} letters, ${sum(s)}]` : s;
 const sum = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) h = (Math.imul(h, 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
-
-// The bar, the menu, the share card: the same on every page, written into each by a script.
-export const SHARED = /^((after .*?: )?(#am-mini|#share-panel) |(after .*?: )?(button|link) "(Menu|Close menu|Share this (page|article)|Artificial Minds, home|Search the site)")/;
 
 export class Walk {
   constructor(t) {

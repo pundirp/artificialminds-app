@@ -39,6 +39,7 @@ export function literal(code, at) {
   return value();
 }
 // Another script of the page may use the same name for something else: the first one that is a plain value is meant.
+export const literalOf = (text, name) => set(text, name);
 const set = (text, name) => { for (const m of text.matchAll(new RegExp(`(?:var |window\\.|const )${name}\\s*=\\s*`, 'g'))) try { return literal(text, m.index + m[0].length); } catch { /* the next one */ } return must(null, name); };
 const block = (text, id, to) => { const a = text.indexOf(`id="${id}"`); must(a > 0, '#' + id); const b = to ? text.indexOf(to, a) : text.length; return text.slice(a, b > 0 ? b : text.length); };
 const all = (text, re) => [...text.matchAll(re)];

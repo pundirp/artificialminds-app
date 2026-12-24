@@ -94,7 +94,7 @@ export async function insideOf(t, box) {
 // What looks like a fault and is the point of a figure: the white words of a hidden attack in Your Order Is on the Truck.
 const BY_DESIGN = [['FAINT', '.hidden-line'], ['FAINT', '#fig-hidden-line > .hl-nw']];
 
-const ALSO = ['site-layout', 'site-pictures', 'site-names', 'site-headings', 'site-contrast', 'site-colours', 'site-controls-known', 'site-way-back', 'site-link-tabs', 'site-anchors-live', 'site-hidden-text'];
+const ALSO = ['site-layout', 'site-pictures', 'site-names', 'site-headings', 'site-contrast', 'site-colours', 'site-way-back', 'site-link-tabs', 'site-anchors-live', 'site-hidden-text'];
 test('site-loads', { pages: (s) => s.pages, also: ALSO }, async (t) => {
   await t.open();
   await t.readThrough();
@@ -107,8 +107,7 @@ test('site-loads', { pages: (s) => s.pages, also: ALSO }, async (t) => {
   await t.pause(250);
   await layout(t);
 
-  const covered = tests.filter((x) => pagesOf(x, t.site).includes(t.page)).flatMap((x) => x.covers).join(',');
-  const seen = await t.p.evaluate(`(${LOOK})(${JSON.stringify(covered)})`);
+  const seen = await t.p.evaluate(`(${LOOK})('*')`);
   // On a slow machine a picture can come later than the measuring. A reader who looks at its place sees it come: so go there
   // and wait. Only a picture that never comes is lost.
   const lost = seen.pictures.filter((f) => f.kind === 'LOST');
@@ -121,8 +120,8 @@ test('site-loads', { pages: (s) => s.pages, also: ALSO }, async (t) => {
   const inkless = [];
   for (const f of seen.pale.slice(0, 12)) if (!await t.hasInk(f.box)) inkless.push(f);
   seen.pale = inkless;
-  t.did('site-pictures', seen.images + 1); t.did('site-names', seen.named); t.did('site-headings'); t.did('site-contrast', seen.texts); t.did('site-colours'); t.did('site-controls-known');
-  for (const [list, id] of [['pictures', 'site-pictures'], ['names', 'site-names'], ['headings', 'site-headings'], ['contrast', 'site-contrast'], ['colours', 'site-colours'], ['controls', 'site-controls-known'], ['odd', 'site-contrast'], ['pale', 'site-contrast']]) for (const f of seen[list]) if (!BY_DESIGN.some((x) => f.kind === x[0] && f.where.includes(x[1]))) await report(t, id, f);
+  t.did('site-pictures', seen.images + 1); t.did('site-names', seen.named); t.did('site-headings'); t.did('site-contrast', seen.texts); t.did('site-colours');
+  for (const [list, id] of [['pictures', 'site-pictures'], ['names', 'site-names'], ['headings', 'site-headings'], ['contrast', 'site-contrast'], ['colours', 'site-colours'], ['odd', 'site-contrast'], ['pale', 'site-contrast']]) for (const f of seen[list]) if (!BY_DESIGN.some((x) => f.kind === x[0] && f.where.includes(x[1]))) await report(t, id, f);
 
   // ---- words that stand in the page and that no reader sees
   await hiddenText(t);
