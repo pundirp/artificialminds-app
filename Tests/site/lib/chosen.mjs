@@ -38,6 +38,9 @@ const PAIR = { webkit: 375, chromium: 1280 };
 const ONE_PAGE = ['site-menu', 'site-bar', 'site-share'];                         // on one changed page, or on the front page
 export const LATER = ['site-focus', 'site-scripts-off', 'site-other-sizes', 'site-later', 'site-redirects', 'site-menu-keys', 'site-wrong-address', 'site-search-field', 'site-more-articles', 'site-moving-drawings'];   // the hourly run has them
 export function inCut(t, common, page, width, engine, { first, extra }) {
+  // The walk: a changed page whole, in Safari's engine as a phone and in Chrome's as a computer. Of the others the opening alone, as a computer.
+  if (t.id === 'site-outcomes') return extra.has(page) && page !== first ? engine === 'chromium' && width === 1280 : width === PAIR[engine];
+  if (t.id === 'site-landings') return engine === 'chromium';
   if (LATER.includes(t.id)) return false;
   if (t.id === 'site-loads' && !extra.has(page)) return width !== 768;
   if (ONE_PAGE.includes(t.id) && page !== first) return false;

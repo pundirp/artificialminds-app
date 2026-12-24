@@ -1,5 +1,7 @@
 // What can be read in the files, with no browser: links, lists, addresses that must not be there, the house rules.
 // Each check gives back [how much it looked at, faults, notes]. A fault: { page, says, key }.
+import fs from 'node:fs';
+import { linkWords } from './crawl/words.mjs';
 import { more, privateMore } from './files-more.mjs';
 import { ADDRESS, inside, parts, tags, unescape, words } from './lib/site.mjs';
 
@@ -10,7 +12,11 @@ const MADE = /^(search$|q=|wk-)/;
 // A style without its comments and without the questions it asks the browser (@supports).
 const bare = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/@supports[^{]*\{/g, '@supports {');
 
+// Links whose words and place differ for a good reason, each read by a person.
+const HONEST = JSON.parse(fs.readFileSync(new URL('crawl/honest.json', import.meta.url), 'utf8'));
+
 export const checks = {
+  'site-link-words': linkWords(HONEST),
   'site-links': (s) => {
     const faults = [], ids = new Map(); let n = 0;
     const idsOf = (f) => {
@@ -37,7 +43,7 @@ export const checks = {
       const p = parts(s.text(page));
       for (const { tag, a } of tags(p.markup)) {
         if (tag === 'use') continue;             // a drawing's own parts, which its script may name before they are chosen
-        for (const k of ['href', 'src', 'poster', 'data-full', 'data-layers']) if (a[k] !== undefined && !/^(data:|mailto:|tel:|javascript:|blob:)/.test(a[k])) look(a[k], page, tag === 'a' ? 'a link' : `a ${tag === 'img' ? 'picture' : tag}`);
+        for (const k of ['href', 'src', 'poster', 'data-full', 'data-layers']) if (a[k] !== undefined && !(/^data-/.test(k) && !/^(img|a|source|picture|button)$/.test(tag)) && !/^(data:|mailto:|tel:|javascript:|blob:)/.test(a[k])) look(a[k], page, tag === 'a' ? 'a link' : `a ${tag === 'img' ? 'picture' : tag}`);
         if (a.srcset) for (const x of a.srcset.split(/,\s+/)) look(x.trim().split(/\s+/)[0], page, 'a picture');
         if (tag === 'meta' && /^(og:image|og:url|twitter:image)$/.test(a.property || a.name || '')) look(a.content || '', page, 'the card that other sites show');
       }

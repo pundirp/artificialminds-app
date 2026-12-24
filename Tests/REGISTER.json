@@ -1615,25 +1615,6 @@
    ]
   },
   {
-   "id": "site-controls-known",
-   "name": "Every control on every page belongs to a test",
-   "area": "Website: Coverage",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/visit.mjs#site-controls-known"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
    "id": "site-way-back",
    "name": "Every page has a way back to its essay or to the front page",
    "area": "Website: Links",
@@ -1724,25 +1705,6 @@
    ]
   },
   {
-   "id": "site-menu",
-   "name": "The menu opens, its rows lead to their pages, and it closes with Escape and with a press outside",
-   "area": "Website: Menu",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/shared.mjs#site-menu"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
    "id": "site-menu-keys",
    "name": "The menu works from the keyboard alone",
    "area": "Website: Menu",
@@ -1779,25 +1741,6 @@
    ]
   },
   {
-   "id": "site-share",
-   "name": "The share card opens, copies the address of its page and closes",
-   "area": "Website: Share",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/shared.mjs#site-share"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
    "id": "site-search",
    "name": "A word from the site finds its page, and the result opens at the place",
    "area": "Website: Search",
@@ -1809,24 +1752,6 @@
    "kind": "site",
    "tests": [
     "Tests/site/shared.mjs#site-search"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
-   "id": "site-search-field",
-   "name": "The search field opens, clears, shows more, says when nothing is found, and closes",
-   "area": "Website: Search",
-   "levels": [
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/shared.mjs#site-search-field"
    ],
    "widths": [
     375,
@@ -1853,43 +1778,6 @@
    ]
   },
   {
-   "id": "site-appendix",
-   "name": "Every part of an appendix opens and closes",
-   "area": "Website: Reading an essay",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/shared.mjs#site-appendix"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
-   "id": "site-more-articles",
-   "name": "Load more shows the other articles, and each leads to its page",
-   "area": "Website: Reading an essay",
-   "levels": [
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/shared.mjs#site-more-articles"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
    "id": "site-redirects",
    "name": "Every old address leads to the page that took its place",
    "area": "Website: Links",
@@ -1903,156 +1791,6 @@
    ],
    "widths": [
     1280
-   ]
-  },
-  {
-   "id": "site-mirror-search",
-   "name": "The mirror search: nine paced lines, the report, and the second report",
-   "area": "Website: Can Artificial Minds Feel?",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/feel.mjs#site-mirror-search"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
-   "id": "site-mirror-search-skip",
-   "name": "The mirror search can be skipped, and done with no report",
-   "area": "Website: Can Artificial Minds Feel?",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/feel.mjs#site-mirror-search-skip"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
-   "id": "site-human-or-machine",
-   "name": "Human or Machine: ten answers, the score and the backs of the cards agree",
-   "area": "Website: Can Artificial Minds Feel?",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/feel.mjs#site-human-or-machine"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
-   "id": "site-human-or-machine-early",
-   "name": "Human or Machine tells a reader who reveals early what was not answered",
-   "area": "Website: Can Artificial Minds Feel?",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/feel.mjs#site-human-or-machine-early"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
-   "id": "site-grammar-trap",
-   "name": "The Grammar Trap: each red word lifts out, and all go back",
-   "area": "Website: Can Artificial Minds Feel?",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/feel.mjs#site-grammar-trap"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
-   "id": "site-light-line",
-   "name": "Where the light begins: the line and the marker follow the hand and answer where they rest",
-   "area": "Website: Can Artificial Minds Feel?",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/feel.mjs#site-light-line"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
-   "id": "site-light-keys",
-   "name": "Where the light begins works from the keyboard",
-   "area": "Website: Can Artificial Minds Feel?",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/feel.mjs#site-light-keys"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
-   "id": "site-light-tap",
-   "name": "Where the light begins: a tap on the column brings the line there",
-   "area": "Website: Can Artificial Minds Feel?",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/feel.mjs#site-light-tap"
-   ],
-   "widths": [
-    375
    ]
   },
   {
@@ -2094,25 +1832,6 @@
    ]
   },
   {
-   "id": "site-close-the-gaps",
-   "name": "The Stitched Movie: the gaps close and open again",
-   "area": "Website: Can Artificial Minds Feel?",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/feel.mjs#site-close-the-gaps"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
    "id": "site-unseen-time",
    "name": "The Stitched Movie counts the time not seen",
    "area": "Website: Can Artificial Minds Feel?",
@@ -2124,41 +1843,6 @@
    "kind": "site",
    "tests": [
     "Tests/site/pieces/feel.mjs#site-unseen-time"
-   ],
-   "widths": [
-    1280
-   ]
-  },
-  {
-   "id": "site-law-map",
-   "name": "The map of the states tells the story of the state that is pressed",
-   "area": "Website: Artificial Minds and the Law",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/law.mjs#site-law-map"
-   ],
-   "widths": [
-    768,
-    1280
-   ]
-  },
-  {
-   "id": "site-law-map-keys",
-   "name": "The map of the states works from the keyboard",
-   "area": "Website: Artificial Minds and the Law",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/law.mjs#site-law-map-keys"
    ],
    "widths": [
     1280
@@ -2179,177 +1863,6 @@
    ],
    "widths": [
     375
-   ]
-  },
-  {
-   "id": "site-law-list",
-   "name": "The list under the map holds all 50 states",
-   "area": "Website: Artificial Minds and the Law",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/law.mjs#site-law-list"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
-   "id": "site-story-guess",
-   "name": "The guess gets the answer that belongs to it",
-   "area": "Website: A Likely Story",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/story.mjs#site-story-guess"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
-   "id": "site-story-twain",
-   "name": "The reader's picks among Twain's sentences are counted right",
-   "area": "Website: A Likely Story",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/story.mjs#site-story-twain"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
-   "id": "site-story-pangram",
-   "name": "Pangram runs on both passages and the dials show its scores",
-   "area": "Website: A Likely Story",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/story.mjs#site-story-pangram"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
-   "id": "site-story-pangram-mixed",
-   "name": "Pangram runs on the mixed paragraph and the dial shows its score",
-   "area": "Website: A Likely Story",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/story.mjs#site-story-pangram-mixed"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
-   "id": "site-story-humanize",
-   "name": "Each text is rewritten and then scored",
-   "area": "Website: A Likely Story",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/story.mjs#site-story-humanize"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
-   "id": "site-story-cat-and-mouse",
-   "name": "Cat and mouse goes move by move, and can be shown at once",
-   "area": "Website: A Likely Story",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/story.mjs#site-story-cat-and-mouse"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
-   "id": "site-truck-weights",
-   "name": "Each model shows its own share, drawn to size",
-   "area": "Website: Your Order Is on the Truck",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/essays.mjs#site-truck-weights"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
-   "id": "site-truck-white-text",
-   "name": "The white text of the hidden attack shows and hides",
-   "area": "Website: Your Order Is on the Truck",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/essays.mjs#site-truck-white-text"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
    ]
   },
   {
@@ -2461,63 +1974,6 @@
    ]
   },
   {
-   "id": "site-canon-filter",
-   "name": "Fiction, Nonfiction and All 50 show those books",
-   "area": "Website: The AI-Future Canon",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/canon.mjs#site-canon-filter"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
-   "id": "site-canon-table",
-   "name": "The full table opens with its 70 books",
-   "area": "Website: The AI-Future Canon",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/canon.mjs#site-canon-table"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
-   "id": "site-gallery-viewer",
-   "name": "A picture opens large under its own name, steps on and back, and closes three ways",
-   "area": "Website: Still Point",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/gallery.mjs#site-gallery-viewer"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
    "id": "site-gallery-zoom",
    "name": "A large picture zooms and comes back",
    "area": "Website: Still Point",
@@ -2536,42 +1992,6 @@
    ]
   },
   {
-   "id": "site-gallery-step",
-   "name": "The ruler under a picture leads through the collection",
-   "area": "Website: Still Point",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/gallery.mjs#site-gallery-step"
-   ],
-   "widths": [
-    1280
-   ]
-  },
-  {
-   "id": "site-gallery-note",
-   "name": "The note about a picture shows in full",
-   "area": "Website: Still Point",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/gallery.mjs#site-gallery-note"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
    "id": "site-gallery-address",
    "name": "An address that names a picture opens it",
    "area": "Website: Still Point",
@@ -2587,61 +2007,6 @@
    "widths": [
     1280,
     375
-   ]
-  },
-  {
-   "id": "site-gallery-share",
-   "name": "A picture's address can be copied and its file downloaded",
-   "area": "Website: Still Point",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/gallery.mjs#site-gallery-share"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
-   "id": "site-home-cards",
-   "name": "Each of the twelve cards opens and leads to its page",
-   "area": "Website: Front page",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/home-about-stats.mjs#site-home-cards"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
-   "id": "site-home-keys",
-   "name": "The cards open and close from the keyboard",
-   "area": "Website: Front page",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/home-about-stats.mjs#site-home-keys"
-   ],
-   "widths": [
-    1280
    ]
   },
   {
@@ -2759,25 +2124,6 @@
    ]
   },
   {
-   "id": "site-stats-day",
-   "name": "A day on the chart tells its numbers",
-   "area": "Website: Stats",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/home-about-stats.mjs#site-stats-day"
-   ],
-   "widths": [
-    375,
-    768,
-    1280
-   ]
-  },
-  {
    "id": "site-hidden-text",
    "name": "No words of a page are lost from sight: not see-through, not covered, not cut away, not beside the page",
    "area": "Website: Every page",
@@ -2836,57 +2182,6 @@
    ]
   },
   {
-   "id": "site-canon-every-book",
-   "name": "Each of the 70 books opens with its own story, author, scores, cover and way to buy",
-   "area": "Website: The AI-Future Canon",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/canon.mjs#site-canon-every-book"
-   ],
-   "widths": [
-    1280
-   ]
-  },
-  {
-   "id": "site-mirror-search-waits",
-   "name": "Each line of the mirror search offers Continue by itself after its own time",
-   "area": "Website: Can Artificial Minds Feel?",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/feel.mjs#site-mirror-search-waits"
-   ],
-   "widths": [
-    1280
-   ]
-  },
-  {
-   "id": "site-light-every-place",
-   "name": "Every place of the red line and of the marker gives its own answer and lights its own things",
-   "area": "Website: Can Artificial Minds Feel?",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/feel.mjs#site-light-every-place"
-   ],
-   "widths": [
-    1280
-   ]
-  },
-  {
    "id": "site-light-finger",
    "name": "A finger drags the red line and the marker, and the page holds still",
    "area": "Website: Can Artificial Minds Feel?",
@@ -2905,23 +2200,6 @@
    "engines": [
     "chromium",
     "webkit"
-   ]
-  },
-  {
-   "id": "site-gallery-every-picture",
-   "name": "Each picture shows under its own name, with its own note, from its own file",
-   "area": "Website: Still Point",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/gallery.mjs#site-gallery-every-picture"
-   ],
-   "widths": [
-    1280
    ]
   },
   {
@@ -2961,23 +2239,6 @@
    "widths": [
     375,
     768,
-    1280
-   ]
-  },
-  {
-   "id": "site-law-every-state",
-   "name": "Each of the 50 states on the map tells its own two stories under its own group",
-   "area": "Website: The law",
-   "levels": [
-    "site-quick",
-    "site-full"
-   ],
-   "devices": [],
-   "kind": "site",
-   "tests": [
-    "Tests/site/pieces/law.mjs#site-law-every-state"
-   ],
-   "widths": [
     1280
    ]
   },
@@ -3077,6 +2338,95 @@
    "kind": "site",
    "tests": [
     "Tests/site/files-more.mjs#site-menu-files"
+   ]
+  },
+  {
+   "id": "site-outcomes",
+   "name": "Everything a reader can act on shows what it showed when the owner last looked at the site",
+   "area": "Website: Outcomes",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/crawl/outcomes.mjs#site-outcomes"
+   ],
+   "widths": [
+    375,
+    1280
+   ]
+  },
+  {
+   "id": "site-reach",
+   "name": "Nothing on a page that can be pressed, typed in, dragged or pointed at is left out in silence",
+   "area": "Website: Outcomes",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/crawl/outcomes.mjs#site-reach"
+   ],
+   "widths": [
+    375,
+    1280
+   ]
+  },
+  {
+   "id": "site-cross",
+   "name": "After each act the page agrees with the site's own data: books, pictures, laws, answers, scores and counts",
+   "area": "Website: Outcomes",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/crawl/outcomes.mjs#site-cross"
+   ],
+   "widths": [
+    375,
+    1280
+   ]
+  },
+  {
+   "id": "site-landings",
+   "name": "Every address that a link or the search leads to brings the reader to the place it brought them to before",
+   "area": "Website: Outcomes",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/crawl/outcomes.mjs#site-landings"
+   ],
+   "widths": [
+    1280
+   ],
+   "engines": [
+    "chromium",
+    "webkit"
+   ]
+  },
+  {
+   "id": "site-link-words",
+   "name": "The words of a link fit the place it leads to, and a note's number is the number of its source",
+   "area": "Website: Links",
+   "levels": [
+    "site-quick",
+    "site-full"
+   ],
+   "devices": [],
+   "kind": "site",
+   "tests": [
+    "Tests/site/files.mjs#site-link-words"
    ]
   }
  ]

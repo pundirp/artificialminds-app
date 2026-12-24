@@ -49,6 +49,7 @@ export class Reader {
       if (!add()) new MutationObserver((_, o) => { if (add()) o.disconnect(); }).observe(document, { childList: true });
     }, letters ||= standIns());
     if (this.before) await this.context.addInitScript(this.before);
+    if (this.early) await this.early();
     this.p = await this.context.newPage();
     if (clock) await this.p.clock.install();
     this.coming = new Set();

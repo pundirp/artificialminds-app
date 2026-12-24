@@ -3,41 +3,6 @@ import { TRUTH } from '../files-more.mjs';
 import { test } from '../lib/tests.mjs';
 import { layout } from '../visit.mjs';
 
-test('site-truck-weights', { pages: ['feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html'], covers: ['#wk-share button'] }, async (t) => {
-  await t.open();
-  // The share is worked out here anew: 3.6 bits for each number in the weights, 4 bytes for each token of text (truth.json).
-  const n = await t.p.locator('#wk-share .wk-live button').count(), seen = new Set(), models = t.facts.models, box = TRUTH.fixed['weights box'];
-  const big = (x) => x >= 1e12 ? `${Math.round(x / 1e10) / 100} trillion` : `${Math.round(x / 1e7) / 100} billion`;
-  await t.expect(n === Object.keys(models).length, `the figure offers ${n} models, and its list has ${Object.keys(models).length}`);
-  for (let i = 0; i < n; i++) {
-    const b = t.p.locator('#wk-share .wk-live button').nth(i), name = await t.words(b);
-    await t.press(b, { calm: 350 });
-    await t.expect(async () => await b.getAttribute('aria-pressed') === 'true', `${name} was picked and is not marked`);
-    const m = models[name], right = m && (m.weights * box['bits in a number'] / 8) / (m.tokens * box['bytes in a token']) * 100;
-    if (!await t.expect(m, `"${name}" is not in the figure's own list`)) continue;
-    await t.expect(async () => await t.words('#wk-share .wk-pct') === String(Number(right.toPrecision(2))) + '%', async () => `for ${name} the figure says ${await t.words('#wk-share .wk-pct')}, and its numbers give ${Number(right.toPrecision(2))}%`);
-    await t.expect(async () => t.starts(await t.words('#wk-share .wk-note'), `${m.full}, ${m.maker}, ${m.date}: ${big(m.tokens)} tokens of text, ${big(m.weights)} numbers in the weights.`) && /mixture-of-experts/.test(await t.words('#wk-share .wk-note')) === m.moe, async () => `the note about ${name} reads "${await t.words('#wk-share .wk-note')}"`);
-    // A square too small to see gets a ring round it.
-    await t.expect(async () => await t.p.locator('#wk-share .wk-ring').isVisible() === (Math.sqrt(right / 100) * 100 < 2.2), `for ${name} the ring that shows where the tiny square lies is ${Math.sqrt(right / 100) * 100 < 2.2 ? 'missing' : 'there without need'}`);
-    await t.expect(async () => (await t.words('#wk-share .wk-note')).startsWith(name.split(' ')[0]), `${name} was picked and the note tells of another model`);
-    const share = parseFloat(await t.words('#wk-share .wk-pct')), side = await t.p.evaluate(() => document.querySelector('.wk-kept').getBoundingClientRect().width / document.querySelector('.wk-sq').getBoundingClientRect().width);
-    await t.expect(Math.abs(Math.sqrt(share / 100) - side) < .02, `for ${name} the small square is not drawn to the share it states, ${share}%`);
-    seen.add(share);
-  }
-  await t.expect(seen.size > 1, 'every model shows the same share');
-  t.did();
-});
-test('site-truck-white-text', { pages: ['feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html'], covers: ['#fig-hidden-line button'] }, async (t) => {
-  await t.open();
-  const b = t.p.locator('#fig-hidden-line .ia-toggle'), colours = () => t.p.locator('#fig-hidden-line .hidden-line').evaluate((e) => getComputedStyle(e).color + getComputedStyle(e).backgroundColor);
-  const was = await colours();
-  await t.press(b, { calm: 600 });
-  await t.expect(async () => await colours() !== was, 'Show the white text was pressed and the hidden line stays white');
-  await t.expect(async () => await t.words(b) === 'Hide the white text', 'the button does not offer to hide the text again');
-  await t.press(b, { calm: 600 });
-  await t.expect(async () => await colours() === was, 'Hide the white text does not hide it');
-  t.did();
-});
 test('site-mind-clipping', { pages: ['artificial-mind-of-your-own/a-talking-machine-of-your-own.html'], covers: ['#clip-box button'] }, async (t) => {
   await t.open();
   const link = '.clip-more a', box = '#clip-box';

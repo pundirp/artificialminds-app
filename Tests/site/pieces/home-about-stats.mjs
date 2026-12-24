@@ -4,47 +4,6 @@ import crypto from 'node:crypto';
 import { TRUTH } from '../files-more.mjs';
 import { inside } from '../lib/site.mjs';
 
-test('site-home-cards', { pages: ['index.html'], covers: ['.c-open'] }, async (t) => {
-  await t.open();
-  await t.readThrough(); await t.top();
-  const n = await t.p.locator('.col').count(), cards = Object.entries(t.facts.cards);
-  await t.expect(n === cards.length, `the front page's file holds ${cards.length} cards and ${n} show`);
-  await t.expect(n >= 12, `the front page shows ${n} cards, twelve were there`);
-  for (let i = 1; i <= n; i++) {
-    const col = t.p.locator('#col-' + i), door = '#b-' + i;
-    const label = await t.p.locator(door).evaluate((e) => (e.getAttribute('aria-label') || e.textContent).trim());
-    await t.expect(label.length > 4, `card ${i} has no title while it is closed`);
-    await t.press(door, { calm: 1150 });
-    if (!await t.expect(async () => await t.p.locator(door).getAttribute('aria-expanded') === 'true' && await t.sees(`#p-${i} .blurb`, 2500), `card ${i} was pressed and does not open`)) continue;
-    await t.expect(async () => await t.p.locator('.col.is-open').count() === 1, 'two cards are open at once');
-    const link = t.p.locator(`#p-${i} .title a`), to = inside(await link.getAttribute('href'), t.page);
-    await t.expect(to && t.site.files.has(to.file), `card ${i} leads to a page that is not there`);
-    // The words on the card and the page behind it are the same piece: its title is the main heading there.
-    const words = await t.words(`#p-${i} .title .tt`), head = t.facts.pages[to?.file]?.heading || '';
-    await t.expect(t.starts(words, head) || t.starts(head, words), `card ${i} reads "${words}" and leads to "${head}"`);
-    const [page, card] = cards[i - 1];
-    await t.expect(to.file === page && t.same(words, card.title) && t.starts(await t.words(`#p-${i} .blurb`), card.blurb), `card ${i} does not show the words of ${page}`);
-    await t.expect(await t.p.evaluate((k) => [...document.querySelectorAll(`#p-${k} a`)].every((a) => a.href === document.querySelector(`#p-${k} .title a`).href), i), `the picture and the title of card ${i} lead to different pages`);
-    const cut = () => t.p.evaluate((k) => { const w = document.querySelector(`#p-${k} .words`).getBoundingClientRect(), c = document.querySelector('#col-' + k).getBoundingClientRect(); return w.left < c.left - 2 || w.right > c.right + 2 || w.right > innerWidth + 1; }, i);
-    await t.expect(async () => !await cut(), `the words of the open card ${i} run out of the card`);
-    const pic = () => t.p.evaluate((k) => [...document.querySelectorAll(`#p-${k} .art img`)].filter((m) => m.checkVisibility()).every((m) => m.complete && m.naturalWidth > 0), i);
-    await t.expect(pic, `the open card ${i} shows no drawing`);
-    if (i === 3) { await t.key('Escape', 900); await t.expect(async () => await t.p.locator('.col.is-open').count() === 0, 'Escape does not close the open card'); await t.press(door, { calm: 1150 }); }
-    // Every card is followed by one of the nine visits that browsers and widths make.
-    if (i % 9 === ({ webkit: 0, chromium: 1, firefox: 2 }[t.engine] * 3 + [375, 768, 1280].indexOf(t.width))) { const p = await t.follow(() => t.press(link), to.file); if (await t.expect(p, `the title of card ${i} was pressed and its page does not open`)) { const h = await p.locator('h1').first().innerText(); await t.expect(t.starts(words, h) || t.starts(h, words), `card ${i} reads "${words}" and the page that opens is "${h}"`); } await t.open(); }
-  }
-  t.did();
-});
-test('site-home-keys', { pages: ['index.html'], widths: [1280] }, async (t) => {
-  await t.open();
-  await t.key('Tab');
-  await t.p.locator('#b-2').focus(); await t.pause(200);
-  await t.key('Enter', 1100);
-  await t.expect(async () => await t.p.locator('#b-2').getAttribute('aria-expanded') === 'true' || await t.p.locator('#col-2.is-open').count() === 1, 'Enter on a closed card does not open it');
-  await t.key('Escape', 1000);
-  await t.expect(async () => await t.p.locator('.col.is-open').count() === 0, 'Escape does not close the card that the keyboard opened');
-  t.did();
-});
 
 // ---- the message form. The Worker's address is read from the page, each request to it is answered here, and none leaves.
 const GOOD = { email: 'reader@example.com', message: 'A test message. The globe is lovely.' };
@@ -212,23 +171,5 @@ test('site-stats-figures', { pages: ['stats/stats.html'] }, async (t) => {
   }
   for (const c of ['c-time', 'c-projects', 'c-countries', 'c-browsers', 'c-systems', 'c-sizes', 'c-referrers']) await t.expect(async () => await t.p.evaluate((i) => { const e = document.getElementById(i); return e.getBoundingClientRect().height > 30 && !!e.querySelector('svg rect,svg path,svg line,div'); }, c), `the chart ${c} is empty`);
   await t.expect(async () => /^updated \w/i.test(await t.words('#updated')) && !/no data/i.test(await t.words('#updated')), 'the page does not say when its numbers were made');
-  t.did();
-});
-test('site-stats-day', { pages: ['stats/stats.html'], covers: ['#c-time'] }, async (t) => {
-  await t.open();
-  await t.until(() => document.querySelector('#c-time svg'));
-  await t.orientation('#h-time', '#c-time', /Hover over the chart, or tap it/);
-  // Three days are pointed at. The day, its two numbers, the line and the two dots must be those of the data file.
-  const days = JSON.parse(t.site.text('stats/data.json')).daily, M = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
-  const box = await t.reach('#c-time svg'), W = await t.p.evaluate(() => +document.querySelector('#c-time svg').getAttribute('width')), l = W < 520 ? 28 : 36, y = box.y + box.height / 2;
-  for (const i of [Math.round(days.length * .3), Math.round(days.length * .62), days.length - 2]) {
-    const d = days[i], at = l + i * (W - l - 4) / (days.length - 1), x = box.x + at * box.width / W;
-    if (t.touch) await t.tapAt(x, y); else { await t.p.mouse.move(x - 9, y); await t.p.mouse.move(x, y); await t.pause(200); }
-    const count = (n, w) => `${n.toLocaleString('en-US')} ${w}${n === 1 ? '' : 's'}`, want = [`${M[+d.day.slice(5, 7) - 1]} ${+d.day.slice(8)}, ${d.day.slice(0, 4)}`, count(d.views, 'page view'), count(d.visits ?? d.visitors, 'visit')];
-    const read = () => t.p.evaluate(() => { const p = document.querySelector('#c-time .tip'); return p && p.classList.contains('on') ? [...p.children].map((e) => e.textContent.trim()) : []; });
-    await t.expect(async () => (await read()).join('|') === want.join('|'), async () => `${want[0]} was pointed at on the chart and it says "${(await read()).join(', ')}", the data has ${want.join(', ')}`);
-    const line = await t.p.evaluate(() => { const s = document.querySelector('#c-time svg'), m = [...s.querySelectorAll('line')].filter((e) => e.getAttribute('opacity') === '1' && e.getAttribute('stroke-opacity')).pop(), c = [...s.querySelectorAll('circle')].map((e) => +e.getAttribute('cx')); return m ? [+m.getAttribute('x1'), +m.getAttribute('x2'), ...c] : []; });
-    await t.expect(line.length === 4 && line.every((v) => Math.abs(v - at) < 1), `the line and the dots stand at ${line.map(Math.round).join(', ')} on the chart, and the day lies at ${Math.round(at)}`);
-  }
   t.did();
 });

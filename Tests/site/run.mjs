@@ -16,6 +16,7 @@ import { matches } from './lib/known.mjs';
 import { tests, pagesOf } from './lib/tests.mjs';
 import { WAITING } from './visit.mjs';
 import './shared.mjs';
+import './crawl/outcomes.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ENGINES = ['webkit', 'chromium', 'firefox'], ALWAYS = ['index.html', 'about/about.html', 'site-map/site-map.html'];
@@ -107,15 +108,18 @@ async function inBrowser(engine) {
   const version = browser.version(), jobs = [];
   for (const t of tests) {
     if (!wanted(t) || (t.engines && !t.engines.includes(engine))) continue;
-    for (const page of pagesOf(t, site).filter((p) => set.has(p) && (common.has(t.id) || !extra.has(p)))) for (const width of t.widths.filter((w) => widths.includes(w))) {
+    for (const page of pagesOf(t, site).filter((p) => set.has(p) && (common.has(t.id) && t.id !== 'site-landings' || !extra.has(p)))) for (const width of t.widths.filter((w) => widths.includes(w))) {
       if (quick && !opt.page && !inCut(t, common.has(t.id), page, width, engine, { first, extra })) continue;
-      jobs.push({ test: t, page, width, quick });
+      jobs.push({ test: t, page, width, quick, extra: extra.has(page), lead: page === first });
     }
   }
   // Long pages first, so that no worker is left alone with one at the end.
-  const weight = (j) => fs.statSync(path.join(site.root, j.page)).size * (j.test.id === 'site-loads' ? 2 : 1);
-  jobs.sort((a, b) => weight(b) - weight(a));
-  jobs.splice(0, jobs.length, ...jobs.filter((_, i) => i % ofParts === part - 1));
+  // A walk takes as long as it has acts, a quarter of a second each; the other visits a few seconds.
+  const weight = (j) => j.test.weight ? j.test.weight(j.page) / 4 : (3 + fs.statSync(path.join(site.root, j.page)).size / 4e5) * (j.test.id === 'site-loads' ? 2 : 1), heavy = new Map(jobs.map((j) => [j, weight(j)]));
+  jobs.sort((a, b) => heavy.get(b) - heavy.get(a));
+  // Each machine takes the next visit when it has the least to do so far. All machines reckon alike.
+  const load = Array(ofParts).fill(0);
+  jobs.splice(0, jobs.length, ...jobs.filter((j) => { const k = load.indexOf(Math.min(...load)); load[k] += heavy.get(j); return k === part - 1; }));
   for (const { test: t } of jobs) for (const x of [t.id, ...t.also]) if (!only || only.includes(x)) planned.add(x);
   if (jobs.length) planned.add(AFTER);
   if (!planned.size) stop('nothing was chosen, so nothing would be tested');
@@ -136,7 +140,7 @@ async function inBrowser(engine) {
       const t = new Reader({ site, base, browser, engine, out, report }, j), then = Date.now(), had = report.faults.length, did = report.did[j.test.id] || 0;
       let clock;
       try {
-        await Promise.race([j.test.run(t), new Promise((_, no) => { clock = setTimeout(() => no(new Error(`was not over after ${LIMIT / 1000} seconds`)), LIMIT); })]);
+        await Promise.race([j.test.run(t), new Promise((_, no) => { clock = setTimeout(() => no(new Error(`was not over after ${(j.test.limit || LIMIT) / 1000} seconds`)), j.test.limit || LIMIT); })]);
         if (report.faults.length === had && (report.did[j.test.id] || 0) === did) report.faults.push({ id: j.test.id, page: j.page, width: j.width, engine, says: 'the test ended without looking at anything', key: 'NOTHING' });
       } catch (e) {
         const words = String(e.message).replace(/\u001b\[\d+m/g, '').split('\n').filter((x) => x.trim() && !/^Call log|^\s*- /.test(x)).slice(0, 2).join(' ').replaceAll(base, '/').slice(0, 260);

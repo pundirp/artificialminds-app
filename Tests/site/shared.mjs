@@ -18,50 +18,6 @@ async function openMenu(t) {
   await t.pause(250);
 }
 
-test('site-menu', { pages: has('id="am-mini"'), covers: ['.am-band button', '#am-mini button', '#share-panel button', '#share-panel input'] }, async (t) => {
-  await t.open();
-  await t.p.evaluate(() => scrollTo({ top: 900, behavior: 'instant' })); await t.pause(200);
-  await openMenu(t);
-  const rows = await t.p.evaluate((m) => [...document.querySelectorAll(m + ' a[href]')].map((a) => { const r = a.getBoundingClientRect(); return { href: a.getAttribute('href'), words: a.textContent.replace(/\s+/g, ' ').trim(), here: a.getAttribute('aria-current'), foot: !!a.closest('.am-mini-foot'), seen: a.checkVisibility() && r.width > 10 && r.height > 10, right: r.right, left: r.left }; }), MENU);
-  await t.expect(rows.length >= 13, `the menu shows ${rows.length} rows, twelve articles and the site map are expected`);
-  for (const r of rows) {
-    const to = inside(r.href, t.page), words = r.words.replace(/^\d+\s*/, ''), head = t.facts.pages[to?.file]?.heading || '';
-    // The words of a row and the page it opens are the same piece.
-    const foot = [[/site map/i, 'site-map/site-map.html'], [/^about/i, 'about/about.html'], [/^home/i, 'index.html'], [/privacy/i, 'privacy/privacy.html'], [/app support/i, 'app/app-support.html'], [/search/i, 'site-map/site-map.html']].find(([x]) => r.foot && x.test(words));
-    await t.expect(foot ? to?.file === foot[1] : t.starts(words, head) || t.starts(head, words), `the menu row "${words}" leads to "${head || r.href}"`);
-    await t.expect(to && t.site.files.has(to.file), `the menu row "${r.words}" leads to a page that is not there: ${r.href}`);
-    await t.expect(r.seen && r.left >= -1 && r.right <= t.width + 1, `the menu row "${r.words}" cannot be seen in full`);
-    if (to && to.file === t.page && r.foot) { if (!r.here) t.ask(`the row "${r.words}" at the foot of the menu is not marked as the page the reader is on, and the rows of the articles are: is that meant?`); }
-    else if (to && to.file === t.page) await t.expect(r.here === 'page', `the menu does not mark the page the reader is on ("${r.words}")`);
-    else await t.expect(!r.here, `the menu marks "${r.words}" as the page the reader is on, and it is not`);
-  }
-  await t.expect(async () => await burger(t).getAttribute('aria-expanded') === 'true', 'a screen reader is not told that the menu is open');
-  await t.key('Escape');
-  await t.expect(async () => await shut(t), 'Escape does not close the menu');
-  await openMenu(t);
-  // A press outside: the first place that is neither the menu nor the bar.
-  const free = await t.p.evaluate((m) => { for (let y = innerHeight - 12; y > 90; y -= 20) for (let x = 12; x < innerWidth; x += 24) { const e = document.elementFromPoint(x, y); if (!e || !e.closest(m + ',.am-band')) return { x, y }; } return null; }, MENU);
-  if (free) { await t.tapAt(free.x, free.y); await t.expect(async () => await shut(t), 'a press outside the menu does not close it'); await t.expect(t.p.url().startsWith(t.base + encodeURI(t.page)), 'a press outside the menu followed a link that lay under it'); }
-  else { await t.press(burger(t)); await t.expect(async () => await shut(t), 'the Close button does not close the menu, which fills the window'); }
-  // One row is followed to its page. Each page takes the next row, and the front page takes them all once, so every row is pressed.
-  const turn = t.site.pages.indexOf(t.page) + Object.values([375, 768, 1280]).indexOf(t.width) * 5;
-  // The front page takes a third of the rows in each browser, so the three together press them all.
-  const third = { webkit: 0, chromium: 1, firefox: 2 }[t.engine];
-  const list = t.page === 'index.html' && t.width === 1280 && !t.quick ? rows.map((_, i) => i).filter((i) => i % 3 === third) : [turn % rows.length];
-  for (const i of list) {
-    const to = inside(rows[i].href, t.page);
-    if (!to || to.file === t.page) continue;
-    if (list.length > 1 && i !== list[0]) { await t.arrived(); await t.p.goto(t.base + t.page, { waitUntil: 'load' }); await t.pause(200); }
-    await openMenu(t);
-    const p = await t.follow(() => t.press(t.p.locator(MENU + ' a[href]').nth(i)), to.file);
-    if (await t.expect(p, `the menu row "${rows[i].words}" was pressed and its page did not open`)) {
-      await t.expect(p === t.p, `the menu row "${rows[i].words}" opens a second tab`);
-      const h = await p.locator('h1').first().innerText().catch(() => ''), words = rows[i].words.replace(/^\d+\s*/, '');
-      if (!rows[i].foot) await t.expect(t.starts(words, h) || t.starts(h, words), `the menu row "${words}" was pressed and "${h}" opens`);
-    }
-  }
-  t.did();
-});
 
 test('site-menu-keys', { pages: has('id="am-mini"'), widths: [1280, 375] }, async (t) => {
   await t.open();
@@ -101,34 +57,6 @@ test('site-bar', { pages: has('class="am-band"') }, async (t) => {
   t.did();
 });
 
-test('site-share', { pages: has('id="share-panel"'), covers: ['.sp-endbtn'] }, async (t) => {
-  await t.open();
-  // A copy of the clipboard's door that writes down what is copied: the browsers differ in who may read the real one.
-  await t.p.evaluate(() => { try { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: (x) => { window.siteTestCopied = x; return Promise.resolve(); } } }); } catch (e) {} });
-  const canon = await t.p.evaluate(() => document.querySelector('link[rel=canonical]')?.href);
-  const isOpen = () => t.until(() => document.getElementById('share-panel').matches(':popover-open'), null, 3000), isShut = () => t.until(() => !document.getElementById('share-panel').matches(':popover-open'), null, 3000);
-  const doors = [];
-  if (await t.p.locator('.am-band-share').count()) doors.push('.am-band-share');
-  if (await t.p.locator('.sp-endbtn').count()) doors.push('.sp-endbtn');
-  if (!await t.expect(doors.length, 'the page holds a share card and no button that opens it')) return;
-  for (const door of doors) {
-    if (door === '.am-band-share') await t.band();
-    await t.press(door);
-    if (!await t.expect(async () => await isOpen(), 'the share button opens nothing')) continue;
-    const box = await t.still('#share-panel');
-    await t.expect(box.x >= -1 && box.x + box.width <= t.width + 1 && box.y >= -1 && box.y + box.height <= t.p.viewportSize().height + 1, 'the share card stands partly outside the window');
-    await t.press('#share-panel .sp-copy');
-    await t.expect(async () => await t.until(() => /copied/i.test(document.querySelector('#share-panel .sp-status').textContent), null, 3000), 'Copy link says nothing after it is pressed');
-    await t.expect(async () => await t.p.evaluate(() => window.siteTestCopied) === canon, "Copy link does not copy this page's address");
-    await t.key('Escape');
-    await t.expect(async () => await isShut(), 'Escape does not close the share card');
-  }
-  const rows = await t.p.evaluate(() => [...document.querySelectorAll('#share-panel a')].map((a) => ({ words: a.textContent.trim(), href: decodeURIComponent(a.href), blank: a.target })));
-  for (const r of rows) await t.expect(r.href.includes(canon), `sharing by ${r.words} does not carry this page's address`);
-  const file = inside(canon, t.page);
-  await t.expect(file && file.file === t.page, `the page gives another page as its own address: ${file && file.file}`);
-  t.did();
-});
 
 // ---- search
 // Three words a reader could type, taken from the site's own index: each stands in the text of only a few pages.
@@ -168,7 +96,9 @@ const search = async (t, word, key) => {
     const flat = (x) => x.normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu, '').toLowerCase(), w = flat(want).slice(0, 60);
     return [...document.querySelectorAll('h1,h2,h3,h4,p,li,figcaption,td,dd,dt,blockquote,cite,span,div')].some((e) => { const r = e.getBoundingClientRect(); return r.height && r.height < innerHeight * 3 && r.bottom > 0 && r.top < innerHeight && e.checkVisibility() && flat(e.textContent).includes(w); });
   }, line, { timeout: 6000, polling: 150 }).then(() => true, () => false);
-  await t.expect(there, `the first result for "${word}" opens ${to.file} and not at its sentence, "${line.trim().slice(0, 60)}"`, { key: key || `NOT-THERE ${to.file} "${line.trim().slice(0, 40)}"` });
+  // Where the reader comes out instead: a known fault is known for that place alone.
+  const at = there ? '' : await p.evaluate(() => { let best = 'the top'; for (const h of document.querySelectorAll('h1,h2,h3')) { const r = h.getBoundingClientRect(); if (r.height && r.top < innerHeight * .4 && h.checkVisibility()) best = h.textContent.replace(/\s+/g, ' ').trim(); } return best; });
+  await t.expect(there, `the first result for "${word}" opens ${to.file} at "${at.slice(0, 60)}" and not at its sentence, "${line.trim().slice(0, 60)}"`, { key: key ? `${key} comes out at ${to.file}${to.hash ? '#' + to.hash.split(':~:')[0] : ''} "${at.slice(0, 60)}"` : `NOT-THERE ${to.file} "${line.trim().slice(0, 40)}"` });
 };
 test('site-search', { pages: ['index.html'], covers: ['#am-search button', '#am-search input'] }, async (t) => {
   const list = searchWords(t.site);
@@ -184,31 +114,6 @@ test('site-search', { pages: ['index.html'], covers: ['#am-search button', '#am-
   await t.open('site-map/site-map.html#search');
   await search(t, 'computer power and human reason', 'BOOK-TITLE');
 });
-test('site-search-field', { pages: ['site-map/site-map.html'], covers: ['.ams-open', '.ams-x', '.ams-clear', '#ams-q', '.ams-more'] }, async (t) => {
-  await t.open();
-  await t.press('.ams-open');
-  if (!await t.expect(async () => await t.sees('#ams-q'), 'Search on the site map opens no field')) return;
-  await t.type('#ams-q', 'the'); await t.pause(700);
-  await t.press('.ams-clear');
-  await t.expect(async () => await t.p.locator('#ams-q').inputValue() === '', 'Clear leaves the typed word in the field');
-  const nobody = 'qzxvkjw';
-  await typeSearch(t, nobody);
-  await t.expect(async () => await t.until(() => /Nothing on Artificial Minds has this word/.test(document.body.innerText), null, 5000), `a word that nobody wrote ("${nobody}") gets no answer that says so`);
-  await t.expect(async () => await t.p.locator('.ams-results a:visible').count() === 0, 'a word that nobody wrote shows results');
-  await t.press('.ams-clear');
-  await typeSearch(t, 'transformer');
-  const more = t.p.locator('.ams-more:visible').first();
-  if (await t.expect(async () => await t.sees(more), '"transformer" shows no button for the rest of its results')) {
-    const n = await t.p.locator('.ams-results a:visible').count();
-    await t.press(more);
-    await t.expect(async () => await t.p.locator('.ams-results a:visible').count() > n, 'Show more under the search results shows nothing more');
-  }
-  await layout(t, { id: 'site-search-field' });
-  await t.pause(700); await t.top();
-  await t.press('.ams-x');
-  await t.expect(async () => await t.gone('#ams-q') && await t.sees('#p1'), 'Close search does not bring the site map back');
-  t.did();
-});
 test('site-wrong-address', { pages: ['404.html'], covers: ['#ams-q', '.ams-clear'] }, async (t) => {
   await t.open('no/such/page.html');
   t.excuse(/no\/such|404/);
@@ -220,45 +125,6 @@ test('site-wrong-address', { pages: ['404.html'], covers: ['#ams-q', '.ams-clear
 });
 
 // ---- the appendix, and the rows at an essay's end
-test('site-appendix', { pages: has('data-apx2-part'), covers: ['.apx2-rowbtn', '.apx2-back', '.apx2-bback', '.apx2-xb'] }, async (t) => {
-  await t.open();
-  const n = await t.p.locator('.apx2-rowbtn').count();
-  await t.expect(n > 0, 'the appendix shows no parts');
-  const before = new Set((await measure(t)).faults.map((f) => f.kind + f.where + f.words));
-  // What each part holds, by the file: the words after its heading, up to the next part.
-  const flat = (x) => x.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ''), source = parts(t.site.text(t.page)).markup, at = [...source.matchAll(/<(\w+)[^>]*data-apx2-part="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/g)];
-  const held = at.map((m, i) => ({ name: flat(plain(m[3])), words: flat(plain(source.slice(m.index + m[0].length, at[i + 1]?.index ?? m.index + 60000).replace(/<svg[\s\S]*?<\/svg>|<figure[\s\S]*?<\/figure>/g, '').match(/<(?:p|li|dd|td)\b[^>]*>([\s\S]*?)<\/(?:p|li|dd|td)>/)?.[1] || '')).slice(0, 50) }));
-  await t.expect(held.length === n, `the file holds ${held.length} parts of the appendix and ${n} show`);
-  for (let i = 0; i < n; i++) {
-    const row = t.p.locator('.apx2-rowbtn').nth(i), name = await t.words(row);
-    await t.expect(flat(name).includes(held[i]?.name.slice(0, 40)), `line ${i + 1} of the appendix reads "${name}", and the part is another`);
-    const height = await t.p.evaluate(() => document.documentElement.scrollHeight);
-    await t.press(row, { calm: 550 });
-    await t.expect(async () => await row.getAttribute('aria-expanded') === 'true' && await t.p.evaluate(() => document.documentElement.scrollHeight) > height + 60, `the appendix part "${name}" was pressed and does not open`);
-    if (held[i]?.words) await t.expect(() => t.p.evaluate(([want]) => { const f = (x) => x.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ''); return [...document.querySelectorAll('p,li,dd,td')].some((e) => e.checkVisibility() && f(e.textContent).startsWith(want.slice(0, 40))); }, [held[i].words]), `the appendix part "${name}" was opened and its own words do not show`);
-    if (i === n - 1) await layout(t, { id: 'site-appendix', skip: before });
-    if (i % 2) await t.key('Escape', 550); else { await t.press(row, { calm: 550 }); }
-    await t.expect(async () => await row.getAttribute('aria-expanded') === 'false', `the open appendix part "${name}" does not close ${i % 2 ? 'with Escape' : 'when its line is pressed again'}`);
-  }
-  // Far down in a long part a slim bar keeps its name and its X in sight.
-  const long = t.p.locator('.apx2-rowbtn').last();
-  await t.press(long, { calm: 550 });
-  await t.p.evaluate(() => scrollBy({ top: innerHeight * 1.2, behavior: 'instant' })); await t.pause(300);
-  if (await t.p.locator('.apx2-xb').isVisible()) { await t.press('.apx2-xb', { calm: 550 }); await t.expect(async () => await long.getAttribute('aria-expanded') === 'false', 'the X on the slim bar does not close the appendix part'); }
-  t.did();
-});
-test('site-more-articles', { pages: has('class="cr-load"'), covers: ['.cr-load'] }, async (t) => {
-  await t.open();
-  const rows = t.p.locator('.cr-row a:visible'), n = await rows.count();
-  await t.press('.cr-load', { calm: 400 });
-  await t.expect(async () => await rows.count() > n, 'Load more shows no more articles');
-  for (const [w, h] of await t.p.evaluate(() => [...document.querySelectorAll('.cr-row a')].map((a) => [(a.querySelector('[class*=title],[class*=-t],h3,b') || a).textContent.replace(/\s+/g, ' ').trim(), a.getAttribute('href')]))) { const file = inside(h, t.page)?.file, title = t.facts.articles[file]?.title || '', f = (x) => x.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ''); await t.expect(title && (f(w).includes(f(title).slice(0, 14)) || f(w).includes(f(t.facts.pages[file].heading).slice(0, 14))), `an article to read next reads "${w.slice(0, 60)}" and leads to "${title || h}"`); }
-  const hrefs = await t.p.evaluate(() => [...document.querySelectorAll('.cr-row a')].map((a) => a.getAttribute('href')));
-  for (const h of hrefs) { const to = inside(h, t.page); await t.expect(to && t.site.files.has(to.file) && to.file !== t.page, `an article to read next leads nowhere or to this same page: ${h}`); }
-  const last = inside(await rows.last().getAttribute('href'), t.page).file;
-  await t.expect(await t.follow(() => t.press(rows.last()), last), 'an article to read next was pressed and did not open');
-  t.did();
-});
 
 // ---- the old addresses
 test('site-redirects', { pages: ['index.html'], widths: [1280] }, async (t) => {

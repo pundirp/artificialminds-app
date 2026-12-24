@@ -8,6 +8,9 @@ const LAST = /^(close|done|back|cancel|\u00d7|skip)\b|close$/i, SEVERAL = 120;
 const short = (s, n = 60) => s.length > n + 50 ? `${s.slice(0, n)}\u2026 [${s.length} letters, ${sum(s)}]` : s;
 const sum = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) h = (Math.imul(h, 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
 
+// The bar, the menu, the share card: the same on every page, written into each by a script.
+export const SHARED = /^((after .*?: )?(#am-mini|#share-panel) |(after .*?: )?(button|link) "(Menu|Close menu|Share this (page|article)|Artificial Minds, home|Search the site)")/;
+
 export class Walk {
   constructor(t) {
     this.t = t; this.hints = hintsFor(t.page); this.acts = []; this.done = new Map(); this.paths = new Map();
@@ -19,7 +22,7 @@ export class Walk {
   async open({ address = this.t.page, storage, record = false } = {}) {
     const t = this.t;
     t.before = EYES + (record ? '' : '\nwindow.siteClock.drawing = false;');
-    this.guard = false;
+    this.guard = false; t.early = this.hints.before && (() => this.hints.before(this));
     await t.open(address, { storage });
     // A press that would lead away is noted, and the reader stays.
     await t.context.route((u) => this.guard && u.href.startsWith(t.base) && /(\/|\.html)$/.test(u.pathname), (route) => { const q = route.request(); if (!q.isNavigationRequest()) return route.fallback(); (this.sent ||= []).push(`the reader to ${decodeURI(q.url().slice(t.base.length))}`); return route.fulfill({ status: 204, body: '' }); });
@@ -48,7 +51,7 @@ export class Walk {
     this.ticks = [...new Set(this.ticks)];
   }
   write(what, lines, more = {}) {
-    const limit = more.limit || 60;
+    const limit = more.limit || (/^after /.test(what) ? 18 : 60);
     if (lines.length > limit) lines = [...lines.slice(0, limit), `and ${lines.length - limit} more (${sum(lines.slice(limit).join('\n'))})`];
     const n = this.acts.filter((a) => a.what === what).length;
     if (n) what += ` (${n + 1})`;
@@ -89,7 +92,8 @@ export class Walk {
     const s = await this.spot(n);
     if (s.x === undefined) return { over: s.over || 'it is gone' };
     // The mouse is there before the look, so that what a pointer alone does is no part of the press.
-    if (!this.t.touch) { await this.p.mouse.move(s.x - 2, s.y - 1); await this.p.mouse.move(s.x, s.y); await this.in(() => siteClock.settle(120, 60)); }
+    if (!this.t.touch) { await this.in(() => siteStep.ready()); await this.p.mouse.move(s.x - 2, s.y - 1); await this.p.mouse.move(s.x, s.y);
+      const h = await this.in(() => siteStep.done({ ms: 120, patience: 0 })), lines = h.lines.filter((l) => !/ now looks | mark /.test(l)); if (lines.length && !/pressed \d+ times$/.test(what)) { this.write(`${what}, pointed at`, lines); await this.check(what, o.by, h); } }
     return { ...await this.act(what, () => this.click(s.x, s.y), { anew: !this.t.touch, ...o }), at: s };
   }
 
@@ -167,7 +171,7 @@ export class Walk {
       if (why.over) return this.over(c, `${why.over} lies over it`);
       this.changed.set(name, new Set());
     }
-    if (await this.in((n) => { const e = siteEyes.find(n); return !!e && e.localName === 'input' && siteEyes.visible(e); }, c.n)) await this.act(`${name}, then key Enter`, () => this.p.keyboard.press('Enter'), { by: c });
+    if (await this.in((n) => { const e = siteEyes.find(n); return !!e && e.localName === 'input' && siteEyes.visible(e); }, c.n)) { const r = await this.act(`${name}, then key Enter`, () => this.p.keyboard.press('Enter'), { by: c }); if (r.lines.some((l) => l !== 'nothing changes')) (this.enters ||= new Set()).add(name); }
     this.last = [name, 1];
   }
   async choose(c, name) {
@@ -194,8 +198,12 @@ export class Walk {
   }
 
   // ---- the whole page
-  async all() {
+  // `part`: the whole page, the parts that every page shares, or only the page as it opens (before a publish, for a page that did
+  // not change itself).
+  async all(part = 'whole') {
     await this.open({ record: true });
+    if (part === 'opening') return this.result();
+    if (part === 'shared') { this.hints.skip.push({ what: `^(?!${SHARED.source.slice(1)})`, why: 'it stands on this page alone, and this page did not change' }); await this.explore(); return this.result(); }
     await this.explore();
     await this.pointing();
     await this.keys();
@@ -236,7 +244,7 @@ export class Walk {
       stuck = 0; this.blocked = new Set();
       if (await this.reopen(this.paths.get(lost), lost)) continue;
       replayed.set(lost, (replayed.get(lost) || 0) + 1);
-      await this.again(this.paths.get(lost)); await this.lookFor(lost);
+      const path = this.paths.get(lost); await this.again(replayed.get(lost) > 1 ? path.slice(0, -1) : path); await this.lookFor(lost);
     }
   }
   // A panel that closed at the last press is opened again by the thing that opened it, once for each thing that is still in it.
@@ -264,7 +272,7 @@ export class Walk {
   async redo(name, patience) {
     const c = (await this.controls()).find((c) => c.name === name); if (!c) return;
     await this.in(() => siteStep.ready());
-    if (c.kind === 'field') await this.type(c, (this.hints.type?.[c.id] || this.hints.type?.['*'] || ['a small test']).at(-1));
+    if (c.kind === 'field') await this.type(c, (this.hints.type?.[c.id] || this.hints.type?.['*'] || ['a small test']).at(-1)).then(() => this.enters?.has(name) && this.p.keyboard.press('Enter'));
     else { const s = await this.spot(c.n); if (s.x === undefined) return; await this.click(s.x, s.y); }
     await this.in((patience) => siteStep.done({ patience }), patience);
   }
@@ -302,17 +310,22 @@ export class Walk {
     for (const g of groups) {
       const n = g.names.length; if (n < 2) continue;
       if (n > 14) { this.note(`${n} controls that change the same part of the page (${g.names.slice(0, 2).join(', ')} and others) make ${n * n} pairs: each was used once, one after another, and not every pair`); continue; }
-      // The shortest walk in which each stands once before each other (a sequence of de Bruijn).
-      const walk = []; const a = new Array(2 * n).fill(0); const db = (t, p) => { if (t > 2) { if (2 % p === 0) for (let j = 1; j <= p; j++) walk.push(a[j]); return; } a[t] = a[t - p]; db(t + 1, p); for (let j = a[t - p] + 1; j < n; j++) { a[t] = j; db(t + 1, t); } }; db(1, 1); walk.push(walk[0]);
-      await this.open({}); let last = 'the start', stores = new Set(), fails = 0;
-      for (const i of walk) {
-        const name = g.names[i]; let k = await this.number(name);
-        if (k === undefined) { this.write(`after ${last}: ${name}`, ['it is not there to be pressed']); if (++fails > n + 2) { await this.open({}); fails = 0; } last = name; continue; }
-        const r = await this.press(k, `after ${last}: ${name}`, { patience: this.hints.patience ?? 5000 });
-        if (r.over) this.write(`after ${last}: ${name}`, [`${r.over} lies over it`]);
+      // From each state the next pair that was not tried is taken, as far as the page allows: a piece that goes one way only is loaded
+      // anew. Where nothing new can follow, a known step leads on, without a word.
+      const tried = new Set(), stores = new Set(), met = new Set(); let last = 'the start', idle = 0, loads = 0;
+      await this.open({});
+      for (let k = 0; k < n * n * 4 + 40 && loads < 5; k++) {
+        const there = new Map((await this.controls()).filter((c) => !c.disabled).map((c) => [c.name, c.n])), can = g.names.filter((x) => there.has(x) && met.add(x)), fresh = can.filter((x) => !tried.has(last + '|' + x));
+        const open = (x) => g.names.filter((y) => !tried.has(x + '|' + y)).length, name = fresh[0] || (idle++ < n && can.sort((x, y) => open(y) - open(x))[0]);
+        if (!name) { if (last === 'the start') break; await this.open({}); last = 'the start'; idle = 0; loads++; if (!g.names.some((x) => !tried.has('the start|' + x)) && loads > 3) break; continue; }
+        if (!fresh.length) { await this.redo(name, 3000); last = name; continue; }
+        const what = `after ${last}: ${name}`; tried.add(last + '|' + name); idle = 0; loads = 0;
+        const r = await this.press(there.get(name), what, { patience: this.hints.patience ?? 5000 }); if (r.over) this.write(what, [`${r.over} lies over it`]);
         last = name;
         if (r.stored && stores.size < 6 && !stores.has(r.sign)) { stores.add(r.sign); await this.reloaded(`after ${name}`); }
       }
+      const m = met.size, pairs = [...met].flatMap((x) => [...met].map((y) => x + '|' + y)).filter((x) => tried.has(x)).length;
+      if (pairs < m * m) this.note(`${[...met].slice(0, 2).join(', ')}${m > 2 ? ` and ${m - 2} more` : ''}: ${pairs} of ${m * m} pairs can follow each other on the page, and each of those was tried`);
     }
     // Two sliders on one track: each at every place of the other.
     const s = this.sliders || [];
