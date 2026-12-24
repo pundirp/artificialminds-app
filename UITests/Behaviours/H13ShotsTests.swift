@@ -48,4 +48,19 @@ final class H13ShotsTests: FingerCase {
         tap(inFront(buttons("Done")), "Done"); sleep(1)
         openMenu(); shot("menu-after")
     }
+    /// Does the list follow a finger with the keyboard up, and without it?
+    func testDrag() {
+        continueAfterFailure = true
+        launch()
+        if isPad { turn(.landscapeLeft) }
+        _ = search(for: "watermark")
+        let rows = app.buttons.matching(identifier: "search-row"), keys = app.keyboards.firstMatch, field = app.textFields["search-field"].firstMatch
+        func said(_ w: String) { say("\(w): rows \(rows.allElementsBoundByIndex.map { "\(Int($0.frame.minY))" }) keyboard \(keys.exists ? Int(keys.frame.minY) : -1) field \(Int(field.frame.minY))") }
+        said("typed"); shot("drag-0")
+        let y = keys.frame.minY - 14
+        drag(-120, from: CGPoint(x: window.midX, y: y), speed: 300); sleep(1); said("a slow drag"); shot("drag-1")
+        drag(-120, from: CGPoint(x: window.midX, y: y), speed: 1500, hold: 0); sleep(2); said("a quick drag"); shot("drag-2")
+        pressSearchKey(); sleep(2); said("the keyboard away"); shot("drag-3")
+        drag(-200, from: CGPoint(x: window.midX, y: window.height * 0.7), speed: 500); sleep(1); said("a drag without it"); shot("drag-4")
+    }
 }
