@@ -52,7 +52,7 @@ jobs:
         run: |
           exec 2> /dev/null
           if [ "$WHERE" = hosted ]; then
-            if [ -d /Applications/Xcode_27.3.app ]; then sudo xcode-select -s /Applications/Xcode_27.3.app; elif [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi > /dev/null
+            if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi > /dev/null
             echo "BUDGET=68" >> "$GITHUB_ENV"; echo "DUET a GitHub-hosted Mac"; exit 0
           fi
           echo "BUDGET=25" >> "$GITHUB_ENV"

@@ -416,6 +416,7 @@ final class DuetWalkTests: XCTestCase {
         writer.async { [self] in write(img, name, number, dir) }
     }
     private var look = true, personal = false, dumpAll = false
+    private var speaker: NSObject.Type?
     private let writer = DispatchQueue(label: "duet.pictures", qos: .userInitiated)
     private func write(_ img: UIImage, _ name: String, _ count: Int, _ dir: String) {
         let long = max(img.size.width, img.size.height) * img.scale
@@ -455,17 +456,29 @@ final class DuetWalkTests: XCTestCase {
         var out: [String] = ["window \(Int(snap.frame.width))x\(Int(snap.frame.height))"]
         let whole = dumpAll, most = dumpAll ? 2600 : 700
         let speak: Set<XCUIElement.ElementType> = [.button, .link, .image, .textField, .textView, .searchField, .slider, .switch, .cell, .tab, .segmentedControl, .menuItem]
-        func walk(_ e: XCUIElementSnapshot, _ depth: Int) {
+        if speaker == nil {
+            speaker = NSClassFromString("AMDuetSpeak") as? NSObject.Type
+            say("    SPEAK \((speaker?.perform(NSSelectorFromString("start"))?.takeUnretainedValue() as? String) ?? "none")")
+        }
+        var asked = 0
+        /// "E" where VoiceOver stops, "-" where it does not, "?" with no answer.
+        func stop(_ e: XCUIElementSnapshot) -> String {
+            guard dumpAll, asked < 1300 else { return "?" }
+            asked += 1
+            return (speaker?.perform(NSSelectorFromString("look:"), with: e)?.takeUnretainedValue() as? String) ?? "?"
+        }
+        func walk(_ e: XCUIElementSnapshot, _ depth: Int, _ inside: Bool = false) {
             if out.count > most { return }
             let v = (e.value as? String) ?? e.placeholderValue.map { "(" + $0 + ")" } ?? ""
             let nameless = e.label.isEmpty && v.isEmpty && speak.contains(e.elementType)
             if !e.label.isEmpty || !e.identifier.isEmpty || !v.isEmpty || nameless {
                 let f = e.frame
                 if whole || f.intersects(snap.frame) {
-                    out.append(String(repeating: " ", count: min(depth, 20)) + "\(nameless ? "NO NAME " : "")\(e.elementType.rawValue) '\(e.label.replacingOccurrences(of: "\n", with: " / ").prefix(140))' id=\(e.identifier) v='\(v.prefix(60))'\(e.isSelected ? " selected" : "")\(e.isEnabled ? "" : " disabled") [\(Int(f.minX)),\(Int(f.minY)) \(Int(f.width))x\(Int(f.height))]")
+                    out.append(String(repeating: " ", count: min(depth, 20)) + "\(inside ? "^ " : dumpAll ? stop(e) + " " : "")\(nameless ? "NO NAME " : "")\(e.elementType.rawValue) '\(e.label.replacingOccurrences(of: "\n", with: " / ").prefix(140))' id=\(e.identifier) v='\(v.prefix(60))'\(e.isSelected ? " selected" : "")\(e.isEnabled ? "" : " disabled") [\(Int(f.minX)),\(Int(f.minY)) \(Int(f.width))x\(Int(f.height))]")
                 }
             }
-            for c in e.children { walk(c, depth + 1) }
+            let holds = inside || ([.button, .link, .cell, .textField, .searchField, .switch, .slider].contains(e.elementType) && !e.label.isEmpty)
+            for c in e.children { walk(c, depth + 1, holds) }
         }
         walk(snap, 0)
         let safe = name.replacingOccurrences(of: "[^A-Za-z0-9._-]", with: "-", options: .regularExpression)
