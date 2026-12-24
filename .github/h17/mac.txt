@@ -1,0 +1,4 @@
+# the final run, with h16 and h18
+se | mac | plain | iPhone SE (3rd generation) | GalleryTests SpokenTests ViewerLayoutTests GalleryReflowTests GalleryReturnTests GalleryFailureTests
+ipad-a | mac | plain | iPad Pro 13-inch (M5) | GalleryTests/testTheGripGoesThroughTheCollection GalleryTests/testAPictureOpensFromItsThumbnail GalleryTests/testADragTakenAwayChangesNothing GalleryTests/testCornersShowTheLastZoomedArea GalleryTests/testAPictureOpensAndASwipeShowsTheNext GalleryTests/testAPinchMakesThePictureLarger GalleryTests/testATurnKeepsThePicturesInSight SpokenTests GalleryReflowTests GalleryReturnTests GalleryFailureTests
+ipad-b | mac | plain | iPad Pro 13-inch (M5) | ViewerLayoutTests
