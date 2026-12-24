@@ -28,12 +28,12 @@ struct TodayProvider: TimelineProvider {
     func placeholder(in context: Context) -> TodayEntry { .placeholder }
 
     func getSnapshot(in context: Context, completion: @escaping (TodayEntry) -> Void) {
-        completion(WidgetData.entries(count: 1).first ?? .placeholder)
+        completion(WidgetData.entries(count: 1, box: context.displaySize).first ?? .placeholder)
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<TodayEntry>) -> Void) {
         // Reload after the last entry: about once a week, well inside the system's budget.
-        let entries = WidgetData.entries(count: 7)
+        let entries = WidgetData.entries(count: 7, box: context.displaySize)
         completion(Timeline(entries: entries.isEmpty ? [.placeholder] : entries, policy: .atEnd))
     }
 }
