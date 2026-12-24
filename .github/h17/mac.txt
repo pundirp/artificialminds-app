@@ -1,3 +1,2 @@
-# run 2: the slide is off, slow motion for the two short ones, the neighbours
-se | xcode-27 | film | iPhone SE (3rd generation) | GalleryTests/testAPictureOpensFromItsThumbnail GalleryTests/testTheGripGoesThroughTheCollection GalleryTests/testADragTakenAwayChangesNothing GalleryTests/testCornersShowTheLastZoomedArea GalleryTests/testAPictureOpensAndASwipeShowsTheNext ViewerLayoutTests/testExtraExtraLargeText GalleryReturnTests GalleryReflowTests GalleryFailureTests
-ipad | xcode-27 | film | iPad Pro 13-inch (M5) | GalleryTests/testAPictureOpensFromItsThumbnail GalleryTests/testTheGripGoesThroughTheCollection GalleryTests/testADragTakenAwayChangesNothing GalleryTests/testCornersShowTheLastZoomedArea GalleryReflowTests GalleryReturnTests GalleryFailureTests
+# run 3: the pictures at 390 points for the owner
+i390 | mac | film | iPhone 17e/iPhone 16e/iPhone 14/iPhone 13 | GalleryTests/testTheGripGoesThroughTheCollection GalleryTests/testAPictureOpensFromItsThumbnail ViewerLayoutTests/testRowAtTheBottomAndLongestNote
