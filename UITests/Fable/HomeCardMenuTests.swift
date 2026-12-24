@@ -245,7 +245,7 @@ final class HomeCardMenuTests: XCTestCase {
         shot("menu-end")
         let map = app.buttons["menu-map"].firstMatch.frame
         XCTAssertLessThan(map.maxY, app.buttons["tile-1"].firstMatch.frame.minY, "over the articles, as on the website")
-        XCTAssertEqual(about.frame.minY, map.maxY + 1, accuracy: 1, "About right under the site map, a hair line between")
+        XCTAssertEqual(about.frame.minY, map.maxY + 0.5, accuracy: 1, "About right under the site map, a hair line between")
         XCTAssertEqual(about.frame.minX, map.minX, accuracy: 1)
         about.tap()
         waitShown()
