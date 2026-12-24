@@ -1,13 +1,14 @@
 # Walk 5, for brief 5: the things nobody had checked before submission
 
-**Hand this commit to App Review: no, not yet. One fault stands in the way, and its cure is small.** The commit is `main` at `3b23f26`, with h12, h13, h14 and h15 in it. On iPhone SE the widget "Today's picture" stays empty, so step 10 of the review notes is not true there. The other ten steps are true on iPhone SE and iPhone 17 Pro. I found nothing that crashes or stops a reader, and no wrong answer on Apple's privacy form. With the widget mended, my answer is yes.
+**Hand this commit to App Review: no, not yet. One fault stands in the way, and its cure is small.** The commit is `main` at `3b23f26`, with h12, h13, h14 and h15 in it. On iPhone SE and iPad mini the small widget "Today's picture" stays empty, so step 10 of the review notes is not true there. The other ten steps are true on iPhone SE and iPhone 17 Pro. I found nothing that crashes or stops a reader, and no wrong answer on Apple's privacy form. With the widget mended, my answer is yes.
 
 **The widget, in short** (all of it in part 6):
 
 - **What a reader sees:** a plain grey square in place of the picture: [while adding it](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51563140278/round-1/sea/011-after-a.jpg), [on the Home Screen](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51563140278/round-1/sea/017-on-after-a.jpg).
+- **Where:** the small size on both. The medium and large ones show the picture on iPhone SE once they stand on the Home Screen. iPhone 17 Pro and iPad Pro are fine.
 - **Why:** iOS refuses the picture. Its own log on the iPhone SE says "Widget archival failed due to image being too large (560, 700), totalArea: 392000 > max 375161.6".
-- **How often:** 35 of the 99 pictures are over that limit. The widget hands iOS seven days at once, and one refused picture fails the whole week.
-- **Cure:** `maxPixels: 700` in two lines of [TodayViews.swift](https://raw.githubusercontent.com/pundirp/artificialminds-app/3b23f26c6ed8f0b1134660c36c79d2d49a8d4663/Widget/TodayViews.swift). With 560 the largest picture has 313,600 pixels.
+- **How often:** 35 of the 99 pictures are over that limit, and on the iPad mini 58 are. The widget hands iOS seven days at once, and one refused picture fails the whole week.
+- **Cure:** `maxPixels: 700` in two lines of [TodayViews.swift](https://raw.githubusercontent.com/pundirp/artificialminds-app/3b23f26c6ed8f0b1134660c36c79d2d49a8d4663/Widget/TodayViews.swift). With 560 no picture has more than 313,600 pixels, and that is under the limit of both.
 
 **What I would mend after that. None of it has to come before review:**
 
@@ -29,7 +30,8 @@
 5. **A slider by VoiceOver.** In experiment 5, move to the red line and swipe up with one finger. The line should move and its new place should be spoken.
 6. **After the share panel.** Open Share with VoiceOver and close it. VoiceOver should stand on the Share button again.
 7. **Send a message.** Tap the row in Settings and see that Safari opens with the form, and not the app again.
-8. **Load more after a fast swipe.** Swipe fast to the end of an article and tap Load more as soon as the page stands still. The rest of the cards should open at the first tap.
+8. **The small widget.** After the cure, add it on the smallest iPhone or iPad you have. It should show the picture of the day.
+9. **Load more after a fast swipe.** Swipe fast to the end of an article and tap Load more as soon as the page stands still. The rest of the cards should open at the first tap.
 
 ## Part 1. An update over an older build
 
@@ -172,7 +174,7 @@ I tapped "Load more" under "Continue reading" on three iPhone SE at once, at `ma
 
 - **To see it again:** on iPhone SE, swipe fast to the end of an article, read the button's frame within 0.6 seconds and tap the middle of that frame.
 - **For the tests:** wait 0.8 seconds after the last swipe before the button's place is read. Two equal readings in a row are not enough, because the wrong place was read twice in a row as well (490 and 491). `MatchSiteTests/test3` on the iPad may fail for the same reason. I infer that and have not tested it.
-- **Not tested:** a tap that comes down while the page still moves, with a finger's own timing. I built that event twice, and the tool played something else both times. On any iPhone page the first touch during a glide stops the page. It is item 8 on the ten-minute list.
+- **Not tested:** a tap that comes down while the page still moves, with a finger's own timing. I built that event twice, and the tool played something else both times. On any iPhone page the first touch during a glide stops the page. It is item 9 on the ten-minute list.
 
 ## Part 5. The two changes that came to `main` tonight
 
@@ -241,7 +243,7 @@ Two small things:
 | 7 | Search | **Holds.** "thermostat" gives one result, and a tap opens the experiment at that word. | SE [result](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-3/se/003-r7-typed.jpg) [opened](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-3/se/005-r7-open.jpg), Pro [result](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-3/pro/003-r7-typed.jpg) [opened](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-3/pro/005-r7-open.jpg) |
 | 8 | Gallery | **Holds.** About Still Point opens. The "i" shows the note. Share, Copy link and Save to Photos work, and the app asks iOS once for permission to add pictures. | SE [note](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-3/se/011-r8-note.jpg) [saved](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-3/se/016-r8-allowed.jpg), Pro [note](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-3/pro/011-r8-note.jpg) [saved](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-3/pro/016-r8-allowed.jpg) |
 | 9 | Experiments | **Holds.** The red line moves under the finger, then the marker, and the text under them changes with each. | SE [line](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51556576065/round-1/se/003-r9d-line.jpg) [marker](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51556576065/round-1/se/004-r9d-marker.jpg), Pro [line](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51556576065/round-1/pro/003-r9d-line.jpg) [marker](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51556576065/round-1/pro/004-r9d-marker.jpg) |
-| 10 | Widget | **Holds on iPhone 17 Pro. Fails on iPhone SE.** Edit, Add Widget and the search find the app on both. On iPhone SE the previews and the small widget stay empty. The large one showed the picture once it stood on the Home Screen. | SE [preview](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51563140278/round-1/sea/011-after-a.jpg) [small](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51563140278/round-1/sea/017-on-after-a.jpg) [large](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-4/se/017-r11-home.jpg), Pro [preview](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51556576065/round-1/pro/012-r10b-large.jpg) [large](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-4/pro/016-r10-on-screen.jpg) |
+| 10 | Widget | **Holds on iPhone 17 Pro. The small size fails on iPhone SE and iPad mini.** Edit, Add Widget and the search find the app on both. On iPhone SE the previews and the small widget stay empty. The large one showed the picture once it stood on the Home Screen. | SE [preview](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51563140278/round-1/sea/011-after-a.jpg) [small](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51563140278/round-1/sea/017-on-after-a.jpg) [large](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-4/se/017-r11-home.jpg), Pro [preview](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51556576065/round-1/pro/012-r10b-large.jpg) [large](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-4/pro/016-r10-on-screen.jpg) |
 | 11 | Spotlight | **Holds, for the first time on a simulator.** Under the heading "Artificial Minds" both lists hold "Who Killed Aldous Finch? A Transformer Explainer". It stands below three websites, so a reviewer has to scroll. The keyboard covers it in the pictures, and I read it in the screen's own list of elements. I did not tap it, because a missed tap there opens a website. | SE [list](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-4/se/021-r11-results.jpg) [elements](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-4/se/021-r11-results.txt), Pro [list](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-4/pro/021-r11-results.jpg) [elements](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51550616584/round-4/pro/021-r11-results.txt) |
 
 ### The empty widget on iPhone SE
@@ -254,6 +256,17 @@ Then I read what iOS writes down when it draws a widget. On both iPhone SE it sa
 - **35 of the 99 pictures are over the limit.** I counted that in the files that ship with the app. Yesterday's picture had 300,000 pixels, and that is why the fourth walk saw it.
 - **One refused picture takes the whole week with it.** The widget gives iOS seven days in one piece, and iOS refuses the piece. Only 2 of the 99 days start a week without such a picture. The refusal is in the log. That it counts for every later day of the week is my reading of it.
 - **Why the app's own tests miss it.** They draw the widget's view inside the app (`WidgetPreview.swift`), and iOS checks no size there.
-- **After the cure** a test can hold it: no picture that the widget hands over may have more than 375,161 pixels.
+- **After the cure** a test can hold it: no picture that the widget hands over may have more than 349,905 pixels.
 
-The medium and large sizes on iPhone SE and the small one on two iPads are being looked at now.
+**The other sizes and the iPads:**
+
+| | While adding it | On the Home Screen |
+|---|---|---|
+| iPhone SE, small | Empty | [Empty](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51563140278/round-1/sea/017-on-after-a.jpg) |
+| iPhone SE, medium | [Empty](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51565398448/round-1/sea/006-size-medium.jpg) | [Picture and title](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51565398448/round-1/sea/009-on-medium.jpg) |
+| iPhone SE, large | [Empty](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51565398448/round-1/seb/007-size-large.jpg) | [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51565398448/round-1/seb/010-on-large.jpg) |
+| iPad mini, small | [Empty](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51565398448/round-1/mini/005-size-mini.jpg) | [Empty](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51565398448/round-1/mini/008-on-mini.jpg) |
+| iPad Pro 13-inch, small | [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51565398448/round-1/ipad/005-size-ipad.jpg) | [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51565398448/round-1/ipad/008-on-ipad.jpg) |
+| iPhone 17 Pro, small | Picture | [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51563140278/round-1/proa/017-on-after-a.jpg) |
+
+The iPad mini allows even less, 349,905 pixels, and 58 of the 99 pictures are over that. With `maxPixels: 560` no picture has more than 313,600, so the cure fits both. I have not looked at the medium and large sizes on the iPad mini or at any other iPad.
