@@ -1,0 +1,27 @@
+installed: 1.0 (22), pages 8d5c380dd978
+data/./.com.apple.mobile_container_manager.metadata.plist: 601 bytes
+data/Library/Saved Application State/org.artificial-minds.app.savedState/8DDE024C-4493-40A6-BD9B-7A2E33BC4619/data.data: 2136 bytes
+data/Library/Saved Application State/org.artificial-minds.app.savedState/8DDE024C-4493-40A6-BD9B-7A2E33BC4619/userInfo.data: 1302 bytes
+data/Library/Saved Application State/org.artificial-minds.app.savedState/KnownSceneSessions/data.data: 1246 bytes
+data/Library/WebKit/org.artificial-minds.app/ContentRuleLists/ContentRuleList-am-site-only: 922 bytes
+data/Library/WebKit/org.artificial-minds.app/ContentRuleLists/ContentRuleList-com.apple.WebPrivacy.DefaultContentRuleList: 4075 bytes
+data/Library/Preferences/org.artificial-minds.app.plist: 234 bytes
+    {'lastTab': 'home', 'savedToPhotos': ['the-distance-between'], 'lastOpenScreen': 'reader:2b', 'com.apple.WebPrivacy.DefaultContentRuleListVersion': 'qrsAAAGhoX68gMF3DI0=', 'textStep': 1.35}
+data/Library/SplashBoard/Snapshots/org.artificial-minds.app - {DEFAULT GROUP}/202FBA8C-D137-4F97-9585-1A855A7A6A4B@2x.ktx: 1020 bytes
+data/Library/SplashBoard/Snapshots/org.artificial-minds.app - {DEFAULT GROUP}/91E3948E-68D7-42AE-8AFB-CF6E2A10E54B@2x.ktx: 1020 bytes
+data/Library/SplashBoard/Snapshots/sceneID:org.artificial-minds.app-default/035E0956-202B-430B-9B4E-1C3B7FEE579F@2x.ktx: 429186 bytes
+data/Library/SplashBoard/Snapshots/sceneID:org.artificial-minds.app-default/89ECA8DE-8F7E-4669-96F5-EF0D80D011A4@2x.ktx: 429186 bytes
+data/Library/Caches/com.apple.WebKit.GPU/functions.data: 360448 bytes
+data/Library/Caches/com.apple.WebKit.GPU/functions.list: 2956 bytes
+data/Library/Caches/com.apple.WebKit.GPU/libraries.data: 376832 bytes
+data/Library/Caches/com.apple.WebKit.GPU/libraries.list: 1276 bytes
+data/Library/Caches/com.apple.WebKit.GPU/modules.timestamp: 0 bytes
+data/Library/Caches/com.apple.WebKit.GPU/299FC8IWT5E20/modules.idx: 148132 bytes
+data/Library/Caches/com.apple.WebKit.GPU/299FC8IWT5E20/monolithic_metal.pcm: 17994324 bytes
+group/./.com.apple.mobile_container_manager.metadata.plist: 610 bytes
+group/Library/Application Support/ArtificialMinds/ledger.json: 69865 bytes
+group/Library/Application Support/ArtificialMinds/places.json: 1373 bytes
+    {"places":{"https:\/\/artificial-minds.org\/artificial-minds-and-the-law\/artificial-minds-and-the-law.html":{"inBack":false,"atEnd":false,"pageHash":"43bf85ffe7c2ef035c121ef0759ca2c945870d69f569eaad7e6927d87d088645","headingID":"sec2","key":"dffa69d8","path":[5,9,1,0],"quote":"In the United States","url":"https:\/\/artificial-minds.org\/artificial-minds-and-the-law\/artificial-minds-and-the-law.html","fraction":0.4809688581314879,"progress":0.13361538049590319,"savedAt":819787811.382039},"https:\/\/artificial-minds.org\/did-ai-write-this\/a-likely-story.html":{"inBack":false,"atEnd":false,"pageHash":"bd8479859ebf63b59f2554fe4571fb011844fa847e9ac26e33b1e1418f08d325","savedAt":819787622.68361,"key":"fe0c3be2","path":[5,3,6,0,4],"quote":"In 1963 Frederick Mosteller and David Wa","fraction":0.22361684365385626,"url":"https:\/\/artificial-minds.org\/did-ai-write-this\/a-likely-story.html","progress":0.11953398464030092}},"read":{"https:\/\/artificial-minds.org\/did-ai-write-this\/a-likely-story.html":{"finished":false,"at":819787626.535193},"https:\/\/artificial-minds.org\/artificial-minds-and-the-law\/artificial-minds-and-the-law.html":{"at":819787695.667823,"finished":false}},"seen":["https:\/\/artificial-minds.org\/artificial-minds-and-the-law\/artificial-minds-and-the-law.html","https:\/\/artificial-minds.org\/did-ai-write-this\/a-likely-story.html"]}
+group/Library/Application Support/ArtificialMinds/index/index-meta.json: 32 bytes
+    {"lastAttempt":819787565.105393}
+group/Library/Application Support/ArtificialMinds/store/files: 313 files, 55416175 bytes
