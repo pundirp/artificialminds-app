@@ -1,0 +1,10 @@
+000 root [root] 4900 ms: at the tabs after 1 taps
+000 tap [menu] 1671 ms: tap 'Menu' id= [327,22 44x44]
+000 until [menu-to-5] 594 ms: in sight after 0 swipes: '6, A Talking Machine of Your Own' id=tile-5 [193,464 165x169]
+001 tap [talking-f-open] 1810 ms: tap '6, A Talking Machine of Your Own' id=tile-5 [193,464 165x169]
+077 walk [talking-f] 168007 ms: stopped at 75 screens, the end not reached
+077 root [root] 4604 ms: at the tabs after 1 taps
+077 tap [menu] 1646 ms: tap 'Menu' id= [327,22 44x44]
+077 until [menu-to-2a] 564 ms: in sight after 0 swipes: '2, Can Artificial Minds Feel? Search Me.' id=tile-2a [193,84 165x169]
+078 tap [feel-f-open] 1843 ms: tap '2, Can Artificial Minds Feel? Search Me.' id=tile-2a [193,84 165x169]
+154 walk [feel-f] 161429 ms: stopped at 75 screens, the end not reached
