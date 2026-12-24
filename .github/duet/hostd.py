@@ -64,6 +64,11 @@ while not os.path.exists(d + "/host.stop"):
         data = (con("data") or [""])[0]; group = ""
         for line in con("groups"):
             if "\t" in line and "artificial-minds" in line.split("\t")[0]: group = line.split("\t")[1]
+        try:
+            import hashlib
+            here = (con("app") or [""])[0]; v = plistlib.load(open(here + "/Info.plist", "rb")); pages = sorted(glob.glob(here + "/**/manifest.json", recursive=True))
+            out.append(f"installed: {v.get('CFBundleShortVersionString')} ({v.get('CFBundleVersion')}), pages {hashlib.sha256(open(pages[0], 'rb').read()).hexdigest()[:12] if pages else 'none'}")
+        except Exception as e: out.append("installed: " + type(e).__name__)
         for tag, base in (("data", data), ("group", group)):
             if not base: out.append(tag + ": none"); continue
             for root, _, files in os.walk(base):

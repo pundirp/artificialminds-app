@@ -11,6 +11,9 @@ import XCTest
 /// never the live site.
 final class DuetWalkTests: XCTestCase {
     private var app: XCUIApplication!
+    /// By its name and not as the test's own target, because Xcode puts the target's own build back at each launch, and an
+    /// older build that was installed to be updated would be gone.
+    private func own() -> XCUIApplication { XCUIApplication(bundleIdentifier: "org.artificial-minds.app") }
     private let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     private var onBoard = false                    // this step looks at the Home Screen, not at the app
     private let spotlight = XCUIApplication(bundleIdentifier: "com.apple.Spotlight")
@@ -32,7 +35,7 @@ final class DuetWalkTests: XCTestCase {
         root = d
         port = env["DUET_SITE_PORT"] ?? "49173"
         let end = Date().addingTimeInterval(60 * (Double(env["DUET_MINUTES"] ?? "") ?? 50))
-        app = XCUIApplication(); app.launchArguments = ["-uiTestingSiteAt", port]
+        app = own(); app.launchArguments = ["-uiTestingSiteAt", port]
         if let quick = NSClassFromString("AMDuetQuick") as? NSObject.Type { _ = quick.perform(NSSelectorFromString("start")) }
         XCUIDevice.shared.orientation = .portrait
         let fm = FileManager.default
@@ -109,7 +112,7 @@ final class DuetWalkTests: XCTestCase {
         case "launch":
             let more = s["args"] as? [String] ?? []
             if app.state != .notRunning { app.terminate() }
-            app = XCUIApplication()
+            app = own()
             app.launchArguments = ["-uiTestingSiteAt", port] + more   // kept for every later launch by "unshare" too
             app.launch()
             _ = app.buttons.firstMatch.waitForExistence(timeout: 15)
