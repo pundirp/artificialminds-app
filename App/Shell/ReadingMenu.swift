@@ -50,6 +50,8 @@ struct ReadingBar: View {
     /// The page behind is not Home: the bar shows the arrow.
     var arrow = false
     var contents: (() -> Void)? = nil
+    /// The Menu's own row to the contents: it opens them and never closes them.
+    var openContents: (() -> Void)? = nil
     var piece: Piece? = nil
     var url: URL? = SiteURL.root
     @State private var menu = false
@@ -104,7 +106,10 @@ struct ReadingBar: View {
             }, toTop: {
                 afterClose = { ReaderTop.scroll() }
                 menu = false
-            }, select: { destination in
+            }, contents: openContents.map { open in {
+                afterClose = open
+                menu = false
+            } }, select: { destination in
                 // The current tile and its map heading just close the menu. A chapter
                 // carries a fragment and still opens its own destination.
                 if back != nil && destination == url {
@@ -125,8 +130,8 @@ struct ReadingBar: View {
     }
 }
 
-/// The Menu (the owner, 22 and 23 December 2026): Search with Settings and Close beside it, Back to top over an article,
-/// then the twelve articles as the website's cards, then the site map and About in one line, as on the website.
+/// The Menu, as the website's (the owner, 23 December 2026): Search with Close beside it, the rows of what can be done in the
+/// share panel's style, then "Articles" and the website's cards: full rows alone at first, and Load more under them.
 private struct ReadingMenu: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -137,6 +142,8 @@ private struct ReadingMenu: View {
     var destination: (URL, String?, Bool) -> Void
     var settings: () -> Void
     var toTop: () -> Void
+    /// None where the open page has no contents, and on the tabs.
+    var contents: (() -> Void)?
     var select: (URL) -> Void
     @State private var query = ""
     @State private var map = false
@@ -144,10 +151,9 @@ private struct ReadingMenu: View {
     @State private var submitted = false
     @FocusState private var focus: Bool
     @State private var drag = DragGuard()
-    /// The list's size and the foot of the open article's card in it, for the one scroll to that card as the Menu opens.
-    @State private var list: CGSize?
-    @State private var currentFoot: CGFloat?
-    @State private var placed = false
+    @State private var width: CGFloat?
+    /// After Load more, until the Menu closes.
+    @State private var all = false
 
     var body: some View {
         if resultsVisible {
@@ -181,24 +187,17 @@ private struct ReadingMenu: View {
         let pages = shown.filter { $0.kind == .essay || $0.kind == .gallery }
         let filter = query.trimmingCharacters(in: .whitespacesAndNewlines)
         let about = "About Artificial Minds"
-        // The whole site map has About among its own rows.
-        let showAbout = filter.isEmpty ? !map : ReaderSearch.matches(about, query: filter)
+        let showAbout = !filter.isEmpty && ReaderSearch.matches(about, query: filter)
         return VStack(spacing: 0) {
             HStack {
                 InkIcon("am-search", size: 20)
                 TextField(Words.search, text: $query).frame(minHeight: 44).focused($focus).submitLabel(.search)
                     .textInputAutocapitalization(.never).autocorrectionDisabled()
                     .onSubmit { runSearch() }
-                Button(action: settings) {
-                    InkIcon("am-settings", size: 20).opacity(0.7).frame(width: 44, height: 44).contentShape(Rectangle())
-                }.accessibilityLabel(Words.settings).accessibilityIdentifier("menu-settings")
                 Button { dismiss() } label: {
                     InkIcon("am-close", size: 20).foregroundStyle(Theme.red).frame(width: 44, height: 44).contentShape(Rectangle())
                 }.accessibilityLabel(Words.close)
             }.padding(.top, 12)
-            // Over the list, not in it: the list opens at the open article's card, and this one stays in view.
-            if overReader { row("am-back-short", Words.backToTop, id: "menu-top", turned: 90, action: toTop) }
-            ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     if map || !filter.isEmpty {
@@ -217,50 +216,54 @@ private struct ReadingMenu: View {
                                     .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
                             }.accessibilityIdentifier("menu-full-search")
                         }
-                    } else if let list {
-                        MenuCards(pages: pages, current: current, width: list.width, drag: drag,
-                                  currentFoot: { if !placed { currentFoot = $0 } }, select: select).padding(.top, 8)
+                    } else if let width {
+                        let rem = MenuCardLook.rem(width)
+                        actions(rem)
+                        Text(Words.articles).font(Theme.serif(rem).lowercaseSmallCaps()).tracking(0.06 * rem).foregroundStyle(Theme.grey)
+                            .accessibilityAddTraits(.isHeader).accessibilityIdentifier("menu-heading")
+                            .padding(.top, 1.1 * rem).padding(.bottom, 0.55 * rem)
+                        MenuCards(pages: pages, current: current, width: width, drag: drag, all: $all, select: select)
                     }
-                    let mapLink = { row("am-site-map", "Full site map", id: "menu-map", foot: true) { focus = false; map = true; query = "" } }
-                    let aboutLink = { row("am-about", about, id: "menu-about", foot: true) { select(SiteURL.root.appendingPathComponent("about/about.html")) } }
-                    Group {
-                        if !map && filter.isEmpty {
-                            // In one line, and one under the other where the text is too large for that.
-                            ViewThatFits(in: .horizontal) {
-                                HStack(spacing: 24) { mapLink(); aboutLink() }.fixedSize()
-                                VStack(alignment: .leading, spacing: 0) { mapLink(); aboutLink() }
-                            }
-                        } else {
-                            VStack(alignment: .leading, spacing: 0) {
-                                if !filter.isEmpty { mapLink() }
-                                if showAbout { aboutLink() }
-                            }
-                        }
-                    }.padding(.vertical, 14)
+                    // Under what the typed words find.
+                    VStack(alignment: .leading, spacing: 0) {
+                        if !filter.isEmpty { row("am-site-map", "Full site map", id: "menu-map", foot: true, action: openMap) }
+                        if showAbout { row("am-about", about, id: "menu-about", foot: true, action: openAbout) }
+                    }.padding(.top, 14).padding(.bottom, 24)      // Load more stands clear of the screen's foot
                 }.frame(maxWidth: .infinity, alignment: .leading).watchesDrags(drag)
             }.scrollDismissesKeyboard(.interactively)
-                .coordinateSpace(.named("menu-list"))
-                .onGeometryChange(for: CGSize.self) { $0.size } action: { list = $0; showCurrent(proxy) }
-                .onChange(of: currentFoot) { showCurrent(proxy) }
+                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
                 .id("\(map) \(filter)")
-            }
         }.padding(.horizontal, 16).background(Theme.paper).foregroundStyle(Theme.ink)
             .font(Theme.serif(17)).buttonStyle(.plain)
             .onAppear { focus = searching }
     }
 
-    /// Once, as the Menu opens: the open article's card comes into view where the first screen does not reach it.
-    private func showCurrent(_ proxy: ScrollViewProxy) {
-        guard !placed, let current, let list, let currentFoot, list.height > 0 else { return }
-        placed = true
-        if currentFoot > list.height { proxy.scrollTo(current, anchor: .center) }
+    private func openMap() { focus = false; map = true; query = "" }
+    private func openAbout() { select(SiteURL.root.appendingPathComponent("about/about.html")) }
+
+    /// What can be done, in the website's order, with Settings, which the app has of its own, at the end.
+    private func actions(_ rem: CGFloat) -> some View {
+        VStack(spacing: 0) {
+            if overReader { action("am-back-short", Words.topOfPage, id: "menu-top", rem, first: true, turned: 90, toTop) }
+            if let contents { action("am-contents", Words.contents, id: "menu-contents", rem, contents) }
+            action("am-site-map", "Full site map", id: "menu-map", rem, first: !overReader, openMap)
+            action("am-about", "About Artificial Minds", id: "menu-about", rem, openAbout)
+            action("am-settings", Words.settings, id: "menu-settings", rem, last: true, settings)
+        }.padding(.top, 0.2 * rem)
     }
 
-    /// A row with an icon: Back to top, and at the foot, smaller and grey as on the website, Full site map and About.
-    private func row(_ icon: String, _ name: String, id: String, turned: Double = 0, foot: Bool = false, action: @escaping () -> Void) -> some View {
+    /// One of them, a row of the share panel at the website's size for its menu.
+    private func action(_ icon: String, _ name: String, id: String, _ rem: CGFloat, first: Bool = false, last: Bool = false, turned: Double = 0,
+                        _ run: @escaping () -> Void) -> some View {
+        ShareRow(title: name, icon: icon, rem: rem, rule: !first, foot: last, size: 1, drop: 0.06, turned: turned) { _ in drag.tap(run) }
+            .accessibilityIdentifier(id)
+    }
+
+    /// A row with an icon: the way back from the site map, and, smaller and grey, what stands under the typed words' finds.
+    private func row(_ icon: String, _ name: String, id: String, foot: Bool = false, action: @escaping () -> Void) -> some View {
         Button { drag.tap(action) } label: {
             HStack(spacing: foot ? 8 : 12) {
-                InkIcon(icon, size: 20).rotationEffect(.degrees(turned)).opacity(0.62)
+                InkIcon(icon, size: 20).opacity(0.62)
                 Text(name).multilineTextAlignment(.leading)
             }
             .font(Theme.serif(foot ? 14 : 17)).foregroundStyle(foot ? Theme.grey : Theme.ink)

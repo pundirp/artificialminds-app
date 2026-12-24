@@ -772,6 +772,89 @@
    ]
   },
   {
+   "id": "menu-actions-on-top",
+   "name": "The Menu has its rows over the articles: Top of page and Contents where they apply, the site map, About and Settings",
+   "area": "Menu",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "MenuTests/testTheActionsStandOverTheArticles"
+   ]
+  },
+  {
+   "id": "menu-load-more",
+   "name": "The Menu starts with full rows of articles and the open one among them, and Load more shows all twelve",
+   "area": "Menu",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "MenuTests/testTheFirstViewHoldsFullRowsAndLoadMoreShowsTheRest"
+   ]
+  },
+  {
+   "id": "menu-top-and-contents",
+   "name": "Top of page and Contents in the Menu lead there from the middle of an essay",
+   "area": "Menu",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "MenuTests/testTopOfPageAndContentsDoTheirWork"
+   ]
+  },
+  {
+   "id": "menu-largest-text",
+   "name": "At the largest text the Menu shows four articles, and its rows hold their words whole",
+   "area": "Menu",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "MenuTests/testTheMenuAtTheLargestText"
+   ]
+  },
+  {
+   "id": "menu-typing",
+   "name": "While the reader types in the Menu it shows what the words find, and its rows come back with an empty field",
+   "area": "Menu",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "MenuTests/testTypingInTheMenuFindsArticlesAndChapters"
+   ]
+  },
+  {
    "id": "search-result-and-back",
    "name": "A search result opens at its line, and a swipe back returns to the same results",
    "area": "Search",

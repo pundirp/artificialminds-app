@@ -84,8 +84,8 @@ final class SecondWalkTests: XCTestCase {
     private func openFromMenu(_ id: String) {
         app.buttons["Menu"].firstMatch.tap()
         let tile = app.buttons["tile-" + id].firstMatch
-        XCTAssertTrue(tile.waitForExistence(timeout: 10))
         app.bringMenuRow(tile)
+        XCTAssertTrue(tile.exists)
         tile.tap()
         XCTAssertTrue(app.readerLogo.waitForExistence(timeout: 20))
         waitShown()

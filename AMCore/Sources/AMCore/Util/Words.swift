@@ -14,9 +14,10 @@ public enum Words {
     public static let read = "Read"
     /// The open card's reading time, after its date: "September 2026 · 21 min". NEW STRING.
     public static func minutes(_ n: Int) -> String { "\(n)\u{00A0}min" }
-    /// The Menu (owner, 22 December 2026).
+    /// The Menu, in the website's own words (owner, 22 and 23 December 2026).
     public static let articles = "Articles"
-    public static let backToTop = "Back to top"
+    public static let topOfPage = "Top of page"
+    public static let loadMore = "Load more"
     public static let openGallery = "Open the gallery"
     public static let alsoInProject = "Companion article"
     public static let continueReading = "Continue reading"
