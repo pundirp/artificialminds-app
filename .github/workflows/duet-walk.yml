@@ -75,7 +75,7 @@ jobs:
           git init -q .duet/site > /dev/null 2>&1
           ( cd .duet/site && git fetch -q --depth 1 https://github.com/pundirp/artificialminds.git "$SITE" && git checkout -q --detach FETCH_HEAD ) > .duet/site.log 2>&1 || { echo "DUET site copy failed"; exit 1; }
           echo "DUET site copy at $(git -C .duet/site rev-parse --short HEAD)"
-          SITE2="$(grep '^site2:' .github/duet/run.txt | cut -d' ' -f2)"
+          SITE2="$(grep '^site2:' .github/duet/run.txt | cut -d' ' -f2 || true)"
           if [ -n "$SITE2" ]; then
             git init -q .duet/site2 > /dev/null 2>&1
             ( cd .duet/site2 && git fetch -q --depth 1 https://github.com/pundirp/artificialminds.git "$SITE2" && git checkout -q --detach FETCH_HEAD ) > .duet/site.log 2>&1 || { echo "DUET second site copy failed"; exit 1; }
@@ -162,7 +162,7 @@ jobs:
             cp -R ".duet/dd-$TAG/Build/Products/Debug-iphonesimulator/ArtificialMinds.app" ".duet/apps/$TAG.app" 2> /dev/null && echo "DUET build $TAG at $(git -C ".duet/src-$TAG" rev-parse --short HEAD), $(( $(date +%s) - T0 )) s" || { echo "DUET build $TAG failed"; rc=1; }
             rm -rf ".duet/dd-$TAG"
           done
-          codesign -d --entitlements - .duet/apps/this.app 2> /dev/null | grep -c 'group.org' | sed 's/^/DUET lines that name the shared folder: /'
+          codesign -d --entitlements - .duet/apps/this.app 2> /dev/null | grep -c 'group.org' | sed 's/^/DUET lines that name the shared folder: /' || true
           xcrun --sdk macosx swiftc -O .github/duet/shift.swift -o .duet/shift > .duet/shift.log 2>&1 && echo "DUET measuring tool built" || { echo "DUET the measuring tool did not build"; grep error: .duet/shift.log | head -12 | python3 -I -u .github/duet/scrub.py; }
           exit "$rc"
 
