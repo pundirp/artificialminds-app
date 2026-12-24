@@ -123,7 +123,7 @@ plant("result-opens-at-the-top", "search-result-and-back", "A search result open
 plant("search-word-lost-on-back", "search-result-and-back", "Back from a result, the search is empty", says="still holds the word|the results, after")
 plant("grey-foot-after-a-turn", "sheets-fill-after-a-turn", "After typing and a turn the lower part of Search and of the Menu is grey: Duet's third walk",
       says="is grey from", devices=("ipad",))
-plant("list-under-the-keyboard", "last-result-over-the-keyboard", "The last results stand under the keyboard and cannot be reached", says="comes over the keyboard")
+plant("list-under-the-keyboard", "last-result-over-the-keyboard", "The last results stand under the keyboard and cannot be reached", says="the last result, over the keyboard")
 plant("viewer-takes-no-swipe", "gallery-open-and-swipe", "A swipe does not show the next picture", says="goes on by one picture")
 plant("picture-off-centre", "gallery-open-and-swipe", "Pictures stand 20 points to the right", says="in the middle")
 plant("turn-goes-to-the-top", "gallery-turn-keeps-place", "A turn of the device shows the Gallery's top", says="on its side")

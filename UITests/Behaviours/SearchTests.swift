@@ -55,21 +55,13 @@ final class SearchTests: FingerCase {
         launch()
         if isPad { turn(.landscapeLeft) }
         _ = search(for: "watermark")
-        let keys = app.keyboards.firstMatch, rows = app.buttons.matching(identifier: "search-row")
-        appears(rows.firstMatch, "a result for 'watermark'")
-        let top = app.scrollViews.containing(.button, identifier: "search-row").firstMatch.frame.minY
-        let room = CGRect(x: 0, y: top, width: window.width, height: keys.frame.minY - top)
-        var last = CGRect.zero
-        for _ in 0..<8 {
-            drag(-0.5 * room.height, in: room)
-            settledLook(room)
-            let now = rows.allElementsBoundByIndex.map(\.frame).max { $0.maxY < $1.maxY } ?? .zero
-            if now == last { break }
-            last = now
-        }
+        let keys = app.keyboards.firstMatch, what = "the last result, over the keyboard"
+        let list = app.scrollViews.containing(.button, identifier: "search-row").firstMatch
+        let last = app.buttons.matching(NSPredicate(format: "identifier == 'search-row' AND label CONTAINS 'is a hidden pattern'")).firstMatch
+        appears(last, "the glossary's line, the last result for 'watermark'")
+        let top = list.frame.minY, stood = bring(last, what, in: CGRect(x: 0, y: top, width: window.width, height: keys.frame.minY - top))
         XCTAssertTrue(keys.exists, "the keyboard went away while the list was scrolled")
-        XCTAssertGreaterThan(last.height, 0, "there is a last result")
-        XCTAssertLessThanOrEqual(last.maxY, keys.frame.minY, "the last result comes over the keyboard: it stays at \(last), the keyboard at \(keys.frame)")
+        XCTAssertLessThanOrEqual(stood.maxY, keys.frame.minY, "\(what): it stands at \(stood), the keyboard at \(keys.frame)")
     }
 
     /// The longest run of words that two texts share.
