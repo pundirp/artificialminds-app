@@ -1,4 +1,4 @@
-Part 6: the widget on iPhone SE
+Part 6: the widget on iPhone SE, with WidgetKit's own words
 app: main 3b23f26
 devices: sea seb proa
 commit: 3b23f26c6ed8f0b1134660c36c79d2d49a8d4663

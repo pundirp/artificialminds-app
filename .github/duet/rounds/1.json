@@ -140,9 +140,17 @@
 "settle": 6
 },
 {
+"do": "host",
+"what": "widgetlog",
+"to": "preview-a",
+"name": "log-p-a",
+"settle": 1.5,
+"shot": false
+},
+{
 "do": "shot",
-"name": "wm-a-3",
-"settle": 6
+"name": "after-a",
+"settle": 8
 },
 {
 "do": "tap",
@@ -174,9 +182,17 @@
 "settle": 5
 },
 {
+"do": "host",
+"what": "widgetlog",
+"to": "placed-a",
+"name": "log-o-a",
+"settle": 1.5,
+"shot": false
+},
+{
 "do": "shot",
-"name": "on-a-3",
-"settle": 5
+"name": "on-after-a",
+"settle": 8
 },
 {
 "do": "launch",
@@ -330,9 +346,17 @@
 "settle": 6
 },
 {
+"do": "host",
+"what": "widgetlog",
+"to": "preview-b",
+"name": "log-p-b",
+"settle": 1.5,
+"shot": false
+},
+{
 "do": "shot",
-"name": "wm-b-3",
-"settle": 6
+"name": "after-b",
+"settle": 8
 },
 {
 "do": "tap",
@@ -364,9 +388,17 @@
 "settle": 5
 },
 {
+"do": "host",
+"what": "widgetlog",
+"to": "placed-b",
+"name": "log-o-b",
+"settle": 1.5,
+"shot": false
+},
+{
 "do": "shot",
-"name": "on-b-3",
-"settle": 5
+"name": "on-after-b",
+"settle": 8
 }
 ],
 "seb": [
@@ -510,9 +542,17 @@
 "settle": 6
 },
 {
+"do": "host",
+"what": "widgetlog",
+"to": "preview-a",
+"name": "log-p-a",
+"settle": 1.5,
+"shot": false
+},
+{
 "do": "shot",
-"name": "wm-a-3",
-"settle": 6
+"name": "after-a",
+"settle": 8
 },
 {
 "do": "tap",
@@ -544,9 +584,17 @@
 "settle": 5
 },
 {
+"do": "host",
+"what": "widgetlog",
+"to": "placed-a",
+"name": "log-o-a",
+"settle": 1.5,
+"shot": false
+},
+{
 "do": "shot",
-"name": "on-a-3",
-"settle": 5
+"name": "on-after-a",
+"settle": 8
 },
 {
 "do": "launch",
@@ -700,9 +748,17 @@
 "settle": 6
 },
 {
+"do": "host",
+"what": "widgetlog",
+"to": "preview-b",
+"name": "log-p-b",
+"settle": 1.5,
+"shot": false
+},
+{
 "do": "shot",
-"name": "wm-b-3",
-"settle": 6
+"name": "after-b",
+"settle": 8
 },
 {
 "do": "tap",
@@ -734,9 +790,17 @@
 "settle": 5
 },
 {
+"do": "host",
+"what": "widgetlog",
+"to": "placed-b",
+"name": "log-o-b",
+"settle": 1.5,
+"shot": false
+},
+{
 "do": "shot",
-"name": "on-b-3",
-"settle": 5
+"name": "on-after-b",
+"settle": 8
 }
 ],
 "proa": [
@@ -880,9 +944,17 @@
 "settle": 6
 },
 {
+"do": "host",
+"what": "widgetlog",
+"to": "preview-a",
+"name": "log-p-a",
+"settle": 1.5,
+"shot": false
+},
+{
 "do": "shot",
-"name": "wm-a-3",
-"settle": 6
+"name": "after-a",
+"settle": 8
 },
 {
 "do": "tap",
@@ -914,9 +986,17 @@
 "settle": 5
 },
 {
+"do": "host",
+"what": "widgetlog",
+"to": "placed-a",
+"name": "log-o-a",
+"settle": 1.5,
+"shot": false
+},
+{
 "do": "shot",
-"name": "on-a-3",
-"settle": 5
+"name": "on-after-a",
+"settle": 8
 },
 {
 "do": "launch",
@@ -1070,9 +1150,17 @@
 "settle": 6
 },
 {
+"do": "host",
+"what": "widgetlog",
+"to": "preview-b",
+"name": "log-p-b",
+"settle": 1.5,
+"shot": false
+},
+{
 "do": "shot",
-"name": "wm-b-3",
-"settle": 6
+"name": "after-b",
+"settle": 8
 },
 {
 "do": "tap",
@@ -1104,9 +1192,17 @@
 "settle": 5
 },
 {
+"do": "host",
+"what": "widgetlog",
+"to": "placed-b",
+"name": "log-o-b",
+"settle": 1.5,
+"shot": false
+},
+{
 "do": "shot",
-"name": "on-b-3",
-"settle": 5
+"name": "on-after-b",
+"settle": 8
 }
 ]
 }

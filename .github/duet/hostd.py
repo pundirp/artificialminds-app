@@ -82,6 +82,18 @@ while not os.path.exists(d + "/host.stop"):
                         except Exception: pass
         with open(sorted(glob.glob(d + "/out/*"), key=lambda v: int(os.path.basename(v)))[-1] + f"/kept-{ask[1]}.txt", "w") as f: f.write("\n".join(out))
         ok = bool(data)
+    elif len(ask) == 2 and ask[0] == "widgetlog" and re.fullmatch(r"[a-z0-9-]+", ask[1]):   # what WidgetKit says of this app's widget: known words and numbers alone, no paths
+        import glob
+        r = subprocess.run(["xcrun", "simctl", "spawn", udid, "log", "show", "--last", "8m", "--style", "compact", "--predicate",
+                            'eventMessage CONTAINS[c] "archiv" OR eventMessage CONTAINS[c] "too large" OR eventMessage CONTAINS[c] "TodaysPicture"'], capture_output=True, text=True, timeout=100)
+        seen = {}
+        for line in r.stdout.splitlines():
+            m = re.search(r"(image being too large.{0,120}|archiv\w* (?:has )?(?:failed|error).{0,120}|(?:failed|error|timed out|crash|terminated|jetsam)[^/]{0,100}TodaysPicture[^/]{0,60}|TodaysPicture[^/]{0,80}(?:failed|error|timed out|crash|terminated|jetsam)[^/]{0,80})", line, re.I)
+            if m:
+                t = re.sub(r"[0-9A-Fa-f]{8}-[0-9A-Fa-f-]{20,}", "#", re.sub(r"\S*/\S*", "~", m[1])); seen[t] = seen.get(t, 0) + 1
+        with open(sorted(glob.glob(d + "/out/*"), key=lambda v: int(os.path.basename(v)))[-1] + f"/widgetlog-{ask[1]}.txt", "w") as f:
+            f.write(f"{len(r.stdout.splitlines())} lines read\n" + "\n".join(f"{n} x {t}" for t, n in list(seen.items())[:60]))
+        ok = r.returncode == 0
     elif ask[:1] == ["cut"]:
         ok = stop()
     with open(d + "/host.tmp", "w") as f: f.write("ok" if ok else "refused")
