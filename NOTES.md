@@ -1118,3 +1118,17 @@ A full refresh in the order above: every bundled page and file and the search in
 - `Website/apple-app-site-association` is the site's own copy now.
 - `link-drift` still lists the menu drawings, on purpose: the app asks for them by the piece's id, the site names them by number.
 - `Testing/bad-gallery/server.py` is the test site of `GalleryFailureTests`.
+
+## The pages of 24 December 2026 (site commit 9e15eb2)
+
+A full refresh in the order above, with `reading-minutes.py`. Every page's HTML changed, no picture did.
+- An article's last line has the words "Artificial Minds" in type where the site had its drawn logo (`svg.am-mark`, gone).
+  The app shows them now: `chromeJS` in `SiteWebView.swift` leaves them, and `ReaderView` takes any link to the site's front
+  page Home as the logo in the bar does. The Canon has no `.runhead` any more; nothing in the app asked for it there.
+- A number that opens into its digits holds them in `data-full`, which the bundling tools and `check_bundle.py` took for a
+  picture's address. They pass over a value of digits alone.
+- The site's pink past a page's ends is the page's own colour, set during the pull. The app's web view is not opaque, so
+  its background follows `underPageBackgroundColor`. A selection takes the web view's tint, the site's red: WebKit on iOS
+  draws it without the page's `::selection`.
+- `reader.js` tells the app when the reader goes more than one screen down (`far`), and the Menu offers Top of page there alone.
+- `bundle-pages.py` needs Playwright's WebKit. Where it lies elsewhere, set `PLAYWRIGHT_BROWSERS_PATH`.

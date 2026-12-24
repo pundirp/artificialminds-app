@@ -60,7 +60,8 @@ class Page(HTMLParser):
         if tag in ("a", "area") and "href" in a: self.links.append((a["href"], hidden))
         if tag == "meta" and a.get("http-equiv", "").lower() == "refresh": self.refresh = a.get("content")
         for k in ("src", "poster", "data-src", "data-full", "data-layers"):
-            if a.get(k) and tag != "a": self.files.append((a[k], tag, hidden, "tap" if k == "data-full" else "load"))
+            # A number that opens into its digits holds them in data-full too (the site, 24 December 2026): no file.
+            if a.get(k) and tag != "a" and not (k == "data-full" and a[k].isdigit()): self.files.append((a[k], tag, hidden, "tap" if k == "data-full" else "load"))
         for k in ("srcset", "imagesrcset"):
             for c in a.get(k, "").split(","):
                 if c.strip(): self.files.append((c.split()[0], tag, hidden, "load"))
