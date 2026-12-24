@@ -161,16 +161,27 @@ extension FingerCase {
     /// Less than 2 points in 1,000 changed: nothing moved.
     static let sameLook = 0.002
 
-    func look(_ part: CGRect) -> Look {
-        guard let cg = app.screenshot().image.cgImage else { return Look(px: []) }
+    func look(_ part: CGRect) -> Look { Look(px: grey(part, Int(part.width / 2), Int(part.height / 2))) }
+
+    /// The lines of a part of the screen from its top down, `k` for each point, each at a quarter of the width.
+    func lines(_ part: CGRect, to k: CGFloat) -> [ArraySlice<UInt8>] {
+        let w = Int(part.width / 4), h = Int((part.height * k).rounded()), px = grey(part, w, h)
+        return px.isEmpty ? [] : (0..<h).map { px[($0 * w)..<(($0 + 1) * w)] }
+    }
+
+    /// A part of the screen in grey, `w` by `h`, line by line. The screen's own picture is asked for: a picture of the app
+    /// makes the tool read the whole page first, a third of a second on a long article. On its side the screen's picture may lie
+    /// turned, so there it is the app's.
+    private func grey(_ part: CGRect, _ w: Int, _ h: Int) -> [UInt8] {
+        let shot = window.width < window.height ? XCUIScreen.main.screenshot() : app.screenshot()
+        guard let cg = shot.image.cgImage else { return [] }
         let k = CGFloat(cg.width) / max(1, window.width)
-        let w = Int(part.width / 2), h = Int(part.height / 2)
-        guard w > 0, h > 0, let cut = cg.cropping(to: CGRect(x: part.minX * k, y: part.minY * k, width: part.width * k, height: part.height * k)) else { return Look(px: []) }
+        guard w > 0, h > 0, let cut = cg.cropping(to: CGRect(x: part.minX * k, y: part.minY * k, width: part.width * k, height: part.height * k)) else { return [] }
         var px = [UInt8](repeating: 0, count: w * h)
         guard let c = CGContext(data: &px, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w, space: CGColorSpaceCreateDeviceGray(),
-                                bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return Look(px: []) }
+                                bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return [] }
         c.draw(cut, in: CGRect(x: 0, y: 0, width: w, height: h))
-        return Look(px: px)
+        return px
     }
 
     /// A part of the screen as the reader sees it, a point for a point, also when the device stands on its side. The
