@@ -45,7 +45,7 @@ jobs:
           git checkout -q FETCH_HEAD > /dev/null
           if [ "${{ matrix.kind }}" = old ]; then   # the same tests on main's app: they must fail there
             git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git main > /dev/null || exit 1
-            rm -rf App AMCore/Sources Contract; git checkout -q FETCH_HEAD -- App AMCore/Sources Contract > /dev/null || exit 1
+            rm -rf App AMCore Contract UITests; git checkout -q FETCH_HEAD -- App AMCore Contract UITests > /dev/null || exit 1
           fi
           mkdir -p .vs vs-out
           echo "GATE the tree is ready"

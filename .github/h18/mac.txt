@@ -1,3 +1,3 @@
-# run 5: the viewer test that the clock cut, and the unreadable picture four times on main's app and here
+# run 6: the viewer test that the clock cut, and the unreadable picture four times on main's app and here
 mine | new | iPad Pro 13-inch (M5) | ViewerLayoutTests/testZoomAndPull GalleryFailureTests/testConfirmedBadPictureAfterClosingViewer
 main | old | iPad Pro 13-inch (M5) | GalleryFailureTests/testConfirmedBadPictureAfterClosingViewer
