@@ -130,6 +130,7 @@ struct SettingsView: View {
             .clipped()
             }
             .background(Theme.paper)
+            .ignoresSafeArea(.keyboard)        // no field here (KeyboardRoom)
             .toolbar(.hidden, for: .navigationBar)
         }
         .presentationSizing(SettingsSizing(large: typeSize.isAccessibilitySize))
