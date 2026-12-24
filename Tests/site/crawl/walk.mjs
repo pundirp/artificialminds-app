@@ -216,15 +216,15 @@ export class Walk {
       const list = await this.controls(), fresh = list.filter((c) => !this.done.has(c.name) && !this.skipped(c.name)), at = fresh.filter((c) => !this.blocked?.has(c.name));
       // What lies on top comes first, and in it the way out comes last.
       const top = at.length > 1 ? await this.in((l) => l.filter((n) => { const e = siteEyes.find(n); return e && !!e.closest('[popover],dialog,[aria-modal=true],[role=dialog]'); }), at.map((c) => c.n)) : [];
-      const pool = top.length ? at.filter((c) => top.includes(c.n)) : at, c = pool.find((c) => !LAST.test(c.words)) || pool[0];
+      const pool = top.length ? at.filter((c) => top.includes(c.n)) : at, want = at.find((c) => c.name === this.wanted), c = want || pool.find((c) => !LAST.test(c.words)) || pool[0]; this.wanted = null;
       // A panel that covers the page has nothing new in it: its keys are tried once, and it is put away.
-      const over = c && !top.length ? await this.in((n) => { const o = siteEyes.overlays().at(-1); return o && siteEyes.spot(n).over ? siteEyes.place(o) : ''; }, c.n) : '';
+      const over = c && !top.length && c !== want ? await this.in((n) => { const o = siteEyes.overlays().at(-1); return o && siteEyes.spot(n).over ? siteEyes.place(o) : ''; }, c.n) : '';
       if (over && stuck < 3) {
         if (!(this.keyed ||= new Set()).has(over)) { this.keyed.add(over); for (const k of this.hints.openKeys || ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowLeft', 'ArrowLeft', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End']) await this.act(`${over} is open, key ${k}`, () => this.p.keyboard.press(k), { quiet: true }); }
         stuck = await this.putAway() ? 0 : stuck + 1; continue;
       }
       // Links that nothing listens to are taken in one go.
-      const plain = c && c.kind === 'link' && !c.listens.length ? pool.filter((x) => x.kind === 'link' && !x.listens.length).slice(0, Math.min(150, ...this.hints.skip.filter((s) => s.few && new RegExp(s.what).test(c.name)).map((s) => s.few))) : [];
+      const plain = c && c !== want && c.kind === 'link' && !c.listens.length ? pool.filter((x) => x.kind === 'link' && !x.listens.length).slice(0, Math.min(150, ...this.hints.skip.filter((s) => s.few && new RegExp(s.what).test(c.name)).map((s) => s.few))) : [];
       if (plain.length > 1) {
         let used = 0;
         for (const r of await this.in((l) => siteStep.links(l), plain.map((x) => x.n))) { const x = plain.find((x) => x.n === r.n); if (r.over === 'it is gone') continue; if (r.over) { this.over(x, `${r.over} lies over it`); (this.blocked ||= new Set()).add(x.name); continue; } used++; this.done.set(x.name, true); if (!r.same) this.last = [x.name, 1]; this.missed.delete(x.name); this.write(x.name, r.lines); if (this.hints.check) await this.check(x.name, x, r); }
@@ -240,9 +240,11 @@ export class Walk {
       const lost = [...this.info.keys()].find((name) => !this.done.has(name) && (replayed.get(name) || 0) < 2 && !this.skipped(name));
       if (!lost) break;
       stuck = 0; this.blocked = new Set();
-      if (await this.reopen(this.paths.get(lost), lost)) continue;
+      if (await this.reopen(this.paths.get(lost), lost)) { this.wanted = lost; continue; }
       replayed.set(lost, (replayed.get(lost) || 0) + 1);
-      const path = this.paths.get(lost); await this.again(replayed.get(lost) > 1 ? path.slice(0, -1) : path); await this.lookFor(lost);
+      // The bar that floats over an opened part of the appendix was perhaps first seen on another way: the part's own button knows the way.
+      const twin = /^button "(Back to the essay|Close)"$/.test(lost) && [...this.paths].find(([x, p]) => /^#apx2-\w+ button "Back to the essay"$/.test(x) && p.length), path = this.paths.get(lost);
+      await this.again(twin ? twin[1] : replayed.get(lost) > 1 ? path.slice(0, -1) : path); if (await this.lookFor(lost)) this.wanted = lost;
     }
   }
   // A panel that closed at the last press is opened again by the thing that opened it, once for each thing that is still in it.
