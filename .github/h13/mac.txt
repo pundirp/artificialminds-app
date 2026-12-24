@@ -1,7 +1,7 @@
 # tag | app | device | tests
-pro | new | iPad Pro 13-inch (M5) | SearchTests ExperimentsTests HomeCardMenuTests
+pro | new | iPad Pro 13-inch (M5) | SearchTests ExperimentsTests MenuTests MatchSiteTests
 mini | new | iPad mini (A17 Pro) | SearchTests H13ShotsTests
 se | new | iPhone SE (3rd generation) | SearchTests ExperimentsTests H13ShotsTests HomeCardMenuTests
-pro2 | new | iPad Pro 13-inch (M5) | MatchSiteTests
+pro2 | new | iPad Pro 13-inch (M5) | PanelsTests HomeCardMenuTests
 se2 | new | iPhone SE (3rd generation) | MatchSiteTests PanelsTests
-# on ae3e337b
+# the room is SwiftUI's own while a keyboard is up

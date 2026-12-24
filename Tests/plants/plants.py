@@ -218,8 +218,8 @@ APP = [
                 .scrollDisabled(["menu-under-the-keyboard", "menu-ends-at-the-foot"].contains(TestSwitch.plant))
                 .overlay(alignment: .top) { PlantedCover() }
 """),
-    ("App/Support/KeyboardRoom.swift", "place.size.height - room)", 'place.size.height - (["list-under-the-keyboard", "menu-under-the-keyboard"].contains(TestSwitch.plant) ? 0 : room))'),
-    ("App/Support/KeyboardRoom.swift", ".ignoresSafeArea(.keyboard, edges: .bottom)", '.ignoresSafeArea(TestSwitch.plant == "grey-foot-after-a-turn" ? [] : .keyboard, edges: .bottom)'),
+    ("App/Support/KeyboardRoom.swift", ".ignoresSafeArea(Keyboard.shared.shown ? [] : .keyboard,",
+     '.ignoresSafeArea(TestSwitch.plant == "grey-foot-after-a-turn" || Keyboard.shared.shown && !["list-under-the-keyboard", "menu-under-the-keyboard"].contains(TestSwitch.plant) ? [] : .keyboard,'),
     ("App/Shell/ReadingMenu.swift", ".onAppear { focus = searching }", '.onAppear { focus = searching || TestSwitch.plant == "menu-under-the-keyboard" }'),
     # What lies over the top edge of the Menu's list, 40 points of it. The first row of cards starts 8 points down.
     ("App/Shell/ReadingMenu.swift", "/// The titles and chapters that have the words typed in the Menu's field.\n", """private struct PlantedCover: View {
