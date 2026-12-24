@@ -1,0 +1,374 @@
+{
+"se": [
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "home",
+"name": "r10-home",
+"settle": 2
+},
+{
+"do": "pressxy",
+"x": 0.5,
+"y": 0.62,
+"seconds": 2.2,
+"name": "r10-held",
+"settle": 1.5,
+"dump": true,
+"in": "springboard"
+},
+{
+"do": "tap",
+"name": "r10-edit",
+"label": "Edit",
+"type": "button",
+"wait": 3,
+"settle": 1.5,
+"in": "springboard"
+},
+{
+"do": "shot",
+"name": "r10-edit-menu",
+"settle": 0.3,
+"dump": true,
+"in": "springboard"
+},
+{
+"do": "tap",
+"name": "r10-add",
+"label": "Add Widget",
+"type": "button",
+"wait": 3,
+"settle": 3,
+"in": "springboard"
+},
+{
+"do": "shot",
+"name": "r10-gallery",
+"settle": 0.3,
+"dump": true,
+"in": "springboard"
+},
+{
+"do": "tap",
+"name": "r10-field",
+"type": "search",
+"wait": 4,
+"settle": 1.5,
+"in": "springboard"
+},
+{
+"do": "type",
+"text": "Artificial",
+"name": "r10-typed",
+"settle": 2.5,
+"in": "springboard"
+},
+{
+"do": "shot",
+"name": "r10-found",
+"settle": 0.3,
+"dump": true,
+"in": "springboard"
+},
+{
+"do": "tap",
+"name": "r10-ours",
+"has": "Artificial Minds",
+"wait": 4,
+"settle": 3,
+"in": "springboard"
+},
+{
+"do": "shot",
+"name": "r10-small",
+"settle": 1,
+"dump": true,
+"in": "springboard"
+},
+{
+"do": "drag",
+"x1": 0.8,
+"y1": 0.5,
+"x2": 0.2,
+"y2": 0.5,
+"seconds": 0.25,
+"hold": 0,
+"name": "r10-medium",
+"settle": 2,
+"in": "springboard"
+},
+{
+"do": "drag",
+"x1": 0.8,
+"y1": 0.5,
+"x2": 0.2,
+"y2": 0.5,
+"seconds": 0.25,
+"hold": 0,
+"name": "r10-large",
+"settle": 2,
+"in": "springboard"
+},
+{
+"do": "tap",
+"name": "r10-placed",
+"has": "Add Widget",
+"type": "button",
+"wait": 3,
+"settle": 3,
+"in": "springboard"
+},
+{
+"do": "tap",
+"name": "r10-done",
+"label": "Done",
+"type": "button",
+"wait": 3,
+"settle": 2,
+"in": "springboard"
+},
+{
+"do": "shot",
+"name": "r10-on-screen",
+"settle": 1,
+"dump": true,
+"in": "springboard"
+},
+{
+"do": "home",
+"name": "r11-home",
+"settle": 2
+},
+{
+"do": "drag",
+"x1": 0.5,
+"y1": 0.4,
+"x2": 0.5,
+"y2": 0.75,
+"seconds": 0.3,
+"hold": 0,
+"name": "r11-pulled",
+"settle": 2,
+"in": "springboard"
+},
+{
+"do": "shot",
+"name": "r11-search-screen",
+"settle": 0.3,
+"dump": true,
+"in": "springboard"
+},
+{
+"do": "type",
+"text": "Aldous Finch",
+"name": "r11-typed",
+"settle": 4,
+"in": "spotlight"
+},
+{
+"do": "shot",
+"name": "r11-results",
+"settle": 3,
+"dump": true,
+"in": "spotlight"
+},
+{
+"do": "shot",
+"name": "r11-results-board",
+"settle": 0.3,
+"dump": true,
+"in": "springboard"
+}
+],
+"pro": [
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "home",
+"name": "r10-home",
+"settle": 2
+},
+{
+"do": "pressxy",
+"x": 0.5,
+"y": 0.62,
+"seconds": 2.2,
+"name": "r10-held",
+"settle": 1.5,
+"dump": true,
+"in": "springboard"
+},
+{
+"do": "tap",
+"name": "r10-edit",
+"label": "Edit",
+"type": "button",
+"wait": 3,
+"settle": 1.5,
+"in": "springboard"
+},
+{
+"do": "shot",
+"name": "r10-edit-menu",
+"settle": 0.3,
+"dump": true,
+"in": "springboard"
+},
+{
+"do": "tap",
+"name": "r10-add",
+"label": "Add Widget",
+"type": "button",
+"wait": 3,
+"settle": 3,
+"in": "springboard"
+},
+{
+"do": "shot",
+"name": "r10-gallery",
+"settle": 0.3,
+"dump": true,
+"in": "springboard"
+},
+{
+"do": "tap",
+"name": "r10-field",
+"type": "search",
+"wait": 4,
+"settle": 1.5,
+"in": "springboard"
+},
+{
+"do": "type",
+"text": "Artificial",
+"name": "r10-typed",
+"settle": 2.5,
+"in": "springboard"
+},
+{
+"do": "shot",
+"name": "r10-found",
+"settle": 0.3,
+"dump": true,
+"in": "springboard"
+},
+{
+"do": "tap",
+"name": "r10-ours",
+"has": "Artificial Minds",
+"wait": 4,
+"settle": 3,
+"in": "springboard"
+},
+{
+"do": "shot",
+"name": "r10-small",
+"settle": 1,
+"dump": true,
+"in": "springboard"
+},
+{
+"do": "drag",
+"x1": 0.8,
+"y1": 0.5,
+"x2": 0.2,
+"y2": 0.5,
+"seconds": 0.25,
+"hold": 0,
+"name": "r10-medium",
+"settle": 2,
+"in": "springboard"
+},
+{
+"do": "drag",
+"x1": 0.8,
+"y1": 0.5,
+"x2": 0.2,
+"y2": 0.5,
+"seconds": 0.25,
+"hold": 0,
+"name": "r10-large",
+"settle": 2,
+"in": "springboard"
+},
+{
+"do": "tap",
+"name": "r10-placed",
+"has": "Add Widget",
+"type": "button",
+"wait": 3,
+"settle": 3,
+"in": "springboard"
+},
+{
+"do": "tap",
+"name": "r10-done",
+"label": "Done",
+"type": "button",
+"wait": 3,
+"settle": 2,
+"in": "springboard"
+},
+{
+"do": "shot",
+"name": "r10-on-screen",
+"settle": 1,
+"dump": true,
+"in": "springboard"
+},
+{
+"do": "home",
+"name": "r11-home",
+"settle": 2
+},
+{
+"do": "drag",
+"x1": 0.5,
+"y1": 0.4,
+"x2": 0.5,
+"y2": 0.75,
+"seconds": 0.3,
+"hold": 0,
+"name": "r11-pulled",
+"settle": 2,
+"in": "springboard"
+},
+{
+"do": "shot",
+"name": "r11-search-screen",
+"settle": 0.3,
+"dump": true,
+"in": "springboard"
+},
+{
+"do": "type",
+"text": "Aldous Finch",
+"name": "r11-typed",
+"settle": 4,
+"in": "spotlight"
+},
+{
+"do": "shot",
+"name": "r11-results",
+"settle": 3,
+"dump": true,
+"in": "spotlight"
+},
+{
+"do": "shot",
+"name": "r11-results-board",
+"settle": 0.3,
+"dump": true,
+"in": "springboard"
+}
+]
+}

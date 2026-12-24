@@ -1,15 +1,18 @@
 {
-"sea": [
+"se": [
 {
 "do": "launch",
-"name": "w",
+"name": "r1-first-open",
 "args": [],
 "settle": 2.5
 },
 {
-"do": "shot",
-"name": "w1",
-"settle": 5
+"do": "launch",
+"name": "r1-airplane",
+"args": [
+"-uiTestingOffline"
+],
+"settle": 2.5
 },
 {
 "do": "root",
@@ -18,596 +21,344 @@
 "settle": 0.8
 },
 {
-"do": "home",
-"name": "r10b-home-small",
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2b",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2b",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "r1-essay-open",
+"id": "tile-2b",
+"settle": 2.5,
+"need": true,
+"group": "r1-essay",
+"hit": true
+},
+{
+"do": "walk",
+"name": "r1-essay",
+"max": 4,
+"group": "r1-essay"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "r1-exp-open",
+"has": "The Mirror Search",
+"type": "button",
 "settle": 2,
-"shot": false
-},
-{
-"do": "pressxy",
-"x": 0.5,
-"y": 0.62,
-"seconds": 2.2,
-"name": "r10b-held-small",
-"settle": 1.5,
-"dump": true,
-"in": "springboard",
-"shot": false
+"need": true,
+"group": "r1-exp"
 },
 {
 "do": "tap",
-"name": "r10b-edit-small",
-"label": "Edit",
+"name": "r1-exp-begun",
+"label": "Begin",
+"settle": 1.5,
+"group": "r1-exp"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
 "type": "button",
-"wait": 3,
 "settle": 1.5,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "shot",
-"name": "r10b-edit-menu-small",
-"settle": 0.3,
-"dump": true,
-"in": "springboard",
 "shot": false
 },
 {
 "do": "tap",
-"name": "r10b-add-small",
-"label": "Add Widget",
+"name": "r1-search",
+"label": "Search",
 "type": "button",
-"wait": 3,
-"settle": 3,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "shot",
-"name": "r10b-gallery-small",
-"settle": 0.3,
-"dump": true,
-"in": "springboard",
-"shot": false
+"settle": 1.5
 },
 {
 "do": "tap",
-"name": "r10b-field-small",
-"type": "search",
-"wait": 4,
-"settle": 1.5,
-"in": "springboard",
+"id": "search-field",
+"name": "f",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "clear",
+"n": 24,
+"name": "c",
 "shot": false
 },
 {
 "do": "type",
-"text": "Artificial",
-"name": "r10b-typed-small",
-"settle": 2.5,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "shot",
-"name": "r10b-found-small",
-"settle": 0.3,
-"dump": true,
-"in": "springboard",
-"shot": false
+"text": "memory\n",
+"name": "r1-search-typed",
+"settle": 1.3
 },
 {
 "do": "tap",
-"name": "r10b-ours-small",
-"has": "Artificial Minds",
-"wait": 4,
-"settle": 3,
-"in": "springboard",
-"shot": true
-},
-{
-"do": "shot",
-"name": "r10b-wait-0-small",
+"name": "r1-search-open",
+"id": "search-row",
 "settle": 3
 },
 {
-"do": "shot",
-"name": "size-small",
-"settle": 6
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
 },
 {
 "do": "tap",
-"name": "placed-small",
-"has": "Add Widget",
+"name": "r1-gallery",
+"label": "Gallery",
 "type": "button",
+"settle": 1.5
+},
+{
+"do": "launch",
+"name": "r2-open",
+"args": [],
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "r2-home",
+"label": "Home",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "r2-band",
+"id": "band-4",
 "wait": 3,
-"settle": 4,
-"in": "springboard"
+"settle": 1.8
 },
 {
-"do": "home",
-"name": "h-small",
-"settle": 3
-},
-{
-"do": "shot",
-"name": "on-small",
-"settle": 8
-},
-{
-"do": "shot",
-"name": "on2-small",
-"settle": 8
-},
-{
-"do": "host",
-"what": "widgetlog",
-"to": "w-small",
-"name": "log-small",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "shot",
-"name": "on3-small",
-"settle": 6
-},
-{
-"do": "home",
-"name": "r10b-home-medium",
-"settle": 2,
-"shot": false
-},
-{
-"do": "pressxy",
+"do": "tapxy",
 "x": 0.5,
-"y": 0.62,
-"seconds": 2.2,
-"name": "r10b-held-medium",
-"settle": 1.5,
-"dump": true,
-"in": "springboard",
-"shot": false
+"y": 0.45,
+"name": "r2-card-tapped",
+"settle": 2.5
+},
+{
+"do": "exists",
+"name": "r2-in-reader",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "reader-home"
 },
 {
 "do": "tap",
-"name": "r10b-edit-medium",
-"label": "Edit",
-"type": "button",
+"name": "r2-logo",
+"id": "reader-home",
 "wait": 3,
-"settle": 1.5,
-"in": "springboard",
-"shot": false
+"settle": 1.8
 },
 {
-"do": "shot",
-"name": "r10b-edit-menu-medium",
-"settle": 0.3,
-"dump": true,
-"in": "springboard",
-"shot": false
+"do": "exists",
+"name": "r2-card-shut",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "open-card-line"
 },
 {
 "do": "tap",
-"name": "r10b-add-medium",
-"label": "Add Widget",
+"name": "r2-latest",
+"label": "Latest",
 "type": "button",
-"wait": 3,
-"settle": 3,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "shot",
-"name": "r10b-gallery-medium",
-"settle": 0.3,
-"dump": true,
-"in": "springboard",
+"settle": 1.5,
 "shot": false
 },
 {
 "do": "tap",
-"name": "r10b-field-medium",
-"type": "search",
-"wait": 4,
-"settle": 1.5,
-"in": "springboard",
-"shot": false
+"name": "r2-title",
+"id": "bar-title",
+"wait": 2,
+"settle": 1.5
 },
 {
-"do": "type",
-"text": "Artificial",
-"name": "r10b-typed-medium",
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2b",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2b",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "r3-law-open",
+"id": "tile-2b",
 "settle": 2.5,
-"in": "springboard",
-"shot": false
+"need": true,
+"group": "r3-law",
+"hit": true
 },
 {
 "do": "shot",
-"name": "r10b-found-medium",
-"settle": 0.3,
+"name": "r3-law-top",
 "dump": true,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "tap",
-"name": "r10b-ours-medium",
-"has": "Artificial Minds",
-"wait": 4,
-"settle": 3,
-"in": "springboard",
-"shot": true
-},
-{
-"do": "shot",
-"name": "r10b-wait-0-medium",
-"settle": 3
+"group": "r3-law"
 },
 {
 "do": "drag",
-"x1": 0.8,
-"y1": 0.5,
-"x2": 0.2,
-"y2": 0.5,
-"seconds": 0.25,
-"hold": 0,
-"name": "next0-medium",
-"settle": 4,
-"in": "springboard"
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "r3-down-1",
+"settle": 0.9,
+"group": "r3-law"
 },
 {
-"do": "shot",
-"name": "size-medium",
-"settle": 6
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "r3-down-2",
+"settle": 0.9,
+"group": "r3-law"
+},
+{
+"do": "exists",
+"name": "r3-bar-while-down",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "reader-home",
+"group": "r3-law"
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "r3-up",
+"settle": 1.0,
+"group": "r3-law"
+},
+{
+"do": "exists",
+"name": "r3-bar-after-up",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "reader-home",
+"group": "r3-law"
 },
 {
 "do": "tap",
-"name": "placed-medium",
-"has": "Add Widget",
+"name": "r3-contents",
+"label": "Contents",
 "type": "button",
-"wait": 3,
-"settle": 4,
-"in": "springboard"
-},
-{
-"do": "home",
-"name": "h-medium",
-"settle": 3
-},
-{
-"do": "shot",
-"name": "on-medium",
-"settle": 8
-},
-{
-"do": "shot",
-"name": "on2-medium",
-"settle": 8
-},
-{
-"do": "host",
-"what": "widgetlog",
-"to": "w-medium",
-"name": "log-medium",
 "settle": 1.5,
-"shot": false
+"wait": 3,
+"group": "r3-law"
 },
 {
 "do": "shot",
-"name": "on3-medium",
-"settle": 6
+"name": "r3-contents-list",
+"dump": true,
+"group": "r3-law"
+},
+{
+"do": "tap",
+"name": "r3-contents-shut",
+"label": "Close",
+"type": "button",
+"wait": 2,
+"group": "r3-law"
+},
+{
+"do": "back",
+"name": "r3-edge-swipe",
+"settle": 1.6,
+"group": "r3-law"
+},
+{
+"do": "exists",
+"name": "r3-gone",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "reader-home",
+"group": "r3-law"
 }
 ],
-"proa": [
+"pro": [
 {
 "do": "launch",
-"name": "w",
+"name": "r1-first-open",
 "args": [],
 "settle": 2.5
 },
 {
-"do": "shot",
-"name": "w1",
-"settle": 5
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "home",
-"name": "r10b-home-small",
-"settle": 2,
-"shot": false
-},
-{
-"do": "pressxy",
-"x": 0.5,
-"y": 0.62,
-"seconds": 2.2,
-"name": "r10b-held-small",
-"settle": 1.5,
-"dump": true,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "tap",
-"name": "r10b-edit-small",
-"label": "Edit",
-"type": "button",
-"wait": 3,
-"settle": 1.5,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "shot",
-"name": "r10b-edit-menu-small",
-"settle": 0.3,
-"dump": true,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "tap",
-"name": "r10b-add-small",
-"label": "Add Widget",
-"type": "button",
-"wait": 3,
-"settle": 3,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "shot",
-"name": "r10b-gallery-small",
-"settle": 0.3,
-"dump": true,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "tap",
-"name": "r10b-field-small",
-"type": "search",
-"wait": 4,
-"settle": 1.5,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "type",
-"text": "Artificial",
-"name": "r10b-typed-small",
-"settle": 2.5,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "shot",
-"name": "r10b-found-small",
-"settle": 0.3,
-"dump": true,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "tap",
-"name": "r10b-ours-small",
-"has": "Artificial Minds",
-"wait": 4,
-"settle": 3,
-"in": "springboard",
-"shot": true
-},
-{
-"do": "shot",
-"name": "r10b-wait-0-small",
-"settle": 3
-},
-{
-"do": "shot",
-"name": "size-small",
-"settle": 6
-},
-{
-"do": "tap",
-"name": "placed-small",
-"has": "Add Widget",
-"type": "button",
-"wait": 3,
-"settle": 4,
-"in": "springboard"
-},
-{
-"do": "home",
-"name": "h-small",
-"settle": 3
-},
-{
-"do": "shot",
-"name": "on-small",
-"settle": 8
-},
-{
-"do": "shot",
-"name": "on2-small",
-"settle": 8
-},
-{
-"do": "host",
-"what": "widgetlog",
-"to": "w-small",
-"name": "log-small",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "shot",
-"name": "on3-small",
-"settle": 6
-},
-{
-"do": "home",
-"name": "r10b-home-medium",
-"settle": 2,
-"shot": false
-},
-{
-"do": "pressxy",
-"x": 0.5,
-"y": 0.62,
-"seconds": 2.2,
-"name": "r10b-held-medium",
-"settle": 1.5,
-"dump": true,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "tap",
-"name": "r10b-edit-medium",
-"label": "Edit",
-"type": "button",
-"wait": 3,
-"settle": 1.5,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "shot",
-"name": "r10b-edit-menu-medium",
-"settle": 0.3,
-"dump": true,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "tap",
-"name": "r10b-add-medium",
-"label": "Add Widget",
-"type": "button",
-"wait": 3,
-"settle": 3,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "shot",
-"name": "r10b-gallery-medium",
-"settle": 0.3,
-"dump": true,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "tap",
-"name": "r10b-field-medium",
-"type": "search",
-"wait": 4,
-"settle": 1.5,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "type",
-"text": "Artificial",
-"name": "r10b-typed-medium",
-"settle": 2.5,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "shot",
-"name": "r10b-found-medium",
-"settle": 0.3,
-"dump": true,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "tap",
-"name": "r10b-ours-medium",
-"has": "Artificial Minds",
-"wait": 4,
-"settle": 3,
-"in": "springboard",
-"shot": true
-},
-{
-"do": "shot",
-"name": "r10b-wait-0-medium",
-"settle": 3
-},
-{
-"do": "drag",
-"x1": 0.8,
-"y1": 0.5,
-"x2": 0.2,
-"y2": 0.5,
-"seconds": 0.25,
-"hold": 0,
-"name": "next0-medium",
-"settle": 4,
-"in": "springboard"
-},
-{
-"do": "shot",
-"name": "size-medium",
-"settle": 6
-},
-{
-"do": "tap",
-"name": "placed-medium",
-"has": "Add Widget",
-"type": "button",
-"wait": 3,
-"settle": 4,
-"in": "springboard"
-},
-{
-"do": "home",
-"name": "h-medium",
-"settle": 3
-},
-{
-"do": "shot",
-"name": "on-medium",
-"settle": 8
-},
-{
-"do": "shot",
-"name": "on2-medium",
-"settle": 8
-},
-{
-"do": "host",
-"what": "widgetlog",
-"to": "w-medium",
-"name": "log-medium",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "shot",
-"name": "on3-medium",
-"settle": 6
-}
+"do": "launch",
+"name": "r1-airplane",
+"args": [
+"-uiTestingOffline"
 ],
-"mini": [
-{
-"do": "launch",
-"name": "w",
-"args": [],
 "settle": 2.5
-},
-{
-"do": "shot",
-"name": "w1",
-"settle": 5
 },
 {
 "do": "root",
@@ -616,297 +367,37 @@
 "settle": 0.8
 },
 {
-"do": "home",
-"name": "r10b-home-small",
-"settle": 2,
-"shot": false
-},
-{
-"do": "pressxy",
-"x": 0.5,
-"y": 0.62,
-"seconds": 2.2,
-"name": "r10b-held-small",
-"settle": 1.5,
-"dump": true,
-"in": "springboard",
-"shot": false
-},
-{
 "do": "tap",
-"name": "r10b-edit-small",
-"label": "Edit",
+"name": "menu",
+"label": "Menu",
 "type": "button",
-"wait": 3,
-"settle": 1.5,
-"in": "springboard",
-"shot": false
+"shot": false,
+"settle": 1.0
 },
 {
-"do": "shot",
-"name": "r10b-edit-menu-small",
-"settle": 0.3,
-"dump": true,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "tap",
-"name": "r10b-add-small",
-"label": "Add Widget",
-"type": "button",
-"wait": 3,
-"settle": 3,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "shot",
-"name": "r10b-gallery-small",
-"settle": 0.3,
-"dump": true,
-"in": "springboard",
-"shot": false
+"do": "until",
+"id": "tile-2b",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2b",
+"shot": false,
+"settle": 0.3
 },
 {
 "do": "tap",
-"name": "r10b-field-small",
-"type": "search",
-"wait": 4,
-"settle": 1.5,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "type",
-"text": "Artificial",
-"name": "r10b-typed-small",
+"name": "r1-essay-open",
+"id": "tile-2b",
 "settle": 2.5,
-"in": "springboard",
-"shot": false
+"need": true,
+"group": "r1-essay",
+"hit": true
 },
 {
-"do": "shot",
-"name": "r10b-found-small",
-"settle": 0.3,
-"dump": true,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "tap",
-"name": "r10b-ours-small",
-"has": "Artificial Minds",
-"wait": 4,
-"settle": 3,
-"in": "springboard",
-"shot": true
-},
-{
-"do": "shot",
-"name": "r10b-wait-0-small",
-"settle": 3
-},
-{
-"do": "shot",
-"name": "size-small",
-"settle": 6
-},
-{
-"do": "tap",
-"name": "placed-small",
-"has": "Add Widget",
-"type": "button",
-"wait": 3,
-"settle": 4,
-"in": "springboard"
-},
-{
-"do": "home",
-"name": "h-small",
-"settle": 3
-},
-{
-"do": "shot",
-"name": "on-small",
-"settle": 8
-},
-{
-"do": "shot",
-"name": "on2-small",
-"settle": 8
-},
-{
-"do": "host",
-"what": "widgetlog",
-"to": "w-small",
-"name": "log-small",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "shot",
-"name": "on3-small",
-"settle": 6
-},
-{
-"do": "home",
-"name": "r10b-home-medium",
-"settle": 2,
-"shot": false
-},
-{
-"do": "pressxy",
-"x": 0.5,
-"y": 0.62,
-"seconds": 2.2,
-"name": "r10b-held-medium",
-"settle": 1.5,
-"dump": true,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "tap",
-"name": "r10b-edit-medium",
-"label": "Edit",
-"type": "button",
-"wait": 3,
-"settle": 1.5,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "shot",
-"name": "r10b-edit-menu-medium",
-"settle": 0.3,
-"dump": true,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "tap",
-"name": "r10b-add-medium",
-"label": "Add Widget",
-"type": "button",
-"wait": 3,
-"settle": 3,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "shot",
-"name": "r10b-gallery-medium",
-"settle": 0.3,
-"dump": true,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "tap",
-"name": "r10b-field-medium",
-"type": "search",
-"wait": 4,
-"settle": 1.5,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "type",
-"text": "Artificial",
-"name": "r10b-typed-medium",
-"settle": 2.5,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "shot",
-"name": "r10b-found-medium",
-"settle": 0.3,
-"dump": true,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "tap",
-"name": "r10b-ours-medium",
-"has": "Artificial Minds",
-"wait": 4,
-"settle": 3,
-"in": "springboard",
-"shot": true
-},
-{
-"do": "shot",
-"name": "r10b-wait-0-medium",
-"settle": 3
-},
-{
-"do": "drag",
-"x1": 0.8,
-"y1": 0.5,
-"x2": 0.2,
-"y2": 0.5,
-"seconds": 0.25,
-"hold": 0,
-"name": "next0-medium",
-"settle": 4,
-"in": "springboard"
-},
-{
-"do": "shot",
-"name": "size-medium",
-"settle": 6
-},
-{
-"do": "tap",
-"name": "placed-medium",
-"has": "Add Widget",
-"type": "button",
-"wait": 3,
-"settle": 4,
-"in": "springboard"
-},
-{
-"do": "home",
-"name": "h-medium",
-"settle": 3
-},
-{
-"do": "shot",
-"name": "on-medium",
-"settle": 8
-},
-{
-"do": "shot",
-"name": "on2-medium",
-"settle": 8
-},
-{
-"do": "host",
-"what": "widgetlog",
-"to": "w-medium",
-"name": "log-medium",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "shot",
-"name": "on3-medium",
-"settle": 6
-}
-],
-"seb": [
-{
-"do": "launch",
-"name": "w",
-"args": [],
-"settle": 2.5
-},
-{
-"do": "shot",
-"name": "w1",
-"settle": 5
+"do": "walk",
+"name": "r1-essay",
+"max": 4,
+"group": "r1-essay"
 },
 {
 "do": "root",
@@ -915,162 +406,289 @@
 "settle": 0.8
 },
 {
-"do": "home",
-"name": "r10b-home-large",
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "r1-exp-open",
+"has": "The Mirror Search",
+"type": "button",
 "settle": 2,
-"shot": false
-},
-{
-"do": "pressxy",
-"x": 0.5,
-"y": 0.62,
-"seconds": 2.2,
-"name": "r10b-held-large",
-"settle": 1.5,
-"dump": true,
-"in": "springboard",
-"shot": false
+"need": true,
+"group": "r1-exp"
 },
 {
 "do": "tap",
-"name": "r10b-edit-large",
-"label": "Edit",
+"name": "r1-exp-begun",
+"label": "Begin",
+"settle": 1.5,
+"group": "r1-exp"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
 "type": "button",
-"wait": 3,
 "settle": 1.5,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "shot",
-"name": "r10b-edit-menu-large",
-"settle": 0.3,
-"dump": true,
-"in": "springboard",
 "shot": false
 },
 {
 "do": "tap",
-"name": "r10b-add-large",
-"label": "Add Widget",
+"name": "r1-search",
+"label": "Search",
 "type": "button",
-"wait": 3,
-"settle": 3,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "shot",
-"name": "r10b-gallery-large",
-"settle": 0.3,
-"dump": true,
-"in": "springboard",
-"shot": false
+"settle": 1.5
 },
 {
 "do": "tap",
-"name": "r10b-field-large",
-"type": "search",
-"wait": 4,
-"settle": 1.5,
-"in": "springboard",
+"id": "search-field",
+"name": "f",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "clear",
+"n": 24,
+"name": "c",
 "shot": false
 },
 {
 "do": "type",
-"text": "Artificial",
-"name": "r10b-typed-large",
-"settle": 2.5,
-"in": "springboard",
-"shot": false
-},
-{
-"do": "shot",
-"name": "r10b-found-large",
-"settle": 0.3,
-"dump": true,
-"in": "springboard",
-"shot": false
+"text": "memory\n",
+"name": "r1-search-typed",
+"settle": 1.3
 },
 {
 "do": "tap",
-"name": "r10b-ours-large",
-"has": "Artificial Minds",
-"wait": 4,
-"settle": 3,
-"in": "springboard",
-"shot": true
-},
-{
-"do": "shot",
-"name": "r10b-wait-0-large",
+"name": "r1-search-open",
+"id": "search-row",
 "settle": 3
 },
 {
-"do": "drag",
-"x1": 0.8,
-"y1": 0.5,
-"x2": 0.2,
-"y2": 0.5,
-"seconds": 0.25,
-"hold": 0,
-"name": "next0-large",
-"settle": 4,
-"in": "springboard"
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
 },
 {
-"do": "drag",
-"x1": 0.8,
-"y1": 0.5,
-"x2": 0.2,
-"y2": 0.5,
-"seconds": 0.25,
-"hold": 0,
-"name": "next1-large",
-"settle": 4,
-"in": "springboard"
-},
-{
-"do": "shot",
-"name": "size-large",
-"settle": 6
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
 },
 {
 "do": "tap",
-"name": "placed-large",
-"has": "Add Widget",
+"name": "r1-gallery",
+"label": "Gallery",
 "type": "button",
+"settle": 1.5
+},
+{
+"do": "launch",
+"name": "r2-open",
+"args": [],
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "r2-home",
+"label": "Home",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "r2-band",
+"id": "band-4",
 "wait": 3,
-"settle": 4,
-"in": "springboard"
+"settle": 1.8
 },
 {
-"do": "home",
-"name": "h-large",
-"settle": 3
+"do": "tapxy",
+"x": 0.5,
+"y": 0.45,
+"name": "r2-card-tapped",
+"settle": 2.5
 },
 {
-"do": "shot",
-"name": "on-large",
-"settle": 8
+"do": "exists",
+"name": "r2-in-reader",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "reader-home"
 },
 {
-"do": "shot",
-"name": "on2-large",
-"settle": 8
+"do": "tap",
+"name": "r2-logo",
+"id": "reader-home",
+"wait": 3,
+"settle": 1.8
 },
 {
-"do": "host",
-"what": "widgetlog",
-"to": "w-large",
-"name": "log-large",
+"do": "exists",
+"name": "r2-card-shut",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "open-card-line"
+},
+{
+"do": "tap",
+"name": "r2-latest",
+"label": "Latest",
+"type": "button",
 "settle": 1.5,
 "shot": false
 },
 {
+"do": "tap",
+"name": "r2-title",
+"id": "bar-title",
+"wait": 2,
+"settle": 1.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2b",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2b",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "r3-law-open",
+"id": "tile-2b",
+"settle": 2.5,
+"need": true,
+"group": "r3-law",
+"hit": true
+},
+{
 "do": "shot",
-"name": "on3-large",
-"settle": 6
+"name": "r3-law-top",
+"dump": true,
+"group": "r3-law"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "r3-down-1",
+"settle": 0.9,
+"group": "r3-law"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "r3-down-2",
+"settle": 0.9,
+"group": "r3-law"
+},
+{
+"do": "exists",
+"name": "r3-bar-while-down",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "reader-home",
+"group": "r3-law"
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "r3-up",
+"settle": 1.0,
+"group": "r3-law"
+},
+{
+"do": "exists",
+"name": "r3-bar-after-up",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "reader-home",
+"group": "r3-law"
+},
+{
+"do": "tap",
+"name": "r3-contents",
+"label": "Contents",
+"type": "button",
+"settle": 1.5,
+"wait": 3,
+"group": "r3-law"
+},
+{
+"do": "shot",
+"name": "r3-contents-list",
+"dump": true,
+"group": "r3-law"
+},
+{
+"do": "tap",
+"name": "r3-contents-shut",
+"label": "Close",
+"type": "button",
+"wait": 2,
+"group": "r3-law"
+},
+{
+"do": "back",
+"name": "r3-edge-swipe",
+"settle": 1.6,
+"group": "r3-law"
+},
+{
+"do": "exists",
+"name": "r3-gone",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "reader-home",
+"group": "r3-law"
 }
 ]
 }

@@ -1,0 +1,382 @@
+{
+"se": [
+{
+"do": "launch",
+"name": "n-open",
+"args": [],
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "g",
+"label": "Gallery",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "until",
+"label": "Eight Hundred Years on One Stone",
+"type": "button",
+"name": "n-found",
+"max": 6,
+"shot": false,
+"settle": 2
+},
+{
+"do": "film",
+"name": "viewer-n-open",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "n-picture",
+"label": "Eight Hundred Years on One Stone",
+"type": "button",
+"wait": 3,
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "audit",
+"name": "n-viewer",
+"settle": 0.2,
+"dump": true,
+"all": true
+},
+{
+"do": "film",
+"name": "viewer-n-grip",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "dragel",
+"id": "viewer-line",
+"ox": -140,
+"dx": 0.3,
+"name": "n-grip",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "shot",
+"name": "n-gripped"
+},
+{
+"do": "film",
+"name": "viewer-n-close",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "n-closed",
+"id": "viewer-close",
+"wait": 2,
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "shot",
+"name": "n-back"
+},
+{
+"do": "fling",
+"times": 3,
+"name": "n-far",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "n-menu-far",
+"label": "Menu",
+"type": "button",
+"settle": 2
+},
+{
+"do": "tap",
+"name": "n-top",
+"id": "menu-top",
+"wait": 2,
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "n-about",
+"id": "menu-about",
+"wait": 2,
+"settle": 3,
+"shot": false
+},
+{
+"do": "tap",
+"name": "n-about-menu",
+"label": "Menu",
+"type": "button",
+"wait": 3,
+"settle": 2,
+"shot": false
+},
+{
+"do": "exists",
+"name": "n-no-about-row",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "menu-about"
+},
+{
+"do": "tap",
+"name": "c",
+"label": "Close",
+"type": "button",
+"wait": 2,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+}
+],
+"pro": [
+{
+"do": "launch",
+"name": "n-open",
+"args": [],
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "g",
+"label": "Gallery",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "until",
+"label": "Eight Hundred Years on One Stone",
+"type": "button",
+"name": "n-found",
+"max": 6,
+"shot": false,
+"settle": 2
+},
+{
+"do": "film",
+"name": "viewer-n-open",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "n-picture",
+"label": "Eight Hundred Years on One Stone",
+"type": "button",
+"wait": 3,
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "audit",
+"name": "n-viewer",
+"settle": 0.2,
+"dump": true,
+"all": true
+},
+{
+"do": "film",
+"name": "viewer-n-grip",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "dragel",
+"id": "viewer-line",
+"ox": -152,
+"dx": 0.3,
+"name": "n-grip",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "shot",
+"name": "n-gripped"
+},
+{
+"do": "film",
+"name": "viewer-n-close",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "n-closed",
+"id": "viewer-close",
+"wait": 2,
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "shot",
+"name": "n-back"
+},
+{
+"do": "fling",
+"times": 3,
+"name": "n-far",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "n-menu-far",
+"label": "Menu",
+"type": "button",
+"settle": 2
+},
+{
+"do": "tap",
+"name": "n-top",
+"id": "menu-top",
+"wait": 2,
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "n-about",
+"id": "menu-about",
+"wait": 2,
+"settle": 3,
+"shot": false
+},
+{
+"do": "tap",
+"name": "n-about-menu",
+"label": "Menu",
+"type": "button",
+"wait": 3,
+"settle": 2,
+"shot": false
+},
+{
+"do": "exists",
+"name": "n-no-about-row",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "menu-about"
+},
+{
+"do": "tap",
+"name": "c",
+"label": "Close",
+"type": "button",
+"wait": 2,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+}
+]
+}

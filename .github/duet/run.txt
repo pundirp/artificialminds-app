@@ -1,6 +1,6 @@
-Last walk again: the widget
+Last walk again: the eleven review steps
 app: main 68d666d
-devices: sea seb proa mini
+devices: se pro
 commit: 68d666d5b910c9c3fd2f97b4d49acf33a1e335c1
 site: a1e2cf5af37b7f71b3fc4ad3e52978e05adba8d3
 wait: 5
