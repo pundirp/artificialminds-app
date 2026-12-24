@@ -1,4 +1,4 @@
-# Duet, brief 4, part 3: walks a copy of the public website in WebKit and Chromium on GitHub's Linux machine.
+# Duet, brief 5, part 5: walks a copy of the public website in WebKit and Chromium on GitHub's Linux machine.
 # Never the live site: a page may ask this machine alone. No Mac, no secret.
 name: duet-web
 on:
@@ -17,8 +17,8 @@ jobs:
       fail-fast: false
       max-parallel: 6
       matrix:
-        engine: [webkit, chromium]
-        width: [390, 700, 1440]
+        engine: [webkit]
+        width: [375, 402, 744, 1032]
     steps:
       - name: Get this commit and the copy of the site
         run: |

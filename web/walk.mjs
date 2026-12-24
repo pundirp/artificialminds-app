@@ -2,7 +2,7 @@
 // this machine alone, every other address is refused, and the browser's proxy is a closed port besides. No picture of About.
 import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http';
 import * as pw from 'playwright';
-const [site, out, engine, widthArg, what] = process.argv.slice(2), W = +widthArg, H = { 390: 844, 700: 1000, 1440: 900 }[W], touch = W < 1000;
+const [site, out, engine, widthArg, what] = process.argv.slice(2), W = +widthArg, H = { 390: 844, 700: 1000, 1440: 900, 375: 667, 402: 874, 744: 1133, 1032: 1376 }[W], touch = W < 1100;
 fs.mkdirSync(out, { recursive: true });
 const MIME = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', json: 'application/json', webp: 'image/webp', avif: 'image/avif', jpg: 'image/jpeg', png: 'image/png', svg: 'image/svg+xml', woff2: 'font/woff2', ico: 'image/x-icon' };
 const missing = new Set();
@@ -162,6 +162,16 @@ if (what === 'newmenu') {
     for (let i = 1; i <= 12; i++) { await p.keyboard.press(TAB); await p.waitForTimeout(200); const f = await focus(p); say(`keys|tab ${i}|${f}|menu ${(await seen(p, '#am-mini')).split(' ')[0]}`); if (i === 2 || i === 6) await shot(p, `nm-key-${i}`); if (/Load more/.test(f)) { await shot(p, 'nm-key-more'); await p.keyboard.press('Enter'); await p.waitForTimeout(800); say(`keys|Enter on Load more|${await focus(p)}|${(await cards(p)).split(':')[0]} cards`); await shot(p, 'nm-key-loaded'); break; } }
     await p.keyboard.press('Escape'); await p.waitForTimeout(400); say(`keys|after Escape|${await focus(p)}`);
     await p.keyboard.press('Enter'); await p.waitForTimeout(700); await p.keyboard.press(TAB); say(`keys|second row|${await focus(p)}`); await p.keyboard.press('Enter'); await p.waitForTimeout(1200); say(`keys|Enter on it|${await focus(p)}|y ${await p.evaluate(() => Math.round(scrollY))}|menu ${(await seen(p, '#am-mini')).split(' ')[0]}`); await shot(p, 'nm-key-contents'); await p.keyboard.press(TAB); await p.waitForTimeout(200); say(`keys|then Tab|${await focus(p)}`); await p.done(); });
+}
+if (what === 'menu5') {   // the menu alone, at the widths of the app's devices, to stand beside the app's
+  const box = (p, q) => p.evaluate((q) => [...document.querySelectorAll(q)].filter((l) => l.getBoundingClientRect().height > 0).map((l) => { const r = l.getBoundingClientRect(), c = getComputedStyle(l); return `${(l.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 60)} [${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)}] ${c.fontSize}`; }).join(' / '), q);
+  for (const [id, far] of [['home', 0], ['law', 0], ['law', 3000], ['camera', 0]]) await step(`${id}-${far}`, async () => {
+    const p = await open(id), n = `m5-${id}${far ? '-far' : ''}`; if (far) { await p.evaluate((y) => scrollTo(0, y), far); await p.waitForTimeout(300); await p.evaluate(() => scrollBy(0, -120)); await p.waitForTimeout(500); }
+    await press(p, p.locator('.am-burger')); await p.waitForTimeout(900); await shot(p, n);
+    say(`${n}|rows|${await box(p, '.am-mini-acts li')}`); say(`${n}|cards|${await box(p, '#am-mini .amv-list li')}`); say(`${n}|whole|${await box(p, '#am-mini')}`);
+    const m = p.locator('#am-mini button:has-text("Load more")').first(); if (await m.count()) { await m.scrollIntoViewIfNeeded(); await press(p, m); await p.waitForTimeout(800); await shot(p, `${n}-more`); say(`${n}|after Load more|${await box(p, '#am-mini .amv-list li')}`); }
+    await p.done();
+  });
 }
 if (missing.size) say('files asked for and not in the site|' + [...missing].join(' '));
 say('over'); await b.close(); srv.close();
