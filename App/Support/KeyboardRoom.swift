@@ -13,8 +13,11 @@ private struct KeyboardRoom: ViewModifier {
     @State private var room: CGFloat = 0
 
     func body(content: Content) -> some View {
-        content
-            .padding(.bottom, room)
+        // The reader of the size takes the place it is offered and no more, so that the guide under it measures that place
+        // however tall the screen in it wants to be, and the screen's top never moves.
+        GeometryReader { place in
+            content.frame(width: place.size.width, height: max(0, place.size.height - room), alignment: .top)
+        }
             .background(Theme.paper)
             .background { KeyboardGuide { room = $0 }.accessibilityHidden(true) }
             .ignoresSafeArea(.keyboard, edges: .bottom)

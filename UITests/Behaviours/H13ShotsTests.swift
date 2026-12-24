@@ -4,6 +4,8 @@ import XCTest
 final class H13ShotsTests: FingerCase {
     private func shot(_ name: String) {
         let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()), o = XCUIDevice.shared.orientation
+        let l = app.scrollViews.containing(.button, identifier: "search-group").firstMatch, k = app.keyboards.firstMatch, f = app.textFields["search-field"].firstMatch
+        say("\(name) list \(l.exists ? l.frame : .zero) keyboard \(k.exists ? k.frame : .zero) field \(f.exists ? f.frame : .zero) window \(window)")
         a.name = "h13-\(name)-\(o == .landscapeLeft ? "L" : o == .landscapeRight ? "R" : "P")"; a.lifetime = .keepAlways; add(a)
     }
     func testScreens() {

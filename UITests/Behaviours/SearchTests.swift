@@ -39,7 +39,7 @@ final class SearchTests: FingerCase {
             if !words.isEmpty {
                 typeWords(words, into: field, "the search field")
                 let keys = app.keyboards.firstMatch
-                until("the list of results ends over the keyboard") { list.frame.maxY <= keys.frame.minY + 1 }
+                until("the list of results ends over the keyboard: it is at \(list.frame), the keyboard at \(keys.frame)") { list.frame.maxY <= keys.frame.minY + 1 }
             }
             tap(inFront(buttons("Done")), "Done in Search")
             goes(field, "Search, after Done")
