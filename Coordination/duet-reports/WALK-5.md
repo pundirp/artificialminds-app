@@ -1,6 +1,6 @@
 # Walk 5, for brief 5: the things nobody had checked before submission
 
-**This report is being built part by part.** The verdict goes here when the last part is done. Finished so far: part 1 (an update over build 26), part 2 (privacy) and part 3 (VoiceOver and the largest text). Part 4 (the dead tap) has its cause, and one more test of it is running. Part 5 is half done: the new Menu (h14) is walked, and the icon motions (h15) are not on `main` yet.
+**This report is being built part by part.** The verdict goes here when the last part is done. Finished so far: part 1 (an update over build 26), part 2 (privacy), part 3 (VoiceOver and the largest text) and part 4 (the dead tap). Part 5 is half done: the new Menu (h14) is walked, and the icon motions (h15) are not on `main` yet.
 
 ## For Pundir's ten minutes with a real iPhone
 
@@ -11,6 +11,7 @@
 5. **A slider by VoiceOver.** In experiment 5, move to the red line and swipe up with one finger. The line should move and its new place should be spoken.
 6. **After the share panel.** Open Share with VoiceOver and close it. VoiceOver should stand on the Share button again.
 7. **Send a message.** Tap the row in Settings and see that Safari opens with the form, and not the app again.
+8. **Load more after a fast swipe.** Swipe fast to the end of an article and tap Load more as soon as the page stands still. Nine more cards should open at the first tap.
 
 ## Part 1. An update over an older build
 
@@ -138,18 +139,22 @@ I read the first 90 screens of ten articles, which is between a quarter and two 
 
 ## Part 4. The tap on "Load more" that did nothing
 
-**It happened again, twice in 52 taps, and both times the tap missed the button.** The page was still gliding to its end when the test took aim. The button moved up 39 points before the tap came down, so the tap landed on the white space under it. A second tap worked both times.
+**I made it happen twice in 52 taps, and the fault is in the test tool. The app has no fault here that I could find.** When the page reaches its end it bounces for about 0.8 seconds. During that time the tool is told a wrong place for the button, 39 points too low. Both dead taps came down there, on the white space under the button. A second tap worked both times.
 
 I tapped "Load more" under "Continue reading" on three iPhone SE at once, at `main` `13c8a33`. The taps came at once after a swipe and after waits up to 0.9 seconds, some single and some double, some while the three pictures were still loading, in nine articles. Another 13 tries do not count, because the test's own last swipe moved the button off the screen.
 
-| | Where the test saw the button | Where the button came to rest | What the tap did |
+| | Where the tool said the button was | Where the button stood at rest | What the tap did |
 |---|---|---|---|
 | [A Talking Machine of Your Own](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51531132176/round-1/seb/006-t204-tap.jpg) | 491 points down | 452 | Nothing |
 | [Artificial Minds and the Law](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51531132176/round-1/sec/013-t311-tap.jpg) | 491 points down | 452 | Nothing |
-| Five other taps that met a gliding page | 475 to 486 points down | about 452 | The cards opened, because the tap came down in time |
+| Five other taps during the bounce | 475 to 486 points down | about 452 | The cards opened |
 | The other 45 | At its place at rest, or up to 14 points off | 438 to 454 | The cards opened |
 
-The button is 45 points high, so a tap that is 39 points off falls outside it. In every tap where the button stood still, the cards opened. Double taps, waiting pictures and short waits made no difference there.
+**Then I filmed the bounce and asked the tool for the button's place at the same time.** On the film the button moves up by 64 points and comes back from above. It never stands lower than its place at rest. In the same half second the tool said 485 to 491 again and again, in five films out of five: [film](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51546488548/round-1/sea/home-probe-700.mp4). A reader's finger goes to the button on the screen, so a reader does not meet this fault.
+
+- **To see it again:** on iPhone SE, swipe fast to the end of an article, read the button's frame within 0.6 seconds and tap the middle of that frame.
+- **For the tests:** wait 0.8 seconds after the last swipe before the button's place is read. Two equal readings in a row are not enough, because the wrong place was read twice in a row as well (490 and 491). `MatchSiteTests/test3` on the iPad may fail for the same reason. I infer that and have not tested it.
+- **Not tested:** a tap that comes down while the page still moves, with a finger's own timing. I built that event twice, and the tool played something else both times. On any iPhone page the first touch during a glide stops the page. It is item 8 on the ten-minute list.
 
 ## Part 5. The two changes that came to `main` tonight
 
