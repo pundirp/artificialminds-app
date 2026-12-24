@@ -1,5 +1,5 @@
-Brief 4: the review steps, the grey half, the glances, Load more, the privacy policy on iPad
+Brief 4: every article from top to end
 app: h10, h12 and h13 on main 52eec05
-devices: se pro mini ipad
+devices: se ipad
 site: ad8316228bbe59cb31474911667aa7b810b3b380
 wait: 5
