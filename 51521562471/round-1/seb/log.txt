@@ -1,0 +1,15 @@
+000 host [textsize-accessibility-extra-extra-extra-large] 215 ms: host textsize accessibility-extra-extra-extra-large: ok
+001 launch [big] 5236 ms: launched with []
+001 root [root] 205 ms: at the tabs after 0 taps
+001 tap [menu] 1963 ms: tap 'Menu' id= [327,22 44x44]
+001 until [menu-to-2a] 2194 ms: in sight after 1 swipes: '2, Can Artificial Minds Feel? Search Me.' id=tile-2a [16,216 343x415]
+002 tap [feel-b-open] 1828 ms: tap '2, Can Artificial Minds Feel? Search Me.' id=tile-2a [16,150 343x415]
+    SPEAK ready
+003 audit [v-feel-b] 2268 ms: audit: 0 remarks
+094 walk [feel-b] 202797 ms: stopped at 90 screens, the end not reached
+094 root [root] 4491 ms: at the tabs after 1 taps
+094 tap [menu] 1723 ms: tap 'Menu' id= [327,22 44x44]
+094 until [menu-to-2b] 3245 ms: in sight after 2 swipes: '3, Artificial Minds and the Law' id=tile-2b [16,358 343x361]
+095 tap [law-b-open] 1853 ms: tap '3, Artificial Minds and the Law' id=tile-2b [16,286 343x361]
+096 audit [v-law-b] 3002 ms: audit: 0 remarks
+187 walk [law-b] 334815 ms: stopped at 90 screens, the end not reached

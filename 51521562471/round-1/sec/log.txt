@@ -1,0 +1,15 @@
+000 host [textsize-accessibility-extra-extra-extra-large] 315 ms: host textsize accessibility-extra-extra-extra-large: ok
+001 launch [big] 4835 ms: launched with []
+001 root [root] 250 ms: at the tabs after 0 taps
+001 tap [menu] 1869 ms: tap 'Menu' id= [327,22 44x44]
+001 until [menu-to-6b] 13431 ms: in sight after 9 swipes: '8, How Attention Works in a Transformer' id=tile-6b [16,350 343x414]
+002 tap [attention-b-open] 1881 ms: tap '8, How Attention Works in a Transformer' id=tile-6b [16,284 343x414]
+    SPEAK ready
+003 audit [v-attention-b] 2437 ms: audit: 0 remarks
+094 walk [attention-b] 225339 ms: stopped at 90 screens, the end not reached
+094 root [root] 7037 ms: at the tabs after 1 taps
+094 tap [menu] 3179 ms: tap 'Menu' id= [327,22 44x44]
+094 until [menu-to-7] 33674 ms: in sight after 10 swipes: '9, The AI-Future Canon' id=tile-7 [16,235 343x361]
+095 tap [canon-b-open] 2153 ms: tap '9, The AI-Future Canon' id=tile-7 [16,175 343x361]
+096 audit [v-canon-b] 1788 ms: audit: 0 remarks
+187 walk [canon-b] 187075 ms: stopped at 90 screens, the end not reached
