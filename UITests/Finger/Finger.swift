@@ -101,9 +101,9 @@ extension FingerCase {
                         withVelocity: XCUIGestureVelocity(speed), thenHoldForDuration: hold)
     }
 
-    /// Where the reader's bar ends when it is there. The bar goes away as the page is read and leaves its room to the page,
-    /// and still a finger that went down there moved nothing: `bring` pulled four times from 34 points and gave up, on an
-    /// iPhone SE, once in some six runs (24 December 2026).
+    /// Where the reader's bar ends when it is there. The bar goes away as the page is read and leaves its room to the page.
+    /// On an iPhone SE a pull that starts 34 points down, in the bar's place, moves nothing then (12 of 12, on main's app
+    /// too), and one from 80 always scrolls. `bring` pulled from 34 and gave up, in one run of six (24 December 2026).
     private var barFoot: CGFloat { window.minY + (isPad ? 86 : window.height < 700 ? 68 : 116) }
 
     /// A flick: quick, with no stop at its end, so the list glides on.

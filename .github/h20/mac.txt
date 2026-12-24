@@ -1,4 +1,0 @@
-# main as it is, main's app with the mended finger, and here with it
-se-main-all | mac | old | iPhone SE (3rd generation) | ContinueReadingTests/testHomeOffersTheEssayLastReadWhereItWasLeft ProbeTests
-se-main-app | mac | old | iPhone SE (3rd generation) | ContinueReadingTests/testHomeOffersTheEssayLastReadWhereItWasLeft
-se-here | mac | new | iPhone SE (3rd generation) | ContinueReadingTests/testHomeOffersTheEssayLastReadWhereItWasLeft ProbeTests
