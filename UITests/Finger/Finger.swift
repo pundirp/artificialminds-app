@@ -122,6 +122,21 @@ extension FingerCase {
                                                                      withVelocity: XCUIGestureVelocity(speed), thenHoldForDuration: hold)
     }
 
+    /// A press on the grip in which the finger rolls a few points and lifts.
+    func rollOnGrip(_ line: GripLine, at number: Int, by dx: CGFloat) {
+        let p = CGPoint(x: line.place(number) + 6, y: line.frame.midY)
+        at(p).press(forDuration: 0.2, thenDragTo: at(CGPoint(x: p.x + dx, y: p.y)), withVelocity: 60, thenHoldForDuration: 0.3)
+    }
+
+    /// Turns the device while a finger holds the grip at another picture's place; then the finger lifts.
+    func turnDuringDrag(_ line: GripLine, from a: Int, to b: Int, _ side: UIDeviceOrientation) {
+        ToolWaits.off()
+        DispatchQueue.global(qos: .userInitiated).asyncAfter(deadline: .now() + 2) { XCUIDevice.shared.orientation = side }
+        dragGrip(line, from: a, to: b, speed: 600, hold: 5)
+        sleep(2)
+        knownWindow = nil
+    }
+
     /// Two quick taps in the middle of a thing.
     func tapTwice(_ e: XCUIElement, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
         guard isThere(e, within: 10) else { return XCTFail("\(what): it is not there to tap", file: file, line: line) }

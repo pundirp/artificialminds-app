@@ -75,6 +75,8 @@ struct PictureLine: View {
         .padding(.top, Self.strip / 2 - LineTouch.line)
         .padding(.bottom, Self.strip / 2 - (LineTouch.height - LineTouch.line))
         .onChange(of: hand == nil) { _, gone in reading = !gone }
+        // A turn of the phone during a drag puts the row in another place, and this line goes without a word.
+        .onDisappear { reading = false }
     }
 
     // MARK: Places and pictures
@@ -294,6 +296,10 @@ private struct LineTouch: UIViewRepresentable {
         private var finger = true
         /// From the hand to the grip's middle, kept for the whole drag.
         private var off: CGFloat = 0
+        /// Where a hand came down on the grip, until it has moved: pictures stand 3 points apart on a phone, and a finger that
+        /// only presses rolls about as far. nil for a press beside the grip, which goes to its place.
+        private var pressed: CGFloat?
+        private static let roll: CGFloat = 4
 
         init() {
             super.init(frame: .zero)
@@ -329,17 +335,23 @@ private struct LineTouch: UIViewRepresentable {
             holding = true
             finger = t.type == .direct
             let x = t.location(in: self).x
-            off = abs(x - grip) <= (finger ? 22 : PictureLine.inset) ? grip - x : 0
+            pressed = abs(x - grip) <= (finger ? 22 : PictureLine.inset) ? x : nil
+            off = pressed != nil ? grip - x : 0
             touch(.hold, x + off, finger)
         }
         override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
             guard holding, let t = hand, touches.contains(t) else { return }
-            touch(.hold, t.location(in: self).x + off, finger)
+            let x = t.location(in: self).x
+            if let pressed, abs(x - pressed) <= Self.roll { return }
+            pressed = nil
+            touch(.hold, x + off, finger)
         }
         override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
             guard holding, let t = hand, touches.contains(t) else { return }
             holding = false
-            touch(.lift, t.location(in: self).x + off, finger)
+            let x = t.location(in: self).x
+            if let pressed, abs(x - pressed) <= Self.roll { return touch(.away, 0, finger) }
+            touch(.lift, x + off, finger)
         }
         override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) { leave() }
         override func didMoveToWindow() { super.didMoveToWindow(); if window == nil { leave() } }

@@ -151,6 +151,8 @@ plant("look-leaves-a-place", "search-look-leaves-no-place", "An article once loo
 plant("scrolled-row-stays-marked", "contents-row-stays-plain", "A finger counts as a mouse, so a row it scrolled over stays marked: found on 23 December", says="looks other than before")
 plant("picture-takes-no-pinch", "gallery-pinch-enlarges", "Two fingers do nothing to a picture", says="make the picture larger")
 plant("grip-jumps-to-the-finger", "gallery-grip", "The grip's middle jumps to the finger, so a press on it can change the picture", says="a press on the grip changes nothing|no more and no less")
+plant("press-that-rolls-counts", "gallery-grip", "A press on the grip in which the finger rolls 2 points goes to the next picture: found by the second reader on 24 December", says="a press that rolls")
+plant("number-gone-after-a-turn", "gallery-turn-during-drag", "After a turn during a drag the number under the picture stays away", says="shows again", devices=("se",))
 plant("grip-goes-home-first", "gallery-grip", "On the lift the grip sets out for its old place and then turns round", says="nothing of the grip stands away from it")
 plant("points-leave-the-grip", "gallery-grip", "The two small points stand away from the grip: seen on film on 24 December", says="nothing of the grip stands away from it")
 plant("picture-changes-during-drag", "gallery-grip", "The large picture changes all through a drag", says="stays as it is during the drag")
@@ -302,7 +304,8 @@ private struct PlantedFoot: ViewModifier {
     ("App/Viewer/PictureViewer.swift", "        .tabViewStyle(.page(indexDisplayMode: .never))\n", '        .tabViewStyle(.page(indexDisplayMode: .never))\n        .allowsHitTesting(TestSwitch.plant != "viewer-takes-no-swipe")\n'),
     ("App/Viewer/PictureViewer.swift", "            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)\n            // The picture and the model's name",
      '            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)\n            .offset(x: TestSwitch.plant == "picture-off-centre" ? 20 : 0)\n            // The picture and the model\'s name'),
-    ("App/Viewer/PictureLine.swift", "? grip - x : 0\n", '&& TestSwitch.plant != "grip-jumps-to-the-finger" ? grip - x : 0\n'),
+    ("App/Viewer/PictureLine.swift", "? grip - x : 0\n", '&& TestSwitch.plant != "grip-jumps-to-the-finger" ? grip - x : 0\n            if ["grip-jumps-to-the-finger", "press-that-rolls-counts"].contains(TestSwitch.plant) { pressed = nil }\n'),
+    ("App/Viewer/PictureLine.swift", ".onDisappear { reading = false }", '.onDisappear { if TestSwitch.plant != "number-gone-after-a-turn" { reading = false } }'),
     ("App/Viewer/PictureLine.swift", "            hand = Hand(x: inside(x, w), n: number(at: x, w), held: true, finger: finger)\n",
      '            hand = Hand(x: inside(x, w), n: number(at: x, w), held: true, finger: finger)\n            if TestSwitch.plant == "picture-changes-during-drag" { go(number(at: x, w)) }\n'),
     ("App/Viewer/PictureLine.swift", "            if n != index { go(n) }\n            hand = nil\n",

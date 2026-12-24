@@ -1005,6 +1005,22 @@
    ]
   },
   {
+   "id": "gallery-turn-during-drag",
+   "name": "A turn of the device while a finger holds the grip leaves the number under the picture in sight",
+   "area": "Gallery (Still Point)",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "GalleryTests/testATurnDuringADragKeepsTheNumber"
+   ]
+  },
+  {
    "id": "gallery-turn-keeps-place",
    "name": "A turn of the device keeps a third or more of the Gallery's pictures in sight",
    "area": "Gallery (Still Point)",

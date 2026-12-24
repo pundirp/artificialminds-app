@@ -110,6 +110,11 @@ final class GalleryTests: FingerCase {
         pressLine(grip, at: n, off: 9)
         sleep(1)
         XCTAssertEqual(placeInCollection(), n, "a press on the grip changes nothing")
+        // A finger that presses rolls a little: further than half the way to the next picture, which is 3 points on a phone and 5 on an iPad.
+        let rolled = watching(after: 1) { rollOnGrip(grip, at: n, by: isPad ? 3 : 2) }
+        XCTAssertEqual(placeInCollection(), n, "a press that rolls changes nothing")
+        for x in rolled.compactMap({ heldGrip(on: line, in: $0) }) { XCTAssertEqual(x, place(n), accuracy: 1, "a press that rolls leaves the grip where it is") }
+        XCTAssertEqual(restingGrip(on: line, near: place(n), in: rolled[rolled.count - 1]) ?? 0, place(n), accuracy: 1.5, "the grip rests where it was")
 
         let upper = frame.divided(atDistance: frame.height * 0.6, from: .minYEdge).slice
         let card = CGRect(x: place(goal) - 28, y: line.midY - 34 - 78, width: 56, height: 56)
@@ -163,6 +168,17 @@ final class GalleryTests: FingerCase {
             let picture = frame.divided(atDistance: frame.height * 0.6, from: .minYEdge).slice
             for shot in film { XCTAssertLessThan(look(picture, in: shot).differs(from: look(picture, in: film[0])), Self.sameLook, "the large picture stays") }
         }
+    }
+
+    /// A turn of the device while a finger holds the grip: the number under the picture is there again afterwards.
+    func testATurnDuringADragKeepsTheNumber() {
+        launch(.fresh, [Self.namedPictures])
+        guard let _ = openAPicture() else { return }
+        let grip = gripLine(), upright = window.width < window.height
+        turnDuringDrag(grip, from: placeInCollection(), to: 40, .landscapeLeft)
+        XCTAssertNotEqual(window.width < window.height, upright, "the window followed the turn")
+        until("the number under the picture shows again") { placeInCollection() > 0 }
+        say("after the turn: picture \(placeInCollection())")
     }
 
     /// Zoomed out on purpose, the picture shows for a moment where the reader was looking: four corners. With Reduce Motion none.
