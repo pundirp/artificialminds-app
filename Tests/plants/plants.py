@@ -67,6 +67,11 @@ plant("the-runner-forgets-failures", "pipeline-self-tests", "The runner calls a 
       ("tools/test.py", '        s["problems"].append(f"{r[\'id\']}: {r[\'status\']}")\n', "        pass\n"), says="FAIL")
 plant("a-wide-table", "layout-widths", "A table on About is wider than a phone, so the page slides sideways",
       ("page:about/about.html", "</main>", '<table style="width:520px"><tr><td>a</td><td>b</td></tr></table></main>'), says="about")
+plant("page-takes-the-room-under-the-bar", "layout-widths", "The site's white paper takes the room under the bar, so every essay begins behind it: found on 23 December",
+      ("Contract/reader.css", "html { padding-top: var(--am-top, 0px) !important; padding-bottom: var(--am-bottom, 0px) !important; }",
+       'body::before { content: ""; display: block; height: var(--am-top, 0px); }'), says="behind the app's bar")
+plant("drawing-fills-the-ipad", "layout-widths", "At Extra large on an iPad a drawing takes the whole width, its letters twice as large as the caption",
+      ("Contract/reader.css", "html[data-am-large] figure svg.ff { max-inline-size: min(100%, calc(var(--ff-w) * 1rem)); }", ""), says="larger than its caption")
 plant("extra-large-breaks-a-row", "layout-text-sizes", "At Extra large a row of buttons grows past the side",
       ("page:about/about.html", "</main>", '<p style="white-space:nowrap;width:max-content">A row of words that does not wrap at all when the letters grow to Extra large on a small phone</p></main>'),
       says="about")
@@ -111,6 +116,8 @@ plant("page-moves-a-point", "page-holds-still", "The page moves by a point after
 plant("heading-settles-late", "page-holds-still", "The heading moves down when a late style arrives",
       page=ONCE % "var h = document.querySelector('h1'); setTimeout(function () { h.style.setProperty('margin-top', (parseFloat(getComputedStyle(h).marginTop) + 4) + 'px', 'important'); }, 1500);",
       says="moved by .* with no finger on it")
+plant("essay-behind-the-bar", "read-to-the-end", "The site's white paper takes the room under the bar, so every essay begins behind it: found on 23 December",
+      page="document.documentElement.style.setProperty('padding-top', '0px', 'important'); return '';", says="begins behind the bar")
 plant("back-is-60-points-off", "link-and-back", "Coming back from a link, the page stands 60 points off", says="same point")
 plant("swipe-from-the-edge-alone", "link-and-back", "The swipe back starts in the outer 16 points alone, so most thumbs miss it: the fault of build 17", says="swipe back|reached again|same point")
 plant("outside-link-moves-the-page", "outside-link", "The article moves by 60 points while the browser is open", says="same point")
