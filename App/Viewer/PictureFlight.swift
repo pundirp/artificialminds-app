@@ -30,12 +30,35 @@ final class PictureFlight {
         let from = drawn ? place(key) : nil
         start = Calm.on || from != nil ? Start(picture: p.id, key: key, from: Calm.on ? nil : from) : nil
         guard start != nil else { return present() }
-        Self.still(present)
+        holdStill()
+        present()
+    }
+
+    // MARK: The system's own slide
+
+    @ObservationIgnored private var stillness: Task<Void, Never>?
+
+    /// The system slides a screen up and down. Here it must come and go at once, since the picture moves by itself. The cover
+    /// is presented from RootView a moment after the change that asks for it, so a transaction's `disablesAnimations` is lost
+    /// on the way (seen on film, 24 December 2026). `moveAgain` ends it, and half a second does in any case.
+    func holdStill() {
+        UIView.setAnimationsEnabled(false)
+        stillness?.cancel()
+        stillness = Task {
+            try? await Task.sleep(for: .milliseconds(500))
+            if !Task.isCancelled { UIView.setAnimationsEnabled(true) }
+        }
+    }
+    func moveAgain() {
+        guard stillness != nil else { return }
+        stillness?.cancel()
+        stillness = nil
+        UIView.setAnimationsEnabled(true)
     }
 
     func done() { start = nil; landing = nil; away = nil }
 
-    /// Without the system's own motion of a screen that comes or goes.
+    /// A change that no animation around it takes along.
     static func still(_ change: () -> Void) {
         var t = Transaction(animation: nil)
         t.disablesAnimations = true

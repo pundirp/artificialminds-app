@@ -180,7 +180,10 @@ struct PictureViewer: View {
         }
         .modifier(OverTheGallery(on: start?.from != nil))
         .onAppear { arrive(pictures) }
-        .onDisappear { if let start, PictureFlight.shared.start == start { PictureFlight.shared.done() } }
+        .onDisappear {
+            PictureFlight.shared.moveAgain()
+            if let start, PictureFlight.shared.start == start { PictureFlight.shared.done() }
+        }
         .onKeyPress(.escape) { close(); return .handled }
         .accessibilityAction(.escape) { close() }   // VoiceOver's two-finger scrub closes the viewer (S-20)
         // Escape and the arrow keys, with the note open or not (B-07, S-21), through a UIKit key catcher.
@@ -221,20 +224,23 @@ struct PictureViewer: View {
         guard !arrived, trip == nil, let start, let from = start.from, let p = pictures.first(where: { $0.id == startID }),
               let image = drawing(of: p) else {
             ground = 1; controls = 1; arrived = true
+            if start != nil { Task { @MainActor in try? await Task.sleep(for: .milliseconds(50)); PictureFlight.shared.moveAgain() } }
             return
         }
         trip = .init(picture: p, image: image, rect: from, mark: 0)
         PictureFlight.shared.away = start.key
         Task { @MainActor in
             // The first layout tells where the picture belongs.
+            try? await Task.sleep(for: .milliseconds(16))
             for _ in 0..<6 where place.home(p) == nil { try? await Task.sleep(for: .milliseconds(16)) }
+            PictureFlight.shared.moveAgain()
             guard !leaving else { return }
             guard let home = place.home(p) else { return land() }
             model.trace("picture opens from \(NSCoder.string(for: from)) to \(NSCoder.string(for: home))")
-            withAnimation(.timingCurve(0.2, 0.6, 0.3, 1, duration: 0.3)) { trip?.rect = home; trip?.mark = 1 }
-            withAnimation(.easeOut(duration: 0.3)) { ground = 1 }
-            withAnimation(.easeOut(duration: 0.18).delay(0.12)) { controls = 1 }
-            try? await Task.sleep(for: .milliseconds(320))
+            withAnimation(.timingCurve(0.2, 0.6, 0.3, 1, duration: 0.3 * Calm.second)) { trip?.rect = home; trip?.mark = 1 }
+            withAnimation(.easeOut(duration: 0.3 * Calm.second)) { ground = 1 }
+            withAnimation(.easeOut(duration: 0.18 * Calm.second).delay(0.12 * Calm.second)) { controls = 1 }
+            try? await Task.sleep(for: .seconds(0.32 * Calm.second))
             if !leaving { land() }
         }
     }
@@ -256,7 +262,7 @@ struct PictureViewer: View {
         guard let start else { return dismiss() }
         leaving = true
         let flight = PictureFlight.shared
-        guard start.from != nil, !Calm.on else { return PictureFlight.still { dismiss() } }
+        guard start.from != nil, !Calm.on else { flight.holdStill(); return dismiss() }
         let p = model.index?.pictures.first { $0.id == current }
         let home = trip?.rect ?? p.flatMap { place.home($0) }?.offsetBy(dx: 0, dy: pulled)
         let key = current == start.picture ? start.key : current
@@ -268,15 +274,16 @@ struct PictureViewer: View {
                 if trip == nil { PictureFlight.still { trip = .init(picture: p, image: image, rect: home, mark: 1) } }
                 flight.away = key
                 await Task.yield()
-                withAnimation(.timingCurve(0.2, 0.6, 0.3, 1, duration: 0.26)) { trip?.rect = to; trip?.mark = 0 }
-                withAnimation(.easeOut(duration: 0.26)) { ground = 0 }
-                withAnimation(.easeOut(duration: 0.15)) { controls = 0 }
-                try? await Task.sleep(for: .milliseconds(280))
+                withAnimation(.timingCurve(0.2, 0.6, 0.3, 1, duration: 0.26 * Calm.second)) { trip?.rect = to; trip?.mark = 0 }
+                withAnimation(.easeOut(duration: 0.26 * Calm.second)) { ground = 0 }
+                withAnimation(.easeOut(duration: 0.15 * Calm.second)) { controls = 0 }
+                try? await Task.sleep(for: .seconds(0.28 * Calm.second))
             } else {
                 withAnimation(.easeOut(duration: 0.2)) { ground = 0; controls = 0; fading = true }
                 try? await Task.sleep(for: .milliseconds(210))
             }
-            PictureFlight.still { dismiss() }
+            flight.holdStill()
+            dismiss()
             flight.done()
         }
     }
@@ -723,7 +730,7 @@ struct ZoomHost: UIViewRepresentable {
             let marks = CornerMarks(frame: rect.insetBy(dx: -1, dy: -1))
             sv.addSubview(marks)
             sv.marks = marks
-            UIView.animate(withDuration: 0.25, delay: 0.19, options: .curveEaseInOut, animations: { marks.alpha = 0 }, completion: { _ in marks.removeFromSuperview() })
+            UIView.animate(withDuration: 0.25 * Calm.second, delay: 0.19 * Calm.second, options: .curveEaseInOut, animations: { marks.alpha = 0 }, completion: { _ in marks.removeFromSuperview() })
         }
 
         func viewForZooming(in scrollView: UIScrollView) -> UIView? { host?.view }

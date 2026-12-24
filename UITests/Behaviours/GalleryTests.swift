@@ -121,7 +121,7 @@ final class GalleryTests: FingerCase {
             guard let (_, _, frame) = openAPicture() else { return }
             let n = placeInCollection(), grip = gripLine(), line = grip.frame, place = grip.place
             let film = watching(after: 1) {
-                dragGrip(grip, from: n, to: 80, speed: 600, hold: 2.5)
+                dragGrip(grip, from: n, to: 80, speed: 600, hold: 5)
             }
             let held = film.map { heldGrip(on: line, in: $0) }
             say("\(still ? "still" : "moving"): the grip in \(film.count) pictures: \(held.map { $0.map { "\(Int($0))" } ?? "-" })")
@@ -138,11 +138,11 @@ final class GalleryTests: FingerCase {
     /// Zoomed out on purpose, the picture shows for a moment where the reader was looking: four corners. With Reduce Motion none.
     func testCornersShowTheLastZoomedArea() {
         for still in [false, true] {
-            launch(.fresh, [Self.namedPictures] + (still ? ["-uiTestingReduceMotion"] : []))
+            launch(.fresh, [Self.namedPictures, "-uiTestingForce", "SLOWPICTURES"] + (still ? ["-uiTestingReduceMotion"] : []))
             guard let (_, picture, frame) = openAPicture() else { return }
             tapTwice(picture, "the picture")
             until("two taps make the picture larger") { picture.frame.width > frame.width * 1.5 }
-            let film = watching(after: 1.6) { tapTwice(picture, "the large picture") }
+            let film = watching(after: 6) { tapTwice(picture, "the large picture") }
             XCTAssertEqual(atRest(picture).width, frame.width, accuracy: 2, "two taps more bring the whole picture back")
             let part = frame.intersection(window).insetBy(dx: 1, dy: 1), rest = points(part, in: film[film.count - 1])
             // A picture of the screen in which little is other than at rest, and that little stands at four corners.
@@ -166,15 +166,15 @@ final class GalleryTests: FingerCase {
     /// Reduce Motion the viewer is there at once, and gone at once.
     func testAPictureOpensFromItsThumbnail() {
         for still in [false, true] {
-            launch(.fresh, [Self.namedPictures] + (still ? ["-uiTestingReduceMotion"] : []))
+            launch(.fresh, [Self.namedPictures, "-uiTestingForce", "SLOWPICTURES"] + (still ? ["-uiTestingReduceMotion"] : []))
             goTo("Gallery")
             guard let tile = bringFirst("gallery-loaded-", "a picture of the collection") else { return }
             settledLook(readable, most: 2)
             let id = tile.id.dropFirst("gallery-loaded-".count), trace = any("gallery-trace"), close = any("viewer-close")
-            let opening = watching(after: 1.5) { tap(app.buttons[tile.id].firstMatch, "the picture \(tile.label)") }
+            let opening = watching(after: 5) { tap(app.buttons[tile.id].firstMatch, "the picture \(tile.label)") }
             let frame = atRest(any("viewer-picture-" + id))
             XCTAssertFalse(isInReach(app.buttons[tile.id].firstMatch), "the collection under the viewer is out of reach")
-            let closing = watching(after: 1.5) { tap(close, "Close") }
+            let closing = watching(after: 5) { tap(close, "Close") }
             goes(close, "the picture, after Close")
             XCTAssertEqual(atRest(app.buttons[tile.id].firstMatch).midY, tile.frame.midY, accuracy: 2, "the collection stands where it stood")
             // Between the first and the last picture of the screen, those that are like neither show the picture on its way.

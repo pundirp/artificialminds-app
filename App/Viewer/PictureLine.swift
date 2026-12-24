@@ -35,7 +35,7 @@ struct PictureLine: View {
     @ScaledMetric(relativeTo: .body) private var card: CGFloat = 68
 
     /// The line's room in the row's layout. The grip is taller and the hand's band taller still: both stand over it.
-    static let strip: CGFloat = 14
+    static let strip: CGFloat = 12
     static let inset: CGFloat = 17
     private static let glide = Animation.timingCurve(0.2, 0.6, 0.3, 1, duration: 0.45)
 
@@ -264,9 +264,9 @@ private final class Peek {
 /// the system takes away.
 private struct LineTouch: UIViewRepresentable {
     enum Event { case hold, lift, away, rest }
-    static let height: CGFloat = 59
+    static let height: CGFloat = 60
     /// Where the line runs in this view, from its top.
-    static let line: CGFloat = 37
+    static let line: CGFloat = 38
 
     var grip: CGFloat
     /// How far the arrows reach in under the line at each end.
@@ -303,9 +303,9 @@ private struct LineTouch: UIViewRepresentable {
             addInteraction(UIPointerInteraction(delegate: self))
             NotificationCenter.default.addObserver(self, selector: #selector(leave), name: UIApplication.willResignActiveNotification, object: nil)
             if TestSwitch.force("LINECANCEL") {
-                // Takes the touch away after 1.2 s, as the system does when a gesture of its own begins.
+                // Takes the touch away after 2.5 s, as the system does when a gesture of its own begins.
                 let g = UILongPressGestureRecognizer(target: self, action: #selector(taken))
-                g.minimumPressDuration = 1.2
+                g.minimumPressDuration = 2.5
                 g.allowableMovement = 10_000
                 addGestureRecognizer(g)
             }
@@ -315,7 +315,7 @@ private struct LineTouch: UIViewRepresentable {
         override func point(inside p: CGPoint, with event: UIEvent?) -> Bool {
             guard p.x >= 0, p.x <= bounds.width else { return false }
             let up = p.x < corner || p.x > bounds.width - corner
-            return up ? (0...44).contains(p.y) : (15...59).contains(p.y)
+            return p.y >= (up ? 0 : Self.middle) && p.y <= (up ? 44 : Self.middle + 44)
         }
 
         // MARK: A finger or a pressed pointer
@@ -385,4 +385,6 @@ private struct LineTouch: UIViewRepresentable {
 @MainActor
 enum Calm {
     static var on: Bool { UIAccessibility.isReduceMotionEnabled || TestSwitch.still }
+    /// One second of a short motion. A test may stretch it.
+    static let second = TestSwitch.force("SLOWPICTURES") ? 10.0 : 1.0
 }
