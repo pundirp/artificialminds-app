@@ -2,6 +2,19 @@
 
 **The walk is still running, so there is no verdict yet.** The parts below are finished one by one.
 
+## 1. Are the cures good?
+
+None of the three cures is on `main` yet. I tested h10 on `ready/walk3-1223-h10` (`c00d476`), and then all three together: h10, h12 (`c965c0c`) and h13 (`c618b57`) on `main` `52eec054`.
+
+| What | State |
+|---|---|
+| A row that a finger scrolled over keeps no mark (h10) | **Fixed** |
+| A place you had in an article survives a look at a search result (h10) | **Fixed** |
+
+**The row that kept a mark.** In article 4 and in experiment 4 I put a finger on a row of the contents and scrolled, twice each. Before, the row stayed red and underlined. Now it looks like the others: [article 4 after the first drag](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51466423170/round-1/pro/030-n4-dragged.jpg), [after the second](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51466423170/round-1/pro/031-n4-dragged-2.jpg), [experiment 4](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51466423170/round-1/pro/035-n4x-dragged-2.jpg).
+
+**The glanced article.** I read A Likely Story for half a minute and [left it at its contents](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51468357655/round-1/pro/018-h4-left.jpg). Then I searched for "watermark", [looked at a result further down](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51468357655/round-1/pro/020-h4-result.jpg) for two seconds and went back. The article [opened where I had left it](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51468357655/round-1/pro/023-h4-later.jpg). A look at another article followed by quitting the app left no trace: Home still [offered A Likely Story](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51468357655/round-1/pro/029-h5-strip.jpg), at [the right place](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51468357655/round-1/pro/030-h5-strip-open.jpg). iPad Pro did the same.
+
 ## 3. The website itself
 
 I walked a copy of `pundirp/artificialminds` on GitHub's Linux machine, in WebKit (Safari's engine) and Chromium, at 390, 700 and 1440 points wide. The live site was never asked for anything. The first two runs held site commit `631d9d5`. The new menu went live during the walk, so a third run held `ad83162`, and everything about the menu below comes from that commit.
@@ -14,11 +27,12 @@ I walked a copy of `pundirp/artificialminds` on GitHub's Linux machine, in WebKi
 4. **At 1440 the open menu starts 140 points left of the logo above it** on the article pages: [the law article](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51469998238/web/nm-law-webkit-1440.jpg). On [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51469998238/web/nm-home-webkit-1440.jpg) the two line up.
 5. **The menu on the site map page still offers "Full site map"**, which leads to the page the reader is on: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51469998238/web/nm-sitemap-webkit-390.jpg).
 6. **Words about a mouse on a page read by touch:** the Canon says "Click any book for its full story" and has "Click for the full story" seventy times. The law article's map says "Point at a state or a tile, or tap it", which serves both.
+7. **Two spellings of English.** A Likely Story writes "favoured words", "recognised" and "colours", Folding a Protein writes "data centre", "neighbours" and "Recognise a song", and the Finch story writes "practised". The law article writes "recognizes", and the talking machine and the Canon write "behavior". The gallery's notes have "colour" twelve times. The same words are in the app.
 
 ### What works, by name
 
 - **The new menu.** The rows Top of page, Contents, Full site map and About stand on top. One full row of cards follows, with the open article always among them and marked by a red corner: four cards at 390, three at 700, six at 1440. Load more shows all twelve and moves the keyboard to the first new one. Contents is absent on the pages that have no such list. [390](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51469998238/web/nm-law-webkit-390.jpg), [700](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51469998238/web/nm-law-webkit-700.jpg), [1440](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51469998238/web/nm-camera-webkit-1440.jpg), [all twelve](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/51469998238/web/nm-camera-loaded-844-webkit-390.jpg).
-- **Closing it.** The button, Escape and opening Share each close the menu. Escape hands the keyboard back to the Menu button.
+- **Closing it.** The button and Escape close the menu, and Escape hands the keyboard back to the Menu button. I tried the change from the menu to Share on `631d9d5` alone, where it closed the menu.
 - **The share panel.** Every row, "Link copied", Close and a tap outside do what they say. "Share this article" at the foot opens it on all eleven articles.
 - **Load more at the foot of an article** shows the other articles, moves to the first new card, and Back brings the same place and the same rows.
 - **The focus ring.** A reader on the keyboard sees it at every stop. A click leaves none, also after Shift or Escape. Item 1 is an underline and no ring.
