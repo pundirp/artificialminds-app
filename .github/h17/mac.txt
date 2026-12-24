@@ -1,0 +1,3 @@
+# the grip as one piece, on film
+se | mac | film | iPhone SE (3rd generation) | GalleryTests/testTheGripGoesThroughTheCollection GalleryTests/testADragTakenAwayChangesNothing GalleryTests/testCornersShowTheLastZoomedArea
+ipad | mac | film | iPad Pro 13-inch (M5) | GalleryTests/testTheGripGoesThroughTheCollection GalleryTests/testADragTakenAwayChangesNothing GalleryTests/testCornersShowTheLastZoomedArea
