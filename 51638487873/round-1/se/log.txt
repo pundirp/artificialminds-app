@@ -1,0 +1,48 @@
+001 launch [r1-first-open] 4169 ms: launched with []
+002 launch [r1-airplane] 4524 ms: launched with ["-uiTestingOffline"]
+002 root [root] 165 ms: at the tabs after 0 taps
+002 tap [menu] 1813 ms: tap 'Menu' id= [327,22 44x44]
+002 until [menu-to-2b] 539 ms: in sight after 0 swipes: '3, Artificial Minds and the Law' id=tile-2b [15,459 166x188]
+003 tap [r1-essay-open] 1765 ms: tap '3, Artificial Minds and the Law' id=tile-2b [15,459 166x188]
+008 walk [r1-essay] 13784 ms: stopped at 4 screens, the end not reached
+008 root [root] 8054 ms: at the tabs after 1 taps
+008 tap [e] 1620 ms: tap 'Experiments' id= [229,588 120x54]
+009 tap [r1-exp-open] 1591 ms: tap '1. The Mirror Search. Try to catch the one doing the reading.' id=experiment-mirror-search [22,343 331x113]
+010 tap [r1-exp-begun] 1783 ms: tap 'Begin' id= [19,560 92x46]
+010 root [root] 1533 ms: at the tabs after 1 taps
+010 tap [h] 1573 ms: tap 'Home' id= [25,588 96x54]
+011 tap [r1-search] 1623 ms: tap 'Search' id= [239,22 44x44]
+011 tap [f] 1838 ms: tap 'Search Artificial Minds' id=search-field [62,76 271x44]
+011 clear [c] 733 ms: cleared
+012 type [r1-search-typed] 477 ms: typed 'memory
+', keyboard shown before
+013 tap [r1-search-open] 1766 ms: tap 'What looks like memory is a note carried forward' id=search-row [22,322 331x58]
+013 root [root] 3390 ms: at the tabs after 2 taps
+013 root [root] 143 ms: at the tabs after 0 taps
+014 tap [r1-gallery] 1674 ms: tap 'Gallery' id= [161,588 96x54]
+015 launch [r2-open] 4281 ms: launched with []
+015 root [root] 99 ms: at the tabs after 0 taps
+016 tap [r2-home] 1585 ms: tap 'Home' id= [25,588 96x54]
+017 tap [r2-band] 1620 ms: tapped after a scroll by the test: 'Who Learns Faster, a Toddler or a Chatbot?' id=band-4 [12,821 351x65]
+018 tapxy [r2-card-tapped] 381 ms: tapped 0.5, 0.45
+018 exists [r2-in-reader] 2323 ms: there: 'Home' id=reader-home [16,22 127x44] at (16.0, 22.0, 127.5, 44.0)
+019 tap [r2-logo] 3645 ms: tap 'Home' id=reader-home [16,22 127x44]
+019 exists [r2-card-shut] 894 ms: NOT FOUND id=open-card-line
+019 tap [r2-latest] 1644 ms: tap 'Latest' id= [93,588 96x54]
+020 tap [r2-title] 1623 ms: tap 'Artificial Minds' id=bar-title [16,22 127x44]
+020 root [root] 119 ms: at the tabs after 0 taps
+020 tap [menu] 1657 ms: tap 'Menu' id= [327,22 44x44]
+020 until [menu-to-2b] 537 ms: in sight after 0 swipes: '3, Artificial Minds and the Law' id=tile-2b [15,459 166x188]
+021 tap [r3-law-open] 1726 ms: tap '3, Artificial Minds and the Law' id=tile-2b [15,459 166x188]
+    SPEAK ready
+022 shot [r3-law-top] 0 ms: picture only
+023 drag [r3-down-1] 2486 ms: dragged
+024 drag [r3-down-2] 2514 ms: dragged
+024 exists [r3-bar-while-down] 3017 ms: there: 'Home' id=reader-home [16,-26 127x44] at (16.0, -26.0, 127.5, 44.0)
+025 drag [r3-up] 2374 ms: dragged
+025 exists [r3-bar-after-up] 2910 ms: there: 'Home' id=reader-home [16,22 127x44] at (16.0, 22.0, 127.5, 44.0)
+026 tap [r3-contents] 5775 ms: tap 'Contents' id= [239,22 44x44]
+027 shot [r3-contents-list] 0 ms: picture only
+028 tap [r3-contents-shut] 5942 ms: tap 'Close' id= [313,24 44x44]
+029 back [r3-edge-swipe] 2826 ms: swiped from the left edge
+029 exists [r3-gone] 1254 ms: NOT FOUND id=reader-home
