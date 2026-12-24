@@ -1,0 +1,66 @@
+law 1000|About in the menu at|shown 191,875 160x44|menu shown 0,48 700x899
+law 1000|share|shown 0,511 700x489|last row 990
+law|errors none|other hosts asked: gc.zgo.at
+home 1000|About in the menu at|shown 163,906 160x44|menu shown 0,48 700x930
+home 1000|share|shown 0,511 700x489|last row 990
+home|errors none|other hosts asked: gc.zgo.at
+law 560|About in the menu at|shown 191,488 160x44|menu shown 0,48 700x512
+law 560|share|shown 0,71 700x489|last row 550
+law|errors none|other hosts asked: gc.zgo.at
+law|end|cards 292x287 292x287 292x265 292x265|heading 53|sizes 17.5px
+law|share at the end|shown 0,511 700x489
+law|after Escape|hidden|page still at the end 0
+law|errors none|other hosts asked: gc.zgo.at
+feel|end|cards 292x265 292x265 292x287 292x287|heading 53|sizes 17.5px
+feel|share at the end|shown 0,511 700x489
+feel|after Escape|hidden|page still at the end 0
+feel|errors none|other hosts asked: gc.zgo.at
+toddler|end|cards 292x287 292x287 292x287 292x287|heading 53|sizes 17.5px
+toddler|share at the end|shown 0,511 700x489
+toddler|after Escape|hidden|page still at the end 0
+toddler|errors none|other hosts asked: gc.zgo.at
+likely|end|cards 292x287 292x287 292x287 292x287|heading 53|sizes 17.5px
+likely|share at the end|shown 0,511 700x489
+likely|after Escape|hidden|page still at the end 0
+likely|errors none|other hosts asked: gc.zgo.at
+talking|end|cards 292x287 292x287 292x287 292x287|heading 53|sizes 17.5px
+talking|share at the end|shown 0,511 700x489
+talking|after Escape|hidden|page still at the end 0
+talking|errors none|other hosts asked: gc.zgo.at
+finch|end|cards 292x287 292x287 292x287 292x287|heading 53|sizes 17.5px
+finch|share at the end|shown 0,511 700x489
+finch|after Escape|hidden|page still at the end 0
+finch|errors none|other hosts asked: gc.zgo.at
+attention|end|cards 292x287 292x287 292x287 292x287|heading 53|sizes 17.5px
+attention|share at the end|shown 0,511 700x489
+attention|after Escape|hidden|page still at the end 0
+attention|errors none|other hosts asked: gc.zgo.at
+canon|end|cards 292x287 292x287 292x265 292x265|heading 53|sizes 17.5px
+canon|share at the end|shown 0,511 700x489
+canon|after Escape|hidden|page still at the end 0
+canon|errors none|other hosts asked: gc.zgo.at
+truck|end|cards 292x287 292x287 292x265 292x265|heading 53|sizes 17.5px
+truck|share at the end|shown 0,511 700x489
+truck|after Escape|hidden|page still at the end 0
+truck|errors none|other hosts asked: gc.zgo.at
+folding|end|cards 292x287 292x287 292x287 292x287|heading 53|sizes 17.5px
+folding|share at the end|shown 0,511 700x489
+folding|after Escape|hidden|page still at the end 0
+folding|errors none|other hosts asked: gc.zgo.at
+camera|end|cards 292x265 292x265 292x287 292x287|heading 53|sizes 17.5px
+camera|share at the end|shown 0,511 700x489
+camera|after Escape|hidden|page still at the end 0
+camera|errors none|other hosts asked: gc.zgo.at
+collection|end|cards 292x287 292x287 292x265 292x265|heading 53|sizes 17.5px
+collection|no share at the end
+collection|errors none|other hosts asked: gc.zgo.at
+load|tab to|button.cr-load "Load more" at 294,776 111x44 ring solid 1px shadow none
+load|after Enter|a. "Still Point GalleryMay 2026" at 53,786 292x287 ring solid 1px shadow yes
+law|errors none|other hosts asked: gc.zgo.at
+home rows|Still Point Galler 19.25px / Can Artificial Min 19.25px / Artificial Minds a 19.25px / Who Learns Faster, 19.25px / A Likely Story 19.25px / A Talking Machine  19.25px / Who Killed Aldous  19.25px / How Attention Work 19.25px / The AI-Future Cano 19.25px / Your Order Is on t 19.25px / Folding a Protein, 19.25px / Same Camera, New L 19.25px
+home|errors none|other hosts asked: gc.zgo.at
+canon table|16 to 684 of 700, page 700, scrollers none
+canon|errors none|other hosts asked: gc.zgo.at
+search|/site-map/site-map.html#search|input.ams-q "" at 52,57 579x48 ring none 3px shadow none
+home|errors none|other hosts asked: gc.zgo.at
+over
