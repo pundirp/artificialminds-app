@@ -1,7 +1,7 @@
-Brief 5: the Menu with its rows on top (h14)
-app: main now, with h14 (0167f13)
-devices: se pro ipad
-commit: 0167f1314979d786a9a4b48daa5974742b342069
-site: 9e15eb23fc6ce2029e8269b037a1ed360dbec42c
+Brief 5: Load more, tapped at once after a scroll
+app: main at h12 (13c8a33)
+devices: sea seb sec
+commit: 13c8a334bd64648d44b2bad1d535ddf3678d6ced
+site: ddf90973cbea70b854d050b73ccca14bef4a0bc5
 wait: 5
 where: mac

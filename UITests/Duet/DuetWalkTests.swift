@@ -14,6 +14,7 @@ final class DuetWalkTests: XCTestCase {
     /// By its name and not as the test's own target, because Xcode puts the target's own build back at each launch, and an
     /// older build that was installed to be updated would be gone.
     private func own() -> XCUIApplication { XCUIApplication(bundleIdentifier: "org.artificial-minds.app") }
+    private var swapped = false   // whether the app was started once in this test
     private let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     private var onBoard = false                    // this step looks at the Home Screen, not at the app
     private let spotlight = XCUIApplication(bundleIdentifier: "com.apple.Spotlight")
@@ -114,6 +115,7 @@ final class DuetWalkTests: XCTestCase {
             if app.state != .notRunning { app.terminate() }
             app = own()
             app.launchArguments = ["-uiTestingSiteAt", port] + more   // kept for every later launch by "unshare" too
+            swapped = true
             app.launch()
             _ = app.buttons.firstMatch.waitForExistence(timeout: 15)
             return "launched with \(more)"
@@ -250,6 +252,7 @@ final class DuetWalkTests: XCTestCase {
         case "swap":    // another build of the app put over the one that is there, as an update; then the walk goes on with it
             if app.state != .notRunning { app.terminate() }
             var t = ""
+            if !swapped { app.launch(); app.terminate(); swapped = true }   // the first launch of a test puts the test's own build in place, later ones leave what is there
             if (s["fresh"] as? Bool) ?? false { t = "removed: " + host("uninstall app") + ", " }
             return t + "installed \(s["to"] as? String ?? ""): " + host("install \(s["to"] as? String ?? "")")
         case "audit":   // the system's own accessibility audit of this screen
@@ -268,6 +271,17 @@ final class DuetWalkTests: XCTestCase {
             let label = s["label"] as? String ?? "Load more"
             let q = app.webViews.buttons.matching(NSPredicate(format: "label ==[c] %@", label)).firstMatch
             guard q.waitForExistence(timeout: 3) else { return "NOT FOUND \(label)" }
+            if (s["go"] as? Bool) ?? false {   // fast swipes to the thing, then one that stops with it in the middle
+                for _ in 0..<110 {
+                    let y = Double(q.frame.midY), h = Double(app.frame.height)
+                    if y > h * 2.2 { stage.swipeUp(velocity: .fast); continue }
+                    if y > h - 90 || y < 130 {
+                        let d = max(-0.5, min(0.5, y / h - 0.5)), from = d > 0 ? 0.8 : 0.28
+                        drag(0.5, from, 0.5, from - d, 0.3, 0.02); continue
+                    }
+                    break
+                }
+            }
             let before = q.frame
             if s["y1"] != nil { drag(0.5, num(s, "y1", 0.6), 0.5, num(s, "y2", 0.45), num(s, "seconds", 0.25), num(s, "hold", 0)) }
             let t1 = Date()
