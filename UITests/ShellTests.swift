@@ -226,13 +226,13 @@ final class ShellTests: XCTestCase {
         return nil
     }
 
-    /// The viewer's arrow to the next picture: of the "Picture N" buttons, the one with the higher number.
+    /// The viewer's arrow to the next picture: of the two arrows, the one with the higher number.
     private func nextArrow() -> XCUIElement? {
-        let arrows = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Picture '"))
+        let arrows = app.buttons.matching(NSPredicate(format: "label MATCHES '(Previous|Next) picture, .*'"))
         var best: (Int, XCUIElement)?
         for k in 0..<min(arrows.count, 4) {
             let e = arrows.element(boundBy: k)
-            if let n = Int(e.label.dropFirst("Picture ".count)), n > (best?.0 ?? -1) { best = (n, e) }
+            if let n = Int(e.label.drop { !$0.isNumber }.prefix { $0.isNumber }), n > (best?.0 ?? -1) { best = (n, e) }
         }
         return best?.1
     }

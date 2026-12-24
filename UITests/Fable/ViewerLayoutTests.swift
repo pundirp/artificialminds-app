@@ -30,7 +30,7 @@ final class ViewerLayoutTests: XCTestCase {
     }
     private func any(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
     private var arrows: [XCUIElement] {
-        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Picture '")).allElementsBoundByIndex.sorted { $0.frame.midX < $1.frame.midX }
+        app.buttons.matching(NSPredicate(format: "label MATCHES '(Previous|Next) picture, .*'")).allElementsBoundByIndex.sorted { $0.frame.midX < $1.frame.midX }
     }
     private var count: XCUIElement {
         app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES[c] %@", "^[0-9]+,? +of [0-9]+$")).firstMatch
