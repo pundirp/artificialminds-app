@@ -1,0 +1,5 @@
+# tag | kind | device | tests. Run 1.
+se-mine | ui | iPhone SE (3rd generation) | MenuTests/testTopOfPageIsThereFarDownAlone MenuTests/testTheActionsStandOverTheArticles ReadingTests/testTheWordsAtTheFootGoHome PageColoursTests ZPicturesTests
+ipad-mine | ui | iPad Pro 13-inch (M5) | MenuTests/testTopOfPageIsThereFarDownAlone MenuTests/testTheActionsStandOverTheArticles ReadingTests/testTheWordsAtTheFootGoHome PageColoursTests ZPicturesTests
+se-main | old | iPhone SE (3rd generation) | MenuTests/testTopOfPageIsThereFarDownAlone MenuTests/testTheActionsStandOverTheArticles ReadingTests/testTheWordsAtTheFootGoHome PageColoursTests ZPicturesTests
+ipad-main | old | iPad Pro 13-inch (M5) | MenuTests/testTopOfPageIsThereFarDownAlone MenuTests/testTheActionsStandOverTheArticles ReadingTests/testTheWordsAtTheFootGoHome PageColoursTests ZPicturesTests
