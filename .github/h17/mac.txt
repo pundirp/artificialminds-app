@@ -1,3 +1,0 @@
-# the slow turns: main's app and this one, and what ran out of time
-ipad-old | mac | old | iPad Pro 13-inch (M5) | GalleryReflowTests/testSwipedPictureFollowsLayoutAfterClosing ViewerLayoutTests/testLandscape
-ipad-new | mac | plain | iPad Pro 13-inch (M5) | GalleryReflowTests/testSwipedPictureFollowsLayoutAfterClosing ViewerLayoutTests/testLandscape ViewerLayoutTests/testRowAtTheBottomAndLongestNote ViewerLayoutTests/testTallPicture ViewerLayoutTests/testZoomAndPull
