@@ -1,4 +1,4 @@
-Part 6: step 2, the marker, the widget and the viewer's arrows
+Part 6: the marker of step 9 and the widget
 app: main 3b23f26
 devices: pro se
 commit: 3b23f26c6ed8f0b1134660c36c79d2d49a8d4663
