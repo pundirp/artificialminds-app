@@ -3,7 +3,7 @@ import XCTest
 /// Temporary: every kind of screen after typing and a turn (h13).
 final class H13ShotsTests: FingerCase {
     private func shot(_ name: String) {
-        let a = XCTAttachment(screenshot: app.screenshot()), o = XCUIDevice.shared.orientation
+        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()), o = XCUIDevice.shared.orientation
         a.name = "h13-\(name)-\(o == .landscapeLeft ? "L" : o == .landscapeRight ? "R" : "P")"; a.lifetime = .keepAlways; add(a)
     }
     func testScreens() {

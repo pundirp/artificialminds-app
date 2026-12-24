@@ -173,10 +173,10 @@ extension FingerCase {
         return Look(px: px)
     }
 
-    /// A part of the screen as the reader sees it, a point for a point, also when the device stands on its side: the
-    /// picture of a turned device can come as the panel has it, upright or not.
+    /// A part of the screen as the reader sees it, a point for a point, also when the device stands on its side. The
+    /// app's own picture is cut off then (iOS 27.3), so this takes the screen's, which comes as the panel has it.
     func upright(_ part: CGRect) -> Look {
-        guard let cg = app.screenshot().image.cgImage else { return Look(px: []) }
+        guard let cg = XCUIScreen.main.screenshot().image.cgImage else { return Look(px: []) }
         let all = window, turned = (cg.width > cg.height) != (all.width > all.height), left = XCUIDevice.shared.orientation == .landscapeLeft
         let w = Int(part.width), h = Int(part.height), k = CGFloat(cg.width) / (turned ? all.height : all.width)
         let place = !turned ? part : left ? CGRect(x: all.height - part.maxY, y: part.minX, width: part.height, height: part.width)
