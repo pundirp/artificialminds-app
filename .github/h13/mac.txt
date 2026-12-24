@@ -1,0 +1,3 @@
+# tag | app | device | tests
+pro | new | iPad Pro 13-inch (M5) | SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn MenuTests HomeCardMenuTests MenuScrollTests
+se | new | iPhone SE (3rd generation) | SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn MenuTests HomeCardMenuTests MenuScrollTests
