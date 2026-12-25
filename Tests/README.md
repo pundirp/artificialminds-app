@@ -105,5 +105,6 @@ did a check move behind a condition, did a number grow, does a new test measure 
 
 ## Not covered
 
-The older screen tests named under `not_moved_yet` in the tree run in no workflow. No test sees a phone with a Dynamic Island, an iPad
+The older screen tests named under `not_moved_yet` in the tree run in no workflow: ci.yml went on 23 December 2026, and the full run
+is to replace it by 30 December. Before any App Store review they run once, and somebody reads the result. No test sees a phone with a Dynamic Island, an iPad
 window, an older iOS, an update over an older version, or a page that arrives from the live site. Those need a person.

@@ -374,7 +374,7 @@ def level_command(a, root):
         unknown = set(a.only) - {r["id"] for r in rows}
         if unknown:
             raise Bad("no such row in this level: " + ", ".join(sorted(unknown)))
-        rows, scope = [r for r in rows if r["id"] in a.only], "chosen rows"
+        rows, scope = [r for r in rows if r["id"] in a.only], ", ".join(a.only)
     if not rows:
         raise Bad(f"the tree holds nothing for {a.command}, {scope}: nothing would be tested")
     if a.kind == "screen":
