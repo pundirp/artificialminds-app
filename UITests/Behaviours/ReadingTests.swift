@@ -31,24 +31,40 @@ final class ReadingTests: FingerCase {
         XCTAssertFalse(next.isEmpty, "links to other essays stand on the screen under Continue reading")
     }
 
-    /// The words "Artificial Minds" at an essay's end stand beside "Share this article", with room for a finger, and go Home as
-    /// the logo does: with every card closed.
-    func testTheWordsAtTheFootGoHome() {
-        launch()
-        let essay = Essay.likelyStory
-        let card = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'band-' AND label == %@", essay.title)).firstMatch
-        bring(card, "the card of \(essay.title)")
-        tap(card, "the card of \(essay.title)")
-        let read = app.buttons.matching(NSPredicate(format: "identifier == 'open-card-read' AND label CONTAINS %@", essay.title)).firstMatch
-        appears(read, "the open card's Read")
-        bring(read, "the open card's Read")
-        tap(read, "the open card's Read")
-        pageShown(essay)
+    /// At an essay's end stand four other essays with their pictures, and Load more brings the rest. One opens its essay, and a swipe back
+    /// finds this essay's end as it was left. The words "Artificial Minds" stand beside "Share this article", with room for a
+    /// finger, and go Home as the logo does: with every card closed.
+    func testTheEndOfAnEssayLeadsOn() {
+        launch(environment: ["AM_PROBE": """
+        (function () { var all = Array.from(document.querySelectorAll('nav.cr li')).filter(function (e) { return e.getClientRects().length; });
+          return JSON.stringify({ cards: all.length, bad: all.filter(function (e) { var i = e.querySelector('img'); return !i || i.complete && !i.naturalWidth; }).length }); })()
+        """])
+        openFromItsCard(.likelyStory)
         goToChapter("summary")
+        let more = app.webViews.buttons["Load more"].firstMatch
+        bring(more, "Load more at the essay's end")
+        XCTAssertGreaterThanOrEqual(more.frame.height, 43.5, "Load more is a finger's size")
+        func cards(_ number: Int, _ when: String, line: UInt = #line) {
+            var said: [String: Any] = [:]
+            until("\(number) essays stand under Continue reading \(when), the page says \(said)", line: line) { said = pageSays(); return said["cards"] as? Int == number }
+            XCTAssertEqual(said["bad"] as? Int, 0, "every essay there has its picture \(when)", line: line)
+        }
+        cards(4, "at first")
+        tap(more, "Load more")
+        cards(Essay.all.count, "after Load more: the others and the Gallery")
+        let law = cardAtTheEnd(.law)
+        bring(law, "the Law at the essay's end")
+        let stood = atRest(law)
+        tapLink(law, "the Law at the essay's end")
+        pageShown(.law)
+        goBack()
+        until("the essay's end is in sight again") { isInReach(law) }
+        XCTAssertEqual(atRest(law).minY, stood.minY, accuracy: 12, "the essay's end stands where it was left")
+
         let share = app.pageShare
         bring(share, "Share this article at the essay's end")
         // Its name for VoiceOver is the website's: "Artificial Minds, the main site".
-        let words = app.webViews.links.matching(NSPredicate(format: "label BEGINSWITH 'Artificial Minds'")).firstMatch
+        let words = app.webViews.links.matching(NSPredicate(format: "label BEGINSWITH 'Artificial Minds, '")).firstMatch
         appears(words, "the words Artificial Minds at the essay's end")
         let w = atRest(words), s = atRest(share)
         say("the words \(w), Share \(s)")
@@ -56,10 +72,7 @@ final class ReadingTests: FingerCase {
         XCTAssertLessThan(w.maxX, s.minX, "the words stand at the left, Share at the right")
         // The link's frame is that of its words. Its room is 44 points high: a finger near its upper edge reaches it too.
         tapOver(words, up: 20, "the words Artificial Minds, near the upper edge of their room")
-        goes(app.readerLogo, "the essay, after a tap on the words")
-        XCTAssertTrue(tab("Home").isSelected, "Home is shown")
-        until("Home's first card is on the screen") { isInReach(any("band-1")) }
-        XCTAssertFalse(read.exists, "every card is closed")
+        homeIsFresh("after a tap on the words at an essay's end")
     }
 
     /// The app is quit in the middle of an essay and comes back to the same essay at the same place, in the text size the
@@ -81,49 +94,264 @@ final class ReadingTests: FingerCase {
     }
 
     /// The owner's comment on build 11: a page moved up and down a little after it had opened. The app watches its own
-    /// page on every frame for five seconds (AM_STEADY) and nothing of it may move by more than half a point.
-    func testAPageHoldsStillAfterItOpens() throws {
+    /// page on every frame for five seconds and nothing of it may move by more than half a point.
+    func testAPageHoldsStillAfterItOpens() {
         launch(.fresh, ["-uiTestingLateAddress", Self.site + "about/about.html"], environment: ["AM_STEADY": "5"])
-        let tail = app.staticTexts.matching(NSPredicate(format: "identifier ENDSWITH '-tail' AND label CONTAINS 'STEADY {'")).firstMatch
-        appears(tail, "the app's own measurement of the open page", within: 45)
-        let text = tail.label.components(separatedBy: "\n").last { $0.contains("STEADY {") }?.components(separatedBy: "STEADY ").last ?? ""
-        let read = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(text.utf8)) as? [String: Any], "the measurement cannot be read")
-        XCTAssertGreaterThan(read["frames"] as? Int ?? 0, 120, "enough frames were read")
-        let after = read["after"] as? [String: Any] ?? [:]
-        for (key, name) in [("offset", "the page's place"), ("drawn", "the page as drawn"), ("webTop", "the page's top edge"),
-                            ("page.head", "the page's heading"), ("page.text", "the page's first words")] {
-            let v = try XCTUnwrap(after[key] as? [Any], "\(name) was not measured")
-            let least = v.first as? Double ?? 0, most = v.count > 1 ? v[1] as? Double ?? .infinity : least
-            XCTAssertLessThanOrEqual(most - least, 0.5, "\(name) moved by \(most - least) points with no finger on it")
-        }
+        let about = holdsStill("About", withHeading: true)
+        XCTAssertLessThanOrEqual(about.offset, 0, "About opens at its top")
     }
 
-    /// Every essay begins under the reader's bar, its title in sight. The site's pages of 23 December 2026 took the room
-    /// for the bar away, and the first 108 points of each lay behind it. These two belong to the
-    /// full run, since they take four minutes. In the gate the test above looks at one essay, and on every push
-    /// layout-widths looks at every page in WebKit.
-    func testEssaysBeginUnderTheBar() {
-        launch()
-        for essay in Essay.all.prefix(6) {
-            openEssay(essay)
-            XCTAssertGreaterThanOrEqual(roomOverTheTitle(essay.title), 0, "\(essay.title): the title begins behind the bar")
-            leaveTheReader()
-        }
+    /// So does an essay as it opens, at the place that was kept in it and after a jump from Contents, and an experiment. In between
+    /// it follows a finger. The Gallery is the app's own screen, so its first words are watched from outside.
+    func testOtherPagesHoldStillToo() {
+        launch(page: Essay.likelyStory.path, environment: ["AM_STEADY": "5"])
+        let first = holdsStill("an essay")
+        XCTAssertLessThanOrEqual(first.offset, 0, "an essay opens at its top")
+        drag(-0.6 * readable.height)
+        drag(-0.6 * readable.height)
+        sleep(3)                             // the place is written down every two seconds at most
+        leaveTheReader()
+        openEssay(.likelyStory)
+        let kept = holdsStill("an essay at its kept place", seen: first.line)
+        XCTAssertGreaterThan(kept.offset, 100, "the essay opens where it was left")
+        goToChapter("summary")
+        let jumped = holdsStill("an essay after a jump", seen: kept.line)
+        XCTAssertGreaterThan(jumped.offset, 1000, "the jump leads far down")
+        XCTAssertGreaterThan(look(pagePart).ink, Self.blankInk, "words are drawn where the jump lands")
+        leaveTheReader()
+        openExperiment("grammar-trap")
+        holdsStill("an experiment", seen: jumped.line)
+        goBack()
+        goTo("Gallery")
+        let words = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'About Still Point'")).firstMatch
+        appears(words, "the Gallery's first words")
+        sleep(1)
+        var tops: [CGFloat] = []
+        let end = Date().addingTimeInterval(5)
+        while Date() < end { tops.append(words.frame.minY) }
+        XCTAssertLessThanOrEqual((tops.max() ?? .infinity) - (tops.min() ?? 0), 0.5, "the Gallery holds still, in \(tops.count) looks")
+    }
+
+    /// Every essay begins under the reader's bar, its title in sight and where its cover had it. All of it holds at 100 and at 135
+    /// percent, with all its pictures and none of the website's own bars (`layoutScript`). Two tests, since each takes about two minutes.
+    /// In the gate the first test here looks at one essay, and on every push layout-widths looks at every page in WebKit on Linux.
+    func testEssaysHoldInTheApp() throws {
+        launch(environment: ["AM_PROBE": try Self.layoutScript()])
+        for essay in Essay.all.prefix(6) { check(essay) }
     }
 
     /// The other essays, and the privacy policy by its row in Settings.
-    func testTheOtherPagesBeginUnderTheBar() {
-        launch()
-        for essay in Essay.all.dropFirst(6) {
-            openEssay(essay)
-            XCTAssertGreaterThanOrEqual(roomOverTheTitle(essay.title), 0, "\(essay.title): the title begins behind the bar")
-            leaveTheReader()
-        }
+    func testTheOtherPagesHoldInTheApp() throws {
+        launch(environment: ["AM_PROBE": try Self.layoutScript()])
+        for essay in Essay.all.dropFirst(6) { check(essay) }
         let list = openSettings(), row = buttons("Privacy policy").firstMatch
         bring(row, "Privacy policy in Settings", in: list)
         tap(row, "Privacy policy in Settings")
         articleShown("the privacy policy, its page")
+        pageHolds("privacy.html", "the privacy policy")
         XCTAssertGreaterThanOrEqual(roomOverTheTitle("Privacy Policy"), 0, "the privacy policy: its title begins behind the bar")
+    }
+
+    private func check(_ essay: Essay) {
+        openEssay(essay)
+        coverStoodRight(essay.title)
+        pageHolds(essay.path, essay.title)
+        XCTAssertGreaterThanOrEqual(roomOverTheTitle(essay.title), 0, "\(essay.title): the title begins behind the bar")
+        leaveTheReader()
+    }
+
+    /// So do the five experiments, and their pages reach the screen's foot.
+    func testExperimentsHoldInTheApp() throws {
+        launch(environment: ["AM_PROBE": try Self.layoutScript()])
+        for (id, page) in [("mirror-search", "c01-mirror-search"), ("human-or-machine", "c03-two-reports"), ("grammar-trap", "c05-grammar-trap"),
+                           ("where-the-light-begins", "c08-where-light-begins"), ("stitched-movie", "c09-stitched-movie")] {
+            openExperiment(id)
+            pageHolds("/" + page + ".html", id)
+            let web = pageItems().first
+            XCTAssertEqual(web?.frame.maxY ?? 0, window.maxY, accuracy: 1, "\(id): no white band under the page")
+            goBack()
+            goes(app.readerLogo, "\(id), after a swipe back")
+        }
+    }
+
+    /// The drawings on the timeline of A Likely Story were missing for some readers. Each one that stands whole on the screen on the
+    /// way down has ink.
+    func testTheTimelineHasItsDrawings() {
+        launch()
+        openEssay(.likelyStory)
+        goToChapter("timeline")
+        let names = ["A privacy screen with typing terminals", "Manuscript slips and counting marks", "A vintage computer terminal", "Rearranged strips of text",
+                     "A magnifier examining word patterns", "A speech note and a key", "A bracketed list", "An unnumbered gauge with a low needle", "A lowered toggle switch",
+                     "Candidate tickets with one selected", "A visible label on a page", "A gavel and its block", "A page with a watermark and an embossing press"]
+        var ink: [String: Double] = [:]
+        let end = Date().addingTimeInterval(70), room = readable
+        while ink.count < names.count, Date() < end {
+            for d in pageItems() where names.contains(d.label) && room.contains(d.frame) && d.frame.height > 20 { ink[d.label] = max(ink[d.label] ?? 0, look(d.frame).ink) }
+            drag(-0.5 * room.height)
+            settledLook(pagePart, most: 2)
+        }
+        say("the drawings' ink: \(ink.mapValues { Int($0 * 100) })")
+        XCTAssertGreaterThan(ink.count, 5, "drawings of the timeline stood on the screen")
+        XCTAssertEqual(ink.filter { $0.value < 0.02 }.keys.sorted(), [], "drawings that are not drawn")
+    }
+
+    // MARK: The bar
+
+    private func barStands(_ yes: Bool, _ when: String, line: UInt = #line) {
+        let parts = ["reader-home", "Share", "Menu"].map { app.buttons[$0].firstMatch }
+        until("the bar is \(yes ? "there" : "away") \(when)", within: 5, line: line) { parts.allSatisfy { isInReach($0) == yes } }
+    }
+
+    /// The bar goes away on reading on and comes back on a small pull. The page moves with the finger alone, and nothing where the bar was takes a tap.
+    /// It is there at both ends, after a jump, after a turn and while an iPad's column is open. A tap on the clock goes to the top.
+    func testTheBarGoesOnReadingOnAndComesBack() {
+        launch(page: Essay.likelyStory.path, probe: Self.place)
+        if app.scrollViews["contents-list"].firstMatch.exists {
+            drag(-0.4 * readable.height)
+            barStands(true, "while the column of contents is open")
+            tapTheClock()
+            until("a tap on the clock goes to the top, beside the open column") { pagePlace() <= 0 }
+            closeTheColumn()
+        }
+        let menu = app.buttons["Menu"].firstMatch.frame, logo = app.readerLogo.frame
+        drag(-300)
+        barStands(false, "after reading on")
+        let away = pageSays()
+        tapWhere(menu)
+        sleep(1)
+        XCTAssertFalse(menuIsUp, "the hidden Menu button takes no tap")
+        barStands(false, "after a tap where it was")
+        drag(40, speed: 300)
+        barStands(true, "after a small pull")
+        XCTAssertEqual(app.readerLogo.frame, logo, "the bar is where it was")
+        let back = pageSays()
+        say("the page with the bar away \(away), and with it back \(back)")
+        XCTAssertEqual(away["h"] as? Int, back["h"] as? Int, "the page is as long with the bar as without")
+        XCTAssertEqual(away["pad"] as? String, back["pad"] as? String, "and starts at the same place")
+
+        for side in [UIDeviceOrientation.landscapeLeft, .portrait] {
+            drag(-0.4 * readable.height)
+            barStands(false, "after reading on once more")
+            turn(side)
+            barStands(true, "after a turn")
+            XCTAssertGreaterThan(upright(pagePart.integral).ink, Self.blankInk, "the page is drawn after a turn")
+        }
+        goToChapter("watermark")
+        closeTheColumn()
+        barStands(true, "after a jump")
+        drag(-300)
+        barStands(false, "after reading on from there")
+        XCTAssertGreaterThan(pagePlace(), 600, "the page is far from its top")
+        tapTheClock()
+        until("a tap on the clock goes to the top") { pagePlace() <= 0 }
+        barStands(true, "at the top")
+        bring(app.pageShare, "the page's last line")
+        drag(-0.6 * readable.height)
+        drag(-0.6 * readable.height)
+        barStands(true, "at the page's end")
+    }
+
+    // MARK: What opens over a page
+
+    /// A source opens as a note over the page, and its link leads to the other essay and back. At the largest text a long one can
+    /// be closed after it was scrolled and the phone turned.
+    func testASourceOpensAsANoteAndCloses() {
+        launch(page: Essay.truck.path + "#s1")
+        let two = app.webViews.links.matching(NSPredicate(format: "label == '2'")).firstMatch, note = app.scrollViews["reader-note"].firstMatch
+        bring(two, "the number of source 2")
+        tap(two, "the number of source 2")
+        appears(note, "the source, over the page")
+        let link = note.links.matching(NSPredicate(format: "label CONTAINS 'a-talking-machine-of-your-own.html'")).firstMatch
+        tap(link, "the link in the source")
+        goes(note, "the note, after a tap on its link")
+        appears(app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Is it like your brain?'")).firstMatch, "the essay that the source names")
+        goBack()
+        until("the number of the source is in reach again") { isInReach(two) }
+        XCTAssertFalse(note.exists, "the note does not come back")
+        guard !isPad else { return say("an iPad has room for every note, so its Close is no question") }
+
+        launch(page: Essay.toddler.path + "#ch5:~:text=J%C3%BCrgen%20Schmidhuber", textSize: "AccessibilityXXXL")
+        let long = app.webViews.links.matching(NSPredicate(format: "label == '49'")).firstMatch, close = app.buttons["reader-note-close"].firstMatch
+        bring(long, "the number of source 49")
+        tap(long, "the number of source 49")
+        appears(note, "the long source")
+        drag(-0.5 * note.frame.height, in: note.frame.intersection(window))
+        turn(.landscapeLeft)
+        until("Close is in reach over the scrolled note after a turn") { isInReach(close) }
+        XCTAssertGreaterThanOrEqual(min(close.frame.width, close.frame.height), 43.5, "Close is a finger's size")
+        tap(close, "Close in the note")
+        goes(note, "the note, after Close")
+    }
+
+    /// A book of the Canon opens over the shelf with the reader's bar there, also when it was away, and a swipe back returns to the shelf
+    /// where it stood. The table of rankings that nobody opened is closed when the reader comes back to the Canon.
+    func testABookOpensOverTheShelfAndBackReturns() {
+        launch()
+        openEssay(.canon)
+        closeTheColumn()
+        let card = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Open details for Exhalation'")).firstMatch
+        bring(card, "a book on the shelf")
+        drag(-60)
+        barStands(false, "over the shelf")
+        let stood = atRest(card)
+        tap(card, "a book on the shelf")
+        let buy = app.webViews.links.matching(NSPredicate(format: "label CONTAINS 'Find on Amazon'")).firstMatch
+        appears(buy, "the book, with its way to a shop")
+        barStands(true, "over the book")
+        goBack()
+        goes(buy, "the book, after a swipe back")
+        XCTAssertTrue(app.readerLogo.exists, "the Canon is still open")
+        XCTAssertEqual(atRest(card).midY, stood.midY, accuracy: 12, "the shelf stands where it stood")
+
+        goToChapter("advice-from-the-elders")
+        flick()
+        flick()
+        sleep(3)                             // the place is written down every two seconds at most
+        leaveTheReader()
+        openEssay(.canon)
+        let cell = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == 'Fiction top 10'")).firstMatch
+        XCTAssertFalse(cell.exists, "the table of rankings is closed, as nobody opened it")
+    }
+
+    /// The cover shown while a page loads is that page's own top: its drawings and its title stand in the same places. An iPad is also
+    /// looked at on its side. The titles of all essays are compared in the tests of the whole pages above.
+    func testACoverIsItsPagesOwnTop() {
+        for essay in [Essay.likelyStory, .attention, .toddler] {
+            // This page never says that it is drawn, so its cover stays.
+            launch(.fresh, ["-uiTestingForce", "NOPAINT", "-uiTestingLateAddress", Self.site + essay.path])
+            until("the cover of \(essay.title)", within: Self.patienceAtStart) { app.readerLogo.exists }
+            sleep(2)
+            let cover = XCUIScreen.main.screenshot().image
+            launch(page: essay.path)
+            sleep(1)
+            let page = XCUIScreen.main.screenshot().image, room = pagePart
+            // Shares of cells of 12 points: a drawing that is missing, or a word on another line, changes many of them.
+            let a = cells(room, of: cover), b = cells(room, of: page), drawn = zip(a, b).filter { max($0, $1) > 0.02 }
+            let differ = Double(drawn.filter { abs($0 - $1) > 0.08 }.count) / Double(max(1, drawn.count))
+            say("\(essay.title): \(Int(differ * 100)) percent of \(drawn.count) cells differ")
+            XCTAssertGreaterThan(drawn.count, 40, "\(essay.title): something is drawn")
+            // A Likely Story's mechanical hand writes on the page and rests on the cover: before the fix 33 and 40 percent.
+            XCTAssertLessThan(differ, essay.id == Essay.likelyStory.id ? 0.25 : 0.12, "\(essay.title): the cover is the page's own top")
+        }
+        guard isPad else { return say("a phone's covers are compared upright") }
+        launch()
+        turn(.landscapeLeft)
+        for essay in [Essay.attention, .folding] {
+            openEssay(essay)
+            coverStoodRight(essay.title + " on its side")
+            leaveTheReader()
+        }
+    }
+
+    /// The mean darkness of each square of 12 points, 0 to 1.
+    private func cells(_ part: CGRect, of shot: UIImage) -> [Double] {
+        let rows = points(part.integral, in: shot)
+        guard let wide = rows.first?.count else { return [] }
+        var sums = [Double](repeating: 0, count: (rows.count / 12) * (wide / 12))
+        for (y, row) in rows.enumerated() where y / 12 < rows.count / 12 {
+            for (x, p) in row.enumerated() where x / 12 < wide / 12 { sums[y / 12 * (wide / 12) + x / 12] += Double(255 - Int(p)) / (255 * 144) }
+        }
+        return sums
     }
 
     /// How far under the bar's end the title of the open page begins. The title is the first of the page's words that

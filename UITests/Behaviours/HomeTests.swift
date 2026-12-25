@@ -1,16 +1,19 @@
 import XCTest
 
 final class HomeTests: FingerCase {
-    /// A tap on a closed card opens it in its place, a tap on its words opens the essay, and a swipe back returns to the
-    /// card, still open.
+    /// A tap on a closed card opens it in its place and closes the one that was open, also when three are tapped within a second.
+    /// A tap on its words opens the essay, and a swipe back returns to the card, still open.
     func testACardOpensAndItsWordsOpenTheEssay() {
         launch()
-        let essay = Essay.likelyStory
-        let card = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'band-' AND label == %@", essay.title)).firstMatch
-        bring(card, "the card of \(essay.title)")
-        tap(card, "the card of \(essay.title)")
-        let read = app.buttons.matching(NSPredicate(format: "identifier == 'open-card-read' AND label CONTAINS %@", essay.title)).firstMatch
-        appears(read, "the open card's way in, which names \(essay.title)")
+        let essay = Essay.likelyStory, all = cards()
+        // From the lowest up, so that the cards over an open one stay where they are.
+        let inSight = everything().filter { all.contains($0.id) && readable.contains($0.frame) }.sorted { $0.frame.minY > $1.frame.minY }
+        XCTAssertGreaterThanOrEqual(inSight.count, 2, "Home shows some cards on its first screen")
+        tapInARow(inSight.prefix(3).map { any($0.id) })
+        oneCardIsOpen(of: all, "after quick taps on \(min(3, inSight.count)) cards")
+        XCTAssertFalse(app.readerLogo.exists, "quick taps on cards open no essay")
+        let read = openCard(essay)
+        oneCardIsOpen(of: all, "after a tap on another card")
         let words = any("open-card-line")
         bring(words, "the open card's words")
         tap(words, "the open card's words")
@@ -20,39 +23,170 @@ final class HomeTests: FingerCase {
         appears(read, "the open card, after a swipe back")
     }
 
+    /// On a phone an open card is no closed one. An iPad marks it in its list.
+    private func oneCardIsOpen(of all: Set<String>, _ when: String, line: UInt = #line) {
+        let chosen = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'band-' AND selected == true"))
+        until("one card is open \(when)", line: line) { isPad ? chosen.count == 1 : all.count - cards().count == 1 }
+    }
+
+    /// The picture, the title, the date, the empty space beside the date and Read: each opens the essay. The words do in the
+    /// test above. The card is grey under a finger, and one that scrolls over it opens nothing.
+    func testAnyPartOfTheOpenCardOpensTheEssay() {
+        launch()
+        let essay = Essay.talkingMachine, title = app.buttons["Read"].firstMatch, date = any("open-card-date"), read = openCard(essay)
+        for part in ["the picture", "the title", "the date", "the space beside the date", "Read"] {
+            bring(read, "the open card's last line")
+            if part == "the picture" { bring(title, "the open card's title") }
+            let t = atRest(title), d = date.frame, r = read.frame
+            XCTAssertNotNil(date.label.range(of: "^[A-Z][a-z]+ 20[0-9]{2} · [0-9]+\u{00A0}min$", options: .regularExpression), "the date and the minutes, not '\(date.label)'")
+            XCTAssertEqual(r.midY, d.midY, accuracy: 6, "Read stands on the date's line")
+            XCTAssertGreaterThan(r.minX, d.maxX + 10, "Read stands at the right of the date")
+            switch part {
+            case "the picture": tapOver(title, up: t.height / 2 + 60, part)
+            case "the title": tap(title, part)
+            case "the date": tap(date, part)
+            case "the space beside the date": tapOver(read, left: r.width / 2 + (r.minX - d.maxX) / 2, part)
+            default: tap(read, part)
+            }
+            pageShown(essay)
+            leaveTheReader()
+            appears(read, "the open card again")
+        }
+
+        bring(title, "the open card's title")
+        let f = atRest(title), y = read.frame.minY
+        func shade(_ shot: UIImage) -> UInt8 { points(f.divided(atDistance: 3, from: .minXEdge).slice.offsetBy(dx: -8, dy: 0), in: shot).joined().min() ?? 0 }
+        for rest in [0.05, 0.3, 0.8] { drag(-0.15 * window.height, from: CGPoint(x: f.midX, y: f.midY), rest: rest) }
+        XCTAssertFalse(app.readerLogo.exists, "a finger that scrolls over the card opens nothing")
+        say("Read stood at \(y) and stands at \(read.frame.minY)")
+        bring(title, "the open card's title")
+        let now = atRest(title)
+        let film = watching { restOn(CGPoint(x: now.midX, y: now.midY)) }
+        say("the card's margin: \(film.map(shade))")
+        XCTAssertTrue(film.contains { (225...246).contains(shade($0)) }, "the card is grey under a finger")
+        pageShown(essay)
+        leaveTheReader()
+        let gallery = app.buttons.matching(NSPredicate(format: "identifier == 'open-card-read' AND label BEGINSWITH 'Open the gallery'")).firstMatch
+        bring(any("band-1"), "the Gallery's card")
+        tap(any("band-1"), "the Gallery's card")
+        appears(gallery, "Open the gallery, on the Gallery's card")
+        XCTAssertFalse(date.label.contains("min"), "the Gallery has no minutes: \(date.label)")
+        XCTAssertGreaterThan(gallery.frame.minY, date.frame.maxY, "Open the gallery has a line of its own")
+    }
+
+    /// A card just over a phone's tab bar opens whole and in sight: its drawing, its title and Read.
+    func testALowCardOpensWholeAndInSight() {
+        launch()
+        for essay in [Essay.camera, .folding, .attention] {
+            let card = card(essay), room = readable, tall = bring(card, "the card of \(essay.title)").height
+            stand(card, at: room.maxY - tall - 34, "the card of \(essay.title)")
+            tap(card, "the card of \(essay.title), low on the screen")
+            let read = readOfCard(essay), title = app.buttons["Read"].firstMatch
+            appears(read, "the open card's Read")
+            let r = atRest(read), t = atRest(title)
+            say("\(essay.title): title \(t), Read \(r) in \(room)")
+            XCTAssertLessThanOrEqual(r.maxY, room.maxY + 1, "\(essay.title): Read stands over the tab bar")
+            XCTAssertGreaterThan(t.minY, room.minY + 90, "\(essay.title): the title is in sight, with its drawing over it")
+            tap(app.buttons["bar-title"].firstMatch, "the logo on Home")
+            until("every card is closed") { !any("open-card-read").exists }
+        }
+    }
+
+    /// A first visit begins with the introduction. Closed, it stays closed. Every piece has its card with its title.
+    func testAFirstVisitHasTheIntroductionUntilItIsClosed() {
+        launch(intro: true)
+        let words = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Getting to know'")).firstMatch, close = any("intro-close")
+        appears(words, "the introduction, on a first visit")
+        XCTAssertTrue(readable.contains(atRest(words)), "the introduction stands on the first screen")
+        let titles = everything().filter { $0.id.hasPrefix("band-") && !$0.id.hasPrefix("band-title-") }
+        XCTAssertEqual(Set(titles.map(\.id)).count, Essay.all.count + 1, "a card for each essay and the Gallery")
+        XCTAssertTrue(titles.allSatisfy { $0.label.count > 3 }, "each card has its title: \(titles.map(\.label))")
+        guard !isPad else { return XCTAssertTrue(any("open-card-read").exists, "an iPad shows the first card beside the list, with its way in") }
+        XCTAssertGreaterThanOrEqual(min(close.frame.width, close.frame.height), 43.5, "Close is a finger's size")
+        // That start told the app that this is a first visit, which no tap can change. The next ones tell it nothing.
+        launch(.keeping)
+        if close.exists {
+            tap(close, "Close beside the introduction")
+            goes(words, "the introduction, after Close")
+        }
+        launch(.keeping)
+        XCTAssertFalse(words.exists, "the introduction stays closed at the next start")
+    }
+
+    /// A turn and the turn back leave Home where it stood. Beside a list a tap on the open card moves nothing, and another card starts at its top.
+    func testHomeStandsWhereItWasAfterATurn() {
+        launch()
+        openCard(.likelyStory)
+        let list = any("band-3")
+        if isPad { drag(-0.3 * readable.height, x: list.frame.midX) } else { drag(-0.7 * readable.height) }
+        settledLook(readable)
+        let first = any("band-1"), before = Set(cards().filter { isInReach(any($0)) })
+        XCTAssertFalse(before.isEmpty, "cards are in sight before the turn")
+        turn(.landscapeLeft)
+        turn(.portrait)
+        settledLook(readable)
+        let after = Set(cards().filter { isInReach(any($0)) })
+        say("in sight before \(before.sorted()), after \(after.sorted())")
+        XCTAssertGreaterThanOrEqual(before.intersection(after).count * 2, before.count, "the cards that were in sight are in sight again")
+        guard isPad else { return XCTAssertFalse(isInReach(first), "Home is not back at its top") }
+        XCTAssertTrue(card(.likelyStory).isSelected, "the card that was open is still open")
+
+        let strip = app.buttons["continue-reading"].firstMatch, beside = app.scrollViews.containing(.button, identifier: "continue-reading").firstMatch
+        bring(card(.talkingMachine), "another card")
+        tap(card(.talkingMachine), "another card")
+        appears(strip, "the strip over the open card")
+        let top = atRest(strip).minY, room = beside.frame.intersection(window)
+        drag(-0.12 * room.height, in: room)
+        let moved = atRest(strip).minY
+        if moved > top - 10 { return say("the open card fits beside the list, so it does not scroll") }
+        tap(card(.talkingMachine), "the open card, in the list")
+        XCTAssertEqual(atRest(strip).minY, moved, accuracy: 3, "a tap on the card that is open moves nothing")
+        tap(card(.law), "a third card")
+        XCTAssertEqual(atRest(strip).minY, top, accuracy: 3, "a card newly chosen starts at its top")
+    }
+
     /// The logo in the reader's bar goes Home in one step from the second article, with every card closed.
     func testTheLogoGoesHomeFromTheSecondArticleWithEveryCardClosed() {
         launch()
-        // The cards are those that Home shows, however many essays there are. A closed list holds them all at once.
-        func cards() -> Set<String> { Set(everything().map(\.id).filter { $0.hasPrefix("band-") && !$0.hasPrefix("band-title-") }) }
         let all = cards()
         XCTAssertGreaterThan(all.count, 1, "Home shows its cards")
-        let card = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'band-' AND label == %@", Essay.talkingMachine.title)).firstMatch
-        bring(card, "the card of \(Essay.talkingMachine.title)")
-        tap(card, "the card of \(Essay.talkingMachine.title)")
-        let read = app.buttons.matching(NSPredicate(format: "identifier == 'open-card-read' AND label CONTAINS %@", Essay.talkingMachine.title)).firstMatch
-        appears(read, "the open card's Read")
-        bring(read, "the open card's Read")
-        tap(read, "the open card's Read")
-        pageShown(.talkingMachine)
-        let list = openMenu()
-        loadMoreArticles(in: list)
-        let tile = app.buttons["tile-" + Essay.law.id].firstMatch
-        bring(tile, "the Menu's tile of the second article", in: list)
-        tap(tile, "the Menu's tile of the second article")
-        pageShown(.law)
-
+        openFromItsCard(.talkingMachine)
+        openFromTheMenu(.law)
         showTheBar()
         tap(app.readerLogo, "the logo in the reader's bar")
-        goes(app.readerLogo, "the reader, after a tap on the logo")
-        let top = any("band-1")
-        until("Home's first card is on the screen and nothing covers it") { isInReach(top) }
-        settledLook(readable)
-        XCTAssertTrue(tab("Home").isSelected, "the logo leads to the Home tab")
-        XCTAssertEqual(app.webViews.count, 0, "no article is left under Home")
-        // An iPad always shows a card beside the list: the first one, when the reader has chosen none.
+        homeIsFresh("after a tap on the logo")
         XCTAssertEqual(cards(), all, "every card stands closed in the list, as before")
-        if isPad { XCTAssertTrue(top.isSelected, "the first card shows beside the list, as on a new Home") }
-        else { XCTAssertFalse(any("open-card-read").exists, "no card stands open") }
+    }
+
+    /// So it does from an experiment over an essay, from a search result and from About over Settings, and no sheet comes back.
+    /// On Home itself it closes the open card and goes to the top.
+    func testTheLogoGoesHomeFromEverywhereElse() {
+        launch()
+        openFromItsCard(.searchMe)
+        let map = openTheMenusMap(), mirror = app.buttons["The Mirror Search"].firstMatch
+        bring(mirror, "The Mirror Search in the site map", in: map)
+        tap(mirror, "The Mirror Search in the site map")
+        appears(app.buttons["Close"].firstMatch, "the experiment, with its Close")
+        pageIsUp("The Mirror Search")
+        tap(app.readerLogo, "the logo over an experiment")
+        homeIsFresh("from an experiment")
+
+        searchInFull(for: "toddler")
+        tap(found("search-row"), "the first result")
+        articleShown("the article of the result")
+        tap(app.readerLogo, "the logo over a result")
+        homeIsFresh("from a search result")
+
+        let list = openSettings(), about = buttons("About Artificial Minds").firstMatch
+        bring(about, "About in Settings", in: list)
+        tap(about, "About in Settings")
+        articleShown("About")
+        tap(app.readerLogo, "the logo over About")
+        homeIsFresh("from About over Settings")
+        XCTAssertFalse(any("settings-title").exists, "Settings does not come back")
+
+        openCard(.attention)
+        tap(app.buttons["bar-title"].firstMatch, "the logo on Home")
+        homeIsFresh("on Home itself")
     }
 }

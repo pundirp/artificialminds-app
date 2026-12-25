@@ -1,0 +1,192 @@
+import XCTest
+
+/// One picture on the whole screen: its note, saving it, and what a picture that cannot be read shows. The Gallery's list, the swipe,
+/// the zoom and the line with its grip are in GalleryTests.
+final class ViewerTests: FingerCase {
+    /// The longest note under a wide picture, a tall picture's, and one of a square kind open whole over the arrows. The
+    /// arrows and the count stay, nothing lies on the picture, and the title stands on the column's edge. A picture without a
+    /// note offers none.
+    func testTheNoteOpensWholeOverTheArrows() {
+        launch(.fresh, [Self.namedPictures])
+        guard let _ = openAPicture() else { return }
+        for number in [9, 47, 54] {          // Empty, All Three; The Black Meridian; Warm Room
+            goToPicture(number)
+            let before = shownPicture(), row = frames(of: "picture \(number)")
+            openTheNote()
+            readTheNoteToItsEnd("picture \(number)")
+            XCTAssertEqual(shownPicture().size, before.size, "picture \(number) keeps its size when its note opens")
+            XCTAssertEqual(frames(of: "picture \(number) with its note"), row, "the arrows and the count stay where they were")
+            tap(any("viewer-about"), "the i")
+            goes(any("viewer-note"), "the note, after a second tap on the i")
+            XCTAssertEqual(shownPicture().minY, before.minY, accuracy: 1, "picture \(number) goes back to its place")
+        }
+        for number in [25, 28] {             // The Twelve Wells; Night, Wearing Jasmine
+            goToPicture(number)
+            frames(of: "picture \(number)")
+            XCTAssertFalse(any("viewer-about").exists || any("viewer-note").exists, "picture \(number) has no note and offers none")
+        }
+        launch(.fresh, [Self.namedPictures], textSize: "AccessibilityXXXL")
+        guard let _ = openAPicture() else { return }
+        goToPicture(9)
+        openTheNote()
+        XCTAssertLessThanOrEqual(any("viewer-title").frame.maxX, window.maxX - 11, "the largest title stays on the screen")
+        readTheNoteToItsEnd("at the largest text")
+        apart("at the largest text")
+    }
+
+    /// The same with the device on its side, where a phone has the note in a column beside the picture, at the usual text and the largest.
+    func testTheNoteOpensWholeOnItsSide() {
+        for size in ["L", "AccessibilityXXXL"] {
+            launch(.fresh, [Self.namedPictures], textSize: size)
+            guard let _ = openAPicture() else { return }
+            goToPicture(47)
+            turn(.landscapeLeft)
+            openTheNote()
+            apart("on its side at \(size)")
+            if size == "L" { XCTAssertFalse(shownPicture().intersects(inFront(buttons("More")).frame), "the dots are not on the picture") }
+            readTheNoteToItsEnd("on its side at \(size)")
+            turn(.portrait)
+        }
+    }
+
+    private func goToPicture(_ number: Int, line: UInt = #line) {
+        pressLine(gripLine(), at: number)
+        until("a press on the line goes to picture \(number)", line: line) { placeInCollection() == number }
+        settledLook(window, most: 2)
+    }
+
+    /// Where the picture on show stands: its neighbours wait beside the screen.
+    private func shownPicture() -> CGRect {
+        everything().filter { $0.id.hasPrefix("viewer-picture-") && $0.frame.width > 10 && window.contains(CGPoint(x: $0.middle.x, y: window.midY)) }.first?.frame ?? .null
+    }
+
+    private func openTheNote() {
+        tap(any("viewer-about"), "the i")
+        appears(any("viewer-note"), "the note")
+        atRest(any("viewer-note"))
+    }
+
+    /// The arrows at the foot of the screen with the count between them, the title under the picture at the column's left edge and the dots at
+    /// its right. Returns the places of the arrows and the count.
+    @discardableResult
+    private func frames(of what: String, line: UInt = #line) -> [CGRect] {
+        let w = window, picture = shownPicture(), title = any("viewer-title").frame, dots = inFront(buttons("More")).frame
+        let left = arrow("Previous").frame, right = arrow("Next").frame, count = pictureCount.frame, column = min(w.width - 24, 640)
+        say("\(what): picture \(picture), title \(title), dots \(dots), arrows \(left) \(right), count \(count)")
+        for f in [left, right] {
+            XCTAssertTrue(f.maxY <= w.maxY && f.maxY > w.maxY - 60, "\(what): an arrow stands at the foot of the screen", line: line)
+            XCTAssertGreaterThanOrEqual(min(f.width, f.height), 43.5, "\(what): an arrow is a finger's size", line: line)
+        }
+        XCTAssertEqual(count.midX, w.midX, accuracy: 2, "\(what): the count stands in the middle", line: line)
+        XCTAssertEqual(count.midY, left.midY, accuracy: 6, "\(what): the count stands on the arrows' line", line: line)
+        XCTAssertEqual(left.minX, w.midX - column / 2, accuracy: 1, "\(what): the arrow back at the column's left edge", line: line)
+        XCTAssertEqual(title.minX, left.minX, accuracy: 1, "\(what): the title at the column's left edge", line: line)
+        XCTAssertEqual(dots.maxX, right.maxX, accuracy: 1, "\(what): the dots at the column's right edge", line: line)
+        XCTAssertGreaterThanOrEqual(title.minY, picture.maxY - 0.5, "\(what): the title stands under the picture", line: line)
+        XCTAssertFalse(picture.intersects(dots), "\(what): the dots are not on the picture", line: line)
+        return [left, right, count]
+    }
+
+    private func apart(_ what: String, line: UInt = #line) {
+        let count = pictureCount.frame
+        for way in ["Previous", "Next"] { XCTAssertFalse(arrow(way).frame.intersects(count), "\(what): the count is clear of the arrow \(way)", line: line) }
+    }
+
+    /// The note's last line shows over the arrows, at once or after a finger has scrolled to it, and the arrows stay.
+    private func readTheNoteToItsEnd(_ what: String, line: UInt = #line) {
+        let note = any("viewer-note"), row = arrow("Next").frame.minY, tall = note.frame.height, end = Date().addingTimeInterval(40)
+        while note.frame.maxY > row - 8, Date() < end {
+            let f = note.frame.intersection(window)
+            drag(-0.35 * window.height, from: CGPoint(x: f.midX, y: min(f.midY, window.maxY - 90)), hold: 0.3)
+        }
+        say("\(what): the note ends at \(note.frame.maxY), the arrows begin at \(row)")
+        XCTAssertLessThanOrEqual(note.frame.maxY, row, "\(what): the note's last line shows over the arrows", line: line)
+        XCTAssertEqual(note.frame.height, tall, accuracy: 0.5, "\(what): the note is laid out whole", line: line)
+        XCTAssertEqual(arrow("Next").frame.minY, row, accuracy: 0.5, "\(what): the arrows stay", line: line)
+    }
+
+    /// Save to Photos says that it saved, asks before it saves the same picture again, and says so when the system refuses.
+    func testSavingSaysWhatItDid() throws {
+        let site = ["-uiTestingSiteAt", try madeUpSite("AM_KEEP_PORT")]
+        func save() {
+            tap(inFront(buttons("More")), "More")
+            tap(app.buttons["Save to Photos"].firstMatch, "Save to Photos")
+        }
+        forgetTheAnswerAboutPhotos()
+        launch(.fresh, site + [Self.namedPictures])
+        guard let _ = openAPicture() else { return }
+        save()
+        XCTAssertTrue(allowIfTheSystemAsks(within: 10), "the system asks whether the app may add to the library")
+        let said = any("viewer-status"), again = app.alerts.buttons["Save again"].firstMatch
+        appears(said, "the words that the picture was saved", within: 12)
+        XCTAssertEqual(said.label, "Saved to Photos")
+        goes(said, "the words, after a while", within: 12)
+        save()
+        appears(again, "the app's question before a second copy")
+        tap(app.alerts.buttons["Cancel"].firstMatch, "Cancel")
+        goes(again, "the question, after Cancel")
+
+        forgetTheAnswerAboutPhotos()
+        launch(.fresh, site + [Self.namedPictures])
+        guard let _ = openAPicture() else { return }
+        save()
+        if isThere(again, within: 3) { tap(again, "Save again") }
+        XCTAssertTrue(allowIfTheSystemAsks(within: 10, answer: "Don\u{2019}t Allow"), "the system asks once more")
+        let refused = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Photos access is off'")).firstMatch
+        appears(refused, "the words that nothing was saved")
+    }
+
+    /// A picture whose file is no picture says so in its place in the collection, before and after its viewer was open, and the
+    /// one beside it shows.
+    func testAPictureThatCannotBeReadSaysSo() throws {
+        launch(.fresh, ["-uiTestingFirstLaunch", "-uiTestingSiteAt", try madeUpSite("AM_BAD_GALLERY_PORT"), Self.namedPictures])
+        goTo("Gallery")
+        let bad = app.buttons["Eight Hundred Years on One Stone"].firstMatch, good = app.buttons["gallery-loaded-where-the-music-sits"].firstMatch
+        bring(bad, "the picture that cannot be read")
+        until("its place says that it did not load", within: 15) { bad.value as? String == "This did not load." }
+        tap(bad, "the picture that cannot be read")
+        appears(any("viewer-close"), "the viewer")
+        tap(arrow("Next"), "the arrow to the next picture")
+        until("the next picture") { placeInCollection() == 2 }
+        tap(arrow("Previous"), "the arrow back")
+        until("the first picture again") { placeInCollection() == 1 }
+        closeThePicture()
+        until("its place still says so", within: 15) { bad.value as? String == "This did not load." }
+        appears(good, "the picture beside it, drawn")
+        XCTAssertFalse(app.buttons["gallery-loaded-eight-hundred-years-on-one-stone"].firstMatch.exists, "the bad one never counts as drawn")
+    }
+
+    /// Today's picture stands whole in the middle of its room, also with an iPad on its side. One quiet line on the first screen opens the
+    /// introduction and closes it, at the usual text and the largest.
+    func testTodaysPictureAndTheIntroduction() {
+        for size in ["L", "AccessibilityXXXL"] {
+            launch(textSize: size)
+            goTo("Gallery")
+            let today = app.buttons["gallery-today"].firstMatch, fold = app.buttons.matching(NSPredicate(format: "label CONTAINS 'About Still Point'")).firstMatch
+            appears(today, "today's picture")
+            appears(fold, "the line About Still Point")
+            let line = atRest(fold), room = readable
+            say("\(size): today's picture \(today.frame), the line \(line) in \(room)")
+            XCTAssertTrue(line.maxY <= room.maxY && line.maxX <= window.maxX && isInReach(fold), "\(size): the line can be tapped with no scroll")
+            if size == "L", isPad {
+                XCTAssertEqual(today.frame.midX, window.midX, accuracy: 2, "today's picture stands in the middle")
+                XCTAssertLessThan(today.frame.maxY, window.maxY, "today's picture shows whole")
+                turn(.landscapeLeft)
+                goTo("Gallery")
+                // On its side an iPad can show the tabs beside the page: the middle is that of the room beside them.
+                XCTAssertEqual(atRest(today).midX, fold.frame.midX, accuracy: 2, "and so it does on its side")
+                turn(.portrait)
+            }
+            let first = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH[c] 'A Catalogue of Ninety-Nine Works'")).firstMatch
+            let last = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'The goal is stillness.'")).firstMatch
+            XCTAssertFalse(last.exists, "\(size): the introduction is closed at first")
+            tap(fold, "the line About Still Point")
+            appears(first, "\(size): the introduction, after a tap on the line")
+            let f = bring(last, "\(size): the introduction's last words")
+            XCTAssertTrue(f.minX >= 0 && f.maxX <= window.maxX, "\(size): the introduction stays between the screen's sides")
+            bring(fold, "the line About Still Point, further up")
+            tap(fold, "the line About Still Point")
+            goes(last, "\(size): the introduction, after a second tap on the line")
+        }
+    }
+}

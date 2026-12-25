@@ -64,6 +64,51 @@ extension FingerCase {
         return stood
     }
 
+    /// The closed card of an essay on Home. On a phone an open card has none.
+    func card(_ essay: Essay) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'band-' AND label BEGINSWITH %@", essay.title)).firstMatch
+    }
+
+    /// The way in of an essay's open card.
+    func readOfCard(_ essay: Essay) -> XCUIElement {
+        app.buttons.matching(NSPredicate(format: "identifier == 'open-card-read' AND label CONTAINS %@", essay.title)).firstMatch
+    }
+
+    /// Opens an essay's card on Home and returns its way in.
+    @discardableResult
+    func openCard(_ essay: Essay, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
+        let card = card(essay), read = readOfCard(essay)
+        bring(card, "the card of \(essay.title)", file: file, line: line)
+        tap(card, "the card of \(essay.title)", file: file, line: line)
+        appears(read, "the open card's way in, which names \(essay.title)", file: file, line: line)
+        return read
+    }
+
+    /// Opens an essay by its card on Home.
+    func openFromItsCard(_ essay: Essay, file: StaticString = #filePath, line: UInt = #line) {
+        let read = openCard(essay, file: file, line: line)
+        bring(read, "the open card's Read", file: file, line: line)
+        tap(read, "the open card's Read", file: file, line: line)
+        pageShown(essay, file: file, line: line)
+    }
+
+    /// The names of Home's closed cards. A closed list holds them all at once.
+    func cards() -> Set<String> { Set(everything().map(\.id).filter { $0.hasPrefix("band-") && !$0.hasPrefix("band-title-") }) }
+
+    /// Home as it is when nobody has touched it: on its tab, every card closed, nothing over it and no page left.
+    func homeIsFresh(_ what: String, file: StaticString = #filePath, line: UInt = #line) {
+        goes(app.readerLogo, "\(what): the page", file: file, line: line)
+        let top = any("band-1")
+        until("\(what): Home's first card is on the screen and nothing covers it", file: file, line: line) { isInReach(top) }
+        settledLook(readable)
+        XCTAssertTrue(tab("Home").isSelected, "\(what): it leads to the Home tab", file: file, line: line)
+        XCTAssertEqual(app.webViews.count, 0, "\(what): no article is left under Home", file: file, line: line)
+        XCTAssertFalse(app.textFields["search-field"].exists, "\(what): no search comes back", file: file, line: line)
+        // An iPad always shows a card beside the list: the first one, when the reader has chosen none.
+        if isPad { XCTAssertTrue(top.isSelected, "\(what): the first card shows beside the list, as on a new Home", file: file, line: line) }
+        else { XCTAssertFalse(any("open-card-read").exists, "\(what): no card stands open", file: file, line: line) }
+    }
+
     // MARK: Pages
 
     /// Whether the page in front is this essay, by its own first words: the page sets its title there, in one line or two.
@@ -150,6 +195,30 @@ extension FingerCase {
         goes(more, "Load more, after a tap on it", file: file, line: line)
     }
 
+    /// Opens an article from the Menu, over whatever is open.
+    func openFromTheMenu(_ essay: Essay, file: StaticString = #filePath, line: UInt = #line) {
+        let list = openMenu(file: file, line: line), tile = app.buttons["tile-" + essay.id].firstMatch, what = "the Menu's tile of \(essay.title)"
+        if app.buttons["menu-more"].firstMatch.exists, !tile.exists { loadMoreArticles(in: list, file: file, line: line) }
+        bring(tile, what, in: list, file: file, line: line)
+        tap(tile, what, file: file, line: line)
+        pageShown(essay, file: file, line: line)
+    }
+
+    /// Opens the Menu and its site map, and returns the part of the screen that the map has.
+    @discardableResult
+    func openTheMenusMap(file: StaticString = #filePath, line: UInt = #line) -> CGRect {
+        let list = openMenu(file: file, line: line), map = app.buttons["menu-map"].firstMatch
+        bring(map, "Full site map in the Menu", in: list, file: file, line: line)
+        tap(map, "Full site map in the Menu", file: file, line: line)
+        appears(app.buttons["menu-articles"].firstMatch, "the site map, with its way back", file: file, line: line)
+        return list
+    }
+
+    func closeMenu(file: StaticString = #filePath, line: UInt = #line) {
+        tap(inFront(buttons("Close")), "Close in the Menu", file: file, line: line)
+        goes(app.buttons["tile-1"].firstMatch, "the Menu, after Close", file: file, line: line)
+    }
+
     /// Any article of the list: one far up may have been put away as the list scrolled.
     var menuIsUp: Bool { app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tile-'")).firstMatch.exists }
 
@@ -210,6 +279,73 @@ extension FingerCase {
         typeWords(word, into: field, "the search field", file: file, line: line)
         return field
     }
+
+    /// The word is searched for with the keyboard's Search key, which puts the keyboard away.
+    @discardableResult
+    func searchInFull(for word: String, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
+        let field = search(for: word, file: file, line: line)
+        pressSearchKey(file: file, line: line)
+        goes(app.keyboards.firstMatch, "the keyboard, after its Search key", file: file, line: line)
+        return field
+    }
+
+    /// Clear, then another word on the keyboard: the field holds that word and nothing of the last one.
+    func searchAgain(for word: String, file: StaticString = #filePath, line: UInt = #line) {
+        let field = inFront(app.textFields.matching(identifier: "search-field"))
+        tap(inFront(buttons("Clear")), "Clear", file: file, line: line)
+        typeWords(word, into: field, "the search field", file: file, line: line)
+        until("the field holds '\(word)' alone after Clear, it holds '\(field.value as? String ?? "")'", within: 4, file: file, line: line) { field.value as? String == word }
+    }
+
+    /// The part of the screen that Search's list has: under its field, over the keyboard.
+    var searchList: CGRect {
+        let field = inFront(app.textFields.matching(identifier: "search-field")).frame, keys = app.keyboards.firstMatch
+        let list = app.scrollViews.containing(NSPredicate(format: "identifier IN {'search-group', 'search-row', 'search-section'}")).firstMatch
+        let f = list.exists ? list.frame.intersection(window) : window, top = max(f.minY, field.maxY)
+        return CGRect(x: f.minX, y: top, width: f.width, height: max(1, (keys.exists ? min(keys.frame.minY, f.maxY) : f.maxY) - top))
+    }
+
+    /// The rows of a search by their kind: "search-group" is an article, "search-section" a part of one, "search-row" a sentence.
+    func found(_ kind: String, _ words: String = "") -> XCUIElement {
+        let all = app.buttons.matching(identifier: kind)
+        return (words.isEmpty ? all : all.matching(NSPredicate(format: "label CONTAINS[c] %@", words))).firstMatch
+    }
+
+    static let nothingFound = "Nothing on Artificial Minds has this word."
+
+    func closeSearch(file: StaticString = #filePath, line: UInt = #line) {
+        tap(inFront(buttons("Done")), "Done in Search", file: file, line: line)
+        goes(app.textFields["search-field"].firstMatch, "Search, after Done", file: file, line: line)
+    }
+
+    /// Opens the first picture of the collection that stands in sight, or the first after so many flicks: its tile, and its own frame
+    /// in the viewer. The app must be started with `namedPictures`.
+    func openAPicture(file: StaticString = #filePath, line: UInt = #line) -> (tile: Seen, picture: XCUIElement, frame: CGRect)? {
+        goTo("Gallery", file: file, line: line)
+        guard let first = bringFirst("gallery-loaded-", "a picture of the collection", file: file, line: line) else { return nil }
+        settledLook(readable, most: 2)
+        tap(app.buttons[first.id].firstMatch, "the picture \(first.label)", file: file, line: line)
+        appears(any("viewer-title"), "the picture's name", file: file, line: line)
+        atRest(any("viewer-close"))
+        let picture = any("viewer-picture-" + first.id.dropFirst("gallery-loaded-".count))
+        return (first, picture, atRest(picture))
+    }
+
+    /// "7 of 99" under the picture, and the 7 in it.
+    var pictureCount: XCUIElement { app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES %@", "^[0-9]+,? +of [0-9]+$")).firstMatch }
+    func placeInCollection() -> Int { let c = pictureCount; return c.exists ? Int(c.label.prefix { $0.isNumber }) ?? 0 : 0 }
+
+    /// The name of the picture on show, without its quotation marks.
+    var pictureName: String { any("viewer-title").label.trimmingCharacters(in: CharacterSet(charactersIn: "\u{201C}\u{201D}")) }
+
+    func closeThePicture(file: StaticString = #filePath, line: UInt = #line) {
+        let close = any("viewer-close")
+        tap(close, "Close", file: file, line: line)
+        goes(close, "the picture, after Close", file: file, line: line)
+    }
+
+    /// The arrow to the picture beside this one.
+    func arrow(_ way: String) -> XCUIElement { app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", way + " picture")).firstMatch }
 
     /// The switch that gives each picture of the collection its own name once it is drawn: "gallery-loaded-" and its id.
     static let namedPictures = "-uiTestingGalleryDecode"

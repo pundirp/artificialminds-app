@@ -1,64 +1,41 @@
 import XCTest
 
-final class GalleryTests: FingerCase {
     /// A tap on a picture of the collection opens that picture, a swipe shows the next one with its own name, and Close
     /// goes back to the collection.
     func testAPictureOpensAndASwipeShowsTheNext() {
         launch(.fresh, [Self.namedPictures])
-        goTo("Gallery")
-        guard let first = bringFirst("gallery-loaded-", "a picture of the collection") else { return }
-        settledLook(readable, most: 2)
-        tap(app.buttons[first.id].firstMatch, "the picture \(first.label)")
-        let title = any("viewer-title"), close = any("viewer-close")
-        appears(title, "the picture's name")
-        atRest(close)
-        XCTAssertTrue(title.label.contains(first.label), "the picture tapped is the one that opens: \(first.label), not \(title.label)")
+        guard let (first, _, frame) = openAPicture() else { return }
+        XCTAssertEqual(pictureName, first.label, "the picture tapped is the one that opens")
         let number = placeInCollection()
         // The whole collection has 99 pictures, and the last one has no next.
-        let id = String(first.id.dropFirst("gallery-loaded-".count))
-        let picture = any("viewer-picture-" + id), frame = atRest(picture)
         XCTAssertEqual(frame.midX, window.midX, accuracy: 4, "the picture stands in the middle")
         swipe(toNext: true, across: frame)
         until("a swipe goes on by one picture, from \(number)") { placeInCollection() == number + 1 }
-        let name = title.label.trimmingCharacters(in: CharacterSet(charactersIn: "\u{201C}\u{201D}"))
+        let name = pictureName
         XCTAssertNotEqual(name, first.label, "the next picture has its own name")
         let next = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'viewer-picture-' AND label == %@", name)).firstMatch
         appears(next, "the next picture, \(name)")
         XCTAssertEqual(atRest(next).midX, window.midX, accuracy: 4, "the next picture stands in the middle")
-        tap(close, "Close")
-        goes(close, "the picture, after Close")
+        closeThePicture()
         until("the collection is back") { !picturesInSight().isEmpty }
     }
 
-    /// Two fingers that move apart on a picture make it larger, and moved together they bring the whole picture back.
+    /// Two fingers that move apart on a picture make it larger, and moved together they bring the whole picture back. A pull down
+    /// on the whole picture puts it away.
     func testAPinchMakesThePictureLarger() {
         launch(.fresh, [Self.namedPictures])
-        goTo("Gallery")
-        guard let first = bringFirst("gallery-loaded-", "a picture of the collection") else { return }
-        settledLook(readable, most: 2)
-        tap(app.buttons[first.id].firstMatch, "the picture \(first.label)")
-        appears(any("viewer-title"), "the picture's name")
-        let picture = any("viewer-picture-" + first.id.dropFirst("gallery-loaded-".count)), whole = atRest(picture)
+        guard let (_, picture, whole) = openAPicture() else { return }
         pinch(picture, by: 6)                // the tool's shorter spreads do not reach an iPad's recogniser
         let large = atRest(picture)
         say("the picture is \(Int(whole.width)) wide, and \(Int(large.width)) after the pinch")
         XCTAssertGreaterThan(large.width, whole.width * 1.3, "two fingers that move apart make the picture larger")
         pinch(picture, by: 0.2)
         XCTAssertEqual(atRest(picture).width, whole.width, accuracy: 2, "two fingers that move together bring the whole picture back")
+        pullDown(picture)
+        goes(any("viewer-close"), "the picture, after a pull down")
     }
 
     // MARK: The line with its grip
-
-    /// Opens the first picture of the collection that stands in sight: its tile, and its own frame in the viewer.
-    private func openAPicture() -> (tile: Seen, picture: XCUIElement, frame: CGRect)? {
-        goTo("Gallery")
-        guard let first = bringFirst("gallery-loaded-", "a picture of the collection") else { return nil }
-        settledLook(readable, most: 2)
-        tap(app.buttons[first.id].firstMatch, "the picture \(first.label)")
-        appears(any("viewer-title"), "the picture's name")
-        let picture = any("viewer-picture-" + first.id.dropFirst("gallery-loaded-".count))
-        return (first, picture, atRest(picture))
-    }
 
     /// The middle of the grip in a picture of the screen, while it is held: the one black pill on the line.
     private func heldGrip(on line: CGRect, in shot: UIImage) -> CGFloat? {
@@ -134,7 +111,7 @@ final class GalleryTests: FingerCase {
         let name = any("viewer-title").label
         XCTAssertNotEqual(name, title, "another picture has another name")
         let value = any("viewer-line").value as? String ?? ""
-        XCTAssertEqual(value, "Picture \(goal) of 99, " + name.trimmingCharacters(in: CharacterSet(charactersIn: "\u{201C}\u{201D}")), "what VoiceOver reads on the line")
+        XCTAssertEqual(value, "Picture \(goal) of 99, " + pictureName, "what VoiceOver reads on the line")
         settledLook(window, most: 2)
         let rest = XCUIScreen.main.screenshot().image
         XCTAssertNil(heldGrip(on: line, in: rest), "the grip is white again")
@@ -150,7 +127,8 @@ final class GalleryTests: FingerCase {
         until("a swipe goes back by one") { placeInCollection() == 20 }
     }
 
-    /// A drag that the system takes away changes nothing: the grip goes back to the picture on show.
+    /// A drag that the system takes away changes nothing: the grip goes back to the picture on show. When a phone is turned while
+    /// a finger holds the grip, the number under the picture is there again afterwards.
     func testADragTakenAwayChangesNothing() {
         for still in [false, true] {
             launch(.fresh, [Self.namedPictures, "-uiTestingForce", "LINECANCEL"] + (still ? ["-uiTestingReduceMotion"] : []))
@@ -168,23 +146,15 @@ final class GalleryTests: FingerCase {
             let picture = frame.divided(atDistance: frame.height * 0.6, from: .minYEdge).slice
             for shot in film { XCTAssertLessThan(look(picture, in: shot).differs(from: look(picture, in: film[0])), Self.sameLook, "the large picture stays") }
         }
-    }
-
-    /// A phone is turned while a finger holds the grip: the number under the picture is there again afterwards.
-    func testATurnDuringADragKeepsTheNumber() {
-        launch(.fresh, [Self.namedPictures, "-uiTestingForce", "LINETURN"])
-        guard let _ = openAPicture() else { return }
-        let grip = gripLine(), n = placeInCollection()
-        XCTAssertGreaterThan(window.height, window.width, "the phone stands upright")
-        dragGrip(grip, from: n, to: 40, speed: 600, hold: 5)
-        until("the window has turned") { knownWindow = nil; return window.width > window.height }
-        let number = app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES %@", "^[0-9]+,? +of [0-9]+$")).firstMatch
-        appears(number, "the number under the picture shows again")
-        // An unseen number can still have its place for the tool, so the screen is asked.
-        let ink = upright(atRest(number).integral).ink
-        say("ink where the number stands: \(ink)")
-        XCTAssertGreaterThan(ink, 0.05, "the number under the picture shows again")
-        say("after the turn: picture \(placeInCollection()), it was \(n)")
+        if !isPad {
+            launch(.fresh, [Self.namedPictures, "-uiTestingForce", "LINETURN"])
+            guard let _ = openAPicture() else { return }
+            dragGrip(gripLine(), from: placeInCollection(), to: 40, speed: 600, hold: 5)
+            until("the window has turned") { knownWindow = nil; return window.width > window.height }
+            appears(pictureCount, "the number under the picture shows again")
+            // An unseen number can still have its place for the tool, so the screen is asked.
+            XCTAssertGreaterThan(upright(atRest(pictureCount).integral).ink, 0.05, "the number under the picture is drawn again")
+        }
     }
 
     /// Zoomed out on purpose, the picture shows for a moment where the reader was looking: four corners. With Reduce Motion none.
@@ -264,9 +234,8 @@ final class GalleryTests: FingerCase {
             sleep(4)                         // ten times as slow, the picture is three seconds on its way, and the line comes after it
             pressLine(gripLine(), at: 50)
             until("a press on the line goes to picture 50") { placeInCollection() == 50 }
-            let name = any("viewer-title").label.trimmingCharacters(in: CharacterSet(charactersIn: "\u{201C}\u{201D}"))
-            tap(close, "Close")
-            goes(close, "picture 50, after Close")
+            let name = pictureName
+            closeThePicture()
             let other = buttons(name).firstMatch, there = atRest(other), last = says50(trace)
             XCTAssertTrue(isInReach(other), "the thumbnail of picture 50 is in sight")
             XCTAssertTrue(last.map { same($0, there) } ?? false, "picture 50 went into its own thumbnail \(there): \(String(describing: last))")
@@ -280,14 +249,8 @@ final class GalleryTests: FingerCase {
         return NSCoder.cgRect(for: "{{" + to.components(separatedBy: "}}")[0] + "}}")
     }
 
-    /// "7" of "7 of 99" under the picture.
-    private func placeInCollection() -> Int {
-        let place = app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES %@", "^[0-9]+,? +of [0-9]+$")).firstMatch
-        return place.exists ? Int(place.label.prefix { $0.isNumber }) ?? 0 : 0
-    }
-
     /// A turn of the device, and the turn back, keep the pictures that were in sight on the screen: a third of them at
-    /// least, since an iPad on its side shows about half as many.
+    /// least, since an iPad on its side shows about half as many. So does a turn while a picture is open.
     func testATurnKeepsThePicturesInSight() {
         launch(.fresh, [Self.namedPictures])
         goTo("Gallery")
@@ -306,5 +269,12 @@ final class GalleryTests: FingerCase {
             }
             say("\(name): \(before.count) pictures before, \(before.intersection(now).count) of them in sight")
         }
+        // The same with a picture open: when it closes, its own thumbnail is in sight.
+        guard let tile = bringFirst("gallery-loaded-", "a picture of the collection") else { return }
+        tap(app.buttons[tile.id].firstMatch, "the picture \(tile.label)")
+        appears(any("viewer-title"), "the picture's name")
+        turn(.landscapeLeft)
+        closeThePicture()
+        until("the thumbnail of \(tile.label) is in sight after a turn over its picture") { isInReach(app.buttons[tile.id].firstMatch) }
     }
 }
