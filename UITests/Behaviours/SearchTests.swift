@@ -116,7 +116,7 @@ final class SearchTests: FingerCase {
         launch()
         let field = search(for: "slow outer loop"), caption = found("search-row", "slow outer loop")
         appears(caption, "the caption of a figure")
-        follow(caption, "the caption of a figure")
+        tap(caption, "the caption of a figure, with the keyboard up")
         articleShown("the article of the figure")
         for wait in [1, 6] as [UInt32] {     // the page's pictures come in meanwhile, and must not push it away
             sleep(wait)

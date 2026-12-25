@@ -964,8 +964,7 @@
    "kind": "screen",
    "tests": [
     "ReadingTests/testEssaysHoldInTheApp"
-   ],
-   "pictures": false
+   ]
   },
   {
    "id": "other-pages-hold-in-the-app",
@@ -1191,7 +1190,8 @@
    "kind": "screen",
    "tests": [
     "GoingBackTests/testAFingerFromTheEdgeGoesOnePageBack"
-   ]
+   ],
+   "pictures": false
   },
   {
    "id": "edge-drags-stay-with-the-page",
@@ -1383,7 +1383,8 @@
    "kind": "screen",
    "tests": [
     "MenuTests/testTheRowsAreThoseOfThePageUnderTheMenu"
-   ]
+   ],
+   "pictures": false
   },
   {
    "id": "menu-top-and-contents",
@@ -1641,7 +1642,8 @@
    "kind": "screen",
    "tests": [
     "SettingsTests/testBackFromAPageReturnsToItsRow"
-   ]
+   ],
+   "pictures": false
   },
   {
    "id": "settings-scroll-sets-nothing",
@@ -1770,7 +1772,8 @@
    "kind": "screen",
    "tests": [
     "ComingBackTests/testAScreenLeftOpenComesBack"
-   ]
+   ],
+   "pictures": false
   },
   {
    "id": "offline-notice",
@@ -1864,7 +1867,8 @@
    "kind": "screen",
    "tests": [
     "ConnectionTests/testAPageThatNeverDrawsEndsOnTryAgain"
-   ]
+   ],
+   "pictures": false
   },
   {
    "id": "page-process-ends",
@@ -1961,7 +1965,8 @@
    "kind": "screen",
    "tests": [
     "FollowTheSiteTests/testTheAppFollowsTheSite"
-   ]
+   ],
+   "pictures": false
   },
   {
    "id": "copy-link-says-so",
@@ -2062,7 +2067,8 @@
    "kind": "screen",
    "tests": [
     "LargestTextTests/testWhatOpensOverATabFitsAtTheLargestText"
-   ]
+   ],
+   "pictures": false
   },
   {
    "id": "menu-largest-text",

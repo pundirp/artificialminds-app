@@ -8,7 +8,7 @@
     { "id": "largest-text-fits-over-a-tab",
       "says": "The same holds for an open card, Search with the keyboard up, Contents and the share panel.",
       "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/LargestTextTests/testWhatOpensOverATabFitsAtTheLargestText", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/LargestTextTests/testWhatOpensOverATabFitsAtTheLargestText", "places": ["iPhone SE", "iPad Pro 13-inch"], "pictures": false} ] },
     { "id": "menu-largest-text",
       "says": "At the largest text the Menu shows four articles, and its rows hold their words whole.",
       "tests": [

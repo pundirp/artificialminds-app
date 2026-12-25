@@ -83,6 +83,8 @@ final class HomeTests: FingerCase {
             tap(card, "the card of \(essay.title), low on the screen")
             let read = readOfCard(essay), title = app.buttons["Read"].firstMatch
             appears(read, "the open card's Read")
+            // The list goes on by itself until the card is in sight.
+            until("the card is in sight, Read stands at \(read.frame)", within: 4) { read.frame.maxY <= room.maxY + 1 }
             let r = atRest(read), t = atRest(title)
             say("\(essay.title): title \(t), Read \(r) in \(room)")
             XCTAssertLessThanOrEqual(r.maxY, room.maxY + 1, "\(essay.title): Read stands over the tab bar")

@@ -294,7 +294,7 @@ final class MenuTests: FingerCase {
 
         typeWords("fold", into: field, "the Menu's search field")
         let map = app.buttons["menu-map"].firstMatch
-        bring(map, "Full site map, under the finds")
+        bring(map, "Full site map, under the finds", in: app.scrollViews.containing(.button, identifier: "menu-map").firstMatch.frame.intersection(window))
         tap(map, "Full site map, under the finds")
         appears(app.buttons["menu-articles"].firstMatch, "the whole site map")
         XCTAssertTrue(["", field.placeholderValue].contains(field.value as? String ?? ""), "the site map clears the word: \(field.value as? String ?? "")")

@@ -29,7 +29,7 @@
     { "id": "page-never-draws",
       "says": "A page that never draws gets a push and ends on Try again within a minute.",
       "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ConnectionTests/testAPageThatNeverDrawsEndsOnTryAgain", "places": ["iPhone SE"]} ] },
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ConnectionTests/testAPageThatNeverDrawsEndsOnTryAgain", "places": ["iPhone SE"], "pictures": false} ] },
     { "id": "page-process-ends",
       "says": "When the system ends the page's process the page comes back, and one step back leaves it.",
       "tests": [
