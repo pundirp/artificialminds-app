@@ -23,6 +23,7 @@ The whole site, as GitHub runs it (.github/workflows/site.yml):
 What is tested stands in Tests/tree/site/, one file for each area. Python 3 standard library only.
 """
 import argparse
+import filecmp
 import glob
 import json
 import os
@@ -134,9 +135,8 @@ def build(base, overlay, deleted, to):
         twin = next((x for x in there if x.lower() == f.lower() and x != f), None)
         if twin:
             raise Stop(f"the changed file {f} differs from {twin} in its capitals alone")
-        with open(new, "rb") as a:
-            if f in there and a.read() == open(old, "rb").read():
-                continue
+        if f in there and filecmp.cmp(new, old, shallow=False):
+            continue
         changed += 1
         os.makedirs(os.path.dirname(old), exist_ok=True)
         shutil.copyfile(new, old)

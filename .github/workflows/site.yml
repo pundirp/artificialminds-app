@@ -66,13 +66,14 @@ jobs:
           ALWAYS: ${{ github.event_name != 'schedule' && '--always' || '' }}
           NOW: ${{ hashFiles('Tests/site/**', 'Tests/pages/lib/**', 'Tests/pages/package-lock.json') }}
         run: |
+          python3 Tests/site/test_own.py
           python3 Tests/site/test.py tree
           git clone -q --filter=blob:none --no-checkout "$SITE" clone
           if [ "$GITHUB_EVENT_NAME" = push ]; then COMMIT=$(tr -d '[:space:]' < Tests/site/pinned.txt); fi
           python3 Tests/site/test.py look --repo clone --state state.json --commit "$COMMIT" --tests "$NOW" --read "$READ" $ALWAYS >> "$GITHUB_OUTPUT"
 
   browser:
-    name: ${{ matrix.engines }} ${{ matrix.part }}
+    name: ${{ matrix.browser }} ${{ matrix.part }}
     needs: look
     if: ${{ needs.look.outputs.go == 'true' }}
     runs-on: ubuntu-24.04
@@ -81,11 +82,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { engines: webkit, part: 1/2 }
-          - { engines: webkit, part: 2/2 }
-          - { engines: chromium, part: 1/2 }
-          - { engines: chromium, part: 2/2 }
-          - { engines: 'files,firefox', part: 1/1 }
+          - { browser: webkit, engines: webkit, part: 1/2 }
+          - { browser: webkit, engines: webkit, part: 2/2 }
+          - { browser: chromium, engines: chromium, part: 1/2 }
+          - { browser: chromium, engines: chromium, part: 2/2 }
+          - { browser: firefox, engines: 'files,firefox', part: 1/1 }
     steps:
       - uses: actions/checkout@v7
       - name: The website as published, and as it was
@@ -108,7 +109,7 @@ jobs:
         uses: actions/cache@v5
         with:
           path: ~/.cache/ms-playwright
-          key: ${{ matrix.engines }}-site-ubuntu-24.04-${{ hashFiles('Tests/pages/package-lock.json') }}
+          key: ${{ matrix.browser }}-site-ubuntu-24.04-${{ hashFiles('Tests/pages/package-lock.json') }}
       - name: Playwright
         working-directory: Tests/pages
         run: npm ci --ignore-scripts --no-audit --no-fund
@@ -116,12 +117,12 @@ jobs:
         working-directory: Tests/pages
         timeout-minutes: 11
         env:
-          ENGINES: ${{ matrix.engines }}
+          BROWSER: ${{ matrix.browser }}
         # The package servers hang now and then (15 minutes in run 51388254171). This step tests nothing, so it may be asked again.
         run: |
-          npx playwright install "${ENGINES#files,}"
+          npx playwright install "$BROWSER"
           for try in 1 2 3; do
-            if timeout -k 5 160 npx playwright install-deps "${ENGINES#files,}" > /tmp/deps.txt 2>&1; then exit 0; fi
+            if timeout -k 5 160 npx playwright install-deps "$BROWSER" > /tmp/deps.txt 2>&1; then exit 0; fi
             echo "::notice::the system libraries did not come, try $try of 3"; sudo pkill apt-get || true; sleep 5
           done
           tail -20 /tmp/deps.txt; exit 1

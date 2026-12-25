@@ -55,7 +55,7 @@
 
   // Every piece of text that has shown so far, whatever brought it out, and at the end those of the page that never did. A drawing's
   // spare set of letters, words for a screen reader alone and one point high boxes are no part of it.
-  const SPARED = '#am-mini,#site-menu,#site-menu-all,#share-panel,.sp-endmail,.skip,.nojs,.scroll-note,.scroll-cue';      // walked on three pages, for a reader without scripts, or judged with the layout
+  const SPARED = '#am-mini,#site-menu,#site-menu-all,#share-panel,.sp-endmail,.skip,.nojs,.scroll-note,.scroll-cue,.apx2-gone';      // walked on three pages, for a reader without scripts, or judged with the layout
   const met = new Set(), letters = (x) => x.replace(/[\s\u00a0\u00ad\u200b]+/g, '');
   const unmet = (list) => {
     const had = new Set(list), out = new Map(), walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -95,6 +95,8 @@
       const s = getComputedStyle(e);
       if (s.display === 'none' || +s.opacity < .04 || s.contentVisibility === 'hidden') return;
       if (e.checkVisibility && s.display !== 'contents' && !e.checkVisibility()) return;
+      if (/hidden|clip/.test(s.overflowY) && s.position !== 'absolute' && e.getBoundingClientRect().height < .5) return;                                  // folded shut
+      if (s.backfaceVisibility === 'hidden' && e.getAttribute('aria-hidden') === 'true') return;                 // the back of a card that was not turned
       const seen = s.visibility === 'visible', t = tag(e), inline = INLINE.test(s.display) && run && !e.matches('button,input,select,textarea,img,canvas,[role=button],[role=slider]');
       let line = run;
       const flush = (l) => { const w = squash(l.words.join('')); if (w) out.push([l.place, l.heard ? 'heard' : 'text', short(w), [...l.looks].join(' | ')]); l.words = []; l.looks = new Set(); };

@@ -25,7 +25,10 @@
     if (!e.checkVisibility() || style(e).visibility !== 'visible' || clear(e) < .15) continue;
     // One point wide for a screen reader's ear alone: by design.
     let ear = false; for (let p = e; p && p !== document.body; p = p.parentElement) { const s = style(p); if (/rect\(0|rect\(1px|inset\(50/.test(s.clip + s.clipPath) || (s.overflowX !== 'visible' && s.position === 'absolute' && (p.offsetWidth <= 1 || p.offsetHeight <= 1))) { ear = true; break; } }
-    if (ear || e.closest('[aria-hidden=true]') && e.closest('[inert]')) continue;
+    if (ear || e.closest('.skip')) continue;
+    // Folded shut, or the back of a card: the walk opens and turns them.
+    let shut = false; for (let p = e; p && p !== document.body && !shut; p = p.parentElement) { const s = style(p); shut = /hidden|clip/.test(s.overflowY) && p.getBoundingClientRect().height < .5 || s.backfaceVisibility === 'hidden' && p.getAttribute('aria-hidden') === 'true' || p.inert; }
+    if (shut) continue;
     if (parseFloat(style(e).fontSize) < 6 && !e.ownerSVGElement) { add('is smaller than six points', e, count, words); continue; }
     // (WebKit gives the lines of an upright text in a drawing in the wrong place, so a drawing's words are taken as one box.)
     range.selectNodeContents(n);

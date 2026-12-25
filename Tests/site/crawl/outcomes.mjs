@@ -66,4 +66,4 @@ test('site-landings', { pages: (s) => [...new Set([...addresses(s).keys(), GALLE
   }
   if (t.page === GALLERY) { const l = await go('no-such-picture', true); if (l.picture || l.opens) await fault('no-such-picture', `opens ${l.picture || l.opens}, and there is no such picture`); }
 });
-const MADE = /^(search|from-menu|q=|wk-)/;           // a word for a script of the page and no place
+const MADE = /^(search|from-menu|q=|wk-|clip-box$)/;           // a word for a script of the page, or a box that a press alone opens

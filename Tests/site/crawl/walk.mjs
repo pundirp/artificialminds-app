@@ -1,6 +1,7 @@
 // Walks one page as a curious reader: finds everything that can be pressed, typed in, dragged or pointed at, acts on each,
 // and writes down what the page then shows (outcomes.mjs says what it is compared with).
 import { code } from '../lib/reader.mjs';
+import { words } from '../lib/site.mjs';
 import { hintsFor } from './pages.mjs';
 
 export const EYES = ['../crawl/clock.js', '../crawl/eyes.js', '../crawl/diff.js'].map(code).join('\n');
@@ -13,7 +14,7 @@ const loose = (l) => sum(l.map((x) => / (set|drawing:) /.test(x) ? x.replace(/-?
 export class Walk {
   constructor(t) {
     this.t = t; this.hints = hintsFor(t.page); this.acts = []; this.done = new Map(); this.paths = new Map();
-    this.info = new Map(); this.changed = new Map(); this.missed = new Map(); this.classes = new Map(); this.seenSigns = new Set(); this.closers = []; this.last = null; this.canvases = []; this.rules = []; this.fits = []; this.boxes = 0; this.met = new Set();
+    this.info = new Map(); this.changed = new Map(); this.missed = new Map(); this.classes = new Map(); this.seenSigns = new Set(); this.closers = []; this.last = null; this.canvases = []; this.rules = []; this.fits = []; this.boxes = 0; this.counts = new Map(); this.met = new Set();
   }
   get p() { return this.t.p; }
   in(f, a) { return this.p.evaluate(f, a); }
@@ -55,8 +56,7 @@ export class Walk {
     const limit = more.limit || (/^after /.test(what) ? 18 : 60);
     for (const [from, to] of this.hints.alike || []) lines = lines.map((l) => l.replace(from, to));
     if (lines.length > limit) lines = [...lines.slice(0, limit), `and ${lines.length - limit} more (${loose(lines.slice(limit))})`];
-    const n = this.acts.filter((a) => a.what === what).length;
-    if (n) what += ` (${n + 1})`;
+    const n = (this.counts.get(what) || 0) + 1; this.counts.set(what, n); if (n > 1) what += ` (${n})`;
     this.acts.push({ what, lines });
     if (process.env.SITE_SHOW) console.log(`${((Date.now() - (this.clock || Date.now())) / 1000).toFixed(2)} s ${what.slice(0, 150)}`);
     this.clock = Date.now();
@@ -381,8 +381,9 @@ export class Walk {
     await this.open({}); const own = this.p.viewportSize(), left = await this.in((l) => siteEyes.unmet(l), [...this.met]);
     if (!left.length) return [];
     for (const width of [375, 820, 1280]) { await this.p.setViewportSize({ width, height: own.height }); await this.in(() => siteClock.settle(600)); await this.in(() => { siteStep.look(); }); }
-    const still = new Set((await this.in((l) => siteEyes.unmet(l), [...this.met])).map((x) => x.where + x.words));
-    return left.filter((x) => still.has(x.where + x.words) ? x.letters >= 12 : x.prose && x.letters >= 60);
+    // What a script made and never showed is no part of the page's text. On a phone a label that only a pointer brings out is no loss.
+    const still = new Set((await this.in((l) => siteEyes.unmet(l), [...this.met])).map((x) => x.where + x.words)), flat = (s) => s.normalize('NFC').replace(/[^\p{L}\p{N}]+/gu, ''), file = flat(words(this.t.site.text(this.t.page)));
+    return left.filter((x) => (still.has(x.where + x.words) ? x.letters >= 12 && (x.prose || !this.t.touch) : x.prose && x.letters >= 60) && file.includes(flat(x.words)) && !this.hints.unmet?.test(x.where));
   }
   async result(unmet) {
     const names = [...this.info.keys()], acted = names.filter((x) => this.done.get(x)), not = names.filter((x) => !this.done.get(x)).map((x) => { const k = this.skipped(x); return { what: x, why: k ? k.why : this.missed.get(x) || 'it went out of sight before it could be used', known: !!k }; });
