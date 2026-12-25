@@ -39,6 +39,10 @@ jobs:
       matrix:
         row: [unit-logic, unit-search]   # a unit row that is missing here shows as "did not run" in the last job
     container: swift:6.4.3-noble
+    env:                             # the container's user does not own the copy, and git asks: the planted faults need it
+      GIT_CONFIG_COUNT: 1
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: '*'
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
