@@ -484,7 +484,7 @@
   },
   {
    "id": "home-card-opens-essay",
-   "name": "A card on Home opens in its place and its words open the essay",
+   "name": "A tap on a closed card opens it in its place and closes the open one, a tap on its words opens the essay, and a swipe back returns to the open card",
    "area": "Home",
    "levels": [
     "gate",
@@ -500,11 +500,10 @@
    ]
   },
   {
-   "id": "home-logo-from-anywhere",
-   "name": "The logo goes Home from the second article in one step, with every card closed",
+   "id": "home-any-part-of-the-card",
+   "name": "Any part of the open card opens its essay, its last line holds the date, the minutes and Read, and a finger that scrolls over it opens nothing",
    "area": "Home",
    "levels": [
-    "gate",
     "full"
    ],
    "devices": [
@@ -513,13 +512,106 @@
    ],
    "kind": "screen",
    "tests": [
-    "HomeTests/testTheLogoGoesHomeFromTheSecondArticleWithEveryCardClosed"
+    "HomeTests/testAnyPartOfTheOpenCardOpensTheEssay"
    ]
   },
   {
-   "id": "continue-reading-follows",
-   "name": "Home offers the essay last read, and a tap opens it where it was left, also when a picture stands at the top of the screen",
-   "area": "Continue reading and return to place",
+   "id": "home-low-card-in-sight",
+   "name": "A card that stands low on a phone opens whole and in sight",
+   "area": "Home",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE"
+   ],
+   "kind": "screen",
+   "tests": [
+    "HomeTests/testALowCardOpensWholeAndInSight"
+   ]
+  },
+  {
+   "id": "home-introduction",
+   "name": "A first visit has the introduction until it is closed, and every piece has its card and title",
+   "area": "Home",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "HomeTests/testAFirstVisitHasTheIntroductionUntilItIsClosed"
+   ]
+  },
+  {
+   "id": "home-turn-keeps-place",
+   "name": "Home stands where it was after a turn, and beside the list a newly chosen card starts at its top",
+   "area": "Home",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE"
+   ],
+   "kind": "screen",
+   "tests": [
+    "HomeTests/testHomeStandsWhereItWasAfterATurn"
+   ]
+  },
+  {
+   "id": "latest-every-month",
+   "name": "Latest lists every piece under its month, and a card fills its line and shows its drawing whole",
+   "area": "Latest",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "LatestTests/testEveryPieceStandsUnderItsMonth"
+   ]
+  },
+  {
+   "id": "latest-back-to-the-row",
+   "name": "Back from an essay returns to the same row of Latest, also after a turn on the way",
+   "area": "Latest",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "LatestTests/testBackReturnsToTheSameRow"
+   ]
+  },
+  {
+   "id": "latest-new-once",
+   "name": "A piece that came since the last visit says New, once",
+   "area": "Latest",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE"
+   ],
+   "kind": "screen",
+   "tests": [
+    "LatestTests/testAPieceThatCameSinceTheLastVisitSaysNewOnce"
+   ]
+  },
+  {
+   "id": "experiment-close-returns",
+   "name": "Close, and a swipe back, leave an experiment and return to its row in the list",
+   "area": "Experiments",
    "levels": [
     "gate",
     "full"
@@ -530,12 +622,286 @@
    ],
    "kind": "screen",
    "tests": [
-    "ContinueReadingTests/testHomeOffersTheEssayLastReadWhereItWasLeft"
+    "ExperimentsTests/testCloseReturnsToTheSameRow"
+   ]
+  },
+  {
+   "id": "experiment-row-after-a-turn",
+   "name": "After a turn over an experiment its card is in sight on the way back, by Close and by the essay",
+   "area": "Experiments",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ExperimentsTests/testTheRowIsInSightAfterATurn"
+   ]
+  },
+  {
+   "id": "mirror-search-typing",
+   "name": "The Mirror Search takes a typed line, File it can be reached over the keyboard, and the page goes on",
+   "area": "Experiments",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ExperimentsTests/testTheMirrorSearchTakesATypedLineAndFilesIt"
+   ]
+  },
+  {
+   "id": "light-begins-by-finger",
+   "name": "In Where the Light Begins a finger that scrolls answers nothing, and one that takes the marker or taps the column answers",
+   "area": "Experiments",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ExperimentsTests/testAScrollOverTheColumnAnswersNothing"
+   ]
+  },
+  {
+   "id": "stitched-movie-by-finger",
+   "name": "In The Stitched Movie a tap on the change finds it, one beside it does not, and the blank goes and comes back",
+   "area": "Experiments",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ExperimentsTests/testTheStitchedMovieAnswersATapOnTheChange"
+   ]
+  },
+  {
+   "id": "experiment-and-its-essay",
+   "name": "An essay leads to its experiment and From the essay leads back to the same essay, with no second copy",
+   "area": "Experiments",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ExperimentsTests/testAnEssayAndItsExperimentLeadToEachOther"
+   ]
+  },
+  {
+   "id": "gallery-open-and-swipe",
+   "name": "A tap opens the picture tapped, a swipe shows the next, and Close returns to the collection",
+   "area": "Gallery (Still Point)",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "GalleryTests/testAPictureOpensAndASwipeShowsTheNext"
+   ]
+  },
+  {
+   "id": "gallery-turn-keeps-place",
+   "name": "A turn keeps the pictures that were in sight, also when a picture was open",
+   "area": "Gallery (Still Point)",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "GalleryTests/testATurnKeepsThePicturesInSight"
+   ]
+  },
+  {
+   "id": "gallery-pinch-enlarges",
+   "name": "Two fingers make a picture larger and bring it back whole, and a pull down puts it away",
+   "area": "Gallery (Still Point)",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "GalleryTests/testAPinchMakesThePictureLarger"
+   ]
+  },
+  {
+   "id": "gallery-zoom-corners",
+   "name": "After a zoom out four corners show for a moment where the reader looked, and none with Reduce Motion",
+   "area": "Gallery (Still Point)",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "GalleryTests/testCornersShowTheLastZoomedArea"
+   ]
+  },
+  {
+   "id": "gallery-grip",
+   "name": "The grip of the line stays under the finger, and the viewer moves once when it lifts",
+   "area": "Gallery (Still Point)",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "GalleryTests/testTheGripGoesThroughTheCollection"
+   ]
+  },
+  {
+   "id": "gallery-drag-taken-away",
+   "name": "A drag of the grip that is taken away changes nothing, and a turn during it keeps the number",
+   "area": "Gallery (Still Point)",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "GalleryTests/testADragTakenAwayChangesNothing"
+   ]
+  },
+  {
+   "id": "gallery-opens-from-thumbnail",
+   "name": "A picture grows out of its own thumbnail and goes back into it, and with Reduce Motion nothing moves",
+   "area": "Gallery (Still Point)",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "GalleryTests/testAPictureOpensFromItsThumbnail"
+   ]
+  },
+  {
+   "id": "gallery-note-whole",
+   "name": "A picture's note opens whole over the arrows, nothing lies on the picture, and a picture with no note offers none",
+   "area": "Gallery (Still Point)",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ViewerTests/testTheNoteOpensWholeOverTheArrows"
+   ]
+  },
+  {
+   "id": "gallery-note-on-its-side",
+   "name": "With the device on its side the note can be read whole, at the usual and the largest text",
+   "area": "Gallery (Still Point)",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ViewerTests/testTheNoteOpensWholeOnItsSide"
+   ]
+  },
+  {
+   "id": "gallery-save",
+   "name": "Save to Photos says that it saved, asks before a second copy, and says so when it is refused",
+   "area": "Gallery (Still Point)",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ViewerTests/testSavingSaysWhatItDid"
+   ]
+  },
+  {
+   "id": "gallery-bad-picture",
+   "name": "A picture that cannot be read says so, and its neighbours still show",
+   "area": "Gallery (Still Point)",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ViewerTests/testAPictureThatCannotBeReadSaysSo"
+   ]
+  },
+  {
+   "id": "gallery-today",
+   "name": "Today's picture stands whole in the middle, and one quiet line opens and closes the introduction",
+   "area": "Gallery (Still Point)",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ViewerTests/testTodaysPictureAndTheIntroduction"
    ]
   },
   {
    "id": "read-to-the-end",
-   "name": "An essay opens from Latest and can be read to its end, with no empty screen on the way",
+   "name": "An essay can be read from its title to its end, with no empty screen on the way",
    "area": "Reading an article",
    "levels": [
     "gate",
@@ -548,23 +914,6 @@
    "kind": "screen",
    "tests": [
     "ReadingTests/testAnEssayCanBeReadToItsEnd"
-   ]
-  },
-  {
-   "id": "quit-and-come-back",
-   "name": "After a quit the app comes back to the same essay at the same place, in the text size the reader chose",
-   "area": "Continue reading and return to place",
-   "levels": [
-    "gate",
-    "full"
-   ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "ReadingTests/testAQuitKeepsThePlaceAndTheTextSize"
    ]
   },
   {
@@ -586,8 +935,8 @@
    "pictures": false
   },
   {
-   "id": "essays-begin-under-the-bar",
-   "name": "The first six essays begin under the reader's bar, with their titles in sight",
+   "id": "page-holds-still-elsewhere",
+   "name": "An essay at a kept place and after a jump, an experiment and the Gallery hold still too",
    "area": "Reading an article",
    "levels": [
     "full"
@@ -598,12 +947,12 @@
    ],
    "kind": "screen",
    "tests": [
-    "ReadingTests/testEssaysBeginUnderTheBar"
+    "ReadingTests/testOtherPagesHoldStillToo"
    ]
   },
   {
-   "id": "other-pages-begin-under-the-bar",
-   "name": "The other five essays and the privacy policy begin under the reader's bar, with their titles in sight",
+   "id": "essays-hold-in-the-app",
+   "name": "The first six essays open under the bar as their covers had them, whole at 100 and 135 percent, with none of the website's own bars",
    "area": "Reading an article",
    "levels": [
     "full"
@@ -614,7 +963,923 @@
    ],
    "kind": "screen",
    "tests": [
-    "ReadingTests/testTheOtherPagesBeginUnderTheBar"
+    "ReadingTests/testEssaysHoldInTheApp"
+   ],
+   "pictures": false
+  },
+  {
+   "id": "other-pages-hold-in-the-app",
+   "name": "So do the other five essays and the privacy policy",
+   "area": "Reading an article",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ReadingTests/testTheOtherPagesHoldInTheApp"
+   ]
+  },
+  {
+   "id": "experiments-hold-in-the-app",
+   "name": "So do the five experiments, and their pages reach the screen's foot",
+   "area": "Reading an article",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ReadingTests/testExperimentsHoldInTheApp"
+   ]
+  },
+  {
+   "id": "timeline-drawings",
+   "name": "The timeline of A Likely Story has its drawings",
+   "area": "Reading an article",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ReadingTests/testTheTimelineHasItsDrawings"
+   ]
+  },
+  {
+   "id": "reader-bar",
+   "name": "The bar goes away on reading on and comes back on a small pull, at the ends, after a turn and a jump, and a tap on the clock goes to the top",
+   "area": "Reading an article",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ReadingTests/testTheBarGoesOnReadingOnAndComesBack"
+   ]
+  },
+  {
+   "id": "essay-end-leads-on",
+   "name": "At an essay's end other essays, Load more, Share and the words that go Home each do their work",
+   "area": "Reading an article",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ReadingTests/testTheEndOfAnEssayLeadsOn"
+   ]
+  },
+  {
+   "id": "source-note",
+   "name": "A source opens as a note over the page, can always be closed, and its link leads on and back",
+   "area": "Reading an article",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ReadingTests/testASourceOpensAsANoteAndCloses"
+   ]
+  },
+  {
+   "id": "canon-book",
+   "name": "A Canon book opens over the shelf with the bar there, and Back returns to the shelf as it was",
+   "area": "Reading an article",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ReadingTests/testABookOpensOverTheShelfAndBackReturns"
+   ]
+  },
+  {
+   "id": "page-pink-past-the-ends",
+   "name": "The website's pink paper shows where a page is pulled past its ends, and nowhere else",
+   "area": "Reading an article",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "PageColoursTests/testAPullPastThePagesEndsShowsPink"
+   ]
+  },
+  {
+   "id": "page-selection-and-copy",
+   "name": "Selected words stand on pale red, and Copy reaches the page",
+   "area": "Reading an article",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "PageColoursTests/testSelectedWordsArePaleRedAndCopyReachesThePage"
+   ]
+  },
+  {
+   "id": "cover-is-the-page",
+   "name": "The cover shown while a page loads is that page's own top",
+   "area": "Reading an article",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ReadingTests/testACoverIsItsPagesOwnTop"
+   ]
+  },
+  {
+   "id": "home-logo-from-anywhere",
+   "name": "The logo goes Home from the second article in one step, with every card closed",
+   "area": "Going back and going Home",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "HomeTests/testTheLogoGoesHomeFromTheSecondArticleWithEveryCardClosed"
+   ]
+  },
+  {
+   "id": "home-logo-from-everywhere-else",
+   "name": "So it does from an experiment, a search result and About, and on Home it closes the open card",
+   "area": "Going back and going Home",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "HomeTests/testTheLogoGoesHomeFromEverywhereElse"
+   ],
+   "pictures": false
+  },
+  {
+   "id": "arrow-back",
+   "name": "The arrow in the bar goes back one page, and there is none where one page back is Home",
+   "area": "Going back and going Home",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "GoingBackTests/testTheArrowGoesBackOnePage"
+   ]
+  },
+  {
+   "id": "edge-swipe-back",
+   "name": "A finger from near the left edge goes one page back, from an article and from an experiment, and not with the share panel up",
+   "area": "Going back and going Home",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "GoingBackTests/testAFingerFromTheEdgeGoesOnePageBack"
+   ]
+  },
+  {
+   "id": "edge-drags-stay-with-the-page",
+   "name": "The page keeps every other drag that starts near its edge, also one over a wide drawing",
+   "area": "Going back and going Home",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "GoingBackTests/testThePageKeepsItsOwnDragsAtTheEdge"
+   ]
+  },
+  {
+   "id": "chosen-tab-to-the-top",
+   "name": "A tap on the tab that is chosen goes to the top of its list",
+   "area": "Going back and going Home",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "GoingBackTests/testATapOnTheChosenTabGoesToTheTop"
+   ]
+  },
+  {
+   "id": "contents-to-chapter",
+   "name": "A chapter chosen in Contents lands under the bar and is marked",
+   "area": "Contents",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ContentsTests/testAChapterLandsUnderTheBarAndIsMarked"
+   ]
+  },
+  {
+   "id": "contents-card-and-parts",
+   "name": "Contents has the article's card and all its parts in order, and each row leads to its place",
+   "area": "Contents",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ContentsTests/testContentsHoldsTheArticlesCardAndItsParts"
+   ]
+  },
+  {
+   "id": "contents-mark-follows",
+   "name": "Beside the page the mark in Contents follows it, also under a moving finger, and at the title nothing is marked",
+   "area": "Contents",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ContentsTests/testTheMarkFollowsThePage"
+   ]
+  },
+  {
+   "id": "contents-marked-row-in-sight",
+   "name": "Contents opens with its marked row in sight, at the largest text and after a turn",
+   "area": "Contents",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ContentsTests/testContentsOpensWithTheMarkedRowInSight"
+   ]
+  },
+  {
+   "id": "contents-scroll-opens-nothing",
+   "name": "A finger that scrolls over Contents opens nothing, and a tap opens the chapter",
+   "area": "Contents",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ContentsTests/testAFingerThatScrollsOverContentsOpensNothing"
+   ]
+  },
+  {
+   "id": "contents-row-stays-plain",
+   "name": "A finger that scrolls over a row of an article's own contents leaves no mark on it",
+   "area": "Contents",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ContentsTests/testAFingerThatScrollsOverARowLeavesNoMark"
+   ]
+  },
+  {
+   "id": "contents-column-closes",
+   "name": "Closing the iPad's column keeps the chapter, and the text stands in the middle with it and without it",
+   "area": "Contents",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ContentsTests/testClosingTheColumnKeepsTheChapter"
+   ]
+  },
+  {
+   "id": "menu-scroll-opens-nothing",
+   "name": "A tap on an article in the Menu opens it, and a finger that rests and scrolls or slides sideways opens nothing",
+   "area": "Menu",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "MenuTests/testAFingerThatRestsAndThenScrollsOpensNothing"
+   ]
+  },
+  {
+   "id": "menu-map-scroll-opens-nothing",
+   "name": "The same holds on the Menu's site map and on Search's rows, and a pull from the top closes the Menu",
+   "area": "Menu",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "MenuTests/testAFingerThatScrollsTheSiteMapOpensNothing"
+   ]
+  },
+  {
+   "id": "menu-actions-on-top",
+   "name": "The Menu's rows are those that apply to the page under it",
+   "area": "Menu",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "MenuTests/testTheRowsAreThoseOfThePageUnderTheMenu"
+   ]
+  },
+  {
+   "id": "menu-top-and-contents",
+   "name": "Top of page and Contents in the Menu lead there, from an essay and from the Gallery",
+   "area": "Menu",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "MenuTests/testTopOfPageAndContentsDoTheirWork"
+   ]
+  },
+  {
+   "id": "menu-load-more",
+   "name": "The Menu starts with full rows of articles, the open one marked among them, and Load more brings the rest",
+   "area": "Menu",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "MenuTests/testTheFirstViewHoldsFullRowsAndLoadMoreShowsTheRest"
+   ]
+  },
+  {
+   "id": "menu-typing",
+   "name": "Typing in the Menu finds articles and chapters, offers the full search where it finds none, and an empty field brings the rows back",
+   "area": "Menu",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "MenuTests/testTypingInTheMenuFindsArticlesAndChapters"
+   ]
+  },
+  {
+   "id": "menu-map-is-searchs-map",
+   "name": "The site map in the Menu is the one in Search, and its rows open their place",
+   "area": "Menu",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "MenuTests/testTheMenusSiteMapIsSearchs"
+   ]
+  },
+  {
+   "id": "search-result-and-back",
+   "name": "A search result opens at its own line, and a swipe back returns to the same results",
+   "area": "Search",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SearchTests/testAResultOpensAtItsLineAndComesBackToTheResults"
+   ]
+  },
+  {
+   "id": "search-map-rows-open",
+   "name": "Each kind of row on the map opens its place: an article, a chapter, an experiment, the Gallery",
+   "area": "Search",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SearchTests/testEachRowOfTheMapOpensItsPlace"
+   ]
+  },
+  {
+   "id": "search-finds-open",
+   "name": "Each kind of find opens its place: a figure's caption, a picture's, a sentence of Home and of the Gallery",
+   "area": "Search",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SearchTests/testEachKindOfFindOpensItsPlace"
+   ]
+  },
+  {
+   "id": "search-whole-map",
+   "name": "Before a word is typed Search shows the whole site map, and Clear or a word nobody wrote brings it back",
+   "area": "Search",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SearchTests/testTheWholeSiteMapBeforeTyping"
+   ]
+  },
+  {
+   "id": "search-typing-shrinks-the-map",
+   "name": "Typing shrinks the same rows, and the word stands on a pale band",
+   "area": "Search",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SearchTests/testTypingShrinksTheSameRows"
+   ]
+  },
+  {
+   "id": "search-new-word-from-the-top",
+   "name": "A new word after Clear stands alone in the field and starts folded at the first article",
+   "area": "Search",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SearchTests/testNewQueryStartsAtFirstArticle"
+   ]
+  },
+  {
+   "id": "search-reopened-as-it-was",
+   "name": "A search closed and opened again is as it was, and the Search key keeps what typing found",
+   "area": "Search",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SearchTests/testReopeningPreservesSubmittedAndUnsubmittedSearches"
+   ]
+  },
+  {
+   "id": "search-scroll-opens-nothing",
+   "name": "A finger that scrolls the results opens nothing, and Done and the field stay in reach",
+   "area": "Search",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SearchTests/testScrollingTheResultsOpensNothing"
+   ]
+  },
+  {
+   "id": "search-two-deep",
+   "name": "The Menu's search over an article opened from Search leaves the first search as it was",
+   "area": "Search",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SearchTests/testTheMenusSearchLeavesTheFirstSearchAsItWas"
+   ]
+  },
+  {
+   "id": "text-size-grows-lines",
+   "name": "A larger text size chosen in Settings makes the lines of the open article grow by as much",
+   "area": "Settings and text size",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SettingsTests/testALargerTextSizeMakesTheLinesOfTheOpenArticleGrow"
+   ]
+  },
+  {
+   "id": "settings-four-sizes",
+   "name": "Settings offers its four sizes at every system text size, and its sample grows with each",
+   "area": "Settings and text size",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SettingsTests/testTheFourSizesAtEverySystemText"
+   ]
+  },
+  {
+   "id": "settings-back-to-its-row",
+   "name": "Back from a page opened in Settings returns to Settings at its row",
+   "area": "Settings and text size",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SettingsTests/testBackFromAPageReturnsToItsRow"
+   ]
+  },
+  {
+   "id": "settings-scroll-sets-nothing",
+   "name": "A finger that scrolls Settings sets and opens nothing, under a clean title with Done in reach",
+   "area": "Settings and text size",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SettingsTests/testAFingerThatScrollsSettingsSetsNothing"
+   ]
+  },
+  {
+   "id": "settings-keep-and-remove",
+   "name": "Keep takes the Gallery's pictures, its sizes add up, Remove frees them, and nothing is offered once all is kept",
+   "area": "Settings and text size",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SettingsTests/testKeepTakesThePicturesAndRemoveFreesThem"
+   ]
+  },
+  {
+   "id": "continue-reading-follows",
+   "name": "Home offers the essay last read, and a tap opens it where it was left, also inside a picture",
+   "area": "Continue reading and return to place",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ContinueReadingTests/testHomeOffersTheEssayLastReadWhereItWasLeft"
+   ]
+  },
+  {
+   "id": "quit-and-come-back",
+   "name": "After a quit the app comes back to the same essay, line and text size",
+   "area": "Continue reading and return to place",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ReadingTests/testAQuitKeepsThePlaceAndTheTextSize"
+   ]
+  },
+  {
+   "id": "finished-essay-gives-way",
+   "name": "A finished essay gives way to the unfinished one before it, or to the next one not opened",
+   "area": "Continue reading and return to place",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ComingBackTests/testAFinishedEssayGivesWay"
+   ]
+  },
+  {
+   "id": "search-look-leaves-no-place",
+   "name": "A glance at a search result takes neither Home's strip nor the place in the article",
+   "area": "Continue reading and return to place",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SearchTests/testALookAtAResultLeavesNoPlaceInTheArticle"
+   ]
+  },
+  {
+   "id": "tabs-come-back",
+   "name": "After a quit each tab comes back where it was left, drawn at once",
+   "area": "Continue reading and return to place",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ComingBackTests/testATabComesBackWhereItWasLeft"
+   ]
+  },
+  {
+   "id": "open-screen-comes-back",
+   "name": "After a quit a picture or About that was open comes back, and one that was closed does not",
+   "area": "Continue reading and return to place",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ComingBackTests/testAScreenLeftOpenComesBack"
+   ]
+  },
+  {
+   "id": "offline-notice",
+   "name": "With no connection every tab says so, once, and the notice leads to Keep for offline",
+   "area": "First launch, loading and offline",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ConnectionTests/testTheOfflineNoticeLeadsToKeepForOffline"
+   ]
+  },
+  {
+   "id": "offline-comes-and-goes",
+   "name": "The notice comes when the site stops answering and goes when it answers again",
+   "area": "First launch, loading and offline",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ConnectionTests/testTheLineComesAndGoesWithTheSite"
+   ]
+  },
+  {
+   "id": "page-fails-says-so",
+   "name": "A page that does not load says so in sight, and Try again asks again",
+   "area": "First launch, loading and offline",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ConnectionTests/testAPageThatDoesNotLoadSaysSoAndTriesAgain"
+   ]
+  },
+  {
+   "id": "page-slow",
+   "name": "A slow page shows by itself, with a spinner in sight until then",
+   "area": "First launch, loading and offline",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ConnectionTests/testASlowPageShowsByItself"
+   ]
+  },
+  {
+   "id": "page-never-starts",
+   "name": "A page that never starts is asked for again, then moved to a second web view, and ends on Try again",
+   "area": "First launch, loading and offline",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ConnectionTests/testAPageThatNeverStartsIsAskedForAgain"
+   ]
+  },
+  {
+   "id": "page-never-draws",
+   "name": "A page that never draws gets a push and ends on Try again within a minute",
+   "area": "First launch, loading and offline",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ConnectionTests/testAPageThatNeverDrawsEndsOnTryAgain"
+   ]
+  },
+  {
+   "id": "page-process-ends",
+   "name": "When the system ends the page's process the page comes back, and one step back leaves it",
+   "area": "First launch, loading and offline",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ConnectionTests/testAPageComesBackWhenItsProcessEnds"
    ]
   },
   {
@@ -652,11 +1917,10 @@
    ]
   },
   {
-   "id": "contents-to-chapter",
-   "name": "A chapter chosen in Contents lands under the bar and is marked",
-   "area": "Contents",
+   "id": "address-starts-the-app",
+   "name": "An address from outside starts the app at its chapter, its picture or Home",
+   "area": "Links and addresses",
    "levels": [
-    "gate",
     "full"
    ],
    "devices": [
@@ -665,15 +1929,14 @@
    ],
    "kind": "screen",
    "tests": [
-    "ContentsTests/testAChapterLandsUnderTheBarAndIsMarked"
+    "LinksTests/testAnAddressStartsTheAppAtItsPlace"
    ]
   },
   {
-   "id": "contents-row-stays-plain",
-   "name": "A finger that scrolls over a row of an article's or an experiment's own contents leaves no mark on it",
-   "area": "Contents",
+   "id": "address-wins",
+   "name": "An address wins over whatever the app was bringing back",
+   "area": "Links and addresses",
    "levels": [
-    "gate",
     "full"
    ],
    "devices": [
@@ -682,12 +1945,27 @@
    ],
    "kind": "screen",
    "tests": [
-    "ContentsTests/testAFingerThatScrollsOverARowLeavesNoMark"
+    "LinksTests/testAnAddressWinsOverWhatIsComingBack"
+   ]
+  },
+  {
+   "id": "app-follows-the-site",
+   "name": "The app follows the website: new, changed and removed pieces arrive, and a bad file changes nothing",
+   "area": "Links and addresses",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE"
+   ],
+   "kind": "screen",
+   "tests": [
+    "FollowTheSiteTests/testTheAppFollowsTheSite"
    ]
   },
   {
    "id": "copy-link-says-so",
-   "name": "Share at an essay's end opens the choices, Copy link says so, and what it copied is the essay's address",
+   "name": "Share this article opens the choices, and Copy link copies the essay's address and says so",
    "area": "Share",
    "levels": [
     "gate",
@@ -704,162 +1982,9 @@
    "pictures": false
   },
   {
-   "id": "offline-notice",
-   "name": "With no connection every tab says so, and the notice leads to Keep for offline",
-   "area": "First launch, loading and offline",
-   "levels": [
-    "gate",
-    "full"
-   ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "ConnectionTests/testTheOfflineNoticeLeadsToKeepForOffline"
-   ]
-  },
-  {
-   "id": "page-fails-says-so",
-   "name": "A page that does not load says so, and Try again asks again",
-   "area": "First launch, loading and offline",
-   "levels": [
-    "gate",
-    "full"
-   ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "ConnectionTests/testAPageThatDoesNotLoadSaysSoAndTriesAgain"
-   ]
-  },
-  {
-   "id": "menu-opens-article",
-   "name": "An article in the Menu opens at a tap",
-   "area": "Menu",
-   "levels": [
-    "gate",
-    "full"
-   ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "MenuTests/testAnArticleInTheMenuOpens"
-   ]
-  },
-  {
-   "id": "menu-scroll-opens-nothing",
-   "name": "A finger that rests on an article in the Menu and then scrolls opens nothing",
-   "area": "Menu",
-   "levels": [
-    "gate",
-    "full"
-   ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "MenuTests/testAFingerThatRestsAndThenScrollsOpensNothing"
-   ]
-  },
-  {
-   "id": "menu-actions-on-top",
-   "name": "The Menu has its rows over the articles: Top of page and Contents where they apply, the site map, About and Settings",
-   "area": "Menu",
-   "levels": [
-    "gate",
-    "full"
-   ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "MenuTests/testTheActionsStandOverTheArticles"
-   ]
-  },
-  {
-   "id": "menu-load-more",
-   "name": "The Menu starts with full rows of articles and the open one among them, and Load more shows all twelve",
-   "area": "Menu",
-   "levels": [
-    "gate",
-    "full"
-   ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "MenuTests/testTheFirstViewHoldsFullRowsAndLoadMoreShowsTheRest"
-   ]
-  },
-  {
-   "id": "menu-top-and-contents",
-   "name": "Top of page and Contents in the Menu lead there from the middle of an essay",
-   "area": "Menu",
-   "levels": [
-    "gate",
-    "full"
-   ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "MenuTests/testTopOfPageAndContentsDoTheirWork"
-   ]
-  },
-  {
-   "id": "menu-top-far-down-alone",
-   "name": "Top of page is in the Menu more than one screen down an article or the Gallery, and nowhere else",
-   "area": "Menu",
-   "levels": [
-    "gate",
-    "full"
-   ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "MenuTests/testTopOfPageIsThereFarDownAlone"
-   ]
-  },
-  {
-   "id": "foot-words-go-home",
-   "name": "The words Artificial Minds at an essay's end stand beside Share this article and go Home",
-   "area": "Reading",
-   "levels": [
-    "gate",
-    "full"
-   ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "ReadingTests/testTheWordsAtTheFootGoHome"
-   ]
-  },
-  {
-   "id": "page-pink-past-the-ends",
-   "name": "The website's pink paper shows where a page is pulled past its ends, and nowhere else",
-   "area": "Reading",
+   "id": "share-panel-everywhere",
+   "name": "Share opens the same panel from an essay, a tab and an experiment, three ways close it, and More options is the system's sheet",
+   "area": "Share",
    "levels": [
     "full"
    ],
@@ -869,243 +1994,14 @@
    ],
    "kind": "screen",
    "tests": [
-    "PageColoursTests/testAPullPastThePagesEndsShowsPink"
-   ]
+    "ShareTests/testShareInTheBarOpensTheSamePanelEverywhere"
+   ],
+   "pictures": false
   },
   {
-   "id": "page-selection-and-copy",
-   "name": "Selected words stand on pale red, and Copy in the system's menu reaches the page",
-   "area": "Reading",
-   "levels": [
-    "full"
-   ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "PageColoursTests/testSelectedWordsArePaleRedAndCopyReachesThePage"
-   ]
-  },
-  {
-   "id": "menu-largest-text",
-   "name": "At the largest text the Menu shows four articles, and its rows hold their words whole",
-   "area": "Menu",
-   "levels": [
-    "full"
-   ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "MenuTests/testTheMenuAtTheLargestText"
-   ]
-  },
-  {
-   "id": "menu-typing",
-   "name": "While the reader types in the Menu it shows what the words find, and its rows come back with an empty field",
-   "area": "Menu",
-   "levels": [
-    "full"
-   ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "MenuTests/testTypingInTheMenuFindsArticlesAndChapters"
-   ]
-  },
-  {
-   "id": "search-result-and-back",
-   "name": "A search result opens at its line, and a swipe back returns to the same results",
-   "area": "Search",
-   "levels": [
-    "gate",
-    "full"
-   ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "SearchTests/testAResultOpensAtItsLineAndComesBackToTheResults"
-   ]
-  },
-  {
-   "id": "sheets-fill-after-a-turn",
-   "name": "After typing and a turn of the device, Search and the Menu fill their sheets to the foot",
-   "area": "Search",
-   "levels": [
-    "gate",
-    "full"
-   ],
-   "devices": [
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn"
-   ]
-  },
-  {
-   "id": "search-look-leaves-no-place",
-   "name": "A search result looked at for a moment leaves no reading place: the article later opens at its title",
-   "area": "Continue reading and return to place",
-   "levels": [
-    "gate",
-    "full"
-   ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "SearchTests/testALookAtAResultLeavesNoPlaceInTheArticle"
-   ]
-  },
-  {
-   "id": "search-says-the-count",
-   "name": "Search says how many results it found, for VoiceOver, and says so when it found nothing",
-   "area": "Search",
-   "levels": [
-    "full"
-   ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "SpokenTests/testSearchSaysHowManyResultsItFound"
-   ]
-  },
-  {
-   "id": "menu-search-says-the-count",
-   "name": "The Menu's search over an article that was opened from Search says its own count, for VoiceOver",
-   "area": "Search",
-   "levels": [
-    "full"
-   ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "SpokenTests/testTheMenusSearchOverAResultSaysItsCount"
-   ]
-  },
-  {
-   "id": "gallery-open-and-swipe",
-   "name": "A picture of the Gallery opens and a swipe shows the next",
-   "area": "Gallery (Still Point)",
-   "levels": [
-    "gate",
-    "full"
-   ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "GalleryTests/testAPictureOpensAndASwipeShowsTheNext"
-   ]
-  },
-  {
-   "id": "gallery-pinch-enlarges",
-   "name": "Two fingers make a picture of the Gallery larger, and small again",
-   "area": "Gallery (Still Point)",
-   "levels": [
-    "gate",
-    "full"
-   ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "GalleryTests/testAPinchMakesThePictureLarger"
-   ]
-  },
-  {
-   "id": "gallery-grip",
-   "name": "The grip of the picture viewer's line stays under the finger, and the viewer moves once when it lifts",
-   "area": "Gallery (Still Point)",
-   "levels": [
-    "gate",
-    "full"
-   ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "GalleryTests/testTheGripGoesThroughTheCollection"
-   ]
-  },
-  {
-   "id": "gallery-opens-from-thumbnail",
-   "name": "A picture opens from its own thumbnail and goes back into it, and with Reduce Motion nothing moves",
-   "area": "Gallery (Still Point)",
-   "levels": [
-    "gate",
-    "full"
-   ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "GalleryTests/testAPictureOpensFromItsThumbnail"
-   ]
-  },
-  {
-   "id": "gallery-drag-taken-away",
-   "name": "A drag of the grip that the system takes away changes nothing",
-   "area": "Gallery (Still Point)",
-   "levels": [
-    "full"
-   ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "GalleryTests/testADragTakenAwayChangesNothing"
-   ]
-  },
-  {
-   "id": "gallery-zoom-corners",
-   "name": "Four corners show for a moment where the reader was looking before a zoom out",
-   "area": "Gallery (Still Point)",
-   "levels": [
-    "full"
-   ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "GalleryTests/testCornersShowTheLastZoomedArea"
-   ]
-  },
-  {
-   "id": "gallery-turn-during-drag",
-   "name": "A phone turned while a finger holds the grip shows the number under the picture afterwards",
-   "area": "Gallery (Still Point)",
+   "id": "share-choices",
+   "name": "Each choice leads to the address that the website's own panel has",
+   "area": "Share",
    "levels": [
     "full"
    ],
@@ -1114,30 +2010,14 @@
    ],
    "kind": "screen",
    "tests": [
-    "GalleryTests/testATurnDuringADragKeepsTheNumber"
-   ]
+    "ShareTests/testEachChoiceLeadsWhereTheWebsitesDoes"
+   ],
+   "pictures": false
   },
   {
-   "id": "gallery-turn-keeps-place",
-   "name": "A turn of the device keeps a third or more of the Gallery's pictures in sight",
-   "area": "Gallery (Still Point)",
-   "levels": [
-    "gate",
-    "full"
-   ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "GalleryTests/testATurnKeepsThePicturesInSight"
-   ]
-  },
-  {
-   "id": "gallery-says-the-title",
-   "name": "The arrows under a picture say which way they go, and VoiceOver is given each new picture's title",
-   "area": "Gallery (Still Point)",
+   "id": "share-a-picture",
+   "name": "A picture can be shared from its viewer",
+   "area": "Share",
    "levels": [
     "full"
    ],
@@ -1147,63 +2027,13 @@
    ],
    "kind": "screen",
    "tests": [
-    "SpokenTests/testTheViewerSaysWhereItsArrowsGoAndEachNewTitle"
-   ]
-  },
-  {
-   "id": "text-size-grows-lines",
-   "name": "A larger text size in Settings makes the lines of the open article grow",
-   "area": "Settings and text size",
-   "levels": [
-    "gate",
-    "full"
+    "ShareTests/testAPictureIsSharedFromItsViewer"
    ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "SettingsTests/testALargerTextSizeMakesTheLinesOfTheOpenArticleGrow"
-   ]
-  },
-  {
-   "id": "mirror-search-typing",
-   "name": "The Mirror Search takes a typed line, and File it can be reached and pressed",
-   "area": "Experiments",
-   "levels": [
-    "gate",
-    "full"
-   ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "ExperimentsTests/testTheMirrorSearchTakesATypedLineAndFilesIt"
-   ]
-  },
-  {
-   "id": "experiment-close-returns",
-   "name": "Close, and a swipe back, leave an experiment and return to its row in the list",
-   "area": "Experiments",
-   "levels": [
-    "gate",
-    "full"
-   ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "ExperimentsTests/testCloseReturnsToTheSameRow"
-   ]
+   "pictures": false
   },
   {
    "id": "largest-text-fits",
-   "name": "At the largest text nothing on Home, Latest, the Gallery and Settings is wider than the screen",
+   "name": "At the largest text no word or button of the tabs and Settings is off the screen or over another",
    "area": "Layout at every size",
    "levels": [
     "gate",
@@ -1219,11 +2049,10 @@
    ]
   },
   {
-   "id": "icons-tabs-move-once",
-   "name": "A tapped tab moves its icon once and opens as soon as without, and nothing moves with Reduce Motion",
-   "area": "Icon motions",
+   "id": "largest-text-fits-over-a-tab",
+   "name": "The same holds for an open card, Search with the keyboard up, Contents and the share panel",
+   "area": "Layout at every size",
    "levels": [
-    "gate",
     "full"
    ],
    "devices": [
@@ -1232,13 +2061,13 @@
    ],
    "kind": "screen",
    "tests": [
-    "IconMotionTests/testATappedTabMovesItsIconAndOpensAtOnce"
+    "LargestTextTests/testWhatOpensOverATabFitsAtTheLargestText"
    ]
   },
   {
-   "id": "icons-menu-and-settings",
-   "name": "Load more, Settings, the way to Safari and the points in Settings move once and open as soon as without",
-   "area": "Icon motions",
+   "id": "menu-largest-text",
+   "name": "At the largest text the Menu shows four articles, and its rows hold their words whole",
+   "area": "Layout at every size",
    "levels": [
     "full"
    ],
@@ -1248,13 +2077,13 @@
    ],
    "kind": "screen",
    "tests": [
-    "IconMotionTests/testTheMenuAndSettingsMoveTheirIconsAndOpenAtOnce"
+    "MenuTests/testTheMenuAtTheLargestText"
    ]
   },
   {
-   "id": "icons-reader",
-   "name": "Contents and the arrow back move once and act as soon as without, and the open article's card has a folded corner",
-   "area": "Icon motions",
+   "id": "no-word-broken",
+   "name": "No title on Home or in the Menu breaks inside a word, and a one-line title stands level with its picture",
+   "area": "Layout at every size",
    "levels": [
     "full"
    ],
@@ -1264,45 +2093,43 @@
    ],
    "kind": "screen",
    "tests": [
-    "IconMotionTests/testTheReadersIconsMoveAndActAtOnce"
+    "LargestTextTests/testNoTitleIsBrokenInsideAWord"
    ]
   },
   {
-   "id": "icons-home-read",
-   "name": "The point beside Read on Home moves once and the essay opens as soon as without",
-   "area": "Icon motions",
+   "id": "ipad-tabs-stay",
+   "name": "On an iPad the four tabs stay in the bar at every text size",
+   "area": "Layout at every size",
    "levels": [
     "full"
    ],
    "devices": [
-    "iPhone SE",
     "iPad Pro 13-inch"
    ],
    "kind": "screen",
    "tests": [
-    "IconMotionTests/testReadOnHomeMovesItsPointAndOpensAtOnce"
+    "LargestTextTests/testAnIPadsTabsStayInTheBar"
    ]
   },
   {
-   "id": "icons-viewer",
-   "name": "The picture viewer's arrows move once and turn the page as soon as without",
-   "area": "Icon motions",
+   "id": "sheets-fill-after-a-turn",
+   "name": "After typing and a turn, Search and the Menu fill their sheets to the foot",
+   "area": "Layout at every size",
    "levels": [
     "full"
    ],
    "devices": [
-    "iPhone SE",
     "iPad Pro 13-inch"
    ],
    "kind": "screen",
    "tests": [
-    "IconMotionTests/testTheViewersArrowsMoveAndTurnThePageAtOnce"
+    "SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn"
    ]
   },
   {
-   "id": "icons-search-lens",
-   "name": "The lens in the search field looks left and right when the last result goes",
-   "area": "Icon motions",
+   "id": "gallery-says-the-title",
+   "name": "VoiceOver is given each new picture's title and the way each arrow goes",
+   "area": "Accessibility",
    "levels": [
     "full"
    ],
@@ -1312,13 +2139,13 @@
    ],
    "kind": "screen",
    "tests": [
-    "IconMotionTests/testTheLensLooksWhenTheLastResultGoes"
+    "SpokenTests/testTheViewerSaysWhereItsArrowsGoAndEachNewTitle"
    ]
   },
   {
-   "id": "icons-bar",
-   "name": "The drawn name, Search and Share in the bar move once and act as soon as without",
-   "area": "Icon motions",
+   "id": "search-says-the-count",
+   "name": "VoiceOver is given the number of results, in Search and in the Menu's search over an article",
+   "area": "Accessibility",
    "levels": [
     "full"
    ],
@@ -1328,13 +2155,13 @@
    ],
    "kind": "screen",
    "tests": [
-    "IconMotionTests/testTheBarsNameSearchAndShareMoveAndActAtOnce"
+    "SpokenTests/testSearchSaysHowManyResultsItFound"
    ]
   },
   {
-   "id": "icons-save",
-   "name": "A small picture falls into a tray as a save starts",
-   "area": "Icon motions",
+   "id": "controls-named-and-sized",
+   "name": "Every control has a name, a finger's size and its place in the reading order",
+   "area": "Accessibility",
    "levels": [
     "full"
    ],
@@ -1344,7 +2171,179 @@
    ],
    "kind": "screen",
    "tests": [
-    "IconMotionTests/testASaveThatStartsDropsAPicture"
+    "SpokenTests/testEveryControlHasItsNameItsSizeAndItsPlace"
+   ]
+  },
+  {
+   "id": "icons-tabs-and-menu",
+   "name": "A tapped icon on the tabs, the bar and the Menu moves once and the tap waits for nothing, and with Reduce Motion none moves",
+   "area": "Motion",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "IconMotionTests/testATappedIconMovesOnceAndTheTapWaitsForNothing"
+   ]
+  },
+  {
+   "id": "icons-over-a-page",
+   "name": "So do the icons of the reader and of the picture viewer",
+   "area": "Motion",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "IconMotionTests/testTheIconsOverAPageMoveAndActAtOnce"
+   ]
+  },
+  {
+   "id": "no-tab-between-search-and-page",
+   "name": "Nothing shows the tab under Search while a result opens",
+   "area": "Motion",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "FlashTests/testNoTabShowsBetweenSearchAndAResult"
+   ]
+  },
+  {
+   "id": "picture-there-at-once",
+   "name": "A picture is there before its large file, with no film over it",
+   "area": "Motion",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "FlashTests/testAPictureIsThereBeforeItsLargeFile"
+   ]
+  },
+  {
+   "id": "cards-open-without-black",
+   "name": "No card of Home opens over a black screen",
+   "area": "Motion",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE"
+   ],
+   "kind": "screen",
+   "tests": [
+    "FlashTests/testCardsOpenWithoutABlackScreen"
+   ]
+  },
+  {
+   "id": "escape-closes",
+   "name": "Escape closes every screen, and the arrow keys change the picture",
+   "area": "Keyboard",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "KeyboardTests/testEscapeClosesEveryScreen"
+   ]
+  },
+  {
+   "id": "no-keyboard-without-a-field",
+   "name": "No keyboard stands on a screen that has no field",
+   "area": "Keyboard",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "KeyboardTests/testNoKeyboardWithoutAField"
+   ]
+  },
+  {
+   "id": "widget-picture",
+   "name": "The widget has its picture from the bundle alone",
+   "area": "Widget and Spotlight",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SystemTests/testTheWidgetHasItsPictureFromTheBundle"
+   ]
+  },
+  {
+   "id": "spotlight-holds-the-essays",
+   "name": "The phone's own index holds the essays under their titles",
+   "area": "Widget and Spotlight",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SystemTests/testThePhonesSearchHoldsTheEssays"
+   ]
+  },
+  {
+   "id": "test-build-counts-nothing",
+   "name": "A test build counts no visit and opens nothing on the live site",
+   "area": "Privacy",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "VisitCountTests/testATestBuildSendsNothing"
+   ],
+   "pictures": false
+  },
+  {
+   "id": "one-page-one-count",
+   "name": "With counting on, one opening is one count, and a jump or Back is none",
+   "area": "Privacy",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE"
+   ],
+   "kind": "screen",
+   "tests": [
+    "VisitCountTests/testOnePageIsOneCount"
    ]
   }
  ]

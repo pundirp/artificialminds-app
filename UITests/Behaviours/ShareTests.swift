@@ -24,4 +24,84 @@ final class ShareTests: FingerCase {
         appears(field, "the search field")
         XCTAssertEqual(paste(into: field, "the search field"), Essay.finch.address, "the copied link is the essay's address")
     }
+
+    private static let choices = ["Copy link", "Email", "WhatsApp", "LinkedIn", "X", "Bluesky", "More options"]
+
+    private func openThePanel(_ title: String, _ name: String, line: UInt = #line) {
+        tap(inFront(buttons("Share")), "Share in the bar", line: line)
+        appears(any("share-heading"), "the panel to share \(name)", line: line)
+        atRest(any("share-heading"))
+        XCTAssertEqual(any("share-heading").label, title, "\(name): the panel's title", line: line)
+        let card = any("share-card"), panel = any("share-panel").frame, rows = Self.choices.map { app.buttons[$0].firstMatch }
+        XCTAssertEqual(card.label, name, "the card names what is shared", line: line)
+        for (r, what) in zip(rows, Self.choices) { XCTAssertTrue(isInReach(r) && window.contains(r.frame), "\(name): \(what) is in reach", line: line) }
+        let tops = [card.frame.midY] + rows.map(\.frame.midY)
+        XCTAssertEqual(tops, tops.sorted(), "\(name): the card, then the seven rows in the website's order", line: line)
+        if isPad { XCTAssertEqual(panel.width, 456, accuracy: 2, "the panel has the website's width", line: line) }
+        else { XCTAssertEqual(panel.maxY, window.maxY, accuracy: 1, "the panel stands at the screen's foot", line: line) }
+    }
+
+    /// Share in the bar opens the same panel over an essay, on a tab and over an experiment. Close, a tap beside it and on a phone a pull down
+    /// put it away and leave the page. More options is the system's own sheet.
+    func testShareInTheBarOpensTheSamePanelEverywhere() {
+        launch()
+        let heading = any("share-heading")
+        for name in ["Home", "Latest"] {
+            goTo(name)
+            openThePanel("Share this page", "Artificial Minds")
+            tap(any("share-close"), "Close in the panel")
+            goes(heading, "the panel on \(name)")
+        }
+        openExperiment("mirror-search")
+        openThePanel("Share this page", "The Mirror Search")
+        tap(any("share-close"), "Close in the panel")
+        goes(heading, "the panel over an experiment")
+        goBack()
+        openEssay(.searchMe)
+        for way in ["Close", "a tap beside it", "a pull down"] where !(isPad && way == "a pull down") {
+            openThePanel("Share this article", Essay.searchMe.title)
+            switch way {
+            case "Close": tap(any("share-close"), way)
+            case "a pull down": pullDown(heading)
+            default: tapAside()
+            }
+            goes(heading, "the panel, after \(way)")
+            XCTAssertTrue(app.readerLogo.exists, "\(way) leaves the page open")
+        }
+        openThePanel("Share this article", Essay.searchMe.title)
+        tap(app.buttons["More options"].firstMatch, "More options")
+        appears(systemsSheet, "the system's own sheet", within: 40)
+    }
+
+    private var systemsSheet: XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "identifier == 'ActivityListView' OR label IN {'Add to Reading List', 'Reminders'}")).firstMatch
+    }
+
+    /// Email, WhatsApp, LinkedIn, X and Bluesky each lead to the address that the website's own panel has. A test opens nothing outside the app: it
+    /// reads the address in the app's trace.
+    func testEachChoiceLeadsWhereTheWebsitesDoes() {
+        launch(page: Essay.likelyStory.path)
+        let link = Essay.likelyStory.address, title = "A%20Likely%20Story"
+        for (row, wanted) in [("Email", "mailto:?subject=\(title)&body="), ("WhatsApp", "https://wa.me/?text=\(title)%20" + link),
+                              ("LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?url=" + link),
+                              ("X", "https://x.com/intent/tweet?text=\(title)&url=" + link), ("Bluesky", "https://bsky.app/intent/compose?text=\(title)%20" + link)] {
+            let r = app.buttons[row].firstMatch
+            if !r.exists { tap(app.buttons["Share"].firstMatch, "Share in the bar") }
+            tap(r, "\(row) in the panel")
+            var said = ""
+            until("\(row) leads to \(wanted), and not to '\(said)'") {
+                said = trace.components(separatedBy: "\n").last { $0.contains("share opens") } ?? ""
+                return said.contains(wanted) && said.hasSuffix(link)
+            }
+        }
+    }
+
+    /// A picture is shared from its viewer: Share in its menu opens the system's sheet.
+    func testAPictureIsSharedFromItsViewer() {
+        launch(.fresh, [Self.namedPictures])
+        guard let _ = openAPicture() else { return }
+        tap(inFront(buttons("More")), "More in the viewer")
+        tap(inFront(buttons("Share")), "Share in the viewer's menu")
+        appears(systemsSheet, "the system's own sheet", within: 40)
+    }
 }

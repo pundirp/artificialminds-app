@@ -1,0 +1,44 @@
+{ "product": "app", "area": "Search", "order": 9,
+  "behaviours": [
+    { "id": "search-result-and-back",
+      "says": "A search result opens at its own line, and a swipe back returns to the same results.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testAResultOpensAtItsLineAndComesBackToTheResults", "places": ["iPhone SE", "iPad Pro 13-inch"]},
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testAResultOpensAtItsLineAndComesBackToTheResults", "places": ["iPhone Duo folded"]} ] },
+    { "id": "search-map-rows-open",
+      "says": "Each kind of row on the map opens its place: an article, a chapter, an experiment, the Gallery.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testEachRowOfTheMapOpensItsPlace", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "search-finds-open",
+      "says": "Each kind of find opens its place: a figure's caption, a picture's, a sentence of Home and of the Gallery.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testEachKindOfFindOpensItsPlace", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "search-lands-in-an-experiment",
+      "says": "A search result opens an experiment at the right line.",
+      "tests": [
+        {"level": "quick", "kind": "check", "test": "tools/test-experiment-landing.js"} ] },
+    { "id": "search-whole-map",
+      "says": "Before a word is typed Search shows the whole site map, and Clear or a word nobody wrote brings it back.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testTheWholeSiteMapBeforeTyping", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "search-typing-shrinks-the-map",
+      "says": "Typing shrinks the same rows, and the word stands on a pale band.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testTypingShrinksTheSameRows", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "search-new-word-from-the-top",
+      "says": "A new word after Clear stands alone in the field and starts folded at the first article.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testNewQueryStartsAtFirstArticle", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "search-reopened-as-it-was",
+      "says": "A search closed and opened again is as it was, and the Search key keeps what typing found.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testReopeningPreservesSubmittedAndUnsubmittedSearches", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "search-scroll-opens-nothing",
+      "says": "A finger that scrolls the results opens nothing, and Done and the field stay in reach.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testScrollingTheResultsOpensNothing", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "search-two-deep",
+      "says": "The Menu's search over an article opened from Search leaves the first search as it was.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testTheMenusSearchLeavesTheFirstSearchAsItWas", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] }
+  ] }

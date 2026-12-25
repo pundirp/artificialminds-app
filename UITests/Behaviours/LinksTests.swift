@@ -48,4 +48,51 @@ final class LinksTests: FingerCase {
         say("the link stood at \(Int(stood.midY)) and stands at \(Int(now.midY))")
         XCTAssertEqual(now.midY, stood.midY, accuracy: 12, "the article waits at the same point")
     }
+
+    // MARK: Addresses from outside
+
+    private static let chapter = site + Essay.talkingMachine.path + "#ch2"
+    private var heading: XCUIElement { app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS 'How does it learn'")).firstMatch }
+
+    /// An address from a message starts the app at its chapter, one of a picture (the widget's) at that picture, and the site's own address at Home:
+    /// an essay that was left open does not come back then, nor after the next quit.
+    func testAnAddressStartsTheAppAtItsPlace() {
+        launch(at: Self.chapter)
+        appears(heading, "the chapter of the address", within: 30)
+        settledLook(pagePart)
+        XCTAssertTrue(atRest(heading).minY > window.minY && heading.frame.minY < window.minY + window.height * 0.6, "the chapter stands in the screen's upper part, at \(heading.frame.minY)")
+        launch(at: Self.site + "stillpoint/collection.html#nearer-now")
+        appears(any("viewer-title"), "the picture of the address", within: 30)
+        XCTAssertEqual(pictureName, "Nearer Now")
+
+        launch(.keeping)
+        openEssay(.folding)
+        sleep(3)                             // the open screen is written down
+        launch(.comingBack, ["-uiTestingReopenPause", "8"], at: Self.site)
+        until("Home is up", within: 40) { tab("Home").exists }
+        sleep(11)                            // the essay would come back 8 seconds after the tabs
+        XCTAssertFalse(app.readerLogo.exists, "the address wins over the essay that was left open")
+        XCTAssertTrue(tab("Home").isSelected, "it leads to Home")
+        quitAndComeBack()
+        until("the tabs are up", within: 40) { tab("Home").exists }
+        sleep(4)
+        XCTAssertFalse(app.readerLogo.exists, "the old essay does not come back after a later quit")
+    }
+
+    /// An address that comes while the app is bringing back an essay, or has just brought back an experiment, opens its chapter alone, also on
+    /// a phone that is short of time: one step back leads to the tabs.
+    func testAnAddressWinsOverWhatIsComingBack() {
+        for (path, lead) in [(Essay.folding.path, 0.35), ("can-artificial-minds-feel/c09-stitched-movie.html", 3.4)] {
+            launch(.keeping, ["-uiTestingLateAddress", Self.site + path])
+            pageIsUp(path, within: 30)
+            sleep(3)                         // the open screen is written down
+            // The kept screen comes back `lead` seconds before the address, which comes 4 seconds after the tabs.
+            launch(.comingBack, ["-uiTestingReopenPause", "\(4 - lead)", "-uiTestingLateAddress", Self.chapter, "-uiTestingForce", "SLOWCOVERS,BUSY"])
+            appears(heading, "the chapter of the address, \(lead) seconds after \(path)", within: 45)
+            sleep(2)
+            goBack()
+            until("one step back leads to the tabs", within: 12) { !app.readerLogo.exists && tab("Home").exists }
+            XCTAssertFalse(buttons("Close").firstMatch.exists, "no experiment is left under it")
+        }
+    }
 }

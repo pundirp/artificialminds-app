@@ -1,0 +1,15 @@
+{ "product": "app", "area": "Latest", "order": 2,
+  "behaviours": [
+    { "id": "latest-every-month",
+      "says": "Latest lists every piece under its month, and a card fills its line and shows its drawing whole.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/LatestTests/testEveryPieceStandsUnderItsMonth", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "latest-back-to-the-row",
+      "says": "Back from an essay returns to the same row of Latest, also after a turn on the way.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/LatestTests/testBackReturnsToTheSameRow", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "latest-new-once",
+      "says": "A piece that came since the last visit says New, once.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/LatestTests/testAPieceThatCameSinceTheLastVisitSaysNewOnce", "places": ["iPhone SE"]} ] }
+  ] }

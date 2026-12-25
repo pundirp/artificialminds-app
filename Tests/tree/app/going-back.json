@@ -1,0 +1,27 @@
+{ "product": "app", "area": "Going back and going Home", "order": 6,
+  "behaviours": [
+    { "id": "home-logo-from-anywhere",
+      "says": "The logo goes Home from the second article in one step, with every card closed.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/HomeTests/testTheLogoGoesHomeFromTheSecondArticleWithEveryCardClosed", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "home-logo-from-everywhere-else",
+      "says": "So it does from an experiment, a search result and About, and on Home it closes the open card.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/HomeTests/testTheLogoGoesHomeFromEverywhereElse", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "arrow-back",
+      "says": "The arrow in the bar goes back one page, and there is none where one page back is Home.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/GoingBackTests/testTheArrowGoesBackOnePage", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "edge-swipe-back",
+      "says": "A finger from near the left edge goes one page back, from an article and from an experiment, and not with the share panel up.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/GoingBackTests/testAFingerFromTheEdgeGoesOnePageBack", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "edge-drags-stay-with-the-page",
+      "says": "The page keeps every other drag that starts near its edge, also one over a wide drawing.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/GoingBackTests/testThePageKeepsItsOwnDragsAtTheEdge", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "chosen-tab-to-the-top",
+      "says": "A tap on the tab that is chosen goes to the top of its list.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/GoingBackTests/testATapOnTheChosenTabGoesToTheTop", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] }
+  ] }

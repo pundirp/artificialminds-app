@@ -1,0 +1,37 @@
+{ "product": "app", "area": "First launch, loading and offline", "order": 12,
+  "behaviours": [
+    { "id": "offline-notice",
+      "says": "With no connection every tab says so, once, and the notice leads to Keep for offline.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ConnectionTests/testTheOfflineNoticeLeadsToKeepForOffline", "places": ["iPhone SE", "iPad Pro 13-inch"]},
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ConnectionTests/testTheOfflineNoticeLeadsToKeepForOffline", "places": ["iPhone SE, turned"]} ] },
+    { "id": "offline-comes-and-goes",
+      "says": "The notice comes when the site stops answering and goes when it answers again.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ConnectionTests/testTheLineComesAndGoesWithTheSite", "places": ["iPhone SE"]} ] },
+    { "id": "offline-first-launch",
+      "says": "On a first launch with no connection every page, the Gallery and Search open from the app's own bundle.",
+      "tests": [],
+      "why_none": "Nearly every gate test starts fresh and offline, and the tests of the whole pages open all of them so." },
+    { "id": "page-fails-says-so",
+      "says": "A page that does not load says so in sight, and Try again asks again.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ConnectionTests/testAPageThatDoesNotLoadSaysSoAndTriesAgain", "places": ["iPhone SE", "iPad Pro 13-inch"]},
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ConnectionTests/testAPageThatDoesNotLoadSaysSoAndTriesAgain", "places": ["iPhone SE, turned"]} ] },
+    { "id": "page-slow",
+      "says": "A slow page shows by itself, with a spinner in sight until then.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ConnectionTests/testASlowPageShowsByItself", "places": ["iPhone SE"]} ] },
+    { "id": "page-never-starts",
+      "says": "A page that never starts is asked for again, then moved to a second web view, and ends on Try again.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ConnectionTests/testAPageThatNeverStartsIsAskedForAgain", "places": ["iPhone SE"]} ] },
+    { "id": "page-never-draws",
+      "says": "A page that never draws gets a push and ends on Try again within a minute.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ConnectionTests/testAPageThatNeverDrawsEndsOnTryAgain", "places": ["iPhone SE"]} ] },
+    { "id": "page-process-ends",
+      "says": "When the system ends the page's process the page comes back, and one step back leaves it.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ConnectionTests/testAPageComesBackWhenItsProcessEnds", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] }
+  ] }

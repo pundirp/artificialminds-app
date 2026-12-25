@@ -63,6 +63,41 @@ final class SpokenTests: FingerCase {
         until("the count of the Menu's search is spoken") { spoken.count > earlier && spoken.last == inFront(counts).label }
     }
 
+    /// On every screen each control has a name and a finger's size, and a list is read from its top down.
+    func testEveryControlHasItsNameItsSizeAndItsPlace() {
+        launch(.fresh, [Self.namedPictures])
+        func check(_ screen: String, line: UInt = #line) {
+            settledLook(window, most: 2)
+            let all = everything().filter { !$0.inPage && $0.frame.width > 1 && $0.frame.height > 1 && window.contains($0.middle) }
+            let controls = all.filter { [.button, .link, .switch, .textField, .searchField].contains($0.type) }
+            XCTAssertGreaterThan(controls.count, 2, "\(screen): there are controls", line: line)
+            // A name that is a picture's file, such as "am-close", is none.
+            XCTAssertEqual(controls.filter { ($0.label.isEmpty && $0.type != .textField) || $0.label.hasPrefix("am-") }.map { "\($0.id) at \($0.frame)" }, [], "\(screen): controls with no name", line: line)
+            let small = controls.filter { !Self.tabs.contains($0.label) && min($0.frame.width, $0.frame.height) < 43.5 && readable.contains($0.middle) && $0.id != "open-card-read" && $0.id != "open-card-line" && $0.id != "open-card-date" }
+            XCTAssertEqual(small.map { "\($0.label.prefix(30)) \(Int($0.frame.width)) by \(Int($0.frame.height))" }, [], "\(screen): controls too small for a finger", line: line)
+            let rows = all.filter { $0.type == .button && $0.inList }
+            for (a, b) in zip(rows, rows.dropFirst()) where b.frame.maxY < a.frame.minY - 1 && b.frame.minX <= a.frame.minX { XCTFail("\(screen): '\(b.label.prefix(30))' is read after '\(a.label.prefix(30))' and stands over it", line: line) }
+            say("\(screen): \(controls.count) controls")
+        }
+        for name in Self.tabs { goTo(name); check(name) }
+        guard let _ = openAPicture() else { return }
+        check("a picture")
+        closeThePicture()
+        openMenu()
+        check("the Menu")
+        closeMenu()
+        openSettings()
+        check("Settings")
+        closeSettings()
+        tap(inFront(buttons("Search")), "the Search button")
+        appears(found("search-group"), "the site map in Search")
+        check("Search")
+        closeSearch()
+        openEssay(.law)
+        _ = openContents()
+        check("Contents over an essay")
+    }
+
     private func arrows(at n: Int, file: StaticString = #filePath, line: UInt = #line) {
         let next = arrow("Next"), before = arrow("Previous")
         XCTAssertEqual(next.exists ? next.label : "", "Next picture, \(n + 1) of 99", "the arrow on at picture \(n)", file: file, line: line)

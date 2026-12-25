@@ -1,5 +1,6 @@
 import XCTest
 
+final class GalleryTests: FingerCase {
     /// A tap on a picture of the collection opens that picture, a swipe shows the next one with its own name, and Close
     /// goes back to the collection.
     func testAPictureOpensAndASwipeShowsTheNext() {

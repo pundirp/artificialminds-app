@@ -77,9 +77,15 @@ class FingerCase: XCTestCase {
         app.launchArguments = arguments
         app.launchEnvironment = environment
         knownWindow = nil
-        if let address, let url = URL(string: address) { app.open(url) } else { app.launch() }
+        if let address, let url = URL(string: address) {
+            #if AM_ISOLATED_REGRESSION
+            XCTFail("the build that is cut off hands nothing to the system: \(url)", file: file, line: line)
+            #else
+            app.open(url)
+            #endif
+        } else { app.launch() }
         // What the app brings back, or was asked for, may stand over the tabs.
-        if start != .comingBack, address == nil {
+        if start != .comingBack, address == nil, !more.contains("-uiTestingWidgets") {
             XCTAssertTrue(comes(within: 60) { tab("Home").exists }, "the app did not come up with its Home tab", file: file, line: line)
             settledLook(window, most: 1.5)
             if state == "turned" { turn(.landscapeLeft, file: file, line: line) }
