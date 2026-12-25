@@ -17,12 +17,13 @@
     if (!u) return 'nothing';
     if (u.startsWith('data:')) return 'a drawing ' + hash(u);
     if (u.startsWith('blob:')) return 'a drawing made here';
-    try { const x = new URL(u, document.baseURI); return decodeURI(x.origin === location.origin ? x.pathname.slice(1) : x.href).replace(/-\d+w(?=\.\w+$)/, '').replace(/\.(webp|avif)$/, ''); } catch { return u; }
+    try { const x = new URL(u, document.baseURI); return decodeURI(x.origin === location.origin ? x.pathname.slice(1) : x.href).replace(/-\d+w(?=\.\w+$)/, '').replace(/\.(webp|avif)$/, '').replace(/icons\/\d+\//, 'icons/'); } catch { return u; }
   };
   const to = (a) => { const raw = a.getAttribute('href') ?? a.getAttribute('xlink:href'); if (raw === null) return ''; try { const x = new URL(raw, document.baseURI); return x.origin === location.origin ? decodeURI(x.pathname.slice(1) || 'index.html') + (x.search ? decodeURI(x.search) : '') + decodeURIComponent(x.hash.replace(/%(?![0-9a-f]{2})/gi, '%25')) : x.href.replace(/^mailto:.*/, (m) => 'a letter ' + hash(m)); } catch { return raw; } };
 
   const colour = (c) => { const m = /rgba?\(([\d.]+), ?([\d.]+), ?([\d.]+)(?:, ?([\d.]+))?\)/.exec(c); if (!m) return c; if (m[4] !== undefined && +m[4] < .02) return ''; return '#' + [1, 2, 3].map((i) => Math.round(+m[i]).toString(16).padStart(2, '0')).join('') + (m[4] !== undefined && +m[4] < .98 ? '/' + (+m[4]).toFixed(1) : ''); };
-  const look = (e, s) => { let b = ''; for (let a = e, k = 0; a && !b && k < 3; a = a.parentElement, k++) b = colour((a === e ? s : getComputedStyle(a)).backgroundColor); const d = s.textDecorationLine; return [colour(s.color), +s.fontWeight >= 600 ? 'bold' : '', s.fontStyle === 'italic' ? 'italic' : '', d && d !== 'none' ? d + ' ' + colour(s.textDecorationColor) : '', b && b !== '#ffffff' ? 'on ' + b : '', parseFloat(s.borderBottomWidth) > 0 && s.borderBottomStyle !== 'none' ? 'line ' + colour(s.borderBottomColor) : ''].filter(Boolean).join(' '); };
+  // How a link or a button looks changes under the hand: that is told by its state, not by its look.
+  const look = (e, s) => { const c = e.closest('a[href],button,summary,[role=button],label'); if (c && !c.matches('[aria-pressed],[aria-selected],[role=tab]')) return ''; let b = ''; for (let a = e, k = 0; a && !b && k < 3; a = a.parentElement, k++) b = colour((a === e ? s : getComputedStyle(a)).backgroundColor); const d = s.textDecorationLine; return [colour(s.color), +s.fontWeight >= 600 ? 'bold' : '', s.fontStyle === 'italic' ? 'italic' : '', d && d !== 'none' ? d + ' ' + colour(s.textDecorationColor) : '', b && b !== '#ffffff' ? 'on ' + b : '', parseFloat(s.borderBottomWidth) > 0 && s.borderBottomStyle !== 'none' ? 'line ' + colour(s.borderBottomColor) : ''].filter(Boolean).join(' '); };
   const neat = (v) => String(v).replace(/-?\d+\.\d+/g, (n) => String(Math.round(n * 100) / 100)).replace(/\s+/g, ' ').trim();
   // What a movement leaves behind when it is over: moved by nothing, turned by nothing.
   const idle = (x) => x === 'opacity: 1' || x === 'transform: none' || /^transform: /.test(x) && !/[1-9]/.test(x.slice(11).replace(/3d|scale\(1(, 1)?\)/g, ''));
@@ -92,7 +93,8 @@
         else { const n = e.getAttribute('role') && e.getAttribute('aria-label'); if (n) add(e, 'heard', short(n)); }
         const b = s.backgroundImage; if (b && b.includes('url(')) add(e, 'picture', 'behind: ' + [...b.matchAll(/url\("?([^")]+)"?\)/g)].map((m) => file(m[1])).join(', '));
         const st = e.getAttribute('style');
-        if (st && !/^(display|visibility): ?\w+;?$/.test(st.trim())) { const w = st.split(';').map((x) => x.trim()).filter((x) => x && !/^(transition|will-change|animation|cursor|touch-action|--am|overflow|user-select|-webkit-|-moz-|height: 0|view-transition)/.test(x) && !idle(x)).map((x) => x.replace(/url\([^)]*\)/g, (u) => 'url ' + hash(u))).map(long).join('; '); if (w) out.push([place(e), 'set', w, '']); }
+        // How far down the reader is, drawn as a line: it follows every scroll by a hair.
+        if (st && !e.matches('.apx2-prog') && !/^(display|visibility): ?\w+;?$/.test(st.trim())) { const w = st.split(';').map((x) => x.trim()).filter((x) => x && !/^(transition|will-change|animation|cursor|touch-action|--am|overflow|user-select|-webkit-|-moz-|height: 0|view-transition)/.test(x) && !idle(x)).map((x) => x.replace(/url\([^)]*\)/g, (u) => 'url ' + hash(u))).map(long).join('; '); if (w) out.push([place(e), 'set', w, '']); }
         if (!e.firstChild && t !== 'img' && t !== 'canvas' && t !== 'br' && t !== 'input') { const l = [colour(s.backgroundColor), parseFloat(s.borderTopWidth) > 0 && s.borderTopStyle !== 'none' ? 'line ' + colour(s.borderTopColor) : '', +s.opacity < .97 ? 'pale ' + (+s.opacity).toFixed(1) : ''].filter(Boolean).join(' '); if (l) { const r = e.getBoundingClientRect(); if (r.width > 1 && r.height > 1) out.push([place(e), 'mark', l, '']); } }
       }
       const x = extra.get(e);
@@ -100,7 +102,7 @@
       const link = t === 'a' && seen && (e.hasAttribute('href'));
       const from = line.words.length;
       for (const c of e.childNodes) {
-        if (c.nodeType === 3) { if (seen && c.data.trim()) { line.words.push(c.data); line.looks.add(look(e, s)); } else if (/\s/.test(c.data)) line.words.push(' '); }
+        if (c.nodeType === 3) { if (seen && c.data.trim()) { line.words.push(c.data); const k = look(e, s); if (k) line.looks.add(k); } else if (/\s/.test(c.data)) line.words.push(' '); }
         else if (c.nodeType === 1) walk(c, line);
       }
       if (x?.after && seen) { const w = pseudo(e, 'after'); if (w) line.words.push(' ' + w); }
@@ -119,6 +121,8 @@
   const known = new WeakMap(); let count = 0;
   const kindOf = (e) => { const t = tag(e), r = e.getAttribute('role'); if (r === 'slider' || t === 'input' && e.type === 'range') return 'slider'; if (t === 'a' && e.hasAttribute('href')) return 'link'; if (t === 'select') return 'list'; if (t === 'textarea' || t === 'input' && !/^(checkbox|radio|submit|button|range|image|reset)$/.test(e.type)) return 'field'; if (t === 'input' && /checkbox|radio/.test(e.type)) return 'tick'; if (t === 'button' || t === 'summary' || r === 'button' || r === 'tab' || r === 'switch') return 'button'; return 'thing'; };
   const visible = (e) => { if (!e.isConnected || !e.checkVisibility({ visibilityProperty: true, opacityProperty: true })) return false; const r = e.getBoundingClientRect(); return r.width > .5 && r.height > .5; };
+  // A thing in a box that is folded shut has a place and a size, and nobody sees it.
+  const folded = (e) => { let r = e.getBoundingClientRect(), l = r.left, t = r.top, x = r.right, y = r.bottom; for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) { const s = getComputedStyle(a); if (s.position === 'fixed') break; if (/hidden|clip/.test(s.overflowX + s.overflowY)) { const q = a.getBoundingClientRect(); if (/hidden|clip/.test(s.overflowX)) { l = Math.max(l, q.left); x = Math.min(x, q.right); } if (/hidden|clip/.test(s.overflowY)) { t = Math.max(t, q.top); y = Math.min(y, q.bottom); } if (x - l < 2 || y - t < 2) return true; } } return false; };
   const controls = () => {
     const set = new Set(document.querySelectorAll(CONTROL));
     for (const [e, types] of siteClock.heard) {
@@ -130,7 +134,7 @@
     const list = [];
     for (const e of set) {
       if (tag(e) === 'svg' && e.closest('a,button')) continue;
-      if (!visible(e)) continue;
+      if (!visible(e) || folded(e)) continue;
       list.push(e);
     }
     list.sort((a, b) => a.compareDocumentPosition(b) & 4 ? -1 : 1);

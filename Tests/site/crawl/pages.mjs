@@ -42,4 +42,6 @@ HINTS['index.html'] = { check: check.home };
 // sentences can be compared; site-stats-figures looks at the numbers of the day.
 const NUMBERS = fs.readFileSync(new URL('stats-data.json', import.meta.url), 'utf8');
 HINTS['stats/stats.html'] = { before: async (w) => { await w.t.context.route('**/stats/data.json*', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: NUMBERS })); } };
-export function hintsFor(page) { const h = HINTS[page] || {}; return { ...h, skip: [...ALWAYS, ...(h.skip || [])], type: h.type || {} }; }
+// The same thing said in two ways: which one shows hangs on the width of the machine's letters.
+const ALIKE = [[/hint "Search( Artificial Minds)?"/, 'hint "Search"']];
+export function hintsFor(page) { const h = HINTS[page] || {}; return { ...h, alike: ALIKE, skip: [...ALWAYS, ...(h.skip || [])], type: h.type || {} }; }

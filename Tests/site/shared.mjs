@@ -32,7 +32,8 @@ test('site-menu-keys', { pages: has('id="am-mini"'), widths: [1280, 375] }, asyn
   await t.key('Escape');
   await t.expect(async () => await shut(t), 'Escape does not close the menu that the keyboard opened');
   await t.expect(async () => await t.p.evaluate(() => !!document.activeElement?.closest('.am-burger')), 'after Escape the keyboard is lost: it is not back on the Menu button');
-  await t.key('Enter'); await open(t); await t.pause(120);
+  // While it unrolls the menu takes no press: a reader waits until it is there.
+  await t.key('Enter'); await open(t); await t.rest(); await t.pause(900);
   let file = '';
   if (!await t.expect(async () => (file = await t.p.evaluate(() => document.activeElement?.closest('#am-mini a')?.href || '')), 'the menu opened a second time from the keyboard has no row under the keyboard')) return;
   const to = inside(file.replace(t.base, '/'), 'index.html');

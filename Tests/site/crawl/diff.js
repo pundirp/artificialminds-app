@@ -2,17 +2,22 @@
 (() => {
   if (window.siteStep) return;
   const E = window.siteEyes, C = window.siteClock;
+  Object.defineProperty(Event.prototype, 'siteStop', { value: Event.prototype.preventDefault });
   const left = [];                                              // where a press would lead: noted, and the reader stays here
   const note = (href, tab) => { let u; try { u = new URL(href, document.baseURI); } catch { u = null; } const a = document.createElement('a'); a.setAttribute('href', href); left.push({ url: u && u.origin === location.origin ? decodeURI(u.pathname.slice(1) || 'index.html') + decodeURI(u.search) + u.hash : href.startsWith('mailto:') ? 'a letter ' + E.hash(href) : href, tab }); };
   const last = (e) => {
     const a = e.target.closest && e.target.closest('a[href]');
     if (e.defaultPrevented || !a || !/^(https?|mailto|tel|blob):/.test(a.href)) return;
-    if (a.hasAttribute('download')) { e.preventDefault(); left.push({ url: 'the file ' + decodeURI(a.href.replace(location.origin + '/', '')).replace(/^blob:.*/, 'made here'), file: true }); return; }
+    if (a.hasAttribute('download')) { Event.prototype.siteStop.call(e); left.push({ url: 'the file ' + decodeURI(a.href.replace(location.origin + '/', '')).replace(/^blob:.*/, 'made here'), file: true }); return; }
     if (a.origin === location.origin && a.pathname === location.pathname && a.search === location.search && a.hash && a.target !== '_blank') return;      // a place on this page: the browser goes there
-    e.preventDefault(); note(a.getAttribute('href'), a.target === '_blank' || e.metaKey || e.ctrlKey);
+    Event.prototype.siteStop.call(e); note(a.getAttribute('href'), a.target === '_blank' || e.metaKey || e.ctrlKey);
   };
   // It must hear the click after everything of the page has: so it is put in line anew at the start of each click.
   addEventListener('click', () => { removeEventListener('click', last); addEventListener('click', last); }, true);
+  // A page that keeps a click to itself would let the browser leave without a word: so it is looked at in that moment too.
+  const stop = Event.prototype.preventDefault;
+  for (const k of ['stopPropagation', 'stopImmediatePropagation']) { const f = Event.prototype[k]; Event.prototype[k] = function () { if (this.type === 'click' && !this.siteTold) { const n = left.length; last(this); if (left.length > n) this.siteTold = left[left.length - 1]; } return f.call(this); }; }
+  Event.prototype.preventDefault = function () { if (this.siteTold) { const i = left.indexOf(this.siteTold); if (i >= 0) left.splice(i, 1); this.siteTold = null; } return stop.call(this); };
   window.open = (u) => { if (u) note(String(u), true); return null; };
   window.print = () => { left.push({ url: 'the print panel' }); };
   const copy = (x) => { left.push({ url: `the clipboard, with "${E.short(String(x), 200)}"` }); return Promise.resolve(); };
@@ -21,6 +26,8 @@
   for (const k of ['back', 'forward', 'go']) { const f = history[k]; history[k] = function (...a) { C.hold(new Promise((ok) => { addEventListener('popstate', () => C.real.set(ok, 0), { once: true }); C.real.set(ok, 700); })); return f.apply(history, a); }; }
 
   let was = null; const ticking = new Set();
+  // A sum of lines that forgives another size of a box: what a script set in points is no part of it.
+  const sum = (l) => E.hash(l.map((x) => / (set|drawing:) /.test(x) ? x.replace(/-?\d+(\.\d+)?/g, '0') : x).join('\n'));
   const ticks = (l) => ticking.has(l[0] + ' ' + l[1]);
   const key = (l) => l.join('\u0001');
   const compare = (a, b) => {                                   // the lines of b that are not in a, in b's order, and the other way round
@@ -44,7 +51,7 @@
       if (i >= 0) { spent.add(i); if (gone[i][3] !== l[3]) out.push(`${l[0]} "${l[2].slice(0, 60)}" now looks ${l[3] || 'plain'}`); else out.push(`${l[0]} "${l[2].slice(0, 60)}" stands in another order`); } else out.push(tell(l) + (l[3] && l[1] === 'text' && gone.some((g) => g[0] === l[0] && g[1] === l[1] && g[3] !== l[3]) ? ` and looks ${l[3]}` : ''));
     }
     const full = new Set(came.map((l) => l[0] + l[1])), lost = gone.filter((g, i) => keep(g) && !spent.has(i) && !full.has(g[0] + g[1])).map((g) => `gone: ${tell([g[0], g[1], g[2].slice(0, 80)])}`);
-    out.push(...(lost.length > 6 ? [...lost.slice(0, 4), `and ${lost.length - 4} more lines go (${E.hash(lost.join())})`] : lost));
+    out.push(...(lost.length > 6 ? [...lost.slice(0, 4), `and ${lost.length - 4} more lines go (${sum(lost)})`] : lost));
     // The drawings: the shapes that changed, by their names.
     const S = new Map(); a.shapes.forEach(([p, l], i) => S.set(p + '#' + a.shapes.slice(0, i).filter((x) => x[0] === p).length, l));
     b.shapes.forEach(([p, l], i) => {
@@ -52,25 +59,32 @@
       const id = p + '#' + b.shapes.slice(0, i).filter((x) => x[0] === p).length, w = S.get(id); S.delete(id);
       if (!w) { if (l.length > 3) out.push(`${p} a drawing of ${l.length} shapes comes (${E.hash(JSON.stringify(l))})`); return; }
       const c = []; if (w.length === l.length) l.forEach((x, k) => { if (key(x) !== key(w[k])) c.push(`${x[0] || x[1]} ${x[2] !== w[k][2] ? x[2] : ''}${x[3] !== w[k][3] ? ' is ' + (x[3] || 'plain') : ''}`.trim()); }); else c.push(`it has ${l.length} shapes (${E.hash(JSON.stringify(l))}), ${w.length} before`);
-      if (c.length) out.push(...c.slice(0, 5).map((x) => `${p} drawing: ${x}`), ...(c.length > 5 ? [`${p} drawing: ${c.length - 5} more shapes (${E.hash(c.join())})`] : []));
+      if (c.length) out.push(...c.slice(0, 5).map((x) => `${p} drawing: ${x}`), ...(c.length > 5 ? [`${p} drawing: ${c.length - 5} more shapes (${sum(c)})`] : []));
     });
     return out;
   };
   const LIMIT = 150;
-  const cut = (l) => l.length <= LIMIT ? l : [...l.slice(0, LIMIT), `and ${l.length - LIMIT} more lines (${E.hash(l.slice(LIMIT).join('\n'))})`];
+  const cut = (l) => l.length <= LIMIT ? l : [...l.slice(0, LIMIT), `and ${l.length - LIMIT} more lines (${sum(l.slice(LIMIT))})`];
   // The words of the page without its numbers: whether a state was seen before.
   const sign = (s) => E.hash(s.lines.filter((l) => !ticks(l)).map((l) => key(l).replace(/\d+/g, '0')).join('\n') + JSON.stringify(s.shapes.filter((x) => !ticking.has(x[0] + ' drawing'))).replace(/\d+/g, '0'));
   const store = () => { try { return E.hash(JSON.stringify([{ ...localStorage }, { ...sessionStorage }])); } catch { return ''; } };
   let mark = null;
   // Before an act: where the reader stands and what is written so far.
   let looked = -1;
-  const ready = (anew) => { if (!was || anew || C.moved !== looked) was = E.see(); looked = C.moved; left.length = 0; mark = { moved: C.moved, scroll: scrollY, hash: location.hash, store: store(), focus: document.activeElement }; };
+  const ready = (anew) => { C.align(); if (!was || anew || C.moved !== looked) was = E.see(); looked = C.moved; left.length = 0; mark = { moved: C.moved, scroll: scrollY, hash: location.hash, store: store(), focus: document.activeElement }; };
   // After it: lets the time run on and tells what changed. `patience`: how long a reader waits for what still comes by itself.
   const done = async ({ ms = 1500, patience = 12000, link = false } = {}) => {
     const res = { lines: [], leaves: null };
     if (link) { await null; if (left.length && C.moved === mark.moved && location.hash === mark.hash) { res.leaves = left.splice(0); res.same = true; return res; } }
     const calm = await C.settle(ms);
-    let now = E.see(); res.lines = changes(was, now); was = now;
+    let now = E.see(); const old = was; res.lines = changes(old, now); was = now;
+    // A drawing that goes on moving by itself is no outcome of the act: what moves again in the next moment is left out.
+    if (res.lines.some((l) => / (set|drawing:|mark|canvas) /.test(l) && !/^gone/.test(l))) {
+      C.run(300, 50); await C.frame(); const next = E.see(), d = compare(now.lines, next.lines), more = [...d.came, ...d.gone].filter((x) => /^(set|canvas|mark)$/.test(x[1])).map((x) => x[0] + ' ' + x[1]).concat(next.shapes.filter((x, i) => now.shapes[i] && now.shapes[i][0] === x[0] && key(x[1].map(key)) !== key(now.shapes[i][1].map(key))).map((x) => x[0] + ' drawing')).filter((x) => !ticking.has(x));
+      if (more.length) { more.forEach((x) => ticking.add(x)); res.lines = changes(old, now); }
+      if (d.came.length || d.gone.length) res.lines.push(...changes(now, next).filter((l) => !res.lines.includes(l)));
+      now = was = next;
+    }
     if (!calm) res.lines.push('the page does not come to rest');
     // What was set for later: a reply that comes by itself, a line that offers to go on.
     const again = {}; let restless = '';
@@ -81,12 +95,18 @@
     }
     res.lines = cut(res.lines);
     if (Math.abs(scrollY - mark.scroll) > 40 || location.hash !== mark.hash) { const l = E.landing(); res.stands = { scroll: Math.abs(scrollY - mark.scroll) > 40, heading: l.heading, words: l.words || '', away: l.away, lost: l.lost, hash: decodeURIComponent(location.hash) }; }
-    if (left.length) res.leaves = left.splice(0);
+    res.address = location.hash !== mark.hash; if (left.length) res.leaves = left.splice(0);
     looked = C.moved; res.sign = sign(was); res.lay = E.overlays().length; res.stored = store() !== mark.store;
     return res;
   };
   // Parts that change by themselves, such as a clock: found in a wait, told once, and left out of what an act changed.
-  const waits = async (ms, step) => { const a = E.see(); await C.settle(ms, step); const b = E.see(), l = changes(a, b); was = b; return { lines: cut(l), places: [...new Set(compare(a.lines, b.lines).came.filter((x) => x[0].includes('#') || /^(set|canvas|mark)$/.test(x[1])).map((x) => x[0] + ' ' + x[1]).concat(b.shapes.filter((x, i) => a.shapes[i] && key(x[1].map(key)) !== key(a.shapes[i][1].map(key))).map((x) => x[0] + ' drawing')))] }; };
+  const waits = async (ms, step) => {
+    const a = E.see(); await C.settle(ms, step); const b = E.see(), d = compare(a.lines, b.lines), moves = (x) => /^(set|canvas|mark)$/.test(x[1]); was = b; looked = C.moved;
+    const places = [...new Set([...d.came, ...d.gone].filter((x) => moves(x) || x[0].includes('#')).map((x) => x[0] + ' ' + x[1]).concat(b.shapes.filter((x, i) => a.shapes[i] && key(x[1].map(key)) !== key(a.shapes[i][1].map(key))).map((x) => x[0] + ' drawing')))];
+    // Words that change are told. What only moves is named once: how far it has moved at a moment is nothing to compare.
+    const drop = (l) => [...l.filter((x) => !moves(x))]; const l = changes({ lines: drop(a.lines), shapes: [] }, { lines: drop(b.lines), shapes: [] });
+    return { lines: cut(l), places, moving: places.filter((x) => / (set|canvas|mark|drawing)$/.test(x)) };
+  };
   // What an act did, as sentences.
   const phrase = (r, sent = []) => [...r.lines, ...(r.leaves || []).map((l) => l.file || !/[./]/.test(l.url.split(',')[0]) || /^(the|a letter) /.test(l.url) ? `leads to ${l.url}` : `opens ${l.url}${l.tab ? ' in a new tab' : ''}`), ...sent.map((x) => `sends ${x}`),
     ...(r.stands && (r.stands.scroll || r.stands.hash) ? [`the reader stands at "${r.stands.heading}"${r.stands.words ? `, "${r.stands.words}"` : ''}${r.stands.away ? ', and the place itself is out of the window' : ''}${r.stands.lost ? ', and the place is not on the page' : ''}`] : [])];
@@ -105,5 +125,5 @@
     }
     return out;
   };
-  window.siteStep = { phrase, links, ready, done, waits, changes, cut, ticking, sign: () => sign(was || (was = E.see())), look: () => (was = E.see()), left };
+  window.siteStep = { sum, phrase, links, ready, done, waits, changes, cut, ticking, sign: () => sign(was || (was = E.see())), look: () => (was = E.see()), left };
 })();

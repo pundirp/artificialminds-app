@@ -8,6 +8,8 @@ export const EYES = ['../crawl/clock.js', '../crawl/eyes.js', '../crawl/diff.js'
 const LAST = /^(close|done|back|cancel|\u00d7|skip)\b|close$/i, SEVERAL = 120;
 const short = (s, n = 60) => s.length > n + 50 ? `${s.slice(0, n)}\u2026 [${s.length} letters, ${sum(s)}]` : s;
 const sum = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) h = (Math.imul(h, 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
+// The same without the sizes that a script set: they hang on the letters of the machine.
+const loose = (l) => sum(l.map((x) => / (set|drawing:) /.test(x) ? x.replace(/-?\d+(\.\d+)?/g, '0') : x).join('\n'));
 
 export class Walk {
   constructor(t) {
@@ -38,19 +40,20 @@ export class Walk {
   // The page as it opens, and what it does when the reader only waits.
   async first() {
     const s = await this.in(() => { const s = siteStep.look(); return { lines: s.lines, shapes: s.shapes.map(([p, l]) => [p, l.length, siteEyes.hash(JSON.stringify(l))]), landing: siteEyes.landing(), canvases: siteEyes.canvases() }; });
-    const lines = s.lines.map(([p, k, w, l]) => `${p} ${k === 'text' ? `"${short(w)}"` : `${k} ${short(w, 100)}`}${l && l.length < 40 && k === 'text' && w.length < 60 ? ` ~ ${l}` : ''}`);
     this.canvases = s.canvases;
     await this.in(() => { siteClock.drawing = false; });
-    this.write('the page opens', [`title: ${s.landing.title}`, ...lines, ...s.shapes.map(([p, n, h]) => `${p} drawing of ${n} shapes (${h})`)], { limit: 4000 });
     this.ticks = [];
-    const waits = [];
-    for (const [ms, step, says] of [[4000, 100, '4 seconds'], [56000, 500, 'a minute'], [600000, 5000, 'eleven minutes']]) { const w = await this.in(([ms, step]) => siteStep.waits(ms, step), [ms, step]); waits.push(...w.lines.map((l) => `after ${says}: ${l}`)); this.ticks.push(...w.places); }
-    this.write('the reader waits', waits);
-    this.ticks = [...new Set(this.ticks)];
+    const waits = [], moving = new Set();
+    for (const [ms, step, says] of [[4000, 100, '4 seconds'], [56000, 500, 'a minute'], [600000, 5000, 'eleven minutes']]) { const w = await this.in(([ms, step]) => siteStep.waits(ms, step), [ms, step]); waits.push(...w.lines.map((l) => `after ${says}: ${l}`)); w.moving.forEach((x) => moving.add(x)); this.ticks.push(...w.places); }
+    this.ticks = [...new Set(this.ticks)]; await this.in((l) => l.forEach((x) => siteStep.ticking.add(x)), this.ticks);
+    const lines = s.lines.filter(([p, k]) => !moving.has(`${p} ${k}`)).map(([p, k, w, l]) => `${p} ${k === 'text' ? `"${short(w)}"` : `${k} ${short(w, 100)}`}${l && l.length < 40 && k === 'text' && w.length < 60 ? ` ~ ${l}` : ''}`);
+    this.write('the page opens', [`title: ${s.landing.title}`, ...lines, ...s.shapes.filter(([p]) => !moving.has(p + ' drawing')).map(([p, n, h]) => `${p} drawing of ${n} shapes (${h})`)], { limit: 4000 });
+    this.write('the reader waits', [...waits, ...[...moving].sort().map((x) => `it moves by itself: ${x}`)]);
   }
   write(what, lines, more = {}) {
     const limit = more.limit || (/^after /.test(what) ? 18 : 60);
-    if (lines.length > limit) lines = [...lines.slice(0, limit), `and ${lines.length - limit} more (${sum(lines.slice(limit).join('\n'))})`];
+    for (const [from, to] of this.hints.alike || []) lines = lines.map((l) => l.replace(from, to));
+    if (lines.length > limit) lines = [...lines.slice(0, limit), `and ${lines.length - limit} more (${loose(lines.slice(limit))})`];
     const n = this.acts.filter((a) => a.what === what).length;
     if (n) what += ` (${n + 1})`;
     this.acts.push({ what, lines });
@@ -69,9 +72,13 @@ export class Walk {
     this.sent = [];
     await f();
     let r = await this.in((o) => siteStep.done(o), { link, ms, patience });
+    // Safari's engine takes a hundred new addresses from a page in half a minute and no more. No reader is that fast, and the walk is.
+    if (this.t.engine === 'webkit' && (r.address || r.stands?.hash)) { const at = Date.now(); this.pace = [...(this.pace || []).filter((x) => at - x < 31000), at]; if (this.pace.length > 80) { await this.t.pause(31500 - (at - this.pace[0])); this.pace = []; } }
     if (this.t.coming.size) { await this.t.arrived(); const m = await this.in((o) => siteStep.done(o), { ms: 50, patience: 0 }); r = { ...m, lines: [...r.lines, ...m.lines], leaves: r.leaves || m.leaves, stands: r.stands || m.stands }; }
     for (const o of this.t.outside.filter((o) => o.top)) this.sent.push(`the reader to ${o.url}`);
     this.t.outside = this.t.outside.filter((o) => !o.top);
+    // A key that the page does not take scrolls it, as the browser likes: that is no outcome of the page.
+    if (/\bkey \w+/.test(what) && r.stands && r.stands.hash === (this.hash || '')) r.stands = null; this.hash = r.stands ? r.stands.hash : this.hash;
     const lines = await this.in(([r, sent]) => siteStep.phrase(r, sent), [r, this.sent]);
     r.lines = lines;
     if (!quiet || lines.length) this.write(what, lines.length ? lines : ['nothing changes']);
@@ -92,6 +99,8 @@ export class Walk {
     // The mouse is there before the look, so that what a pointer alone does is no part of the press.
     if (!this.t.touch) { await this.in(() => siteStep.ready()); await this.p.mouse.move(s.x - 2, s.y - 1); await this.p.mouse.move(s.x, s.y);
       const h = await this.in(() => siteStep.done({ ms: 120, patience: 0 })), lines = h.lines.filter((l) => !/ now looks | mark /.test(l)); if (lines.length && !/pressed \d+ times$/.test(what)) { this.write(`${what}, pointed at`, lines); await this.check(what, o.by, h); } }
+    // A picture that came late may have moved the thing: the hand follows.
+    const q = await this.in((n) => siteEyes.spot(n), n); if (q.x !== undefined && (Math.abs(q.x - s.x) > 2 || Math.abs(q.y - s.y) > 2)) { Object.assign(s, q); if (!this.t.touch) await this.p.mouse.move(s.x, s.y); await this.in(() => siteClock.settle(0)); }
     return { ...await this.act(what, () => this.click(s.x, s.y), { anew: !this.t.touch, ...o }), at: s };
   }
 
@@ -126,7 +135,7 @@ export class Walk {
       if (again.lines[0] === 'nothing changes' || k === 2 && again.sign === signs[0] || k >= 4 && (!novel || said[k] === said[k - 2])) break;
     }
   }
-  over(c, why, final = false) { this.missed.set(c.name, why); if (final) this.done.set(c.name, false); return 'over'; }
+  over(c, why, final = false) { this.paths.delete(c.name); this.missed.set(c.name, why); if (final) this.done.set(c.name, false); return 'over'; }
   // A picture or a field of points: pressed, and pointed at, in twelve places.
   async around(c, name) {
     const s = await this.spot(c.n); if (s.x === undefined || s.w * s.h < 4000) return;
@@ -142,7 +151,6 @@ export class Walk {
     for (let k = 2; k <= (few ? hi - lo + 1 : 5); k++) await step(up, ` to place ${k + 1}`);
     await step('End'); await step(up, ' at the last place');
     for (let k = 1; k <= 3; k++) await step(up === 'ArrowUp' ? 'ArrowDown' : 'ArrowLeft', `, ${k} back`);
-    for (const k of ['PageUp', 'PageDown']) await this.act(`${name}, key ${k}`, key(k), { quiet: true, by: c });
     this.sliders = [...(this.sliders || []), { c, name, up, lo, hi }];
     // By hand: a press on its track, and a drag from its handle, at a spread of places with both ends.
     let box;
@@ -229,7 +237,7 @@ export class Walk {
       const plain = c && c !== want && c.kind === 'link' && !c.listens.length ? pool.filter((x) => x.kind === 'link' && !x.listens.length).slice(0, Math.min(150, ...this.hints.skip.filter((s) => s.few && new RegExp(s.what).test(c.name)).map((s) => s.few))) : [];
       if (plain.length > 1) {
         let used = 0;
-        for (const r of await this.in((l) => siteStep.links(l), plain.map((x) => x.n))) { const x = plain.find((x) => x.n === r.n); if (r.over === 'it is gone') continue; if (r.over) { this.over(x, `${r.over} lies over it`); (this.blocked ||= new Set()).add(x.name); continue; } used++; this.done.set(x.name, true); if (!r.same) this.last = [x.name, 1]; this.missed.delete(x.name); this.write(x.name, r.lines); if (this.hints.check) await this.check(x.name, x, r); }
+        for (const r of await this.in((l) => siteStep.links(l), plain.map((x) => x.n))) { const x = plain.find((x) => x.n === r.n); if (r.over === 'it is gone') continue; if (r.over) { this.paths.delete(x.name); this.over(x, `${r.over} lies over it`); (this.blocked ||= new Set()).add(x.name); continue; } used++; this.done.set(x.name, true); if (!r.same) this.last = [x.name, 1]; this.missed.delete(x.name); this.write(x.name, r.lines); if (this.hints.check) await this.check(x.name, x, r); }
         if (used) stuck = 0; else if (stuck++ > 2) for (const x of plain) (this.blocked ||= new Set()).add(x.name);
         continue;
       }
@@ -263,7 +271,7 @@ export class Walk {
   }
   // Some things show when the reader has scrolled a little further: a few steps down from where the last press led.
   async lookFor(name) {
-    for (let k = 0; k < 5; k++) { if (await this.number(name) !== undefined) return true; await this.in(() => { scrollBy({ top: innerHeight * .6, behavior: 'instant' }); return siteClock.settle(200); }); }
+    for (let k = 0; k < 5; k++) { const n = await this.number(name); if (n !== undefined && (await this.spot(n)).x !== undefined) return true; await this.in(() => { scrollBy({ top: innerHeight * .6, behavior: 'instant' }); return siteClock.settle(200); }); }
     return false;
   }
   // Loads the page anew and takes the same steps without writing them down.

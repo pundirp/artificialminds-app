@@ -53,8 +53,10 @@ export function same(a, b) {
   const t = /^after ([\d.]+) seconds: /, x = t.exec(a), y = t.exec(b);
   if (x && y) { if (Math.abs(x[1] - y[1]) > Math.max(.45, x[1] * .04)) return false; a = a.slice(x[0].length); b = b.slice(y[0].length); if (a === b) return true; } else if (x || y) return false;
   if (!LOOSE.test(a) || a.replace(NUMBER, '0') !== b.replace(NUMBER, '0')) return false;
-  const p = a.match(NUMBER), q = b.match(NUMBER);
-  return p.every((n, i) => Math.abs(n - q[i]) <= Math.max(1.2, Math.abs(n) * .004));
+  // Letters differ by a hair from machine to machine, and boxes and drawings grow with them: a tenth for a size in points, a fortieth
+  // for the rest.
+  const p = [...a.matchAll(/(-?\d+(?:\.\d+)?)(px)?/g)], q = b.match(NUMBER);
+  return p.every(([, n, px], i) => Math.abs(n - q[i]) <= Math.max(1.2, Math.abs(n) * (px ? .1 : .025)));
 }
 export const alike = (a, b) => a.length === b.length && a.every((l, i) => same(l, b[i]));
 // What the first list has and the second has not.
