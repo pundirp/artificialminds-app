@@ -40,7 +40,7 @@ final class ConnectionTests: FingerCase {
     /// With the network up and the site down every tab says so. When the site stops answering while the app runs, the first request that fails
     /// brings the line, and the first answer takes it away. The made-up site is on this machine.
     func testTheLineComesAndGoesWithTheSite() throws {
-        let line = inFront(app.staticTexts.matching(identifier: "offline-line"))
+        let line = app.staticTexts["offline-line"].firstMatch
         launch(.fresh, ["-uiTestingSiteDown"])
         for name in Self.tabs {
             goTo(name)
@@ -54,10 +54,10 @@ final class ConnectionTests: FingerCase {
         guard let _ = openAPicture() else { return }
         sleep(3)                             // its large file is asked for, and does not come
         closeThePicture()
-        appears(app.staticTexts["offline-line"].firstMatch, "the line, after the first request that failed")
+        appears(line, "the line, after the first request that failed")
         goTo("Latest")
         appears(inFront(app.staticTexts.matching(identifier: "offline-line")), "the line on another tab too")
-        until("the line goes once the site answers again", within: 75) { !app.staticTexts["offline-line"].exists }
+        until("the line goes once the site answers again", within: 75) { !line.exists }
         XCTAssertGreaterThan(Date().timeIntervalSince(began), 70, "and not before")
     }
 
