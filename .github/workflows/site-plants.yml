@@ -1,4 +1,4 @@
-# For two days: the planted faults of the website's tests on GitHub's machines. It goes away before this branch is joined.
+# For some days: the planted faults of the website's tests on GitHub's machines. It goes away before this branch is joined.
 name: Website, planted faults
 
 on:

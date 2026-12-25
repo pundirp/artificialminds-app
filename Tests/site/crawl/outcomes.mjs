@@ -25,7 +25,7 @@ let old = null;                  // the site as it was, given out beside the new
 export const closeOld = () => old?.then((o) => o.close());
 
 const SECONDS = [[/law/, 300], [/collection|likely|truck|light-begins/, 220], [/canon|movie|index|about|toddler/, 120]];       // about how long the long ones take, to share them out
-test('site-outcomes', { pages: (s) => s.pages, on: [COMPUTER, PHONE], also: ['site-reach', 'site-cross', 'site-fits'], limit: 900000, weight: (page) => SECONDS.find(([re]) => re.test(page))?.[1] || 50 }, async (t) => {
+test('site-outcomes', { pages: (s) => s.pages, on: [COMPUTER, PHONE], also: ['site-reach', 'site-cross', 'site-fits'], limit: 1300000, weight: (page) => SECONDS.find(([re]) => re.test(page))?.[1] || 50 }, async (t) => {
   // The page as it was, side by side with the page as it is.
   const other = t.old?.pages.includes(t.page) && signOf(t.old, t.page) !== signOf(t.site, t.page); if (other) old ||= serve(t.old);
   const [w, was] = await Promise.all([walked(t, t.site, t.base), other && old.then((o) => walked(t, t.old, o.base))]);

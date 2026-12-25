@@ -51,7 +51,7 @@
       if (i >= 0) { spent.add(i); if (gone[i][3] !== l[3]) out.push(`${l[0]} "${l[2].slice(0, 60)}" now looks ${l[3] || 'plain'}`); else out.push(`${l[0]} "${l[2].slice(0, 60)}" stands in another order`); } else out.push(tell(l) + (l[3] && l[1] === 'text' && gone.some((g) => g[0] === l[0] && g[1] === l[1] && g[3] !== l[3]) ? ` and looks ${l[3]}` : ''));
     }
     const full = new Set(came.map((l) => l[0] + l[1])), lost = gone.filter((g, i) => keep(g) && !spent.has(i) && !full.has(g[0] + g[1])).map((g) => `gone: ${tell([g[0], g[1], g[2].slice(0, 80)])}`);
-    out.push(...(lost.length > 6 ? [...lost.slice(0, 4), `and ${lost.length - 4} more lines go (${sum(lost)})`] : lost));
+    out.push(...lost);
     // The drawings: the shapes that changed, by their names.
     const S = new Map(); a.shapes.forEach(([p, l], i) => S.set(p + '#' + a.shapes.slice(0, i).filter((x) => x[0] === p).length, l));
     b.shapes.forEach(([p, l], i) => {
@@ -59,11 +59,11 @@
       const id = p + '#' + b.shapes.slice(0, i).filter((x) => x[0] === p).length, w = S.get(id); S.delete(id);
       if (!w) { if (l.length > 3) out.push(`${p} a drawing of ${l.length} shapes comes (${E.hash(JSON.stringify(l))})`); return; }
       const c = []; if (w.length === l.length) l.forEach((x, k) => { if (key(x) !== key(w[k])) c.push(`${x[0] || x[1]} ${x[2] !== w[k][2] ? x[2] : ''}${x[3] !== w[k][3] ? ' is ' + (x[3] || 'plain') : ''}`.trim()); }); else c.push(`it has ${l.length} shapes (${E.hash(JSON.stringify(l))}), ${w.length} before`);
-      if (c.length) out.push(...c.slice(0, 5).map((x) => `${p} drawing: ${x}`), ...(c.length > 5 ? [`${p} drawing: ${c.length - 5} more shapes (${sum(c)})`] : []));
+      if (c.length) out.push(...c.slice(0, 40).map((x) => `${p} drawing: ${x}`), ...(c.length > 40 ? [`${p} drawing: ${c.length - 40} more shapes (${sum(c)})`] : []));
     });
     return out;
   };
-  const LIMIT = 150;
+  const LIMIT = 1000;
   const cut = (l) => l.length <= LIMIT ? l : [...l.slice(0, LIMIT), `and ${l.length - LIMIT} more lines (${sum(l.slice(LIMIT))})`];
   // The words of the page without its numbers: whether a state was seen before.
   const sign = (s) => E.hash(s.lines.filter((l) => !ticks(l)).map((l) => key(l).replace(/\d+/g, '0')).join('\n') + JSON.stringify(s.shapes.filter((x) => !ticking.has(x[0] + ' drawing'))).replace(/\d+/g, '0'));

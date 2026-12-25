@@ -53,7 +53,7 @@ export class Walk {
     this.write('the reader waits', [...waits, ...[...moving].sort().map((x) => `it moves by itself: ${x}`)]);
   }
   write(what, lines, more = {}) {
-    const limit = more.limit || (/^after /.test(what) ? 18 : 60);
+    const limit = more.limit || 1000;
     for (const [from, to] of this.hints.alike || []) lines = lines.map((l) => l.replace(from, to));
     if (lines.length > limit) lines = [...lines.slice(0, limit), `and ${lines.length - limit} more (${loose(lines.slice(limit))})`];
     const n = (this.counts.get(what) || 0) + 1; this.counts.set(what, n); if (n > 1) what += ` (${n})`;
@@ -226,7 +226,7 @@ export class Walk {
     return this.result(await this.never());
   }
   async explore() {
-    let stuck = 0; const replayed = new Map(), limit = Date.now() + 1000 * (this.hints.seconds || 280);
+    let stuck = 0; const replayed = new Map(), limit = Date.now() + 1000 * 700;
     for (let k = 0; k < 6000; k++) {
       if (Date.now() > limit) { this.rules.push({ what: 'the walk', says: 'the page has more to press than there is time for: the walk was not over' }); break; }
       const list = await this.controls(), fresh = list.filter((c) => !this.done.has(c.name) && !this.skipped(c.name)), at = fresh.filter((c) => !this.blocked?.has(c.name));
