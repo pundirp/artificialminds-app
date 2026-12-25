@@ -14,11 +14,6 @@ final class StarterTests: XCTestCase {
         // The UI test waits for this line.
         XCTAssertEqual(r.countLine, "1 result")
     }
-
-    func testBundledIndexDecodes() throws {
-        let d = try Data(contentsOf: Self.starter.appendingPathComponent("app.json"))
-        XCTAssertGreaterThan(try IndexDecoder.decode(d).pieces.count, 10)
-    }
 }
 
 /// The minutes on Home's open card: every essay has a number, and nothing else has (tools/reading-minutes.py).

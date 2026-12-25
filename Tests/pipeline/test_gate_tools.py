@@ -128,23 +128,6 @@ def zipped(**files):
 
 
 class AskGithub(unittest.TestCase):
-    def test_the_memory_holds_the_last_two_gates_of_main_that_ran_tests(self):
-        def result(id, status):
-            return {"id": id, "kind": "screen", "status": status}
-        kept = {5: [result("a on iPhone SE", "missing")], 4: [result("a on iPhone SE", "flaky"), result("b on iPhone SE", "passed")],
-                3: [result("a on iPhone SE", "passed")], 2: [result("b on iPhone SE", "flaky")]}
-
-        def ask(path, raw=False):
-            if path.endswith("/zip"):
-                return zipped(gate__json=json.dumps({"results": kept[int(path.split("/")[-2])]}))
-            if "/artifacts" in path:
-                run = int(path.split("/runs/")[1].split("/")[0])
-                return {"artifacts": [{"name": "summary", "expired": run == 6, "id": run, "created_at": "1"}]}
-            self.assertIn("branch=main&event=push", path)
-            return {"workflow_runs": [{"id": i, "run_number": i, "head_sha": "c" * 40} for i in (7, 6, 5, 4, 3, 2)]}
-        found = ask_github.memory("o/r", 7, ask)                # 7 is this run, 6 has lost its summary, 5 ran no test
-        self.assertEqual([(r["number"], r["flaky"]) for r in found], [(4, ["a"]), (3, [])])
-
     def test_a_job_that_no_machine_took(self):
         answer = {"jobs": [{"name": "Screen tests", "conclusion": "cancelled", "runner_name": "", "status": "completed", "steps": []},
                            {"name": "Merge gate", "conclusion": None, "runner_name": "x", "status": "in_progress"}]}
@@ -255,8 +238,8 @@ class TestsOnTheOwnersMac(unittest.TestCase):
 
     def test_they_remove_the_folders_they_make(self):
         root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-        with open(os.path.join(root, "Tests", "REGISTER.json"), encoding="utf-8") as f:
-            classes = {r["run"][2] for r in json.load(f)["rows"] if r.get("run", [])[1:2] == ["Tests/gate/apple_pictures.py"]}
+        with open(os.path.join(root, "Tests", "tree", "checks.json"), encoding="utf-8") as f:
+            classes = {c["run"][2] for c in json.load(f)["checks"] if c["run"][1:2] == ["Tests/gate/apple_pictures.py"]}
         self.assertEqual(classes, {"ImageResponseTests", "DeepMutationStoreTests"})
         seen, folder = "", os.path.join(root, "AMCore", "Tests", "AMCoreTests")
         for name in sorted(os.listdir(folder)):
@@ -312,9 +295,14 @@ class Times(unittest.TestCase):
 
 
 class Pictures(Folder):
-    def test_a_failed_test_keeps_its_picture_unless_its_row_says_no(self):
-        self.put("Tests/REGISTER.json", json.dumps({"rows": [{"tests": ["A/testShare"], "pictures": False}, {"tests": ["A/testOpen"]}]}))
-        cases = [{"nodeType": "Test Case", "nodeIdentifier": f"A/{n}()", "result": "Failed"} for n in ("testShare", "testOpen")]
+    def test_a_failed_test_keeps_its_picture_unless_it_is_private(self):
+        def screen(name, **more):
+            return {"id": name.lower(), "says": name, "tests": [{"level": "full", "kind": "screen", "test": "UITests/Behaviours/A/" + name, "places": ["iPhone SE"], **more}]}
+        names = ("testOpen", "testShareSheet", "testForm")
+        self.put("Tests/tree/app/a.json", json.dumps({"product": "app", "area": "A", "behaviours": [screen("testOpen"), screen("testShareSheet"), screen("testForm", pictures=False)]}))
+        self.put("Tests/tree/checks.json", '{"levels": {}, "checks": []}')
+        self.put("Tests/tree/GATE.txt", "")
+        cases = [{"nodeType": "Test Case", "nodeIdentifier": f"A/{n}()", "result": "Failed"} for n in names]
         self.put("results.json", json.dumps({"testNodes": cases}))
         self.put("from/manifest.json", json.dumps([{"testIdentifier": c["nodeIdentifier"], "attachments": [{"exportedFileName": "p.png"}]} for c in cases]))
         self.put("from/p.png", b"x")

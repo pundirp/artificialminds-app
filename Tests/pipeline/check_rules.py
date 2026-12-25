@@ -224,7 +224,7 @@ def no_network(root):
     # Built in parts: this file and the runner's tests name what they look for. The page checks answer for the site's
     # address from the bundle, so an address alone is no break, and a call is.
     call = "|".join((r"\burllib\.request", r"\bhttp\.client", r"\bimport (?:requests|socket)\b", r"\bURL" + "Session",
-                     r"(?<![.\w])fet" + r"ch\(\s*['\"`]http", r"\bcu" + r"rl\s+\S*http", r"\bwg" + r"et\s"))
+                     r"(?<![.\w])fet" + r"ch\(\s*['\"`]http", r"\bcu" + r"rl\b.*http", r"\bwg" + r"et\s"))
     paths = [p for p in files_under(root, "Tests") + files_under(root, SCREEN_TESTS) + files_under(root, FINGER) if p.endswith(CODE)]
     yield from find_in(root, paths, call, "a test that could call an outside host")
 

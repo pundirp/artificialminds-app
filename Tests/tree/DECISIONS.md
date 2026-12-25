@@ -8,3 +8,5 @@ A change of the gate has the word "gate". A higher budget has "budget" and "owne
 2026-12-25 | steward | apple-pictures | EXTEND | macOS already ran the cut JPEG in the same gate job, so the same test on the iPhone SE simulator goes
 2026-12-25 | steward | layout-widths | EXTEND | the text sizes between 100 and 135 percent join it in the quick check, and the gate's own job for them goes
 2026-12-25 | steward | drift-bundle, drift-hooks, drift-words | OUT | an older copy of the website is news and no fault, so they left the levels for the release checklist
+2026-12-25 | steward | unit-logic, unit-search | OUT | 18 unit tests that a broader test repeats went; the few cases only they had moved into it
+2026-12-25 | steward | all | OUT | planted faults went from 116 to 43: one for each gate test and quick check, and one for the finger library itself

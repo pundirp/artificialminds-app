@@ -250,35 +250,6 @@ final class DeepIndexSyncTests: XCTestCase {
         XCTAssertNil(nothing)
         XCTAssertEqual(LaunchState.resolve(hasIndex: nothing != nil, online: true, loading: false), .firstVisitNeedsConnection)
     }
-
-    /// Two forced refreshes at once, the first answered slowly: whatever the order, the file on the device and the index
-    /// in memory agree, and a restart reads the same.
-    func testOverlappingRefreshesAgree() async throws {
-        for (slow, quick) in [(0, 1), (1, 0), (2, 2)] {
-            let folder = tempDir()
-            let net = DSSNet()
-            let sync = IndexSync(client: net, folder: folder)
-            await sync.loadStored(starter: Fixture.appJSON)
-            await net.onSteps(address, [.init(delay: 0.3, result: dssOK(DSSBodies.good[slow])), .init(delay: 0, result: dssOK(DSSBodies.good[quick]))])
-            let a = Task { await sync.refresh(force: true) }
-            await dssWait { await net.count() >= 1 }
-            let b = await sync.refresh(force: true)
-            let aOut = await a.value
-            for o in [aOut, b] {
-                switch o {
-                case .updated, .unchanged: break
-                default: XCTFail("\(o)")
-                }
-            }
-            let current = await sync.current
-            let disk = diskIndex(folder)
-            XCTAssertNotNil(disk)
-            XCTAssertEqual(disk.flatMap { try? IndexDecoder.decode($0) }, current, "\(slow)/\(quick): device and memory disagree")
-            let restarted = IndexSync(client: net, folder: folder)
-            let loaded = await restarted.loadStored(starter: nil)
-            XCTAssertEqual(loaded, current)
-        }
-    }
 }
 
 final class DeepIndexDiffTests: XCTestCase {
