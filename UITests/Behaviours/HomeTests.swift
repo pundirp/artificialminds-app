@@ -5,7 +5,7 @@ final class HomeTests: FingerCase {
     /// A tap on its words opens the essay, and a swipe back returns to the card, still open.
     func testACardOpensAndItsWordsOpenTheEssay() {
         launch()
-        let essay = Essay.likelyStory, all = cards()
+        let essay = Essay.talkingMachine, all = cards()      // on neither device among the cards tapped first
         // From the lowest up, so that the cards over an open one stay where they are.
         let inSight = everything().filter { all.contains($0.id) && readable.contains($0.frame) }.sorted { $0.frame.minY > $1.frame.minY }
         XCTAssertGreaterThanOrEqual(inSight.count, 2, "Home shows some cards on its first screen")
@@ -18,7 +18,9 @@ final class HomeTests: FingerCase {
         bring(words, "the open card's words")
         tap(words, "the open card's words")
         pageShown(essay)
-        XCTAssertTrue(pageWordsInSight().contains { $0.label.contains(essay.title) }, "the page opens with its title on the screen")
+        // The page's title is in two parts.
+        let title = pageWordsInSight().map { $0.label.trimmingCharacters(in: .whitespaces) }.contains { $0.count > 12 && essay.title.hasPrefix($0) }
+        XCTAssertTrue(title, "the page opens with its title on the screen")
         leaveTheReader()
         appears(read, "the open card, after a swipe back")
     }
