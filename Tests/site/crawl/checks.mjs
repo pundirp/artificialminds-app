@@ -40,6 +40,8 @@ export async function gallery(w, { what, r }) {
   if (!is) return;
   const { t } = w, ids = Object.keys(t.facts.pictures), id = ids[is.number - 1], p = t.facts.pictures[id], bad = [];
   if (!p) return [`the ruler says picture ${is.number}, and there are ${ids.length}`];
+  // Its note and its maker show at a press on a small sign: here they are written down for each picture, so that a change is told.
+  if (w.write && !(w.pictures ||= new Set()).has(id)) { w.pictures.add(id); w.write(`what stands with "${p.title}"`, [`note "${is.note}"`, `made by ${is.artist}`]); }
   const own = p.file.replace(/\.\w+$/, '');
   if (!t.same(is.name, `"${p.title}"`)) bad.push(`it is called ${is.name}`);
   if (!t.same(is.note, p.note)) bad.push(`its note reads "${is.note.slice(0, 60)}"`);

@@ -5,6 +5,8 @@ const NUMBER = /-?\d+(?:\.\d+)?/g, LOOSE = /^(?:after ([\d.]+) seconds: )?(?:gon
 export function same(a, b) {
   if (a === b) return true;
   const t = /^after ([\d.]+) seconds: /, x = t.exec(a), y = t.exec(b);
+  // What comes at the end of the first moment stands now with its time and now without.
+  if (!x !== !y && +(x || y)[1] <= 3.5) return same(x ? a.slice(x[0].length) : a, y ? b.slice(y[0].length) : b);
   if (x && y) { if (Math.abs(x[1] - y[1]) > Math.max(.45, x[1] * .04)) return false; a = a.slice(x[0].length); b = b.slice(y[0].length); if (a === b) return true; } else if (x || y) return false;
   if (!LOOSE.test(a) || a.replace(NUMBER, '0') !== b.replace(NUMBER, '0')) return false;
   const q = b.match(NUMBER) || []; return (a.match(NUMBER) || []).every((n, i) => Math.abs(n - q[i]) <= Math.max(1.2, Math.abs(n) * .01));

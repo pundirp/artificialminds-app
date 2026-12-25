@@ -101,7 +101,9 @@ export class Walk {
     if (s.moved) { await this.in(() => siteClock.settle(200)); s = await this.in((n) => siteEyes.spot(n), n); }
     return s;
   }
-  async click(x, y) { const m = this.p; if (this.t.touch) await m.touchscreen.tap(x, y); else { await m.mouse.move(x - 2, y - 1); await m.mouse.move(x, y); await m.mouse.down(); await m.mouse.up(); } }
+async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); await f(); await this.in(([k, n]) => siteStep.arrived(k, n), [kind, n]); }
+  key(k) { return this.sure('keydown', () => this.p.keyboard.press(k)); }
+  click(x, y) { const m = this.p; return this.sure('click', async () => { if (this.t.touch) await m.touchscreen.tap(x, y); else { await m.mouse.move(x - 2, y - 1); await m.mouse.move(x, y); await m.mouse.down(); await m.mouse.up(); } }); }
   async press(n, what, o = {}) {
     const s = await this.spot(n);
     if (s.x === undefined) return { over: s.over || 'it is gone' };
@@ -152,7 +154,7 @@ export class Walk {
   }
   async slide(c, name) {
     this.done.set(name, true); this.last = [name, 1];
-    const at = () => this.in((n) => { const e = siteEyes.find(n); return e ? +(e.getAttribute('aria-valuenow') ?? e.value) : NaN; }, c.n), key = (k) => async () => { await this.in((n) => siteEyes.find(n).focus({ preventScroll: true }), c.n); await this.p.keyboard.press(k); };
+    const at = () => this.in((n) => { const e = siteEyes.find(n); return e ? +(e.getAttribute('aria-valuenow') ?? e.value) : NaN; }, c.n), key = (k) => async () => { await this.in((n) => siteEyes.find(n).focus({ preventScroll: true }), c.n); await this.key(k); };
     const step = async (k, more = '') => { await this.act(`${name}, key ${k}${more}`, key(k), { by: c }); return at(); };
     await step('Home'); let up = 'ArrowUp', v = await at(), w = await step('ArrowUp', ' from the first place');
     if (w === v) { up = 'ArrowRight'; w = await step('ArrowRight', ' from the first place'); }
@@ -179,7 +181,7 @@ export class Walk {
       await this.p.mouse.move(2, 2);
     }
   }
-  async type(c, words) { const s = await this.spot(c.n); if (s.x === undefined) return s.over || 'it is gone'; await this.in((n) => { const e = siteEyes.find(n); e.focus({ preventScroll: true }); e.select?.(); }, c.n); await this.p.keyboard.press('Delete'); if (words) if (words.length > 90) await this.p.keyboard.insertText(words); else await this.p.keyboard.type(words); }
+  async type(c, words) { const s = await this.spot(c.n); if (s.x === undefined) return s.over || 'it is gone'; await this.in((n) => { const e = siteEyes.find(n); e.focus({ preventScroll: true }); e.select?.(); }, c.n); await this.key('Delete'); if (words) if (words.length > 90) await this.p.keyboard.insertText(words); else await this.p.keyboard.type(words); }
   async fields(c, name) {
     this.done.set(name, true);
     for (const w of this.hints.type?.[c.id] || this.hints.type?.['*'] || ['a small test']) {
@@ -187,7 +189,7 @@ export class Walk {
       if (why.over) return this.over(c, `${why.over} lies over it`);
       this.changed.set(name, new Set());
     }
-    if (await this.in((n) => { const e = siteEyes.find(n); return !!e && e.localName === 'input' && siteEyes.visible(e); }, c.n)) { const r = await this.act(`${name}, then key Enter`, () => this.p.keyboard.press('Enter'), { by: c }); if (r.lines.some((l) => l !== 'nothing changes')) (this.enters ||= new Set()).add(name); }
+    if (await this.in((n) => { const e = siteEyes.find(n); return !!e && e.localName === 'input' && siteEyes.visible(e); }, c.n)) { const r = await this.act(`${name}, then key Enter`, () => this.key('Enter'), { by: c }); if (r.lines.some((l) => l !== 'nothing changes')) (this.enters ||= new Set()).add(name); }
     this.last = [name, 1];
   }
   async choose(c, name) {
@@ -207,7 +209,7 @@ export class Walk {
       if (way === 'button') { const l = (await this.controls()).filter((c) => LAST.test(c.words) && c.kind === 'button'); let hit = false; for (const c of l.reverse()) { const s = await this.spot(c.n); if (s.x !== undefined) { await this.act(`${over || 'what lies over the page'} put away by ${c.name}`, () => this.click(s.x, s.y)); hit = true; break; } } if (!hit) continue; }
       else if (way === 'Back') { if (!await this.in(() => !!history.state || location.hash.length > 1)) continue; await this.act(`${over || 'what lies over the page'} put away by the browser's Back`, async () => { await this.in(() => { history.back(); }); }); }
       else if (way === 'beside') { if (this.hints.noBeside) continue; await this.act(`${over || 'what lies over the page'} put away by a press beside it`, () => this.click(3, Math.round(this.p.viewportSize().height / 2))); }
-      else await this.act(`${over || 'what lies over the page'} put away by ${way}`, () => this.p.keyboard.press(way));
+      else await this.act(`${over || 'what lies over the page'} put away by ${way}`, () => this.key(way));
       if (await this.in(() => siteStep.sign()) !== had) return true;
     }
     return false;
@@ -237,7 +239,7 @@ export class Walk {
       // A panel that covers the page has nothing new in it: its keys are tried once, and it is put away.
       const over = c && !top.length && c !== want ? await this.in((n) => { const o = siteEyes.overlays().at(-1); return o && siteEyes.spot(n).over ? siteEyes.place(o) : ''; }, c.n) : '';
       if (over && stuck < 3) {
-        if (!(this.keyed ||= new Set()).has(over)) { this.keyed.add(over); for (const k of this.hints.openKeys || ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowLeft', 'ArrowLeft', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End']) await this.act(`${over} is open, key ${k}`, () => this.p.keyboard.press(k), { quiet: true }); }
+        if (!(this.keyed ||= new Set()).has(over)) { this.keyed.add(over); for (const k of this.hints.openKeys || ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowLeft', 'ArrowLeft', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End']) await this.act(`${over} is open, key ${k}`, () => this.key(k), { quiet: true }); }
         stuck = await this.putAway() ? 0 : stuck + 1; continue;
       }
       // Links that nothing listens to are taken in one go.
@@ -291,7 +293,7 @@ export class Walk {
   async redo(name, patience) {
     const c = (await this.controls()).find((c) => c.name === name); if (!c) return;
     await this.in(() => siteStep.ready());
-    if (c.kind === 'field') await this.type(c, (this.hints.type?.[c.id] || this.hints.type?.['*'] || ['a small test']).at(-1)).then(() => this.enters?.has(name) && this.p.keyboard.press('Enter'));
+    if (c.kind === 'field') await this.type(c, (this.hints.type?.[c.id] || this.hints.type?.['*'] || ['a small test']).at(-1)).then(() => this.enters?.has(name) && this.key('Enter'));
     else { const s = await this.spot(c.n); if (s.x === undefined) return; await this.click(s.x, s.y); }
     await this.in((patience) => siteStep.done({ patience }), patience); this.last = [name, 1];
   }
@@ -312,13 +314,13 @@ export class Walk {
     const list = this.hints.keys || ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Enter', '/', 'Escape'];
     if (this.t.touch) return;
     await this.open();
-    for (const k of list) await this.act(`key ${k} on the open page`, () => this.p.keyboard.press(k === ' ' ? 'Space' : k), { quiet: true });
+    for (const k of list) await this.act(`key ${k} on the open page`, () => this.key(k === ' ' ? 'Space' : k), { quiet: true });
     // A thing that is no button must answer Enter and the space bar as well: the first of each kind.
     const l = await this.controls(), kinds = new Set();
     for (const c of l) {
       const kind = c.where + '|' + c.kind + '|' + c.cls; if (kinds.has(kind) || !/thing|button/.test(c.kind) || c.disabled || !c.listens.includes('keydown') && kinds.size > 12) continue;
       kinds.add(kind); const name = c.name; if (this.skipped(name) || /share|menu/i.test(c.words)) continue;
-      for (const k of ['Enter', 'Space']) { if (!await this.in((n) => { const e = siteEyes.find(n); if (!e || !siteEyes.visible(e)) return false; e.focus({ preventScroll: true }); return document.activeElement === e; }, c.n)) break; const r = await this.act(`${name}, key ${k}`, () => this.p.keyboard.press(k), { by: c }); if (r.lines[0] !== 'nothing changes') { for (const q of this.hints.openKeys || []) await this.act(`${name}, key ${k}, then key ${q}`, () => this.p.keyboard.press(q), { quiet: true }); await this.act(`${name}, key ${k}, then key Escape`, () => this.p.keyboard.press('Escape'), { quiet: true }); } }
+      for (const k of ['Enter', 'Space']) { if (!await this.in((n) => { const e = siteEyes.find(n); if (!e || !siteEyes.visible(e)) return false; e.focus({ preventScroll: true }); return document.activeElement === e; }, c.n)) break; const r = await this.act(`${name}, key ${k}`, () => this.key(k), { by: c }); if (r.lines[0] !== 'nothing changes') { for (const q of this.hints.openKeys || []) await this.act(`${name}, key ${k}, then key ${q}`, () => this.key(q), { quiet: true }); await this.act(`${name}, key ${k}, then key Escape`, () => this.key('Escape'), { quiet: true }); } }
     }
   }
   // Every ordered pair of the controls that change the same part of the page, each straight after the other.
@@ -350,7 +352,7 @@ export class Walk {
     const s = this.sliders || [];
     for (let i = 0; i < s.length; i++) for (let j = 0; j < s.length; j++) if (i !== j && s[i].c.where === s[j].c.where) {
       const [a, b] = [s[i], s[j]], na = a.hi - a.lo + 1, nb = b.hi - b.lo + 1; if (na * nb > 200) { this.note(`${a.name} and ${b.name} have ${na * nb} pairs of places`); continue; }
-      await this.open({}); const A = await this.number(a.name), B = await this.number(b.name), go = async (n, k) => { await this.in((n) => siteEyes.find(n).focus({ preventScroll: true }), n); await this.p.keyboard.press(k); };
+      await this.open({}); const A = await this.number(a.name), B = await this.number(b.name), go = async (n, k) => { await this.in((n) => siteEyes.find(n).focus({ preventScroll: true }), n); await this.key(k); };
       await this.in(() => siteStep.ready()); await go(A, 'Home'); await go(B, 'Home'); await this.in(() => siteStep.done({ patience: 0 }));
       const down = (x) => x.up === 'ArrowUp' ? 'ArrowDown' : 'ArrowLeft';
       for (let y = 0; y < nb; y++) { if (y) await this.act(`${b.name} goes to place ${y + 1} while ${a.name} is at ${(y - 1) % 2 ? 1 : na}`, () => go(B, b.up), { patience: 0, by: b.c }); for (let x = 1; x < na; x++) await this.act(`${a.name} goes to place ${y % 2 ? na - x : x + 1} while ${b.name} is at ${y + 1}`, () => go(A, y % 2 ? down(a) : a.up), { patience: 0, by: a.c }); }

@@ -18,6 +18,9 @@
   const stop = Event.prototype.preventDefault;
   for (const k of ['stopPropagation', 'stopImmediatePropagation']) { const f = Event.prototype[k]; Event.prototype[k] = function () { if (this.type === 'click' && !this.siteTold) { const n = left.length; last(this); if (left.length > n) this.siteTold = left[left.length - 1]; } return f.call(this); }; }
   Event.prototype.preventDefault = function () { if (this.siteTold) { const i = left.indexOf(this.siteTold); if (i >= 0) left.splice(i, 1); this.siteTold = null; } return stop.call(this); };
+  // A finger's press and a key reach the page a little later than the hand has made them, on a busy machine much later: they are counted.
+  const came = { click: 0, keydown: 0 }; for (const k in came) addEventListener(k, () => { came[k]++; }, true);
+  const arrived = async (k, n) => { for (const end = C.real.now() + 700; came[k] === n && C.real.now() < end;) await new Promise((f) => C.real.set(f, 8)); };
   window.open = (u) => { if (u) note(String(u), true); return null; };
   window.print = () => { left.push({ url: 'the print panel' }); };
   const copy = (x) => { left.push({ url: `the clipboard, with "${E.short(String(x), 200)}"` }); return Promise.resolve(); };
@@ -125,5 +128,5 @@
     }
     return out;
   };
-  window.siteStep = { sum, phrase, links, ready, done, waits, changes, cut, ticking, sign: () => sign(was || (was = E.see())), look: () => (was = E.see()), left };
+  window.siteStep = { came, arrived, sum, phrase, links, ready, done, waits, changes, cut, ticking, sign: () => sign(was || (was = E.see())), look: () => (was = E.see()), left };
 })();
