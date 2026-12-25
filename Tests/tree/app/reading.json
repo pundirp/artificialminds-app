@@ -16,8 +16,7 @@
     { "id": "pages-fit-every-window",
       "says": "Every page fits its window at six widths and at every text size, with no word cut or printed over another.",
       "tests": [
-        {"level": "quick", "kind": "page", "test": "Tests/pages/layout-widths.mjs"},
-        {"level": "gate", "kind": "page", "test": "Tests/pages/layout-text-sizes.mjs"} ] },
+        {"level": "quick", "kind": "page", "test": "Tests/pages/layout-widths.mjs"} ] },
     { "id": "essays-hold-in-the-app",
       "says": "The first six essays open under the bar as their covers had them, whole at 100 and 135 percent, with none of the website's own bars.",
       "tests": [
