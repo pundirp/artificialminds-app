@@ -179,7 +179,11 @@ jobs:
           {
             set +e
             LAST=$(( T0 + 26 * 60 ))                     # the budget; the job has 29 minutes, the rest is to write down what ran
-            tries=2; [ -z "$PLANTS" ] || tries=1
+            tries=1
+            python3 Tests/gate/made_up_sites.py "$PWD/.gate/sites" > /dev/null &
+            sites=$!
+            for _ in $(seq 60); do [ -f .gate/sites/ports.env ] && break; sleep 0.5; done
+            while IFS="=" read -r k v; do export "TEST_RUNNER_$k=$v"; done < .gate/sites/ports.env
             waits=""
             while read -r short id; do
               bash Tests/gate/run_tests.sh "$short" "$id" "$tries" "$LAST" < /dev/null &
@@ -196,7 +200,7 @@ jobs:
               while sleep 30; do echo "$(date +%s) $(sysctl -n vm.loadavg) $(xcrun simctl list devices booted | grep -c Booted)"; done ) > .gate/load.txt < /dev/null &
             busy=$!
             wait $waits
-            kill "$busy"
+            kill "$busy" "$sites"
             python3 Tests/gate/scrub.py .gate/load.txt > gate-out/load.txt
             worst=0
             for short in se ipad; do

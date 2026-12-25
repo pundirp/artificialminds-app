@@ -487,7 +487,6 @@
    "name": "A tap on a closed card opens it in its place and closes the open one, a tap on its words opens the essay, and a swipe back returns to the open card",
    "area": "Home",
    "levels": [
-    "gate",
     "full"
    ],
    "devices": [
@@ -504,11 +503,11 @@
    "name": "Any part of the open card opens its essay, its last line holds the date, the minutes and Read, and a finger that scrolls over it opens nothing",
    "area": "Home",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
+    "iPhone SE"
    ],
    "kind": "screen",
    "tests": [
@@ -520,6 +519,7 @@
    "name": "A card that stands low on a phone opens whole and in sight",
    "area": "Home",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
@@ -535,11 +535,11 @@
    "name": "A first visit has the introduction until it is closed, and every piece has its card and title",
    "area": "Home",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
+    "iPhone SE"
    ],
    "kind": "screen",
    "tests": [
@@ -551,6 +551,7 @@
    "name": "Home stands where it was after a turn, and beside the list a newly chosen card starts at its top",
    "area": "Home",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
@@ -566,11 +567,11 @@
    "name": "Latest lists every piece under its month, and a card fills its line and shows its drawing whole",
    "area": "Latest",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
+    "iPhone SE"
    ],
    "kind": "screen",
    "tests": [
@@ -582,11 +583,11 @@
    "name": "Back from an essay returns to the same row of Latest, also after a turn on the way",
    "area": "Latest",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
+    "iPhone SE"
    ],
    "kind": "screen",
    "tests": [
@@ -598,6 +599,7 @@
    "name": "A piece that came since the last visit says New, once",
    "area": "Latest",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
@@ -613,7 +615,6 @@
    "name": "Close, and a swipe back, leave an experiment and return to its row in the list",
    "area": "Experiments",
    "levels": [
-    "gate",
     "full"
    ],
    "devices": [
@@ -630,11 +631,11 @@
    "name": "After a turn over an experiment its card is in sight on the way back, by Close and by the essay",
    "area": "Experiments",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
+    "iPhone SE"
    ],
    "kind": "screen",
    "tests": [
@@ -646,7 +647,6 @@
    "name": "The Mirror Search takes a typed line, File it can be reached over the keyboard, and the page goes on",
    "area": "Experiments",
    "levels": [
-    "gate",
     "full"
    ],
    "devices": [
@@ -663,10 +663,10 @@
    "name": "In Where the Light Begins a finger that scrolls answers nothing, and one that takes the marker or taps the column answers",
    "area": "Experiments",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
     "iPad Pro 13-inch"
    ],
    "kind": "screen",
@@ -679,10 +679,10 @@
    "name": "In The Stitched Movie a tap on the change finds it, one beside it does not, and the blank goes and comes back",
    "area": "Experiments",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
     "iPad Pro 13-inch"
    ],
    "kind": "screen",
@@ -695,11 +695,11 @@
    "name": "An essay leads to its experiment and From the essay leads back to the same essay, with no second copy",
    "area": "Experiments",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
+    "iPhone SE"
    ],
    "kind": "screen",
    "tests": [
@@ -711,7 +711,6 @@
    "name": "A tap opens the picture tapped, a swipe shows the next, and Close returns to the collection",
    "area": "Gallery (Still Point)",
    "levels": [
-    "gate",
     "full"
    ],
    "devices": [
@@ -728,7 +727,6 @@
    "name": "A turn keeps the pictures that were in sight, also when a picture was open",
    "area": "Gallery (Still Point)",
    "levels": [
-    "gate",
     "full"
    ],
    "devices": [
@@ -793,11 +791,11 @@
    "name": "A drag of the grip that is taken away changes nothing, and a turn during it keeps the number",
    "area": "Gallery (Still Point)",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
+    "iPhone SE"
    ],
    "kind": "screen",
    "tests": [
@@ -825,11 +823,11 @@
    "name": "A picture's note opens whole over the arrows, nothing lies on the picture, and a picture with no note offers none",
    "area": "Gallery (Still Point)",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
+    "iPhone SE"
    ],
    "kind": "screen",
    "tests": [
@@ -904,7 +902,6 @@
    "name": "An essay can be read from its title to its end, with no empty screen on the way",
    "area": "Reading an article",
    "levels": [
-    "gate",
     "full"
    ],
    "devices": [
@@ -921,7 +918,6 @@
    "name": "A page does not move after it has opened",
    "area": "Reading an article",
    "levels": [
-    "gate",
     "full"
    ],
    "devices": [
@@ -939,10 +935,10 @@
    "name": "An essay at a kept place and after a jump, an experiment and the Gallery hold still too",
    "area": "Reading an article",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
     "iPad Pro 13-inch"
    ],
    "kind": "screen",
@@ -955,11 +951,11 @@
    "name": "The first six essays open under the bar as their covers had them, whole at 100 and 135 percent, with none of the website's own bars",
    "area": "Reading an article",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
+    "iPhone SE"
    ],
    "kind": "screen",
    "tests": [
@@ -972,10 +968,10 @@
    "name": "So do the other five essays and the privacy policy",
    "area": "Reading an article",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
     "iPad Pro 13-inch"
    ],
    "kind": "screen",
@@ -988,10 +984,10 @@
    "name": "So do the five experiments, and their pages reach the screen's foot",
    "area": "Reading an article",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
     "iPad Pro 13-inch"
    ],
    "kind": "screen",
@@ -1020,11 +1016,11 @@
    "name": "The bar goes away on reading on and comes back on a small pull, at the ends, after a turn and a jump, and a tap on the clock goes to the top",
    "area": "Reading an article",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
+    "iPhone SE"
    ],
    "kind": "screen",
    "tests": [
@@ -1036,11 +1032,11 @@
    "name": "At an essay's end other essays, Load more, Share and the words that go Home each do their work",
    "area": "Reading an article",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
+    "iPhone SE"
    ],
    "kind": "screen",
    "tests": [
@@ -1052,11 +1048,11 @@
    "name": "A source opens as a note over the page, can always be closed, and its link leads on and back",
    "area": "Reading an article",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
+    "iPhone SE"
    ],
    "kind": "screen",
    "tests": [
@@ -1068,11 +1064,11 @@
    "name": "A Canon book opens over the shelf with the bar there, and Back returns to the shelf as it was",
    "area": "Reading an article",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
+    "iPhone SE"
    ],
    "kind": "screen",
    "tests": [
@@ -1116,10 +1112,10 @@
    "name": "The cover shown while a page loads is that page's own top",
    "area": "Reading an article",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
     "iPad Pro 13-inch"
    ],
    "kind": "screen",
@@ -1132,7 +1128,6 @@
    "name": "The logo goes Home from the second article in one step, with every card closed",
    "area": "Going back and going Home",
    "levels": [
-    "gate",
     "full"
    ],
    "devices": [
@@ -1149,10 +1144,10 @@
    "name": "So it does from an experiment, a search result and About, and on Home it closes the open card",
    "area": "Going back and going Home",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
     "iPad Pro 13-inch"
    ],
    "kind": "screen",
@@ -1166,10 +1161,10 @@
    "name": "The arrow in the bar goes back one page, and there is none where one page back is Home",
    "area": "Going back and going Home",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
     "iPad Pro 13-inch"
    ],
    "kind": "screen",
@@ -1182,11 +1177,11 @@
    "name": "A finger from near the left edge goes one page back, from an article and from an experiment, and not with the share panel up",
    "area": "Going back and going Home",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
+    "iPhone SE"
    ],
    "kind": "screen",
    "tests": [
@@ -1198,11 +1193,11 @@
    "name": "The page keeps every other drag that starts near its edge, also one over a wide drawing",
    "area": "Going back and going Home",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
+    "iPhone SE"
    ],
    "kind": "screen",
    "tests": [
@@ -1230,7 +1225,6 @@
    "name": "A chapter chosen in Contents lands under the bar and is marked",
    "area": "Contents",
    "levels": [
-    "gate",
     "full"
    ],
    "devices": [
@@ -1247,10 +1241,10 @@
    "name": "Contents has the article's card and all its parts in order, and each row leads to its place",
    "area": "Contents",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
     "iPad Pro 13-inch"
    ],
    "kind": "screen",
@@ -1263,6 +1257,7 @@
    "name": "Beside the page the mark in Contents follows it, also under a moving finger, and at the title nothing is marked",
    "area": "Contents",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
@@ -1278,11 +1273,11 @@
    "name": "Contents opens with its marked row in sight, at the largest text and after a turn",
    "area": "Contents",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
+    "iPhone SE"
    ],
    "kind": "screen",
    "tests": [
@@ -1294,10 +1289,10 @@
    "name": "A finger that scrolls over Contents opens nothing, and a tap opens the chapter",
    "area": "Contents",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
     "iPad Pro 13-inch"
    ],
    "kind": "screen",
@@ -1326,6 +1321,7 @@
    "name": "Closing the iPad's column keeps the chapter, and the text stands in the middle with it and without it",
    "area": "Contents",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
@@ -1341,7 +1337,6 @@
    "name": "A tap on an article in the Menu opens it, and a finger that rests and scrolls or slides sideways opens nothing",
    "area": "Menu",
    "levels": [
-    "gate",
     "full"
    ],
    "devices": [
@@ -1358,10 +1353,10 @@
    "name": "The same holds on the Menu's site map and on Search's rows, and a pull from the top closes the Menu",
    "area": "Menu",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
     "iPad Pro 13-inch"
    ],
    "kind": "screen",
@@ -1374,11 +1369,11 @@
    "name": "The Menu's rows are those that apply to the page under it",
    "area": "Menu",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
+    "iPhone SE"
    ],
    "kind": "screen",
    "tests": [
@@ -1406,10 +1401,10 @@
    "name": "The Menu starts with full rows of articles, the open one marked among them, and Load more brings the rest",
    "area": "Menu",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
     "iPad Pro 13-inch"
    ],
    "kind": "screen",
@@ -1422,10 +1417,10 @@
    "name": "Typing in the Menu finds articles and chapters, offers the full search where it finds none, and an empty field brings the rows back",
    "area": "Menu",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
     "iPad Pro 13-inch"
    ],
    "kind": "screen",
@@ -1438,10 +1433,10 @@
    "name": "The site map in the Menu is the one in Search, and its rows open their place",
    "area": "Menu",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
     "iPad Pro 13-inch"
    ],
    "kind": "screen",
@@ -1454,7 +1449,6 @@
    "name": "A search result opens at its own line, and a swipe back returns to the same results",
    "area": "Search",
    "levels": [
-    "gate",
     "full"
    ],
    "devices": [
@@ -1471,10 +1465,10 @@
    "name": "Each kind of row on the map opens its place: an article, a chapter, an experiment, the Gallery",
    "area": "Search",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
     "iPad Pro 13-inch"
    ],
    "kind": "screen",
@@ -1487,11 +1481,11 @@
    "name": "Each kind of find opens its place: a figure's caption, a picture's, a sentence of Home and of the Gallery",
    "area": "Search",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
+    "iPhone SE"
    ],
    "kind": "screen",
    "tests": [
@@ -1503,10 +1497,10 @@
    "name": "Before a word is typed Search shows the whole site map, and Clear or a word nobody wrote brings it back",
    "area": "Search",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
     "iPad Pro 13-inch"
    ],
    "kind": "screen",
@@ -1519,10 +1513,10 @@
    "name": "Typing shrinks the same rows, and the word stands on a pale band",
    "area": "Search",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
     "iPad Pro 13-inch"
    ],
    "kind": "screen",
@@ -1535,6 +1529,7 @@
    "name": "A new word after Clear stands alone in the field and starts folded at the first article",
    "area": "Search",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
@@ -1599,7 +1594,6 @@
    "name": "A larger text size chosen in Settings makes the lines of the open article grow by as much",
    "area": "Settings and text size",
    "levels": [
-    "gate",
     "full"
    ],
    "devices": [
@@ -1616,10 +1610,10 @@
    "name": "Settings offers its four sizes at every system text size, and its sample grows with each",
    "area": "Settings and text size",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
     "iPad Pro 13-inch"
    ],
    "kind": "screen",
@@ -1632,10 +1626,10 @@
    "name": "Back from a page opened in Settings returns to Settings at its row",
    "area": "Settings and text size",
    "levels": [
+    "gate",
     "full"
    ],
    "devices": [
-    "iPhone SE",
     "iPad Pro 13-inch"
    ],
    "kind": "screen",
@@ -1679,7 +1673,6 @@
    "name": "Home offers the essay last read, and a tap opens it where it was left, also inside a picture",
    "area": "Continue reading and return to place",
    "levels": [
-    "gate",
     "full"
    ],
    "devices": [
@@ -1696,7 +1689,6 @@
    "name": "After a quit the app comes back to the same essay, line and text size",
    "area": "Continue reading and return to place",
    "levels": [
-    "gate",
     "full"
    ],
    "devices": [
@@ -1777,7 +1769,6 @@
    "name": "With no connection every tab says so, once, and the notice leads to Keep for offline",
    "area": "First launch, loading and offline",
    "levels": [
-    "gate",
     "full"
    ],
    "devices": [
@@ -1809,7 +1800,6 @@
    "name": "A page that does not load says so in sight, and Try again asks again",
    "area": "First launch, loading and offline",
    "levels": [
-    "gate",
     "full"
    ],
    "devices": [
@@ -1887,7 +1877,6 @@
    "name": "A link to another essay opens it, and a swipe back returns to the same point",
    "area": "Links and addresses",
    "levels": [
-    "gate",
     "full"
    ],
    "devices": [
@@ -1904,7 +1893,6 @@
    "name": "A link to another website opens the browser, and the article waits at the same point",
    "area": "Links and addresses",
    "levels": [
-    "gate",
     "full"
    ],
    "devices": [
@@ -1968,7 +1956,6 @@
    "name": "Share this article opens the choices, and Copy link copies the essay's address and says so",
    "area": "Share",
    "levels": [
-    "gate",
     "full"
    ],
    "devices": [
@@ -2036,7 +2023,6 @@
    "name": "At the largest text no word or button of the tabs and Settings is off the screen or over another",
    "area": "Layout at every size",
    "levels": [
-    "gate",
     "full"
    ],
    "devices": [
