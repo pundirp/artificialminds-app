@@ -170,6 +170,23 @@ extension FingerCase {
         return px.isEmpty ? [] : (0..<h).map { Array(px[($0 * w)..<(($0 + 1) * w)]) }
     }
 
+    /// The runs of ink in a line of words from left to right, parted by `gap` points of paper: a row's number, then its title.
+    func inkRuns(_ part: CGRect, gap: CGFloat = 8) -> [(from: CGFloat, to: CGFloat)] {
+        let box = part.integral, rows = points(box, in: XCUIScreen.main.screenshot().image)
+        var out: [(from: CGFloat, to: CGFloat)] = []
+        for x in (rows.first?.indices ?? 0..<0) where rows.contains(where: { $0[x] < 170 }) {
+            let at = box.minX + CGFloat(x)
+            if let last = out.last, at - last.to < gap { out[out.count - 1].to = at } else { out.append((at, at)) }
+        }
+        return out
+    }
+
+    /// Where the title of a row starts, after its number when it has one.
+    func titleStart(_ f: CGRect, numbered: Bool) -> CGFloat {
+        let runs = inkRuns(CGRect(x: f.minX, y: f.minY + 8, width: f.width, height: 26))
+        return runs.count > (numbered ? 1 : 0) ? runs[numbered ? 1 : 0].from : -1
+    }
+
     func look(_ part: CGRect) -> Look { Look(px: grey(part, Int(part.width / 2), Int(part.height / 2))) }
 
     /// The lines of a part of the screen from its top down, `k` for each point, each at a quarter of the width.
