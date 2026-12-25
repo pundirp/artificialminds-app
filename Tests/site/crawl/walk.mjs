@@ -14,7 +14,7 @@ const loose = (l) => sum(l.map((x) => / (set|drawing:) /.test(x) ? x.replace(/-?
 export class Walk {
   constructor(t) {
     this.t = t; this.hints = hintsFor(t.page); this.acts = []; this.done = new Map(); this.paths = new Map();
-    this.info = new Map(); this.changed = new Map(); this.missed = new Map(); this.classes = new Map(); this.seenSigns = new Set(); this.closers = []; this.last = null; this.canvases = []; this.rules = []; this.fits = []; this.boxes = 0; this.counts = new Map(); this.met = new Set();
+    this.info = new Map(); this.changed = new Map(); this.missed = new Map(); this.classes = new Map(); this.seenSigns = new Set(); this.closers = []; this.last = null; this.canvases = []; this.rules = []; this.fits = []; this.boxes = 0; this.counts = new Map(); this.began = Date.now(); this.met = new Set();
   }
   get p() { return this.t.p; }
   in(f, a) { return this.p.evaluate(f, a); }
@@ -83,7 +83,7 @@ export class Walk {
     const lines = await this.in(([r, sent]) => siteStep.phrase(r, sent), [r, this.sent]);
     r.lines = lines;
     if (!quiet || lines.length) this.write(what, lines.length ? lines : ['nothing changes']);
-    this.kept ||= r.stored;
+    if (r.stored && by && by.kind !== 'link') (this.keepers ||= new Set()).add(by.name);
     if (r.lay) await this.whole(what);
     await this.check(what, by, r);
     return r;
@@ -217,7 +217,8 @@ export class Walk {
   async all() {
     await this.open({ record: true });
     await this.explore();
-    if (this.kept) await this.reloaded('when everything was used');
+    // What the page keeps for the reader: all that writes something is used once more, and the page is loaded again.
+    if (this.keepers) { await this.open({}); for (const name of [...this.keepers].slice(0, 12)) await this.redo(name, 3000); await this.reloaded('after what it keeps was chosen'); }
     await this.pointing();
     await this.keys();
     await this.pairs();
@@ -390,6 +391,6 @@ export class Walk {
   }
   async result(unmet) {
     const names = [...this.info.keys()], acted = names.filter((x) => this.done.get(x)), not = names.filter((x) => !this.done.get(x)).map((x) => { const k = this.skipped(x); return { what: x, why: k ? k.why : this.missed.get(x) || 'it went out of sight before it could be used', known: !!k }; });
-    return { acts: this.acts, found: names.length, acted: acted.length, not, notes: [...(this.notes || [])], rules: this.rules, fits: this.fits, boxes: this.boxes, unmet, canvases: this.canvases, trouble: this.t.trouble, outside: this.t.outside };
+    return { seconds: Math.round((Date.now() - this.began) / 1000), acts: this.acts, found: names.length, acted: acted.length, not, notes: [...(this.notes || [])], rules: this.rules, fits: this.fits, boxes: this.boxes, unmet, canvases: this.canvases, trouble: this.t.trouble, outside: this.t.outside };
   }
 }

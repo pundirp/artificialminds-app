@@ -122,7 +122,7 @@ def _(s): s.swap(SM,'<h2 class="pt"><a href="../stillpoint/stillpoint.html">','<
 def _(s): s.swap(SM,'can-artificial-minds-feel.html#ch2"','can-artificial-minds-feel.html#ch3"')
 @p('L1: Contents of A Likely Story: Watermarks opens Editing history and the other way round','site-outcomes',STORY)
 def _(s): s.swap(STORY,'<a href="#watermark">Watermarks','<a href="#record">Editing history'); t=s.read(STORY); s.write(STORY,t.replace('<a href="#watermark">Watermarks','@1').replace('<a href="#record">Editing history','@2').replace('@1','<a href="#record">Watermarks').replace('@2','<a href="#watermark">Editing history'))
-@p('L2: Contents of the toddler essay: chapter 3 opens chapter 4','site-link-words',TOD)
+@p('L2: Contents of the toddler essay: chapter 3 opens chapter 4','site-outcomes',TOD)
 def _(s): s.sub(TOD,'<a href="#ch3">Four Harry Potter books','<a href="#ch4">Four Harry Potter books')
 @p('M1: The five experiments: The Grammar Trap opens The Stitched Movie','site-link-words',C01)
 def _(s): t=s.read(C01); a='<li><a class="xc" href="c05-grammar-trap.html">'; assert t.count(a)==1; s.write(C01,t.replace(a,'<li><a class="xc" href="c09-stitched-movie.html">'))
