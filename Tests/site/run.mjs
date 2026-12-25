@@ -14,7 +14,8 @@ import { checks } from './files.mjs';
 import { closeOld } from './crawl/outcomes.mjs';
 import { mark, rows, wrongRow } from './lib/known.mjs';
 import { Reader } from './lib/reader.mjs';
-import { readSite, serve, signOf } from './lib/site.mjs';
+import { changed, readSite, serve } from './lib/site.mjs';
+import { THREE } from './crawl/pages.mjs';
 import { pagesOf, tests } from './lib/tests.mjs';
 import './visit.mjs';
 import './shared.mjs';
@@ -37,13 +38,10 @@ const [part, parts] = (opt.part || '1/1').split('/').map(Number); if (!(part >= 
 const site = readSite(path.resolve(opt.site)), old = opt.old && readSite(path.resolve(opt.old)), out = path.resolve(opt.out || path.join(HERE, '../../artifacts/site')), walks = path.resolve(opt.walks || path.join(out, 'walks'));
 fs.mkdirSync(out, { recursive: true });
 
-// Which pages: all, or those that are other than in the old site. A page in which a script of the site changed its stamped parts alone
-// (a new menu) is looked at, and its own things are pressed on the first such page alone.
-let pages = site.pages, stamped = new Set();
-if (opt.cut) {
-  pages = pages.filter((p) => !old.pages.includes(p) || signOf(old, p) !== signOf(site, p));
-  const l = pages.filter((p) => old.pages.includes(p) && signOf(old, p, true) === signOf(site, p, true)); stamped = new Set(l.length === pages.length ? l.sort((a, b) => site.text(a).length - site.text(b).length).slice(1) : l);
-}
+// Which pages: all, or those that are other than in the old site. Where a page has only what changed on many at once, it is looked at,
+// and one essay, which has all that the pages share, is walked for them.
+let pages = site.pages, seen = new Set();
+if (opt.cut) { const { own, alike } = changed(old, site), one = alike.find((p) => p === THREE[1]) || alike[0]; pages = own.concat(alike); seen = new Set(alike.filter((p) => p !== one)); }
 if (opt.page) { pages = opt.page.split(','); for (const p of pages) if (!site.pages.includes(p)) stop(`the site has no page ${p}`); }
 
 const { base, close } = await serve(site); let failed = false;
@@ -63,7 +61,7 @@ async function run(engine) {
     for (const t of tests) {
       const mine = pagesOf(t, site), ids = [t.id, ...t.also]; if (!mine.length) stop(`${t.id} finds no page of the site that holds what it tests`);
       if (only && !ids.some((x) => only.includes(x)) || opt.cut && t.later) continue;
-      for (const page of mine.filter((p) => pages.includes(p) && !(stamped.has(p) && t.id !== 'site-loads'))) for (const [e, width] of t.on.map((x) => x.split(' '))) if (e === engine && (!at || at.includes(width))) jobs.push({ test: t, page, width: +width, ids });
+      for (const page of mine.filter((p) => pages.includes(p) && !(seen.has(p) && t.id !== 'site-loads'))) for (const [e, width] of t.on.map((x) => x.split(' '))) if (e === engine && (!at || at.includes(width))) jobs.push({ test: t, page, width: +width, ids });
     }
     // Long visits first, each to the machine that has the least so far. All machines reckon alike.
     const heavy = (j) => j.test.weight?.(j.page) || 8; jobs.sort((a, b) => heavy(b) - heavy(a));

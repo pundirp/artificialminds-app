@@ -33,7 +33,7 @@ export class Reader {
     return list;
   }
 
-  async open(address = this.page, { scripts = true, calm = false, dark = false, clock = false, storage } = {}) {
+  async open(address = this.page, { scripts = true, calm = false, dark = false, storage } = {}) {
     await this.close();
     this.context = await this.browser.newContext({ viewport: { width: this.width, height: WIDTHS[this.width] }, javaScriptEnabled: scripts, reducedMotion: calm ? 'reduce' : 'no-preference', colorScheme: dark ? 'dark' : 'light',
       ...(this.touch ? { hasTouch: true, isMobile: true } : {}), serviceWorkers: 'block', storageState: storage });
@@ -51,7 +51,6 @@ export class Reader {
     if (this.before) await this.context.addInitScript(this.before);
     if (this.early) await this.early();
     this.p = await this.context.newPage();
-    if (clock) await this.p.clock.install();
     this.coming = new Set();
     this.listen(this.p);
     this.p.setDefaultTimeout(30000);
@@ -85,7 +84,7 @@ export class Reader {
   // A page that hangs may never answer its own closing: the run goes on without it.
   async close() { if (this.context) await Promise.race([this.context.close().catch(() => {}), this.pause(15000)]); }
 
-  // What the site's files say: the right answers. Tests/site/lib/facts.mjs reads them, and site-facts checks them.
+  // What the site's files say: the right answers. lib/facts.mjs reads them.
   get facts() { return this.site.facts ||= factsOf(this.site); }
 
   pause(ms) { return new Promise((f) => setTimeout(f, ms)); }
@@ -135,7 +134,6 @@ export class Reader {
   // Waits until something is true on the page. Returns whether it came true.
   async until(what, arg, ms = 5000) { return this.p.waitForFunction(what, arg, { timeout: ms * PATIENCE, polling: 60 }).then(() => true, () => false); }
   async sees(where, ms = 5000) { return this.at(where).waitFor({ state: 'visible', timeout: ms * PATIENCE }).then(() => true, () => false); }
-  async gone(where, ms = 5000) { return this.at(where).waitFor({ state: 'hidden', timeout: ms * PATIENCE }).then(() => true, () => false); }
   at(where) { return typeof where === 'string' ? this.p.locator(where).first() : where; }
   async words(where) { return ((await this.at(where).innerText({ timeout: 6000 })) || '').replace(/[\s\u00a0]+/g, ' ').trim(); }
 
@@ -189,15 +187,7 @@ export class Reader {
     if (this.touch) await this.p.touchscreen.tap(x, y); else { await this.p.mouse.move(x, y); await this.pause(50); await this.p.mouse.down(); await this.pause(80); await this.p.mouse.up(); }
     await this.pause(260);
   }
-  // A slow drag with the mouse.
-  async drag(from, to, { steps = 14, hold } = {}) {
-    await this.p.mouse.move(from.x, from.y); await this.pause(80);
-    await this.p.mouse.down(); await this.pause(120);
-    for (let i = 1; i <= steps; i++) { await this.p.mouse.move(from.x + (to.x - from.x) * i / steps, from.y + (to.y - from.y) * i / steps); await this.pause(25); }
-    if (hold) await hold();
-    await this.pause(120); await this.p.mouse.up(); await this.pause(350);
-  }
-  // The same with a finger: a real touch in Chrome's engine, which obeys the page's own rules about scrolling (touch-action).
+  // A slow drag with a finger: a real touch in Chrome's engine, which obeys the page's own rules about scrolling (touch-action).
   // Safari's engine takes no such touch from here: there the page gets the events of one, and `swipes` asks for the rule itself.
   async fingerDrag(from, to, { steps = 14, hold } = {}) {
     const at = (i) => ({ x: from.x + (to.x - from.x) * i / steps, y: from.y + (to.y - from.y) * i / steps });

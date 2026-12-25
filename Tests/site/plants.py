@@ -116,15 +116,15 @@ def _(s): s.sub(HOME,"a.textContent = tt.getAttribute('data-closed') || tt.textC
 def _(s): s.sub('site-map/search.js',"WORDS.many(total)","WORDS.many(total * 2)")
 @p('J2: Search: the title over a group of results opens the front page of another article','site-outcomes',HOME)
 def _(s): s.sub('site-map/search.js',"    a.href = g.p.url;\n","    a.href = PAGE_OF(g.p.url);\n"); t=s.read('site-map/search.js'); i=t.index('  function group(g) {'); s.write('site-map/search.js',t[:i]+"  function PAGE_OF(u) { return /a-likely-story/.test(u) ? u : u.replace(/[^\\/]+\\/[^\\/]+$/, 'did-ai-write-this/a-likely-story.html'); }\n"+t[i:])
-@p('K1: Site map: two articles have exchanged their addresses','site-outcomes',SM)
+@p('K1: Site map: two articles have exchanged their addresses','site-link-words',SM)
 def _(s): s.swap(SM,'<h2 class="pt"><a href="../stillpoint/stillpoint.html">','<h2 class="pt"><a href="../can-artificial-minds-feel/can-artificial-minds-feel.html">')
 @p('K2: Site map: chapter III leads to chapter II and chapter II to III','site-outcomes',SM)
 def _(s): s.swap(SM,'can-artificial-minds-feel.html#ch2"','can-artificial-minds-feel.html#ch3"')
 @p('L1: Contents of A Likely Story: Watermarks opens Editing history and the other way round','site-outcomes',STORY)
 def _(s): s.swap(STORY,'<a href="#watermark">Watermarks','<a href="#record">Editing history'); t=s.read(STORY); s.write(STORY,t.replace('<a href="#watermark">Watermarks','@1').replace('<a href="#record">Editing history','@2').replace('@1','<a href="#record">Watermarks').replace('@2','<a href="#watermark">Editing history'))
-@p('L2: Contents of the toddler essay: chapter 3 opens chapter 4','site-outcomes',TOD)
+@p('L2: Contents of the toddler essay: chapter 3 opens chapter 4','site-link-words',TOD)
 def _(s): s.sub(TOD,'<a href="#ch3">Four Harry Potter books','<a href="#ch4">Four Harry Potter books')
-@p('M1: The five experiments: The Grammar Trap opens The Stitched Movie','site-outcomes',C01)
+@p('M1: The five experiments: The Grammar Trap opens The Stitched Movie','site-link-words',C01)
 def _(s): t=s.read(C01); a='<li><a class="xc" href="c05-grammar-trap.html">'; assert t.count(a)==1; s.write(C01,t.replace(a,'<li><a class="xc" href="c09-stitched-movie.html">'))
 @p('M2: Mirror search: Enter in the field files an empty report','site-outcomes',C01)
 def _(s): s.sub(C01,"e.preventDefault(); reveal(repIn.value); }","e.preventDefault(); reveal(''); }")
@@ -136,7 +136,7 @@ def _(s): s.sub(C05,"var item = trayAdd(word);","var item = trayAdd(line.before[
 def _(s): s.sub(TRUCK,"    render(d.start);\n    /* round 22","    render((d.start + 1) % d.models.length);\n    /* round 22")
 @p('Q2: Truck: the source beside each model is the source of another model','site-outcomes',TRUCK)
 def _(s): s.sub(TRUCK,"a.href = '#src-' + m.src;","a.href = '#src-' + d.models[(i + 1) % d.models.length].src;")
-@p('R1: Toddler essay: note 2 leads to source 3','site-outcomes',TOD)
+@p('R1: Toddler essay: note 2 leads to source 3','site-link-words',TOD)
 def _(s): t=s.read(TOD); a='<a href="#src-gilkerson">2</a></sup> Nobody gave'; assert t.count(a)==1; s.write(TOD,t.replace(a,'<a href="#src-llama31">2</a></sup> Nobody gave'))
 @p('S1: Still Point front: the list of the minds names Fable twice in place of one maker','site-outcomes',SP)
 def _(s):
@@ -150,7 +150,7 @@ def _(s): s.head(ATT,'<style>@media(max-width:480px){main p:nth-of-type(3n),arti
 @p('X3: the law map throws when a state is pressed, and still answers','site-after-a-press',LAW)
 def _(s): s.sub(LAW,"  function choose(st, byMouse) {","  function choose(st, byMouse) {\n    setTimeout(function(){ window.stats.push(st); }, 5);")
 @p('X4: a card of the front page asks for a file that is gone when it opens','site-after-a-press',HOME)
-def _(s): s.add(HOME,'<script>document.addEventListener("click",function(e){if(e.target.closest(".c-open"))new Image().src="img/home/gone-"+Date.now()+".webp"})</script>')
+def _(s): s.add(HOME,'<script>document.addEventListener("click",function(e){if(e.target.closest(".c-open"))new Image().src="img/'+'home/gone-"+Date.now()+".webp"})</script>')
 @p('X5: robots.txt shuts out one search engine','site-machine-files')
 def _(s): s.write('robots.txt','User-agent: Googlebot\nDisallow: /\n\n'+s.read('robots.txt'))
 @p('X6: an entry of feed.xml is not closed','site-heads')
@@ -187,7 +187,7 @@ def _(s): t=s.read(APP); t=re.sub(r'href="(\.\./|/|\.\./index\.html)"','href="..
 def _(s): s.head(ATT,'<style>@media(min-width:1500px){body p{transform:translateY(-40px);max-width:none;width:140vw}}</style>')
 @p('Dark mode by the device, written so that no search finds it','site-one-mode',MIND)
 def _(s): s.head(MIND,'<script>if(matchMedia("(prefers-color-scheme"+": dark)").matches)document.documentElement.style.filter="invert(1)"</script>')
-@p('A search result opens the top of its page','site-search',HOME)
+@p('A search result opens the top of its page','site-search',SM)
 def _(s): s.sub('site-map/search.js',"a2.href = p.url + (l.frag ? '#' + l.frag : '');","a2.href = p.url;")
 @p('The open book cuts its story to one line','site-fits',CANON)
 def _(s): s.head(CANON,'<style>#modalSynopsis{white-space:nowrap!important;overflow:hidden!important}</style>')
@@ -233,7 +233,7 @@ def _(s): s.sub(COL,"function step(d){","function step(d){ new Image().src='http
 @p('two captions of Still Point exchanged','site-outcomes',COL)
 def _(s):
     t=s.read('stillpoint/data.js'); n=re.findall(r'"note": "((?:[^"\\]|\\.)*)"',t); a,b=n[3],n[9]; s.write('stillpoint/data.js',t.replace(a,'@@').replace(b,a).replace('@@',b))
-@p('A page without its bar and menu','site-way-back',ATT)
+@p('A page without its bar and menu','site-outcomes',ATT)
 def _(s): t=s.read(ATT); a=t.find('<header class="am-band'); a=a if a>0 else t.rfind('<',0,t.find('class="am-band"')); b=t.find('</nav>',t.find('id="am-mini"'))+6; s.write(ATT,t[:a]+t[b:])
 @p('Safari alone: the open book lacks its praise','site-outcomes',CANON,'webkit')
 def _(s): s.sub(CANON,"document.getElementById('secReviews').style.display = (b.reviews && b.reviews.length)","document.getElementById('secReviews').style.display = (b.reviews && b.reviews.length && !/Version\\/[\\d.]+ .*Safari/.test(navigator.userAgent))")
@@ -296,7 +296,7 @@ def main():
             for f in os.listdir(out):
                 if f.endswith(".json"):
                     x = json.load(open(os.path.join(out, f), encoding="utf-8"))
-                    found += [(y["id"], y["says"]) for y in x.get("faults", []) if "could not go on" not in y["says"]] + [("site-outcomes", y["says"]) for y in x.get("changes", [])]
+                    found += [(y["id"], y["says"]) for y in x.get("faults", []) if "could not go on" not in y["says"] and y["key"] != "NOTHING"] + [("site-outcomes", y["says"]) for y in x.get("changes", [])]
             mine = [y for y in found if y[0] == test]
             verdict, words = ("caught" if mine else "ANOTHER TEST" if found else "MISSED"), " || ".join(y[1][:230] for y in (mine or found)[:2]) or r.stdout.strip()[-300:]
         except (AssertionError, AttributeError, ValueError, IndexError) as e:

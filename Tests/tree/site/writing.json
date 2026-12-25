@@ -1,9 +1,9 @@
 { "product": "site", "area": "Writing to the author", "order": 4,
   "behaviours": [
-    { "id": "message-form",
+    { "id": "web-message-form",
       "says": "The form sends exactly what was written and no more, says why when it is refused, and keeps the words when the line is dead.",
       "tests": [{ "level": "site", "kind": "page", "test": "Tests/site/pieces.mjs#site-form" }] },
-    { "id": "message-arrives",
+    { "id": "web-message-arrives",
       "says": "A message that was sent arrives.",
       "tests": [],
       "why_none": "the Worker is the live one, and no test calls it: the owner sends one message a month" }

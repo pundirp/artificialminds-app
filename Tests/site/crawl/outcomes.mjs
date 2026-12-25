@@ -26,7 +26,10 @@ export const closeOld = () => old?.then((o) => o.close());
 
 const SECONDS = [[/law/, 300], [/collection|likely|truck|light-begins/, 220], [/canon|movie|index|about|toddler/, 120]];       // about how long the long ones take, to share them out
 test('site-outcomes', { pages: (s) => s.pages, on: [COMPUTER, PHONE], also: ['site-reach', 'site-cross', 'site-fits'], limit: 900000, weight: (page) => SECONDS.find(([re]) => re.test(page))?.[1] || 50 }, async (t) => {
-  const w = await walked(t, t.site, t.base), told = async (list, id, key) => { for (const r of list.slice(0, 12)) await t.fault(`${r.what}: ${r.says}`, { id, key: `${key} ${r.what} ${r.says}`.slice(0, 300), shot: false }); if (list.length > 12) await t.fault(`and ${list.length - 12} more like these`, { id, key: key + ' more', shot: false }); };
+  // The page as it was, side by side with the page as it is.
+  const other = t.old?.pages.includes(t.page) && signOf(t.old, t.page) !== signOf(t.site, t.page); if (other) old ||= serve(t.old);
+  const [w, was] = await Promise.all([walked(t, t.site, t.base), other && old.then((o) => walked(t, t.old, o.base))]);
+  const told = async (list, id, key) => { for (const r of list.slice(0, 12)) await t.fault(`${r.what}: ${r.says}`, { id, key: `${key} ${r.what} ${r.says}`.slice(0, 300), shot: false }); if (list.length > 12) await t.fault(`and ${list.length - 12} more like these`, { id, key: key + ' more', shot: false }); };
   t.did('site-outcomes', w.acts.length); t.did('site-reach', w.found); t.did('site-cross', w.acts.length); t.did('site-fits', 1 + w.boxes); t.did('site-hidden-text', w.acts.length);
   await told(w.not.filter((n) => !n.known).map((n) => ({ what: `the walk found ${n.what} and could not use it`, says: n.why })), 'site-reach', 'REACH');
   await told(w.rules, 'site-cross', 'CROSS'); await told(w.fits, 'site-fits', 'FITS');
@@ -34,9 +37,7 @@ test('site-outcomes', { pages: (s) => s.pages, on: [COMPUTER, PHONE], also: ['si
   for (const n of w.notes) t.note(n, 'site-reach');
   for (const x of w.trouble) if (!t.trouble.includes(x)) t.trouble.push(x);
   for (const o of w.outside) if (!t.outside.some((x) => x.host === o.host)) t.outside.push(o);
-  if (!t.old || !t.old.pages.includes(t.page) || signOf(t.old, t.page) === signOf(t.site, t.page)) return;
-  old ||= serve(t.old);
-  const titles = t.facts.pages; for (const says of compare(await walked(t, t.old, (await old).base), w, (u) => titles[u]?.heading)) t.change(says);
+  const titles = t.facts.pages; if (was) for (const says of compare(was, w, (u) => titles[u]?.heading)) t.change(says);
 });
 
 // Where the site's links come out. Every address with a # that any page leads to is opened, and the reader must stand at the place it

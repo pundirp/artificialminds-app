@@ -47,12 +47,10 @@ export async function measure(t) {
   return r;
 }
 
-// The layout as it stands now. Tests that open something measure again with it.
-export async function layout(t, { id = 'site-layout', skip } = {}) {
+async function layout(t) {
   const r = await measure(t);
-  t.did(id, r.texts);
-  for (const f of r.faults) if (SAYS[f.kind] && !(skip && skip.has(f.kind + f.where + f.words))) await report(t, id, f);
-  return new Set(r.faults.map((f) => f.kind + f.where + f.words));
+  t.did('site-layout', r.texts);
+  for (const f of r.faults) if (SAYS[f.kind]) await report(t, 'site-layout', f);
 }
 
 // A figure that is wider than the page says so and can be scrolled, and one that fits says nothing.

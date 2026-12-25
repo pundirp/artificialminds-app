@@ -1,18 +1,18 @@
 { "product": "site", "area": "House rules", "order": 6,
   "behaviours": [
-    { "id": "nothing-private",
+    { "id": "web-nothing-private",
       "says": "No address, number, token or place of a person stands in any file.",
       "tests": [{ "level": "site", "kind": "check", "test": "Tests/site/files.mjs#site-private" }] },
-    { "id": "nothing-from-outside",
+    { "id": "web-nothing-from-outside",
       "says": "No page takes code, a font or a picture from another site.",
       "tests": [{ "level": "site", "kind": "check", "test": "Tests/site/files.mjs#site-outside-code" }] },
-    { "id": "one-mode",
+    { "id": "web-one-mode",
       "says": "A page has one mode, light or dark, with no switch, and no purple.",
       "tests": [{ "level": "site", "kind": "page", "test": "Tests/site/visit.mjs#site-one-mode" }] },
-    { "id": "note-for-machines",
+    { "id": "web-note-for-machines",
       "says": "Every page carries the note for machine readers; long dashes are counted.",
       "tests": [{ "level": "site", "kind": "check", "test": "Tests/site/files.mjs#site-house-words" }] },
-    { "id": "facts-agree",
+    { "id": "web-facts-agree",
       "says": "A fact that stands twice says the same twice, and a number in a sentence is the number of things there are.",
       "tests": [{ "level": "site", "kind": "check", "test": "Tests/site/files-more.mjs#site-facts-agree" }] }
   ] }

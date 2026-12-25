@@ -5,8 +5,8 @@
   const hash = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) h = (Math.imul(h, 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
   const author = (() => { let a; return () => a ??= document.querySelector('meta[name=author]')?.content || ''; })();
   const own = (s) => { s = squash(s); const a = author(); return a ? s.replaceAll(a, 'the author').replaceAll(a.split(' ').pop(), 'the author') : s; };
-  // A long text is kept by its first words, its length and a sum of all its letters.
-  const short = (s, n = 110) => { s = own(s); return s.length <= n + 30 ? s : `${s.slice(0, n)}\u2026 [${s.length} letters, ${hash(s)}]`; };
+  // A very long text is kept by its first words, its length and a sum of all its letters.
+  const short = (s, n = 4000) => { s = own(s); return s.length <= n + 30 ? s : `${s.slice(0, n)}\u2026 [${s.length} letters, ${hash(s)}]`; };
   const tag = (e) => e.localName;
   const cls = (e) => (e.getAttribute('class') || '').trim().split(/\s+/).filter((c) => c && !/^(on|off|is-|has-|open|hid|show|here|now|done|active|sel|cur|in$|out$|pre$|inside|justout|placed|ghost|dragging|t-|r-)/.test(c));
   // Where a thing stands: the nearest name (id) around it, and what it is. A name that a script counts up is no name.

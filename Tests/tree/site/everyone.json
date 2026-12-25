@@ -1,18 +1,18 @@
 { "product": "site", "area": "For every reader", "order": 7,
   "behaviours": [
-    { "id": "names-to-hear",
+    { "id": "web-names-to-hear",
       "says": "A screen reader has a name to say for every control and picture.",
       "tests": [{ "level": "site", "kind": "page", "test": "Tests/site/visit.mjs#site-names" }] },
-    { "id": "headings-in-order",
+    { "id": "web-headings-in-order",
       "says": "The headings of a page stand in order.",
       "tests": [{ "level": "site", "kind": "page", "test": "Tests/site/visit.mjs#site-headings" }] },
-    { "id": "words-stand-out",
+    { "id": "web-words-stand-out",
       "says": "Words stand out from the ground behind them.",
       "tests": [{ "level": "site", "kind": "page", "test": "Tests/site/visit.mjs#site-contrast" }] },
-    { "id": "keyboard-is-seen",
+    { "id": "web-keyboard-is-seen",
       "says": "A reader who uses the Tab key sees where it is.",
       "tests": [{ "level": "site", "kind": "page", "test": "Tests/site/visit.mjs#site-focus" }] },
-    { "id": "keyboard-goes-in",
+    { "id": "web-keyboard-goes-in",
       "says": "The keyboard goes into what opens, stays there and comes back.",
       "tests": [{ "level": "site", "kind": "page", "test": "Tests/site/shared.mjs#site-keys" }] }
   ] }

@@ -48,7 +48,7 @@ export class Walk {
     const waits = [], moving = new Set();
     for (const [ms, step, says] of [[4000, 100, '4 seconds'], [56000, 500, 'a minute'], [600000, 5000, 'eleven minutes']]) { const w = await this.in(([ms, step]) => siteStep.waits(ms, step), [ms, step]); waits.push(...w.lines.map((l) => `after ${says}: ${l}`)); w.moving.forEach((x) => moving.add(x)); this.ticks.push(...w.places); await this.check(`the reader waits ${says}`, null, { lines: w.lines }); }
     this.ticks = [...new Set(this.ticks)]; await this.in((l) => l.forEach((x) => siteStep.ticking.add(x)), this.ticks);
-    const lines = s.lines.filter(([p, k]) => !moving.has(`${p} ${k}`)).map(([p, k, w, l]) => `${p} ${k === 'text' ? `"${short(w)}"` : `${k} ${short(w, 100)}`}${l && l.length < 40 && k === 'text' && w.length < 60 ? ` ~ ${l}` : ''}`);
+    const lines = s.lines.filter(([p, k]) => !moving.has(`${p} ${k}`)).map(([p, k, w, l]) => `${p} ${k === 'text' ? `"${w}"` : `${k} ${short(w, 100)}`}${l && l.length < 40 && k === 'text' && w.length < 60 ? ` ~ ${l}` : ''}`);
     this.write('the page opens', [`title: ${s.landing.title}`, ...lines, ...s.shapes.filter(([p]) => !moving.has(p + ' drawing')).map(([p, n, h]) => `${p} drawing of ${n} shapes (${h})`)], { limit: 4000 });
     this.write('the reader waits', [...waits, ...[...moving].sort().map((x) => `it moves by itself: ${x}`)]);
   }
@@ -371,6 +371,7 @@ export class Walk {
       if (!c) { this.write(`${name}: ${q}`, ['it is not there to be pressed']); continue; }
       if (s.type) { await this.act(`${name}: ${c.name}, "${s.words.slice(0, 30)}" typed`, () => this.type(c, s.words), { by: c }); continue; }
       if (s.choose) { await this.act(`${name}: ${c.name}, ${s.cc} chosen`, () => this.in(([q, cc]) => { const e = document.querySelector(q); e.selectedIndex = [...e.options].findIndex((o) => o.dataset.cc === cc); e.dispatchEvent(new Event('change', { bubbles: true })); }, [q, s.cc]), { by: c }); continue; }
+      if (Array.isArray(s.at)) { const b = await this.spot(c.n), [u, v] = s.at; await this.act(`${name}: ${c.name}, pressed at ${u * 100}% across and ${v * 100}% down`, () => this.click(b.l + b.w * u, b.t + b.h * v), { by: c }); continue; }
       const r = await this.press(c.n, `${name}: ${c.name}`, { by: c }); if (r.over) this.write(`${name}: ${c.name}`, [`${r.over} lies over it`]);
     }
   }

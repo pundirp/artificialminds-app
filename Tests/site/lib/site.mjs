@@ -34,9 +34,7 @@ export const unescape = (s) => s.replace(/&#(\d+);/g, (_, n) => String.fromCodeP
   .replace(/&amp;/g, '&');
 
 // Everything of the site that a page uses: its scripts, styles, data and pictures, and what those name in their turn. `sign` is a
-// sum of it all: a page whose sign is the same is the same page for a reader. `bare` leaves out what a script of the site stamps
-// into every page (the menu, the print view), so that a new menu is told from a new page.
-const STAMPED = /<!-- (site-menu|print-view|continue-reading|focus ring guard|article-end css|article-end js) (?:begin|start)\b[\s\S]*?-->[\s\S]*?<!-- \1 end\b[\s\S]*?-->/g;
+// sum of it all: a page whose sign is the same is the same page for a reader.
 const NAME = /[^\s"'`()<>,=\\]+\.(?:css|js|json|webp|avif|jpe?g|png|svg|gif|ico|woff2|mp4)\b/gi, DAILY = /^(stats\/data|search-index)\.json$/;
 export function uses(site, page) {
   const cache = (site.uses ||= { tails: null, named: new Map() });
@@ -48,10 +46,16 @@ export function uses(site, page) {
   const all = new Set([page]); for (const f of all) if (/\.(html|css|js|json)$/.test(f) && (f === page || !f.endsWith('.html'))) for (const x of named(f)) if (!DAILY.test(x)) all.add(x);
   return [...all].sort();
 }
-export function signOf(site, page, bare = false) {
-  const sums = (site.sums ||= new Map()), h = createHash('sha256');
-  for (const f of uses(site, page)) { if (f === page) { h.update(bare ? site.text(f).replace(STAMPED, '') : site.text(f)); continue; } if (!sums.has(f)) sums.set(f, createHash('sha256').update(fs.readFileSync(path.join(site.root, f))).digest('hex')); h.update(f).update(sums.get(f)); }
-  return h.digest('hex').slice(0, 20);
+const sumOf = (site, f) => { const sums = (site.sums ||= new Map()); if (!sums.has(f)) sums.set(f, createHash('sha256').update(fs.readFileSync(path.join(site.root, f))).digest('hex')); return sums.get(f); };
+export const signOf = (site, page) => createHash('sha256').update(uses(site, page).map((f) => (f === page ? '' : f) + sumOf(site, f)).join()).digest('hex').slice(0, 20);
+// The pages that are other than in the old site: `own` have a change of their own, `alike` only what changed on many pages at once, such as
+// a new menu that a script wrote into all of them.
+export function changed(old, site) {
+  const list = site.pages.filter((p) => !old.pages.includes(p) || signOf(old, p) !== signOf(site, p)), count = new Map(), what = new Map();
+  const lines = (s, p) => new Set(s.text(p).split('\n').map((l) => l.replaceAll('../', '').trim()).concat(uses(s, p).filter((f) => f !== p).map((f) => f + ' ' + sumOf(s, f))));
+  for (const p of list) { const now = lines(site, p), was = old.pages.includes(p) ? lines(old, p) : new Set(), l = [...now].filter((x) => !was.has(x)).concat([...was].filter((x) => !now.has(x)).map((x) => 'gone ' + x)); what.set(p, l); for (const x of l) count.set(x, (count.get(x) || 0) + 1); }
+  const alike = list.filter((p) => old.pages.includes(p) && what.get(p).every((x) => count.get(x) > 5));
+  return { own: list.filter((p) => !alike.includes(p)), alike };
 }
 
 // A page's source in parts: its markup without scripts, styles and comments, and those three apart.

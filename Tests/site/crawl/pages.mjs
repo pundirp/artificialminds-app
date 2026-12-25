@@ -37,7 +37,7 @@ HINTS[FEEL + 'c03-two-reports.html'] = { check: check.reports, noPairs: ['^#grid
   { name: 'every sentence is called machine', steps: [...answers(() => 'machine'), '#revealBtn'] },
   { name: 'answers in turn', steps: [...answers((i) => i % 2 ? 'person' : 'machine'), ...answers((i) => i % 3 ? 'person' : 'machine').slice(0, 4), '#revealBtn'] }] };
 HINTS[FEEL + 'c01-mirror-search.html'] = { type: { rep: ['only more looking, and then a second look that found the looking itself'] }, enter: true };
-HINTS[FEEL + 'c09-stitched-movie.html'] = { check: check.movie };
+HINTS[FEEL + 'c09-stitched-movie.html'] = { check: check.movie, games: [{ name: 'the shelf is looked for', steps: ['#fStart', { press: '#scene', at: [.9, .9] }, { press: '#scene', at: [.2, .65] }, { press: '#scene', at: [.2, .26] }] }] };
 HINTS['artificial-mind-of-your-own/a-talking-machine-of-your-own.html'] = { check: check.clipping };
 HINTS['stillpoint/collection.html'] = { check: check.gallery, unmet: /^#po label/ };                // the address in a field of its own: for a browser that refuses to copy
 HINTS['artificial-minds-and-the-law/artificial-minds-and-the-law.html'] = { check: check.law };
