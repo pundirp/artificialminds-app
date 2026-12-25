@@ -64,7 +64,7 @@ async function run(engine) {
       for (const page of mine.filter((p) => pages.includes(p) && !(seen.has(p) && t.id !== 'site-loads'))) for (const [e, width] of t.on.map((x) => x.split(' '))) if (e === engine && (!at || at.includes(width))) jobs.push({ test: t, page, width: +width, ids });
     }
     // Long visits first, each to the machine that has the least so far. All machines reckon alike.
-    const heavy = (j) => j.test.weight?.(j.page) || 8; jobs.sort((a, b) => heavy(b) - heavy(a));
+    const heavy = (j) => j.test.weight?.(j.page, j.width) || 8; jobs.sort((a, b) => heavy(b) - heavy(a));
     jobs.splice(0, jobs.length, ...jobs.filter((j) => { const k = load.indexOf(Math.min(...load)); load[k] += heavy(j); return k === part - 1; }));
     for (const j of jobs) for (const x of j.ids) planned.add(x);
     if (jobs.length) planned.add(AFTER); count = jobs.length;

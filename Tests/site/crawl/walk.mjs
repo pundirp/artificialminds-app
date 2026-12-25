@@ -217,8 +217,8 @@ export class Walk {
   async all() {
     await this.open({ record: true });
     await this.explore();
-    // What the page keeps for the reader: all that writes something is used once more, and the page is loaded again.
-    if (this.keepers) { await this.open({}); for (const name of [...this.keepers].slice(0, 12)) await this.redo(name, 3000); await this.reloaded('after what it keeps was chosen'); }
+    // What the page keeps for the reader: what led to it is used once more, and the page is loaded again.
+    if (this.keepers) { const used = [...this.done.keys()].filter((x) => this.done.get(x) && this.info.get(x)?.kind !== 'link'), last = used.findLastIndex((x) => this.keepers.has(x)); await this.open({}); for (const name of used.slice(Math.max(0, last - 9), last + 1)) await this.redo(name, 3000); await this.reloaded('after what it keeps was chosen'); }
     await this.pointing();
     await this.keys();
     await this.pairs();

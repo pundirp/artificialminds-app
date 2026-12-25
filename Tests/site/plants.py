@@ -106,7 +106,7 @@ def _(s): s.sub(STATS,"num(rows[0].visitors) / total * 100","num(rows[1].visitor
 def _(s): s.sub(STATS,"bars(host, rows.slice(0, 10).map(function(r){\n      return { label: r.name, value: count(r) };","bars(host, rows.slice(0, 10).map(function(r, i){\n      return { label: r.name, value: count(rows[Math.max(0, i - 1)]) };")
 @p('H1: Form: a message is cut after 300 letters and the page says thank you','site-outcomes',ABOUT)
 def _(s): s.sub(ABOUT,"message: message.value,","message: message.value.slice(0, 300),")
-@p('H2: Form: Germany stands in the list with the code of Poland','site-outcomes',ABOUT)
+@p('H2: Form: Germany stands in the list with the code of Poland','site-cross',ABOUT)
 def _(s): s.sub(ABOUT,'<option value="49" data-cc="DE">Germany (+49)','<option value="48" data-cc="DE">Germany (+49)')
 @p('H3: Form: the country code is lost from the number that is sent','site-outcomes',ABOUT)
 def _(s): s.sub(ABOUT,"phone.dataset.e164 = '+' + cc + d;","phone.dataset.e164 = '+' + d;")
