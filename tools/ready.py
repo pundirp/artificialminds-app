@@ -8,33 +8,41 @@
 main takes a commit only when a push has made its checks "Quick check" and "Merge gate" green. So the commit that was
 tested is the commit that main becomes. A new merge commit made afterwards is refused, and so is a run started by hand.
 
-Both steps print the "looser than main" list: every test, check, row and limit that the branch weakened
-(Tests/pipeline/looser.py). When it is not empty, a second agent who did not write the branch reads each line, and
---read-by puts that agent's name into the merge commit. Without a name `prepare` prints the list and makes nothing.
+Both steps read what the branch does to the tests, against main:
+  - what is REFUSED: a tree that breaks its rules (Tests/tree/tree.py: a test with no behaviour, two tests at one level, a
+    gate test that is not in GATE.txt), and a change that Tests/tree/DECISIONS.md does not explain: of the gate's list, a
+    new behaviour, a larger budget
+  - the LIST for a second reader: every changed file of the tests, and first the tests and places that went. It judges
+    nothing. A second agent who did not write the branch reads the diff of those files, and --read-by puts that agent's
+    name into the merge commit. Without a name `prepare` prints the list and makes nothing.
 One rule on force: a branch ready/<name> is a scratch pointer, and `prepare` may put a newer commit in its place. Nothing
 else is ever forced, main least of all. The line for it names that one branch and the commit it holds now, so a push that
 somebody else made in between is not lost. A ready branch whose commit is in main already stays: it shows what was merged.
-
-A loss that was accepted until a day (Tests/pipeline/accepted-losses.json) is printed above the list once that day has
-passed. It stops nothing.
 
 It asks GitHub with gh and fetches with git. It pushes nothing and changes no file: it prints the lines to push. Exit
 status 0 for prepared or READY, 1 for a no, 2 when it could not find out.
 """
 import argparse
+import contextlib
 import io
 import json
 import os
 import re
 import subprocess
 import sys
+import tarfile
+import tempfile
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "Tests", "pipeline"))
-import looser
+sys.path.insert(0, os.path.join(ROOT, "Tests", "tree"))
+import tree
 
 REPO = "pundirp/artificialminds-app"
+# What makes up the tests: a change in here is read by a second agent.
+TESTS = ("Tests", "UITests", "AMCore/Tests", "AMCore/Package.swift", "Testing", ".github", "project.yml", "AGENTS.md", "tools/test.py", "tools/ready.py",
+         "tools/plant.py", "tools/check-pages.py", "tools/check-privacy.py", "tools/page-hooks.json", "tools/sync-index-words.py", "tools/test-*")
+DECISIONS = "Tests/tree/DECISIONS.md"
 LEVELS = {"quick": ("quick.yml", "the quick check"), "gate": ("gate.yml", "the merge gate")}
 
 
@@ -93,18 +101,71 @@ def ready_name(branch):
     return branch if branch.startswith("ready/") else "ready/" + branch.split("/", 1)[-1].replace("/", "-")
 
 
-def list_lines(made, main):
-    late = looser.overdue(looser.FolderTree(ROOT))
-    return [""] * bool(late) + late + ["", f"Looser than main {main[:8]}: {len(made)} line(s). A second agent reads them:" if made else "nothing made looser"] + ["  " + x for x in made]
+@contextlib.contextmanager
+def unpacked(commit):
+    """The tests of a commit in a folder of their own, so that main's rules can read them."""
+    with tempfile.TemporaryDirectory(prefix="am-ready-") as folder:
+        there = [p for p in ("Tests", "UITests", "AMCore/Tests", "tools", "Testing") if git("ls-tree", commit, p)]
+        data = subprocess.run(["git", "archive", commit, *there], cwd=ROOT, capture_output=True, check=True).stdout
+        with tarfile.open(fileobj=io.BytesIO(data)) as t:
+            t.extractall(folder, filter="data")
+        yield folder
+
+
+def facts(folder):
+    """What two trees are compared by, or None for a commit from before the tree."""
+    if not os.path.exists(os.path.join(folder, "Tests", "tree", "checks.json")):
+        return None
+    whole = tree.load(folder)
+    checks = {c["id"]: c for c in whole["checks"]}
+    decisions = []
+    with contextlib.suppress(OSError), open(os.path.join(folder, DECISIONS), encoding="utf-8") as f:
+        decisions = f.read().splitlines()
+    return {"decisions": decisions, "gate": set(whole["gate"]) | {i for i, c in checks.items() if c["level"] == "gate"},
+            "behaviours": {b["id"] for b in tree.behaviours(whole)},
+            "limits": {**{f"the {n} level's {k}": v for n, level in whole["levels"].items() for k, v in level.items()}, **{f"{i}'s {k}": c[k] for i, c in checks.items() for k in ("limit_seconds",) if k in c}},
+            "places": {f"{t['test']} on {p}" for b in tree.behaviours(whole) for t in b["tests"] for p in t.get("places", [t["level"]])} | {f"the check {i}" for i in checks},
+            "source": set(tree.swift_tests(folder, tree.UNIT_TESTS)) | set(tree.swift_tests(folder, tree.SCREEN_TESTS))}
+
+
+def compare(old, new):
+    """(what is refused, what a second reader looks at first) of two trees' facts."""
+    said = [x for x in new["decisions"] if x not in old["decisions"] and re.match(r"\d{4}-\d\d-\d\d \|", x)]
+
+    def told(*words):
+        return any(all(re.search(rf"(?<![\w-]){w}(?![\w-])", x, re.I) for w in words) for x in said)
+    no = [f"{i} {'left' if i in old['gate'] else 'entered'} the gate, and no new line of {DECISIONS} names it with the word gate" for i in sorted(old["gate"] ^ new["gate"]) if not told(i, "gate")]
+    no += [f"{i} is a new behaviour, and no new line of {DECISIONS} names it" for i in sorted(new["behaviours"] - old["behaviours"]) if not told(i)]
+    waits = [x for x in said if "WAITING" in x]
+    no += [f"{len(waits)} tests wait for the steward. One branch may bring one: ask the steward first"] if len(waits) > 1 else []
+    grew = [f"{k} grew from {old['limits'][k]} to {v}" for k, v in new["limits"].items() if v > old["limits"].get(k, v)]
+    no += [f"{x}, and no new line of {DECISIONS} says budget and owner" for x in grew if "budget" in x and not told("budget", "owner")]
+    return no, [f"GONE: {x}" for x in sorted(old["source"] - new["source"]) + sorted(old["places"] - new["places"])] + grew
+
+
+def tests_changed(head, main):
+    """(what is refused, the list for a second reader) of a merged commit against main."""
+    files = [" ".join(x.split("\t")) for x in git("diff", "--name-status", "--no-renames", main, head, "--", *TESTS).splitlines()]
+    with unpacked(main) as a, unpacked(head) as b:
+        try:
+            broken, old, new = tree.faults(b), facts(a), facts(b)
+        except tree.Bad as e:
+            return [str(e)], files
+        no, first = compare(old, new) if old else ([], [])
+    return broken + no, first + files
+
+
+def list_lines(read, main):
+    return ["", f"The tests against main {main[:8]}, {len(read)} line(s). A second agent reads the diff of these files:" if read else "No file of the tests changed."] + ["  " + x for x in read]
 
 
 def signed(message):
     """(the number of lines, the agent) that the merge commit names, or None."""
-    m = re.search(r"^Looser: (\d+), read by (\S.*)$", message, re.M)
+    m = re.search(r"^Tests changed: (\d+), read by (\S.*)$", message, re.M)
     return (int(m[1]), m[2].strip()) if m else None
 
 
-def judge(branch, found, ask=api, trees=None):
+def judge(branch, found, ask=api, changed=tests_changed):
     """(ready, the lines to print). `found` is what look_up() says about the commit on ready/<name>."""
     head, main, faults, good = found["head"], found["main"], [], []
     if not found["holds_main"]:
@@ -115,14 +176,15 @@ def judge(branch, found, ask=api, trees=None):
         bad, line = level_faults(level, head, main, ask)
         faults += bad
         good += [line] if line else []
-    made = looser.looser(*(trees or trees_of)(head, main))
+    refused, read = changed(head, main)
+    faults += [f"REFUSED: {x}" for x in refused]
     who = signed(found["message"])
-    if made and (not who or who[0] != len(made)):
-        faults.append(f"{len(made)} line(s) are looser and " + (f"{who[1]} read {who[0]}" if who else "nobody has read them") + ": prepare again with --read-by")
-    elif made:
-        good.append(f"the list below was read by {who[1]}")
+    if read and (not who or who[0] != len(read)):
+        faults.append(f"{len(read)} line(s) on the tests and " + (f"{who[1]} read {who[0]}" if who else "nobody has read them") + ": prepare again with --read-by")
+    elif read:
+        good.append(f"the changes to the tests were read by {who[1]}")
     lines = [("READY" if not faults else "NOT READY") + f": {ready_name(branch)} {head[:8]}"] + ["  " + x for x in faults + good]
-    lines += list_lines(made, main)
+    lines += list_lines(read, main)
     if not faults:
         lines += ["", "Move main to this very commit:", f"  git push origin {head}:refs/heads/main"]
     return not faults, lines
@@ -172,7 +234,7 @@ def push_line(commit, name, old):
     return "git push " + (f"--force-with-lease={ref}:{old} " if old else "") + f"origin {commit}:{ref}"
 
 
-def prepare(branch, reader, trees=None):
+def prepare(branch, reader, changed=tests_changed):
     """(whether the commit was made, the lines to print)"""
     name = ready_name(branch)
     old = there(name)
@@ -188,28 +250,26 @@ def prepare(branch, reader, trees=None):
         return False, [f"NOT PREPARED: {branch} and main conflict in {', '.join(x for x in p.stdout.splitlines()[1:] if x)}. Merge main into the branch first"]
     if p.returncode:
         raise Unknown("git could not try the merge")
-    tree = p.stdout.split()[0]
-    made = looser.looser(*(trees or trees_of)(tree, main))
-    if made and not reader:
-        return False, [f"NOT PREPARED: a second agent reads this list first. Then: python3 tools/ready.py prepare {branch} --read-by <agent>"] + list_lines(made, main)
-    message = f"Merge {branch}\n\nmain {main[:8]} and {head[:8]}, made by tools/ready.py.\n" + (f"Looser: {len(made)}, read by {reader}\n" if made else "Nothing made looser.\n")
+    joined = p.stdout.split()[0]
+    refused, read = changed(joined, main)
+    if refused:
+        return False, ["NOT PREPARED: Tests/STEWARD.md says how a test gets in"] + [f"  REFUSED: {x}" for x in refused] + list_lines(read, main)
+    if read and not reader:
+        return False, [f"NOT PREPARED: a second agent reads this list first. Then: python3 tools/ready.py prepare {branch} --read-by <agent>"] + list_lines(read, main)
+    message = f"Merge {branch}\n\nmain {main[:8]} and {head[:8]}, made by tools/ready.py.\n" + (f"Tests changed: {len(read)}, read by {reader}\n" if read else "No file of the tests changed.\n")
     who = [] if git("config", "--default", "", "user.email") else ["-c", "user.name=Claude", "-c", "user.email=noreply@anthropic.com"]
-    commit = git(*who, "commit-tree", tree, "-p", main, "-p", head, "-m", message)
-    return True, [f"PREPARED: {commit[:8]}, main {main[:8]} plus {branch} {head[:8]}"] + list_lines(made, main) + [
+    commit = git(*who, "commit-tree", joined, "-p", main, "-p", head, "-m", message)
+    return True, [f"PREPARED: {commit[:8]}, main {main[:8]} plus {branch} {head[:8]}"] + list_lines(read, main) + [
         "", "Push it, and both checks start on it:" if not old else f"Push it, and both checks start on it. It takes the place of {old[:8]}, which is not in main:",
         "  " + push_line(commit, name, old),
         "", f"When they have ended: python3 tools/ready.py check {branch}"]
-
-
-def trees_of(head, main):
-    return looser.GitTree(ROOT, main), looser.GitTree(ROOT, head)
 
 
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("step", choices=("prepare", "check"))
     ap.add_argument("branch")
-    ap.add_argument("--read-by", metavar="AGENT", default="", help="the second agent who read the looser list")
+    ap.add_argument("--read-by", metavar="AGENT", default="", help="the second agent who read the changes to the tests")
     a = ap.parse_args(argv)
     try:
         good, lines = prepare(a.branch, a.read_by.strip()) if a.step == "prepare" else judge(a.branch, look_up(a.branch))

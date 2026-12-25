@@ -3,14 +3,17 @@
 
   python3 Tests/gate/pictures.py EXPORTED RESULTS.json OUT
 
-No text file and no path is copied. RESULTS.json is what `xcresulttool get test-results tests` said. A row of the
-register with "pictures": false keeps none: its test opens a share sheet or the page with the message form.
+No text file and no path is copied. RESULTS.json is what `xcresulttool get test-results tests` said. A screen
+test with "pictures": false in the tree keeps none, nor does one whose name says that it opens a private screen.
 """
 import json
 import os
 import re
 import shutil
 import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tree"))
+import tree
 
 
 def failed(node, out):
@@ -23,9 +26,13 @@ def failed(node, out):
         failed(child, out)
 
 
+# These screens can show a person's name or message: the share sheet and the page with the message form.
+PRIVATE = re.compile(r"Share|Copy|Message|About|HoldsStill")
+
+
 def private(root):
-    with open(os.path.join(root, "Tests", "REGISTER.json"), encoding="utf-8") as f:
-        return {t for r in json.load(f)["rows"] if r.get("pictures") is False for t in r["tests"]}
+    whole = tree.load(root)
+    return {r["test"] for level in ("gate", "full") for r in tree.rows(whole, level) if r["kind"] == "screen" and (r.get("pictures") is False or PRIVATE.search(r["test"]))}
 
 
 def main(exported, results, out, root=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))):

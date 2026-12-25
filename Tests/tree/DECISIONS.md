@@ -1,0 +1,10 @@
+# What was decided about the tests, newest first
+
+One line for each decision: date | who asked | behaviour | COVERED, EXTEND, NEW, OUT or WAITING | why.
+A change of the gate has the word "gate". A higher budget has "budget" and "owner approved".
+
+2026-12-25 | the owner | gate | NEW | the gate is a fixed list of 20 behaviours, one in and one out; the other 13 screen tests of 24 December go to the full run
+2026-12-25 | the owner | all | NEW | one tree says what is tested, one test for each behaviour at each level, and one steward lets tests in (Tests/STEWARD.md)
+2026-12-25 | steward | apple-pictures | EXTEND | macOS already ran the cut JPEG in the same gate job, so the same test on the iPhone SE simulator goes
+2026-12-25 | steward | layout-widths | EXTEND | the text sizes between 100 and 135 percent join it in the quick check, and the gate's own job for them goes
+2026-12-25 | steward | drift-bundle, drift-hooks, drift-words | OUT | an older copy of the website is news and no fault, so they left the levels for the release checklist

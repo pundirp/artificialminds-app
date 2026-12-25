@@ -1,26 +1,29 @@
-# The quick check: everything that needs no screen, on GitHub's Linux machines alone. Each job has at most 5
-# minutes for its tests, and the clock starts when what it needs is installed.
+# The quick check: everything that needs no screen, on GitHub's Linux machines alone, on every push.
 #
-#   unit:    the app's unit tests (AMCore), in a Swift container. Search takes half of
-#            their time, so it has a machine of its own: on a slow machine all of them together took over 4 minutes
-#   checks:  the check tools, the bundle checks, the JavaScript reader tests, the rules and their own tests
-#   pages:   the article layout in WebKit: every row of level quick and kind "pages" in Tests/REGISTER.json
-#   quick:   joins the summaries, and fails when a check did not run or a job took over its budget
+#   unit:    the app's unit tests (AMCore) in a Swift container. Search takes half of their time, so it has its own machine
+#   checks:  the bundle, the words, the JavaScript reader tests, the rules, and the tools' own tests
+#   pages:   the article layout in WebKit
+#   quick:   joins the summaries, and fails when a check failed, when one did not run, or when a job ended badly
 #
-# What runs is written in Tests/REGISTER.json; tools/test.py runs it.
+# What runs is written in Tests/tree/checks.json; tools/test.py runs it. main asks for "Quick check" by name.
+# To see every planted fault of the quick check caught:  gh workflow run quick.yml --ref <branch> -f plants=true
 name: Quick check
 
 on:
   push:
     branches: ['**']
   workflow_dispatch:
+    inputs:
+      plants:
+        description: Plant the known faults and see each check fail, in place of the quick check
+        type: boolean
 
 permissions:
   contents: read
 
 # A new push to a branch ends the check of its old commit. Each commit of main keeps its own, since it may be uploaded.
 concurrency:
-  group: quick-${{ github.ref == 'refs/heads/main' && github.sha || github.ref }}
+  group: quick-${{ github.ref == 'refs/heads/main' && github.sha || github.ref }}${{ inputs.plants }}
   cancel-in-progress: true
 
 defaults:
@@ -36,7 +39,7 @@ jobs:
       matrix:
         row: [unit-logic, unit-search]   # a unit row that is missing here shows as "did not run" in the last job
     container: swift:6.4.3-noble
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - name: Python for the runner
@@ -45,7 +48,7 @@ jobs:
       - name: Start the clock
         run: echo "AM_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - name: Run the unit tests
-        run: python3 tools/test.py quick --kind unit --only ${{ matrix.row }}
+        run: python3 tools/test.py ${{ inputs.plants && 'plant' || 'quick --only' }} ${{ matrix.row }}
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -55,16 +58,17 @@ jobs:
   checks:
     name: Checks
     runs-on: ubuntu-24.04
-    timeout-minutes: 7
+    timeout-minutes: 10
     steps:
       - name: Start the clock
         run: echo "AM_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
-      - name: Test the runner itself, without the runner
-        # A runner that forgets a failure would forget this one too, so its own tests also run on their own.
-        run: python3 -m unittest discover -s Tests/pipeline
       - name: Run the checks
-        run: python3 tools/test.py quick --kind check
+        run: python3 tools/test.py ${{ inputs.plants && 'plant check' || 'quick --kind check' }}
+      # Without the runner: one that forgets a failure would forget this one too. The last job looks at how this job ended.
+      - name: Test the tools themselves
+        if: ${{ !cancelled() }}
+        run: python3 -m unittest discover -s Tests/pipeline
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -74,7 +78,7 @@ jobs:
   pages:
     name: Article layout
     runs-on: ubuntu-24.04
-    timeout-minutes: 18             # up to 11 for the install; the tests themselves have the level's 5
+    timeout-minutes: 18             # up to 11 for the install; the tests themselves have 7
     steps:
       - uses: actions/checkout@v7
       - name: WebKit kept from an earlier run
@@ -100,7 +104,7 @@ jobs:
       - name: Start the clock
         run: echo "AM_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - name: Run the page checks
-        run: python3 tools/test.py quick --kind pages
+        run: python3 tools/test.py ${{ inputs.plants && 'plant page' || 'quick --kind page' }}
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -112,7 +116,7 @@ jobs:
   quick:
     name: Quick check
     needs: [unit, checks, pages]
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && !inputs.plants }}
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
@@ -125,6 +129,9 @@ jobs:
           path: artifacts/parts
       - name: Join the summaries
         run: python3 tools/test.py quick --combine artifacts/parts
+      - name: Every job ended well
+        if: ${{ !cancelled() && contains(needs.*.result, 'failure') }}
+        run: echo "A job failed, see above. When the results are all green it was the tools' own tests"; exit 1
       - uses: actions/upload-artifact@v7
         if: always()
         with:

@@ -11,7 +11,7 @@ runs it there: the gate's workflow plants it itself, so no commit with a fault i
 The gate's workflow calls these two:
   python3 tools/plant.py --in-place NAMES --lists FOLDER      plants screen faults in this very copy
   python3 tools/plant.py --judge FOLDER NAMES                 reads what the Mac left: did each test fail as it should?
-NAMES is a plant, several with commas, the id of a row, or "all".
+NAMES is a plant, several with commas, the id of a check, a screen test, a kind (check, unit, page, screen, build), or "all".
 """
 import contextlib
 import hashlib
@@ -42,22 +42,29 @@ class Stale(Exception):
     """The fault no longer fits the code."""
 
 
-def row_of(plant, root=ROOT):
-    row = next((r for r in runner.load_register(root)["rows"] if r["id"] == plant["row"]), None)
+def rows(root=ROOT):
+    """{the id of a check, or a screen test's Class/testName: its row}"""
+    whole = runner.tree.load(root)
+    out = {r["test"]: r for level in ("gate", "full") for r in runner.tree.rows(whole, level) if r["kind"] == "screen"}
+    return {**out, **{c["id"]: {**c, "name": c["says"]} for c in whole["checks"]}}
+
+
+def row_of(plant):
+    row = rows().get(plant["of"])
     if row is None:
-        raise Stale(f"{plant['name']}: the register has no row {plant['row']}")
+        raise Stale(f"{plant['name']}: the tree has no {plant['of']}")
     return row
 
 
 def on_the_mac(plant):
-    return row_of(plant)["kind"] in ("screen", "build")
+    return "/" in plant["of"] or row_of(plant)["kind"] == "build"
 
 
 def chosen(words):
-    """The plants that some words name: their own names, their rows, all, or checks."""
+    """The plants that some words name: their own names, their tests, a kind, all, or checks (all that Linux can show)."""
     out = []
     for w in [x for word in words for x in word.split(",") if x]:
-        found = [p for p in book.PLANTS.values() if w in (p["name"], p["row"], "all") or (w == "checks" and not on_the_mac(p))]
+        found = [p for p in book.PLANTS.values() if w in (p["name"], p["of"], "all", row_of(p)["kind"]) or (w == "checks" and not on_the_mac(p))]
         if not found:
             raise Stale(f"no planted fault is called {w}: see --list")
         out += [p for p in found if p not in out]
@@ -109,28 +116,26 @@ def apply(root, edits, dry=False):
 
 
 def faults(root=ROOT):
-    """What is wrong with the plants themselves: a fault that no longer fits, a row without one, one that nothing plants."""
-    out = []
-    rows = {r["id"]: r for r in runner.load_register(root)["rows"]}
+    """What is wrong with the plants themselves: a fault that no longer fits, or a test of the gate or the quick check
+    that has none. A screen test outside the gate shows its fault once, when it comes in."""
+    out, there = [], rows(root)
     for plant in book.PLANTS.values():
-        if plant["row"] not in rows:
-            out.append(f"{plant['name']}: the register has no row {plant['row']}")
-            continue
         try:
-            apply(root, plant["edits"], dry=True)
+            if plant["of"] not in there:
+                raise Stale(f"the tree has no {plant['of']}")
+            apply(root, [*(book.APP if on_the_mac(plant) else []), *plant["edits"]], dry=True)
         except Stale as e:
             out.append(f"{plant['name']}: {e}")
-        if on_the_mac(plant) and not (plant["switches"] or plant["page"] or plant["edits"]) and rows[plant["row"]]["area"] != "Logic with no screen" \
-                and plant["row"] != "release-build" and not any(f'"{plant["name"]}"' in new for _, _, new, *_ in book.APP):
-            out.append(f"{plant['name']}: nothing in APP plants it")
     try:
-        apply(root, book.APP, dry=True)
+        apply(root, for_the_app(book.PLANTS.values()), dry=True)
     except Stale as e:
-        out.append(f"the screen plants: {e}")
-    has = {p["row"] for p in book.PLANTS.values()}
-    out += [f"{id}: a row of the quick check or the gate with no planted fault, so nobody has seen it fail" for id, r in rows.items()
-            if {"quick", "gate"} & set(r["levels"]) and id not in has]
-    return out
+        out.append(f"all screen faults in one app: {e}")
+    has = {p["of"] for p in book.PLANTS.values()}
+    return out + [f"{of}: it has no planted fault, so nobody has seen it fail" for of, r in there.items() if r["level"] in ("quick", "gate") and of not in has]
+
+
+def for_the_app(plants):
+    return book.APP + [e for p in plants if on_the_mac(p) for e in p["edits"]]
 
 
 # ---------------------------------------------------------------- on Linux
@@ -151,7 +156,6 @@ def run_check(plant, folder):
     row = row_of(plant)
     if plant["needs"] and not runner.shutil.which(plant["needs"]):
         return None, f"cannot be shown here: {plant['needs']} is not installed. Run it on a machine that has it"
-    level = "quick" if "quick" in row["levels"] else "gate"
     apply(folder, plant["edits"])
     try:
         said = io.StringIO()
@@ -165,7 +169,7 @@ def run_check(plant, folder):
     if r["status"] != "failed" or not re.search(plant["says"], text):
         return False, f"{row['id']} ended as {r['status']}, and not for this fault: {text[-400:]}"
     line = next((x for x in text.splitlines() if re.search(plant["says"], x)), r["why"][0])
-    return True, f"{row['id']} ({level}) failed as it should: {line.strip()[:200]}"
+    return True, f"{row['id']} failed as it should: {line.strip()[:200]}"
 
 
 def here(root=ROOT):
@@ -180,7 +184,7 @@ def run(words):
             print(f"-- {plant['name']}: {plant['what']}", flush=True)
             if on_the_mac(plant):
                 folder = folder or scratch(ROOT)
-                apply(folder, book.APP, dry=True)
+                apply(folder, for_the_app([plant]), dry=True)
                 print("   it still fits the code. To see its test fail on the owner's Mac:")
                 print(f"   gh workflow run gate.yml --ref {here()} -f ref={here()} -f plants={plant['name']}")
                 continue
@@ -201,10 +205,11 @@ def rounds(plants):
     """{(round, device): [plant]}: one fault for each test in a round, so a test with two faults runs in two rounds."""
     out, count = {}, {}
     for plant in plants:
-        if row_of(plant)["kind"] != "screen":
+        row = row_of(plant)
+        if row["kind"] != "screen":
             continue
-        n = count[plant["row"]] = count.get(plant["row"], 0) + 1
-        for short in plant["devices"]:
+        n = count[plant["of"]] = count.get(plant["of"], 0) + 1
+        for short in plant["on"] or map(runner.tree.short, row["places"]):
             out.setdefault((n, short), []).append(plant)
     return out
 
@@ -215,15 +220,14 @@ def swift(text):
 
 def in_place(words, lists):
     plants = [p for p in chosen(words) if on_the_mac(p)]
-    apply(ROOT, book.APP)
+    apply(ROOT, for_the_app(plants))
     now = {}
     os.makedirs(lists, exist_ok=True)
     for (n, short), some in sorted(rounds(plants).items()):
         with open(os.path.join(lists, f"tests-{short}-round{n}.txt"), "w", encoding="utf-8") as f:
             for plant in some:
-                row = row_of(plant)
-                now[f"{n} {row['tests'][0].split('/')[1]}"] = plant["name"]
-                f.write(f"-only-testing:{row.get('bundle', runner.SCREEN_BUNDLE)}/{row['tests'][0]}\n")
+                now[f"{n} {plant['of'].split('/')[1]}"] = plant["name"]
+                f.write(f"-only-testing:{runner.SCREEN_BUNDLE}/{plant['of']}\n")
         print(f"round {n} on {short}: {len(some)} planted fault(s)")
 
     def table(name, kind, pairs):
@@ -248,13 +252,13 @@ def judge(folder, words, out=None):
         for plant in some:
             row = {"id": f"{plant['name']} on {short}", "name": plant["what"], "kind": "screen"}
             expected.append(row)
-            case = cases.get(row_of(plant)["tests"][0])
+            case = cases.get(plant["of"])
             if case is None:
                 continue                                    # it shows as "did not run"
             r = runner.judge_case(case)
             said = " / ".join(r["why"])
             good = r["status"] == "failed" and re.search(plant["says"], said)
-            why = f"{plant['row']} said: {said[:300]}" if r["status"] == "failed" else f"{plant['row']} {r['status']} with the fault in the app"
+            why = f"{plant['of']} said: {said[:300]}" if r["status"] == "failed" else f"{plant['of']} {r['status']} with the fault in the app"
             results.append({**row, "status": "passed" if good else "failed", "seconds": r["seconds"], "notes": [why] if good else [],
                             "why": [] if good else [why + ("" if r["status"] != "failed" else f". It should say: {plant['says']}")]})
     for plant in plants:
@@ -262,7 +266,7 @@ def judge(folder, words, out=None):
             row = {"id": plant["name"], "name": plant["what"], "kind": "build"}
             expected.append(row)
             with contextlib.suppress(ValueError, KeyError, IndexError):
-                r = {x["id"]: x for x in json.loads(runner.found(folder, "gate-build.json"))["results"]}[plant["row"]]
+                r = {x["id"]: x for x in json.loads(runner.found(folder, "gate-build.json"))["results"]}[plant["of"]]
                 said = " / ".join(r["why"] + r.get("tail", []))
                 good = r["status"] == "failed" and re.search(plant["says"], said)
                 results.append({**row, "status": "passed" if good else "failed", "seconds": r["seconds"], "why": [] if good else [said[:300] or "the check passed"],
@@ -283,7 +287,7 @@ def main(argv):
     try:
         if argv[:1] == ["--list"]:
             for p in book.PLANTS.values():
-                print(f"{'Mac  ' if on_the_mac(p) else 'Linux'} {p['name']} ({p['row']}): {p['what']}")
+                print(f"{'Mac  ' if on_the_mac(p) else 'Linux'} {p['name']} ({p['of']}): {p['what']}")
             return 0
         if argv[:1] == ["--in-place"] and len(argv) == 4 and argv[2] == "--lists":
             return in_place([argv[1]], argv[3])

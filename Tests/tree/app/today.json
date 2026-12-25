@@ -1,0 +1,273 @@
+{ "product": "app", "area": "PLACEHOLDER: the screen tests of 24 December, one behaviour each. The app's own area files take the place of this file", "order": 1,
+  "not_moved_yet": [
+    "UITests/AppListsTests.swift",
+    "UITests/Build9FixTests.swift",
+    "UITests/ContentsSelectionVisibilityTests.swift",
+    "UITests/ExperimentReturnTests.swift",
+    "UITests/ExperimentsReturnTests.swift",
+    "UITests/F18AddressTests.swift",
+    "UITests/Fable/HomeCardMenuTests.swift",
+    "UITests/Fable/LogoHomeTests.swift",
+    "UITests/Fable/MatchSiteTests.swift",
+    "UITests/Fable/MenuScrollTests.swift",
+    "UITests/Fable/PanelsTests.swift",
+    "UITests/Fable/PolishTests.swift",
+    "UITests/Fable/ReaderBarShareTests.swift",
+    "UITests/Fable/ReaderColumnTests.swift",
+    "UITests/Fable/ReaderLayerFixTests.swift",
+    "UITests/Fable/ReaderOutsideTests.swift",
+    "UITests/Fable/RefreshedPagesTests.swift",
+    "UITests/Fable/SeamFixTests.swift",
+    "UITests/Fable/SearchGalleryFixTests.swift",
+    "UITests/Fable/SecondWalkTests.swift",
+    "UITests/Fable/ShellFixTests.swift",
+    "UITests/Fable/SteadyPageTests.swift",
+    "UITests/Fable/ViewerFilmTests.swift",
+    "UITests/Fable/ViewerLayoutTests.swift",
+    "UITests/FollowTheSiteUITests.swift",
+    "UITests/GalleryFailureTests.swift",
+    "UITests/GalleryReflowTests.swift",
+    "UITests/GalleryReturnTests.swift",
+    "UITests/GallerySearchCoverageTests.swift",
+    "UITests/GallerySearchTests.swift",
+    "UITests/HomeSearchTests.swift",
+    "UITests/HomeSplitPositionTests.swift",
+    "UITests/HuntDeviceTests.swift",
+    "UITests/JourneyTests.swift",
+    "UITests/LatestReturnTests.swift",
+    "UITests/MenuSearchTests.swift",
+    "UITests/NestedSettingsReturnTests.swift",
+    "UITests/OfflineNoticeTests.swift",
+    "UITests/OfflineSettingsTargetTests.swift",
+    "UITests/OfflineTests.swift",
+    "UITests/ReaderFixTests.swift",
+    "UITests/ReaderFlowUITests.swift",
+    "UITests/ReaderInsetTests.swift",
+    "UITests/ReaderLayerStep4Tests.swift",
+    "UITests/ReadingMenuNavigationTests.swift",
+    "UITests/RetestCTests.swift",
+    "UITests/SearchRoutingTests.swift",
+    "UITests/SearchSubmissionTests.swift",
+    "UITests/SettingsReturnTests.swift",
+    "UITests/ShellRetestTests.swift",
+    "UITests/ShellTests.swift",
+    "UITests/SourceNoteDismissalTests.swift",
+    "UITests/SourceNoteTests.swift",
+    "UITests/Step4ShellFixTests.swift",
+    "UITests/Step6ShellFixTests.swift",
+    "UITests/Step7Shell/Step7ShellFixTests.swift",
+    "UITests/Step7Shell/Step7bCoverTests.swift",
+    "UITests/Step7Shell/Step7eStartTests.swift",
+    "UITests/Step7c/S7CDrawTests.swift",
+    "UITests/VisitCountTests.swift",
+    "UITests/VisitLabelTests.swift",
+    "UITests/WidgetAndSpotlightTests.swift" ],
+  "behaviours": [
+    { "id": "home-card-opens-essay",
+      "says": "A card on Home opens in its place and its words open the essay.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/HomeTests/testACardOpensAndItsWordsOpenTheEssay", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "home-logo-from-anywhere",
+      "says": "The logo goes Home from the second article in one step, with every card closed.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/HomeTests/testTheLogoGoesHomeFromTheSecondArticleWithEveryCardClosed", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "continue-reading-follows",
+      "says": "Home offers the essay last read, and a tap opens it where it was left, also when a picture stands at the top of the screen.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ContinueReadingTests/testHomeOffersTheEssayLastReadWhereItWasLeft", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "read-to-the-end",
+      "says": "An essay opens from Latest and can be read to its end, with no empty screen on the way.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testAnEssayCanBeReadToItsEnd", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "quit-and-come-back",
+      "says": "After a quit the app comes back to the same essay at the same place, in the text size the reader chose.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testAQuitKeepsThePlaceAndTheTextSize", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "page-holds-still",
+      "says": "A page does not move after it has opened.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testAPageHoldsStillAfterItOpens", "places": ["iPhone SE", "iPad Pro 13-inch"], "pictures": false} ] },
+    { "id": "essays-begin-under-the-bar",
+      "says": "The first six essays begin under the reader's bar, with their titles in sight.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testEssaysBeginUnderTheBar", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "other-pages-begin-under-the-bar",
+      "says": "The other five essays and the privacy policy begin under the reader's bar, with their titles in sight.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testTheOtherPagesBeginUnderTheBar", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "link-and-back",
+      "says": "A link to another essay opens it, and a swipe back returns to the same point.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/LinksTests/testALinkToAnotherEssayComesBackToTheSamePoint", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "outside-link",
+      "says": "A link to another website opens the browser, and the article waits at the same point.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/LinksTests/testALinkToAnotherSiteLeavesTheAppAndKeepsThePlace", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "contents-to-chapter",
+      "says": "A chapter chosen in Contents lands under the bar and is marked.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ContentsTests/testAChapterLandsUnderTheBarAndIsMarked", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "contents-row-stays-plain",
+      "says": "A finger that scrolls over a row of an article's or an experiment's own contents leaves no mark on it.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ContentsTests/testAFingerThatScrollsOverARowLeavesNoMark", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "copy-link-says-so",
+      "says": "Share at an essay's end opens the choices, Copy link says so, and what it copied is the essay's address.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ShareTests/testShareAtAnEssaysEndCopiesTheLinkAndSaysSo", "places": ["iPhone SE", "iPad Pro 13-inch"], "pictures": false} ] },
+    { "id": "offline-notice",
+      "says": "With no connection every tab says so, and the notice leads to Keep for offline.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ConnectionTests/testTheOfflineNoticeLeadsToKeepForOffline", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "page-fails-says-so",
+      "says": "A page that does not load says so, and Try again asks again.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ConnectionTests/testAPageThatDoesNotLoadSaysSoAndTriesAgain", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "menu-opens-article",
+      "says": "An article in the Menu opens at a tap.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testAnArticleInTheMenuOpens", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "menu-scroll-opens-nothing",
+      "says": "A finger that rests on an article in the Menu and then scrolls opens nothing.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testAFingerThatRestsAndThenScrollsOpensNothing", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "menu-actions-on-top",
+      "says": "The Menu has its rows over the articles: Top of page and Contents where they apply, the site map, About and Settings.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTheActionsStandOverTheArticles", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "menu-load-more",
+      "says": "The Menu starts with full rows of articles and the open one among them, and Load more shows all twelve.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTheFirstViewHoldsFullRowsAndLoadMoreShowsTheRest", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "menu-top-and-contents",
+      "says": "Top of page and Contents in the Menu lead there from the middle of an essay.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTopOfPageAndContentsDoTheirWork", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "menu-top-far-down-alone",
+      "says": "Top of page is in the Menu more than one screen down an article or the Gallery, and nowhere else.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTopOfPageIsThereFarDownAlone", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "foot-words-go-home",
+      "says": "The words Artificial Minds at an essay's end stand beside Share this article and go Home.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testTheWordsAtTheFootGoHome", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "page-pink-past-the-ends",
+      "says": "The website's pink paper shows where a page is pulled past its ends, and nowhere else.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/PageColoursTests/testAPullPastThePagesEndsShowsPink", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "page-selection-and-copy",
+      "says": "Selected words stand on pale red, and Copy in the system's menu reaches the page.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/PageColoursTests/testSelectedWordsArePaleRedAndCopyReachesThePage", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "menu-largest-text",
+      "says": "At the largest text the Menu shows four articles, and its rows hold their words whole.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTheMenuAtTheLargestText", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "menu-typing",
+      "says": "While the reader types in the Menu it shows what the words find, and its rows come back with an empty field.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTypingInTheMenuFindsArticlesAndChapters", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "search-result-and-back",
+      "says": "A search result opens at its line, and a swipe back returns to the same results.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testAResultOpensAtItsLineAndComesBackToTheResults", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "sheets-fill-after-a-turn",
+      "says": "After typing and a turn of the device, Search and the Menu fill their sheets to the foot.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn", "places": ["iPad Pro 13-inch"]} ] },
+    { "id": "search-look-leaves-no-place",
+      "says": "A search result looked at for a moment leaves no reading place: the article later opens at its title.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testALookAtAResultLeavesNoPlaceInTheArticle", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "search-says-the-count",
+      "says": "Search says how many results it found, for VoiceOver, and says so when it found nothing.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SpokenTests/testSearchSaysHowManyResultsItFound", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "menu-search-says-the-count",
+      "says": "The Menu's search over an article that was opened from Search says its own count, for VoiceOver.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SpokenTests/testTheMenusSearchOverAResultSaysItsCount", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "gallery-open-and-swipe",
+      "says": "A picture of the Gallery opens and a swipe shows the next.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/GalleryTests/testAPictureOpensAndASwipeShowsTheNext", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "gallery-pinch-enlarges",
+      "says": "Two fingers make a picture of the Gallery larger, and small again.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/GalleryTests/testAPinchMakesThePictureLarger", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "gallery-grip",
+      "says": "The grip of the picture viewer's line stays under the finger, and the viewer moves once when it lifts.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/GalleryTests/testTheGripGoesThroughTheCollection", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "gallery-opens-from-thumbnail",
+      "says": "A picture opens from its own thumbnail and goes back into it, and with Reduce Motion nothing moves.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/GalleryTests/testAPictureOpensFromItsThumbnail", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "gallery-drag-taken-away",
+      "says": "A drag of the grip that the system takes away changes nothing.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/GalleryTests/testADragTakenAwayChangesNothing", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "gallery-zoom-corners",
+      "says": "Four corners show for a moment where the reader was looking before a zoom out.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/GalleryTests/testCornersShowTheLastZoomedArea", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "gallery-turn-during-drag",
+      "says": "A phone turned while a finger holds the grip shows the number under the picture afterwards.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/GalleryTests/testATurnDuringADragKeepsTheNumber", "places": ["iPhone SE"]} ] },
+    { "id": "gallery-turn-keeps-place",
+      "says": "A turn of the device keeps a third or more of the Gallery's pictures in sight.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/GalleryTests/testATurnKeepsThePicturesInSight", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "gallery-says-the-title",
+      "says": "The arrows under a picture say which way they go, and VoiceOver is given each new picture's title.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SpokenTests/testTheViewerSaysWhereItsArrowsGoAndEachNewTitle", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "text-size-grows-lines",
+      "says": "A larger text size in Settings makes the lines of the open article grow.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/SettingsTests/testALargerTextSizeMakesTheLinesOfTheOpenArticleGrow", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "mirror-search-typing",
+      "says": "The Mirror Search takes a typed line, and File it can be reached and pressed.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testTheMirrorSearchTakesATypedLineAndFilesIt", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "experiment-close-returns",
+      "says": "Close, and a swipe back, leave an experiment and return to its row in the list.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testCloseReturnsToTheSameRow", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "largest-text-fits",
+      "says": "At the largest text nothing on Home, Latest, the Gallery and Settings is wider than the screen.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/LargestTextTests/testNothingIsWiderThanTheScreen", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "icons-tabs-move-once",
+      "says": "A tapped tab moves its icon once and opens as soon as without, and nothing moves with Reduce Motion.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/IconMotionTests/testATappedTabMovesItsIconAndOpensAtOnce", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "icons-menu-and-settings",
+      "says": "Load more, Settings, the way to Safari and the points in Settings move once and open as soon as without.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/IconMotionTests/testTheMenuAndSettingsMoveTheirIconsAndOpenAtOnce", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "icons-reader",
+      "says": "Contents and the arrow back move once and act as soon as without, and the open article's card has a folded corner.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/IconMotionTests/testTheReadersIconsMoveAndActAtOnce", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "icons-home-read",
+      "says": "The point beside Read on Home moves once and the essay opens as soon as without.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/IconMotionTests/testReadOnHomeMovesItsPointAndOpensAtOnce", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "icons-viewer",
+      "says": "The picture viewer's arrows move once and turn the page as soon as without.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/IconMotionTests/testTheViewersArrowsMoveAndTurnThePageAtOnce", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "icons-search-lens",
+      "says": "The lens in the search field looks left and right when the last result goes.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/IconMotionTests/testTheLensLooksWhenTheLastResultGoes", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "icons-bar",
+      "says": "The drawn name, Search and Share in the bar move once and act as soon as without.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/IconMotionTests/testTheBarsNameSearchAndShareMoveAndActAtOnce", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "icons-save",
+      "says": "A small picture falls into a tray as a save starts.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/IconMotionTests/testASaveThatStartsDropsAPicture", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] } ] }

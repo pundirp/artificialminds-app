@@ -3,10 +3,8 @@
 #   tree:   settles which commit is tested and which main is joined into it, for every job of the run
 #   mac:    builds the app once on the owner's Mac and runs the screen tests of level gate on an iPhone SE and an
 #           iPad Pro 13-inch simulator, side by side. The build that Apple would get is made and looked into beside them.
-#           Its budget is 26 minutes, and the wait for the Mac does not count
-#   sizes:  the article layout at every text size of Settings, in WebKit on Linux
 #   leaks:  searches the logs and the uploaded files of this run for a path of the Mac, also when the run was cancelled
-#   gate:   joins all into one summary, and fails when a required test failed, skipped, was flaky too often or did not run
+#   gate:   joins all into one summary, and fails when a test failed, skipped, was flaky too often or did not run
 #
 # room.yml ends a full run's spare job when a gate starts, so that a gate need not wait for it.
 #
@@ -14,7 +12,7 @@
 # two checks "Quick check" and "Merge gate" by name, and GitHub counts them only when a push started them. Do not rename
 # those two jobs.
 #
-# What runs is written in Tests/REGISTER.json (level gate). To try a branch by hand, which does not count for main:
+# What runs is written in Tests/tree (level gate; GATE.txt is its fixed list). To try a branch by hand, which does not count for main:
 #   gh workflow run gate.yml --ref <branch> -f ref=<branch>
 # With -f plants=<name or group> it plants faults in the app instead and expects its tests to fail (Tests/plants/).
 #
@@ -264,54 +262,9 @@ jobs:
           path: gate-out
           if-no-files-found: warn
 
-  sizes:
-    name: Text sizes
-    needs: [tree]
-    if: ${{ !inputs.plants }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 32             # up to 11 for the install; the check itself has 10
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: ${{ needs.tree.outputs.head }}
-      - name: Join main
-        if: needs.tree.outputs.join == 'yes'
-        run: python3 Tests/gate/join_main.py --join ${{ needs.tree.outputs.main }}
-      - name: WebKit kept from an earlier run
-        uses: actions/cache@v5
-        with:
-          path: ~/.cache/ms-playwright
-          key: webkit-ubuntu-24.04-${{ hashFiles('Tests/pages/package-lock.json') }}
-      - name: Which image this machine has
-        id: machine
-        timeout-minutes: 1
-        run: echo "image=$ImageVersion" >> "$GITHUB_OUTPUT"
-      # A new image, about once a week, takes the files of the one before when they fit. install.py finds out.
-      - name: The system files of WebKit, kept from an earlier run
-        uses: actions/cache@v5
-        with:
-          path: ~/.cache/webkit-system-files
-          key: webkit-files-ubuntu-24.04-${{ hashFiles('Tests/pages/package-lock.json', 'Tests/pages/install.py') }}-${{ steps.machine.outputs.image }}
-          restore-keys: webkit-files-ubuntu-24.04-${{ hashFiles('Tests/pages/package-lock.json', 'Tests/pages/install.py') }}-
-      # It tests nothing, so it stands before the clock of the tests. When it fails, the run fails and says why.
-      - name: Playwright, WebKit and its system files
-        timeout-minutes: 11
-        run: python3 Tests/pages/install.py
-      - name: Start the clock
-        run: echo "AM_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
-      - name: Run the text size check
-        run: python3 tools/test.py gate --kind pages
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: gate-sizes
-          path: |
-            artifacts/test-results
-            artifacts/pages
-
   leaks:
     name: No path of the Mac in public
-    needs: [mac, sizes]
+    needs: [mac]
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -327,7 +280,7 @@ jobs:
 
   gate:
     name: ${{ inputs.plants && 'Planted faults' || 'Merge gate' }}
-    needs: [tree, mac, sizes, leaks]
+    needs: [tree, mac, leaks]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -345,7 +298,7 @@ jobs:
         with:
           pattern: gate-*
           path: artifacts/parts
-      - name: What the jobs did, and what was flaky in the last gates of main
+      - name: What the jobs did
         env:
           GH_TOKEN: ${{ github.token }}
           HEAD: ${{ needs.tree.outputs.head }}
