@@ -83,6 +83,7 @@ export class Walk {
     const lines = await this.in(([r, sent]) => siteStep.phrase(r, sent), [r, this.sent]);
     r.lines = lines;
     if (!quiet || lines.length) this.write(what, lines.length ? lines : ['nothing changes']);
+    this.kept ||= r.stored;
     if (r.lay) await this.whole(what);
     await this.check(what, by, r);
     return r;
@@ -216,6 +217,7 @@ export class Walk {
   async all() {
     await this.open({ record: true });
     await this.explore();
+    if (this.kept) await this.reloaded('when everything was used');
     await this.pointing();
     await this.keys();
     await this.pairs();

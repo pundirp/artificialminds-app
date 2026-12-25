@@ -109,7 +109,7 @@
         const b = s.backgroundImage; if (b && b.includes('url(')) add(e, 'picture', 'behind: ' + [...b.matchAll(/url\("?([^")]+)"?\)/g)].map((m) => file(m[1])).join(', '));
         const st = e.getAttribute('style');
         // How far down the reader is, drawn as a line: it follows every scroll by a hair.
-        if (st && !e.matches('.apx2-prog') && !/^(display|visibility): ?\w+;?$/.test(st.trim())) { const w = st.split(';').map((x) => x.trim()).filter((x) => x && !/^(transition|will-change|animation|cursor|touch-action|--am|overflow|user-select|-webkit-|-moz-|height: 0|view-transition)/.test(x) && !idle(x)).map((x) => x.replace(/url\([^)]*\)/g, (u) => 'url ' + hash(u))).map(long).join('; '); if (w) out.push([place(e), 'set', w, '']); }
+        if (st && !e.matches('.apx2-prog') && !/^(display|visibility): ?\w+;?$/.test(st.trim())) { const w = st.split(';').map((x) => x.trim()).filter((x) => x && !/^(transition|will-change|animation|cursor|touch-action|--am|overflow|user-select|-webkit-|-moz-|height: 0|view-transition)/.test(x) && !idle(x)).map((x) => x.replace(/url\([^)]*\)/g, (u) => 'url ' + hash(u))).map(long).join('; '); if (w) out.push([place(e) + cls(e).slice(1, 3).map((c) => '.' + c).join(''), 'set', w, '']); }
         if (!e.firstChild && t !== 'img' && t !== 'canvas' && t !== 'br' && t !== 'input') { const l = [colour(s.backgroundColor), parseFloat(s.borderTopWidth) > 0 && s.borderTopStyle !== 'none' ? 'line ' + colour(s.borderTopColor) : '', +s.opacity < .97 ? 'pale ' + (+s.opacity).toFixed(1) : ''].filter(Boolean).join(' '); if (l) { const r = e.getBoundingClientRect(); if (r.width > 1 && r.height > 1) out.push([place(e), 'mark', l, '']); } }
       }
       const x = extra.get(e);

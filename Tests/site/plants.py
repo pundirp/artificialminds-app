@@ -285,7 +285,7 @@ def main():
     untried = set(json.loads(subprocess.check_output([sys.executable, "-c", "import sys, json; sys.path.insert(0, sys.argv[1]); import test; print(json.dumps(list(test.tree())))", HERE]))) - {x[1] for x in P}
     print(f"{len(P)} plants" + (f"; no plant tries {', '.join(sorted(untried))}" if untried else ", one at least for each test"), flush=True)
     for k, (name, test, page, engine, change) in enumerate(P):
-        if k % parts != part - 1 or f": {name} [" in had or a.words and not any(w.lower() in name.lower() for w in a.words):
+        if k * parts // len(P) != part - 1 or f": {name} [" in had or a.words and not any(w.lower() in name.lower() for w in a.words):
             continue
         n, began, out, s, found = n + 1, time.time(), tempfile.mkdtemp(prefix="site-plant-out-"), None, []
         try:
