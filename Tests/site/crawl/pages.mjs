@@ -3,6 +3,11 @@
 import fs from 'node:fs';
 import * as check from './checks.mjs';
 
+// The bar, the menu and the share card are written into every page by one script, and the site's publish script proves that all are
+// alike. So they are walked on three pages: the front page, an essay and an experiment.
+export const SHARED = /^((#am-mini|#share-panel) |(button|link) "(Menu|Close menu|Share this (page|article)|Artificial Minds, home|Search the site)")/;
+export const THREE = ['index.html', 'lora-fine-tuning/same-camera-new-lens.html', 'can-artificial-minds-feel/c05-grammar-trap.html'];
+
 const ALWAYS = [
   { what: '^link "Skip to ', why: 'it shows for a reader with a keyboard alone: site-focus looks at it' },
 ];
@@ -32,6 +37,8 @@ HINTS[FEEL + 'c03-two-reports.html'] = { check: check.reports, noPairs: ['^#grid
   { name: 'every sentence is called machine', steps: [...answers(() => 'machine'), '#revealBtn'] },
   { name: 'answers in turn', steps: [...answers((i) => i % 2 ? 'person' : 'machine'), ...answers((i) => i % 3 ? 'person' : 'machine').slice(0, 4), '#revealBtn'] }] };
 HINTS[FEEL + 'c01-mirror-search.html'] = { type: { rep: ['only more looking, and then a second look that found the looking itself'] }, enter: true };
+HINTS[FEEL + 'c09-stitched-movie.html'] = { check: check.movie };
+HINTS['artificial-mind-of-your-own/a-talking-machine-of-your-own.html'] = { check: check.clipping };
 HINTS['stillpoint/collection.html'] = { check: check.gallery };
 HINTS['artificial-minds-and-the-law/artificial-minds-and-the-law.html'] = { check: check.law };
 HINTS[FEEL + 'c08-where-light-begins.html'] = { check: check.light };
@@ -44,4 +51,4 @@ const NUMBERS = fs.readFileSync(new URL('stats-data.json', import.meta.url), 'ut
 HINTS['stats/stats.html'] = { before: async (w) => { await w.t.context.route('**/stats/data.json*', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: NUMBERS })); } };
 // The same thing said in two ways: which one shows hangs on the width of the machine's letters.
 const ALIKE = [[/hint "Search( Artificial Minds)?"/, 'hint "Search"']];
-export function hintsFor(page) { const h = HINTS[page] || {}; return { ...h, alike: ALIKE, skip: [...ALWAYS, ...(h.skip || [])], type: h.type || {} }; }
+export function hintsFor(page) { const h = HINTS[page] || {}; return { ...h, alike: ALIKE, skip: [...ALWAYS, ...(THREE.includes(page) ? [] : [{ what: SHARED.source, why: `the same on every page: it is walked on ${THREE.length} of them` }]), ...(h.skip || [])], type: h.type || {} }; }

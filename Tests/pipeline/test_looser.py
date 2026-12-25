@@ -479,35 +479,6 @@ class Looser(unittest.TestCase):
         t.json("Tests/pages/known-faults.json", lambda d: d[0]["by"].update({k: v + 5 for k, v in d[0]["by"].items()}))
         self.assertListed(t, "grew at ", lines=1)
 
-    def test_a_known_fault_of_the_website_that_reaches_further(self):
-        t = Changed()
-        t.json("Tests/site/known-faults.json", lambda d: d.append({**d[0], "key": "CUT another", "says": "waits"}))
-        t.json("Tests/site/waiting.json", lambda d: d.append({"page": "*", "where": "main", "until": "x", "test": "site-menu"}))
-        self.assertListed(t, "a known fault of the website added: ", "words of the website that may stay out of sight added: *, main", lines=2)
-
-    def test_a_fact_of_the_website_is_named(self):
-        t = Changed()
-
-        def change(d):
-            pictures = list(d["facts"]["pictures"].values())
-            pictures[0]["title"], pictures[1]["title"] = pictures[1]["title"], pictures[0]["title"]
-            d["facts"]["things"].pop("3")
-        t.json("Tests/site/truth.json", change)
-        a, b = [p["title"] for p in list(json.loads(self.main.read("Tests/site/truth.json"))["facts"]["pictures"].values())[:2]]
-        self.assertListed(t, f"title: It was: {a} It is: {b}", f"title: It was: {b} It is: {a}", "facts, things, 3: removed, it was: ", lines=3)
-
-    def test_a_recorded_outcome_is_named(self):
-        t = Changed()
-        path = next(p for p in t.paths() if p.startswith("Tests/site/outcomes/") and p.endswith("c05-grammar-trap.json"))
-
-        def change(d):
-            key = next(k for k, v in d["acts"].items() if isinstance(v, list) and v[0].startswith("opens "))
-            d["acts"][key] = ["opens index.html#wrong"]
-            d["acts"].pop(next(k for k in d["acts"] if k.endswith("(2)") or "key Enter" in k))
-            d["reach"]["chromium 1280"]["acted"] -= 1
-        t.json(path, change)
-        self.assertListed(t, "It shows: opens index.html#wrong", "gone. It showed: ", "things were used, and ", lines=3)
-
     def test_the_judge_itself(self):
         t = Changed()
         t.swap(".github/workflows/gate.yml", "[main, ", "[")

@@ -59,7 +59,8 @@
   const heard = new Map(), add = EventTarget.prototype.addEventListener;
   EventTarget.prototype.addEventListener = function (type, f, o) { if (this && this.nodeType === 1 && f) { if (!heard.has(this)) heard.set(this, new Set()); heard.get(this).add(type); } return add.call(this, type, f, o); };
 
-  // Scrolling is at once, never a glide.
+  // Scrolling is at once, never a glide: else the reader would be judged on the way.
+  const flat = new CSSStyleSheet(); flat.replaceSync('*{scroll-behavior:auto!important}'); document.adoptedStyleSheets = [flat];
   const calm = (o) => o && typeof o === 'object' ? { ...o, behavior: 'instant' } : o;
   for (const k of ['scrollTo', 'scrollBy', 'scroll']) for (const o of [window, Element.prototype]) { const f = o[k]; if (f) o[k] = function (...a) { return f.apply(this === undefined ? window : this, a.length === 1 ? [calm(a[0])] : a); }; }
   const into = Element.prototype.scrollIntoView; Element.prototype.scrollIntoView = function (o) { return into.call(this, typeof o === 'object' ? calm(o) : o); };

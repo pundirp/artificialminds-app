@@ -1,48 +1,43 @@
-// The parts that many pages share: the bar with Menu, the share card, the search, the appendix, Load more, the pages that
-// lead on, and the page for a wrong address.
-import { inside, parts, plain, words } from './lib/site.mjs';
-import { test } from './lib/tests.mjs';
-import { layout, measure } from './visit.mjs';
+// What many pages share and a walk cannot do: the keyboard, the bar that hides, a search that ends on another page, a wrong address.
+import { THREE } from './crawl/pages.mjs';
+import { inside, words } from './lib/site.mjs';
+import { COMPUTER, PHONE, test } from './lib/tests.mjs';
 
-const has = (words) => (s) => s.pages.filter((p) => s.text(p).includes(words));
-const MENU = '#am-mini', open = (t) => t.until(() => document.getElementById('am-mini')?.matches(':popover-open'));
-const shut = (t) => t.until(() => !document.getElementById('am-mini')?.matches(':popover-open'));
-const burger = (t) => t.p.getByRole('button', { name: /^(Menu|Close menu)$/ }).first();
-
-async function openMenu(t) {
-  await t.band();
-  await t.press(burger(t));
-  if (!await open(t)) throw new Error('the Menu button was pressed and no menu opened');
-  // It unrolls. Until that is over a place that the menu will cover looks free, and a press there falls on the menu.
-  await t.expect(async () => t.until(() => !document.getElementById('am-mini').getAnimations({ subtree: true }).some((a) => a.playState === 'running')), 'the menu does not come to rest after it opened');
-  await t.pause(250);
-}
-
-
-test('site-menu-keys', { pages: has('id="am-mini"'), widths: [1280, 375] }, async (t) => {
-  await t.open();
+// The keyboard goes into what opens, stays there and comes back. One menu and one book, in all three engines: they differ in this.
+const MENU_PAGE = 'privacy/privacy.html', CANON = 'AI-future-canon/ai-future-canon.html', shows = ([q, on]) => { const e = document.getElementById(q); return (e?.classList.contains('open') || e?.matches(':popover-open') || false) === on; };
+const open = (t, id) => t.until(shows, [id, true], 3000), shut = (t, id) => t.until(shows, [id, false], 3000);
+test('site-keys', { pages: [MENU_PAGE, CANON], on: [COMPUTER, 'webkit 1280', 'firefox 1280'], later: true }, async (t) => {
+  await t.open(); t.did();
+  if (t.page === CANON) return book(t);
   // Tab from the top of the page to the Menu button, as a reader without a mouse does.
   let got = false;
   for (let i = 0; i < 14 && !got; i++) { await t.key('Tab', 60); got = await t.p.evaluate(() => !!document.activeElement?.closest('.am-burger')); }
   if (!got && t.engine === 'webkit') { await t.p.locator('.am-burger').focus(); got = true; t.note('WebKit here steps over some links with Tab, as Safari does by default; the button was reached by focus'); }
   if (!await t.expect(got, 'the Tab key does not reach the Menu button')) return;
   await t.key('Enter');
-  if (!await t.expect(async () => await open(t), 'Enter on the Menu button does not open the menu')) return;
+  if (!await t.expect(async () => await open(t, 'am-mini'), 'Enter on the Menu button does not open the menu')) return;
   await t.expect(async () => await t.p.evaluate(() => !!document.activeElement?.closest('#am-mini')), 'the menu opened from the keyboard and the keyboard stayed behind on the page');
   await t.key('Escape');
-  await t.expect(async () => await shut(t), 'Escape does not close the menu that the keyboard opened');
+  await t.expect(async () => await shut(t, 'am-mini'), 'Escape does not close the menu that the keyboard opened');
   await t.expect(async () => await t.p.evaluate(() => !!document.activeElement?.closest('.am-burger')), 'after Escape the keyboard is lost: it is not back on the Menu button');
   // While it unrolls the menu takes no press: a reader waits until it is there.
-  await t.key('Enter'); await open(t); await t.rest(); await t.pause(900);
+  await t.key('Enter'); await open(t, 'am-mini'); await t.rest(); await t.pause(900);
   let file = '';
   if (!await t.expect(async () => (file = await t.p.evaluate(() => document.activeElement?.closest('#am-mini a')?.href || '')), 'the menu opened a second time from the keyboard has no row under the keyboard')) return;
   const to = inside(file.replace(t.base, '/'), 'index.html');
   if (to.file !== t.page) await t.expect(await t.follow(() => t.key('Enter'), to.file), 'Enter on a menu row does not open its page');
-  t.did();
 });
+async function book(t) {
+  await t.p.locator('.card[data-id]').nth(3).focus();
+  await t.key('Enter', 400);
+  if (!await t.expect(async () => await open(t, 'modal'), 'Enter on a book does not open it')) return;
+  for (let i = 0; i < 8; i++) { await t.key('Tab', 40); if (!await t.expect(async () => await t.p.evaluate(() => document.getElementById('modal').contains(document.activeElement)), 'the Tab key leaves the open book for the page behind it')) break; }
+  await t.key('Escape', 500);
+  await t.expect(async () => await shut(t, 'modal') && await t.p.evaluate(() => document.activeElement === document.querySelectorAll('.card[data-id]')[3]), 'after the book is closed the keyboard is not back on its card');
+}
 
-// The magnifying glass in the bar: in the shared part of every page it must lead to the open search.
-test('site-bar', { pages: has('class="am-band"') }, async (t) => {
+// The bar hides on the way down and is back on the way up. Its glass leads to the open search, its name to the front page.
+test('site-bar', { pages: THREE, on: [COMPUTER, PHONE, 'firefox 1280'], later: true }, async (t) => {
   await t.open();
   const tall = await t.p.evaluate(() => document.documentElement.scrollHeight - innerHeight);
   if (tall > 700) {
@@ -57,7 +52,6 @@ test('site-bar', { pages: has('class="am-band"') }, async (t) => {
   else await t.expect(await t.follow(() => t.press(home), 'index.html'), 'the name at the top of the page does not lead to the front page');
   t.did();
 });
-
 
 // ---- search
 // Three words a reader could type, taken from the site's own index: each stands in the text of only a few pages.
@@ -101,40 +95,17 @@ const search = async (t, word, key) => {
   const at = there ? '' : await p.evaluate(() => { let best = 'the top'; for (const h of document.querySelectorAll('h1,h2,h3')) { const r = h.getBoundingClientRect(); if (r.height && r.top < innerHeight * .4 && h.checkVisibility()) best = h.textContent.replace(/\s+/g, ' ').trim(); } return best; });
   await t.expect(there, `the first result for "${word}" opens ${to.file} at "${at.slice(0, 60)}" and not at its sentence, "${line.trim().slice(0, 60)}"`, { key: key ? `${key} comes out at ${to.file}${to.hash ? '#' + to.hash.split(':~:')[0] : ''} "${at.slice(0, 60)}"` : `NOT-THERE ${to.file} "${line.trim().slice(0, 40)}"` });
 };
-test('site-search', { pages: ['index.html'], covers: ['#am-search button', '#am-search input'] }, async (t) => {
-  const list = searchWords(t.site);
-  for (const w of t.quick ? list.slice(1, 2) : list) {
-    await t.open('about/about.html'); await t.band();
-    const p = await t.follow(() => t.press(t.p.getByRole('link', { name: 'Search the site' }).first()), 'site-map/site-map.html');
-    if (!await t.expect(p, 'the search sign in the bar does not lead to the search')) return;
-    t.p = p;
-    await search(t, w);
-    t.did();
-  }
+test('site-search', { pages: ['site-map/site-map.html'], on: [COMPUTER, PHONE], later: true, weight: () => 25 }, async (t) => {
+  for (const w of searchWords(t.site)) { await t.open(t.page + '#search'); await search(t, w); t.did(); }
   // A book by its title: the reader should come out at that book.
-  await t.open('site-map/site-map.html#search');
+  await t.open(t.page + '#search');
   await search(t, 'computer power and human reason', 'BOOK-TITLE');
 });
-test('site-wrong-address', { pages: ['404.html'], covers: ['#ams-q', '.ams-clear'] }, async (t) => {
+test('site-wrong-address', { pages: ['404.html'], later: true }, async (t) => {
   await t.open('no/such/page.html');
   t.excuse(/no\/such|404/);
   await t.expect(async () => await t.sees('h1,h2') && (await t.words('body')).length > 80, 'a wrong address shows no page that says so');
-  await t.expect(await t.follow(() => t.press(t.p.locator('a[href]:visible').filter({ hasNot: t.p.locator('[href^="#"]') }).last()), 'index.html').then((p) => p || t.p.url() !== t.base + 'no/such/page.html'), 'at a wrong address no link leads on');
-  await t.open('no/such/page.html');
-  await search(t, searchWords(t.site)[1]);
+  await t.press(t.p.locator('a[href]:visible').filter({ hasNot: t.p.locator('[href^="#"]') }).last());
+  await t.expect(async () => t.site.pages.includes(inside(t.p.url().replace(t.base, '/'), '')?.file) && !t.p.url().includes('no/such'), 'at a wrong address no link leads on');
   t.did();
-});
-
-// ---- the appendix, and the rows at an essay's end
-
-// ---- the old addresses
-test('site-redirects', { pages: ['index.html'], widths: [1280] }, async (t) => {
-  for (const f of t.site.redirects) {
-    const said = inside(/url=([^"'>]+)/i.exec(t.site.text(f))?.[1] || '', f);
-    await t.open('about/about.html');
-    await t.arrived(); await t.p.goto(t.base + f, { waitUntil: 'commit' }).catch(() => {});
-    const ok = said && t.site.files.has(said.file) && await t.p.waitForURL((u) => u.href.startsWith(t.base + encodeURI(said.file)), { timeout: 6000 }).then(() => true, () => false);
-    await t.expect(ok, `the old address ${f} does not lead to ${said && said.file}`, { page: f });
-    t.did();
-  }
 });

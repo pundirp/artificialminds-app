@@ -1,6 +1,6 @@
 // Runs inside a page and gives back lists of faults, each { kind, where, words, by, box }.
 // (The measuring of the layout itself is Tests/pages/lib/measure.js, shared with the app's pages.)
-((covered) => {
+(() => {
   const css = new Map(), style = (e) => { let s = css.get(e); if (!s) css.set(e, s = getComputedStyle(e)); return s; };
   const seen = (e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && !e.closest('[aria-hidden=true]');
   const drawn = (e) => { const r = e.getBoundingClientRect(); return e.checkVisibility({ visibilityProperty: true }) && r.width > 1 && r.height > 1; };
@@ -11,7 +11,7 @@
     return (home ? '#' + home.id + ' > ' : '') + own;
   };
   const item = (kind, e, words, by) => { const r = e.getBoundingClientRect(); return { kind, where: place(e), words: flat(words).slice(0, 70), ...(by === undefined ? {} : { by }), box: [r.left + scrollX, r.top + scrollY, r.width, r.height].map(Math.round) }; };
-  const out = { pictures: [], names: [], headings: [], contrast: [], colours: [], controls: [], odd: [], pale: [], unjudged: 0, texts: 0, images: 0, named: 0 };
+  const out = { pictures: [], names: [], headings: [], contrast: [], colours: [], odd: [], pale: [], unjudged: 0, texts: 0, images: 0, named: 0 };
 
   // A picture that is kept in the page has no file name: the words beside it stand for it.
   const count = new Map(), numbered = (w) => { count.set(w, (count.get(w) || 0) + 1); return count.get(w) > 1 ? `${w} (${count.get(w)})` : w; };
@@ -126,14 +126,5 @@
     for (const c of list) if (c && c !== 'none' && !c.startsWith('url') && purple(c) && !once.has(place(e) + c)) { once.add(place(e) + c); out.colours.push(item('PURPLE', e, c)); }
   }
 
-  // ---- controls that no test presses
-  const live = 'button,summary,input:not([type=hidden]),select,textarea,video,audio,[contenteditable=true],[role=button],[role=slider],[role=tab],[role=checkbox],[role=switch]';
-  for (const e of document.querySelectorAll(live)) if (!covered || !e.matches(covered) && !e.closest(covered)) out.controls.push(item('UNTESTED', e, e.getAttribute('aria-label') || e.textContent || e.id || e.tagName));
-  // A thing that reacts to a press and is no button: it carries its own onclick, or the pointer turns into a hand over it.
-  for (const e of document.body.querySelectorAll('*')) {
-    if (e.matches(live) || e.closest('a,button,summary,label,[role=button],[data-site-press]') || covered && e.closest(covered)) continue;
-    const hand = style(e).cursor === 'pointer' && style(e.parentElement).cursor !== 'pointer';
-    if ((e.hasAttribute('onclick') || hand) && drawn(e)) out.controls.push(item('UNTESTED', e, e.getAttribute('aria-label') || e.textContent || e.tagName));
-  }
   return out;
-})
+})()

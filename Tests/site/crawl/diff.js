@@ -94,7 +94,7 @@
         res.lines.push(...more.map((l) => `after ${Math.round(t / 100) / 10} seconds: ${l}`)); if (restless) res.lines.push(`and so it goes on by itself: ${restless}`); }
     }
     res.lines = cut(res.lines);
-    if (Math.abs(scrollY - mark.scroll) > 40 || location.hash !== mark.hash) { const l = E.landing(); res.stands = { scroll: Math.abs(scrollY - mark.scroll) > 40, heading: l.heading, words: l.words || '', away: l.away, lost: l.lost, hash: decodeURIComponent(location.hash) }; }
+    if (Math.abs(scrollY - mark.scroll) > 40 || location.hash !== mark.hash) { const l = E.landing(); res.stands = { scroll: Math.abs(scrollY - mark.scroll) > 40, heading: l.heading, words: l.words || '', away: l.away, lost: l.lost, shut: l.shut, hash: decodeURIComponent(location.hash) }; }
     res.address = location.hash !== mark.hash; if (left.length) res.leaves = left.splice(0);
     looked = C.moved; res.sign = sign(was); res.lay = E.overlays().length; res.stored = store() !== mark.store;
     return res;
@@ -109,7 +109,7 @@
   };
   // What an act did, as sentences.
   const phrase = (r, sent = []) => [...r.lines, ...(r.leaves || []).map((l) => l.file || !/[./]/.test(l.url.split(',')[0]) || /^(the|a letter) /.test(l.url) ? `leads to ${l.url}` : `opens ${l.url}${l.tab ? ' in a new tab' : ''}`), ...sent.map((x) => `sends ${x}`),
-    ...(r.stands && (r.stands.scroll || r.stands.hash) ? [`the reader stands at "${r.stands.heading}"${r.stands.words ? `, "${r.stands.words}"` : ''}${r.stands.away ? ', and the place itself is out of the window' : ''}${r.stands.lost ? ', and the place is not on the page' : ''}`] : [])];
+    ...(r.stands && (r.stands.scroll || r.stands.hash) ? [`the reader stands at "${r.stands.heading}"${r.stands.words ? `, "${r.stands.words}"` : ''}${r.stands.away ? ', and the place itself is out of the window' : ''}${r.stands.shut ? ', and it is shut' : ''}${r.stands.lost ? ', and the place is not on the page' : ''}`] : [])];
   // Many plain links, one after another: each is brought into the window, a finger can reach it, and it is pressed.
   const links = async (list, patience) => {
     const out = [];

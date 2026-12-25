@@ -9,9 +9,6 @@
   python3 tools/test.py gate --screen-lists FOLDER  for a Mac job: a file for each device with the screen tests to run
   python3 tools/test.py plant NAME                  plant a known fault and see its test fail (--list names them)
   python3 tools/test.py link-drift --site FOLDER    the bundle and the app's words against a copy of the website
-  python3 tools/test.py site --site FOLDER          the website itself, every page in three browsers (Tests/site/README.md)
-  python3 tools/test.py site --site FOLDER --pages changed.txt    the cut: the pages in the list and three more
-  python3 tools/test.py site-prepublish --base CLONE --overlay CHANGED    before a publish: the same cut, in fifteen lines
 
 What a level holds is written in Tests/REGISTER.json (Tests/README.md says how). The runner compares what was to run
 with what ran and prints one summary. The exit status is 1 when a check failed, when a check that was to run did not,
@@ -27,12 +24,10 @@ import signal
 import subprocess
 import sys
 import time
-import types
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEVELS = ("quick", "gate", "full")
-SITE_LEVELS = ("site-quick", "site-full")      # the website's own levels: the command is `site`
-KINDS = ("unit", "check", "pages", "screen", "build", "site")
+KINDS = ("unit", "check", "pages", "screen", "build")
 # The simulators of the screen tests, and the short names their files have: screen-se.json holds what ran on the SE.
 SCREENS = {"iPhone SE": "se", "iPad Pro 13-inch": "ipad"}
 SCREEN_BUNDLE = "ArtificialMindsUITests"          # a row whose test lives elsewhere names its own bundle
@@ -80,10 +75,7 @@ def register_faults(reg):
         levels = row.get("levels") or []
         if not levels:
             faults.append(f"{name}: it belongs to no level, so it would never run")
-        faults += [f"{name}: no level is called {x}" for x in levels if x not in LEVELS + SITE_LEVELS]
-        if (row.get("kind") == "site") != bool(set(levels) & set(SITE_LEVELS)) or \
-                (row.get("kind") == "site" and set(levels) & set(LEVELS)):
-            faults.append(f"{name}: the rows of kind site, and they alone, are at {' or '.join(SITE_LEVELS)}")
+        faults += [f"{name}: no level is called {x}" for x in levels if x not in LEVELS]
         if row.get("kind") not in KINDS:
             faults.append(f"{name}: kind is {row.get('kind')}, not one of {', '.join(KINDS)}")
         if row.get("kind") == "screen":
@@ -94,7 +86,7 @@ def register_faults(reg):
                 faults.append(f"{name}: a screen row names one test, as Class/testName")
             if row.get("run"):
                 faults.append(f"{name}: a screen row has no command, the Mac job runs its test")
-        elif not row.get("run") and row.get("kind") != "site":
+        elif not row.get("run"):
             faults.append(f"{name}: no command to run")
         if not row.get("tests"):
             faults.append(f"{name}: names no test file")
@@ -481,8 +473,6 @@ def as_text(s, markdown=False):
     if s.get("cause") and len(never) > 3:
         lines += [f"{item}{b('did not run')}  {len(never)} results, because of what stopped it: " + ", ".join(r["id"] for r in never[:3]) + " and others"]
     for r in s["results"]:
-        if s.get("short") and r["status"] == "passed" and not r.get("known"):
-            continue                               # the website has too many rows: what passed is a count above
         if s.get("cause") and len(never) > 3 and r["status"] == "missing":
             continue
         t = r.get("tests")
@@ -754,22 +744,6 @@ def link_drift(a, root):
                   "link-drift")
 
 
-def site(a, root):
-    """The website: its own command, because it needs a copy of the site and its own browsers."""
-    spec = importlib.util.spec_from_file_location("site_level", os.path.join(root, "Tests", "site", "level.py"))
-    level = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(level)
-    return level.run(a, root, types.SimpleNamespace(**globals()))
-
-
-def site_prepublish(a, root):
-    """The short test before a publish. It prints its own summary, at most fifteen lines."""
-    spec = importlib.util.spec_from_file_location("site_prepublish", os.path.join(root, "Tests", "site", "prepublish.py"))
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module.run(a, root)
-
-
 def main(argv=None, root=ROOT):
     argv = sys.argv[1:] if argv is None else argv
     if argv[:1] == ["plant"]:                       # it has words of its own: tools/plant.py
@@ -778,29 +752,20 @@ def main(argv=None, root=ROOT):
         spec.loader.exec_module(plant)
         return plant.main(argv[1:])
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=LEVELS + ("link-drift", "site", "site-prepublish"))
+    ap.add_argument("command", choices=LEVELS + ("link-drift",))
     ap.add_argument("--kind", choices=KINDS)
     ap.add_argument("--only", nargs="+", metavar="ID")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--combine", metavar="FOLDER")
     ap.add_argument("--screen-lists", metavar="FOLDER")
     ap.add_argument("--site", metavar="FOLDER")
-    ap.add_argument("--pages", metavar="FILE", help="site: a list of changed files, one on each line")
-    ap.add_argument("--base", metavar="FOLDER", help="site-prepublish: a clone of the published site")
-    ap.add_argument("--overlay", metavar="FOLDER", help="site-prepublish: the changed files alone, at their paths in the site")
-    ap.add_argument("--deleted", metavar="FILE", help="site-prepublish: a list of the files that go, one on each line")
-    ap.add_argument("--accept", action="store_true", help="site-prepublish: write the new recording and print what changes for a reader")
-    ap.add_argument("--engines", metavar="NAMES", help="site: webkit,chromium,firefox or some of them")
-    ap.add_argument("--part", metavar="1/2", help="site: one half of the visits, for a machine that shares the work")
-    ap.add_argument("--level", choices=("quick", "full"), help="site: quick when --pages is given, else full")
     ap.add_argument("--out", default=os.path.join(root, "artifacts", "test-results"))
     ap.add_argument("--allow-missing-toolchain", action="store_true",
                     help="on a machine without Swift: run the rest and do not fail for the unit tests")
     a = ap.parse_args(argv)
     a.out = os.path.abspath(a.out)
     try:
-        special = {"link-drift": link_drift, "site": site, "site-prepublish": site_prepublish}
-        return special.get(a.command, level_command)(a, root)
+        return link_drift(a, root) if a.command == "link-drift" else level_command(a, root)
     except Bad as e:
         print(f"STOPPED: {e}")
         return 2

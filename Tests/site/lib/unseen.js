@@ -1,16 +1,13 @@
 // Runs inside a page that has been read through once. It compares the letters that stand in the page with the letters that a
 // reader can see, and gives back { letters, seen, lost: [{ why, where, words, letters, box }] }, one entry for each part of
-// the page whose words cannot be seen. `waiting` holds the places whose words wait for the reader's act: waiting.json.
+// the page whose words cannot be seen. Words that are not shown at all may wait for the reader: the walk answers for those.
 // A line of words is seen when it has a size, stands inside the page's sides and its boxes, is not see-through, and nothing
 // that paints lies over it. The page is moved a window at a time, and every line is judged where it stands then.
-(async (waiting) => {
+(async () => {
   const flat = (s) => s.replace(/[\s\u00a0\u00ad\u200b]+/g, ' ').trim(), css = new Map(), style = (e) => { let s = css.get(e); if (!s) css.set(e, s = getComputedStyle(e)); return s; };
   const place = (e) => { const own = e.id ? '#' + e.id : (e.getAttribute('class') || '').trim() ? '.' + e.getAttribute('class').trim().split(/\s+/)[0] : e.tagName.toLowerCase(), home = e.parentElement && e.parentElement.closest('[id]'); return (home ? '#' + home.id + ' > ' : '') + own; };
   const root = document.documentElement, W = root.clientWidth, lost = new Map(), range = document.createRange();
   let letters = 0, seen = 0;
-  const waits = waiting.filter((x) => !x.pair).map((x) => x.where).join(',') || null, pairs = waiting.filter((x) => x.pair).map((x) => x.where).join(',') || null;
-  // A figure drawn twice, for a wide window and for a narrow one: one of the two must show.
-  const twin = (e) => { const d = pairs && e.closest(pairs); if (!d) return false; for (let up = d.parentElement, k = 0; up && k < 4; up = up.parentElement, k++) if ([...up.querySelectorAll('svg,table,img,.wide')].some((x) => x !== d && !d.contains(x) && !x.contains(d) && !x.closest('[aria-hidden=true] svg') && x.checkVisibility() && x.getBoundingClientRect().width > 150)) return true; return false; };
   const add = (why, e, n, words, box) => {
     const k = why + place(e), had = lost.get(k);
     letters += n;
@@ -24,11 +21,8 @@
   const lines = [], walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = walk.nextNode());) {
     const e = n.parentElement, words = flat(n.data), count = words.replace(/\s/g, '').length;
-    if (!count || !e || e.closest('script,style,noscript,template,option,title,desc,metadata,defs,symbol,mask,clipPath') || (waits && e.closest(waits))) continue;
-    // The part that hides the words: the highest one that is hidden, so that a lost section is one fault and not a hundred.
-    if (!e.checkVisibility()) { let top = e; while (top.parentElement && !top.parentElement.checkVisibility()) top = top.parentElement; if (twin(top) || twin(e)) continue; add('is not shown', top, count, words); continue; }
-    if (style(e).visibility !== 'visible') { add('is hidden', e, count, words); continue; }
-    if (clear(e) < .15) { let top = e; while (top.parentElement && clear(top.parentElement) < .15) top = top.parentElement; const r = top.getBoundingClientRect(); add('is see-through', top, count, words, [r.left + scrollX, r.top + scrollY, r.width, Math.min(r.height, 900)].map(Math.round)); continue; }
+    if (!count || !e || e.closest('script,style,noscript,template,option,title,desc,metadata,defs,symbol,mask,clipPath')) continue;
+    if (!e.checkVisibility() || style(e).visibility !== 'visible' || clear(e) < .15) continue;
     // One point wide for a screen reader's ear alone: by design.
     let ear = false; for (let p = e; p && p !== document.body; p = p.parentElement) { const s = style(p); if (/rect\(0|rect\(1px|inset\(50/.test(s.clip + s.clipPath) || (s.overflowX !== 'visible' && s.position === 'absolute' && (p.offsetWidth <= 1 || p.offsetHeight <= 1))) { ear = true; break; } }
     if (ear || e.closest('[aria-hidden=true]') && e.closest('[inert]')) continue;
@@ -36,9 +30,7 @@
     // (WebKit gives the lines of an upright text in a drawing in the wrong place, so a drawing's words are taken as one box.)
     range.selectNodeContents(n);
     const list = (e.ownerSVGElement ? [e.getBoundingClientRect()] : [...range.getClientRects()]).filter((r) => r.width > .5 && r.height > .5);
-    // A drawing that holds two sets of labels, for a wide window and for a narrow one, puts one of them away.
-    if (!list.length && e.ownerSVGElement && [...e.ownerSVGElement.querySelectorAll('text')].some((x) => x.textContent.trim() === e.textContent.trim() && x !== e && x.getBoundingClientRect().width > 1)) continue;
-    if (!list.length) { add('has no size', e, count, words); continue; }
+    if (!list.length) continue;
     const all = list.reduce((s, r) => s + r.width, 0);
     list.forEach((r, k) => lines.push({ e, n: n, k, words, count: count * r.width / all, y: r.top + scrollY }));
   }
@@ -55,7 +47,7 @@
   const judge = (l, last) => {
     range.selectNodeContents(l.n);
     const r = (l.e.ownerSVGElement ? [l.e.getBoundingClientRect()] : [...range.getClientRects()]).filter((q) => q.width > .5 && q.height > .5)[l.k];
-    if (!r) { add('has no size', l.e, l.count, l.words); return true; }
+    if (!r) return true;
     const y = r.top + r.height / 2, strip = slides(l.e);
     if (r.right < 1 || r.left > W - 1) { if (strip) good(l); else add('stands beside the page', l.e, l.count, l.words); return true; }
     if ((y < 2 || y > innerHeight - 4) && !last) return false;

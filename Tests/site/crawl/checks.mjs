@@ -1,7 +1,7 @@
 // Cross-checks that need no recording: what a page shows after a press against what the site's own files say it must show. A
 // fault that stood on the site on the day it was recorded is found here. Each gives a list of what is wrong, in a reader's words.
 import { plain } from '../lib/site.mjs';
-import { TRUTH } from '../files-more.mjs';
+import { FIXED } from '../files-more.mjs';
 import { fits } from './words.mjs';
 
 const touched = (r, re) => (r.lines || []).some((l) => re.test(l.replace(/^after [\d.]+ seconds: /, '')));
@@ -105,13 +105,13 @@ export async function story(w, { r }) {
   if (!touched(r, /^#(pick1|sure1|rev1|twain|rev4|twline|ex\d|pangram)/)) return;
   const { t } = w, is = await w.in(() => { const on = (q) => document.querySelector(q + ' button.on'), line = (i) => { const e = document.getElementById(i); return e && e.checkVisibility() ? e.innerText.replace(/\s+/g, ' ').trim() : ''; }; return { p: on('#pick1')?.dataset.p, s: on('#sure1')?.dataset.s, says: line('rev1line'), tw: line('twline'), sent: [...document.querySelectorAll('#twain .sent')].map((e) => [e.getAttribute('aria-pressed') === 'true' || e.classList.contains('pk'), e.classList.contains('tw')]) }; }), bad = [];
   if (is.says && is.p && is.s) {
-    const right = TRUTH.fixed.quiz['the machine wrote'], sure = is.s === 'sure', ok = is.p === right;
+    const right = FIXED.quiz['the machine wrote'], sure = is.s === 'sure', ok = is.p === right;
     if (!is.says.startsWith(`You picked Passage ${is.p} and said you were ${sure ? 'sure' : 'not sure'}. The machine wrote Passage ${right}, so your pick was ${ok ? 'right' : 'wrong'}.`)) bad.push(`Passage ${is.p} and "${sure ? 'sure' : 'not sure'}" are marked, and the answer reads "${is.says.slice(0, 130)}"`);
   }
   // Pangram's dials: the number is the score that the page keeps for that text, and nothing shows before it was run.
   const dials = await w.in(() => [...document.querySelectorAll('[data-row] .dcol .dial')].map((e) => ({ idle: e.classList.contains('isidle'), num: e.querySelector('.num')?.textContent || '', word: e.querySelector('.cw')?.textContent || '', ai: parseFloat(e.querySelector('.arc.ai')?.getAttribute('stroke-dasharray')) })));
   dials.forEach((d, i) => { const f = t.facts.scores[i + 1]; if (d.idle || !f) return; const n = Math.round(f.word === 'AI' ? f.machine : f.human); if (!d.num.startsWith(String(n)) || !t.same(d.word, f.word) || Math.abs(d.ai - f.machine) > 4) bad.push(`the dial of text ${i + 1} shows ${d.num} ${d.word}, its ring ${d.ai}%, and its score is ${n} ${f.word}, ${f.machine}%`); });
-  if (is.tw) is.sent.forEach(([, tw], i) => { if (tw !== (TRUTH.fixed.twain[i] === 'Mark Twain')) bad.push(`sentence ${i + 1} is marked as ${tw ? "Twain's" : "the model's"}, and ${TRUTH.fixed.twain[i]} wrote it`); });
+  if (is.tw) is.sent.forEach(([, tw], i) => { if (tw !== (FIXED.twain[i] === 'Mark Twain')) bad.push(`sentence ${i + 1} is marked as ${tw ? "Twain's" : "the model's"}, and ${FIXED.twain[i]} wrote it`); });
   return bad;
 }
 
@@ -120,7 +120,7 @@ export async function weights(w, { what, r }) {
   if (!touched(r, /^#wk-share/) && what !== 'the page opens') return;
   const { t } = w, is = await w.in(() => { const b = document.querySelector('#wk-share .wk-live button[aria-pressed=true]'); return b && { name: b.textContent.replace(/\s+/g, ' ').trim(), pct: document.querySelector('#wk-share .wk-pct').textContent.trim(), note: document.querySelector('#wk-share .wk-note').textContent.replace(/\s+/g, ' ').trim(), side: document.querySelector('.wk-kept').getBoundingClientRect().width / document.querySelector('.wk-sq').getBoundingClientRect().width }; });
   if (!is) return ['no model is marked in the box about weights'];
-  const m = t.facts.models[is.name], box = TRUTH.fixed['weights box']; if (!m) return [`"${is.name}" is not in the figure's own list`];
+  const m = t.facts.models[is.name], box = FIXED['weights box']; if (!m) return [`"${is.name}" is not in the figure's own list`];
   const right = (m.weights * box['bits in a number'] / 8) / (m.tokens * box['bytes in a token']) * 100, bad = [];
   if (is.pct !== String(Number(right.toPrecision(2))) + '%') bad.push(`it says ${is.pct}, and its numbers give ${Number(right.toPrecision(2))}%`);
   if (!t.starts(is.note, `${m.full}, ${m.maker}, ${m.date}:`)) bad.push(`the note reads "${is.note.slice(0, 70)}"`);
@@ -142,7 +142,9 @@ export async function search(w, { r }) {
 }
 
 // ---- the form: the code beside the number is the code of the chosen country
-export async function form(w, { r }) {
+export async function form(w, { what, r }) {
+  const sent = w.sent?.some((x) => x.startsWith('the form: ')), wrong = await w.in(() => [...document.querySelectorAll('#msg [id^=e-]')].filter((e) => e.checkVisibility() && e.textContent.trim()).map((e) => e.textContent.trim()));
+  if (sent && wrong.length) return [`a message left the page while it says "${wrong[0]}"`];
   if (!touched(r, /^#(f-|msg)/)) return;
   const is = await w.in(() => { const s = document.getElementById('f-country'); return s && { list: [...s.options].map((o) => [o.textContent.trim(), o.value]), code: document.getElementById('f-code').textContent.trim(), on: s.selectedOptions[0]?.value }; }); if (!is) return;
   const bad = is.list.filter(([n, v]) => (/\(\+([\d ]+)\)/.exec(n)?.[1] || '').replace(/ /g, '') !== v.replace(/\D/g, '')).slice(0, 3).map(([n, v]) => `the list of countries has "${n}" and gives +${v}`);
@@ -154,5 +156,22 @@ export async function form(w, { r }) {
 export async function home(w, { r }) {
   if (!touched(r, /^#[bp]-\d/)) return;
   const is = await w.in(() => [...document.querySelectorAll('.col')].map((c, i) => ({ i: i + 1, closed: c.querySelector('.c-title')?.textContent.replace(/\s+/g, ' ').trim(), open: c.querySelector('.title .tt,.title a')?.textContent.replace(/\s+/g, ' ').trim(), on: c.classList.contains('is-open') })));
-  const { t } = w; return is.filter((c) => c.closed && c.open && !t.starts(c.open.replace(/^\d+\s*/, ''), c.closed.slice(0, 18)) && !t.starts(c.closed, c.open.replace(/^\d+\s*/, '').slice(0, 18))).map((c) => `closed, card ${c.i} is called "${c.closed}", and open it is "${c.open}"`);
+  // The open card holds its words and shows its drawing.
+  const loose = await w.in(() => [...document.querySelectorAll('.col.is-open')].flatMap((c, i) => { const q = c.querySelector('.words'), b = c.getBoundingClientRect(), r = q?.getBoundingClientRect(), n = c.id; return [r && q.checkVisibility({ opacityProperty: true }) && (r.left < b.left - 2 || r.right > b.right + 2 || r.right > innerWidth + 1) && `the words of the open card ${n} run out of it`, [...c.querySelectorAll('.art img')].some((m) => m.checkVisibility() && m.complete && !m.naturalWidth) && `the open card ${n} shows no drawing`].filter(Boolean); }));
+  const { t } = w; return loose.concat(is.filter((c) => c.closed && c.open && !t.starts(c.open.replace(/^\d+\s*/, ''), c.closed.slice(0, 18)) && !t.starts(c.closed, c.open.replace(/^\d+\s*/, '').slice(0, 18))).map((c) => `closed, card ${c.i} is called "${c.closed}", and open it is "${c.open}"`));
+}
+
+// ---- the Stitched Movie: the blinks, the eye jumps and the time not seen, worked out from the time on the page
+export async function movie(w) {
+  const R = FIXED.movie, t = await w.in(() => ['mTime', 'mBlinks', 'mSacc', 'mLost'].map((i) => document.getElementById(i).textContent.trim())), [m, s] = t[0].split(':').map(Number), secs = m * 60 + s;
+  const round = (n) => n < 100 ? Math.round(n) : n < 1000 ? Math.round(n / 10) * 10 : Math.round(n / 100) * 100, lost = parseFloat(t[3]) * (/minute/.test(t[3]) ? 60 : 1);
+  // The page may have counted a second further than it shows.
+  const near = (a, f, slack) => [secs, secs + 1].some((x) => Math.abs(a - f(x)) <= slack + 1e-6), blinks = (x) => x / 60 * R['blinks in a minute'], jumps = (x) => x * R['eye jumps in a second'];
+  if (near(+t[1], (x) => round(blinks(x)), 1) && near(+t[2], (x) => round(jumps(x)), secs < 30 ? 3 : 10) && near(lost, (x) => blinks(x) * R['seconds of a blink'] + jumps(x) * R['seconds of an eye jump'], /minute/.test(t[3]) ? 3.1 : 1)) return;
+  return [`after ${t[0]} on the page it counts ${t[1]} blinks, ${t[2]} eye jumps and ${t[3]} not seen, and the rates give ${round(blinks(secs))}, ${round(jumps(secs))} and ${Math.round(blinks(secs) * R['seconds of a blink'] + jumps(secs) * R['seconds of an eye jump'])} seconds`];
+}
+// ---- the old newspaper page opens at its full size
+export async function clipping(w) {
+  const small = await w.in(() => { const b = document.getElementById('clip-box'); if (!b || !b.checkVisibility()) return 0; const s = b.querySelector('.clip-box-scroll'), i = s.querySelector('img'); return i.complete && (i.naturalWidth < 2000 || s.scrollWidth <= s.clientWidth) ? i.naturalWidth || 1 : 0; });
+  if (small) return [`the old newspaper page opens ${small} points wide and not at its full size`];
 }

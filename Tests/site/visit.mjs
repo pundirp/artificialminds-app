@@ -1,11 +1,9 @@
 // One visit of one page at one width: what holds for every page, whatever it is about.
 import { code } from './lib/reader.mjs';
 import { inside } from './lib/site.mjs';
-import { test, tests, pagesOf } from './lib/tests.mjs';
+import { COMPUTER, PHONE, test } from './lib/tests.mjs';
 
 const MEASURE = code('../../pages/lib/measure.js'), LOOK = code('look.js'), UNSEEN = code('unseen.js');
-// Words that wait for the reader's act, each with the test that brings them out.
-export const WAITING = JSON.parse(code('../waiting.json'));
 const SAYS = {
   SIDEWAYS: (f) => `a part of the page runs ${f.by} points past the side of the window, so the page slides sideways`,
   OFFSCREEN: (f) => `words run ${f.by} points past the side of the window`,
@@ -26,7 +24,6 @@ const SAYS = {
   TINY: (f) => `words stand ${f.by} points high, too small to read`,
   INKLESS: () => 'words in a drawing have the colour of the ground behind them, so nobody sees them',
   PURPLE: () => 'purple stands on the page',
-  UNTESTED: () => 'a control that no test presses: write its test in Tests/site/pieces and name it in covers',
 };
 // A date in the words changes every day, and the fault does not.
 const undated = (s) => s.replace(/\b(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g, 'MONTH').replace(/\b[AP]M\b/g, 'TIME').replace(/\d+/g, '#');
@@ -58,44 +55,31 @@ export async function layout(t, { id = 'site-layout', skip } = {}) {
   return new Set(r.faults.map((f) => f.kind + f.where + f.words));
 }
 
-// The letters that stand in the page against the letters a reader sees, with scripts on.
-export async function hiddenText(t, id = 'site-hidden-text') {
-  // A picture of a word whose ink cannot be judged by its colours: a drawing may lay a dark shape under white words.
-  const waits = WAITING.filter((x) => (x.page === '*' || x.page === t.page) && !(x.above >= t.width) && !(x.below <= t.width));
-  const r = await t.p.evaluate(`(${UNSEEN})(${JSON.stringify(waits.map(({ where, pair }) => ({ where, pair })))})`);
-  t.did(id, r.seen);
-  for (const x of r.lost.filter((y) => y.letters >= 12).slice(0, 8)) await t.fault(x.letters === 9999 ? `something over the page ${x.why} [${x.where} "${x.words}"]` : `${x.letters} of the page's ${r.letters} letters cannot be seen: this part ${x.why} [${x.where} "${x.words}"]`, { id, key: `UNSEEN ${x.why.replace(/\d+ percent/, '')} ${x.where} "${x.words.slice(0, 40)}"`, by: x.letters === 9999 ? undefined : x.letters, box: x.box });
+// A figure that is wider than the page says so and can be scrolled, and one that fits says nothing.
+async function wide(t) {
+  // A note belongs to the wide box nearest to it.
+  const list = await t.p.evaluate(() => [...document.querySelectorAll('.scroll-note')].map((note) => {
+    let s = null;
+    for (let up = note.parentElement, k = 0; up && !s && k < 2; up = up.parentElement, k++) s = [...up.querySelectorAll('*')].find((e) => /auto|scroll/.test(getComputedStyle(e).overflowX) && e.checkVisibility());
+    const wide = !!s && s.scrollWidth > s.clientWidth + 1; if (s) s.scrollLeft = 9999; const moved = !!s && s.scrollLeft > 0; if (s) s.scrollLeft = 0;
+    return { wide, moved, note: note.checkVisibility(), words: note.parentElement.textContent.replace(/\s+/g, ' ').trim().slice(0, 40) };
+  }));
+  for (const f of list) { await t.expect(f.wide === f.note, f.wide ? `a figure is wider than the page and no note says to scroll it: ${f.words}` : `a note says to scroll a figure that fits: ${f.words}`, { id: 'site-layout' }); if (f.wide) await t.expect(f.moved, `a figure that is wider than the page cannot be scrolled: ${f.words}`, { id: 'site-layout' }); }
 }
 
-// The layout of the words inside a box that lies over the page: an open book, a sheet, the menu. The measuring passes over
-// such boxes when it looks at the page, so here it is asked for this box alone.
-export async function insideOf(t, box) {
-  await t.rest();
-  const bad = await t.p.evaluate((box) => {
-    const root = document.querySelector(box), out = [], range = document.createRange(), W = innerWidth;
-    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    for (let n; (n = walk.nextNode());) {
-      const e = n.parentElement; if (!n.data.trim() || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || e.closest('script,style')) continue;
-      const s = getComputedStyle(e); if (/rect\(0|inset\(50/.test(s.clip + s.clipPath) || e.offsetWidth <= 2 && s.display !== 'inline') continue;
-      range.selectNodeContents(n);
-      for (const r of range.getClientRects()) {
-        if (r.width < 2) continue;
-        let by = Math.max(r.right - W, -r.left), scrolls = false;
-        for (let p = e; p && root.contains(p); p = p.parentElement) { const q = getComputedStyle(p), c = p.getBoundingClientRect(); if (q.display === 'inline') continue; if (/auto|scroll/.test(q.overflowX) && p.scrollWidth > p.clientWidth + 1) scrolls = true; if (!scrolls && q.overflowX !== 'visible' && q.textOverflow !== 'ellipsis') by = Math.max(by, r.right - c.right, c.left - r.left); }
-        if (by > 2 && !scrolls) { out.push([n.data.trim().slice(0, 50), Math.round(by)]); break; }
-      }
-      if (s.whiteSpace === 'nowrap' && s.overflowX === 'hidden' && e.scrollWidth > e.clientWidth + 2) out.push([n.data.trim().slice(0, 50), e.scrollWidth - e.clientWidth]);
-    }
-    return out.slice(0, 4);
-  }, box);
-  for (const [words, by] of bad) await t.fault(`in the box that opened, words are cut or run out by ${by} points: "${words}"`, { key: `INSIDE ${box} "${words}"`, by });
+// The letters that stand in the page against the letters a reader sees, with scripts on.
+export async function hiddenText(t, id = 'site-hidden-text') {
+  const r = await t.p.evaluate(`(${UNSEEN})()`);
+  t.did(id, r.seen);
+  for (const x of r.lost.filter((y) => y.letters >= 12).slice(0, 8)) await t.fault(x.letters === 9999 ? `something over the page ${x.why} [${x.where} "${x.words}"]` : `${x.letters} of the page's ${r.letters} letters cannot be seen: this part ${x.why} [${x.where} "${x.words}"]`, { id, key: `UNSEEN ${x.why.replace(/\d+ percent/, '')} ${x.where} "${x.words.slice(0, 40)}"`, by: x.letters === 9999 ? undefined : x.letters, box: x.box });
 }
 
 // What looks like a fault and is the point of a figure: the white words of a hidden attack in Your Order Is on the Truck.
 const BY_DESIGN = [['FAINT', '.hidden-line'], ['FAINT', '#fig-hidden-line > .hl-nw']];
 
-const ALSO = ['site-layout', 'site-pictures', 'site-names', 'site-headings', 'site-contrast', 'site-colours', 'site-way-back', 'site-link-tabs', 'site-anchors-live', 'site-hidden-text'];
-test('site-loads', { pages: (s) => s.pages, also: ALSO }, async (t) => {
+// Two engines at two widths, and Firefox once: layout is where the engines differ.
+const ALSO = ['site-layout', 'site-pictures', 'site-names', 'site-headings', 'site-contrast', 'site-way-back', 'site-hidden-text'];
+test('site-loads', { pages: (s) => s.pages, on: [PHONE, 'webkit 1280', 'chromium 375', COMPUTER, 'firefox 1280'], also: ALSO }, async (t) => {
   await t.open();
   await t.readThrough();
   // A picture that waits for the reader may have been passed too fast: go back to each and give it time.
@@ -106,8 +90,9 @@ test('site-loads', { pages: (s) => s.pages, also: ALSO }, async (t) => {
   await t.p.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
   await t.pause(250);
   await layout(t);
+  await wide(t);
 
-  const seen = await t.p.evaluate(`(${LOOK})('*')`);
+  const seen = await t.p.evaluate(LOOK);
   // On a slow machine a picture can come later than the measuring. A reader who looks at its place sees it come: so go there
   // and wait. Only a picture that never comes is lost.
   const lost = seen.pictures.filter((f) => f.kind === 'LOST');
@@ -120,8 +105,8 @@ test('site-loads', { pages: (s) => s.pages, also: ALSO }, async (t) => {
   const inkless = [];
   for (const f of seen.pale.slice(0, 12)) if (!await t.hasInk(f.box)) inkless.push(f);
   seen.pale = inkless;
-  t.did('site-pictures', seen.images + 1); t.did('site-names', seen.named); t.did('site-headings'); t.did('site-contrast', seen.texts); t.did('site-colours');
-  for (const [list, id] of [['pictures', 'site-pictures'], ['names', 'site-names'], ['headings', 'site-headings'], ['contrast', 'site-contrast'], ['colours', 'site-colours'], ['odd', 'site-contrast'], ['pale', 'site-contrast']]) for (const f of seen[list]) if (!BY_DESIGN.some((x) => f.kind === x[0] && f.where.includes(x[1]))) await report(t, id, f);
+  t.did('site-pictures', seen.images + 1); t.did('site-names', seen.named); t.did('site-headings'); t.did('site-contrast', seen.texts);
+  for (const [list, id] of [['pictures', 'site-pictures'], ['names', 'site-names'], ['headings', 'site-headings'], ['contrast', 'site-contrast'], ['odd', 'site-contrast'], ['pale', 'site-contrast']]) for (const f of seen[list]) if (!BY_DESIGN.some((x) => f.kind === x[0] && f.where.includes(x[1]))) await report(t, id, f);
 
   // ---- words that stand in the page and that no reader sees
   await hiddenText(t);
@@ -133,21 +118,15 @@ test('site-loads', { pages: (s) => s.pages, also: ALSO }, async (t) => {
   const back = links.filter((l) => l.seen && inside(l.href, t.page)?.file === home);
   t.did('site-way-back');
   if (t.page !== 'index.html') await t.expect(back.length, `the page has no visible link back to ${home === 'index.html' ? 'the front page' : 'its essay'}`, { id: 'site-way-back' });
-  t.did('site-link-tabs', links.length);
   for (const l of links) {
     if (l.share || !l.seen) continue;
     const to = inside(l.href, t.page), outside = !to && /^https?:/.test(l.href), other = to && to.file !== t.page;
-    if (l.seen && l.blank && /^\s*#/.test(l.href)) await t.fault(`a link to a place on the same page opens a second copy of the page [${l.words}]`, { id: 'site-link-tabs', shot: false });
-    if (l.nav && l.blank && to && to.file === 'index.html') await t.fault(`the way back to the front page opens a second tab [${l.words}]`, { id: 'site-link-tabs', shot: false });
-    if (outside && !l.blank) t.note(`a link to another site opens in the same tab: "${l.words}"`, 'site-link-tabs');
-    if (other && !l.nav && !l.blank) t.note(`a link in the text to another page of the site opens in the same tab: "${l.words}"`, 'site-link-tabs');
-    if (l.nav && l.blank && to) t.note(`a link in a menu, a list of parts or a foot opens a new tab: "${l.words}"`, 'site-link-tabs');
+    if (l.seen && l.blank && /^\s*#/.test(l.href)) await t.fault(`a link to a place on the same page opens a second copy of the page [${l.words}]`, { id: 'site-way-back', shot: false });
+    if (l.nav && l.blank && to && to.file === 'index.html') await t.fault(`the way back to the front page opens a second tab [${l.words}]`, { id: 'site-way-back', shot: false });
+    if (outside && !l.blank) t.note(`a link to another site opens in the same tab: "${l.words}"`, 'site-way-back');
+    if (other && !l.nav && !l.blank) t.note(`a link in the text to another page of the site opens in the same tab: "${l.words}"`, 'site-way-back');
+    if (l.nav && l.blank && to) t.note(`a link in a menu, a list of parts or a foot opens a new tab: "${l.words}"`, 'site-way-back');
   }
-  // Anchors that a script makes are not in the file, so the links inside the page are asked on the page itself.
-  const dead = await t.p.evaluate(() => [...document.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute('href').slice(1)).filter((h) => h && !h.startsWith(':~:') && !document.getElementById(decodeURIComponent(h.split(':~:')[0])) && !document.getElementsByName(decodeURIComponent(h)).length));
-  t.did('site-anchors-live');
-  for (const h of new Set(dead)) await t.fault(`a link inside the page leads to #${h}, which is not on the page`, { id: 'site-anchors-live', shot: false });
-
   // ---- loading. Errors, lost files and outside hosts are told after every visit, by run.mjs.
   t.did('site-loads');
   if (t.asked.length > 2) await t.fault(`the visit counter was asked ${t.asked.length} times on one visit`, { shot: false });
@@ -156,7 +135,7 @@ test('site-loads', { pages: (s) => s.pages, also: ALSO }, async (t) => {
 // The sizes between and beyond the three: a small phone, most of today's phones, a phone on its side, a small laptop, a wide
 // screen. Layout alone. Then the window grows while the page is open, as it does when a reader turns an iPad on its side.
 export const OTHER = [[320, 568], [430, 932], [844, 390], [1024, 768], [1920, 1080]];
-test('site-other-sizes', { pages: (s) => s.pages, widths: [1280], engines: ['chromium', 'webkit'] }, async (t) => {
+test('site-other-sizes', { pages: (s) => s.pages, on: [COMPUTER, 'webkit 1280'], later: true, weight: () => 20 }, async (t) => {
   await t.open(t.page, { calm: true });
   const settle = async () => { await t.p.evaluate(() => document.fonts.ready.then(() => 0)); await t.readThrough(); await t.top(); return measure(t); };
   for (const [width, height] of OTHER) {
@@ -172,24 +151,24 @@ test('site-other-sizes', { pages: (s) => s.pages, widths: [1280], engines: ['chr
   if (turned.length) await t.fault(`when an iPad is turned on its side while the page is open, ${turned.length} place(s) of the page break, the first: ${SAYS[turned[0].kind](turned[0])} [${turned.at(-1).where} "${turned.at(-1).words}"]`, { key: `TURNED ${[...new Set(turned.map((f) => `${f.kind} ${f.where}`))].sort().join(', ')}`, box: turned.at(-1).box });
 });
 
-// Ten minutes later, and on a device set to dark: the page asks nobody outside for anything, no script stops, and it looks the same.
-test('site-later', { pages: (s) => s.pages, widths: [1280], engines: ['chromium'] }, async (t) => {
+// One mode for each page, light or dark: the same on a device set to dark, no switch between the two, and no purple.
+test('site-one-mode', { pages: (s) => s.pages }, async (t) => {
   const look = () => t.p.evaluate(() => [...document.querySelectorAll('html,body,body *')].filter((e) => !e.closest('svg *,script,style')).map((e) => { const s = getComputedStyle(e); return `${e.tagName.toLowerCase()} ${s.color} ${s.backgroundColor} ${s.filter} ${s.colorScheme}`; }).join('|'));
-  await t.open(t.page, { clock: true });
-  await t.p.clock.fastForward('10:00').catch(() => {}); await t.pause(300);
-  await t.p.clock.fastForward('10:00').catch(() => {}); await t.pause(300);
-  t.did();
   // The pages colour the paper past their two ends when an observer says that an end is near, which it does a moment after the
   // page has loaded. An observer that starts later is told later, so after its word and one more frame the page's own have run.
   const told = () => t.p.evaluate(() => new Promise((f) => new IntersectionObserver((_, o) => { o.disconnect(); requestAnimationFrame(() => setTimeout(f, 50)); }).observe(document.body)));
   await t.open(t.page, { calm: true }); await told(); const day = await look();
   await t.open(t.page, { calm: true, dark: true }); await told(); const night = await look();
+  for (const f of (await t.p.evaluate(LOOK)).colours) await report(t, 'site-one-mode', f);
+  const box = await t.p.evaluate(() => [...document.querySelectorAll('button,a,label,[onclick],[role=switch]')].map((e) => (e.getAttribute('aria-label') || e.textContent).trim()).find((w) => /^(dark|light|night|day)( mode| theme)?$|(dark|light) mode/i.test(w)));
+  await t.expect(!box, `the page has a switch between light and dark: "${box}"`, { key: 'SWITCH' });
+  t.did();
   const a = day.split('|'), b = night.split('|'), other = b.filter((x, i) => x !== a[i]), n = a.length === b.length ? other.length : -1;
   await t.expect(n === 0, n < 0 ? 'on a device set to dark the page has other parts' : `on a device set to dark ${n} parts of the page change their colours: the page has one mode. The first: ${other[0]}`, { key: 'DARK' });
 });
 
 // The mark that shows where the keyboard is.
-test('site-focus', { pages: (s) => s.pages, widths: [1280] }, async (t) => {
+test('site-focus', { pages: (s) => s.pages, later: true }, async (t) => {
   await t.open(t.page, { calm: true });
   await t.key('Tab'); await t.key('Tab');              // the page now knows that the reader uses the keyboard
   const kinds = await t.p.evaluate(() => {
@@ -218,7 +197,7 @@ test('site-focus', { pages: (s) => s.pages, widths: [1280] }, async (t) => {
 });
 
 // With scripts off every page still shows its own text, in order, with a way back.
-test('site-scripts-off', { pages: (s) => s.pages, widths: [375, 1280] }, async (t) => {
+test('site-scripts-off', { pages: (s) => s.pages, on: ['chromium 375'], later: true }, async (t) => {
   // Each heading, sentence and list line of the page, with whether a reader can see it. Words that a noscript part of the
   // page hides on purpose, to show others in their place, are left out: the page's own noscript style names them.
   const swapped = [...t.site.text(t.page).matchAll(/<noscript>([\s\S]*?)<\/noscript>/g)].flatMap((m) => [...m[1].matchAll(/([^{}<>]+)\{[^}]*display\s*:\s*none/g)].map((x) => x[1].trim())).filter(Boolean).join(',');

@@ -1,11 +1,11 @@
-// The list of tests. A test says which pages it opens; the runner opens them at every width and in every browser.
-//   test('site-name', { pages, covers, widths, also }, async (t) => { ... })
-//   pages   file names, a pattern, or a function of the site
-//   covers  a selector of the controls this test presses; a control on a page that no test covers is a fault
-//   also    more rows of the register that the same visit answers for
+// The list of tests. What each is for stands in Tests/tree/site/; here a test says which pages it opens and where.
+//   test('site-name', { pages, on, also, later, limit }, async (t) => { ... })
+//   pages   file names, or a function of the site
+//   on      the browsers and widths that can show its faults, never a grid: 'chromium 1280' is Chrome's engine as a computer,
+//           'webkit 375' Safari's as a phone
+//   also    more tests that the same visit answers for
+//   later   not before a publish: the run on GitHub makes it, within the hour after
 export const tests = [];
-export function test(id, options, run) { tests.push({ id, widths: [375, 768, 1280], covers: [], also: [], engines: null, ...options, run }); }
-export function pagesOf(t, site) {
-  const p = typeof t.pages === 'function' ? t.pages(site) : t.pages instanceof RegExp ? site.pages.filter((x) => t.pages.test(x)) : t.pages;
-  return p;
-}
+export const PHONE = 'webkit 375', COMPUTER = 'chromium 1280';
+export function test(id, options, run) { tests.push({ id, on: [COMPUTER], also: [], ...options, run }); }
+export const pagesOf = (t, site) => typeof t.pages === 'function' ? t.pages(site) : t.pages.filter((p) => site.pages.includes(p));

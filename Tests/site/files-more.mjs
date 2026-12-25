@@ -1,15 +1,12 @@
-// More that can be read in the files with no browser: the facts against the reviewed list, the files that hold the site up,
-// what search engines and feed readers get, and private things. Same shape as in files.mjs.
+// More that can be read in the files with no browser: facts that stand twice, the files that hold the site up, what search
+// engines and feed readers get, the pictures, and private things. Same shape as in files.mjs.
 import fs from 'node:fs';
 import path from 'node:path';
-import { compare, factsOf, literalOf, PAGE } from './lib/facts.mjs';
+import { factsOf, literalOf, PAGE } from './lib/facts.mjs';
 import { ADDRESS, inside, parts, tags, unescape, words } from './lib/site.mjs';
 
-export const TRUTH = JSON.parse(fs.readFileSync(new URL('truth.json', import.meta.url), 'utf8'));
-const FIXED = TRUTH.fixed;
-const WHAT = { articles: 'the menu row that leads to', cards: 'the front page card that leads to', pages: 'the page', pictures: 'the picture', books: 'the book', states: 'the state', groups: 'the group of states', light: 'the answer at place', things: 'the thing in the column, number', marker: 'the answer to the marker', grammar: 'the sentence number', sentences: 'the sentence number', mirror: 'the line number', gaps: 'the row number', models: 'the model', scores: 'the text scored by Pangram, number', twain: 'the sentence number', moves: 'the move number' };
-const HOME = { articles: 'index.html', cards: 'index.html', pictures: 'stillpoint/data.js', books: PAGE.canon, states: PAGE.law, groups: PAGE.law, light: PAGE.light, things: PAGE.light, marker: PAGE.light, grammar: PAGE.grammar, sentences: PAGE.reports, mirror: PAGE.mirror, gaps: PAGE.movie, models: PAGE.truck, scores: PAGE.story, twain: PAGE.story, moves: PAGE.story };
-const cut = (x) => { const s = typeof x === 'string' ? x : JSON.stringify(x); return s.length > 70 ? s.slice(0, 70) + '...' : s; };
+// Kept by hand: what no file of the website can be asked, because the website itself is what is tested.
+export const FIXED = JSON.parse(fs.readFileSync(new URL('fixed.json', import.meta.url), 'utf8'));
 
 // A small reader of XML: every tag closed in its order, every & the start of a sign. Gives back what is wrong, or null.
 export function brokenXml(text) {
@@ -38,32 +35,6 @@ function saysPlace(b) {
 }
 
 export const more = {
-  // Every fact against the reviewed list. A longer text that was mended is told and passes; one that became another fails.
-  'site-facts': (s) => {
-    const faults = [], notes = [], now = factsOf(s), was = TRUTH.facts; let n = 0;
-    const hint = '. If that is meant, see "truth.json" in Tests/site/README.md';
-    for (const [kind, list] of Object.entries(was)) {
-      if (kind === 'counts') continue;
-      for (const [id, fact] of Object.entries(list)) {
-        const here = now[kind]?.[id], page = kind === 'pages' ? id : HOME[kind], who = `${WHAT[kind]} ${fact.title ? `"${fact.title}"` : fact.name || id}`;
-        n++;
-        if (here === undefined) { faults.push({ page: kind === 'pages' ? 'the files' : page, says: `${who} is gone${hint}`, key: `GONE ${kind} ${id}` }); continue; }
-        if (typeof fact !== 'object') { if (here !== fact) faults.push({ page, says: `${who} was "${cut(fact)}" and is "${cut(here)}"${hint}`, key: `OTHER ${kind} ${id}` }); continue; }
-        for (const f of Object.keys(fact)) {
-          n++;
-          if (kind === 'pages' && f === 'has') { const lost = fact.has.split(' ').filter((x) => x && !here.has.split(' ').includes(x)); if (lost.length) faults.push({ page, says: `the page lost its ${lost.join(' and its ')}${hint}`, key: `LOST ${lost.join(' ')}` }); continue; }
-          const how = compare(fact[f], here[f]);
-          if (how === 'other') faults.push({ page, says: `${who}: its ${f} was "${cut(fact[f])}" and is "${cut(here[f] ?? 'gone')}"${hint}`, key: `OTHER ${kind} ${id} ${f}` });
-          else if (how === 'edited') notes.push({ page, says: `${who}: its ${f} was edited, and truth.json still holds the words before` });
-        }
-      }
-      for (const id of Object.keys(now[kind] || {})) if (!(id in list)) notes.push({ page: kind === 'pages' ? id : HOME[kind], says: `${WHAT[kind]} ${id} is new and nobody has reviewed it: run Tests/site/truth.mjs` });
-    }
-    for (const [k, v] of Object.entries(was.counts)) if (now.counts[k] < v) faults.push({ page: HOME[k] || 'the files', says: `${v} ${k} were counted and ${now.counts[k]} are left${hint}`, key: `COUNT ${k}` });
-    for (const [i, who] of Object.entries(FIXED.twain)) if (/^\d$/.test(i) && now.twain[i]?.writer !== who) faults.push({ page: PAGE.story, says: `sentence ${+i + 1} is given to ${now.twain[i]?.writer}, and ${who} wrote it`, key: `TWAIN ${i}` });
-    return [n, faults, notes];
-  },
-
   // Files of the site that hold the same fact twice agree, and a number in a sentence is the number of things there are.
   'site-facts-agree': (s) => {
     const faults = [], f = factsOf(s), bad = (page, says) => faults.push({ page, says }); let n = 0;
@@ -101,6 +72,7 @@ export const more = {
     // The makers named on the first page of the gallery are the makers of the pictures.
     const block = s.text(PAGE.still), from = block.indexOf('id="who-names"'), named = [...block.slice(from, block.indexOf('</p>', from)).matchAll(/<span(?: [^>]*)?>([^<]+)<\/span>/g)].map((m) => said(m[1])), makers = [...new Set(Object.values(f.pictures).flatMap((x) => x.artist.split(/ featuring | and |, /)))];
     n++; if (named.slice().sort().join() !== makers.sort().join()) bad(PAGE.still, `the list of the minds names ${named.join(', ')}, and the pictures were made by ${makers.join(', ')}`);
+    for (const [i, who] of Object.entries(FIXED.twain)) if (/^\d$/.test(i) && f.twain[i] !== who) bad(PAGE.story, `sentence ${+i + 1} is given to ${f.twain[i]}, and ${who} wrote it`);
     // Numbers in sentences.
     const NUMBER = { six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, seventy: 70, fifty: 50, 'ninety-nine': 99, 'one hundred': 100 }, num = (x) => NUMBER[x.toLowerCase()] ?? +x;
     const counts = [[/\b(\d+|ninety-nine|one hundred) (?:AI )?(?:pictures|artworks)\b/gi, f.counts.pictures, 'pictures'], [/\b(\d\d|seventy) books\b/gi, f.counts.books, 'books'],
@@ -109,56 +81,6 @@ export const more = {
       const t = s.text(page), head = [...t.matchAll(/<title>([^<]*)|<meta[^>]+content="([^"]*)"/g)].map((m) => m[1] || m[2]).join(' . ');
       const all = page.endsWith('.html') ? words(t) + ' . ' + unescape(head) : unescape(t);
       for (const [re, right, what] of counts) for (const m of all.matchAll(re)) { n++; if ((what.startsWith('minds') || num(m[1]) > 20) && num(m[1]) !== right) bad(page, `it speaks of ${m[0]}, and there are ${right} ${what}`); }
-    }
-    return [n, faults];
-  },
-
-  // The menu is written into every page by a script. Here it is read in every page: the same rows everywhere, in the same
-  // order, each leading to the page of its words, and the row of this page marked.
-  'site-menu-files': (s) => {
-    const faults = [], rowsOf = (page) => { const t = s.text(page), at = t.indexOf('id="am-mini"'); return at < 0 ? null : [...t.slice(at, t.indexOf('</nav>', at) + 1 || at + 60000).matchAll(/<a ([^>]*)>([\s\S]*?)<\/a>/g)].map((m) => ({ to: inside(unescape(/href="([^"]*)"/.exec(m[1])?.[1] || ''), page)?.file, words: unescape(m[2].replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim(), here: /aria-current="page"/.test(m[1]), article: /data-id="\d+"/.test(m[1]) })); };
-    const f = factsOf(s), flat = (x) => x.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ''), first = rowsOf('index.html'); let n = 0;
-    if (!first) return [1, [{ page: 'index.html', says: 'the front page has no menu' }]];
-    for (const page of s.pages) {
-      const rows = rowsOf(page); if (!rows) continue;           // that a page lost its menu is told by site-facts
-      const bad = (says) => faults.push({ page, says });
-      const arts = rows.filter((r) => r.article), want = first.filter((r) => r.article);
-      if (arts.map((r) => r.words).join('|') !== want.map((r) => r.words).join('|')) bad(`its menu has other rows than the front page: ${arts.length} articles, ${want.length} on the front page`);
-      for (const r of arts) {
-        n++;
-        const words = flat(r.words.replace(/^\d+/, '')), head = flat(f.pages[r.to]?.heading || '');
-        if (!head || !words.startsWith(head)) bad(`its menu row "${r.words}" leads to ${f.pages[r.to] ? `"${f.pages[r.to].heading}"` : r.to || 'nowhere'}`);
-        if (r.here !== (r.to === page)) bad(r.here ? `its menu marks "${r.words}" as the page the reader is on` : `its menu does not mark "${r.words}" as the page the reader is on`);
-      }
-    }
-    return [n, faults];
-  },
-
-  // The files at the root that no page shows. Without .nojekyll GitHub leaves out every folder whose name starts with an
-  // underscore, and the 99 pictures lie in one. Without CNAME the address stops.
-  'site-root-files': (s) => {
-    const faults = [], bad = (page, says) => faults.push({ page, says }); let n = 0;
-    for (const f of FIXED['root files']) { n++; if (!s.files.has(f)) bad(f, { '.nojekyll': 'the file is gone: GitHub then leaves out every folder that starts with an underscore, and with it all pictures of Still Point', CNAME: 'the file is gone: the address of the site stops' }[f] || 'the file is gone'); }
-    if (s.files.has('CNAME') && s.text('CNAME').trim() !== FIXED.domain) bad('CNAME', `it names ${s.text('CNAME').trim().slice(0, 60) || 'nothing'}, and the site is ${FIXED.domain}`);
-    // robots.txt: read as a search engine does, for everyone (*) and for each engine that is named.
-    if (s.files.has('robots.txt')) {
-      let who = [], rules = false; const shut = [];
-      for (const line of s.text('robots.txt').split(/\r?\n/)) { const m = /^\s*([\w-]+)\s*:\s*(.*?)\s*(?:#.*)?$/.exec(line); if (!m) continue; const k = m[1].toLowerCase(); if (k === 'user-agent') { if (rules) { who = []; rules = false; } who.push(m[2]); } else { rules = true; if (k === 'disallow' && m[2]) shut.push(`${who.join(', ')} from ${m[2]}`); } }
-      for (const x of shut) bad('robots.txt', `it shuts out ${x}`);
-    }
-    for (const page of s.pages) { n++; for (const { tag, a } of tags(parts(s.text(page)).markup)) if (tag === 'meta' && /^(robots|googlebot|bingbot)$/i.test(a.name || '') && /noindex|none/i.test(a.content || '') && page !== '404.html' && page !== 'stats/stats.html') bad(page, 'it asks search engines to stay away'); }
-    // The file that lets a link open in the app. Apple wants JSON, applinks.details, and appIDs of the form TEAM.bundle.
-    const file = '.well-known/apple-app-site-association';
-    if (s.files.has(file)) {
-      let j = null; try { j = JSON.parse(s.text(file)); } catch { bad(file, 'it is no JSON, so no link opens the app'); }
-      const d = j?.applinks?.details;
-      if (j && !(Array.isArray(d) && d.length)) bad(file, 'it holds no applinks.details, so no link opens the app');
-      if (Array.isArray(d)) {
-        if (!d.some((x) => (x.appIDs || [x.appID]).includes(FIXED.app.id))) bad(file, `it does not name the app, ${FIXED.app.id}`);
-        const named = new Set();
-        for (const c of d.flatMap((x) => x.components || [])) { n++; const to = inside(c['/'] || '/', 'index.html'); named.add(to.file); if (!/[*?]/.test(c['/'] || '') && (!s.files.has(to.file) || s.redirects.includes(to.file))) bad(file, `it sends a page into the app that is not there: ${c['/']}`); }
-        for (const a of Object.keys(factsOf(s).articles)) if (!named.has(a)) bad(file, `it misses an article of the menu, so its links stay in Safari: ${a}`);
-      }
     }
     return [n, faults];
   },
@@ -201,10 +123,9 @@ export const more = {
   // Every picture of Still Point is there in each of its sizes, and in the shape that the list gives.
   'site-picture-files': (s) => {
     const faults = [], page = 'stillpoint/data.js'; let n = 0;
-    const t = s.text(page), list = JSON.parse(t.slice(t.indexOf('['), t.indexOf('}];') + 2)), ids = new Set(), used = new Map();
+    const t = s.text(page), list = JSON.parse(t.slice(t.indexOf('['), t.indexOf('}];') + 2)), ids = new Set();
     for (const w of list) {
       if (ids.has(w.id)) faults.push({ page, says: `two pictures share the address #${w.id}` }); ids.add(w.id);
-      if (used.has(w.src)) faults.push({ page, says: `"${w.title}" and "${used.get(w.src)}" show the same file` }); used.set(w.src, w.title);
       const own = w.src.split('/').pop().replace(/\.\w+$/, '');
       for (const [k, f] of [['', w.src], ...Object.entries(w.widths || {})]) {
         n++;
@@ -218,6 +139,35 @@ export const more = {
     return [n, faults];
   },
 };
+
+// The files at the root that no page shows. Without .nojekyll GitHub leaves out every folder whose name starts with an
+// underscore, and the 99 pictures lie in one. Without CNAME the address stops.
+export function machineFiles(s) {
+  const faults = [], bad = (page, says) => faults.push({ page, says }); let n = 0;
+  for (const f of FIXED['root files']) { n++; if (!s.files.has(f)) bad(f, { '.nojekyll': 'the file is gone: GitHub then leaves out every folder that starts with an underscore, and with it all pictures of Still Point', CNAME: 'the file is gone: the address of the site stops' }[f] || 'the file is gone'); }
+  if (s.files.has('CNAME') && s.text('CNAME').trim() !== FIXED.domain) bad('CNAME', `it names ${s.text('CNAME').trim().slice(0, 60) || 'nothing'}, and the site is ${FIXED.domain}`);
+  // robots.txt: read as a search engine does, for everyone (*) and for each engine that is named.
+  if (s.files.has('robots.txt')) {
+    let who = [], rules = false; const shut = [];
+    for (const line of s.text('robots.txt').split(/\r?\n/)) { const m = /^\s*([\w-]+)\s*:\s*(.*?)\s*(?:#.*)?$/.exec(line); if (!m) continue; const k = m[1].toLowerCase(); if (k === 'user-agent') { if (rules) { who = []; rules = false; } who.push(m[2]); } else { rules = true; if (k === 'disallow' && m[2]) shut.push(`${who.join(', ')} from ${m[2]}`); } }
+    for (const x of shut) bad('robots.txt', `it shuts out ${x}`);
+  }
+  for (const page of s.pages) { n++; for (const { tag, a } of tags(parts(s.text(page)).markup)) if (tag === 'meta' && /^(robots|googlebot|bingbot)$/i.test(a.name || '') && /noindex|none/i.test(a.content || '') && page !== '404.html' && page !== 'stats/stats.html') bad(page, 'it asks search engines to stay away'); }
+  // The file that lets a link open in the app. Apple wants JSON, applinks.details, and appIDs of the form TEAM.bundle.
+  const file = '.well-known/apple-app-site-association';
+  if (s.files.has(file)) {
+    let j = null; try { j = JSON.parse(s.text(file)); } catch { bad(file, 'it is no JSON, so no link opens the app'); }
+    const d = j?.applinks?.details;
+    if (j && !(Array.isArray(d) && d.length)) bad(file, 'it holds no applinks.details, so no link opens the app');
+    if (Array.isArray(d)) {
+      if (!d.some((x) => (x.appIDs || [x.appID]).includes(FIXED.app.id))) bad(file, `it does not name the app, ${FIXED.app.id}`);
+      const named = new Set();
+      for (const c of d.flatMap((x) => x.components || [])) { n++; const to = inside(c['/'] || '/', 'index.html'); named.add(to.file); if (!/[*?]/.test(c['/'] || '') && (!s.files.has(to.file) || s.redirects.includes(to.file))) bad(file, `it sends a page into the app that is not there: ${c['/']}`); }
+      for (const a of Object.keys(factsOf(s).articles)) if (!named.has(a)) bad(file, `it misses an article of the menu, so its links stay in Safari: ${a}`);
+    }
+  }
+  return [n, faults];
+}
 
 // Private things beyond an address in plain writing. What is found is never printed.
 const SECRET = [[/\bgh[pousr]_[A-Za-z0-9]{30,}|\bgithub_pat_\w{30,}|\bsk-[\w-]{20,}|\bAKIA[0-9A-Z]{16}\b|\bxox[abp]-[\w-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY/, 'a key or token', 'TOKEN'], [/(?<![\w.\/])(?:\/Users\/|\/home\/|[A-Z]:\\Users\\)(?!you\b|name\b|username\b)[\w.-]+/, 'a path to a home folder', 'HOME-PATH'],

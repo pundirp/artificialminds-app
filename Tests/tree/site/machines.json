@@ -1,0 +1,9 @@
+{ "product": "site", "area": "For machines", "order": 5,
+  "behaviours": [
+    { "id": "files-for-machines",
+      "says": "The files that hold the site up are there and right: .nojekyll, CNAME, robots.txt, the sitemap, the feed, llms.txt, the manifest, the file that opens links in the app.",
+      "tests": [{ "level": "site", "kind": "check", "test": "Tests/site/files.mjs#site-machine-files" }] },
+    { "id": "heads",
+      "says": "Every page has its own title, description, address, card and structured data.",
+      "tests": [{ "level": "site", "kind": "check", "test": "Tests/site/files-more.mjs#site-heads" }] }
+  ] }

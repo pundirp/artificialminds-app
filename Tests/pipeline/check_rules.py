@@ -14,8 +14,6 @@ The rules, by the name each FAIL line starts with:
   finger-library              a screen test acts through UITests/Finger/ alone, and finds nothing by its position
   required-rows               the quick level and the gate hold what required-<level>.json asks for, no less
   register                    every test has a row in Tests/REGISTER.json and every row has its test
-  site-tests                  every test of the website has a row that names its file, and every such row its test
-  site-workflow               site.yml tests the website in the three browsers, once an hour, and joins their results
   unit-rows                   every class of unit tests is in exactly one unit row
   old-screen-tests            no new test class joins the old ones in UITests/: new ones go in UITests/Behaviours/
   skip-reason                 a skip in the new test folders gives its reason
@@ -409,7 +407,7 @@ def register(root):
     scripts += [p for f in ("tools", "Testing") for p in files_under(root, f)
                 if re.search(r"/(check|test)([-_][\w-]+)?\.(py|js|mjs|cjs|sh)$", p) and p != "tools/test.py"]
     for p in scripts:
-        if p not in listed and p not in helpers and not any(t.startswith(p + "#") for t in listed):
+        if p not in listed and p not in helpers:
             yield p, "file", "this test has no row in Tests/REGISTER.json"
     for p, reason in helpers.items():
         if not os.path.exists(os.path.join(root, p)):
@@ -431,85 +429,11 @@ def register(root):
         screen.update({f"{c}/{t}": p for c, (p, ts) in swift_tests(root, units).items() for t in ts if f"{c}/{t}" in apple})
 
     for t, ids in listed.items():
-        if "#" in t:                               # a test of the website: site_tests() looks at it
-            continue
         there = t in screen if re.fullmatch(r"\w+/test\w*", t) else os.path.exists(os.path.join(root, t))
         if not there:
             yield path, ids[0], f"its test {t} is not in the tree"
         if len(ids) > 1:
             yield path, ids[1], f"{t} already belongs to the row {ids[0]}"
-
-
-SITE = "Tests/site"
-
-
-def site_tests(root):
-    """The website's tests stand several to a file: test('site-name', ...), a check of the files, or a name in `also`."""
-    try:
-        rows = [r for r in json.loads(read(root, "Tests/REGISTER.json")).get("rows", []) if r.get("kind") == "site"]
-    except (OSError, ValueError):
-        return                                      # the rule "register" has said so
-    if not os.path.isdir(os.path.join(root, SITE)):
-        return
-    written = {}
-    for p in files_under(root, SITE):
-        if p.endswith(".mjs") and "/lib/" not in p:
-            code = re.sub(r"//.*", "", read(root, p))
-            names = re.findall(r"\btest\('(site-[\w-]+)'|^  '(site-[\w-]+)': \(", code, re.M)
-            names = {a or b for a, b in names if a or b}
-            for block in re.findall(r"const ALSO = \[([^\]]*)\]|for \(const \[id, \w+\] of (\[\[.*?\]\])\)", code, re.S):
-                names |= set(re.findall(r"'(site-[\w-]+)'", "".join(block)))
-            names |= set(re.findall(r"const AFTER = '(site-[\w-]+)'", code))     # run.mjs asks this after every test
-            for n in names:
-                written[n] = p
-    named = {}
-    for r in rows:
-        named[r.get("id")] = [t for t in r.get("tests", [])]
-    for n, p in sorted(written.items()):
-        if n not in named:
-            yield p, n, "this test has no row in Tests/REGISTER.json"
-        elif named[n] != [f"{p}#{n}"]:
-            yield "Tests/REGISTER.json", n, f"its row must name its test: {p}#{n}"
-    for n in sorted(set(named) - set(written)):
-        yield "Tests/REGISTER.json", n, "its test is not in the tree"
-    # A known fault is one fault: its test, page, thing, widths, browsers, the day it was seen, and what a reader sees.
-    path = SITE + "/known-faults.json"
-    if not os.path.exists(os.path.join(root, path)):
-        return
-    seen = set()
-    for r in json.loads(read(root, path)):
-        who = f"{r.get('page')} ({r.get('id')})"
-        if not all(r.get(k) for k in ("id", "page", "key", "widths", "engines", "date", "says")):
-            yield path, who, "a known fault needs its id, page, key, widths, engines, date and says"
-        elif not re.fullmatch(r"20\d\d-[01]\d-[0-3]\d", r["date"]) or len(r["says"]) < 20:
-            yield path, who, "a known fault needs the day it was first seen and the words of what a reader sees"
-        elif r["id"] not in written:
-            yield path, who, "a known fault of a test that is not in the tree"
-        k = json.dumps([r.get(x) for x in ("id", "page", "key", "widths", "engines", "by")])
-        if k in seen:
-            yield path, who, "the same known fault stands there twice"
-        seen.add(k)
-
-
-def site_workflow(root):
-    path = WORKFLOWS + "/site.yml"
-    if not os.path.isdir(os.path.join(root, SITE)):
-        return
-    if not os.path.exists(os.path.join(root, path)):
-        yield path, "site", "the workflow of the website's tests is gone"
-        return
-    text = "\n".join(bare(read(root, path)))
-    for need, what in ((r"engine: \[webkit, chromium, firefox\]", "it does not run in the three browsers"),
-                       (r"^\s*run: python3 tools/test\.py site --site site-copy --engines \$\{\{ matrix\.engine \}\} --part \$\{\{ matrix\.part \}\}$",
-                        "no job tests every page"),
-                       (r"^\s*run: python3 tools/test\.py site --combine artifacts/parts$", "no job joins the results"),
-                       (r"^\s*- cron: '\d+ \* \* \* \*'$", "it does not look once an hour")):
-        if not re.search(need, text, re.M):
-            yield path, "site", what
-    # The token of this workflow reads the code. One job may write issues, and nothing may write more.
-    writes = re.findall(r"^ *[\w-]+: *(?:write|write-all)\b.*$|^ *permissions: *\S+.*$", text, re.M)
-    if [w.strip() for w in writes] != ["issues: write"]:
-        yield path, "site", "its token may write issues in one job and nothing else"
 
 
 def unit_rows(root):
@@ -772,7 +696,6 @@ def required_rows(root):
 RULES = {"continue-on-error": continue_on_error, "hosted-mac": hosted_mac, "quick-workflow": quick_workflow,
          "plain-runs": plain_runs, "gate-workflow": gate_workflow, "owners-mac": owners_mac,
          "finger-library": finger_library, "required-rows": required_rows, "register": register,
-         "site-tests": site_tests, "site-workflow": site_workflow,
          "unit-rows": unit_rows, "old-screen-tests": old_screen_tests,
          "skip-reason": skip_reason, "long-dash": long_dash, "home-folder": home_folder, "no-network": no_network,
          "install-scripts": install_scripts}

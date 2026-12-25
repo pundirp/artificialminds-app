@@ -1,31 +1,28 @@
-# The website, tested whole: every page in three browsers at three widths, against a copy, never against the live site.
+# The website, tested whole against a copy, never against the live site. What is tested: Tests/tree/site/.
 #
-#   look:     picks one commit of the public website, and all nine machines test that one: the newest for the timer, the one in
-#             Tests/site/pinned.txt for a push of the tests, the one that was typed for a run by hand. For the timer: when it passed before, the run ends here, green.
-#             When it failed before, the run ends here, red, with the faults: it stays red until a new commit passes
-#   browser:  three machines for each browser, which share the visits: each takes the copy of the site and runs tools/test.py site
-#   site:     joins the nine results, writes the summary, and notes the commit as passed or failed
-#   issue:    keeps one issue: opened when a commit fails, brought up to date while it lasts, closed when a commit passes
+#   look:     once an hour, asks whether the public website has a new commit. A commit that changed the visitor numbers alone
+#             (stats/data.json) is none, and the run ends here
+#   browser:  five machines share the visits. What is other for a reader is told against the last commit that passed
+#   site:     joins the results and keeps the one issue: opened when a commit fails, brought up to date while it lasts, closed by a pass
 #
-# A website that is published while a run is under way does not touch that run. The next hour takes the newest commit then.
-# The timer asks once an hour. GitHub runs timers from the default branch alone. What is known about a commit is an entry
-# in the Actions cache, named after the commit and after these tests: when the tests change, the commit is tested again.
-# A commit that has both notes, because one run saw a fault and another did not, is red: a new commit of the website or a
-# change of the tests clears it. A run that lost a machine or its time leaves the note "lost", and the next hour tries again;
-# the second time that happens to a commit, the issue says so. There is no secret. The issue is written with the workflow's
-# own token, by a job that may write issues and nothing else, and from the default branch alone.
+# What is known between two runs is one small file in the Actions cache: the last commit tested, the last that passed. The finished
+# walks are kept there too: a page that did not change is not walked again. When either is gone, more is tested and nothing is skipped.
+# By hand: a commit to test, and read=yes when somebody has read what changed for a reader in a publish made without the short test.
 name: Website
 
 on:
   schedule:
     - cron: '23 * * * *'
   push:
-    branches: ['fable/testing-**']
-    paths: ['Tests/site/**', 'Tests/pages/lib/**', 'Tests/pages/package-lock.json', 'tools/*.py', '.github/workflows/site.yml']
+    branches: ['fable/testing-site**', 'fable/v2-site']
+    paths: ['Tests/site/**', 'Tests/pages/lib/**', 'Tests/pages/package-lock.json', '.github/workflows/site.yml']
   workflow_dispatch:
     inputs:
       commit:
         description: 'A commit of the website, 40 letters and digits. Empty: the newest'
+        default: ''
+      read:
+        description: 'yes: I have read what changed for a reader, and it is meant'
         default: ''
 
 permissions:
@@ -46,69 +43,36 @@ jobs:
   look:
     name: Has the website changed
     runs-on: ubuntu-24.04
-    timeout-minutes: 3
+    timeout-minutes: 5
     outputs:
-      commit: ${{ steps.head.outputs.commit }}
-      name: ${{ steps.head.outputs.name }}
-      go: ${{ steps.say.outputs.go }}
-      failed: ${{ steps.failed.outputs.cache-hit }}
-      lost: ${{ steps.lost.outputs.cache-hit }}
+      commit: ${{ steps.look.outputs.commit }}
+      old: ${{ steps.look.outputs.old }}
+      go: ${{ steps.look.outputs.go }}
+      read: ${{ steps.look.outputs.read }}
     steps:
       - uses: actions/checkout@v7
-      - name: The commit of the website to test
-        id: head
-        run: |
-          if [ "$GITHUB_EVENT_NAME" = push ]; then commit=$(tr -d '[:space:]' < Tests/site/pinned.txt)
-          elif [ -n "$TYPED" ]; then commit=$TYPED
-          else commit=$(git ls-remote "$SITE" HEAD | cut -f1); fi
-          [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "No commit of the website to test: '${commit:0:60}'"; exit 1; }
-          echo "commit=$commit" >> "$GITHUB_OUTPUT"
-          echo "name=$commit-$TESTS" >> "$GITHUB_OUTPUT"
+      - name: What is known from the last run
+        if: ${{ github.event_name != 'push' }}
+        uses: actions/cache/restore@v5
+        with:
+          path: state.json
+          key: site-state-${{ github.run_id }}
+          restore-keys: site-state-
+      - name: What there is to do
+        id: look
         env:
-          TYPED: ${{ inputs.commit }}
-          TESTS: ${{ hashFiles('Tests/site/**', 'Tests/pages/lib/**', 'Tests/pages/package-lock.json') }}
-      - name: Did it pass before
-        id: passed
-        uses: actions/cache/restore@v5
-        with:
-          path: site-mark.md
-          key: site-passed-${{ steps.head.outputs.name }}
-          lookup-only: true
-      - name: Did it fail before
-        id: failed
-        uses: actions/cache/restore@v5
-        with:
-          path: site-mark.md
-          key: site-failed-${{ steps.head.outputs.name }}
-      - name: Was its run lost before
-        id: lost
-        uses: actions/cache/restore@v5
-        with:
-          path: site-mark.md
-          key: site-lost-${{ steps.head.outputs.name }}
-          lookup-only: true
-      - name: Say so
-        id: say
-        env:
-          COMMIT: ${{ steps.head.outputs.commit }}
-          PASSED: ${{ steps.passed.outputs.cache-hit }}
-          FAILED: ${{ steps.failed.outputs.cache-hit }}
+          COMMIT: ${{ inputs.commit }}
+          READ: ${{ inputs.read == 'yes' && 'yes' || '' }}
+          ALWAYS: ${{ github.event_name != 'schedule' && '--always' || '' }}
+          NOW: ${{ hashFiles('Tests/site/**', 'Tests/pages/lib/**', 'Tests/pages/package-lock.json') }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$FAILED" = true ]; then
-            echo "Still red: commit ${COMMIT:0:8} of the website failed its tests, and no newer commit is there." | tee -a "$GITHUB_STEP_SUMMARY"
-            if [ "$PASSED" = true ]; then echo "Another run of the same commit passed. A commit that failed once stays red until the website or the tests change." | tee -a "$GITHUB_STEP_SUMMARY"; fi
-            tee -a "$GITHUB_STEP_SUMMARY" < site-mark.md
-            exit 1
-          elif [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$PASSED" = true ]; then
-            echo "Nothing changed: commit ${COMMIT:0:8} of the website has passed." | tee -a "$GITHUB_STEP_SUMMARY"
-            echo "go=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "Commit ${COMMIT:0:8} of the website is tested now." | tee -a "$GITHUB_STEP_SUMMARY"
-            echo "go=true" >> "$GITHUB_OUTPUT"
-          fi
+          python3 Tests/site/test.py tree
+          git clone -q --filter=blob:none --no-checkout "$SITE" clone
+          if [ "$GITHUB_EVENT_NAME" = push ]; then COMMIT=$(tr -d '[:space:]' < Tests/site/pinned.txt); fi
+          python3 Tests/site/test.py look --repo clone --state state.json --commit "$COMMIT" --tests "$NOW" --read "$READ" $ALWAYS >> "$GITHUB_OUTPUT"
 
   browser:
-    name: ${{ matrix.engine }} ${{ matrix.part }}
+    name: ${{ matrix.engines }} ${{ matrix.part }}
     needs: look
     if: ${{ needs.look.outputs.go == 'true' }}
     runs-on: ubuntu-24.04
@@ -116,69 +80,60 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [webkit, chromium, firefox]
-        part: ['1/3', '2/3', '3/3']
+        include:
+          - { engines: webkit, part: 1/2 }
+          - { engines: webkit, part: 2/2 }
+          - { engines: chromium, part: 1/2 }
+          - { engines: chromium, part: 2/2 }
+          - { engines: 'files,firefox', part: 1/1 }
     steps:
       - uses: actions/checkout@v7
-      - name: The website, as published
+      - name: The website as published, and as it was
         env:
           COMMIT: ${{ needs.look.outputs.commit }}
+          OLD: ${{ needs.look.outputs.old }}
         run: |
-          git init -q site-copy
-          git -C site-copy fetch -q --depth 1 "$SITE" "$COMMIT"
-          git -C site-copy checkout -q FETCH_HEAD
+          for x in "site-new $COMMIT" "site-old $OLD"; do
+            set -- $x; [ -n "${2:-}" ] || continue
+            git init -q "$1"; git -C "$1" fetch -q --depth 1 "$SITE" "$2"; git -C "$1" checkout -q FETCH_HEAD
+          done
+      - name: The walks that are finished already
+        if: ${{ github.event_name != 'push' }}
+        uses: actions/cache/restore@v5
+        with:
+          path: site-walks
+          key: site-walks-${{ github.run_id }}
+          restore-keys: site-walks-
       - name: The browser kept from an earlier run
         uses: actions/cache@v5
         with:
           path: ~/.cache/ms-playwright
-          key: ${{ matrix.engine }}-site-ubuntu-24.04-${{ hashFiles('Tests/pages/package-lock.json') }}
-      # WebKit comes the way quick.yml brings it: Tests/pages/install.py keeps its system files, so the package servers, which gave
-      # nothing in attempt 2 of run 51455386355, are asked only when the cache is empty.
-      - name: Which image this machine has
-        id: machine
-        if: ${{ matrix.engine == 'webkit' }}
-        timeout-minutes: 1
-        run: echo "image=$ImageVersion" >> "$GITHUB_OUTPUT"
-      - name: The system files of WebKit, kept from an earlier run
-        if: ${{ matrix.engine == 'webkit' }}
-        uses: actions/cache@v5
-        with:
-          path: ~/.cache/webkit-system-files
-          key: webkit-files-ubuntu-24.04-${{ hashFiles('Tests/pages/package-lock.json', 'Tests/pages/install.py') }}-${{ steps.machine.outputs.image }}
-          restore-keys: webkit-files-ubuntu-24.04-${{ hashFiles('Tests/pages/package-lock.json', 'Tests/pages/install.py') }}-
-      - name: Playwright, WebKit and its system files
-        if: ${{ matrix.engine == 'webkit' }}
-        timeout-minutes: 11
-        run: python3 Tests/pages/install.py
+          key: ${{ matrix.engines }}-site-ubuntu-24.04-${{ hashFiles('Tests/pages/package-lock.json') }}
       - name: Playwright
-        if: ${{ matrix.engine != 'webkit' }}
         working-directory: Tests/pages
         run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: The browser
-        if: ${{ matrix.engine != 'webkit' }}
+      - name: The browser and the system libraries it needs
         working-directory: Tests/pages
-        run: npx playwright install ${{ matrix.engine }}
-      - name: The system libraries it needs
-        if: ${{ matrix.engine != 'webkit' }}
-        working-directory: Tests/pages
-        timeout-minutes: 9
-        # The package servers hang now and then (15 minutes in run 51388254171). This step tests nothing, so it may be asked
-        # again, as in quick.yml, and it stands before the clock of the tests.
+        timeout-minutes: 11
+        env:
+          ENGINES: ${{ matrix.engines }}
+        # The package servers hang now and then (15 minutes in run 51388254171). This step tests nothing, so it may be asked again.
         run: |
+          npx playwright install "${ENGINES#files,}"
           for try in 1 2 3; do
-            if timeout -k 5 160 npx playwright install-deps ${{ matrix.engine }} > /tmp/deps.txt 2>&1; then exit 0; fi
+            if timeout -k 5 160 npx playwright install-deps "${ENGINES#files,}" > /tmp/deps.txt 2>&1; then exit 0; fi
             echo "::notice::the system libraries did not come, try $try of 3"; sudo pkill apt-get || true; sleep 5
           done
           tail -20 /tmp/deps.txt; exit 1
-      - name: Start the clock
-        run: echo "AM_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - name: Test the website
-        run: python3 tools/test.py site --site site-copy --engines ${{ matrix.engine }} --part ${{ matrix.part }}
+        env:
+          OLD: ${{ needs.look.outputs.old }}
+        run: python3 Tests/site/test.py whole --site site-new ${OLD:+--old site-old} --engines ${{ matrix.engines }} --part ${{ matrix.part }} --walks site-walks
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: site-${{ matrix.engine }}-${{ strategy.job-index }}
-          path: artifacts/test-results
+          name: site-${{ strategy.job-index }}
+          path: artifacts/test-results/site
 
   site:
     name: Website
@@ -186,65 +141,50 @@ jobs:
     if: ${{ !cancelled() && needs.look.outputs.go == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
-    outputs:
-      state: ${{ steps.note.outputs.state }}
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v7
-        with:
-          pattern: site-*
-          path: artifacts/parts
-      - name: Join the results
-        run: python3 tools/test.py site --combine artifacts/parts
-      # passed, failed or lost: Tests/site/level.py says which.
-      - name: What to note about the commit
-        id: note
-        if: always()
-        run: |
-          state=$(cat artifacts/test-results/site-state.txt 2>/dev/null || echo lost)
-          echo "The commit is noted as: $state"
-          echo "state=$state" >> "$GITHUB_OUTPUT"
-          cp artifacts/test-results/issue.md site-mark.md 2>/dev/null || echo "No faults were written down." > site-mark.md
-      - uses: actions/cache/save@v5
-        if: ${{ always() && (steps.note.outputs.state == 'passed' || steps.note.outputs.state == 'failed' || steps.note.outputs.state == 'lost') }}
-        with:
-          path: site-mark.md
-          key: site-${{ steps.note.outputs.state }}-${{ needs.look.outputs.name }}
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: website
-          path: artifacts/test-results
-
-  issue:
-    name: The issue
-    needs: [look, site]
-    # From the default branch alone, and never for a commit that was typed by hand: it may be an old one. A lost run is told the second time. A commit that failed before and passes now keeps its
-    # issue: one of the two runs saw a fault.
-    if: >-
-      ${{ !cancelled() && github.event_name != 'push' && !inputs.commit && github.ref_name == github.event.repository.default_branch
-      && needs.look.outputs.go == 'true'
-      && (needs.site.outputs.state == 'failed'
-      || (needs.site.outputs.state == 'passed' && needs.look.outputs.failed != 'true')
-      || (needs.site.outputs.state != 'passed' && needs.look.outputs.lost == 'true')) }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 3
     permissions:
       contents: read
       issues: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v7
-        if: ${{ needs.site.outputs.state == 'failed' }}
         with:
-          name: website
-          path: result
+          pattern: site-*
+          path: parts
+      - uses: actions/cache/restore@v5
+        with:
+          path: state.json
+          key: site-state-${{ github.run_id }}
+          restore-keys: site-state-
+      - name: Join the results
+        env:
+          COMMIT: ${{ needs.look.outputs.commit }}
+          READ: ${{ needs.look.outputs.read }}
+          NOW: ${{ hashFiles('Tests/site/**', 'Tests/pages/lib/**', 'Tests/pages/package-lock.json') }}
+        run: python3 Tests/site/test.py join parts --state state.json --commit "$COMMIT" --tests "$NOW" --read "$READ"
+      # A push of the tests, and a commit that was typed by hand, leave nothing behind for the hourly run.
+      - name: What the next run needs to know
+        if: ${{ !cancelled() && github.event_name != 'push' && !inputs.commit }}
+        run: |
+          cp artifacts/test-results/site/state.json state.json
+          mkdir -p site-walks; find parts -path '*/walks/*.json' -exec cp {} site-walks/ \;
+      - uses: actions/cache/save@v5
+        if: ${{ !cancelled() && github.event_name != 'push' && !inputs.commit }}
+        with:
+          path: state.json
+          key: site-state-${{ github.run_id }}
+      - uses: actions/cache/save@v5
+        if: ${{ !cancelled() && github.event_name != 'push' && !inputs.commit }}
+        with:
+          path: site-walks
+          key: site-walks-${{ github.run_id }}
       - name: Open the one issue, bring it up to date, or close it
+        if: ${{ !cancelled() && github.event_name != 'push' && !inputs.commit && github.ref_name == github.event.repository.default_branch }}
         env:
           GH_TOKEN: ${{ github.token }}
-          STATE: ${{ needs.site.outputs.state }}
-          COMMIT: ${{ needs.look.outputs.commit }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          case "$STATE" in passed|failed) ;; *) STATE=untested ;; esac
-          python3 Tests/site/issue.py "$STATE" --commit "$COMMIT" --run "$RUN" --faults result/issue.md
+        run: python3 Tests/site/issue.py state.json artifacts/test-results/site/issue.md --run "$RUN"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: website
+          path: artifacts/test-results/site

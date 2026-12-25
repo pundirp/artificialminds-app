@@ -1,11 +1,10 @@
 """The one issue of the website's tests: opened when a commit of the website fails, brought up to date while it lasts, and
 closed with a comment when a commit passes. site.yml runs it; `gh` carries the workflow's own token.
 
-    python3 Tests/site/issue.py STATE --commit SHA --run ADDRESS [--faults issue.md]
+    python3 Tests/site/issue.py state.json issue.md --run ADDRESS
 
-STATE is passed, failed or untested. There is never more than one open issue of this workflow: it is known by its mark, a
-second one that somebody or something left open is closed as a double. The text of the faults comes from a file and goes to
-GitHub as data. No name in it calls anybody.
+Both files come from `test.py join`. There is never more than one open issue of this workflow: it is known by its mark, and a second
+one that is open is closed as a double. The text of the faults goes to GitHub as data. No name in it calls anybody.
 """
 import argparse
 import datetime
@@ -29,11 +28,16 @@ def gh(*args, data=None):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("state", choices=("passed", "failed", "untested"))
-    ap.add_argument("--commit", required=True)
+    ap.add_argument("state")
+    ap.add_argument("faults")
     ap.add_argument("--run", required=True)
-    ap.add_argument("--faults")
     a = ap.parse_args(argv)
+    with open(a.state, encoding="utf-8") as f:
+        last = json.load(f)
+    a.state, a.commit = {"lost": "untested"}.get(last["state"], last["state"]), last["tested"]
+    if a.state == "untested" and last["lost"] < 2:
+        print("a machine was lost: the next hour tries again, and the issue stays as it is")
+        return 0
     here = f"repos/{os.environ['GITHUB_REPOSITORY']}/issues"
     day = datetime.datetime.now(datetime.timezone.utc).strftime("%d %B %Y, %H:%M UTC")
     commit = a.commit[:12]
@@ -51,7 +55,7 @@ def main(argv=None):
         return 0
 
     faults = ""
-    if a.faults and os.path.exists(a.faults):
+    if os.path.exists(a.faults):
         with open(a.faults, encoding="utf-8") as f:
             faults = f.read()[:50000]
     faults = re.sub(r"@(?=\w)", "@\u200b", faults) or "The run ended before the results were joined. Its page shows where."

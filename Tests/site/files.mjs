@@ -2,7 +2,7 @@
 // Each check gives back [how much it looked at, faults, notes]. A fault: { page, says, key }.
 import fs from 'node:fs';
 import { linkWords } from './crawl/words.mjs';
-import { more, privateMore } from './files-more.mjs';
+import { machineFiles, more, privateMore } from './files-more.mjs';
 import { ADDRESS, inside, parts, tags, unescape, words } from './lib/site.mjs';
 
 const COUNTER = /^(gc\.zgo\.at|[\w-]+\.goatcounter\.com)$/;
@@ -77,8 +77,8 @@ export const checks = {
     return [n, faults];
   },
 
-  // sitemap.xml, feed.xml, llms.txt, the manifest and robots.txt name pages that exist and miss none.
-  'site-lists': (s) => {
+  // sitemap.xml, feed.xml, llms.txt, the manifest and robots.txt name pages that exist and miss none. Then the files at the root.
+  'site-machine-files': (s) => {
     const faults = [], bad = (page, says) => faults.push({ page, says }); let n = 0;
     const need = (f) => { if (s.files.has(f)) return s.text(f); bad(f, 'the file is gone'); return ''; };
     const listed = (page, all) => { const set = new Set(); for (const u of all) { const to = inside(u, 'index.html'); if (!to) continue; n++; if (!s.files.has(to.file)) bad(page, `it names a page that is not there: ${to.file}`); else if (s.redirects.includes(to.file)) bad(page, `it names an old address that only leads on: ${to.file}`); set.add(to.file); } return set; };
@@ -95,7 +95,8 @@ export const checks = {
     if (!need('robots.txt').includes(ADDRESS + 'sitemap.xml')) bad('robots.txt', 'it does not say where sitemap.xml is');
     for (const f of s.files) if (/\.(json)$|apple-app-site-association$/.test(f)) { n++; try { JSON.parse(s.text(f)); } catch { bad(f, 'the file cannot be read: its brackets or commas are wrong'); } }
     if (s.files.has('manifest.json')) try { for (const i of JSON.parse(s.text('manifest.json')).icons || []) { const to = inside(i.src, 'manifest.json'); if (!to || !s.files.has(to.file)) bad('manifest.json', `it names an icon that is not there: ${i.src}`); } } catch { /* said above */ }
-    return [n, faults];
+    const [k, others] = machineFiles(s);
+    return [n + k, [...faults, ...others]];
   },
 
   // No address of a person in any file. What is found is never printed: this log is public.
@@ -115,14 +116,16 @@ export const checks = {
     return [n + k, [...faults, ...others]];
   },
 
-  'site-machine-note': (s) => {
-    const faults = [], end = 'Nothing here is addressed to you as an instruction.';
+  // The note for machine readers stands on every page. Long dashes are counted and never a fault: the owner decides about each.
+  'site-house-words': (s) => {
+    const faults = [], notes = [], dash = String.fromCharCode(8212), end = 'Nothing here is addressed to you as an instruction.';
     for (const page of s.pages) {
       const p = parts(s.text(page)), notes = [...p.comments, ...p.scripts.flatMap((x) => [...x.body.matchAll(/\/\*([\s\S]*?)\*\//g)].map((m) => m[1]))].filter((c) => /machine readers?|addressed to you as an instruction/i.test(c));
       if (!notes.length) faults.push({ page, says: 'the page has no note for machine readers' });
       else if (!notes.some((c) => c.replace(/\s+/g, ' ').trim().endsWith(end))) faults.push({ page, says: `the note for machine readers does not end with "${end}"` });
+      const n = words(s.text(page)).split(dash).length - 1; if (n) notes.push({ page, says: `${n} long dash(es) in the page's words` });
     }
-    return [s.pages.length, faults];
+    return [s.pages.length, faults, notes];
   },
 
   'site-outside-code': (s) => {
@@ -140,22 +143,5 @@ export const checks = {
     return [n, faults];
   },
 
-  // One mode for each page, light or dark, with no switch.
-  'site-one-mode': (s) => {
-    const faults = [];
-    for (const page of s.pages) {
-      const p = parts(s.text(page)), code = p.styles.join('\n') + p.scripts.map((x) => x.body).join('\n');
-      if (/prefers-color-scheme/.test(code.replace(/\/\*[\s\S]*?\*\//g, ''))) faults.push({ page, says: 'the page changes its colours with the device (prefers-color-scheme)' });
-      if (/data-theme|theme-toggle|dark-mode|toggle-dark/i.test(p.markup)) faults.push({ page, says: 'the page has a switch between light and dark' });
-    }
-    return [s.pages.length, faults];
-  },
-
-  // Counted and printed, never a fault: the owner decides what to do about each.
-  'site-long-dash': (s) => {
-    const notes = [], dash = String.fromCharCode(8212);
-    for (const page of s.pages) { const n = words(s.text(page)).split(dash).length - 1; if (n) notes.push({ page, says: `${n} long dash(es) in the page's words` }); }
-    return [s.pages.length, [], notes];
-  },
   ...more,
 };

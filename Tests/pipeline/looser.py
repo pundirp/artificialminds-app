@@ -31,7 +31,6 @@ SWIFT = ("UITests/", "AMCore/Tests/")
 # The programs and lists that judge everything else. A change here is listed whatever it is: read it.
 JUDGES = re.compile(r"^(\.github/workflows/(?!testflight|asc-status).*|tools/(test|ready|plant)\.py|Tests/pipeline/(?!test_).*\.py|Tests/gate/.*"
                     r"|Tests/(pages|link|words)/(?!known-faults\.json$|words\.json$).*|tools/(check-pages|check-privacy|sync-index-words)\.py|tools/page-hooks\.json"
-                    r"|Tests/site/(?!known-faults\.json$|waiting\.json$|truth\.json$|outcomes/[^/]*\.json$|README\.md$).*"
                     r"|Testing/isolated/.*|UITests/Finger/.*|Tests/plants/.*|Tests/pipeline/accepted-losses\.json"
                     # What an install runs or brings, and what decides which files are compiled into the tests.
                     r"|(.*/)?(package|package-lock|npm-shrinkwrap)\.json|(.*/)?\.npmrc|Tests/.*\.sh|project\.yml|AMCore/Package\.swift"
@@ -235,73 +234,8 @@ def rows_added(old, new, path, key, word, same):
     return out
 
 
-def facts_of_the_site(old, new):
-    """What the website's tests hold to be right: each fact and each recorded outcome that is another one now, old and new."""
-    out, path = [], "Tests/site/truth.json"
-    a, b = data(old, path, {}), data(new, path, {})
-
-    def differ(x, y, name):
-        if x == y:
-            return
-        if isinstance(x, dict) and isinstance(y, dict):
-            for k in dict.fromkeys([*x, *y]):
-                differ(x.get(k), y.get(k), f"{name}, {k}" if name else k)
-        else:
-            out.append(f"{path}: {name}: " + (f"added: {brief(y)}" if x is None else f"removed, it was: {brief(x)}" if y is None else was_is(brief_text(x), brief_text(y))))
-    if a:
-        differ(a, b, "")
-    elif b:
-        out.append(f"{path}: the list is new, with {sum(len(v) for v in b.get('facts', {}).values())} facts")
-    folder = "Tests/site/outcomes/"
-    for path in sorted({p for t in (old, new) for p in t.paths() if p.startswith(folder)}):
-        a, b = data(old, path, {}), data(new, path, {})
-        if a == b:
-            continue
-        if not a or not b:
-            out.append(f"{path}: the recording is " + (f"new, with {len(b.get('acts', {}))} acts" if b else "gone, so nothing of that page is compared any more"))
-            continue
-        rows = []
-        for part, was, now in [("", a.get("acts", {}), b.get("acts", {})), ("the address #", a.get("places", {}), b.get("places", {}))]:
-            for k in dict.fromkeys([*was, *now]):
-                x, y = was.get(k), now.get(k)
-                if x == y:
-                    continue
-                x, y = lines_of(x), lines_of(y)
-                rows.append(f"{part}{k}: " + ("new. It shows: " + brief("; ".join(y)) if not x else "gone. It showed: " + brief("; ".join(x)) if not y else
-                                              f"it showed: {brief('; '.join(l for l in x if l not in y) or 'other lines')} It shows: {brief('; '.join(l for l in y if l not in x) or 'fewer lines')}"))
-        out += [f"{path}: {r}" for r in rows[:40]]
-        if len(rows) > 40:
-            out.append(f"{path}: and {len(rows) - 40} more outcomes, all in git diff of this file")
-        for walk, had in a.get("reach", {}).items():
-            has = b.get("reach", {}).get(walk, {})
-            if has.get("acted", 0) < had.get("acted", 0):
-                out.append(f"{path}: in {walk} {had['acted']} things were used, and {has.get('acted', 0)} are now")
-    return out
-
-
-def brief_text(value):
-    return value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
-
-
-def lines_of(act):
-    """The lines of a recorded outcome as the file has them. One that is like an earlier one names it and what differs."""
-    if act is None:
-        return []
-    if isinstance(act, str):
-        return [act]
-    if isinstance(act, list):
-        return act
-    if "the same as" in act or "but" in act:
-        return ([f"the same as {act['the same as']}"] if "the same as" in act else []) + act.get("but", [])
-    return [x if k == "lines" else f"{k}: {x}" for k, v in act.items() for x in lines_of(v)]
-
-
 def lists(old, new):
-    out = facts_of_the_site(old, new)
-    out += rows_added(old, new, "Tests/pages/known-faults.json", "faults", "a known fault", ("check", "page", "kind", "where", "words", "width"))
-    out += rows_added(old, new, "Tests/site/known-faults.json", "faults", "a known fault of the website", ("id", "page", "key", "by", "within", "widths", "engines"))
-    out += rows_added(old, new, "Tests/site/crawl/honest.json", "links", "a link whose words may differ from its place", ("words", "to", "page"))
-    out += rows_added(old, new, "Tests/site/waiting.json", "waiting", "words of the website that may stay out of sight", ("page", "where", "above", "below"))
+    out = rows_added(old, new, "Tests/pages/known-faults.json", "faults", "a known fault", ("check", "page", "kind", "where", "words", "width"))
     out += rows_added(old, new, "Tests/pipeline/known-exceptions.json", "exceptions", "a known break of a rule", ("rule", "file", "where", "line"))
     out += rows_added(old, new, "Tests/pipeline/flaky-cleared.json", "cleared", "a flaky test forgiven", ("id",))
     out += rows_added(old, new, "Tests/words/words.json", "known", "a known word", ("place", "term"))

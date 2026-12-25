@@ -1,8 +1,7 @@
 // Walks one page as a curious reader: finds everything that can be pressed, typed in, dragged or pointed at, acts on each,
-// and writes down what the page then shows. What it writes is compared with the recording in Tests/site/outcomes/.
+// and writes down what the page then shows (outcomes.mjs says what it is compared with).
 import { code } from '../lib/reader.mjs';
 import { hintsFor } from './pages.mjs';
-import { SHARED } from './record.mjs';
 
 export const EYES = ['../crawl/clock.js', '../crawl/eyes.js', '../crawl/diff.js'].map(code).join('\n');
 const LAST = /^(close|done|back|cancel|\u00d7|skip)\b|close$/i, SEVERAL = 120;
@@ -14,15 +13,17 @@ const loose = (l) => sum(l.map((x) => / (set|drawing:) /.test(x) ? x.replace(/-?
 export class Walk {
   constructor(t) {
     this.t = t; this.hints = hintsFor(t.page); this.acts = []; this.done = new Map(); this.paths = new Map();
-    this.info = new Map(); this.changed = new Map(); this.missed = new Map(); this.classes = new Map(); this.seenSigns = new Set(); this.closers = []; this.last = null; this.canvases = []; this.rules = [];
+    this.info = new Map(); this.changed = new Map(); this.missed = new Map(); this.classes = new Map(); this.seenSigns = new Set(); this.closers = []; this.last = null; this.canvases = []; this.rules = []; this.fits = []; this.boxes = 0; this.met = new Set();
   }
   get p() { return this.t.p; }
   in(f, a) { return this.p.evaluate(f, a); }
+  // What a reader has seen so far is kept over a new load of the page.
+  async keep() { if (this.p && !this.p.isClosed() && this.walked) for (const x of await this.in(() => window.siteEyes ? siteEyes.met() : [])) this.met.add(x); this.walked = true; }
 
   async open({ address = this.t.page, storage, record = false } = {}) {
     const t = this.t;
     t.before = EYES + (record ? '' : '\nwindow.siteClock.drawing = false;');
-    this.guard = false; t.early = this.hints.before && (() => this.hints.before(this));
+    await this.keep(); this.guard = false; t.early = this.hints.before && (() => this.hints.before(this));
     await t.open(address, { storage });
     // A press that would lead away is noted, and the reader stays.
     await t.context.route((u) => this.guard && u.href.startsWith(t.base) && /(\/|\.html)$/.test(u.pathname), (route) => { const q = route.request(); if (!q.isNavigationRequest()) return route.fallback(); (this.sent ||= []).push(`the reader to ${decodeURI(q.url().slice(t.base.length))}`); return route.fulfill({ status: 204, body: '' }); });
@@ -44,7 +45,7 @@ export class Walk {
     await this.in(() => { siteClock.drawing = false; });
     this.ticks = [];
     const waits = [], moving = new Set();
-    for (const [ms, step, says] of [[4000, 100, '4 seconds'], [56000, 500, 'a minute'], [600000, 5000, 'eleven minutes']]) { const w = await this.in(([ms, step]) => siteStep.waits(ms, step), [ms, step]); waits.push(...w.lines.map((l) => `after ${says}: ${l}`)); w.moving.forEach((x) => moving.add(x)); this.ticks.push(...w.places); }
+    for (const [ms, step, says] of [[4000, 100, '4 seconds'], [56000, 500, 'a minute'], [600000, 5000, 'eleven minutes']]) { const w = await this.in(([ms, step]) => siteStep.waits(ms, step), [ms, step]); waits.push(...w.lines.map((l) => `after ${says}: ${l}`)); w.moving.forEach((x) => moving.add(x)); this.ticks.push(...w.places); await this.check(`the reader waits ${says}`, null, { lines: w.lines }); }
     this.ticks = [...new Set(this.ticks)]; await this.in((l) => l.forEach((x) => siteStep.ticking.add(x)), this.ticks);
     const lines = s.lines.filter(([p, k]) => !moving.has(`${p} ${k}`)).map(([p, k, w, l]) => `${p} ${k === 'text' ? `"${short(w)}"` : `${k} ${short(w, 100)}`}${l && l.length < 40 && k === 'text' && w.length < 60 ? ` ~ ${l}` : ''}`);
     this.write('the page opens', [`title: ${s.landing.title}`, ...lines, ...s.shapes.filter(([p]) => !moving.has(p + ' drawing')).map(([p, n, h]) => `${p} drawing of ${n} shapes (${h})`)], { limit: 4000 });
@@ -82,10 +83,17 @@ export class Walk {
     const lines = await this.in(([r, sent]) => siteStep.phrase(r, sent), [r, this.sent]);
     r.lines = lines;
     if (!quiet || lines.length) this.write(what, lines.length ? lines : ['nothing changes']);
+    if (r.lay) await this.whole(what);
     await this.check(what, by, r);
     return r;
   }
-  async check(what, by, r) { if (this.hints.check) for (const says of await this.hints.check(this, { what, by, r }) || []) this.rules.push({ what, says }); }
+  // What opened over the page lies whole in the window. The same words cut in the same box are told once.
+  async whole(what) { const f = await this.in(() => siteEyes.fits()); if (!f) return; this.boxes++; for (const x of f.bad) { const says = `in ${f.box}, ${x}`; if (!this.fits.some((y) => y.says === says)) this.fits.push({ what, says }); } }
+  // The rules that need no memory: for every page that a link's place is there, and for some what crawl/checks.mjs knows of them.
+  async check(what, by, r) {
+    if (by?.kind === 'link' && by.href.includes('#') && r.stands && (r.stands.lost || r.stands.shut) && !/#(search|from-menu|q=|wk-)/.test(by.href)) this.rules.push({ what, says: r.stands.shut ? 'the part it names stays shut' : 'the place it names is not on the page' });
+    if (this.hints.check) for (const says of await this.hints.check(this, { what, by, r }) || []) this.rules.push({ what, says });
+  }
   async spot(n) {
     let s = await this.in((n) => siteEyes.spot(n), n);
     if (s.over) { await this.in(() => siteClock.settle(600)); s = await this.in((n) => siteEyes.spot(n), n); }
@@ -205,19 +213,15 @@ export class Walk {
   }
 
   // ---- the whole page
-  // `part`: the whole page, the parts that every page shares, or only the page as it opens (before a publish, for a page that did
-  // not change itself).
-  async all(part = 'whole') {
+  async all() {
     await this.open({ record: true });
-    if (part === 'opening') return this.result();
-    if (part === 'shared') { this.hints.skip.push({ what: `^(?!${SHARED.source.slice(1)})`, why: 'it stands on this page alone, and this page did not change' }); await this.explore(); return this.result(); }
     await this.explore();
     await this.pointing();
     await this.keys();
     await this.pairs();
     if ([...this.info.keys()].some((x) => !this.done.has(x) && !this.skipped(x))) { await this.open({}); this.blocked = new Set(); await this.explore(); }      // what showed for the first time on the way
     for (const g of this.hints.games || []) await this.game(g);
-    return this.result();
+    return this.result(await this.never());
   }
   async explore() {
     let stuck = 0; const replayed = new Map(), limit = Date.now() + 1000 * (this.hints.seconds || 280);
@@ -237,7 +241,7 @@ export class Walk {
       const plain = c && c !== want && c.kind === 'link' && !c.listens.length ? pool.filter((x) => x.kind === 'link' && !x.listens.length).slice(0, Math.min(150, ...this.hints.skip.filter((s) => s.few && new RegExp(s.what).test(c.name)).map((s) => s.few))) : [];
       if (plain.length > 1) {
         let used = 0;
-        for (const r of await this.in((l) => siteStep.links(l), plain.map((x) => x.n))) { const x = plain.find((x) => x.n === r.n); if (r.over === 'it is gone') continue; if (r.over) { this.paths.delete(x.name); this.over(x, `${r.over} lies over it`); (this.blocked ||= new Set()).add(x.name); continue; } used++; this.done.set(x.name, true); if (!r.same) this.last = [x.name, 1]; this.missed.delete(x.name); this.write(x.name, r.lines); if (this.hints.check) await this.check(x.name, x, r); }
+        for (const r of await this.in((l) => siteStep.links(l), plain.map((x) => x.n))) { const x = plain.find((x) => x.n === r.n); if (r.over === 'it is gone') continue; if (r.over) { this.paths.delete(x.name); this.over(x, `${r.over} lies over it`); (this.blocked ||= new Set()).add(x.name); continue; } used++; this.done.set(x.name, true); if (!r.same) this.last = [x.name, 1]; this.missed.delete(x.name); this.write(x.name, r.lines); await this.check(x.name, x, r); }
         if (used) stuck = 0; else if (stuck++ > 2) for (const x of plain) (this.blocked ||= new Set()).add(x.name);
         continue;
       }
@@ -352,7 +356,7 @@ export class Walk {
   // What the page kept for the reader stands there again after a reload, and nothing else.
   async reloaded(what) {
     const had = await this.in(() => siteStep.look().lines.filter((l) => /^(text|control|mark|set)$/.test(l[1])).map((l) => l.join('\u0001')));
-    this.guard = false; await this.p.reload({ waitUntil: 'load' }); this.guard = true; await this.in(() => document.fonts.ready.then(() => siteClock.settle(2500)));
+    await this.keep(); this.guard = false; await this.p.reload({ waitUntil: 'load' }); this.guard = true; await this.in(() => document.fonts.ready.then(() => siteClock.settle(2500)));
     const now = await this.in((had) => { const h = new Set(had), l = siteStep.look().lines; return l.filter((x) => /^(text|control|mark|set)$/.test(x[1]) && !h.has(x.join('\u0001')) && !siteStep.ticking.has(x[0] + ' ' + x[1])).map((x) => `${x[0]} ${x[1] === 'text' ? `"${x[2].slice(0, 120)}"` : x[1] + ' ' + x[2]}`); }, had);
     if (this.ticks) await this.in((l) => l.forEach((x) => siteStep.ticking.add(x)), this.ticks);
     this.write(`the page is loaded again ${what}`, now.length ? now : ['all that was there is there again']);
@@ -371,8 +375,17 @@ export class Walk {
     }
   }
 
-  async result() {
+  // Words of the page that no act brought out. The page is opened once more in other widths first: what stands there alone is no
+  // loss when it is a label or a figure's own set of words. A whole sentence that a phone does not get is one.
+  async never() {
+    await this.open({}); const own = this.p.viewportSize(), left = await this.in((l) => siteEyes.unmet(l), [...this.met]);
+    if (!left.length) return [];
+    for (const width of [375, 820, 1280]) { await this.p.setViewportSize({ width, height: own.height }); await this.in(() => siteClock.settle(600)); await this.in(() => { siteStep.look(); }); }
+    const still = new Set((await this.in((l) => siteEyes.unmet(l), [...this.met])).map((x) => x.where + x.words));
+    return left.filter((x) => still.has(x.where + x.words) ? x.letters >= 12 : x.prose && x.letters >= 60);
+  }
+  async result(unmet) {
     const names = [...this.info.keys()], acted = names.filter((x) => this.done.get(x)), not = names.filter((x) => !this.done.get(x)).map((x) => { const k = this.skipped(x); return { what: x, why: k ? k.why : this.missed.get(x) || 'it went out of sight before it could be used', known: !!k }; });
-    return { acts: this.acts, found: names.length, acted: acted.length, not, notes: [...(this.notes || [])], rules: this.rules, canvases: this.canvases };
+    return { acts: this.acts, found: names.length, acted: acted.length, not, notes: [...(this.notes || [])], rules: this.rules, fits: this.fits, boxes: this.boxes, unmet, canvases: this.canvases, trouble: this.t.trouble, outside: this.t.outside };
   }
 }

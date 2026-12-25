@@ -1,13 +1,12 @@
 // The facts of the website that a reader must not find exchanged: which caption belongs to which picture, which story to
-// which book, which law to which state. They are read from the site's files, never from a page in a browser, and they are
-// compared with truth.json, the reviewed list. A test then asks a page for what the file says, not for what the page says.
-import { inside, plain, tags } from './site.mjs';
+// which book, which law to which state. They are read from the site's files, never from a page in a browser. A test then asks
+// a page for what the file says, not for what the page says.
+import { plain } from './site.mjs';
 
 // (A long dash is written as a short one: this repository holds none.)
 const flat = (s) => plain(String(s ?? '')).replaceAll('\u2014', '-');
 // The author's own name stands in many titles, and no person's name stands in this repository.
 const unnamed = (s, x) => { const who = /<meta name="author" content="([^"]+)"/.exec(s.text('index.html'))?.[1]; return who ? x.replaceAll(who, 'the author') : x; };
-const file = (x) => x.split('/').pop();
 const start = (s, n = 160) => flat(s).slice(0, n);
 const must = (m, what) => { if (!m) throw new Error(`${what} is not found in the file: lib/facts.mjs reads it, and the page has changed its shape`); return m; };
 
@@ -52,9 +51,6 @@ export const PAGE = { gallery: 'stillpoint/collection.html', still: 'stillpoint/
 const READ = {
   // The menu's rows, by the page each leads to: a new article at the top moves every number, and no page.
   articles: (s) => Object.fromEntries(all(s.text('index.html'), /<a href="([^"]+)" data-id="(\d+)"[^>]*>([\s\S]*?)<\/a>/g).map((m) => [m[1], { title: flat(m[3]).replace(/^\d+\s*/, '') }])),
-  // The front page's cards, by the page each leads to: its words and its picture.
-  cards: (s) => Object.fromEntries(s.text('index.html').split(/<li class="col"/).slice(1).map((c) => { c = noData(c); return [must(/<p class="title"><a href="([^"]+)"/.exec(c), 'a card')[1], { title: flat(must(/<p class="title"><a[^>]*>([\s\S]*?)<\/a>/.exec(c), 'a title')[1].replace(/<span class="num">[^<]*<\/span>/, '')), blurb: start(must(/<p class="blurb">([\s\S]*?)<\/p>/.exec(c), 'a blurb')[1]),
-    picture: file(must(/class="art[\s\S]*?<img[^>]* src="([^"]+)"/.exec(c), 'a drawing')[1]), closed: file(must(/class="c-slice[\s\S]*?<img[^>]* src="([^"]+)"/.exec(c), 'a drawing')[1]) }]; })),
   // Every page by its file: its title, its main heading, and the parts of the site it carries.
   pages: (s) => Object.fromEntries(s.pages.map((f) => { const t = s.text(f); return [f, { title: unnamed(s, flat(/<title>([\s\S]*?)<\/title>/.exec(t)?.[1])), heading: flat(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(t)?.[1]), has: Object.entries({ menu: 'id="am-mini"', bar: 'class="am-band"', share: 'id="share-panel"', appendix: 'data-apx2-part', more: 'class="cr-load"' }).filter(([, x]) => t.includes(x)).map(([k]) => k).join(' ') }]; })),
   pictures: (s) => Object.fromEntries(set(s.text('stillpoint/data.js'), 'GALLERY').map((w) => [w.id, { title: flat(w.title), artist: flat(w.artist), file: w.src, note: flat(w.note) }])),
@@ -66,15 +62,11 @@ const READ = {
   light: (s) => { const t = s.text(PAGE.light), scars = set(t, 'SCARS'); return Object.fromEntries(set(t, 'PLACEMENTS').map((p, i) => [i, { title: flat(p.title), body: start(p.body), source: flat(p.source), scar: start(scars[i] || '') }])); },
   things: (s) => Object.fromEntries(set(s.text(PAGE.light), 'NAMES').map((n, i) => [i, n])),
   marker: (s) => Object.fromEntries(Object.entries(set(s.text(PAGE.light), 'MARKNOTES')).map(([k, m]) => [k, { title: flat(m.title), body: start(m.body) }])),
-  grammar: (s) => Object.fromEntries(set(s.text(PAGE.grammar), 'LINES').map((l, i) => [i, { before: l.before.map((x) => x.t).join(' '), lifted: l.before.find((x) => x.subj).t, after: l.after.map((x) => x.t).join(' '), note: flat(l.cap) }])),
   sentences: (s) => Object.fromEntries(all(noData(s.text(PAGE.reports)), /<li class="card" data-truth="(\w+)">([\s\S]*?)<\/li>/g).map((m, i) => [i + 1, { writer: m[1], words: start(/class="said">([\s\S]*?)<\/p>/.exec(m[2])[1]), back: start(/class="backsaid">([\s\S]*?)<\/p>/.exec(m[2])[1]), verdict: flat(/class="verdict">([\s\S]*?)<\/p>/.exec(m[2])[1]), source: flat(/class="src">([\s\S]*?)<\/p>/.exec(m[2])[1]) }])),
-  mirror: (s) => Object.fromEntries(all(s.text(PAGE.mirror), /<div class="panel" data-step data-dwell="(\d+)">\s*<p class="line">([\s\S]*?)<\/p>/g).map((m, i) => [i + 1, { words: flat(m[2]), wait: +m[1] }])),
-  gaps: (s) => Object.fromEntries(all(s.text(PAGE.movie), /capA: "([^"]+)",\s*capB: "([^"]+)"/g).map((m, i) => [i + 1, { open: flat(m[1]), closed: flat(m[2]) }])),
   models: (s) => Object.fromEntries(JSON.parse(must(/id="data-wk-share">([\s\S]*?)<\/script>/.exec(s.text(PAGE.truck)), 'the list of models')[1]).models.map((m) => [m.name, { full: m.full, maker: m.org, date: m.date, weights: m.p, tokens: m.t, moe: m.moe }])),
   // A Likely Story: Pangram's five scores, the four sentences, the moves of the game.
   scores: (s) => Object.fromEntries(all(noData(s.text(PAGE.story)), /data-row data-?[^>]*data-say="([^"]+)"[\s\S]*?class="dial"[^>]*data-ai="([\d.]+)" data-hu="([\d.]+)" data-word="(\w+)"/g).map((m, i) => [i + 1, { machine: +m[2], human: +m[3], word: m[4], says: flat(m[1]) }])),
-  twain: (s) => { const t = s.text(PAGE.story), first = +must(/isTwain=\(i<(\d)\)/.exec(t), "Twain's sentences")[1]; return Object.fromEntries(all(block(t, 'twain', '</p>'), /class="sent" data-i="(\d)">([^<]+)</g).map((m) => [m[1], { writer: +m[1] < first ? 'Mark Twain' : 'an AI model', words: start(m[2]) }])); },
-  moves: (s) => Object.fromEntries(all(block(s.text(PAGE.story), 'cat-and-mouse', '</figure>'), /<div class="ev[^"]*"[^>]*data-k="(\d)"[^>]*>([\s\S]*?)<\/div>/g).map((m) => { const side = /data-side="(\w+)"/.exec(m[0])[1]; return [+m[1] + 1, { side: side === 'up' ? 'Detectors' : 'Humanizers', words: start(m[2]) }]; })),
+  twain: (s) => { const t = s.text(PAGE.story), first = +must(/isTwain=\(i<(\d)\)/.exec(t), "Twain's sentences")[1]; return Object.fromEntries(all(block(t, 'twain', '</p>'), /class="sent" data-i="(\d)">/g).map((m) => [m[1], +m[1] < first ? 'Mark Twain' : 'an AI model'])); },
 };
 export function factsOf(site) {
   const f = {};
@@ -83,14 +75,3 @@ export function factsOf(site) {
   f.counts.minds = all(block(site.text(PAGE.still), 'who-names', '</'+'p>'), /<span(?: [^>]*)?>[^<]+<\/span>/g).length;
   return f;
 }
-
-// How a fact of the site stands to the reviewed one: 'same', 'edited' (a longer text with most of its words kept, such as a
-// mended typing mistake) or 'other'.
-export function compare(was, is) {
-  if (was === is || JSON.stringify(was) === JSON.stringify(is)) return 'same';
-  if (typeof was !== 'string' || typeof is !== 'string' || was.length < 40 || is.length < 40) return 'other';
-  const w = (x) => new Set(x.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []), a = w(was), b = w(is), both = [...a].filter((x) => b.has(x)).length;
-  return both / Math.max(a.size, b.size) >= .6 ? 'edited' : 'other';
-}
-export const linkOf = (href, from) => inside(href, from)?.file;
-export { tags };

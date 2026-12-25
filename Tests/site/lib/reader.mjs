@@ -17,7 +17,7 @@ const COUNTER = /^(gc\.zgo\.at|[\w-]+\.goatcounter\.com)$/;       // the visit c
 
 export class Reader {
   constructor(run, job) {
-    Object.assign(this, run, job);          // site, base, browser, engine, out, report / test, page (a file name), width
+    Object.assign(this, run, job); this.run = run; this.job = job;          // site, old, base, browser, engine, out, walks, report / test, page (a file name), width
     this.phone = this.width < 600;
     this.touch = this.phone && this.engine !== 'firefox';        // Playwright has no phone mode for Firefox
     this.asked = []; this.trouble = []; this.outside = []; this.shots = 0;
@@ -125,9 +125,12 @@ export class Reader {
   // Two texts are the same but for spaces and the shape of the quote marks.
   same(a, b) { const f = (x) => String(x ?? '').normalize('NFKC').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\s\u00a0\u00ad\u200b\u2011\u2014-]+/g, '').toLowerCase(); return f(a) === f(b); }
   starts(a, b) { const f = (x) => String(x ?? '').normalize('NFKC').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\s\u00a0\u00ad\u200b\u2011\u2014-]+/g, '').toLowerCase(); return f(b).length > 0 && f(a).startsWith(f(b)); }
+  // What is other for a reader than on the site as it was: news, and no fault.
+  change(says) { this.report.changes.push({ page: this.page, width: this.width, engine: this.engine, says }); }
+  // The same reader at another copy of the site.
+  twin(site, base) { return new Reader({ ...this.run, site, base, report: { did: {}, faults: [], notes: [], changes: [] } }, this.job); }
   did(id = this.test.id, n = 1) { this.report.did[id] = (this.report.did[id] || 0) + n; }
   note(says, id = this.test.id) { this.report.notes.push({ id, page: this.page, says }); }
-  ask(says) { this.report.questions.push({ id: this.test.id, page: this.page, says }); }
 
   // Waits until something is true on the page. Returns whether it came true.
   async until(what, arg, ms = 5000) { return this.p.waitForFunction(what, arg, { timeout: ms * PATIENCE, polling: 60 }).then(() => true, () => false); }

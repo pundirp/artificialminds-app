@@ -53,6 +53,19 @@
     return l.join(', ');
   };
 
+  // Every piece of text that has shown so far, whatever brought it out, and at the end those of the page that never did. A drawing's
+  // spare set of letters, words for a screen reader alone and one point high boxes are no part of it.
+  const SPARED = '#am-mini,#site-menu,#site-menu-all,#share-panel,.sp-endmail,.skip,.nojs,.scroll-note,.scroll-cue';      // walked on three pages, for a reader without scripts, or judged with the layout
+  const met = new Set(), letters = (x) => x.replace(/[\s\u00a0\u00ad\u200b]+/g, '');
+  const unmet = (list) => {
+    const had = new Set(list), out = new Map(), walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n; (n = walk.nextNode());) {
+      const e = n.parentElement, w = letters(n.data); if (w.length < 4 || had.has(w) || met.has(w) || e.closest('script,style,noscript,template,option,title,desc,metadata,defs,symbol,mask,clipPath,' + SPARED)) continue;
+      const top = e.closest('p,li,h1,h2,h3,h4,figcaption,td,th,dd,dt,blockquote,button,a,text,label') || e, k = place(top), o = out.get(top) || { where: k, words: '', letters: 0, prose: top.matches('p,li,h1,h2,h3,h4,dd,dt,blockquote') && !top.closest('figure,svg,aside,button,nav') }; o.words += n.data; o.letters += w.length; out.set(top, o);
+    }
+    return [...out.values()].map((o) => ({ ...o, words: own(o.words) }));
+  };
+
   // The page as lines. Each: [place, kind, words, look]. Kinds: text, picture, control, drawing, shape, set (what a script set), canvas.
   const see = () => {
     const out = [], shapes = [];
@@ -66,7 +79,7 @@
         if (SKIP.test(tag(e).toLowerCase())) return;
         const s = getComputedStyle(e); if (s.display === 'none' || +s.opacity < .04) return;
         const hidden = s.visibility !== 'visible';
-        if (tag(e) === 'text') { if (!hidden) { const t = own(e.textContent); if (t) add(e, 'text', short(t), colour(s.fill) + (+s.fontWeight >= 600 ? ' bold' : '')); } return; }
+        if (tag(e) === 'text') { if (!hidden) { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); for (let n; (n = w.nextNode());) met.add(letters(n.data)); const t = own(e.textContent); if (t) add(e, 'text', short(t), colour(s.fill) + (+s.fontWeight >= 600 ? ' bold' : '')); } return; }
         const at = ['transform', 'd', 'points', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'width', 'height', 'stroke-dasharray', 'stroke-dashoffset', 'offset', 'href'].map((n) => { const v = e.getAttribute(n); return v === null || v === '' || e === root ? '' : `${n} ${n === 'href' ? file(v) : long(v)}`; }).filter(Boolean).join('; ');
         const paint = [colour(s.fill) === '#000000' ? '' : colour(s.fill), s.stroke !== 'none' ? 'line ' + colour(s.stroke) + ' ' + Math.round(parseFloat(s.strokeWidth) * 10) / 10 : '', +s.opacity < .97 ? 'pale ' + (+s.opacity).toFixed(1) : '', e.style && e.style.transform ? neat(e.style.transform) : ''].filter(Boolean).join(' ');
         const label = e.getAttribute('data-st') || e.getAttribute('aria-label') || e.id || Object.values(e.dataset || {})[0] || e.querySelector(':scope > title')?.textContent || up;
@@ -102,7 +115,7 @@
       const link = t === 'a' && seen && (e.hasAttribute('href'));
       const from = line.words.length;
       for (const c of e.childNodes) {
-        if (c.nodeType === 3) { if (seen && c.data.trim()) { line.words.push(c.data); const k = look(e, s); if (k) line.looks.add(k); } else if (/\s/.test(c.data)) line.words.push(' '); }
+        if (c.nodeType === 3) { if (seen && c.data.trim()) { met.add(letters(c.data)); line.words.push(c.data); const k = look(e, s); if (k) line.looks.add(k); } else if (/\s/.test(c.data)) line.words.push(' '); }
         else if (c.nodeType === 1) walk(c, line);
       }
       if (x?.after && seen) { const w = pseudo(e, 'after'); if (w) line.words.push(' ' + w); }
@@ -188,7 +201,10 @@
     const open = [...document.querySelectorAll('[popover]:popover-open,dialog[open],[aria-modal=true]')].find(visible);
     const o = { title, h1: head };
     if (open) o.opens = short(open.innerText, 90);
-    if (e && visible(e)) { const r = e.getBoundingClientRect(); o.heading = heading(0, e); o.words = short(e.innerText || e.textContent || e.nextElementSibling?.innerText || '', 70); if (r.top > innerHeight - 20 || r.bottom < 0) o.away = true; }
+    // A part of the appendix stands behind a row that opens it. The reader comes out at the row: what counts is that it is open, and which.
+    const part = /^apx2-/.test(name) ? name : e && e.dataset?.apx2Part ? 'apx2-' + e.dataset.apx2Part : '', row = part && document.getElementById(part);
+    if (row && visible(row)) { const x = row.querySelector('[aria-expanded]')?.getAttribute('aria-expanded') === 'true'; let n = row.nextElementSibling; while (n && !visible(n)) n = n.nextElementSibling; o.heading = `appendix ${own(row.innerText)}`; if (x && n) o.words = short(n.innerText || '', 70); if (!x) o.shut = true; const r = row.getBoundingClientRect(); if (r.top > innerHeight - 20 || r.bottom < 0) o.away = true; }
+    else if (e && visible(e)) { const r = e.getBoundingClientRect(); o.heading = heading(0, e); o.words = short(e.innerText || e.textContent || e.nextElementSibling?.innerText || '', 70); if (r.top > innerHeight - 20 || r.bottom < 0) o.away = true; }
     else { o.heading = scrollY > 40 ? heading(innerHeight * .4) : 'the top of the page'; if (name) o.lost = true; }
     return o;
   };
@@ -197,5 +213,28 @@
   const grey = (c) => { try { const k = document.createElement('canvas'); k.width = k.height = 8; const g = k.getContext('2d', { willReadFrequently: true }); g.fillStyle = '#fff'; g.fillRect(0, 0, 8, 8); g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, 8, 8); const d = g.getImageData(0, 0, 8, 8).data; let s = ''; for (let i = 0; i < d.length; i += 4) s += Math.round((d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11) / 17).toString(16); return s; } catch { return 'cannot be read'; } };
   const canvases = () => [...document.querySelectorAll('canvas')].filter(visible).map((c) => [place(c), grey(c)]);
   const overlays = () => [...document.querySelectorAll('[popover],dialog,[aria-modal=true],[role=dialog]')].filter(visible);
-  window.siteEyes = { named, overlays, see, controls: () => controls().map(describe), describe: (n) => { const e = find(n); return e && describe(e); }, find, spot, landing, canvases, visible, short, own, hash, words, place };
+  // A box that lies over the page is whole: inside the window or able to scroll, its pictures there, no word cut or run out.
+  const fits = () => {
+    const root = overlays().at(-1); if (!root) return null;
+    const bad = [], range = document.createRange(), walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), W = innerWidth, cut = (n, by) => bad.push(`"${own(n.data).slice(0, 50)}" is cut or runs out by ${Math.round(by)} points`);
+    const slides = (e, way) => { for (let p = e; p && p !== document.body; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p)['overflow' + way])) return true; return false; };
+    for (let n; (n = walk.nextNode()) && bad.length < 3;) {
+      const e = n.parentElement; if (!n.data.trim() || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || e.closest('script,style,svg')) continue;
+      const s = getComputedStyle(e); if (/rect\(0|inset\(50/.test(s.clip + s.clipPath) || e.offsetWidth <= 2 && s.display !== 'inline') continue;
+      range.selectNodeContents(n);
+      for (const r of range.getClientRects()) {
+        if (r.width < 2) continue;
+        let by = Math.max(r.right - W, -r.left), scrolls = false;
+        for (let p = e; p && root.contains(p); p = p.parentElement) { const q = getComputedStyle(p), c = p.getBoundingClientRect(); if (q.display === 'inline') continue; if (/auto|scroll/.test(q.overflowX) && p.scrollWidth > p.clientWidth + 1) scrolls = true; if (!scrolls && q.overflowX !== 'visible' && q.textOverflow !== 'ellipsis') by = Math.max(by, r.right - c.right, c.left - r.left); }
+        if (by > 2 && !scrolls) { cut(n, by); break; }
+      }
+      if (s.whiteSpace === 'nowrap' && s.overflowX === 'hidden' && s.textOverflow !== 'ellipsis' && e.scrollWidth > e.clientWidth + 2) cut(n, e.scrollWidth - e.clientWidth);
+    }
+    const box = [root, ...root.querySelectorAll('*')].find((e) => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return r.width > 40 && r.height > 40 && (s.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(s.borderTopWidth) > 0); }) || root, r = box.getBoundingClientRect();
+    if (r.left < -1 || r.right > W + 1) bad.push('it stands partly beside the window');
+    if ((r.top < -1 || r.bottom > innerHeight + 2) && !slides(box, 'Y') && ![...box.querySelectorAll('*')].some((e) => /auto|scroll/.test(getComputedStyle(e).overflowY))) bad.push('its end cannot be reached');
+    for (const i of root.querySelectorAll('img')) if (visible(i) && i.complete && !i.naturalWidth && (i.currentSrc || i.src)) bad.push(`its picture ${file(i.currentSrc || i.src)} does not show`);
+    return { box: place(root), bad };
+  };
+  window.siteEyes = { met: () => [...met], unmet, fits, named, overlays, see, controls: () => controls().map(describe), describe: (n) => { const e = find(n); return e && describe(e); }, find, spot, landing, canvases, visible, short, own, hash, words, place };
 })();

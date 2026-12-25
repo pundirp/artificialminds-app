@@ -1,4 +1,5 @@
 // The site as files on disk: its pages, what each names, and a small server that gives them out as GitHub Pages does.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -31,6 +32,27 @@ export const unescape = (s) => s.replace(/&#(\d+);/g, (_, n) => String.fromCodeP
   .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, '\u00a0').replace(/&rsquo;/g, '\u2019').replace(/&lsquo;/g, '\u2018').replace(/&ldquo;/g, '\u201c').replace(/&rdquo;/g, '\u201d')
   .replace(/&middot;/g, '\u00b7').replace(/&ndash;/g, '\u2013').replace(/&([a-zA-Z])(acute|grave|uml|circ|tilde|cedil|ring|caron);/g, (_, l, m) => (l + MARK[m]).normalize('NFC')).replace(/&(times|thinsp|ensp|emsp|hellip|bull|rarr|larr|minus|deg|shy|zwj|zwnj);/g, (_, n) => SIGN[n])
   .replace(/&amp;/g, '&');
+
+// Everything of the site that a page uses: its scripts, styles, data and pictures, and what those name in their turn. `sign` is a
+// sum of it all: a page whose sign is the same is the same page for a reader. `bare` leaves out what a script of the site stamps
+// into every page (the menu, the print view), so that a new menu is told from a new page.
+const STAMPED = /<!-- (site-menu|print-view|continue-reading|focus ring guard|article-end css|article-end js) (?:begin|start)\b[\s\S]*?-->[\s\S]*?<!-- \1 end\b[\s\S]*?-->/g;
+const NAME = /[^\s"'`()<>,=\\]+\.(?:css|js|json|webp|avif|jpe?g|png|svg|gif|ico|woff2|mp4)\b/gi, DAILY = /^(stats\/data|search-index)\.json$/;
+export function uses(site, page) {
+  const cache = (site.uses ||= { tails: null, named: new Map() });
+  if (!cache.tails) { cache.tails = new Map(); for (const f of site.files) { const k = f.split('/').pop(); cache.tails.set(k, [...(cache.tails.get(k) || []), f]); } }
+  const named = (f) => {
+    if (!cache.named.has(f)) cache.named.set(f, [...new Set((site.text(f).replace(/data:[\w/+.;-]+,[^"')\s]*/g, '').match(NAME) || []).flatMap((x) => { let n = x; try { n = decodeURI(x); } catch { /* as it stands */ } const l = cache.tails.get(n.split('/').pop()) || [], two = n.split('/').slice(-2).join('/'), near = l.filter((y) => y.endsWith('/' + two)); return near.length ? near : l; }))]);
+    return cache.named.get(f);
+  };
+  const all = new Set([page]); for (const f of all) if (/\.(html|css|js|json)$/.test(f) && (f === page || !f.endsWith('.html'))) for (const x of named(f)) if (!DAILY.test(x)) all.add(x);
+  return [...all].sort();
+}
+export function signOf(site, page, bare = false) {
+  const sums = (site.sums ||= new Map()), h = createHash('sha256');
+  for (const f of uses(site, page)) { if (f === page) { h.update(bare ? site.text(f).replace(STAMPED, '') : site.text(f)); continue; } if (!sums.has(f)) sums.set(f, createHash('sha256').update(fs.readFileSync(path.join(site.root, f))).digest('hex')); h.update(f).update(sums.get(f)); }
+  return h.digest('hex').slice(0, 20);
+}
 
 // A page's source in parts: its markup without scripts, styles and comments, and those three apart.
 export function parts(source) {
