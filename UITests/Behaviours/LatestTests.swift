@@ -6,26 +6,20 @@ final class LatestTests: FingerCase {
     func testEveryPieceStandsUnderItsMonth() {
         launch()
         goTo("Latest")
-        let months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
-        var order: [String] = [], quiet = false, over = false
-        let end = Date().addingTimeInterval(110)
-        while !over, Date() < end {
-            let room = readable, before = order.count
-            for i in everything().filter({ $0.inList && $0.frame.height > 1 && room.intersects($0.frame) }).sorted(by: { ($0.frame.minY, $0.frame.minX) < ($1.frame.minY, $1.frame.minX) }) {
-                let month = i.type == .staticText && months.contains { i.label.lowercased().hasPrefix($0.lowercased() + " 20") }
-                let said = month ? "month " + i.label.capitalized : i.id.hasPrefix("latest-") ? "piece " + i.id : ""
-                if !said.isEmpty, !order.contains(said) { order.append(said) }
-            }
-            over = quiet && order.count == before        // twice nothing new: this is the end
-            quiet = order.count == before
-            drag(-0.4 * room.height)
+        let months = ["December", "November", "October", "September", "August", "July", "June", "May"].map { ($0 + " 2026").lowercased() }
+        // The list makes all its rows at once, so one look has them in their order, also those further down.
+        let order = everything().filter { $0.inList && $0.frame.height > 1 }.sorted { ($0.frame.minY, $0.frame.minX) < ($1.frame.minY, $1.frame.minX) }.compactMap { i -> String? in
+            let low = i.label.lowercased()
+            return i.type == .staticText && low.range(of: "^[a-z]+ 20[0-9]{2}$", options: .regularExpression) != nil ? "month " + low : i.id.hasPrefix("latest-") ? "piece " + i.id : nil
         }
         say("\(order)")
         for id in Essay.all.map(\.id) + ["1"] { XCTAssertTrue(order.contains("piece latest-" + id), "Latest lists piece \(id)") }
-        XCTAssertGreaterThanOrEqual(order.filter { $0.hasPrefix("month ") }.count, 8, "the months")
+        for month in months { XCTAssertTrue(order.contains("month " + month), "Latest has the heading \(month)") }
         for (k, what) in order.enumerated() where what.hasPrefix("month ") {
             XCTAssertTrue(k + 1 < order.count && order[k + 1].hasPrefix("piece "), "\(what) has a piece under it")
         }
+        let first = app.buttons["latest-1"].firstMatch
+        XCTAssertGreaterThan(look(bring(first, "the oldest piece, at the list's end")).ink, 0.01, "and it is drawn there")
         guard isPad else { return say("a phone has rows, as wide as the screen") }
         let alone = app.buttons["latest-" + Essay.canon.id].firstMatch
         bring(alone, "\(Essay.canon.title), alone in its month")

@@ -64,9 +64,10 @@ final class ExperimentsTests: FingerCase {
             }
             goes(app.readerLogo, "the experiment, after \(way)")
             appears(row, "the card of the experiment, back by \(way)")
-            let f = atRest(row), room = readable
+            let room = readable
+            until("back by \(way): the card's title is clear of the bar, it stands at \(row.frame)", within: 5) { row.frame.minY >= room.minY - 3 }
+            let f = atRest(row)
             say("back by \(way): the card at \(f) in \(room)")
-            XCTAssertGreaterThanOrEqual(f.minY, room.minY - 3, "back by \(way): the card's title is clear of the bar")
             XCTAssertGreaterThanOrEqual(f.intersection(window).height, min(f.height - 3, window.height * 0.4), "back by \(way): the card is in sight")
         }
     }

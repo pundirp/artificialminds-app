@@ -3,7 +3,7 @@
     { "id": "test-build-counts-nothing",
       "says": "A test build counts no visit and opens nothing on the live site.",
       "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/VisitCountTests/testATestBuildSendsNothing", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/VisitCountTests/testATestBuildSendsNothing", "places": ["iPhone SE", "iPad Pro 13-inch"], "pictures": false} ] },
     { "id": "one-page-one-count",
       "says": "With counting on, one opening is one count, and a jump or Back is none.",
       "tests": [

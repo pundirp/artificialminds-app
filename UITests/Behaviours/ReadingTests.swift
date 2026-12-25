@@ -221,7 +221,7 @@ final class ReadingTests: FingerCase {
         sleep(1)
         XCTAssertFalse(menuIsUp, "the hidden Menu button takes no tap")
         barStands(false, "after a tap where it was")
-        drag(40, speed: 300)
+        drag(40, from: CGPoint(x: pagePart.midX, y: window.midY), speed: 300)
         barStands(true, "after a small pull")
         XCTAssertEqual(app.readerLogo.frame, logo, "the bar is where it was")
         let back = pageSays()
@@ -324,7 +324,10 @@ final class ReadingTests: FingerCase {
             let cover = XCUIScreen.main.screenshot().image
             launch(page: essay.path)
             sleep(1)
-            let page = XCUIScreen.main.screenshot().image, room = pagePart
+            let title = pageItems().filter { $0.type == .staticText && $0.label.count > 3 }.prefix(10).first { essay.title.contains($0.label) || $0.label.contains(essay.title) }
+            guard let title else { return XCTFail("\(essay.title): no title on the page") }
+            // The cover ends with the title. What stands under it on the page has no cover.
+            let page = XCUIScreen.main.screenshot().image, all = pagePart, room = CGRect(x: all.minX, y: all.minY, width: all.width, height: title.frame.maxY - all.minY)
             // Shares of cells of 12 points: a drawing that is missing, or a word on another line, changes many of them.
             let a = cells(room, of: cover), b = cells(room, of: page), drawn = zip(a, b).filter { max($0, $1) > 0.02 }
             let differ = Double(drawn.filter { abs($0 - $1) > 0.08 }.count) / Double(max(1, drawn.count))

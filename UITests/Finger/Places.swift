@@ -299,10 +299,10 @@ extension FingerCase {
 
     /// The part of the screen that Search's list has: under its field, over the keyboard.
     var searchList: CGRect {
-        let field = inFront(app.textFields.matching(identifier: "search-field")).frame, keys = app.keyboards.firstMatch
+        let field = inFront(app.textFields.matching(identifier: "search-field")).frame
         let list = app.scrollViews.containing(NSPredicate(format: "identifier IN {'search-group', 'search-row', 'search-section'}")).firstMatch
         let f = list.exists ? list.frame.intersection(window) : window, top = max(f.minY, field.maxY)
-        return CGRect(x: f.minX, y: top, width: f.width, height: max(1, (keys.exists ? min(keys.frame.minY, f.maxY) : f.maxY) - top))
+        return CGRect(x: f.minX, y: top, width: f.width, height: max(1, min(keyboardTop ?? .infinity, f.maxY) - top))
     }
 
     /// The rows of a search by their kind: "search-group" is an article, "search-section" a part of one, "search-row" a sentence.

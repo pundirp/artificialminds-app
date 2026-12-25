@@ -282,12 +282,13 @@ extension FingerCase {
     /// The strip at the screen's foot, in points: the home indicator lies there on an iPad, and the system listens in it.
     static let footStrip: CGFloat = 20
 
-    /// The top of the keyboard, when one stands on the screen.
-    private var keyboardTop: CGFloat? {
+    /// The top of the keyboard, when one stands on the screen. The tool gives the place of its keys: the panel they stand on begins
+    /// 17 points higher on a phone, and on an iPad it has a row of tools over them, 49 points high.
+    var keyboardTop: CGFloat? {
         let keys = app.keyboards.firstMatch
         guard keys.exists else { return nil }
         let f = keys.frame.intersection(window)
-        return f.height > 60 ? f.minY : nil
+        return f.height > 60 ? f.minY - (isPad ? 50 : 18) : nil
     }
 
     /// What a reader has of a part of the screen: nothing under the keyboard, and nothing in the strip at the screen's foot.
@@ -328,6 +329,8 @@ extension FingerCase {
         let near = all.filter { (x: Seen) -> Bool in
             guard Self.kinds[x.type] != nil, x.frame.intersects(place) else { return false }
             if x.inPage, [.staticText, .image, .other].contains(x.type) { return false }                 // a page's words and pictures cover nothing
+            // The system's own frame round a whole screen calls itself a bar. A bar that covers is a strip.
+            if [.toolbar, .navigationBar, .tabBar].contains(x.type), x.frame.height > window.height / 2 { return false }
             // A surface with a name and no kind counts when it lies over a part of the thing and stands outside its list, such as
             // a strip at the side. What holds the whole screen lies around everything. One without a name shows in the picture.
             if x.type == .other, (x.label + x.id).isEmpty || x.frame.contains(f) || (x.inList && own.inList) { return false }
