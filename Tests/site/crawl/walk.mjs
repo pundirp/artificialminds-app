@@ -229,7 +229,7 @@ export class Walk {
       if (Date.now() > limit) { this.rules.push({ what: 'the walk', says: 'the page has more to press than there is time for: the walk was not over' }); break; }
       const list = await this.controls(), fresh = list.filter((c) => !this.done.has(c.name) && !this.skipped(c.name)), at = fresh.filter((c) => !this.blocked?.has(c.name));
       // What lies on top comes first, and in it the way out comes last.
-      const top = at.length > 1 ? await this.in((l) => l.filter((n) => { const e = siteEyes.find(n); return e && !!e.closest('[popover],dialog,[aria-modal=true],[role=dialog]'); }), at.map((c) => c.n)) : [];
+      const top = at.length > 1 ? await this.in((l) => { for (const o of siteEyes.overlays().reverse()) { const own = l.filter((n) => { const e = siteEyes.find(n); return e && o.contains(e); }); if (own.length) return own; } return []; }, at.map((c) => c.n)) : [];
       const pool = top.length ? at.filter((c) => top.includes(c.n)) : at, want = at.find((c) => c.name === this.wanted), c = want || pool.find((c) => !LAST.test(c.words)) || pool[0]; this.wanted = null;
       // A panel that covers the page has nothing new in it: its keys are tried once, and it is put away.
       const over = c && !top.length && c !== want ? await this.in((n) => { const o = siteEyes.overlays().at(-1); return o && siteEyes.spot(n).over ? siteEyes.place(o) : ''; }, c.n) : '';
