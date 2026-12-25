@@ -120,8 +120,11 @@ extension FingerCase {
 
     /// Taps several things one right after the other, each where it stands at that moment, with no wait for it to rest.
     func tapInARow(_ all: [XCUIElement]) {
+        // The list still moves from the last tap, so the finger keeps clear of the bars at its ends.
+        let room = readable.insetBy(dx: 0, dy: 16)
         for e in all where isInReach(e) {
-            let f = e.frame
+            let f = e.frame.intersection(room)
+            guard !f.isNull, f.height > 20 else { continue }
             tap(at: CGPoint(x: f.midX, y: f.midY))
             usleep(250_000)
         }
