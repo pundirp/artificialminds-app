@@ -215,9 +215,8 @@ def find_in(root, paths, pattern, what):
 
 
 def home_folder(root):
-    # In parts, so that this file does not hold what it looks for.
     paths = ["tools/test.py", "tools/ready.py", "tools/plant.py"] + [p for f in ("Tests", SCREEN_TESTS, FINGER) for p in files_under(root, f) if p.endswith((*CODE, ".md", ".json", ".txt"))]
-    yield from find_in(root, [*paths, *workflows(root)], "/" + r"Users/(?!runner\b)\w|/" + r"home/(?!runner\b)\w", "a path of a home folder")
+    yield from find_in(root, [*paths, *workflows(root)], r"(?<![\w.])/(Users|home)/(?!runner\b)\w", "a path of a home folder")
 
 
 def no_network(root):

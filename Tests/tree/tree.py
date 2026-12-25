@@ -79,8 +79,13 @@ def rows(tree, level):
     gate's screen tests belong to the full run too."""
     out = [{**c, "name": c["says"]} for c in tree["checks"] if c["level"] == level]
     for b in behaviours(tree):
-        mine = [t for t in b["tests"] if t["kind"] == "screen" and (t["level"] == level or (level, t["level"]) == ("full", "gate"))]
-        out += [{**t, "id": b["id"] + (f" ({t['level']})" if len(mine) > 1 else ""), "name": b["says"], "test": "/".join(t["test"].split("/")[-2:])} for t in mine]
+        mine = {}
+        for t in b["tests"]:
+            if t["kind"] == "screen" and (t["level"] == level or (level, t["level"]) == ("full", "gate")):
+                name = "/".join(t["test"].split("/")[-2:])
+                places = mine[name]["places"] if name in mine else []             # one test, with more places in the full run
+                mine[name] = {**t, "test": name, "name": b["says"], "places": list(dict.fromkeys(places + t["places"]))}
+        out += [{**t, "id": b["id"] + (f" ({t['level']})" if len(mine) > 1 else "")} for t in mine.values()]
     return out
 
 
@@ -125,7 +130,7 @@ def faults(root, tree=None):
     for a in tree["areas"]:
         if a["product"] != a["file"].split("/")[2]:
             out.append(f"{a['file']}: its product is {a['product']}")
-    named = collections.defaultdict(list)
+    named = collections.defaultdict(set)
     for b in all_of:
         if not b["tests"] and not str(b.get("why_none", "")).strip():
             out.append(f"{b['id']}: it has no test and no why_none")
@@ -133,11 +138,11 @@ def faults(root, tree=None):
             if n > 1:
                 out.append(f"{b['id']}: {n} tests at the level {level}. A behaviour has one at each level: make that one stronger")
         for t in b["tests"]:
-            named[t["test"]].append(b["id"])
+            named[t["test"]].add(b["id"])
             out += [f"{b['id']}: {x}" for x in test_faults(root, t, screens, units, classes, run_here)]
             if t["level"] == "gate" and b["id"] not in gate:
                 out.append(f"{b['id']}: it has a test in the gate and is not in GATE.txt")
-    out += [f"{t}: it hangs under {' and '.join(ids)}. A test belongs to one behaviour" for t, ids in named.items() if len(ids) > 1]
+    out += [f"{t}: it hangs under {' and '.join(sorted(ids))}. A test belongs to one behaviour" for t, ids in named.items() if len(ids) > 1]
 
     has = {b["id"] for b in all_of if any(t["level"] == "gate" for t in b["tests"])}
     out += [f"{i}: it is in GATE.txt and has no test in the gate" for i in gate if i not in has]
@@ -158,7 +163,7 @@ def faults(root, tree=None):
             folders[:] = [d for d in folders if d not in ("node_modules", "__pycache__", ".build")]
             for f in files:
                 p = os.path.relpath(os.path.join(base, f), root).replace(os.sep, "/")
-                if re.fullmatch(r"(check|test)([-_][\w-]+)?\.(py|js|mjs|cjs|sh)", f) and p not in run_here | set(named) | {"tools/test.py"} and not (f.startswith("test_") and os.path.dirname(p) in run_here):
+                if re.fullmatch(r"(check|test)([-_][\w-]+)?\.(py|js|mjs|cjs|sh)", f) and p not in run_here | set(named) and f != "test.py" and not (f.startswith("test_") and os.path.dirname(p) in run_here):
                     out.append(f"{p}: this test has no line in Tests/tree")
     unit_rows = [c for c in tree["checks"] if c["kind"] == "unit"]
     for c in sorted(classes):

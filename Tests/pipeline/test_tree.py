@@ -99,6 +99,9 @@ class Tree(unittest.TestCase):
         whole = tree.load(self.root)
         self.assertEqual([(r["id"], r["test"]) for r in tree.rows(whole, "gate")], [("one", "ATests/testOne")])
         self.assertEqual([r["id"] for r in tree.rows(whole, "full")], ["one (gate)", "one (full)"])
+        self.faults(behaviour("one", test("gate"), test(places=["iPhone SE", "iPad mini"])), self.TWO, gate="one\n")      # one test, more places
+        self.assertEqual([(r["id"], r["places"]) for r in tree.rows(tree.load(self.root), "full")], [("one", ["iPhone SE", "iPad mini"]), ("two", ["iPhone SE"])])
+        self.assertEqual(tree.faults(self.root), [])
         self.assertEqual(tree.short("iPad mini, turned"), "mini-turned")
         self.assertEqual([r["id"] for r in tree.rows(whole, "quick")], ["unit", "check"])
 
