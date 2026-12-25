@@ -276,6 +276,9 @@ extension FingerCase {
         tap(inFront(buttons("Search")), "the Search button", file: file, line: line)
         let field = app.textFields["search-field"].firstMatch
         appears(field, "the search field", file: file, line: line)
+        // The app keeps the last search.
+        let clear = inFront(buttons("Clear"))
+        if isThere(clear, within: 0.5) { tap(clear, "Clear, over the last search", file: file, line: line) }
         typeWords(word, into: field, "the search field", file: file, line: line)
         return field
     }

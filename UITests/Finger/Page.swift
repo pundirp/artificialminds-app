@@ -70,7 +70,8 @@ extension FingerCase {
         let measure = try String(contentsOf: root.deletingLastPathComponent().appendingPathComponent("Tests/pages/lib/measure.js"), encoding: .utf8)
         return #"""
         (function () {
-          if (window.amCheck) return window.amCheck.said;
+          // Said anew every four seconds: the app's trace shows its newest lines alone, and a long page fills it.
+          if (window.amCheck) return window.amCheck.said.replace('{', '{"at":' + Math.floor(Date.now() / 4000) + ',');
           var P = window.amCheck = { said: '' }, faults = [], words = 0;
           function size(f) { if (window.__amReceive) window.__amReceive({ v: 1, type: 'text', factor: f }); else window.__amExperimentType(f); }
           function seen(s) { return Array.from(document.querySelectorAll(s)).filter(function (e) { return e.getClientRects().length > 0; }); }
@@ -84,6 +85,10 @@ extension FingerCase {
           }
           // As on Linux: every fold open, and once down the page, so that what waits for the reader is there.
           var folds = Array.from(document.querySelectorAll('details')).filter(function (d) { return !d.open; });
+          // The backs of cards that lie on their faces are not for the eye.
+          var backs = document.createElement('style');
+          backs.textContent = 'body:not(.revealed) .face.back { opacity: 0 !important; }';
+          document.head.append(backs);
           function open(yes) { folds.forEach(function (d) { d.open = yes; }); }
           setTimeout(function () {
             open(true);

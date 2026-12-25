@@ -186,13 +186,17 @@ final class ReadingTests: FingerCase {
         var ink: [String: Double] = [:]
         let end = Date().addingTimeInterval(70), room = readable
         while ink.count < names.count, Date() < end {
-            for d in pageItems() where names.contains(d.label) && room.contains(d.frame) && d.frame.height > 20 { ink[d.label] = max(ink[d.label] ?? 0, look(d.frame).ink) }
+            for d in pageItems() where names.contains(d.label) && room.contains(d.frame) && d.frame.height > 20 {
+                // The faintest has a third of its points inked, blank old paper up to 6 in 100. A drawing has three seconds to come, as a reader would give it.
+                _ = comes(within: 3) { look(d.frame).ink > 0.1 }
+                ink[d.label] = max(ink[d.label] ?? 0, look(d.frame).ink)
+            }
             drag(-0.5 * room.height)
             settledLook(pagePart, most: 2)
         }
         say("the drawings' ink: \(ink.mapValues { Int($0 * 100) })")
         XCTAssertGreaterThan(ink.count, 5, "drawings of the timeline stood on the screen")
-        XCTAssertEqual(ink.filter { $0.value < 0.02 }.keys.sorted(), [], "drawings that are not drawn")
+        XCTAssertEqual(ink.filter { $0.value < 0.1 }.keys.sorted(), [], "drawings that are not drawn")
     }
 
     // MARK: The bar
@@ -231,7 +235,9 @@ final class ReadingTests: FingerCase {
 
         for side in [UIDeviceOrientation.landscapeLeft, .portrait] {
             drag(-0.4 * readable.height)
-            barStands(false, "after reading on once more")
+            // Beside a low, wide page the bar covers no words, so there it stays.
+            let w = window, low = w.height < 760 && (440..<1000).contains(w.width)
+            barStands(low, low ? "on a phone on its side" : "after reading on once more")
             turn(side)
             barStands(true, "after a turn")
             XCTAssertGreaterThan(upright(pagePart.integral).ink, Self.blankInk, "the page is drawn after a turn")
@@ -324,7 +330,10 @@ final class ReadingTests: FingerCase {
             let cover = XCUIScreen.main.screenshot().image
             launch(page: essay.path)
             sleep(1)
-            let title = pageItems().filter { $0.type == .staticText && $0.label.count > 3 }.prefix(10).first { essay.title.contains($0.label) || $0.label.contains(essay.title) }
+            let title = pageItems().filter { $0.type == .staticText && $0.label.count > 3 }.prefix(10).first { seen in
+                let a = essay.title.lowercased(), b = seen.label.lowercased()
+                return a.contains(b) || b.contains(a)
+            }
             guard let title else { return XCTFail("\(essay.title): no title on the page") }
             // The cover ends with the title. What stands under it on the page has no cover.
             let page = XCUIScreen.main.screenshot().image, all = pagePart, room = CGRect(x: all.minX, y: all.minY, width: all.width, height: title.frame.maxY - all.minY)

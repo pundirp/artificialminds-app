@@ -83,7 +83,9 @@ extension FingerCase {
         let choice = system.buttons.matching(NSPredicate(format: "label == %@", answer)).firstMatch
         guard isThere(choice, within: seconds) else { return false }
         let f = atRest(choice)
-        tap(at: CGPoint(x: f.midX, y: f.midY))
+        // By the system's own button. A tap at a place in the app makes the tool answer the question first, always with Allow.
+        if f.isNull { return false }
+        choice.tap()
         goes(choice, "the system's question, after \(answer)")
         return true
     }
@@ -409,9 +411,9 @@ extension FingerCase {
         var f = bring(e, what, file: file, line: line), trail = [Int(f.minY)]
         let end = Date().addingTimeInterval(45), w = window, most = w.height * 0.5
         while Date() < end, abs(f.minY - height) > 30 {
-            let gap = f.minY - height, sign: CGFloat = gap < 0 ? -1 : 1
-            // About 15 points are lost before the page follows the finger.
-            let dy = abs(gap) < 130 ? sign * 170 : -sign * min(abs(gap) + 15, most)
+            let gap = f.minY - height, sign: CGFloat = gap < 0 ? -1 : 1, atItsEnd = trail.count > 1 && trail.suffix(2).first == trail.last
+            // About 15 points are lost before the page follows the finger. A short way goes past it first, unless the list ends there.
+            let dy = abs(gap) < 130 && !atItsEnd ? sign * 170 : -sign * min(abs(gap) + 15, most)
             drag(dy, from: CGPoint(x: w.maxX - 12, y: w.midY - dy / 2), speed: 400, hold: 0.5)
             f = atRest(e)
             trail.append(Int(f.minY))

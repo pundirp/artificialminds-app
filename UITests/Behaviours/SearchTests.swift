@@ -29,10 +29,15 @@ final class SearchTests: FingerCase {
     /// it did before.
     func testALookAtAResultLeavesNoPlaceInTheArticle() {
         launch()
+        // An essay counts as read after 20 seconds. Before any was, the strip offers whatever was opened last.
+        openEssay(.truck)
+        read(for: 24)
+        leaveTheReader()
+        goTo("Home")
         let strip = app.buttons["continue-reading"].firstMatch
         appears(strip, "the strip on Home")
         let offered = strip.label
-        XCTAssertFalse(offered.contains(Essay.attention.title), "the strip offers another essay: \(offered)")
+        XCTAssertTrue(offered.contains(Essay.truck.title), "the strip offers the essay just read: \(offered)")
         searchInFull(for: "shirt")
         let row = found("search-row", "one transformer predicts how a protein")
         bring(row, "the result near the end of \(Essay.attention.title)")
