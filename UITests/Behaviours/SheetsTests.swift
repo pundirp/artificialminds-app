@@ -82,7 +82,7 @@ final class SheetsTests: FingerCase {
             let panel = any("share-panel").frame
             for (edge, side) in [(CGRectEdge.minXEdge, "left"), (.maxXEdge, "right")] {
                 let strip = panel.insetBy(dx: -2, dy: 60).divided(atDistance: 4, from: edge).slice
-                XCTAssertGreaterThan(share(of: strip) { r, g, b in abs(r - 217) < 8 && abs(g - 208) < 8 && abs(b - 204) < 8 }, 0.12, "the hair line at the \(side) of Share's card")
+                XCTAssertGreaterThan(hairLine(in: strip), 0.12, "the hair line at the \(side) of Share's card")
             }
         }
         tap(any("share-close"), "Close in Share")
@@ -146,12 +146,17 @@ final class SheetsTests: FingerCase {
         return share(of: f.offsetBy(dx: -40, dy: 0).divided(atDistance: 30, from: .minXEdge).slice.insetBy(dx: 3, dy: 6)) { r, _, _ in r < 115 }
     }
 
+    /// The share of the cards' warm hair line, #d9d0cc, in a strip.
+    private func hairLine(in strip: CGRect) -> Double {
+        share(of: strip) { r, g, b in abs(r - 217) < 8 && abs(g - 208) < 8 && abs(b - 204) < 8 }
+    }
+
     /// The line over the field and the line under it are the cards' warm hair line, and nothing darker is there.
     private func border(_ field: XCUIElement, _ what: String) {
         let f = atRest(field)
         for (edge, side) in [(CGRectEdge.minYEdge, "over"), (.maxYEdge, "under")] {
             let strip = f.insetBy(dx: 0, dy: -2).divided(atDistance: 4, from: edge).slice
-            until("\(what): the hair line \(side) it", within: 3) { share(of: strip) { r, g, b in abs(r - 217) < 8 && abs(g - 208) < 8 && abs(b - 204) < 8 } > 0.12 }
+            until("\(what): the hair line \(side) it", within: 3) { hairLine(in: strip) > 0.12 }
             XCTAssertLessThan(share(of: strip) { r, _, _ in r < 190 }, 0.01, "\(what): nothing darker \(side) it")
         }
     }

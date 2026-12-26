@@ -4,3 +4,4 @@ ipad-fix | mac | new | iPad Pro 13-inch (M5) | SheetsTests/testTheFiveSheetsShar
 se-keep | mac | miss | iPhone SE (3rd generation) | ProbeTests/testKeepUnfinishedLarge ProbeTests/testLinkCopiedPictures
 pro-pics | mac | new | iPhone 17 Pro | ProbeTests/testFiveSheets ProbeTests/testSettingsOnline
 ipad-pics | mac | new | iPad Pro 13-inch (M5) | ProbeTests/testFiveSheets ProbeTests/testSettingsOnline ProbeTests/testLinkCopiedPictures
+# again
