@@ -38,7 +38,7 @@ go() {   # go NAME FAULT TESTS...
   left=$(( END - $(date +%s) )); [ "$left" -gt 40 ] || { echo "VS no time for $n"; worst=1; return; }
   TEST_RUNNER_AM_FAULT="$fault" perl -e 'alarm shift; exec @ARGV' "$left" xcodebuild test-without-building -project ArtificialMinds.xcodeproj \
     -scheme ArtificialMinds -destination "id=$SIM" -derivedDataPath DerivedData -resultBundlePath ".vs/$n.xcresult" \
-    -test-timeouts-enabled YES -maximum-test-execution-time-allowance 180 -default-test-execution-time-allowance 180 -collect-test-diagnostics never "${SEL[@]}" > ".vs/$n.log" 2>&1 < /dev/null
+    -test-timeouts-enabled YES -maximum-test-execution-time-allowance 180 -default-test-execution-time-allowance 180 -collect-test-diagnostics ${DIAG:-never} "${SEL[@]}" > ".vs/$n.log" 2>&1 < /dev/null
   rc=$?; [ "$rc" = 0 ] || worst="$rc"; echo "VS $n rc=$rc, $(( $(date +%s) - T0 )) s"
   { grep -E "^FINGER |^Test Case .*(passed|failed|skipped)|: error: |Executed [0-9]+ test|Restarting after" ".vs/$n.log" || true; } | cut -c1-700
   mkdir -p ".vs/att/$n"; xcrun xcresulttool export attachments --path ".vs/$n.xcresult" --output-path ".vs/att/$n" > /dev/null
@@ -46,6 +46,7 @@ go() {   # go NAME FAULT TESTS...
 }
 A=OpeningTests/testItPlaysOnceOnAColdLaunchToHomeAndNotOtherwise; B=OpeningTests/testWhateverTheReaderDoesEndsItAtOnce
 case "$1" in
+  crash) DIAG=on-failure; for n in 1 2 3; do go "crash$n" "" $A; mkdir -p ".vs/dg$n"; xcrun xcresulttool export diagnostics --path ".vs/crash$n.xcresult" --output-path ".vs/dg$n" > /dev/null; find ".vs/dg$n" -name "*.ips" | wc -l | sed 's/^/VS reports/'; python3 -I .github/h24/crash.py ".vs/dg$n"; done; exit 0;;
   shots) go shots "" DuoStills; exit 0;;
   faults) for f in release warm leave address; do go "$f" "$f" $A; done; for f in swallow turn; do go "$f" "$f" $B; done; exit 0;;
   padfaults) for f in scroll key; do go "$f" "$f" $B; done; exit 0;;

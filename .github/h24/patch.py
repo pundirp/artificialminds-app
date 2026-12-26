@@ -36,6 +36,7 @@ sub("App/Shell/RootView.swift", "tabs.environment(\\.settingsDestination, $setti
 O = "App/Support/Opening.swift"
 sub(O, "            guard let self, plays else { return }\n", "            guard let self, plays else { return }\n            LaunchClock.tick(ms)\n")
 sub(O, "        if !options.urlContexts.isEmpty", '        LaunchClock.once("scene")\n        if !options.urlContexts.isEmpty')
+if ".onAppear { Opening.shared.start() }" in open(os.path.join(root, O)).read(): sub(O, "                .onAppear { Opening.shared.start() }", '                .onAppear { Opening.shared.start(); CATransaction.setCompletionBlock { MainActor.assumeIsolated { LaunchClock.once("shown") } } }')
 if kind == "time": sys.exit(0)
 sub(O, "    /// Its first picture stands", '''    static let fault = ProcessInfo.processInfo.environment["AM_FAULT"] ?? "", still = Double(ProcessInfo.processInfo.environment["AM_AT"] ?? "")
     func again() { guard Self.fault == "warm", OpeningRecord.shared.began > 0 else { return }; plays = true; OpeningRecord.shared.began += 1 }

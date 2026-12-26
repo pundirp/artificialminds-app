@@ -1,9 +1,4 @@
-se tests iPhone SE (3rd generation)
-ipad tests iPad Pro 13-inch (M5)
+crash crash iPad Pro 13-inch (M5)
+duopix shots iPhone Duo
 relpro pictures iPhone 17 Pro
 relse pictures iPhone SE (3rd generation)
-duopix shots iPhone Duo
-duo tests iPhone Duo
-faults faults iPhone SE (3rd generation)
-padfaults padfaults iPad Pro 13-inch (M5)
-
