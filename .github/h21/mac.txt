@@ -1,0 +1,3 @@
+# first round
+se-new | mac | new | iPhone SE (3rd generation) | SearchTests ProbeTests PanelsTests SpokenTests/testSearchSaysHowManyResultsItFound
+ipad-new | mac | new | iPad Pro 13-inch (M5) | SearchTests ProbeTests SpokenTests/testSearchSaysHowManyResultsItFound IconMotionTests/testTheLensLooksWhenTheLastResultGoes
