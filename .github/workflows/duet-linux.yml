@@ -31,37 +31,7 @@ jobs:
           for c in 9dbb4ae 33c894a ae3e337; do
             old=$RUNNER_TEMP/old-$c; git worktree add -q --detach "$old" "$JUDGED"
             ( cd "$old" && rm -rf Contract Pages Starter && git checkout -q "$c" -- Contract Pages Starter )
-            pages=a-likely-story,your-order-is-on-the-truck,how-attention-works,ai-future-canon
+            pages=a-likely-story,your-order-is-on-the-truck,how-attention-works-in-a-transformer,ai-future-canon
             echo "==== $c"; node Tests/pages/layout-widths.mjs --root "$old" --pages "$pages" --out "$RUNNER_TEMP/out-$c" 2>&1 | cut -c1-420 || true
           done
-      - name: Two of the system's own planted faults
-        if: ${{ !cancelled() }}
-        run: python3 tools/test.py plant page-takes-the-room-under-the-bar drawing-fills-the-ipad || true
-      - name: The same checks with windows the system does not have
-        if: ${{ !cancelled() }}
-        run: |
-          sed -E "s/^const windows = \[/&\n  { name: 'iPad Pro 13-inch upright', width: 1032, height: 1250, top: 86, bottom: 36 },\n  { name: 'open Duo', width: 700, height: 800, top: 86, bottom: 36 },/" Tests/pages/layout-widths.mjs > Tests/pages/more-widths.mjs
-          node Tests/pages/more-widths.mjs --out "$RUNNER_TEMP/more" 2>&1 | grep -E "1032|700|PASS|FAIL" | cut -c1-420 || true
-  unit:
-    runs-on: ubuntu-24.04
-    container: swift:6.4.3-noble
-    timeout-minutes: 25
-    env:
-      GIT_CONFIG_COUNT: 1
-      GIT_CONFIG_KEY_0: safe.directory
-      GIT_CONFIG_VALUE_0: '*'
-    steps:
-      - run: apt-get update -qq && apt-get install -y -qq python3-minimal >/dev/null
-      - uses: actions/checkout@v7
-        with: { fetch-depth: 0 }
-      - name: The place moves after a glance
-        if: ${{ !cancelled() }}
-        run: DUET_FAULT=glance python3 tools/test.py quick --only unit-logic || true
-      - name: The small widget is empty
-        if: ${{ !cancelled() }}
-        run: DUET_FAULT=widget python3 tools/test.py quick --only unit-logic || true
-      - name: The bundle with ten articles
-        if: ${{ !cancelled() }}
-        run: |
-          git switch -q --detach "$JUDGED"; rm -rf Pages Starter; git checkout -q 9dbb4ae -- Pages Starter
-          python3 tools/test.py quick --only unit-logic || true
+      # Run 1 (51892415354) also had the two planted faults, two more windows, and the unit tests with old faults.
