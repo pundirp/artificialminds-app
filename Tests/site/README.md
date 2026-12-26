@@ -64,7 +64,7 @@ A fault that stood on the site before is the same in both walks. These rules nee
 (`site-landings`), a control that cannot be used (`site-reach`), a word that no act brings out (`site-hidden-text`), and a box that does not
 fit (`site-fits`).
 
-Two walks of the same page on two machines are not always alike: 4 of 7,383 acts differed over three runs, on the law's map in Safari's engine
+Two walks of the same page on two machines are not always alike: 5 of 7,383 acts differed over three runs, on the law's map in Safari's engine
 and in the gallery's zoom. So a page that changed can show such a line among its changes. A page that did not change is not compared.
 
 **What a green run does not tell.** Two presses within a tenth of a second; a third visit; another day than 24 December 2026; the printed
