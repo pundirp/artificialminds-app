@@ -301,7 +301,7 @@ APP = [
      '.ignoresSafeArea(TestSwitch.plant == "grey-foot-after-a-turn" || Keyboard.shared.shown && TestSwitch.plant != "menu-under-the-keyboard" ? [] : .keyboard,'),
     ("App/Shell/ReadingMenu.swift", "guard searching else { return }", 'guard searching || TestSwitch.plant == "menu-under-the-keyboard" else { return }'),
     # What lies over the top edge of the Menu's list, 40 points of it. The first row of cards starts 8 points down.
-    ("App/Shell/ReadingMenu.swift", "/// The titles and chapters that have the words typed in the Menu's field:", """private struct PlantedCover: View {
+    ("App/Shell/ReadingMenu.swift", "/// The titles and chapters that have the words typed in the Menu's field: each article's card, and its chapters under it.\n", """private struct PlantedCover: View {
     static var top: CGFloat {
         if TestSwitch.plant == "menu-first-row-cut" { return -48 }
         return TestSwitch.plant == "menu-under-the-keyboard" ? 40 : 0

@@ -303,7 +303,7 @@ struct KeepRow: View {
             // A failed Keep can be retried, or removed even without a connection.
             HStack(spacing: SheetGrid.margin) {
                 if !kept || retry {
-                    word(Words.keep) { change(true) }.disabled(!canKeep).opacity(canKeep ? 1 : 0.4)
+                    word(Words.keep) { change(true) }.disabled(!canKeep).opacity(canKeep ? 1 : 0.6)
                 }
                 if kept { word(Words.remove) { change(false) } }
             }

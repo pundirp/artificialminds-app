@@ -215,7 +215,7 @@ private struct SharePanelView: View {
             }
             .onSheetGrid()
             .padding(.leading, sheet ? safe.leading : 0).padding(.trailing, sheet ? safe.trailing : 0)
-            .padding(.bottom, SheetGrid.first + (sheet ? safe.bottom : 0))
+            .padding(.bottom, sheet ? SheetGrid.first + safe.bottom : SheetGrid.margin)      // clear of the card's round corners
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { new in
                 height = new
                 guard !state.up, !state.closing else { return }

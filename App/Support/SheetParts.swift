@@ -130,6 +130,7 @@ struct PageSample: View {
         let leading = SheetType.text.leading(size) * scale
         Text(text).font(Theme.serif(17 * scale)).lineSpacing(leading).foregroundStyle(SheetType.text.color)
             .fixedSize(horizontal: false, vertical: true)
+            .padding(.top, SheetGrid.first - SheetGrid.gap)      // 8 under the row that names it, which has 12 of its own
     }
 }
 
@@ -310,14 +311,16 @@ struct SheetRule: View {
 
 /// At a row's right end: the black dot of the one that is chosen or being read.
 struct SheetDot: View {
-    var body: some View { Circle().fill(Theme.ink).frame(width: 9, height: 9).frame(width: 18).accessibilityHidden(true) }
+    var body: some View { Circle().fill(Theme.ink).frame(width: 9, height: 9).accessibilityHidden(true) }
 }
 
 /// At a row's right end: a chevron, or the drawing for what opens outside the app.
 struct SheetArrow: View {
     var icon = "am-chevron-right"
     var plays = 0
-    var body: some View { MovingInk(icon, size: 18, plays: plays).foregroundStyle(Theme.grey).accessibilityHidden(true) }
+    /// The drawings have air round them, and it is the ink that ends on the margin.
+    private var air: CGFloat { icon == "am-open-external" ? 2 : 5.5 }
+    var body: some View { MovingInk(icon, size: 18, plays: plays).foregroundStyle(Theme.grey).offset(x: air).accessibilityHidden(true) }
 }
 
 /// A row under a finger.

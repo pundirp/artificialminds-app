@@ -137,12 +137,13 @@ final class SearchTests: FingerCase {
             settledLook(window, most: 2)
             XCTAssertEqual(layoutFaults().faults, [], "after \(seen.count) rows")
             for e in everything() where ["search-group", "search-section", "search-row"].contains(e.id) && seen.insert(e.id + e.label).inserted {
-                let card = e.id == "search-group", line = e.id == "search-row"
-                let font = Self.large(line ? 15 : 17, line ? .subheadline : .body), room = e.frame.width - (card ? 16 : 0)
+                let card = e.id == "search-group", small = card || e.id == "search-row"
+                let font = Self.large(small ? 15 : 17, small ? .subheadline : .body), room = e.frame.width - (card ? 16 : 0)
                 let widest = e.label.split(separator: " ").map { ($0 as NSString).size(withAttributes: [.font: font]).width }.max() ?? 0
                 let high = (e.label as NSString).boundingRect(with: CGSize(width: room, height: 9_000), options: .usesLineFragmentOrigin, attributes: [.font: font], context: nil).height
+                // A card has its drawing over the words: 54 points, 8 under it and 8 at the edges.
                 XCTAssertLessThanOrEqual(widest, room, "a word of '\(e.label.prefix(40))' is wider than its row")
-                XCTAssertGreaterThanOrEqual(e.frame.height, high, "'\(e.label.prefix(40))' has no room for all its lines")
+                XCTAssertGreaterThanOrEqual(e.frame.height, high + (card ? 78 : 0), "'\(e.label.prefix(40))' has no room for all its lines")
             }
             drag(-0.6 * list.height, in: list)
         }

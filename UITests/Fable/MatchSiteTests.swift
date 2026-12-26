@@ -342,7 +342,7 @@ final class MatchSiteTests: XCTestCase {
         open(nil)
         app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
-        let gallery = app.staticTexts["The gallery's pictures"].firstMatch
+        let gallery = app.staticTexts["The gallery\u{2019}s pictures"].firstMatch
         for _ in 0..<6 where !(gallery.exists && gallery.isHittable) { app.swipeUp(velocity: .slow) }
         sleep(1)
         shot("settings")
