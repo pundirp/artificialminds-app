@@ -1,5 +1,4 @@
-# sixth round
-se-a | mac | new | iPhone SE (3rd generation) | ProbeTests SearchTests SpokenTests PanelsTests
-ipad-a | mac | new | iPad Pro 13-inch (M5) | ProbeTests SearchTests SpokenTests PanelsTests
-se-b | mac | new | iPhone SE (3rd generation) | MenuTests MatchSiteTests SeamFixTests/test2MenuAndSearchUnderASidewaysFinger SeamFixTests/test3MenuSiteMapIsSearchsMap IconMotionTests/testTheLensLooksWhenTheLastResultGoes IconMotionTests/testTheBarsNameSearchAndShareMoveAndActAtOnce SearchGalleryFixTests/testOctopusKeepsItsResultsAfterSearch SearchGalleryFixTests/testNothingFoundStillLeadsToEveryPiece SearchGalleryFixTests/testFieldTakesTypingAgainAfterSearch SearchGalleryFixTests/testMenuSearchOverSearch SearchGalleryFixTests/testNewQueryIsFoldedAgain SearchGalleryFixTests/testDoneStaysInSightInSearch
-ipad-b | mac | new | iPad Pro 13-inch (M5) | MenuTests MatchSiteTests SeamFixTests/test2MenuAndSearchUnderASidewaysFinger SeamFixTests/test3MenuSiteMapIsSearchsMap IconMotionTests/testTheLensLooksWhenTheLastResultGoes IconMotionTests/testTheBarsNameSearchAndShareMoveAndActAtOnce SearchGalleryFixTests/testOctopusKeepsItsResultsAfterSearch SearchGalleryFixTests/testNothingFoundStillLeadsToEveryPiece SearchGalleryFixTests/testFieldTakesTypingAgainAfterSearch SearchGalleryFixTests/testMenuSearchOverSearch SearchGalleryFixTests/testNewQueryIsFoldedAgain SearchGalleryFixTests/testDoneStaysInSightInSearch
+# seventh round: the five sheets
+pro-pic | mac | new | iPhone 17 Pro | ProbeTests/testFiveSheets
+se-a | mac | new | iPhone SE (3rd generation) | SheetsTests SearchTests ShareTests SettingsTests MenuTests ProbeTests
+ipad-a | mac | new | iPad Pro 13-inch (M5) | SheetsTests SearchTests ShareTests SettingsTests MenuTests ProbeTests

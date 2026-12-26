@@ -4,7 +4,7 @@ import XCTest
 final class ProbeTests: FingerCase {
     private func shot(_ name: String) {
         settledLook(window, most: 2)
-        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); a.name = "h21-\(isPad ? "ipad" : "se")-\(name)"; a.lifetime = .keepAlways; add(a)
+        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); a.name = "h21-\(isPad ? "ipad" : window.height > 800 ? "pro" : "se")-\(name)"; a.lifetime = .keepAlways; add(a)
     }
     func testPictures() {
         launch()
@@ -20,8 +20,30 @@ final class ProbeTests: FingerCase {
         tap(app.buttons["Clear"].firstMatch, "Clear")
         typeWords("xylophone", into: field, "field"); sleep(1); shot("3-none-keys")
         pressSearchKey(); goes(app.keyboards.firstMatch, "keys"); shot("3-none")
-        tap(app.buttons["Close search"].firstMatch, "Close")
+        tap(app.buttons["Done"].firstMatch, "Close")
         openMenu(); let map = app.buttons["menu-map"].firstMatch; tap(map, "map"); sleep(1); shot("5-menu-map")
+    }
+    func testFiveSheets() {
+        launch()
+        openMenu(); shot("five-1-menu"); tap(inFront(buttons("Close")), "Close"); sleep(1)
+        openEssay(.searchMe)
+        if !isPad { _ = openContents() }; shot("five-2-contents")
+        if !isPad { tap(inFront(buttons("Close")), "Close"); sleep(1) }
+        showTheBar(); tap(inFront(buttons("Share")), "Share"); appears(any("share-card"), "share"); sleep(1); shot("five-4-share")
+        tap(any("share-close"), "Close"); sleep(1)
+        openSettings(); shot("five-5-settings"); drag(-0.5 * window.height); shot("five-5-settings-more"); closeSettings()
+        showTheBar(); tap(app.readerLogo, "logo"); goes(app.readerLogo, "reader")
+        let field = search(for: "memory"); sleep(1); shot("five-3-search-keys")
+        pressSearchKey(); goes(app.keyboards.firstMatch, "keys"); shot("five-3-search")
+        shot("field-search-typed-rest")
+        tap(field, "field"); appears(app.keyboards.firstMatch, "keys"); shot("field-search-typed")
+        tap(app.buttons["Clear"].firstMatch, "Clear"); sleep(1); shot("field-search-focused")
+        pressSearchKey(); goes(app.keyboards.firstMatch, "keys"); shot("field-search-rest")
+        tap(inFront(buttons("Done")), "Done"); sleep(1)
+        openMenu(); shot("field-menu-rest")
+        let menu = app.textFields["menu-field"].firstMatch
+        tap(menu, "field"); appears(app.keyboards.firstMatch, "keys"); shot("field-menu-focused")
+        typeWords("law", into: menu, "field"); sleep(1); shot("field-menu-typed")
     }
     func testPicturesLarge() {
         for size in ["XXXL", "AccessibilityXXXL"] {
