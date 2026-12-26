@@ -1,0 +1,23 @@
+{ "product": "app", "area": "Settings and text size", "order": 10,
+  "behaviours": [
+    { "id": "text-size-grows-lines",
+      "says": "A larger text size chosen in Settings makes the lines of the open article grow by as much.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/SettingsTests/testALargerTextSizeMakesTheLinesOfTheOpenArticleGrow", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "settings-four-sizes",
+      "says": "Settings offers its four sizes at every system text size, and its sample grows with each.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SettingsTests/testTheFourSizesAtEverySystemText", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "settings-back-to-its-row",
+      "says": "Back from a page opened in Settings returns to Settings at its row.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SettingsTests/testBackFromAPageReturnsToItsRow", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "settings-scroll-sets-nothing",
+      "says": "A finger that scrolls Settings sets and opens nothing, under a clean title with Done in reach.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SettingsTests/testAFingerThatScrollsSettingsSetsNothing", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "settings-keep-and-remove",
+      "says": "Keep takes the Gallery's pictures, its sizes add up, Remove frees them, and nothing is offered once all is kept.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SettingsTests/testKeepTakesThePicturesAndRemoveFreesThem", "places": ["iPhone SE"]} ] }
+  ] }

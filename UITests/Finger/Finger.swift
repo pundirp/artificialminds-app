@@ -77,13 +77,19 @@ extension FingerCase {
 
     /// The system's own question, such as whether the app may add to the photo library, stands over the app and is no part of
     /// it. When it asks within so many seconds, the answer is Allow.
-    func allowIfTheSystemAsks(within seconds: Double) {
-        let system = XCUIApplication(bundleIdentifier: "com.apple.springboard"), allow = system.buttons["Allow"].firstMatch
-        guard isThere(allow, within: seconds) else { return }
-        let f = atRest(allow)
+    @discardableResult
+    func allowIfTheSystemAsks(within seconds: Double, answer: String = "Allow") -> Bool {
+        let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let choice = system.buttons.matching(NSPredicate(format: "label == %@", answer)).firstMatch
+        guard isThere(choice, within: seconds) else { return false }
+        let f = atRest(choice)
         tap(at: CGPoint(x: f.midX, y: f.midY))
-        goes(allow, "the system's question, after Allow")
+        goes(choice, "the system's question, after \(answer)")
+        return true
     }
+
+    /// The app may ask for the photo library as if it never had.
+    func forgetTheAnswerAboutPhotos() { app.resetAuthorizationStatus(for: .photos) }
 
     // MARK: Drags
 
@@ -103,6 +109,35 @@ extension FingerCase {
     func flick(down: Bool = true, in part: CGRect? = nil, x: CGFloat? = nil) {
         let a = part ?? readable
         drag((down ? -0.55 : 0.55) * a.height, in: a, x: x, rest: 0.02, speed: 2400, hold: 0)
+    }
+
+    /// One movement of a finger from a place to another, in any direction.
+    func move(from a: CGPoint, to b: CGPoint, rest: Double = 0.05, speed: CGFloat = 700, hold: Double = 0.25) {
+        at(a).press(forDuration: rest, thenDragTo: at(b), withVelocity: XCUIGestureVelocity(speed), thenHoldForDuration: hold)
+    }
+
+    /// Taps several things one right after the other, each where it stands at that moment, with no wait for it to rest.
+    func tapInARow(_ all: [XCUIElement]) {
+        for e in all where isInReach(e) {
+            let f = e.frame
+            tap(at: CGPoint(x: f.midX, y: f.midY))
+            usleep(250_000)
+        }
+    }
+
+    /// Taps in the middle of a place where something stood.
+    func tapWhere(_ f: CGRect) { tap(at: CGPoint(x: f.midX, y: f.midY)) }
+
+    /// Taps in the band of the phone's clock, over the article: the system's own way to the top.
+    func tapTheClock() { tap(at: CGPoint(x: isPad ? window.width * 0.6 : window.midX, y: window.minY + 8)) }
+
+    /// Taps beside a panel or a menu, near the screen's top left.
+    func tapAside() { tap(at: CGPoint(x: window.minX + 14, y: window.minY + window.height * 0.12)) }
+
+    /// Pulls a thing down by its middle, as one puts a sheet or a picture away.
+    func pullDown(_ e: XCUIElement, by dy: CGFloat = 260) {
+        let f = atRest(e)
+        move(from: CGPoint(x: f.midX, y: f.midY), to: CGPoint(x: f.midX, y: f.midY + dy), hold: 0)
     }
 
     /// Sideways across a picture: to the next one, or back.

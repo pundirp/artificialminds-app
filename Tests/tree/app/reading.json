@@ -1,0 +1,69 @@
+{ "product": "app", "area": "Reading an article", "order": 5,
+  "behaviours": [
+    { "id": "read-to-the-end",
+      "says": "An essay can be read from its title to its end, with no empty screen on the way.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testAnEssayCanBeReadToItsEnd", "places": ["iPhone SE", "iPad Pro 13-inch"]},
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testAnEssayCanBeReadToItsEnd", "places": ["iPhone Duo folded", "iPhone SE, largest text"]} ] },
+    { "id": "page-holds-still",
+      "says": "A page does not move after it has opened.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testAPageHoldsStillAfterItOpens", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "page-holds-still-elsewhere",
+      "says": "An essay at a kept place and after a jump, an experiment and the Gallery hold still too.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testOtherPagesHoldStillToo", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "pages-fit-every-window",
+      "says": "Every page fits its window at six widths and at every text size, with no word cut or printed over another.",
+      "tests": [
+        {"level": "quick", "kind": "page", "test": "Tests/pages/layout-widths.mjs"} ] },
+    { "id": "essays-hold-in-the-app",
+      "says": "The first six essays open under the bar as their covers had them, whole at 100 and 135 percent, with none of the website's own bars.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testEssaysHoldInTheApp", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "other-pages-hold-in-the-app",
+      "says": "So do the other five essays and the privacy policy.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testTheOtherPagesHoldInTheApp", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "experiments-hold-in-the-app",
+      "says": "So do the five experiments, and their pages reach the screen's foot.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testExperimentsHoldInTheApp", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "timeline-drawings",
+      "says": "The timeline of A Likely Story has its drawings.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testTheTimelineHasItsDrawings", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "reader-bar",
+      "says": "The bar goes away on reading on and comes back on a small pull, at the ends, after a turn and a jump, and a tap on the clock goes to the top.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testTheBarGoesOnReadingOnAndComesBack", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "essay-end-leads-on",
+      "says": "At an essay's end other essays, Load more, Share and the words that go Home each do their work.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testTheEndOfAnEssayLeadsOn", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "source-note",
+      "says": "A source opens as a note over the page, can always be closed, and its link leads on and back.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testASourceOpensAsANoteAndCloses", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "canon-book",
+      "says": "A Canon book opens over the shelf with the bar there, and Back returns to the shelf as it was.",
+      "tests": [
+        {"level": "quick", "kind": "check", "test": "tools/test-canon-detail.js"},
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testABookOpensOverTheShelfAndBackReturns", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "newspaper-whole",
+      "says": "The full-size newspaper opens and closes and leaves the reader's place alone.",
+      "tests": [
+        {"level": "quick", "kind": "check", "test": "tools/test-reader-clipping.js"} ] },
+    { "id": "page-pink-past-the-ends",
+      "says": "The website's pink paper shows where a page is pulled past its ends, and nowhere else.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/PageColoursTests/testAPullPastThePagesEndsShowsPink", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "page-selection-and-copy",
+      "says": "Selected words stand on pale red, and Copy reaches the page.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/PageColoursTests/testSelectedWordsArePaleRedAndCopyReachesThePage", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "cover-is-the-page",
+      "says": "The cover shown while a page loads is that page's own top.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testACoverIsItsPagesOwnTop", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] }
+  ] }

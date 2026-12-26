@@ -1,0 +1,19 @@
+{ "product": "app", "area": "Share", "order": 14,
+  "behaviours": [
+    { "id": "copy-link-says-so",
+      "says": "Share this article opens the choices, and Copy link copies the essay's address and says so.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ShareTests/testShareAtAnEssaysEndCopiesTheLinkAndSaysSo", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "share-panel-everywhere",
+      "says": "Share opens the same panel from an essay, a tab and an experiment, three ways close it, and More options is the system's sheet.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ShareTests/testShareInTheBarOpensTheSamePanelEverywhere", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
+    { "id": "share-choices",
+      "says": "Each choice leads to the address that the website's own panel has.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ShareTests/testEachChoiceLeadsWhereTheWebsitesDoes", "places": ["iPhone SE"]} ] },
+    { "id": "share-a-picture",
+      "says": "A picture can be shared from its viewer.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ShareTests/testAPictureIsSharedFromItsViewer", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] }
+  ] }

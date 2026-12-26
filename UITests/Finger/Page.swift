@@ -1,0 +1,181 @@
+import XCTest
+
+extension XCUIApplication {
+    /// The logo in the bar of the reader or an experiment: there while either is up, and never on the tabs.
+    var readerLogo: XCUIElement { buttons["reader-home"].firstMatch }
+
+    /// "Share this article" at the page's own end. The website marks it as one that opens a dialog, so it is not a plain
+    /// button to the system.
+    var pageShare: XCUIElement {
+        webViews.descendants(matching: .any).matching(NSPredicate(format: "label ==[c] 'Share this article'")).firstMatch
+    }
+}
+
+/// A page by its address, and what it says of itself. The app runs `probe` in its page twice a second and writes the answer
+/// down (AM_PROBE, test builds alone).
+extension FingerCase {
+    /// The page's height, place and room at its top.
+    static let place = "JSON.stringify({ y: Math.round(scrollY), h: document.documentElement.scrollHeight, pad: getComputedStyle(document.documentElement).paddingTop })"
+
+    /// Starts the app and opens a page by its address, where the way to it is not what is tested.
+    func launch(page path: String, _ more: [String] = [], textSize: String? = nil, step: Double = 1, probe: String? = nil,
+                environment: [String: String] = [:], file: StaticString = #filePath, line: UInt = #line) {
+        launch(.fresh, ["-uiTestingLateAddress", Self.site + path] + more, textSize: textSize, step: step,
+               environment: environment.merging(probe.map { ["AM_PROBE": $0] } ?? [:]) { a, _ in a }, file: file, line: line)
+        pageIsUp(path, within: Self.patienceAtStart, file: file, line: line)
+    }
+
+    /// An article or an experiment is drawn and its cover has gone.
+    func pageIsUp(_ what: String, within seconds: Double = FingerCase.patience, file: StaticString = #filePath, line: UInt = #line) {
+        let up = app.staticTexts.matching(NSPredicate(format: "identifier ENDSWITH '-trace' AND label CONTAINS 'cover lifted'")).firstMatch
+        appears(up, "\(what), its page", within: seconds, file: file, line: line)
+        usleep(600_000)                      // the cover fades over the page
+    }
+
+    /// The last lines of the open page's trace.
+    var trace: String {
+        let t = app.staticTexts.matching(NSPredicate(format: "identifier ENDSWITH '-trace-tail'")).firstMatch
+        return t.exists ? t.label : ""
+    }
+
+    /// The page's newest answer to its probe, once two looks in a row agree.
+    func pageSays(within seconds: Double = 20, file: StaticString = #filePath, line: UInt = #line) -> [String: Any] {
+        var last = "", now = ""
+        let there = comes(within: seconds) {
+            last = now
+            usleep(700_000)
+            now = trace.components(separatedBy: "\n").last { $0.contains("PROBE {") } ?? ""
+            return !now.isEmpty && now == last
+        }
+        guard there, let at = now.range(of: "PROBE "),
+              let said = (try? JSONSerialization.jsonObject(with: Data(now[at.upperBound...].utf8))) as? [String: Any] else {
+            XCTFail("the page does not say where it stands", file: file, line: line)
+            return [:]
+        }
+        return said
+    }
+
+    /// How far down the page the reader is, by the page's own word (`probe: Self.place`).
+    func pagePlace(file: StaticString = #filePath, line: UInt = #line) -> Int { pageSays(file: file, line: line)["y"] as? Int ?? -1 }
+
+    /// The script of Tests/pages, which measures a page's words and boxes on Linux on every push, run in the app's own page with
+    /// the system's own fonts: at 100 and at 135 percent. It also looks for the website's own bars, for pictures that did not come, for
+    /// the Canon's years outside their cards and for parts of an experiment that belong on one left edge.
+    static func layoutScript() throws -> String {
+        var root = URL(fileURLWithPath: "\(#filePath)")
+        while root.lastPathComponent != "UITests" { root.deleteLastPathComponent() }
+        let measure = try String(contentsOf: root.deletingLastPathComponent().appendingPathComponent("Tests/pages/lib/measure.js"), encoding: .utf8)
+        return #"""
+        (function () {
+          if (window.amCheck) return window.amCheck.said;
+          var P = window.amCheck = { said: '' }, faults = [], words = 0;
+          function size(f) { if (window.__amReceive) window.__amReceive({ v: 1, type: 'text', factor: f }); else window.__amExperimentType(f); }
+          function seen(s) { return Array.from(document.querySelectorAll(s)).filter(function (e) { return e.getClientRects().length > 0; }); }
+          function left(s) { return seen(s)[0] ? Math.round(seen(s)[0].getBoundingClientRect().left) : -1; }
+          function look(at) {
+            var r =
+        """# + "\n" + measure + #"""
+            ;
+            words += r.texts;
+            r.faults.forEach(function (f) { faults.push(at + ' ' + f.kind + ' ' + f.where + ' "' + f.words.slice(0, 30) + '" by ' + f.by); });
+          }
+          setTimeout(function () {
+            look('100');
+            seen('.am-band, #am-mini, #share-panel, .apx2-row, .apx2-bar').forEach(function (e) { faults.push('the website\'s own ' + (e.id || e.className)); });
+            seen('img').forEach(function (i) { if (i.complete && !i.naturalWidth) faults.push('no picture ' + (i.currentSrc || i.src).split('/').pop()); });
+            seen('.mini-top .year').forEach(function (y) { if (y.getBoundingClientRect().right > y.closest('.mini-card, .shelf-card').getBoundingClientRect().right - 6) faults.push('a year outside its card'); });
+            [['c08', '.am-belongs', 'h1'], ['c08', '.expnav', 'h1'], ['c09', '.tb-track', '.tb-row .label']].forEach(function (x) {
+              if (location.pathname.indexOf('/' + x[0]) > 0 && left(x[1]) !== left(x[2])) faults.push(x[1] + ' starts at ' + left(x[1]) + ', ' + x[2] + ' at ' + left(x[2])); });
+            size(1.35);
+            setTimeout(function () { look('135'); size(1); P.said = JSON.stringify({ path: location.pathname, words: words, faults: faults.slice(0, 12) }); }, 1300);
+          }, 2000);
+          return '';
+        })()
+        """#
+    }
+
+    /// What `layoutScript` found on the page now open: nothing off the screen, cut, broken, printed over or missing.
+    func pageHolds(_ path: String, _ name: String, file: StaticString = #filePath, line: UInt = #line) {
+        var said: [String: Any] = [:]
+        until("the measure of \(name)", within: 25, file: file, line: line) {
+            said = pageSays(file: file, line: line)
+            return (said["path"] as? String)?.hasSuffix(path) == true
+        }
+        say("\(name): \(said["words"] ?? "no") pieces of text")
+        XCTAssertGreaterThan(said["words"] as? Int ?? 0, 20, "\(name): its words were measured", file: file, line: line)
+        XCTAssertEqual(said["faults"] as? [String] ?? ["no answer"], [], "\(name): faults at 100 and 135 percent", file: file, line: line)
+        usleep(500_000)                      // the page has its first size again
+    }
+
+    /// The cover shown while a page loads has the title where the page sets it, by the app's own measure of both.
+    func coverStoodRight(_ name: String, file: StaticString = #filePath, line: UInt = #line) {
+        let word = "seam: title predicted "
+        let told = app.staticTexts.matching(NSPredicate(format: "identifier BEGINSWITH 'reader-trace' AND label CONTAINS %@", word)).firstMatch
+        appears(told, "\(name): the places of the title on its cover and on its page", file: file, line: line)
+        let n = (told.label.components(separatedBy: word).last?.components(separatedBy: "\n").first ?? "")
+            .components(separatedBy: CharacterSet(charactersIn: "0123456789.-").inverted).compactMap(Double.init)
+        guard n.count == 4 else { return XCTFail("\(name): the places cannot be read: \(n)", file: file, line: line) }
+        XCTAssertEqual(n[0], n[2], accuracy: 2, "\(name): the title's left edge on the cover and on the page", file: file, line: line)
+        XCTAssertEqual(n[1], n[3], accuracy: 6, "\(name): the title's top on the cover and on the page", file: file, line: line)
+    }
+
+    /// The link to an essay in Continue reading: the last one of its name on the page.
+    func cardAtTheEnd(_ essay: Essay) -> XCUIElement {
+        let all = app.webViews.links.matching(NSPredicate(format: "label BEGINSWITH %@", essay.title)).allElementsBoundByIndex
+        return all.max { $0.frame.minY < $1.frame.minY } ?? app.webViews.links[essay.title].firstMatch
+    }
+
+    /// The iPad's column of contents is closed, so that the page has the window and its bar comes and goes.
+    func closeTheColumn(file: StaticString = #filePath, line: UInt = #line) {
+        let list = app.scrollViews["contents-list"].firstMatch
+        if list.exists {
+            tap(inFront(buttons("Contents")), "Contents in the bar", file: file, line: line)
+            goes(list, "the column of contents", file: file, line: line)
+        }
+    }
+
+    /// The chapters that Contents marks.
+    var marked: [String] {
+        app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'contents-' AND selected == true")).allElementsBoundByIndex
+            .map { String($0.identifier.dropFirst("contents-".count)) }
+    }
+
+    /// The app watches its own page on every frame for some seconds (AM_STEADY). `seen`: the last measurement, so that the next
+    /// page of the same start is waited for. `withHeading`: the page has a heading and first words that the app can find.
+    @discardableResult
+    func holdsStill(_ what: String, seen: String = "", withHeading: Bool = false, file: StaticString = #filePath, line: UInt = #line) -> (offset: Double, line: String) {
+        var told = ""
+        until("the app has watched \(what)", within: 45, file: file, line: line) {
+            told = trace.components(separatedBy: "\n").last { $0.contains("STEADY {") } ?? ""
+            return !told.isEmpty && told != seen
+        }
+        let said = (try? JSONSerialization.jsonObject(with: Data((told.components(separatedBy: "STEADY ").last ?? "").utf8))) as? [String: Any] ?? [:]
+        XCTAssertGreaterThan(said["frames"] as? Int ?? 0, 120, "\(what): enough frames were read", file: file, line: line)
+        let after = said["after"] as? [String: Any] ?? [:]
+        for (key, name) in [("offset", "the page's place"), ("drawn", "the page as drawn"), ("webTop", "the page's top edge"),
+                            ("page.head", "the page's heading"), ("page.text", "the page's first words")] {
+            guard let v = after[key] as? [Any], let least = v.first as? Double else {
+                if withHeading || !key.hasPrefix("page.") { XCTFail("\(what): \(name) was not measured", file: file, line: line) }
+                continue
+            }
+            let moved = (v.count > 1 ? v[1] as? Double ?? .infinity : least) - least
+            XCTAssertLessThanOrEqual(moved, 0.5, "\(what): \(name) moved by \(moved) points with no finger on it", file: file, line: line)
+        }
+        return ((after["offset"] as? [Any])?.first as? Double ?? -1, told)
+    }
+
+    // MARK: Keys
+
+    /// A key of a keyboard that is attached to this simulator: Escape, or an arrow to the side (AMTestKeyboard.m).
+    enum Key: Int { case escape = 41, right = 79, left = 80 }
+
+    func press(_ key: Key, file: StaticString = #filePath, line: UInt = #line) {
+        guard let keyboard = NSClassFromString("AMTestKeyboard") as? NSObject.Type else { return XCTFail("no test keyboard", file: file, line: line) }
+        _ = keyboard.perform(NSSelectorFromString("press:"), with: NSNumber(value: key.rawValue))
+    }
+
+    /// The test keyboard answers only on a simulator that a job made for itself.
+    func needsTheTestKeyboard() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["SIMULATOR_DEVICE_NAME"]?.hasPrefix("am-ci-") == true, "the test keyboard answers only on a simulator named am-ci-")
+    }
+}

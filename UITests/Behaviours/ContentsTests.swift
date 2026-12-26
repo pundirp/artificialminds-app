@@ -17,6 +17,146 @@ final class ContentsTests: FingerCase {
         until("Contents marks the chapter '\(chapter)'") { row.exists && row.isSelected }
     }
 
+    /// Contents has the article's card, then its chapters and the appendix in order with their numbers. A chapter's row marks it, the card goes
+    /// to the top, a part of the appendix stands open where it lands, an experiment's row opens the experiment, and the twelve networks
+    /// stand one step in.
+    func testContentsHoldsTheArticlesCardAndItsParts() {
+        launch(page: Essay.likelyStory.path)
+        var list = openContents()
+        let card = list.buttons["contents-card"].firstMatch
+        XCTAssertEqual(card.label, Essay.likelyStory.title, "the card names the article")
+        XCTAssertEqual(card.value as? String, "artificial-minds.org")
+        let rows = everything().filter { $0.type == .button && $0.id.hasPrefix("contents-") && $0.id != "contents-card" }.map(\.id)
+        XCTAssertEqual(rows, ["clues", "watermark", "record", "both", "humanizers", "summary", "visits", "sources", "timeline"].map { "contents-" + $0 }, "its parts in order")
+        XCTAssertEqual(rows.map { list.buttons[$0].firstMatch.value as? String ?? "" }, ["1", "2", "3", "", "", "", "A", "B", "C"], "their numbers")
+        goToChapter("record")
+        list = openContents()
+        XCTAssertEqual(marked, ["record"], "the chapter tapped is marked")
+        bring(card, "the article's card", in: list.frame.intersection(window))
+        tap(card, "the article's card")
+        settledLook(pagePart)
+        _ = openContents()
+        until("nothing is marked at the article's title, and not \(marked)") { marked.isEmpty }
+
+        launch(page: Essay.law.path)
+        goToChapter("appx-b")
+        until("the sources stand open where Contents lands") { pageWordsInSight().contains { $0.label.contains("Laws, bills and official") } }
+
+        launch(page: Essay.folding.path)
+        list = openContents()
+        let chapter = list.buttons["contents-s-the-dozen-networks"].firstMatch, network = list.buttons["contents-n1"].firstMatch
+        bring(network, "the first network in Contents", in: list.frame.intersection(window))
+        XCTAssertEqual(titleStart(atRest(network), numbered: true) - titleStart(chapter.frame, numbered: true), 30, accuracy: 3, "the networks stand one step in")
+
+        launch(page: Essay.searchMe.path + "#ch2")
+        list = openContents()
+        XCTAssertEqual(marked, ["ch2"], "a chapter opened by its address is marked")
+        let mirror = list.buttons["contents-mirror-search"].firstMatch
+        bring(mirror, "The Mirror Search in Contents", in: list.frame.intersection(window))
+        tap(mirror, "The Mirror Search in Contents")
+        appears(app.webViews.buttons["Begin"].firstMatch, "The Mirror Search, by its row in Contents")
+    }
+
+    /// Beside the page on an iPad the mark goes with the page as it is flicked, and also under a finger that never lifts.
+    func testTheMarkFollowsThePage() throws {
+        try XCTSkipUnless(isPad, "Contents stands beside the page on an iPad alone")
+        launch(page: Essay.finch.path)
+        _ = openContents()
+        XCTAssertEqual(marked, [], "nothing is marked at the title")
+        var marks: [String] = []
+        let end = Date().addingTimeInterval(45), last = "the-story-was-a-transformer-acted-out-in-a-country-house"
+        while marks.last != last, Date() < end {
+            flick()
+            if let m = marked.first, m != marks.last { marks.append(m) }
+        }
+        XCTAssertGreaterThanOrEqual(marks.count, 4, "the mark moves with the page: \(marks)")
+        XCTAssertEqual(marks.last, last, "the last chapter is marked at the page's end")
+        settledLook(pagePart)
+        XCTAssertEqual(marked.first, last, "and stays marked when the page rests")
+
+        goToChapter("plodd-had-every-fact-in-the-case-and-no-case-at-all")
+        let part = readable, from = CGPoint(x: part.minX + part.width * 0.62, y: part.minY + 60)
+        move(from: from, to: CGPoint(x: from.x, y: part.maxY - 40), speed: 150, hold: 1)
+        let lifted = Date().timeIntervalSince1970, word = "contents passing a-clockmaker-is-dead"
+        let told = app.staticTexts.matching(NSPredicate(format: "identifier ENDSWITH '-trace' AND label CONTAINS %@", word)).firstMatch
+        appears(told, "the app's word that it marked the chapter above")
+        let at = told.label.components(separatedBy: "\n").first { $0.contains(word) }?.split(separator: " ").last.flatMap { Double($0) } ?? .infinity
+        XCTAssertLessThan(at, lifted - 3, "the chapter was marked while the finger still moved")
+    }
+
+    /// At the largest text Contents opens with its marked row in sight, also far down the list and when the phone turns under it. An iPad
+    /// has a sheet then in place of its column, and its heading stands on one line.
+    func testContentsOpensWithTheMarkedRowInSight() {
+        launch(textSize: "AccessibilityXXXL")
+        openEssay(.law)
+        XCTAssertFalse(app.scrollViews["contents-list"].firstMatch.exists, "no column of contents at the largest text")
+        goToChapter("appx-b")
+        // No finger moves the list between its opening and the look at it.
+        let list = openContents(), row = list.buttons["contents-appx-b"].firstMatch, heading = any("contents-heading")
+        XCTAssertGreaterThan(heading.frame.width, heading.frame.height * 2, "the heading Contents stands on one line")
+        func inSight(_ when: String, line: UInt = #line) {
+            until("the marked row is in sight \(when), it stands at \(row.exists ? row.frame : .null) in \(list.frame)", line: line) {
+                row.exists && row.isSelected && isInReach(row) && row.frame.minY >= list.frame.minY - 2 && row.frame.maxY <= list.frame.maxY + 2
+            }
+        }
+        inSight("as Contents opens")
+        guard !isPad else { return say("an iPad's sheet has room for the row on every side") }
+        for side in [UIDeviceOrientation.landscapeRight, .portrait] {
+            turn(side)
+            inSight("after a turn")
+        }
+    }
+
+    /// A finger that rests on a row of Contents and then scrolls, or slides sideways, opens nothing. The first drag moves the list under its
+    /// heading, and a tap still opens the chapter.
+    func testAFingerThatScrollsOverContentsOpensNothing() {
+        launch(page: Essay.truck.path, probe: Self.place)
+        let list = openContents(), part = list.frame.intersection(window), heading = any("contents-heading"), top = heading.frame.minY
+        settledLook(pagePart)
+        let place = pagePlace(), first = list.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'contents-' AND identifier != 'contents-card'")).firstMatch
+        let stood = first.frame.minY
+        func check(_ what: String, line: UInt = #line) {
+            XCTAssertTrue(list.exists, "\(what): Contents went away", line: line)
+            XCTAssertEqual(pagePlace(), place, accuracy: 10, "\(what): the page moved", line: line)
+        }
+        for (rest, by) in [(0.05, 200), (0.15, 30), (0.3, 30), (0.6, 60)] as [(Double, CGFloat)] {
+            drag(-by, in: part, rest: rest, speed: 400)
+            check("a finger that rested \(rest) seconds and scrolled by \(by)")
+        }
+        XCTAssertTrue(!first.exists || first.frame.minY < stood - 10, "the list follows the finger")
+        XCTAssertEqual(heading.frame.minY, top, accuracy: 3, "its heading stays")
+        for (from, to) in [(0.1, 0.8), (0.8, 0.2)] as [(CGFloat, CGFloat)] {
+            move(from: CGPoint(x: part.minX + part.width * from, y: part.midY), to: CGPoint(x: part.minX + part.width * to, y: part.midY))
+            check("a finger that slid sideways")
+        }
+        let wanted = list.buttons["contents-sources"].firstMatch
+        bring(wanted, "Sources in Contents", in: part)
+        tap(wanted, "Sources in Contents")
+        until("a tap still opens the chapter") { pagePlace() > place + 300 }
+    }
+
+    /// The iPad's column can be closed: the chapter stays at the top, and the text stands in the middle of the room with the column and without.
+    func testClosingTheColumnKeepsTheChapter() throws {
+        try XCTSkipUnless(isPad, "a phone has no column of contents")
+        for side in [UIDeviceOrientation.portrait, .landscapeLeft] {
+            launch(page: Essay.toddler.path, probe: """
+            (function () { var h = Array.from(document.querySelectorAll('h2')).filter(function (e) { return e.getClientRects().length && !e.closest('details, figure, nav.cr, #site-menu, #share-panel'); }).pop();
+              var r = h.getBoundingClientRect(); return JSON.stringify({ wide: document.documentElement.clientWidth, off: Math.abs(Math.round(r.left - (document.documentElement.clientWidth - r.right))) }); })()
+            """)
+            turn(side)
+            let chapter = openContents().buttons["contents-ch4"].firstMatch.label, beside = pageSays()
+            XCTAssertLessThanOrEqual(beside["off"] as? Int ?? 99, 2, "the text stands in the middle beside the column")
+            goToChapter("ch4")
+            closeTheColumn()
+            until("the chapter '\(chapter)' stays at the top when the column closes") {
+                pageItems().contains { $0.type == .staticText && $0.label == chapter && $0.frame.minY > window.minY && $0.frame.minY < window.midY }
+            }
+            var alone: [String: Any] = [:]
+            until("the page has the whole window") { alone = pageSays(); return (alone["wide"] as? Int ?? 0) > (beside["wide"] as? Int ?? .max) }
+            XCTAssertLessThanOrEqual(alone["off"] as? Int ?? 99, 2, "the text stands in the middle without the column")
+        }
+    }
+
     /// Duet's third walk, N4: a row of an article's own list of contents stayed underlined after a finger had scrolled over
     /// it, as if it had been chosen. In an experiment it stayed red as well.
     func testAFingerThatScrollsOverARowLeavesNoMark() {

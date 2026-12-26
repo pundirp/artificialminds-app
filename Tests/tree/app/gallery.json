@@ -1,0 +1,53 @@
+{ "product": "app", "area": "Gallery (Still Point)", "order": 4,
+  "behaviours": [
+    { "id": "gallery-open-and-swipe",
+      "says": "A tap opens the picture tapped, a swipe shows the next, and Close returns to the collection.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/GalleryTests/testAPictureOpensAndASwipeShowsTheNext", "places": ["iPhone SE", "iPad Pro 13-inch"]},
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/GalleryTests/testAPictureOpensAndASwipeShowsTheNext", "places": ["iPhone Duo folded"]} ] },
+    { "id": "gallery-turn-keeps-place",
+      "says": "A turn keeps the pictures that were in sight, also when a picture was open.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/GalleryTests/testATurnKeepsThePicturesInSight", "places": ["iPhone SE", "iPad Pro 13-inch"]},
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/GalleryTests/testATurnKeepsThePicturesInSight", "places": ["iPhone Duo folded", "iPad mini"]} ] },
+    { "id": "gallery-pinch-enlarges",
+      "says": "Two fingers make a picture larger and bring it back whole, and a pull down puts it away.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/GalleryTests/testAPinchMakesThePictureLarger", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "gallery-zoom-corners",
+      "says": "After a zoom out four corners show for a moment where the reader looked, and none with Reduce Motion.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/GalleryTests/testCornersShowTheLastZoomedArea", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "gallery-grip",
+      "says": "The grip of the line stays under the finger, and the viewer moves once when it lifts.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/GalleryTests/testTheGripGoesThroughTheCollection", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "gallery-drag-taken-away",
+      "says": "A drag of the grip that is taken away changes nothing, and a turn during it keeps the number.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/GalleryTests/testADragTakenAwayChangesNothing", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "gallery-opens-from-thumbnail",
+      "says": "A picture grows out of its own thumbnail and goes back into it, and with Reduce Motion nothing moves.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/GalleryTests/testAPictureOpensFromItsThumbnail", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "gallery-note-whole",
+      "says": "A picture's note opens whole over the arrows, nothing lies on the picture, and a picture with no note offers none.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ViewerTests/testTheNoteOpensWholeOverTheArrows", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
+    { "id": "gallery-note-on-its-side",
+      "says": "With the device on its side the note can be read whole, at the usual and the largest text.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ViewerTests/testTheNoteOpensWholeOnItsSide", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "gallery-save",
+      "says": "Save to Photos says that it saved, asks before a second copy, and says so when it is refused.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ViewerTests/testSavingSaysWhatItDid", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "gallery-bad-picture",
+      "says": "A picture that cannot be read says so, and its neighbours still show.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ViewerTests/testAPictureThatCannotBeReadSaysSo", "places": ["iPhone SE"]} ] },
+    { "id": "gallery-today",
+      "says": "Today's picture stands whole in the middle, and one quiet line opens and closes the introduction.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ViewerTests/testTodaysPictureAndTheIntroduction", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] }
+  ] }

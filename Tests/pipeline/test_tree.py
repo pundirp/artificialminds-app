@@ -82,11 +82,6 @@ class Tree(unittest.TestCase):
         os.remove(os.path.join(self.root, "tools/check-a.py"))
         self.assertIn("check: its test tools/check-a.py is not there", self.faults())
 
-    def test_older_files_may_wait(self):
-        self.put("UITests/Old.swift", "class OldTests: XCTestCase {\n    func testOld() { }\n}\n")
-        self.assertIn("OldTests/testOld hangs under no behaviour", self.faults())
-        self.assertNotIn("testOld", self.faults(not_moved_yet=["UITests/Old.swift"]))
-
     def test_what_cannot_be_read_stops(self):
         for text in ("{", '{"product": "app"}', {"product": "app", "area": "A", "behaviours": [{"id": "x"}]}):
             with self.subTest(text):

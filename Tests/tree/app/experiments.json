@@ -1,0 +1,32 @@
+{ "product": "app", "area": "Experiments", "order": 3,
+  "behaviours": [
+    { "id": "experiment-close-returns",
+      "says": "Close, and a swipe back, leave an experiment and return to its row in the list.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testCloseReturnsToTheSameRow", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "experiment-row-after-a-turn",
+      "says": "After a turn over an experiment its card is in sight on the way back, by Close and by the essay.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testTheRowIsInSightAfterATurn", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "mirror-search-typing",
+      "says": "The Mirror Search takes a typed line, File it can be reached over the keyboard, and the page goes on.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testTheMirrorSearchTakesATypedLineAndFilesIt", "places": ["iPhone SE", "iPad Pro 13-inch"]},
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testTheMirrorSearchTakesATypedLineAndFilesIt", "places": ["iPhone Duo folded"]} ] },
+    { "id": "light-begins-by-finger",
+      "says": "In Where the Light Begins a finger that scrolls answers nothing, and one that takes the marker or taps the column answers.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testAScrollOverTheColumnAnswersNothing", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "stitched-movie-by-finger",
+      "says": "In The Stitched Movie a tap on the change finds it, one beside it does not, and the blank goes and comes back.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testTheStitchedMovieAnswersATapOnTheChange", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "experiment-and-its-essay",
+      "says": "An essay leads to its experiment and From the essay leads back to the same essay, with no second copy.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testAnEssayAndItsExperimentLeadToEachOther", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "experiment-text-size",
+      "says": "An open experiment follows the text size and keeps the reader's answer.",
+      "tests": [
+        {"level": "quick", "kind": "check", "test": "tools/test-experiment-type.js"} ] }
+  ] }

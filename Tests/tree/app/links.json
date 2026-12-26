@@ -1,0 +1,24 @@
+{ "product": "app", "area": "Links and addresses", "order": 13,
+  "behaviours": [
+    { "id": "link-and-back",
+      "says": "A link to another essay opens it, and a swipe back returns to the same point.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/LinksTests/testALinkToAnotherEssayComesBackToTheSamePoint", "places": ["iPhone SE", "iPad Pro 13-inch"]},
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/LinksTests/testALinkToAnotherEssayComesBackToTheSamePoint", "places": ["iPhone Duo folded"]} ] },
+    { "id": "outside-link",
+      "says": "A link to another website opens the browser, and the article waits at the same point.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/LinksTests/testALinkToAnotherSiteLeavesTheAppAndKeepsThePlace", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "address-starts-the-app",
+      "says": "An address from outside starts the app at its chapter, its picture or Home.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/LinksTests/testAnAddressStartsTheAppAtItsPlace", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "address-wins",
+      "says": "An address wins over whatever the app was bringing back.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/LinksTests/testAnAddressWinsOverWhatIsComingBack", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "app-follows-the-site",
+      "says": "The app follows the website: new, changed and removed pieces arrive, and a bad file changes nothing.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/FollowTheSiteTests/testTheAppFollowsTheSite", "places": ["iPhone SE"]} ] }
+  ] }

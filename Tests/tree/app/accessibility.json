@@ -1,0 +1,15 @@
+{ "product": "app", "area": "Accessibility", "order": 16,
+  "behaviours": [
+    { "id": "gallery-says-the-title",
+      "says": "VoiceOver is given each new picture's title and the way each arrow goes.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SpokenTests/testTheViewerSaysWhereItsArrowsGoAndEachNewTitle", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "search-says-the-count",
+      "says": "VoiceOver is given the number of results, in Search and in the Menu's search over an article.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SpokenTests/testSearchSaysHowManyResultsItFound", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "controls-named-and-sized",
+      "says": "Every control has a name, a finger's size and its place in the reading order.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SpokenTests/testEveryControlHasItsNameItsSizeAndItsPlace", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] }
+  ] }

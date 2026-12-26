@@ -1,0 +1,32 @@
+{ "product": "app", "area": "Menu", "order": 8,
+  "behaviours": [
+    { "id": "menu-scroll-opens-nothing",
+      "says": "A tap on an article in the Menu opens it, and a finger that rests and scrolls or slides sideways opens nothing.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testAFingerThatRestsAndThenScrollsOpensNothing", "places": ["iPhone SE", "iPad Pro 13-inch"]},
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testAFingerThatRestsAndThenScrollsOpensNothing", "places": ["iPhone Duo folded"]} ] },
+    { "id": "menu-map-scroll-opens-nothing",
+      "says": "The same holds on the Menu's site map and on Search's rows, and a pull from the top closes the Menu.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testAFingerThatScrollsTheSiteMapOpensNothing", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "menu-actions-on-top",
+      "says": "The Menu's rows are those that apply to the page under it.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTheRowsAreThoseOfThePageUnderTheMenu", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "menu-top-and-contents",
+      "says": "Top of page and Contents in the Menu lead there, from an essay and from the Gallery.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTopOfPageAndContentsDoTheirWork", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "menu-load-more",
+      "says": "The Menu starts with full rows of articles, the open one marked among them, and Load more brings the rest.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTheFirstViewHoldsFullRowsAndLoadMoreShowsTheRest", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "menu-typing",
+      "says": "Typing in the Menu finds articles and chapters, offers the full search where it finds none, and an empty field brings the rows back.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTypingInTheMenuFindsArticlesAndChapters", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "menu-map-is-searchs-map",
+      "says": "The site map in the Menu is the one in Search, and its rows open their place.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTheMenusSiteMapIsSearchs", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] }
+  ] }

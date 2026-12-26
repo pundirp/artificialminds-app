@@ -1,0 +1,11 @@
+{ "product": "app", "area": "Privacy", "order": 20,
+  "behaviours": [
+    { "id": "test-build-counts-nothing",
+      "says": "A test build counts no visit and opens nothing on the live site.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/VisitCountTests/testATestBuildSendsNothing", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "one-page-one-count",
+      "says": "With counting on, one opening is one count, and a jump or Back is none.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/VisitCountTests/testOnePageIsOneCount", "places": ["iPhone SE"]} ] }
+  ] }

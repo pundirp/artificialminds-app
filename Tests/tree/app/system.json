@@ -1,0 +1,15 @@
+{ "product": "app", "area": "Widget and Spotlight", "order": 19,
+  "behaviours": [
+    { "id": "widget-picture",
+      "says": "The widget has its picture from the bundle alone.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SystemTests/testTheWidgetHasItsPictureFromTheBundle", "places": ["iPhone SE"]} ] },
+    { "id": "spotlight-holds-the-essays",
+      "says": "The phone's own index holds the essays under their titles.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SystemTests/testThePhonesSearchHoldsTheEssays", "places": ["iPhone SE"]} ] },
+    { "id": "spotlight-opens-the-essay",
+      "says": "A tap on an essay in the phone's search opens it.",
+      "tests": [],
+      "why_none": "The phone's search screen is the system's: in the simulator it does not always open or show the app's items, so a test of it could not be trusted. The index is tested above, and the unit tests hold the address of each item. A person tries it by hand before a release." }
+  ] }

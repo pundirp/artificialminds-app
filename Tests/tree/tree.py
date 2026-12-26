@@ -154,10 +154,9 @@ def faults(root, tree=None):
             out.append(f"{c['id']}: no check has the level {c['level']} and the kind {c['kind']}")
         out += [f"{c['id']}: its test {t} is not there" for t in c["files"] if not os.path.exists(os.path.join(root, t))]
 
-    # No test without a line in the tree. `not_moved_yet` names whole files of older tests that wait for theirs.
+    # No test without a line in the tree.
     in_tree = {"/".join(t.split("/")[-2:]) for t in named}
-    waits = {f for a in tree["areas"] for f in a.get("not_moved_yet", [])}
-    out += [f"{p}: {n} hangs under no behaviour. Tests/STEWARD.md says how a test gets in" for n, p in screens.items() if n not in in_tree and p not in waits]
+    out += [f"{screens[n]}: {n} hangs under no behaviour. Tests/STEWARD.md says how a test gets in" for n in screens if n not in in_tree]
     for folder in ("Tests", "tools", "Testing"):
         for base, folders, files in os.walk(os.path.join(root, folder)):
             folders[:] = [d for d in folders if d not in ("node_modules", "__pycache__", ".build")]

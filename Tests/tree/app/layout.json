@@ -1,0 +1,28 @@
+{ "product": "app", "area": "Layout at every size", "order": 15,
+  "behaviours": [
+    { "id": "largest-text-fits",
+      "says": "At the largest text no word or button of the tabs and Settings is off the screen or over another.",
+      "tests": [
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/LargestTextTests/testNothingIsWiderThanTheScreen", "places": ["iPhone SE", "iPad Pro 13-inch"]},
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/LargestTextTests/testNothingIsWiderThanTheScreen", "places": ["iPhone Duo folded", "iPad mini"]} ] },
+    { "id": "largest-text-fits-over-a-tab",
+      "says": "The same holds for an open card, Search with the keyboard up, Contents and the share panel.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/LargestTextTests/testWhatOpensOverATabFitsAtTheLargestText", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "menu-largest-text",
+      "says": "At the largest text the Menu shows four articles, and its rows hold their words whole.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTheMenuAtTheLargestText", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "no-word-broken",
+      "says": "No title on Home or in the Menu breaks inside a word, and a one-line title stands level with its picture.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/LargestTextTests/testNoTitleIsBrokenInsideAWord", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
+    { "id": "ipad-tabs-stay",
+      "says": "On an iPad the four tabs stay in the bar at every text size.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/LargestTextTests/testAnIPadsTabsStayInTheBar", "places": ["iPad Pro 13-inch", "iPad mini"]} ] },
+    { "id": "sheets-fill-after-a-turn",
+      "says": "After typing and a turn, Search and the Menu fill their sheets to the foot.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn", "places": ["iPad Pro 13-inch"]} ] }
+  ] }
