@@ -2,7 +2,7 @@
 
 **The new system catches 31 of 37 real faults, 18 of them before a build. The gate takes 13 to 15 minutes for 20 tests, each on two devices. Ready to replace the old tests: no.**
 
-It is close. The gate does its work: it takes about half the time of the old one, and it said no to a fault that I made up, in words that anybody understands. What is missing is the full run. It alone sees 13 of the 37 faults, somebody has to start it by hand, and it has not been green yet.
+It is close. The gate does its work: it takes about half the time of the old one, and it said no to a fault that I made up, in words that anybody understands. The full run is what holds me back. It alone sees 13 of the 37 faults, somebody has to start it by hand, and as a whole it has not been green yet. With ten of the old faults in the app at once, the gate still said yes.
 
 **Five changes, most useful first:**
 
@@ -108,6 +108,8 @@ Seconds from the gate's green run 51875325402. Fault 25 breaks every test that s
 | 19 | `copy-link-says-so` | 45 s | 38 s | none |
 | 20 | `largest-text-fits` | 51 s | 47 s | none |
 
+**The gate with ten old faults in the app at once was green:** 43 of 43, in 13 min 11 s (51898385883). The ten are 6, 8, 10, 19, 23, 26, 27, 29, 32 and 36. Three tests of the full run went red with the same ten (51900330485), so the faults were awake. This is what late means for a reader.
+
 **Gate tests that catch nothing here and guard nothing a reader would miss:** none. Eleven of the 20 catch no fault of the list, and four more catch fault 25 alone, but a reader would miss each thing they guard. `experiment-close-returns` comes nearest: beside the other swipes back it adds that the list stands within 2 points of its old place.
 
 **Faults that nothing catches, with the cheapest test for each:**
@@ -140,7 +142,7 @@ The branch is `duet/scratch-fixer`, and it stays. The fault: "Copy link" leaves 
 1. **The README's own local command fails on a healthy copy.** In a fresh clone `quick --allow-missing-toolchain` ends in FAILED, because the page check wants fonts that `npm ci` brings. The line that installs them stands near the end of the README.
 2. **Green looks like the end.** The quick check says "15 ran, 15 passed". It does not say that the behaviour just changed is tested in the gate alone and has not been looked at.
 3. **The way to try the gate on one's own branch is missing.** The README names `ready/...` and the runs with planted faults. The plain command stands only in a comment in `gate.yml`.
-4. **A red full run means nothing yet.** The first whole one (51887664385) had 7 failures, and the repair (`f2f6964`) changed the tests alone. After it the run of those tests (51894244649) still has one test red on both devices, `search-whole-map`.
+4. **A red full run means nothing yet.** The first whole one (51887664385) had 7 failures, and the repair (`f2f6964`) changed the tests alone. After it the run of those tests (51894244649) had one test red on both devices, `search-whole-map`. That one was green on the SE an hour later, at `8163491` (51898064098). I have seen no whole run since the first.
 
 ## 5. The website's tests
 
@@ -175,4 +177,4 @@ One small test would catch four of the twelve: a list of words and signs, like t
 - **The second readers' own reports** are not in the repository. I took their faults from the commit messages.
 - **Not counted,** because nobody has cured them: the nearly empty cat and mouse box on the iPad Pro and the open Duo, and the small rest of fault 16.
 
-Branches: `duet/tests-1` (the old faults and my two workflows), `duet/scratch-fixer` (part 4). Neither goes anywhere. On the Mac: 51892356032, 51894956544, 51897568189. On Linux: 51892415354, 51894009890, 51894370280. After each run on the Mac its log was searched for paths, and none was found. The run 51894598910 I cancelled while it waited, to give its place to part 4.
+Branches: `duet/tests-1` (the old faults and my two workflows), `duet/scratch-fixer` (part 4). Neither goes anywhere. On the Mac: 51892356032, 51894956544, 51897568189, 51898385883, 51900330485. On Linux: 51892415354, 51894009890, 51894370280. After each run on the Mac its log was searched for paths, and none was found. The run 51894598910 I cancelled while it waited, to give its place to part 4.
