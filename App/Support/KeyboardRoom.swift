@@ -87,6 +87,8 @@ private struct KeyboardCover: UIViewRepresentable {
 
         private func measure() {
             guard let window else { return }
+            isAccessibilityElement = true; accessibilityIdentifier = "h21-probe"; accessibilityTraits = .staticText
+            accessibilityLabel = "shown \(Keyboard.shared.shown) keys \(Keyboard.shared.frame) window \(window.bounds) bounds \(bounds) here \(convert(bounds, to: nil)) keys here \(convert(Keyboard.shared.frame, from: window.screen.coordinateSpace))"
             let keys = Keyboard.shared
             guard keys.shown, !keys.frame.isNull else { return told(0) }
             let there = convert(keys.frame, from: window.screen.coordinateSpace)

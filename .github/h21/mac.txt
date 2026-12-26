@@ -1,3 +1,5 @@
-# first round
-se-new | mac | new | iPhone SE (3rd generation) | SearchTests ProbeTests PanelsTests SpokenTests/testSearchSaysHowManyResultsItFound
-ipad-new | mac | new | iPad Pro 13-inch (M5) | SearchTests ProbeTests SpokenTests/testSearchSaysHowManyResultsItFound IconMotionTests/testTheLensLooksWhenTheLastResultGoes
+# second round
+se-new | mac | new | iPhone SE (3rd generation) | SearchTests/testTheLastResultComesOverTheKeyboard ProbeTests/testKeyboardProbe SearchTests/testAResultOpensAtItsLineAndComesBackToTheResults SearchTests/testTheSiteMapStandsBeforeTypingAndWhenNothingIsFound SeamFixTests/test3MenuSiteMapIsSearchsMap
+se-old | mac | old | iPhone SE (3rd generation) | SearchTests/testTheLastResultComesOverTheKeyboard ProbeTests/testKeyboardProbe SearchTests/testAResultOpensAtItsLineAndComesBackToTheResults SearchTests/testTheSiteMapStandsBeforeTypingAndWhenNothingIsFound SearchTests/testResultsAtTheLargestTextAreNotCut
+ipad-new | mac | new | iPad Pro 13-inch (M5) | SearchTests/testTheLastResultComesOverTheKeyboard ProbeTests/testKeyboardProbe SearchTests/testAResultOpensAtItsLineAndComesBackToTheResults SearchTests/testTheSiteMapStandsBeforeTypingAndWhenNothingIsFound SeamFixTests/test3MenuSiteMapIsSearchsMap
+ipad-old | mac | old | iPad Pro 13-inch (M5) | SearchTests/testTheLastResultComesOverTheKeyboard ProbeTests/testKeyboardProbe SearchTests/testAResultOpensAtItsLineAndComesBackToTheResults SearchTests/testTheSiteMapStandsBeforeTypingAndWhenNothingIsFound
