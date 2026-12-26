@@ -28,8 +28,13 @@ enum TestSwitch {
     static let plainTabs = has("-uiTestingPlainTabs")
     /// The icons behave as with the system's Reduce Motion, which a test cannot switch on (MovingInk).
     static let still = has("-uiTestingReduceMotion")
-    /// Two buttons at Settings' foot that adjust the slider as VoiceOver does, which a test cannot (AdjustProbe).
-    static let adjust = has("-uiTestingAdjust")
+    /// Buttons at Settings' foot that adjust the slider as VoiceOver does, which a test cannot (AdjustProbe).
+    /// `-uiTestingAdjust size-slider`: for the control of that name.
+    static let adjust: String? = {
+        let a = ProcessInfo.processInfo.arguments
+        guard let i = a.firstIndex(of: "-uiTestingAdjust"), i + 1 < a.count else { return nil }
+        return a[i + 1]
+    }()
     /// Pictures from the network answer only after 20 s (step 4, F21: the viewer must not wait blank for them).
     static let picturesSlow = has("-uiTestingPicturesSlow")
     /// Step 6, F3 (iPads): `-uiTestingCutAt 25 -uiTestingCutFor 40`: every request fails as with no connection from 25 s
@@ -50,6 +55,8 @@ enum TestSwitch {
     /// Follow the site (17 December 2026): `-uiTestingSiteAt <port>` sends every request for the site to a test server
     /// on this machine's loopback address, 127.0.0.1, at that port (LocalSiteClient). Nothing reaches the live site.
     static let siteAt: UInt16? = value("-uiTestingSiteAt").flatMap { UInt16(exactly: $0) }
+    /// `-uiTestingSiteInside`: the site's part is played by the app's own bundle (InsideSiteClient), and nothing leaves the app.
+    static let siteInside = has("-uiTestingSiteInside")
     /// `-uiTestingWatchFile hero.webp`: the last "served" line of the reader's trace for that file name is kept apart
     /// (AppModel.watchedFile), so a test can read which copy of one file a page got, and its size.
     static let watchFile: String? = {
@@ -78,6 +85,9 @@ enum TestSwitch {
     /// SWALLOW1 (step 7e): the reader's first load is not asked for, and asking again starts it. SWALLOW2: both loads of
     /// the first web view are not asked for, and the second web view starts it (SiteWebView.swallowLeft).
     /// SPARESILENT (step 7e): a spare's blank page never counts as loaded, so its page process seems never to answer.
+    /// STOREFULL: the device is full as soon as the gallery's pictures are to be kept.
+    /// PICTURESLATE: with the site inside, each full-size picture takes a fifth of a second. PICTURESMISS: every fourth of them is
+    /// refused when it is first asked for.
     /// SLOWCOVERS: screens go up and down five times slower, as on a phone that is short of time (fix-reader2, F7R).
     /// LINECANCEL: the picture viewer's line loses its touch to another gesture after 2.5 s (PictureLine).
     /// LINETURN: the window turns on its side 2 s after a finger takes hold of that line. The test tool cannot turn the device while
@@ -107,7 +117,8 @@ enum TestSwitch {
     static let siteDown = false
     static let plainTabs = false
     static let still = false
-    static let adjust = false
+    static let adjust: String? = nil
+    static let siteInside = false
     static let picturesSlow = false
     static let a28CapContinue = false
     static let drawTrace = false

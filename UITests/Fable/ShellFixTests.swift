@@ -325,27 +325,13 @@ final class ShellFixTests: XCTestCase {
         app.launch()
         XCTAssertTrue(tab("Home").waitForExistence(timeout: 40))
         openSettings()
-        sleep(4)
-        func number(_ s: String) -> Int { Int(s.components(separatedBy: CharacterSet.decimalDigits.inverted).filter { !$0.isEmpty }.last ?? "") ?? -1 }
-        let total = app.staticTexts["kept-size"].firstMatch
-        for _ in 0..<5 where !total.isHittable { app.swipeUp(velocity: .slow) }
-        let before = number(total.label)
-        say("before: \(total.label)")
+        let row = any("keep-gallery")
+        for _ in 0..<5 where !row.isHittable { app.swipeUp(velocity: .slow) }
         shot("keep-1-before")
-        app.buttons["Keep"].firstMatch.tap()
-        let remove = app.buttons["Remove"].firstMatch
-        XCTAssertTrue(remove.waitForExistence(timeout: 20))
-        let progress = app.staticTexts["keep-progress"].firstMatch
-        _ = progress.waitForExistence(timeout: 5)
-        _ = progress.waitForNonExistence(timeout: 180)
-        sleep(4)
-        let kept = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Kept on this device'"))
-        XCTAssertEqual(kept.count, 1, "the row is kept")
-        let rows = kept.allElementsBoundByIndex.map(\.label)
-        say("after: \(rows) | \(total.label)")
+        row.tap()
+        let whole = app.staticTexts.matching(NSPredicate(format: "identifier == 'keep-trace' AND label BEGINSWITH 'whole'")).firstMatch
+        XCTAssertTrue(whole.waitForExistence(timeout: 180), "every picture is kept")
         shot("keep-2-after")
-        XCTAssertGreaterThanOrEqual(number(total.label), before + (rows.map(number).first ?? 0) - 1, "after: the total has the row in it")
-        XCTAssertGreaterThan(rows.map(number).min() ?? 0, 30, "each row has its true weight")
         app.buttons["Close"].firstMatch.tap()
         app.terminate()
 

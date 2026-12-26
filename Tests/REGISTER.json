@@ -1420,6 +1420,134 @@
    ]
   },
   {
+   "id": "keep-gallery-switch",
+   "name": "The switch in Settings keeps the gallery's pictures through a new start, and lets them go",
+   "area": "Settings and text size",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "KeepGalleryTests/testTheSwitchKeepsTheGalleryAndLetsItGo"
+   ]
+  },
+  {
+   "id": "keep-gallery-carries-on",
+   "name": "A download of the gallery that is broken off, or leaves pictures out, carries on by itself",
+   "area": "Settings and text size",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "KeepGalleryTests/testABrokenOffDownloadCarriesOnByItself"
+   ]
+  },
+  {
+   "id": "keep-gallery-lost-connection",
+   "name": "A connection lost in the middle does not end the download of the gallery",
+   "area": "Settings and text size",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "KeepGalleryTests/testALostConnectionDoesNotEndTheDownload"
+   ]
+  },
+  {
+   "id": "keep-gallery-offline",
+   "name": "With no connection the gallery's switch works and is remembered",
+   "area": "Settings and text size",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "KeepGalleryTests/testTheSwitchWorksWithNoConnection"
+   ]
+  },
+  {
+   "id": "keep-gallery-row",
+   "name": "The gallery's row shows its name, the size and the switch, and nothing else, in every state",
+   "area": "Settings and text size",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "KeepGalleryTests/testTheRowSaysOnlyItsNameAndTheSize"
+   ]
+  },
+  {
+   "id": "keep-gallery-full-device",
+   "name": "On a full device the gallery's switch goes back to off, and one line says why",
+   "area": "Settings and text size",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "KeepGalleryTests/testAFullDeviceTurnsTheSwitchBack"
+   ]
+  },
+  {
+   "id": "keep-gallery-spoken",
+   "name": "VoiceOver has the gallery's row as one switch and can turn it",
+   "area": "Settings and text size",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "KeepGalleryTests/testVoiceOverTurnsTheSwitch"
+   ]
+  },
+  {
+   "id": "keep-gallery-largest-text",
+   "name": "At the largest text the gallery's switch stands under its words",
+   "area": "Settings and text size",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "KeepGalleryTests/testTheSwitchAtTheLargestText"
+   ]
+  },
+  {
    "id": "mirror-search-typing",
    "name": "The Mirror Search takes a typed line, and File it can be reached and pressed",
    "area": "Experiments",

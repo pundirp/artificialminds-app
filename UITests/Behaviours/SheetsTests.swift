@@ -58,7 +58,7 @@ final class SheetsTests: FingerCase {
         let menu = Sheet(name: "Menu", close: frame(inFront(buttons("Close")), "Close"), lead: frame(field, "the Menu's field"), first: top, row: map,
                          heading: frame(app.staticTexts["Articles"].firstMatch, "the heading Articles"), words: words(of: map, after: 34))
         tap(app.buttons["menu-settings"].firstMatch, "Settings in the Menu")
-        let size = frame(any("settings-offline"), "the row Keep for offline"), reading = frame(any("settings-reading"), "the heading Reading")
+        let size = frame(buttons("Privacy policy").firstMatch, "the row Privacy policy"), reading = frame(any("settings-reading"), "the heading Reading")
         let settings = Sheet(name: "Settings", close: frame(inFront(buttons("Close")), "the way out of Settings"), lead: frame(any("settings-title"), "the title Settings"),
                              first: reading, row: size, heading: reading, words: words(of: size, after: 0))
         closeSettings()

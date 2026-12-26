@@ -342,14 +342,12 @@ final class MatchSiteTests: XCTestCase {
         open(nil)
         app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
-        let gallery = app.staticTexts["The gallery\u{2019}s pictures"].firstMatch
+        let gallery = any("keep-gallery")
         for _ in 0..<6 where !(gallery.exists && gallery.isHittable) { app.swipeUp(velocity: .slow) }
         sleep(1)
         shot("settings")
         XCTAssertTrue(gallery.isHittable, "the gallery's row stays")
-        XCTAssertTrue(app.buttons["Keep"].firstMatch.exists, "with its button")
-        XCTAssertTrue(any("kept-size").exists)
+        XCTAssertEqual(gallery.label, "Keep the gallery\u{2019}s pictures offline")
         XCTAssertFalse(app.staticTexts["All essays and experiments"].exists)
-        XCTAssertEqual(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Kept on this device'")).count, 0)
     }
 }

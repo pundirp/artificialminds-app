@@ -266,6 +266,72 @@ private struct SidewaysPan: UIGestureRecognizerRepresentable {
     }
 }
 
+/// Settings' switch: a row whose words say what is on, a grey line under them, and the switch at the right margin. A finger
+/// anywhere on the row turns it, and one that slides the knob does too. At the accessibility sizes it stands under the words.
+struct SheetSwitch: View {
+    @Environment(\.dynamicTypeSize) private var size
+    var words: String
+    var under: String
+    /// Nil until it is known: drawn off, and it takes no tap.
+    var on: Bool?
+    var id: String
+    /// A finger that scrolls the sheet turns nothing.
+    var drag: DragGuard
+    var turn: (Bool) -> Void
+    @State private var turns = 0
+
+    var body: some View {
+        let large = size.isAccessibilitySize
+        Button { drag.tap { flip() } } label: {
+            SheetRow(words: words, rule: false) {
+                Text(verbatim: under).sheetType(.small)
+                if large { SwitchKnob(on: on == true, flip: flip).padding(.top, SheetGrid.first) }
+            } trailing: {
+                if !large { Color.clear.frame(width: SwitchKnob.width + 4, height: 1) }      // 16 from the words
+            }
+            .overlay(alignment: .trailing) { if !large { SwitchKnob(on: on == true, flip: flip) } }
+        }
+        .buttonStyle(.plain)
+        .disabled(on == nil)
+        .sensoryFeedback(.selection, trigger: turns)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: words)).accessibilityValue(Text(verbatim: (on == true ? "On, " : "Off, ") + under))
+        .accessibilityRemoveTraits(.isButton).accessibilityAddTraits(.isToggle)
+        .accessibilityAction { flip() }
+        .accessibilityIdentifier(id)
+    }
+
+    private func flip() {
+        guard let on else { return }
+        turns += 1
+        turn(!on)
+    }
+}
+
+/// 51 by 31, at every text size.
+private struct SwitchKnob: View {
+    static let width: CGFloat = 51
+    var on: Bool
+    var flip: () -> Void
+    @State private var from: CGFloat?
+    @State private var to: CGFloat = 0
+
+    var body: some View {
+        Capsule().fill(on ? Theme.ink : Theme.hair)
+            .overlay(alignment: on ? .trailing : .leading) {
+                Circle().fill(.white).shadow(color: .black.opacity(0.2), radius: 3, y: 1).padding(2)
+            }
+            .frame(width: Self.width, height: 31)
+            .animation(InkPlay.still ? nil : .easeOut(duration: 0.2), value: on)
+            .contentShape(Rectangle())
+            .gesture(SidewaysPan { finger in
+                if let finger { to = finger; if from == nil { from = finger }; return }
+                if let from, abs(to - from) > 8, (to > from) != on { flip() }
+                from = nil
+            })
+    }
+}
+
 /// An article's words as large as its page has them, on the cards' pink: under the slider, and as high at every stop. They
 /// fade at its foot. VoiceOver leaves it out: the slider's value says the size.
 struct SheetPreview: View {

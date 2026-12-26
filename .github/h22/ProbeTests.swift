@@ -26,4 +26,10 @@ final class ProbeTests: FingerCase {
         app.terminate()
         launch(textSize: "XXXL"); openSettings(); shot("xxxl")
     }
+    func testTree() {
+        launch(.fresh, ["-uiTestingAdjust", "size-slider"]); openSettings()
+        for x in everything() where x.inList && (x.id == "size-slider" || x.label.contains("Text size") || x.label.contains("Standard") || x.label == "A" || x.label.contains("machinery")) { say("\(x.type.rawValue) id '\(x.id)' label '\(x.label.prefix(30))' \(x.frame) path \(x.path.suffix(5))") }
+        for x in app.descendants(matching: .any).matching(identifier: "size-slider").allElementsBoundByIndex { say("slider \(x.elementType.rawValue) \(x.frame) \(String(describing: x.value))") }
+        for x in app.staticTexts.matching(NSPredicate(format: "label == 'Text size'")).allElementsBoundByIndex { say("text \(x.identifier) \(x.frame) \(String(describing: x.value))") }
+    }
 }

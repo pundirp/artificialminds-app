@@ -2,7 +2,7 @@
 import SwiftUI
 import UIKit
 
-/// UI tests only (`-uiTestingAdjust`): does to a control what VoiceOver does when a reader swipes up or down on it, and shows what
+/// UI tests only (`-uiTestingAdjust`): does to a control what VoiceOver does when a reader swipes up or down on it or taps it twice, and shows what
 /// VoiceOver is given. The test tool has no way to do either: its own `adjust` moves a finger. The control is found among the
 /// elements that the system hands to VoiceOver, so one that VoiceOver cannot reach is not found here.
 struct AdjustProbe: View {
@@ -33,7 +33,7 @@ struct AdjustProbe: View {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
             var visited = Set<ObjectIdentifier>()
             guard let now = windows.lazy.compactMap({ find($0, &visited) }).first else { seen = "gone"; return }
-            seen = [now.accessibilityLabel ?? "", now.accessibilityValue ?? "", now.accessibilityTraits.contains(.adjustable) ? "adjustable" : "fixed"].joined(separator: ", ")
+            seen = [now.accessibilityLabel ?? "", now.accessibilityValue ?? "", now.accessibilityTraits.contains(.adjustable) ? "adjustable" : now.accessibilityTraits.contains(.toggleButton) ? "switch" : "fixed"].joined(separator: ", ")
         }
     }
 

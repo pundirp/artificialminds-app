@@ -103,7 +103,7 @@ final class SettingsTests: FingerCase {
     /// VoiceOver has the slider as one control with its name and the chosen size. A swipe up or down goes one stop, and a
     /// double tap changes nothing. The preview's words are not read out.
     func testVoiceOverAdjustsTheTextSize() {
-        launch(.fresh, ["-uiTestingAdjust"])
+        launch(.fresh, ["-uiTestingAdjust", "size-slider"])
         let list = openSettings(), slider = sizeSlider
         let inside = app.scrollViews.containing(.any, identifier: "size-slider").firstMatch
         XCTAssertFalse(inside.staticTexts.matching(NSPredicate(format: "label CONTAINS 'machinery'")).firstMatch.exists, "the words of the preview are not read out")
@@ -144,16 +144,15 @@ final class SettingsTests: FingerCase {
         let list = openSettings(), slider = sizeSlider
         let inside = app.scrollViews.containing(.any, identifier: "size-slider").firstMatch
         noLine("the top of Settings", in: list, but: slider)
-        let second = atRest(inside.staticTexts["On this device"].firstMatch), offline = any("settings-offline").frame
-        say("the preview ends at \(slider.preview.maxY), the second heading \(second), its first row \(offline)")
+        let second = atRest(inside.staticTexts["On this device"].firstMatch), keep = any("keep-gallery").frame
+        say("the preview ends at \(slider.preview.maxY), the second heading \(second), its row \(keep)")
         XCTAssertEqual(second.minY - slider.preview.maxY, 40, accuracy: 1.5, "the space over the second section")
-        XCTAssertEqual(offline.minY - second.maxY, 8, accuracy: 1.5, "the space under its heading")
+        XCTAssertEqual(keep.minY - second.maxY, 8, accuracy: 1.5, "the space under its heading")
         let last = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Send a message'")).firstMatch
         bring(last, "Send a message, the last row", in: list)
-        let third = atRest(inside.staticTexts["Artificial Minds"].firstMatch), about = buttons("About Artificial Minds").firstMatch.frame, now = any("kept-size").frame
-        say("what the device holds \(now), the third heading \(third), its first row \(about)")
-        // The grey line over it has 10 of its own.
-        XCTAssertEqual(third.minY - now.maxY, 50, accuracy: 1.5, "the space over the third section")
+        let third = atRest(inside.staticTexts["Artificial Minds"].firstMatch), about = buttons("About Artificial Minds").firstMatch.frame, over = any("keep-gallery").frame
+        say("the switch's row \(over), the third heading \(third), its first row \(about)")
+        XCTAssertEqual(third.minY - over.maxY, 40, accuracy: 1.5, "the space over the third section")
         XCTAssertEqual(about.minY - third.maxY, 8, accuracy: 1.5, "the space under its heading")
         // The two rows that open here stand together, and the one that opens in Safari comes after them.
         let privacy = buttons("Privacy policy").firstMatch.frame
@@ -192,6 +191,5 @@ final class SettingsTests: FingerCase {
         }
         // The letters keep to their ends of the line: paper alone stands between each A and the handle's room.
         for gap in slider.gaps { XCTAssertEqual(look(gap).ink, 0, accuracy: 0.001, "room between a letter and the line, at \(gap)") }
-        bring(app.buttons["Keep"].firstMatch, "Keep, under the gallery's row", in: list)
     }
 }

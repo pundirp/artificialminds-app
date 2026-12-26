@@ -516,7 +516,7 @@ final class ShellTests: XCTestCase {
 
     // MARK: Settings, Search, keys
 
-    /// B-20, C-17: Keep 44 points; C-15: no "Keeping" line when nothing was asked; C-18: the sizes; B-19: Escape.
+    /// B-20, C-17: the row to keep has a finger's 44 points; C-18: the sizes; B-19: Escape.
     func testB20SettingsAndKeys() {
         launch()
         sleep(20)   // the app's own keeping of the newest pieces runs meanwhile (C-15)
@@ -527,20 +527,8 @@ final class ShellTests: XCTestCase {
         XCTAssertTrue(done.waitForExistence(timeout: 5))
         sleep(1)
         shot("B20-1-settings")
-        // Keep, or Remove where an earlier test kept a set (the simulator keeps its data between tests).
-        let keeps = app.buttons.matching(NSPredicate(format: "label == 'Keep' OR label == 'Remove'"))
-        // One row to keep since sitting 16: every essay and experiment is in the app (its row says so, with no button).
-        XCTAssertEqual(keeps.count, 1, "one Keep row, the gallery's")
-        for k in 0..<keeps.count {
-            let f = keeps.element(boundBy: k).frame
-            note("B20-keep-\(k)", "\(f)")
-            // Half a point of slack: on a @3x iPhone a 44-point frame reads back as 43.99999999999997 (ui-matrix hunt).
-            XCTAssertGreaterThanOrEqual(f.height, 44 - 0.5)
-            XCTAssertGreaterThanOrEqual(f.width, 44 - 0.5)
-        }
-        if app.buttons.matching(NSPredicate(format: "label == 'Remove'")).count == 0 {
-            XCTAssertFalse(any("keep-progress").exists, "no keeping line when nothing was asked to be kept")
-        }
+        // One row to keep since sitting 16, with one switch since 26 December 2026. The whole row turns it.
+        XCTAssertGreaterThanOrEqual(any("keep-gallery").frame.height, 44 - 0.5)
         note("C18-sizes", app.staticTexts.allElementsBoundByIndex.map(\.label).filter { $0.contains("MB") }.joined(separator: "\n"))
         audit("B20-settings-hit-areas", types: .hitRegion)
         app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
@@ -630,33 +618,6 @@ final class ShellTests: XCTestCase {
         if app.windows.firstMatch.frame.width < 600 {
             XCTAssertTrue(any("intro-close").exists && any("intro-close").isHittable, "Home comes back at its top")
         }
-    }
-
-    /// A20, A22: Keep: the row says Keeping while it keeps, and the sizes keep their units.
-    func testA20KeepStatesAgree() {
-        launch()
-        app.buttons["Menu"].firstMatch.tap()
-        app.buttons["Settings"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["Close"].firstMatch.waitForExistence(timeout: 5))
-        // An earlier test may have kept both sets: remove them first, so this one starts from nothing kept.
-        sleep(2)
-        for _ in 0..<2 {
-            let r = app.buttons.matching(NSPredicate(format: "label == 'Remove'")).firstMatch
-            if r.exists { r.tap(); sleep(2) }
-        }
-        let keep = app.buttons.matching(NSPredicate(format: "label == 'Keep'")).firstMatch
-        XCTAssertTrue(keep.waitForExistence(timeout: 5))
-        keep.tap()
-        sleep(3)
-        shot("A20-1-keeping")
-        let progress = any("keep-progress")
-        note("A20-states", "progress: \(progress.exists ? progress.label : "none")\nsize: \(any("kept-size").label)")
-        XCTAssertTrue(progress.exists || app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Kept on this device'")).firstMatch.exists)
-        for _ in 0..<12 where any("keep-progress").exists { sleep(5) }
-        shot("A20-2-kept")
-        note("A20-after", "size: \(any("kept-size").label)")
-        let remove = app.buttons.matching(NSPredicate(format: "label == 'Remove'")).firstMatch
-        if remove.exists { remove.tap(); sleep(2) }
     }
 
     // MARK: Audit

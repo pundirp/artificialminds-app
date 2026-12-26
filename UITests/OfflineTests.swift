@@ -35,21 +35,12 @@ final class OfflineTests: XCTestCase {
         XCTAssertTrue(tab("Home").waitForExistence(timeout: 30))
         app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
-        let keep = app.buttons["Keep"]
-        XCTAssertTrue(keep.firstMatch.waitForExistence(timeout: 10))
-        while keep.firstMatch.exists && keep.firstMatch.isHittable { keep.firstMatch.tap(); sleep(1) }
-        // Wait until keeping ends: the progress line has gone for 10 seconds (at most 6 minutes).
-        let progress = app.staticTexts["keep-progress"]
-        var quiet = 0
-        for _ in 0..<360 {
-            quiet = progress.exists ? 0 : quiet + 1
-            if quiet >= 10 { break }
-            sleep(1)
-        }
+        let row = app.descendants(matching: .any).matching(identifier: "keep-gallery").firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 10))
+        if (row.value as? String)?.hasPrefix("Off") == true { row.tap() }
+        let whole = app.staticTexts.matching(NSPredicate(format: "identifier == 'keep-trace' AND label BEGINSWITH 'whole'")).firstMatch
+        XCTAssertTrue(whole.waitForExistence(timeout: 360), "every picture is kept")
         shot("09-settings-kept")
-        let size = app.staticTexts["kept-size"]
-        let note = XCTAttachment(string: size.exists ? size.label : "no size line")
-        note.name = "\(device)-09-kept-size"; note.lifetime = .keepAlways; add(note)
     }
 
     func test2EverythingOpensWithNoConnection() {

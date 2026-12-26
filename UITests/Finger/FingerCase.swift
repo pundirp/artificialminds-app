@@ -53,12 +53,12 @@ class FingerCase: XCTestCase {
         case comingBack
     }
 
-    /// Starts the app. Every start is offline, or asks a test server on this machine alone (`-uiTestingSiteAt` and its
+    /// Starts the app. Every start is offline, or has the site inside the app, or asks a test server on this machine alone (`-uiTestingSiteAt` and its
     /// port): any other is refused, so that no test can call the live site.
     func launch(_ start: Start = .fresh, _ more: [String] = [], textSize: String? = nil, environment: [String: String] = [:],
                 file: StaticString = #filePath, line: UInt = #line) {
         var arguments = ["-uiTesting"] + more
-        if !more.contains("-uiTestingSiteAt") { arguments.append("-uiTestingOffline") }
+        if !more.contains("-uiTestingSiteAt"), !more.contains(Self.siteInside) { arguments.append("-uiTestingOffline") }
         switch start {
         case .fresh: arguments += ["-uiTestingFreshFolder", "-uiTestingForgetPlace", "-latestLastVisit", "", "-introDismissed", "YES", "-textStep", "1"]
         case .keeping: arguments += ["-uiTestingRestore", "-uiTestingForgetPlace"]
@@ -79,10 +79,13 @@ class FingerCase: XCTestCase {
         }
     }
 
+    /// The app answers itself for the site, from what it carries (InsideSiteClient), so it can download and still asks nobody.
+    static let siteInside = "-uiTestingSiteInside"
+
     /// Whether the app, started with these switches, can reach nothing outside this machine.
     static func isCutOff(_ arguments: [String]) -> Bool {
         guard arguments.contains("-uiTesting") else { return false }
-        if arguments.contains("-uiTestingOffline") { return true }
+        if arguments.contains("-uiTestingOffline") || arguments.contains(siteInside) { return true }
         guard let at = arguments.firstIndex(of: "-uiTestingSiteAt"), at + 1 < arguments.count else { return false }
         return UInt16(arguments[at + 1]) != nil
     }

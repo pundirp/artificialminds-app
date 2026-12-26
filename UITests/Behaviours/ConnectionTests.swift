@@ -18,7 +18,7 @@ final class ConnectionTests: FingerCase {
         bring(keep, "Keep for offline in the notice")
         tap(keep, "Keep for offline in the notice")
         appears(any("settings-title"), "Settings")
-        let heading = any("settings-offline"), list = settingsList
+        let heading = any("keep-gallery"), list = settingsList
         until("Settings shows its part about keeping for offline") { heading.exists && list.contains(heading.frame) }
     }
 

@@ -16,7 +16,7 @@ final class OfflineSettingsTargetTests: XCTestCase {
         tap(app.buttons["Keep for offline"].firstMatch)
         let done = app.buttons["Close"].firstMatch
         XCTAssertTrue(done.waitForExistence(timeout: 8))
-        let heading = app.staticTexts["settings-offline"].firstMatch
+        let heading = app.descendants(matching: .any).matching(identifier: "keep-gallery").firstMatch
         let visible = heading.wait(for: \.isHittable, toEqual: true, timeout: 5)
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = "QA-060 " + category

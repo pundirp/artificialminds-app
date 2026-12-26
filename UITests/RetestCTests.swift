@@ -282,40 +282,6 @@ final class RetestCTests: XCTestCase {
         sleep(1)
     }
 
-    /// R2-C-03: the gallery's Remove frees what its Keep took, and the rows add up to the line under them.
-    func testR2C03KeepAndRemove() {
-        launch()
-        app.buttons["Menu"].firstMatch.tap()
-        app.buttons["Settings"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["Close"].firstMatch.waitForExistence(timeout: 5))
-        sleep(3)
-        func megabytes() -> Double {
-            let l = any("kept-size").label
-            let n = l.components(separatedBy: CharacterSet(charactersIn: "0123456789.").inverted).filter { !$0.isEmpty }.first
-            return Double(n ?? "") ?? -1
-        }
-        let remove = app.buttons.matching(NSPredicate(format: "label == 'Remove'")).firstMatch
-        if remove.exists { remove.tap(); sleep(8) }
-        let start = megabytes()
-        shot("R2C03-1-start")
-        let keep = app.buttons.matching(NSPredicate(format: "label == 'Keep'")).firstMatch
-        XCTAssertTrue(keep.waitForExistence(timeout: 5))
-        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label == 'Keep' OR label == 'Remove'")).count, 1,
-                       "one row to keep: the essays are in the app")
-        keep.tap()
-        for _ in 0..<36 { sleep(5); if !any("keep-progress").exists && remove.exists { break } }
-        sleep(3)
-        let kept = megabytes()
-        shot("R2C03-2-kept")
-        if remove.exists { remove.tap() }
-        sleep(10)
-        let after = megabytes()
-        shot("R2C03-3-removed")
-        let rows = app.staticTexts.allElementsBoundByIndex.map(\.label).filter { $0.contains("MB") }.joined(separator: "\n")
-        note("R2C03", "start \(start) MB, kept \(kept) MB, after Remove \(after) MB\n\(rows)")
-        if kept > start + 10 { XCTAssertLessThan(after, start + 3, "Remove frees what Keep took") }
-    }
-
     /// Tester A retest R2-a-02: between the search sheet going and the reader coming, paper, not Home.
     func testR2a02SearchResultNoFlash() {
         launch()

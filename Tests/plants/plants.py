@@ -193,6 +193,14 @@ plant("preview-read-aloud", "text-size-spoken", "VoiceOver reads a line about an
 plant("handle-glides-all-the-same", "text-size-reduce-motion", "The handle glides with Reduce Motion switched on", says="never between two stops")
 plant("line-in-settings", "settings-sections", "A hair line stands over About, Send a message and Privacy policy again: the owner's comment of 26 December", says="a hair line stands there")
 plant("sections-stand-closer", "settings-sections", "The sections of Settings stand 24 points apart, as the groups of a list do", says="the space over the second section")
+plant("keep-forgotten-after-a-quit", "keep-gallery-switch", "The switch is on and nobody writes it down: after a quit it is off and the pictures are gone", says="arrive by themselves|after a new start")
+plant("off-keeps-the-pictures", "keep-gallery-switch", "Switched off, the pictures stay on the device", says="the pictures are gone")
+plant("keep-gives-up", "keep-gallery-carries-on", "Pictures that failed once are never asked for again: until 26 December the reader had to press Keep a second time", says="arrive by themselves")
+plant("switch-dead-without-connection", "keep-gallery-offline", "With no connection the switch takes no tap, as Keep did", says="the switch is On after a tap")
+plant("keep-row-tells-its-progress", "keep-gallery-row", "The row counts files again: the owner's comment of 26 December", says="nothing else stands in the section|one line for the label")
+plant("switch-in-another-colour", "keep-gallery-row", "The switch is the system's green when it is on", says="the switch's track")
+plant("switch-stays-on-a-full-device", "keep-gallery-full-device", "On a full device the switch stays on and nothing is kept", says="the switch is Off on a full device")
+plant("voiceover-cannot-turn-the-switch", "keep-gallery-spoken", "A double tap of VoiceOver on the switch does nothing", says="VoiceOver has the switch On")
 plant("slider-outgrows-its-row", "text-size-largest-text", "The slider's letters and handle grow with the largest text, past their row", says="the handle stands on the stop|the slider's line|room between")
 plant("last-results-under-the-keys", "search-last-over-the-keys", "The last results of a short list stay under the keyboard", says="under the keyboard|does not bring it into sight|over the keyboard")
 plant("nothing-found-empties-the-list", "search-map-and-nothing-found", "When nothing is found the articles go too", says="the first article")
@@ -437,6 +445,13 @@ private struct PlantedFoot: ViewModifier {
 '''),
     ("App/Latest/LatestView.swift", ".fixedSize(horizontal: false, vertical: true)\n            }\n            // As on Home", '.fixedSize(horizontal: TestSwitch.plant == "titles-do-not-wrap", vertical: true)\n            }\n            // As on Home'),
     ("App/Settings/SettingsView.swift", 'SheetHeading(text: "On this device", section: true)', 'SheetHeading(text: "On this device", section: true).padding(.bottom, TestSwitch.plant == "words-over-words" ? -50 : 0)'),
+    ("App/Shell/AppModel.swift", "if want { l.keep.insert(.galleryPictures) } else", 'if want { if TestSwitch.plant != "keep-forgotten-after-a-quit" { l.keep.insert(.galleryPictures) } } else if TestSwitch.plant != "off-keeps-the-pictures"'),
+    ("App/Shell/AppModel.swift", "let pause = KeepPass.pause(afterMisses: keepMisses)", 'let pause = TestSwitch.plant == "keep-gives-up" ? 9999 : KeepPass.pause(afterMisses: keepMisses)'),
+    ("App/Shell/AppModel.swift", "guard let fetcher, let was = galleryWanted, was != on else { return }", 'guard let fetcher, let was = galleryWanted, was != on, online || TestSwitch.plant != "switch-dead-without-connection" else { return }'),
+    ("App/Shell/AppModel.swift", "guard generation == keepGeneration, galleryWanted == true else { return }", 'guard generation == keepGeneration, galleryWanted == true, TestSwitch.plant != "switch-stays-on-a-full-device" else { return }'),
+    ("App/Settings/SettingsView.swift", "        if model.storeFull {\n", '        if TestSwitch.plant == "keep-row-tells-its-progress", model.galleryWanted == true { SecondaryText(text: Text(verbatim: "Keeping, 15 of 99 files"), marks: false) }\n        if model.storeFull {\n'),
+    ("App/Support/SheetParts.swift", "Capsule().fill(on ? Theme.ink :", 'Capsule().fill(on ? TestSwitch.plant == "switch-in-another-colour" ? Color.green : Theme.ink :'),
+    ("App/Support/SheetParts.swift", ".accessibilityAction { flip() }", '.accessibilityAction { if TestSwitch.plant != "voiceover-cannot-turn-the-switch" { flip() } }'),
     # The test's own side: each test starts the app with the fault of this round. tools/plant.py fills in the tables.
     ("UITests/Finger/FingerCase.swift", "        guard Self.isCutOff(arguments) else {", '''        let test = String(name.dropLast().split(separator: " ").last ?? "")
         let round = ProcessInfo.processInfo.environment["AM_PLANT_ROUND"] ?? ""

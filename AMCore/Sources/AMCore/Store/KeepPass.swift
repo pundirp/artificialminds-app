@@ -55,6 +55,10 @@ public enum KeepPass {
         return true
     }
 
+    /// How many seconds to wait before a pass that left something out is run again: a quarter of a minute at first, twice as
+    /// long each time, and never more than a quarter of an hour.
+    public static func pause(afterMisses n: Int) -> Double { min(900, 15 * pow(2, Double(min(max(0, n), 10)))) }
+
     /// Every address the ledger learnt from a stored page or style sheet, by address key.
     public static func learnt(_ ledger: Ledger) -> Set<String> {
         Set(ledger.assets.values.flatMap { $0 }.map(SiteURL.key))

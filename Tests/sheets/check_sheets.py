@@ -27,8 +27,8 @@ SHEETS = {
     "Share": ([("App/Support/SharePanel.swift", "SharePanelView"), ("App/Support/SharePanel.swift", "ShareRow")],
               ["SheetHeader", "SheetTitle", "SheetRow", "ArticleCard"]),
     "Settings": ([("App/Settings/SettingsView.swift", "SettingsView"), ("App/Settings/SettingsView.swift", "NavRowLabel"),
-                  ("App/Settings/SettingsView.swift", "NavRow"), ("App/Settings/SettingsView.swift", "KeepRow")],
-                 ["SheetHeader", "SheetTitle", "SheetHeading", "SheetRow", "SheetSlider", "SheetPreview", "SecondaryText"]),
+                  ("App/Settings/SettingsView.swift", "NavRow")],
+                 ["SheetHeader", "SheetTitle", "SheetHeading", "SheetRow", "SheetSlider", "SheetPreview", "SheetSwitch", "SecondaryText"]),
 }
 OWN = {
     "a font": r"Theme\.(?:serif|sans)|\.font\(|\.italic\(|\bSmallCapsLabel\b",
@@ -40,7 +40,7 @@ OWN = {
 LINES = r"\bSheetRow\((?![^\n]*\brule: false)|\bSheetRule\b|\bDivider\("
 ALLOWED = {
     ".font(.system(size: 1)).opacity(0.01)": "Settings: the trace that a screen test reads, which nobody sees",
-    ".tint(Theme.ink)": "Settings: the bar that shows how far a Keep has come, and the system's own controls",
+    ".tint(Theme.ink)": "Settings: the system's own controls",
     ".underline(color: Theme.hair)": "Search: the line under Show 9 more",
     ".bold().foregroundStyle(Theme.ink)": "Search: the typed word in a sentence",
     "Theme.ink.opacity(sheet && state.up ? 0.04 : 0)": "Share: the veil over the page",

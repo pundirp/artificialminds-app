@@ -87,7 +87,7 @@ struct SettingsView: View {
                             .accessibilityIdentifier("settings-trace")
                     }
                     #if DEBUG
-                    if TestSwitch.adjust { AdjustProbe(id: "size-slider") }
+                    if let id = TestSwitch.adjust { AdjustProbe(id: id) }
                     #endif
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -104,46 +104,35 @@ struct SettingsView: View {
         .presentationSizing(SettingsSizing(large: typeSize.isAccessibilitySize))
         .tint(Theme.ink)
         .background { KeyCatcher(escape: { dismiss() }).frame(width: 1, height: 1).accessibilityHidden(true) }   // Escape (B-19)
-        .task { await refreshKeptAsync() }
+        .task { model.readKept() }
     }
 
-    /// What the app keeps on the device: a section that stands by itself, so that it can be drawn anew without the rest.
+    /// One switch: the app keeps the gallery's pictures, or it does not. How far a download has come and what went wrong with
+    /// it stand nowhere (the owner, 26 December 2026: "It's just a setting, they switch it on and tell them 44 MB"). The size
+    /// stands there before anything is fetched (Guideline 4.2.3).
     @ViewBuilder private var onThisDevice: some View {
         SheetHeading(text: "On this device", section: true)
-        SheetRow(words: Words.keepForOffline, rule: false)
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("settings-offline")
+        SheetSwitch(words: Words.keepGallery, under: gallerySize, on: model.galleryWanted, id: "keep-gallery", drag: drag) { model.keepGallery($0) }
             .id(Page.offline)
-        KeepRow(set: .galleryPictures, title: Words.keepGallery, drag: drag, changed: refreshKept)
-        // The progress of a Keep is shown in the kept row itself ("Keeping, 15 of 29 files"), and the row says
-        // "Kept" only when it is done, so the rows and the line below agree (blind A20, C-15).
         if model.storeFull {
             SecondaryText(text: Text(Words.deviceFull), marks: false)   // drafted in sitting 1; shown now (review S-04)
                 .accessibilityIdentifier("device-full")
         }
-        // Everything on the device for reading: what the app carries (every essay and experiment, with
-        // their files) and what it has fetched (Home's and the gallery's pictures, the gallery kept at
-        // full size) (blind C-18, C retest R2-C-03, DeviceSizes).
-        SecondaryText(text: Text("On this device now: \(Words.megabytes(model.deviceSizes.total))"), marks: false)   // Draft words, for the owner.
-            .accessibilityIdentifier("kept-size")
-            .onChange(of: model.keepProgress?.done) { _, _ in model.refreshKeptBytes() }
-        // "The app also keeps the essays you open and the three newest, …" is not shown in 1.0: every essay
-        // is in the app, so the line no longer told the truth (C retest R2-C-03; for the owner).
+        if AppModel.tracing {
+            // UI tests only: what the row does not say.
+            Text(verbatim: "\(model.galleryKept ? "whole" : "part"), \(model.keepBreaks) breaks")
+                .font(.system(size: 1)).opacity(0.01)
+                .accessibilityIdentifier("keep-trace")
+        }
+    }
+
+    private var gallerySize: String {
+        model.index.flatMap { OfflinePolicy.size(of: .galleryPictures, index: $0, measured: model.measuredKeepSizes) }.map(Words.megabytes) ?? ""
     }
 
     private static func name(_ step: Double) -> String {
         let percent = Int((100 * step).rounded())
         return (percent <= 100 ? "Standard" : percent <= 110 ? "Medium" : percent <= 120 ? "Large" : "Extra large") + " " + String(percent) + "%"
-    }
-
-    @State private var keptSets: [KeepSet] = []
-    private var anyKept: Bool { !keptSets.isEmpty }
-
-    private func refreshKept() { Task { await refreshKeptAsync() } }
-    private func refreshKeptAsync() async {
-        model.refreshKeptBytes()
-        guard let ledger = await model.fetcher?.currentLedger() else { return }
-        keptSets = [KeepSet.galleryPictures].filter { ledger.keep.contains($0) }
     }
 }
 
@@ -169,8 +158,8 @@ extension EnvironmentValues {
     }
 }
 
-/// Keep controls appear in stages as the ledger and gallery originals are checked. The
-/// first non-empty layout can be several rows shorter than the final Settings sheet.
+/// The line that the device is full can come a moment after the rest. The first non-empty layout can be shorter than the
+/// final Settings sheet.
 private struct SettingsLinkReturn: ViewModifier {
     @Binding var target: SettingsView.Page?
     @State private var laidOut = false
@@ -227,109 +216,5 @@ struct NavRow: View {
     @State private var plays = 0
     var body: some View {
         Button { drag.tap { plays += 1; action() } } label: { NavRowLabel(title: title, plays: plays) }.buttonStyle(SheetPress())
-    }
-}
-
-struct KeepRow: View {
-    @Environment(AppModel.self) private var model
-    var set: KeepSet
-    var title: String
-    var drag: DragGuard
-    var changed: () -> Void = {}
-    @State private var kept: Bool?
-    @State private var galleryCount: (available: Int, total: Int)?
-    @State private var changing = false
-    private var complete: Bool? {
-        if self.set == .galleryPictures { return galleryCount.map { $0.available == $0.total } }
-        return !model.incompleteSets.contains(set)
-    }
-
-    @Environment(\.dynamicTypeSize) private var typeSize
-
-    var body: some View {
-        // At the accessibility sizes the words "Keep" and "Remove" go under the row's, which then have its width and wrap by
-        // whole words (tester A retest R2-a-10: "The gallery' / s pictures" beside the button at AX5 on the SE).
-        let retry = kept == true && complete == false && !model.keepingSets.contains(set)
-        let canKeep = model.online && !(retry && model.lowData)
-        let stacked = typeSize.isAccessibilitySize || retry
-        SheetRow(words: title, rule: false) {
-            if kept == true, model.keepingSets.contains(set), let p = model.keepProgress {
-                Text(Words.keeping("\(p.done)", of: "\(p.total) files")).sheetType(.small)   // draft: the count, not yet bytes
-                    .accessibilityIdentifier("keep-progress")
-            } else if let size = model.index.flatMap({ OfflinePolicy.size(of: set, index: $0, measured: model.measuredKeepSizes) }) {
-                // "Kept" only when the files arrived; a set with files missing reads as not kept and offers Keep again
-                // (review S-05).
-                // Kept, the row gives what is on the device, so the rows add up to the line under them.
-                let whole = kept == true && complete == true
-                let own = set == .galleryPictures ? model.deviceSizes.gallery : 0
-                Text(whole ? Words.kept(Words.megabytes(own > 0 ? own : size)) : Words.megabytes(size)).sheetType(.small)
-            }
-            if retry, set == .galleryPictures, let count = galleryCount {
-                // Keep the viewer's count visible after an incomplete pass, even offline.
-                Text("\(Image(systemName: "exclamationmark.circle")) \(count.available) of \(count.total)").sheetType(.small)
-                    .accessibilityLabel(Text("\(count.available) of \(count.total)"))
-                    .accessibilityIdentifier("keep-gallery-available")
-                ProgressView(value: Double(count.available), total: Double(count.total))
-                    .tint(Theme.ink)
-                    .accessibilityHidden(true)
-            }
-            if stacked { actions(retry: retry, canKeep: canKeep) }
-        } trailing: {
-            if !stacked { actions(retry: retry, canKeep: canKeep) }
-        }
-        .task(id: model.keepRevision) {
-            let revision = model.keepRevision
-            guard let fetcher = model.fetcher else { return }
-            let ledger = await fetcher.currentLedger()
-            guard !Task.isCancelled, revision == model.keepRevision, !changing else { return }
-            kept = ledger.keep.contains(set)
-            guard kept == true, set == .galleryPictures, let index = model.index, let store = model.store else { return }
-            let available = await Task.detached(priority: .utility) {
-                KeepPass.galleryAvailability(index: index, ledger: ledger, stored: store.has,
-                                             carries: { fetcher.carries($0, hash: nil) })
-            }.value
-            guard !Task.isCancelled, revision == model.keepRevision, !changing else { return }
-            galleryCount = available
-        }
-    }
-
-    @ViewBuilder private func actions(retry: Bool, canKeep: Bool) -> some View {
-        if let kept {
-            // A failed Keep can be retried, or removed even without a connection. At the accessibility sizes the two words
-            // stand one under the other, as far apart as the room that a finger has over and under each.
-            let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2 * SheetGrid.gap))
-                : AnyLayout(HStackLayout(spacing: SheetGrid.margin))
-            layout {
-                if !kept || retry {
-                    word(Words.keep) { change(true) }.disabled(!canKeep).opacity(canKeep ? 1 : 0.6)
-                }
-                if kept { word(Words.remove) { change(false) } }
-            }
-            .disabled(changing)
-        }
-    }
-
-    /// A word at the row's end, with a finger's room round it that the row does not grow by (blind B-20, C-17: the hit area
-    /// was the word alone, 36 by 18).
-    private func word(_ name: String, action: @escaping () -> Void) -> some View {
-        Button { drag.tap(action) } label: {
-            SheetLabel(text: name).fixedSize().frame(minWidth: 44, minHeight: 44, alignment: .trailing).contentShape(Rectangle())
-        }
-        .buttonStyle(SheetPress())
-        .padding(.vertical, -SheetGrid.gap)
-    }
-
-    private func change(_ on: Bool) {
-        guard !changing else { return }
-        changing = true
-        let set = self.set
-        Task {
-            await model.fetcher?.updateLedger { l in if on { l.keep.insert(set) } else { l.keep.remove(set) } }
-            kept = on
-            galleryCount = nil
-            changing = false
-            changed()
-            model.planKeeping()
-        }
     }
 }

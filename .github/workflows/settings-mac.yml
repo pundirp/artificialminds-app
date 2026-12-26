@@ -30,7 +30,7 @@ jobs:
     timeout-minutes: ${{ matrix.host == 'mac' && 28 || 55 }}
     strategy:
       fail-fast: false
-      max-parallel: 1
+      max-parallel: 2
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - name: Get the commit
