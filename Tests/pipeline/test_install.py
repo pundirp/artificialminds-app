@@ -136,7 +136,7 @@ class Install(unittest.TestCase):
             self.assertGreaterEqual(int(step.split("timeout-minutes:")[1].split()[0]) * 60, install.LONGEST + 60, name)
 
     def test_the_one_summary_names_it_and_stays_red(self):
-        parts = os.path.join(self.folder, "parts", "quick-pages", "test-results")
+        parts = os.path.join(self.folder, "parts", "quick-layout-widths", "test-results")
         os.makedirs(parts)
         for attempt, there in ((1, True), (2, False)):
             with open(os.path.join(parts, "install-failed.json"), "w") as f:

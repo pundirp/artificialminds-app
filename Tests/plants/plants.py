@@ -27,6 +27,9 @@ def plant(name, of, what, *edits, says, switches=(), page="", on=(), needs=""):
 plant('place-lost-under-picture-script', 'reader-place', 'The place is lost where a picture stands at the top: the fault of build 17',
       ('Contract/reader.js', 'Math.min(1, (readingLine - r.top) / r.height)', 'Math.min(1, Math.max(0, (readingLine - r.top) / r.height))'),
       says='FAIL')
+plant('path-is-second-guessed', 'kept-places', 'On a page that did not change the kept path is not followed where a picture without words stands: the first cure of 24 December',
+      ('Contract/reader.js', 'el = byPath(s.path); }', 'el = byPath(s.path); if (el && !quote(el.textContent)) el = null; }'),
+      says='kept-places .* left at')
 plant('newspaper-keeps-its-step', 'reader-clipping', 'After the full-size newspaper Back must be pressed twice',
       ('Contract/reader.js', 'if (!wasOpen && !(history.state && history.state.clipOverlay)) return false;', 'return false;'),
       says='FAIL')

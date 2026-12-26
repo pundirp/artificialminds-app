@@ -80,8 +80,12 @@ jobs:
           path: artifacts/test-results
 
   pages:
-    name: Article layout
+    name: ${{ matrix.row == 'kept-places' && 'Kept places' || 'Article layout' }}
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        row: [layout-widths, kept-places]
     timeout-minutes: 18             # up to 11 for the install; the tests themselves have 7
     steps:
       - uses: actions/checkout@v7
@@ -108,11 +112,11 @@ jobs:
       - name: Start the clock
         run: echo "AM_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - name: Run the page checks
-        run: python3 tools/test.py ${{ inputs.plants && 'plant page' || 'quick --kind page' }}
+        run: python3 tools/test.py ${{ inputs.plants && 'plant' || 'quick --only' }} ${{ matrix.row }}
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: quick-pages
+          name: quick-${{ matrix.row }}
           path: |
             artifacts/test-results
             artifacts/pages

@@ -13,7 +13,7 @@
       "says": "A chapter that a link opened is marked in Contents.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ContentsTests/testAChapterOpenedByItsAddressIsMarked", "places": ["iPhone SE", "iPad Pro 13-inch"],
-         "waiting": "likely an app fault: on an iPad the column marks nothing until the page is scrolled"} ] },
+         "waiting": "likely an app fault, now and then: on an iPad the column marks nothing until the page is scrolled (red in 4 of 10 tries)"} ] },
     { "id": "contents-mark-follows",
       "says": "Beside the page the mark in Contents follows it, also under a moving finger, and at the title nothing is marked.",
       "tests": [
