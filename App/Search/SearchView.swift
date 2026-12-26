@@ -165,6 +165,7 @@ struct SearchContent: View {
         results = model.search?.searchForReader(String(query.prefix(SearchCap.characters)), pass: .searchKey) ?? .empty
         if lens.looks(after: results.status) { glances += 1 }
         fieldFocused = false
+        ScratchHang.plant()                 // SCRATCH
     }
 
     private func row(_ item: OutlineItem) -> some View {
@@ -433,3 +434,29 @@ final class EscapeField: UITextField {
 
 /// How much of a query is searched and kept in the field (review R-21).
 enum SearchCap { static let characters = 200 }
+
+/// SCRATCH, never merged: what a second reader plants as the keyboard goes.
+@MainActor enum ScratchHang {
+    static func plant() {
+        let what = ProcessInfo.processInfo.environment["AM_HANG"] ?? ""
+        guard !what.isEmpty, let window = UIApplication.shared.connectedScenes.compactMap({ ($0 as? UIWindowScene)?.keyWindow }).first else { return }
+        func freeze(after s: Double) { DispatchQueue.main.asyncAfter(deadline: .now() + s) { while true { Thread.sleep(forTimeInterval: 1) } } }
+        func ghost() {
+            let v = UIView(frame: CGRect(x: -500, y: 0, width: 20, height: 20)); v.isUserInteractionEnabled = false; window.addSubview(v)
+            UIView.animate(withDuration: 900) { v.frame.origin.y = 300 }
+        }
+        switch what {
+        case "freeze": freeze(after: 0.05)
+        case "late": ghost(); freeze(after: 10)
+        case "ghost": ghost()
+        case "spin", "spinold":
+            let s = UIActivityIndicatorView(style: .medium); s.center = CGPoint(x: 180, y: 400); s.isUserInteractionEnabled = false
+            window.addSubview(s); s.startAnimating(); ghost()
+        case "dot":
+            let d = UIView(frame: CGRect(x: 100, y: 400, width: 12, height: 12)); d.backgroundColor = .red; d.isUserInteractionEnabled = false; window.addSubview(d)
+            func go(_ right: Bool) { UIView.animate(withDuration: 1) { d.frame.origin.x = right ? 200 : 100 } completion: { _ in go(!right) } }
+            go(true); ghost()
+        default: break
+        }
+    }
+}

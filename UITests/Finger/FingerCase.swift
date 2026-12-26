@@ -76,7 +76,7 @@ class FingerCase: XCTestCase {
             return XCTFail("refused to start the app: these switches would let it ask the live site: \(arguments)", file: file, line: line)
         }
         app.launchArguments = arguments
-        app.launchEnvironment = environment
+        app.launchEnvironment = environment.merging(["AM_HANG": state]) { a, _ in a }      // SCRATCH
         knownWindow = nil
         if let address, let url = URL(string: address) {
             #if AM_ISOLATED_REGRESSION

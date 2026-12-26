@@ -79,6 +79,9 @@ jobs:
             else
               python3 tools/test.py "$LEVEL" --screen-lists .gate --shard "$SHARD" ${AM_ONLY:+--only $AM_ONLY}
             fi
+            T="-only-testing:ArtificialMindsUITests/SearchTests/testTheMenusSearchLeavesTheFirstSearchAsItWas"; rm -f .gate/tests-*.txt     # SCRATCH
+            for x in freeze.1 late.1 spinold.2 ghost.2 spin.3 dot.3; do echo "$T" > ".gate/tests-se-$x.txt"; done
+            printf '1 se\n2 se\n3 se\n' > .gate/slots.txt
             BIN="$(sh tools/install-xcodegen.sh)"
             "$BIN/xcodegen" generate --spec project.yml > .gate/xcodegen.log || { tail -5 .gate/xcodegen.log; exit 1; }
           } | python3 -u Tests/gate/scrub.py
