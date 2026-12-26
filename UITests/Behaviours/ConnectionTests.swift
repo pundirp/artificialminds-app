@@ -35,7 +35,6 @@ final class ConnectionTests: FingerCase {
             turn(.portrait)
         }
         let again = inFront(app.buttons.matching(identifier: "offline-keep"))
-        bring(again, "Keep for offline at the usual text")
         tap(again, "Keep for offline at the usual text")
         until("Settings shows that part at the usual text too") { heading.exists && settingsList.contains(heading.frame) }
         closeSettings()

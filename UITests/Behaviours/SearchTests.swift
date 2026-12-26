@@ -300,8 +300,9 @@ final class SearchTests: FingerCase {
         searchAgain(for: "curator")
         appears(found("search-row", "human curation"), "a sentence with a word near to it")
         XCTAssertFalse(found("search-row", "curator").exists, "the names over the Gallery's introduction are no result")
-        searchAgain(for: "404")
-        appears(app.staticTexts[Self.nothingFound].firstMatch, "the website's error page is no result")
+        searchAgain(for: "very convincing dead end")
+        goes(found("search-row", "human curation"), "the results of the last word")
+        XCTAssertFalse(found("search-row", "convincing dead end").exists, "the website's error page is no result")
     }
 
     // MARK: From one word to the next
@@ -424,7 +425,7 @@ final class SearchTests: FingerCase {
         }
         let alone = fromTheMenu("octopus"), hit = found("search-row")
         follow(hit, "the first result of the Menu's search")
-        articleShown("the article of the result")
+        pageIsUp("the page of the result")
         backToTheResults(hit, "the first result of the Menu's search")
         XCTAssertEqual(inFront(count).label, alone, "the results of the Menu's search are there again")
         closeSearch()

@@ -85,6 +85,19 @@ final class ComingBackTests: FingerCase {
     /// closed stays closed.
     func testAScreenLeftOpenComesBack() {
         launch(.keeping, [Self.namedPictures])
+        // The Gallery stands at the picture last seen, also after a turn. This start alone lets the app write down which one that was.
+        guard let _ = openAPicture() else { return }
+        pressLine(gripLine(), at: 50)
+        until("a press on the line goes to picture 50") { placeInCollection() == 50 }
+        let far = buttons(pictureName).firstMatch
+        closeThePicture()
+        until("the thumbnail of picture 50 is in sight") { isInReach(far) }
+        turn(.landscapeLeft)
+        until("the thumbnail of picture 50 is in sight after a turn too") { isInReach(far) }
+        turn(.portrait)
+        tap(tab("Gallery"), "the Gallery tab once more")
+        until("the Gallery is at its top") { isInReach(app.buttons["gallery-today"].firstMatch) }
+
         guard let (tile, _, _) = openAPicture() else { return }
         tap(arrow("Next"), "the arrow to the next picture")
         until("the next picture") { pictureName != tile.label }
