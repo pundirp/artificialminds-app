@@ -77,7 +77,8 @@ final class ComingBackTests: FingerCase {
         quitAndComeBack()
         until("Home is back", within: Self.patienceAtStart) { tab("Home").exists && tab("Home").isSelected }
         sleep(3)
-        XCTAssertTrue(isInReach(any("band-1")), "Home comes back at its top")
+        // Until a reader closes it, the introduction stands over the first card.
+        XCTAssertTrue(isInReach(any("intro-close")) || isInReach(any("band-1")), "Home comes back at its top")
     }
 
     /// After a quit the screen that was open comes back: the picture last tapped, also when another was passed after it, and About. One that was
