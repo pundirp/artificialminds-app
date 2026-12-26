@@ -25,6 +25,8 @@ for list in .gate/tests-*."$slot".txt; do
   state="${what#*-}"; [ "$state" != "$what" ] && [ -z "$round" ] || state=""
   left=$(( end - $(date +%s) ))
   [ "$left" -gt 30 ] || { worst=1; break; }
+  python3 Tests/gate/stalls.py ".gate/$name.log" "$id" "gate-out/stalls-$name" < /dev/null > /dev/null &      # what stood still, when a test hangs
+  watch=$!
   # shellcheck disable=SC2046,SC2086
   TEST_RUNNER_AM_PLANT_ROUND="$round" TEST_RUNNER_AM_STATE="$state" perl -e 'alarm shift; exec @ARGV' "$left" \
     xcodebuild test-without-building -xctestrun "$plan" -destination "id=$id" -derivedDataPath "$PWD/.gate/derived-$slot" \
@@ -32,6 +34,7 @@ for list in .gate/tests-*."$slot".txt; do
     -test-timeouts-enabled YES -maximum-test-execution-time-allowance 180 -default-test-execution-time-allowance 180 -collect-test-diagnostics never \
     $(cat "$list") > ".gate/$name.log" 2>&1
   rc=$?; ran=1
+  kill "$watch"
   [ "$rc" = 0 ] || worst="$rc"
 done
 [ "$ran" = 1 ] || { echo "GATE no list of tests for simulator $slot"; worst=1; }

@@ -17,6 +17,7 @@ class FingerCase: XCTestCase {
     override func setUp() {
         continueAfterFailure = false
         app = XCUIApplication()
+        ToolWaits.watch { [weak self] in self?.say($0) }
     }
 
     override func tearDown() {
