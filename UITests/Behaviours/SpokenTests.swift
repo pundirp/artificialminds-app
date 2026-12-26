@@ -79,10 +79,6 @@ final class SpokenTests: FingerCase {
             let rows = all.filter { $0.type == .button && $0.inList }
             for (a, b) in zip(rows, rows.dropFirst()) where b.frame.maxY < a.frame.minY - 1 && b.frame.minX <= a.frame.minX { XCTFail("\(screen): '\(b.label.prefix(30))' is read after '\(a.label.prefix(30))' and stands over it", line: line) }
             say("\(screen): \(controls.count) controls")
-            // A field's frame is that of its words. Its room is 44 points high: a finger over the words reaches it too.
-            guard controls.contains(where: { $0.type == .textField }) else { return }
-            tapOver(inFront(app.textFields), up: 18, "\(screen): the field, near the upper edge of its room")
-            appears(app.keyboards.firstMatch, "\(screen): the keyboard, after a tap near the field's upper edge", within: 6, line: line)
         }
         for name in Self.tabs { goTo(name); check(name) }
         guard let _ = openAPicture() else { return }
@@ -101,6 +97,19 @@ final class SpokenTests: FingerCase {
         openEssay(.law)
         _ = openContents()
         check("Contents over an essay")
+    }
+
+    /// The field in the Menu and the one in Search stand in a room 44 points high. A finger near its upper edge reaches them too.
+    func testAFieldTakesAFingerOnItsWholeHeight() {
+        for name in ["Search", "Menu"] {
+            launch()
+            tap(inFront(buttons(name)), "the \(name) button")
+            let field = app.textFields.firstMatch, keys = app.keyboards.firstMatch
+            appears(field, "\(name): its field")
+            if keys.exists { continue }          // it opens ready to type
+            tapOver(field, up: 18, "\(name): the field, near the upper edge of its room")
+            appears(keys, "\(name): the keyboard, after a tap near the field's upper edge", within: 6)
+        }
     }
 
     private func arrows(at n: Int, file: StaticString = #filePath, line: UInt = #line) {

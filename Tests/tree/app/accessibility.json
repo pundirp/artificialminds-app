@@ -8,6 +8,11 @@
       "says": "VoiceOver is given the number of results, in Search and in the Menu's search over an article.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SpokenTests/testSearchSaysHowManyResultsItFound", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "fields-take-a-finger",
+      "says": "The search fields take a finger on the whole height of their room, 44 points.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SpokenTests/testAFieldTakesAFingerOnItsWholeHeight", "places": ["iPhone SE", "iPad Pro 13-inch"],
+         "waiting": "an app fault: the Menu's field takes a finger on its words alone, 24 points high (App/Shell/ReadingMenu.swift, TextField)"} ] },
     { "id": "controls-named-and-sized",
       "says": "Every control has a name, a finger's size and its place in the reading order.",
       "tests": [

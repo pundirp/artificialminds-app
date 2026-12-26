@@ -285,8 +285,9 @@ extension FingerCase {
         return .null
     }
 
-    /// The strip at the screen's foot, in points: the home indicator lies there on an iPad, and the system listens in it.
-    static let footStrip: CGFloat = 20
+    /// The strip at the screen's foot, in points: the home indicator lies there, and the system listens in it. An iPhone SE has a
+    /// Home button and no such strip.
+    private var footStrip: CGFloat { !isPad && max(window.width, window.height) <= 667 ? 0 : 20 }
 
     /// The top of the keyboard, when one stands on the screen. The tool gives the place of its keys: the panel they stand on begins
     /// 17 points higher on a phone, and on an iPad it has a row of tools over them, 49 points high.
@@ -299,7 +300,7 @@ extension FingerCase {
 
     /// What a reader has of a part of the screen: nothing under the keyboard, and nothing in the strip at the screen's foot.
     private func room(in part: CGRect) -> CGRect {
-        let foot = min(part.maxY, window.maxY - Self.footStrip, keyboardTop ?? .infinity)
+        let foot = min(part.maxY, window.maxY - footStrip, keyboardTop ?? .infinity)
         return CGRect(x: part.minX, y: part.minY, width: part.width, height: max(1, foot - part.minY))
     }
 
@@ -309,7 +310,7 @@ extension FingerCase {
         let cut = max(part.minY - f.minY, f.maxY - part.maxY, part.minX - f.minX, f.maxX - part.maxX)
         if cut > 0.5 { return "it is cut off: \(points(cut)) points of it stand outside" }
         if let top = keyboardTop, f.maxY - top > 0.5 { return "\(points(f.maxY - top)) points of it are under the keyboard" }
-        let low = f.maxY - (window.maxY - Self.footStrip)
+        let low = f.maxY - (window.maxY - footStrip)
         if low > 0.5 { return "\(points(low)) points of it are in the strip at the screen's foot, under the home indicator" }
         if let over = whatCovers(e, f) { return "it is covered by \(over)" }
         if !isInReach(e) { return "a finger cannot reach it" }
