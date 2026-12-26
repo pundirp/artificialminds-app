@@ -3,7 +3,7 @@
     { "id": "experiment-close-returns",
       "says": "Close, and a swipe back, leave an experiment and return to its row in the list.",
       "tests": [
-        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testCloseReturnsToTheSameRow", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testCloseReturnsToTheSameRow", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "experiment-row-after-a-turn",
       "says": "After a turn over an experiment its card is in sight on the way back, by Close and by the essay.",
       "tests": [

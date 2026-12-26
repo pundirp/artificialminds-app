@@ -24,7 +24,7 @@
     { "id": "sheets-fill-after-a-turn",
       "says": "After typing and a turn, Search and the Menu fill their sheets to the foot.",
       "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn", "places": ["iPad Pro 13-inch"]} ] },
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn", "places": ["iPad Pro 13-inch"]} ] },
     { "id": "sheets-share-edges",
       "says": "The header, the close button, the margins, a row, its words and a card stand alike in the Menu, Contents, Search, Share and Settings.",
       "tests": [

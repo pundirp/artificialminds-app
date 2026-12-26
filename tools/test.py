@@ -10,6 +10,7 @@
   python3 tools/test.py quick --list                what the level holds, without running it
   python3 tools/test.py quick --combine FOLDER      join the jobs' summaries into the level's one summary
   python3 tools/test.py full                        how to start the full run on the owner's Mac, and how the last one ended
+  python3 tools/test.py full --last [COMMIT]        before a build for Apple: has this very code had a green whole full run?
   python3 tools/test.py full --plan                 its jobs, cut from the tree (--only ID or ID@se picks some tests)
   python3 tools/test.py full --screen-lists FOLDER --shard 2    for a Mac job: its simulators, and a list of tests for each
   python3 tools/test.py plant NAME                  plant a known fault and see its test fail (--list names them)
@@ -407,10 +408,14 @@ def level_command(a, root):
             raise Bad("release needs --site FOLDER, a copy of the published website")
         rows = [{**r, "run": [os.path.abspath(a.site) if x == "SITE" else x for x in r["run"]]} for r in rows]
     scope = "whole level"
+    if a.command == "quick" and not (a.kind or a.only):
+        level = {**level, "unseen": unseen(whole)}
     if a.kind:
         rows, scope = [r for r in rows if r["kind"] == a.kind], f"kind {a.kind}"
     if a.only:
         rows, scope = picked(rows, a.only), ", ".join(a.only[:3]) + (f" and {len(a.only) - 3} more" if len(a.only) > 3 else "")
+    if a.command == "full" and a.last:
+        return had_a_green_full_run(a.last, root)
     if a.command == "full" and a.plan:
         return show_plan(rows, root)
     if a.command == "full" and a.keep_seconds:
@@ -441,7 +446,15 @@ def level_command(a, root):
     ended = time.time()
     s = summarise(a.command, scope, rows, results, ended - began, level.get("budget_seconds"), a.allow_missing_toolchain)
     s["started_at"], s["ended_at"], s["attempt"] = began, ended, attempt()
+    s["notes"] += level.get("unseen", [])
     return finish(s, a.out, "-".join([a.command, *(a.only or [a.kind or "all"])]))
+
+
+def unseen(whole):
+    """What a green quick check has not looked at: the behaviours that have a test, and none at this level."""
+    levels = {b["id"]: {t["level"] for t in b["tests"]} for a in whole["areas"] if a["product"] == "app" for b in a["behaviours"]}
+    gate, full = ([i for i, ls in levels.items() if "quick" not in ls and "gate" in ls], [i for i, ls in levels.items() if ls == {"full"}])
+    return ["NOT looked at here, the gate alone does: " + ", ".join(gate)] * bool(gate) + [f"NOT looked at here, the full run alone does: {len(full)} more behaviours. python3 tools/test.py tree names them"] * bool(full)
 
 
 def attempt():
@@ -486,6 +499,23 @@ A merge gate that starts takes the place of one of its two jobs. A test with "wa
         ask("download", str(last["databaseId"]), "--name", "summary", "--dir", folder)
         print("\n".join((found(folder, "full.md") or "It has left no summary").splitlines()[:40]))
     return 0
+
+
+def had_a_green_full_run(commit, root):
+    """Whether a whole full run was green on this code. A merge that changed no file has a commit of its own and the same tree."""
+    def ask(*words):
+        r = subprocess.run(words, cwd=root, capture_output=True, text=True)
+        if r.returncode:
+            raise Bad(f"{' '.join(words[:3])} gave no answer: {r.stderr.strip()[:200]}")
+        return r.stdout.strip()
+    code = ask("git", "rev-parse", "--verify", commit + "^{tree}")
+    runs = json.loads(ask("gh", "run", "list", "--workflow", "full.yml", "--status", "success", "--limit", "50", "--json", "headSha,displayTitle,url"))
+    for r in runs:
+        if len(r["displayTitle"].split()) == 3 and ask("gh", "api", f"repos/{{owner}}/{{repo}}/git/commits/{r['headSha']}", "--jq", ".tree.sha") == code:      # "Full run BRANCH", and no names of single tests
+            print(f"YES: {commit} has a green whole full run, {r['url']}")
+            return 0
+    print(f"NO: no whole full run was green on the code of {commit}. Do not build it for Apple. gh workflow run full.yml --ref BRANCH starts one")
+    return 1
 
 
 # The steps of mac.yml, and what it means when one fails. A self test holds the names to the workflow.
@@ -587,7 +617,7 @@ def combine(a, rows, level, scope):
         ask_the_run(a.combine, rows, results, s)
     stopped = installs_that_failed(a.combine, now)
     s["cause"] = s.get("cause", []) + stopped
-    s["notes"] += lines + notes
+    s["notes"] += lines + notes + level.get("unseen", [])
     s["problems"] = stopped + s["problems"] + wrong + bad + ["no job left a summary"] * (not parts and any("place" not in r for r in rows)) + ["the tree holds nothing for this level"] * (not rows)
     s["ok"] = not s["problems"]
     return finish(s, a.out, a.command)
@@ -643,6 +673,7 @@ def main(argv=None, root=ROOT):
     ap.add_argument("--screen-lists", metavar="FOLDER")
     ap.add_argument("--shard", metavar="N", default="", help="full --screen-lists: which job")
     ap.add_argument("--plan", action="store_true", help="full: print its jobs")
+    ap.add_argument("--last", nargs="?", const="HEAD", metavar="COMMIT", help="full: whether this code has had a green whole full run")
     ap.add_argument("--keep-seconds", metavar="FOLDER", help="full: keep how long each test took, from the summary of a run, for the next plan")
     ap.add_argument("--site", metavar="FOLDER")
     ap.add_argument("--out", default=os.path.join(root, "artifacts", "test-results"))
