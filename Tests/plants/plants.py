@@ -351,7 +351,7 @@ private struct PlantedFoot: ViewModifier {
     ("App/Search/SearchRows.swift", "drawing: piece.flatMap(SiteCard.drawing)", 'drawing: TestSwitch.plant == "card-without-its-picture" ? nil : piece.flatMap(SiteCard.drawing)'),
     ("App/Search/SearchRows.swift", ".bold().foregroundStyle(Theme.ink)", '.bold().foregroundStyle(TestSwitch.plant == "typed-word-stays-grey" ? Theme.grey : Theme.ink)'),
     ("App/Search/SearchRows.swift", "SecondaryText(text: sentence)", 'SecondaryText(text: sentence).lineLimit(TestSwitch.plant == "result-kept-to-one-line" ? 1 : nil)'),
-    ("App/Support/SheetParts.swift", "        .siteCard()\n        .dynamicTypeSize(...Self.cap)", '        .siteCard()\n        .overlay { if focused, TestSwitch.plant == "field-border-goes-dark" { RoundedRectangle(cornerRadius: SiteCard.corner).strokeBorder(Theme.ink, lineWidth: 1.5) } }\n        .dynamicTypeSize(...Self.cap)'),
+    ("App/Support/SheetParts.swift", "        .siteCardLook()\n        .dynamicTypeSize(...Self.cap)", '        .siteCardLook()\n        .overlay { if focused, TestSwitch.plant == "field-border-goes-dark" { RoundedRectangle(cornerRadius: SiteCard.corner).strokeBorder(Theme.ink, lineWidth: 1.5) } }\n        .dynamicTypeSize(...Self.cap)'),
     ("App/Support/SheetParts.swift", ".padding(-4)      // the circle", '.padding(-4).offset(y: TestSwitch.plant == "close-stands-lower" ? 4 : 0)      // the circle'),
     ("App/Reader/ContentsSheet.swift", ".padding(.bottom, SheetGrid.foot)\n", '.padding(.bottom, SheetGrid.foot).padding(.leading, TestSwitch.plant == "sheet-off-the-grid" ? 6 : 0)\n'),
     ("App/Settings/SettingsView.swift", "{ if chosen { SheetDot() } }", '{ if chosen, TestSwitch.plant != "chosen-size-has-no-dot" { SheetDot() } }'),

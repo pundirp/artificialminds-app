@@ -118,7 +118,6 @@ struct SettingsView: View {
                 .watchesDrags(drag)
             }
             .modifier(SettingsLinkReturn(target: returningTo))
-            .clipped()
             }
             .background(Theme.paper)
             .ignoresSafeArea(.keyboard)        // no field here (KeyboardRoom)

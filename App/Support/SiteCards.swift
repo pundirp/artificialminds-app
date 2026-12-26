@@ -31,11 +31,13 @@ enum SiteCard {
 }
 
 extension View {
-    func siteCard(here: Bool = false) -> some View {
+    /// The look of a card, which takes a finger anywhere in it.
+    func siteCard() -> some View { siteCardLook().contentShape(RoundedRectangle(cornerRadius: SiteCard.corner)) }
+
+    /// The look alone, for a card that holds things to touch, such as the search field.
+    func siteCardLook() -> some View {
         self
             .background(RoundedRectangle(cornerRadius: SiteCard.corner).fill(Color.white))
-            .overlay(RoundedRectangle(cornerRadius: SiteCard.corner)
-                .strokeBorder(here ? Color(hex: 0x8F8380) : SiteCard.border, lineWidth: here ? 1.5 : 1))
-            .contentShape(RoundedRectangle(cornerRadius: SiteCard.corner))
+            .overlay(RoundedRectangle(cornerRadius: SiteCard.corner).strokeBorder(SiteCard.border, lineWidth: 1).allowsHitTesting(false))
     }
 }

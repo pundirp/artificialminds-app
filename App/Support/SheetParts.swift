@@ -216,7 +216,7 @@ struct SearchField: View {
         }
         .padding(.trailing, text.isEmpty ? 12 : 0)
         .frame(minHeight: 44)
-        .siteCard()
+        .siteCardLook()
         .dynamicTypeSize(...Self.cap)
     }
 }

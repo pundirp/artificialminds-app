@@ -33,7 +33,7 @@ OWN = {
     "a font": r"Theme\.(?:serif|sans)|\.font\(|\.italic\(|\bSmallCapsLabel\b",
     "a colour": r"\bColor\((?!s)|Theme\.(?:ink|inkSoft|grey|hair|red|tint)\b",
     "a space": r"\.padding\([^()]*(?<![\w.])(?!0\b)\d",
-    "a corner or a card": r"cornerRadius|CornerRadius: *\d|\.siteCard\(|SiteCard\.(?:border|tile|corner)",
+    "a corner or a card": r"cornerRadius|CornerRadius: *\d|\.siteCard(?:Look)?\(|SiteCard\.(?:border|tile|corner)",
 }
 ALLOWED = {
     ".font(Theme.serif(17 * CGFloat(size / scale)))": "Settings: the sample is in the page's own letters at the chosen size",

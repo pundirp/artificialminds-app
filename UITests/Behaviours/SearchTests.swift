@@ -198,7 +198,8 @@ final class SearchTests: FingerCase {
         XCTAssertLessThan(ink, all * 0.6, "and the rest of the sentence in grey")
     }
 
-    /// The list begins as the site map does, and goes on to the second article's chapters.
+    /// The list begins as the site map does, and goes on to the second article's chapters. It stays there: typing and Clear
+    /// bring the list to its top.
     private func map(_ when: String) {
         let first = app.buttons.matching(identifier: "search-group").firstMatch
         appears(first, "\(when): the first article")
@@ -213,7 +214,6 @@ final class SearchTests: FingerCase {
         let chapter = app.buttons.matching(NSPredicate(format: "identifier == 'search-section' AND label == 'Is there anyone in there to feel? Now, humans'")).firstMatch
         bring(chapter, "\(when): the second chapter of the second article", in: list)
         XCTAssertEqual(chapter.value as? String, "II", when)
-        bring(first, "\(when): the first article again", in: list)
     }
 
     /// The longest run of words that two texts share.

@@ -86,7 +86,6 @@ struct SearchContent: View {
                 }
                 .scrollPosition($resultsPosition)
                 .scrollDismissesKeyboard(.interactively)
-                .clipped()
             }
             .onSheetGrid()
             .background(Theme.paper)
