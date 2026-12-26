@@ -5,18 +5,18 @@ import XCTest
 final class OpeningTests: FingerCase {
     private static let asked = ["-uiTestingForce", "OPENING"], slowly = ["-uiTestingForce", "OPENING,SLOWOPENING"]
 
-    private struct Told { var began = -1, ended = "", at = 0, of = 0, stands = true, name = CGRect.null }
+    private struct Told { var began = -1, ended = "", at = 0, of = 0, stands = true, address = false, name = CGRect.null }
 
     /// To be read on the tabs, with nothing over them.
     private func told(file: StaticString = #filePath, line: UInt = #line) -> Told {
         let label = any("app-trace-opening")
         appears(label, "what the app tells of its opening", file: file, line: line)
         let parts = label.label.components(separatedBy: "; ").map { $0.components(separatedBy: " ") }
-        guard parts.count == 5, parts[1].count > 1, let n = Int(parts[0][1]) else { XCTFail("the app tells '\(label.label)'", file: file, line: line); return Told() }
+        guard parts.count == 6, parts[1].count > 1, let n = Int(parts[0][1]) else { XCTFail("the app tells '\(label.label)'", file: file, line: line); return Told() }
         let f = parts[3].dropFirst().compactMap { Double($0) }
         say(label.label)
         let ends = parts[1].compactMap { Int($0) }
-        return Told(began: n, ended: parts[1].dropFirst().joined(separator: " "), at: ends.first ?? 0, of: ends.last ?? 0, stands: parts[2].last == "yes",
+        return Told(began: n, ended: parts[1].dropFirst().joined(separator: " "), at: ends.first ?? 0, of: ends.last ?? 0, stands: parts[2].last == "yes", address: parts[5].last == "yes",
                     name: f.count == 4 ? CGRect(x: f[0], y: f[1], width: f[2], height: f[3]) : .null)
     }
 
@@ -34,12 +34,13 @@ final class OpeningTests: FingerCase {
         return Date().timeIntervalSince(began)
     }
 
-    func testItPlaysOnceOnAColdLaunchToHomeAndAFingerEndsIt() {
+    func testItPlaysOnceOnAColdLaunchToHomeAndNotOtherwise() {
         // A cold launch to Home: once, to its end, with the name where the bar has it and nothing left over Home.
         launch(.keeping, Self.asked)
         until("the opening is over", within: 12) { any("app-trace-opening").label.contains("ended done") && any("app-trace-opening").label.contains("stands no") }
         let first = told(), bar = inFront(app.buttons.matching(identifier: "bar-title")), f = atRest(bar)
         XCTAssertEqual(first.began, 1, "it plays once")
+        XCTAssertFalse(first.address, "the app was started by hand")
         XCTAssertEqual(first.name.minX, f.minX, accuracy: 1, "the name ends on the bar's own, from the left")
         XCTAssertEqual(first.name.width, f.width, accuracy: 1, "as wide")
         XCTAssertEqual(first.name.midY, f.midY, accuracy: 1, "at its height")
@@ -67,10 +68,24 @@ final class OpeningTests: FingerCase {
         pageShown(.likelyStory, within: Self.patienceAtStart)
         leaveTheReader()
         neverBegan("when a link starts the app")
+        XCTAssertTrue(told().address, "the app knew of the link before its first picture, and not only once the link was handed to it")
 
-        ToolWaits.off()                      // else the tool waits for the slow opening to end before it taps, which a reader does not
         launch(.fresh, Self.asked + ["-uiTestingReduceMotion"])
         neverBegan("with Reduce Motion")
+
+        // A reader who leaves while the app still loads finds Home on the way back, and no opening.
+        launch(.comingBack, ["-uiTestingForce", "OPENING,SLOWSTART"])
+        leaveAndReturn()
+        sleep(1)
+        let left = told()
+        XCTAssertTrue(left.ended.hasPrefix("away"), "leaving while the app loads ends it, and not '\(left.ended)'")
+        XCTAssertEqual(left.began, 1, "it does not begin again on the way back")
+        XCTAssertFalse(left.stands, "nothing of it stands over Home then")
+    }
+
+    func testWhateverTheReaderDoesEndsItAtOnce() throws {
+        ToolWaits.off()                      // else the tool waits for the slow opening to end before it taps, which a reader does not
+        launch()
         let still = latest("with no opening")
 
         // Ten times as slow, so that a finger and a turn of the device fall in the middle of it on a busy Mac too.
@@ -88,5 +103,22 @@ final class OpeningTests: FingerCase {
         XCTAssertEqual(cut.began, 1, "it began once")
         if cut.at < 2010 { XCTAssertEqual(cut.name.midY, whole.minY + whole.height * 0.47, accuracy: 3, "after the turn the name stands in the middle of the turned window") }
         XCTAssertFalse(cut.stands, "nothing of it is left")
+
+        // An iPad has a trackpad and keys too.
+        if isPad {
+            turn(.portrait)
+            launch(.fresh, Self.slowly)
+            scrollByTrackpad(-120)
+            endedBy("a scroll")
+            try needsTheTestKeyboard()
+            launch(.fresh, Self.slowly)
+            press(.right)
+            endedBy("a key")
+        }
+    }
+
+    private func endedBy(_ what: String, file: StaticString = #filePath, line: UInt = #line) {
+        until("\(what) ends the opening", file: file, line: line) { any("app-trace-opening").label.contains("ended \(what)") }
+        XCTAssertFalse(told(file: file, line: line).stands, "nothing of it is left after \(what)", file: file, line: line)
     }
 }

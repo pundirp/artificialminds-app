@@ -45,6 +45,17 @@ final class LogoOpeningTests: XCTestCase {
         }
     }
 
+    /// It runs on when Home came in time, and else stands still with the whole name until Home is there, and goes on from there.
+    func testTheNameWaitsForHome() {
+        for t in [0, 700, 1999, 2300, 2560.0] { XCTAssertEqual(LogoOpening.moment(t, home: 900), t) }
+        XCTAssertEqual(LogoOpening.moment(1500, home: nil), 1500)
+        for t in [2000, 2700, 60_000.0] { XCTAssertEqual(LogoOpening.moment(t, home: nil), 2000) }
+        XCTAssertEqual(LogoOpening.moment(5000, home: 5000), 2000, "no jump when Home comes")
+        XCTAssertEqual(LogoOpening.moment(5560, home: 5000), 2560)
+        XCTAssertEqual(LogoOpening.letters(at: 2000), 1)
+        XCTAssertEqual(LogoOpening.place(at: 2000, column: 0...400, height: 900, home: .init(x: 80, y: 86, width: 128)).x, 200)
+    }
+
     func testTheNameGoesFromTheColumnsMiddleToItsPlaceInTheBar() {
         let home = LogoOpening.Place(x: 80, y: 86, width: 128)
         func at(_ ms: Double, _ column: ClosedRange<Double>) -> LogoOpening.Place { LogoOpening.place(at: ms, column: column, height: 900, home: home) }

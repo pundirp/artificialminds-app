@@ -3,6 +3,7 @@
 One line for each decision: date | who asked | behaviour | COVERED, EXTEND, NEW, OUT or WAITING | why.
 A change of the gate has the word "gate". A higher budget has "budget" and "owner approved".
 
+2026-12-26 | the app's opening | opening-gives-way | WAITING | new: split from opening-plays-once after the second read asked for scrolls, keys and leaving while the app loads. One test held all of it and came near the three minutes that a test may take on an iPad
 2026-12-26 | the app's opening | opening-plays-once | WAITING | new: the opening that the owner approved. One screen test in the full run, and one unit test that holds the port against Astra's own script
 2026-12-26 | a reviewer | sheets-fill-after-a-turn, gate | EXTEND | readers met the grey foot on a turned iPad, and the full run alone saw it. offline-notice makes room
 2026-12-26 | a reviewer | home-low-card-in-sight, gate | EXTEND | readers met the card that opens out of sight, and the full run alone saw it. experiment-close-returns makes room

@@ -22,13 +22,13 @@ struct RootView: View {
                 PlainTabsProbe()
             case .ready:
                 tabs.environment(\.settingsDestination, $settingsReturn)
-                    .overlay { OpeningOverlay() }
             case .loadingName:
                 FirstLaunchView(needsConnection: false)
             case .firstVisitNeedsConnection:
                 FirstLaunchView(needsConnection: true)
             }
         }
+        .overlay { OpeningOverlay() }
         .overlay {
             if model.curtain {
                 ZStack(alignment: .top) {
@@ -263,8 +263,7 @@ struct FirstLaunchView: View {
 
     var body: some View {
         VStack(spacing: 24) {
-            // Not to be seen where the drawn name is about to come (Opening).
-            Text(Words.appName).font(Theme.serif(34, relativeTo: .largeTitle)).foregroundStyle(Opening.shared.expected && !needsConnection ? .clear : Theme.ink)
+            Text(Words.appName).font(Theme.serif(34, relativeTo: .largeTitle)).foregroundStyle(Theme.ink)
             if needsConnection {
                 Text(Words.firstVisitNeedsConnection).font(Theme.serif(19)).foregroundStyle(Theme.inkSoft)
                 // While it tries, a spinner in the button's place, so nothing else moves (step 4, F20).

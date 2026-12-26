@@ -83,6 +83,7 @@ enum TestSwitch {
     /// SLOWPICTURES: a picture on its way from its thumbnail or back, the corners after a zoom and the grip's way to a new place take ten times as long, so that a
     /// test on a busy Mac sees them (Calm).
     /// OPENING: the app's opening plays, which it does not under `-uiTesting` alone. SLOWOPENING: it takes ten times as long.
+    /// SLOWSTART: the app loads for 8 s before its tabs come.
     /// BUSY: the main thread is held most of the time for 6 s from an address's arrival, as on a slow machine.
     static func force(_ name: String) -> Bool { forced.contains(name) }
     private static let forced: Set<String> = list("-uiTestingForce")

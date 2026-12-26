@@ -61,6 +61,15 @@ public enum LogoOpening {
                 mx - k, my + r, a.x + s, a.y + up, a.x, a.y + up]
     }
 
+    /// The opening's own time, `passed` after its first picture. It starts while the app still loads. When Home is not there by the
+    /// time the name would leave the middle, the name waits there. `home`: when Home came, nil while it has not.
+    public static func moment(_ passed: Double, home: Double?) -> Double {
+        guard passed > whole else { return passed }
+        guard let home else { return whole }
+        return max(whole, passed - max(0, home - whole))
+    }
+    static let whole = 2000.0
+
     /// How clearly the letters show, and all of the opening against the screen under it.
     public static func letters(at ms: Double) -> Double { portion(unit(ms / 1900), 0.505, 0.695) }
     public static func clear(at ms: Double) -> Double { 1 - portion(ms, 2510, 2560) }
@@ -69,6 +78,10 @@ public enum LogoOpening {
     public struct Place: Equatable, Sendable {
         public var x, y, width: Double
         public init(x: Double, y: Double, width: Double) { self.x = x; self.y = y; self.width = width }
+        /// `part` of the way to another place.
+        public func toward(_ o: Place, _ part: Double) -> Place {
+            Place(x: x + (o.x - x) * part, y: y + (o.y - y) * part, width: width + (o.width - width) * part)
+        }
     }
 
     /// The name's place on its way. `column` is what Home has of the window from side to side, `height` the window's height, and
@@ -88,7 +101,7 @@ public enum LogoOpening {
 
     // The timing functions of opening.js.
     static func unit(_ x: Double) -> Double { min(1, max(0, x)) }
-    static func portion(_ x: Double, _ a: Double, _ b: Double) -> Double {
+    public static func portion(_ x: Double, _ a: Double, _ b: Double) -> Double {
         let u = unit((x - a) / (b - a))
         return u * u * (3 - 2 * u)
     }

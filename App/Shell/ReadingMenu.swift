@@ -141,7 +141,7 @@ struct ReadingBar: View {
     }
 
     private func openMenu(searching: Bool) {
-        Opening.shared.end("a way")
+        Opening.shared.way()
         self.searching = searching
         top = back != nil ? farDown() : model.tab == .gallery && model.galleryFarDown
         menu = true

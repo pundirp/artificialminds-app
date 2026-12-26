@@ -360,6 +360,9 @@ final class AppModel {
         loadSearch()
         for picture in homePictures { await picture.value }
         trace("launch: Home's pictures in, \(homePictures.count)")
+        #if DEBUG
+        if TestSwitch.force("SLOWSTART") { try? await Task.sleep(for: .seconds(8)) }
+        #endif
         launch = LaunchState.resolve(hasIndex: index != nil, online: online, loading: true)
         openPending()
         #if DEBUG
@@ -551,7 +554,7 @@ final class AppModel {
         guard let key = old ? eligible : screenReturn.ready(kept: eligible) else {
             trace(kept == nil ? "launch: ready, no address, no screen kept"
                   : "launch: ready; screen kept \(kept ?? "") does not come back (an address came first, or it is gone)")
-            if tab == .home { Opening.shared.begin() }
+            if tab == .home { Opening.shared.homeComes() } else { Opening.shared.skip() }
             return
         }
         trace(String(format: "launch: ready, no address; screen kept %@ comes back in %.2f s", key, Self.reopenPause))
