@@ -25,13 +25,14 @@ jobs:
           path: ~/.cache/ms-playwright
           key: webkit-ubuntu-24.04-${{ hashFiles('Tests/pages/package-lock.json') }}
       - run: python3 Tests/pages/install.py
-      - name: The pages and the reader's own files of three old commits
+      - name: The Canon and the Attention article of old commits, in more windows
         if: ${{ !cancelled() }}
         run: |
+          sed -E "s/^const windows = \[/&\n  { name: 'iPad Pro 13-inch upright', width: 1032, height: 1250, top: 86, bottom: 36, every: true },\n  { name: 'iPad Pro 13-inch on its side', width: 1376, height: 900, top: 86, bottom: 36, every: true },\n  { name: 'iPad mini', width: 744, height: 1000, top: 86, bottom: 36, every: true },\n  { name: 'iPad Pro beside its Contents', width: 712, height: 1250, top: 86, bottom: 36, every: true },/" Tests/pages/layout-widths.mjs > Tests/pages/more-widths.mjs
           for c in 9dbb4ae 33c894a; do
             old=$RUNNER_TEMP/old-$c; git worktree add -q --detach "$old" "$JUDGED"
-            ( cd "$old" && rm -rf Contract Pages Starter && git checkout -q "$c" -- Contract Pages Starter && sed -i 's/m\.links\b/(m.links || [])/g' Contract/reader.js )     # the old end list, which today's test does not send
-            pages=a-likely-story,your-order-is-on-the-truck,how-attention-works-in-a-transformer,ai-future-canon
-            echo "==== $c"; node Tests/pages/layout-widths.mjs --root "$old" --pages "$pages" --out "$RUNNER_TEMP/out-$c" 2>&1 | cut -c1-420 || true
+            ( cd "$old" && rm -rf Contract Pages Starter && git checkout -q "$c" -- Contract Pages Starter && sed -i 's/m\.links\b/(m.links || [])/g' Contract/reader.js )
+            echo "==== $c"; node Tests/pages/more-widths.mjs --root "$old" --pages ai-future-canon,how-attention-works-in-a-transformer --out "$RUNNER_TEMP/out-$c" 2>&1 | cut -c1-420 || true
           done
       # Run 1 (51892415354) also had the two planted faults, two more windows, and the unit tests with old faults.
+      # Run 3 (51894009890) had the four articles of 9dbb4ae and 33c894a in the system's own six windows.
