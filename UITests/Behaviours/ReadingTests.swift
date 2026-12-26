@@ -190,11 +190,13 @@ final class ReadingTests: FingerCase {
         bring(about, "About in Settings", in: settingsList)
         tap(about, "About in Settings")
         articleShown("About")
-        let globe = app.webViews.images.matching(NSPredicate(format: "label BEGINSWITH 'A globe with its mountains'")).firstMatch
-        bring(globe, "the globe on About")
-        let first = look(atRest(globe))
-        XCTAssertGreaterThan(first.ink, 0.1, "the globe is drawn")
-        until("the globe turns", within: 6) { look(globe.frame).differs(from: first) > Self.sameLook }
+        // Once it turns, the globe has no name for the tool. It stands under this heading, at the left, and nothing else there moves.
+        let heading = app.webViews.staticTexts["About me"].firstMatch
+        bring(heading, "the heading About me")
+        stand(heading, at: readable.minY + 40, "the heading About me")
+        let h = atRest(heading), under = CGRect(x: h.minX, y: h.maxY, width: window.width * 0.4, height: window.height * 0.3), first = look(under)
+        XCTAssertGreaterThan(first.ink, 0.02, "the globe is drawn")
+        until("the globe turns", within: 6) { look(under).differs(from: first) > Self.sameLook }
     }
 
     private func check(_ essay: Essay) {

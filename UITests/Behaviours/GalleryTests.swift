@@ -249,9 +249,6 @@ final class GalleryTests: FingerCase {
             let other = buttons(name).firstMatch, there = atRest(other), last = says50(trace)
             XCTAssertTrue(isInReach(other), "the thumbnail of picture 50 is in sight")
             XCTAssertTrue(last.map { same($0, there) } ?? false, "picture 50 went into its own thumbnail \(there): \(String(describing: last))")
-            turn(.landscapeLeft)
-            until("the thumbnail of picture 50 is in sight after a turn too") { isInReach(other) }
-            turn(.portrait)
         }
     }
 

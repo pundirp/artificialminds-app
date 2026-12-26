@@ -105,8 +105,11 @@ final class ExperimentsTests: FingerCase {
         leaveTheReader()
         openExperiment("grammar-trap")
         let end = app.webViews.links.matching(NSPredicate(format: "label CONTAINS[c] 'back to the essay'")).firstMatch
-        bring(end, "Back to the essay at the experiment's end")
-        tap(end, "Back to the essay")
+        // The tool cannot say whether a finger reaches this link, so its place is looked at, and the finger goes there.
+        let stop = Date().addingTimeInterval(30)
+        while !(end.exists && readable.contains(end.frame)), Date() < stop { drag(-0.5 * readable.height) }
+        XCTAssertTrue(end.exists && readable.contains(end.frame), "Back to the essay stands at the experiment's end")
+        tapLink(end, "Back to the essay")
         pageShown(.searchMe)
     }
 
