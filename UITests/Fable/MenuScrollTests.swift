@@ -148,9 +148,9 @@ final class MenuScrollTests: XCTestCase {
                 openSettings()
                 for _ in 0..<4 where !sizes.element.isHittable { app.swipeDown(velocity: .slow); openSettings() }
                 sizes.choose(135); sleep(1)
-                XCTAssertTrue(sizes.name == large, "a tap sets the size")
-                standard.tap(); sleep(1)
-                XCTAssertTrue(standard.isSelected)
+                XCTAssertEqual(sizes.name, large, "a tap sets the size")
+                sizes.choose(100); sleep(1)
+                XCTAssertEqual(sizes.name, standard)
             }
         }
     }
