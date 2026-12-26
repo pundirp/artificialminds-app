@@ -35,7 +35,7 @@ Of the 37 answers 30 come from a real run, and the others from reading the test.
 | 5 | A drawing stands at about twice its size at Extra large | iPad | `ed25a24` | **caught** | `layout-widths`, quick (the system's own planted fault) | **run** |
 | 6 | The timeline of A Likely Story has entries with no drawing | all | `acb76c3` | late | `ReadingTests/testTheTimeline...`, full, both devices | **run** |
 | 7 | Experiment 1 shows a whole empty screen after "Two reports" | all | `81d3831` | **missed** | `mirror-search-typing`, gate, goes through this very page and stayed green on both devices: it scrolls half a screen, and the empty one comes after | **run** |
-| 8 | Experiment 5: a swipe over the column places the marker | SE, folded Duo | `22e0621` | late | `ExperimentsTests/testAScrollOverTheColumn...`, full. On the SE this test is also red with no fault | **run** |
+| 8 | Experiment 5: a swipe over the column places the marker | SE, folded Duo | `22e0621` | late | `ExperimentsTests/testAScrollOverTheColumn...`, full, both devices. At `c5b0b36` it was red on the SE with no fault too | **run** |
 | 9 | Experiment 4 tells its result before the press | all | `a76c50c` | **missed** | No test reads what a page says too early | read |
 | 10 | The Canon's ranking table opens by itself | all | `acb76c3` | late | `ReadingTests/testABook...`, full, SE, since `f2f6964`. At `c5b0b36` that test stopped too early to see it | **run** |
 | 11 | A new version of the site's pages puts the article's title behind the bar | all | `db919be` | **caught** | `layout-widths`, quick, and `read-to-the-end`, gate | **run** |
@@ -140,7 +140,7 @@ The branch is `duet/scratch-fixer`, and it stays. The fault: "Copy link" leaves 
 1. **The README's own local command fails on a healthy copy.** In a fresh clone `quick --allow-missing-toolchain` ends in FAILED, because the page check wants fonts that `npm ci` brings. The line that installs them stands near the end of the README.
 2. **Green looks like the end.** The quick check says "15 ran, 15 passed". It does not say that the behaviour just changed is tested in the gate alone and has not been looked at.
 3. **The way to try the gate on one's own branch is missing.** The README names `ready/...` and the runs with planted faults. The plain command stands only in a comment in `gate.yml`.
-4. **A red full run means nothing yet.** The first whole one (51887664385) had 7 failures, and all seven were faults of the tests. After the repair the run of those tests (51894244649) still has one test red on both devices, `search-whole-map`.
+4. **A red full run means nothing yet.** The first whole one (51887664385) had 7 failures, and the repair (`f2f6964`) changed the tests alone. After it the run of those tests (51894244649) still has one test red on both devices, `search-whole-map`.
 
 ## 5. The website's tests
 
