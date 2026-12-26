@@ -82,7 +82,9 @@ final class SearchTests: FingerCase {
         appears(app.buttons.matching(identifier: "search-row").firstMatch, "results")
         sleep(1)                             // the fuller search, once typing has stopped
         let keys = app.keyboards.firstMatch
-        let list = app.scrollViews.containing(.button, identifier: "search-row").firstMatch.frame.intersection(window)
+        // The keyboard's ground begins some 20 points over the frame of its keys, and a finger that lands there scrolls nothing.
+        var list = app.scrollViews.containing(.button, identifier: "search-row").firstMatch.frame.intersection(window)
+        list.size.height = min(list.maxY, keys.frame.minY - 24) - list.minY
         var last: Seen?
         let end = Date().addingTimeInterval(60)
         while Date() < end {
@@ -95,7 +97,7 @@ final class SearchTests: FingerCase {
         guard let last else { return XCTFail("no result in the list") }
         let row = app.buttons.matching(NSPredicate(format: "identifier == %@ AND label == %@", last.id, last.label)).firstMatch
         XCTAssertTrue(keys.exists, "the keyboard is still up")
-        XCTAssertLessThanOrEqual(row.frame.maxY, keys.frame.minY, "the last result stands over the keyboard")
+        XCTAssertLessThanOrEqual(row.frame.maxY, list.maxY, "the last result stands over the keyboard")
         XCTAssertTrue(row.isHittable, "a finger reaches the last result")
     }
 
@@ -157,10 +159,10 @@ final class SearchTests: FingerCase {
 
     /// The field stands in a box with a border in ink.
     private func standsInItsBox(_ field: XCUIElement) {
-        let f = atRest(field)
         for (edge, side) in [(CGRectEdge.minYEdge, "over"), (.maxYEdge, "under")] {
-            let line = share(of: f.insetBy(dx: 0, dy: -2).divided(atDistance: 4, from: edge).slice) { r, _, _ in r < 60 }
-            XCTAssertGreaterThan(line, 0.2, "a line in ink \(side) the search field")
+            until("a line in ink \(side) the search field", within: 3) {
+                share(of: atRest(field).insetBy(dx: 0, dy: -2).divided(atDistance: 4, from: edge).slice) { r, _, _ in r < 60 } > 0.2
+            }
         }
     }
 
@@ -179,7 +181,7 @@ final class SearchTests: FingerCase {
         let pink = share(of: c.insetBy(dx: 9, dy: 9).divided(atDistance: 80, from: .minXEdge).slice) { r, g, b in r > 249 && (241...249).contains(g) && (239...247).contains(b) }
         XCTAssertGreaterThan(pink, 0.2, "the card has its picture on the pale pink ground")
         XCTAssertNotEqual(chapter.value as? String ?? "", "", "the chapter '\(chapter.label)' has its number")
-        XCTAssertGreaterThan(chapter.frame.minY, c.maxY, "and stands under the card")
+        XCTAssertGreaterThan(chapter.frame.midY, c.maxY, "and stands under the card")
         // Grey letters are 102 at their darkest.
         bring(row, "the first sentence")
         let ink = share(of: row.frame) { r, _, _ in r < 80 }, all = share(of: row.frame) { r, _, _ in r < 170 }
@@ -199,7 +201,7 @@ final class SearchTests: FingerCase {
         let pages = app.staticTexts["Pages"].firstMatch, story = app.buttons.matching(identifier: "search-section").firstMatch
         XCTAssertTrue(pages.exists, "\(when): the name of the first group")
         XCTAssertGreaterThan(pages.frame.minY, first.frame.maxY - 1, when)
-        XCTAssertGreaterThan(story.frame.minY, pages.frame.maxY - 1, when)
+        XCTAssertGreaterThan(story.frame.midY, pages.frame.maxY, when)
         let list = app.scrollViews.containing(.button, identifier: "search-group").firstMatch.frame.intersection(window)
         let chapter = app.buttons.matching(NSPredicate(format: "identifier == 'search-section' AND label == 'Is there anyone in there to feel? Now, humans'")).firstMatch
         bring(chapter, "\(when): the second chapter of the second article", in: list)

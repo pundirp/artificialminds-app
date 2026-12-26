@@ -70,7 +70,7 @@ struct SearchContent: View {
                             .accessibilityAddTraits(.updatesFrequently)
                     }
                     if !count.isEmpty {
-                        Text(count).searchType(.label).foregroundStyle(Theme.grey)
+                        SearchCount(text: count)
                             .padding(.top, note.isEmpty ? 12 : 4)
                             .accessibilityAddTraits(.updatesFrequently)
                     }

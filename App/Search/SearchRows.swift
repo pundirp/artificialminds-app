@@ -46,6 +46,18 @@ extension View {
     func searchType(_ type: SearchType) -> some View { modifier(SetIn(type: type)) }
 }
 
+/// "33 results" in the label's style. The figures are the plain ones: among small capitals the house serif has figures that
+/// hang under the line.
+struct SearchCount: View {
+    var text: String
+    var body: some View {
+        let figures = text.prefix { $0.isNumber || $0 == "," }
+        Text("\(Text(verbatim: String(figures)).font(Theme.serif(14, relativeTo: .subheadline)))\(Text(verbatim: String(text.dropFirst(figures.count))))")
+            .searchType(.label).foregroundStyle(Theme.grey)
+            .accessibilityLabel(Text(verbatim: text))
+    }
+}
+
 /// Where the words under a card begin, from the list's left edge. It grows with the text up to the largest standard size.
 /// At the accessibility sizes the numbers stand in the line, so that the words have the screen's width.
 @MainActor
@@ -184,7 +196,7 @@ private struct SearchCard: View {
                     Text(verbatim: large && !number.isEmpty ? number + "  " + title : title)
                 }
                 .searchType(.title).foregroundStyle(Theme.ink)
-                if !count.isEmpty { Text(count).searchType(.label).foregroundStyle(Theme.grey) }
+                if !count.isEmpty { SearchCount(text: count) }
             }
             .padding(.leading, drawing == nil ? 5 : 0)
             .frame(maxWidth: .infinity, alignment: .leading)
