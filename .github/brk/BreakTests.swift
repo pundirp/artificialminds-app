@@ -10,10 +10,10 @@ class BreakCase: FingerCase {
     override func setUp() { super.setUp(); continueAfterFailure = true }
 
     func shot(_ name: String) {
-        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); a.name = "brk-\(dev)-\(chosen)"; a.lifetime = .keepAlways; add(a)
+        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); a.name = "brk-\(dev)-\(name)"; a.lifetime = .keepAlways; add(a)
     }
     func keep(_ image: UIImage, _ name: String) {
-        let a = XCTAttachment(image: image, quality: .original); a.name = "brk-\(dev)-\(chosen)"; a.lifetime = .keepAlways; add(a)
+        let a = XCTAttachment(image: image, quality: .original); a.name = "brk-\(dev)-\(name)"; a.lifetime = .keepAlways; add(a)
     }
     func co(_ p: CGPoint) -> XCUICoordinate { app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: p.x, dy: p.y)) }
     var chosen: String { sizeSlider.name }
@@ -126,9 +126,10 @@ final class BreakSlider: BreakCase {
 
     func testDragsWithTheSheetScrolled() {
         launch(); let list = openSettings(), top = atRest(sizeSlider.element).minY
-        drag(-90, in: list, x: list.maxX - 6)
+        // The tool's short drags glide on, so: far down and back until the slider's line stands under the header's foot.
+        for dy in [-45.0, -30, 40, -30, 25, -35] where !(20...70).contains(top - atRest(sizeSlider.element).minY) { drag(dy, in: list, x: list.maxX - 6, speed: 150, hold: 0.8) }
         let now = atRest(sizeSlider.element); say("scrolled by \(top - now.minY)"); shot("scrolled")
-        guard now.maxY - 56 > list.minY + 4 else { return say("the slider stands under the header, the drag is not tried") }
+        guard top - now.minY > 5, now.maxY - 56 > list.minY + 4 else { return say("the slider stands under the header, the drag is not tried") }
         sizeSlider.drag(from: 100, to: 135, off: -20); XCTAssertEqual(chosen, "Extra large 135%", "a drag in a scrolled sheet")
         XCTAssertEqual(atRest(sizeSlider.element).minY, now.minY, accuracy: 1.5, "the list stays")
         sizeSlider.drag(from: 135, to: 110, off: 10); XCTAssertEqual(chosen, "Medium 110%"); shot("scrolled-dragged")
@@ -376,6 +377,96 @@ final class BreakCards: BreakCase {
             for (i, g) in app.buttons.matching(identifier: "search-group").allElementsBoundByIndex.prefix(4).enumerated() { say("CARD search-\(id) \(i) \(g.frame) '\(g.label.prefix(50))'") }
             shot("card-search-\(id)")
         }
+    }
+}
+
+/// Second round: the faults of the first, made small, and what it left out.
+final class BreakAgain: BreakCase {
+    /// Which slides of the knob turn the switch. Its whole way is 20 points.
+    func testWhichSlidesTurnTheKnob() {
+        launch(.keeping, environment: folder); bringRow()
+        var said: [String] = [], failed = 0
+        for speed in [100.0, 400, 1000, 2000] { for dx in [14.0, 20, 30, 45] { for start in ["Off", "On"] {
+            if !state.hasPrefix(start) { tap(row, "the switch"); usleep(500_000) }
+            let f = atRest(row), way = start == "Off" ? 1.0 : -1.0, p = CGPoint(x: start == "Off" ? f.maxX - 38 : f.maxX - 13, y: f.midY)
+            co(p).press(forDuration: 0.05, thenDragTo: co(CGPoint(x: p.x + way * dx, y: p.y)), withVelocity: XCUIGestureVelocity(speed), thenHoldForDuration: 0)
+            usleep(600_000); let turned = !state.hasPrefix(start)
+            said.append("\(Int(dx)) at \(Int(speed)) from \(start): \(turned ? "turned" : "NOTHING")"); if !turned, dx >= 20 { failed += 1 }
+        } } }
+        for part in stride(from: 0, to: said.count, by: 8) { say("KNOB " + said[part..<min(said.count, part + 8)].joined(separator: "; ")) }
+        shot("knob-after-slides")
+        XCTAssertEqual(failed, 0, "slides over the knob's whole way or more that turn nothing")
+    }
+    /// The same slides on a switch of the system's, in its own Settings, to compare. Nothing is asserted.
+    func testTheSystemsSwitch() {
+        let system = XCUIApplication(bundleIdentifier: "com.apple.Preferences"); system.launch()
+        func open(_ words: String) { for _ in 0..<4 { let c = system.descendants(matching: .any).matching(NSPredicate(format: "label == %@ AND (elementType == 9 OR elementType == 75)", words)).firstMatch; if c.exists, c.isHittable { c.tap(); sleep(2); return }; system.swipeUp(velocity: .slow); sleep(1) }; say("SYSTEM no \(words)") }
+        open("General"); open("Keyboard")
+        guard let s = system.switches.allElementsBoundByIndex.first(where: { $0.isHittable }) else { say("SYSTEM no switch"); shot("system"); return }
+        var f = s.frame; if let inner = s.switches.allElementsBoundByIndex.first { f = inner.frame }
+        say("SYSTEM the switch \(f) '\(s.label)'"); shot("system")
+        let wide = min(f.width, 63), from = CGRect(x: f.maxX - wide - (f.width > 100 ? 16 : 0), y: f.minY, width: wide, height: f.height)
+        for (dx, speed) in [(14.0, 400.0), (20, 400), (20, 1000), (20, 2000), (30, 2000)] {
+            let before = s.value as? String ?? "", on = before == "1", p = CGPoint(x: on ? from.maxX - 14 : from.minX + 14, y: from.midY)
+            system.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: p.x, dy: p.y)).press(forDuration: 0.05, thenDragTo: system.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: p.x + (on ? -dx : dx), dy: p.y)), withVelocity: XCUIGestureVelocity(speed), thenHoldForDuration: 0)
+            usleep(800_000); say("SYSTEM \(Int(dx)) at \(Int(speed)): \(before) to \(s.value as? String ?? "")")
+        }
+        system.terminate()
+    }
+    /// The words and the grey name over the slider: which taps on them change the size.
+    func testTheWordsAreNoControl() {
+        launch(); openSettings(); let f = atRest(sizeSlider.element); var bad: [String] = []
+        for x in [f.minX + 30, f.midX, f.maxX - 40] { for y in stride(from: CGFloat(4), through: 40, by: 6) {
+            let start = x > f.midX ? 100 : 135
+            sizeSlider.choose(start); until("\(start)", within: 3) { chosen == SizeSlider.names[start] }; usleep(300_000)
+            tap(at: CGPoint(x: x, y: f.minY + y)); usleep(400_000)
+            if chosen != SizeSlider.names[start] { bad.append("x \(Int(x - f.minX)) y \(Int(y)): \(chosen)"); if bad.count == 1 { shot("words-tapped") } }
+        } }
+        say("WORDS the slider's own room begins \(f.height - 56) points down; taps over it that changed the size: \(bad)")
+        XCTAssertEqual(bad.count, 0, "taps on the words change the size")
+    }
+    /// The device turns while the finger holds the handle, told from beside the drag.
+    func testTheDeviceTurnsInADrag() {
+        launch(); openSettings(); let s = sizeSlider, a = s.stop(100), b = s.stop(120); ToolWaits.off()
+        DispatchQueue.global().asyncAfter(deadline: .now() + 2) { XCUIDevice.shared.orientation = .landscapeLeft }
+        let film = watching(after: 0.5) { co(a).press(forDuration: 0.1, thenDragTo: co(CGPoint(x: b.x + 14, y: b.y)), withVelocity: 200, thenHoldForDuration: 5) }
+        let sizes = film.map { "\(Int($0.size.width))x\(Int($0.size.height))" }
+        sleep(2); knownWindow = nil; say("TURN the pictures \(sizes.reduce(into: [String]()) { if $0.last != $1 { $0.append($1) } }), window \(window.size), \(chosen)")
+        keep(film[film.count / 2], "turn-middle"); keep(film[film.count - 1], "turn-last"); keep(app.screenshot().image, "turn-after")
+        let now = chosen; XCTAssertFalse(now.isEmpty)
+        sizeSlider.choose(135); usleep(700_000); XCTAssertEqual(chosen, "Extra large 135%"); turn(.portrait); agree(135, "upright again")
+    }
+    /// Each tap counts, however quick.
+    func testQuickTapsAreCounted() {
+        launch(.keeping, environment: folder); bringRow()
+        for n in [2, 3, 5, 7, 9] {
+            let was = state.hasPrefix("On"); row.tap(withNumberOfTaps: n, numberOfTouches: 1); sleep(1); let now = state.hasPrefix("On")
+            say("TAPS \(n) of the tool's: \(was) to \(now), \((was != now) == (n % 2 == 1) ? "all counted" : "ONE LOST")")
+        }
+        ToolWaits.off()
+        for n in [3, 9] {
+            let was = state.hasPrefix("On"), f = row.frame, c = co(CGPoint(x: f.midX, y: f.midY)), began = Date()
+            for _ in 0..<n { c.press(forDuration: 0.03) }
+            let took = Date().timeIntervalSince(began); sleep(1); let now = state.hasPrefix("On")
+            say("TAPS \(n) apart in \(took) s: \(was) to \(now)"); XCTAssertEqual(was != now, true, "\(n) taps turn it")
+        }
+        ToolWaits.on()
+    }
+    /// All bytes of the app's own folder on the disk, wherever they lie: before, with the pictures, and after Off.
+    func testOffGivesTheRoomBack() {
+        func whole() -> (Int, Double, Int) {
+            let me = URL(fileURLWithPath: NSHomeDirectory()).deletingLastPathComponent(), fm = FileManager.default; var n = 0, bytes = 0, large = 0
+            for box in (try? fm.contentsOfDirectory(at: me, includingPropertiesForKeys: nil)) ?? [] {
+                guard fm.fileExists(atPath: box.appendingPathComponent("tmp/site-test-\(folder["AM_SITE_TEST_ID"] ?? "")").path), let all = fm.enumerator(at: box, includingPropertiesForKeys: [.totalFileAllocatedSizeKey, .fileSizeKey]) else { continue }
+                for case let f as URL in all { if let v = try? f.resourceValues(forKeys: [.totalFileAllocatedSizeKey, .fileSizeKey]) { n += 1; bytes += v.totalFileAllocatedSize ?? 0; if (v.fileSize ?? 0) == 450_000 { large += 1 } } }
+            }
+            return (n, Double(bytes) / 1_000_000, large)
+        }
+        launch(.keeping, server, environment: folder); bringRow(); sleep(8); let a = whole(); say("BYTES before: \(a)")
+        tap(row, "the switch"); disk("on", within: 60) { $0 == 99 }; sleep(3); let b = whole(); say("BYTES on: \(b)"); shot("bytes-on")
+        tap(row, "the switch"); disk("off", within: 20) { $0 == 0 }; sleep(3); let c = whole(); say("BYTES off: \(c)"); shot("bytes-off")
+        XCTAssertGreaterThan(b.1 - a.1, 40, "the pictures take their room"); XCTAssertEqual(c.1, a.1, accuracy: 3, "off gives it back"); XCTAssertEqual(c.2, 0)
+        app.terminate(); sleep(1); let d = whole(); say("BYTES after a quit: \(d)"); XCTAssertEqual(d.2, 0)
     }
 }
 
