@@ -41,15 +41,17 @@ export class Walk {
   }
   // The page as it opens, and what it does when the reader only waits.
   async first() {
-    const s = await this.in(() => { const s = siteStep.look(); return { lines: s.lines, shapes: s.shapes.map(([p, l]) => [p, l.length, siteEyes.hash(JSON.stringify(l))]), landing: siteEyes.landing(), canvases: siteEyes.canvases() }; });
+    const s = await this.in(() => { const s = siteStep.look(); return { lines: s.lines, shapes: s.shapes.map(([p, l]) => [p, l.length, siteEyes.hash(JSON.stringify(l))]), landing: siteEyes.landing(), type: siteEyes.type(), canvases: siteEyes.canvases() }; });
     this.canvases = s.canvases;
+    await this.check('the page opens', null, { lines: s.lines.map(([p, k, w]) => `${p} ${k === 'text' ? '' : k + ' '}${w}`) });
+    const had = await this.in(() => siteEyes.covered());
     await this.in(() => { siteClock.drawing = false; });
     this.ticks = [];
     const waits = [], moving = new Set();
-    for (const [ms, step, says] of [[4000, 100, '4 seconds'], [56000, 500, 'a minute'], [600000, 5000, 'eleven minutes']]) { const w = await this.in(([ms, step]) => siteStep.waits(ms, step), [ms, step]); waits.push(...w.lines.map((l) => `after ${says}: ${l}`)); w.moving.forEach((x) => moving.add(x)); this.ticks.push(...w.places); await this.check(`the reader waits ${says}`, null, { lines: w.lines }); }
+    for (const [ms, step, says] of [[4000, 100, '4 seconds'], [56000, 500, 'a minute'], [600000, 5000, 'eleven minutes']]) { const w = await this.in(([ms, step]) => siteStep.waits(ms, step), [ms, step]); waits.push(...w.lines.map((l) => `after ${says}: ${l}`)); w.moving.forEach((x) => moving.add(x)); this.ticks.push(...w.places); await this.check(`the reader waits ${says}`, null, { lines: w.lines }); const over = !had && await this.in(() => siteEyes.covered()); if (over && !this.rules.some((x) => x.says.startsWith('unasked'))) this.rules.push({ what: `the reader waits ${says}`, says: `unasked, ${over} of the window` }); }
     this.ticks = [...new Set([...this.ticks, ...(this.hints.ticks || [])])]; await this.in((l) => l.forEach((x) => siteStep.ticking.add(x)), this.ticks);
-    const lines = s.lines.filter(([p, k]) => !moving.has(`${p} ${k}`)).map(([p, k, w, l]) => `${p} ${k === 'text' ? `"${w}"` : `${k} ${short(w, 100)}`}${l && l.length < 40 && k === 'text' && w.length < 60 ? ` ~ ${l}` : ''}`);
-    this.write('the page opens', [`title: ${s.landing.title}`, ...lines, ...s.shapes.filter(([p]) => !moving.has(p + ' drawing')).map(([p, n, h]) => `${p} drawing of ${n} shapes (${h})`)], { limit: 4000 });
+    const lines = s.lines.filter(([p, k]) => !moving.has(`${p} ${k}`)).map(([p, k, w, l]) => `${p} ${k === 'text' ? `"${w}"` : `${k} ${short(w, 100)}`}${l && l.length < 90 && k === 'text' ? ` ~ ${l}` : ''}`);
+    this.write('the page opens', [`title: ${s.landing.title}`, `its words are set in ${s.type}`, ...lines, ...s.shapes.filter(([p]) => !moving.has(p + ' drawing')).map(([p, n, h]) => `${p} drawing of ${n} shapes (${h})`)], { limit: 4000 });
     this.write('the reader waits', [...waits, ...[...moving].sort().map((x) => `it moves by itself: ${x}`)]);
   }
   write(what, lines, more = {}) {
@@ -159,9 +161,9 @@ async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); aw
     await step('Home'); let up = 'ArrowUp', v = await at(), w = await step('ArrowUp', ' from the first place');
     if (w === v) { up = 'ArrowRight'; w = await step('ArrowRight', ' from the first place'); }
     const [lo, hi] = await this.in((n) => { const e = siteEyes.find(n); return [+(e.getAttribute('aria-valuemin') ?? e.min), +(e.getAttribute('aria-valuemax') ?? e.max)]; }, c.n), few = hi - lo <= 40;
-    for (let k = 2; k <= (few ? hi - lo + 1 : 5); k++) await step(up, ` to place ${k + 1}`);
+    for (let k = 2; k <= (few ? hi - lo + 1 : 5); k++) { const from = await at(), to = await step(up, ` to place ${k + 1}`); if (from === to && from < hi) this.rules.push({ what: `${name}, key ${up}`, says: `it stays at ${from} of ${lo} to ${hi}` }); }
     await step('End'); await step(up, ' at the last place');
-    for (let k = 1; k <= 3; k++) await step(up === 'ArrowUp' ? 'ArrowDown' : 'ArrowLeft', `, ${k} back`);
+    for (let k = 1; k <= 3; k++) { const down = up === 'ArrowUp' ? 'ArrowDown' : 'ArrowLeft', from = await at(), to = await step(down, `, ${k} back`); if (from === to && from > lo) this.rules.push({ what: `${name}, key ${down}`, says: `it stays at ${from} of ${lo} to ${hi}` }); }
     this.sliders = [...(this.sliders || []), { c, name, up, lo, hi }];
     // By hand: a press on its track, and a drag from its handle, at a spread of places with both ends.
     let box;
@@ -320,7 +322,10 @@ async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); aw
     for (const c of l) {
       const kind = c.where + '|' + c.kind + '|' + c.cls; if (kinds.has(kind) || !/thing|button/.test(c.kind) || c.disabled || !c.listens.includes('keydown') && kinds.size > 12) continue;
       kinds.add(kind); const name = c.name; if (this.skipped(name) || /share|menu/i.test(c.words)) continue;
-      for (const k of ['Enter', 'Space']) { if (!await this.in((n) => { const e = siteEyes.find(n); if (!e || !siteEyes.visible(e)) return false; e.focus({ preventScroll: true }); return document.activeElement === e; }, c.n)) break; const r = await this.act(`${name}, key ${k}`, () => this.key(k), { by: c }); if (r.lines[0] !== 'nothing changes') { for (const q of this.hints.openKeys || []) await this.act(`${name}, key ${k}, then key ${q}`, () => this.key(q), { quiet: true }); await this.act(`${name}, key ${k}, then key Escape`, () => this.key('Escape'), { quiet: true }); } }
+      for (const k of ['Enter', 'Space']) { if (!await this.in((n) => { const e = siteEyes.find(n); if (!e || !siteEyes.visible(e)) return false; e.focus({ preventScroll: true }); return document.activeElement === e; }, c.n)) break; const r = await this.act(`${name}, key ${k}`, () => this.key(k), { by: c });
+        // A button that a press works and this key does not is dead for a reader with a keyboard.
+        if (r.lines[0] === 'nothing changes' && this.changed.has(name)) { const p = await this.press(c.n, `${name}, pressed after key ${k}`, { by: c }); if (!p.over && p.lines[0] !== 'nothing changes') this.rules.push({ what: name, says: `the key ${k} does nothing, and a press works` }); }
+        if (r.lines[0] !== 'nothing changes') { for (const q of this.hints.openKeys || []) await this.act(`${name}, key ${k}, then key ${q}`, () => this.key(q), { quiet: true }); await this.act(`${name}, key ${k}, then key Escape`, () => this.key('Escape'), { quiet: true }); } }
     }
   }
   // Every ordered pair of the controls that change the same part of the page, each straight after the other.
@@ -389,7 +394,7 @@ async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); aw
     for (const width of [375, 820, 1280]) { await this.p.setViewportSize({ width, height: own.height }); await this.in(() => siteClock.settle(600)); await this.in(() => { siteStep.look(); }); }
     // What a script made and never showed is no part of the page's text. On a phone a label that only a pointer brings out is no loss.
     const still = new Set((await this.in((l) => siteEyes.unmet(l), [...this.met])).map((x) => x.where + x.words)), flat = (s) => s.normalize('NFC').replace(/[^\p{L}\p{N}]+/gu, ''), file = flat(words(this.t.site.text(this.t.page)));
-    return left.filter((x) => (still.has(x.where + x.words) ? x.letters >= 12 && (x.prose || !this.t.touch) : x.prose && x.letters >= 60) && file.includes(flat(x.words)) && !this.hints.unmet?.test(x.where));
+    return left.filter((x) => (still.has(x.where + x.words) ? x.letters >= 12 && (x.prose || !this.t.touch) : x.prose && x.letters >= 30) && file.includes(flat(x.words)) && !this.hints.unmet?.test(x.where));
   }
   async result(unmet) {
     const names = [...this.info.keys()], acted = names.filter((x) => this.done.get(x)), not = names.filter((x) => !this.done.get(x)).map((x) => { const k = this.skipped(x); return { what: x, why: k ? k.why : this.missed.get(x) || 'it went out of sight before it could be used', known: !!k }; });

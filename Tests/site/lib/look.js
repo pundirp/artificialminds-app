@@ -11,7 +11,7 @@
     return (home ? '#' + home.id + ' > ' : '') + own;
   };
   const item = (kind, e, words, by) => { const r = e.getBoundingClientRect(); return { kind, where: place(e), words: flat(words).slice(0, 70), ...(by === undefined ? {} : { by }), box: [r.left + scrollX, r.top + scrollY, r.width, r.height].map(Math.round) }; };
-  const out = { pictures: [], names: [], headings: [], contrast: [], colours: [], odd: [], pale: [], unjudged: 0, texts: 0, images: 0, named: 0 };
+  const out = { pictures: [], names: [], headings: [], contrast: [], colours: [], odd: [], pale: [], type: [], unjudged: 0, texts: 0, images: 0, named: 0 };
 
   // A picture that is kept in the page has no file name: the words beside it stand for it.
   const count = new Map(), numbered = (w) => { count.set(w, (count.get(w) || 0) + 1); return count.get(w) > 1 ? `${w} (${count.get(w)})` : w; };
@@ -93,7 +93,7 @@
     for (const c of layers.reverse()) base = over(c, base);
     return { base, faint };
   }
-  const lowest = new Map(), walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const faces = new Map(), prose = new Map(), lowest = new Map(), walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = walk.nextNode());) {
     const e = n.parentElement;
     if (!flat(n.data) || !e || e.closest('script,style,noscript,option,[aria-hidden=true]') || !seen(e) || !drawn(e)) continue;
@@ -101,6 +101,9 @@
     const odd = /\[object \w+\]|\bundefined\b(?=\s*(?:$|NaN|\[object|[,.]?\s*undefined))|\bNaN\b/.exec(n.data);
     if (odd && !e.closest('code,pre')) out.odd.push(item('ODD', e, n.data));
     if (!e.ownerSVGElement && parseFloat(style(e).fontSize) < 7 && flat(n.data).length > 2) out.odd.push(item('TINY', e, n.data, Math.round(parseFloat(style(e).fontSize) * 10) / 10));
+    // The first typeface that is asked for is one of the site's own: any other name, a misspelt one too, gives the reader a fallback.
+    const face = style(e).fontFamily.split(',')[0].replace(/["']/g, '').trim(); if (!FACES.includes(face) && faces.set(face, (faces.get(face) || 0) + 1).get(face) === 1) out.type.push(item('FACE', e, n.data, face));
+    const p = e.closest('p'); if (p && !p.closest('figure,aside')) prose.set(face, (prose.get(face) || 0) + n.data.length);
     if (e.ownerSVGElement && !e.closest('[disabled]')) { const f = style(e).fill, g = f && !f.startsWith('url') && ground(e.ownerSVGElement); if (g) { const c = rgba(f), r = ratio(over([c[0], c[1], c[2], c[3] * +style(e).fillOpacity], g.base), g.base); if (r < 1.25) out.pale.push(item('INKLESS', e, n.data)); } }
     if (e.ownerSVGElement || e.closest('[disabled],[aria-disabled=true]')) { out.unjudged++; continue; }
     const s = style(e), g = ground(e);
@@ -109,6 +112,15 @@
     const c = rgba(s.color), size = parseFloat(s.fontSize), large = size >= 24 || (size >= 18.66 && +s.fontWeight >= 700);
     const r = ratio(over([c[0], c[1], c[2], c[3] * g.faint], g.base), g.base), need = large ? 3 : 4.5;
     if (r < need - .02) { const key = place(e) + s.color; const had = lowest.get(key); if (had) had.more++; else lowest.set(key, { ...item('FAINT', e, n.data, Math.round(r * 100) / 100), need, more: 0, colour: s.color }); }
+  }
+  const most = [...prose].sort((a, b) => b[1] - a[1])[0]; if (most && FACES.includes(most[0]) && !prose.has(FACES[0])) out.type.push({ kind: 'FACE', where: 'the page', words: 'its running text', by: most[0] });
+  for (const f of document.fonts) if (f.status === 'error') out.type.push({ kind: 'FACE', where: 'the page', words: `the file of ${f.family} did not load`, by: f.family });
+  for (const e of document.querySelectorAll('p,li,dd,blockquote')) { const s = style(e), high = parseFloat(s.lineHeight), by = Math.round(high / parseFloat(s.fontSize) * 100) / 100; if (by < 1.2 && e.innerText.length > 80 && seen(e) && e.getBoundingClientRect().height > high * 1.8) { out.type.push(item('CRAMPED', e, e.innerText, by)); break; } }
+  // A picture stands the way it was drawn. The back of a card is turned, and nobody sees it.
+  for (const e of document.querySelectorAll('img,svg,canvas')) {
+    if (!drawn(e)) continue; let m = new DOMMatrix(), back = false;
+    for (let p = e; p && !back; p = p.parentElement) { const s = style(p), k = new DOMMatrix(s.transform === 'none' ? '' : s.transform); back = s.backfaceVisibility === 'hidden'; if (s.scale && s.scale !== 'none') k.preMultiplySelf(new DOMMatrix(`scale(${s.scale.split(' ').slice(0, 2)})`)); if (s.rotate && /^[-\d.]+deg$/.test(s.rotate)) k.preMultiplySelf(new DOMMatrix(`rotate(${s.rotate})`)); m = k.multiply(m); }
+    if (!back && e.clientWidth > 60 && (m.d < 0 || m.a < 0 || Math.abs(m.b) > Math.abs(m.a))) out.pictures.push(item('TURNED', e, e.getAttribute('alt') || e.getAttribute('aria-label') || ''));
   }
   // The key of a pale place holds its words and how many such places there are: one more pale word is another fault.
   out.contrast = [...lowest.values()];

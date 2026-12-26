@@ -1,9 +1,10 @@
 // One visit of one page at one width: what holds for every page, whatever it is about.
 import { code } from './lib/reader.mjs';
-import { inside } from './lib/site.mjs';
+import { FIXED } from './files-more.mjs';
+import { ADDRESS, inside } from './lib/site.mjs';
 import { COMPUTER, PHONE, test } from './lib/tests.mjs';
 
-const MEASURE = code('../../pages/lib/measure.js'), LOOK = code('look.js'), UNSEEN = code('unseen.js');
+const MEASURE = code('../../pages/lib/measure.js'), LOOK = `(() => { const FACES = ${JSON.stringify(FIXED.typefaces)}; const seen = ${code('look.js')}; return seen; })()`, UNSEEN = code('unseen.js');
 const SAYS = {
   SIDEWAYS: (f) => `a part of the page runs ${f.by} points past the side of the window, so the page slides sideways`,
   OFFSCREEN: (f) => `words run ${f.by} points past the side of the window`,
@@ -23,6 +24,9 @@ const SAYS = {
   ODD: () => 'the page shows words that a script left behind',
   TINY: (f) => `words stand ${f.by} points high, too small to read`,
   INKLESS: () => 'words in a drawing have the colour of the ground behind them, so nobody sees them',
+  FACE: (f) => `words are set in "${f.by}", which is not the typeface of the site for them`,
+  CRAMPED: (f) => `the lines of a paragraph are pressed together: ${f.by} times the size of the letters`,
+  TURNED: () => 'a picture stands upside down, on its side or mirrored',
   PURPLE: () => 'purple stands on the page',
 };
 // A date in the words changes every day, and the fault does not.
@@ -72,6 +76,22 @@ export async function hiddenText(t, id = 'site-hidden-text') {
   for (const x of r.lost.filter((y) => y.letters >= 12).slice(0, 8)) await t.fault(x.letters === 9999 ? `something over the page ${x.why} [${x.where} "${x.words}"]` : `${x.letters} of the page's ${r.letters} letters cannot be seen: this part ${x.why} [${x.where} "${x.words}"]`, { id, key: `UNSEEN ${x.why.replace(/\d+ percent/, '')} ${x.where} "${x.words.slice(0, 40)}"`, by: x.letters === 9999 ? undefined : x.letters, box: x.box });
 }
 
+// The buttons of the bar answer at once, on every page, and Copy link copies the address of this page.
+async function hands(t) {
+  const has = await t.p.evaluate(() => {
+    const w = window.siteTestBar = { copied: null }; try { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: (x) => { w.copied = x; return Promise.resolve(); } } }); } catch { /* then nothing is copied, and that is told */ }
+    addEventListener('click', () => { w.at ??= performance.now(); }, true);
+    const l = ['am-mini', 'share-panel'].filter((i) => document.getElementById(i)); for (const i of l) document.getElementById(i).addEventListener('beforetoggle', (e) => { if (e.newState === 'open') w[i] ??= performance.now() - w.at; }); return l;
+  });
+  for (const [id, button, name] of [['am-mini', '.am-burger', 'Menu'], ['share-panel', '.am-band-share', 'Share']]) if (has.includes(id)) {
+    await t.p.evaluate(() => { delete window.siteTestBar.at; }); await t.band(); await t.press(button);
+    const ms = await t.until((i) => window.siteTestBar[i] !== undefined, id, 1500) ? await t.p.evaluate((i) => window.siteTestBar[i], id) : Infinity;
+    if (!await t.expect(ms < 1000, `${name} was pressed and ${ms === Infinity ? 'nothing opens' : `it opens only after ${Math.round(ms / 100) / 10} seconds`}`, { key: `SLOW ${name}` })) return;
+    if (id === 'share-panel') { await t.press('#share-panel .sp-copy'); const own = ADDRESS + (t.page === 'index.html' ? '' : t.page), is = await t.p.evaluate(() => window.siteTestBar.copied); await t.expect(is === own, `Copy link copies ${is ? is.slice(0, 120) : 'nothing'}, and the page is ${own}`, { key: 'COPY' }); }
+    await t.key('Escape', 400);
+  }
+}
+
 // What looks like a fault and is the point of a figure: the white words of a hidden attack in Your Order Is on the Truck.
 const BY_DESIGN = [['FAINT', '.hidden-line'], ['FAINT', '#fig-hidden-line > .hl-nw']];
 
@@ -79,7 +99,7 @@ const BY_DESIGN = [['FAINT', '.hidden-line'], ['FAINT', '#fig-hidden-line > .hl-
 const ALSO = ['site-layout', 'site-pictures', 'site-names', 'site-headings', 'site-contrast', 'site-way-back', 'site-hidden-text'];
 test('site-loads', { pages: (s) => s.pages, on: [PHONE, 'webkit 1280', 'chromium 375', COMPUTER, 'firefox 1280'], also: ALSO }, async (t) => {
   await t.open();
-  await t.readThrough();
+  const thrown = await t.readThrough(); if (thrown) await t.fault(`a reader who scrolls down is thrown back by ${thrown} points`, { key: 'THROWN' });
   // A picture that waits for the reader may have been passed too fast: go back to each and give it time.
   const until = Date.now() + 25000;
   for (const i of await t.p.evaluate(() => [...document.images].map((e, k) => (e.complete && e.naturalWidth) || !e.checkVisibility() ? -1 : k).filter((k) => k >= 0).slice(0, 25)))
@@ -104,7 +124,7 @@ test('site-loads', { pages: (s) => s.pages, on: [PHONE, 'webkit 1280', 'chromium
   for (const f of seen.pale.slice(0, 12)) if (!await t.hasInk(f.box)) inkless.push(f);
   seen.pale = inkless;
   t.did('site-pictures', seen.images + 1); t.did('site-names', seen.named); t.did('site-headings'); t.did('site-contrast', seen.texts);
-  for (const [list, id] of [['pictures', 'site-pictures'], ['names', 'site-names'], ['headings', 'site-headings'], ['contrast', 'site-contrast'], ['odd', 'site-contrast'], ['pale', 'site-contrast']]) for (const f of seen[list]) if (!BY_DESIGN.some((x) => f.kind === x[0] && f.where.includes(x[1]))) await report(t, id, f);
+  for (const [list, id] of [['pictures', 'site-pictures'], ['names', 'site-names'], ['headings', 'site-headings'], ['contrast', 'site-contrast'], ['odd', 'site-contrast'], ['pale', 'site-contrast'], ['type', 'site-layout']]) for (const f of seen[list]) if (!BY_DESIGN.some((x) => f.kind === x[0] && f.where.includes(x[1]))) await report(t, id, f);
 
   // ---- words that stand in the page and that no reader sees
   await hiddenText(t);
@@ -121,12 +141,13 @@ test('site-loads', { pages: (s) => s.pages, on: [PHONE, 'webkit 1280', 'chromium
     const to = inside(l.href, t.page), outside = !to && /^https?:/.test(l.href), other = to && to.file !== t.page;
     if (l.seen && l.blank && /^\s*#/.test(l.href)) await t.fault(`a link to a place on the same page opens a second copy of the page [${l.words}]`, { id: 'site-way-back', shot: false });
     if (l.nav && l.blank && to && to.file === 'index.html') await t.fault(`the way back to the front page opens a second tab [${l.words}]`, { id: 'site-way-back', shot: false });
-    if (outside && !l.blank) t.note(`a link to another site opens in the same tab: "${l.words}"`, 'site-way-back');
+    if (outside && !l.blank) await t.fault(`a link to another site opens in the same tab, over the page: "${l.words}"`, { id: 'site-way-back', shot: false });
     if (other && !l.nav && !l.blank) t.note(`a link in the text to another page of the site opens in the same tab: "${l.words}"`, 'site-way-back');
     if (l.nav && l.blank && to) t.note(`a link in a menu, a list of parts or a foot opens a new tab: "${l.words}"`, 'site-way-back');
   }
   // ---- loading. Errors, lost files and outside hosts are told after every visit, by run.mjs.
   t.did('site-loads');
+  if ([PHONE, COMPUTER].includes(`${t.engine} ${t.width}`)) await hands(t);
   if (t.asked.length > 2) await t.fault(`the visit counter was asked ${t.asked.length} times on one visit`, { shot: false });
 });
 

@@ -2,7 +2,7 @@
 // Each check gives back [how much it looked at, faults, notes]. A fault: { page, says, key }.
 import fs from 'node:fs';
 import { linkWords } from './crawl/words.mjs';
-import { machineFiles, more, privateMore } from './files-more.mjs';
+import { FIXED, machineFiles, more, privateMore } from './files-more.mjs';
 import { ADDRESS, inside, parts, tags, unescape, words } from './lib/site.mjs';
 
 const COUNTER = /^(gc\.zgo\.at|[\w-]+\.goatcounter\.com)$/;
@@ -14,6 +14,23 @@ const bare = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/@supports[^{
 
 // Links whose words and place differ for a good reason, each read by a person.
 const HONEST = JSON.parse(fs.readFileSync(new URL('crawl/honest.json', import.meta.url), 'utf8'));
+
+// The share card hands on the name and the address of its own page, in the form that each service takes. A page that lost the card or the menu says so.
+const shares = (s, page) => {
+  const t = parts(s.text(page)).markup, from = t.indexOf('id="share-panel"'), card = t.slice(from, t.indexOf('</ul>', from)), own = ADDRESS + (page === 'index.html' ? '' : page), bad = [], left = new Set(Object.keys(FIXED['share card']));
+  if (!t.includes('id="am-mini"') && !FIXED['without a menu'].includes(page)) bad.push('the page has no menu');
+  if (from < 0) return FIXED['without a share card'].includes(page) ? bad : [...bad, 'the page has no share card'];
+  const title = unescape(/data-title="([^"]*)"/.exec(card)?.[1] || '');
+  for (const { tag, a } of tags(card)) {
+    if (tag !== 'a' || !a.href) continue;
+    const to = a.href.split('?')[0], names = FIXED['share card'][to], q = new URLSearchParams(a.href.slice(to.length + 1)); if (!names) { bad.push(`a button of the share card leads to ${to.slice(0, 60)}, and no service takes a page there`); continue; }
+    left.delete(to); const text = names.map((k) => q.get(k) || '').join(' '), sent = text.match(/https?:\/\/\S*/g) || [], said = text.split(/https?:/)[0].trim();
+    if (sent.join() !== own || [...q.keys()].join() !== names.join()) bad.push(`the share card sends ${sent.join(' and ') || 'no address'} to ${to.slice(0, 60)}, and the page is ${own}`);
+    if (names[0] !== 'url' && (to === 'mailto:' ? q.get('subject') : said) !== title) bad.push(`the share card calls the page "${(to === 'mailto:' ? q.get('subject') || '' : said).slice(0, 70)}" at ${to}, and it is "${title}"`);
+  }
+  for (const x of left) bad.push(`the share card has no button for ${x}`);
+  return bad;
+};
 
 export const checks = {
   'site-link-words': (s) => linkWords(HONEST)(s),
@@ -41,6 +58,7 @@ export const checks = {
     };
     for (const page of [...s.pages, ...s.redirects]) {
       const p = parts(s.text(page));
+      if (s.pages.includes(page)) for (const says of shares(s, page)) faults.push({ page, says });
       for (const { tag, a } of tags(p.markup)) {
         if (tag === 'use') continue;             // a drawing's own parts, which its script may name before they are chosen
         for (const k of ['href', 'src', 'poster', 'data-full', 'data-layers']) if (a[k] !== undefined && !(/^data-/.test(k) && !/^(img|a|source|picture|button)$/.test(tag)) && !/^(data:|mailto:|tel:|javascript:|blob:)/.test(a[k])) look(a[k], page, tag === 'a' ? 'a link' : `a ${tag === 'img' ? 'picture' : tag}`);

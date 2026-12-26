@@ -224,13 +224,17 @@ export class Reader {
   async still(where) { await this.rest(); let last = '', same = 0; for (let i = 0; i < 50 && same < 3; i++) { const now = JSON.stringify(await this.at(where).boundingBox()); same = now === last ? same + 1 : 0; last = now; await this.pause(80); } return JSON.parse(last); }
   async key(name, calm = 180) { await this.p.keyboard.press(name); await this.pause(calm); }
 
-  // From the top of the page to its foot, a little less than a window at a time, as reading does it.
+  // From the top of the page to its foot, a little less than a window at a time, as reading does it. Gives back how far the page
+  // itself moved the reader back up, or 0.
   async readThrough() {
+    let at = 0, back = 0;
     for (let i = 0; i < 400; i++) {
-      const end = await this.p.evaluate(() => { const y = scrollY; scrollBy({ top: innerHeight * .85, behavior: 'instant' }); return Math.abs(scrollY - y) < 2; });
+      const [was, now] = await this.p.evaluate(() => { const y = scrollY; scrollBy({ top: innerHeight * .85, behavior: 'instant' }); return [y, scrollY]; });
+      if (at - was > 200) back = Math.max(back, Math.round(at - was)); at = now;
       await this.pause(45);
-      if (end) break;
+      if (Math.abs(now - was) < 2) break;
     }
+    return back;
   }
   async top() { await this.p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await this.pause(150); }
   // The band with Menu hides on the way down and comes back on the way up.

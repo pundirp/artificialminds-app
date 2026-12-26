@@ -8,6 +8,10 @@
    "about/about.html#write-h"
   ]
  },
+ "typefaces": ["Iowan Old Style", "-apple-system", "system-ui", "ui-monospace"],
+ "without a menu": ["stats/stats.html"],
+ "without a share card": ["stats/stats.html", "404.html"],
+ "share card": { "mailto:": ["subject", "body"], "https://wa.me/": ["text"], "https://www.linkedin.com/sharing/share-offsite/": ["url"], "https://x.com/intent/tweet": ["text", "url"], "https://bsky.app/intent/compose": ["text"] },
  "root files": [
   ".nojekyll",
   "CNAME",
