@@ -68,11 +68,13 @@
   };
 
   // The page as lines. Each: [place, kind, words, look]. Kinds: text, picture, control, drawing, shape, set (what a script set), canvas.
+  // A small note that a pointer brings out stays behind a finger's press for a moment or not: it is none of the page's answers there.
+  const TOUCH = matchMedia('(hover: none)').matches || 'ontouchstart' in window;
   const see = () => {
     const out = [], shapes = [];
     const extra = new Map();
     for (const [q, side] of styled()) { let l; try { l = document.querySelectorAll(q); } catch { continue; } for (const e of l) { if (!extra.has(e)) extra.set(e, {}); extra.get(e)[side] = true; } }
-    const pseudo = (e, side) => { const c = getComputedStyle(e, '::' + side), v = c.content; if (!v || v === 'none' || v === 'normal' || c.display === 'none' || c.visibility === 'hidden' || +c.opacity < .05) return ''; return v.replace(/attr\(([\w-]+)\)/g, (_, n) => e.getAttribute(n) || '').replace(/^"|"$/g, '').replace(/" "/g, ''); };
+    const pseudo = (e, side) => { if (TOUCH && e.matches(':hover')) return ''; const c = getComputedStyle(e, '::' + side), v = c.content; if (!v || v === 'none' || v === 'normal' || c.display === 'none' || c.visibility === 'hidden' || +c.opacity < .05) return ''; return v.replace(/attr\(([\w-]+)\)/g, (_, n) => e.getAttribute(n) || '').replace(/^"|"$/g, '').replace(/" "/g, ''); };
     const add = (e, kind, words, l) => { if (words) out.push([place(e), kind, words, l || '']); };
     const svg = (root) => {
       const list = [];

@@ -49,7 +49,7 @@ export function compare(before, after, title = () => '') {
   for (const [what, lines] of now) {
     const old = was.get(what); if (!old) { if (!told.has(root(what))) out.push({ says: `new: ${clean(what)}. It shows: ${list(lines, 2)}`, late: true }); continue; }
     if (alike(old, lines)) continue;
-    const l = differ(old, lines), n = news(l); if (!l.length && lines.some((x) => /^after [\d.]+ seconds: /.test(x))) continue; if (l.length && !n.length) { again++; continue; }
+    const l = differ(old, lines), n = news(l); if (!l.length && [...lines, ...old].some((x) => /^after [\d.]+ seconds: /.test(x))) continue; if (l.length && !n.length) { again++; continue; }
     out.push({ says: `${clean(what)}: ${n.join('; ') || 'the same words in another order'}`, late: what !== 'the page opens' && told.size > 0 && /^after |\(\d+\)$/.test(what) });
   }
   for (const w of gone) if (!told.has(root(w))) out.push({ says: `${clean(w)}: this can no longer be done. It showed: ${list(was.get(w), 2)}`, late: true });

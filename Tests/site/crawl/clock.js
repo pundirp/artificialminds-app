@@ -82,6 +82,8 @@
   // However often it has to look, the page's time moves on by the same span: `ms` and 400 more.
   const settle = async (ms = 1500, step = 50) => {
     const from = real.now(), end = now + ms + 400; let calmLooks = 0;
+    // What was asked for before is there first: an answer never comes in the middle of the time that runs now.
+    for (await frame(); !quiet() && real.now() - from < 20000;) await new Promise((f) => real.set(f, 10));
     if (ms) run(ms, step);
     while (calmLooks < 2 && real.now() - from < 20000) {
       const n = moved, ended = still();
