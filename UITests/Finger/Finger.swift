@@ -77,13 +77,22 @@ extension FingerCase {
 
     /// The system's own question, such as whether the app may add to the photo library, stands over the app and is no part of
     /// it. When it asks within so many seconds, the answer is Allow.
-    func allowIfTheSystemAsks(within seconds: Double) {
-        let system = XCUIApplication(bundleIdentifier: "com.apple.springboard"), allow = system.buttons["Allow"].firstMatch
-        guard isThere(allow, within: seconds) else { return }
-        let f = atRest(allow)
-        tap(at: CGPoint(x: f.midX, y: f.midY))
-        goes(allow, "the system's question, after Allow")
+    @discardableResult
+    func allowIfTheSystemAsks(within seconds: Double, answer: String = "Allow") -> Bool {
+        let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let choice = system.buttons.matching(NSPredicate(format: "label == %@", answer)).firstMatch
+        guard isThere(choice, within: seconds) else { return false }
+        let f = atRest(choice)
+        // By the system's own button. A tap at a place in the app makes the tool answer the question first, always with Allow.
+        if f.isNull { return false }
+        choice.tap()
+        if !comes(within: 3, { !choice.exists }), choice.exists { tapWhere(choice.frame) }       // it was still on its way up
+        goes(choice, "the system's question, after \(answer)")
+        return true
     }
+
+    /// The app may ask for the photo library as if it never had.
+    func forgetTheAnswerAboutPhotos() { app.resetAuthorizationStatus(for: .photos) }
 
     // MARK: Drags
 
@@ -110,6 +119,38 @@ extension FingerCase {
     func flick(down: Bool = true, in part: CGRect? = nil, x: CGFloat? = nil) {
         let a = part ?? readable
         drag((down ? -0.55 : 0.55) * a.height, in: a, x: x, rest: 0.02, speed: 2400, hold: 0)
+    }
+
+    /// One movement of a finger from a place to another, in any direction.
+    func move(from a: CGPoint, to b: CGPoint, rest: Double = 0.05, speed: CGFloat = 700, hold: Double = 0.25) {
+        at(a).press(forDuration: rest, thenDragTo: at(b), withVelocity: XCUIGestureVelocity(speed), thenHoldForDuration: hold)
+    }
+
+    /// Taps several things one right after the other, each where it stands at that moment, with no wait for it to rest.
+    func tapInARow(_ all: [XCUIElement]) {
+        // The list still moves from the last tap, so the finger keeps clear of the bars at its ends.
+        let room = readable.insetBy(dx: 0, dy: 16)
+        for e in all where isInReach(e) {
+            let f = e.frame.intersection(room)
+            guard !f.isNull, f.height > 20, e.frame.intersection(room) == f else { continue }     // one that moves is not under the finger
+            tap(at: CGPoint(x: f.midX, y: f.midY))
+            usleep(250_000)
+        }
+    }
+
+    /// Taps in the middle of a place where something stood.
+    func tapWhere(_ f: CGRect) { tap(at: CGPoint(x: f.midX, y: f.midY)) }
+
+    /// Taps in the band of the phone's clock, over the article: the system's own way to the top.
+    func tapTheClock() { tap(at: CGPoint(x: isPad ? window.width * 0.6 : window.midX, y: window.minY + 8)) }
+
+    /// Taps beside a panel or a menu, near the screen's top left.
+    func tapAside() { tap(at: CGPoint(x: window.minX + 14, y: window.minY + window.height * 0.12)) }
+
+    /// Pulls a thing down by its middle, as one puts a sheet or a picture away.
+    func pullDown(_ e: XCUIElement, by dy: CGFloat = 260) {
+        let f = atRest(e)
+        move(from: CGPoint(x: f.midX, y: f.midY), to: CGPoint(x: f.midX, y: f.midY + dy), hold: 0)
     }
 
     /// Sideways across a picture: to the next one, or back.
@@ -187,6 +228,8 @@ extension FingerCase {
     @discardableResult
     func bring(_ e: XCUIElement, _ what: String, in part: CGRect? = nil, file: StaticString = #filePath, line: UInt = #line) -> CGRect {
         let whole = part ?? readable, a = room(in: whole), clear = a.insetBy(dx: 0, dy: 12)
+        // The keyboard's row of suggestions stands over its keys and is no part of its frame: a finger starts above it.
+        let hand = keyboardTop == nil ? a : CGRect(x: a.minX, y: a.minY, width: a.width, height: max(60, a.height - 50))
         let end = Date().addingTimeInterval(45)
         // On a long article every question to the tool takes up to half a second, so each place is asked for once.
         func place() -> CGRect { e.exists ? atRest(e, most: 3) : .null }
@@ -199,7 +242,7 @@ extension FingerCase {
             guard !f.isNull, f.height > 1 else {
                 // Not made yet: a long list makes its rows as they come near. Down to the list's end, then up once.
                 let before = look(a)
-                drag((down ? -0.7 : 0.7) * a.height, in: a)
+                drag((down ? -0.7 : 0.7) * hand.height, in: hand)
                 if settledLook(a, most: 1.5).differs(from: before) < Self.sameLook {
                     if turned { break }
                     turned = true
@@ -224,16 +267,17 @@ extension FingerCase {
             if inside { gap = gap < 0 ? min(gap, -60) : max(gap, 60) }
             var asked: CGFloat = 0
             // The tool's short drags glide on (see `stand`). When one went past, the way back is one long drag away first.
-            let goAway = abs(gap) < 130 && before * gap < 0 && !away
+            let goAway = abs(gap) < 170 && before * gap < 0 && !away
             away = goAway
             if goAway {
-                drag(gap < 0 ? -170 : 170, in: a, x: column, speed: 400, hold: 0.5)
+                drag(gap < 0 ? -170 : 170, in: hand, x: column, speed: 400, hold: 0.5)
                 gain = 1
-            } else if abs(gap) > a.height * 1.6 { flick(down: gap > 0, in: a, x: column) } else {
+            } else if abs(gap) > a.height * 1.6 { flick(down: gap > 0, in: hand, x: column) } else {
                 if before * gap < 0 { gain = min(gain * 1.5, 6) }            // it went past: a shorter drag this time
-                asked = min(a.height - 20, max(24, abs(gap) / gain))
+                asked = min(hand.height - 20, max(24, abs(gap) / gain))
                 // Something under the finger may take the drag for itself: when nothing moved, once from the margin.
-                drag(gap < 0 ? asked : -asked, in: a, x: stuck % 2 == 1 ? a.maxX - 12 : column, speed: 700, hold: 0.35)
+                // A short one is slow, or it glides past.
+                drag(gap < 0 ? asked : -asked, in: hand, x: stuck % 2 == 1 ? a.maxX - 12 : column, speed: asked < 200 ? 400 : 700, hold: asked < 200 ? 0.5 : 0.35)
             }
             before = gap
             let stood = f
@@ -251,20 +295,22 @@ extension FingerCase {
         return .null
     }
 
-    /// The strip at the screen's foot, in points: the home indicator lies there on an iPad, and the system listens in it.
-    static let footStrip: CGFloat = 20
+    /// The strip at the screen's foot, in points: the home indicator lies there, and the system listens in it. An iPhone SE has a
+    /// Home button and no such strip.
+    private var footStrip: CGFloat { !isPad && max(window.width, window.height) <= 667 ? 0 : 20 }
 
-    /// The top of the keyboard, when one stands on the screen.
-    private var keyboardTop: CGFloat? {
+    /// The top of the keyboard, when one stands on the screen. The tool gives the place of its keys: the panel they stand on begins
+    /// 17 points higher on a phone, and on an iPad it has a row of tools over them, 49 points high.
+    var keyboardTop: CGFloat? {
         let keys = app.keyboards.firstMatch
         guard keys.exists else { return nil }
         let f = keys.frame.intersection(window)
-        return f.height > 60 ? f.minY : nil
+        return f.height > 60 ? f.minY - (isPad ? 50 : 18) : nil
     }
 
     /// What a reader has of a part of the screen: nothing under the keyboard, and nothing in the strip at the screen's foot.
     private func room(in part: CGRect) -> CGRect {
-        let foot = min(part.maxY, window.maxY - Self.footStrip, keyboardTop ?? .infinity)
+        let foot = min(part.maxY, window.maxY - footStrip, keyboardTop ?? .infinity)
         return CGRect(x: part.minX, y: part.minY, width: part.width, height: max(1, foot - part.minY))
     }
 
@@ -274,7 +320,7 @@ extension FingerCase {
         let cut = max(part.minY - f.minY, f.maxY - part.maxY, part.minX - f.minX, f.maxX - part.maxX)
         if cut > 0.5 { return "it is cut off: \(points(cut)) points of it stand outside" }
         if let top = keyboardTop, f.maxY - top > 0.5 { return "\(points(f.maxY - top)) points of it are under the keyboard" }
-        let low = f.maxY - (window.maxY - Self.footStrip)
+        let low = f.maxY - (window.maxY - footStrip)
         if low > 0.5 { return "\(points(low)) points of it are in the strip at the screen's foot, under the home indicator" }
         if let over = whatCovers(e, f) { return "it is covered by \(over)" }
         if !isInReach(e) { return "a finger cannot reach it" }
@@ -299,7 +345,10 @@ extension FingerCase {
         let place = f.insetBy(dx: 2, dy: 2)
         let near = all.filter { (x: Seen) -> Bool in
             guard Self.kinds[x.type] != nil, x.frame.intersects(place) else { return false }
+            if (x.label + x.id).isEmpty, x.frame.contains(window) { return false }                      // a ground as large as the screen: the picture tells
             if x.inPage, [.staticText, .image, .other].contains(x.type) { return false }                 // a page's words and pictures cover nothing
+            // The system's own frame round a whole screen calls itself a bar. A bar that covers is a strip.
+            if [.toolbar, .navigationBar, .tabBar].contains(x.type), x.frame.height > window.height / 2 { return false }
             // A surface with a name and no kind counts when it lies over a part of the thing and stands outside its list, such as
             // a strip at the side. What holds the whole screen lies around everything. One without a name shows in the picture.
             if x.type == .other, (x.label + x.id).isEmpty || x.frame.contains(f) || (x.inList && own.inList) { return false }
@@ -358,12 +407,12 @@ extension FingerCase {
 
     /// Brings something to the middle of the screen, or near it. Returns where it stands.
     @discardableResult
-    func bringToTheMiddle(_ e: XCUIElement, _ what: String, file: StaticString = #filePath, line: UInt = #line) -> CGRect {
+    func bringToTheMiddle(_ e: XCUIElement, _ what: String, x: CGFloat? = nil, file: StaticString = #filePath, line: UInt = #line) -> CGRect {
         var f = bring(e, what, file: file, line: line)
         let end = Date().addingTimeInterval(20), room = readable
         while Date() < end, abs(f.midY - room.midY) > 60 {
             let gap = f.midY - room.midY
-            drag(-(gap < 0 ? min(gap * 0.7, -24) : max(gap * 0.7, 24)), speed: 500, hold: 0.4)
+            drag(-(gap < 0 ? min(gap * 0.7, -24) : max(gap * 0.7, 24)), x: x, speed: 500, hold: 0.4)
             f = atRest(e)
         }
         return f
@@ -378,9 +427,9 @@ extension FingerCase {
         var f = bring(e, what, file: file, line: line), trail = [Int(f.minY)]
         let end = Date().addingTimeInterval(45), w = window, most = w.height * 0.5
         while Date() < end, abs(f.minY - height) > 30 {
-            let gap = f.minY - height, sign: CGFloat = gap < 0 ? -1 : 1
-            // About 15 points are lost before the page follows the finger.
-            let dy = abs(gap) < 130 ? sign * 170 : -sign * min(abs(gap) + 15, most)
+            let gap = f.minY - height, sign: CGFloat = gap < 0 ? -1 : 1, atItsEnd = trail.count > 1 && trail.suffix(2).first == trail.last
+            // About 15 points are lost before the page follows the finger. A short way goes past it first, unless the list ends there.
+            let dy = abs(gap) < 130 && !atItsEnd ? sign * 170 : -sign * min(abs(gap) + 15, most)
             drag(dy, from: CGPoint(x: w.maxX - 12, y: w.midY - dy / 2), speed: 400, hold: 0.5)
             f = atRest(e)
             trail.append(Int(f.minY))

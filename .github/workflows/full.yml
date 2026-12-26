@@ -1,0 +1,124 @@
+# The full run: every screen test at every place that the tree names, for a build that the owner will look at.
+#
+#   python3 tools/test.py full                                      how to start it, and how the last one ended
+#   gh workflow run full.yml --ref main                             everything
+#   gh workflow run full.yml --ref <branch> -f only="gallery-grip search-map-rows-open@se"
+#
+# It stops nothing, it reports, and it is started by hand alone.
+#   plan:   cuts the tests into jobs (Tests/full/plan.py)
+#   a, b:   two lanes on the owner's Mac side by side, each one job after the other (mac.yml), so the third runner stays free.
+#           Lane b is in the group owners-mac-spare: room.yml ends its job when a merge gate starts, and the next one waits
+#           behind the gate. "Re-run failed jobs" makes good what was ended
+#   leaks:  searches the logs and the uploaded files of this run for a path of the Mac
+#   full:   joins all into one summary, and fails when a test failed, skipped or did not run
+name: Full run
+run-name: Full run ${{ github.ref_name }} ${{ inputs.only }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Leave empty for everything. Behaviours by their ids, each with @se, @ipad, @duo or @mini if you like
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: full
+  cancel-in-progress: false
+
+env:
+  AM_ONLY: ${{ inputs.only }}
+
+jobs:
+  plan:
+    name: The plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      a: ${{ steps.plan.outputs.a }}
+      b: ${{ steps.plan.outputs.b }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: plan
+        run: python3 tools/test.py full --plan ${AM_ONLY:+--only $AM_ONLY}
+
+  a:
+    name: Job ${{ matrix.shard }}
+    needs: [plan]
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.a) }}
+    uses: ./.github/workflows/mac.yml
+    with:
+      level: full
+      head: ${{ github.sha }}
+      shard: ${{ matrix.shard }}
+      only: ${{ inputs.only }}
+
+  b:
+    name: Job ${{ matrix.shard }}
+    needs: [plan]
+    if: ${{ needs.plan.outputs.b != '[]' }}
+    concurrency:
+      group: owners-mac-spare
+      cancel-in-progress: false
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.b) }}
+    uses: ./.github/workflows/mac.yml
+    with:
+      level: full
+      head: ${{ github.sha }}
+      shard: ${{ matrix.shard }}
+      only: ${{ inputs.only }}
+
+  leaks:
+    name: No path of the Mac in public
+    needs: [a, b]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Search this run's logs and uploaded files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 Tests/pipeline/scan_log.py --run ${{ github.run_id }}
+
+  full:
+    name: Full run
+    needs: [a, b, leaks]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: full-*
+          path: artifacts/parts
+      - name: What the jobs did
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD: ${{ github.sha }}
+        run: python3 Tests/gate/ask_github.py artifacts/parts
+      - name: One summary
+        run: python3 tools/test.py full --combine artifacts/parts ${AM_ONLY:+--only $AM_ONLY}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: summary
+          path: artifacts/test-results

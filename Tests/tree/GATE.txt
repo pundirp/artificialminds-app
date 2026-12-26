@@ -1,0 +1,21 @@
+# The behaviours that may stop a merge. 20 at most: one in, one out, by the steward, with a line in DECISIONS.md.
+home-card-opens-essay
+home-low-card-in-sight
+mirror-search-typing
+gallery-open-and-swipe
+gallery-turn-keeps-place
+read-to-the-end
+page-holds-still
+home-logo-from-anywhere
+contents-to-chapter
+menu-scroll-opens-nothing
+search-result-and-back
+text-size-grows-lines
+continue-reading-follows
+quit-and-come-back
+sheets-fill-after-a-turn
+page-fails-says-so
+link-and-back
+settings-scroll-sets-nothing
+copy-link-says-so
+largest-text-fits

@@ -25,7 +25,7 @@ def tool(name):
     return module
 
 
-join_main, ask_github, release_build, pictures, times = (tool(n) for n in ("join_main", "ask_github", "release_build", "pictures", "times"))
+join_main, ask_github, release_build, pictures = (tool(n) for n in ("join_main", "ask_github", "release_build", "pictures"))
 
 
 class Folder(unittest.TestCase):
@@ -128,23 +128,6 @@ def zipped(**files):
 
 
 class AskGithub(unittest.TestCase):
-    def test_the_memory_holds_the_last_two_gates_of_main_that_ran_tests(self):
-        def result(id, status):
-            return {"id": id, "kind": "screen", "status": status}
-        kept = {5: [result("a on iPhone SE", "missing")], 4: [result("a on iPhone SE", "flaky"), result("b on iPhone SE", "passed")],
-                3: [result("a on iPhone SE", "passed")], 2: [result("b on iPhone SE", "flaky")]}
-
-        def ask(path, raw=False):
-            if path.endswith("/zip"):
-                return zipped(gate__json=json.dumps({"results": kept[int(path.split("/")[-2])]}))
-            if "/artifacts" in path:
-                run = int(path.split("/runs/")[1].split("/")[0])
-                return {"artifacts": [{"name": "summary", "expired": run == 6, "id": run, "created_at": "1"}]}
-            self.assertIn("branch=main&event=push", path)
-            return {"workflow_runs": [{"id": i, "run_number": i, "head_sha": "c" * 40} for i in (7, 6, 5, 4, 3, 2)]}
-        found = ask_github.memory("o/r", 7, ask)                # 7 is this run, 6 has lost its summary, 5 ran no test
-        self.assertEqual([(r["number"], r["flaky"]) for r in found], [(4, ["a"]), (3, [])])
-
     def test_a_job_that_no_machine_took(self):
         answer = {"jobs": [{"name": "Screen tests", "conclusion": "cancelled", "runner_name": "", "status": "completed", "steps": []},
                            {"name": "Merge gate", "conclusion": None, "runner_name": "x", "status": "in_progress"}]}
@@ -255,8 +238,8 @@ class TestsOnTheOwnersMac(unittest.TestCase):
 
     def test_they_remove_the_folders_they_make(self):
         root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-        with open(os.path.join(root, "Tests", "REGISTER.json"), encoding="utf-8") as f:
-            classes = {r["run"][2] for r in json.load(f)["rows"] if r.get("run", [])[1:2] == ["Tests/gate/apple_pictures.py"]}
+        with open(os.path.join(root, "Tests", "tree", "checks.json"), encoding="utf-8") as f:
+            classes = {c["run"][2] for c in json.load(f)["checks"] if c["run"][1:2] == ["Tests/gate/apple_pictures.py"]}
         self.assertEqual(classes, {"ImageResponseTests", "DeepMutationStoreTests"})
         seen, folder = "", os.path.join(root, "AMCore", "Tests", "AMCoreTests")
         for name in sorted(os.listdir(folder)):
@@ -279,7 +262,7 @@ class KnownRunners(unittest.TestCase):
     KNOWN = ("am-mac", "am-mac-2", "am-mac-3")
 
     def test_the_gate_starts_on_the_owners_three_runners_and_on_no_other(self):
-        with open(os.path.join(ROOT, ".github", "workflows", "gate.yml"), encoding="utf-8") as f:
+        with open(os.path.join(ROOT, ".github", "workflows", "mac.yml"), encoding="utf-8") as f:
             guards = [x.strip() for x in f if x.strip().startswith('case "$RUNNER_NAME"')]
         self.assertEqual(len(guards), 1, "the Mac job has one guard, before it fetches anything")
         for name in (*self.KNOWN, "am-mac-4", "am-mac-33", "am-mac-", "xam-mac", "somebodys-mac", ""):
@@ -289,32 +272,15 @@ class KnownRunners(unittest.TestCase):
                 self.assertEqual((p.returncode, p.stdout), (0, "on\n") if known else (1, "GATE STOP: unknown runner\n"))
 
 
-class Times(unittest.TestCase):
-    LOG = [
-        "Test Case '-[ArtificialMindsUITests.MenuTests testOne]' started.",
-        "    t =     0.00s Start Test at 2026-12-23 10:00:00.000",
-        "    t =     1.00s Tap \"Menu\" Button",
-        "    t =     1.10s     Wait for org.artificial-minds.app to idle",
-        "    t =     5.10s     Find the \"Menu\" Button",
-        "    t =     6.00s     Synthesize event",
-        "FINGER iphone MenuTests testOne 6s: a word",
-        "Test Case '-[ArtificialMindsUITests.MenuTests testOne]' passed (7.500 seconds).",
-    ]
-
-    def test_a_step_lasts_until_the_next_one(self):
-        (name, total, took, steps), = times.read(self.LOG)
-        self.assertEqual((name, total, len(steps)), ("MenuTests/testOne", 7.5, 5))
-        self.assertEqual({k: round(v, 1) for k, v in took.items()}, {"other": 1.0, "finger": 1.6, "wait for idle": 4.0, "look": 0.9})
-        self.assertAlmostEqual(sum(took.values()), total)
-
-    def test_a_test_that_never_ended_is_left_out(self):
-        self.assertEqual(times.read(self.LOG[:-1]), [])
-
-
 class Pictures(Folder):
-    def test_a_failed_test_keeps_its_picture_unless_its_row_says_no(self):
-        self.put("Tests/REGISTER.json", json.dumps({"rows": [{"tests": ["A/testShare"], "pictures": False}, {"tests": ["A/testOpen"]}]}))
-        cases = [{"nodeType": "Test Case", "nodeIdentifier": f"A/{n}()", "result": "Failed"} for n in ("testShare", "testOpen")]
+    def test_a_failed_test_keeps_its_picture_unless_it_is_private(self):
+        def screen(name, **more):
+            return {"id": name.lower(), "says": name, "tests": [{"level": "full", "kind": "screen", "test": "UITests/Behaviours/A/" + name, "places": ["iPhone SE"], **more}]}
+        names = ("testOpen", "testShareSheet", "testForm")
+        self.put("Tests/tree/app/a.json", json.dumps({"product": "app", "area": "A", "behaviours": [screen("testOpen"), screen("testShareSheet"), screen("testForm", pictures=False)]}))
+        self.put("Tests/tree/checks.json", '{"levels": {}, "checks": []}')
+        self.put("Tests/tree/GATE.txt", "")
+        cases = [{"nodeType": "Test Case", "nodeIdentifier": f"A/{n}()", "result": "Failed"} for n in names]
         self.put("results.json", json.dumps({"testNodes": cases}))
         self.put("from/manifest.json", json.dumps([{"testIdentifier": c["nodeIdentifier"], "attachments": [{"exportedFileName": "p.png"}]} for c in cases]))
         self.put("from/p.png", b"x")

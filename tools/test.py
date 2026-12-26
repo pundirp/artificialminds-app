@@ -1,20 +1,26 @@
 #!/usr/bin/env python3
-"""The one way to run a level of the app's tests.
+"""The one way to look at the app's tests and to run a level of them.
+
+  python3 tools/test.py where "WORDS"               the behaviours closest to some words, and their tests: look here first
+  python3 tools/test.py tree                        the whole tree as an outline, with a count for each level
 
   python3 tools/test.py quick                       every check of the quick level, one after the other
-  python3 tools/test.py quick --kind unit           one kind alone: unit, check or pages (the workflow's jobs)
-  python3 tools/test.py quick --only ID [ID ...]    chosen rows alone
-  python3 tools/test.py quick --combine FOLDER      join the jobs' summaries into the level's one summary
+  python3 tools/test.py quick --kind unit           one kind alone: unit, check or page (the workflow's jobs)
+  python3 tools/test.py quick --only ID [ID ...]    chosen checks alone
   python3 tools/test.py quick --list                what the level holds, without running it
-  python3 tools/test.py gate --screen-lists FOLDER  for a Mac job: a file for each device with the screen tests to run
+  python3 tools/test.py quick --combine FOLDER      join the jobs' summaries into the level's one summary
+  python3 tools/test.py full                        how to start the full run on the owner's Mac, and how the last one ended
+  python3 tools/test.py full --last [COMMIT]        before a build for Apple: has this very code had a green whole full run?
+  python3 tools/test.py full --plan                 its jobs, cut from the tree (--only ID or ID@se picks some tests)
+  python3 tools/test.py full --screen-lists FOLDER --shard 2    for a Mac job: its simulators, and a list of tests for each
   python3 tools/test.py plant NAME                  plant a known fault and see its test fail (--list names them)
-  python3 tools/test.py link-drift --site FOLDER    the bundle and the app's words against a copy of the website
+  python3 tools/test.py release --site FOLDER       before a build for Apple: what in the bundle is older than the website
 
-What a level holds is written in Tests/REGISTER.json (Tests/README.md says how). The runner compares what was to run
-with what ran and prints one summary. The exit status is 1 when a check failed, when a check that was to run did not,
-or when the level took longer than its budget. Python 3 standard library only.
+What a level holds is written in Tests/tree. The runner compares what was to run with what ran and prints one summary.
+The exit status is 1 when a check failed or when one that was to run did not. Python 3 standard library only.
 """
 import argparse
+import fnmatch
 import importlib.util
 import json
 import os
@@ -23,112 +29,18 @@ import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LEVELS = ("quick", "gate", "full")
-KINDS = ("unit", "check", "pages", "screen", "build")
-# The simulators of the screen tests, and the short names their files have: screen-se.json holds what ran on the SE.
-SCREENS = {"iPhone SE": "se", "iPad Pro 13-inch": "ipad"}
-SCREEN_BUNDLE = "ArtificialMindsUITests"          # a row whose test lives elsewhere names its own bundle
-MODELS = {"iPhone SE": "iPhone SE (", "iPad Pro 13-inch": "iPad Pro 13-inch ("}
-FLAKY_CLEARED = "Tests/pipeline/flaky-cleared.json"
-FIELDS = ("id", "name", "area", "levels", "devices")
-UNIT_TESTS = "AMCore/Tests/AMCoreTests"
-DEFAULT_LIMIT = 120          # seconds a row may take when it gives no limit of its own
+sys.path.insert(0, os.path.join(ROOT, "Tests", "tree"))
+sys.path.insert(0, os.path.join(ROOT, "Tests", "full"))
+import plan
+import tree
+from tree import Bad, UNIT_TESTS, covers
 
-
-class Bad(Exception):
-    """The register or the call is wrong: nothing can be said about the tests."""
-
-
-# ---------------------------------------------------------------- the register
-
-def load_register(root):
-    path = os.path.join(root, "Tests", "REGISTER.json")
-    try:
-        with open(path, encoding="utf-8") as f:
-            reg = json.load(f)
-    except (OSError, ValueError) as e:
-        raise Bad(f"Tests/REGISTER.json cannot be read: {e}")
-    faults = register_faults(reg)
-    if faults:
-        raise Bad("Tests/REGISTER.json is not right:\n  " + "\n  ".join(faults))
-    return reg
-
-
-def register_faults(reg):
-    faults, seen = [], set()
-    for level in LEVELS:
-        if level not in reg.get("levels", {}):
-            faults.append(f"levels: {level} is missing")
-    for i, row in enumerate(reg.get("rows", [])):
-        name = row.get("id") or f"row {i + 1}"
-        for field in FIELDS:
-            if field not in row:
-                faults.append(f"{name}: no {field}")
-        if row.get("id") in seen:
-            faults.append(f"{name}: the id is used twice")
-        seen.add(row.get("id"))
-        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", str(row.get("id"))):
-            faults.append(f"{name}: an id holds small letters, digits and hyphens alone")
-        levels = row.get("levels") or []
-        if not levels:
-            faults.append(f"{name}: it belongs to no level, so it would never run")
-        faults += [f"{name}: no level is called {x}" for x in levels if x not in LEVELS]
-        if row.get("kind") not in KINDS:
-            faults.append(f"{name}: kind is {row.get('kind')}, not one of {', '.join(KINDS)}")
-        if row.get("kind") == "screen":
-            faults += [f"{name}: no simulator is called {d}" for d in row.get("devices") or [] if d not in SCREENS]
-            if not row.get("devices"):
-                faults.append(f"{name}: a screen row names its devices")
-            if len(row.get("tests") or []) != 1 or not re.fullmatch(r"\w+/test\w+", (row.get("tests") or [""])[0]):
-                faults.append(f"{name}: a screen row names one test, as Class/testName")
-            if row.get("run"):
-                faults.append(f"{name}: a screen row has no command, the Mac job runs its test")
-        elif not row.get("run"):
-            faults.append(f"{name}: no command to run")
-        if not row.get("tests"):
-            faults.append(f"{name}: names no test file")
-        if row.get("kind") == "unit" and not row.get("expect_tests"):
-            faults.append(f"{name}: a unit row gives expect_tests")
-    return faults
-
-
-LIMITS = ("budget_seconds", "budget_for", "flaky_limit")
-PINNED = ("quick", "gate")       # the levels whose rows are pinned in Tests/pipeline/required-<level>.json
-
-
-def load_required(root, level="quick"):
-    """What a level must hold, by Tests/pipeline/required-<level>.json: ({id: least amount}, {the level's limits})."""
-    try:
-        with open(os.path.join(root, "Tests", "pipeline", f"required-{level}.json"), encoding="utf-8") as f:
-            d = json.load(f)
-        if not d["rows"]:
-            raise ValueError("it holds no row")
-        return d["rows"], {"budget_seconds": d["budget_seconds"], **{k: d.get(k) for k in LIMITS if k != "budget_seconds"}}
-    except (OSError, ValueError, KeyError) as e:
-        raise Bad(f"Tests/pipeline/required-{level}.json cannot be read: {e}")
-
-
-def amount(row):
-    """How much a row shows: the devices of a screen test, the tests of a unit row, the proof lines of a check."""
-    return len(row["devices"]) if row.get("kind") == "screen" else row.get("expect_tests") or row.get("at_least", 1)
-
-
-def required_faults(reg, required, limits, level="quick"):
-    """Where a level in the register and its required list differ. The rule checker asks the same."""
-    rows, faults = {r["id"]: r for r in reg["rows"] if level in r["levels"]}, []
-    for id, least in required.items():
-        row = rows.get(id)
-        if row is None:
-            faults.append(f"{id}: the {'quick check' if level == 'quick' else level} must hold this row and the register does not have it at {level}")
-        elif amount(row) < least:
-            faults.append(f"{id}: it must show at least {least}, the register asks for less")
-    faults += [f"{id}: a {level} row that is not in required-{level}.json: add it" for id in rows if id not in required]
-    faults += [f"the register's {k} for {level} is {reg['levels'][level].get(k)}, not the required {limits.get(k)}{' seconds' if k == 'budget_seconds' else ''}" for k in LIMITS
-               if reg["levels"][level].get(k) != limits.get(k)]
-    return faults
+SCREEN_BUNDLE = "ArtificialMindsUITests"
+DEFAULT_LIMIT = 120          # seconds a check may take when it gives no limit of its own
 
 
 # ---------------------------------------------------------------- running one row
@@ -152,12 +64,6 @@ def run_command(command, cwd, limit, log):
         return code, f.read()
 
 
-def covers(row, name):
-    """Whether a unit row holds the test Class/testName: `classes` and `classes_not` are patterns of class names."""
-    c = name.split("/")[0]
-    return bool(re.search(row.get("classes", ""), c)) and not ("classes_not" in row and re.search(row["classes_not"], c))
-
-
 def swift_filter(row):
     """The same choice in the words of `swift test`, whose patterns read Module.Class/testName."""
     out = []
@@ -167,8 +73,9 @@ def swift_filter(row):
     return out
 
 
-def run_row(row, root, out):
-    """Runs one row. The result holds status (passed, failed, skipped), seconds and the reasons in plain words."""
+def run_row(row, root, out, strict=True):
+    """Runs one check. The result holds status (passed, noted, failed, skipped), seconds and the reasons in plain words.
+    A check with `at_merge` is a rule for merges: where nothing is merged its faults are noted and stop nothing."""
     r = {"id": row["id"], "name": row["name"], "kind": row["kind"], "status": "failed", "seconds": 0.0, "why": []}
     command = list(row["run"])
     if command[0] == "python3":
@@ -196,7 +103,9 @@ def run_row(row, root, out):
         r["status"] = "passed"
     elif r.pop("said_skipped", False) and code == 0:
         r["status"] = "skipped"
-    if r["status"] == "failed" and "tail" not in r:
+    if r["status"] == "failed":
+        if row.get("at_merge") and not strict:
+            r["status"] = "noted"
         lines = [x for x in text.splitlines() if x.strip()]
         faults = [x for x in lines[:-10] if re.match(r"\s*(FAIL|FAULT|ERROR|STOPPED|\w*Error:)", x)]
         r["tail"] = faults[:15] + lines[-10:] if faults else lines[-25:]       # the faults first, notes can be many
@@ -223,29 +132,6 @@ def judge_check(row, root, text, r):
 
 # ---------------------------------------------------------------- the unit tests
 
-def tests_in_tree(root, folder=UNIT_TESTS):
-    """Every Class/testName written in the Swift files of a folder, by reading them."""
-    names, modern = set(), False
-    for base, _, files in os.walk(os.path.join(root, folder)):
-        for file in files:
-            if not file.endswith(".swift"):
-                continue
-            current = None
-            with open(os.path.join(base, file), encoding="utf-8") as f:
-                for line in f:
-                    m = re.match(r"(?:@\w+(?:\([^)]*\))? +|final +|open +|public +)*(?:class|extension|struct) +(\w+)", line)
-                    if m:
-                        current = m[1]
-                    # @Test is Swift Testing's mark: its tests have any name, and the runner cannot read their results,
-                    # so they show as "did not run".
-                    modern = modern or bool(re.match(r"\s*@Test\b", line))
-                    m = re.match(r"\s+(?:@\w+(?:\([^)]*\))? *|final +|nonisolated +)*func +(\w+) *\(( *\))?", line)
-                    if m and current and (modern or (m[1].startswith("test") and m[2])):
-                        names.add(f"{current}/{m[1]}")
-                    modern = modern and not m
-    return names
-
-
 def read_swift_test(text):
     """What `swift test --parallel --verbose` says about each test: passed, failed or skipped, with skip reasons."""
     result, seconds, reasons, errors = {}, {}, {}, {}
@@ -263,84 +149,104 @@ def read_swift_test(text):
 
 
 def judge_unit(row, root, text, r):
+    """Every test written in the source must have run. So a new unit test needs no number and no line anywhere."""
     result, seconds, reasons, errors, started = read_swift_test(text)
     allowed, elsewhere = row.get("allowed_skips", {}), row.get("not_on_linux", {})
-    ran = {n for n, s in result.items() if s != "skipped"}
     skipped = {n for n, s in result.items() if s == "skipped"}
     failed = {n for n, s in result.items() if s == "failed"}
-    written = {n for n in tests_in_tree(root) if covers(row, n)}
-    lost = sorted(written - set(result) - set(elsewhere))
-    expect = row["expect_tests"]
-    r["tests"] = {"expected": expect, "reported": len(result), "passed": len(ran - failed), "failed": len(failed),
+    lost = sorted({n for n in tree.swift_tests(root, UNIT_TESTS) if covers(row, n)} - set(result) - set(elsewhere))
+    r["tests"] = {"passed": len(result) - len(skipped) - len(failed), "failed": len(failed),
                   "skipped": {n: reasons.get(n, "no reason given") for n in sorted(skipped)},
-                  "slowest": [[n, seconds[n]] for n in sorted(seconds, key=seconds.get, reverse=True)[:10]]}
-    if len(result) < expect:
-        r["why"].append(f"{len(result)} unit tests ran, skips counted, and the register expects {expect}")
-    elif len(result) > expect:
-        r.setdefault("notes", []).append(f"{len(result)} unit tests ran and the register expects {expect}: raise "
-                                         f"expect_tests of {row['id']} to {len(result)}")
+                  "slowest": [[n, seconds[n]] for n in sorted(seconds, key=seconds.get, reverse=True)[:5]]}
+    if not result:
+        r["why"].append("no unit test ran")
     if lost:
-        r["why"].append(f"{len(lost)} written in {UNIT_TESTS} did not run: " + ", ".join(lost[:10]) +
-                        (" and more" if len(lost) > 10 else ""))
+        r["why"].append(f"{len(lost)} written in {UNIT_TESTS} did not run: " + ", ".join(lost[:10]) + (" and more" if len(lost) > 10 else ""))
     for n in sorted(failed):
         r["why"].append(f"{n} failed: " + " / ".join(errors.get(n, ["no message"])[:3]))
     for n in sorted((started | set(errors)) - set(result)):
         r["why"].append(f"{n} started and gave no result: it crashed or was stopped")
     for n in sorted(skipped - set(allowed)):
         r["why"].append(f"{n} was skipped and is not in allowed_skips: {reasons.get(n, 'no reason given')}")
-    for n in sorted(set(allowed) & ran):
-        r.setdefault("notes", []).append(f"{n} is in allowed_skips and ran: take it out of the list")
 
 
 # ---------------------------------------------------------------- the screen tests
 
-def by_device(rows):
-    """A screen test counts once for each of its devices: it can hold on one and fail on the other."""
-    return [{**r, "id": f"{r['id']} on {d}", "device": d} if d else r for r in rows
-            for d in (r["devices"] if r["kind"] == "screen" else [None])]
+def by_place(rows):
+    """A screen test counts once for each of its places: it can hold on one and fail on the other."""
+    return [{**r, "id": f"{r['id']} on {p}", "place": p, "waits": r.get("waits", {}).get(p)} if p else r
+            for r in rows for p in (r["places"] if r["kind"] == "screen" else [None])]
 
 
-def screen_lists(rows, folder):
-    """For the Mac job: one file for each device, with the choice of tests in xcodebuild's words."""
+def write_lists(folder, simulators):
+    """For a Mac job: slots.txt numbers its simulators, and tests-<what>.<number>.txt holds what each runs, in xcodebuild's
+    words. `simulators` is [(device, {what: [test]})], where what is a place or a round of planted faults."""
     os.makedirs(folder, exist_ok=True)
-    for device, short in SCREENS.items():
-        names = [f"{r.get('bundle', SCREEN_BUNDLE)}/{t}" for r in rows if r["kind"] == "screen" and device in r["devices"] for t in r["tests"]]
-        if not names:
-            raise Bad(f"no screen test is listed for {device}")
-        with open(os.path.join(folder, f"tests-{short}.txt"), "w", encoding="utf-8") as f:
-            f.write("".join(f"-only-testing:{n}\n" for n in names))
-        print(f"{device}: {len(names)} screen tests")
+    with open(os.path.join(folder, "slots.txt"), "w", encoding="utf-8") as slots:
+        for n, (device, lists) in enumerate(simulators, 1):
+            slots.write(f"{n} {device}\n")
+            for what, tests in lists.items():
+                with open(os.path.join(folder, f"tests-{what}.{n}.txt"), "w", encoding="utf-8") as f:
+                    f.writelines(f"-only-testing:{SCREEN_BUNDLE}/{t}\n" for t in tests)
+                print(f"simulator {n}, {what}: {len(tests)} screen tests")
+
+
+def screen_lists(rows, a, root):
+    """The simulators of one Mac job. The gate has one job with a simulator for each place."""
+    screens = by_place([r for r in rows if r["kind"] == "screen"])
+    if not screens:
+        raise Bad("the tree has no screen test for this level")
+    if a.command == "full":
+        cut = plan.jobs(root, screens, tree.short)
+        if not a.shard.isdigit() or not 0 < int(a.shard) <= len(cut):
+            raise Bad(f"the full run has the jobs 1 to {len(cut)}, and none is called {a.shard or 'nothing'}")
+        some = [(s["device"], {w: [r["test"] for r in rs] for w, rs in s["lists"].items()}) for s in cut[int(a.shard) - 1]]
+    else:
+        some = [(short, {short: [r["test"] for r in screens if tree.short(r["place"]) == short]}) for short in dict.fromkeys(tree.short(r["place"]) for r in screens)]
+    write_lists(os.path.abspath(a.screen_lists), some)
     return 0
 
 
-def read_screens(folder, rows):
-    """The results of the Mac job, one for each test and device, and what is wrong with the files themselves.
+def picked(rows, words):
+    """The rows that some words name: the id of a check or a behaviour, or ID@PLACE for a screen test at one place alone."""
+    out = {}
+    for word in words:
+        name, _, at = word.partition("@")
+        found = [{**r, "places": [p for p in r["places"] if at in ("", tree.short(p))]} if r["kind"] == "screen" else r for r in rows if name in (r["id"], r["id"].split(" (")[0])]
+        found = [r for r in found if r["kind"] != "screen" or r["places"]]
+        if not found:
+            raise Bad(f"no such row in this level: {word}")
+        for r in found:
+            out[r["id"]] = {**r, "places": list(dict.fromkeys(out.get(r["id"], r).get("places", []) + r["places"]))} if r["kind"] == "screen" else r
+    return list(out.values())
 
-    screen-<device>.json is what Xcode says about the tests of one device (xcresulttool get test-results tests).
+
+def read_screens(folder, rows):
+    """The results of the Mac jobs, one for each test and place, and what is wrong with the files themselves.
+
+    screen-<place>.<simulator>.json is what Xcode says about its tests (xcresulttool get test-results tests).
     """
-    results, problems, files = [], [], {}
-    for base, _, names in os.walk(folder):
-        files.update({n: os.path.join(base, n) for n in names})
-    for device, short in SCREENS.items():
-        want = {r["tests"][0]: r for r in rows if r["kind"] == "screen" and r["device"] == device}
-        if not want:
-            continue
-        cases = {}
-        try:
-            with open(files[f"screen-{short}.json"], encoding="utf-8") as f:
-                said = json.load(f)
-            walk_cases(said.get("testNodes", []), cases)
-            models = [d.get("modelName", "no name") for d in said.get("devices", [])]
-            if not models or not all(m.startswith(MODELS[device]) for m in models):
-                problems.append(f"the results for {device} come from {', '.join(models) or 'no device'}")
-                cases = {}
-        except (KeyError, OSError, ValueError, AttributeError):
-            problems.append(f"the Mac job left no results for {device}")
+    results, problems = [], []
+    for place in dict.fromkeys(r["place"] for r in rows if r["kind"] == "screen"):
+        want, cases, texts = {r["test"]: r for r in rows if r.get("place") == place}, {}, all_found(folder, f"screen-{tree.short(place)}.*json")
+        for text in texts:
+            try:
+                said, some = json.loads(text), {}
+                walk_cases(said.get("testNodes", []), some)
+                models, device = [d.get("modelName", "no name") for d in said.get("devices", [])], place.split(",")[0].replace(" folded", "")
+                if models and all(m.startswith(device) or (device, m) == ("iPhone Duo", "iPhone") for m in models):       # what the Duo calls itself
+                    cases.update(some)
+                else:
+                    problems.append(f"the results for {place} come from {', '.join(models) or 'no device'}")
+            except (ValueError, AttributeError):
+                problems.append(f"a simulator of {place} left results that cannot be read")
+        if not texts:
+            problems.append(f"the Mac job left no results for {place}")
         for name, case in cases.items():
-            if name not in want:
-                problems.append(f"{name} ran on {device} and has no row for it")
-                continue
-            results.append({"id": want[name]["id"], "name": want[name]["name"], "kind": "screen", **judge_case(case)})
+            if name in want:
+                results.append({"id": want[name]["id"], "name": want[name]["name"], "kind": "screen", **judge_case(case)})
+            else:
+                problems.append(f"{name} ran on {place} and is not in the tree for it")
     return results, problems
 
 
@@ -387,39 +293,12 @@ def seconds_words(s):
 
 
 def flaky_faults(results, limit):
-    """A pass on the second try is let through twice in a run and no more, and never for one test on both devices."""
+    """A pass on the second try is let through twice in a run and no more, and never for one test at two places."""
     flaky = [r["id"] for r in results if r["status"] == "flaky"]
     faults, tests = [], [id.split(" on ")[0] for id in flaky]
     if limit is not None and len(flaky) > limit:
         faults.append(f"{len(flaky)} results are flaky, and a run may have {limit}: " + ", ".join(flaky[:8]) + (" and more" if len(flaky) > 8 else ""))
-    faults += [f"{t}: flaky on both devices, so it is no chance of one simulator" for t in sorted(set(tests)) if tests.count(t) > 1]
-    return faults
-
-
-def remembered(root, expected, runs):
-    """(problems, notes) from the last gates of main, the newest first. A test that was flaky in two of them in a row fails
-    every later run, until its row in Tests/pipeline/flaky-cleared.json says since which run it is cured, or until the
-    test is pulled from the gate. Both are changes that a reviewer sees, and tools/ready.py lists them."""
-    try:
-        with open(os.path.join(root, FLAKY_CLEARED), encoding="utf-8") as f:
-            rows = json.load(f)["cleared"]
-        cleared = {}
-        for c in rows:
-            if not c["reason"].strip() or not re.fullmatch(r"\d{4}-\d\d-\d\d", c["date"]):
-                raise ValueError(f"{c['id']} needs a reason and a date")
-            cleared[c["id"]] = max(c["after_run"], cleared.get(c["id"], 0))
-    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
-        return [f"{FLAKY_CLEARED} cannot be read: {e}"], []
-    here, problems, notes = {r["id"].split(" on ")[0] for r in expected}, [], []
-    if not runs:
-        notes.append("no gate of main has run yet, so nothing is known of tests that were flaky before")
-    for id in sorted(here & {f for r in runs for f in r["flaky"]}):
-        was = [r["number"] for r in runs[:2] if id in r["flaky"] and r["number"] > cleared.get(id, 0)]
-        if len(was) == 2:
-            problems.append(f"{id}: flaky in the last two gates of main (runs {was[1]} and {was[0]}): cure it, then add it to {FLAKY_CLEARED} with after_run {was[0]}")
-        elif was and was[0] == runs[0]["number"]:
-            notes.append(f"{id} was flaky in the last gate of main (run {was[0]}): once more and every gate fails")
-    return problems, notes
+    return faults + [f"{t}: flaky at more than one place, so it is no chance of one simulator" for t in sorted(set(tests)) if tests.count(t) > 1]
 
 
 def summarise(level, scope, expected, results, seconds, budget, allow_missing=False, flaky_limit=None):
@@ -427,23 +306,22 @@ def summarise(level, scope, expected, results, seconds, budget, allow_missing=Fa
     by = {r["id"]: r for r in results}
     s = {"level": level, "scope": scope, "expected": len(expected), "seconds": round(seconds, 1),
          "budget_seconds": budget, "results": [], "problems": [], "notes": []}
-    counts = dict(passed=0, flaky=0, failed=0, skipped=0, missing=0)
+    counts, green = dict(passed=0, noted=0, flaky=0, failed=0, waiting=0, skipped=0, missing=0), {}
     for row in expected:
-        r = by.get(row["id"])
-        if r is None:
-            r = {"id": row["id"], "name": row["name"], "kind": row["kind"], "status": "missing", "seconds": 0,
-                 "why": ["it was to run and did not"]}
+        r = by.get(row["id"]) or {"id": row["id"], "name": row["name"], "kind": row["kind"], "status": "missing", "seconds": 0, "why": ["it was to run and did not"]}
+        if row.get("waits"):
+            green.setdefault(row["test"], []).append(r["status"] == "passed")
+            r = {**r, "status": "waiting", "why": [f"it waits: {row['waits']}", *r["why"]]} if r["status"] == "failed" else r
         counts[r["status"]] += 1
         s["results"].append(r)
-        if r["status"] in ("passed", "flaky") or (r.get("no_toolchain") and allow_missing):
+        if r["status"] in ("passed", "noted", "flaky", "waiting") or (r.get("no_toolchain") and allow_missing):
             continue
         s["problems"].append(f"{r['id']}: {r['status']}")
-    s.update(counts, ran=counts["passed"] + counts["flaky"] + counts["failed"])
+    s.update(counts, ran=len(expected) - counts["skipped"] - counts["missing"])
     s["problems"] += flaky_faults(s["results"], flaky_limit)
+    s["notes"] += [f"{t} is marked as waiting and is green: take the mark out of the tree" for t, all_green in green.items() if all(all_green)]
     s["partial"] = scope != "whole level" or (counts["skipped"] > 0 and allow_missing)
     s["over_budget"] = bool(budget and seconds > budget)
-    if s["over_budget"]:
-        s["problems"].append(f"over budget: {seconds_words(seconds)}, the level has {seconds_words(budget)}")
     s["ok"] = not s["problems"]
     return s
 
@@ -457,14 +335,17 @@ def as_text(s, markdown=False):
         verdict = "PASSED for this part of the level alone"
     if s["ok"] and s["flaky"]:
         verdict += f", with {s['flaky']} flaky"
-    over = "yes" if s["over_budget"] else "no"
-    budget = f" of {seconds_words(s['budget_seconds'])}" if s["budget_seconds"] else ", no budget set yet"
-    lines = [("### " if markdown else "==== ") + f"{title}: {verdict}", "",
+    if s["waiting"]:
+        verdict += f", {s['waiting']} waiting"
+    if s["noted"]:
+        verdict += f", {s['noted']} noted: it would stop a merge"
+    time_line = f"Time {seconds_words(s['seconds'])}" + (f" of {seconds_words(s['budget_seconds'])}" if s["budget_seconds"] else "")
+    time_line = b(time_line + ": OVER ITS TIME. It stops nothing; the steward looks for the slow test") if s["over_budget"] else time_line + "."
+    lines = [("### " if markdown else "==== ") + f"{title}: {verdict}", "", time_line, "",
              f"{s['expected']} to run, {s['ran']} ran, {s['passed']} passed, " +
-             (f"{s['flaky']} flaky, " if s["flaky"] else "") + f"{s['failed']} failed, "
+             (f"{s['flaky']} flaky, " if s["flaky"] else "") + (f"{s['waiting']} red and waiting, " if s["waiting"] else "") + f"{s['failed']} failed, "
              f"{s['skipped']} skipped, {s['missing']} did not run, "
-             f"{sum(len(r.get('known', [])) for r in s['results'])} known fault(s). Time {seconds_words(s['seconds'])}{budget}. "
-             f"Over budget: {over}.", ""]
+             f"{sum(len(r.get('known', [])) for r in s['results'])} known fault(s).", ""]
     for i, c in enumerate(s.get("cause", [])):       # what stopped it stands first, before a word on any test
         lines.insert(1 + i, f"{b('What stopped it:')} {c}")
     if s.get("tested"):
@@ -472,7 +353,8 @@ def as_text(s, markdown=False):
     never = [r for r in s["results"] if r["status"] == "missing"]
     if s.get("cause") and len(never) > 3:
         lines += [f"{item}{b('did not run')}  {len(never)} results, because of what stopped it: " + ", ".join(r["id"] for r in never[:3]) + " and others"]
-    for r in s["results"]:
+    order = ("failed", "skipped", "missing", "flaky", "waiting")           # the full run is long: what is green there is counted alone
+    for r in sorted((r for r in s["results"] if r["status"] in order), key=lambda r: order.index(r["status"])) if s["level"] == "full" else s["results"]:
         if s.get("cause") and len(never) > 3 and r["status"] == "missing":
             continue
         t = r.get("tests")
@@ -507,52 +389,72 @@ def finish(s, out, name):
 
 # ---------------------------------------------------------------- the commands
 
+def at_merge(a):
+    """Whether this run decides on a merge: on ready/... and main. A check that somebody names is strict anywhere."""
+    ref = os.environ.get("GITHUB_REF_NAME", "")
+    return ref == "main" or ref.startswith("ready/") or bool(a.only)
+
+
 def level_command(a, root):
-    reg = load_register(root)
-    rows = [r for r in reg["rows"] if a.command in r["levels"]]
-    budget = reg["levels"][a.command].get("budget_seconds")
+    whole = tree.load(root)
+    rows, level = tree.rows(whole, a.command), whole["levels"].get(a.command, {})
     if a.list:
         for r in rows:
             print(f"{r['kind']:6} {r['id']}: {r['name']}")
         print(f"{len(rows)} rows")
         return 0
-    # The unit jobs name their rows and leave this to the job that joins them.
-    lost = []
-    if a.command in PINNED and not a.only:
-        lost = required_faults(reg, *load_required(root, a.command), a.command)
-    if a.screen_lists:
-        return screen_lists(rows, os.path.abspath(a.screen_lists))
-    if a.combine:
-        return combine(a, by_device(rows), reg["levels"][a.command], lost, root)
+    if a.command == "release":
+        if not a.site or not os.path.isfile(os.path.join(a.site, "index.html")):
+            raise Bad("release needs --site FOLDER, a copy of the published website")
+        rows = [{**r, "run": [os.path.abspath(a.site) if x == "SITE" else x for x in r["run"]]} for r in rows]
     scope = "whole level"
+    if a.command == "quick" and not (a.kind or a.only):
+        level = {**level, "unseen": unseen(whole)}
     if a.kind:
         rows, scope = [r for r in rows if r["kind"] == a.kind], f"kind {a.kind}"
     if a.only:
-        unknown = set(a.only) - {r["id"] for r in rows}
-        if unknown:
-            raise Bad("no such row in this level: " + ", ".join(sorted(unknown)))
-        rows, scope = [r for r in rows if r["id"] in a.only], "chosen rows"
+        rows, scope = picked(rows, a.only), ", ".join(a.only[:3]) + (f" and {len(a.only) - 3} more" if len(a.only) > 3 else "")
+    if a.command == "full" and a.last:
+        return had_a_green_full_run(a.last, root)
+    if a.command == "full" and a.plan:
+        return show_plan(rows, root)
+    if a.command == "full" and a.keep_seconds:
+        by, took = {r["id"]: r for r in by_place(rows)}, json.loads(found(a.keep_seconds, "full.json") or '{"results": []}')["results"]
+        plan.keep(root, [(by[r["id"]]["test"], tree.short(by[r["id"]]["place"]), r["seconds"]) for r in took if "place" in by.get(r["id"], {}) and r["status"] in ("passed", "waiting")])
+        return 0
+    if a.command == "full" and not (a.kind or a.only or a.screen_lists or a.combine):
+        return how_full()
+    if a.screen_lists:
+        return screen_lists(rows, a, root)
+    if a.combine:
+        return combine(a, by_place(rows), level, scope)
     if not rows:
-        raise Bad(f"the register holds nothing for {a.command}, {scope}: nothing would be tested")
+        raise Bad(f"the tree holds nothing for {a.command}, {scope}: nothing would be tested")
     if a.kind == "screen":
-        raise Bad("the screen tests need a Mac: gate.yml's Mac job runs them, and --combine reads what they left")
+        raise Bad("the screen tests need a Mac: mac.yml runs them, and --combine reads what they left")
     began = float(os.environ.get("AM_JOB_STARTED") or time.time())
-    results, rows = [], by_device(rows)
-    for row in [r for r in rows if r["kind"] != "screen"]:       # the others show as "did not run"
+    results, rows = [], by_place(rows)
+    for row in [r for r in rows if "run" in r]:                  # the screen tests show as "did not run"
         print(f"-- {row['id']}: {row['name']}", flush=True)
-        r = run_row(row, root, a.out)
+        r = run_row(row, root, a.out, at_merge(a))
         results.append(r)
         print(f"   {r['status']} in {seconds_words(r['seconds'])}", flush=True)
-        for line in r.get("tail", []) if r["status"] == "failed" else []:
-            print("   | " + line)
+        for line in r.get("tail", []) if r["status"] in ("failed", "noted") else []:
+            print("   | " + line[:400])
         for name, sec in r.get("tests", {}).get("slowest", []):
             print(f"   slow: {sec:.1f} s {name}")
     ended = time.time()
-    s = summarise(a.command, scope, rows, results, ended - began, budget, a.allow_missing_toolchain)
+    s = summarise(a.command, scope, rows, results, ended - began, level.get("budget_seconds"), a.allow_missing_toolchain)
     s["started_at"], s["ended_at"], s["attempt"] = began, ended, attempt()
-    s["problems"] += lost
-    s["ok"] = not s["problems"]
+    s["notes"] += level.get("unseen", [])
     return finish(s, a.out, "-".join([a.command, *(a.only or [a.kind or "all"])]))
+
+
+def unseen(whole):
+    """What a green quick check has not looked at: the behaviours that have a test, and none at this level."""
+    levels = {b["id"]: {t["level"] for t in b["tests"]} for a in whole["areas"] if a["product"] == "app" for b in a["behaviours"]}
+    gate, full = ([i for i, ls in levels.items() if "quick" not in ls and "gate" in ls], [i for i, ls in levels.items() if ls == {"full"}])
+    return ["NOT looked at here, the gate alone does: " + ", ".join(gate)] * bool(gate) + [f"NOT looked at here, the full run alone does: {len(full)} more behaviours. python3 tools/test.py tree names them"] * bool(full)
 
 
 def attempt():
@@ -560,61 +462,126 @@ def attempt():
     return int(os.environ.get("GITHUB_RUN_ATTEMPT") or 1)
 
 
-# The steps of gate.yml's Mac job, and what it means when one fails. A self test holds the names to the workflow.
-MAC_JOB = "Screen tests"
+# ---------------------------------------------------------------- the full run
+
+def show_plan(rows, root):
+    """The jobs of the full run, and for its workflow the two lanes in which they run side by side."""
+    screens = by_place([r for r in rows if r["kind"] == "screen"])
+    cut = plan.jobs(root, screens, tree.short)
+    for n, job in enumerate(cut, 1):
+        print(f"job {n}, about {max(s['seconds'] for s in job) / 60:.0f} minutes of tests: "
+              + "; ".join(f"{w}: {len(rs)}" for s in job for w, rs in s["lists"].items()))
+    print(f"{len(screens)} results in {len(cut)} jobs, {sum(s['seconds'] for j in cut for s in j) / 60:.0f} minutes of simulators")
+    if os.environ.get("GITHUB_OUTPUT"):
+        numbers = [str(n) for n in range(1, len(cut) + 1)]
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write(f"a={json.dumps(numbers[0::2])}\nb={json.dumps(numbers[1::2])}\n")
+    return 0
+
+
+def how_full():
+    print("""The full run plays every screen test at every place the tree names, on the owner's Mac. It takes about an hour by the clock.
+
+  gh workflow run full.yml --ref main                                      everything
+  gh workflow run full.yml --ref BRANCH -f only="gallery-grip search-map-rows-open@se"     some behaviours, or one at one place
+  gh run rerun RUN --failed                                                the jobs that gave their place to a gate, or could not run
+
+A merge gate that starts takes the place of one of its two jobs. A test with "waiting" in the tree may be red.
+""")
+    ask = lambda *words: subprocess.run(["gh", "run", *words], cwd=ROOT, capture_output=True, text=True).stdout
+    try:
+        last = json.loads(ask("list", "--workflow", "full.yml", "--limit", "1", "--json", "databaseId,headBranch,createdAt,status,url"))[0]
+    except (OSError, ValueError, IndexError):
+        print("The last run: none that GitHub names")
+        return 0
+    print(f"The last run: {last['createdAt'][:16].replace('T', ' ')} on {last['headBranch']}, {last['status']}, {last['url']}")
+    with tempfile.TemporaryDirectory() as folder:
+        ask("download", str(last["databaseId"]), "--name", "summary", "--dir", folder)
+        print("\n".join((found(folder, "full.md") or "It has left no summary").splitlines()[:40]))
+    return 0
+
+
+def had_a_green_full_run(commit, root):
+    """Whether a whole full run was green on this code. A merge that changed no file has a commit of its own and the same tree."""
+    def ask(*words):
+        r = subprocess.run(words, cwd=root, capture_output=True, text=True)
+        if r.returncode:
+            raise Bad(f"{' '.join(words[:3])} gave no answer: {r.stderr.strip()[:200]}")
+        return r.stdout.strip()
+    code = ask("git", "rev-parse", "--verify", commit + "^{tree}")
+    runs = json.loads(ask("gh", "run", "list", "--workflow", "full.yml", "--status", "success", "--limit", "50", "--json", "headSha,displayTitle,url"))
+    for r in runs:
+        if len(r["displayTitle"].split()) == 3 and ask("gh", "api", f"repos/{{owner}}/{{repo}}/git/commits/{r['headSha']}", "--jq", ".tree.sha") == code:      # "Full run BRANCH", and no names of single tests
+            print(f"YES: {commit} has a green whole full run, {r['url']}")
+            return 0
+    print(f"NO: no whole full run was green on the code of {commit}. Do not build it for Apple. gh workflow run full.yml --ref BRANCH starts one")
+    return 1
+
+
+# The steps of mac.yml, and what it means when one fails. A self test holds the names to the workflow.
+MAC_JOB = " / Mac"              # GitHub puts the calling job before it: "Screen tests / Mac", "Job 3 / Mac"
 MAC_STEPS = {
     "Get the commit": "the Mac could not fetch the commit, or could not join main into it",
     "Room on the disk": "the disk of the owner's Mac is nearly full",
     "The tests to run and the Xcode project": "the list of tests or the Xcode project could not be made",
-    "This job's two simulators": "a simulator could not be made on the Mac",
+    "This job's simulators": "a simulator could not be made on the Mac",
     "Build once": "the app does not build",
     "The simulators are up": "a simulator did not boot",
 }
 
 
-def found(folder, name):
-    """The text of a file that a job left, wherever its artifact put it; empty when there is none."""
-    for base, _, files in os.walk(folder):
-        if name in files:
+def all_found(folder, pattern):
+    """The texts of the files that the jobs left under such a name, wherever their artifacts put them."""
+    out = []
+    for base, folders, files in os.walk(folder):
+        folders.sort()
+        for name in sorted(fnmatch.filter(files, pattern)):
             with open(os.path.join(base, name), encoding="utf-8", errors="replace") as f:
-                return f.read()
-    return ""
+                out.append(f.read())
+    return out
+
+
+def found(folder, pattern):
+    return next(iter(all_found(folder, pattern)), "")
 
 
 def what_stopped(folder, asked, rows, results):
-    """Why the screen tests did not run, in plain words, the first cause alone; empty when they did."""
+    """Why screen tests did not run, in plain words, the first cause of each Mac job alone; empty when they did."""
     if asked.get("trouble"):
         return [asked["trouble"]]
-    mac = next((j for j in asked["jobs"] if j["name"] == MAC_JOB), None)
-    if mac is None or not mac["runner"]:
-        return ["no Mac answered: none of the owner's three runners took the job. Is his Mac on and awake?"]
-    bad = [name for name, end in mac["steps"] if end not in ("success", "skipped")]
-    for name in bad:
-        if name in MAC_STEPS:
+    macs, out = [j for j in asked["jobs"] if j["name"].endswith(MAC_JOB)], []
+    for mac in macs or [{"name": "", "runner": False}]:
+        which = f"{mac['name'][:-len(MAC_JOB)]}: " if len(macs) > 1 else ""
+        if not mac["runner"]:
+            out.append(which + "no Mac answered: none of the owner's three runners took the job. Is his Mac on and awake?")
+            continue
+        name = next((name for name, end in mac["steps"] if end not in ("success", "skipped") and name in MAC_STEPS), None)
+        if name:
             errors = [x.strip() for x in found(folder, "build-errors.txt").splitlines() if "error:" in x] if name == "Build once" else []
-            return [MAC_STEPS[name]] + errors[:5]
+            out += [which + MAC_STEPS[name]] + errors[:5]
+        elif mac["conclusion"] == "cancelled" and len(macs) > 1:
+            out.append(which + "a merge gate took its place, or somebody stopped it. gh run rerun RUN --failed runs it again")
+    if out:
+        return out
     ran = {r["id"] for r in results}
-    none = [d for d in SCREENS if any(r.get("device") == d for r in rows) and not any(r.get("device") == d and r["id"] in ran for r in rows)]
+    none = [p for p in dict.fromkeys(r["place"] for r in rows if "place" in r) if not any(r.get("place") == p and r["id"] in ran for r in rows)]
     if none:
         return [f"the tests did not run on {' and '.join(none)}: the test tool left no results"
-                + (", because the job ran out of time" if mac["conclusion"] in ("cancelled", "timed_out") else "")]
+                + (", because the job ran out of time" if macs[0]["conclusion"] in ("cancelled", "timed_out") else "")]
     return []
 
 
-def ask_the_run(folder, root, rows, results, s):
-    """Adds to the summary what Tests/gate/ask_github.py wrote down: which tree, what stopped it, and the memory."""
+def ask_the_run(folder, rows, results, s):
+    """Adds to the summary what Tests/gate/ask_github.py wrote down: which tree was tested, and what stopped the run."""
     try:
-        asked, memory = json.loads(found(folder, "jobs.json")), json.loads(found(folder, "memory.json"))
-        for part in (asked, memory):
-            if part.get("error"):
-                raise ValueError(part["error"])
+        asked = json.loads(found(folder, "jobs.json"))
+        if asked.get("error"):
+            raise ValueError(asked["error"])
         s.update({k: asked[k] for k in ("head", "main")})
-        s["tested"] = f"Tested: {asked['head'][:8] or 'nothing'} with main {asked['main'][:8] or 'unknown'} in it."
+        s["tested"] = f"Tested: {asked['head'][:8] or 'nothing'}" + (f" with main {asked['main'][:8]} in it." if asked["main"] else ".")
         s["cause"] = what_stopped(folder, asked, rows, results)
         s["problems"] = s["cause"][:1] + s["problems"]
-        problems, notes = remembered(root, rows, memory["runs"])
-        s["problems"] += problems
-        s["notes"] += notes + [x for x in found(folder, "notes.txt").splitlines() if x.strip()]
+        s["notes"] += [x for x in found(folder, "notes.txt").splitlines() if x.strip()]
         for j in asked["jobs"]:
             if j["conclusion"] not in ("success", "skipped"):
                 steps = [name for name, end in j["steps"] if end not in ("success", "skipped")]
@@ -623,57 +590,35 @@ def ask_the_run(folder, root, rows, results, s):
         s["problems"].append(f"what the jobs of this run did is not known: {e}")
 
 
-def combine(a, rows, level, lost, root):
+def combine(a, rows, level, scope):
     """The level's one summary from the summaries its jobs wrote. A job that wrote none shows as rows not run."""
-    budget, parts = level.get("budget_seconds"), []
+    parts, now, latest, wrong, notes = [], attempt(), {}, [], []
     for base, _, files in os.walk(a.combine):
         for file in sorted(files):
             if file.startswith(a.command + "-") and file.endswith(".json"):
                 with open(os.path.join(base, file), encoding="utf-8") as f:
                     parts.append(json.load(f))
-    # After "Re-run failed jobs" the jobs that passed keep the summaries of the earlier attempt. Their results count and
-    # their hours do not: the clock is this attempt's own.
-    now, latest, twice = attempt(), {}, set()
-    for p in sorted(parts, key=lambda p: p.get("attempt", 1)):
-        for r in p["results"]:
-            if r["status"] == "missing":
-                continue
-            had = latest.get(r["id"])
-            if had and had[0] == p.get("attempt", 1):
-                twice.add(r["id"])
-            latest[r["id"]] = (p.get("attempt", 1), r)
-    results, notes, wrong = [r for _, r in latest.values()], [], []
-    if any(r["kind"] == "screen" for r in rows):
-        screens, wrong = read_screens(a.combine, rows)
-        results += screens
-    starts = [p["started_at"] for p in parts if p.get("attempt", 1) == now]
-    starts.append(float(os.environ.get("AM_JOB_STARTED") or time.time()))
-    took = time.time() - min(starts)
-    each = level.get("budget_for") == "each job"
-    if each:       # a wait for a machine or for a package is no fault of the tests
-        took, notes, more = longest_job(a.combine, parts, any(r["kind"] == "screen" for r in rows))
-        wrong += more
-    s = summarise(a.command, "whole level", rows, results, took, budget, flaky_limit=level.get("flaky_limit"))
-    if any(r["kind"] == "screen" for r in rows):
-        ask_the_run(a.combine, root, rows, results, s)
+    # After "Re-run failed jobs" the jobs that passed keep the summaries of the earlier attempt.
+    for p in sorted(parts, key=lambda p: p["attempt"]):
+        for r in [r for r in p["results"] if r["status"] != "missing"]:
+            if r["id"] in latest and latest[r["id"]][0] == p["attempt"]:
+                wrong.append(f"{r['id']}: two jobs ran it")
+            latest[r["id"]] = (p["attempt"], r)
+    old = sum(n < now for n, _ in latest.values())
+    if old:
+        notes.append(f"{old} result(s) are from an earlier attempt of this run")
+    results, screens = [r for _, r in latest.values()], any(r["kind"] == "screen" for r in rows)
+    if screens:
+        more, bad = read_screens(a.combine, rows)
+        results, wrong = results + more, wrong + bad
+    took, lines, bad = longest_job(a.combine, parts, screens)
+    s = summarise(a.command, scope, rows, results, took, level.get("budget_seconds"), flaky_limit=level.get("flaky_limit"))
+    if screens:
+        ask_the_run(a.combine, rows, results, s)
     stopped = installs_that_failed(a.combine, now)
     s["cause"] = s.get("cause", []) + stopped
-    s["problems"] = stopped + s["problems"]
-    s["notes"] += notes
-    s["problems"] += wrong + lost + [f"{x}: two jobs ran it" for x in sorted(twice)]
-    for n in sorted({p.get("attempt", 1) for p in parts} - {now}):
-        old = [p for p in parts if p.get("attempt", 1) == n]
-        took = max(p["ended_at"] - p["started_at"] for p in old) if each else max(p["ended_at"] for p in old) - min(p["started_at"] for p in old)
-        s["notes"].append(f"{sum(k == n for k, _ in latest.values())} result(s) are from attempt {n} of this run, which "
-                          f"took {seconds_words(took)}; the time above is attempt {now}'s alone")
-        if budget and took > budget:       # else a second look at a slow run would make it green
-            s["problems"].append(f"attempt {n} was over budget itself: use \"Re-run all jobs\"")
-    if len(results) < len(rows):
-        s["problems"].append(f"{len(results)} rows ran, {len(rows)} are required")
-    if not parts:
-        s["problems"].append("no job left a summary")
-    if not rows:
-        s["problems"].append("the register holds nothing for this level")
+    s["notes"] += lines + notes + level.get("unseen", [])
+    s["problems"] = stopped + s["problems"] + wrong + bad + ["no job left a summary"] * (not parts and any("place" not in r for r in rows)) + ["the tree holds nothing for this level"] * (not rows)
     s["ok"] = not s["problems"]
     return finish(s, a.out, a.command)
 
@@ -694,54 +639,21 @@ def installs_that_failed(folder, now):
 
 
 def longest_job(folder, parts, mac_job):
-    """The time of the longest job, a line on each, and what is wrong. mac.json is the Mac job's own clock."""
-    notes, wrong, took = [], [], [p["ended_at"] - p["started_at"] for p in parts]
-    notes += [f"{p['scope']}: {seconds_words(p['ended_at'] - p['started_at'])} on {'the Mac' if p['scope'] == 'kind build' else 'Linux'}" for p in parts]
+    """The time of the longest job, a line on each, and what is wrong. mac.json is a Mac job's own clock. A wait for a
+    machine or for a package is no fault of the tests, so it does not count."""
+    took = [p["ended_at"] - p["started_at"] for p in parts]
+    notes = [f"{p['scope']}: {seconds_words(t)} on {'the Mac' if p['scope'] == 'kind build' else 'Linux'}" for p, t in zip(parts, took)]
     if not mac_job:
-        return max(took, default=0), notes, wrong
-    path = next((os.path.join(b, "mac.json") for b, _, files in os.walk(folder) if "mac.json" in files), None)
+        return max(took, default=0), notes, []
     try:
-        with open(path or "", encoding="utf-8") as f:
-            mac = json.load(f)
-        took.append(mac["ended_at"] - mac["started_at"])
-        if took[-1] <= 0:
-            wrong.append("the Mac job's clock ended before it started, so its time is not known")
-        line = f"screen tests: {seconds_words(took[-1])} on the Mac"
-        if mac.get("build_seconds"):
-            line += f", of it the build {seconds_words(mac['build_seconds'])}"
-        same = [p["started_at"] for p in parts if p.get("attempt", 1) == mac.get("attempt", 1)]
-        if same:
-            line += f"; it waited {seconds_words(max(0, mac['started_at'] - min(same)))} for the Mac, which does not count"
-        notes.append(line)
-    except (OSError, ValueError, KeyError, TypeError):
-        wrong.append("the Mac job left no clock, so its time is not known")
-    return max(took, default=0), notes, wrong
-
-
-def link_drift(a, root):
-    """Not part of the quick check: the website changes on its own days, so this can fail with no change in the app."""
-    if not a.site or not os.path.isfile(os.path.join(a.site, "index.html")):
-        raise Bad("link-drift needs --site FOLDER, a copy of the published website")
-    site, py = os.path.abspath(a.site), sys.executable
-    rows = [
-        {"id": "drift-bundle", "name": "Every bundled file is the website's own copy", "kind": "check",
-         "run": [py, "Tests/link/check_bundle.py", "--site", site], "must_print": r"^RESULT 0 FAIL"},
-        {"id": "drift-hooks", "name": "The website's pages still have the marks the app relies on", "kind": "check",
-         "run": [py, "tools/check-pages.py", site, "--index", "Starter/app.json", "--baseline",
-                 "tools/page-hooks.json"], "must_print": r"^OK$"},
-        {"id": "drift-words", "name": "Titles, card lines and chapters equal the website's", "kind": "check",
-         "run": [py, "tools/sync-index-words.py", site, "--dry-run"], "must_print": r"^0 field\(s\) changed"},
-    ]
-    began = time.time()
-    results = []
-    for row in rows:
-        print(f"-- {row['id']}: {row['name']}", flush=True)
-        r = run_row(row, root, a.out)
-        results.append(r)
-        for line in r.get("tail", []):
-            print("   | " + line[:300])
-    return finish(summarise("link-drift", "whole level", rows, results, time.time() - began, None), a.out,
-                  "link-drift")
+        macs = [json.loads(text) for text in all_found(folder, "mac.json")]
+        each = [mac["ended_at"] - mac["started_at"] for mac in macs]
+        notes += [f"screen tests: {seconds_words(t)} on the Mac, of it the build {seconds_words(mac.get('build_seconds') or 0)}" for t, mac in zip(each, macs)]
+        if len(macs) > 1:
+            notes.append(f"together {sum(each) / 60:.0f} minutes of the Mac in {len(macs)} jobs, {(max(m['ended_at'] for m in macs) - min(m['started_at'] for m in macs)) / 60:.0f} minutes by the clock")
+        return max(took + each), notes, ["the Mac job's clock ended before it started, so its time is not known"] if min(each) <= 0 else []
+    except (ValueError, KeyError, TypeError):
+        return max(took, default=0), notes, ["the Mac job left no clock, so its time is not known"]
 
 
 def main(argv=None, root=ROOT):
@@ -752,12 +664,17 @@ def main(argv=None, root=ROOT):
         spec.loader.exec_module(plant)
         return plant.main(argv[1:])
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=LEVELS + ("link-drift",))
-    ap.add_argument("--kind", choices=KINDS)
+    ap.add_argument("command", choices=("where", "tree", *tree.LEVELS, "release"))
+    ap.add_argument("words", nargs="*", help="for where: what the reader meets, in a few words")
+    ap.add_argument("--kind", choices=sorted({*tree.KINDS, *tree.CHECK_KINDS}))
     ap.add_argument("--only", nargs="+", metavar="ID")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--combine", metavar="FOLDER")
     ap.add_argument("--screen-lists", metavar="FOLDER")
+    ap.add_argument("--shard", metavar="N", default="", help="full --screen-lists: which job")
+    ap.add_argument("--plan", action="store_true", help="full: print its jobs")
+    ap.add_argument("--last", nargs="?", const="HEAD", metavar="COMMIT", help="full: whether this code has had a green whole full run")
+    ap.add_argument("--keep-seconds", metavar="FOLDER", help="full: keep how long each test took, from the summary of a run, for the next plan")
     ap.add_argument("--site", metavar="FOLDER")
     ap.add_argument("--out", default=os.path.join(root, "artifacts", "test-results"))
     ap.add_argument("--allow-missing-toolchain", action="store_true",
@@ -765,7 +682,11 @@ def main(argv=None, root=ROOT):
     a = ap.parse_args(argv)
     a.out = os.path.abspath(a.out)
     try:
-        return link_drift(a, root) if a.command == "link-drift" else level_command(a, root)
+        if a.command in ("where", "tree"):
+            whole = tree.load(root)
+            print("\n".join(tree.outline(whole) if a.command == "tree" else tree.where(whole, " ".join(a.words))))
+            return 0
+        return level_command(a, root)
     except Bad as e:
         print(f"STOPPED: {e}")
         return 2

@@ -1,0 +1,39 @@
+# What was decided about the tests, newest first
+
+One line for each decision: date | who asked | behaviour | COVERED, EXTEND, NEW, OUT or WAITING | why.
+A change of the gate has the word "gate". A higher budget has "budget" and "owner approved".
+
+2026-12-26 | fable/settings-1226-h22 | settings-four-sizes | EXTEND | the owner's slider takes the place of the four rows and the dot; the tap, the As, the drag, the preview, a finger on the words round it and Reduce Motion join the test
+2026-12-26 | fable/settings-1226-h22 | settings-scroll-sets-nothing, gate | EXTEND | the same test in the same place of the gate: the finger goes down on the slider and on the switch, where the rows were
+2026-12-26 | fable/settings-1226-h22 | settings-keep-and-remove | EXTEND | Keep and Remove are one switch now; the test measures the bytes on the device, no longer the words of the row
+2026-12-26 | fable/settings-1226-h22 | settings-keep-carries-on | WAITING | the owner: the download goes on by itself and the row says nothing of it, so nothing else would show that it stopped
+2026-12-26 | fable/settings-1226-h22 | settings-keep-row | WAITING | the owner: "It's just a setting, they switch it on and tell them 44 MB. And that's it"
+2026-12-26 | fable/settings-1226-h22 | settings-sections | WAITING | the owner: the lines divided more strongly than the headings. sheets-share-edges looks at margins, not at lines
+2026-12-26 | fable/settings-1226-h22 | settings-spoken | WAITING | two controls of the app's own drawing, which VoiceOver has only by what the app says of them
+2026-12-26 | fable/settings-1226-h22 | card-drawings | NEW | the owner saw a white box on the card of article 2; one second in the quick check
+2026-12-26 | a reviewer | sheets-fill-after-a-turn, gate | EXTEND | readers met the grey foot on a turned iPad, and the full run alone saw it. offline-notice makes room
+2026-12-26 | a reviewer | home-low-card-in-sight, gate | EXTEND | readers met the card that opens out of sight, and the full run alone saw it. experiment-close-returns makes room
+2026-12-26 | a reviewer | settings-scroll-sets-nothing, gate | EXTEND | readers met a scroll that set a row, and the full run alone saw it. outside-link makes room
+2026-12-26 | a reviewer | experiment-close-returns, gate | OUT | it goes to the full run: other gate tests swipe back, and it adds that the list stands within 2 points
+2026-12-26 | a reviewer | offline-notice, gate | OUT | it goes to the full run: it caught none of 37 faults that readers met
+2026-12-26 | a reviewer | outside-link, gate | OUT | it goes to the full run: it caught none of 37 faults that readers met
+2026-12-26 | main at 43bc42c3 | sheets-share-edges | NEW | no behaviour said that the five sheets stand alike: one check of the code in the quick check, one screen test in the full run
+2026-12-26 | main at 43bc42c3 | sheets-share-edges, gate | OUT | main had it in its gate. A margin some points off costs a reader less than any of the 20, and the quick check stops a sheet that leaves the shared parts
+2026-12-26 | main at 10ae5ad3 | changed-page-keeps-place, gate | OUT | main had it in its gate. It stays in the full run: its page check, kept-places, stops a merge from the quick check already
+2026-12-26 | main at 43bc42c3 | search-result-and-back, gate | EXTEND | the same test looks at the results before it opens one: count, card, number, picture, the typed word in ink. No new place in the gate
+2026-12-26 | main at 43bc42c3 | search-whole-map | COVERED | main's test of the map before typing and of nothing found goes; the group's name, the first number, the hair lines and the line in ink join the test that was there
+2026-12-26 | main at 43bc42c3 | search-scroll-opens-nothing | EXTEND | the last result over the keyboard is one more state of scrolling the results
+2026-12-26 | main at 43bc42c3 | largest-text-fits-over-a-tab | EXTEND | results that are not cut, and "Link copied" with room of its own: two more things that open over a tab at the largest text
+2026-12-26 | main at 43bc42c3 | fields-take-a-finger | EXTEND | the field's one light border joins the test that already taps both fields. The Menu's new field is 44 points high, so the mark "waiting" goes
+2026-12-26 | main at 43bc42c3 | settings-four-sizes | EXTEND | the dot of the chosen size: the test chooses each size already
+2026-12-26 | main at 43bc42c3 | menu-load-more | EXTEND | VoiceOver says a card's number once
+2026-12-26 | main at 43bc42c3 | search-typing-shrinks-the-map | COVERED | the pale band is gone from the app; the gate's search test looks at the typed word in ink
+2026-12-26 | the full run | fields-take-a-finger | NEW | controls-named-and-sized found the Menu's field 24 points high; it waits by itself, so that the rest is still tested
+2026-12-26 | the full run | contents-address-marked | NEW | split from contents-card-and-parts: an iPad fails this one claim alone, and it hid the others
+2026-12-25 | the owner | gate | NEW | the gate is a fixed list of 20 behaviours, one in and one out; the other 13 screen tests of 24 December go to the full run
+2026-12-25 | the owner | all | NEW | one tree says what is tested, one test for each behaviour at each level, and one steward lets tests in (Tests/STEWARD.md)
+2026-12-25 | steward | apple-pictures | EXTEND | macOS already ran the cut JPEG in the same gate job, so the same test on the iPhone SE simulator goes
+2026-12-25 | steward | layout-widths | EXTEND | the text sizes between 100 and 135 percent join it in the quick check, and the gate's own job for them goes
+2026-12-25 | steward | drift-bundle, drift-hooks, drift-words | OUT | an older copy of the website is news and no fault, so they left the levels for the release checklist
+2026-12-25 | steward | unit-logic, unit-search | OUT | 18 unit tests that a broader test repeats went; the few cases only they had moved into it
+2026-12-25 | steward | all | OUT | planted faults went from 116 to 43: one for each gate test and quick check, and one for the finger library itself

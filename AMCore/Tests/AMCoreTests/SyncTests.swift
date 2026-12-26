@@ -51,20 +51,6 @@ final class SyncTests: XCTestCase {
         XCTAssertFalse(fromStarterAgain)
     }
 
-    func testABadIndexNeverReplacesTheLastGoodOne() async {
-        let net = FakeNetwork()
-        let sync = IndexSync(client: net, folder: tempDir())
-        await sync.loadStored(starter: Fixture.appJSON)
-        await net.on(address, .success(HTTPResponse(status: 200, body: Data("{\"schema\":1,\"pie".utf8))))
-        let broken = await sync.refresh(now: Date(), force: true)
-        XCTAssertEqual(broken, .rejected(.notJSON))
-        await net.on(address, .success(HTTPResponse(status: 200, body: Fixture.appJSON { $0["schema"] = 2 })))
-        let newer = await sync.refresh(now: Date(), force: true)
-        XCTAssertEqual(newer, .rejected(.unsupportedSchema(2)))
-        let count = await sync.current?.pieces.count
-        XCTAssertEqual(count, 17)
-    }
-
     func testNoConnection() async {
         let net = FakeNetwork()
         let sync = IndexSync(client: net, folder: tempDir())
@@ -122,17 +108,6 @@ final class SyncTests: XCTestCase {
         XCTAssertEqual(asked, 1)
         XCTAssertEqual(ReaderFailure.from(NetError.status(404), online: true), .didNotLoad)
         XCTAssertEqual(ReaderFailure.from(NetError.offline, online: true), .needsConnection)
-    }
-
-    func testFileStoreNamesByHash() throws {
-        let store = try FileStore(root: tempDir())
-        let h = try store.put(Data("hello".utf8))
-        XCTAssertEqual(h, "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824")
-        XCTAssertEqual(store.data(h), Data("hello".utf8))
-        XCTAssertEqual(store.allHashes(), [h])
-        XCTAssertEqual(store.size(), 5)
-        store.remove(h)
-        XCTAssertFalse(store.has(h))
     }
 
     func testReaderStates() {

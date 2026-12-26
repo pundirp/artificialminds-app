@@ -16,8 +16,8 @@ enum AppPaths {
     static var container: URL {
         if firstLaunch || freshFolder { return firstLaunchFolder }
         #if DEBUG
-        // A folder for one test: it keeps the test site's additions and removals across relaunches in this test only.
-        if TestSwitch.uiTesting, let key = ProcessInfo.processInfo.environment["AM_SITE_TEST_ID"],
+        // Keep the test site's additions and removals across relaunches in this test only.
+        if TestSwitch.siteAt != nil, let key = ProcessInfo.processInfo.environment["AM_SITE_TEST_ID"],
            let id = UUID(uuidString: key) {
             return FileManager.default.temporaryDirectory.appendingPathComponent("site-test-\(id.uuidString)", isDirectory: true)
         }

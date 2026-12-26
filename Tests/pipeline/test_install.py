@@ -130,13 +130,13 @@ class Install(unittest.TestCase):
         self.assertIn("error while loading shared libraries", out)
 
     def test_the_step_leaves_the_last_word_to_the_file(self):
-        for name in ("quick.yml", "gate.yml"):
+        for name in ("quick.yml",):
             with open(os.path.join(ROOT, ".github", "workflows", name)) as f:
                 step = f.read().split("- name: Playwright, WebKit and its system files\n")[1].split("run:")[0]
             self.assertGreaterEqual(int(step.split("timeout-minutes:")[1].split()[0]) * 60, install.LONGEST + 60, name)
 
     def test_the_one_summary_names_it_and_stays_red(self):
-        parts = os.path.join(self.folder, "parts", "quick-pages", "test-results")
+        parts = os.path.join(self.folder, "parts", "quick-layout-widths", "test-results")
         os.makedirs(parts)
         for attempt, there in ((1, True), (2, False)):
             with open(os.path.join(parts, "install-failed.json"), "w") as f:

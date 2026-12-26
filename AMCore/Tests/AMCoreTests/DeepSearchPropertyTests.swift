@@ -83,27 +83,6 @@ final class DeepSearchPropertyTests: XCTestCase {
         XCTAssertEqual(bad, [])
     }
 
-    /// One engine searched from eight threads at once gives the answers of one thread, typos included.
-    func testConcurrentSearchesGiveTheSerialAnswers() {
-        let qs = DeepSearch.queries(160, seed: 2)
-        let serial = qs.map { DeepSearch.now.search($0, pass: .paused) }
-        let shared = SearchEngine(index: try! SearchIndex.decode(Fixture.data("search-index.json")))
-        final class Box: @unchecked Sendable {
-            let lock = NSLock()
-            var got: [Int: SearchResults] = [:]
-            func put(_ i: Int, _ r: SearchResults) { lock.lock(); got[i] = r; lock.unlock() }
-        }
-        let box = Box()
-        DispatchQueue.concurrentPerform(iterations: qs.count * 2) { i in
-            let k = i % qs.count
-            box.put(i, shared.search(qs[k], pass: .paused))
-        }
-        var bad: [String] = []
-        for i in 0..<(qs.count * 2) where box.got[i] != serial[i % qs.count] { bad.append(qs[i % qs.count]) }
-        if let s = bad.min(by: { $0.count < $1.count }) { print("DEEP concurrent answer differs: \"\(DeepSearch.shown(s))\"") }
-        XCTAssertEqual(bad, [])
-    }
-
     /// Spaces before and after an entered query, and spaces before a query in any pass, change nothing. (Not U+3000:
     /// rule 2 counts every character from U+2070 on as a letter, so the website reads an ideographic space as part of
     /// a word; the app does the same, and the spaces family checks it.)

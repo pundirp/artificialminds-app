@@ -1,4 +1,4 @@
-# When a merge gate starts, a full run gives up one of its two places on the owner's Mac (Tests/README.md, "Who goes first").
+# When a merge gate starts, a full run gives up one of its two places on the owner's Mac (Tests/README.md, "The full run").
 #
 # The full run's spare job is in the group owners-mac-spare. This job joins that group and ends what runs in it. It is a
 # workflow of its own because two gates that start together end each other's: inside gate.yml that made a gate red for

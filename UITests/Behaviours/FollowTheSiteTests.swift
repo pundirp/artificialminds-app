@@ -1,0 +1,73 @@
+import XCTest
+
+final class FollowTheSiteTests: FingerCase {
+    /// The app follows the website. On a made-up site on this machine a new essay, one taken away, one with new words, a new picture and new words on About
+    /// arrive after a pull on Home, and Search finds the new words. A file that is broken or no list at all changes nothing.
+    func testTheAppFollowsTheSite() throws {
+        let site = try MadeUpSite(port: madeUpSite("AM_SITE_PORT"))
+        let start = ["-uiTestingSiteAt", "\(site.port)"], own = ["AM_SITE_TEST_ID": UUID().uuidString]
+        func inLatest(_ title: String) -> XCUIElement { app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'latest-' AND label CONTAINS %@", title)).firstMatch }
+        func pages(_ text: String) -> XCUIElement { app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch }
+        func pullOnHome(_ why: String) {
+            let before = site.timesAsked("/app.json")
+            goTo("Home")
+            tap(tab("Home"), "the Home tab once more")
+            settledLook(readable)
+            drag(0.75 * readable.height, speed: 400, hold: 0.6)
+            if !comes(within: 8, { site.timesAsked("/app.json") > before }) { launch(.keeping, start, environment: own) }      // each start asks as well
+            until("\(why): the app asks the site for its list again", within: 20) { site.timesAsked("/app.json") > before }
+            sleep(3)                         // the list is applied, and the words for Search are fetched
+        }
+        func holds(_ when: String, new: Bool, line: UInt = #line) {
+            goTo("Latest")
+            until("Latest \(new ? "has" : "has not") the new essay \(when)", line: line) { inLatest(site.says("newTitle")).exists == new }
+            XCTAssertEqual(inLatest(site.says("removedTitle")).exists, !new, "the essay that was taken away, \(when)", line: line)
+            goTo("Gallery")
+            let count = app.staticTexts.matching(NSPredicate(format: "label ==[c] %@", "All \(site.says(new ? "picturesB" : "picturesA")) AI artworks")).firstMatch
+            appears(count, "the Gallery's count \(when)", line: line)
+        }
+
+        site.serve("a")
+        launch(.keeping, start, environment: own)
+        until("the start asks the site for its list", within: 20) { site.timesAsked("/app.json") >= 1 }
+        holds("in the site as it was", new: false)
+        site.serve("b")
+        pullOnHome("the changed site")
+        holds("after the change", new: true)
+        searchInFull(for: site.says("word"))
+        appears(app.staticTexts["1 result"].firstMatch, "the one result for a word that only the changed site has")
+        closeSearch()
+
+        // The copy on the device opens at once, and the new one is there at the next opening at the latest.
+        for time in ["first", "second"] {
+            goTo("Latest")
+            let row = inLatest(Essay.camera.title)
+            bring(row, "the essay with new words")
+            tap(row, "the essay with new words")
+            articleShown("the essay with new words, for the \(time) time")
+            sleep(2)
+            if time == "second" { appears(pages(site.says("newSentence")), "its new words") }
+            leaveTheReader()
+        }
+        let new = inLatest(site.says("newTitle"))
+        bring(new, "the new essay")
+        tap(new, "the new essay")
+        articleShown("the new essay", within: 15)
+        appears(pages(site.says("newText")), "the new essay's words")
+        leaveTheReader()
+        for time in ["first", "second"] {
+            openMenu()
+            tap(app.buttons["menu-about"].firstMatch, "About in the Menu")
+            articleShown("About, for the \(time) time")
+            sleep(2)
+            if time == "second" { appears(pages(site.says("aboutSentence")), "About's new words") }
+            leaveTheReader()
+        }
+        for bad in ["bad-html", "bad-half"] {
+            site.serve(bad)
+            pullOnHome(bad)
+            holds("after \(bad)", new: true)
+        }
+        site.serve("b")
+    }
+}

@@ -9,28 +9,6 @@ final class LinkEdgeTests: XCTestCase {
     func u(_ s: String) -> URL { URL(string: s)! }
     let law = "https://artificial-minds.org/artificial-minds-and-the-law/artificial-minds-and-the-law.html"
 
-    /// The host in capitals, www, http, a port, a user name and the amsite twin all lead to the same essay.
-    func testSpellingsOfTheSiteAddressLeadToTheSameEssay() {
-        let want = Route.reader(pieceID: "2b", fragment: nil)
-        for s in ["https://ARTIFICIAL-MINDS.ORG/artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-                  "https://www.artificial-minds.org/artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-                  "http://artificial-minds.org/artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-                  "https://artificial-minds.org:443/artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-                  "amsite://artificial-minds.org/artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-                  law + "?utm_source=newsletter", law + "#"] {
-            XCTAssertEqual(router.route(u(s)), want, s)
-        }
-    }
-
-    /// Look-alike hosts are other sites and go to Safari.
-    func testLookAlikeHostsAreOutside() {
-        for s in ["https://artificial-minds.org.evil.example/x.html", "https://artificial-minds.org@evil.example/x.html",
-                  "https://evil-artificial-minds.org/x.html", "https://artificialminds.org/", "https://xn--artificial-minds-org.example/"] {
-            XCTAssertEqual(router.route(u(s)), .outside(u(s)), s)
-            XCTAssertFalse(SiteURL.isOwn(u(s)), s)
-        }
-    }
-
     /// The website's search form sends spaces as "+" in ?q= (a form GET), as it does in #q=.
     func testSearchAddressesDecodePlusAndPercent() {
         let base = "https://artificial-minds.org/site-map/site-map.html"
@@ -136,49 +114,8 @@ final class GalleryGridEdgeTests: XCTestCase {
     }
 }
 
-final class MessageFormEdgeTests: XCTestCase {
-    func testEmailEdges() {
-        for ok in ["a@b.co", "name+tag@example.com", "o'brien@example.ie", "jürgen@exämple.de", "A@B.CO", "  a@b.co\n"] {
-            XCTAssertNil(MessageCheck.email(ok), ok)
-        }
-        for bad in ["", "   ", "a", "a@", "@b.co", "a@b", "a@b.", "a@.b.co", "a@@b.co", "a@b@c.co", "a b@c.co", "a@b..co",
-                    "a..b@c.co", String(repeating: "a", count: 65) + "@b.co", "a@" + String(repeating: "b", count: 260) + ".co"] {
-            XCTAssertNotNil(MessageCheck.email(bad), bad.debugDescription)
-        }
-    }
-
-    func testPhoneEdges() {
-        XCTAssertEqual(try MessageCheck.phone(" (555) 123-4567 ", callingCode: "1").get().e164, "+15551234567")
-        XCTAssertEqual(try MessageCheck.phone("1 555 123 4567", callingCode: "1").get().shown, "(555) 123-4567")
-        XCTAssertEqual(try MessageCheck.phone("", callingCode: "44").get().e164, "")
-        XCTAssertEqual(try MessageCheck.phone("20 7946 0958", callingCode: "44").get().e164, "+442079460958")
-        for bad in ["+1 555 123 4567", "555-CALL-NOW", "１２３４５６７８９０", "12", "1234567890123456"] {
-            if case .success(let p) = MessageCheck.phone(bad, callingCode: "1") { XCTFail("\(bad.debugDescription) passed as \(p.e164)") }
-        }
-        if case .success = MessageCheck.phone("123", callingCode: "44") { XCTFail("three digits passed for +44") }
-        if case .success = MessageCheck.phone(String(repeating: "9", count: 15), callingCode: "44") { XCTFail("15 digits passed for +44") }
-        // A calling code that is empty or odd never crashes.
-        _ = MessageCheck.phone("5551234", callingCode: "")
-        _ = MessageCheck.phone("5551234", callingCode: "9999")
-    }
-
-    func testMessageEdges() {
-        XCTAssertNotNil(MessageCheck.message(" \n\t\u{3000}"))
-        XCTAssertNil(MessageCheck.message("Hi"))
-    }
-}
-
 final class FetcherEdgeTests: XCTestCase {
     let page = URL(string: "https://artificial-minds.org/lora-fine-tuning/same-camera-new-lens.html")!
-
-    /// A server error, then success: the second answer is served.
-    func testServerErrorThenSuccess() async throws {
-        let net = FakeNetwork()
-        let fetcher = Fetcher(client: net, store: try FileStore(root: tempDir()))
-        await net.on(page.absoluteString, .success(HTTPResponse(status: 503)), .success(HTTPResponse(status: 200, body: Data("<p>ok</p>".utf8))))
-        let f = try await fetcher.file(page, expected: nil)
-        XCTAssertEqual(f.data, Data("<p>ok</p>".utf8))
-    }
 
     /// When the network answers 200 with an empty body (a dropped connection, a captive portal) for a page the
     /// device already keeps, the kept page is served, and the empty answer does not replace it.

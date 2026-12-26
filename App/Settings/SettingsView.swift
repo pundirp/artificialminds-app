@@ -1,9 +1,8 @@
 import SwiftUI
 import AMCore
 
-/// Settings: Text size on a slider with its preview, Keep for offline with the sizes shown before anything starts (Guideline
-/// 4.2.3) and what the app keeps by itself, then About, Send a message (the app's own form) and the privacy policy (in the
-/// reader). No hair line stands in it: space parts its three sections (the owner, 26 December 2026).
+/// Settings: Text size on a slider with its preview, one switch that keeps the gallery's pictures, with their size, then About
+/// and the privacy policy (in the reader) and Send a message (in Safari). No hair line stands in it: space parts its three sections (the owner, 26 December 2026).
 struct SettingsView: View {
     enum Page: Hashable { case about, privacy, offline }
     private let returningTo: Binding<Page?>
@@ -45,7 +44,7 @@ struct SettingsView: View {
 
                     onThisDevice
 
-                    SheetHeading(text: Words.appName, section: true)
+                    SheetHeading(text: Words.appName, over: .section)
                     NavRow(title: "About Artificial Minds", drag: drag) {   // the mock's words
                         if model.readerPath.isEmpty { model.readerReturn = .settings; leaving(.about) }
                         model.open(URL(string: "https://artificial-minds.org/about/about.html")!); dismiss()
@@ -86,7 +85,7 @@ struct SettingsView: View {
                             .font(.system(size: 1)).opacity(0.01)
                             .accessibilityIdentifier("settings-trace")
                         // What the gallery's switch does not say.
-                        Text(verbatim: "\(model.galleryKept ? "whole" : "part"), \(model.keepBreaks) breaks")
+                        Text(verbatim: "\(model.galleryKept ? "whole" : "part"), \(model.keepBreaks) breaks, \(model.storedBytes) bytes")
                             .font(.system(size: 1)).opacity(0.01)
                             .accessibilityIdentifier("keep-trace")
                     }
@@ -115,7 +114,7 @@ struct SettingsView: View {
     /// it stand nowhere (the owner, 26 December 2026: "It's just a setting, they switch it on and tell them 44 MB"). The size
     /// stands there before anything is fetched (Guideline 4.2.3).
     @ViewBuilder private var onThisDevice: some View {
-        SheetHeading(text: "On this device", section: true)
+        SheetHeading(text: "On this device", over: .box)
         SheetSwitch(words: Words.keepGallery, under: gallerySize, on: model.galleryWanted, id: "keep-gallery", drag: drag) { model.keepGallery($0) }
             .id(Page.offline)
         if model.storeFull {

@@ -55,6 +55,9 @@ public enum KeepPass {
         return true
     }
 
+    /// So many failures one after the other say that the site is in trouble, and the pass stops asking.
+    public static let failuresThatEndAPass = 5
+
     /// How many seconds to wait before a pass that left something out is run again: a quarter of a minute at first, twice as
     /// long each time, and never more than a quarter of an hour.
     public static func pause(afterMisses n: Int) -> Double { min(900, 15 * pow(2, Double(min(max(0, n), 10)))) }

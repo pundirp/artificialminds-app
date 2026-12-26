@@ -6,10 +6,12 @@
 //   A place of an earlier build, which names no part of the page, in the Law and in A Likely Story, on a phone and a small
 //     iPad, when the update has reworded the very words the reader was at: less than two screens away, and less than one
 //     for the places in OLD, whose words stand elsewhere on the page too.
+//   node Tests/pages/kept-places.mjs [page id ...]       exits 1 when it finds a fault
 // The experiments keep no place in the app. They are read here all the same, with the reader's script put on them.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { launch, open, setText, site } from './lib/harness.mjs';
 
 const window_ = { name: 'iPhone SE', width: 375, height: 667, top: 64, bottom: 16 }, PLACES = 24;
@@ -156,4 +158,16 @@ export async function run({ root, only, browser: given }) {
   await Promise.all(Array.from({ length: Math.min(4, os.cpus().length) }, async () => { while (jobs.length) await one(jobs.shift()); }));
   if (!given) await browser.close();
   return { ok: !faults.length, lines: faults, summary: `${pages.length} pages, ${looked} places, ${old} of an earlier build, ${faults.length} fault(s), ${Math.round((Date.now() - started) / 1000)} s` };
+}
+
+const root = path.resolve(fileURLToPath(new URL('../..', import.meta.url))), ids = process.argv.slice(2);
+try {
+  const r = await run({ root, only: ids.length ? ids : null });
+  r.lines.forEach((l) => console.log(l));
+  console.log(`${r.ok ? 'PASS' : 'FAIL'} kept-places: ${r.summary}`);
+  process.exitCode = r.ok ? 0 : 1;
+} catch (e) {
+  // The check itself could not run. That is a failure, never a skip.
+  console.log(`FAIL kept-places: it could not run. ${String(e.message).replaceAll(root + path.sep, '')}`);
+  process.exitCode = 1;
 }

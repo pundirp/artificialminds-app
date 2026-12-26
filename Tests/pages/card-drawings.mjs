@@ -5,6 +5,7 @@
 //   The names come from the app's own table, App/Support/SiteCards.swift, and both copies in the app must be the same.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { launch, site } from './lib/harness.mjs';
 
 const MOST = 15;
@@ -16,7 +17,7 @@ const WHITE = {
   '26-folding-arm-shirt-700': [25, 'the shirt and the arm'],
 };
 
-export async function run({ root, only }) {
+async function run({ root, only }) {
   const code = fs.readFileSync(path.join(root, 'App/Support/SiteCards.swift'), 'utf8');
   const table = code.match(/filled = \[([\s\S]*?)\n    \]/), names = table ? [...table[1].matchAll(/"[^"]+": "([^"]+)"/g)].map((m) => m[1]) : [];
   if (names.length !== 12) throw new Error(`SiteCards.swift names ${names.length} carved drawings and not 12`);
@@ -54,4 +55,16 @@ export async function run({ root, only }) {
     }
   } finally { await browser.close(); }
   return { ok: !bad, lines, summary: `${(only || names).length} drawings, ${bad} faults` };
+}
+
+const root = path.resolve(fileURLToPath(new URL('../..', import.meta.url))), names = process.argv.slice(2);
+try {
+  const r = await run({ root, only: names.length ? names : null });
+  r.lines.forEach((l) => console.log(l));
+  console.log(`${r.ok ? 'PASS' : 'FAIL'} card-drawings: ${r.summary}`);
+  process.exitCode = r.ok ? 0 : 1;
+} catch (e) {
+  // The check itself could not run. That is a failure, never a skip.
+  console.log(`FAIL card-drawings: it could not run. ${String(e.message).replaceAll(root + path.sep, '')}`);
+  process.exitCode = 1;
 }

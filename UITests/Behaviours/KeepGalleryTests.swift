@@ -1,12 +1,14 @@
 import XCTest
 
-/// Settings' one switch: "Keep the gallery's pictures offline". The site is inside the app (InsideSiteClient), so the pictures
-/// really arrive and nobody is asked for them. What the row does not say, the app's trace does.
+/// Settings' one switch: "Keep the gallery's pictures offline". The pictures come from a made-up site on this machine, each a file of its
+/// own (Tests/full/servers.py). What the row does not say, the app's trace does: whether all have come, how often a download left some
+/// out, and the bytes that the app keeps on the device.
 final class KeepGalleryTests: FingerCase {
-    private static let label = "Keep the gallery\u{2019}s pictures offline"
+    private static let label = "Keep the gallery\u{2019}s pictures offline", size = "44\u{00A0}MB"
     private var row: XCUIElement { any("keep-gallery") }
     /// Each test has a folder of its own, which a new start finds again. A launch ends the app that runs, as a quit does.
     private lazy var folder = ["AM_SITE_TEST_ID": UUID().uuidString]
+    private func site() throws -> [String] { ["-uiTestingSiteAt", try madeUpSite("AM_KEEP_PORT")] }
 
     private func bringTheRow() -> CGRect {
         let list = openSettings()
@@ -24,102 +26,143 @@ final class KeepGalleryTests: FingerCase {
     }
 
     private var trace: String { any("keep-trace").label }
+    private func number(_ of: String) -> Int { trace.components(separatedBy: ", ").first { $0.hasSuffix(" " + of) }.flatMap { Int($0.prefix { $0.isNumber }) } ?? -1 }
 
     private func allArrive(within seconds: Double, _ how: String, file: StaticString = #filePath, line: UInt = #line) {
         until("\(how): all pictures of the gallery arrive by themselves, the app says '\(trace)'", within: seconds, file: file, line: line) { trace.hasPrefix("whole") }
         say("\(how): \(trace)")
     }
 
-    /// With no connection Home says so, and offers to keep something as long as anything is left to keep.
-    private func offersToKeep(file: StaticString = #filePath, line: UInt = #line) -> Bool {
-        appears(any("offline-line"), "the line that there is no connection", file: file, line: line)
-        sleep(2)                             // what is kept is read first
-        return any("offline-keep").exists
+    /// The bytes in the app's store, once the app has done its own downloads and they stand still.
+    private func bytesAtRest() -> Int {
+        var last = -2, same = 0
+        until("the store stands still", within: 30) {
+            let now = number("bytes")
+            same = now == last && now > 0 ? same + 1 : 0
+            last = now
+            return same > 24
+        }
+        return last
     }
 
-    /// On, the pictures come, and after a new start they are still kept: with no connection nothing is left to offer. Off, they
-    /// go, also for good.
-    func testTheSwitchKeepsTheGalleryAndLetsItGo() {
-        launch(.keeping, [Self.siteInside], environment: folder)
+    /// On, the switch takes the gallery's pictures onto the device, and with no connection no tab offers to keep anything more, also after a
+    /// new start. Off, it frees every byte that it took, for good.
+    func testTheSwitchTakesThePicturesAndFreesThem() throws {
+        let site = try site()
+        launch(.keeping, site + ["-uiTestingOffline"], environment: folder)
+        appears(app.buttons["offline-keep"].firstMatch, "Keep for offline on Home, while nothing is kept")
+
+        launch(.keeping, site, environment: folder)
         _ = bringTheRow()
         isAt("Off", "at first")
+        let before = bytesAtRest()
         turn("On")
-        allArrive(within: 40, "switched on")
-        launch(.keeping, environment: folder)
-        XCTAssertFalse(offersToKeep(), "with all pictures kept, nothing is offered after a new start")
+        allArrive(within: 60, "switched on")
+        let kept = bytesAtRest()
+        XCTAssertGreaterThan(kept, before + 1_000_000, "the pictures are on the device")
+
+        launch(.keeping, site + ["-uiTestingOffline"], environment: folder)
+        for name in Self.tabs {
+            goTo(name)
+            appears(inFront(app.staticTexts.matching(identifier: "offline-line")), "the line that there is no connection, on \(name)")
+            XCTAssertFalse(app.buttons["offline-keep"].exists, "\(name) offers nothing: all is kept")
+        }
+
+        launch(.keeping, site, environment: folder)
         _ = bringTheRow()
         isAt("On", "after a new start")
         turn("Off")
-        launch(.keeping, environment: folder)
-        XCTAssertTrue(offersToKeep(), "switched off, the pictures are gone after a new start")
+        until("Off frees what On took: \(before) bytes at first, \(kept) with the pictures, \(number("bytes")) now", within: 20) { abs(number("bytes") - before) < 200_000 }
+        say("bytes: \(before) at first, \(kept) with the pictures, \(number("bytes")) after Off")
+        launch(.keeping, site + ["-uiTestingOffline"], environment: folder)
         _ = bringTheRow()
         isAt("Off", "after another start")
     }
 
-    /// A download that is broken off by a quit, or that leaves some pictures out, carries on without the reader.
-    func testABrokenOffDownloadCarriesOnByItself() {
-        launch(.keeping, [Self.siteInside, "-uiTestingForce", "PICTURESLATE"], environment: folder)
+    /// The download needs no help from the reader. Switched on with no connection it waits for one, a quit in the middle and pictures that
+    /// fail do not end it, and neither does a connection that goes and comes back.
+    func testTheDownloadCarriesOnByItself() throws {
+        let site = try site()
+        launch(.keeping, site + ["-uiTestingOffline"], environment: folder)
         _ = bringTheRow()
         turn("On")
-        sleep(3)
+
+        launch(.keeping, site + ["-uiTestingForce", "PICTURESLATE"], environment: folder)
+        _ = bringTheRow()
+        isAt("On", "after a new start with a connection")
         XCTAssertTrue(trace.hasPrefix("part"), "the quit comes in the middle, else this test proves nothing; the app says '\(trace)'")
-        launch(.keeping, [Self.siteInside, "-uiTestingForce", "PICTURESMISS"], environment: folder)
+
+        launch(.keeping, site + ["-uiTestingForce", "PICTURESMISS"], environment: folder)
         _ = bringTheRow()
         isAt("On", "after a quit in the middle")
         allArrive(within: 60, "after a quit, with pictures that failed at first")
-        XCTAssertFalse(trace.contains(" 0 breaks"), "some pictures failed at first, else this test proves nothing; the app says '\(trace)'")
-        isAt("On", "at the end")
-    }
+        XCTAssertGreaterThan(number("breaks"), 0, "some pictures failed at first, else this test proves nothing; the app says '\(trace)'")
 
-    /// The connection goes in the middle of the download and comes back: so do the pictures.
-    func testALostConnectionDoesNotEndTheDownload() {
-        launch(.keeping, [Self.siteInside, "-uiTestingForce", "PICTURESLATE", "-uiTestingCutAt", "14", "-uiTestingCutFor", "12"], environment: folder)
+        folder = ["AM_SITE_TEST_ID": UUID().uuidString]
+        launch(.keeping, site + ["-uiTestingForce", "PICTURESLATE", "-uiTestingCutAt", "14", "-uiTestingCutFor", "8"], environment: folder)
         _ = bringTheRow()
         turn("On")
-        sleep(12)
+        until("the connection goes in the middle of the download", within: 20) { number("breaks") > 0 }
         XCTAssertTrue(trace.hasPrefix("part"), "the connection goes in the middle, else this test proves nothing; the app says '\(trace)'")
         isAt("On", "with the connection gone")
-        allArrive(within: 90, "after the connection came back")
+        allArrive(within: 70, "after the connection came back")
     }
 
-    /// With no connection the switch works all the same. It is remembered, and the pictures come once there is one.
-    func testTheSwitchWorksWithNoConnection() {
-        launch(.keeping, environment: folder)
-        _ = bringTheRow()
-        turn("On")
-        launch(.keeping, [Self.siteInside], environment: folder)
-        _ = bringTheRow()
-        isAt("On", "after a new start")
-        allArrive(within: 40, "with a connection again")
-        XCTAssertTrue(trace.hasPrefix("whole"), "the pictures are there")
-    }
-
-    /// The row has its label, the size and the switch, and nothing else, whatever happens behind it.
-    func testTheRowSaysOnlyItsNameAndTheSize() {
-        launch(.keeping, [Self.siteInside, "-uiTestingForce", "PICTURESLATE"], environment: folder)
+    /// The row has its label, the size and the switch, and nothing else, whatever happens behind it. On a full device alone one more line
+    /// says so, and the switch goes back to off. At the largest text the switch stands under the words.
+    func testTheRowSaysOnlyItsNameAndTheSize() throws {
+        let site = try site()
+        launch(.keeping, site + ["-uiTestingForce", "PICTURESLATE"], textSize: "L", environment: folder)
         let list = bringTheRow()
         looks("Off", "at first", in: list)
         turn("On")
         looks("On", "while the pictures come", in: list)
-        allArrive(within: 60, "switched on")
-        looks("On", "when all are there", in: list)
-        launch(.keeping, environment: folder)
+        launch(.keeping, site + ["-uiTestingOffline"], textSize: "L", environment: folder)
         looks("On", "with no connection", in: bringTheRow())
         turn("Off")
         looks("Off", "switched off with no connection", in: list)
-        XCTAssertFalse(any("device-full").exists, "nothing is said of the device")
+        // The knob's whole way is 20 points. A push turns it, also a short and a quick one, and a push the wrong way does not.
+        for (dx, speed) in [(20, 400), (14, 400), (20, 1000), (30, 1000)] as [(CGFloat, CGFloat)] {
+            push(row, on: false, by: dx, speed: speed)
+            isAt("On", "after a push of \(dx) points at \(speed)")
+            push(row, on: true, by: dx, speed: speed)
+            isAt("Off", "after a push back of \(dx) points at \(speed)")
+        }
+        push(row, on: true, by: 20, speed: 400)
+        usleep(500_000)
+        isAt("Off", "after a push to the side where it stands")
+
+        launch(.fresh, site + ["-uiTestingForce", "STOREFULL"], textSize: "L")
+        _ = bringTheRow()
+        tap(row, "the switch")
+        let line = any("device-full")
+        appears(line, "the line that the device is full")
+        XCTAssertEqual(line.label, "Not enough space on this device.")
+        isAt("Off", "on a full device")
+        sleep(3)
+        XCTAssertTrue(line.exists, "the line stays")
+        leaveAndComeBack()                      // to make room, the reader has to
+        goes(line, "the line that the device is full, back in the app")
+
+        launch(textSize: "AccessibilityXXXL")
+        let room = bringTheRow(), f = atRest(row)
+        say("the row \(f) in \(room)")
+        XCTAssertGreaterThan(f.height, 160, "the text is at the largest size, else this test proves nothing")
+        func grey(_ part: CGRect) -> Double { share(of: part) { r, g, b in abs(r - 217) < 8 && abs(g - 217) < 8 && abs(b - 217) < 8 } }
+        let foot = f.insetBy(dx: 0, dy: 12).divided(atDistance: 31, from: .maxYEdge).slice
+        XCTAssertGreaterThan(grey(foot.divided(atDistance: 51, from: .minXEdge).slice), 0.35, "the switch stands at the margin under the words")
+        XCTAssertLessThan(grey(f.divided(atDistance: 51, from: .maxXEdge).slice), 0.02, "no switch stands beside the words")
+        turn("On")
     }
 
     private func looks(_ state: String, _ when: String, in list: CGRect, file: StaticString = #filePath, line: UInt = #line) {
         settledLook(list, most: 1.5)
         let f = atRest(row)
         XCTAssertEqual(row.label, Self.label, when, file: file, line: line)
-        XCTAssertEqual(row.value as? String, state + ", 44\u{00A0}MB", when, file: file, line: line)
+        XCTAssertEqual(row.value as? String, state + ", " + Self.size, when, file: file, line: line)
         XCTAssertEqual(f.height, 70, accuracy: 1.5, "\(when): one line for the label and one for the size", file: file, line: line)
-        // Between the section's heading and the next stands the row alone.
-        let inside = app.scrollViews.containing(.any, identifier: "size-slider").firstMatch
-        // The test tool also sees the parts that VoiceOver has as one.
-        let size = "44\u{00A0}MB", own = ["", Self.label, size, Self.label + ", " + size]
+        // Between the section's heading and the next stands the row alone. The test tool also sees the parts that VoiceOver has as one.
+        let inside = app.scrollViews.containing(.any, identifier: "size-slider").firstMatch, own = ["", Self.label, Self.size, Self.label + ", " + Self.size]
         let from = inside.staticTexts["On this device"].firstMatch.frame.maxY, to = inside.staticTexts["Artificial Minds"].firstMatch.frame.minY
         let others = everything().filter { $0.inList && !own.contains($0.label) && $0.frame.minY >= from - 1 && $0.frame.maxY <= to + 1 && $0.frame.height > 2 }
         XCTAssertEqual(others.map(\.label), [], "\(when): nothing else stands in the section", file: file, line: line)
@@ -130,45 +173,5 @@ final class KeepGalleryTests: FingerCase {
                              "\(when): the switch's track", file: file, line: line)
         XCTAssertGreaterThan(share(of: halves.remainder.divided(atDistance: 10, from: state == "On" ? .maxXEdge : .minXEdge).slice) { r, _, _ in r > 250 }, 0.95,
                              "\(when): the switch's knob", file: file, line: line)
-    }
-
-    /// When the device is full the row's one other line says so, and the switch goes back to off.
-    func testAFullDeviceTurnsTheSwitchBack() {
-        launch(.keeping, [Self.siteInside, "-uiTestingForce", "STOREFULL"], environment: folder)
-        let list = bringTheRow()
-        tap(row, "the switch")
-        let line = any("device-full")
-        appears(line, "the line that the device is full")
-        XCTAssertEqual(line.label, "Not enough space on this device.")
-        isAt("Off", "on a full device")
-        sleep(3)
-        XCTAssertTrue(line.exists, "the line stays")
-        bring(line, "the line that the device is full", in: list)
-    }
-
-    /// VoiceOver has the row as one switch, with its name, whether it is on, and the size. A double tap turns it.
-    func testVoiceOverTurnsTheSwitch() {
-        launch(.keeping, ["-uiTestingAdjust", "keep-gallery"], environment: folder)
-        let list = bringTheRow(), seen = any("adjust-seen"), press = app.buttons["adjust-press"].firstMatch
-        for state in ["On", "Off"] {
-            bring(press, "the test's button press", in: list)
-            tap(press, "the test's button press")
-            until("VoiceOver has the switch \(state); it has '\(seen.label)'", within: 4) { seen.label == "\(Self.label), \(state), 44\u{00A0}MB, switch" }
-            let stops = any("adjust-all").label.split(separator: "\n").filter { $0.contains("gallery\u{2019}s") || $0.contains("44") }
-            XCTAssertEqual(stops.map(String.init), [Self.label], "VoiceOver stops at the row once")
-        }
-    }
-
-    /// At the system's largest text the label has the row's whole width, and the switch stands under the size.
-    func testTheSwitchAtTheLargestText() {
-        launch(textSize: "AccessibilityXXXL")
-        let list = bringTheRow(), f = atRest(row)
-        say("the row \(f) in \(list)")
-        XCTAssertGreaterThan(f.height, 160, "the text is at the largest size, else this test proves nothing")
-        let foot = f.insetBy(dx: 0, dy: 12).divided(atDistance: 31, from: .maxYEdge).slice
-        func grey(_ part: CGRect) -> Double { share(of: part) { r, g, b in abs(r - 217) < 8 && abs(g - 217) < 8 && abs(b - 217) < 8 } }
-        XCTAssertGreaterThan(grey(foot.divided(atDistance: 51, from: .minXEdge).slice), 0.35, "the switch stands at the margin under the words")
-        XCTAssertLessThan(grey(f.divided(atDistance: 51, from: .maxXEdge).slice), 0.02, "no switch stands beside the words")
-        turn("On")
     }
 }

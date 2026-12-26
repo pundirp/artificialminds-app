@@ -212,7 +212,7 @@ final class DeepLinkRouteTests: XCTestCase {
     /// same hosts under the app's own scheme do nothing.
     func testOutsideLinksStayOutsideUnchanged() {
         var r = DeepRNG(2)
-        let hosts = ["example.com", "artificial-minds.org.evil.example", "evil.example", "artificial-minds.com", "artificial-minds.org-x.com",
+        let hosts = ["example.com", "artificial-minds.org.evil.example", "evil.example", "evil-artificial-minds.org", "artificial-minds.com", "artificial-minds.org-x.com",
                      "wwww.artificial-minds.org", "blog.artificial-minds.org", "xn--artificial-minds-org.example", "127.0.0.1", "[::1]",
                      "artificialminds.org", "artificial--minds.org", "en.wikipedia.org", "www.artificial-minds.org.evil.example",
                      "artificial-minds.org@evil.example", "user:artificial-minds.org@evil.example", "ARTIFICIAL-MINDS.ORG.EVIL.EXAMPLE"]

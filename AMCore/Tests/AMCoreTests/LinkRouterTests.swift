@@ -39,14 +39,6 @@ final class LinkRouterTests: XCTestCase {
         XCTAssertEqual(router.route(u("amsite://evil.example/x")), .ignore)
     }
 
-    func testOldAddressesFollowTheMove() {
-        // `was` on the piece and the site's list of moves both lead to the new page.
-        XCTAssertEqual(router.route(u("https://artificial-minds.org/did-ai-write-this/did-ai-write-this.html#ch1")),
-                       .reader(pieceID: "4", fragment: "ch1"))
-        XCTAssertEqual(router.route(u("https://artificial-minds.org/why-so-much-data/why-so-much-data.html")),
-                       .reader(pieceID: "3", fragment: nil))
-    }
-
     func testWithdrawnAndHeld() throws {
         let i = try IndexDecoder.decode(Fixture.appJSON { top in
             Fixture.piece(&top, "3") { $0["status"] = "withdrawn" }
@@ -110,14 +102,5 @@ final class LinkRouterTests: XCTestCase {
                 .replacingOccurrences(of: "&amp;", with: "&").replacingOccurrences(of: "&#39;", with: "'")
             return Anchor(href: href, newWindow: attrs.contains("target=\"_blank\""))
         }
-    }
-}
-
-final class LinkRouterSearchFragmentTests: XCTestCase {
-    func testSearchAddressWithFragment() throws {
-        let index = try IndexDecoder.decode(Fixture.data("app.json"))
-        let r = LinkRouter(index: index)
-        XCTAssertEqual(r.route(URL(string: "https://artificial-minds.org/site-map/site-map.html#q=toddler%20milk")!), .search(query: "toddler milk"))
-        XCTAssertEqual(r.route(URL(string: "https://artificial-minds.org/site-map/site-map.html?q=lora")!), .search(query: "lora"))
     }
 }

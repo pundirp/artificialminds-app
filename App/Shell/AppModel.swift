@@ -62,6 +62,8 @@ final class AppModel {
     @ObservationIgnored private var galleryDidNotFit = false
     /// The reader has just turned the switch on and the pictures are not all there yet.
     @ObservationIgnored private var galleryIsFilling = false
+    /// UI tests only: the bytes in the store, so that a test sees what the switch takes and frees.
+    private(set) var storedBytes = 0
 
     /// Today in the device's calendar and time zone. Views that show today's picture read it, so they redraw at
     /// midnight and after a time zone change; the widget's timelines are reloaded then too (review app-review-9).
@@ -235,7 +237,7 @@ final class AppModel {
         #if DEBUG
         // UI tests only: the site is a test server on 127.0.0.1 (follow the site, FollowTheSiteTests).
         if let port = TestSwitch.siteAt, !Self.noNetwork { c = LocalSiteClient(port: port) }
-        if TestSwitch.siteInside, !Self.noNetwork { c = InsideSiteClient() }
+        if TestSwitch.force("PICTURESLATE") || TestSwitch.force("PICTURESMISS") { c = RoughPicturesClient(inner: c) }
         #endif
         #endif
         if TestSwitch.picturesSlow { c = SlowPicturesClient(inner: c) }
@@ -279,6 +281,7 @@ final class AppModel {
                 if self.galleryWanted == nil { self.galleryWanted = asked }     // after that the switch is ahead of the ledger
                 self.galleryKept = whole; self.essaysKept = essays
                 if whole { self.galleryIsFilling = false }
+                if Self.tracing { self.storedBytes = store.size() }
             }
         }
     }
@@ -795,7 +798,10 @@ final class AppModel {
             var tried = Set<String>()
             var plan: KeepPlan?
             var missed = Set<KeepSet>()
-            for _ in 0..<3 {
+            // A site that is there and fails is not asked for all 99 pictures again and again: five failures in a row end
+            // the pass, and it is run again later.
+            var inARow = 0, originalsMissed = 0
+            passes: for _ in 0..<3 {
                 let ledger = await fetcher.currentLedger()
                 let learnt = KeepPass.learnt(ledger)
                 let p = OfflinePolicy.plan(index: index, ledger: ledger, stored: store.allHashes(),
@@ -812,6 +818,7 @@ final class AppModel {
                         if TestSwitch.force("STOREFULL"), rowOf(w) == .galleryPictures { throw StoreError.full }
                         let got = try await fetcher.file(w.url, expected: w.hash)
                         if case .full? = got.notKept { throw StoreError.full }
+                        inARow = 0
                     } catch StoreError.full {
                         // An unrelated download can hit a full disk while Remove is trying to
                         // free space. Finish the planned cleanup against the current choices.
@@ -829,15 +836,25 @@ final class AppModel {
                     } catch {
                         // A file only learnt from a page that the site does not have is not owed (hunt live-site-2).
                         if KeepPass.leavesIncomplete(error, want: w, learnt: learnt), let set = rowOf(w) { missed.insert(set) }
+                        if rowOf(w) == .galleryPictures { originalsMissed += 1 }
+                        // "Not here" is an answer: the site works.
+                        if let n = error as? NetError, case .status(let s) = n, s == 404 || s == 410 { inARow = 0 } else { inARow += 1 }
+                        if inARow == KeepPass.failuresThatEndAPass {
+                            missed.formUnion(todo.compactMap(rowOf))
+                            originalsMissed = index.pictures.count
+                            break passes
+                        }
                     }
                 }
             }
             // A newer pass replaced this one: it owns the state and the drop (hunt SAN-1).
             if Task.isCancelled { await self.keepEnded(generation); return }
-            let incomplete = missed
+            let incomplete = missed, mostlyThere = online && !lowData && originalsMissed * 2 < index.pictures.count
             await MainActor.run {
                 guard self.keepGeneration == generation else { return }
                 self.incompleteSets = incomplete; self.storeFull = self.galleryDidNotFit
+                // One picture that never comes does not leave the switch "just turned on" for good.
+                if mostlyThere { self.galleryIsFilling = false }
             }
             if let plan, !Task.isCancelled {
                 // Deleted only what is still unwanted now, checked inside the Fetcher: an essay opened or stored since
@@ -886,7 +903,17 @@ final class AppModel {
         guard generation == keepGeneration, galleryWanted == true, galleryIsFilling else { return }
         keepGallery(false)
         galleryDidNotFit = true
+        Spoken.shared.say(Words.deviceFull)          // the switch moved by itself
     }
+
+    /// To make room the reader has to leave the app. Back in it, the line that the device is full is gone. Where there is still
+    /// no room, the next try says so again.
+    func cameBackFromAway() {
+        guard wasAway else { return }
+        wasAway = false
+        galleryDidNotFit = false; storeFull = false
+    }
+    @ObservationIgnored var wasAway = false
 
     private func keepIsDone(_ generation: Int) { if generation == keepGeneration { keepMisses = 0 } }
 
@@ -1231,6 +1258,25 @@ struct SlowPicturesClient: HTTPClient {
     func send(_ request: HTTPRequest) async throws -> HTTPResponse {
         if ["webp", "jpg", "jpeg", "png", "avif"].contains(request.url.pathExtension.lowercased()) {
             try await Task.sleep(for: .seconds(20))
+        }
+        return try await inner.send(request)
+    }
+}
+
+/// UI tests only: the full-size pictures of the Gallery come slowly or not at first (`-uiTestingForce PICTURESLATE,PICTURESMISS`).
+final class RoughPicturesClient: HTTPClient, @unchecked Sendable {
+    let inner: any HTTPClient
+    private let lock = NSLock()
+    private var asked: [String: Int] = [:]
+    init(inner: any HTTPClient) { self.inner = inner }
+
+    func send(_ request: HTTPRequest) async throws -> HTTPResponse {
+        let name = request.url.lastPathComponent
+        if request.url.path.contains("/_img/"), name.hasSuffix(".jpg"), !name.hasSuffix("w.jpg") {
+            if TestSwitch.force("PICTURESLATE") { try await Task.sleep(for: .milliseconds(200)) }
+            // Every fourth or so, by the length of its name: refused twice, which is one pass with its second try.
+            let times = lock.withLock { asked[name, default: 0] += 1; return asked[name] ?? 0 }
+            if TestSwitch.force("PICTURESMISS"), name.count % 4 == 0, times <= 2 { return HTTPResponse(status: 500) }
         }
         return try await inner.send(request)
     }

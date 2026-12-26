@@ -13,31 +13,63 @@ final class SettingsTests: FingerCase {
         XCTAssertEqual(grown, 1.35, accuracy: 0.05, "the lines are 35 percent wider at 135 percent")
     }
 
-    /// Each stop of the slider can be chosen by a tap and by a drag, and each A goes one stop its way. The handle stands on
-    /// the chosen stop, the line and the stops are in ink up to it, and the size's name is the slider's value.
-    func testTheSliderSetsTheTextSize() {
-        launch()
-        openSettings()
-        let slider = sizeSlider
-        stands(at: 100, "as Settings opens")
-        for percent in [135, 100, 120, 110] {
-            slider.choose(percent)
-            stands(at: percent, "after a tap")
+    /// Settings offers its four sizes on one slider, at every system text size: a tap on a stop, a tap on an A and a drag choose, the
+    /// handle, the line and the name show it, the preview is as large as the page will be, and the page is set in the size chosen. A size
+    /// that an old version kept past the end of the range reads as the largest.
+    func testTheFourSizesAtEverySystemText() {
+        for (text, step) in [("AccessibilityXXXL", 2.0), ("XXXL", 1.0), ("XS", 1.0), ("L", 1.0)] {
+            launch(textSize: text, step: step)
+            let list = openSettings(), slider = sizeSlider, f = bring(slider.element, "the slider at \(text)", in: list)
+            say("\(text): the slider \(f), its line from \(slider.stop(100).x) to \(slider.stop(135).x)")
+            XCTAssertGreaterThanOrEqual(slider.stop(135).x - slider.stop(100).x, 180, "\(text): the slider's line is long enough for a finger")
+            for gap in slider.gaps { XCTAssertEqual(look(gap).ink, 0, accuracy: 0.001, "\(text): room between a letter and the line, at \(gap)") }
+            if step == 2 { stands(at: 135, "\(text), a kept size of 2") }
+            if text == "L" { stands(at: 100, "as Settings opens") }
+            for percent in [110, 135, 120, 100] {
+                slider.choose(percent)
+                stands(at: percent, "\(text), after a tap")
+                shows(percent, text)
+            }
+            if text == "L" {
+                // The words over the line and the box under it are no control. At 135 percent a finger on "Text size" once set 100.
+                slider.choose(135)
+                stands(at: 135, "before a finger goes beside the line")
+                for p in slider.besides {
+                    slider.touch(p)
+                    usleep(300_000)
+                    XCTAssertEqual(slider.name, SizeSlider.names[135], "a finger beside the slider's line, at \(p) in \(slider.element.frame), sets nothing")
+                }
+                slider.choose(100)
+                stands(at: 100, "after fingers beside the line")
+            }
+            // Let go beside a stop, the handle goes to it.
+            slider.drag(from: 100, to: 135, off: -25)
+            stands(at: 135, "\(text), after a drag")
+            slider.step(larger: true)
+            stands(at: 135, "\(text), after a tap on the large A past the end")
+            slider.step(larger: false)
+            slider.step(larger: false)
+            stands(at: 110, "\(text), after two taps on the small A")
+            guard ["AccessibilityXXXL", "XS"].contains(text) else { continue }
+            closeSettings()
+            openEssay(.folding)
+            let set = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'text factor 1.10'")).firstMatch
+            appears(set, "\(text): the page, set at 110 percent")
         }
-        slider.step(larger: true)
-        stands(at: 120, "after a tap on the large A")
-        slider.step(larger: false)
-        stands(at: 110, "after a tap on the small A")
-        // Let go beside a stop, the handle goes to it. The next stop is 95 points away on a phone.
-        slider.drag(from: 110, to: 135, off: -25)
-        stands(at: 135, "after a drag")
-        slider.step(larger: true)
-        stands(at: 135, "after a tap on the large A at the last stop")
-        slider.drag(from: 135, to: 100, off: 25)
-        stands(at: 100, "after a drag back")
-        XCTAssertEqual(slider.name, "Standard 100%", "back where it began")
+
+        // With Reduce Motion the handle is drawn at its new stop at once.
+        launch(.fresh, ["-uiTestingReduceMotion"], textSize: "L")
+        openSettings()
+        let slider = sizeSlider, from = slider.stop(100).x, to = slider.stop(135).x
+        atRest(slider.element)
+        let places = watching(after: 0.6) { slider.choose(135) }.compactMap { handle(of: slider, in: $0) }
+        say("the handle in \(places.count) pictures: \(places.map { Int($0) }), from \(Int(from)) to \(Int(to))")
+        XCTAssertGreaterThan(places.count, 3, "pictures of the slider")
+        XCTAssertEqual(places.filter { abs($0 - from) > 3 && abs($0 - to) > 3 }, [], "with Reduce Motion the handle is never between two stops")
+        XCTAssertEqual(places.last ?? 0, to, accuracy: 2, "the handle stands on the last stop")
     }
 
+    /// The slider shows this size: by its value, by the place of its handle, and by the line and the stops, in ink up to it.
     private func stands(at percent: Int, _ when: String, file: StaticString = #filePath, line: UInt = #line) {
         let slider = sizeSlider, name = SizeSlider.names[percent] ?? ""
         until("\(when): \(name) is the chosen size, it is '\(slider.name)'", within: 4, file: file, line: line) { slider.name == name }
@@ -59,86 +91,108 @@ final class SettingsTests: FingerCase {
         }
     }
 
-    /// The words under the slider are as large as the page's will be, at once, and their pink box has one height.
-    func testThePreviewShowsTheChosenSize() {
-        launch()
-        openSettings()
-        let slider = sizeSlider
-        for percent in [100, 110, 120, 135] {
-            slider.choose(percent)
-            until("\(percent) is chosen", within: 4) { slider.name == SizeSlider.names[percent] }
-            let want = 0.24 * CGFloat(percent)
-            until("the lines of the preview stand \(want) points apart at \(percent), they stand \(linePitch(of: slider) ?? -1) apart", within: 3) {
-                abs((linePitch(of: slider) ?? -9) - want) < 1.1
+    /// The preview is a pink box of one height from margin to margin, and its words are as large as the page's will be.
+    private func shows(_ percent: Int, _ text: String, file: StaticString = #filePath, line: UInt = #line) {
+        let slider = sizeSlider, want = 0.24 * CGFloat(percent), box = slider.preview, when = "\(percent) percent at \(text)"
+        until("\(when): the lines of the preview stand \(want) points apart, they stand \(linePitch(of: slider) ?? -1) apart", within: 3, file: file, line: line) {
+            abs((linePitch(of: slider) ?? -9) - want) < 1.1
+        }
+        func pink(_ part: CGRect) -> Double { share(of: part) { r, g, b in abs(r - 253) < 3 && abs(g - 245) < 3 && abs(b - 243) < 3 } }
+        let sides = box.insetBy(dx: 2, dy: 12), foot = box.insetBy(dx: 14, dy: 1).divided(atDistance: 2, from: .maxYEdge).slice
+        for edge in [CGRectEdge.minXEdge, .maxXEdge] {
+            XCTAssertGreaterThan(pink(sides.divided(atDistance: 10, from: edge).slice), 0.98, "\(when): the preview's ground reaches the margin", file: file, line: line)
+        }
+        XCTAssertGreaterThan(share(of: foot) { r, _, _ in r > 230 }, 0.99, "\(when): the preview's words have faded at its foot", file: file, line: line)
+        XCTAssertLessThan(pink(foot.offsetBy(dx: 0, dy: 5)), 0.02, "\(when): the preview has one height at every size", file: file, line: line)
+    }
+
+    /// Back from a page that was opened in Settings returns to Settings at its row: at the largest text, and by way of an experiment
+    /// opened over the page. A new visit to Settings starts at its top.
+    func testBackFromAPageReturnsToItsRow() {
+        for (text, name) in [("AccessibilityXXXL", "Privacy policy"), ("L", "About Artificial Minds")] {
+            launch(textSize: text)
+            let list = openSettings(), row = buttons(name).firstMatch
+            bring(row, "\(name) in Settings", in: list)
+            tap(row, "\(name) in Settings")
+            articleShown(name)
+            if text == "L" {
+                let map = openTheMenusMap(), mirror = app.buttons["The Mirror Search"].firstMatch
+                bring(mirror, "The Mirror Search in the site map", in: map)
+                tap(mirror, "The Mirror Search in the site map")
+                appears(app.webViews.buttons["Begin"].firstMatch, "The Mirror Search over About")
+                tap(inFront(buttons("Close")), "Close in the experiment")
+                until("About is in front again") { isPageUp("About") }
             }
-            let sides = slider.preview.insetBy(dx: 2, dy: 12), foot = slider.preview.insetBy(dx: 14, dy: 1).divided(atDistance: 2, from: .maxYEdge).slice
-            func pink(_ part: CGRect) -> Double { share(of: part) { r, g, b in abs(r - 253) < 3 && abs(g - 245) < 3 && abs(b - 243) < 3 } }
-            XCTAssertGreaterThan(pink(sides.divided(atDistance: 10, from: .minXEdge).slice), 0.98, "\(percent): the ground of the preview is pink from margin to margin, at the left")
-            XCTAssertGreaterThan(pink(sides.divided(atDistance: 10, from: .maxXEdge).slice), 0.98, "\(percent): the ground of the preview is pink from margin to margin, at the right")
-            XCTAssertGreaterThan(share(of: foot) { r, _, _ in r > 230 }, 0.99, "\(percent): the words of the preview have faded at its foot")
-            XCTAssertLessThan(pink(foot.offsetBy(dx: 0, dy: 5)), 0.02, "\(percent): the preview has one height at every size")
+            goBack()
+            appears(any("settings-title"), "Settings, one step back from \(name)")
+            until("\(name) is whole in sight in Settings") { isInReach(row) && row.frame.maxY <= window.maxY + 1 }
+            closeSettings()
+            openSettings()
+            XCTAssertTrue(isInReach(any("settings-reading")), "a new visit to Settings starts at its top")
         }
     }
 
-    /// A finger that comes down on the slider and moves up scrolls Settings, and the text size stays.
-    func testAScrollOverTheSliderChangesNothing() {
+    private func isPageUp(_ name: String) -> Bool { isInReach(app.readerLogo) && !app.webViews.buttons["Begin"].firstMatch.exists }
+
+    /// A finger that scrolls Settings sets nothing and opens nothing, wherever it goes down and however long it rests: on the slider, on the
+    /// switch or on a row. The list goes under a clean title, Close stays in its place, and at the largest text the list has most of the screen.
+    func testAFingerThatScrollsSettingsSetsNothing() {
         launch()
-        openSettings()
-        let slider = sizeSlider, stood = atRest(slider.element)
-        for rest in [0.05, 0.4] {
-            for percent in [100, 135] {
-                let p = slider.stop(percent)
-                drag(-130, from: p, rest: rest)
-                let now = atRest(slider.element)
-                say("a drag of 130 up from \(p): the slider stood at \(stood.minY) and stands at \(now.minY)")
-                XCTAssertEqual(slider.name, "Standard 100%", "a scroll that starts on the slider leaves the size alone")
-                if !isPad { XCTAssertLessThan(now.minY, stood.minY - 40, "a drag up that starts on the slider scrolls Settings") }
-                // Back to the top, from the list's margin.
-                drag(300, from: CGPoint(x: now.minX - 8, y: now.maxY + 60))
-                until("Settings is back at its top", within: 4) { abs(atRest(slider.element).minY - stood.minY) < 2 }
+        let list = openSettings(), slider = sizeSlider, about = buttons("About Artificial Minds").firstMatch, keep = any("keep-gallery")
+        let done = inFront(buttons("Close")), title = any("settings-title"), stood = done.frame
+        for (rest, start) in [(0.1, slider.element), (0.4, slider.element), (0.8, slider.element), (0.1, keep), (0.8, keep), (0.1, about), (0.8, about)] {
+            let f = bring(start, "where the finger goes down", in: list), up = f.midY > list.midY
+            // On the slider the finger lands on the third stop, which a tap would choose.
+            let from = start.identifier == "size-slider" ? slider.stop(120) : CGPoint(x: f.midX, y: f.midY)
+            drag((up ? -0.3 : 0.25) * list.height, in: list, from: from, rest: rest, speed: 400)
+            let went = abs(atRest(start).midY - f.midY)
+            if !isPad, start.identifier == "size-slider", up { XCTAssertGreaterThan(went, 40, "a drag up from the slider scrolls Settings") }
+            XCTAssertFalse(app.readerLogo.exists, "a finger that rested \(rest) seconds and scrolled opened a page")
+            XCTAssertTrue(title.exists && done.frame == stood, "Close and the title stay where they are")
+            XCTAssertEqual(slider.name, "Standard 100%", "a finger that scrolled over the sizes chose none")
+            XCTAssertEqual((keep.value as? String)?.hasPrefix("Off"), true, "a finger that scrolled over the switch left it off")
+        }
+
+        // The words pass under the title's bar, which is paper alone from the title to the way out.
+        let s = bring(slider.element, "the slider", in: list)
+        drag(-(s.midY - stood.midY), in: list, from: CGPoint(x: s.midX, y: s.maxY - 4), speed: 300, hold: 0.5)
+        let now = atRest(slider.element), t = title.frame
+        say("the slider went from \(s) to \(now), the title at \(t)")
+        XCTAssertLessThan(now.minY, stood.maxY, "the slider has gone under the title")
+        let gap = stood.height / 8, bar = CGRect(x: t.maxX + gap, y: stood.minY + gap, width: stood.minX - t.maxX - gap - gap, height: stood.height - gap - gap)
+        XCTAssertLessThan(look(bar).ink, Self.blankInk, "nothing shows through behind the title")
+        tap(done, "Close")
+        goes(title, "Settings, after Close")
+
+        launch(textSize: "AccessibilityXXXL")
+        XCTAssertGreaterThan(openSettings().height, window.height * (isPad ? 0.6 : 0.7), "at the largest text the list has most of the height")
+    }
+
+    /// VoiceOver has the slider and the switch as one control each, with a name and a value, and stops at each once. A swipe up or down goes
+    /// one size, a double tap turns the switch and leaves the size alone. The preview's words are not read out.
+    func testVoiceOverHasTheSliderAndTheSwitch() {
+        let size = "Text size", keep = "Keep the gallery\u{2019}s pictures offline", seen = any("adjust-seen")
+        for (control, name, steps) in [
+            ("size-slider", size, [("up", "Medium 110%, adjustable"), ("press", "Medium 110%, adjustable"), ("up", "Large 120%, adjustable"),
+                                   ("up", "Extra large 135%, adjustable"), ("up", "Extra large 135%, adjustable"), ("down", "Large 120%, adjustable")]),
+            ("keep-gallery", keep, [("press", "On, 44\u{00A0}MB, switch"), ("press", "Off, 44\u{00A0}MB, switch")])] {
+            launch(.fresh, ["-uiTestingAdjust", control])
+            let list = openSettings()
+            for (way, says) in steps {
+                let button = app.buttons["adjust-" + way].firstMatch
+                bring(button, "the test's button " + way, in: list)
+                tap(button, "the test's button " + way)
+                until("VoiceOver after \(way) says \(name), \(says); it has '\(seen.label)'", within: 4) { seen.label == "\(name), \(says)" }
             }
+            let stops = any("adjust-all").label.split(separator: "\n").map(String.init)
+            XCTAssertEqual(stops.filter { $0.contains("Text size") || $0.contains("Large") || $0 == "A" || $0.contains("pictures offline") || $0.contains("44") }, [size, keep],
+                           "VoiceOver stops at the slider once and at the switch once")
+            XCTAssertFalse(stops.contains { $0.contains("machinery") }, "the words of the preview are not read out")
         }
     }
 
-    /// VoiceOver has the slider as one control with its name and the chosen size. A swipe up or down goes one stop, and a
-    /// double tap changes nothing. The preview's words are not read out.
-    func testVoiceOverAdjustsTheTextSize() {
-        launch(.fresh, ["-uiTestingAdjust", "size-slider"])
-        let list = openSettings(), slider = sizeSlider
-        let seen = any("adjust-seen")
-        func adjust(_ way: String, _ name: String) {
-            let button = app.buttons["adjust-" + way].firstMatch
-            bring(button, "the test's button " + way, in: list)
-            tap(button, "the test's button " + way)
-            until("VoiceOver after \(way) says Text size, \(name), adjustable; it has '\(seen.label)'", within: 4) { seen.label == "Text size, \(name), adjustable" }
-            XCTAssertEqual(slider.name, name, "the size after \(way)")
-        }
-        adjust("up", "Medium 110%")
-        let stops = any("adjust-all").label.split(separator: "\n").map(String.init)
-        say("VoiceOver stops at \(stops)")
-        XCTAssertEqual(stops.filter { $0.contains("size") || $0.contains("Medium") || $0 == "A" }, ["Text size"], "VoiceOver stops at the slider once")
-        XCTAssertFalse(stops.contains { $0.contains("machinery") }, "the words of the preview are not read out")
-        adjust("press", "Medium 110%")
-        adjust("up", "Large 120%")
-        adjust("up", "Extra large 135%")
-        adjust("up", "Extra large 135%")
-        adjust("down", "Large 120%")
-    }
-
-    /// With Reduce Motion the handle is drawn at its new stop at once.
-    func testTheHandleDoesNotGlideWithReduceMotion() {
-        launch(.fresh, ["-uiTestingReduceMotion"])
-        openSettings()
-        let slider = sizeSlider, from = slider.stop(100).x, to = slider.stop(135).x
-        atRest(slider.element)
-        let places = watching(after: 0.6) { slider.choose(135) }.compactMap { handle(of: slider, in: $0) }
-        say("the handle in \(places.count) pictures: \(places.map { Int($0) }), from \(Int(from)) to \(Int(to))")
-        XCTAssertGreaterThan(places.count, 3, "pictures of the slider")
-        XCTAssertEqual(places.filter { abs($0 - from) > 3 && abs($0 - to) > 3 }, [], "with Reduce Motion the handle is never between two stops")
-        XCTAssertEqual(places.last ?? 0, to, accuracy: 2, "the handle stands on the last stop")
-    }
-
-    /// No hair line stands in Settings. Its three sections are parted by 40 points over each heading and 8 under it. In the last
+    /// No hair line stands in Settings. Its three sections are parted by 40 points over a heading after a row,
+    /// which brings 12 of its own, and by 56 after the preview box. 8 stand under each heading. In the last
     /// one the row that leaves the app stands under the two that do not.
     func testSettingsHasNoLinesAndItsSectionsStandApart() {
         launch()
@@ -147,7 +201,7 @@ final class SettingsTests: FingerCase {
         noHairLineStands("the top of Settings", in: list, but: slider)
         let second = atRest(inside.staticTexts["On this device"].firstMatch), keep = any("keep-gallery").frame
         say("the preview ends at \(slider.preview.maxY), the second heading \(second), its row \(keep)")
-        XCTAssertEqual(second.minY - slider.preview.maxY, 40, accuracy: 1.5, "the space over the second section")
+        XCTAssertEqual(second.minY - slider.preview.maxY, 56, accuracy: 1.5, "the space over the second section")
         XCTAssertEqual(keep.minY - second.maxY, 8, accuracy: 1.5, "the space under its heading")
         let last = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Send a message'")).firstMatch
         bring(last, "Send a message, the last row", in: list)
@@ -175,22 +229,5 @@ final class SettingsTests: FingerCase {
             return !(slider.minY...slider.maxY).contains(there) && !(preview.minY...preview.maxY).contains(there) && rows[y].filter { (195...243).contains($0) }.count * 2 > rows[y].count
         }
         XCTAssertEqual(lines.map { Int(part.minY) + $0 }, [], "\(what): a hair line stands there", file: file, line: line)
-    }
-
-    /// At the system's largest text the slider's line is still long enough for a finger, each stop can be chosen, and the size's
-    /// name stands under "Text size".
-    func testTheSliderAtTheLargestText() {
-        launch(textSize: "AccessibilityXXXL")
-        let list = openSettings(), slider = sizeSlider
-        let f = bring(slider.element, "the slider", in: list)
-        say("the slider \(f), its line from \(slider.stop(100)) to \(slider.stop(135))")
-        XCTAssertGreaterThan(f.height, 180, "the name stands under the words, else this test proves nothing")
-        XCTAssertGreaterThanOrEqual(slider.stop(135).x - slider.stop(100).x, 180, "the slider's line")
-        for percent in [135, 110, 120, 100] {
-            slider.choose(percent)
-            stands(at: percent, "at the largest text, after a tap")
-        }
-        // The letters keep to their ends of the line: paper alone stands between each A and the handle's room.
-        for gap in slider.gaps { XCTAssertEqual(look(gap).ink, 0, accuracy: 0.001, "room between a letter and the line, at \(gap)") }
     }
 }

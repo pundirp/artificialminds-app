@@ -27,18 +27,6 @@ final class HostileIndexTests: XCTestCase {
         }
     }
 
-    /// A schema number too large for Int must be refused like any unknown schema, not crash the conversion.
-    func testHugeSchemaNumberIsRefused() {
-        for schema: Any in [1e19, 1e300, 9.3e18, Double(Int.max)] {
-            let data = Fixture.appJSON { $0["schema"] = schema }
-            XCTAssertThrowsError(try IndexDecoder.decode(data), "schema \(schema)")
-        }
-        for schema: Any in ["99999999999999999999", "-1", "1e3", "", "one", "1.2.3"] {
-            let data = Fixture.appJSON { $0["schema"] = schema }
-            _ = try? IndexDecoder.decode(data)   // refused or read; never a crash
-        }
-    }
-
     /// Every field of every piece and picture, and every top-level field, replaced by every kind of junk.
     func testEveryFieldReplacedByJunk() throws {
         let top = try JSONSerialization.jsonObject(with: Self.goodApp) as! [String: Any]

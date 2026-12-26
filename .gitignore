@@ -16,6 +16,8 @@ artifacts/
 .tools/
 # Python leaves these beside a script it ran
 __pycache__/
+# The browser tools of Tests/pages
+node_modules/
 # What the gate's jobs keep in their copy
 .gate/
 gate-out/

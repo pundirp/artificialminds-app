@@ -17,8 +17,9 @@ enum SheetGrid {
     static let first: CGFloat = 8
     /// From a group's last line to the next card.
     static let between: CGFloat = 14
-    /// Over a heading: 24 in a list, whose rows have hair lines, and 40 in Settings, where space alone parts the sections.
-    static let heading: CGFloat = 24, section: CGFloat = 40
+    /// Over a heading: 24 in a list, whose rows have hair lines. In Settings space alone parts the sections: 40 after a row,
+    /// which brings 12 of its own, and 56 after the preview box, which brings none, so that both look alike.
+    static let heading: CGFloat = 24, section: CGFloat = 40, box: CGFloat = 56
     /// Under a list's last row.
     static let foot: CGFloat = 44
     /// A readable measure on a wide screen (blind A23: 150 characters a line on a phone on its side).
@@ -110,11 +111,12 @@ struct SheetHeading: View {
     var text: String
     /// On the first content line: nothing stands over it.
     var first = false
-    /// It opens a section of a sheet that has no hair lines.
-    var section = false
+    enum Over { case list, section, box }
+    /// What it parts: the groups of a list, or the sections of a sheet with no hair lines, after a row or after a box.
+    var over = Over.list
     var body: some View {
         SheetLabel(text: text)
-            .padding(.top, first ? 0 : section ? SheetGrid.section : SheetGrid.heading).padding(.bottom, 8)
+            .padding(.top, first ? 0 : over == .box ? SheetGrid.box : over == .section ? SheetGrid.section : SheetGrid.heading).padding(.bottom, 8)
             .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
@@ -176,9 +178,9 @@ struct SheetSlider: View {
     }
 }
 
-/// The line itself, 56 high from margin to margin.
+/// The line itself, 56 high from margin to margin. A finger has the 44 in the middle of them.
 private struct SliderLine: View {
-    static let height: CGFloat = 56, small: CGFloat = 15, large: CGFloat = 26, end: CGFloat = 26, line: CGFloat = 1.5, dot: CGFloat = 8
+    static let height: CGFloat = 56, band: CGFloat = 44, small: CGFloat = 15, large: CGFloat = 26, end: CGFloat = 26, line: CGFloat = 1.5, dot: CGFloat = 8
     /// The letters and the handle grow with the reader's text, up to the size at which the caller stops them.
     /// Taken of 100, since the system rounds what it scales to a pixel.
     @ScaledMetric(relativeTo: .body) private var percent: CGFloat = 100
@@ -214,11 +216,13 @@ private struct SliderLine: View {
             .animation(held == nil && !InkPlay.still ? .easeOut(duration: 0.2) : nil, value: Place(chosen: chosen, held: held))
             .contentShape(Rectangle())
             .onTapGesture(coordinateSpace: .local) { p in
+                // The system hands over taps from some points around as well: the words over the line and the box under it are none.
+                guard abs(p.y - middle) <= Self.band / 2 else { return }
                 // Each A has the room up to halfway to its end stop.
                 drag.tap { choose(p.x < from - Self.end / 2 ? chosen - 1 : p.x > to + Self.end / 2 ? chosen + 1 : nearest(p.x)) }
             }
-            .gesture(SidewaysPan { finger in
-                held = finger.map { min(to, max(from, $0)) }
+            .gesture(SidewaysPan { slide in
+                held = slide.isOver || abs(slide.start.y - middle) > Self.band / 2 ? nil : min(to, max(from, slide.now.x))
                 if let held { choose(nearest(held)) }
             })
         }
@@ -237,15 +241,28 @@ private struct SliderLine: View {
     }
 }
 
-/// A drag that starts sideways: the finger's place while it is down, and nil when it lifts or is taken away. One that starts
-/// up or down stays with the list.
+/// A finger that slides sideways: where it came down, where it is, and how it ended.
+private struct Slide {
+    var start: CGPoint, now: CGPoint
+    /// The finger lifted. When the system took it away, the slide is over and was not lifted.
+    var lifted = false, isOver = false
+}
+
+/// A drag that starts sideways. One that starts up or down stays with the list.
 private struct SidewaysPan: UIGestureRecognizerRepresentable {
-    var moved: (CGFloat?) -> Void
+    var moved: (Slide) -> Void
 
     final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        /// Where the finger came down, in the recogniser's own view. The recogniser begins some points further on.
+        var down = CGPoint.zero
+
+        func gestureRecognizer(_ g: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+            down = touch.location(in: g.view)
+            return true
+        }
         func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
-            guard let v = (g as? UIPanGestureRecognizer)?.velocity(in: g.view) else { return false }
-            return abs(v.x) > abs(v.y)
+            guard let p = g.view.map({ g.location(in: $0) }) else { return false }
+            return abs(p.x - down.x) > abs(p.y - down.y)
         }
     }
 
@@ -259,10 +276,10 @@ private struct SidewaysPan: UIGestureRecognizerRepresentable {
     }
 
     func handleUIGestureRecognizerAction(_ pan: UIPanGestureRecognizer, context: Context) {
-        switch pan.state {
-        case .began, .changed: moved(context.converter.localLocation.x)
-        default: moved(nil)
-        }
+        let now = context.converter.localLocation, there = pan.location(in: pan.view), down = context.coordinator.down
+        let start = CGPoint(x: now.x + down.x - there.x, y: now.y + down.y - there.y)
+        let over = pan.state != .began && pan.state != .changed
+        moved(Slide(start: start, now: now, lifted: pan.state == .ended, isOver: over))
     }
 }
 
@@ -279,19 +296,21 @@ struct SheetSwitch: View {
     var drag: DragGuard
     var turn: (Bool) -> Void
     @State private var turns = 0
+    /// When a finger last turned it: one lift is not a slide and a tap besides.
+    @State private var last = Date.distantPast
 
     var body: some View {
         let large = size.isAccessibilitySize
-        Button { drag.tap { flip() } } label: {
+        Button { drag.tap(finger) } label: {
             SheetRow(words: words, rule: false) {
                 Text(verbatim: under).sheetType(.small)
-                if large { SwitchKnob(on: on == true, flip: flip).padding(.top, SheetGrid.first) }
+                if large { SwitchKnob(on: on == true, slideTurns: finger).padding(.top, SheetGrid.first) }
             } trailing: {
                 if !large { Color.clear.frame(width: SwitchKnob.width + 4, height: 1) }      // 16 from the words
             }
-            .overlay(alignment: .trailing) { if !large { SwitchKnob(on: on == true, flip: flip) } }
+            .overlay(alignment: .trailing) { if !large { SwitchKnob(on: on == true, slideTurns: finger) } }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(Still())               // the plain style pales the words while the switch is not known
         .disabled(on == nil)
         .sensoryFeedback(.selection, trigger: turns)
         .accessibilityElement(children: .ignore)
@@ -299,6 +318,16 @@ struct SheetSwitch: View {
         .accessibilityRemoveTraits(.isButton).accessibilityAddTraits(.isToggle)
         .accessibilityAction { flip() }
         .accessibilityIdentifier(id)
+    }
+
+    private struct Still: ButtonStyle {
+        func makeBody(configuration: Configuration) -> some View { configuration.label }
+    }
+
+    private func finger() {
+        guard Date().timeIntervalSince(last) > 0.15 else { return }
+        last = Date()
+        flip()
     }
 
     private func flip() {
@@ -312,9 +341,7 @@ struct SheetSwitch: View {
 private struct SwitchKnob: View {
     static let width: CGFloat = 51
     var on: Bool
-    var flip: () -> Void
-    @State private var from: CGFloat?
-    @State private var to: CGFloat = 0
+    var slideTurns: () -> Void
 
     var body: some View {
         Capsule().fill(on ? Theme.ink : Theme.hair)
@@ -323,11 +350,10 @@ private struct SwitchKnob: View {
             }
             .frame(width: Self.width, height: 31)
             .animation(InkPlay.still ? nil : .easeOut(duration: 0.2), value: on)
-            .contentShape(Rectangle())
-            .gesture(SidewaysPan { finger in
-                if let finger { to = finger; if from == nil { from = finger }; return }
-                if let from, abs(to - from) > 8, (to > from) != on { flip() }
-                from = nil
+            .contentShape(Rectangle().inset(by: -6.5))        // a finger's 44
+            // Any slide its way turns it, however short or quick, as the system's own switch does.
+            .gesture(SidewaysPan { slide in
+                if slide.lifted, (slide.now.x > slide.start.x) != on { slideTurns() }
             })
     }
 }

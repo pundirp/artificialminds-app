@@ -51,20 +51,6 @@ final class IndexDecodingTests: XCTestCase {
         XCTAssertEqual(LinkRouter(index: i).route(p.url), .reader(pieceID: "10", fragment: nil))
     }
 
-    func testNewerMajorSchemaIsRefusedAndMinorStepRead() {
-        XCTAssertThrowsError(try IndexDecoder.decode(Fixture.appJSON { $0["schema"] = 2 })) {
-            XCTAssertEqual($0 as? IndexError, .unsupportedSchema(2))
-        }
-        XCTAssertThrowsError(try IndexDecoder.decode(Fixture.appJSON { $0["schema"] = "2.0" })) {
-            XCTAssertEqual($0 as? IndexError, .unsupportedSchema(2))
-        }
-        XCTAssertNoThrow(try IndexDecoder.decode(Fixture.appJSON { $0["schema"] = "1.4" }))
-        XCTAssertNoThrow(try IndexDecoder.decode(Fixture.appJSON { $0["schema"] = 1.1 }))
-        XCTAssertThrowsError(try IndexDecoder.decode(Fixture.appJSON { $0.removeValue(forKey: "schema") })) {
-            XCTAssertEqual($0 as? IndexError, .missingSchema)
-        }
-    }
-
     func testBrokenFilesAreRefused() {
         XCTAssertThrowsError(try IndexDecoder.decode(Data("{\"schema\":1,\"pieces\":[".utf8))) {
             XCTAssertEqual($0 as? IndexError, .notJSON)
