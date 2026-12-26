@@ -1,4 +1,0 @@
-# eleventh round
-se-fix | mac | new | iPhone SE (3rd generation) | SheetsTests/testTheFiveSheetsShareTheirEdges HomeCardMenuTests/testMenuFromHome HomeCardMenuTests/testNoWordBreaksAtLargeText SeamFixTests/test3MenuSiteMapIsSearchsMap IconMotionTests/testATappedTabMovesItsIconAndOpensAtOnce
-ipad-fix | mac | new | iPad Pro 13-inch (M5) | SheetsTests/testTheFiveSheetsShareTheirEdges HomeCardMenuTests/testMenuFromHome HomeCardMenuTests/testNoWordBreaksAtLargeText SeamFixTests/test3MenuSiteMapIsSearchsMap
-se-main-all | mac | old | iPhone SE (3rd generation) | IconMotionTests/testTheViewersArrowsMoveAndTurnThePageAtOnce MatchSiteTests/test3ContinueReadingInTwoArticles
