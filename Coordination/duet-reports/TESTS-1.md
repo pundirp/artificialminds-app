@@ -1,8 +1,8 @@
 # Tests 1, for brief 6: the new testing system, judged by the faults that readers found
 
-**The new system catches 30 of 37 real faults, 18 of them before a build. The gate takes 13 to 15 minutes for 20 tests, each on two devices. Ready to replace the old tests: no.**
+**The new system catches 31 of 37 real faults, 18 of them before a build. The gate takes 13 to 15 minutes for 20 tests, each on two devices. Ready to replace the old tests: no.**
 
-It is close. The gate does its work: it takes about half the time of the old one, and it said no to a fault that I made up, in words that anybody understands. What is missing is the full run. It alone sees 12 of the 37 faults, somebody has to start it by hand, and it has not been green yet.
+It is close. The gate does its work: it takes about half the time of the old one, and it said no to a fault that I made up, in words that anybody understands. What is missing is the full run. It alone sees 13 of the 37 faults, somebody has to start it by hand, and it has not been green yet.
 
 **Five changes, most useful first:**
 
@@ -37,7 +37,7 @@ Of the 37 answers 30 come from a real run, and the others from reading the test.
 | 7 | Experiment 1 shows a whole empty screen after "Two reports" | all | `81d3831` | **missed** | `mirror-search-typing`, gate, goes through this very page and stayed green on both devices: it scrolls half a screen, and the empty one comes after | **run** |
 | 8 | Experiment 5: a swipe over the column places the marker | SE, folded Duo | `22e0621` | late | `ExperimentsTests/testAScrollOverTheColumn...`, full. On the SE this test is also red with no fault | **run** |
 | 9 | Experiment 4 tells its result before the press | all | `a76c50c` | **missed** | No test reads what a page says too early | read |
-| 10 | The Canon's ranking table opens by itself | all | `acb76c3` | **missed** | The one test for it stops earlier, in the same way, with the fault and without: `ReadingTests/testABook...`, full | **run** |
+| 10 | The Canon's ranking table opens by itself | all | `acb76c3` | late | `ReadingTests/testABook...`, full, SE, since `f2f6964`. At `c5b0b36` that test stopped too early to see it | **run** |
 | 11 | A new version of the site's pages puts the article's title behind the bar | all | `db919be` | **caught** | `layout-widths`, quick, and `read-to-the-end`, gate | **run** |
 | 12 | A page moves by a point just after it has opened | all | `1aece27` | **caught** | `page-holds-still`, gate, both devices | **run** |
 | 13 | "This browser tab" stands on a page inside the app | all | `733f5da` | **caught** | `visible-words`, quick | **run** |
@@ -175,4 +175,4 @@ One small test would catch four of the twelve: a list of words and signs, like t
 - **The second readers' own reports** are not in the repository. I took their faults from the commit messages.
 - **Not counted,** because nobody has cured them: the nearly empty cat and mouse box on the iPad Pro and the open Duo, and the small rest of fault 16.
 
-Branches: `duet/tests-1` (the old faults and my two workflows), `duet/scratch-fixer` (part 4). Neither goes anywhere. On the Mac: 51892356032, 51894956544. On Linux: 51892415354, 51894009890, 51894370280. After each run on the Mac its log was searched for paths, and none was found. The run 51894598910 I cancelled while it waited, to give its place to part 4.
+Branches: `duet/tests-1` (the old faults and my two workflows), `duet/scratch-fixer` (part 4). Neither goes anywhere. On the Mac: 51892356032, 51894956544, 51897568189. On Linux: 51892415354, 51894009890, 51894370280. After each run on the Mac its log was searched for paths, and none was found. The run 51894598910 I cancelled while it waited, to give its place to part 4.
