@@ -300,8 +300,11 @@ struct KeepRow: View {
 
     @ViewBuilder private func actions(retry: Bool, canKeep: Bool) -> some View {
         if let kept {
-            // A failed Keep can be retried, or removed even without a connection.
-            HStack(spacing: SheetGrid.margin) {
+            // A failed Keep can be retried, or removed even without a connection. At the accessibility sizes the two words
+            // stand one under the other, as far apart as the room that a finger has over and under each.
+            let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2 * SheetGrid.gap))
+                : AnyLayout(HStackLayout(spacing: SheetGrid.margin))
+            layout {
                 if !kept || retry {
                     word(Words.keep) { change(true) }.disabled(!canKeep).opacity(canKeep ? 1 : 0.6)
                 }

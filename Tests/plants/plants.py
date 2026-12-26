@@ -141,6 +141,7 @@ plant("contents-marks-nothing", "contents-to-chapter", "Contents marks no chapte
 plant("copy-link-says-nothing", "copy-link-says-so", "Copy link gives no sign", says="Link copied")
 plant("copy-link-wrong-address", "copy-link-says-so", "Copy link copies the address of the home page", says="the essay's address")
 plant("copy-link-never-says-it-again", "copy-link-says-so", "The row says Link copied for ever", says="goes back to")
+plant("link-copied-over-the-words", "copy-link-largest-text", "At the largest text Link copied is printed over Copy link: found by the second reader on 26 December", says="lies over Copy link")
 plant("offline-offer-leads-nowhere", "offline-notice", "Keep for offline opens Settings at its top", says="keeping for offline", devices=("se",))
 plant("offline-line-lost-in-gallery", "offline-notice", "The Gallery does not say that there is no connection", says="is not equal to|on Gallery")
 plant("try-again-dead", "page-fails-says-so", "Try again does nothing", says="still there after")
@@ -171,6 +172,8 @@ plant("search-word-lost-on-back", "search-result-and-back", "Back from a result,
 plant("card-without-its-picture", "search-result-and-back", "An article among the results stands there without its drawing", says="picture on the pale pink ground")
 plant("typed-word-stays-grey", "search-result-and-back", "The typed word looks like the rest of its sentence", says="typed word stands in ink")
 plant("sheet-off-the-grid", "sheets-share-edges", "The rows of Contents stand 6 points in from the other sheets'", says="begins? at the margin")
+plant("number-said-twice", "menu-load-more", "VoiceOver says the number of a card in the Menu twice: found by the second reader on 26 December", says="says the number once")
+plant("share-card-has-no-line", "sheets-share-edges", "On the iPad Share is a white card on a white page with no line round it", says="of Share's card", devices=("ipad",))
 plant("close-stands-lower", "sheets-share-edges", "Every close button stands 4 points under its title", says="stand on one line")
 plant("field-border-goes-dark", "field-keeps-its-border", "The field's border darkens with the keyboard: the owner's comment of 25 December", says="hair line|nothing darker")
 plant("chosen-size-has-no-dot", "chosen-size-has-the-dot", "No dot stands at the chosen text size", says="the dot of")
@@ -354,6 +357,9 @@ private struct PlantedFoot: ViewModifier {
     ("App/Search/SearchRows.swift", ".bold().foregroundStyle(Theme.ink)", '.bold().foregroundStyle(TestSwitch.plant == "typed-word-stays-grey" ? Theme.grey : Theme.ink)'),
     ("App/Search/SearchRows.swift", "SecondaryText(text: sentence)", 'SecondaryText(text: sentence).lineLimit(TestSwitch.plant == "result-kept-to-one-line" ? 1 : nil)'),
     ("App/Support/SheetParts.swift", "        .siteCardLook()\n        .dynamicTypeSize(...Self.cap)", '        .siteCardLook()\n        .overlay { if focused, TestSwitch.plant == "field-border-goes-dark" { RoundedRectangle(cornerRadius: SiteCard.corner).strokeBorder(Theme.ink, lineWidth: 1.5) } }\n        .dynamicTypeSize(...Self.cap)'),
+    ("App/Support/SharePanel.swift", "large ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))", 'large ? TestSwitch.plant == "link-copied-over-the-words" ? AnyLayout(ZStackLayout(alignment: .trailing)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 0))'),
+    ("App/Support/SheetParts.swift", 'Text(form == .upright ? "" : number)', 'Text(form == .upright && TestSwitch.plant != "number-said-twice" ? "" : number)'),
+    ("App/Support/SheetParts.swift", "if free { RoundedRectangle", 'if free, TestSwitch.plant != "share-card-has-no-line" { RoundedRectangle'),
     ("App/Support/SheetParts.swift", ".padding(-4)      // the circle", '.padding(-4).offset(y: TestSwitch.plant == "close-stands-lower" ? 4 : 0)      // the circle'),
     ("App/Reader/ContentsSheet.swift", ".padding(.bottom, SheetGrid.foot)\n", '.padding(.bottom, SheetGrid.foot).padding(.leading, TestSwitch.plant == "sheet-off-the-grid" ? 6 : 0)\n'),
     ("App/Settings/SettingsView.swift", "{ if chosen { SheetDot() } }", '{ if chosen, TestSwitch.plant != "chosen-size-has-no-dot" { SheetDot() } }'),

@@ -77,6 +77,14 @@ final class SheetsTests: FingerCase {
         let copy = frame(app.buttons["Copy link"].firstMatch, "Copy link"), shared = frame(any("share-card"), "the card in Share")
         let share = Sheet(name: "Share", close: frame(any("share-close"), "Close in Share"), lead: frame(any("share-heading"), "Share's title"), first: shared,
                           row: copy, card: shared, words: words(of: copy, after: 34))
+        if isPad {
+            // On the iPad Share is a white card on a white page: the cards' line goes round it.
+            let panel = any("share-panel").frame
+            for (edge, side) in [(CGRectEdge.minXEdge, "left"), (.maxXEdge, "right")] {
+                let strip = panel.insetBy(dx: -2, dy: 60).divided(atDistance: 4, from: edge).slice
+                XCTAssertGreaterThan(share(of: strip) { r, g, b in abs(r - 217) < 8 && abs(g - 208) < 8 && abs(b - 204) < 8 }, 0.12, "the hair line at the \(side) of Share's card")
+            }
+        }
         tap(any("share-close"), "Close in Share")
         goes(any("share-close"), "Share, after Close")
 

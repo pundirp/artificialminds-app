@@ -80,6 +80,13 @@ extension View {
     func onSheetGrid() -> some View {
         frame(maxWidth: SheetGrid.width).padding(.horizontal, SheetGrid.margin).frame(maxWidth: .infinity)
     }
+
+    /// The cards' line round a sheet that stands free on the page, as Share does on the iPad: white on white has no edge.
+    func sheetEdge(_ free: Bool) -> some View {
+        overlay {
+            if free { RoundedRectangle(cornerRadius: SheetGrid.corner).strokeBorder(SiteCard.border, lineWidth: 1).allowsHitTesting(false) }
+        }
+    }
 }
 
 // MARK: Words
@@ -366,7 +373,8 @@ struct ArticleCard: View {
         .frame(maxWidth: .infinity, minHeight: 44, maxHeight: form == .upright ? .infinity : nil, alignment: form == .upright ? .top : .leading)
         .siteCard()
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(title)).accessibilityValue(Text(number))
+        // The Menu's label has the number in it already, and VoiceOver says it once.
+        .accessibilityLabel(Text(title)).accessibilityValue(Text(form == .upright ? "" : number))
     }
 
     @ViewBuilder private var tile: some View {

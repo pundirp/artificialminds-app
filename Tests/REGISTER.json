@@ -759,6 +759,22 @@
    "pictures": false
   },
   {
+   "id": "copy-link-largest-text",
+   "name": "At the largest text Link copied stands under Copy link and lies over no words",
+   "area": "Share",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "LargestTextTests/testLinkCopiedHasItsOwnRoomAtTheLargestText"
+   ]
+  },
+  {
    "id": "offline-notice",
    "name": "With no connection every tab says so, and the notice leads to Keep for offline",
    "area": "First launch, loading and offline",

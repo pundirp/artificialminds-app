@@ -248,6 +248,8 @@ final class PanelsTests: XCTestCase {
         openSearch()
         let two = articles.matching(NSPredicate(format: "label == %@", Self.titles[1])).firstMatch
         let chapter = sections.matching(NSPredicate(format: "label BEGINSWITH 'Is there anyone in there to feel? First'")).firstMatch
+        bring(two, "article 2")
+        let card = cardEdges(two.frame.intersection(view), "2", pixels)
         bring(chapter, "chapter I")
         let p = pixels
         let before = (two.frame, edges(chapter, p))
@@ -257,7 +259,9 @@ final class PanelsTests: XCTestCase {
         XCTAssertEqual(articles.firstMatch.label, Self.titles[1], "the list is at its top")
         let q = pixels
         let after = (two.frame, edges(chapter, q))
-        say("before \(before) after \(after)")
+        let found = cardEdges(two.frame.intersection(view), "2", q)
+        say("before \(before) \(card) after \(after) \(found)")
+        XCTAssertEqual(card.title, found.title, accuracy: 0.6); XCTAssertEqual(card.number!, found.number!, accuracy: 0.6)
         XCTAssertEqual(before.0.minX, after.0.minX, accuracy: 0.6); XCTAssertEqual(before.0.width, after.0.width, accuracy: 0.6)
         XCTAssertEqual(before.1.title, after.1.title, accuracy: 0.6)
         XCTAssertEqual(before.1.number!, after.1.number!, accuracy: 0.6)

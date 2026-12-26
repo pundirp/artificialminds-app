@@ -226,6 +226,7 @@ private struct SharePanelView: View {
         .scrollDisabled(fits)
         .background(Theme.paper)
         .clipShape(shape)
+        .sheetEdge(!sheet)
         .shadow(color: Theme.ink.opacity(0.08), radius: 12, y: 8)
         // A pull down closes the sheet, as it does every sheet of the phone.
         .highPriorityGesture(DragGesture(minimumDistance: 14)
@@ -280,7 +281,8 @@ private struct SharePanelView: View {
     }
 }
 
-/// One choice: its icon and its name. What happened to it is said at its right end, beside the button.
+/// One choice: its icon and its name. What happened to it is said beside the button, at the row's right end, and at the
+/// accessibility sizes under the button's words, which have the width to themselves.
 private struct ShareRow: View {
     var title: String
     var icon: String
@@ -288,14 +290,20 @@ private struct ShareRow: View {
     var status: String?
     var action: (CGRect) -> Void
     @State private var frame = CGRect.zero
+    @Environment(\.dynamicTypeSize) private var size
 
     var body: some View {
-        Button { action(frame) } label: { SheetRow(mark: .icon(icon), words: title, rule: rule) }
-            .buttonStyle(SheetPress())
-            .overlay(alignment: .trailing) {
-                if let status { SheetLabel(text: status).accessibilityIdentifier("share-status").allowsHitTesting(false) }
+        let large = size.isAccessibilitySize
+        let layout = large ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0)) : AnyLayout(HStackLayout(spacing: SheetGrid.gap))
+        layout {
+            Button { action(frame) } label: { SheetRow(mark: .icon(icon), words: title, rule: rule) }
+                .buttonStyle(SheetPress())
+            if let status {
+                SheetLabel(text: status).accessibilityIdentifier("share-status")
+                    .padding(.leading, large ? SheetGrid.mark + SheetGrid.gap : 0).padding(.bottom, large ? SheetGrid.gap : 0)
             }
-            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame = $0 }
+        }
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame = $0 }
     }
 }
 

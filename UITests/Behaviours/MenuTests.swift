@@ -170,6 +170,8 @@ final class MenuTests: FingerCase {
         XCTAssertGreaterThanOrEqual(more.frame.minY, (articles().last?.frame.maxY ?? .infinity) - 1, "Load more is under the cards")
         loadMoreArticles(in: list)
         check(Array(1...12), "after Load more")
+        // The label has the number, so the value says it no second time.
+        for card in articles() { XCTAssertEqual(app.buttons[card.id].firstMatch.value as? String ?? "", "", "\(card.label): VoiceOver says the number once") }
         closeMenu()
         openMenu()
         check(Array(1...few), "when the Menu opens again")
