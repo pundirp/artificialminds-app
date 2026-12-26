@@ -8,8 +8,10 @@ import XCTest
 enum ToolWaits {
     nonisolated(unsafe) private static var kept: [(Method, IMP)] = []
 
-    /// Calls `told` after each of the tool's waits that took 20 seconds or more, with the seconds and what had not come to rest.
-    /// The wait itself is the tool's own and stays as it is.
+    /// Now and then the same happens as the keyboard goes away, mostly on an iPhone SE: 3 of 22 tries in run 52013344707. The app's
+    /// main thread was idle, its picture stood still and it answered a tap, but three such waits in a row ended the test at its three
+    /// minutes. So a wait of 20 seconds or more is told to `say`, and when animations alone were left the test goes on without the
+    /// tool's wait until its end. An app whose own loop is busy is a frozen app: there the tool goes on waiting and the test fails.
     nonisolated(unsafe) private static var told: ((String) -> Void)?
     nonisolated(unsafe) private static var measured = false, inside = false
 
@@ -25,11 +27,13 @@ enum ToolWaits {
             inside = false
             let took = Date().timeIntervalSince(began)
             guard took >= 20 else { return }
-            let left = ["eventLoopHasIdled", "animationsHaveFinished"].map { name -> String in
-                guard me.responds(to: NSSelectorFromString(name)), let yes = (me as? NSObject)?.value(forKey: name) as? Bool else { return "\(name) ?" }
-                return "\(name) \(yes)"
+            func says(_ name: String) -> Bool? {
+                me.responds(to: NSSelectorFromString(name)) ? (me as? NSObject)?.value(forKey: name) as? Bool : nil
             }
-            told?("the tool waited \(Int(took)) s for the app to come to rest: " + left.joined(separator: ", "))
+            let loop = says("eventLoopHasIdled"), still = says("animationsHaveFinished"), alone = loop == true && still == false
+            told?("the tool waited \(Int(took)) s for the app to come to rest, " + (alone ? "for an animation alone: from here on it does not wait"
+                  : "the app's loop idle: \(loop.map(String.init) ?? "not known"), animations over: \(still.map(String.init) ?? "not known")"))
+            if alone { off() }
         }
         typealias One = @convention(c) (AnyObject, Selector, Bool) -> Void
         typealias Two = @convention(c) (AnyObject, Selector, Bool, Bool) -> Void
