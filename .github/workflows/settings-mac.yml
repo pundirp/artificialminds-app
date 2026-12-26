@@ -14,6 +14,24 @@ jobs:
     uses: ./.github/workflows/mac.yml
     with:
       level: full
-      head: ${{ github.sha }}
+      head: e097a5a600381fd8566d0ab13fc0dcec2c6f0758
       shard: '1'
-      only: settings-keep-row@se
+      only: settings-four-sizes@ipad settings-scroll-sets-nothing@ipad settings-keep-row settings-spoken settings-keep-and-remove settings-back-to-its-row@ipad settings-sections offline-notice sheets-share-edges
+  faults-1:
+    needs: [rows]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/mac.yml
+    with:
+      level: gate
+      head: ${{ github.sha }}
+      shard: p1
+      plants: words-set-a-size,preview-stays,handle-glides-all-the-same,scroll-sets-the-size,line-in-settings,sections-stand-closer,preview-read-aloud
+  faults-2:
+    needs: [faults-1]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/mac.yml
+    with:
+      level: gate
+      head: ${{ github.sha }}
+      shard: p2
+      plants: voiceover-cannot-turn-the-switch,off-leaves-the-bytes,keep-forgotten-after-a-quit,keep-gives-up,short-push-does-nothing,row-tells-its-progress,switch-stays-on-a-full-device
