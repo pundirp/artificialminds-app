@@ -1,0 +1,4 @@
+# first round
+se | mac | new | iPhone SE (3rd generation) | ProbeTests SettingsTests SheetsTests/testTheFiveSheetsShareTheirEdges LargestTextTests/testNothingIsWiderThanTheScreen IconMotionTests/testTheMenuAndSettingsMoveTheirIconsAndOpenAtOnce ConnectionTests ReadingTests/testAQuitKeepsThePlaceAndTheTextSize
+ipad | mac | new | iPad Pro 13-inch (M5) | ProbeTests SettingsTests SheetsTests/testTheFiveSheetsShareTheirEdges LargestTextTests/testNothingIsWiderThanTheScreen IconMotionTests/testTheMenuAndSettingsMoveTheirIconsAndOpenAtOnce ConnectionTests ReadingTests/testAQuitKeepsThePlaceAndTheTextSize
+pro | mac | new | iPhone 17 Pro | ProbeTests
