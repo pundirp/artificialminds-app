@@ -350,11 +350,12 @@ private struct SwitchKnob: View {
             }
             .frame(width: Self.width, height: 31)
             .animation(InkPlay.still ? nil : .easeOut(duration: 0.2), value: on)
-            .contentShape(Rectangle().inset(by: -6.5))        // a finger's 44
+            .padding(.vertical, 6.5).contentShape(Rectangle())        // a finger's 44, which the row does not grow by
             // Any slide its way turns it, however short or quick, as the system's own switch does.
             .gesture(SidewaysPan { slide in
                 if slide.lifted, (slide.now.x > slide.start.x) != on { slideTurns() }
             })
+            .padding(.vertical, -6.5)
     }
 }
 
