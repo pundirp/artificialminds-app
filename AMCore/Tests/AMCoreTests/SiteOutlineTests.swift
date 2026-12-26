@@ -56,6 +56,18 @@ final class SiteOutlineTests: XCTestCase {
         XCTAssertFalse(all.contains { $0.kind == .more && $0.articleID == four })
     }
 
+    /// A hair line stands over every row but the first of its group, and the line under a card knows it.
+    func testTheFirstRowOfEachGroupIsKnown() throws {
+        for items in [OutlineLayout.map(outline), found("memory").items, found("light").items] {
+            var open = false
+            for (i, item) in items.enumerated() {
+                if item.kind == .article || item.kind == .label { open = false }
+                if item.kind == .section { XCTAssertEqual(item.first, !open, item.id); open = true }
+                XCTAssertEqual(item.underCard, i > 0 && items[i - 1].kind == .article, item.id)
+            }
+        }
+    }
+
     /// Among results the chapters need no name over them, unless another group stands over them already.
     func testChaptersHaveTheirNameOnlyAfterAnotherGroup() {
         XCTAssertFalse(found("memory").items.contains { $0.text == "Chapters" && $0.kind == .label })

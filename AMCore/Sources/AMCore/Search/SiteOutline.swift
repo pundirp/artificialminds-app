@@ -126,7 +126,7 @@ public struct SiteOutline: Sendable, Equatable {
 /// One line of the list in Search. The list is the whole site map, or the same rows with only those that match and the
 /// matching sentences under them.
 public struct OutlineItem: Sendable, Equatable, Identifiable {
-    /// `rule`: the space between two articles.
+    /// `rule`: what parts two articles, a space since 25 December 2026.
     public enum Kind: Sendable, Equatable { case rule, article, label, section, sentence, more }
     public var id: String
     public var kind: Kind
@@ -134,7 +134,10 @@ public struct OutlineItem: Sendable, Equatable, Identifiable {
     public var number = ""
     public var text = ""
     public var spans: [MatchSpan] = []
-    public var nested = false
+    /// The first section of its group: no line parts it from what stands over it.
+    public var first = false
+    /// The line straight under an article's card.
+    public var underCard = false
     /// Where an article or a section leads.
     public var url: URL? = nil
     /// The row is the gallery's story, which opens the gallery at its introduction.
@@ -157,6 +160,20 @@ public enum OutlineLayout {
                 let rows = a.rows.filter { $0.part == part }
                 if !rows.isEmpty { out.append(label(part, a.id, [])) }
                 out += rows.map { section($0, a.id, []) }
+            }
+        }
+        return placed(out)
+    }
+
+    /// Each line with what it needs to know of those over it.
+    private static func placed(_ items: [OutlineItem]) -> [OutlineItem] {
+        var out = items, open = false
+        for i in out.indices {
+            out[i].underCard = i > 0 && out[i - 1].kind == .article
+            switch out[i].kind {
+            case .article, .label: open = false
+            case .section: out[i].first = !open; open = true
+            default: break
             }
         }
         return out
@@ -195,7 +212,7 @@ public enum OutlineLayout {
         }
         var out: [OutlineItem] = []
         for id in order { if let f = found[id] { draw(f, all: expanded.contains(id), &out) } }
-        return out
+        return placed(out)
     }
 
     private static func lay(_ g: SearchGroup, on row: String?, _ f: inout Found) {

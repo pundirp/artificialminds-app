@@ -233,7 +233,7 @@ final class SeamFixTests: XCTestCase {
         let p = ink
         func walk(_ e: XCUIElementSnapshot) {
             let f = e.frame
-            if e.elementType == .button, f.minY >= box.minY, f.maxY <= box.maxY, f.minX >= box.minX - 1, f.maxX <= box.maxX + 1, f.height > 34,
+            if e.elementType == .button, f.minY >= box.minY, f.maxY <= box.maxY, f.minX >= box.minX - 1, f.maxX <= box.maxX + 1, f.height > 40,
                e.identifier != "menu-articles", e.identifier != "menu-top" {
                 let x = p.left(CGRect(x: f.minX, y: f.minY + 6, width: f.width, height: 30)).map { Int(($0 - f.minX).rounded()) } ?? -1
                 out.append((f, Row(label: e.label, number: (e.value as? String) ?? "", height: Int(f.height.rounded()), x: x)))

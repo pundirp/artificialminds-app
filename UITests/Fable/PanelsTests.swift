@@ -139,7 +139,7 @@ final class PanelsTests: XCTestCase {
 
     /// The left edges of the number and the title on an article's card, right of its picture.
     private func cardEdges(_ f: CGRect, _ number: String, _ p: Pixels) -> (number: CGFloat?, title: CGFloat) {
-        let words = f.minX + 9 + (UIDevice.current.userInterfaceIdiom == .pad ? 96 : 84) + 6
+        let words = f.minX + 8 + 72 + 7
         let runs = p.runs(CGRect(x: number.isEmpty ? f.minX + 4 : words, y: f.minY + 9, width: f.maxX - words - 6, height: f.height - 18), gap: 6)
         return !number.isEmpty ? (runs[0].0, runs[1].0) : (nil, runs[0].0)
     }
@@ -206,8 +206,7 @@ final class PanelsTests: XCTestCase {
             let names = Self.titles + ["About Artificial Minds", "Privacy Policy"]
             if let first = shown.first(where: { $0.id == "search-group" }), let k = names.firstIndex(of: first.label), k > 0 { current = names[k - 1] }
             for e in shown {
-                // A row of one line is 37 high; it takes a finger's 44 points (SearchTests taps just over one).
-                XCTAssertGreaterThanOrEqual(e.frame.height, e.id == "search-group" ? 43.5 : 36.5, e.label)
+                XCTAssertGreaterThanOrEqual(e.frame.height, 43.5, e.label)
                 let x = e.id == "search-group" ? cardEdges(e.frame, e.value, p) : edges(e.frame, e.value, p)
                 if e.id == "search-group" {
                     current = e.label
@@ -218,9 +217,7 @@ final class PanelsTests: XCTestCase {
                     }
                 } else if !current.isEmpty, !(parts[current] ?? []).contains(e.label) {
                     parts[current, default: []].append(e.label)
-                    // Article 11's networks stand one step further in.
-                    let network = current == Self.titles[10] && Int(e.value) != nil
-                    if network { XCTAssertEqual(x.title, rows.min()! + 30, accuracy: 4, e.label) } else { rows.append(x.title) }
+                    rows.append(x.title)
                 }
             }
             drag(min(260, v.height * 0.6))
@@ -323,7 +320,7 @@ final class PanelsTests: XCTestCase {
         shot("search-6-cleared")
     }
 
-    func testTheNetworksStandOneStepIn() {
+    func testTheNetworksStandUnderTheirChapter() {
         launch()
         openSearch()
         enter("burnt scroll")
@@ -338,7 +335,7 @@ final class PanelsTests: XCTestCase {
         let p = pixels
         let a = edges(chapter, p), b = edges(network, p)
         say("chapter \(a) network \(b)")
-        XCTAssertEqual(b.title - a.title, 30, accuracy: 3)
+        XCTAssertEqual(b.title, a.title, accuracy: 3, "every row's words stand on one line")
         XCTAssertEqual(network.value as? String, "7")
     }
 

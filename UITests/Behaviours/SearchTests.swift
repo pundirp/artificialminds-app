@@ -118,10 +118,10 @@ final class SearchTests: FingerCase {
         tap(app.buttons["Clear"].firstMatch, "Clear")
         goes(none, "the line that nothing was found, after Clear")
         XCTAssertFalse(app.buttons["Clear"].exists, "nothing to clear")
-        // A row is lower than a finger needs, and takes the touch a little over it as well.
         let story = app.buttons.matching(identifier: "search-section").firstMatch
-        tapOver(story, up: story.frame.height / 2 + 2, "the space over '\(story.label)'")
-        goes(field, "Search, after a tap just over a row")
+        XCTAssertGreaterThanOrEqual(story.frame.height, 44, "a row has a finger's height")
+        tap(story, "'\(story.label)'")
+        goes(field, "Search, after a tap on a row")
     }
 
     /// At the largest text every word of the results is whole and has its room.
@@ -137,8 +137,8 @@ final class SearchTests: FingerCase {
             settledLook(window, most: 2)
             XCTAssertEqual(layoutFaults().faults, [], "after \(seen.count) rows")
             for e in everything() where ["search-group", "search-section", "search-row"].contains(e.id) && seen.insert(e.id + e.label).inserted {
-                let card = e.id == "search-group"
-                let font = Self.large(card ? 17 : 16), room = e.frame.width - (card ? 18 : e.id == "search-row" ? 20 : 10)
+                let card = e.id == "search-group", line = e.id == "search-row"
+                let font = Self.large(line ? 15 : 17, line ? .subheadline : .body), room = e.frame.width - (card ? 16 : 0)
                 let widest = e.label.split(separator: " ").map { ($0 as NSString).size(withAttributes: [.font: font]).width }.max() ?? 0
                 let high = (e.label as NSString).boundingRect(with: CGSize(width: room, height: 9_000), options: .usesLineFragmentOrigin, attributes: [.font: font], context: nil).height
                 XCTAssertLessThanOrEqual(widest, room, "a word of '\(e.label.prefix(40))' is wider than its row")
@@ -150,8 +150,8 @@ final class SearchTests: FingerCase {
         XCTAssertGreaterThan(seen.count, 6, "enough rows")
     }
 
-    private static func large(_ size: CGFloat) -> UIFont {
-        UIFontMetrics(forTextStyle: .body).scaledFont(for: UIFont(name: "Iowan Old Style", size: size) ?? .systemFont(ofSize: size),
+    private static func large(_ size: CGFloat, _ style: UIFont.TextStyle) -> UIFont {
+        UIFontMetrics(forTextStyle: style).scaledFont(for: UIFont(name: "Iowan Old Style", size: size) ?? .systemFont(ofSize: size),
                                                       compatibleWith: UITraitCollection(preferredContentSizeCategory: .accessibilityExtraExtraExtraLarge))
     }
 
@@ -168,7 +168,7 @@ final class SearchTests: FingerCase {
     private func standsInItsBox(_ field: XCUIElement) {
         for (edge, side) in [(CGRectEdge.minYEdge, "over"), (.maxYEdge, "under")] {
             until("a line in ink \(side) the search field", within: 3) {
-                share(of: atRest(field).insetBy(dx: 0, dy: -2).divided(atDistance: 4, from: edge).slice) { r, _, _ in r < 60 } > 0.2
+                share(of: atRest(field).insetBy(dx: 0, dy: -2).divided(atDistance: 4, from: edge).slice) { r, _, _ in r < 60 } > 0.15
             }
         }
     }
@@ -185,7 +185,7 @@ final class SearchTests: FingerCase {
         XCTAssertGreaterThan(c.minY, total.frame.maxY - 1, "the first article stands under the count")
         let says = card.value as? String ?? ""
         XCTAssertNotNil(Int(says), "the card has the article's number and nothing else: '\(says)'")
-        let pink = share(of: c.insetBy(dx: 9, dy: 9).divided(atDistance: 80, from: .minXEdge).slice) { r, g, b in r > 249 && (241...249).contains(g) && (239...247).contains(b) }
+        let pink = share(of: c.insetBy(dx: 9, dy: 9).divided(atDistance: 70, from: .minXEdge).slice) { r, g, b in r > 249 && (241...249).contains(g) && (239...247).contains(b) }
         XCTAssertGreaterThan(pink, 0.2, "the card has its picture on the pale pink ground")
         XCTAssertNotEqual(chapter.value as? String ?? "", "", "the chapter '\(chapter.label)' has its number")
         XCTAssertGreaterThan(chapter.frame.midY, c.maxY, "and stands under the card")

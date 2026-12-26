@@ -48,33 +48,30 @@ struct SearchContent: View {
     @State private var fieldFocused = false
     @State private var lens = LensGlance()
     @State private var glances = 0
-    @ScaledMetric(relativeTo: .body) private var fieldHeight: CGFloat = 46
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .body) private var fieldHeight: CGFloat = 42
 
     var body: some View {
         let status = model.search == nil && query.count >= 2 ? SearchStatus.loading : results.status
         let items = self.items
         NavigationStack {
-            VStack(spacing: 0) {
-            header
             VStack(alignment: .leading, spacing: 0) {
-                // The field and its note on paper, over the list: results pass cleanly under them, and no cut line of a
-                // result shows above the field (blind A21).
+                // The field, its note and the count on paper, over the list: results pass cleanly under them, and no cut line
+                // of a result shows above the field (blind A21).
                 VStack(alignment: .leading, spacing: 0) {
-                    field
+                    header
                     let note = SearchWords.note(status), count = SearchWords.count(status)
                     if !note.isEmpty {
-                        Text(note).searchType(.text).foregroundStyle(Theme.ink)      // wraps whole at large sizes (A29)
-                            .padding(.top, 12)
+                        Text(note).sheetType(.small).foregroundStyle(Theme.grey)      // wraps whole at large sizes (A29)
+                            .padding(.top, 8)
+                            .padding(.leading, typeSize.isAccessibilitySize ? 0 : SheetGrid.mark + SheetGrid.gap)
                             .accessibilityAddTraits(.updatesFrequently)
                     }
                     if !count.isEmpty {
-                        SearchCount(text: count)
-                            .padding(.top, note.isEmpty ? 12 : 4)
-                            .accessibilityAddTraits(.updatesFrequently)
+                        SheetLabel(text: count).padding(.top, 8).accessibilityAddTraits(.updatesFrequently)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.bottom, 4)
                 // At the largest sizes the field, its count and its note stop growing at the first accessibility size, so
                 // with the keyboard up the results still begin above it on a small phone (hunt ui-matrix-5: at AX5 on
                 // the SE the first result began at y 809 in a 667-point window). The results keep the reader's size.
@@ -86,7 +83,7 @@ struct SearchContent: View {
                     LazyVStack(alignment: .leading, spacing: 0) {
                         ForEach(items) { row($0) }
                     }
-                    .padding(.top, results.groups.isEmpty ? 12 : 10)       // 16 under the field, 14 under the count
+                    .padding(.top, 8)
                     .padding(.bottom, 44)
                     .watchesDrags(drag)
                 }
@@ -95,10 +92,9 @@ struct SearchContent: View {
                 .clipped()
             }
             // A readable measure on a wide screen (blind A23: 150 characters a line on a phone on its side).
-            .frame(maxWidth: 720)
-            .padding(.horizontal, Layout.side)
+            .frame(maxWidth: SheetGrid.width)
+            .padding(.horizontal, SheetGrid.margin)
             .frame(maxWidth: .infinity)
-            }
             .background(Theme.paper)
             .roomForKeyboard()
             // Position and expanded groups belong to this query. Keep both on Back,
@@ -163,32 +159,16 @@ struct SearchContent: View {
     /// What was found is said once for each of these.
     private struct SpokenFor: Equatable { var query: String, submitted: Bool, ready: Bool }
 
-    /// The title and the cross of Contents, over the list and never on it: on the folded Duo the system's bar slid away as the results
+    /// The field and the way out, over the list and never on it: on the folded Duo the system's bar slid away as the results
     /// scrolled, and the way out with it (Duet's walk, item 14).
     private var header: some View {
-        ZStack {
-            Text(Words.search).font(OutlineType.section.font).accessibilityAddTraits(.isHeader)
-            HStack {
-                Spacer()
-                Button { dismiss() } label: {
-                    InkIcon("am-close", size: 20)
-                        .frame(width: 36, height: 36)
-                        .background(Circle().fill(Theme.tint))
-                        .frame(width: 44, height: 44)      // a 44-point target round the 36-point circle
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
+        HStack(spacing: 8) {
+            field
+            SheetClose(label: Words.closeSearch) { dismiss() }
                 .keyboardShortcut(.cancelAction)                  // Escape closes search (B-19)
-                .accessibilityLabel(Words.closeSearch)
-            }
-            .padding(.trailing, -4)      // the circle ends where the field does
         }
-        .foregroundStyle(Theme.ink)
-        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the tab screens' titles (review S-24)
-        .frame(minHeight: 52)
-        .frame(maxWidth: 720)
-        .padding(.horizontal, CGFloat(Layout.side))
-        .frame(maxWidth: .infinity)
+        .frame(minHeight: SheetGrid.header)
+        .padding(.top, 6)
     }
 
     /// The whole site map, or the same rows with only those that match. A word the site does not have leaves the whole
@@ -199,10 +179,11 @@ struct SearchContent: View {
         return results.groups.isEmpty ? OutlineLayout.map(outline) : OutlineLayout.matches(outline, results, expanded: expanded)
     }
 
-    /// The field: a box with an ink border, the lens at its left, and Clear at its right while it holds words.
+    /// The field: a box with an ink border, the lens in the mark's column, the words on the text's edge, and Clear at the
+    /// right while it holds words.
     private var field: some View {
-        HStack(spacing: 8) {
-            LensIcon(size: 24, plays: glances)
+        HStack(spacing: SheetGrid.gap) {
+            LensIcon(size: 20, plays: glances).frame(width: SheetGrid.mark)
             // The app's own UIKit field: SwiftUI's TextField cannot turn off the keyboard's shortcuts bar, whose
             // AutoFill chip showed under the empty field on the iPad (blind B-26). Return runs the full search and puts
             // the keyboard away, so the results have the screen (B-24, a phone or an iPad on its side).
@@ -216,27 +197,26 @@ struct SearchContent: View {
             // A UIKit view takes all the height it is offered: the field is one line high, growing with the text size
             // (fix-shell run 1: the grey box stood 120 points tall on the Duo), up to the header's cap (body: 28 points
             // at accessibility1 against 17 at the standard size).
-            .frame(height: max(46, min(fieldHeight, 46 * 28 / 17)))
+            .frame(height: max(42, min(fieldHeight, 42 * 28 / 17)))
             if !query.isEmpty {
                 Button { query = ""; fieldFocused = true } label: {
-                    Text(SearchWords.clear).searchType(.label).foregroundStyle(Theme.grey)
+                    SheetLabel(text: SearchWords.clear)
                         .fixedSize()
-                        .padding(.horizontal, 8)
+                        .padding(.horizontal, 12)
                         .frame(minWidth: 44, minHeight: 44)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
             }
         }
-        .padding(.leading, 12)
-        .padding(.trailing, query.isEmpty ? 12 : 4)
-        .frame(minHeight: 48)
-        .background(RoundedRectangle(cornerRadius: 12).fill(Theme.paper))
-        .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Theme.ink, lineWidth: 1.5).allowsHitTesting(false))
+        .padding(.trailing, query.isEmpty ? 12 : 0)
+        .frame(minHeight: 44)
+        .background(RoundedRectangle(cornerRadius: 8).fill(Theme.paper))
+        .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Theme.ink, lineWidth: 1).allowsHitTesting(false))
     }
 
     private func row(_ item: OutlineItem) -> some View {
-        SearchItemRow(item: item, found: !results.groups.isEmpty) { drag.tap { choose(item) } }
+        SearchItemRow(item: item) { drag.tap { choose(item) } }
             .accessibilityIdentifier(Self.names[item.kind] ?? "")
     }
 
