@@ -5,7 +5,7 @@ set +e
 SIM="$(cat .vs/sim.txt)"; W="$PWD"; END=$(( T0 + 25 * 60 )); worst=0; ID=org.artificial-minds.app
 APP=DerivedData/Build/Products/Debug-iphonesimulator/ArtificialMinds.app
 BASIC="-uiTesting -uiTestingFreshFolder -uiTestingForgetPlace -introDismissed YES"
-if [ "$1" = pictures ]; then
+if [ "$1" = pictures ] || [ "$1" = stills ]; then
   mkdir -p .vs/empty vs-out/stills
   python3 -c 'import http.server,functools,sys
 class H(http.server.SimpleHTTPRequestHandler):
@@ -26,7 +26,7 @@ s=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(H,directory=
     kill -INT $REC; wait $REC; xcrun simctl terminate "$SIM" $ID > /dev/null
   done
   echo "VS stills $(ls vs-out/stills | wc -l | tr -d ' ')"
-  for round in 1 2 3; do for which in old new; do
+  [ "$1" = stills ] || for round in 1 2; do for which in old new; do
     [ "$(date +%s)" -lt "$END" ] || break
     at="$APP"; [ $which = new ] || at="old/$APP"
     xcrun simctl install "$SIM" "$at" > /dev/null; sleep 2
