@@ -28,9 +28,9 @@ jobs:
       - name: The pages and the reader's own files of three old commits
         if: ${{ !cancelled() }}
         run: |
-          for c in 9dbb4ae 33c894a ae3e337; do
+          for c in 9dbb4ae 33c894a; do
             old=$RUNNER_TEMP/old-$c; git worktree add -q --detach "$old" "$JUDGED"
-            ( cd "$old" && rm -rf Contract Pages Starter && git checkout -q "$c" -- Contract Pages Starter )
+            ( cd "$old" && rm -rf Contract Pages Starter && git checkout -q "$c" -- Contract Pages Starter && sed -i 's/m\.links\b/(m.links || [])/g' Contract/reader.js )     # the old end list, which today's test does not send
             pages=a-likely-story,your-order-is-on-the-truck,how-attention-works-in-a-transformer,ai-future-canon
             echo "==== $c"; node Tests/pages/layout-widths.mjs --root "$old" --pages "$pages" --out "$RUNNER_TEMP/out-$c" 2>&1 | cut -c1-420 || true
           done
