@@ -297,6 +297,11 @@ final class SearchTests: FingerCase {
         searchAgain(for: "free to use under cc by")
         appears(app.staticTexts["Nothing has all these words. These results have the most of them."].firstMatch, "the line that no page has all the words")
         XCTAssertFalse(found("search-row", "free to use under CC BY").exists, "the words of the website's own footer are no result")
+        searchAgain(for: "curator")
+        appears(found("search-row", "human curation"), "a sentence with a word near to it")
+        XCTAssertFalse(found("search-row", "curator").exists, "the names over the Gallery's introduction are no result")
+        searchAgain(for: "404")
+        appears(app.staticTexts[Self.nothingFound].firstMatch, "the website's error page is no result")
     }
 
     // MARK: From one word to the next
