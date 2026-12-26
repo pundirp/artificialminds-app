@@ -1,0 +1,6 @@
+# twelfth round
+se-fix | mac | new | iPhone SE (3rd generation) | SheetsTests/testTheFiveSheetsShareTheirEdges LargestTextTests/testLinkCopiedHasItsOwnRoomAtTheLargestText MenuTests/testTheFirstViewHoldsFullRowsAndLoadMoreShowsTheRest PanelsTests/testTypingShrinksTheSameRows PanelsTests/testContentsOfTheTwelveNetworks SearchTests/testTheSiteMapStandsBeforeTypingAndWhenNothingIsFound MatchSiteTests/test1PanelAtTheLargestText
+ipad-fix | mac | new | iPad Pro 13-inch (M5) | SheetsTests/testTheFiveSheetsShareTheirEdges LargestTextTests/testLinkCopiedHasItsOwnRoomAtTheLargestText MenuTests/testTheFirstViewHoldsFullRowsAndLoadMoreShowsTheRest PanelsTests/testTypingShrinksTheSameRows PanelsTests/testContentsOfTheTwelveNetworks SearchTests/testTheSiteMapStandsBeforeTypingAndWhenNothingIsFound MatchSiteTests/test1PanelAtTheLargestText
+se-keep | mac | miss | iPhone SE (3rd generation) | ProbeTests/testKeepUnfinishedLarge ProbeTests/testLinkCopiedPictures
+pro-pics | mac | new | iPhone 17 Pro | ProbeTests/testFiveSheets ProbeTests/testSettingsOnline
+ipad-pics | mac | new | iPad Pro 13-inch (M5) | ProbeTests/testFiveSheets ProbeTests/testSettingsOnline ProbeTests/testLinkCopiedPictures
