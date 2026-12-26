@@ -80,10 +80,10 @@ final class LargestTextTests: FingerCase {
         let row = bring(copy, "Copy link", in: panel.frame.intersection(window))     // after the tap the button's frame takes in the words beside it
         tap(copy, "Copy link")
         // Both places from one look at the screen: the words go after four seconds.
-        var all: [Seen] = []
-        until("the row says 'Link copied' after a tap", within: 3) { all = everything(); return all.contains { $0.label == "Link copied" } }
-        guard let words = all.first(where: { $0.type == .staticText && $0.label == "Link copied" })?.frame, let next = all.first(where: { $0.type == .button && $0.label == "Email" })?.frame
-        else { return XCTFail("Link copied and the row under it are not both on the screen") }
+        var now: [Seen] = []
+        func place(_ label: String, _ type: XCUIElement.ElementType) -> CGRect? { now.first { $0.type == type && $0.label == label }?.frame }
+        until("the row says 'Link copied' after a tap", within: 3) { now = everything(); return place("Link copied", .staticText) != nil }
+        guard let words = place("Link copied", .staticText), let next = place("Email", .button) else { return XCTFail("Link copied and the row under it are not both on the screen") }
         say("Link copied \(words), Copy link \(row), the next row \(next)")
         XCTAssertLessThan(words.intersection(row).height, 1, "Link copied lies over Copy link")
         XCTAssertLessThan(words.intersection(next).height, 1, "Link copied lies over the row under it")
