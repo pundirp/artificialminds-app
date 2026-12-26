@@ -185,7 +185,7 @@ final class SettingsTests: FingerCase {
                 until("VoiceOver after \(way) says \(name), \(says); it has '\(seen.label)'", within: 4) { seen.label == "\(name), \(says)" }
             }
             let stops = any("adjust-all").label.split(separator: "\n").map(String.init)
-            XCTAssertEqual(stops.filter { $0.contains("Text size") || $0.contains("Large") || $0 == "A" || $0.contains("pictures offline") || $0.contains("44") }, [size, keep],
+            XCTAssertEqual(stops.filter { $0.contains("Text size") || $0.contains("Large") || $0 == "A" || $0.contains("pictures offline") || $0.contains("44\u{00A0}MB") }, [size, keep],
                            "VoiceOver stops at the slider once and at the switch once")
             XCTAssertFalse(stops.contains { $0.contains("machinery") }, "the words of the preview are not read out")
         }

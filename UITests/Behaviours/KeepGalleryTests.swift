@@ -158,6 +158,7 @@ final class KeepGalleryTests: FingerCase {
     private func looks(_ state: String, _ when: String, in list: CGRect, file: StaticString = #filePath, line: UInt = #line) {
         settledLook(list, most: 1.5)
         let f = atRest(row)
+        settledLook(f.divided(atDistance: 60, from: .maxXEdge).slice, most: 2)      // the knob, too small to count in the whole list
         XCTAssertEqual(row.label, Self.label, when, file: file, line: line)
         XCTAssertEqual(row.value as? String, state + ", " + Self.size, when, file: file, line: line)
         XCTAssertEqual(f.height, 70, accuracy: 1.5, "\(when): one line for the label and one for the size", file: file, line: line)
