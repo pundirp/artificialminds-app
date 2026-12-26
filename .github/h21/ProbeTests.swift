@@ -20,7 +20,7 @@ final class ProbeTests: FingerCase {
         tap(app.buttons["Clear"].firstMatch, "Clear")
         typeWords("xylophone", into: field, "field"); sleep(1); shot("3-none-keys")
         pressSearchKey(); goes(app.keyboards.firstMatch, "keys"); shot("3-none")
-        tap(app.buttons["Done"].firstMatch, "Close")
+        tap(app.buttons["Close"].firstMatch, "Close")
         openMenu(); let map = app.buttons["menu-map"].firstMatch; tap(map, "map"); sleep(1); shot("5-menu-map")
     }
     func testFiveSheets() {
@@ -39,11 +39,18 @@ final class ProbeTests: FingerCase {
         tap(field, "field"); appears(app.keyboards.firstMatch, "keys"); shot("field-search-typed")
         tap(app.buttons["Clear"].firstMatch, "Clear"); sleep(1); shot("field-search-focused")
         pressSearchKey(); goes(app.keyboards.firstMatch, "keys"); shot("field-search-rest")
-        tap(inFront(buttons("Done")), "Done"); sleep(1)
+        tap(inFront(buttons("Close")), "Done"); sleep(1)
         openMenu(); shot("field-menu-rest")
         let menu = app.textFields["menu-field"].firstMatch
         tap(menu, "field"); appears(app.keyboards.firstMatch, "keys"); shot("field-menu-focused")
         typeWords("law", into: menu, "field"); sleep(1); shot("field-menu-typed")
+    }
+    /// Settings with a connection, to the test server on this machine.
+    func testSettingsOnline() {
+        launch(.fresh, ["-uiTestingSiteAt", ProcessInfo.processInfo.environment["AM_KEEP_PORT"] ?? "1"])
+        openSettings(); sleep(3); shot("five-5-settings-online")
+        let keep = app.buttons["Keep"].firstMatch
+        bring(keep, "Keep", in: settingsList); shot("settings-keep-online")
     }
     func testPicturesLarge() {
         for size in ["XXXL", "AccessibilityXXXL"] {
