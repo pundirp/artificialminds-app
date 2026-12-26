@@ -12,7 +12,7 @@ final class SettingsReturnTests: XCTestCase {
         let settings = app.buttons["Settings"].firstMatch
         XCTAssertTrue(settings.waitForExistence(timeout: 8))
         settings.tap()
-        XCTAssertTrue(app.buttons["Done"].firstMatch.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["Close"].firstMatch.waitForExistence(timeout: 8))
     }
 
     private func roundTrip(_ title: String, category: String, step: String) {
@@ -40,7 +40,7 @@ final class SettingsReturnTests: XCTestCase {
             let back = app.readerLogo
             XCTAssertTrue(back.wait(for: \.isHittable, toEqual: true, timeout: 12))
             app.readerSwipeBack()
-            XCTAssertTrue(app.buttons["Done"].firstMatch.waitForExistence(timeout: 8))
+            XCTAssertTrue(app.buttons["Close"].firstMatch.waitForExistence(timeout: 8))
             let returnedLink = app.buttons.matching(match).firstMatch
             let visible = returnedLink.wait(for: \.isHittable, toEqual: true, timeout: 5)
             let shot = XCTAttachment(screenshot: app.screenshot())
@@ -64,7 +64,7 @@ final class SettingsReturnTests: XCTestCase {
             }
             XCTAssertTrue(top.wait(for: \.isHittable, toEqual: true, timeout: 5))
         }
-        app.buttons["Done"].firstMatch.tap()
+        app.buttons["Close"].firstMatch.tap()
         openSettings()
         XCTAssertTrue(top.wait(for: \.isHittable, toEqual: true, timeout: 5))
     }

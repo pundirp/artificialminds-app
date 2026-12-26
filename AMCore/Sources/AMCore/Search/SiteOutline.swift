@@ -126,6 +126,7 @@ public struct SiteOutline: Sendable, Equatable {
 /// One line of the list in Search. The list is the whole site map, or the same rows with only those that match and the
 /// matching sentences under them.
 public struct OutlineItem: Sendable, Equatable, Identifiable {
+    /// `rule`: what parts two articles, a space since 25 December 2026.
     public enum Kind: Sendable, Equatable { case rule, article, label, section, sentence, more }
     public var id: String
     public var kind: Kind
@@ -133,9 +134,12 @@ public struct OutlineItem: Sendable, Equatable, Identifiable {
     public var number = ""
     public var text = ""
     public var spans: [MatchSpan] = []
+    /// One of article 11's twelve networks, or a sentence under one.
     public var nested = false
-    /// A sentence straight under its section or its article: it stands close to it.
-    public var close = false
+    /// The first section of its group: no line parts it from what stands over it.
+    public var first = false
+    /// The line straight under an article's card.
+    public var underCard = false
     /// Where an article or a section leads.
     public var url: URL? = nil
     /// The row is the gallery's story, which opens the gallery at its introduction.
@@ -158,6 +162,20 @@ public enum OutlineLayout {
                 let rows = a.rows.filter { $0.part == part }
                 if !rows.isEmpty { out.append(label(part, a.id, [])) }
                 out += rows.map { section($0, a.id, []) }
+            }
+        }
+        return placed(out)
+    }
+
+    /// Each line with what it needs to know of those over it.
+    private static func placed(_ items: [OutlineItem]) -> [OutlineItem] {
+        var out = items, open = false
+        for i in out.indices {
+            out[i].underCard = i > 0 && out[i - 1].kind == .article
+            switch out[i].kind {
+            case .article, .label: open = false
+            case .section: out[i].first = !open; open = true
+            default: break
             }
         }
         return out
@@ -196,7 +214,7 @@ public enum OutlineLayout {
         }
         var out: [OutlineItem] = []
         for id in order { if let f = found[id] { draw(f, all: expanded.contains(id), &out) } }
-        return out
+        return placed(out)
     }
 
     private static func lay(_ g: SearchGroup, on row: String?, _ f: inout Found) {
@@ -253,11 +271,11 @@ public enum OutlineLayout {
                 return x.order < y.order
             }.prefix(best))
         }
-        func lines(_ row: String?, nested: Bool = false, close: Bool = true) -> [OutlineItem] {
-            shown.filter { $0.row == row }.sorted { $0.hit.line.place < $1.hit.line.place }.enumerated().map { i, s in
+        func lines(_ row: String?, nested: Bool = false) -> [OutlineItem] {
+            shown.filter { $0.row == row }.sorted { $0.hit.line.place < $1.hit.line.place }.map { s in
                 let cut = SearchLayout.snippet(s.hit.line.text, s.hit.spans)
                 return OutlineItem(id: "\(a.id)|\(s.page.id)|\(s.hit.line.place)", kind: .sentence, articleID: a.id, text: cut.text,
-                                   spans: cut.spans, nested: nested, close: close && i == 0, page: s.page, line: s.hit.line)
+                                   spans: cut.spans, nested: nested, page: s.page, line: s.hit.line)
             }
         }
         begin(a, f.titleSpans, &out)
@@ -276,9 +294,12 @@ public enum OutlineLayout {
             }
             rows = rows.filter { visible.contains($0.id) }
             if part == .experiments { rows = rows.filter(named) + rows.filter { !named($0) } }
-            let intro = part == .appendix ? lines(appendixIntro, close: false) : []
+            let intro = part == .appendix ? lines(appendixIntro) : []
             if rows.isEmpty && intro.isEmpty && !wholePart { continue }
-            out.append(label(part, a.id, wholePart ? f.appendix! : []))
+            // Chapters stand under their card with no word over them, unless another group stands there already.
+            if part != .chapters || out.last(where: { $0.kind == .label || $0.kind == .article })?.kind == .label {
+                out.append(label(part, a.id, wholePart ? f.appendix! : []))
+            }
             out += intro
             for r in rows {
                 out.append(section(r, a.id, f.rows[r.id] ?? []))

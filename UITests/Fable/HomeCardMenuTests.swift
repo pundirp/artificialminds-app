@@ -215,8 +215,8 @@ final class HomeCardMenuTests: XCTestCase {
             XCTAssertEqual(f.minY, first.minY, accuracy: 1, "card \(k + 1): \(columns) in a row")
             XCTAssertEqual(f.height, first.height, accuracy: 1, "card \(k + 1): as tall as its row")
             XCTAssertEqual(f.width, frames[0].width, accuracy: 1)
-            if k % columns > 0 { XCTAssertEqual(f.minX - frames[k - 1].maxX, isPad ? 15.75 : 12, accuracy: 1, "the website's gap") }
-            else if k > 0 { XCTAssertEqual(f.minY - frames[k - columns].maxY, isPad ? 15.75 : 12, accuracy: 1, "the website's gap") }
+            if k % columns > 0 { XCTAssertEqual(f.minX - frames[k - 1].maxX, 12, accuracy: 1, "the cards' gap") }
+            else if k > 0 { XCTAssertEqual(f.minY - frames[k - columns].maxY, 12, accuracy: 1, "the cards' gap") }
         }
         say("cards \(frames[0]), \(frames[1]), last \(frames[11]), window \(app.frame)")
         for k in ids.indices { checkCard(k, selected: false) }
@@ -230,7 +230,7 @@ final class HomeCardMenuTests: XCTestCase {
         settings.tap()
         XCTAssertTrue(any("settings-title").waitForExistence(timeout: 10), "Settings opens")
         shot("settings")
-        app.buttons["Done"].firstMatch.tap()
+        app.buttons["Close"].firstMatch.tap()
         XCTAssertTrue(any("settings-title").waitForNonExistence(timeout: 8))
 
         menu()
@@ -279,13 +279,13 @@ final class HomeCardMenuTests: XCTestCase {
         let card = app.buttons["tile-" + ids[k]].firstMatch, n = k + 1
         app.bringMenuRow(card)
         let f = card.frame, c = Colors(XCUIScreen.main.screenshot(), width: app.frame.width)
-        let side: CGFloat = isPad ? 7 : 5, top: CGFloat = isPad ? 7 : 6.8
+        let side: CGFloat = 8, top: CGFloat = 8
         let picture = CGRect(x: f.minX + side, y: f.minY + top, width: f.width - 2 * side, height: (f.width - 2 * side) / 1.5)
         let words = CGRect(x: f.minX + 2, y: picture.maxY + 2, width: f.width - 4, height: f.maxY - picture.maxY - 4)
         let ground = c.at(picture.minX + 24, picture.minY + 3), edge = c.at(f.minX + 0.4, f.midY)
         let drawn = c.all(picture).filter { $0.max()! < 110 }.count
         let dark = { (p: [Int]) in p.max()! < 110 }
-        let number = CGRect(x: words.minX, y: words.minY, width: side + (isPad ? 21 : 19), height: isPad ? 26 : 24)
+        let number = CGRect(x: words.minX, y: words.minY, width: side + 8, height: 24)
         say("card \(n) \(f): edge \(edge), ground \(ground), \(drawn) dark points in the drawing")
         for (a, b) in zip(edge, [217, 208, 204]) { XCTAssertEqual(a, b, accuracy: 14, "card \(n): the website's border") }
         for (a, b) in zip(ground, [253, 245, 243]) { XCTAssertEqual(a, b, accuracy: 3, "card \(n): pink under the drawing") }
@@ -349,12 +349,12 @@ final class HomeCardMenuTests: XCTestCase {
             menu()
             shot("menu-\(category)")
             let one = app.buttons["tile-1"].firstMatch.frame, two = app.buttons["tile-2a"].firstMatch.frame, list = app.textFields.firstMatch.frame
-            XCTAssertEqual(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tile-'")).count, isPad && category == "XXXL" ? 3 : 4, "\(category): the first view")
+            XCTAssertEqual(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tile-'")).count, isPad && category != "AccessibilityXXXL" ? 3 : 4, "\(category): the first view")
             let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(rawValue: "UICTContentSizeCategory" + category))
-            let rem = isPad ? 17.5 : 17, scale = UIFontMetrics(forTextStyle: .body).scaledValue(for: 100, compatibleWith: traits) / 100
-            let font = UIFont(name: "Iowan Old Style", size: rem * 0.82 * scale)!
+            let large = category.hasPrefix("Accessibility"), scale = UIFontMetrics(forTextStyle: .subheadline).scaledValue(for: 100, compatibleWith: traits) / 100
+            let font = UIFont(name: "Iowan Old Style", size: 15 * scale)!
             let word = ("Transformer" as NSString).size(withAttributes: [.font: font]).width
-            let room = one.width - 2 * (isPad ? 7 : 5.0) - rem * (isPad ? 1.55 : 1.4) * scale
+            let room = one.width - 16 - (large ? 0 : ("12" as NSString).size(withAttributes: [.font: font]).width + 7)      // at the largest sizes the number stands in the line
             say("\(category): card \(one), next \(two), 'Transformer' \(word) in \(room)")
             XCTAssertGreaterThan(room, word, category)
             XCTAssertGreaterThan(list.width, 0)

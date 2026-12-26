@@ -14,7 +14,7 @@ final class OfflineSettingsTargetTests: XCTestCase {
         }
         tap(app.buttons["Latest"].firstMatch, timeout: 40)
         tap(app.buttons["Keep for offline"].firstMatch)
-        let done = app.buttons["Done"].firstMatch
+        let done = app.buttons["Close"].firstMatch
         XCTAssertTrue(done.waitForExistence(timeout: 8))
         let heading = app.staticTexts["settings-offline"].firstMatch
         let visible = heading.wait(for: \.isHittable, toEqual: true, timeout: 5)

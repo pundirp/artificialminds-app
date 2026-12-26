@@ -10,25 +10,34 @@ enum SiteCard {
     static let corner: CGFloat = 13
     static let tileCorner: CGFloat = 8
 
-    /// The drawing the website's cards use for a piece: the menu's drawing (img/menu/p<id>.webp) for an essay, the
-    /// carved "-card" copy of the sketch for an experiment.
+    /// The drawing the website's cards use for a piece: the one of its menu, with its white parts filled in, for an article
+    /// and everywhere, and the carved "-card" copy of the sketch for an experiment.
     static func drawing(for p: Piece) -> URL? {
         switch p.kind {
         case .experiment:
             guard let u = p.card?.url, u.pathExtension == "webp" else { return p.card?.url }
             return URL(string: u.absoluteString.replacingOccurrences(of: ".webp", with: "-card.webp"))
         default:
-            return URL(string: "https://artificial-minds.org/img/menu/p\(p.id).webp")
+            return URL(string: "https://artificial-minds.org/img/" + (filled[p.id].map { "carved/\($0)-carved.webp" } ?? "menu/p\(p.id).webp"))
         }
     }
+
+    private static let filled = [
+        "1": "01-stillpoint-knot-trimmed-700", "2a": "10-feel-search-me-g20-700", "2b": "hero-cutter-white-trimmed-740",
+        "3": "24-toddler-boy-and-robot-700", "4": "11-writing-ink-hands-700", "5": "14-mind-brain-ink-700",
+        "6a": "16-aldous-finch-manor-700", "6b": "f3d0c8c8af4f9039", "7": "17-canon-reader-trimmed-700",
+        "8": "25-truck-drawing-700", "9": "26-folding-arm-shirt-700", "10": "27-lora-camera-700",
+    ]
 }
 
 extension View {
-    func siteCard(here: Bool = false) -> some View {
+    /// The look of a card, which takes a finger anywhere in it.
+    func siteCard() -> some View { siteCardLook().contentShape(RoundedRectangle(cornerRadius: SiteCard.corner)) }
+
+    /// The look alone, for a card that holds things to touch, such as the search field.
+    func siteCardLook() -> some View {
         self
             .background(RoundedRectangle(cornerRadius: SiteCard.corner).fill(Color.white))
-            .overlay(RoundedRectangle(cornerRadius: SiteCard.corner)
-                .strokeBorder(here ? Color(hex: 0x8F8380) : SiteCard.border, lineWidth: here ? 1.5 : 1))
-            .contentShape(RoundedRectangle(cornerRadius: SiteCard.corner))
+            .overlay(RoundedRectangle(cornerRadius: SiteCard.corner).strokeBorder(SiteCard.border, lineWidth: 1).allowsHitTesting(false))
     }
 }

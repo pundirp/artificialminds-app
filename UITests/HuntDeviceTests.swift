@@ -296,7 +296,7 @@ final class HuntDeviceTests: XCTestCase {
         // Settings.
         app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
-        let done = app.buttons["Done"].firstMatch
+        let done = app.buttons["Close"].firstMatch
         check(done.waitForExistence(timeout: 8) && done.isHittable, "Settings: Done is hittable")
         shot("02-settings")
         let keep = app.buttons.matching(NSPredicate(format: "label IN {'Keep', 'Remove', 'Stop'}")).firstMatch
@@ -307,7 +307,7 @@ final class HuntDeviceTests: XCTestCase {
         if !done.isHittable { for _ in 0..<8 where !done.isHittable { app.swipeDown(velocity: .slow) } }
         if done.exists && done.isHittable { done.tap() } else { fail("Settings: Done no longer hittable after scrolling") }
         sleep(2)
-        check(!app.buttons["Done"].firstMatch.exists, "Settings closes with Done")
+        check(!app.buttons["Close"].firstMatch.exists, "Settings closes with Done")
 
         // Search.
         app.buttons["Search"].firstMatch.tap()
@@ -331,7 +331,7 @@ final class HuntDeviceTests: XCTestCase {
             say("search: first result hittable \(row.exists && row.isHittable) after \(swipes) swipes, frame \(row.exists ? "\(row.frame)" : "-")")
             check(row.exists && row.isHittable, "Search: the first result can be reached with the keyboard away")
         }
-        let sDone = app.buttons["Done"].firstMatch
+        let sDone = app.buttons["Close"].firstMatch
         check(sDone.exists && sDone.isHittable, "Search: Done is hittable with the keyboard up")
         if sDone.exists && sDone.isHittable { sDone.tap() } else { app.swipeDown(velocity: .fast) }
         sleep(2)
@@ -700,7 +700,7 @@ final class HuntDeviceTests: XCTestCase {
         app.buttons["Settings"].firstMatch.tap()
         sleep(3)
         keyboard("Settings")
-        let done = app.buttons["Done"].firstMatch
+        let done = app.buttons["Close"].firstMatch
         if done.exists && done.isHittable { done.tap() }
         sleep(2)
         tab("Latest").tap()

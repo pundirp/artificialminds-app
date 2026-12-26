@@ -295,7 +295,7 @@ final class ShellRetestTests: XCTestCase {
         sleep(2)
         app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
-        let done = app.buttons["Done"].firstMatch
+        let done = app.buttons["Close"].firstMatch
         XCTAssertTrue(done.waitForExistence(timeout: 5))
         sleep(2)
         app.typeKey("a", modifierFlags: [])
@@ -313,7 +313,7 @@ final class ShellRetestTests: XCTestCase {
         sleep(2)
         let searchClosed = !field.exists
         shot("K-2-search-after-escape")
-        if field.exists { app.buttons["Done"].firstMatch.tap(); sleep(2) }
+        if field.exists { app.buttons["Close"].firstMatch.tap(); sleep(2) }
         note("K-escape", "Settings closed by Escape: \(settingsClosed)\nsearch closed by Escape: \(searchClosed)\ntrace:\n"
              + traceLines("key").joined(separator: "\n"))
         if traceLines("key arrived: code 41").count > 0 { XCTAssertTrue(settingsClosed, "Escape arrived, so it closes Settings") }
@@ -451,6 +451,6 @@ final class ShellRetestTests: XCTestCase {
         app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap(); sleep(3); audit("AU-settings")
         shot("AU-settings")
-        if app.buttons["Done"].firstMatch.exists { app.buttons["Done"].firstMatch.tap(); sleep(2) }
+        if app.buttons["Close"].firstMatch.exists { app.buttons["Close"].firstMatch.tap(); sleep(2) }
     }
 }

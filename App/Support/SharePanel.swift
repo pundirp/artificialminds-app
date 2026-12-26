@@ -50,9 +50,10 @@ enum ShareChoice: String, CaseIterable {
     }
 }
 
-/// A page as the website's share panel shows it: the panel's title, and on the card the drawing and the page's name.
+/// A page as the share panel shows it: the panel's title, and on the card the drawing, an article's number and the page's name.
 struct SharedPage {
     var heading: String
+    var number = ""
     var title: String
     var drawing: URL?
     var fallback: URL?
@@ -66,6 +67,7 @@ struct SharedPage {
         title = Self.title(of: piece) ?? model.coverPlan.title(for: url) ?? Words.appName
         if let piece {
             drawing = SiteCard.drawing(for: piece)
+            number = model.index.map { SiteOutline.number(of: piece, in: $0) } ?? ""
             fallback = piece.card?.url
             if piece.kind != .experiment { line = piece.card?.line ?? "" }
         } else {
@@ -85,50 +87,6 @@ struct SharedPage {
     /// The name on the website's share card. It is the piece's own, but for one: the site writes article 12's with a stop.
     static func title(of piece: Piece?) -> String? {
         piece?.url.path == "/lora-fine-tuning/same-camera-new-lens.html" ? "Same Camera, New Lens. LoRA Fine-Tuning" : piece?.title
-    }
-}
-
-/// The card at the top of the website's share panel, and of Contents: a rounded border, the drawing on the pink tile,
-/// the name in italics and the site's address in grey. The website's `.sp-what`, in its own measures: `rem` is the
-/// website's letter size there, 17 points on a phone and 19 on a wide screen.
-struct SharedPageCard: View {
-    @Environment(\.dynamicTypeSize) private var size
-    var title: String
-    var drawing: URL?
-    var fallback: URL?
-    var rem: CGFloat = 17
-    @State private var width: CGFloat = 341
-
-    var body: some View {
-        // At the accessibility sizes the words have the card's width, under the drawing.
-        let layout = size.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0.5 * rem))
-            : AnyLayout(HStackLayout(alignment: .center, spacing: 0.9 * rem))
-        // In the iPad's Contents column the tile gives the words a little of its room.
-        let tile = min(6.4 * rem, width * 0.36), k = tile / (6.4 * rem)
-        layout {
-            if drawing != nil {
-                StoredImage(url: drawing, tint: .clear, contentMode: .fit, alt: "", fallback: fallback)
-                    .frame(width: 5.4 * rem * k, height: 4.4 * rem * k)
-                    .frame(width: tile, height: 5.2 * rem * k)
-                    .background(RoundedRectangle(cornerRadius: SiteCard.tileCorner).fill(SiteCard.tile))
-                    .accessibilityHidden(true)
-            }
-            VStack(alignment: .leading, spacing: 0.25 * rem) {
-                Text(verbatim: title)
-                    .font(Theme.serif(0.92 * rem).italic()).foregroundStyle(Theme.ink)
-                Text(verbatim: ContentIndex.siteHost)
-                    .font(Theme.serif(0.82 * rem)).foregroundStyle(Theme.grey)
-            }
-            .multilineTextAlignment(.leading)
-            .fixedSize(horizontal: false, vertical: true)
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .padding(0.4 * rem + 1)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .siteCard()
-        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(title)).accessibilityValue(Text(verbatim: ContentIndex.siteHost))
     }
 }
 
@@ -216,16 +174,15 @@ private struct SharePanelView: View {
             let safe = g.safeAreaInsets
             let w = g.size.width + safe.leading + safe.trailing, h = g.size.height + safe.top + safe.bottom
             let sheet = w <= 760
-            let rem: CGFloat = sheet ? 17 : 19
             let box = sheet ? CGRect(x: 0, y: h - min(height, h * 0.88), width: w, height: min(height, h * 0.88))
-                : place(width: w, height: h, safe: safe, rem: rem)
+                : place(width: w, height: h, safe: safe)
             ZStack(alignment: .topLeading) {
                 // A tap outside closes the panel and reaches nothing under it.
                 Theme.ink.opacity(sheet && state.up ? 0.04 : 0)
                     .contentShape(Rectangle())
                     .onTapGesture { close() }
                     .accessibilityHidden(true)
-                panel(rem: rem, sheet: sheet, safe: safe, fits: height <= box.height + 0.5)
+                panel(sheet: sheet, safe: safe, fits: height <= box.height + 0.5)
                     .frame(width: box.width, height: height == 0 ? nil : box.height, alignment: .top)
                     .offset(x: box.minX, y: box.minY + (sheet ? (state.up ? pull : box.height + 8) : 0))
                     .opacity(height > 0 && (sheet || state.up) ? 1 : 0)
@@ -236,44 +193,29 @@ private struct SharePanelView: View {
         .accessibilityAction(.escape) { close() }
     }
 
-    private func panel(rem: CGFloat, sheet: Bool, safe: EdgeInsets, fits: Bool) -> some View {
-        let side = (sheet ? 1 : 1.25) * rem
-        let shape = UnevenRoundedRectangle(topLeadingRadius: 13, bottomLeadingRadius: sheet ? 0 : 13,
-                                           bottomTrailingRadius: sheet ? 0 : 13, topTrailingRadius: 13)
+    private func panel(sheet: Bool, safe: EdgeInsets, fits: Bool) -> some View {
+        let corner = SheetGrid.corner
+        let shape = UnevenRoundedRectangle(topLeadingRadius: corner, bottomLeadingRadius: sheet ? 0 : corner,
+                                           bottomTrailingRadius: sheet ? 0 : corner, topTrailingRadius: corner)
         return ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                HStack(spacing: rem) {
-                    Text(page.heading).font(Theme.serif(1.15 * rem)).foregroundStyle(Theme.ink)
-                        .accessibilityAddTraits(.isHeader)
-                        .accessibilityIdentifier("share-heading")
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    Button(action: close) {
-                        Text(Words.close).font(Theme.serif(rem).lowercaseSmallCaps()).tracking(0.06 * rem)
-                            .foregroundStyle(Theme.grey)
-                            .padding(.horizontal, 0.5 * rem)
-                            .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .keyboardShortcut(.cancelAction)
-                    .accessibilityIdentifier("share-close")
-                    .padding(.trailing, -0.5 * rem)
-                }
-                .frame(minHeight: 3.4 * rem)
-                SharedPageCard(title: page.title, drawing: page.drawing, fallback: page.fallback, rem: rem)
+                SheetHeader(close: Words.close, closeID: "share-close", action: close) { SheetTitle(text: page.heading, id: "share-heading") }
+                ArticleCard(number: page.number, title: page.title, drawing: page.drawing, fallback: page.fallback)
                     .accessibilityIdentifier("share-card")
-                    .padding(.top, 0.2 * rem).padding(.bottom, 0.9 * rem)
+                    .padding(.vertical, SheetGrid.first)
                 ForEach(ShareChoice.allCases, id: \.rawValue) { choice in
-                    ShareRow(title: choice.title, icon: choice.icon, rem: rem, rule: choice != .copyLink,
+                    ShareRow(title: choice.title, icon: choice.icon, rule: choice != .copyLink,
                              status: choice == .copyLink && state.copied ? Words.linkCopied : nil) { _ in run(choice) }
                         .accessibilityIdentifier("share-" + choice.rawValue)
                 }
-                ShareRow(title: Words.moreOptions, icon: "am-more-options", rem: rem, rule: true) { row in
+                ShareRow(title: Words.moreOptions, icon: "am-more-options", rule: true) { row in
                     ShareSheet.present(page.target, anchor: row)
                 }
                 .accessibilityIdentifier("share-more")
             }
-            .padding(.leading, side + (sheet ? safe.leading : 0)).padding(.trailing, side + (sheet ? safe.trailing : 0))
-            .padding(.bottom, 0.55 * rem + (sheet ? safe.bottom : 0))
+            .onSheetGrid()
+            .padding(.leading, sheet ? safe.leading : 0).padding(.trailing, sheet ? safe.trailing : 0)
+            .padding(.bottom, sheet ? SheetGrid.first + safe.bottom : SheetGrid.margin)      // clear of the card's round corners
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { new in
                 height = new
                 guard !state.up, !state.closing else { return }
@@ -284,8 +226,7 @@ private struct SharePanelView: View {
         .scrollDisabled(fits)
         .background(Theme.paper)
         .clipShape(shape)
-        // The sheet has a line along its top alone: its sides and foot lie on the screen's edges.
-        .overlay { shape.stroke(Theme.hair, lineWidth: 1).padding(.horizontal, sheet ? -1 : 0).padding(.bottom, sheet ? -1 : 0).allowsHitTesting(false) }
+        .sheetEdge(!sheet)
         .shadow(color: Theme.ink.opacity(0.08), radius: 12, y: 8)
         // A pull down closes the sheet, as it does every sheet of the phone.
         .highPriorityGesture(DragGesture(minimumDistance: 14)
@@ -300,8 +241,8 @@ private struct SharePanelView: View {
     }
 
     /// The card on a wide screen, by the website's own rule.
-    private func place(width w: CGFloat, height h: CGFloat, safe: EdgeInsets, rem: CGFloat) -> CGRect {
-        let wide = min(24 * rem, w - 32), edge: CGFloat = 16
+    private func place(width w: CGFloat, height h: CGFloat, safe: EdgeInsets) -> CGRect {
+        let wide = min(456, w - 32), edge: CGFloat = 16
         guard atEnd else {
             let top = max(anchor.maxY, safe.top + 40) + 10
             return CGRect(x: w - max(edge, safe.trailing + 8) - wide, y: top, width: wide, height: min(height, h - top - edge - safe.bottom))
@@ -340,51 +281,29 @@ private struct SharePanelView: View {
     }
 }
 
-/// One row: the website's icon, its name, and a hair rule over it. The Menu's rows are the same (ReadingMenu).
-struct ShareRow: View {
+/// One choice: its icon and its name. What happened to it is said beside the button, at the row's right end, and at the
+/// accessibility sizes under the button's words, which have the width to themselves.
+private struct ShareRow: View {
     var title: String
     var icon: String
-    var rem: CGFloat
     var rule: Bool
-    /// The Menu's rows: a rule under the last, the page's full letter size, the words a hair lower, an arrow that is turned.
-    var foot = false
-    var size: CGFloat = 0.92
-    var drop: CGFloat = 0
-    var turned: Double = 0
-    /// Goes up with a tap, for an icon that moves.
-    var plays = 0
     var status: String?
     var action: (CGRect) -> Void
     @State private var frame = CGRect.zero
+    @Environment(\.dynamicTypeSize) private var size
 
     var body: some View {
-        VStack(spacing: 0) {
-            if rule { Rectangle().fill(Theme.hair).frame(height: 1) }
-            HStack(spacing: 0) {
-                Button { action(frame) } label: {
-                    HStack(spacing: 0.8 * rem) {
-                        MovingInk(icon, size: 24, plays: plays).rotationEffect(.degrees(turned)).frame(width: 28, height: 28).accessibilityHidden(true)
-                        Text(title).font(Theme.serif(size * rem)).multilineTextAlignment(.leading).offset(y: drop * rem)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                    .foregroundStyle(Theme.ink)
-                    .frame(minHeight: 48).contentShape(Rectangle())
-                }
-                .buttonStyle(ShareRowPress())
-                if let status {
-                    Text(status).font(Theme.serif(0.82 * rem)).foregroundStyle(Theme.inkSoft)
-                        .accessibilityIdentifier("share-status")
-                }
+        let large = size.isAccessibilitySize
+        let layout = large ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0)) : AnyLayout(HStackLayout(spacing: SheetGrid.gap))
+        layout {
+            Button { action(frame) } label: { SheetRow(mark: .icon(icon), words: title, rule: rule) }
+                .buttonStyle(SheetPress())
+            if let status {
+                SheetLabel(text: status).accessibilityIdentifier("share-status")
+                    .padding(.leading, large ? SheetGrid.mark + SheetGrid.gap : 0).padding(.bottom, large ? SheetGrid.gap : 0)
             }
-            if foot { Rectangle().fill(Theme.hair).frame(height: 1) }
         }
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame = $0 }
-    }
-}
-
-private struct ShareRowPress: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label.opacity(configuration.isPressed ? 0.55 : 1)
     }
 }
 

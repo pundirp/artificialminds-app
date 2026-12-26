@@ -287,7 +287,7 @@ final class RetestCTests: XCTestCase {
         launch()
         app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["Done"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Close"].firstMatch.waitForExistence(timeout: 5))
         sleep(3)
         func megabytes() -> Double {
             let l = any("kept-size").label

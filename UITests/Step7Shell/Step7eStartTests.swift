@@ -83,7 +83,7 @@ final class Step7eStartTests: S7SBase {
 
     func backToHome(_ label: String) {
         readerBack(label, 3)
-        let done = app.buttons["Done"].firstMatch
+        let done = app.buttons["Close"].firstMatch
         if done.waitForExistence(timeout: 4) && done.isHittable { done.tap(); sleep(1) }
     }
 

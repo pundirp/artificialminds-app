@@ -57,7 +57,7 @@
    "cwd": "AMCore",
    "classes_not": "Search",
    "limit_seconds": 280,
-   "expect_tests": 475,
+   "expect_tests": 477,
    "allowed_skips": {
     "DeepMutationStoreTests/testTheStoreIsExcludedFromBackup": "the backup exclusion exists on Apple's systems alone; the gate's row apple-store-no-backup runs it on macOS"
    },
@@ -204,6 +204,24 @@
     "Tests/words/check_words.py"
    ],
    "must_print": "^OK: \\d+ terms looked for"
+  },
+  {
+   "id": "sheets-shared-parts",
+   "name": "The five sheets are built of the shared parts, with no font, colour, space or corner of their own",
+   "area": "Layout at every size",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "check",
+   "run": [
+    "python3",
+    "Tests/sheets/check_sheets.py"
+   ],
+   "tests": [
+    "Tests/sheets/check_sheets.py"
+   ],
+   "must_print": "^OK: 5 sheets are built"
   },
   {
    "id": "reader-place",
@@ -741,6 +759,22 @@
    "pictures": false
   },
   {
+   "id": "copy-link-largest-text",
+   "name": "At the largest text Link copied stands under Copy link and lies over no words",
+   "area": "Share",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "LargestTextTests/testLinkCopiedHasItsOwnRoomAtTheLargestText"
+   ]
+  },
+  {
    "id": "offline-notice",
    "name": "With no connection every tab says so, and the notice leads to Keep for offline",
    "area": "First launch, loading and offline",
@@ -959,7 +993,7 @@
   },
   {
    "id": "search-result-and-back",
-   "name": "A search result opens at its line, and a swipe back returns to the same results",
+   "name": "Results stand under their article's card with its number and picture, their chapters with numbers and the typed word in ink; one opens at its line, and a swipe back returns to the same results",
    "area": "Search",
    "levels": [
     "gate",
@@ -972,6 +1006,54 @@
    "kind": "screen",
    "tests": [
     "SearchTests/testAResultOpensAtItsLineAndComesBackToTheResults"
+   ]
+  },
+  {
+   "id": "search-last-over-the-keys",
+   "name": "With the keyboard up the last result of a short list scrolls into sight",
+   "area": "Search",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SearchTests/testTheLastResultComesOverTheKeyboard"
+   ]
+  },
+  {
+   "id": "search-map-and-nothing-found",
+   "name": "Before typing, and when nothing is found, Search shows the whole site map in cards and named groups",
+   "area": "Search",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SearchTests/testTheSiteMapStandsBeforeTypingAndWhenNothingIsFound"
+   ]
+  },
+  {
+   "id": "search-largest-text",
+   "name": "At the largest text no word of the results is cut",
+   "area": "Search",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SearchTests/testResultsAtTheLargestTextAreNotCut"
    ]
   },
   {
@@ -1253,6 +1335,55 @@
    "kind": "screen",
    "tests": [
     "LargestTextTests/testNothingIsWiderThanTheScreen"
+   ]
+  },
+  {
+   "id": "sheets-share-edges",
+   "name": "The header, the close button, the margins, a row, its words and a card stand alike in the Menu, Contents, Search, Share and Settings",
+   "area": "Layout at every size",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SheetsTests/testTheFiveSheetsShareTheirEdges"
+   ]
+  },
+  {
+   "id": "field-keeps-its-border",
+   "name": "The search field has one light border at rest, with the keyboard and with a word, in the Menu and in Search",
+   "area": "Layout at every size",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SheetsTests/testTheFieldKeepsItsBorder"
+   ]
+  },
+  {
+   "id": "chosen-size-has-the-dot",
+   "name": "The chosen text size alone has the dot, and each size can be chosen",
+   "area": "Layout at every size",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SheetsTests/testTheChosenTextSizeHasTheDot"
    ]
   },
   {

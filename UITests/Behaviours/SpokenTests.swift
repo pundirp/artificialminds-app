@@ -77,6 +77,7 @@ final class SpokenTests: FingerCase {
         let counts = app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "^[0-9,]+ results?$"))
         let field = inFront(app.textFields.matching(identifier: "search-field"))
         until("the Menu's search shows its results") { field.value as? String == "octopus" }
+        XCTAssertNotNil(Int(inFront(app.buttons.matching(identifier: "search-group")).value as? String ?? ""), "the Menu's search has the same cards, each with its number")
         until("the count of the Menu's search is spoken") { spoken.count > before && spoken.last == inFront(counts).label }
         say("spoken: \(spoken)")
         tap(inFront(buttons("Clear")), "Clear")

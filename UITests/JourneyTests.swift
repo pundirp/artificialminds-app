@@ -480,7 +480,7 @@ final class JourneyTests: XCTestCase {
             } else {
                 XCTAssertTrue(app.buttons["size-100"].firstMatch.isSelected && app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'size-'")).count == 1, "Only the ceiling may remove the other choices")
             }
-            app.buttons["Done"].firstMatch.tap()
+            app.buttons["Close"].firstMatch.tap()
             XCTAssertTrue(app.readerLogo.isHittable)
         }
         shot("28-larger-twice")

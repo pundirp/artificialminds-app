@@ -151,7 +151,7 @@ final class Step4ShellFixTests: XCTestCase {
         XCTAssertTrue(opened, "the reader opens")
         if !old { XCTAssertLessThan(worst, 0.6, "no frame shows the gallery under the search") }
         if opened { app.readerSwipeBack(); sleep(2) }
-        if app.buttons["Done"].firstMatch.exists { app.buttons["Done"].firstMatch.tap(); sleep(1) }
+        if app.buttons["Close"].firstMatch.exists { app.buttons["Close"].firstMatch.tap(); sleep(1) }
     }
 
     // MARK: F3: "No connection" stays when the site does not answer
@@ -448,13 +448,13 @@ final class Step4ShellFixTests: XCTestCase {
         app.buttons["Settings"].firstMatch.tap()
         sleep(2)
         audit("settings")
-        if app.buttons["Done"].firstMatch.exists { app.buttons["Done"].firstMatch.tap(); sleep(1) }
+        if app.buttons["Close"].firstMatch.exists { app.buttons["Close"].firstMatch.tap(); sleep(1) }
         app.buttons["Search"].firstMatch.tap()
         sleep(2)
         audit("search")
         let field = app.textFields["search-field"].firstMatch
         if field.exists { field.tap(); field.typeText("toddler\n"); sleep(3); audit("search-results") }
-        if app.buttons["Done"].firstMatch.exists { app.buttons["Done"].firstMatch.tap(); sleep(1) }
+        if app.buttons["Close"].firstMatch.exists { app.buttons["Close"].firstMatch.tap(); sleep(1) }
         if openTodaysPicture() { sleep(2); audit("viewer"); any("viewer-close").tap(); sleep(1) }
         tab("Experiments").tap()
         sleep(2)

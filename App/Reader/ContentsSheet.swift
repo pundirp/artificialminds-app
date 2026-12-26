@@ -7,7 +7,7 @@ struct ContentsEntry: Identifiable, Hashable {
     var number: String?
 }
 
-/// Contents: the share panel's card, then its chapters, experiments and appendix in the rows Search has.
+/// Contents: the article's card, then its chapters, experiments and appendix.
 struct ContentsSheet: View {
     @Environment(AppModel.self) private var model
     var piece: Piece?
@@ -33,6 +33,7 @@ struct ContentsSheet: View {
         var part: SiteOutline.Part
         var number: String
         var title: String
+        /// It belongs to the row over it.
         var nested = false
         var url: URL?
     }
@@ -51,29 +52,32 @@ struct ContentsSheet: View {
     var body: some View {
         let rows = self.rows
         VStack(alignment: .leading, spacing: 0) {
-            header
+            SheetHeader(close: Words.close, escape: false) { if let onClose { onClose() } else { dismiss() } } lead: {
+                SheetTitle(text: Words.contents, id: "contents-heading")
+            }
+            .onSheetGrid()
             ScrollViewReader { proxy in
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
                         if let piece {
                             Button { drag.tap { go("") } } label: {
-                                SharedPageCard(title: SharedPage.title(of: piece) ?? piece.title, drawing: SiteCard.drawing(for: piece), fallback: piece.card?.url)
+                                ArticleCard(number: model.index.map { SiteOutline.number(of: piece, in: $0) } ?? "",
+                                            title: SharedPage.title(of: piece) ?? piece.title, drawing: SiteCard.drawing(for: piece), fallback: piece.card?.url)
                             }
                             .buttonStyle(.plain)
                             .accessibilityIdentifier("contents-card")
-                            // To the first label the website's site map leaves 30 points; the label brings 19.
-                            .padding(.top, 4).padding(.bottom, 11)
                         }
                         ForEach(SiteOutline.Part.allCases, id: \.rawValue) { part in
                             let own = rows.filter { $0.part == part }
                             if !own.isEmpty {
-                                OutlineLabel(text: part.label, flush: true)
-                                ForEach(own) { row($0) }
+                                SheetHeading(text: part.label, first: piece == nil && own.first?.id == rows.first?.id)
+                                ForEach(own) { row($0, first: $0.id == own.first?.id) }
                             }
                         }
                     }
-                    .padding(.horizontal, CGFloat(Layout.side))
-                    .padding(.bottom, 44)
+                    .padding(.top, SheetGrid.first)
+                    .padding(.bottom, SheetGrid.foot)
+                    .onSheetGrid()
                     .watchesDrags(drag)
                 }
                 .accessibilityIdentifier("contents-list")
@@ -103,34 +107,12 @@ struct ContentsSheet: View {
         .background(Theme.paper)
     }
 
-    private var header: some View {
-        ZStack {
-            Text(Words.contents)
-                .font(OutlineType.section.font).foregroundStyle(Theme.ink)
-                .accessibilityIdentifier("contents-heading")
-                .accessibilityAddTraits(.isHeader)
-            HStack {
-                Spacer()
-                Button { if let onClose { onClose() } else { dismiss() } } label: {
-                    InkIcon("am-close", size: 20).foregroundStyle(Theme.ink)
-                        .frame(width: 36, height: 36)
-                        .background(Circle().fill(Theme.tint))
-                        .frame(width: 44, height: 44)      // a 44-point target round the 36-point circle
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(Words.close)
-            }
-        }
-        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)       // as Search's
-        .padding(.leading, CGFloat(Layout.side)).padding(.trailing, CGFloat(Layout.side) - 4)
-        .padding(.vertical, 4)
-    }
-
-    private func row(_ r: Row) -> some View {
+    private func row(_ r: Row, first: Bool) -> some View {
         let here = r.id == current
         return Button { drag.tap { if let url = r.url { open(url) } else { go(r.id) } } } label: {
-            OutlineSectionRow(number: r.number, title: r.title, nested: r.nested, flush: true, current: here)
+            SheetRow(mark: .numeral(r.number), words: r.title, rule: !first && !r.nested) { if here { SheetDot() } }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(r.title)).accessibilityValue(Text(r.number))
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("contents-" + r.id)

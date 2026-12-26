@@ -83,7 +83,7 @@ final class SeamFixTests: XCTestCase {
     private var menuList: CGRect {
         let f = app.textFields.firstMatch.frame
         let top = f.maxY, foot = isPad ? W.maxY - (f.minY - 12) : W.maxY
-        return CGRect(x: f.minX - 32, y: top, width: f.maxX + 60 - f.minX + 32, height: foot - top)
+        return CGRect(x: f.minX - 56, y: top, width: f.maxX + 78 - f.minX + 56, height: foot - top)      // the field's words stand 56 in, and end before Close
     }
     private var contents: XCUIElement { app.scrollViews["contents-list"].firstMatch }
     private func openContents() {
@@ -274,7 +274,7 @@ final class SeamFixTests: XCTestCase {
         for (a, b) in zip(mine, theirs) { XCTAssertEqual(CGFloat(a.x), CGFloat(b.x), accuracy: 2, a.label) }
         if !isPad { for (a, b) in zip(mine, theirs) { XCTAssertEqual(Double(a.height), Double(b.height), accuracy: 1, a.label) } }
         // A chapter in the Menu's map opens its place.
-        app.buttons["Done"].firstMatch.tap()
+        app.buttons["Close"].firstMatch.tap()
         sleep(2)
         menu()
         app.openMenuSiteMap()

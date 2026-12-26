@@ -94,7 +94,7 @@ final class MatchSiteTests: XCTestCase {
         let card = any("share-card"), panel = any("share-panel")
         guard card.exists else { return XCTFail("\(what): no card") }
         XCTAssertEqual(card.label, name)
-        XCTAssertEqual(card.value as? String, "artificial-minds.org")
+        XCTAssertEqual(card.value as? String ?? "", name.hasPrefix("Can Artificial Minds") ? "2" : "", "\(what): the article's number, and no web address")
         XCTAssertLessThan(card.frame.maxY, all[0].frame.minY + 1, "\(what): the card stands over the rows")
         say("\(what): panel \(panel.frame) card \(card.frame) rows \(tops.map { Int($0) }) window \(W)")
         if isPad {
@@ -216,11 +216,11 @@ final class MatchSiteTests: XCTestCase {
         sleep(1)
         shot("contents")
         XCTAssertEqual(card.label, name)
-        XCTAssertEqual(card.value as? String, "artificial-minds.org")
+        XCTAssertEqual(card.value as? String, "2", "the article's number")
         let label = app.staticTexts["Chapters"].firstMatch
         say("card in the panel \(size), in Contents \(card.frame), first label \(label.frame)")
-        if !isPad { XCTAssertEqual(card.frame.height, size.height, accuracy: 13, "the same card") }
-        XCTAssertEqual(label.frame.minY - card.frame.maxY, 30, accuracy: 2, "the website's site map leaves 30 over its first label")
+        XCTAssertEqual(card.frame.height, size.height, accuracy: 1, "the same card")
+        XCTAssertEqual(label.frame.minY - card.frame.maxY, 24, accuracy: 2, "24 points over a heading")
         XCTAssertGreaterThan(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'contents-' AND identifier != 'contents-card'")).count, 5, "the rows")
     }
 
@@ -342,7 +342,7 @@ final class MatchSiteTests: XCTestCase {
         open(nil)
         app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
-        let gallery = app.staticTexts["The gallery's pictures"].firstMatch
+        let gallery = app.staticTexts["The gallery\u{2019}s pictures"].firstMatch
         for _ in 0..<6 where !(gallery.exists && gallery.isHittable) { app.swipeUp(velocity: .slow) }
         sleep(1)
         shot("settings")

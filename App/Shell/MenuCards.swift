@@ -2,9 +2,8 @@ import SwiftUI
 import UIKit
 import AMCore
 
-/// The Menu's twelve articles as the website's menu shows them (its `#am-mini .amv-list`): white cards with a thin border,
-/// the drawing on a pink ground, the number and the title under it. The open article's card is like the
-/// others but for its folded corner (the owner, 23 December 2026). Two cards in a row on a phone, as on the website's.
+/// The Menu's twelve articles as the website's menu shows them (its `#am-mini .amv-list`): the shared card, upright. The open
+/// article's card is like the others but for its folded corner (the owner, 23 December 2026). Two cards in a row on a phone.
 /// At first full rows alone, and "Load more" under them, which shows all twelve and goes.
 struct MenuCards: View {
     @Environment(AppModel.self) private var model
@@ -28,10 +27,10 @@ struct MenuCards: View {
         let first = MenuCardLook.firstView(of: pages.count, open: pages.firstIndex { $0.id == current }, columns: look.columns)
         let shown = all ? Array(pages.indices) : first
         VStack(spacing: 0) {
-            VStack(spacing: look.gap) {
+            VStack(spacing: MenuCardLook.gap) {
                 ForEach(Array(stride(from: 0, to: shown.count, by: look.columns)), id: \.self) { start in
                     // Every card is as tall as the tallest of its row.
-                    HStack(alignment: .top, spacing: look.gap) {
+                    HStack(alignment: .top, spacing: MenuCardLook.gap) {
                         ForEach(start..<(start + look.columns), id: \.self) { slot in
                             if slot < shown.count {
                                 card(pages[shown[slot]], shown[slot] + 1, look)
@@ -45,7 +44,7 @@ struct MenuCards: View {
             }
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { if !all { foot = $0 } }
             if shown.count < pages.count {
-                LoadMore(rem: look.rem) {
+                LoadMore {
                     drag.tap {
                         all = true
                         if !InkPlay.still {
@@ -61,52 +60,18 @@ struct MenuCards: View {
             }
         }
         .overlay(alignment: .top) {
-            if let pressing { LoadMore.Pressing(rem: look.rem, run: pressing).offset(y: foot) }
+            if let pressing { LoadMore.Pressing(run: pressing).offset(y: foot) }
         }
     }
 
     private func card(_ page: Piece, _ number: Int, _ look: MenuCardLook) -> some View {
         let active = current == page.id
-        let count = Text(String(number)).font(Theme.serif(look.numberSize).monospacedDigit()).lineLimit(1).fixedSize()
-        let title = Text(name(page, look)).font(Theme.serif(look.titleSize)).lineSpacing(look.lineSpacing)
-            .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
-            .frame(maxWidth: .infinity, alignment: .leading)
         return Button { drag.tap { select(page.url) } } label: {
-            VStack(alignment: .leading, spacing: look.under) {
-                drawing(page, active, look)
-                if look.stacked {
-                    VStack(alignment: .leading, spacing: 0) { count; title }.padding(.horizontal, look.columnGap)
-                } else {
-                    HStack(alignment: .firstTextBaseline, spacing: look.columnGap) {
-                        count.frame(width: look.numberWidth, alignment: .trailing)
-                        title
-                    }
-                }
-            }
-            .foregroundStyle(Theme.ink)
-            .padding(.horizontal, look.side).padding(.top, look.top).padding(.bottom, look.bottom)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-            .siteCard()
+            ArticleCard(number: String(number), title: name(page, look), drawing: SiteCard.drawing(for: page), fallback: page.listPicture?.url,
+                        form: .upright, open: active)
         }
         .accessibilityLabel(Text("\(number), \(page.title)"))
         .accessibilityAddTraits(active ? .isSelected : []).accessibilityIdentifier("tile-" + page.id)
-    }
-
-    /// The website's drawing with its white parts filled in, as its menu has it. An article that has none here shows the
-    /// index's picture, whose white sheet takes the ground's color.
-    private func drawing(_ page: Piece, _ active: Bool, _ look: MenuCardLook) -> some View {
-        let filled = Self.filled[page.id].flatMap { URL(string: "https://artificial-minds.org/img/carved/\($0)-carved.webp") }
-        return SiteCard.tile
-            .aspectRatio(3 / 2, contentMode: .fit)
-            .overlay {
-                StoredImage(url: filled ?? page.listPicture?.url, tint: .clear, contentMode: .fit, alt: "", fallback: page.listPicture?.url)
-                    .blendMode(filled == nil ? .multiply : .normal)
-                    .padding(.horizontal, look.inset).padding(.top, look.inset).padding(.bottom, look.inset * 0.78)
-            }
-            .compositingGroup()
-            .clipShape(RoundedRectangle(cornerRadius: SiteCard.tileCorner))
-            .overlay(alignment: .topTrailing) { if active { FoldedCorner() } }
-            .accessibilityHidden(true)
     }
 
     /// On a wide list the second part of titles 7 and 12 has a line of its own, on a phone it runs on, as on the website.
@@ -115,37 +80,30 @@ struct MenuCards: View {
               lines.joined(separator: " ") == page.title else { return page.title }
         return lines.joined(separator: "\n")
     }
-
-    private static let filled = [
-        "1": "01-stillpoint-knot-trimmed-700", "2a": "10-feel-search-me-g20-700", "2b": "hero-cutter-white-trimmed-740",
-        "3": "24-toddler-boy-and-robot-700", "4": "11-writing-ink-hands-700", "5": "14-mind-brain-ink-700",
-        "6a": "16-aldous-finch-manor-700", "6b": "f3d0c8c8af4f9039", "7": "17-canon-reader-trimmed-700",
-        "8": "25-truck-drawing-700", "9": "26-folding-arm-shirt-700", "10": "27-lora-camera-700",
-    ]
 }
 
-/// "Load more" as under an article's Continue reading (Contract/reader.css, `.cr-load`): the dates' small capitals in grey and
+/// "Load more" as under an article's Continue reading (Contract/reader.css, `.cr-load`): the sheets' small capitals in grey and
 /// a chevron that opens downward, both black under the finger, which has 44 points.
 private struct LoadMore: View {
-    var rem: CGFloat
     var action: () -> Void
 
     var body: some View {
-        Button(action: action) { Text(Words.loadMore) }
-            .buttonStyle(Look(letter: rem * 0.82))
+        Button(action: action) { Self.words }
+            .buttonStyle(Look())
             .frame(maxWidth: .infinity)
             .accessibilityIdentifier("menu-more")
     }
 
+    private static var words: some View { Text(verbatim: Words.loadMore.lowercased()).accessibilityLabel(Text(Words.loadMore)) }
+
     /// The same line with its chevron alone, which presses down, flattens and springs back, and is gone by the end. The cards
     /// are there already and take every tap.
     struct Pressing: View {
-        var rem: CGFloat
         var run: InkRun
         var body: some View {
             TimelineView(.animation) { now in
-                Button {} label: { Text(Words.loadMore) }
-                    .buttonStyle(Look(letter: rem * 0.82, moment: run.part(now.date)))
+                Button {} label: { LoadMore.words }
+                    .buttonStyle(Look(moment: run.part(now.date)))
             }
             .frame(maxWidth: .infinity)
             .allowsHitTesting(false).accessibilityHidden(true)
@@ -153,20 +111,18 @@ private struct LoadMore: View {
     }
 
     private struct Look: ButtonStyle {
-        var letter: CGFloat
         /// Set after the tap: how far the chevron is in its motion, from 0 to 1.
         var moment: Double?
-        /// How much larger than usual the reader's text is.
-        @ScaledMetric(relativeTo: .body) private var scale: CGFloat = 1
+        @Environment(\.dynamicTypeSize) private var size
 
         func makeBody(configuration: Configuration) -> some View {
-            let em = letter * scale
+            let em = SheetType.label.uiFont(size).pointSize
             // It starts from where the finger held it.
             let held = moment.map { $0 < 0.38 ? 1 : max(0, Ease.press($0)) } ?? (configuration.isPressed && !InkPlay.still ? 1 : 0)
             let flat = moment.map { min(1, max(0, $0)) }.map(Ease.press) ?? 0
             let _ = moment.map { _ in InkPlay.drawn += 1 }
             HStack(spacing: 0.4 * em) {
-                configuration.label.font(Theme.serif(letter).lowercaseSmallCaps()).tracking(0.06 * em).opacity(moment == nil ? 1 : 0)
+                configuration.label.font(SheetType.label.font).tracking(SheetType.label.tracking(size)).opacity(moment == nil ? 1 : 0)
                 Chevron().stroke(style: StrokeStyle(lineWidth: 0.75 * em * 1.8 / 24, lineCap: .round, lineJoin: .round))
                     .frame(width: 0.75 * em, height: 0.75 * em)
                     .scaleEffect(x: 1 + 0.1 * flat, y: 1 - 0.22 * flat)
@@ -198,18 +154,13 @@ private struct ComesIn: ViewModifier {
     }
 }
 
-/// The website's measures for these cards, on a phone (its page up to 560 points wide) and on a wide list, and how many
-/// cards stand in a row: as many as fit at the website's width (three on an iPad's sheet), and fewer where the longest word of a title would break.
+/// How many cards stand in a row: as many as fit at the website's width (three on an iPad's sheet), two on a phone, and fewer
+/// where the longest word of a title would break.
 @MainActor
 struct MenuCardLook {
+    static let gap: CGFloat = 12
     var wide: Bool
     var columns: Int
-    /// The number over the title: even one card in a row is too narrow for both in one line.
-    var stacked: Bool
-    var rem, gap, side, top, bottom, under, inset, numberSize, titleSize, numberWidth, columnGap, lineSpacing: CGFloat
-
-    /// The website's own letter height at these widths: on a phone, on a page as wide as an iPad's sheet, and wider.
-    static func rem(_ width: CGFloat) -> CGFloat { width > 730 ? 19 : width > 528 ? 17.5 : 17 }
 
     /// The places of the cards in the first view, by the website's rule: full rows alone. One row where three or more stand in
     /// it, else four cards. The open article has the last place when it is not among them.
@@ -221,24 +172,14 @@ struct MenuCardLook {
 
     init(width: CGFloat, size: DynamicTypeSize, titles: [String]) {
         wide = width > 528
-        let rem = Self.rem(width)
-        self.rem = rem
-        let gap: CGFloat = rem * (wide ? 0.9 : 0.7), side: CGFloat = rem * (wide ? 0.4 : 0.3), columnGap = rem * (wide ? 0.35 : 0.3)
-        top = rem * 0.4; bottom = rem * 0.5; under = rem * 0.5; inset = rem * 0.45
-        numberSize = rem; titleSize = rem * 0.82
-        let traits = UITraitCollection(preferredContentSizeCategory: PlainSearchField.category(size))
-        let scale = UIFontMetrics(forTextStyle: .body).scaledValue(for: 100, compatibleWith: traits) / 100
-        let numberWidth = rem * (wide ? 1.2 : 1.1) * scale
-        let font = UIFont(name: "Iowan Old Style", size: titleSize * scale) ?? .systemFont(ofSize: titleSize * scale)
-        lineSpacing = max(0, titleSize * scale * 1.3 - font.lineHeight)
-        let longest = titles.flatMap { $0.split(separator: " ") }
-            .map { (String($0) as NSString).size(withAttributes: [.font: font]).width }.max() ?? 0
-        let need = longest * (UIAccessibility.isBoldTextEnabled ? 1.12 : 1.02)
-        var n = wide ? max(2, Int((width + gap) / (165 + gap))) : 2
-        func words(_ n: Int) -> CGFloat { (width - CGFloat(n - 1) * gap) / CGFloat(n) - 2 * side - numberWidth - columnGap }
+        let font = SheetType.card.uiFont(size)
+        func long(_ word: String) -> CGFloat { (word as NSString).size(withAttributes: [.font: font]).width }
+        let need = (titles.flatMap { $0.split(separator: " ") }.map { long(String($0)) }.max() ?? 0) * (UIAccessibility.isBoldTextEnabled ? 1.12 : 1.02)
+        // At the accessibility sizes the number stands in the title's line.
+        let number = size.isAccessibilitySize ? 0 : long(String(titles.count)) + ArticleCard.numberGap
+        var n = wide ? max(2, Int((width + Self.gap) / (165 + Self.gap))) : 2
+        func words(_ n: Int) -> CGFloat { (width - CGFloat(n - 1) * Self.gap) / CGFloat(n) - 2 * ArticleCard.padding - number }
         while n > 1, words(n) < need { n -= 1 }
         columns = n
-        stacked = n == 1 && words(1) < need
-        self.gap = gap; self.side = side; self.columnGap = columnGap; self.numberWidth = numberWidth
     }
 }

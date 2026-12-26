@@ -27,7 +27,8 @@ struct SettingsView: View {
         @Bindable var model = model
         NavigationStack {
             VStack(spacing: 0) {
-            header
+            SheetHeader(close: Words.close) { dismiss() } lead: { SheetTitle(text: Words.settings, id: "settings-title") }
+                .onSheetGrid().background(Theme.paper).zIndex(1)
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     // The page's size, not a multiple of the system's: the four sizes are the same four at every
@@ -35,59 +36,45 @@ struct SettingsView: View {
                     let scale = Double(bodySize / 17)
                     let size = ReadingSize.factor(step: model.textStep, scale: scale)
                     let selected = ReadingSize.selected(step: model.textStep, scale: scale)
-                    SmallCapsLabel(text: "Reading").padding(.top, 18)
+                    SheetHeading(text: "Reading", first: true)
                         .accessibilityIdentifier("settings-reading")
-                    Text(Words.textSize).font(Theme.sans(17)).padding(.top, 12)
-                    Text(model.index?.pieces.first(where: { $0.kind == .essay })?.card?.line ?? Words.appName).font(Theme.serif(17 * CGFloat(size / scale)))
+                    SheetRow(words: Words.textSize, rule: false)
+                    PageSample(text: model.index?.pieces.first(where: { $0.kind == .essay })?.card?.line ?? Words.appName, scale: CGFloat(size / scale))
                         .accessibilityIdentifier("size-sample")
-                        .padding(.vertical, 12)
-                    // Plain stacks: in a lazy grid the sizes under the screen's foot were never made at the largest
+                        .padding(.bottom, SheetGrid.gap)
+                    // A plain stack: in a lazy grid the sizes under the screen's foot were never made at the largest
                     // system text on an iPhone SE, so they could not be scrolled to.
-                    let across = scale > 1.2 ? 1 : 2
-                    VStack(spacing: 8) {
-                        ForEach(Array(stride(from: 0, to: ReadingSize.offered.count, by: across)), id: \.self) { first in
-                            HStack(spacing: 8) {
-                                ForEach(ReadingSize.offered[first..<min(first + across, ReadingSize.offered.count)], id: \.self) {
-                                    sizeButton($0, scale: scale, chosen: selected == $0)
-                                }
-                            }
-                        }
-                    }.settingsRow()
+                    VStack(spacing: 0) {
+                        ForEach(ReadingSize.offered, id: \.self) { sizeButton($0, scale: scale, chosen: selected == $0) }
+                    }
                     // "New essays" (alerts) is gone until 1.1: it did nothing (App Review audit, item 3).
 
-                    SmallCapsLabel(text: "On this device").padding(.top, 26)
-                    Text(Words.keepForOffline).font(Theme.sans(17)).padding(.top, 12)
+                    SheetHeading(text: "On this device")
+                    SheetRow(words: Words.keepForOffline, rule: false)
+                        .accessibilityElement(children: .combine)
                         .accessibilityIdentifier("settings-offline")
                         .id(Page.offline)
-                    KeepRow(set: .galleryPictures, title: Words.keepGallery, drag: drag, changed: refreshKept).settingsRow()
+                    KeepRow(set: .galleryPictures, title: Words.keepGallery, drag: drag, changed: refreshKept)
                     // The progress of a Keep is shown in the kept row itself ("Keeping, 15 of 29 files"), and the row says
                     // "Kept" only when it is done, so the rows and the line below agree (blind A20, C-15).
                     if model.storeFull {
-                        Text(Words.deviceFull)   // drafted in sitting 1; shown now (review S-04)
-                            .font(Theme.sans(15)).foregroundStyle(Theme.ink)
-                            .padding(.top, 10)
+                        SecondaryText(text: Text(Words.deviceFull), marks: false)   // drafted in sitting 1; shown now (review S-04)
                             .accessibilityIdentifier("device-full")
                     }
                     // Everything on the device for reading: what the app carries (every essay and experiment, with
                     // their files) and what it has fetched (Home's and the gallery's pictures, the gallery kept at
                     // full size) (blind C-18, C retest R2-C-03, DeviceSizes).
-                    Text("On this device now: \(Words.megabytes(model.deviceSizes.total))")   // Draft words, for the owner.
-                        .font(Theme.sans(15)).foregroundStyle(Theme.ink)
-                        .padding(.top, 10)
-                        .padding(.bottom, 14)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .overlay(alignment: .bottom) { Rectangle().fill(Theme.hair).frame(height: 1) }
+                    SecondaryText(text: Text("On this device now: \(Words.megabytes(model.deviceSizes.total))"), marks: false)   // Draft words, for the owner.
                         .accessibilityIdentifier("kept-size")
                         .onChange(of: model.keepProgress?.done) { _, _ in model.refreshKeptBytes() }
                     // "The app also keeps the essays you open and the three newest, …" is not shown in 1.0: every essay
                     // is in the app, so the line no longer told the truth (C retest R2-C-03; for the owner).
 
-                    SmallCapsLabel(text: Words.appName).padding(.top, 22)
-                    NavRow(title: "About Artificial Minds", drag: drag) {   // the mock's words
+                    SheetHeading(text: Words.appName)
+                    NavRow(title: "About Artificial Minds", first: true, drag: drag) {   // the mock's words
                         if model.readerPath.isEmpty { model.readerReturn = .settings; leaving(.about) }
                         model.open(URL(string: "https://artificial-minds.org/about/about.html")!); dismiss()
                     }
-                    .padding(.top, 8)
                     .id(Page.about)
                     switch Provisional.messageRoute {
                     case .safari:
@@ -124,12 +111,12 @@ struct SettingsView: View {
                             .accessibilityIdentifier("settings-trace")
                     }
                 }
-                .padding(.horizontal, CGFloat(Layout.side))
-                .padding(.bottom, 32)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, SheetGrid.first).padding(.bottom, SheetGrid.foot)
+                .onSheetGrid()
                 .watchesDrags(drag)
             }
             .modifier(SettingsLinkReturn(target: returningTo))
-            .clipped()
             }
             .background(Theme.paper)
             .ignoresSafeArea(.keyboard)        // no field here (KeyboardRoom)
@@ -145,36 +132,11 @@ struct SettingsView: View {
         let percent = Int((100 * step).rounded())
         let name = percent <= 100 ? "Standard" : percent <= 110 ? "Medium" : percent <= 120 ? "Large" : "Extra large"
         return Button { drag.tap { model.chooseSize(step, scale: scale) } } label: {
-            Text(name + " " + String(percent) + "%").underline(chosen)
-                .frame(maxWidth: .infinity, minHeight: 44)
-                .background(chosen ? Theme.tint : Color.clear, in: Capsule()).contentShape(Rectangle())
+            SheetRow(words: name + " " + String(percent) + "%") { if chosen { SheetDot() } }
         }
-        .foregroundStyle(chosen ? Theme.red : Theme.ink)
+        .buttonStyle(SheetPress())
         .accessibilityAddTraits(chosen ? .isSelected : [])
         .accessibilityIdentifier("size-" + String(percent))
-    }
-
-    /// The title and Done, over the list and never on it: the system's bar let the sample text show through behind
-    /// the title as the list scrolled (Duet's B16).
-    private var header: some View {
-        ZStack {
-            SmallCapsLabel(text: Words.settings, color: Theme.ink)
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier("settings-title")
-            HStack {
-                Spacer()
-                Button { dismiss() } label: {
-                    Text("Done").fontWeight(.semibold).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
-                }.buttonStyle(.plain)   // the mock's word
-                    .keyboardShortcut(.cancelAction)                  // Escape closes Settings (B-19)
-            }
-        }
-        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the tab screens' titles (review S-24)
-        .padding(.horizontal, CGFloat(Layout.side))
-        .padding(.vertical, 6)
-        .background(Theme.paper)
-        .overlay(alignment: .bottom) { Rectangle().fill(Theme.hair).frame(height: 1) }
-        .zIndex(1)
     }
 
     @State private var keptSets: [KeepSet] = []
@@ -249,47 +211,27 @@ private struct SettingsLinkReturn: ViewModifier {
     }
 }
 
-private struct SettingsRow: ViewModifier {
-    func body(content: Content) -> some View {
-        content
-            .padding(.vertical, 8)
-            .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
-            .overlay(alignment: .bottom) { Rectangle().fill(Theme.hair).frame(height: 1) }
-    }
-}
-
-extension View {
-    func settingsRow() -> some View { modifier(SettingsRow()) }
-}
-
+/// A row that leads on: a chevron at its end, or the opens-outside icon for one that leaves the app.
 struct NavRowLabel: View {
     var title: String
-    /// The chevron, or the opens-outside icon for a row that leaves the app.
     var icon = "am-chevron-right"
     var plays = 0
+    var rule = true
     var body: some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(Theme.sans(17)).foregroundStyle(Theme.ink)
-                if icon == "am-open-external" {
-                    Text("Opens in Safari").font(Theme.sans(14)).foregroundStyle(Theme.grey).accessibilityHidden(true)
-                }
-            }
-            Spacer()
-            MovingInk(icon, size: 18, plays: plays).foregroundStyle(Theme.grey)
-        }
-        .settingsRow()
-        .contentShape(Rectangle())
+        SheetRow(words: title, rule: rule) {
+            if icon == "am-open-external" { Text("Opens in Safari").sheetType(.small).accessibilityHidden(true) }
+        } trailing: { SheetArrow(icon: icon, plays: plays) }
     }
 }
 
 struct NavRow: View {
     var title: String
+    var first = false
     var drag: DragGuard
     var action: () -> Void
     @State private var plays = 0
     var body: some View {
-        Button { drag.tap { plays += 1; action() } } label: { NavRowLabel(title: title, plays: plays) }.buttonStyle(.plain)
+        Button { drag.tap { plays += 1; action() } } label: { NavRowLabel(title: title, plays: plays, rule: !first) }.buttonStyle(SheetPress())
     }
 }
 
@@ -310,67 +252,35 @@ struct KeepRow: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        // At the accessibility sizes the pill goes under the words, which then have the row's width and wrap by whole
-        // words (tester A retest R2-a-10: "The gallery' / s pictures" beside the pill at AX5 on the SE).
+        // At the accessibility sizes the words "Keep" and "Remove" go under the row's, which then have its width and wrap by
+        // whole words (tester A retest R2-a-10: "The gallery' / s pictures" beside the button at AX5 on the SE).
         let retry = kept == true && complete == false && !model.keepingSets.contains(set)
         let canKeep = model.online && !(retry && model.lowData)
         let stacked = typeSize.isAccessibilitySize || retry
-        let layout = stacked
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout())
-        layout {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(title).font(Theme.sans(17)).foregroundStyle(Theme.ink)
-                if kept == true, model.keepingSets.contains(set), let p = model.keepProgress {
-                    Text(Words.keeping("\(p.done)", of: "\(p.total) files"))   // draft: the count, not yet bytes
-                        .font(Theme.sans(15)).foregroundStyle(Theme.inkSoft)
-                        .accessibilityIdentifier("keep-progress")
-                } else if let size = model.index.flatMap({ OfflinePolicy.size(of: set, index: $0, measured: model.measuredKeepSizes) }) {
-                    // "Kept" only when the files arrived; a set with files missing reads as not kept and offers Keep again
-                    // (review S-05).
-                    // Kept, the row gives what is on the device, so the rows add up to the line under them.
-                    let whole = kept == true && complete == true
-                    let own = set == .galleryPictures ? model.deviceSizes.gallery : 0
-                    Text(whole ? Words.kept(Words.megabytes(own > 0 ? own : size)) : Words.megabytes(size))
-                        .font(Theme.sans(15)).foregroundStyle(Theme.grey)
-                }
-                if retry, set == .galleryPictures, let count = galleryCount {
-                    // Keep the viewer's count visible after an incomplete pass, even offline.
-                    HStack(alignment: .firstTextBaseline, spacing: 6) {
-                        Image(systemName: "exclamationmark.circle").foregroundStyle(Theme.red)
-                            .accessibilityHidden(true)
-                        Text("\(count.available) of \(count.total)")
-                            .font(Theme.sans(15)).foregroundStyle(Theme.ink)
-                            .accessibilityIdentifier("keep-gallery-available")
-                    }
-                    ProgressView(value: Double(count.available), total: Double(count.total))
-                        .tint(Theme.red)
-                        .accessibilityHidden(true)
-                }
+        SheetRow(words: title) {
+            if kept == true, model.keepingSets.contains(set), let p = model.keepProgress {
+                Text(Words.keeping("\(p.done)", of: "\(p.total) files")).sheetType(.small)   // draft: the count, not yet bytes
+                    .accessibilityIdentifier("keep-progress")
+            } else if let size = model.index.flatMap({ OfflinePolicy.size(of: set, index: $0, measured: model.measuredKeepSizes) }) {
+                // "Kept" only when the files arrived; a set with files missing reads as not kept and offers Keep again
+                // (review S-05).
+                // Kept, the row gives what is on the device, so the rows add up to the line under them.
+                let whole = kept == true && complete == true
+                let own = set == .galleryPictures ? model.deviceSizes.gallery : 0
+                Text(whole ? Words.kept(Words.megabytes(own > 0 ? own : size)) : Words.megabytes(size)).sheetType(.small)
             }
-            .fixedSize(horizontal: false, vertical: true)
-            if !stacked { Spacer() }
-            // The pill is drawn inside the button's label, so the whole 44-point pill is what a finger hits (blind B-20,
-            // C-17: the hit area was the word alone, 36 by 18).
-            if let kept {
-                // A failed Keep can be retried, or removed even without a connection.
-                let actions = typeSize.isAccessibilitySize
-                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
-                actions {
-                    if !kept || retry {
-                        Button { drag.tap { change(true) } } label: { pill(Words.keep, retry: retry) }
-                            .buttonStyle(.plain)
-                            .foregroundStyle(Theme.ink)
-                            .disabled(!canKeep)
-                            .opacity(canKeep ? 1 : 0.4)
-                    }
-                    if kept {
-                        Button(role: .destructive) { drag.tap { change(false) } } label: { pill(Words.remove) }
-                            .buttonStyle(.plain)
-                            .foregroundStyle(Theme.red)
-                    }
-                }
-                .disabled(changing)
+            if retry, set == .galleryPictures, let count = galleryCount {
+                // Keep the viewer's count visible after an incomplete pass, even offline.
+                Text("\(Image(systemName: "exclamationmark.circle")) \(count.available) of \(count.total)").sheetType(.small)
+                    .accessibilityLabel(Text("\(count.available) of \(count.total)"))
+                    .accessibilityIdentifier("keep-gallery-available")
+                ProgressView(value: Double(count.available), total: Double(count.total))
+                    .tint(Theme.ink)
+                    .accessibilityHidden(true)
             }
+            if stacked { actions(retry: retry, canKeep: canKeep) }
+        } trailing: {
+            if !stacked { actions(retry: retry, canKeep: canKeep) }
         }
         .task(id: model.keepRevision) {
             let revision = model.keepRevision
@@ -388,16 +298,30 @@ struct KeepRow: View {
         }
     }
 
-    private func pill(_ word: String, retry: Bool = false) -> some View {
-        HStack(spacing: 5) {
-            if retry { Image(systemName: "arrow.clockwise").accessibilityHidden(true) }
-            Text(word)
+    @ViewBuilder private func actions(retry: Bool, canKeep: Bool) -> some View {
+        if let kept {
+            // A failed Keep can be retried, or removed even without a connection. At the accessibility sizes the two words
+            // stand one under the other, as far apart as the room that a finger has over and under each.
+            let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2 * SheetGrid.gap))
+                : AnyLayout(HStackLayout(spacing: SheetGrid.margin))
+            layout {
+                if !kept || retry {
+                    word(Words.keep) { change(true) }.disabled(!canKeep).opacity(canKeep ? 1 : 0.6)
+                }
+                if kept { word(Words.remove) { change(false) } }
+            }
+            .disabled(changing)
         }
-        .font(Theme.sans(15, weight: .semibold))
-        .padding(.horizontal, 14)
-        .frame(minWidth: 64, minHeight: 44)
-        .background(Capsule().fill(Theme.tint))
-        .contentShape(Capsule())
+    }
+
+    /// A word at the row's end, with a finger's room round it that the row does not grow by (blind B-20, C-17: the hit area
+    /// was the word alone, 36 by 18).
+    private func word(_ name: String, action: @escaping () -> Void) -> some View {
+        Button { drag.tap(action) } label: {
+            SheetLabel(text: name).fixedSize().frame(minWidth: 44, minHeight: 44, alignment: .trailing).contentShape(Rectangle())
+        }
+        .buttonStyle(SheetPress())
+        .padding(.vertical, -SheetGrid.gap)
     }
 
     private func change(_ on: Bool) {
