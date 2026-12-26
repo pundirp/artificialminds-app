@@ -54,14 +54,14 @@ struct SearchContent: View {
                 // The field, its note and the count on paper, over the list: results pass cleanly under them, and no cut line
                 // of a result shows above the field (blind A21).
                 VStack(alignment: .leading, spacing: 0) {
-                    SheetHeader(close: "Done") { dismiss() } lead: {
+                    SheetHeader(close: Words.close) { dismiss() } lead: {
                         SearchField(text: $query, focused: $fieldFocused, plays: glances, label: SearchWords.label, id: "search-field",
                                     onSubmit: searchKey, onEscape: { dismiss() })
                     }
                     let note = SearchWords.note(status), count = SearchWords.count(status)
                     if !note.isEmpty || !count.isEmpty {
                         VStack(alignment: .leading, spacing: 0) {
-                            if !note.isEmpty { SecondaryText(text: Text(note)) }      // wraps whole at large sizes (A29)
+                            if !note.isEmpty { Text(note).sheetType(.text) }      // wraps whole at large sizes (A29)
                             if !count.isEmpty { SheetLabel(text: count) }
                         }
                         .padding(.top, SheetGrid.first)

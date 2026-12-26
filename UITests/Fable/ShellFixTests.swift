@@ -135,7 +135,7 @@ final class ShellFixTests: XCTestCase {
         shot("continue-1-glance")
         back()
         say("the glance lasted \(Int(Date().timeIntervalSince(t0))) s after the page showed")
-        app.buttons["Done"].firstMatch.tap()
+        app.buttons["Close"].firstMatch.tap()
         tab("Home").tap()
         XCTAssertTrue(strip.waitForExistence(timeout: 8))
         say("after the glance: \(strip.label)")
@@ -346,7 +346,7 @@ final class ShellFixTests: XCTestCase {
         shot("keep-2-after")
         XCTAssertGreaterThanOrEqual(number(total.label), before + (rows.map(number).first ?? 0) - 1, "after: the total has the row in it")
         XCTAssertGreaterThan(rows.map(number).min() ?? 0, 30, "each row has its true weight")
-        app.buttons["Done"].firstMatch.tap()
+        app.buttons["Close"].firstMatch.tap()
         app.terminate()
 
         app.launchArguments = base + ["-uiTestingOffline"]
@@ -388,7 +388,7 @@ final class ShellFixTests: XCTestCase {
         for _ in 0..<12 where !(medium.exists && medium.isHittable) { nudge(0.2) }
         medium.tap()
         shot("size-\(category)-2")
-        app.buttons["Done"].firstMatch.tap()
+        app.buttons["Close"].firstMatch.tap()
         _ = any("settings-title").waitForNonExistence(timeout: 5)
         openFromLatest("Folding a Protein")
         let trace = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'text factor 1.10'")).firstMatch
@@ -405,7 +405,7 @@ final class ShellFixTests: XCTestCase {
         launch(["-textStep", "1.35"])
         openSettings()
         let title = any("settings-title"), sample = app.staticTexts["size-sample"].firstMatch
-        let done = app.buttons["Done"].firstMatch
+        let done = app.buttons["Close"].firstMatch
         let a = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: sample.frame.midX, dy: sample.frame.maxY - 10))
         a.press(forDuration: 0.1, thenDragTo: a.withOffset(CGVector(dx: 0, dy: -110)), withVelocity: .slow, thenHoldForDuration: 0.5)
         sleep(1)
@@ -537,7 +537,7 @@ final class ShellFixTests: XCTestCase {
     func testDoneStaysInSight() {
         launch()
         openSettings()
-        let done = app.buttons["Done"].firstMatch
+        let done = app.buttons["Close"].firstMatch
         let at = done.frame
         for _ in 0..<4 { nudge(-0.35) }
         shot("done-scrolled")

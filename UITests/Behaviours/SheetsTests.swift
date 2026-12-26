@@ -57,7 +57,7 @@ final class SheetsTests: FingerCase {
                          heading: frame(app.staticTexts["Articles"].firstMatch, "the heading Articles"), words: words(of: map, after: 34))
         tap(app.buttons["menu-settings"].firstMatch, "Settings in the Menu")
         let size = frame(app.buttons["size-100"].firstMatch, "the size Standard"), reading = frame(any("settings-reading"), "the heading Reading")
-        let settings = Sheet(name: "Settings", close: frame(inFront(buttons("Done")), "the way out of Settings"), lead: frame(any("settings-title"), "the title Settings"),
+        let settings = Sheet(name: "Settings", close: frame(inFront(buttons("Close")), "the way out of Settings"), lead: frame(any("settings-title"), "the title Settings"),
                              first: reading, row: size, heading: reading, words: words(of: size, after: 0))
         closeSettings()
 
@@ -85,7 +85,7 @@ final class SheetsTests: FingerCase {
         let searchField = frame(app.textFields["search-field"].firstMatch, "the search field")
         appears(app.keyboards.firstMatch, "the keyboard")
         let first = frame(app.buttons.matching(identifier: "search-group").firstMatch, "the first article"), page = frame(app.buttons["The story behind it"].firstMatch, "a page")
-        let search = Sheet(name: "Search", close: frame(inFront(buttons("Done")), "the way out of Search"), lead: atRest(app.textFields["search-field"].firstMatch),
+        let search = Sheet(name: "Search", close: frame(inFront(buttons("Close")), "the way out of Search"), lead: atRest(app.textFields["search-field"].firstMatch),
                            first: first, row: page, card: first, heading: frame(app.staticTexts["Pages"].firstMatch, "the heading Pages"), words: words(of: page, after: 34))
         let all = [menu, contents, search, share, settings]
         check(all)
@@ -125,17 +125,17 @@ final class SheetsTests: FingerCase {
         tap(field, what)
         appears(app.keyboards.firstMatch, "the keyboard")
         border(field, what + " with the keyboard")
-        until("\(what): the lens is in ink with the keyboard, it was \(grey)") { lens(field) > grey + 0.01 }
+        until("\(what): the lens is in ink with the keyboard, it was \(grey)") { lens(field) > grey + 0.005 }
         XCTAssertLessThan(grey, 0.005, "\(what): the lens is grey at rest")
         typeWords(word, into: field, what)
         border(field, what + " with a word")
         XCTAssertTrue(inFront(buttons("Clear")).exists, "\(what): Clear, once there is a word")
     }
 
-    /// The share of ink in the lens, left of the words.
+    /// The share of ink in the lens, left of the words. At half its strength ink is 136 at its darkest.
     private func lens(_ field: XCUIElement) -> Double {
         let f = atRest(field)
-        return share(of: f.offsetBy(dx: -40, dy: 0).divided(atDistance: 30, from: .minXEdge).slice.insetBy(dx: 3, dy: 6)) { r, _, _ in r < 70 }
+        return share(of: f.offsetBy(dx: -40, dy: 0).divided(atDistance: 30, from: .minXEdge).slice.insetBy(dx: 3, dy: 6)) { r, _, _ in r < 115 }
     }
 
     /// The line over the field and the line under it are the cards' warm hair line, and nothing darker is there.

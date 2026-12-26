@@ -393,7 +393,7 @@ final class Build9FixTests: XCTestCase {
         app.buttons["size-120"].firstMatch.tap()
         XCTAssertTrue(app.buttons["size-120"].firstMatch.isSelected)
         shot("04-one-step-down")
-        app.buttons["Done"].firstMatch.tap()
+        app.buttons["Close"].firstMatch.tap()
         latest("Artificial Minds and the Law")
         shot("04-smaller-page")
         app.buttons["Menu"].firstMatch.tap()

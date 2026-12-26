@@ -145,7 +145,7 @@ final class Step7ShellFixTests: S7SBase {
                     log("trace tail: " + trace("reader-trace-tail").replacingOccurrences(of: "\n", with: " / "))
                 }
                 readerBack("s703-\(old ? "old" : "new")-\(k)-back-\(n)", 3)
-                let done = app.buttons["Done"].firstMatch
+                let done = app.buttons["Close"].firstMatch
                 if done.waitForExistence(timeout: 4) && done.isHittable { done.tap(); sleep(1) }
             }
         }
@@ -248,7 +248,7 @@ final class Step7ShellFixTests: S7SBase {
                 XCTAssertFalse(keyboard, "no keyboard over the results after Back")
             }
         }
-        let done = app.buttons["Done"].firstMatch
+        let done = app.buttons["Close"].firstMatch
         if done.exists && done.isHittable { done.tap(); sleep(1) }
     }
 
@@ -306,7 +306,7 @@ final class Step7ShellFixTests: S7SBase {
             tapIt(b, row)
             watch("s706-\(k)-open", 7.7)
             readerBack("s706-\(k)-back", 4)
-            let done = app.buttons["Done"].firstMatch
+            let done = app.buttons["Close"].firstMatch
             if done.waitForExistence(timeout: 3) && done.isHittable { done.tap(); sleep(1) }
         }
     }

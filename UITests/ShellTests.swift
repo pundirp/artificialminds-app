@@ -523,7 +523,7 @@ final class ShellTests: XCTestCase {
         // (Command-comma is the system's: on the iPad it opened the system's Settings app. The app does not take it.)
         app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
-        let done = app.buttons["Done"].firstMatch
+        let done = app.buttons["Close"].firstMatch
         XCTAssertTrue(done.waitForExistence(timeout: 5))
         sleep(1)
         shot("B20-1-settings")
@@ -545,8 +545,8 @@ final class ShellTests: XCTestCase {
         audit("B20-settings-hit-areas", types: .hitRegion)
         app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
         sleep(2)
-        note("B19-settings-escape", "Settings closed by Escape: \(!app.buttons["Done"].firstMatch.exists)")
-        if app.buttons["Done"].firstMatch.exists { app.buttons["Done"].firstMatch.tap(); sleep(2) }
+        note("B19-settings-escape", "Settings closed by Escape: \(!app.buttons["Close"].firstMatch.exists)")
+        if app.buttons["Close"].firstMatch.exists { app.buttons["Close"].firstMatch.tap(); sleep(2) }
         // Command-F opens search; Return searches and puts the keyboard away; Escape closes.
         app.typeKey("f", modifierFlags: .command)
         let field = app.textFields["search-field"]
@@ -637,7 +637,7 @@ final class ShellTests: XCTestCase {
         launch()
         app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["Done"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Close"].firstMatch.waitForExistence(timeout: 5))
         // An earlier test may have kept both sets: remove them first, so this one starts from nothing kept.
         sleep(2)
         for _ in 0..<2 {

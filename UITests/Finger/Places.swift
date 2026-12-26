@@ -168,7 +168,7 @@ extension FingerCase {
     var settingsList: CGRect { listAround(app.scrollViews.containing(.staticText, identifier: "size-sample")) }
 
     func closeSettings(file: StaticString = #filePath, line: UInt = #line) {
-        tap(inFront(buttons("Done")), "Done in Settings", file: file, line: line)
+        tap(inFront(buttons("Close")), "Done in Settings", file: file, line: line)
         goes(any("settings-title"), "Settings, after Done", file: file, line: line)
     }
 

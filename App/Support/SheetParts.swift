@@ -113,12 +113,23 @@ struct SecondaryText: View {
     @Environment(\.dynamicTypeSize) private var size
     var text: Text
     var marks = true
-    @ScaledMetric(relativeTo: .body) private var scaled: CGFloat = SheetGrid.mark
     var body: some View {
         text.sheetType(.small)
-            .padding(.leading, marks && !size.isAccessibilitySize ? max(SheetGrid.mark, scaled) + SheetGrid.gap : 0)
+            .padding(.leading, marks && !size.isAccessibilitySize ? SheetGrid.mark + SheetGrid.gap : 0)
             .padding(.bottom, 10)
             .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// Settings' sample of an article's text: a row's words, `scale` times as large, as the page's own letters are at the chosen size.
+struct PageSample: View {
+    @Environment(\.dynamicTypeSize) private var size
+    var text: String
+    var scale: CGFloat
+    var body: some View {
+        let leading = SheetType.text.leading(size) * scale
+        Text(text).font(Theme.serif(17 * scale)).lineSpacing(leading).foregroundStyle(SheetType.text.color)
+            .fixedSize(horizontal: false, vertical: true)
     }
 }
 
@@ -130,7 +141,7 @@ struct SheetClose: View {
     var action: () -> Void
     var body: some View {
         Button(action: action) {
-            InkIcon("am-close", size: 16).foregroundStyle(Theme.ink)
+            InkIcon("am-close", size: 18).foregroundStyle(Theme.ink)
                 .frame(width: 36, height: 36)
                 .background(Circle().fill(Theme.tint))
                 .frame(width: 44, height: 44)
@@ -172,6 +183,7 @@ struct SheetTitle: View {
             .accessibilityAddTraits(.isHeader)
             .accessibilityIdentifier(id)
             .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the tab screens' titles (review S-24)
+            .offset(y: -1)      // its letters stand on the line of the words in the search field
     }
 }
 
@@ -236,9 +248,6 @@ enum SheetMark {
 /// It is a picture of a row: the sheet puts a button round it.
 struct SheetRow<Under: View, Trailing: View>: View {
     @Environment(\.dynamicTypeSize) private var size
-    /// The column grows with the text up to the largest standard size. At the accessibility sizes a numeral stands in the
-    /// line, so that the words have the screen's width.
-    @ScaledMetric(relativeTo: .body) private var scaled: CGFloat = SheetGrid.mark
     var mark: SheetMark = .none
     var words: String
     /// A hair line stands over every row but the first of its group.
@@ -252,13 +261,13 @@ struct SheetRow<Under: View, Trailing: View>: View {
             switch mark {
             case .none: EmptyView()
             case .numeral(let n):
-                if !large {
+                if !large {      // at the accessibility sizes it stands in the line, so that the words have the screen's width
                     Text(n).monospacedDigit().lineLimit(1).fixedSize().sheetType(.small)
-                        .frame(width: max(SheetGrid.mark, scaled), height: line)
+                        .frame(width: SheetGrid.mark, height: line)
                 }
             case .icon(let name, let plays, let turned):
                 MovingInk(name, size: 24, plays: plays).rotationEffect(.degrees(turned)).foregroundStyle(Theme.ink)
-                    .frame(width: large ? SheetGrid.mark : max(SheetGrid.mark, scaled), height: line)
+                    .frame(width: SheetGrid.mark, height: line)
                     .accessibilityHidden(true)
             }
             VStack(alignment: .leading, spacing: 0) {

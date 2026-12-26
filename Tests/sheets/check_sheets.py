@@ -36,13 +36,11 @@ OWN = {
     "a corner or a card": r"cornerRadius|CornerRadius: *\d|\.siteCard(?:Look)?\(|SiteCard\.(?:border|tile|corner)",
 }
 ALLOWED = {
-    ".font(Theme.serif(17 * CGFloat(size / scale)))": "Settings: the sample is in the page's own letters at the chosen size",
     ".font(.system(size: 1)).opacity(0.01)": "Settings: the trace that a screen test reads, which nobody sees",
     ".tint(Theme.ink)": "Settings: the bar that shows how far a Keep has come, and the system's own controls",
     ".underline(color: Theme.hair)": "Search: the line under Show 9 more",
     ".bold().foregroundStyle(Theme.ink)": "Search: the typed word in a sentence",
     "Theme.ink.opacity(sheet && state.up ? 0.04 : 0)": "Share: the veil over the page",
-    "shape.stroke(Theme.hair, lineWidth: 1).padding(.horizontal, sheet ? -1 : 0).padding(.bottom, sheet ? -1 : 0)": "Share: the line along the panel's edge",
     "topLeadingRadius: corner, bottomLeadingRadius: sheet ? 0 : corner": "Share: the panel's corners, SheetGrid.corner",
     "bottomTrailingRadius: sheet ? 0 : corner, topTrailingRadius: corner": "Share: the panel's corners, SheetGrid.corner",
     ".shadow(color: Theme.ink.opacity(0.08), radius: 12, y: 8)": "Share: the panel's shadow on the page",

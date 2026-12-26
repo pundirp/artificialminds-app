@@ -17,7 +17,7 @@ final class NestedSettingsReturnTests: XCTestCase {
         tap("Menu", within: 30)
         tap("Settings")
         let about = app.buttons["About Artificial Minds"].firstMatch
-        XCTAssertTrue(app.buttons["Done"].firstMatch.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["Close"].firstMatch.waitForExistence(timeout: 8))
         for _ in 0..<10 {
             if about.exists && about.isHittable { break }
             app.swipeUp(velocity: .slow)
@@ -32,7 +32,7 @@ final class NestedSettingsReturnTests: XCTestCase {
         XCTAssertTrue(app.buttons["menu-articles"].firstMatch.waitForNonExistence(timeout: 8))
         tap("Close")
         app.readerSwipeBack()
-        let returned = app.buttons["Done"].firstMatch.wait(for: \.isHittable, toEqual: true, timeout: 8)
+        let returned = app.buttons["Close"].firstMatch.wait(for: \.isHittable, toEqual: true, timeout: 8)
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = "QA-056 nested return"
         shot.lifetime = .keepAlways

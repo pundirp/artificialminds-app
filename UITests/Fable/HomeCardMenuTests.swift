@@ -230,7 +230,7 @@ final class HomeCardMenuTests: XCTestCase {
         settings.tap()
         XCTAssertTrue(any("settings-title").waitForExistence(timeout: 10), "Settings opens")
         shot("settings")
-        app.buttons["Done"].firstMatch.tap()
+        app.buttons["Close"].firstMatch.tap()
         XCTAssertTrue(any("settings-title").waitForNonExistence(timeout: 8))
 
         menu()

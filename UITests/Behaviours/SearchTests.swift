@@ -44,7 +44,7 @@ final class SearchTests: FingerCase {
         sleep(2)
         goBack()
         goes(app.readerLogo, "the article, after a swipe back")
-        tap(inFront(buttons("Done")), "Close in Search")
+        tap(inFront(buttons("Close")), "Close in Search")
         openEssay(.attention)
         let title = app.webViews.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'How Attention'")).firstMatch
         appears(title, "the article's title")
@@ -60,7 +60,7 @@ final class SearchTests: FingerCase {
         let list = app.scrollViews.containing(.button, identifier: "search-group").firstMatch
         for (words, side) in [("", UIDeviceOrientation.landscapeLeft), ("o", .portrait), ("r", .landscapeRight)] {
             if !words.isEmpty { typeWords(words, into: field, "the search field") }
-            tap(inFront(buttons("Done")), "Close in Search")
+            tap(inFront(buttons("Close")), "Close in Search")
             goes(field, "Search, after Close")
             turn(side)
             openMenu()

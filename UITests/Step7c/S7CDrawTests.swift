@@ -48,7 +48,7 @@ final class S7CDrawTests: S7SBase {
     /// Back to Home from wherever the app is: sheets closed, readers popped, the Home tab.
     func toHome() {
         for _ in 0..<4 {
-            let done = app.buttons["Done"].firstMatch
+            let done = app.buttons["Close"].firstMatch
             if done.exists && done.isHittable { done.tap(); sleep(1); continue }
             if let c = topClose() { c.tap(); sleep(2); continue }
             let back = app.readerLogo

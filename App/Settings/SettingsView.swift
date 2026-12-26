@@ -27,7 +27,7 @@ struct SettingsView: View {
         @Bindable var model = model
         NavigationStack {
             VStack(spacing: 0) {
-            SheetHeader(close: "Done") { dismiss() } lead: { SheetTitle(text: Words.settings, id: "settings-title") }
+            SheetHeader(close: Words.close) { dismiss() } lead: { SheetTitle(text: Words.settings, id: "settings-title") }
                 .onSheetGrid().background(Theme.paper).zIndex(1)
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
@@ -39,8 +39,7 @@ struct SettingsView: View {
                     SheetHeading(text: "Reading", first: true)
                         .accessibilityIdentifier("settings-reading")
                     SheetRow(words: Words.textSize, rule: false)
-                    // The page's own letters at the chosen size: the one text here that is not in a style of the sheets.
-                    Text(model.index?.pieces.first(where: { $0.kind == .essay })?.card?.line ?? Words.appName).font(Theme.serif(17 * CGFloat(size / scale)))
+                    PageSample(text: model.index?.pieces.first(where: { $0.kind == .essay })?.card?.line ?? Words.appName, scale: CGFloat(size / scale))
                         .accessibilityIdentifier("size-sample")
                         .padding(.bottom, SheetGrid.gap)
                     // A plain stack: in a lazy grid the sizes under the screen's foot were never made at the largest

@@ -144,7 +144,7 @@ final class Step6ShellFixTests: XCTestCase {
             shot(label + "-after-back")
             lines.append("\(label): reader \(up ? "opened" : "NOT OPENED"); Back \(wentBack ? "pressed" : "NOT REACHED"); reader gone \(readerGone); search field hittable \(searchThere); results still there \(rowThere)")
             XCTAssertTrue(searchThere && rowThere, "Back from a result shows the search and its results")
-            let done = app.buttons["Done"].firstMatch
+            let done = app.buttons["Close"].firstMatch
             if done.exists && done.isHittable { done.tap() }
             XCTAssertTrue(tab(c.1).waitForExistence(timeout: 6), "Done closes the search")
             sleep(2)
@@ -176,7 +176,7 @@ final class Step6ShellFixTests: XCTestCase {
         XCTAssertTrue(up, "the reader opens")
         _ = back()
         sleep(3)
-        let done = app.buttons["Done"].firstMatch
+        let done = app.buttons["Close"].firstMatch
         if done.exists && done.isHittable { done.tap() }
     }
 
@@ -187,7 +187,7 @@ final class Step6ShellFixTests: XCTestCase {
         let up = landFromSearch("toddler", label: "f1-flow-toddler")
         XCTAssertTrue(up, "the reader opens over the search")
         XCTAssertTrue(back(), "Back")
-        let done = app.buttons["Done"].firstMatch
+        let done = app.buttons["Close"].firstMatch
         XCTAssertTrue(done.waitForExistence(timeout: 5), "the search is there after Back")
         done.tap()
         sleep(2)
