@@ -92,7 +92,7 @@ final class LinksTests: FingerCase {
             sleep(2)
             goBack()
             until("one step back leads to the tabs", within: 12) { !app.readerLogo.exists && tab("Home").exists }
-            XCTAssertFalse(buttons("Close").firstMatch.exists, "no experiment is left under it")
+            XCTAssertEqual(app.webViews.count, 0, "no experiment and no essay is left under it")
         }
     }
 }

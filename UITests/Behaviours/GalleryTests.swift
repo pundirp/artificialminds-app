@@ -137,7 +137,7 @@ final class GalleryTests: FingerCase {
             guard let (_, _, frame) = openAPicture() else { return }
             let n = placeInCollection(), grip = gripLine(), line = grip.frame, place = grip.place
             let film = watching(after: 1) {
-                dragGrip(grip, from: n, to: 80, speed: 600, hold: 5)
+                dragGrip(grip, from: n, to: 80, speed: 1200, hold: 5)
             }
             let held = film.map { heldGrip(on: line, in: $0) }
             say("\(still ? "still" : "moving"): the grip in \(film.count) pictures: \(held.map { $0.map { "\(Int($0))" } ?? "-" })")

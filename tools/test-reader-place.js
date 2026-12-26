@@ -756,5 +756,136 @@
     p.advance(2000);
     check('detached title falls back to original offset', p.env.scrollY, 3000);
   }
+  // An update brought another page under a kept place. Steps are as RestoreStep.messages in AMCore writes them; the block
+  // at 2000 points of 39100 stood under the reading line, which is 80 points down.
+  function changed(height, chapters = []) {
+    const p = page();
+    p.env.document.documentElement.scrollHeight = height || 40000;
+    p.add = (id, text, y, h, flags) => { const b = p.block(id, y, h, flags); b.textContent = text; return b; };
+    p.open = steps => {
+      p.start();
+      p.send({ type: 'ending', chapters, links: [], sections: [] });
+      p.send({ type: 'goto', steps, restore: true });
+      return p.env.scrollY;
+    };
+    return p;
+  }
+  const words = 'Tennessee', stood = { fraction: 0.5, progress: 0.5, depth: 1 };
+  const byWords = { kind: 'quote', quote: words, ...stood }, share = { kind: 'progress', progress: 0.5 }, top = { kind: 'top' };
+  {
+    const p = changed();
+    const shut = p.add('list', words, 0, 20);
+    shut.getClientRects = () => [];
+    shut.getBoundingClientRect = () => ({ top: 0, bottom: 0, height: 0 });
+    p.add('section', words, 21000, 40);
+    check('a changed page: words with no box are passed over', p.open([byWords, top]), 20940);
+  }
+  {
+    const p = changed();
+    p.add('one', words, 3000, 40); p.add('two', words, 19000, 40); p.add('three', words, 33000, 40);
+    check('a changed page: of the same words the nearest', p.open([byWords, top]), 18940);
+  }
+  {
+    const p = changed(0, ['ch1', 'ch2']);
+    p.add('ch1', 'First', 2000, 40); p.add('one', words, 3000, 40);
+    p.add('ch2', 'Second', 18000, 40); p.add('two', words, 19000, 40);
+    check('a changed page: the same words under the same heading', p.open([{ ...byWords, heading: 'ch1', progress: 0.1 }, top]), 2940);
+  }
+  {
+    const p = changed(0, ['ch1', 'ch2']);
+    p.add('ch1', 'First', 2000, 40); p.add('ch2', 'Second', 18000, 40); p.add('else', 'Other words', 19000, 40);
+    const at = share => [byWords, { kind: 'heading', id: 'ch1', progress: share }, top];
+    check('a changed page: the words are gone, as far under the heading', p.open(at(0.25)), 9775);
+    p.send({ type: 'goto', steps: at(0.75), restore: true });
+    check('a changed page: the heading, when that far is another chapter', p.env.scrollY, 1920);
+  }
+  {
+    const p = changed();
+    p.add('st-tennessee', 'New words', 5000, 400);
+    check('a changed page: the part with an id of its own', p.open([byWords, { kind: 'anchor', id: 'st-tennessee', fraction: 0.5 }, share, top]), 5120);
+    p.send({ type: 'goto', steps: [{ kind: 'anchor', id: 'gone', fraction: 0.5 }, share, top], restore: true });
+    check('a changed page: nothing is left but how far', p.env.scrollY, 19550);
+  }
+  {
+    const p = changed(3000);
+    p.add('all', 'Other words', 500, 40);
+    check('a much shorter page is not opened past its end', p.open([byWords, { kind: 'progress', progress: 1 }, top]), 2100);
+  }
+  {
+    const p = changed();
+    p.add('empty', '', 3000, 300);
+    check('a changed page: a picture without words is not taken for another', p.open([{ kind: 'quote', quote: '', ...stood }, share, top]), 19550);
+  }
+  {
+    const p = changed();
+    p.add('dash', '\u2014', 19000, 40);
+    check('a changed page: a dash alone is not taken for a picture',
+      p.open([{ kind: 'key', key: '811c9dc5', fraction: 0.5, progress: 0.01, depth: 1 }, { kind: 'progress', progress: 0.01 }, top]), 391);
+  }
+  {
+    const p = changed();
+    const part = p.add('st-tennessee', 'New words', 5000, 400);
+    part.contains = b => b === part;
+    p.add('table', words, 13000, 40);
+    check('a changed page: the same words outside the kept part are others',
+      p.open([{ ...byWords, anchor: 'st-tennessee' }, { kind: 'anchor', id: 'st-tennessee', fraction: 0.5 }, top]), 5120);
+  }
+  for (const id of ['ch1', 'the-first-chapter']) {
+    const p = changed(0, [id, 'ch2']);
+    const first = p.add('ch1', 'The first chapter', 2000, 40), second = p.add('ch2', 'Second', 18000, 40);
+    first.tagName = second.tagName = 'H2';
+    p.add('else', words, 19000, 40);
+    check('a changed page: the same words outside the kept chapter are others, ' + id,
+      p.open([{ ...byWords, heading: id }, { kind: 'heading', id, progress: 0.25 }, top]), 9775);
+  }
+  // A place of an earlier build has no part. Its short words are followed near by and in sight alone.
+  {
+    const p = changed(0, ['ch1', 'ch2']);
+    p.add('ch1', 'First', 2000, 40); p.add('ch2', 'Second', 30000, 40);
+    const fold = { getClientRects: () => [1], getBoundingClientRect: () => ({ top: 19000 - p.env.scrollY, bottom: 19040 - p.env.scrollY, height: 40 }) };
+    const row = p.add('row', words + ' and more', 26000, 40);
+    row.closest = s => s === 'details:not([open])' ? fold : null;
+    const at = [{ ...byWords, heading: 'ch1' }, { kind: 'heading', id: 'ch1', progress: 0.5 }, top];
+    check('an old place: short words in a closed list near by are others', p.open(at), 19550);
+    p.add('far', words, 26000, 40);
+    p.send({ type: 'goto', steps: at, restore: true });
+    check('an old place: short words far down the chapter are others', p.env.scrollY, 19550);
+    p.add('near', words, 20000, 40);
+    p.send({ type: 'goto', steps: at.map(s => s.kind === 'quote' ? { ...s, depth: 3 } : s), restore: true });
+    check('an old place: short words at another depth are others', p.env.scrollY, 19550);
+    p.send({ type: 'goto', steps: at, restore: true });
+    check('an old place: short words near by are the kept ones', p.env.scrollY, 19940);
+  }
+  {
+    const long = 'A whole line of words that no label on the page would ever hold';
+    const kept = { kind: 'quote', quote: long.slice(0, 40), ...stood };
+    const p = changed(0, ['ch1', 'ch2']);
+    p.add('ch1', 'First', 2000, 40); p.add('ch2', 'Second', 30000, 40); p.add('moved', long, 26000, 40);
+    check('an old place: a whole line is followed through its chapter', p.open([{ ...kept, heading: 'ch1' }, share, top]), 25940);
+    p.send({ type: 'goto', steps: [kept, share, top], restore: true });
+    check('an old place: and not far into another one', p.env.scrollY, 19550);
+  }
+  {
+    const p = changed();
+    p.add('one', 'Words that the page has changed by itself', 3000, 40);
+    p.add('two', words, 19000, 40);
+    check('an unchanged page: the path decides alone, whatever words stand there',
+      p.open([{ kind: 'path', path: [0], fraction: 0.5 }, byWords, top]), 2940);
+  }
+  {
+    const p = page();
+    const part = p.block('part', 1000, 1000);
+    p.env.document.body.contains = el => el === part;
+    part.querySelectorAll = () => [];
+    part.closest = s => s === '[id]' ? part : null;
+    p.start();
+    p.fire('touchstart');
+    p.scroll(1420);
+    part.y = 3000; part.height = 4000;          // a turn before the place is written down
+    p.advance(200);
+    const saved = p.posted.filter(m => m.type === 'place').pop();
+    check('both fractions are of the same layout', saved.anchorFraction, saved.fraction);
+    check('and of the one the reader saw', saved.anchorFraction, 0.5);
+  }
   if (failed) throw Error(failed + ' reader place checks failed');
 })();

@@ -189,7 +189,7 @@ final class SearchTests: FingerCase {
                     if seen.count <= names.count - 2 { starts.append(titleStart(r.frame, numbered: true)) }
                 }
             }
-            drag(-0.6 * part.height, in: part)
+            drag(-0.6 * part.height, in: part, speed: 400, hold: 0.5)       // slow, or rows glide past unseen
         }
         appears(last, "the map's last row")
         XCTAssertEqual(seen.count, names.count, "the articles of the map: \(seen)")

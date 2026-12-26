@@ -107,7 +107,7 @@ final class ExperimentsTests: FingerCase {
         openExperiment("where-the-light-begins")
         func words(_ s: String) -> XCUIElement { app.webViews.staticTexts[s].firstMatch }
         let noLine = words("Drag the red line."), noMarker = words("Then drag the marker."), bee = words("Bee")
-        bringToTheMiddle(bee, "the column of animals")
+        bringToTheMiddle(bee, "the column of animals", x: bring(bee, "the column of animals").midX)      // beside the marker, which a finger would carry
         XCTAssertTrue(noLine.exists && noMarker.exists, "nothing is answered yet")
         let part = readable
         // The line's band at the left, the middle, and the marker's band at the right.
