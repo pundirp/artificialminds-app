@@ -10,7 +10,7 @@ final class PictureStandTests: XCTestCase {
     private let lines = 48.0
 
     /// The heights of a title and a note, by the letters that go on a line.
-    private func words(_ p: Picture, _ width: Double) -> (title: Double, note: Double) {
+    private func words(_ p: AMCore.Picture, _ width: Double) -> (title: Double, note: Double) {
         let column = min(width, 640), note = (p.note ?? "").count
         return ((Double(p.title.count + 2) * 8.6 / (column - 104)).rounded(.up) * 25,
                 note == 0 ? 0 : (Double(note) * 7.6 / column).rounded(.up) * 24)
