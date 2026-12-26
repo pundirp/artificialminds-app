@@ -23,20 +23,19 @@ final class ProbeTests: FingerCase {
         tap(app.buttons["Close search"].firstMatch, "Close")
         openMenu(); let map = app.buttons["menu-map"].firstMatch; tap(map, "map"); sleep(1); shot("5-menu-map")
     }
-    func testKeyboardProbe() {
+    func testShortLists() {
         launch()
-        let field = search(for: "octopus"); sleep(2)
-        func tell(_ w: String) {
-            let p = any("h21-probe"), l = app.scrollViews.containing(.button, identifier: "search-row").firstMatch
-            say("PROBE \(w): \(p.exists ? p.label : "none") LIST \(l.exists ? l.frame : .null) KEYS \(app.keyboards.firstMatch.exists ? app.keyboards.firstMatch.frame : .null) field \(field.frame)")
+        let field = search(for: "x")
+        for w in isPad ? ["correction", "ordinary", "windows", "strongest", "signals", "simpler", "octopus"] : ["lobster", "piano", "violin", "umbrella", "whale", "octopus"] {
+            tap(inFront(buttons("Clear")), "Clear")
+            typeWords(w, into: field, "field"); sleep(1)
+            let rows = { self.everything().filter { ["search-row", "search-section", "search-more", "search-group"].contains($0.id) }.map(\.frame) }
+            let a = rows(), top = app.keyboards.firstMatch.frame.minY - 19, foot = isPad ? 1344.0 : 667.0
+            let low = a.map(\.maxY).max() ?? 0
+            drag(-150, from: CGPoint(x: window.midX, y: top - 60), speed: 300, hold: 0.5); sleep(1)
+            let b = rows()
+            say("PROBE \(w): \(a.count) rows, lowest \(low), keys from \(top), foot \(foot), \(low > top && low + 44 < foot ? "SHORT" : "-"); after a drag \(b.map(\.maxY).max() ?? 0)")
         }
-        tell("typed")
-        let row = app.buttons.matching(identifier: "search-row").firstMatch, k = app.keyboards.firstMatch.frame.minY
-        for up: CGFloat in [5, 15, 25, 40] {
-            let before = row.frame.minY; drag(-120, from: CGPoint(x: window.midX, y: k - up), speed: 400, hold: 0.4)
-            say("PROBE from \(up) over the keys: moved \(row.frame.minY - before)"); drag(100, from: CGPoint(x: window.midX, y: k - 180), speed: 400, hold: 0.4)
-        }
-        tell("dragged")
     }
     func testPicturesLarge() {
         for size in ["XXXL", "AccessibilityXXXL"] {

@@ -82,9 +82,7 @@ final class SearchTests: FingerCase {
         appears(app.buttons.matching(identifier: "search-row").firstMatch, "results")
         sleep(1)                             // the fuller search, once typing has stopped
         let keys = app.keyboards.firstMatch
-        // The keyboard's ground begins some 20 points over the frame of its keys, and a finger that lands there scrolls nothing.
-        var list = app.scrollViews.containing(.button, identifier: "search-row").firstMatch.frame.intersection(window)
-        list.size.height = min(list.maxY, keys.frame.minY - 24) - list.minY
+        let list = listInSight()
         var last: Seen?
         let end = Date().addingTimeInterval(60)
         while Date() < end {
@@ -157,6 +155,15 @@ final class SearchTests: FingerCase {
                                                       compatibleWith: UITraitCollection(preferredContentSizeCategory: .accessibilityExtraExtraExtraLarge))
     }
 
+    /// The list's part of the screen, over the keyboard when one is up. The keyboard's ground begins some 20 points over the
+    /// frame of its keys, and a finger that lands there scrolls nothing.
+    private func listInSight() -> CGRect {
+        var list = app.scrollViews.containing(.button, identifier: "search-group").firstMatch.frame.intersection(window)
+        let keys = app.keyboards.firstMatch
+        if keys.exists { list.size.height = min(list.maxY, keys.frame.minY - 24) - list.minY }
+        return list
+    }
+
     /// The field stands in a box with a border in ink.
     private func standsInItsBox(_ field: XCUIElement) {
         for (edge, side) in [(CGRectEdge.minYEdge, "over"), (.maxYEdge, "under")] {
@@ -202,7 +209,7 @@ final class SearchTests: FingerCase {
         XCTAssertTrue(pages.exists, "\(when): the name of the first group")
         XCTAssertGreaterThan(pages.frame.minY, first.frame.maxY - 1, when)
         XCTAssertGreaterThan(story.frame.midY, pages.frame.maxY, when)
-        let list = app.scrollViews.containing(.button, identifier: "search-group").firstMatch.frame.intersection(window)
+        let list = listInSight()
         let chapter = app.buttons.matching(NSPredicate(format: "identifier == 'search-section' AND label == 'Is there anyone in there to feel? Now, humans'")).firstMatch
         bring(chapter, "\(when): the second chapter of the second article", in: list)
         XCTAssertEqual(chapter.value as? String, "II", when)

@@ -48,6 +48,10 @@ jobs:
             rm -rf App AMCore Contract; git checkout -q FETCH_HEAD -- App AMCore Contract > /dev/null || exit 1
             [ "${{ matrix.tag }}" != se-main-all ] || { rm -rf UITests; git checkout -q FETCH_HEAD -- UITests > /dev/null || exit 1; }
           fi
+          if [ "${{ matrix.kind }}" = room ]; then python3 -c "
+          p='App/Search/SearchView.swift'; s=open(p).read()
+          s=s.replace('                .padding(.bottom, covered)\n','').replace('            .ignoresSafeArea(.keyboard)\n','            .roomForKeyboard()\n',1).replace('            .coveredByKeyboard(\$covered)\n','')
+          open(p,'w').write(s)" || exit 1; grep -c roomForKeyboard App/Search/SearchView.swift; fi
           cp .github/h21/ProbeTests.swift UITests/Behaviours/ProbeTests.swift
           mkdir -p .vs vs-out
           echo "GATE the tree is ready"
