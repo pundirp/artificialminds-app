@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import { linkWords } from './crawl/words.mjs';
 import { FIXED, machineFiles, more, privateMore } from './files-more.mjs';
+import { factsOf } from './lib/facts.mjs';
 import { ADDRESS, inside, parts, tags, unescape, words } from './lib/site.mjs';
 
 const COUNTER = /^(gc\.zgo\.at|[\w-]+\.goatcounter\.com)$/;
@@ -76,7 +77,9 @@ export const checks = {
     const faults = [], known = new Map(); let n = 0;
     const flat = (x) => x.normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu, '').toLowerCase();
     const text = (f) => { if (!known.has(f)) known.set(f, flat(words(s.text(f)) + (f.startsWith('stillpoint/collection') ? s.text('stillpoint/data.js') : ''))); return known.get(f); };
-    for (const p of JSON.parse(s.text('search-index.json')).pieces) {
+    const { pieces } = JSON.parse(s.text('search-index.json'));
+    for (const f of Object.keys(factsOf(s).articles)) if (!pieces.some((p) => p.u === f && p.s.length > 3)) faults.push({ page: 'search-index.json', says: `the search does not know an article of the menu: ${f}` });
+    for (const p of pieces) {
       if (!s.files.has(p.u)) { faults.push({ page: 'search-index.json', says: `the search lists a page that is not there: ${p.u}` }); continue; }
       const lost = p.s.map((x) => x[0]).filter((x) => { n++; return !text(p.u).includes(flat(x)); });
       // One fault for each sentence, so that a known one hides no other.

@@ -295,6 +295,27 @@ def _(s): t=s.read(PRIV); i=t.index('https://wa.me/'); s.write(PRIV,t[:i]+t[i:].
 def _(s): s.sub(PRIV,'https://wa.me/?text=','https://wa.me/?text=X%20')
 @p('A paragraph stands twice','site-outcomes',PRIV)
 def _(s): s.sub(PRIV,'<p class="r-body"><span class="r-bold">Anonymous usage data.','<p class="r-body">Artificial Minds respects your privacy.</p><p class="r-body"><span class="r-bold">Anonymous usage data.')
+# ---- ten of the builder's own
+@p('The space between the paragraphs is gone','site-layout',PRIV)
+def _(s): css(s,PRIV,'p.r-body{margin:0!important}')
+@p('Two pictures on the front page have changed places','site-outcomes',HOME)
+def _(s): s.swap(HOME,'img/home/01-stillpoint-knot-700','img/home/10-feel-search-me-g20-700')
+@p('No word of the page can be selected or copied','site-layout',PRIV)
+def _(s): css(s,PRIV,'body{-webkit-user-select:none!important;user-select:none!important}')
+@p('A reader on a phone cannot enlarge the page','site-heads',PRIV)
+def _(s): s.write(PRIV,re.sub(r'<meta name="viewport"[^>]*>','<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">',s.read(PRIV),count=1))
+@p('On phones the page does not scroll','site-layout',PRIV,'webkit')
+def _(s): css(s,PRIV,'@media(max-width:600px){html,body{overflow:hidden!important;height:100%!important}}')
+@p('The page stands frozen after it opens','site-loads',PRIV)
+def _(s): js(s,PRIV,'addEventListener("load",function(){setTimeout(function(){var x=0;for(var i=0;i<6e9;i++)x+=i},300)})')
+@p('The page says that it is written in French','site-heads',PRIV)
+def _(s): s.sub(PRIV,'<html lang="en"','<html lang="fr"')
+@p('The search has lost one whole article','site-search-list')
+def _(s): J=json.loads(s.read('search-index.json')); J['pieces']=[q for q in J['pieces'] if q['u']!=TOD]; s.write('search-index.json',json.dumps(J))
+@p('The lines of the text run over the whole width of a computer','site-layout',PRIV)
+def _(s): css(s,PRIV,'main,article,section,.wrap,.page,.sheet,.leaf,.col,p,li{max-width:none!important;width:auto!important}.section{display:block!important}')
+@p('The browser\'s Back leaves the canon while a book is open','site-outcomes',CANON)
+def _(s): s.head(CANON,'<script>history.pushState=function(){}</script>')
 
 
 def main():
@@ -325,10 +346,12 @@ def main():
                 if f.endswith(".json"):
                     x = json.load(open(os.path.join(out, f), encoding="utf-8"))
                     found += [(y["id"], y["says"]) for y in x.get("faults", []) if "could not go on" not in y["says"] and y["key"] != "NOTHING"] + [("site-outcomes", y["says"]) for y in x.get("changes", [])]
+            if not os.path.exists(os.path.join(out, engine + ".json")):
+                raise ValueError("the browser did not run: " + (r.stderr or r.stdout).strip()[-300:])
             mine = [y for y in found if y[0] == test]
             verdict, words = ("READ" if found and all(y[0] == "site-outcomes" for y in found) else "FAIL" if mine else "FAIL BY ANOTHER TEST" if found else "MISSED"), " || ".join(y[1][:230] for y in (mine or found)[:2]) or r.stdout.strip()[-300:]
         except (AssertionError, AttributeError, ValueError, IndexError) as e:
-            verdict, words = "DOES NOT FIT", f"the site moved: {str(e)[:120]}"
+            verdict, words = "DOES NOT FIT", str(e)[:300]
         finally:
             shutil.rmtree(out, ignore_errors=True)
             if s:

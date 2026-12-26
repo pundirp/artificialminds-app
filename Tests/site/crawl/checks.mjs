@@ -185,7 +185,7 @@ export async function clipping(w) {
 }
 // ---- Mirror Search: the report that is filed is the one that was written
 export async function mirror(w, { what }) {
-  const typed = /"(.+)" typed$/.exec(what)?.[1]; if (typed) w.typed = typed; if (!w.typed || !/, then key Enter$/.test(what)) return;
+  const typed = /, "([^"]+)"(?: \(\d+ letters\))? typed$/.exec(what)?.[1]; if (typed) w.typed = typed; if (!w.typed || !/, then key Enter$/.test(what)) return;
   const is = await w.in(() => document.getElementById('yourstext').textContent); if (!is.includes(w.typed.slice(0, 40))) return [`"${w.typed}" was written, and the report reads "${is.slice(0, 60)}"`];
 }
 // ---- the Grammar Trap: the word that was lifted is the last in the tray

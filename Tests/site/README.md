@@ -23,6 +23,11 @@ that go, one on each line; leave the option out when none goes. Neither folder i
 - `FAIL`, 1: something is broken. Do not publish. Each line is one fault: the page, what a reader would see, the browser and the width.
 - `STOP`, 2: the test itself could not run. The line says why.
 
+What is certainly broken is a `FAIL`: a link or a share button that leads to a wrong place, Menu or Copy link that answers late or wrongly,
+a key that does nothing where a press works, letters in a typeface that is not the site's, lines or paragraphs pressed together, a picture
+that does not load or stands on its head, a page that a finger cannot scroll, words that a phone does not get. `READ` is for what nobody but a person can
+judge: other words, another picture, another order.
+
 After `PASS` or a read `READ`, put the line `Short test: read` into the commit message of the site.
 
 Measured on a machine with two cores: one essay takes 252 seconds, and 184 while the walk of the published page is still kept. A new menu on
@@ -61,7 +66,7 @@ A change of the site is judged against the site as it was, and not against files
 
 A fault that stood on the site before is the same in both walks. These rules need no yardstick: the words of a link against its place
 (`site-link-words`), what a press shows against the site's own data (`site-cross`, in `crawl/checks.mjs`), the place where a link comes out
-(`site-landings`), a control that cannot be used (`site-reach`), a word that no act brings out (`site-hidden-text`), and a box that does not
+(`site-landings`), a control that cannot be used (`site-reach`), a key or a button that is dead (`site-cross`, in `crawl/walk.mjs`), a word that no act brings out (`site-hidden-text`), and a box that does not
 fit (`site-fits`).
 
 Two walks of the same page on two machines are not always alike: 5 of 7,383 acts differed over three runs, on the law's map in Safari's engine
@@ -82,7 +87,9 @@ logic in Firefox alone; words that a window of 768 points alone shows wrong; the
   or a larger one is new. Never a row for what an act shows. `lib/known.mjs` explains the fields.
 - `crawl/honest.json`: links whose words and place differ for a good reason, each read by a person. `fixed.json`: what no file of the site can
   be asked, such as its domain and who wrote Twain's sentences.
-- `plants.py`: faults planted one at a time in a scratch copy. Run those of a test after you change it.
+- `plants.py`: faults planted one at a time in a scratch copy, and whether each gives `FAIL`, `READ` or nothing. Run those of a test after you
+  change it. All of them on GitHub: `gh workflow run site.yml --ref BRANCH -f plants=yes`, about 20 minutes on ten machines.
+- `fixed.json` also names the site's typefaces, the services of the share card, and the pages that have no menu or no share card.
 
 **A new interactive needs no test.** The walk finds it, and the short test tells what it shows. When the page's own data can say what is
 right, add a rule to `crawl/checks.mjs`. A test of its own is for an act that the walk cannot make.

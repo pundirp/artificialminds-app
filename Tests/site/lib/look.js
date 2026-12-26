@@ -116,6 +116,19 @@
   const most = [...prose].sort((a, b) => b[1] - a[1])[0]; if (most && FACES.includes(most[0]) && !prose.has(FACES[0])) out.type.push({ kind: 'FACE', where: 'the page', words: 'its running text', by: most[0] });
   for (const f of document.fonts) if (f.status === 'error') out.type.push({ kind: 'FACE', where: 'the page', words: `the file of ${f.family} did not load`, by: f.family });
   for (const e of document.querySelectorAll('p,li,dd,blockquote')) { const s = style(e), high = parseFloat(s.lineHeight), by = Math.round(high / parseFloat(s.fontSize) * 100) / 100; if (by < 1.2 && e.innerText.length > 80 && seen(e) && e.getBoundingClientRect().height > high * 1.8) { out.type.push(item('CRAMPED', e, e.innerText, by)); break; } }
+  // A page that a reader can scroll, copy from and read without losing the line. A script can scroll a page that a finger cannot.
+  const [html, body] = [document.documentElement, document.body].map(style), held = /hidden|clip/, whole = (kind, words, by) => out.type.push({ kind, where: 'the page', words, by });
+  if ((held.test(html.overflowY) || html.overflowY === 'visible' && held.test(body.overflowY)) && Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) > innerHeight + 50) whole('HELD', 'overflow');
+  let before = null, tight = 0, gaps = 0, copy = 0, wide = 0, ps = 0;
+  for (const e of document.querySelectorAll('p')) {
+    if (e.closest('figure,aside,svg,table') || flat(e.innerText).length < 80 || !seen(e)) { before = null; continue; }
+    const s = style(e), r = e.getBoundingClientRect(), size = parseFloat(s.fontSize), rows = Math.round((r.height - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom)) / parseFloat(s.lineHeight)); ps++;
+    if (s.userSelect === 'none' || s.webkitUserSelect === 'none') copy++;
+    if (flat(e.innerText).length / Math.max(1, rows) > 110) wide++;
+    if (before && e.previousElementSibling === before) { gaps++; if (r.top - before.getBoundingClientRect().bottom < size * .15 && parseFloat(s.textIndent) < size / 2) tight++; }
+    before = e;
+  }
+  if (tight > gaps / 2) whole('JOINED', `${tight} of ${gaps} paragraphs`); if (copy > ps / 2) whole('NO-COPY', `${copy} of ${ps} paragraphs`); if (wide > ps / 3) whole('WIDE', `${wide} of ${ps} paragraphs`);
   // A picture stands the way it was drawn. The back of a card is turned, and nobody sees it.
   for (const e of document.querySelectorAll('img,svg,canvas')) {
     if (!drawn(e)) continue; let m = new DOMMatrix(), back = false;

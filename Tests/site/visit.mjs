@@ -26,6 +26,10 @@ const SAYS = {
   INKLESS: () => 'words in a drawing have the colour of the ground behind them, so nobody sees them',
   FACE: (f) => `words are set in "${f.by}", which is not the typeface of the site for them`,
   CRAMPED: (f) => `the lines of a paragraph are pressed together: ${f.by} times the size of the letters`,
+  HELD: () => 'the page is longer than the window and a finger cannot scroll it',
+  JOINED: () => 'there is no space between one paragraph and the next',
+  'NO-COPY': () => 'the words of the page cannot be selected or copied',
+  WIDE: () => 'the lines of the text are longer than 110 letters',
   TURNED: () => 'a picture stands upside down, on its side or mirrored',
   PURPLE: () => 'purple stands on the page',
 };
@@ -147,6 +151,10 @@ test('site-loads', { pages: (s) => s.pages, on: [PHONE, 'webkit 1280', 'chromium
   }
   // ---- loading. Errors, lost files and outside hosts are told after every visit, by run.mjs.
   t.did('site-loads');
+  // How long the page could not answer while it opened. Chrome's engine alone tells.
+  const stood = await t.p.evaluate(() => new Promise((f) => { let most = 0; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) most = Math.max(most, e.duration); }).observe({ type: 'longtask', buffered: true }); } catch { /* another engine */ } setTimeout(() => f(Math.round(most)), 60); }));
+  if (process.env.SITE_SHOW) console.log(`stood still ${stood} ms: ${t.page} ${t.engine} ${t.width}`);
+  await t.expect(stood < 2000, `the page stood still for ${Math.round(stood / 100) / 10} seconds and answered nothing`, { key: 'FROZEN' });
   if ([PHONE, COMPUTER].includes(`${t.engine} ${t.width}`)) await hands(t);
   if (t.asked.length > 2) await t.fault(`the visit counter was asked ${t.asked.length} times on one visit`, { shot: false });
 });
