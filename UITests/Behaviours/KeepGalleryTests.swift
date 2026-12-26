@@ -25,12 +25,12 @@ final class KeepGalleryTests: FingerCase {
         until("the switch is \(state) \(when), it says '\(row.value ?? "")'", within: 5, file: file, line: line) { (row.value as? String)?.hasPrefix(state + ", ") == true }
     }
 
-    private var trace: String { any("keep-trace").label }
-    private func number(_ of: String) -> Int { trace.components(separatedBy: ", ").first { $0.hasSuffix(" " + of) }.flatMap { Int($0.prefix { $0.isNumber }) } ?? -1 }
+    private var keepTrace: String { any("keep-trace").label }
+    private func number(_ of: String) -> Int { keepTrace.components(separatedBy: ", ").first { $0.hasSuffix(" " + of) }.flatMap { Int($0.prefix { $0.isNumber }) } ?? -1 }
 
     private func allArrive(within seconds: Double, _ how: String, file: StaticString = #filePath, line: UInt = #line) {
-        until("\(how): all pictures of the gallery arrive by themselves, the app says '\(trace)'", within: seconds, file: file, line: line) { trace.hasPrefix("whole") }
-        say("\(how): \(trace)")
+        until("\(how): all pictures of the gallery arrive by themselves, the app says '\(keepTrace)'", within: seconds, file: file, line: line) { keepTrace.hasPrefix("whole") }
+        say("\(how): \(keepTrace)")
     }
 
     /// The bytes in the app's store, once the app has done its own downloads and they stand still.
@@ -90,20 +90,20 @@ final class KeepGalleryTests: FingerCase {
         launch(.keeping, site + ["-uiTestingForce", "PICTURESLATE"], environment: folder)
         _ = bringTheRow()
         isAt("On", "after a new start with a connection")
-        XCTAssertTrue(trace.hasPrefix("part"), "the quit comes in the middle, else this test proves nothing; the app says '\(trace)'")
+        XCTAssertTrue(keepTrace.hasPrefix("part"), "the quit comes in the middle, else this test proves nothing; the app says '\(keepTrace)'")
 
         launch(.keeping, site + ["-uiTestingForce", "PICTURESMISS"], environment: folder)
         _ = bringTheRow()
         isAt("On", "after a quit in the middle")
         allArrive(within: 60, "after a quit, with pictures that failed at first")
-        XCTAssertGreaterThan(number("breaks"), 0, "some pictures failed at first, else this test proves nothing; the app says '\(trace)'")
+        XCTAssertGreaterThan(number("breaks"), 0, "some pictures failed at first, else this test proves nothing; the app says '\(keepTrace)'")
 
         folder = ["AM_SITE_TEST_ID": UUID().uuidString]
         launch(.keeping, site + ["-uiTestingForce", "PICTURESLATE", "-uiTestingCutAt", "14", "-uiTestingCutFor", "8"], environment: folder)
         _ = bringTheRow()
         turn("On")
         until("the connection goes in the middle of the download", within: 20) { number("breaks") > 0 }
-        XCTAssertTrue(trace.hasPrefix("part"), "the connection goes in the middle, else this test proves nothing; the app says '\(trace)'")
+        XCTAssertTrue(keepTrace.hasPrefix("part"), "the connection goes in the middle, else this test proves nothing; the app says '\(keepTrace)'")
         isAt("On", "with the connection gone")
         allArrive(within: 70, "after the connection came back")
     }
