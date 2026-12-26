@@ -65,7 +65,7 @@ export class Walk {
   // The things in sight. How each was reached is kept, so that it can be reached again.
   async controls() { const l = await this.in(() => siteEyes.controls()); for (const c of l) { this.info.set(c.name, c); if (!this.paths.has(c.name)) this.paths.set(c.name, this.last ? [...(this.paths.get(this.last[0]) || []), ...Array(this.last[1]).fill(this.last[0])] : []); } return l; }
   // Left alone, with the reason. A rule with `few` takes the first ones of its kind and leaves the rest.
-  skipped(name) { return this.hints.skip.find((s) => { if (!new RegExp(s.what).test(name)) return false; if (!s.few || this.done.get(name)) return !s.few; const took = [...this.done.keys()].filter((x) => new RegExp(s.what).test(x)).length; return took >= s.few; }); }
+  skipped(name) { return this.hints.skip.find((s) => { if (s.touch && !this.t.touch || !new RegExp(s.what).test(name)) return false; if (!s.few || this.done.get(name)) return !s.few; const took = [...this.done.keys()].filter((x) => new RegExp(s.what).test(x)).length; return took >= s.few; }); }
 
   // ---- acts
   async act(what, f, { link = false, ms = 1500, patience = 12000, quiet = false, by, anew = false } = {}) {
