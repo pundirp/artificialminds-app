@@ -291,14 +291,14 @@ struct PictureViewer: View {
     /// `room` is nil on a phone held sideways, where the picture has the height to itself.
     private func pages(_ pictures: [Picture], _ room: ViewerRoom?) -> some View {
         place.room = room
+        let shown = trip == nil && (arrived || start?.from == nil)
         return TabView(selection: $current) {
             ForEach(pictures) { p in
-                ZoomablePicture(picture: p, isCurrent: p.id == current, place: place, room: room, onPullDown: { close(pulled: $0) }).tag(p.id)
+                ZoomablePicture(picture: p, isCurrent: p.id == current, shown: shown, place: place, room: room, onPullDown: { close(pulled: $0) }).tag(p.id)
             }
         }
         .tabViewStyle(.page(indexDisplayMode: .never))
-        // Never quite clear while a copy of the picture is on its way: a finger that is quicker still finds the pages.
-        .opacity(fading ? 0 : trip == nil && (arrived || start?.from == nil) ? 1 : (TestSwitch.force("H2305") ? 0.05 : TestSwitch.force("H2311") ? 0.011 : 0.02))
+        .opacity(fading ? 0 : 1)
         .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .global) }) { place.pages = $0 }
         .onChange(of: current) { _, id in
             showNote = false
@@ -613,6 +613,7 @@ struct ZoomablePicture: View {
     @Environment(AppModel.self) private var model
     var picture: Picture
     var isCurrent: Bool
+    var shown: Bool
     var place: ViewerPlace
     /// The rule for the picture's size and place, nil where it has the whole box.
     var room: ViewerRoom?
@@ -622,7 +623,7 @@ struct ZoomablePicture: View {
         GeometryReader { g in
             let box = CGSize(width: max(1, g.size.width - PictureViewer.side * 2), height: max(1, g.size.height))
             let tall = ViewerRoom.tall(picture, in: box, room)
-            ZoomHost(content: AnyView(PictureFace(picture: picture, tall: tall).environment(model)), isCurrent: isCurrent,
+            ZoomHost(content: AnyView(PictureFace(picture: picture, tall: tall).environment(model)), isCurrent: isCurrent, shown: shown,
                      aspect: picture.aspect, tall: tall, place: place, onPullDown: onPullDown)
                 .padding(.horizontal, PictureViewer.side)
         }
@@ -729,6 +730,9 @@ private struct PictureFace: View {
 struct ZoomHost: UIViewRepresentable {
     var content: AnyView
     var isCurrent: Bool
+    /// False while a copy of the picture is on its way. Then this one is all but clear, and a finger that is quicker still finds it.
+    /// UIKit sees to that: a page that SwiftUI makes this faint gets no touch (seen in a test, 26 December 2026).
+    var shown: Bool
     var aspect: Double
     /// How tall the whole picture is drawn, in the middle of the box.
     var tall: CGFloat
@@ -740,6 +744,7 @@ struct ZoomHost: UIViewRepresentable {
 
     func makeUIView(context: Context) -> ZoomScrollView {
         let sv = ZoomScrollView()
+        sv.alpha = shown ? 1 : 0.011
         sv.minimumZoomScale = 1
         sv.maximumZoomScale = 4
         sv.showsHorizontalScrollIndicator = false
@@ -781,6 +786,7 @@ struct ZoomHost: UIViewRepresentable {
     func updateUIView(_ sv: ZoomScrollView, context: Context) {
         context.coordinator.parent = self
         context.coordinator.host?.rootView = content
+        sv.alpha = shown ? 1 : 0.011
         // A picture swiped away goes back to its whole view.
         if !isCurrent {
             if sv.zoomScale > 1.001 { sv.setZoomScale(1, animated: false) }

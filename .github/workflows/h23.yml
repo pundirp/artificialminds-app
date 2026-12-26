@@ -79,7 +79,7 @@ jobs:
             for _ in $(seq 120); do [ -f .gate/se.up ] && break; sleep 1; done
             S=ShotTests
             for dev in se; do
-              ( go "new-$dev" "$W" $dev ShotTests ) &
+              ( go "new-$dev" "$W" $dev ShotTests GalleryTests ViewerTests/testEveryPictureHasItsMiddleOnOneLine FlashTests/testAPictureIsThereBeforeItsLargeFile ) &
             done
             wait
           } | python3 -u Tests/gate/scrub.py
