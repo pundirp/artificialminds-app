@@ -1,0 +1,37 @@
+# Temporary, on a branch that is never merged: the Settings rows of the full run and their faults, one job at a time.
+name: settings-mac
+on:
+  push:
+    branches: [fable/settings-1226-h22-plants]
+    paths: ['.github/workflows/settings-mac.yml']
+permissions:
+  contents: read
+concurrency:
+  group: settings-mac
+  cancel-in-progress: false
+jobs:
+  rows:
+    uses: ./.github/workflows/mac.yml
+    with:
+      level: full
+      head: d7c5358f81c9c0dc9002cac5f6ef4ef86edf3222
+      shard: '1'
+      only: settings-four-sizes@se settings-back-to-its-row@se settings-scroll-sets-nothing@se settings-keep-and-remove settings-keep-carries-on settings-keep-row settings-sections@se settings-spoken sheets-share-edges@se
+  faults-1:
+    needs: [rows]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/mac.yml
+    with:
+      level: gate
+      head: ${{ github.sha }}
+      shard: p1
+      plants: words-set-a-size,preview-stays,handle-glides-all-the-same,scroll-sets-the-size,line-in-settings,sections-stand-closer,preview-read-aloud
+  faults-2:
+    needs: [faults-1]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/mac.yml
+    with:
+      level: gate
+      head: ${{ github.sha }}
+      shard: p2
+      plants: voiceover-cannot-turn-the-switch,off-leaves-the-bytes,keep-forgotten-after-a-quit,keep-gives-up,short-push-does-nothing,row-tells-its-progress,switch-stays-on-a-full-device
