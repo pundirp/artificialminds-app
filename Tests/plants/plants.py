@@ -186,7 +186,7 @@ plant("slider-takes-the-stop-before", "text-size-slider", "A tap on a stop of th
 plant("handle-stays-where-it-was-let-go", "text-size-slider", "Let go beside a stop, the handle stays there and names a size it does not stand on", says="the handle stands on the stop")
 plant("slider-line-stays-grey", "text-size-slider", "The line is grey on both sides of the handle", says="in ink up to the handle alone")
 plant("preview-stays", "text-size-preview", "The words under the slider stay as large as they were", says="the lines of the preview stand")
-plant("preview-box-grows", "text-size-preview", "The pink box grows with its words, and all under it jumps", says="one height at every size")
+plant("preview-box-grows", "text-size-preview", "The pink box grows with its words, and all under it jumps", says="one height at every size|have faded at its foot")
 plant("scroll-sets-the-size", "text-size-scroll-safe", "A finger that comes down on the slider and scrolls sets the text size", says="leaves the size alone|scrolls Settings")
 plant("voiceover-cannot-adjust", "text-size-spoken", "VoiceOver reads the slider and a swipe up on it does nothing", says="VoiceOver after up")
 plant("preview-read-aloud", "text-size-spoken", "VoiceOver reads a line about an essay after Text size", says="are not read out")
@@ -448,7 +448,7 @@ private struct PlantedFoot: ViewModifier {
     ("App/Shell/AppModel.swift", "if want { l.keep.insert(.galleryPictures) } else", 'if want { if TestSwitch.plant != "keep-forgotten-after-a-quit" { l.keep.insert(.galleryPictures) } } else if TestSwitch.plant != "off-keeps-the-pictures"'),
     ("App/Shell/AppModel.swift", "let pause = KeepPass.pause(afterMisses: keepMisses)", 'let pause = TestSwitch.plant == "keep-gives-up" ? 9999 : KeepPass.pause(afterMisses: keepMisses)'),
     ("App/Shell/AppModel.swift", "guard let fetcher, let was = galleryWanted, was != on else { return }", 'guard let fetcher, let was = galleryWanted, was != on, online || TestSwitch.plant != "switch-dead-without-connection" else { return }'),
-    ("App/Shell/AppModel.swift", "guard generation == keepGeneration, galleryWanted == true else { return }", 'guard generation == keepGeneration, galleryWanted == true, TestSwitch.plant != "switch-stays-on-a-full-device" else { return }'),
+    ("App/Shell/AppModel.swift", "guard generation == keepGeneration, galleryWanted == true, galleryIsFilling else { return }", 'guard generation == keepGeneration, galleryWanted == true, galleryIsFilling, TestSwitch.plant != "switch-stays-on-a-full-device" else { return }'),
     ("App/Settings/SettingsView.swift", "        if model.storeFull {\n", '        if TestSwitch.plant == "keep-row-tells-its-progress", model.galleryWanted == true { SecondaryText(text: Text(verbatim: "Keeping, 15 of 99 files"), marks: false) }\n        if model.storeFull {\n'),
     ("App/Support/SheetParts.swift", "Capsule().fill(on ? Theme.ink :", 'Capsule().fill(on ? TestSwitch.plant == "switch-in-another-colour" ? Color.green : Theme.ink :'),
     ("App/Support/SheetParts.swift", ".accessibilityAction { flip() }", '.accessibilityAction { if TestSwitch.plant != "voiceover-cannot-turn-the-switch" { flip() } }'),

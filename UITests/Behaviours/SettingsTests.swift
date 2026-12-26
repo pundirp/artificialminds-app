@@ -134,8 +134,8 @@ final class SettingsTests: FingerCase {
         let places = watching(after: 0.6) { slider.choose(135) }.compactMap { handle(of: slider, in: $0) }
         say("the handle in \(places.count) pictures: \(places.map { Int($0) }), from \(Int(from)) to \(Int(to))")
         XCTAssertGreaterThan(places.count, 3, "pictures of the slider")
-        XCTAssertEqual(places.last ?? 0, to, accuracy: 2, "the handle stands on the last stop")
         XCTAssertEqual(places.filter { abs($0 - from) > 3 && abs($0 - to) > 3 }, [], "with Reduce Motion the handle is never between two stops")
+        XCTAssertEqual(places.last ?? 0, to, accuracy: 2, "the handle stands on the last stop")
     }
 
     /// No hair line stands in Settings. Its three sections are parted by 40 points over each heading and 8 under it. In the last

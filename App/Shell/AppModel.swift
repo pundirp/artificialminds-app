@@ -60,6 +60,8 @@ final class AppModel {
     /// The gallery's pictures were too much for the device, so their switch went back to off. The line that says so stays
     /// until the reader turns it on again.
     @ObservationIgnored private var galleryDidNotFit = false
+    /// The reader has just turned the switch on and the pictures are not all there yet.
+    @ObservationIgnored private var galleryIsFilling = false
 
     /// Today in the device's calendar and time zone. Views that show today's picture read it, so they redraw at
     /// midnight and after a time zone change; the widget's timelines are reloaded then too (review app-review-9).
@@ -276,6 +278,7 @@ final class AppModel {
                 guard turn == self.keptReads else { return }   // a later reading is on its way
                 if self.galleryWanted == nil { self.galleryWanted = asked }     // after that the switch is ahead of the ledger
                 self.galleryKept = whole; self.essaysKept = essays
+                if whole { self.galleryIsFilling = false }
             }
         }
     }
@@ -821,7 +824,7 @@ final class AppModel {
                             self.storeFull = true
                         }
                         await self.keepEnded(generation)
-                        if rowOf(w) == .galleryPictures { await self.galleryDoesNotFit(generation) }
+                        if todo.contains(where: { rowOf($0) == .galleryPictures }) { await self.galleryDoesNotFit(generation) }
                         return
                     } catch {
                         // A file only learnt from a page that the site does not have is not owed (hunt live-site-2).
@@ -859,6 +862,7 @@ final class AppModel {
     func keepGallery(_ on: Bool) {
         guard let fetcher, let was = galleryWanted, was != on else { return }
         galleryWanted = on
+        galleryIsFilling = on
         if on { galleryDidNotFit = false; storeFull = false }
         keepMisses = 0
         guard !writingChoice else { return }
@@ -876,8 +880,10 @@ final class AppModel {
     }
     @ObservationIgnored private var writingChoice = false
 
+    /// Only a switch that was just turned on goes back. When the device fills up later, for one new picture of the site's, the
+    /// pictures that the reader has kept for weeks stay.
     private func galleryDoesNotFit(_ generation: Int) {
-        guard generation == keepGeneration, galleryWanted == true else { return }
+        guard generation == keepGeneration, galleryWanted == true, galleryIsFilling else { return }
         keepGallery(false)
         galleryDidNotFit = true
     }

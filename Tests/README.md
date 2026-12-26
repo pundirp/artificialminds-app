@@ -74,7 +74,8 @@ kind `screen`, one test as `Class/testName`, its devices, and no `run`: the Mac 
 
 Every screen test is built on `FingerCase` in `UITests/Finger/` and acts through that library alone:
 
-- `launch()` starts the app offline and refuses any other start, so no test can call the live site.
+- `launch()` starts the app offline and refuses any other start, so no test can call the live site. With `siteInside` the app
+  answers itself for the site, from what it carries, and can download.
 - `tap`, `drag`, `flick`, `swipe`, `typeWords` and `turn` act as a finger does. A tap waits until the thing stands still.
 - `bring` scrolls until a thing stands in sight, 12 points clear of the edges. What lies under the keyboard, or in the 20 points
   at the screen's foot where the home indicator is, is never in sight. At a list's end it takes less than 12 points: all of the

@@ -25,6 +25,7 @@ final class ProbeTests: FingerCase {
         drag(-0.5 * list.height, in: list); shot("large-2"); drag(-0.7 * list.height, in: list); shot("large-3"); drag(-0.7 * list.height, in: list); shot("large-4")
         app.terminate()
         launch(textSize: "XXXL"); openSettings(); shot("xxxl")
+        launch(.fresh, [Self.siteInside]); let part = openSettings(); bring(any("keep-gallery"), "switch", in: part); tap(any("keep-gallery"), "switch"); sleep(1); shot("switch-on")
     }
     func testTree() {
         launch(.fresh, ["-uiTestingAdjust", "size-slider"]); openSettings()
