@@ -183,8 +183,11 @@ extension FingerCase {
 
     /// Where the title of a row starts, after its number when it has one. On an article's card both stand right of its drawing.
     func titleStart(_ f: CGRect, numbered: Bool, card: Bool = false) -> CGFloat {
-        let runs = card ? inkRuns(CGRect(x: f.minX + 87, y: f.minY + 9, width: f.width - 93, height: f.height - 18), gap: 6)
-            : inkRuns(CGRect(x: f.minX, y: f.minY + 8, width: f.width, height: 26))
+        if card {
+            let runs = inkRuns(CGRect(x: f.minX + 87, y: f.minY + 9, width: f.width - 93, height: f.height - 18), gap: 6), first = runs.first?.from ?? 0
+            return (numbered ? runs.first { $0.from > first + 12 } : runs.first)?.from ?? -1       // the two figures of 11 stand 10 points apart
+        }
+        let runs = inkRuns(CGRect(x: f.minX, y: f.minY + 8, width: f.width, height: 26))
         return runs.count > (numbered ? 1 : 0) ? runs[numbered ? 1 : 0].from : -1
     }
 
