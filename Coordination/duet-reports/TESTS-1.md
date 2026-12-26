@@ -1,8 +1,20 @@
 # Tests 1, for brief 6: the new testing system, judged by the faults that readers found
 
-**In work. The verdict comes to the top when the last runs on the Mac have ended.** So far: 37 faults, 18 caught, 12 caught late, 7 missed. 30 of the 37 answers come from a real run.
+**The new system catches 30 of 37 real faults, 18 of them before a build. The gate takes 13 to 15 minutes for 20 tests, each on two devices. Ready to replace the old tests: no.**
 
-Judged: `fable/v2` at `c5b0b36` and, where it changed while I worked, `f2f6964`. The website is `fable/v2-site` at `3e49586`. `Tests/REGISTER.json` is gone on both, and `Tests/tree/` has taken its place. The steward's page is `Tests/STEWARD.md`.
+It is close. The gate does its work: it takes about half the time of the old one, and it said no to a fault that I made up, in words that anybody understands. What is missing is the full run. It alone sees 12 of the 37 faults, somebody has to start it by hand, and it has not been green yet.
+
+**Five changes, most useful first:**
+
+1. Make the full run green once, and let no build go to TestFlight without a green one.
+2. Take three tests into the gate: the grey sheet on a turned iPad, the low card on Home, and the scroll in Settings. `experiment-close-returns`, `offline-notice` and `outside-link` can make room. It adds about 40 seconds and turns three late faults into caught ones.
+3. Teach `layout-widths` to see words that leave their box in a drawing or on a card (faults 3 and 4).
+4. Let three tests look longer or closer: the Mirror Search to its end, a picture in its first two seconds, and a scroll that starts on a search result (faults 7, 27 and 21).
+5. Let a green quick check name what it did not look at, and put the plain gate command and `npm ci` at the top of the README.
+
+Judged: `fable/v2` at `f2f6964`. I began at `c5b0b36`, and say so where the two differ. The website is `fable/v2-site` at `3e49586`. `Tests/REGISTER.json` is gone, and `Tests/tree/` has taken its place. The steward's page is `Tests/STEWARD.md`.
+
+Of the 37 answers 30 come from a real run, and the others from reading the test.
 
 ## 1 and 2. The faults, and whether the new system sees them
 
@@ -71,7 +83,7 @@ Judged: `fable/v2` at `c5b0b36` and, where it changed while I worked, `f2f6964`.
 
 ## 3. What earns its place
 
-To come: the runs on the Mac are waiting for their turn.
+Seconds from the gate's green run 51875325402. Fault 25 breaks every test that swipes back, since the finger library starts its swipe 24 points in.
 
 | | Behaviour in the gate | SE | iPad | Faults of the list that it catches |
 |---|---|---|---|---|
@@ -95,3 +107,72 @@ To come: the runs on the Mac are waiting for their turn.
 | 18 | `outside-link` | 28 s | 25 s | none |
 | 19 | `copy-link-says-so` | 45 s | 38 s | none |
 | 20 | `largest-text-fits` | 51 s | 47 s | none |
+
+**Gate tests that catch nothing here and guard nothing a reader would miss:** none. Eleven of the 20 catch no fault of the list, and four more catch fault 25 alone, but a reader would miss each thing they guard. `experiment-close-returns` comes nearest: beside the other swipes back it adds that the list stands within 2 points of its old place.
+
+**Faults that nothing catches, with the cheapest test for each:**
+
+| Fault | Cheapest test |
+|---|---|
+| 3, 4 | One more rule in `layout-widths`: words in a drawing stay inside their box, and words on a card stay inside the card |
+| 7 | `mirror-search-typing` scrolls on to the page's end after "File it", and asks for words at each stop |
+| 9 | One line in the script check of the experiments: the sentence with the result is hidden before the press |
+| 21 | `testScrollingTheResults...` starts its drags on a row, as the Menu's test does, and is then seen to fail with the guard off |
+| 27 | `testAPictureIsThere...` films the first two seconds after the tap. `FlashTests` already has the camera for it |
+
+**Pairs that fail together for every fault:** none inside the gate. One pair outside it: `ShellRulesTests` and `SearchTests/testALookAtAResult...` both go red for faults 15 and 16. The unit test takes no time that can be measured, and the screen test takes 71 to 83 seconds on each device. One device would do for it.
+
+## 4. The README, used as a fixer would
+
+The branch is `duet/scratch-fixer`, and it stays. The fault: "Copy link" leaves ".html" out of the address "because it reads better", so the link a reader sends to a friend is not the page's address. The change is three lines in `App/Support/SharePanel.swift`.
+
+| Step of the README | What happened | Time |
+|---|---|---|
+| `test.py where "copy link copies the address"` | The right test is the first answer | 0.1 s |
+| `test.py quick --allow-missing-toolchain` | FAILED, for a reason of its own (trap 1). It says nothing of the fault | 6 s |
+| Push, and the quick check on GitHub | **Green, with the fault in** | 4 min 33 s |
+| The gate, started by hand on the branch | **Red, and only for this fault**, on both devices | 24 min 11 s, of it 8 min 8 s waiting for the Mac |
+
+**The message is good.** "Copy link copies the essay's address and says so" is the sentence that broke, and under it stand the address that came and the address that should have come. Nobody needs a picture to understand it. It leaves out the file and the line of the test, which stand in the log of the Mac's job.
+
+**What a tired agent at night would get wrong:**
+
+1. **The README's own local command fails on a healthy copy.** In a fresh clone `quick --allow-missing-toolchain` ends in FAILED, because the page check wants fonts that `npm ci` brings. The line that installs them stands near the end of the README.
+2. **Green looks like the end.** The quick check says "15 ran, 15 passed". It does not say that the behaviour just changed is tested in the gate alone and has not been looked at.
+3. **The way to try the gate on one's own branch is missing.** The README names `ready/...` and the runs with planted faults. The plain command stands only in a comment in `gate.yml`.
+4. **A red full run means nothing yet.** The first whole one (51887664385) had 7 failures, and all seven were faults of the tests. After the repair the run of those tests (51894244649) still has one test red on both devices, `search-whole-map`.
+
+## 5. The website's tests
+
+**They catch none of the 12 marks on my two lists for the website, and they found 13 others that I had not named.** My marks are about words and looks. Theirs are about things that break.
+
+Seven of the marks still stand in the copy of the site that the tests hold (`ee51e6c`), and the whole run on it was green in 8 minutes (51886937541). Those seven are answered by a run, and the other five by reading.
+
+| | What a reader saw | Answer | Why |
+|---|---|---|---|
+| W1 | Safari: the first entry of Contents is underlined after a tap in the menu | missed, read | The walk leaves out how a link looks after a press |
+| W2 | The Canon's table is cut at 700 points | missed, read | No window between 430 and 768 |
+| W3 | Two names on Home are smaller than the other ten | missed, read | Letters count as too small below 7 points alone |
+| W4 | At 1440 the open menu starts 140 points left of the logo | missed, read | No window at 1440, and the test asks whether the menu fits in the window. Its place under the logo is not looked at |
+| W5 | "Click any book for its full story" | missed, run | No list of words. The app has one |
+| W6 | Two spellings of English | missed, run | The same |
+| W7 | "Can Artificial Minds Feel?" leaves Sources out of its Contents | missed, run | No test holds Contents against the page's headings |
+| W8 | The arrow on "Find on Amazon" is a blue emoji on Apple's devices | missed, run | Linux draws it plain. A search of the files would find it |
+| W9 | Sixteen small pictures stop VoiceOver and say nothing | missed, run | An empty `alt` passes, and that is right by the web's rules |
+| W10 | Experiment 3 reads its hidden answers to VoiceOver | missed, read | No test looks for words that are clear to the eye and open to the ear |
+| W11 | Experiment 5 speaks of arrow keys on a phone | missed, run | No list of words |
+| W12 | Two sentences of the privacy policy are not true yet | missed, run | A person has to read them |
+
+The 13 rows in `Tests/site/known-faults.json` show the other side. In Safari the cards under "Continue reading" lie over each other after an iPad is turned, and on a phone the list of the minds does not close at a tap elsewhere. I had walked past both.
+
+One small test would catch four of the twelve: a list of words and signs, like the app's `visible-words`, with "click", "arrow keys", the bare arrow and the second spelling on it.
+
+## What I could not check, and where things are
+
+- **Old code on today's app.** For most screen faults I put the old lines back behind a launch switch, and did not build the old commit. The new tests do not fit the old app.
+- **Fault 24** could not be put back: the new share panel takes the finger itself.
+- **Fonts.** The page checks run on Linux with stand-in fonts. A fault of a few points can look different there.
+- **The second readers' own reports** are not in the repository. I took their faults from the commit messages.
+- **Not counted,** because nobody has cured them: the nearly empty cat and mouse box on the iPad Pro and the open Duo, and the small rest of fault 16.
+
+Branches: `duet/tests-1` (the old faults and my two workflows), `duet/scratch-fixer` (part 4). Neither goes anywhere. On the Mac: 51892356032, 51894956544. On Linux: 51892415354, 51894009890, 51894370280. After each run on the Mac its log was searched for paths, and none was found. The run 51894598910 I cancelled while it waited, to give its place to part 4.
