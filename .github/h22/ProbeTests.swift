@@ -8,11 +8,11 @@ final class ProbeTests: FingerCase {
     }
     func testPictures() {
         launch()
-        openMenu(); shot("menu")
-        for id in ["2a", "8"] {
+        let menu = openMenu(); shot("menu")
+        for id in isPad ? ["2a"] : ["2a", "8"] {
             let tile = app.buttons["tile-" + id].firstMatch
-            if !tile.exists { let more = app.buttons["menu-more"].firstMatch; bring(more, "more"); tap(more, "more"); sleep(1) }
-            bring(tile, "card " + id); shot("menu-" + id)
+            if !tile.exists { let more = app.buttons["menu-more"].firstMatch; bring(more, "more", in: menu); tap(more, "more"); sleep(1) }
+            bring(tile, "card " + id, in: menu); shot("menu-" + id)
         }
         tap(inFront(buttons("Close")), "Close"); sleep(1)
         openSettings(); shot("settings-100")

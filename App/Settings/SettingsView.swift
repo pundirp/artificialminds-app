@@ -43,26 +43,7 @@ struct SettingsView: View {
                     SheetPreview(text: model.index?.pieces.first(where: { $0.kind == .essay })?.card?.line ?? Words.appName, scale: CGFloat(size / scale))
                     // "New essays" (alerts) is gone until 1.1: it did nothing (App Review audit, item 3).
 
-                    SheetHeading(text: "On this device", section: true)
-                    SheetRow(words: Words.keepForOffline, rule: false)
-                        .accessibilityElement(children: .combine)
-                        .accessibilityIdentifier("settings-offline")
-                        .id(Page.offline)
-                    KeepRow(set: .galleryPictures, title: Words.keepGallery, drag: drag, changed: refreshKept)
-                    // The progress of a Keep is shown in the kept row itself ("Keeping, 15 of 29 files"), and the row says
-                    // "Kept" only when it is done, so the rows and the line below agree (blind A20, C-15).
-                    if model.storeFull {
-                        SecondaryText(text: Text(Words.deviceFull), marks: false)   // drafted in sitting 1; shown now (review S-04)
-                            .accessibilityIdentifier("device-full")
-                    }
-                    // Everything on the device for reading: what the app carries (every essay and experiment, with
-                    // their files) and what it has fetched (Home's and the gallery's pictures, the gallery kept at
-                    // full size) (blind C-18, C retest R2-C-03, DeviceSizes).
-                    SecondaryText(text: Text("On this device now: \(Words.megabytes(model.deviceSizes.total))"), marks: false)   // Draft words, for the owner.
-                        .accessibilityIdentifier("kept-size")
-                        .onChange(of: model.keepProgress?.done) { _, _ in model.refreshKeptBytes() }
-                    // "The app also keeps the essays you open and the three newest, …" is not shown in 1.0: every essay
-                    // is in the app, so the line no longer told the truth (C retest R2-C-03; for the owner).
+                    onThisDevice
 
                     SheetHeading(text: Words.appName, section: true)
                     NavRow(title: "About Artificial Minds", drag: drag) {   // the mock's words
@@ -70,6 +51,12 @@ struct SettingsView: View {
                         model.open(URL(string: "https://artificial-minds.org/about/about.html")!); dismiss()
                     }
                     .id(Page.about)
+                    NavRow(title: Words.privacyPolicy, drag: drag) {
+                        if model.readerPath.isEmpty { model.readerReturn = .settings; leaving(.privacy) }
+                        model.open(URL(string: "https://artificial-minds.org/privacy/privacy.html")!); dismiss()
+                    }
+                    .id(Page.privacy)
+                    // Last, since it alone leaves the app (the owner, 26 December 2026).
                     switch Provisional.messageRoute {
                     case .safari:
                         // Owner's decision (NOTES, sitting 7): the About page's form, in Safari, on every real device,
@@ -93,11 +80,6 @@ struct SettingsView: View {
                         NavigationLink { MessageView() } label: { NavRowLabel(title: Words.sendMessage) }
                             .buttonStyle(.plain)
                     }
-                    NavRow(title: Words.privacyPolicy, drag: drag) {
-                        if model.readerPath.isEmpty { model.readerReturn = .settings; leaving(.privacy) }
-                        model.open(URL(string: "https://artificial-minds.org/privacy/privacy.html")!); dismiss()
-                    }
-                    .id(Page.privacy)
                     if AppModel.tracing {
                         // UI tests only: the trace's Send a message lines (the reader's trace label shows only in the reader).
                         Text(model.readerTrace.filter { $0.contains("send a message") }.suffix(3).joined(separator: "\n"))
@@ -123,6 +105,30 @@ struct SettingsView: View {
         .tint(Theme.ink)
         .background { KeyCatcher(escape: { dismiss() }).frame(width: 1, height: 1).accessibilityHidden(true) }   // Escape (B-19)
         .task { await refreshKeptAsync() }
+    }
+
+    /// What the app keeps on the device: a section that stands by itself, so that it can be drawn anew without the rest.
+    @ViewBuilder private var onThisDevice: some View {
+        SheetHeading(text: "On this device", section: true)
+        SheetRow(words: Words.keepForOffline, rule: false)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("settings-offline")
+            .id(Page.offline)
+        KeepRow(set: .galleryPictures, title: Words.keepGallery, drag: drag, changed: refreshKept)
+        // The progress of a Keep is shown in the kept row itself ("Keeping, 15 of 29 files"), and the row says
+        // "Kept" only when it is done, so the rows and the line below agree (blind A20, C-15).
+        if model.storeFull {
+            SecondaryText(text: Text(Words.deviceFull), marks: false)   // drafted in sitting 1; shown now (review S-04)
+                .accessibilityIdentifier("device-full")
+        }
+        // Everything on the device for reading: what the app carries (every essay and experiment, with
+        // their files) and what it has fetched (Home's and the gallery's pictures, the gallery kept at
+        // full size) (blind C-18, C retest R2-C-03, DeviceSizes).
+        SecondaryText(text: Text("On this device now: \(Words.megabytes(model.deviceSizes.total))"), marks: false)   // Draft words, for the owner.
+            .accessibilityIdentifier("kept-size")
+            .onChange(of: model.keepProgress?.done) { _, _ in model.refreshKeptBytes() }
+        // "The app also keeps the essays you open and the three newest, …" is not shown in 1.0: every essay
+        // is in the app, so the line no longer told the truth (C retest R2-C-03; for the owner).
     }
 
     private static func name(_ step: Double) -> String {

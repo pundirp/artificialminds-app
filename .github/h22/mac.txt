@@ -1,4 +1,5 @@
-# second round
-se | mac | new | iPhone SE (3rd generation) | ProbeTests SettingsTests SheetsTests/testTheFiveSheetsShareTheirEdges LargestTextTests/testNothingIsWiderThanTheScreen IconMotionTests/testTheMenuAndSettingsMoveTheirIconsAndOpenAtOnce ConnectionTests ReadingTests/testAQuitKeepsThePlaceAndTheTextSize
-ipad | mac | new | iPad Pro 13-inch (M5) | ProbeTests SettingsTests SheetsTests/testTheFiveSheetsShareTheirEdges LargestTextTests/testNothingIsWiderThanTheScreen IconMotionTests/testTheMenuAndSettingsMoveTheirIconsAndOpenAtOnce ConnectionTests ReadingTests/testAQuitKeepsThePlaceAndTheTextSize
+# third round
+se | mac | new | iPhone SE (3rd generation) | ProbeTests SettingsTests LargestTextTests/testNothingIsWiderThanTheScreen ConnectionTests
+ipad | mac | new | iPad Pro 13-inch (M5) | ProbeTests SettingsTests LargestTextTests/testNothingIsWiderThanTheScreen ConnectionTests
 pro | mac | new | iPhone 17 Pro | ProbeTests
+se-old | mac | new | iPhone SE (3rd generation) | ShellFixTests/testSizesAtTheUsualSystemText ShellFixTests/testSizesAtTheLargestText ShellFixTests/testNothingShowsThroughTheSettingsTitle ShellFixTests/testSettingsHasRoomAtTheLargestText Build9FixTests/testSizeLimitAfterOldOvershoot MenuScrollTests/testScrollingSettingsSetsNothing SettingsReturnTests

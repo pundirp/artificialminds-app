@@ -1405,7 +1405,7 @@
   },
   {
    "id": "settings-sections",
-   "name": "Settings has no hair line, and space parts its three sections",
+   "name": "Settings has no hair line, space parts its three sections, and Send a message stands last",
    "area": "Settings and text size",
    "levels": [
     "full"

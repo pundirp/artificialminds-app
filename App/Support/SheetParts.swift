@@ -180,7 +180,9 @@ struct SheetSlider: View {
 private struct SliderLine: View {
     static let height: CGFloat = 56, small: CGFloat = 15, large: CGFloat = 26, end: CGFloat = 26, line: CGFloat = 1.5, dot: CGFloat = 8
     /// The letters and the handle grow with the reader's text, up to the size at which the caller stops them.
-    @ScaledMetric(relativeTo: .body) private var unit: CGFloat = 1
+    /// Taken of 100, since the system rounds what it scales to a pixel.
+    @ScaledMetric(relativeTo: .body) private var percent: CGFloat = 100
+    private var unit: CGFloat { percent / 100 }
     /// Where the finger has the handle, while it does.
     @State private var held: CGFloat?
     var count: Int

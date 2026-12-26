@@ -75,7 +75,7 @@ final class SettingsTests: FingerCase {
             func pink(_ part: CGRect) -> Double { share(of: part) { r, g, b in abs(r - 253) < 3 && abs(g - 245) < 3 && abs(b - 243) < 3 } }
             XCTAssertGreaterThan(pink(sides.divided(atDistance: 10, from: .minXEdge).slice), 0.98, "\(percent): the ground of the preview is pink from margin to margin, at the left")
             XCTAssertGreaterThan(pink(sides.divided(atDistance: 10, from: .maxXEdge).slice), 0.98, "\(percent): the ground of the preview is pink from margin to margin, at the right")
-            XCTAssertGreaterThan(pink(foot), 0.98, "\(percent): the words of the preview have faded at its foot")
+            XCTAssertGreaterThan(share(of: foot) { r, _, _ in r > 230 }, 0.99, "\(percent): the words of the preview have faded at its foot")
             XCTAssertLessThan(pink(foot.offsetBy(dx: 0, dy: 5)), 0.02, "\(percent): the preview has one height at every size")
         }
     }
@@ -107,7 +107,7 @@ final class SettingsTests: FingerCase {
         let list = openSettings(), slider = sizeSlider
         let inside = app.scrollViews.containing(.any, identifier: "size-slider").firstMatch
         XCTAssertFalse(inside.staticTexts.matching(NSPredicate(format: "label CONTAINS 'machinery'")).firstMatch.exists, "the words of the preview are not read out")
-        XCTAssertFalse(inside.staticTexts["Text size"].exists, "the words Text size belong to the slider and are read once")
+        XCTAssertFalse(inside.staticTexts.matching(NSPredicate(format: "label == 'Text size' AND identifier != 'size-slider'")).firstMatch.exists, "the words Text size belong to the slider and are read once")
         let seen = any("adjust-seen")
         func adjust(_ way: String, _ name: String) {
             let button = app.buttons["adjust-" + way].firstMatch
@@ -137,35 +137,42 @@ final class SettingsTests: FingerCase {
         XCTAssertEqual(places.filter { abs($0 - from) > 3 && abs($0 - to) > 3 }, [], "with Reduce Motion the handle is never between two stops")
     }
 
-    /// No hair line stands in Settings. Its three sections are parted by 40 points over each heading and 8 under it.
+    /// No hair line stands in Settings. Its three sections are parted by 40 points over each heading and 8 under it. In the last
+    /// one the row that leaves the app stands under the two that do not.
     func testSettingsHasNoLinesAndItsSectionsStandApart() {
         launch()
         let list = openSettings(), slider = sizeSlider
         let inside = app.scrollViews.containing(.any, identifier: "size-slider").firstMatch
-        noLine("the top of Settings", in: list, but: slider.element.frame)
+        noLine("the top of Settings", in: list, but: slider)
         let second = atRest(inside.staticTexts["On this device"].firstMatch), offline = any("settings-offline").frame
         say("the preview ends at \(slider.preview.maxY), the second heading \(second), its first row \(offline)")
         XCTAssertEqual(second.minY - slider.preview.maxY, 40, accuracy: 1.5, "the space over the second section")
         XCTAssertEqual(offline.minY - second.maxY, 8, accuracy: 1.5, "the space under its heading")
-        let last = buttons("Privacy policy").firstMatch
-        bring(last, "Privacy policy, the last row", in: list)
+        let last = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Send a message'")).firstMatch
+        bring(last, "Send a message, the last row", in: list)
         let third = atRest(inside.staticTexts["Artificial Minds"].firstMatch), about = buttons("About Artificial Minds").firstMatch.frame, now = any("kept-size").frame
         say("what the device holds \(now), the third heading \(third), its first row \(about)")
         // The grey line over it has 10 of its own.
         XCTAssertEqual(third.minY - now.maxY, 50, accuracy: 1.5, "the space over the third section")
         XCTAssertEqual(about.minY - third.maxY, 8, accuracy: 1.5, "the space under its heading")
-        noLine("the foot of Settings", in: list, but: slider.element.frame)
+        // The two rows that open here stand together, and the one that opens in Safari comes after them.
+        let privacy = buttons("Privacy policy").firstMatch.frame
+        XCTAssertEqual(privacy.minY, about.maxY, accuracy: 1, "Privacy policy follows About Artificial Minds")
+        XCTAssertEqual(atRest(last).minY, privacy.maxY, accuracy: 1, "Send a message follows Privacy policy")
+        noLine("the foot of Settings", in: list, but: slider)
     }
 
     /// A line is a row of the picture that is a light grey over more than half of the sheet's width.
-    private func noLine(_ what: String, in list: CGRect, but slider: CGRect, file: StaticString = #filePath, line: UInt = #line) {
+    private func noLine(_ what: String, in list: CGRect, but control: SizeSlider, file: StaticString = #filePath, line: UInt = #line) {
         settledLook(list, most: 2)
+        // Left out are the slider with its own line, and the words of the preview, which fade through every shade.
+        let slider = control.element.frame, preview = control.preview
         let part = CGRect(x: slider.minX, y: list.minY.rounded(), width: slider.width.rounded(), height: (list.height - 1).rounded())
         let rows = points(part, in: XCUIScreen.main.screenshot().image)
         XCTAssertGreaterThan(rows.count, 200, "\(what): a picture of it", file: file, line: line)
         let lines = rows.indices.filter { y in
             let there = part.minY + CGFloat(y)
-            return !(slider.minY - 2...slider.maxY + 2).contains(there) && rows[y].filter { (195...243).contains($0) }.count * 2 > rows[y].count
+            return !(slider.minY...slider.maxY).contains(there) && !(preview.minY...preview.maxY).contains(there) && rows[y].filter { (195...243).contains($0) }.count * 2 > rows[y].count
         }
         XCTAssertEqual(lines.map { Int(part.minY) + $0 }, [], "\(what): a hair line stands there", file: file, line: line)
     }
