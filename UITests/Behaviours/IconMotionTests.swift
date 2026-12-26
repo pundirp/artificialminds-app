@@ -110,6 +110,7 @@ final class IconMotionTests: FingerCase {
             sleep(1)
             times.append(seconds(to: arrow("Previous"), "the arrow to the picture before") { placeInCollection() == n })
             tap(inFront(buttons("More")), "More")
+            sleep(1)                         // the menu grows out of its button, and takes no tap until it is whole
             tap(app.buttons["Save to Photos"].firstMatch, "Save to Photos")
             allowIfTheSystemAsks(within: 3)
             closeThePicture()
