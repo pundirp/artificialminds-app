@@ -1,7 +1,3 @@
-# third round
-se-old | mac | old | iPhone SE (3rd generation) | ProbeTests/testShortLists
-se-new | mac | new | iPhone SE (3rd generation) | ProbeTests/testShortLists SearchTests/testTheSiteMapStandsBeforeTypingAndWhenNothingIsFound
-se-room | mac | room | iPhone SE (3rd generation) | ProbeTests/testShortLists
-ipad-old | mac | old | iPad Pro 13-inch (M5) | ProbeTests/testShortLists
-ipad-new | mac | new | iPad Pro 13-inch (M5) | ProbeTests/testShortLists
-ipad-room | mac | room | iPad Pro 13-inch (M5) | ProbeTests/testShortLists
+# fourth round
+se-a | mac | new | iPhone SE (3rd generation) | ProbeTests SearchTests PanelsTests/testTheWholeSiteMapBeforeTyping PanelsTests/testTypingShrinksTheSameRows SpokenTests/testTheMenusSearchOverAResultSaysItsCount
+ipad-a | mac | new | iPad Pro 13-inch (M5) | ProbeTests SearchTests SpokenTests/testTheMenusSearchOverAResultSaysItsCount SeamFixTests/test3MenuSiteMapIsSearchsMap
