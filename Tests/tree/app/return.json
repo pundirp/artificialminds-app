@@ -30,6 +30,10 @@
       "says": "After a quit each tab comes back where it was left, drawn at once.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ComingBackTests/testATabComesBackWhereItWasLeft", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "tab-kept-while-away",
+      "says": "A look at another tab leaves Latest and the Gallery at the row where they were.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ComingBackTests/testATabStandsWhereItWasAfterALookAtAnother", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "open-screen-comes-back",
       "says": "After a quit a picture or About that was open comes back, and one that was closed does not.",
       "tests": [

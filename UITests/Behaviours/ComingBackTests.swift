@@ -37,6 +37,24 @@ final class ComingBackTests: FingerCase {
         return Set(everything().filter { $0.id.hasPrefix(prefix) && part.contains($0.middle) }.map(\.id))
     }
 
+    /// A reader looks at another tab and comes back: Latest and the Gallery stand at the row where they were left.
+    func testATabStandsWhereItWasAfterALookAtAnother() {
+        launch(.fresh, [Self.namedPictures])
+        for (name, prefix) in [("Latest", "latest-"), ("Gallery", "gallery-loaded-")] {
+            goTo(name)
+            drag(-0.7 * readable.height)
+            drag(-0.7 * readable.height)
+            settledLook(readable)
+            guard let mark = everything().first(where: { $0.id.hasPrefix(prefix) && readable.contains($0.frame) }) else { return XCTFail("\(name) shows no row") }
+            goTo("Experiments")
+            goTo(name)
+            settledLook(readable)
+            let row = app.descendants(matching: .any).matching(identifier: mark.id).firstMatch
+            appears(row, "\(name): \(mark.label), after a look at another tab")
+            XCTAssertEqual(atRest(row).minY, mark.frame.minY, accuracy: 3, "\(name) stands where it was left")
+        }
+    }
+
     /// After a quit each tab comes back at the pictures or rows that were in sight, drawn at once. A list that was sent to its top stays there.
     func testATabComesBackWhereItWasLeft() {
         launch(.keeping, [Self.namedPictures])

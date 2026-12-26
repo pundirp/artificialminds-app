@@ -149,6 +149,29 @@ plant('menu-first-row-under-a-plain-strip', 'HomeTests/testTheLogoGoesHomeFromTh
       ('App/Shell/ReadingMenu.swift', '.padding(.top, 1.1 * rem).padding(.bottom, 0.55 * rem)\n', '.padding(.top, 1.1 * rem).padding(.bottom, 0.55 * rem) }\n'),
       ('App/Shell/ReadingMenu.swift', '            }.scrollDismissesKeyboard(.interactively)\n', '            }.scrollDismissesKeyboard(.interactively)\n                .overlay(alignment: .top) { if TestSwitch.plant == "menu-first-row-under-a-plain-strip" { Theme.paper.frame(height: 40).allowsHitTesting(false).accessibilityHidden(true) } }\n'),
       says='something without a name: .* stand still', on=('ipad',))
+# A verifier's faults, never to be merged: each stands in the area of a test of the full run.
+BOTH = ('se', 'ipad')
+plant('tab-forgets-its-place', 'ComingBackTests/testATabStandsWhereItWasAfterALookAtAnother', 'Latest starts at its top after a look at another tab',
+      ('App/Latest/LatestView.swift', '                    if tab != .latest { origin = nil }\n', '                    if tab != .latest { origin = nil }\n                    if tab == .latest, TestSwitch.plant == "tab-forgets-its-place" { proxy.scrollTo(BackToTop.anchor, anchor: .top) }\n'),
+      says='stands where it was left|it did not come')
+plant('card-date-wrong', 'HomeTests/testAnyPartOfTheOpenCardOpensTheEssay', 'The open card shows the date of another essay',
+      ('App/Home/HomeView.swift', '[art?.when ?? monthLine(card.piece.date), ', '[TestSwitch.plant == "card-date-wrong" ? "May 2026" : (art?.when ?? monthLine(card.piece.date)), '),
+      says='date')
+plant('note-stays-for-the-next', 'ViewerTests/testTheNoteOpensWholeOverTheArrows', 'The arrow with the note open leaves the note open over the next picture',
+      ('App/Viewer/PictureViewer.swift', '            showNote = false\n            place.zoomed = false\n', '            if TestSwitch.plant != "note-stays-for-the-next" { showNote = false }\n            place.zoomed = false\n'),
+      says='note', on=BOTH)
+plant('card-has-no-drawing', 'HomeTests/testALowCardOpensWholeAndInSight', 'The open card has an empty place where its drawing belongs',
+      ('App/Home/HomeView.swift', '                .frame(maxWidth: drawingHeight * CGFloat(art.far > 0 ? art.far : 1.5))\n', '                .frame(maxWidth: drawingHeight * CGFloat(art.far > 0 ? art.far : 1.5)).opacity(TestSwitch.plant == "card-has-no-drawing" ? 0 : 1)\n'),
+      says='drawing')
+plant('experiment-shares-the-front-page', 'ShareTests/testShareInTheBarOpensTheSamePanelEverywhere', 'Share over an experiment shares the front page',
+      ('App/Experiments/ExperimentsView.swift', 'ShareIcon(piece: piece, url: piece.url)', 'ShareIcon(piece: piece, url: TestSwitch.plant == "experiment-shares-the-front-page" ? SiteURL.root : piece.url)'),
+      says='share|panel|address', on=BOTH)
+plant('months-upside-down', 'LatestTests/testEveryPieceStandsUnderItsMonth', 'Latest starts with the oldest month',
+      ('App/Latest/LatestView.swift', 'ForEach(sections, id: \\.key) { section in', 'ForEach(TestSwitch.plant == "months-upside-down" ? Array(sections.reversed()) : sections, id: \\.key) { section in'),
+      says='month|order')
+plant('arrow-goes-home', 'GoingBackTests/testTheArrowGoesBackOnePage', 'The arrow in the bar goes Home from the second article',
+      ('App/Shell/ReadingMenu.swift', 'BarBack(action: back)', 'BarBack(action: TestSwitch.plant == "arrow-goes-home" ? { model.goHome() } : back)'),
+      says='first essay|did not come|not so')
 plant('half-an-avif-passes', 'apple-pictures', 'A picture that came in half is taken for whole',
       ('AMCore/Sources/AMCore/Sync/Fetcher.swift', '        guard !data.isEmpty else { return false }\n        let boxed', '        guard !data.isEmpty else { return false }\n        if ProcessInfo.processInfo.environment["AM_PLANT_ROUND"] == "1" { return true }\n        let boxed'),
       says='XCTAssertNil failed|Accepted 1500 at')

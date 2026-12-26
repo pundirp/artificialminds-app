@@ -43,6 +43,8 @@ def plan(ref, folder, repo=REPO, name=""):
         raise Refused("this commit is on no branch of this repository")
     def holds(this, that):
         return git("merge-base", "--is-ancestor", that, this, cwd=folder, may_fail=True).returncode == 0
+    if name.startswith("fable/v2-verify"):            # SCRATCH, never merge: a verifier tests 12569dff as it stands
+        return head, main, False, []
     if holds(head, main) or holds(main, head):        # a commit of main itself is tested as it is
         return head, main, False, []
     if name.startswith("ready/"):
