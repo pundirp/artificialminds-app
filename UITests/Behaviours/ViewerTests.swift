@@ -134,8 +134,8 @@ final class ViewerTests: FingerCase {
         let note = any("viewer-note"), title = any("viewer-title").frame, row = arrow("Next").frame.minY, tall = note.frame.height
         let foot = title.minY > note.frame.minY ? title.minY : row, end = Date().addingTimeInterval(40)
         while note.frame.maxY > foot, Date() < end {
-            // From its last line in sight: what has scrolled away lies under the picture.
-            drag(-0.35 * window.height, from: CGPoint(x: note.frame.midX, y: foot - 22), hold: 0.3)
+            // From its last lines in sight: what has scrolled away lies under the picture, and right over the arrows a finger takes the grip.
+            drag(-0.35 * window.height, from: CGPoint(x: note.frame.midX, y: foot - 44), hold: 0.3)
         }
         say("\(what): the note ends at \(note.frame.maxY), its room at \(foot), the arrows begin at \(row)")
         XCTAssertLessThanOrEqual(note.frame.maxY, foot, "\(what): the note's last line shows", line: line)

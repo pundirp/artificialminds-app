@@ -1,1 +1,0 @@
-ViewerTests/testEveryPictureHasItsMiddleOnOneLine ViewerTests/testTheNoteOpensWholeOverTheArrows ViewerTests/testTheNoteOpensWholeOnItsSide
