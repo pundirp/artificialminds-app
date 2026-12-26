@@ -52,6 +52,8 @@ go() {   # go NAME FAULT TESTS...
   mkdir -p ".vs/att/$n"; xcrun xcresulttool export attachments --path ".vs/$n.xcresult" --output-path ".vs/att/$n" > /dev/null
   python3 -I .github/h24/shots.py ".vs/att/$n" "vs-out/pictures-$n"
 }
+if [ "$1" = shots ]; then go shots "" DuoStills; exit 0; fi
+if [ "$1" = again ]; then go turn turn OpeningTests; exit 0; fi
 if [ "$1" = faults ]; then
   for f in release warm swallow turn; do go "$f" "$f" OpeningTests; done
   exit 0

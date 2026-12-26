@@ -54,6 +54,7 @@ jobs:
             python3 .github/h24/patch.py time old || exit 1
           fi
           if [ "${{ matrix.kind }}" != tests ]; then python3 .github/h24/patch.py all . || exit 1; fi
+          if [ "${{ matrix.kind }}" = shots ]; then cp .github/h24/DuoStills.swift UITests/Behaviours/DuoStills.swift; fi
           echo "GATE the tree is ready"
       - name: Create this job's simulator
         timeout-minutes: 3

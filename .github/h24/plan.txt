@@ -1,7 +1,5 @@
-se tests iPhone SE (3rd generation)
 ipad tests iPad Pro 13-inch (M5)
-faults faults iPhone SE (3rd generation)
-ipadpix pictures iPad Pro 13-inch (M5)
-duo tests iPhone Duo
-pro tests iPhone 17 Pro
-duopix stills iPhone Duo
+duopix shots iPhone Duo
+se tests iPhone SE (3rd generation)
+faults again iPhone SE (3rd generation)
+propix stills iPhone 17 Pro
