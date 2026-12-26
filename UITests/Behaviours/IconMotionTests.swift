@@ -44,12 +44,12 @@ final class IconMotionTests: FingerCase {
         }
     }
 
-    /// The four tabs, the drawn name, Search and Share in the bar, Load more and Settings in the Menu, and the point beside Read. An iPad's floating bar
+    /// The four tabs, the drawn name, Search and Share in the bar, Load more and Settings in the Menu, Send a message in Settings, and the point beside Read. An iPad's floating bar
     /// has no icons, so nothing of it moves there. The lens of Search looks left and right when the last result goes, and not before.
     func testATappedIconMovesOnceAndTheTapWaitsForNothing() {
         let names = ["Latest", "Gallery", "Experiments", "Home", "Latest"]
         let tabs = isPad ? [] : names.map { "am-\($0.lowercased())-current" }
-        twice(tabs + ["logo", "am-search", "lens", "am-share", "am-chevron-down", "am-settings", "am-chevron-right"], least: 1) {
+        twice(tabs + ["logo", "am-search", "lens", "am-share", "am-chevron-down", "am-settings", "am-open-external", "am-chevron-right"], least: 1) {
             launch(.fresh, $0)
             var times = names.map { name in seconds(to: tab(name), "the \(name) tab") { tab(name).isSelected } }
             times.append(seconds(to: inFront(app.buttons.matching(identifier: "bar-title")), "the name in the bar") { tab("Home").isSelected })
@@ -73,6 +73,10 @@ final class IconMotionTests: FingerCase {
             bring(settings, "Settings in the Menu", in: list)
             times.append(seconds(to: settings, "Settings in the Menu") { any("settings-title").exists })
             atRest(any("settings-title"))
+            let message = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Send a message'")).firstMatch
+            let told = app.staticTexts.matching(NSPredicate(format: "identifier == 'settings-trace' AND label CONTAINS 'send a message'")).firstMatch
+            bring(message, "Send a message", in: settingsList)
+            times.append(seconds(to: message, "Send a message") { told.exists })
             closeSettings()
 
             let read = openCard(.likelyStory)

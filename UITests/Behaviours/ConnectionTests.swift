@@ -2,7 +2,8 @@ import XCTest
 
 final class ConnectionTests: FingerCase {
     /// With no connection every tab says so, and "Keep for offline" leads to that part of Settings. At the largest text
-    /// that part stands far down the list on both devices, so it shows only when the app goes there.
+    /// that part stands far down the list on both devices, so it shows only when the app goes there. Settings gives the tab back, and opened by the
+    /// Menu it starts at its top. On a phone on its side the notice scrolls away with the list at the usual text too.
     func testTheOfflineNoticeLeadsToKeepForOffline() {
         launch(textSize: "AccessibilityXXXL")
         for name in Self.tabs {
@@ -17,11 +18,30 @@ final class ConnectionTests: FingerCase {
         }
         goTo("Home")
         let keep = inFront(app.buttons.matching(identifier: "offline-keep"))
-        bring(keep, "Keep for offline in the notice")
+        XCTAssertGreaterThanOrEqual(bring(keep, "Keep for offline in the notice").height, 43.5, "Keep for offline is a finger's size")
         tap(keep, "Keep for offline in the notice")
         appears(any("settings-title"), "Settings")
         let heading = any("settings-offline"), list = settingsList
         until("Settings shows its part about keeping for offline") { heading.exists && list.contains(heading.frame) }
+
+        launch()
+        goTo("Latest")
+        if !isPad {
+            turn(.landscapeLeft)
+            let line = inFront(app.staticTexts.matching(identifier: "offline-line"))
+            appears(line, "the line on a phone on its side")
+            drag(-0.6 * readable.height)
+            until("the line scrolls away with the list") { !isInReach(line) }
+            turn(.portrait)
+        }
+        let again = inFront(app.buttons.matching(identifier: "offline-keep"))
+        bring(again, "Keep for offline at the usual text")
+        tap(again, "Keep for offline at the usual text")
+        until("Settings shows that part at the usual text too") { heading.exists && settingsList.contains(heading.frame) }
+        closeSettings()
+        XCTAssertTrue(tab("Latest").isSelected, "Settings gives Latest back")
+        openSettings()
+        XCTAssertTrue(isInReach(any("settings-reading")), "opened by the Menu, Settings starts at its top")
     }
 
     /// A page whose files do not come says so, and Try again asks for it again. Each try takes 20 seconds to fail, so that
@@ -37,7 +57,7 @@ final class ConnectionTests: FingerCase {
         XCTAssertFalse(again.exists, "and the app is asking again, with nothing left to press")
     }
 
-    /// With the network up and the site down every tab says so. When the site stops answering while the app runs, the first request that fails
+    /// With the network up and the site down every tab says so, and an essay still opens. When the site stops answering while the app runs, the first request that fails
     /// brings the line, and the first answer takes it away. The made-up site is on this machine.
     func testTheLineComesAndGoesWithTheSite() throws {
         let line = app.staticTexts["offline-line"].firstMatch
@@ -46,6 +66,8 @@ final class ConnectionTests: FingerCase {
             goTo(name)
             appears(inFront(app.staticTexts.matching(identifier: "offline-line")), "the line on \(name), with the site down")
         }
+        openEssay(.law)
+        leaveTheReader()
         launch(.fresh, ["-uiTestingSiteAt", try madeUpSite("AM_KEEP_PORT"), "-uiTestingCutAt", "30", "-uiTestingCutFor", "45", Self.namedPictures])
         let began = Date()
         sleep(5)
@@ -66,23 +88,38 @@ final class ConnectionTests: FingerCase {
     private var opened: String { app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace'")).firstMatch.label }
     private var failed: XCUIElement { app.staticTexts.matching(NSPredicate(format: "label IN {'This did not load.', 'This needs a connection.'}")).firstMatch }
 
-    /// Every file of the page takes 20 seconds. A spinner stands in sight the whole time, the words of a failure never come, and the page shows by
-    /// itself.
+    /// Every file of the page takes 20 seconds. A spinner stands in sight the whole time, also after a turn, the words of a failure never come, and
+    /// the page shows by itself. Files that fail at once bring the words at once, and again when Try again fails too.
     func testASlowPageShowsByItself() {
         launch(.fresh, ["-uiTestingNetSlow", "-uiTestingLateAddress", Self.site + Essay.attention.path])
         ToolWaits.off()                      // else the tool waits for the spinner to end
         let spinner = app.activityIndicators.firstMatch
         appears(spinner, "the spinner", within: 25)
         XCTAssertTrue(window.contains(spinner.frame), "the spinner stands on the screen, at \(spinner.frame)")
+        turn(.landscapeLeft)
+        XCTAssertTrue(spinner.exists && window.contains(spinner.frame), "and on a phone on its side, at \(spinner.frame)")
         articleShown("the slow page", within: 110)
         XCTAssertFalse(opened.contains("gave up waiting"), "the app never called the slow page a failure")
         XCTAssertFalse(isInReach(failed), "no words of a failure lie over the page")
+
+        launch(.fresh, ["-uiTestingNetFail", "-uiTestingLateAddress", Self.site + Essay.attention.path])
+        appears(failed, "the words that the page did not come", within: 25)
+        func loads() -> Int { opened.components(separatedBy: "load amsite").count }
+        XCTAssertFalse(opened.contains("gave up waiting"), "the failure itself brings them, and no clock")
+        let before = loads()
+        tap(app.buttons["Try again"].firstMatch, "Try again")
+        until("Try again loads the page anew") { loads() > before }
+        appears(failed, "the words again, as the second try fails too", within: 25)
     }
 
     /// A page whose load is lost is asked for again, then moved to a second web view, which shows it with no tap. When none starts, the
     /// words come with Try again, and that shows the page. A spare web view that never answers is not used.
     func testAPageThatNeverStartsIsAskedForAgain() {
         let page = ["-uiTestingLateAddress", Self.site + "privacy/privacy.html"]
+        launch(.fresh, ["-uiTestingForce", "SWALLOW1"] + page)
+        pageIsUp("the page that was asked for twice", within: 20)
+        XCTAssertTrue(opened.contains("asked again") && !opened.contains("a second web view"), "asking again is enough for one lost load")
+
         launch(.fresh, ["-uiTestingForce", "SWALLOW2"] + page)
         pageIsUp("the page in the second web view", within: 30)
         let told = opened, again = told.range(of: "asked again"), second = told.range(of: "a second web view")

@@ -26,6 +26,7 @@ final class ExperimentsTests: FingerCase {
         let shown = page.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", line)).firstMatch
         appears(shown, "the filed line on the page", within: 6)
         appears(page.staticTexts["Did you find the one doing the looking?"].firstMatch, "the page's question")
+        for name in ["Yes", "No", "Skip"] { XCTAssertTrue(page.buttons[name].firstMatch.exists, "the answer \(name)") }
         let unsure = page.buttons["I'm not sure"].firstMatch
         bring(unsure, "the answer I'm not sure")
         tap(unsure, "the answer I'm not sure")
@@ -73,7 +74,7 @@ final class ExperimentsTests: FingerCase {
     }
 
     /// An experiment opened from its essay goes back to that essay by Close and by From the essay, and one step back from there is
-    /// Home. From the tab, From the essay opens it.
+    /// Home. From the tab, From the essay opens it, and so does the link at an experiment's end.
     func testAnEssayAndItsExperimentLeadToEachOther() {
         launch()
         let from = app.webViews.links.matching(NSPredicate(format: "label CONTAINS[c] 'From the essay'")).firstMatch
@@ -97,6 +98,12 @@ final class ExperimentsTests: FingerCase {
         XCTAssertTrue(tab("Home").isSelected, "one step back from the essay is Home, with no second copy of it on the way")
         openExperiment("mirror-search")
         goToTheEssay()
+        pageShown(.searchMe)
+        leaveTheReader()
+        openExperiment("grammar-trap")
+        let end = app.webViews.links.matching(NSPredicate(format: "label CONTAINS[c] 'back to the essay'")).firstMatch
+        bring(end, "Back to the essay at the experiment's end")
+        tap(end, "Back to the essay")
         pageShown(.searchMe)
     }
 

@@ -76,7 +76,7 @@ def short(place):
 
 def rows(tree, level):
     """What the runner needs for a level: the checks with their commands, and the screen tests with their places. What the
-    gate runs on the Mac belongs to the full run too. `waits` says at which places a red test waits for a mend of the app."""
+    gate runs on the Mac belongs to the full run too. `waits` says at which places a red test waits for a mend of the app, and with which words."""
     out = [{**c, "name": c["says"]} for c in tree["checks"] if c["level"] == level or (level, c["level"], c["kind"]) == ("full", "gate", "build")]
     for b in behaviours(tree):
         mine = {}
@@ -85,7 +85,7 @@ def rows(tree, level):
                 name = "/".join(t["test"].split("/")[-2:])
                 was = mine.get(name, {"places": [], "waits": {}})                 # one test, with more places in the full run
                 mine[name] = {**t, "test": name, "name": b["says"], "places": list(dict.fromkeys(was["places"] + t["places"])),
-                              "waits": {**was["waits"], **{p: t["waiting"] for p in t["places"] if "waiting" in t}}}
+                              "waits": {**was["waits"], **{p: t["waiting"] for p in t.get("waiting", {}).get("at", [])}}}
         out += [{**t, "id": b["id"] + (f" ({t['level']})" if len(mine) > 1 else "")} for t in mine.values()]
     return out
 
@@ -193,8 +193,12 @@ def test_faults(root, t, screens, units, classes, run_here):
             yield f"no place is called {p}"
         elif t["level"] == "gate" and short(p) not in ("se", "ipad"):
             yield f"the gate has an iPhone SE and an iPad Pro 13-inch, not {p}"
-    if "waiting" in t and (t["level"] != "full" or not str(t["waiting"]).strip()):
-        yield "a test of the full run alone may wait, and says for what"
+    if "waiting" in t:
+        w = t["waiting"] if isinstance(t["waiting"], dict) else {}
+        if t["level"] != "full" or set(w) != {"why", "at", "says"} or not all(w.values()):
+            yield "a test of the full run alone may wait, and gives why, at which places, and what it says there"
+        elif set(w["at"]) - set(t["places"]):
+            yield f"it waits at {', '.join(sorted(set(w['at']) - set(t['places'])))}, and does not run there"
     if screen != bool(t.get("places")):
         yield "a screen test names its places, and no other test does"
 
@@ -202,7 +206,7 @@ def test_faults(root, t, screens, units, classes, run_here):
 # ---------------------------------------------------------------- for a person
 
 def marks(b):
-    return [f"{t['level']}: {t['test']}" + (f" ({'; '.join(t['places'])})" if t.get("places") else "") + (f" WAITING: {t['waiting']}" if t.get("waiting") else "") for t in b["tests"]] or [f"no test: {b.get('why_none')}"]
+    return [f"{t['level']}: {t['test']}" + (f" ({'; '.join(t['places'])})" if t.get("places") else "") + (f" MAY BE RED on {'; '.join(t['waiting']['at'])}: {t['waiting']['why']}" if t.get("waiting") else "") for t in b["tests"]] or [f"no test: {b.get('why_none')}"]
 
 
 def outline(tree):
@@ -232,13 +236,18 @@ def stems(text):
     return {re.sub(r"(ing|ed|es|s|e)$", "", w) for w in re.findall(r"[a-z]{3,}", text)} - {"the", "and", "that", "with", "for", "it", "test"}
 
 
-def where(tree, words, most=5):
-    """The behaviours closest to some words. A rare word counts for more than a common one."""
+def where(tree, words, most=5, root=None):
+    """The behaviours closest to some words, and with `root` the unit tests too. A rare word counts for more than a common one."""
     things = [(stems(" ".join([b["id"], b["says"], a["area"], *(t["test"] for t in b["tests"])])), f"{b['id']}  [{a['product']}, {a['area']}]", b["says"], marks(b))
               for a in tree["areas"] for b in a["behaviours"]]
     things += [(stems(f"{c['id']} {c['says']}"), f"{c['id']}  [checks.json]", c["says"], [f"{c['level']}: {' '.join(c['run'])}"]) for c in tree["checks"]]
+    # A unit test hangs under no behaviour, so it is found by its own name and its file's.
+    units = swift_tests(root, UNIT_TESTS) if root else {}
+    things += [(stems(f"{n} {path.split('/')[-1]}"), f"{n}  [unit test]", re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", n.split("/")[1][4:]).lower(), [f"quick: {path}"]) for n, path in units.items()]
     seen, asked = collections.Counter(w for t in things for w in t[0]), stems(words)
     score = {i: sum(math.log(1 + len(things) / seen[w]) for w in asked & t[0]) for i, t in enumerate(things)}
-    best = [i for i in sorted(score, key=score.get, reverse=True) if score[i] > 0 and score[i] >= max(score.values()) / 3][:most]
+    near = [i for i in sorted(score, key=score.get, reverse=True) if score[i] > 0 and score[i] >= max(score.values()) / 3]
+    first = len(things) - len(units)                # behaviours first: the many unit tests must not hide them
+    best = [i for i in near if i < first][:most] + [i for i in near if i >= first][:3]
     out = [line for i in best for line in (things[i][1], f"    {things[i][2]}", *(f"    {m}" for m in things[i][3]), "")]
     return out + ["Read the nearest test first. COVERED, EXTEND or NEW: Tests/STEWARD.md" if best else "Nothing in the tree is near these words. Try others, then ask for a new behaviour: Tests/STEWARD.md"]

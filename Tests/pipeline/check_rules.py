@@ -9,7 +9,8 @@ The rules, by the name each FAIL line starts with:
   owners-mac          a job on the owner's Mac keeps the rules of that Mac: no pull_request, no word of its paths
   hosted-mac          no workflow uses a Mac of GitHub's, but for the uploads to Apple
   continue-on-error   no job or step of a workflow may fail without failing its run
-  finger-library      a screen test acts through UITests/Finger/ alone, starts the app cut off, and measures something
+  finger-library      a screen test stands in UITests/Behaviours/, acts through UITests/Finger/ alone, starts the app cut off,
+                      and measures something
   no-network          no test asks an outside host for anything
   home-folder         no path of a person's home folder stands in a file of the testing system
 
@@ -178,6 +179,7 @@ RAW = {
     r"\btap\s*\(\s*at\s*:|\bCG(Point|Vector|Rect)\s*\((?=[^()]*[(:,]\s*[\d.]+\s*[,)])|\bCGPoint\s*\(\s*[\d.]": "find the thing and tap it: a place on the screen moves with the device",
     r"boundBy|\ballElementsBoundBy\w+|\b(buttons|staticTexts|images|links|cells|textFields|otherElements)\s*\[\s*\d+\s*\]": "find things by name, never by their position in a list",
     r"\bXCTExpectFailure\b|\bcontinueAfterFailure\b": "a test that expects its own failure cannot fail",
+    r"(?m)^(?!.*\bguard\s+!?isPad\s+else\b).*\{\s*return\s+say\s*\(": "a way out of the test that only says something, and nobody is told that the claims after it went unread",
     r"\bif\b[^{}\n]*\{\s*return\s*\}|\bguard\s+(?!let\b|bringFirst\b)[^{}\n]*\{\s*return\s*\}": "a way out of the test that says nothing: fail with a reason, or skip with one",
 }
 # What makes a test able to fail. 48 of the old suite's 346 tests named none of these.
@@ -191,6 +193,12 @@ def swift_code(text):
 
 
 def finger_library(root):
+    # The build takes every Swift file under UITests/, so a class in another folder would run, and no rule below would read it.
+    for path in [p for p in files_under(root, "UITests") if p.endswith((".swift", ".m", ".mm")) and not p.startswith((SCREEN_TESTS + "/", FINGER + "/"))]:
+        yield path, "its folder", "a screen test stands in UITests/Behaviours/, and what they share in UITests/Finger/"
+    for path in [p for p in files_under(root, FINGER) if p.endswith((".swift", ".m", ".mm"))]:
+        for m in re.finditer(r"\bfunc\s+(test\w*)\s*\(\s*\)|^\s*-\s*\(void\)\s*(test\w*)\s*[{;]?", swift_code(read(root, path)), re.M):
+            yield path, m[1] or m[2], "a test in the finger library, where no rule reads it: UITests/Behaviours/"
     for path in [p for p in files_under(root, SCREEN_TESTS) if p.endswith(".swift")]:
         code = swift_code(read(root, path))
         for pattern, what in RAW.items():
@@ -226,7 +234,7 @@ def no_network(root):
     # address from the bundle, so an address alone is no break, and a call is.
     call = "|".join((r"\burllib\.request", r"\bhttp\.client", r"\bimport (?:requests|socket)\b", r"\bURL" + "Session",
                      r"(?<![.\w])fet" + r"ch\(\s*['\"`]http", r"\bcu" + r"rl\b.*http", r"\bwg" + r"et\s"))
-    paths = [p for p in files_under(root, "Tests") + files_under(root, SCREEN_TESTS) + files_under(root, FINGER) if p.endswith(CODE)]
+    paths = [p for p in files_under(root, "Tests") + files_under(root, "UITests") if p.endswith((*CODE, ".m", ".mm"))]
     yield from find_in(root, paths, call, "a test that could call an outside host")
 
 

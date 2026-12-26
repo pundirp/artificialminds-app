@@ -141,8 +141,9 @@ extension FingerCase {
     /// Taps in the middle of a place where something stood.
     func tapWhere(_ f: CGRect) { tap(at: CGPoint(x: f.midX, y: f.midY)) }
 
-    /// Taps in the band of the phone's clock, over the article: the system's own way to the top.
-    func tapTheClock() { tap(at: CGPoint(x: isPad ? window.width * 0.6 : window.midX, y: window.minY + 8)) }
+    /// Taps in the band of the phone's clock, over the article: the system's own way to the top. `itself`: at an iPad's clock, which
+    /// stands at the left, over the column of contents.
+    func tapTheClock(itself: Bool = false) { tap(at: CGPoint(x: !isPad ? window.midX : itself ? window.minX + 40 : window.width * 0.6, y: window.minY + 8)) }
 
     /// Taps beside a panel or a menu, near the screen's top left.
     func tapAside() { tap(at: CGPoint(x: window.minX + 14, y: window.minY + window.height * 0.12)) }

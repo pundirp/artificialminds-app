@@ -311,7 +311,9 @@ def summarise(level, scope, expected, results, seconds, budget, allow_missing=Fa
         r = by.get(row["id"]) or {"id": row["id"], "name": row["name"], "kind": row["kind"], "status": "missing", "seconds": 0, "why": ["it was to run and did not"]}
         if row.get("waits"):
             green.setdefault(row["test"], []).append(r["status"] == "passed")
-            r = {**r, "status": "waiting", "why": [f"it waits: {row['waits']}", *r["why"]]} if r["status"] == "failed" else r
+            # The mark excuses the fault that it names. Any other failure of the test counts.
+            if r["status"] == "failed" and any(re.search(row["waits"]["says"], w) for w in r["why"]):
+                r = {**r, "status": "waiting", "why": [f"it waits: {row['waits']['why']}", *r["why"]]}
         counts[r["status"]] += 1
         s["results"].append(r)
         if r["status"] in ("passed", "noted", "flaky", "waiting") or (r.get("no_toolchain") and allow_missing):
@@ -684,7 +686,7 @@ def main(argv=None, root=ROOT):
     try:
         if a.command in ("where", "tree"):
             whole = tree.load(root)
-            print("\n".join(tree.outline(whole) if a.command == "tree" else tree.where(whole, " ".join(a.words))))
+            print("\n".join(tree.outline(whole) if a.command == "tree" else tree.where(whole, " ".join(a.words), root=ROOT)))
             return 0
         return level_command(a, root)
     except Bad as e:

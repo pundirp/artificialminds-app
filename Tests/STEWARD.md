@@ -39,7 +39,7 @@ A fixer does these alone, and the steward looks afterwards:
 - add one new screen test to the full run, with a line in DECISIONS.md that says WAITING
 
 The word `waiting` in the tree is something else: it marks a full-run test that is right and red until the app is mended. A test
-that is itself wrong is mended, and never marked.
+that is itself wrong is mended, and never marked. A mark names its place and the words of its failure, so that it excuses nothing else.
 
 These wait for the steward: the gate's list, a state added to a gate test, a second new test in one branch, and joining or
 removing a behaviour. A fix itself never waits.
@@ -54,5 +54,5 @@ removing a behaviour. A fix itself never waits.
 ## What the machine holds, and what it cannot
 
 `tools/ready.py` runs from main and refuses a test with no behaviour, a second test at one level, a gate test that is not in
-GATE.txt, and a change of the gate, a new behaviour or a higher budget that DECISIONS.md does not explain. It cannot see
+GATE.txt, and a change of the gate, a behaviour that came or went, a mark on a red test or a higher limit that DECISIONS.md does not explain. It cannot see
 who wrote a line, since all agents share one account, nor whether two sentences mean the same. The second reader looks for that.

@@ -11,8 +11,9 @@ tested is the commit that main becomes. A new merge commit made afterwards is re
 Both steps read what the branch does to the tests, against main:
   - what is REFUSED: a tree that breaks its rules (Tests/tree/tree.py: a test with no behaviour, two tests at one level, a
     gate test that is not in GATE.txt), and a change that Tests/tree/DECISIONS.md does not explain: of the gate's list, a
-    new behaviour, a larger budget
-  - the LIST for a second reader: every changed file of the tests, and first the tests and places that went. It judges
+    behaviour that came or went, a mark "waiting" that excuses a red test, a larger budget or number of flaky results
+  - the LIST for a second reader: every changed file of the tests and every file of the app whose words to the tests changed,
+    and first what went, each new mark "waiting" with its test and reason, and what a check must no longer show. It judges
     nothing. A second agent who did not write the branch reads the diff of those files, and --read-by puts that agent's
     name into the merge commit. Without a name `prepare` prints the list and makes nothing.
 One rule on force: a branch ready/<name> is a scratch pointer, and `prepare` may put a newer commit in its place. Nothing
@@ -41,7 +42,9 @@ import tree
 REPO = "pundirp/artificialminds-app"
 # What makes up the tests: a change in here is read by a second agent.
 TESTS = ("Tests", "UITests", "AMCore/Tests", "AMCore/Package.swift", "Testing", ".github", "project.yml", "AGENTS.md", "tools/test.py", "tools/ready.py",
-         "tools/plant.py", "tools/check-pages.py", "tools/check-privacy.py", "tools/page-hooks.json", "tools/sync-index-words.py", "tools/test-*")
+         "tools/plant.py", "tools/check-pages.py", "tools/check-privacy.py", "tools/page-hooks.json", "tools/sync-index-words.py", "tools/test-*", "tools/install-xcodegen.sh")
+# The app's own words to the tests: its traces, and the switches it is started with. A test believes them.
+TOLD = "[tT]race|TestSwitch"
 DECISIONS = "Tests/tree/DECISIONS.md"
 LEVELS = {"quick": ("quick.yml", "the quick check"), "gate": ("gate.yml", "the merge gate")}
 
@@ -124,6 +127,8 @@ def facts(folder):
     return {"decisions": decisions, "gate": set(whole["gate"]) | {i for i, c in checks.items() if c["level"] == "gate"},
             "behaviours": {b["id"] for b in tree.behaviours(whole)},
             "limits": {**{f"the {n} level's {k}": v for n, level in whole["levels"].items() for k, v in level.items()}, **{f"{i}'s {k}": c[k] for i, c in checks.items() for k in ("limit_seconds",) if k in c}},
+            "marks": {(b["id"], t["test"], p): w for b in tree.behaviours(whole) for t in b["tests"] if "waiting" in t for w in [t["waiting"]] for p in w["at"]},
+            "proofs": {i: (c.get("must_print"), c.get("at_least", 1), sorted(c.get("allowed_skips", {}))) for i, c in checks.items()},
             "places": {f"{t['test']} on {p}" for b in tree.behaviours(whole) for t in b["tests"] for p in t.get("places", [t["level"]])} | {f"the check {i}" for i in checks},
             "source": set(tree.swift_tests(folder, tree.UNIT_TESTS)) | set(tree.swift_tests(folder, tree.SCREEN_TESTS))}
 
@@ -136,16 +141,24 @@ def compare(old, new):
         return any(all(re.search(rf"(?<![\w-]){w}(?![\w-])", x, re.I) for w in words) for x in said)
     no = [f"{i} {'left' if i in old['gate'] else 'entered'} the gate, and no new line of {DECISIONS} names it with the word gate" for i in sorted(old["gate"] ^ new["gate"]) if not told(i, "gate")]
     no += [f"{i} is a new behaviour, and no new line of {DECISIONS} names it" for i in sorted(new["behaviours"] - old["behaviours"]) if not told(i)]
+    no += [f"{i} is no behaviour any more, and no new line of {DECISIONS} names it" for i in sorted(old["behaviours"] - new["behaviours"]) if not told(i)]
+    marks = [(k, w) for k, w in sorted(new["marks"].items()) if old["marks"].get(k) != w]
+    no += [f"{i} may be red now, and no new line of {DECISIONS} names it with the word mark" for i in sorted({k[0] for k, _ in marks}) if not told(i, "mark")]
     waits = [x for x in said if "WAITING" in x]
     no += [f"{len(waits)} tests wait for the steward. One branch may bring one: ask the steward first"] if len(waits) > 1 else []
     grew = [f"{k} grew from {old['limits'][k]} to {v}" for k, v in new["limits"].items() if v > old["limits"].get(k, v)]
     no += [f"{x}, and no new line of {DECISIONS} says budget and owner" for x in grew if "budget" in x and not told("budget", "owner")]
-    return no, [f"GONE: {x}" for x in sorted(old["source"] - new["source"]) + sorted(old["places"] - new["places"])] + grew
+    no += [f"{x}, and no new line of {DECISIONS} says flaky" for x in grew if "flaky" in x and not told("flaky")]
+    first = [f"GONE: {x}" for x in sorted(old["source"] - new["source"]) + sorted(old["places"] - new["places"])]
+    first += [f"MAY BE RED: {test} on {p}, when it says '{w['says']}'. The reason given: {w['why']}" for (_, test, p), w in marks]
+    first += [f"OTHER PROOF: the check {i} had to show {old['proofs'][i]} and has to show {x}" for i, x in new["proofs"].items() if x != old["proofs"].get(i, x)]
+    return no, first + grew
 
 
 def tests_changed(head, main):
     """(what is refused, the list for a second reader) of a merged commit against main."""
     files = [" ".join(x.split("\t")) for x in git("diff", "--name-status", "--no-renames", main, head, "--", *TESTS).splitlines()]
+    files += [f"{x}: what the app tells the tests" for x in git("diff", "--name-only", "--no-renames", "-G", TOLD, main, head, "--", "App", "AMCore/Sources").splitlines()]
     with unpacked(main) as a, unpacked(head) as b:
         try:
             broken, old, new = tree.faults(b), facts(a), facts(b)

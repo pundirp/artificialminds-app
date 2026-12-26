@@ -37,7 +37,8 @@ final class ComingBackTests: FingerCase {
         return Set(everything().filter { $0.id.hasPrefix(prefix) && part.contains($0.middle) }.map(\.id))
     }
 
-    /// After a quit each tab comes back at the pictures or rows that were in sight, drawn at once. A list that was sent to its top stays there.
+    /// After a quit each tab comes back at the pictures or rows that were in sight, drawn at once. So do Latest and the Gallery after a look at
+    /// another tab. A list that was sent to its top stays there, Home's too.
     func testATabComesBackWhereItWasLeft() {
         launch(.keeping, [Self.namedPictures])
         for (name, prefix) in [("Latest", "latest-"), ("Gallery", "gallery-loaded-"), ("Experiments", "experiment-")] {
@@ -53,7 +54,18 @@ final class ComingBackTests: FingerCase {
             until("\(name) shows what it showed, \(before.sorted())") { before.intersection(inSight(prefix)).count * 2 >= before.count }
             say("\(name): \(before.count) things in sight before the quit, \(top.intersection(before).count) of them at its top")
         }
-        goTo("Gallery")
+        for (name, prefix) in [("Latest", "latest-"), ("Gallery", "gallery-loaded-")] {
+            goTo(name)
+            flick()
+            flick()
+            settledLook(readable)
+            let before = inSight(prefix)
+            XCTAssertFalse(before.isEmpty, "\(name) shows something far down")
+            goTo("Home")
+            goTo(name)
+            XCTAssertTrue(comes(within: 1) { look(readable).ink > 0.03 }, "\(name) is drawn at once after a look at Home")
+            until("\(name) stands where it was, at \(before.sorted())", within: 3) { inSight(prefix) == before }
+        }
         tap(tab("Gallery"), "the Gallery tab once more")
         let today = app.buttons["gallery-today"].firstMatch
         until("the Gallery is at its top") { isInReach(today) }
@@ -61,6 +73,11 @@ final class ComingBackTests: FingerCase {
         until("the Gallery tab is back", within: Self.patienceAtStart) { tab("Gallery").exists && tab("Gallery").isSelected }
         sleep(3)                             // a late scroll to the old row can follow the first picture
         XCTAssertTrue(isInReach(today), "a list that was sent to its top comes back at its top")
+        goTo("Home")
+        quitAndComeBack()
+        until("Home is back", within: Self.patienceAtStart) { tab("Home").exists && tab("Home").isSelected }
+        sleep(3)
+        XCTAssertTrue(isInReach(any("band-1")), "Home comes back at its top")
     }
 
     /// After a quit the screen that was open comes back: the picture last tapped, also when another was passed after it, and About. One that was

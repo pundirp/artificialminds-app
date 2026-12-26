@@ -8,6 +8,7 @@ final class GoingBackTests: FingerCase {
     private func theLogoStandsAlone(_ when: String, line: UInt = #line) {
         let logo = atRest(app.readerLogo)
         XCTAssertFalse(arrowBack.exists, "\(when): no arrow", line: line)
+        XCTAssertEqual(app.readerLogo.label, "Home", "\(when): what VoiceOver calls the logo", line: line)
         let before = CGRect(x: window.minX, y: logo.minY, width: logo.minX - window.minX, height: logo.height)
         XCTAssertLessThan(look(before).ink, Self.blankInk, "\(when): nothing is drawn before the logo", line: line)
         XCTAssertGreaterThan(look(logo).ink, 0.01, "\(when): the logo is drawn", line: line)
@@ -41,6 +42,9 @@ final class GoingBackTests: FingerCase {
         tap(app.buttons["continue-reading"].firstMatch, "Home's strip")
         articleShown("the essay of the strip")
         theLogoStandsAlone("in an essay from Home's strip")
+        leaveTheReader()
+        openFromTheMenu(.law)
+        theLogoStandsAlone("in an essay from the Menu over Home")
         leaveTheReader()
 
         openEssay(.likelyStory)
@@ -80,21 +84,23 @@ final class GoingBackTests: FingerCase {
             move(from: CGPoint(x: w.minX + x, y: y), to: CGPoint(x: w.minX + w.width * 0.7, y: y), hold: 0)
             sleep(1)
         }
+        func acrossTheSharePanel(from x: CGFloat, over page: String, line: UInt = #line) {
+            tap(inFront(buttons("Share")), "Share in the bar", line: line)
+            appears(any("share-heading"), "the share panel over \(page)", line: line)
+            across(from: x, at: 0.75)
+            XCTAssertTrue(app.readerLogo.exists, "with the share panel up \(page) stays", line: line)
+            if any("share-heading").exists { tap(any("share-close"), "Close in the share panel", line: line) }
+            goes(any("share-heading"), "the share panel", line: line)
+        }
         for x in [44, 28, 5] as [CGFloat] {
             openEssay(.toddler)
-            if x == 28 {
-                tap(app.buttons["Share"].firstMatch, "Share in the bar")
-                appears(any("share-heading"), "the share panel")
-                across(from: x, at: 0.75)
-                XCTAssertTrue(app.readerLogo.exists, "with the share panel up the page stays")
-                if any("share-heading").exists { tap(any("share-close"), "Close in the share panel") }
-                goes(any("share-heading"), "the share panel")
-            }
+            if x == 28 { acrossTheSharePanel(from: x, over: "the article") }
             across(from: x)
             XCTAssertEqual(app.readerLogo.exists, x > 30, "a finger from \(Int(x)) points in")
             if app.readerLogo.exists { leaveTheReader() }
         }
         openExperiment("where-the-light-begins")
+        acrossTheSharePanel(from: 22, over: "the experiment")
         across(from: 22, at: 0.3)
         goes(app.readerLogo, "the experiment, after a finger from 22 points in")
     }
@@ -137,7 +143,7 @@ final class GoingBackTests: FingerCase {
         goes(app.readerLogo, "the article, by the same drag once the drawing is at its start")
     }
 
-    /// A tap on the tab that is chosen goes to the top of its list, however far down it was.
+    /// A tap on the tab that is chosen goes to the top of its list, however far down it was, and a turn afterwards stays there.
     func testATapOnTheChosenTabGoesToTheTop() {
         launch()
         goTo("Latest")
@@ -152,5 +158,7 @@ final class GoingBackTests: FingerCase {
             tap(tab(name), "the \(name) tab once more")
             until("\(name) is at its top") { isInReach(top) }
         }
+        turn(.landscapeLeft)
+        until("the Gallery is still at its top after a turn") { isInReach(today) }
     }
 }

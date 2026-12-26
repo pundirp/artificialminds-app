@@ -75,6 +75,10 @@ class Refusals(Repository):
         if not os.path.exists(os.path.join(self.work, ready.DECISIONS)):
             self.put(ready.DECISIONS, "# Decisions\n")
 
+    def text(self, path):
+        with open(os.path.join(self.work, path)) as f:
+            return f.read()
+
     def save(self, *does):
         for do in does:
             do()
@@ -141,8 +145,38 @@ class Refusals(Repository):
     def test_what_went_stands_first_in_the_list(self):
         del self.tests["testTwo"]
         self.write()
+        self.assertIn("two is no behaviour any more, and no new line", " ".join(self.changed()[0]))
+        self.says(("two", "OUT"))
         no, read = self.changed()
         self.assertEqual((no, read[:2]), ([], ["GONE: ATests/testTwo", "GONE: UITests/Behaviours/ATests/testTwo on iPhone SE"]))
+
+    def test_a_mark_that_excuses_a_red_test_is_named_with_its_reason(self):
+        self.put("Tests/tree/app/a.json", self.text("Tests/tree/app/a.json").replace(
+            '"places": ["iPhone SE"]}]}]', '"places": ["iPhone SE"], "waiting": {"why": "the app waits", "at": ["iPhone SE"], "says": "too high"}}]}]'))
+        no, read = self.changed()
+        self.assertIn("two may be red now, and no new line", " ".join(no))
+        self.assertEqual(read[0], "MAY BE RED: UITests/Behaviours/ATests/testTwo on iPhone SE, when it says 'too high'. The reason given: the app waits")
+        self.says(("two", "a mark"))
+        self.assertEqual(self.changed()[0], [])
+
+    def test_what_a_check_must_show_and_what_the_app_tells_the_tests(self):
+        def check(**more):
+            self.put("Tests/tree/checks.json", json.dumps({"levels": {"gate": {"budget_seconds": 960, "flaky_limit": 2, **more.pop("gate", {})}}, "checks": [
+                {"id": "c", "says": "c", "level": "quick", "kind": "check", "run": ["true"], **more}]}))
+        check(must_print="^PASS", at_least=9)
+        self.save()
+        self.main = self.git("rev-parse", "HEAD")
+        check(must_print="", gate={"flaky_limit": 20})
+        self.put("App/Support/TestSwitch.swift", "enum TestSwitch { static let uiTesting = true }\n")
+        self.put("App/A.swift", "let words = 1\n")
+        self.put("tools/install-xcodegen.sh", "true\n")
+        no, read = self.changed()
+        self.assertEqual(len(no), 1, no)
+        self.assertIn("flaky_limit grew from 2 to 20, and no new line", no[0])
+        self.assertTrue(read[0].startswith("OTHER PROOF: the check c had to show ('^PASS', 9, [])"), read)
+        self.assertIn("App/Support/TestSwitch.swift: what the app tells the tests", read)
+        self.assertIn("A tools/install-xcodegen.sh", read)
+        self.assertNotIn("App/A.swift", " ".join(read))
 
     def test_a_tree_that_cannot_be_read(self):
         self.put("Tests/tree/checks.json", "{")

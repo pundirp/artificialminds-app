@@ -52,6 +52,7 @@ final class ReadingTests: FingerCase {
         cards(4, "at first")
         tap(more, "Load more")
         cards(Essay.all.count, "after Load more: the others and the Gallery")
+        XCTAssertFalse(isInReach(more), "Load more has gone")
         let law = cardAtTheEnd(.law)
         bring(law, "the Law at the essay's end")
         let stood = atRest(law)
@@ -166,14 +167,14 @@ final class ReadingTests: FingerCase {
     }
 
     /// Every essay begins under the reader's bar, its title in sight and where its cover had it. All of it holds at 100 and at 135
-    /// percent, with all its pictures and none of the website's own bars (`layoutScript`). Two tests, since each takes about two minutes.
+    /// percent, with all its pictures and none of the website's own bars (`layoutScript`), and its sources stand open where Contents lands. Two tests, since each takes about two minutes.
     /// In the gate the first test here looks at one essay, and on every push layout-widths looks at every page in WebKit on Linux.
     func testEssaysHoldInTheApp() throws {
         launch(environment: ["AM_PROBE": try Self.layoutScript()])
         for essay in Essay.all.prefix(6) { check(essay) }
     }
 
-    /// The other essays, and the privacy policy by its row in Settings.
+    /// The other essays, and by their rows in Settings the privacy policy, and About with its globe, which turns.
     func testTheOtherPagesHoldInTheApp() throws {
         launch(environment: ["AM_PROBE": try Self.layoutScript()])
         for essay in Essay.all.dropFirst(6) { check(essay) }
@@ -183,6 +184,17 @@ final class ReadingTests: FingerCase {
         articleShown("the privacy policy, its page")
         pageHolds("privacy.html", "the privacy policy")
         XCTAssertGreaterThanOrEqual(roomOverTheTitle("Privacy Policy"), 0, "the privacy policy: its title begins behind the bar")
+        goBack()
+        appears(any("settings-title"), "Settings again")
+        let about = buttons("About Artificial Minds").firstMatch
+        bring(about, "About in Settings", in: settingsList)
+        tap(about, "About in Settings")
+        articleShown("About")
+        let globe = app.webViews.images.matching(NSPredicate(format: "label BEGINSWITH 'A globe with its mountains'")).firstMatch
+        bring(globe, "the globe on About")
+        let first = look(atRest(globe))
+        XCTAssertGreaterThan(first.ink, 0.1, "the globe is drawn")
+        until("the globe turns", within: 6) { look(globe.frame).differs(from: first) > Self.sameLook }
     }
 
     private func check(_ essay: Essay) {
@@ -190,10 +202,14 @@ final class ReadingTests: FingerCase {
         coverStoodRight(essay.title)
         pageHolds(essay.path, essay.title)
         XCTAssertGreaterThanOrEqual(roomOverTheTitle(essay.title), 0, "\(essay.title): the title begins behind the bar")
+        if let (part, words) = ["3": ("sources", "Milestones by 2 years"), "10": ("apx-d", "Optimizing LLM Accuracy")][essay.id] {
+            goToChapter(part)
+            until("\(essay.title): '\(words)' stands open where Contents lands") { pageWordsInSight().contains { $0.label.contains(words) } }
+        }
         leaveTheReader()
     }
 
-    /// So do the five experiments, and their pages reach the screen's foot.
+    /// So do the five experiments. Their pages reach the screen's foot, and Reveal in Human or Machine? stands clear of the home indicator.
     func testExperimentsHoldInTheApp() throws {
         launch(environment: ["AM_PROBE": try Self.layoutScript()])
         for (id, page) in [("mirror-search", "c01-mirror-search"), ("human-or-machine", "c03-two-reports"), ("grammar-trap", "c05-grammar-trap"),
@@ -202,6 +218,11 @@ final class ReadingTests: FingerCase {
             pageHolds("/" + page + ".html", id)
             let web = pageItems().first
             XCTAssertEqual(web?.frame.maxY ?? 0, window.maxY, accuracy: 1, "\(id): no white band under the page")
+            if id == "human-or-machine" {
+                let reveal = app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'reveal'")).firstMatch
+                XCTAssertTrue(isInReach(reveal), "Reveal is in reach")
+                XCTAssertLessThanOrEqual(atRest(reveal).maxY, window.maxY - (window.height > 800 ? 20 : 0), "Reveal is clear of the home indicator")
+            }
             goBack()
             goes(app.readerLogo, "\(id), after a swipe back")
         }
@@ -244,10 +265,13 @@ final class ReadingTests: FingerCase {
     func testTheBarGoesOnReadingOnAndComesBack() {
         launch(page: Essay.likelyStory.path, probe: Self.place)
         if app.scrollViews["contents-list"].firstMatch.exists {
-            drag(-0.4 * readable.height)
-            barStands(true, "while the column of contents is open")
-            tapTheClock()
-            until("a tap on the clock goes to the top, beside the open column") { pagePlace() <= 0 }
+            for (itself, name) in [(false, "beside the open column"), (true, "over the open column")] {
+                drag(-0.4 * readable.height)
+                barStands(true, "while the column of contents is open")
+                XCTAssertGreaterThan(pagePlace(), 100, "the page has moved")
+                tapTheClock(itself: itself)
+                until("a tap on the clock goes to the top, \(name)") { pagePlace() <= 0 }
+            }
             closeTheColumn()
         }
         let menu = app.buttons["Menu"].firstMatch.frame, logo = app.readerLogo.frame

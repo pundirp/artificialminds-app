@@ -27,15 +27,11 @@
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testALookAtAResultLeavesNoPlaceInTheArticle", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "tabs-come-back",
-      "says": "After a quit each tab comes back where it was left, drawn at once.",
+      "says": "After a quit, and after a look at another tab, each tab is where it was left, drawn at once.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ComingBackTests/testATabComesBackWhereItWasLeft", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "open-screen-comes-back",
       "says": "After a quit a picture or About that was open comes back, and one that was closed does not.",
       "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ComingBackTests/testAScreenLeftOpenComesBack", "places": ["iPhone SE", "iPad Pro 13-inch"], "pictures": false} ] },
-    { "id": "update-keeps-the-place",
-      "says": "An update that changes an article keeps the reader's place in it.",
-      "tests": [],
-      "why_none": "Its test, ReadingTests/testAChangedPageKeepsThePlace, comes with the branch that brings the behaviour, fable/place-update-1224-h20: one test of the full run." }
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ComingBackTests/testAScreenLeftOpenComesBack", "places": ["iPhone SE", "iPad Pro 13-inch"], "pictures": false} ] }
   ] }

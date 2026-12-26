@@ -14,7 +14,7 @@ final class SettingsTests: FingerCase {
     }
 
     /// Settings offers its four sizes at the largest system text and the smallest, its sample grows with each, the chosen one alone has the
-    /// dot at its end, and the page is set in the size chosen. A size that an old version kept past the end of the range reads as the largest.
+    /// dot at its end, and the page is set in the size chosen, which Settings still shows when it is opened again. A size that an old version kept past the end of the range reads as the largest.
     func testTheFourSizesAtEverySystemText() {
         for (text, step) in [("AccessibilityXXXL", 2.0), ("XS", 1.0)] {
             launch(textSize: text, step: step)
@@ -43,6 +43,14 @@ final class SettingsTests: FingerCase {
             openEssay(.folding)
             let set = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'text factor 1.10'")).firstMatch
             appears(set, "\(text): the page, set at 110 percent")
+            guard text == "XS" else { continue }
+            let before = lineWidths(), again = openSettings()
+            XCTAssertTrue(size(110).isSelected, "Settings still shows the size chosen")
+            bring(size(120), "120 percent", in: again)
+            tap(size(120), "120 percent")
+            closeSettings()
+            settledLook(pagePart)
+            XCTAssertEqual(growth(before, lineWidths()), 1.2 / 1.1, accuracy: 0.02, "120 percent is larger on the page than 110")
         }
     }
 

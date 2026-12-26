@@ -43,6 +43,7 @@ class Tree(unittest.TestCase):
         self.put("Tests/tree/GATE.txt", "# the list\n" + gate)
         return "\n".join(tree.faults(self.root))
 
+    MARK = {"why": "a mend", "at": ["iPhone SE"], "says": "too high"}
     TWO = behaviour("two", test(name="UITests/Behaviours/ATests/testTwo"))
 
     def test_a_good_tree(self):
@@ -68,8 +69,10 @@ class Tree(unittest.TestCase):
                 ("the gate has an iPhone SE and an iPad Pro 13-inch, not iPad mini", [behaviour("one", test("gate", places=["iPad mini"]))]),
                 ("a screen test names its places", [behaviour("one", test(places=[]))]),
                 ("the level often", [behaviour("one", test("often"))]),
-                ("a test of the full run alone may wait", [behaviour("one", {**test("gate"), "waiting": "a mend"})]),
-                ("and says for what", [behaviour("one", {**test(), "waiting": " "})])):
+                ("a test of the full run alone may wait", [behaviour("one", {**test("gate"), "waiting": self.MARK})]),
+                ("and gives why, at which places", [behaviour("one", {**test(), "waiting": "a mend"})]),
+                ("and what it says there", [behaviour("one", {**test(), "waiting": {**self.MARK, "says": ""}})]),
+                ("it waits at iPad mini, and does not run there", [behaviour("one", {**test(), "waiting": {**self.MARK, "at": ["iPad mini"]}})])):
             with self.subTest(words):
                 self.assertIn(words, self.faults(*broken))
 
@@ -110,6 +113,7 @@ class Tree(unittest.TestCase):
         whole = tree.load(self.root)
         self.assertTrue(tree.where(whole, "searching for results")[0].startswith("result-opens"))
         self.assertIn("Nothing in the tree is near", tree.where(whole, "octopus")[-1])
+        self.assertTrue(tree.where(whole, "rank", root=self.root)[0].startswith("RankTests/testRank  [unit test]"))
 
 
 class ThisRepository(unittest.TestCase):
