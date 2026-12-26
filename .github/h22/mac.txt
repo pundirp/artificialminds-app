@@ -1,4 +1,0 @@
-# eighth round
-se | mac | plants | iPhone SE (3rd generation) | handle-glides-all-the-same,preview-box-grows,switch-stays-on-a-full-device,words-over-words
-ipad | mac | plants | iPad Pro 13-inch (M5) | handle-glides-all-the-same,preview-box-grows,switch-stays-on-a-full-device,words-over-words
-se-icons | mac | new | iPhone SE (3rd generation) | IconMotionTests/testTheMenuAndSettingsMoveTheirIconsAndOpenAtOnce KeepGalleryTests/testAFullDeviceTurnsTheSwitchBack
