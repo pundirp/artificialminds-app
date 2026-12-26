@@ -70,7 +70,7 @@ quick check: a bug that somebody really made, or could. A test outside the gate 
     python3 tools/test.py full --plan                               its jobs, without running them
 
 It stops no merge: it reports. `Tests/full/plan.py` cuts it into jobs of up to three simulators and about 15 minutes of tests,
-from the times in `seconds.json`. Two jobs run side by side, and the third runner stays free. When a merge gate starts,
+from the times in `seconds.json`: 87 minutes of the Mac in 6 jobs, 47 by the clock, on 26 December 2026. Two jobs run side by side, and the third runner stays free. When a merge gate starts,
 `room.yml` ends one of the two; "Re-run failed jobs", or `gh run rerun <run> --failed`, makes it good.
 A new test needs nothing here: it has its places in the tree, and counts as 70 seconds until it is measured. After a full run
 `gh run download <run> -n summary -D <folder>` and `python3 tools/test.py full --keep-seconds <folder>` keep the new times.

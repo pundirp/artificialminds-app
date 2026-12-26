@@ -164,6 +164,7 @@ jobs:
               [ "$lost" = 0 ] || echo "GATE simulator $slot did not answer the test tool $lost time(s)" | tee -a gate-out/notes.txt
             done < .gate/sims.txt
             [ -z "$PLANTS" ] || worst=0                  # there a failure is what was asked for; the last job judges it
+            [ "$LEVEL" != full ] || worst=0              # a waiting test may be red. The last job judges each result, and one that is missing
             exit "$worst"
           } | python3 -u Tests/gate/scrub.py
 

@@ -471,7 +471,7 @@ def how_full():
 
   gh workflow run full.yml --ref main                                      everything
   gh workflow run full.yml --ref BRANCH -f only="gallery-grip search-map-rows-open@se"     some behaviours, or one at one place
-  gh run rerun RUN --failed                                                the jobs that failed or gave their place to a gate
+  gh run rerun RUN --failed                                                the jobs that gave their place to a gate, or could not run
 
 A merge gate that starts takes the place of one of its two jobs. A test with "waiting" in the tree may be red.
 """)
