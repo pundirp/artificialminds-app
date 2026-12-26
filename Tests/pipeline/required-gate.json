@@ -5,6 +5,7 @@
  "flaky_limit": 2,
  "rows": {
   "layout-text-sizes": 1,
+  "kept-places": 1,
   "release-build": 3,
   "apple-avif-picture": 1,
   "apple-store-no-backup": 1,
@@ -14,6 +15,7 @@
   "continue-reading-follows": 2,
   "read-to-the-end": 2,
   "quit-and-come-back": 2,
+  "changed-page-keeps-place": 2,
   "page-holds-still": 2,
   "link-and-back": 2,
   "outside-link": 2,

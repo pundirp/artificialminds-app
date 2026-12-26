@@ -552,18 +552,22 @@ final class DeepPlaceTests: XCTestCase {
         }
     }
 
-    /// The restore ladder: the path only for the same page version, then key, quote, heading, top, in that order.
+    /// The restore ladder: the path only for the same page version, then key, quote, the part with an
+    /// id of its own, heading, how far down the page, top, in that order.
     func testLadderShape() {
         var rng = DHLRandom(76)
         for _ in 0..<5000 {
-            let p = randomPlace(&rng, url: "https://artificial-minds.org/x.html")
+            var p = randomPlace(&rng, url: "https://artificial-minds.org/x.html")
+            if rng.chance(0.5) { p.anchorID = rng.pick(["st-tennessee", ""]); p.anchorFraction = rng.chance(0.2) ? nil : rng.pick([0, 0.4, 1]) }
             let current: String? = rng.chance(0.3) ? nil : rng.pick(["h1", "h2", "", "\u{1F600}"])
             let steps = RestoreStep.ladder(for: p, currentPageHash: current)
             var want: [RestoreStep] = []
             if let a = p.pageHash, a == current, !p.path.isEmpty { want.append(.path(p.path, fraction: p.fraction)) }
             want.append(.key(p.key, fraction: p.fraction))
             if !p.quote.isEmpty { want.append(.quote(p.quote, fraction: p.fraction)) }
+            if let a = p.anchorID, !a.isEmpty { want.append(.anchor(a, fraction: p.anchorFraction ?? 0)) }
             if let h = p.headingID, !h.isEmpty { want.append(.heading(h)) }
+            if p.progress > 0 { want.append(.progress(p.progress)) }
             want.append(.top)
             XCTAssertEqual(steps, want)
         }

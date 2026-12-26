@@ -57,7 +57,7 @@
    "cwd": "AMCore",
    "classes_not": "Search",
    "limit_seconds": 280,
-   "expect_tests": 473,
+   "expect_tests": 477,
    "allowed_skips": {
     "DeepMutationStoreTests/testTheStoreIsExcludedFromBackup": "the backup exclusion exists on Apple's systems alone; the gate's row apple-store-no-backup runs it on macOS"
    },
@@ -222,7 +222,7 @@
     "tools/test-reader-place.js"
    ],
    "must_print": "^PASS ",
-   "at_least": 158
+   "at_least": 180
   },
   {
    "id": "reader-clipping",
@@ -343,6 +343,26 @@
     "Tests/pipeline/test_words.py"
    ],
    "must_print": "^Ran [1-9]\\d* tests"
+  },
+  {
+   "id": "kept-places",
+   "name": "On a page that stayed the same a kept place comes back exactly as before, at 24 places of every page",
+   "area": "Continue reading and return to place",
+   "levels": [
+    "gate"
+   ],
+   "devices": [],
+   "kind": "pages",
+   "run": [
+    "node",
+    "Tests/pages/run.mjs",
+    "kept-places"
+   ],
+   "tests": [
+    "Tests/pages/kept-places.mjs"
+   ],
+   "must_print": "^PASS kept-places: \\d+ pages, 1?\\d\\d\\d places, [89]\\d of an earlier build",
+   "limit_seconds": 300
   },
   {
    "id": "layout-widths",
@@ -565,6 +585,23 @@
    "kind": "screen",
    "tests": [
     "ReadingTests/testAQuitKeepsThePlaceAndTheTextSize"
+   ]
+  },
+  {
+   "id": "changed-page-keeps-place",
+   "name": "After an update that changed an article the reader is still at the same heading in it",
+   "area": "Continue reading and return to place",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "ReadingTests/testAChangedPageKeepsThePlace"
    ]
   },
   {
