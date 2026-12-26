@@ -14,9 +14,9 @@ const MEASURE = fs.readFileSync(path.join(HERE, 'measure.js'), 'utf8');
 const EDGES = () => {
   const seen = (q) => [...document.querySelectorAll(q)].filter((e) => e.getClientRects().length), box = (q) => seen(q)[0]?.getBoundingClientRect(), out = [];
   const same = (q, on) => { const a = box(q), b = box(on); out.push([q, a && b ? Math.abs(a.left - b.left) : 99]); };
-  const end = box('nav.cr'), head = seen('main h2').filter((e) => !e.closest('details, figure, nav')).pop();
+  const end = box('nav.cr'), head = seen('h2').filter((e) => !e.closest('details, figure, nav, .modal, #site-menu, #share-panel')).pop();
   if (end && location.pathname.includes('ai-future-canon')) out.push(['nav.cr', Math.abs(end.left + end.right - document.documentElement.clientWidth) / 2]);
-  else if (end && head) out.push(['nav.cr', Math.abs(end.left - head.getBoundingClientRect().left)]);
+  else if (end) out.push(['nav.cr', head ? Math.abs(end.left - head.getBoundingClientRect().left) : 99]);
   if (location.pathname.includes('/c08-')) { same('.am-belongs', 'h1'); same('.expnav', 'h1'); }
   if (location.pathname.includes('/c09-')) {
     same('.tb-track', '.tb-row .label');
