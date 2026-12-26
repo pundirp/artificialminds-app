@@ -1,1 +1,2 @@
 gate grey,column,timeline,mark,row,lowcard,table,voice,film,tabs
+only home-low-card-in-sight@se gallery-says-the-title contents-row-stays-plain@ipad

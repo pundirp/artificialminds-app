@@ -1,6 +1,8 @@
 # Duet, brief 6: planted faults and one gate on the owner's Mac, by the system's own job (mac.yml). duet/mac.txt says what:
 #   plants NAME,NAME     each fault in the app for its own test
 #   gate FAULT,FAULT     the 20 tests of the gate with all these faults in the app at once
+# A second line "only ID ID@se" plays those tests of the full run in place of the gate, with the same faults: the proof that
+# the faults of the gate's run were awake.
 # One job at a time. Started by a push that changes duet/mac.txt.
 name: Duet, tests of the tests
 run-name: Duet, tests of the tests
@@ -22,18 +24,22 @@ jobs:
     timeout-minutes: 5
     outputs:
       plants: ${{ steps.p.outputs.plants }}
+      only: ${{ steps.p.outputs.only }}
     steps:
       - uses: actions/checkout@v7
       - id: p
         run: |
           read -r what names < duet/mac.txt
           [ "$what" = plants ] && echo "plants=$names" >> "$GITHUB_OUTPUT" || echo "plants=" >> "$GITHUB_OUTPUT"
+          echo "only=$(sed -n 's/^only //p' duet/mac.txt)" >> "$GITHUB_OUTPUT"
           cat duet/mac.txt
   mac:
     needs: [plan]
     uses: ./.github/workflows/mac.yml
     with:
-      level: gate
+      level: ${{ needs.plan.outputs.only && 'full' || 'gate' }}
+      shard: ${{ needs.plan.outputs.only && '1' || '' }}
+      only: ${{ needs.plan.outputs.only }}
       head: ${{ github.sha }}
       plants: ${{ needs.plan.outputs.plants }}
   leaks:
@@ -61,7 +67,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v7
         with:
-          pattern: gate-*
+          pattern: '*'
           path: artifacts/parts
       - env:
           GH_TOKEN: ${{ github.token }}
