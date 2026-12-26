@@ -28,6 +28,13 @@ enum TestSwitch {
     static let plainTabs = has("-uiTestingPlainTabs")
     /// The icons behave as with the system's Reduce Motion, which a test cannot switch on (MovingInk).
     static let still = has("-uiTestingReduceMotion")
+    /// Buttons at Settings' foot that adjust the slider as VoiceOver does, which a test cannot (AdjustProbe).
+    /// `-uiTestingAdjust size-slider`: for the control of that name.
+    static let adjust: String? = {
+        let a = ProcessInfo.processInfo.arguments
+        guard let i = a.firstIndex(of: "-uiTestingAdjust"), i + 1 < a.count else { return nil }
+        return a[i + 1]
+    }()
     /// Pictures from the network answer only after 20 s (step 4, F21: the viewer must not wait blank for them).
     static let picturesSlow = has("-uiTestingPicturesSlow")
     /// Step 6, F3 (iPads): `-uiTestingCutAt 25 -uiTestingCutFor 40`: every request fails as with no connection from 25 s
@@ -76,6 +83,9 @@ enum TestSwitch {
     /// SWALLOW1 (step 7e): the reader's first load is not asked for, and asking again starts it. SWALLOW2: both loads of
     /// the first web view are not asked for, and the second web view starts it (SiteWebView.swallowLeft).
     /// SPARESILENT (step 7e): a spare's blank page never counts as loaded, so its page process seems never to answer.
+    /// STOREFULL: the device is full as soon as the gallery's pictures are to be kept.
+    /// PICTURESLATE: each full-size picture of the Gallery takes a fifth of a second more. PICTURESMISS: about one in four of them is
+    /// refused at first (RoughPicturesClient).
     /// SLOWCOVERS: screens go up and down five times slower, as on a phone that is short of time (fix-reader2, F7R).
     /// LINECANCEL: the picture viewer's line loses its touch to another gesture after 2.5 s (PictureLine).
     /// LINETURN: the window turns on its side 2 s after a finger takes hold of that line. The test tool cannot turn the device while
@@ -105,6 +115,7 @@ enum TestSwitch {
     static let siteDown = false
     static let plainTabs = false
     static let still = false
+    static let adjust: String? = nil
     static let picturesSlow = false
     static let a28CapContinue = false
     static let drawTrace = false

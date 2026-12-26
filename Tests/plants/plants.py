@@ -24,6 +24,10 @@ def plant(name, of, what, *edits, says, switches=(), page="", on=(), needs=""):
 
 # ---------------------------------------------------------------- the quick check, on Linux
 
+plant('uncarved-drawing-on-a-card', 'card-drawings', 'The card of article 2 has its drawing with the white paper: the owner, 26 December',
+      ('Pages/manifest.json', '"name": "77d883a76d289bfbece8.webp"', '"name": "cd7500ad1d41e379175c.webp"'),
+      ('Starter/files/manifest.json', '-700-carved.webp": "77d883a76d289bfbece8.webp"', '-700-carved.webp": "cd7500ad1d41e379175c.webp"'),
+      says='FAULT 10-feel-search-me-g20-700: .* White stands')
 plant('place-lost-under-picture-script', 'reader-place', 'The place is lost where a picture stands at the top: the fault of build 17',
       ('Contract/reader.js', 'Math.min(1, (readingLine - r.top) / r.height)', 'Math.min(1, Math.max(0, (readingLine - r.top) / r.height))'),
       says='FAIL')
