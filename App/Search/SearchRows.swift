@@ -22,7 +22,7 @@ struct SearchItemRow: View {
             .accessibilityAddTraits(.isHeader)
         case .section:
             Button(action: tap) {
-                SheetRow(mark: .numeral(item.number), words: item.text, rule: !item.first)
+                SheetRow(mark: .numeral(item.number), words: item.text, rule: !item.first && !item.nested)
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(Text(item.text)).accessibilityValue(Text(item.number))
             }

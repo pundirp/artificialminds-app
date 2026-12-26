@@ -286,7 +286,7 @@ struct ArticleMap: View {
     var drag: DragGuard
     var select: (URL) -> Void
 
-    private struct Found: Identifiable { var id: String, page: Piece, number: String, rows: [SiteOutline.Row] }
+    private struct Found: Identifiable { var id: String, page: Piece, number: String, rows: [SiteOutline.Row], ruled: Set<String> }
 
     private var found: [Found] {
         guard let index = model.index else { return [] }
@@ -294,7 +294,11 @@ struct ArticleMap: View {
             let rows = SiteOutline.rows(of: page, in: index).filter { $0.part == .chapters }
             let all = ReaderSearch.matches(page.title, query: query)
             let shown = all ? rows : rows.filter { ReaderSearch.matches($0.title, query: query) }
-            return all || !shown.isEmpty ? Found(id: page.id, page: page, number: SiteOutline.number(of: page, in: index), rows: shown) : nil
+            // No line over the first, nor over a row that belongs to the one over it: its chapter, or another of the same chapter.
+            var chapter: [String: String] = [:], last = ""
+            for r in rows { if !r.nested { last = r.id }; chapter[r.id] = last }
+            let ruled = zip(shown, shown.dropFirst()).filter { !$1.nested || chapter[$0.id] != chapter[$1.id] }.map(\.1.id)
+            return all || !shown.isEmpty ? Found(id: page.id, page: page, number: SiteOutline.number(of: page, in: index), rows: shown, ruled: Set(ruled)) : nil
         }
     }
 
@@ -309,7 +313,7 @@ struct ArticleMap: View {
                 .padding(.bottom, f.rows.isEmpty ? 0 : SheetGrid.first)
                 ForEach(f.rows) { row in
                     Button { drag.tap { select(row.url) } } label: {
-                        SheetRow(mark: .numeral(row.number), words: row.title, rule: row.id != f.rows.first?.id)
+                        SheetRow(mark: .numeral(row.number), words: row.title, rule: f.ruled.contains(row.id))
                             .accessibilityElement(children: .ignore)
                             .accessibilityLabel(Text(row.title)).accessibilityValue(Text(row.number))
                     }

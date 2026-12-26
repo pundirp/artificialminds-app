@@ -33,13 +33,15 @@ struct ContentsSheet: View {
         var part: SiteOutline.Part
         var number: String
         var title: String
+        /// It belongs to the row over it.
+        var nested = false
         var url: URL?
     }
 
     private var rows: [Row] {
         if let piece, let index = model.index, !(piece.chapters.isEmpty && piece.appendix.isEmpty) {
             return SiteOutline.rows(of: piece, in: index).map {
-                Row(id: $0.id, part: $0.part, number: $0.number, title: $0.title,
+                Row(id: $0.id, part: $0.part, number: $0.number, title: $0.title, nested: $0.nested,
                     url: $0.part == .experiments ? $0.url : nil)
             }
         }
@@ -108,7 +110,7 @@ struct ContentsSheet: View {
     private func row(_ r: Row, first: Bool) -> some View {
         let here = r.id == current
         return Button { drag.tap { if let url = r.url { open(url) } else { go(r.id) } } } label: {
-            SheetRow(mark: .numeral(r.number), words: r.title, rule: !first) { if here { SheetDot() } }
+            SheetRow(mark: .numeral(r.number), words: r.title, rule: !first && !r.nested) { if here { SheetDot() } }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(Text(r.title)).accessibilityValue(Text(r.number))
         }

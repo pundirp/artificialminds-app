@@ -144,6 +144,13 @@ final class PanelsTests: XCTestCase {
         return !number.isEmpty ? (runs[0].0, runs[1].0) : (nil, runs[0].0)
     }
 
+    /// Whether a hair line stands along a row's top, from its left end to its right.
+    private func ruled(_ f: CGRect, _ p: Pixels) -> Bool {
+        stride(from: f.minY - 1, through: f.minY + 2, by: 0.5).contains { y in
+            [f.minX + 4, f.midX, f.maxX - 4].allSatisfy { x in (205...228).contains(p.at(Int(x * p.scale), Int(y * p.scale)).0) }
+        }
+    }
+
     /// The rows of the list as they stand now, read in one go.
     private func rowsNow() throws -> [(id: String, label: String, value: String, frame: CGRect)] {
         var out: [(String, String, String, CGRect)] = []
@@ -514,6 +521,8 @@ final class PanelsTests: XCTestCase {
         let two = app.buttons["contents-s-the-dozen-networks"].firstMatch, one = app.buttons["contents-n1"].firstMatch
         let p = pixels
         XCTAssertEqual(edges(one, p).title, edges(two, p).title, accuracy: 3, "every row's words stand on one line")
+        XCTAssertTrue(ruled(two.frame, p), "a hair line stands over the chapter")
+        XCTAssertFalse(ruled(one.frame, p), "none stands over a network, which belongs to the chapter over it")
         one.tap()
         sleep(2)
         if window.width < 700 { openContents() }

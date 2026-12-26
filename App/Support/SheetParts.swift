@@ -251,7 +251,7 @@ struct SheetRow<Under: View, Trailing: View>: View {
     @Environment(\.dynamicTypeSize) private var size
     var mark: SheetMark = .none
     var words: String
-    /// A hair line stands over every row but the first of its group.
+    /// A hair line stands over every row but the first of its group and one that belongs to the row over it.
     var rule = true
     @ViewBuilder var under: Under
     @ViewBuilder var trailing: Trailing

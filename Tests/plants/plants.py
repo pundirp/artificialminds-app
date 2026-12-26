@@ -176,6 +176,7 @@ plant("field-border-goes-dark", "field-keeps-its-border", "The field's border da
 plant("chosen-size-has-no-dot", "chosen-size-has-the-dot", "No dot stands at the chosen text size", says="the dot of")
 plant("last-results-under-the-keys", "search-last-over-the-keys", "The last results of a short list stay under the keyboard", says="under the keyboard|does not bring it into sight|over the keyboard")
 plant("nothing-found-empties-the-list", "search-map-and-nothing-found", "When nothing is found the articles go too", says="the first article")
+plant("network-cut-from-its-chapter", "search-map-and-nothing-found", "A line stands over each of article 11's networks, as if it were a chapter: the design lead's last look", says="none stands over a network")
 plant("result-kept-to-one-line", "search-largest-text", "At the largest text a sentence is cut after its first line", says="no room for all its lines")
 plant("look-leaves-a-place", "search-look-leaves-no-place", "An article once looked at from a search opens near its end: found on 23 December", says="opens at its title")
 plant("results-unsaid", "search-says-the-count", "Search says nothing by itself, as until build 26", says="is spoken after the last letter")
@@ -348,6 +349,7 @@ private struct PlantedFoot: ViewModifier {
     ("App/Viewer/PictureViewer.swift", "Text(forward ? Words.nextPicture(number, of: count) : Words",
      'Text(TestSwitch.plant == "arrows-say-a-number" ? "Picture \\(number)" : forward || TestSwitch.plant == "arrows-the-wrong-way" ? Words.nextPicture(number, of: count) : Words'),
     ("App/Support/Spoken.swift", "        guard !text.isEmpty else { return }\n", '        guard !text.isEmpty, TestSwitch.plant != "new-title-unsaid" else { return }\n'),
+    ("App/Search/SearchRows.swift", "!item.nested)", '(!item.nested || TestSwitch.plant == "network-cut-from-its-chapter"))'),
     ("App/Search/SearchRows.swift", "drawing: piece.flatMap(SiteCard.drawing)", 'drawing: TestSwitch.plant == "card-without-its-picture" ? nil : piece.flatMap(SiteCard.drawing)'),
     ("App/Search/SearchRows.swift", ".bold().foregroundStyle(Theme.ink)", '.bold().foregroundStyle(TestSwitch.plant == "typed-word-stays-grey" ? Theme.grey : Theme.ink)'),
     ("App/Search/SearchRows.swift", "SecondaryText(text: sentence)", 'SecondaryText(text: sentence).lineLimit(TestSwitch.plant == "result-kept-to-one-line" ? 1 : nil)'),

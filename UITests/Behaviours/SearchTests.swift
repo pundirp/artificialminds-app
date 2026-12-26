@@ -109,6 +109,12 @@ final class SearchTests: FingerCase {
         standsInItsBox(field)
         XCTAssertFalse(app.buttons["Clear"].exists, "nothing to clear")
         map("before typing")
+        // Article 11's networks belong to the chapter over them, so no line cuts them off from it.
+        let network = app.buttons.matching(NSPredicate(format: "identifier == 'search-section' AND label == 'Recognise a song'")).firstMatch
+        bring(network, "the first network of article 11", in: listInSight())
+        let chapter = app.buttons.matching(NSPredicate(format: "identifier == 'search-section' AND label == 'The dozen networks'")).firstMatch
+        XCTAssertGreaterThan(hairLine(over: chapter), 0.2, "a hair line stands over the chapter of the networks")
+        XCTAssertLessThan(hairLine(over: network), 0.02, "none stands over a network")
         typeWords("xylophone", into: field, "the search field")
         let none = app.staticTexts["Nothing on Artificial Minds has this word."].firstMatch
         appears(none, "the line that nothing was found")
@@ -154,6 +160,12 @@ final class SearchTests: FingerCase {
     private static func large(_ size: CGFloat, _ style: UIFont.TextStyle) -> UIFont {
         UIFontMetrics(forTextStyle: style).scaledFont(for: UIFont(name: "Iowan Old Style", size: size) ?? .systemFont(ofSize: size),
                                                       compatibleWith: UITraitCollection(preferredContentSizeCategory: .accessibilityExtraExtraExtraLarge))
+    }
+
+    /// The share of the strip along a row's top that has the hair line's grey.
+    private func hairLine(over row: XCUIElement) -> Double {
+        let strip = atRest(row).insetBy(dx: 0, dy: -1).divided(atDistance: 3, from: .minYEdge).slice
+        return share(of: strip) { r, g, b in abs(r - 217) < 10 && abs(g - 217) < 10 && abs(b - 217) < 10 }
     }
 
     /// The list's part of the screen, over the keyboard when one is up. The keyboard's ground begins some 20 points over the
