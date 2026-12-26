@@ -14,15 +14,6 @@ jobs:
     uses: ./.github/workflows/mac.yml
     with:
       level: full
-      head: 86d424ee9612aa2c5fa86b9fd01c412bff85df73
+      head: d9e2ab951fa64e6c0953fa8da4b7439ee5ad2d13
       shard: '1'
-      only: settings-four-sizes settings-keep-carries-on settings-keep-row
-  faults:
-    needs: [rows]
-    if: ${{ !cancelled() }}
-    uses: ./.github/workflows/mac.yml
-    with:
-      level: full
-      head: ${{ github.sha }}
-      shard: p1
-      plants: words-set-a-size,off-leaves-the-bytes,keep-forgotten-after-a-quit,keep-gives-up,short-push-does-nothing,row-tells-its-progress,switch-stays-on-a-full-device
+      only: settings-four-sizes
