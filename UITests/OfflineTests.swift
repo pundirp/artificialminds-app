@@ -10,7 +10,7 @@ final class OfflineTests: XCTestCase {
     override func setUp() {
         continueAfterFailure = true
         app = XCUIApplication()
-        app.launchArguments += ["-uiTesting"]
+        app.launchArguments += ["-uiTesting", "-uiTestingSiteInside"]
     }
 
     private var device: String {

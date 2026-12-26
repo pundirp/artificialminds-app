@@ -1,0 +1,5 @@
+# first round: tag | kind | device | tests
+se-a | new | iPhone SE (3rd generation) | BreakSlider BreakSizes/testAWindowOf320 BreakSpoken
+se-b | aids | iPhone SE (3rd generation) | BreakSwitch BreakCards JourneyTests/testLargerKeepsBars ShellTests/testB20SettingsAndKeys MatchSiteTests/test5SettingsHasNoEssaysRow OfflineTests/test1KeepEverything OfflineTests/test2EverythingOpensWithNoConnection
+se-c | update | iPhone SE (3rd generation) | BreakSizes/testSmallSizes BreakSizes/testLargeSizes
+ipad | new | iPad Pro 13-inch (M5) | BreakSlider/testTapsAndTheAs BreakSlider/testDragsOfEverySort BreakSlider/testUnderTheFinger BreakSlider/testATurnInTheMiddleOfADrag BreakSlider/testOnItsSide BreakSlider/testTheArticleHasTheSize BreakSlider/testRestartKeepsTheSize BreakSizes/testThreeSizes BreakSwitch/testOnKillComeBackOff BreakSwitch/testTheKnobAndScrolls BreakSpoken BreakCards

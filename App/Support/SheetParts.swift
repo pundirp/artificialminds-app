@@ -23,6 +23,8 @@ enum SheetGrid {
     static let foot: CGFloat = 44
     /// A readable measure on a wide screen (blind A23: 150 characters a line on a phone on its side).
     static let width: CGFloat = 720
+    /// Temporary, the tester's: a narrower window.
+    static let breakWidth = ProcessInfo.processInfo.environment["AM_BREAK_WIDTH"].flatMap { Double($0) }.map { CGFloat($0) }
     /// The corners of a sheet that the app draws itself, as the system's.
     static let corner: CGFloat = 38
 }
@@ -80,7 +82,7 @@ extension View {
 
     /// Everything on a sheet stands between its margins.
     func onSheetGrid() -> some View {
-        frame(maxWidth: SheetGrid.width).padding(.horizontal, SheetGrid.margin).frame(maxWidth: .infinity)
+        frame(maxWidth: SheetGrid.breakWidth ?? SheetGrid.width).padding(.horizontal, SheetGrid.margin).frame(maxWidth: .infinity)
     }
 
     /// The cards' line round a sheet that stands free on the page, as Share does on the iPad: white on white has no edge.
@@ -259,6 +261,9 @@ private struct SidewaysPan: UIGestureRecognizerRepresentable {
     }
 
     func handleUIGestureRecognizerAction(_ pan: UIPanGestureRecognizer, context: Context) {
+        if pan.state == .began, ProcessInfo.processInfo.environment["AM_BREAK_TURN"] != nil, let scene = pan.view?.window?.windowScene {   // temporary, the tester's
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { scene.requestGeometryUpdate(.iOS(interfaceOrientations: .landscapeRight)) }
+        }
         switch pan.state {
         case .began, .changed: moved(context.converter.localLocation.x)
         default: moved(nil)
