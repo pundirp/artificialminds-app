@@ -1,3 +1,0 @@
-# thirteenth round
-se-fix | mac | new | iPhone SE (3rd generation) | LargestTextTests/testLinkCopiedHasItsOwnRoomAtTheLargestText SearchTests/testTheSiteMapStandsBeforeTypingAndWhenNothingIsFound
-ipad-fix | mac | new | iPad Pro 13-inch (M5) | LargestTextTests/testLinkCopiedHasItsOwnRoomAtTheLargestText SearchTests/testTheSiteMapStandsBeforeTypingAndWhenNothingIsFound
