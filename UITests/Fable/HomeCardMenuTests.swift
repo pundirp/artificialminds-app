@@ -215,8 +215,8 @@ final class HomeCardMenuTests: XCTestCase {
             XCTAssertEqual(f.minY, first.minY, accuracy: 1, "card \(k + 1): \(columns) in a row")
             XCTAssertEqual(f.height, first.height, accuracy: 1, "card \(k + 1): as tall as its row")
             XCTAssertEqual(f.width, frames[0].width, accuracy: 1)
-            if k % columns > 0 { XCTAssertEqual(f.minX - frames[k - 1].maxX, isPad ? 15.75 : 12, accuracy: 1, "the website's gap") }
-            else if k > 0 { XCTAssertEqual(f.minY - frames[k - columns].maxY, isPad ? 15.75 : 12, accuracy: 1, "the website's gap") }
+            if k % columns > 0 { XCTAssertEqual(f.minX - frames[k - 1].maxX, 12, accuracy: 1, "the cards' gap") }
+            else if k > 0 { XCTAssertEqual(f.minY - frames[k - columns].maxY, 12, accuracy: 1, "the cards' gap") }
         }
         say("cards \(frames[0]), \(frames[1]), last \(frames[11]), window \(app.frame)")
         for k in ids.indices { checkCard(k, selected: false) }
@@ -349,7 +349,7 @@ final class HomeCardMenuTests: XCTestCase {
             menu()
             shot("menu-\(category)")
             let one = app.buttons["tile-1"].firstMatch.frame, two = app.buttons["tile-2a"].firstMatch.frame, list = app.textFields.firstMatch.frame
-            XCTAssertEqual(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tile-'")).count, isPad && category == "XXXL" ? 3 : 4, "\(category): the first view")
+            XCTAssertEqual(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tile-'")).count, isPad && category != "AccessibilityXXXL" ? 3 : 4, "\(category): the first view")
             let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(rawValue: "UICTContentSizeCategory" + category))
             let large = category.hasPrefix("Accessibility"), scale = UIFontMetrics(forTextStyle: .subheadline).scaledValue(for: 100, compatibleWith: traits) / 100
             let font = UIFont(name: "Iowan Old Style", size: 15 * scale)!

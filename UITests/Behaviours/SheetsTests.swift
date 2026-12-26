@@ -31,6 +31,8 @@ final class SheetsTests: FingerCase {
             say("\(s.name): close \(s.close), lead \(s.lead), first \(s.first), row \(s.row ?? .null), words \(s.words ?? -1), card \(s.card ?? .null), heading \(s.heading ?? .null)")
             let left = s.first.minX, right = s.close.midX + 18        // the circle is 36 points wide, the finger's room 44
             XCTAssertEqual(s.lead.midY, s.close.midY, accuracy: 1, "\(s.name): the header's title or field and its close button stand on one line", file: file, line: line)
+            // The words in a field begin where the words of a row do, 40 points in from the margin.
+            XCTAssertEqual(s.lead.minX - (s.name == "Menu" || s.name == "Search" ? 40 : 0), left, accuracy: 1, "\(s.name): what stands under the header begins at the margin, as its title or field does", file: file, line: line)
             XCTAssertEqual(s.first.minY - s.close.midY, 34, accuracy: 1, "\(s.name): the first line under the header", file: file, line: line)
             if let row = s.row {
                 XCTAssertEqual(row.height, 48, accuracy: 1, "\(s.name): a row of one line", file: file, line: line)
@@ -98,8 +100,6 @@ final class SheetsTests: FingerCase {
         }
         // The two fields are one, in the same place and of the same size.
         XCTAssertEqual(searchField.height, menu.lead.height, accuracy: 0.6, "the two fields are as high")
-        XCTAssertEqual(menu.lead.minX - menu.first.minX, 40, accuracy: 1, "the Menu's typed words stand over its rows' words")
-        XCTAssertEqual(search.lead.minX - search.first.minX, 40, accuracy: 1, "Search's typed words stand over its rows' words")
         // On a phone all sheets but Share are as high, so their headers stand at one height.
         if !isPad { for s in [contents, search, settings] { XCTAssertEqual(s.close.midY, menu.close.midY, accuracy: 1, "\(s.name): its header stands as high as the Menu's") } }
     }

@@ -170,7 +170,7 @@ plant("result-opens-at-the-top", "search-result-and-back", "A search result open
 plant("search-word-lost-on-back", "search-result-and-back", "Back from a result, the search is empty", says="still holds the word|the results, after")
 plant("card-without-its-picture", "search-result-and-back", "An article among the results stands there without its drawing", says="picture on the pale pink ground")
 plant("typed-word-stays-grey", "search-result-and-back", "The typed word looks like the rest of its sentence", says="typed word stands in ink")
-plant("sheet-off-the-grid", "sheets-share-edges", "The rows of Contents stand 6 points in from the other sheets'", says="begin at the margin|ends? where|first line")
+plant("sheet-off-the-grid", "sheets-share-edges", "The rows of Contents stand 6 points in from the other sheets'", says="begins? at the margin")
 plant("close-stands-lower", "sheets-share-edges", "Every close button stands 4 points under its title", says="stand on one line")
 plant("field-border-goes-dark", "field-keeps-its-border", "The field's border darkens with the keyboard: the owner's comment of 25 December", says="hair line|nothing darker")
 plant("chosen-size-has-no-dot", "chosen-size-has-the-dot", "No dot stands at the chosen text size", says="the dot of")
@@ -331,7 +331,7 @@ APP = [
 
 private struct PlantedFoot: ViewModifier {
     func body(content: Content) -> some View {
-        if TestSwitch.plant == "menu-ends-at-the-foot" { content.containerRelativeFrame(.vertical, alignment: .bottom) { h, _ in h - 6 } } else { content }
+        if TestSwitch.plant == "menu-ends-at-the-foot" { content.containerRelativeFrame(.vertical, alignment: .bottom) { h, _ in h - 14 } } else { content }
     }
 }
 

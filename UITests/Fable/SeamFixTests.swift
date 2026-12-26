@@ -83,7 +83,7 @@ final class SeamFixTests: XCTestCase {
     private var menuList: CGRect {
         let f = app.textFields.firstMatch.frame
         let top = f.maxY, foot = isPad ? W.maxY - (f.minY - 12) : W.maxY
-        return CGRect(x: f.minX - 32, y: top, width: f.maxX + 60 - f.minX + 32, height: foot - top)
+        return CGRect(x: f.minX - 56, y: top, width: f.maxX + 78 - f.minX + 56, height: foot - top)      // the field's words stand 56 in, and end before Close
     }
     private var contents: XCUIElement { app.scrollViews["contents-list"].firstMatch }
     private func openContents() {
