@@ -144,7 +144,7 @@ final class SettingsTests: FingerCase {
         launch()
         let list = openSettings(), slider = sizeSlider
         let inside = app.scrollViews.containing(.any, identifier: "size-slider").firstMatch
-        noLine("the top of Settings", in: list, but: slider)
+        noHairLineStands("the top of Settings", in: list, but: slider)
         let second = atRest(inside.staticTexts["On this device"].firstMatch), keep = any("keep-gallery").frame
         say("the preview ends at \(slider.preview.maxY), the second heading \(second), its row \(keep)")
         XCTAssertEqual(second.minY - slider.preview.maxY, 40, accuracy: 1.5, "the space over the second section")
@@ -159,11 +159,11 @@ final class SettingsTests: FingerCase {
         let privacy = buttons("Privacy policy").firstMatch.frame
         XCTAssertEqual(privacy.minY, about.maxY, accuracy: 1, "Privacy policy follows About Artificial Minds")
         XCTAssertEqual(atRest(last).minY, privacy.maxY, accuracy: 1, "Send a message follows Privacy policy")
-        noLine("the foot of Settings", in: list, but: slider)
+        noHairLineStands("the foot of Settings", in: list, but: slider)
     }
 
     /// A line is a row of the picture that is a light grey over more than half of the sheet's width.
-    private func noLine(_ what: String, in list: CGRect, but control: SizeSlider, file: StaticString = #filePath, line: UInt = #line) {
+    private func noHairLineStands(_ what: String, in list: CGRect, but control: SizeSlider, file: StaticString = #filePath, line: UInt = #line) {
         settledLook(list, most: 2)
         // Left out are the slider with its own line, and the words of the preview, which fade through every shade.
         let slider = control.element.frame, preview = control.preview
