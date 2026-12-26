@@ -1,0 +1,89 @@
+import XCTest
+
+/// The app's opening, "One becomes three" (App/Support/Opening.swift). Under test the app opens without it, so every start here asks for
+/// it. The app tells how often it began, how it ended, where it last drew the name and whether its view still stands in the window.
+final class OpeningTests: FingerCase {
+    private static let asked = ["-uiTestingForce", "OPENING"], slowly = ["-uiTestingForce", "OPENING,SLOWOPENING"]
+
+    private struct Told { var began = -1, ended = "", at = 0, of = 0, stands = true, name = CGRect.null }
+
+    /// To be read on the tabs, with nothing over them.
+    private func told(file: StaticString = #filePath, line: UInt = #line) -> Told {
+        let label = any("app-trace-opening")
+        appears(label, "what the app tells of its opening", file: file, line: line)
+        let parts = label.label.components(separatedBy: "; ").map { $0.components(separatedBy: " ") }
+        guard parts.count == 5, parts[1].count > 1, let n = Int(parts[0][1]) else { XCTFail("the app tells '\(label.label)'", file: file, line: line); return Told() }
+        let f = parts[3].dropFirst().compactMap { Double($0) }
+        say(label.label)
+        let ends = parts[1].compactMap { Int($0) }
+        return Told(began: n, ended: parts[1].dropFirst().joined(separator: " "), at: ends.first ?? 0, of: ends.last ?? 0, stands: parts[2].last == "yes",
+                    name: f.count == 4 ? CGRect(x: f[0], y: f[1], width: f[2], height: f[3]) : .null)
+    }
+
+    private func neverBegan(_ when: String, file: StaticString = #filePath, line: UInt = #line) {
+        let t = told(file: file, line: line)
+        XCTAssertEqual(t.began, 0, "no opening \(when)", file: file, line: line)
+        XCTAssertFalse(t.stands, "nothing of an opening stands over Home \(when)", file: file, line: line)
+    }
+
+    /// Seconds from the finger's lift until Latest is chosen.
+    private func latest(_ what: String) -> Double {
+        tap(tab("Latest"), "the Latest tab \(what)")
+        let began = Date()
+        until("Latest is chosen \(what)") { tab("Latest").isSelected }
+        return Date().timeIntervalSince(began)
+    }
+
+    func testItPlaysOnceOnAColdLaunchToHomeAndAFingerEndsIt() {
+        ToolWaits.off()
+        // A cold launch to Home: once, to its end, with the name where the bar has it and nothing left over Home.
+        launch(.keeping, Self.asked)
+        until("the opening is over", within: 12) { any("app-trace-opening").label.contains("ended done") && any("app-trace-opening").label.contains("stands no") }
+        let first = told(), bar = inFront(app.buttons.matching(identifier: "bar-title")), f = atRest(bar)
+        XCTAssertEqual(first.began, 1, "it plays once")
+        XCTAssertEqual(first.name.minX, f.minX, accuracy: 1, "the name ends on the bar's own, from the left")
+        XCTAssertEqual(first.name.width, f.width, accuracy: 1, "as wide")
+        XCTAssertEqual(first.name.midY, f.midY, accuracy: 1, "at its height")
+        let room = f.insetBy(dx: -4, dy: 0), after = settledLook(room)
+        XCTAssertGreaterThan(after.ink, 0.02, "the bar has its name")
+        goTo("Latest")
+        XCTAssertLessThan(settledLook(room).differs(from: after), Self.sameLook, "one name, as on a tab that no opening ever covered")
+        goTo("Home")
+
+        // Back from the phone's own Home: the app was not away, so there is nothing to open.
+        leaveAndReturn()
+        sleep(1)
+        let warm = told()
+        XCTAssertEqual(warm.began, 1, "a warm return does not play it again")
+        XCTAssertFalse(warm.stands, "nor leaves anything over Home")
+
+        // After a quit in an essay the essay comes back, with no opening before it.
+        openEssay(.law)
+        quitAndComeBack(Self.asked)
+        pageShown(.law, within: Self.patienceAtStart)
+        leaveTheReader()
+        neverBegan("when an essay comes back")
+
+        launch(.fresh, Self.asked, at: Self.site + "did-ai-write-this/a-likely-story.html")
+        pageShown(.likelyStory, within: Self.patienceAtStart)
+        leaveTheReader()
+        neverBegan("when a link starts the app")
+
+        launch(.fresh, Self.asked + ["-uiTestingReduceMotion"])
+        neverBegan("with Reduce Motion")
+        let still = latest("with no opening")
+
+        // Ten times as slow, so that a finger and a turn of the device fall in the middle of it on a busy Mac too.
+        launch(.fresh, Self.slowly)
+        turn(.landscapeLeft)
+        let moving = latest("while the name is still coming")
+        say(String(format: "Latest after %.2f s with no opening, %.2f s in the middle of one", still, moving))
+        XCTAssertLessThan(moving, still + 0.8, "a tap waits for no opening")
+        let cut = told()
+        XCTAssertTrue(cut.ended.hasPrefix("a finger"), "the finger ends it, and not '\(cut.ended)'")
+        XCTAssertGreaterThan(cut.of, 200, "it had played for a while")
+        XCTAssertEqual(Double(cut.at), Double(cut.of), accuracy: 60, "a turn does not start it again")
+        XCTAssertEqual(cut.began, 1, "it began once")
+        XCTAssertFalse(cut.stands, "nothing of it is left")
+    }
+}

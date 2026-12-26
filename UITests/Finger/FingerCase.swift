@@ -109,6 +109,14 @@ class FingerCase: XCTestCase {
         launch(.comingBack, more)
     }
 
+    /// The reader goes to the phone's own Home and comes back to the app, which was not quit.
+    func leaveAndReturn(file: StaticString = #filePath, line: UInt = #line) {
+        XCUIDevice.shared.press(.home)
+        sleep(2)
+        app.activate()
+        until("the app is back in front", within: 15, file: file, line: line) { isInReach(tab("Home")) }
+    }
+
     /// The port of a made-up site on this machine, for the few tests that need one: the full run starts them and names them.
     func madeUpSite(_ name: String) throws -> String {
         let port = ProcessInfo.processInfo.environment[name] ?? ""

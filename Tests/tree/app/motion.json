@@ -19,5 +19,10 @@
     { "id": "cards-open-without-black",
       "says": "No card of Home opens over a black screen.",
       "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/FlashTests/testCardsOpenWithoutABlackScreen", "places": ["iPhone SE"]} ] }
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/FlashTests/testCardsOpenWithoutABlackScreen", "places": ["iPhone SE"]} ] },
+    { "id": "opening-plays-once",
+      "says": "On a cold launch to Home the opening plays once and ends on the bar's own name, a finger or a turn never waits for it or restarts it, and any other launch has none.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/OpeningTests/testItPlaysOnceOnAColdLaunchToHomeAndAFingerEndsIt", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]},
+        {"level": "quick", "kind": "unit", "test": "AMCoreTests/LogoOpeningTests"} ] }
   ] }

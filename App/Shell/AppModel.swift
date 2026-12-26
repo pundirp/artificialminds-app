@@ -41,7 +41,7 @@ final class AppModel {
     private(set) var index: ContentIndex?
     private(set) var search: SearchEngine?
     @ObservationIgnored private var searchSourceURLs: [URL] = []
-    private(set) var launch: LaunchState = .loadingName
+    private(set) var launch: LaunchState = .loadingName { didSet { if launch == .firstVisitNeedsConnection { Opening.shared.skip() } } }
     var places = PlaceBook()
 
     /// Keeping for offline: files done and to do in this pass, nil when idle. And what the store holds, in bytes.
@@ -429,6 +429,7 @@ final class AppModel {
         guard let u = pendingURL else { reopenLastScreen(); return }
         trace("launch: ready, the address waiting opens: \(u.absoluteString)")
         pendingURL = nil
+        Opening.shared.skip()
         reopened = true   // an address that came in wins over the screen left open
         _ = screenReturn.ready(kept: nil)
         // The screen left open is not coming back, so it is forgotten: a quit later on a tab comes back to the tab, and
@@ -444,6 +445,7 @@ final class AppModel {
     /// opened over Home). Links inside the app use `open(_:)`. `-uiTestingOld F18R` keeps the way before this fix.
     func openFromOutside(_ url: URL, via: String) {
         trace("address in by \(via): \(url.absoluteString)")
+        Opening.shared.skip()
         if TestSwitch.old("F18R") { open(url); return }
         #if DEBUG
         if TestSwitch.force("BUSY") { Self.holdMain(until: Date().addingTimeInterval(6)) }
@@ -549,6 +551,7 @@ final class AppModel {
         guard let key = old ? eligible : screenReturn.ready(kept: eligible) else {
             trace(kept == nil ? "launch: ready, no address, no screen kept"
                   : "launch: ready; screen kept \(kept ?? "") does not come back (an address came first, or it is gone)")
+            if tab == .home { Opening.shared.begin() }
             return
         }
         trace(String(format: "launch: ready, no address; screen kept %@ comes back in %.2f s", key, Self.reopenPause))

@@ -101,6 +101,7 @@ enum SharePanel {
     /// `anchor`: the button, in the window's points. `onEnd`: the panel has gone.
     static func present(_ page: SharedPage, model: AppModel, anchor: CGRect, atEnd: Bool = false, tries: Int = 0, onEnd: (() -> Void)? = nil) {
         guard shown == nil else { return }
+        Opening.shared.end("a way")
         let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
         guard let scene = scenes.first(where: { $0.activationState == .foregroundActive }) ?? scenes.first,
               let window = scene.keyWindow ?? scene.windows.first, var top = window.rootViewController else { onEnd?(); return }
