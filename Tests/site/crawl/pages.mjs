@@ -26,7 +26,7 @@ const FEEL = 'can-artificial-minds-feel/';
 const HINTS = {
   'site-map/site-map.html': { check: check.search, type: { '*': ['toddler', 'watermark', 'Klara', 'Ohio', 'zzqx', '10', 'LoRA', 'sure'] }, skip: [{ what: '^#(map|ams-g\\d+) link ', few: 9, why: 'one more line of the search: its words and its address stand under the word that was typed, and site-landings opens the address' }] },
   '404.html': { check: check.search, type: { '*': ['toddler', 'zzqx', 'sure'] }, skip: [{ what: '^#(map|ams-g\\d+|am-search) link ', few: 9, why: 'one more line of the search: its words and its address stand under the word that was typed, and site-landings opens the address' }] },
-  'about/about.html': { check: check.form, stub: worker, type: { 'f-email': ['reader@example', 'reader@example.com'], 'f-phone': ['12ab', '5550', '2025550143'], 'f-message': ['Hello', LONG] }, skip: [{ what: 'field "(Website|f-website|Leave)', why: 'the hidden trap for machines that fill in every field: no reader sees it' }],
+  'about/about.html': { ticks: ['#globe svg.mark drawing'], check: check.form, stub: worker, type: { 'f-email': ['reader@example', 'reader@example.com'], 'f-phone': ['12ab', '5550', '2025550143'], 'f-message': ['Hello', LONG] }, skip: [{ what: 'field "(Website|f-website|Leave)', why: 'the hidden trap for machines that fill in every field: no reader sees it' }],
     games: [{ name: 'a message is sent', steps: [{ type: '#f-email', words: 'reader@example.com' }, { choose: '#f-country', cc: 'DE' }, { type: '#f-phone', words: '3012345678' }, { type: '#f-message', words: LONG }, { wait: 6000 }, '#f-send'] },
       { name: 'a message with no telephone and no tick', steps: [{ type: '#f-email', words: 'reader@example.com' }, { type: '#f-message', words: 'Hello there.\nTwo lines.' }, { press: '#f-public' }, { wait: 6000 }, '#f-send'] }] },
 };
@@ -40,7 +40,7 @@ HINTS[FEEL + 'c01-mirror-search.html'] = { type: { rep: ['only more looking, and
 HINTS[FEEL + 'c09-stitched-movie.html'] = { check: check.movie, games: [{ name: 'the shelf is looked for', steps: ['#fStart', { press: '#scene', at: [.9, .9] }, { press: '#scene', at: [.2, .65] }, { press: '#scene', at: [.2, .26] }] }] };
 HINTS['artificial-mind-of-your-own/a-talking-machine-of-your-own.html'] = { check: check.clipping };
 HINTS['stillpoint/collection.html'] = { check: check.gallery, unmet: /^#po label/ };                // the address in a field of its own: for a browser that refuses to copy
-HINTS['artificial-minds-and-the-law/artificial-minds-and-the-law.html'] = { check: check.law };
+HINTS['artificial-minds-and-the-law/artificial-minds-and-the-law.html'] = { check: check.law, once: /^#fig-map thing / };       // a small state beside another: a second press may fall on either
 HINTS[FEEL + 'c08-where-light-begins.html'] = { check: check.light };
 HINTS['did-ai-write-this/a-likely-story.html'] = { check: check.story };
 HINTS['feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html'] = { check: check.weights };

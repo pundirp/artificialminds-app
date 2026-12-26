@@ -47,7 +47,7 @@ export class Walk {
     this.ticks = [];
     const waits = [], moving = new Set();
     for (const [ms, step, says] of [[4000, 100, '4 seconds'], [56000, 500, 'a minute'], [600000, 5000, 'eleven minutes']]) { const w = await this.in(([ms, step]) => siteStep.waits(ms, step), [ms, step]); waits.push(...w.lines.map((l) => `after ${says}: ${l}`)); w.moving.forEach((x) => moving.add(x)); this.ticks.push(...w.places); await this.check(`the reader waits ${says}`, null, { lines: w.lines }); }
-    this.ticks = [...new Set(this.ticks)]; await this.in((l) => l.forEach((x) => siteStep.ticking.add(x)), this.ticks);
+    this.ticks = [...new Set([...this.ticks, ...(this.hints.ticks || [])])]; await this.in((l) => l.forEach((x) => siteStep.ticking.add(x)), this.ticks);
     const lines = s.lines.filter(([p, k]) => !moving.has(`${p} ${k}`)).map(([p, k, w, l]) => `${p} ${k === 'text' ? `"${w}"` : `${k} ${short(w, 100)}`}${l && l.length < 40 && k === 'text' && w.length < 60 ? ` ~ ${l}` : ''}`);
     this.write('the page opens', [`title: ${s.landing.title}`, ...lines, ...s.shapes.filter(([p]) => !moving.has(p + ' drawing')).map(([p, n, h]) => `${p} drawing of ${n} shapes (${h})`)], { limit: 4000 });
     this.write('the reader waits', [...waits, ...[...moving].sort().map((x) => `it moves by itself: ${x}`)]);
@@ -101,7 +101,7 @@ export class Walk {
     if (s.moved) { await this.in(() => siteClock.settle(200)); s = await this.in((n) => siteEyes.spot(n), n); }
     return s;
   }
-async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); await f(); await this.in(([k, n]) => siteStep.arrived(k, n), [kind, n]); }
+async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); await f(); await this.in(([k, n]) => siteStep.arrived(k, n), [kind, n]); if (this.t.touch) await this.t.pause(50); }
   key(k) { return this.sure('keydown', () => this.p.keyboard.press(k)); }
   click(x, y) { const m = this.p; return this.sure('click', async () => { if (this.t.touch) await m.touchscreen.tap(x, y); else { await m.mouse.move(x - 2, y - 1); await m.mouse.move(x, y); await m.mouse.down(); await m.mouse.up(); } }); }
   async press(n, what, o = {}) {
@@ -136,7 +136,7 @@ async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); aw
     // Pressed again while something new comes: a sequence is walked to its end. A switch is pressed twice.
     const bald = (l) => l.join('\n').replace(/\[\d+ letters, \w+\]/g, '').replace(/\d+/g, '0'), said = ['', bald(r.lines)];
     const signs = [before, r.sign]; this.seenSigns.add(before).add(r.sign);
-    for (let k = 2; did.length && k <= SEVERAL; k++) {
+    for (let k = 2; did.length && k <= SEVERAL && !this.hints.once?.test(name); k++) {
       const s = await this.in((n) => siteEyes.spot(n), c.n);
       if (s.x === undefined || (await this.in((n) => siteEyes.describe(n)?.disabled, c.n))) break;
       const again = await this.press(c.n, `${name}, pressed ${k} times`, { by: c });
