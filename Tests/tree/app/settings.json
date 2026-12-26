@@ -15,7 +15,7 @@
     { "id": "settings-scroll-sets-nothing",
       "says": "A finger that scrolls Settings sets and opens nothing, under a clean title with Close in reach.",
       "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SettingsTests/testAFingerThatScrollsSettingsSetsNothing", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/SettingsTests/testAFingerThatScrollsSettingsSetsNothing", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "settings-keep-and-remove",
       "says": "Keep takes the Gallery's pictures, its sizes add up, Remove frees them, and nothing is offered once all is kept.",
       "tests": [

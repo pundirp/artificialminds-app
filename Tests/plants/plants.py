@@ -109,18 +109,12 @@ plant('page-moves-a-point', 'ReadingTests/testAPageHoldsStillAfterItOpens', "The
 plant('back-is-60-points-off', 'LinksTests/testALinkToAnotherEssayComesBackToTheSamePoint', 'Coming back from a link, the page stands 60 points off',
       ('App/Reader/SiteWebView.swift', '            parent.onEvent(.navigate(route))\n            return .cancel\n', '            if TestSwitch.plant == "back-is-60-points-off" { webView.scrollView.contentOffset.y += 60 }\n            parent.onEvent(.navigate(route))\n            return .cancel\n'),
       says='same point')
-plant('outside-link-dead', 'LinksTests/testALinkToAnotherSiteLeavesTheAppAndKeepsThePlace', 'A link to another website does nothing',
-      ('App/Reader/SiteWebView.swift', 'parent.onEvent(.navigate(route))\n            return .cancel\n', 'if TestSwitch.plant != "outside-link-dead" { parent.onEvent(.navigate(route)) }\n            return .cancel\n'),
-      says='opens the browser')
 plant('contents-marks-nothing', 'ContentsTests/testAChapterLandsUnderTheBarAndIsMarked', 'Contents marks no chapter',
       ('App/Reader/ContentsSheet.swift', '.accessibilityAddTraits(here ? .isSelected : [])', '.accessibilityAddTraits(here && TestSwitch.plant != "contents-marks-nothing" ? .isSelected : [])'),
       says='Contents marks the chapter')
 plant('copy-link-says-nothing', 'ShareTests/testShareAtAnEssaysEndCopiesTheLinkAndSaysSo', 'Copy link gives no sign',
       ('App/Support/SharePanel.swift', '        state.copied = true\n', '        state.copied = TestSwitch.plant != "copy-link-says-nothing"\n'),
       says='Link copied')
-plant('offline-line-lost-in-gallery', 'ConnectionTests/testTheOfflineNoticeLeadsToKeepForOffline', 'The Gallery does not say that there is no connection',
-      ('App/Support/Theme.swift', 'Text(Words.offlineLine)', 'Text(TestSwitch.plant == "offline-line-lost-in-gallery" && model.tab == .gallery ? " " : Words.offlineLine)'),
-      says='is not equal to|on Gallery')
 plant('try-again-dead', 'ConnectionTests/testAPageThatDoesNotLoadSaysSoAndTriesAgain', 'Try again does nothing',
       ('App/Reader/ReaderView.swift', 'Button(Words.tryAgain) { retry() }', 'Button(Words.tryAgain) { if TestSwitch.plant != "try-again-dead" { retry() } }'),
       says='still there after')
@@ -134,15 +128,19 @@ plant('viewer-takes-no-swipe', 'GalleryTests/testAPictureOpensAndASwipeShowsTheN
 plant('turn-goes-to-the-top', 'GalleryTests/testATurnKeepsThePicturesInSight', "A turn of the device shows the Gallery's top",
       ('App/Gallery/GalleryView.swift', '            .onChange(of: layout.width) { _, _ in\n                guard gridOrigin == nil, model.presentedPicture == nil else { return }\n                restore', '            .onChange(of: layout.width) { _, _ in\n                guard gridOrigin == nil, model.presentedPicture == nil else { return }\n                if TestSwitch.plant == "turn-goes-to-the-top" {\n                    proxy.scrollTo(BackToTop.anchor, anchor: .top)\n                    return\n                }\n                restore'),
       says='on its side')
+plant('grey-foot-after-a-turn', 'SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn', 'After typing and a turn the lower part of Search and of the Menu is grey: found on 23 December',
+      ('App/Support/KeyboardRoom.swift', '.ignoresSafeArea(Keyboard.shared.shown ? [] : .keyboard,', '.ignoresSafeArea(TestSwitch.plant == "grey-foot-after-a-turn" || Keyboard.shared.shown ? [] : .keyboard,'),
+      says='is grey from')
+plant('low-card-stays-low', 'HomeTests/testALowCardOpensWholeAndInSight', 'A card that stands low on Home opens out of sight',
+      ('App/Home/HomeView.swift', '                guard open == id, drag.touches == touches else { return }\n                withAnimation(Theme.change(HomeMotion.sliceFade))', '                guard open == id, drag.touches == touches, TestSwitch.plant != "low-card-stays-low" else { return }\n                withAnimation(Theme.change(HomeMotion.sliceFade))'),
+      says='the card is in sight|Read stands over the tab bar|the title is in sight')
+plant('rest-sets-a-size', 'SettingsTests/testAFingerThatScrollsSettingsSetsNothing', 'A finger that rests on a row of Settings and then scrolls sets or opens it', says='opened a page|chose none', switches=('-uiTestingOld', 'DRAG'))
 plant('text-size-stays', 'SettingsTests/testALargerTextSizeMakesTheLinesOfTheOpenArticleGrow', 'The open page keeps its text size',
       ('App/Shell/AppModel.swift', '        ReadingSize.factor(step: textStep, scale: dynamicTypeScale, ceiling', '        TestSwitch.plant == "text-size-stays" ? 1 : ReadingSize.factor(step: textStep, scale: dynamicTypeScale, ceiling'),
       says='35 percent wider|wider at 135')
 plant('keys-taken-from-the-page', 'ExperimentsTests/testTheMirrorSearchTakesATypedLineAndFilesIt', "The Mirror Search takes no typing: the owner's comment on build 11",
       ('App/Support/KeyCatcher.swift', '                    guard web.window === window, web.isDescendant(of: topView) else { return }\n                    takeFromPage', '                    guard web.window === window, web.isDescendant(of: topView) else { return }\n                    if TestSwitch.plant == "keys-taken-from-the-page" { becomeFirstResponder(); return }\n                    takeFromPage'),
       says='keyboard')
-plant('close-goes-to-the-top', 'ExperimentsTests/testCloseReturnsToTheSameRow', 'Close leaves the list at its top',
-      ('App/Experiments/ExperimentsView.swift', '                .onChange(of: model.tab) { _, tab in\n                    if tab != .experiments { origin = nil }\n', '                .onChange(of: model.presentedExperiment == nil) { _, gone in\n                    if gone, TestSwitch.plant == "close-goes-to-the-top" { proxy.scrollTo(BackToTop.anchor, anchor: .top) }\n                }\n                .onChange(of: model.tab) { _, tab in\n                    if tab != .experiments { origin = nil }\n'),
-      says='where it was left')
 plant('titles-do-not-wrap', 'LargestTextTests/testNothingIsWiderThanTheScreen', 'A long title in Latest runs off the side',
       ('App/Latest/LatestView.swift', '.fixedSize(horizontal: false, vertical: true)\n            }\n            // As on Home', '.fixedSize(horizontal: TestSwitch.plant == "titles-do-not-wrap", vertical: true)\n            }\n            // As on Home'),
       says='off the side')

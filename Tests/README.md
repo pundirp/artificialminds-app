@@ -5,8 +5,12 @@ one test for each level. The tools take everything they do from it. One role, th
 
     python3 tools/test.py where "a result opens at its line"    the nearest behaviours and their tests: look here first
     python3 tools/test.py tree                                  the whole tree, with a count for each level
+    cd Tests/pages && npm ci --ignore-scripts && npx playwright install webkit     once in a fresh clone, or the quick check fails
     python3 tools/test.py quick --allow-missing-toolchain       the quick check on a machine without Swift
     python3 tools/test.py quick --only bundle-words             one check, while you work on it
+    gh workflow run gate.yml --ref <branch> -f ref=<branch>     the gate on your own branch, once it is pushed
+
+A green quick check is not the end: its last lines name what the gate and the full run alone look at.
 
 ## The levels
 
@@ -92,14 +96,14 @@ did a check move behind a condition, did a number grow, does a new test measure 
 
 ## Before a build goes to Apple
 
-- The full run is green, and somebody has read it.
+- `python3 tools/test.py full --last <commit>` says YES: this very code had a green whole full run, and somebody has read it. On NO
+  nothing is built for Apple. The upload workflows do not ask this by themselves yet.
 - `python3 tools/test.py release --site <folder>`, with a copy of the published website: what in the bundle is older than the site.
   An older copy is news and no fault. Decide whether to refresh the bundle first.
 
 ## The other parts
 
-- `Tests/pages/`: every bundled page in WebKit with the app's own layer, at six widths and each text size. Once by hand:
-  `cd Tests/pages && npm ci --ignore-scripts && npx playwright install webkit`. `known-faults.json` holds what waits for its cure:
+- `Tests/pages/`: every bundled page in WebKit with the app's own layer, at six widths and each text size. `known-faults.json` holds what waits for its cure:
   the check fails when such a fault grows, spreads or is gone. A row `UNSTEADY` names a page that comes to rest by chance.
 - `Tests/link/`, `Tests/words/`: the bundle is complete, and no word makes no sense on a phone. The words are the owner's: when one
   shows up, add a row under `known` in `words.json` and tell him. Change no sentence.

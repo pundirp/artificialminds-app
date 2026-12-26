@@ -3,8 +3,7 @@
     { "id": "offline-notice",
       "says": "With no connection every tab says so, once, and the notice leads to Keep for offline.",
       "tests": [
-        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ConnectionTests/testTheOfflineNoticeLeadsToKeepForOffline", "places": ["iPhone SE", "iPad Pro 13-inch"]},
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ConnectionTests/testTheOfflineNoticeLeadsToKeepForOffline", "places": ["iPhone SE, turned"]} ] },
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ConnectionTests/testTheOfflineNoticeLeadsToKeepForOffline", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone SE, turned"]} ] },
     { "id": "offline-comes-and-goes",
       "says": "The notice comes when the site stops answering and goes when it answers again.",
       "tests": [

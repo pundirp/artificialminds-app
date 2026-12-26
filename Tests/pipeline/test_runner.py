@@ -329,6 +329,20 @@ class Runner(unittest.TestCase):
         with open(os.path.join(lists, "slots.txt")) as f:
             self.assertEqual(f.read(), "1 se\n2 ipad\n")
 
+    def test_a_green_quick_check_names_what_it_did_not_look_at(self):
+        status, out = self.run_level([row("a"), self.screen_row("menu-opens", "MenuTests/testA")])
+        self.assertEqual(status, 0, out)
+        self.assertIn("NOT looked at here, the gate alone does: menu-opens", out)
+        self.assertNotIn("NOT looked at", self.run_level([row("a")])[1])
+
+    def test_a_build_needs_a_green_whole_full_run_of_its_own_code(self):
+        def asked(title, tree):
+            answers = {"git": "t1", "gh run": json.dumps([{"headSha": "s", "displayTitle": title, "url": "U"}]), "gh api": tree}
+            return lambda words, **_: mock.Mock(returncode=0, stderr="", stdout=answers["git" if words[0] == "git" else " ".join(words[:2])])
+        for title, tree, status in (("Full run main ", "t1", 0), ("Full run main ", "t2", 1), ("Full run main gallery-grip@se", "t1", 1)):
+            with mock.patch.object(runner.subprocess, "run", asked(title, tree)):
+                self.assertEqual(self.run_level([], "--last", level="full")[0], status, (title, tree))
+
     # the full run
     def full(self, cases, rows, *args, jobs=None):
         """The full run's last job. `cases` is what each simulator of each job left: (job, place, number) and its cases."""

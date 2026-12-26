@@ -8,7 +8,7 @@
     { "id": "outside-link",
       "says": "A link to another website opens the browser, and the article waits at the same point.",
       "tests": [
-        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/LinksTests/testALinkToAnotherSiteLeavesTheAppAndKeepsThePlace", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/LinksTests/testALinkToAnotherSiteLeavesTheAppAndKeepsThePlace", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "address-starts-the-app",
       "says": "An address from outside starts the app at its chapter, its picture or Home.",
       "tests": [
