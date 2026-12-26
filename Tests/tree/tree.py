@@ -75,16 +75,17 @@ def short(place):
 
 
 def rows(tree, level):
-    """What the runner needs for a level: the checks with their commands, and the screen tests with their places. The
-    gate's screen tests belong to the full run too."""
-    out = [{**c, "name": c["says"]} for c in tree["checks"] if c["level"] == level]
+    """What the runner needs for a level: the checks with their commands, and the screen tests with their places. What the
+    gate runs on the Mac belongs to the full run too. `waits` says at which places a red test waits for a mend of the app."""
+    out = [{**c, "name": c["says"]} for c in tree["checks"] if c["level"] == level or (level, c["level"], c["kind"]) == ("full", "gate", "build")]
     for b in behaviours(tree):
         mine = {}
         for t in b["tests"]:
             if t["kind"] == "screen" and (t["level"] == level or (level, t["level"]) == ("full", "gate")):
                 name = "/".join(t["test"].split("/")[-2:])
-                places = mine[name]["places"] if name in mine else []             # one test, with more places in the full run
-                mine[name] = {**t, "test": name, "name": b["says"], "places": list(dict.fromkeys(places + t["places"]))}
+                was = mine.get(name, {"places": [], "waits": {}})                 # one test, with more places in the full run
+                mine[name] = {**t, "test": name, "name": b["says"], "places": list(dict.fromkeys(was["places"] + t["places"])),
+                              "waits": {**was["waits"], **{p: t["waiting"] for p in t["places"] if "waiting" in t}}}
         out += [{**t, "id": b["id"] + (f" ({t['level']})" if len(mine) > 1 else "")} for t in mine.values()]
     return out
 
@@ -192,6 +193,8 @@ def test_faults(root, t, screens, units, classes, run_here):
             yield f"no place is called {p}"
         elif t["level"] == "gate" and short(p) not in ("se", "ipad"):
             yield f"the gate has an iPhone SE and an iPad Pro 13-inch, not {p}"
+    if "waiting" in t and (t["level"] != "full" or not str(t["waiting"]).strip()):
+        yield "a test of the full run alone may wait, and says for what"
     if screen != bool(t.get("places")):
         yield "a screen test names its places, and no other test does"
 
@@ -199,7 +202,7 @@ def test_faults(root, t, screens, units, classes, run_here):
 # ---------------------------------------------------------------- for a person
 
 def marks(b):
-    return [f"{t['level']}: {t['test']}" + (f" ({'; '.join(t['places'])})" if t.get("places") else "") for t in b["tests"]] or [f"no test: {b.get('why_none')}"]
+    return [f"{t['level']}: {t['test']}" + (f" ({'; '.join(t['places'])})" if t.get("places") else "") + (f" WAITING: {t['waiting']}" if t.get("waiting") else "") for t in b["tests"]] or [f"no test: {b.get('why_none')}"]
 
 
 def outline(tree):
@@ -217,6 +220,10 @@ def outline(tree):
     for p in ("app", "site", "checks"):
         n = sum(len(a["behaviours"]) for a in tree["areas"] if a["product"] == p)
         out.append(f"{p:8}{n or '':>11}" + "".join(f"{tests.count((p, x)) or '':>9}" for x in CHECK_LEVELS))
+    screens = [r for r in rows(tree, "full") if r["kind"] == "screen"]
+    at = collections.Counter(p for r in screens for p in r["places"])
+    out += ["", f"The full run: {len(screens)} screen tests, the gate's among them, give {sum(at.values())} results: " + ", ".join(f"{p} {n}" for p, n in at.most_common()),
+            f"Waiting for a mend of the app: {', '.join(r['id'] for r in screens if r['waits']) or 'none'}"]
     return out + [f"{len(tree['gate'])} of {GATE_SIZE} places in the gate are taken"]
 
 

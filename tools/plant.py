@@ -221,14 +221,11 @@ def swift(text):
 def in_place(words, lists):
     plants = [p for p in chosen(words) if on_the_mac(p)]
     apply(ROOT, for_the_app(plants))
-    now = {}
-    os.makedirs(lists, exist_ok=True)
+    now, simulators = {}, {}
     for (n, short), some in sorted(rounds(plants).items()):
-        with open(os.path.join(lists, f"tests-{short}-round{n}.txt"), "w", encoding="utf-8") as f:
-            for plant in some:
-                now[f"{n} {plant['of'].split('/')[1]}"] = plant["name"]
-                f.write(f"-only-testing:{runner.SCREEN_BUNDLE}/{plant['of']}\n")
-        print(f"round {n} on {short}: {len(some)} planted fault(s)")
+        now.update({f"{n} {p['of'].split('/')[1]}": p["name"] for p in some})
+        simulators.setdefault(short, {})[f"{short}-round{n}"] = [p["of"] for p in some]
+    runner.write_lists(lists, list(simulators.items()) or [("se", {})])          # a fault of the build alone needs one to build for
 
     def table(name, kind, pairs):
         return f"    static let {name}: {kind} = [" + (", ".join(f"{swift(k)}: {v}" for k, v in pairs) or ":") + "]\n"
@@ -246,7 +243,7 @@ def judge(folder, words, out=None):
     plants, expected, results = [p for p in chosen(words) if on_the_mac(p)], [], []
     for (n, short), some in sorted(rounds(plants).items()):
         cases = {}
-        text = runner.found(folder, f"screen-{short}-round{n}.json")
+        text = runner.found(folder, f"screen-{short}-round{n}.*json")
         with contextlib.suppress(ValueError, AttributeError):
             runner.walk_cases(json.loads(text).get("testNodes", []), cases)
         for plant in some:

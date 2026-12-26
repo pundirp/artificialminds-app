@@ -1,5 +1,5 @@
 { "about": "How each check that needs no simulator is run, and what it holds. Tests/README.md explains the fields.",
-  "levels": { "quick": { "budget_seconds": 300 }, "gate": { "budget_seconds": 960, "flaky_limit": 2 }, "full": {}, "site": {} },
+  "levels": { "quick": { "budget_seconds": 300 }, "gate": { "budget_seconds": 960, "flaky_limit": 2 }, "full": { "budget_seconds": 1320 }, "site": {} },
   "checks": [
   { "id": "unit-logic", "level": "quick", "kind": "unit",
     "says": "The app's logic does what its unit tests say, search aside.",

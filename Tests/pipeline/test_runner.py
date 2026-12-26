@@ -181,11 +181,11 @@ class Runner(unittest.TestCase):
     @staticmethod
     def asked(stop=None, end="failure", runner_=True, **more):
         """What the jobs of a run did: every step went well, or it stopped at one."""
-        steps = [[n, "success"] for n in (*runner.MAC_STEPS, "The screen tests, both devices side by side")]
+        steps = [[n, "success"] for n in (*runner.MAC_STEPS, "The screen tests, all simulators side by side")]
         if stop:
             at = [n for n, _ in steps].index(stop)
             steps = steps[:at] + [[stop, end]] + [[n, "skipped"] for n, _ in steps[at + 1:]]
-        job = {"name": runner.MAC_JOB, "conclusion": end if stop or not runner_ else "success", "runner": runner_, "steps": steps if runner_ else []}
+        job = {"name": "Screen tests" + runner.MAC_JOB, "conclusion": end if stop or not runner_ else "success", "runner": runner_, "steps": steps if runner_ else []}
         return {"head": "a" * 40, "main": "b" * 40, "trouble": "", "jobs": [job], **more}
 
     def gate(self, cases, rows=None, mac=(100, 700), asked=None, more=None, models=MODELS):
@@ -257,7 +257,7 @@ class Runner(unittest.TestCase):
                 (self.asked("Room on the disk"), {}, "the disk of the owner's Mac is nearly full"),
                 (self.asked(runner_=False, end="cancelled"), {}, "no Mac answered"),
                 (self.asked(trouble="The branch does not join the newest main"), {}, "The branch does not join the newest main"),
-                (self.asked("The screen tests, both devices side by side"), {}, "the tests did not run on iPhone SE and iPad Pro 13-inch")):
+                (self.asked("The screen tests, all simulators side by side"), {}, "the tests did not run on iPhone SE and iPad Pro 13-inch")):
             with self.subTest(words):
                 status, out = self.gate({}, rows, mac=None, asked=asked, more=more)
                 self.assertEqual(status, 1)
@@ -269,19 +269,19 @@ class Runner(unittest.TestCase):
                     self.assertIn("App/A.swift:3:1: error: no such thing", lines[2])
 
     def test_a_failed_test_is_not_called_a_stop(self):
-        status, out = self.gate({"se": [self.case()], "ipad": [self.case("Failed", said=["no"])]}, asked=self.asked("The screen tests, both devices side by side"))
+        status, out = self.gate({"se": [self.case()], "ipad": [self.case("Failed", said=["no"])]}, asked=self.asked("The screen tests, all simulators side by side"))
         self.assertEqual(status, 1)
         self.assertNotIn("What stopped it", out)
 
     def test_a_mac_job_that_failed_with_every_test_green_fails(self):
-        status, out = self.gate({"se": [self.case()], "ipad": [self.case()]}, asked=self.asked("The screen tests, both devices side by side"))
+        status, out = self.gate({"se": [self.case()], "ipad": [self.case()]}, asked=self.asked("The screen tests, all simulators side by side"))
         self.assertEqual(status, 1)
-        self.assertIn("the job 'Screen tests' ended as failure, at 'The screen tests, both devices side by side'", out)
+        self.assertIn("the job 'Screen tests / Mac' ended as failure, at 'The screen tests, all simulators side by side'", out)
 
     def test_the_steps_that_are_named_are_the_workflows_own(self):
-        with open(os.path.join(ROOT, ".github", "workflows", "gate.yml")) as f:
+        with open(os.path.join(ROOT, ".github", "workflows", "mac.yml")) as f:
             text = f.read()
-        self.assertIn(f"\n    name: {runner.MAC_JOB}\n", text)
+        self.assertIn(f"\n    name: {runner.MAC_JOB[3:]}\n", text)
         for step in runner.MAC_STEPS:
             self.assertIn(f"\n      - name: {step}\n", text)
 
@@ -322,10 +322,71 @@ class Runner(unittest.TestCase):
         rows = [self.screen_row(), self.screen_row("t", "MenuTests/testRests", ["iPhone SE"])]
         status, out = self.run_level(rows, "--screen-lists", lists, level="gate")
         self.assertEqual(status, 0, out)
-        with open(os.path.join(lists, "tests-se.txt")) as f:
+        with open(os.path.join(lists, "tests-se.1.txt")) as f:
             self.assertEqual(f.read(), "-only-testing:ArtificialMindsUITests/HomeTests/testOpens\n-only-testing:ArtificialMindsUITests/MenuTests/testRests\n")
-        with open(os.path.join(lists, "tests-ipad.txt")) as f:
+        with open(os.path.join(lists, "tests-ipad.2.txt")) as f:
             self.assertEqual(f.read().count("\n"), 1)
+        with open(os.path.join(lists, "slots.txt")) as f:
+            self.assertEqual(f.read(), "1 se\n2 ipad\n")
+
+    # the full run
+    def full(self, cases, rows, *args, jobs=None):
+        """The full run's last job. `cases` is what each simulator of each job left: (job, place, number) and its cases."""
+        folder = os.path.join(self.root, "parts")
+        shutil.rmtree(folder, ignore_errors=True)
+        for (job, short, n), nodes in cases.items():
+            os.makedirs(os.path.join(folder, str(job)), exist_ok=True)
+            with open(os.path.join(folder, str(job), f"screen-{short}.{n}.json"), "w") as f:
+                json.dump({"devices": [{"modelName": {"duo": "iPhone"}.get(short, self.MODELS["se"])}], "testNodes": nodes}, f)
+            with open(os.path.join(folder, str(job), "mac.json"), "w") as f:
+                json.dump({"started_at": 100 * job, "ended_at": 100 * job + 600, "build_seconds": 27}, f)
+        with open(os.path.join(folder, "jobs.json"), "w") as f:
+            json.dump({"head": "a" * 40, "main": "", "trouble": "", "jobs": jobs or self.asked()["jobs"]}, f)
+        return self.run_level(rows, "--combine", folder, *args, level="full")
+
+    def full_row(self, id, test, places=("iPhone SE",), **more):
+        return {**self.screen_row(id, test, places), "level": "full", **more}
+
+    def test_the_full_run_joins_its_jobs(self):
+        rows = [self.full_row("a", "HomeTests/testA", ["iPhone SE", "iPhone SE, turned", "iPhone Duo folded"]), self.full_row("b", "HomeTests/testB")]
+        a, b = self.case(name="HomeTests/testA"), self.case(name="HomeTests/testB")
+        parts = {(1, "se", 1): [a], (1, "duo", 2): [a], (2, "se", 1): [b], (2, "se-turned", 1): [a]}
+        status, out = self.full(parts, rows)
+        self.assertEqual(status, 0, out)
+        self.assertIn("4 to run, 4 ran, 4 passed", out)
+        self.assertIn("together 20 minutes of the Mac in 2 jobs, 12 minutes by the clock", out)
+        self.assertNotIn("a on iPhone SE:", out)                          # what is green is counted alone
+        parts[(2, "se", 1)] = []
+        status, out = self.full(parts, rows)
+        self.assertEqual(status, 1)
+        self.assertIn("missing  b on iPhone SE", out)
+        self.assertEqual(self.full(parts, rows, "--only", "a")[0], 0)
+
+    def test_a_waiting_test_stands_apart_and_stops_nothing(self):
+        rows = [self.full_row("a", "HomeTests/testA", waiting="the row stands too high"), self.full_row("b", "HomeTests/testB")]
+        red, green = self.case("Failed", name="HomeTests/testA", said=["-88"]), self.case(name="HomeTests/testB")
+        status, out = self.full({(1, "se", 1): [red, green]}, rows)
+        self.assertEqual(status, 0, out)
+        self.assertIn("1 red and waiting", out)
+        self.assertIn("it waits: the row stands too high", out)
+        self.assertIn("take the mark out", self.full({(1, "se", 1): [self.case(name="HomeTests/testA"), green]}, rows)[1])
+        self.assertEqual(self.full({(1, "se", 1): [green]}, rows)[0], 1)     # it still has to run
+
+    def test_a_job_that_gave_way_is_named(self):
+        gone = {**self.asked()["jobs"][0], "name": "Job 2 / Mac", "conclusion": "cancelled"}
+        status, out = self.full({(1, "se", 1): []}, [self.full_row("a", "HomeTests/testA")], jobs=[*self.asked()["jobs"], gone])
+        self.assertEqual(status, 1)
+        self.assertIn("What stopped it: Job 2: a merge gate took its place", out)
+
+    def test_the_plan_of_the_full_run_holds_every_test_once(self):
+        whole = runner.tree.load(ROOT)
+        rows = runner.by_place([r for r in runner.tree.rows(whole, "full") if r["kind"] == "screen"])
+        cut = runner.plan.jobs(ROOT, rows, runner.tree.short)
+        self.assertEqual(cut, runner.plan.jobs(ROOT, rows, runner.tree.short))
+        self.assertEqual(sorted(r["id"] for j in cut for s in j for rs in s["lists"].values() for r in rs), sorted(r["id"] for r in rows))
+        for job in cut:
+            self.assertLessEqual(len(job), runner.plan.SIMULATORS)
+            self.assertLess(max(s["seconds"] for s in job), 17 * 60)
 
     def test_screen_tests_without_a_mac_do_not_pass(self):
         rows = [self.screen_row(), row("p", level="gate")]

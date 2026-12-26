@@ -97,6 +97,10 @@ jobs:
                 self.gate(old, new)
                 self.assertBreaks("owners-mac", "(mac)", words)
 
+    def test_a_stranger_cannot_call_the_mac_job(self):
+        self.put(".github/workflows/a.yml", "on:\n  pull_request:\njobs:\n  tests:\n    uses: ./.github/workflows/mac.yml\n")
+        self.assertBreaks("owners-mac", "(tests)", "stranger")
+
     # the screen tests
     def screen_test(self, body):
         self.put("UITests/Behaviours/Base.swift", "final class BaseTests: FingerCase {\n    func testIt() {\n" + body + "\n    }\n}\n")

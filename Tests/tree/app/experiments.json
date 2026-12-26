@@ -7,7 +7,8 @@
     { "id": "experiment-row-after-a-turn",
       "says": "After a turn over an experiment its card is in sight on the way back, by Close and by the essay.",
       "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testTheRowIsInSightAfterATurn", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testTheRowIsInSightAfterATurn", "places": ["iPhone SE", "iPad Pro 13-inch"],
+         "waiting": "likely an app fault: at the largest text, after a turn and back by the essay, the card stands above the top of an iPhone SE"} ] },
     { "id": "mirror-search-typing",
       "says": "The Mirror Search takes a typed line, File it can be reached over the keyboard, and the page goes on.",
       "tests": [

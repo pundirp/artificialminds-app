@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Asks GitHub how each job of this run ended, step by step, before the gate's summary is made: the summary names from it
+"""Asks GitHub how each job of this run ended, step by step, before the summary of a gate or a full run is made: the summary names from it
 what stopped the run. Reads alone, with the run's own token.
 
   python3 Tests/gate/ask_github.py FOLDER       writes FOLDER/jobs.json
@@ -25,7 +25,7 @@ def api(path):
 def jobs(repo, run, ask=api):
     return [{"name": j["name"], "conclusion": j["conclusion"], "runner": bool(j.get("runner_name")),
              "steps": [[s["name"], s["conclusion"]] for s in j.get("steps") or []]}
-            for j in ask(f"repos/{repo}/actions/runs/{run}/jobs?per_page=50")["jobs"] if j["status"] == "completed"]
+            for j in ask(f"repos/{repo}/actions/runs/{run}/jobs?per_page=100")["jobs"] if j["status"] == "completed"]
 
 
 def main(folder):

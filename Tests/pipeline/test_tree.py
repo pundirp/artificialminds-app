@@ -67,7 +67,9 @@ class Tree(unittest.TestCase):
                 ("no place is called iPhone SE, upside down", [behaviour("one", test(places=["iPhone SE, upside down"]))]),
                 ("the gate has an iPhone SE and an iPad Pro 13-inch, not iPad mini", [behaviour("one", test("gate", places=["iPad mini"]))]),
                 ("a screen test names its places", [behaviour("one", test(places=[]))]),
-                ("the level often", [behaviour("one", test("often"))])):
+                ("the level often", [behaviour("one", test("often"))]),
+                ("a test of the full run alone may wait", [behaviour("one", {**test("gate"), "waiting": "a mend"})]),
+                ("and says for what", [behaviour("one", {**test(), "waiting": " "})])):
             with self.subTest(words):
                 self.assertIn(words, self.faults(*broken))
 

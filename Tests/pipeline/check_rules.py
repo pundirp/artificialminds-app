@@ -141,6 +141,8 @@ def owners_mac(root):
     for path in workflows(root):
         parts = jobs(read(root, path))
         for key, text in parts:
+            if key and "/mac.yml" in text and re.search(r"\bpull_request\w*\b", parts[0][1]):
+                yield path, key, "pull_request would let a stranger's code run on the owner's Mac"
             if not key or not re.search(r"runs-on.*self-hosted|runs-on[\"']?\s*:\s*\n(?:\s*-.*\n)*\s*- self-hosted", text):
                 continue
             if re.search(r"\bpull_request\w*\b", parts[0][1]):
