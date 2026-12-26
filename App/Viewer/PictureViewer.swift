@@ -325,7 +325,7 @@ struct PictureViewer: View {
             Spacer(minLength: 0)
             if showNote, let note = Self.noteText(p) {
                 let tall = room.note(p), space = room.roomForNote(p)
-                ScrollView { noteWords(note).padding(.bottom, tall > space ? MoreBelow.height : ViewerRoom.underNote) }
+                ScrollView { noteWords(note).padding(.bottom, tall > space ? MoreBelow.height : 0) }
                     .scrollIndicators(.hidden)
                     .scrollBounceBehavior(.basedOnSize)
                     .frame(height: min(tall, space))
@@ -336,6 +336,7 @@ struct PictureViewer: View {
                     // A swipe over words that are whole goes to the pages under them.
                     .allowsHitTesting(tall > space)
                     .accessibilitySortPriority(-1)       // after the title, which stands under it
+                    .padding(.bottom, CGFloat(PictureStand.rows(room.title(p)) - max(PictureStand.row, room.title(p))))
                     .transition(.opacity)
             }
             titleLine(p)
@@ -638,7 +639,6 @@ struct ViewerRoom {
     var size: DynamicTypeSize
 
     static let lineSpacing: CGFloat = 4
-    static let underNote: CGFloat = 4
     /// Between the title and its buttons.
     static let gap: CGFloat = 8
     static func quoted(_ title: String) -> String { "\u{201C}\(title)\u{201D}" }
@@ -655,7 +655,7 @@ struct ViewerRoom {
 
     func note(_ p: Picture) -> CGFloat {
         guard let words = PictureViewer.noteText(p) else { return 0 }
-        return height(words, 16, .body, italic: false, width: column) + Self.underNote
+        return height(words, 16, .body, italic: false, width: column)
     }
     func title(_ p: Picture) -> CGFloat {
         height(Self.quoted(p.title), 20, .title3, italic: true, width: column - PictureViewer.buttonsWidth - Self.gap)

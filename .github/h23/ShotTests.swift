@@ -8,7 +8,7 @@ final class ShotTests: FingerCase {
         say("SHOT \(name) picture \(p) close \(any("viewer-close").frame) title \(any("viewer-title").frame) dots \(inFront(buttons("More")).frame) next \(arrow("Next").frame) window \(window)")
     }
     private func go(_ n: Int) {
-        let line = gripLine(), aside = n < 50 ? 85 : 15
+        let line = gripLine(), now = placeInCollection(), aside = [15, 50, 85].first { abs($0 - n) > 13 && abs($0 - now) > 13 }!
         pressLine(line, at: aside); until("aside") { placeInCollection() == aside }
         pressLine(line, at: n); until("picture \(n)") { placeInCollection() == n }
         settledLook(window, most: 2)
@@ -26,7 +26,7 @@ final class ShotTests: FingerCase {
     func testShots() {
         launch(.fresh, [Self.namedPictures])
         guard let _ = openAPicture() else { return }
-        shots("plain", [94, 11, 44, 65, 89, 86, 28])
+        shots("plain", [94, 11, 44, 65, 89, 86, 17])
         if isPad { turn(.landscapeLeft); shots("turned", [94, 11, 44]); turn(.portrait) }
     }
     func testLargest() {

@@ -7,7 +7,7 @@ final class PictureStandTests: XCTestCase {
     /// The page between the close button and the advance row, without the 12 points at each side: iPhone 17 Pro, iPhone SE, an iPad
     /// Pro upright and on its side, an iPad mini.
     private let pages = ["17 Pro": (378.0, 658.0), "SE": (351.0, 527.0), "iPad": (1000.0, 1202.0), "iPad turned": (1342.0, 860.0), "mini": (720.0, 969.0)]
-    private let lines = 44.0
+    private let lines = 48.0
 
     /// The heights of a title and a note, by the letters that go on a line.
     private func words(_ p: Picture, _ width: Double) -> (title: Double, note: Double) {
@@ -29,7 +29,7 @@ final class PictureStandTests: XCTestCase {
                 let room = stand.roomForNote(tall: tall, title: title), foot = stand.middle + tall / 2
                 XCTAssertGreaterThanOrEqual(stand.middle - tall / 2, 0, what)
                 XCTAssertLessThanOrEqual(tall * p.aspect, page.0 + 0.01, what)
-                XCTAssertLessThanOrEqual(foot, page.1 - PictureStand.foot - max(PictureStand.row, title) - PictureStand.clear + 0.01, "\(what): clear of its title")
+                XCTAssertLessThanOrEqual(foot, page.1 - PictureStand.foot - PictureStand.rows(title) - PictureStand.clear + 0.01, "\(what): clear of its title")
                 XCTAssertGreaterThanOrEqual(room, min(note, lines) - 0.01, "\(what): two lines of the note show, or all of it")
                 let whole = room >= note - 0.01, two = room < lines + 0.01
                 XCTAssertTrue(whole || two || tall <= alone * PictureStand.keep + 0.01, "\(what): it gives way before its note scrolls")

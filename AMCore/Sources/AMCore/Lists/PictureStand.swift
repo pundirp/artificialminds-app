@@ -15,9 +15,10 @@ public struct PictureStand: Equatable, Sendable {
     /// The title's row with its two buttons.
     public static let row = 44.0
     /// Clear between the picture and the words under it.
-    public static let clear = 8.0
-    /// What a picture keeps of its size when its note is long.
-    public static let keep = 0.85
+    public static let clear = 4.0
+    /// What a picture keeps of its size when its note is long. At 0.79 five lines go whole under most upright pictures on an
+    /// iPhone 17 Pro. At 0.80 the fifth is cut.
+    public static let keep = 0.79
     /// The model's name on a picture in the viewer, in fixed points. It was 10.5 until 26 December 2026.
     public static let markSize = 5.25
 
@@ -47,13 +48,16 @@ public struct PictureStand: Equatable, Sendable {
         return max(1, min(alone, max(over(title, note), min(alone * Self.keep, over(title, min(note, lines))))))
     }
 
+    /// What a title takes: its row, or its lines when they need more, with 8 points clear over them.
+    public static func rows(_ title: Double) -> Double { max(row, title + 8) }
+
     /// The tallest picture that leaves these words their room under it.
     private func over(_ title: Double, _ note: Double) -> Double {
-        2 * (height - Self.foot - max(Self.row, title) - note - Self.clear - middle)
+        2 * (height - Self.foot - Self.rows(title) - note - Self.clear - middle)
     }
 
     /// The room a note has over its title, under a picture drawn this tall.
     public func roomForNote(tall: Double, title: Double) -> Double {
-        max(0, height - Self.foot - max(Self.row, title) - Self.clear - middle - tall / 2)
+        max(0, height - Self.foot - Self.rows(title) - Self.clear - middle - tall / 2)
     }
 }

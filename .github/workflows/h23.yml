@@ -64,7 +64,9 @@ jobs:
               echo "VS build $1 rc=$rc, $(( $(date +%s) - T0 )) s"; return "$rc"
             }
             build new || exit 1
-            cd old && build old || exit 1
+            (cd old && build old) || exit 1
+            tar -c --exclude ./old --exclude ./.git --exclude ./.vs --exclude ./.gate --exclude ./DerivedData . | (mkdir bad; tar -x -C bad --exclude ./bad)
+            python3 .github/h23/faults.py bad && (cd bad && build bad) || exit 1
           } | python3 -u Tests/gate/scrub.py
       - name: Pictures and tests
         timeout-minutes: 22
@@ -91,6 +93,7 @@ jobs:
               ( go "new-$dev" "$W" $dev ShotTests $(cat .github/h23/tests.txt); go "old-$dev" "$W/old" $dev $S ) &
             done
             wait
+            for f in H23TOP H23BIG H23OVER H23MOVE; do export TEST_RUNNER_H23=$f; go "bad-$f" "$W/bad" se ViewerTests/testEveryPictureHasItsMiddleOnOneLine; done
           } | python3 -u Tests/gate/scrub.py
       - name: Delete these simulators
         if: always()
