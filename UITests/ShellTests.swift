@@ -9,7 +9,7 @@ final class ShellTests: XCTestCase {
         continueAfterFailure = true
         XCUIDevice.shared.orientation = .portrait
         app = XCUIApplication()
-        app.launchArguments += ["-uiTesting", "-uiTestingOffline", "-latestLastVisit", "", "-introDismissed", "NO"]
+        app.launchArguments += ["-uiTesting", "-latestLastVisit", "", "-introDismissed", "NO"]
     }
 
     override func tearDown() {

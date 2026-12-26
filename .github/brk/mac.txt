@@ -1,2 +1,0 @@
-# third round: tag | kind | device | tests
-ipad | new | iPad Pro 13-inch (M5) | BreakAgain/testANarrowWindow BreakAgain/testThePreviewIsNoControl BreakAgain/testTheDeviceTurnsInADrag

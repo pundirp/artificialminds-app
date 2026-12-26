@@ -10,7 +10,7 @@ final class JourneyTests: XCTestCase {
         continueAfterFailure = true
         app = XCUIApplication()
         // A first visit every time: Latest shows "New" on the newest piece, Home shows its introduction.
-        app.launchArguments += ["-uiTesting", "-uiTestingOffline", "-latestLastVisit", "", "-introDismissed", "NO"]
+        app.launchArguments += ["-uiTesting", "-latestLastVisit", "", "-introDismissed", "NO"]
     }
 
     /// "iphone", "ipad" or "duo": CI says which (TEST_RUNNER_AM_DEVICE); otherwise the idiom.
