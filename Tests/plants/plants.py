@@ -160,6 +160,95 @@ plant('a-switch-ships', 'release-build', 'A test switch is left on in the build 
       ('App/Support/TestSwitch.swift', '    static let uiTesting = false\n', '    static let uiTesting = ProcessInfo.processInfo.arguments.contains("-uiTestingLeftOn")\n'),
       says='holds the test switch')
 
+# The faults of the claims that came back, never to be merged: each test shows its fault once, on this scratch branch.
+def mine(name, of, what, *edits, says, **more):
+    plant(name, of, what, *edits, says=says, **{'on': ('se', 'ipad'), **more})
+
+
+mine('card-date-wrong', 'HomeTests/testAnyPartOfTheOpenCardOpensTheEssay', 'The open card shows the date of another essay',
+     ('App/Home/HomeView.swift', '[art?.when ?? monthLine(card.piece.date), ', '[TestSwitch.plant == "card-date-wrong" ? "May 2026" : (art?.when ?? monthLine(card.piece.date)), '),
+     says="the essay's own date")
+mine('card-has-no-drawing', 'HomeTests/testALowCardOpensWholeAndInSight', 'The open card has an empty place where its drawing belongs',
+     ('App/Home/HomeView.swift', '                .frame(maxWidth: drawingHeight * CGFloat(art.far > 0 ? art.far : 1.5))\n', '                .frame(maxWidth: drawingHeight * CGFloat(art.far > 0 ? art.far : 1.5)).opacity(TestSwitch.plant == "card-has-no-drawing" ? 0 : 1)\n'),
+     says='its drawing stands over the title', on=('se',))
+mine('logo-from-latest-leaves-the-card', 'HomeTests/testTheLogoGoesHomeFromEverywhereElse', 'The logo over an essay from Latest goes Home and a card stands open',
+     ('App/Shell/AppModel.swift', '        openHomeCard = nil\n        homeTopCard = nil\n        backToTop = BackToTop(tab: .home, count: backToTop.count + 1, collapse: true)\n', '        let planted = TestSwitch.plant == "logo-from-latest-leaves-the-card" && tab == .latest\n        if !planted { openHomeCard = nil }\n        homeTopCard = nil\n        backToTop = BackToTop(tab: .home, count: backToTop.count + 1, collapse: !planted)\n'),
+     says='from an essay in Latest')
+mine('note-stays-for-the-next', 'ViewerTests/testTheNoteOpensWholeOverTheArrows', 'The arrow with the note open leaves the note open over the next picture',
+     ('App/Viewer/PictureViewer.swift', '            showNote = false\n            place.zoomed = false\n', '            if TestSwitch.plant != "note-stays-for-the-next" { showNote = false }\n            place.zoomed = false\n'),
+     says='the note of the picture before')
+mine('note-of-another-picture', 'ViewerTests/testTheNoteOpensWholeOverTheArrows', 'The note under a picture speaks of another picture',
+     ('App/Viewer/PictureViewer.swift', 'if showNote, let note = Self.noteText(p) {', 'if showNote, let note = TestSwitch.plant == "note-of-another-picture" ? Optional("Light catches the curved waist of a violin.") : Self.noteText(p) {'),
+     says='is its own')
+mine('todays-picture-is-empty', 'ViewerTests/testTodaysPictureAndTheIntroduction', "Today's picture is an empty place",
+     ('App/Gallery/GalleryView.swift', '                    .opacity(PictureFlight.shared.away == PictureFlight.today ? 0 : 1)\n', '                    .opacity(PictureFlight.shared.away == PictureFlight.today || TestSwitch.plant == "todays-picture-is-empty" ? 0 : 1)\n'),
+     says="today's picture is drawn")
+mine('epigraph-gone', 'ViewerTests/testTodaysPictureAndTheIntroduction', 'The introduction has lost its epigraph',
+     ('App/Gallery/GalleryView.swift', 'Text(intro.epigraph).italic()', 'Text(TestSwitch.plant == "epigraph-gone" ? " " : intro.epigraph).italic()'),
+     says='the introduction has')
+mine('large-picture-stands-fast', 'GalleryTests/testAPinchMakesThePictureLarger', 'An enlarged picture cannot be moved about',
+     ('App/Viewer/PictureViewer.swift', '        sv.bouncesZoom = true\n', '        sv.bouncesZoom = true\n        if TestSwitch.plant == "large-picture-stands-fast" { sv.isScrollEnabled = false }\n'),
+     says='moves the large picture about')
+mine('experiment-shares-the-front-page', 'ShareTests/testShareInTheBarOpensTheSamePanelEverywhere', 'Share over an experiment shares the front page',
+     ('App/Experiments/ExperimentsView.swift', 'ShareIcon(piece: piece, url: piece.url)', 'ShareIcon(piece: piece, url: TestSwitch.plant == "experiment-shares-the-front-page" ? SiteURL.root : piece.url)'),
+     says='LinkedIn over an experiment leads to')
+mine('picture-is-shared-once', 'ShareTests/testAPictureIsSharedFromItsViewer', 'Share in the picture viewer works once and then no more',
+     ('App/Viewer/PictureViewer.swift', '                        shareTarget = t\n', '                        if TestSwitch.plant != "picture-is-shared-once" || !model.trace(has: "share asked again") { shareTarget = t }\n                        model.trace("share asked again")\n'),
+     ('App/Shell/AppModel.swift', '    func trace(_ line: String) {', '    static var planted: [String] = []\n    func trace(has line: String) -> Bool { defer { Self.planted.append(line) }; return Self.planted.contains(line) }\n    func trace(_ line: String) {'),
+     says='a second time')
+mine('end-shares-another-name', 'ShareTests/testShareAtAnEssaysEndCopiesTheLinkAndSaysSo', "The share card at an essay's end names another page",
+     ('App/Support/SharePanel.swift', '        title = Self.title(of: piece) ?? ', '        title = (TestSwitch.plant == "end-shares-another-name" ? "Privacy" : nil) ?? Self.title(of: piece) ?? '),
+     says='their card names this essay')
+mine('months-upside-down', 'LatestTests/testEveryPieceStandsUnderItsMonth', 'Latest starts with the oldest month',
+     ('App/Latest/LatestView.swift', 'ForEach(sections, id: \\.key) { section in', 'ForEach(TestSwitch.plant == "months-upside-down" ? Array(sections.reversed()) : sections, id: \\.key) { section in'),
+     says='the newest first')
+mine('tab-forgets-its-place', 'ComingBackTests/testATabComesBackWhereItWasLeft', 'Latest starts at its top after a look at another tab',
+     ('App/Latest/LatestView.swift', '                    if tab != .latest { origin = nil }\n', '                    if tab != .latest { origin = nil }\n                    if tab == .latest, TestSwitch.plant == "tab-forgets-its-place" { proxy.scrollTo(BackToTop.anchor, anchor: .top) }\n'),
+     says='Latest stands where it was')
+mine('map-has-no-way-back', 'MenuTests/testTheMenusSiteMapIsSearchs', 'Articles over the site map does not go back to the articles',
+     ('App/Shell/ReadingMenu.swift', 'id: "menu-articles", first: true) { map = false }', 'id: "menu-articles", first: true) { map = TestSwitch.plant == "map-has-no-way-back" }'),
+     says='the articles again')
+mine('an-article-is-marked-over-home', 'MenuTests/testTheFirstViewHoldsFullRowsAndLoadMoreShowsTheRest', 'The Menu over Home marks an article as open',
+     ('App/Shell/MenuCards.swift', '        let active = current == page.id\n', '        let active = current == page.id || (TestSwitch.plant == "an-article-is-marked-over-home" && current == nil && number == 1)\n'),
+     says='no article is marked over Home')
+mine('about-is-not-found', 'MenuTests/testTypingInTheMenuFindsArticlesAndChapters', "The Menu's field does not find About by its name",
+     ('App/Shell/ReadingMenu.swift', '        let showAbout = !filter.isEmpty && ', '        let showAbout = TestSwitch.plant != "about-is-not-found" && !filter.isEmpty && '),
+     says='About Artificial Minds, by its name')
+mine('logo-has-no-name', 'GoingBackTests/testTheArrowGoesBackOnePage', 'VoiceOver calls the logo in a page by another name',
+     ('App/Shell/ReadingMenu.swift', 'BarLogo(label: back == nil ? Words.appName : Words.Tab.home,', 'BarLogo(label: back == nil || TestSwitch.plant == "logo-has-no-name" ? Words.appName : Words.Tab.home,'),
+     says='what VoiceOver calls the logo')
+mine('show-more-shows-nothing', 'SearchTests/testNewQueryStartsAtFirstArticle', 'Show more goes and no sentence comes',
+     ('App/Search/SearchView.swift', 'OutlineLayout.matches(outline, results, expanded: expanded)', 'OutlineLayout.matches(outline, results, expanded: TestSwitch.plant == "show-more-shows-nothing" ? [] : expanded).filter { TestSwitch.plant != "show-more-shows-nothing" || $0.kind != .more || !expanded.contains($0.articleID) }'),
+     says='a sentence stands where')
+mine('no-word-that-some-words-are-missing', 'SearchTests/testTypingShrinksTheSameRows', 'Search does not say that no page has all the words',
+     ('App/Search/SearchView.swift', 'let note = SearchWords.note(status), count', 'let note = TestSwitch.plant == "no-word-that-some-words-are-missing" ? "" : SearchWords.note(status), count'),
+     says='no page has all the words')
+mine('experiment-sentence-is-dead', 'SearchTests/testEachKindOfFindOpensItsPlace', 'A sentence of an experiment in Search opens nothing',
+     ('App/Search/SearchView.swift', '        if showIntroduction(page, line: line.text) { return }\n', '        if showIntroduction(page, line: line.text) { return }\n        if TestSwitch.plant == "experiment-sentence-is-dead", page.url.absoluteString.contains("/c0") { return }\n'),
+     says='the experiment of the sentence')
+mine('second-line-of-the-introduction-is-lost', 'SearchTests/testEachKindOfFindOpensItsPlace', "A second sentence of the Gallery's introduction is not shown",
+     ('App/Search/SearchView.swift', '            let galleryLine = page.id == "stillpoint" ? line.text : nil\n', '            let galleryLine = page.id == "stillpoint" && !(TestSwitch.plant == "second-line-of-the-introduction-is-lost" && line.text.contains("Quartets")) ? line.text : nil\n'),
+     says='four quartets')
+mine('size-120-acts-as-110', 'SettingsTests/testTheFourSizesAtEverySystemText', 'At 120 percent the page is as at 110',
+     ('App/Shell/AppModel.swift', '        ReadingSize.factor(step: textStep, scale: dynamicTypeScale, ceiling', '        ReadingSize.factor(step: TestSwitch.plant == "size-120-acts-as-110" && textStep > 1.15 && textStep < 1.25 ? 1.1 : textStep, scale: dynamicTypeScale, ceiling'),
+     says='larger on the page than 110')
+mine('a-network-is-not-marked', 'ContentsTests/testContentsHoldsTheArticlesCardAndItsParts', 'The network that was tapped in Contents is not marked',
+     ('App/Reader/ContentsSheet.swift', '.accessibilityAddTraits(here ? .isSelected : [])', '.accessibilityAddTraits(here && !(TestSwitch.plant == "a-network-is-not-marked" && r.id == "n1") ? .isSelected : [])'),
+     says='the network tapped is marked')
+mine('keep-for-offline-is-low', 'ConnectionTests/testTheOfflineNoticeLeadsToKeepForOffline', 'Keep for offline is too low for a finger',
+     ('App/Support/Theme.swift', "                    Text(Words.keepForOffline).font(Theme.sans(15)).underline()\n                        .frame(minWidth: 44, minHeight: 44)", "                    Text(Words.keepForOffline).font(Theme.sans(15)).underline()\n                        .frame(minWidth: 44, minHeight: 44).frame(height: TestSwitch.plant == \"keep-for-offline-is-low\" ? 20 : nil)"),
+     says="Keep for offline is a finger's size")
+mine('a-lost-load-is-not-asked-again', 'ConnectionTests/testAPageThatNeverStartsIsAskedForAgain', 'A page whose load is lost waits for the second web view',
+     ('App/Reader/SiteWebView.swift', 'asked again", after))\n                    self.issueLoad()\n', 'asked again", after))\n                    if TestSwitch.plant != "a-lost-load-is-not-asked-again" { self.issueLoad() }\n'),
+     says='asking again is enough', on=('se',))
+mine('message-icon-stands-still', 'IconMotionTests/testATappedIconMovesOnceAndTheTapWaitsForNothing', 'The icon beside Send a message does not move',
+     ('App/Settings/SettingsView.swift', 'icon: "am-open-external", plays: outsidePlays)', 'icon: "am-open-external", plays: TestSwitch.plant == "message-icon-stands-still" ? 0 : outsidePlays)'),
+     says='each tap moves its icon once')
+mine('an-answer-is-missing', 'ExperimentsTests/testTheMirrorSearchTakesATypedLineAndFilesIt', "The Mirror Search's question has no No",
+     says='the answer No', page="Array.from(document.querySelectorAll('button')).forEach(function (b) { if (b.textContent.trim() === 'No') b.remove(); }); return '';")
+mine('no-link-at-the-end', 'ExperimentsTests/testAnEssayAndItsExperimentLeadToEachOther', "An experiment's end does not lead back to its essay",
+     says="Back to the essay at the experiment's end", page="Array.from(document.querySelectorAll('.expnav .back')).forEach(function (b) { b.remove(); }); return '';")
+
 # What wakes a screen test's fault: the app reads its name from the launch, and each test starts the app with the fault of
 # this round. tools/plant.py writes the tables.
 APP = [
