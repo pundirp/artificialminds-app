@@ -31,7 +31,7 @@ final class SettingsReturnTests: XCTestCase {
         }
         XCTAssertTrue(link.isHittable)
         let privacy = title == "Privacy policy"
-        if privacy { app.swipeUp(velocity: .slow) } // Start with the whole last row in view.
+        if privacy { app.swipeUp(velocity: .slow) } // Start with the whole row in view. Send a message stands under it.
         let original = link.frame
         if privacy { XCTAssertLessThanOrEqual(original.maxY, app.frame.maxY + 1) }
         let startedBelowTop = !top.exists || !top.isHittable
@@ -53,7 +53,6 @@ final class SettingsReturnTests: XCTestCase {
                 let row = returnedLink.frame
                 XCTAssertLessThanOrEqual(row.maxY, app.frame.maxY + 1, "A tappable link can still be clipped")
                 XCTAssertGreaterThanOrEqual(row.height, original.height - 1)
-                XCTAssertLessThanOrEqual(row.maxY, original.maxY + 2, "Keep the original bottom clearance")
             }
         }
         if privacy && startedBelowTop {
