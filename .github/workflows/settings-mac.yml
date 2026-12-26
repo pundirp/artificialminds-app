@@ -65,6 +65,7 @@ jobs:
           exec 2> /dev/null
           {
             SIM="$(cat .vs/sim.txt)"; BIN="$(sh tools/install-xcodegen.sh)"
+            [ "${{ matrix.kind }}" != plants ] || python3 tools/plant.py --in-place "${{ matrix.sel }}" --lists .gate
             "$BIN/xcodegen" generate --spec project.yml > .vs/xcodegen.log || { echo "VS xcodegen failed"; exit 1; }
             rc=0
             xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$SIM" \
@@ -81,6 +82,14 @@ jobs:
           {
             set +e
             SIM="$(cat .vs/sim.txt)"; SEL=()
+            if [ "${{ matrix.kind }}" = plants ]; then
+              bash Tests/gate/run_tests.sh "${{ matrix.tag }}" "$SIM" 1 "$(( T0 + 25 * 60 ))" < /dev/null
+              for b in .gate/*.xcresult; do
+                n="$(basename "$b" .xcresult)"; xcrun xcresulttool get test-results tests --path "$b" > ".gate/$n.json"
+                python3 Tests/gate/scrub.py ".gate/$n.json" > "vs-out/screen-$n.json"
+              done
+              echo "VS plants ran, $(( $(date +%s) - T0 )) s"; exit 0
+            fi
             for d in com.apple.Preferences com.apple.keyboard.preferences; do xcrun simctl spawn "$SIM" defaults write $d DidShowContinuousPathIntroduction -bool true > /dev/null; done
             for s in ${{ matrix.sel }}; do SEL+=("-only-testing:ArtificialMindsUITests/$s"); done
             [ "${{ matrix.kind }}" != still ] || { xcrun simctl spawn "$SIM" defaults write com.apple.Accessibility ReduceMotionEnabled -bool true; xcrun simctl shutdown "$SIM"; xcrun simctl boot "$SIM"; xcrun simctl bootstatus "$SIM" -b; } > /dev/null

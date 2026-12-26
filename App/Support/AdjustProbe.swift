@@ -32,7 +32,7 @@ struct AdjustProbe: View {
         // The value is there once the screen has been drawn anew.
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
             let now = stops()
-            all = now.map { $0.accessibilityLabel ?? "" }.joined(separator: "\n")
+            all = now.filter { name($0)?.hasPrefix("adjust-") != true }.map { $0.accessibilityLabel ?? "" }.joined(separator: "\n")
             guard let it = now.first(where: { name($0) == id }) else { seen = "gone"; return }
             let traits = it.accessibilityTraits
             seen = [it.accessibilityLabel ?? "", it.accessibilityValue ?? "",
