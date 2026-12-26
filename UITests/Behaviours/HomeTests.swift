@@ -5,9 +5,9 @@ final class HomeTests: FingerCase {
     /// A tap on its words opens the essay, and a swipe back returns to the card, still open.
     func testACardOpensAndItsWordsOpenTheEssay() {
         launch()
-        let essay = Essay.talkingMachine, all = cards()      // on neither device among the cards tapped first
-        // From the lowest up, so that the cards over an open one stay where they are.
-        let inSight = everything().filter { all.contains($0.id) && readable.contains($0.frame) }.sorted { $0.frame.minY > $1.frame.minY }
+        let essay = Essay.talkingMachine, all = cards()
+        // From the lowest up, so that the cards over an open one stay where they are. The essay's own card is opened after them.
+        let inSight = everything().filter { all.contains($0.id) && !$0.label.hasPrefix(essay.title) && readable.contains($0.frame) }.sorted { $0.frame.minY > $1.frame.minY }
         XCTAssertGreaterThanOrEqual(inSight.count, 2, "Home shows some cards on its first screen")
         tapInARow(inSight.prefix(3).map { any($0.id) })
         oneCardIsOpen(of: all, "after quick taps on \(min(3, inSight.count)) cards")

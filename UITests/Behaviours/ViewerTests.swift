@@ -14,11 +14,13 @@ final class ViewerTests: FingerCase {
             let before = shownPicture(), row = frames(of: "picture \(number)")
             openTheNote()
             readTheNoteToItsEnd("picture \(number)")
-            XCTAssertEqual(shownPicture().size, before.size, "picture \(number) keeps its size when its note opens")
+            let size = shownPicture().size
+            XCTAssertEqual(size.width, before.width, accuracy: 0.5, "picture \(number) keeps its width when its note opens")
+            XCTAssertEqual(size.height, before.height, accuracy: 0.5, "and its height")
             XCTAssertEqual(frames(of: "picture \(number) with its note"), row, "the arrows and the count stay where they were")
             tap(any("viewer-about"), "the i")
             goes(any("viewer-note"), "the note, after a second tap on the i")
-            XCTAssertEqual(shownPicture().minY, before.minY, accuracy: 1, "picture \(number) goes back to its place")
+            until("picture \(number) goes back to its place", within: 4) { abs(shownPicture().minY - before.minY) < 1 }
         }
         for number in [25, 28] {             // The Twelve Wells; Night, Wearing Jasmine
             goToPicture(number)

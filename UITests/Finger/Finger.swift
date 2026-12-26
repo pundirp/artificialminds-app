@@ -266,7 +266,8 @@ extension FingerCase {
                 if before * gap < 0 { gain = min(gain * 1.5, 6) }            // it went past: a shorter drag this time
                 asked = min(a.height - 20, max(24, abs(gap) / gain))
                 // Something under the finger may take the drag for itself: when nothing moved, once from the margin.
-                drag(gap < 0 ? asked : -asked, in: a, x: stuck % 2 == 1 ? a.maxX - 12 : column, speed: 700, hold: 0.35)
+                // A short one is slow, or it glides past.
+                drag(gap < 0 ? asked : -asked, in: a, x: stuck % 2 == 1 ? a.maxX - 12 : column, speed: asked < 200 ? 400 : 700, hold: asked < 200 ? 0.5 : 0.35)
             }
             before = gap
             let stood = f
