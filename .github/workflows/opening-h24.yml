@@ -1,0 +1,110 @@
+# Temporary: the app's opening on the owner's Mac: stills, a film of the simulator, launch times, its screen test and planted faults.
+# Runs only on a push to this branch that changes .github/h24/plan.txt. Own simulators am-ci-<run id>-<tag>, deleted at the end. Never merged.
+name: opening-h24
+on:
+  push:
+    branches: [fable/opening-1226-h24]
+    paths: ['.github/h24/plan.txt']
+permissions:
+  contents: read
+concurrency:
+  group: opening-h24
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: p
+        run: |
+          python3 -c '
+          import json
+          rows = [l.split(None, 2) for l in open(".github/h24/plan.txt").read().splitlines() if l.strip()]
+          print("matrix=" + json.dumps({"include": [dict(tag=a, kind=b, type=c) for a, b, c in rows]}))' >> "$GITHUB_OUTPUT"
+  mac:
+    name: ${{ matrix.tag }}
+    needs: plan
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 29
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Get the commit
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          case "$RUNNER_NAME" in am-mac|am-mac-2|am-mac-3) ;; *) echo "GATE STOP: unknown runner"; exit 1;; esac
+          echo "T0=$(date +%s)" >> "$GITHUB_ENV"
+          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} + || true
+          git init -q . > /dev/null
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "${{ github.sha }}" > /dev/null || { echo "GATE the commit cannot be fetched"; exit 1; }
+          git checkout -q FETCH_HEAD > /dev/null
+          mkdir -p .vs vs-out
+          if [ "${{ matrix.kind }}" = pictures ]; then
+            git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git 4576cbd4efd97045f427da69cab3076050d2999e > /dev/null || { echo "GATE the base cannot be fetched"; exit 1; }
+            mkdir old; git archive FETCH_HEAD | tar -x -C old || exit 1
+            python3 .github/h24/patch.py time old || exit 1
+          fi
+          if [ "${{ matrix.kind }}" != tests ]; then python3 .github/h24/patch.py all . || exit 1; fi
+          echo "GATE the tree is ready"
+      - name: Create this job's simulator
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          {
+            python3 .github/h24/sim.py "${{ matrix.type }}" "am-ci-${{ github.run_id }}-${{ matrix.tag }}" .vs/sim.txt
+            [ -s .vs/sim.txt ] || { echo "VS no simulator"; exit 1; }
+            xcrun simctl boot "$(cat .vs/sim.txt)" > /dev/null || true
+          } | python3 -u Tests/gate/scrub.py
+      - name: Generate the project and build
+        timeout-minutes: 12
+        run: |
+          exec 2> /dev/null
+          {
+            SIM="$(cat .vs/sim.txt)"; BIN="$(sh tools/install-xcodegen.sh)"; W="$PWD"
+            build() {
+              "$BIN/xcodegen" generate --spec project.yml > "$W/.vs/xcodegen.log" || { echo "VS xcodegen failed"; return 1; }
+              rc=0
+              xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$SIM" \
+                -derivedDataPath "$PWD/DerivedData" CODE_SIGNING_ALLOWED=NO > "$W/.vs/build.log" 2>&1 || rc=$?
+              { grep -E "error:|Opening.*warning:|\*\* (TEST )?BUILD" "$W/.vs/build.log" || true; } | sort -u | head -30
+              echo "VS build $1 rc=$rc, $(( $(date +%s) - T0 )) s"; return "$rc"
+            }
+            case "$BIN" in /*) ;; *) BIN="$W/$BIN";; esac
+            build new || exit 1
+            if [ "${{ matrix.kind }}" = pictures ]; then cd old && build old || exit 1; cd "$W"; fi
+            perl -e 'alarm shift; exec @ARGV' 160 xcrun simctl bootstatus "$SIM" -b > /dev/null || true
+            sleep 10
+          } | python3 -u Tests/gate/scrub.py
+          exit "${PIPESTATUS[0]}"
+      - name: The work
+        timeout-minutes: 26
+        run: |
+          exec 2> /dev/null
+          bash .github/h24/run.sh "${{ matrix.kind }}" | python3 -u Tests/gate/scrub.py | tee vs-out/lines.txt
+          exit "${PIPESTATUS[0]}"
+      - name: Delete this job's simulator only
+        if: always()
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          {
+            [ -s .vs/sim.txt ] || exit 0
+            xcrun simctl shutdown "$(cat .vs/sim.txt)" > /dev/null || true
+            if xcrun simctl delete "$(cat .vs/sim.txt)" > /dev/null; then echo "VS simulator deleted"; else echo "VS simulator NOT deleted"; fi
+          } | python3 -u Tests/gate/scrub.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: h24-${{ matrix.tag }}
+          path: vs-out
+          retention-days: 5
+          if-no-files-found: ignore
