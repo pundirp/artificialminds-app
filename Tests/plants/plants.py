@@ -164,6 +164,27 @@ plant('a-switch-ships', 'release-build', 'A test switch is left on in the build 
       ('App/Support/TestSwitch.swift', '    static let uiTesting = false\n', '    static let uiTesting = ProcessInfo.processInfo.arguments.contains("-uiTestingLeftOn")\n'),
       says='holds the test switch')
 
+# Shown once, on a branch that is never merged.
+T = 'TestSwitch.plant == "%s"'
+def shown(name, of, what, file, old, new, says):
+    plant(name, of, what, (file, old, new.replace('PLANT', T % name)), says=says)
+PARTS, MODEL, VIEW = 'App/Support/SheetParts.swift', 'App/Shell/AppModel.swift', 'App/Settings/SettingsView.swift'
+S, K = 'SettingsTests/', 'KeepGalleryTests/'
+shown('words-set-a-size', S + 'testTheFourSizesAtEverySystemText', 'A tap on the words over the slider sets a size', PARTS, 'guard abs(p.y - middle) <= Self.band / 2 else', 'guard PLANT || abs(p.y - middle) <= Self.band / 2 else', 'beside the slider.s line')
+shown('preview-stays', S + 'testTheFourSizesAtEverySystemText', 'The preview keeps its size', VIEW, 'scale: CGFloat(size / scale))\n', 'scale: PLANT ? CGFloat(1 / scale) : CGFloat(size / scale))\n', 'the lines of the preview stand')
+shown('handle-glides-all-the-same', S + 'testTheFourSizesAtEverySystemText', 'The handle glides with Reduce Motion', PARTS, '.animation(held == nil && !InkPlay.still ? .easeOut(duration: 0.2) : nil', '.animation(PLANT ? .easeOut(duration: 1) : held == nil && !InkPlay.still ? .easeOut(duration: 0.2) : nil', 'never between two stops')
+shown('scroll-sets-the-size', S + 'testAFingerThatScrollsSettingsSetsNothing', 'A scroll that starts on the slider sets a size', PARTS, 'return abs(p.x - down.x) > abs(p.y - down.y)', 'return PLANT || abs(p.x - down.x) > abs(p.y - down.y)', 'chose none|scrolls Settings')
+shown('line-in-settings', S + 'testSettingsHasNoLinesAndItsSectionsStandApart', 'A hair line over the last rows', VIEW, 'SheetRow(words: title, rule: false) {\n            if icon', 'SheetRow(words: title, rule: PLANT) {\n            if icon', 'a hair line stands there')
+shown('sections-stand-closer', S + 'testSettingsHasNoLinesAndItsSectionsStandApart', '40 over the heading after the box', PARTS, 'over == .box ? SheetGrid.box', 'over == .box && !(PLANT) ? SheetGrid.box', 'the space over the second section')
+shown('preview-read-aloud', S + 'testVoiceOverHasTheSliderAndTheSwitch', 'VoiceOver reads the preview', PARTS, '            .padding(.top, 4)\n            .accessibilityHidden(true)', '            .padding(.top, 4)\n            .accessibilityHidden(!(PLANT))', 'are not read out')
+shown('voiceover-cannot-turn-the-switch', S + 'testVoiceOverHasTheSliderAndTheSwitch', 'A double tap does nothing', PARTS, '.accessibilityAction { flip() }', '.accessibilityAction { if !(PLANT) { flip() } }', 'VoiceOver after press')
+shown('off-leaves-the-bytes', K + 'testTheSwitchTakesThePicturesAndFreesThem', 'Off forgets the choice and every byte stays', 'AMCore/Sources/AMCore/Store/KeepPass.swift', 'subtracting(standIns) { store.remove(h) }', 'subtracting(standIns) where !ProcessInfo.processInfo.arguments.contains("off-leaves-the-bytes") { store.remove(h) }', 'Off frees what On took')
+shown('keep-forgotten-after-a-quit', K + 'testTheDownloadCarriesOnByItself', 'The choice is not written down', MODEL, 'if want { l.keep.insert(.galleryPictures) }', 'if want { if !(PLANT) { l.keep.insert(.galleryPictures) } }', 'after a new start')
+shown('keep-gives-up', K + 'testTheDownloadCarriesOnByItself', 'What failed once is never asked for again', MODEL, 'let pause = KeepPass.pause(afterMisses: keepMisses)', 'let pause = PLANT ? 9999 : KeepPass.pause(afterMisses: keepMisses)', 'arrive by themselves')
+shown('short-push-does-nothing', K + 'testTheRowSaysOnlyItsNameAndTheSize', 'A push counts from 28 points on', PARTS, 'if slide.lifted, (slide.now.x', 'if slide.lifted, !(PLANT) || abs(slide.now.x - slide.start.x) > 28, (slide.now.x', 'after a push of 20')
+shown('row-tells-its-progress', K + 'testTheRowSaysOnlyItsNameAndTheSize', 'The row counts files again', VIEW, '        if model.storeFull {\n', '        if PLANT, model.galleryWanted == true { SecondaryText(text: Text(verbatim: "Keeping, 15 of 99 files"), marks: false) }\n        if model.storeFull {\n', 'nothing else stands in the section')
+shown('switch-stays-on-a-full-device', K + 'testTheRowSaysOnlyItsNameAndTheSize', 'On a full device the switch stays on', MODEL, 'galleryWanted == true, galleryIsFilling else { return }', 'galleryWanted == true, galleryIsFilling, !(PLANT) else { return }', 'on a full device')
+
 # What wakes a screen test's fault: the app reads its name from the launch, and each test starts the app with the fault of
 # this round. tools/plant.py writes the tables.
 APP = [
