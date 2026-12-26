@@ -328,7 +328,9 @@ private struct SharePanelView: View {
     /// The panel stays, and says at the row's right end for four seconds that the link is copied.
     private func copy(_ link: URL) {
         #if !AM_ISOLATED_REGRESSION
-        UIPasteboard.general.setItems([[UTType.url.identifier: link, UTType.utf8PlainText.identifier: link.absoluteString]])
+        // A shorter address reads better in a message: the site's pages without their ".html".
+        let short = URL(string: link.absoluteString.replacingOccurrences(of: ".html", with: "")) ?? link
+        UIPasteboard.general.setItems([[UTType.url.identifier: short, UTType.utf8PlainText.identifier: short.absoluteString]])
         #endif
         state.copies += 1
         let mine = state.copies
