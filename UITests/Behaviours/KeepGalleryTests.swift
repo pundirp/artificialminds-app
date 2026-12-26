@@ -169,12 +169,6 @@ final class KeepGalleryTests: FingerCase {
         XCTAssertEqual(others.map(\.label), [], "\(when): nothing else stands in the section", file: file, line: line)
         // The switch: 51 by 31 at the right margin, ink when on and light grey when off, with a white knob at its end.
         let track = f.divided(atDistance: 51, from: .maxXEdge).slice.insetBy(dx: 0, dy: (f.height - 31) / 2)
-        for n in 0..<4 {
-            let p = points(track.insetBy(dx: -4, dy: -4), in: XCUIScreen.main.screenshot().image)
-            for y in stride(from: 0, to: p.count, by: 3) { say("DBG \(when) \(n) " + p[y].map { $0 < 30 ? "#" : $0 < 230 ? "+" : "." }.joined()) }
-            usleep(200_000)
-        }
-        say("DBG row \(f) now \(row.frame) track \(track)")
         let halves = track.insetBy(dx: 8, dy: 9).divided(atDistance: 10, from: state == "On" ? .minXEdge : .maxXEdge)
         XCTAssertGreaterThan(share(of: halves.slice) { r, g, b in state == "On" ? r < 30 && g < 30 && b < 30 : abs(r - 217) < 8 && abs(g - 217) < 8 && abs(b - 217) < 8 }, 0.95,
                              "\(when): the switch's track", file: file, line: line)
