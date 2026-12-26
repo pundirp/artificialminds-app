@@ -20,10 +20,67 @@ final class PlaceTests: XCTestCase {
 
     func testLadder() {
         let p = place("https://artificial-minds.org/x.html", progress: 0.3, at: 0)
-        XCTAssertEqual(RestoreStep.ladder(for: p, currentPageHash: "h1").count, 5)
+        XCTAssertEqual(RestoreStep.ladder(for: p, currentPageHash: "h1").count, 6)
         let edited = RestoreStep.ladder(for: p, currentPageHash: "h2")
         XCTAssertEqual(edited.first, .key(p.key, fraction: 0.4), "after an edit the path is not trusted")
         XCTAssertEqual(edited.last, .top)
+    }
+
+    /// A file written by build 26, before the page's own ids were kept: its places are read, and lead to the page as it
+    /// was then or, on a changed page, to the words, the chapter and how far down the reader was.
+    func testAPlaceOfAnEarlierBuildIsReadOnAChangedPage() throws {
+        let url = "https://artificial-minds.org/artificial-minds-and-the-law/artificial-minds-and-the-law.html"
+        let old = #"{"places":{"\#(url)":{"url":"\#(url)","pageHash":"h1","key":"1a2b3c4d","path":[4,1,0],"quote":"Tennessee","headingID":"sec2","fraction":0.25,"progress":0.21,"inBack":false,"atEnd":false,"savedAt":788000000}},"seen":["\#(url)"]}"#
+        let book = try JSONDecoder().decode(PlaceBook.self, from: Data(old.utf8))
+        let p = try XCTUnwrap(book.place(for: XCTUnwrap(URL(string: url))))
+        XCTAssertNil(p.anchorID)
+        XCTAssertEqual(RestoreStep.ladder(for: p, currentPageHash: "h1").first, .path([4, 1, 0], fraction: 0.25))
+        XCTAssertEqual(RestoreStep.ladder(for: p, currentPageHash: "h2"),
+                       [.key("1a2b3c4d", fraction: 0.25), .quote("Tennessee", fraction: 0.25), .heading("sec2"), .progress(0.21), .top])
+    }
+
+    /// The part of the page with an id of its own is kept, comes back from the disk, and stands before the chapter.
+    func testThePartAroundTheWordsIsKept() throws {
+        var p = place("https://artificial-minds.org/x.html", progress: 0.3, at: 0)
+        p.anchorID = "st-tennessee"; p.anchorFraction = 0.6
+        p = try JSONDecoder().decode(ReadingPlace.self, from: JSONEncoder().encode(p))
+        XCTAssertEqual(Array(RestoreStep.ladder(for: p, currentPageHash: "h2").suffix(4)),
+                       [.anchor("st-tennessee", fraction: 0.6), .heading("ch2"), .progress(0.3), .top])
+    }
+
+    /// Nothing leads past the end of the page, whatever the file says, and a place at the top needs no share of it.
+    func testNoStepLeadsPastTheEnd() {
+        var p = place("https://artificial-minds.org/x.html", progress: 7, at: 0)
+        p.anchorID = "a"; p.anchorFraction = 7
+        XCTAssertTrue(RestoreStep.ladder(for: p, currentPageHash: "h2").contains(.anchor("a", fraction: 1)))
+        XCTAssertTrue(RestoreStep.ladder(for: p, currentPageHash: "h2").contains(.progress(1)))
+        p.progress = 7
+        XCTAssertTrue(RestoreStep.ladder(for: p, currentPageHash: "h2").contains(.progress(1)))
+        p.progress = 0
+        XCTAssertFalse(RestoreStep.ladder(for: p, currentPageHash: "h2").contains(.progress(0)))
+    }
+
+    /// What reader.js is told: each search for the words says where they stood, since a page can hold them many times.
+    func testTheStepsSayWhereTheWordsStood() throws {
+        var p = place("https://artificial-minds.org/x.html", progress: 0.3, at: 0)
+        p.anchorID = "st-tennessee"; p.anchorFraction = 0.6
+        let steps = RestoreStep.messages(for: p, currentPageHash: "h1")
+        XCTAssertEqual(steps.map { $0["kind"] as? String }, ["path", "key", "quote", "anchor", "heading", "progress", "top"])
+        for step in steps[1...2] {
+            XCTAssertEqual(step["heading"] as? String, "ch2")
+            XCTAssertEqual(step["anchor"] as? String, "st-tennessee")
+            XCTAssertEqual(step["progress"] as? Double, 0.3)
+            XCTAssertEqual(step["depth"] as? Int, 2)
+            XCTAssertEqual(step["fraction"] as? Double, 0.4)
+        }
+        XCTAssertEqual(Set(steps[0].keys), ["kind", "path", "fraction"], "on the same page the path alone decides")
+        XCTAssertEqual(steps[4]["id"] as? String, "ch2")
+        XCTAssertEqual(steps[4]["progress"] as? Double, 0.3)
+        XCTAssertTrue(JSONSerialization.isValidJSONObject(steps))
+        p.anchorID = nil; p.headingID = nil
+        let bare = RestoreStep.messages(for: p, currentPageHash: "h2")
+        XCTAssertEqual(bare.map { $0["kind"] as? String }, ["key", "quote", "progress", "top"])
+        XCTAssertNil(bare[0]["heading"])
     }
 
     func testOpenBeforeScrollingAndReopenWithoutLosingPosition() throws {

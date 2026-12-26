@@ -33,6 +33,10 @@ plant("place-off-by-a-line", "reader-place", "An essay comes back a line and a h
 plant("place-lost-under-picture-script", "reader-place", "The place is lost where a picture stands at the top: the fault of build 17",
       ("Contract/reader.js", "Math.min(1, (readingLine - r.top) / r.height)", "Math.min(1, Math.max(0, (readingLine - r.top) / r.height))"),
       says="FAIL")
+plant("first-same-words-win", "reader-place", "On a changed page the first of the same words is taken, as until 24 December: the Law opened at its top",
+      ("Contract/reader.js", "if (rank > most || (rank === most && off < least))", "if (!best)"), says="FAIL")
+plant("path-is-second-guessed", "kept-places", "On a page that did not change the kept path is not followed when a picture without words stands there: such a guard stood in the first cure of 24 December",
+      ("Contract/reader.js", "el = byPath(s.path); }", "el = byPath(s.path); if (el && !quote(el.textContent)) el = null; }"), says="kept-places .* left at")
 plant("newspaper-keeps-its-step", "reader-clipping", "After the full-size newspaper Back must be pressed twice",
       ("Contract/reader.js", "if (!wasOpen && !(history.state && history.state.clipOverlay)) return false;", "return false;"),
       says="FAIL")
@@ -115,6 +119,7 @@ plant("a-stretch-is-not-drawn", "read-to-the-end", "A stretch of a long essay st
 plant("read-next-is-empty", "read-to-the-end", "Continue reading stands at the end with no essay under it",
       page="document.querySelectorAll('nav.cr li').forEach(function (a) { a.remove(); }); return '';", says="under Continue reading|links to other essays")
 plant("quit-loses-place", "quit-and-come-back", "The reader's place is gone after a quit", says="another height|is not on the page")
+plant("changed-page-opens-at-its-top", "changed-page-keeps-place", "After an update that changed an article it opens at its top: Duet's fifth walk", says="another height")
 plant("quit-loses-text-size", "quit-and-come-back", "The chosen text size is forgotten after a quit", says="as large as the reader chose|enough short lines|the paragraph fills")
 plant("page-moves-a-point", "page-holds-still", "The page moves by a point after it has opened: the owner's comment on build 11",
       switches=("-uiTestingOld", "NUDGE"), says="with no finger on it")
@@ -235,6 +240,8 @@ APP = [
      '        TestSwitch.plant == "text-size-stays" ? 1 : ReadingSize.factor(step: TestSwitch.plant == "text-size-grows-half" ? min(textStep, 1.15) : textStep, scale: dynamicTypeScale, ceiling'),
     ("AMCore/Sources/AMCore/Place/ReadingPlace.swift", "max(Self.farthest, fraction)", 'max(ProcessInfo.processInfo.arguments.contains("place-lost-under-a-picture") ? 0 : Self.farthest, fraction)'),
     ("AMCore/Sources/AMCore/Place/ReadingPlace.swift", "          atLine ? v.seconds < Self.meaningfulSeconds :", '          !ProcessInfo.processInfo.arguments.contains("look-leaves-a-place"), atLine ? v.seconds < Self.meaningfulSeconds :'),
+    ("App/Reader/SiteWebView.swift", "= RestoreStep.messages(for: place, currentPageHash: piece.hash)\n",
+     '= TestSwitch.plant == "changed-page-opens-at-its-top" && place.pageHash != piece.hash ? [["kind": "top"]] : RestoreStep.messages(for: place, currentPageHash: piece.hash)\n'),
     ("App/Reader/SiteWebView.swift", "WKUserScript(source: js, injectionTime", "WKUserScript(source: " + when("scrolled-row-stays-marked", "js.replacingOccurrences(of: \"=== 'mouse'\", with: \"!== ''\")", "js") + ", injectionTime"),
     ("App/Reader/SiteWebView.swift", "WKUserScript(source: src, injectionTime", "WKUserScript(source: " + when("scrolled-row-stays-marked", "src.replacingOccurrences(of: \"=== 'mouse'\", with: \"!== ''\")", "src") + ", injectionTime"),
     ("App/Viewer/PictureViewer.swift", "sv.maximumZoomScale = 4", 'sv.maximumZoomScale = TestSwitch.plant == "picture-takes-no-pinch" ? 1 : 4'),
