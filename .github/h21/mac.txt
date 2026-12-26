@@ -1,6 +1,8 @@
-# eighth round: the sheets and their neighbours
-se-1 | mac | new | iPhone SE (3rd generation) | SheetsTests SearchTests SpokenTests PanelsTests ProbeTests/testFiveSheets
-ipad-1 | mac | new | iPad Pro 13-inch (M5) | SheetsTests SearchTests SpokenTests PanelsTests ProbeTests/testFiveSheets
+# ninth round
+pro-pic | mac | new | iPhone 17 Pro | ProbeTests/testFiveSheets
+ipad-pic | mac | new | iPad Pro 13-inch (M5) | ProbeTests/testFiveSheets SheetsTests
+se-1 | mac | new | iPhone SE (3rd generation) | SheetsTests SearchTests SpokenTests PanelsTests
+ipad-1 | mac | new | iPad Pro 13-inch (M5) | SheetsTests SearchTests SpokenTests PanelsTests
 se-2 | mac | new | iPhone SE (3rd generation) | MatchSiteTests HomeCardMenuTests SeamFixTests/test1BackToTopIsInView SeamFixTests/test2MenuAndSearchUnderASidewaysFinger SeamFixTests/test3MenuSiteMapIsSearchsMap
 ipad-2 | mac | new | iPad Pro 13-inch (M5) | MatchSiteTests HomeCardMenuTests SeamFixTests/test1BackToTopIsInView SeamFixTests/test2MenuAndSearchUnderASidewaysFinger SeamFixTests/test3MenuSiteMapIsSearchsMap
 se-3 | mac | new | iPhone SE (3rd generation) | ShellFixTests/testNothingLeftToKeep ShellFixTests/testSizesAtTheSmallestSystemText ShellFixTests/testSizesAtTheUsualSystemText ShellFixTests/testSizesAtTheLargestStandardText ShellFixTests/testSizesAtTheLargestText ShellFixTests/testNothingShowsThroughTheSettingsTitle ShellFixTests/testSettingsHasRoomAtTheLargestText ShellFixTests/testDoneStaysInSight SettingsReturnTests MenuSearchTests ReadingMenuNavigationTests IconMotionTests LargestTextTests MenuTests/testTypingInTheMenuFindsArticlesAndChapters SearchGalleryFixTests/testOctopusKeepsItsResultsAfterSearch SearchGalleryFixTests/testNothingFoundStillLeadsToEveryPiece SearchGalleryFixTests/testMenuSearchOverSearch SearchGalleryFixTests/testDoneStaysInSightInSearch
