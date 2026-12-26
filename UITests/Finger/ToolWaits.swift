@@ -32,7 +32,7 @@ enum ToolWaits {
             func says(_ name: String) -> Bool? {
                 me.responds(to: NSSelectorFromString(name)) ? (me as? NSObject)?.value(forKey: name) as? Bool : nil
             }
-            let loop = says("eventLoopHasIdled"), still = says("animationsHaveFinished"), alone = loop == true && still == false, moves = alone && ProcessInfo.processInfo.environment["AM_STATE"] != "spinold" && screenMoves()
+            let loop = says("eventLoopHasIdled"), still = says("animationsHaveFinished"), alone = loop == true && still == false, moves = alone && screenMoves()
             told?("the tool waited \(Int(took)) s for the app to come to rest, " + (moves ? "and something on the screen moves without end"
                   : alone ? "for an animation alone, and nothing moves on the screen: from here on it does not wait"
                   : "the app's loop idle: \(loop.map(String.init) ?? "not known"), animations over: \(still.map(String.init) ?? "not known")"))
