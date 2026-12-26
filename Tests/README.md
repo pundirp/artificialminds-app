@@ -14,7 +14,7 @@ one test for each level. The tools take everything they do from it. One role, th
 |---|---|---|
 | quick | every push, on GitHub's Linux | unit tests, the article layout in WebKit, the bundle, the words, the rules |
 | gate | a push to `ready/...` and to main, on the owner's Mac | the 20 behaviours of `GATE.txt` on an iPhone SE and an iPad, and the build that Apple would get |
-| full | by hand, before a build that the owner looks at | every screen test. It has no workflow on main yet |
+| full | by hand, before a build that the owner looks at, on the Mac | every screen test at every place of the tree, the gate's among them |
 | site | the website's own tests | `Tests/tree/site/` |
 
 A level fails when a test fails, when one that was to run did not, and when one skips without leave. A screen test that fails is
@@ -38,6 +38,8 @@ An area file, `Tests/tree/app/<area>.json`:
 - `places` are the devices and states a screen test truly needs: "iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded" or "iPad mini",
   each also with ", turned" or ", largest text". `"pictures": false` keeps no picture of a failure (a share sheet, a message form).
 - A behaviour without a test has `"tests": []` and `"why_none"`, so that a gap can be seen.
+- `"waiting": "<what for>"` marks a test of the full run that is right and red, because the app waits for a mend. The summary
+  names it apart, and the run can still be green. When it turns green the summary asks you to take the mark out.
 
 `checks.json` says how each check without a simulator is run. `run` is the command. `must_print`, `at_least` times, is the proof
 that it did its work. `limit_seconds` stops one that hangs. `at_merge` marks a rule for merges. A unit test needs no line of its
@@ -59,6 +61,20 @@ quick check: a bug that somebody really made, or could. A test outside the gate 
     python3 tools/test.py plant browser-words                             one fault, in a scratch copy
     gh workflow run quick.yml --ref <branch> -f plants=true               all that Linux can show
     gh workflow run gate.yml --ref <branch> -f ref=<branch> -f plants=all on the owner's Mac. Run it when UITests/Finger/ changes
+
+## The full run
+
+    python3 tools/test.py full                                      how to start it, and how the last one ended
+    gh workflow run full.yml --ref <branch>                         everything
+    gh workflow run full.yml --ref <branch> -f only="gallery-grip search-map-rows-open@se"     some behaviours, or one at one place
+    python3 tools/test.py full --plan                               its jobs, without running them
+
+It stops no merge: it reports. `Tests/full/plan.py` cuts it into jobs of up to three simulators and about 15 minutes of tests,
+from the times in `seconds.json`. Two jobs run side by side, and the third runner stays free. When a merge gate starts,
+`room.yml` ends one of the two; "Re-run failed jobs", or `gh run rerun <run> --failed`, makes it good.
+A new test needs nothing here: it has its places in the tree, and counts as 70 seconds until it is measured. After a full run
+`gh run download <run> -n summary -D <folder>` and `python3 tools/test.py full --keep-seconds <folder>` keep the new times.
+`Tests/full/servers.py` serves the made-up sites that a few tests need, on the Mac itself.
 
 ## Into main
 
@@ -87,7 +103,7 @@ did a check move behind a condition, did a number grow, does a new test measure 
   the check fails when such a fault grows, spreads or is gone. A row `UNSTEADY` names a page that comes to rest by chance.
 - `Tests/link/`, `Tests/words/`: the bundle is complete, and no word makes no sense on a phone. The words are the owner's: when one
   shows up, add a row under `known` in `words.json` and tell him. Change no sentence.
-- `Tests/gate/`: what the Mac job needs. Everything it prints goes through `scrub.py`, since the logs are public.
+- `Tests/gate/`: what the Mac job (`mac.yml`, one for the gate and for the full run) needs. Everything it prints goes through `scrub.py`, since the logs are public.
 - `Tests/pipeline/`: the rules (`check_rules.py` lists them) and the tools' own tests, which quick.yml runs without the runner.
 
 ## Bad days
@@ -105,6 +121,5 @@ did a check move behind a condition, did a number grow, does a new test measure 
 
 ## Not covered
 
-The older screen tests named under `not_moved_yet` in the tree run in no workflow: ci.yml went on 23 December 2026, and the full run
-is to replace it by 30 December. Before any App Store review they run once, and somebody reads the result. No test sees a phone with a Dynamic Island, an iPad
-window, an older iOS, an update over an older version, or a page that arrives from the live site. Those need a person.
+Each `why_none` in the tree names a gap. No test sees a phone with a Dynamic Island, an iPad window, an older iOS, an update over
+an older version, or a page that arrives from the live site. Those need a person.
