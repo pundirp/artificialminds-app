@@ -28,7 +28,7 @@ export function compare(before, after, title = () => '') {
     if (x.length < 90 && y.length < 90) return `now ${say(x)} (was: ${say(y)})`;
     let a = 0, b = 0; while (a < x.length && x[a] === y[a]) a++; while (b < Math.min(x.length, y.length) - a && x[x.length - 1 - b] === y[y.length - 1 - b]) b++;
     const cut = (s) => { const from = Math.max(0, a - 30), to = Math.min(s.length, s.length - b + 30); return `${from ? '...' : ''}${s.slice(from, to).slice(0, 200)}${to < s.length ? '...' : ''}`; };
-    return `now ${spot(x)}${cut(x)} (was: ${cut(y)})`;
+    return `now ${a > 30 ? spot(x) : ''}${cut(x)} (was: ${cut(y)})`;
   };
   const differ = (a, b) => { const left = without(a, b), l = []; for (const x of without(b, a)) { const i = left.findIndex((y) => spot(x) === spot(y)); l.push(i < 0 ? `now also ${say(x).slice(0, 220)}` : two(x, left.splice(i, 1)[0])); } return [...l, ...left.map((y) => `no longer ${say(y).slice(0, 220)}`)]; };
   // The same thing changed under many acts is told once, and counted.

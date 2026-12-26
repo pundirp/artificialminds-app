@@ -78,18 +78,18 @@
   const frame = () => new Promise((f) => { let done = false; const go = () => { if (!done) { done = true; f(); } }; real.frame(() => real.set(go, 0)); real.set(go, 500); });
   const quiet = () => pending <= 0 && !coming.size && [...document.images].every((i) => i.complete || i.loading === 'lazy' && !near(i) || !i.currentSrc && !i.src);
   const near = (i) => { if (!i.checkVisibility || !i.checkVisibility()) return false; const r = i.getBoundingClientRect(); return r.bottom > -50 && r.top < innerHeight + 50; };
-  // Until nothing is on its way, nothing moves and nothing was written for two looks in a row.
+  // Until nothing is on its way, nothing moves and nothing was written for three looks in a row.
   // However often it has to look, the page's time moves on by the same span: `ms` and 400 more.
   const settle = async (ms = 1500, step = 50) => {
     const from = real.now(), end = now + ms + 400; let calmLooks = 0;
     // What was asked for before is there first: an answer never comes in the middle of the time that runs now.
     for (await frame(); !quiet() && real.now() - from < 20000;) await new Promise((f) => real.set(f, 10));
     if (ms) run(ms, step);
-    while (calmLooks < 2 && real.now() - from < 20000) {
+    while (calmLooks < 3 && real.now() - from < 20000) {
       const n = moved, ended = still();
       await frame();
       if (!quiet()) { calmLooks = 0; await new Promise((f) => real.set(f, 15)); continue; }
-      if (ended || moved !== n) { calmLooks = 0; if (now + 100 <= end) run(100, 50); } else if (++calmLooks === 2 && now < end) { const m = moved; run(end - now, 50); still(); await frame(); if (moved !== m) calmLooks = 0; }
+      if (ended || moved !== n) { calmLooks = 0; if (now + 100 <= end) run(100, 50); } else if (++calmLooks === 3 && now < end) { const m = moved; run(end - now, 50); still(); await frame(); if (moved !== m) calmLooks = 0; }
     }
     if (now < end) run(end - now, 50);
     return real.now() - from < 20000;

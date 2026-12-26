@@ -97,7 +97,8 @@
         res.lines.push(...more.map((l) => `after ${Math.round(t / 100) / 10} seconds: ${l}`)); if (restless) res.lines.push(`and so it goes on by itself: ${restless}`); }
     }
     res.lines = cut(res.lines);
-    if (Math.abs(scrollY - mark.scroll) > 40 || location.hash !== mark.hash) { const l = E.landing(); res.stands = { scroll: Math.abs(scrollY - mark.scroll) > 40, heading: l.heading, words: l.words || '', away: l.away, lost: l.lost, shut: l.shut, hash: decodeURIComponent(location.hash) }; }
+    const far = Math.abs(scrollY - mark.scroll) > (link ? 40 : 300);                 // a page moves a little to make room for what opens
+    if (far || location.hash !== mark.hash) { const l = E.landing(); res.stands = { scroll: far, heading: l.heading, words: l.words || '', away: l.away, lost: l.lost, shut: l.shut, hash: decodeURIComponent(location.hash) }; }
     res.address = location.hash !== mark.hash; if (left.length) res.leaves = left.splice(0);
     looked = C.moved; res.sign = sign(was); res.lay = E.overlays().length; res.stored = store() !== mark.store;
     return res;
