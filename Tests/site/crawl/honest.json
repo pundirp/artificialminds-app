@@ -1,0 +1,72 @@
+[
+ {
+  "words": "Can artificial minds feel? Search me.",
+  "to": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
+  "why": "the way back from an experiment goes to the list of experiments in the essay"
+ },
+ {
+  "words": "Can artificial minds feel? Search me.",
+  "to": "can-artificial-minds-feel/can-artificial-minds-feel.html#s4-5",
+  "why": "the way back from this experiment goes to the place in chapter four that speaks of it"
+ },
+ {
+  "words": "Back to the essay, at chapter four",
+  "to": "can-artificial-minds-feel/can-artificial-minds-feel.html#s4-5",
+  "why": "s4-5 is a part of chapter four"
+ },
+ {
+  "words": "Try the experiment",
+  "to": "can-artificial-minds-feel/c09-stitched-movie.html#sec-2",
+  "why": "the experiment is the second part of the page"
+ },
+ {
+  "words": "The whole page at full size",
+  "to": "artificial-mind-of-your-own/a-talking-machine-of-your-own.html#clip-box",
+  "why": "it opens the box with the old newspaper page"
+ },
+ {
+  "words": "Back to all twelve networks",
+  "to": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#networks",
+  "why": "the drawing of the twelve networks has no heading of its own"
+ },
+ {
+  "words": "sitemap",
+  "to": "site-map/site-map.html",
+  "why": "the page is headed Everything on Artificial Minds"
+ },
+ {
+  "words": "Skip to the map",
+  "to": "site-map/site-map.html#map",
+  "why": "the map has no heading of its own"
+ },
+ {
+  "words": "The story behind it",
+  "to": "stillpoint/stillpoint.html",
+  "why": "the first page of the gallery tells how it came about"
+ },
+ {
+  "words": "About this site, and how to send a correction",
+  "to": "about/about.html",
+  "why": "the form for corrections is on that page"
+ },
+ {
+  "words": "← Back to the site",
+  "to": "index.html",
+  "why": "the way back from the stats page"
+ },
+ {
+  "words": "Download",
+  "to": "stillpoint/collection.html",
+  "why": "a script gives it the open picture's file: the walk checks it"
+ },
+ {
+  "words": "Find on Amazon ↗",
+  "to": "AI-future-canon/ai-future-canon.html",
+  "why": "a script gives it the open book's address: the walk checks it"
+ },
+ {
+  "words": "Appendix",
+  "to": "why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#sources",
+  "why": "the appendix of this essay is its list of sources"
+ }
+]

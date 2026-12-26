@@ -15,7 +15,7 @@ one test for each level. The tools take everything they do from it. One role, th
 | quick | every push, on GitHub's Linux | unit tests, the article layout in WebKit, the bundle, the words, the rules |
 | gate | a push to `ready/...` and to main, on the owner's Mac | the 20 behaviours of `GATE.txt` on an iPhone SE and an iPad, and the build that Apple would get |
 | full | by hand, before a build that the owner looks at, on the Mac | every screen test at every place of the tree, the gate's among them |
-| site | the website's own tests | `Tests/tree/site/` |
+| site | every hour on GitHub's Linux, once it is on main, and before each publish of the website | `Tests/tree/site/`; how: `Tests/site/README.md` |
 
 A level fails when a test fails, when one that was to run did not, and when one skips without leave. A screen test that fails is
 tried once more, and a pass on the second try is called flaky. More than 2 flaky results, or one test flaky at two places, fail
