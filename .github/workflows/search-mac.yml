@@ -85,13 +85,14 @@ jobs:
             for s in ${{ matrix.sel }}; do SEL+=("-only-testing:ArtificialMindsUITests/$s"); done
             [ "${{ matrix.kind }}" != still ] || { xcrun simctl spawn "$SIM" defaults write com.apple.Accessibility ReduceMotionEnabled -bool true; xcrun simctl shutdown "$SIM"; xcrun simctl boot "$SIM"; xcrun simctl bootstatus "$SIM" -b; } > /dev/null
             FILM=""; case "${{ matrix.kind }}" in film|still|lift) xcrun simctl io "$SIM" recordVideo --codec hevc --force vs-out/film.mov > /dev/null & FILM=$!;; esac
+            python3 .github/h21/server.py .vs/port 0.02 > /dev/null & SRV=$!; sleep 1; export TEST_RUNNER_AM_KEEP_PORT="$(cat .vs/port)"
             perl -e 'alarm shift; exec @ARGV' "$(( T0 + ${{ matrix.host == 'mac' && 23 || 48 }} * 60 - $(date +%s) ))" xcodebuild test-without-building -project ArtificialMinds.xcodeproj \
               -scheme ArtificialMinds -destination "id=$SIM" -derivedDataPath "$PWD/DerivedData" -resultBundlePath "$PWD/.vs/t.xcresult" "${SEL[@]}" > .vs/t.log 2>&1 < /dev/null
             rc=$?; [ -z "$FILM" ] || { kill -INT "$FILM"; wait "$FILM"; }; echo "VS tests rc=$rc, $(( $(date +%s) - T0 )) s"
             { grep -E "^[A-Z]{2,4}\||^FINGER |^Test Case .*(passed|failed|skipped)|: error: |Executed [0-9]+ test|Restarting after" .vs/t.log || true; } | cut -c1-700 | python3 -u Tests/gate/scrub.py | tee vs-out/tests.txt
             mkdir -p .vs/att; xcrun xcresulttool export attachments --path .vs/t.xcresult --output-path .vs/att > /dev/null
             python3 -I .github/h21/shots.py .vs/att vs-out/pictures
-            exit "$rc"
+            kill "$SRV"; exit "$rc"
           } | python3 -u Tests/gate/scrub.py
       - name: Delete this job's simulator only
         if: always()
