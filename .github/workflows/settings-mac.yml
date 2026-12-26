@@ -1,19 +1,28 @@
-# Temporary, on a branch that is never merged: the Settings rows of the full run and their faults, one job at a time.
-name: settings-mac
+# Temporary, on a branch that is never merged: the two joined tests and their faults, one job at a time.
+name: steward-mac
 on:
   push:
-    branches: [fable/settings-1226-h22-plants]
+    branches: [fable/steward-h22-plants]
     paths: ['.github/workflows/settings-mac.yml']
 permissions:
   contents: read
 concurrency:
-  group: settings-mac
+  group: steward-mac
   cancel-in-progress: false
 jobs:
   rows:
     uses: ./.github/workflows/mac.yml
     with:
       level: full
-      head: d9e2ab951fa64e6c0953fa8da4b7439ee5ad2d13
+      head: f3983fc2050a1626fdbee83c0eae64cb3ce07b8a
       shard: '1'
-      only: settings-four-sizes
+      only: sheets-share-edges controls-named-and-sized
+  faults:
+    needs: [rows]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/mac.yml
+    with:
+      level: full
+      head: ${{ github.sha }}
+      shard: p1
+      plants: words-set-a-size,line-in-settings,sections-stand-closer,preview-read-aloud,voiceover-cannot-turn-the-switch
