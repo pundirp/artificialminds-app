@@ -170,7 +170,7 @@ def shown(name, of, what, file, old, new, says):
     plant(name, of, what, (file, old, new.replace('PLANT', T % name)), says=says)
 PARTS, MODEL, VIEW = 'App/Support/SheetParts.swift', 'App/Shell/AppModel.swift', 'App/Settings/SettingsView.swift'
 S, K = 'SettingsTests/', 'KeepGalleryTests/'
-shown('words-set-a-size', S + 'testTheFourSizesAtEverySystemText', 'A tap on the words over the slider sets a size', PARTS, 'guard abs(p.y - middle) <= Self.band / 2 else', 'guard PLANT || abs(p.y - middle) <= Self.band / 2 else', 'beside the slider.s line')
+shown('words-set-a-size', S + 'testTheFourSizesAtEverySystemText', 'A tap on the words over the slider sets a size', PARTS, 'guard abs(p.y - middle) <= Self.band / 2 else', 'guard (PLANT && percent == 100) || abs(p.y - middle) <= Self.band / 2 else', 'beside the slider.s line')
 shown('preview-stays', S + 'testTheFourSizesAtEverySystemText', 'The preview keeps its size', VIEW, 'scale: CGFloat(size / scale))\n', 'scale: PLANT ? CGFloat(1 / scale) : CGFloat(size / scale))\n', 'the lines of the preview stand')
 shown('handle-glides-all-the-same', S + 'testTheFourSizesAtEverySystemText', 'The handle glides with Reduce Motion', PARTS, '.animation(held == nil && !InkPlay.still ? .easeOut(duration: 0.2) : nil', '.animation(PLANT ? .easeOut(duration: 1) : held == nil && !InkPlay.still ? .easeOut(duration: 0.2) : nil', 'never between two stops')
 shown('scroll-sets-the-size', S + 'testAFingerThatScrollsSettingsSetsNothing', 'A scroll that starts on the slider sets a size', PARTS, 'return abs(p.x - down.x) > abs(p.y - down.y)', 'return PLANT || abs(p.x - down.x) > abs(p.y - down.y)', 'chose none|scrolls Settings')
