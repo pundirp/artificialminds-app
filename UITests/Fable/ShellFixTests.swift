@@ -135,7 +135,7 @@ final class ShellFixTests: XCTestCase {
         shot("continue-1-glance")
         back()
         say("the glance lasted \(Int(Date().timeIntervalSince(t0))) s after the page showed")
-        app.buttons["Done"].firstMatch.tap()
+        app.buttons["Close search"].firstMatch.tap()
         tab("Home").tap()
         XCTAssertTrue(strip.waitForExistence(timeout: 8))
         say("after the glance: \(strip.label)")

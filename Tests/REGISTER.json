@@ -57,7 +57,7 @@
    "cwd": "AMCore",
    "classes_not": "Search",
    "limit_seconds": 280,
-   "expect_tests": 471,
+   "expect_tests": 473,
    "allowed_skips": {
     "DeepMutationStoreTests/testTheStoreIsExcludedFromBackup": "the backup exclusion exists on Apple's systems alone; the gate's row apple-store-no-backup runs it on macOS"
    },
@@ -922,7 +922,7 @@
   },
   {
    "id": "search-result-and-back",
-   "name": "A search result opens at its line, and a swipe back returns to the same results",
+   "name": "Results stand under their article's card with its count, number and chapters, the typed word in ink; one opens at its line, and a swipe back returns to the same results",
    "area": "Search",
    "levels": [
     "gate",
@@ -935,6 +935,55 @@
    "kind": "screen",
    "tests": [
     "SearchTests/testAResultOpensAtItsLineAndComesBackToTheResults"
+   ]
+  },
+  {
+   "id": "search-last-over-the-keys",
+   "name": "With the keyboard up the last result of a short list scrolls into sight",
+   "area": "Search",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SearchTests/testTheLastResultComesOverTheKeyboard"
+   ]
+  },
+  {
+   "id": "search-map-and-nothing-found",
+   "name": "Before typing, and when nothing is found, Search shows the whole site map in cards and named groups",
+   "area": "Search",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SearchTests/testTheSiteMapStandsBeforeTypingAndWhenNothingIsFound"
+   ]
+  },
+  {
+   "id": "search-largest-text",
+   "name": "At the largest text no word of the results is cut",
+   "area": "Search",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SearchTests/testResultsAtTheLargestTextAreNotCut"
    ]
   },
   {

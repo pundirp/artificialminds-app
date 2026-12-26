@@ -147,7 +147,7 @@ final class SearchSubmissionTests: XCTestCase {
             return count.label
         }
         func reopen(_ name: String) -> String {
-            app.buttons["Done"].firstMatch.tap()
+            app.buttons["Close search"].firstMatch.tap()
             XCTAssertTrue(field.waitForNonExistence(timeout: 5))
             let search = app.buttons["Search"].firstMatch
             XCTAssertTrue(search.waitForExistence(timeout: 5))

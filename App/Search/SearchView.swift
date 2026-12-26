@@ -6,7 +6,7 @@ import AMCore
 struct SearchView: View {
     @Environment(AppModel.self) private var model
 
-    /// The largest text size of the field, its count and its note (hunt ui-matrix-5).
+    /// The largest text size of the field, the count and the note (hunt ui-matrix-5).
     static let headerCap = DynamicTypeSize.accessibility1
 
     var body: some View {
@@ -48,9 +48,9 @@ struct SearchContent: View {
     @State private var fieldFocused = false
     @State private var lens = LensGlance()
     @State private var glances = 0
-    @Environment(\.dynamicTypeSize) private var typeSize
-    @Environment(\.horizontalSizeClass) private var width
-    @ScaledMetric(relativeTo: .body) private var fieldHeight: CGFloat = 44
+    /// How much of the list's foot the keyboard covers.
+    @State private var covered: CGFloat = 0
+    @ScaledMetric(relativeTo: .body) private var fieldHeight: CGFloat = 46
 
     var body: some View {
         let status = model.search == nil && query.count >= 2 ? SearchStatus.loading : results.status
@@ -62,16 +62,21 @@ struct SearchContent: View {
                 // The field and its note on paper, over the list: results pass cleanly under them, and no cut line of a
                 // result shows above the field (blind A21).
                 VStack(alignment: .leading, spacing: 0) {
-                    field(status: status)
-                    let note = SearchWords.note(status)
+                    field
+                    let note = SearchWords.note(status), count = SearchWords.count(status)
                     if !note.isEmpty {
-                        Text(note).font(OutlineType.sentence.font).foregroundStyle(Theme.grey)
-                            .fixedSize(horizontal: false, vertical: true)   // wraps whole at large sizes (A29)
+                        Text(note).searchType(.text).foregroundStyle(Theme.ink)      // wraps whole at large sizes (A29)
                             .padding(.top, 12)
                             .accessibilityAddTraits(.updatesFrequently)
                     }
+                    if !count.isEmpty {
+                        Text(count).searchType(.label).foregroundStyle(Theme.grey)
+                            .padding(.top, note.isEmpty ? 12 : 4)
+                            .accessibilityAddTraits(.updatesFrequently)
+                    }
                 }
-                .padding(.bottom, 8)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.bottom, 4)
                 // At the largest sizes the field, its count and its note stop growing at the first accessibility size, so
                 // with the keyboard up the results still begin above it on a small phone (hunt ui-matrix-5: at AX5 on
                 // the SE the first result began at y 809 in a 667-point window). The results keep the reader's size.
@@ -79,29 +84,29 @@ struct SearchContent: View {
                 .background(Theme.paper)
                 .zIndex(1)
                 ScrollView {
-                    // The site map's order and the search engine's matches (AMCore OutlineLayout); the rows are the ones
-                    // an article's Contents has.
+                    // The site map's order and the search engine's matches (AMCore OutlineLayout).
                     LazyVStack(alignment: .leading, spacing: 0) {
                         ForEach(items) { row($0) }
                     }
-                    .padding(.top, 4)
+                    .padding(.top, results.groups.isEmpty ? 12 : 10)       // 16 under the field, 14 under the count
                     .padding(.bottom, 44)
-                    .padding(.horizontal, 4)
                     .watchesDrags(drag)
                 }
                 .scrollPosition($resultsPosition)
                 .scrollDismissesKeyboard(.interactively)
                 .clipped()
-                .padding(.horizontal, -4)      // the band of a word at the edge is never cut
+                // The list ends where the keyboard begins. Left to SwiftUI, a list that fits a screen without a keyboard
+                // did not scroll, and its last results stayed under the keys.
+                .padding(.bottom, covered)
             }
             // A readable measure on a wide screen (blind A23: 150 characters a line on a phone on its side).
             .frame(maxWidth: 720)
             .padding(.horizontal, Layout.side)
-            .padding(.top, 4)
             .frame(maxWidth: .infinity)
             }
             .background(Theme.paper)
-            .roomForKeyboard()
+            .coveredByKeyboard($covered)
+            .ignoresSafeArea(.keyboard)
             // Position and expanded groups belong to this query. Keep both on Back,
             // keyboard changes and later search passes for the same words.
             .onChange(of: query) {
@@ -164,24 +169,31 @@ struct SearchContent: View {
     /// What was found is said once for each of these.
     private struct SpokenFor: Equatable { var query: String, submitted: Bool, ready: Bool }
 
-    /// The title and Done, over the list and never on it, as Settings has them: on the folded Duo the system's bar slid
-    /// away as the results scrolled, and Done with it (Duet's walk, item 14).
+    /// The title and the cross, over the list and never on it: on the folded Duo the system's bar slid away as the results
+    /// scrolled, and the way out with it (Duet's walk, item 14).
     private var header: some View {
         ZStack {
-            Text(Words.search).accessibilityAddTraits(.isHeader)
+            Text(Words.search).searchType(.text).accessibilityAddTraits(.isHeader)
             HStack {
                 Spacer()
                 Button { dismiss() } label: {
-                    Text("Done").frame(minWidth: 44, minHeight: 44, alignment: .trailing).contentShape(Rectangle())
-                }.buttonStyle(.plain)   // the mock's word
-                    .keyboardShortcut(.cancelAction)                  // Escape closes search (B-19)
+                    InkIcon("am-close", size: 16)
+                        .frame(width: 36, height: 36)
+                        .background(Circle().fill(Theme.tint))
+                        .frame(width: 44, height: 44)      // a 44-point target round the 36-point circle
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .keyboardShortcut(.cancelAction)                  // Escape closes search (B-19)
+                .accessibilityLabel(Words.closeSearch)
             }
+            .padding(.trailing, -8)      // the circle ends 4 points past the field, as drawn
         }
-        .font(OutlineType.section.font).foregroundStyle(Theme.ink)
+        .foregroundStyle(Theme.ink)
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the tab screens' titles (review S-24)
-        .frame(maxWidth: 720)      // Done ends where the field and the rules end, on a wide screen too
+        .frame(minHeight: 52)
+        .frame(maxWidth: 720)
         .padding(.horizontal, CGFloat(Layout.side))
-        .padding(.vertical, 4)
         .frame(maxWidth: .infinity)
     }
 
@@ -193,14 +205,10 @@ struct SearchContent: View {
         return results.groups.isEmpty ? OutlineLayout.map(outline) : OutlineLayout.matches(outline, results, expanded: expanded)
     }
 
-    /// The field, with the count beside the words as on the website (grey) and Clear after it. At the
-    /// accessibility sizes the count and Clear go on their own line under the field, so the typed words always have
-    /// the field's whole width (blind A29: "136 RESULTS" filled the field and Clear broke into "C / LE").
-    private func field(status: SearchStatus) -> some View {
-        let count = SearchWords.count(status)
-        let inside = typeSize < .xxLarge || (width == .regular && !typeSize.isAccessibilitySize)
-        let box = HStack(spacing: 8) {
-            LensIcon(size: 20, plays: glances)
+    /// The field: a box with an ink border, the lens at its left, and Clear at its right while it holds words.
+    private var field: some View {
+        HStack(spacing: 8) {
+            LensIcon(size: 24, plays: glances)
             // The app's own UIKit field: SwiftUI's TextField cannot turn off the keyboard's shortcuts bar, whose
             // AutoFill chip showed under the empty field on the iPad (blind B-26). Return runs the full search and puts
             // the keyboard away, so the results have the screen (B-24, a phone or an iPad on its side).
@@ -214,31 +222,10 @@ struct SearchContent: View {
             // A UIKit view takes all the height it is offered: the field is one line high, growing with the text size
             // (fix-shell run 1: the grey box stood 120 points tall on the Duo), up to the header's cap (body: 28 points
             // at accessibility1 against 17 at the standard size).
-            .frame(height: max(44, min(fieldHeight, 44 * 28 / 17)))
-            if inside { countAndClear(count) }
-        }
-        .padding(.leading, 12)
-        .padding(.trailing, query.isEmpty || !inside ? 12 : 4)
-        .frame(minHeight: 44)
-        .background(RoundedRectangle(cornerRadius: 10).fill(Theme.tint))
-        return VStack(alignment: .trailing, spacing: 2) {
-            box
-            if !inside && (!count.isEmpty || !query.isEmpty) { countAndClear(count) }
-        }
-    }
-
-    @ViewBuilder
-    private func countAndClear(_ count: String) -> some View {
-        HStack(spacing: 8) {
-            if !count.isEmpty {
-                Text(count)
-                    .lineLimit(1)
-                    .fixedSize()
-                    .accessibilityAddTraits(.updatesFrequently)
-            }
+            .frame(height: max(46, min(fieldHeight, 46 * 28 / 17)))
             if !query.isEmpty {
                 Button { query = ""; fieldFocused = true } label: {
-                    Text(SearchWords.clear)
+                    Text(SearchWords.clear).searchType(.label).foregroundStyle(Theme.grey)
                         .fixedSize()
                         .padding(.horizontal, 8)
                         .frame(minWidth: 44, minHeight: 44)
@@ -247,50 +234,24 @@ struct SearchContent: View {
                 .buttonStyle(.plain)
             }
         }
-        .font(OutlineType.sentence.font)
-        .foregroundStyle(Theme.grey)
+        .padding(.leading, 12)
+        .padding(.trailing, query.isEmpty ? 12 : 4)
+        .frame(minHeight: 48)
+        .background(RoundedRectangle(cornerRadius: 12).fill(Theme.paper))
+        .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Theme.ink, lineWidth: 1.5).allowsHitTesting(false))
     }
 
-    @ViewBuilder
     private func row(_ item: OutlineItem) -> some View {
-        switch item.kind {
-        case .rule:
-            OutlineRule()
-        case .label:
-            OutlineLabel(text: item.text, spans: item.spans)
-        case .article:
-            Button { drag.tap { open(item) } } label: {
-                OutlineArticleRow(number: item.number, title: item.text, spans: item.spans)
-            }
-            .buttonStyle(.plain)
-            .accessibilityAddTraits(.isHeader)
-            .accessibilityIdentifier("search-group")
-        case .section:
-            Button { drag.tap { open(item) } } label: {
-                OutlineSectionRow(number: item.number, title: item.text, spans: item.spans, nested: item.nested)
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("search-section")
-        case .sentence:
-            Button { drag.tap { if let page = item.page, let line = item.line { openPage(page, line: line) } } } label: {
-                OutlineSentenceRow(text: item.text, spans: item.spans, nested: item.nested, close: item.close)
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("search-row")
-        case .more:
-            Button { drag.tap { expanded.insert(item.articleID) } } label: {
-                Text(item.text)
-                    .font(OutlineType.sentence.font)
-                    .underline(color: Theme.hair)
-                    .foregroundStyle(Theme.grey)
-                    .padding(.vertical, OutlineType.sentence.pad)      // as the sentences over it, at every size
-                    .frame(minWidth: 44, minHeight: 44, alignment: .leading)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .padding(.leading, OutlineEdges(typeSize).sentence)
-            .accessibilityIdentifier("search-more")
-        }
+        SearchItemRow(item: item, found: !results.groups.isEmpty) { drag.tap { choose(item) } }
+            .accessibilityIdentifier(Self.names[item.kind] ?? "")
+    }
+
+    private static let names: [OutlineItem.Kind: String] = [.article: "search-group", .section: "search-section", .sentence: "search-row", .more: "search-more"]
+
+    private func choose(_ item: OutlineItem) {
+        if item.kind == .more { expanded.insert(item.articleID) }
+        else if let page = item.page, let line = item.line { openPage(page, line: line) }
+        else { open(item) }
     }
 
     // The model closes the search itself as it opens the result (AppModel.go: paper over the tabs while the sheet goes
@@ -415,7 +376,7 @@ struct SearchContent: View {
 }
 
 /// The search field as a UITextField with no shortcuts bar (no AutoFill chip), no capitals, no corrections, the house
-/// serif at the sections' 17 points, Return labelled Search.
+/// serif at the 16 points of the words under it, Return labelled Search.
 struct PlainSearchField: UIViewRepresentable {
     @Binding var text: String
     @Binding var focused: Bool
@@ -471,9 +432,9 @@ struct PlainSearchField: UIViewRepresentable {
         }
     }
 
-    /// The house serif at 17 points, scaled as body text at this size.
+    /// The house serif at 16 points, scaled as body text at this size.
     static func font(_ size: UIContentSizeCategory) -> UIFont {
-        UIFontMetrics(forTextStyle: .body).scaledFont(for: UIFont(name: "Iowan Old Style", size: 17) ?? .systemFont(ofSize: 17),
+        UIFontMetrics(forTextStyle: .body).scaledFont(for: UIFont(name: "Iowan Old Style", size: 16) ?? .systemFont(ofSize: 16),
                                                       compatibleWith: UITraitCollection(preferredContentSizeCategory: size))
     }
 

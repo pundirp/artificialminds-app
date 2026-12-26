@@ -7,7 +7,7 @@ struct ContentsEntry: Identifiable, Hashable {
     var number: String?
 }
 
-/// Contents: the share panel's card, then its chapters, experiments and appendix in the rows Search has.
+/// Contents: the share panel's card, then its chapters, experiments and appendix.
 struct ContentsSheet: View {
     @Environment(AppModel.self) private var model
     var piece: Piece?
@@ -67,7 +67,7 @@ struct ContentsSheet: View {
                         ForEach(SiteOutline.Part.allCases, id: \.rawValue) { part in
                             let own = rows.filter { $0.part == part }
                             if !own.isEmpty {
-                                OutlineLabel(text: part.label, flush: true)
+                                OutlineLabel(text: part.label)
                                 ForEach(own) { row($0) }
                             }
                         }
@@ -130,7 +130,7 @@ struct ContentsSheet: View {
     private func row(_ r: Row) -> some View {
         let here = r.id == current
         return Button { drag.tap { if let url = r.url { open(url) } else { go(r.id) } } } label: {
-            OutlineSectionRow(number: r.number, title: r.title, nested: r.nested, flush: true, current: here)
+            OutlineSectionRow(number: r.number, title: r.title, nested: r.nested, current: here)
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("contents-" + r.id)

@@ -215,7 +215,7 @@ final class FollowTheSiteUITests: XCTestCase {
         field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 40) + word + "\n")
         let found = app.staticTexts["1 result"].waitForExistence(timeout: 6)
         shot("search-\(word)")
-        let done = app.buttons["Done"].firstMatch
+        let done = app.buttons["Close search"].firstMatch
         if done.exists { done.tap() }
         sleep(1)
         return found
@@ -245,7 +245,7 @@ final class FollowTheSiteUITests: XCTestCase {
         let correct = present ? match.waitForExistence(timeout: 4) : match.waitForNonExistence(timeout: 4)
         check(correct, "\(when): \(title) search group present = \(present)")
         shot("search-inventory-\(when)")
-        app.buttons["Done"].firstMatch.tap()
+        app.buttons["Close search"].firstMatch.tap()
         _ = field.waitForNonExistence(timeout: 5)
     }
 

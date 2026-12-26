@@ -126,16 +126,17 @@ public struct SiteOutline: Sendable, Equatable {
 /// One line of the list in Search. The list is the whole site map, or the same rows with only those that match and the
 /// matching sentences under them.
 public struct OutlineItem: Sendable, Equatable, Identifiable {
+    /// `rule`: the space between two articles.
     public enum Kind: Sendable, Equatable { case rule, article, label, section, sentence, more }
     public var id: String
     public var kind: Kind
     public var articleID: String
     public var number = ""
     public var text = ""
+    /// How many results an article has; 0 in the site map. Together they are the total over the list.
+    public var count = 0
     public var spans: [MatchSpan] = []
     public var nested = false
-    /// A sentence straight under its section or its article: it stands close to it.
-    public var close = false
     /// Where an article or a section leads.
     public var url: URL? = nil
     /// The row is the gallery's story, which opens the gallery at its introduction.
@@ -166,6 +167,7 @@ public enum OutlineLayout {
     private struct Sentence { var hit: SearchHit; var page: SearchPage; var row: String?; var order: Int }
     private struct Found {
         var article: SiteOutline.Article
+        var count = 0
         var titleSpans: [MatchSpan] = []
         /// Rows shown for themselves (their own name matched, or their page was found), with the matched words.
         var rows: [String: [MatchSpan]] = [:]
@@ -192,6 +194,8 @@ public enum OutlineLayout {
                 found[article.id] = Found(article: article)
                 if home == nil { order.append(article.id) }
             }
+            // As the engine counts: 1 for a page shown by its name alone.
+            found[article.id]!.count += max(1, g.hits.count)
             lay(g, on: home?.row, &found[article.id]!)
         }
         var out: [OutlineItem] = []
@@ -253,14 +257,14 @@ public enum OutlineLayout {
                 return x.order < y.order
             }.prefix(best))
         }
-        func lines(_ row: String?, nested: Bool = false, close: Bool = true) -> [OutlineItem] {
-            shown.filter { $0.row == row }.sorted { $0.hit.line.place < $1.hit.line.place }.enumerated().map { i, s in
+        func lines(_ row: String?, nested: Bool = false) -> [OutlineItem] {
+            shown.filter { $0.row == row }.sorted { $0.hit.line.place < $1.hit.line.place }.map { s in
                 let cut = SearchLayout.snippet(s.hit.line.text, s.hit.spans)
                 return OutlineItem(id: "\(a.id)|\(s.page.id)|\(s.hit.line.place)", kind: .sentence, articleID: a.id, text: cut.text,
-                                   spans: cut.spans, nested: nested, close: close && i == 0, page: s.page, line: s.hit.line)
+                                   spans: cut.spans, nested: nested, page: s.page, line: s.hit.line)
             }
         }
-        begin(a, f.titleSpans, &out)
+        begin(a, f.titleSpans, count: f.count, &out)
         out += lines(nil)
         var parts = SiteOutline.Part.allCases
         let named = { (r: SiteOutline.Row) in r.part == .experiments && !(f.rows[r.id] ?? []).isEmpty }
@@ -276,9 +280,12 @@ public enum OutlineLayout {
             }
             rows = rows.filter { visible.contains($0.id) }
             if part == .experiments { rows = rows.filter(named) + rows.filter { !named($0) } }
-            let intro = part == .appendix ? lines(appendixIntro, close: false) : []
+            let intro = part == .appendix ? lines(appendixIntro) : []
             if rows.isEmpty && intro.isEmpty && !wholePart { continue }
-            out.append(label(part, a.id, wholePart ? f.appendix! : []))
+            // Chapters stand under their card with no word over them, unless another group stands there already.
+            if part != .chapters || out.last(where: { $0.kind == .label || $0.kind == .article })?.kind == .label {
+                out.append(label(part, a.id, wholePart ? f.appendix! : []))
+            }
             out += intro
             for r in rows {
                 out.append(section(r, a.id, f.rows[r.id] ?? []))
@@ -291,9 +298,9 @@ public enum OutlineLayout {
         }
     }
 
-    private static func begin(_ a: SiteOutline.Article, _ spans: [MatchSpan], _ out: inout [OutlineItem]) {
+    private static func begin(_ a: SiteOutline.Article, _ spans: [MatchSpan], count: Int = 0, _ out: inout [OutlineItem]) {
         if !out.isEmpty { out.append(OutlineItem(id: a.id + "|rule", kind: .rule, articleID: a.id)) }
-        out.append(OutlineItem(id: a.id, kind: .article, articleID: a.id, number: a.number, text: a.title, spans: spans, url: a.url))
+        out.append(OutlineItem(id: a.id, kind: .article, articleID: a.id, number: a.number, text: a.title, count: count, spans: spans, url: a.url))
     }
 
     private static func label(_ part: SiteOutline.Part, _ article: String, _ spans: [MatchSpan]) -> OutlineItem {

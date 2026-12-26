@@ -117,13 +117,11 @@ final class PanelsTests: XCTestCase {
             }
             return out
         }
-        func pink(_ box: CGRect) -> Int {
+        /// How many points in the box are ink: darker than the grey of a sentence, which is 102.
+        func ink(_ box: CGRect) -> Int {
             var n = 0
             for x in Int(box.minX * scale)..<min(w, Int(box.maxX * scale)) {
-                for y in Int(box.minY * scale)..<min(h, Int(box.maxY * scale)) {
-                    let p = at(x, y)
-                    if p.0 > 235, p.0 - p.1 > 14, p.0 - p.1 < 40, abs(p.1 - p.2) < 8 { n += 1 }
-                }
+                for y in Int(box.minY * scale)..<min(h, Int(box.maxY * scale)) where at(x, y).0 < 80 { n += 1 }
             }
             return n
         }
@@ -137,6 +135,13 @@ final class PanelsTests: XCTestCase {
     private func edges(_ f: CGRect, _ number: String, _ p: Pixels) -> (number: CGFloat?, title: CGFloat) {
         let runs = p.runs(CGRect(x: f.minX, y: f.minY + 8, width: f.width, height: 26), gap: 8)
         return !number.isEmpty ? (runs[0].1, runs[1].0) : (nil, runs[0].0)
+    }
+
+    /// The left edges of the number and the title on an article's card, right of its picture.
+    private func cardEdges(_ f: CGRect, _ number: String, _ p: Pixels) -> (number: CGFloat?, title: CGFloat) {
+        let words = f.minX + 9 + (UIDevice.current.userInterfaceIdiom == .pad ? 96 : 84) + 6
+        let runs = p.runs(CGRect(x: number.isEmpty ? f.minX + 4 : words, y: f.minY + 9, width: f.maxX - words - 6, height: f.height - 18), gap: 6)
+        return !number.isEmpty ? (runs[0].0, runs[1].0) : (nil, runs[0].0)
     }
 
     /// The rows of the list as they stand now, read in one go.
@@ -201,14 +206,15 @@ final class PanelsTests: XCTestCase {
             let names = Self.titles + ["About Artificial Minds", "Privacy Policy"]
             if let first = shown.first(where: { $0.id == "search-group" }), let k = names.firstIndex(of: first.label), k > 0 { current = names[k - 1] }
             for e in shown {
-                XCTAssertGreaterThanOrEqual(e.frame.height, 43.5, e.label)
-                let x = edges(e.frame, e.value, p)
+                // A row of one line is 37 high; it takes a finger's 44 points (SearchTests taps just over one).
+                XCTAssertGreaterThanOrEqual(e.frame.height, e.id == "search-group" ? 43.5 : 36.5, e.label)
+                let x = e.id == "search-group" ? cardEdges(e.frame, e.value, p) : edges(e.frame, e.value, p)
                 if e.id == "search-group" {
                     current = e.label
                     if !seen.contains(current) {
                         seen.append(current)
                         if let n = x.number { numbers.append(n) }
-                        titles.append(x.title)
+                        if !e.value.isEmpty { titles.append(x.title) }
                     }
                 } else if !current.isEmpty, !(parts[current] ?? []).contains(e.label) {
                     parts[current, default: []].append(e.label)
@@ -221,14 +227,15 @@ final class PanelsTests: XCTestCase {
         }
         shot("search-1-empty-end")
         say("articles \(seen)")
-        say("rows \(parts.mapValues(\.count)); number right edges \(numbers); article edges \(titles); section edges \(Set(rows.map { ($0 * 2).rounded() / 2 }))")
+        say("rows \(parts.mapValues(\.count)); number left edges \(numbers); article edges \(titles); section edges \(Set(rows.map { ($0 * 2).rounded() / 2 }))")
         XCTAssertEqual(seen, Self.titles + ["About Artificial Minds", "Privacy Policy"])
         XCTAssertEqual(numbers.count, 12)
         XCTAssertEqual(parts["Can Artificial Minds Feel? Search Me."]?.count, 9)
         XCTAssertEqual(parts["Folding a Protein, Folding a Shirt"]?.count, 18)
         XCTAssertEqual(parts["A Likely Story"]?.suffix(3), ["Most-visited tools", "Sources", "Timeline"])
-        XCTAssertLessThan(numbers.max()! - numbers.min()!, 3, "the numbers end on one line")
-        XCTAssertLessThan(titles.max()! - titles.min()!, 3, "the articles start on one line")
+        XCTAssertLessThan(numbers.max()! - numbers.min()!, 3, "the numbers start on one line")
+        // A title stands 8 points after its number, so those of 1 to 9 share a line and those of 10 to 12 another.
+        for some in [titles.prefix(9), titles.suffix(3)] { XCTAssertLessThan(some.max()! - some.min()!, 3, "the articles start on one line") }
         XCTAssertLessThan(rows.max()! - rows.min()!, 3, "the sections start on one line")
     }
 
@@ -239,20 +246,20 @@ final class PanelsTests: XCTestCase {
         let chapter = sections.matching(NSPredicate(format: "label BEGINSWITH 'Is there anyone in there to feel? First'")).firstMatch
         bring(chapter, "chapter I")
         let p = pixels
-        let before = (two.frame.minY >= view.minY ? edges(two, p) : nil, edges(chapter, p))
+        let before = (two.frame, edges(chapter, p))
         enter("memory")
         XCTAssertTrue(app.staticTexts["33 results"].firstMatch.waitForExistence(timeout: 8))
         shot("search-2-memory")
         XCTAssertEqual(articles.firstMatch.label, Self.titles[1], "the list is at its top")
         let q = pixels
-        let after = (edges(two, q), edges(chapter, q))
+        let after = (two.frame, edges(chapter, q))
         say("before \(before) after \(after)")
-        if let b = before.0 { XCTAssertEqual(b.title, after.0.title, accuracy: 0.6); XCTAssertEqual(b.number!, after.0.number!, accuracy: 0.6) }
+        XCTAssertEqual(before.0.minX, after.0.minX, accuracy: 0.6); XCTAssertEqual(before.0.width, after.0.width, accuracy: 0.6)
         XCTAssertEqual(before.1.title, after.1.title, accuracy: 0.6)
         XCTAssertEqual(before.1.number!, after.1.number!, accuracy: 0.6)
         let line = sentences.firstMatch
         XCTAssertTrue(line.label.localizedCaseInsensitiveContains("memory"))
-        XCTAssertGreaterThan(q.pink(line.frame), 300, "the word is on a pale band")
+        XCTAssertGreaterThan(q.ink(line.frame), 60, "the word stands in ink in the grey sentence")
         // Down the list: the articles that have the word, in order.
         var seen: [String] = []
         for _ in 0..<60 {
@@ -306,7 +313,7 @@ final class PanelsTests: XCTestCase {
         bring(begins.firstMatch, "the experiment")
         shot("search-5-light-experiment")
         XCTAssertEqual(begins.count, 1)
-        XCTAssertGreaterThan(pixels.pink(begins.firstMatch.frame), 200)
+        XCTAssertNotEqual(begins.firstMatch.value as? String ?? "", "", "the experiment has its number")
         app.buttons["Clear"].firstMatch.tap()
         sleep(1)
         XCTAssertFalse(app.buttons["Clear"].firstMatch.exists)

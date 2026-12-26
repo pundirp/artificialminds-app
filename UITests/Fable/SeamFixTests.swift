@@ -233,7 +233,7 @@ final class SeamFixTests: XCTestCase {
         let p = ink
         func walk(_ e: XCUIElementSnapshot) {
             let f = e.frame
-            if e.elementType == .button, f.minY >= box.minY, f.maxY <= box.maxY, f.minX >= box.minX - 1, f.maxX <= box.maxX + 1, f.height > 40,
+            if e.elementType == .button, f.minY >= box.minY, f.maxY <= box.maxY, f.minX >= box.minX - 1, f.maxX <= box.maxX + 1, f.height > 34,
                e.identifier != "menu-articles", e.identifier != "menu-top" {
                 let x = p.left(CGRect(x: f.minX, y: f.minY + 6, width: f.width, height: 30)).map { Int(($0 - f.minX).rounded()) } ?? -1
                 out.append((f, Row(label: e.label, number: (e.value as? String) ?? "", height: Int(f.height.rounded()), x: x)))
@@ -274,7 +274,7 @@ final class SeamFixTests: XCTestCase {
         for (a, b) in zip(mine, theirs) { XCTAssertEqual(CGFloat(a.x), CGFloat(b.x), accuracy: 2, a.label) }
         if !isPad { for (a, b) in zip(mine, theirs) { XCTAssertEqual(Double(a.height), Double(b.height), accuracy: 1, a.label) } }
         // A chapter in the Menu's map opens its place.
-        app.buttons["Done"].firstMatch.tap()
+        app.buttons["Close search"].firstMatch.tap()
         sleep(2)
         menu()
         app.openMenuSiteMap()

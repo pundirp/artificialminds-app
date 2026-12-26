@@ -215,7 +215,7 @@ final class SearchGalleryFixTests: XCTestCase {
         let fields = app.textFields.matching(identifier: "search-field").allElementsBoundByIndex
         log("menu search: fields " + fields.map { "\($0.value ?? "-") hittable \($0.isHittable) \($0.frame)" }.joined(separator: " | "))
         XCTAssertTrue(fields.contains { $0.isHittable && $0.value as? String == "getting wet" })
-        app.buttons.matching(NSPredicate(format: "label == 'Done'")).allElementsBoundByIndex.last { $0.isHittable }?.tap()
+        app.buttons.matching(NSPredicate(format: "label == 'Close search'")).allElementsBoundByIndex.last { $0.isHittable }?.tap()
         let back = app.readerLogo
         XCTAssertTrue(back.wait(for: \.isHittable, toEqual: true, timeout: 10))
         app.readerSwipeBack()
@@ -246,13 +246,13 @@ final class SearchGalleryFixTests: XCTestCase {
         XCTAssertTrue(reach("Show 23 more").exists)
     }
 
-    /// Duet's item 14: "Done" stays in sight while the results scroll, and closes Search.
+    /// Duet's item 14: the way out (once "Done", now the cross) stays in sight while the results scroll, and closes Search.
     func testDoneStaysInSightInSearch() {
         launch()
         let field = openSearch()
         field.typeText("memory\n")
         sleep(2)
-        let done = app.buttons["Done"].firstMatch
+        let done = app.buttons["Close search"].firstMatch
         let was = done.frame
         for _ in 0..<4 { app.swipeUp(velocity: .slow) }
         sleep(1)

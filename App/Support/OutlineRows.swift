@@ -2,8 +2,8 @@ import SwiftUI
 import UIKit
 import AMCore
 
-/// The rows Search and an article's Contents share: one typeface, regular, in three sizes. The numbers stand in columns
-/// of their own, so every title starts on one line down the page.
+/// The rows of an article's Contents: one typeface, regular. The numbers stand in a column of their own, so every title
+/// starts on one line down the page. Search has rows of its own (SearchRows.swift).
 @MainActor
 enum OutlineType {
     /// An article 20 points, a section 17, a sentence and every label 15.
@@ -34,49 +34,14 @@ enum OutlineType {
 @MainActor
 struct OutlineEdges {
     var inline: Bool
-    var number, title, label, section, sentence, nested, nestedSentence: CGFloat
+    var section: CGFloat = 0, nested: CGFloat = 10
 
-    /// `flush`: Contents, which has no column of article numbers.
-    init(_ size: DynamicTypeSize, flush: Bool = false) {
+    init(_ size: DynamicTypeSize) {
         inline = size.isAccessibilitySize
-        if inline {
-            number = 0; title = 0
-            section = flush ? 0 : 10
-            label = section; sentence = section + 10; nested = section + 10; nestedSentence = section + 20
-            return
-        }
+        if inline { return }
         let traits = UITraitCollection(preferredContentSizeCategory: PlainSearchField.category(size))
         let s = max(1, UIFontMetrics(forTextStyle: .body).scaledValue(for: 100, compatibleWith: traits) / 100)
-        number = 28 * s; title = 38 * s
-        section = (flush ? 32 : 62) * s
-        label = section; sentence = section + 16 * s; nested = section + 30 * s; nestedSentence = section + 46 * s
-    }
-}
-
-/// An article: its number in the first column, its title beside it.
-struct OutlineArticleRow: View {
-    @Environment(\.dynamicTypeSize) private var size
-    var number: String
-    var title: String
-    var spans: [MatchSpan] = []
-
-    var body: some View {
-        let edges = OutlineEdges(size)
-        HStack(alignment: .firstTextBaseline, spacing: 0) {
-            if !edges.inline {
-                Text(number).monospacedDigit().lineLimit(1).fixedSize()
-                    .frame(width: edges.number, alignment: .trailing)
-                    .padding(.trailing, edges.title - edges.number)
-            }
-            MarkedText(title, spans, before: edges.inline ? number : "")
-                .lineSpacing(OutlineType.article.lineSpacing(size))
-                .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .font(OutlineType.article.font).foregroundStyle(Theme.ink)
-        .padding(.vertical, OutlineType.article.pad)
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(title)).accessibilityValue(Text(number))
+        section = 32 * s; nested = section + 30 * s
     }
 }
 
@@ -84,14 +49,12 @@ struct OutlineArticleRow: View {
 struct OutlineLabel: View {
     @Environment(\.dynamicTypeSize) private var size
     var text: String
-    var spans: [MatchSpan] = []
-    var flush = false
 
     var body: some View {
-        MarkedText(text, spans)
+        Text(text)
             .font(OutlineType.sentence.font).foregroundStyle(Theme.grey)
             .padding(.top, 19).padding(.bottom, 3)
-            .padding(.leading, OutlineEdges(size, flush: flush).label)
+            .padding(.leading, OutlineEdges(size).section)
             .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
@@ -101,14 +64,12 @@ struct OutlineSectionRow: View {
     @Environment(\.dynamicTypeSize) private var size
     var number: String
     var title: String
-    var spans: [MatchSpan] = []
     var nested = false
-    var flush = false
     /// The place being read: its number in black and a dot at the right.
     var current = false
 
     var body: some View {
-        let edges = OutlineEdges(size, flush: flush)
+        let edges = OutlineEdges(size)
         let type: OutlineType = nested ? .sentence : .section
         let start = nested ? edges.nested : edges.section
         HStack(alignment: .firstTextBaseline, spacing: 0) {
@@ -119,7 +80,7 @@ struct OutlineSectionRow: View {
                     .frame(width: start - 8, alignment: .trailing)
                     .padding(.trailing, 8)
             }
-            MarkedText(title, spans, before: edges.inline ? number : "", beforeColor: current ? Theme.ink : Theme.grey)
+            MarkedText(title, before: edges.inline ? number : "", beforeColor: current ? Theme.ink : Theme.grey)
                 .lineSpacing(type.lineSpacing(size))
                 .padding(.leading, edges.inline ? start : 0)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -133,61 +94,6 @@ struct OutlineSectionRow: View {
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(title)).accessibilityValue(Text(number))
-    }
-}
-
-/// A sentence that has the word.
-struct OutlineSentenceRow: View {
-    @Environment(\.dynamicTypeSize) private var size
-    var text: String
-    var spans: [MatchSpan]
-    var nested = false
-    /// Straight under its section: it stands close to it.
-    var close = false
-
-    var body: some View {
-        let edges = OutlineEdges(size)
-        MarkedText(text, spans)
-            .lineSpacing(OutlineType.sentence.lineSpacing(size))
-            .font(OutlineType.sentence.font).foregroundStyle(Theme.inkSoft)
-            .padding(.top, close ? 4 : OutlineType.sentence.pad)
-            .padding(.bottom, OutlineType.sentence.pad)
-            .padding(.leading, nested ? edges.nestedSentence : edges.sentence)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .contentShape(Rectangle())
-            .accessibilityLabel(Text(verbatim: text))
-    }
-}
-
-/// The whole site map in Search's rows, for a list that has no search of its own.
-struct SiteMapList: View {
-    @Environment(AppModel.self) private var model
-    /// The list's drags: a finger that scrolls it opens nothing.
-    var drag: DragGuard
-    var select: (URL) -> Void
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            ForEach(model.index.map { OutlineLayout.map(SiteOutline(index: $0)) } ?? []) { item in
-                switch item.kind {
-                case .rule: OutlineRule()
-                case .label: OutlineLabel(text: item.text)
-                default:
-                    Button { drag.tap { if let url = item.url { select(url) } } } label: {
-                        if item.kind == .article { OutlineArticleRow(number: item.number, title: item.text) }
-                        else { OutlineSectionRow(number: item.number, title: item.text, nested: item.nested) }
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-        }
-    }
-}
-
-/// The hair line between two articles.
-struct OutlineRule: View {
-    var body: some View {
-        Rectangle().fill(Theme.hair).frame(height: 1).padding(.top, 8).padding(.bottom, 7).accessibilityHidden(true)
     }
 }
 

@@ -331,7 +331,7 @@ final class HuntDeviceTests: XCTestCase {
             say("search: first result hittable \(row.exists && row.isHittable) after \(swipes) swipes, frame \(row.exists ? "\(row.frame)" : "-")")
             check(row.exists && row.isHittable, "Search: the first result can be reached with the keyboard away")
         }
-        let sDone = app.buttons["Done"].firstMatch
+        let sDone = app.buttons["Close search"].firstMatch
         check(sDone.exists && sDone.isHittable, "Search: Done is hittable with the keyboard up")
         if sDone.exists && sDone.isHittable { sDone.tap() } else { app.swipeDown(velocity: .fast) }
         sleep(2)
