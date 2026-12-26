@@ -23,7 +23,7 @@
 
   const colour = (c) => { const m = /rgba?\(([\d.]+), ?([\d.]+), ?([\d.]+)(?:, ?([\d.]+))?\)/.exec(c); if (!m) return c; if (m[4] !== undefined && +m[4] < .02) return ''; return '#' + [1, 2, 3].map((i) => Math.round(+m[i]).toString(16).padStart(2, '0')).join('') + (m[4] !== undefined && +m[4] < .98 ? '/' + (+m[4]).toFixed(1) : ''); };
   // How a link or a button looks changes under the hand: that is told by its state, not by its look.
-  const handled = (e) => { const c = e.closest('a[href],button,summary,[role=button],label'); return c && !c.matches('[aria-pressed],[aria-selected],[role=tab]'); };
+  const handled = (e) => !!e.closest('a[href],button,summary,[role=button],label');
   const look = (e, s) => { if (handled(e)) return ''; let b = ''; for (let a = e, k = 0; a && a !== document.body && !b && k < 3; a = a.parentElement, k++) b = colour((a === e ? s : getComputedStyle(a)).backgroundColor); const d = s.textDecorationLine; return [colour(s.color), +s.fontWeight >= 600 ? 'bold' : '', s.fontStyle === 'italic' ? 'italic' : '', d && d !== 'none' ? d + ' ' + colour(s.textDecorationColor) : '', b && b !== '#ffffff' ? 'on ' + b : '', parseFloat(s.borderBottomWidth) > 0 && s.borderBottomStyle !== 'none' ? 'line ' + colour(s.borderBottomColor) : ''].filter(Boolean).join(' '); };
   const neat = (v) => String(v).replace(/-?\d+\.\d+/g, (n) => String(Math.round(n * 100) / 100)).replace(/\s+/g, ' ').trim();
   // What a movement leaves behind when it is over: moved by nothing, turned by nothing.

@@ -25,7 +25,9 @@ that go, one on each line; leave the option out when none goes. Neither folder i
 
 After `PASS` or a read `READ`, put the line `Short test: read` into the commit message of the site.
 
-TIMES
+Measured on a machine with two cores: one essay takes 252 seconds, and 184 while the walk of the published page is still kept. A new menu on
+all 24 pages takes 356. A publish that changed the canon, the collection and the share card took 702. A Likely Story, the longest essay,
+takes about ten minutes.
 
 It runs every check of the files (seconds), and opens only the pages that are other than on the published site, whatever made them so: the
 page's own file, a style, a script, a picture. When a script changed the menu on every page, each page is looked at, and one is walked. The
