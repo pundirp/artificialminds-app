@@ -215,9 +215,9 @@ final class SearchTests: FingerCase {
         until("Clear brings the map back at its top") { firstArticle()?.label == names[0] && !app.staticTexts[Self.nothingFound].exists }
         XCTAssertFalse(buttons("Clear").firstMatch.exists, "there is nothing left to clear")
         let list = searchList, network = found("search-section", "Decipher a burnt scroll"), dozen = found("search-section", "The dozen networks")
-        bring(network, "one of the twelve networks", in: list)
-        bring(dozen, "the chapter of the networks", in: list)
-        XCTAssertEqual(titleStart(network.frame, numbered: true) - titleStart(dozen.frame, numbered: true), 30, accuracy: 3, "the networks stand one step in")
+        let inner = titleStart(bring(network, "one of the twelve networks", in: list), numbered: true)
+        let outer = titleStart(bring(dozen, "the chapter of the networks", in: list), numbered: true)
+        XCTAssertEqual(inner - outer, 30, accuracy: 3, "the networks stand one step in")
     }
 
     /// While a word is typed the same rows stay where they were and those without the word go. The word stands on a pale band in each
