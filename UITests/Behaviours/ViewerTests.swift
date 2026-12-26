@@ -37,7 +37,8 @@ final class ViewerTests: FingerCase {
 
     /// The widest picture, a square one, the tallest one, one with a long note and one with none have their middle on one line, halfway
     /// between the close button's bar and the title's row. Each has the whole width, or all the height that its own words leave. A
-    /// note opens under its picture and closes, and the picture stays where it is, to the point.
+    /// note opens under its picture and closes, and the picture stays where it is, to the point. The model's name on a picture is
+    /// tiny. A swipe with a note open brings the next picture on the same line, with its note closed, and nothing jumps.
     func testEveryPictureHasItsMiddleOnOneLine() {
         launch(.fresh, [Self.namedPictures])
         guard let _ = openAPicture() else { return }
@@ -48,6 +49,8 @@ final class ViewerTests: FingerCase {
             say("picture \(number): \(picture), the middle of its room \(middle), the whole width \(whole)")
             XCTAssertEqual(picture.midY, middle, accuracy: 1, "picture \(number) has its middle on the page's line")
             XCTAssertEqual(picture.midX, viewerMiddle, accuracy: 1, "picture \(number) stands in the middle from side to side")
+            // "Astra 6.3" stands on still water: 29 points of it at the size of 5.25, and 54 at 10.5.
+            if number == 44 { XCTAssertEqual(nameOn(picture), 29, accuracy: 4, "the name on the picture is half as large as it was") }
             guard any("viewer-about").exists else {
                 XCTAssertTrue(picture.width > whole - 1 || picture.height > row.minY - top - 40, "picture \(number), with no note, is as large as the page allows")
                 continue
@@ -64,6 +67,29 @@ final class ViewerTests: FingerCase {
             goes(any("viewer-note"), "the note, after a second tap on the i")
             XCTAssertEqual(shownPicture(), picture, "picture \(number) stays where it is when its note closes")
         }
+        goToPicture(1)
+        openTheNote()
+        let first = shownPicture(), row = inFront(buttons("More")).frame, bar = any("viewer-close").frame.maxY + 6
+        let film = watching(after: 1.5) { swipe(toNext: true, across: first) }
+        until("a swipe with the note open goes on to picture 2") { placeInCollection() == 2 }
+        let next = shownPicture(), over = CGRect(x: 0, y: bar, width: window.width, height: min(first.minY, next.minY) - bar - 2)
+        XCTAssertFalse(any("viewer-note").exists, "the note stays with its picture")
+        XCTAssertEqual(next.midY, first.midY, accuracy: 1, "the next picture has its middle on the same line")
+        XCTAssertEqual(inFront(buttons("More")).frame, row, "the title's row stays")
+        let dark = film.map { shot in look(over, in: shot).px.filter { $0 < 200 }.count }
+        say("a swipe with the note open: \(film.count) pictures of it, dark places over the pictures \(dark.max() ?? -1), from \(first) to \(next)")
+        XCTAssertGreaterThan(film.count, 3, "the swipe is on film")
+        XCTAssertEqual(dark.max(), 0, "nothing jumps into the empty room over the pictures")
+    }
+
+    /// How wide the model's name is on a picture whose lower right corner is of one shade, in points. It ends 12 points from the side.
+    private func nameOn(_ picture: CGRect) -> CGFloat {
+        let corner = CGRect(x: picture.maxX - 87, y: picture.maxY - 24, width: 76, height: 15), rows = lines(corner, to: 2)
+        let shades = rows.flatMap { $0 }.sorted(), ground = Int(shades[shades.count / 2])
+        let ink = rows.compactMap { row in row.enumerated().first { abs(Int($0.element) - ground) > 20 }?.offset }.min()
+        let wide = ink.map { corner.width - CGFloat($0) / 2 } ?? 0
+        say("the name on the picture is \(wide) points wide")
+        return wide
     }
 
     /// The same with the device on its side, where a phone has the note in a column beside the picture, at the usual text and the largest.
