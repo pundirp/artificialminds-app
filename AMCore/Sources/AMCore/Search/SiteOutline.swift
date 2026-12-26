@@ -134,6 +134,8 @@ public struct OutlineItem: Sendable, Equatable, Identifiable {
     public var number = ""
     public var text = ""
     public var spans: [MatchSpan] = []
+    /// One of article 11's twelve networks, or a sentence under one.
+    public var nested = false
     /// The first section of its group: no line parts it from what stands over it.
     public var first = false
     /// The line straight under an article's card.
