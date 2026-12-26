@@ -97,8 +97,11 @@ final class SettingsTests: FingerCase {
     /// The preview is a pink box of one height from margin to margin, and its words are as large as the page's will be.
     private func shows(_ percent: Int, _ text: String, file: StaticString = #filePath, line: UInt = #line) {
         let slider = sizeSlider, want = 0.24 * CGFloat(percent), box = slider.preview, when = "\(percent) percent at \(text)"
+        // The tops of the letters are read to half a point, and the system rounds its lines. Between two sizes lie 2.4 points, before the
+        // largest 3.6: what is allowed is less than half of that.
+        let slack: CGFloat = percent == 135 ? 1.7 : 1.1
         until("\(when): the lines of the preview stand \(want) points apart, they stand \(linePitch(of: slider) ?? -1) apart", within: 3, file: file, line: line) {
-            abs((linePitch(of: slider) ?? -9) - want) < 1.1
+            abs((linePitch(of: slider) ?? -9) - want) < slack
         }
         func pink(_ part: CGRect) -> Double { share(of: part) { r, g, b in abs(r - 253) < 3 && abs(g - 245) < 3 && abs(b - 243) < 3 } }
         let sides = box.insetBy(dx: 2, dy: 12), foot = box.insetBy(dx: 14, dy: 1).divided(atDistance: 2, from: .maxYEdge).slice
