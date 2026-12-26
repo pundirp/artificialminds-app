@@ -5,7 +5,7 @@
       "tests": [
         {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/SettingsTests/testALargerTextSizeMakesTheLinesOfTheOpenArticleGrow", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "settings-four-sizes",
-      "says": "Settings offers its four sizes at every system text size, and its sample grows with each.",
+      "says": "Settings offers its four sizes at every system text size, the chosen one alone has the dot, and its sample grows with each.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SettingsTests/testTheFourSizesAtEverySystemText", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "settings-back-to-its-row",
@@ -13,7 +13,7 @@
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SettingsTests/testBackFromAPageReturnsToItsRow", "places": ["iPhone SE", "iPad Pro 13-inch"], "pictures": false} ] },
     { "id": "settings-scroll-sets-nothing",
-      "says": "A finger that scrolls Settings sets and opens nothing, under a clean title with Done in reach.",
+      "says": "A finger that scrolls Settings sets and opens nothing, under a clean title with Close in reach.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SettingsTests/testAFingerThatScrollsSettingsSetsNothing", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "settings-keep-and-remove",

@@ -34,7 +34,8 @@ final class LargestTextTests: FingerCase {
     }
 
     /// The same for what opens over a tab: an open card, the Gallery's heading, Search with the keyboard up, where the field stops growing and
-    /// the first result stands over the keys, its results, Contents, and the share panel, whose last row is reached.
+    /// the first result stands over the keys, its results, whose words are whole, Contents, and the share panel, whose last row is reached.
+    /// "Link copied" there has room of its own.
     func testWhatOpensOverATabFitsAtTheLargestText() {
         launch(textSize: "AccessibilityXXXL")
         let read = openCard(.searchMe), date = any("open-card-date")
@@ -57,6 +58,10 @@ final class LargestTextTests: FingerCase {
         pressSearchKey()
         goes(keys, "the keyboard")
         check("Search")
+        searchAgain(for: "memory")
+        pressSearchKey()
+        goes(keys, "the keyboard")
+        resultsAreWhole()
         closeSearch()
 
         openEssay(.likelyStory)
@@ -70,6 +75,39 @@ final class LargestTextTests: FingerCase {
         XCTAssertTrue(isInReach(any("share-close")), "Close in the share panel is in reach")
         bring(last, "the panel's last row", in: panel.frame.intersection(window))
         check("the share panel")
+
+        let copy = app.buttons["Copy link"].firstMatch, said = app.staticTexts["Link copied"].firstMatch
+        let row = bring(copy, "Copy link", in: panel.frame.intersection(window))     // after the tap the button's frame takes in the words beside it
+        tap(copy, "Copy link")
+        XCTAssertTrue(said.waitForExistence(timeout: 2), "the row says 'Link copied' after a tap")
+        let words = said.frame, next = app.buttons["Email"].firstMatch.frame         // read at once: it goes after four seconds
+        say("Link copied \(words), Copy link \(row), the next row \(next)")
+        XCTAssertLessThan(words.intersection(row).height, 1, "Link copied lies over Copy link")
+        XCTAssertLessThan(words.intersection(next).height, 1, "Link copied lies over the row under it")
+        XCTAssertTrue(window.insetBy(dx: 15, dy: 0).contains(words), "Link copied is whole on the screen")
+    }
+
+    /// Every word of the first results is as wide as its row at most, and each row is as high as all its lines.
+    private func resultsAreWhole() {
+        func large(_ size: CGFloat, _ style: UIFont.TextStyle) -> UIFont {
+            UIFontMetrics(forTextStyle: style).scaledFont(for: UIFont(name: "Iowan Old Style", size: size) ?? .systemFont(ofSize: size),
+                                                          compatibleWith: UITraitCollection(preferredContentSizeCategory: .accessibilityExtraExtraExtraLarge))
+        }
+        var seen = Set<String>()
+        let end = Date().addingTimeInterval(40)
+        while Date() < end, seen.count < 7 {
+            settledLook(window, most: 2)
+            for e in everything() where ["search-group", "search-section", "search-row"].contains(e.id) && seen.insert(e.id + e.label).inserted {
+                let card = e.id == "search-group", font = card || e.id == "search-row" ? large(15, .subheadline) : large(17, .body), room = e.frame.width - (card ? 16 : 0)
+                let widest = e.label.split(separator: " ").map { ($0 as NSString).size(withAttributes: [.font: font]).width }.max() ?? 0
+                let high = (e.label as NSString).boundingRect(with: CGSize(width: room, height: 9_000), options: .usesLineFragmentOrigin, attributes: [.font: font], context: nil).height
+                XCTAssertLessThanOrEqual(widest, room, "a word of '\(e.label.prefix(40))' is wider than its row")
+                // A card has its drawing over the words: 54 points, 8 under it and 8 at the edges.
+                XCTAssertGreaterThanOrEqual(e.frame.height, high + (card ? 78 : 0), "'\(e.label.prefix(40))' has no room for all its lines")
+            }
+            drag(-0.6 * searchList.height, in: searchList)
+        }
+        XCTAssertGreaterThanOrEqual(seen.count, 7, "enough results")
     }
 
     /// At no text size is a title on Home broken inside a word: the app says what the longest word of each needs and what it has. Nor is the longest one
@@ -101,10 +139,10 @@ final class LargestTextTests: FingerCase {
         launch(textSize: "XXXL")
         openMenu()
         // The room for the words is the card's width less its margins and the number.
-        let traits = UITraitCollection(preferredContentSizeCategory: .extraExtraExtraLarge), rem: CGFloat = isPad ? 17.5 : 17
-        let scale = UIFontMetrics(forTextStyle: .body).scaledValue(for: 100, compatibleWith: traits) / 100, font = UIFont(name: "Iowan Old Style", size: rem * 0.82 * scale) ?? .systemFont(ofSize: rem * scale)
-        let word = ("Transformer" as NSString).size(withAttributes: [.font: font]).width, card = app.buttons["tile-1"].firstMatch.frame.width
-        XCTAssertGreaterThan(card - (isPad ? 14 : 10) - rem * (isPad ? 1.55 : 1.4) * scale, word, "the longest word of a title fits in the Menu's card")
+        let size = UIFontMetrics(forTextStyle: .subheadline).scaledValue(for: 15, compatibleWith: UITraitCollection(preferredContentSizeCategory: .extraExtraExtraLarge))
+        let font = UIFont(name: "Iowan Old Style", size: size) ?? .systemFont(ofSize: size)
+        func wide(_ s: String) -> CGFloat { (s as NSString).size(withAttributes: [.font: font]).width }
+        XCTAssertGreaterThan(app.buttons["tile-1"].firstMatch.frame.width - 16 - wide("12") - 7, wide("Transformer"), "the longest word of a title fits in the Menu's card")
     }
 
     /// On an iPad the four tabs stay in the bar at every text size, while the screens keep the reader's size.

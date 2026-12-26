@@ -13,8 +13,8 @@ final class SettingsTests: FingerCase {
         XCTAssertEqual(grown, 1.35, accuracy: 0.05, "the lines are 35 percent wider at 135 percent")
     }
 
-    /// Settings offers its four sizes at the largest system text and the smallest, its sample grows with each, and the page is set in the
-    /// size chosen. A size that an old version kept past the end of the range reads as the largest.
+    /// Settings offers its four sizes at the largest system text and the smallest, its sample grows with each, the chosen one alone has the
+    /// dot at its end, and the page is set in the size chosen. A size that an old version kept past the end of the range reads as the largest.
     func testTheFourSizesAtEverySystemText() {
         for (text, step) in [("AccessibilityXXXL", 2.0), ("XS", 1.0)] {
             launch(textSize: text, step: step)
@@ -30,6 +30,10 @@ final class SettingsTests: FingerCase {
             for percent in [100, 110, 120, 135] {
                 choose(percent)
                 heights.append(sample.frame.height)
+                for other in [100, 110, 120, 135] where text == "XS" {
+                    let end = bring(size(other), "\(other) percent", in: list).divided(atDistance: 18, from: .maxXEdge).slice.insetBy(dx: 2, dy: 12)
+                    XCTAssertEqual(share(of: end) { r, _, _ in r < 60 } > 0.05, other == percent, "\(percent) is chosen: the dot of \(other)")
+                }
             }
             say("\(text): the sample is \(heights) high")
             XCTAssertEqual(heights, heights.sorted(), "\(text): no size makes the sample smaller")
@@ -71,30 +75,30 @@ final class SettingsTests: FingerCase {
     private func isPageUp(_ name: String) -> Bool { isInReach(app.readerLogo) && !app.webViews.buttons["Begin"].firstMatch.exists }
 
     /// A finger that scrolls Settings sets nothing and opens nothing, wherever it goes down and however long it rests. The list goes
-    /// under a clean title, Done stays in its place, and at the largest text the list has most of the screen.
+    /// under a clean title, Close stays in its place, and at the largest text the list has most of the screen.
     func testAFingerThatScrollsSettingsSetsNothing() {
         launch()
         let list = openSettings(), hundred = app.buttons["size-100"].firstMatch, largest = app.buttons["size-135"].firstMatch, about = buttons("About Artificial Minds").firstMatch
-        let done = inFront(buttons("Done")), title = any("settings-title"), stood = done.frame, sample = any("size-sample")
+        let done = inFront(buttons("Close")), title = any("settings-title"), stood = done.frame, sample = any("size-sample")
         for (rest, start) in [(0.1, largest), (0.4, largest), (0.8, largest), (0.1, about), (0.8, about)] {
             let f = bring(start, "where the finger goes down", in: list), up = f.midY > list.midY
             drag((up ? -0.3 : 0.25) * list.height, in: list, from: CGPoint(x: f.midX, y: f.midY), rest: rest, speed: 400)
             XCTAssertFalse(app.readerLogo.exists, "a finger that rested \(rest) seconds and scrolled opened a page")
-            XCTAssertTrue(title.exists && done.frame == stood, "Done and the title stay where they are")
+            XCTAssertTrue(title.exists && done.frame == stood, "Close and the title stay where they are")
         }
         bring(hundred, "100 percent", in: list)
         XCTAssertTrue(hundred.isSelected && !largest.isSelected, "a finger that scrolled over the sizes chose none")
 
-        // The sample's words pass under the title's bar, from their own left edge to the title.
+        // The sample's words pass under the title's bar, which is paper alone from the title to the way out.
         let s = bring(sample, "the sample", in: list)
         drag(-(s.midY - stood.midY), in: list, from: CGPoint(x: s.midX, y: s.maxY - 4), speed: 300, hold: 0.5)
         let now = atRest(sample), t = title.frame
         say("the sample went from \(s) to \(now), the title at \(t)")
         XCTAssertLessThan(now.minY, stood.maxY, "the sample has gone under the title")
-        let gap = stood.height / 8, bar = CGRect(x: now.minX, y: stood.minY + gap, width: t.minX - now.minX - gap, height: stood.height - gap - gap)
+        let gap = stood.height / 8, bar = CGRect(x: t.maxX + gap, y: stood.minY + gap, width: stood.minX - t.maxX - gap - gap, height: stood.height - gap - gap)
         XCTAssertLessThan(look(bar).ink, Self.blankInk, "nothing shows through behind the title")
-        tap(done, "Done")
-        goes(title, "Settings, after Done")
+        tap(done, "Close")
+        goes(title, "Settings, after Close")
 
         launch(textSize: "AccessibilityXXXL")
         XCTAssertGreaterThan(openSettings().height, window.height * (isPad ? 0.6 : 0.7), "at the largest text the list has most of the height")

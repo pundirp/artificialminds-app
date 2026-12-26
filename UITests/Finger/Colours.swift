@@ -36,6 +36,11 @@ extension FingerCase {
         app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: p.x, dy: p.y)).press(forDuration: 1.2)
     }
 
+    /// The share of a strip that has the sheets' hair line: the warm one of the cards and the fields, or the grey one between two rows.
+    func hairLine(in strip: CGRect, warm: Bool = true) -> Double {
+        share(of: strip) { r, g, b in abs(r - 217) < 8 && abs(g - (warm ? 208 : 217)) < 8 && abs(b - (warm ? 204 : 217)) < 8 }
+    }
+
     /// The share of a part of the screen, as it is now, with a colour that `holds` says yes to (red, green, blue, 0 to 255).
     func share(of part: CGRect, _ holds: (Int, Int, Int) -> Bool) -> Double { share(of: part, in: XCUIScreen.main.screenshot().image, holds) }
 

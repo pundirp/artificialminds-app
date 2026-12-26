@@ -6,7 +6,7 @@
         {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/LargestTextTests/testNothingIsWiderThanTheScreen", "places": ["iPhone SE", "iPad Pro 13-inch"]},
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/LargestTextTests/testNothingIsWiderThanTheScreen", "places": ["iPhone Duo folded", "iPad mini"]} ] },
     { "id": "largest-text-fits-over-a-tab",
-      "says": "The same holds for an open card, Search with the keyboard up, Contents and the share panel.",
+      "says": "The same holds for an open card, Search with the keyboard up, its results, Contents, and the share panel with \"Link copied\" in it.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/LargestTextTests/testWhatOpensOverATabFitsAtTheLargestText", "places": ["iPhone SE", "iPad Pro 13-inch"], "pictures": false} ] },
     { "id": "menu-largest-text",
@@ -24,5 +24,10 @@
     { "id": "sheets-fill-after-a-turn",
       "says": "After typing and a turn, Search and the Menu fill their sheets to the foot.",
       "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn", "places": ["iPad Pro 13-inch"]} ] }
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn", "places": ["iPad Pro 13-inch"]} ] },
+    { "id": "sheets-share-edges",
+      "says": "The header, the close button, the margins, a row, its words and a card stand alike in the Menu, Contents, Search, Share and Settings.",
+      "tests": [
+        {"level": "quick", "kind": "check", "test": "Tests/sheets/check_sheets.py"},
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SheetsTests/testTheFiveSheetsShareTheirEdges", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] }
   ] }

@@ -237,8 +237,8 @@ extension FingerCase {
     var settingsList: CGRect { listAround(app.scrollViews.containing(.staticText, identifier: "size-sample")) }
 
     func closeSettings(file: StaticString = #filePath, line: UInt = #line) {
-        tap(inFront(buttons("Done")), "Done in Settings", file: file, line: line)
-        goes(any("settings-title"), "Settings, after Done", file: file, line: line)
+        tap(inFront(buttons("Close")), "Close in Settings", file: file, line: line)
+        goes(any("settings-title"), "Settings, after Close", file: file, line: line)
     }
 
     /// Chooses a text size in Settings, from wherever the reader is, and goes back there.
@@ -320,8 +320,8 @@ extension FingerCase {
     static let nothingFound = "Nothing on Artificial Minds has this word."
 
     func closeSearch(file: StaticString = #filePath, line: UInt = #line) {
-        tap(inFront(buttons("Done")), "Done in Search", file: file, line: line)
-        goes(app.textFields["search-field"].firstMatch, "Search, after Done", file: file, line: line)
+        tap(inFront(buttons("Close")), "Close in Search", file: file, line: line)
+        goes(app.textFields["search-field"].firstMatch, "Search, after Close", file: file, line: line)
     }
 
     /// Opens the first picture of the collection that stands in sight, or the first after so many flicks: its tile, and its own frame

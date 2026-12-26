@@ -67,7 +67,7 @@ public enum Words {
 
     // Settings, Keep for offline (round 7).
     public static let keepForOffline = "Keep for offline"
-    public static let keepGallery = "The gallery's pictures"
+    public static let keepGallery = "The gallery\u{2019}s pictures"
     public static let keep = "Keep"
     public static let stop = "Stop"
     public static let remove = "Remove"

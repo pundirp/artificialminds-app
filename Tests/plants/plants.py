@@ -85,6 +85,10 @@ plant('search-forgets-stems', 'unit-search', 'Search finds only the exact word',
       ('AMCore/Sources/AMCore/Search/SearchEngine.swift', 'for y in stemOf[x].flatMap({ group[$0] }) ?? [] { add(y, wt) }', 'for y in [x] { add(y, wt) }'),
       says='failed', needs='swift')
 
+plant('sheet-with-a-title-of-its-own', 'sheets-shared-parts', 'Contents draws its title in a size of its own again',
+      ('App/Reader/ContentsSheet.swift', 'SheetTitle(text: Words.contents, id: "contents-heading")', 'Text(Words.contents).font(Theme.serif(17)).accessibilityIdentifier("contents-heading")'),
+      says='sets a font by itself|no SheetTitle')
+
 # ---------------------------------------------------------------- the gate, on the Mac
 
 plant('home-words-dead', 'HomeTests/testACardOpensAndItsWordsOpenTheEssay', "A tap on the open card's words does nothing",
@@ -144,9 +148,8 @@ plant('titles-do-not-wrap', 'LargestTextTests/testNothingIsWiderThanTheScreen', 
       says='off the side')
 # The finger library's own proof: `bring` sees a bar's plain ground, which has no name, over a thing it is about to tap.
 plant('menu-first-row-under-a-plain-strip', 'HomeTests/testTheLogoGoesHomeFromTheSecondArticleWithEveryCardClosed', "A bar's plain ground, without a word, lies over the edge of the Menu's first row",
-      ('App/Shell/ReadingMenu.swift', 'all: $all, select: select)\n', 'all: $all, select: select)\n                            .padding(.top, TestSwitch.plant != "menu-first-row-under-a-plain-strip" ? 0 : 8)\n'),
-      ('App/Shell/ReadingMenu.swift', '                        actions(rem)\n                        Text(Words.articles)', '                        if TestSwitch.plant != "menu-first-row-under-a-plain-strip" { actions(rem) }\n                        if TestSwitch.plant != "menu-first-row-under-a-plain-strip" { Text(Words.articles)'),
-      ('App/Shell/ReadingMenu.swift', '.padding(.top, 1.1 * rem).padding(.bottom, 0.55 * rem)\n', '.padding(.top, 1.1 * rem).padding(.bottom, 0.55 * rem) }\n'),
+      ('App/Shell/ReadingMenu.swift', '                        actions\n                        SheetHeading(text: Words.articles)', '                        if TestSwitch.plant != "menu-first-row-under-a-plain-strip" { actions }\n                        if TestSwitch.plant != "menu-first-row-under-a-plain-strip" { SheetHeading(text: Words.articles)'),
+      ('App/Shell/ReadingMenu.swift', '.accessibilityIdentifier("menu-heading")\n', '.accessibilityIdentifier("menu-heading") }\n'),
       ('App/Shell/ReadingMenu.swift', '            }.scrollDismissesKeyboard(.interactively)\n', '            }.scrollDismissesKeyboard(.interactively)\n                .overlay(alignment: .top) { if TestSwitch.plant == "menu-first-row-under-a-plain-strip" { Theme.paper.frame(height: 40).allowsHitTesting(false).accessibilityHidden(true) } }\n'),
       says='something without a name: .* stand still', on=('ipad',))
 plant('half-an-avif-passes', 'apple-pictures', 'A picture that came in half is taken for whole',

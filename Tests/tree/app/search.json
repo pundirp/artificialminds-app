@@ -1,7 +1,7 @@
 { "product": "app", "area": "Search", "order": 9,
   "behaviours": [
     { "id": "search-result-and-back",
-      "says": "A search result opens at its own line, and a swipe back returns to the same results.",
+      "says": "Results stand under their article's card with its number and picture, the typed word in ink; one opens at its own line, and a swipe back returns to the same results.",
       "tests": [
         {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testAResultOpensAtItsLineAndComesBackToTheResults", "places": ["iPhone SE", "iPad Pro 13-inch"]},
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testAResultOpensAtItsLineAndComesBackToTheResults", "places": ["iPhone Duo folded"]} ] },
@@ -18,11 +18,11 @@
       "tests": [
         {"level": "quick", "kind": "check", "test": "tools/test-experiment-landing.js"} ] },
     { "id": "search-whole-map",
-      "says": "Before a word is typed Search shows the whole site map, and Clear or a word nobody wrote brings it back.",
+      "says": "Before a word is typed Search shows the whole site map in cards and named groups, and Clear or a word nobody wrote brings it back.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testTheWholeSiteMapBeforeTyping", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "search-typing-shrinks-the-map",
-      "says": "Typing shrinks the same rows, and the word stands on a pale band.",
+      "says": "Typing shrinks the same rows, which stay in the order of the site.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testTypingShrinksTheSameRows", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "search-new-word-from-the-top",
@@ -34,7 +34,7 @@
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testReopeningPreservesSubmittedAndUnsubmittedSearches", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "search-scroll-opens-nothing",
-      "says": "A finger that scrolls the results opens nothing, and Done and the field stay in reach.",
+      "says": "The last result comes over the keyboard, a finger that scrolls the results opens nothing, and Close and the field stay in reach.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testScrollingTheResultsOpensNothing", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "search-two-deep",

@@ -1,12 +1,13 @@
 import XCTest
 
 final class SearchTests: FingerCase {
-    /// A word is typed, a result opens the article with the result's own line on the screen, and a swipe back returns to
-    /// the same results.
+    /// A word is typed and the results stand under their articles, a result opens the article with the result's own line on
+    /// the screen, and a swipe back returns to the same results.
     func testAResultOpensAtItsLineAndComesBackToTheResults() {
         launch()
         let field = searchInFull(for: "watermark"), row = found("search-row"), rows = app.buttons.matching(identifier: "search-row")
         appears(row, "a result for 'watermark'")
+        standsUnderItsArticle(row, "watermark")
         let list = searchList
         bring(row, "the first result", in: list)
         let result = row.label, stood = atRest(row), count = rows.count
@@ -22,6 +23,28 @@ final class SearchTests: FingerCase {
         appears(row, "the results, after a swipe back")
         XCTAssertEqual(row.label, result, "the first result is the same")
         XCTAssertEqual(atRest(row).minY, stood.minY, accuracy: 2, "and stands where it stood")
+    }
+
+    /// From the top down: how many results there are, the article's card with its picture and its number, a chapter with its number, and
+    /// the sentence in grey with the typed word in ink.
+    private func standsUnderItsArticle(_ row: XCUIElement, _ word: String) {
+        let field = app.textFields["search-field"].firstMatch, card = found("search-group"), chapter = found("search-section")
+        let total = app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "^[0-9,]+ results?$")).firstMatch
+        appears(total, "the count of all results")
+        let c = atRest(card)
+        XCTAssertGreaterThanOrEqual(total.frame.minY, field.frame.maxY, "the count stands under the field")
+        XCTAssertGreaterThan(c.minY, total.frame.maxY - 1, "the first article stands under the count")
+        XCTAssertNotNil(Int(card.value as? String ?? ""), "the card has the article's number and nothing else: '\(card.value ?? "")'")
+        let pink = share(of: c.insetBy(dx: 9, dy: 9).divided(atDistance: 70, from: .minXEdge).slice) { r, g, b in r > 249 && (241...249).contains(g) && (239...247).contains(b) }
+        XCTAssertGreaterThan(pink, 0.2, "the card has its picture on the pale pink ground")
+        XCTAssertNotEqual(chapter.value as? String ?? "", "", "the chapter '\(chapter.label)' has its number")
+        XCTAssertGreaterThan(chapter.frame.midY, c.maxY, "and stands under the card")
+        // Grey letters are 102 at their darkest.
+        let f = bring(row, "the first sentence", in: searchList), ink = share(of: f) { r, _, _ in r < 80 }, all = share(of: f) { r, _, _ in r < 170 }
+        say("the count '\(total.label)', the card at \(c), the chapter '\(chapter.value ?? "")', ink \(ink) of \(all)")
+        XCTAssertTrue(row.label.localizedCaseInsensitiveContains(word))
+        XCTAssertGreaterThan(ink, 0.002, "the typed word stands in ink")
+        XCTAssertLessThan(ink, all * 0.6, "and the rest of the sentence in grey")
     }
 
     /// Duet's third walk, N1: a result was looked at for two seconds, and the same article, opened from the list later, came
@@ -65,8 +88,7 @@ final class SearchTests: FingerCase {
         let list = app.scrollViews.containing(.button, identifier: "search-group").firstMatch
         for (words, side) in [("", UIDeviceOrientation.landscapeLeft), ("o", .portrait), ("r", .landscapeRight)] {
             if !words.isEmpty { typeWords(words, into: field, "the search field") }
-            tap(inFront(buttons("Done")), "Done in Search")
-            goes(field, "Search, after Done")
+            closeSearch()
             turn(side)
             openMenu()
             reachesItsFoot(app.scrollViews.containing(.button, identifier: "tile-1").firstMatch, "the Menu, turned to \(side.rawValue)")
@@ -170,17 +192,21 @@ final class SearchTests: FingerCase {
         return everything().filter { $0.id == "search-group" && part.contains($0.frame) }.min { $0.frame.minY < $1.frame.minY }
     }
 
-    /// Before a word is typed Search shows the whole site map: every article with its number, each row a finger's size, the numbers and the
-    /// titles on one line. A word that nobody wrote shows the map too, and its pieces open. Clear brings it back.
+    /// Before a word is typed Search shows the whole site map: every article's card with its number, then its groups by name, each row a
+    /// finger's size and the titles on one line. A word that nobody wrote shows the map too, and its pieces open. Clear brings it back.
     func testTheWholeSiteMapBeforeTyping() {
         launch()
         tap(inFront(buttons("Search")), "the Search button")
         appears(found("search-group"), "the site map in Search")
         let names = ["Still Point Gallery"] + Essay.all.map(\.title) + ["About Artificial Minds", "Privacy Policy"]
-        var seen: [String] = [], starts: [CGFloat] = [], small: [String] = [], sections = 0
+        var seen: [String] = [], starts: [[CGFloat]] = [[], []], small: [String] = [], sections = 0
         let end = Date().addingTimeInterval(80), last = found("search-group", "Privacy Policy")
         var measured: Set<String> = []
         settledLook(window, most: 3)         // the sheet has come up
+        let gallery = found("search-group"), group = app.staticTexts["Pages"].firstMatch
+        XCTAssertEqual(gallery.value as? String, "1", "the first article's number")
+        XCTAssertTrue(group.exists && group.frame.minY >= gallery.frame.maxY && group.frame.maxY <= found("search-section").frame.midY, "the first group's name stands between the card and its rows")
+        XCTAssertFalse(found("search-row").exists, "there is no sentence")
         while !seen.contains("Privacy Policy"), Date() < end {
             let part = searchList
             // A row counts when the list has made it. It is measured when it stands whole in sight.
@@ -189,7 +215,8 @@ final class SearchTests: FingerCase {
                 guard part.contains(r.frame), measured.insert(r.id + r.label).inserted else { continue }
                 if r.frame.height < 43.5 { small.append(r.label) }
                 if r.id == "search-section" { sections += 1 }
-                if r.id == "search-group", !names.suffix(2).contains(r.label) { starts.append(titleStart(r.frame, numbered: true)) }
+                // A title stands close after its number, so those of 1 to 9 share a line, and those of 10 to 12 another.
+                if r.id == "search-group", let n = names.firstIndex(where: { r.label.hasPrefix($0) }), n < 12 { starts[n < 9 ? 0 : 1].append(titleStart(r.frame, numbered: true, card: true)) }
             }
             drag(-0.6 * part.height, in: part, speed: 400, hold: 0.5)       // slow, or rows glide past unseen
         }
@@ -198,11 +225,14 @@ final class SearchTests: FingerCase {
         for (a, b) in zip(seen, names) { XCTAssertTrue(a.hasPrefix(b), "'\(a)' stands where '\(b)' belongs") }
         XCTAssertEqual(small, [], "rows too low for a finger")
         XCTAssertGreaterThan(sections, 40, "the articles' parts are on the map")
-        XCTAssertLessThan((starts.max() ?? 99) - (starts.min() ?? 0), 3, "the titles start on one line: \(starts)")
+        for some in starts { XCTAssertLessThan((some.max() ?? 99) - (some.min() ?? 0), 3, "the titles start on one line: \(starts)") }
 
         let field = app.textFields["search-field"].firstMatch
         typeWords("zebra", into: field, "the search field")
-        appears(app.staticTexts[Self.nothingFound].firstMatch, "the line that nobody wrote this word")
+        let none = app.staticTexts[Self.nothingFound].firstMatch
+        appears(none, "the line that nobody wrote this word")
+        XCTAssertGreaterThan(none.frame.minY, field.frame.maxY, "it stands under the field")
+        XCTAssertGreaterThan(share(of: none.frame) { r, _, _ in r < 80 }, 0.01, "it stands in ink")
         XCTAssertFalse(found("search-row").exists, "there is no result")
         XCTAssertEqual(firstArticle()?.label, names[0], "the map starts at its top")
         pressSearchKey()
@@ -215,27 +245,28 @@ final class SearchTests: FingerCase {
         until("Clear brings the map back at its top") { firstArticle()?.label == names[0] && !app.staticTexts[Self.nothingFound].exists }
         XCTAssertFalse(buttons("Clear").firstMatch.exists, "there is nothing left to clear")
         let list = searchList, network = found("search-section", "Decipher a burnt scroll"), dozen = found("search-section", "The dozen networks")
-        let inner = titleStart(bring(network, "one of the twelve networks", in: list), numbered: true)
-        let outer = titleStart(bring(dozen, "the chapter of the networks", in: list), numbered: true)
-        XCTAssertEqual(inner - outer, 30, accuracy: 3, "the networks stand one step in")
+        func ruled(_ f: CGRect) -> Double { hairLine(in: f.insetBy(dx: 0, dy: -1).divided(atDistance: 3, from: .minYEdge).slice, warm: false) }
+        // The networks belong to the chapter over them, so no line cuts them off from it.
+        let outer = bring(dozen, "the chapter of the networks", in: list), start = titleStart(outer, numbered: true)
+        XCTAssertGreaterThan(ruled(outer), 0.2, "a hair line stands over the chapter of the networks")
+        let inner = bring(network, "one of the twelve networks", in: list)
+        XCTAssertLessThan(ruled(inner), 0.02, "none stands over a network")
+        XCTAssertEqual(titleStart(inner, numbered: true), start, accuracy: 3, "the words of all rows start on one line")
     }
 
-    /// While a word is typed the same rows stay where they were and those without the word go. The word stands on a pale band in each
-    /// sentence, and the articles keep their order. Words of the website's own buttons are found nowhere.
+    /// While a word is typed the same rows stay where they were and those without the word go. The articles keep their order. Words of the website's own buttons are found nowhere.
     func testTypingShrinksTheSameRows() {
         launch()
         tap(inFront(buttons("Search")), "the Search button")
         let essay = found("search-group", Essay.searchMe.title), field = app.textFields["search-field"].firstMatch
         bring(essay, "article 2 on the map", in: searchList)
-        let before = titleStart(atRest(essay), numbered: true)
+        let before = titleStart(atRest(essay), numbered: true, card: true)
         typeWords("memory", into: field, "the search field")
         appears(app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "^[0-9,]+ results$")).firstMatch, "the count of the results")
         XCTAssertEqual(firstArticle()?.label, essay.label, "the list starts at the first article that has the word")
-        XCTAssertEqual(titleStart(atRest(essay), numbered: true), before, accuracy: 0.6, "the row stands on the edge it had on the map")
+        XCTAssertEqual(titleStart(atRest(essay), numbered: true, card: true), before, accuracy: 0.6, "the row stands on the edge it had on the map")
         let line = found("search-row")
         XCTAssertTrue(line.label.lowercased().contains("memory"), "a sentence with the word: \(line.label)")
-        let band = share(of: atRest(line)) { r, g, b in r > 235 && (15..<40).contains(r - g) && abs(g - b) < 8 }
-        XCTAssertGreaterThan(band * line.frame.width * line.frame.height, 150, "the word stands on a pale band")
         pressSearchKey()
         var seen: [String] = []
         let end = Date().addingTimeInterval(45)
@@ -317,18 +348,34 @@ final class SearchTests: FingerCase {
         XCTAssertEqual(reopened(), typed, "searched for, closed and opened: the same count")
     }
 
-    /// A finger that scrolls the results opens nothing, however long it rested and however fast it goes. Done stays in its place, and a tap
+    /// With the keyboard up the list scrolls until its last result stands over the keys, also a list that would fit on a screen without them.
+    /// A finger that scrolls the results opens nothing, however long it rested and however fast it goes. Close stays in its place, and a tap
     /// on the field brings the keyboard back at the top of the list and further down.
     func testScrollingTheResultsOpensNothing() {
         launch()
-        let field = searchInFull(for: "protein"), done = inFront(buttons("Done")), stood = done.frame
+        let field = search(for: isPad ? "signals" : "lobster")
+        appears(found("search-row"), "results")
+        sleep(1)                             // the fuller search, once typing has stopped
+        var last = ""
+        let end = Date().addingTimeInterval(60)
+        while Date() < end, let low = everything().filter({ ["search-row", "search-section", "search-more"].contains($0.id) }).max(by: { $0.frame.minY < $1.frame.minY }), low.label != last {
+            last = low.label
+            bring(app.buttons.matching(NSPredicate(format: "identifier == %@ AND label == %@", low.id, low.label)).firstMatch, "the lowest result, over the keyboard", in: searchList)
+        }
+        XCTAssertNotEqual(last, "", "there was a last result")
+        XCTAssertTrue(app.keyboards.firstMatch.exists, "the keyboard is still up")
+
+        searchAgain(for: "protein")
+        pressSearchKey()
+        goes(app.keyboards.firstMatch, "the keyboard, after its Search key")
+        let done = inFront(buttons("Close")), stood = done.frame
         for (rest, speed) in [(0.1, 400), (0.1, 1600), (0.4, 400), (0.02, 400)] as [(Double, CGFloat)] {
             for _ in ["down", "on"] {
                 drag(-0.55 * searchList.height, in: searchList, rest: rest, speed: speed)
                 sleep(1)
                 XCTAssertFalse(app.readerLogo.exists, "a finger that rested \(rest) seconds and scrolled at \(speed) opened a page")
             }
-            XCTAssertEqual(done.frame, stood, "Done stays where it is")
+            XCTAssertEqual(done.frame, stood, "Close stays where it is")
             tap(field, "the search field")
             appears(app.keyboards.firstMatch, "the keyboard, after a tap on the field over a scrolled list")
             pressSearchKey()
@@ -339,7 +386,7 @@ final class SearchTests: FingerCase {
         articleShown("the article of a result, by a tap after all the scrolling")
     }
 
-    /// The Menu's search over an article that was opened from Search shows its own results. Done leaves the article, and one step back the first
+    /// The Menu's search over an article that was opened from Search shows its own results. Close leaves the article, and one step back the first
     /// search is as it was. From Home the Menu's search does the same.
     func testTheMenusSearchLeavesTheFirstSearchAsItWas() {
         launch()
@@ -359,7 +406,7 @@ final class SearchTests: FingerCase {
         follow(article, "an article among the results")
         pageShown(.folding)
         XCTAssertEqual(fromTheMenu("octopus"), alone, "the Menu's search finds the same from Home and over an article")
-        tap(inFront(buttons("Done")), "Done in the Menu's search")
+        tap(inFront(buttons("Close")), "Close in the Menu's search")
         until("the article is in front again") { isInReach(app.readerLogo) }
         goBack()
         until("the first search is back") { isInReach(field) }

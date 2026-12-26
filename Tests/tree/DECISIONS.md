@@ -3,7 +3,17 @@
 One line for each decision: date | who asked | behaviour | COVERED, EXTEND, NEW, OUT or WAITING | why.
 A change of the gate has the word "gate". A higher budget has "budget" and "owner approved".
 
-2026-12-26 | main at 10ae5ad3 | changed-page-keeps-place | WAITING | it came into main's gate after the list of 20 was fixed. Here its screen test stands in the full run and its page check in the quick check; the steward rules on the gate
+2026-12-26 | main at 43bc42c3 | sheets-share-edges | NEW | no behaviour said that the five sheets stand alike: one check of the code in the quick check, one screen test in the full run
+2026-12-26 | main at 43bc42c3 | sheets-share-edges, gate | OUT | main had it in its gate. A margin some points off costs a reader less than any of the 20, and the quick check stops a sheet that leaves the shared parts
+2026-12-26 | main at 10ae5ad3 | changed-page-keeps-place, gate | OUT | main had it in its gate. It stays in the full run: its page check, kept-places, stops a merge from the quick check already
+2026-12-26 | main at 43bc42c3 | search-result-and-back, gate | EXTEND | the same test looks at the results before it opens one: count, card, number, picture, the typed word in ink. No new place in the gate
+2026-12-26 | main at 43bc42c3 | search-whole-map | COVERED | main's test of the map before typing and of nothing found goes; the group's name, the first number, the hair lines and the line in ink join the test that was there
+2026-12-26 | main at 43bc42c3 | search-scroll-opens-nothing | EXTEND | the last result over the keyboard is one more state of scrolling the results
+2026-12-26 | main at 43bc42c3 | largest-text-fits-over-a-tab | EXTEND | results that are not cut, and "Link copied" with room of its own: two more things that open over a tab at the largest text
+2026-12-26 | main at 43bc42c3 | fields-take-a-finger | EXTEND | the field's one light border joins the test that already taps both fields. The Menu's new field is 44 points high, so the mark "waiting" goes
+2026-12-26 | main at 43bc42c3 | settings-four-sizes | EXTEND | the dot of the chosen size: the test chooses each size already
+2026-12-26 | main at 43bc42c3 | menu-load-more | EXTEND | VoiceOver says a card's number once
+2026-12-26 | main at 43bc42c3 | search-typing-shrinks-the-map | COVERED | the pale band is gone from the app; the gate's search test looks at the typed word in ink
 2026-12-26 | the full run | fields-take-a-finger | NEW | controls-named-and-sized found the Menu's field 24 points high; it waits by itself, so that the rest is still tested
 2026-12-26 | the full run | contents-address-marked | NEW | split from contents-card-and-parts: an iPad fails this one claim alone, and it hid the others
 2026-12-25 | the owner | gate | NEW | the gate is a fixed list of 20 behaviours, one in and one out; the other 13 screen tests of 24 December go to the full run

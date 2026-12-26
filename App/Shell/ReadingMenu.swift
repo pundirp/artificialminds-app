@@ -167,7 +167,7 @@ private struct ReadingMenu: View {
     @State private var map = false
     @State private var resultsVisible = false
     @State private var submitted = false
-    @FocusState private var focus: Bool
+    @State private var focus = false
     @State private var drag = DragGuard()
     @State private var width: CGFloat?
     /// After Load more, until the Menu closes.
@@ -209,21 +209,16 @@ private struct ReadingMenu: View {
         let about = "About Artificial Minds"
         let showAbout = !filter.isEmpty && !onAbout && ReaderSearch.matches(about, query: filter)
         return VStack(spacing: 0) {
-            HStack {
-                InkIcon("am-search", size: 20)
-                TextField(Words.search, text: $query).frame(minHeight: 44).focused($focus).submitLabel(.search)
-                    .textInputAutocapitalization(.never).autocorrectionDisabled()
-                    .onSubmit { runSearch() }
-                Button { dismiss() } label: {
-                    InkIcon("am-close", size: 20).foregroundStyle(Theme.red).frame(width: 44, height: 44).contentShape(Rectangle())
-                }.accessibilityLabel(Words.close)
-            }.padding(.top, 12)
+            SheetHeader(close: Words.close, escape: false) { dismiss() } lead: {
+                SearchField(text: $query, focused: $focus, label: Words.search, id: "menu-field", onSubmit: runSearch, onEscape: { dismiss() })
+            }
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     if map || !filter.isEmpty {
                         if filter.isEmpty {
                             // The way back from the site map to the articles.
-                            row("am-chevron-left", Words.articles, id: "menu-articles") { map = false }
+                            row("am-chevron-left", Words.articles, id: "menu-articles", first: true) { map = false }
+                                .padding(.bottom, SheetGrid.first)
                         }
                         if filter.isEmpty { SiteMapList(drag: drag, select: select) }
                         else { ArticleMap(query: filter, drag: drag, select: select) }
@@ -231,31 +226,29 @@ private struct ReadingMenu: View {
                             ReaderSearch.matches(page.title, query: filter) ||
                             page.chapters.contains { ReaderSearch.matches($0.title, query: filter) }
                         }) {
-                            Button { drag.tap { runSearch() } } label: {
-                                Text(Words.search).underline().foregroundStyle(Theme.red)
-                                    .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
-                            }.accessibilityIdentifier("menu-full-search")
+                            row("am-search", Words.search, id: "menu-full-search", first: true, action: runSearch)
                         }
                     } else if let width {
-                        let rem = MenuCardLook.rem(width)
-                        actions(rem)
-                        Text(Words.articles).font(Theme.serif(rem).lowercaseSmallCaps()).tracking(0.06 * rem).foregroundStyle(Theme.grey)
+                        actions
+                        SheetHeading(text: Words.articles)
                             .accessibilityAddTraits(.isHeader).accessibilityIdentifier("menu-heading")
-                            .padding(.top, 1.1 * rem).padding(.bottom, 0.55 * rem)
                         MenuCards(pages: pages, current: current, width: width, drag: drag, all: $all, select: select)
                     }
                     // Under what the typed words find.
                     VStack(alignment: .leading, spacing: 0) {
-                        if !filter.isEmpty { row("am-site-map", "Full site map", id: "menu-map", foot: true, action: openMap) }
-                        if showAbout { row("am-about", about, id: "menu-about", foot: true, action: openAbout) }
-                    }.padding(.top, 14).padding(.bottom, 24)      // Load more stands clear of the screen's foot
-                }.frame(maxWidth: .infinity, alignment: .leading).watchesDrags(drag)
+                        if !filter.isEmpty { row("am-site-map", "Full site map", id: "menu-map", action: openMap) }
+                        if showAbout { row("am-about", about, id: "menu-about", action: openAbout) }
+                    }.padding(.top, SheetGrid.between).padding(.bottom, SheetGrid.foot)      // Load more stands clear of the screen's foot
+                }.frame(maxWidth: .infinity, alignment: .leading).padding(.top, SheetGrid.first).watchesDrags(drag)
             }.scrollDismissesKeyboard(.interactively)
                 .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
                 .id("\(map) \(filter)")
-        }.padding(.horizontal, 16).background(Theme.paper).roomForKeyboard().foregroundStyle(Theme.ink)
-            .font(Theme.serif(17)).buttonStyle(.plain)
-            .onAppear { focus = searching }
+        }.onSheetGrid().background(Theme.paper).roomForKeyboard().buttonStyle(.plain)
+            .task {
+                guard searching else { return }
+                try? await Task.sleep(for: .milliseconds(350))        // as Search: once the sheet is up
+                focus = true
+            }
     }
 
     private func openMap() { focus = false; map = true; query = "" }
@@ -264,67 +257,69 @@ private struct ReadingMenu: View {
     /// No row leads to the page it is on. The site map has none of these rows: it takes their place in the Menu.
     private var onAbout: Bool { page.map(SiteURL.key) == SiteURL.key(Self.about) }
 
-    /// What can be done, in the website's order, with Settings, which the app has of its own, at the end.
-    private func actions(_ rem: CGFloat) -> some View {
+    /// What can be done, in the website's order, with Settings, which the app has of its own, at the end, and a line under it.
+    private var actions: some View {
         VStack(spacing: 0) {
-            if let toTop { action("am-back-short", Words.topOfPage, id: "menu-top", rem, first: true, turned: 90, toTop) }
-            if let contents { action("am-contents", Words.contents, id: "menu-contents", rem, first: toTop == nil, contents) }
-            action("am-site-map", "Full site map", id: "menu-map", rem, first: toTop == nil && contents == nil, openMap)
-            if !onAbout { action("am-about", "About Artificial Minds", id: "menu-about", rem, openAbout) }
-            action("am-settings", Words.settings, id: "menu-settings", rem, last: true, settings)
-        }.padding(.top, 0.2 * rem)
-    }
-
-    /// One of them, a row of the share panel at the website's size for its menu.
-    private func action(_ icon: String, _ name: String, id: String, _ rem: CGFloat, first: Bool = false, last: Bool = false, turned: Double = 0,
-                        _ run: @escaping () -> Void) -> some View {
-        ShareRow(title: name, icon: icon, rem: rem, rule: !first, foot: last, size: 1, drop: 0.06, turned: turned, plays: plays[id] ?? 0) { _ in
-            drag.tap { plays[id, default: 0] += 1; run() }
+            if let toTop { row("am-back-short", Words.topOfPage, id: "menu-top", first: true, turned: 90, action: toTop) }
+            if let contents { row("am-contents", Words.contents, id: "menu-contents", first: toTop == nil, action: contents) }
+            row("am-site-map", "Full site map", id: "menu-map", first: toTop == nil && contents == nil, action: openMap)
+            if !onAbout { row("am-about", "About Artificial Minds", id: "menu-about", action: openAbout) }
+            row("am-settings", Words.settings, id: "menu-settings", action: settings)
+            SheetRule()
         }
-            .accessibilityIdentifier(id)
     }
 
-    /// A row with an icon: the way back from the site map, and, smaller and grey, what stands under the typed words' finds.
-    private func row(_ icon: String, _ name: String, id: String, foot: Bool = false, action: @escaping () -> Void) -> some View {
-        Button { drag.tap(action) } label: {
-            HStack(spacing: foot ? 8 : 12) {
-                InkIcon(icon, size: 20).opacity(0.62)
-                Text(name).multilineTextAlignment(.leading)
-            }
-            .font(Theme.serif(foot ? 14 : 17)).foregroundStyle(foot ? Theme.grey : Theme.ink)
-            .frame(maxWidth: foot ? nil : .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
-        }.accessibilityLabel(name).accessibilityIdentifier(id)
+    private func row(_ icon: String, _ name: String, id: String, first: Bool = false, turned: Double = 0, action: @escaping () -> Void) -> some View {
+        Button { drag.tap { plays[id, default: 0] += 1; action() } } label: {
+            SheetRow(mark: .icon(icon, plays: plays[id] ?? 0, turned: turned), words: name, rule: !first)
+        }
+        .buttonStyle(SheetPress())
+        .accessibilityLabel(name).accessibilityIdentifier(id)
     }
 }
 
-/// The titles and chapters that have the words typed in the Menu's field.
+/// The titles and chapters that have the words typed in the Menu's field: each article's card, and its chapters under it.
 struct ArticleMap: View {
     @Environment(AppModel.self) private var model
     var query: String
     /// The list's drags: a finger that scrolls it opens nothing.
     var drag: DragGuard
     var select: (URL) -> Void
+
+    private struct Found: Identifiable { var id: String, page: Piece, number: String, rows: [SiteOutline.Row], ruled: Set<String> }
+
+    private var found: [Found] {
+        guard let index = model.index else { return [] }
+        return index.pieces.filter { $0.status.isShown }.compactMap { page in
+            let rows = SiteOutline.rows(of: page, in: index).filter { $0.part == .chapters }
+            let all = ReaderSearch.matches(page.title, query: query)
+            let shown = all ? rows : rows.filter { ReaderSearch.matches($0.title, query: query) }
+            // No line over the first, nor over a row that belongs to the one over it: its chapter, or another of the same chapter.
+            var chapter: [String: String] = [:], last = ""
+            for r in rows { if !r.nested { last = r.id }; chapter[r.id] = last }
+            let ruled = zip(shown, shown.dropFirst()).filter { !$1.nested || chapter[$0.id] != chapter[$1.id] }.map(\.1.id)
+            return all || !shown.isEmpty ? Found(id: page.id, page: page, number: SiteOutline.number(of: page, in: index), rows: shown, ruled: Set(ruled)) : nil
+        }
+    }
+
     var body: some View {
+        let found = self.found
         VStack(alignment: .leading, spacing: 0) {
-            ForEach((model.index?.pieces ?? []).filter { $0.status.isShown }) { page in
-                let matches = page.chapters.filter { ReaderSearch.matches($0.title, query: query) }
-                let all = ReaderSearch.matches(page.title, query: query)
-                if all || !matches.isEmpty {
-                    Button { drag.tap { select(page.url) } } label: {
-                        Text(page.title).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
+            ForEach(found) { f in
+                Button { drag.tap { select(f.page.url) } } label: {
+                    ArticleCard(number: f.number, title: f.page.title, drawing: SiteCard.drawing(for: f.page), fallback: f.page.card?.url)
+                }
+                .padding(.top, f.id == found.first?.id ? 0 : SheetGrid.between)
+                .padding(.bottom, f.rows.isEmpty ? 0 : SheetGrid.first)
+                ForEach(f.rows) { row in
+                    Button { drag.tap { select(row.url) } } label: {
+                        SheetRow(mark: .numeral(row.number), words: row.title, rule: f.ruled.contains(row.id))
+                            .accessibilityElement(children: .ignore)
+                            .accessibilityLabel(Text(row.title)).accessibilityValue(Text(row.number))
                     }
-                    ForEach(all ? page.chapters : matches, id: \.id) { chapter in
-                        Button {
-                            var parts = URLComponents(url: page.url, resolvingAgainstBaseURL: false)
-                            parts?.fragment = chapter.id
-                            if let url = parts?.url { drag.tap { select(url) } }
-                        } label: {
-                            Text(chapter.title).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
-                        }.padding(.leading, 18).foregroundStyle(Theme.inkSoft)
-                    }
-                    Divider()
                 }
             }
-        }.font(Theme.serif(17)).buttonStyle(.plain).multilineTextAlignment(.leading)
+        }
+        .buttonStyle(.plain)
     }
 }

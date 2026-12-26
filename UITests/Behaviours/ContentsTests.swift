@@ -19,13 +19,13 @@ final class ContentsTests: FingerCase {
 
     /// Contents has the article's card, then its chapters and the appendix in order with their numbers. A chapter's row marks it, the card goes
     /// to the top, a part of the appendix stands open where it lands, an experiment's row opens the experiment, and the twelve networks
-    /// stand one step in.
+    /// stand on the edge of their chapter.
     func testContentsHoldsTheArticlesCardAndItsParts() {
         launch(page: Essay.likelyStory.path)
         var list = openContents()
         let card = list.buttons["contents-card"].firstMatch
         XCTAssertEqual(card.label, Essay.likelyStory.title, "the card names the article")
-        XCTAssertEqual(card.value as? String, "artificial-minds.org")
+        XCTAssertEqual(card.value as? String, "5", "the card has the article's number")
         let rows = everything().filter { $0.type == .button && $0.id.hasPrefix("contents-") && $0.id != "contents-card" }.map(\.id)
         XCTAssertEqual(rows, ["clues", "watermark", "record", "both", "humanizers", "summary", "visits", "sources", "timeline"].map { "contents-" + $0 }, "its parts in order")
         XCTAssertEqual(rows.map { list.buttons[$0].firstMatch.value as? String ?? "" }, ["1", "2", "3", "", "", "", "A", "B", "C"], "their numbers")
@@ -46,7 +46,7 @@ final class ContentsTests: FingerCase {
         list = openContents()
         let chapter = list.buttons["contents-s-the-dozen-networks"].firstMatch, network = list.buttons["contents-n1"].firstMatch
         bring(network, "the first network in Contents", in: list.frame.intersection(window))
-        XCTAssertEqual(titleStart(atRest(network), numbered: true) - titleStart(chapter.frame, numbered: true), 30, accuracy: 3, "the networks stand one step in")
+        XCTAssertEqual(titleStart(atRest(network), numbered: true), titleStart(chapter.frame, numbered: true), accuracy: 3, "the words of all rows start on one line")
 
         launch(page: Essay.searchMe.path + "#ch2")
         list = openContents()

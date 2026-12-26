@@ -99,17 +99,40 @@ final class SpokenTests: FingerCase {
         check("Contents over an essay")
     }
 
-    /// The field in the Menu and the one in Search stand in a room 44 points high. A finger near its upper edge reaches them too.
+    /// The field in the Menu and the one in Search stand in a room 44 points high, and a finger near its upper edge reaches them too. Each has one
+    /// light border at rest, with the keyboard and with a word in it. Its lens goes from grey to ink with the keyboard.
     func testAFieldTakesAFingerOnItsWholeHeight() {
-        for name in ["Search", "Menu"] {
-            launch()
-            tap(inFront(buttons(name)), "the \(name) button")
-            let field = app.textFields.firstMatch, keys = app.keyboards.firstMatch
-            appears(field, "\(name): its field")
-            if keys.exists { continue }          // it opens ready to type
-            tapOver(field, up: 18, "\(name): the field, near the upper edge of its room")
-            appears(keys, "\(name): the keyboard, after a tap near the field's upper edge", within: 6)
+        launch()
+        openMenu()
+        field(app.textFields["menu-field"].firstMatch, "the Menu's field")
+        tap(inFront(buttons("Close")), "Close in the Menu")
+        goes(app.textFields["menu-field"].firstMatch, "the Menu, after Close")
+        tap(inFront(buttons("Search")), "the Search button")
+        appears(app.keyboards.firstMatch, "the keyboard: Search opens ready to type")
+        pressSearchKey()
+        field(app.textFields["search-field"].firstMatch, "Search's field")
+    }
+
+    private func field(_ e: XCUIElement, _ what: String) {
+        // The share of ink in the lens, left of the words. At half its strength ink is 136 at its darkest.
+        func lens() -> Double { share(of: atRest(e).offsetBy(dx: -40, dy: 0).divided(atDistance: 30, from: .minXEdge).slice.insetBy(dx: 3, dy: 6)) { r, _, _ in r < 115 } }
+        func border(_ when: String) {
+            for (edge, side) in [(CGRectEdge.minYEdge, "over"), (.maxYEdge, "under")] {
+                let strip = atRest(e).insetBy(dx: 0, dy: -2).divided(atDistance: 4, from: edge).slice
+                until("\(what) \(when): the hair line \(side) it", within: 3) { hairLine(in: strip) > 0.12 }
+                XCTAssertLessThan(share(of: strip) { r, _, _ in r < 190 }, 0.01, "\(what) \(when): nothing darker \(side) it")
+            }
         }
+        goes(app.keyboards.firstMatch, "the keyboard")
+        border("at rest")
+        XCTAssertLessThan(lens(), 0.005, "\(what): the lens is grey at rest")
+        tapOver(e, up: 18, "\(what), near the upper edge of its room")
+        appears(app.keyboards.firstMatch, "\(what): the keyboard, after a tap near the field's upper edge", within: 6)
+        border("with the keyboard")
+        until("\(what): the lens is in ink with the keyboard") { lens() > 0.01 }
+        typeWords("law", into: e, what)
+        border("with a word")
+        XCTAssertTrue(inFront(buttons("Clear")).exists, "\(what): Clear, once there is a word")
     }
 
     private func arrows(at n: Int, file: StaticString = #filePath, line: UInt = #line) {
