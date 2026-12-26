@@ -4,6 +4,11 @@
       "says": "Home offers the essay last read, and a tap opens it where it was left, also inside a picture.",
       "tests": [
         {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ContinueReadingTests/testHomeOffersTheEssayLastReadWhereItWasLeft", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "changed-page-keeps-place",
+      "says": "After an update that changed an article the reader is still at the same heading in it.",
+      "tests": [
+        {"level": "quick", "kind": "page", "test": "Tests/pages/kept-places.mjs"},
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testAChangedPageKeepsThePlace", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "quit-and-come-back",
       "says": "After a quit the app comes back to the same essay, line and text size.",
       "tests": [

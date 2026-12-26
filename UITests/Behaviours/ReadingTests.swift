@@ -93,6 +93,39 @@ final class ReadingTests: FingerCase {
         standsWhereItStood(mark, "after the quit")
     }
 
+    /// An update that changed an article keeps the reader's place in it. The reader of the Law stops at the heading
+    /// "Tennessee". The words stand on that page several times, first in a closed list, and there the app of 24 December
+    /// lost the place and opened the article at its top. The next start carries the page with new paragraphs above the
+    /// place and other words at the place itself. It does not cover an update of the app: the build stays the same.
+    func testAChangedPageKeepsThePlace() throws {
+        launch(.keeping)
+        openEssay(.law)
+        goToChapter("sec2")
+        let page = app.webViews.staticTexts
+        let words = page.matching(NSPredicate(format: "label BEGINSWITH 'Under Tennessee'")).firstMatch
+        bring(words, "the words under Tennessee")
+        stand(words, at: 115, "the words under Tennessee")
+        func heading(near y: CGFloat) -> CGRect? {
+            pageItems().filter { $0.type == .staticText && $0.label == "Tennessee" && $0.frame.height > 4 }.map(\.frame)
+                .min { abs($0.minY - y) < abs($1.minY - y) }
+        }
+        let before = try XCTUnwrap(heading(near: words.frame.minY), "the heading Tennessee")
+        let mark = try XCTUnwrap(pageItems().first { $0.label.hasPrefix("California took a narrower approach") }, "the words of the next section")
+        XCTAssertLessThan(abs(before.minY - words.frame.minY), 90, "the heading stands at its words")
+        let new = "A paragraph that came with the update, above the place where the reader stopped. "
+        let edits = [["<p class=\"r-body\">Idaho passed the first law", String(repeating: "<p class=\"r-body\">" + new + new + new + "</p>", count: 4) + "<p class=\"r-body\">Idaho passed the first law"],
+                     ["<p class=\"r-body\">Utah’s ban reaches", "<p class=\"r-body\">The ban in Utah reaches"],
+                     ["<p class=\"r-body\">Under Tennessee’s law, from Apr 2026,", "<p class=\"r-body\">By the law of Tennessee, from Apr 2026,"]]
+        quitAndComeBack(["-uiTestingEditedPage", Essay.law.address, String(decoding: try JSONEncoder().encode(edits), as: UTF8.self)])
+        pageShown(.law, within: Self.patienceAtStart)
+        XCTAssertTrue(isThere(page.matching(NSPredicate(format: "label BEGINSWITH 'A paragraph that came with the update'")).firstMatch, within: 5), "the page is the changed one")
+        XCTAssertFalse(words.exists, "the words at the place are other words now")
+        standsWhereItStood(mark, "after the update")
+        let after = try XCTUnwrap(heading(near: before.minY), "the heading Tennessee, after the update")
+        say("Tennessee stood at \(Int(before.minY)) and stands at \(Int(after.minY))")
+        XCTAssertEqual(after.minY, before.minY, accuracy: 40, "after the update the reader is at another height than under the heading Tennessee")
+    }
+
     /// The owner's comment on build 11: a page moved up and down a little after it had opened. The app watches its own
     /// page on every frame for five seconds and nothing of it may move by more than half a point.
     func testAPageHoldsStillAfterItOpens() {

@@ -1223,6 +1223,8 @@ struct SiteWebView: UIViewRepresentable {
                                          inBack: body["inBack"] as? Bool ?? false, savedAt: Date(),
                                          canonFilter: body["canonFilter"] as? String)
                 place.atEnd = body["atEnd"] as? Bool
+                place.anchorID = body["anchor"] as? String
+                place.anchorFraction = body["anchorFraction"] as? Double
                 if let b = body["canonBook"] as? [String: Any],
                    let id = b["id"] as? String, let title = b["title"] as? String,
                    let block = b["block"] as? String, let fraction = b["fraction"] as? Double,
@@ -1326,15 +1328,7 @@ struct SiteWebView: UIViewRepresentable {
                 return
             }
             parent.model.trace(String(format: "restore: place %.3f '%@'", place.progress, String(place.quote.prefix(24))))
-            let steps: [[String: Any]] = RestoreStep.ladder(for: place, currentPageHash: piece.hash).map { s in
-                switch s {
-                case .path(let p, let f): return ["kind": "path", "path": p, "fraction": f]
-                case .key(let k, let f): return ["kind": "key", "key": k, "fraction": f]
-                case .quote(let q, let f): return ["kind": "quote", "quote": q, "fraction": f]
-                case .heading(let h): return ["kind": "heading", "id": h]
-                case .top: return ["kind": "top"]
-                }
-            }
+            let steps: [[String: Any]] = RestoreStep.messages(for: place, currentPageHash: piece.hash)
             // Only a saved place restores its filter. Layout retries must respect newer choices.
             var initial: [String: Any] = ["type": "goto", "steps": steps, "restore": true]
             if let filter = place.canonFilter { initial["canonFilter"] = filter }

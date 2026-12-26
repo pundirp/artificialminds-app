@@ -3,6 +3,7 @@
 One line for each decision: date | who asked | behaviour | COVERED, EXTEND, NEW, OUT or WAITING | why.
 A change of the gate has the word "gate". A higher budget has "budget" and "owner approved".
 
+2026-12-26 | main at 10ae5ad3 | changed-page-keeps-place | WAITING | it came into main's gate after the list of 20 was fixed. Here its screen test stands in the full run and its page check in the quick check; the steward rules on the gate
 2026-12-26 | the full run | fields-take-a-finger | NEW | controls-named-and-sized found the Menu's field 24 points high; it waits by itself, so that the rest is still tested
 2026-12-26 | the full run | contents-address-marked | NEW | split from contents-card-and-parts: an iPad fails this one claim alone, and it hid the others
 2026-12-25 | the owner | gate | NEW | the gate is a fixed list of 20 behaviours, one in and one out; the other 13 screen tests of 24 December go to the full run
