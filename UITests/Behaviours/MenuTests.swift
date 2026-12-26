@@ -58,7 +58,7 @@ final class MenuTests: FingerCase {
         say("over \(page): \(rows.map { "\($0.label) \($0.frame)" }), list \(list)")
         XCTAssertEqual(rows.map(\.label), names, "the rows over \(page)", file: file, line: line)
         guard let top = rows.first, let foot = rows.last, let card = first.first else { return XCTFail("no rows", file: file, line: line) }
-        XCTAssertEqual(top.frame.minY, list.minY + 3.4, accuracy: 2, "over \(page) the Menu opens at its top", file: file, line: line)
+        XCTAssertEqual(top.frame.minY, list.minY + 8, accuracy: 2, "over \(page) the Menu opens at its top", file: file, line: line)
         for (a, b) in zip(rows, rows.dropFirst()) {
             XCTAssertEqual(b.frame.maxY, a.frame.maxY + 49, accuracy: 1.5, "\(b.label) stands right under \(a.label), a hair line between", file: file, line: line)
             XCTAssertEqual(b.frame.minX, a.frame.minX, accuracy: 1, "\(b.label) starts where \(a.label) does", file: file, line: line)
@@ -234,7 +234,7 @@ final class MenuTests: FingerCase {
         XCTAssertEqual(faults, [], "the Menu at the largest text")
         // The words of a row have the width that the icon leaves, and the longest word fits in it.
         let traits = UITraitCollection(preferredContentSizeCategory: .accessibilityExtraExtraExtraLarge)
-        let letter = UIFontMetrics(forTextStyle: .body).scaledValue(for: isPad ? 17.5 : 17, compatibleWith: traits)
+        let letter = UIFontMetrics(forTextStyle: .body).scaledValue(for: 17, compatibleWith: traits)
         let font = UIFont(name: "Iowan Old Style", size: letter) ?? .systemFont(ofSize: letter)
         for id in ["menu-top", "menu-contents", "menu-map", "menu-about", "menu-settings"] {
             let row = app.buttons[id].firstMatch, f = bring(row, row.label, in: list)
@@ -263,7 +263,7 @@ final class MenuTests: FingerCase {
         XCTAssertTrue(app.buttons["menu-map"].firstMatch.exists, "the site map is offered under the finds")
         until("the field is empty again", within: 20) {
             tap(app.keyboards.keys["delete"].firstMatch, "the delete key")
-            return !(field.value as? String ?? "").contains("f")
+            return ["", "Search Artificial Minds"].contains(field.value as? String ?? "")      // an empty field reads as its grey words
         }
         appears(app.buttons["tile-1"].firstMatch, "the cards, when the field is empty again")
         XCTAssertEqual(actions().map(\.label), ["Full site map", "About Artificial Minds", "Settings"])

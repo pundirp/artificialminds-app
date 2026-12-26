@@ -313,7 +313,7 @@ final class ShellRetestTests: XCTestCase {
         sleep(2)
         let searchClosed = !field.exists
         shot("K-2-search-after-escape")
-        if field.exists { app.buttons["Close search"].firstMatch.tap(); sleep(2) }
+        if field.exists { app.buttons["Done"].firstMatch.tap(); sleep(2) }
         note("K-escape", "Settings closed by Escape: \(settingsClosed)\nsearch closed by Escape: \(searchClosed)\ntrace:\n"
              + traceLines("key").joined(separator: "\n"))
         if traceLines("key arrived: code 41").count > 0 { XCTAssertTrue(settingsClosed, "Escape arrived, so it closes Settings") }

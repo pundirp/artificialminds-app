@@ -44,7 +44,7 @@ final class SearchTests: FingerCase {
         sleep(2)
         goBack()
         goes(app.readerLogo, "the article, after a swipe back")
-        tap(inFront(buttons("Close search")), "Close in Search")
+        tap(inFront(buttons("Done")), "Close in Search")
         openEssay(.attention)
         let title = app.webViews.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'How Attention'")).firstMatch
         appears(title, "the article's title")
@@ -60,7 +60,7 @@ final class SearchTests: FingerCase {
         let list = app.scrollViews.containing(.button, identifier: "search-group").firstMatch
         for (words, side) in [("", UIDeviceOrientation.landscapeLeft), ("o", .portrait), ("r", .landscapeRight)] {
             if !words.isEmpty { typeWords(words, into: field, "the search field") }
-            tap(inFront(buttons("Close search")), "Close in Search")
+            tap(inFront(buttons("Done")), "Close in Search")
             goes(field, "Search, after Close")
             turn(side)
             openMenu()
@@ -164,11 +164,11 @@ final class SearchTests: FingerCase {
         return list
     }
 
-    /// The field stands in a box with a border in ink.
+    /// The field stands in a box with the cards' light border.
     private func standsInItsBox(_ field: XCUIElement) {
         for (edge, side) in [(CGRectEdge.minYEdge, "over"), (.maxYEdge, "under")] {
-            until("a line in ink \(side) the search field", within: 3) {
-                share(of: atRest(field).insetBy(dx: 0, dy: -2).divided(atDistance: 4, from: edge).slice) { r, _, _ in r < 60 } > 0.15
+            until("a hair line \(side) the search field", within: 3) {
+                share(of: atRest(field).insetBy(dx: 0, dy: -2).divided(atDistance: 4, from: edge).slice) { r, g, b in abs(r - 217) < 8 && abs(g - 208) < 8 && abs(b - 204) < 8 } > 0.12
             }
         }
     }

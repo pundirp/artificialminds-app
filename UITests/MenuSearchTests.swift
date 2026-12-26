@@ -88,7 +88,7 @@ final class MenuSearchTests: XCTestCase {
         article.tap()
         menu(app, "getting wet\n")
         results(app, "getting wet", count: 8)
-        app.buttons["Close search"].firstMatch.tap()
+        app.buttons["Done"].firstMatch.tap()
         let back = app.readerLogo
         XCTAssertTrue(back.wait(for: \.isHittable, toEqual: true, timeout: 10))
         app.readerSwipeBack()

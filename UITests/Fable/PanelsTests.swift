@@ -444,7 +444,7 @@ final class PanelsTests: XCTestCase {
         shot("contents-1-top")
         let card = app.buttons["contents-card"].firstMatch
         XCTAssertEqual(card.label, "A Likely Story")
-        XCTAssertEqual(card.value as? String, "artificial-minds.org")
+        XCTAssertEqual(card.value as? String, "5", "the article's number")
         let rows = contentsRows.allElementsBoundByIndex
         XCTAssertEqual(rows.map(\.identifier), ["contents-clues", "contents-watermark", "contents-record", "contents-both", "contents-humanizers",
                                                 "contents-summary", "contents-visits", "contents-sources", "contents-timeline"])
@@ -513,7 +513,7 @@ final class PanelsTests: XCTestCase {
         shot("contents-9-networks")
         let two = app.buttons["contents-s-the-dozen-networks"].firstMatch, one = app.buttons["contents-n1"].firstMatch
         let p = pixels
-        XCTAssertEqual(edges(one, p).title - edges(two, p).title, 30, accuracy: 3)
+        XCTAssertEqual(edges(one, p).title, edges(two, p).title, accuracy: 3, "every row's words stand on one line")
         one.tap()
         sleep(2)
         if window.width < 700 { openContents() }

@@ -180,10 +180,12 @@ final class TabInk {
 struct LensIcon: View {
     var size: CGFloat = 20
     var plays: Int
+    /// The field has the keyboard: the lens is in ink, else at half its strength.
+    var lit = false
     @State private var run: InkRun?
 
     var body: some View {
-        InkIcon("am-search", size: size).foregroundStyle(Theme.grey)
+        InkIcon("am-search", size: size).foregroundStyle(Theme.ink).opacity(lit ? 1 : 0.5)
             .overlay {
                 if let run {
                     TimelineView(.animation) { now in

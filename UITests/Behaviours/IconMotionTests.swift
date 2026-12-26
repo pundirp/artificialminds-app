@@ -165,8 +165,8 @@ final class IconMotionTests: FingerCase {
             let field = app.textFields["search-field"].firstMatch, heading = any("share-heading")
             let search = seconds(to: inFront(buttons("Search")), "Search in the bar") { field.exists }
             atRest(field)
-            tap(inFront(buttons("Close search")), "Close in Search")
-            goes(field, "Search, after Close")
+            tap(inFront(buttons("Done")), "Done in Search")
+            goes(field, "Search, after Done")
             let share = seconds(to: inFront(buttons("Share")), "Share in the bar") { heading.exists }
             atRest(heading)
             tap(inFront(buttons("Close")), "Close in Share")
@@ -207,8 +207,8 @@ final class IconMotionTests: FingerCase {
             goes(app.buttons.matching(identifier: "search-row").firstMatch, "the results")
             sleep(1)
             XCTAssertEqual(field.value as? String, "shirtqqq")
-            tap(inFront(buttons("Close search")), "Close in Search")
-            goes(field, "Search, after Close")
+            tap(inFront(buttons("Done")), "Done in Search")
+            goes(field, "Search, after Done")
             return []
         }
     }

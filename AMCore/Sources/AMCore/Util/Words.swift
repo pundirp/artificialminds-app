@@ -37,8 +37,6 @@ public enum Words {
     public static let moreOptions = "More options"
     public static let back = "Back"
     public static let close = "Close"
-    /// The website's name for the cross of its search; VoiceOver says it.
-    public static let closeSearch = "Close search"
     public static let contents = "Contents"
     public static let textSize = "Text size"
     public static let search = "Search"

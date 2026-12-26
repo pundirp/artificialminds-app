@@ -90,6 +90,10 @@ plant("search-forgets-stems", "unit-search", "Search finds only the exact word",
       ("AMCore/Sources/AMCore/Search/SearchEngine.swift", "for y in stemOf[x].flatMap({ group[$0] }) ?? [] { add(y, wt) }", "for y in [x] { add(y, wt) }"),
       says="failed", needs="swift")
 
+plant("sheet-with-a-title-of-its-own", "sheets-shared-parts", "Contents draws its title in a size of its own again",
+      ("App/Reader/ContentsSheet.swift", 'SheetTitle(text: Words.contents, id: "contents-heading")', 'Text(Words.contents).font(Theme.serif(17)).accessibilityIdentifier("contents-heading")'),
+      says="sets a font by itself|no SheetTitle")
+
 # ---------------------------------------------------------------- the gate, on the Mac
 
 ONCE = "if (!window.amPlanted) { window.amPlanted = 1; %s } return '';"
@@ -166,7 +170,10 @@ plant("result-opens-at-the-top", "search-result-and-back", "A search result open
 plant("search-word-lost-on-back", "search-result-and-back", "Back from a result, the search is empty", says="still holds the word|the results, after")
 plant("card-without-its-picture", "search-result-and-back", "An article among the results stands there without its drawing", says="picture on the pale pink ground")
 plant("typed-word-stays-grey", "search-result-and-back", "The typed word looks like the rest of its sentence", says="typed word stands in ink")
-plant("field-without-a-border", "search-result-and-back", "The search field has no border: the owner's comment of 25 December", says="a line in ink")
+plant("sheet-off-the-grid", "sheets-share-edges", "The rows of Contents stand 6 points in from the other sheets'", says="begin at the margin|ends? where|first line")
+plant("close-stands-lower", "sheets-share-edges", "Every close button stands 4 points under its title", says="stand on one line")
+plant("field-border-goes-dark", "field-keeps-its-border", "The field's border darkens with the keyboard: the owner's comment of 25 December", says="hair line|nothing darker")
+plant("chosen-size-has-no-dot", "chosen-size-has-the-dot", "No dot stands at the chosen text size", says="the dot of")
 plant("last-results-under-the-keys", "search-last-over-the-keys", "The last results of a short list stay under the keyboard", says="under the keyboard|does not bring it into sight|over the keyboard")
 plant("nothing-found-empties-the-list", "search-map-and-nothing-found", "When nothing is found the articles go too", says="the first article")
 plant("result-kept-to-one-line", "search-largest-text", "At the largest text a sentence is cut after its first line", says="no room for all its lines")
@@ -268,12 +275,12 @@ APP = [
     ("App/Support/SharePanel.swift", "if state.copies == mine {", 'if state.copies == mine, TestSwitch.plant != "copy-link-never-says-it-again" {'),
     ("App/Support/Theme.swift", "destination.wrappedValue = .offline", 'destination.wrappedValue = TestSwitch.plant == "offline-offer-leads-nowhere" ? nil : .offline'),
     ("App/Support/Theme.swift", "Text(Words.offlineLine)", 'Text(TestSwitch.plant == "offline-line-lost-in-gallery" && model.tab == .gallery ? " " : Words.offlineLine)'),
-    ("App/Shell/MenuCards.swift", "return Button { drag.tap { select(page.url) } } label: {\n            VStack(", 'return Button { drag.tap { if TestSwitch.plant != "menu-row-dead" { select(page.url) } } } label: {\n            VStack('),
+    ("App/Shell/MenuCards.swift", "return Button { drag.tap { select(page.url) } } label: {\n            ArticleCard(", 'return Button { drag.tap { if TestSwitch.plant != "menu-row-dead" { select(page.url) } } } label: {\n            ArticleCard('),
     ("App/Shell/MenuCards.swift", "min(count, columns >= 3 ? columns : 4)", 'min(count, (columns >= 3 ? columns : 4) + (TestSwitch.plant == "menu-half-a-row" ? 1 : 0))'),
     ("App/Shell/MenuCards.swift", "guard let open, open >= n else {", 'guard let open, open >= n, TestSwitch.plant != "menu-open-article-left-out" else {'),
     ("App/Shell/ReadingMenu.swift", "top = back != nil ? farDown()", 'top = back != nil ? farDown() || TestSwitch.plant == "menu-top-everywhere"'),
-    ("App/Shell/ReadingMenu.swift", "rem, first: toTop == nil, contents)", 'rem, first: toTop == nil && TestSwitch.plant != "menu-line-over-the-first-row", contents)'),
-    ("App/Shell/ReadingMenu.swift", "if !onAbout { action(", 'if !onAbout || TestSwitch.plant == "menu-about-on-about" { action('),
+    ("App/Shell/ReadingMenu.swift", "first: toTop == nil, action: contents)", 'first: toTop == nil && TestSwitch.plant != "menu-line-over-the-first-row", action: contents)'),
+    ("App/Shell/ReadingMenu.swift", "if !onAbout { row(", 'if !onAbout || TestSwitch.plant == "menu-about-on-about" { row('),
     ("App/Reader/SiteWebView.swift", "let colour = y < -1 || y > foot + 1 ?", 'let colour = (y < -1 || y > foot + 1) && TestSwitch.plant != "page-pulled-shows-white" ?'),
     ("App/Support/KeyCatcher.swift", "if editing { return }", 'if editing, TestSwitch.plant != "selection-lost" { return }'),
     ("App/Reader/SiteWebView.swift", "WKUserScript(source: Self.chromeJS, injectionTime", "WKUserScript(source: " + when("foot-words-hidden", "Self.chromeJS.replacingOccurrences(of: \"querySelector('.sp-endbtn')\", with: \"querySelector('.none')\")", "Self.chromeJS") + ", injectionTime"),
@@ -283,8 +290,8 @@ APP = [
      'openContents: hasContents || TestSwitch.plant == "menu-contents-everywhere" ? { if !(columnFits && columnOpen) || TestSwitch.plant == "menu-contents-closes-the-column" {'),
     ("App/Shell/ReadingMenu.swift", "MenuCards(pages: pages, current:", 'MenuCards(pages: TestSwitch.plant == "menu-ends-at-the-foot" ? Array(pages.prefix(5)) : pages, current:'),
     ("App/Shell/ReadingMenu.swift", "all: $all, select: select)\n", "all: $all, select: select)\n                            .padding(.top, PlantedCover.top).modifier(PlantedFoot())\n"),
-    ("App/Shell/ReadingMenu.swift", "                        actions(rem)\n                        Text(Words.articles)", "                        if !PlantedCover.bare { actions(rem) }\n                        if !PlantedCover.bare { Text(Words.articles)"),
-    ("App/Shell/ReadingMenu.swift", ".padding(.top, 1.1 * rem).padding(.bottom, 0.55 * rem)\n", ".padding(.top, 1.1 * rem).padding(.bottom, 0.55 * rem) }\n"),
+    ("App/Shell/ReadingMenu.swift", "                        actions\n                        SheetHeading(text: Words.articles)", "                        if !PlantedCover.bare { actions }\n                        if !PlantedCover.bare { SheetHeading(text: Words.articles)"),
+    ("App/Shell/ReadingMenu.swift", '.accessibilityIdentifier("menu-heading")\n', '.accessibilityIdentifier("menu-heading") }\n'),
     ("App/Shell/ReadingMenu.swift", "            }.scrollDismissesKeyboard(.interactively)\n", """            }.scrollDismissesKeyboard(.interactively)
                 .defaultScrollAnchor(TestSwitch.plant == "menu-opens-at-the-card" ? .bottom : nil)
                 .scrollDisabled(["menu-under-the-keyboard", "menu-ends-at-the-foot"].contains(TestSwitch.plant))
@@ -292,12 +299,12 @@ APP = [
 """),
     ("App/Support/KeyboardRoom.swift", ".ignoresSafeArea(Keyboard.shared.shown ? [] : .keyboard,",
      '.ignoresSafeArea(TestSwitch.plant == "grey-foot-after-a-turn" || Keyboard.shared.shown && TestSwitch.plant != "menu-under-the-keyboard" ? [] : .keyboard,'),
-    ("App/Shell/ReadingMenu.swift", ".onAppear { focus = searching }", '.onAppear { focus = searching || TestSwitch.plant == "menu-under-the-keyboard" }'),
+    ("App/Shell/ReadingMenu.swift", "guard searching else { return }", 'guard searching || TestSwitch.plant == "menu-under-the-keyboard" else { return }'),
     # What lies over the top edge of the Menu's list, 40 points of it. The first row of cards starts 8 points down.
-    ("App/Shell/ReadingMenu.swift", "/// The titles and chapters that have the words typed in the Menu's field.\n", """private struct PlantedCover: View {
+    ("App/Shell/ReadingMenu.swift", "/// The titles and chapters that have the words typed in the Menu's field:", """private struct PlantedCover: View {
     static var top: CGFloat {
-        if TestSwitch.plant == "menu-first-row-cut" { return -40 }
-        return TestSwitch.plant == "menu-under-the-keyboard" ? 48 : bare ? 8 : 0
+        if TestSwitch.plant == "menu-first-row-cut" { return -48 }
+        return TestSwitch.plant == "menu-under-the-keyboard" ? 40 : 0
     }
     /// The faults that need the cards at the list's edge.
     static var bare: Bool { ["menu-first-row", "menu-under", "menu-ends"].contains { TestSwitch.plant.hasPrefix($0) } }
@@ -343,8 +350,11 @@ private struct PlantedFoot: ViewModifier {
     ("App/Support/Spoken.swift", "        guard !text.isEmpty else { return }\n", '        guard !text.isEmpty, TestSwitch.plant != "new-title-unsaid" else { return }\n'),
     ("App/Search/SearchRows.swift", "drawing: piece.flatMap(SiteCard.drawing)", 'drawing: TestSwitch.plant == "card-without-its-picture" ? nil : piece.flatMap(SiteCard.drawing)'),
     ("App/Search/SearchRows.swift", ".bold().foregroundStyle(Theme.ink)", '.bold().foregroundStyle(TestSwitch.plant == "typed-word-stays-grey" ? Theme.grey : Theme.ink)'),
-    ("App/Search/SearchRows.swift", "sentence.sheetType(.small)", 'sentence.lineLimit(TestSwitch.plant == "result-kept-to-one-line" ? 1 : nil).sheetType(.small)'),
-    ("App/Search/SearchView.swift", "strokeBorder(Theme.ink, lineWidth: 1)", 'strokeBorder(TestSwitch.plant == "field-without-a-border" ? Theme.paper : Theme.ink, lineWidth: 1)'),
+    ("App/Search/SearchRows.swift", "SecondaryText(text: sentence)", 'SecondaryText(text: sentence).lineLimit(TestSwitch.plant == "result-kept-to-one-line" ? 1 : nil)'),
+    ("App/Support/SheetParts.swift", "        .siteCard()\n        .dynamicTypeSize(...Self.cap)", '        .siteCard()\n        .overlay { if focused, TestSwitch.plant == "field-border-goes-dark" { RoundedRectangle(cornerRadius: SiteCard.corner).strokeBorder(Theme.ink, lineWidth: 1.5) } }\n        .dynamicTypeSize(...Self.cap)'),
+    ("App/Support/SheetParts.swift", ".padding(-4)      // the circle", '.padding(-4).offset(y: TestSwitch.plant == "close-stands-lower" ? 4 : 0)      // the circle'),
+    ("App/Reader/ContentsSheet.swift", ".padding(.bottom, SheetGrid.foot)\n", '.padding(.bottom, SheetGrid.foot).padding(.leading, TestSwitch.plant == "sheet-off-the-grid" ? 6 : 0)\n'),
+    ("App/Settings/SettingsView.swift", "{ if chosen { SheetDot() } }", '{ if chosen, TestSwitch.plant != "chosen-size-has-no-dot" { SheetDot() } }'),
     ("App/Search/SearchView.swift", ".roomForKeyboard()", '.roomForKeyboard()\n            .ignoresSafeArea(TestSwitch.plant == "last-results-under-the-keys" ? .keyboard : [])'),
     ("App/Search/SearchView.swift", "        guard let index = model.index else { return [] }\n", '        guard let index = model.index else { return [] }\n        if case .noMatch = results.status, TestSwitch.plant == "nothing-found-empties-the-list" { return [] }\n'),
     ("App/Search/SearchView.swift", "readerDestination != nil || !model.coverIsOverSearch else", 'readerDestination != nil && TestSwitch.plant != "menu-search-silent" || !model.coverIsOverSearch else'),
@@ -390,7 +400,7 @@ private struct PlantedFoot: ViewModifier {
                     if tab != .experiments { origin = nil }
 '''),
     ("App/Latest/LatestView.swift", ".fixedSize(horizontal: false, vertical: true)\n            }\n            // As on Home", '.fixedSize(horizontal: TestSwitch.plant == "titles-do-not-wrap", vertical: true)\n            }\n            // As on Home'),
-    ("App/Settings/SettingsView.swift", "Text(Words.textSize).font(Theme.sans(17)).padding(.top, 12)", 'Text(Words.textSize).font(Theme.sans(17)).padding(.top, TestSwitch.plant == "words-over-words" ? -50 : 12)'),
+    ("App/Settings/SettingsView.swift", "SheetRow(words: Words.textSize, rule: false)", 'SheetRow(words: Words.textSize, rule: false).padding(.bottom, TestSwitch.plant == "words-over-words" ? -50 : 0)'),
     # The test's own side: each test starts the app with the fault of this round. tools/plant.py fills in the tables.
     ("UITests/Finger/FingerCase.swift", "        guard Self.isCutOff(arguments) else {", '''        let test = String(name.dropLast().split(separator: " ").last ?? "")
         let round = ProcessInfo.processInfo.environment["AM_PLANT_ROUND"] ?? ""

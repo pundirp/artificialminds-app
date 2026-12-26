@@ -274,7 +274,7 @@ final class SeamFixTests: XCTestCase {
         for (a, b) in zip(mine, theirs) { XCTAssertEqual(CGFloat(a.x), CGFloat(b.x), accuracy: 2, a.label) }
         if !isPad { for (a, b) in zip(mine, theirs) { XCTAssertEqual(Double(a.height), Double(b.height), accuracy: 1, a.label) } }
         // A chapter in the Menu's map opens its place.
-        app.buttons["Close search"].firstMatch.tap()
+        app.buttons["Done"].firstMatch.tap()
         sleep(2)
         menu()
         app.openMenuSiteMap()

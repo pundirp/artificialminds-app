@@ -46,7 +46,7 @@ final class HomeSearchTests: XCTestCase {
             XCTAssertEqual(field.value as? String, phrase)
             XCTAssertTrue(result.waitForExistence(timeout: 10))
         }
-        app.buttons["Close search"].firstMatch.tap()
+        app.buttons["Done"].firstMatch.tap()
         XCTAssertTrue(search.waitForExistence(timeout: 10))
         XCTAssertFalse(app.buttons["intro-close"].firstMatch.exists)
     }

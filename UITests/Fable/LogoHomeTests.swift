@@ -70,7 +70,7 @@ final class LogoHomeTests: XCTestCase {
         XCTAssertTrue(tab("Home").isSelected, "\(what): Home is the tab")
         XCTAssertTrue(homeLogo.isHittable && any("band-1").isHittable, "\(what): nothing stands over Home")
         XCTAssertEqual(app.webViews.count, 0, "\(what): no page is left")
-        XCTAssertFalse(app.textFields["search-field"].exists || app.buttons["Done"].exists || app.buttons["Close search"].exists, "\(what): no sheet came back")
+        XCTAssertFalse(app.textFields["search-field"].exists || app.buttons["Done"].exists, "\(what): no sheet came back")
     }
 
     private func waitShown() {
