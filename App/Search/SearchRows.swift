@@ -2,16 +2,16 @@ import SwiftUI
 import UIKit
 import AMCore
 
-/// The three type styles of Search, all in the house serif: an article's name, everything a reader reads under it, and the
-/// small capitals that name a group or count.
+/// The three type styles of Search, all in the house serif: an article's name at the size of a row in Contents, everything a
+/// reader reads under it, and the small capitals of Clear, the count and the groups (the owner, 25 December 2026).
 @MainActor
 enum SearchType {
     case title, text, label
 
-    private var size: CGFloat { switch self { case .title: 20; case .text: 16; case .label: 14 } }
-    private var line: CGFloat { switch self { case .title: 26; case .text: 23; case .label: 19 } }
-    private var style: Font.TextStyle { switch self { case .title: .title3; case .text: .body; case .label: .subheadline } }
-    private var uiStyle: UIFont.TextStyle { switch self { case .title: .title3; case .text: .body; case .label: .subheadline } }
+    private var size: CGFloat { switch self { case .title: 17; case .text: 16; case .label: 14 } }
+    private var line: CGFloat { switch self { case .title: 24; case .text: 23; case .label: 19 } }
+    private var style: Font.TextStyle { self == .label ? .subheadline : .body }
+    private var uiStyle: UIFont.TextStyle { self == .label ? .subheadline : .body }
 
     var font: Font {
         let serif = Theme.serif(size, relativeTo: style)
@@ -99,8 +99,7 @@ struct SearchItemRow: View {
         case .article:
             let piece = model.index?.pieces.first { $0.id == item.articleID }
             Button(action: tap) {
-                SearchCard(number: item.number, title: item.text, count: item.count > 0 ? SearchWords.counted(item.count) : "",
-                           drawing: piece.flatMap(SiteCard.drawing), fallback: piece?.card?.url)
+                SearchCard(number: item.number, title: item.text, drawing: piece.flatMap(SiteCard.drawing), fallback: piece?.card?.url)
             }
             .buttonStyle(.plain)
             .accessibilityAddTraits(.isHeader)
@@ -167,12 +166,11 @@ private struct FingerRoom: Shape {
     func path(in rect: CGRect) -> Path { Path(rect.insetBy(dx: 0, dy: min(0, (rect.height - 44) / 2))) }
 }
 
-/// An article: its drawing on the pale pink ground, its number and its title, and how many results it has.
+/// An article: its drawing on the pale pink ground, its number and its title.
 private struct SearchCard: View {
     @Environment(\.dynamicTypeSize) private var size
     var number: String
     var title: String
-    var count: String
     var drawing: URL?
     var fallback: URL?
 
@@ -190,14 +188,11 @@ private struct SearchCard: View {
                     .background(RoundedRectangle(cornerRadius: SiteCard.tileCorner).fill(SiteCard.tile))
                     .accessibilityHidden(true)
             }
-            VStack(alignment: .leading, spacing: 1) {
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    if !large && !number.isEmpty { Text(number).lineLimit(1).fixedSize() }
-                    Text(verbatim: large && !number.isEmpty ? number + "  " + title : title)
-                }
-                .searchType(.title).foregroundStyle(Theme.ink)
-                if !count.isEmpty { SearchCount(text: count) }
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                if !large && !number.isEmpty { Text(number).lineLimit(1).fixedSize() }
+                Text(verbatim: large && !number.isEmpty ? number + "  " + title : title)
             }
+            .searchType(.title).foregroundStyle(Theme.ink)
             .padding(.leading, drawing == nil ? 5 : 0)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -207,8 +202,7 @@ private struct SearchCard: View {
         .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Theme.hair, lineWidth: 1))
         .contentShape(RoundedRectangle(cornerRadius: 14))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(title))
-        .accessibilityValue(Text([number, count].filter { !$0.isEmpty }.joined(separator: ", ")))
+        .accessibilityLabel(Text(title)).accessibilityValue(Text(number))
     }
 }
 

@@ -48,8 +48,6 @@ struct SearchContent: View {
     @State private var fieldFocused = false
     @State private var lens = LensGlance()
     @State private var glances = 0
-    /// How much of the list's foot the keyboard covers.
-    @State private var covered: CGFloat = 0
     @ScaledMetric(relativeTo: .body) private var fieldHeight: CGFloat = 46
 
     var body: some View {
@@ -95,9 +93,6 @@ struct SearchContent: View {
                 .scrollPosition($resultsPosition)
                 .scrollDismissesKeyboard(.interactively)
                 .clipped()
-                // The list ends where the keyboard begins. Left to SwiftUI, a list that fits a screen without a keyboard
-                // did not scroll, and its last results stayed under the keys.
-                .padding(.bottom, covered)
             }
             // A readable measure on a wide screen (blind A23: 150 characters a line on a phone on its side).
             .frame(maxWidth: 720)
@@ -105,8 +100,7 @@ struct SearchContent: View {
             .frame(maxWidth: .infinity)
             }
             .background(Theme.paper)
-            .coveredByKeyboard($covered)
-            .ignoresSafeArea(.keyboard)
+            .roomForKeyboard()
             // Position and expanded groups belong to this query. Keep both on Back,
             // keyboard changes and later search passes for the same words.
             .onChange(of: query) {
@@ -169,15 +163,15 @@ struct SearchContent: View {
     /// What was found is said once for each of these.
     private struct SpokenFor: Equatable { var query: String, submitted: Bool, ready: Bool }
 
-    /// The title and the cross, over the list and never on it: on the folded Duo the system's bar slid away as the results
+    /// The title and the cross of Contents, over the list and never on it: on the folded Duo the system's bar slid away as the results
     /// scrolled, and the way out with it (Duet's walk, item 14).
     private var header: some View {
         ZStack {
-            Text(Words.search).searchType(.text).accessibilityAddTraits(.isHeader)
+            Text(Words.search).font(OutlineType.section.font).accessibilityAddTraits(.isHeader)
             HStack {
                 Spacer()
                 Button { dismiss() } label: {
-                    InkIcon("am-close", size: 16)
+                    InkIcon("am-close", size: 20)
                         .frame(width: 36, height: 36)
                         .background(Circle().fill(Theme.tint))
                         .frame(width: 44, height: 44)      // a 44-point target round the 36-point circle
@@ -187,7 +181,7 @@ struct SearchContent: View {
                 .keyboardShortcut(.cancelAction)                  // Escape closes search (B-19)
                 .accessibilityLabel(Words.closeSearch)
             }
-            .padding(.trailing, -8)      // the circle ends 4 points past the field, as drawn
+            .padding(.trailing, -4)      // the circle ends where the field does
         }
         .foregroundStyle(Theme.ink)
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // as the tab screens' titles (review S-24)
@@ -376,7 +370,7 @@ struct SearchContent: View {
 }
 
 /// The search field as a UITextField with no shortcuts bar (no AutoFill chip), no capitals, no corrections, the house
-/// serif at the 16 points of the words under it, Return labelled Search.
+/// serif at 17 points, Return labelled Search.
 struct PlainSearchField: UIViewRepresentable {
     @Binding var text: String
     @Binding var focused: Bool
@@ -432,9 +426,9 @@ struct PlainSearchField: UIViewRepresentable {
         }
     }
 
-    /// The house serif at 16 points, scaled as body text at this size.
+    /// The house serif at 17 points, as in the Menu's field, scaled as body text at this size.
     static func font(_ size: UIContentSizeCategory) -> UIFont {
-        UIFontMetrics(forTextStyle: .body).scaledFont(for: UIFont(name: "Iowan Old Style", size: 16) ?? .systemFont(ofSize: 16),
+        UIFontMetrics(forTextStyle: .body).scaledFont(for: UIFont(name: "Iowan Old Style", size: 17) ?? .systemFont(ofSize: 17),
                                                       compatibleWith: UITraitCollection(preferredContentSizeCategory: size))
     }
 

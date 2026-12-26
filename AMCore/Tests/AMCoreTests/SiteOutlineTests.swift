@@ -56,18 +56,6 @@ final class SiteOutlineTests: XCTestCase {
         XCTAssertFalse(all.contains { $0.kind == .more && $0.articleID == four })
     }
 
-    /// The counts on the cards are the count over the list, part by part, and the site map has none.
-    func testTheCountsOnTheCardsMakeTheTotal() {
-        XCTAssertTrue(OutlineLayout.map(outline).allSatisfy { $0.count == 0 })
-        for q in ["memory", "light", "octopus", "sources", "privacy", "the", "\"A Likely Story\""] {
-            let (r, items) = found(q)
-            XCTAssertEqual(items.map(\.count).reduce(0, +), r.total, q)
-            for item in items { XCTAssertEqual(item.count > 0, item.kind == .article, "\(q): \(item.text)") }
-        }
-        XCTAssertEqual(SearchWords.counted(1), "1 result")
-        XCTAssertEqual(SearchWords.counted(1234), "1,234 results")
-    }
-
     /// Among results the chapters need no name over them, unless another group stands over them already.
     func testChaptersHaveTheirNameOnlyAfterAnotherGroup() {
         XCTAssertFalse(found("memory").items.contains { $0.text == "Chapters" && $0.kind == .label })

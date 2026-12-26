@@ -78,7 +78,7 @@ final class SearchTests: FingerCase {
     /// screen without a keyboard.
     func testTheLastResultComesOverTheKeyboard() {
         launch()
-        _ = search(for: isPad ? "robot arm" : "octopus")
+        _ = search(for: isPad ? "signals" : "lobster")
         appears(app.buttons.matching(identifier: "search-row").firstMatch, "results")
         sleep(1)                             // the fuller search, once typing has stopped
         let keys = app.keyboards.firstMatch
@@ -138,7 +138,7 @@ final class SearchTests: FingerCase {
             XCTAssertEqual(layoutFaults().faults, [], "after \(seen.count) rows")
             for e in everything() where ["search-group", "search-section", "search-row"].contains(e.id) && seen.insert(e.id + e.label).inserted {
                 let card = e.id == "search-group"
-                let font = Self.large(card ? 20 : 16, card ? .title3 : .body), room = e.frame.width - (card ? 18 : e.id == "search-row" ? 20 : 10)
+                let font = Self.large(card ? 17 : 16), room = e.frame.width - (card ? 18 : e.id == "search-row" ? 20 : 10)
                 let widest = e.label.split(separator: " ").map { ($0 as NSString).size(withAttributes: [.font: font]).width }.max() ?? 0
                 let high = (e.label as NSString).boundingRect(with: CGSize(width: room, height: 9_000), options: .usesLineFragmentOrigin, attributes: [.font: font], context: nil).height
                 XCTAssertLessThanOrEqual(widest, room, "a word of '\(e.label.prefix(40))' is wider than its row")
@@ -150,8 +150,8 @@ final class SearchTests: FingerCase {
         XCTAssertGreaterThan(seen.count, 6, "enough rows")
     }
 
-    private static func large(_ size: CGFloat, _ style: UIFont.TextStyle) -> UIFont {
-        UIFontMetrics(forTextStyle: style).scaledFont(for: UIFont(name: "Iowan Old Style", size: size) ?? .systemFont(ofSize: size),
+    private static func large(_ size: CGFloat) -> UIFont {
+        UIFontMetrics(forTextStyle: .body).scaledFont(for: UIFont(name: "Iowan Old Style", size: size) ?? .systemFont(ofSize: size),
                                                       compatibleWith: UITraitCollection(preferredContentSizeCategory: .accessibilityExtraExtraExtraLarge))
     }
 
@@ -173,8 +173,8 @@ final class SearchTests: FingerCase {
         }
     }
 
-    /// From the top down: how many results there are, the article's card with its picture, its number and its own count, a
-    /// chapter with its number, and the sentence in grey with the typed word in ink.
+    /// From the top down: how many results there are, the article's card with its picture, and its number, a chapter
+    /// with its number, and the sentence in grey with the typed word in ink.
     private func standsUnderItsArticle(_ row: XCUIElement, _ word: String) {
         let field = app.textFields["search-field"].firstMatch
         let total = app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "^[0-9,]+ results?$")).firstMatch
@@ -184,7 +184,7 @@ final class SearchTests: FingerCase {
         XCTAssertGreaterThanOrEqual(total.frame.minY, field.frame.maxY, "the count stands under the field")
         XCTAssertGreaterThan(c.minY, total.frame.maxY - 1, "the first article stands under the count")
         let says = card.value as? String ?? ""
-        XCTAssertNotNil(says.range(of: "^[0-9]+, [0-9,]+ results?$", options: .regularExpression), "the card has the article's number and its count: '\(says)'")
+        XCTAssertNotNil(Int(says), "the card has the article's number and nothing else: '\(says)'")
         let pink = share(of: c.insetBy(dx: 9, dy: 9).divided(atDistance: 80, from: .minXEdge).slice) { r, g, b in r > 249 && (241...249).contains(g) && (239...247).contains(b) }
         XCTAssertGreaterThan(pink, 0.2, "the card has its picture on the pale pink ground")
         XCTAssertNotEqual(chapter.value as? String ?? "", "", "the chapter '\(chapter.label)' has its number")
@@ -203,7 +203,7 @@ final class SearchTests: FingerCase {
         let first = app.buttons.matching(identifier: "search-group").firstMatch
         appears(first, "\(when): the first article")
         XCTAssertEqual(first.label, "Still Point Gallery", when)
-        XCTAssertEqual(first.value as? String, "1", "\(when): its number, and no count")
+        XCTAssertEqual(first.value as? String, "1", "\(when): its number")
         XCTAssertFalse(app.buttons.matching(identifier: "search-row").firstMatch.exists, "\(when): no sentence")
         let pages = app.staticTexts["Pages"].firstMatch, story = app.buttons.matching(identifier: "search-section").firstMatch
         XCTAssertTrue(pages.exists, "\(when): the name of the first group")

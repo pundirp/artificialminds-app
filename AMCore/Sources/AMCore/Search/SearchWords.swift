@@ -36,7 +36,6 @@ public enum SearchWords {
     public static let noneMany = "Nothing on Artificial Minds has these words."
     public static let one = "1 result"
     public static func many(_ n: Int) -> String { grouped(n) + " results" }
-    public static func counted(_ n: Int) -> String { n == 1 ? one : many(n) }
     public static func more(_ n: Int) -> String { "Show \(n) more" }
     public static func showing(_ words: String) -> String { "These results are for \u{201C}\(words)\u{201D}." }
     public static let chapters = "No sentence has all these words. These chapters do."
@@ -66,7 +65,7 @@ public enum SearchWords {
     /// The second line: the count.
     public static func count(_ s: SearchStatus) -> String {
         guard case .results(let total, _, _) = s else { return "" }
-        return counted(total)
+        return total == 1 ? one : many(total)
     }
 
     /// What VoiceOver says once the reader has stopped typing: the two lines as they stand on the screen.

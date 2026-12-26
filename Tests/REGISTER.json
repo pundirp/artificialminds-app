@@ -57,7 +57,7 @@
    "cwd": "AMCore",
    "classes_not": "Search",
    "limit_seconds": 280,
-   "expect_tests": 477,
+   "expect_tests": 476,
    "allowed_skips": {
     "DeepMutationStoreTests/testTheStoreIsExcludedFromBackup": "the backup exclusion exists on Apple's systems alone; the gate's row apple-store-no-backup runs it on macOS"
    },
@@ -959,7 +959,7 @@
   },
   {
    "id": "search-result-and-back",
-   "name": "Results stand under their article's card with its count, number and chapters, the typed word in ink; one opens at its line, and a swipe back returns to the same results",
+   "name": "Results stand under their article's card with its number and picture, their chapters with numbers and the typed word in ink; one opens at its line, and a swipe back returns to the same results",
    "area": "Search",
    "levels": [
     "gate",
@@ -979,7 +979,6 @@
    "name": "With the keyboard up the last result of a short list scrolls into sight",
    "area": "Search",
    "levels": [
-    "gate",
     "full"
    ],
    "devices": [

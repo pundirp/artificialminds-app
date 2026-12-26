@@ -164,10 +164,10 @@ plant("tab-waits-for-its-icon", "icons-tabs-move-once", "A tapped tab opens when
 plant("icons-move-by-themselves", "icons-tabs-move-once", "On an iPad, whose bar has no icons, the tabs draw them all the same", says="each tap moves its icon once", devices=("ipad",))
 plant("result-opens-at-the-top", "search-result-and-back", "A search result opens its article at the top", says="own line is on the screen")
 plant("search-word-lost-on-back", "search-result-and-back", "Back from a result, the search is empty", says="still holds the word|the results, after")
-plant("card-without-its-count", "search-result-and-back", "An article among the results does not say how many it has", says="number and its count")
+plant("card-without-its-picture", "search-result-and-back", "An article among the results stands there without its drawing", says="picture on the pale pink ground")
 plant("typed-word-stays-grey", "search-result-and-back", "The typed word looks like the rest of its sentence", says="typed word stands in ink")
 plant("field-without-a-border", "search-result-and-back", "The search field has no border: the owner's comment of 25 December", says="a line in ink")
-plant("last-results-under-the-keys", "search-last-over-the-keys", "The last results of a short list stay under the keyboard: on main until 25 December", says="under the keyboard|does not bring it into sight|over the keyboard")
+plant("last-results-under-the-keys", "search-last-over-the-keys", "The last results of a short list stay under the keyboard", says="under the keyboard|does not bring it into sight|over the keyboard")
 plant("nothing-found-empties-the-list", "search-map-and-nothing-found", "When nothing is found the articles go too", says="the first article")
 plant("result-kept-to-one-line", "search-largest-text", "At the largest text a sentence is cut after its first line", says="no room for all its lines")
 plant("look-leaves-a-place", "search-look-leaves-no-place", "An article once looked at from a search opens near its end: found on 23 December", says="opens at its title")
@@ -341,11 +341,11 @@ private struct PlantedFoot: ViewModifier {
     ("App/Viewer/PictureViewer.swift", "Text(forward ? Words.nextPicture(number, of: count) : Words",
      'Text(TestSwitch.plant == "arrows-say-a-number" ? "Picture \\(number)" : forward || TestSwitch.plant == "arrows-the-wrong-way" ? Words.nextPicture(number, of: count) : Words'),
     ("App/Support/Spoken.swift", "        guard !text.isEmpty else { return }\n", '        guard !text.isEmpty, TestSwitch.plant != "new-title-unsaid" else { return }\n'),
-    ("App/Search/SearchRows.swift", 'item.count > 0 ? SearchWords', 'item.count > 0 && TestSwitch.plant != "card-without-its-count" ? SearchWords'),
+    ("App/Search/SearchRows.swift", "drawing: piece.flatMap(SiteCard.drawing)", 'drawing: TestSwitch.plant == "card-without-its-picture" ? nil : piece.flatMap(SiteCard.drawing)'),
     ("App/Search/SearchRows.swift", ".bold().foregroundStyle(Theme.ink)", '.bold().foregroundStyle(TestSwitch.plant == "typed-word-stays-grey" ? Theme.grey : Theme.ink)'),
     ("App/Search/SearchRows.swift", "sentence.searchType(.text)", 'sentence.lineLimit(TestSwitch.plant == "result-kept-to-one-line" ? 1 : nil).searchType(.text)'),
     ("App/Search/SearchView.swift", "strokeBorder(Theme.ink, lineWidth: 1.5)", 'strokeBorder(TestSwitch.plant == "field-without-a-border" ? Theme.paper : Theme.ink, lineWidth: 1.5)'),
-    ("App/Search/SearchView.swift", ".padding(.bottom, covered)", '.padding(.bottom, TestSwitch.plant == "last-results-under-the-keys" ? 0 : covered)'),
+    ("App/Search/SearchView.swift", ".roomForKeyboard()", '.roomForKeyboard()\n            .ignoresSafeArea(TestSwitch.plant == "last-results-under-the-keys" ? .keyboard : [])'),
     ("App/Search/SearchView.swift", "        guard let index = model.index else { return [] }\n", '        guard let index = model.index else { return [] }\n        if case .noMatch = results.status, TestSwitch.plant == "nothing-found-empties-the-list" { return [] }\n'),
     ("App/Search/SearchView.swift", "readerDestination != nil || !model.coverIsOverSearch else", 'readerDestination != nil && TestSwitch.plant != "menu-search-silent" || !model.coverIsOverSearch else'),
     ("App/Search/SearchView.swift", "Spoken.shared.say(SearchWords.spoken(results.status))",

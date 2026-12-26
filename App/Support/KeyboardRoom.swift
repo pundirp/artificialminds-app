@@ -17,17 +17,12 @@ private struct KeyboardRoom: ViewModifier {
 extension View {
     /// The screen ends at the keyboard's top edge, and at its own foot when there is no keyboard.
     func roomForKeyboard() -> some View { modifier(KeyboardRoom()) }
-
-    /// Tells how many points of the view's foot lie under the keyboard, for a screen that makes that room itself.
-    func coveredByKeyboard(_ points: Binding<CGFloat>) -> some View { background { KeyboardCover(points: points) } }
 }
 
 /// Whether a keyboard stands at the foot of the app's window, by its own frame.
 @Observable @MainActor final class Keyboard {
     static let shared = Keyboard()
     private(set) var shown = false
-    /// Where the keyboard stands or is going, on the screen.
-    @ObservationIgnored private(set) var frame = CGRect.null
 
     private init() {
         NotificationCenter.default.addObserver(forName: UIResponder.keyboardWillChangeFrameNotification, object: nil, queue: .main) { note in
@@ -38,7 +33,6 @@ extension View {
 
     /// `frame`: where the keyboard will stand, on the screen. A keyboard that floats takes no room.
     private func goes(to frame: CGRect) {
-        self.frame = frame
         let window = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }.first
         let now: Bool
         if let window {
@@ -48,51 +42,5 @@ extension View {
             now = frame.height > 1
         }
         if now != shown { withAnimation(.easeOut(duration: 0.25)) { shown = now } }
-    }
-}
-
-/// Lies behind a view and measures the keyboard's cover in UIKit's own places: a sheet that the system lifts for the
-/// keyboard is not laid out again, so it is also measured once the keyboard has come to rest.
-private struct KeyboardCover: UIViewRepresentable {
-    @Binding var points: CGFloat
-
-    func makeUIView(context: Context) -> Probe {
-        let v = Probe()
-        v.isUserInteractionEnabled = false
-        v.told = { new in
-            guard abs(new - points) > 0.5 else { return }
-            withAnimation(.easeOut(duration: 0.25)) { points = new }
-        }
-        return v
-    }
-    func updateUIView(_ v: Probe, context: Context) {}
-
-    final class Probe: UIView {
-        var told: (CGFloat) -> Void = { _ in }
-
-        override init(frame: CGRect) {
-            super.init(frame: frame)
-            _ = Keyboard.shared
-            for name in [UIResponder.keyboardWillChangeFrameNotification, UIResponder.keyboardDidChangeFrameNotification,
-                         UIResponder.keyboardDidHideNotification] {
-                NotificationCenter.default.addObserver(self, selector: #selector(measureSoon), name: name, object: nil)
-            }
-        }
-        required init?(coder: NSCoder) { nil }
-
-        override func layoutSubviews() { super.layoutSubviews(); measureSoon() }
-
-        /// After `Keyboard` has heard the same news.
-        @objc private func measureSoon() { DispatchQueue.main.async { [weak self] in self?.measure() } }
-
-        private func measure() {
-            guard let window else { return }
-            isAccessibilityElement = true; accessibilityIdentifier = "h21-probe"; accessibilityTraits = .staticText
-            accessibilityLabel = "shown \(Keyboard.shared.shown) keys \(Keyboard.shared.frame) window \(window.bounds) bounds \(bounds) here \(convert(bounds, to: nil)) keys here \(convert(Keyboard.shared.frame, from: window.screen.coordinateSpace))"
-            let keys = Keyboard.shared
-            guard keys.shown, !keys.frame.isNull else { return told(0) }
-            let there = convert(keys.frame, from: window.screen.coordinateSpace)
-            told(max(0, min(bounds.height, bounds.maxY - there.minY)))
-        }
     }
 }
