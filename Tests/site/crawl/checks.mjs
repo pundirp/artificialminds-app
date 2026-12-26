@@ -73,8 +73,8 @@ export async function law(w, { what, r }) {
 }
 
 // ---- Where the Light Begins: both answers worked out from the two places
-export async function light(w, { r }) {
-  if (!touched(r, /^#(line|title|body|amark|ptitle|pbody|psource|row|scar)/)) return;
+export async function light(w, { what, r }) {
+  if (what === 'the page opens' || !touched(r, /^#(line|title|body|amark|ptitle|pbody|psource|row|scar)/)) return;
   const { t } = w, is = await w.in(() => { const x = (i) => document.getElementById(i).textContent, a = document.getElementById('amark'), l = document.getElementById('line'); return { line: +l.getAttribute('aria-valuenow'), placed: !!x('title').trim() && document.getElementById('title').checkVisibility(), title: x('title'), body: x('body'), source: x('source'), scar: document.getElementById('scar').hidden ? '' : x('scar'), lit: [...document.querySelectorAll('.cell.inside')].map((e) => +e.dataset.i).sort((a, b) => a - b).join(), mark: a.getAttribute('aria-valuenow') === null ? null : +a.getAttribute('aria-valuenow'), ptitle: x('ptitle'), pbody: x('pbody'), psource: x('psource'), says: a.getAttribute('aria-valuetext') || '', here: [...document.querySelectorAll('li.here[data-g]')].map((e) => +e.dataset.g) }; });
   if (!is.placed) return;
   const L = t.facts.light[is.line], N = t.facts.things, bad = [], words = is.line === 0 ? 'everything is inside' : is.line === 10 ? 'nothing is inside' : `from the ${N[is.line]} up`;

@@ -324,7 +324,7 @@ async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); aw
       kinds.add(kind); const name = c.name; if (this.skipped(name) || /share|menu/i.test(c.words)) continue;
       for (const k of ['Enter', 'Space']) { if (!await this.in((n) => { const e = siteEyes.find(n); if (!e || !siteEyes.visible(e)) return false; e.focus({ preventScroll: true }); return document.activeElement === e; }, c.n)) break; const r = await this.act(`${name}, key ${k}`, () => this.key(k), { by: c });
         // A button that a press works and this key does not is dead for a reader with a keyboard.
-        if (r.lines[0] === 'nothing changes' && this.changed.has(name)) { const p = await this.press(c.n, `${name}, pressed after key ${k}`, { by: c }); if (!p.over && p.lines[0] !== 'nothing changes') this.rules.push({ what: name, says: `the key ${k} does nothing, and a press works` }); }
+        if (!r.lines.length && this.changed.has(name)) { const p = await this.press(c.n, `${name}, pressed after key ${k}`, { by: c }); if (p.lines?.length) this.rules.push({ what: name, says: `the key ${k} does nothing, and a press works` }); }
         if (r.lines[0] !== 'nothing changes') { for (const q of this.hints.openKeys || []) await this.act(`${name}, key ${k}, then key ${q}`, () => this.key(q), { quiet: true }); await this.act(`${name}, key ${k}, then key Escape`, () => this.key('Escape'), { quiet: true }); } }
     }
   }

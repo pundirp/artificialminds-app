@@ -32,7 +32,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: site-${{ github.ref }}
+  group: site-${{ github.ref }}${{ inputs.plants == 'yes' && '-plants' || '' }}
   cancel-in-progress: false
 
 defaults:
