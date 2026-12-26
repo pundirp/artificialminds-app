@@ -247,7 +247,7 @@ mine('message-icon-stands-still', 'IconMotionTests/testATappedIconMovesOnceAndTh
 mine('an-answer-is-missing', 'ExperimentsTests/testTheMirrorSearchTakesATypedLineAndFilesIt', "The Mirror Search's question has no No",
      says='the answer No', page="Array.from(document.querySelectorAll('button')).forEach(function (b) { if (b.textContent.trim() === 'No') b.remove(); }); return '';")
 mine('no-link-at-the-end', 'ExperimentsTests/testAnEssayAndItsExperimentLeadToEachOther', "An experiment's end does not lead back to its essay",
-     says="Back to the essay at the experiment's end", page="Array.from(document.querySelectorAll('.expnav .back')).forEach(function (b) { b.remove(); }); return '';")
+     says="Back to the essay stands at the experiment's end", page="Array.from(document.querySelectorAll('.expnav .back')).forEach(function (b) { b.remove(); }); return '';")
 
 # What wakes a screen test's fault: the app reads its name from the launch, and each test starts the app with the fault of
 # this round. tools/plant.py writes the tables.
