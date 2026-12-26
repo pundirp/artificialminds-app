@@ -1,0 +1,23 @@
+{ "product": "app", "area": "Motion", "order": 17,
+  "behaviours": [
+    { "id": "icons-tabs-and-menu",
+      "says": "A tapped icon on the tabs, the bar and the Menu moves once and the tap waits for nothing, and with Reduce Motion none moves.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/IconMotionTests/testATappedIconMovesOnceAndTheTapWaitsForNothing", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "icons-over-a-page",
+      "says": "So do the icons of the reader and of the picture viewer.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/IconMotionTests/testTheIconsOverAPageMoveAndActAtOnce", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "no-tab-between-search-and-page",
+      "says": "Nothing shows the tab under Search while a result opens.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/FlashTests/testNoTabShowsBetweenSearchAndAResult", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "picture-there-at-once",
+      "says": "A picture is there before its large file, with no film over it.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/FlashTests/testAPictureIsThereBeforeItsLargeFile", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "cards-open-without-black",
+      "says": "No card of Home opens over a black screen.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/FlashTests/testCardsOpenWithoutABlackScreen", "places": ["iPhone SE"]} ] }
+  ] }

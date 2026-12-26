@@ -1,0 +1,156 @@
+import XCTest
+
+/// One page back, by the arrow in the bar and by a finger from the left edge, and to the top of a list.
+final class GoingBackTests: FingerCase {
+    private var arrowBack: XCUIElement { app.buttons["reader-back"].firstMatch }
+
+    /// Where one page back is Home the logo stands alone, in the place it has on Home.
+    private func theLogoStandsAlone(_ when: String, line: UInt = #line) {
+        let logo = atRest(app.readerLogo)
+        XCTAssertFalse(arrowBack.exists, "\(when): no arrow", line: line)
+        let before = CGRect(x: window.minX, y: logo.minY, width: logo.minX - window.minX, height: logo.height)
+        XCTAssertLessThan(look(before).ink, Self.blankInk, "\(when): nothing is drawn before the logo", line: line)
+        XCTAssertGreaterThan(look(logo).ink, 0.01, "\(when): the logo is drawn", line: line)
+    }
+
+    private func theArrowIsThere(_ when: String, line: UInt = #line) {
+        until("the arrow is in reach \(when)", line: line) { isInReach(arrowBack) }
+        let a = arrowBack.frame
+        XCTAssertEqual(arrowBack.label, "Back")
+        XCTAssertGreaterThanOrEqual(min(a.width, a.height), 43.5, "\(when): the arrow is a finger's size", line: line)
+        XCTAssertLessThan(a.maxX, app.readerLogo.frame.minX, "\(when): it stands before the logo", line: line)
+    }
+
+    /// The arrow in the bar goes back one page: to the first essay, to the list, to an experiment's row and to the results of a search, and
+    /// it goes and comes with the bar. There is none where one page back is Home.
+    func testTheArrowGoesBackOnePage() {
+        launch()
+        openFromItsCard(.talkingMachine)
+        theLogoStandsAlone("in an essay from its card")
+        let logo = app.readerLogo.frame
+        openFromTheMenu(.law)
+        theArrowIsThere("in a second essay")
+        tap(arrowBack, "the arrow")
+        until("the first essay is back") { isPage(.talkingMachine) }
+        theLogoStandsAlone("in the first essay again")
+        tap(app.readerLogo, "the logo")
+        homeIsFresh("after the logo")
+        let home = app.buttons["bar-title"].firstMatch.frame
+        XCTAssertEqual(home.minX, logo.minX, accuracy: 1, "the logo stands where Home's does")
+        XCTAssertEqual(home.width, logo.width, accuracy: 1, "and is as large")
+        tap(app.buttons["continue-reading"].firstMatch, "Home's strip")
+        articleShown("the essay of the strip")
+        theLogoStandsAlone("in an essay from Home's strip")
+        leaveTheReader()
+
+        openEssay(.likelyStory)
+        theArrowIsThere("in an essay from Latest")
+        openFromTheMenu(.law)
+        tap(arrowBack, "the arrow")
+        until("the first essay is back") { isPage(.likelyStory) }
+        tap(arrowBack, "the arrow once more")
+        goes(app.readerLogo, "the essay, after the second tap")
+        XCTAssertTrue(tab("Latest").isSelected && isInReach(app.buttons["latest-" + Essay.likelyStory.id].firstMatch), "Latest, at the row")
+
+        openExperiment("mirror-search")
+        theArrowIsThere("in an experiment")
+        tap(arrowBack, "the arrow")
+        goes(app.readerLogo, "the experiment, after the arrow")
+        XCTAssertTrue(tab("Experiments").isSelected, "the list of experiments")
+
+        let field = searchInFull(for: "toddler"), row = found("search-row")
+        tap(row, "the first result")
+        articleShown("the article of the result")
+        closeTheColumn()
+        theArrowIsThere("over a search result")
+        drag(-0.5 * readable.height)
+        until("the arrow leaves with the bar") { !isInReach(arrowBack) }
+        showTheBar()
+        tap(arrowBack, "the arrow")
+        until("the results are back") { isInReach(field) && row.exists }
+        XCTAssertEqual(field.value as? String, "toddler", "with their word")
+    }
+
+    /// A finger that lands near the left edge, up to 28 points in, and goes across goes one page back, from an article and from an experiment. One
+    /// that lands further in does not, nor with the share panel up.
+    func testAFingerFromTheEdgeGoesOnePageBack() {
+        launch()
+        func across(from x: CGFloat, at share: CGFloat = 0.55) {
+            let w = window, y = w.minY + w.height * share
+            move(from: CGPoint(x: w.minX + x, y: y), to: CGPoint(x: w.minX + w.width * 0.7, y: y), hold: 0)
+            sleep(1)
+        }
+        for x in [44, 28, 5] as [CGFloat] {
+            openEssay(.toddler)
+            if x == 28 {
+                tap(app.buttons["Share"].firstMatch, "Share in the bar")
+                appears(any("share-heading"), "the share panel")
+                across(from: x, at: 0.75)
+                XCTAssertTrue(app.readerLogo.exists, "with the share panel up the page stays")
+                if any("share-heading").exists { tap(any("share-close"), "Close in the share panel") }
+                goes(any("share-heading"), "the share panel")
+            }
+            across(from: x)
+            XCTAssertEqual(app.readerLogo.exists, x > 30, "a finger from \(Int(x)) points in")
+            if app.readerLogo.exists { leaveTheReader() }
+        }
+        openExperiment("where-the-light-begins")
+        across(from: 22, at: 0.3)
+        goes(app.readerLogo, "the experiment, after a finger from 22 points in")
+    }
+
+    /// The page keeps every other drag that starts near its edge: a scroll, a short one, a slanting one, and on a phone one over a wide drawing
+    /// until the drawing is back at its start.
+    func testThePageKeepsItsOwnDragsAtTheEdge() {
+        launch(page: Essay.attention.path + "#stack", probe: """
+        (function () { var e = document.querySelector('div.scroll'), r = e.getBoundingClientRect();
+          return JSON.stringify({ y: Math.round(scrollY), left: Math.round(e.scrollLeft), top: Math.round(r.top), high: Math.round(r.height) }); })()
+        """)
+        closeTheColumn()
+        let w = window
+        func stays(_ what: String, line: UInt = #line) { XCTAssertTrue(app.readerLogo.exists, "\(what): the article stays", line: line) }
+        func drawing(_ key: String) -> CGFloat { CGFloat(pageSays()[key] as? Int ?? -1) }
+        for x in [8, 24] as [CGFloat] {
+            let was = pagePlace()
+            drag(-0.35 * w.height, from: CGPoint(x: w.minX + x, y: w.midY + w.height * 0.2))
+            stays("a scroll from \(Int(x)) points in")
+            XCTAssertGreaterThan(pagePlace() - was, 100, "a scroll from \(Int(x)) points in moves the page")
+        }
+        let edge = CGPoint(x: w.minX + 24, y: w.midY)
+        move(from: edge, to: CGPoint(x: edge.x + 46, y: edge.y))
+        stays("a short drag")
+        move(from: edge, to: CGPoint(x: edge.x + 76, y: edge.y + w.height * 0.3))
+        stays("a drag that goes down more than across")
+        guard !isPad else { return say("the drawing fits on an iPad") }
+
+        let end = Date().addingTimeInterval(40), goal = w.height * 0.35
+        while abs(drawing("top") - goal) > 60, Date() < end { drag(max(-w.height * 0.45, min(w.height * 0.45, goal - drawing("top"))), from: CGPoint(x: w.maxX - 12, y: w.midY), speed: 400, hold: 0.5) }
+        let y = w.minY + drawing("top") + min(drawing("high"), 180) / 2
+        move(from: CGPoint(x: w.maxX * 0.8, y: y), to: CGPoint(x: w.maxX * 0.3, y: y))
+        let away = drawing("left")
+        XCTAssertGreaterThan(away, 60, "the drawing scrolls sideways")
+        move(from: CGPoint(x: edge.x, y: y), to: CGPoint(x: edge.x + 96, y: y))
+        stays("a drag over a drawing that is not at its start")
+        XCTAssertLessThan(drawing("left"), away - 40, "that drag moved the drawing")
+        while drawing("left") > 0, Date() < end { move(from: CGPoint(x: w.midX, y: y), to: CGPoint(x: w.maxX * 0.9, y: y)) }
+        move(from: CGPoint(x: edge.x, y: y), to: CGPoint(x: w.maxX * 0.7, y: y), hold: 0)
+        goes(app.readerLogo, "the article, by the same drag once the drawing is at its start")
+    }
+
+    /// A tap on the tab that is chosen goes to the top of its list, however far down it was.
+    func testATapOnTheChosenTabGoesToTheTop() {
+        launch()
+        goTo("Latest")
+        let first = app.buttons["latest-" + Essay.law.id].firstMatch, today = app.buttons["gallery-today"].firstMatch
+        appears(first, "the first row of Latest")
+        for (name, top) in [("Latest", first), ("Gallery", today)] {
+            goTo(name)
+            appears(top, "the top of \(name)")
+            let end = Date().addingTimeInterval(12)
+            while Date() < end { flick() }
+            XCTAssertFalse(isInReach(top), "\(name) has gone far down")
+            tap(tab(name), "the \(name) tab once more")
+            until("\(name) is at its top") { isInReach(top) }
+        }
+    }
+}

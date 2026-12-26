@@ -24,16 +24,21 @@ extension FingerCase {
         return all.map { share(of: part, in: $0, holds) }.max() ?? 0
     }
 
-    /// A finger lands `up` points over the middle of a link, inside the room the page gives it round its words.
-    func tapOver(_ e: XCUIElement, up: CGFloat, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
+    /// A finger lands beside the middle of a thing, `up` points over it or `left` of it.
+    func tapOver(_ e: XCUIElement, up: CGFloat = 0, left: CGFloat = 0, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
         guard isThere(e, within: 10) else { return XCTFail("\(what): it is not there to tap", file: file, line: line) }
         let f = atRest(e)
-        tap(at: CGPoint(x: f.midX, y: f.midY - up))
+        tap(at: CGPoint(x: f.midX - left, y: f.midY - up))
     }
 
     /// A finger rests on a word until the system selects it.
     func restOn(_ p: CGPoint) {
         app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: p.x, dy: p.y)).press(forDuration: 1.2)
+    }
+
+    /// The share of a strip that has the sheets' hair line: the warm one of the cards and the fields, or the grey one between two rows.
+    func hairLine(in strip: CGRect, warm: Bool = true) -> Double {
+        share(of: strip) { r, g, b in abs(r - 217) < 8 && abs(g - (warm ? 208 : 217)) < 8 && abs(b - (warm ? 204 : 217)) < 8 }
     }
 
     /// The share of a part of the screen, as it is now, with a colour that `holds` says yes to (red, green, blue, 0 to 255).

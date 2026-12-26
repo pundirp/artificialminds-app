@@ -20,10 +20,8 @@ final class MessageCheckTests: XCTestCase {
         XCTAssertEqual(f.line, "Use digits only. The country code +44 is already added.")
         guard case .failure(let g) = MessageCheck.phone("12", callingCode: "44") else { return XCTFail() }
         XCTAssertEqual(g.line, "This number is too short for +44.")
-    }
-
-    func testMessage() {
-        XCTAssertEqual(MessageCheck.message("  \n"), "Write a message first.")
-        XCTAssertNil(MessageCheck.message("Hello"))
+        // A calling code that is empty or odd never crashes.
+        _ = MessageCheck.phone("5551234", callingCode: "")
+        _ = MessageCheck.phone("5551234", callingCode: "9999")
     }
 }

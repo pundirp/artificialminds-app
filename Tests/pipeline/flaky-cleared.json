@@ -1,4 +1,0 @@
-{
- "about": "The memory of flaky tests. A test that was flaky in two gates of main in a row fails every later gate until it has a row here: id, after_run (the number of the last gate run that is forgiven), what cured it (reason) and the date. A row is a change that tools/ready.py lists and a second agent signs. A row whose test has been quiet since can go.",
- "cleared": []
-}

@@ -55,15 +55,21 @@ class FingerCase: XCTestCase {
 
     /// Starts the app. Every start is offline, or asks a test server on this machine alone (`-uiTestingSiteAt` and its
     /// port): any other is refused, so that no test can call the live site.
-    func launch(_ start: Start = .fresh, _ more: [String] = [], textSize: String? = nil, environment: [String: String] = [:],
+    /// `step`: the app's own text size, 1 to 1.35. `intro`: Home still has its introduction. `lastVisit`: when the reader was
+    /// here before. `at`: the app is opened by this address, as a link in a message does it.
+    func launch(_ start: Start = .fresh, _ more: [String] = [], textSize: String? = nil, step: Double = 1, intro: Bool = false,
+                lastVisit: String = "", at address: String? = nil, environment: [String: String] = [:],
                 file: StaticString = #filePath, line: UInt = #line) {
         var arguments = ["-uiTesting"] + more
-        if !more.contains("-uiTestingSiteAt") { arguments.append("-uiTestingOffline") }
+        if !more.contains("-uiTestingSiteAt"), !more.contains("-uiTestingSiteDown") { arguments.append("-uiTestingOffline") }
         switch start {
-        case .fresh: arguments += ["-uiTestingFreshFolder", "-uiTestingForgetPlace", "-latestLastVisit", "", "-introDismissed", "YES", "-textStep", "1"]
+        case .fresh: arguments += ["-uiTestingFreshFolder", "-uiTestingForgetPlace", "-latestLastVisit", lastVisit, "-introDismissed", intro ? "NO" : "YES", "-textStep", "\(step)"]
         case .keeping: arguments += ["-uiTestingRestore", "-uiTestingForgetPlace"]
         case .comingBack: arguments.append("-uiTestingRestore")
         }
+        // The full run plays some tests in another state of the device: a place "..., turned" or "..., largest text" of the tree.
+        let state = ProcessInfo.processInfo.environment["AM_STATE"] ?? ""
+        let textSize = textSize ?? (state == "largest" ? "AccessibilityXXXL" : nil)
         if let textSize { arguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategory" + textSize] }
         guard Self.isCutOff(arguments) else {
             return XCTFail("refused to start the app: these switches would let it ask the live site: \(arguments)", file: file, line: line)
@@ -71,18 +77,25 @@ class FingerCase: XCTestCase {
         app.launchArguments = arguments
         app.launchEnvironment = environment
         knownWindow = nil
-        app.launch()
-        // What the app brings back may stand over the tabs.
-        if start != .comingBack {
+        if let address, let url = URL(string: address) {
+            #if AM_ISOLATED_REGRESSION
+            XCTFail("the build that is cut off hands nothing to the system: \(url)", file: file, line: line)
+            #else
+            app.open(url)
+            #endif
+        } else { app.launch() }
+        // What the app brings back, or was asked for, may stand over the tabs.
+        if start != .comingBack, address == nil, !more.contains("-uiTestingWidgets") {
             XCTAssertTrue(comes(within: 60) { tab("Home").exists }, "the app did not come up with its Home tab", file: file, line: line)
             settledLook(window, most: 1.5)
+            if state == "turned" { turn(.landscapeLeft, file: file, line: line) }
         }
     }
 
     /// Whether the app, started with these switches, can reach nothing outside this machine.
     static func isCutOff(_ arguments: [String]) -> Bool {
         guard arguments.contains("-uiTesting") else { return false }
-        if arguments.contains("-uiTestingOffline") { return true }
+        if arguments.contains("-uiTestingOffline") || arguments.contains("-uiTestingSiteDown") { return true }
         guard let at = arguments.firstIndex(of: "-uiTestingSiteAt"), at + 1 < arguments.count else { return false }
         return UInt16(arguments[at + 1]) != nil
     }
@@ -94,5 +107,12 @@ class FingerCase: XCTestCase {
         sleep(1)
         app.terminate()
         launch(.comingBack, more)
+    }
+
+    /// The port of a made-up site on this machine, for the few tests that need one: the full run starts them and names them.
+    func madeUpSite(_ name: String) throws -> String {
+        let port = ProcessInfo.processInfo.environment[name] ?? ""
+        guard UInt16(port) != nil else { throw XCTSkip("this run has no made-up site \(name)") }
+        return port
     }
 }

@@ -1,0 +1,71 @@
+{
+ "generated": "2026-12-24T18:51:52Z",
+ "totals": {"visitors_all": 676, "visitors_30d": 388, "views_all": 931, "visits_all": 406, "views_30d": 568, "visits_30d": 229},
+ "daily": [
+  {"day":"2026-09-26","views":0,"visits":0,"visitors":0}, {"day":"2026-09-27","views":0,"visits":0,"visitors":0}, {"day":"2026-09-28","views":0,"visits":0,"visitors":0}, {"day":"2026-09-29","views":0,"visits":0,"visitors":0},
+  {"day":"2026-09-30","views":2,"visits":1,"visitors":2}, {"day":"2026-10-01","views":1,"visits":1,"visitors":1}, {"day":"2026-10-02","views":1,"visits":1,"visitors":1}, {"day":"2026-10-03","views":0,"visits":0,"visitors":0},
+  {"day":"2026-10-04","views":0,"visits":0,"visitors":0}, {"day":"2026-10-05","views":0,"visits":0,"visitors":0}, {"day":"2026-10-06","views":3,"visits":1,"visitors":3}, {"day":"2026-10-07","views":0,"visits":0,"visitors":0},
+  {"day":"2026-10-08","views":5,"visits":4,"visitors":5}, {"day":"2026-10-09","views":5,"visits":3,"visitors":2}, {"day":"2026-10-10","views":0,"visits":0,"visitors":0}, {"day":"2026-10-11","views":3,"visits":3,"visitors":3},
+  {"day":"2026-10-12","views":1,"visits":1,"visitors":1}, {"day":"2026-10-13","views":1,"visits":1,"visitors":1}, {"day":"2026-10-14","views":1,"visits":1,"visitors":1}, {"day":"2026-10-15","views":0,"visits":0,"visitors":0},
+  {"day":"2026-10-16","views":1,"visits":1,"visitors":1}, {"day":"2026-10-17","views":1,"visits":1,"visitors":1}, {"day":"2026-10-18","views":1,"visits":1,"visitors":1}, {"day":"2026-10-19","views":1,"visits":1,"visitors":1},
+  {"day":"2026-10-20","views":1,"visits":1,"visitors":1}, {"day":"2026-10-21","views":2,"visits":2,"visitors":2}, {"day":"2026-10-22","views":3,"visits":3,"visitors":3}, {"day":"2026-10-23","views":1,"visits":1,"visitors":2},
+  {"day":"2026-10-24","views":1,"visits":1,"visitors":0}, {"day":"2026-10-25","views":4,"visits":1,"visitors":2}, {"day":"2026-10-26","views":2,"visits":2,"visitors":2}, {"day":"2026-10-27","views":8,"visits":7,"visitors":8},
+  {"day":"2026-10-28","views":5,"visits":2,"visitors":2}, {"day":"2026-10-29","views":12,"visits":2,"visitors":8}, {"day":"2026-10-30","views":2,"visits":2,"visitors":2}, {"day":"2026-10-31","views":17,"visits":1,"visitors":16},
+  {"day":"2026-11-01","views":4,"visits":3,"visitors":3}, {"day":"2026-11-02","views":17,"visits":3,"visitors":12}, {"day":"2026-11-03","views":9,"visits":4,"visitors":7}, {"day":"2026-11-04","views":5,"visits":3,"visitors":5},
+  {"day":"2026-11-05","views":14,"visits":3,"visitors":9}, {"day":"2026-11-06","views":4,"visits":1,"visitors":3}, {"day":"2026-11-07","views":5,"visits":2,"visitors":5}, {"day":"2026-11-08","views":4,"visits":1,"visitors":2},
+  {"day":"2026-11-09","views":2,"visits":2,"visitors":2}, {"day":"2026-11-10","views":3,"visits":3,"visitors":3}, {"day":"2026-11-11","views":10,"visits":7,"visitors":9}, {"day":"2026-11-12","views":6,"visits":2,"visitors":4},
+  {"day":"2026-11-13","views":36,"visits":7,"visitors":20}, {"day":"2026-11-14","views":16,"visits":13,"visitors":13}, {"day":"2026-11-15","views":22,"visits":14,"visitors":16}, {"day":"2026-11-16","views":18,"visits":13,"visitors":17},
+  {"day":"2026-11-17","views":45,"visits":12,"visitors":34}, {"day":"2026-11-18","views":20,"visits":14,"visitors":17}, {"day":"2026-11-19","views":3,"visits":3,"visitors":3}, {"day":"2026-11-20","views":6,"visits":6,"visitors":6},
+  {"day":"2026-11-21","views":8,"visits":6,"visitors":8}, {"day":"2026-11-22","views":3,"visits":3,"visitors":3}, {"day":"2026-11-23","views":0,"visits":0,"visitors":0}, {"day":"2026-11-24","views":1,"visits":1,"visitors":1},
+  {"day":"2026-11-25","views":2,"visits":2,"visitors":2}, {"day":"2026-11-26","views":0,"visits":0,"visitors":0}, {"day":"2026-11-27","views":0,"visits":0,"visitors":0}, {"day":"2026-11-28","views":0,"visits":0,"visitors":0},
+  {"day":"2026-11-29","views":2,"visits":1,"visitors":2}, {"day":"2026-11-30","views":4,"visits":3,"visitors":4}, {"day":"2026-12-01","views":16,"visits":5,"visitors":9}, {"day":"2026-12-02","views":16,"visits":5,"visitors":9},
+  {"day":"2026-12-03","views":4,"visits":4,"visitors":4}, {"day":"2026-12-04","views":11,"visits":8,"visitors":9}, {"day":"2026-12-05","views":0,"visits":0,"visitors":0}, {"day":"2026-12-06","views":2,"visits":1,"visitors":2},
+  {"day":"2026-12-07","views":16,"visits":6,"visitors":13}, {"day":"2026-12-08","views":8,"visits":3,"visitors":7}, {"day":"2026-12-09","views":13,"visits":5,"visitors":5}, {"day":"2026-12-10","views":19,"visits":16,"visitors":17},
+  {"day":"2026-12-11","views":90,"visits":71,"visitors":83}, {"day":"2026-12-12","views":30,"visits":18,"visitors":27}, {"day":"2026-12-13","views":1,"visits":1,"visitors":1}, {"day":"2026-12-14","views":50,"visits":37,"visitors":45},
+  {"day":"2026-12-15","views":17,"visits":5,"visitors":8}, {"day":"2026-12-16","views":11,"visits":5,"visitors":11}, {"day":"2026-12-17","views":1,"visits":1,"visitors":1}, {"day":"2026-12-18","views":5,"visits":4,"visitors":5},
+  {"day":"2026-12-19","views":35,"visits":1,"visitors":14}, {"day":"2026-12-20","views":25,"visits":5,"visitors":18}, {"day":"2026-12-21","views":12,"visits":4,"visitors":11}, {"day":"2026-12-22","views":155,"visits":11,"visitors":61},
+  {"day":"2026-12-23","views":22,"visits":9,"visitors":19}, {"day":"2026-12-24","views":1,"visits":1,"visitors":1}
+ ],
+ "monthly": [
+  {"month":"2026-09","views":19,"visits":9,"visitors":16}, {"month":"2026-10","views":82,"visits":44,"visitors":70}, {"month":"2026-11","views":269,"visits":131,"visitors":210},
+  {"month":"2026-12","views":560,"visits":223,"visitors":380}
+ ],
+ "projects": [
+  {"id":"stillpoint","name":"Stillpoint","views_all":83,"visitors_all":59,"views_30d":39,"visitors_30d":26}, {"id":"can-artificial-minds-feel","name":"Can Artificial Minds Feel? Search Me.","views_all":85,"visitors_all":51,"views_30d":50,"visitors_30d":25}, {"id":"artificial-minds-and-the-law","name":"Artificial Minds and the Law","views_all":40,"visitors_all":20,"views_30d":40,"visitors_30d":20},
+  {"id":"why-so-much-data","name":"Who Learns Faster, a Toddler or a Chatbot?","views_all":20,"visitors_all":15,"views_30d":11,"visitors_30d":7}, {"id":"did-ai-write-this","name":"A Likely Story","views_all":45,"visitors_all":32,"views_30d":22,"visitors_30d":13}, {"id":"artificial-mind-of-your-own","name":"A Talking Machine of Your Own","views_all":22,"visitors_all":18,"views_30d":10,"visitors_30d":8},
+  {"id":"A-Salon-of-Witnesses","name":"A Salon of Witnesses","views_all":50,"visitors_all":38,"views_30d":27,"visitors_30d":16}, {"id":"AI-future-canon","name":"AI Future Canon","views_all":36,"visitors_all":26,"views_30d":14,"visitors_30d":8}, {"id":"feeding-an-ai-agent-the-facts","name":"Your Order Is on the Truck","views_all":19,"visitors_all":18,"views_30d":8,"visitors_30d":7},
+  {"id":"folding-a-protein-folding-a-shirt","name":"Folding a Protein, Folding a Shirt","views_all":29,"visitors_all":22,"views_30d":13,"visitors_30d":9}, {"id":"lora-fine-tuning","name":"Same Camera, New Lens","views_all":15,"visitors_all":10,"views_30d":15,"visitors_30d":10}, {"id":"home","name":"Home","views_all":278,"visitors_all":191,"views_30d":119,"visitors_30d":69}
+ ],
+ "pages": [
+  {"path":"/","views_all":278,"visitors_all":191}, {"path":"/about/about.html","views_all":164,"visitors_all":145}, {"path":"/can-artificial-minds-feel/can-artificial-minds-feel.html","views_all":42,"visitors_all":27},
+  {"path":"/stillpoint/collection.html","views_all":42,"visitors_all":28}, {"path":"/stillpoint/stillpoint.html","views_all":41,"visitors_all":31}, {"path":"/artificial-minds-and-the-law/artificial-minds-and-the-law.html","views_all":40,"visitors_all":20},
+  {"path":"/site-map/site-map.html","views_all":37,"visitors_all":23}, {"path":"/AI-future-canon/ai-future-canon.html","views_all":36,"visitors_all":26}, {"path":"/did-ai-write-this/a-likely-story.html","views_all":32,"visitors_all":23},
+  {"path":"/A-Salon-of-Witnesses/who-killed-aldous-finch.html","views_all":29,"visitors_all":22}, {"path":"/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html","views_all":29,"visitors_all":22}, {"path":"/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html","views_all":21,"visitors_all":16},
+  {"path":"/artificial-mind-of-your-own/a-talking-machine-of-your-own.html","views_all":21,"visitors_all":17}, {"path":"/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html","views_all":17,"visitors_all":13}, {"path":"/feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html","views_all":15,"visitors_all":14},
+  {"path":"/lora-fine-tuning/same-camera-new-lens.html","views_all":15,"visitors_all":10}, {"path":"/did-ai-write-this/did-ai-write-this.html","views_all":13,"visitors_all":9}, {"path":"/can-artificial-minds-feel/c05-grammar-trap.html","views_all":10,"visitors_all":7},
+  {"path":"/can-artificial-minds-feel/c08-where-light-begins.html","views_all":10,"visitors_all":4}, {"path":"/can-artificial-minds-feel/c03-two-reports.html","views_all":9,"visitors_all":5}
+ ],
+ "countries": [
+  {"name":"United States","visitors":363}, {"name":"United Kingdom","visitors":12}, {"name":"Canada","visitors":3},
+  {"name":"Bangladesh","visitors":1}, {"name":"Brazil","visitors":1}, {"name":"Chile","visitors":1},
+  {"name":"India","visitors":1}, {"name":"Israel","visitors":1}, {"name":"Kazakhstan","visitors":1},
+  {"name":"Netherlands","visitors":1}, {"name":"Russia","visitors":1}, {"name":"Taiwan","visitors":1},
+  {"name":"Tunisia","visitors":1}, {"name":"Turkey","visitors":1}
+ ],
+ "browsers": [
+  {"name":"Safari","visitors":251}, {"name":"Chrome","visitors":136}, {"name":"Firefox","visitors":2}
+ ],
+ "systems": [
+  {"name":"iOS","visitors":180}, {"name":"macOS","visitors":153}, {"name":"Android","visitors":28},
+  {"name":"Linux","visitors":16}, {"name":"Windows","visitors":12}
+ ],
+ "sizes": [
+  {"name":"Phone","visitors":207}, {"name":"Desktop","visitors":72}, {"name":"Large screen","visitors":71},
+  {"name":"Tablet","visitors":39}, {"name":"Unknown","visitors":0}
+ ],
+ "referrers": [
+  {"name":"Google","visitors":4}, {"name":"chatgpt.com","visitors":1}, {"name":"l.meta.ai","visitors":1},
+  {"name":"www.verity.news","visitors":1}
+ ],
+ "sources": {"rows": [{"name": "Google", "visits": 4}, {"name": "chatgpt.com", "visits": 1}, {"name": "l.meta.ai", "visits": 1}, {"name": "verity.news", "visits": 1}], "no_source": 222, "visits": 229}
+}

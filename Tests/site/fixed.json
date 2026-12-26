@@ -1,0 +1,58 @@
+{
+ "about": "Kept by hand. What no file of the website can be asked, because the website itself is what is tested.",
+ "domain": "artificial-minds.org",
+ "app": {
+  "id": "R4UBQGZ5K9.org.artificial-minds.app",
+  "source": "DEVELOPMENT_TEAM and PRODUCT_BUNDLE_IDENTIFIER in project.yml",
+  "stays out of the app": [
+   "about/about.html#write-h"
+  ]
+ },
+ "root files": [
+  ".nojekyll",
+  "CNAME",
+  "robots.txt",
+  "sitemap.xml",
+  "feed.xml",
+  "llms.txt",
+  "manifest.json",
+  "404.html",
+  "search-index.json",
+  ".well-known/apple-app-site-association",
+  "google73dc605e5d4064b5.html",
+  "1b260b4647618aa6434a278ba00f6111.txt"
+ ],
+ "without title rules": [
+  "404.html",
+  "stats/stats.html"
+ ],
+ "form address, sha256": "cf85b9609049f6e51bac580b4fc34124f2a507d72b4840378f23be52d388c7d2",
+ "quiz": {
+  "the machine wrote": "A"
+ },
+ "twain": {
+  "0": "Mark Twain",
+  "1": "Mark Twain",
+  "2": "an AI model",
+  "3": "an AI model",
+  "source": "Life on the Mississippi, chapter 4, 1883"
+ },
+ "weights box": {
+  "bits in a number": 3.6,
+  "bytes in a token": 4,
+  "source": "read from the script of the figure. The page does not state these two numbers: a question for the owner"
+ },
+ "globe": {
+  "place": "Brooklyn",
+  "north": 40.65,
+  "west": 73.95,
+  "tilt": 23.44,
+  "seconds for a turn": 34
+ },
+ "movie": {
+  "blinks in a minute": 17,
+  "seconds of a blink": 0.12,
+  "eye jumps in a second": 3,
+  "seconds of an eye jump": 0.05
+ }
+}

@@ -416,7 +416,7 @@ final class DeepIndexFieldTests: XCTestCase {
                 XCTAssertEqual($0 as? IndexError, .unsupportedSchema(m), "schema \(s)")
             }
         }
-        let missing: [Any] = [NSNull(), true, false, [1], ["major": 1], "", "one", "v1", "1e0", "\u{FF11}", -1, -0.5, 1e300, "99999999999999999999"]
+        let missing: [Any] = [NSNull(), true, false, [1], ["major": 1], "", "one", "v1", "1e0", "\u{FF11}", -1, -0.5, 1e19, 9.3e18, Double(Int.max), 1e300, "99999999999999999999"]
         for s in missing {
             XCTAssertThrowsError(try decode { $0["schema"] = s }, "schema \(s)")
         }

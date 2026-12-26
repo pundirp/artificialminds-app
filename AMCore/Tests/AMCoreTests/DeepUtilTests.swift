@@ -103,6 +103,15 @@ final class DeepSHA256Tests: XCTestCase {
             (Data(repeating: 0xFF, count: 1000), "b4f73dff046400b76728ab32619e3d89e00132653725f660c62ab9fca975b372", "1000 x ff"),
             (Data(repeating: 0x00, count: 1000), "541b3e9daa09b20bf85fa273e5cbd3e80185aa4ec298e765db87742b70138a53", "1000 x 00"),
             (Data(repeating: 0x80, count: 64), "1df1b7ce1fd8fcbe20cde61646875e54fe38d8945ea7911afd59e025cc520a68", "64 x 80"),
+            (Data(repeating: 0x61, count: 1_000_000), "cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0", "a million times a"),
+            (Data("e\u{301}".utf8), "bf12767b0f2a56b2190075bae8169f656e3ce8d6357d4aff184bc6c7ea48f9f6", "awkward text"),
+            (Data("\u{1F469}\u{200D}\u{1F469}\u{200D}\u{1F467}".utf8), "81e8a05f6e8a541e34130a4f0d1e6f05319bc810f6c1df9d3f03bbb40c1fb3cc", "awkward text"),
+            (Data("\u{05E9}\u{05DC}\u{05D5}\u{05DD} \u{05E2}\u{05D5}\u{05DC}\u{05DD}".utf8), "5fdd1afb5cef74cd5b28d3e00fd12a2b638cefdc0642b99eb82822924713faca", "awkward text"),
+            (Data("a\u{200B}b".utf8), "8df62aef5f92e4c30c0c938497f55f60078c361a476e7e0448485194ad79f884", "awkward text"),
+            (Data("line1\r\nline2\r\n".utf8), "4ad3ef64dfb83f7a8f789bce6f30cc1f8d18491b14db4c875309b150d2a7d213", "awkward text"),
+            (Data("\u{FEFF}{}".utf8), "aa25e978046d680ef8740d837e6de5bc1e2a2dc6089dbda1012544b538d53f65", "awkward text"),
+            (Data("\u{FDFA}".utf8), "2957b6040008f134787774b121257159de6365ead7a400aaef33a0224ba96fb0", "awkward text"),
+            (Data("Z\u{351}\u{352}\u{353}".utf8), "838619ce5bc037e13abb4db4d52b0f452cc33d16f5d99aba8eded7fc2a171996", "awkward text"),
         ]
         for (d, want, name) in cases {
             XCTAssertEqual(SHA256Hex.portable(d), want, name)

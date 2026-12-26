@@ -1,8 +1,6 @@
-// What layout-widths.mjs and layout-text-sizes.mjs share. Every page of the bundle opens in WebKit with the app's own
-// layer on it and its rectangles are measured (measure.js); no pictures are compared.
-//   plan.windows     the windows a page is opened in
-//   plan.live        true: opened at the page's own size, then set to the largest size on the open page, as Settings
-//                    does it. false: opened afresh at every size Settings offers, as a reader who has chosen one sees it.
+// The work of layout-widths.mjs. Every page of the bundle opens in WebKit with the app's own layer on it and its rectangles
+// are measured (measure.js); no pictures are compared. A page opens at its own text size, and the larger sizes are then set
+// on the open page, as Settings does it: the largest in every window, all of them in a window with `every`.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -13,9 +11,9 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MEASURE = fs.readFileSync(path.join(HERE, 'measure.js'), 'utf8');
 const percent = (f) => Math.round(f * 100) + '%';
 
-export async function layout(check, plan, { root, out, only }) {
-  const started = Date.now(), s = site(root), offered = s.layer.sizes, { windows, live } = plan;
-  const factors = live ? [1, offered[offered.length - 1]] : offered;
+export async function layout(check, windows, { root, out, only }) {
+  const started = Date.now(), s = site(root), offered = s.layer.sizes;
+  const sizes = (window) => window.every ? offered : [1, offered[offered.length - 1]];
   const pages = only ? s.pages.filter((p) => only.includes(p.id)) : s.pages;
   if (only && pages.length !== only.length) throw new Error('--pages names a page that is not in the bundle. It has: ' + s.pages.map((p) => p.id).join(', '));
   // The app's layer is read before the browser starts: if a part of it cannot be found, the check says so once.
@@ -23,7 +21,7 @@ export async function layout(check, plan, { root, out, only }) {
   // The longest pages first, so that no worker is left alone with one at the end.
   const weight = (p) => fs.statSync(path.join(root, s.files[p.url])).size;
   const jobs = [...pages].sort((a, b) => weight(b) - weight(a)).flatMap((page) => windows.map((window) => ({ page, window })));
-  const planned = jobs.length * factors.length, faults = [], seconds = {};
+  const planned = jobs.reduce((n, j) => n + sizes(j.window).length, 0), faults = [], seconds = {};
   let measured = 0, texts = 0;
   const known = JSON.parse(fs.readFileSync(path.join(HERE, '../known-faults.json'), 'utf8')).filter((k) => k.check === check);
   fs.mkdirSync(out, { recursive: true });
@@ -89,7 +87,7 @@ export async function layout(check, plan, { root, out, only }) {
   async function work(browser) {
     for (let job; (job = jobs.shift());) {
       const { page, window } = job, t = Date.now();
-      let base = null, motion = 'reduce';
+      let motion = 'reduce';
       // A known UNSTEADY page rests at a chance layout under Reduce Motion, so its faults there come and go. The cause is
       // the same in every run: it is looked for under Reduce Motion, and the layout of that window is then measured with
       // ordinary motion. When the cause is gone, the row fails the check, and without the row the window is as all others.
@@ -106,22 +104,17 @@ export async function layout(check, plan, { root, out, only }) {
           faults.push({ page: page.id, window: window.name, width: window.width, factor: 1, kind: 'FAILED', where: 'the page', words: String(e.message).split('\n')[0].slice(0, 300), by: 0 });
         } finally { if (o) await o.close(); }
       }
-      for (const factor of factors) {
-        let o = null;
-        try {
-          o = await open(browser, s, page, window, factor, motion);
-          const labels = await look(o, page, window, factor, base);
-          if (factor === 1) base = labels;
-          if (live) {        // the larger size on the open page, as Settings changes it
-            await setText(o, page, factors[1]);
-            await look(o, page, window, factors[1], base);
-            break;
-          }
-        } catch (e) {
-          faults.push({ page: page.id, window: window.name, width: window.width, factor, kind: 'FAILED', where: 'the page', words: String(e.message).split('\n')[0].slice(0, 300), by: 0 });
-          if (live) break;
-        } finally { if (o) await o.close(); }
-      }
+      let o = null, factor = 1;
+      try {
+        o = await open(browser, s, page, window, 1, motion);
+        const base = await look(o, page, window, 1, null);
+        for (factor of sizes(window).slice(1)) {
+          await setText(o, page, factor);
+          await look(o, page, window, factor, base);
+        }
+      } catch (e) {
+        faults.push({ page: page.id, window: window.name, width: window.width, factor, kind: 'FAILED', where: 'the page', words: String(e.message).split('\n')[0].slice(0, 300), by: 0 });
+      } finally { if (o) await o.close(); }
       seconds[page.id] = (seconds[page.id] || 0) + (Date.now() - t) / 1000;
     }
   }
@@ -162,7 +155,7 @@ export async function layout(check, plan, { root, out, only }) {
   fs.writeFileSync(path.join(out, check + '.json'), JSON.stringify({ check, planned, measured, texts, seconds, faults }, null, 1));
   return {
     ok: !lines.some((l) => l.startsWith('FAULT')), lines,
-    summary: `${pages.length} pages${only ? ' (a part, chosen by hand)' : ''}, ${windows.length} windows (${windows.map((w) => w.width).join(', ')}), text ${factors.map(percent).join(', ')}: ${measured} of ${planned} measured, ${texts} pieces of text, ${groups.size} places with a fault, ${old.size} known, ${Math.round((Date.now() - started) / 1000)} s with ${workers} at a time`,
+    summary: `${pages.length} pages${only ? ' (a part, chosen by hand)' : ''}, ${windows.length} windows (${windows.map((w) => w.width).join(', ')}), text ${offered.map(percent).join(', ')}: ${measured} of ${planned} measured, ${texts} pieces of text, ${groups.size} places with a fault, ${old.size} known, ${Math.round((Date.now() - started) / 1000)} s with ${workers} at a time`,
   };
 }
 

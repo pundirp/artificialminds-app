@@ -1,0 +1,11 @@
+{ "product": "app", "area": "Keyboard", "order": 18,
+  "behaviours": [
+    { "id": "escape-closes",
+      "says": "Escape closes every screen, and the arrow keys change the picture.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/KeyboardTests/testEscapeClosesEveryScreen", "places": ["iPad Pro 13-inch"]} ] },
+    { "id": "no-keyboard-without-a-field",
+      "says": "No keyboard stands on a screen that has no field.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/KeyboardTests/testNoKeyboardWithoutAField", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] }
+  ] }
