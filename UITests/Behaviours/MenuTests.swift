@@ -47,7 +47,7 @@ final class MenuTests: FingerCase {
         pageShown(.attention)
         leaveTheReader()
         list = openMenu()
-        drag(0.8 * list.height, in: list, speed: 1500, hold: 0)
+        drag(0.8 * list.height, in: list, speed: 2400, hold: 0)
         until("a pull from its top closes the Menu") { !menuIsUp }
         XCTAssertFalse(app.readerLogo.exists, "and opens nothing")
 

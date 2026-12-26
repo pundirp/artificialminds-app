@@ -86,6 +86,7 @@ extension FingerCase {
         // By the system's own button. A tap at a place in the app makes the tool answer the question first, always with Allow.
         if f.isNull { return false }
         choice.tap()
+        if !comes(within: 3, { !choice.exists }), choice.exists { tapWhere(choice.frame) }       // it was still on its way up
         goes(choice, "the system's question, after \(answer)")
         return true
     }
@@ -227,6 +228,8 @@ extension FingerCase {
     @discardableResult
     func bring(_ e: XCUIElement, _ what: String, in part: CGRect? = nil, file: StaticString = #filePath, line: UInt = #line) -> CGRect {
         let whole = part ?? readable, a = room(in: whole), clear = a.insetBy(dx: 0, dy: 12)
+        // The keyboard's row of suggestions stands over its keys and is no part of its frame: a finger starts above it.
+        let hand = keyboardTop == nil ? a : CGRect(x: a.minX, y: a.minY, width: a.width, height: max(60, a.height - 50))
         let end = Date().addingTimeInterval(45)
         // On a long article every question to the tool takes up to half a second, so each place is asked for once.
         func place() -> CGRect { e.exists ? atRest(e, most: 3) : .null }
@@ -239,7 +242,7 @@ extension FingerCase {
             guard !f.isNull, f.height > 1 else {
                 // Not made yet: a long list makes its rows as they come near. Down to the list's end, then up once.
                 let before = look(a)
-                drag((down ? -0.7 : 0.7) * a.height, in: a)
+                drag((down ? -0.7 : 0.7) * hand.height, in: hand)
                 if settledLook(a, most: 1.5).differs(from: before) < Self.sameLook {
                     if turned { break }
                     turned = true
@@ -267,14 +270,14 @@ extension FingerCase {
             let goAway = abs(gap) < 170 && before * gap < 0 && !away
             away = goAway
             if goAway {
-                drag(gap < 0 ? -170 : 170, in: a, x: column, speed: 400, hold: 0.5)
+                drag(gap < 0 ? -170 : 170, in: hand, x: column, speed: 400, hold: 0.5)
                 gain = 1
-            } else if abs(gap) > a.height * 1.6 { flick(down: gap > 0, in: a, x: column) } else {
+            } else if abs(gap) > a.height * 1.6 { flick(down: gap > 0, in: hand, x: column) } else {
                 if before * gap < 0 { gain = min(gain * 1.5, 6) }            // it went past: a shorter drag this time
-                asked = min(a.height - 20, max(24, abs(gap) / gain))
+                asked = min(hand.height - 20, max(24, abs(gap) / gain))
                 // Something under the finger may take the drag for itself: when nothing moved, once from the margin.
                 // A short one is slow, or it glides past.
-                drag(gap < 0 ? asked : -asked, in: a, x: stuck % 2 == 1 ? a.maxX - 12 : column, speed: asked < 200 ? 400 : 700, hold: asked < 200 ? 0.5 : 0.35)
+                drag(gap < 0 ? asked : -asked, in: hand, x: stuck % 2 == 1 ? a.maxX - 12 : column, speed: asked < 200 ? 400 : 700, hold: asked < 200 ? 0.5 : 0.35)
             }
             before = gap
             let stood = f
@@ -342,6 +345,7 @@ extension FingerCase {
         let place = f.insetBy(dx: 2, dy: 2)
         let near = all.filter { (x: Seen) -> Bool in
             guard Self.kinds[x.type] != nil, x.frame.intersects(place) else { return false }
+            if (x.label + x.id).isEmpty, x.frame.contains(window) { return false }                      // a ground as large as the screen: the picture tells
             if x.inPage, [.staticText, .image, .other].contains(x.type) { return false }                 // a page's words and pictures cover nothing
             // The system's own frame round a whole screen calls itself a bar. A bar that covers is a strip.
             if [.toolbar, .navigationBar, .tabBar].contains(x.type), x.frame.height > window.height / 2 { return false }
@@ -403,12 +407,12 @@ extension FingerCase {
 
     /// Brings something to the middle of the screen, or near it. Returns where it stands.
     @discardableResult
-    func bringToTheMiddle(_ e: XCUIElement, _ what: String, file: StaticString = #filePath, line: UInt = #line) -> CGRect {
+    func bringToTheMiddle(_ e: XCUIElement, _ what: String, x: CGFloat? = nil, file: StaticString = #filePath, line: UInt = #line) -> CGRect {
         var f = bring(e, what, file: file, line: line)
         let end = Date().addingTimeInterval(20), room = readable
         while Date() < end, abs(f.midY - room.midY) > 60 {
             let gap = f.midY - room.midY
-            drag(-(gap < 0 ? min(gap * 0.7, -24) : max(gap * 0.7, 24)), speed: 500, hold: 0.4)
+            drag(-(gap < 0 ? min(gap * 0.7, -24) : max(gap * 0.7, 24)), x: x, speed: 500, hold: 0.4)
             f = atRest(e)
         }
         return f

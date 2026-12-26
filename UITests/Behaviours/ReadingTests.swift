@@ -331,8 +331,8 @@ final class ReadingTests: FingerCase {
         openEssay(.canon)
         closeTheColumn()
         let card = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Open details for Exhalation'")).firstMatch
-        bring(card, "a book on the shelf")
-        drag(-60)
+        bringToTheMiddle(card, "a book on the shelf")
+        drag(-120, speed: 400, hold: 0.5)
         barStands(false, "over the shelf")
         let stood = atRest(card)
         tap(card, "a book on the shelf")
