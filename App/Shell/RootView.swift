@@ -62,6 +62,8 @@ struct RootView: View {
                 CountTraceLabel()
                 Text(InkRecord.shared.played.joined(separator: ", ")).font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)
                     .accessibilityIdentifier("app-trace-icons")
+                TimelineView(.periodic(from: .now, by: 1)) { _ in Text(BreakLog.lines.joined(separator: " | ")).font(.system(size: 1)).opacity(0.01) }.allowsHitTesting(false)
+                    .accessibilityIdentifier("app-trace-break")
                 Text(OpeningRecord.shared.words).font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)
                     .accessibilityIdentifier("app-trace-opening")
             }

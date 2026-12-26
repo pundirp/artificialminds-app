@@ -31,6 +31,7 @@ final class Opening {
 
     /// The tabs come now, on Home, with no address and no screen to bring back.
     func begin() {
+        BreakLog.say("begin, expected \(expected), for an address \(Self.forAnAddress), system still \(UIAccessibility.isReduceMotionEnabled)")
         guard expected else { return }
         expected = false
         plays = true
@@ -48,6 +49,7 @@ final class Opening {
         plays = false
         clock.stop()
         let passed = started == 0 ? 0 : (CACurrentMediaTime() - started) * 1000 * LogoOpening.milliseconds / length
+        BreakLog.say("ended \(why), home \(home), logo \(logo)")
         OpeningRecord.shared.ended = "\(why) at \(Int(ms)) of \(Int(passed))"
     }
 
@@ -194,6 +196,7 @@ private struct FingerWatch: UIViewRepresentable {
 /// Knows before the first picture whether the system started the app for an address. SwiftUI hands the address itself over later.
 final class AppStart: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, configurationForConnecting session: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+        BreakLog.say("configuration asked, \(options.urlContexts.count) addresses, \(options.userActivities.count) activities")
         if !options.urlContexts.isEmpty || !options.userActivities.isEmpty { Opening.forAnAddress = true }
         return UISceneConfiguration(name: nil, sessionRole: session.role)
     }
@@ -213,4 +216,10 @@ final class OpeningRecord {
         String(format: "began %d; ended %@; stands %@; name %.2f %.2f %.2f %.2f; pictures %d", began, ended, stands ? "yes" : "no",
                name.minX, name.minY, name.width, name.height, pictures)
     }
+}
+
+/// Scratch branch of the second reader only: what happened at the start, in milliseconds since the first line.
+@MainActor enum BreakLog {
+    static var lines: [String] = [], zero = CACurrentMediaTime()
+    static func say(_ s: String) { if AppModel.uiTesting { lines.append("\(Int((CACurrentMediaTime() - zero) * 1000)) " + s) } }
 }

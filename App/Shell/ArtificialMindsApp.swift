@@ -33,6 +33,7 @@ struct ArtificialMindsApp: App {
                 .task { model.trace("launch: the scene's task, pid \(ProcessInfo.processInfo.processIdentifier)"); await model.start() }
         }
         .onChange(of: scenePhase) { _, phase in
+            BreakLog.say("phase \(phase)")
             model.trace("scene phase: \(phase == .active ? "active" : phase == .background ? "background" : "inactive")")
             if phase == .active { model.readingResumed(); Task { await model.refresh(force: false) } }
             if phase == .background { model.readingPaused(); model.saveState() }

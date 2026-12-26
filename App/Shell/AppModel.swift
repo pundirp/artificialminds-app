@@ -445,6 +445,7 @@ final class AppModel {
     /// opened over Home). Links inside the app use `open(_:)`. `-uiTestingOld F18R` keeps the way before this fix.
     func openFromOutside(_ url: URL, via: String) {
         trace("address in by \(via): \(url.absoluteString)")
+        BreakLog.say("address by \(via), launch \(launch)")
         Opening.shared.skip()
         if TestSwitch.old("F18R") { open(url); return }
         #if DEBUG
