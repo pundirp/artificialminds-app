@@ -112,7 +112,9 @@ class FingerCase: XCTestCase {
     /// The reader goes to the phone's own Home and comes back to the app, which was not quit.
     func leaveAndReturn(file: StaticString = #filePath, line: UInt = #line) {
         XCUIDevice.shared.press(.home)
+        until("the app is away", file: file, line: line) { app.state != .runningForeground }
         sleep(2)
+        XCTAssertNotEqual(app.state, .notRunning, "the app still runs while it is away", file: file, line: line)
         app.activate()
         until("the app is back in front", within: 15, file: file, line: line) { isInReach(tab("Home")) }
     }

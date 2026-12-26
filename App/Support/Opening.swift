@@ -21,8 +21,9 @@ final class Opening {
     private(set) var home = CGRect.null
     private(set) var logo = CGRect.null
     /// When Home was there with both, and how long the opening had played.
-    @ObservationIgnored private var came: Double?
+    private var came: Double?
     @ObservationIgnored private var passed = 0.0
+    @ObservationIgnored private var told = 0.0
     @ObservationIgnored private var began: CFTimeInterval = 0
     /// The tabs are there, so what the reader does has something to act on. `early`: what they did before that.
     @ObservationIgnored private var tabs = false
@@ -50,7 +51,9 @@ final class Opening {
         OpeningRecord.shared.began += 1
         clock.run(3600) { [weak self] t in
             guard let self, plays else { return }
-            passed = t * 3_600_000 / slow
+            // While the app loads it can miss many pictures in a row. The opening then plays that much later and skips nothing.
+            passed += min(t * 3_600_000 - told, 50) / slow
+            told = t * 3_600_000
             let now = LogoOpening.moment(passed, home: came)
             if now != ms { ms = now }
             if now >= LogoOpening.milliseconds { end("done") }

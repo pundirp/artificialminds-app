@@ -75,6 +75,7 @@ final class OpeningTests: FingerCase {
 
         // A reader who leaves while the app still loads finds Home on the way back, and no opening.
         launch(.comingBack, ["-uiTestingForce", "OPENING,SLOWSTART"])
+        until("the opening is under way") { any("app-trace-opening").label.hasPrefix("began 1") }
         leaveAndReturn()
         sleep(1)
         let left = told()

@@ -3,8 +3,8 @@
 One line for each decision: date | who asked | behaviour | COVERED, EXTEND, NEW, OUT or WAITING | why.
 A change of the gate has the word "gate". A higher budget has "budget" and "owner approved".
 
-2026-12-26 | the app's opening | opening-gives-way | WAITING | new: split from opening-plays-once after the second read asked for scrolls, keys and leaving while the app loads. One test held all of it and came near the three minutes that a test may take on an iPad
-2026-12-26 | the app's opening | opening-plays-once | WAITING | new: the opening that the owner approved. One screen test in the full run, and one unit test that holds the port against Astra's own script
+2026-12-26 | the app's opening | opening-gives-way | NEW | the steward: no behaviour says that a reader's finger, scroll or key goes before the opening; icons-tabs-and-menu says it of icons alone. In one test with opening-plays-once it came near the three minutes at which a test is ended. An iPhone SE and an iPad show it
+2026-12-26 | the app's opening | opening-plays-once | NEW | the steward: no behaviour says what stands over Home at a cold launch, and every other test starts without the opening. One screen test in the full run, and one unit test that holds the port against Astra's own script
 2026-12-26 | a reviewer | sheets-fill-after-a-turn, gate | EXTEND | readers met the grey foot on a turned iPad, and the full run alone saw it. offline-notice makes room
 2026-12-26 | a reviewer | home-low-card-in-sight, gate | EXTEND | readers met the card that opens out of sight, and the full run alone saw it. experiment-close-returns makes room
 2026-12-26 | a reviewer | settings-scroll-sets-nothing, gate | EXTEND | readers met a scroll that set a row, and the full run alone saw it. outside-link makes room

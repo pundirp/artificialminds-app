@@ -28,5 +28,5 @@
     { "id": "opening-gives-way",
       "says": "A finger, a scroll or a key ends the opening at once and does its job, and a turn does not start it again.",
       "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/OpeningTests/testWhateverTheReaderDoesEndsItAtOnce", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] }
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/OpeningTests/testWhateverTheReaderDoesEndsItAtOnce", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] }
   ] }
