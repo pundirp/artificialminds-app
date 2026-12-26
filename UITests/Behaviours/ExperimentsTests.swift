@@ -12,12 +12,14 @@ final class ExperimentsTests: FingerCase {
             let b = page.buttons[name].firstMatch
             bring(b, "\(name) in The Mirror Search")
             tap(b, "\(name) in The Mirror Search")
+            say("\(name) is pressed")          // it once hung for three minutes and left no word of where
         }
         let field = page.textFields.firstMatch, line = "blue sky"
         appears(field, "the field for one line")
         bring(field, "the field for one line")
         typeWords(line, into: field, "the field for one line", pause: 2)
         until("the field holds the typed line '\(line)'", within: 4) { (field.value as? String)?.lowercased() == line }
+        say("the line is typed")
         let file = page.buttons["File it"].firstMatch, keys = app.keyboards.firstMatch
         appears(file, "File it")
         let f = atRest(file)
@@ -25,6 +27,7 @@ final class ExperimentsTests: FingerCase {
         tap(file, "File it")
         let shown = page.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", line)).firstMatch
         appears(shown, "the filed line on the page", within: 6)
+        say("the line is filed")
         appears(page.staticTexts["Did you find the one doing the looking?"].firstMatch, "the page's question")
         let unsure = page.buttons["I'm not sure"].firstMatch
         bring(unsure, "the answer I'm not sure")
