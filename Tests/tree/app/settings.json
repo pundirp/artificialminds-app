@@ -27,13 +27,5 @@
     { "id": "settings-keep-row",
       "says": "The Gallery's row shows its name, the size and the switch and nothing else, but for one line on a full device, and a tap or a push turns it.",
       "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/KeepGalleryTests/testTheRowSaysOnlyItsNameAndTheSize", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
-    { "id": "settings-sections",
-      "says": "No hair line stands in Settings, space parts its three sections, and Send a message stands last.",
-      "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SettingsTests/testSettingsHasNoLinesAndItsSectionsStandApart", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
-    { "id": "settings-spoken",
-      "says": "VoiceOver has the text size and the Gallery's switch as one control each, can use both, and does not read the preview.",
-      "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SettingsTests/testVoiceOverHasTheSliderAndTheSwitch", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] }
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/KeepGalleryTests/testTheRowSaysOnlyItsNameAndTheSize", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] }
   ] }

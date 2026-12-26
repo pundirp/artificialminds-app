@@ -6,10 +6,10 @@ A change of the gate has the word "gate". A higher budget has "budget" and "owne
 2026-12-26 | fable/settings-1226-h22 | settings-four-sizes | EXTEND | the owner's slider takes the place of the four rows and the dot; the tap, the As, the drag, the preview, a finger on the words round it and Reduce Motion join the test
 2026-12-26 | fable/settings-1226-h22 | settings-scroll-sets-nothing, gate | EXTEND | the same test in the same place of the gate: the finger goes down on the slider and on the switch, where the rows were
 2026-12-26 | fable/settings-1226-h22 | settings-keep-and-remove | EXTEND | Keep and Remove are one switch now; the test measures the bytes on the device, no longer the words of the row
-2026-12-26 | fable/settings-1226-h22 | settings-keep-carries-on | WAITING | the owner: the download goes on by itself and the row says nothing of it, so nothing else would show that it stopped
-2026-12-26 | fable/settings-1226-h22 | settings-keep-row | WAITING | the owner: "It's just a setting, they switch it on and tell them 44 MB. And that's it"
-2026-12-26 | fable/settings-1226-h22 | settings-sections | WAITING | the owner: the lines divided more strongly than the headings. sheets-share-edges looks at margins, not at lines
-2026-12-26 | fable/settings-1226-h22 | settings-spoken | WAITING | two controls of the app's own drawing, which VoiceOver has only by what the app says of them
+2026-12-26 | fable/settings-1226-h22 | settings-keep-carries-on | NEW | the steward: no behaviour says that a download nobody sees goes on by itself, and one that gives up after a failure leaves settings-keep-and-remove green. The two took 72 and 93 seconds: joined they come near the 180 at which a test is ended
+2026-12-26 | fable/settings-1226-h22 | settings-keep-row | NEW | the steward: no behaviour says what the row may show and which push turns the switch. The owner: "It's just a setting, they switch it on and tell them 44 MB. And that's it"
+2026-12-26 | fable/settings-1226-h22 | sheets-share-edges | EXTEND | the steward: Settings is one of the five sheets, and its missing hair lines, its sections and its last row join the test that measures it. settings-sections was asked for
+2026-12-26 | fable/settings-1226-h22 | controls-named-and-sized | EXTEND | the steward: the same promise to a VoiceOver reader, for two controls of the app's own drawing: a value, a swipe, a double tap, one stop each. settings-spoken was asked for
 2026-12-26 | fable/settings-1226-h22 | card-drawings | NEW | the owner saw a white box on the card of article 2; one second in the quick check
 2026-12-26 | a reviewer | sheets-fill-after-a-turn, gate | EXTEND | readers met the grey foot on a turned iPad, and the full run alone saw it. offline-notice makes room
 2026-12-26 | a reviewer | home-low-card-in-sight, gate | EXTEND | readers met the card that opens out of sight, and the full run alone saw it. experiment-close-returns makes room

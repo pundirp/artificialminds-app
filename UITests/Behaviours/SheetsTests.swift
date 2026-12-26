@@ -48,7 +48,8 @@ final class SheetsTests: FingerCase {
         }
     }
 
-    /// The header, the close button, the margins, a row, its words and an article's card stand alike on all five sheets.
+    /// The header, the close button, the margins, a row, its words and an article's card stand alike on all five sheets. Settings alone has
+    /// no hair lines: space parts its sections.
     func testTheFiveSheetsShareTheirEdges() {
         launch()
         openEssay(.toddler)
@@ -61,6 +62,7 @@ final class SheetsTests: FingerCase {
         let size = frame(buttons("Privacy policy").firstMatch, "the row Privacy policy"), reading = frame(any("settings-reading"), "the heading Reading")
         let settings = Sheet(name: "Settings", close: frame(inFront(buttons("Close")), "the way out of Settings"), lead: frame(any("settings-title"), "the title Settings"),
                              first: reading, row: size, heading: reading, words: words(of: size, after: 0))
+        settingsStandsInSections()
         closeSettings()
 
         let list = openContents(), card = frame(list.buttons["contents-card"].firstMatch, "the card in Contents")
@@ -110,5 +112,44 @@ final class SheetsTests: FingerCase {
         XCTAssertEqual(searchField.height, menu.lead.height, accuracy: 0.6, "the two fields are as high")
         // On a phone all sheets but Share are as high, so their headers stand at one height.
         if !isPad { for s in [contents, search, settings] { XCTAssertEqual(s.close.midY, menu.close.midY, accuracy: 1, "\(s.name): its header stands as high as the Menu's") } }
+    }
+
+    /// No hair line stands in Settings. Its three sections are parted by 40 points over a heading after a row,
+    /// which brings 12 of its own, and by 56 after the preview box. 8 stand under each heading. In the last
+    /// one the row that leaves the app stands under the two that do not.
+    private func settingsStandsInSections() {
+        let list = settingsList, slider = sizeSlider
+        let inside = app.scrollViews.containing(.any, identifier: "size-slider").firstMatch
+        noHairLineStands("the top of Settings", in: list, but: slider)
+        let second = atRest(inside.staticTexts["On this device"].firstMatch), keep = any("keep-gallery").frame
+        say("the preview ends at \(slider.preview.maxY), the second heading \(second), its row \(keep)")
+        XCTAssertEqual(second.minY - slider.preview.maxY, 56, accuracy: 1.5, "the space over the second section")
+        XCTAssertEqual(keep.minY - second.maxY, 8, accuracy: 1.5, "the space under its heading")
+        let last = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Send a message'")).firstMatch
+        bring(last, "Send a message, the last row", in: list)
+        let third = atRest(inside.staticTexts["Artificial Minds"].firstMatch), about = buttons("About Artificial Minds").firstMatch.frame, over = any("keep-gallery").frame
+        say("the switch's row \(over), the third heading \(third), its first row \(about)")
+        XCTAssertEqual(third.minY - over.maxY, 40, accuracy: 1.5, "the space over the third section")
+        XCTAssertEqual(about.minY - third.maxY, 8, accuracy: 1.5, "the space under its heading")
+        // The two rows that open here stand together, and the one that opens in Safari comes after them.
+        let privacy = buttons("Privacy policy").firstMatch.frame
+        XCTAssertEqual(privacy.minY, about.maxY, accuracy: 1, "Privacy policy follows About Artificial Minds")
+        XCTAssertEqual(atRest(last).minY, privacy.maxY, accuracy: 1, "Send a message follows Privacy policy")
+        noHairLineStands("the foot of Settings", in: list, but: slider)
+    }
+
+    /// A line is a row of the picture that is a light grey over more than half of the sheet's width.
+    private func noHairLineStands(_ what: String, in list: CGRect, but control: SizeSlider, file: StaticString = #filePath, line: UInt = #line) {
+        settledLook(list, most: 2)
+        // Left out are the slider with its own line, and the words of the preview, which fade through every shade.
+        let slider = control.element.frame, preview = control.preview
+        let part = CGRect(x: slider.minX, y: list.minY.rounded(), width: slider.width.rounded(), height: (list.height - 1).rounded())
+        let rows = points(part, in: XCUIScreen.main.screenshot().image)
+        XCTAssertGreaterThan(rows.count, 200, "\(what): a picture of it", file: file, line: line)
+        let lines = rows.indices.filter { y in
+            let there = part.minY + CGFloat(y)
+            return !(slider.minY...slider.maxY).contains(there) && !(preview.minY...preview.maxY).contains(there) && rows[y].filter { (195...243).contains($0) }.count * 2 > rows[y].count
+        }
+        XCTAssertEqual(lines.map { Int(part.minY) + $0 }, [], "\(what): a hair line stands there", file: file, line: line)
     }
 }
