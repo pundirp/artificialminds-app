@@ -35,7 +35,6 @@ final class OpeningTests: FingerCase {
     }
 
     func testItPlaysOnceOnAColdLaunchToHomeAndAFingerEndsIt() {
-        ToolWaits.off()
         // A cold launch to Home: once, to its end, with the name where the bar has it and nothing left over Home.
         launch(.keeping, Self.asked)
         until("the opening is over", within: 12) { any("app-trace-opening").label.contains("ended done") && any("app-trace-opening").label.contains("stands no") }
@@ -69,12 +68,14 @@ final class OpeningTests: FingerCase {
         leaveTheReader()
         neverBegan("when a link starts the app")
 
+        ToolWaits.off()                      // else the tool waits for the slow opening to end before it taps, which a reader does not
         launch(.fresh, Self.asked + ["-uiTestingReduceMotion"])
         neverBegan("with Reduce Motion")
         let still = latest("with no opening")
 
         // Ten times as slow, so that a finger and a turn of the device fall in the middle of it on a busy Mac too.
         launch(.fresh, Self.slowly)
+        sleep(4)                             // it plays for a while first, or one that starts again at the turn would look the same
         turn(.landscapeLeft)
         let whole = window
         let moving = latest("while the name is still coming")
@@ -82,7 +83,7 @@ final class OpeningTests: FingerCase {
         XCTAssertLessThan(moving, still + 0.8, "a tap waits for no opening")
         let cut = told()
         XCTAssertTrue(cut.ended.hasPrefix("a finger"), "the finger ends it, and not '\(cut.ended)'")
-        XCTAssertGreaterThan(cut.of, 200, "it had played for a while")
+        XCTAssertGreaterThan(cut.of, 400, "it had played for a while")
         XCTAssertEqual(Double(cut.at), Double(cut.of), accuracy: 60, "a turn does not start it again")
         XCTAssertEqual(cut.began, 1, "it began once")
         if cut.at < 2010 { XCTAssertEqual(cut.name.midY, whole.minY + whole.height * 0.47, accuracy: 3, "after the turn the name stands in the middle of the turned window") }
