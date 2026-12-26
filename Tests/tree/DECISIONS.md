@@ -3,6 +3,8 @@
 One line for each decision: date | who asked | behaviour | COVERED, EXTEND, NEW, OUT or WAITING | why.
 A change of the gate has the word "gate". A higher budget has "budget" and "owner approved".
 
+2026-12-26 | the owner | gallery-picture-centred | WAITING | the picture is centred and does not move for its note. No test said where a picture stands: one unit test of the rule, one screen test in the full run
+2026-12-26 | the owner | gallery-note-whole | EXTEND | the picture's whole frame and the title's stay to the point as the note opens and closes. The note opens over the title now, so its last line is looked for there
 2026-12-26 | a reviewer | sheets-fill-after-a-turn, gate | EXTEND | readers met the grey foot on a turned iPad, and the full run alone saw it. offline-notice makes room
 2026-12-26 | a reviewer | home-low-card-in-sight, gate | EXTEND | readers met the card that opens out of sight, and the full run alone saw it. experiment-close-returns makes room
 2026-12-26 | a reviewer | settings-scroll-sets-nothing, gate | EXTEND | readers met a scroll that set a row, and the full run alone saw it. outside-link makes room

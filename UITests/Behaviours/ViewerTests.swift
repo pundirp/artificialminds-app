@@ -3,24 +3,23 @@ import XCTest
 /// One picture on the whole screen: its note, saving it, and what a picture that cannot be read shows. The Gallery's list, the swipe,
 /// the zoom and the line with its grip are in GalleryTests.
 final class ViewerTests: FingerCase {
-    /// The longest note under a wide picture, a tall picture's, and one of a square kind open whole over the arrows. The
-    /// arrows and the count stay, nothing lies on the picture, and the title stands on the column's edge. A picture without a
-    /// note offers none.
+    /// The longest note under a wide picture, a tall picture's, and one of a square kind can be read whole over the title. The picture,
+    /// the title, the arrows and the count stay, nothing lies on the picture, and the title stands on the column's edge. A picture
+    /// without a note offers none.
     func testTheNoteOpensWholeOverTheArrows() {
         launch(.fresh, [Self.namedPictures])
         guard let _ = openAPicture() else { return }
         for number in [9, 47, 54] {          // Empty, All Three; The Black Meridian; Warm Room
             goToPicture(number)
-            let before = shownPicture(), row = frames(of: "picture \(number)")
+            let before = shownPicture(), title = any("viewer-title").frame, row = frames(of: "picture \(number)")
             openTheNote()
             readTheNoteToItsEnd("picture \(number)")
-            let size = shownPicture().size
-            XCTAssertEqual(size.width, before.width, accuracy: 0.5, "picture \(number) keeps its width when its note opens")
-            XCTAssertEqual(size.height, before.height, accuracy: 0.5, "and its height")
+            XCTAssertEqual(shownPicture(), before, "picture \(number) stays where it is, and as large, when its note opens")
+            XCTAssertEqual(any("viewer-title").frame, title, "and so does its title")
             XCTAssertEqual(frames(of: "picture \(number) with its note"), row, "the arrows and the count stay where they were")
             tap(any("viewer-about"), "the i")
             goes(any("viewer-note"), "the note, after a second tap on the i")
-            until("picture \(number) goes back to its place", within: 4) { abs(shownPicture().minY - before.minY) < 1 }
+            XCTAssertEqual(shownPicture(), before, "picture \(number) stays where it is when its note closes")
         }
         for number in [25, 28] {             // The Twelve Wells; Night, Wearing Jasmine
             goToPicture(number)
@@ -34,6 +33,37 @@ final class ViewerTests: FingerCase {
         XCTAssertLessThanOrEqual(any("viewer-title").frame.maxX, window.maxX - 11, "the largest title stays on the screen")
         readTheNoteToItsEnd("at the largest text")
         apart("at the largest text")
+    }
+
+    /// The widest picture, a square one, the tallest one, one with a long note and one with none have their middle on one line, halfway
+    /// between the close button's bar and the title's row. Each has the whole width, or all the height that its own words leave. A
+    /// note opens under its picture and closes, and the picture stays where it is, to the point.
+    func testEveryPictureHasItsMiddleOnOneLine() {
+        launch(.fresh, [Self.namedPictures])
+        guard let _ = openAPicture() else { return }
+        for number in [94, 1, 44, 65, 28] {  // The Bay Was Once a Tree; Eight Hundred Years on One Stone; Two Kinds of Air; What the Mirror Sees; no note
+            goToPicture(number)
+            let picture = shownPicture(), row = inFront(buttons("More")).frame, top = any("viewer-close").frame.maxY + 6
+            let middle = (top + row.minY) / 2, whole = 2 * viewerMiddle - 24
+            say("picture \(number): \(picture), the middle of its room \(middle), the whole width \(whole)")
+            XCTAssertEqual(picture.midY, middle, accuracy: 1, "picture \(number) has its middle on the page's line")
+            XCTAssertEqual(picture.midX, viewerMiddle, accuracy: 1, "picture \(number) stands in the middle from side to side")
+            guard any("viewer-about").exists else {
+                XCTAssertTrue(picture.width > whole - 1 || picture.height > row.minY - top - 40, "picture \(number), with no note, is as large as the page allows")
+                continue
+            }
+            openTheNote()
+            let note = any("viewer-note").frame, title = any("viewer-title").frame, room = title.minY - picture.maxY
+            say("picture \(number): its note is \(note.height) high and has \(room)")
+            XCTAssertEqual(shownPicture(), picture, "picture \(number) stays where it is when its note opens")
+            XCTAssertGreaterThanOrEqual(note.minY, picture.maxY, "the note of picture \(number) lies under the picture")
+            XCTAssertGreaterThan(room, min(note.height, 40), "two lines of the note of picture \(number) are in sight, or all of it")
+            XCTAssertTrue(picture.width > whole - 1 || room - note.height < 16, "picture \(number) is as large as its words allow")
+            readTheNoteToItsEnd("picture \(number)")
+            tap(any("viewer-about"), "the i")
+            goes(any("viewer-note"), "the note, after a second tap on the i")
+            XCTAssertEqual(shownPicture(), picture, "picture \(number) stays where it is when its note closes")
+        }
     }
 
     /// The same with the device on its side, where a phone has the note in a column beside the picture, at the usual text and the largest.
@@ -98,15 +128,17 @@ final class ViewerTests: FingerCase {
         for way in ["Previous", "Next"] { XCTAssertFalse(arrow(way).frame.intersects(count), "\(what): the count is clear of the arrow \(way)", line: line) }
     }
 
-    /// The note's last line shows over the arrows, at once or after a finger has scrolled to it, and the arrows stay.
+    /// The note's last line shows, at once or after a finger has scrolled to it, over the title that stands under it, or over the arrows
+    /// where title and note scroll together. The arrows stay.
     private func readTheNoteToItsEnd(_ what: String, line: UInt = #line) {
-        let note = any("viewer-note"), row = arrow("Next").frame.minY, tall = note.frame.height, end = Date().addingTimeInterval(40)
-        while note.frame.maxY > row, Date() < end {
-            let f = note.frame.intersection(window)
+        let note = any("viewer-note"), title = any("viewer-title").frame, row = arrow("Next").frame.minY, tall = note.frame.height
+        let foot = title.minY > note.frame.minY ? title.minY : row, end = Date().addingTimeInterval(40)
+        while note.frame.maxY > foot, Date() < end {
+            let f = note.frame.intersection(CGRect(x: window.minX, y: window.minY, width: window.width, height: foot - window.minY))
             drag(-0.35 * window.height, from: CGPoint(x: f.midX, y: min(f.midY, window.maxY - 90)), hold: 0.3)
         }
-        say("\(what): the note ends at \(note.frame.maxY), the arrows begin at \(row)")
-        XCTAssertLessThanOrEqual(note.frame.maxY, row, "\(what): the note's last line shows over the arrows", line: line)
+        say("\(what): the note ends at \(note.frame.maxY), its room at \(foot), the arrows begin at \(row)")
+        XCTAssertLessThanOrEqual(note.frame.maxY, foot, "\(what): the note's last line shows", line: line)
         XCTAssertEqual(note.frame.height, tall, accuracy: 0.5, "\(what): the note is laid out whole", line: line)
         XCTAssertEqual(arrow("Next").frame.minY, row, accuracy: 0.5, "\(what): the arrows stay", line: line)
     }

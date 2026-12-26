@@ -30,8 +30,13 @@
       "says": "A picture grows out of its own thumbnail and goes back into it, and with Reduce Motion nothing moves.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/GalleryTests/testAPictureOpensFromItsThumbnail", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "gallery-picture-centred",
+      "says": "Every picture has its middle on one line, is as large as its words allow, and stays there when they open.",
+      "tests": [
+        {"level": "quick", "kind": "unit", "test": "AMCoreTests/PictureStandTests"},
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ViewerTests/testEveryPictureHasItsMiddleOnOneLine", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "gallery-note-whole",
-      "says": "A picture's note opens whole over the arrows, nothing lies on the picture, and a picture with no note offers none.",
+      "says": "A picture's note opens over its title and can be read whole, nothing else moves, and a picture with no note offers none.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ViewerTests/testTheNoteOpensWholeOverTheArrows", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
     { "id": "gallery-note-on-its-side",

@@ -1,0 +1,110 @@
+# Temporary: pictures of the picture viewer, new and as in build 48. Its own simulators, deleted at the end. Never merged.
+name: h23 viewer pictures
+on:
+  push:
+    branches: [fable/viewer-1226-h23]
+    paths: ['.github/h23/run.txt']
+permissions:
+  contents: read
+concurrency:
+  group: h23
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+jobs:
+  mac:
+    name: Mac
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 29
+    steps:
+      - name: Get the commit
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          case "$RUNNER_NAME" in am-mac|am-mac-2|am-mac-3) ;; *) echo "GATE STOP: unknown runner"; exit 1;; esac
+          echo "T0=$(date +%s)" >> "$GITHUB_ENV"
+          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} + || true
+          git init -q . > /dev/null
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "${{ github.sha }}" > /dev/null || { echo "GATE the commit cannot be fetched"; exit 1; }
+          git checkout -q FETCH_HEAD > /dev/null
+          cp .github/h23/ShotTests.swift UITests/Behaviours/ShotTests.swift
+          mkdir -p .vs vs-out old
+          tar -c --exclude ./old --exclude ./.git --exclude ./.vs . | tar -x -C old
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git 43bc42c386455dc6e1e4331d9b4c5a55a1cf4944 > /dev/null || { echo "GATE build 48 cannot be fetched"; exit 1; }
+          rm -rf old/App/Viewer old/App/Gallery
+          git archive FETCH_HEAD App/Viewer App/Gallery | tar -x -C old || exit 1
+          echo "GATE the tree is ready"
+      - name: Counts
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          {
+            xcrun --sdk macosx swiftc -parse-as-library -o .vs/count .github/h23/count.swift AMCore/Sources/AMCore/Lists/PictureStand.swift > .vs/count.log 2>&1 || grep error: .vs/count.log
+            .vs/count > vs-out/counts.txt; head -1 vs-out/counts.txt
+          } | python3 -u Tests/gate/scrub.py
+      - name: Simulators and builds
+        timeout-minutes: 14
+        run: |
+          exec 2> /dev/null
+          {
+            W="$PWD"
+            for d in "pro=iPhone 17 Pro" "se=iPhone SE (3rd generation)" "ipad=iPad Pro 13-inch (M5)/iPad Pro 13-inch (M4)"; do
+              t="${d%%=*}"; python3 .github/h23/sim.py "${d#*=}" "am-ci-${{ github.run_id }}-$t" ".vs/$t.sim"
+              xcrun simctl boot "$(cat .vs/$t.sim)" > /dev/null || true
+              bash Tests/gate/settle.sh "$t" "$(cat .vs/$t.sim)" < /dev/null > /dev/null &
+            done
+            mkdir -p .gate
+            BIN="$(sh tools/install-xcodegen.sh)"; case "$BIN" in /*) ;; *) BIN="$W/$BIN";; esac
+            build() {
+              "$BIN/xcodegen" generate --spec project.yml > "$W/.vs/xcodegen.log" || { echo "VS xcodegen failed"; return 1; }
+              rc=0; xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$(cat "$W/.vs/pro.sim")" \
+                -derivedDataPath "$PWD/DerivedData" -enableCodeCoverage NO COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > "$W/.vs/build.log" 2>&1 || rc=$?
+              { grep -E "error:|warning: .*Viewer|\*\* (TEST )?BUILD" "$W/.vs/build.log" || true; } | sort -u | head -30
+              echo "VS build $1 rc=$rc, $(( $(date +%s) - T0 )) s"; return "$rc"
+            }
+            build new || exit 1
+            cd old && build old || exit 1
+          } | python3 -u Tests/gate/scrub.py
+      - name: Pictures and tests
+        timeout-minutes: 22
+        run: |
+          exec 2> /dev/null
+          {
+            set +e
+            W="$PWD"; END=$(( T0 + 25 * 60 ))
+            go() {   # go NAME FOLDER DEVICE TESTS...
+              n="$1"; at="$2"; dev="$3"; shift 3; SEL=(); for s in "$@"; do SEL+=("-only-testing:ArtificialMindsUITests/$s"); done
+              left=$(( END - $(date +%s) )); [ "$left" -gt 40 ] || { echo "VS no time for $n"; return; }
+              perl -e 'alarm shift; exec @ARGV' "$left" xcodebuild test-without-building -xctestrun "$(ls $at/DerivedData/Build/Products/*.xctestrun | head -1)" \
+                -destination "id=$(cat .vs/$dev.sim)" -derivedDataPath "$W/.vs/dd-$n" -resultBundlePath "$W/.vs/$n.xcresult" \
+                -test-timeouts-enabled YES -maximum-test-execution-time-allowance 400 -default-test-execution-time-allowance 400 -collect-test-diagnostics never "${SEL[@]}" > ".vs/$n.log" 2>&1 < /dev/null
+              echo "VS $n rc=$?, $(( $(date +%s) - T0 )) s"
+              { grep -E "^FINGER |^Test Case .*(passed|failed|skipped)|: error: |Executed [0-9]+ test" ".vs/$n.log" || true; } | cut -c1-900 > "vs-out/$n.txt"
+              mkdir -p ".vs/att/$n"; xcrun xcresulttool export attachments --path ".vs/$n.xcresult" --output-path ".vs/att/$n" > /dev/null
+              python3 -I .github/h23/shots.py ".vs/att/$n" "vs-out/$n" > /dev/null
+              python3 Tests/gate/scrub.py "vs-out/$n.txt" | tee "vs-out/$n.clean"; mv "vs-out/$n.clean" "vs-out/$n.txt"
+            }
+            for _ in $(seq 120); do [ -f .gate/pro.up ] && [ -f .gate/se.up ] && [ -f .gate/ipad.up ] && break; sleep 1; done
+            S=ShotTests/testShots
+            for dev in pro se ipad; do
+              ( go "new-$dev" "$W" $dev ShotTests $(cat .github/h23/tests.txt); go "old-$dev" "$W/old" $dev $S ) &
+            done
+            wait
+          } | python3 -u Tests/gate/scrub.py
+      - name: Delete these simulators
+        if: always()
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          for t in pro se ipad; do
+            [ -s .vs/$t.sim ] || continue
+            xcrun simctl shutdown "$(cat .vs/$t.sim)" > /dev/null || true
+            if xcrun simctl delete "$(cat .vs/$t.sim)" > /dev/null; then echo "VS deleted $t"; else echo "VS NOT deleted $t"; fi
+          done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: h23
+          path: vs-out
+          retention-days: 5

@@ -5,18 +5,16 @@ import AMCore
 
 /// The picture viewer: the picture, then its words, then the way to the pictures either side.
 ///
-/// The owner, 22 December 2026: "Move the advance thing to the bottom and lay out the info below 'I' above. It's
-/// rendering a weird scroll bar". So:
+/// The owner, 26 December 2026: the picture is centred on the page, and does not move when the "i" opens its words. So:
 /// - The advance row (the arrows with their numbers, "60 of 99" between them, and over them the line with its grip, which
 ///   shows where this picture is and takes a drag through all of them: PictureLine) stands at the bottom of the screen and never moves.
-/// - Under the picture, at the full width of the text column: the title with the "i" and the dots at the right of its
-///   line, then the note the "i" opens, whole. Nothing scrolls inside itself: when picture, title and note together are
-///   taller than the space over the advance row, all three scroll as one page, with no scroll bar.
+/// - Over it, at the full width of the text column: the title with the "i" and the dots at the right of its line. They stand
+///   in one place too. The note opens over the title, in the room that every picture leaves for its own (PictureStand).
+/// - At the accessibility text sizes the words have the lower half of the page, and scroll there.
 ///
 /// Kept from before (fix-shell, 11 December 2026):
-/// - Nothing moves because a panel opens: the picture's box is worked out from the window and the text size alone, and
-///   leaves room under the title for the note, so the picture neither moves nor shrinks when it opens (B-06, C-12) and
-///   the buttons stand in one place from picture to picture (build 9, item 12).
+/// - Nothing moves because a panel opens (B-06, C-12), and the buttons stand in one place from picture to picture
+///   (build 9, item 12).
 /// - Controls never sit on the picture (B-09).
 /// - Pinch and double tap zoom inside the picture's own box, which clips it (B-08); pull down closes; the arrow keys
 ///   go to the pictures either side and Escape closes (B-07, B-19).
@@ -73,52 +71,39 @@ struct PictureViewer: View {
     /// The title row's two buttons, "About this picture" and More, 44 points each with a gap between.
     static let buttonGap: CGFloat = 8
     static let buttonsWidth: CGFloat = 44 + buttonGap + 44
-    /// Two lines of the title, and one line of the note, at the reader's text size.
     @Environment(\.dynamicTypeSize) private var typeSize
-    @ScaledMetric(relativeTo: .title3) private var titleRow: CGFloat = 60
     @ScaledMetric(relativeTo: .body) private var noteLine: CGFloat = 25
-    /// The page under the close button: at its top again for each picture.
+    /// The words where they scroll as one, beside a phone's picture or at the accessibility sizes: at their top again for each picture.
     @State private var page = ScrollPosition(edge: .top)
-    /// The height the page shows at once, over the advance row.
+    /// The height those words show at once.
     @State private var shownHeight: CGFloat = 0
-    /// The height of the page itself, as the scroll view has it now, and the place it must be tall enough to move to.
+    /// The height of the words themselves, as the scroll view has it now, and the place it must be tall enough to move to.
     @State private var pageHeight: CGFloat = 0
     @State private var wanted: CGFloat?
-    /// How far the open note has moved the picture and its words up, into the space over a wide picture.
-    @State private var up: CGFloat = 0
 
-    /// The note has opened here on the page.
-    /// - When less than two of its lines would show (the largest text sizes), the page moves up to it, so the "i" always
-    ///   shows something.
-    /// - Where it ends under the advance row (a short phone), the picture and its words move up together, no further than
-    ///   the space that stands empty over the picture, `spare`, so its last line shows whole. They go back when it closes.
-    private func noteOpened(_ note: CGRect, spare: CGFloat) {
-        guard showNote, shownHeight > 0 else { return }      // a note on its way out moves nothing
-        if note.minY + noteLine * 2 > shownHeight {
-            wanted = min(note.minY - shownHeight * 0.3, note.maxY - shownHeight)
-            moveUp()
-            return
-        }
-        let need = max(0, min(spare, note.maxY - shownHeight))
-        if abs(need - up) > 0.5 { withAnimation(.easeOut(duration: 0.3)) { up = need } }
+    /// The note has opened under a title that scrolls with it. When less than two of its lines would show, the words move up to it,
+    /// so the "i" always shows something. The picture stays.
+    private func noteOpened(_ note: CGRect) {
+        guard showNote, shownHeight > 0, note.minY + noteLine * 2 > shownHeight else { return }
+        wanted = min(note.minY - shownHeight * 0.3, note.maxY - shownHeight)
+        moveUp()
     }
 
-    /// The note is laid out a moment before the page has grown by it, and a page moves no further than its own end.
+    /// The note is laid out a moment before the words have grown by it, and they move no further than their own end.
     private func moveUp() {
         guard let to = wanted, pageHeight - shownHeight >= to - 1 else { return }
         wanted = nil
-        withAnimation(.easeOut(duration: 0.3)) { page.scrollTo(y: to) }
+        withAnimation(Calm.on ? nil : .easeOut(duration: 0.3)) { page.scrollTo(y: to) }
     }
 
-    /// The picture's box, from the window and the text size alone. It leaves room for the title and the longest note of
-    /// the collection, as far as the picture keeps the full width of the screen or most of the height. On the shortest phone
-    /// (the SE) that share leaves six lines of a note whole under a square or tall picture.
-    private func pictureHeight(_ page: CGSize, text: CGFloat, longest: Int) -> CGFloat {
-        let perLine = max(8, text / (noteLine * 0.31))   // the serif's letters at this size
-        let note = ((CGFloat(longest) / perLine).rounded(.up) + 1) * noteLine
-        let share: CGFloat = typeSize.isAccessibilitySize ? 0.64 : 0.59
-        let least = min(page.width - Self.side * 2, page.height * share)
-        return max(160, least, page.height - titleRow - note).rounded(.down)
+    /// The title, its buttons and the note as one page of words.
+    private func scrollingWords(_ p: Picture) -> some View {
+        ScrollView { words(p).coordinateSpace(.named("viewer-page")) }
+            .scrollIndicators(.hidden)
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollPosition($page)
+            .onScrollGeometryChange(for: CGFloat.self, of: \.containerSize.height) { _, h in shownHeight = h }
+            .onScrollGeometryChange(for: CGFloat.self, of: \.contentSize.height) { _, h in pageHeight = h; moveUp() }
     }
 
     var body: some View {
@@ -129,18 +114,13 @@ struct PictureViewer: View {
             let sideways = size.width > size.height && size.height < 600
             if sideways {
                 HStack(spacing: 0) {
-                    pages(pictures)
+                    pages(pictures, nil)
                         .padding(.vertical, 8)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                     VStack(spacing: 0) {
                         closeBar.frame(height: Self.topBar)
                         if pictures.indices.contains(i) {
-                            ScrollView { words(pictures[i], spare: 0).coordinateSpace(.named("viewer-page")) }
-                                .scrollIndicators(.hidden)
-                                .scrollBounceBehavior(.basedOnSize)
-                                .scrollPosition($page)
-                                .onScrollGeometryChange(for: CGFloat.self, of: \.containerSize.height) { _, h in shownHeight = h }
-                                .onScrollGeometryChange(for: CGFloat.self, of: \.contentSize.height) { _, h in pageHeight = h; moveUp() }
+                            scrollingWords(pictures[i])
                             advance(pictures, i, window: size.width)
                         }
                     }
@@ -149,28 +129,25 @@ struct PictureViewer: View {
                 }
             } else {
                 let text = min(size.width - Self.side * 2, Self.textColumn)
-                let longest = pictures.map { Self.noteText($0)?.count ?? 0 }.max() ?? 0
                 VStack(spacing: 0) {
                     closeBar.frame(height: Self.topBar)
                     GeometryReader { p in
-                        let box = pictureHeight(p.size, text: text, longest: longest)
-                        ScrollView {
-                            VStack(spacing: 0) {
-                                pages(pictures).frame(height: box)
-                                if pictures.indices.contains(i) {
-                                    let drawn = (p.size.width - Self.side * 2) / CGFloat(pictures[i].aspect)
-                                    words(pictures[i], spare: max(0, box - drawn)).frame(width: max(0, text))
+                        let stand = PictureStand(width: p.size.width - Self.side * 2, height: p.size.height, halves: typeSize.isAccessibilitySize)
+                        let room = ViewerRoom(stand: stand, column: max(1, text), size: typeSize)
+                        ZStack(alignment: .top) {
+                            pages(pictures, room).frame(height: CGFloat(stand.room))
+                            if pictures.indices.contains(i) {
+                                Group {
+                                    if stand.halves {
+                                        scrollingWords(pictures[i]).frame(height: max(1, p.size.height - CGFloat(stand.room))).padding(.top, CGFloat(stand.room))
+                                    } else {
+                                        standingWords(pictures[i], room)
+                                    }
                                 }
+                                .frame(width: max(0, text))
                             }
-                            .frame(maxWidth: .infinity)
-                            .coordinateSpace(.named("viewer-page"))
-                            .padding(.top, -up)
                         }
-                        .scrollIndicators(.hidden)
-                        .scrollBounceBehavior(.basedOnSize)
-                        .scrollPosition($page)
-                        .onScrollGeometryChange(for: CGFloat.self, of: \.containerSize.height) { _, h in shownHeight = h }
-                        .onScrollGeometryChange(for: CGFloat.self, of: \.contentSize.height) { _, h in pageHeight = h; moveUp() }
+                        .frame(width: p.size.width, height: p.size.height, alignment: .top)
                     }
                     if pictures.indices.contains(i) { advance(pictures, i, window: size.width).frame(width: max(0, text)) }
                 }
@@ -311,10 +288,12 @@ struct PictureViewer: View {
         .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .global) }) { place.bar = $0 }
     }
 
-    private func pages(_ pictures: [Picture]) -> some View {
-        TabView(selection: $current) {
+    /// `room` is nil on a phone held sideways, where the picture has the height to itself.
+    private func pages(_ pictures: [Picture], _ room: ViewerRoom?) -> some View {
+        place.room = room
+        return TabView(selection: $current) {
             ForEach(pictures) { p in
-                ZoomablePicture(picture: p, isCurrent: p.id == current, place: place, onPullDown: { close(pulled: $0) }).tag(p.id)
+                ZoomablePicture(picture: p, isCurrent: p.id == current, place: place, room: room, onPullDown: { close(pulled: $0) }).tag(p.id)
             }
         }
         .tabViewStyle(.page(indexDisplayMode: .never))
@@ -324,7 +303,6 @@ struct PictureViewer: View {
         .onChange(of: current) { _, id in
             showNote = false
             place.zoomed = false
-            up = 0
             wanted = nil
             page.scrollTo(edge: .top)
             // The gallery comes back at this picture's row, after the viewer closes or after a quit (C-21).
@@ -340,34 +318,68 @@ struct PictureViewer: View {
         return n
     }
 
-    /// The title with its two buttons at the right, then the note when it is open. The words start on one left edge, the
-    /// picture's on a phone, and grow with the reader's text size: the page scrolls when they need more room.
-    private func words(_ p: Picture, spare: CGFloat) -> some View {
+    /// The title at the foot of the page, and over it the note when it is open. Neither the title nor the picture moves for it.
+    /// A note that is longer than the room under the picture (a short phone, a larger text) scrolls there.
+    private func standingWords(_ p: Picture, _ room: ViewerRoom) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            // At the accessibility sizes the title needs the whole width: the buttons stand on a line over it.
-            let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .trailing, spacing: 0))
-                : AnyLayout(HStackLayout(alignment: .top, spacing: 8))
-            layout {
-                if typeSize.isAccessibilitySize { titleButtons(p) }
-                Text("\u{201C}\(p.title)\u{201D}")
-                    .font(Theme.serif(20, relativeTo: .title3).italic())
-                    .foregroundStyle(Theme.inkSoft)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("viewer-title")
-                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                if !typeSize.isAccessibilitySize { titleButtons(p) }
-            }
-            .padding(.top, 6)
+            Spacer(minLength: 0)
             if showNote, let note = Self.noteText(p) {
-                Text(note).font(Theme.serif(16)).lineSpacing(4).foregroundStyle(Theme.inkSoft)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("viewer-note")
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                let tall = room.note(p), space = room.roomForNote(p)
+                ScrollView { noteWords(note).padding(.bottom, tall > space ? MoreBelow.height : ViewerRoom.underNote) }
+                    .scrollIndicators(.hidden)
+                    .scrollBounceBehavior(.basedOnSize)
+                    .frame(height: min(tall, space))
+                    // Lines that go on under the edge fade there, so that a reader sees there are more.
+                    .mask { if tall > space { MoreBelow() } else { Rectangle() } }
+                    // A picture made larger goes behind the words.
+                    .background(Theme.paper)
+                    // A swipe over words that are whole goes to the pages under them.
+                    .allowsHitTesting(tall > space)
+                    .accessibilitySortPriority(-1)       // after the title, which stands under it
+                    .transition(.opacity)
+            }
+            titleLine(p)
+        }
+        .accessibilityElement(children: .contain)
+        .padding(.bottom, CGFloat(PictureStand.foot))
+        .opacity(controls)
+    }
+
+    private func noteWords(_ note: String) -> some View {
+        Text(note).font(Theme.serif(16)).lineSpacing(ViewerRoom.lineSpacing).foregroundStyle(Theme.inkSoft)
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier("viewer-note")
+            .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// The title with its two buttons at the right.
+    private func titleLine(_ p: Picture) -> some View {
+        // At the accessibility sizes the title needs the whole width: the buttons stand on a line over it.
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .trailing, spacing: 0))
+            : AnyLayout(HStackLayout(alignment: .bottom, spacing: ViewerRoom.gap))
+        return layout {
+            if typeSize.isAccessibilitySize { titleButtons(p) }
+            Text(ViewerRoom.quoted(p.title))
+                .font(Theme.serif(20, relativeTo: .title3).italic())
+                .foregroundStyle(Theme.inkSoft)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("viewer-title")
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            if !typeSize.isAccessibilitySize { titleButtons(p) }
+        }
+    }
+
+    /// The title with its buttons, then the note when it is open: they grow with the reader's text size and scroll together.
+    private func words(_ p: Picture) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            titleLine(p).padding(.top, 6)
+            if showNote, let note = Self.noteText(p) {
+                noteWords(note)
                     .padding(.top, 2)
                     .padding(.bottom, 12)
-                    .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .named("viewer-page")) }) { noteOpened($0, spare: spare) }
+                    .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .named("viewer-page")) }) { noteOpened($0) }
                     .transition(.opacity)
             }
         }
@@ -409,7 +421,7 @@ struct PictureViewer: View {
     private func titleButtons(_ p: Picture) -> some View {
         HStack(spacing: Self.buttonGap) {
             if Self.noteText(p) != nil {
-                Button { withAnimation(.easeOut(duration: 0.2)) { showNote.toggle(); up = 0; wanted = nil } } label: {
+                Button { withAnimation(Calm.on ? nil : .easeOut(duration: 0.2)) { showNote.toggle(); wanted = nil } } label: {
                     InkIcon("am-about", size: 18).foregroundStyle(Theme.grey)
                         .frame(width: 44, height: 44).contentShape(Rectangle())
                 }
@@ -601,13 +613,87 @@ struct ZoomablePicture: View {
     var picture: Picture
     var isCurrent: Bool
     var place: ViewerPlace
+    /// The rule for the picture's size and place, nil where it has the whole box.
+    var room: ViewerRoom?
     var onPullDown: (CGFloat) -> Void
 
     var body: some View {
-        ZoomHost(content: AnyView(PictureFace(picture: picture).environment(model)), isCurrent: isCurrent,
-                 aspect: picture.aspect, place: place, onPullDown: onPullDown)
-            .padding(.horizontal, 12)
-            .accessibilityElement(children: .contain)
+        GeometryReader { g in
+            let box = CGSize(width: max(1, g.size.width - PictureViewer.side * 2), height: max(1, g.size.height))
+            let tall = ViewerRoom.tall(picture, in: box, room)
+            ZoomHost(content: AnyView(PictureFace(picture: picture, tall: tall).environment(model)), isCurrent: isCurrent,
+                     aspect: picture.aspect, tall: tall, place: place, onPullDown: onPullDown)
+                .padding(.horizontal, PictureViewer.side)
+        }
+        .accessibilityElement(children: .contain)
+    }
+}
+
+/// The room a picture and its words have on the page, with the heights of the words themselves as they will be drawn.
+@MainActor
+struct ViewerRoom {
+    var stand: PictureStand
+    /// The width of the text column.
+    var column: CGFloat
+    var size: DynamicTypeSize
+
+    static let lineSpacing: CGFloat = 4
+    static let underNote: CGFloat = 4
+    /// Between the title and its buttons.
+    static let gap: CGFloat = 8
+    static func quoted(_ title: String) -> String { "\u{201C}\(title)\u{201D}" }
+
+    /// How tall a picture is drawn in its box: as wide or as tall as it fits, and with a rule no taller than its words leave room for.
+    static func tall(_ p: Picture, in box: CGSize, _ room: ViewerRoom?) -> CGFloat {
+        guard let room else { return min(box.width / CGFloat(max(p.aspect, 0.01)), box.height) }
+        return room.tall(p)
+    }
+
+    func tall(_ p: Picture) -> CGFloat {
+        CGFloat(stand.tall(aspect: p.aspect, title: title(p), note: note(p), lines: height("A\nA", 16, .body, italic: false, width: column)))
+    }
+
+    func note(_ p: Picture) -> CGFloat {
+        guard let words = PictureViewer.noteText(p) else { return 0 }
+        return height(words, 16, .body, italic: false, width: column) + Self.underNote
+    }
+    func title(_ p: Picture) -> CGFloat {
+        height(Self.quoted(p.title), 20, .title3, italic: true, width: column - PictureViewer.buttonsWidth - Self.gap)
+    }
+    func roomForNote(_ p: Picture) -> CGFloat {
+        CGFloat(stand.roomForNote(tall: tall(p), title: title(p)))
+    }
+
+    private static var known: [String: CGFloat] = [:]
+
+    /// The height of some words in the house serif, as the system lays them out in this width.
+    private func height(_ words: String, _ points: CGFloat, _ style: UIFont.TextStyle, italic: Bool, width: CGFloat) -> CGFloat {
+        let bold = UIAccessibility.isBoldTextEnabled
+        let key = "\(points) \(size) \(bold) \(width) \(words)"
+        if let h = Self.known[key] { return h }
+        var traits: UIFontDescriptor.SymbolicTraits = italic ? .traitItalic : []
+        if bold { traits.insert(.traitBold) }
+        let family = UIFontDescriptor(fontAttributes: [.family: "Iowan Old Style"])
+        let face = UIFont(descriptor: family.withSymbolicTraits(traits) ?? family, size: points)
+        let font = UIFontMetrics(forTextStyle: style).scaledFont(for: face, compatibleWith: UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(size)))
+        let lines = NSMutableParagraphStyle()
+        lines.lineSpacing = italic ? 0 : Self.lineSpacing
+        let box = NSAttributedString(string: words, attributes: [.font: font, .paragraphStyle: lines])
+            .boundingRect(with: CGSize(width: max(1, width), height: .greatestFiniteMagnitude), options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil)
+        let h = box.height.rounded(.up)
+        Self.known[key] = h
+        return h
+    }
+}
+
+/// Words that go on under the edge of their room fade out over its last points.
+private struct MoreBelow: View {
+    static let height: CGFloat = 18
+    var body: some View {
+        VStack(spacing: 0) {
+            Rectangle()
+            LinearGradient(colors: [.black, .black.opacity(0.1)], startPoint: .top, endPoint: .bottom).frame(height: Self.height)
+        }
     }
 }
 
@@ -615,6 +701,7 @@ struct ZoomablePicture: View {
 /// stands in for the large one; with neither, the app's line for it, not an empty box (blind C-06).
 private struct PictureFace: View {
     var picture: Picture
+    var tall: CGFloat
     var body: some View {
         StoredImage(url: picture.file(atLeast: 1200), tint: picture.waitingColour,
                     contentMode: .fit, alt: picture.title, fallback: picture.file, moreFallbacks: [picture.smallFile],
@@ -622,17 +709,18 @@ private struct PictureFace: View {
             .aspectRatio(picture.aspect, contentMode: .fit)
             .overlay(alignment: .bottomTrailing) {
                 if let maker = picture.maker, !maker.isEmpty {
-                    MakerMark(text: maker, size: 10.5, style: GalleryMarks.style(for: picture.id)).padding(.trailing, 12).padding(.bottom, 10)
+                    MakerMark(text: maker, size: PictureStand.markSize, style: GalleryMarks.style(for: picture.id)).padding(.trailing, 12).padding(.bottom, 10)
                 }
             }
-            // At the foot of its box: the title stands right under every picture, wide or tall.
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+            .frame(maxHeight: tall)
             // The picture and the model's name drawn on it keep their colours under Smart Invert (hunt app-review-5).
             .accessibilityIgnoresInvertColors()
             .accessibilityElement()
             .accessibilityLabel(picture.title)
             .accessibilityAddTraits(.isImage)
             .accessibilityIdentifier("viewer-picture-\(picture.id)")
+            // In the middle of its box, so every picture has its middle on one line, wide or tall.
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
@@ -642,6 +730,8 @@ struct ZoomHost: UIViewRepresentable {
     var content: AnyView
     var isCurrent: Bool
     var aspect: Double
+    /// How tall the whole picture is drawn, in the middle of the box.
+    var tall: CGFloat
     var place: ViewerPlace
     /// How far the picture had been pulled down when the finger let it go.
     var onPullDown: (CGFloat) -> Void
@@ -735,8 +825,8 @@ struct ZoomHost: UIViewRepresentable {
         private func showLastArea() {
             guard let last = lastArea, let sv = scrollView else { return }
             lastArea = nil
-            let box = sv.bounds.size, w = min(box.width, box.height * parent.aspect), h = w / parent.aspect
-            let rect = last.rect.intersection(CGRect(x: (box.width - w) / 2, y: box.height - h, width: w, height: h))
+            let box = sv.bounds.size, h = min(parent.tall, box.height), w = min(box.width, h * parent.aspect)
+            let rect = last.rect.intersection(CGRect(x: (box.width - w) / 2, y: (box.height - h) / 2, width: w, height: h))
             guard last.zoom >= 1.2, !Calm.on, parent.isCurrent, !rect.isNull, rect.width > 24, rect.height > 24 else { return }
             sv.marks?.removeFromSuperview()
             let marks = CornerMarks(frame: rect.insetBy(dx: -1, dy: -1))
@@ -759,16 +849,6 @@ struct ZoomHost: UIViewRepresentable {
             showLastArea()
         }
 
-        /// The scroll view that holds the picture and its words as one page, when they need to scroll.
-        private func page(over view: UIView) -> UIScrollView? {
-            var up = view.superview
-            while let v = up {
-                if let s = v as? UIScrollView, s.contentSize.height > s.bounds.height + 1, s.contentSize.width <= s.bounds.width + 1 { return s }
-                up = v.superview
-            }
-            return nil
-        }
-
         @objc func doubleTap(_ r: UITapGestureRecognizer) {
             guard let sv = scrollView, let v = host?.view else { return }
             if sv.zoomScale > 1.01 {
@@ -786,12 +866,6 @@ struct ZoomHost: UIViewRepresentable {
             guard let sv = scrollView, let v = host?.view else { return }
             let t = g.translation(in: sv)
             switch g.state {
-            case .began:
-                // The page under the picture lets this drag go, so the picture alone follows the finger.
-                if let outer = page(over: sv) {
-                    outer.panGestureRecognizer.isEnabled = false
-                    outer.panGestureRecognizer.isEnabled = true
-                }
             case .changed:
                 sv.pulling = true
                 v.transform = CGAffineTransform(translationX: 0, y: max(0, t.y))
@@ -809,8 +883,6 @@ struct ZoomHost: UIViewRepresentable {
         func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
             if g === doubleRecognizer { return true }
             guard g === pullRecognizer, let sv = scrollView, let pan = g as? UIPanGestureRecognizer else { return true }
-            // With the page scrolled down to the end of a long note, a drag down scrolls it back.
-            if let outer = page(over: sv), outer.contentOffset.y > 1 - outer.adjustedContentInset.top { return false }
             let v = pan.velocity(in: sv)
             return sv.zoomScale <= 1.01 && v.y > 0 && v.y > abs(v.x) * 1.2
         }
