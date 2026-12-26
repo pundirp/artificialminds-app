@@ -164,6 +164,47 @@ plant('a-switch-ships', 'release-build', 'A test switch is left on in the build 
 
 # What wakes a screen test's fault: the app reads its name from the launch, and each test starts the app with the fault of
 # this round. tools/plant.py writes the tables.
+# TEMPORARY, never merged: the faults of the tests that this join changed
+plant('sheet-off-the-grid', 'SheetsTests/testTheFiveSheetsShareTheirEdges', "The rows of Contents stand 6 points in from the other sheets'",
+      ('App/Reader/ContentsSheet.swift', '.padding(.bottom, SheetGrid.foot)\n', '.padding(.bottom, SheetGrid.foot).padding(.leading, TestSwitch.plant == "sheet-off-the-grid" ? 6 : 0)\n'),
+      says='begins? at the margin', on=())
+plant('close-stands-lower', 'SheetsTests/testTheFiveSheetsShareTheirEdges', 'Every close button stands 4 points under its title',
+      ('App/Support/SheetParts.swift', '.padding(-4)      // the circle', '.padding(-4).offset(y: TestSwitch.plant == "close-stands-lower" ? 4 : 0)      // the circle'),
+      says='stand on one line', on=())
+plant('share-card-has-no-line', 'SheetsTests/testTheFiveSheetsShareTheirEdges', 'On the iPad Share is a white card on a white page with no line round it',
+      ('App/Support/SheetParts.swift', 'if free { RoundedRectangle', 'if free, TestSwitch.plant != "share-card-has-no-line" { RoundedRectangle'),
+      says="of Share's card", on=('ipad',))
+plant('field-border-goes-dark', 'SpokenTests/testAFieldTakesAFingerOnItsWholeHeight', "The field's border darkens with the keyboard: the owner's comment of 25 December",
+      ('App/Support/SheetParts.swift', '        .siteCardLook()\n        .dynamicTypeSize(...Self.cap)', '        .siteCardLook()\n        .overlay { if focused, TestSwitch.plant == "field-border-goes-dark" { RoundedRectangle(cornerRadius: SiteCard.corner).strokeBorder(Theme.ink, lineWidth: 1.5) } }\n        .dynamicTypeSize(...Self.cap)'),
+      says='hair line|nothing darker', on=())
+plant('chosen-size-has-no-dot', 'SettingsTests/testTheFourSizesAtEverySystemText', 'No dot stands at the chosen text size',
+      ('App/Settings/SettingsView.swift', '{ if chosen { SheetDot() } }', '{ if chosen, TestSwitch.plant != "chosen-size-has-no-dot" { SheetDot() } }'),
+      says='the dot of', on=())
+plant('last-results-under-the-keys', 'SearchTests/testScrollingTheResultsOpensNothing', 'The last results of a short list stay under the keyboard',
+      ('App/Search/SearchView.swift', '.roomForKeyboard()', '.roomForKeyboard()\n            .ignoresSafeArea(TestSwitch.plant == "last-results-under-the-keys" ? .keyboard : [])'),
+      says='under the keyboard|does not bring it into sight|over the keyboard', on=())
+plant('nothing-found-empties-the-list', 'SearchTests/testTheWholeSiteMapBeforeTyping', 'When nothing is found the articles go too',
+      ('App/Search/SearchView.swift', '        guard let index = model.index else { return [] }\n', '        guard let index = model.index else { return [] }\n        if case .noMatch = results.status, TestSwitch.plant == "nothing-found-empties-the-list" { return [] }\n'),
+      says='the map starts at its top', on=())
+plant('network-cut-from-its-chapter', 'SearchTests/testTheWholeSiteMapBeforeTyping', "A line stands over each of article 11's networks, as if it were a chapter: the design lead's last look",
+      ('App/Search/SearchRows.swift', '!item.nested)', '(!item.nested || TestSwitch.plant == "network-cut-from-its-chapter"))'),
+      says='none stands over a network', on=())
+plant('result-kept-to-one-line', 'LargestTextTests/testWhatOpensOverATabFitsAtTheLargestText', 'At the largest text a sentence is cut after its first line',
+      ('App/Search/SearchRows.swift', 'SecondaryText(text: sentence)', 'SecondaryText(text: sentence).lineLimit(TestSwitch.plant == "result-kept-to-one-line" ? 1 : nil)'),
+      says='no room for all its lines', on=())
+plant('link-copied-over-the-words', 'LargestTextTests/testWhatOpensOverATabFitsAtTheLargestText', 'At the largest text Link copied is printed over Copy link: found by the second reader on 26 December',
+      ('App/Support/SharePanel.swift', 'large ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))', 'large ? TestSwitch.plant == "link-copied-over-the-words" ? AnyLayout(ZStackLayout(alignment: .trailing)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 0))'),
+      says='lies over Copy link', on=())
+plant('number-said-twice', 'MenuTests/testTheFirstViewHoldsFullRowsAndLoadMoreShowsTheRest', 'VoiceOver says the number of a card in the Menu twice: found by the second reader on 26 December',
+      ('App/Support/SheetParts.swift', 'Text(form == .upright ? "" : number)', 'Text(form == .upright && TestSwitch.plant != "number-said-twice" ? "" : number)'),
+      says='says the number once', on=())
+plant('card-without-its-picture', 'SearchTests/testAResultOpensAtItsLineAndComesBackToTheResults', 'An article among the results stands there without its drawing',
+      ('App/Search/SearchRows.swift', 'drawing: piece.flatMap(SiteCard.drawing)', 'drawing: TestSwitch.plant == "card-without-its-picture" ? nil : piece.flatMap(SiteCard.drawing)'),
+      says='picture on the pale pink ground', on=())
+plant('typed-word-stays-grey', 'SearchTests/testAResultOpensAtItsLineAndComesBackToTheResults', 'The typed word looks like the rest of its sentence',
+      ('App/Search/SearchRows.swift', '.bold().foregroundStyle(Theme.ink)', '.bold().foregroundStyle(TestSwitch.plant == "typed-word-stays-grey" ? Theme.grey : Theme.ink)'),
+      says='typed word stands in ink', on=())
+
 APP = [
     ('App/Support/TestSwitch.swift', '    static let uiTesting = has("-uiTesting")\n', '    static let uiTesting = has("-uiTesting")\n    static let plant: String = {\n        let a = ProcessInfo.processInfo.arguments\n        guard let i = a.firstIndex(of: "-amPlant"), i + 1 < a.count else { return "" }\n        return a[i + 1]\n    }()\n'),
     ('App/Support/TestSwitch.swift', '    static let uiTesting = false\n', '    static let uiTesting = false\n    static let plant = ""\n'),
