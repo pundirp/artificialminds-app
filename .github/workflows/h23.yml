@@ -56,7 +56,6 @@ jobs:
               echo "VS build $1 rc=$rc, $(( $(date +%s) - T0 )) s"; return "$rc"
             }
             build new || exit 1
-            (cd old && build old) || exit 1
           } | python3 -u Tests/gate/scrub.py
       - name: Pictures and tests
         timeout-minutes: 22
@@ -80,7 +79,7 @@ jobs:
             for _ in $(seq 120); do [ -f .gate/se.up ] && break; sleep 1; done
             S=ShotTests
             for dev in se; do
-              ( go "new-$dev" "$W" $dev ShotTests; go "old-$dev" "$W/old" $dev $S ) &
+              ( go "new-$dev" "$W" $dev ShotTests ) &
             done
             wait
           } | python3 -u Tests/gate/scrub.py

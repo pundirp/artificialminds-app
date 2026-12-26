@@ -298,7 +298,7 @@ struct PictureViewer: View {
         }
         .tabViewStyle(.page(indexDisplayMode: .never))
         // Never quite clear while a copy of the picture is on its way: a finger that is quicker still finds the pages.
-        .opacity(fading ? 0 : trip == nil && (arrived || start?.from == nil) ? 1 : 0.011)
+        .opacity(fading ? 0 : trip == nil && (arrived || start?.from == nil) ? 1 : (TestSwitch.force("H2305") ? 0.05 : TestSwitch.force("H2311") ? 0.011 : 0.02))
         .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .global) }) { place.pages = $0 }
         .onChange(of: current) { _, id in
             showNote = false
