@@ -6,3 +6,4 @@ duopix shots iPhone Duo
 duo tests iPhone Duo
 faults faults iPhone SE (3rd generation)
 padfaults padfaults iPad Pro 13-inch (M5)
+

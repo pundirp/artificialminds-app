@@ -43,7 +43,7 @@ sub(O, "    /// Its first picture stands", '''    static let fault = ProcessInfo
 sub(O, "        clock.run(3600) {", "        if let at = Self.still { ms = at; return }\n        clock.run(3600) {")
 sub(O, "LogoOpening.portion(passed, $0, $0 + 240))", "Self.still != nil ? 1 : LogoOpening.portion(passed, $0, $0 + 240))")
 sub(O, "        guard plays else { return }\n        plays = false", "        guard plays, Self.fault != \"release\", Self.still == nil else { return }\n        plays = false")
-sub(O, "        if let home { self.home = home }\n", "        if let home { self.home = home; if Self.fault == \"turn\", came != nil { began = CACurrentMediaTime(); clock.stop(); clock.run(3600) { [weak self] t in self?.ms = t * 360_000 } } }\n")
+sub(O, "        if let home { self.home = home }\n", "        if let home { self.home = home; if Self.fault == \"turn\", came != nil { clock.stop(); clock.run(3600) { [weak self] t in self?.ms = t * 360_000 } } }\n")
 sub(O, "assumeIsolated { self?.end(\"away\") }", "assumeIsolated { if Self.fault != \"leave\" { self?.end(\"away\") } }")
 sub(O, "options.userActivities.isEmpty {", "options.userActivities.isEmpty, Opening.fault != \"address\" {")
 sub(O, "event.type == .scroll ||", "Opening.fault != \"scroll\", event.type == .scroll ||")
