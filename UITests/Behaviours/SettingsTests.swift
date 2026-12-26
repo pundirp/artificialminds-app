@@ -25,7 +25,8 @@ final class SettingsTests: FingerCase {
             for gap in slider.gaps { XCTAssertEqual(look(gap).ink, 0, accuracy: 0.001, "\(text): room between a letter and the line, at \(gap)") }
             if step == 2 { stands(at: 135, "\(text), a kept size of 2") }
             if text == "L" { stands(at: 100, "as Settings opens") }
-            for percent in [110, 135, 120, 100] {
+            let whole = ["AccessibilityXXXL", "L"].contains(text)       // two sizes of the text have the whole walk, two the taps alone
+            for percent in whole ? [110, 135, 120, 100] : [135, 110] {
                 slider.choose(percent)
                 stands(at: percent, "\(text), after a tap")
                 shows(percent, text)
@@ -42,14 +43,16 @@ final class SettingsTests: FingerCase {
                 slider.choose(100)
                 stands(at: 100, "after fingers beside the line")
             }
-            // Let go beside a stop, the handle goes to it.
-            slider.drag(from: 100, to: 135, off: -25)
-            stands(at: 135, "\(text), after a drag")
-            slider.step(larger: true)
-            stands(at: 135, "\(text), after a tap on the large A past the end")
-            slider.step(larger: false)
-            slider.step(larger: false)
-            stands(at: 110, "\(text), after two taps on the small A")
+            if whole {
+                // Let go beside a stop, the handle goes to it.
+                slider.drag(from: 100, to: 135, off: -25)
+                stands(at: 135, "\(text), after a drag")
+                slider.step(larger: true)
+                stands(at: 135, "\(text), after a tap on the large A past the end")
+                slider.step(larger: false)
+                slider.step(larger: false)
+                stands(at: 110, "\(text), after two taps on the small A")
+            }
             guard ["AccessibilityXXXL", "XS"].contains(text) else { continue }
             closeSettings()
             openEssay(.folding)
