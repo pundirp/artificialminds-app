@@ -163,3 +163,28 @@ APP = [
     ('App/Support/TestSwitch.swift', '    static let uiTesting = false\n', '    static let uiTesting = false\n    static let plant = ""\n'),
     ('UITests/Finger/FingerCase.swift', '        guard Self.isCutOff(arguments) else {', '        let test = String(name.dropLast().split(separator: " ").last ?? "")\n        let round = ProcessInfo.processInfo.environment["AM_PLANT_ROUND"] ?? ""\n        var environment = environment\n        if let plant = Plants.now[round + " " + test] {\n            arguments += ["-amPlant", plant] + (Plants.switches[plant] ?? [])\n            if let page = Plants.pages[plant] { environment["AM_PROBE"] = page }\n        }\n        guard Self.isCutOff(arguments) else {'),
 ]
+
+# ---------------------------------------------------------------- Duet, brief 6: the faults readers met since 22 December, put back as
+# the code was (TestSwitch.duet). Scratch branch duet/tests-1, which goes nowhere. Each stands on the test that should see it.
+for _name, _of, _what in [
+    ('grey', 'SearchTests/testSearchAndTheMenuFillTheirSheetsAfterTypingAndATurn', 'Half the sheet is grey on a turned iPad'),
+    ('glance', 'SearchTests/testALookAtAResultLeavesNoPlaceInTheArticle', 'A glanced article opens deep inside'),
+    ('column', 'ExperimentsTests/testAScrollOverTheColumnAnswersNothing', 'A swipe over the column places the marker'),
+    ('empty', 'ExperimentsTests/testTheMirrorSearchTakesATypedLineAndFilesIt', 'An empty screen after Two reports'),
+    ('timeline', 'ReadingTests/testTheTimelineHasItsDrawings', 'The timeline has no drawings'),
+    ('mark', 'ContentsTests/testTheMarkFollowsThePage', 'Contents marks the wrong chapter while the page moves'),
+    ('slide', 'MenuTests/testAFingerThatRestsAndThenScrollsOpensNothing', 'A finger that slides sideways opens a row'),
+    ('row', 'ContentsTests/testAFingerThatScrollsOverARowLeavesNoMark', 'A row stays marked after a finger scrolled over it'),
+    ('lowcard', 'HomeTests/testALowCardOpensWholeAndInSight', 'A card low on the screen opens out of sight'),
+    ('edge', 'GoingBackTests/testAFingerFromTheEdgeGoesOnePageBack', 'An edge swipe with the share panel up leaves the page'),
+    ('tabs', 'LargestTextTests/testAnIPadsTabsStayInTheBar', 'Experiments leaves the row of tabs at the largest text'),
+    ('tops', 'ReadingTests/testAnEssayCanBeReadToItsEnd', "The article's title is hidden behind the bar"),
+    ('table', 'ReadingTests/testABookOpensOverTheShelfAndBackReturns', "The Canon's table opens by itself"),
+    ('voice', 'SpokenTests/testTheViewerSaysWhereItsArrowsGoAndEachNewTitle', 'The arrows do not say which way they go'),
+    ('film', 'FlashTests/testAPictureIsThereBeforeItsLargeFile', 'Pictures come in under a white film'),
+    ('widget', 'SystemTests/testTheWidgetHasItsPictureFromTheBundle', 'The small widget is empty: its picture is too large for the system'),
+]:
+    plant('duet-' + _name, _of, _what, says='', switches=('-duetFault', _name))
+for _name, _of in [('results', 'SearchTests/testScrollingTheResultsOpensNothing'), ('contents', 'ContentsTests/testAFingerThatScrollsOverContentsOpensNothing'),
+                   ('settings', 'SettingsTests/testAFingerThatScrollsSettingsSetsNothing')]:
+    plant('duet-rest-' + _name, _of, 'A finger that rested and scrolled opens the row under it', says='', switches=('-uiTestingOld', 'DRAG'))

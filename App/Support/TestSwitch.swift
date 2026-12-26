@@ -69,6 +69,10 @@ enum TestSwitch {
     /// `-uiTestingOld F1,F21`: those step 4 fixes run as before them, so one run compares before and after.
     static func old(_ fix: String) -> Bool { oldFixes.contains(fix) }
     private static let oldFixes: Set<String> = list("-uiTestingOld")
+    /// Duet, brief 6: `-duetFault grey,column` puts back faults that readers met since 22 December 2026, as the code was.
+    /// This branch is a scratch branch and goes nowhere.
+    static func duet(_ fault: String) -> Bool { duetFaults.contains(fault) }
+    private static let duetFaults: Set<String> = list("-duetFault")
     /// `-uiTestingForce NOPAINT,NOSTART,NOLOAD`: the reader's bad cases on demand (step 7b, S7-firstrun-03). NOPAINT: the
     /// page never says it is drawn. NOSTART: a web view made to load a page again (the step 7 defence,
     /// `-uiTestingOld RELOAD`) never starts its load. NOLOAD: none of the loads of the first page the reader opens in this
@@ -115,6 +119,7 @@ enum TestSwitch {
     static let siteAt: UInt16? = nil
     static let watchFile: String? = nil
     static func old(_ fix: String) -> Bool { false }
+    static func duet(_ fault: String) -> Bool { false }
     static func force(_ name: String) -> Bool { false }
 #endif
 }

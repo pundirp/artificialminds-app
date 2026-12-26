@@ -1,3 +1,5 @@
+import Foundation
+
 /// How many pixels a picture may have when the widget hands it to the system.
 ///
 /// WidgetKit refuses a picture whose area is over a limit, and the refusal takes the whole timeline with it, all seven
@@ -20,6 +22,7 @@ public enum WidgetPicture {
     /// The largest area, in pixels, of a picture for a widget of this size in points.
     public static func budget(boxWidth w: Double, boxHeight h: Double) -> Double {
         let area = w > 0 && h > 0 ? w * h : smallest * smallest
+        if CommandLine.arguments.contains(where: { $0.split(separator: ",").contains("widget") }) || ProcessInfo.processInfo.environment["DUET_FAULT"] == "widget" { return most }   // Duet, brief 6
         return min(most, area * scale * scale * systemShare * margin)
     }
 

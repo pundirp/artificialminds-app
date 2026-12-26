@@ -148,7 +148,7 @@ struct RootView: View {
 private struct TabText: ViewModifier {
     var size: DynamicTypeSize
     func body(content: Content) -> some View {
-        if UIDevice.current.userInterfaceIdiom == .pad {
+        if UIDevice.current.userInterfaceIdiom == .pad, !TestSwitch.duet("tabs") {
             content.background(TabBarTextCap(size: size).frame(width: 0, height: 0).accessibilityHidden(true))
                 .environment(\.dynamicTypeSize, size)
         } else {

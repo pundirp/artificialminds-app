@@ -443,7 +443,7 @@ extension Picture {
     /// The box that holds the picture's place while it loads: its own average colour at full strength. At 12 percent it
     /// was close to white, and the picture seemed to come from under a white film.
     var waitingColour: Color {
-        Color(css: colour) ?? Theme.tint
+        TestSwitch.duet("film") ? Color(css: colour)?.opacity(0.12) ?? Theme.tint : Color(css: colour) ?? Theme.tint
     }
 }
 

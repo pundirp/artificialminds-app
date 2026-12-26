@@ -469,7 +469,7 @@ struct PictureViewer: View {
                 .contentShape(Rectangle())
             }
             .keyboardShortcut(forward ? .rightArrow : .leftArrow, modifiers: [])
-            .accessibilityLabel(Text(forward ? Words.nextPicture(number, of: count) : Words.previousPicture(number, of: count)))
+            .accessibilityLabel(Text(TestSwitch.duet("voice") ? "Picture \(number)" : forward ? Words.nextPicture(number, of: count) : Words.previousPicture(number, of: count)))
         }
     }
 

@@ -133,7 +133,7 @@ struct StoredImage: View {
     /// already drawn, else the stand-in.
     private var shown: UIImage? {
         if let image, loadedURL == url { return image }
-        guard let fetcher = model.fetcher else { return image }
+        guard let fetcher = model.fetcher, !TestSwitch.duet("film") else { return image }
         if let url, !MissingPictures.urls.contains(url),
            let here = DecodedPictures.now(url, hash ?? model.listedHash(url), fetcher) { return here }
         if let image { return image }
@@ -156,7 +156,7 @@ struct StoredImage: View {
                         // Artwork keeps its colours under Smart Invert (hunt app-review-5): every picture the app
                         // draws (gallery, viewer, Home, Latest, the reader's cover) comes through here.
                         .accessibilityIgnoresInvertColors()
-                        .transition(.identity)
+                        .transition(TestSwitch.duet("film") ? .opacity.animation(.easeOut(duration: 0.35)) : .identity)
                         .accessibilityHidden(alt.isEmpty)
                 }
             }
@@ -212,7 +212,7 @@ struct StoredImage: View {
                 guard !Task.isCancelled else { return }
                 if let img {
                     DecodedPictures.keep(img, f.hash, at: u)
-                    image = img
+                    if TestSwitch.duet("film") { withAnimation(.easeOut(duration: 0.35)) { image = img } } else { image = img }
                     loadedURL = u
                     failure = nil
                     tileState?.wrappedValue = .loaded

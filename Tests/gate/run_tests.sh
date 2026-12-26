@@ -9,6 +9,7 @@ slot="$1"; id="$2"; tries="$3"; end="$4"; worst=0
 plan="$(ls DerivedData/Build/Products/*.xctestrun | head -1)"
 again=""; [ "$tries" = 2 ] && again="-retry-tests-on-failure -test-iterations 2"
 
+if [ -f duet/mac.txt ] && read -r duetwhat duetfaults < duet/mac.txt && [ "$duetwhat" = gate ]; then export TEST_RUNNER_DUET_ALL="$duetfaults"; fi   # Duet, brief 6
 if [ "$LEVEL" = full ]; then                      # a few tests of the full run need a made-up site on this machine
   python3 Tests/full/servers.py ".gate/sites-$slot" < /dev/null > /dev/null &
   sites=$!

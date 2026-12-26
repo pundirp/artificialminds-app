@@ -25,7 +25,7 @@ final class DragGuard {
         // `-uiTestingOld DRAG`: as before the guard, so one run compares the two (Debug builds only).
         if !TestSwitch.old("DRAG") {
             if let pan, pan.state == .began || pan.state == .changed { return }
-            if moved { return }
+            if moved, !TestSwitch.duet("slide") { return }
             // The same lift, told to the recogniser just before the row. No finger comes down and up again so soon.
             if CACurrentMediaTime() - ended < 0.15 { return }
         }
@@ -115,7 +115,7 @@ private final class FingerEar: UIGestureRecognizer {
 
     /// The row hears of the same lift just before or just after this.
     private func lifted() {
-        if drag?.moved == true { drag?.ended = CACurrentMediaTime() }
+        if drag?.moved == true, !TestSwitch.duet("slide") { drag?.ended = CACurrentMediaTime() }
         drag?.moved = false
         state = .failed
     }

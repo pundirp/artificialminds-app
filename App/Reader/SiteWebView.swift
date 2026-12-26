@@ -528,13 +528,13 @@ struct SiteWebView: UIViewRepresentable {
         if bridge {
             if let js = Bundle.main.url(forResource: "reader", withExtension: "js", subdirectory: "Contract")
                 .flatMap({ try? String(contentsOf: $0, encoding: .utf8) }) {
-                controller.addUserScript(WKUserScript(source: js, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: Self.world))
+                controller.addUserScript(WKUserScript(source: DuetFaults.script(js), injectionTime: .atDocumentStart, forMainFrameOnly: true, in: Self.world))
             }
             if let css = Bundle.main.url(forResource: "reader", withExtension: "css", subdirectory: "Contract")
                 .flatMap({ try? String(contentsOf: $0, encoding: .utf8) }) {
                 // At document start, before the page draws: the site's own bar and menu never show, not even for a
                 // moment (sitting 3; was added at document end, so the bar flashed).
-                let inject = "(function(){var s=document.createElement('style');s.setAttribute('data-am','');s.textContent=\(Self.jsString(Self.chromeCSS + css));(document.head||document.documentElement).appendChild(s);})();"
+                let inject = "(function(){var s=document.createElement('style');s.setAttribute('data-am','');s.textContent=\(Self.jsString(Self.chromeCSS + DuetFaults.style(css)));(document.head||document.documentElement).appendChild(s);})();"
                 controller.addUserScript(WKUserScript(source: inject, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: Self.world))
             }
             controller.addUserScript(WKUserScript(source: Self.chromeJS, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: Self.world))
@@ -548,9 +548,9 @@ struct SiteWebView: UIViewRepresentable {
                 var fn = String(js[a.upperBound..<b.lowerBound])
                 // No row stays marked after a finger has scrolled over it, as in the reader.
                 if let c = js.range(of: "/* am-mouse-begin */"), let d = js.range(of: "/* am-mouse-end */"), c.upperBound < d.lowerBound {
-                    fn += String(js[c.upperBound..<d.lowerBound]) + "\ntry { stylesForAMouseAlone(); } catch (e) {}"
+                    fn += String(js[c.upperBound..<d.lowerBound]) + (TestSwitch.duet("row") ? "" : "\ntry { stylesForAMouseAlone(); } catch (e) {}")
                 }
-                let css = Self.experimentLayout + ".runhead, nav.topnav, p.backnav, .am-band, #am-mini { display: none !important; } "   // from the first frame (tester B-31)
+                let css = DuetFaults.style(Self.experimentLayout) + ".runhead, nav.topnav, p.backnav, .am-band, #am-mini { display: none !important; } "   // from the first frame (tester B-31)
                     + "html, body { overflow-x: clip !important; } "   // the page never pans sideways (sweep D4)
                     // Mirror Search on phones. Keep the actions above the keyboard and let the meter yield to the dots.
                     + "@media(max-width: 540px) { .field:has(#rep) .fieldnote { margin-top: .5rem; line-height: 1.35; } "
@@ -613,7 +613,7 @@ struct SiteWebView: UIViewRepresentable {
                     }
                 }
                 """
-                let src = "(function(){" + fn + "\ntidyTop();" + size + reveal + touchGrips + "})();"
+                let src = "(function(){" + fn + "\ntidyTop();" + size + reveal + (TestSwitch.duet("column") ? "" : touchGrips) + "})();"
                 controller.addUserScript(WKUserScript(source: src, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: Self.world))
             }
         }

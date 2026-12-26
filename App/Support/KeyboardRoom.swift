@@ -10,7 +10,7 @@ import UIKit
 /// take it then and at no other time. A screen with no field of its own never takes it: `.ignoresSafeArea(.keyboard)`.
 private struct KeyboardRoom: ViewModifier {
     func body(content: Content) -> some View {
-        content.ignoresSafeArea(Keyboard.shared.shown ? [] : .keyboard, edges: .bottom)
+        content.ignoresSafeArea(Keyboard.shared.shown || TestSwitch.duet("grey") ? [] : .keyboard, edges: .bottom)
     }
 }
 

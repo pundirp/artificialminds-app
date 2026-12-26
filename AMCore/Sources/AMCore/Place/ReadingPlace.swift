@@ -221,7 +221,14 @@ public struct PlaceBook: Codable, Sendable, Equatable {
         // The last lines of an essay read before can take less than the meaningful time.
         if v.finished, !atLine { read?[v.url]?.finished = true; read?[v.url]?.end = v.end }
         var putBack = false
-        if atLine, v.seconds < Self.meaningfulSeconds, let before = v.before {
+        if ProcessInfo.processInfo.arguments.contains(where: { $0.split(separator: ",").contains("glance") }) || ProcessInfo.processInfo.environment["DUET_FAULT"] == "glance" {
+            // Duet, brief 6: as before acb76c3 and h10.
+            if atLine, v.seconds < Self.meaningfulSeconds, read?[v.url] != nil, let before = v.before,
+               let now = places[v.url], abs(now.progress - before.progress) > 0.1 {
+                places[v.url] = before
+                putBack = true
+            }
+        } else if atLine, v.seconds < Self.meaningfulSeconds, let before = v.before {
             if let now = places[v.url], abs(now.progress - before.progress) > 0.1 {
                 places[v.url] = before
                 putBack = true

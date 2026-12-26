@@ -1,0 +1,74 @@
+# Duet, brief 6: planted faults and one gate on the owner's Mac, by the system's own job (mac.yml). duet/mac.txt says what:
+#   plants NAME,NAME     each fault in the app for its own test
+#   gate FAULT,FAULT     the 20 tests of the gate with all these faults in the app at once
+# One job at a time. Started by a push that changes duet/mac.txt.
+name: Duet, tests of the tests
+run-name: Duet, tests of the tests
+on:
+  push:
+    branches: [duet/tests-1]
+    paths: [duet/mac.txt]
+permissions:
+  contents: read
+concurrency:
+  group: duet-mac
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      plants: ${{ steps.p.outputs.plants }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: p
+        run: |
+          read -r what names < duet/mac.txt
+          [ "$what" = plants ] && echo "plants=$names" >> "$GITHUB_OUTPUT" || echo "plants=" >> "$GITHUB_OUTPUT"
+          cat duet/mac.txt
+  mac:
+    needs: [plan]
+    uses: ./.github/workflows/mac.yml
+    with:
+      level: gate
+      head: ${{ github.sha }}
+      plants: ${{ needs.plan.outputs.plants }}
+  leaks:
+    needs: [mac]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 Tests/pipeline/scan_log.py --run ${{ github.run_id }}
+  said:
+    needs: [plan, mac]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: gate-*
+          path: artifacts/parts
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD: ${{ github.sha }}
+        run: python3 Tests/gate/ask_github.py artifacts/parts || true
+      - env:
+          PLANTS: ${{ needs.plan.outputs.plants }}
+        run: |
+          if [ -n "$PLANTS" ]; then python3 tools/plant.py --judge artifacts/parts "$PLANTS" || true; else python3 tools/test.py gate --combine artifacts/parts || true; fi
+          echo; echo "FINGER lines"; find artifacts/parts -name 'lines-*.txt' | sort | while read -r f; do echo "## $f"; grep -E "FINGER|error:|^Test Case .*(passed|failed)" "$f" | cut -c1-600; done

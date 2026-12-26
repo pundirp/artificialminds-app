@@ -716,7 +716,7 @@ struct HomeBands: View {
             // the screen. When the card has its full height the scroll is asked for again; it moves nothing where the first
             // one reached the card, and it leaves a list alone that a finger has touched since.
             withAnimation(change, completionCriteria: .logicallyComplete) { open = card.id } completion: {
-                guard open == id, drag.touches == touches else { return }
+                guard open == id, drag.touches == touches, !TestSwitch.duet("lowcard") else { return }
                 withAnimation(Theme.change(HomeMotion.sliceFade)) { proxy.scrollTo(id, anchor: .top) }
             }
             // As on the website: the scroll goes with the opening. It starts a moment later, once the new layout (one card

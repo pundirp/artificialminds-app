@@ -71,6 +71,7 @@ class FingerCase: XCTestCase {
         let state = ProcessInfo.processInfo.environment["AM_STATE"] ?? ""
         let textSize = textSize ?? (state == "largest" ? "AccessibilityXXXL" : nil)
         if let textSize { arguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategory" + textSize] }
+        if let all = ProcessInfo.processInfo.environment["DUET_ALL"], !all.isEmpty { arguments += ["-duetFault", all] }   // Duet, brief 6
         guard Self.isCutOff(arguments) else {
             return XCTFail("refused to start the app: these switches would let it ask the live site: \(arguments)", file: file, line: line)
         }
