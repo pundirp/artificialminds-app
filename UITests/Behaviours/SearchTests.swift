@@ -110,11 +110,12 @@ final class SearchTests: FingerCase {
         XCTAssertFalse(app.buttons["Clear"].exists, "nothing to clear")
         map("before typing")
         // Article 11's networks belong to the chapter over them, so no line cuts them off from it.
-        let network = app.buttons.matching(NSPredicate(format: "identifier == 'search-section' AND label == 'Recognise a song'")).firstMatch
-        bring(network, "the first network of article 11", in: listInSight())
-        let chapter = app.buttons.matching(NSPredicate(format: "identifier == 'search-section' AND label == 'The dozen networks'")).firstMatch
-        XCTAssertGreaterThan(hairLine(over: chapter), 0.2, "a hair line stands over the chapter of the networks")
-        XCTAssertLessThan(hairLine(over: network), 0.02, "none stands over a network")
+        for (row, line) in [("The dozen networks", true), ("Recognise a song", false)] {
+            let e = app.buttons.matching(NSPredicate(format: "identifier == 'search-section' AND label == %@", row)).firstMatch
+            bring(e, "'\(row)' in article 11", in: listInSight())
+            if line { XCTAssertGreaterThan(hairLine(over: e), 0.2, "a hair line stands over the chapter of the networks") }
+            else { XCTAssertLessThan(hairLine(over: e), 0.02, "none stands over a network") }
+        }
         typeWords("xylophone", into: field, "the search field")
         let none = app.staticTexts["Nothing on Artificial Minds has this word."].firstMatch
         appears(none, "the line that nothing was found")

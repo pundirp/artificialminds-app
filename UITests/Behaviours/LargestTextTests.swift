@@ -32,11 +32,13 @@ final class LargestTextTests: FingerCase {
         tap(inFront(buttons("Share")), "Share")
         let copy = app.buttons["Copy link"].firstMatch, said = app.staticTexts["Link copied"].firstMatch
         bring(copy, "Copy link", in: any("share-panel").frame.intersection(window))
+        let row = atRest(copy)               // before the tap: after it the button's frame takes in the words beside it
         tap(copy, "Copy link")
         XCTAssertTrue(said.waitForExistence(timeout: 2), "the row says 'Link copied' after a tap")
-        let words = said.frame, row = copy.frame, next = app.buttons["Email"].firstMatch.frame      // read at once: it goes after four seconds
+        let words = said.frame, now = copy.frame, next = app.buttons["Email"].firstMatch.frame      // read at once: it goes after four seconds
         say("Link copied \(words), Copy link \(row), the next row \(next)")
         XCTAssertGreaterThan(words.height, 40, "the text is at the largest size, else this test proves nothing")
+        XCTAssertEqual(now.minY, row.minY, accuracy: 1, "Copy link stays where it was")
         XCTAssertLessThan(words.intersection(row).height, 1, "Link copied lies over Copy link")
         XCTAssertLessThan(words.intersection(next).height, 1, "Link copied lies over the row under it")
         XCTAssertTrue(window.insetBy(dx: 15, dy: 0).contains(words), "Link copied is whole on the screen")
