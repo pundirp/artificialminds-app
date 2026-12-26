@@ -425,10 +425,34 @@ final class BreakAgain: BreakCase {
         say("WORDS the slider's own room begins \(f.height - 56) points down; taps over it that changed the size: \(bad)")
         XCTAssertEqual(bad.count, 0, "taps on the words change the size")
     }
+    /// Taps on the preview under the slider.
+    func testThePreviewIsNoControl() {
+        launch(); openSettings(); let f = atRest(sizeSlider.element); var bad: [String] = []
+        for y in stride(from: CGFloat(2), through: 32, by: 6) {
+            sizeSlider.choose(135); until("135", within: 3) { chosen == SizeSlider.names[135] }; usleep(300_000)
+            tap(at: CGPoint(x: f.minX + 40, y: f.maxY + y)); usleep(400_000); if chosen != SizeSlider.names[135] { bad.append("\(Int(y)) under: \(chosen)") }
+        }
+        say("UNDER taps under the slider's foot that changed the size: \(bad)"); XCTAssertEqual(bad.count, 0)
+    }
+    /// The iPad's window made as narrow as it goes by its corner, then Settings in it.
+    func testANarrowWindow() {
+        launch(); let w = window; ToolWaits.off()
+        for to in [CGPoint(x: 330, y: w.maxY - 200), CGPoint(x: 200, y: w.maxY - 200)] {
+            knownWindow = nil; let v = window
+            co(CGPoint(x: v.width - 5, y: v.height - 5)).press(forDuration: 0.3, thenDragTo: co(to), withVelocity: 500, thenHoldForDuration: 0.5); sleep(2)
+            knownWindow = nil; say("NARROW the window is \(window)"); shot("narrow-\(Int(window.width))")
+        }
+        ToolWaits.on()
+        guard window.width < w.width - 100 else { return say("NARROW the corner did not make it narrower") }
+        openSettings(); shot("narrow-settings"); let f = sizeSlider.element.frame; say("NARROW slider \(f) in \(window), list \(settingsList)")
+        co(CGPoint(x: f.maxX - 10, y: f.maxY - 28)).press(forDuration: 0.07); sleep(1); say("NARROW large A: \(chosen)"); XCTAssertEqual(chosen, "Medium 110%")
+        XCTAssertEqual(layoutFaults().faults, []); say("NARROW row \(row.frame)"); shot("narrow-settings-110")
+    }
     /// The device turns while the finger holds the handle, told from beside the drag.
     func testTheDeviceTurnsInADrag() {
         launch(); openSettings(); let s = sizeSlider, a = s.stop(100), b = s.stop(120); ToolWaits.off()
-        DispatchQueue.global().asyncAfter(deadline: .now() + 2) { XCUIDevice.shared.orientation = .landscapeLeft }
+        let timer = Timer(timeInterval: 2, repeats: false) { _ in print("FINGER the timer turns the device"); XCUIDevice.shared.orientation = .landscapeLeft }
+        RunLoop.main.add(timer, forMode: .common)
         let film = watching(after: 0.5) { co(a).press(forDuration: 0.1, thenDragTo: co(CGPoint(x: b.x + 14, y: b.y)), withVelocity: 200, thenHoldForDuration: 5) }
         let sizes = film.map { "\(Int($0.size.width))x\(Int($0.size.height))" }
         sleep(2); knownWindow = nil; say("TURN the pictures \(sizes.reduce(into: [String]()) { if $0.last != $1 { $0.append($1) } }), window \(window.size), \(chosen)")

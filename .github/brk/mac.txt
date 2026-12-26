@@ -1,4 +1,2 @@
-# second round: tag | kind | device | tests
-ipad | new | iPad Pro 13-inch (M5) | BreakAgain
-se | new | iPhone SE (3rd generation) | BreakAgain BreakSlider/testDragsWithTheSheetScrolled ShellFixTests/testSizesAtTheSmallestSystemText ShellFixTests/testSizesAtTheLargestStandardText
-pro | new | iPhone 17 Pro | BreakAgain BreakSlider/testDragsOfEverySort BreakSlider/testDragsWithTheSheetScrolled BreakSlider/testATurnInTheMiddleOfADrag BreakSwitch/testOnKillComeBackOff BreakSwitch/testAFullDevice BreakSizes/testThreeSizes BreakCards
+# third round: tag | kind | device | tests
+ipad | new | iPad Pro 13-inch (M5) | BreakAgain/testANarrowWindow BreakAgain/testThePreviewIsNoControl BreakAgain/testTheDeviceTurnsInADrag
