@@ -410,12 +410,12 @@ def level_command(a, root):
     if a.kind:
         rows, scope = [r for r in rows if r["kind"] == a.kind], f"kind {a.kind}"
     if a.only:
-        rows, scope = picked(rows, a.only), ", ".join(a.only)
+        rows, scope = picked(rows, a.only), ", ".join(a.only[:3]) + (f" and {len(a.only) - 3} more" if len(a.only) > 3 else "")
     if a.command == "full" and a.plan:
         return show_plan(rows, root)
     if a.command == "full" and a.keep_seconds:
         by, took = {r["id"]: r for r in by_place(rows)}, json.loads(found(a.keep_seconds, "full.json") or '{"results": []}')["results"]
-        plan.keep(root, [(by[r["id"]]["test"], tree.short(by[r["id"]]["place"]), r["seconds"]) for r in took if "place" in by.get(r["id"], {}) and r["seconds"]])
+        plan.keep(root, [(by[r["id"]]["test"], tree.short(by[r["id"]]["place"]), r["seconds"]) for r in took if "place" in by.get(r["id"], {}) and r["status"] in ("passed", "waiting")])
         return 0
     if a.command == "full" and not (a.kind or a.only or a.screen_lists or a.combine):
         return how_full()

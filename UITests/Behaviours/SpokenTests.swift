@@ -71,8 +71,9 @@ final class SpokenTests: FingerCase {
             let all = everything().filter { !$0.inPage && $0.frame.width > 1 && $0.frame.height > 1 && window.contains($0.middle) }
             let controls = all.filter { [.button, .link, .switch, .textField, .searchField].contains($0.type) }
             XCTAssertGreaterThan(controls.count, 2, "\(screen): there are controls", line: line)
-            // A name that is a picture's file, such as "am-close", is none.
-            XCTAssertEqual(controls.filter { ($0.label.isEmpty && $0.type != .textField) || $0.label.hasPrefix("am-") }.map { "\($0.id) at \($0.frame)" }, [], "\(screen): controls with no name", line: line)
+            // A name that is a picture's file, such as "am-close", is none. The system lays a menu's button in a second one that has its name.
+            func named(_ f: CGRect) -> Bool { controls.contains { $0.frame == f && !$0.label.isEmpty } }
+            XCTAssertEqual(controls.filter { !named($0.frame) || !$0.label.isEmpty }.filter { ($0.label.isEmpty && $0.type != .textField) || $0.label.hasPrefix("am-") }.map { "\($0.id) at \($0.frame)" }, [], "\(screen): controls with no name", line: line)
             let small = controls.filter { !Self.tabs.contains($0.label) && min($0.frame.width, $0.frame.height) < 43.5 && readable.contains($0.middle) && $0.id != "open-card-read" && $0.id != "open-card-line" && $0.id != "open-card-date" }
             XCTAssertEqual(small.map { "\($0.label.prefix(30)) \(Int($0.frame.width)) by \(Int($0.frame.height))" }, [], "\(screen): controls too small for a finger", line: line)
             let rows = all.filter { $0.type == .button && $0.inList }

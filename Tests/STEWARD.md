@@ -38,6 +38,9 @@ A fixer does these alone, and the steward looks afterwards:
 - add a unit test for logic that has a behaviour, or a line to a check that is there
 - add one new screen test to the full run, with a line in DECISIONS.md that says WAITING
 
+The word `waiting` in the tree is something else: it marks a full-run test that is right and red until the app is mended. A test
+that is itself wrong is mended, and never marked.
+
 These wait for the steward: the gate's list, a state added to a gate test, a second new test in one branch, and joining or
 removing a behaviour. A fix itself never waits.
 

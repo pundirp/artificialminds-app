@@ -9,14 +9,15 @@ final class GalleryTests: FingerCase {
         XCTAssertEqual(pictureName, first.label, "the picture tapped is the one that opens")
         let number = placeInCollection()
         // The whole collection has 99 pictures, and the last one has no next.
-        XCTAssertEqual(frame.midX, window.midX, accuracy: 4, "the picture stands in the middle")
+        let middle = viewerMiddle
+        XCTAssertEqual(frame.midX, middle, accuracy: 4, "the picture stands in the middle")
         swipe(toNext: true, across: frame)
         until("a swipe goes on by one picture, from \(number)") { placeInCollection() == number + 1 }
         let name = pictureName
         XCTAssertNotEqual(name, first.label, "the next picture has its own name")
         let next = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'viewer-picture-' AND label == %@", name)).firstMatch
         appears(next, "the next picture, \(name)")
-        XCTAssertEqual(atRest(next).midX, window.midX, accuracy: 4, "the next picture stands in the middle")
+        XCTAssertEqual(atRest(next).midX, middle, accuracy: 4, "the next picture stands in the middle")
         closeThePicture()
         until("the collection is back") { !picturesInSight().isEmpty }
     }
@@ -264,9 +265,11 @@ final class GalleryTests: FingerCase {
         for (side, name) in [(UIDeviceOrientation.landscapeLeft, "on its side"), (.portrait, "upright again")] {
             turn(side)
             var now: Set<String> = []
-            until("\(name), a third of the pictures that were in sight still are", within: 6) {
+            // A third of them, or half of what there is room for now: a phone on its side has room for two or three.
+            until("\(name), a third of the pictures that were in sight still are: \(before.sorted()), now \(now.sorted())", within: 6) {
                 now = picturesInSight()
-                return before.intersection(now).count * 3 >= before.count
+                let same = before.intersection(now).count
+                return same * 3 >= before.count || (same > 0 && same * 2 >= now.count)
             }
             say("\(name): \(before.count) pictures before, \(before.intersection(now).count) of them in sight")
         }

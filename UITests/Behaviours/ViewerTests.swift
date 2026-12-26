@@ -75,15 +75,15 @@ final class ViewerTests: FingerCase {
     @discardableResult
     private func frames(of what: String, line: UInt = #line) -> [CGRect] {
         let w = window, picture = shownPicture(), title = any("viewer-title").frame, dots = inFront(buttons("More")).frame
-        let left = arrow("Previous").frame, right = arrow("Next").frame, count = pictureCount.frame, column = min(w.width - 24, 640)
+        let left = arrow("Previous").frame, right = arrow("Next").frame, count = pictureCount.frame, middle = viewerMiddle, column = min(2 * middle - 24, 640)
         say("\(what): picture \(picture), title \(title), dots \(dots), arrows \(left) \(right), count \(count)")
         for f in [left, right] {
             XCTAssertTrue(f.maxY <= w.maxY && f.maxY > w.maxY - 60, "\(what): an arrow stands at the foot of the screen", line: line)
             XCTAssertGreaterThanOrEqual(min(f.width, f.height), 43.5, "\(what): an arrow is a finger's size", line: line)
         }
-        XCTAssertEqual(count.midX, w.midX, accuracy: 2, "\(what): the count stands in the middle", line: line)
+        XCTAssertEqual(count.midX, middle, accuracy: 2, "\(what): the count stands in the middle", line: line)
         XCTAssertEqual(count.midY, left.midY, accuracy: 6, "\(what): the count stands on the arrows' line", line: line)
-        XCTAssertEqual(left.minX, w.midX - column / 2, accuracy: 1, "\(what): the arrow back at the column's left edge", line: line)
+        XCTAssertEqual(left.minX, middle - column / 2, accuracy: 1, "\(what): the arrow back at the column's left edge", line: line)
         XCTAssertEqual(title.minX, left.minX, accuracy: 1, "\(what): the title at the column's left edge", line: line)
         XCTAssertEqual(dots.maxX, right.maxX, accuracy: 1, "\(what): the dots at the column's right edge", line: line)
         XCTAssertGreaterThanOrEqual(title.minY, picture.maxY - 0.5, "\(what): the title stands under the picture", line: line)
@@ -99,7 +99,7 @@ final class ViewerTests: FingerCase {
     /// The note's last line shows over the arrows, at once or after a finger has scrolled to it, and the arrows stay.
     private func readTheNoteToItsEnd(_ what: String, line: UInt = #line) {
         let note = any("viewer-note"), row = arrow("Next").frame.minY, tall = note.frame.height, end = Date().addingTimeInterval(40)
-        while note.frame.maxY > row - 8, Date() < end {
+        while note.frame.maxY > row, Date() < end {
             let f = note.frame.intersection(window)
             drag(-0.35 * window.height, from: CGPoint(x: f.midX, y: min(f.midY, window.maxY - 90)), hold: 0.3)
         }

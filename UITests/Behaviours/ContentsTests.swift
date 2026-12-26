@@ -50,11 +50,17 @@ final class ContentsTests: FingerCase {
 
         launch(page: Essay.searchMe.path + "#ch2")
         list = openContents()
-        until("a chapter opened by its address is marked, and not \(marked)", within: 5) { marked == ["ch2"] }
         let mirror = list.buttons["contents-mirror-search"].firstMatch
         bring(mirror, "The Mirror Search in Contents", in: list.frame.intersection(window))
         tap(mirror, "The Mirror Search in Contents")
         appears(app.webViews.buttons["Begin"].firstMatch, "The Mirror Search, by its row in Contents")
+    }
+
+    /// A link that leads to a chapter has it marked in Contents, as a tap on its row has.
+    func testAChapterOpenedByItsAddressIsMarked() {
+        launch(page: Essay.searchMe.path + "#ch2")
+        _ = openContents()
+        until("a chapter opened by its address is marked, and not \(marked)", within: 5) { marked == ["ch2"] }
     }
 
     /// Beside the page on an iPad the mark goes with the page as it is flicked, and also under a finger that never lifts.

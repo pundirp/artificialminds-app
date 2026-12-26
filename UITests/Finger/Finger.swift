@@ -124,7 +124,7 @@ extension FingerCase {
         let room = readable.insetBy(dx: 0, dy: 16)
         for e in all where isInReach(e) {
             let f = e.frame.intersection(room)
-            guard !f.isNull, f.height > 20 else { continue }
+            guard !f.isNull, f.height > 20, e.frame.intersection(room) == f else { continue }     // one that moves is not under the finger
             tap(at: CGPoint(x: f.midX, y: f.midY))
             usleep(250_000)
         }
@@ -257,7 +257,7 @@ extension FingerCase {
             if inside { gap = gap < 0 ? min(gap, -60) : max(gap, 60) }
             var asked: CGFloat = 0
             // The tool's short drags glide on (see `stand`). When one went past, the way back is one long drag away first.
-            let goAway = abs(gap) < 130 && before * gap < 0 && !away
+            let goAway = abs(gap) < 170 && before * gap < 0 && !away
             away = goAway
             if goAway {
                 drag(gap < 0 ? -170 : 170, in: a, x: column, speed: 400, hold: 0.5)

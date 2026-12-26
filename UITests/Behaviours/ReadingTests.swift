@@ -203,7 +203,7 @@ final class ReadingTests: FingerCase {
 
     private func barStands(_ yes: Bool, _ when: String, line: UInt = #line) {
         let parts = ["reader-home", "Share", "Menu"].map { app.buttons[$0].firstMatch }
-        until("the bar is \(yes ? "there" : "away") \(when)", within: 5, line: line) { parts.allSatisfy { isInReach($0) == yes } }
+        until("the bar is \(yes ? "there" : "away") \(when)", within: 5, line: line) { parts.allSatisfy { ($0.exists && window.intersects($0.frame) && isInReach($0)) == yes } }
     }
 
     /// The bar goes away on reading on and comes back on a small pull. The page moves with the finger alone, and nothing where the bar was takes a tap.
@@ -251,6 +251,8 @@ final class ReadingTests: FingerCase {
         tapTheClock()
         until("a tap on the clock goes to the top") { pagePlace() <= 0 }
         barStands(true, "at the top")
+        goToChapter("timeline")              // the page is 40 screens long, so the last of the way alone goes by finger
+        closeTheColumn()
         bring(app.pageShare, "the page's last line")
         drag(-0.6 * readable.height)
         drag(-0.6 * readable.height)

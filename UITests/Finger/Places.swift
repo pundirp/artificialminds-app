@@ -265,6 +265,9 @@ extension FingerCase {
         func place(_ number: Int) -> CGFloat { frame.minX + 17 + (frame.width - 34) * CGFloat(number - 1) / 98 }
     }
 
+    /// The middle of the viewer's page. On a folded Duo the clock stands beside the page, elsewhere the page has the whole window.
+    var viewerMiddle: CGFloat { gripLine().frame.midX }
+
     func gripLine(file: StaticString = #filePath, line: UInt = #line) -> GripLine {
         let e = any("viewer-line")
         appears(e, "the line under the picture", file: file, line: line)
