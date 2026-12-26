@@ -7,7 +7,7 @@
 exec 2> /dev/null
 slot="$1"; id="$2"; tries="$3"; end="$4"; worst=0
 plan="$(ls DerivedData/Build/Products/*.xctestrun | head -1)"
-again=""; [ "$tries" = 2 ] && again="-test-iterations 20"   # SCRATCH
+again=""; [ "$tries" = 2 ] && again="-test-iterations 24"   # SCRATCH
 
 if [ "$LEVEL" = full ]; then                      # a few tests of the full run need a made-up site on this machine
   python3 Tests/full/servers.py ".gate/sites-$slot" < /dev/null > /dev/null &
