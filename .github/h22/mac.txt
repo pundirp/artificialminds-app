@@ -1,3 +1,5 @@
-# fourth round
-se | mac | new | iPhone SE (3rd generation) | KeepGalleryTests SettingsTests ConnectionTests ProbeTests
-ipad | mac | new | iPad Pro 13-inch (M5) | KeepGalleryTests SettingsTests ConnectionTests ProbeTests
+# fifth round
+se | mac | new | iPhone SE (3rd generation) | KeepGalleryTests/testVoiceOverTurnsTheSwitch KeepGalleryTests/testTheRowSaysOnlyItsNameAndTheSize SettingsTests/testVoiceOverAdjustsTheTextSize SettingsTests/testSettingsHasNoLinesAndItsSectionsStandApart SheetsTests/testTheFiveSheetsShareTheirEdges
+ipad | mac | new | iPad Pro 13-inch (M5) | KeepGalleryTests/testVoiceOverTurnsTheSwitch KeepGalleryTests/testTheRowSaysOnlyItsNameAndTheSize SettingsTests/testVoiceOverAdjustsTheTextSize SettingsTests/testSettingsHasNoLinesAndItsSectionsStandApart SheetsTests/testTheFiveSheetsShareTheirEdges
+se-old | mac | new | iPhone SE (3rd generation) | ShellFixTests/testSizesAtTheUsualSystemText ShellFixTests/testSizesAtTheLargestText ShellFixTests/testNothingShowsThroughTheSettingsTitle ShellFixTests/testSettingsHasRoomAtTheLargestText ShellFixTests/testNothingLeftToKeep Build9FixTests/testSizeLimitAfterOldOvershoot MenuScrollTests/testScrollingSettingsSetsNothing SettingsReturnTests OfflineSettingsTargetTests OfflineNoticeTests
+pro | mac | new | iPhone 17 Pro | ProbeTests/testPictures

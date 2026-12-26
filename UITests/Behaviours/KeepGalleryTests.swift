@@ -118,8 +118,10 @@ final class KeepGalleryTests: FingerCase {
         XCTAssertEqual(f.height, 70, accuracy: 1.5, "\(when): one line for the label and one for the size", file: file, line: line)
         // Between the section's heading and the next stands the row alone.
         let inside = app.scrollViews.containing(.any, identifier: "size-slider").firstMatch
+        // The test tool also sees the parts that VoiceOver has as one.
+        let size = "44\u{00A0}MB", own = ["", Self.label, size, Self.label + ", " + size]
         let from = inside.staticTexts["On this device"].firstMatch.frame.maxY, to = inside.staticTexts["Artificial Minds"].firstMatch.frame.minY
-        let others = everything().filter { $0.inList && !$0.label.isEmpty && $0.id != "keep-gallery" && $0.frame.minY >= from - 1 && $0.frame.maxY <= to + 1 && $0.frame.height > 2 }
+        let others = everything().filter { $0.inList && !own.contains($0.label) && $0.frame.minY >= from - 1 && $0.frame.maxY <= to + 1 && $0.frame.height > 2 }
         XCTAssertEqual(others.map(\.label), [], "\(when): nothing else stands in the section", file: file, line: line)
         // The switch: 51 by 31 at the right margin, ink when on and light grey when off, with a white knob at its end.
         let track = f.divided(atDistance: 51, from: .maxXEdge).slice.insetBy(dx: 0, dy: (f.height - 31) / 2)
@@ -152,6 +154,8 @@ final class KeepGalleryTests: FingerCase {
             bring(press, "the test's button press", in: list)
             tap(press, "the test's button press")
             until("VoiceOver has the switch \(state); it has '\(seen.label)'", within: 4) { seen.label == "\(Self.label), \(state), 44\u{00A0}MB, switch" }
+            let stops = any("adjust-all").label.split(separator: "\n").filter { $0.contains("gallery\u{2019}s") || $0.contains("44") }
+            XCTAssertEqual(stops.map(String.init), [Self.label], "VoiceOver stops at the row once")
         }
     }
 

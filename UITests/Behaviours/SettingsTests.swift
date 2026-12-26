@@ -105,9 +105,6 @@ final class SettingsTests: FingerCase {
     func testVoiceOverAdjustsTheTextSize() {
         launch(.fresh, ["-uiTestingAdjust", "size-slider"])
         let list = openSettings(), slider = sizeSlider
-        let inside = app.scrollViews.containing(.any, identifier: "size-slider").firstMatch
-        XCTAssertFalse(inside.staticTexts.matching(NSPredicate(format: "label CONTAINS 'machinery'")).firstMatch.exists, "the words of the preview are not read out")
-        XCTAssertFalse(inside.staticTexts.matching(NSPredicate(format: "label == 'Text size' AND identifier != 'size-slider'")).firstMatch.exists, "the words Text size belong to the slider and are read once")
         let seen = any("adjust-seen")
         func adjust(_ way: String, _ name: String) {
             let button = app.buttons["adjust-" + way].firstMatch
@@ -117,6 +114,10 @@ final class SettingsTests: FingerCase {
             XCTAssertEqual(slider.name, name, "the size after \(way)")
         }
         adjust("up", "Medium 110%")
+        let stops = any("adjust-all").label.split(separator: "\n").map(String.init)
+        say("VoiceOver stops at \(stops)")
+        XCTAssertEqual(stops.filter { $0.contains("size") || $0.contains("Medium") || $0 == "A" }, ["Text size"], "VoiceOver stops at the slider once")
+        XCTAssertFalse(stops.contains { $0.contains("machinery") }, "the words of the preview are not read out")
         adjust("press", "Medium 110%")
         adjust("up", "Large 120%")
         adjust("up", "Extra large 135%")

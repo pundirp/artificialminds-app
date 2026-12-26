@@ -85,6 +85,10 @@ struct SettingsView: View {
                         Text(model.readerTrace.filter { $0.contains("send a message") }.suffix(3).joined(separator: "\n"))
                             .font(.system(size: 1)).opacity(0.01)
                             .accessibilityIdentifier("settings-trace")
+                        // What the gallery's switch does not say.
+                        Text(verbatim: "\(model.galleryKept ? "whole" : "part"), \(model.keepBreaks) breaks")
+                            .font(.system(size: 1)).opacity(0.01)
+                            .accessibilityIdentifier("keep-trace")
                     }
                     #if DEBUG
                     if let id = TestSwitch.adjust { AdjustProbe(id: id) }
@@ -117,12 +121,6 @@ struct SettingsView: View {
         if model.storeFull {
             SecondaryText(text: Text(Words.deviceFull), marks: false)   // drafted in sitting 1; shown now (review S-04)
                 .accessibilityIdentifier("device-full")
-        }
-        if AppModel.tracing {
-            // UI tests only: what the row does not say.
-            Text(verbatim: "\(model.galleryKept ? "whole" : "part"), \(model.keepBreaks) breaks")
-                .font(.system(size: 1)).opacity(0.01)
-                .accessibilityIdentifier("keep-trace")
         }
     }
 

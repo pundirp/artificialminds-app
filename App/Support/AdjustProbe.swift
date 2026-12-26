@@ -8,6 +8,8 @@ import UIKit
 struct AdjustProbe: View {
     var id: String
     @State private var seen = ""
+    /// The name of everything on the screen that VoiceOver stops at, one in each line.
+    @State private var all = ""
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -16,14 +18,12 @@ struct AdjustProbe: View {
                     .buttonStyle(.plain).accessibilityLabel(Text(verbatim: "adjust " + way)).accessibilityIdentifier("adjust-" + way)
             }
             Text(verbatim: seen).font(.system(size: 1)).opacity(0.01).accessibilityIdentifier("adjust-seen")
+            Text(verbatim: all).font(.system(size: 1)).opacity(0.01).accessibilityIdentifier("adjust-all")
         }
     }
 
     private func go(_ way: String) {
-        var visited = Set<ObjectIdentifier>()
-        let windows = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows)
-        let found = windows.lazy.compactMap { find($0, &visited) }.first
-        guard let found else { seen = "not found"; return }
+        guard let found = stops().first(where: { name($0) == id }) else { seen = "not found"; return }
         switch way {
         case "up": found.accessibilityIncrement()
         case "down": found.accessibilityDecrement()
@@ -31,24 +31,34 @@ struct AdjustProbe: View {
         }
         // The value is there once the screen has been drawn anew.
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-            var visited = Set<ObjectIdentifier>()
-            guard let now = windows.lazy.compactMap({ find($0, &visited) }).first else { seen = "gone"; return }
-            seen = [now.accessibilityLabel ?? "", now.accessibilityValue ?? "", now.accessibilityTraits.contains(.adjustable) ? "adjustable" : now.accessibilityTraits.contains(.toggleButton) ? "switch" : "fixed"].joined(separator: ", ")
+            let now = stops()
+            all = now.map { $0.accessibilityLabel ?? "" }.joined(separator: "\n")
+            guard let it = now.first(where: { name($0) == id }) else { seen = "gone"; return }
+            let traits = it.accessibilityTraits
+            seen = [it.accessibilityLabel ?? "", it.accessibilityValue ?? "",
+                    traits.contains(.adjustable) ? "adjustable" : traits.contains(.toggleButton) ? "switch" : "fixed"].joined(separator: ", ")
         }
     }
 
-    private func find(_ o: NSObject, _ visited: inout Set<ObjectIdentifier>) -> NSObject? {
-        guard visited.insert(ObjectIdentifier(o)).inserted else { return nil }
-        let name = NSSelectorFromString("accessibilityIdentifier")
-        if o.isAccessibilityElement, o.responds(to: name), o.perform(name)?.takeUnretainedValue() as? String == id { return o }
-        var inside = (o.accessibilityElements ?? []).compactMap { $0 as? NSObject }
-        if inside.isEmpty {
-            let n = o.accessibilityElementCount()
-            if n > 0, n < 1000 { inside = (0..<n).compactMap { o.accessibilityElement(at: $0) as? NSObject } }
+    private func name(_ o: NSObject) -> String? {
+        let asked = NSSelectorFromString("accessibilityIdentifier")
+        return o.responds(to: asked) ? o.perform(asked)?.takeUnretainedValue() as? String : nil
+    }
+
+    /// What VoiceOver stops at, from the window down: an element, and nothing inside one.
+    private func stops() -> [NSObject] {
+        var out: [NSObject] = [], left = 4000
+        func walk(_ o: NSObject, _ deep: Int) {
+            left -= 1
+            guard left > 0, deep < 60 else { return }
+            if o.isAccessibilityElement { out.append(o); return }
+            if let v = o as? UIView, v.isHidden || v.accessibilityElementsHidden { return }
+            var inside = (o.accessibilityElements ?? []).compactMap { $0 as? NSObject }
+            if inside.isEmpty, let v = o as? UIView { inside = v.subviews }
+            for x in inside { walk(x, deep + 1) }
         }
-        if let v = o as? UIView { inside += v.subviews }
-        for x in inside { if let found = find(x, &visited) { return found } }
-        return nil
+        for scene in UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }) { for w in scene.windows { walk(w, 0) } }
+        return out
     }
 }
 #endif
