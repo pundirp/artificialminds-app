@@ -387,19 +387,20 @@ final class Build9FixTests: XCTestCase {
         launch()
         app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
-        let large = app.buttons["size-135"].firstMatch
-        XCTAssertTrue(large.waitForExistence(timeout: 5))
-        XCTAssertTrue(large.isSelected)
-        app.buttons["size-120"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["size-120"].firstMatch.isSelected)
+        let sizes = SizeSlider(app: app)
+        XCTAssertTrue(sizes.element.waitForExistence(timeout: 5))
+        XCTAssertEqual(sizes.name, SizeSlider.names[135])
+        sleep(1)
+        sizes.choose(120)
+        XCTAssertEqual(sizes.name, SizeSlider.names[120])
         shot("04-one-step-down")
         app.buttons["Close"].firstMatch.tap()
         latest("Artificial Minds and the Law")
         shot("04-smaller-page")
         app.buttons["Menu"].firstMatch.tap()
         app.buttons["Settings"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["size-120"].firstMatch.waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["size-120"].firstMatch.isSelected)
+        XCTAssertTrue(sizes.element.waitForExistence(timeout: 5))
+        XCTAssertEqual(sizes.name, SizeSlider.names[120])
     }
 
     func testHomeBeforeFirstScroll() {

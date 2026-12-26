@@ -93,6 +93,12 @@ plant("search-forgets-stems", "unit-search", "Search finds only the exact word",
 plant("sheet-with-a-title-of-its-own", "sheets-shared-parts", "Contents draws its title in a size of its own again",
       ("App/Reader/ContentsSheet.swift", 'SheetTitle(text: Words.contents, id: "contents-heading")', 'Text(Words.contents).font(Theme.serif(17)).accessibilityIdentifier("contents-heading")'),
       says="sets a font by itself|no SheetTitle")
+plant("a-line-over-a-row-of-settings", "sheets-shared-parts", "The rows of Settings that lead on have their hair lines again",
+      ("App/Settings/SettingsView.swift", "SheetRow(words: title, rule: false) {\n            if icon", "SheetRow(words: title) {\n            if icon"), says="a hair line stands in it")
+plant("uncarved-drawing-on-a-card", "card-drawings", "The card of article 2 has the drawing with its white paper, and no pink stands behind the figures: the owner's comment of 26 December",
+      ("Pages/manifest.json", '"name": "77d883a76d289bfbece8.webp"', '"name": "cd7500ad1d41e379175c.webp"'),
+      ("Starter/files/manifest.json", '-700-carved.webp": "77d883a76d289bfbece8.webp"', '-700-carved.webp": "cd7500ad1d41e379175c.webp"'),
+      says="FAULT 10-feel-search-me-g20-700: .* White stands")
 
 # ---------------------------------------------------------------- the gate, on the Mac
 
@@ -176,7 +182,18 @@ plant("number-said-twice", "menu-load-more", "VoiceOver says the number of a car
 plant("share-card-has-no-line", "sheets-share-edges", "On the iPad Share is a white card on a white page with no line round it", says="of Share's card", devices=("ipad",))
 plant("close-stands-lower", "sheets-share-edges", "Every close button stands 4 points under its title", says="stand on one line")
 plant("field-border-goes-dark", "field-keeps-its-border", "The field's border darkens with the keyboard: the owner's comment of 25 December", says="hair line|nothing darker")
-plant("chosen-size-has-no-dot", "chosen-size-has-the-dot", "No dot stands at the chosen text size", says="the dot of")
+plant("slider-takes-the-stop-before", "text-size-slider", "A tap on a stop of the text size takes the stop before it", says="is the chosen size")
+plant("handle-stays-where-it-was-let-go", "text-size-slider", "Let go beside a stop, the handle stays there and names a size it does not stand on", says="the handle stands on the stop")
+plant("slider-line-stays-grey", "text-size-slider", "The line is grey on both sides of the handle", says="in ink up to the handle alone")
+plant("preview-stays", "text-size-preview", "The words under the slider stay as large as they were", says="the lines of the preview stand")
+plant("preview-box-grows", "text-size-preview", "The pink box grows with its words, and all under it jumps", says="one height at every size")
+plant("scroll-sets-the-size", "text-size-scroll-safe", "A finger that comes down on the slider and scrolls sets the text size", says="leaves the size alone|scrolls Settings")
+plant("voiceover-cannot-adjust", "text-size-spoken", "VoiceOver reads the slider and a swipe up on it does nothing", says="VoiceOver after up")
+plant("preview-read-aloud", "text-size-spoken", "VoiceOver reads a line about an essay after Text size", says="are not read out")
+plant("handle-glides-all-the-same", "text-size-reduce-motion", "The handle glides with Reduce Motion switched on", says="never between two stops")
+plant("line-in-settings", "settings-sections", "A hair line stands over About, Send a message and Privacy policy again: the owner's comment of 26 December", says="a hair line stands there")
+plant("sections-stand-closer", "settings-sections", "The sections of Settings stand 24 points apart, as the groups of a list do", says="the space over the second section")
+plant("slider-outgrows-its-row", "text-size-largest-text", "The slider's letters and handle grow with the largest text, past their row", says="the handle stands on the stop|the slider's line|room between")
 plant("last-results-under-the-keys", "search-last-over-the-keys", "The last results of a short list stay under the keyboard", says="under the keyboard|does not bring it into sight|over the keyboard")
 plant("nothing-found-empties-the-list", "search-map-and-nothing-found", "When nothing is found the articles go too", says="the first article")
 plant("network-cut-from-its-chapter", "search-map-and-nothing-found", "A line stands over each of article 11's networks, as if it were a chapter: the design lead's last look", says="none stands over a network")
@@ -362,7 +379,18 @@ private struct PlantedFoot: ViewModifier {
     ("App/Support/SheetParts.swift", "if free { RoundedRectangle", 'if free, TestSwitch.plant != "share-card-has-no-line" { RoundedRectangle'),
     ("App/Support/SheetParts.swift", ".padding(-4)      // the circle", '.padding(-4).offset(y: TestSwitch.plant == "close-stands-lower" ? 4 : 0)      // the circle'),
     ("App/Reader/ContentsSheet.swift", ".padding(.bottom, SheetGrid.foot)\n", '.padding(.bottom, SheetGrid.foot).padding(.leading, TestSwitch.plant == "sheet-off-the-grid" ? 6 : 0)\n'),
-    ("App/Settings/SettingsView.swift", "{ if chosen { SheetDot() } }", '{ if chosen, TestSwitch.plant != "chosen-size-has-no-dot" { SheetDot() } }'),
+    ("App/Support/SheetParts.swift", "* CGFloat(count - 1)).rounded())", '* CGFloat(count - 1)).rounded()) - (TestSwitch.plant == "slider-takes-the-stop-before" ? 1 : 0)'),
+    ("App/Support/SheetParts.swift", "        default: moved(nil)\n", '        default: if TestSwitch.plant != "handle-stays-where-it-was-let-go" { moved(nil) }\n'),
+    ("App/Support/SheetParts.swift", "bar(from, x, Theme.ink)", 'bar(from, x, TestSwitch.plant == "slider-line-stays-grey" ? Theme.hair : Theme.ink)'),
+    ("App/Support/SheetParts.swift", "guard let v = (g as? UIPanGestureRecognizer)?.velocity(in: g.view) else { return false }", 'guard TestSwitch.plant != "scroll-sets-the-size", let v = (g as? UIPanGestureRecognizer)?.velocity(in: g.view) else { return true }'),
+    ("App/Support/SheetParts.swift", "            case .increment: take(chosen + 1)", '            case .increment: if TestSwitch.plant != "voiceover-cannot-adjust" { take(chosen + 1) }'),
+    ("App/Support/SheetParts.swift", "held == nil && !InkPlay.still ? .easeOut(duration: 0.2) : nil", 'TestSwitch.plant == "handle-glides-all-the-same" ? .easeOut(duration: 2) : held == nil && !InkPlay.still ? .easeOut(duration: 0.2) : nil'),
+    ("App/Support/SheetParts.swift", "SiteCard.tile.frame(height: Self.height)", 'SiteCard.tile.frame(height: TestSwitch.plant == "preview-box-grows" ? Self.height * scale : Self.height)'),
+    ("App/Support/SheetParts.swift", "            .padding(.top, 4)\n            .accessibilityHidden(true)", '            .padding(.top, 4)\n            .accessibilityHidden(TestSwitch.plant != "preview-read-aloud")'),
+    ("App/Support/SheetParts.swift", ".dynamicTypeSize(...DynamicTypeSize.xxxLarge)\n        }\n        .sensory", '.dynamicTypeSize(...(TestSwitch.plant == "slider-outgrows-its-row" ? DynamicTypeSize.accessibility5 : .xxxLarge))\n        }\n        .sensory'),
+    ("App/Support/SheetParts.swift", "section ? SheetGrid.section :", 'section && TestSwitch.plant != "sections-stand-closer" ? SheetGrid.section :'),
+    ("App/Settings/SettingsView.swift", "scale: CGFloat(size / scale))\n", 'scale: TestSwitch.plant == "preview-stays" ? CGFloat(1 / scale) : CGFloat(size / scale))\n'),
+    ("App/Settings/SettingsView.swift", "SheetRow(words: title, rule: false) {\n            if icon", 'SheetRow(words: title, rule: TestSwitch.plant == "line-in-settings") {\n            if icon'),
     ("App/Search/SearchView.swift", ".roomForKeyboard()", '.roomForKeyboard()\n            .ignoresSafeArea(TestSwitch.plant == "last-results-under-the-keys" ? .keyboard : [])'),
     ("App/Search/SearchView.swift", "        guard let index = model.index else { return [] }\n", '        guard let index = model.index else { return [] }\n        if case .noMatch = results.status, TestSwitch.plant == "nothing-found-empties-the-list" { return [] }\n'),
     ("App/Search/SearchView.swift", "readerDestination != nil || !model.coverIsOverSearch else", 'readerDestination != nil && TestSwitch.plant != "menu-search-silent" || !model.coverIsOverSearch else'),
@@ -408,7 +436,7 @@ private struct PlantedFoot: ViewModifier {
                     if tab != .experiments { origin = nil }
 '''),
     ("App/Latest/LatestView.swift", ".fixedSize(horizontal: false, vertical: true)\n            }\n            // As on Home", '.fixedSize(horizontal: TestSwitch.plant == "titles-do-not-wrap", vertical: true)\n            }\n            // As on Home'),
-    ("App/Settings/SettingsView.swift", "SheetRow(words: Words.textSize, rule: false)", 'SheetRow(words: Words.textSize, rule: false).padding(.bottom, TestSwitch.plant == "words-over-words" ? -50 : 0)'),
+    ("App/Settings/SettingsView.swift", 'SheetHeading(text: "On this device", section: true)', 'SheetHeading(text: "On this device", section: true).padding(.bottom, TestSwitch.plant == "words-over-words" ? -50 : 0)'),
     # The test's own side: each test starts the app with the fault of this round. tools/plant.py fills in the tables.
     ("UITests/Finger/FingerCase.swift", "        guard Self.isCutOff(arguments) else {", '''        let test = String(name.dropLast().split(separator: " ").last ?? "")
         let round = ProcessInfo.processInfo.environment["AM_PLANT_ROUND"] ?? ""

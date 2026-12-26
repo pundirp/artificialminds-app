@@ -371,22 +371,14 @@ final class ShellFixTests: XCTestCase {
         launch(["-textStep", "1"], category: category)
         openSettings()
         shot("size-\(category)-1")
-        let sample = app.staticTexts["size-sample"].firstMatch
-        var heights: [CGFloat] = []
-        for size in ["size-100", "size-110", "size-120", "size-135"] {
-            let b = app.buttons[size].firstMatch
-            for _ in 0..<12 where !(b.exists && b.isHittable) { nudge(-0.2) }
-            if !(b.exists && b.isHittable) { shot("size-\(category)-missing"); return XCTFail("\(category) offers \(size)") }
-            b.tap()
-            XCTAssertTrue(b.wait(for: \.isSelected, toEqual: true, timeout: 5), "\(category): \(size) is chosen")
-            heights.append(sample.frame.height)
+        // What the sample shows at each size is measured in SettingsTests: VoiceOver has no sample, and so the test tool has none.
+        let sizes = SizeSlider(app: app)
+        XCTAssertTrue(sizes.element.waitForExistence(timeout: 5))
+        for size in SizeSlider.sizes + [110] {
+            sizes.choose(size)
+            sleep(1)
+            XCTAssertEqual(sizes.name, SizeSlider.names[size], "\(category): \(size) is chosen")
         }
-        say("\(category): sample heights \(heights.map { Int($0) })")
-        XCTAssertGreaterThan(heights.last ?? 0, (heights.first ?? 0) * 1.3, "\(category): the sample grows")
-        XCTAssertEqual(heights, heights.sorted(), "\(category): no size is smaller than the one before it")
-        let medium = app.buttons["size-110"].firstMatch
-        for _ in 0..<12 where !(medium.exists && medium.isHittable) { nudge(0.2) }
-        medium.tap()
         shot("size-\(category)-2")
         app.buttons["Close"].firstMatch.tap()
         _ = any("settings-title").waitForNonExistence(timeout: 5)
@@ -404,15 +396,15 @@ final class ShellFixTests: XCTestCase {
     func testNothingShowsThroughTheSettingsTitle() {
         launch(["-textStep", "1.35"])
         openSettings()
-        let title = any("settings-title"), sample = app.staticTexts["size-sample"].firstMatch
+        let title = any("settings-title"), sample = any("size-slider")
         let done = app.buttons["Close"].firstMatch
         let a = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: sample.frame.midX, dy: sample.frame.maxY - 10))
         a.press(forDuration: 0.1, thenDragTo: a.withOffset(CGVector(dx: 0, dy: -110)), withVelocity: .slow, thenHoldForDuration: 0.5)
         sleep(1)
         shot("settings-scrolled")
         say("title \(title.frame), sample \(sample.frame)")
-        XCTAssertLessThan(sample.frame.minY, done.frame.maxY, "the sample has gone under the title")
-        // The bar from the title, which stands over the sample's left edge, to the way out: paper alone.
+        XCTAssertLessThan(sample.frame.minY, done.frame.maxY, "the slider has gone under the title")
+        // The bar from the title, which stands over the slider's left edge, to the way out: paper alone.
         let screen = Pixels(XCUIScreen.main.screenshot().image)
         let s = Double(screen.w) / Double(app.frame.width)
         let x0 = Int((title.frame.maxX + 4) * s), x1 = Int((done.frame.minX - 2) * s)
@@ -428,7 +420,7 @@ final class ShellFixTests: XCTestCase {
         launch(category: "AccessibilityXXXL")
         openSettings()
         shot("settings-largest")
-        let list = app.scrollViews.containing(.staticText, identifier: "size-sample").firstMatch.frame
+        let list = app.scrollViews.containing(.any, identifier: "size-slider").firstMatch.frame
         let window = app.frame
         say("Settings' list \(list) in \(window)")
         XCTAssertGreaterThan(list.height, window.height * (isPad ? 0.6 : 0.7))

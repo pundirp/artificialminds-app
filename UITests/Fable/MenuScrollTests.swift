@@ -119,17 +119,17 @@ final class MenuScrollTests: XCTestCase {
                            withVelocity: .slow, thenHoldForDuration: 0.2)
                 sleep(1)
             }
-            let standard = app.buttons["size-100"].firstMatch, large = app.buttons["size-135"].firstMatch
+            let sizes = SizeSlider(app: app), standard = SizeSlider.names[100], large = SizeSlider.names[135]
             var set = 0, left = 0
             openSettings()
-            if !standard.isSelected { standard.tap(); sleep(1) }
+            if sizes.name != standard { sizes.choose(100); sleep(1) }
             for k in 0..<6 {
-                move(CGPoint(x: large.frame.midX, y: large.frame.midY), by: -160, rest: [0.1, 0.4, 0.8][k % 3])
-                if large.isSelected { set += 1 }
+                move(sizes.stop(135), by: -160, rest: [0.1, 0.4, 0.8][k % 3])
+                if sizes.name == large { set += 1 }
                 // Back to the list's top, from its margin, where nothing can be pressed.
                 move(CGPoint(x: title.frame.midX, y: title.frame.maxY + 40), by: 200, rest: 0.05)
                 openSettings()
-                if !standard.isSelected { standard.tap(); sleep(1) }
+                if sizes.name != standard { sizes.choose(100); sleep(1) }
             }
             for k in 0..<6 {
                 openSettings()
@@ -146,9 +146,9 @@ final class MenuScrollTests: XCTestCase {
                 XCTAssertEqual(set, 0)
                 XCTAssertEqual(left, 0)
                 openSettings()
-                for _ in 0..<4 where !large.isHittable { app.swipeDown(velocity: .slow); openSettings() }
-                large.tap(); sleep(1)
-                XCTAssertTrue(large.isSelected, "a tap sets the size")
+                for _ in 0..<4 where !sizes.element.isHittable { app.swipeDown(velocity: .slow); openSettings() }
+                sizes.choose(135); sleep(1)
+                XCTAssertTrue(sizes.name == large, "a tap sets the size")
                 standard.tap(); sleep(1)
                 XCTAssertTrue(standard.isSelected)
             }

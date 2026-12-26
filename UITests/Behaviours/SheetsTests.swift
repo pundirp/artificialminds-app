@@ -58,7 +58,7 @@ final class SheetsTests: FingerCase {
         let menu = Sheet(name: "Menu", close: frame(inFront(buttons("Close")), "Close"), lead: frame(field, "the Menu's field"), first: top, row: map,
                          heading: frame(app.staticTexts["Articles"].firstMatch, "the heading Articles"), words: words(of: map, after: 34))
         tap(app.buttons["menu-settings"].firstMatch, "Settings in the Menu")
-        let size = frame(app.buttons["size-100"].firstMatch, "the size Standard"), reading = frame(any("settings-reading"), "the heading Reading")
+        let size = frame(any("settings-offline"), "the row Keep for offline"), reading = frame(any("settings-reading"), "the heading Reading")
         let settings = Sheet(name: "Settings", close: frame(inFront(buttons("Close")), "the way out of Settings"), lead: frame(any("settings-title"), "the title Settings"),
                              first: reading, row: size, heading: reading, words: words(of: size, after: 0))
         closeSettings()
@@ -158,25 +158,6 @@ final class SheetsTests: FingerCase {
             let strip = f.insetBy(dx: 0, dy: -2).divided(atDistance: 4, from: edge).slice
             until("\(what): the hair line \(side) it", within: 3) { hairLine(in: strip) > 0.12 }
             XCTAssertLessThan(share(of: strip) { r, _, _ in r < 190 }, 0.01, "\(what): nothing darker \(side) it")
-        }
-    }
-
-    /// Each of the four text sizes in Settings is a row, and the chosen one alone has the dot at its end.
-    func testTheChosenTextSizeHasTheDot() {
-        launch()
-        let list = openSettings()
-        for percent in [135, 100, 120, 110] {
-            let chosen = app.buttons["size-\(percent)"].firstMatch
-            bring(chosen, "the size \(percent)", in: list)
-            tap(chosen, "the size \(percent)")
-            until("the size \(percent) is chosen") { chosen.isSelected }
-            for other in [100, 110, 120, 135] {
-                let row = app.buttons["size-\(other)"].firstMatch
-                bring(row, "the size \(other)", in: list)
-                let end = atRest(row).divided(atDistance: 18, from: .maxXEdge).slice.insetBy(dx: 2, dy: 12)
-                XCTAssertEqual(row.isSelected, other == percent, "\(percent) is chosen, not \(other)")
-                XCTAssertEqual(share(of: end) { r, _, _ in r < 60 } > 0.05, other == percent, "\(percent) is chosen: the dot of \(other)")
-            }
         }
     }
 }

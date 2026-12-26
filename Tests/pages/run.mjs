@@ -1,11 +1,11 @@
 // Runs one page check and exits 1 when it finds a fault.
-//   node Tests/pages/run.mjs layout-widths | layout-text-sizes | kept-places
+//   node Tests/pages/run.mjs layout-widths | layout-text-sizes | kept-places | card-drawings
 // Options: --out DIR (numbers and pictures of faults, default artifacts/pages), --pages id,id (a part, by hand),
 //   --root DIR (another copy of the repository).
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const CHECKS = ['layout-widths', 'layout-text-sizes', 'kept-places'];
+const CHECKS = ['layout-widths', 'layout-text-sizes', 'kept-places', 'card-drawings'];
 const [check, ...rest] = process.argv.slice(2), options = {};
 for (let i = 0; i < rest.length; i += 2) {
   if (!['--out', '--pages', '--root'].includes(rest[i]) || !rest[i + 1]) { console.error('Unknown option ' + rest[i]); process.exit(2); }

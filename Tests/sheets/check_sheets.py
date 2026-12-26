@@ -5,7 +5,8 @@
 
 App/Support/SheetParts.swift holds each part once: the header, the title, the search field, the heading, the row, the grey
 line and the card, with every size, colour, space and corner. This reads the code of the Menu, Contents, Search, Share and
-Settings and fails when one of them leaves a part out, or sets a font, a colour, a space or a corner by itself. What a sheet
+Settings and fails when one of them leaves a part out, or sets a font, a colour, a space or a corner by itself, and when
+Settings has a hair line. What a sheet
 may do all the same stands in ALLOWED, each line with its reason. Python 3 standard library only.
 """
 import os
@@ -27,7 +28,7 @@ SHEETS = {
               ["SheetHeader", "SheetTitle", "SheetRow", "ArticleCard"]),
     "Settings": ([("App/Settings/SettingsView.swift", "SettingsView"), ("App/Settings/SettingsView.swift", "NavRowLabel"),
                   ("App/Settings/SettingsView.swift", "NavRow"), ("App/Settings/SettingsView.swift", "KeepRow")],
-                 ["SheetHeader", "SheetTitle", "SheetHeading", "SheetRow", "SecondaryText"]),
+                 ["SheetHeader", "SheetTitle", "SheetHeading", "SheetRow", "SheetSlider", "SheetPreview", "SecondaryText"]),
 }
 OWN = {
     "a font": r"Theme\.(?:serif|sans)|\.font\(|\.italic\(|\bSmallCapsLabel\b",
@@ -35,6 +36,8 @@ OWN = {
     "a space": r"\.padding\([^()]*(?<![\w.])(?!0\b)\d",
     "a corner or a card": r"cornerRadius|CornerRadius: *\d|\.siteCard(?:Look)?\(|SiteCard\.(?:border|tile|corner)",
 }
+# Settings has no hair line: space parts its sections (the owner, 26 December 2026).
+LINES = r"\bSheetRow\((?![^\n]*\brule: false)|\bSheetRule\b|\bDivider\("
 ALLOWED = {
     ".font(.system(size: 1)).opacity(0.01)": "Settings: the trace that a screen test reads, which nobody sees",
     ".tint(Theme.ink)": "Settings: the bar that shows how far a Keep has come, and the system's own controls",
@@ -91,6 +94,9 @@ def main():
                 for m in re.finditer(pattern, body):
                     line = body[body.rfind("\n", 0, m.start()) + 1:].split("\n", 1)[0].strip()
                     bad.append(f"{sheet}: {name} in {path} sets {what} by itself: {line[:140]}")
+        if sheet == "Settings":
+            for m in re.finditer(LINES, whole):
+                bad.append(f"{sheet}: a hair line stands in it: {whole[m.start():].split(chr(10), 1)[0].strip()[:140]}")
         for part in needs:
             if not re.search(r"\b%s\s*[({]" % part, whole):
                 bad.append(f"{sheet}: it has no {part}, the shared part for that")

@@ -470,15 +470,16 @@ final class JourneyTests: XCTestCase {
         app.webViews.firstMatch.swipeUp(velocity: .slow)
         app.webViews.firstMatch.swipeDown(velocity: .slow)
         sleep(1)
-        for size in ["size-110", "size-120"] {
+        for size in [110, 120] {
             app.buttons["Menu"].firstMatch.tap()
             app.buttons["Settings"].firstMatch.tap()
-            let choice = app.buttons[size].firstMatch
-            if choice.waitForExistence(timeout: 3) {
-                choice.tap()
-                XCTAssertTrue(choice.isSelected)
+            let sizes = SizeSlider(app: app)
+            if sizes.element.waitForExistence(timeout: 3) {
+                sleep(1)
+                sizes.choose(size)
+                XCTAssertEqual(sizes.name, SizeSlider.names[size])
             } else {
-                XCTAssertTrue(app.buttons["size-100"].firstMatch.isSelected && app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'size-'")).count == 1, "Only the ceiling may remove the other choices")
+                XCTFail("Settings has its slider")
             }
             app.buttons["Close"].firstMatch.tap()
             XCTAssertTrue(app.readerLogo.isHittable)

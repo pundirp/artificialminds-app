@@ -17,6 +17,8 @@ enum SheetGrid {
     static let first: CGFloat = 8
     /// From a group's last line to the next card.
     static let between: CGFloat = 14
+    /// Over a heading: 24 in a list, whose rows have hair lines, and 40 in Settings, where space alone parts the sections.
+    static let heading: CGFloat = 24, section: CGFloat = 40
     /// Under a list's last row.
     static let foot: CGFloat = 44
     /// A readable measure on a wide screen (blind A23: 150 characters a line on a phone on its side).
@@ -108,9 +110,11 @@ struct SheetHeading: View {
     var text: String
     /// On the first content line: nothing stands over it.
     var first = false
+    /// It opens a section of a sheet that has no hair lines.
+    var section = false
     var body: some View {
         SheetLabel(text: text)
-            .padding(.top, first ? 0 : 24).padding(.bottom, 8)
+            .padding(.top, first ? 0 : section ? SheetGrid.section : SheetGrid.heading).padding(.bottom, 8)
             .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
@@ -128,16 +132,163 @@ struct SecondaryText: View {
     }
 }
 
-/// Settings' sample of an article's text: a row's words, `scale` times as large, as the page's own letters are at the chosen size.
-struct PageSample: View {
+// MARK: The text size
+
+/// Settings' slider: what it sets and the chosen stop's name in one row, and under it a small A, a line with its stops, a
+/// large A and a black handle on the chosen stop. A tap takes the nearest stop, a tap on an A goes one stop its way, and a
+/// drag that starts sideways moves the handle with the finger. VoiceOver has all of it as one element that can be adjusted.
+struct SheetSlider: View {
+    @Environment(\.dynamicTypeSize) private var size
+    var words: String
+    /// The stops' names, from the small A to the large one.
+    var stops: [String]
+    var chosen: Int
+    var id: String
+    /// A finger that scrolls the sheet sets nothing.
+    var drag: DragGuard
+    var choose: (Int) -> Void
+
+    var body: some View {
+        let large = size.isAccessibilitySize, name = Text(verbatim: stops[chosen]).sheetType(.small)
+        VStack(spacing: 0) {
+            SheetRow(words: words, rule: false) { if large { name } } trailing: { if !large { name.fixedSize() } }
+                .padding(.bottom, -8)       // 4 under the words: the slider belongs to them
+            SliderLine(count: stops.count, chosen: chosen, drag: drag, choose: take)
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        }
+        .sensoryFeedback(.selection, trigger: chosen)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(words)).accessibilityValue(Text(verbatim: stops[chosen]))
+        .accessibilityAdjustableAction { way in
+            switch way {
+            case .increment: take(chosen + 1)
+            case .decrement: take(chosen - 1)
+            @unknown default: break
+            }
+        }
+        .accessibilityActivationPoint(UnitPoint(x: 0.5, y: 0.1))      // a double tap lands on the words and moves nothing
+        .accessibilityIdentifier(id)
+    }
+
+    private func take(_ stop: Int) {
+        let stop = min(stops.count - 1, max(0, stop))
+        if stop != chosen { choose(stop) }
+    }
+}
+
+/// The line itself, 56 high from margin to margin.
+private struct SliderLine: View {
+    static let height: CGFloat = 56, small: CGFloat = 15, large: CGFloat = 26, end: CGFloat = 26, line: CGFloat = 1.5, dot: CGFloat = 8
+    /// The letters and the handle grow with the reader's text, up to the size at which the caller stops them.
+    @ScaledMetric(relativeTo: .body) private var unit: CGFloat = 1
+    /// Where the finger has the handle, while it does.
+    @State private var held: CGFloat?
+    var count: Int
+    var chosen: Int
+    var drag: DragGuard
+    var choose: (Int) -> Void
+
+    private struct Place: Equatable { var chosen: Int; var held: CGFloat? }
+
+    var body: some View {
+        GeometryReader { room in
+            let from = 12 * unit + Self.end, to = max(from + 1, room.size.width - 20 * unit - Self.end)
+            let stop = { (n: Int) in from + (to - from) * CGFloat(n) / CGFloat(count - 1) }
+            let nearest = { (x: CGFloat) in min(count - 1, max(0, Int(((x - from) / (to - from) * CGFloat(count - 1)).rounded()))) }
+            let x = held ?? stop(chosen), middle = Self.height / 2
+            ZStack(alignment: .topLeading) {
+                letter(Self.small).frame(width: 12 * unit, height: Self.height, alignment: .leading)
+                letter(Self.large).frame(width: 20 * unit, height: Self.height, alignment: .trailing).offset(x: room.size.width - 20 * unit)
+                bar(from, to, Theme.hair)
+                bar(from, x, Theme.ink)
+                ForEach(0..<count, id: \.self) { n in
+                    Circle().fill(n <= chosen ? Theme.ink : Theme.hair).frame(width: Self.dot, height: Self.dot).position(x: stop(n), y: middle)
+                }
+                Circle().fill(Theme.ink).frame(width: 24 * unit, height: 24 * unit)
+                    .padding(3).background(Circle().fill(Theme.paper))
+                    .position(x: x, y: middle)
+            }
+            // The handle glides to its stop after a tap and when the finger lifts. Under the finger it is where the finger is.
+            .animation(held == nil && !InkPlay.still ? .easeOut(duration: 0.2) : nil, value: Place(chosen: chosen, held: held))
+            .contentShape(Rectangle())
+            .onTapGesture(coordinateSpace: .local) { p in
+                // Each A has the room up to halfway to its end stop.
+                drag.tap { choose(p.x < from - Self.end / 2 ? chosen - 1 : p.x > to + Self.end / 2 ? chosen + 1 : nearest(p.x)) }
+            }
+            .gesture(SidewaysPan { finger in
+                held = finger.map { min(to, max(from, $0)) }
+                if let held { choose(nearest(held)) }
+            })
+        }
+        .frame(height: Self.height)
+    }
+
+    /// An A whose capital stands with its middle on the line.
+    private func letter(_ size: CGFloat) -> some View {
+        let capital = (UIFont(name: "Iowan Old Style", size: size * unit) ?? .systemFont(ofSize: size * unit)).capHeight
+        return Text(verbatim: "A").font(Theme.serif(size)).foregroundStyle(Theme.ink).fixedSize()
+            .alignmentGuide(VerticalAlignment.center) { $0[.firstTextBaseline] - capital / 2 }
+    }
+
+    private func bar(_ a: CGFloat, _ b: CGFloat, _ colour: Color) -> some View {
+        Rectangle().fill(colour).frame(width: max(0, b - a), height: Self.line).offset(x: a, y: (Self.height - Self.line) / 2)
+    }
+}
+
+/// A drag that starts sideways: the finger's place while it is down, and nil when it lifts or is taken away. One that starts
+/// up or down stays with the list.
+private struct SidewaysPan: UIGestureRecognizerRepresentable {
+    var moved: (CGFloat?) -> Void
+
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
+            guard let v = (g as? UIPanGestureRecognizer)?.velocity(in: g.view) else { return false }
+            return abs(v.x) > abs(v.y)
+        }
+    }
+
+    func makeCoordinator(converter: CoordinateSpaceConverter) -> Coordinator { Coordinator() }
+
+    func makeUIGestureRecognizer(context: Context) -> UIPanGestureRecognizer {
+        let pan = UIPanGestureRecognizer()
+        pan.maximumNumberOfTouches = 1
+        pan.delegate = context.coordinator
+        return pan
+    }
+
+    func handleUIGestureRecognizerAction(_ pan: UIPanGestureRecognizer, context: Context) {
+        switch pan.state {
+        case .began, .changed: moved(context.converter.localLocation.x)
+        default: moved(nil)
+        }
+    }
+}
+
+/// An article's words as large as its page has them, on the cards' pink: under the slider, and as high at every stop. They
+/// fade at its foot. VoiceOver leaves it out: the slider's value says the size.
+struct SheetPreview: View {
     @Environment(\.dynamicTypeSize) private var size
     var text: String
+    /// The words' size, as a multiple of a row's.
     var scale: CGFloat
+
+    /// Three lines at the largest stop. The page's words do not grow with the system's text, so neither does the box.
+    private static let height = 14 + 3 * SheetType.text.lineHeight(.large) * CGFloat(ReadingSize.largest) + 3
+    private static let fade: CGFloat = 34
+
     var body: some View {
-        let leading = SheetType.text.leading(size) * scale
-        Text(text).font(Theme.serif(17 * scale)).lineSpacing(leading).foregroundStyle(SheetType.text.color)
-            .fixedSize(horizontal: false, vertical: true)
-            .padding(.top, SheetGrid.first - SheetGrid.gap)      // 8 under the row that names it, which has 12 of its own
+        SiteCard.tile.frame(height: Self.height)
+            .overlay(alignment: .topLeading) {
+                Text(verbatim: text).font(Theme.serif(17 * scale)).lineSpacing(SheetType.text.leading(size) * scale).foregroundStyle(SheetType.text.color)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 14).padding(.horizontal, 16)
+            }
+            .overlay(alignment: .bottom) {
+                LinearGradient(colors: [SiteCard.tile.opacity(0), SiteCard.tile], startPoint: .top, endPoint: .bottom).frame(height: Self.fade)
+            }
+            .clipShape(RoundedRectangle(cornerRadius: SiteCard.tileCorner))
+            .padding(.top, 4)
+            .accessibilityHidden(true)
     }
 }
 

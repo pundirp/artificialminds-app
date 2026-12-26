@@ -403,6 +403,26 @@
    "limit_seconds": 300
   },
   {
+   "id": "card-drawings",
+   "name": "The drawings on the articles' cards are carved, so the card's pink stands behind their figures",
+   "area": "Layout at every size",
+   "levels": [
+    "quick"
+   ],
+   "devices": [],
+   "kind": "pages",
+   "run": [
+    "node",
+    "Tests/pages/run.mjs",
+    "card-drawings"
+   ],
+   "tests": [
+    "Tests/pages/card-drawings.mjs"
+   ],
+   "must_print": "^PASS card-drawings: 12 drawings, 0 faults",
+   "limit_seconds": 60
+  },
+  {
    "id": "layout-text-sizes",
    "name": "Every article and experiment holds at every text size that Settings offers",
    "area": "Reading an article",
@@ -1287,6 +1307,119 @@
    ]
   },
   {
+   "id": "text-size-slider",
+   "name": "Each stop of the text size slider is chosen by a tap and by a drag, and the handle, the line and the size's name show it",
+   "area": "Settings and text size",
+   "levels": [
+    "gate",
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SettingsTests/testTheSliderSetsTheTextSize"
+   ]
+  },
+  {
+   "id": "text-size-preview",
+   "name": "The words under the slider are as large as the page's will be, in a pink box of one height",
+   "area": "Settings and text size",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SettingsTests/testThePreviewShowsTheChosenSize"
+   ]
+  },
+  {
+   "id": "text-size-scroll-safe",
+   "name": "A finger that scrolls Settings over the slider leaves the text size alone",
+   "area": "Settings and text size",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SettingsTests/testAScrollOverTheSliderChangesNothing"
+   ]
+  },
+  {
+   "id": "text-size-spoken",
+   "name": "VoiceOver has the slider as one control, adjusts it stop by stop and does not read the preview",
+   "area": "Settings and text size",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SettingsTests/testVoiceOverAdjustsTheTextSize"
+   ]
+  },
+  {
+   "id": "text-size-reduce-motion",
+   "name": "With Reduce Motion the slider's handle does not glide",
+   "area": "Settings and text size",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SettingsTests/testTheHandleDoesNotGlideWithReduceMotion"
+   ]
+  },
+  {
+   "id": "text-size-largest-text",
+   "name": "At the largest text the slider keeps its line and each stop can be chosen",
+   "area": "Settings and text size",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SettingsTests/testTheSliderAtTheLargestText"
+   ]
+  },
+  {
+   "id": "settings-sections",
+   "name": "Settings has no hair line, and space parts its three sections",
+   "area": "Settings and text size",
+   "levels": [
+    "full"
+   ],
+   "devices": [
+    "iPhone SE",
+    "iPad Pro 13-inch"
+   ],
+   "kind": "screen",
+   "tests": [
+    "SettingsTests/testSettingsHasNoLinesAndItsSectionsStandApart"
+   ]
+  },
+  {
    "id": "mirror-search-typing",
    "name": "The Mirror Search takes a typed line, and File it can be reached and pressed",
    "area": "Experiments",
@@ -1368,22 +1501,6 @@
    "kind": "screen",
    "tests": [
     "SheetsTests/testTheFieldKeepsItsBorder"
-   ]
-  },
-  {
-   "id": "chosen-size-has-the-dot",
-   "name": "The chosen text size alone has the dot, and each size can be chosen",
-   "area": "Layout at every size",
-   "levels": [
-    "full"
-   ],
-   "devices": [
-    "iPhone SE",
-    "iPad Pro 13-inch"
-   ],
-   "kind": "screen",
-   "tests": [
-    "SheetsTests/testTheChosenTextSizeHasTheDot"
    ]
   },
   {

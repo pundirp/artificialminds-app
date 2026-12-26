@@ -165,7 +165,7 @@ extension FingerCase {
         return settingsList
     }
 
-    var settingsList: CGRect { listAround(app.scrollViews.containing(.staticText, identifier: "size-sample")) }
+    var settingsList: CGRect { listAround(app.scrollViews.containing(.any, identifier: "size-slider")) }
 
     func closeSettings(file: StaticString = #filePath, line: UInt = #line) {
         tap(inFront(buttons("Close")), "Done in Settings", file: file, line: line)
@@ -174,11 +174,10 @@ extension FingerCase {
 
     /// Chooses a text size in Settings, from wherever the reader is, and goes back there.
     func chooseTextSize(_ percent: Int, file: StaticString = #filePath, line: UInt = #line) {
-        let list = openSettings(file: file, line: line), size = app.buttons["size-\(percent)"].firstMatch
-        let what = "the text size \(percent) percent"
-        bring(size, what, in: list, file: file, line: line)
-        tap(size, what, file: file, line: line)
-        until("\(what) is marked as chosen", file: file, line: line) { size.isSelected }
+        let list = openSettings(file: file, line: line), slider = sizeSlider
+        bring(slider.element, "the slider of the text size", in: list, file: file, line: line)
+        slider.choose(percent)
+        until("the text size \(percent) percent is chosen", file: file, line: line) { slider.name == SizeSlider.names[percent] }
         closeSettings(file: file, line: line)
         settledLook(pagePart)
     }

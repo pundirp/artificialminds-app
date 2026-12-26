@@ -1,9 +1,9 @@
 import SwiftUI
 import AMCore
 
-/// Settings, as the mock draws it (round 9): Text size with a preview, Keep for offline with the
-/// sizes shown before anything starts (Guideline 4.2.3) and what the app keeps by itself, then About, Send a message
-/// (the app's own form) and the privacy policy (in the reader).
+/// Settings: Text size on a slider with its preview, Keep for offline with the sizes shown before anything starts (Guideline
+/// 4.2.3) and what the app keeps by itself, then About, Send a message (the app's own form) and the privacy policy (in the
+/// reader). No hair line stands in it: space parts its three sections (the owner, 26 December 2026).
 struct SettingsView: View {
     enum Page: Hashable { case about, privacy, offline }
     private let returningTo: Binding<Page?>
@@ -38,18 +38,12 @@ struct SettingsView: View {
                     let selected = ReadingSize.selected(step: model.textStep, scale: scale)
                     SheetHeading(text: "Reading", first: true)
                         .accessibilityIdentifier("settings-reading")
-                    SheetRow(words: Words.textSize, rule: false)
-                    PageSample(text: model.index?.pieces.first(where: { $0.kind == .essay })?.card?.line ?? Words.appName, scale: CGFloat(size / scale))
-                        .accessibilityIdentifier("size-sample")
-                        .padding(.bottom, SheetGrid.gap)
-                    // A plain stack: in a lazy grid the sizes under the screen's foot were never made at the largest
-                    // system text on an iPhone SE, so they could not be scrolled to.
-                    VStack(spacing: 0) {
-                        ForEach(ReadingSize.offered, id: \.self) { sizeButton($0, scale: scale, chosen: selected == $0) }
-                    }
+                    SheetSlider(words: Words.textSize, stops: ReadingSize.offered.map(Self.name), chosen: ReadingSize.offered.firstIndex(of: selected) ?? 0,
+                                id: "size-slider", drag: drag) { model.chooseSize(ReadingSize.offered[$0], scale: scale) }
+                    SheetPreview(text: model.index?.pieces.first(where: { $0.kind == .essay })?.card?.line ?? Words.appName, scale: CGFloat(size / scale))
                     // "New essays" (alerts) is gone until 1.1: it did nothing (App Review audit, item 3).
 
-                    SheetHeading(text: "On this device")
+                    SheetHeading(text: "On this device", section: true)
                     SheetRow(words: Words.keepForOffline, rule: false)
                         .accessibilityElement(children: .combine)
                         .accessibilityIdentifier("settings-offline")
@@ -70,8 +64,8 @@ struct SettingsView: View {
                     // "The app also keeps the essays you open and the three newest, …" is not shown in 1.0: every essay
                     // is in the app, so the line no longer told the truth (C retest R2-C-03; for the owner).
 
-                    SheetHeading(text: Words.appName)
-                    NavRow(title: "About Artificial Minds", first: true, drag: drag) {   // the mock's words
+                    SheetHeading(text: Words.appName, section: true)
+                    NavRow(title: "About Artificial Minds", drag: drag) {   // the mock's words
                         if model.readerPath.isEmpty { model.readerReturn = .settings; leaving(.about) }
                         model.open(URL(string: "https://artificial-minds.org/about/about.html")!); dismiss()
                     }
@@ -110,6 +104,9 @@ struct SettingsView: View {
                             .font(.system(size: 1)).opacity(0.01)
                             .accessibilityIdentifier("settings-trace")
                     }
+                    #if DEBUG
+                    if TestSwitch.adjust { AdjustProbe(id: "size-slider") }
+                    #endif
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.top, SheetGrid.first).padding(.bottom, SheetGrid.foot)
@@ -128,15 +125,9 @@ struct SettingsView: View {
         .task { await refreshKeptAsync() }
     }
 
-    private func sizeButton(_ step: Double, scale: Double, chosen: Bool) -> some View {
+    private static func name(_ step: Double) -> String {
         let percent = Int((100 * step).rounded())
-        let name = percent <= 100 ? "Standard" : percent <= 110 ? "Medium" : percent <= 120 ? "Large" : "Extra large"
-        return Button { drag.tap { model.chooseSize(step, scale: scale) } } label: {
-            SheetRow(words: name + " " + String(percent) + "%") { if chosen { SheetDot() } }
-        }
-        .buttonStyle(SheetPress())
-        .accessibilityAddTraits(chosen ? .isSelected : [])
-        .accessibilityIdentifier("size-" + String(percent))
+        return (percent <= 100 ? "Standard" : percent <= 110 ? "Medium" : percent <= 120 ? "Large" : "Extra large") + " " + String(percent) + "%"
     }
 
     @State private var keptSets: [KeepSet] = []
@@ -216,9 +207,8 @@ struct NavRowLabel: View {
     var title: String
     var icon = "am-chevron-right"
     var plays = 0
-    var rule = true
     var body: some View {
-        SheetRow(words: title, rule: rule) {
+        SheetRow(words: title, rule: false) {
             if icon == "am-open-external" { Text("Opens in Safari").sheetType(.small).accessibilityHidden(true) }
         } trailing: { SheetArrow(icon: icon, plays: plays) }
     }
@@ -226,12 +216,11 @@ struct NavRowLabel: View {
 
 struct NavRow: View {
     var title: String
-    var first = false
     var drag: DragGuard
     var action: () -> Void
     @State private var plays = 0
     var body: some View {
-        Button { drag.tap { plays += 1; action() } } label: { NavRowLabel(title: title, plays: plays, rule: !first) }.buttonStyle(SheetPress())
+        Button { drag.tap { plays += 1; action() } } label: { NavRowLabel(title: title, plays: plays) }.buttonStyle(SheetPress())
     }
 }
 
@@ -257,7 +246,7 @@ struct KeepRow: View {
         let retry = kept == true && complete == false && !model.keepingSets.contains(set)
         let canKeep = model.online && !(retry && model.lowData)
         let stacked = typeSize.isAccessibilitySize || retry
-        SheetRow(words: title) {
+        SheetRow(words: title, rule: false) {
             if kept == true, model.keepingSets.contains(set), let p = model.keepProgress {
                 Text(Words.keeping("\(p.done)", of: "\(p.total) files")).sheetType(.small)   // draft: the count, not yet bytes
                     .accessibilityIdentifier("keep-progress")
