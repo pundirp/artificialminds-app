@@ -41,7 +41,8 @@ hourly run has the rest: Firefox, the other window sizes, scripts off, the keybo
 ## On GitHub
 
 `.github/workflows/site.yml` looks once an hour whether the public site has a new commit, and tests every page of it on five machines. A
-commit that changed `stats/data.json` alone starts nothing. There is one issue and never a second: a failed run opens it, later runs bring
+commit that changed `stats/data.json` alone starts nothing. A visit that gets no answer from the page is made
+once more, and the summary names it: 1 of about 1,300 visits on 26 December 2026. There is one issue and never a second: a failed run opens it, later runs bring
 it up to date, a pass closes it. A push of the tests themselves tests the commit of the site that stands in `pinned.txt`.
 
     python3 Tests/site/test.py whole --site FOLDER                    every page and every test, here

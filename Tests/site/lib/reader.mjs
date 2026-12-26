@@ -51,6 +51,8 @@ export class Reader {
     if (this.before) await this.context.addInitScript(this.before);
     if (this.early) await this.early();
     this.p = await this.context.newPage();
+    // What the page was asked last: when it never answers, the report says what that was.
+    for (const k of ['evaluate', 'waitForFunction', 'reload', 'goto', 'setViewportSize']) { const f = this.p[k].bind(this.p); this.p[k] = (...a) => { this.asking = `${k} ${typeof a[0] === 'object' ? JSON.stringify(a[0]) : String(a[0]).replace(/\s+/g, ' ')}`.slice(0, 90); return f(...a); }; }
     this.coming = new Set();
     this.listen(this.p);
     this.p.setDefaultTimeout(30000);
