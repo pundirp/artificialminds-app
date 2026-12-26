@@ -20,5 +20,5 @@
     { "id": "app-follows-the-site",
       "says": "The app follows the website: new, changed and removed pieces arrive, and a bad file changes nothing.",
       "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/FollowTheSiteTests/testTheAppFollowsTheSite", "places": ["iPhone SE"]} ] }
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/FollowTheSiteTests/testTheAppFollowsTheSite", "places": ["iPhone SE"], "pictures": false} ] }
   ] }

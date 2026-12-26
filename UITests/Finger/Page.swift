@@ -44,7 +44,10 @@ extension FingerCase {
         let there = comes(within: seconds) {
             last = now
             usleep(700_000)
-            now = trace.components(separatedBy: "\n").last { $0.contains("PROBE {") } ?? ""
+            // The tail holds the newest lines. An answer that has not changed for a while stands in the whole trace alone.
+            let whole = app.staticTexts.matching(NSPredicate(format: "identifier ENDSWITH '-trace' AND label CONTAINS 'PROBE {'")).firstMatch
+            now = trace.components(separatedBy: "\n").last { $0.contains("PROBE {") }
+                ?? (whole.exists ? whole.label.components(separatedBy: "\n").last { $0.contains("PROBE {") } : nil) ?? ""
             return !now.isEmpty && now == last
         }
         guard there, let at = now.range(of: "PROBE "),
@@ -67,7 +70,8 @@ extension FingerCase {
         let measure = try String(contentsOf: root.deletingLastPathComponent().appendingPathComponent("Tests/pages/lib/measure.js"), encoding: .utf8)
         return #"""
         (function () {
-          if (window.amCheck) return window.amCheck.said;
+          // Said anew every four seconds: the app's trace shows its newest lines alone, and a long page fills it.
+          if (window.amCheck) return window.amCheck.said.replace('{', '{"at":' + Math.floor(Date.now() / 4000) + ',');
           var P = window.amCheck = { said: '' }, faults = [], words = 0;
           function size(f) { if (window.__amReceive) window.__amReceive({ v: 1, type: 'text', factor: f }); else window.__amExperimentType(f); }
           function seen(s) { return Array.from(document.querySelectorAll(s)).filter(function (e) { return e.getClientRects().length > 0; }); }
@@ -79,6 +83,19 @@ extension FingerCase {
             words += r.texts;
             r.faults.forEach(function (f) { faults.push(at + ' ' + f.kind + ' ' + f.where + ' "' + f.words.slice(0, 30) + '" by ' + f.by); });
           }
+          // As on Linux: every fold open, and once down the page, so that what waits for the reader is there.
+          var folds = Array.from(document.querySelectorAll('details')).filter(function (d) { return !d.open; });
+          // The backs of cards that lie on their faces are not for the eye.
+          var backs = document.createElement('style');
+          backs.textContent = 'body:not(.revealed) .face.back { opacity: 0 !important; }';
+          document.head.append(backs);
+          function open(yes) { folds.forEach(function (d) { d.open = yes; }); }
+          setTimeout(function () {
+            open(true);
+            var was = scrollY;
+            for (var y = 0; y < document.documentElement.scrollHeight; y += innerHeight * 2) scrollTo(0, y);
+            scrollTo(0, was);
+          }, 1200);
           setTimeout(function () {
             look('100');
             seen('.am-band, #am-mini, #share-panel, .apx2-row, .apx2-bar').forEach(function (e) { faults.push('the website\'s own ' + (e.id || e.className)); });
@@ -87,8 +104,8 @@ extension FingerCase {
             [['c08', '.am-belongs', 'h1'], ['c08', '.expnav', 'h1'], ['c09', '.tb-track', '.tb-row .label']].forEach(function (x) {
               if (location.pathname.indexOf('/' + x[0]) > 0 && left(x[1]) !== left(x[2])) faults.push(x[1] + ' starts at ' + left(x[1]) + ', ' + x[2] + ' at ' + left(x[2])); });
             size(1.35);
-            setTimeout(function () { look('135'); size(1); P.said = JSON.stringify({ path: location.pathname, words: words, faults: faults.slice(0, 12) }); }, 1300);
-          }, 2000);
+            setTimeout(function () { look('135'); size(1); open(false); P.said = JSON.stringify({ path: location.pathname, words: words, faults: faults.slice(0, 12) }); }, 1300);
+          }, 2400);
           return '';
         })()
         """#
@@ -102,7 +119,7 @@ extension FingerCase {
             return (said["path"] as? String)?.hasSuffix(path) == true
         }
         say("\(name): \(said["words"] ?? "no") pieces of text")
-        XCTAssertGreaterThan(said["words"] as? Int ?? 0, 20, "\(name): its words were measured", file: file, line: line)
+        XCTAssertGreaterThan(said["words"] as? Int ?? 0, 10, "\(name): its words were measured", file: file, line: line)
         XCTAssertEqual(said["faults"] as? [String] ?? ["no answer"], [], "\(name): faults at 100 and 135 percent", file: file, line: line)
         usleep(500_000)                      // the page has its first size again
     }

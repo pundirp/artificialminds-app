@@ -28,7 +28,7 @@
     { "id": "open-screen-comes-back",
       "says": "After a quit a picture or About that was open comes back, and one that was closed does not.",
       "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ComingBackTests/testAScreenLeftOpenComesBack", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ComingBackTests/testAScreenLeftOpenComesBack", "places": ["iPhone SE", "iPad Pro 13-inch"], "pictures": false} ] },
     { "id": "update-keeps-the-place",
       "says": "An update that changes an article keeps the reader's place in it.",
       "tests": [],

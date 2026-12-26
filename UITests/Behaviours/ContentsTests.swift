@@ -50,7 +50,7 @@ final class ContentsTests: FingerCase {
 
         launch(page: Essay.searchMe.path + "#ch2")
         list = openContents()
-        XCTAssertEqual(marked, ["ch2"], "a chapter opened by its address is marked")
+        until("a chapter opened by its address is marked, and not \(marked)", within: 5) { marked == ["ch2"] }
         let mirror = list.buttons["contents-mirror-search"].firstMatch
         bring(mirror, "The Mirror Search in Contents", in: list.frame.intersection(window))
         tap(mirror, "The Mirror Search in Contents")
@@ -123,7 +123,10 @@ final class ContentsTests: FingerCase {
             drag(-by, in: part, rest: rest, speed: 400)
             check("a finger that rested \(rest) seconds and scrolled by \(by)")
         }
-        XCTAssertTrue(!first.exists || first.frame.minY < stood - 10, "the list follows the finger")
+        let last = list.buttons["contents-sources"].firstMatch
+        if last.exists, part.contains(last.frame), first.exists, first.frame.minY == stood { say("the whole list fits, so it has no way to go") } else {
+            XCTAssertTrue(!first.exists || first.frame.minY < stood - 10, "the list follows the finger")
+        }
         XCTAssertEqual(heading.frame.minY, top, accuracy: 3, "its heading stays")
         for (from, to) in [(0.1, 0.8), (0.8, 0.2)] as [(CGFloat, CGFloat)] {
             move(from: CGPoint(x: part.minX + part.width * from, y: part.midY), to: CGPoint(x: part.minX + part.width * to, y: part.midY))

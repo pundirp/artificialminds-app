@@ -106,7 +106,7 @@ final class SettingsTests: FingerCase {
         let site = ["-uiTestingSiteAt", try madeUpSite("AM_KEEP_PORT")], own = ["AM_SITE_TEST_ID": UUID().uuidString]
         let keep = buttons("Keep").firstMatch, remove = buttons("Remove").firstMatch, progress = any("keep-progress")
         let kept = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Kept on this device'")).firstMatch
-        func number(_ e: XCUIElement) -> Int { Int(e.label.components(separatedBy: CharacterSet.decimalDigits.inverted).filter { !$0.isEmpty }.last ?? "") ?? -1 }
+        func number(_ e: XCUIElement) -> Double { e.label.components(separatedBy: CharacterSet(charactersIn: "0123456789.").inverted).compactMap(Double.init).last ?? -1 }
         launch(.keeping, site + ["-uiTestingOffline"], environment: own)
         appears(app.buttons["offline-keep"].firstMatch, "Keep for offline on Home, while nothing is kept")
 

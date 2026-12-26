@@ -49,9 +49,13 @@ final class ViewerTests: FingerCase {
         }
     }
 
-    private func goToPicture(_ number: Int, line: UInt = #line) {
-        pressLine(gripLine(), at: number)
-        until("a press on the line goes to picture \(number)", line: line) { placeInCollection() == number }
+    private func goToPicture(_ number: Int, line at: UInt = #line) {
+        // Near the grip a press is one on the grip. So first to the other half of the line.
+        let line = gripLine(), aside = number < 50 ? 85 : 15
+        pressLine(line, at: aside)
+        until("a press on the line goes to picture \(aside)", line: at) { placeInCollection() == aside }
+        pressLine(line, at: number)
+        until("a press on the line goes to picture \(number)", line: at) { placeInCollection() == number }
         settledLook(window, most: 2)
     }
 

@@ -83,7 +83,9 @@ extension FingerCase {
         let choice = system.buttons.matching(NSPredicate(format: "label == %@", answer)).firstMatch
         guard isThere(choice, within: seconds) else { return false }
         let f = atRest(choice)
-        tap(at: CGPoint(x: f.midX, y: f.midY))
+        // By the system's own button. A tap at a place in the app makes the tool answer the question first, always with Allow.
+        if f.isNull { return false }
+        choice.tap()
         goes(choice, "the system's question, after \(answer)")
         return true
     }
@@ -116,14 +118,14 @@ extension FingerCase {
         at(a).press(forDuration: rest, thenDragTo: at(b), withVelocity: XCUIGestureVelocity(speed), thenHoldForDuration: hold)
     }
 
-    /// Taps several things one right after the other, each where it stands at that moment, with no wait for it to rest. One that
-    /// has moved to the edge of the room is passed over: the notice at the top would take the tap.
+    /// Taps several things one right after the other, each where it stands at that moment, with no wait for it to rest.
     func tapInARow(_ all: [XCUIElement]) {
-        let room = readable.insetBy(dx: 0, dy: 30)
+        // The list still moves from the last tap, so the finger keeps clear of the bars at its ends.
+        let room = readable.insetBy(dx: 0, dy: 16)
         for e in all where isInReach(e) {
-            let f = e.frame, middle = CGPoint(x: f.midX, y: f.midY)
-            guard room.contains(middle) else { continue }
-            tap(at: middle)
+            let f = e.frame.intersection(room)
+            guard !f.isNull, f.height > 20 else { continue }
+            tap(at: CGPoint(x: f.midX, y: f.midY))
             usleep(250_000)
         }
     }
@@ -285,12 +287,13 @@ extension FingerCase {
     /// The strip at the screen's foot, in points: the home indicator lies there on an iPad, and the system listens in it.
     static let footStrip: CGFloat = 20
 
-    /// The top of the keyboard, when one stands on the screen.
-    private var keyboardTop: CGFloat? {
+    /// The top of the keyboard, when one stands on the screen. The tool gives the place of its keys: the panel they stand on begins
+    /// 17 points higher on a phone, and on an iPad it has a row of tools over them, 49 points high.
+    var keyboardTop: CGFloat? {
         let keys = app.keyboards.firstMatch
         guard keys.exists else { return nil }
         let f = keys.frame.intersection(window)
-        return f.height > 60 ? f.minY : nil
+        return f.height > 60 ? f.minY - (isPad ? 50 : 18) : nil
     }
 
     /// What a reader has of a part of the screen: nothing under the keyboard, and nothing in the strip at the screen's foot.
@@ -331,6 +334,8 @@ extension FingerCase {
         let near = all.filter { (x: Seen) -> Bool in
             guard Self.kinds[x.type] != nil, x.frame.intersects(place) else { return false }
             if x.inPage, [.staticText, .image, .other].contains(x.type) { return false }                 // a page's words and pictures cover nothing
+            // The system's own frame round a whole screen calls itself a bar. A bar that covers is a strip.
+            if [.toolbar, .navigationBar, .tabBar].contains(x.type), x.frame.height > window.height / 2 { return false }
             // A surface with a name and no kind counts when it lies over a part of the thing and stands outside its list, such as
             // a strip at the side. What holds the whole screen lies around everything. One without a name shows in the picture.
             if x.type == .other, (x.label + x.id).isEmpty || x.frame.contains(f) || (x.inList && own.inList) { return false }
@@ -409,9 +414,9 @@ extension FingerCase {
         var f = bring(e, what, file: file, line: line), trail = [Int(f.minY)]
         let end = Date().addingTimeInterval(45), w = window, most = w.height * 0.5
         while Date() < end, abs(f.minY - height) > 30 {
-            let gap = f.minY - height, sign: CGFloat = gap < 0 ? -1 : 1
-            // About 15 points are lost before the page follows the finger.
-            let dy = abs(gap) < 130 ? sign * 170 : -sign * min(abs(gap) + 15, most)
+            let gap = f.minY - height, sign: CGFloat = gap < 0 ? -1 : 1, atItsEnd = trail.count > 1 && trail.suffix(2).first == trail.last
+            // About 15 points are lost before the page follows the finger. A short way goes past it first, unless the list ends there.
+            let dy = abs(gap) < 130 && !atItsEnd ? sign * 170 : -sign * min(abs(gap) + 15, most)
             drag(dy, from: CGPoint(x: w.maxX - 12, y: w.midY - dy / 2), speed: 400, hold: 0.5)
             f = atRest(e)
             trail.append(Int(f.minY))

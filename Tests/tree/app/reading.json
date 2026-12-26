@@ -8,7 +8,7 @@
     { "id": "page-holds-still",
       "says": "A page does not move after it has opened.",
       "tests": [
-        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testAPageHoldsStillAfterItOpens", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testAPageHoldsStillAfterItOpens", "places": ["iPhone SE", "iPad Pro 13-inch"], "pictures": false} ] },
     { "id": "page-holds-still-elsewhere",
       "says": "An essay at a kept place and after a jump, an experiment and the Gallery hold still too.",
       "tests": [

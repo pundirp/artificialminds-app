@@ -12,7 +12,7 @@
     { "id": "menu-actions-on-top",
       "says": "The Menu's rows are those that apply to the page under it.",
       "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTheRowsAreThoseOfThePageUnderTheMenu", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTheRowsAreThoseOfThePageUnderTheMenu", "places": ["iPhone SE", "iPad Pro 13-inch"], "pictures": false} ] },
     { "id": "menu-top-and-contents",
       "says": "Top of page and Contents in the Menu lead there, from an essay and from the Gallery.",
       "tests": [

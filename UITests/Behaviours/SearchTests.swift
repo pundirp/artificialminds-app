@@ -29,10 +29,15 @@ final class SearchTests: FingerCase {
     /// it did before.
     func testALookAtAResultLeavesNoPlaceInTheArticle() {
         launch()
+        // An essay counts as read after 20 seconds. Before any was, the strip offers whatever was opened last.
+        openEssay(.truck)
+        read(for: 24)
+        leaveTheReader()
+        goTo("Home")
         let strip = app.buttons["continue-reading"].firstMatch
         appears(strip, "the strip on Home")
         let offered = strip.label
-        XCTAssertFalse(offered.contains(Essay.attention.title), "the strip offers another essay: \(offered)")
+        XCTAssertTrue(offered.contains(Essay.truck.title), "the strip offers the essay just read: \(offered)")
         searchInFull(for: "shirt")
         let row = found("search-row", "one transformer predicts how a protein")
         bring(row, "the result near the end of \(Essay.attention.title)")
@@ -116,7 +121,7 @@ final class SearchTests: FingerCase {
         launch()
         let field = search(for: "slow outer loop"), caption = found("search-row", "slow outer loop")
         appears(caption, "the caption of a figure")
-        follow(caption, "the caption of a figure")
+        tap(caption, "the caption of a figure, with the keyboard up")
         articleShown("the article of the figure")
         for wait in [1, 6] as [UInt32] {     // the page's pictures come in meanwhile, and must not push it away
             sleep(wait)
