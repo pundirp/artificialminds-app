@@ -1,4 +1,4 @@
-# seventh round: all of it on the last code, and the two faults whose words were wrong
-se | mac | new | iPhone SE (3rd generation) | ProbeTests/testPictures SettingsTests KeepGalleryTests IconMotionTests/testTheMenuAndSettingsMoveTheirIconsAndOpenAtOnce SettingsReturnTests
-ipad | mac | new | iPad Pro 13-inch (M5) | ProbeTests/testPictures SettingsTests KeepGalleryTests IconMotionTests/testTheMenuAndSettingsMoveTheirIconsAndOpenAtOnce
-pro | mac | new | iPhone 17 Pro | ProbeTests/testPictures
+# eighth round
+se | mac | plants | iPhone SE (3rd generation) | handle-glides-all-the-same,preview-box-grows,switch-stays-on-a-full-device,words-over-words
+ipad | mac | plants | iPad Pro 13-inch (M5) | handle-glides-all-the-same,preview-box-grows,switch-stays-on-a-full-device,words-over-words
+se-icons | mac | new | iPhone SE (3rd generation) | IconMotionTests/testTheMenuAndSettingsMoveTheirIconsAndOpenAtOnce KeepGalleryTests/testAFullDeviceTurnsTheSwitchBack
