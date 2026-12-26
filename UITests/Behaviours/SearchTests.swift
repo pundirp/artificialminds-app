@@ -179,15 +179,17 @@ final class SearchTests: FingerCase {
         let names = ["Still Point Gallery"] + Essay.all.map(\.title) + ["About Artificial Minds", "Privacy Policy"]
         var seen: [String] = [], starts: [CGFloat] = [], small: [String] = [], sections = 0
         let end = Date().addingTimeInterval(80), last = found("search-group", "Privacy Policy")
+        var measured: Set<String> = []
+        settledLook(window, most: 3)         // the sheet has come up
         while !seen.contains("Privacy Policy"), Date() < end {
             let part = searchList
-            for r in everything().filter({ ["search-group", "search-section"].contains($0.id) && part.contains($0.frame) }).sorted(by: { $0.frame.minY < $1.frame.minY }) {
+            // A row counts when the list has made it. It is measured when it stands whole in sight.
+            for r in everything().filter({ ["search-group", "search-section"].contains($0.id) }).sorted(by: { $0.frame.minY < $1.frame.minY }) {
+                if r.id == "search-group", !seen.contains(r.label) { seen.append(r.label) }
+                guard part.contains(r.frame), measured.insert(r.id + r.label).inserted else { continue }
                 if r.frame.height < 43.5 { small.append(r.label) }
                 if r.id == "search-section" { sections += 1 }
-                if r.id == "search-group", !seen.contains(r.label) {
-                    seen.append(r.label)
-                    if seen.count <= names.count - 2 { starts.append(titleStart(r.frame, numbered: true)) }
-                }
+                if r.id == "search-group", !names.suffix(2).contains(r.label) { starts.append(titleStart(r.frame, numbered: true)) }
             }
             drag(-0.6 * part.height, in: part, speed: 400, hold: 0.5)       // slow, or rows glide past unseen
         }
