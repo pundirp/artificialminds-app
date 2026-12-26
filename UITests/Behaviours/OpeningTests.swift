@@ -76,6 +76,7 @@ final class OpeningTests: FingerCase {
         // Ten times as slow, so that a finger and a turn of the device fall in the middle of it on a busy Mac too.
         launch(.fresh, Self.slowly)
         turn(.landscapeLeft)
+        let whole = window
         let moving = latest("while the name is still coming")
         say(String(format: "Latest after %.2f s with no opening, %.2f s in the middle of one", still, moving))
         XCTAssertLessThan(moving, still + 0.8, "a tap waits for no opening")
@@ -84,6 +85,7 @@ final class OpeningTests: FingerCase {
         XCTAssertGreaterThan(cut.of, 200, "it had played for a while")
         XCTAssertEqual(Double(cut.at), Double(cut.of), accuracy: 60, "a turn does not start it again")
         XCTAssertEqual(cut.began, 1, "it began once")
+        if cut.at < 2010 { XCTAssertEqual(cut.name.midY, whole.minY + whole.height * 0.47, accuracy: 3, "after the turn the name stands in the middle of the turned window") }
         XCTAssertFalse(cut.stands, "nothing of it is left")
     }
 }

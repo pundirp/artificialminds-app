@@ -103,9 +103,10 @@ private struct OpeningPicture: View {
                     }
                     .frame(width: home.width, height: all.height, alignment: .top).clipped()
                     .opacity(veil.clear).offset(x: home.minX)
-                    // The bar's own name stays covered until the moving one has come to its place.
+                    // The bar's own name stays covered until the moving one lies on it. Then it stands there whole and the moving one fades:
+                    // were the cover to fade too, as in Astra's preview, the name would turn grey for a moment.
                     Theme.paper.frame(width: logo.width + 4, height: logo.height + 3)
-                        .offset(x: logo.minX - 2, y: logo.minY - 1.5).opacity(clear)
+                        .offset(x: logo.minX - 2, y: logo.minY - 1.5).opacity(clear < 1 ? 0 : 1)
                     ZStack {
                         LogoInk.Letters().opacity(LogoOpening.letters(at: ms))
                         OpeningDrops(ms: ms)

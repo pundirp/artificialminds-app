@@ -252,7 +252,7 @@ struct LogoInk: View {
     }
 
     /// One dot as the drawing has it, 23 to each side of its middle. `at`: where a place beside the middle stands.
-    static func dot(in p: inout Path, wide: Double = 1, tall: Double = 1, at: (Double, Double) -> CGPoint) {
+    nonisolated static func dot(in p: inout Path, wide: Double = 1, tall: Double = 1, at: (Double, Double) -> CGPoint) {
         let x = 23 * wide, y = 30 * tall
         p.move(to: at(-x, 0))
         p.addCurve(to: at(x, 0), control1: at(-x, -y), control2: at(x, -y))
