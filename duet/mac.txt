@@ -1,1 +1,1 @@
-plants duet-grey,duet-glance,duet-column,duet-empty,duet-timeline,duet-mark,duet-slide,duet-row,duet-lowcard,duet-edge,duet-tabs,duet-tops,duet-table,duet-voice,duet-film,duet-widget,duet-rest-results,duet-rest-contents,duet-rest-settings,page-moves-a-point,place-lost-under-a-picture,rest-opens-article,turn-goes-to-the-top
+gate grey,column,timeline,mark,row,lowcard,table,voice,film,tabs
