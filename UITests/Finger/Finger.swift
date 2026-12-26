@@ -116,11 +116,14 @@ extension FingerCase {
         at(a).press(forDuration: rest, thenDragTo: at(b), withVelocity: XCUIGestureVelocity(speed), thenHoldForDuration: hold)
     }
 
-    /// Taps several things one right after the other, each where it stands at that moment, with no wait for it to rest.
+    /// Taps several things one right after the other, each where it stands at that moment, with no wait for it to rest. One that
+    /// has moved to the edge of the room is passed over: the notice at the top would take the tap.
     func tapInARow(_ all: [XCUIElement]) {
+        let room = readable.insetBy(dx: 0, dy: 30)
         for e in all where isInReach(e) {
-            let f = e.frame
-            tap(at: CGPoint(x: f.midX, y: f.midY))
+            let f = e.frame, middle = CGPoint(x: f.midX, y: f.midY)
+            guard room.contains(middle) else { continue }
+            tap(at: middle)
             usleep(250_000)
         }
     }

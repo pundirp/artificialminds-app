@@ -43,9 +43,9 @@ class Stale(Exception):
 
 
 def rows(root=ROOT):
-    """{the id of a check, or a screen test's Class/testName: its row}"""
+    """{the id of a check, or a screen test's Class/testName: its row}. A test of the gate has the gate's places alone."""
     whole = runner.tree.load(root)
-    out = {r["test"]: r for level in ("gate", "full") for r in runner.tree.rows(whole, level) if r["kind"] == "screen"}
+    out = {r["test"]: r for level in ("full", "gate") for r in runner.tree.rows(whole, level) if r["kind"] == "screen"}
     return {**out, **{c["id"]: {**c, "name": c["says"]} for c in whole["checks"]}}
 
 

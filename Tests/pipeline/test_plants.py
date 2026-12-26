@@ -56,6 +56,7 @@ class Plants(unittest.TestCase):
 
     def test_a_test_has_one_fault_in_each_round(self):
         for (n, short), some in plant.rounds(plant.chosen(["all"])).items():
+            self.assertIn(short, ("se", "ipad"))
             tests = [p["of"] for p in some]
             self.assertEqual(len(tests), len(set(tests)), (n, short))
 
