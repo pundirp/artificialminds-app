@@ -1,0 +1,7 @@
+001 launch [se-w1] 4475 ms: launched with []
+001 root [root] 1636 ms: at the tabs after 1 taps
+001 tap [menu] 1643 ms: tap 'Menu' id= [327,22 44x44]
+001 tap [menu-all] 1659 ms: tapped after a scroll by the test: 'Load more' id=menu-more [120,666 135x44]
+001 until [menu-to-8] 3208 ms: in sight after 2 swipes: '10, Your Order Is on the Truck' id=tile-8 [193,511 165x164]
+002 tap [truck-open] 1786 ms: tap '10, Your Order Is on the Truck' id=tile-8 [193,435 165x164]
+115 walk [truck] 380968 ms: end after 112 screens
