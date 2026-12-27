@@ -38,6 +38,7 @@ final class GoingBackTests: FingerCase {
         homeIsFresh("after the logo")
         let home = app.buttons["bar-title"].firstMatch.frame
         XCTAssertEqual(home.minX, logo.minX, accuracy: 1, "the logo stands where Home's does")
+        XCTAssertEqual(home.minX, window.minX + 16, accuracy: 1, "16 points from the edge, where no window buttons are")
         XCTAssertEqual(home.width, logo.width, accuracy: 1, "and is as large")
         tap(app.buttons["continue-reading"].firstMatch, "Home's strip")
         articleShown("the essay of the strip")

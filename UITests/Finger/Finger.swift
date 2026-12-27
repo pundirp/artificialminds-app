@@ -530,9 +530,9 @@ extension FingerCase {
     /// small, and where the window then stands. It keeps the size for the next start of the app, so the test hands the window back
     /// at its end as it was, also when it fails.
     func makeTheWindowSmall(file: StaticString = #filePath, line: UInt = #line) {
-        knownWindow = nil
-        let whole = window
+        let whole = CGRect(origin: .zero, size: XCUIScreen.main.screenshot().image.size)
         addTeardownBlock { [weak self] in self?.fillTheScreen(whole, file: file, line: line) }
+        fillTheScreen(whole, file: file, line: line)        // a test that was cut off may have left it small
         move(from: CGPoint(x: whole.maxX - 12, y: whole.maxY - 12), to: CGPoint(x: whole.midX, y: whole.midY), rest: 0.1, hold: 0.4)
         until("the window is smaller than \(whole)", file: file, line: line) {
             knownWindow = nil
@@ -549,6 +549,7 @@ extension FingerCase {
         knownWindow = nil
         guard window.width < whole.width - 1 else { return }
         let w = window
+        sleep(4)                                            // large buttons, after a tap on them, are small again by then
         tap(at: CGPoint(x: w.minX + 25, y: w.minY + 14))
         sleep(1)
         tap(at: CGPoint(x: w.minX + 103, y: w.minY + 28))
