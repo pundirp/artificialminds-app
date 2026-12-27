@@ -56,21 +56,21 @@ Each step ran on a fresh install.
 
 I looked at each screen from the top to the end. "Right" is about the drawings, the words and the fit; what a finger does to the figures is being tried. A code check found that every link inside the seventeen pages leads to a page or a picture that exists.
 
-| Page | iPhone SE | iPad mini |
-|---|---|---|
-| Can Artificial Minds Feel? Search Me. | right | to come |
-| Artificial Minds and the Law | right, two small remarks | to come |
-| Who Learns Faster, a Toddler or a Chatbot? | right | to come |
-| A Likely Story | right, one small remark | to come |
-| A Talking Machine of Your Own | right, one small remark | to come |
-| Who Killed Aldous Finch? | right | to come |
-| How Attention Works in a Transformer | right, but see remark 1 | to come |
-| The AI-Future Canon | right, one small remark | to come |
-| Your Order Is on the Truck | right, one small remark | to come |
-| Folding a Protein, Folding a Shirt | right | to come |
-| Same Camera, New Lens | right | to come |
-| Still Point, the introduction | to come | to come |
-| The five experiments | to come | to come |
+| Page | iPhone SE | iPad mini | iPhone SE, Extra large |
+|---|---|---|---|
+| Can Artificial Minds Feel? Search Me. | right | right | right |
+| Artificial Minds and the Law | right, two small remarks | right | right, one small remark |
+| Who Learns Faster, a Toddler or a Chatbot? | right | to come | to come |
+| A Likely Story | right, one small remark | to come | to come |
+| A Talking Machine of Your Own | right, one small remark | to come | to come |
+| Who Killed Aldous Finch? | right | to come | to come |
+| How Attention Works in a Transformer | right, but see remark 1 | to come | to come |
+| The AI-Future Canon | right, one small remark | to come | to come |
+| Your Order Is on the Truck | right, one small remark | to come | right |
+| Folding a Protein, Folding a Shirt | right | to come | to come |
+| Same Camera, New Lens | right | to come | right |
+| Still Point, the introduction | to come | to come | to come |
+| The five experiments | to come | to come | to come |
 
 ### Remarks on the pages
 
@@ -82,4 +82,11 @@ All of these are the website's, all are small, and all can wait.
 4. **A Talking Machine of Your Own, Figure 1.** The dotted cut between "startling" and "ly" stands above the words. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139404493/round-2/se/008-talking-005.jpg).
 5. **Your Order Is on the Truck, the opening paragraph.** The supplier's name does not break, so the line before it holds "email to" alone. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139034271/round-2/se/004-truck-001.jpg). In chapter 5 the note number 71 stands alone at the start of a line. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139034271/round-2/se/081-truck-078.jpg).
 6. **Same Camera, New Lens, "The three books".** The last sentence of the Webster entry has no full stop. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139404493/round-1/se/108-camera-038.jpg).
-7. **Words made for a mouse.** The Canon has "Click any book for its full story" and the Law's map has "Point at a state". [The Canon](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139034271/round-1/se/013-canon-001.jpg).
+7. **Words made for a browser.** The Canon has "Click any book for its full story": [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139034271/round-1/se/013-canon-001.jpg). In "Can Artificial Minds Feel?" each experiment "runs in the browser", and in the app it opens in the app: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52144130491/round-1/mini/012-feel-009.jpg).
+8. **The end of an essay.** When a quick swipe reaches the end, a pale pink strip shows for a moment under "Share this article": [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52144130491/round-1/mini/025-feel-022.jpg).
+
+## Extra large text (135%) on iPhone SE
+
+No table, figure or caption is cut at the side in the pages read so far, and no box is wider than the screen. What I saw is small and is the website's:
+
+1. **Artificial Minds and the Law, the key under the map.** The letters ID, UT, CA, OH, MO and WI stand on the lower edge of their small boxes. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52144130491/round-1/sea/100-law-xl-014.jpg).
