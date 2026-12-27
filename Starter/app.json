@@ -149,8 +149,8 @@
    "label": "Experiment 2",
    "status": "live",
    "lang": "en",
-   "hash": "2511d6a33ef112e0a7f21d354d8988d9d6ff91c562b0d4e28225d31cb15295e6",
-   "bytes": 369886
+   "hash": "79fe46c7efbf3c7368c2f6edcdbac8c545e4f1b7462afaa2e01563d1c60f17d2",
+   "bytes": 370017
   },
   {
    "id": "grammar-trap",
@@ -236,8 +236,8 @@
    "label": "Experiment 5",
    "status": "live",
    "lang": "en",
-   "hash": "a21c517525b9aa6f35b4a42ec6b6daada5cb7fc118f6ad654249eb7af2894564",
-   "bytes": 323979
+   "hash": "82dc7052825a5282c0a66dde0f062729621027e339051ec7f793f6b1d5ebadb3",
+   "bytes": 324274
   },
   {
    "id": "2b",
@@ -410,8 +410,8 @@
    "project": "5",
    "status": "live",
    "lang": "en",
-   "hash": "7c2eedf4b12a39c2dfc40ad8d7ca8e0e2c904ddecf121b3d7e61081b06b6d0a1",
-   "bytes": 930487,
+   "hash": "8c4da8118ef5e4bdcfd41f141dcab01683b400fdb05b95a42d91071dd054597a",
+   "bytes": 930924,
    "chapters": [
     {
      "num": "1",
