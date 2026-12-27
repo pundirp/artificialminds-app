@@ -21,33 +21,41 @@
 "settle": 1.0
 },
 {
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
 "do": "until",
-"id": "tile-3",
+"id": "tile-8",
 "from": 0.62,
 "to": 0.4,
 "max": 14,
-"name": "menu-to-3",
+"name": "menu-to-8",
 "shot": false,
 "settle": 0.3
 },
 {
 "do": "tap",
-"name": "toddler-open",
-"id": "tile-3",
+"name": "truck-open",
+"id": "tile-8",
 "settle": 2.5,
 "need": true,
-"group": "toddler",
+"group": "truck",
 "hit": true
 },
 {
 "do": "walk",
-"name": "toddler",
+"name": "truck",
 "from": 0.86,
 "to": 0.17,
 "seconds": 0.9,
 "settle": 0.5,
 "max": 190,
-"group": "toddler"
+"group": "truck"
 },
 {
 "do": "root",
@@ -73,32 +81,32 @@
 },
 {
 "do": "until",
-"id": "tile-4",
+"id": "tile-9",
 "from": 0.62,
 "to": 0.4,
 "max": 14,
-"name": "menu-to-4",
+"name": "menu-to-9",
 "shot": false,
 "settle": 0.3
 },
 {
 "do": "tap",
-"name": "likely-open",
-"id": "tile-4",
+"name": "folding-open",
+"id": "tile-9",
 "settle": 2.5,
 "need": true,
-"group": "likely",
+"group": "folding",
 "hit": true
 },
 {
 "do": "walk",
-"name": "likely",
+"name": "folding",
 "from": 0.86,
 "to": 0.17,
 "seconds": 0.9,
 "settle": 0.5,
 "max": 190,
-"group": "likely"
+"group": "folding"
 },
 {
 "do": "root",
@@ -124,32 +132,227 @@
 },
 {
 "do": "until",
-"id": "tile-5",
+"id": "tile-10",
 "from": 0.62,
 "to": 0.4,
 "max": 14,
-"name": "menu-to-5",
+"name": "menu-to-10",
 "shot": false,
 "settle": 0.3
 },
 {
 "do": "tap",
-"name": "talking-open",
-"id": "tile-5",
+"name": "camera-open",
+"id": "tile-10",
 "settle": 2.5,
 "need": true,
-"group": "talking",
+"group": "camera",
 "hit": true
 },
 {
 "do": "walk",
-"name": "talking",
+"name": "camera",
 "from": 0.86,
 "to": 0.17,
 "seconds": 0.9,
 "settle": 0.5,
 "max": 190,
-"group": "talking"
+"group": "camera"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "x1-open",
+"has": "The Mirror Search",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "x1"
+},
+{
+"do": "shot",
+"name": "x1-first",
+"settle": 2,
+"group": "x1"
+},
+{
+"do": "walk",
+"name": "x1",
+"from": 0.86,
+"to": 0.17,
+"seconds": 0.9,
+"settle": 0.5,
+"max": 14,
+"group": "x1"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "x2-open",
+"has": "Human or Machine",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "x2"
+},
+{
+"do": "shot",
+"name": "x2-first",
+"settle": 2,
+"group": "x2"
+},
+{
+"do": "walk",
+"name": "x2",
+"from": 0.86,
+"to": 0.17,
+"seconds": 0.9,
+"settle": 0.5,
+"max": 14,
+"group": "x2"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "x3-open",
+"has": "Grammar Trap",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "x3"
+},
+{
+"do": "shot",
+"name": "x3-first",
+"settle": 2,
+"group": "x3"
+},
+{
+"do": "walk",
+"name": "x3",
+"from": 0.86,
+"to": 0.17,
+"seconds": 0.9,
+"settle": 0.5,
+"max": 14,
+"group": "x3"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "x4-open",
+"has": "Stitched Movie",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "x4"
+},
+{
+"do": "shot",
+"name": "x4-first",
+"settle": 2,
+"group": "x4"
+},
+{
+"do": "walk",
+"name": "x4",
+"from": 0.86,
+"to": 0.17,
+"seconds": 0.9,
+"settle": 0.5,
+"max": 14,
+"group": "x4"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "x5-open",
+"has": "Where the Light Begins",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "x5"
+},
+{
+"do": "shot",
+"name": "x5-first",
+"settle": 2,
+"group": "x5"
+},
+{
+"do": "walk",
+"name": "x5",
+"from": 0.86,
+"to": 0.17,
+"seconds": 0.9,
+"settle": 0.5,
+"max": 14,
+"group": "x5"
 }
 ],
 "sea": [
@@ -160,98 +363,8 @@
 "settle": 2.5
 },
 {
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "until",
-"id": "tile-3",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-3",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "toddler-xl-open",
-"id": "tile-3",
-"settle": 2.5,
-"need": true,
-"group": "toddler-xl",
-"hit": true
-},
-{
-"do": "walk",
-"name": "toddler-xl",
-"from": 0.86,
-"to": 0.17,
-"seconds": 0.9,
-"settle": 0.5,
-"max": 190,
-"group": "toddler-xl"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-5",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-5",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "talking-xl-open",
-"id": "tile-5",
-"settle": 2.5,
-"need": true,
-"group": "talking-xl",
-"hit": true
-},
-{
-"do": "walk",
-"name": "talking-xl",
-"from": 0.86,
-"to": 0.17,
-"seconds": 0.9,
-"settle": 0.5,
-"max": 190,
-"group": "talking-xl"
+"do": "shot",
+"name": "rest"
 }
 ],
 "seb": [
@@ -269,48 +382,36 @@
 },
 {
 "do": "tap",
-"name": "menu",
-"label": "Menu",
+"name": "e",
+"label": "Experiments",
 "type": "button",
-"shot": false,
-"settle": 1.0
+"settle": 1.5,
+"shot": false
 },
 {
 "do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-7",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-7",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "canon-xl-open",
-"id": "tile-7",
-"settle": 2.5,
+"name": "x1-xl-open",
+"has": "The Mirror Search",
+"type": "button",
+"settle": 2,
 "need": true,
-"group": "canon-xl",
-"hit": true
+"group": "x1-xl"
+},
+{
+"do": "shot",
+"name": "x1-xl-first",
+"settle": 2,
+"group": "x1-xl"
 },
 {
 "do": "walk",
-"name": "canon-xl",
+"name": "x1-xl",
 "from": 0.86,
 "to": 0.17,
 "seconds": 0.9,
 "settle": 0.5,
-"max": 190,
-"group": "canon-xl"
+"max": 14,
+"group": "x1-xl"
 },
 {
 "do": "root",
@@ -320,48 +421,153 @@
 },
 {
 "do": "tap",
-"name": "menu",
-"label": "Menu",
+"name": "e",
+"label": "Experiments",
 "type": "button",
-"shot": false,
-"settle": 1.0
+"settle": 1.5,
+"shot": false
 },
 {
 "do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-6a",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-6a",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "finch-xl-open",
-"id": "tile-6a",
-"settle": 2.5,
+"name": "x2-xl-open",
+"has": "Human or Machine",
+"type": "button",
+"settle": 2,
 "need": true,
-"group": "finch-xl",
-"hit": true
+"group": "x2-xl"
+},
+{
+"do": "shot",
+"name": "x2-xl-first",
+"settle": 2,
+"group": "x2-xl"
 },
 {
 "do": "walk",
-"name": "finch-xl",
+"name": "x2-xl",
 "from": 0.86,
 "to": 0.17,
 "seconds": 0.9,
 "settle": 0.5,
-"max": 190,
-"group": "finch-xl"
+"max": 14,
+"group": "x2-xl"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "x3-xl-open",
+"has": "Grammar Trap",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "x3-xl"
+},
+{
+"do": "shot",
+"name": "x3-xl-first",
+"settle": 2,
+"group": "x3-xl"
+},
+{
+"do": "walk",
+"name": "x3-xl",
+"from": 0.86,
+"to": 0.17,
+"seconds": 0.9,
+"settle": 0.5,
+"max": 14,
+"group": "x3-xl"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "x4-xl-open",
+"has": "Stitched Movie",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "x4-xl"
+},
+{
+"do": "shot",
+"name": "x4-xl-first",
+"settle": 2,
+"group": "x4-xl"
+},
+{
+"do": "walk",
+"name": "x4-xl",
+"from": 0.86,
+"to": 0.17,
+"seconds": 0.9,
+"settle": 0.5,
+"max": 14,
+"group": "x4-xl"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "x5-xl-open",
+"has": "Where the Light Begins",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "x5-xl"
+},
+{
+"do": "shot",
+"name": "x5-xl-first",
+"settle": 2,
+"group": "x5-xl"
+},
+{
+"do": "walk",
+"name": "x5-xl",
+"from": 0.86,
+"to": 0.17,
+"seconds": 0.9,
+"settle": 0.5,
+"max": 14,
+"group": "x5-xl"
 }
 ]
 }
