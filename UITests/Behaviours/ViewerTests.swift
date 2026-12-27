@@ -87,7 +87,7 @@ final class ViewerTests: FingerCase {
         let corner = CGRect(x: picture.maxX - 87, y: picture.maxY - 24, width: 76, height: 15).integral
         let rows = points(corner, in: XCUIScreen.main.screenshot().image), shades = rows.flatMap { $0 }.sorted()
         let ground = shades.isEmpty ? 0 : Int(shades[shades.count / 2])
-        let ink = rows.compactMap { row in row.firstIndex { abs(Int($0) - ground) > 12 } }.min()
+        let ink = rows.compactMap { row in row.firstIndex { abs(Int($0) - ground) > 16 } }.min()
         let wide = ink.map { corner.width - CGFloat($0) } ?? 0
         say("the name on the picture is \(wide) points wide")
         return wide
