@@ -69,9 +69,9 @@ jobs:
 
     def test_a_guide_that_names_what_is_gone(self):
         self.put("Tests/tree/app/a.json", '{"id": "a-row"}')
-        self.put("AGENTS.md", 'Read Tests/README.md. `python3 tools/test.py quick --only a-row`, -f only="a-row a-row@se", only="<id>"\n')
+        self.put("AGENTS.md", 'Read Tests/README.md, $work/new.txt. `python3 tools/test.py quick --only a-row`, -f only="a-row a-row@se", only="<id>"\n')
         self.assertEqual(self.breaks(), [])
-        for line, words in (("See Tests/OLD.md", "Tests/OLD.md"), ("tools/test.py quick --only b-row", "b-row"), ('-f only="a-row b-row@se"', "b-row@se"), ("tools/test.py plant c-row", "c-row")):
+        for line, words in (("See Tests/OLD.md", "Tests/OLD.md"), ("tools/test.py quick --only a-row b-row", "b-row"), ('-f only="a-row b-row@se"', "b-row@se"), ("tools/test.py plant c-row", "c-row")):
             self.put("AGENTS.md", line + "\n")
             self.assertBreaks("documents", "AGENTS.md (line 1)", words)
         self.put("AGENTS.md", "")

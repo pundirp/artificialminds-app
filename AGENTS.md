@@ -22,7 +22,8 @@ GitHub may let a wrong push through. When the owner's Mac is asleep, nothing mer
 ## You changed the website
 
 Its pages are in the repository pundirp/artificialminds. A push to main there is live within minutes, and the owner's next publish
-undoes it. So push a branch there, test it as Tests/site/README.md says under "Before a publish", and hand it to the owner.
+undoes it. So work on a branch there, test it as Tests/site/README.md says under "Before a publish", push the branch, and give the
+owner its name and the test's answer.
 
 ## Rules for tests
 
@@ -30,7 +31,8 @@ undoes it. So push a branch there, test it as Tests/site/README.md says under "B
 - First make the test that is there stronger, or add the state to it. A new test is the last choice.
 - A change of the design changes the tests of the behaviours it touches, in the same branch.
 - A test is never bent to pass. If the app does something wrong on the way, the test stays red and you report the app's fault.
-- Anything made looser stands in your report: a check that went, a larger number, a new skip, a new known fault.
+- Anything made looser stands in your report: a check that went, a larger number, a new skip or early return, a new known
+  fault.
 - No test calls the live site or any other outside host.
 
 ## A check is red

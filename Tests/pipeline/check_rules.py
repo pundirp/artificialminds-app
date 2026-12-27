@@ -239,10 +239,10 @@ def documents(root):
     known = " ".join(read(root, p) for p in files_under(root, "Tests") if p.endswith((".json", "plants.py")))
     for path in GUIDES:
         for i, line in enumerate(read(root, path).splitlines(), 1):
-            for name in set(re.findall(r"(?<![\w./<>-])\.?\w[\w./-]*\.(?:py|mjs|js|json|md|txt|yml|sh|swift)\b", line)) - ELSEWHERE:
+            for name in set(re.findall(r"(?<![\w./<>$-])\.?\w[\w./-]*\.(?:py|mjs|js|json|md|txt|yml|sh|swift)\b", line)) - ELSEWHERE:
                 if not any(p.endswith("/" + name) for p in there):
                     yield path, f"line {i}", f"it names {name}, and no such file is here"
-            for name in " ".join(m[m.lastindex] for m in re.finditer(r"--only (\w[\w-]*)|test\.py plant (\w[\w-]*)|only=\"([\w@ -]+)\"", line)).split():
+            for name in " ".join(m[m.lastindex] for m in re.finditer(r"--only ((?:\w[\w@-]*(?: (?=\w))?)+)|test\.py plant (\w[\w-]*)|only=\"([\w@ -]+)\"", line)).split():
                 if not re.search(rf"[\"']{re.escape(name.split('@')[0])}[\"']", known):
                     yield path, f"line {i}", f"it names {name}, and no behaviour, check or planted fault is called so"
     if read(root, "CLAUDE.md").strip() != "@AGENTS.md":

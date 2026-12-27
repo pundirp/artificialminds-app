@@ -2,7 +2,7 @@
 
 They open a copy of the website the way a reader does: they press, drag, type and scroll, and check what each page then shows. They never
 open the live site, and no message leaves. What is tested stands in `Tests/tree/site/`, one file for each area. `Tests/STEWARD.md` says how
-a test gets in.
+a test gets in. A new page or a new interactive needs no test of its own: the walk finds it.
 
 ## Before a publish
 
@@ -11,14 +11,19 @@ One command brings the browsers and the published site, and runs the short test 
     bash Tests/site/before-publish.sh CHANGED [DELETED.txt]
 
 `CHANGED` holds the changed files alone, each at its path in the site. `DELETED.txt` names the files that go, one on each line; leave it out
-when none goes. The site's publish skill calls this command. An agent without the skill, in a clone of the website's repository on its own
-branch, makes both like this:
+when none goes. The site's publish skill calls this command. It installs browsers, and on Linux the system packages they need.
 
-    mkdir /tmp/changed && git diff -z --name-only --diff-filter=d origin/main... | xargs -0 tar cf - | tar xf - -C /tmp/changed
-    git diff --name-only --diff-filter=D origin/main... > /tmp/deleted.txt
+An agent without the skill commits on its own branch of the website's repository, and runs this there:
 
-The owner's publish tool makes the search list anew. So on a branch a changed sentence gives a `FAIL` with `site-search-list`: the search
-still holds the old words. That line alone is expected, and the publish cures it. Say so when you hand the branch over.
+    app=<the folder of your clone of artificialminds-app>
+    work=$(mktemp -d) && mkdir $work/changed
+    git diff --no-renames -z --name-only --diff-filter=d origin/main... | xargs -0 tar cf - | tar xf - -C $work/changed
+    git -c core.quotePath=false diff --no-renames --name-only --diff-filter=D origin/main... > $work/deleted.txt
+    bash $app/Tests/site/before-publish.sh $work/changed $work/deleted.txt
+
+After a changed sentence such a branch gets one `FAIL` line with `site-search-list`: the search still holds the old words. That line alone
+is expected, because the owner's publish tool makes the search list anew. Never edit `search-index.json` by hand. Hand the owner the
+name of the branch and the test's answer.
 
 With the browsers in place and a clone at hand, the same test is:
 
@@ -29,7 +34,7 @@ With the browsers in place and a clone at hand, the same test is:
 - `PASS`, exit status 0: nothing is broken, and nothing is other for a reader. Publish.
 - `READ`, 3: nothing is broken, and the lines below tell what a reader will find changed, with what was there before. Show them to the person
   who made the change. Publish when each line is meant.
-- `FAIL`, 1: something is broken. Do not publish. Each line is one fault: the page, what a reader would see, the browser and the width.
+- `FAIL`, 1: something is broken. Do not publish. (On a branch, see the one expected line above.) Each line is one fault: the page, what a reader would see, the browser and the width.
 - `STOP`, 2: the test itself could not run. The line says why.
 
 What is certainly broken is a `FAIL`: a link or a share button that leads to a wrong place, Menu or Copy link that answers late or wrongly,
@@ -94,7 +99,7 @@ logic in Firefox alone; words that a window of 768 points alone shows wrong; the
   change it. All of them on GitHub: `gh workflow run site.yml --ref BRANCH -f plants=yes`, about 20 minutes on ten machines.
 - `fixed.json` also names the site's typefaces, the services of the share card, and the pages that have no menu or no share card.
 
-**A new interactive needs no test.** The walk finds it, and the short test tells what it shows. When the page's own data can say what is
+The walk finds a new interactive, and the short test tells what it shows. When the page's own data can say what is
 right, add a rule to `crawl/checks.mjs`. A test of its own is for an act that the walk cannot make.
 
 Each test names where it runs with `on: ['chromium 1280', 'webkit 375']`: the fewest places that can show its faults, never a grid.
