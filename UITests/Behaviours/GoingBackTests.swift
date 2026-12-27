@@ -99,16 +99,20 @@ final class GoingBackTests: FingerCase {
         XCTAssertEqual(field.value as? String, "memory", "with their word")
 
         // Far down in a part of an appendix the bar goes, and the website's slim bar comes up to the same place.
-        launch(page: Essay.camera.path + "#apx-a")
+        // The page says itself where its words begin: the tool does not list them.
+        launch(page: Essay.camera.path + "#apx-a", probe: """
+        (function () { var bar = document.querySelector('.apx2-bar'), words = bar && !bar.hidden ? Array.from(bar.querySelectorAll('.apx2-bl, .apx2-bt')).map(function (e) { return e.getBoundingClientRect(); }) : [];
+          return JSON.stringify({ left: words.length ? Math.round(Math.min.apply(null, words.map(function (r) { return r.left; }))) : -1, wide: words.length ? Math.round(words[1].width) : -1, top: words.length ? Math.round(bar.getBoundingClientRect().top) : -1, page: innerWidth }); })()
+        """)
         closeTheColumn()
-        let title = app.webViews.staticTexts.matching(NSPredicate(format: "label == 'How the adapters were trained'")), close = app.webViews.buttons["Close"].firstMatch
+        let close = app.webViews.buttons["Close"].firstMatch
         for _ in 0..<3 { drag(-0.6 * readable.height) }
         until("the slim bar stands at the window's top") { !isInReach(app.readerLogo) && isInReach(close) && close.frame.minY < window.minY + 60 }
         sleep(1)
-        let slim = pageItems().filter { $0.type == .staticText && ["A", "How the adapters were trained"].contains($0.label) && abs($0.frame.midY - close.frame.midY) < 14 }.map(\.frame)
-        say("the slim bar's words stand at \(slim), its X at \(close.frame), \(title.count) of that title")
-        XCTAssertFalse(slim.isEmpty, "the slim bar has its words")
-        XCTAssertGreaterThan(slim.map(\.minX).min() ?? 0, window.minX + taken, "the slim bar's words stand beside the window's buttons")
+        let slim = pageSays()
+        say("the slim bar says \(slim), its X stands at \(close.frame)")
+        XCTAssertGreaterThan(slim["left"] as? Int ?? -1, Int(taken), "the slim bar's words start beside the window's buttons")
+        XCTAssertGreaterThan(slim["wide"] as? Int ?? 0, 120, "and there is room for its title")
         tap(close, "the slim bar's X")
         until("one tap closes the part") { !pageHas("Every adapter was trained between") }
     }
