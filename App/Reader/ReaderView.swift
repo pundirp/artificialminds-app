@@ -56,9 +56,6 @@ struct ReaderView: View {
     /// room at the top stays, so the page never moves when it does.
     @State private var barsShown = true
     @State private var barHeight: CGFloat = 0
-    /// The bar's room from the left edge, and where it is clear of the buttons that a small iPad window has there.
-    @State private var roomLeft: CGFloat = 0
-    @State private var clearOfButtons: CGFloat = 0
     /// The reader is more than one screen down the page: the Menu offers Top of page.
     @State private var farDown = false
     @State private var toTop = 0
@@ -193,18 +190,6 @@ struct ReaderView: View {
             .clipShape(Rectangle())
             .allowsHitTesting(barsShown)
             .accessibilityHidden(!barsShown)
-            // Where the bar's room is clear of the window's three buttons, asked at the bar's own place, which stays while
-            // the bar is away: the page's slim bar comes up there then.
-            .background {
-                Color.clear
-                    .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minX } action: { x in
-                        if abs(x - clearOfButtons) > 0.5 { clearOfButtons = x }
-                    }
-                    .containerCornerOffset(.leading, sizeToFit: true)
-            }
-            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minX } action: { x in
-                if abs(x - roomLeft) > 0.5 { roomLeft = x }
-            }
     }
 
     private var pageLayers: some View {
@@ -241,8 +226,7 @@ struct ReaderView: View {
                 SiteWebView(model: model, url: url, piece: piece, bridge: true, fragment: target.fragment, atTop: target.atTop,
                             textFactor: model.textFactor(for: piece, dynamicTypeScale: Double(bodySize / 17)),
                             insets: EdgeInsets(top: barTop, leading: 0, bottom: bottomInset + 16, trailing: 0),
-                            dismissBook: dismissBook, pageEscape: pageEscape, jump: jump, toTop: toTop, barAway: barsShown ? 0 : barHeight,
-                            corner: barsShown ? 0 : max(0, clearOfButtons - roomLeft), keyScroll: keyScroll, drawKick: drawKick,
+                            dismissBook: dismissBook, pageEscape: pageEscape, jump: jump, toTop: toTop, barAway: barsShown ? 0 : barHeight, keyScroll: keyScroll, drawKick: drawKick,
                             askAgain: !secondView, changeView: !secondView, onKey: { k in
                                 switch k {
                                 case "escape":
