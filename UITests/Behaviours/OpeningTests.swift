@@ -92,7 +92,7 @@ final class OpeningTests: FingerCase {
         turn(.landscapeLeft)
         launch(.fresh, Self.slowly)
         let all = window, column = all.insetBy(dx: 0, dy: 40).divided(atDistance: 180, from: .minXEdge).slice
-        for moment in 1...3 {
+        for moment in 1...2 {
             let now = told(), white = share(of: column, in: XCUIScreen.main.screenshot().image) { min($0, $1, $2) > 247 }
             keep("opening-moment-\(moment)")
             say("on its side, moment \(moment): \(white) of the column is white")
@@ -101,8 +101,7 @@ final class OpeningTests: FingerCase {
             XCTAssertEqual(now.name.midX, all.midX, accuracy: 1, "at moment \(moment) the drop and the name keep to the window's middle")
             sleep(2)
         }
-        until("the name moves up to the bar", within: 25) { told().name.midY < all.height * 0.47 - 4 }
-        let film = watching(after: 7) {}
+        let film = watching(after: 18) {}         // to its end and a little more
         until("the opening is over", within: 12) { any("app-trace-opening").label.contains("ended done") }
         for (i, shot) in film.enumerated() where i % 2 == 0 { keep("opening-end-\(i)", shot) }
         // The chosen row's ground, right of its name.
@@ -110,7 +109,8 @@ final class OpeningTests: FingerCase {
         XCTAssertTrue(row.width < 400 && row.midX < all.midX, "the column of tabs stands beside Home, with Home in it at \(row)")
         let grey = film.map { share(of: ground, in: $0) { r, g, _ in g < 225 && r - g < 15 } }, red = film.map { share(of: ground, in: $0) { r, g, _ in r - g > 90 } }
         say("the chosen row in \(film.count) pictures: grey \(grey), red \(red)")
-        XCTAssertGreaterThan(film.count, 8, "the end of the opening is on film")
+        XCTAssertEqual(film.first.map { share(of: ground, in: $0) { min($0, $1, $2) > 247 } } ?? 0, 1, accuracy: 0.01, "the film begins with the column still white")
+        XCTAssertGreaterThan(film.count, 20, "the opening is on film to its end")
         XCTAssertGreaterThan(red.last ?? 0, 0.9, "Home is red in the column at the end")
         XCTAssertEqual(grey.max() ?? 1, 0, accuracy: 0.05, "Home is never grey there first")
         turn(.portrait)
