@@ -50,7 +50,7 @@ final class OpeningTests: FingerCase {
         XCTAssertLessThan(settledLook(room).differs(from: after), Self.sameLook, "one name, as on a tab that no opening ever covered")
         goTo("Home")
 
-        // Back from the phone's own Home: the app was not away, so there is nothing to open.
+        // Back from another app: this one was not quit, so there is nothing to open.
         leaveAndReturn()
         sleep(1)
         let warm = told()
