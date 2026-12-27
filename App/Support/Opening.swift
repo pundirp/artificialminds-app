@@ -117,7 +117,8 @@ struct OpeningOverlay: View {
         if Opening.shared.plays {
             OpeningPicture()
                 .dynamicTypeSize(...DynamicTypeSize.xxxLarge)        // as the bar's name
-                .background(InputWatch(keys: !(Opening.shared.lifts && Self.overTheSidebar)))
+                .background(InputWatch())
+                .background { if !(Opening.shared.lifts && Self.overTheSidebar) { KeyWatch() } }
                 .allowsHitTesting(false).accessibilityHidden(true)
                 .onAppear { Opening.shared.start() }
                 .onChange(of: [model.tab.rawValue, model.openScreenKey, model.openHomeCard, "\(model.showSearch) \(model.showSettings) \(model.backToTop.count)"] as [String?]) {
@@ -206,42 +207,25 @@ private struct OpeningDrops: View {
     }
 }
 
-/// Hears a finger, a scroll with a trackpad or a wheel, and a key, anywhere in the window, and takes nothing from them: what lies
-/// under them gets all of it. A pointer that only moves is no wish to go on.
+/// Hears a finger and a scroll with a trackpad or a wheel, anywhere in the window, and takes nothing from them: what lies under them
+/// gets all of it. A pointer that only moves is no wish to go on.
 private struct InputWatch: UIViewRepresentable {
-    /// While it hears keys the system takes it for the chosen thing on the screen, and an iPad's column of tabs shows Home in grey. So
-    /// it lets go of them before the white uncovers the column, and Home is red there from the first look.
-    var keys: Bool
     func makeUIView(context: Context) -> Finder {
         let v = Finder()
         v.isUserInteractionEnabled = false
         return v
     }
-    func updateUIView(_ v: Finder, context: Context) {
-        v.keys = keys
-        if !keys, v.isFirstResponder { DispatchQueue.main.async { v.resignFirstResponder() } }
-    }
+    func updateUIView(_ v: Finder, context: Context) {}
 
     final class Finder: UIView {
         private let ear = Ear(target: nil, action: nil)
-        var keys = true
         override func didMoveToWindow() {
             super.didMoveToWindow()
             ear.view?.removeGestureRecognizer(ear)
             window?.addGestureRecognizer(ear)
-            if window != nil { DispatchQueue.main.async { [weak self] in _ = self?.becomeFirstResponder() } }
             guard AppModel.uiTesting else { return }
             let there = window != nil
             DispatchQueue.main.async { OpeningRecord.shared.stands = there }
-        }
-
-        // Keys come to it first, and go on to the app from here. It never brings a keyboard.
-        override var canBecomeFirstResponder: Bool { keys }
-        private let noKeyboard = UIView(frame: .zero)
-        override var inputView: UIView? { noKeyboard }
-        override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
-            super.pressesBegan(presses, with: event)
-            Opening.shared.input("a key")
         }
     }
 
@@ -263,6 +247,33 @@ private struct InputWatch: UIViewRepresentable {
         }
         override func canPrevent(_ other: UIGestureRecognizer) -> Bool { false }
         override func canBePrevented(by other: UIGestureRecognizer) -> Bool { false }
+    }
+}
+
+/// Hears a key: it comes here first and goes on to the app. While this stands the system has the keys' focus on it, and an iPad's
+/// column of tabs shows Home in grey. So on an iPad it goes before the white draws up from the column, and Home is red there at once.
+/// A key in that last half second goes to the app alone.
+private struct KeyWatch: UIViewRepresentable {
+    func makeUIView(context: Context) -> Listener {
+        let v = Listener()
+        v.isUserInteractionEnabled = false
+        return v
+    }
+    func updateUIView(_ v: Listener, context: Context) {}
+
+    final class Listener: UIView {
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            if window != nil { DispatchQueue.main.async { [weak self] in _ = self?.becomeFirstResponder() } }
+        }
+        override var canBecomeFirstResponder: Bool { true }
+        /// It never brings a keyboard.
+        private let noKeyboard = UIView(frame: .zero)
+        override var inputView: UIView? { noKeyboard }
+        override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
+            super.pressesBegan(presses, with: event)
+            Opening.shared.input("a key")
+        }
     }
 }
 
