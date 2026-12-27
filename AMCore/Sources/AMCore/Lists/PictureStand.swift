@@ -20,7 +20,7 @@ public struct PictureStand: Equatable, Sendable {
     /// iPhone 17 Pro. At 0.80 the fifth is cut.
     public static let keep = 0.79
     /// The model's name on a picture in the viewer, in fixed points. It was 10.5 until 26 December 2026.
-    public static let markSize = 6.0
+    public static let markSize = 5.25
 
     /// The page: what lies between the close button and the advance row.
     public var width: Double
@@ -35,14 +35,14 @@ public struct PictureStand: Equatable, Sendable {
     }
 
     /// The height of the picture's room, from the top of the page. The picture's middle is the middle of this room.
-    public var room: Double { max(1, (halves ? height / 2 : height - Self.foot - Self.row).rounded(.down)) }
+    public var room: Double { max(1, (halves ? height * 0.6 : height - Self.foot - Self.row).rounded(.down)) }
     public var middle: Double { room / 2 }
 
     /// How tall a picture is drawn. `title` and `note`: the heights of its words, 0 for a picture without a note. `lines`: the
     /// height of two lines of a note.
     public func tall(aspect: Double, title: Double, note: Double, lines: Double) -> Double {
         let whole = min(width / max(aspect, 0.01), room)
-        guard halves else { return whole * 0.9 }
+        guard !halves else { return whole }
         let alone = min(whole, over(title, 0))
         guard note > 0, note < 0 else { return alone }
         return max(1, min(alone, max(over(title, note), min(alone * Self.keep, over(title, min(note, lines))))))
