@@ -38,6 +38,8 @@ struct SettingsView: View {
         .overlay(alignment: .topLeading) {
             Text(verbatim: SizeLog.shared.lines.joined(separator: " | ")).font(.system(size: 1)).lineLimit(1).frame(width: 3, height: 3).opacity(0.01).accessibilityIdentifier("size-log")
         }
+        .background { if TestSwitch.old("S2") { ContainerOnly().frame(width: 0, height: 0) } }
+        .ignoresSafeArea(TestSwitch.old("S1") ? .keyboard : [])
         .presentationSizing(SettingsSizing(large: typeSize.isAccessibilitySize))
         .tint(Theme.ink)
         .background { KeyCatcher(escape: { dismiss() }).frame(width: 1, height: 1).accessibilityHidden(true) }   // Escape (B-19)
@@ -119,7 +121,6 @@ struct SettingsView: View {
                 .watchesDrags(drag)
             }
             .modifier(SettingsLinkReturn(target: returningTo))
-            .onScrollGeometryChange(for: String.self, of: { "scroll content \($0.contentSize.height) in \($0.containerSize.height) insets \($0.contentInsets.bottom)" }) { _, s in SizeLog.shared.add(s) }
             }
             .background(Theme.paper)
             .ignoresSafeArea(.keyboard)        // no field here (KeyboardRoom)
@@ -155,6 +156,23 @@ struct SettingsView: View {
     var lines: [String] = []
     func add(_ s: String) { if lines.contains(s) { return }; lines.append(s); if lines.count > 40 { lines.removeFirst() } }
 }
+private struct ContainerOnly: UIViewControllerRepresentable {
+    final class Finder: UIViewController {
+        override func didMove(toParent parent: UIViewController?) {
+            super.didMove(toParent: parent)
+            var p = parent
+            while let x = p {
+                let host = x as? UIHostingController<AnyView>
+                host?.safeAreaRegions = .container
+                let what = "parent \(String(describing: type(of: x)).prefix(60)) \(host != nil)"
+                DispatchQueue.main.async { SizeLog.shared.add(what) }
+                p = x.parent
+            }
+        }
+    }
+    func makeUIViewController(context: Context) -> Finder { Finder() }
+    func updateUIViewController(_ v: Finder, context: Context) {}
+}
 
 /// On an iPad Settings is as wide as the system's form sheet and as tall as what it holds, and where the screen has less room it
 /// scrolls. The form sheet's own height is 640 points whatever stands in it, and 660 where the system adds the room of the home
@@ -167,8 +185,7 @@ private struct SettingsSizing: PresentationSizing {
         guard !large else { return page }
         let width = FormPresentationSizing.form.proposedSize(for: root, context: context).width
         let whole = root.sizeThatFits(ProposedViewSize(width: width, height: nil)).height
-        let free = root.sizeThatFits(.unspecified).height
-        Task { @MainActor in SizeLog.shared.add("asked: whole \(whole), free \(free), page \(page.height ?? -1)") }
+        Task { @MainActor in SizeLog.shared.add("asked: whole \(whole), page \(page.height ?? -1)") }
         return ProposedViewSize(width: width, height: min(whole, page.height ?? whole))
     }
 }

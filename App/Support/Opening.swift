@@ -117,7 +117,8 @@ struct OpeningOverlay: View {
         if Opening.shared.plays {
             OpeningPicture()
                 .dynamicTypeSize(...DynamicTypeSize.xxxLarge)        // as the bar's name
-                .background(InputWatch(keys: true))
+                .background(InputWatch(keys: !TestSwitch.old("K3") && !TestSwitch.old("K2") && !TestSwitch.old("K6") && !Opening.shared.lifts))
+                .background { if (TestSwitch.old("K2") || TestSwitch.old("K6")) && !Opening.shared.lifts { InputWatch(keys: true) } }
                 .allowsHitTesting(false).accessibilityHidden(true)
                 .onAppear { Opening.shared.start() }
                 .onChange(of: [model.tab.rawValue, model.openScreenKey, model.openHomeCard, "\(model.showSearch) \(model.showSettings) \(model.backToTop.count)"] as [String?]) {
@@ -220,11 +221,25 @@ private struct InputWatch: UIViewRepresentable {
     func updateUIView(_ v: Finder, context: Context) {
         v.keys = keys
         if !keys, v.isFirstResponder { DispatchQueue.main.async { v.resignFirstResponder() } }
+        guard Opening.shared.lifts, !v.asked else { return }
+        v.asked = true
+        for wait in [0.05, 0.5, 1.5] {
+            DispatchQueue.main.asyncAfter(deadline: .now() + wait) { [weak v] in
+                guard let w = v?.window, let sys = UIFocusSystem.focusSystem(for: w), let root = w.rootViewController else { return FocusLog.shared.add("no focus system") }
+                if TestSwitch.old("K4") { sys.requestFocusUpdate(to: root); sys.updateFocusIfNeeded() }
+                if TestSwitch.old("K5") || TestSwitch.old("K6") {
+                    func find(_ c: UIViewController) -> UITabBarController? { (c as? UITabBarController) ?? c.children.lazy.compactMap(find).first }
+                    guard let tabs = find(root) else { return FocusLog.shared.add("no tab bar controller") }
+                    sys.requestFocusUpdate(to: tabs); sys.updateFocusIfNeeded()
+                }
+            }
+        }
     }
 
     final class Finder: UIView {
         private let ear = Ear(target: nil, action: nil)
         var keys = true
+        var asked = false
         override func didMoveToWindow() {
             super.didMoveToWindow()
             ear.view?.removeGestureRecognizer(ear)
@@ -263,6 +278,29 @@ private struct InputWatch: UIViewRepresentable {
         }
         override func canPrevent(_ other: UIGestureRecognizer) -> Bool { false }
         override func canBePrevented(by other: UIGestureRecognizer) -> Bool { false }
+    }
+}
+
+/// Scratch branch alone: who has the keys and the focus, each time that changes.
+@Observable @MainActor final class FocusLog {
+    static let shared = FocusLog()
+    var lines: [String] = []
+    @ObservationIgnored private var timer: Timer?
+    @ObservationIgnored private var last = ""
+    func add(_ s: String) { lines.append("\(Int(Opening.shared.ms)) \(s)") }
+    func start() {
+        guard timer == nil, AppModel.uiTesting else { return }
+        let t = Timer(timeInterval: 0.1, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated {
+                guard let self, let w = UIApplication.shared.connectedScenes.compactMap({ ($0 as? UIWindowScene)?.keyWindow }).first else { return }
+                let r = UIResponder.am_current.map { String(describing: type(of: $0)) } ?? "none"
+                let f = UIFocusSystem.focusSystem(for: w)?.focusedItem.map { String(describing: type(of: $0)) } ?? "none"
+                let now = "keys \(r) focus \(f) plays \(Opening.shared.plays)"
+                if now != self.last { self.last = now; self.add(now) }
+            }
+        }
+        RunLoop.main.add(t, forMode: .common)
+        timer = t
     }
 }
 

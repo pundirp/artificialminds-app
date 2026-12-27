@@ -64,6 +64,8 @@ struct RootView: View {
                     .accessibilityIdentifier("app-trace-icons")
                 Text(OpeningRecord.shared.words).font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)
                     .accessibilityIdentifier("app-trace-opening")
+                Text(verbatim: FocusLog.shared.lines.joined(separator: " | ")).font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)
+                    .accessibilityIdentifier("focus-log").onAppear { FocusLog.shared.start() }
             }
         }
         // The reader, an experiment and a picture over the tabs; over Search, the search sheet presents them (SearchView,
