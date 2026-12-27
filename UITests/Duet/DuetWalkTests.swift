@@ -83,7 +83,7 @@ final class DuetWalkTests: XCTestCase {
         let t0 = Date()
         // Never a tap while the system's share sheet is up: its "Open in Safari" would visit the live site.
         var text = ""
-        if verb == "unshare" || (!onBoard && !["shot", "wait", "host", "net", "film", "cut", "duo", "launch", "home", "terminate", "leave", "touch", "rotate", "slider", "openurl", "key", "openapp", "hover"].contains(verb) && shareUp()) {
+        if verb == "unshare" || (!onBoard && !["shot", "wait", "host", "net", "film", "cut", "duo", "launch", "home", "terminate", "leave", "touch", "rotate", "slider", "openurl", "key", "openapp", "hover", "resize", "arrange", "wheel"].contains(verb) && shareUp()) {
             app.terminate(); app.launch(); _ = app.buttons.firstMatch.waitForExistence(timeout: 15)
             text = shareUp() ? "SHARE SHEET STILL UP" : "(the share sheet was closed by quitting the app) "
             if shareUp() || verb == "unshare" { say("\(verb) [\(name)]: \(text)"); return }
@@ -394,6 +394,23 @@ final class DuetWalkTests: XCTestCase {
         case "openapp":
             guard let a = other else { return "no such app" }
             a.activate(); return "state \(a.state.rawValue), frame \(a.frame)"
+        case "resize":  // a finger on the corner of the app's window, to a size in points; the system may keep it larger
+            let f = app.windows.firstMatch.frame
+            let to = CGPoint(x: Double(f.minX) + num(s, "w", 500), y: Double(f.minY) + num(s, "h", 800))
+            point(CGPoint(x: f.maxX - 12, y: f.maxY - 12)).press(forDuration: 0.1, thenDragTo: point(to), withVelocity: XCUIGestureVelocity(rawValue: CGFloat(num(s, "speed", 700))), thenHoldForDuration: 0.4)
+            Thread.sleep(forTimeInterval: 1)
+            return "window was \(f), now \(app.windows.firstMatch.frame)"
+        case "arrange": // the window's own green button, held: Left, Right, Fill and so on
+            let f = app.windows.firstMatch.frame
+            point(CGPoint(x: f.minX + 25, y: f.minY + 14)).tap(); Thread.sleep(forTimeInterval: 1.2)
+            point(CGPoint(x: f.minX + 103, y: f.minY + 28)).press(forDuration: 1.5); Thread.sleep(forTimeInterval: 1.2)
+            let want = s["to"] as? String ?? "Left", b = springboard.buttons.matching(NSPredicate(format: "label ==[c] %@", want)).firstMatch
+            guard b.waitForExistence(timeout: 2) else {
+                let there = springboard.buttons.allElementsBoundByIndex.prefix(60).map(\.label).filter { !$0.isEmpty }
+                return "NOT FOUND \(want) among \(there)"
+            }
+            b.tap(); Thread.sleep(forTimeInterval: 1.5)
+            return "\(want): window was \(f), now \(app.windows.firstMatch.frame)"
         case "frames":
             return "app \(app.frame), first window \(app.windows.firstMatch.frame), state \(app.state.rawValue), board \(springboard.frame)"
         case "hover":   // the pointer of a trackpad, resting on a thing; "click" presses there

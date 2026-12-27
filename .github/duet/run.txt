@@ -1,4 +1,4 @@
-Brief 9: the eleven steps on two iPads, upright and on their side; seven essays on iPhone SE
+Brief 9: the iPad's window made narrow, tiled and resized; three essays on iPhone SE
 app: main 53556c3c
 devices: se ipad mini
 commit: 53556c3c8310cfa6f367146d061d537032d26271
