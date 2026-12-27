@@ -131,11 +131,11 @@ final class DuetWalkTests: XCTestCase {
                 if verb == "press" { e.press(forDuration: num(s, "seconds", 1.2)) } else if verb == "double" { e.doubleTap() } else { e.tap() }
                 return "\(verb) \(what)"
             }
-            let f = e.frame, w = app.frame
+            let f = e.frame, small = onBoard ? nil : pane, w = small ?? app.frame
             let p: XCUICoordinate
             let c = CGPoint(x: f.midX + num(s, "ox", 0), y: f.midY + num(s, "oy", 0))
             if w.contains(c) && ((s["hit"] as? Bool) != true || e.isHittable) {
-                p = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: c.x - w.minX, dy: c.y - w.minY))
+                p = small == nil ? app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: c.x - w.minX, dy: c.y - w.minY)) : point(c)
             } else if (s["scroll"] as? Bool) ?? true {
                 e.tap()
                 return "tapped after a scroll by the test: \(what)"
@@ -172,7 +172,7 @@ final class DuetWalkTests: XCTestCase {
             guard let (e, what) = find(s) else { return "NOT FOUND \(spec(s))" }
             let f = e.frame, w = area, c = CGPoint(x: f.midX + num(s, "ox", 0), y: f.midY + num(s, "oy", 0))
             guard w.contains(c) else { return "OFF SCREEN \(what)" }
-            let p = duoOpen ? e.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            let p = duoOpen ? e.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)) : !onBoard && pane != nil ? point(c)
                 : app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: c.x - w.minX, dy: c.y - w.minY))
             p.press(forDuration: 0.15, thenDragTo: p.withOffset(CGVector(dx: num(s, "dx", 0) * w.width, dy: num(s, "dy", 0) * w.height)),
                     withVelocity: XCUIGestureVelocity(rawValue: 220), thenHoldForDuration: 0.3)
@@ -354,10 +354,10 @@ final class DuetWalkTests: XCTestCase {
             return "opened with an address, state \(app.state.rawValue)"
         case "slider":  // Settings' text size: a finger on a stop, on one of the two letters, or a drag from the chosen stop to another
             guard let (e, what) = find(s) else { return "NOT FOUND \(spec(s))" }
-            let f = e.frame, w = app.frame, u = num(s, "unit", 1), how = s["how"] as? String ?? "tap"
+            let small = pane, f = e.frame, w = app.frame, u = num(s, "unit", 1), how = s["how"] as? String ?? "tap"
             let from = Double(f.minX) + 12 * u + 26, to = Double(f.maxX) - 20 * u - 26, y = Double(f.maxY) - 28
             func stop(_ n: Double) -> XCUICoordinate {
-                app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: from + (to - from) * n / 3 - Double(w.minX), dy: y - Double(w.minY)))
+                small != nil ? point(CGPoint(x: from + (to - from) * n / 3, y: y)) : app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: from + (to - from) * n / 3 - Double(w.minX), dy: y - Double(w.minY)))
             }
             let was = e.value as? String ?? ""
             if how == "small" { app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: Double(f.minX) + 6 - Double(w.minX), dy: y - Double(w.minY))).tap() }
@@ -400,8 +400,7 @@ final class DuetWalkTests: XCTestCase {
             guard XCUIDevice.shared.supportsPointerInteraction else { return "no pointer on this device" }
             if s["x"] != nil { let p = at(num(s, "x", 0.5), num(s, "y", 0.5)); p.hover(); if (s["click"] as? Bool) ?? false { p.click() }; return "pointer at \(num(s, "x", 0.5)), \(num(s, "y", 0.5))" }
             guard let (e, what) = find(s) else { return "NOT FOUND \(spec(s))" }
-            let g = e.frame, v = app.frame
-            let q = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: g.midX + num(s, "ox", 0) - v.minX, dy: g.midY + num(s, "oy", 0) - v.minY))
+            let g = e.frame, q = point(CGPoint(x: g.midX + num(s, "ox", 0), y: g.midY + num(s, "oy", 0)))
             q.hover(); if (s["click"] as? Bool) ?? false { usleep(500_000); q.click() }
             return "pointer on \(what)"
         case "wheel":   // a trackpad's two fingers
@@ -452,12 +451,24 @@ final class DuetWalkTests: XCTestCase {
     /// The part of the world the app fills. On the open Duo the app's own frame comes with its sides swapped.
     private var area: CGRect {
         let f = stage.frame
+        if !onBoard, let w = pane { return w }
         guard duoOpen, !onBoard else { return f }
         let turned = XCUIDevice.shared.orientation.isLandscape, long = max(f.width, f.height), short = min(f.width, f.height)
         return CGRect(x: 0, y: 0, width: turned ? short : long, height: turned ? long : short)
     }
     private var anchor = 0
+    /// On an iPad the app can stand in a window smaller than the screen. The app's own frame then begins at 0, 0, and the window's says where it is.
+    private var pane: CGRect? {
+        guard UIDevice.current.userInterfaceIdiom == .pad else { return nil }
+        let w = app.windows.firstMatch
+        guard w.exists else { return nil }
+        let f = w.frame, b = springboard.frame
+        return f.width > 0 && (abs(f.width - b.width) > 2 || abs(f.height - b.height) > 2) ? f : nil
+    }
+    /// A point of the whole screen.
+    private func point(_ p: CGPoint) -> XCUICoordinate { springboard.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: p.x, dy: p.y)) }
     private func at(_ x: Double, _ y: Double) -> XCUICoordinate {
+        if !onBoard, let w = pane { return point(CGPoint(x: Double(w.minX) + Double(w.width) * x, y: Double(w.minY) + Double(w.height) * y)) }
         guard duoOpen, !onBoard else { return stage.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)) }
         let ways: [XCUIElement] = [app.windows.firstMatch, app.webViews.firstMatch, app.scrollViews.firstMatch, app.buttons.firstMatch]
         let there = ways.filter { $0.exists }

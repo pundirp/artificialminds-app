@@ -1,0 +1,734 @@
+{
+"ipad": [
+{
+"do": "rotate",
+"to": "left",
+"name": "side",
+"settle": 2.5
+},
+{
+"do": "swap",
+"to": "this",
+"fresh": true,
+"name": "swap-this",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "launch",
+"name": "r7-side-first-open",
+"args": [],
+"settle": 5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "r7-search-side",
+"label": "Search",
+"type": "button",
+"settle": 1.8
+},
+{
+"do": "tap",
+"id": "search-field",
+"name": "f",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "type",
+"text": "thermostat",
+"name": "r7-typed-side",
+"settle": 1.8
+},
+{
+"do": "dump-only",
+"name": "r7-l-side",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "tap",
+"name": "r7-open-side",
+"id": "search-row",
+"settle": 3.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "swap",
+"to": "this",
+"fresh": true,
+"name": "swap-this",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "launch",
+"name": "r8-side-first-open",
+"args": [],
+"settle": 5
+},
+{
+"do": "tap",
+"name": "r8-gallery-side",
+"label": "Gallery",
+"settle": 2.5
+},
+{
+"do": "tap",
+"name": "r8-about-still-point-side",
+"has": "About Still Point",
+"wait": 2,
+"settle": 2
+},
+{
+"do": "tap",
+"name": "r8-about-shut-side",
+"has": "About Still Point",
+"wait": 2,
+"settle": 1.5
+},
+{
+"do": "until",
+"label": "Eight Hundred Years on One Stone",
+"type": "button",
+"name": "g-seen",
+"max": 10,
+"from": 0.6,
+"to": 0.45,
+"shot": false
+},
+{
+"do": "tap",
+"name": "r8-picture-side",
+"label": "Eight Hundred Years on One Stone",
+"type": "button",
+"settle": 3
+},
+{
+"do": "dump-only",
+"name": "r8-l-side",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "tap",
+"name": "r8-note-side",
+"id": "viewer-about",
+"wait": 2,
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "ns",
+"id": "viewer-about",
+"wait": 2,
+"settle": 1,
+"shot": false
+},
+{
+"do": "tap",
+"name": "r8-more-side",
+"label": "More",
+"type": "button",
+"settle": 1.2
+},
+{
+"do": "dump-only",
+"name": "r8-more-l-side",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "tap",
+"name": "r8-copied-side",
+"label": "Copy link",
+"type": "button",
+"settle": 0.6
+},
+{
+"do": "tap",
+"name": "mm",
+"label": "More",
+"type": "button",
+"settle": 1.2,
+"shot": false
+},
+{
+"do": "tap",
+"name": "r8-save-side",
+"label": "Save to Photos",
+"type": "button",
+"settle": 2.5
+},
+{
+"do": "tap",
+"name": "r8-allowed-side",
+"id": "kTCCServicePhotosAdd-allow-button",
+"type": "button",
+"wait": 3,
+"settle": 0.8,
+"in": "springboard"
+},
+{
+"do": "shot",
+"name": "r8-saved-side",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "mm3",
+"label": "More",
+"type": "button",
+"settle": 1.2,
+"shot": false
+},
+{
+"do": "tap",
+"name": "r8-share-side",
+"label": "Share",
+"type": "button",
+"settle": 3
+},
+{
+"do": "unshare",
+"name": "away"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "swap",
+"to": "this",
+"fresh": true,
+"name": "swap-this",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "launch",
+"name": "r9-side-first-open",
+"args": [],
+"settle": 5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "r9-side-open",
+"has": "Where the Light Begins",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "r9-side"
+},
+{
+"do": "shot",
+"name": "r9-side-top",
+"settle": 1.5,
+"group": "r9-side"
+},
+{
+"do": "until",
+"label": "Crow",
+"name": "r9-side-column",
+"from": 0.65,
+"to": 0.45,
+"group": "r9-side"
+},
+{
+"do": "dump-only",
+"name": "r9-side-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2,
+"group": "r9-side"
+},
+{
+"do": "dragel",
+"has": "The line where experience",
+"type": "slider",
+"dy": 0.12,
+"name": "r9-side-line",
+"settle": 1.5,
+"group": "r9-side"
+},
+{
+"do": "dragel",
+"has": "Marker for artificial",
+"type": "slider",
+"dy": -0.2,
+"name": "r9-side-marker",
+"settle": 1.5,
+"group": "r9-side"
+},
+{
+"do": "dump-only",
+"name": "r9-side-l2",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2,
+"group": "r9-side"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "r9-side-lower",
+"settle": 0.9,
+"group": "r9-side"
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "up",
+"settle": 2.5,
+"shot": false
+}
+],
+"mini": [
+{
+"do": "rotate",
+"to": "left",
+"name": "side",
+"settle": 2.5
+},
+{
+"do": "swap",
+"to": "this",
+"fresh": true,
+"name": "swap-this",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "launch",
+"name": "r7-side-first-open",
+"args": [],
+"settle": 5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "r7-search-side",
+"label": "Search",
+"type": "button",
+"settle": 1.8
+},
+{
+"do": "tap",
+"id": "search-field",
+"name": "f",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "type",
+"text": "thermostat",
+"name": "r7-typed-side",
+"settle": 1.8
+},
+{
+"do": "dump-only",
+"name": "r7-l-side",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "tap",
+"name": "r7-open-side",
+"id": "search-row",
+"settle": 3.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "swap",
+"to": "this",
+"fresh": true,
+"name": "swap-this",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "launch",
+"name": "r8-side-first-open",
+"args": [],
+"settle": 5
+},
+{
+"do": "tap",
+"name": "r8-gallery-side",
+"label": "Gallery",
+"settle": 2.5
+},
+{
+"do": "tap",
+"name": "r8-about-still-point-side",
+"has": "About Still Point",
+"wait": 2,
+"settle": 2
+},
+{
+"do": "tap",
+"name": "r8-about-shut-side",
+"has": "About Still Point",
+"wait": 2,
+"settle": 1.5
+},
+{
+"do": "until",
+"label": "Eight Hundred Years on One Stone",
+"type": "button",
+"name": "g-seen",
+"max": 10,
+"from": 0.6,
+"to": 0.45,
+"shot": false
+},
+{
+"do": "tap",
+"name": "r8-picture-side",
+"label": "Eight Hundred Years on One Stone",
+"type": "button",
+"settle": 3
+},
+{
+"do": "dump-only",
+"name": "r8-l-side",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "tap",
+"name": "r8-note-side",
+"id": "viewer-about",
+"wait": 2,
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "ns",
+"id": "viewer-about",
+"wait": 2,
+"settle": 1,
+"shot": false
+},
+{
+"do": "tap",
+"name": "r8-more-side",
+"label": "More",
+"type": "button",
+"settle": 1.2
+},
+{
+"do": "dump-only",
+"name": "r8-more-l-side",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "tap",
+"name": "r8-copied-side",
+"label": "Copy link",
+"type": "button",
+"settle": 0.6
+},
+{
+"do": "tap",
+"name": "mm",
+"label": "More",
+"type": "button",
+"settle": 1.2,
+"shot": false
+},
+{
+"do": "tap",
+"name": "r8-save-side",
+"label": "Save to Photos",
+"type": "button",
+"settle": 2.5
+},
+{
+"do": "tap",
+"name": "r8-allowed-side",
+"id": "kTCCServicePhotosAdd-allow-button",
+"type": "button",
+"wait": 3,
+"settle": 0.8,
+"in": "springboard"
+},
+{
+"do": "shot",
+"name": "r8-saved-side",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "mm3",
+"label": "More",
+"type": "button",
+"settle": 1.2,
+"shot": false
+},
+{
+"do": "tap",
+"name": "r8-share-side",
+"label": "Share",
+"type": "button",
+"settle": 3
+},
+{
+"do": "unshare",
+"name": "away"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "swap",
+"to": "this",
+"fresh": true,
+"name": "swap-this",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "launch",
+"name": "r9-side-first-open",
+"args": [],
+"settle": 5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "r9-side-open",
+"has": "Where the Light Begins",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "r9-side"
+},
+{
+"do": "shot",
+"name": "r9-side-top",
+"settle": 1.5,
+"group": "r9-side"
+},
+{
+"do": "until",
+"label": "Crow",
+"name": "r9-side-column",
+"from": 0.65,
+"to": 0.45,
+"group": "r9-side"
+},
+{
+"do": "dump-only",
+"name": "r9-side-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2,
+"group": "r9-side"
+},
+{
+"do": "dragel",
+"has": "The line where experience",
+"type": "slider",
+"dy": 0.12,
+"name": "r9-side-line",
+"settle": 1.5,
+"group": "r9-side"
+},
+{
+"do": "dragel",
+"has": "Marker for artificial",
+"type": "slider",
+"dy": -0.2,
+"name": "r9-side-marker",
+"settle": 1.5,
+"group": "r9-side"
+},
+{
+"do": "dump-only",
+"name": "r9-side-l2",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2,
+"group": "r9-side"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "r9-side-lower",
+"settle": 0.9,
+"group": "r9-side"
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "up",
+"settle": 2.5,
+"shot": false
+}
+],
+"se": [
+{
+"do": "launch",
+"name": "se-6",
+"args": [],
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-6b",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-6b",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "attention-open",
+"id": "tile-6b",
+"settle": 2.5,
+"need": true,
+"group": "attention",
+"hit": true
+},
+{
+"do": "dump-only",
+"name": "attention-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2,
+"group": "attention"
+},
+{
+"do": "walk",
+"name": "attention",
+"max": 150,
+"group": "attention"
+}
+]
+}

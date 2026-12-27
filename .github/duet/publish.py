@@ -67,7 +67,10 @@ def take(name, art):
         if re.search(r"about", n) and not re.search(r"viewer-about|still-point|about-back|-moves[.-]", n): continue   # the About page holds a person's name
         if len(parts) != 2 or not re.fullmatch(r"[a-z]+", parts[0]) or not re.fullmatch(r"[A-Za-z0-9._-]+", parts[1]): continue
         folder = f"shots/{run}/{name}/{parts[0]}"; os.makedirs(folder, exist_ok=True)
-        if n.endswith(".txt") and parts[1] != "log.txt" and not parts[1].startswith(("crashes-", "kept-")): continue   # the lists of screen elements stay out of the branch: a person's name can stand in one
+        if n.endswith(".txt") and parts[1] != "log.txt" and not parts[1].startswith(("crashes-", "kept-")):   # a person's name can stand in a list of screen elements: it goes out sealed, for the walker's own eyes
+            pem = os.path.dirname(os.path.abspath(__file__)) + "/lists.pem"
+            subprocess.run(["openssl", "smime", "-encrypt", "-aes256", "-binary", "-outform", "DER", "-out", f"{folder}/{parts[1][:-4]}.sealed", pem], input=z.read(n), check=True)
+            continue
         if n.endswith((".txt", ".csv")):
             open(f"{folder}/{parts[1]}", "wb").write(re.sub(rb", by [A-Z][a-z]+(?=: 70 Books)", b"", z.read(n)))
         elif n.endswith(".jpg"):
