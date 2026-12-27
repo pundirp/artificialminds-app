@@ -3,6 +3,7 @@
 One line for each decision: date | who asked | behaviour | COVERED, EXTEND, NEW, OUT or WAITING | why.
 A change of the gate has the word "gate". A higher budget has "budget" and "owner approved". A mark on a red test has "mark".
 
+2026-12-27 | the website | pages-fit-every-window | EXTEND | the cure for Where the Light Begins is on the site and in the bundle (79bde42), so its row UNSTEADY goes and the page is measured under Reduce Motion again, as all others are
 2026-12-27 | the owner | appendix-folds | NEW | the steward: the appendix is folded as on the website, which takes back his decision of 22 December. One page check in WebKit over the nine essays, with every way into a part, and one screen test in the full run
 2026-12-27 | the owner | contents-card-and-parts | EXTEND | the steward: a row of the appendix opens its part, is marked while it is open, and the last chapter is marked once it is closed
 2026-12-27 | the owner | finished-essay-gives-way | EXTEND | the steward: the essay is finished with a part of its appendix open. The test looked for the first part's heading, which is a row now

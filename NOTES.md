@@ -1149,6 +1149,11 @@ A full refresh in the order above. Every page's HTML changed, no word of the ind
 - `bundle-files.py` and `bundle-cards.py` read the live site. On a day when the copy and the live site differ, answer their
   reads from the copy. Three files that the first one's manifest no longer names were deleted.
 
+Later that day the site published thirteen pages once more (site commit 79bde42), and the bundle has them, in the same order:
+- On twelve pages the cards of Continue reading keep inside a turned iPad (`min-width:0` in one rule).
+- Where the Light Begins has the cure for its layout under Reduce Motion, so its row `UNSTEADY` left `known-faults.json`, and it is measured
+  under Reduce Motion at all six widths again.
+
 ## The appendix folds, as on the website (27 December 2026)
 
 The owner, on build 52: the articles are way too long with the appendix open. That takes back his decision of 22 December. The site's own
