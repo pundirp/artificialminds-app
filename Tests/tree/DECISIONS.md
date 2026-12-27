@@ -3,6 +3,8 @@
 One line for each decision: date | who asked | behaviour | COVERED, EXTEND, NEW, OUT or WAITING | why.
 A change of the gate has the word "gate". A higher budget has "budget" and "owner approved". A mark on a red test has "mark".
 
+2026-12-27 | the tester | appendix-folds | EXTEND | the steward: a search result whose words are gone lands at its part and is a look too. The screen test brings the bar back before it notes the line, since that pull moves the page
+2026-12-27 | the tester | finished-essay-gives-way, search-look-leaves-no-place | EXTEND | the steward: two unit tests. A look at the sources from the last chapter finishes nothing, and an essay with only such a look opens at its start
 2026-12-27 | the tester | appendix-folds | EXTEND | the steward: the page check expected the fault. After Contents, Sources and the X it wanted the essay's end as the place, and it did not ask how wide a row is. Now a look moves no place and finishes nothing, the rows stand on the text's column at each width and after a turn, and the slim bar's words are clear of a small window's buttons. The screen test opens an essay on an iPad on its side too
 2026-12-27 | the tester | finished-essay-gives-way | EXTEND | the steward: a look at the sources by Contents, closed with the X, before the essay is left: Home still offers it, and it opens at its line
 2026-12-27 | the tester | pages-fit-every-window | EXTEND | the steward: the rows of an appendix are as wide as Continue reading under them, at six widths

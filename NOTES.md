@@ -1175,6 +1175,8 @@ script and style do the folding, byte for byte. `reader.js` works round them and
 - A table or a figure in a part is fitted to the window when the part opens, since a closed one has no size (`watchParts`).
 - A number in the text that opens a source still opens the app's note, and the sources stay closed under it.
 - Escape closes the open part first. The reader asks the page before it goes back (`escape` in `ReaderView`).
-  Command-[ takes the same way.
+  Command-[ is Back, and with a part open it has two ways. While the app holds the keys it closes the part first, as Escape does.
+  After a tap on the page the page's script (`keydown` in `reader.js`) sends the app back at once, with the part open. Read in the
+  code, the second way seen in WebKit too. Nobody has tried it on a device.
 - One Escape closes one thing. A sheet or the share panel leaves the keys with the screen under it, so that screen asks first whether
   another stands over it, and hands Escape on (`closesWhatStandsOver` in `KeyCatcher`). A new sheet needs `closesOnEscape`.

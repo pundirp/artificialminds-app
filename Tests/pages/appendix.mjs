@@ -130,6 +130,19 @@ async function essay(browser, s, target, size, fault) {
       return { words: e.textContent.trim().slice(0, 30), top: Math.round(T.top(e)), tint: e.hasAttribute('data-am-tint'), clear: T.clear(e), open: T.parts().filter((p) => p.open).map((p) => p.row.id).join() };
     }, k);
     says(found.open === id && found.tint && found.clear && found.top >= size.top && found.top < size.height * .4, `${at}a search for '${found.words}' lands ${JSON.stringify(found)}`);
+    // A result whose words are not on the page lands at the part, which is a look too.
+    const lost = await page.evaluate(async (k) => {
+      const now = T.parts().find((p) => p.open), named = T.parts()[k].cars.find((c) => c.id) || T.parts()[k].H;
+      if (now) now.btn.click();
+      T.finger(); scrollTo(0, 2500); await T.rest();
+      window.__am.length = 0;
+      window.__amReceive({ v: 1, type: 'find', words: ['zq', 'zqx', 'zqy', 'zqz'], prefix: 0, within: named.id });
+      await T.rest();
+      const open = T.parts()[k].open && T.top(T.parts()[k].row) < innerHeight * .4;
+      T.parts()[k].btn.click(); await T.rest();
+      return { open, said: window.__am.filter((m) => m.type === 'place').map((m) => [m.inBack, m.atEnd]) };
+    }, k);
+    says(lost.open && lost.said.length > 0 && lost.said.every(([back, end]) => back && !end), `${at}a result whose words are gone, and its X, have the places ${JSON.stringify(lost)}: [in the back, at the end]`);
     // By a link in the essay, and back to the line.
     const link = await page.evaluate(async (k) => {
       const now = T.parts().find((p) => p.open);

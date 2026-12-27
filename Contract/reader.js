@@ -955,7 +955,8 @@
       var root = scope || article();
       el = innermost(root, byPhrase) || (byStart ? innermost(root, byStart) : null) || (byAll ? innermost(root, byAll) : null);
     }
-    if (!el && scope) { landOn(document.getElementById(within) || scope); return false; }
+    var named = document.getElementById(within) || scope;
+    if (!el && (scope || partRow(named))) { landOn(named); look(named); return false; }
     if (el) {
       reveal(el);
       /* A block holding the line only because the line's words run across several of its parts (2a's experiment

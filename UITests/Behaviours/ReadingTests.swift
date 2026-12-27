@@ -278,6 +278,8 @@ final class ReadingTests: FingerCase {
         XCTAssertEqual(atRest(link).midY, line.midY, accuracy: 12, "at the line it was")
         XCTAssertFalse(pageHas("A request passes through a table"), "and the part is closed")
 
+        showTheBar()                         // a small pull, and it moves the page
+        sleep(1)
         guard let mark = whereTheReaderStands() else { return }
         goToChapter("apx-d")
         until("the last part is open before the quit") { pageHas(inLast) }
