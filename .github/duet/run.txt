@@ -1,9 +1,7 @@
-Brief 7: the reading place after an update from builds 26 and 46, and Settings on the iPad
+Brief 7: the gallery's viewer on iPhone SE at the largest text
 app: main 1b478aba (build 50)
-devices: se pro ipad
+devices: se
 commit: 1b478aba938bc2db2b18cdfad39b776e54eb15eb
 site: 3d94c95ba7748687661f4519291200ae619aa231
 wait: 5
 where: mac
-apps: b26=2a37bc879e4883083981983cfaf6704ab66675b1 b46=68d666d5b910c9c3fd2f97b4d49acf33a1e335c1
-site2: f088ecec0dc5cc82aa5100edb34387f0db55b250
