@@ -108,10 +108,10 @@ export async function layout(check, windows, { root, out, only }) {
   async function work(browser) {
     for (let job; (job = jobs.shift());) {
       const { page, window } = job, t = Date.now();
-      let motion = 'reduce';
       // A known UNSTEADY page rests at a chance layout under Reduce Motion, so its faults there come and go. The cause is
-      // the same in every run: it is looked for under Reduce Motion, and the layout of that window is then measured with
-      // ordinary motion. When the cause is gone, the row fails the check, and without the row the window is as all others.
+      // the same in every run: it is looked for under Reduce Motion in the row's window, and the page is measured with ordinary
+      // motion in all its windows. When the cause is gone, the row fails the check, and without the row the page is as all others.
+      const motion = known.some((k) => k.kind === 'UNSTEADY' && k.page === page.id) ? 'no-preference' : 'reduce';
       const unsteady = known.find((k) => k.kind === 'UNSTEADY' && k.page === page.id && k.width === window.width);
       if (unsteady) {
         let o = null;
@@ -120,7 +120,6 @@ export async function layout(check, windows, { root, out, only }) {
           const by = await heldBack(o, unsteady.where);
           if (by < 0) throw new Error('the page has no ' + unsteady.where);
           if (by > 0) faults.push({ page: page.id, window: window.name, width: window.width, factor: 1, kind: 'UNSTEADY', where: unsteady.where, words: unsteady.words, by });
-          motion = 'no-preference';
         } catch (e) {
           faults.push({ page: page.id, window: window.name, width: window.width, factor: 1, kind: 'FAILED', where: 'the page', words: String(e.message).split('\n')[0].slice(0, 300), by: 0 });
         } finally { if (o) await o.close(); }
