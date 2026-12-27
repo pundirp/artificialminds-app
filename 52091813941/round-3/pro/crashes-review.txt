@@ -1,0 +1,1 @@
+no crash report of the app on this simulator

@@ -1,0 +1,8 @@
+000 root [root] 1572 ms: at the tabs after 1 taps
+001 home [r11-home] 477 ms: home
+002 drag [r11-pulled] 665 ms: dragged
+003 shot [r11-search-screen] 0 ms: picture only
+004 type [r11-typed] 504 ms: typed 'Aldous Finch', keyboard shown before
+005 shot [r11-results] 0 ms: picture only
+006 shot [r11-results-board] 0 ms: picture only
+006 host [crashes-review] 4069 ms: host crashes review: ok 0 reports
