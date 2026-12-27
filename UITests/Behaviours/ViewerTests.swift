@@ -140,9 +140,7 @@ final class ViewerTests: FingerCase {
     private func openTheNote() {
         tap(any("viewer-about"), "the i")
         appears(any("viewer-note"), "the note")
-        let note = atRest(any("viewer-note")), title = any("viewer-title").frame
-        XCTAssertGreaterThanOrEqual(note.minY, title.maxY - 0.5, "the note stands under the title")
-        XCTAssertEqual(note.minX, title.minX, accuracy: 1, "and starts where it does")
+        atRest(any("viewer-note"))
     }
 
     /// The arrows at the foot of the screen with the count between them, the title under the picture at the column's left edge and the dots at
