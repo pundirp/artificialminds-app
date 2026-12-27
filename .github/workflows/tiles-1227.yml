@@ -20,7 +20,7 @@ defaults:
 
 env:
   APP_COMMIT: b0eb74de653b9627469e9c24c058dbbc8dbac2e7
-  SLOTS: "iphone ipad duo"
+  SLOTS: "iphone ipad"
 
 jobs:
   mac:

@@ -2104,28 +2104,58 @@ final class StoreScreenshots: XCTestCase {
         }
     }
 
+    /// The bar goes away while the page is read on and comes back when it is pulled down. So the page goes a little past the
+    /// place, and one pull brings it there with the bar.
+    private func tileWithBar(_ name: String, _ e: XCUIElement, at y: CGFloat, near: CGFloat = 5) {
+        guard e.waitForExistence(timeout: 10) else { print("TILE \(slot) \(name): NOT FOUND"); return }
+        let origin = app.coordinate(withNormalizedOffset: CGVector(dx: 0.35, dy: 0.35))
+        var slop: CGFloat = 10
+        _ = settle(e, atY: y - 150, x: 0.35)
+        for k in 0..<8 {
+            _ = settleFine(to: y - 150) { e.frame.minY }
+            let from = e.frame.minY
+            origin.press(forDuration: 0.05, thenDragTo: origin.withOffset(CGVector(dx: 0, dy: y - from + slop)), withVelocity: .slow, thenHoldForDuration: 0.6)
+            sleep(2)
+            let off = e.frame.minY - y, bar = barBottom > (isPad ? 70 : 100)
+            print("TILE \(slot) \(name): pull \(k), off by \(off), the bar is \(bar ? "there" : "away")")
+            if abs(off) <= near && bar { tile(name, e); return }
+            slop = max(-20, min(40, slop - off))
+        }
+        tile(name + "-last", e)
+    }
+
     func testTiles1227() {
         app.launch()
         if !tab("Home").waitForExistence(timeout: 90) { backToTabs() }
         sleep(8)
         switch slot {
         case "iphone":
-            tileTop("04-feel", "Can Artificial Minds Feel")
-            tileTop("05-finch", "Who Killed Aldous Finch")
-            tileTop("07-talking", "A Talking Machine of")
-            tileTop("10-law", "Artificial Minds and the Law")
-            tileLight("09-light", adult: 319, above: "Crow", below: "Fish", marker: ("Fish", "Bee"), says: "From the crow up. The fish is out.")
+            tileLightLineLast()
             tilePangram()
-        case "ipad":
-            tileLight("06-light", adult: 263, above: "Fish", below: "Bee", marker: ("Fish", "Bee"), says: "From the fish up. The bee is out.")
-            tileFigure()
-            tilePassages()
-            tileMap()
-            tileWide()
         default:
-            guard goTab("Gallery") else { print("TILE duo: no gallery"); return }
-            tileGallery("02-gallery", "Pink Where It Should Be Dark")
+            tileMap()
+            tilePassages()
+            tileFigure()
         }
+    }
+
+    /// The marker first and the line after it, so that the answer in sight is the line's.
+    private func tileLightLineLast() {
+        guard openExperiment("Where the Light Begins") else { print("TILE 09: NOT OPENED"); return }
+        let first = webText("Adult")
+        guard first.waitForExistence(timeout: 10) else { print("TILE 09: no column"); return }
+        _ = settle(first, atY: 311, x: 0.45)
+        _ = settleFine(to: 311) { first.frame.minY }
+        let marker = app.webViews.sliders.matching(NSPredicate(format: "label BEGINSWITH[c] %@", "Marker for artificial minds")).firstMatch
+        let m = marker.frame
+        dragAt(x: m.maxX - 30, fromY: m.midY, toY: (webText("Fish").frame.midY + webText("Bee").frame.midY) / 2)
+        sleep(2)
+        _ = settleFine(to: 311) { first.frame.minY }
+        tapAt(x: webText("Fish").frame.midX, y: (webText("Crow").frame.midY + webText("Fish").frame.midY) / 2 + 3)
+        sleep(4)
+        print("TILE 09: the line says '\(lineAnswer())', the marker '\(marker.value as? String ?? "")'")
+        tile("09-light", first)
+        backToTabs()
     }
 
     private func tilePangram() {
@@ -2139,7 +2169,7 @@ final class StoreScreenshots: XCTestCase {
             if tapIf(run) { sleep(3) } else { print("TILE 06: no button \(p)") }
         }
         sleep(4)
-        tiles("06-pangram", title, at: barBottom + 24, [0, 12, -12])
+        tileWithBar("06-pangram", title, at: 128, near: 3)
         backToTabs()
     }
 
@@ -2147,7 +2177,7 @@ final class StoreScreenshots: XCTestCase {
         guard openEssay("How Attention Works") else { print("TILE 04: NOT OPENED"); return }
         closeContents()
         _ = libJump("Inside each layer")
-        tiles("04-figure", pageText("Layer 3, enlarged. Attention"), at: 432, [0, 12, 24, -12])
+        tileWithBar("04-figure", pageText("Layer 3, enlarged. Attention"), at: 426, near: 3)
         backToTabs()
     }
 
@@ -2158,7 +2188,7 @@ final class StoreScreenshots: XCTestCase {
         guard settle(pick, atY: 584, x: 0.1) else { print("TILE 07: no button"); return }
         pick.tap()
         sleep(2)
-        tiles("07-passages", pick, at: 584, [0, 10, -10])
+        tileWithBar("07-passages", pick, at: 581, near: 4)
         backToTabs()
     }
 
@@ -2166,7 +2196,7 @@ final class StoreScreenshots: XCTestCase {
         guard openEssay("Artificial Minds and the Law") else { print("TILE 10: NOT OPENED"); return }
         closeContents()
         _ = libJump("In the United States")
-        tiles("10-map", pageText("laws and bills on AI personhood"), at: barBottom + 24)
+        tileWithBar("10-map", pageText("laws and bills on AI personhood"), at: 104, near: 4)
         backToTabs()
     }
 
