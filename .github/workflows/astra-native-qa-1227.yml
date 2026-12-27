@@ -1,0 +1,800 @@
+# Isolated exploratory native UI walk; not a merge gate and not browser-manual verification.
+name: Astra native QA 1227
+on:
+  push:
+    branches: ['astra/ios-native-1227-a6']
+    paths: ['.github/workflows/astra-native-qa-1227.yml']
+permissions:
+  contents: read
+concurrency:
+  group: astra-native-qa-1227-a6
+  cancel-in-progress: false
+jobs:
+  walk:
+    name: Native walk / ${{ matrix.device }}
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 29
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        device: [max, duo]
+    env:
+      DEVICE: ${{ matrix.device }}
+      APP_SHA: d7e202b357313a8b37a3b161c9a9805bd2ed1f89
+      WALK_SHA: e591e290f4f3f1fafbb2d3753758a4301cc48584
+      SITE_SHA: ab86eee16c22bc9bf7bda709c423618e6df7e4e4
+      BUDGET: 24
+      DUET_WAIT: 0
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Fetch pinned public sources into a distinct workspace
+        timeout-minutes: 7
+        run: |
+          exec 2> /dev/null
+          case "$RUNNER_NAME" in am-mac|am-mac-2|am-mac-3) echo "A permitted Mac runner accepted the job";; *) echo "Unapproved runner"; exit 1;; esac
+          echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
+          mkdir "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$DEVICE"
+          cd "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$DEVICE"
+          git init -q .
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "$APP_SHA" && git checkout -q --detach FETCH_HEAD || { echo "App fetch failed"; exit 1; }
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "$WALK_SHA" && git checkout -q FETCH_HEAD -- .github/duet UITests/Duet || { echo "Walker fetch failed"; exit 1; }
+          echo "App $(git rev-parse --short HEAD); walker $WALK_SHA"
+          mkdir -p .duet/site duet-out .github/duet/rounds
+          (cd .duet/site && git init -q . && git fetch -q --depth 1 https://github.com/pundirp/artificialminds.git "$SITE_SHA" && git checkout -q --detach FETCH_HEAD) || { echo "Local public-site fixture fetch failed"; exit 1; }
+          printf 'devices: %s\n' "$DEVICE" > .github/duet/run.txt
+          cat > .github/duet/rounds/1.json <<'PLAN'
+          {
+            "max": [
+              {
+                "do": "launch",
+                "name": "fresh-launch",
+                "args": [],
+                "settle": 2.5,
+                "shot": false
+              },
+              {
+                "do": "tap",
+                "name": "dismiss-intro-if-present",
+                "wait": 1,
+                "settle": 1.2,
+                "id": "intro-close",
+                "shot": false
+              },
+              {
+                "do": "root",
+                "name": "return-to-tabs",
+                "shot": false,
+                "settle": 0.8
+              },
+              {
+                "do": "tap",
+                "name": "search-portrait",
+                "wait": 6,
+                "settle": 1.2,
+                "label": "Search",
+                "type": "button",
+                "shot": false,
+                "group": "search-portrait",
+                "need": true
+              },
+              {
+                "do": "tap",
+                "name": "search-entry-portrait",
+                "wait": 6,
+                "settle": 1.2,
+                "id": "search-field",
+                "shot": false,
+                "group": "search-portrait",
+                "need": true
+              },
+              {
+                "do": "type",
+                "name": "search-typed-portrait",
+                "text": "thermostat",
+                "settle": 2,
+                "group": "search-portrait"
+              },
+              {
+                "do": "tap",
+                "name": "search-result-portrait",
+                "wait": 6,
+                "settle": 2,
+                "id": "search-row",
+                "group": "search-portrait",
+                "need": true
+              },
+              {
+                "do": "wait",
+                "name": "reader-settled-portrait",
+                "seconds": 2,
+                "group": "search-portrait"
+              },
+              {
+                "do": "rotate",
+                "name": "reader-landscape",
+                "to": "left",
+                "settle": 2,
+                "group": "search-portrait"
+              },
+              {
+                "do": "home",
+                "name": "interrupt-reading",
+                "shot": false,
+                "group": "search-portrait"
+              },
+              {
+                "do": "front",
+                "name": "resume-landscape",
+                "settle": 2,
+                "group": "search-portrait"
+              },
+              {
+                "do": "rotate",
+                "name": "reader-portrait",
+                "to": "portrait",
+                "settle": 2,
+                "group": "search-portrait"
+              },
+              {
+                "do": "tap",
+                "name": "back-to-search",
+                "wait": 6,
+                "settle": 2,
+                "label": "Back",
+                "type": "button",
+                "group": "search-portrait"
+              },
+              {
+                "do": "root",
+                "name": "return-to-tabs",
+                "shot": false,
+                "settle": 0.8
+              },
+              {
+                "do": "tap",
+                "name": "experiments",
+                "wait": 6,
+                "settle": 1.2,
+                "label": "Experiments",
+                "type": "button",
+                "shot": false
+              },
+              {
+                "do": "tap",
+                "name": "e1-open",
+                "has": "The Mirror Search",
+                "type": "button",
+                "settle": 2,
+                "need": true,
+                "group": "e1",
+                "shot": true
+              },
+              {
+                "do": "tap",
+                "name": "e1-begun",
+                "label": "Begin",
+                "group": "e1",
+                "shot": true
+              },
+              {
+                "do": "tap",
+                "name": "e1-c0",
+                "label": "Continue",
+                "type": "button",
+                "shot": false,
+                "settle": 1.2,
+                "wait": 30,
+                "group": "e1"
+              },
+              {
+                "do": "tap",
+                "name": "e1-c1",
+                "label": "Continue",
+                "type": "button",
+                "shot": true,
+                "settle": 1.2,
+                "wait": 30,
+                "group": "e1"
+              },
+              {
+                "do": "tap",
+                "name": "e1-c2",
+                "label": "Continue",
+                "type": "button",
+                "shot": false,
+                "settle": 1.2,
+                "wait": 30,
+                "group": "e1"
+              },
+              {
+                "do": "tap",
+                "name": "e1-c3",
+                "label": "Continue",
+                "type": "button",
+                "shot": false,
+                "settle": 1.2,
+                "wait": 30,
+                "group": "e1"
+              },
+              {
+                "do": "tap",
+                "name": "e1-c4",
+                "label": "Continue",
+                "type": "button",
+                "shot": false,
+                "settle": 1.2,
+                "wait": 30,
+                "group": "e1"
+              },
+              {
+                "do": "tap",
+                "name": "e1-c5",
+                "label": "Continue",
+                "type": "button",
+                "shot": false,
+                "settle": 1.2,
+                "wait": 30,
+                "group": "e1"
+              },
+              {
+                "do": "tap",
+                "name": "e1-c6",
+                "label": "Continue",
+                "type": "button",
+                "shot": false,
+                "settle": 1.2,
+                "wait": 30,
+                "group": "e1"
+              },
+              {
+                "do": "tap",
+                "name": "e1-c7",
+                "label": "Continue",
+                "type": "button",
+                "shot": false,
+                "settle": 1.2,
+                "wait": 30,
+                "group": "e1"
+              },
+              {
+                "do": "tap",
+                "name": "e1-c8",
+                "label": "Continue",
+                "type": "button",
+                "shot": true,
+                "settle": 1.2,
+                "wait": 30,
+                "group": "e1"
+              },
+              {
+                "do": "tap",
+                "name": "e1-field",
+                "has": "One line",
+                "type": "field",
+                "wait": 8,
+                "settle": 1.5,
+                "group": "e1",
+                "shot": true
+              },
+              {
+                "do": "type",
+                "text": "a small hum behind the words",
+                "name": "e1-typed",
+                "settle": 1.3,
+                "group": "e1",
+                "shot": true
+              },
+              {
+                "do": "tap",
+                "name": "e1-filed",
+                "label": "File it",
+                "type": "button",
+                "settle": 2.5,
+                "group": "e1",
+                "shot": true
+              },
+              {
+                "do": "tap",
+                "name": "e1-no",
+                "label": "No",
+                "type": "button",
+                "wait": 6,
+                "settle": 3,
+                "group": "e1",
+                "shot": true
+              },
+              {
+                "do": "root",
+                "name": "return-to-tabs",
+                "shot": false,
+                "settle": 0.8
+              }
+            ],
+            "duo": [
+              {
+                "do": "launch",
+                "name": "fresh-launch",
+                "args": [],
+                "settle": 2.5,
+                "shot": false
+              },
+              {
+                "do": "tap",
+                "name": "dismiss-intro-if-present",
+                "wait": 1,
+                "settle": 1.2,
+                "id": "intro-close",
+                "shot": false
+              },
+              {
+                "do": "root",
+                "name": "return-to-tabs",
+                "shot": false,
+                "settle": 0.8
+              },
+              {
+                "do": "duo",
+                "name": "folded",
+                "degrees": 0,
+                "settle": 3,
+                "shot": false
+              },
+              {
+                "do": "tap",
+                "name": "search-folded",
+                "wait": 6,
+                "settle": 1.2,
+                "label": "Search",
+                "type": "button",
+                "shot": false,
+                "group": "search-folded",
+                "need": true
+              },
+              {
+                "do": "tap",
+                "name": "search-entry-folded",
+                "wait": 6,
+                "settle": 1.2,
+                "id": "search-field",
+                "shot": false,
+                "group": "search-folded",
+                "need": true
+              },
+              {
+                "do": "type",
+                "name": "search-typed-folded",
+                "text": "thermostat",
+                "settle": 2,
+                "group": "search-folded"
+              },
+              {
+                "do": "tap",
+                "name": "search-result-folded",
+                "wait": 6,
+                "settle": 2,
+                "id": "search-row",
+                "group": "search-folded",
+                "need": true
+              },
+              {
+                "do": "wait",
+                "name": "reader-settled-folded",
+                "seconds": 2,
+                "group": "search-folded"
+              },
+              {
+                "do": "duo",
+                "name": "unfold-reader",
+                "degrees": 180,
+                "settle": 3,
+                "group": "search-folded"
+              },
+              {
+                "do": "home",
+                "name": "interrupt-unfolded",
+                "shot": false,
+                "group": "search-folded"
+              },
+              {
+                "do": "front",
+                "name": "resume-unfolded",
+                "settle": 2,
+                "group": "search-folded"
+              },
+              {
+                "do": "root",
+                "name": "return-to-tabs",
+                "shot": false,
+                "settle": 0.8
+              },
+              {
+                "do": "tap",
+                "name": "search-unfolded",
+                "wait": 6,
+                "settle": 1.2,
+                "label": "Search",
+                "type": "button",
+                "shot": false,
+                "group": "search-unfolded",
+                "need": true
+              },
+              {
+                "do": "tap",
+                "name": "search-entry-unfolded",
+                "wait": 6,
+                "settle": 1.2,
+                "id": "search-field",
+                "shot": false,
+                "group": "search-unfolded",
+                "need": true
+              },
+              {
+                "do": "type",
+                "name": "search-typed-unfolded",
+                "text": "thermostat",
+                "settle": 2,
+                "group": "search-unfolded"
+              },
+              {
+                "do": "tap",
+                "name": "search-result-unfolded",
+                "wait": 6,
+                "settle": 2,
+                "id": "search-row",
+                "group": "search-unfolded",
+                "need": true
+              },
+              {
+                "do": "wait",
+                "name": "reader-settled-unfolded",
+                "seconds": 2,
+                "group": "search-unfolded"
+              },
+              {
+                "do": "root",
+                "name": "return-to-tabs",
+                "shot": false,
+                "settle": 0.8
+              },
+              {
+                "do": "tap",
+                "name": "experiments",
+                "wait": 6,
+                "settle": 1.2,
+                "label": "Experiments",
+                "type": "button",
+                "shot": false
+              },
+              {
+                "do": "tap",
+                "name": "e1-open",
+                "has": "The Mirror Search",
+                "type": "button",
+                "settle": 2,
+                "need": true,
+                "group": "e1",
+                "shot": true
+              },
+              {
+                "do": "tap",
+                "name": "e1-begun",
+                "label": "Begin",
+                "group": "e1",
+                "shot": true
+              },
+              {
+                "do": "tap",
+                "name": "e1-c0",
+                "label": "Continue",
+                "type": "button",
+                "shot": false,
+                "settle": 1.2,
+                "wait": 30,
+                "group": "e1"
+              },
+              {
+                "do": "tap",
+                "name": "e1-c1",
+                "label": "Continue",
+                "type": "button",
+                "shot": true,
+                "settle": 1.2,
+                "wait": 30,
+                "group": "e1"
+              },
+              {
+                "do": "tap",
+                "name": "e1-c2",
+                "label": "Continue",
+                "type": "button",
+                "shot": false,
+                "settle": 1.2,
+                "wait": 30,
+                "group": "e1"
+              },
+              {
+                "do": "tap",
+                "name": "e1-c3",
+                "label": "Continue",
+                "type": "button",
+                "shot": false,
+                "settle": 1.2,
+                "wait": 30,
+                "group": "e1"
+              },
+              {
+                "do": "tap",
+                "name": "e1-c4",
+                "label": "Continue",
+                "type": "button",
+                "shot": false,
+                "settle": 1.2,
+                "wait": 30,
+                "group": "e1"
+              },
+              {
+                "do": "tap",
+                "name": "e1-c5",
+                "label": "Continue",
+                "type": "button",
+                "shot": false,
+                "settle": 1.2,
+                "wait": 30,
+                "group": "e1"
+              },
+              {
+                "do": "tap",
+                "name": "e1-c6",
+                "label": "Continue",
+                "type": "button",
+                "shot": false,
+                "settle": 1.2,
+                "wait": 30,
+                "group": "e1"
+              },
+              {
+                "do": "tap",
+                "name": "e1-c7",
+                "label": "Continue",
+                "type": "button",
+                "shot": false,
+                "settle": 1.2,
+                "wait": 30,
+                "group": "e1"
+              },
+              {
+                "do": "tap",
+                "name": "e1-c8",
+                "label": "Continue",
+                "type": "button",
+                "shot": true,
+                "settle": 1.2,
+                "wait": 30,
+                "group": "e1"
+              },
+              {
+                "do": "tap",
+                "name": "e1-field",
+                "has": "One line",
+                "type": "field",
+                "wait": 8,
+                "settle": 1.5,
+                "group": "e1",
+                "shot": true
+              },
+              {
+                "do": "type",
+                "text": "a small hum behind the words",
+                "name": "e1-typed",
+                "settle": 1.3,
+                "group": "e1",
+                "shot": true
+              },
+              {
+                "do": "tap",
+                "name": "e1-filed",
+                "label": "File it",
+                "type": "button",
+                "settle": 2.5,
+                "group": "e1",
+                "shot": true
+              },
+              {
+                "do": "tap",
+                "name": "e1-no",
+                "label": "No",
+                "type": "button",
+                "wait": 6,
+                "settle": 3,
+                "group": "e1",
+                "shot": true
+              },
+              {
+                "do": "duo",
+                "name": "fold-experiment",
+                "degrees": 0,
+                "settle": 3,
+                "group": "e1"
+              },
+              {
+                "do": "root",
+                "name": "return-to-tabs",
+                "shot": false,
+                "settle": 0.8
+              }
+            ]
+          }
+          PLAN
+
+      - name: Xcode and runtimes
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          cd "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$DEVICE"
+          xcodebuild -version
+          python3 -I - <<'PY'
+          import json, subprocess
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", "runtimes"]))
+          print("DUET iOS runtimes:", ", ".join(r["name"] + " (" + r.get("buildversion", "") + ")" for r in d["runtimes"] if r.get("isAvailable") and r["name"].startswith("iOS")))
+          PY
+
+      - name: Generate the Xcode project (pinned XcodeGen into ./.tools)
+        timeout-minutes: 5
+        run: |
+          exec 2> /dev/null
+          cd "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$DEVICE"
+          BIN="$(sh tools/install-xcodegen.sh 2> /dev/null)"
+          rc=0
+          python3 -I -c 'p="project.yml"; s=open(p).read(); a="        TEST_TARGET_NAME: ArtificialMinds\n"; assert a in s; open(p,"w").write(s.replace(a, a + "        GENERATE_INFOPLIST_FILE: YES\n"))'   # the test bundle is signed too
+          "$BIN/xcodegen" generate --spec project.yml > .duet/xcodegen.log 2>&1 || rc=$?
+          tail -2 .duet/xcodegen.log | python3 -I -u .github/duet/scrub.py || true
+          python3 -I .github/duet/nolinks.py App/Resources/ArtificialMinds.entitlements
+          exit "$rc"
+
+      - name: Create this job's simulators (am-ci-<run id>- prefix)
+        timeout-minutes: 12
+        run: |
+          exec 2> /dev/null
+          cd "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$DEVICE"
+          for key in $(grep '^devices:' .github/duet/run.txt | cut -d' ' -f2-); do
+            read -r RT TYPE NAMED <<< "$(python3 -I - "$key" <<'PY'
+          import json, re, subprocess, sys
+          want = {"sea": "iPhone SE (3rd generation)", "seb": "iPhone SE (3rd generation)", "sec": "iPhone SE (3rd generation)", "proa": "iPhone 17 Pro", "prob": "iPhone 17 Pro", "se": "iPhone SE (3rd generation)", "pro": "iPhone 17 Pro", "max": "iPhone 17 Pro Max", "duo": "Duo", "mini": "iPad mini",
+                  "ipad": "iPad Pro 13-inch (M5)"}[sys.argv[1]]
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", "devicetypes"]))
+          r = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", "runtimes"]))
+          def fits(n): return want in n if want == "Duo" else n.startswith(want) if want in ("iPad mini", "iPad Pro 13-inch (M5)") else n == want
+          types = [t for t in d["devicetypes"] if fits(t["name"])][::-1]
+          rts = sorted([x for x in r["runtimes"] if x.get("isAvailable") and x["name"].startswith("iOS")],
+                       key=lambda x: [int(v) for v in re.findall(r"\d+", x["version"])], reverse=True)
+          for t in types:
+              for x in rts:
+                  if any(s.get("identifier") == t["identifier"] for s in x.get("supportedDeviceTypes", [])):
+                      print(x["identifier"], t["identifier"], (t["name"] + " on " + x["name"]).replace(" ", "_")); raise SystemExit
+          print("- - -")
+          PY
+          )"
+            if [ "$TYPE" = "-" ]; then echo "::error::No $key with a runtime on this Mac."; exit 1; fi
+            id="$(xcrun simctl create "am-ci-$GITHUB_RUN_ID-$key" "$TYPE" "$RT")"
+            echo "$key $id" >> .duet/sims.txt
+            mkdir -p ".duet/$key/in" ".duet/$key/out"
+            echo "Native QA simulator am-ci-$GITHUB_RUN_ID-$key: $NAMED"
+            nohup xcrun simctl boot "$id" > /dev/null 2>&1 < /dev/null &
+          done
+          if pgrep -x Simulator > /dev/null 2>&1; then echo "DUET the Simulator app is running"; else echo "DUET the Simulator app is not running: no hardware keyboard"; fi
+
+      - name: Build for testing
+        timeout-minutes: 14
+        run: |
+          exec 2> /dev/null
+          cd "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$DEVICE"
+          read -r _ FIRST < .duet/sims.txt
+          T0=$(date +%s); rc=0
+          SIGN="CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= CODE_SIGNING_REQUIRED=NO"
+          xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$FIRST" \
+            -derivedDataPath "$PWD/DerivedData" CURRENT_PROJECT_VERSION=99 $SIGN > .duet/build-raw.log 2>&1 || rc=$?
+          { grep -E "error:|\*\* (TEST )?BUILD" .duet/build-raw.log || true; } | head -40 | python3 -I -u .github/duet/scrub.py || true
+          rm -f .duet/build-raw.log
+          echo "DUET build rc=$rc, $(( $(date +%s) - T0 )) s"
+          mkdir -p .duet/apps; N=20
+          [ "$rc" = 0 ] && cp -R DerivedData/Build/Products/Debug-iphonesimulator/ArtificialMinds.app .duet/apps/this.app
+          for one in $(grep '^apps:' .github/duet/run.txt | cut -d' ' -f2-); do   # other builds of the app, to update from or to
+            TAG="${one%%=*}"; N=$((N + 1)); mkdir -p ".duet/src-$TAG"
+            ( cd ".duet/src-$TAG" && git init -q . && git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "${one#*=}" && git checkout -q FETCH_HEAD ) > /dev/null 2>&1 || { echo "DUET $TAG cannot be fetched"; exit 1; }
+            BIN="$(sh tools/install-xcodegen.sh 2> /dev/null)"; BIN="$(cd "$BIN" && pwd)"
+            ( cd ".duet/src-$TAG" && "$BIN/xcodegen" generate --spec project.yml && python3 -I "$OLDPWD/.github/duet/nolinks.py" App/Resources/ArtificialMinds.entitlements ) > /dev/null 2>&1
+            xcodebuild build -project ".duet/src-$TAG/ArtificialMinds.xcodeproj" -scheme ArtificialMinds -destination "id=$FIRST" \
+              -derivedDataPath "$PWD/.duet/dd-$TAG" CURRENT_PROJECT_VERSION=$N $SIGN > .duet/build-raw.log 2>&1
+            { grep -E "error:|\*\* BUILD" .duet/build-raw.log || true; } | head -12 | python3 -I -u .github/duet/scrub.py || true
+            cp -R ".duet/dd-$TAG/Build/Products/Debug-iphonesimulator/ArtificialMinds.app" ".duet/apps/$TAG.app" 2> /dev/null && echo "DUET build $TAG at $(git -C ".duet/src-$TAG" rev-parse --short HEAD), $(( $(date +%s) - T0 )) s" || { echo "DUET build $TAG failed"; rc=1; }
+            rm -rf ".duet/dd-$TAG"
+          done
+          codesign -d --entitlements - .duet/apps/this.app 2> /dev/null | grep -c 'group.org' | sed 's/^/DUET lines that name the shared folder: /' || true
+          xcrun --sdk macosx swiftc -O .github/duet/shift.swift -o .duet/shift > .duet/shift.log 2>&1 && echo "DUET measuring tool built" || { echo "DUET the measuring tool did not build"; grep error: .duet/shift.log | head -12 | python3 -I -u .github/duet/scrub.py; }
+          exit "$rc"
+
+      - name: Start the site copy and the walkers
+        timeout-minutes: 16
+        run: |
+          exec 2> /dev/null
+          cd "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$DEVICE"
+          while read -r key id; do
+            perl -e 'alarm shift; exec @ARGV' 260 xcrun simctl bootstatus "$id" -b > /dev/null 2>&1 < /dev/null || true
+            for dom in com.apple.Preferences com.apple.keyboard.preferences; do
+              perl -e 'alarm shift; exec @ARGV' 40 xcrun simctl spawn "$id" defaults write "$dom" DidShowContinuousPathIntroduction -bool true > /dev/null 2>&1 < /dev/null || true
+            done
+            perl -e 'alarm shift; exec @ARGV' 40 xcrun simctl status_bar "$id" override --time '9:41' --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 > /dev/null 2>&1 < /dev/null || true
+            echo "DUET $key has started, $(( $(date +%s) - JOB_T0 )) s into the job"
+          done < .duet/sims.txt
+          MIN=$(( (JOB_T0 + BUDGET * 60 - $(date +%s)) / 60 )); [ "$MIN" -ge 3 ] || { echo "No time left to walk"; exit 1; }
+          while read -r key id; do
+            W="$PWD/.duet/$key"; PORT=$(python3 -I -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1]); s.close()'); echo fast > "$W/net"
+            nohup python3 -I .github/duet/site.py "$PORT" "$PWD/.duet/site" "$W" > "$W/mirror.log" 2>&1 < /dev/null &
+            echo $! > "$W/mirror.pid"
+            sleep 1; kill -0 "$(cat "$W/mirror.pid")" 2> /dev/null || { echo "DUET the site copy did not start"; exit 1; }
+            nohup python3 -I .github/duet/hostd.py "$id" "$W" "$PORT" > /dev/null 2>&1 < /dev/null &
+            TEST_RUNNER_DUET_DIR="$W" TEST_RUNNER_DUET_KEY="$key" TEST_RUNNER_DUET_SITE_PORT=$PORT TEST_RUNNER_DUET_MINUTES="$MIN" \
+              nohup perl -e 'alarm shift; exec @ARGV' $(( MIN * 60 + 60 )) xcodebuild test-without-building \
+              -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$id" -derivedDataPath "$PWD/DerivedData" \
+              -resultBundlePath "$PWD/.duet/results/$key.xcresult" -only-testing:ArtificialMindsUITests/DuetWalkTests/testWalk \
+              > "$W/test-raw.log" 2>&1 < /dev/null &
+            echo $! > "$W/pid"
+            for i in $(seq 1 240); do [ -f "$W/READY" ] && break; sleep 1; done
+            if [ -f "$W/READY" ]; then echo "DUET $key ready"; else echo "DUET $key NOT ready"; { grep -E "error|Failed|failed" "$W/test-raw.log" || true; } | head -12 | python3 -I -u .github/duet/scrub.py; fi
+          done < .duet/sims.txt
+
+      - name: Round 1
+        timeout-minutes: 10
+        run: |
+          exec 2> /dev/null
+          cd "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$DEVICE"
+          bash .github/duet/round.sh 1
+
+      - name: Retain only scrubbed native walk evidence
+        if: always()
+        timeout-minutes: 1
+        run: |
+          exec 2> /dev/null
+          cd "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$DEVICE" || exit 0
+          OUT="duet-out/round-1/$DEVICE"
+          [ -d "$OUT" ] || exit 0
+          mkdir -p evidence
+          for f in "$OUT/"*.jpg; do
+            [ -f "$f" ] || continue
+            sips -Z 900 "$f" --out "evidence/$(basename "$f")" > /dev/null 2>&1
+          done
+          if [ -f "$OUT/log.txt" ]; then
+            python3 -I .github/duet/scrub.py "$OUT/log.txt" | sed -E 's/ \| XCTest: .*/ | XCTest issue (details withheld)/' > evidence/log.txt
+          fi
+          if [ -f "$OUT/DONE" ]; then echo complete > evidence/status.txt; else echo incomplete > evidence/status.txt; fi
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: astra-native-${{ matrix.device }}
+          path: astra-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.device }}/evidence/
+          retention-days: 3
+          if-no-files-found: ignore
+      - name: Stop the walkers and delete this job's simulators only
+        if: always()
+        timeout-minutes: 4
+        run: |
+          exec 2> /dev/null
+          cd "astra-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$DEVICE" || exit 0
+          [ -f .duet/sims.txt ] || { echo "DUET no simulator made"; exit 0; }
+          while read -r key id; do touch ".duet/$key/in/end" ".duet/$key/host.stop"; done < .duet/sims.txt
+          for i in $(seq 1 15); do
+            alive=0
+            while read -r key id; do kill -0 "$(cat ".duet/$key/pid" 2> /dev/null)" 2> /dev/null && alive=1; done < .duet/sims.txt
+            [ "$alive" = 0 ] && break; sleep 1
+          done
+          while read -r key id; do kill "$(cat ".duet/$key/pid" 2> /dev/null)" 2> /dev/null || true; done < .duet/sims.txt
+          while read -r key id; do kill "$(cat ".duet/$key/mirror.pid" 2> /dev/null)" 2> /dev/null || true; rm -rf ".duet/$key/private"; done < .duet/sims.txt
+          while read -r key id; do
+            [ -n "$id" ] || continue
+            xcrun simctl shutdown "$id" > /dev/null 2>&1 < /dev/null || true
+            if xcrun simctl delete "$id" > /dev/null 2>&1 < /dev/null; then echo "DUET deleted am-ci-$GITHUB_RUN_ID-$key"; else echo "DUET could not delete am-ci-$GITHUB_RUN_ID-$key"; fi
+          done < .duet/sims.txt
+
