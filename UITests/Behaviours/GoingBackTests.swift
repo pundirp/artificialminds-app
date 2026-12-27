@@ -79,8 +79,7 @@ final class GoingBackTests: FingerCase {
     /// them, on Home and over an article, and one tap on the arrow leads back to the results with their word.
     func testTheArrowGoesBackInASmallWindow() {
         launch()
-        makeTheWindowSmaller(to: CGSize(width: 500, height: 720))
-        defer { say("the arrow at \(arrowBack.exists ? arrowBack.frame : .null), the logo at \(app.readerLogo.exists ? app.readerLogo.frame : .null)") }
+        makeTheWindowSmall()
         /// The three buttons and their room, from the window's left edge.
         let taken: CGFloat = 60
         let name = atRest(app.buttons["bar-title"].firstMatch)
@@ -91,6 +90,7 @@ final class GoingBackTests: FingerCase {
         tap(found("search-row"), "the first result")
         articleShown("the article of the result")
         theArrowIsThere("in a small window")
+        say("in a window at \(window) the name on Home at \(name), the arrow at \(arrowBack.frame), the logo at \(app.readerLogo.frame)")
         XCTAssertGreaterThan(arrowBack.frame.minX, window.minX + taken, "the arrow stands beside the window's buttons")
         tap(arrowBack, "the arrow")
         until("one tap brings the results back") { isInReach(field) && found("search-row").exists }

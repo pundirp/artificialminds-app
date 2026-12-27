@@ -526,12 +526,14 @@ extension FingerCase {
         knownWindow = nil
     }
 
-    /// An iPad's reader makes the app's window smaller: a finger takes its lower right corner and draws it in. The size is
-    /// in points, and the system may keep the window a little larger.
-    func makeTheWindowSmaller(to size: CGSize, file: StaticString = #filePath, line: UInt = #line) {
+    /// An iPad's reader makes the app's window small: a finger takes its lower right corner and draws it in. The system chooses how
+    /// small, and where the window then stands. It keeps the size for the next start of the app, so the test hands the window back
+    /// at its end as it was, also when it fails.
+    func makeTheWindowSmall(file: StaticString = #filePath, line: UInt = #line) {
         knownWindow = nil
         let whole = window
-        move(from: CGPoint(x: whole.maxX - 12, y: whole.maxY - 12), to: CGPoint(x: whole.minX + size.width, y: whole.minY + size.height), rest: 0.1, hold: 0.4)
+        addTeardownBlock { [weak self] in self?.fillTheScreen(whole, file: file, line: line) }
+        move(from: CGPoint(x: whole.maxX - 12, y: whole.maxY - 12), to: CGPoint(x: whole.midX, y: whole.midY), rest: 0.1, hold: 0.4)
         until("the window is smaller than \(whole)", file: file, line: line) {
             knownWindow = nil
             return window.width < whole.width - 100 && window.height < whole.height - 100
@@ -539,5 +541,20 @@ extension FingerCase {
         sleep(1)
         knownWindow = nil
         say("the window was \(whole) and is \(window)")
+    }
+
+    /// The window's own green button: a tap on the three small buttons makes them large, and the last one fills the screen.
+    private func fillTheScreen(_ whole: CGRect, file: StaticString, line: UInt) {
+        if app.state != .runningForeground { app.activate() }
+        knownWindow = nil
+        guard window.width < whole.width - 1 else { return }
+        let w = window
+        tap(at: CGPoint(x: w.minX + 25, y: w.minY + 14))
+        sleep(1)
+        tap(at: CGPoint(x: w.minX + 103, y: w.minY + 28))
+        until("the window fills the screen again", file: file, line: line) {
+            knownWindow = nil
+            return window.width >= whole.width - 1
+        }
     }
 }
