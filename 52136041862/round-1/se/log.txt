@@ -1,0 +1,34 @@
+000 swap [swap-this] 9420 ms: removed: ok, installed this: ok | APP NOT IN FRONT (state 1)
+001 launch [se-open] 4074 ms: launched with []
+001 root [root] 134 ms: at the tabs after 0 taps
+001 tap [h] 2010 ms: tap 'Home' id= [25,588 96x54]
+001 drag [c-down-1] 1177 ms: dragged
+002 drag [c-down-2] 1214 ms: dragged
+003 tapxy [c-clock] 432 ms: tapped 0.13, 0.012
+003 terminate [q] 1014 ms: quit
+003 host [start] 315 ms: host start plain: ok 25640
+003 wait [w] 5002 ms: waited | APP NOT IN FRONT (state 1)
+004 shot [c-start] 0 ms: picture only
+004 tap [h] 1704 ms: tap 'Home' id= [25,588 96x54]
+004 drag [c-down2-1] 1135 ms: dragged
+005 drag [c-down2-2] 1203 ms: dragged
+006 tapxy [c-clock2] 451 ms: tapped 0.13, 0.012
+007 rotate [c-turn1] 45 ms: turned to left
+008 rotate [c-turn2] 46 ms: turned to portrait
+008 terminate [q] 1069 ms: quit
+008 host [start] 310 ms: host start plain: ok 25837
+008 wait [w] 5005 ms: waited | APP NOT IN FRONT (state 1)
+009 shot [c-turned-start] 0 ms: picture only
+009 drag [c-down3-1] 1098 ms: dragged
+010 drag [c-down3-2] 1107 ms: dragged
+010 terminate [q] 1193 ms: quit
+010 host [start] 314 ms: host start plain: ok 25943
+010 wait [w] 5004 ms: waited | APP NOT IN FRONT (state 1)
+011 shot [c-kept-start] 0 ms: picture only
+011 root [root] 130 ms: at the tabs after 0 taps
+011 tap [menu] 1664 ms: tap 'Menu' id= [327,22 44x44]
+011 until [menu-to-2a] 528 ms: in sight after 0 swipes: '2, Can Artificial Minds Feel? Search Me.' id=tile-2a [193,284 165x185]
+012 tap [feel-open] 1697 ms: tap '2, Can Artificial Minds Feel? Search Me.' id=tile-2a [193,284 165x185]
+    SPEAK ready
+012 dump-only [feel-l] 122 ms: picture only
+113 walk [feel] 222518 ms: end after 100 screens
