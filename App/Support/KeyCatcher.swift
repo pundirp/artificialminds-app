@@ -74,7 +74,9 @@ struct KeyCatcher: UIViewRepresentable {
         func reclaim() {
             guard let window, !isFirstResponder, !isHidden else { return }
             // Only on the screen at the top: never under a sheet, an alert, a share sheet or a menu presented over it.
-            guard let topView = Self.topScreen(of: window)?.view, isDescendant(of: topView) else { return }
+            var top = window.rootViewController
+            while let p = top?.presentedViewController, !p.isBeingDismissed { top = p }
+            guard let topView = top?.view, isDescendant(of: topView) else { return }
             // Only from nothing, or from a plain view or controller of this same screen (a button's tap, the hosting
             // view): never from a text being edited, nor from a menu or anything else outside this screen.
             if let r = UIResponder.am_current, !(r is UIWindow || r is UIApplication) {
@@ -145,7 +147,9 @@ struct KeyCatcher: UIViewRepresentable {
                     // Still the same state: the page still holds the keys, and this screen is still the top one.
                     guard let window = self.window, !self.isFirstResponder, !self.isHidden,
                           let now = UIResponder.am_current, Self.webView(holding: now) === web else { return }
-                    guard let topView = Self.topScreen(of: window)?.view, self.isDescendant(of: topView) else { return }
+                    var top = window.rootViewController
+                    while let p = top?.presentedViewController, !p.isBeingDismissed { top = p }
+                    guard let topView = top?.view, self.isDescendant(of: topView) else { return }
                     #if DEBUG
                     KeyView.report?("keys taken back from the page (nothing edited there)")
                     #endif
@@ -153,51 +157,6 @@ struct KeyCatcher: UIViewRepresentable {
                 }
             }
         }
-
-        // MARK: One Escape closes one thing
-        //
-        // A sheet or the share panel leaves the keys with the view that had them, in the screen under it. That screen took
-        // Escape for its own and left, and the panel went with it (Duet's walk 8, 27 December 2026). So every way that Escape
-        // comes in asks here first.
-
-        /// The screen on top. One that is leaving does not count.
-        private static func topScreen(of window: UIWindow) -> UIViewController? {
-            var top = window.rootViewController
-            while let p = top?.presentedViewController, !p.isBeingDismissed { top = p }
-            return top
-        }
-
-        private static func holder(in view: UIView) -> KeyView? {
-            if let v = view as? KeyView { return v }
-            for v in view.subviews { if let found = holder(in: v) { return found } }
-            return nil
-        }
-
-        private static var handedOver: CFTimeInterval = 0
-
-        /// Escape came to `view`. When another screen stands over it, that one closes, and the answer is true: the key is used.
-        static func closesWhatStandsOver(_ view: UIView) -> Bool {
-            guard let window = view.window, let top = topScreen(of: window), let topView = top.viewIfLoaded else { return false }
-            // One press can come by two ways, as to the reader.
-            if view.isDescendant(of: topView) { return CACurrentMediaTime() - handedOver < 0.4 }
-            handedOver = CACurrentMediaTime()
-            #if DEBUG
-            report?("key escape is for the screen on top")
-            #endif
-            if let catcher = holder(in: topView) { catcher.escape?() }
-            else if !(top is UIAlertController) { top.dismiss(animated: true) }      // the system's own: its share sheet, a menu
-            return true
-        }
-
-        /// Escape that came to no view: the screen on top has it.
-        static func escapeOnTop() {
-            let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
-            guard let scene = scenes.first(where: { $0.activationState == .foregroundActive }) ?? scenes.first,
-                  let window = scene.keyWindow ?? scene.windows.first, let view = topScreen(of: window)?.viewIfLoaded else { return }
-            holder(in: view)?.closeOne()
-        }
-
-        private func closeOne() { if !Self.closesWhatStandsOver(self) { escape?() } }
 
         // MARK: Keys that arrive as presses
         //
@@ -208,7 +167,6 @@ struct KeyCatcher: UIViewRepresentable {
 
         override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
             var handled = false
-            let close: (() -> Void)? = escape == nil ? nil : { [weak self] in self?.closeOne() }
             for press in presses {
                 guard let key = press.key else { continue }
                 #if DEBUG
@@ -218,11 +176,11 @@ struct KeyCatcher: UIViewRepresentable {
                 let action: (() -> Void)?
                 let mods = key.modifierFlags.intersection([.command, .alternate, .control])
                 switch key.keyCode {
-                case .keyboardEscape: kind = "escape"; action = close
+                case .keyboardEscape: kind = "escape"; action = escape
                 case .keyboardLeftArrow: kind = "left"; action = left
                 case .keyboardRightArrow: kind = "right"; action = right
                 // Command-[ is the reader's other Back (its key command, matched only for real keys).
-                case .keyboardOpenBracket where mods == .command && page != nil: kind = "escape"; action = close
+                case .keyboardOpenBracket where mods == .command && page != nil: kind = "escape"; action = escape
                 default: kind = nil; action = nil
                 }
                 if let kind, let action, mods.isEmpty || key.keyCode == .keyboardOpenBracket {
@@ -290,7 +248,7 @@ struct KeyCatcher: UIViewRepresentable {
             #if DEBUG
             KeyView.report?("key escape handled by its key command")
             #endif
-            closeOne()
+            escape?()
         }
         @objc private func onLeft() { fired("left"); left?() }
         @objc private func onRight() {
@@ -304,13 +262,6 @@ struct KeyCatcher: UIViewRepresentable {
         @objc private func onPageUp() { page?(false) }
         @objc private func onLineDown() { line?(true) }
         @objc private func onLineUp() { line?(false) }
-    }
-}
-
-extension View {
-    /// Escape closes this sheet or panel, and nothing under it.
-    func closesOnEscape(_ close: @escaping () -> Void) -> some View {
-        background { KeyCatcher(escape: close).frame(width: 1, height: 1).accessibilityHidden(true) }
     }
 }
 

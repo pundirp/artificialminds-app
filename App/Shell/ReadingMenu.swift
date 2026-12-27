@@ -251,7 +251,6 @@ private struct ReadingMenu: View {
                 .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
                 .id("\(map) \(filter)")
         }.onSheetGrid().background(Theme.paper).roomForKeyboard().buttonStyle(.plain)
-            .closesOnEscape { dismiss() }
             .task {
                 guard searching else { return }
                 try? await Task.sleep(for: .milliseconds(350))        // as Search: once the sheet is up
