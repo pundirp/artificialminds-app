@@ -113,11 +113,12 @@ final class SheetsTests: FingerCase {
         XCTAssertEqual(searchField.height, menu.lead.height, accuracy: 0.6, "the two fields are as high")
         // On a phone all sheets but Share are as high, so their headers stand at one height.
         if !isPad { for s in [contents, search, settings] { XCTAssertEqual(s.close.midY, menu.close.midY, accuracy: 1, "\(s.name): its header stands as high as the Menu's") } }
-        guard isPad else { return }
-        closeSearch()
-        for way in [UIDeviceOrientation.landscapeLeft, .portrait] {
-            turn(way)
-            settingsIsWhole(way == .portrait ? "upright again" : "on its side")
+        if isPad {
+            closeSearch()
+            for way in [UIDeviceOrientation.landscapeLeft, .portrait] {
+                turn(way)
+                settingsIsWhole(way == .portrait ? "upright again" : "on its side")
+            }
         }
     }
 
