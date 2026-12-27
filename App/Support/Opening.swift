@@ -117,7 +117,7 @@ struct OpeningOverlay: View {
         if Opening.shared.plays {
             OpeningPicture()
                 .dynamicTypeSize(...DynamicTypeSize.xxxLarge)        // as the bar's name
-                .background(InputWatch(keys: !TestSwitch.old("K3") && !TestSwitch.old("K2") && !TestSwitch.old("K6") && !Opening.shared.lifts))
+                .background(InputWatch(keys: !TestSwitch.old("K3") && !TestSwitch.old("K7") && !TestSwitch.old("K2") && !TestSwitch.old("K6") && !Opening.shared.lifts))
                 .background { if (TestSwitch.old("K2") || TestSwitch.old("K6")) && !Opening.shared.lifts { InputWatch(keys: true) } }
                 .allowsHitTesting(false).accessibilityHidden(true)
                 .onAppear { Opening.shared.start() }
@@ -145,7 +145,7 @@ private struct OpeningPicture: View {
                                                home: .init(x: r.logo.midX, y: r.logo.midY, width: r.logo.width)), r.part)
             } ?? first
             let veil = LogoOpening.veil(at: ms, height: window.height, name: name), clear = LogoOpening.clear(at: ms)
-            let home = pad ? window : real?.home ?? window, logo = real?.logo ?? .zero
+            let home = pad && !(TestSwitch.old("K7") && opening.lifts) ? window : real?.home ?? window, logo = real?.logo ?? .zero
             let _ = OpeningRecord.shared.drew(CGRect(x: name.x - name.width / 2, y: name.y - name.width * 138 / 2203,
                                                      width: name.width, height: name.width * 276 / 2203))
             ZStack(alignment: .topLeading) {

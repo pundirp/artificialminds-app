@@ -35,6 +35,7 @@ final class OpeningTests: FingerCase {
     }
 
     private func trial(_ way: String) {
+        if app.state != .runningForeground { launch() }
         turn(.landscapeLeft)
         launch(.fresh, Self.slowly + ["-uiTestingOld", way])
         sleep(8)
@@ -46,7 +47,7 @@ final class OpeningTests: FingerCase {
     }
 
     func testItPlaysOnceOnAColdLaunchToHomeAndNotOtherwise() {
-        if isPad { for way in ["K1", "K2", "K3"] { trial(way) }; return }
+        if isPad { for way in ["K2", "K3", "K4"] { trial(way) }; return }
         // A cold launch to Home: once, to its end, with the name where the bar has it and nothing left over Home.
         launch(.keeping, Self.asked)
         until("the opening is over", within: 12) { any("app-trace-opening").label.contains("ended done") && any("app-trace-opening").label.contains("stands no") }
@@ -128,7 +129,7 @@ final class OpeningTests: FingerCase {
     }
 
     func testWhateverTheReaderDoesEndsItAtOnce() throws {
-        if isPad { for way in ["K4", "K5", "K6"] { trial(way) }; return }
+        if isPad { for way in ["K5", "K6", "K7"] { trial(way) }; return }
         ToolWaits.off()                      // else the tool waits for the slow opening to end before it taps, which a reader does not
         launch()
         let still = latest("with no opening")
