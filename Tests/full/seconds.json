@@ -488,79 +488,58 @@
 "VisitCountTests/testOnePageIsOneCount": {
 "se": 72
 },
-"TryAppendixTests/testReadDown": {
-"se": 200,
-"ipad": 200,
-"duo": 200
-},
 "TryAppendixTests/testOneAfterAnother": {
-"se": 115,
-"ipad": 115,
-"duo": 115
+"se": 190,
+"ipad": 190,
+"duo": 190,
+"mini": 190
 },
 "TryAppendixTests/testTurned": {
-"se": 115,
-"ipad": 115,
-"duo": 115
-},
-"TryAppendixTests/testByContents": {
-"se": 115,
-"ipad": 115,
-"duo": 115
+"se": 170,
+"ipad": 170,
+"duo": 170,
+"mini": 170
 },
 "TryAppendixTests/testBySearch": {
-"se": 115,
-"ipad": 115,
-"duo": 115
+"se": 190,
+"ipad": 190,
+"duo": 190,
+"mini": 190
 },
-"TryAppendixTests/testByALink": {
-"se": 115,
-"ipad": 115,
-"duo": 115
+"TryAppendixTests/testFromPartToPart": {
+"se": 130,
+"ipad": 130,
+"duo": 130,
+"mini": 130
+},
+"TryAppendixTests/testReadDown": {
+"se": 160,
+"ipad": 160,
+"duo": 160,
+"mini": 160
 },
 "TryAppendixTests/testQuitInside": {
-"se": 90,
-"ipad": 90,
-"duo": 90
-},
-"TryAppendixTests/testLetters": {
-"se": 115,
-"ipad": 115,
-"duo": 115
-},
-"TryAppendixTests/testWideTable": {
-"se": 115,
-"ipad": 115,
-"duo": 115
+"se": 130,
+"ipad": 130,
+"duo": 130,
+"mini": 130
 },
 "TryAppendixTests/testTableSideways": {
-"se": 70,
-"ipad": 70,
-"duo": 70
-},
-"TryAppendixTests/testTheEnd": {
-"se": 115,
-"ipad": 115,
-"duo": 115
-},
-"TryAppendixTests/testNumbers": {
-"se": 115,
-"ipad": 115,
-"duo": 115
+"se": 130,
+"ipad": 130,
+"duo": 130,
+"mini": 130
 },
 "TryAppendixTests/testWidths": {
-"se": 240,
-"ipad": 240,
-"duo": 240
+"se": 130,
+"ipad": 130,
+"duo": 130,
+"mini": 130
 },
 "TryAppendixTests/testSmallWindow": {
-"se": 115,
-"ipad": 115,
-"duo": 115
-},
-"TryAppendixTests/testOther": {
-"se": 150,
-"ipad": 150,
-"duo": 150
+"se": 130,
+"ipad": 130,
+"duo": 130,
+"mini": 130
 }
 }
