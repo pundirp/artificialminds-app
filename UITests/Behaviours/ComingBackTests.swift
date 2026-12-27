@@ -52,7 +52,7 @@ final class ComingBackTests: FingerCase {
         if isPad { turn(.landscapeLeft) }
         let x = any("band-3").frame.midX
         act("a finger") { drag(-0.6 * readable.height, x: x) }
-        act("a tap on the clock") { tapTheClock(itself: isPad) }
+        act("a tap on the clock") { tapWhere(CGRect(x: x - 50, y: window.minY, width: 100, height: 16)) }
         act("a turn there") { turn(isPad ? .portrait : .landscapeLeft) }
         act("a turn back") { turn(isPad ? .landscapeLeft : .portrait) }
         act("a finger again") { drag(-0.6 * readable.height, x: x); drag(0.3 * readable.height, x: x) }
@@ -63,21 +63,13 @@ final class ComingBackTests: FingerCase {
             act("a trackpad") { scrollByTrackpad(-200, in: any("band-3").frame.union(any("band-5").frame)) }
         }
         act("the Home tab") { tap(tab("Home"), "the Home tab") }
-        for (name, prefix) in [("Latest", "latest-"), ("Gallery", "gallery-"), ("Experiments", "experiment-")] {
-            goTo(name)
-            usleep(900_000)
-            let top = inSight(prefix)
-            drag(-0.7 * readable.height)
-            settledLook(readable)
-            let low = inSight(prefix)
-            act("\(name), the clock") { tapTheClock() }
-            let after = inSight(prefix)
-            quitAndComeBack()
-            until("the \(name) tab is back", within: Self.patienceAtStart) { tab(name).exists && tab(name).isSelected }
-            sleep(2)
-            let back = inSight(prefix)
-            say("DIAG \(name): the clock went to the top: \(after == top), low differed \(low != top), the next start stands at the top \(back == top), low \(back == low)")
-        }
+        // Is a glide with no finger kept at the next start?
+        drag(-0.6 * readable.height, x: x)
+        act("a jump up with no finger") { tap(any("diag-up"), "up") }
+        let low = inSight("band-")
+        quitAndComeBack()
+        sleep(3)
+        say("DIAG the next start after the jump: \(inSight("band-").sorted()), it was \(low.sorted())")
     }
 
     /// After a quit the screen that was open comes back: the picture last tapped, also when another was passed after it, and About. One that was

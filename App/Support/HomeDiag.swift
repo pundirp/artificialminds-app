@@ -33,8 +33,10 @@ import UIKit
     static func voiceOver(_ way: UIAccessibilityScrollDirection) {
         guard let s = lists.first else { return add("no list") }
         add("voiceover scroll asked \(flags)")
-        let did = s.accessibilityScroll(way)
-        add("voiceover scroll answered \(did) \(flags)")
+        // Up: at once, as a jump. Down: with UIKit's own animation. Neither has a finger.
+        let y = s.contentOffset.y + (way == .up ? -200 : 260)
+        s.setContentOffset(CGPoint(x: s.contentOffset.x, y: max(-s.adjustedContentInset.top, y)), animated: way == .down)
+        add("moved with no finger \(flags)")
     }
 }
 
