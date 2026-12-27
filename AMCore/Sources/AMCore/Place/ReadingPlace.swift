@@ -262,7 +262,7 @@ public struct PlaceBook: Codable, Sendable, Equatable {
             places[v.url] = nil
             if read?[v.url] == nil { openedURL = v.url }
             putBack = true
-        } else if atLine || !covered, places[v.url]?.inBack == true {
+        } else if atLine, places[v.url]?.inBack == true {
             // The one place of this essay is a line in its sources or appendix: a search result looked at before the
             // essay was ever opened. Chosen from the Menu later, the essay opened at source 68 of 123, with no title
             // (second walk, 1). It has no place, and opens at its start.
@@ -320,9 +320,7 @@ public struct PlaceBook: Codable, Sendable, Equatable {
     private mutating func note(_ place: ReadingPlace) {
         guard var v = visit else { return }
         if place.inBack {
-            // A page that says where its text ends has said so on the way down. What it calls the back then can be a look:
-            // Sources by Contents from the last chapter lay within a tenth of the page, and finished the essay.
-            if place.atEnd == nil, let from = v.inText ?? v.before?.progress, place.progress >= from, place.progress - from < 0.1 {
+            if let from = v.inText ?? v.before?.progress, place.progress >= from, place.progress - from < 0.1 {
                 v.finished = true
                 v.end = v.end ?? from
             }
