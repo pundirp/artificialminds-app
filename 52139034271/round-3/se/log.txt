@@ -1,0 +1,7 @@
+001 launch [se-w2] 4423 ms: launched with []
+001 root [root] 3534 ms: at the tabs after 1 taps
+001 tap [menu] 1586 ms: tap 'Menu' id= [327,22 44x44]
+001 tap [menu-all] 1734 ms: tapped after a scroll by the test: 'Load more' id=menu-more [120,666 135x44]
+001 until [menu-to-9] 4560 ms: in sight after 3 swipes: '11, Folding a Protein, Folding a Shirt' id=tile-9 [16,418 165x185]
+002 tap [folding-open] 1763 ms: tap '11, Folding a Protein, Folding a Shirt' id=tile-9 [16,423 165x185]
+102 walk [folding] 334924 ms: end after 99 screens
