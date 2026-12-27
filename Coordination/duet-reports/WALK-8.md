@@ -60,12 +60,12 @@ I looked at each screen from the top to the end. "Right" is about the drawings, 
 |---|---|---|---|
 | Can Artificial Minds Feel? Search Me. | right | right | right |
 | Artificial Minds and the Law | right, two small remarks | right | right, one small remark |
-| Who Learns Faster, a Toddler or a Chatbot? | right | to come | to come |
-| A Likely Story | right, one small remark | to come | to come |
-| A Talking Machine of Your Own | right, one small remark | to come | to come |
-| Who Killed Aldous Finch? | right | to come | to come |
+| Who Learns Faster, a Toddler or a Chatbot? | right | to come | right |
+| A Likely Story | right, one small remark | right | to come |
+| A Talking Machine of Your Own | right, one small remark | right, one small remark | to come |
+| Who Killed Aldous Finch? | right | to come | right, two small remarks |
 | How Attention Works in a Transformer | right, but see remark 1 | to come | to come |
-| The AI-Future Canon | right, one small remark | to come | to come |
+| The AI-Future Canon | right, one small remark | to come | right |
 | Your Order Is on the Truck | right, one small remark | to come | right |
 | Folding a Protein, Folding a Shirt | right | to come | to come |
 | Same Camera, New Lens | right | to come | right |
@@ -79,7 +79,7 @@ All of these are the website's, all are small, and all can wait.
 1. **How Attention Works in a Transformer, Figures 7, 8, 10 and 11.** The red letters Q, K and V and the letter d stand higher than the words beside them. In Figure 11 "4d matches" therefore looks like "4 to the power d". [Figure 7](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139404493/round-3/se/025-attention-022.jpg), [Figure 10](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139404493/round-3/se/028-attention-025.jpg), [Figure 11](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139404493/round-3/se/031-attention-028.jpg). In the page each of these labels asks for "dominant-baseline: central" and holds a letter in another font, and WebKit, the engine of Safari and of the app, lifts that letter.
 2. **Artificial Minds and the Law, "Chatbot laws in eleven states".** In two rows the second entry of the right column stands at the left, under "Minors": New York's and California's. [New York](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52136041862/round-2/se/048-law-045.jpg), [California](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52136041862/round-2/se/050-law-047.jpg).
 3. **A Likely Story, the opening drawing.** A few black specks stand in a line under the two hands. The white fade over the drawing ends a hair above the drawing's lower edge. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139404493/round-1/se/003-likely-000.jpg).
-4. **A Talking Machine of Your Own, Figure 1.** The dotted cut between "startling" and "ly" stands above the words. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139404493/round-2/se/008-talking-005.jpg).
+4. **A Talking Machine of Your Own, Figure 1.** The dotted cut between "startling" and "ly" stands above the words. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139404493/round-2/se/008-talking-005.jpg). On iPad mini the red end mark of the essay stands out in the right margin. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52144130491/round-2/mini/070-talking-031.jpg).
 5. **Your Order Is on the Truck, the opening paragraph.** The supplier's name does not break, so the line before it holds "email to" alone. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139034271/round-2/se/004-truck-001.jpg). In chapter 5 the note number 71 stands alone at the start of a line. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139034271/round-2/se/081-truck-078.jpg).
 6. **Same Camera, New Lens, "The three books".** The last sentence of the Webster entry has no full stop. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139404493/round-1/se/108-camera-038.jpg).
 7. **Words made for a browser.** The Canon has "Click any book for its full story": [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139034271/round-1/se/013-canon-001.jpg). In "Can Artificial Minds Feel?" each experiment "runs in the browser", and in the app it opens in the app: [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52144130491/round-1/mini/012-feel-009.jpg).
@@ -90,3 +90,5 @@ All of these are the website's, all are small, and all can wait.
 No table, figure or caption is cut at the side in the pages read so far, and no box is wider than the screen. What I saw is small and is the website's:
 
 1. **Artificial Minds and the Law, the key under the map.** The letters ID, UT, CA, OH, MO and WI stand on the lower edge of their small boxes. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52144130491/round-1/sea/100-law-xl-014.jpg).
+2. **Who Killed Aldous Finch?, the footman's note.** The safety pin touches the word "at" in the first line. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52144130491/round-2/seb/144-finch-xl-025.jpg).
+3. **Who Killed Aldous Finch?, Figure 7.** The line under the chairs asks the reader to drag the row "to see every chair", and all eleven chairs already stand on the screen. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52144130491/round-2/seb/150-finch-xl-031.jpg).
