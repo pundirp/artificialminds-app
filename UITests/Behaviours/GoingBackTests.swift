@@ -92,6 +92,7 @@ final class GoingBackTests: FingerCase {
         theArrowIsThere("in a small window")
         say("in a window at \(window) the name on Home at \(name), the arrow at \(arrowBack.frame), the logo at \(app.readerLogo.frame)")
         XCTAssertGreaterThan(arrowBack.frame.minX, window.minX + taken, "the arrow stands beside the window's buttons")
+        XCTFail("scratch: a picture of the bar")
         tap(arrowBack, "the arrow")
         until("one tap brings the results back") { isInReach(field) && found("search-row").exists }
         XCTAssertEqual(field.value as? String, "memory", "with their word")
