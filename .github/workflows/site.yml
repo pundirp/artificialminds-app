@@ -1,7 +1,10 @@
 # The website, tested whole against a copy, never against the live site. What is tested: Tests/tree/site/.
 #
-#   look:     once an hour, asks whether the public website has a new commit. A commit that changed the visitor numbers alone
-#             (stats/data.json) is none, and the run ends here
+# Each publish starts it: the website's repository calls this file with publish: true (its .github/workflows/test.yml), and the run,
+# its caches and its issue stand there. The timer here is a second look, since GitHub starts it now and then alone.
+#
+#   look:     asks whether the website has a new commit. A commit that changed the visitor numbers alone (stats/data.json) is none,
+#             and the run ends here
 #   browser:  five machines share the visits. What is other for a reader is told against the last commit that passed
 #   site:     joins the results and keeps the one issue: opened when a commit fails, brought up to date while it lasts, closed by a pass
 #
@@ -25,6 +28,17 @@ on:
         description: 'yes: only the planted faults, each in a copy of the site. For a change of the tests'
         default: ''
 
+  workflow_call:
+    inputs:
+      publish:
+        description: 'true: the website was published, and the run is remembered for the next one'
+        type: boolean
+        default: false
+      commit:
+        description: 'The commit of the website that was published'
+        type: string
+        default: ''
+
 permissions:
   contents: read
 
@@ -38,6 +52,7 @@ defaults:
 
 env:
   SITE: https://github.com/pundirp/artificialminds.git
+  TESTS: ${{ github.repository == 'pundirp/artificialminds-app' && github.sha || 'main' }}
 
 jobs:
   look:
@@ -51,8 +66,9 @@ jobs:
       go: ${{ steps.look.outputs.go }}
     steps:
       - uses: actions/checkout@v7
+        with: { repository: pundirp/artificialminds-app, ref: '${{ env.TESTS }}' }
       - name: What is known from the last run
-        if: ${{ github.event_name != 'push' }}
+        if: ${{ github.event_name != 'push' || inputs.publish }}
         uses: actions/cache/restore@v5
         with:
           path: state.json
@@ -62,13 +78,13 @@ jobs:
         id: look
         env:
           COMMIT: ${{ inputs.commit }}
-          ALWAYS: ${{ github.event_name != 'schedule' && '--always' || '' }}
+          ALWAYS: ${{ github.event_name != 'schedule' && !inputs.publish && '--always' || '' }}
           NOW: ${{ hashFiles('Tests/site/**', 'Tests/pages/lib/**', 'Tests/pages/package-lock.json') }}
         run: |
           python3 Tests/site/test_own.py
           python3 Tests/site/test.py tree
           git clone -q --filter=blob:none --no-checkout "$SITE" clone
-          if [ "$GITHUB_EVENT_NAME" = push ]; then COMMIT=$(tr -d '[:space:]' < Tests/site/pinned.txt); fi
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ -z "$COMMIT" ]; then COMMIT=$(tr -d '[:space:]' < Tests/site/pinned.txt); fi
           python3 Tests/site/test.py look --repo clone --state state.json --commit "$COMMIT" --tests "$NOW" $ALWAYS >> "$GITHUB_OUTPUT"
 
   browser:
@@ -88,6 +104,7 @@ jobs:
           - { browser: firefox, engines: 'files,firefox', part: 1/1 }
     steps:
       - uses: actions/checkout@v7
+        with: { repository: pundirp/artificialminds-app, ref: '${{ env.TESTS }}' }
       - name: The website as published, and as it was
         env:
           COMMIT: ${{ needs.look.outputs.commit }}
@@ -98,7 +115,7 @@ jobs:
             git init -q "$1"; git -C "$1" fetch -q --depth 1 "$SITE" "$2"; git -C "$1" checkout -q FETCH_HEAD
           done
       - name: The walks that are finished already
-        if: ${{ github.event_name != 'push' }}
+        if: ${{ github.event_name != 'push' || inputs.publish }}
         uses: actions/cache/restore@v5
         with:
           path: site-walks
@@ -154,6 +171,7 @@ jobs:
         part: [1/10, 2/10, 3/10, 4/10, 5/10, 6/10, 7/10, 8/10, 9/10, 10/10]
     steps:
       - uses: actions/checkout@v7
+        with: { repository: pundirp/artificialminds-app, ref: '${{ env.TESTS }}' }
       - run: |
           git init -q site-copy; git -C site-copy fetch -q --depth 1 "$SITE" "$(tr -d '[:space:]' < Tests/site/pinned.txt)"; git -C site-copy checkout -q FETCH_HEAD
           python3 Tests/pages/install.py
@@ -171,6 +189,7 @@ jobs:
       issues: write
     steps:
       - uses: actions/checkout@v7
+        with: { repository: pundirp/artificialminds-app, ref: '${{ env.TESTS }}' }
       - uses: actions/download-artifact@v7
         with:
           pattern: site-*
@@ -187,26 +206,26 @@ jobs:
         run: python3 Tests/site/test.py join parts --state state.json --commit "$COMMIT" --tests "$NOW"
       # A push of the tests, and a commit that was typed by hand, leave nothing behind for the hourly run.
       - name: What the next run needs to know
-        if: ${{ !cancelled() && github.event_name != 'push' && !inputs.commit }}
+        if: ${{ !cancelled() && (inputs.publish || (github.event_name != 'push' && !inputs.commit)) }}
         run: |
           cp artifacts/test-results/site/state.json state.json
           mkdir -p site-walks; find parts -path '*/walks/*.json' -exec cp {} site-walks/ \;
       - uses: actions/cache/save@v5
-        if: ${{ !cancelled() && github.event_name != 'push' && !inputs.commit }}
+        if: ${{ !cancelled() && (inputs.publish || (github.event_name != 'push' && !inputs.commit)) }}
         with:
           path: state.json
           key: site-state-${{ github.run_id }}
       - uses: actions/cache/save@v5
-        if: ${{ !cancelled() && github.event_name != 'push' && !inputs.commit }}
+        if: ${{ !cancelled() && (inputs.publish || (github.event_name != 'push' && !inputs.commit)) }}
         with:
           path: site-walks
           key: site-walks-${{ github.run_id }}
       - name: Open the one issue, bring it up to date, or close it
-        if: ${{ !cancelled() && github.event_name != 'push' && !inputs.commit && github.ref_name == github.event.repository.default_branch }}
+        if: ${{ !cancelled() && (inputs.publish || (github.event_name != 'push' && !inputs.commit)) && github.ref_name == github.event.repository.default_branch }}
         env:
           GH_TOKEN: ${{ github.token }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: python3 Tests/site/issue.py state.json artifacts/test-results/site/issue.md --run "$RUN"
+        run: python3 Tests/site/issue.py state.json artifacts/test-results/site/issue.md --run "$RUN" ${{ inputs.publish && '--now' || '' }}
       - uses: actions/upload-artifact@v7
         if: always()
         with:

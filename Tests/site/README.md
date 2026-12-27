@@ -34,13 +34,14 @@ takes about ten minutes.
 
 It runs every check of the files (seconds), and opens only the pages that are other than on the published site, whatever made them so: the
 page's own file, a style, a script, a picture. When a script changed the menu on every page, each page is looked at, and one is walked. The
-hourly run has the rest: Firefox, the other window sizes, scripts off, the keyboard, the search, the moving drawings.
+run after a publish has the rest: Firefox, the other window sizes, scripts off, the keyboard, the search, the moving drawings.
 
 ## On GitHub
 
-`.github/workflows/site.yml` looks once an hour whether the public site has a new commit, and tests every page of it on five machines. A
+Each publish starts `.github/workflows/site.yml`: the website's repository calls it from its own `.github/workflows/test.yml`, and the
+run and its issue stand there. It tests every page on five machines. A timer here looks for a new commit too, when GitHub starts it. A
 commit that changed `stats/data.json` alone starts nothing. A visit that gets no answer from the page is made
-once more, and the summary names it: 1 of about 1,300 visits on 26 December 2026. There is one issue and never a second: a failed run opens it, later runs bring
+once more, and the summary names it: 1 of about 1,300 visits on 26 December 2026. There is one issue in a repository and never a second: a failed run opens it, later runs bring
 it up to date, a pass closes it. A push of the tests themselves tests the commit of the site that stands in `pinned.txt`.
 
     python3 Tests/site/test.py whole --site FOLDER                    every page and every test, here
@@ -54,9 +55,9 @@ A change of the site is judged against the site as it was, and not against files
    the page then shows. It walks each page twice: in Chrome's engine as a computer (1280), and in Safari's as a phone (375).
 2. Time stands still between two acts, and chance is always the same (`crawl/clock.js`), so the same page gives the same lines.
 3. Before a publish the short test walks a changed page as published and as it will be. The lines that differ are the list to read.
-4. The hourly run does the same with the last commit that passed and the newest one.
+4. The run after a publish does the same with the last commit that passed and the newest one.
 5. Nothing can tell a wrong result from a change that is meant, but a person. So before a publish the one who made the change reads the
-   list. The hourly run prints it in its summary and stays green: it is red for what is broken, and a red run always wants a cure.
+   list. The run after a publish prints it in its summary and stays green: it is red for what is broken, and a red run always wants a cure.
 6. Nothing has to be updated after a publish: the last version that passed is the next yardstick.
 7. Finished walks are kept in a cache under a sum of all that the page uses. When the cache is gone they are made again.
 

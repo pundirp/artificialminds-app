@@ -31,11 +31,12 @@ def main(argv=None):
     ap.add_argument("state")
     ap.add_argument("faults")
     ap.add_argument("--run", required=True)
+    ap.add_argument("--now", action="store_true", help="after a publish: no timer comes back for a lost machine")
     a = ap.parse_args(argv)
     with open(a.state, encoding="utf-8") as f:
         last = json.load(f)
     a.state, a.commit = {"lost": "untested"}.get(last["state"], last["state"]), last["tested"]
-    if a.state == "untested" and last["lost"] < 2:
+    if a.state == "untested" and last["lost"] < 2 and not a.now:
         print("a machine was lost: the next hour tries again, and the issue stays as it is")
         return 0
     here = f"repos/{os.environ['GITHUB_REPOSITORY']}/issues"
