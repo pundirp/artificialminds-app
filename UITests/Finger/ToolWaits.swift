@@ -61,9 +61,16 @@ enum ToolWaits {
         while Date() < end {
             usleep(130_000)
             if let now = points(), now != first {
-                let changed = now.count == first.count ? zip(now, first).enumerated().lazy.filter { $0.element.0 != $0.element.1 }.map(\.offset) : []
-                let rows = changed.map { $0 / wide }, columns = changed.map { $0 % wide / 4 }
-                told?("what moves: \(changed.count) numbers, rows \(rows.min() ?? -1) to \(rows.max() ?? -1), columns \(columns.min() ?? -1) to \(columns.max() ?? -1) of the picture")
+                var rows = [Int](), columns = [Int]()
+                now.withUnsafeBytes { n in
+                    first.withUnsafeBytes { f in
+                        for i in stride(from: 0, to: min(n.count, f.count), by: 4) where n[i] != f[i] {
+                            rows.append(i / wide)
+                            columns.append(i % wide / 4)
+                        }
+                    }
+                }
+                told?("what moves: \(rows.count) points of the picture, rows \(rows.min() ?? -1) to \(rows.max() ?? -1), columns \(columns.min() ?? -1) to \(columns.max() ?? -1)")
                 return true
             }
         }
