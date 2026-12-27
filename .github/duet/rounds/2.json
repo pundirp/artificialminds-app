@@ -662,7 +662,11 @@
 {
 "do": "walk",
 "name": "truck",
-"max": 150,
+"from": 0.86,
+"to": 0.17,
+"seconds": 0.9,
+"settle": 0.5,
+"max": 190,
 "group": "truck"
 }
 ]
