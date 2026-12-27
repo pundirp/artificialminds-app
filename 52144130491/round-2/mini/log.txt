@@ -1,0 +1,18 @@
+001 launch [a] 5231 ms: launched with []
+001 root [root] 10363 ms: at the tabs after 2 taps
+001 tap [menu] 1766 ms: tap 'Menu' id= [696,98 44x44]
+001 until [menu-to-3] 16979 ms: NEVER IN SIGHT id=tile-3
+002 tap [toddler-open] 6155 ms: NOT FOUND id=tile-3
+--- skipped [toddler]: toddler could not be opened
+002 root [root] 1652 ms: at the tabs after 1 taps
+002 tap [menu] 1863 ms: tap 'Menu' id= [696,98 44x44]
+002 tap [menu-all] 1833 ms: tap 'Load more' id=menu-more [304,671 135x44]
+002 until [menu-to-4] 827 ms: in sight after 0 swipes: '5, A Likely Story' id=tile-4 [285,683 174x191]
+003 tap [likely-open] 1930 ms: tap '5, A Likely Story' id=tile-4 [285,683 174x191]
+037 walk [likely] 106643 ms: end after 33 screens
+037 root [root] 6924 ms: at the tabs after 2 taps
+037 tap [menu] 1753 ms: tap 'Menu' id= [696,98 44x44]
+037 tap [menu-all] 1805 ms: tap 'Load more' id=menu-more [304,671 135x44]
+037 until [menu-to-5] 795 ms: in sight after 0 swipes: '6, A Talking Machine of Your Own' id=tile-5 [471,683 174x191]
+038 tap [talking-open] 1914 ms: tap '6, A Talking Machine of Your Own' id=tile-5 [471,683 174x191]
+072 walk [talking] 87314 ms: end after 33 screens

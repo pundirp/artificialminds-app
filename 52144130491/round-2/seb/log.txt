@@ -1,0 +1,13 @@
+001 launch [a] 5017 ms: launched with []
+001 root [root] 5965 ms: at the tabs after 1 taps
+001 tap [menu] 1692 ms: tap 'Menu' id= [327,22 44x44]
+001 tap [menu-all] 1686 ms: tapped after a scroll by the test: 'Load more' id=menu-more [120,666 135x44]
+001 until [menu-to-7] 4813 ms: in sight after 3 swipes: '9, The AI-Future Canon' id=tile-7 [16,241 165x164]
+002 tap [canon-xl-open] 1870 ms: tap '9, The AI-Future Canon' id=tile-7 [16,247 165x164]
+117 walk [canon-xl] 238371 ms: end after 114 screens
+117 root [root] 2328 ms: at the tabs after 1 taps
+117 tap [menu] 1680 ms: tap 'Menu' id= [327,22 44x44]
+117 tap [menu-all] 1703 ms: tapped after a scroll by the test: 'Load more' id=menu-more [120,666 135x44]
+117 until [menu-to-6a] 3541 ms: in sight after 2 swipes: '7, Who Killed Aldous Finch? A Transformer Explainer' id=tile-6a [16,303 165x205]
+118 tap [finch-xl-open] 1812 ms: tap '7, Who Killed Aldous Finch? A Transformer Explainer' id=tile-6a [16,239 165x205]
+162 walk [finch-xl] 94176 ms: end after 43 screens

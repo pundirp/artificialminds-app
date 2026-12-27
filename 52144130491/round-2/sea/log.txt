@@ -1,0 +1,11 @@
+001 launch [a] 4921 ms: launched with []
+001 root [root] 7642 ms: at the tabs after 1 taps
+001 tap [menu] 1693 ms: tap 'Menu' id= [327,22 44x44]
+001 until [menu-to-3] 1880 ms: in sight after 1 swipes: '4, Who Learns Faster, a Toddler or a Chatbot?' id=tile-3 [193,379 165x185]
+002 tap [toddler-xl-open] 1768 ms: tap '4, Who Learns Faster, a Toddler or a Chatbot?' id=tile-3 [193,380 165x185]
+090 walk [toddler-xl] 245163 ms: end after 87 screens
+090 root [root] 4206 ms: at the tabs after 1 taps
+090 tap [menu] 1705 ms: tap 'Menu' id= [327,22 44x44]
+090 tap [menu-all] 1700 ms: tapped after a scroll by the test: 'Load more' id=menu-more [120,666 135x44]
+090 until [menu-to-5] 2091 ms: in sight after 1 swipes: '6, A Talking Machine of Your Own' id=tile-5 [193,422 165x165]
+091 tap [talking-xl-open] 1899 ms: tap '6, A Talking Machine of Your Own' id=tile-5 [193,358 165x165]
