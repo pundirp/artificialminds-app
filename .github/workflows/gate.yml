@@ -9,8 +9,8 @@
 #
 # room.yml ends a full run's spare job when a gate starts, so that a gate need not wait for it.
 #
-# A commit goes to main by way of a branch ready/... (tools/ready.py, Tests/README.md "Before a merge"). main asks for the
-# two checks "Quick check" and "Merge gate" by name, and GitHub counts them only when a push started them. Do not rename
+# A commit goes to main by way of a branch ready/... (tools/ready.py, Tests/README.md "Into main"). That tool asks
+# for the two checks "Quick check" and "Merge gate" by name, and counts them only when a push started them. Do not rename
 # those two jobs.
 #
 # What runs is written in Tests/tree (level gate; GATE.txt is its fixed list). To try a branch by hand, which does not count for main:

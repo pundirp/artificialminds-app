@@ -1,4 +1,7 @@
-# For the website (batch 3), not part of the app bundle
+# One file of the website, not the website
+
+The website's pages are in the repository pundirp/artificialminds, and its tests are in `Tests/site/` here. This folder holds a copy of one
+file that the app relies on. The notes below are from before it went live, in December 2026.
 
 `apple-app-site-association`: the links file, a draft. It goes at
 `https://artificial-minds.org/.well-known/apple-app-site-association`, served as JSON with no

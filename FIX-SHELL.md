@@ -1,3 +1,5 @@
+> History, kept as it was written. Its tests, workflows and commands may be gone. How to work here today: `AGENTS.md`.
+
 # Fix shell: verdicts (second fixer, branch `fix-shell`, from cf22332)
 
 Scope: the native shell and the picture viewer (findings of /home/claude/blind/ROUND1.md, sections A, B, C).

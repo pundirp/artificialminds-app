@@ -3,7 +3,7 @@
     python3 Tests/site/plants.py --site FOLDER [--part 1/6] [--done FILE] [words of a plant's name ...]
 
 FOLDER is read and never changed. The short test's own run looks for each plant, against FOLDER as the site was; a test that the short
-test leaves to the hourly run is asked by name. A plant that no longer fits says so: the site moved, so move the plant with it. Every
+test leaves to the run after a publish is asked by name. A plant that no longer fits says so: the site moved, so move the plant with it. Every
 test of Tests/tree/site/ has one at least. The 39 of the second verifier are wrong results of which 32 passed the older tests.
 FAIL is a broken rule, READ a line that a person must read, MISSED nothing. Exit status 0: every plant was seen.
 """

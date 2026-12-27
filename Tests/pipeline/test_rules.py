@@ -42,6 +42,9 @@ jobs:
         self.root = folder.name
         for name in ("test", "ready", "plant"):
             self.put(f"tools/{name}.py", "")
+        for name in check_rules.GUIDES:
+            self.put(name, "")
+        self.put("CLAUDE.md", "@AGENTS.md\n")
 
     def put(self, path, text):
         os.makedirs(os.path.dirname(os.path.join(self.root, path)), exist_ok=True)
@@ -63,6 +66,17 @@ jobs:
             self.assertBreaks("continue-on-error", "(line 3)")
         self.put(".github/workflows/a.yml", "jobs:\n  a:\n    continue-on-error: false  # continue-on-error: true\n")
         self.assertEqual(self.breaks(), [])
+
+    def test_a_guide_that_names_what_is_gone(self):
+        self.put("Tests/tree/app/a.json", '{"id": "a-row"}')
+        self.put("AGENTS.md", 'Read Tests/README.md, $work/new.txt. `python3 tools/test.py quick --only a-row`, -f only="a-row a-row@se", only="<id>"\n')
+        self.assertEqual(self.breaks(), [])
+        for line, words in (("See Tests/OLD.md", "Tests/OLD.md"), ("tools/test.py quick --only a-row b-row", "b-row"), ('-f only="a-row b-row@se"', "b-row@se"), ("tools/test.py plant c-row", "c-row")):
+            self.put("AGENTS.md", line + "\n")
+            self.assertBreaks("documents", "AGENTS.md (line 1)", words)
+        self.put("AGENTS.md", "")
+        self.put("CLAUDE.md", "@AGENTS.md\nAnd one more rule\n")
+        self.assertBreaks("documents", "CLAUDE.md")
 
     def test_a_mac_of_githubs(self):
         for label in ("runs-on: macos-15", "runs-on: xcode-27", "os: [ubuntu-24.04, macOS-latest]"):

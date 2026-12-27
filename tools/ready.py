@@ -5,7 +5,8 @@
   2.  the push line that it prints                                puts that commit on ready/<name>: both checks start
   3.  python3 tools/ready.py check BRANCH                         READY or NOT READY, and the line that moves main
 
-main takes a commit only when a push has made its checks "Quick check" and "Merge gate" green. So the commit that was
+A commit goes to main only when a push has made its checks "Quick check" and "Merge gate" green. This tool holds that
+rule: do not count on GitHub to refuse a wrong push. So the commit that was
 tested is the commit that main becomes. A new merge commit made afterwards is refused, and so is a run started by hand.
 
 Both steps read what the branch does to the tests, against main:

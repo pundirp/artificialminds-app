@@ -5,7 +5,7 @@
 #   pages:   the article layout in WebKit
 #   quick:   joins the summaries, and fails when a check failed, when one did not run, or when a job ended badly
 #
-# What runs is written in Tests/tree/checks.json; tools/test.py runs it. main asks for "Quick check" by name.
+# What runs is written in Tests/tree/checks.json; tools/test.py runs it. tools/ready.py asks for "Quick check" by name.
 # To see every planted fault of the quick check caught:  gh workflow run quick.yml --ref <branch> -f plants=true
 name: Quick check
 
