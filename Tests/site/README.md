@@ -6,11 +6,11 @@ a test gets in.
 
 ## Before a publish
 
-Install the browsers once, from the top of a fresh clone of this repository (Node 22 and Python 3 must be there):
+One command brings the browsers and the published site, and runs the short test (Node 22 and Python 3 must be there):
 
-    cd Tests/pages && npm ci --ignore-scripts --no-audit --no-fund && npx playwright install --with-deps webkit chromium && cd ../..
+    bash Tests/site/before-publish.sh CHANGED [DELETED.txt]
 
-Then one command for each publish:
+The site's publish skill calls it. By hand, with the browsers in place, it is this command:
 
     python3 Tests/site/test.py prepublish --base CLONE --overlay CHANGED --deleted deleted.txt
 
