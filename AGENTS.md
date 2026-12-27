@@ -14,7 +14,7 @@ never commit or print a secret, a key, an email address, a person's name, a home
 4. Push your branch, and play the screen tests of step 2 that touch what you changed. Neither the quick check nor the gate plays most of them:
    `gh workflow run full.yml --ref <branch> -f only="<behaviour> <behaviour>"`. Look first with `gh run list --workflow full.yml --limit 3`:
    when a run is pending, wait, because yours would take its place.
-5. When a file of the tests changed, a second agent who did not write the branch reads that change. If you are alone, stop here and
+5. When a file of the tests changed, or `ready.py prepare` prints a list, a second agent who did not write the branch reads that change. If you are alone, stop here and
    report the branch as ready to be read.
 6. Tests/README.md, "Into main".
 
@@ -39,8 +39,8 @@ owner its name and the test's answer.
 
 ## A check is red
 
-- `python3 tools/test.py full` shows the last full run, so look there whether the test is red now. The first lines of
-  a summary name the cause. Mend the cause, and do not press rerun to make it green.
+- `python3 tools/test.py full` shows the last full run: see its branch and which tests it played before you trust it.
+  The first lines of a summary name the cause. Mend the cause, and do not press rerun to make it green.
 - A check stopped at its time limit on your machine: run it alone with `quick --only <check>`, and never raise the limit.
 - A planted fault no longer fits: the code moved, so move the fault with it (`Tests/plants/plants.py`).
 - Red on main: the next merge is the repair. For the rest see "Bad days" in Tests/README.md.

@@ -21,7 +21,7 @@ An agent without the skill commits on its own branch of the website's repository
     git -c core.quotePath=false diff --no-renames --name-only --diff-filter=D origin/main... > $work/deleted.txt
     bash $app/Tests/site/before-publish.sh $work/changed $work/deleted.txt
 
-After a changed sentence such a branch gets one `FAIL` line with `site-search-list`: the search still holds the old words. That line alone
+If you only deleted files, ignore the complaint of `tar`. After a changed sentence such a branch gets one `FAIL` line with `site-search-list`: the search still holds the old words. That line alone
 is expected, because the owner's publish tool makes the search list anew. Never edit `search-index.json` by hand. Hand the owner the
 name of the branch and the test's answer.
 

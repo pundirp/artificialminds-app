@@ -36,7 +36,7 @@ paper. The answer is NEW.
 
 1. In `Tests/tree/app/share.json`, one behaviour: an id, what the reader meets in one sentence, and its test with level full, kind screen
    and its places. `Tests/README.md` shows the form under "The tree".
-2. In `UITests/Behaviours/ShareTests.swift`, the test. The test that counts the rows of Share changes with it.
+2. In `UITests/Behaviours/ShareTests.swift`, the test. Add the row's name to `choices` there too, or the older tests do not look at it.
 3. In `Tests/tree/DECISIONS.md`, on top: `<date> | <who asked> | <id> | NEW | the steward: <why no test had it>`. With no steward: WAITING.
 4. `python3 tools/test.py quick --only pipeline-rules` names what is missing.
 5. On a scratch branch, take the row's action out and run `gh workflow run full.yml --ref <scratch> -f only="<id>"`. A second agent sees
