@@ -10,12 +10,21 @@ One command brings the browsers and the published site, and runs the short test 
 
     bash Tests/site/before-publish.sh CHANGED [DELETED.txt]
 
-The site's publish skill calls it. By hand, with the browsers in place, it is this command:
+`CHANGED` holds the changed files alone, each at its path in the site. `DELETED.txt` names the files that go, one on each line; leave it out
+when none goes. The site's publish skill calls this command. An agent without the skill, in a clone of the website's repository on its own
+branch, makes both like this:
+
+    mkdir /tmp/changed && git diff -z --name-only --diff-filter=d origin/main... | xargs -0 tar cf - | tar xf - -C /tmp/changed
+    git diff --name-only --diff-filter=D origin/main... > /tmp/deleted.txt
+
+The owner's publish tool makes the search list anew. So on a branch a changed sentence gives a `FAIL` with `site-search-list`: the search
+still holds the old words. That line alone is expected, and the publish cures it. Say so when you hand the branch over.
+
+With the browsers in place and a clone at hand, the same test is:
 
     python3 Tests/site/test.py prepublish --base CLONE --overlay CHANGED --deleted deleted.txt
 
-`CLONE` is a clone of the published site. `CHANGED` holds the changed files alone, each at its path in the site. `deleted.txt` names the files
-that go, one on each line; leave the option out when none goes. Neither folder is changed. The first line is the answer:
+`CLONE` is a clone of the published site. Neither folder is changed. The first line is the answer:
 
 - `PASS`, exit status 0: nothing is broken, and nothing is other for a reader. Publish.
 - `READ`, 3: nothing is broken, and the lines below tell what a reader will find changed, with what was there before. Show them to the person
@@ -28,9 +37,7 @@ a key that does nothing where a press works, letters in a typeface that is not t
 that does not load or stands on its head, a page that a finger cannot scroll, words that a phone does not get. `READ` is for what nobody but a person can
 judge: other words, another picture, another order.
 
-Measured on a machine with two cores: one essay takes 252 seconds, and 184 while the walk of the published page is still kept. A new menu on
-all 24 pages takes 356. A publish that changed the canon, the collection and the share card took 702. A Likely Story, the longest essay,
-takes about ten minutes.
+It takes 2 to 12 minutes: about four for one essay, about ten for A Likely Story, the longest.
 
 It runs every check of the files (seconds), and opens only the pages that are other than on the published site, whatever made them so: the
 page's own file, a style, a script, a picture. When a script changed the menu on every page, each page is looked at, and one is walked. The
@@ -39,9 +46,8 @@ run after a publish has the rest: Firefox, the other window sizes, scripts off, 
 ## On GitHub
 
 Each publish starts `.github/workflows/site.yml`: the website's repository calls it from its own `.github/workflows/test.yml`, and the
-run and its issue stand there. It tests every page on five machines. A
-commit that changed `stats/data.json` alone starts nothing. A visit that gets no answer from the page is made
-once more, and the summary names it: 1 of about 1,300 visits on 26 December 2026. There is one issue in a repository and never a second: a failed run opens it, later runs bring
+run and its issue stand there. It tests every page on five machines. A commit that changed `stats/data.json` alone starts nothing. A visit
+that gets no answer from the page is made once more, and the summary names it: 1 of about 1,300 visits on 26 December 2026. There is one issue in a repository and never a second: a failed run opens it, later runs bring
 it up to date, a pass closes it. A push of the tests themselves tests the commit of the site that stands in `pinned.txt`.
 
     python3 Tests/site/test.py whole --site FOLDER                    every page and every test, here

@@ -123,7 +123,7 @@ The steps for a candidate site:
 1. Put the candidate folder (with its `app.json`) at `TEST/a`, and the site as the app ships it, or the site live now, at `TEST/now` if you want to compare.
 2. `python3 Testing/follow-site/site-server.py TEST TEST/port TEST/server.log` serves `TEST/a` on 127.0.0.1 at the port it writes to `TEST/port` (`/__am/use?v=now` switches to another folder).
 3. Run the app's Debug build on a simulator with the launch arguments `-uiTesting -uiTestingSiteAt <port>`, and look: Home, Latest, the new pages, About, the gallery, a search for a new word.
-4. `FollowTheSiteUITests` (with `Testing/follow-site/make-sites.py`) is the automatic version of this, with a small made-up version B: run it after any change to the app's refresh code.
+4. `FollowTheSiteTests` (with `Testing/follow-site/make-sites.py`) is the automatic version of this, with a small made-up version B: run it after any change to the app's refresh code.
 
 ## 8. Rolling back
 

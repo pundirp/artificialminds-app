@@ -13,6 +13,7 @@ The rules, by the name each FAIL line starts with:
                       and measures something
   no-network          no test asks an outside host for anything
   home-folder         no path of a person's home folder stands in a file of the testing system
+  documents           every file, check and planted fault that the guides name is still there, and CLAUDE.md only leads to AGENTS.md
 
 They fail a run on ready/... and on main. On other branches the quick check prints what they say and goes on.
 Python 3 standard library only.
@@ -229,6 +230,25 @@ def home_folder(root):
     yield from find_in(root, [*paths, *workflows(root)], r"(?<![\w.])/(Users|home)/(?!runner\b)\w", "a path of a home folder")
 
 
+GUIDES = ("AGENTS.md", "Tests/README.md", "Tests/STEWARD.md", "Tests/site/README.md")
+ELSEWHERE = {"deleted.txt", "DELETED.txt", ".github/workflows/test.yml", "stats/data.json"}         # made by hand, or in the website's repository
+
+
+def documents(root):
+    there = ["/" + p for p in files_under(root, ".") if not p.startswith(".git/")]
+    known = " ".join(read(root, p) for p in files_under(root, "Tests") if p.endswith((".json", "plants.py")))
+    for path in GUIDES:
+        for i, line in enumerate(read(root, path).splitlines(), 1):
+            for name in set(re.findall(r"(?<![\w./<>-])\.?\w[\w./-]*\.(?:py|mjs|js|json|md|txt|yml|sh|swift)\b", line)) - ELSEWHERE:
+                if not any(p.endswith("/" + name) for p in there):
+                    yield path, f"line {i}", f"it names {name}, and no such file is here"
+            for name in " ".join(m[m.lastindex] for m in re.finditer(r"--only (\w[\w-]*)|test\.py plant (\w[\w-]*)|only=\"([\w@ -]+)\"", line)).split():
+                if not re.search(rf"[\"']{re.escape(name.split('@')[0])}[\"']", known):
+                    yield path, f"line {i}", f"it names {name}, and no behaviour, check or planted fault is called so"
+    if read(root, "CLAUDE.md").strip() != "@AGENTS.md":
+        yield "CLAUDE.md", "all of it", "it holds the one line @AGENTS.md, so that every agent reads the same page"
+
+
 def no_network(root):
     # Built in parts: this file and the runner's tests name what they look for. The page checks answer for the site's
     # address from the bundle, so an address alone is no break, and a call is.
@@ -239,7 +259,8 @@ def no_network(root):
 
 
 RULES = {"tree": the_tree, "planted-faults": planted_faults, "owners-mac": owners_mac, "hosted-mac": hosted_mac,
-         "continue-on-error": continue_on_error, "finger-library": finger_library, "no-network": no_network, "home-folder": home_folder}
+         "continue-on-error": continue_on_error, "finger-library": finger_library, "no-network": no_network, "home-folder": home_folder,
+         "documents": documents}
 
 
 def check(root):

@@ -1,3 +1,5 @@
+> History, kept as it was written. Its tests, workflows and commands may be gone. How to work here today: `AGENTS.md`. Still in use: the order for refreshing the app's bundled pages, under "The pages of 22 December 2026".
+
 # Artificial Minds iOS app: lead engineer's notes, sitting 1 (9 December 2026)
 
 Everything is in `/home/claude/app/ArtificialMinds/`, laid out as the app's repository. Nothing was pushed, published or created outside this folder and `/tmp`.
