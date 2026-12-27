@@ -1,0 +1,27 @@
+installed: 1.0 (99), pages c8b54d1ed1c5
+data/./.com.apple.mobile_container_manager.metadata.plist: 601 bytes
+data/Library/Saved Application State/org.artificial-minds.app.savedState/CB945840-9A63-466F-9DDC-BC03B3DD9633/data.data: 2136 bytes
+data/Library/Saved Application State/org.artificial-minds.app.savedState/CB945840-9A63-466F-9DDC-BC03B3DD9633/userInfo.data: 1302 bytes
+data/Library/Saved Application State/org.artificial-minds.app.savedState/KnownSceneSessions/data.data: 1246 bytes
+data/Library/WebKit/org.artificial-minds.app/ContentRuleLists/ContentRuleList-am-site-only: 922 bytes
+data/Library/WebKit/org.artificial-minds.app/ContentRuleLists/ContentRuleList-com.apple.WebPrivacy.DefaultContentRuleList: 4075 bytes
+data/Library/Preferences/org.artificial-minds.app.plist: 241 bytes
+    {'com.apple.WebPrivacy.DefaultContentRuleListVersion': 'qrsAAAGhoX68gMF3DI0=', 'savedToPhotos': ['one-thread-of-quiet'], 'lastGalleryPicture': 'it-sinks-in', 'lastTab': 'home', 'textStep': 1.35}
+data/Library/SplashBoard/Snapshots/org.artificial-minds.app - {DEFAULT GROUP}/B7FF3A41-B15C-4A5F-8745-53E4C41582F4@2x.ktx: 1020 bytes
+data/Library/SplashBoard/Snapshots/org.artificial-minds.app - {DEFAULT GROUP}/CCBFB152-A781-42CF-B56E-8834CFBBE6CD@2x.ktx: 1020 bytes
+data/Library/SplashBoard/Snapshots/sceneID:org.artificial-minds.app-default/02BF90BB-B5A7-48A9-B686-3CC0AD94C09A@2x.ktx: 362757 bytes
+data/Library/SplashBoard/Snapshots/sceneID:org.artificial-minds.app-default/F0783F64-D24E-4484-A31E-582BAA909CEA@2x.ktx: 362757 bytes
+data/Library/Caches/com.apple.WebKit.GPU/functions.data: 262144 bytes
+data/Library/Caches/com.apple.WebKit.GPU/functions.list: 2284 bytes
+data/Library/Caches/com.apple.WebKit.GPU/libraries.data: 311296 bytes
+data/Library/Caches/com.apple.WebKit.GPU/libraries.list: 1164 bytes
+data/Library/Caches/com.apple.WebKit.GPU/modules.timestamp: 0 bytes
+data/Library/Caches/com.apple.WebKit.GPU/299FC8IWT5E20/modules.idx: 148132 bytes
+data/Library/Caches/com.apple.WebKit.GPU/299FC8IWT5E20/monolithic_metal.pcm: 17994328 bytes
+group/./.com.apple.mobile_container_manager.metadata.plist: 610 bytes
+group/Library/Application Support/ArtificialMinds/ledger.json: 77498 bytes
+group/Library/Application Support/ArtificialMinds/places.json: 756 bytes
+    {"read":{"https:\/\/artificial-minds.org\/artificial-minds-and-the-law\/artificial-minds-and-the-law.html":{"at":820038901.352438,"finished":false}},"seen":["https:\/\/artificial-minds.org\/artificial-minds-and-the-law\/artificial-minds-and-the-law.html"],"places":{"https:\/\/artificial-minds.org\/artificial-minds-and-the-law\/artificial-minds-and-the-law.html":{"path":[5,10,1,0],"quote":"State-by-state overview","headingID":"sec2","key":"19f87d13","savedAt":820039122.352611,"inBack":false,"atEnd":false,"pageHash":"40e8e6785e3d4f5ea5a2380f0002091279f5baad939a27d81c007e549d82c394","fraction":0.056854074542008845,"progress":0.13402307998408278,"url":"https:\/\/artificial-minds.org\/artificial-minds-and-the-law\/artificial-minds-and-the-law.html"}}}
+group/Library/Application Support/ArtificialMinds/index/index-meta.json: 32 bytes
+    {"lastAttempt":820039255.251132}
+group/Library/Application Support/ArtificialMinds/store/files: 318 files, 56477811 bytes
