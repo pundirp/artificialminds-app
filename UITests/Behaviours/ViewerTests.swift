@@ -48,7 +48,7 @@ final class ViewerTests: FingerCase {
         repeat { drag(0.25 * window.height, from: CGPoint(x: window.midX, y: arrow("Next").frame.minY - 0.35 * window.height)) }
         while any("viewer-close").exists && any("viewer-title").frame.minY < high - 1 && Date() < end
         XCTAssertTrue(any("viewer-close").exists, "a finger that scrolls the words back to their top closes nothing")
-        XCTAssertEqual(any("viewer-title").frame.minY, high, accuracy: 1, "and the title is at its place again")
+        XCTAssertEqual(atRest(any("viewer-title")).minY, high, accuracy: 1, "and the title is at its place again")
     }
 
     /// The widest picture, a square one, the tallest one, one with a long note and one with none have their middle on one line, halfway
