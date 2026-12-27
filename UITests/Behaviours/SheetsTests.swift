@@ -52,6 +52,7 @@ final class SheetsTests: FingerCase {
     /// no hair lines: space parts its sections.
     func testTheFiveSheetsShareTheirEdges() {
         launch()
+        if isPad { settingsIsWhole("over Home") }
         openEssay(.toddler)
         openMenu()
         let field = app.textFields["menu-field"].firstMatch
@@ -112,6 +113,24 @@ final class SheetsTests: FingerCase {
         XCTAssertEqual(searchField.height, menu.lead.height, accuracy: 0.6, "the two fields are as high")
         // On a phone all sheets but Share are as high, so their headers stand at one height.
         if !isPad { for s in [contents, search, settings] { XCTAssertEqual(s.close.midY, menu.close.midY, accuracy: 1, "\(s.name): its header stands as high as the Menu's") } }
+        guard isPad else { return }
+        closeSearch()
+        for way in [UIDeviceOrientation.landscapeLeft, .portrait] {
+            turn(way)
+            settingsIsWhole(way == .portrait ? "upright again" : "on its side")
+        }
+    }
+
+    /// An iPad has room for all of Settings, so its panel is as tall as what it holds: each time it opens, the last row stands whole
+    /// over the space that every sheet has at its foot, and no finger has scrolled.
+    private func settingsIsWhole(_ when: String, file: StaticString = #filePath, line: UInt = #line) {
+        openSettings(file: file, line: line)
+        let last = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Send a message'")).firstMatch
+        let list = atRest(app.scrollViews.containing(.any, identifier: "size-slider").firstMatch), row = atRest(last)
+        say("Settings \(when): its list \(list), its last row \(row) in \(window.size)")
+        XCTAssertTrue(isInReach(last), "\(when): the last row of Settings is in sight as it opens", file: file, line: line)
+        XCTAssertEqual(list.maxY - row.maxY, 46, accuracy: 4, "\(when): the space under the last row of Settings", file: file, line: line)
+        closeSettings(file: file, line: line)
     }
 
     /// No hair line stands in Settings. Its three sections are parted by 40 points over a heading after a row,
