@@ -217,7 +217,8 @@ public struct PlaceBook: Codable, Sendable, Equatable {
     private struct Closing: Sendable, Equatable { var url: String; var at: Date; var putBack: Bool }
 
     /// A place is finished when the reader has passed this share of the page. A page that says where its text ends
-    /// (`ReadingPlace.atEnd`) is finished there, which is well before this share when an appendix stands open under it.
+    /// (`ReadingPlace.atEnd`) is finished there, before this share: the closed list of its appendix and Continue reading come after it. An open part
+    /// of the appendix does not count in a place's share (reader.js `share`).
     public static let finished = 0.97
     /// An essay open this many seconds in one visit has been read, not glanced at.
     public static let meaningfulSeconds = 20.0

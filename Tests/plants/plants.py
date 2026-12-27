@@ -34,6 +34,9 @@ plant('place-lost-under-picture-script', 'reader-place', 'The place is lost wher
 plant('path-is-second-guessed', 'kept-places', 'On a page that did not change the kept path is not followed where a picture without words stands: the first cure of 24 December',
       ('Contract/reader.js', 'el = byPath(s.path); }', 'el = byPath(s.path); if (el && !quote(el.textContent)) el = null; }'),
       says='kept-places .* left at')
+plant('appendix-stands-open', 'appendix', "The website's fold is taken off, and the articles are far too long: the owner on build 52",
+      ('Contract/reader.js', "  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();", "  new MutationObserver(function () { document.querySelectorAll('[data-apx2-part]').forEach(function (h) { h.removeAttribute('data-apx2-part'); }); }).observe(document, { childList: true, subtree: true });\n  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();"),
+      says='the appendix stands open')
 plant('newspaper-keeps-its-step', 'reader-clipping', 'After the full-size newspaper Back must be pressed twice',
       ('Contract/reader.js', 'if (!wasOpen && !(history.state && history.state.clipOverlay)) return false;', 'return false;'),
       says='FAIL')

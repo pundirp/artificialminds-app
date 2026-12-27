@@ -41,6 +41,15 @@ final class ContentsTests: FingerCase {
         launch(page: Essay.law.path)
         goToChapter("appx-b")
         until("the sources stand open where Contents lands") { pageWordsInSight().contains { $0.label.contains("Laws, bills and official") } }
+        let sources = partRow("Sources")
+        until("their title stands under the bar, it stands at \(sources.frame)") { sources.frame.minY >= readable.minY - 2 && sources.frame.midY < window.midY }
+        _ = openContents()
+        until("the open part is marked, and not \(marked)") { marked == ["appx-b"] }
+        if !isPad { tap(inFront(buttons("Close")), "Close in Contents"); goes(app.scrollViews["contents-list"].firstMatch, "Contents, after Close") }
+        tap(sources, "the row of the open part")
+        until("the part is closed") { !pageHas("Laws, bills and official") }
+        _ = openContents()
+        until("with the part closed the essay's last chapter is marked, and not \(marked)") { marked == ["conclusion"] }
 
         launch(page: Essay.folding.path)
         list = openContents()

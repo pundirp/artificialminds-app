@@ -1,7 +1,7 @@
 import XCTest
 
 final class KeyboardTests: FingerCase {
-    /// Escape on an attached keyboard closes every screen: a picture, Settings, Search, an essay after a tap on its words, and two experiments, one after its
+    /// Escape on an attached keyboard closes every screen: a picture, Settings, Search, an essay after a tap on its words, a part of its appendix before the essay, and two experiments, one after its
     /// field was typed in. The arrow keys change the picture.
     func testEscapeClosesEveryScreen() throws {
         try needsTheTestKeyboard()
@@ -28,6 +28,28 @@ final class KeyboardTests: FingerCase {
         tapWhere(words.frame)                // from here on the page has the keys
         press(.escape)
         goes(app.readerLogo, "the essay, after a tap on its words and Escape")
+
+        // An open part of the appendix takes the key first: when the app holds the keys, and after a tap on the page. Over the Menu it is the Menu's.
+        for tapped in [false, true] {
+            openEssay(.law)
+            goToChapter("appx-b")
+            let words = "Laws, bills and official"
+            until("the sources stand open") { pageHas(words) }
+            if tapped, let one = pageWordsInSight().first(where: { $0.label.contains(words) }) { tapWhere(one.frame) } else {
+                closeTheColumn()
+                openMenu()
+                press(.escape)
+                until("Escape closes the Menu") { !menuIsUp }
+                sleep(1)
+                XCTAssertTrue(app.readerLogo.exists && pageHas(words), "and leaves the open part under it")
+            }
+            press(.escape)
+            until("Escape closes the open part") { !pageHas(words) }
+            sleep(1)
+            XCTAssertTrue(app.readerLogo.exists, "and the essay stays")
+            press(.escape)
+            goes(app.readerLogo, "the essay, after a second Escape")
+        }
 
         openExperiment("where-the-light-begins")
         press(.escape)

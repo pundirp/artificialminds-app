@@ -10,7 +10,7 @@
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testEachRowOfTheMapOpensItsPlace", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "search-finds-open",
-      "says": "Each kind of find opens its place: a figure's caption, a picture's, a sentence of Home and of the Gallery.",
+      "says": "Each kind of find opens its place: a figure's caption, a picture's, a sentence in a closed part of an appendix, of Home and of the Gallery.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testEachKindOfFindOpensItsPlace", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "search-lands-in-an-experiment",

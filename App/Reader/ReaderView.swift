@@ -71,6 +71,8 @@ struct ReaderView: View {
     /// A book closes before the reader returns to the previous essay.
     @State private var bookOpen = false
     @State private var dismissBook = 0
+    @State private var partOpen = false
+    @State private var pageEscape = 0
     @State private var selectedChapter: String?
     /// iPad: Contents stands as a column at the left, open from the start, as in the mock (sitting 9).
     @State private var columnOpen = true
@@ -224,7 +226,7 @@ struct ReaderView: View {
                 SiteWebView(model: model, url: url, piece: piece, bridge: true, fragment: target.fragment, atTop: target.atTop,
                             textFactor: model.textFactor(for: piece, dynamicTypeScale: Double(bodySize / 17)),
                             insets: EdgeInsets(top: barTop, leading: 0, bottom: bottomInset + 16, trailing: 0),
-                            dismissBook: dismissBook, jump: jump, toTop: toTop, barAway: barsShown ? 0 : barHeight, keyScroll: keyScroll, drawKick: drawKick,
+                            dismissBook: dismissBook, pageEscape: pageEscape, jump: jump, toTop: toTop, barAway: barsShown ? 0 : barHeight, keyScroll: keyScroll, drawKick: drawKick,
                             askAgain: !secondView, changeView: !secondView, onKey: { k in
                                 switch k {
                                 case "escape":
@@ -313,11 +315,11 @@ struct ReaderView: View {
             model.trace("stack top \(Int(y)), bars \(Int(topInset))")
         }
         // Escape goes back even while the bars are hidden (tester B-04).
-        .background { Button("") { back() }.keyboardShortcut(.cancelAction).opacity(0).accessibilityHidden(true) }
+        .background { Button("") { escape() }.keyboardShortcut(.cancelAction).opacity(0).accessibilityHidden(true) }
         // The reader's keys through the second fixer's KeyCatcher (B-19): Escape and Command-[ go back, Space and
         // Shift-Space a screen, the arrows a line (reader.js `scroll`).
         .background {
-            KeyCatcher(escape: { back() }, page: { down in keyScroll = KeyScroll(page: true, down: down, token: keyScroll.token + 1) },
+            KeyCatcher(escape: { escape() }, page: { down in keyScroll = KeyScroll(page: true, down: down, token: keyScroll.token + 1) },
                        line: { down in keyScroll = KeyScroll(page: false, down: down, token: keyScroll.token + 1) })
                 .frame(width: 1, height: 1).accessibilityHidden(true)
         }
@@ -540,6 +542,7 @@ struct ReaderView: View {
 
     private func retry() {
         bookOpen = false
+        partOpen = false
         machine.retry(now: Date())
         pageLoaded = false; head = nil; landed = false; coverGone = false; restoreSettled = false; painted = false
         waitingForDraw = false
@@ -731,6 +734,7 @@ struct ReaderView: View {
             selectedChapter = p.headingID
             model.places.save(p)
             model.placesChanged()
+        case .part(let open): partOpen = open
         case .book(let open):
             bookOpen = open
             if open { showBar(true) }
@@ -795,6 +799,11 @@ struct ReaderView: View {
         } else {
             handle(.navigate(route))
         }
+    }
+
+    /// Escape closes the open part of the appendix, as on the website, when the reader is at it. Else it goes back.
+    private func escape() {
+        if partOpen { pageEscape += 1 } else { back() }
     }
 
     private func back() {

@@ -70,7 +70,8 @@ extension FingerCase {
 
     /// The script of Tests/pages, which measures a page's words and boxes on Linux on every push, run in the app's own page with
     /// the system's own fonts: at 100 and at 135 percent. It also looks for the website's own bars, for pictures that did not come, for
-    /// the Canon's years outside their cards and for parts of an experiment that belong on one left edge.
+    /// the Canon's years outside their cards and for parts of an experiment that belong on one left edge. Each part of an appendix is opened by
+    /// its row and measured too, at both sizes.
     static func layoutScript() throws -> String {
         let measure = try String(contentsOf: repository.appendingPathComponent("Tests/pages/lib/measure.js"), encoding: .utf8)
         return #"""
@@ -95,6 +96,20 @@ extension FingerCase {
           backs.textContent = 'body:not(.revealed) .face.back { opacity: 0 !important; }';
           document.head.append(backs);
           function open(yes) { folds.forEach(function (d) { d.open = yes; }); }
+          // The parts of the appendix, each open while it is measured. The site moves a part for a third of a second as it opens.
+          function parts(at, then) {
+            var rows = Array.from(document.querySelectorAll('.apx2-rowbtn')), before = words;
+            (function next(i) {
+              if (i === rows.length) { if (rows.length && rows[i - 1].getAttribute('aria-expanded') === 'true') rows[i - 1].click(); setTimeout(then, 100); return; }
+              rows[i].click();
+              setTimeout(function () {
+                var frame = seen('.apx2-box')[0], b = frame && frame.getBoundingClientRect();
+                if (seen('.apx2-open').length !== 1 || !b || b.left < 0 || b.right > document.documentElement.clientWidth) faults.push(at + ' part ' + (i + 1) + ' of the appendix does not stand open in its frame');
+                before = words; look(at); if (words < before + 20) faults.push(at + ' part ' + (i + 1) + ' of the appendix draws no words');
+                next(i + 1);
+              }, 900);
+            })(0);
+          }
           setTimeout(function () {
             open(true);
             var was = scrollY;
@@ -103,13 +118,18 @@ extension FingerCase {
           }, 1200);
           setTimeout(function () {
             look('100');
-            seen('.am-band, #am-mini, #share-panel, .apx2-row, .apx2-bar').forEach(function (e) { faults.push('the website\'s own ' + (e.id || e.className)); });
+            seen('.am-band, #am-mini, #share-panel').forEach(function (e) { faults.push('the website\'s own ' + (e.id || e.className)); });
             seen('img').forEach(function (i) { if (i.complete && !i.naturalWidth) faults.push('no picture ' + (i.currentSrc || i.src).split('/').pop()); });
             seen('.mini-top .year').forEach(function (y) { if (y.getBoundingClientRect().right > y.closest('.mini-card, .shelf-card').getBoundingClientRect().right - 6) faults.push('a year outside its card'); });
             [['c08', '.am-belongs', 'h1'], ['c08', '.expnav', 'h1'], ['c09', '.tb-track', '.tb-row .label']].forEach(function (x) {
               if (location.pathname.indexOf('/' + x[0]) > 0 && left(x[1]) !== left(x[2])) faults.push(x[1] + ' starts at ' + left(x[1]) + ', ' + x[2] + ' at ' + left(x[2])); });
-            size(1.35);
-            setTimeout(function () { look('135'); size(1); open(false); P.said = JSON.stringify({ path: location.pathname, words: words, faults: faults.slice(0, 12) }); }, 1300);
+            parts('100', function () {
+              size(1.35);
+              setTimeout(function () {
+                look('135');
+                parts('135', function () { size(1); open(false); scrollTo(0, 0); P.said = JSON.stringify({ path: location.pathname, words: words, faults: faults.slice(0, 12) }); });
+              }, 1300);
+            });
           }, 2400);
           return '';
         })()
@@ -119,7 +139,7 @@ extension FingerCase {
     /// What `layoutScript` found on the page now open: nothing off the screen, cut, broken, printed over or missing.
     func pageHolds(_ path: String, _ name: String, file: StaticString = #filePath, line: UInt = #line) {
         var said: [String: Any] = [:]
-        until("the measure of \(name)", within: 25, file: file, line: line) {
+        until("the measure of \(name)", within: 40, file: file, line: line) {
             said = pageSays(file: file, line: line)
             return (said["path"] as? String)?.hasSuffix(path) == true
         }
@@ -139,6 +159,16 @@ extension FingerCase {
         guard n.count == 4 else { return XCTFail("\(name): the places cannot be read: \(n)", file: file, line: line) }
         XCTAssertEqual(n[0], n[2], accuracy: 2, "\(name): the title's left edge on the cover and on the page", file: file, line: line)
         XCTAssertEqual(n[1], n[3], accuracy: 6, "\(name): the title's top on the cover and on the page", file: file, line: line)
+    }
+
+    /// The row of a part of the appendix, by its title: a button that opens the part in place and closes it.
+    func partRow(_ title: String) -> XCUIElement {
+        app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS %@", title)).firstMatch
+    }
+
+    /// Whether the page draws these words anywhere, in sight or not. What a closed part holds is not there, for VoiceOver neither.
+    func pageHas(_ words: String) -> Bool {
+        pageItems().contains { $0.type == .staticText && $0.frame.height > 4 && $0.label.contains(words) }
     }
 
     /// The link to an essay in Continue reading: the last one of its name on the page.

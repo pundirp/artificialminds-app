@@ -3,6 +3,13 @@
 One line for each decision: date | who asked | behaviour | COVERED, EXTEND, NEW, OUT or WAITING | why.
 A change of the gate has the word "gate". A higher budget has "budget" and "owner approved". A mark on a red test has "mark".
 
+2026-12-27 | the owner | appendix-folds | NEW | the steward: the appendix is folded as on the website, which takes back his decision of 22 December. One page check in WebKit over the nine essays, with every way into a part, and one screen test in the full run
+2026-12-27 | the owner | contents-card-and-parts | EXTEND | the steward: a row of the appendix opens its part, is marked while it is open, and the last chapter is marked once it is closed
+2026-12-27 | the owner | finished-essay-gives-way | EXTEND | the steward: the essay is finished with a part of its appendix open. The test looked for the first part's heading, which is a row now
+2026-12-27 | the owner | search-finds-open, address-starts-the-app | EXTEND | the steward: a sentence in a closed part, and the address of one, open the part and land there
+2026-12-27 | the owner | escape-closes | EXTEND | the steward: Escape closes an open part and leaves the essay, with the app's keys and with the page's, and over the Menu it leaves the part alone
+2026-12-27 | the owner | changed-page-keeps-place | EXTEND | the steward: three places more in each part, which is closed when the reader comes back. The count of old places may be 80 to 149, it was 80 to 99: the pages are shorter, so 24 steps down them meet other blocks
+2026-12-27 | the owner | pages-fit-every-window, essays-hold-in-the-app, other-pages-hold-in-the-app | EXTEND | the steward: every part is opened and measured at each size. The website's rows and its slim bar left the list of bars that must not show, since they are the app's design now. The wait for a page's measure is 40 seconds, it was 25
 2026-12-27 | the owner | site-outcomes | EXTEND | each publish starts the website's run. The hourly timer was started by GitHub three times in 14 hours
 2026-12-27 | Duet's seventh walk | home-turn-keeps-place | EXTEND | the steward: scrolled down, a tap on the clock, a turn there and back and a new start: the top each time. The test moved Home with a finger alone, and a tap on the clock tells no scroll phase
 2026-12-27 | the full run | open-screen-comes-back, mark | EXTEND | the mark is out: the app lost no tap. After a turn the tool no longer waited for what moves, and the finger came down in the half second in which iOS slides a screen up and hands no app a tap on it. The tool waits again once the app has started anew, and one tap has to do

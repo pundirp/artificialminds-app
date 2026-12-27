@@ -1088,7 +1088,7 @@ The owner reversed the 1.0 decision of sitting 14 (Task 4, "1.0 shows the pages 
 
 The bundle was refreshed on 23 December from the live site. That day's site differs in more than its words, so the tools and the reader learned five things:
 - One bar over every page (`header.am-band`, `nav#am-mini`) and the site's Continue reading (`nav.cr`) are hidden by `Contract/reader.css`; an experiment, which has no reader.css, by `tidyTop` in `reader.js`.
-- The site's script folds the headings marked `data-apx2-part`. `reader.js` takes that mark off while the page is parsed, so the appendix stays open.
+- The site's script folds the headings marked `data-apx2-part`. Until 27 December `reader.js` took that mark off while the page was parsed, so the appendix stayed open. It is folded in the app too since then: see "The appendix folds" below.
 - Five essays lost their Further reading. `tools/sync-index-words.py SITE_DIR --structure` takes such a change of the appendix lists from the site map; without the flag it stops, as before. It reads the site map's named groups.
 - The site names the menu drawings by the article's number (`p1` to `p12`), the app asks by the piece's id. `tools/bundle-pages.py` and `tools/bundle-cards.py` keep each drawing under the address the app asks for. Before `app.json` lists these files, `App/Support/SiteCards.swift` must ask by number.
 - The site's search index has the numbers 1 to 12 itself, so it is bundled byte for byte.
@@ -1148,3 +1148,19 @@ A full refresh in the order above. Every page's HTML changed, no word of the ind
 - The drawings of articles 2 and 10 are the site's files again; their pixels are those the app had.
 - `bundle-files.py` and `bundle-cards.py` read the live site. On a day when the copy and the live site differ, answer their
   reads from the copy. Three files that the first one's manifest no longer names were deleted.
+
+## The appendix folds, as on the website (27 December 2026)
+
+The owner, on build 52: the articles are way too long with the appendix open. That takes back his decision of 22 December. The site's own
+script and style do the folding, byte for byte. `reader.js` works round them and goes by what they leave on the page:
+- A part's heading is never drawn, open or closed. Its row `#apx2-<key>` stands for it, so whatever lands on the heading, or on the box round
+  it, lands on the row (`landing`), and Contents knows the part by its row (`addBack`). The index keeps its ids.
+- To open a part, the row is sent the event `beforematch`, which the site's script takes from the browser's own search: it opens the part with no movement.
+- WebKit gives the words of a closed part a height all the same, as it does in a closed `<details>`. `folded` names the row or box that hides a block.
+- An open part does not count in the share of the page that goes to the app (`share`), so Continue reading and "finished" stay as they were. The place kept is the essay's own, and after a quit the list is closed.
+- The site's slim bar hangs from the foot of the app's bar and goes up to the clock's band with it (`--am-away` in `reader.css`). A landing inside a part leaves room for it.
+- The rows are set in pixels on the site. They follow the reader's text size here.
+- A table or a figure in a part is fitted to the window when the part opens, since a closed one has no size (`watchParts`).
+- A number in the text that opens a source still opens the app's note, and the sources stay closed under it.
+- Escape closes the open part first. The reader asks the page before it goes back (`escape` in `ReaderView`), and not while a sheet stands over it.
+  Command-[ takes the same way.

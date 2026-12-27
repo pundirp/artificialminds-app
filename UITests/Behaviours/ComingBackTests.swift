@@ -3,7 +3,7 @@ import XCTest
 /// What Home offers to read on, and what the app shows after a quit. The kept place itself is in ContinueReadingTests and ReadingTests.
 final class ComingBackTests: FingerCase {
     /// Home's strip offers the first essay on a first launch, one that was opened and not read, then the one that was read, and it goes back to
-    /// that one when another was read to the end of its own text, with the appendix still ahead. What it offers when nothing is left
+    /// that one when another was read to the end of its own text, with a part of the appendix open and still ahead. What it offers when nothing is left
     /// unfinished is held by the unit tests of the rule (ContinueReading in AMCoreTests).
     func testAFinishedEssayGivesWay() {
         launch()
@@ -23,7 +23,10 @@ final class ComingBackTests: FingerCase {
         openEssay(.attention)
         read(for: 20)
         goToChapter("conclusion")
-        bring(app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'What we simplified'")).firstMatch, "the start of the appendix")
+        let part = partRow("Glossary")
+        bring(part, "the glossary's row in the appendix")
+        tap(part, "the glossary's row in the appendix")
+        until("the glossary stands open") { pageHas("The position table holds") }
         XCTAssertFalse(isInReach(app.webViews.staticTexts["Continue reading"].firstMatch), "the page goes on far below")
         sleep(3)                             // the place is written down every two seconds at most
         leaveTheReader()

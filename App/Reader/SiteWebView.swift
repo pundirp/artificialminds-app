@@ -8,6 +8,8 @@ enum BridgeEvent {
     case place(ReadingPlace)
     case restoredPosition(headingID: String?, progress: Double)
     case book(Bool)
+    /// A part of the appendix stands open, or none does.
+    case part(Bool)
     case bars(up: Bool)
     /// The page, or the Canon's open book, went more than one screen down, or came back from there.
     case far(Bool)
@@ -93,6 +95,8 @@ struct SiteWebView: UIViewRepresentable {
     var insets: EdgeInsets = EdgeInsets()
     /// A chapter to go to: its element id and a number that changes with every request (the Contents sheet).
     var dismissBook = 0
+    /// Escape was pressed while a part of the appendix stood open: the page is asked first; the number changes each time.
+    var pageEscape = 0
     var jump: ReaderJump? = nil
     /// The page goes to its top (ReaderTop, a tap on the clock); the number changes each time.
     var toTop = 0
@@ -728,6 +732,11 @@ struct SiteWebView: UIViewRepresentable {
             context.coordinator.bookToken = dismissBook
             context.coordinator.send(["type": "dismissBook"])
         }
+        if pageEscape != coordinator.escapeToken {
+            coordinator.escapeToken = pageEscape
+            // With the Menu, Contents or a note over the page the key was for that sheet, and the part stays as it is.
+            if !Self.isCovered(web) { coordinator.escape { used in if !used { coordinator.parent.onKey?("escape") } } }
+        }
         if keyScroll.token != context.coordinator.keyToken {
             context.coordinator.keyToken = keyScroll.token
             context.coordinator.send(["type": "scroll", "page": keyScroll.page, "down": keyScroll.down])
@@ -743,6 +752,13 @@ struct SiteWebView: UIViewRepresentable {
             context.coordinator.watchSteady(landing: true)
             #endif
         }
+    }
+
+    /// A sheet stands over the web view, or is just leaving.
+    private static func isCovered(_ web: WKWebView) -> Bool {
+        var top = web.window?.rootViewController
+        while let p = top?.presentedViewController { top = p }
+        return !(top.flatMap(\.viewIfLoaded).map(web.isDescendant(of:)) ?? true)
     }
 
     /// The website's own top bar and menu, hidden from the app side: the selectors the site uses today (its
@@ -911,6 +927,7 @@ struct SiteWebView: UIViewRepresentable {
         }
 
         var bookToken = 0
+        var escapeToken = 0
         var topToken = 0
         var barAway: CGFloat = 0
         var jumpToken = 0
@@ -1153,6 +1170,8 @@ struct SiteWebView: UIViewRepresentable {
             switch type {
             case "book":
                 parent.onEvent(.book(body["open"] as? Bool == true))
+            case "part":
+                parent.onEvent(.part(body["open"] as? Bool == true))
             case "far":
                 if let far = body["far"] as? Bool { parent.onEvent(.far(far)) }
             case "shareArticle":

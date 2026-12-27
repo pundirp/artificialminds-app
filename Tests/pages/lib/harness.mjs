@@ -32,7 +32,8 @@ export function site(root) {
   const lost = pieces.filter((p) => !bundled.has(new URL(p.url).pathname)).map((p) => p.url);
   if (lost.length) throw new Error('Starter/app.json names pages that are not in Pages/manifest.json: ' + lost.join(', '));
   if (!pages.length) throw new Error('Pages/manifest.json holds no page');
-  return { root, files, pieces: byPath, pages, layer, fonts: standIns() };
+  const read = (p) => fs.readFileSync(path.join(root, files[p.url]), 'utf8');
+  return { root, files, pieces: byPath, pages, read, layer, fonts: standIns() };
 }
 
 // WKUserScript's two moments. At document start the page's root element exists; Playwright's script runs a little before.
@@ -41,10 +42,11 @@ const atEnd = (js) => `document.addEventListener('readystatechange', function f(
 const style = (css) => atStart(`var s=document.createElement('style');s.setAttribute('data-am','');s.textContent=${JSON.stringify(css)};(document.head||document.documentElement).appendChild(s);`);
 const handler = 'window.__am=[];window.webkit=window.webkit||{};window.webkit.messageHandlers={am:{postMessage:function(m){window.__am.push(JSON.parse(JSON.stringify(m)));}}};';
 
+// size.scale: the screen's points to a point of the page. A check that looks at places alone takes 1, which draws faster.
 // motion: 'reduce' (Reduce Motion on, as every page is measured) or 'no-preference'.
 export async function open(browser, s, target, size, factor, motion = 'reduce') {
   const experiment = target.kind === 'experiment', notes = [];
-  const context = await browser.newContext({ viewport: { width: size.width, height: size.height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
+  const context = await browser.newContext({ viewport: { width: size.width, height: size.height }, deviceScaleFactor: size.scale || 2, isMobile: true, hasTouch: true,
     reducedMotion: motion, colorScheme: 'light', serviceWorkers: 'block' });
   await context.route('**/*', async (route) => {
     const url = new URL(route.request().url());
@@ -75,11 +77,18 @@ export async function open(browser, s, target, size, factor, motion = 'reduce') 
       await page.evaluate((m) => window.__amReceive(m), { v: 1, type: 'ending', chapters: (p.chapters || []).map((c) => c.id), sections: (p.appendix || []).map((a) => ({ id: a.id, title: a.title })) });
     }
   }
-  // Read once from top to bottom, so that pictures and parts that wait for the reader are there. Then every fold opens.
+  // Read once from top to bottom, so that pictures and parts that wait for the reader are there. Then every fold opens, and
+  // each part of the appendix is read once and closed again, as the page has them.
   await page.evaluate(async () => {
     document.querySelectorAll('details').forEach((d) => { d.open = true; });
     const frame = () => new Promise((f) => requestAnimationFrame(f));
     for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight * 2) { scrollTo(0, y); await frame(); }
+    for (const p of window.APX2M ? APX2M.parts : []) {
+      p.btn.click();
+      for (const b of p.blocks) { b.scrollIntoView(); await frame(); }
+      for (let y = scrollY, to = p.row.getBoundingClientRect().top + y; y > to; y -= innerHeight * 2) { scrollTo(0, y); await frame(); }
+      p.btn.click();
+    }
     scrollTo(0, 0);
     await document.fonts.ready;
     if (!document.fonts.check('16px "Iowan Old Style"')) throw new Error('the stand-in fonts did not load');
@@ -100,6 +109,16 @@ export async function heldBack(p, selector) {
     e.style.minHeight = own;
     return short;
   }, selector);
+}
+
+// Opens the part of the appendix with this number by its row, or closes the open one (-1), and says how many there are.
+export async function openPart(p, k) {
+  return p.page.evaluate(async (k) => {
+    const parts = window.APX2M ? APX2M.parts : [], one = k < 0 ? parts.find((q) => q.open) : parts[k];
+    if (one && one.open !== (k >= 0)) one.btn.click();
+    for (let i = 0; i < 3; i++) await new Promise((f) => requestAnimationFrame(f));
+    return parts.length;
+  }, k);
 }
 
 export async function setText(p, target, factor) {

@@ -1,11 +1,12 @@
 // The work of layout-widths.mjs. Every page of the bundle opens in WebKit with the app's own layer on it and its rectangles
 // are measured (measure.js); no pictures are compared. A page opens at its own text size, and the larger sizes are then set
-// on the open page, as Settings does it: the largest in every window, all of them in a window with `every`.
+// on the open page, as Settings does it: the largest in every window, all of them in a window with `every`. At each size the
+// parts of the appendix are opened one after the other, and each is measured by itself.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { heldBack, launch, open, setText, site } from './harness.mjs';
+import { heldBack, launch, open, openPart, setText, site } from './harness.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MEASURE = fs.readFileSync(path.join(HERE, 'measure.js'), 'utf8');
@@ -42,7 +43,7 @@ export async function layout(check, windows, { root, out, only }) {
   const weight = (p) => fs.statSync(path.join(root, s.files[p.url])).size;
   const jobs = [...pages].sort((a, b) => weight(b) - weight(a)).flatMap((page) => windows.map((window) => ({ page, window })));
   const planned = jobs.reduce((n, j) => n + sizes(j.window).length, 0), faults = [], seconds = {};
-  let measured = 0, texts = 0;
+  let measured = 0, texts = 0, opened = 0;
   const known = JSON.parse(fs.readFileSync(path.join(HERE, '../known-faults.json'), 'utf8')).filter((k) => k.check === check);
   fs.mkdirSync(out, { recursive: true });
   const shot = new Set();
@@ -92,6 +93,31 @@ export async function layout(check, windows, { root, out, only }) {
     return r.labels;
   }
 
+  // The parts of the appendix, each open while it is measured, with its frame inside the window.
+  async function parts(o, page, window, factor, bases) {
+    const n = await openPart(o, -1), labels = [];
+    for (let k = 0; k < n; k++) {
+      await openPart(o, k);
+      const r = await o.page.evaluate(`(() => { const p = APX2M.parts[${k}]; window.__measureOnly = [p.row, ...p.blocks]; const r = ${MEASURE.replace(/^(\/\/.*\n)+/, '').trim()}; delete window.__measureOnly;
+        const f = document.querySelector('.apx2-box').getBoundingClientRect(), by = Math.max(-f.left, f.right - document.documentElement.clientWidth);
+        if (!p.open || r.texts < 4) r.faults.push({ kind: 'EMPTY', where: '#' + p.row.id, words: 'the open part draws no words', by: 0 });
+        if (by > 0) r.faults.push({ kind: 'BOX', where: '.apx2-box', words: 'the frame round an open part', by });
+        return r; })()`);
+      const base = bases && bases[k];
+      if (base) r.labels.forEach(([words, size, where], i) => {
+        if (base[i] && base[i][0] === words && base[i][1] && size > base[i][1] + .12) r.faults.push({ kind: 'GREW', where, words, by: Math.round((size - base[i][1]) * 10) / 10 });
+      });
+      for (const f of r.faults) {
+        const entry = { page: page.id, window: window.name, width: window.width, factor, ...f }, key = page.id + f.kind + f.where;
+        faults.push(entry);
+        if (f.box && !shot.has(key) && shot.size < 60) { shot.add(key); entry.shot = await picture(o.page, page, window, factor, f, shot.size); }
+      }
+      labels.push(r.labels); texts += r.texts; opened++;
+    }
+    await openPart(o, -1);
+    return labels;
+  }
+
   // A picture of the fault with the words' box drawn in red.
   async function picture(p, page, window, factor, f, n) {
     const file = `${check}-${String(n).padStart(2, '0')}-${page.id}-${window.width}-${percent(factor).slice(0, -1)}-${f.kind}.png`;
@@ -127,10 +153,11 @@ export async function layout(check, windows, { root, out, only }) {
       let o = null, factor = 1;
       try {
         o = await open(browser, s, page, window, 1, motion);
-        const base = await look(o, page, window, 1, null);
+        const base = await look(o, page, window, 1, null), bases = await parts(o, page, window, 1, null);
         for (factor of sizes(window).slice(1)) {
           await setText(o, page, factor);
           await look(o, page, window, factor, base);
+          await parts(o, page, window, factor, bases);
         }
       } catch (e) {
         faults.push({ page: page.id, window: window.name, width: window.width, factor, kind: 'FAILED', where: 'the page', words: String(e.message).split('\n')[0].slice(0, 300), by: 0 });
@@ -175,7 +202,7 @@ export async function layout(check, windows, { root, out, only }) {
   fs.writeFileSync(path.join(out, check + '.json'), JSON.stringify({ check, planned, measured, texts, seconds, faults }, null, 1));
   return {
     ok: !lines.some((l) => l.startsWith('FAULT')), lines,
-    summary: `${pages.length} pages${only ? ' (a part, chosen by hand)' : ''}, ${windows.length} windows (${windows.map((w) => w.width).join(', ')}), text ${offered.map(percent).join(', ')}: ${measured} of ${planned} measured, ${texts} pieces of text, ${groups.size} places with a fault, ${old.size} known, ${Math.round((Date.now() - started) / 1000)} s with ${workers} at a time`,
+    summary: `${pages.length} pages${only ? ' (a part, chosen by hand)' : ''}, ${windows.length} windows (${windows.map((w) => w.width).join(', ')}), text ${offered.map(percent).join(', ')}: ${measured} of ${planned} measured, ${opened} parts of the appendix opened, ${texts} pieces of text, ${groups.size} places with a fault, ${old.size} known, ${Math.round((Date.now() - started) / 1000)} s with ${workers} at a time`,
   };
 }
 
