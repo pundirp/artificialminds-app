@@ -66,11 +66,11 @@ I looked at each screen from the top to the end. "Right" is about the drawings, 
 | Who Killed Aldous Finch? | right | right | right, two small remarks |
 | How Attention Works in a Transformer | right, but see remark 1 | right, but see remark 1 | right, but see remark 1 |
 | The AI-Future Canon | right, one small remark | right | right |
-| Your Order Is on the Truck | right, one small remark | to come | right |
-| Folding a Protein, Folding a Shirt | right | to come | right |
-| Same Camera, New Lens | right | to come | right |
+| Your Order Is on the Truck | right, one small remark | right | right |
+| Folding a Protein, Folding a Shirt | right | right | right |
+| Same Camera, New Lens | right | right | right |
 | Still Point, the introduction | to come | to come | to come |
-| The five experiments | to come | to come | to come |
+| The five experiments | to come | to come | right |
 
 ### Remarks on the pages
 
