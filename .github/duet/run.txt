@@ -1,8 +1,7 @@
-Brief 8: the ending of an essay, and Home after a tap on the clock beside build 50
+Brief 8: review steps 1, 2, 6, 8 and 11, and the gallery's descriptions on iPhone SE
 app: main bc5154d1 (build 52)
-devices: se pro ipad
+devices: se pro
 commit: bc5154d1b7454eadd28ff5bbec3d1ac434b0c300
 site: ab86eee16c22bc9bf7bda709c423618e6df7e4e4
 wait: 5
 where: mac
-apps: b50=1b478aba938bc2db2b18cdfad39b776e54eb15eb

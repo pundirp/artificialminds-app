@@ -1,336 +1,124 @@
 {
 "se": [
 {
-"do": "swap",
-"to": "this",
-"fresh": true,
-"name": "swap-this",
+"do": "root",
+"name": "root",
 "shot": false,
-"settle": 1.5
+"settle": 0.8
 },
 {
-"do": "launch",
-"name": "k-top",
-"args": [],
-"settle": 2.5
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.2,
-"name": "k-down",
+"do": "home",
+"name": "r11-home",
 "settle": 2
 },
 {
-"do": "tapxy",
-"x": 0.13,
-"y": 0.012,
-"name": "k-clock",
-"settle": 3
-},
-{
-"do": "terminate",
-"name": "q",
-"shot": false,
-"settle": 1
-},
-{
-"do": "host",
-"what": "start",
-"to": "plain",
-"name": "start",
-"settle": 0,
-"shot": false
-},
-{
-"do": "wait",
-"seconds": 5,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "shot",
-"name": "k-clock-start"
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
 "do": "drag",
-"y1": 0.75,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.2,
-"name": "k-down2",
-"settle": 2
-},
-{
-"do": "tapxy",
-"x": 0.13,
-"y": 0.012,
-"name": "k-clock2",
-"settle": 3
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "k-left",
-"settle": 2.5
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "k-up",
-"settle": 2.5
-},
-{
-"do": "terminate",
-"name": "q",
-"shot": false,
-"settle": 1
-},
-{
-"do": "host",
-"what": "start",
-"to": "plain",
-"name": "start",
-"settle": 0,
-"shot": false
-},
-{
-"do": "wait",
-"seconds": 5,
-"name": "w",
-"shot": false,
-"settle": 0
+"x1": 0.5,
+"y1": 0.4,
+"x2": 0.5,
+"y2": 0.75,
+"seconds": 0.3,
+"hold": 0,
+"name": "r11-pulled",
+"settle": 2,
+"in": "springboard"
 },
 {
 "do": "shot",
-"name": "k-turned-start"
+"name": "r11-search-screen",
+"settle": 0.3,
+"dump": true,
+"in": "springboard"
 },
 {
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.2,
-"name": "k-down3",
-"settle": 2
-},
-{
-"do": "fling",
-"times": 3,
-"dir": "down",
-"name": "k-finger",
-"settle": 2.5
-},
-{
-"do": "terminate",
-"name": "q",
-"shot": false,
-"settle": 1
-},
-{
-"do": "host",
-"what": "start",
-"to": "plain",
-"name": "start",
-"settle": 0,
-"shot": false
-},
-{
-"do": "wait",
-"seconds": 5,
-"name": "w",
-"shot": false,
-"settle": 0
+"do": "type",
+"text": "Aldous Finch",
+"name": "r11-typed",
+"settle": 4,
+"in": "spotlight"
 },
 {
 "do": "shot",
-"name": "k-finger-start"
+"name": "r11-results",
+"settle": 3,
+"dump": true,
+"in": "spotlight"
+},
+{
+"do": "shot",
+"name": "r11-results-board",
+"settle": 0.3,
+"dump": true,
+"in": "springboard"
+},
+{
+"do": "host",
+"what": "crashes",
+"to": "review",
+"name": "crashes-review",
+"shot": false,
+"settle": 0
 }
 ],
 "pro": [
 {
-"do": "swap",
-"to": "this",
-"fresh": true,
-"name": "swap-this",
+"do": "root",
+"name": "root",
 "shot": false,
-"settle": 1.5
+"settle": 0.8
 },
 {
-"do": "launch",
-"name": "k-top",
-"args": [],
-"settle": 2.5
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.2,
-"name": "k-down",
+"do": "home",
+"name": "r11-home",
 "settle": 2
 },
 {
-"do": "tapxy",
-"x": 0.13,
-"y": 0.012,
-"name": "k-clock",
-"settle": 3
-},
-{
-"do": "terminate",
-"name": "q",
-"shot": false,
-"settle": 1
-},
-{
-"do": "host",
-"what": "start",
-"to": "plain",
-"name": "start",
-"settle": 0,
-"shot": false
-},
-{
-"do": "wait",
-"seconds": 5,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "shot",
-"name": "k-clock-start"
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
 "do": "drag",
-"y1": 0.75,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.2,
-"name": "k-down2",
-"settle": 2
-},
-{
-"do": "tapxy",
-"x": 0.13,
-"y": 0.012,
-"name": "k-clock2",
-"settle": 3
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "k-left",
-"settle": 2.5
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "k-up",
-"settle": 2.5
-},
-{
-"do": "terminate",
-"name": "q",
-"shot": false,
-"settle": 1
-},
-{
-"do": "host",
-"what": "start",
-"to": "plain",
-"name": "start",
-"settle": 0,
-"shot": false
-},
-{
-"do": "wait",
-"seconds": 5,
-"name": "w",
-"shot": false,
-"settle": 0
+"x1": 0.5,
+"y1": 0.4,
+"x2": 0.5,
+"y2": 0.75,
+"seconds": 0.3,
+"hold": 0,
+"name": "r11-pulled",
+"settle": 2,
+"in": "springboard"
 },
 {
 "do": "shot",
-"name": "k-turned-start"
+"name": "r11-search-screen",
+"settle": 0.3,
+"dump": true,
+"in": "springboard"
 },
 {
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.2,
-"name": "k-down3",
-"settle": 2
-},
-{
-"do": "fling",
-"times": 3,
-"dir": "down",
-"name": "k-finger",
-"settle": 2.5
-},
-{
-"do": "terminate",
-"name": "q",
-"shot": false,
-"settle": 1
-},
-{
-"do": "host",
-"what": "start",
-"to": "plain",
-"name": "start",
-"settle": 0,
-"shot": false
-},
-{
-"do": "wait",
-"seconds": 5,
-"name": "w",
-"shot": false,
-"settle": 0
+"do": "type",
+"text": "Aldous Finch",
+"name": "r11-typed",
+"settle": 4,
+"in": "spotlight"
 },
 {
 "do": "shot",
-"name": "k-finger-start"
+"name": "r11-results",
+"settle": 3,
+"dump": true,
+"in": "spotlight"
+},
+{
+"do": "shot",
+"name": "r11-results-board",
+"settle": 0.3,
+"dump": true,
+"in": "springboard"
+},
+{
+"do": "host",
+"what": "crashes",
+"to": "review",
+"name": "crashes-review",
+"shot": false,
+"settle": 0
 }
 ]
 }

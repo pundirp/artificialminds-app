@@ -2,1343 +2,17 @@
 "se": [
 {
 "do": "launch",
-"name": "fin",
+"name": "r1-first-open",
 "args": [],
 "settle": 2.5
 },
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-6a",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-6a",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "ffinch-open",
-"id": "tile-6a",
-"settle": 2.5,
-"need": true,
-"group": "ffinch",
-"hit": true,
-"shot": false
-},
-{
-"do": "fling",
-"times": 45,
-"name": "ffinch-foot",
-"settle": 1,
-"shot": false,
-"group": "ffinch"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "ffinch-seen",
-"max": 16,
-"from": 0.35,
-"to": 0.7,
-"settle": 2.5,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ffinch"
-},
-{
-"do": "film",
-"name": "home-fin-finch-up",
-"shot": false,
-"settle": 0.8,
-"group": "ffinch"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ffinch-away1",
-"settle": 1.2,
-"shot": false,
-"group": "ffinch"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ffinch-away2",
-"settle": 1.2,
-"shot": true,
-"group": "ffinch"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ffinch"
-},
-{
-"do": "film",
-"name": "home-fin-finch-play",
-"shot": false,
-"settle": 0.8,
-"group": "ffinch"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-down1",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-down2",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-down3",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-down4",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-down5",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-down6",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-down7",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-down8",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ffinch"
-},
-{
-"do": "shot",
-"name": "ffinch-played",
-"group": "ffinch"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "ffinch-back",
-"max": 6,
-"from": 0.4,
-"to": 0.6,
-"settle": 2.5,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ffinch"
-},
-{
-"do": "film",
-"name": "home-fin-finch-tap",
-"shot": false,
-"settle": 0.8,
-"group": "ffinch"
-},
-{
-"do": "tap",
-"name": "ffinch-tap",
-"settle": 3,
-"shot": false,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ffinch"
-},
-{
-"do": "tap",
-"name": "ffinch-tap2",
-"settle": 0.4,
-"shot": false,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ffinch"
-},
-{
-"do": "tap",
-"name": "ffinch-tap3",
-"settle": 3,
-"shot": false,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ffinch"
-},
-{
-"do": "drag",
-"y1": 0.6,
-"y2": 0.55,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ffinch-small",
-"settle": 2.5,
-"shot": false,
-"group": "ffinch"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ffinch"
-},
-{
-"do": "shot",
-"name": "ffinch-tapped",
-"group": "ffinch"
-},
-{
-"do": "dump-only",
-"name": "ffinch-l",
-"dump": true,
-"all": false,
-"shot": false,
-"settle": 0.2,
-"group": "ffinch"
-},
-{
-"do": "exists",
-"name": "ffinch-in-reader",
-"wait": 0.8,
-"shot": false,
-"settle": 0,
-"id": "reader-home",
-"group": "ffinch"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "until",
-"id": "tile-2b",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-2b",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "flaw-open",
-"id": "tile-2b",
-"settle": 2.5,
-"need": true,
-"group": "flaw",
-"hit": true,
-"shot": false
-},
-{
-"do": "fling",
-"times": 45,
-"name": "flaw-foot",
-"settle": 1,
-"shot": false,
-"group": "flaw"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "flaw-seen",
-"max": 16,
-"from": 0.35,
-"to": 0.7,
-"settle": 2.5,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "flaw"
-},
-{
-"do": "film",
-"name": "home-fin-law-up",
-"shot": false,
-"settle": 0.8,
-"group": "flaw"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "flaw-away1",
-"settle": 1.2,
-"shot": false,
-"group": "flaw"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "flaw-away2",
-"settle": 1.2,
-"shot": true,
-"group": "flaw"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "flaw"
-},
-{
-"do": "film",
-"name": "home-fin-law-play",
-"shot": false,
-"settle": 0.8,
-"group": "flaw"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-down1",
-"settle": 2.4,
-"shot": false,
-"group": "flaw"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-down2",
-"settle": 2.4,
-"shot": false,
-"group": "flaw"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-down3",
-"settle": 2.4,
-"shot": false,
-"group": "flaw"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-down4",
-"settle": 2.4,
-"shot": false,
-"group": "flaw"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-down5",
-"settle": 2.4,
-"shot": false,
-"group": "flaw"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-down6",
-"settle": 2.4,
-"shot": false,
-"group": "flaw"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-down7",
-"settle": 2.4,
-"shot": false,
-"group": "flaw"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-down8",
-"settle": 2.4,
-"shot": false,
-"group": "flaw"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "flaw"
-},
-{
-"do": "shot",
-"name": "flaw-played",
-"group": "flaw"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "flaw-back",
-"max": 6,
-"from": 0.4,
-"to": 0.6,
-"settle": 2.5,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "flaw"
-},
-{
-"do": "film",
-"name": "home-fin-law-tap",
-"shot": false,
-"settle": 0.8,
-"group": "flaw"
-},
-{
-"do": "tap",
-"name": "flaw-tap",
-"settle": 3,
-"shot": false,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "flaw"
-},
-{
-"do": "tap",
-"name": "flaw-tap2",
-"settle": 0.4,
-"shot": false,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "flaw"
-},
-{
-"do": "tap",
-"name": "flaw-tap3",
-"settle": 3,
-"shot": false,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "flaw"
-},
-{
-"do": "drag",
-"y1": 0.6,
-"y2": 0.55,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "flaw-small",
-"settle": 2.5,
-"shot": false,
-"group": "flaw"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "flaw"
-},
-{
-"do": "shot",
-"name": "flaw-tapped",
-"group": "flaw"
-},
-{
-"do": "dump-only",
-"name": "flaw-l",
-"dump": true,
-"all": false,
-"shot": false,
-"settle": 0.2,
-"group": "flaw"
-},
-{
-"do": "exists",
-"name": "flaw-in-reader",
-"wait": 0.8,
-"shot": false,
-"settle": 0,
-"id": "reader-home",
-"group": "flaw"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-8",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-8",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "ftruck-open",
-"id": "tile-8",
-"settle": 2.5,
-"need": true,
-"group": "ftruck",
-"hit": true,
-"shot": false
-},
-{
-"do": "fling",
-"times": 45,
-"name": "ftruck-foot",
-"settle": 1,
-"shot": false,
-"group": "ftruck"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "ftruck-seen",
-"max": 16,
-"from": 0.35,
-"to": 0.7,
-"settle": 2.5,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ftruck"
-},
-{
-"do": "film",
-"name": "home-fin-truck-up",
-"shot": false,
-"settle": 0.8,
-"group": "ftruck"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ftruck-away1",
-"settle": 1.2,
-"shot": false,
-"group": "ftruck"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ftruck-away2",
-"settle": 1.2,
-"shot": true,
-"group": "ftruck"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ftruck"
-},
-{
-"do": "film",
-"name": "home-fin-truck-play",
-"shot": false,
-"settle": 0.8,
-"group": "ftruck"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-down1",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-down2",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-down3",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-down4",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-down5",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-down6",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-down7",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-down8",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ftruck"
-},
-{
-"do": "shot",
-"name": "ftruck-played",
-"group": "ftruck"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "ftruck-back",
-"max": 6,
-"from": 0.4,
-"to": 0.6,
-"settle": 2.5,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ftruck"
-},
-{
-"do": "film",
-"name": "home-fin-truck-tap",
-"shot": false,
-"settle": 0.8,
-"group": "ftruck"
-},
-{
-"do": "tap",
-"name": "ftruck-tap",
-"settle": 3,
-"shot": false,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ftruck"
-},
-{
-"do": "tap",
-"name": "ftruck-tap2",
-"settle": 0.4,
-"shot": false,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ftruck"
-},
-{
-"do": "tap",
-"name": "ftruck-tap3",
-"settle": 3,
-"shot": false,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ftruck"
-},
-{
-"do": "drag",
-"y1": 0.6,
-"y2": 0.55,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ftruck-small",
-"settle": 2.5,
-"shot": false,
-"group": "ftruck"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ftruck"
-},
-{
-"do": "shot",
-"name": "ftruck-tapped",
-"group": "ftruck"
-},
-{
-"do": "dump-only",
-"name": "ftruck-l",
-"dump": true,
-"all": false,
-"shot": false,
-"settle": 0.2,
-"group": "ftruck"
-},
-{
-"do": "exists",
-"name": "ftruck-in-reader",
-"wait": 0.8,
-"shot": false,
-"settle": 0,
-"id": "reader-home",
-"group": "ftruck"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "until",
-"id": "tile-2a",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-2a",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "nofeel-open",
-"id": "tile-2a",
-"settle": 2.5,
-"need": true,
-"group": "nofeel",
-"hit": true,
-"shot": false
-},
-{
-"do": "fling",
-"times": 45,
-"name": "nofeel-foot",
-"settle": 2,
-"group": "nofeel"
-},
-{
-"do": "exists",
-"name": "nofeel-button",
-"wait": 1,
-"shot": false,
-"settle": 0,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "nofeel"
-},
-{
-"do": "drag",
-"y1": 0.35,
-"y2": 0.75,
-"name": "nofeel-up",
-"settle": 1.5,
-"group": "nofeel"
-},
-{
-"do": "drag",
-"y1": 0.35,
-"y2": 0.75,
-"name": "nofeel-up2",
-"settle": 1.5,
-"group": "nofeel"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-7",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-7",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "nocanon-open",
-"id": "tile-7",
-"settle": 2.5,
-"need": true,
-"group": "nocanon",
-"hit": true,
-"shot": false
-},
-{
-"do": "fling",
-"times": 45,
-"name": "nocanon-foot",
-"settle": 2,
-"group": "nocanon"
-},
-{
-"do": "exists",
-"name": "nocanon-button",
-"wait": 1,
-"shot": false,
-"settle": 0,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "nocanon"
-},
-{
-"do": "drag",
-"y1": 0.35,
-"y2": 0.75,
-"name": "nocanon-up",
-"settle": 1.5,
-"group": "nocanon"
-},
-{
-"do": "drag",
-"y1": 0.35,
-"y2": 0.75,
-"name": "nocanon-up2",
-"settle": 1.5,
-"group": "nocanon"
-}
-],
-"ipad": [
 {
 "do": "launch",
-"name": "fin",
-"args": [],
+"name": "r1-airplane",
+"args": [
+"-uiTestingOffline"
+],
 "settle": 2.5
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-6a",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-6a",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "ffinch-open",
-"id": "tile-6a",
-"settle": 2.5,
-"need": true,
-"group": "ffinch",
-"hit": true,
-"shot": false
-},
-{
-"do": "fling",
-"times": 45,
-"name": "ffinch-foot",
-"settle": 1,
-"shot": false,
-"group": "ffinch"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "ffinch-seen",
-"max": 16,
-"from": 0.35,
-"to": 0.7,
-"settle": 2.5,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ffinch"
-},
-{
-"do": "film",
-"name": "home-fin-finch-up",
-"shot": false,
-"settle": 0.8,
-"group": "ffinch"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ffinch-away1",
-"settle": 1.2,
-"shot": false,
-"group": "ffinch"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ffinch-away2",
-"settle": 1.2,
-"shot": true,
-"group": "ffinch"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ffinch"
-},
-{
-"do": "film",
-"name": "home-fin-finch-play",
-"shot": false,
-"settle": 0.8,
-"group": "ffinch"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-down1",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-down2",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-down3",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-down4",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-down5",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-down6",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-down7",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-down8",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ffinch"
-},
-{
-"do": "shot",
-"name": "ffinch-played",
-"group": "ffinch"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "ffinch-back",
-"max": 6,
-"from": 0.4,
-"to": 0.6,
-"settle": 2.5,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ffinch"
-},
-{
-"do": "film",
-"name": "home-fin-finch-tap",
-"shot": false,
-"settle": 0.8,
-"group": "ffinch"
-},
-{
-"do": "tap",
-"name": "ffinch-tap",
-"settle": 3,
-"shot": false,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ffinch"
-},
-{
-"do": "tap",
-"name": "ffinch-tap2",
-"settle": 0.4,
-"shot": false,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ffinch"
-},
-{
-"do": "tap",
-"name": "ffinch-tap3",
-"settle": 3,
-"shot": false,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ffinch"
-},
-{
-"do": "drag",
-"y1": 0.6,
-"y2": 0.55,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ffinch-small",
-"settle": 2.5,
-"shot": false,
-"group": "ffinch"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ffinch"
-},
-{
-"do": "shot",
-"name": "ffinch-tapped",
-"group": "ffinch"
-},
-{
-"do": "dump-only",
-"name": "ffinch-l",
-"dump": true,
-"all": false,
-"shot": false,
-"settle": 0.2,
-"group": "ffinch"
-},
-{
-"do": "exists",
-"name": "ffinch-in-reader",
-"wait": 0.8,
-"shot": false,
-"settle": 0,
-"id": "reader-home",
-"group": "ffinch"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
 },
 {
 "do": "root",
@@ -1366,634 +40,184 @@
 },
 {
 "do": "tap",
-"name": "flaw-open",
+"name": "r1-essay-open",
 "id": "tile-2b",
 "settle": 2.5,
 "need": true,
-"group": "flaw",
-"hit": true,
+"group": "r1-essay",
+"hit": true
+},
+{
+"do": "walk",
+"name": "r1-essay",
+"max": 4,
+"group": "r1-essay"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
 "shot": false
 },
 {
-"do": "fling",
-"times": 45,
-"name": "flaw-foot",
-"settle": 1,
-"shot": false,
-"group": "flaw"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "flaw-seen",
-"max": 16,
-"from": 0.35,
-"to": 0.7,
-"settle": 2.5,
-"has": "Replay the three bouncing dots",
+"do": "tap",
+"name": "r1-exp-open",
+"has": "The Mirror Search",
 "type": "button",
-"group": "flaw"
-},
-{
-"do": "film",
-"name": "home-fin-law-up",
-"shot": false,
-"settle": 0.8,
-"group": "flaw"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "flaw-away1",
-"settle": 1.2,
-"shot": false,
-"group": "flaw"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "flaw-away2",
-"settle": 1.2,
-"shot": true,
-"group": "flaw"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "flaw"
-},
-{
-"do": "film",
-"name": "home-fin-law-play",
-"shot": false,
-"settle": 0.8,
-"group": "flaw"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-down1",
-"settle": 2.4,
-"shot": false,
-"group": "flaw"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-down2",
-"settle": 2.4,
-"shot": false,
-"group": "flaw"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-down3",
-"settle": 2.4,
-"shot": false,
-"group": "flaw"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-down4",
-"settle": 2.4,
-"shot": false,
-"group": "flaw"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-down5",
-"settle": 2.4,
-"shot": false,
-"group": "flaw"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-down6",
-"settle": 2.4,
-"shot": false,
-"group": "flaw"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-down7",
-"settle": 2.4,
-"shot": false,
-"group": "flaw"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-down8",
-"settle": 2.4,
-"shot": false,
-"group": "flaw"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "flaw"
-},
-{
-"do": "shot",
-"name": "flaw-played",
-"group": "flaw"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "flaw-back",
-"max": 6,
-"from": 0.4,
-"to": 0.6,
-"settle": 2.5,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "flaw"
-},
-{
-"do": "film",
-"name": "home-fin-law-tap",
-"shot": false,
-"settle": 0.8,
-"group": "flaw"
+"settle": 2,
+"need": true,
+"group": "r1-exp"
 },
 {
 "do": "tap",
-"name": "flaw-tap",
-"settle": 3,
+"name": "r1-exp-begun",
+"label": "Begin",
+"settle": 1.5,
+"group": "r1-exp"
+},
+{
+"do": "root",
+"name": "root",
 "shot": false,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "flaw"
+"settle": 0.8
 },
 {
 "do": "tap",
-"name": "flaw-tap2",
-"settle": 0.4,
-"shot": false,
-"has": "Replay the three bouncing dots",
+"name": "h",
+"label": "Home",
 "type": "button",
-"group": "flaw"
+"settle": 1.5,
+"shot": false
 },
 {
 "do": "tap",
-"name": "flaw-tap3",
-"settle": 3,
-"shot": false,
-"has": "Replay the three bouncing dots",
+"name": "r1-search",
+"label": "Search",
 "type": "button",
-"group": "flaw"
+"settle": 1.5
 },
 {
-"do": "drag",
-"y1": 0.6,
-"y2": 0.55,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "flaw-small",
-"settle": 2.5,
+"do": "tap",
+"id": "search-field",
+"name": "f",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "clear",
+"n": 24,
+"name": "c",
+"shot": false
+},
+{
+"do": "type",
+"text": "memory\n",
+"name": "r1-search-typed",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "r1-search-open",
+"id": "search-row",
+"settle": 3
+},
+{
+"do": "root",
+"name": "root",
 "shot": false,
-"group": "flaw"
+"settle": 0.8
 },
 {
-"do": "cut",
-"name": "cut",
+"do": "root",
+"name": "root",
 "shot": false,
-"settle": 0.3,
-"group": "flaw"
+"settle": 0.8
 },
 {
-"do": "shot",
-"name": "flaw-tapped",
-"group": "flaw"
+"do": "tap",
+"name": "r1-gallery",
+"label": "Gallery",
+"type": "button",
+"settle": 1.5
 },
 {
-"do": "dump-only",
-"name": "flaw-l",
-"dump": true,
-"all": false,
+"do": "launch",
+"name": "r2-open",
+"args": [],
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
 "shot": false,
-"settle": 0.2,
-"group": "flaw"
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "r2-home",
+"label": "Home",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "r2-band",
+"id": "band-4",
+"wait": 3,
+"settle": 1.8
+},
+{
+"do": "tapxy",
+"x": 0.5,
+"y": 0.45,
+"name": "r2-card-tapped",
+"settle": 2.5
 },
 {
 "do": "exists",
-"name": "flaw-in-reader",
+"name": "r2-in-reader",
 "wait": 0.8,
 "shot": false,
 "settle": 0,
+"id": "reader-home"
+},
+{
+"do": "tap",
+"name": "r2-logo",
 "id": "reader-home",
-"group": "flaw"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-8",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-8",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "ftruck-open",
-"id": "tile-8",
-"settle": 2.5,
-"need": true,
-"group": "ftruck",
-"hit": true,
-"shot": false
-},
-{
-"do": "fling",
-"times": 45,
-"name": "ftruck-foot",
-"settle": 1,
-"shot": false,
-"group": "ftruck"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "ftruck-seen",
-"max": 16,
-"from": 0.35,
-"to": 0.7,
-"settle": 2.5,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ftruck"
-},
-{
-"do": "film",
-"name": "home-fin-truck-up",
-"shot": false,
-"settle": 0.8,
-"group": "ftruck"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ftruck-away1",
-"settle": 1.2,
-"shot": false,
-"group": "ftruck"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ftruck-away2",
-"settle": 1.2,
-"shot": true,
-"group": "ftruck"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ftruck"
-},
-{
-"do": "film",
-"name": "home-fin-truck-play",
-"shot": false,
-"settle": 0.8,
-"group": "ftruck"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-down1",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-down2",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-down3",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-down4",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-down5",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-down6",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-down7",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-down8",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ftruck"
-},
-{
-"do": "shot",
-"name": "ftruck-played",
-"group": "ftruck"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "ftruck-back",
-"max": 6,
-"from": 0.4,
-"to": 0.6,
-"settle": 2.5,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ftruck"
-},
-{
-"do": "film",
-"name": "home-fin-truck-tap",
-"shot": false,
-"settle": 0.8,
-"group": "ftruck"
-},
-{
-"do": "tap",
-"name": "ftruck-tap",
-"settle": 3,
-"shot": false,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ftruck"
-},
-{
-"do": "tap",
-"name": "ftruck-tap2",
-"settle": 0.4,
-"shot": false,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ftruck"
-},
-{
-"do": "tap",
-"name": "ftruck-tap3",
-"settle": 3,
-"shot": false,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ftruck"
-},
-{
-"do": "drag",
-"y1": 0.6,
-"y2": 0.55,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ftruck-small",
-"settle": 2.5,
-"shot": false,
-"group": "ftruck"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ftruck"
-},
-{
-"do": "shot",
-"name": "ftruck-tapped",
-"group": "ftruck"
-},
-{
-"do": "dump-only",
-"name": "ftruck-l",
-"dump": true,
-"all": false,
-"shot": false,
-"settle": 0.2,
-"group": "ftruck"
+"wait": 3,
+"settle": 1.8
 },
 {
 "do": "exists",
-"name": "ftruck-in-reader",
+"name": "r2-card-shut",
 "wait": 0.8,
 "shot": false,
 "settle": 0,
-"id": "reader-home",
-"group": "ftruck"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
+"id": "open-card-line"
 },
 {
 "do": "tap",
-"name": "menu",
-"label": "Menu",
+"name": "r2-latest",
+"label": "Latest",
 "type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "until",
-"id": "tile-2a",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-2a",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "nofeel-open",
-"id": "tile-2a",
-"settle": 2.5,
-"need": true,
-"group": "nofeel",
-"hit": true,
+"settle": 1.5,
 "shot": false
 },
 {
-"do": "fling",
-"times": 45,
-"name": "nofeel-foot",
-"settle": 2,
-"group": "nofeel"
-},
-{
-"do": "exists",
-"name": "nofeel-button",
-"wait": 1,
-"shot": false,
-"settle": 0,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "nofeel"
-},
-{
-"do": "drag",
-"y1": 0.35,
-"y2": 0.75,
-"name": "nofeel-up",
-"settle": 1.5,
-"group": "nofeel"
-},
-{
-"do": "drag",
-"y1": 0.35,
-"y2": 0.75,
-"name": "nofeel-up2",
-"settle": 1.5,
-"group": "nofeel"
+"do": "tap",
+"name": "r2-title",
+"id": "bar-title",
+"wait": 2,
+"settle": 1.5
 },
 {
 "do": "root",
@@ -2003,77 +227,154 @@
 },
 {
 "do": "tap",
-"name": "menu",
+"name": "m",
 "label": "Menu",
 "type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-7",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-7",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "nocanon-open",
-"id": "tile-7",
-"settle": 2.5,
-"need": true,
-"group": "nocanon",
-"hit": true,
 "shot": false
 },
 {
-"do": "fling",
-"times": 45,
-"name": "nocanon-foot",
-"settle": 2,
-"group": "nocanon"
+"do": "tap",
+"name": "r6-settings",
+"id": "menu-settings",
+"settle": 1.6
+},
+{
+"do": "audit",
+"name": "r6-settings-list",
+"settle": 0.2,
+"dump": true,
+"all": true
+},
+{
+"do": "slider",
+"id": "size-slider",
+"how": "tap",
+"name": "r6-stop-3",
+"settle": 0.8,
+"stop": 3
+},
+{
+"do": "slider",
+"id": "size-slider",
+"how": "tap",
+"name": "r6-stop-1",
+"settle": 0.8,
+"stop": 1
+},
+{
+"do": "slider",
+"id": "size-slider",
+"how": "small",
+"name": "r6-small",
+"settle": 0.8
+},
+{
+"do": "slider",
+"id": "size-slider",
+"how": "large",
+"name": "r6-large",
+"settle": 0.8
+},
+{
+"do": "slider",
+"id": "size-slider",
+"how": "drag",
+"name": "r6-drag",
+"settle": 0.8,
+"from": 1,
+"stop": 2
+},
+{
+"do": "slider",
+"id": "size-slider",
+"how": "drag",
+"name": "r6-back-0",
+"settle": 0.8,
+"from": 2,
+"stop": 0
+},
+{
+"do": "value",
+"id": "keep-gallery",
+"name": "r6-keep-before",
+"shot": false,
+"settle": 0
+},
+{
+"do": "tap",
+"name": "r6-keep-on",
+"id": "keep-gallery",
+"settle": 1
+},
+{
+"do": "value",
+"id": "keep-gallery",
+"name": "r6-keep-after",
+"shot": false,
+"settle": 0
+},
+{
+"do": "wait",
+"seconds": 12,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "until",
+"has": "Send a message",
+"name": "r6-foot",
+"max": 4,
+"from": 0.7,
+"to": 0.4
 },
 {
 "do": "exists",
-"name": "nocanon-button",
-"wait": 1,
+"name": "r6-send",
+"wait": 0.8,
 "shot": false,
 "settle": 0,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "nocanon"
+"has": "Send a message"
 },
 {
-"do": "drag",
-"y1": 0.35,
-"y2": 0.75,
-"name": "nocanon-up",
-"settle": 1.5,
-"group": "nocanon"
+"do": "exists",
+"name": "r6-about",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"has": "About Artificial Minds"
 },
 {
-"do": "drag",
-"y1": 0.35,
-"y2": 0.75,
-"name": "nocanon-up2",
-"settle": 1.5,
-"group": "nocanon"
+"do": "tap",
+"name": "r6-privacy",
+"has": "Privacy policy",
+"settle": 3
 },
 {
-"do": "rotate",
-"to": "left",
-"name": "fside",
+"do": "back",
+"name": "r6-privacy-back",
+"settle": 1.6
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+}
+],
+"pro": [
+{
+"do": "launch",
+"name": "r1-first-open",
+"args": [],
+"settle": 2.5
+},
+{
+"do": "launch",
+"name": "r1-airplane",
+"args": [
+"-uiTestingOffline"
+],
 "settle": 2.5
 },
 {
@@ -2091,282 +392,29 @@
 "settle": 1.0
 },
 {
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
 "do": "until",
-"id": "tile-6a",
+"id": "tile-2b",
 "from": 0.62,
 "to": 0.4,
 "max": 14,
-"name": "menu-to-6a",
+"name": "menu-to-2b",
 "shot": false,
 "settle": 0.3
 },
 {
 "do": "tap",
-"name": "ffinch-side-open",
-"id": "tile-6a",
+"name": "r1-essay-open",
+"id": "tile-2b",
 "settle": 2.5,
 "need": true,
-"group": "ffinch-side",
-"hit": true,
-"shot": false
+"group": "r1-essay",
+"hit": true
 },
 {
-"do": "fling",
-"times": 45,
-"name": "ffinch-side-foot",
-"settle": 1,
-"shot": false,
-"group": "ffinch-side"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "ffinch-side-seen",
-"max": 16,
-"from": 0.35,
-"to": 0.7,
-"settle": 2.5,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ffinch-side"
-},
-{
-"do": "film",
-"name": "home-fin-finch-side-up",
-"shot": false,
-"settle": 0.8,
-"group": "ffinch-side"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ffinch-side-away1",
-"settle": 1.2,
-"shot": false,
-"group": "ffinch-side"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ffinch-side-away2",
-"settle": 1.2,
-"shot": true,
-"group": "ffinch-side"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ffinch-side"
-},
-{
-"do": "film",
-"name": "home-fin-finch-side-play",
-"shot": false,
-"settle": 0.8,
-"group": "ffinch-side"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-side-down1",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-side"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-side-down2",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-side"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-side-down3",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-side"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-side-down4",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-side"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-side-down5",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-side"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-side-down6",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-side"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-side-down7",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-side"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-side-down8",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-side"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ffinch-side"
-},
-{
-"do": "shot",
-"name": "ffinch-side-played",
-"group": "ffinch-side"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "ffinch-side-back",
-"max": 6,
-"from": 0.4,
-"to": 0.6,
-"settle": 2.5,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ffinch-side"
-},
-{
-"do": "film",
-"name": "home-fin-finch-side-tap",
-"shot": false,
-"settle": 0.8,
-"group": "ffinch-side"
-},
-{
-"do": "tap",
-"name": "ffinch-side-tap",
-"settle": 3,
-"shot": false,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ffinch-side"
-},
-{
-"do": "tap",
-"name": "ffinch-side-tap2",
-"settle": 0.4,
-"shot": false,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ffinch-side"
-},
-{
-"do": "tap",
-"name": "ffinch-side-tap3",
-"settle": 3,
-"shot": false,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ffinch-side"
-},
-{
-"do": "drag",
-"y1": 0.6,
-"y2": 0.55,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ffinch-side-small",
-"settle": 2.5,
-"shot": false,
-"group": "ffinch-side"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ffinch-side"
-},
-{
-"do": "shot",
-"name": "ffinch-side-tapped",
-"group": "ffinch-side"
-},
-{
-"do": "dump-only",
-"name": "ffinch-side-l",
-"dump": true,
-"all": false,
-"shot": false,
-"settle": 0.2,
-"group": "ffinch-side"
-},
-{
-"do": "exists",
-"name": "ffinch-side-in-reader",
-"wait": 0.8,
-"shot": false,
-"settle": 0,
-"id": "reader-home",
-"group": "ffinch-side"
+"do": "walk",
+"name": "r1-essay",
+"max": 4,
+"group": "r1-essay"
 },
 {
 "do": "root",
@@ -2375,11 +423,386 @@
 "settle": 0.8
 },
 {
-"do": "rotate",
-"to": "portrait",
-"name": "fup",
-"settle": 2.5,
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
 "shot": false
+},
+{
+"do": "tap",
+"name": "r1-exp-open",
+"has": "The Mirror Search",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "r1-exp"
+},
+{
+"do": "tap",
+"name": "r1-exp-begun",
+"label": "Begin",
+"settle": 1.5,
+"group": "r1-exp"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "r1-search",
+"label": "Search",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "tap",
+"id": "search-field",
+"name": "f",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "clear",
+"n": 24,
+"name": "c",
+"shot": false
+},
+{
+"do": "type",
+"text": "memory\n",
+"name": "r1-search-typed",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "r1-search-open",
+"id": "search-row",
+"settle": 3
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "r1-gallery",
+"label": "Gallery",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "launch",
+"name": "r2-open",
+"args": [],
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "r2-home",
+"label": "Home",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "r2-band",
+"id": "band-4",
+"wait": 3,
+"settle": 1.8
+},
+{
+"do": "tapxy",
+"x": 0.5,
+"y": 0.45,
+"name": "r2-card-tapped",
+"settle": 2.5
+},
+{
+"do": "exists",
+"name": "r2-in-reader",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "reader-home"
+},
+{
+"do": "tap",
+"name": "r2-logo",
+"id": "reader-home",
+"wait": 3,
+"settle": 1.8
+},
+{
+"do": "exists",
+"name": "r2-card-shut",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "open-card-line"
+},
+{
+"do": "tap",
+"name": "r2-latest",
+"label": "Latest",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "r2-title",
+"id": "bar-title",
+"wait": 2,
+"settle": 1.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false
+},
+{
+"do": "tap",
+"name": "r6-settings",
+"id": "menu-settings",
+"settle": 1.6
+},
+{
+"do": "audit",
+"name": "r6-settings-list",
+"settle": 0.2,
+"dump": true,
+"all": true
+},
+{
+"do": "slider",
+"id": "size-slider",
+"how": "tap",
+"name": "r6-stop-3",
+"settle": 0.8,
+"stop": 3
+},
+{
+"do": "slider",
+"id": "size-slider",
+"how": "tap",
+"name": "r6-stop-1",
+"settle": 0.8,
+"stop": 1
+},
+{
+"do": "slider",
+"id": "size-slider",
+"how": "small",
+"name": "r6-small",
+"settle": 0.8
+},
+{
+"do": "slider",
+"id": "size-slider",
+"how": "large",
+"name": "r6-large",
+"settle": 0.8
+},
+{
+"do": "slider",
+"id": "size-slider",
+"how": "drag",
+"name": "r6-drag",
+"settle": 0.8,
+"from": 1,
+"stop": 2
+},
+{
+"do": "slider",
+"id": "size-slider",
+"how": "drag",
+"name": "r6-back-0",
+"settle": 0.8,
+"from": 2,
+"stop": 0
+},
+{
+"do": "value",
+"id": "keep-gallery",
+"name": "r6-keep-before",
+"shot": false,
+"settle": 0
+},
+{
+"do": "tap",
+"name": "r6-keep-on",
+"id": "keep-gallery",
+"settle": 1
+},
+{
+"do": "value",
+"id": "keep-gallery",
+"name": "r6-keep-after",
+"shot": false,
+"settle": 0
+},
+{
+"do": "wait",
+"seconds": 12,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "until",
+"has": "Send a message",
+"name": "r6-foot",
+"max": 4,
+"from": 0.7,
+"to": 0.4
+},
+{
+"do": "exists",
+"name": "r6-send",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"has": "Send a message"
+},
+{
+"do": "exists",
+"name": "r6-about",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"has": "About Artificial Minds"
+},
+{
+"do": "tap",
+"name": "r6-privacy",
+"has": "Privacy policy",
+"settle": 3
+},
+{
+"do": "back",
+"name": "r6-privacy-back",
+"settle": 1.6
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "host",
+"what": "motion",
+"to": "full",
+"name": "motion-full",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "terminate",
+"name": "q",
+"shot": false,
+"settle": 1
+},
+{
+"do": "film",
+"name": "home-open-tapband",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "host",
+"what": "start",
+"to": "plain",
+"name": "start-tapband",
+"settle": 0,
+"shot": false
+},
+{
+"do": "wait",
+"seconds": 1.6,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "touch",
+"x": 0.4,
+"y": 0.79,
+"name": "o-tapband",
+"settle": 0.1
+},
+{
+"do": "wait",
+"seconds": 2.5,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "shot",
+"name": "o-tapband-end",
+"settle": 0.2
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
 }
 ]
 }

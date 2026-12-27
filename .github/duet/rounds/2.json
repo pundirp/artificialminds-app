@@ -1,2090 +1,268 @@
 {
 "se": [
 {
-"do": "host",
-"what": "motion",
-"to": "reduced",
-"name": "motion-reduced",
-"settle": 1.5,
-"shot": false
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
 },
 {
-"do": "launch",
-"name": "fst",
-"args": [],
+"do": "tap",
+"name": "r8-gallery",
+"label": "Gallery",
+"type": "button",
 "settle": 2.5
 },
 {
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
+"do": "tap",
+"name": "r8-about",
+"has": "About Still Point",
+"wait": 2,
+"settle": 2
 },
 {
 "do": "tap",
-"name": "menu",
-"label": "Menu",
+"name": "r8-about-shut",
+"has": "About Still Point",
+"wait": 2,
+"settle": 1.5
+},
+{
+"do": "until",
+"label": "Eight Hundred Years on One Stone",
 "type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-6a",
-"from": 0.62,
+"name": "r8-found",
+"max": 8,
+"from": 0.7,
 "to": 0.4,
-"max": 14,
-"name": "menu-to-6a",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "ffinch-still-open",
-"id": "tile-6a",
-"settle": 2.5,
-"need": true,
-"group": "ffinch-still",
-"hit": true,
 "shot": false
 },
 {
-"do": "fling",
-"times": 45,
-"name": "ffinch-still-foot",
-"settle": 1,
-"shot": false,
-"group": "ffinch-still"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "ffinch-still-seen",
-"max": 16,
-"from": 0.35,
-"to": 0.7,
-"settle": 2.5,
-"has": "read A Talking Machine",
-"group": "ffinch-still"
-},
-{
-"do": "film",
-"name": "home-fin-finch-still-up",
-"shot": false,
-"settle": 0.8,
-"group": "ffinch-still"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ffinch-still-away1",
-"settle": 1.2,
-"shot": false,
-"group": "ffinch-still"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ffinch-still-away2",
-"settle": 1.2,
-"shot": true,
-"group": "ffinch-still"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ffinch-still"
-},
-{
-"do": "film",
-"name": "home-fin-finch-still-play",
-"shot": false,
-"settle": 0.8,
-"group": "ffinch-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-still-down1",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-still-down2",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-still-down3",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-still-down4",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-still-down5",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-still-down6",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-still-down7",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-still-down8",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-still"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ffinch-still"
-},
-{
-"do": "shot",
-"name": "ffinch-still-played",
-"group": "ffinch-still"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "ffinch-still-back",
-"max": 6,
-"from": 0.4,
-"to": 0.6,
-"settle": 2.5,
-"has": "read A Talking Machine",
-"group": "ffinch-still"
-},
-{
-"do": "shot",
-"name": "ffinch-still-still",
-"settle": 1,
-"group": "ffinch-still"
-},
-{
-"do": "dump-only",
-"name": "ffinch-still-l",
-"dump": true,
-"all": false,
-"shot": false,
-"settle": 0.2,
-"group": "ffinch-still"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
 "do": "tap",
-"name": "menu",
-"label": "Menu",
+"name": "r8-picture",
+"label": "Eight Hundred Years on One Stone",
 "type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "until",
-"id": "tile-2b",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-2b",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "flaw-still-open",
-"id": "tile-2b",
-"settle": 2.5,
-"need": true,
-"group": "flaw-still",
-"hit": true,
-"shot": false
-},
-{
-"do": "fling",
-"times": 45,
-"name": "flaw-still-foot",
-"settle": 1,
-"shot": false,
-"group": "flaw-still"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "flaw-still-seen",
-"max": 16,
-"from": 0.35,
-"to": 0.7,
-"settle": 2.5,
-"has": "just taking shape",
-"group": "flaw-still"
-},
-{
-"do": "film",
-"name": "home-fin-law-still-up",
-"shot": false,
-"settle": 0.8,
-"group": "flaw-still"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "flaw-still-away1",
-"settle": 1.2,
-"shot": false,
-"group": "flaw-still"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "flaw-still-away2",
-"settle": 1.2,
-"shot": true,
-"group": "flaw-still"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "flaw-still"
-},
-{
-"do": "film",
-"name": "home-fin-law-still-play",
-"shot": false,
-"settle": 0.8,
-"group": "flaw-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-still-down1",
-"settle": 2.4,
-"shot": false,
-"group": "flaw-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-still-down2",
-"settle": 2.4,
-"shot": false,
-"group": "flaw-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-still-down3",
-"settle": 2.4,
-"shot": false,
-"group": "flaw-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-still-down4",
-"settle": 2.4,
-"shot": false,
-"group": "flaw-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-still-down5",
-"settle": 2.4,
-"shot": false,
-"group": "flaw-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-still-down6",
-"settle": 2.4,
-"shot": false,
-"group": "flaw-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-still-down7",
-"settle": 2.4,
-"shot": false,
-"group": "flaw-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-still-down8",
-"settle": 2.4,
-"shot": false,
-"group": "flaw-still"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "flaw-still"
+"settle": 3
 },
 {
 "do": "shot",
-"name": "flaw-still-played",
-"group": "flaw-still"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "flaw-still-back",
-"max": 6,
-"from": 0.4,
-"to": 0.6,
-"settle": 2.5,
-"has": "just taking shape",
-"group": "flaw-still"
-},
-{
-"do": "shot",
-"name": "flaw-still-still",
-"settle": 1,
-"group": "flaw-still"
-},
-{
-"do": "dump-only",
-"name": "flaw-still-l",
-"dump": true,
-"all": false,
-"shot": false,
+"name": "r8-labels",
 "settle": 0.2,
-"group": "flaw-still"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
+"dump": true
 },
 {
 "do": "tap",
-"name": "menu",
-"label": "Menu",
+"name": "r8-note",
+"id": "viewer-about",
+"wait": 2,
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "r8-note-shut",
+"id": "viewer-about",
+"wait": 2,
+"settle": 1
+},
+{
+"do": "tap",
+"name": "r8-more",
+"label": "More",
 "type": "button",
-"shot": false,
-"settle": 1.0
+"settle": 1.2
 },
 {
 "do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
+"name": "r8-copied",
+"label": "Copy link",
+"type": "button",
 "settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-8",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-8",
-"shot": false,
-"settle": 0.3
 },
 {
 "do": "tap",
-"name": "ftruck-still-open",
-"id": "tile-8",
-"settle": 2.5,
-"need": true,
-"group": "ftruck-still",
-"hit": true,
-"shot": false
-},
-{
-"do": "fling",
-"times": 45,
-"name": "ftruck-still-foot",
-"settle": 1,
-"shot": false,
-"group": "ftruck-still"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "ftruck-still-seen",
-"max": 16,
-"from": 0.35,
-"to": 0.7,
-"settle": 2.5,
-"has": "before she sends the reply",
-"group": "ftruck-still"
-},
-{
-"do": "film",
-"name": "home-fin-truck-still-up",
-"shot": false,
-"settle": 0.8,
-"group": "ftruck-still"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ftruck-still-away1",
+"name": "r8-more-2",
+"label": "More",
+"type": "button",
 "settle": 1.2,
-"shot": false,
-"group": "ftruck-still"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ftruck-still-away2",
-"settle": 1.2,
-"shot": true,
-"group": "ftruck-still"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ftruck-still"
-},
-{
-"do": "film",
-"name": "home-fin-truck-still-play",
-"shot": false,
-"settle": 0.8,
-"group": "ftruck-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-still-down1",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-still-down2",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-still-down3",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-still-down4",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-still-down5",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-still-down6",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-still-down7",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-still-down8",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck-still"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ftruck-still"
-},
-{
-"do": "shot",
-"name": "ftruck-still-played",
-"group": "ftruck-still"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "ftruck-still-back",
-"max": 6,
-"from": 0.4,
-"to": 0.6,
-"settle": 2.5,
-"has": "before she sends the reply",
-"group": "ftruck-still"
-},
-{
-"do": "shot",
-"name": "ftruck-still-still",
-"settle": 1,
-"group": "ftruck-still"
-},
-{
-"do": "dump-only",
-"name": "ftruck-still-l",
-"dump": true,
-"all": false,
-"shot": false,
-"settle": 0.2,
-"group": "ftruck-still"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "host",
-"what": "motion",
-"to": "full",
-"name": "motion-full",
-"settle": 1.5,
 "shot": false
 },
 {
-"do": "host",
-"what": "textsize",
-"to": "accessibility-extra-extra-extra-large",
-"name": "textsize-accessibility-extra-extra-extra-large",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "launch",
-"name": "fbig",
-"args": [],
+"do": "tap",
+"name": "r8-save",
+"label": "Save to Photos",
+"type": "button",
 "settle": 2.5
 },
 {
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
 "do": "tap",
-"name": "menu",
-"label": "Menu",
+"name": "r8-allowed",
+"id": "kTCCServicePhotosAdd-allow-button",
 "type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-6a",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-6a",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "ffinch-ax-open",
-"id": "tile-6a",
-"settle": 2.5,
-"need": true,
-"group": "ffinch-ax",
-"hit": true,
-"shot": false
-},
-{
-"do": "fling",
-"times": 45,
-"name": "ffinch-ax-foot",
-"settle": 1,
-"shot": false,
-"group": "ffinch-ax"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "ffinch-ax-seen",
-"max": 16,
-"from": 0.35,
-"to": 0.7,
-"settle": 2.5,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ffinch-ax"
-},
-{
-"do": "film",
-"name": "home-fin-finch-ax-up",
-"shot": false,
+"wait": 3,
 "settle": 0.8,
-"group": "ffinch-ax"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ffinch-ax-away1",
-"settle": 1.2,
-"shot": false,
-"group": "ffinch-ax"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ffinch-ax-away2",
-"settle": 1.2,
-"shot": true,
-"group": "ffinch-ax"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ffinch-ax"
-},
-{
-"do": "film",
-"name": "home-fin-finch-ax-play",
-"shot": false,
-"settle": 0.8,
-"group": "ffinch-ax"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-ax-down1",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-ax"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-ax-down2",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-ax"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-ax-down3",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-ax"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-ax-down4",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-ax"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-ax-down5",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-ax"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-ax-down6",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-ax"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-ax-down7",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-ax"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-ax-down8",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-ax"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ffinch-ax"
+"in": "springboard"
 },
 {
 "do": "shot",
-"name": "ffinch-ax-played",
-"group": "ffinch-ax"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "ffinch-ax-back",
-"max": 6,
-"from": 0.4,
-"to": 0.6,
-"settle": 2.5,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ffinch-ax"
-},
-{
-"do": "film",
-"name": "home-fin-finch-ax-tap",
-"shot": false,
-"settle": 0.8,
-"group": "ffinch-ax"
-},
-{
-"do": "tap",
-"name": "ffinch-ax-tap",
-"settle": 3,
-"shot": false,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ffinch-ax"
-},
-{
-"do": "tap",
-"name": "ffinch-ax-tap2",
-"settle": 0.4,
-"shot": false,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ffinch-ax"
-},
-{
-"do": "tap",
-"name": "ffinch-ax-tap3",
-"settle": 3,
-"shot": false,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ffinch-ax"
-},
-{
-"do": "drag",
-"y1": 0.6,
-"y2": 0.55,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ffinch-ax-small",
-"settle": 2.5,
-"shot": false,
-"group": "ffinch-ax"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ffinch-ax"
+"name": "r8-saved",
+"settle": 0.1
 },
 {
 "do": "shot",
-"name": "ffinch-ax-tapped",
-"group": "ffinch-ax"
+"name": "r8-saved-later",
+"settle": 2
 },
 {
-"do": "dump-only",
-"name": "ffinch-ax-l",
-"dump": true,
-"all": false,
-"shot": false,
-"settle": 0.2,
-"group": "ffinch-ax"
-},
-{
-"do": "exists",
-"name": "ffinch-ax-in-reader",
-"wait": 0.8,
-"shot": false,
-"settle": 0,
-"id": "reader-home",
-"group": "ffinch-ax"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "host",
-"what": "textsize",
-"to": "large",
-"name": "textsize-large",
-"settle": 1.5,
+"do": "tap",
+"name": "r8-more-3",
+"label": "More",
+"type": "button",
+"settle": 1.2,
 "shot": false
+},
+{
+"do": "tap",
+"name": "r8-share",
+"label": "Share",
+"type": "button",
+"settle": 3
+},
+{
+"do": "unshare",
+"name": "away"
 }
 ],
-"ipad": [
+"pro": [
 {
-"do": "host",
-"what": "motion",
-"to": "reduced",
-"name": "motion-reduced",
-"settle": 1.5,
-"shot": false
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
 },
 {
-"do": "launch",
-"name": "fst",
-"args": [],
+"do": "tap",
+"name": "r8-gallery",
+"label": "Gallery",
+"type": "button",
 "settle": 2.5
 },
 {
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
+"do": "tap",
+"name": "r8-about",
+"has": "About Still Point",
+"wait": 2,
+"settle": 2
 },
 {
 "do": "tap",
-"name": "menu",
-"label": "Menu",
+"name": "r8-about-shut",
+"has": "About Still Point",
+"wait": 2,
+"settle": 1.5
+},
+{
+"do": "until",
+"label": "Eight Hundred Years on One Stone",
 "type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-6a",
-"from": 0.62,
+"name": "r8-found",
+"max": 8,
+"from": 0.7,
 "to": 0.4,
-"max": 14,
-"name": "menu-to-6a",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "ffinch-still-open",
-"id": "tile-6a",
-"settle": 2.5,
-"need": true,
-"group": "ffinch-still",
-"hit": true,
 "shot": false
 },
 {
-"do": "fling",
-"times": 45,
-"name": "ffinch-still-foot",
-"settle": 1,
-"shot": false,
-"group": "ffinch-still"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "ffinch-still-seen",
-"max": 16,
-"from": 0.35,
-"to": 0.7,
-"settle": 2.5,
-"has": "read A Talking Machine",
-"group": "ffinch-still"
-},
-{
-"do": "film",
-"name": "home-fin-finch-still-up",
-"shot": false,
-"settle": 0.8,
-"group": "ffinch-still"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ffinch-still-away1",
-"settle": 1.2,
-"shot": false,
-"group": "ffinch-still"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ffinch-still-away2",
-"settle": 1.2,
-"shot": true,
-"group": "ffinch-still"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ffinch-still"
-},
-{
-"do": "film",
-"name": "home-fin-finch-still-play",
-"shot": false,
-"settle": 0.8,
-"group": "ffinch-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-still-down1",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-still-down2",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-still-down3",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-still-down4",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-still-down5",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-still-down6",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-still-down7",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-still-down8",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-still"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ffinch-still"
-},
-{
-"do": "shot",
-"name": "ffinch-still-played",
-"group": "ffinch-still"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "ffinch-still-back",
-"max": 6,
-"from": 0.4,
-"to": 0.6,
-"settle": 2.5,
-"has": "read A Talking Machine",
-"group": "ffinch-still"
-},
-{
-"do": "shot",
-"name": "ffinch-still-still",
-"settle": 1,
-"group": "ffinch-still"
-},
-{
-"do": "dump-only",
-"name": "ffinch-still-l",
-"dump": true,
-"all": false,
-"shot": false,
-"settle": 0.2,
-"group": "ffinch-still"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
 "do": "tap",
-"name": "menu",
-"label": "Menu",
+"name": "r8-picture",
+"label": "Eight Hundred Years on One Stone",
 "type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "until",
-"id": "tile-2b",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-2b",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "flaw-still-open",
-"id": "tile-2b",
-"settle": 2.5,
-"need": true,
-"group": "flaw-still",
-"hit": true,
-"shot": false
-},
-{
-"do": "fling",
-"times": 45,
-"name": "flaw-still-foot",
-"settle": 1,
-"shot": false,
-"group": "flaw-still"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "flaw-still-seen",
-"max": 16,
-"from": 0.35,
-"to": 0.7,
-"settle": 2.5,
-"has": "just taking shape",
-"group": "flaw-still"
-},
-{
-"do": "film",
-"name": "home-fin-law-still-up",
-"shot": false,
-"settle": 0.8,
-"group": "flaw-still"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "flaw-still-away1",
-"settle": 1.2,
-"shot": false,
-"group": "flaw-still"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "flaw-still-away2",
-"settle": 1.2,
-"shot": true,
-"group": "flaw-still"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "flaw-still"
-},
-{
-"do": "film",
-"name": "home-fin-law-still-play",
-"shot": false,
-"settle": 0.8,
-"group": "flaw-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-still-down1",
-"settle": 2.4,
-"shot": false,
-"group": "flaw-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-still-down2",
-"settle": 2.4,
-"shot": false,
-"group": "flaw-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-still-down3",
-"settle": 2.4,
-"shot": false,
-"group": "flaw-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-still-down4",
-"settle": 2.4,
-"shot": false,
-"group": "flaw-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-still-down5",
-"settle": 2.4,
-"shot": false,
-"group": "flaw-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-still-down6",
-"settle": 2.4,
-"shot": false,
-"group": "flaw-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-still-down7",
-"settle": 2.4,
-"shot": false,
-"group": "flaw-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "flaw-still-down8",
-"settle": 2.4,
-"shot": false,
-"group": "flaw-still"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "flaw-still"
+"settle": 3
 },
 {
 "do": "shot",
-"name": "flaw-still-played",
-"group": "flaw-still"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "flaw-still-back",
-"max": 6,
-"from": 0.4,
-"to": 0.6,
-"settle": 2.5,
-"has": "just taking shape",
-"group": "flaw-still"
-},
-{
-"do": "shot",
-"name": "flaw-still-still",
-"settle": 1,
-"group": "flaw-still"
-},
-{
-"do": "dump-only",
-"name": "flaw-still-l",
-"dump": true,
-"all": false,
-"shot": false,
+"name": "r8-labels",
 "settle": 0.2,
-"group": "flaw-still"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
+"dump": true
 },
 {
 "do": "tap",
-"name": "menu",
-"label": "Menu",
+"name": "r8-note",
+"id": "viewer-about",
+"wait": 2,
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "r8-note-shut",
+"id": "viewer-about",
+"wait": 2,
+"settle": 1
+},
+{
+"do": "tap",
+"name": "r8-more",
+"label": "More",
 "type": "button",
-"shot": false,
-"settle": 1.0
+"settle": 1.2
 },
 {
 "do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
+"name": "r8-copied",
+"label": "Copy link",
+"type": "button",
 "settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-8",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-8",
-"shot": false,
-"settle": 0.3
 },
 {
 "do": "tap",
-"name": "ftruck-still-open",
-"id": "tile-8",
-"settle": 2.5,
-"need": true,
-"group": "ftruck-still",
-"hit": true,
-"shot": false
-},
-{
-"do": "fling",
-"times": 45,
-"name": "ftruck-still-foot",
-"settle": 1,
-"shot": false,
-"group": "ftruck-still"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "ftruck-still-seen",
-"max": 16,
-"from": 0.35,
-"to": 0.7,
-"settle": 2.5,
-"has": "before she sends the reply",
-"group": "ftruck-still"
-},
-{
-"do": "film",
-"name": "home-fin-truck-still-up",
-"shot": false,
-"settle": 0.8,
-"group": "ftruck-still"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ftruck-still-away1",
+"name": "r8-more-2",
+"label": "More",
+"type": "button",
 "settle": 1.2,
-"shot": false,
-"group": "ftruck-still"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ftruck-still-away2",
-"settle": 1.2,
-"shot": true,
-"group": "ftruck-still"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ftruck-still"
-},
-{
-"do": "film",
-"name": "home-fin-truck-still-play",
-"shot": false,
-"settle": 0.8,
-"group": "ftruck-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-still-down1",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-still-down2",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-still-down3",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-still-down4",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-still-down5",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-still-down6",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-still-down7",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck-still"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ftruck-still-down8",
-"settle": 2.4,
-"shot": false,
-"group": "ftruck-still"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ftruck-still"
-},
-{
-"do": "shot",
-"name": "ftruck-still-played",
-"group": "ftruck-still"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "ftruck-still-back",
-"max": 6,
-"from": 0.4,
-"to": 0.6,
-"settle": 2.5,
-"has": "before she sends the reply",
-"group": "ftruck-still"
-},
-{
-"do": "shot",
-"name": "ftruck-still-still",
-"settle": 1,
-"group": "ftruck-still"
-},
-{
-"do": "dump-only",
-"name": "ftruck-still-l",
-"dump": true,
-"all": false,
-"shot": false,
-"settle": 0.2,
-"group": "ftruck-still"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "host",
-"what": "motion",
-"to": "full",
-"name": "motion-full",
-"settle": 1.5,
 "shot": false
 },
 {
-"do": "host",
-"what": "textsize",
-"to": "accessibility-extra-extra-extra-large",
-"name": "textsize-accessibility-extra-extra-extra-large",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "launch",
-"name": "fbig",
-"args": [],
+"do": "tap",
+"name": "r8-save",
+"label": "Save to Photos",
+"type": "button",
 "settle": 2.5
 },
 {
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
 "do": "tap",
-"name": "menu",
-"label": "Menu",
+"name": "r8-allowed",
+"id": "kTCCServicePhotosAdd-allow-button",
 "type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-6a",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-6a",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "ffinch-ax-open",
-"id": "tile-6a",
-"settle": 2.5,
-"need": true,
-"group": "ffinch-ax",
-"hit": true,
-"shot": false
-},
-{
-"do": "fling",
-"times": 45,
-"name": "ffinch-ax-foot",
-"settle": 1,
-"shot": false,
-"group": "ffinch-ax"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "ffinch-ax-seen",
-"max": 16,
-"from": 0.35,
-"to": 0.7,
-"settle": 2.5,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ffinch-ax"
-},
-{
-"do": "film",
-"name": "home-fin-finch-ax-up",
-"shot": false,
+"wait": 3,
 "settle": 0.8,
-"group": "ffinch-ax"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ffinch-ax-away1",
-"settle": 1.2,
-"shot": false,
-"group": "ffinch-ax"
-},
-{
-"do": "drag",
-"y1": 0.25,
-"y2": 0.85,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ffinch-ax-away2",
-"settle": 1.2,
-"shot": true,
-"group": "ffinch-ax"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ffinch-ax"
-},
-{
-"do": "film",
-"name": "home-fin-finch-ax-play",
-"shot": false,
-"settle": 0.8,
-"group": "ffinch-ax"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-ax-down1",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-ax"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-ax-down2",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-ax"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-ax-down3",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-ax"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-ax-down4",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-ax"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-ax-down5",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-ax"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-ax-down6",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-ax"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-ax-down7",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-ax"
-},
-{
-"do": "drag",
-"y1": 0.75,
-"y2": 0.55,
-"seconds": 0.6,
-"hold": 0.25,
-"name": "ffinch-ax-down8",
-"settle": 2.4,
-"shot": false,
-"group": "ffinch-ax"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ffinch-ax"
+"in": "springboard"
 },
 {
 "do": "shot",
-"name": "ffinch-ax-played",
-"group": "ffinch-ax"
-},
-{
-"do": "until",
-"dir": "down",
-"name": "ffinch-ax-back",
-"max": 6,
-"from": 0.4,
-"to": 0.6,
-"settle": 2.5,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ffinch-ax"
-},
-{
-"do": "film",
-"name": "home-fin-finch-ax-tap",
-"shot": false,
-"settle": 0.8,
-"group": "ffinch-ax"
-},
-{
-"do": "tap",
-"name": "ffinch-ax-tap",
-"settle": 3,
-"shot": false,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ffinch-ax"
-},
-{
-"do": "tap",
-"name": "ffinch-ax-tap2",
-"settle": 0.4,
-"shot": false,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ffinch-ax"
-},
-{
-"do": "tap",
-"name": "ffinch-ax-tap3",
-"settle": 3,
-"shot": false,
-"has": "Replay the three bouncing dots",
-"type": "button",
-"group": "ffinch-ax"
-},
-{
-"do": "drag",
-"y1": 0.6,
-"y2": 0.55,
-"seconds": 0.4,
-"hold": 0.2,
-"name": "ffinch-ax-small",
-"settle": 2.5,
-"shot": false,
-"group": "ffinch-ax"
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3,
-"group": "ffinch-ax"
+"name": "r8-saved",
+"settle": 0.1
 },
 {
 "do": "shot",
-"name": "ffinch-ax-tapped",
-"group": "ffinch-ax"
+"name": "r8-saved-later",
+"settle": 2
 },
 {
-"do": "dump-only",
-"name": "ffinch-ax-l",
-"dump": true,
-"all": false,
-"shot": false,
-"settle": 0.2,
-"group": "ffinch-ax"
-},
-{
-"do": "exists",
-"name": "ffinch-ax-in-reader",
-"wait": 0.8,
-"shot": false,
-"settle": 0,
-"id": "reader-home",
-"group": "ffinch-ax"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "host",
-"what": "textsize",
-"to": "large",
-"name": "textsize-large",
-"settle": 1.5,
+"do": "tap",
+"name": "r8-more-3",
+"label": "More",
+"type": "button",
+"settle": 1.2,
 "shot": false
+},
+{
+"do": "tap",
+"name": "r8-share",
+"label": "Share",
+"type": "button",
+"settle": 3
+},
+{
+"do": "unshare",
+"name": "away"
 }
 ]
 }
