@@ -104,7 +104,7 @@ extension FingerCase {
         let a = part ?? readable
         let high = a.maxY > barFoot + 200 ? max(a.minY + 10, barFoot + 10) : a.minY + 10
         let d = max(20 - a.height, min(from == nil ? a.maxY - 10 - high : a.height - 20, dy))
-        let low = min(a.maxY - 10, window.height * 0.9)      // never from the screen's foot, where the system listens
+        let low = min(a.maxY - 10, window.minY + window.height * 0.9)      // never from the screen's foot, where the system listens
         let start = from ?? CGPoint(x: x ?? a.minX + a.width * 0.62, y: d < 0 ? low : high)
         at(start).press(forDuration: rest, thenDragTo: at(CGPoint(x: start.x, y: start.y + d)),
                         withVelocity: XCUIGestureVelocity(speed), thenHoldForDuration: hold)

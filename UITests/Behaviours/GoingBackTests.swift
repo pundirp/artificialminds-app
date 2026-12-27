@@ -105,7 +105,8 @@ final class GoingBackTests: FingerCase {
           return JSON.stringify({ left: words.length ? Math.round(Math.min.apply(null, words.map(function (r) { return r.left; }))) : -1, wide: words.length ? Math.round(words[1].width) : -1, top: words.length ? Math.round(bar.getBoundingClientRect().top) : -1, page: innerWidth }); })()
         """)
         sleep(1)
-        knownWindow = nil                    // the app starts large, and the system makes its window small again
+        knownWindow = nil                    // the app starts large, and now and then the system does not make its window small again
+        if window.width > 500 { makeTheWindowSmall() }
         let close = app.webViews.buttons["Close"].firstMatch
         for _ in 0..<3 { drag(-0.6 * readable.height) }
         until("the slim bar stands at the window's top") { !isInReach(app.readerLogo) && isInReach(close) && close.frame.minY < window.minY + 60 }
