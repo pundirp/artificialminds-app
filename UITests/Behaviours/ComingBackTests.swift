@@ -107,7 +107,21 @@ final class ComingBackTests: FingerCase {
         quitAndComeBack()
         appears(any("viewer-title"), "a picture, after a quit", within: Self.patienceAtStart)
         XCTAssertEqual(pictureName, tile.label, "the picture that was tapped last")
-        closeThePicture()
+        for pause in [0, 1, 3, 6] {
+            sleep(UInt32(pause))
+            let c = any("viewer-close")
+            say("DIAG pause \(pause): exists \(c.exists), frame \(c.exists ? c.frame : .null), hittable \(c.exists && c.isHittable), windows \(app.windows.count), alerts \(app.alerts.count)")
+            guard c.exists else { break }
+            tap(c, "Close, after \(pause)")
+            let gone = comes(within: 5) { !any("viewer-close").exists }
+            say("DIAG after pause \(pause): gone \(gone), title there \(any("viewer-title").exists)")
+            if gone { break }
+            let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); shot.lifetime = .keepAlways; add(shot)
+        }
+        let c = any("viewer-close")
+        if c.exists { app.swipeDown(); say("DIAG after a pull down: gone \(comes(within: 5) { !any("viewer-close").exists })") }
+        XCTFail("DIAG picture of the end")
+        return
         quitAndComeBack()
         until("the Gallery tab is back", within: Self.patienceAtStart) { tab("Gallery").exists && tab("Gallery").isSelected }
         sleep(3)

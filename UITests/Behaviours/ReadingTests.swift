@@ -240,6 +240,12 @@ final class ReadingTests: FingerCase {
                      "A magnifier examining word patterns", "A speech note and a key", "A bracketed list", "An unnumbered gauge with a low needle", "A lowered toggle switch",
                      "Candidate tickets with one selected", "A visible label on a page", "A gavel and its block", "A page with a watermark and an embossing press"]
         var ink: [String: Double] = [:]
+        let t0 = Date()
+        for _ in 0..<40 {
+            let all = pageItems().filter { names.contains($0.label) && readable.contains($0.frame) }
+            say("DIAG \(String(format: "%.1f", Date().timeIntervalSince(t0))) s: " + all.map { d in "\(d.label.prefix(12)) \(Int(d.frame.minY)) ink \(Int(look(d.frame).ink * 100))" }.joined(separator: ", ") + ", all ink \(Int(look(readable).ink * 100))")
+            if Date().timeIntervalSince(t0) > 40 { break }
+        }
         let end = Date().addingTimeInterval(70), room = readable
         while ink.count < names.count, Date() < end {
             for d in pageItems() where names.contains(d.label) && room.contains(d.frame) && d.frame.height > 20 {
