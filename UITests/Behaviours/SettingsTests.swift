@@ -162,7 +162,7 @@ final class SettingsTests: FingerCase {
             XCTAssertEqual((keep.value as? String)?.hasPrefix("Off"), true, "a finger that scrolled over the switch left it off")
         }
 
-        // On an iPad Pro 13-inch all of Settings fits, at the largest text too (gate run 52082855043), so nothing can pass under its title.
+        // On an iPad Pro 13-inch held upright all of Settings fits, at the largest text too (gate run 52082855043), so nothing can pass under its title.
         if isPad { closeSettings() } else { theWordsPassUnderACleanTitle(in: list) }
 
         launch(textSize: "AccessibilityXXXL")
