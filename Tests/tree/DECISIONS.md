@@ -3,6 +3,7 @@
 One line for each decision: date | who asked | behaviour | COVERED, EXTEND, NEW, OUT or WAITING | why.
 A change of the gate has the word "gate". A higher budget has "budget" and "owner approved". A mark on a red test has "mark".
 
+2026-12-27 | Duet's seventh walk | home-turn-keeps-place | EXTEND | the steward: scrolled down, a tap on the clock, a turn there and back and a new start: the top each time. The test moved Home with a finger alone, and a tap on the clock tells no scroll phase
 2026-12-27 | the full run | open-screen-comes-back, mark | EXTEND | the mark is out: the app lost no tap. After a turn the tool no longer waited for what moves, and the finger came down in the half second in which iOS slides a screen up and hands no app a tap on it. The tool waits again once the app has started anew, and one tap has to do
 2026-12-27 | the full run | offline-notice | EXTEND | the same cause on the phone: the tool waits again after the turn back, before Settings opens. One tap on Close, as before
 2026-12-27 | the full run | gallery-turn-keeps-place | EXTEND | the steward: a unit test holds which row is the reader's place, also with a strip of the row above still in sight. The screen test met that strip by chance, where its flicks ended (runs 52080676884 and 52088252612)
