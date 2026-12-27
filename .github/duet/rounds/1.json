@@ -2,6 +2,163 @@
 "ipad": [
 {
 "do": "launch",
+"name": "l9-open",
+"args": [],
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "l9-open",
+"has": "Where the Light Begins",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "l9"
+},
+{
+"do": "wait",
+"seconds": 1.5,
+"name": "w",
+"shot": false,
+"settle": 0,
+"group": "l9"
+},
+{
+"do": "until",
+"label": "Bee",
+"name": "l9-col",
+"from": 0.65,
+"to": 0.45,
+"max": 4,
+"group": "l9"
+},
+{
+"do": "exists",
+"name": "l9-at0",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"has": "The line where experience",
+"type": "slider",
+"group": "l9"
+},
+{
+"do": "dragel",
+"dy": 0.1,
+"name": "l9-dots",
+"settle": 1.2,
+"has": "The line where experience",
+"type": "slider",
+"group": "l9"
+},
+{
+"do": "exists",
+"name": "l9-at1",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"has": "The line where experience",
+"type": "slider",
+"group": "l9"
+},
+{
+"do": "dragel",
+"label": "Crow",
+"ox": -71,
+"oy": 18,
+"dy": 0.1,
+"name": "l9-knob",
+"settle": 1.2,
+"group": "l9"
+},
+{
+"do": "exists",
+"name": "l9-at2",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"has": "The line where experience",
+"type": "slider",
+"group": "l9"
+},
+{
+"do": "dragel",
+"dy": -0.08,
+"name": "l9-dots2",
+"settle": 1.2,
+"has": "The line where experience",
+"type": "slider",
+"group": "l9"
+},
+{
+"do": "exists",
+"name": "l9-at3",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"has": "The line where experience",
+"type": "slider",
+"group": "l9"
+},
+{
+"do": "until",
+"has": "Marker for artificial",
+"type": "slider",
+"name": "l9-mk",
+"max": 5,
+"from": 0.6,
+"to": 0.4,
+"group": "l9"
+},
+{
+"do": "dragel",
+"dy": -0.15,
+"name": "l9-marker",
+"settle": 1.5,
+"has": "Marker for artificial",
+"type": "slider",
+"group": "l9"
+},
+{
+"do": "dump-only",
+"name": "l9-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2,
+"group": "l9"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "l9-low",
+"settle": 0.9,
+"group": "l9"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "launch",
 "name": "n-open",
 "args": [],
 "settle": 4
@@ -327,6 +484,163 @@
 "mini": [
 {
 "do": "launch",
+"name": "l9-open",
+"args": [],
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "l9-open",
+"has": "Where the Light Begins",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "l9"
+},
+{
+"do": "wait",
+"seconds": 1.5,
+"name": "w",
+"shot": false,
+"settle": 0,
+"group": "l9"
+},
+{
+"do": "until",
+"label": "Bee",
+"name": "l9-col",
+"from": 0.65,
+"to": 0.45,
+"max": 4,
+"group": "l9"
+},
+{
+"do": "exists",
+"name": "l9-at0",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"has": "The line where experience",
+"type": "slider",
+"group": "l9"
+},
+{
+"do": "dragel",
+"dy": 0.1,
+"name": "l9-dots",
+"settle": 1.2,
+"has": "The line where experience",
+"type": "slider",
+"group": "l9"
+},
+{
+"do": "exists",
+"name": "l9-at1",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"has": "The line where experience",
+"type": "slider",
+"group": "l9"
+},
+{
+"do": "dragel",
+"label": "Crow",
+"ox": -71,
+"oy": 18,
+"dy": 0.1,
+"name": "l9-knob",
+"settle": 1.2,
+"group": "l9"
+},
+{
+"do": "exists",
+"name": "l9-at2",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"has": "The line where experience",
+"type": "slider",
+"group": "l9"
+},
+{
+"do": "dragel",
+"dy": -0.08,
+"name": "l9-dots2",
+"settle": 1.2,
+"has": "The line where experience",
+"type": "slider",
+"group": "l9"
+},
+{
+"do": "exists",
+"name": "l9-at3",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"has": "The line where experience",
+"type": "slider",
+"group": "l9"
+},
+{
+"do": "until",
+"has": "Marker for artificial",
+"type": "slider",
+"name": "l9-mk",
+"max": 5,
+"from": 0.6,
+"to": 0.4,
+"group": "l9"
+},
+{
+"do": "dragel",
+"dy": -0.15,
+"name": "l9-marker",
+"settle": 1.5,
+"has": "Marker for artificial",
+"type": "slider",
+"group": "l9"
+},
+{
+"do": "dump-only",
+"name": "l9-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2,
+"group": "l9"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "l9-low",
+"settle": 0.9,
+"group": "l9"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "launch",
 "name": "n-open",
 "args": [],
 "settle": 4
@@ -650,6 +964,163 @@
 }
 ],
 "se": [
+{
+"do": "launch",
+"name": "l9-open",
+"args": [],
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "l9-open",
+"has": "Where the Light Begins",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "l9"
+},
+{
+"do": "wait",
+"seconds": 1.5,
+"name": "w",
+"shot": false,
+"settle": 0,
+"group": "l9"
+},
+{
+"do": "until",
+"label": "Bee",
+"name": "l9-col",
+"from": 0.65,
+"to": 0.45,
+"max": 4,
+"group": "l9"
+},
+{
+"do": "exists",
+"name": "l9-at0",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"has": "The line where experience",
+"type": "slider",
+"group": "l9"
+},
+{
+"do": "dragel",
+"dy": 0.1,
+"name": "l9-dots",
+"settle": 1.2,
+"has": "The line where experience",
+"type": "slider",
+"group": "l9"
+},
+{
+"do": "exists",
+"name": "l9-at1",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"has": "The line where experience",
+"type": "slider",
+"group": "l9"
+},
+{
+"do": "dragel",
+"label": "Crow",
+"ox": -71,
+"oy": 18,
+"dy": 0.1,
+"name": "l9-knob",
+"settle": 1.2,
+"group": "l9"
+},
+{
+"do": "exists",
+"name": "l9-at2",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"has": "The line where experience",
+"type": "slider",
+"group": "l9"
+},
+{
+"do": "dragel",
+"dy": -0.08,
+"name": "l9-dots2",
+"settle": 1.2,
+"has": "The line where experience",
+"type": "slider",
+"group": "l9"
+},
+{
+"do": "exists",
+"name": "l9-at3",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"has": "The line where experience",
+"type": "slider",
+"group": "l9"
+},
+{
+"do": "until",
+"has": "Marker for artificial",
+"type": "slider",
+"name": "l9-mk",
+"max": 5,
+"from": 0.6,
+"to": 0.4,
+"group": "l9"
+},
+{
+"do": "dragel",
+"dy": -0.15,
+"name": "l9-marker",
+"settle": 1.5,
+"has": "Marker for artificial",
+"type": "slider",
+"group": "l9"
+},
+{
+"do": "dump-only",
+"name": "l9-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2,
+"group": "l9"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "l9-low",
+"settle": 0.9,
+"group": "l9"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
 {
 "do": "launch",
 "name": "se-w0",
