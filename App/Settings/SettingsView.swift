@@ -30,6 +30,7 @@ struct SettingsView: View {
             case .inApp: NavigationStack { sheet }
             }
         }
+        .background { NoKeyboardInSheet().frame(width: 0, height: 0).accessibilityHidden(true) }
         .presentationSizing(SettingsSizing(large: typeSize.isAccessibilitySize))
         .tint(Theme.ink)
         .background { KeyCatcher(escape: { dismiss() }).frame(width: 1, height: 1).accessibilityHidden(true) }   // Escape (B-19)
