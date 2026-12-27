@@ -8,6 +8,63 @@ import XCTest
 enum ToolWaits {
     nonisolated(unsafe) private static var kept: [(Method, IMP)] = []
 
+    /// Now and then the same happens as the keyboard goes away, mostly on an iPhone SE: 3 of 22 tries in run 52013344707. The app's
+    /// main thread was idle, its picture stood still and it answered a tap, but three such waits in a row ended the test at its three
+    /// minutes. So a wait of 20 seconds or more is told to `say`, and when animations alone were left and nothing moves on the screen,
+    /// the test goes on without the tool's wait until its end. An app whose own loop is busy is a frozen app, and an animation that a
+    /// reader sees without end is a fault: in both the tool goes on waiting, and the test ends at its three minutes.
+    nonisolated(unsafe) private static var told: ((String) -> Void)?
+    nonisolated(unsafe) private static var measured = false, inside = false
+
+    static func watch(_ say: @escaping (String) -> Void) {
+        told = say
+        inside = false
+        guard !measured, kept.isEmpty, let process: AnyClass = NSClassFromString("XCUIApplicationProcess") else { return }
+        measured = true
+        func timed(_ me: AnyObject, _ wait: () -> Void) {
+            if inside { return wait() }
+            inside = true
+            let began = Date()
+            wait()
+            inside = false
+            let took = Date().timeIntervalSince(began)
+            guard took >= 20 else { return }
+            func says(_ name: String) -> Bool? {
+                me.responds(to: NSSelectorFromString(name)) ? (me as? NSObject)?.value(forKey: name) as? Bool : nil
+            }
+            let loop = says("eventLoopHasIdled"), still = says("animationsHaveFinished"), alone = loop == true && still == false, moves = alone && screenMoves()
+            told?("the tool waited \(Int(took)) s for the app to come to rest, " + (moves ? "and something on the screen moves without end"
+                  : alone ? "for an animation alone, and nothing moves on the screen: from here on it does not wait"
+                  : "the app's loop idle: \(loop.map(String.init) ?? "not known"), animations over: \(still.map(String.init) ?? "not known")"))
+            if alone, !moves { off() }
+        }
+        typealias One = @convention(c) (AnyObject, Selector, Bool) -> Void
+        typealias Two = @convention(c) (AnyObject, Selector, Bool, Bool) -> Void
+        let a = NSSelectorFromString("waitForQuiescenceIncludingAnimationsIdle:"), b = NSSelectorFromString("waitForQuiescenceIncludingAnimationsIdle:isPreEvent:")
+        if let m = class_getInstanceMethod(process, a) {
+            let own = unsafeBitCast(method_getImplementation(m), to: One.self)
+            let block: @convention(block) (AnyObject, Bool) -> Void = { me, x in timed(me) { own(me, a, x) } }
+            method_setImplementation(m, imp_implementationWithBlock(block))
+        }
+        if let m = class_getInstanceMethod(process, b) {
+            let own = unsafeBitCast(method_getImplementation(m), to: Two.self)
+            let block: @convention(block) (AnyObject, Bool, Bool) -> Void = { me, x, y in timed(me) { own(me, b, x, y) } }
+            method_setImplementation(m, imp_implementationWithBlock(block))
+        }
+    }
+
+    /// Whether any point of the screen changes within three seconds. A picture that cannot be read counts as a change.
+    private static func screenMoves() -> Bool {
+        func points() -> Data? { XCUIScreen.main.screenshot().image.cgImage?.dataProvider?.data as Data? }
+        guard let first = points() else { return true }
+        let end = Date().addingTimeInterval(3)
+        while Date() < end {
+            usleep(130_000)
+            if points() != first { return true }
+        }
+        return false
+    }
+
     static func off() {
         guard kept.isEmpty, let process: AnyClass = NSClassFromString("XCUIApplicationProcess") else { return }
         let one: @convention(block) (AnyObject, Bool) -> Void = { _, _ in }

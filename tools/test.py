@@ -581,7 +581,7 @@ def ask_the_run(folder, rows, results, s):
         s["tested"] = f"Tested: {asked['head'][:8] or 'nothing'}" + (f" with main {asked['main'][:8]} in it." if asked["main"] else ".")
         s["cause"] = what_stopped(folder, asked, rows, results)
         s["problems"] = s["cause"][:1] + s["problems"]
-        s["notes"] += [x for x in found(folder, "notes.txt").splitlines() if x.strip()]
+        s["notes"] += [x for x in "\n".join(all_found(folder, "notes.txt")).splitlines() if x.strip()]
         for j in asked["jobs"]:
             if j["conclusion"] not in ("success", "skipped"):
                 steps = [name for name, end in j["steps"] if end not in ("success", "skipped")]

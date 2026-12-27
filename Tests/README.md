@@ -79,6 +79,10 @@ from the times in `seconds.json`: 87 minutes of the Mac in 6 jobs, 47 by the clo
 A new test needs nothing here: it has its places in the tree, and counts as 70 seconds until it is measured. After a full run
 `gh run download <run> -n summary -D <folder>` and `python3 tools/test.py full --keep-seconds <folder>` keep the new times.
 `Tests/full/servers.py` serves the made-up sites that a few tests need, on the Mac itself.
+When a test stands still for 25 seconds, `Tests/gate/stalls.py` keeps its last steps, the main threads of the app and of the test tool,
+and two pictures: the folder `stalls-...` in the job's files. An app frozen in its own code shows there. The tool alone can also wait
+for an animation that it never sees end, now and then as the keyboard goes: one minute, a line in the summary, and the test goes on
+if nothing moves on the screen.
 
 ## Into main
 
