@@ -108,7 +108,8 @@ final class ComingBackTests: FingerCase {
         appears(any("viewer-title"), "a picture, after a quit", within: Self.patienceAtStart)
         XCTAssertEqual(pictureName, tile.label, "the picture that was tapped last")
         tap(any("viewer-close"), "Close")
-        goes(any("viewer-close"), "the picture that came back, after one tap on Close")
+        let closed = comes(within: 8) { !any("viewer-close").exists }
+        if !closed { closeThePicture() }                                     // so that the rest is looked at too
         quitAndComeBack()
         until("the Gallery tab is back", within: Self.patienceAtStart) { tab("Gallery").exists && tab("Gallery").isSelected }
         sleep(3)
@@ -121,5 +122,6 @@ final class ComingBackTests: FingerCase {
         articleShown("About, after a quit", within: Self.patienceAtStart)
         leaveTheReader()
         XCTAssertTrue(tab("Gallery").isSelected, "with the Gallery under it")
+        XCTAssertTrue(closed, "the picture that came back, after one tap on Close")
     }
 }

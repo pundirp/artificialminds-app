@@ -243,11 +243,14 @@ final class ReadingTests: FingerCase {
         let end = Date().addingTimeInterval(70), room = readable
         while ink.count < names.count, Date() < end {
             for d in pageItems() where names.contains(d.label) && room.contains(d.frame) && d.frame.height > 20 {
-                // The faintest has a third of its points inked, blank old paper up to 6 in 100. A drawing has three seconds to come, as a reader would give it.
+                // The faintest has a third of its points inked, blank old paper up to 21 in 100. A drawing has three seconds to come, as a reader would give it.
                 // When the bar slides away the tool still gives a drawing's old place, up to 36 points too low (run 52074769639). The
                 // column of drawings holds nothing else, and the next one is far, so each is looked for a little higher too.
-                func seen() -> Double { [0, -12, -24, -36].map { look(d.frame.offsetBy(dx: 0, dy: $0)).ink }.max() ?? 0 }
-                _ = comes(within: 3) { seen() > 0.1 }
+                func seen() -> Double {
+                    let shot = XCUIScreen.main.screenshot().image
+                    return stride(from: 0, through: -36, by: -6).map { look(d.frame.offsetBy(dx: 0, dy: $0), in: shot).ink }.max() ?? 0
+                }
+                _ = comes(within: 3) { seen() > 0.25 }
                 ink[d.label] = max(ink[d.label] ?? 0, seen())
             }
             drag(-0.5 * room.height)
@@ -255,7 +258,7 @@ final class ReadingTests: FingerCase {
         }
         say("the drawings' ink: \(ink.mapValues { Int($0 * 100) })")
         XCTAssertGreaterThan(ink.count, 5, "drawings of the timeline stood on the screen")
-        XCTAssertEqual(ink.filter { $0.value < 0.1 }.keys.sorted(), [], "drawings that are not drawn")
+        XCTAssertEqual(ink.filter { $0.value < 0.25 }.keys.sorted(), [], "drawings that are not drawn")
     }
 
     // MARK: The bar

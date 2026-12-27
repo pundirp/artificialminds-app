@@ -56,23 +56,11 @@ enum ToolWaits {
     /// Whether any point of the screen changes within three seconds. A picture that cannot be read counts as a change.
     private static func screenMoves() -> Bool {
         func points() -> Data? { XCUIScreen.main.screenshot().image.cgImage?.dataProvider?.data as Data? }
-        guard let first = points(), let wide = XCUIScreen.main.screenshot().image.cgImage?.bytesPerRow else { return true }
+        guard let first = points() else { return true }
         let end = Date().addingTimeInterval(3)
         while Date() < end {
             usleep(130_000)
-            if let now = points(), now != first {
-                var rows = [Int](), columns = [Int]()
-                now.withUnsafeBytes { n in
-                    first.withUnsafeBytes { f in
-                        for i in stride(from: 0, to: min(n.count, f.count), by: 4) where n[i] != f[i] {
-                            rows.append(i / wide)
-                            columns.append(i % wide / 4)
-                        }
-                    }
-                }
-                told?("what moves: \(rows.count) points of the picture, rows \(rows.min() ?? -1) to \(rows.max() ?? -1), columns \(columns.min() ?? -1) to \(columns.max() ?? -1)")
-                return true
-            }
+            if points() != first { return true }
         }
         return false
     }
