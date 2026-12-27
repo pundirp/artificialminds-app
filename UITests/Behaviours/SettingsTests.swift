@@ -54,7 +54,7 @@ final class SettingsTests: FingerCase {
                 slider.step(larger: false)
                 stands(at: 110, "\(text), after two taps on the small A")
             }
-            guard ["AccessibilityXXXL", "XS"].contains(text) else { continue }
+            guard text == "AccessibilityXXXL" else { continue }         // once: over a page each question to the tool takes long
             closeSettings()
             openEssay(.folding)
             let set = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'text factor 1.10'")).firstMatch

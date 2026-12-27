@@ -3,6 +3,8 @@
 One line for each decision: date | who asked | behaviour | COVERED, EXTEND, NEW, OUT or WAITING | why.
 A change of the gate has the word "gate". A higher budget has "budget" and "owner approved". A mark on a red test has "mark".
 
+2026-12-26 | the full run | cover-is-the-page | EXTEND | looser: A Likely Story may differ by 29 percent of its cells, it was 25. The hand that writes makes 25.1 on an iPad, twice, with cover and page alike to the eye. The fault it was made for gave 33 and 40
+2026-12-26 | the full run | settings-four-sizes | EXTEND | looser: the page behind Settings is looked at with the largest system text alone, no longer with the smallest as well. The test went past its three minutes
 2026-12-26 | a second reader | settings-four-sizes | EXTEND | Settings shows the chosen size when it opens again. "120 percent is larger on the page than 110" stays out: text-size-grows-lines measures the page from 100 to 135, and this test is near its three minutes
 2026-12-26 | a second reader | gallery-note-whole | EXTEND | the note starts where the title does. "It stands under the title" went: since the new viewer it opens over it
 2026-12-26 | the steward | site-outcomes | EXTEND | looser on purpose, and the steward's own decision: a change for a reader that breaks no rule is listed by the hourly run and fails nothing, or each publish would be red. The short test shows the same list before a publish

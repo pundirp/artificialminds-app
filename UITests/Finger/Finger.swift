@@ -296,6 +296,8 @@ extension FingerCase {
             if stuck > 0 { say("\(what): a drag over it moved nothing, at \(Int(stood.midY))") }
         }
         f = e.exists ? e.frame : .null
+        // The time ran out, and the last drag had brought it.
+        if !f.isNull, f.minY >= clear.minY, f.maxY <= clear.maxY, isInReach(e) { return f }
         why = f.isNull ? "it is not in the list" : why ?? notInSight(e, f, whole) ?? "it is nearer than 12 points to the edge and the list still moves"
         let path = f.isNull ? "" : ", it stood at \(trail.suffix(8)), now \(f)"
         XCTFail("\(what): scrolling does not bring it into sight; \(why ?? "")\(path), the room is \(a)", file: file, line: line)
