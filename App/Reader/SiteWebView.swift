@@ -698,7 +698,8 @@ struct SiteWebView: UIViewRepresentable {
         // reader stays (step 4, S4-webkit-02). Without one, the reader goes back as before.
         let coordinator = context.coordinator
         (web as? KeyedWebView)?.onKey = onKey.map { pass in
-            { key in
+            { [weak web] key in
+                if key == "escape", let web, KeyCatcher.KeyView.closesWhatStandsOver(web) { return }
                 guard key == "escape", self.bridge else { pass(key); return }
                 coordinator.escape { used in if !used { pass(key) } }
             }
@@ -734,10 +735,7 @@ struct SiteWebView: UIViewRepresentable {
         }
         if pageEscape != coordinator.escapeToken {
             coordinator.escapeToken = pageEscape
-            // With the Menu, Contents or a note over the page nobody is reading the part: the key does what it does without one.
-            if Self.isCovered(web) { DispatchQueue.main.async { coordinator.parent.onKey?("escape") } } else {
-                coordinator.escape { used in if !used { coordinator.parent.onKey?("escape") } }
-            }
+            coordinator.escape { used in if !used { coordinator.parent.onKey?("escape") } }
         }
         if keyScroll.token != context.coordinator.keyToken {
             context.coordinator.keyToken = keyScroll.token
@@ -754,13 +752,6 @@ struct SiteWebView: UIViewRepresentable {
             context.coordinator.watchSteady(landing: true)
             #endif
         }
-    }
-
-    /// A sheet stands over the web view, or is just leaving.
-    private static func isCovered(_ web: WKWebView) -> Bool {
-        var top = web.window?.rootViewController
-        while let p = top?.presentedViewController { top = p }
-        return !(top.flatMap(\.viewIfLoaded).map(web.isDescendant(of:)) ?? true)
     }
 
     /// The website's own top bar and menu, hidden from the app side: the selectors the site uses today (its
@@ -1294,7 +1285,7 @@ struct SiteWebView: UIViewRepresentable {
                 if let q = body["quote"] as? String { parent.onEvent(.selection(quote: String(q.prefix(300)), fragment: body["fragment"] as? String ?? "")) }
             case "key":
                 // Escape or Command-[ the page received while it held the keys (B-19): the app's key commands missed it.
-                if body["key"] as? String == "escape" { parent.onKey?("escape") }
+                if body["key"] as? String == "escape", let web, !KeyCatcher.KeyView.closesWhatStandsOver(web) { parent.onKey?("escape") }
             default:
                 break
             }

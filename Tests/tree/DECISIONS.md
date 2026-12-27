@@ -3,6 +3,7 @@
 One line for each decision: date | who asked | behaviour | COVERED, EXTEND, NEW, OUT or WAITING | why.
 A change of the gate has the word "gate". A higher budget has "budget" and "owner approved". A mark on a red test has "mark".
 
+2026-12-27 | Duet's walk 8 | escape-closes | EXTEND | the steward: one Escape closes the panel alone, over a tab, a picture, an essay with an open part and two experiments. The test never opened a panel over a page
 2026-12-27 | the website | pages-fit-every-window | EXTEND | the cure for Where the Light Begins is on the site and in the bundle (79bde42), so its row UNSTEADY goes and the page is measured under Reduce Motion again, as all others are
 2026-12-27 | the owner | appendix-folds | NEW | the steward: the appendix is folded as on the website, which takes back his decision of 22 December. One page check in WebKit over the nine essays, with every way into a part, and one screen test in the full run
 2026-12-27 | the owner | contents-card-and-parts | EXTEND | the steward: a row of the appendix opens its part, is marked while it is open, and the last chapter is marked once it is closed

@@ -1169,6 +1169,7 @@ script and style do the folding, byte for byte. `reader.js` works round them and
 - The rows are set in pixels on the site. They follow the reader's text size here.
 - A table or a figure in a part is fitted to the window when the part opens, since a closed one has no size (`watchParts`).
 - A number in the text that opens a source still opens the app's note, and the sources stay closed under it.
-- Escape closes the open part first. The reader asks the page before it goes back (`escape` in `ReaderView`). While a sheet
-  stands over the page the key does what it does without an open part.
+- Escape closes the open part first. The reader asks the page before it goes back (`escape` in `ReaderView`).
   Command-[ takes the same way.
+- One Escape closes one thing. A sheet or the share panel leaves the keys with the screen under it, so that screen asks first whether
+  another stands over it, and hands Escape on (`closesWhatStandsOver` in `KeyCatcher`). A new sheet needs `closesOnEscape`.
