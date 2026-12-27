@@ -130,7 +130,7 @@ private struct OpeningPicture: View {
             let opening = Opening.shared, ms = opening.ms, all = g.frame(in: .global), safe = g.safeAreaInsets
             let window = CGRect(x: 0, y: 0, width: all.width + safe.leading + safe.trailing, height: all.height + safe.top + safe.bottom)
             let real = opening.settled
-            let first = LogoOpening.place(at: 0, column: safe.leading...(window.width - safe.trailing), height: window.height,
+            let first = LogoOpening.place(at: 0, column: safe.leading...max(safe.leading, window.width - safe.trailing), height: window.height,
                                           home: .init(x: 0, y: 0, width: bar * 2203 / 276))
             let name = real.map { r in
                 first.toward(LogoOpening.place(at: ms, column: r.home.minX...r.home.maxX, height: window.height,

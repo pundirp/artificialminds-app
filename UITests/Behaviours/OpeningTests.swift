@@ -100,7 +100,9 @@ final class OpeningTests: FingerCase {
         let cut = told()
         XCTAssertTrue(cut.ended.hasPrefix("a finger"), "the finger ends it, and not '\(cut.ended)'")
         XCTAssertGreaterThan(cut.of, 400, "it had played for a while")
-        XCTAssertEqual(Double(cut.at), Double(cut.of), accuracy: 60, "a turn does not start it again")
+        // It lags a little behind the time that went by: it skips nothing while the app is busy, as it is in a turn. One that starts again at
+        // the turn has a third of that time.
+        XCTAssertGreaterThan(Double(cut.at), Double(cut.of) * 0.7, "a turn does not start it again")
         XCTAssertEqual(cut.began, 1, "it began once")
         if cut.at < 2010 { XCTAssertEqual(cut.name.midY, whole.minY + whole.height * 0.47, accuracy: 3, "after the turn the name stands in the middle of the turned window") }
         XCTAssertFalse(cut.stands, "nothing of it is left")
