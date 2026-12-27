@@ -1,8 +1,8 @@
-the largest system text on iPad mini, Full Keyboard Access and Spotlight on iPad Pro 13
+what a finger missed: rows, the map, three experiments, one essay on iPad mini
 app: main 53556c3c
-devices: ipad mini
+devices: sea seb mini
 commit: 53556c3c8310cfa6f367146d061d537032d26271
 site: ab86eee16c22bc9bf7bda709c423618e6df7e4e4
 wait: 5
 where: mac
-try: 183431
+try: 190025
