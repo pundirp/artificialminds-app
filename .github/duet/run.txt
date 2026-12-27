@@ -1,4 +1,4 @@
-Brief 7: the eleven review steps
+Brief 7: the eleven review steps, with no picture that names a person
 app: main 1b478aba (build 50)
 devices: se pro
 commit: 1b478aba938bc2db2b18cdfad39b776e54eb15eb

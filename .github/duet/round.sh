@@ -50,6 +50,7 @@ for k in $KEYS; do
   for f in "$OUT/$k/"still-*.mp4; do [ -f "$f" ] && { b="$(basename "$f" .mp4)"; "$W/shift" "$f" "$OUT/$k/$b-moves" | sed "s/^/$k $b: /"; }; done
   [ -f "$OUT/$k/log.txt" ] && { python3 -I .github/duet/scrub.py "$OUT/$k/log.txt" > "$W/tmp.txt"; mv "$W/tmp.txt" "$OUT/$k/log.txt"; }
   # The files of a round can be downloaded from the run: no person's name leaves the Mac in them.
+  rm -f "$OUT/$k/"*about*.jpg "$OUT/$k/"*about*.txt   # the introduction of Still Point names a person: it is looked at by its steps in the log alone
   for f in "$OUT/$k/"*.txt; do [ -f "$f" ] && sed -E -i '' 's/, by [A-Z][a-z]+( [A-Z][a-z]+)?(: 70 Books)/\2/g' "$f"; done
   echo "DUET round $N $k: $(ls "$OUT/$k" | grep -c jpg) pictures, $([ -f "$W/$k/out/$N/DONE" ] && echo complete || echo NOT complete)"
 done
