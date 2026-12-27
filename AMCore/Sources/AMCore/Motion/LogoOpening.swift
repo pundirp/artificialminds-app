@@ -69,6 +69,8 @@ public enum LogoOpening {
         return max(whole, passed - max(0, home - whole))
     }
     static let whole = 2000.0
+    /// From here on the name moves up to the bar and the white draws up behind it.
+    public static let lifts = 2010.0
 
     /// How clearly the letters show, and all of the opening against the screen under it.
     public static func letters(at ms: Double) -> Double { portion(unit(ms / 1900), 0.505, 0.695) }

@@ -82,6 +82,36 @@ final class OpeningTests: FingerCase {
         XCTAssertTrue(left.ended.hasPrefix("away"), "leaving while the app loads ends it, and not '\(left.ended)'")
         XCTAssertEqual(left.began, 1, "it does not begin again on the way back")
         XCTAssertFalse(left.stands, "nothing of it stands over Home then")
+
+        if isPad { onItsSideItCoversTheTabsToo() }
+    }
+
+    /// On its side an iPad has the system's column of tabs beside Home. The opening is white over it as well, its drop and its name keep
+    /// to the middle of the window, and Home is red in the column from the moment that the white draws up from it. Ten times as slow.
+    private func onItsSideItCoversTheTabsToo() {
+        turn(.landscapeLeft)
+        launch(.fresh, Self.slowly)
+        let all = window, column = CGRect(x: all.minX, y: all.minY + 40, width: 180, height: all.height - 80)
+        for moment in 1...3 {
+            let now = told(), white = share(of: column, in: XCUIScreen.main.screenshot().image) { min($0, $1, $2) > 247 }
+            say("on its side, moment \(moment): \(white) of the column is white")
+            XCTAssertEqual(now.ended, "not", "the opening plays at moment \(moment)")
+            XCTAssertGreaterThan(white, 0.999, "at moment \(moment) the opening is white over the column of tabs too")
+            XCTAssertEqual(now.name.midX, all.midX, accuracy: 1, "at moment \(moment) the drop and the name keep to the window's middle")
+            sleep(2)
+        }
+        until("the name moves up to the bar", within: 25) { told().name.midY < all.height * 0.47 - 4 }
+        let film = watching(after: 7) {}
+        until("the opening is over", within: 12) { any("app-trace-opening").label.contains("ended done") }
+        // The chosen row's ground, right of its name.
+        let row = atRest(tab("Home")), ground = CGRect(x: row.minX + row.width * 0.6, y: row.midY - 5, width: row.width * 0.2, height: 10)
+        XCTAssertTrue(row.width < 400 && row.midX < all.midX, "the column of tabs stands beside Home, with Home in it at \(row)")
+        let grey = film.map { share(of: ground, in: $0) { r, g, _ in g < 225 && r - g < 15 } }, red = film.map { share(of: ground, in: $0) { r, g, _ in r - g > 90 } }
+        say("the chosen row in \(film.count) pictures: grey \(grey), red \(red)")
+        XCTAssertGreaterThan(film.count, 8, "the end of the opening is on film")
+        XCTAssertGreaterThan(red.last ?? 0, 0.9, "Home is red in the column at the end")
+        XCTAssertEqual(grey.max() ?? 1, 0, accuracy: 0.05, "Home is never grey there first")
+        turn(.portrait)
     }
 
     func testWhateverTheReaderDoesEndsItAtOnce() throws {
@@ -105,6 +135,7 @@ final class OpeningTests: FingerCase {
         XCTAssertGreaterThan(Double(cut.at), Double(cut.of) * 0.7, "a turn does not start it again")
         XCTAssertEqual(cut.began, 1, "it began once")
         if cut.at < 2010 { XCTAssertEqual(cut.name.midY, whole.minY + whole.height * 0.47, accuracy: 3, "after the turn the name stands in the middle of the turned window") }
+        if cut.at < 2010 { XCTAssertEqual(cut.name.midX, whole.midX, accuracy: 3, "and in its middle from side to side, also where an iPad has tabs beside Home") }
         XCTAssertFalse(cut.stands, "nothing of it is left")
 
         // An iPad has a trackpad and keys too.
