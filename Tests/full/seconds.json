@@ -487,59 +487,5 @@
 },
 "VisitCountTests/testOnePageIsOneCount": {
 "se": 72
-},
-"TryAppendixTests/testOneAfterAnother": {
-"se": 190,
-"ipad": 190,
-"duo": 190,
-"mini": 190
-},
-"TryAppendixTests/testTurned": {
-"se": 170,
-"ipad": 170,
-"duo": 170,
-"mini": 170
-},
-"TryAppendixTests/testBySearch": {
-"se": 190,
-"ipad": 190,
-"duo": 190,
-"mini": 190
-},
-"TryAppendixTests/testFromPartToPart": {
-"se": 130,
-"ipad": 130,
-"duo": 130,
-"mini": 130
-},
-"TryAppendixTests/testReadDown": {
-"se": 160,
-"ipad": 160,
-"duo": 160,
-"mini": 160
-},
-"TryAppendixTests/testQuitInside": {
-"se": 130,
-"ipad": 130,
-"duo": 130,
-"mini": 130
-},
-"TryAppendixTests/testTableSideways": {
-"se": 130,
-"ipad": 130,
-"duo": 130,
-"mini": 130
-},
-"TryAppendixTests/testWidths": {
-"se": 130,
-"ipad": 130,
-"duo": 130,
-"mini": 130
-},
-"TryAppendixTests/testSmallWindow": {
-"se": 130,
-"ipad": 130,
-"duo": 130,
-"mini": 130
 }
 }

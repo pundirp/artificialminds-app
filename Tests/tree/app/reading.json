@@ -34,15 +34,8 @@
       "tests": [
         {"level": "quick", "kind": "page", "test": "Tests/pages/appendix.mjs"},
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testTheAppendixStandsClosedAndAPartOpensInPlace", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
-    { "id": "try-one-after-another", "says": "Scratch OneAfterAnother.", "tests": [ {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryAppendixTests/testOneAfterAnother", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
-    { "id": "try-turned", "says": "Scratch Turned.", "tests": [ {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryAppendixTests/testTurned", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
-    { "id": "try-by-search", "says": "Scratch BySearch.", "tests": [ {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryAppendixTests/testBySearch", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
-    { "id": "try-from-part-to-part", "says": "Scratch FromPartToPart.", "tests": [ {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryAppendixTests/testFromPartToPart", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
-    { "id": "try-read-down", "says": "Scratch ReadDown.", "tests": [ {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryAppendixTests/testReadDown", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
-    { "id": "try-quit-inside", "says": "Scratch QuitInside.", "tests": [ {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryAppendixTests/testQuitInside", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
-    { "id": "try-table-sideways", "says": "Scratch TableSideways.", "tests": [ {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryAppendixTests/testTableSideways", "places": ["iPhone SE", "iPhone Duo folded"]} ] },
-    { "id": "try-widths", "says": "Scratch Widths.", "tests": [ {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryAppendixTests/testWidths", "places": ["iPad Pro 13-inch"]} ] },
-    { "id": "try-small-window", "says": "Scratch SmallWindow.", "tests": [ {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryAppendixTests/testSmallWindow", "places": ["iPad Pro 13-inch", "iPad mini"]} ] },
+    { "id": "try-place", "says": "Scratch.", "tests": [ {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryAppendixTests/testPlaceAfterTheX", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "try-window", "says": "Scratch two.", "tests": [ {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryAppendixTests/testSmallWindow", "places": ["iPad Pro 13-inch"]} ] },
     { "id": "timeline-drawings",
       "says": "The timeline of A Likely Story has its drawings.",
       "tests": [
