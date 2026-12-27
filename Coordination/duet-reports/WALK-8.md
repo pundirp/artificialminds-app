@@ -69,8 +69,8 @@ I looked at each screen from the top to the end. "Right" is about the drawings, 
 | Your Order Is on the Truck | right, one small remark | right | right |
 | Folding a Protein, Folding a Shirt | right | right | right |
 | Same Camera, New Lens | right | right | right |
-| Still Point, the introduction (no pictures here, because it holds a name) | right | right | to come |
-| The five experiments | to come | to come | right |
+| Still Point, the introduction (no pictures here, because it holds a name) | right | right | right |
+| The five experiments | right | right | right |
 
 ### A finger on the figures
 
@@ -81,12 +81,15 @@ I looked at each screen from the top to the end. "Right" is about the drawings, 
 - **Who Killed Aldous Finch?** The rows of chairs move sideways to their last chair. [Figure 7](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52156348263/round-1/sea/006-u-row2-2.jpg).
 - **Your Order Is on the Truck.** The buttons for the models change the square and the number under it. The hidden line in the email shows. [Kimi K2](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52156348263/round-1/seb/003-u-kimi.jpg), [the email](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/seb/026-t-white.jpg).
 - **The AI-Future Canon.** A book's card opens its page. The buttons Fiction and Nonfiction sort the list, and the full ranking opens as a list of cards that fits the screen. [Exhalation](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/seb/033-t-book.jpg), [Nonfiction](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52156348263/round-1/seb/006-u-non.jpg), [the ranking](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52156348263/round-1/seb/007-u-table.jpg).
+- **Same Camera, New Lens.** The table in Appendix A swipes sideways to its last column. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52156348263/round-2/sea/002-v-tab-1.jpg).
 
 ### The experiments, worked to their end
 
 - **The Mirror Search.** I answered all nine lines, wrote a sentence, filed it and chose "No". Both reports stood there, and the page ran on to its end, on iPhone SE and iPad mini. [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-2/sea/029-e1-no.jpg), [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-2/mini/031-e1-no.jpg).
 - **Where the Light Begins.** The line and the marker move, and the text beside them changes, on iPhone SE and both iPads. [iPhone SE at Extra large](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-2/seb/114-l9-e-marker.jpg).
-- **Human or Machine?, The Grammar Trap, The Stitched Movie.** To come.
+- **Human or Machine?** I chose an answer for all ten sentences and pressed Reveal. The answers, the score and the explanation came, on iPad mini. On iPhone SE I read the page to its end and did not choose. [The score](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52156348263/round-1/mini/016-v2m-reveal.jpg).
+- **The Grammar Trap.** Each of the four words lifts out, and the sentence that is left stands there. [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52156348263/round-1/mini/024-v3m-w3.jpg), [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52156348263/round-2/seb/018-v3-after-001.jpg).
+- **The Stitched Movie.** The flicker starts, the blank goes and comes back, and the gaps close. The page runs to its end on iPhone SE. [The flicker](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52156348263/round-2/seb/028-v4-f0.jpg), [without the blank](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52156348263/round-2/seb/034-v4-b1.jpg), [the gaps closed](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52156348263/round-2/seb/037-v4-gaps2.jpg).
 
 ### Remarks on the pages
 
