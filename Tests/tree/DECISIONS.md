@@ -4,7 +4,7 @@ One line for each decision: date | who asked | behaviour | COVERED, EXTEND, NEW,
 A change of the gate has the word "gate". A higher budget has "budget" and "owner approved". A mark on a red test has "mark".
 
 2026-12-27 | Duet's sixth walk | opening-plays-once, opening-gives-way | EXTEND | the steward: an iPad on its side joins the test, where the tabs stood beside the opening. White over them, the name in the window's middle, also after a turn, and Home red at once
-2026-12-27 | Duet's sixth walk | sheets-share-edges | EXTEND | the steward: on an iPad the last row of Settings stands whole with no scroll, over Home and over an article, upright and on its side. The test scrolled to it before it looked
+2026-12-27 | Duet's sixth walk | sheets-share-edges | EXTEND | the steward: on an iPad the last row of Settings stands whole with no scroll, upright and on its side. The test scrolled to it before it looked
 2026-12-27 | Duet's sixth walk | home-turn-keeps-place | EXTEND | the steward: three turns at the top and three further down, with a new start after each. One turn, never at the top, saw neither fault
 2026-12-27 | Duet's sixth walk | gallery-note-whole | EXTEND | the steward: a note that fits shows whole, and one that scrolls ends on a whole line. The test read each to its end by scrolling, which a cut last line lets it do
 2026-12-27 | the steward | pages-fit-every-window | EXTEND | looser until the website has the cure: Where the Light Begins alone is measured with ordinary motion at all six widths. Under Reduce Motion it lands by chance and made main red (run 52061599837). The cause is still looked for in each run, and the row goes with the cure
