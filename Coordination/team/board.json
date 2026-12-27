@@ -3208,6 +3208,26 @@
       },
       "updated": "2026-12-27T19:16:56.884Z",
       "head": "86e888d2cb1416e4ece2816d6d9529cd678d8b62"
+    },
+    {
+      "id": "site-ux-1227-a7",
+      "owner": "Astra / Lead QA / website a7",
+      "repository": "pundirp/artificialminds-app",
+      "branch": "astra/site-ux-1227-a7",
+      "base": "astra/reports",
+      "start": "f8dcaac42642bbc5829cd0032d8aa89e687921ab",
+      "scope": [
+        "app/Coordination/astra-reports/tasks/site-ux-1227-a7.md",
+        "app/site-ux-1227-a7"
+      ],
+      "state": "active",
+      "why": "Pundir explicitly requested internal-browser UX exploration on the actual public website. Evidence only; no product, simulator or runner changes.",
+      "note": "Live public desktop browser exploration completed. Reserving only a new task-specific report and unique reviewed screenshot folder. Repository site main SHA observed separately, deployment SHA not proven.",
+      "dependencies": {
+        "site": "04587669bd89511e40bc0e09ca0170aff4ec9c34",
+        "app": "b0eb74de653b9627469e9c24c058dbbc8dbac2e7"
+      },
+      "updated": "2026-12-27T23:25:29.119Z"
     }
   ]
 }
