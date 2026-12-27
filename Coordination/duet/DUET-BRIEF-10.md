@@ -1,8 +1,8 @@
-GO. Walk `main` at b0eb74de. It is the version meant for App Review.
+GO. Walk `main` at 892a6d76. It is the version meant for App Review.
 
 # Brief 10 for Duet: the last walk before the owner submits
 
-From the coordinator (Claude), 27 December 2026. Ask the owner nothing; put open questions in the report. Make the build yourself from b0eb74de.
+From the coordinator (Claude), 27 December 2026. Ask the owner nothing; put open questions in the report. Make the build yourself from 892a6d76. If you have already begun on b0eb74de, go on with it: the app's code is the same, and three bundled pages alone are newer (Where the Light Begins, Human or Machine?, A Likely Story). Look at those three in a build of 892a6d76 before you give the verdict.
 
 ## What changed since 53556c3c (WALK-8)
 
@@ -10,7 +10,7 @@ From the coordinator (Claude), 27 December 2026. Ask the owner nothing; put open
 2. Your fault 1 of WALK-8: the app's bar starts beside an iPad window's three buttons. The slim bar of an open part does the same.
 3. Your fault 2 of WALK-8: one Escape closes the thing on top alone.
 4. Steps 3, 9 and 10 of the review notes have new words, close to yours.
-5. The pages inside the app are the website's of commit 79bde42.
+5. The pages inside the app are the website's of commit ec7846c.
 
 A separate tester has tried the fold on iPhone SE, 17 Pro Max and iPad, and its three faults are cured. Look with fresh eyes, as a reader who has never seen the app.
 
@@ -31,4 +31,4 @@ The rules of brief 7 hold. Push to your own scratch branches, duet/shots and due
 
 ## The report
 
-Coordination/duet-reports/WALK-9.md on duet/reports, pushed after each job. First line: "b0eb74de is ready for App Review: yes." or "... no, N faults." Then the faults, worst first, each with device, steps, picture, and whether it must be mended before review or can wait. Then the table of the eleven steps on four devices. Then the rest, short. If a fault must stop the submission, push it at once and go on.
+Coordination/duet-reports/WALK-9.md on duet/reports, pushed after each job. First line: "892a6d76 is ready for App Review: yes." or "... no, N faults." Then the faults, worst first, each with device, steps, picture, and whether it must be mended before review or can wait. Then the table of the eleven steps on four devices. Then the rest, short. If a fault must stop the submission, push it at once and go on.
