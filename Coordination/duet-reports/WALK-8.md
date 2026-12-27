@@ -8,7 +8,7 @@ I walk `main` at `53556c3c` on 27 December 2026, on simulators. I made the build
 
 **1. In half of an iPad's screen, an essay's back arrow lies under the window's own buttons, and two taps on it close the app.** The app's fault. I would mend it before review.
 Devices: iPad Pro 13 and iPad mini, both on iOS 27.3. Steps: put the app in the left half of the screen, open Search, type "memory" and open the third result. The system draws its three window dots (close, minimise, arrange) at the top left of every window, on the exact place of the app's back arrow. Tap the arrow: the page stays, and the dots grow. Tap the same place again: the red dot is now there, and the app closes. The part of the app's name that still shows beside the dots leads to Home. The page that the reader came from can no longer be reached by a button. [Both iPads: a tab, the essay, and the essay after one tap](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-8/window-back-arrow.jpg).
-On Home, Latest, Gallery, Experiments and over the Menu the same dots cover the first letters of "Artificial Minds", in every window narrower than about 700 points: [half of the screen](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-8/window-dots-half.jpg), [the dots opened](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-8/window-dots-open.jpg). In a wide window the dots stand in the row of tabs and cover nothing.
+The dots do this over an essay in every window that does not fill the screen, wide ones too: [a wide window](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139034271/round-3/ipad/012-z-essay-wide.jpg). When the page has no arrow, they cover the first letters of "Artificial Minds". On Home, Latest, Gallery and Experiments they cover the name in windows narrower than about 700 points: [half of the screen](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-8/window-dots-half.jpg), [the dots opened](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-8/window-dots-open.jpg). In a wider window those four screens have the row of tabs at the top, the dots stand in it, and nothing is covered.
 Windows are how a new iPad on iOS 27 is set, so a reader meets this without looking for it. The app fills the screen when a reviewer first opens it, and none of the eleven steps needs a window. A reviewer meets the fault only after making the window smaller. The cure I would try is to start the top bar to the right of the dots: the code has no line yet that asks iOS where they are.
 
 ## The two cures
@@ -39,3 +39,29 @@ Each step ran on a fresh install.
 **Step 9.** The line moves when the finger starts on its red handle, and the marker moves too. A finger that starts on the dotted line itself scrolls the page, on both iPads. A reviewer who takes the line by its middle sees nothing move. "Drag the red handle of the line" would be safer.
 
 **Step 10.** On iOS 27.3 the button that the step calls Edit shows a paintbrush, on iPhone and on iPad. "Tap the paintbrush (Edit), then Add Widget" would fit both.
+
+## The iPad as people use it
+
+- **A small window, as small as iOS lets it be (about 385 by 520 points), and the left half of the screen.** Home, Latest, Gallery, a picture with its note and its menu, Experiments, Search, an essay and its Contents all fit the window on both iPads. Nothing is cut and nothing stands over other words, apart from the dots of fault 1. [A small window](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139034271/round-2/mini/005-u-essay-tiny.jpg), [the picture's menu in it](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139034271/round-2/mini/017-u-pmore-tiny.jpg), [half of the screen](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139034271/round-1/ipad/017-u-gallery-half.jpg).
+- **The window made narrow, wide and full again while a screen stands.** An essay keeps its chapter and its lines. The Gallery keeps its row. A picture keeps its place and its open note. Home keeps the open card. [An essay made narrow](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139034271/round-3/ipad/010-z-essay-narrow.jpg), [and full again](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139034271/round-3/ipad/013-z-essay-full.jpg). Search, Settings and an experiment are still to come.
+- **The app closed by the red dot opens again on the page that was being read**, in the same window: [iPad Pro 13](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139034271/round-2/ipad/001-n2-open.jpg).
+
+## The seventeen pages
+
+I looked at each screen from the top to the end. "Right" is about the drawings, the words and the fit; what a finger does to the figures is being tried. A code check found that every link inside the seventeen pages leads to a page or a picture that exists.
+
+| Page | iPhone SE | iPad mini |
+|---|---|---|
+| Can Artificial Minds Feel? Search Me. | right | to come |
+| Artificial Minds and the Law | right, two small remarks | to come |
+| Who Learns Faster, a Toddler or a Chatbot? | right | to come |
+| A Likely Story | to come | to come |
+| A Talking Machine of Your Own | to come | to come |
+| Who Killed Aldous Finch? | right | to come |
+| How Attention Works in a Transformer | to come | to come |
+| The AI-Future Canon | right, one small remark | to come |
+| Your Order Is on the Truck | right, one small remark | to come |
+| Folding a Protein, Folding a Shirt | right | to come |
+| Same Camera, New Lens | to come | to come |
+| Still Point, the introduction | to come | to come |
+| The five experiments | to come | to come |
