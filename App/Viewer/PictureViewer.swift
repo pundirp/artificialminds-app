@@ -275,7 +275,7 @@ struct PictureViewer: View {
     private var closeBar: some View {
         HStack {
             Spacer()
-            Button { close() } label: {
+            Button { CloseDiag.press("viewer") { close() } } label: {
                 InkIcon("am-close", size: 28).foregroundStyle(Theme.ink)
                     .frame(width: 44, height: 44).contentShape(Rectangle())
             }
@@ -284,6 +284,7 @@ struct PictureViewer: View {
             .keyboardShortcut(.cancelAction)     // Escape (B-07, B-19)
         }
         .padding(.horizontal, 12)
+        .background { CloseDiagFinder(name: "viewer").frame(width: 1, height: 1).accessibilityHidden(true) }
         .opacity(controls)
         .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .global) }) { place.bar = $0 }
     }

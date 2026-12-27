@@ -5,42 +5,36 @@ final class ConnectionTests: FingerCase {
     /// that part stands far down the list on both devices, so it shows only when the app goes there. Settings gives the tab back, and opened by the
     /// Menu it starts at its top. On a phone on its side the notice scrolls away with the list at the usual text too.
     func testTheOfflineNoticeLeadsToKeepForOffline() {
-        launch(textSize: "AccessibilityXXXL")
-        for name in Self.tabs {
-            goTo(name)
-            let line = inFront(app.staticTexts.matching(identifier: "offline-line"))
-            appears(line, "the line that says there is no connection, on \(name)")
-            XCTAssertEqual(line.label, "No connection. What is kept still opens.")
-            let f = atRest(line)
-            XCTAssertTrue(window.contains(f) && f.height > 10, "the line can be read on \(name), at \(f)")
-            let there = everything().filter { $0.id == "offline-line" && window.intersects($0.frame) }
-            XCTAssertTrue(there.count == 1 && there.allSatisfy(\.inList), "one line on \(name), and it scrolls with the list")
-        }
-        goTo("Home")
-        let keep = inFront(app.buttons.matching(identifier: "offline-keep"))
-        XCTAssertGreaterThanOrEqual(bring(keep, "Keep for offline in the notice").height, 43.5, "Keep for offline is a finger's size")
-        tap(keep, "Keep for offline in the notice")
-        appears(any("settings-title"), "Settings")
-        let heading = any("keep-gallery"), list = settingsList
-        until("Settings shows its part about keeping for offline") { heading.exists && list.contains(heading.frame) }
-
         launch()
         goTo("Latest")
-        if !isPad {
-            turn(.landscapeLeft)
-            let line = inFront(app.staticTexts.matching(identifier: "offline-line"))
-            appears(line, "the line on a phone on its side")
-            drag(-0.6 * readable.height)
-            until("the line scrolls away with the list") { !isInReach(line) }
-            turn(.portrait)
+        let again = inFront(app.buttons.matching(identifier: "offline-keep")), title = any("settings-title"), heading = any("keep-gallery")
+        let k = atRest(again)
+        tap(again, "Keep for offline")
+        until("Settings") { heading.exists }
+        sleep(2)
+        let c = inFront(buttons("Close")).frame
+        for n in 0..<5 {
+            if n > 0 {
+                tap(again, "Keep for offline")
+                until("Settings shows that part") { heading.exists && settingsList.contains(heading.frame) }
+            }
+            tap(inFront(buttons("Close")), "Close in Settings")
+            diag("as the test does it, \(n)", c) { !title.exists }
         }
-        let again = inFront(app.buttons.matching(identifier: "offline-keep"))
-        tap(again, "Keep for offline at the usual text")
-        until("Settings shows that part at the usual text too") { heading.exists && settingsList.contains(heading.frame) }
-        closeSettings()
-        XCTAssertTrue(tab("Latest").isSelected, "Settings gives Latest back")
-        openSettings()
-        XCTAssertTrue(isInReach(any("settings-reading")), "opened by the Menu, Settings starts at its top")
+        launch(.fresh, ["-uiTestingForce", "SLOWCOVERS"])
+        goTo("Latest")
+        ToolWaits.off()
+        for pause in [0, 600, 1500, 3000] {
+            tap(at: CGPoint(x: k.midX, y: k.midY)); usleep(UInt32(pause * 1000)); tap(at: CGPoint(x: c.midX, y: c.midY))
+            diag("slow, \(pause) ms", c, 6) { !title.exists }
+        }
+        launch(.fresh, ["-uiTestingForce", "SLOWCOVERS,CLOSECURE"])
+        goTo("Latest")
+        ToolWaits.off()
+        for pause in [0, 600, 1500] {
+            tap(at: CGPoint(x: k.midX, y: k.midY)); usleep(UInt32(pause * 1000)); tap(at: CGPoint(x: c.midX, y: c.midY))
+            diag("slow with the cure, \(pause) ms", c, 8) { !title.exists }
+        }
     }
 
     /// A page whose files do not come says so, and Try again asks for it again. Each try takes 20 seconds to fail, so that

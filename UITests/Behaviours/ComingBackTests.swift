@@ -85,43 +85,13 @@ final class ComingBackTests: FingerCase {
     /// closed stays closed.
     func testAScreenLeftOpenComesBack() {
         launch(.keeping, [Self.namedPictures])
-        // The Gallery stands at the picture last seen, also after a turn. This start alone lets the app write down which one that was.
-        guard let _ = openAPicture() else { return }
-        pressLine(gripLine(), at: 50)
-        until("a press on the line goes to picture 50") { placeInCollection() == 50 }
-        let far = buttons(pictureName).firstMatch
-        closeThePicture()
-        until("the thumbnail of picture 50 is in sight") { isInReach(far) }
-        turn(.landscapeLeft)
-        until("the thumbnail of picture 50 is in sight after a turn too") { isInReach(far) }
-        turn(.portrait)
-        tap(tab("Gallery"), "the Gallery tab once more")
-        until("the Gallery is at its top") { isInReach(app.buttons["gallery-today"].firstMatch) }
-
-        guard let (tile, _, _) = openAPicture() else { return }
-        tap(arrow("Next"), "the arrow to the next picture")
-        until("the next picture") { pictureName != tile.label }
-        closeThePicture()
-        tap(app.buttons[tile.id].firstMatch, "the first picture again")
-        appears(any("viewer-title"), "the picture's name")
-        quitAndComeBack()
-        appears(any("viewer-title"), "a picture, after a quit", within: Self.patienceAtStart)
-        XCTAssertEqual(pictureName, tile.label, "the picture that was tapped last")
-        tap(any("viewer-close"), "Close")
-        let closed = comes(within: 8) { !any("viewer-close").exists }
-        if !closed { closeThePicture() }                                     // so that the rest is looked at too
-        quitAndComeBack()
-        until("the Gallery tab is back", within: Self.patienceAtStart) { tab("Gallery").exists && tab("Gallery").isSelected }
-        sleep(3)
-        XCTAssertFalse(any("viewer-close").exists, "a picture that was closed stays closed")
-
-        openMenu()
-        tap(app.buttons["menu-about"].firstMatch, "About in the Menu")
-        articleShown("About")
-        quitAndComeBack()
-        articleShown("About, after a quit", within: Self.patienceAtStart)
-        leaveTheReader()
-        XCTAssertTrue(tab("Gallery").isSelected, "with the Gallery under it")
-        XCTAssertTrue(closed, "the picture that came back, after one tap on Close")
+        for force in ["", "", "", "CLOSECURE", "CLOSECURE", "CLOSECURE"] {
+            guard let _ = openAPicture() else { return }
+            let c = any("viewer-close").frame
+            quitAndComeBack([Self.namedPictures] + (force.isEmpty ? [] : ["-uiTestingForce", force]))
+            appears(any("viewer-title"), "a picture, after a quit", within: Self.patienceAtStart)
+            tap(any("viewer-close"), "Close")
+            diag("the picture after a quit, \(force)", c) { !any("viewer-close").exists }
+        }
     }
 }

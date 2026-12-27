@@ -60,6 +60,7 @@ struct RootView: View {
                     .font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)
                     .accessibilityIdentifier("app-trace-return")
                 CountTraceLabel()
+                CloseDiagLabel().frame(width: 2, height: 2)
                 Text(InkRecord.shared.played.joined(separator: ", ")).font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)
                     .accessibilityIdentifier("app-trace-icons")
                 Text(OpeningRecord.shared.words).font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)

@@ -262,31 +262,22 @@ final class GalleryTests: FingerCase {
     /// A turn of the device, and the turn back, keep the pictures that were in sight on the screen: a third of them at
     /// least, since an iPad on its side shows about half as many. So does a turn while a picture is open.
     func testATurnKeepsThePicturesInSight() {
-        launch(.fresh, [Self.namedPictures])
-        goTo("Gallery")
-        guard bringFirst("gallery-loaded-", "a picture of the collection") != nil else { return }
-        flick()                              // far from the top, where any layout would show the same pictures
-        flick()
-        settledLook(readable)
-        let before = picturesInSight()
-        XCTAssertFalse(before.isEmpty, "pictures of the collection are in sight before the turn")
-        for (side, name) in [(UIDeviceOrientation.landscapeLeft, "on its side"), (.portrait, "upright again")] {
-            turn(side)
-            var now: Set<String> = []
-            // A third of them, or half of what there is room for now: a phone on its side has room for two or three.
-            until("\(name), a third of the pictures that were in sight still are: \(before.sorted()), now \(now.sorted())", within: 6) {
-                now = picturesInSight()
-                let same = before.intersection(now).count
-                return same * 3 >= before.count || (same > 0 && same * 2 >= now.count)
-            }
-            say("\(name): \(before.count) pictures before, \(before.intersection(now).count) of them in sight")
+        for old in [true, false, false] {
+            launch(.fresh, [Self.namedPictures] + (old ? ["-uiTestingOld", "TOPROW"] : []))
+            goTo("Gallery")
+            guard bringFirst("gallery-loaded-", "a picture of the collection") != nil else { return }
+            flick()
+            flick()
+            settledLook(readable)
+            let before = picturesInSight()
+            for s in everything() where s.id.hasPrefix("gallery-loaded-") && s.frame.intersects(window) { say("DIAG upright \(s.id.dropFirst(15)) \(Int(s.frame.minY)) to \(Int(s.frame.maxY)) of \(Int(window.height)), the list from \(Int(readable.minY))") }
+            turn(.landscapeLeft)
+            sleep(3)
+            let now = picturesInSight(), same = before.intersection(now).count
+            say("DIAG old \(old): \(before.count) before, \(now.count) now, \(same) the same: \(same * 3 >= before.count || (same > 0 && same * 2 >= now.count))")
+            for s in everything() where s.id.hasPrefix("gallery-loaded-") && s.frame.intersects(window) { say("DIAG turned \(s.id.dropFirst(15)) \(Int(s.frame.minY)) to \(Int(s.frame.maxY)) of \(Int(window.height))") }
+            for l in any("close-diag").label.components(separatedBy: "\n").filter({ $0.contains("settle") }).suffix(3) { say("DIAG . \(l)") }
+            turn(.portrait)
         }
-        // The same with a picture open: when it closes, its own thumbnail is in sight.
-        guard let tile = bringFirst("gallery-loaded-", "a picture of the collection") else { return }
-        tap(app.buttons[tile.id].firstMatch, "the picture \(tile.label)")
-        appears(any("viewer-title"), "the picture's name")
-        turn(.landscapeLeft)
-        closeThePicture()
-        until("the thumbnail of \(tile.label) is in sight after a turn over its picture") { isInReach(app.buttons[tile.id].firstMatch) }
     }
 }

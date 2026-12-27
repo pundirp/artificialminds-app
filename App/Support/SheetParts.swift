@@ -394,7 +394,7 @@ struct SheetClose: View {
     var label: String
     var action: () -> Void
     var body: some View {
-        Button(action: action) {
+        Button { CloseDiag.press("sheet", action) } label: {
             InkIcon("am-close", size: 18).foregroundStyle(Theme.ink)
                 .frame(width: 36, height: 36)
                 .background(Circle().fill(Theme.tint))
@@ -423,6 +423,7 @@ struct SheetHeader<Lead: View>: View {
                 .keyboardShortcut(escape ? .cancelAction : nil)
                 .accessibilityIdentifier(closeID)
         }
+        .background { CloseDiagFinder(name: "sheet").frame(width: 1, height: 1).accessibilityHidden(true) }
         .frame(minHeight: SheetGrid.header)
         .padding(.top, SheetGrid.top)
         .background(Theme.paper)

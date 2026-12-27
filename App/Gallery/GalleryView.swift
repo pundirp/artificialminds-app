@@ -77,11 +77,12 @@ struct GalleryView: View {
             var bottom = rest.rowsTop
             for row in rows {
                 bottom += CGFloat(row.height) + 10
-                guard bottom > y + 30, let first = row.pictureIDs.first else { continue }
+                guard TestSwitch.old("TOPROW") ? bottom > y + 30 : bottom - 10 - CGFloat(row.height) / 2 > y, let first = row.pictureIDs.first else { continue }
                 rest.place = .row(first)
                 break
             }
         }
+        CloseDiag.add("settle at \(Int(y)), rows from \(Int(rest.rowsTop)), place \(rest.place.map { "\($0)" } ?? "none")")
         switch rest.place {
         case .row(let picture): LastPlace.save(picture, LastPlace.galleryRow)
         case .head(let y, _): LastPlace.save("@\(Int(y))", LastPlace.galleryRow)

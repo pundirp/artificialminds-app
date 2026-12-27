@@ -525,4 +525,14 @@ extension FingerCase {
         sleep(2)
         knownWindow = nil
     }
+
+    /// Scratch, never merge: did the first tap close it, and what the app saw.
+    func diag(_ what: String, _ close: CGRect, _ most: Double = 3, _ gone: () -> Bool) {
+        let first = comes(within: most, gone)
+        var second = false
+        if !first { tap(at: CGPoint(x: close.midX, y: close.midY)); second = comes(within: most, gone) }
+        say("DIAG \(what): the first tap closes it: \(first)\(first ? "" : ", the second: \(second)")")
+        usleep(400_000)
+        for l in any("close-diag").label.components(separatedBy: "\n").suffix(first ? 14 : 22) { say("DIAG . \(l)") }
+    }
 }

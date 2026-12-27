@@ -307,6 +307,7 @@ struct ExperimentScreen: View {
             }
             .background { KeyCatcher(escape: { dismiss() }).frame(width: 1, height: 1).accessibilityHidden(true) }   // Escape (B-19)
             .background { EdgeBack { dismiss() }.accessibilityHidden(true) }
+            .background { CloseDiagFinder(name: "experiment").frame(width: 1, height: 1).accessibilityHidden(true) }
             .onKeyPress(.escape) { dismiss(); return .handled }
             .accessibilityAction(.escape) { dismiss() }   // VoiceOver's two-finger scrub closes (hunt app-review-3)
         }
@@ -329,7 +330,7 @@ struct ExperimentScreen: View {
 
     @ViewBuilder private var closeButton: some View {
         // Back to the essay or the list under it.
-        Button { dismiss() } label: {
+        Button { CloseDiag.press("experiment") { dismiss() } } label: {
             InkIcon("am-close", size: 20).foregroundStyle(Theme.ink).frame(width: 44, height: 44).contentShape(Rectangle())
         }
             .accessibilityLabel(Text(Words.close))

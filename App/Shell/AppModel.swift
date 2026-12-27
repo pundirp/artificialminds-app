@@ -94,8 +94,8 @@ final class AppModel {
     /// The time the app is away is not reading time.
     func readingPaused() { places.paused() }
     func readingResumed() { places.resumed() }
-    var presentedPicture: PictureTarget?
-    var presentedExperiment: ExperimentTarget?
+    var presentedPicture: PictureTarget? { didSet { CloseDiag.add("picture \(presentedPicture?.pictureID.prefix(12) ?? "nil")") } }
+    var presentedExperiment: ExperimentTarget? { didSet { CloseDiag.add("experiment \(presentedExperiment?.pieceID.prefix(12) ?? "nil")") } }
     /// An experiment or picture opened from a link inside the reader: presented over the reader, so Close returns to
     /// the essay (review R-02: one presenter at the root could not show a second screen over the first).
     var readerExperiment: ExperimentTarget?
@@ -103,7 +103,7 @@ final class AppModel {
     /// An address that arrived before the index was loaded (a cold start from a link, the widget or Spotlight):
     /// opened once the index is in (review R-03, S-01).
     @ObservationIgnored private var pendingURL: URL?
-    var showSearch = false
+    var showSearch = false { didSet { CloseDiag.add("showSearch \(showSearch)") } }
     /// A screen opened from Search (the reader, an experiment, a picture) is presented by the search sheet, over it, as
     /// it is presented over a tab from Latest (step 6, F1). Before, the sheet went first and the screen came only once
     /// its dismissal had ended: about a second of empty paper (the curtain) between them. Set as such a screen opens
@@ -124,7 +124,7 @@ final class AppModel {
     @ObservationIgnored var galleryFarDown = false
     /// Paper over the tabs between a sheet going and a screen coming (R2-a-02).
     var curtain = false
-    var showSettings = false
+    var showSettings = false { didSet { CloseDiag.add("showSettings \(showSettings)") } }
     // SearchView is recreated after Done. Keep submission intent with the in-memory
     // query, clearing it immediately on edit even if the same words are retyped.
     var searchSubmitted = false
@@ -1158,6 +1158,7 @@ final class AppModel {
     /// The screen shown by `presenter` has gone (its onDismiss): what waited for it comes now, one turn of the main
     /// loop later so the presenter has settled.
     func dismissed(_ presenter: Presenter) {
+        CloseDiag.add("onDismiss \(presenter)")
         if !afterDismissal.isEmpty { trace("what goes before the address: \(presenter) has gone") }
         DispatchQueue.main.async { [weak self] in self?.runAfterDismissal { $0.presenter == presenter } }
     }
