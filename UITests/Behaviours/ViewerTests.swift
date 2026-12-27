@@ -40,6 +40,14 @@ final class ViewerTests: FingerCase {
     /// note opens under its picture and closes, and the picture stays where it is, to the point. The model's name on a picture is
     /// tiny. A swipe with a note open brings the next picture on the same line, with its note closed, and nothing jumps.
     func testEveryPictureHasItsMiddleOnOneLine() {
+        launch(.fresh, [Self.namedPictures, "-uiTestingRooms"])
+        guard let _ = openAPicture() else { return }
+        let probe = any("room-probe")
+        until("the probe is done", within: 120) { probe.label.hasPrefix("done") }
+        say("PROBE " + probe.label)
+        return
+    }
+    func testEveryPictureHasItsMiddleOnOneLineAsBefore() {
         launch(.fresh, [Self.namedPictures])
         guard let _ = openAPicture() else { return }
         for number in [94, 1, 44, 65, 28] {  // The Bay Was Once a Tree; Eight Hundred Years on One Stone; Two Kinds of Air; What the Mirror Sees; no note

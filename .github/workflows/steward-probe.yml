@@ -1,0 +1,19 @@
+# Temporary, on a branch that is never merged: the measured heights of the viewer's words beside the drawn ones.
+name: steward-probe
+on:
+  push:
+    branches: [fable/steward-h23-probe]
+    paths: ['.github/workflows/steward-probe.yml']
+permissions:
+  contents: read
+concurrency:
+  group: steward-probe
+  cancel-in-progress: false
+jobs:
+  rows:
+    uses: ./.github/workflows/mac.yml
+    with:
+      level: full
+      head: ${{ github.sha }}
+      shard: '1'
+      only: gallery-picture-centred@se

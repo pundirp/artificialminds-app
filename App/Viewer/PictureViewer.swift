@@ -198,6 +198,7 @@ struct PictureViewer: View {
             Button(Words.cancel, role: .cancel) {}
         }
         .onDisappear { Spoken.shared.pictureClosed() }
+        .overlay { if ProcessInfo.processInfo.arguments.contains("-uiTestingRooms") { RoomProbe(pictures: model.index?.pictures.filter { $0.retired == nil } ?? []).allowsHitTesting(false) } }
         .modifier(SpokenTrace())
     }
 
@@ -925,5 +926,38 @@ final class ZoomScrollView: UIScrollView {
         content.bounds = CGRect(origin: .zero, size: bounds.size)
         content.center = CGPoint(x: bounds.width / 2, y: bounds.height / 2)
         contentSize = bounds.size
+    }
+}
+
+/// Temporary: the measured heights beside the heights that SwiftUI gives the same words.
+struct RoomProbe: View {
+    var pictures: [Picture]
+    @State private var said = "waiting"
+    var body: some View {
+        Text(verbatim: said).font(.system(size: 1)).opacity(0.01).accessibilityIdentifier("room-probe")
+            .task { try? await Task.sleep(for: .seconds(1)); measure() }
+    }
+    private func measure() {
+        let host = UIHostingController(rootView: AnyView(EmptyView()))
+        host.safeAreaRegions = []
+        var n = 0, out: [String] = [], worst = 0.0, least = 0.0
+        for size in [DynamicTypeSize.xSmall, .small, .medium, .large, .xLarge, .xxLarge, .xxxLarge] {
+            for width in [296.0, 351, 366, 369, 378, 396, 406, 416, 640] as [CGFloat] {
+                let room = ViewerRoom(stand: PictureStand(width: Double(width), height: 658), column: width, size: size)
+                for p in pictures {
+                    for note in [true, false] {
+                        let w = note ? width : width - PictureViewer.buttonsWidth - ViewerRoom.gap
+                        guard !note || PictureViewer.noteText(p) != nil else { continue }
+                        let text = note ? Text(PictureViewer.noteText(p) ?? "").font(Theme.serif(16)) : Text(ViewerRoom.quoted(p.title)).font(Theme.serif(20, relativeTo: .title3).italic())
+                        host.rootView = AnyView(text.lineSpacing(note ? ViewerRoom.lineSpacing : 0).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true).frame(width: w, alignment: .leading).dynamicTypeSize(size))
+                        let real = host.sizeThatFits(in: CGSize(width: w, height: 10_000)).height, guess = note ? room.note(p) : room.title(p)
+                        let d = Double(real - guess)
+                        n += 1; worst = max(worst, d); least = min(least, d)
+                        if abs(d) > 1.5 { out.append("\(size) \(Int(width)) \(note ? "note" : "title") \(p.id) \(Int(real))/\(Int(guess))") }
+                    }
+                }
+            }
+        }
+        said = "done \(n), worst \(worst), least \(least), off \(out.count): " + out.prefix(60).joined(separator: "; ")
     }
 }
