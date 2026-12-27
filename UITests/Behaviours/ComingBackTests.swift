@@ -107,7 +107,8 @@ final class ComingBackTests: FingerCase {
         quitAndComeBack()
         appears(any("viewer-title"), "a picture, after a quit", within: Self.patienceAtStart)
         XCTAssertEqual(pictureName, tile.label, "the picture that was tapped last")
-        closeThePicture()
+        tap(any("viewer-close"), "Close")
+        goes(any("viewer-close"), "the picture that came back, after one tap on Close")
         quitAndComeBack()
         until("the Gallery tab is back", within: Self.patienceAtStart) { tab("Gallery").exists && tab("Gallery").isSelected }
         sleep(3)

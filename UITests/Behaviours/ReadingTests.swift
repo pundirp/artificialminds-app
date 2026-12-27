@@ -244,16 +244,11 @@ final class ReadingTests: FingerCase {
         while ink.count < names.count, Date() < end {
             for d in pageItems() where names.contains(d.label) && room.contains(d.frame) && d.frame.height > 20 {
                 // The faintest has a third of its points inked, blank old paper up to 6 in 100. A drawing has three seconds to come, as a reader would give it.
-                // Its place is asked for at each look: the page may still glide, and what stands there then is paper.
-                var seen = 0.0
-                let whole = comes(within: 3) {
-                    guard let now = pageItems().first(where: { $0.label == d.label })?.frame, room.contains(now) else { return false }
-                    seen = max(seen, look(now).ink)
-                    return seen > 0.1
-                }
-                guard whole || pageItems().contains(where: { $0.label == d.label && room.contains($0.frame) }) else { continue }
-                ink[d.label] = max(ink[d.label] ?? 0, seen)
-                if !whole { return XCTFail("the drawing '\(d.label)' is not drawn at \(d.frame), its ink is \(seen)") }     // the picture shows it
+                // When the bar slides away the tool still gives a drawing's old place, up to 36 points too low (run 52074769639). The
+                // column of drawings holds nothing else, and the next one is far, so each is looked for a little higher too.
+                func seen() -> Double { [0, -12, -24, -36].map { look(d.frame.offsetBy(dx: 0, dy: $0)).ink }.max() ?? 0 }
+                _ = comes(within: 3) { seen() > 0.1 }
+                ink[d.label] = max(ink[d.label] ?? 0, seen())
             }
             drag(-0.5 * room.height)
             settledLook(pagePart, most: 2)
