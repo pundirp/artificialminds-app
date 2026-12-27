@@ -916,7 +916,9 @@ struct NoteHomeTop: ViewModifier {
             .onScrollPhaseChange { _, phase in moves = phase != .idle }
             // A layout going away in the middle of a glide notes nothing more (hunt ui-matrix-2).
             .onDisappear { moves = false }
+            .modifier(HomeDiagWatch(name: "home"))
             .onScrollTargetVisibilityChange(idType: String.self) { ids in
+                HomeDiag.add("seen from \(ids.compactMap { id in cards.firstIndex { $0.id == id } }.min().map { "\($0)" } ?? "none"), moves \(moves), \(HomeDiag.flags)")
                 guard moves else { return }
                 // No band in view at all is a list being taken down or not laid out, not a place: the place noted stays
                 // (hunt ui-matrix-2). Scrolling up to the introduction passes band 1, which notes the top.

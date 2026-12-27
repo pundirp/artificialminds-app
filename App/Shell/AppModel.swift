@@ -137,7 +137,7 @@ final class AppModel {
     var openHomeCard: String?
     /// The Home band at the top of the screen, kept across a turn of the phone, which swaps Home's layout (tester A04).
     /// Not observed: scrolling writes it, and nothing redraws because of it.
-    @ObservationIgnored var homeTopCard: String? { didSet { LastPlace.save(homeTopCard, LastPlace.homeTop) } }
+    @ObservationIgnored var homeTopCard: String? { didSet { LastPlace.save(homeTopCard, LastPlace.homeTop); HomeDiag.add("NOTED \(homeTopCard ?? "the top")") } }
     /// A tap on the tab already shown: that tab goes back to its top (blind A09).
     var backToTop = BackToTop(tab: .home, count: 0)
 

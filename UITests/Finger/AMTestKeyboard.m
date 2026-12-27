@@ -27,7 +27,7 @@ static struct {
 + (void)press:(NSNumber *)code {
     if (![NSProcessInfo.processInfo.environment[@"SIMULATOR_DEVICE_NAME"] hasPrefix:@"am-ci-"]) return;
     unsigned usage = code.unsignedIntValue;
-    if (usage != 79 && usage != 80 && usage != 41) return;
+    
     void *io=dlopen("/System/Library/Frameworks/IOKit.framework/IOKit",RTLD_NOW);
     if(!io) return;
 #define RESOLVE(ret,fn,params) ret (*fn) params = dlsym(io,#fn); if(!fn) return

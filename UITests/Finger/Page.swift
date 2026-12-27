@@ -189,7 +189,7 @@ extension FingerCase {
     // MARK: Keys
 
     /// A key of a keyboard that is attached to this simulator: Escape, or an arrow to the side (AMTestKeyboard.m).
-    enum Key: Int { case escape = 41, right = 79, left = 80 }
+    enum Key: Int { case escape = 41, right = 79, left = 80, home = 74, pageUp = 75, end = 77, pageDown = 78, down = 81, up = 82 }
 
     func press(_ key: Key, file: StaticString = #filePath, line: UInt = #line) {
         guard let keyboard = NSClassFromString("AMTestKeyboard") as? NSObject.Type else { return XCTFail("no test keyboard", file: file, line: line) }

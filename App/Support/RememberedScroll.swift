@@ -16,6 +16,7 @@ struct RememberedScroll: ViewModifier {
             .onScrollGeometryChange(for: [CGFloat].self, of: { [$0.contentOffset.y, $0.contentInsets.top] }) { _, v in
                 offset = v[0]; inset = v[1]
             }
+            .modifier(HomeDiagWatch(name: "tab"))
             .onScrollPhaseChange { _, phase in
                 guard phase == .idle, restored else { return }
                 // At the top (within 20 points), nothing is noted: the list comes back at its top.
