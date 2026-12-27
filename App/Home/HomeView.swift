@@ -703,6 +703,8 @@ struct HomeBands: View {
             model.openHomeCard = open
             // Once the page has its new length, as below.
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { proxy.scrollTo(card.id, anchor: .top) }
+            // A list that jumps there does not move, so NoteHomeTop does not see it.
+            model.homeTopCard = card.id == cards.first?.id ? nil : card.id
             return
         }
         let change = Theme.change(HomeMotion.open)
@@ -903,19 +905,19 @@ struct OpenBand: View {
 struct NoteHomeTop: ViewModifier {
     @Environment(AppModel.self) private var model
     var cards: [HomeCard]
-    /// When this layout appeared. For a moment after, what comes into view is the layout putting the place back, not
-    /// the reader moving: it is not noted. Else the other layout's list, scrolled to the noted band but stopped short at
-    /// its end, noted its own top band, and turning back showed the list half a screen higher (blind A04 on the Pro Max
-    /// in the A retest: card 5 open, bands 6 to 10 out of view after landscape and back).
-    @State private var appeared = Date.distantFuture
+    /// The list moves: under a finger or a trackpad, or gliding on, or to a card that a tap opened. Only then is its place
+    /// noted. What comes into view while it rests is the layout's doing: a turn of the phone, which gives the list a new
+    /// height a moment before the other layout takes over, or that layout putting the place back. Noted, each turn moved
+    /// Home by one card and the next start opened there (Duet's sixth walk). A list scrolled to the noted band but stopped
+    /// short at its end did the same (blind A04 on the Pro Max in the A retest).
+    @State private var moves = false
     func body(content: Content) -> some View {
         content
-            .onAppear { appeared = Date() }
-            // A layout going away (a turn of an iPad from the list beside the card to the columns, which have no list)
-            // notes nothing more (hunt ui-matrix-2).
-            .onDisappear { appeared = .distantFuture }
+            .onScrollPhaseChange { _, phase in moves = phase != .idle }
+            // A layout going away in the middle of a glide notes nothing more (hunt ui-matrix-2).
+            .onDisappear { moves = false }
             .onScrollTargetVisibilityChange(idType: String.self) { ids in
-                guard Date().timeIntervalSince(appeared) > 1.0 else { return }
+                guard moves else { return }
                 // No band in view at all is a list being taken down or not laid out, not a place: the place noted stays
                 // (hunt ui-matrix-2). Scrolling up to the introduction passes band 1, which notes the top.
                 let order = ids.compactMap { id in cards.firstIndex { $0.id == id } }
