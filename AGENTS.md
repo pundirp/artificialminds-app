@@ -5,16 +5,18 @@ never commit or print a secret, a key, an email address, a person's name, a home
 
 ## You changed the app
 
-1. Work on a branch of your own, cut from the newest origin/main. Never force a push, but for the line that `tools/ready.py` prints for its own branch ready/<name>.
+1. Work on a branch of your own, cut from the newest origin/main. Never force a push, but for the line that
+   `tools/ready.py` prints for its own branch ready/<name>.
 2. `python3 tools/test.py where "<what the reader meets>"` names the nearest tests. Read their code: a name does not say all that a
-   test checks. If they still say what is right, write no test. If not, Tests/STEWARD.md says how a test changes or comes in.
+   test checks. If one reaches your state and still says what is right, write no test. If not, Tests/STEWARD.md says how a test changes or comes in.
 3. `python3 tools/test.py quick --allow-missing-toolchain` runs the quick check here. A fresh clone needs one install first:
    `cd Tests/pages && npm ci --ignore-scripts && npx playwright install webkit`. GitHub runs all of the check on every push.
 4. Push your branch, and play the screen tests of step 2 that touch what you changed. Neither the quick check nor the gate plays most of them:
    `gh workflow run full.yml --ref <branch> -f only="<behaviour> <behaviour>"`. Look first with `gh run list --workflow full.yml --limit 3`:
    when a run is pending, wait, because yours would take its place.
 5. When a file of the tests changed, a second agent who did not write the branch reads that change. If you are alone, stop here and
-   report the branch as ready to be read. Then Tests/README.md, "Into main".
+   report the branch as ready to be read.
+6. Tests/README.md, "Into main".
 
 No commit goes to main but by `tools/ready.py`, with both checks green on that very commit. A pull request is not the way in, and
 GitHub may let a wrong push through. When the owner's Mac is asleep, nothing merges.
@@ -37,7 +39,8 @@ owner its name and the test's answer.
 
 ## A check is red
 
-- The first lines of its summary name the cause. Mend the cause, and do not press rerun to make it green.
+- `python3 tools/test.py full` shows the last full run, so look there whether the test is red now. The first lines of
+  a summary name the cause. Mend the cause, and do not press rerun to make it green.
 - A check stopped at its time limit on your machine: run it alone with `quick --only <check>`, and never raise the limit.
 - A planted fault no longer fits: the code moved, so move the fault with it (`Tests/plants/plants.py`).
 - Red on main: the next merge is the repair. For the rest see "Bad days" in Tests/README.md.
