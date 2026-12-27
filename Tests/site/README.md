@@ -2,7 +2,7 @@
 
 They open a copy of the website the way a reader does: they press, drag, type and scroll, and check what each page then shows. They never
 open the live site, and no message leaves. What is tested stands in `Tests/tree/site/`, one file for each area. `Tests/STEWARD.md` says how
-a test gets in.
+a test gets in. A new page or a new interactive needs no test of its own: the walk finds it.
 
 ## Before a publish
 
@@ -10,17 +10,31 @@ One command brings the browsers and the published site, and runs the short test 
 
     bash Tests/site/before-publish.sh CHANGED [DELETED.txt]
 
-The site's publish skill calls it. By hand, with the browsers in place, it is this command:
+`CHANGED` holds the changed files alone, each at its path in the site. `DELETED.txt` names the files that go, one on each line; leave it out
+when none goes. The site's publish skill calls this command. It installs browsers, and on Linux the system packages they need.
+
+An agent without the skill commits on its own branch of the website's repository, and runs this there:
+
+    app=<the folder of your clone of artificialminds-app>
+    work=$(mktemp -d) && mkdir $work/changed
+    git diff --no-renames -z --name-only --diff-filter=d origin/main... | xargs -0 tar cf - | tar xf - -C $work/changed
+    git -c core.quotePath=false diff --no-renames --name-only --diff-filter=D origin/main... > $work/deleted.txt
+    bash $app/Tests/site/before-publish.sh $work/changed $work/deleted.txt
+
+If you only deleted files, ignore the complaint of `tar`. After a changed sentence such a branch gets one `FAIL` line with `site-search-list`: the search still holds the old words. That line alone
+is expected, because the owner's publish tool makes the search list anew. Never edit `search-index.json` by hand. Hand the owner the
+name of the branch and the test's answer.
+
+With the browsers in place and a clone at hand, the same test is:
 
     python3 Tests/site/test.py prepublish --base CLONE --overlay CHANGED --deleted deleted.txt
 
-`CLONE` is a clone of the published site. `CHANGED` holds the changed files alone, each at its path in the site. `deleted.txt` names the files
-that go, one on each line; leave the option out when none goes. Neither folder is changed. The first line is the answer:
+`CLONE` is a clone of the published site. Neither folder is changed. The first line is the answer:
 
 - `PASS`, exit status 0: nothing is broken, and nothing is other for a reader. Publish.
 - `READ`, 3: nothing is broken, and the lines below tell what a reader will find changed, with what was there before. Show them to the person
   who made the change. Publish when each line is meant.
-- `FAIL`, 1: something is broken. Do not publish. Each line is one fault: the page, what a reader would see, the browser and the width.
+- `FAIL`, 1: something is broken. Do not publish. (On a branch, see the one expected line above.) Each line is one fault: the page, what a reader would see, the browser and the width.
 - `STOP`, 2: the test itself could not run. The line says why.
 
 What is certainly broken is a `FAIL`: a link or a share button that leads to a wrong place, Menu or Copy link that answers late or wrongly,
@@ -28,9 +42,7 @@ a key that does nothing where a press works, letters in a typeface that is not t
 that does not load or stands on its head, a page that a finger cannot scroll, words that a phone does not get. `READ` is for what nobody but a person can
 judge: other words, another picture, another order.
 
-Measured on a machine with two cores: one essay takes 252 seconds, and 184 while the walk of the published page is still kept. A new menu on
-all 24 pages takes 356. A publish that changed the canon, the collection and the share card took 702. A Likely Story, the longest essay,
-takes about ten minutes.
+It takes 2 to 12 minutes: about four for one essay, about ten for A Likely Story, the longest.
 
 It runs every check of the files (seconds), and opens only the pages that are other than on the published site, whatever made them so: the
 page's own file, a style, a script, a picture. When a script changed the menu on every page, each page is looked at, and one is walked. The
@@ -39,9 +51,8 @@ run after a publish has the rest: Firefox, the other window sizes, scripts off, 
 ## On GitHub
 
 Each publish starts `.github/workflows/site.yml`: the website's repository calls it from its own `.github/workflows/test.yml`, and the
-run and its issue stand there. It tests every page on five machines. A timer here looks for a new commit too, when GitHub starts it. A
-commit that changed `stats/data.json` alone starts nothing. A visit that gets no answer from the page is made
-once more, and the summary names it: 1 of about 1,300 visits on 26 December 2026. There is one issue in a repository and never a second: a failed run opens it, later runs bring
+run and its issue stand there. It tests every page on five machines. A commit that changed `stats/data.json` alone starts nothing. A visit
+that gets no answer from the page is made once more, and the summary names it: 1 of about 1,300 visits on 26 December 2026. There is one issue in a repository and never a second: a failed run opens it, later runs bring
 it up to date, a pass closes it. A push of the tests themselves tests the commit of the site that stands in `pinned.txt`.
 
     python3 Tests/site/test.py whole --site FOLDER                    every page and every test, here
@@ -88,7 +99,7 @@ logic in Firefox alone; words that a window of 768 points alone shows wrong; the
   change it. All of them on GitHub: `gh workflow run site.yml --ref BRANCH -f plants=yes`, about 20 minutes on ten machines.
 - `fixed.json` also names the site's typefaces, the services of the share card, and the pages that have no menu or no share card.
 
-**A new interactive needs no test.** The walk finds it, and the short test tells what it shows. When the page's own data can say what is
+The walk finds a new interactive, and the short test tells what it shows. When the page's own data can say what is
 right, add a rule to `crawl/checks.mjs`. A test of its own is for an act that the walk cannot make.
 
 Each test names where it runs with `on: ['chromium 1280', 'webkit 375']`: the fewest places that can show its faults, never a grid.
