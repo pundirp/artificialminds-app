@@ -525,4 +525,19 @@ extension FingerCase {
         sleep(2)
         knownWindow = nil
     }
+
+    /// An iPad's reader makes the app's window smaller: a finger takes its lower right corner and draws it in. The size is
+    /// in points, and the system may keep the window a little larger.
+    func makeTheWindowSmaller(to size: CGSize, file: StaticString = #filePath, line: UInt = #line) {
+        knownWindow = nil
+        let whole = window
+        move(from: CGPoint(x: whole.maxX - 12, y: whole.maxY - 12), to: CGPoint(x: whole.minX + size.width, y: whole.minY + size.height), rest: 0.1, hold: 0.4)
+        until("the window is smaller than \(whole)", file: file, line: line) {
+            knownWindow = nil
+            return window.width < whole.width - 100 && window.height < whole.height - 100
+        }
+        sleep(1)
+        knownWindow = nil
+        say("the window was \(whole) and is \(window)")
+    }
 }

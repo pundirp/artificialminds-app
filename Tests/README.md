@@ -153,5 +153,5 @@ It runs the gate and the full run. `pipeline-rules` refuses a workflow that brea
 
 ## Not covered
 
-Each `why_none` in the tree names a gap. No test sees a phone with a Dynamic Island, an iPad window, an older iOS, an update over
+Each `why_none` in the tree names a gap. No test sees a phone with a Dynamic Island, an iPad window (but for the arrow in a small one), an older iOS, an update over
 an older version, or a page that arrives from the live site. Those need a person.

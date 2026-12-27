@@ -3,6 +3,7 @@
 One line for each decision: date | who asked | behaviour | COVERED, EXTEND, NEW, OUT or WAITING | why.
 A change of the gate has the word "gate". A higher budget has "budget" and "owner approved". A mark on a red test has "mark".
 
+2026-12-27 | the owner | arrow-back-in-a-small-window | WAITING | no test made the window smaller. The window's buttons lay on the arrow, and arrow-back fills the screen
 2026-12-27 | the steward | site-outcomes | EXTEND | the timer went: the first publish started the run by itself and it was green (website 79bde421). The row of the cards on a turned iPad went with its fault
 2026-12-27 | the review of the guides | pipeline-rules | EXTEND | the steward: a new rule, documents: every file, check and planted fault that AGENTS.md, Tests/README.md, STEWARD.md and Tests/site/README.md name is still there, and CLAUDE.md only leads to AGENTS.md. No check read the guides before
 2026-12-27 | the owner | site-outcomes | EXTEND | each publish starts the website's run. The hourly timer was started by GitHub three times in 14 hours
