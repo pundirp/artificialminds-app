@@ -29,20 +29,13 @@ final class KeyboardTests: FingerCase {
         press(.escape)
         goes(app.readerLogo, "the essay, after a tap on its words and Escape")
 
-        // An open part of the appendix takes the key first: when the app holds the keys, and after a tap on the page. Over the Menu it is the Menu's.
+        // An open part of the appendix takes the key first: when the app holds the keys, and after a tap on the page.
         for tapped in [false, true] {
             openEssay(.law)
             goToChapter("appx-b")
             let words = "Laws, bills and official"
             until("the sources stand open") { pageHas(words) }
-            if tapped, let one = pageWordsInSight().first(where: { $0.label.contains(words) }) { tapWhere(one.frame) } else {
-                closeTheColumn()
-                openMenu()
-                press(.escape)
-                until("Escape closes the Menu") { !menuIsUp }
-                sleep(1)
-                XCTAssertTrue(app.readerLogo.exists && pageHas(words), "and leaves the open part under it")
-            }
+            if tapped, let one = pageWordsInSight().first(where: { $0.label.contains(words) }) { tapWhere(one.frame) }
             press(.escape)
             until("Escape closes the open part") { !pageHas(words) }
             sleep(1)

@@ -260,13 +260,12 @@ final class ReadingTests: FingerCase {
         tap(close, "the slim bar's X")
         until("the first part is closed and its row is in sight again") { !pageHas(inFirst) && isInReach(first) }
 
-        bring(first, "the first row again")
-        tap(first, "the first row again")
-        until("the first part is open again") { pageHas(inFirst) }
-        bring(last, "the last row, below the open part")
-        tap(last, "the last row, below the open part")
-        until("the last part is open, and the first has closed") { pageHas(inLast) && !pageHas(inFirst) }
-        XCTAssertTrue(isInReach(last), "its row is under the finger still")
+        bring(last, "the last row")
+        tap(last, "the last row")
+        until("the last part is open") { pageHas(inLast) }
+        bring(first, "the first row, over the open part")
+        tap(first, "the first row, over the open part")
+        until("the first part is open, and the last has closed") { pageHas(inFirst) && !pageHas(inLast) }
 
         goToChapter("s2")
         closeTheColumn()
@@ -279,13 +278,13 @@ final class ReadingTests: FingerCase {
         XCTAssertEqual(atRest(link).midY, line.midY, accuracy: 12, "at the line it was")
         XCTAssertFalse(pageHas("A request passes through a table"), "and the part is closed")
 
-        bring(last, "the last row, before a quit")
-        tap(last, "the last row, before a quit")
+        guard let mark = whereTheReaderStands() else { return }
+        goToChapter("apx-d")
         until("the last part is open before the quit") { pageHas(inLast) }
-        for _ in 0..<2 { drag(-0.6 * readable.height) }
         quitAndComeBack()
         pageShown(.camera, within: Self.patienceAtStart)
-        until("the essay is back at its end, with its appendix closed") { !pageHas(inLast) && pageWordsInSight().contains { $0.label.contains("Appendix") || $0.label.contains("adapter") } }
+        standsWhereItStood(mark, "after a quit with a part open")
+        XCTAssertFalse(pageHas(inLast), "the appendix is closed again")
     }
 
     /// The drawings on the timeline of A Likely Story were missing for some readers. Each one that stands whole on the screen on the

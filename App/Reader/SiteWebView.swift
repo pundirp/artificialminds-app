@@ -734,8 +734,10 @@ struct SiteWebView: UIViewRepresentable {
         }
         if pageEscape != coordinator.escapeToken {
             coordinator.escapeToken = pageEscape
-            // With the Menu, Contents or a note over the page the key was for that sheet, and the part stays as it is.
-            if !Self.isCovered(web) { coordinator.escape { used in if !used { coordinator.parent.onKey?("escape") } } }
+            // With the Menu, Contents or a note over the page nobody is reading the part: the key does what it does without one.
+            if Self.isCovered(web) { DispatchQueue.main.async { coordinator.parent.onKey?("escape") } } else {
+                coordinator.escape { used in if !used { coordinator.parent.onKey?("escape") } }
+            }
         }
         if keyScroll.token != context.coordinator.keyToken {
             context.coordinator.keyToken = keyScroll.token

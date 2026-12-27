@@ -127,7 +127,11 @@ extension FingerCase {
               size(1.35);
               setTimeout(function () {
                 look('135');
-                parts('135', function () { size(1); open(false); scrollTo(0, 0); P.said = JSON.stringify({ path: location.pathname, words: words, faults: faults.slice(0, 12) }); });
+                parts('135', function () {
+                  size(1); open(false);
+                  // The rows were tapped far down, and there the app keeps the reader through a new size. A finger's scroll ends that.
+                  setTimeout(function () { dispatchEvent(new WheelEvent('wheel')); scrollTo(0, 0); P.said = JSON.stringify({ path: location.pathname, words: words, faults: faults.slice(0, 12) }); }, 300);
+                });
               }, 1300);
             });
           }, 2400);
