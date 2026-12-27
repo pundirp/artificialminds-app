@@ -319,24 +319,24 @@ struct PictureViewer: View {
     }
 
     /// The title at the foot of the page, and over it the note when it is open. Neither the title nor the picture moves for it.
-    /// A note that is longer than the room under the picture (a short phone, a larger text) scrolls there.
+    /// A note that is longer than the room under the picture (a short phone, a larger text) scrolls there, in a window of whole lines.
     private func standingWords(_ p: Picture, _ room: ViewerRoom) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             Spacer(minLength: 0)
             if showNote, let note = Self.noteText(p) {
-                let tall = room.note(p), space = room.roomForNote(p)
-                ScrollView { noteWords(note).padding(.bottom, tall > space ? MoreBelow.height : 0) }
+                let tall = room.note(p), line = room.line, window = room.window(p), more = tall > window.height
+                ScrollView { noteWords(note).padding(.bottom, more ? line + ViewerRoom.lineSpacing : 0) }
                     .scrollIndicators(.hidden)
                     .scrollBounceBehavior(.basedOnSize)
-                    .frame(height: min(tall, space))
-                    // Lines that go on under the edge fade there, so that a reader sees there are more.
-                    .mask { if tall > space { MoreBelow() } else { Rectangle() } }
+                    .frame(height: window.height)
+                    // Where the words go on, the last line in sight is pale, so that a reader sees there are more.
+                    .mask { if more { MoreBelow(line: line) } else { Rectangle() } }
                     // A picture made larger goes behind the words.
                     .background(Theme.paper)
                     // A swipe over words that are whole goes to the pages under them.
-                    .allowsHitTesting(tall > space)
+                    .allowsHitTesting(more)
                     .accessibilitySortPriority(-1)       // after the title, which stands under it
-                    .padding(.bottom, CGFloat(PictureStand.rows(room.title(p)) - max(PictureStand.row, room.title(p))))
+                    .padding(.bottom, window.foot)
                     .transition(.opacity)
             }
             titleLine(p)
@@ -653,6 +653,8 @@ struct ViewerRoom {
     func tall(_ p: Picture) -> CGFloat {
         CGFloat(stand.tall(aspect: p.aspect, title: title(p), note: note(p), lines: height("A\nA", 16, .body, italic: false, width: column)))
     }
+    /// The height of one line of a note.
+    var line: CGFloat { height("A", 16, .body, italic: false, width: column) }
 
     func note(_ p: Picture) -> CGFloat {
         guard let words = PictureViewer.noteText(p) else { return 0 }
@@ -661,8 +663,10 @@ struct ViewerRoom {
     func title(_ p: Picture) -> CGFloat {
         height(Self.quoted(p.title), 20, .title3, italic: true, width: column - PictureViewer.buttonsWidth - Self.gap)
     }
-    func roomForNote(_ p: Picture) -> CGFloat {
-        CGFloat(stand.roomForNote(tall: tall(p), title: title(p)))
+    /// The part of the page that shows the note, and how far its foot stands over the title's row. Under 0 it reaches into that row.
+    func window(_ p: Picture) -> (height: CGFloat, foot: CGFloat) {
+        let w = stand.window(tall: tall(p), title: title(p), note: note(p), line: line, gap: Self.lineSpacing)
+        return (CGFloat(w.height), CGFloat(w.foot))
     }
 
     private static var known: [String: CGFloat] = [:]
@@ -687,13 +691,13 @@ struct ViewerRoom {
     }
 }
 
-/// Words that go on under the edge of their room fade out over its last points.
+/// Where a note goes on under its window, the last line in it fades. The line is whole: it ends with the window.
 private struct MoreBelow: View {
-    static let height: CGFloat = 18
+    var line: CGFloat
     var body: some View {
         VStack(spacing: 0) {
             Rectangle()
-            LinearGradient(colors: [.black, .black.opacity(0.1)], startPoint: .top, endPoint: .bottom).frame(height: Self.height)
+            LinearGradient(colors: [.black, .black.opacity(0.1)], startPoint: .top, endPoint: .bottom).frame(height: line)
         }
     }
 }
