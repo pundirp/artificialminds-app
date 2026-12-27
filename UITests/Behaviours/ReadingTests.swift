@@ -240,12 +240,21 @@ final class ReadingTests: FingerCase {
                      "A magnifier examining word patterns", "A speech note and a key", "A bracketed list", "An unnumbered gauge with a low needle", "A lowered toggle switch",
                      "Candidate tickets with one selected", "A visible label on a page", "A gavel and its block", "A page with a watermark and an embossing press"]
         var ink: [String: Double] = [:]
-        let t0 = Date()
-        for _ in 0..<40 {
-            let all = pageItems().filter { names.contains($0.label) && readable.contains($0.frame) }
-            say("DIAG \(String(format: "%.1f", Date().timeIntervalSince(t0))) s: " + all.map { d in "\(d.label.prefix(12)) \(Int(d.frame.minY)) ink \(Int(look(d.frame).ink * 100))" }.joined(separator: ", ") + ", all ink \(Int(look(readable).ink * 100))")
-            if Date().timeIntervalSince(t0) > 40 { break }
+        var shots = 0
+        for step in 0..<14 {
+            let t0 = Date()
+            for _ in 0..<5 {
+                let all = pageItems().filter { names.contains($0.label) && readable.contains($0.frame) }, t1 = Date()
+                let shot = XCUIScreen.main.screenshot()
+                let inks = all.map { d in Int(look(d.frame, in: shot.image).ink * 100) }
+                say("DIAG step \(step) at \(String(format: "%.1f", Date().timeIntervalSince(t0))) s: " + zip(all, inks).map { "\($0.0.label.prefix(14)) \(Int($0.0.frame.minX)),\(Int($0.0.frame.minY)) ink \($0.1)" }.joined(separator: "; ") + "; all \(Int(look(readable, in: shot.image).ink * 100)); items \(String(format: "%.1f", t1.timeIntervalSince(t0)))")
+                if inks.contains(where: { $0 < 10 }), shots < 4 { shots += 1; let x = XCTAttachment(screenshot: shot); x.name = "blank-\(step)"; x.lifetime = .keepAlways; add(x) }
+            }
+            drag(-0.5 * readable.height)
+            settledLook(pagePart, most: 2)
         }
+        XCTFail("DIAG end")
+        return
         let end = Date().addingTimeInterval(70), room = readable
         while ink.count < names.count, Date() < end {
             for d in pageItems() where names.contains(d.label) && room.contains(d.frame) && d.frame.height > 20 {
