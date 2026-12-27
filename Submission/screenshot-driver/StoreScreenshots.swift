@@ -2025,4 +2025,166 @@ final class StoreScreenshots: XCTestCase {
         backToTabs()
         print("LIBRARY done in \(Int(Date().timeIntervalSince(libraryStart))) s")
     }
+
+    // MARK: - The App Store tiles, retaken on 27 December 2026 (branch fable/tiles-1227-t1)
+
+    /// One screen of a tile, and a line in the log that says where its anchor stands.
+    private func tile(_ name: String, _ anchor: XCUIElement? = nil) {
+        sleep(1)
+        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        a.name = "\(slot)__tile__\(name)"
+        a.lifetime = .keepAlways
+        add(a)
+        let place = anchor.map { $0.exists ? "\($0.frame)" : "gone" } ?? "-"
+        print("TILE \(slot) \(name): anchor \(place), bar ends \(barBottom), window \(app.windows.firstMatch.frame)")
+    }
+
+    private func pageText(_ part: String) -> XCUIElement {
+        app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", part)).firstMatch
+    }
+
+    /// The same screen at a few heights round the wanted one, so that the one that fits the tile best can be taken.
+    private func tiles(_ name: String, _ e: XCUIElement, at y: CGFloat, _ ways: [CGFloat] = [0]) {
+        guard e.waitForExistence(timeout: 10) else { print("TILE \(slot) \(name): NOT FOUND"); return }
+        _ = settle(e, atY: y, x: 0.35)
+        for w in ways {
+            let ok = settleFine(to: y + w) { e.frame.minY }
+            print("TILE \(slot) \(name): asked \(y + w), settled \(ok)")
+            tile(ways.count == 1 ? name : "\(name)-\(Int(w))", e)
+        }
+    }
+
+    /// An essay as it opens.
+    private func tileTop(_ name: String, _ title: String) {
+        guard openEssay(title) else { print("TILE \(slot) \(name): NOT OPENED"); return }
+        closeContents()
+        sleep(3)
+        tile(name)
+        backToTabs()
+    }
+
+    /// The light experiment with the line under one animal and the marker between two.
+    private func tileLight(_ name: String, adult: CGFloat, above: String, below: String, marker between: (String, String), says: String) {
+        guard openExperiment("Where the Light Begins") else { print("TILE \(slot) \(name): NOT OPENED"); return }
+        let first = webText("Adult")
+        guard first.waitForExistence(timeout: 10) else { print("TILE \(slot) \(name): no column"); return }
+        _ = settle(first, atY: adult, x: 0.45)
+        _ = settleFine(to: adult) { first.frame.midY }
+        tile(name + "-before", first)
+        let a = webText(above).frame, b = webText(below).frame
+        tapAt(x: b.midX, y: (a.midY + b.midY) / 2 + 3)
+        sleep(2)
+        print("TILE \(slot) \(name): the line says '\(lineAnswer())', wanted '\(says)'")
+        let marker = app.webViews.sliders.matching(NSPredicate(format: "label BEGINSWITH[c] %@", "Marker for artificial minds")).firstMatch
+        for _ in 0..<3 {
+            let m = marker.frame, c = webText(between.0).frame, d = webText(between.1).frame, to = (c.midY + d.midY) / 2
+            if abs(m.midY - to) < 6 { break }
+            dragAt(x: m.maxX - 30, fromY: m.midY, toY: to)
+            sleep(2)
+            print("TILE \(slot) \(name): the marker went from \(m.midY) to \(marker.frame.midY), wanted \(to), it says '\(marker.value as? String ?? "")'")
+        }
+        _ = settleFine(to: adult) { first.frame.midY }
+        sleep(3)
+        print("TILE \(slot) \(name): at the end the line says '\(lineAnswer())'")
+        tile(name, first)
+        backToTabs()
+    }
+
+    /// The gallery's grid with one picture's row right under the bar.
+    private func tileGallery(_ name: String, _ picture: String) {
+        let e = app.buttons[picture].firstMatch
+        for _ in 0..<30 where !e.exists { nudge(up: true) }
+        guard e.waitForExistence(timeout: 5) else { print("TILE \(slot) \(name): NOT FOUND"); return }
+        let bar = barBottom
+        for w in [0, 1, -1] as [CGFloat] {
+            _ = settle(e, atY: bar + w, x: 0.35)
+            _ = settleFine(to: bar + w) { e.frame.minY }
+            sleep(5)                                  // the pictures arrive
+            tile("\(name)-\(Int(w))", e)
+        }
+    }
+
+    func testTiles1227() {
+        app.launch()
+        if !tab("Home").waitForExistence(timeout: 90) { backToTabs() }
+        sleep(8)
+        switch slot {
+        case "iphone":
+            tileTop("04-feel", "Can Artificial Minds Feel")
+            tileTop("05-finch", "Who Killed Aldous Finch")
+            tileTop("07-talking", "A Talking Machine of")
+            tileTop("10-law", "Artificial Minds and the Law")
+            tileLight("09-light", adult: 319, above: "Crow", below: "Fish", marker: ("Fish", "Bee"), says: "From the crow up. The fish is out.")
+            tilePangram()
+        case "ipad":
+            tileLight("06-light", adult: 263, above: "Fish", below: "Bee", marker: ("Fish", "Bee"), says: "From the fish up. The bee is out.")
+            tileFigure()
+            tilePassages()
+            tileMap()
+            tileWide()
+        default:
+            guard goTab("Gallery") else { print("TILE duo: no gallery"); return }
+            tileGallery("02-gallery", "Pink Where It Should Be Dark")
+        }
+    }
+
+    private func tilePangram() {
+        guard openEssay("A Likely Story") else { print("TILE 06: NOT OPENED"); return }
+        closeContents()
+        _ = libJump("AI detectors")
+        let title = webText("Run Pangram on both passages")
+        guard settle(title, atY: barBottom + 24) else { print("TILE 06: no figure"); return }
+        for p in ["A", "B"] {
+            let run = app.webViews.buttons.matching(NSPredicate(format: "label == %@", "Run Pangram on Passage \(p)")).firstMatch
+            if tapIf(run) { sleep(3) } else { print("TILE 06: no button \(p)") }
+        }
+        sleep(4)
+        tiles("06-pangram", title, at: barBottom + 24, [0, 12, -12])
+        backToTabs()
+    }
+
+    private func tileFigure() {
+        guard openEssay("How Attention Works") else { print("TILE 04: NOT OPENED"); return }
+        closeContents()
+        _ = libJump("Inside each layer")
+        tiles("04-figure", pageText("Layer 3, enlarged. Attention"), at: 432, [0, 12, 24, -12])
+        backToTabs()
+    }
+
+    private func tilePassages() {
+        guard openEssay("A Likely Story") else { print("TILE 07: NOT OPENED"); return }
+        closeContents()
+        let pick = app.webViews.buttons.matching(NSPredicate(format: "label == %@", "Passage A")).firstMatch
+        guard settle(pick, atY: 584, x: 0.1) else { print("TILE 07: no button"); return }
+        pick.tap()
+        sleep(2)
+        tiles("07-passages", pick, at: 584, [0, 10, -10])
+        backToTabs()
+    }
+
+    private func tileMap() {
+        guard openEssay("Artificial Minds and the Law") else { print("TILE 10: NOT OPENED"); return }
+        closeContents()
+        _ = libJump("In the United States")
+        tiles("10-map", pageText("laws and bills on AI personhood"), at: barBottom + 24)
+        backToTabs()
+    }
+
+    private func tileWide() {
+        guard goTab("Gallery") else { print("TILE 02: no gallery"); return }
+        XCUIDevice.shared.orientation = .landscapeLeft
+        for _ in 0..<12 where app.windows.firstMatch.frame.width < app.windows.firstMatch.frame.height { sleep(1) }
+        sleep(4)
+        tile("02-beside")
+        let row = app.cells["Gallery"].firstMatch
+        let toggles = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'sidebar'"))
+        if row.exists && row.isHittable {
+            for k in 0..<min(toggles.count, 3) where toggles.element(boundBy: k).isHittable { toggles.element(boundBy: k).tap(); break }
+            sleep(4)
+            print("TILE 02: the sidebar is \(row.exists && row.isHittable ? "still there" : "closed")")
+        }
+        tileGallery("02-gallery", "A City of Spruce")
+        XCUIDevice.shared.orientation = .portrait
+        sleep(3)
+    }
 }
