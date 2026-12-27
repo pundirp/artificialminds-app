@@ -1,0 +1,27 @@
+installed: 1.0 (21), pages 5fb52a72c879
+data/./.com.apple.mobile_container_manager.metadata.plist: 601 bytes
+data/Library/Saved Application State/org.artificial-minds.app.savedState/F12D603B-F51A-40AD-9A9E-93636C23B273/data.data: 2136 bytes
+data/Library/Saved Application State/org.artificial-minds.app.savedState/F12D603B-F51A-40AD-9A9E-93636C23B273/userInfo.data: 1302 bytes
+data/Library/Saved Application State/org.artificial-minds.app.savedState/KnownSceneSessions/data.data: 1246 bytes
+data/Library/WebKit/org.artificial-minds.app/ContentRuleLists/ContentRuleList-am-site-only: 922 bytes
+data/Library/WebKit/org.artificial-minds.app/ContentRuleLists/ContentRuleList-com.apple.WebPrivacy.DefaultContentRuleList: 4075 bytes
+data/Library/Preferences/org.artificial-minds.app.plist: 207 bytes
+    {'lastTab': 'gallery', 'textStep': 1.35, 'savedToPhotos': ['one-thread-of-quiet'], 'com.apple.WebPrivacy.DefaultContentRuleListVersion': 'qrsAAAGhoX68gMF3DI0='}
+data/Library/SplashBoard/Snapshots/org.artificial-minds.app - {DEFAULT GROUP}/B10DF745-7611-42BF-B0A7-74E6E0299254@3x.ktx: 2316 bytes
+data/Library/SplashBoard/Snapshots/org.artificial-minds.app - {DEFAULT GROUP}/F2FC0A71-87A0-451B-A8EC-76A632733429@3x.ktx: 2316 bytes
+data/Library/SplashBoard/Snapshots/sceneID:org.artificial-minds.app-default/88C20C78-A9BC-48A9-A942-C3CF20D0CF2B@3x.ktx: 1230467 bytes
+data/Library/SplashBoard/Snapshots/sceneID:org.artificial-minds.app-default/FF2A00F9-E322-4391-BB0A-31A564D20FD6@3x.ktx: 1230467 bytes
+data/Library/Caches/com.apple.WebKit.GPU/functions.data: 360448 bytes
+data/Library/Caches/com.apple.WebKit.GPU/functions.list: 3068 bytes
+data/Library/Caches/com.apple.WebKit.GPU/libraries.data: 376832 bytes
+data/Library/Caches/com.apple.WebKit.GPU/libraries.list: 1332 bytes
+data/Library/Caches/com.apple.WebKit.GPU/modules.timestamp: 0 bytes
+data/Library/Caches/com.apple.WebKit.GPU/299FC8IWT5E20/modules.idx: 148132 bytes
+data/Library/Caches/com.apple.WebKit.GPU/299FC8IWT5E20/monolithic_metal.pcm: 17994324 bytes
+group/./.com.apple.mobile_container_manager.metadata.plist: 610 bytes
+group/Library/Application Support/ArtificialMinds/ledger.json: 69865 bytes
+group/Library/Application Support/ArtificialMinds/places.json: 1360 bytes
+    {"places":{"https:\/\/artificial-minds.org\/did-ai-write-this\/a-likely-story.html":{"savedAt":820038854.22024,"fraction":0.4831156265118529,"atEnd":false,"pageHash":"bd8479859ebf63b59f2554fe4571fb011844fa847e9ac26e33b1e1418f08d325","url":"https:\/\/artificial-minds.org\/did-ai-write-this\/a-likely-story.html","progress":0.16652367641767912,"path":[5,3,9,1,2],"key":"7b34b572","quote":"3Editing historyThe writing software's l","inBack":false},"https:\/\/artificial-minds.org\/artificial-minds-and-the-law\/artificial-minds-and-the-law.html":{"savedAt":820038924.821033,"fraction":-12.710750193348801,"atEnd":false,"pageHash":"43bf85ffe7c2ef035c121ef0759ca2c945870d69f569eaad7e6927d87d088645","headingID":"sec2","url":"https:\/\/artificial-minds.org\/artificial-minds-and-the-law\/artificial-minds-and-the-law.html","path":[5,15,0],"key":"0bc07461","quote":"Tennessee","progress":0.1865105122054466,"inBack":false}},"read":{"https:\/\/artificial-minds.org\/did-ai-write-this\/a-likely-story.html":{"at":820038858.253425,"finished":false},"https:\/\/artificial-minds.org\/artificial-minds-and-the-law\/artificial-minds-and-the-law.html":{"at":820038929.336735,"finished":false}},"seen":["https:\/\/artificial-minds.org\/artificial-minds-and-the-law\/artificial-minds-and-the-law.html","https:\/\/artificial-minds.org\/did-ai-write-this\/a-likely-story.html"]}
+group/Library/Application Support/ArtificialMinds/index/index-meta.json: 31 bytes
+    {"lastAttempt":820038781.55747}
+group/Library/Application Support/ArtificialMinds/store/files: 313 files, 55416175 bytes
