@@ -1,0 +1,16 @@
+001 launch [a8] 4515 ms: launched with []
+001 root [root] 169 ms: at the tabs after 0 taps
+001 tap [menu] 1993 ms: tap 'Menu' id= [696,98 44x44]
+001 tap [menu-all] 1817 ms: tap 'Load more' id=menu-more [304,671 135x44]
+001 until [menu-to-3] 722 ms: in sight after 0 swipes: '4, Who Learns Faster, a Toddler or a Chatbot?' id=tile-3 [98,683 175x191]
+002 tap [toddler-open] 2004 ms: tap '4, Who Learns Faster, a Toddler or a Chatbot?' id=tile-3 [98,683 175x191]
+033 walk [toddler] 114356 ms: end after 30 screens
+033 root [root] 7293 ms: at the tabs after 2 taps
+033 tap [menu] 1772 ms: tap 'Menu' id= [696,98 44x44]
+033 tap [menu-all] 1931 ms: tap 'Load more' id=menu-more [304,671 135x44]
+033 until [menu-to-5] 862 ms: in sight after 0 swipes: '6, A Talking Machine of Your Own' id=tile-5 [471,683 174x191]
+033 tap [w-clip-open] 2167 ms: tap '6, A Talking Machine of Your Own' id=tile-5 [471,683 174x191]
+033 reach [w-page-r] 12005 ms: in the middle after 7 moves: 'The whole page at full size' id= [286,5573 171x21]
+034 tap [w-page] 4544 ms: tap 'The whole page at full size' id= [286,741 171x21]
+035 shot [w-page2] 0 ms: picture only
+036 tap [w-shut] 2285 ms: NOT FOUND label=Close type=button nth=1
