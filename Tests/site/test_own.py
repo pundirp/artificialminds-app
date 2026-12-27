@@ -49,7 +49,7 @@ class Tools(unittest.TestCase):
             site.build(base, base, self.put("gone.txt", "c.html"), to + "3")
         self.assertEqual(self.run_("prepublish", "--base", over, "--overlay", over)[0], 2)
 
-    # ---- what the hourly run has to do
+    # ---- what the run after a publish has to do
     def test_look(self):
         repo = os.path.join(self.d, "repo")
         git = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-C", repo, *a], check=True, capture_output=True, text=True).stdout.strip()

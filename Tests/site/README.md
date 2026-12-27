@@ -39,7 +39,7 @@ run after a publish has the rest: Firefox, the other window sizes, scripts off, 
 ## On GitHub
 
 Each publish starts `.github/workflows/site.yml`: the website's repository calls it from its own `.github/workflows/test.yml`, and the
-run and its issue stand there. It tests every page on five machines. A timer here looks for a new commit too, when GitHub starts it. A
+run and its issue stand there. It tests every page on five machines. A
 commit that changed `stats/data.json` alone starts nothing. A visit that gets no answer from the page is made
 once more, and the summary names it: 1 of about 1,300 visits on 26 December 2026. There is one issue in a repository and never a second: a failed run opens it, later runs bring
 it up to date, a pass closes it. A push of the tests themselves tests the commit of the site that stands in `pinned.txt`.
