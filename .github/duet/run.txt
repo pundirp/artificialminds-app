@@ -1,8 +1,8 @@
-what a finger missed: rows, the map, three experiments, one essay on iPad mini
+Full Keyboard Access, with the system's own Settings as the measure
 app: main 53556c3c
-devices: sea seb mini
+devices: ipad
 commit: 53556c3c8310cfa6f367146d061d537032d26271
 site: ab86eee16c22bc9bf7bda709c423618e6df7e4e4
 wait: 5
 where: mac
-try: 190025
+try: 190845
