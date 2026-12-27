@@ -62,24 +62,30 @@ I looked at each screen from the top to the end. "Right" is about the drawings, 
 | Artificial Minds and the Law | right, two small remarks | right | right, one small remark |
 | Who Learns Faster, a Toddler or a Chatbot? | right | to come | right |
 | A Likely Story | right, one small remark | right | right, two small remarks |
-| A Talking Machine of Your Own | right, one small remark | right, one small remark | to come |
+| A Talking Machine of Your Own | right, one small remark | right, one small remark | right |
 | Who Killed Aldous Finch? | right | right | right, two small remarks |
 | How Attention Works in a Transformer | right, but see remark 1 | right, but see remark 1 | right, but see remark 1 |
 | The AI-Future Canon | right, one small remark | right | right |
 | Your Order Is on the Truck | right, one small remark | right | right |
 | Folding a Protein, Folding a Shirt | right | right | right |
 | Same Camera, New Lens | right | right | right |
-| Still Point, the introduction | to come | to come | to come |
+| Still Point, the introduction (no pictures here, because it holds a name) | right | right | to come |
 | The five experiments | to come | to come | right |
 
 ### A finger on the figures
 
 - **Artificial Minds and the Law.** A tap on a tile opens the state's card, and Close shuts it. The list of 50 states opens. [Idaho](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/sea/002-t-idaho.jpg), [the list](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/mini/018-t-fifty-2.jpg).
 - **Who Learns Faster, a Toddler or a Chatbot?** A tap on "45 million" and on "11.7 trillion" writes the number out in full. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/sea/011-t-117.jpg).
-- **A Likely Story.** The quiz, the five dials of the detector, Twain's sentences, both rewrites and the game of moves all answer to their end. [The quiz](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/seb/003-t-lik1.jpg), [a dial](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/seb/005-t-lik3.jpg), [the mixed paragraph](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/seb/011-t-lik6-d.jpg), [all moves](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/mini/043-t-moves.jpg).
+- **A Likely Story.** The quiz, the five dials of the detector, the button that separates Twain from the AI model, both rewrites and the game of moves all answer to their end. [The quiz](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/seb/003-t-lik1.jpg), [a dial](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/seb/005-t-lik3.jpg), [the mixed paragraph](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/seb/011-t-lik6-d.jpg), [all moves](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/mini/043-t-moves.jpg).
 - **A Talking Machine of Your Own.** The newspaper page opens at full size, moves under a finger and closes. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/sea/014-t-clip-moved.jpg).
 - **Your Order Is on the Truck.** The hidden line in the email shows. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/seb/026-t-white.jpg).
 - **The AI-Future Canon.** A book's card opens its page. [Exhalation](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/seb/033-t-book.jpg).
+
+### The experiments, worked to their end
+
+- **The Mirror Search.** I answered all nine lines, wrote a sentence, filed it and chose "No". Both reports stood there, and the page ran on to its end, on iPhone SE and iPad mini. [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-2/sea/029-e1-no.jpg), [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-2/mini/031-e1-no.jpg).
+- **Where the Light Begins.** The line and the marker move, and the text beside them changes, on iPhone SE and both iPads. [iPhone SE at Extra large](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-2/seb/114-l9-e-marker.jpg).
+- **Human or Machine?, The Grammar Trap, The Stitched Movie.** To come.
 
 ### Remarks on the pages
 
