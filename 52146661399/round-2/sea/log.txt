@@ -1,0 +1,2 @@
+001 launch [a] 4333 ms: launched with []
+002 shot [rest] 0 ms: picture only
