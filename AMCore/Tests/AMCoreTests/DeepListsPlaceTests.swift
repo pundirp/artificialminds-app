@@ -299,6 +299,16 @@ final class DeepGalleryGridTests: XCTestCase {
             for r in rows { XCTAssertTrue(r.height.isFinite && r.height >= 0, "width \(w): \(r.height)") }
         }
     }
+
+    /// The place that a turn and a new start bring back is the first row at least half in sight, and no strip of the row above it.
+    /// Brought to the top of the screen, that row is the place again.
+    func testThePlaceIsTheFirstRowHalfInSight() {
+        let rows = [("a", 100.0), ("b", 200.0), ("c", 60.0)].map { GalleryGrid.Row(pictureIDs: [$0.0, $0.0 + "2"], height: $0.1) }
+        for (y, place) in [(-30.0, "a"), (0, "a"), (49, "a"), (51, "b"), (69, "b"), (110, "b"), (209, "b"), (211, "c"), (320, "c"), (349, "c")] {
+            XCTAssertEqual(GalleryGrid.place(at: y, in: rows, gap: 10), place, "\(y) points under the first row's top")
+        }
+        XCTAssertNil(GalleryGrid.place(at: 351, in: rows, gap: 10), "past the last row there is no place")
+    }
 }
 
 // MARK: - Spotlight

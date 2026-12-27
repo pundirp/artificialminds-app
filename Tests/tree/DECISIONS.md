@@ -3,6 +3,7 @@
 One line for each decision: date | who asked | behaviour | COVERED, EXTEND, NEW, OUT or WAITING | why.
 A change of the gate has the word "gate". A higher budget has "budget" and "owner approved". A mark on a red test has "mark".
 
+2026-12-27 | the full run | gallery-turn-keeps-place | EXTEND | the steward: a unit test holds which row is the reader's place, also with a strip of the row above still in sight. The screen test met that strip by chance, where its flicks ended (runs 52080676884 and 52088252612)
 2026-12-27 | Duet's sixth walk | opening-plays-once, opening-gives-way | EXTEND | the steward: an iPad on its side joins the test, where the tabs stood beside the opening. White over them, the name in the window's middle, also after a turn, and Home red at once
 2026-12-27 | Duet's sixth walk | sheets-share-edges | EXTEND | the steward: on an iPad the last row of Settings stands whole with no scroll, upright and on its side. The test scrolled to it before it looked
 2026-12-27 | Duet's sixth walk | settings-scroll-sets-nothing, gate | EXTEND | the steward: looser on the iPad. On an iPad Pro 13-inch held upright, the gate's iPad, all of Settings fits now, at the largest text too, and nothing scrolls. So the check that its words pass under a clean title is the phone's alone, and no test looks at that title on an iPad. The rest of the test stays on both

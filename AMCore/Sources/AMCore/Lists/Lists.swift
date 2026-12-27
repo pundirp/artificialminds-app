@@ -138,6 +138,17 @@ public enum GalleryGrid {
         return rows
     }
 
+    /// The picture that stands for a place in the grid, `y` points under the first row's top: the first one of the first row that is
+    /// at least half in sight. A phone on its side has room for one row, and a strip of the row above took it.
+    public static func place(at y: Double, in rows: [Row], gap: Double) -> String? {
+        var top = 0.0
+        for row in rows {
+            if top + row.height / 2 > y { return row.pictureIDs.first }
+            top += row.height + gap
+        }
+        return nil
+    }
+
     /// A damaged size (zero, negative or not finite) counts as a square, the default `Picture.aspect` gives a
     /// missing height.
     static func usableAspect(_ p: Picture) -> Double {
