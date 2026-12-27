@@ -1,0 +1,26 @@
+001 launch [l9-open] 4437 ms: launched with []
+001 root [root] 128 ms: at the tabs after 0 taps
+001 tap [e] 1863 ms: tap 'Experiments' id= [229,588 120x54]
+002 tap [l9-open] 1724 ms: tapped after a scroll by the test: '5. Where the Light Begins. Draw the line where feeling starts. Then place the ar' id=experiment-where-the-light-begins [22,756 331x156]
+002 wait [w] 1502 ms: waited
+003 until [l9-col] 4309 ms: in sight after 2 swipes: 'Bee' id= [107,470 22x15]
+003 exists [l9-at0] 1321 ms: there: 'The line where experience begins. Use the up and down arrow keys to move it alon' id= [26,371 161x3] at (26.0, 371.0, 161.0, 3.0)
+004 dragel [l9-dots] 2786 ms: moved 'The line where experience begins. Use the up and down arrow keys to move it alon' id= [26,371 161x3]
+004 exists [l9-at1] 1400 ms: there: 'The line where experience begins. Use the up and down arrow keys to move it alon' id= [26,427 161x3] at (26.0, 427.87005615234375, 161.0, 3.00299072265625)
+005 dragel [l9-knob] 2930 ms: moved 'Crow' id= [107,402 30x15]
+005 exists [l9-at2] 1303 ms: there: 'The line where experience begins. Use the up and down arrow keys to move it alon' id= [26,328 161x3] at (26.0, 328.0, 161.0, 3.0)
+006 dragel [l9-dots2] 2762 ms: moved 'The line where experience begins. Use the up and down arrow keys to move it alon' id= [26,328 161x3]
+006 exists [l9-at3] 1355 ms: there: 'The line where experience begins. Use the up and down arrow keys to move it alon' id= [26,284 161x3] at (26.0, 284.945068359375, 161.0, 3.00299072265625)
+007 until [l9-mk] 819 ms: in sight after 0 swipes: 'Marker for artificial minds. Use the up and down arrow keys to move it along the' id= [180,407 165x93]
+008 dragel [l9-marker] 3022 ms: moved 'Marker for artificial minds. Use the up and down arrow keys to move it along the' id= [180,405 165x95]
+    SPEAK ready
+008 dump-only [l9-l] 54 ms: picture only
+009 drag [l9-low] 1141 ms: dragged
+009 root [root] 1613 ms: at the tabs after 1 taps
+010 launch [se-w0] 4405 ms: launched with []
+010 root [root] 101 ms: at the tabs after 0 taps
+010 tap [menu] 1677 ms: tap 'Menu' id= [327,22 44x44]
+010 tap [menu-all] 1774 ms: tapped after a scroll by the test: 'Load more' id=menu-more [120,666 135x44]
+010 until [menu-to-7] 4625 ms: in sight after 3 swipes: '9, The AI-Future Canon' id=tile-7 [16,241 165x164]
+011 tap [canon-open] 1736 ms: tap '9, The AI-Future Canon' id=tile-7 [16,247 165x164]
+083 walk [canon] 145084 ms: end after 71 screens
