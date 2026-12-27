@@ -5,7 +5,7 @@
       "tests": [
         {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/SettingsTests/testALargerTextSizeMakesTheLinesOfTheOpenArticleGrow", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "settings-four-sizes",
-      "says": "Settings offers its four sizes at every system text size, the chosen one alone has the dot, and its sample grows with each.",
+      "says": "Settings offers its four sizes on one slider at every system text size: a tap, an A and a drag choose, the words round it do not, and the handle, the name and the preview show it.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SettingsTests/testTheFourSizesAtEverySystemText", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "settings-back-to-its-row",
@@ -13,11 +13,19 @@
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SettingsTests/testBackFromAPageReturnsToItsRow", "places": ["iPhone SE", "iPad Pro 13-inch"], "pictures": false} ] },
     { "id": "settings-scroll-sets-nothing",
-      "says": "A finger that scrolls Settings sets and opens nothing, under a clean title with Close in reach.",
+      "says": "A finger that scrolls Settings sets and opens nothing, also from the slider and the switch, under a clean title with Close in reach.",
       "tests": [
         {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/SettingsTests/testAFingerThatScrollsSettingsSetsNothing", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "settings-keep-and-remove",
-      "says": "Keep takes the Gallery's pictures, its sizes add up, Remove frees them, and nothing is offered once all is kept.",
+      "says": "The Gallery's switch takes its pictures onto the device, nothing is offered once all are kept, and switched off it frees every byte.",
       "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SettingsTests/testKeepTakesThePicturesAndRemoveFreesThem", "places": ["iPhone SE"]} ] }
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/KeepGalleryTests/testTheSwitchTakesThePicturesAndFreesThem", "places": ["iPhone SE"]} ] },
+    { "id": "settings-keep-carries-on",
+      "says": "The download of the Gallery carries on by itself: after a start with no connection, a quit, pictures that fail and a connection that goes.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/KeepGalleryTests/testTheDownloadCarriesOnByItself", "places": ["iPhone SE"]} ] },
+    { "id": "settings-keep-row",
+      "says": "The Gallery's row shows its name, the size and the switch and nothing else, but for one line on a full device, and a tap or a push turns it.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/KeepGalleryTests/testTheRowSaysOnlyItsNameAndTheSize", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] }
   ] }

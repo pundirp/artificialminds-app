@@ -44,32 +44,26 @@ final class AppModel {
     private(set) var launch: LaunchState = .loadingName { didSet { if launch == .firstVisitNeedsConnection { Opening.shared.skip() } } }
     var places = PlaceBook()
 
-    /// Keeping for offline: files done and to do in this pass, nil when idle. And what the store holds, in bytes.
-    var keepProgress: (done: Int, total: Int)?
-    var keptBytes: Int = 0
-    /// What the app carries for reading (Pages/: every essay and experiment with every file they load), read once at
-    /// launch. Settings counts it as on the device (blind C retest R2-C-03).
+    /// What the app carries for reading (Pages/: every essay and experiment with every file they load), read once at launch.
     var carriedBytes: Int = 0
-    /// The gallery's full-size pictures in the store, in bytes: their row in Settings once they are kept.
-    private(set) var galleryBytes: Int = 0
-    /// The reader asked to keep the gallery, and every picture of it has arrived.
-    private(set) var galleryAsked = false
+    /// Settings' switch: whether the reader wants the gallery's pictures kept. Nil until the ledger has been read.
+    private(set) var galleryWanted: Bool?
+    /// Every picture of the gallery that the reader wants kept has arrived.
     private(set) var galleryKept = false
     private(set) var essaysKept = false
     /// Nothing is left to keep, so the offline line has nothing to offer.
     var everythingKept: Bool { galleryKept && (carriedBytes > 0 || essaysKept) }
-    var deviceSizes: DeviceSizes {
-        DeviceSizes(carried: carriedBytes, stored: keptBytes, galleryStored: galleryBytes, galleryKept: galleryAsked)
-    }
-    /// The sets the running pass is fetching for: only their rows say "Keeping" (review S-03; the app's own passes for
-    /// the newest pieces or the widget belong to no row).
-    var keepingSets: Set<KeepSet> = []
-    /// Kept sets whose files did not all arrive in the last pass: their row offers Keep again (review S-05).
+    /// Kept sets whose files did not all arrive in the last pass: it is run again by itself (keepAgainLater).
     var incompleteSets: Set<KeepSet> = []
-    /// Settings reads the ledger and checks local originals again when the index or pass changes.
-    private(set) var keepRevision = 0
     /// The last pass stopped because the device is full: Settings says "Not enough space on this device." (S-04).
     var storeFull = false
+    /// The gallery's pictures were too much for the device, so their switch went back to off. The line that says so stays
+    /// until the reader turns it on again.
+    @ObservationIgnored private var galleryDidNotFit = false
+    /// The reader has just turned the switch on and the pictures are not all there yet.
+    @ObservationIgnored private var galleryIsFilling = false
+    /// UI tests only: the bytes in the store, so that a test sees what the switch takes and frees.
+    private(set) var storedBytes = 0
 
     /// Today in the device's calendar and time zone. Views that show today's picture read it, so they redraw at
     /// midnight and after a time zone change; the widget's timelines are reloaded then too (review app-review-9).
@@ -243,6 +237,7 @@ final class AppModel {
         #if DEBUG
         // UI tests only: the site is a test server on 127.0.0.1 (follow the site, FollowTheSiteTests).
         if let port = TestSwitch.siteAt, !Self.noNetwork { c = LocalSiteClient(port: port) }
+        if TestSwitch.force("PICTURESLATE") || TestSwitch.force("PICTURESMISS") { c = RoughPicturesClient(inner: c) }
         #endif
         #endif
         if TestSwitch.picturesSlow { c = SlowPicturesClient(inner: c) }
@@ -270,24 +265,23 @@ final class AppModel {
     }
 
     @ObservationIgnored private var keptReads = 0
-    /// "On this device now" read again while a Keep runs, so it grows with the row's "Keeping" (blind A20).
-    func refreshKeptBytes() {
+    /// Reads what is wanted and what has arrived, from the ledger and the store.
+    func readKept() {
         guard let store, let fetcher, let index else { return }
         let incomplete = incompleteSets
         keptReads += 1
         let turn = keptReads
         Task.detached(priority: .utility) {
             let ledger = await fetcher.currentLedger()
-            let files = Set(index.pictures.filter { TodaysPicture.isShown($0, in: index) }
-                .compactMap { ledger.files[SiteURL.key($0.file)] })
-            let n = store.size(), gallery = store.size(of: files)
             let asked = ledger.keep.contains(.galleryPictures)
             let whole = asked && KeepPass.galleryComplete(index: index, ledger: ledger, stored: store.has, carries: { fetcher.carries($0, hash: nil) })
             let essays = ledger.keep.contains(.essaysAndExperiments) && !incomplete.contains(.essaysAndExperiments)
             await MainActor.run {
                 guard turn == self.keptReads else { return }   // a later reading is on its way
-                self.keptBytes = n; self.galleryBytes = gallery
-                self.galleryAsked = asked; self.galleryKept = whole; self.essaysKept = essays
+                if self.galleryWanted == nil { self.galleryWanted = asked }     // after that the switch is ahead of the ledger
+                self.galleryKept = whole; self.essaysKept = essays
+                if whole { self.galleryIsFilling = false }
+                if Self.tracing { self.storedBytes = store.size() }
             }
         }
     }
@@ -319,7 +313,6 @@ final class AppModel {
             }.value
             if !files.isEmpty { await fetcher.seed(files) }
         }
-        keptBytes = store?.size() ?? 0
         Task.detached(priority: .utility) {
             let n = AppPaths.carriedBytes()
             await MainActor.run { self.carriedBytes = n }
@@ -694,7 +687,6 @@ final class AppModel {
     private func apply(_ i: ContentIndex) {
         let old = index
         index = i
-        keepRevision += 1
         let router = LinkRouter(index: i)
         places.reconcile(router: router)
         // Content and search are fetched separately. Drop removed pages before the next
@@ -715,7 +707,7 @@ final class AppModel {
         openPending()
         WidgetCenter.shared.reloadAllTimelines()
         // Offline no keep pass runs at launch: what is kept is read here, so the offline line knows.
-        refreshKeptBytes()
+        readKept()
     }
 
     // Search page IDs differ from piece IDs. Resolve addresses exactly as a tap would,
@@ -790,7 +782,7 @@ final class AppModel {
         if !restart, keeping != nil { return }
         keeping?.cancel()
         keepGeneration += 1
-        keepRevision += 1
+        keepLater?.cancel()
         let generation = keepGeneration
         let online = self.online, lowData = self.lowData
         // Kept always: the search text, and Home's own pictures (Starter/home-art.json) until the index lists them.
@@ -812,7 +804,10 @@ final class AppModel {
             var tried = Set<String>()
             var plan: KeepPlan?
             var missed = Set<KeepSet>()
-            for _ in 0..<3 {
+            // A site that is there and fails is not asked for all 99 pictures again and again: five failures in a row end
+            // the pass, and it is run again later.
+            var inARow = 0, originalsMissed = 0
+            passes: for _ in 0..<3 {
                 let ledger = await fetcher.currentLedger()
                 let learnt = KeepPass.learnt(ledger)
                 let p = OfflinePolicy.plan(index: index, ledger: ledger, stored: store.allHashes(),
@@ -821,70 +816,132 @@ final class AppModel {
                 // What the app carries (Pages/) is never fetched (sitting 14).
                 let todo = p.prefetch.filter { !fetcher.carries($0.url, hash: $0.hash) && tried.insert(SiteURL.key($0.url)).inserted }
                 if todo.isEmpty { break }
-                let sets = Set(todo.compactMap(rowOf))
-                await MainActor.run {
-                    guard self.keepGeneration == generation else { return }
-                    self.keepProgress = (0, todo.count); self.keepingSets = sets
-                }
-                for (i, w) in todo.enumerated() {
+                for w in todo {
                     if Task.isCancelled { await self.keepEnded(generation); return }
                     do {
                         // The Fetcher now serves a file it could not keep and says so in notKept (hunt app-review-4):
                         // a full device ends the pass here as before.
+                        if TestSwitch.force("STOREFULL"), rowOf(w) == .galleryPictures { throw StoreError.full }
                         let got = try await fetcher.file(w.url, expected: w.hash)
                         if case .full? = got.notKept { throw StoreError.full }
+                        inARow = 0
                     } catch StoreError.full {
                         // An unrelated download can hit a full disk while Remove is trying to
                         // free space. Finish the planned cleanup against the current choices.
                         guard !Task.isCancelled else { await self.keepEnded(generation); return }
                         await KeepPass.finish(p, index: index, alwaysExtra: alwaysExtra, fetcher: fetcher, store: store)
-                        // The device is full: say so, and leave no row "Keeping" for ever (review S-04).
+                        // The device is full: say so (review S-04). The gallery's switch goes back to off, which frees
+                        // what had arrived.
                         await MainActor.run {
                             guard self.keepGeneration == generation else { return }
-                            self.storeFull = true; self.keepProgress = nil; self.keepingSets = []
-                            self.keptBytes = store.size()
+                            self.storeFull = true
                         }
                         await self.keepEnded(generation)
+                        if todo.contains(where: { rowOf($0) == .galleryPictures }) { await self.galleryDoesNotFit(generation) }
                         return
                     } catch {
                         // A file only learnt from a page that the site does not have is not owed (hunt live-site-2).
                         if KeepPass.leavesIncomplete(error, want: w, learnt: learnt), let set = rowOf(w) { missed.insert(set) }
-                    }
-                    if i % 5 == 4 {
-                        await MainActor.run {
-                            guard self.keepGeneration == generation else { return }
-                            self.keepProgress = (i + 1, todo.count)
+                        if rowOf(w) == .galleryPictures { originalsMissed += 1 }
+                        // "Not here" is an answer: the site works.
+                        if let n = error as? NetError, case .status(let s) = n, s == 404 || s == 410 { inARow = 0 } else { inARow += 1 }
+                        if inARow == KeepPass.failuresThatEndAPass {
+                            missed.formUnion(todo.compactMap(rowOf))
+                            originalsMissed = index.pictures.count
+                            break passes
                         }
                     }
                 }
             }
-            // A newer pass replaced this one: it owns the rows, the progress and the drop (hunt SAN-1).
+            // A newer pass replaced this one: it owns the state and the drop (hunt SAN-1).
             if Task.isCancelled { await self.keepEnded(generation); return }
-            let incomplete = missed
+            let incomplete = missed, mostlyThere = online && !lowData && originalsMissed * 2 < index.pictures.count
             await MainActor.run {
                 guard self.keepGeneration == generation else { return }
-                self.keepProgress = nil; self.keepingSets = []; self.incompleteSets = incomplete; self.storeFull = false
-                self.keptBytes = store.size()
+                self.incompleteSets = incomplete; self.storeFull = self.galleryDidNotFit
+                // One picture that never comes does not leave the switch "just turned on" for good.
+                if mostlyThere { self.galleryIsFilling = false }
             }
             if let plan, !Task.isCancelled {
                 // Deleted only what is still unwanted now, checked inside the Fetcher: an essay opened or stored since
                 // the plan stays (hunt SAN-1).
                 await KeepPass.finish(plan, index: index, alwaysExtra: alwaysExtra, fetcher: fetcher, store: store)
-                await MainActor.run { self.keptBytes = store.size() }
             }
             await self.keepEnded(generation)
+            if !incomplete.isEmpty { await self.keepAgainLater(generation) } else { await self.keepIsDone(generation) }
         }
     }
 
     @ObservationIgnored private var keepGeneration = 0
 
-    /// A pass ended (done, cancelled, or stopped by a full device). Unless a newer pass replaced it, nothing is
-    /// "Keeping" any more, and the next return to the app may start a pass again.
+    /// The pass that asks again for what did not arrive, and how many passes in a row have left something out.
+    @ObservationIgnored private var keepLater: Task<Void, Never>?
+    @ObservationIgnored private var keepMisses = 0
+    /// The same since the launch, for the tests.
+    private(set) var keepBreaks = 0
+
+    /// Settings' switch. On: the pictures come in the background, now or once there is a connection, and nothing is said
+    /// about it. Off: they go. The choice is written down before anything is fetched, so a quit loses nothing.
+    func keepGallery(_ on: Bool) {
+        guard let fetcher, let was = galleryWanted, was != on else { return }
+        galleryWanted = on
+        galleryIsFilling = on
+        if on { galleryDidNotFit = false; storeFull = false }
+        keepMisses = 0
+        guard !writingChoice else { return }
+        writingChoice = true
+        Task {
+            // The last word counts when the switch is turned again meanwhile.
+            var written: Bool?
+            while let want = galleryWanted, want != written {
+                await fetcher.updateLedger { l in if want { l.keep.insert(.galleryPictures) } else { l.keep.remove(.galleryPictures) } }
+                written = want
+            }
+            writingChoice = false
+            planKeeping()
+        }
+    }
+    @ObservationIgnored private var writingChoice = false
+
+    /// Only a switch that was just turned on goes back. When the device fills up later, for one new picture of the site's, the
+    /// pictures that the reader has kept for weeks stay.
+    private func galleryDoesNotFit(_ generation: Int) {
+        guard generation == keepGeneration, galleryWanted == true, galleryIsFilling else { return }
+        keepGallery(false)
+        galleryDidNotFit = true
+        Spoken.shared.say(Words.deviceFull)          // the switch moved by itself
+    }
+
+    /// To make room the reader has to leave the app. Back in it, the line that the device is full is gone. Where there is still
+    /// no room, the next try says so again.
+    func cameBackFromAway() {
+        guard wasAway else { return }
+        wasAway = false
+        galleryDidNotFit = false; storeFull = false
+    }
+    @ObservationIgnored var wasAway = false
+
+    private func keepIsDone(_ generation: Int) { if generation == keepGeneration { keepMisses = 0 } }
+
+    /// Something did not arrive although there is a connection: asked again after a while, by itself. Without a connection
+    /// the app starts a pass as soon as there is one (`refresh`).
+    private func keepAgainLater(_ generation: Int) {
+        guard generation == keepGeneration else { return }
+        let pause = KeepPass.pause(afterMisses: keepMisses)
+        keepMisses += 1
+        keepBreaks += 1
+        keepLater = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(pause))
+            if !Task.isCancelled { self?.planKeeping(restart: false) }
+        }
+    }
+
+    /// A pass ended (done, cancelled, or stopped by a full device). Unless a newer pass replaced it, the next return to the
+    /// app may start a pass again.
     private func keepEnded(_ generation: Int) {
         guard generation == keepGeneration else { return }
-        keeping = nil; keepProgress = nil; keepingSets = []
-        keepRevision += 1
-        refreshKeptBytes()
+        keeping = nil
+        readKept()
     }
 
     /// Where Back from the reader returns when it closes: the search with its query, or Settings (testers C-20, A19).
@@ -1207,6 +1264,25 @@ struct SlowPicturesClient: HTTPClient {
     func send(_ request: HTTPRequest) async throws -> HTTPResponse {
         if ["webp", "jpg", "jpeg", "png", "avif"].contains(request.url.pathExtension.lowercased()) {
             try await Task.sleep(for: .seconds(20))
+        }
+        return try await inner.send(request)
+    }
+}
+
+/// UI tests only: the full-size pictures of the Gallery come slowly or not at first (`-uiTestingForce PICTURESLATE,PICTURESMISS`).
+final class RoughPicturesClient: HTTPClient, @unchecked Sendable {
+    let inner: any HTTPClient
+    private let lock = NSLock()
+    private var asked: [String: Int] = [:]
+    init(inner: any HTTPClient) { self.inner = inner }
+
+    func send(_ request: HTTPRequest) async throws -> HTTPResponse {
+        let name = request.url.lastPathComponent
+        if request.url.path.contains("/_img/"), name.hasSuffix(".jpg"), !name.hasSuffix("w.jpg") {
+            if TestSwitch.force("PICTURESLATE") { try await Task.sleep(for: .milliseconds(200)) }
+            // Every fourth or so, by the length of its name: refused twice, which is one pass with its second try.
+            let times = lock.withLock { asked[name, default: 0] += 1; return asked[name] ?? 0 }
+            if TestSwitch.force("PICTURESMISS"), name.count % 4 == 0, times <= 2 { return HTTPResponse(status: 500) }
         }
         return try await inner.send(request)
     }

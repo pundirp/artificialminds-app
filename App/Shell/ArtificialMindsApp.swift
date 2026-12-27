@@ -34,8 +34,8 @@ struct ArtificialMindsApp: App {
         }
         .onChange(of: scenePhase) { _, phase in
             model.trace("scene phase: \(phase == .active ? "active" : phase == .background ? "background" : "inactive")")
-            if phase == .active { model.readingResumed(); Task { await model.refresh(force: false) } }
-            if phase == .background { model.readingPaused(); model.saveState() }
+            if phase == .active { model.cameBackFromAway(); model.readingResumed(); Task { await model.refresh(force: false) } }
+            if phase == .background { model.wasAway = true; model.readingPaused(); model.saveState() }
         }
     }
 }

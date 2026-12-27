@@ -537,7 +537,7 @@ final class DeepWordsTests: XCTestCase {
                    Words.settings, Words.galleryName, Words.todaysPicture, Words.todaysPictureDescription, Words.fromTheEssay,
                    Words.fiveExperiments, Words.experiment, Words.offlineLine, Words.needsConnection, Words.didNotLoad,
                    Words.tryAgain, Words.firstVisitNeedsConnection, Words.essayWithdrawn, Words.pageWithdrawn, Words.keepForOffline,
-                   Words.shareArticle, Words.sharePage, Words.keepGallery, Words.keep, Words.stop, Words.remove, Words.deviceFull, Words.savedToPhotos,
+                   Words.shareArticle, Words.sharePage, Words.keepGallery, Words.deviceFull, Words.savedToPhotos,
                    Words.alreadySaved, Words.saveAgain, Words.photosNotAllowed, Words.notSaved, Words.cancel, Words.ok,
                    Words.openInSafari, Words.sendMessage, Words.privacyPolicy, Words.about, MessageCheck.couldNotSend, MessageCheck.thanks]
         for w in all {
@@ -548,10 +548,5 @@ final class DeepWordsTests: XCTestCase {
         }
         let tabs = [Words.Tab.home, Words.Tab.latest, Words.Tab.gallery, Words.Tab.experiments]
         XCTAssertEqual(Set(tabs).count, tabs.count)
-        for x in ["3", "17", "\u{1F600}", "8.1\u{A0}MB", ""] {
-            XCTAssertEqual(Words.keeping(x, of: "99"), "Keeping, \(x) of 99")
-            XCTAssertTrue(Words.kept(x).hasSuffix(x))
-            XCTAssertTrue(Words.keptByItself(x).contains(x + "."))
-        }
     }
 }

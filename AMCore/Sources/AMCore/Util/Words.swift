@@ -65,17 +65,9 @@ public enum Words {
     public static let essayWithdrawn = "This essay is no longer on Artificial Minds."
     public static let pageWithdrawn = "This page is no longer on Artificial Minds."
 
-    // Settings, Keep for offline (round 7).
+    // The offline notice's way to Settings (round 7), and the one row there (the owner, 26 December 2026).
     public static let keepForOffline = "Keep for offline"
-    public static let keepGallery = "The gallery\u{2019}s pictures"
-    public static let keep = "Keep"
-    public static let stop = "Stop"
-    public static let remove = "Remove"
-    public static func keeping(_ done: String, of total: String) -> String { "Keeping, \(done) of \(total)" }
-    public static func kept(_ size: String) -> String { "Kept on this device, \(size)" }
-    public static func keptByItself(_ size: String) -> String {
-        "The app also keeps the essays you open and the three newest, with small pictures for Home and the gallery: \(size)."
-    }
+    public static let keepGallery = "Keep the gallery\u{2019}s pictures offline"
     /// Technical design, section 18 (draft, for the owner's approval).
     public static let deviceFull = "Not enough space on this device."
 

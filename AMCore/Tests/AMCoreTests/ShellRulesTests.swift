@@ -255,28 +255,6 @@ final class ReadingSizeTests: XCTestCase {
     }
 }
 
-final class DeviceSizesTests: XCTestCase {
-    private func number(_ bytes: Int) -> Int { Int(Words.megabytes(bytes).filter(\.isNumber))! }
-
-    func testRowsAddUpToTheLineUnderThem() {
-        let before = DeviceSizes(carried: 33_371_785, stored: 10_900_000, galleryStored: 0, galleryKept: false)
-        XCTAssertEqual(before.total, before.essays)
-        // Every rounding: the shown numbers add up, in whole megabytes.
-        for extra in stride(from: 0, to: 3_000_000, by: 90_001) {
-            for own in stride(from: 43_000_000, to: 45_000_000, by: 130_003) {
-                let s = DeviceSizes(carried: 33_371_785, stored: 10_000_000 + extra + own, galleryStored: own, galleryKept: true)
-                XCTAssertEqual(number(s.essays) + number(s.gallery), number(s.total))
-            }
-        }
-    }
-
-    func testNeverNegative() {
-        let s = DeviceSizes(carried: 0, stored: 5, galleryStored: 50_000_000, galleryKept: true)
-        XCTAssertEqual(s.essays, 0)
-        XCTAssertGreaterThanOrEqual(s.gallery, 0)
-    }
-}
-
 /// A relaunch while About or the privacy policy is open comes back to it, and never to a page outside the app.
 final class KeptSitePageTests: XCTestCase {
     func testSitePagesComeBack() {
