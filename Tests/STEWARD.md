@@ -1,8 +1,8 @@
 # The testing steward
 
 The steward keeps the tests few, thorough and in order. It is a role: any agent can take it for a session, and the
-coordinator says who has it. One at a time. To start, read this page, the outline (`python3 tools/test.py tree`) and the
-newest lines of `Tests/tree/DECISIONS.md`, first of all those that say WAITING.
+coordinator says who has it. One at a time. If nobody named one, go by "With no steward at hand". To start, read this page,
+the outline (`python3 tools/test.py tree`) and the newest lines of `Tests/tree/DECISIONS.md`, first of all those that say WAITING.
 
 ## If you want a test
 
@@ -25,13 +25,30 @@ name is not enough. Most often a test is there and needs one more check or state
 The steward writes one line in DECISIONS.md. The one who asked writes the test and plants the fault. A second agent sees it
 fail with the fault in the app. When in doubt whether two behaviours are one, keep the older sentence and add a state.
 
+## An example
+
+**The arrows of the picture viewer became larger.** `where "the arrows of the picture viewer are larger"` puts `gallery-note-whole` first.
+Its sentence speaks of the note, but its test also reads the arrows: a finger's size, at the foot of the screen, clear of the count.
+All of that is still right, so the answer is COVERED. No new test and no line: play that behaviour in the full run and go on.
+
+**Share gets a row that prints the essay.** `where "print an essay from Share"` finds the panel and its choices, and no sentence about
+paper. The answer is NEW.
+
+1. In `Tests/tree/app/share.json`, one behaviour: an id, what the reader meets in one sentence, and its test with level full, kind screen
+   and its places. `Tests/README.md` shows the form under "The tree".
+2. In `UITests/Behaviours/ShareTests.swift`, the test.
+3. In `Tests/tree/DECISIONS.md`, on top: `<date> | <who asked> | <id> | NEW | the steward: <why no test had it>`. With no steward: WAITING.
+4. `python3 tools/test.py quick --only pipeline-rules` names what is missing.
+5. On a scratch branch, take the row's action out and run `gh workflow run full.yml --ref <scratch> -f only="<id>"`. A second agent sees
+   the test fail there, for that reason, and pass on your branch.
+
 ## The gate
 
 `Tests/tree/GATE.txt` holds at most 20 behaviours. One comes in when another goes out, and both get a line with the word
 "gate" in DECISIONS.md. The question is: would the owner want this fault to stop every merge? If not, the full run.
 The steward may lower a time budget. A higher one is the owner's: its line says "budget" and "owner approved".
 
-## At night, with no steward awake
+## With no steward at hand
 
 A fixer does these alone, and the steward looks afterwards:
 - make a check stronger, or add a state or place to a test of the full run
