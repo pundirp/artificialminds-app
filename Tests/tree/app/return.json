@@ -33,7 +33,5 @@
     { "id": "open-screen-comes-back",
       "says": "After a quit a picture or About that was open comes back, and one that was closed does not.",
       "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ComingBackTests/testAScreenLeftOpenComesBack", "places": ["iPhone SE", "iPad Pro 13-inch"], "pictures": false,
-         "waiting": {"at": ["iPhone SE", "iPad Pro 13-inch"], "says": "the picture that came back, after one tap on Close",
-                     "why": "likely an app fault: after a quit with a picture open, the first tap on Close as the picture is back does nothing. A second one, a moment later, closes it"}} ] }
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ComingBackTests/testAScreenLeftOpenComesBack", "places": ["iPhone SE", "iPad Pro 13-inch"], "pictures": false} ] }
   ] }
