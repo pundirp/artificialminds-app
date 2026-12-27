@@ -1,12 +1,379 @@
 {
-"mini": [
+"ipad": [
 {
 "do": "launch",
-"name": "a",
+"name": "k-open",
 "args": [],
+"settle": 4
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-home-tab1",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-home-tab2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-home-tab3",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+81
+],
+"name": "k-home-down",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+81
+],
+"name": "k-home-down2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+44
+],
+"name": "k-home-space",
+"settle": 2,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+40
+],
+"name": "k-home-ret",
+"settle": 3,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+41
+],
+"name": "k-home-esc",
+"settle": 2,
+"ask": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2b",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2b",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "ke-open",
+"id": "tile-2b",
+"settle": 2.5,
+"need": true,
+"group": "ke",
+"hit": true
+},
+{
+"do": "key",
+"codes": [
+44
+],
+"name": "k-essay-space",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+44
+],
+"name": "k-essay-space2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+225,
+44
+],
+"name": "k-essay-shiftspace",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+81
+],
+"name": "k-essay-down",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+78
+],
+"name": "k-essay-pgdn",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-essay-tab1",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-essay-tab2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-essay-tab3",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-essay-tab4",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "tap",
+"name": "kc",
+"label": "Contents",
+"type": "button",
+"wait": 2,
+"shot": false
+},
+{
+"do": "tap",
+"name": "kem",
+"label": "Menu",
+"type": "button",
+"wait": 2,
+"settle": 1.5
+},
+{
+"do": "key",
+"codes": [
+41
+],
+"name": "k-essay-menu-esc",
+"settle": 1.5,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+41
+],
+"name": "k-essay-esc",
+"settle": 2,
+"ask": true
+},
+{
+"do": "exists",
+"name": "k-left-essay",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "reader-home"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "g",
+"label": "Gallery",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-gal-tab1",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-gal-tab2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+79
+],
+"name": "k-gal-right",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+81
+],
+"name": "k-gal-down",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+44
+],
+"name": "k-gal-space",
+"settle": 2,
+"ask": true
+},
+{
+"do": "tap",
+"name": "k-pic",
+"id": "gallery-today",
+"wait": 2,
 "settle": 2.5
 },
 {
+"do": "key",
+"codes": [
+79
+],
+"name": "k-pic-right",
+"settle": 1.5,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+80
+],
+"name": "k-pic-left",
+"settle": 1.5,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-pic-tab",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-pic-tab2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+44
+],
+"name": "k-pic-space",
+"settle": 1.5,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+41
+],
+"name": "k-pic-esc",
+"settle": 2,
+"ask": true
+},
+{
 "do": "root",
 "name": "root",
 "shot": false,
@@ -14,91 +381,209 @@
 },
 {
 "do": "tap",
-"name": "menu",
+"name": "h",
+"label": "Home",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "ks",
+"label": "Search",
+"type": "button",
+"shot": false,
+"settle": 1.6
+},
+{
+"do": "tap",
+"id": "search-field",
+"name": "f",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "type",
+"text": "memory",
+"name": "t",
+"settle": 1.3,
+"shot": false
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-search-tab",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-search-tab2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+81
+],
+"name": "k-search-down",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+81
+],
+"name": "k-search-down2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+40
+],
+"name": "k-search-ret",
+"settle": 3,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+41
+],
+"name": "k-search-esc",
+"settle": 2,
+"ask": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "m",
 "label": "Menu",
 "type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "until",
-"id": "tile-2a",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-2a",
-"shot": false,
-"settle": 0.3
+"shot": false
 },
 {
 "do": "tap",
-"name": "feel-open",
-"id": "tile-2a",
+"name": "st",
+"id": "menu-settings",
+"settle": 1.6,
+"shot": false
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-set-tab1",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+79
+],
+"name": "k-set-right",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-set-tab2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+44
+],
+"name": "k-set-space",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-set-tab3",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-set-tab4",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+41
+],
+"name": "k-set-esc",
+"settle": 1.5,
+"ask": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-exp-tab1",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+81
+],
+"name": "k-exp-down",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+40
+],
+"name": "k-exp-ret",
 "settle": 2.5,
-"need": true,
-"group": "feel",
-"hit": true
-},
-{
-"do": "walk",
-"name": "feel",
-"from": 0.86,
-"to": 0.17,
-"seconds": 0.9,
-"settle": 0.5,
-"max": 190,
-"group": "feel"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-6a",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-6a",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "finch-open",
-"id": "tile-6a",
-"settle": 2.5,
-"need": true,
-"group": "finch",
-"hit": true
-},
-{
-"do": "walk",
-"name": "finch",
-"from": 0.86,
-"to": 0.17,
-"seconds": 0.9,
-"settle": 0.5,
-"max": 190,
-"group": "finch"
+"ask": true
 },
 {
 "do": "root",
@@ -110,190 +595,746 @@
 "do": "tap",
 "name": "e",
 "label": "Experiments",
-"type": "button",
 "settle": 1.5,
 "shot": false
 },
 {
 "do": "tap",
-"name": "x1-open",
-"has": "The Mirror Search",
-"type": "button",
-"settle": 2,
-"need": true,
-"group": "x1"
-},
-{
-"do": "shot",
-"name": "x1-first",
-"settle": 2,
-"group": "x1"
-},
-{
-"do": "walk",
-"name": "x1",
-"from": 0.86,
-"to": 0.17,
-"seconds": 0.9,
-"settle": 0.5,
-"max": 14,
-"group": "x1"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "x2-open",
-"has": "Human or Machine",
-"type": "button",
-"settle": 2,
-"need": true,
-"group": "x2"
-},
-{
-"do": "shot",
-"name": "x2-first",
-"settle": 2,
-"group": "x2"
-},
-{
-"do": "walk",
-"name": "x2",
-"from": 0.86,
-"to": 0.17,
-"seconds": 0.9,
-"settle": 0.5,
-"max": 14,
-"group": "x2"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "x3-open",
-"has": "Grammar Trap",
-"type": "button",
-"settle": 2,
-"need": true,
-"group": "x3"
-},
-{
-"do": "shot",
-"name": "x3-first",
-"settle": 2,
-"group": "x3"
-},
-{
-"do": "walk",
-"name": "x3",
-"from": 0.86,
-"to": 0.17,
-"seconds": 0.9,
-"settle": 0.5,
-"max": 14,
-"group": "x3"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "x4-open",
-"has": "Stitched Movie",
-"type": "button",
-"settle": 2,
-"need": true,
-"group": "x4"
-},
-{
-"do": "shot",
-"name": "x4-first",
-"settle": 2,
-"group": "x4"
-},
-{
-"do": "walk",
-"name": "x4",
-"from": 0.86,
-"to": 0.17,
-"seconds": 0.9,
-"settle": 0.5,
-"max": 14,
-"group": "x4"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "x5-open",
+"name": "kx-open",
 "has": "Where the Light Begins",
 "type": "button",
 "settle": 2,
 "need": true,
-"group": "x5"
+"group": "kx"
 },
 {
-"do": "shot",
-"name": "x5-first",
+"do": "key",
+"codes": [
+43
+],
+"name": "k-light-tab1",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-light-tab2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+81
+],
+"name": "k-light-down",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-light-tab3",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+82
+],
+"name": "k-light-up",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+41
+],
+"name": "k-light-esc",
 "settle": 2,
-"group": "x5"
+"ask": true
 },
 {
-"do": "walk",
-"name": "x5",
-"from": 0.86,
-"to": 0.17,
-"seconds": 0.9,
-"settle": 0.5,
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+}
+],
+"mini": [
+{
+"do": "launch",
+"name": "k-open",
+"args": [],
+"settle": 4
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-home-tab1",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-home-tab2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-home-tab3",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+81
+],
+"name": "k-home-down",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+81
+],
+"name": "k-home-down2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+44
+],
+"name": "k-home-space",
+"settle": 2,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+40
+],
+"name": "k-home-ret",
+"settle": 3,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+41
+],
+"name": "k-home-esc",
+"settle": 2,
+"ask": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2b",
+"from": 0.62,
+"to": 0.4,
 "max": 14,
-"group": "x5"
+"name": "menu-to-2b",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "ke-open",
+"id": "tile-2b",
+"settle": 2.5,
+"need": true,
+"group": "ke",
+"hit": true
+},
+{
+"do": "key",
+"codes": [
+44
+],
+"name": "k-essay-space",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+44
+],
+"name": "k-essay-space2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+225,
+44
+],
+"name": "k-essay-shiftspace",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+81
+],
+"name": "k-essay-down",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+78
+],
+"name": "k-essay-pgdn",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-essay-tab1",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-essay-tab2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-essay-tab3",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-essay-tab4",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "tap",
+"name": "kc",
+"label": "Contents",
+"type": "button",
+"wait": 2,
+"shot": false
+},
+{
+"do": "tap",
+"name": "kem",
+"label": "Menu",
+"type": "button",
+"wait": 2,
+"settle": 1.5
+},
+{
+"do": "key",
+"codes": [
+41
+],
+"name": "k-essay-menu-esc",
+"settle": 1.5,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+41
+],
+"name": "k-essay-esc",
+"settle": 2,
+"ask": true
+},
+{
+"do": "exists",
+"name": "k-left-essay",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "reader-home"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "g",
+"label": "Gallery",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-gal-tab1",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-gal-tab2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+79
+],
+"name": "k-gal-right",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+81
+],
+"name": "k-gal-down",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+44
+],
+"name": "k-gal-space",
+"settle": 2,
+"ask": true
+},
+{
+"do": "tap",
+"name": "k-pic",
+"id": "gallery-today",
+"wait": 2,
+"settle": 2.5
+},
+{
+"do": "key",
+"codes": [
+79
+],
+"name": "k-pic-right",
+"settle": 1.5,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+80
+],
+"name": "k-pic-left",
+"settle": 1.5,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-pic-tab",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-pic-tab2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+44
+],
+"name": "k-pic-space",
+"settle": 1.5,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+41
+],
+"name": "k-pic-esc",
+"settle": 2,
+"ask": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "ks",
+"label": "Search",
+"type": "button",
+"shot": false,
+"settle": 1.6
+},
+{
+"do": "tap",
+"id": "search-field",
+"name": "f",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "type",
+"text": "memory",
+"name": "t",
+"settle": 1.3,
+"shot": false
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-search-tab",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-search-tab2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+81
+],
+"name": "k-search-down",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+81
+],
+"name": "k-search-down2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+40
+],
+"name": "k-search-ret",
+"settle": 3,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+41
+],
+"name": "k-search-esc",
+"settle": 2,
+"ask": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false
+},
+{
+"do": "tap",
+"name": "st",
+"id": "menu-settings",
+"settle": 1.6,
+"shot": false
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-set-tab1",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+79
+],
+"name": "k-set-right",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-set-tab2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+44
+],
+"name": "k-set-space",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-set-tab3",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-set-tab4",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+41
+],
+"name": "k-set-esc",
+"settle": 1.5,
+"ask": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-exp-tab1",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+81
+],
+"name": "k-exp-down",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+40
+],
+"name": "k-exp-ret",
+"settle": 2.5,
+"ask": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "kx-open",
+"has": "Where the Light Begins",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "kx"
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-light-tab1",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-light-tab2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+81
+],
+"name": "k-light-down",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-light-tab3",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+82
+],
+"name": "k-light-up",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+41
+],
+"name": "k-light-esc",
+"settle": 2,
+"ask": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
 }
 ]
 }
