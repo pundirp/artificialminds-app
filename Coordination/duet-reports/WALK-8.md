@@ -1,8 +1,8 @@
 53556c3c is ready for App Review: no, 1 fault that I would mend first. It shows only when an iPad reader puts the app in a window.
 
-I am still walking. This is the report after the first two jobs; the later jobs are added as they end.
+All six jobs are done but for one last run, which I add when it ends.
 
-I walk `main` at `53556c3c` on 27 December 2026, on simulators. I made the build myself from that commit. Both cures hold. The eleven steps of the review notes work on iPad Pro 13 and iPad mini, upright and on their side. Two sentences of step 3 describe the iPhone and are not true on an iPad.
+I walked `main` at `53556c3c` on 27 December 2026, on simulators. I made the build myself from that commit. Both cures hold. The eleven steps of the review notes work on iPad Pro 13 and iPad mini, upright and on their side. Two sentences of step 3 describe the iPhone and are not true on an iPad.
 
 ## The faults
 
@@ -85,7 +85,7 @@ I looked at each screen from the top to the end. "Right" is about the drawings, 
 
 ### The experiments, worked to their end
 
-- **The Mirror Search.** I answered all nine lines, wrote a sentence, filed it and chose "No". Both reports stood there, and the page ran on to its end, on iPhone SE and iPad mini. [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-2/sea/029-e1-no.jpg), [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-2/mini/031-e1-no.jpg).
+- **The Mirror Search.** I went through all nine lines, wrote a sentence, filed it and chose "No". Both reports stood there, and the page ran on to its end, on iPhone SE and iPad mini. [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-2/sea/029-e1-no.jpg), [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-2/mini/031-e1-no.jpg).
 - **Where the Light Begins.** The line and the marker move, and the text beside them changes, on iPhone SE and both iPads. [iPhone SE at Extra large](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-2/seb/114-l9-e-marker.jpg).
 - **Human or Machine?** I chose an answer for all ten sentences and pressed Reveal. The answers, the score and the explanation came, on iPad mini. On iPhone SE I read the page to its end and did not choose. [The score](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52156348263/round-1/mini/016-v2m-reveal.jpg).
 - **The Grammar Trap.** Each of the four words lifts out, and the sentence that is left stands there. [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52156348263/round-1/mini/024-v3m-w3.jpg), [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52156348263/round-2/seb/018-v3-after-001.jpg).
@@ -95,7 +95,7 @@ I looked at each screen from the top to the end. "Right" is about the drawings, 
 
 All of these are the website's, all are small, and all can wait.
 
-1. **How Attention Works in a Transformer, Figures 7, 8, 10 and 11.** The red letters Q, K and V and the letter d stand higher than the words beside them. In Figure 11 "4d matches" therefore looks like "4 to the power d". [Figure 7](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139404493/round-3/se/025-attention-022.jpg), [Figure 10](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139404493/round-3/se/028-attention-025.jpg), [Figure 11](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139404493/round-3/se/031-attention-028.jpg). In the page each of these labels asks for "dominant-baseline: central" and holds a letter in another font, and WebKit, the engine of Safari and of the app, lifts that letter.
+1. **How Attention Works in a Transformer, Figures 7, 8, 10 and 11.** The red letters Q, K and V and the letter d stand higher than the words beside them. In Figure 11 "4d matches" therefore looks like "4 to the power d". [Figure 7](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139404493/round-3/se/025-attention-022.jpg), [Figure 10](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139404493/round-3/se/028-attention-025.jpg), [Figure 11](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139404493/round-3/se/031-attention-028.jpg). In the page each of these labels asks for "dominant-baseline: central" and holds a letter in another font, and I think that WebKit, the engine of Safari and of the app, lifts that letter.
 2. **Artificial Minds and the Law, "Chatbot laws in eleven states".** In two rows the second entry of the right column stands at the left, under "Minors": New York's and California's. [New York](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52136041862/round-2/se/048-law-045.jpg), [California](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52136041862/round-2/se/050-law-047.jpg).
 3. **A Likely Story, the opening drawing.** A few black specks stand in a line under the two hands. The white fade over the drawing ends a hair above the drawing's lower edge. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139404493/round-1/se/003-likely-000.jpg). In the quiz below it, the buttons "Passage A" and "Passage B" have no lower border. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139404493/round-1/se/006-likely-003.jpg).
 4. **A Talking Machine of Your Own, Figure 1.** The dotted cut between "startling" and "ly" stands above the words. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139404493/round-2/se/008-talking-005.jpg). On iPad mini the red end mark of the essay stands out in the right margin. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52144130491/round-2/mini/070-talking-031.jpg).
@@ -116,7 +116,21 @@ No table, figure or caption is cut at the side in the pages that I read, and no 
 
 ## The largest system text on iPad mini
 
-I set the system's largest accessibility size and walked Home, a card, Latest, the Gallery, a picture with its note and its menu, Experiments, the Menu, the site map, Search, Settings, Contents and Share. Each screen can be read and scrolled, and no button is lost. [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52153262315/round-1/mini/002-bm-home.jpg), [the Menu](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52153262315/round-1/mini/035-bm-menu.jpg), [Contents](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52153262315/round-1/mini/058-bm-contents.jpg), [Settings](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52153262315/round-1/mini/054-bm-set.jpg), [Share](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52153262315/round-1/mini/064-bm-share.jpg).
+I set the system's largest accessibility size and walked Home, a card, Latest, the Gallery, a picture with its note and its menu, Experiments, the Menu, the site map, Search, Settings, Contents and Share. The long lists I followed for a few screens. Every screen that I saw can be read and scrolled, and no button is lost. [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52153262315/round-1/mini/002-bm-home.jpg), [the Menu](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52153262315/round-1/mini/035-bm-menu.jpg), [Contents](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52153262315/round-1/mini/058-bm-contents.jpg), [Settings](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52153262315/round-1/mini/054-bm-set.jpg), [Share](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52153262315/round-1/mini/064-bm-share.jpg).
 
 1. **A picture's note.** The slider under the picture and its handle stand on the last line of the note that shows. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52153262315/round-1/mini/027-bm-note.jpg). It is the app's, it is small, and it can wait.
 2. **Home.** The list of articles and the introduction stay much smaller than the text around them. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52153262315/round-1/mini/002-bm-home.jpg). I take this as chosen, because the list would not fit beside the card otherwise.
+
+## What I could not test
+
+- **A real iPhone or iPad.** Everything ran on simulators, with my own build. I did not see the build from TestFlight.
+- **Real airplane mode.** Step 1 ran with the app's own switch for tests, which cuts its network.
+- **The live website.** The app showed the public copy of the site at `ab86eee`, served from the same Mac.
+- **What leaves the app.** I did not press Send a message, or the rows of Share that open another app. I did not open the 569 links to other websites.
+- **The pointer's look.** Whether a card or a button lights up under a trackpad's pointer. On iPad mini I did not try the pointer.
+- **Half of the screen with another app working beside it.** I put the app in the left half and Settings had been opened before it. I did not type or scroll in the other app.
+
+## Open questions
+
+1. Should the back arrow be mended before you submit, as I suggest, or in the next build?
+2. Should the review notes take the new words for steps 3, 9 and 10? They would help a reviewer who uses an iPad.
