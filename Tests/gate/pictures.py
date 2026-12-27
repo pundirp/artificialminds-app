@@ -53,7 +53,7 @@ def main(exported, results, out, root=os.path.dirname(os.path.dirname(os.path.di
         name = re.sub(r"\W+", "_", test["testIdentifier"])[-80:]
         for a in test.get("attachments", []):
             file = a.get("exportedFileName", "")
-            if file.lower().endswith((".png", ".jpg", ".jpeg", ".heic")) and kept < 60:
+            if file.lower().endswith((".png", ".jpg", ".jpeg", ".heic")) and kept < 120:
                 kept += 1
                 what = re.sub("[^A-Za-z0-9-]+", "_", a.get("suggestedHumanReadableName", ""))[:40]
                 shutil.copy(os.path.join(exported, file), os.path.join(out, f"{name[:40]}-{kept:02d}-{what}{os.path.splitext(file)[1]}"))

@@ -19,16 +19,17 @@ final class SettingsTests: FingerCase {
     /// shows the size chosen when it is opened again.
     func testTheFourSizesAtEverySystemText() {
         if isPad {
-            for (n, fit) in ["NONE", "FIT1", "FIT2", "FIT3", "FIT4"].enumerated() {
-                launch(.fresh, ["-uiTestingOld", fit])
-                for time in 1...(n == 0 ? 3 : 2) {
+            for size in ["L", "XXXL"] {
+                launch(textSize: size)
+                for way in [UIDeviceOrientation.portrait, .landscapeLeft] {
+                    turn(way)
                     openSettings()
-                    let last = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Send a message'")).firstMatch
-                    say("\(fit) \(time): list \(atRest(app.scrollViews.containing(.any, identifier: "size-slider").firstMatch)), last \(last.frame)")
-                    say(any("settings-trace").label.replacingOccurrences(of: "\n", with: " | "))
-                    if time == 2 { keep("settings-\(fit)") }
+                    sleep(1)
+                    keep("settings-\(size)-\(way == .portrait ? "upright" : "side")")
+                    say("\(size): \(atRest(app.scrollViews.containing(.any, identifier: "size-slider").firstMatch)) in \(window)")
                     closeSettings()
                 }
+                turn(.portrait)
             }
             return
         }

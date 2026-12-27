@@ -23,14 +23,20 @@ struct SettingsView: View {
     @State private var outsidePlays = 0
 
     var body: some View {
-        Group { if TestSwitch.old("FIT2") || TestSwitch.old("FIT4") { inside } else { NavigationStack { inside } } }
-        .presentationSizing(SettingsSizing(large: typeSize.isAccessibilitySize, told: { [model] s in Task { @MainActor in if !model.readerTrace.contains(where: { $0.hasSuffix(s) }) { model.trace("send a message sizing: " + s) } } }))
+        Group {
+            switch Provisional.messageRoute {
+            // A sheet as tall as what it holds asks for that height, and a NavigationStack answers 0 (SettingsSizing).
+            case .safari: sheet
+            case .inApp: NavigationStack { sheet }
+            }
+        }
+        .presentationSizing(SettingsSizing(large: typeSize.isAccessibilitySize))
         .tint(Theme.ink)
         .background { KeyCatcher(escape: { dismiss() }).frame(width: 1, height: 1).accessibilityHidden(true) }   // Escape (B-19)
         .task { model.readKept() }
     }
 
-    private var inside: some View {
+    private var sheet: some View {
             VStack(spacing: 0) {
             SheetHeader(close: Words.close) { dismiss() } lead: { SheetTitle(text: Words.settings, id: "settings-title") }
                 .onSheetGrid().background(Theme.paper).zIndex(1)
@@ -87,7 +93,7 @@ struct SettingsView: View {
                     }
                     if AppModel.tracing {
                         // UI tests only: the trace's Send a message lines (the reader's trace label shows only in the reader).
-                        Text(model.readerTrace.filter { $0.contains("send a message") }.suffix(12).joined(separator: "\n"))
+                        Text(model.readerTrace.filter { $0.contains("send a message") }.suffix(3).joined(separator: "\n"))
                             .font(.system(size: 1)).opacity(0.01)
                             .accessibilityIdentifier("settings-trace")
                         // What the gallery's switch does not say.
@@ -134,21 +140,18 @@ struct SettingsView: View {
     }
 }
 
-/// On an iPad Settings is the system's form sheet. At the accessibility text sizes that sheet holds a few words at a
-/// time, so Settings then takes a page (Duet's B32). An iPhone's sheet has one size either way.
+/// On an iPad Settings is as wide as the system's form sheet and as tall as what it holds, and where the screen has less room it
+/// scrolls. The form sheet's own height is 640 points whatever stands in it, and 660 where the system adds the room of the home
+/// indicator: both cut the last row (Duet's sixth walk). At the accessibility text sizes that width holds a few words at a time, so
+/// Settings then takes a page (Duet's B32). An iPhone's sheet has one size either way.
 private struct SettingsSizing: PresentationSizing {
     var large: Bool
-    var told: @Sendable (String) -> Void
     func proposedSize(for root: PresentationSizingRoot, context: PresentationSizingContext) -> ProposedViewSize {
-        if large { return PagePresentationSizing.page.proposedSize(for: root, context: context) }
-        let form = FormPresentationSizing.form.proposedSize(for: root, context: context), page = PagePresentationSizing.page.proposedSize(for: root, context: context)
-        let whole = root.sizeThatFits(ProposedViewSize(width: form.width, height: nil)), free = root.sizeThatFits(.unspecified)
-        let fit = FormPresentationSizing.form.fitted(horizontal: false, vertical: true).proposedSize(for: root, context: context)
-        func w(_ s: ProposedViewSize) -> String { "\(s.width ?? -1) x \(s.height ?? -1)" }
-        told("form \(w(form)), page \(w(page)), at its width \(whole), free \(free), fitted \(w(fit))")
-        if TestSwitch.old("FIT1") || TestSwitch.old("FIT2") { return ProposedViewSize(width: form.width, height: min(whole.height, page.height ?? whole.height)) }
-        if TestSwitch.old("FIT3") || TestSwitch.old("FIT4") { return fit }
-        return form
+        let page = PagePresentationSizing.page.proposedSize(for: root, context: context)
+        guard !large else { return page }
+        let width = FormPresentationSizing.form.proposedSize(for: root, context: context).width
+        let whole = root.sizeThatFits(ProposedViewSize(width: width, height: nil)).height
+        return ProposedViewSize(width: width, height: min(whole, page.height ?? whole))
     }
 }
 

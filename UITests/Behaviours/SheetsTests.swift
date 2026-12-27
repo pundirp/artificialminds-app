@@ -52,10 +52,7 @@ final class SheetsTests: FingerCase {
     /// no hair lines: space parts its sections.
     func testTheFiveSheetsShareTheirEdges() {
         launch()
-        if isPad {
-            launch()
-            settingsIsWhole("over Home")
-        }
+        if isPad { settingsIsWhole("over Home") }
         openEssay(.toddler)
         openMenu()
         let field = app.textFields["menu-field"].firstMatch
@@ -116,11 +113,12 @@ final class SheetsTests: FingerCase {
         XCTAssertEqual(searchField.height, menu.lead.height, accuracy: 0.6, "the two fields are as high")
         // On a phone all sheets but Share are as high, so their headers stand at one height.
         if !isPad { for s in [contents, search, settings] { XCTAssertEqual(s.close.midY, menu.close.midY, accuracy: 1, "\(s.name): its header stands as high as the Menu's") } }
-        guard isPad else { return }
-        closeSearch()
-        for way in [UIDeviceOrientation.landscapeLeft, .portrait] {
-            turn(way)
-            settingsIsWhole(way == .portrait ? "upright again" : "on its side")
+        if isPad {
+            closeSearch()
+            for way in [UIDeviceOrientation.landscapeLeft, .portrait] {
+                turn(way)
+                settingsIsWhole(way == .portrait ? "upright again" : "on its side")
+            }
         }
     }
 
@@ -132,7 +130,8 @@ final class SheetsTests: FingerCase {
         let list = atRest(app.scrollViews.containing(.any, identifier: "size-slider").firstMatch), row = atRest(last)
         say("Settings \(when): its list \(list), its last row \(row) in \(window.size)")
         XCTAssertTrue(isInReach(last), "\(when): the last row of Settings is in sight as it opens", file: file, line: line)
-        XCTAssertEqual(list.maxY - row.maxY, 46, accuracy: 4, "\(when): the space under the last row of Settings", file: file, line: line)
+        // 44, and up to 20 more where the system keeps room for the home indicator. The app's lines for the tests take 3.
+        XCTAssertEqual(list.maxY - row.maxY, 56, accuracy: 13, "\(when): the space under the last row of Settings", file: file, line: line)
         closeSettings(file: file, line: line)
     }
 

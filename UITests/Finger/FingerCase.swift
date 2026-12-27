@@ -38,9 +38,9 @@ class FingerCase: XCTestCase {
         super.record(issue)
     }
 
-    /// Scratch branch alone: a picture for the report.
-    func keep(_ what: String, _ shot: XCUIScreenshot? = nil) {
-        let a = XCTAttachment(screenshot: shot ?? XCUIScreen.main.screenshot())
+    /// Scratch branch alone: pictures for the report.
+    func keep(_ what: String, _ image: UIImage? = nil) {
+        let a = image.map { XCTAttachment(image: $0, quality: .medium) } ?? XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         a.name = what
         a.lifetime = .keepAlways
         add(a)

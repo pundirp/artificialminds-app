@@ -91,9 +91,10 @@ final class OpeningTests: FingerCase {
     private func onItsSideItCoversTheTabsToo() {
         turn(.landscapeLeft)
         launch(.fresh, Self.slowly)
-        let all = window, column = CGRect(x: all.minX, y: all.minY + 40, width: 180, height: all.height - 80)
+        let all = window, column = all.insetBy(dx: 0, dy: 40).divided(atDistance: 180, from: .minXEdge).slice
         for moment in 1...3 {
             let now = told(), white = share(of: column, in: XCUIScreen.main.screenshot().image) { min($0, $1, $2) > 247 }
+            keep("opening-moment-\(moment)")
             say("on its side, moment \(moment): \(white) of the column is white")
             XCTAssertEqual(now.ended, "not", "the opening plays at moment \(moment)")
             XCTAssertGreaterThan(white, 0.999, "at moment \(moment) the opening is white over the column of tabs too")
@@ -103,8 +104,9 @@ final class OpeningTests: FingerCase {
         until("the name moves up to the bar", within: 25) { told().name.midY < all.height * 0.47 - 4 }
         let film = watching(after: 7) {}
         until("the opening is over", within: 12) { any("app-trace-opening").label.contains("ended done") }
+        for (i, shot) in film.enumerated() where i % 2 == 0 { keep("opening-end-\(i)", shot) }
         // The chosen row's ground, right of its name.
-        let row = atRest(tab("Home")), ground = CGRect(x: row.minX + row.width * 0.6, y: row.midY - 5, width: row.width * 0.2, height: 10)
+        let row = atRest(tab("Home")), ground = row.insetBy(dx: row.width / 5, dy: row.height * 0.4).divided(atDistance: row.width / 5, from: .maxXEdge).slice
         XCTAssertTrue(row.width < 400 && row.midX < all.midX, "the column of tabs stands beside Home, with Home in it at \(row)")
         let grey = film.map { share(of: ground, in: $0) { r, g, _ in g < 225 && r - g < 15 } }, red = film.map { share(of: ground, in: $0) { r, g, _ in r - g > 90 } }
         say("the chosen row in \(film.count) pictures: grey \(grey), red \(red)")
@@ -124,6 +126,7 @@ final class OpeningTests: FingerCase {
         sleep(4)                             // it plays for a while first, or one that starts again at the turn would look the same
         turn(.landscapeLeft)
         let whole = window
+        keep("opening-turned")
         let moving = latest("while the name is still coming")
         say(String(format: "Latest after %.2f s with no opening, %.2f s in the middle of one", still, moving))
         XCTAssertLessThan(moving, still + 0.8, "a tap waits for no opening")
