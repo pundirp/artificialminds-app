@@ -11,6 +11,7 @@ struct ArtificialMindsApp: App {
 
     var body: some Scene {
         WindowGroup {
+            if TestSwitch.plainTabs { PlainProbe() } else {
             RootView()
                 .environment(model)
                 .preferredColorScheme(.light)
@@ -31,6 +32,7 @@ struct ArtificialMindsApp: App {
                     if let url = activity.webpageURL { model.openFromOutside(url, via: "a reader activity") }
                 }
                 .task { model.trace("launch: the scene's task, pid \(ProcessInfo.processInfo.processIdentifier)"); await model.start() }
+            }
         }
         .onChange(of: scenePhase) { _, phase in
             model.trace("scene phase: \(phase == .active ? "active" : phase == .background ? "background" : "inactive")")

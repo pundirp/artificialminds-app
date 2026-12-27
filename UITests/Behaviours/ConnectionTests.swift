@@ -33,6 +33,7 @@ final class ConnectionTests: FingerCase {
             drag(-0.6 * readable.height)
             until("the line scrolls away with the list") { !isInReach(line) }
             turn(.portrait)
+            ToolWaits.on()                   // a turn switches it off, and iOS hands no app a tap on Close while it still slides Settings up
         }
         let again = inFront(app.buttons.matching(identifier: "offline-keep"))
         tap(again, "Keep for offline at the usual text")
