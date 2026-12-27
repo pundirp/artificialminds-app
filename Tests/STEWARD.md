@@ -29,14 +29,14 @@ fail with the fault in the app. When in doubt whether two behaviours are one, ke
 
 **The arrows of the picture viewer became larger.** `where "the arrows of the picture viewer are larger"` puts `gallery-note-whole` first.
 Its sentence speaks of the note, but its test also reads the arrows: a finger's size, at the foot of the screen, clear of the count.
-All of that is still right, so the answer is COVERED. No new test and no line: play that behaviour in the full run and go on.
+All of that is still right, and how large the arrow is drawn is for the eye. So the answer is COVERED. No new test and no line: play that behaviour in the full run and go on.
 
 **Share gets a row that prints the essay.** `where "print an essay from Share"` finds the panel and its choices, and no sentence about
 paper. The answer is NEW.
 
 1. In `Tests/tree/app/share.json`, one behaviour: an id, what the reader meets in one sentence, and its test with level full, kind screen
    and its places. `Tests/README.md` shows the form under "The tree".
-2. In `UITests/Behaviours/ShareTests.swift`, the test.
+2. In `UITests/Behaviours/ShareTests.swift`, the test. The test that counts the rows of Share changes with it.
 3. In `Tests/tree/DECISIONS.md`, on top: `<date> | <who asked> | <id> | NEW | the steward: <why no test had it>`. With no steward: WAITING.
 4. `python3 tools/test.py quick --only pipeline-rules` names what is missing.
 5. On a scratch branch, take the row's action out and run `gh workflow run full.yml --ref <scratch> -f only="<id>"`. A second agent sees

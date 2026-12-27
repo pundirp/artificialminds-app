@@ -17,7 +17,7 @@ A green quick check is not the end: its last lines name what the gate and the fu
 
 | You added or changed | What the tests need |
 |---|---|
-| A size, a colour or a place in the app | `where`, then the full run for the behaviours it names. Change a number in a test only when the design changed it |
+| A size, a colour or a place in the app | `where`, then the full run for the behaviours that touch the change. No test judges how it looks: look at a picture. Change a number in a test only when the design changed it |
 | Something new that a reader can do | One behaviour in the tree and one test, by way of `STEWARD.md` |
 | Logic without a screen | A unit test in `AMCore/Tests/AMCoreTests/`. The runner finds it, and it needs no line in the tree |
 | A fault that you mend | The nearest test made to fail first |
@@ -102,7 +102,8 @@ if nothing moves on the screen.
 ## Into main
 
 A commit goes to main only when a push made "Quick check" and "Merge gate" green on that very commit. Do not count on GitHub to refuse
-another: `ready.py` is what holds this rule. From a checkout of main:
+another: `ready.py` is what holds this rule. From a checkout of main
+(`git fetch origin && git worktree add <folder> origin/main` makes one):
 
 1. `python3 tools/ready.py prepare <branch>` makes one commit, main plus the branch, and prints a push line to `ready/<name>`.
 2. Push it. Both checks start. The gate takes about 14 minutes, and the wait for the Mac.
