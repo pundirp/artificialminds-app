@@ -1156,6 +1156,9 @@ Later that day the site published thirteen pages once more (site commit 79bde42)
 - Where the Light Begins has the cure for its layout under Reduce Motion, so its row `UNSTEADY` left `known-faults.json`, and it is measured
   under Reduce Motion at all six widths again.
 
+And three pages once more the same evening (site commit ec7846c), in the same order, with no other file changed: Where the Light Begins (the
+marker's first key), Human or Machine? (the bar after a reveal with no answers) and A Likely Story (the chosen answers and the result, for VoiceOver).
+
 ## The appendix folds, as on the website (27 December 2026)
 
 The owner, on build 52: the articles are way too long with the appendix open. That takes back his decision of 22 December. The site's own
