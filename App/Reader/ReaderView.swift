@@ -331,7 +331,7 @@ struct ReaderView: View {
             model.trace("stack top \(Int(y)), bars \(Int(topInset))")
         }
         // Escape goes back even while the bars are hidden (tester B-04).
-        .background { Button("") { escape() }.keyboardShortcut(.cancelAction).opacity(0).accessibilityHidden(true) }
+        .background { Button("") { KeyCatcher.KeyView.escapeOnTop() }.keyboardShortcut(.cancelAction).opacity(0).accessibilityHidden(true) }
         // The reader's keys through the second fixer's KeyCatcher (B-19): Escape and Command-[ go back, Space and
         // Shift-Space a screen, the arrows a line (reader.js `scroll`).
         .background {
@@ -355,6 +355,7 @@ struct ReaderView: View {
                 if id.isEmpty { goToTop(); return }
                 jump = ReaderJump(id: id, token: (jump?.token ?? 0) + 1)
             }
+            .closesOnEscape { showContents = false }
             .ignoresSafeArea(.keyboard)        // no field here (KeyboardRoom)
             .presentationDetents([.large])
             .presentationContentInteraction(.scrolls)
@@ -377,6 +378,7 @@ struct ReaderView: View {
             }
             .accessibilityIdentifier("reader-note")
             .modifier(SourceNoteChrome())
+            .closesOnEscape { note = nil }
             .ignoresSafeArea(.keyboard)        // no field here (KeyboardRoom)
             .presentationDetents([.fraction(0.4), .large])
         }
