@@ -22,7 +22,7 @@ How to see each feature:
 3. Reader: open "Artificial Minds and the Law". The top bar slides away as you scroll down and returns as you scroll up. The list button opens Contents. Swipe from the left edge to go back. When the page behind is not Home, a back arrow also stands before the logo.
 4. Share: tap the share button at the top of an essay, an experiment or a tab. The panel has Copy link, Email, WhatsApp, LinkedIn, X, Bluesky, and More options for the system share sheet. "Share this article" at the end of each essay opens the same panel. The app holds no social accounts and posts nothing itself.
 5. Menu: on Home, tap "..." at the top right. Full site map, About Artificial Minds and Settings are rows at the top, with the articles below. Load more shows all twelve.
-6. Settings: text size, Keep for offline (the gallery's full-size pictures, with the size shown first), Send a message and Privacy policy. Send a message opens the contact form on my website in Safari.
+6. Settings: text size on a slider, one switch that keeps the gallery's pictures offline (the size stands under it, before anything is downloaded), About Artificial Minds, Privacy policy and Send a message. Send a message opens the contact form on my website in Safari.
 7. Search: tap the magnifying glass on Home and type "thermostat".
 8. Gallery: "About Still Point" at the top opens the introduction. Tap a picture to open it. On a picture that has a note, the "i" shows it, and "..." has Share, Copy link and Save to Photos.
 9. Experiments: open "Where the Light Begins". Drag the red line, then the marker.

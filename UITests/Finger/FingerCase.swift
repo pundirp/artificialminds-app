@@ -100,6 +100,14 @@ class FingerCase: XCTestCase {
         return UInt16(arguments[at + 1]) != nil
     }
 
+    /// The reader leaves the app for a while, without quitting it, and comes back.
+    func leaveAndComeBack() {
+        XCUIDevice.shared.press(.home)
+        sleep(2)
+        app.activate()
+        _ = app.wait(for: .runningForeground, timeout: 10)
+    }
+
     /// The app is put away, quit and started again, as a reader does overnight. It gets no hint of what it was showing.
     func quitAndComeBack(_ more: [String] = []) {
         sleep(3)                             // the app writes the reader's place down every two seconds at most
