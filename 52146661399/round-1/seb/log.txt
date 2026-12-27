@@ -1,0 +1,12 @@
+001 launch [a] 4924 ms: launched with []
+001 root [root] 211 ms: at the tabs after 0 taps
+001 tap [m] 1863 ms: tap 'Menu' id= [327,22 44x44]
+002 tap [xl-set] 1777 ms: tap 'Settings' id=menu-settings [16,182 343x48]
+003 slider [xl-3] 2592 ms: tap: 'Standard 100%' became 'Extra large 135%' 'Text size' id=size-slider [16,114 343x96]
+003 root [root] 1664 ms: at the tabs after 1 taps
+003 root [root] 192 ms: at the tabs after 0 taps
+003 tap [menu] 1910 ms: tap 'Menu' id= [327,22 44x44]
+003 tap [menu-all] 1963 ms: tapped after a scroll by the test: 'Load more' id=menu-more [120,666 135x44]
+003 until [menu-to-9] 5795 ms: in sight after 3 swipes: '11, Folding a Protein, Folding a Shirt' id=tile-9 [16,421 165x185]
+004 tap [folding-xl-open] 2112 ms: tap '11, Folding a Protein, Folding a Shirt' id=tile-9 [16,423 165x185]
+165 walk [folding-xl] 588952 ms: end after 160 screens

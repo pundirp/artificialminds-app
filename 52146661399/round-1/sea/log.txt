@@ -1,0 +1,18 @@
+001 launch [a] 5119 ms: launched with []
+001 root [root] 182 ms: at the tabs after 0 taps
+001 tap [m] 1864 ms: tap 'Menu' id= [327,22 44x44]
+002 tap [xl-set] 1819 ms: tap 'Settings' id=menu-settings [16,182 343x48]
+003 slider [xl-3] 2563 ms: tap: 'Standard 100%' became 'Extra large 135%' 'Text size' id=size-slider [16,114 343x96]
+003 root [root] 1650 ms: at the tabs after 1 taps
+003 root [root] 205 ms: at the tabs after 0 taps
+003 tap [menu] 1932 ms: tap 'Menu' id= [327,22 44x44]
+003 tap [menu-all] 1985 ms: tapped after a scroll by the test: 'Load more' id=menu-more [120,666 135x44]
+003 until [menu-to-4] 2226 ms: in sight after 1 swipes: '5, A Likely Story' id=tile-4 [16,419 165x165]
+004 tap [likely-xl-open] 2432 ms: tap '5, A Likely Story' id=tile-4 [16,357 165x165]
+115 walk [likely-xl] 339020 ms: end after 110 screens
+115 root [root] 4250 ms: at the tabs after 1 taps
+115 tap [menu] 1664 ms: tap 'Menu' id= [327,22 44x44]
+115 tap [menu-all] 1672 ms: tapped after a scroll by the test: 'Load more' id=menu-more [120,666 135x44]
+115 until [menu-to-6b] 3287 ms: in sight after 2 swipes: '8, How Attention Works in a Transformer' id=tile-6b [193,306 165x205]
+116 tap [attention-xl-open] 1738 ms: tap '8, How Attention Works in a Transformer' id=tile-6b [193,240 165x205]
+196 walk [attention-xl] 185365 ms: end after 79 screens
