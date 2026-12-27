@@ -1,0 +1,35 @@
+001 launch [a3] 4396 ms: launched with []
+001 root [root] 3551 ms: at the tabs after 2 taps
+001 tap [m] 1683 ms: tap 'Menu' id= [327,22 44x44]
+002 tap [xl-set] 1782 ms: tap 'Settings' id=menu-settings [16,182 343x48]
+003 slider [xl-3] 2277 ms: tap: 'Standard 100%' became 'Extra large 135%' 'Text size' id=size-slider [16,114 343x96]
+003 root [root] 1569 ms: at the tabs after 1 taps
+003 root [root] 137 ms: at the tabs after 0 taps
+003 tap [menu] 1694 ms: tap 'Menu' id= [327,22 44x44]
+003 tap [menu-all] 1743 ms: tapped after a scroll by the test: 'Load more' id=menu-more [120,666 135x44]
+003 until [menu-to-5] 1911 ms: in sight after 1 swipes: '6, A Talking Machine of Your Own' id=tile-5 [193,426 165x165]
+004 tap [talking-xl-open] 1849 ms: tap '6, A Talking Machine of Your Own' id=tile-5 [193,358 165x165]
+106 walk [talking-xl] 263357 ms: end after 101 screens
+107 launch [l9-open-e] 4290 ms: launched with []
+107 root [root] 2870 ms: at the tabs after 1 taps
+107 tap [e] 1650 ms: tap 'Experiments' id= [229,588 120x54]
+108 tap [l9-e-open] 1610 ms: tapped after a scroll by the test: '5. Where the Light Begins. Draw the line where feeling starts. Then place the ar' id=experiment-where-the-light-begins [22,756 331x156]
+108 wait [w] 1509 ms: waited
+109 until [l9-e-col] 6036 ms: NEVER IN SIGHT label=Bee
+109 exists [l9-e-at0] 1188 ms: there: 'The line where experience begins. Use the up and down arrow keys to move it alon' id= [35,362 143x3] at (35.0, 362.4320068359375, 143.0, 3.0030517578125)
+110 dragel [l9-e-dots] 2650 ms: moved 'The line where experience begins. Use the up and down arrow keys to move it alon' id= [35,362 143x3]
+110 exists [l9-e-at1] 1201 ms: there: 'The line where experience begins. Use the up and down arrow keys to move it alon' id= [35,418 143x3] at (35.0, 418.0, 143.0, 3.0)
+111 dragel [l9-e-knob] 2710 ms: moved 'Crow' id= [133,384 39x20]
+111 exists [l9-e-at2] 1219 ms: there: 'The line where experience begins. Use the up and down arrow keys to move it alon' id= [35,363 143x3] at (35.0, 363.0, 143.0, 3.0)
+112 dragel [l9-e-dots2] 2723 ms: moved 'The line where experience begins. Use the up and down arrow keys to move it alon' id= [35,363 143x3]
+112 exists [l9-e-at3] 1417 ms: there: 'The line where experience begins. Use the up and down arrow keys to move it alon' id= [35,320 143x3] at (35.0, 320.4830322265625, 143.0, 3.0030517578125)
+113 until [l9-e-mk] 2695 ms: in sight after 1 swipes: 'Marker for artificial minds. Use the up and down arrow keys to move it along the' id= [171,299 165x100]
+114 dragel [l9-e-marker] 3838 ms: moved 'Marker for artificial minds. Use the up and down arrow keys to move it along the' id= [171,247 165x100]
+114 dump-only [l9-e-l] 64 ms: picture only
+115 drag [l9-e-low] 1238 ms: dragged
+115 root [root] 5588 ms: at the tabs after 1 taps
+115 root [root] 610 ms: at the tabs after 0 taps
+115 tap [menu] 2187 ms: tap 'Menu' id= [327,22 44x44]
+115 tap [menu-all] 2918 ms: tapped after a scroll by the test: 'Load more' id=menu-more [120,666 135x44]
+115 until [menu-to-9] 8125 ms: in sight after 3 swipes: '11, Folding a Protein, Folding a Shirt' id=tile-9 [16,422 165x185]
+116 tap [folding-open] 1849 ms: tap '11, Folding a Protein, Folding a Shirt' id=tile-9 [16,423 165x185]
