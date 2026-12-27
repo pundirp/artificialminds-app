@@ -1,0 +1,13 @@
+001 launch [se-s0] 4151 ms: launched with []
+001 root [root] 253 ms: at the tabs after 0 taps
+001 tap [menu] 1972 ms: tap 'Menu' id= [327,22 44x44]
+001 tap [menu-all] 2045 ms: tapped after a scroll by the test: 'Load more' id=menu-more [120,666 135x44]
+001 until [menu-to-4] 2064 ms: in sight after 1 swipes: '5, A Likely Story' id=tile-4 [16,424 165x165]
+002 tap [likely-open] 2104 ms: tap '5, A Likely Story' id=tile-4 [16,358 165x165]
+068 walk [likely] 185882 ms: end after 65 screens
+068 root [root] 4220 ms: at the tabs after 1 taps
+068 tap [menu] 1682 ms: tap 'Menu' id= [327,22 44x44]
+068 tap [menu-all] 1679 ms: tapped after a scroll by the test: 'Load more' id=menu-more [120,666 135x44]
+068 until [menu-to-10] 4710 ms: in sight after 3 swipes: '12, Same Camera, New Lens LoRA Fine‑Tuning' id=tile-10 [193,417 165x185]
+069 tap [camera-open] 1864 ms: tap '12, Same Camera, New Lens LoRA Fine‑Tuning' id=tile-10 [193,423 165x185]
+130 walk [camera] 165627 ms: end after 60 screens
