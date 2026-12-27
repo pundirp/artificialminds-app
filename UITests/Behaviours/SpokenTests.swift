@@ -97,6 +97,30 @@ final class SpokenTests: FingerCase {
         openEssay(.law)
         _ = openContents()
         check("Contents over an essay")
+        voiceOverHasTheSliderAndTheSwitch()
+    }
+
+    /// VoiceOver has the slider and the switch as one control each, with a name and a value, and stops at each once. A swipe up or down goes
+    /// one size, a double tap turns the switch and leaves the size alone. The preview's words are not read out.
+    private func voiceOverHasTheSliderAndTheSwitch() {
+        let size = "Text size", keep = "Keep the gallery\u{2019}s pictures offline", seen = any("adjust-seen")
+        for (control, name, steps) in [
+            ("size-slider", size, [("up", "Medium 110%, adjustable"), ("press", "Medium 110%, adjustable"), ("up", "Large 120%, adjustable"),
+                                   ("up", "Extra large 135%, adjustable"), ("up", "Extra large 135%, adjustable"), ("down", "Large 120%, adjustable")]),
+            ("keep-gallery", keep, [("press", "On, 44\u{00A0}MB, switch"), ("press", "Off, 44\u{00A0}MB, switch")])] {
+            launch(.fresh, ["-uiTestingAdjust", control])
+            let list = openSettings()
+            for (way, says) in steps {
+                let button = app.buttons["adjust-" + way].firstMatch
+                bring(button, "the test's button " + way, in: list)
+                tap(button, "the test's button " + way)
+                until("VoiceOver after \(way) says \(name), \(says); it has '\(seen.label)'", within: 4) { seen.label == "\(name), \(says)" }
+            }
+            let stops = any("adjust-all").label.split(separator: "\n").map(String.init)
+            XCTAssertEqual(stops.filter { $0.contains("Text size") || $0.contains("Large") || $0 == "A" || $0.contains("pictures offline") || $0.contains("44\u{00A0}MB") }, [size, keep],
+                           "VoiceOver stops at the slider once and at the switch once")
+            XCTAssertFalse(stops.contains { $0.contains("machinery") }, "the words of the preview are not read out")
+        }
     }
 
     /// The field in the Menu and the one in Search stand in a room 44 points high, and a finger near its upper edge reaches them too. Each has one

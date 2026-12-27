@@ -101,6 +101,33 @@ final class KeepPassTests: XCTestCase {
         XCTAssertFalse(KeepPass.galleryComplete(index: index, ledger: ledger, stored: stored.contains, carries: { _ in false }))
     }
 
+    /// What did not arrive is asked for again, sooner at first, and never more than a quarter of an hour later.
+    func testAPassThatLeftSomethingOutIsRunAgain() {
+        XCTAssertEqual((0..<8).map(KeepPass.pause), [15, 30, 60, 120, 240, 480, 900, 900])
+        XCTAssertEqual(KeepPass.pause(afterMisses: 10_000), 900)
+        XCTAssertEqual(KeepPass.pause(afterMisses: -1), 15)
+    }
+
+    /// The gallery kept, half of it on the device, as after a quit in the middle: the plan asks for the other half alone. Not
+    /// kept any more, the plan lets the originals go and asks for none.
+    func testAKeepThatWasBrokenOffAsksForTheRestAlone() throws {
+        let index = Fixture.index, shown = index.pictures.filter { TodaysPicture.isShown($0, in: index) && $0.file != $0.smallFile }
+        XCTAssertGreaterThan(shown.count, 1, "the fixture has pictures with a small copy")
+        var ledger = Ledger(), stored = Set<String>()
+        ledger.keep = [.galleryPictures]
+        let here = SHA256Hex.hash(Data("one".utf8))
+        ledger.files[SiteURL.key(shown[0].file)] = here
+        stored.insert(here)
+        func originals(_ p: KeepPlan) -> [String] { p.prefetch.map { SiteURL.key($0.url) }.filter { k in shown.contains { SiteURL.key($0.file) == k } } }
+        let on = OfflinePolicy.plan(index: index, ledger: ledger, stored: stored)
+        XCTAssertEqual(Set(originals(on)), Set(shown.dropFirst().map { SiteURL.key($0.file) }))
+        XCTAssertFalse(on.drop.contains(here))
+        ledger.keep = []
+        let off = OfflinePolicy.plan(index: index, ledger: ledger, stored: stored)
+        XCTAssertEqual(originals(off), [])
+        XCTAssertTrue(off.drop.contains(here))
+    }
+
     /// live-site-4: the widget keeps the small copy alone; the original only while the small copy is missing.
     func testTheWidgetKeepsOnlyTheSmallCopy() {
         let pics = Array(Fixture.index.pictures.prefix(7))

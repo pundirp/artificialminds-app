@@ -13,7 +13,7 @@
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SpokenTests/testAFieldTakesAFingerOnItsWholeHeight", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "controls-named-and-sized",
-      "says": "Every control has a name, a finger's size and its place in the reading order.",
+      "says": "Every control has a name, a finger's size and its place in the reading order, and VoiceOver can use Settings' slider and switch, one control each.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SpokenTests/testEveryControlHasItsNameItsSizeAndItsPlace", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] }
   ] }
