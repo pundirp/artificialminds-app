@@ -143,7 +143,7 @@ public enum GalleryGrid {
     public static func place(at y: Double, in rows: [Row], gap: Double) -> String? {
         var top = 0.0
         for row in rows {
-            if top + row.height / 2 > y { return row.pictureIDs.first }
+            if top + row.height + gap > y + 30 { return row.pictureIDs.first }
             top += row.height + gap
         }
         return nil
