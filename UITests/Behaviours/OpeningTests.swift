@@ -92,7 +92,7 @@ final class OpeningTests: FingerCase {
         turn(.landscapeLeft)
         launch(.fresh, Self.slowly)
         let all = window, column = all.insetBy(dx: 0, dy: 40).divided(atDistance: 180, from: .minXEdge).slice
-        for moment in 1...2 {
+        for moment in 1...4 {
             let now = told(), white = share(of: column, in: XCUIScreen.main.screenshot().image) { min($0, $1, $2) > 247 }
             say("on its side, moment \(moment): \(white) of the column is white")
             XCTAssertEqual(now.ended, "not", "the opening plays at moment \(moment)")
@@ -100,13 +100,12 @@ final class OpeningTests: FingerCase {
             XCTAssertEqual(now.name.midX, all.midX, accuracy: 1, "at moment \(moment) the drop and the name keep to the window's middle")
             sleep(2)
         }
-        let film = watching(after: 18) {}         // to its end and a little more
-        until("the opening is over", within: 12) { any("app-trace-opening").label.contains("ended done") }
+        let film = watching(after: 1) { until("the opening is over", within: 40) { any("app-trace-opening").label.contains("ended done") } }
         // The chosen row's ground, right of its name.
         let row = atRest(tab("Home")), ground = row.insetBy(dx: row.width / 5, dy: row.height * 0.4).divided(atDistance: row.width / 5, from: .maxXEdge).slice
         XCTAssertTrue(row.width < 400 && row.midX < all.midX, "the column of tabs stands beside Home, with Home in it at \(row)")
         let grey = film.map { share(of: ground, in: $0) { r, g, _ in g < 225 && r - g < 15 } }, red = film.map { share(of: ground, in: $0) { r, g, _ in r - g > 90 } }
-        say("the chosen row in \(film.count) pictures: grey \(grey), red \(red)")
+        say("the chosen row in \(film.count) pictures: grey in \(grey.filter { $0 > 0.05 }.count), red in \(red.filter { $0 > 0.9 }.count), first at \(red.firstIndex { $0 > 0.9 } ?? -1)")
         XCTAssertEqual(film.first.map { share(of: ground, in: $0) { min($0, $1, $2) > 247 } } ?? 0, 1, accuracy: 0.01, "the film begins with the column still white")
         XCTAssertGreaterThan(film.count, 20, "the opening is on film to its end")
         XCTAssertGreaterThan(red.last ?? 0, 0.9, "Home is red in the column at the end")
