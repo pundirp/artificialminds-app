@@ -63,31 +63,30 @@ class Tools(unittest.TestCase):
         def look(*more, **state):
             at = self.put("state.json", json.dumps({"tests": "t", **state}))
             code, out = self.run_("look", "--repo", repo, "--state", at, "--tests", "t", *more)
-            return code, *(dict(x.split("=") for x in out.split())[k] for k in ("go", "old", "read"))
+            return code, *(dict(x.split("=") for x in out.split())[k] for k in ("go", "old"))
         os.makedirs(repo)
         git("init", "-q")
         one = publish("index.html", "one")
-        self.assertEqual(look(), (0, "true", "", "yes"))
-        self.assertEqual(look(tested=one, passed=one, state="passed"), (0, "false", "", "yes"))
+        self.assertEqual(look(), (0, "true", ""))
+        self.assertEqual(look(tested=one, passed=one, state="passed"), (0, "false", ""))
         publish("stats/data.json", "the numbers of the day")
         self.assertEqual(look(tested=one, passed=one, state="passed")[1], "false")
         self.assertEqual(look(tested=one, passed="", state="failed")[1], "false")
         self.assertEqual(look(tested=one, passed=one, state="lost")[1], "true")
         self.assertEqual(look(tested=one, passed=one, state="passed", tests="older")[1], "true")
-        two = publish("a.html", "two\n\nShort test: read")
-        self.assertEqual(look(tested=one, passed=one, state="passed"), (0, "true", one, "yes"))
+        two = publish("a.html", "two")
+        self.assertEqual(look(tested=one, passed=one, state="passed"), (0, "true", one))
         publish("a.html", "three")
-        self.assertEqual(look(tested=two, passed=one, state="failed"), (0, "true", one, "no"))
-        self.assertEqual(look("--read", "yes", tested=two, passed=one, state="failed")[3], "yes")
+        self.assertEqual(look(tested=two, passed=one, state="failed"), (0, "true", one))
         self.assertEqual(self.run_("look", "--repo", repo, "--commit", "f" * 40)[0], 2)
 
     # ---- one result from all machines
-    def join(self, read="yes", drop=None, tests=None, **more):
+    def join(self, drop=None, tests=None, **more):
         for e in site.NAMES:
             if e != drop:
                 self.put(f"parts/{e}/{e}.json", json.dumps({"engine": e, "part": 1, "parts": 1, "visits": 1, "seconds": 60, "planned": list(site.tree()) if tests is None else tests,
                                                            "faults": [], "known": [], "met": [], "rows": [], "changes": [], **(more if e == "webkit" else {})}))
-        code, out = self.run_("join", os.path.join(self.d, "parts"), "--commit", "c" * 40, "--read", read, "--state", self.put("old.json", '{"passed": "p", "lost": 1}'))
+        code, out = self.run_("join", os.path.join(self.d, "parts"), "--commit", "c" * 40, "--state", self.put("old.json", '{"passed": "p", "lost": 1}'))
         return code, json.loads(site.text(site.OUT + "/state.json")), out
 
     def test_join(self):
@@ -95,7 +94,7 @@ class Tools(unittest.TestCase):
         for want, passed, words, how in (("passed", "c" * 40, "PASS", {}), ("failed", "p", "words are cut", {"faults": [{**FAULT, "engine": "webkit"}]}),
                                          ("lost", "p", "Firefox: 0 machine", {"drop": "firefox"}), ("lost", "p", "did not run", {"tests": ["site-links"]}),
                                          ("lost", "p", "is not installed", {"error": "the browser webkit is not installed"}),
-                                         ("passed", "c" * 40, "now 2", {"changes": [change]}), ("failed", "p", "Nobody has said", {"changes": [change], "read": "no"}), ("passed", "c" * 40, "made a second time", {"stuck": [change]})):
+                                         ("passed", "c" * 40, "now 2", {"changes": [change]}), ("passed", "c" * 40, "made a second time", {"stuck": [change]})):
             with self.subTest(want=want, how=how):
                 code, state, out = self.join(**how)
                 self.assertEqual((state["state"], state["passed"], code), (want, passed, 0 if want == "passed" else 1))

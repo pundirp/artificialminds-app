@@ -28,8 +28,6 @@ a key that does nothing where a press works, letters in a typeface that is not t
 that does not load or stands on its head, a page that a finger cannot scroll, words that a phone does not get. `READ` is for what nobody but a person can
 judge: other words, another picture, another order.
 
-After `PASS` or a read `READ`, put the line `Short test: read` into the commit message of the site.
-
 Measured on a machine with two cores: one essay takes 252 seconds, and 184 while the walk of the published page is still kept. A new menu on
 all 24 pages takes 356. A publish that changed the canon, the collection and the share card took 702. A Likely Story, the longest essay,
 takes about ten minutes.
@@ -57,13 +55,10 @@ A change of the site is judged against the site as it was, and not against files
 2. Time stands still between two acts, and chance is always the same (`crawl/clock.js`), so the same page gives the same lines.
 3. Before a publish the short test walks a changed page as published and as it will be. The lines that differ are the list to read.
 4. The hourly run does the same with the last commit that passed and the newest one.
-5. Nothing can tell a wrong result from a change that is meant, but a person. So the list needs a reader. "Short test: read" in the
-   commit message says that it had one.
-6. When a publish has no such line and something is other for a reader, the hourly run is red, and the issue holds the list.
-7. To clear it, read the list, then start the workflow by hand with `read` set to `yes`, or publish the cure.
-8. So a normal publish is never red for being new, and one that skipped the short test cannot pass unseen.
-9. Nothing has to be updated after a publish: the published site is the next yardstick.
-10. Finished walks are kept in a cache under a sum of all that the page uses. When the cache is gone they are made again.
+5. Nothing can tell a wrong result from a change that is meant, but a person. So before a publish the one who made the change reads the
+   list. The hourly run prints it in its summary and stays green: it is red for what is broken, and a red run always wants a cure.
+6. Nothing has to be updated after a publish: the last version that passed is the next yardstick.
+7. Finished walks are kept in a cache under a sum of all that the page uses. When the cache is gone they are made again.
 
 A fault that stood on the site before is the same in both walks. These rules need no yardstick: the words of a link against its place
 (`site-link-words`), what a press shows against the site's own data (`site-cross`, in `crawl/checks.mjs`), the place where a link comes out

@@ -7,7 +7,7 @@
 #
 # What is known between two runs is one small file in the Actions cache: the last commit tested, the last that passed. The finished
 # walks are kept there too: a page that did not change is not walked again. When either is gone, more is tested and nothing is skipped.
-# By hand: a commit to test, and read=yes when somebody has read what changed for a reader in a publish made without the short test.
+# By hand: a commit to test, or plants=yes for the planted faults.
 name: Website
 
 on:
@@ -20,9 +20,6 @@ on:
     inputs:
       commit:
         description: 'A commit of the website, 40 letters and digits. Empty: the newest'
-        default: ''
-      read:
-        description: 'yes: I have read what changed for a reader, and it is meant'
         default: ''
       plants:
         description: 'yes: only the planted faults, each in a copy of the site. For a change of the tests'
@@ -52,7 +49,6 @@ jobs:
       commit: ${{ steps.look.outputs.commit }}
       old: ${{ steps.look.outputs.old }}
       go: ${{ steps.look.outputs.go }}
-      read: ${{ steps.look.outputs.read }}
     steps:
       - uses: actions/checkout@v7
       - name: What is known from the last run
@@ -66,7 +62,6 @@ jobs:
         id: look
         env:
           COMMIT: ${{ inputs.commit }}
-          READ: ${{ inputs.read == 'yes' && 'yes' || '' }}
           ALWAYS: ${{ github.event_name != 'schedule' && '--always' || '' }}
           NOW: ${{ hashFiles('Tests/site/**', 'Tests/pages/lib/**', 'Tests/pages/package-lock.json') }}
         run: |
@@ -74,7 +69,7 @@ jobs:
           python3 Tests/site/test.py tree
           git clone -q --filter=blob:none --no-checkout "$SITE" clone
           if [ "$GITHUB_EVENT_NAME" = push ]; then COMMIT=$(tr -d '[:space:]' < Tests/site/pinned.txt); fi
-          python3 Tests/site/test.py look --repo clone --state state.json --commit "$COMMIT" --tests "$NOW" --read "$READ" $ALWAYS >> "$GITHUB_OUTPUT"
+          python3 Tests/site/test.py look --repo clone --state state.json --commit "$COMMIT" --tests "$NOW" $ALWAYS >> "$GITHUB_OUTPUT"
 
   browser:
     name: ${{ matrix.browser }} ${{ matrix.part }}
@@ -188,9 +183,8 @@ jobs:
       - name: Join the results
         env:
           COMMIT: ${{ needs.look.outputs.commit }}
-          READ: ${{ needs.look.outputs.read }}
           NOW: ${{ hashFiles('Tests/site/**', 'Tests/pages/lib/**', 'Tests/pages/package-lock.json') }}
-        run: python3 Tests/site/test.py join parts --state state.json --commit "$COMMIT" --tests "$NOW" --read "$READ"
+        run: python3 Tests/site/test.py join parts --state state.json --commit "$COMMIT" --tests "$NOW"
       # A push of the tests, and a commit that was typed by hand, leave nothing behind for the hourly run.
       - name: What the next run needs to know
         if: ${{ !cancelled() && github.event_name != 'push' && !inputs.commit }}
