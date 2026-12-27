@@ -1,7 +1,7 @@
 # What was decided about the tests, newest first
 
 One line for each decision: date | who asked | behaviour | COVERED, EXTEND, NEW, OUT or WAITING | why.
-A change of the gate has the word "gate". A higher budget has "budget" and "owner approved".
+A change of the gate has the word "gate". A higher budget has "budget" and "owner approved". A mark on a red test has "mark".
 
 2026-12-26 | the app's opening | opening-gives-way | NEW | the steward: no behaviour says that a reader's finger, scroll or key goes before the opening; icons-tabs-and-menu says it of icons alone. In one test with opening-plays-once it came near the three minutes at which a test is ended. An iPhone SE and an iPad show it
 2026-12-26 | the app's opening | opening-plays-once | NEW | the steward: no behaviour says what stands over Home at a cold launch, and every other test starts without the opening. One screen test in the full run, and one unit test that holds the port against Astra's own script
@@ -15,6 +15,13 @@ A change of the gate has the word "gate". A higher budget has "budget" and "owne
 2026-12-26 | fable/settings-1226-h22 | sheets-share-edges | EXTEND | the steward: Settings is one of the five sheets, and its missing hair lines, its sections and its last row join the test that measures it. settings-sections was asked for
 2026-12-26 | fable/settings-1226-h22 | controls-named-and-sized | EXTEND | the steward: the same promise to a VoiceOver reader, for two controls of the app's own drawing: a value, a swipe, a double tap, one stop each. settings-spoken was asked for
 2026-12-26 | fable/settings-1226-h22 | card-drawings | NEW | the owner saw a white box on the card of article 2; one second in the quick check
+2026-12-26 | a verifier | update-keeps-the-place | OUT | it stood twice: changed-page-keeps-place says the same and has the tests
+2026-12-26 | a verifier | contents-address-marked, mark | EXTEND | the mark holds on the iPad alone and for its own words: the phone was never red
+2026-12-26 | a verifier | experiment-row-after-a-turn, mark | EXTEND | the mark holds on the iPhone SE alone and for its own words: the iPad was never red
+2026-12-26 | a verifier | tabs-come-back | EXTEND | no test went to another tab and back; the same test does it now, for Latest and the Gallery
+2026-12-26 | a verifier | mirror-search-typing, home-low-card-in-sight, copy-link-says-so, gate | EXTEND | one more look each at a screen that the gate already shows: the answers, the drawing, the card's name. No new walk
+2026-12-26 | a verifier | pages-fit-every-window | EXTEND | an essay's ending and parts of three experiments stand on their edge: the old screen tests measured it, Linux does now
+2026-12-26 | a verifier | all | EXTEND | the claims of the deleted tests were compared with their keepers one by one, and what a reader would notice went back in. No test came back
 2026-12-26 | a reviewer | sheets-fill-after-a-turn, gate | EXTEND | readers met the grey foot on a turned iPad, and the full run alone saw it. offline-notice makes room
 2026-12-26 | a reviewer | home-low-card-in-sight, gate | EXTEND | readers met the card that opens out of sight, and the full run alone saw it. experiment-close-returns makes room
 2026-12-26 | a reviewer | settings-scroll-sets-nothing, gate | EXTEND | readers met a scroll that set a row, and the full run alone saw it. outside-link makes room

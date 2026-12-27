@@ -29,6 +29,7 @@ final class ExperimentsTests: FingerCase {
         appears(shown, "the filed line on the page", within: 6)
         say("the line is filed")
         appears(page.staticTexts["Did you find the one doing the looking?"].firstMatch, "the page's question")
+        for name in ["Yes", "No", "Skip"] { XCTAssertTrue(page.buttons[name].firstMatch.exists, "the answer \(name)") }
         let unsure = page.buttons["I'm not sure"].firstMatch
         bring(unsure, "the answer I'm not sure")
         tap(unsure, "the answer I'm not sure")
@@ -76,7 +77,7 @@ final class ExperimentsTests: FingerCase {
     }
 
     /// An experiment opened from its essay goes back to that essay by Close and by From the essay, and one step back from there is
-    /// Home. From the tab, From the essay opens it.
+    /// Home. From the tab, From the essay opens it, and so does the link at an experiment's end.
     func testAnEssayAndItsExperimentLeadToEachOther() {
         launch()
         let from = app.webViews.links.matching(NSPredicate(format: "label CONTAINS[c] 'From the essay'")).firstMatch
@@ -100,6 +101,15 @@ final class ExperimentsTests: FingerCase {
         XCTAssertTrue(tab("Home").isSelected, "one step back from the essay is Home, with no second copy of it on the way")
         openExperiment("mirror-search")
         goToTheEssay()
+        pageShown(.searchMe)
+        leaveTheReader()
+        openExperiment("grammar-trap")
+        let end = app.webViews.links.matching(NSPredicate(format: "label CONTAINS[c] 'back to the essay'")).firstMatch
+        // The tool cannot say whether a finger reaches this link, so its place is looked at, and the finger goes there.
+        let stop = Date().addingTimeInterval(30)
+        while !(end.exists && readable.contains(end.frame)), Date() < stop { drag(-0.5 * readable.height) }
+        XCTAssertTrue(end.exists && readable.contains(end.frame), "Back to the essay stands at the experiment's end")
+        tapLink(end, "Back to the essay")
         pageShown(.searchMe)
     }
 

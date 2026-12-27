@@ -4,15 +4,19 @@ import XCTest
 /// the zoom and the line with its grip are in GalleryTests.
 final class ViewerTests: FingerCase {
     /// The longest note under a wide picture, a tall picture's, and one of a square kind can be read whole over the title. The picture,
-    /// the title, the arrows and the count stay, nothing lies on the picture, and the title stands on the column's edge. A picture
-    /// without a note offers none.
+    /// the title, the arrows, the count and Close stay, nothing lies on the picture, and the title stands on the column's edge. The note
+    /// is the picture's own, and an arrow pressed with it open goes on to the next picture without it. A picture without a note offers none.
     func testTheNoteOpensWholeOverTheArrows() {
         launch(.fresh, [Self.namedPictures])
         guard let _ = openAPicture() else { return }
-        for number in [9, 47, 54] {          // Empty, All Three; The Black Meridian; Warm Room
+        let close = any("viewer-close").frame
+        // Empty, All Three; The Black Meridian; Warm Room
+        for (number, words) in [(9, "Three bottles"), (47, "The sun drawn as a tall black slit"), (54, "An empty grey room")] {
             goToPicture(number)
             let before = shownPicture(), title = any("viewer-title").frame, row = frames(of: "picture \(number)")
+            XCTAssertEqual(any("viewer-close").frame, close, "Close stands in one place, also over picture \(number)")
             openTheNote()
+            XCTAssertTrue(any("viewer-note").label.hasPrefix(words), "the note of picture \(number) is its own: \(any("viewer-note").label.prefix(50))")
             readTheNoteToItsEnd("picture \(number)")
             XCTAssertEqual(shownPicture(), before, "picture \(number) stays where it is, and as large, when its note opens")
             XCTAssertEqual(any("viewer-title").frame, title, "and so does its title")
@@ -21,6 +25,10 @@ final class ViewerTests: FingerCase {
             goes(any("viewer-note"), "the note, after a second tap on the i")
             XCTAssertEqual(shownPicture(), before, "picture \(number) stays where it is when its note closes")
         }
+        openTheNote()
+        tap(arrow("Next"), "the arrow to the next picture, with the note open")
+        until("the arrow goes on with the note open") { placeInCollection() == 55 }
+        goes(any("viewer-note"), "the note of the picture before, once the next one shows")
         for number in [25, 28] {             // The Twelve Wells; Night, Wearing Jasmine
             goToPicture(number)
             frames(of: "picture \(number)")
@@ -31,8 +39,12 @@ final class ViewerTests: FingerCase {
         goToPicture(9)
         openTheNote()
         XCTAssertLessThanOrEqual(any("viewer-title").frame.maxX, window.maxX - 11, "the largest title stays on the screen")
+        XCTAssertLessThan(any("viewer-note").frame.minY, arrow("Next").frame.minY - 60, "the i brings the note into sight")
         readTheNoteToItsEnd("at the largest text")
         apart("at the largest text")
+        let end = Date().addingTimeInterval(30)
+        while shownPicture().minY < window.minY + 40, any("viewer-close").exists, Date() < end { drag(0.35 * window.height, from: CGPoint(x: window.midX, y: window.midY)) }
+        XCTAssertTrue(any("viewer-close").exists && shownPicture().minY >= window.minY + 40, "a finger that scrolls back up to the picture closes nothing")
     }
 
     /// The widest picture, a square one, the tallest one, one with a long note and one with none have their middle on one line, halfway
@@ -117,6 +129,7 @@ final class ViewerTests: FingerCase {
         pressLine(line, at: number)
         until("a press on the line goes to picture \(number)", line: at) { placeInCollection() == number }
         settledLook(window, most: 2)
+        XCTAssertFalse(any("picture-failed").exists, "picture \(number) says that it did not come", line: at)
     }
 
     /// Where the picture on show stands: its neighbours wait beside the screen.
@@ -127,7 +140,9 @@ final class ViewerTests: FingerCase {
     private func openTheNote() {
         tap(any("viewer-about"), "the i")
         appears(any("viewer-note"), "the note")
-        atRest(any("viewer-note"))
+        let note = atRest(any("viewer-note")), title = any("viewer-title").frame
+        XCTAssertGreaterThanOrEqual(note.minY, title.maxY - 0.5, "the note stands under the title")
+        XCTAssertEqual(note.minX, title.minX, accuracy: 1, "and starts where it does")
     }
 
     /// The arrows at the foot of the screen with the count between them, the title under the picture at the column's left edge and the dots at
@@ -232,6 +247,8 @@ final class ViewerTests: FingerCase {
             appears(today, "today's picture")
             appears(fold, "the line About Still Point")
             let line = atRest(fold), room = readable
+            XCTAssertGreaterThan(look(today.frame.intersection(room)).ink, 0.05, "\(size): today's picture is drawn, with no connection too")
+            XCTAssertFalse(any("picture-failed").exists, "\(size): no picture says that it did not come")
             say("\(size): today's picture \(today.frame), the line \(line) in \(room)")
             XCTAssertTrue(line.maxY <= room.maxY && line.maxX <= window.maxX && isInReach(fold), "\(size): the line can be tapped with no scroll")
             if size == "L", isPad {
@@ -248,6 +265,10 @@ final class ViewerTests: FingerCase {
             XCTAssertFalse(last.exists, "\(size): the introduction is closed at first")
             tap(fold, "the line About Still Point")
             appears(first, "\(size): the introduction, after a tap on the line")
+            for words in ["\u{201C}At the still point", "T. S. Eliot", "The pictures in Still Point Gallery"] {
+                XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", words)).firstMatch.exists, "\(size): the introduction has '\(words)'")
+            }
+            XCTAssertTrue(last.label.hasSuffix("stay with the pictures that hold you."), "\(size): the introduction is whole")
             let f = bring(last, "\(size): the introduction's last words")
             XCTAssertTrue(f.minX >= 0 && f.maxX <= window.maxX, "\(size): the introduction stays between the screen's sides")
             bring(fold, "the line About Still Point, further up")

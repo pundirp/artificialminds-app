@@ -123,6 +123,9 @@ final class MenuTests: FingerCase {
         showTheBar()
         tap(app.readerLogo, "the logo")
         goes(app.readerLogo, "the page, after a tap on the logo")
+        readPastOneScreen()
+        checkActions(always, over: "Home far down, which has no way to its top here")
+        closeMenu()
         goTo("Gallery")
         settledLook(readable)
         checkActions(always, over: "the Gallery's start")
@@ -146,8 +149,8 @@ final class MenuTests: FingerCase {
 
 
     /// At first the Menu shows full rows alone, the open article in the last place. Load more shows all twelve in order and
-    /// goes, and the next time the Menu starts again with that first view. Each card has its drawing, its number and its title. The open
-    /// article's has a folded corner, and a tap on it opens no second copy.
+    /// goes, and the next time the Menu starts again with that first view. Each card has its drawing on pink, its number and its whole
+    /// title, and is as large as those beside it. The open article's has a folded corner, and a tap on it opens no second copy.
     func testTheFirstViewHoldsFullRowsAndLoadMoreShowsTheRest() {
         launch()
         let columns = isPad ? 3 : 2, few = isPad ? 3 : 4
@@ -156,11 +159,18 @@ final class MenuTests: FingerCase {
             let cards = articles()
             say("\(when): \(cards.map { "\($0.label) \($0.frame)" })")
             XCTAssertEqual(numbers(), expected, when, line: line)
-            for (k, c) in cards.enumerated() { XCTAssertEqual(c.frame.minY, cards[k - k % columns].frame.minY, accuracy: 1, "\(when): \(columns) in a row", line: line) }
+            for (k, c) in cards.enumerated() {
+                let first = cards[k - k % columns].frame
+                XCTAssertEqual(c.frame.minY, first.minY, accuracy: 1, "\(when): \(columns) in a row", line: line)
+                XCTAssertEqual(c.frame.height, first.height, accuracy: 1, "\(when): \(c.label) is as tall as its row", line: line)
+                XCTAssertEqual(c.frame.width, first.width, accuracy: 1, "\(when): \(c.label) is as wide as the others", line: line)
+            }
             XCTAssertEqual(cards.count % columns, 0, "\(when): full rows alone", line: line)
         }
         let list = openMenu(), more = app.buttons["menu-more"].firstMatch
         check(Array(1...few), "the first view from Home")
+        XCTAssertTrue(articles().prefix(columns).allSatisfy { list.contains($0.frame) }, "a whole row of cards stands on the Menu's first screen, in \(list)")
+        XCTAssertFalse(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tile-' AND selected == true")).firstMatch.exists, "no article is marked over Home")
         bring(more, "Load more", in: list)
         XCTAssertEqual(more.label, "Load more")
         XCTAssertGreaterThanOrEqual(more.frame.height, 43.5, "a finger has room on Load more")
@@ -172,6 +182,9 @@ final class MenuTests: FingerCase {
             // The drawing fills the card's upper part, three to two, and the number and the title stand under it.
             let part = card.frame.insetBy(dx: 8, dy: 8).divided(atDistance: (card.frame.width - 16) / 1.5, from: .minYEdge)
             XCTAssertGreaterThan(look(part.slice).ink, 0.02, "\(card.label): its drawing")
+            XCTAssertGreaterThan(share(of: part.slice) { r, g, b in r > 249 && (241...249).contains(g) && (239...247).contains(b) }, 0.2, "\(card.label): the pale pink ground")
+            let foot = card.frame.insetBy(dx: 8, dy: 3).divided(atDistance: 3, from: .maxYEdge).slice
+            XCTAssertLessThan(share(of: foot) { r, _, _ in r < 110 }, 0.001, "\(card.label): the title ends inside its card")
             XCTAssertGreaterThan(look(part.remainder).ink, 0.02, "\(card.label): its number and title")
             // The label has the number, so the value says it no second time.
             XCTAssertEqual(app.buttons[card.id].firstMatch.value as? String ?? "", "", "\(card.label): VoiceOver says the number once")
@@ -219,6 +232,7 @@ final class MenuTests: FingerCase {
         goes(app.buttons["tile-1"].firstMatch, "the Menu, after Top of page")
         settledLook(pagePart)
         standsWhereItStood(mark, "the page's first words, after Top of page")
+        XCTAssertTrue(isInReach(app.readerLogo), "with the page's bar over them")
 
         let list = app.scrollViews["contents-list"].firstMatch
         if isPad {
@@ -247,7 +261,7 @@ final class MenuTests: FingerCase {
         until("the Gallery is at its start again") { start.exists && abs(start.frame.minY - stood) < 2 }
     }
 
-    /// At the largest text four articles are shown, and the rows hold their words whole.
+    /// At the largest text four articles are shown, and the rows and the cards hold their words whole.
     func testTheMenuAtTheLargestText() {
         launch(textSize: "AccessibilityXXXL")
         openEssay(.law)
@@ -272,12 +286,16 @@ final class MenuTests: FingerCase {
                                                              attributes: [.font: font], context: nil).height / font.lineHeight
             XCTAssertGreaterThan(f.height, (lines.rounded() - 0.5) * font.lineHeight, "\(row.label): no line is cut")
         }
+        // A card's words have its width there, with the number in their line.
+        let small = UIFontMetrics(forTextStyle: .subheadline).scaledValue(for: 15, compatibleWith: traits)
+        let longest = ("Transformer" as NSString).size(withAttributes: [.font: UIFont(name: "Iowan Old Style", size: small) ?? .systemFont(ofSize: small)]).width
+        XCTAssertGreaterThan((cards.first?.frame.width ?? 0) - 16, longest, "the longest word of a title fits in its card")
         loadMoreArticles(in: list)
         XCTAssertEqual(articles().count, 12, "all twelve after Load more")
     }
 
-    /// While the reader types, the list holds what the words find and none of the rows, the heading or the cards. An empty
-    /// field brings them back.
+    /// While the reader types, the list holds what the words find and none of the rows, the heading, the cards or a name without the
+    /// words. An empty field brings them back.
     func testTypingInTheMenuFindsArticlesAndChapters() {
         launch()
         openMenu()
@@ -287,6 +305,8 @@ final class MenuTests: FingerCase {
         XCTAssertFalse(menuIsUp, "no cards while the reader types")
         XCTAssertFalse(app.buttons["menu-settings"].exists || app.buttons["menu-more"].exists || app.staticTexts["Articles"].exists, "no rows while the reader types")
         XCTAssertTrue(app.buttons["menu-map"].firstMatch.exists, "the site map is offered under the finds")
+        let finds = app.scrollViews.containing(.button, identifier: "menu-map").firstMatch
+        XCTAssertFalse(finds.buttons["Still Point Gallery"].exists, "a name without the word is not among the finds")
         until("the field is empty again", within: 20) {
             tap(app.keyboards.keys["delete"].firstMatch, "the delete key")
             return ["", field.placeholderValue].contains(field.value as? String ?? "")      // an empty field reads as its grey words
@@ -302,16 +322,20 @@ final class MenuTests: FingerCase {
         XCTAssertTrue(["", field.placeholderValue].contains(field.value as? String ?? ""), "the site map clears the word: \(field.value as? String ?? "")")
         goes(app.keyboards.firstMatch, "the keyboard over the site map")
 
+        typeWords("about", into: field, "the Menu's search field")
+        appears(app.buttons["menu-about"].firstMatch, "About Artificial Minds, by its name")
+        tap(inFront(buttons("Clear")), "Clear in the Menu's field")
         typeWords("zebra", into: field, "the Menu's search field")
         let full = app.buttons["menu-full-search"].firstMatch
         appears(full, "the full search, where no name on the map has the word")
+        XCTAssertFalse(app.buttons["menu-about"].exists, "About has not the word either")
         tap(full, "the full search")
         appears(app.staticTexts[Self.nothingFound].firstMatch, "Search, which says that it found nothing either")
         XCTAssertFalse(found("search-row").exists, "and shows no result")
     }
 
-    /// The site map in the Menu is Search's: the same names, numbers and edges. A chapter in it opens its place, and its last row is the
-    /// privacy policy.
+    /// The site map in the Menu is Search's: the same names, numbers and edges. Its first row goes back to the articles, a chapter in it opens
+    /// its place, and its last row is the privacy policy.
     func testTheMenusSiteMapIsSearchs() {
         launch()
         func rows(_ part: CGRect) -> [(name: String, number: String, start: CGFloat)] {
@@ -322,6 +346,8 @@ final class MenuTests: FingerCase {
         }
         var list = openTheMenusMap()
         let mine = rows(list)
+        tap(app.buttons["menu-articles"].firstMatch, "Articles, over the site map")
+        appears(app.buttons["tile-1"].firstMatch, "the articles again")
         tap(inFront(buttons("Close")), "Close in the Menu")
         goes(app.buttons["menu-articles"].firstMatch, "the Menu, after Close")
         tap(inFront(buttons("Search")), "the Search button")

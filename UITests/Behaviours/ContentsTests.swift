@@ -19,7 +19,7 @@ final class ContentsTests: FingerCase {
 
     /// Contents has the article's card, then its chapters and the appendix in order with their numbers. A chapter's row marks it, the card goes
     /// to the top, a part of the appendix stands open where it lands, an experiment's row opens the experiment, and the twelve networks
-    /// stand on the edge of their chapter.
+    /// stand on the edge of their chapter, each marked when it was tapped.
     func testContentsHoldsTheArticlesCardAndItsParts() {
         launch(page: Essay.likelyStory.path)
         var list = openContents()
@@ -47,6 +47,9 @@ final class ContentsTests: FingerCase {
         let chapter = list.buttons["contents-s-the-dozen-networks"].firstMatch, network = list.buttons["contents-n1"].firstMatch
         bring(network, "the first network in Contents", in: list.frame.intersection(window))
         XCTAssertEqual(titleStart(atRest(network), numbered: true), titleStart(chapter.frame, numbered: true), accuracy: 3, "the words of all rows start on one line")
+        goToChapter("n1")
+        _ = openContents()
+        until("the network tapped is marked, and not \(marked)") { marked == ["n1"] }
 
         launch(page: Essay.searchMe.path + "#ch2")
         list = openContents()

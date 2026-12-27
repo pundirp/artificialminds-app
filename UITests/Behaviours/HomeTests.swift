@@ -31,16 +31,35 @@ final class HomeTests: FingerCase {
         until("one card is open \(when)", line: line) { isPad ? chosen.count == 1 : all.count - cards().count == 1 }
     }
 
+    /// What the open card says under its words: the month that the website gives this essay, and the minutes counted from its page.
+    private func dateLine(_ essay: Essay) throws -> String {
+        struct Art: Decodable { struct Card: Decodable { let address: String, when: String }; let cards: [Card] }
+        struct Count: Decodable { let minutes: [String: Int] }
+        func file<T: Decodable>(_ name: String) throws -> T { try JSONDecoder().decode(T.self, from: Data(contentsOf: Self.repository.appendingPathComponent("Starter/" + name))) }
+        let art: Art = try file("home-art.json"), count: Count = try file("reading-minutes.json")
+        let when = try XCTUnwrap(art.cards.first { $0.address == essay.address }?.when), minutes = try XCTUnwrap(count.minutes[essay.address])
+        return "\(when) · \(minutes)\u{00A0}min"
+    }
+
+    /// The open card's drawing: ink in the 60 points that end 20 points over its title.
+    private func theDrawingIsThere(over title: CGRect, _ essay: Essay, line: UInt = #line) {
+        let part = title.insetBy(dx: 0, dy: title.height / 2 - 30).offsetBy(dx: 0, dy: -title.height / 2 - 50)
+        until("\(essay.title): its drawing stands over the title, there is \(look(part).ink) ink", within: 4, line: line) { look(part).ink > 0.03 }
+    }
+
     /// The picture, the title, the date, the empty space beside the date and Read: each opens the essay. The words do in the
-    /// test above. The card is grey under a finger, and one that scrolls over it opens nothing.
-    func testAnyPartOfTheOpenCardOpensTheEssay() {
+    /// test above. The card has its drawing and its own date, is grey under a finger, and one that scrolls over it opens nothing.
+    func testAnyPartOfTheOpenCardOpensTheEssay() throws {
         launch()
         let essay = Essay.talkingMachine, title = app.buttons["Read"].firstMatch, date = any("open-card-date"), read = openCard(essay)
         for part in ["the picture", "the title", "the date", "the space beside the date", "Read"] {
             bring(read, "the open card's last line")
-            if part == "the picture" { bring(title, "the open card's title") }
+            if part == "the picture" {
+                theDrawingIsThere(over: bring(title, "the open card's title"), essay)
+                XCTAssertEqual(date.label, try dateLine(essay), "the essay's own date and minutes")
+            }
             let t = atRest(title), d = date.frame, r = read.frame
-            XCTAssertNotNil(date.label.range(of: "^[A-Z][a-z]+ 20[0-9]{2} · [0-9]+\u{00A0}min$", options: .regularExpression), "the date and the minutes, not '\(date.label)'")
+            XCTAssertGreaterThanOrEqual(d.minY, any("open-card-line").frame.maxY, "the date stands under the words")
             XCTAssertEqual(r.midY, d.midY, accuracy: 6, "Read stands on the date's line")
             XCTAssertGreaterThan(r.minX, d.maxX + 10, "Read stands at the right of the date")
             switch part {
@@ -65,6 +84,7 @@ final class HomeTests: FingerCase {
         let now = atRest(title)
         let film = watching { restOn(CGPoint(x: now.midX, y: now.midY)) }
         say("the card's margin: \(film.map(shade))")
+        XCTAssertGreaterThan(shade(film[0]), 246, "no grey is left after the fingers that scrolled")
         XCTAssertTrue(film.contains { (225...246).contains(shade($0)) }, "the card is grey under a finger")
         pageShown(essay)
         leaveTheReader()
@@ -91,6 +111,7 @@ final class HomeTests: FingerCase {
             say("\(essay.title): title \(t), Read \(r) in \(room)")
             XCTAssertLessThanOrEqual(r.maxY, room.maxY + 1, "\(essay.title): Read stands over the tab bar")
             XCTAssertGreaterThan(t.minY, room.minY + 90, "\(essay.title): the title is in sight, with its drawing over it")
+            theDrawingIsThere(over: t, essay)
             tap(app.buttons["bar-title"].firstMatch, "the logo on Home")
             until("every card is closed") { !any("open-card-read").exists }
         }
@@ -142,7 +163,7 @@ final class HomeTests: FingerCase {
         let top = atRest(strip).minY, room = beside.frame.intersection(window)
         drag(-0.12 * room.height, in: room)
         let moved = atRest(strip).minY
-        if moved > top - 10 { return say("the open card fits beside the list, so it does not scroll") }
+        say("the open card beside the list went from \(top) to \(moved)")
         tap(card(.talkingMachine), "the open card, in the list")
         XCTAssertEqual(atRest(strip).minY, moved, accuracy: 3, "a tap on the card that is open moves nothing")
         tap(card(.law), "a third card")
@@ -162,7 +183,7 @@ final class HomeTests: FingerCase {
         XCTAssertEqual(cards(), all, "every card stands closed in the list, as before")
     }
 
-    /// So it does from an experiment over an essay, from a search result and from About over Settings, and no sheet comes back.
+    /// So it does from an experiment over an essay, from Latest, from a search result and from About over Settings, and no sheet comes back.
     /// On Home itself it closes the open card and goes to the top.
     func testTheLogoGoesHomeFromEverywhereElse() {
         launch()
@@ -174,6 +195,11 @@ final class HomeTests: FingerCase {
         pageIsUp("The Mirror Search")
         tap(app.readerLogo, "the logo over an experiment")
         homeIsFresh("from an experiment")
+
+        openCard(.talkingMachine)
+        openEssay(.likelyStory)
+        tap(app.readerLogo, "the logo over an essay from Latest")
+        homeIsFresh("from an essay in Latest, with a card left open on Home")
 
         searchInFull(for: "toddler")
         tap(found("search-row"), "the first result")

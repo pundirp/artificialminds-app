@@ -15,7 +15,8 @@ final class SettingsTests: FingerCase {
 
     /// Settings offers its four sizes on one slider, at every system text size: a tap on a stop, a tap on an A and a drag choose, the
     /// handle, the line and the name show it, the preview is as large as the page will be, and the page is set in the size chosen. A size
-    /// that an old version kept past the end of the range reads as the largest.
+    /// that an old version kept past the end of the range reads as the largest, and Settings still
+    /// shows the size chosen when it is opened again.
     func testTheFourSizesAtEverySystemText() {
         for (text, step) in [("AccessibilityXXXL", 2.0), ("XXXL", 1.0), ("XS", 1.0), ("L", 1.0)] {
             launch(textSize: text, step: step)
@@ -58,6 +59,8 @@ final class SettingsTests: FingerCase {
             openEssay(.folding)
             let set = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace' AND label CONTAINS 'text factor 1.10'")).firstMatch
             appears(set, "\(text): the page, set at 110 percent")
+            openSettings()
+            stands(at: 110, "\(text), as Settings opens again")
         }
 
         // With Reduce Motion the handle is drawn at its new stop at once.
