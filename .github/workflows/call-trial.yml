@@ -1,0 +1,13 @@
+name: Trial of a call, never merge
+on:
+  push:
+    branches: [fable/call-trial]
+permissions:
+  contents: read
+  issues: write
+jobs:
+  test:
+    uses: ./.github/workflows/site.yml
+    with:
+      publish: true
+      commit: 2624b690474df65e2041035efa57cf1248f8bdb7
