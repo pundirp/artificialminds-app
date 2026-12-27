@@ -115,7 +115,7 @@ struct FlyingPicture: View {
             .frame(width: state.rect.width, height: state.rect.height)
             .overlay(alignment: .bottomTrailing) {
                 if let maker = state.picture.maker, !maker.isEmpty {
-                    MakerMark(text: maker, size: 10.5, style: GalleryMarks.style(for: state.picture.id))
+                    MakerMark(text: maker, size: PictureStand.markSize, style: GalleryMarks.style(for: state.picture.id))
                         .padding(.trailing, 12).padding(.bottom, 10).opacity(state.mark)
                 }
             }
@@ -133,12 +133,14 @@ final class ViewerPlace {
     var pages: CGRect = .zero
     var bar: CGRect = .zero
     var zoomed = false
+    /// The rule the pages are laid out by, nil on a phone held sideways.
+    var room: ViewerRoom?
 
-    /// Where a picture is drawn in the box: as wide or as tall as it fits, at the box's foot (PictureFace).
+    /// Where a picture is drawn in the box: in its middle (PictureFace).
     func home(_ p: Picture) -> CGRect? {
         let box = pages.insetBy(dx: 12, dy: 0)
         guard box.width > 10, box.height > 10 else { return nil }
-        let w = min(box.width, box.height * p.aspect), h = w / p.aspect
-        return CGRect(x: box.midX - w / 2, y: box.maxY - h, width: w, height: h)
+        let h = ViewerRoom.tall(p, in: box.size, room), w = h * p.aspect
+        return CGRect(x: box.midX - w / 2, y: box.midY - h / 2, width: w, height: h)
     }
 }
