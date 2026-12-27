@@ -127,7 +127,7 @@ def facts(folder):
     return {"decisions": decisions, "gate": set(whole["gate"]) | {i for i, c in checks.items() if c["level"] == "gate"},
             "behaviours": {b["id"] for b in tree.behaviours(whole)},
             "limits": {**{f"the {n} level's {k}": v for n, level in whole["levels"].items() for k, v in level.items()}, **{f"{i}'s {k}": c[k] for i, c in checks.items() for k in ("limit_seconds",) if k in c}},
-            "marks": {(b["id"], t["test"], p): w for b in tree.behaviours(whole) for t in b["tests"] if "waiting" in t for w in [t["waiting"]] for p in w["at"]},
+            "marks": {(b["id"], t["test"], p): w for b in tree.behaviours(whole) for t in b["tests"] if "waiting" in t for w in [t["waiting"]] if isinstance(w, dict) for p in w.get("at", [])},
             "proofs": {i: (c.get("must_print"), c.get("at_least", 1), sorted(c.get("allowed_skips", {}))) for i, c in checks.items()},
             "places": {f"{t['test']} on {p}" for b in tree.behaviours(whole) for t in b["tests"] for p in t.get("places", [t["level"]])} | {f"the check {i}" for i in checks},
             "source": set(tree.swift_tests(folder, tree.UNIT_TESTS)) | set(tree.swift_tests(folder, tree.SCREEN_TESTS))}

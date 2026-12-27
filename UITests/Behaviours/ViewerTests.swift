@@ -37,14 +37,18 @@ final class ViewerTests: FingerCase {
         launch(.fresh, [Self.namedPictures], textSize: "AccessibilityXXXL")
         guard let _ = openAPicture() else { return }
         goToPicture(9)
+        let high = any("viewer-title").frame.minY
         openTheNote()
         XCTAssertLessThanOrEqual(any("viewer-title").frame.maxX, window.maxX - 11, "the largest title stays on the screen")
         XCTAssertLessThan(any("viewer-note").frame.minY, arrow("Next").frame.minY - 60, "the i brings the note into sight")
         readTheNoteToItsEnd("at the largest text")
         apart("at the largest text")
+        // The words alone scroll under the picture there. A finger that brings them back to their top closes nothing.
         let end = Date().addingTimeInterval(30)
-        while shownPicture().minY < window.minY + 40, any("viewer-close").exists, Date() < end { drag(0.35 * window.height, from: CGPoint(x: window.midX, y: window.midY)) }
-        XCTAssertTrue(any("viewer-close").exists && shownPicture().minY >= window.minY + 40, "a finger that scrolls back up to the picture closes nothing")
+        repeat { drag(0.25 * window.height, from: CGPoint(x: window.midX, y: arrow("Next").frame.minY - 0.35 * window.height)) }
+        while any("viewer-close").exists && any("viewer-title").frame.minY < high - 1 && Date() < end
+        XCTAssertTrue(any("viewer-close").exists, "a finger that scrolls the words back to their top closes nothing")
+        XCTAssertEqual(any("viewer-title").frame.minY, high, accuracy: 1, "and the title is at its place again")
     }
 
     /// The widest picture, a square one, the tallest one, one with a long note and one with none have their middle on one line, halfway
@@ -140,7 +144,7 @@ final class ViewerTests: FingerCase {
     private func openTheNote() {
         tap(any("viewer-about"), "the i")
         appears(any("viewer-note"), "the note")
-        atRest(any("viewer-note"))
+        XCTAssertEqual(atRest(any("viewer-note")).minX, any("viewer-title").frame.minX, accuracy: 1, "the note starts where the title does")
     }
 
     /// The arrows at the foot of the screen with the count between them, the title under the picture at the column's left edge and the dots at
