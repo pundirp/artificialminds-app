@@ -1,334 +1,8 @@
 {
-"ipad": [
-{
-"do": "openapp",
-"name": "fk-settings",
-"settle": 2,
-"in": "settings"
-},
-{
-"do": "tap",
-"name": "fk-acc",
-"has": "Accessibility",
-"wait": 3,
-"settle": 1.6,
-"in": "settings"
-},
-{
-"do": "until",
-"has": "Keyboards",
-"name": "fk-u",
-"max": 6,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"in": "settings"
-},
-{
-"do": "tap",
-"name": "fk-kb",
-"has": "Keyboards",
-"wait": 3,
-"settle": 1.6,
-"in": "settings"
-},
-{
-"do": "tap",
-"name": "fk-fka",
-"has": "Full Keyboard Access",
-"wait": 3,
-"settle": 1.6,
-"in": "settings"
-},
-{
-"do": "tapxy",
-"x": 0.935,
-"y": 0.0945,
-"name": "fk-on",
-"settle": 2,
-"in": "settings"
-},
-{
-"do": "key",
-"codes": [
-43
-],
-"name": "h-sys-1",
-"settle": 1.2,
-"ask": true,
-"in": "settings"
-},
-{
-"do": "key",
-"codes": [
-43
-],
-"name": "h-sys-2",
-"settle": 1.2,
-"ask": true,
-"in": "settings"
-},
-{
-"do": "key",
-"codes": [
-43
-],
-"name": "h-sys-3",
-"settle": 1.2,
-"ask": true,
-"in": "settings"
-},
-{
-"do": "key",
-"codes": [
-43
-],
-"name": "h-sys-4",
-"settle": 1.2,
-"ask": true,
-"in": "settings"
-},
-{
-"do": "key",
-"codes": [
-81
-],
-"name": "h-sys-down",
-"settle": 1.2,
-"ask": true,
-"in": "settings"
-},
-{
-"do": "key",
-"codes": [
-81
-],
-"name": "h-sys-down2",
-"settle": 1.2,
-"ask": true,
-"in": "settings"
-},
-{
-"do": "front",
-"name": "fk-front",
-"settle": 1.5
-},
+"sea": [
 {
 "do": "launch",
-"name": "h-open",
-"args": [],
-"settle": 5
-},
-{
-"do": "key",
-"codes": [
-43
-],
-"name": "h-home-1",
-"settle": 1.5,
-"ask": true
-},
-{
-"do": "key",
-"codes": [
-43
-],
-"name": "h-home-2",
-"settle": 1.5,
-"ask": true
-},
-{
-"do": "key",
-"codes": [
-43
-],
-"name": "h-home-3",
-"settle": 1.5,
-"ask": true
-},
-{
-"do": "key",
-"codes": [
-43
-],
-"name": "h-home-4",
-"settle": 1.5,
-"ask": true
-},
-{
-"do": "key",
-"codes": [
-225,
-43
-],
-"name": "h-home-back",
-"settle": 1.5,
-"ask": true
-},
-{
-"do": "key",
-"codes": [
-81
-],
-"name": "h-home-down",
-"settle": 1.5,
-"ask": true
-},
-{
-"do": "key",
-"codes": [
-79
-],
-"name": "h-home-right",
-"settle": 1.5,
-"ask": true
-},
-{
-"do": "key",
-"codes": [
-44
-],
-"name": "h-home-space",
-"settle": 2.5,
-"ask": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Latest",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "key",
-"codes": [
-43
-],
-"name": "h-lat-1",
-"settle": 1.5,
-"ask": true
-},
-{
-"do": "key",
-"codes": [
-43
-],
-"name": "h-lat-2",
-"settle": 1.5,
-"ask": true
-},
-{
-"do": "key",
-"codes": [
-43
-],
-"name": "h-lat-3",
-"settle": 1.5,
-"ask": true
-},
-{
-"do": "key",
-"codes": [
-43
-],
-"name": "h-lat-4",
-"settle": 1.5,
-"ask": true
-},
-{
-"do": "key",
-"codes": [
-44
-],
-"name": "h-lat-space",
-"settle": 2.5,
-"ask": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 2
-},
-{
-"do": "key",
-"codes": [
-43
-],
-"name": "h-menu-1",
-"settle": 1.5,
-"ask": true
-},
-{
-"do": "key",
-"codes": [
-43
-],
-"name": "h-menu-2",
-"settle": 1.5,
-"ask": true
-},
-{
-"do": "key",
-"codes": [
-43
-],
-"name": "h-menu-3",
-"settle": 1.5,
-"ask": true
-},
-{
-"do": "key",
-"codes": [
-43
-],
-"name": "h-menu-4",
-"settle": 1.5,
-"ask": true
-},
-{
-"do": "key",
-"codes": [
-43
-],
-"name": "h-menu-5",
-"settle": 1.5,
-"ask": true
-},
-{
-"do": "key",
-"codes": [
-44
-],
-"name": "h-menu-space",
-"settle": 2.5,
-"ask": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-}
-],
-"mini": [
-{
-"do": "launch",
-"name": "a8",
+"name": "a9",
 "args": [],
 "settle": 2.5
 },
@@ -356,32 +30,681 @@
 },
 {
 "do": "until",
-"id": "tile-3",
+"id": "tile-6b",
 "from": 0.62,
 "to": 0.4,
 "max": 14,
-"name": "menu-to-3",
+"name": "menu-to-6b",
 "shot": false,
 "settle": 0.3
 },
 {
 "do": "tap",
-"name": "toddler-open",
-"id": "tile-3",
+"name": "w-att-open",
+"id": "tile-6b",
 "settle": 2.5,
 "need": true,
-"group": "toddler",
-"hit": true
+"group": "w-att",
+"hit": true,
+"shot": false
+},
+{
+"do": "reach",
+"has": "Scroll sideways to see",
+"nth": 0,
+"name": "wr0",
+"settle": 0.8,
+"shot": false,
+"group": "w-att"
+},
+{
+"do": "reach",
+"has": "Scroll sideways to see",
+"nth": 0,
+"name": "wq0",
+"settle": 0.8,
+"shot": false,
+"group": "w-att"
+},
+{
+"do": "shot",
+"name": "w-att0-0",
+"settle": 0.3,
+"group": "w-att"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 0,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att0-1",
+"settle": 1.2,
+"group": "w-att"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 0,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att0-2",
+"settle": 1.2,
+"group": "w-att"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 0,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att0-3",
+"settle": 1.2,
+"group": "w-att"
+},
+{
+"do": "reach",
+"has": "Scroll sideways to see",
+"nth": 1,
+"name": "wr1",
+"settle": 0.8,
+"shot": false,
+"group": "w-att"
+},
+{
+"do": "reach",
+"has": "Scroll sideways to see",
+"nth": 1,
+"name": "wq1",
+"settle": 0.8,
+"shot": false,
+"group": "w-att"
+},
+{
+"do": "shot",
+"name": "w-att1-0",
+"settle": 0.3,
+"group": "w-att"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 1,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att1-1",
+"settle": 1.2,
+"group": "w-att"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 1,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att1-2",
+"settle": 1.2,
+"group": "w-att"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 1,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att1-3",
+"settle": 1.2,
+"group": "w-att"
+},
+{
+"do": "reach",
+"has": "Scroll sideways to see",
+"nth": 2,
+"name": "wr2",
+"settle": 0.8,
+"shot": false,
+"group": "w-att"
+},
+{
+"do": "reach",
+"has": "Scroll sideways to see",
+"nth": 2,
+"name": "wq2",
+"settle": 0.8,
+"shot": false,
+"group": "w-att"
+},
+{
+"do": "shot",
+"name": "w-att2-0",
+"settle": 0.3,
+"group": "w-att"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 2,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att2-1",
+"settle": 1.2,
+"group": "w-att"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 2,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att2-2",
+"settle": 1.2,
+"group": "w-att"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 2,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att2-3",
+"settle": 1.2,
+"group": "w-att"
+},
+{
+"do": "reach",
+"has": "Scroll sideways to see",
+"nth": 3,
+"name": "wr3",
+"settle": 0.8,
+"shot": false,
+"group": "w-att"
+},
+{
+"do": "reach",
+"has": "Scroll sideways to see",
+"nth": 3,
+"name": "wq3",
+"settle": 0.8,
+"shot": false,
+"group": "w-att"
+},
+{
+"do": "shot",
+"name": "w-att3-0",
+"settle": 0.3,
+"group": "w-att"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 3,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att3-1",
+"settle": 1.2,
+"group": "w-att"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 3,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att3-2",
+"settle": 1.2,
+"group": "w-att"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 3,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att3-3",
+"settle": 1.2,
+"group": "w-att"
+},
+{
+"do": "reach",
+"has": "Scroll sideways to see",
+"nth": 4,
+"name": "wr4",
+"settle": 0.8,
+"shot": false,
+"group": "w-att"
+},
+{
+"do": "reach",
+"has": "Scroll sideways to see",
+"nth": 4,
+"name": "wq4",
+"settle": 0.8,
+"shot": false,
+"group": "w-att"
+},
+{
+"do": "shot",
+"name": "w-att4-0",
+"settle": 0.3,
+"group": "w-att"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 4,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att4-1",
+"settle": 1.2,
+"group": "w-att"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 4,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att4-2",
+"settle": 1.2,
+"group": "w-att"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 4,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att4-3",
+"settle": 1.2,
+"group": "w-att"
+}
+],
+"seb": [
+{
+"do": "launch",
+"name": "a9",
+"args": [],
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "w2-open",
+"has": "Human or Machine",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "w2"
+},
+{
+"do": "reach",
+"name": "w2-r",
+"shot": false,
+"settle": 0.6,
+"label": "Human",
+"type": "switch",
+"nth": 0,
+"group": "w2"
+},
+{
+"do": "reach",
+"name": "w2-q",
+"shot": false,
+"settle": 0.6,
+"label": "Human",
+"type": "switch",
+"nth": 0,
+"group": "w2"
+},
+{
+"do": "tap",
+"name": "w2-p0",
+"label": "Human",
+"type": "switch",
+"nth": 0,
+"settle": 0.7,
+"shot": true,
+"hit": false,
+"group": "w2"
+},
+{
+"do": "reach",
+"name": "w2-r",
+"shot": false,
+"settle": 0.6,
+"label": "Machine",
+"type": "switch",
+"nth": 1,
+"group": "w2"
+},
+{
+"do": "reach",
+"name": "w2-q",
+"shot": false,
+"settle": 0.6,
+"label": "Machine",
+"type": "switch",
+"nth": 1,
+"group": "w2"
+},
+{
+"do": "tap",
+"name": "w2-p1",
+"label": "Machine",
+"type": "switch",
+"nth": 1,
+"settle": 0.7,
+"shot": false,
+"hit": false,
+"group": "w2"
+},
+{
+"do": "reach",
+"name": "w2-r",
+"shot": false,
+"settle": 0.6,
+"label": "Human",
+"type": "switch",
+"nth": 2,
+"group": "w2"
+},
+{
+"do": "reach",
+"name": "w2-q",
+"shot": false,
+"settle": 0.6,
+"label": "Human",
+"type": "switch",
+"nth": 2,
+"group": "w2"
+},
+{
+"do": "tap",
+"name": "w2-p2",
+"label": "Human",
+"type": "switch",
+"nth": 2,
+"settle": 0.7,
+"shot": false,
+"hit": false,
+"group": "w2"
+},
+{
+"do": "reach",
+"name": "w2-r",
+"shot": false,
+"settle": 0.6,
+"label": "Machine",
+"type": "switch",
+"nth": 3,
+"group": "w2"
+},
+{
+"do": "reach",
+"name": "w2-q",
+"shot": false,
+"settle": 0.6,
+"label": "Machine",
+"type": "switch",
+"nth": 3,
+"group": "w2"
+},
+{
+"do": "tap",
+"name": "w2-p3",
+"label": "Machine",
+"type": "switch",
+"nth": 3,
+"settle": 0.7,
+"shot": false,
+"hit": false,
+"group": "w2"
+},
+{
+"do": "reach",
+"name": "w2-r",
+"shot": false,
+"settle": 0.6,
+"label": "Human",
+"type": "switch",
+"nth": 4,
+"group": "w2"
+},
+{
+"do": "reach",
+"name": "w2-q",
+"shot": false,
+"settle": 0.6,
+"label": "Human",
+"type": "switch",
+"nth": 4,
+"group": "w2"
+},
+{
+"do": "tap",
+"name": "w2-p4",
+"label": "Human",
+"type": "switch",
+"nth": 4,
+"settle": 0.7,
+"shot": false,
+"hit": false,
+"group": "w2"
+},
+{
+"do": "reach",
+"name": "w2-r",
+"shot": false,
+"settle": 0.6,
+"label": "Machine",
+"type": "switch",
+"nth": 5,
+"group": "w2"
+},
+{
+"do": "reach",
+"name": "w2-q",
+"shot": false,
+"settle": 0.6,
+"label": "Machine",
+"type": "switch",
+"nth": 5,
+"group": "w2"
+},
+{
+"do": "tap",
+"name": "w2-p5",
+"label": "Machine",
+"type": "switch",
+"nth": 5,
+"settle": 0.7,
+"shot": false,
+"hit": false,
+"group": "w2"
+},
+{
+"do": "reach",
+"name": "w2-r",
+"shot": false,
+"settle": 0.6,
+"label": "Human",
+"type": "switch",
+"nth": 6,
+"group": "w2"
+},
+{
+"do": "reach",
+"name": "w2-q",
+"shot": false,
+"settle": 0.6,
+"label": "Human",
+"type": "switch",
+"nth": 6,
+"group": "w2"
+},
+{
+"do": "tap",
+"name": "w2-p6",
+"label": "Human",
+"type": "switch",
+"nth": 6,
+"settle": 0.7,
+"shot": false,
+"hit": false,
+"group": "w2"
+},
+{
+"do": "reach",
+"name": "w2-r",
+"shot": false,
+"settle": 0.6,
+"label": "Machine",
+"type": "switch",
+"nth": 7,
+"group": "w2"
+},
+{
+"do": "reach",
+"name": "w2-q",
+"shot": false,
+"settle": 0.6,
+"label": "Machine",
+"type": "switch",
+"nth": 7,
+"group": "w2"
+},
+{
+"do": "tap",
+"name": "w2-p7",
+"label": "Machine",
+"type": "switch",
+"nth": 7,
+"settle": 0.7,
+"shot": false,
+"hit": false,
+"group": "w2"
+},
+{
+"do": "reach",
+"name": "w2-r",
+"shot": false,
+"settle": 0.6,
+"label": "Human",
+"type": "switch",
+"nth": 8,
+"group": "w2"
+},
+{
+"do": "reach",
+"name": "w2-q",
+"shot": false,
+"settle": 0.6,
+"label": "Human",
+"type": "switch",
+"nth": 8,
+"group": "w2"
+},
+{
+"do": "tap",
+"name": "w2-p8",
+"label": "Human",
+"type": "switch",
+"nth": 8,
+"settle": 0.7,
+"shot": false,
+"hit": false,
+"group": "w2"
+},
+{
+"do": "reach",
+"name": "w2-r",
+"shot": false,
+"settle": 0.6,
+"label": "Machine",
+"type": "switch",
+"nth": 9,
+"group": "w2"
+},
+{
+"do": "reach",
+"name": "w2-q",
+"shot": false,
+"settle": 0.6,
+"label": "Machine",
+"type": "switch",
+"nth": 9,
+"group": "w2"
+},
+{
+"do": "tap",
+"name": "w2-p9",
+"label": "Machine",
+"type": "switch",
+"nth": 9,
+"settle": 0.7,
+"shot": true,
+"hit": false,
+"group": "w2"
+},
+{
+"do": "shot",
+"name": "w2-end",
+"settle": 1,
+"group": "w2"
+},
+{
+"do": "tap",
+"name": "w2-reveal",
+"has": "Reveal",
+"type": "button",
+"wait": 2,
+"settle": 2.5,
+"group": "w2"
 },
 {
 "do": "walk",
-"name": "toddler",
+"name": "w2-after",
 "from": 0.86,
 "to": 0.17,
 "seconds": 0.9,
 "settle": 0.5,
-"max": 190,
-"group": "toddler"
+"max": 9,
+"group": "w2"
+}
+],
+"mini": [
+{
+"do": "launch",
+"name": "a9",
+"args": [],
+"settle": 2.5
 },
 {
 "do": "root",
@@ -407,58 +730,308 @@
 },
 {
 "do": "until",
-"id": "tile-5",
+"id": "tile-6b",
 "from": 0.62,
 "to": 0.4,
 "max": 14,
-"name": "menu-to-5",
+"name": "menu-to-6b",
 "shot": false,
 "settle": 0.3
 },
 {
 "do": "tap",
-"name": "w-clip-open",
-"id": "tile-5",
+"name": "w-att-m-open",
+"id": "tile-6b",
 "settle": 2.5,
 "need": true,
-"group": "w-clip",
+"group": "w-att-m",
 "hit": true,
 "shot": false
 },
 {
 "do": "reach",
-"name": "w-page-r",
+"has": "Scroll sideways to see",
+"nth": 0,
+"name": "wr0",
+"settle": 0.8,
 "shot": false,
-"settle": 0.6,
-"has": "The whole page at full size",
-"type": "link",
-"group": "w-clip"
+"group": "w-att-m"
 },
 {
-"do": "tap",
-"name": "w-page",
-"wait": 2,
-"settle": 1.4,
-"hit": false,
-"has": "The whole page at full size",
-"type": "link",
-"group": "w-clip"
+"do": "reach",
+"has": "Scroll sideways to see",
+"nth": 0,
+"name": "wq0",
+"settle": 0.8,
+"shot": false,
+"group": "w-att-m"
 },
 {
 "do": "shot",
-"name": "w-page2",
-"settle": 1,
-"group": "w-clip"
+"name": "w-att0-0-m",
+"settle": 0.3,
+"group": "w-att-m"
 },
 {
-"do": "tap",
-"name": "w-shut",
-"label": "Close",
-"type": "button",
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 0,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att0-1-m",
+"settle": 1.2,
+"group": "w-att-m"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 0,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att0-2-m",
+"settle": 1.2,
+"group": "w-att-m"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 0,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att0-3-m",
+"settle": 1.2,
+"group": "w-att-m"
+},
+{
+"do": "reach",
+"has": "Scroll sideways to see",
 "nth": 1,
-"wait": 2,
-"settle": 1.5,
-"group": "w-clip"
+"name": "wr1",
+"settle": 0.8,
+"shot": false,
+"group": "w-att-m"
+},
+{
+"do": "reach",
+"has": "Scroll sideways to see",
+"nth": 1,
+"name": "wq1",
+"settle": 0.8,
+"shot": false,
+"group": "w-att-m"
+},
+{
+"do": "shot",
+"name": "w-att1-0-m",
+"settle": 0.3,
+"group": "w-att-m"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 1,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att1-1-m",
+"settle": 1.2,
+"group": "w-att-m"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 1,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att1-2-m",
+"settle": 1.2,
+"group": "w-att-m"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 1,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att1-3-m",
+"settle": 1.2,
+"group": "w-att-m"
+},
+{
+"do": "reach",
+"has": "Scroll sideways to see",
+"nth": 2,
+"name": "wr2",
+"settle": 0.8,
+"shot": false,
+"group": "w-att-m"
+},
+{
+"do": "reach",
+"has": "Scroll sideways to see",
+"nth": 2,
+"name": "wq2",
+"settle": 0.8,
+"shot": false,
+"group": "w-att-m"
+},
+{
+"do": "shot",
+"name": "w-att2-0-m",
+"settle": 0.3,
+"group": "w-att-m"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 2,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att2-1-m",
+"settle": 1.2,
+"group": "w-att-m"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 2,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att2-2-m",
+"settle": 1.2,
+"group": "w-att-m"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 2,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att2-3-m",
+"settle": 1.2,
+"group": "w-att-m"
+},
+{
+"do": "reach",
+"has": "Scroll sideways to see",
+"nth": 3,
+"name": "wr3",
+"settle": 0.8,
+"shot": false,
+"group": "w-att-m"
+},
+{
+"do": "reach",
+"has": "Scroll sideways to see",
+"nth": 3,
+"name": "wq3",
+"settle": 0.8,
+"shot": false,
+"group": "w-att-m"
+},
+{
+"do": "shot",
+"name": "w-att3-0-m",
+"settle": 0.3,
+"group": "w-att-m"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 3,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att3-1-m",
+"settle": 1.2,
+"group": "w-att-m"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 3,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att3-2-m",
+"settle": 1.2,
+"group": "w-att-m"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 3,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att3-3-m",
+"settle": 1.2,
+"group": "w-att-m"
+},
+{
+"do": "reach",
+"has": "Scroll sideways to see",
+"nth": 4,
+"name": "wr4",
+"settle": 0.8,
+"shot": false,
+"group": "w-att-m"
+},
+{
+"do": "reach",
+"has": "Scroll sideways to see",
+"nth": 4,
+"name": "wq4",
+"settle": 0.8,
+"shot": false,
+"group": "w-att-m"
+},
+{
+"do": "shot",
+"name": "w-att4-0-m",
+"settle": 0.3,
+"group": "w-att-m"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 4,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att4-1-m",
+"settle": 1.2,
+"group": "w-att-m"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 4,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att4-2-m",
+"settle": 1.2,
+"group": "w-att-m"
+},
+{
+"do": "dragel",
+"has": "Scroll sideways to see",
+"nth": 4,
+"ox": 70,
+"oy": -70,
+"dx": -0.55,
+"name": "w-att4-3-m",
+"settle": 1.2,
+"group": "w-att-m"
 }
 ]
 }
