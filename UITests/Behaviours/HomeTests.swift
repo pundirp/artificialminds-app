@@ -236,8 +236,9 @@ final class HomeTests: FingerCase {
         settledLook(readable)
         let card = topCard()
         XCTAssertFalse(["band-1", "none"].contains(card), "a finger has gone down the list, to \(card)")
-        let list = any("band-3").frame       // on its side an iPad may have the column of tabs under the clock itself
-        tapWhere(CGRect(x: list.minX, y: window.minY, width: list.width, height: 16))
+        // On its side an iPad may have the column of tabs under the clock itself, so the finger goes to the clock's band over the list.
+        let over = any("band-3")
+        tapOver(over, up: over.frame.midY - window.minY - 8, "the clock's band, over the list")
         until("a tap on the clock goes to the list's top, it is at \(topCard())") { topCard() == "band-1" }
         turn(.portrait)
         turn(.landscapeLeft)
