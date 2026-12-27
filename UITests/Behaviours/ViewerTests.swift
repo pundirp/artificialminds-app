@@ -72,7 +72,7 @@ final class ViewerTests: FingerCase {
         let first = shownPicture(), row = inFront(buttons("More")).frame, bar = any("viewer-close").frame.maxY + 6
         let film = watching(after: 1.5) { swipe(toNext: true, across: first) }
         until("a swipe with the note open goes on to picture 2") { placeInCollection() == 2 }
-        let next = shownPicture(), over = CGRect(x: 0, y: bar, width: window.width, height: min(first.minY, next.minY) - bar - 2)
+        let next = shownPicture(), over = CGRect(x: window.minX, y: bar, width: window.width, height: min(first.minY, next.minY) - bar - 2)
         XCTAssertFalse(any("viewer-note").exists, "the note stays with its picture")
         XCTAssertEqual(next.midY, first.midY, accuracy: 1, "the next picture has its middle on the same line")
         XCTAssertEqual(inFront(buttons("More")).frame, row, "the title's row stays")
@@ -84,7 +84,8 @@ final class ViewerTests: FingerCase {
 
     /// How wide the model's name is on a picture whose lower right corner is of one shade, in points. It ends 12 points from the side.
     private func nameOn(_ picture: CGRect) -> CGFloat {
-        let corner = CGRect(x: picture.maxX - 87, y: picture.maxY - 24, width: 76, height: 15).integral
+        let room = CGSize(width: 76, height: 15)
+        let corner = CGRect(x: picture.maxX - room.width - 11, y: picture.maxY - room.height - 9, width: room.width, height: room.height).integral
         let rows = points(corner, in: XCUIScreen.main.screenshot().image), shades = rows.flatMap { $0 }.sorted()
         let ground = shades.isEmpty ? 0 : Int(shades[shades.count / 2])
         let ink = rows.compactMap { row in row.firstIndex { abs(Int($0) - ground) > 16 } }.min()
