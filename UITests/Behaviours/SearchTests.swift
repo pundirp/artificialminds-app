@@ -153,6 +153,18 @@ final class SearchTests: FingerCase {
         XCTAssertFalse(app.keyboards.firstMatch.exists, "no keyboard comes back over the results")
         XCTAssertEqual(field.value as? String, "slow outer loop", "the search still holds the words")
 
+        // A sentence in a part of an appendix, which is closed until the result opens it.
+        searchAgain(for: "tax on the credulous")
+        pressSearchKey()
+        let lottery = found("search-row", "credulous")
+        follow(lottery, "a sentence of an appendix")
+        articleShown("the article of the appendix")
+        for wait in [1, 4] as [UInt32] {
+            sleep(wait)
+            XCTAssertTrue(pageWordsInSight().contains { $0.label.contains("credulous") }, "the sentence is in sight \(wait) seconds later, in its open part")
+        }
+        backToTheResults(lottery, "a sentence of an appendix")
+
         searchAgain(for: "white egret")
         pressSearchKey()
         let egret = found("search-row", "white egret stands")

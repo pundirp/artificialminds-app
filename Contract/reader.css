@@ -27,6 +27,16 @@ html[data-am-paused] *, html[data-am-paused] *::before, html[data-am-paused] *::
    page leaves room for it. */
 .am-band, #am-mini { display: none !important; }
 html { --am-band: 0px !important; }
+/* The appendix is folded by the site's own script and style (the owner, 27 December 2026). Its rows are set in pixels, by
+   the site's own letter size, and follow the reader's size here, as the cards of Continue reading do. */
+html :is(.apx2-row, .apx2-row > [role=heading], .apx2-x, .apx2-bar, .apx2-bar-in, .apx2-bl, .apx2-bt) { font-size: 1rem; }
+html .apx2-zh { font-size: 1.5rem; }
+/* The slim bar over a long part hangs from the foot of the app's bar, and goes up to the clock's band with it. */
+html .apx2-bar { top: max(0px, var(--am-top, 0px) - var(--am-away, 0px)); }
+/* In a small window of an iPad the window's own three buttons stand there. The slim bar's words start beside them, as those
+   of the app's bar do. In a wider one the words stand on the text's column, clear of them. */
+@media (max-width: 999px) { html .apx2-bar { padding-left: var(--am-corner, 0px); } }
+@media (prefers-reduced-motion: no-preference) { html .apx2-bar { transition: top .2s ease-out, padding-left .2s ease-out; } }
 /* The Canon's ranking table stacks into cards in a narrow box, and a little above that width it is wider than the screen
    (an iPad beside Contents at 110 percent). It scrolls inside its box there, as it did on the site before. */
 .tablewrap { overflow-x: auto; }

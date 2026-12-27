@@ -8,6 +8,8 @@ enum BridgeEvent {
     case place(ReadingPlace)
     case restoredPosition(headingID: String?, progress: Double)
     case book(Bool)
+    /// A part of the appendix stands open, or none does.
+    case part(Bool)
     case bars(up: Bool)
     /// The page, or the Canon's open book, went more than one screen down, or came back from there.
     case far(Bool)
@@ -93,11 +95,15 @@ struct SiteWebView: UIViewRepresentable {
     var insets: EdgeInsets = EdgeInsets()
     /// A chapter to go to: its element id and a number that changes with every request (the Contents sheet).
     var dismissBook = 0
+    /// Escape was pressed while a part of the appendix stood open: the page is asked first; the number changes each time.
+    var pageEscape = 0
     var jump: ReaderJump? = nil
     /// The page goes to its top (ReaderTop, a tap on the clock); the number changes each time.
     var toTop = 0
     /// How much of the bar's height the page has got back: 0 while the bar shows.
     var barAway: CGFloat = 0
+    /// While the bar is away in a small window: how far the window's own buttons reach in over the page.
+    var corner: CGFloat = 0
     /// A key asked the page to scroll (B-19).
     var keyScroll = KeyScroll(page: false, down: true, token: 0)
     /// The reader asks WebKit to draw: a loaded page has not said it is drawn (step 7c); the number changes each time.
@@ -694,7 +700,8 @@ struct SiteWebView: UIViewRepresentable {
         // reader stays (step 4, S4-webkit-02). Without one, the reader goes back as before.
         let coordinator = context.coordinator
         (web as? KeyedWebView)?.onKey = onKey.map { pass in
-            { key in
+            { [weak web] key in
+                if key == "escape", let web, KeyCatcher.KeyView.closesWhatStandsOver(web) { return }
                 guard key == "escape", self.bridge else { pass(key); return }
                 coordinator.escape { used in if !used { pass(key) } }
             }
@@ -711,9 +718,10 @@ struct SiteWebView: UIViewRepresentable {
             context.coordinator.sentTop = insets.top
             context.coordinator.send(["type": "insets", "top": insets.top, "bottom": insets.bottom, "side": 0])
         }
-        if barAway != context.coordinator.barAway {
+        if barAway != context.coordinator.barAway || corner != context.coordinator.corner {
             context.coordinator.barAway = barAway
-            context.coordinator.send(["type": "bar", "up": barAway == 0, "height": barAway])
+            context.coordinator.corner = corner
+            context.coordinator.send(["type": "bar", "up": barAway == 0, "height": barAway, "corner": corner])
         }
         if toTop != context.coordinator.topToken {
             context.coordinator.topToken = toTop
@@ -727,6 +735,10 @@ struct SiteWebView: UIViewRepresentable {
         if dismissBook != context.coordinator.bookToken {
             context.coordinator.bookToken = dismissBook
             context.coordinator.send(["type": "dismissBook"])
+        }
+        if pageEscape != coordinator.escapeToken {
+            coordinator.escapeToken = pageEscape
+            coordinator.escape { used in if !used { coordinator.parent.onKey?("escape") } }
         }
         if keyScroll.token != context.coordinator.keyToken {
             context.coordinator.keyToken = keyScroll.token
@@ -911,8 +923,10 @@ struct SiteWebView: UIViewRepresentable {
         }
 
         var bookToken = 0
+        var escapeToken = 0
         var topToken = 0
         var barAway: CGFloat = 0
+        var corner: CGFloat = 0
         var jumpToken = 0
         var sentTop: CGFloat = -1
         var reloads = 0
@@ -1153,6 +1167,8 @@ struct SiteWebView: UIViewRepresentable {
             switch type {
             case "book":
                 parent.onEvent(.book(body["open"] as? Bool == true))
+            case "part":
+                parent.onEvent(.part(body["open"] as? Bool == true))
             case "far":
                 if let far = body["far"] as? Bool { parent.onEvent(.far(far)) }
             case "shareArticle":
@@ -1273,7 +1289,7 @@ struct SiteWebView: UIViewRepresentable {
                 if let q = body["quote"] as? String { parent.onEvent(.selection(quote: String(q.prefix(300)), fragment: body["fragment"] as? String ?? "")) }
             case "key":
                 // Escape or Command-[ the page received while it held the keys (B-19): the app's key commands missed it.
-                if body["key"] as? String == "escape" { parent.onKey?("escape") }
+                if body["key"] as? String == "escape", let web, !KeyCatcher.KeyView.closesWhatStandsOver(web) { parent.onKey?("escape") }
             default:
                 break
             }

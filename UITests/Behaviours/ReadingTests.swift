@@ -230,6 +230,80 @@ final class ReadingTests: FingerCase {
         }
     }
 
+    /// The appendix stands closed under the essay as a short list. A tap opens a part in place, alone. Far down in it the app's bar goes
+    /// and comes back, the slim bar with the part's title and its X hangs under it, and the X brings the row back. A link in the essay opens
+    /// its part, and "Back to the essay" returns to the line. After a quit with a part open the essay is where it was, its appendix closed.
+    func testTheAppendixStandsClosedAndAPartOpensInPlace() {
+        launch(.keeping)
+        openEssay(.camera)
+        goToChapter("conclusion")
+        closeTheColumn()
+        let first = partRow("How the adapters were trained"), last = partRow("Sources"), next = app.webViews.staticTexts["Continue reading"].firstMatch
+        let inFirst = "Every adapter was trained between", inLast = "Optimizing LLM Accuracy"
+        bring(first, "the first row of the appendix")
+        XCTAssertFalse(pageHas(inFirst) || pageHas(inLast), "no part stands open, and what it holds is not read out")
+        XCTAssertLessThan(next.frame.minY - first.frame.minY, 420, "the closed list of four is short")
+        XCTAssertGreaterThanOrEqual(first.frame.height, 43.5, "a row is a finger's size")
+        let stood = atRest(first)
+        tap(first, "the first row of the appendix")
+        until("the first part stands open under its row") { pageHas(inFirst) }
+        XCTAssertEqual(atRest(first).minY, stood.minY, accuracy: 3, "the row stays where the finger met it")
+        XCTAssertGreaterThan(next.frame.minY - first.frame.minY, 2000, "the part stands between the rows")
+
+        let close = app.webViews.buttons["Close"].firstMatch, menu = app.buttons["Menu"].firstMatch
+        for _ in 0..<3 { drag(-0.7 * readable.height) }
+        appears(close, "the slim bar's X, far down in the part")
+        until("the slim bar stands clear of the clock with the app's bar away, its X at \(close.frame)") { !isInReach(menu) && isInReach(close) && close.frame.minY < window.minY + 110 }
+        XCTAssertGreaterThan(close.frame.minY, isPad ? 20 : 18, "the slim bar is not under the clock")
+        showTheBar()
+        until("the slim bar hangs under the app's bar, its X at \(close.frame), the Menu at \(menu.frame)") { isInReach(close) && isInReach(menu) && close.frame.minY >= menu.frame.maxY - 6 }
+        tap(close, "the slim bar's X")
+        until("the first part is closed and its row is in sight again") { !pageHas(inFirst) && isInReach(first) }
+
+        bring(last, "the last row")
+        tap(last, "the last row")
+        until("the last part is open") { pageHas(inLast) }
+        bring(first, "the first row, over the open part")
+        tap(first, "the first row, over the open part")
+        until("the first part is open, and the last has closed") { pageHas(inFirst) && !pageHas(inLast) }
+
+        goToChapter("s2")
+        closeTheColumn()
+        let link = app.webViews.links.matching(NSPredicate(format: "label == 'Appendix B'")).firstMatch, strips = partRow("Where the strips sit inside")
+        let line = bringToTheMiddle(link, "the link to Appendix B")
+        tapLink(link, "the link to Appendix B")
+        until("the part of the link stands open under the bar, its row at \(strips.frame)") { pageHas("A request passes through a table") && strips.frame.minY >= readable.minY - 2 && strips.frame.midY < window.midY }
+        tap(app.webViews.buttons["Back to the essay"].firstMatch, "Back to the essay")
+        until("the link is in reach again") { isInReach(link) }
+        XCTAssertEqual(atRest(link).midY, line.midY, accuracy: 12, "at the line it was")
+        XCTAssertFalse(pageHas("A request passes through a table"), "and the part is closed")
+
+        showTheBar()                         // a small pull, and it moves the page
+        sleep(1)
+        guard let mark = whereTheReaderStands() else { return }
+        goToChapter("apx-d")
+        until("the last part is open before the quit") { pageHas(inLast) }
+        quitAndComeBack()
+        pageShown(.camera, within: Self.patienceAtStart)
+        standsWhereItStood(mark, "after a quit with a part open")
+        XCTAssertFalse(pageHas(inLast), "the appendix is closed again")
+        leaveTheReader()
+        goTo("Home")
+        let strip = app.buttons["continue-reading"].firstMatch
+        until("Home offers the essay still, and not '\(strip.label)'") { strip.label.contains(Essay.camera.title) }
+        guard isPad else { return say("no iPhone's page is wider than 1000 points") }
+
+        // Opened on an iPad that lies on its side, where the page is wider than 1000 points.
+        turn(.landscapeLeft)
+        openEssay(.toddler)
+        goToChapter("sources")
+        closeTheColumn()
+        let row = atRest(partRow("Sources")), own = pageItems().filter { $0.type == .staticText && $0.frame.height > 4 && $0.label.count > 60 }.map(\.frame)
+        say("on its side the row stands at \(row)")
+        XCTAssertGreaterThan(row.width, 500, "the row is as wide as the text, on an iPad on its side")
+        XCTAssertEqual(row.minX, own.map(\.minX).min() ?? 0, accuracy: 40, "and begins with it")
+    }
+
     /// The drawings on the timeline of A Likely Story were missing for some readers. Each one that stands whole on the screen on the
     /// way down has ink.
     func testTheTimelineHasItsDrawings() {

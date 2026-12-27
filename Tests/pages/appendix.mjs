@@ -1,0 +1,246 @@
+// The appendix of each essay that has one, as the app shows it: closed under the essay as a list of rows, with the website's own
+// fold. In WebKit with the app's layer on the page, on an iPhone SE and on an iPad, by a finger's tap:
+//   closed    every part stands behind its row, 44 points high or more, on the text's column, and the list is short
+//   open      a tap opens the part in place inside its frame, alone, and the row stays under the finger
+//   the bar   the website's slim bar hangs from the foot of the app's bar and follows it, clear of a small window's
+//             own buttons, and its X brings the row back
+//   the ways  a row of Contents, a search result and a link in the essay open the part and land clear of the bars, and
+//             "Back to the essay" returns to the line; a number that opens a note leaves the page alone
+//   the place an open part changes neither the essay's place nor its share, and a turn keeps the line. A look into
+//             the appendix from the middle of the essay moves no place and finishes nothing, also once the part is closed
+//   Escape    closes the part first, and goes back only when none is open
+//   node Tests/pages/appendix.mjs [page id ...]       exits 1 when it finds a fault
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { launch, open, setText, site } from './lib/harness.mjs';
+
+const SIZES = [{ name: 'iPhone SE', width: 375, height: 667, top: 64, bottom: 16, clock: 20, scale: 1 }, { name: 'iPad', width: 1024, height: 1290, top: 86, bottom: 36, clock: 42, scale: 1 }];
+const root = path.resolve(fileURLToPath(new URL('../..', import.meta.url))), only = process.argv.slice(2);
+
+// Runs in the page once: what the steps below ask of it.
+const HELP = () => {
+  const wait = (ms) => new Promise((f) => setTimeout(f, ms)), frames = async () => { for (let i = 0; i < 2; i++) await new Promise((f) => requestAnimationFrame(f)); };
+  const parts = () => APX2M.parts, top = (e) => e.getBoundingClientRect().top, finger = () => dispatchEvent(new WheelEvent('wheel'));      // the reader's own scroll begins
+  const place = () => window.__am.filter((m) => m.type === 'place').pop();
+  // Until the page has stood still for three looks: a busy machine draws a frame late.
+  async function rest() { let y = NaN, h = 0, n = 0; for (let i = 0; i < 80 && n < 3; i++) { await frames(); await wait(15); const Y = scrollY, H = document.documentElement.scrollHeight; n = Y === y && H === h ? n + 1 : 0; y = Y; h = H; } await wait(160); }
+  // The block a reader sees at a height of the screen, and whether the words of an element are uncovered there.
+  const blockAt = (y) => document.elementsFromPoint(innerWidth / 2, y).map((e) => e.closest('p, li, td, dt, dd, h3, h4')).find((e) => e && !e.closest('[data-apx2-ui]'));
+  function clear(e) { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), g = document.createRange(); let n; while ((n = w.nextNode()) && !n.data.trim()); g.selectNodeContents(n); const r = g.getClientRects()[0], on = document.elementFromPoint(r.left + Math.min(4, r.width / 2), r.top + r.height / 2); return !!on && (e.contains(on) || on.contains(e)); }
+  function state() {
+    const bar = document.querySelector('.apx2-bar'), b = bar.getBoundingClientRect(), frame = document.querySelector('.apx2-box'), f = frame.getBoundingClientRect();
+    return { open: parts().filter((p) => p.btn.getAttribute('aria-expanded') === 'true').map((p) => p.row.id), drawn: parts().filter((p) => p.blocks.some((e) => e.getBoundingClientRect().height > 0)).map((p) => p.row.id),
+      rows: parts().map((p) => { const r = p.btn.getBoundingClientRect(); return { top: r.top, high: r.height, left: r.left, right: r.right, size: parseFloat(getComputedStyle(p.btn).fontSize), red: getComputedStyle(p.btn.querySelector('.apx2-x')).color }; }),
+      bar: bar.hidden ? null : { top: b.top, bottom: b.bottom, words: Math.min(...[...bar.querySelectorAll('.apx2-bl, .apx2-bt')].filter((e) => e.offsetWidth).map((e) => e.getBoundingClientRect().left)), cross: bar.querySelector('.apx2-x').getBoundingClientRect().right },
+      column: (({ left, right }) => ({ left, right }))(document.querySelector('nav.cr').getBoundingClientRect()), head: (() => { const g = document.createRange(); g.selectNodeContents(document.querySelector('[data-apx2-head]') || document.querySelector('.apx2-zh')); const r = g.getBoundingClientRect(); return { left: r.left, gap: top(parts()[0].row) - r.bottom }; })(), frame: frame.hidden ? null : { left: f.left, right: f.right, top: f.top, bottom: f.bottom }, y: scrollY, wide: document.documentElement.clientWidth, high: innerHeight };
+  }
+  window.T = { wait, frames, parts, top, finger, place, rest, blockAt, clear, state };
+};
+
+async function essay(browser, s, target, size, fault) {
+  const o = await open(browser, s, target, size, 1), page = o.page, line = size.top + 16;
+  const says = (ok, words) => { if (!ok) fault(words); }, near = (a, b, by) => Math.abs(a - b) <= by;
+  const ids = (target.piece.appendix || []).filter((a) => a.title !== 'Appendix').map((a) => a.id);
+  await page.evaluate(HELP);
+  const look = async () => { await page.evaluate(() => T.rest()); return page.evaluate(() => T.state()); };
+  const send = (m) => page.evaluate((m) => { window.__am.length = 0; window.__amReceive({ v: 1, ...m }); }, m);
+
+  // Closed.
+  const all = await page.evaluate(() => ({ stamped: document.querySelectorAll('[data-apx2-part]').length, parts: window.APX2M ? APX2M.parts.length : 0 }));
+  if (!all.stamped || all.parts !== all.stamped) { fault(`the appendix stands open: ${all.parts} of its ${all.stamped} parts have a row`); await o.close(); return 0; }
+  const n = all.parts;
+  await page.evaluate(() => { T.finger(); scrollTo(0, scrollY + T.top(T.parts()[0].row) - innerHeight * .4); });
+  const shut = await look(), list = await page.evaluate(() => T.top(document.querySelector('nav.cr')) - T.top(T.parts()[0].row));
+  says(!shut.open.length && !shut.drawn.length && !shut.frame && !shut.bar, `parts stand open when the page opens: ${shut.open.concat(shut.drawn)}`);
+  says(shut.rows.every((r) => r.high >= 44), `a row is ${Math.min(...shut.rows.map((r) => r.high))} points high`);
+  // Contents, the cards under the essay and its text share one column. The page was opened at this width.
+  const lined = (s, when) => {
+    says(s.rows.every((r) => near(r.left, s.column.left, 2) && near(r.right, s.column.right, 2)) && near(s.head.left, s.column.left, 4), `${when} the list stands at ${JSON.stringify(s.rows.map((r) => [Math.round(r.left), Math.round(r.right)]))}, its heading at ${Math.round(s.head.left)}, and the column goes from ${Math.round(s.column.left)} to ${Math.round(s.column.right)}`);
+    const em = s.rows[0].size;
+    says(s.head.gap > .8 * em && s.head.gap < 1.4 * em, `${when} the first row stands ${Math.round(s.head.gap)} points under its heading`);
+  };
+  lined(shut, 'closed,');
+  says(list < 100 * n + 130, `the closed list of ${n} is ${Math.round(list)} points long`);
+  const own = await page.evaluate(() => { const p = T.place(); return p && { back: p.inBack, chapter: p.headingId, progress: p.progress }; });
+  says(own && !own.back && !ids.includes(own.chapter), `at the closed list the place is ${JSON.stringify(own)}`);
+
+  for (let k = 0; k < n; k++) {
+    const row = page.locator('.apx2-rowbtn').nth(k), id = await page.evaluate((k) => T.parts()[k].row.id, k), at = `part ${id.slice(5).toUpperCase()}: `;
+    // A finger opens it, while the part before it stands open.
+    const before = await page.evaluate(async (k) => { T.finger(); scrollTo(0, 2500); await T.rest(); T.finger(); scrollTo(0, scrollY + T.top(T.parts()[k].row) - innerHeight * .45); return T.rest().then(() => T.state()); }, k);
+    await row.tap();
+    const on = await look();
+    says(on.open.join() === id && on.drawn.join() === id, `${at}after a tap these are open: ${on.open}, and drawn: ${on.drawn}`);
+    says(near(on.rows[k].top, before.rows[k].top, 1.5), `${at}the row went from ${Math.round(before.rows[k].top)} to ${Math.round(on.rows[k].top)} as it opened`);
+    says(on.rows[k].red === 'rgb(195, 38, 28)', `${at}its X is ${on.rows[k].red}`);
+    const last = await page.evaluate((k) => Math.max(...T.parts()[k].blocks.map((b) => b.getBoundingClientRect().bottom)), k);
+    says(on.frame && near(on.frame.top, on.rows[k].top, 2) && on.frame.bottom >= last && on.frame.bottom < last + 60 && on.frame.left >= 0 && on.frame.right <= on.wide, `${at}the frame ${JSON.stringify(on.frame)} does not hold the part that ends at ${Math.round(last)}`);
+    // Down inside it: the slim bar, first under the app's bar and then under the clock.
+    const long = last - on.rows[k].top;
+    await page.evaluate((by) => { T.finger(); scrollBy(0, by); }, on.rows[k].top + Math.min(long * .45, 1800));
+    const deep = await look(), inside = await page.evaluate(() => T.place());
+    says(inside && inside.inBack && (!ids.length || inside.headingId === ids[k]), `${at}inside it the place is ${JSON.stringify(inside && [inside.headingId, inside.inBack])}`);
+    says(!deep.bar || near(deep.bar.top, size.top, 1), `${at}the slim bar stands at ${deep.bar && deep.bar.top}, the app's bar ends at ${size.top}`);
+    says(deep.bar || long < 500, `${at}no slim bar stands over a part ${Math.round(long)} points long`);
+    await send({ type: 'bar', up: false, height: size.top - size.clock, corner: 64 });
+    const away = await look();
+    says(!away.bar || away.bar.words >= 64, `${at}the slim bar's words start at ${away.bar && Math.round(away.bar.words)}, and a small window's buttons end at 64`);
+    says(!away.bar || near(away.bar.top, size.clock, 1), `${at}with the app's bar away the slim bar stands at ${away.bar && away.bar.top}, the clock ends at ${size.clock}`);
+    await send({ type: 'bar', up: true });
+    await page.evaluate(() => T.rest());
+    if (deep.bar) await page.locator('.apx2-bar .apx2-xb').tap(); else await page.evaluate((k) => T.parts()[k].btn.click(), k);
+    const gone = await look(), after = await page.evaluate(() => T.place());
+    says(!gone.open.length && !gone.drawn.length && !gone.frame && !gone.bar, `${at}after its X these are open: ${gone.open.concat(gone.drawn)}`);
+    says(gone.rows[k].top >= size.top && gone.rows[k].top < gone.high - 44, `${at}its row stands at ${Math.round(gone.rows[k].top)} after its X`);
+    says(after && !after.inBack && !ids.includes(after.headingId), `${at}after its X the place is ${JSON.stringify(after && [after.headingId, after.inBack])}`);
+
+    // By its row in Contents, from far up the essay.
+    if (ids[k]) {
+      await page.evaluate(() => { T.finger(); scrollTo(0, 2500); return T.rest(); });
+      await send({ type: 'goto', steps: [{ kind: 'heading', id: ids[k] }], tint: true });
+      const there = await look(), kept = await page.evaluate(() => ({ p: T.place(), on: document.activeElement.closest('.apx2-row')?.id }));
+      says(kept.p?.inBack && !kept.p.atEnd, `${at}Contents from the middle of the essay has the place ${JSON.stringify([kept.p?.inBack, kept.p?.atEnd])}`);
+      says(there.open.join() === id && near(there.rows[k].top, line, 3) && kept.p?.headingId === ids[k] && kept.on === id, `${at}Contents lands with its row at ${Math.round(there.rows[k].top)}, ${there.open || 'none'} open, and marks ${kept.p?.headingId}`);
+    }
+    // A look and its end: down in the part, its X, a little scroll at the list. No place of the essay, and not its end. Back in the
+    // essay the place is the reader's again.
+    if (ids[k]) {
+      const said = await page.evaluate(async (k) => {
+        const out = [], since = () => { out.push(...window.__am.filter((m) => m.type === 'place').map((m) => [m.inBack, m.atEnd])); window.__am.length = 0; };
+        T.finger(); scrollBy(0, 300); await T.rest(); since();
+        T.parts()[k].btn.click(); await T.rest(); since();
+        T.finger(); scrollBy(0, -40); await T.rest(); since();
+        T.finger(); scrollBy(0, -2 * innerHeight); await T.rest();
+        return { look: out, back: T.place() };
+      }, k);
+      says(said.look.length > 1 && said.look.every(([back, end]) => back && !end), `${at}a look by Contents has the places ${JSON.stringify(said.look)}: [in the back, at the end]`);
+      says(said.back && !said.back.inBack && !said.back.atEnd, `${at}two screens up in the essay again the place is ${JSON.stringify(said.back && [said.back.inBack, said.back.atEnd])}`);
+    }
+    // By a search result, with the part closed again: a sentence two thirds down.
+    const found = await page.evaluate(async (k) => {
+      const now = T.parts().find((p) => p.open);
+      if (now) now.btn.click();
+      T.finger(); scrollTo(0, 2500); await T.rest();
+      const lines = T.parts()[k].blocks.flatMap((b) => [b, ...b.querySelectorAll('p, li, td, dt, dd')]).filter((e) => e.matches('p, li, td, dt, dd') && !e.querySelector('p, li') && e.textContent.trim().split(/\s+/).length > 7);
+      const e = lines[Math.floor(lines.length * .66)], named = T.parts()[k].cars.find((c) => c.id) || T.parts()[k].H;
+      document.querySelectorAll('[data-am-tint]').forEach((x) => x.removeAttribute('data-am-tint'));
+      window.__amReceive({ v: 1, type: 'find', words: e.textContent.trim().split(/\s+/).slice(0, 7), prefix: 0, within: named.id });
+      await T.rest();
+      return { words: e.textContent.trim().slice(0, 30), top: Math.round(T.top(e)), tint: e.hasAttribute('data-am-tint'), clear: T.clear(e), open: T.parts().filter((p) => p.open).map((p) => p.row.id).join() };
+    }, k);
+    says(found.open === id && found.tint && found.clear && found.top >= size.top && found.top < size.height * .4, `${at}a search for '${found.words}' lands ${JSON.stringify(found)}`);
+    // A result whose words are not on the page lands at the part, which is a look too.
+    const lost = await page.evaluate(async (k) => {
+      const now = T.parts().find((p) => p.open), named = T.parts()[k].cars.find((c) => c.id) || T.parts()[k].H;
+      if (now) now.btn.click();
+      T.finger(); scrollTo(0, 2500); await T.rest();
+      window.__am.length = 0;
+      window.__amReceive({ v: 1, type: 'find', words: ['zq', 'zqx', 'zqy', 'zqz'], prefix: 0, within: named.id });
+      await T.rest();
+      const open = T.parts()[k].open && T.top(T.parts()[k].row) < innerHeight * .4;
+      T.parts()[k].btn.click(); await T.rest();
+      return { open, said: window.__am.filter((m) => m.type === 'place').map((m) => [m.inBack, m.atEnd]) };
+    }, k);
+    says(lost.open && lost.said.length > 0 && lost.said.every(([back, end]) => back && !end), `${at}a result whose words are gone, and its X, have the places ${JSON.stringify(lost)}: [in the back, at the end]`);
+    // By a link in the essay, and back to the line.
+    const link = await page.evaluate(async (k) => {
+      const now = T.parts().find((p) => p.open);
+      if (now) now.btn.click();
+      const a = [...document.querySelectorAll('a[href^="#"]')].find((a) => a.getClientRects().length && !a.closest('sup') && !APX2M.partOf(a) && APX2M.partOf(document.getElementById(decodeURIComponent(a.hash.slice(1)))) === T.parts()[k]);
+      if (!a) return null;
+      a.scrollIntoView({ block: 'center', behavior: 'instant' }); await T.rest();
+      a.setAttribute('data-test-link', '');
+      return scrollY;
+    }, k);
+    if (link !== null) {
+      await page.locator('[data-test-link]').tap();
+      const there = await look();
+      says(there.open.join() === id && near(there.rows[k].top, line, 3), `${at}a link in the essay lands with its row at ${Math.round(there.rows[k].top)}, ${there.open || 'none'} open`);
+      await page.locator('.apx2-open .apx2-back').tap();
+      const home = await look();
+      says(!home.open.length && near(home.y, link, 1.5), `${at}Back to the essay leads to ${home.y}, the link stood at ${link}, open: ${home.open || 'none'}`);
+      await page.evaluate(() => document.querySelector('[data-test-link]').removeAttribute('data-test-link'));
+    }
+  }
+
+  // An open part leaves the essay's place and its share alone.
+  const share = await page.evaluate(async () => {
+    const out = [], end = T.top(T.parts()[0].row) + scrollY;
+    for (const part of [null, T.parts()[T.parts().length - 1]]) {
+      if (part) part.btn.click();
+      window.__am.length = 0; T.finger(); scrollTo(0, 0); await T.rest(); scrollTo(0, Math.round(end * .6)); await T.rest();
+      const p = T.place(); out.push([p.progress, p.inBack, p.quote]);
+    }
+    return out;
+  });
+  says(near(share[0][0], share[1][0], .004) && !share[1][1] && share[0][2] === share[1][2], `the essay's place changes when a part is open: ${JSON.stringify(share)}`);
+  // A turn inside the open part keeps the line, and the frame goes with its part. So does a larger text.
+  const stood = await page.evaluate(async (line) => { const p = T.parts()[T.parts().length - 1], h = p.blocks[p.blocks.length - 1].getBoundingClientRect().bottom - T.top(p.row); T.finger(); scrollTo(0, scrollY + T.top(p.row) + h * .5); await T.rest(); for (let y = line + 70; y < innerHeight * .6 && !window.__at; y += 12) window.__at = T.blockAt(y); return window.__at ? window.__at.textContent.trim().slice(0, 30) : ''; }, line);
+  const still = async (what, high) => {
+    await page.waitForTimeout(2100);
+    const now = await look(), k = n - 1, to = await page.evaluate(() => { const r = window.__at.getBoundingClientRect(); return [r.top, r.bottom]; });
+    says(now.open.length === 1 && to[1] > size.top && to[0] < high * .7, `${what} moves '${stood}' to ${Math.round(to[0])}`);
+    says(now.frame && near(now.frame.top, now.rows[k].top, 2) && now.frame.right <= now.wide, `${what} leaves the frame at ${JSON.stringify(now.frame)}, its row at ${Math.round(now.rows[k].top)}`);
+    lined(now, `after ${what}`);
+    if (now.bar && now.wide > 1000) says(near(now.bar.words, now.column.left, 3) && near(now.bar.cross, now.column.right, 5), `${what} leaves the slim bar's words from ${Math.round(now.bar.words)} to ${Math.round(now.bar.cross)}, the column goes from ${Math.round(now.column.left)} to ${Math.round(now.column.right)}`);
+    return now;
+  };
+  if (!stood) fault('no words stand in the middle of the open part'); else {
+    await page.setViewportSize({ width: size.height, height: size.width });
+    const upright = await still('a turn', size.width);
+    await page.evaluate(() => T.finger());
+    await setText(o, target, 1.35);
+    const large = await still('a larger text', size.width);
+    says(near(large.rows[0].size / upright.rows[0].size, 1.35, .02), `at 135 percent the rows' letters are ${large.rows[0].size} points, ${upright.rows[0].size} before`);
+  }
+
+  // Escape: the page's own key, and the app's, which can bring the same press a second time.
+  const keys = () => page.evaluate(() => window.__am.filter((m) => m.type === 'key').length);
+  await page.evaluate(() => { window.__am.length = 0; addEventListener('keydown', () => setTimeout(() => { window.__twice = window.__amEscape(); }), { once: true }); });
+  await page.keyboard.press('Escape');
+  const first = await look(), twice = await page.evaluate(() => window.__twice);
+  says(!first.open.length && twice && await keys() === 0, `Escape leaves ${first.open.length} open and asks the app to go back ${await keys()} times; the same press a second time: ${twice}`);
+  await page.waitForTimeout(450);
+  await page.locator('.apx2-rowbtn').first().tap();
+  await look();
+  const asked = await page.evaluate(async () => { const a = [window.__amEscape(), window.__amEscape(), T.parts().filter((p) => p.open).length]; await T.wait(450); a.push(window.__amEscape()); return a; });
+  says(asked.join() === 'true,true,0,false', `the app's Escape is answered ${asked}, and not true,true,0,false`);
+  await page.keyboard.press('Escape');
+  says(await keys() === 1, 'with every part closed Escape no longer goes back');
+
+  // A number that opens the app's note does not open the sources under it.
+  const note = await page.evaluate(async () => {
+    const a = [...document.querySelectorAll('sup a[href^="#"]')].find((a) => a.getClientRects().length && APX2M.partOf(document.getElementById(a.hash.slice(1))));
+    if (!a) return null;
+    a.scrollIntoView({ block: 'center', behavior: 'instant' }); await T.rest();
+    window.__am.length = 0; const y = scrollY; a.click(); await T.rest();
+    return { note: window.__am.some((m) => m.type === 'note'), open: T.parts().filter((p) => p.open).length, moved: scrollY - y };
+  });
+  says(!note || (note.note && !note.open && !note.moved), `a source's number: ${JSON.stringify(note)}`);
+  for (const w of o.notes) fault(w);
+  await o.close();
+  return n;
+}
+
+try {
+  const started = Date.now(), s = site(root), faults = [];
+  const pages = s.pages.filter((p) => p.piece && p.piece.kind === 'essay' && /data-apx2-part=/.test(s.read(p)) && (!only.length || only.includes(p.id)));
+  if (only.length && pages.length !== only.length) throw new Error('a page was named that has no appendix, or is not in the bundle');
+  const jobs = pages.flatMap((p) => SIZES.map((size) => [p, size])), browser = await launch();
+  let parts = 0;
+  await Promise.all(Array.from({ length: Math.max(2, Math.min(4, os.availableParallelism())) }, async () => {
+    for (let job; (job = jobs.shift());) {
+      const [p, size] = job, fault = (words) => faults.push(`FAULT appendix ${p.id}, ${size.width} wide: ${words}`);
+      try { const n = await essay(browser, s, p, size, fault); parts += n; } catch (e) { fault('it could not be tried: ' + String(e.message).split('\n')[0].slice(0, 300)); }
+    }
+  }));
+  await browser.close();
+  faults.forEach((f) => console.log(f));
+  console.log(`${faults.length ? 'FAIL' : 'PASS'} appendix: ${pages.length} essays, ${SIZES.length} windows, ${parts} parts opened, ${faults.length} fault(s), ${Math.round((Date.now() - started) / 1000)} s`);
+  process.exitCode = faults.length ? 1 : 0;
+} catch (e) {
+  // The check itself could not run. That is a failure, never a skip.
+  console.log(`FAIL appendix: it could not run. ${String(e.message).replaceAll(root + path.sep, '')}`);
+  process.exitCode = 1;
+}

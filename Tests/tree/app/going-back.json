@@ -12,6 +12,10 @@
       "says": "The arrow in the bar goes back one page, and there is none where one page back is Home.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/GoingBackTests/testTheArrowGoesBackOnePage", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "arrow-back-in-a-small-window",
+      "says": "In a small iPad window the arrow, the name and the slim bar over a part of an appendix stand beside the window's own buttons, and one tap on the arrow goes back to the results.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/GoingBackTests/testTheArrowGoesBackInASmallWindow", "places": ["iPad mini", "iPad Pro 13-inch"]} ] },
     { "id": "edge-swipe-back",
       "says": "A finger from near the left edge goes one page back, from an article and from an experiment, and not with the share panel up.",
       "tests": [

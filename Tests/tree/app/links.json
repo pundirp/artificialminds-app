@@ -10,7 +10,7 @@
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/LinksTests/testALinkToAnotherSiteLeavesTheAppAndKeepsThePlace", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "address-starts-the-app",
-      "says": "An address from outside starts the app at its chapter, its picture or Home.",
+      "says": "An address from outside starts the app at its chapter, its open part of an appendix, its picture or Home.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/LinksTests/testAnAddressStartsTheAppAtItsPlace", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "address-wins",

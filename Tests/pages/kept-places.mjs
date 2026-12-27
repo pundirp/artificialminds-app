@@ -2,6 +2,7 @@
 //   The same page: it comes back where the block at the kept path says and nowhere else, at the size of the letters it was
 //     left in and at the largest. MAIN below is how the app did that until 24 December 2026, before the search for the words
 //     on a changed page was made better. That change must never show on a page that stayed as it was.
+//     Three places more stand in each part of the appendix: it is closed when the reader comes back, and opens there.
 //   A page under another hash, so without the path: it comes back less than a screen from where it was left.
 //   A place of an earlier build, which names no part of the page, in the Law and in A Likely Story, on a phone and a small
 //     iPad, when the update has reworded the very words the reader was at: less than two screens away, and less than one
@@ -12,7 +13,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { launch, open, setText, site } from './lib/harness.mjs';
+import { launch, open, openPart, setText, site } from './lib/harness.mjs';
 
 const window_ = { name: 'iPhone SE', width: 375, height: 667, top: 64, bottom: 16 }, PLACES = 24;
 
@@ -108,6 +109,28 @@ export async function leave(o) {
   return places;
 }
 
+// The same in the appendix: each part opened by its row and read at three places.
+async function leaveParts(o) {
+  const places = [];
+  for (let k = 0, n = await openPart(o, -1); k < n; k++) {
+    await openPart(o, k);
+    for (const share of [.15, .5, .85]) places.push(await o.page.evaluate(async ([k, share, line]) => {
+      const p = APX2M.parts[k], from = p.row.getBoundingClientRect().bottom + scrollY, to = Math.max(...p.blocks.map((b) => b.getBoundingClientRect().bottom)) + scrollY;
+      window.__am.length = 0;
+      dispatchEvent(new Event('touchstart'));
+      scrollTo({ top: Math.round(from + (to - from) * share) - line, behavior: 'instant' });
+      for (let t = 0; t < 60; t++) {
+        await new Promise((f) => setTimeout(f, 50));
+        const sent = window.__am.filter((m) => m.type === 'place').pop();
+        if (sent) return { ...sent, y: scrollY, part: p.row.id };
+      }
+      return null;
+    }, [k, share, window_.top + 16]));
+    await openPart(o, -1);
+  }
+  return places;
+}
+
 export const comeBack = (o, p, same) => o.page.evaluate(({ m, p, MAIN }) => {
   window.__amReceive(m);
   const y = scrollY;
@@ -122,16 +145,19 @@ export async function run({ root, only, browser: given }) {
   const browser = given || await launch();
   let looked = 0, old = 0;
   async function one(target) {
-    const left = await openPage(browser, s, target), sent = await leave(left), places = sent.filter((p) => p && p !== 'short');
+    const left = await openPage(browser, s, target), sent = [...await leave(left), ...await leaveParts(left)], places = sent.filter((p) => p && p !== 'short');
     await left.close();
     const back = await openPage(browser, s, target);
     const wrong = (p, what) => faults.push(`FAIL kept-places ${target.id} left at ${Math.round(p.y)} '${p.quote.slice(0, 24)}': ${what}`);
     const lost = sent.filter((p) => !p).length;
-    if (lost) faults.push(`FAIL kept-places ${target.id}: ${lost} of ${PLACES} places were not kept`);
+    if (lost) faults.push(`FAIL kept-places ${target.id}: ${lost} of ${sent.length} places were not kept`);
+    for (const p of places) if (p.part && !p.inBack) wrong(p, `a place in ${p.part} counts as one of the essay's own text`);
     for (const factor of [1, 1.35]) {
       if (factor > 1) await setText(back, { ...target, kind: 'page' }, factor);
       for (const p of places) {
-        const same = await comeBack(back, p, true);
+        await openPart(back, -1);
+        const same = await comeBack(back, p, true), open = await back.page.evaluate(() => document.querySelector('.apx2-open')?.id);
+        if (open !== p.part) wrong(p, `at size ${factor} ${open || 'no part of the appendix'} stands open, and it was ${p.part || 'none'}`);
         looked++;
         if (same.main === null) wrong(p, `at size ${factor} the kept path leads nowhere on the same page`);
         else if (Math.abs(same.y - same.main) > 1) wrong(p, `at size ${factor} the same page comes back at ${Math.round(same.y)} and not at ${Math.round(same.main)}`);

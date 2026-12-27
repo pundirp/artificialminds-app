@@ -80,12 +80,12 @@ jobs:
           path: artifacts/test-results
 
   pages:
-    name: ${{ matrix.row == 'kept-places' && 'Kept places' || matrix.row == 'card-drawings' && 'Card drawings' || 'Article layout' }}
+    name: ${{ matrix.row == 'kept-places' && 'Kept places' || matrix.row == 'card-drawings' && 'Card drawings' || matrix.row == 'appendix' && 'Appendix' || 'Article layout' }}
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
-        row: [layout-widths, kept-places, card-drawings]
+        row: [layout-widths, kept-places, card-drawings, appendix]
     timeout-minutes: 18             # up to 11 for the install; the tests themselves have 7
     steps:
       - uses: actions/checkout@v7

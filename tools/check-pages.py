@@ -162,7 +162,7 @@ PATCH_HOOKS = [
     ("patch5 .modal-dialog", ".modal .modal-dialog", "the pop-up's height", "Contract/reader.css"),
     ("patch6 header.chapter[id]", "header.chapter[id]", "page 3's chapters, whose header stands before the text", "Contract/reader.js chapterAfter"),
     ("end nav.cr", "nav.cr", "the site's Continue reading, shown as the site has it; the article's end", "Contract/reader.css"),
-    ("end appendix parts", "[data-apx2-part]", "the mark that lets the site fold its appendix; taken off, so it stays open", "Contract/reader.js"),
+    ("end appendix parts", "[data-apx2-part]", "the parts of the appendix that the site folds; a landing in one goes by its row", "Contract/reader.js"),
     ("clip .clip-box", ".clip-box", "page 5's full-size view below the app's bar", "Contract/reader.css"),
     ("clip .clip-close", ".clip-close", "same, its Close button", "Contract/reader.css"),
 ]

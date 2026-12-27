@@ -29,6 +29,11 @@
       "says": "So do the five experiments, and their pages reach the screen's foot.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testExperimentsHoldInTheApp", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "appendix-folds",
+      "says": "The appendix stands closed under the essay, and a part opens and closes in place.",
+      "tests": [
+        {"level": "quick", "kind": "page", "test": "Tests/pages/appendix.mjs"},
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testTheAppendixStandsClosedAndAPartOpensInPlace", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "timeline-drawings",
       "says": "The timeline of A Likely Story has its drawings.",
       "tests": [

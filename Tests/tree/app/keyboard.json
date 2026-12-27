@@ -1,7 +1,7 @@
 { "product": "app", "area": "Keyboard", "order": 18,
   "behaviours": [
     { "id": "escape-closes",
-      "says": "Escape closes every screen, and the arrow keys change the picture.",
+      "says": "Escape closes every screen, one at a time: a panel first, then an open part of an appendix, then the essay. The arrow keys change the picture.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/KeyboardTests/testEscapeClosesEveryScreen", "places": ["iPad Pro 13-inch"]} ] },
     { "id": "no-keyboard-without-a-field",

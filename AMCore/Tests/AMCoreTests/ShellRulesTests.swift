@@ -164,6 +164,26 @@ final class ContinueReadingRuleTests: XCTestCase {
         XCTAssertEqual(book.continueReading(router: router)?.place.progress, 0.3)
     }
 
+    /// Contents, Sources, from the last chapter: the page says that the text's end was not read, however near the sources lie.
+    func testALookAtTheSourcesFromTheLastChapterDoesNotFinish() {
+        book.opened(essay("4"), at: at(0))
+        scroll("4", to: 0.92, at: 30, atEnd: false); scroll("4", to: 0.97, at: 40, inBack: true, atEnd: false)
+        book.closed(at: at(50))
+        XCTAssertEqual(strip, "4")
+        XCTAssertEqual(book.place(for: essay("4").url)?.progress, 0.92)
+    }
+
+    /// Opened from a list, and the sources looked at by Contents before a line was read.
+    func testAnEssayWithOnlyALookAtItsSourcesOpensAtItsStart() {
+        book.opened(essay("4"), at: at(0)); scroll("4", to: 0.97, at: 5, inBack: true, atEnd: false)
+        book.closed(covered: true, at: at(30))
+        XCTAssertEqual(book.place(for: essay("4").url)?.progress, 0.97, "under the page that a source links to it stays where it was")
+        book = PlaceBook()
+        book.opened(essay("4"), at: at(0)); scroll("4", to: 0.97, at: 5, inBack: true, atEnd: false)
+        book.closed(at: at(30))
+        XCTAssertNil(book.place(for: essay("4").url))
+    }
+
     func testAShortLastVisitCanFinish() {
         read("3", to: 0.72, start: 0, seconds: 60)
         book.opened(essay("3"), at: at(100))

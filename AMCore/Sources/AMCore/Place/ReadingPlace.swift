@@ -217,7 +217,8 @@ public struct PlaceBook: Codable, Sendable, Equatable {
     private struct Closing: Sendable, Equatable { var url: String; var at: Date; var putBack: Bool }
 
     /// A place is finished when the reader has passed this share of the page. A page that says where its text ends
-    /// (`ReadingPlace.atEnd`) is finished there, which is well before this share when an appendix stands open under it.
+    /// (`ReadingPlace.atEnd`) is finished there, before this share: the closed list of its appendix and Continue reading come after it. An open part
+    /// of the appendix does not count in a place's share (reader.js `share`).
     public static let finished = 0.97
     /// An essay open this many seconds in one visit has been read, not glanced at.
     public static let meaningfulSeconds = 20.0
@@ -261,7 +262,7 @@ public struct PlaceBook: Codable, Sendable, Equatable {
             places[v.url] = nil
             if read?[v.url] == nil { openedURL = v.url }
             putBack = true
-        } else if atLine, places[v.url]?.inBack == true {
+        } else if atLine || !covered, places[v.url]?.inBack == true {
             // The one place of this essay is a line in its sources or appendix: a search result looked at before the
             // essay was ever opened. Chosen from the Menu later, the essay opened at source 68 of 123, with no title
             // (second walk, 1). It has no place, and opens at its start.
@@ -319,7 +320,9 @@ public struct PlaceBook: Codable, Sendable, Equatable {
     private mutating func note(_ place: ReadingPlace) {
         guard var v = visit else { return }
         if place.inBack {
-            if let from = v.inText ?? v.before?.progress, place.progress >= from, place.progress - from < 0.1 {
+            // A page that says where its text ends has said so on the way down. What it calls the back then can be a look:
+            // Sources by Contents from the last chapter lay within a tenth of the page, and finished the essay.
+            if place.atEnd == nil, let from = v.inText ?? v.before?.progress, place.progress >= from, place.progress - from < 0.1 {
                 v.finished = true
                 v.end = v.end ?? from
             }

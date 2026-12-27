@@ -3,6 +3,22 @@
 One line for each decision: date | who asked | behaviour | COVERED, EXTEND, NEW, OUT or WAITING | why.
 A change of the gate has the word "gate". A higher budget has "budget" and "owner approved". A mark on a red test has "mark".
 
+2026-12-27 | the tester | appendix-folds | EXTEND | the steward: a search result whose words are gone lands at its part and is a look too. The screen test brings the bar back before it notes the line, since that pull moves the page
+2026-12-27 | the tester | finished-essay-gives-way, search-look-leaves-no-place | EXTEND | the steward: two unit tests. A look at the sources from the last chapter finishes nothing, and an essay with only such a look opens at its start
+2026-12-27 | the tester | appendix-folds | EXTEND | the steward: the page check expected the fault. After Contents, Sources and the X it wanted the essay's end as the place, and it did not ask how wide a row is. Now a look moves no place and finishes nothing, the rows stand on the text's column at each width and after a turn, and the slim bar's words are clear of a small window's buttons. The screen test opens an essay on an iPad on its side too
+2026-12-27 | the tester | finished-essay-gives-way | EXTEND | the steward: a look at the sources by Contents, closed with the X, before the essay is left: Home still offers it, and it opens at its line
+2026-12-27 | the tester | pages-fit-every-window | EXTEND | the steward: the rows of an appendix are as wide as Continue reading under them, at six widths
+2026-12-27 | the tester | arrow-back-in-a-small-window | EXTEND | the steward: the slim bar over a part of an appendix, with the app's bar away
+2026-12-27 | Duet's walk 8 | escape-closes | EXTEND | the steward: one Escape closes the panel alone, over a tab, a picture, an essay with an open part and two experiments. The test never opened a panel over a page
+2026-12-27 | the website | pages-fit-every-window | EXTEND | the cure for Where the Light Begins is on the site and in the bundle (79bde42), so its row UNSTEADY goes and the page is measured under Reduce Motion again, as all others are
+2026-12-27 | the owner | appendix-folds | NEW | the steward: the appendix is folded as on the website, which takes back his decision of 22 December. One page check in WebKit over the nine essays, with every way into a part, and one screen test in the full run
+2026-12-27 | the owner | contents-card-and-parts | EXTEND | the steward: a row of the appendix opens its part, is marked while it is open, and the last chapter is marked once it is closed
+2026-12-27 | the owner | finished-essay-gives-way | EXTEND | the steward: the essay is finished with a part of its appendix open. The test looked for the first part's heading, which is a row now
+2026-12-27 | the owner | search-finds-open, address-starts-the-app | EXTEND | the steward: a sentence in a closed part, and the address of one, open the part and land there
+2026-12-27 | the owner | escape-closes | EXTEND | the steward: Escape closes an open part and leaves the essay, with the app's keys and with the page's
+2026-12-27 | the owner | changed-page-keeps-place | EXTEND | the steward: three places more in each part, which is closed when the reader comes back. The count of old places may be 80 to 149, it was 80 to 99: the pages are shorter, so 24 steps down them meet other blocks
+2026-12-27 | the owner | pages-fit-every-window, essays-hold-in-the-app, other-pages-hold-in-the-app | EXTEND | the steward: every part is opened and measured at each size. The website's rows and its slim bar left the list of bars that must not show, since they are the app's design now. The wait for a page's measure is 40 seconds, it was 25
+2026-12-27 | the owner | arrow-back-in-a-small-window | WAITING | no test made the window smaller. The window's buttons lay on the arrow, and arrow-back fills the screen
 2026-12-27 | the steward | site-outcomes | EXTEND | the timer went: the first publish started the run by itself and it was green (website 79bde421). The row of the cards on a turned iPad went with its fault
 2026-12-27 | the review of the guides | pipeline-rules | EXTEND | the steward: a new rule, documents: every file, check and planted fault that AGENTS.md, Tests/README.md, STEWARD.md and Tests/site/README.md name is still there, and CLAUDE.md only leads to AGENTS.md. No check read the guides before
 2026-12-27 | the owner | site-outcomes | EXTEND | each publish starts the website's run. The hourly timer was started by GitHub three times in 14 hours

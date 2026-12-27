@@ -191,6 +191,7 @@ private struct SharePanelView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .ignoresSafeArea()
         }
+        .closesOnEscape(close)
         .accessibilityAction(.escape) { close() }
     }
 

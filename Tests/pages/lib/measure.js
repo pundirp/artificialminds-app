@@ -1,4 +1,5 @@
 // Runs inside the page. Returns { faults: [{kind, where, words, by, box}], labels: [[words, size]], texts }.
+// The whole page, or the elements in window.__measureOnly alone (an open part of the appendix).
 // Kinds:
 //   SIDEWAYS  the document is wider than its window, whether or not the reader clips it
 //   OFFSCREEN words past the window's side, with no box a finger could scroll
@@ -8,6 +9,7 @@
 //   BROKEN    a word broken in its middle inside a figure, a table or a button
 //   SPILL     words that run out of the side of their button
 (() => {
+  const roots = window.__measureOnly || [document.body];
   const W = document.documentElement.clientWidth, faults = [], texts = [], range = document.createRange(), css = new Map();
   const style = (e) => { let s = css.get(e); if (!s) css.set(e, s = getComputedStyle(e)); return s; };
   const add = (kind, e, words, by, r) => faults.push({ kind, where: name(e), words: words.replace(/\s+/g, ' ').trim().slice(0, 60), by: Math.round(by * 10) / 10, box: [r.left, r.top + scrollY, r.right - r.left, r.bottom - r.top].map(Math.round) });
@@ -90,8 +92,8 @@
   }
   lift.remove();
 
-  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  for (let n; (n = walk.nextNode());) {
+  const words = roots.flatMap((root) => { const all = [], walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); for (let n; (n = walk.nextNode());) all.push(n); return all; });
+  for (const n of words) {
     const e = n.parentElement;
     if (!n.data.trim() || !e || out(e)) continue;
     range.selectNodeContents(n);
@@ -138,7 +140,8 @@
     add('OVER', x.e, x.t.trim().slice(0, 28) + ' / ' + y.t.trim().slice(0, 28), wide, { left: Math.min(x.l, y.l), right: Math.max(x.r, y.r), top: x.a, bottom: Math.max(x.b, y.b) });
   }
 
-  for (const e of document.querySelectorAll('button, summary, input, textarea, table, [role=slider], figure, figcaption, figure svg, h1, .panel, .stage, .choices, .xc')) {
+  const boxes = 'button, summary, input, textarea, table, [role=slider], figure, figcaption, figure svg, h1, .panel, .stage, .choices, .xc';
+  for (const e of roots.flatMap((root) => [root, ...root.querySelectorAll(boxes)]).filter((x) => x.matches(boxes))) {
     if (out(e) || cutters(e.parentElement).list.some((c) => /auto|scroll/.test(c.x))) continue;
     const r = e.getBoundingClientRect();
     if (r.width && r.height && (r.right > W + 2 || r.left < -2)) add('BOX', e, e.textContent || e.tagName, Math.max(r.right - W, -r.left), r);
@@ -147,6 +150,6 @@
     const e = t.svg ? null : t.e.closest('button'), r = e && e.getBoundingClientRect(), by = e ? Math.max(t.r - r.right, r.left - t.l) : 0;
     if (by > 2) add('SPILL', e, t.t, by, r);
   }
-  const labels = [...document.querySelectorAll('svg text')].map((t) => [t.textContent.trim().slice(0, 40), out(t) ? 0 : parseFloat(getComputedStyle(t).fontSize), name(t)]);
+  const labels = roots.flatMap((root) => [...root.querySelectorAll('svg text')]).map((t) => [t.textContent.trim().slice(0, 40), out(t) ? 0 : parseFloat(getComputedStyle(t).fontSize), name(t)]);
   return { faults, labels, texts: texts.length };
 })()

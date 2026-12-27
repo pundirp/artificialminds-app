@@ -54,13 +54,15 @@ final class LinksTests: FingerCase {
     private static let chapter = site + Essay.talkingMachine.path + "#ch2"
     private var heading: XCUIElement { app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS 'How does it learn'")).firstMatch }
 
-    /// An address from a message starts the app at its chapter, one of a picture (the widget's) at that picture, and the site's own address at Home:
+    /// An address from a message starts the app at its chapter, one of a part of an appendix in that part, open, one of a picture (the widget's) at that picture, and the site's own address at Home:
     /// an essay that was left open does not come back then, nor after the next quit.
     func testAnAddressStartsTheAppAtItsPlace() {
         launch(at: Self.chapter)
         appears(heading, "the chapter of the address", within: 30)
         settledLook(pagePart)
         XCTAssertTrue(atRest(heading).minY > window.minY && heading.frame.minY < window.minY + window.height * 0.6, "the chapter stands in the screen's upper part, at \(heading.frame.minY)")
+        launch(at: Self.site + Essay.law.path + "#appx-b")
+        until("the sources stand open at the address of that part", within: 30) { pageWordsInSight().contains { $0.label.contains("Laws, bills and official") } }
         launch(at: Self.site + "stillpoint/collection.html#nearer-now")
         appears(any("viewer-title"), "the picture of the address", within: 30)
         XCTAssertEqual(pictureName, "Nearer Now")

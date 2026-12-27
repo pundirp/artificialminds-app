@@ -191,17 +191,18 @@
       s[0].setAttribute('data-am-fit', '');
     });
   }
-  function holdFigures() {
-    held.forEach(function (h) {
+  function holdFigures(mine) {
+    held = held.filter(function (h) {
+      if (mine && !mine(h[0])) return true;
       h[1].reverse().forEach(function (was) {
         if (was[1]) h[0].style.setProperty(was[0], was[1], was[2]); else h[0].style.removeProperty(was[0]);
       });
+      return false;
     });
-    held = [];
     if (curFactor <= 1.001) return;
     var tight = [], figs = document.querySelectorAll('figure, table');
     for (var j = 0; j < figs.length; j++) {
-      if (figs[j].parentElement.closest('figure, table') || !figs[j].getClientRects().length) continue;
+      if (figs[j].parentElement.closest('figure, table') || !figs[j].getClientRects().length || (mine && !mine(figs[j]))) continue;
       if (crowded(figs[j])) tight.push(figs[j]);
     }
     if (tight.length) heldRem();
@@ -219,6 +220,8 @@
     function walk(rules) {
       for (var i = 0; i < rules.length; i++) {
         var r = rules[i];
+        /* the appendix's slim bar stands on the text column by its own rule */
+        if (r.media && r.cssRules[0] && /^\.apx2-bar/.test(r.cssRules[0].selectorText || '')) continue;
         if (r.media && /\b100[01](\.\d+)?px/.test(r.media.mediaText)) {
           r.media.mediaText = r.media.mediaText.replace(/\b1000(\.\d+)?px/g, '20000px').replace(/\b1001px/g, '20001px');
         }
@@ -232,13 +235,15 @@
   /* At a larger text size a figure or panel can grow past the screen's edge (sweep D-F07). Each such box, the
      outermost one that sticks out, keeps its size and scrolls sideways inside itself; nothing is cut or scaled. */
   var curFactor = 1;
-  function fitWide() {
+  /* `mine`: which elements to look at, for a part of the appendix that has just opened. Else the whole page. */
+  function fitWide(mine) {
+    if (typeof mine !== 'function') mine = null;      /* a frame's or an event's callback */
     var W = document.documentElement.clientWidth;
     var all = document.querySelectorAll('.am-wide');
-    for (var i = 0; i < all.length; i++) all[i].classList.remove('am-wide', 'am-wide-in');
+    for (var i = 0; i < all.length; i++) if (!mine || mine(all[i])) all[i].classList.remove('am-wide', 'am-wide-in');
     /* Only for a text set larger than the page's own: at its own size the page's layout is the site's, and a picture
        that bleeds past its frame does so on purpose (sweep D2-05: 6a's manor was cut; D2-14, 5's torn edge). */
-    holdFigures();
+    holdFigures(mine);
     fitLabels();
     if (curFactor <= 1.001) return;
     var list = document.body.querySelectorAll('*');
@@ -246,7 +251,7 @@
       var el = list[j];
       // A drawing's paths and labels are never independent scrolling boxes.
       // Skip them before measuring, especially in long illustrated essays.
-      if (el.ownerSVGElement) continue;
+      if (el.ownerSVGElement || (mine && !mine(el))) continue;
       var r = el.getBoundingClientRect();
       if (!r.width || (r.right <= W + 1 && r.left >= -1)) continue;
       /* a box that bleeds only to the left does so by design; anything past the right edge scrolls inside its box, so
@@ -391,10 +396,17 @@
      S4-webkit-02). The site's own handler runs before this one and does not mark the key as used, so whether a pop-up
      was open is taken when the key goes down, before any handler of the page. */
   var escForPopup = false;
-  addEventListener('keydown', function (e) { escForPopup = e.key === 'Escape' && !!openDialog(); }, true);
+  /* One press can come to the page itself and by the app's own key command: what it has closed once is enough. */
+  var escUsed = 0, partWas = false, asked = false;
+  addEventListener('keydown', function (e) {
+    escForPopup = e.key === 'Escape' && !!openDialog();
+    partWas = !!document.querySelector('.apx2-row.apx2-open');
+  }, true);
   addEventListener('keydown', function (e) {
     var back = e.key === 'Escape' || (e.key === '[' && e.metaKey && !e.altKey && !e.ctrlKey);
-    if (!back || e.defaultPrevented || (e.key === 'Escape' && escForPopup)) return;
+    /* The site closes the open part of the appendix with this key and marks it as used. */
+    if (e.key === 'Escape' && e.defaultPrevented) { escUsed = Date.now(); if (partWas) readerTurnedAPart(); }
+    if (!back || asked || e.defaultPrevented || (e.key === 'Escape' && (escForPopup || Date.now() - escUsed < 400))) return;
     var t = e.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || ''))) return;
     post('key', { key: 'escape' });
@@ -430,10 +442,11 @@
   var placeBlocks = BLOCKS + ', article.shelf-card';
   /* Words folded away in a closed box have a height all the same: WebKit lays them out without drawing them. The
      last screen of the Canon then took a row of its closed ranking table as the place, and coming back to that row
-     opened the table (second walk, 7). */
+     opened the table (second walk, 7). The closed box that holds the words, or null. */
   function folded(el) {
+    if (el.closest('.apx2-off, .apx2-gone')) return partRow(el);        /* a part of the appendix: its row */
     var d = el.closest('details:not([open])');
-    return !!d && !el.closest('summary');
+    return d && !el.closest('summary') ? d : null;
   }
   /* The site's Continue reading and its last line are not the article: with the reading line among them, the place is
      the end of the article's own last block. */
@@ -514,7 +527,7 @@
     if (!el && section && root.contains(section)) el = blockAt(readingLine, section);
     if (!el) el = blockAt(readingLine);
     return el ? { el: el, fraction: fractionAt(el.getBoundingClientRect()), anchor: anchorAt(el), y: scrollY,
-      max: Math.max(1, document.documentElement.scrollHeight - innerHeight) } : null;
+      progress: share() } : null;
   }
   /* The Canon closes back to the exact shelf offset unless the title moved
      during detail. After a reflow keep its old screen position where possible,
@@ -685,7 +698,6 @@
     placeEl = el;
     if (!el) return null;
     var h = chapter || headingAbove(el);
-    var max = sample ? sample.max : Math.max(1, document.documentElement.scrollHeight - innerHeight);
     /* with a sample, both fractions are of the layout it was taken in: a turn can come before this */
     var anchor = sample && sample.el === el ? sample.anchor : anchorAt(el);
     if (!saysWhere(anchor)) anchor = null;
@@ -694,7 +706,7 @@
       key: placeKey(el.textContent), path: pathOf(el), quote: quote(el.textContent),
       headingId: h ? (chapterIDs.get(h) || h.id) : null,
       fraction: sample ? sample.fraction : fractionAt(el.getBoundingClientRect()),
-      progress: Math.min(1, Math.max(0, (sample ? sample.y : scrollY) / max)), inBack: inBack(el), atEnd: atEnd()
+      progress: sample ? sample.progress : share(), inBack: stillLooking() || inBack(el), atEnd: !looking && atEnd()
     };
     if (canonChips) {
       var active = canonChips.find(function (c) { return c.getAttribute('aria-pressed') === 'true'; });
@@ -723,13 +735,15 @@
     }
     return null;
   }
-  function scrollToEl(el, fraction) {
+  function landOn(el) { scrollToEl(el, 0, true); }
+  function scrollToEl(el, fraction, jump) {
     reveal(el);
+    el = landing(el);
     jumpUntil = Date.now() + 700;   /* a jump is not the reader scrolling: the bars stay (tester B-04) */
     var r = el.getBoundingClientRect();
     /* instant, even on pages that set scroll-behavior: smooth (4, 5, 8): a smooth jump outlived the 700 ms and hid
        the bars, and a restore after a turn was dropped (sweep D2-08, D2-09) */
-    scrollTo({ top: Math.max(0, scrollY + r.top + (fraction || 0) * r.height - readingLine), behavior: 'instant' });
+    scrollTo({ top: Math.max(0, scrollY + r.top + (fraction || 0) * r.height - readingLine - (jump ? slimBar(el) : 0)), behavior: 'instant' });
   }
   function headingID(el) { var h = headingAbove(el); return h ? (chapterIDs.get(h) || h.id) : null; }
   function rendered(el) { return !!el && el.getClientRects().length > 0; }
@@ -751,12 +765,12 @@
      the page, the same words outside it are other words: the kept ones were changed. */
   function findPlace(s, test) {
     var list = article().querySelectorAll(placeBlocks), part = s.anchor ? document.getElementById(s.anchor) : null;
-    var chapter = !part && !!s.heading && rendered(document.getElementById(s.heading) || headingBySlug(s.heading));
-    var goal = s.progress * Math.max(1, document.documentElement.scrollHeight - innerHeight), best = null, most = -1, least = 0;
+    var chapter = !part && !!s.heading && rendered(landing(document.getElementById(s.heading) || headingBySlug(s.heading)));
+    var goal = s.progress * closedEnd(), best = null, most = -1, least = 0;
     for (var i = 0; i < list.length; i++) {
       var b = list[i];
       if (!test(b) || past(b)) continue;
-      var shut = folded(b), at = shut ? b.closest('details:not([open])') : b;
+      var shut = folded(b), at = shut || b;
       if (!rendered(at)) continue;
       var rank = (part && part.contains(b) ? 8 : 0) + (s.heading && headingID(at) === s.heading ? 4 : 0);
       if (part ? !part.contains(b) : !rank && chapter) continue;
@@ -768,10 +782,11 @@
          with "Tennessee" reworded, the row of the closed list was opened, seven thousand points down. So short words
          count in sight, as deep in the page as they were and within two screens of there. A whole line of words may have
          moved any way inside its chapter, and two screens outside it. If nothing is left, the heading and how far down
-         the reader was say more. */
+         the reader was say more. A part of the appendix is no such box: it stands under
+         its own heading, and every place in it was kept as being as far down as its row. */
       if (!part && s.progress !== undefined) {
-        var near = off <= 2 * innerHeight, short = (s.quote || quote(b.textContent)).length < 40;
-        if (short ? shut || !level || !near : !near && (headingID(at) || undefined) !== s.heading) continue;
+        var inPart = rank && partRow(b), near = inPart || off <= 2 * innerHeight, short = (s.quote || quote(b.textContent)).length < 40;
+        if (short ? (shut && !inPart) || !level || !near : !near && (headingID(at) || undefined) !== s.heading) continue;
       }
       rank += (!shut && seen(b) ? 2 : 0) + (s.depth && level ? 1 : 0);
       if (rank > most || (rank === most && off < least)) { best = b; most = rank; least = off; }
@@ -780,11 +795,11 @@
   }
   function scrollToShare(progress) {
     jumpUntil = Date.now() + 700;
-    scrollTo({ top: progress * Math.max(0, document.documentElement.scrollHeight - innerHeight), behavior: 'instant' });
+    scrollTo({ top: progress * closedEnd(), behavior: 'instant' });
   }
   /* A kept place whose words are gone: as far down the page as the reader was, if that is still under the heading. */
   function underHeading(el, progress) {
-    var y = progress * Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    var y = progress * closedEnd();
     var line = y - scrollY + readingLine, top = el.getBoundingClientRect().top;
     if (line <= top) return false;
     /* The headings of its own kind: a chapter ends at the next chapter, not at its own next heading. */
@@ -802,17 +817,17 @@
       if (s.kind === 'path') { el = byPath(s.path); }
       else if (s.kind === 'key') { el = findPlace(s, function (b) { return placeKey(b.textContent) === s.key; }); }
       else if (s.kind === 'quote') { el = findPlace(s, function (b) { return quote(b.textContent).indexOf(s.quote) === 0; }); }
-      else if (s.kind === 'anchor') { el = document.getElementById(s.id); if (!rendered(el)) el = null; }
+      else if (s.kind === 'anchor') { el = document.getElementById(s.id); if (!el || !rendered(folded(el) || el)) el = null; }
       else if (s.kind === 'heading') {
         el = document.getElementById(s.id) || headingBySlug(s.id);
         if (el && s.progress !== undefined) {
-          if (!rendered(el)) el = null;
+          if (!rendered(el = landing(el))) el = null;
           else if (underHeading(el, s.progress)) { scrollToShare(s.progress); return { kind: 'progress' }; }
         }
       }
       else if (s.kind === 'progress') { scrollToShare(s.progress); return { kind: 'progress' }; }
       else if (s.kind === 'top') { scrollTo({ top: 0, behavior: 'instant' }); return { kind: 'top' }; }
-      if (el) { scrollToEl(el, s.fraction); return { kind: s.kind, el: el }; }
+      if (el) { scrollToEl(el, s.fraction, s.fraction === undefined); look(el); return { kind: s.kind, el: landing(el) }; }
     }
     return null;
   }
@@ -828,13 +843,14 @@
         addEventListener('wheel', off, { once: true, passive: true });
       }, 1500);
     } else setTimeout(off, 1600);
-    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+    if (el.tabIndex < 0 && !el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
     try { el.focus({ preventScroll: true }); } catch (e) {}
   }
-  /* A block the reader can see: it has a box and is not set invisible. One inside a closed <details> counts, because
-     find opens it. A hidden copy of the words (2b's map keeps one for the state it shows) or an answer the page
+  /* A block the reader can see: it has a box and is not set invisible. One inside a closed <details>, or in a closed part of
+     the appendix, counts, because find opens it. A hidden copy of the words (2b's map keeps one for the state it shows) or an answer the page
      shows only after a press (4's quiz) is passed over (step 6, S6-webkit-01). */
   function seen(b) {
+    if (b.closest('.apx2-off')) return getComputedStyle(b).visibility !== 'hidden';
     if (b.getClientRects().length) return getComputedStyle(b).visibility !== 'hidden';
     var d = b.parentElement && b.parentElement.closest('details');
     return !!(d && !d.open && seen(d));
@@ -904,7 +920,7 @@
   function holdLanding(el) {
     holdT.forEach(clearTimeout); holdT = [];
     movedSinceGoto = false;
-    var again = function () { if (!movedSinceGoto && el.isConnected) scrollToEl(el, 0); };
+    var again = function () { if (!movedSinceGoto && el.isConnected) landOn(el); };
     [150, 400, 800, 1500, 2500, 4000, 6000].forEach(function (ms) { holdT.push(setTimeout(again, ms)); });
     if (document.readyState !== 'complete') addEventListener('load', function () { requestAnimationFrame(again); }, { once: true });
   }
@@ -939,10 +955,10 @@
       var root = scope || article();
       el = innermost(root, byPhrase) || (byStart ? innermost(root, byStart) : null) || (byAll ? innermost(root, byAll) : null);
     }
-    if (!el && scope) { scrollToEl(document.getElementById(within) || scope, 0); return false; }
+    var named = document.getElementById(within) || scope;
+    if (!el && (scope || partRow(named))) { landOn(named); look(named); return false; }
     if (el) {
-      var d = el.closest('details');
-      if (d && !d.open) d.open = true;
+      reveal(el);
       /* A block holding the line only because the line's words run across several of its parts (2a's experiment
          cards, 7's columns) is not marked whole: the part where the line starts is marked if it is small, else nothing
          is, and the page lands where the line starts (sweep D4, N4-03). */
@@ -954,34 +970,150 @@
           if (norm(list[i]).indexOf(head) >= 0 && (!part || part.contains(list[i])) && seen(list[i])) part = list[i];
         }
         mark = part && !big(part) ? part : null;
-        scrollToEl(part || el, 0);
+        landOn(part || el);
         holdLanding(part || el);
       } else {
-        scrollToEl(el, 0);
+        landOn(el);
         holdLanding(el);
       }
+      look(el);
       if (mark) tint(mark, true);
     }
     return !!el;
   }
 
 
-  /* The site folds its appendix into rows since 22 December 2026. In the app it stays open, with no fold and no button
-     (the owner). The site's script folds the headings that carry this mark, and does nothing on a page without one, so
-     the mark comes off as the page is parsed, before that script at the page's end runs. */
-  var UNFOLD = 'data-apx2-part';
-  function unfold() {
-    Array.prototype.forEach.call(document.querySelectorAll('[' + UNFOLD + ']'), function (h) { h.removeAttribute(UNFOLD); });
+  /* The site folds its appendix (22 December 2026): each part stands behind a row, and one part is open at a time. The
+     page's own script does it, in the app too (the owner, 27 December 2026), and this script goes by what that one
+     leaves on the page: the row `#apx2-<key>` in the place of each heading that has `data-apx2-part`, the mark
+     `apx2-off` on what is folded away, and the frame `.apx2-box` round the open part.
+     The row of the part a block belongs to: the block is in it, is its heading, or is a box round that heading alone. */
+  function partRow(el) {
+    if (!el || !document.querySelector('.apx2-row')) return null;
+    var row = el.closest('.apx2-row');
+    if (row) return row;
+    var PART = '[data-apx2-part]', MARKS = PART + ', [data-apx2-head], [data-apx2-end]', head = null;
+    var after = function (a, b) { return !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING); };
+    var marks = el.matches(MARKS) ? [el] : el.querySelectorAll(MARKS);
+    if (marks.length) head = marks.length === 1 && marks[0].matches(PART) ? marks[0] : null;
+    else {
+      var heads = document.querySelectorAll(PART), end = document.querySelector('[data-apx2-end]');
+      for (var i = 0; i < heads.length && after(heads[i], el); i++) head = heads[i];
+      if (end && (end.contains(el) || after(end, el))) head = null;
+    }
+    return head ? document.getElementById('apx2-' + head.getAttribute('data-apx2-part')) : null;
   }
+  /* The site's script measures the page as it makes the rows: the grid column of each heading, and the gap over it. So the
+     one column of the app stands before it runs. Set later, on a page wider than 1000 points the rows stayed in the side
+     column that was gone, squeezed at the right. The change is seen before the script at the page's end. */
   if (document.readyState === 'loading' && typeof MutationObserver === 'function') {
-    var unfolder = new MutationObserver(unfold);
-    unfolder.observe(document, { childList: true, subtree: true });
-    document.addEventListener('DOMContentLoaded', function () { unfolder.disconnect(); });
+    var early = new MutationObserver(function () {
+      if (!document.querySelector('[data-apx2-part]')) return;
+      early.disconnect();
+      try { oneColumn(); } catch (e) {}
+    });
+    early.observe(document, { childList: true, subtree: true });
+    document.addEventListener('DOMContentLoaded', function () { early.disconnect(); });
+  }
+  function isOpen(row) { return row.classList.contains('apx2-open'); }
+  /* Where a landing on this element goes: for a part's heading, or the box round it, the part's row. The heading itself
+     is never drawn, open or closed. */
+  function landing(el) {
+    var row = partRow(el);
+    return row && (el.matches('[data-apx2-part]') || el.querySelector('[data-apx2-part]')) ? row : el;
+  }
+  /* The site opens a part without its movement when the browser's own search has found words in it. That is the word it
+     listens for, and the rows stand still for the landing that follows. */
+  function openPart(el) {
+    var row = partRow(el);
+    if (row && !isOpen(row)) row.dispatchEvent(new Event('beforematch', { bubbles: true }));
+  }
+  /* The site's slim bar pins over an open part once its row has gone up. A landing inside a part leaves room for it. */
+  function slimBar(el) {
+    var bar = document.querySelector('.apx2-bar'), row = partRow(el);
+    if (!bar || !row || row.contains(el)) return 0;
+    var was = bar.hidden;
+    bar.hidden = false;
+    var high = bar.offsetHeight;
+    bar.hidden = was;
+    return high;
+  }
+  /* How far down the page, as if every part were closed: an open part makes the page longer, and the essay's own share of
+     it must not change by that (Home's Continue reading, and what counts as read to the end). */
+  function openLength() {
+    var row = document.querySelector('.apx2-row.apx2-open'), frame = row && document.querySelector('.apx2-box');
+    return frame && !frame.hidden ? Math.max(0, (parseFloat(frame.style.height) || 0) - row.offsetHeight) : 0;
+  }
+  function closedEnd() { return Math.max(1, document.documentElement.scrollHeight - innerHeight - openLength()); }
+  function share() {
+    var y = scrollY, more = openLength();
+    if (more) {
+      var top = y + document.querySelector('.apx2-row.apx2-open').getBoundingClientRect().top;
+      if (y > top) y = Math.max(top, y - more);
+    }
+    return Math.min(1, Math.max(0, y / closedEnd()));
+  }
+  /* A look: the reader was brought into the appendix by Contents, a search result, a link or an address, and did not read
+     the essay to its end. It lasts, also with the part closed again and the list under the eye, until the reader is back
+     in the essay, with its end off the screen. Till then no place is the essay's, and none counts as its end. */
+  var looking = false;
+  function look(el) { looking = !!partRow(el); }
+  function stillLooking() { return (looking = looking && atEnd()); }
+  /* A part opened or closed under the reader's finger (or VoiceOver's, which sends a click alone): nothing still on its
+     way may move the page, the move of the page by the site's script is no scroll of the reader's, and the place is
+     read anew, since the block it was kept by can be folded away now. */
+  function readerTurnedAPart(target) {
+    byUser(); movedSinceGoto = true;
+    pendingLine = null; clearTimeout(placeT); clearTimeout(keepT);
+    jumpUntil = Date.now() + 700;
+    requestAnimationFrame(function () {
+      if (target) { landOn(target); look(target); }
+      pendingLine = null; clearTimeout(placeT);
+      lastY = scrollY;
+      keep();
+      if (keptPlace) post('place', keptPlace);
+    });
+  }
+  /* The site draws its frame round the open part anew when the window's size changes, or the part's. */
+  function drawFrame() { dispatchEvent(new Event('resize')); }
+  /* A page that grew or shrank above the open part has moved the part away from its frame: a turn, when a drawing further
+     up takes its new height later than the window does. */
+  var frameT = 0;
+  function keepFrame() {
+    if (!document.querySelector('.apx2-row.apx2-open')) return;
+    clearTimeout(frameT);
+    frameT = setTimeout(function () {
+      var row = document.querySelector('.apx2-row.apx2-open'), frame = document.querySelector('.apx2-box');
+      if (row && frame && Math.abs(frame.getBoundingClientRect().top - row.getBoundingClientRect().top) > 1) drawFrame();
+    }, 400);
+  }
+  /* What a closed part holds is not measured. Once it is open, its tables and figures are fitted to the window as the
+     page's others were, and the site then draws its frame anew round them. The app is told, for the Escape key. */
+  function watchParts() {
+    var rows = document.querySelectorAll('.apx2-row');
+    if (!rows.length || typeof MutationObserver !== 'function') return;
+    var told = false;
+    function inPart(row) {
+      var next = rows[Array.prototype.indexOf.call(rows, row) + 1] || document.querySelector('[data-apx2-end]');
+      return function (el) {
+        return !!(row.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+          (!next || !!(next.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING) && !el.contains(next));
+      };
+    }
+    var turned = new MutationObserver(function () {
+      var open = document.querySelector('.apx2-row.apx2-open');
+      if (!!open !== told) { told = !!open; post('part', { open: told }); }
+      if (!open) return;
+      try { fitWide(inPart(open)); } catch (e) {}
+      if (curFactor > 1.001) setTimeout(drawFrame, 400);
+    });
+    for (var i = 0; i < rows.length; i++) turned.observe(rows[i], { attributes: true, attributeFilter: ['class'] });
   }
 
   /* ------------------------------------------------------------ from the app */
   var anchors = [], chapterIDs = new WeakMap();
   function reveal(el) {
+    openPart(el);
     for (var node = el; node; node = node.parentElement) {
       if (node.tagName === 'DETAILS') node.open = true;
     }
@@ -1011,26 +1143,37 @@
       chapterIDs.set(el, id);
       return el;
     }).filter(Boolean);
-    /* The back matter stays open, as on the website (the owner, 22 December). Its headings are still known here: a
-       place in it does not count as reading on, and Contents can mark it. */
+    /* The back matter's headings are known here: a place in it does not count as reading on, and Contents can mark it.
+       A part that the site folds is known by its row, under the id the index has for it. */
+    function addBack(el) {
+      var at = landing(el);
+      if (at !== el) chapterIDs.set(at, el.id);
+      appendixIds[at.id] = true;
+      anchors.push(at);
+    }
     var sources = root.querySelector('div.chapter#sources');
     if (sources && sources.nextElementSibling && sources.nextElementSibling.querySelector('ol.notes')) {
       used.add(sources);
-      appendixIds[sources.id] = true;
-      anchors.push(sources);
+      addBack(sources);
     }
     m.sections.forEach(function (entry) {
       var el = document.getElementById(entry.id);
       if (!el || !root.contains(el) || used.has(el) ||
           entry.title === 'Appendix' || /^(s-)?appendi(x|ces)$/.test(entry.id)) return;
       used.add(el);
-      appendixIds[el.id] = true;
-      anchors.push(el);
+      addBack(el);
     });
+    watchParts();
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href^="#"]');
       if (a) {
-        try { reveal(document.getElementById(decodeURIComponent(a.hash.slice(1)))); } catch (_) {}
+        try {
+          var to = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+          /* The site's script has opened the part by now and lands in the next frame, by its own bar's height. The app's
+             landing comes right after it, by the app's bar. */
+          if (partRow(to)) readerTurnedAPart(to);
+          reveal(to);
+        } catch (_) {}
       }
     }, true);
     var book = document.querySelector('#modal .modal-book');
@@ -1167,6 +1310,7 @@
         if (document.body && !settling && !widthChanged() && Date.now() < userUntil) keep();
         if (document.body) retainThroughLayout();
         setRoot(m.factor || 1);
+        if (openLength()) setTimeout(drawFrame, 400);      /* the slim bar takes its width from the column then */
         break;
       }
       case 'insets': setInsets(m); break;
@@ -1201,7 +1345,8 @@
           }
         }
         if (canonDetail && m.restore && !m.unlessMoved && !m.tint && !m.chosen) canonDetail.reopen(m.canonBook);
-        if (m.tint && how && how.kind !== 'top') tint(keptEl || blockAt(readingLine));
+        var button = how && how.el && how.el.matches('.apx2-row') && how.el.querySelector('.apx2-rowbtn');
+        if (m.tint && how && how.kind !== 'top') tint(button || keptEl || blockAt(readingLine));
         break;
       }
       case 'find': yieldClipping(); cancelLayout(); chosenUntil = Date.now() + 6500; find(m.words, m.prefix || 0, m.within || ''); break;
@@ -1218,6 +1363,8 @@
       /* What the app did with its bar: boxes the page pins follow its foot. */
       case 'bar':
         barTold = m.up ? 'up' : 'down'; barSum = 0; barAway = m.up ? 0 : (m.height || 0);
+        document.documentElement.style.setProperty('--am-away', barAway + 'px');   /* the site's slim bar (reader.css) */
+        document.documentElement.style.setProperty('--am-corner', (m.corner || 0) + 'px');
         if (stickies && stickies.length) { try { fixSticky(); } catch (e) {} }
         break;
       case 'pause': if (canonDetail) canonDetail.save(); document.documentElement.setAttribute('data-am-paused', ''); pauseMedia(); break;
@@ -1248,7 +1395,7 @@
     markedAt = now;
     var h = headingAbove(sample.el), id = h ? (chapterIDs.get(h) || h.id) : null;
     if (id === markedChapter) return;
-    post('passing', { headingId: id, progress: Math.min(1, Math.max(0, sample.y / sample.max)) });
+    post('passing', { headingId: id, progress: sample.progress });
   }
   function flushPlace() {
     clearTimeout(placeT);
@@ -1337,6 +1484,7 @@
   }
   function onClick(e) {
     if (restoringFilter) return;
+    if (e.target.closest && e.target.closest('.apx2-rowbtn, .apx2-xb, .apx2-back, .apx2-bback')) { readerTurnedAPart(); return; }
     var a = e.target.closest && e.target.closest('a[href]');
     if (a) {
       var href = a.getAttribute('href') || '';
@@ -1347,6 +1495,7 @@
         var note = document.getElementById(id);
         if (note) {
           e.preventDefault();
+          e.stopPropagation();       /* the site's script would open the Sources under the note and go there */
           var links = Array.prototype.map.call(note.querySelectorAll('a[href]'), function (l) { return { text: l.textContent, href: l.href }; });
           post('note', { heading: '', items: [note.textContent.replace(/\s+/g, ' ').trim()], links: links });
         }
@@ -1518,6 +1667,7 @@
       // A page reflow can finish without another window resize. Height-only
       // changes (e.g. opening a disclosure) must not move the reading line.
       reconcileWidth();
+      keepFrame();
       post('layout', { height: document.documentElement.scrollHeight });
     });
     ro.observe(document.body);
@@ -1614,7 +1764,13 @@
     var closeBook = document.querySelector('.am-book.open #modalClose');
     if (closeBook) { closeBook.click(); return true; }
     var d = openDialog();
-    if (!d) return false;
+    if (!d) {
+      if (Date.now() - escUsed < 400) return true;
+      if (!document.querySelector('.apx2-row.apx2-open')) return false;
+      asked = true;
+      try { return !document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true, cancelable: true })); }
+      finally { asked = false; }
+    }
     var state = function () { return [d.className, d.hidden, d.open, d.getAttribute('style'), !!openDialog()].join('|'); };
     var was = state(), t = document.activeElement || document.body;
     var ev = new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true, cancelable: true });

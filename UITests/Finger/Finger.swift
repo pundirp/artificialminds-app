@@ -104,7 +104,7 @@ extension FingerCase {
         let a = part ?? readable
         let high = a.maxY > barFoot + 200 ? max(a.minY + 10, barFoot + 10) : a.minY + 10
         let d = max(20 - a.height, min(from == nil ? a.maxY - 10 - high : a.height - 20, dy))
-        let low = min(a.maxY - 10, window.height * 0.9)      // never from the screen's foot, where the system listens
+        let low = min(a.maxY - 10, window.minY + window.height * 0.9)      // never from the screen's foot, where the system listens
         let start = from ?? CGPoint(x: x ?? a.minX + a.width * 0.62, y: d < 0 ? low : high)
         at(start).press(forDuration: rest, thenDragTo: at(CGPoint(x: start.x, y: start.y + d)),
                         withVelocity: XCUIGestureVelocity(speed), thenHoldForDuration: hold)
@@ -524,5 +524,38 @@ extension FingerCase {
         }
         sleep(2)
         knownWindow = nil
+    }
+
+    /// An iPad's reader makes the app's window small: a finger takes its lower right corner and draws it in. The system chooses how
+    /// small, and where the window then stands. It keeps the size for the next start of the app, so the test hands the window back
+    /// at its end as it was, also when it fails.
+    func makeTheWindowSmall(file: StaticString = #filePath, line: UInt = #line) {
+        let whole = CGRect(origin: .zero, size: XCUIScreen.main.screenshot().image.size)
+        addTeardownBlock { [weak self] in self?.fillTheScreen(whole, file: file, line: line) }
+        fillTheScreen(whole, file: file, line: line)        // a test that was cut off may have left it small
+        move(from: CGPoint(x: whole.maxX - 12, y: whole.maxY - 12), to: CGPoint(x: whole.midX, y: whole.midY), rest: 0.1, hold: 0.4)
+        until("the window is smaller than \(whole)", file: file, line: line) {
+            knownWindow = nil
+            return window.width < whole.width - 100 && window.height < whole.height - 100
+        }
+        sleep(1)
+        knownWindow = nil
+        say("the window was \(whole) and is \(window)")
+    }
+
+    /// The window's own green button: a tap on the three small buttons makes them large, and the last one fills the screen.
+    private func fillTheScreen(_ whole: CGRect, file: StaticString, line: UInt) {
+        if app.state != .runningForeground { app.activate() }
+        knownWindow = nil
+        guard window.width < whole.width - 1 else { return }
+        let w = window
+        sleep(4)                                            // large buttons, after a tap on them, are small again by then
+        tap(at: CGPoint(x: w.minX + 25, y: w.minY + 14))
+        sleep(1)
+        tap(at: CGPoint(x: w.minX + 103, y: w.minY + 28))
+        until("the window fills the screen again", file: file, line: line) {
+            knownWindow = nil
+            return window.width >= whole.width - 1
+        }
     }
 }
