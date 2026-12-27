@@ -1,0 +1,7 @@
+001 launch [se-1] 4366 ms: launched with []
+001 root [root] 2798 ms: at the tabs after 1 taps
+001 tap [menu] 1679 ms: tap 'Menu' id= [327,22 44x44]
+001 until [menu-to-2b] 1814 ms: in sight after 1 swipes: '3, Artificial Minds and the Law' id=tile-2b [16,379 165x185]
+002 tap [law-open] 1721 ms: tap '3, Artificial Minds and the Law' id=tile-2b [16,380 165x185]
+002 dump-only [law-l] 276 ms: picture only
+143 walk [law] 432186 ms: end after 140 screens
