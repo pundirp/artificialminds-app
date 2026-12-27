@@ -17,7 +17,7 @@ A green quick check is not the end: its last lines name what the gate and the fu
 | Level | When it runs | What it holds |
 |---|---|---|
 | quick | every push, on GitHub's Linux | unit tests, the article layout in WebKit, the bundle, the words, the rules |
-| gate | a push to `ready/...` and to main, on the owner's Mac | the 20 behaviours of `GATE.txt` on an iPhone SE and an iPad, and the build that Apple would get |
+| gate | a push to `ready/...`, on the owner's Mac. main tests its commit only when that gate is missing | the 20 behaviours of `GATE.txt` on an iPhone SE and an iPad, and the build that Apple would get |
 | full | by hand, before a build that the owner looks at, on the Mac | every screen test at every place of the tree, the gate's among them |
 | site | before each publish of the website, and after it on GitHub's Linux | `Tests/tree/site/`; how: `Tests/site/README.md` |
 

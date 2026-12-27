@@ -225,7 +225,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: python3 Tests/site/issue.py state.json artifacts/test-results/site/issue.md --run "$RUN"
+        run: python3 Tests/site/issue.py state.json artifacts/test-results/site/issue.md --run "$RUN" ${{ inputs.publish && '--now' || '' }}
       - uses: actions/upload-artifact@v7
         if: always()
         with:

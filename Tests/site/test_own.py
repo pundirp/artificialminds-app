@@ -119,14 +119,15 @@ class Tools(unittest.TestCase):
             return "\n".join(json.dumps(i) for i in there) if "--paginate" in args else '{"number": 7}'
         issue.gh, os.environ["GITHUB_REPOSITORY"] = gh, "o/r"
 
-        def tell(state, lost=0):
+        def tell(state, lost=0, *more):
             calls.clear()
             with contextlib.redirect_stdout(io.StringIO()):
-                issue.main([self.put("s.json", json.dumps({"state": state, "tested": "c" * 40, "lost": lost})), self.put("i.md", "- @someone sees a fault"), "--run", "https://example.com/1"])
+                issue.main([self.put("s.json", json.dumps({"state": state, "tested": "c" * 40, "lost": lost})), self.put("i.md", "- @someone sees a fault"), "--run", "https://example.com/1", *more])
             return [(a[1], a[2].split("/", 3)[3], (d or {}).get("state")) for a, d in calls if a[0] == "-X"]
         self.assertEqual(tell("failed"), [("POST", "issues", None)])
         self.assertNotIn("@someone", calls[-1][1]["body"])
         self.assertEqual(tell("lost", 1), [])
+        self.assertEqual(tell("lost", 1, "--now"), [("POST", "issues", None)])
         there[:] = [{"number": 3, "body": issue.MARK}, {"number": 4, "body": issue.MARK}, {"number": 5, "body": "another"}]
         self.assertEqual([x[0:2] for x in tell("failed")], [("PATCH", "issues/3"), ("POST", "issues/4/comments"), ("PATCH", "issues/4")])
         self.assertEqual([x for x in tell("passed") if x[2]], [("PATCH", "issues/3", "closed"), ("PATCH", "issues/4", "closed")])

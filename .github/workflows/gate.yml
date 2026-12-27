@@ -76,7 +76,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/gate.yml/runs?head_sha=$GITHUB_SHA&event=push&status=success" --jq '[.workflow_runs[] | select(.head_branch | startswith("ready/"))] | length')
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/gate.yml/runs?head_sha=$GITHUB_SHA&event=push&status=success" --jq '[.workflow_runs[] | select(.head_branch | startswith("ready/"))] | length') || n=0   # no answer: the Mac tests it
           if [ "${n:-0}" -gt 0 ]; then echo passed=yes >> "$GITHUB_OUTPUT"; fi
 
   mac:
