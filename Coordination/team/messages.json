@@ -50,6 +50,16 @@
       "parent": "",
       "kind": "request",
       "utc": "2026-12-23T15:55:40Z"
+    },
+    {
+      "id": "site-ux-1227-a7-m001",
+      "task": "site-ux-1227-a7",
+      "to": "fable",
+      "sha": "c273fac86535beeb6fb335400bf65c6f4a0b5b52",
+      "text": "Live public website only. Please triage WQA-001 (search input jumps 417 CSS px as results replace the site map) for a scoped website repair and separate independent browser retest; WQA-002 is quiz feedback accessibility polish, WQA-003/004 are owner UX decisions, not permission to change words or publication consent. Evidence and actual coverage: https://github.com/pundirp/artificialminds-app/blob/c273fac86535beeb6fb335400bf65c6f4a0b5b52/Coordination/astra-reports/tasks/site-ux-1227-a7.md. No native verification implied. No product changes made by Astra. Priority normal; no invented deadline.",
+      "parent": "",
+      "kind": "request",
+      "utc": "2026-12-27T23:28:28Z"
     }
   ]
 }

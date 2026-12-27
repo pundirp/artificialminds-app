@@ -3220,14 +3220,16 @@
         "app/Coordination/astra-reports/tasks/site-ux-1227-a7.md",
         "app/site-ux-1227-a7"
       ],
-      "state": "active",
+      "state": "review",
       "why": "Pundir explicitly requested internal-browser UX exploration on the actual public website. Evidence only; no product, simulator or runner changes.",
-      "note": "Live public desktop browser exploration completed. Reserving only a new task-specific report and unique reviewed screenshot folder. Repository site main SHA observed separately, deployment SHA not proven.",
+      "note": "Public live desktop internal browser: all 12 project pages sampled, all five consciousness experiments exercised, plus search, gallery, Canon, detector, law map, glossary, chapter and contact flows. One confirmed 417px search jump, one accessibility polish issue, two owner decisions, no fixes or independent retests. 4 reviewed screenshots. No native manual coverage, no runner/product modifications. Fable requested to triage; mobile, exhaustive round and native definition of done remain open.",
       "dependencies": {
         "site": "04587669bd89511e40bc0e09ca0170aff4ec9c34",
         "app": "b0eb74de653b9627469e9c24c058dbbc8dbac2e7"
       },
-      "updated": "2026-12-27T23:25:29.119Z"
+      "updated": "2026-12-27T23:28:28.329Z",
+      "reports_commit": "c273fac86535beeb6fb335400bf65c6f4a0b5b52",
+      "evidence_commit": "88ecd56fbe94b92c874acdfe52c1431dac67627b"
     }
   ]
 }
