@@ -1,0 +1,98 @@
+000 root [root] 220 ms: at the tabs after 0 taps
+001 tap [v-gallery] 2074 ms: tap 'Gallery' id= [191,795 101x54]
+001 film [viewer-open] 423 ms: film viewer-open: ok | film -0.42 to 0.00 s
+001 tap [v-1] 1824 ms: tap 'Eight Hundred Years on One Stone' id= [22,592 174x174] | film 0.81 to 2.63 s
+001 cut [cut] 110 ms: film ended: ok
+    AUDIT [v-1-l] type 65536: Dynamic Type font sizes are partially unsupported | '1' id= kind 48 [175,801 8x20]
+    AUDIT [v-1-l] type 65536: Dynamic Type font sizes are unsupported | 'Opus 5.5' id= kind 48 [309,541 28x6]
+    AUDIT [v-1-l] type 65536: Dynamic Type font sizes are partially unsupported | '2' id= kind 48 [318,788 72x48]
+    AUDIT [v-1-l] type 65536: Dynamic Type font sizes are partially unsupported | ' of 99' id= kind 48 [183,801 43x20]
+002 audit [v-1-l] 2946 ms: audit: 4 remarks
+002 film [viewer-note] 437 ms: film viewer-note: ok | film -0.44 to 0.00 s
+002 tap [v-1-i] 2070 ms: tap 'About this picture' id=viewer-about [294,700 44x44] | film 0.81 to 2.88 s
+002 tap [v-1-x] 1905 ms: tap 'About this picture' id=viewer-about [294,700 44x44] | film 4.29 to 6.19 s
+002 cut [cut] 321 ms: film ended: ok
+003 tap [v-2] 2235 ms: tap 'Next picture, 2 of 99' id= [318,788 72x48]
+004 tap [v-2-i] 1953 ms: tap 'About this picture' id=viewer-about [294,700 44x44]
+005 tap [v-3] 2118 ms: tap 'Next picture, 3 of 99' id= [318,788 72x48]
+006 tap [v-3-i] 1723 ms: tap 'About this picture' id=viewer-about [294,700 44x44]
+007 tap [v-4] 1873 ms: tap 'Next picture, 4 of 99' id= [318,788 72x48]
+008 tap [v-4-i] 2043 ms: tap 'About this picture' id=viewer-about [294,700 44x44]
+009 tap [v-5] 2307 ms: tap 'Next picture, 5 of 99' id= [318,788 72x48]
+010 tap [v-5-i] 1779 ms: tap 'About this picture' id=viewer-about [294,700 44x44]
+011 tap [v-6] 1995 ms: tap 'Next picture, 6 of 99' id= [318,788 72x48]
+012 tap [v-6-i] 1755 ms: tap 'About this picture' id=viewer-about [294,700 44x44]
+013 tap [v-7] 1843 ms: tap 'Next picture, 7 of 99' id= [318,788 72x48]
+014 tap [v-7-i] 1868 ms: tap 'About this picture' id=viewer-about [294,700 44x44]
+015 tap [v-8] 2107 ms: tap 'Next picture, 8 of 99' id= [318,788 72x48]
+016 tap [v-8-i] 1725 ms: tap 'About this picture' id=viewer-about [294,700 44x44]
+017 tap [v-9] 2151 ms: tap 'Next picture, 9 of 99' id= [318,788 72x48]
+018 tap [v-9-i] 1947 ms: tap 'About this picture' id=viewer-about [294,700 44x44]
+    AUDIT [v-9-i-l] type 65536: Dynamic Type font sizes are partially unsupported | '9' id= kind 48 [175,801 8x20]
+    AUDIT [v-9-i-l] type 65536: Dynamic Type font sizes are partially unsupported | '8' id= kind 48 [12,788 72x48]
+    AUDIT [v-9-i-l] type 65536: Dynamic Type font sizes are partially unsupported | '10' id= kind 48 [318,788 72x48]
+    AUDIT [v-9-i-l] type 65536: Dynamic Type font sizes are partially unsupported | ' of 99' id= kind 48 [183,801 43x20]
+    AUDIT [v-9-i-l] type 1: Contrast failed | '8' id= kind 48 [12,788 72x48]
+    AUDIT [v-9-i-l] type 1: Contrast failed | 'Opus 5.5' id= kind 48 [349,519 28x6]
+018 audit [v-9-i-l] 3232 ms: audit: 6 remarks
+019 dragel [v-9-i-scrolled] 2601 ms: moved 'Three bottles, made in code to look like a cyanotype. In a cyanotype, paper turn' id=viewer-note [12,548 378x151]
+020 drag [v-9-swiped] 714 ms: dragged
+021 drag [v-9-swiped-back] 795 ms: dragged
+022 tap [v-10] 1967 ms: tap 'Next picture, 10 of 99' id= [318,788 72x48]
+023 tap [v-10-i] 1963 ms: tap 'About this picture' id=viewer-about [294,700 44x44]
+024 tap [v-11] 1910 ms: tap 'Next picture, 11 of 99' id= [318,788 72x48]
+025 tap [v-11-i] 1743 ms: tap 'About this picture' id=viewer-about [294,700 44x44]
+026 tap [v-12] 2085 ms: tap 'Next picture, 12 of 99' id= [318,788 72x48]
+027 tap [v-12-i] 1990 ms: tap 'About this picture' id=viewer-about [294,700 44x44]
+028 tap [v-13] 1999 ms: tap 'Next picture, 13 of 99' id= [318,788 72x48]
+029 tap [v-13-i] 1744 ms: tap 'About this picture' id=viewer-about [294,700 44x44]
+030 tap [v-14] 2116 ms: tap 'Next picture, 14 of 99' id= [318,788 72x48]
+031 tap [v-15] 2001 ms: tap 'Next picture, 15 of 99' id= [318,788 72x48]
+032 tap [v-15-i] 1738 ms: tap 'About this picture' id=viewer-about [294,700 44x44]
+033 tap [v-16] 1860 ms: tap 'Next picture, 16 of 99' id= [318,788 72x48]
+034 tap [v-16-i] 1729 ms: tap 'About this picture' id=viewer-about [294,700 44x44]
+035 tap [v-17] 1885 ms: tap 'Next picture, 17 of 99' id= [318,788 72x48]
+036 tap [v-17-i] 1792 ms: tap 'About this picture' id=viewer-about [294,700 44x44]
+    AUDIT [v-17-i-l] type 65536: Dynamic Type font sizes are partially unsupported | '17' id= kind 48 [171,801 17x20]
+    AUDIT [v-17-i-l] type 65536: Dynamic Type font sizes are partially unsupported | '16' id= kind 48 [12,788 72x48]
+    AUDIT [v-17-i-l] type 65536: Dynamic Type font sizes are partially unsupported | '18' id= kind 48 [318,788 72x48]
+    AUDIT [v-17-i-l] type 65536: Dynamic Type font sizes are partially unsupported | ' of 99' id= kind 48 [188,801 43x20]
+036 audit [v-17-i-l] 2727 ms: audit: 4 remarks
+037 dragel [v-17-i-scrolled] 2579 ms: moved 'A sheet of red and white striped paper in low window light, with a pair of sciss' id=viewer-note [12,548 378x151]
+038 drag [v-17-swiped] 707 ms: dragged
+039 drag [v-17-swiped-back] 690 ms: dragged
+040 tap [v-18] 1975 ms: tap 'Next picture, 18 of 99' id= [318,788 72x48]
+041 tap [v-18-i] 1789 ms: tap 'About this picture' id=viewer-about [294,700 44x44]
+042 tap [v-19] 1844 ms: tap 'Next picture, 19 of 99' id= [318,788 72x48]
+043 tap [v-19-i] 1713 ms: tap 'About this picture' id=viewer-about [294,700 44x44]
+044 tap [v-20] 1834 ms: tap 'Next picture, 20 of 99' id= [318,788 72x48]
+045 tap [v-20-i] 1827 ms: tap 'About this picture' id=viewer-about [294,700 44x44]
+046 tap [v-21] 1921 ms: tap 'Next picture, 21 of 99' id= [318,788 72x48]
+047 tap [v-21-i] 1812 ms: tap 'About this picture' id=viewer-about [294,700 44x44]
+048 tap [v-22] 1969 ms: tap 'Next picture, 22 of 99' id= [318,788 72x48]
+049 tap [v-23] 1973 ms: tap 'Next picture, 23 of 99' id= [318,788 72x48]
+050 tap [v-23-i] 1904 ms: tap 'About this picture' id=viewer-about [294,700 44x44]
+051 tap [v-24] 1913 ms: tap 'Next picture, 24 of 99' id= [318,788 72x48]
+052 tap [v-24-i] 1736 ms: tap 'About this picture' id=viewer-about [294,700 44x44]
+053 tap [v-25] 1957 ms: tap 'Next picture, 25 of 99' id= [318,788 72x48]
+054 tap [v-26] 2129 ms: tap 'Next picture, 26 of 99' id= [318,788 72x48]
+055 tap [v-26-i] 1738 ms: tap 'About this picture' id=viewer-about [294,700 44x44]
+056 tap [v-27] 1983 ms: tap 'Next picture, 27 of 99' id= [318,788 72x48]
+057 tap [v-27-i] 1865 ms: tap 'About this picture' id=viewer-about [294,700 44x44]
+    AUDIT [v-27-i-l] type 65536: Dynamic Type font sizes are partially unsupported | '27' id= kind 48 [171,801 17x20]
+    AUDIT [v-27-i-l] type 65536: Dynamic Type font sizes are partially unsupported | '26' id= kind 48 [12,788 72x48]
+    AUDIT [v-27-i-l] type 65536: Dynamic Type font sizes are partially unsupported | '28' id= kind 48 [318,788 72x48]
+    AUDIT [v-27-i-l] type 65536: Dynamic Type font sizes are partially unsupported | ' of 99' id= kind 48 [188,801 43x20]
+    AUDIT [v-27-i-l] type 1: Contrast failed | 'Opus 5.5' id= kind 48 [309,579 28x6]
+057 audit [v-27-i-l] 2791 ms: audit: 5 remarks
+058 dragel [v-27-i-scrolled] 2599 ms: moved 'A glacial lake seen from its stony shore. Rock flour turns the water milky jade,' id=viewer-note [12,607 370x125]
+059 drag [v-27-swiped] 753 ms: dragged
+060 drag [v-27-swiped-back] 700 ms: dragged
+061 tap [v-28] 2118 ms: tap 'Next picture, 28 of 99' id= [318,788 72x48]
+062 pinch [v-pinched] 1808 ms: pinched
+063 tap [v-pinched-i] 1215 ms: NOT FOUND id=viewer-about
+064 pinch [v-unpinched] 694 ms: pinched
+064 film [viewer-close] 426 ms: film viewer-close: ok | film -0.43 to 0.00 s
+064 tap [v-shut] 1869 ms: tap 'Close' id=viewer-close [346,68 44x44] | film 0.80 to 2.67 s
+064 cut [cut] 110 ms: film ended: ok
+065 shot [v-after] 0 ms: picture only
