@@ -93,7 +93,6 @@ struct ReadingBar: View {
         // In a window smaller than the iPad's screen the system draws its three window buttons over the top left corner,
         // on the arrow or on the first letters of the name: a tap on Back opened them, and a second one closed the app
         // (Astra's review and Duet's walk 8, 27 December 2026). The bar starts beside them, and its paper stays as wide.
-        .containerCornerOffset(.leading, sizeToFit: true)
         .frame(minHeight: 48).background(Theme.paper)
         .overlay(alignment: .bottom) { Divider() }
         .sheet(isPresented: $menu, onDismiss: {
