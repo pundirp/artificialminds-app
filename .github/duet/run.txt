@@ -1,7 +1,7 @@
-Brief 7: the five sheets, Search, Settings and the viewer
+Brief 7: the opening, and leaving the app while it opens
 app: main 1b478aba (build 50)
 devices: se pro ipad
 commit: 1b478aba938bc2db2b18cdfad39b776e54eb15eb
 site: 3d94c95ba7748687661f4519291200ae619aa231
 wait: 5
-where: hosted
+where: mac
