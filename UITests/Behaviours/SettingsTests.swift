@@ -162,13 +162,11 @@ final class SettingsTests: FingerCase {
             XCTAssertEqual((keep.value as? String)?.hasPrefix("Off"), true, "a finger that scrolled over the switch left it off")
         }
 
-        // On an iPad all of Settings fits at the usual text, so there its words pass under the title at the largest alone.
-        if !isPad { theWordsPassUnderACleanTitle(in: list) }
+        // On an iPad Pro 13-inch all of Settings fits, at the largest text too (gate run 52082855043), so nothing can pass under its title.
+        if isPad { closeSettings() } else { theWordsPassUnderACleanTitle(in: list) }
 
         launch(textSize: "AccessibilityXXXL")
-        let large = openSettings()
-        XCTAssertGreaterThan(large.height, window.height * (isPad ? 0.6 : 0.7), "at the largest text the list has most of the height")
-        if isPad { theWordsPassUnderACleanTitle(in: large) }
+        XCTAssertGreaterThan(openSettings().height, window.height * (isPad ? 0.6 : 0.7), "at the largest text the list has most of the height")
     }
 
     /// The title's bar is paper alone from the title to the way out, also with the slider under it. The finger that brings it there starts
