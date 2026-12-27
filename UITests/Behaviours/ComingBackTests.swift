@@ -19,6 +19,7 @@ final class ComingBackTests: FingerCase {
         offers(.folding, "after it was opened, with no scroll")
         openEssay(.toddler)
         read(for: 22)                        // under 20 seconds it counts as a glance
+        showTheBar()                         // a small pull, and it moves the page
         sleep(1)
         guard let mark = whereTheReaderStands() else { return }
         goToChapter("sources")
