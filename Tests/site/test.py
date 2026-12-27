@@ -10,7 +10,6 @@ Before a publish, one command. It reads both folders and changes neither:
         READ (3)   nothing is broken. What a reader will find changed is listed: publish when each line is meant
         FAIL (1)   something is broken: do not publish
         STOP (2)   the test itself could not run, and the line says why
-      After PASS, or READ when each line is meant, put the line "Short test: read" into the commit message of the site.
       --keep FOLDER holds finished walks for the next time (~/.cache/site-walks when it is not given).
 
 The whole site, as GitHub runs it (.github/workflows/site.yml):
@@ -39,7 +38,6 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 OUT = os.path.join(ROOT, "artifacts", "test-results", "site")
 INSTALL = "cd Tests/pages && npm ci --ignore-scripts --no-audit --no-fund && npx playwright install --with-deps webkit chromium && cd ../.."
 NAMES = {"files": "the files", "webkit": "Safari's engine", "chromium": "Chrome's engine", "firefox": "Firefox"}
-READ = re.compile(r"^Short test: read\b", re.M)
 DAILY = "stats/data.json"
 
 
@@ -168,6 +166,7 @@ def prepublish(a):
         if code and not faults:
             raise Stop(f"the run ended with status {code} and named no fault, see {log}")
         put(os.path.join(OUT, "changes.txt"), "\n".join(changes) + "\n")
+        stuck = lines([c for p in parts for c in p.get("stuck", [])])
         if faults:
             code, said = 1, [f"FAIL: {len(faults)} fault(s). {what}."] + faults[:20] + ([f"and {len(faults) - 20} more, all in {log}"] if len(faults) > 20 else [])
         elif changes:
@@ -175,8 +174,7 @@ def prepublish(a):
         else:
             code, said = 0, [f"PASS: nothing is broken, and nothing is other for a reader. {what}."]
         said += (["Other for a reader:"] if faults and changes else []) + changes[:40] + ([f"and {len(changes) - 40} more, all in {os.path.join(OUT, 'changes.txt')}"] if len(changes) > 40 else [])
-        if code != 1:
-            said.append(('When each line is meant, put' if changes else 'Put') + ' this line into the commit message of the site: "Short test: read"')
+        said += ["Made a second time, because the page gave no answer: " + x for x in stuck]
     except Stop as e:
         code, said = 2, [f"STOP: the test could not run: {e}"]
     finally:
@@ -192,7 +190,7 @@ def git(repo, *args):
 
 
 def look(a):
-    """Prints what site.yml has to do, as lines for GITHUB_OUTPUT: commit, old (the last commit that passed), go, read."""
+    """Prints what site.yml has to do, as lines for GITHUB_OUTPUT: commit, old (the last commit that passed), go."""
     last = json.loads(text(a.state)) if a.state and os.path.exists(a.state) else {}
     head = a.commit or git(a.repo, "rev-parse", "HEAD").strip()
     if git(a.repo, "cat-file", "-e", head + "^{commit}") is None:
@@ -201,18 +199,16 @@ def look(a):
     since = lambda x: [f for f in (git(a.repo, "diff", "--name-only", x, head) or "").splitlines() if f != DAILY]
     done = tested and last.get("tests") == a.tests and last.get("state") != "lost" and not since(tested)
     old = passed if passed and since(passed) else ""
-    # Every publish since the last good one was read by the short test's reader, or somebody says so by hand.
-    unread = [c for c in (git(a.repo, "rev-list", f"{old}..{head}", "--", ".", f":!{DAILY}") or "").split() if old and not READ.search(git(a.repo, "log", "-1", "--format=%B", c))]
     go = a.always or not done
-    print(f"commit={head}\nold={old}\ngo={'true' if go else 'false'}\nread={'yes' if a.read or not unread else 'no'}")
+    print(f"commit={head}\nold={old}\ngo={'true' if go else 'false'}")
     print(f"The website is at {head[:8]}. " + (f"It is tested now, against {old[:8]}." if go and old else "It is tested now." if go else
           "It passed." if last["state"] == "passed" else "It still has the faults of the last run: the open issue lists them. Nothing new was published."), file=sys.stderr)
     return 0
 
 
 def join(a):
-    """One result from all machines. passed: this commit is the next one's yardstick. failed: a reader can see a fault, or what
-    changed for a reader was read by nobody. lost: a machine or a test is missing, so the next hour tries again."""
+    """One result from all machines. passed: this commit is the next one's yardstick. failed: something is broken. What is
+    only other than before is listed and fails nothing, or each publish would be red. lost: a machine or a test is missing, so the next hour tries again."""
     rows, why, state = tree(), [], "failed"
     try:
         parts = results(a.folder)
@@ -230,16 +226,16 @@ def join(a):
     known, met = lines([f for p in parts for f in p["known"]]), {i for p in parts for i in p["met"]}
     if parts:
         why = faults[:60] + ([f"and {len(faults) - 60} more"] if len(faults) > 60 else [])
-        if changes and a.read != "yes":
-            why.append(f"The website was published without the short test's line in its commit message, and {len(changes)} thing(s) are other for a reader. Nobody has said that they are meant:")
-            why += changes[:60] + ([f"and {len(changes) - 60} more"] if len(changes) > 60 else [])
         state = "failed" if why else "passed"
     gone = [f"{r[1]}: {r[2]} [{r[0]}]" for i, r in enumerate(parts[0]["rows"] if parts else []) if i not in met]
     out = [f"## {'PASS' if state == 'passed' else 'FAIL' if state == 'failed' else 'NOT TESTED'}: the website at {a.commit[:8]}", ""]
     out += ["- " + x for x in why]
+    stuck = lines([c for p in parts for c in p.get("stuck", [])])
+    if stuck:
+        out += ["", f"**{len(stuck)} visit(s) got no answer from the page and were made a second time.** If the same page stands here again, look at it:"] + ["- " + x for x in stuck]
     if parts:
         out += ["", f"{len(rows)} tests, {sum(p['visits'] for p in parts)} visits, {len(faults)} fault(s), {len(known)} known, {len(changes)} change(s) for a reader. Machine time: {round(sum(p['seconds'] for p in parts) / 60)} minutes, the slowest {round(max(p['seconds'] for p in parts) / 60, 1)}."]
-        for title, some in (("Other for a reader, and read", changes if a.read == "yes" else []), ("Known faults", known), ("Known faults that are gone: take these rows out of Tests/site/known-faults.json", gone)):
+        for title, some in (("Other for a reader than in the last version that passed", changes), ("Known faults", known), ("Known faults that are gone: take these rows out of Tests/site/known-faults.json", gone)):
             if some:
                 out += ["", f"<details><summary>{title} ({len(some)})</summary>", "", *["- " + x for x in some[:100]], "", "</details>"]
     summary = "\n".join(out) + "\n"
@@ -267,7 +263,6 @@ def main(argv=None):
     for x in ("base", "overlay", "deleted", "site", "old", "engines", "part", "only", "walks", "repo", "state", "commit", "tests"):
         ap.add_argument("--" + x, default="" if x in ("commit", "tests") else None, help=argparse.SUPPRESS)
     ap.add_argument("--keep", default="~/.cache/site-walks", help=argparse.SUPPRESS)
-    ap.add_argument("--read", default="", help=argparse.SUPPRESS)
     ap.add_argument("--always", action="store_true", help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
     if a.command == "prepublish" and not (a.base and a.overlay):

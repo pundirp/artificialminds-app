@@ -219,7 +219,7 @@ test('site-form', { pages: ['about/about.html'], on: [COMPUTER, PHONE], weight: 
   await t.expect(async () => await t.sees('#done', 5000) && /Thank you/.test(await t.words('#done')) && !await t.p.locator('#msg').isVisible(), 'a good message was sent and no thank-you takes the place of the form');
   await t.expect(sent.length === 1, `one message was written and ${sent.length} were sent`);
   await right(t, sent[0], { email: GOOD.email, message: GOOD.message, phone: '+12025550143', country_code: '1', phone_national: '2025550143', public: true });
-  const message = 'Second message.\nIt has two lines, "quotes", an ampersand & and a letter: \u00e9.';
+  const message = 'Second message.\nIt has two lines, "quotes", an ampersand & and a letter: \u00e9.' + ' And it is a long one.'.repeat(60);
   sent = await form(t, { status: 200, body: { ok: true } });
   await fill(t, { email: 'someone.else+tag@example.org', message: '' });
   await t.p.locator('#f-message').fill(message);
@@ -264,7 +264,12 @@ test('site-stats-figures', { pages: ['stats/stats.html'] }, async (t) => {
   const want = { 't-views-all': T.views_all, 't-visitors-all': T.visits_all ?? T.visitors_all, 't-views-30': T.views_30d, 't-visitors-30': T.visits_30d ?? T.visitors_30d };
   for (const [k, v] of Object.entries(want)) await t.expect(async () => await t.words('#' + k) === num(v), async () => `a count on the stats page (${k}) reads ${await t.words('#' + k)}, and the data has ${num(v)}`);
   await t.expect(await t.p.evaluate(() => ['t-views-all', 't-visitors-all', 't-views-30', 't-visitors-30'].map((i) => document.getElementById(i).closest('div').textContent.toLowerCase()).every((w, i) => [/page views, all time/, /visits, all time/, /page views, 30|page views, last 30/, /visits, 30|visits, last 30/][i].test(w))), 'the four counts do not stand beside their own words');
-  const rows = { 'c-projects': data.projects.map((p) => [p.name || p.id, p.views_30d, p.views_all]).sort((a, b) => b[1] - a[1] || b[2] - a[2]), 'c-countries': data.countries.map((c) => [c.name, c.visitors]).sort((a, b) => b[1] - a[1]).slice(0, 12), ...Object.fromEntries(['browsers', 'systems', 'sizes'].map((k) => ['c-' + k, data[k].map((c) => [c.name, c.visitors]).sort((a, b) => b[1] - a[1]).slice(0, 6)])) };
+  const lead = data.countries.reduce((a, c) => c.visitors > a.visitors ? c : a), share = Math.round(lead.visitors / data.countries.reduce((n, c) => n + c.visitors, 0) * 100);
+  await t.expect((await t.words('#p-countries')).startsWith(`${lead.name} leads the last 30 days with ${share} per cent`), `the sentence about countries reads "${(await t.words('#p-countries')).slice(0, 80)}", and ${lead.name} has ${share} per cent`);
+  // The line of the visits in the chart, day by day, on the scale of the page views.
+  const lines = await t.p.evaluate(() => [...document.querySelectorAll('#c-time svg path')].map((p) => (p.getAttribute('d').match(/,-?[\d.]+/g) || []).map((x) => +x.slice(1)))), foot = lines[0]?.[0], day = data.daily.findIndex((d) => d.views === Math.max(...data.daily.map((x) => x.views))), scale = (foot - lines[1]?.[day]) / data.daily[day].views, off = data.daily.findIndex((d, i) => !(Math.abs(foot - lines[2]?.[i] - d.visits * scale) < 1));
+  await t.expect(off < 0, async () => `the line of the visits is not drawn from the visits: ${data.daily[off].day} had ${data.daily[off].visits}`);
+  const rows = { 'c-referrers': data.sources.rows.map((r) => [r.name, r.visits]).filter((r) => !/^(unknown|pundirp\.github\.io|artificial-minds\.org)/i.test(r[0])).sort((a, b) => b[1] - a[1]).slice(0, 10), 'c-projects': data.projects.map((p) => [p.name || p.id, p.views_30d, p.views_all]).sort((a, b) => b[1] - a[1] || b[2] - a[2]), 'c-countries': data.countries.map((c) => [c.name, c.visitors]).sort((a, b) => b[1] - a[1]).slice(0, 12), ...Object.fromEntries(['browsers', 'systems', 'sizes'].map((k) => ['c-' + k, data[k].map((c) => [c.name, c.visitors]).sort((a, b) => b[1] - a[1]).slice(0, 6)])) };
   for (const [c, list] of Object.entries(rows)) {
     const is = await t.p.evaluate((c) => { const s = document.querySelector(`#${c} svg`); return s && { words: [...s.querySelectorAll('text')].map((x) => x.textContent), bars: [...s.querySelectorAll('rect')].map((r) => +r.getAttribute('width')) }; }, c);
     if (!await t.expect(is, `the chart ${c} is empty`)) continue;

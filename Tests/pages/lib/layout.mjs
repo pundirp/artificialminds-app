@@ -9,6 +9,26 @@ import { heldBack, launch, open, setText, site } from './harness.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MEASURE = fs.readFileSync(path.join(HERE, 'measure.js'), 'utf8');
+// What belongs on one edge, as [what, points beside it]: an essay's ending on its last heading, the Canon's in the middle of the page, and in
+// the experiments the links on the title or the text, and the film's strip on its label, 8 points or more inside its sheet.
+const EDGES = () => {
+  const seen = (q) => [...document.querySelectorAll(q)].filter((e) => e.getClientRects().length), box = (q) => seen(q)[0]?.getBoundingClientRect(), out = [];
+  const same = (q, on) => { const a = box(q), b = box(on); out.push([q, a && b ? Math.abs(a.left - b.left) : 99]); };
+  const end = box('nav.cr'), head = seen('h2').filter((e) => !e.closest('details, figure, nav, .modal, #site-menu, #share-panel')).pop();
+  if (end && location.pathname.includes('ai-future-canon')) out.push(['nav.cr', Math.abs(end.left + end.right - document.documentElement.clientWidth) / 2]);
+  else if (end) out.push(['nav.cr', head ? Math.abs(end.left - head.getBoundingClientRect().left) : 99]);
+  if (location.pathname.includes('/c08-')) { same('.am-belongs', 'h1'); same('.expnav', 'h1'); }
+  if (location.pathname.includes('/c09-')) {
+    same('.tb-track', '.tb-row .label');
+    const track = box('.tb-track'), sheet = box('.tb-sheet');
+    out.push(['.tb-sheet', track && sheet ? 9.5 - Math.min(track.left - sheet.left, sheet.right - track.right) : 99]);        // 8 points of room, and the 1.5 that are let go
+  }
+  if (location.pathname.includes('/c03-')) {
+    const was = document.body.classList.contains('revealed');
+    document.body.classList.add('revealed'); same('.expnav', '.after'); document.body.classList.toggle('revealed', was);
+  }
+  return out;
+};
 const percent = (f) => Math.round(f * 100) + '%';
 
 export async function layout(check, windows, { root, out, only }) {
@@ -61,6 +81,7 @@ export async function layout(check, windows, { root, out, only }) {
       if (!b) r.faults.push({ kind: 'BEGIN', where: '#begin', words: 'the Begin button is not on the page', by: 0 });
       else if (b.top < 0 || b.over > 1 || !b.hit) r.faults.push({ kind: 'BEGIN', where: '#begin', words: 'Begin cannot be pressed without a scroll', by: Math.round(b.over) });
     }
+    for (const [where, by] of await o.page.evaluate(EDGES)) if (by > 1.5) r.faults.push({ kind: 'EDGE', where, words: 'its left edge', by: Math.round(by) });
     for (const f of r.faults) {
       const entry = { page: page.id, window: window.name, width: window.width, factor, ...f };
       faults.push(entry);
@@ -171,6 +192,7 @@ const SAYS = {
   LETTERS: (g) => `the lettering of a drawing is ${g.by} points larger than its caption`,
   BEGIN: () => 'the first button is out of reach',
   BAR: (g) => `the page begins ${g.by} points too high, behind the app's bar`,
+  EDGE: (g) => `a part stands ${g.by} points beside the edge it belongs on`,
   EMPTY: () => 'nothing is drawn',
   MISSING: () => 'a file the page asks for is not in the bundle',
   SCRIPT: () => 'a script stopped with an error',

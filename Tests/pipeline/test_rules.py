@@ -139,6 +139,7 @@ jobs:
         'continueAfterFailure = true',
         'row /* here */ .tap()',
         'if !isPad { return }',
+        'if tall { return say("it fits") }',
     )
 
     def test_a_screen_test_that_leaves_the_finger_library(self):
@@ -158,8 +159,19 @@ jobs:
         for (rest, down) in [(0.1, true), (0.4, true)] {}
         guard let mark = whereTheReaderStands() else { return }
         guard bringFirst("x", "x") != nil else { return }
+        guard !isPad else { return say("an iPad has no such bar") }
         let keys = app.keyboards.firstMatch, browser = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
         app.activate()''')
+        self.assertEqual(self.breaks(), [])
+
+    def test_a_screen_test_in_another_folder(self):
+        # A verifier put a class into UITests/More that started the app with the live site in reach, and no rule read it.
+        for path, text in (("UITests/More/MoreTests.swift", "final class MoreTests: XCTestCase { func testMore() { XCUIApplication().launch() } }\n"),
+                           ("UITests/MoreTests.swift", "\n"), ("UITests/Finger/More.swift", "extension FingerCase { func testMore() { } }\n")):
+            with self.subTest(path):
+                self.put(path, text)
+                self.assertBreaks("finger-library", path, "UITests/Behaviours/")
+                os.remove(os.path.join(self.root, path))
         self.assertEqual(self.breaks(), [])
 
     def test_a_screen_test_that_proves_nothing(self):

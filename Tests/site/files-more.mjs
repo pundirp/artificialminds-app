@@ -92,6 +92,8 @@ export const more = {
     for (const page of s.pages) {
       n++;
       const p = parts(s.text(page)), meta = {}, links = []; for (const { tag, a } of tags(p.markup)) { if (tag === 'meta') { const k = a.name || a.property; if (k) (meta[k] ||= []).push(a.content || ''); } if (tag === 'link') links.push(a); }
+      if (!/<html\b[^>]*\slang="en"/.test(s.text(page))) bad(page, 'it does not say that it is written in English, so a screen reader reads it in another voice');
+      const view = (meta.viewport || [''])[0]; if (!/width=device-width/.test(view) || /user-scalable\s*=\s*(no|0)|maximum-scale\s*=\s*[01](\.\d+)?\b/.test(view)) bad(page, `a reader on a phone cannot enlarge it, or gets it in the width of a computer: "${view}"`);
       const titles = [...p.markup.replace(/<svg[\s\S]*?<\/svg>/gi, '').matchAll(/<title>([\s\S]*?)<\/title>/g)].map((m) => unescape(m[1]).replace(/\s+/g, ' ').trim());
       if (titles.length !== 1) bad(page, `it has ${titles.length} titles`);
       if (!titles[0] || titles[0].length < 10 || /^(untitled|new page|document|test|todo|lorem|index)\b/i.test(titles[0])) bad(page, `its title is "${titles[0] || ''}"`); else once('title', titles[0], page);

@@ -14,6 +14,7 @@ final class ShareTests: FingerCase {
         let copy = app.buttons["Copy link"].firstMatch
         appears(copy, "the choices of Share, with Copy link", within: 5)
         XCTAssertTrue(app.buttons["More options"].firstMatch.exists, "the choices end with More options")
+        XCTAssertTrue(any("share-card").label.hasPrefix(Essay.finch.title), "their card names this essay: \(any("share-card").label)")
         tap(copy, "Copy link")
         let said = app.staticTexts["Link copied"].firstMatch
         XCTAssertTrue(said.waitForExistence(timeout: 2), "the row says 'Link copied' after a tap")
@@ -54,6 +55,8 @@ final class ShareTests: FingerCase {
         }
         openExperiment("mirror-search")
         openThePanel("Share this page", "The Mirror Search")
+        tap(app.buttons["LinkedIn"].firstMatch, "LinkedIn over an experiment")
+        check("https://www.linkedin.com/sharing/share-offsite/?url=", Self.site + "can-artificial-minds-feel/c01-mirror-search.html", "LinkedIn over an experiment")
         tap(any("share-close"), "Close in the panel")
         goes(heading, "the panel over an experiment")
         goBack()
@@ -88,20 +91,29 @@ final class ShareTests: FingerCase {
             let r = app.buttons[row].firstMatch
             if !r.exists { tap(app.buttons["Share"].firstMatch, "Share in the bar") }
             tap(r, "\(row) in the panel")
-            var said = ""
-            until("\(row) leads to \(wanted), and not to '\(said)'") {
-                said = trace.components(separatedBy: "\n").last { $0.contains("share opens") } ?? ""
-                return said.contains(wanted) && said.hasSuffix(link)
-            }
+            check(wanted, link, row)
         }
     }
 
-    /// A picture is shared from its viewer: Share in its menu opens the system's sheet.
+    /// The address that a choice opens, by the app's trace: it begins with the service's own and ends with the page's.
+    private func check(_ wanted: String, _ link: String, _ what: String, line: UInt = #line) {
+        var said = ""
+        until("\(what) leads to \(wanted) and \(link), and not to '\(said)'", line: line) {
+            said = trace.components(separatedBy: "\n").last { $0.contains("share opens") } ?? ""
+            return said.contains(wanted) && said.hasSuffix(link)
+        }
+    }
+
+    /// A picture is shared from its viewer: Share in its menu opens the system's sheet, and again once that is put away.
     func testAPictureIsSharedFromItsViewer() {
         launch(.fresh, [Self.namedPictures])
         guard let _ = openAPicture() else { return }
-        tap(inFront(buttons("More")), "More in the viewer")
-        tap(inFront(buttons("Share")), "Share in the viewer's menu")
-        appears(systemsSheet, "the system's own sheet", within: 40)
+        for time in ["once", "a second time"] {
+            tap(inFront(buttons("More")), "More in the viewer, \(time)")
+            tap(inFront(buttons("Share")), "Share in the viewer's menu, \(time)")
+            appears(systemsSheet, "the system's own sheet, \(time)", within: 40)
+            if isPad { tapAside() } else { pullDown(systemsSheet, by: window.height * 0.7) }
+            goes(systemsSheet, "the system's own sheet, put away \(time)")
+        }
     }
 }

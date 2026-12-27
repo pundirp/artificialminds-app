@@ -25,7 +25,7 @@ def tool(name):
     return module
 
 
-join_main, ask_github, release_build, pictures = (tool(n) for n in ("join_main", "ask_github", "release_build", "pictures"))
+join_main, ask_github, release_build, pictures, stalls = (tool(n) for n in ("join_main", "ask_github", "release_build", "pictures", "stalls"))
 
 
 class Folder(unittest.TestCase):
@@ -270,6 +270,23 @@ class KnownRunners(unittest.TestCase):
                 p = subprocess.run(["bash", "-c", guards[0] + "\necho on"], capture_output=True, text=True, env={**os.environ, "RUNNER_NAME": name})
                 known = name in self.KNOWN
                 self.assertEqual((p.returncode, p.stdout), (0, "on\n") if known else (1, "GATE STOP: unknown runner\n"))
+
+
+class Stalls(unittest.TestCase):
+    LOG = ["Test Case '-[ArtificialMindsUITests.ATests testOne]' started.", "    t =     1.00s Tap", "Test Case '-[ArtificialMindsUITests.ATests testOne]' passed (2.0 seconds).",
+           "Test Case '-[ArtificialMindsUITests.BTests testTwo]' started.", "noise", "    t =    19.22s Wait for the app to idle"]
+
+    def test_the_test_that_runs_and_its_own_steps_alone(self):
+        self.assertEqual(stalls.now_running(self.LOG), ("BTests/testTwo", ["    t =    19.22s Wait for the app to idle"]))
+        self.assertEqual(stalls.now_running(self.LOG[:3]), ("", []))
+
+    def test_the_app_and_the_test_tool_are_told_apart(self):
+        listed = "PID\tStatus\tLabel\n812\t0\tUIKitApplication:org.artificial-minds.app[1a2b][rb-legacy]\n813\t0\tUIKitApplication:org.artificial-minds.app.uitests.xctrunner[3c][rb-legacy]\n-\t0\tUIKitApplication:com.apple.Preferences[1][rb-legacy]\n"
+        self.assertEqual(stalls.processes(listed), {"the app": "812", "the test tool": "813"})
+
+    def test_the_main_thread_alone_and_no_path(self):
+        report = "Path: /somewhere/App\nCall graph:\n    90 Thread_1   DispatchQueue_1: com.apple.main-thread  (serial)\n    + 90 start  (in dyld) + 6992  [0x18f]\n    90 Thread_2\n    + 90 other\n\nBinary Images:\n /somewhere/App\n"
+        self.assertEqual(stalls.main_thread(report), ["90 Thread_1   DispatchQueue_1: com.apple.main-thread  (serial)", "    + 90 start  (in dyld) + 6992"])
 
 
 class Pictures(Folder):

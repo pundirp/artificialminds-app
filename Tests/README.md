@@ -3,7 +3,7 @@
 What is tested stands in one tree, `Tests/tree/`: areas, their behaviours in plain sentences, and under each behaviour at most
 one test for each level. The tools take everything they do from it. One role, the testing steward, lets tests in (`STEWARD.md`).
 
-    python3 tools/test.py where "a result opens at its line"    the nearest behaviours and their tests: look here first
+    python3 tools/test.py where "a result opens at its line"    the nearest behaviours, their tests, and unit tests: look here first
     python3 tools/test.py tree                                  the whole tree, with a count for each level
     cd Tests/pages && npm ci --ignore-scripts && npx playwright install webkit     once in a fresh clone, or the quick check fails
     python3 tools/test.py quick --allow-missing-toolchain       the quick check on a machine without Swift
@@ -42,8 +42,10 @@ An area file, `Tests/tree/app/<area>.json`:
 - `places` are the devices and states a screen test truly needs: "iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded" or "iPad mini",
   each also with ", turned" or ", largest text". `"pictures": false` keeps no picture of a failure (a share sheet, a message form).
 - A behaviour without a test has `"tests": []` and `"why_none"`, so that a gap can be seen.
-- `"waiting": "<what for>"` marks a test of the full run that is right and red, because the app waits for a mend. The summary
-  names it apart, and the run can still be green. When it turns green the summary asks you to take the mark out.
+- `"waiting": {"why": "...", "at": ["iPhone SE"], "says": "..."}` marks a test of the full run that is right and red, because the app
+  waits for a mend: at these places alone, and only when its message has the words of `says`. Any other failure counts. The summary
+  names it apart, and the run can still be green. When it turns green the summary asks you to take the mark out. A new mark needs
+  its line in DECISIONS.md, with the word "mark", and the second reader sees it first, with its test and its reason.
 
 `checks.json` says how each check without a simulator is run. `run` is the command. `must_print`, `at_least` times, is the proof
 that it did its work. `limit_seconds` stops one that hangs. `at_merge` marks a rule for merges. A unit test needs no line of its
@@ -79,6 +81,10 @@ from the times in `seconds.json`: 87 minutes of the Mac in 6 jobs, 47 by the clo
 A new test needs nothing here: it has its places in the tree, and counts as 70 seconds until it is measured. After a full run
 `gh run download <run> -n summary -D <folder>` and `python3 tools/test.py full --keep-seconds <folder>` keep the new times.
 `Tests/full/servers.py` serves the made-up sites that a few tests need, on the Mac itself.
+When a test stands still for 25 seconds, `Tests/gate/stalls.py` keeps its last steps, the main threads of the app and of the test tool,
+and two pictures: the folder `stalls-...` in the job's files. An app frozen in its own code shows there. The tool alone can also wait
+for an animation that it never sees end, now and then as the keyboard goes: one minute, a line in the summary, and the test goes on
+if nothing moves on the screen.
 
 ## Into main
 

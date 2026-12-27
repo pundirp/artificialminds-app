@@ -16,7 +16,8 @@
   };
   // How much of a thing shows through its own see-through ancestors.
   const solid = new Map(), clear = (e) => { if (!e || e === root) return 1; if (solid.has(e)) return solid.get(e); const v = +style(e).opacity * clear(e.parentElement); solid.set(e, v); return v; };
-  const paints = (e) => { const s = getComputedStyle(e); if (+s.opacity < .6 || s.visibility !== 'visible') return false; if (/^(IMG|VIDEO|CANVAS)$/.test(e.tagName)) return true; const m = /rgba?\(([^)]+)\)/.exec(s.backgroundColor), a = m ? (m[1].split(',')[3] ?? 1) : 0; return +a > .85 || /url\(/.test(s.backgroundImage) && a > .5; };
+  // (A thing with display: contents has no box. The browser still names it when its see-through ::before lies there: the cards of 26 December 2026.)
+  const paints = (e) => { const s = getComputedStyle(e); if (+s.opacity < .6 || s.visibility !== 'visible' || s.display === 'contents') return false; if (/^(IMG|VIDEO|CANVAS)$/.test(e.tagName)) return true; const m = /rgba?\(([^)]+)\)/.exec(s.backgroundColor), a = m ? (m[1].split(',')[3] ?? 1) : 0; return +a > .85 || /url\(/.test(s.backgroundImage) && a > .5; };
 
   const lines = [], walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = walk.nextNode());) {

@@ -22,7 +22,8 @@ final class GalleryTests: FingerCase {
         until("the collection is back") { !picturesInSight().isEmpty }
     }
 
-    /// Two fingers that move apart on a picture make it larger, and moved together they bring the whole picture back. A pull down
+    /// Two fingers that move apart on a picture make it larger, one finger moves the large picture about, and two moved together bring the
+    /// whole picture back to its place. A pull down
     /// on the whole picture puts it away.
     func testAPinchMakesThePictureLarger() {
         launch(.fresh, [Self.namedPictures])
@@ -31,8 +32,15 @@ final class GalleryTests: FingerCase {
         let large = atRest(picture)
         say("the picture is \(Int(whole.width)) wide, and \(Int(large.width)) after the pinch")
         XCTAssertGreaterThan(large.width, whole.width * 1.3, "two fingers that move apart make the picture larger")
-        pinch(picture, by: 0.2)
-        XCTAssertEqual(atRest(picture).width, whole.width, accuracy: 2, "two fingers that move together bring the whole picture back")
+        let middle = CGPoint(x: whole.midX, y: whole.midY)
+        move(from: middle, to: CGPoint(x: middle.x - whole.width * 0.3, y: middle.y))
+        let moved = atRest(picture)
+        XCTAssertLessThan(moved.midX, large.midX - whole.width * 0.1, "a finger moves the large picture about, from \(large) to \(moved)")
+        pinch(picture, by: 0.1)
+        let back = atRest(picture)
+        XCTAssertEqual(back.width, whole.width, accuracy: 2, "two fingers that move together bring the whole picture back")
+        XCTAssertEqual(back.midX, whole.midX, accuracy: 2, "to its own place")
+        XCTAssertEqual(back.midY, whole.midY, accuracy: 2, "and its own height")
         pullDown(picture)
         goes(any("viewer-close"), "the picture, after a pull down")
     }

@@ -1,7 +1,7 @@
 import XCTest
 
 final class LatestTests: FingerCase {
-    /// Latest holds every piece, each under the month it came in, and no month stands empty. An iPad's cards fill their line, also
+    /// Latest holds every piece, each under the month it came in, the newest month first, and no month stands empty. An iPad's cards fill their line, also
     /// where a month has one piece alone.
     func testEveryPieceStandsUnderItsMonth() {
         launch()
@@ -14,7 +14,7 @@ final class LatestTests: FingerCase {
         }
         say("\(order)")
         for id in Essay.all.map(\.id) + ["1"] { XCTAssertTrue(order.contains("piece latest-" + id), "Latest lists piece \(id)") }
-        for month in months { XCTAssertTrue(order.contains("month " + month), "Latest has the heading \(month)") }
+        XCTAssertEqual(order.filter { $0.hasPrefix("month ") }.map { String($0.dropFirst(6)) }.filter(months.contains), months, "the months, the newest first")
         for (k, what) in order.enumerated() where what.hasPrefix("month ") {
             XCTAssertTrue(k + 1 < order.count && order[k + 1].hasPrefix("piece "), "\(what) has a piece under it")
         }

@@ -61,13 +61,18 @@ extension FingerCase {
     /// How far down the page the reader is, by the page's own word (`probe: Self.place`).
     func pagePlace(file: StaticString = #filePath, line: UInt = #line) -> Int { pageSays(file: file, line: line)["y"] as? Int ?? -1 }
 
+    /// The folder these tests were built from: some compare the screen with the files that the app was made with.
+    static var repository: URL {
+        var root = URL(fileURLWithPath: "\(#filePath)")
+        while root.lastPathComponent != "UITests" { root.deleteLastPathComponent() }
+        return root.deletingLastPathComponent()
+    }
+
     /// The script of Tests/pages, which measures a page's words and boxes on Linux on every push, run in the app's own page with
     /// the system's own fonts: at 100 and at 135 percent. It also looks for the website's own bars, for pictures that did not come, for
     /// the Canon's years outside their cards and for parts of an experiment that belong on one left edge.
     static func layoutScript() throws -> String {
-        var root = URL(fileURLWithPath: "\(#filePath)")
-        while root.lastPathComponent != "UITests" { root.deleteLastPathComponent() }
-        let measure = try String(contentsOf: root.deletingLastPathComponent().appendingPathComponent("Tests/pages/lib/measure.js"), encoding: .utf8)
+        let measure = try String(contentsOf: repository.appendingPathComponent("Tests/pages/lib/measure.js"), encoding: .utf8)
         return #"""
         (function () {
           // Said anew every four seconds: the app's trace shows its newest lines alone, and a long page fills it.

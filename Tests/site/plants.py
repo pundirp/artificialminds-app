@@ -5,7 +5,7 @@
 FOLDER is read and never changed. The short test's own run looks for each plant, against FOLDER as the site was; a test that the short
 test leaves to the hourly run is asked by name. A plant that no longer fits says so: the site moved, so move the plant with it. Every
 test of Tests/tree/site/ has one at least. The 39 of the second verifier are wrong results of which 32 passed the older tests.
-Exit status 0: every plant was seen by the test it names.
+FAIL is a broken rule, READ a line that a person must read, MISSED nothing. Exit status 0: every plant was seen.
 """
 import argparse
 import json
@@ -268,6 +268,55 @@ def _(s): s.write(PRIV,s.read(PRIV).replace('Nothing here is addressed to you as
 @p('A sentence changed on purpose is told as a change','site-outcomes',PRIV)
 def _(s): s.para(PRIV,2,'data-q="1"'); s.after(PRIV,'One new sentence. ')
 
+# ---- the third verifier's faults that the short test did not see, or only gave to read
+def css(s,f,x): s.head(f,'<style>'+x+'</style>')
+def js(s,f,x): s.add(f,'<script>'+x+'</script>')
+@p('Copy link copies the address of the front page','site-loads',PRIV)
+def _(s): s.sub(PRIV,'navigator.clipboard.writeText(url)',"navigator.clipboard.writeText('https://artificial-minds.org/')")
+@p('The drawing at the top stands upside down','site-pictures',PRIV)
+def _(s): css(s,PRIV,'.hero-img img{transform:rotate(180deg)}')
+@p('The lines of the text are pressed together, in bold','site-layout',PRIV)
+def _(s): css(s,PRIV,'.r-body,.r-body li{font-weight:700!important;line-height:1.05!important}')
+@p('The menu takes three seconds to open','site-loads',PRIV)
+def _(s): js(s,PRIV,"document.querySelector('.am-burger').addEventListener('click',function(e){if(!e.isTrusted||window.w8){return}e.preventDefault();e.stopImmediatePropagation();window.w8=1;var b=this;setTimeout(function(){b.click();window.w8=0},3000)},true)")
+@p('The page jumps to its top when a reader is past the middle','site-loads',PRIV)
+def _(s): js(s,PRIV,"var d=0;addEventListener('scroll',function(){if(!d&&scrollY>document.documentElement.scrollHeight*.45){d=1;scrollTo(0,0)}})")
+@p('LinkedIn opens over the site, in the same tab','site-way-back',ABOUT)
+def _(s): s.sub(ABOUT,'href="https://www.linkedin.com/in/pundir-ny/" target="_blank"','href="https://www.linkedin.com/in/pundir-ny/"')
+@p('Enter on a closed front page card does nothing','site-cross',HOME)
+def _(s): js(s,HOME,"addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.closest('.c-open')){e.preventDefault();e.stopImmediatePropagation()}},true)")
+@p('The text is set in Arial, the typeface of the site is gone','site-layout',PRIV)
+def _(s): css(s,PRIV,'html{--serif:Arial,sans-serif!important}')
+@p('The last line of a list is dropped on phones','site-hidden-text',PRIV,'webkit')
+def _(s): css(s,PRIV,'@media(max-width:600px){.pp-list li:last-child{display:none}}')
+@p('WhatsApp shares the address of About','site-links',PRIV)
+def _(s): t=s.read(PRIV); i=t.index('https://wa.me/'); s.write(PRIV,t[:i]+t[i:].replace('privacy%2Fprivacy.html','about%2Fabout.html',1))
+@p('WhatsApp calls the page by another name','site-links',PRIV)
+def _(s): s.sub(PRIV,'https://wa.me/?text=','https://wa.me/?text=X%20')
+@p('A paragraph stands twice','site-outcomes',PRIV)
+def _(s): s.sub(PRIV,'<p class="r-body"><span class="r-bold">Anonymous usage data.','<p class="r-body">Artificial Minds respects your privacy.</p><p class="r-body"><span class="r-bold">Anonymous usage data.')
+# ---- ten of the builder's own
+@p('The space between the paragraphs is gone','site-layout',PRIV)
+def _(s): css(s,PRIV,'p.r-body{margin:0!important}')
+@p('Two pictures on the front page have changed places','site-outcomes',HOME)
+def _(s): s.swap(HOME,'img/home/01-stillpoint-knot-700','img/home/10-feel-search-me-g20-700')
+@p('No word of the page can be selected or copied','site-layout',PRIV)
+def _(s): css(s,PRIV,'body{-webkit-user-select:none!important;user-select:none!important}')
+@p('A reader on a phone cannot enlarge the page','site-heads',PRIV)
+def _(s): s.write(PRIV,re.sub(r'<meta name="viewport"[^>]*>','<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">',s.read(PRIV),count=1))
+@p('On phones the page does not scroll','site-layout',PRIV,'webkit')
+def _(s): css(s,PRIV,'@media(max-width:600px){html,body{overflow:hidden!important;height:100%!important}}')
+@p('The page stands frozen after it opens','site-loads',PRIV)
+def _(s): js(s,PRIV,'addEventListener("load",function(){setTimeout(function(){var x=0;for(var i=0;i<6e9;i++)x+=i},300)})')
+@p('The page says that it is written in French','site-heads',PRIV)
+def _(s): s.sub(PRIV,'<html lang="en"','<html lang="fr"')
+@p('The search has lost one whole article','site-search-list')
+def _(s): J=json.loads(s.read('search-index.json')); J['pieces']=[q for q in J['pieces'] if q['u']!=TOD]; s.write('search-index.json',json.dumps(J))
+@p('The lines of the text run over the whole width of a computer','site-layout',PRIV)
+def _(s): css(s,PRIV,'main,article,section,.wrap,.page,.sheet,.leaf,.col,p,li{max-width:none!important;width:auto!important}.section{display:block!important}')
+@p('The browser\'s Back leaves the canon while a book is open','site-outcomes',CANON)
+def _(s): s.head(CANON,'<script>history.pushState=function(){}</script>')
+
 
 def main():
     global SITE
@@ -278,7 +327,7 @@ def main():
     ap.add_argument("--walks", default=os.path.expanduser("~/.cache/site-walks"))
     ap.add_argument("words", nargs="*")
     a = ap.parse_args()
-    SITE, bad, n, (part, parts) = os.path.abspath(a.site), [], 0, map(int, a.part.split("/"))
+    SITE, bad, read, n, (part, parts) = os.path.abspath(a.site), [], 0, 0, map(int, a.part.split("/"))
     had = open(a.done, encoding="utf-8").read() if a.done and os.path.exists(a.done) else ""
     code = "".join(open(os.path.join(HERE, f), encoding="utf-8").read() for f in ("visit.mjs", "shared.mjs", "pieces.mjs"))
     later = set(re.findall(r"^test\('(site-[\w-]+)', \{.*\blater: true", code, re.M))
@@ -297,22 +346,25 @@ def main():
                 if f.endswith(".json"):
                     x = json.load(open(os.path.join(out, f), encoding="utf-8"))
                     found += [(y["id"], y["says"]) for y in x.get("faults", []) if "could not go on" not in y["says"] and y["key"] != "NOTHING"] + [("site-outcomes", y["says"]) for y in x.get("changes", [])]
+            if not os.path.exists(os.path.join(out, engine + ".json")):
+                raise ValueError("the browser did not run: " + (r.stderr or r.stdout).strip()[-300:])
             mine = [y for y in found if y[0] == test]
-            verdict, words = ("caught" if mine else "ANOTHER TEST" if found else "MISSED"), " || ".join(y[1][:230] for y in (mine or found)[:2]) or r.stdout.strip()[-300:]
+            verdict, words = ("READ" if found and all(y[0] == "site-outcomes" for y in found) else "FAIL" if mine else "FAIL BY ANOTHER TEST" if found else "MISSED"), " || ".join(y[1][:230] for y in (mine or found)[:2]) or r.stdout.strip()[-300:]
         except (AssertionError, AttributeError, ValueError, IndexError) as e:
-            verdict, words = "DOES NOT FIT", f"the site moved: {str(e)[:120]}"
+            verdict, words = "DOES NOT FIT", str(e)[:300]
         finally:
             shutil.rmtree(out, ignore_errors=True)
             if s:
                 shutil.rmtree(s.d, ignore_errors=True)
-        if verdict not in ("caught", "ANOTHER TEST"):
+        if verdict in ("MISSED", "DOES NOT FIT"):
             bad.append(name)
+        read += verdict == "READ"
         line = f"{verdict}: {name} [{', '.join(sorted({y[0] for y in found}))}] {words} ({time.time() - began:.0f} s)"
         print(line, flush=True)
         if a.done:
             with open(a.done, "a", encoding="utf-8") as f:
                 f.write(line + "\n")
-    print(f"{n - len(bad)} of {n} plants caught" + (": not " + "; ".join(bad) if bad else ""))
+    print(f"{n} plants: {n - len(bad) - read} FAIL, {read} READ, {len(bad)} unseen" + (": not " + "; ".join(bad) if bad else ""))
     return 1 if bad or not n else 0
 
 

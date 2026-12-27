@@ -147,8 +147,9 @@ extension FingerCase {
     /// Taps in the middle of a place where something stood.
     func tapWhere(_ f: CGRect) { tap(at: CGPoint(x: f.midX, y: f.midY)) }
 
-    /// Taps in the band of the phone's clock, over the article: the system's own way to the top.
-    func tapTheClock() { tap(at: CGPoint(x: isPad ? window.width * 0.6 : window.midX, y: window.minY + 8)) }
+    /// Taps in the band of the phone's clock, over the article: the system's own way to the top. `itself`: at an iPad's clock, which
+    /// stands at the left, over the column of contents.
+    func tapTheClock(itself: Bool = false) { tap(at: CGPoint(x: !isPad ? window.midX : itself ? window.minX + 40 : window.width * 0.6, y: window.minY + 8)) }
 
     /// Taps beside a panel or a menu, near the screen's top left.
     func tapAside() { tap(at: CGPoint(x: window.minX + 14, y: window.minY + window.height * 0.12)) }
@@ -295,6 +296,8 @@ extension FingerCase {
             if stuck > 0 { say("\(what): a drag over it moved nothing, at \(Int(stood.midY))") }
         }
         f = e.exists ? e.frame : .null
+        // The time ran out, and the last drag had brought it.
+        if !f.isNull, f.minY >= clear.minY, f.maxY <= clear.maxY, isInReach(e) { return f }
         why = f.isNull ? "it is not in the list" : why ?? notInSight(e, f, whole) ?? "it is nearer than 12 points to the edge and the list still moves"
         let path = f.isNull ? "" : ", it stood at \(trail.suffix(8)), now \(f)"
         XCTFail("\(what): scrolling does not bring it into sight; \(why ?? "")\(path), the room is \(a)", file: file, line: line)

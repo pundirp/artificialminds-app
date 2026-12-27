@@ -377,7 +377,7 @@ class Runner(unittest.TestCase):
         self.assertEqual(self.full(parts, rows, "--only", "a")[0], 0)
 
     def test_a_waiting_test_stands_apart_and_stops_nothing(self):
-        rows = [self.full_row("a", "HomeTests/testA", waiting="the row stands too high"), self.full_row("b", "HomeTests/testB")]
+        rows = [self.full_row("a", "HomeTests/testA", waiting={"why": "the row stands too high", "at": ["iPhone SE"], "says": "-88"}), self.full_row("b", "HomeTests/testB")]
         red, green = self.case("Failed", name="HomeTests/testA", said=["-88"]), self.case(name="HomeTests/testB")
         status, out = self.full({(1, "se", 1): [red, green]}, rows)
         self.assertEqual(status, 0, out)
@@ -385,6 +385,8 @@ class Runner(unittest.TestCase):
         self.assertIn("it waits: the row stands too high", out)
         self.assertIn("take the mark out", self.full({(1, "se", 1): [self.case(name="HomeTests/testA"), green]}, rows)[1])
         self.assertEqual(self.full({(1, "se", 1): [green]}, rows)[0], 1)     # it still has to run
+        other = self.case("Failed", name="HomeTests/testA", said=["the app did not come up"])
+        self.assertEqual(self.full({(1, "se", 1): [other, green]}, rows)[0], 1)     # the mark excuses its own fault alone
 
     def test_a_job_that_gave_way_is_named(self):
         gone = {**self.asked()["jobs"][0], "name": "Job 2 / Mac", "conclusion": "cancelled"}
