@@ -11,8 +11,8 @@ Devices: iPad Pro 13 and iPad mini, both on iOS 27.3. Steps: put the app in the 
 The dots do this over an essay in every window that does not fill the screen, wide ones too: [a wide window](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52139034271/round-3/ipad/012-z-essay-wide.jpg). When the page has no arrow, they cover the first letters of "Artificial Minds". On Home, Latest, Gallery and Experiments they cover the name in windows narrower than about 700 points: [half of the screen](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-8/window-dots-half.jpg), [the dots opened](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-8/window-dots-open.jpg). In a wider window those four screens have the row of tabs at the top, the dots stand in it, and nothing is covered.
 Windows are how a new iPad on iOS 27 is set, so a reader meets this without looking for it. The app fills the screen when a reviewer first opens it, and none of the eleven steps needs a window. A reviewer meets the fault only after making the window smaller. The experiments show the cure: [their arrow stands to the right of the dots](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52141933944/round-2/ipad/054-y-exp-narrow.jpg), because iOS lays out their bar. The bar over an essay and over the tabs is the app's own, and the code has no line yet that asks iOS where the dots are.
 
-**2. With a keyboard, Escape closes the Menu and the essay under it at once.** The app's fault. It can wait.
-Devices: iPad Pro 13 and iPad mini. Steps: open an essay, scroll down, open the Menu and press Escape once. The Menu closes, and the essay closes with it. The reader stands on Home. [The Menu over the essay](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52141933944/round-1/mini/020-kem.jpg), [after one Escape](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52141933944/round-1/mini/021-k-essay-menu-esc.jpg). The place in the essay is kept, and "Continue reading" on Home leads back to it. The essay has a hidden button for Escape of its own, and it seems to answer while the Menu is open.
+**2. With a keyboard, one Escape closes the panel and the essay under it.** The app's fault. It can wait.
+Devices: iPad Pro 13 and iPad mini. Steps: open an essay, scroll down, open the Menu and press Escape once. The Menu closes, and the essay closes with it. The reader stands on Home. [The Menu over the essay](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52141933944/round-1/mini/020-kem.jpg), [after one Escape](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52141933944/round-1/mini/021-k-essay-menu-esc.jpg). On iPad mini the same happens with [Share](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/mini/058-es-share-esc.jpg) and with [Settings](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/mini/059-es-set-esc.jpg) over an essay, and an experiment closes together with [its Share panel](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/mini/064-es-xshare-esc.jpg). The place in the essay is kept, and "Continue reading" on Home leads back to it. The essay and the experiment each have a hidden button for Escape of their own, and it seems to answer while a panel is open.
 
 ## The two cures
 
@@ -54,7 +54,7 @@ Each step ran on a fresh install.
 
 ## The seventeen pages
 
-I looked at each screen from the top to the end. "Right" is about the drawings, the words and the fit; what a finger does to the figures is being tried. A code check found that every link inside the seventeen pages leads to a page or a picture that exists.
+I looked at each screen from the top to the end. "Right" is about the drawings, the words and the fit; what a finger does to the figures stands below the table. A code check found that every link inside the seventeen pages leads to a page or a picture that exists.
 
 | Page | iPhone SE | iPad mini | iPhone SE, Extra large |
 |---|---|---|---|
@@ -71,6 +71,15 @@ I looked at each screen from the top to the end. "Right" is about the drawings, 
 | Same Camera, New Lens | right | right | right |
 | Still Point, the introduction | to come | to come | to come |
 | The five experiments | to come | to come | right |
+
+### A finger on the figures
+
+- **Artificial Minds and the Law.** A tap on a tile opens the state's card, and Close shuts it. The list of 50 states opens. [Idaho](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/sea/002-t-idaho.jpg), [the list](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/mini/018-t-fifty-2.jpg).
+- **Who Learns Faster, a Toddler or a Chatbot?** A tap on "45 million" and on "11.7 trillion" writes the number out in full. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/sea/011-t-117.jpg).
+- **A Likely Story.** The quiz, the five dials of the detector, Twain's sentences, both rewrites and the game of moves all answer to their end. [The quiz](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/seb/003-t-lik1.jpg), [a dial](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/seb/005-t-lik3.jpg), [the mixed paragraph](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/seb/011-t-lik6-d.jpg), [all moves](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/mini/043-t-moves.jpg).
+- **A Talking Machine of Your Own.** The newspaper page opens at full size, moves under a finger and closes. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/sea/014-t-clip-moved.jpg).
+- **Your Order Is on the Truck.** The hidden line in the email shows. [Picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/seb/026-t-white.jpg).
+- **The AI-Future Canon.** A book's card opens its page. [Exhalation](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52149859811/round-1/seb/033-t-book.jpg).
 
 ### Remarks on the pages
 
