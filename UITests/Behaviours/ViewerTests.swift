@@ -84,10 +84,11 @@ final class ViewerTests: FingerCase {
 
     /// How wide the model's name is on a picture whose lower right corner is of one shade, in points. It ends 12 points from the side.
     private func nameOn(_ picture: CGRect) -> CGFloat {
-        let corner = CGRect(x: picture.maxX - 87, y: picture.maxY - 24, width: 76, height: 15), rows = lines(corner, to: 2)
-        let shades = rows.flatMap { $0 }.sorted(), ground = Int(shades[shades.count / 2])
-        let ink = rows.compactMap { row in row.enumerated().first { abs(Int($0.element) - ground) > 20 }?.offset }.min()
-        let wide = ink.map { corner.width - CGFloat($0) / 2 } ?? 0
+        let corner = CGRect(x: picture.maxX - 87, y: picture.maxY - 24, width: 76, height: 15).integral
+        let rows = points(corner, in: XCUIScreen.main.screenshot().image), shades = rows.flatMap { $0 }.sorted()
+        let ground = shades.isEmpty ? 0 : Int(shades[shades.count / 2])
+        let ink = rows.compactMap { row in row.firstIndex { abs(Int($0) - ground) > 12 } }.min()
+        let wide = ink.map { corner.width - CGFloat($0) } ?? 0
         say("the name on the picture is \(wide) points wide")
         return wide
     }
