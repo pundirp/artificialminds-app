@@ -1,7 +1,8 @@
-Brief 8: the four cures and what they could have broken
+Brief 8: the ending of an essay, and Home after a tap on the clock beside build 50
 app: main bc5154d1 (build 52)
 devices: se pro ipad
 commit: bc5154d1b7454eadd28ff5bbec3d1ac434b0c300
 site: ab86eee16c22bc9bf7bda709c423618e6df7e4e4
 wait: 5
 where: mac
+apps: b50=1b478aba938bc2db2b18cdfad39b776e54eb15eb

@@ -1,437 +1,336 @@
 {
 "se": [
 {
-"do": "host",
-"what": "textsize",
-"to": "accessibility-extra-extra-extra-large",
-"name": "textsize-accessibility-extra-extra-extra-large",
-"settle": 1.5,
-"shot": false
+"do": "swap",
+"to": "b50",
+"fresh": true,
+"name": "swap-b50",
+"shot": false,
+"settle": 1.5
 },
 {
 "do": "launch",
-"name": "big",
+"name": "k-top-50",
 "args": [],
 "settle": 2.5
 },
 {
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
+"do": "drag",
+"y1": 0.75,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "k-down-50",
+"settle": 2
 },
 {
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
+"do": "tapxy",
+"x": 0.13,
+"y": 0.012,
+"name": "k-clock-50",
+"settle": 3
+},
+{
+"do": "terminate",
+"name": "q",
+"shot": false,
+"settle": 1
+},
+{
+"do": "host",
+"what": "start",
+"to": "plain",
+"name": "start",
+"settle": 0,
 "shot": false
 },
 {
-"do": "tap",
-"name": "g-set-ax",
-"id": "menu-settings",
-"settle": 1.8
-},
-{
-"do": "dump-only",
-"name": "g-set-ax-l",
-"dump": true,
-"all": true,
+"do": "wait",
+"seconds": 5,
+"name": "w",
 "shot": false,
-"settle": 0.2
+"settle": 0
 },
 {
-"do": "walk",
-"name": "g-set-ax",
-"max": 6
+"do": "shot",
+"name": "k-clock-start-50"
 },
 {
-"do": "until",
-"has": "Send a message",
-"name": "g-foot-ax",
-"max": 4,
-"from": 0.7,
-"to": 0.4
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.75,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "k-down2-50",
+"settle": 2
+},
+{
+"do": "tapxy",
+"x": 0.13,
+"y": 0.012,
+"name": "k-clock2-50",
+"settle": 3
 },
 {
 "do": "rotate",
 "to": "left",
-"name": "g-left-ax",
+"name": "k-left-50",
 "settle": 2.5
-},
-{
-"do": "walk",
-"name": "g-left-ax",
-"max": 6
 },
 {
 "do": "rotate",
 "to": "portrait",
-"name": "g-up-ax",
+"name": "k-up-50",
 "settle": 2.5
 },
 {
-"do": "root",
-"name": "root",
+"do": "terminate",
+"name": "q",
 "shot": false,
-"settle": 0.8
+"settle": 1
 },
 {
 "do": "host",
-"what": "textsize",
-"to": "extra-extra-extra-large",
-"name": "textsize-extra-extra-extra-large",
-"settle": 1.5,
+"what": "start",
+"to": "plain",
+"name": "start",
+"settle": 0,
 "shot": false
 },
 {
-"do": "launch",
-"name": "xxxl",
-"args": [],
-"settle": 2.5
+"do": "wait",
+"seconds": 5,
+"name": "w",
+"shot": false,
+"settle": 0
 },
 {
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
+"do": "shot",
+"name": "k-turned-start-50"
 },
 {
 "do": "tap",
-"name": "m",
-"label": "Menu",
+"name": "h",
+"label": "Home",
 "type": "button",
+"settle": 1.5,
 "shot": false
 },
 {
-"do": "tap",
-"name": "g-set-xxxl",
-"id": "menu-settings",
-"settle": 1.8
+"do": "drag",
+"y1": 0.75,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "k-down3-50",
+"settle": 2
 },
 {
-"do": "dump-only",
-"name": "g-set-xxxl-l",
-"dump": true,
-"all": true,
+"do": "fling",
+"times": 3,
+"dir": "down",
+"name": "k-finger-50",
+"settle": 2.5
+},
+{
+"do": "terminate",
+"name": "q",
 "shot": false,
-"settle": 0.2
-},
-{
-"do": "walk",
-"name": "g-set-xxxl",
-"max": 4
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
+"settle": 1
 },
 {
 "do": "host",
-"what": "textsize",
-"to": "large",
-"name": "textsize-large",
-"settle": 1.5,
+"what": "start",
+"to": "plain",
+"name": "start",
+"settle": 0,
 "shot": false
+},
+{
+"do": "wait",
+"seconds": 5,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "shot",
+"name": "k-finger-start-50"
 }
 ],
 "pro": [
 {
-"do": "host",
-"what": "textsize",
-"to": "accessibility-extra-extra-extra-large",
-"name": "textsize-accessibility-extra-extra-extra-large",
-"settle": 1.5,
-"shot": false
+"do": "swap",
+"to": "b50",
+"fresh": true,
+"name": "swap-b50",
+"shot": false,
+"settle": 1.5
 },
 {
 "do": "launch",
-"name": "big",
+"name": "k-top-50",
 "args": [],
 "settle": 2.5
 },
 {
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
+"do": "drag",
+"y1": 0.75,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "k-down-50",
+"settle": 2
 },
 {
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
+"do": "tapxy",
+"x": 0.13,
+"y": 0.012,
+"name": "k-clock-50",
+"settle": 3
+},
+{
+"do": "terminate",
+"name": "q",
+"shot": false,
+"settle": 1
+},
+{
+"do": "host",
+"what": "start",
+"to": "plain",
+"name": "start",
+"settle": 0,
 "shot": false
 },
 {
-"do": "tap",
-"name": "g-set-ax",
-"id": "menu-settings",
-"settle": 1.8
-},
-{
-"do": "dump-only",
-"name": "g-set-ax-l",
-"dump": true,
-"all": true,
+"do": "wait",
+"seconds": 5,
+"name": "w",
 "shot": false,
-"settle": 0.2
+"settle": 0
 },
 {
-"do": "walk",
-"name": "g-set-ax",
-"max": 6
+"do": "shot",
+"name": "k-clock-start-50"
 },
 {
-"do": "until",
-"has": "Send a message",
-"name": "g-foot-ax",
-"max": 4,
-"from": 0.7,
-"to": 0.4
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.75,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "k-down2-50",
+"settle": 2
+},
+{
+"do": "tapxy",
+"x": 0.13,
+"y": 0.012,
+"name": "k-clock2-50",
+"settle": 3
 },
 {
 "do": "rotate",
 "to": "left",
-"name": "g-left-ax",
-"settle": 2.5
-},
-{
-"do": "walk",
-"name": "g-left-ax",
-"max": 6
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "g-up-ax",
-"settle": 2.5
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "host",
-"what": "textsize",
-"to": "extra-extra-extra-large",
-"name": "textsize-extra-extra-extra-large",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "launch",
-"name": "xxxl",
-"args": [],
-"settle": 2.5
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false
-},
-{
-"do": "tap",
-"name": "g-set-xxxl",
-"id": "menu-settings",
-"settle": 1.8
-},
-{
-"do": "dump-only",
-"name": "g-set-xxxl-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "walk",
-"name": "g-set-xxxl",
-"max": 4
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "host",
-"what": "textsize",
-"to": "large",
-"name": "textsize-large",
-"settle": 1.5,
-"shot": false
-}
-],
-"ipad": [
-{
-"do": "host",
-"what": "textsize",
-"to": "accessibility-extra-extra-extra-large",
-"name": "textsize-accessibility-extra-extra-extra-large",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "launch",
-"name": "big",
-"args": [],
-"settle": 2.5
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false
-},
-{
-"do": "tap",
-"name": "g-set-ax",
-"id": "menu-settings",
-"settle": 1.8
-},
-{
-"do": "dump-only",
-"name": "g-set-ax-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "walk",
-"name": "g-set-ax",
-"max": 6
-},
-{
-"do": "until",
-"has": "Send a message",
-"name": "g-foot-ax",
-"max": 4,
-"from": 0.7,
-"to": 0.4
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "g-left-ax",
-"settle": 2.5
-},
-{
-"do": "walk",
-"name": "g-left-ax",
-"max": 6
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "g-up-ax",
-"settle": 2.5
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "host",
-"what": "textsize",
-"to": "extra-extra-extra-large",
-"name": "textsize-extra-extra-extra-large",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "launch",
-"name": "xxxl",
-"args": [],
-"settle": 2.5
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false
-},
-{
-"do": "tap",
-"name": "g-set-xxxl",
-"id": "menu-settings",
-"settle": 1.8
-},
-{
-"do": "dump-only",
-"name": "g-set-xxxl-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "walk",
-"name": "g-set-xxxl",
-"max": 4
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "g-xxxl-turn-left",
-"settle": 2.5
-},
-{
-"do": "rotate",
-"to": "right",
-"name": "g-xxxl-turn-right",
+"name": "k-left-50",
 "settle": 2.5
 },
 {
 "do": "rotate",
 "to": "portrait",
-"name": "g-xxxl-turn-up",
+"name": "k-up-50",
 "settle": 2.5
 },
 {
-"do": "root",
-"name": "root",
+"do": "terminate",
+"name": "q",
 "shot": false,
-"settle": 0.8
+"settle": 1
 },
 {
 "do": "host",
-"what": "textsize",
-"to": "large",
-"name": "textsize-large",
+"what": "start",
+"to": "plain",
+"name": "start",
+"settle": 0,
+"shot": false
+},
+{
+"do": "wait",
+"seconds": 5,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "shot",
+"name": "k-turned-start-50"
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
 "settle": 1.5,
 "shot": false
+},
+{
+"do": "drag",
+"y1": 0.75,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "k-down3-50",
+"settle": 2
+},
+{
+"do": "fling",
+"times": 3,
+"dir": "down",
+"name": "k-finger-50",
+"settle": 2.5
+},
+{
+"do": "terminate",
+"name": "q",
+"shot": false,
+"settle": 1
+},
+{
+"do": "host",
+"what": "start",
+"to": "plain",
+"name": "start",
+"settle": 0,
+"shot": false
+},
+{
+"do": "wait",
+"seconds": 5,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "shot",
+"name": "k-finger-start-50"
 }
 ]
 }

@@ -1,0 +1,89 @@
+# Duet's timing for brief 8, part 4: a Release build of the app, five cold starts on two simulators, one simulator at a time.
+# Runs only on a push to duet/walk8 that changes .github/duet/time.txt. No secret, no certificate, nothing uploaded to Apple.
+# The one change to the app: a request to the live site is answered as with no connection, since a Release build has no test switches.
+name: duet-time8
+
+on:
+  push:
+    branches: ['duet/walk8']
+    paths: ['.github/duet/time.txt']
+
+permissions:
+  contents: read
+
+jobs:
+  time:
+    name: Walk
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 29
+    concurrency:
+      group: duet-walk-mac
+      cancel-in-progress: false
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Get the app and this script (quiet)
+        timeout-minutes: 5
+        run: |
+          exec 2> /dev/null
+          case "$RUNNER_NAME" in am-mac|am-mac-2|am-mac-3) ;; *) echo "DUET STOP: unknown runner"; exit 1;; esac
+          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2> /dev/null || true
+          git init -q . > /dev/null 2>&1
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "$GITHUB_SHA" > /dev/null 2>&1 || { echo "DUET fetch failed"; exit 1; }
+          git checkout -q FETCH_HEAD > /dev/null 2>&1; MINE="$(git rev-parse HEAD)"; APP="$(grep '^commit:' .github/duet/time.txt | cut -d' ' -f2)"
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "$APP" > /dev/null 2>&1 || { echo "DUET the app cannot be fetched"; exit 1; }
+          git checkout -q FETCH_HEAD > /dev/null 2>&1; git checkout -q "$MINE" -- .github/duet > /dev/null 2>&1
+          echo "DUET the app is $(git rev-parse --short HEAD)"; mkdir -p .duet out
+      - name: Build for release
+        timeout-minutes: 15
+        run: |
+          exec 2> /dev/null
+          python3 -I - <<'PY'
+          p = "AMCore/Sources/AMCore/Sync/HTTP.swift"; s = open(p).read()
+          a = "    public func send(_ request: HTTPRequest) async throws -> HTTPResponse {\n"; assert s.count(a) == 1
+          open(p, "w").write(s.replace(a, a + "        if request.method != \"NONE\" { throw NetError.offline }\n"))
+          PY
+          [ $? = 0 ] || { echo "DUET the network could not be cut"; exit 1; }
+          BIN="$(sh tools/install-xcodegen.sh 2> /dev/null)"
+          "$BIN/xcodegen" generate --spec project.yml > /dev/null 2>&1
+          python3 -I .github/duet/nolinks.py App/Resources/ArtificialMinds.entitlements
+          T0=$(date +%s); rc=0
+          xcodebuild build -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -configuration Release -destination "generic/platform=iOS Simulator" \
+            -derivedDataPath "$PWD/DerivedData" ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CURRENT_PROJECT_VERSION=99 CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= CODE_SIGNING_REQUIRED=NO > .duet/raw.log 2>&1 || rc=$?
+          { grep -E "error:|\*\* BUILD" .duet/raw.log || true; } | head -20 | python3 -I -u .github/duet/scrub.py || true
+          rm -f .duet/raw.log; echo "DUET build rc=$rc, $(( $(date +%s) - T0 )) s"
+          A=DerivedData/Build/Products/Release-iphonesimulator/ArtificialMinds.app
+          echo "DUET test switches in it: $(strings "$A/ArtificialMinds" | grep -c uiTesting)"
+          exit "$rc"
+      - name: Five starts on each
+        timeout-minutes: 20
+        run: |
+          exec 2> /dev/null
+          python3 -I -u .github/duet/timing.py DerivedData/Build/Products/Release-iphonesimulator/ArtificialMinds.app out "$GITHUB_RUN_ID" | python3 -I -u .github/duet/scrub.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: round-1
+          path: out
+          retention-days: 1
+          compression-level: 0
+
+  publish:
+    name: Publish pictures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      actions: read
+    env:
+      REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Get the publisher (this commit)
+        run: |
+          git init -q src && cd src && git fetch -q --depth 1 "https://github.com/$REPO.git" "$GITHUB_SHA" && git checkout -q FETCH_HEAD -- .github/duet
+          python3 -c "import PIL" 2> /dev/null || python3 -m pip install -q pillow
+          python3 -m pip install -q imageio-ffmpeg
+      - name: This run's rounds, as they finish
+        run: python3 -u src/.github/duet/publish.py "$GITHUB_RUN_ID"
