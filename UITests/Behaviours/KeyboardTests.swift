@@ -91,6 +91,35 @@ final class KeyboardTests: FingerCase {
         goes(app.readerLogo, "the essay, after a second Escape")
     }
 
+    func testEscapeLook() throws {
+        try needsTheTestKeyboard()
+        continueAfterFailure = true
+        func keys(_ at: String) { say(at + ": " + app.staticTexts["reader-trace-keys"].firstMatch.label.replacingOccurrences(of: "\n", with: " | ")) }
+        launch(page: Essay.truck.path + "#s1")
+        let two = app.webViews.links.matching(NSPredicate(format: "label == '2'")).firstMatch
+        bring(two, "the number of source 2")
+        tap(two, "the number of source 2")
+        closesAlone(app.scrollViews["reader-note"].firstMatch, "the note", over: app.readerLogo)
+        keys("note")
+        tap(inFront(buttons("Share")), "Share in the bar")
+        appears(any("share-heading"), "the panel")
+        tap(app.buttons["More options"].firstMatch, "More options")
+        let system = app.descendants(matching: .any).matching(NSPredicate(format: "identifier == 'ActivityListView' OR label IN {'Add to Reading List', 'Reminders'}")).firstMatch
+        appears(system, "the system's sheet", within: 40)
+        closesAlone(system, "the system's sheet", over: any("share-heading"))
+        closesAlone(any("share-heading"), "the panel", over: app.readerLogo)
+        keys("system sheet")
+        guard let words = pageWordsInSight().filter({ $0.label.count > 90 && readable.contains($0.frame) }).max(by: { $0.label.count < $1.label.count }) else { return XCTFail("no words to select") }
+        restOn(CGPoint(x: words.frame.midX, y: words.frame.minY + 14))
+        sleep(2)
+        tap(inFront(buttons("Share")), "Share over selected words")
+        if !comes(within: 3, { any("share-heading").exists }) { tap(inFront(buttons("Share")), "Share once more") }
+        closesAlone(any("share-heading"), "the panel over selected words", over: app.readerLogo)
+        keys("selected words")
+        press(.escape)
+        goes(app.readerLogo, "the essay")
+    }
+
     /// One Escape closes this panel, and a second later the screen under it still stands.
     private func closesAlone(_ panel: XCUIElement, _ name: String, over screen: XCUIElement, line: UInt = #line) {
         appears(panel, name, line: line)
