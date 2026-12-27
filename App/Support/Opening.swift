@@ -117,7 +117,7 @@ struct OpeningOverlay: View {
         if Opening.shared.plays {
             OpeningPicture()
                 .dynamicTypeSize(...DynamicTypeSize.xxxLarge)        // as the bar's name
-                .background(InputWatch(keys: !(Opening.shared.lifts && Self.overTheSidebar)))
+                .background(InputWatch(keys: true))
                 .allowsHitTesting(false).accessibilityHidden(true)
                 .onAppear { Opening.shared.start() }
                 .onChange(of: [model.tab.rawValue, model.openScreenKey, model.openHomeCard, "\(model.showSearch) \(model.showSettings) \(model.backToTop.count)"] as [String?]) {

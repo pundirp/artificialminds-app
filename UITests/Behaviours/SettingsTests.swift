@@ -26,6 +26,8 @@ final class SettingsTests: FingerCase {
                     openSettings()
                     sleep(1)
                     keep("settings-\(size)-\(way == .portrait ? "upright" : "side")")
+                    say("SIZELOG \(size) \(any("size-log").label)")
+                    say("last row \(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Send a message'")).firstMatch.frame), traces \(any("keep-trace").frame) \(any("settings-trace").frame)")
                     say("\(size): \(atRest(app.scrollViews.containing(.any, identifier: "size-slider").firstMatch)) in \(window)")
                     closeSettings()
                 }
