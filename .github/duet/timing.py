@@ -3,7 +3,7 @@ Usage: timing.py APP OUT RUNID. Makes its own simulators, named am-ci-<run id>-<
 import json, os, re, signal, subprocess, sys, time
 app, out, run = sys.argv[1:4]
 BUNDLE = "org.artificial-minds.app"
-WANT = (("pro", "iPhone 17 Pro"), ("se", "iPhone SE (3rd generation)"))
+WANT = (("se", "iPhone SE (3rd generation)"),)       # the iPhone 17 Pro was timed in run 52096135385
 def sim(*a, t=60):
     try: return subprocess.run(["xcrun", "simctl", *a], capture_output=True, text=True, timeout=t, stdin=subprocess.DEVNULL)
     except subprocess.TimeoutExpired: return subprocess.CompletedProcess(a, 124, "", "")
@@ -40,7 +40,12 @@ for key, kind in WANT:
         time.sleep(40)          # what a simulator does after its first start
         sim("install", u, app, t=120); time.sleep(8)
         for n in range(6):      # 0: the first start after the install, which is not counted
-            sim("terminate", u, BUNDLE); time.sleep(5)
+            sim("terminate", u, BUNDLE)
+            for _ in range(15):      # a quiet Mac before each start, up to 150 s
+                o, x, l = busy(u)
+                if not o and not x: break
+                time.sleep(10)
+            time.sleep(5)
             before = busy(u); p, t0 = film(u, f"home-{key}-{n}"); time.sleep(1.0)
             a = time.time(); r = sim("launch", u, BUNDLE); b = time.time()
             time.sleep(7); p.send_signal(signal.SIGINT)
