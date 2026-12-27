@@ -1,7 +1,7 @@
-Brief 7: the gallery's viewer on iPhone SE at the largest text
-app: main 1b478aba (build 50)
-devices: se
-commit: 1b478aba938bc2db2b18cdfad39b776e54eb15eb
-site: 3d94c95ba7748687661f4519291200ae619aa231
+Brief 8: the four cures and what they could have broken
+app: main bc5154d1 (build 52)
+devices: se pro ipad
+commit: bc5154d1b7454eadd28ff5bbec3d1ac434b0c300
+site: ab86eee16c22bc9bf7bda709c423618e6df7e4e4
 wait: 5
 where: mac

@@ -1,0 +1,437 @@
+{
+"se": [
+{
+"do": "host",
+"what": "textsize",
+"to": "accessibility-extra-extra-extra-large",
+"name": "textsize-accessibility-extra-extra-extra-large",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "launch",
+"name": "big",
+"args": [],
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false
+},
+{
+"do": "tap",
+"name": "g-set-ax",
+"id": "menu-settings",
+"settle": 1.8
+},
+{
+"do": "dump-only",
+"name": "g-set-ax-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "walk",
+"name": "g-set-ax",
+"max": 6
+},
+{
+"do": "until",
+"has": "Send a message",
+"name": "g-foot-ax",
+"max": 4,
+"from": 0.7,
+"to": 0.4
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "g-left-ax",
+"settle": 2.5
+},
+{
+"do": "walk",
+"name": "g-left-ax",
+"max": 6
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "g-up-ax",
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "host",
+"what": "textsize",
+"to": "extra-extra-extra-large",
+"name": "textsize-extra-extra-extra-large",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "launch",
+"name": "xxxl",
+"args": [],
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false
+},
+{
+"do": "tap",
+"name": "g-set-xxxl",
+"id": "menu-settings",
+"settle": 1.8
+},
+{
+"do": "dump-only",
+"name": "g-set-xxxl-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "walk",
+"name": "g-set-xxxl",
+"max": 4
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "host",
+"what": "textsize",
+"to": "large",
+"name": "textsize-large",
+"settle": 1.5,
+"shot": false
+}
+],
+"pro": [
+{
+"do": "host",
+"what": "textsize",
+"to": "accessibility-extra-extra-extra-large",
+"name": "textsize-accessibility-extra-extra-extra-large",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "launch",
+"name": "big",
+"args": [],
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false
+},
+{
+"do": "tap",
+"name": "g-set-ax",
+"id": "menu-settings",
+"settle": 1.8
+},
+{
+"do": "dump-only",
+"name": "g-set-ax-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "walk",
+"name": "g-set-ax",
+"max": 6
+},
+{
+"do": "until",
+"has": "Send a message",
+"name": "g-foot-ax",
+"max": 4,
+"from": 0.7,
+"to": 0.4
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "g-left-ax",
+"settle": 2.5
+},
+{
+"do": "walk",
+"name": "g-left-ax",
+"max": 6
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "g-up-ax",
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "host",
+"what": "textsize",
+"to": "extra-extra-extra-large",
+"name": "textsize-extra-extra-extra-large",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "launch",
+"name": "xxxl",
+"args": [],
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false
+},
+{
+"do": "tap",
+"name": "g-set-xxxl",
+"id": "menu-settings",
+"settle": 1.8
+},
+{
+"do": "dump-only",
+"name": "g-set-xxxl-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "walk",
+"name": "g-set-xxxl",
+"max": 4
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "host",
+"what": "textsize",
+"to": "large",
+"name": "textsize-large",
+"settle": 1.5,
+"shot": false
+}
+],
+"ipad": [
+{
+"do": "host",
+"what": "textsize",
+"to": "accessibility-extra-extra-extra-large",
+"name": "textsize-accessibility-extra-extra-extra-large",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "launch",
+"name": "big",
+"args": [],
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false
+},
+{
+"do": "tap",
+"name": "g-set-ax",
+"id": "menu-settings",
+"settle": 1.8
+},
+{
+"do": "dump-only",
+"name": "g-set-ax-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "walk",
+"name": "g-set-ax",
+"max": 6
+},
+{
+"do": "until",
+"has": "Send a message",
+"name": "g-foot-ax",
+"max": 4,
+"from": 0.7,
+"to": 0.4
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "g-left-ax",
+"settle": 2.5
+},
+{
+"do": "walk",
+"name": "g-left-ax",
+"max": 6
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "g-up-ax",
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "host",
+"what": "textsize",
+"to": "extra-extra-extra-large",
+"name": "textsize-extra-extra-extra-large",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "launch",
+"name": "xxxl",
+"args": [],
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false
+},
+{
+"do": "tap",
+"name": "g-set-xxxl",
+"id": "menu-settings",
+"settle": 1.8
+},
+{
+"do": "dump-only",
+"name": "g-set-xxxl-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "walk",
+"name": "g-set-xxxl",
+"max": 4
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "g-xxxl-turn-left",
+"settle": 2.5
+},
+{
+"do": "rotate",
+"to": "right",
+"name": "g-xxxl-turn-right",
+"settle": 2.5
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "g-xxxl-turn-up",
+"settle": 2.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "host",
+"what": "textsize",
+"to": "large",
+"name": "textsize-large",
+"settle": 1.5,
+"shot": false
+}
+]
+}
