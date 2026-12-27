@@ -394,6 +394,19 @@ final class DuetWalkTests: XCTestCase {
         case "openapp":
             guard let a = other else { return "no such app" }
             a.activate(); return "state \(a.state.rawValue), frame \(a.frame)"
+        case "reach":   // fast swipes until a thing of a long page stands in the middle of the screen
+            guard let (e, what) = find(s, wait: num(s, "wait", 4)) else { return "NOT FOUND \(spec(s))" }
+            for n in 0..<140 {
+                let y = Double(e.frame.midY - area.minY), h = Double(area.height)
+                if y > h * 2.4 { (webOrStage).swipeUp(velocity: .fast); continue }
+                if y < -h * 1.4 { (webOrStage).swipeDown(velocity: .fast); continue }
+                if y > h * 0.72 || y < h * 0.2 {
+                    let d = max(-0.5, min(0.5, y / h - 0.45)), from = d > 0 ? 0.78 : 0.25
+                    drag(0.5, from, 0.5, from - d, 0.35, 0.15); Thread.sleep(forTimeInterval: 0.3); continue
+                }
+                return "in the middle after \(n) moves: \(what)"
+            }
+            return "NEVER IN SIGHT \(spec(s))"
         case "resize":  // a finger on the corner of the app's window, to a size in points; the system may keep it larger
             let f = app.windows.firstMatch.frame
             let to = CGPoint(x: Double(f.minX) + num(s, "w", 500), y: Double(f.minY) + num(s, "h", 800))
@@ -475,6 +488,7 @@ final class DuetWalkTests: XCTestCase {
     }
     private var anchor = 0
     /// On an iPad the app can stand in a window smaller than the screen. The app's own frame then begins at 0, 0, and the window's says where it is.
+    private var webOrStage: XCUIElement { let w = app.webViews.firstMatch; return w.exists ? w : stage }
     private var pane: CGRect? {
         guard UIDevice.current.userInterfaceIdiom == .pad else { return nil }
         let w = app.windows.firstMatch
