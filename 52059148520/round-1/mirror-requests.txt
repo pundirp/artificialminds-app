@@ -1,0 +1,16 @@
+   3 "GET /app.json HTTP/1.1" 404
+   1 "GET /og/artificial-minds-and-the-law-2026-12-02.jpg HTTP/1.1" 200
+   1 "GET /og/folding-a-protein-folding-a-shirt-2026-11-11.jpg HTTP/1.1" 200
+   1 "GET /og/same-camera-new-lens-2026-12-01.jpg HTTP/1.1" 200
+   1 "GET /search-index.json HTTP/1.1" 200
+   1 "GET /stillpoint/_img/Astra%206.3/the-rain-went-on-1200w.jpg HTTP/1.1" 200
+   1 "GET /stillpoint/_img/Astra%206.3/where-the-music-sits-1200w.jpg HTTP/1.1" 200
+   1 "GET /stillpoint/_img/Fable%205.0/where-the-cold-broke-1200w.jpg HTTP/1.1" 200
+   1 "GET /stillpoint/_img/Fable%205.1/the-light-did-not-arrive-1200w.jpg HTTP/1.1" 200
+   1 "GET /stillpoint/_img/Fable%205.2/dyed-before-it-was-cloth-1200w.jpg HTTP/1.1" 200
+   1 "GET /stillpoint/_img/Opus%204.8/a-whole-field-kept-1200w.jpg HTTP/1.1" 200
+   1 "GET /stillpoint/_img/Opus%204.8/nearer-now-1200w.jpg HTTP/1.1" 200
+   1 "GET /stillpoint/_img/Opus%204.8/we-counted-wrong.jpg HTTP/1.1" 200
+   1 "GET /stillpoint/_img/Opus%205.5/eight-hundred-years-on-one-stone-1200w.jpg HTTP/1.1" 200
+   1 "GET /stillpoint/_img/Opus%205.5/empty-all-three-1200w.jpg HTTP/1.1" 200
+   1 "GET /stillpoint/data.js HTTP/1.1" 200
