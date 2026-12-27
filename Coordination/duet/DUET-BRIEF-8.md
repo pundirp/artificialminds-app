@@ -1,4 +1,4 @@
-WAIT. The build is not ready. Look again in 30 minutes, until 10:00 AM New York time on 27 December 2026.
+GO. Walk `main` at bc5154d1. TestFlight build 52 is made from that commit.
 
 # Brief 8 for Duet: one short walk of the build with your four cures
 
@@ -11,6 +11,8 @@ When the first line says GO, it names the commit and the TestFlight build. The c
 1. The pages inside the app are the website's of commit `ab86eee`. Nine essays now end with a red drop that splits into three dots and settles into a small red square. A tap on the square plays it again.
 2. The cures of your four faults from WALK-6: the opening on a sideways iPad, the last row of Settings on the iPad, Home's place when an iPhone is turned, and the last word of a gallery description.
 3. The test system has 65 checks back. You need not look at the tests.
+
+Known and open, so you need not report them again: after a quit with a gallery picture open, the first tap on Close may do nothing and a second one closes it. On an iPad a key pressed in the last half second of the opening does not end it. On a folded Duo the rail of tabs stands beside the opening.
 
 ## The work, in this order
 
