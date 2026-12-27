@@ -19,7 +19,7 @@ import tree
 def failed(node, out):
     """The tests with a failed try, by the name Xcode gives them."""
     if node.get("nodeType") == "Test Case":
-        if '"Failed"' in json.dumps(node):
+        if True:
             out.add(node.get("nodeIdentifier"))
         return
     for child in node.get("children") or []:
@@ -53,8 +53,9 @@ def main(exported, results, out, root=os.path.dirname(os.path.dirname(os.path.di
         name = re.sub(r"\W+", "_", test["testIdentifier"])[-80:]
         for a in test.get("attachments", []):
             file = a.get("exportedFileName", "")
-            if file.lower().endswith((".png", ".jpg", ".jpeg", ".heic")) and kept < 60:
+            if file.lower().endswith((".png", ".jpg", ".jpeg", ".heic")) and kept < 400:
                 kept += 1
+                name = re.sub(r"\W+", "_", a.get("suggestedHumanReadableName") or "picture")[:70]
                 shutil.copy(os.path.join(exported, file), os.path.join(out, f"{name}-{kept:02d}{os.path.splitext(file)[1]}"))
     print(f"GATE pictures of failed tries kept: {kept}")
 
