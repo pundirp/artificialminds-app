@@ -1,4 +1,4 @@
-Brief 7: Home turned on its side and back, and the opening on one simulator at a time
+Brief 7: Contents, the iPad turned with Contents and Share open, VoiceOver and the largest text
 app: main 1b478aba (build 50)
 devices: se pro ipad
 commit: 1b478aba938bc2db2b18cdfad39b776e54eb15eb
