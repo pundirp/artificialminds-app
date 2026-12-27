@@ -162,7 +162,17 @@ final class SettingsTests: FingerCase {
             XCTAssertEqual((keep.value as? String)?.hasPrefix("Off"), true, "a finger that scrolled over the switch left it off")
         }
 
-        // The words pass under the title's bar, which is paper alone from the title to the way out.
+        // On an iPad Pro 13-inch held upright all of Settings fits, at the largest text too (gate run 52082855043), so nothing can pass under its title.
+        if isPad { closeSettings() } else { theWordsPassUnderACleanTitle(in: list) }
+
+        launch(textSize: "AccessibilityXXXL")
+        XCTAssertGreaterThan(openSettings().height, window.height * (isPad ? 0.6 : 0.7), "at the largest text the list has most of the height")
+    }
+
+    /// The title's bar is paper alone from the title to the way out, also with the slider under it. The finger that brings it there starts
+    /// on the slider and leaves the size as it was. Then Close closes.
+    private func theWordsPassUnderACleanTitle(in list: CGRect) {
+        let slider = sizeSlider, done = inFront(buttons("Close")), title = any("settings-title"), stood = done.frame, size = slider.name
         let s = bring(slider.element, "the slider", in: list)
         drag(-(s.midY - stood.midY), in: list, from: CGPoint(x: s.midX, y: s.maxY - 4), speed: 300, hold: 0.5)
         let now = atRest(slider.element), t = title.frame
@@ -170,10 +180,8 @@ final class SettingsTests: FingerCase {
         XCTAssertLessThan(now.minY, stood.maxY, "the slider has gone under the title")
         let gap = stood.height / 8, bar = CGRect(x: t.maxX + gap, y: stood.minY + gap, width: stood.minX - t.maxX - gap - gap, height: stood.height - gap - gap)
         XCTAssertLessThan(look(bar).ink, Self.blankInk, "nothing shows through behind the title")
+        XCTAssertEqual(slider.name, size, "a finger that scrolled from the slider chose none")
         tap(done, "Close")
         goes(title, "Settings, after Close")
-
-        launch(textSize: "AccessibilityXXXL")
-        XCTAssertGreaterThan(openSettings().height, window.height * (isPad ? 0.6 : 0.7), "at the largest text the list has most of the height")
     }
 }

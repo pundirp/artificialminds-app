@@ -19,6 +19,20 @@ extension View {
     func roomForKeyboard() -> some View { modifier(KeyboardRoom()) }
 }
 
+/// For a sheet that has no field and is as tall as what it holds: its host leaves the keyboard out of its room altogether. With
+/// `.ignoresSafeArea(.keyboard)` alone the words stand right, and the sheet's height still counts the keyboard that is not there: on an
+/// iPad turned after a search, Settings had 165 to 210 points of empty paper under its last row.
+struct NoKeyboardInSheet: UIViewControllerRepresentable {
+    final class Finder: UIViewController {
+        override func didMove(toParent parent: UIViewController?) {
+            super.didMove(toParent: parent)
+            (parent as? UIHostingController<AnyView>)?.safeAreaRegions = .container
+        }
+    }
+    func makeUIViewController(context: Context) -> Finder { Finder() }
+    func updateUIViewController(_ finder: Finder, context: Context) {}
+}
+
 /// Whether a keyboard stands at the foot of the app's window, by its own frame.
 @Observable @MainActor final class Keyboard {
     static let shared = Keyboard()

@@ -10,6 +10,9 @@ final class ViewerTests: FingerCase {
         launch(.fresh, [Self.namedPictures])
         guard let _ = openAPicture() else { return }
         let close = any("viewer-close").frame
+        goToPicture(1)                       // Eight Hundred Years on One Stone, with no arrow back
+        openTheNote()
+        showsWholeLines("picture 1")
         // Empty, All Three; The Black Meridian; Warm Room
         for (number, words) in [(9, "Three bottles"), (47, "The sun drawn as a tall black slit"), (54, "An empty grey room")] {
             goToPicture(number)
@@ -17,6 +20,7 @@ final class ViewerTests: FingerCase {
             XCTAssertEqual(any("viewer-close").frame, close, "Close stands in one place, also over picture \(number)")
             openTheNote()
             XCTAssertTrue(any("viewer-note").label.hasPrefix(words), "the note of picture \(number) is its own: \(any("viewer-note").label.prefix(50))")
+            showsWholeLines("picture \(number)")
             readTheNoteToItsEnd("picture \(number)")
             XCTAssertEqual(shownPicture(), before, "picture \(number) stays where it is, and as large, when its note opens")
             XCTAssertEqual(any("viewer-title").frame, title, "and so does its title")
@@ -145,6 +149,15 @@ final class ViewerTests: FingerCase {
         tap(any("viewer-about"), "the i")
         appears(any("viewer-note"), "the note")
         XCTAssertEqual(atRest(any("viewer-note")).minX, any("viewer-title").frame.minX, accuracy: 1, "the note starts where the title does")
+    }
+
+    /// All of the note shows where it fits between the picture and the title. Of a longer one whole lines show, and never a part of one.
+    private func showsWholeLines(_ what: String, line at: UInt = #line) {
+        let note = any("viewer-note").frame, part = atRest(app.scrollViews.containing(.any, identifier: "viewer-note").firstMatch)
+        let room = any("viewer-title").frame.minY - shownPicture().maxY, line = (note.height + 4) / ((note.height + 4) / 26).rounded(), lines = (part.height + 4) / line
+        say("\(what): its note is \(note.height) high, \(part.height) of it show, \(lines) lines, between picture and title are \(room)")
+        if note.height <= room - 3 { XCTAssertGreaterThan(part.height, note.height - 0.6, "\(what): the note fits between the picture and the title, and all of it shows", line: at) }
+        XCTAssertEqual(lines, lines.rounded(), accuracy: 0.1, "\(what): the note ends on a whole line", line: at)
     }
 
     /// The arrows at the foot of the screen with the count between them, the title under the picture at the column's left edge and the dots at

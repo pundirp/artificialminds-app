@@ -44,10 +44,16 @@ extension FingerCase {
     /// The share of a part of the screen, as it is now, with a colour that `holds` says yes to (red, green, blue, 0 to 255).
     func share(of part: CGRect, _ holds: (Int, Int, Int) -> Bool) -> Double { share(of: part, in: XCUIScreen.main.screenshot().image, holds) }
 
-    private func share(of part: CGRect, in shot: UIImage, _ holds: (Int, Int, Int) -> Bool) -> Double {
+    /// The same in a picture taken earlier. The screen's picture comes as the panel has it, so on its side the part lies turned in it.
+    func share(of upright: CGRect, in shot: UIImage, _ holds: (Int, Int, Int) -> Bool) -> Double {
+        let all = window
+        guard let cg = shot.cgImage else { return 0 }
+        let turned = (cg.width > cg.height) != (all.width > all.height), left = XCUIDevice.shared.orientation == .landscapeLeft
+        let part = !turned ? upright : left ? CGRect(x: all.height - upright.maxY, y: upright.minX, width: upright.height, height: upright.width)
+            : CGRect(x: upright.minY, y: all.width - upright.maxX, width: upright.height, height: upright.width)
         let w = Int(part.width), h = Int(part.height)
-        guard let cg = shot.cgImage, w > 0, h > 0 else { return 0 }
-        let k = CGFloat(cg.width) / max(1, window.width)
+        guard w > 0, h > 0 else { return 0 }
+        let k = CGFloat(cg.width) / max(1, turned ? all.height : all.width)
         var px = [UInt8](repeating: 0, count: w * h * 4)
         guard let cut = cg.cropping(to: CGRect(x: part.minX * k, y: part.minY * k, width: part.width * k, height: part.height * k)),
               let c = CGContext(data: &px, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!,
