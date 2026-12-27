@@ -153,7 +153,7 @@ struct SettingsView: View {
 @Observable @MainActor final class SizeLog {
     static let shared = SizeLog()
     var lines: [String] = []
-    func add(_ s: String) { lines.append(s); if lines.count > 40 { lines.removeFirst() } }
+    func add(_ s: String) { if lines.contains(s) { return }; lines.append(s); if lines.count > 40 { lines.removeFirst() } }
 }
 
 /// On an iPad Settings is as wide as the system's form sheet and as tall as what it holds, and where the screen has less room it
