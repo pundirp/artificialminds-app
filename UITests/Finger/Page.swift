@@ -105,8 +105,9 @@ extension FingerCase {
           }
           function parts(at, then) {
             var rows = Array.from(document.querySelectorAll('.apx2-rowbtn')), before = words;
+            if (!rows.length) { then(false); return; }
             (function next(i) {
-              if (i === rows.length) { if (rows.length && rows[i - 1].getAttribute('aria-expanded') === 'true') rows[i - 1].click(); setTimeout(then, 100); return; }
+              if (i === rows.length) { if (rows[i - 1].getAttribute('aria-expanded') === 'true') rows[i - 1].click(); setTimeout(function () { then(true); }, 100); return; }
               rows[i].click();
               setTimeout(function () {
                 var frame = seen('.apx2-box')[0], b = frame && frame.getBoundingClientRect();
@@ -134,10 +135,12 @@ extension FingerCase {
               size(1.35);
               setTimeout(function () {
                 look('135');
-                parts('135', function () {
+                parts('135', function (any) {
                   size(1); open(false);
+                  function done() { P.said = JSON.stringify({ path: location.pathname, words: words, faults: faults.slice(0, 12) }); }
+                  if (!any) { done(); return; }
                   // The rows were tapped far down, and there the app keeps the reader through a new size. A finger's scroll ends that.
-                  setTimeout(function () { dispatchEvent(new WheelEvent('wheel')); scrollTo(0, 0); P.said = JSON.stringify({ path: location.pathname, words: words, faults: faults.slice(0, 12) }); }, 300);
+                  setTimeout(function () { dispatchEvent(new WheelEvent('wheel')); scrollTo(0, 0); done(); }, 300);
                 });
               }, 1300);
             });
