@@ -1,11 +1,13 @@
 // The appendix of each essay that has one, as the app shows it: closed under the essay as a list of rows, with the website's own
 // fold. In WebKit with the app's layer on the page, on an iPhone SE and on an iPad, by a finger's tap:
-//   closed    every part stands behind its row, 44 points high or more, and the list is short
+//   closed    every part stands behind its row, 44 points high or more, on the text's column, and the list is short
 //   open      a tap opens the part in place inside its frame, alone, and the row stays under the finger
-//   the bar   the website's slim bar hangs from the foot of the app's bar and follows it, and its X brings the row back
+//   the bar   the website's slim bar hangs from the foot of the app's bar and follows it, clear of a small window's
+//             own buttons, and its X brings the row back
 //   the ways  a row of Contents, a search result and a link in the essay open the part and land clear of the bars, and
 //             "Back to the essay" returns to the line; a number that opens a note leaves the page alone
-//   the place an open part changes neither the essay's place nor its share, and a turn keeps the line
+//   the place an open part changes neither the essay's place nor its share, and a turn keeps the line. A look into
+//             the appendix from the middle of the essay moves no place and finishes nothing, also once the part is closed
 //   Escape    closes the part first, and goes back only when none is open
 //   node Tests/pages/appendix.mjs [page id ...]       exits 1 when it finds a fault
 import os from 'node:os';
@@ -29,8 +31,9 @@ const HELP = () => {
   function state() {
     const bar = document.querySelector('.apx2-bar'), b = bar.getBoundingClientRect(), frame = document.querySelector('.apx2-box'), f = frame.getBoundingClientRect();
     return { open: parts().filter((p) => p.btn.getAttribute('aria-expanded') === 'true').map((p) => p.row.id), drawn: parts().filter((p) => p.blocks.some((e) => e.getBoundingClientRect().height > 0)).map((p) => p.row.id),
-      rows: parts().map((p) => { const r = p.btn.getBoundingClientRect(); return { top: r.top, high: r.height, size: parseFloat(getComputedStyle(p.btn).fontSize), red: getComputedStyle(p.btn.querySelector('.apx2-x')).color }; }),
-      bar: bar.hidden ? null : { top: b.top, bottom: b.bottom }, frame: frame.hidden ? null : { left: f.left, right: f.right, top: f.top, bottom: f.bottom }, y: scrollY, wide: document.documentElement.clientWidth, high: innerHeight };
+      rows: parts().map((p) => { const r = p.btn.getBoundingClientRect(); return { top: r.top, high: r.height, left: r.left, right: r.right, size: parseFloat(getComputedStyle(p.btn).fontSize), red: getComputedStyle(p.btn.querySelector('.apx2-x')).color }; }),
+      bar: bar.hidden ? null : { top: b.top, bottom: b.bottom, words: Math.min(...[...bar.querySelectorAll('.apx2-bl, .apx2-bt')].filter((e) => e.offsetWidth).map((e) => e.getBoundingClientRect().left)), cross: bar.querySelector('.apx2-x').getBoundingClientRect().right },
+      column: (({ left, right }) => ({ left, right }))(document.querySelector('nav.cr').getBoundingClientRect()), head: (() => { const g = document.createRange(); g.selectNodeContents(document.querySelector('[data-apx2-head]') || document.querySelector('.apx2-zh')); const r = g.getBoundingClientRect(); return { left: r.left, gap: top(parts()[0].row) - r.bottom }; })(), frame: frame.hidden ? null : { left: f.left, right: f.right, top: f.top, bottom: f.bottom }, y: scrollY, wide: document.documentElement.clientWidth, high: innerHeight };
   }
   window.T = { wait, frames, parts, top, finger, place, rest, blockAt, clear, state };
 };
@@ -51,6 +54,13 @@ async function essay(browser, s, target, size, fault) {
   const shut = await look(), list = await page.evaluate(() => T.top(document.querySelector('nav.cr')) - T.top(T.parts()[0].row));
   says(!shut.open.length && !shut.drawn.length && !shut.frame && !shut.bar, `parts stand open when the page opens: ${shut.open.concat(shut.drawn)}`);
   says(shut.rows.every((r) => r.high >= 44), `a row is ${Math.min(...shut.rows.map((r) => r.high))} points high`);
+  // Contents, the cards under the essay and its text share one column. The page was opened at this width.
+  const lined = (s, when) => {
+    says(s.rows.every((r) => near(r.left, s.column.left, 2) && near(r.right, s.column.right, 2)) && near(s.head.left, s.column.left, 4), `${when} the list stands at ${JSON.stringify(s.rows.map((r) => [Math.round(r.left), Math.round(r.right)]))}, its heading at ${Math.round(s.head.left)}, and the column goes from ${Math.round(s.column.left)} to ${Math.round(s.column.right)}`);
+    const em = s.rows[0].size;
+    says(s.head.gap > .8 * em && s.head.gap < 1.4 * em, `${when} the first row stands ${Math.round(s.head.gap)} points under its heading`);
+  };
+  lined(shut, 'closed,');
   says(list < 100 * n + 130, `the closed list of ${n} is ${Math.round(list)} points long`);
   const own = await page.evaluate(() => { const p = T.place(); return p && { back: p.inBack, chapter: p.headingId, progress: p.progress }; });
   says(own && !own.back && !ids.includes(own.chapter), `at the closed list the place is ${JSON.stringify(own)}`);
@@ -58,7 +68,7 @@ async function essay(browser, s, target, size, fault) {
   for (let k = 0; k < n; k++) {
     const row = page.locator('.apx2-rowbtn').nth(k), id = await page.evaluate((k) => T.parts()[k].row.id, k), at = `part ${id.slice(5).toUpperCase()}: `;
     // A finger opens it, while the part before it stands open.
-    const before = await page.evaluate((k) => { T.finger(); scrollTo(0, scrollY + T.top(T.parts()[k].row) - innerHeight * .45); return T.rest().then(() => T.state()); }, k);
+    const before = await page.evaluate(async (k) => { T.finger(); scrollTo(0, 2500); await T.rest(); T.finger(); scrollTo(0, scrollY + T.top(T.parts()[k].row) - innerHeight * .45); return T.rest().then(() => T.state()); }, k);
     await row.tap();
     const on = await look();
     says(on.open.join() === id && on.drawn.join() === id, `${at}after a tap these are open: ${on.open}, and drawn: ${on.drawn}`);
@@ -73,8 +83,9 @@ async function essay(browser, s, target, size, fault) {
     says(inside && inside.inBack && (!ids.length || inside.headingId === ids[k]), `${at}inside it the place is ${JSON.stringify(inside && [inside.headingId, inside.inBack])}`);
     says(!deep.bar || near(deep.bar.top, size.top, 1), `${at}the slim bar stands at ${deep.bar && deep.bar.top}, the app's bar ends at ${size.top}`);
     says(deep.bar || long < 500, `${at}no slim bar stands over a part ${Math.round(long)} points long`);
-    await send({ type: 'bar', up: false, height: size.top - size.clock });
+    await send({ type: 'bar', up: false, height: size.top - size.clock, corner: 64 });
     const away = await look();
+    says(!away.bar || away.bar.words >= 64, `${at}the slim bar's words start at ${away.bar && Math.round(away.bar.words)}, and a small window's buttons end at 64`);
     says(!away.bar || near(away.bar.top, size.clock, 1), `${at}with the app's bar away the slim bar stands at ${away.bar && away.bar.top}, the clock ends at ${size.clock}`);
     await send({ type: 'bar', up: true });
     await page.evaluate(() => T.rest());
@@ -89,7 +100,22 @@ async function essay(browser, s, target, size, fault) {
       await page.evaluate(() => { T.finger(); scrollTo(0, 2500); return T.rest(); });
       await send({ type: 'goto', steps: [{ kind: 'heading', id: ids[k] }], tint: true });
       const there = await look(), kept = await page.evaluate(() => ({ p: T.place(), on: document.activeElement.closest('.apx2-row')?.id }));
+      says(kept.p?.inBack && !kept.p.atEnd, `${at}Contents from the middle of the essay has the place ${JSON.stringify([kept.p?.inBack, kept.p?.atEnd])}`);
       says(there.open.join() === id && near(there.rows[k].top, line, 3) && kept.p?.headingId === ids[k] && kept.on === id, `${at}Contents lands with its row at ${Math.round(there.rows[k].top)}, ${there.open || 'none'} open, and marks ${kept.p?.headingId}`);
+    }
+    // A look and its end: down in the part, its X, a little scroll at the list. No place of the essay, and not its end. Back in the
+    // essay the place is the reader's again.
+    if (ids[k]) {
+      const said = await page.evaluate(async (k) => {
+        const out = [], since = () => { out.push(...window.__am.filter((m) => m.type === 'place').map((m) => [m.inBack, m.atEnd])); window.__am.length = 0; };
+        T.finger(); scrollBy(0, 300); await T.rest(); since();
+        T.parts()[k].btn.click(); await T.rest(); since();
+        T.finger(); scrollBy(0, -40); await T.rest(); since();
+        T.finger(); scrollBy(0, -2 * innerHeight); await T.rest();
+        return { look: out, back: T.place() };
+      }, k);
+      says(said.look.length > 1 && said.look.every(([back, end]) => back && !end), `${at}a look by Contents has the places ${JSON.stringify(said.look)}: [in the back, at the end]`);
+      says(said.back && !said.back.inBack && !said.back.atEnd, `${at}two screens up in the essay again the place is ${JSON.stringify(said.back && [said.back.inBack, said.back.atEnd])}`);
     }
     // By a search result, with the part closed again: a sentence two thirds down.
     const found = await page.evaluate(async (k) => {
@@ -143,6 +169,8 @@ async function essay(browser, s, target, size, fault) {
     const now = await look(), k = n - 1, to = await page.evaluate(() => { const r = window.__at.getBoundingClientRect(); return [r.top, r.bottom]; });
     says(now.open.length === 1 && to[1] > size.top && to[0] < high * .7, `${what} moves '${stood}' to ${Math.round(to[0])}`);
     says(now.frame && near(now.frame.top, now.rows[k].top, 2) && now.frame.right <= now.wide, `${what} leaves the frame at ${JSON.stringify(now.frame)}, its row at ${Math.round(now.rows[k].top)}`);
+    lined(now, `after ${what}`);
+    if (now.bar && now.wide > 1000) says(near(now.bar.words, now.column.left, 3) && near(now.bar.cross, now.column.right, 5), `${what} leaves the slim bar's words from ${Math.round(now.bar.words)} to ${Math.round(now.bar.cross)}, the column goes from ${Math.round(now.column.left)} to ${Math.round(now.column.right)}`);
     return now;
   };
   if (!stood) fault('no words stand in the middle of the open part'); else {

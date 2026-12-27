@@ -102,6 +102,8 @@ struct SiteWebView: UIViewRepresentable {
     var toTop = 0
     /// How much of the bar's height the page has got back: 0 while the bar shows.
     var barAway: CGFloat = 0
+    /// While the bar is away in a small window: how far the window's own buttons reach in over the page.
+    var corner: CGFloat = 0
     /// A key asked the page to scroll (B-19).
     var keyScroll = KeyScroll(page: false, down: true, token: 0)
     /// The reader asks WebKit to draw: a loaded page has not said it is drawn (step 7c); the number changes each time.
@@ -715,9 +717,10 @@ struct SiteWebView: UIViewRepresentable {
             context.coordinator.sentTop = insets.top
             context.coordinator.send(["type": "insets", "top": insets.top, "bottom": insets.bottom, "side": 0])
         }
-        if barAway != context.coordinator.barAway {
+        if barAway != context.coordinator.barAway || corner != context.coordinator.corner {
             context.coordinator.barAway = barAway
-            context.coordinator.send(["type": "bar", "up": barAway == 0, "height": barAway])
+            context.coordinator.corner = corner
+            context.coordinator.send(["type": "bar", "up": barAway == 0, "height": barAway, "corner": corner])
         }
         if toTop != context.coordinator.topToken {
             context.coordinator.topToken = toTop
@@ -932,6 +935,7 @@ struct SiteWebView: UIViewRepresentable {
         var escapeToken = 0
         var topToken = 0
         var barAway: CGFloat = 0
+        var corner: CGFloat = 0
         var jumpToken = 0
         var sentTop: CGFloat = -1
         var reloads = 0

@@ -3,6 +3,10 @@
 One line for each decision: date | who asked | behaviour | COVERED, EXTEND, NEW, OUT or WAITING | why.
 A change of the gate has the word "gate". A higher budget has "budget" and "owner approved". A mark on a red test has "mark".
 
+2026-12-27 | the tester | appendix-folds | EXTEND | the steward: the page check expected the fault. After Contents, Sources and the X it wanted the essay's end as the place, and it did not ask how wide a row is. Now a look moves no place and finishes nothing, the rows stand on the text's column at each width and after a turn, and the slim bar's words are clear of a small window's buttons. The screen test opens an essay on an iPad on its side too
+2026-12-27 | the tester | finished-essay-gives-way | EXTEND | the steward: a look at the sources by Contents, closed with the X, before the essay is left: Home still offers it, and it opens at its line
+2026-12-27 | the tester | pages-fit-every-window | EXTEND | the steward: the rows of an appendix are as wide as Continue reading under them, at six widths
+2026-12-27 | the tester | arrow-back-in-a-small-window | EXTEND | the steward: the slim bar over a part of an appendix, with the app's bar away
 2026-12-27 | the website | pages-fit-every-window | EXTEND | the cure for Where the Light Begins is on the site and in the bundle (79bde42), so its row UNSTEADY goes and the page is measured under Reduce Motion again, as all others are
 2026-12-27 | the owner | appendix-folds | NEW | the steward: the appendix is folded as on the website, which takes back his decision of 22 December. One page check in WebKit over the nine essays, with every way into a part, and one screen test in the full run
 2026-12-27 | the owner | contents-card-and-parts | EXTEND | the steward: a row of the appendix opens its part, is marked while it is open, and the last chapter is marked once it is closed

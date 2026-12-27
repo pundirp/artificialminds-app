@@ -10,7 +10,7 @@ import { heldBack, launch, open, openPart, setText, site } from './harness.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MEASURE = fs.readFileSync(path.join(HERE, 'measure.js'), 'utf8');
-// What belongs on one edge, as [what, points beside it]: an essay's ending on its last heading, the Canon's in the middle of the page, and in
+// What belongs on one edge, as [what, points beside it]: an essay's ending on its last heading, the rows of its appendix on both edges of that ending, the Canon's in the middle of the page, and in
 // the experiments the links on the title or the text, and the film's strip on its label, 8 points or more inside its sheet.
 const EDGES = () => {
   const seen = (q) => [...document.querySelectorAll(q)].filter((e) => e.getClientRects().length), box = (q) => seen(q)[0]?.getBoundingClientRect(), out = [];
@@ -18,6 +18,9 @@ const EDGES = () => {
   const end = box('nav.cr'), head = seen('h2').filter((e) => !e.closest('details, figure, nav, .modal, #site-menu, #share-panel')).pop();
   if (end && location.pathname.includes('ai-future-canon')) out.push(['nav.cr', Math.abs(end.left + end.right - document.documentElement.clientWidth) / 2]);
   else if (end) out.push(['nav.cr', head ? Math.abs(end.left - head.getBoundingClientRect().left) : 99]);
+  // The rows of the appendix are as wide as that column, at both ends.
+  const row = box('.apx2-row');
+  if (row) out.push(['.apx2-row', end ? Math.max(Math.abs(row.left - end.left), Math.abs(row.right - end.right)) : 99]);
   if (location.pathname.includes('/c08-')) { same('.am-belongs', 'h1'); same('.expnav', 'h1'); }
   if (location.pathname.includes('/c09-')) {
     same('.tb-track', '.tb-row .label');

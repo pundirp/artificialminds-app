@@ -2,7 +2,8 @@ import XCTest
 
 /// What Home offers to read on, and what the app shows after a quit. The kept place itself is in ContinueReadingTests and ReadingTests.
 final class ComingBackTests: FingerCase {
-    /// Home's strip offers the first essay on a first launch, one that was opened and not read, then the one that was read, and it goes back to
+    /// Home's strip offers the first essay on a first launch, one that was opened and not read, then the one that was read, also after a look
+    /// at its sources by Contents, which leaves the reader's place where it was. It goes back to
     /// that one when another was read to the end of its own text, with a part of the appendix open and still ahead. What it offers when nothing is left
     /// unfinished is held by the unit tests of the rule (ContinueReading in AMCoreTests).
     func testAFinishedEssayGivesWay() {
@@ -18,8 +19,16 @@ final class ComingBackTests: FingerCase {
         offers(.folding, "after it was opened, with no scroll")
         openEssay(.toddler)
         read(for: 22)                        // under 20 seconds it counts as a glance
+        sleep(1)
+        guard let mark = whereTheReaderStands() else { return }
+        goToChapter("sources")
+        let sources = partRow("Sources")
+        until("the sources stand open") { pageHas("Milestones by 2 years") }
+        tap(sources, "the X of the sources")
+        until("the sources are closed") { !pageHas("Milestones by 2 years") }
+        sleep(3)                             // the place is written down every two seconds at most
         leaveTheReader()
-        offers(.toddler, "after it was read")
+        offers(.toddler, "after it was read, with a look at its sources")
         openEssay(.attention)
         read(for: 20)
         goToChapter("conclusion")
@@ -33,6 +42,7 @@ final class ComingBackTests: FingerCase {
         offers(.toddler, "after another essay was finished")
         tap(strip, "the strip")
         pageShown(.toddler)
+        standsWhereItStood(mark, "after a look at the sources")
     }
 
     private func inSight(_ prefix: String) -> Set<String> {

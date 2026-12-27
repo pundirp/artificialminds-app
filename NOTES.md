@@ -1165,7 +1165,12 @@ script and style do the folding, byte for byte. `reader.js` works round them and
 - To open a part, the row is sent the event `beforematch`, which the site's script takes from the browser's own search: it opens the part with no movement.
 - WebKit gives the words of a closed part a height all the same, as it does in a closed `<details>`. `folded` names the row or box that hides a block.
 - An open part does not count in the share of the page that goes to the app (`share`), so Continue reading and "finished" stay as they were. The place kept is the essay's own, and after a quit the list is closed.
-- The site's slim bar hangs from the foot of the app's bar and goes up to the clock's band with it (`--am-away` in `reader.css`). A landing inside a part leaves room for it.
+- A reader whom Contents, a search result, a link or an address brought into the appendix is having a look (`looking`). Until the end of the essay
+  is off the screen again no place is the essay's own and none is its end, also with the part closed again.
+- The site's script copies each heading's grid column to its row as it starts. So `oneColumn` runs before it, as soon as a part is parsed. Run later,
+  it left the rows squeezed at the right of a page wider than 1000 points.
+- The site's slim bar hangs from the foot of the app's bar and goes up to the clock's band with it (`--am-away` in `reader.css`), beside the buttons of a
+  small iPad window (`--am-corner`, measured in `ReaderView`). A landing inside a part leaves room for it.
 - The rows are set in pixels on the site. They follow the reader's text size here.
 - A table or a figure in a part is fitted to the window when the part opens, since a closed one has no size (`watchParts`).
 - A number in the text that opens a source still opens the app's note, and the sources stay closed under it.

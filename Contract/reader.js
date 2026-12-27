@@ -706,7 +706,7 @@
       key: placeKey(el.textContent), path: pathOf(el), quote: quote(el.textContent),
       headingId: h ? (chapterIDs.get(h) || h.id) : null,
       fraction: sample ? sample.fraction : fractionAt(el.getBoundingClientRect()),
-      progress: sample ? sample.progress : share(), inBack: inBack(el), atEnd: atEnd()
+      progress: sample ? sample.progress : share(), inBack: stillLooking() || inBack(el), atEnd: !looking && atEnd()
     };
     if (canonChips) {
       var active = canonChips.find(function (c) { return c.getAttribute('aria-pressed') === 'true'; });
@@ -827,7 +827,7 @@
       }
       else if (s.kind === 'progress') { scrollToShare(s.progress); return { kind: 'progress' }; }
       else if (s.kind === 'top') { scrollTo({ top: 0, behavior: 'instant' }); return { kind: 'top' }; }
-      if (el) { scrollToEl(el, s.fraction, s.fraction === undefined); return { kind: s.kind, el: landing(el) }; }
+      if (el) { scrollToEl(el, s.fraction, s.fraction === undefined); look(el); return { kind: s.kind, el: landing(el) }; }
     }
     return null;
   }
@@ -975,6 +975,7 @@
         landOn(el);
         holdLanding(el);
       }
+      look(el);
       if (mark) tint(mark, true);
     }
     return !!el;
@@ -1000,6 +1001,18 @@
       if (end && (end.contains(el) || after(end, el))) head = null;
     }
     return head ? document.getElementById('apx2-' + head.getAttribute('data-apx2-part')) : null;
+  }
+  /* The site's script measures the page as it makes the rows: the grid column of each heading, and the gap over it. So the
+     one column of the app stands before it runs. Set later, on a page wider than 1000 points the rows stayed in the side
+     column that was gone, squeezed at the right. The change is seen before the script at the page's end. */
+  if (document.readyState === 'loading' && typeof MutationObserver === 'function') {
+    var early = new MutationObserver(function () {
+      if (!document.querySelector('[data-apx2-part]')) return;
+      early.disconnect();
+      try { oneColumn(); } catch (e) {}
+    });
+    early.observe(document, { childList: true, subtree: true });
+    document.addEventListener('DOMContentLoaded', function () { early.disconnect(); });
   }
   function isOpen(row) { return row.classList.contains('apx2-open'); }
   /* Where a landing on this element goes: for a part's heading, or the box round it, the part's row. The heading itself
@@ -1039,6 +1052,12 @@
     }
     return Math.min(1, Math.max(0, y / closedEnd()));
   }
+  /* A look: the reader was brought into the appendix by Contents, a search result, a link or an address, and did not read
+     the essay to its end. It lasts, also with the part closed again and the list under the eye, until the reader is back
+     in the essay, with its end off the screen. Till then no place is the essay's, and none counts as its end. */
+  var looking = false;
+  function look(el) { looking = !!partRow(el); }
+  function stillLooking() { return (looking = looking && atEnd()); }
   /* A part opened or closed under the reader's finger (or VoiceOver's, which sends a click alone): nothing still on its
      way may move the page, the move of the page by the site's script is no scroll of the reader's, and the place is
      read anew, since the block it was kept by can be folded away now. */
@@ -1047,7 +1066,7 @@
     pendingLine = null; clearTimeout(placeT); clearTimeout(keepT);
     jumpUntil = Date.now() + 700;
     requestAnimationFrame(function () {
-      if (target) landOn(target);
+      if (target) { landOn(target); look(target); }
       pendingLine = null; clearTimeout(placeT);
       lastY = scrollY;
       keep();
@@ -1290,6 +1309,7 @@
         if (document.body && !settling && !widthChanged() && Date.now() < userUntil) keep();
         if (document.body) retainThroughLayout();
         setRoot(m.factor || 1);
+        if (openLength()) setTimeout(drawFrame, 400);      /* the slim bar takes its width from the column then */
         break;
       }
       case 'insets': setInsets(m); break;
@@ -1343,6 +1363,7 @@
       case 'bar':
         barTold = m.up ? 'up' : 'down'; barSum = 0; barAway = m.up ? 0 : (m.height || 0);
         document.documentElement.style.setProperty('--am-away', barAway + 'px');   /* the site's slim bar (reader.css) */
+        document.documentElement.style.setProperty('--am-corner', (m.corner || 0) + 'px');
         if (stickies && stickies.length) { try { fixSticky(); } catch (e) {} }
         break;
       case 'pause': if (canonDetail) canonDetail.save(); document.documentElement.setAttribute('data-am-paused', ''); pauseMedia(); break;

@@ -78,6 +78,7 @@ final class GoingBackTests: FingerCase {
 
     /// In a window smaller than an iPad's screen the system draws its three window buttons over the top left corner. The bar stands clear of
     /// them, on Home and over an article, and one tap on the arrow leads back to the results with their word.
+    /// So does the slim bar over a long part of an appendix, when the app's bar is away.
     func testTheArrowGoesBackInASmallWindow() {
         launch()
         makeTheWindowSmall()
@@ -96,6 +97,20 @@ final class GoingBackTests: FingerCase {
         tap(arrowBack, "the arrow")
         until("one tap brings the results back") { isInReach(field) && found("search-row").exists }
         XCTAssertEqual(field.value as? String, "memory", "with their word")
+
+        // Far down in a part of an appendix the bar goes, and the website's slim bar comes up to the same place.
+        launch(page: Essay.camera.path + "#apx-a")
+        closeTheColumn()
+        let title = app.webViews.staticTexts.matching(NSPredicate(format: "label == 'How the adapters were trained'")), close = app.webViews.buttons["Close"].firstMatch
+        for _ in 0..<3 { drag(-0.6 * readable.height) }
+        until("the slim bar stands at the window's top") { !isInReach(app.readerLogo) && isInReach(close) && close.frame.minY < window.minY + 60 }
+        sleep(1)
+        let slim = pageItems().filter { $0.type == .staticText && ["A", "How the adapters were trained"].contains($0.label) && abs($0.frame.midY - close.frame.midY) < 14 }.map(\.frame)
+        say("the slim bar's words stand at \(slim), its X at \(close.frame), \(title.count) of that title")
+        XCTAssertFalse(slim.isEmpty, "the slim bar has its words")
+        XCTAssertGreaterThan(slim.map(\.minX).min() ?? 0, window.minX + taken, "the slim bar's words stand beside the window's buttons")
+        tap(close, "the slim bar's X")
+        until("one tap closes the part") { !pageHas("Every adapter was trained between") }
     }
 
     /// A finger that lands near the left edge, up to 28 points in, and goes across goes one page back, from an article and from an experiment. One

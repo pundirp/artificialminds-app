@@ -285,6 +285,21 @@ final class ReadingTests: FingerCase {
         pageShown(.camera, within: Self.patienceAtStart)
         standsWhereItStood(mark, "after a quit with a part open")
         XCTAssertFalse(pageHas(inLast), "the appendix is closed again")
+        leaveTheReader()
+        goTo("Home")
+        let strip = app.buttons["continue-reading"].firstMatch
+        until("Home offers the essay still, and not '\(strip.label)'") { strip.label.contains(Essay.camera.title) }
+        guard isPad else { return say("no iPhone's page is wider than 1000 points") }
+
+        // Opened on an iPad that lies on its side, where the page is wider than 1000 points.
+        turn(.landscapeLeft)
+        openEssay(.toddler)
+        goToChapter("sources")
+        closeTheColumn()
+        let row = atRest(partRow("Sources")), own = pageItems().filter { $0.type == .staticText && $0.frame.height > 4 && $0.label.count > 60 }.map(\.frame)
+        say("on its side the row stands at \(row)")
+        XCTAssertGreaterThan(row.width, 500, "the row is as wide as the text, on an iPad on its side")
+        XCTAssertEqual(row.minX, own.map(\.minX).min() ?? 0, accuracy: 40, "and begins with it")
     }
 
     /// The drawings on the timeline of A Likely Story were missing for some readers. Each one that stands whole on the screen on the
