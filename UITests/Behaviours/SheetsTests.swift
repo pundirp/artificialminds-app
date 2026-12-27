@@ -130,7 +130,8 @@ final class SheetsTests: FingerCase {
         let list = atRest(app.scrollViews.containing(.any, identifier: "size-slider").firstMatch), row = atRest(last)
         say("Settings \(when): its list \(list), its last row \(row) in \(window.size)")
         XCTAssertTrue(isInReach(last), "\(when): the last row of Settings is in sight as it opens", file: file, line: line)
-        XCTAssertEqual(list.maxY - row.maxY, 46, accuracy: 4, "\(when): the space under the last row of Settings", file: file, line: line)
+        // 44, and up to 20 more where the system keeps room for the home indicator. The app's lines for the tests take 3.
+        XCTAssertEqual(list.maxY - row.maxY, 56, accuracy: 13, "\(when): the space under the last row of Settings", file: file, line: line)
         closeSettings(file: file, line: line)
     }
 

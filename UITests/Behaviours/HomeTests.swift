@@ -139,7 +139,7 @@ final class HomeTests: FingerCase {
     }
 
     /// A turn and the turn back leave Home where it stood. Beside a list a tap on the open card moves nothing, and another card starts at its top.
-    func testHomeStandsWhereItWasAfterATurn() {
+    func testHomeStandsWhereItWasAfterATurn() throws {
         launch()
         openCard(.likelyStory)
         let list = any("band-3")
@@ -155,7 +155,7 @@ final class HomeTests: FingerCase {
         XCTAssertGreaterThanOrEqual(before.intersection(after).count * 2, before.count, "the cards that were in sight are in sight again")
         guard isPad else {
             XCTAssertFalse(isInReach(first), "Home is not back at its top")
-            return aPhoneKeepsItsPlaceTurnAfterTurn()
+            return try aPhoneKeepsItsPlaceTurnAfterTurn()
         }
         XCTAssertTrue(card(.likelyStory).isSelected, "the card that was open is still open")
 
@@ -181,8 +181,10 @@ final class HomeTests: FingerCase {
 
     /// A phone on its side has another Home, so each turn puts the place back. Three turns there and back move neither the top, with its
     /// introduction, nor a place further down, and the next start opens where the reader left it.
-    private func aPhoneKeepsItsPlaceTurnAfterTurn() {
-        let first = ["-introDismissed", "NO"], words = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Getting to know'")).firstMatch
+    private func aPhoneKeepsItsPlaceTurnAfterTurn() throws {
+        // With a site that answers, as most readers have: the line that says there is no connection moves the cards and hid the fault.
+        let first = ["-introDismissed", "NO", "-uiTestingSiteAt", try madeUpSite("AM_KEEP_PORT")]
+        let words = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Getting to know'")).firstMatch
         func turnThreeTimes(_ holds: (String) -> Void) {
             for n in 1...3 {
                 turn(.landscapeLeft)

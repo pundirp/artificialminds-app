@@ -10,8 +10,11 @@ final class ViewerTests: FingerCase {
         launch(.fresh, [Self.namedPictures])
         guard let _ = openAPicture() else { return }
         let close = any("viewer-close").frame
-        // Eight Hundred Years on One Stone; Empty, All Three; The Black Meridian; Warm Room
-        for (number, words) in [(1, "Map lichen on a granite boulder"), (9, "Three bottles"), (47, "The sun drawn as a tall black slit"), (54, "An empty grey room")] {
+        goToPicture(1)                       // Eight Hundred Years on One Stone, with no arrow back
+        openTheNote()
+        showsWholeLines("picture 1")
+        // Empty, All Three; The Black Meridian; Warm Room
+        for (number, words) in [(9, "Three bottles"), (47, "The sun drawn as a tall black slit"), (54, "An empty grey room")] {
             goToPicture(number)
             let before = shownPicture(), title = any("viewer-title").frame, row = frames(of: "picture \(number)")
             XCTAssertEqual(any("viewer-close").frame, close, "Close stands in one place, also over picture \(number)")
