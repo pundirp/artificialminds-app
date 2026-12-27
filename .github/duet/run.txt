@@ -1,8 +1,8 @@
-iPad mini top to end, and Extra large on iPhone SE, second half
+a finger on the figures, the experiments to their end, Escape over panels
 app: main 53556c3c
 devices: sea seb mini
 commit: 53556c3c8310cfa6f367146d061d537032d26271
 site: ab86eee16c22bc9bf7bda709c423618e6df7e4e4
 wait: 5
 where: mac
-try: 174049
+try: 180709

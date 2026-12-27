@@ -64,6 +64,10 @@ def take(name, art):
         if len(parts) == 1 and n.endswith(".txt"):
             folder = f"shots/{run}/{name}"; os.makedirs(folder, exist_ok=True)
             open(f"{folder}/{os.path.basename(n)}", "wb").write(z.read(n)); continue
+        if n.endswith(".jpg") and "sealedpic" in n and re.fullmatch(r"[a-z]+/[A-Za-z0-9._-]+", n):   # a page that holds a person's name: the picture goes out sealed, for the walker's own eyes
+            folder = f"shots/{run}/{name}/{parts[0]}"; os.makedirs(folder, exist_ok=True)
+            subprocess.run(["openssl", "smime", "-encrypt", "-aes256", "-binary", "-outform", "DER", "-out", f"{folder}/{parts[1][:-4]}.sealedjpg", os.path.dirname(os.path.abspath(__file__)) + "/lists.pem"], input=z.read(n), check=True)
+            continue
         if re.search(r"about", n) and not re.search(r"viewer-about|still-point|about-back|-moves[.-]", n): continue   # the About page holds a person's name
         if len(parts) != 2 or not re.fullmatch(r"[a-z]+", parts[0]) or not re.fullmatch(r"[A-Za-z0-9._-]+", parts[1]): continue
         folder = f"shots/{run}/{name}/{parts[0]}"; os.makedirs(folder, exist_ok=True)
