@@ -1,7 +1,7 @@
 # The website, tested whole against a copy, never against the live site. What is tested: Tests/tree/site/.
 #
 # Each publish starts it: the website's repository calls this file with publish: true (its .github/workflows/test.yml), and the run,
-# its caches and its issue stand there. The timer here is a second look, since GitHub starts it now and then alone.
+# its caches and its issue stand there. No timer starts it: GitHub ran an hourly one a few times a day.
 #
 #   look:     asks whether the website has a new commit. A commit that changed the visitor numbers alone (stats/data.json) is none,
 #             and the run ends here
@@ -14,8 +14,6 @@
 name: Website
 
 on:
-  schedule:
-    - cron: '23 * * * *'
   push:
     branches: ['fable/site-**']
     paths: ['Tests/site/**', 'Tests/pages/lib/**', 'Tests/pages/package-lock.json', '.github/workflows/site.yml']
@@ -78,7 +76,7 @@ jobs:
         id: look
         env:
           COMMIT: ${{ inputs.commit }}
-          ALWAYS: ${{ github.event_name != 'schedule' && !inputs.publish && '--always' || '' }}
+          ALWAYS: ${{ !inputs.publish && '--always' || '' }}
           NOW: ${{ hashFiles('Tests/site/**', 'Tests/pages/lib/**', 'Tests/pages/package-lock.json') }}
         run: |
           python3 Tests/site/test_own.py
@@ -204,7 +202,7 @@ jobs:
           COMMIT: ${{ needs.look.outputs.commit }}
           NOW: ${{ hashFiles('Tests/site/**', 'Tests/pages/lib/**', 'Tests/pages/package-lock.json') }}
         run: python3 Tests/site/test.py join parts --state state.json --commit "$COMMIT" --tests "$NOW"
-      # A push of the tests, and a commit that was typed by hand, leave nothing behind for the hourly run.
+      # A push of the tests, and a commit that was typed by hand, leave nothing behind for the next publish.
       - name: What the next run needs to know
         if: ${{ !cancelled() && (inputs.publish || (github.event_name != 'push' && !inputs.commit)) }}
         run: |

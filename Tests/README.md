@@ -1,16 +1,29 @@
 # The tests of the app
 
+`AGENTS.md` at the top of the repository has the steps. This page explains them.
+
 What is tested stands in one tree, `Tests/tree/`: areas, their behaviours in plain sentences, and under each behaviour at most
 one test for each level. The tools take everything they do from it. One role, the testing steward, lets tests in (`STEWARD.md`).
 
     python3 tools/test.py where "a result opens at its line"    the nearest behaviours, their tests, and unit tests: look here first
     python3 tools/test.py tree                                  the whole tree, with a count for each level
-    cd Tests/pages && npm ci --ignore-scripts && npx playwright install webkit     once in a fresh clone, or the quick check fails
     python3 tools/test.py quick --allow-missing-toolchain       the quick check on a machine without Swift
     python3 tools/test.py quick --only bundle-words             one check, while you work on it
     gh workflow run gate.yml --ref <branch> -f ref=<branch>     the gate on your own branch, once it is pushed
 
 A green quick check is not the end: its last lines name what the gate and the full run alone look at.
+
+## What a change needs
+
+| You added or changed | What the tests need |
+|---|---|
+| A size, a colour or a place in the app | `where`, then the full run for the behaviours that touch the change. No test judges how it looks: look at a picture. Change a number in a test only when the design changed it |
+| Something new that a reader can do | One behaviour in the tree and one test, by way of `STEWARD.md` |
+| Logic without a screen | A unit test in `AMCore/Tests/AMCoreTests/`. The runner finds it, and it needs no line in the tree |
+| A fault that you mend | The nearest test made to fail first |
+| An article in the app's bundle | Refresh the bundle in the order that `NOTES.md` gives under "The pages of 22 December 2026". Its page is tested without a new line. The quick check names what counts the articles, and `UITests/Behaviours/MenuTests.swift` counts them too |
+| A new check without a simulator | Its line in `checks.json` and a fault in `Tests/plants/plants.py` |
+| An essay or an interactive on the website | Nothing: the website's test finds it. `Tests/site/README.md` names the exception |
 
 ## The levels
 
@@ -52,10 +65,9 @@ that it did its work. `limit_seconds` stops one that hangs. `at_merge` marks a r
 own: the runner reads the Swift files, and fails when a test is written there and did not run. A check that cannot do its work
 prints `SKIPPED:` and the reason, and the level fails.
 
-## How a test gets in
+## How a test is written
 
-`STEWARD.md` has the steps. In short: look with `where`, make the nearest test stronger if you can, and ask the steward for a new one.
-A new behaviour, and any change of the gate, needs its line in `Tests/tree/DECISIONS.md`.
+`STEWARD.md` says how it gets in, with an example.
 
 A screen test stands in `UITests/Behaviours/`, is built on `FingerCase` and acts through `UITests/Finger/` alone: `launch` starts the
 app cut off from the network, `bring` scrolls until a finger can reach a thing, `tap`, `drag`, `flick` and `typeWords` act, and
@@ -75,8 +87,9 @@ quick check: a bug that somebody really made, or could. A test outside the gate 
     gh workflow run full.yml --ref <branch> -f only="gallery-grip search-map-rows-open@se"     some behaviours, or one at one place
     python3 tools/test.py full --plan                               its jobs, without running them
 
-It stops no merge: it reports. `Tests/full/plan.py` cuts it into jobs of up to three simulators and about 15 minutes of tests,
-from the times in `seconds.json`: 87 minutes of the Mac in 6 jobs, 47 by the clock, on 26 December 2026. Two jobs run side by side, and the third runner stays free. When a merge gate starts,
+One run may wait at a time, and a newer one takes its place: look first with `gh run list --workflow full.yml --limit 3`.
+It stops no merge: it reports. It takes about an hour by the clock. `Tests/full/plan.py` cuts it into jobs of up to three simulators,
+from the times in `seconds.json`. Two jobs run side by side, and the third runner stays free. When a merge gate starts,
 `room.yml` ends one of the two; "Re-run failed jobs", or `gh run rerun <run> --failed`, makes it good.
 A new test needs nothing here: it has its places in the tree, and counts as 70 seconds until it is measured. After a full run
 `gh run download <run> -n summary -D <folder>` and `python3 tools/test.py full --keep-seconds <folder>` keep the new times.
@@ -88,7 +101,9 @@ if nothing moves on the screen.
 
 ## Into main
 
-main takes a commit only when a push made "Quick check" and "Merge gate" green on that very commit. From a checkout of main:
+A commit goes to main only when a push made "Quick check" and "Merge gate" green on that very commit. Do not count on GitHub to refuse
+another: `ready.py` is what holds this rule. From a checkout of main
+(`git fetch origin && git worktree add <folder> origin/main` makes one):
 
 1. `python3 tools/ready.py prepare <branch>` makes one commit, main plus the branch, and prints a push line to `ready/<name>`.
 2. Push it. Both checks start. The gate takes about 14 minutes, and the wait for the Mac.
@@ -116,16 +131,23 @@ did a check move behind a condition, did a number grow, does a new test measure 
 - `Tests/gate/`: what the Mac job (`mac.yml`, one for the gate and for the full run) needs. Everything it prints goes through `scrub.py`, since the logs are public.
 - `Tests/pipeline/`: the rules (`check_rules.py` lists them) and the tools' own tests, which quick.yml runs without the runner.
 
+## The owner's Mac
+
+It runs the gate and the full run. `pipeline-rules` refuses a workflow that breaks most of these rules. For any job on it:
+- Start it by a push to your own branch or by hand, never by pull_request. Keep it under 30 minutes.
+- Use no actions/checkout, no sudo and no brew. Send all that a step prints through `Tests/gate/scrub.py`.
+- Make your own simulators, named am-ci-<run id>-<device>, and delete those alone. Touch no other simulator.
+- After the run: `python3 Tests/pipeline/scan_log.py --run <id>`. If it finds a path, delete the logs as it says.
+
 ## Bad days
 
 - **The Mac is asleep or off.** The gate waits, and GitHub gives up after 24 hours. Nothing merges. In an emergency the owner
-  alone can lift the rule for main (Settings, Rulesets) and set it back after the push. The merge commit then says
-  `Gate: not run, <reason>`. A new Mac needs Xcode with both simulators, 15 GB free, and runners named `am-mac`, `am-mac-2`
-  and `am-mac-3` with the label `pundir-mac`.
+  alone can let a commit in without the gate. The merge commit then says `Gate: not run, <reason>`. A new Mac needs Xcode with both
+  simulators, 15 GB free, and runners named `am-mac`, `am-mac-2` and `am-mac-3` with the label `pundir-mac`.
 - **A check is red on main.** The next merge is the repair, or takes back what broke it. Do not rerun it until it is green.
 - **An install failed.** The summary says so at the top. It is no fault of the app or the tests, and the run may start again.
 - **A path of the Mac is in a public log.** The job "No path of the Mac in public" names the run and prints the command that
-  deletes the log. For any run: `python3 Tests/pipeline/scan_log.py --run <id>`.
+  deletes the log.
 - **The Mac serves three jobs at once.** A new push to a branch ends the gate of its older commit. `room.yml` ends the spare
   half of a full run when a gate starts.
 

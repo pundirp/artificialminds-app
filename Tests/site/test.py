@@ -16,7 +16,7 @@ The whole site, as GitHub runs it (.github/workflows/site.yml):
 
   python3 Tests/site/test.py whole --site FOLDER [--old FOLDER] [--engines files,webkit] [--part 1/2] [--only id,id]
   python3 Tests/site/test.py join FOLDER         joins the results of the machines and writes the summary, state.json and issue.md
-  python3 Tests/site/test.py look --repo CLONE   what the hourly run has to do: site.yml asks it
+  python3 Tests/site/test.py look --repo CLONE   what the run after a publish has to do: site.yml asks it
   python3 Tests/site/test.py tree                checks Tests/tree/site/ against the tests that are there
 
 What is tested stands in Tests/tree/site/, one file for each area. Python 3 standard library only.
@@ -183,7 +183,7 @@ def prepublish(a):
     return code
 
 
-# ---- the hourly run
+# ---- the run after a publish
 def git(repo, *args):
     p = subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True)
     return p.stdout if p.returncode == 0 else None
@@ -208,7 +208,7 @@ def look(a):
 
 def join(a):
     """One result from all machines. passed: this commit is the next one's yardstick. failed: something is broken. What is
-    only other than before is listed and fails nothing, or each publish would be red. lost: a machine or a test is missing, so the next hour tries again."""
+    only other than before is listed and fails nothing, or each publish would be red. lost: a machine or a test is missing, so the run says nothing about the website."""
     rows, why, state = tree(), [], "failed"
     try:
         parts = results(a.folder)
