@@ -73,15 +73,7 @@ struct GalleryView: View {
     private func settle(at y: CGFloat, _ rows: [GalleryGrid.Row]) {
         if y <= 20 { rest.place = nil }
         else if y < rest.rowsTop - 40 { rest.place = .head(y, y / rest.rowsTop) }
-        else {
-            var bottom = rest.rowsTop
-            for row in rows {
-                bottom += CGFloat(row.height) + 10
-                guard bottom > y + 30, let first = row.pictureIDs.first else { continue }
-                rest.place = .row(first)
-                break
-            }
-        }
+        else if let first = GalleryGrid.place(at: Double(y - rest.rowsTop), in: rows, gap: 10) { rest.place = .row(first) }
         switch rest.place {
         case .row(let picture): LastPlace.save(picture, LastPlace.galleryRow)
         case .head(let y, _): LastPlace.save("@\(Int(y))", LastPlace.galleryRow)

@@ -703,7 +703,7 @@ struct HomeBands: View {
             model.openHomeCard = open
             // Once the page has its new length, as below.
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { proxy.scrollTo(card.id, anchor: .top) }
-            // A list that jumps there does not move, so NoteHomeTop does not see it.
+            // The page has just changed its length, so NoteHomeTop does not take the jump for a move.
             model.homeTopCard = card.id == cards.first?.id ? nil : card.id
             return
         }
@@ -905,25 +905,48 @@ struct OpenBand: View {
 struct NoteHomeTop: ViewModifier {
     @Environment(AppModel.self) private var model
     var cards: [HomeCard]
-    /// The list moves: under a finger or a trackpad, or gliding on, or to a card that a tap opened. Only then is its place
-    /// noted. What comes into view while it rests is the layout's doing: a turn of the phone, which gives the list a new
-    /// height a moment before the other layout takes over, or that layout putting the place back. Noted, each turn moved
-    /// Home by one card and the next start opened there (Duet's sixth walk). A list scrolled to the noted band but stopped
-    /// short at its end did the same (blind A04 on the Pro Max in the A retest).
-    @State private var moves = false
+    /// What is noted is a move that somebody made: a finger, the clock, VoiceOver, a key, a card that a tap opened. What comes into view
+    /// because the layout changed is not: a turn of the phone, which gives the list a new height a moment before the other layout
+    /// takes over, or that layout putting the place back. Noted, each turn moved Home by one card and the next start opened there
+    /// (Duet's sixth walk). A list scrolled to the noted band but stopped short at its end did the same (blind A04 on the Pro Max in
+    /// the A retest). The scroll phase alone does not tell: it stays idle when a tap on the clock brings the list to its top (Duet's
+    /// seventh walk). So a move is also where the list stands elsewhere, with its window and its length as they were.
+    private struct Stand: Equatable { var y: CGFloat, window: CGSize, length: CGSize }
+    /// A plain box: noting it draws nothing.
+    private final class Rest {
+        var moves = false
+        var first: String?
+        /// When the list last came or changed its size, and when it last stood elsewhere without that.
+        var laidOut = Date.distantFuture, moved = Date.distantPast
+    }
+    @State private var rest = Rest()
+
     func body(content: Content) -> some View {
         content
-            .onScrollPhaseChange { _, phase in moves = phase != .idle }
+            .onAppear { rest.laidOut = Date() }
             // A layout going away in the middle of a glide notes nothing more (hunt ui-matrix-2).
-            .onDisappear { moves = false }
+            .onDisappear { rest.moves = false; rest.laidOut = .distantFuture }
+            .onScrollPhaseChange { _, phase in rest.moves = phase != .idle }
+            .onScrollGeometryChange(for: Stand.self, of: { Stand(y: $0.contentOffset.y + $0.contentInsets.top, window: $0.containerSize, length: $0.contentSize) }) { was, now in
+                guard was.window == now.window, was.length == now.length else { rest.laidOut = Date(); return }
+                guard rest.moves || Date().timeIntervalSince(rest.laidOut) > 0.5 else { return }
+                rest.moved = Date()
+                if now.y <= 1 { rest.first = cards.first?.id }
+                note()
+            }
             .onScrollTargetVisibilityChange(idType: String.self) { ids in
-                guard moves else { return }
                 // No band in view at all is a list being taken down or not laid out, not a place: the place noted stays
                 // (hunt ui-matrix-2). Scrolling up to the introduction passes band 1, which notes the top.
-                let order = ids.compactMap { id in cards.firstIndex { $0.id == id } }
-                guard let k = order.min() else { return }
-                guard k > 0 else { model.homeTopCard = nil; return }
-                model.homeTopCard = cards[k].id
+                guard let first = cards.first(where: { ids.contains($0.id) }) else { return }
+                rest.first = first.id
+                // It is told just before or just after the move itself.
+                if rest.moves || Date().timeIntervalSince(rest.moved) < 0.1 { note() }
             }
+    }
+
+    private func note() {
+        guard let first = rest.first else { return }
+        let top = first == cards.first?.id ? nil : first
+        if model.homeTopCard != top { model.homeTopCard = top }
     }
 }

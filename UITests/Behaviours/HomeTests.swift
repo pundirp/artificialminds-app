@@ -171,6 +171,7 @@ final class HomeTests: FingerCase {
         XCTAssertEqual(atRest(strip).minY, moved, accuracy: 3, "a tap on the card that is open moves nothing")
         tap(card(.law), "a third card")
         XCTAssertEqual(atRest(strip).minY, top, accuracy: 3, "a card newly chosen starts at its top")
+        theClockOverTheListIsRemembered()
     }
 
     /// The first card with its middle under the bar.
@@ -210,6 +211,43 @@ final class HomeTests: FingerCase {
         appears(any("band-1"), "Home, at the next start", within: Self.patienceAtStart)
         settledLook(readable)
         XCTAssertEqual(topCard(), card, "and at the next start")
+
+        // A tap on the clock is the system's own way to the top, with no finger on the list. That place is kept as well.
+        tapTheClock()
+        func atItsTop(_ when: String) {
+            until("\(when) the introduction stands at Home's top, with \(topCard()) first") { words.exists && abs(words.frame.minY - top) <= 3 }
+        }
+        atItsTop("after a tap on the clock")
+        turn(.landscapeLeft)
+        turn(.portrait)
+        settledLook(readable)
+        atItsTop("after the clock and a turn there and back")
+        quitAndComeBack(first)
+        appears(any("band-1"), "Home, at the next start", within: Self.patienceAtStart)
+        settledLook(readable)
+        atItsTop("after the clock and at the next start")
+    }
+
+    /// The same on an iPad: the list of cards beside the open one. Only on its side is it longer than the screen on every iPad.
+    private func theClockOverTheListIsRemembered() {
+        launch(.keeping)
+        turn(.landscapeLeft)
+        drag(-0.6 * readable.height, x: any("band-3").frame.midX)
+        settledLook(readable)
+        let card = topCard()
+        XCTAssertFalse(["band-1", "none"].contains(card), "a finger has gone down the list, to \(card)")
+        // On its side an iPad may have the column of tabs under the clock itself, so the finger goes to the clock's band over the list.
+        let over = any("band-3")
+        tapOver(over, up: over.frame.midY - window.minY - 8, "the clock's band, over the list")
+        until("a tap on the clock goes to the list's top, it is at \(topCard())") { topCard() == "band-1" }
+        turn(.portrait)
+        turn(.landscapeLeft)
+        settledLook(readable)
+        XCTAssertEqual(topCard(), "band-1", "the list is at its top after a turn there and back")
+        quitAndComeBack()
+        appears(any("band-3"), "Home, at the next start", within: Self.patienceAtStart)
+        settledLook(readable)
+        XCTAssertEqual(topCard(), "band-1", "and at the next start")
     }
 
     /// The logo in the reader's bar goes Home in one step from the second article, with every card closed.
