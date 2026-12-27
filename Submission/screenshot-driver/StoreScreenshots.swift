@@ -2131,10 +2131,7 @@ final class StoreScreenshots: XCTestCase {
         switch slot {
         case "iphone":
             tileLightLineLast()
-            tilePangram()
         default:
-            tileMap()
-            tilePassages()
             tileFigure()
         }
     }
@@ -2154,7 +2151,10 @@ final class StoreScreenshots: XCTestCase {
         tapAt(x: webText("Fish").frame.midX, y: (webText("Crow").frame.midY + webText("Fish").frame.midY) / 2 + 3)
         sleep(4)
         print("TILE 09: the line says '\(lineAnswer())', the marker '\(marker.value as? String ?? "")'")
-        tile("09-light", first)
+        for y in [319.7, 318.3, 321] as [CGFloat] {
+            _ = settleFine(to: y) { first.frame.minY }
+            tile("09-light-\(Int(y * 10))", first)
+        }
         backToTabs()
     }
 
@@ -2177,7 +2177,7 @@ final class StoreScreenshots: XCTestCase {
         guard openEssay("How Attention Works") else { print("TILE 04: NOT OPENED"); return }
         closeContents()
         _ = libJump("Inside each layer")
-        tileWithBar("04-figure", pageText("Layer 3, enlarged. Attention"), at: 426, near: 3)
+        for y in [397, 393, 401] as [CGFloat] { tileWithBar("04-figure-\(Int(y))", pageText("Layer 3, enlarged. Attention"), at: y, near: 2) }
         backToTabs()
     }
 
