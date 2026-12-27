@@ -31,7 +31,7 @@
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/GalleryTests/testAPictureOpensFromItsThumbnail", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "gallery-picture-centred",
-      "says": "Every picture has its middle on one line, is as large as its words allow, and stays there when they open.",
+      "says": "Every picture has its middle on one line, is as large as its words allow, and stays there, with nothing on it, when they open.",
       "tests": [
         {"level": "quick", "kind": "unit", "test": "AMCoreTests/PictureStandTests"},
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ViewerTests/testEveryPictureHasItsMiddleOnOneLine", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
