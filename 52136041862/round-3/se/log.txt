@@ -1,0 +1,7 @@
+001 launch [se-2] 4327 ms: launched with []
+001 root [root] 5399 ms: at the tabs after 1 taps
+001 tap [menu] 1657 ms: tap 'Menu' id= [327,22 44x44]
+001 until [menu-to-3] 1832 ms: in sight after 1 swipes: '4, Who Learns Faster, a Toddler or a Chatbot?' id=tile-3 [193,378 165x185]
+002 tap [toddler-open] 1739 ms: tap '4, Who Learns Faster, a Toddler or a Chatbot?' id=tile-3 [193,380 165x185]
+002 dump-only [toddler-l] 185 ms: picture only
+122 walk [toddler] 301955 ms: end after 119 screens
