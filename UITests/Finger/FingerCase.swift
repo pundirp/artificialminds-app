@@ -117,6 +117,18 @@ class FingerCase: XCTestCase {
         launch(.comingBack, more)
     }
 
+    /// The reader goes to another app, the system's Settings, and comes back to this one, which was not quit. The Home button would
+    /// not do: the simulated iPhone Duo does not answer it.
+    func leaveAndReturn(file: StaticString = #filePath, line: UInt = #line) {
+        let other = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
+        other.launch()
+        XCTAssertTrue(other.wait(for: .runningForeground, timeout: 15), "another app stands in front", file: file, line: line)
+        sleep(2)
+        app.activate()
+        until("the app is back in front", within: 15, file: file, line: line) { isInReach(tab("Home")) }
+        other.terminate()
+    }
+
     /// The port of a made-up site on this machine, for the few tests that need one: the full run starts them and names them.
     func madeUpSite(_ name: String) throws -> String {
         let port = ProcessInfo.processInfo.environment[name] ?? ""

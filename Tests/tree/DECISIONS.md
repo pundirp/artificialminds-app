@@ -3,6 +3,8 @@
 One line for each decision: date | who asked | behaviour | COVERED, EXTEND, NEW, OUT or WAITING | why.
 A change of the gate has the word "gate". A higher budget has "budget" and "owner approved".
 
+2026-12-26 | the app's opening | opening-gives-way | NEW | the steward: no behaviour says that a reader's finger, scroll or key goes before the opening; icons-tabs-and-menu says it of icons alone. In one test with opening-plays-once it came near the three minutes at which a test is ended. An iPhone SE and an iPad show it
+2026-12-26 | the app's opening | opening-plays-once | NEW | the steward: no behaviour says what stands over Home at a cold launch, and every other test starts without the opening. One screen test in the full run, and one unit test that holds the port against Astra's own script
 2026-12-26 | the owner | gallery-picture-centred | NEW | the steward: no behaviour says where a picture stands in the viewer or how large it is. gallery-note-whole asks whether the words can be read. One unit test of the rule for all 99 pictures, one screen test in the full run, none in the gate
 2026-12-26 | the owner | gallery-note-whole | EXTEND | the picture's whole frame and the title's stay to the point as the note opens and closes. The note opens over the title now, so its last line is looked for there
 2026-12-26 | fable/settings-1226-h22 | settings-four-sizes | EXTEND | the owner's slider takes the place of the four rows and the dot; the tap, the As, the drag, the preview, a finger on the words round it and Reduce Motion join the test

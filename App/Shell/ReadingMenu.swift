@@ -12,10 +12,12 @@ struct BarLogo: View {
     var ownWidth = false
     /// The website's height on a wide page. It grows with the reader's text; the bar caps that.
     @ScaledMetric(relativeTo: .headline) private var height: CGFloat = 16
+    @Environment(\.isHomeTab) private var isHomeTab
 
     var body: some View {
         Button { LogoTap.shared.tapped(); model.goHome() } label: {
             LogoInk()
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { if isHomeTab { Opening.shared.place(logo: $0) } }
                 .frame(maxWidth: height * 2203 / 276, maxHeight: height, alignment: .leading)
                 .frame(width: ownWidth ? height * 2203 / 276 : nil)
                 .frame(minHeight: 44).contentShape(Rectangle())
@@ -139,6 +141,7 @@ struct ReadingBar: View {
     }
 
     private func openMenu(searching: Bool) {
+        Opening.shared.way()
         self.searching = searching
         top = back != nil ? farDown() : model.tab == .gallery && model.galleryFarDown
         menu = true

@@ -28,6 +28,7 @@ struct RootView: View {
                 FirstLaunchView(needsConnection: true)
             }
         }
+        .overlay { OpeningOverlay() }
         .overlay {
             if model.curtain {
                 ZStack(alignment: .top) {
@@ -61,6 +62,8 @@ struct RootView: View {
                 CountTraceLabel()
                 Text(InkRecord.shared.played.joined(separator: ", ")).font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)
                     .accessibilityIdentifier("app-trace-icons")
+                Text(OpeningRecord.shared.words).font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)
+                    .accessibilityIdentifier("app-trace-opening")
             }
         }
         // The reader, an experiment and a picture over the tabs; over Search, the search sheet presents them (SearchView,
@@ -126,7 +129,10 @@ struct RootView: View {
         })
         return TabView(selection: selection) {
             Tab(value: AppTab.home) {
-                TabScreen { HomeView() }.tint(Theme.ink).modifier(TabText(size: typeSize))
+                TabScreen { HomeView() }
+                    .environment(\.isHomeTab, true)
+                    .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { Opening.shared.place(home: $0) }
+                    .tint(Theme.ink).modifier(TabText(size: typeSize))
             } label: { AppTabLabel(title: Words.Tab.home, icon: "am-home", selected: model.tab == .home) }
             Tab(value: AppTab.latest) {
                 TabScreen { LatestView() }.tint(Theme.ink).modifier(TabText(size: typeSize))
@@ -176,6 +182,11 @@ private struct TabBarTextCap: UIViewControllerRepresentable {
 
     func makeUIViewController(context: Context) -> Finder { Finder() }
     func updateUIViewController(_ finder: Finder, context: Context) { finder.large = size > .large }
+}
+
+extension EnvironmentValues {
+    /// In the first tab: its bar has the name that the app's opening ends on.
+    @Entry var isHomeTab = false
 }
 
 private extension AppTab {

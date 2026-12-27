@@ -224,7 +224,7 @@ struct LogoInk: View {
     @State private var run: InkRun?
 
     var body: some View {
-        Image("am-logo").renderingMode(.template).resizable().aspectRatio(contentMode: .fit)
+        Self.drawing
             .mask { if run == nil { Rectangle() } else { Dots(heights: nil).fill(style: FillStyle(eoFill: true)) } }
             .overlay {
                 if let run {
@@ -244,6 +244,21 @@ struct LogoInk: View {
             }
     }
 
+    private static var drawing: some View { Image("am-logo").renderingMode(.template).resizable().aspectRatio(contentMode: .fit) }
+
+    /// The name without the dots of its i's: the app's opening draws those itself.
+    struct Letters: View {
+        var body: some View { LogoInk.drawing.mask { Dots(heights: nil).fill(style: FillStyle(eoFill: true)) } }
+    }
+
+    /// One dot as the drawing has it, 23 to each side of its middle. `at`: where a place beside the middle stands.
+    nonisolated static func dot(in p: inout Path, wide: Double = 1, tall: Double = 1, at: (Double, Double) -> CGPoint) {
+        let x = 23 * wide, y = 30 * tall
+        p.move(to: at(-x, 0))
+        p.addCurve(to: at(x, 0), control1: at(-x, -y), control2: at(x, -y))
+        p.addCurve(to: at(-x, 0), control1: at(x, y), control2: at(-x, y))
+    }
+
     /// The dots at their heights, as the drawing has them, or, with none given, everything but the dots' places.
     private struct Dots: Shape {
         var heights: [Double]?
@@ -257,10 +272,7 @@ struct LogoInk: View {
                         p.addRect(CGRect(x: r.minX + (x + 11) * k, y: r.minY + 26 * k, width: 54 * k, height: 54 * k))
                         continue
                     }
-                    let y = 53 - heights[i]
-                    p.move(to: at(x + 15, y))
-                    p.addCurve(to: at(x + 61, y), control1: at(x + 15, y - 30), control2: at(x + 61, y - 30))
-                    p.addCurve(to: at(x + 15, y), control1: at(x + 61, y + 30), control2: at(x + 15, y + 30))
+                    LogoInk.dot(in: &p) { at(x + 38 + $0, 53 - heights[i] + $1) }
                 }
             }
         }

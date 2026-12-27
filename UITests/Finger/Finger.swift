@@ -115,6 +115,12 @@ extension FingerCase {
     /// too), and one from 80 always scrolls. `bring` pulled from 34 and gave up, in one run of six (24 December 2026).
     private var barFoot: CGFloat { window.minY + (isPad ? 86 : window.height < 700 ? 68 : 116) }
 
+    /// Two fingers on an iPad's trackpad, or a mouse's wheel, over the middle of a part of the screen: no finger touches it. Negative: reading on.
+    func scrollByTrackpad(_ dy: CGFloat, in part: CGRect? = nil) {
+        let a = part ?? readable
+        at(CGPoint(x: a.midX, y: a.midY)).scroll(byDeltaX: 0, deltaY: dy)
+    }
+
     /// A flick: quick, with no stop at its end, so the list glides on.
     func flick(down: Bool = true, in part: CGRect? = nil, x: CGFloat? = nil) {
         let a = part ?? readable

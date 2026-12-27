@@ -19,5 +19,14 @@
     { "id": "cards-open-without-black",
       "says": "No card of Home opens over a black screen.",
       "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/FlashTests/testCardsOpenWithoutABlackScreen", "places": ["iPhone SE"]} ] }
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/FlashTests/testCardsOpenWithoutABlackScreen", "places": ["iPhone SE"]} ] },
+    { "id": "opening-plays-once",
+      "says": "On a cold launch to Home the opening plays once and ends on the bar's own name. A return, an essay that comes back, a link and Reduce Motion have none, and it does not play for a reader who left while the app loaded.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/OpeningTests/testItPlaysOnceOnAColdLaunchToHomeAndNotOtherwise", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]},
+        {"level": "quick", "kind": "unit", "test": "AMCoreTests/LogoOpeningTests"} ] },
+    { "id": "opening-gives-way",
+      "says": "A finger, a scroll or a key ends the opening at once and does its job, and a turn does not start it again.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/OpeningTests/testWhateverTheReaderDoesEndsItAtOnce", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] }
   ] }

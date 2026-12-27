@@ -1,0 +1,76 @@
+import Foundation
+import XCTest
+@testable import AMCore
+
+/// The app's opening against Astra's own opening.js (vectors from Tests/tools/opening-vectors.mjs), and its way to Home's bar.
+final class LogoOpeningTests: XCTestCase {
+    func testTheDropsAndTheirNecksAreThoseOfTheReference() throws {
+        let v = try JSONSerialization.jsonObject(with: Fixture.data("opening-vectors.json")) as! [[String: Any]]
+        XCTAssertGreaterThan(v.count, 12)
+        var necks = 0
+        for r in v {
+            let ms = (r["ms"] as! NSNumber).doubleValue, drops = LogoOpening.drops(at: ms)
+            for (mine, theirs) in zip(drops, r["drops"] as! [[NSNumber]]) {
+                for (a, b) in zip([mine.x, mine.y, mine.wide, mine.tall], theirs) { XCTAssertEqual(a, b.doubleValue, accuracy: 0.0001, "a drop at \(ms)") }
+            }
+            let own = zip(drops, drops.dropFirst()).map(LogoOpening.neck).filter { !$0.isEmpty }, theirs = r["necks"] as! [[NSNumber]]
+            XCTAssertEqual(own.count, theirs.count, "the necks at \(ms)")
+            for (mine, theirs) in zip(own, theirs) {
+                necks += 1
+                // The reference leaves out the first handle of each curve that goes on from another (S in an SVG path).
+                let same = Array(mine[0..<8] + mine[10..<22] + mine[24..<28])
+                XCTAssertEqual(same.count, theirs.count)
+                for (a, b) in zip(same, theirs) { XCTAssertEqual(a, b.doubleValue, accuracy: 0.0001, "a neck at \(ms)") }
+            }
+            XCTAssertEqual(LogoOpening.letters(at: ms), (r["letters"] as! NSNumber).doubleValue, accuracy: 0.0001)
+            XCTAssertEqual(LogoOpening.clear(at: ms), (r["fade"] as! NSNumber).doubleValue, accuracy: 0.0001)
+            // The name's way: from 0 to 100 points in a column where only `progress` counts.
+            let place = LogoOpening.place(at: ms, column: 0...0, height: 0, home: .init(x: 100, y: 100, width: 0))
+            XCTAssertEqual(place.x, 100 * (r["progress"] as! NSNumber).doubleValue, accuracy: 0.0001)
+        }
+        XCTAssertGreaterThan(necks, 4, "the vectors hold moments with necks")
+    }
+
+    /// Between any two pictures no drop jumps in size, and none is ever smaller than the dot it becomes.
+    func testNoDropIsTinyOrJumps() {
+        var last = LogoOpening.drops(at: 0)
+        for ms in stride(from: 4.0, through: LogoOpening.milliseconds, by: 4) {
+            let now = LogoOpening.drops(at: ms)
+            for (a, b) in zip(last, now) {
+                XCTAssertGreaterThanOrEqual(min(b.wide, b.tall), 1)
+                XCTAssertLessThan(max(abs(a.wide - b.wide), abs(a.tall - b.tall)), 0.6, "at \(ms)")
+                XCTAssertLessThan(hypot(a.x - b.x, a.y - b.y), 40, "at \(ms)")
+            }
+            last = now
+        }
+    }
+
+    /// It runs on when Home came in time, and else stands still with the whole name until Home is there, and goes on from there.
+    func testTheNameWaitsForHome() {
+        for t in [0, 700, 1999, 2300, 2560.0] { XCTAssertEqual(LogoOpening.moment(t, home: 900), t) }
+        XCTAssertEqual(LogoOpening.moment(1500, home: nil), 1500)
+        for t in [2000, 2700, 60_000.0] { XCTAssertEqual(LogoOpening.moment(t, home: nil), 2000) }
+        XCTAssertEqual(LogoOpening.moment(5000, home: 5000), 2000, "no jump when Home comes")
+        XCTAssertEqual(LogoOpening.moment(5560, home: 5000), 2560)
+        XCTAssertEqual(LogoOpening.letters(at: 2000), 1)
+        XCTAssertEqual(LogoOpening.place(at: 2000, column: 0...400, height: 900, home: .init(x: 80, y: 86, width: 128)).x, 200)
+    }
+
+    func testTheNameGoesFromTheColumnsMiddleToItsPlaceInTheBar() {
+        let home = LogoOpening.Place(x: 80, y: 86, width: 128)
+        func at(_ ms: Double, _ column: ClosedRange<Double>) -> LogoOpening.Place { LogoOpening.place(at: ms, column: column, height: 900, home: home) }
+        for ms in [0, 1900, 2010.0] { XCTAssertEqual(at(ms, 0...400), .init(x: 200, y: 423, width: 216)) }
+        XCTAssertEqual(at(0, 100...300), .init(x: 200, y: 423, width: 154), "in a narrow column it takes 77 percent")
+        XCTAssertEqual(at(0, 0...320).width, 181.76, accuracy: 0.001, "or 1.42 times its width in the bar")
+        for ms in [2520, 2560.0] {
+            let p = at(ms, 0...400)
+            XCTAssertEqual(p.x, home.x, accuracy: 0.001); XCTAssertEqual(p.y, home.y, accuracy: 0.001); XCTAssertEqual(p.width, home.width, accuracy: 0.001)
+        }
+        // The white covers all until the name leaves, then its foot stays under the name.
+        XCTAssertEqual(LogoOpening.veil(at: 2010, height: 900, name: at(2010, 0...400)).foot, 900)
+        let late = LogoOpening.veil(at: 2400, height: 900, name: at(2400, 0...400))
+        XCTAssertGreaterThan(late.foot, at(2400, 0...400).y)
+        XCTAssertLessThan(late.foot, 200)
+        XCTAssertEqual(LogoOpening.veil(at: 2520, height: 900, name: home).clear, 0)
+    }
+}

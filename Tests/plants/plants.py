@@ -138,7 +138,7 @@ plant('grey-foot-after-a-turn', 'SearchTests/testSearchAndTheMenuFillTheirSheets
 plant('low-card-stays-low', 'HomeTests/testALowCardOpensWholeAndInSight', 'A card that stands low on Home opens out of sight',
       ('App/Home/HomeView.swift', '                guard open == id, drag.touches == touches else { return }\n                withAnimation(Theme.change(HomeMotion.sliceFade))', '                guard open == id, drag.touches == touches, TestSwitch.plant != "low-card-stays-low" else { return }\n                withAnimation(Theme.change(HomeMotion.sliceFade))'),
       says='the card is in sight|Read stands over the tab bar|the title is in sight')
-plant('rest-sets-a-size', 'SettingsTests/testAFingerThatScrollsSettingsSetsNothing', 'A finger that rests on a row of Settings and then scrolls sets or opens it', says='opened a page|chose none', switches=('-uiTestingOld', 'DRAG'))
+plant('rest-sets-a-size', 'SettingsTests/testAFingerThatScrollsSettingsSetsNothing', 'A finger that rests on a row of Settings and then scrolls sets or opens it', says='opened a page|chose none|scrolled over the switch', switches=('-uiTestingOld', 'DRAG'))
 plant('text-size-stays', 'SettingsTests/testALargerTextSizeMakesTheLinesOfTheOpenArticleGrow', 'The open page keeps its text size',
       ('App/Shell/AppModel.swift', '        ReadingSize.factor(step: textStep, scale: dynamicTypeScale, ceiling', '        TestSwitch.plant == "text-size-stays" ? 1 : ReadingSize.factor(step: textStep, scale: dynamicTypeScale, ceiling'),
       says='35 percent wider|wider at 135')

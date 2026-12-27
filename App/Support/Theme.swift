@@ -103,6 +103,7 @@ struct OfflineLine: View {
         .padding(.horizontal, Layout.side)
         .padding(.top, 8)
         .padding(.bottom, model.everythingKept ? 8 : 2)
-        .background(Theme.tint)
+        // Its grey runs on under the Duo's rail of tabs. The opening's white does not lie there, so the grey waits for its end.
+        .background(Theme.tint, ignoresSafeAreaEdges: Opening.shared.plays ? [] : .all)
     }
 }

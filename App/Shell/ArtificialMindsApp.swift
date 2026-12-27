@@ -5,6 +5,7 @@ import AMCore
 /// The app's entry. Light only, everywhere: the app never claims Dark Interface (plan, section 1).
 @main
 struct ArtificialMindsApp: App {
+    @UIApplicationDelegateAdaptor(AppStart.self) private var start
     @State private var model = AppModel()
     @Environment(\.scenePhase) private var scenePhase
 
