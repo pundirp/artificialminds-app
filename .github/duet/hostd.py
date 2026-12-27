@@ -7,6 +7,18 @@ udid, d, port = sys.argv[1], sys.argv[2], sys.argv[3]
 SIZES = {"extra-small", "small", "medium", "large", "extra-large", "extra-extra-large", "extra-extra-extra-large", "accessibility-medium",
          "accessibility-large", "accessibility-extra-large", "accessibility-extra-extra-large", "accessibility-extra-extra-extra-large"}
 film = None
+BUNDLE, T0 = "org.artificial-minds.app", time.time()
+def asked(word):   # the switches of one start: always the copy of the site on this machine
+    base = ["-uiTestingSiteAt", port]
+    if word == "plain": return base
+    if word == "offline": return base + ["-uiTestingOffline"]
+    if word == "trace": return base + ["-uiTestingTrace"]
+    if word.startswith("adjust:"): return base + ["-uiTestingAdjust", word[7:]]
+    return base + ["-uiTestingForce", word]
+def pid():
+    r = subprocess.run(["xcrun", "simctl", "spawn", udid, "launchctl", "list"], capture_output=True, text=True, timeout=20)
+    m = re.search(r"^(\d+)\s+\S+\s+UIKitApplication:org\.artificial-minds\.app\[", r.stdout, re.M)
+    return m[1] if m else "none"
 def stop():
     global film
     if not film: return False
@@ -94,8 +106,34 @@ while not os.path.exists(d + "/host.stop"):
         with open(sorted(glob.glob(d + "/out/*"), key=lambda v: int(os.path.basename(v)))[-1] + f"/widgetlog-{ask[1]}.txt", "w") as f:
             f.write(f"{len(r.stdout.splitlines())} lines read\n" + "\n".join(f"{n} x {t}" for t, n in list(seen.items())[:60]))
         ok = r.returncode == 0
+    elif len(ask) == 2 and ask[0] in ("start", "startnow") and re.fullmatch(r"[a-z:-]+|[A-Z,]+", ask[1]):   # a cold launch by the system's own tool, which waits for nothing
+        cmd = ["xcrun", "simctl", "launch", "--terminate-running-process", udid, BUNDLE] + asked(ask[1])
+        if ask[0] == "startnow": subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); ok = True
+        else:
+            r = subprocess.run(cmd, capture_output=True, text=True, timeout=30); ok = r.returncode == 0; more = " " + (r.stdout.split() or ["none"])[-1]
+    elif ask == ["resume"]:
+        r = subprocess.run(["xcrun", "simctl", "launch", udid, BUNDLE] + asked("plain"), capture_output=True, text=True, timeout=30)
+        ok = r.returncode == 0; more = " " + (r.stdout.split() or ["none"])[-1]
+    elif ask == ["pid"]: ok = True; more = " " + pid()
+    elif len(ask) == 2 and ask[0] == "crashes" and re.fullmatch(r"[a-z0-9-]+", ask[1]):   # this simulator's own crash reports since the start: the kind and the names of the functions, no path
+        import glob, json
+        time.sleep(4); out = []
+        for f in sorted(glob.glob(os.path.expanduser("~/Library/Logs/DiagnosticReports/ArtificialMinds*.ips"))):
+            if os.path.getmtime(f) < T0: continue
+            text = open(f, errors="replace").read()
+            if udid not in text: continue
+            try:
+                body = json.loads(text.split("\n", 1)[1]); images = body.get("usedImages", [])
+                out.append(f"report: {body.get('exception')} {({k: v for k, v in (body.get('termination') or {}).items() if k in ('code', 'namespace', 'indicator')})}")
+                out.append("up for " + str(body.get("procLaunch", ""))[11:23] + " to " + str(body.get("captureTime", ""))[11:23])
+                for k, v in (body.get("asi") or {}).items(): out.append(re.sub(r"\S*/\S*", "~", f"{k}: {v}"))
+                for x in (body.get("lastExceptionBacktrace") or [])[:30]: out.append(f"  last exception: {images[x['imageIndex']].get('name')} {x.get('symbol')} {os.path.basename(x.get('sourceFile') or '')}:{x.get('sourceLine')}")
+                for x in body["threads"][body.get("faultingThread", 0)]["frames"][:40]: out.append(f"  {images[x['imageIndex']].get('name')} {x.get('symbol')} {os.path.basename(x.get('sourceFile') or '')}:{x.get('sourceLine')}")
+            except Exception as e: out.append("a report that could not be read: " + type(e).__name__)
+        with open(sorted(glob.glob(d + "/out/*"), key=lambda v: int(os.path.basename(v)))[-1] + f"/crashes-{ask[1]}.txt", "w") as f: f.write("\n".join(out) or "no crash report of the app on this simulator")
+        ok = True; more = f" {sum(x.startswith('report') for x in out)} reports"
     elif ask[:1] == ["cut"]:
         ok = stop()
-    with open(d + "/host.tmp", "w") as f: f.write("ok" if ok else "refused")
+    with open(d + "/host.tmp", "w") as f: f.write("ok" + more if ok else "refused")
     os.replace(d + "/host.tmp", d + "/host.done")
 stop()

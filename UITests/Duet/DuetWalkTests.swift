@@ -1,6 +1,6 @@
 import XCTest
 
-/// duet/walk6: a hands-on walk of the unchanged app, driven by step files (Coordination/duet/DUET-BRIEF-5.md).
+/// duet/walk7: a hands-on walk of the unchanged app, driven by step files (Coordination/duet/DUET-BRIEF-7.md).
 ///
 /// One long test. It waits for DUET_DIR/in/<n>.json (a list of steps), performs each step with real taps, swipes and
 /// typing, saves a picture after each to DUET_DIR/out/<n>/, and writes DUET_DIR/out/<n>/DONE. It ends when
@@ -82,7 +82,7 @@ final class DuetWalkTests: XCTestCase {
         let t0 = Date()
         // Never a tap while the system's share sheet is up: its "Open in Safari" would visit the live site.
         var text = ""
-        if verb == "unshare" || (!onBoard && !["shot", "wait", "host", "net", "film", "cut", "duo", "launch", "home", "terminate"].contains(verb) && shareUp()) {
+        if verb == "unshare" || (!onBoard && !["shot", "wait", "host", "net", "film", "cut", "duo", "launch", "home", "terminate", "leave", "touch", "rotate", "slider", "openurl"].contains(verb) && shareUp()) {
             app.terminate(); app.launch(); _ = app.buttons.firstMatch.waitForExistence(timeout: 15)
             text = shareUp() ? "SHARE SHEET STILL UP" : "(the share sheet was closed by quitting the app) "
             if shareUp() || verb == "unshare" { say("\(verb) [\(name)]: \(text)"); return }
@@ -132,7 +132,7 @@ final class DuetWalkTests: XCTestCase {
             }
             let f = e.frame, w = app.frame
             let p: XCUICoordinate
-            let c = CGPoint(x: f.midX, y: f.midY)
+            let c = CGPoint(x: f.midX + num(s, "ox", 0), y: f.midY + num(s, "oy", 0))
             if w.contains(c) && ((s["hit"] as? Bool) != true || e.isHittable) {
                 p = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: c.x - w.minX, dy: c.y - w.minY))
             } else if (s["scroll"] as? Bool) ?? true {
@@ -343,6 +343,47 @@ final class DuetWalkTests: XCTestCase {
         case "exists":
             guard let (e, what) = find(s) else { return "NOT FOUND \(spec(s))" }
             return "there: \(what) at \(e.frame)"
+        case "touch":   // a tap with nothing asked of the app first, so that it can fall while the app still opens
+            at(num(s, "x", 0.5), num(s, "y", 0.5)).tap()
+            return "touched \(num(s, "x", 0.5)), \(num(s, "y", 0.5))"
+        case "openurl": // an address handed to the app itself, never to the system: the app is started for it with the switches it has
+            guard let t = s["url"] as? String, t.hasPrefix("https://artificial-minds.org/"), !t.contains("about"), let url = URL(string: t) else { return "REFUSED" }
+            app.launchArguments = ["-uiTestingSiteAt", port] + (s["args"] as? [String] ?? [])
+            app.open(url)
+            return "opened with an address, state \(app.state.rawValue)"
+        case "slider":  // Settings' text size: a finger on a stop, on one of the two letters, or a drag from the chosen stop to another
+            guard let (e, what) = find(s) else { return "NOT FOUND \(spec(s))" }
+            let f = e.frame, w = app.frame, u = num(s, "unit", 1), how = s["how"] as? String ?? "tap"
+            let from = Double(f.minX) + 12 * u + 26, to = Double(f.maxX) - 20 * u - 26, y = Double(f.maxY) - 28
+            func stop(_ n: Double) -> XCUICoordinate {
+                app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: from + (to - from) * n / 3 - Double(w.minX), dy: y - Double(w.minY)))
+            }
+            let was = e.value as? String ?? ""
+            if how == "small" { app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: Double(f.minX) + 6 - Double(w.minX), dy: y - Double(w.minY))).tap() }
+            else if how == "large" { app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: Double(f.maxX) - 8 - Double(w.minX), dy: y - Double(w.minY))).tap() }
+            else if how == "drag" { stop(num(s, "from", 0)).press(forDuration: 0.05, thenDragTo: stop(num(s, "stop", 0)), withVelocity: XCUIGestureVelocity(rawValue: 260), thenHoldForDuration: num(s, "hold", 0.1)) }
+            else { stop(num(s, "stop", 0)).tap() }
+            Thread.sleep(forTimeInterval: 0.5)
+            return "\(how): '\(was)' became '\(e.value as? String ?? "")' \(what)"
+        case "value":
+            guard let (e, what) = find(s) else { return "NOT FOUND \(spec(s))" }
+            return "value '\(e.value as? String ?? "")' of \(what)"
+        case "leave":   // the app is started by the system's own tool and left again after so many seconds; whether the same process is there after it
+            let force = s["force"] as? String ?? "plain", delays = (s["delays"] as? [NSNumber] ?? []).map(\.doubleValue)
+            var out: [String] = [], bad = 0
+            for d in delays {
+                let began = Date(); _ = host("startnow \(force)")
+                Thread.sleep(forTimeInterval: max(0, d - Date().timeIntervalSince(began)))
+                if s["turn"] != nil { XCUIDevice.shared.orientation = .landscapeLeft }
+                XCUIDevice.shared.press(.home); let left = Date().timeIntervalSince(began)
+                Thread.sleep(forTimeInterval: num(s, "away", 1.2))
+                let one = host("pid"), back = host("resume"); Thread.sleep(forTimeInterval: num(s, "stay", 1.2)); let two = host("pid")
+                let same = one == two && one.hasPrefix("ok ") && back == one
+                if !same { bad += 1; if bad < 4 { shot(name + "-odd-\(bad)") } }
+                out.append(String(format: "%.2f:%@", left, same ? "same" : "OTHER(\(one)/\(back)/\(two))"))
+                if s["turn"] != nil { XCUIDevice.shared.orientation = .portrait }
+            }
+            return "left and came back \(delays.count) times, \(bad) not the same process: " + out.joined(separator: " ")
         case "keyboard":
             let f = app.descendants(matching: .any).matching(NSPredicate(format: "hasKeyboardFocus == true")).firstMatch
             return "keyboard \(app.keyboards.count > 0 ? "shown" : "not shown"), focus \(f.exists ? f.label + " " + f.identifier : "nothing")"

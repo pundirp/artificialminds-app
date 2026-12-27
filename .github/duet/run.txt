@@ -1,7 +1,7 @@
-Every article opened, its first screens, its end and its last line, on the owner's Mac
-app: main 68d666d
+Brief 7: the eleven review steps
+app: main 1b478aba (build 50)
 devices: se pro
-commit: 68d666d5b910c9c3fd2f97b4d49acf33a1e335c1
-site: a1e2cf5af37b7f71b3fc4ad3e52978e05adba8d3
+commit: 1b478aba938bc2db2b18cdfad39b776e54eb15eb
+site: 3d94c95ba7748687661f4519291200ae619aa231
 wait: 5
 where: mac
