@@ -1,0 +1,14 @@
+001 launch [se-3] 4413 ms: launched with []
+001 root [root] 3919 ms: at the tabs after 1 taps
+001 tap [menu] 1586 ms: tap 'Menu' id= [327,22 44x44]
+001 tap [menu-all] 1650 ms: tapped after a scroll by the test: 'Load more' id=menu-more [120,666 135x44]
+001 until [menu-to-6a] 3291 ms: in sight after 2 swipes: '7, Who Killed Aldous Finch? A Transformer Explainer' id=tile-6a [16,300 165x205]
+002 tap [finch-open] 1878 ms: tap '7, Who Killed Aldous Finch? A Transformer Explainer' id=tile-6a [16,232 165x205]
+002 dump-only [finch-l] 82 ms: picture only
+061 walk [finch] 119595 ms: end after 58 screens
+061 root [root] 2262 ms: at the tabs after 1 taps
+061 tap [menu] 1667 ms: tap 'Menu' id= [327,22 44x44]
+061 tap [menu-all] 1688 ms: tapped after a scroll by the test: 'Load more' id=menu-more [120,666 135x44]
+061 until [menu-to-10] 4600 ms: in sight after 3 swipes: '12, Same Camera, New Lens LoRA Fine‑Tuning' id=tile-10 [193,417 165x185]
+062 tap [camera-open] 1825 ms: tap '12, Same Camera, New Lens LoRA Fine‑Tuning' id=tile-10 [193,423 165x185]
+062 dump-only [camera-l] 195 ms: picture only
