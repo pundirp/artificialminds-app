@@ -3196,16 +3196,17 @@
       "scope": [
         "app/.github/workflows/astra-native-qa-1227.yml",
         "app/.github/astra-native-qa-1227",
-        "app/Coordination/astra-reports/tasks/ios-native-1227-a6.md"
+        "app/Coordination/astra-reports/tasks/ios-native-1227-a6.md",
+        "app/astra-native-1227-a6-52156616615"
       ],
       "state": "active",
       "why": "Owner explicitly authorized a dedicated Astra QA branch and any available Mac runner on 27 December. Resume native exploration, starting with iPhone 17 Pro Max and folded/unfolded Duo.",
-      "note": "One native job at a time on own am-ci simulator, distinct offline fixture port, no existing simulator, no desktop or personal browser, no upload to Apple or merge. Cloud browser cannot reach Mac loopback; use scripted native touch interactions with screenshot evidence, separate from manual browser coverage. Use only test workflow/fixture files on task branch, register results independently.",
+      "note": "One native job at a time on own am-ci simulator, distinct offline fixture port, no existing simulator, no desktop or personal browser, no upload to Apple or merge. Cloud browser cannot reach Mac loopback; use scripted native touch interactions with screenshot evidence, separate from manual browser coverage. Use only test workflow/fixture files on task branch, register results independently. Reserve unique astra/shots folder astra-native-1227-a6-52156616615 for inspected synthetic-input screenshots only.",
       "dependencies": {
         "walker": "e591e290f4f3f1fafbb2d3753758a4301cc48584",
         "site": "ab86eee16c22bc9bf7bda709c423618e6df7e4e4"
       },
-      "updated": "2026-12-27T18:57:14.067Z"
+      "updated": "2026-12-27T19:14:49.880Z"
     }
   ]
 }
