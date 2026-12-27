@@ -94,7 +94,7 @@ final class KeyboardTests: FingerCase {
     /// One Escape closes this panel, and a second later the screen under it still stands.
     private func closesAlone(_ panel: XCUIElement, _ name: String, over screen: XCUIElement, line: UInt = #line) {
         appears(panel, name, line: line)
-        sleep(1)
+        usleep(500_000)
         press(.escape)
         goes(panel, "\(name), after Escape", line: line)
         sleep(1)

@@ -48,7 +48,7 @@
 "HomeTests/testTheLogoGoesHomeFromTheSecondArticleWithEveryCardClosed": {"ipad": 25, "se": 26},
 "IconMotionTests/testATappedIconMovesOnceAndTheTapWaitsForNothing": {"ipad": 86, "se": 81},
 "IconMotionTests/testTheIconsOverAPageMoveAndActAtOnce": {"ipad": 77, "se": 76},
-"KeyboardTests/testEscapeClosesEveryScreen": {"ipad": 63},
+"KeyboardTests/testEscapeClosesEveryScreen": {"ipad": 129},
 "KeyboardTests/testNoKeyboardWithoutAField": {"ipad": 43, "se": 36},
 "LargestTextTests/testAnIPadsTabsStayInTheBar": {"ipad": 41, "mini": 53},
 "LargestTextTests/testNoTitleIsBrokenInsideAWord": {"duo": 38, "ipad": 36, "se": 35},
