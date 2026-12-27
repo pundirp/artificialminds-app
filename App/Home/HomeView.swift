@@ -931,6 +931,7 @@ struct NoteHomeTop: ViewModifier {
             .onScrollGeometryChange(for: Stand.self, of: { Stand(y: $0.contentOffset.y + $0.contentInsets.top, window: $0.containerSize, length: $0.contentSize) }) { was, now in
                 guard was.window == now.window, was.length == now.length else { rest.laidOut = Date(); return }
                 guard rest.moves || Date().timeIntervalSince(rest.laidOut) > 0.5 else { return }
+                if TestSwitch.old("HOMETOP") { return }      // as before the cure: the phase alone
                 rest.moved = Date()
                 if now.y <= 1 { rest.first = cards.first?.id }
                 note()

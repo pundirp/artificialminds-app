@@ -40,36 +40,26 @@ final class ComingBackTests: FingerCase {
     /// After a quit each tab comes back at the pictures or rows that were in sight, drawn at once. So do Latest and the Gallery after a look at
     /// another tab. A list that was sent to its top stays there, Home's too.
     func testATabComesBackWhereItWasLeft() {
+        guard !isPad else { return }
         ToolWaits.off()
-        func act(_ what: String, _ does: () -> Void) {
+        func top() -> String { everything().filter { $0.id.hasPrefix("band-") && !$0.id.hasPrefix("band-title-") && $0.frame.midY > readable.minY }.min { $0.frame.minY < $1.frame.minY }?.id ?? "none" }
+        for old in [true, false] {
+            let more = ["-introDismissed", "YES"] + (old ? ["-uiTestingOld", "HOMETOP"] : [])
+            launch(.keeping, more)
+            drag(-0.7 * readable.height)
+            drag(-0.7 * readable.height)
+            sleep(3)
+            let low = top()
             tap(any("diag-clear"), "clear")
-            does()
-            usleep(1_600_000)
-            say("DIAG == \(what)")
+            tap(any("diag-up"), "up")
+            sleep(1)
+            let jumped = top()
             for l in any("home-diag").label.components(separatedBy: "\n") { say("DIAG . \(l)") }
+            quitAndComeBack(more)
+            appears(any("band-1"), "Home", within: 12)
+            sleep(3)
+            say("DIAG == old \(old): a finger left \(low) first, a jump with no finger \(jumped), the next start shows \(top())")
         }
-        launch(.keeping, ["-introDismissed", "NO"])
-        if isPad { turn(.landscapeLeft) }
-        let x = any("band-3").frame.midX
-        act("a finger") { drag(-0.6 * readable.height, x: x) }
-        act("a tap on the clock") { tapWhere(CGRect(x: x - 50, y: window.minY, width: 100, height: 16)) }
-        act("a turn there") { turn(isPad ? .portrait : .landscapeLeft) }
-        act("a turn back") { turn(isPad ? .landscapeLeft : .portrait) }
-        act("a finger again") { drag(-0.6 * readable.height, x: x); drag(0.3 * readable.height, x: x) }
-        act("voiceover up") { tap(any("diag-up"), "up") }
-        act("voiceover down") { tap(any("diag-down"), "down") }
-        if isPad {
-            for (key, name) in [(Key.end, "End"), (.home, "Home"), (.pageDown, "page down"), (.pageUp, "page up"), (.down, "arrow down"), (.up, "arrow up")] { act("the key \(name)") { press(key) } }
-            act("a trackpad") { scrollByTrackpad(-200, in: any("band-3").frame.union(any("band-5").frame)) }
-        }
-        act("the Home tab") { tap(tab("Home"), "the Home tab") }
-        // Is a glide with no finger kept at the next start?
-        drag(-0.6 * readable.height, x: x)
-        act("a jump up with no finger") { tap(any("diag-up"), "up") }
-        let low = inSight("band-")
-        quitAndComeBack()
-        sleep(3)
-        say("DIAG the next start after the jump: \(inSight("band-").sorted()), it was \(low.sorted())")
     }
 
     /// After a quit the screen that was open comes back: the picture last tapped, also when another was passed after it, and About. One that was

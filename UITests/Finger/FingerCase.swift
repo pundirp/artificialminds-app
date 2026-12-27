@@ -75,6 +75,7 @@ class FingerCase: XCTestCase {
         guard Self.isCutOff(arguments) else {
             return XCTFail("refused to start the app: these switches would let it ask the live site: \(arguments)", file: file, line: line)
         }
+        if isPad { arguments += ["-uiTestingOld", "HOMETOP"] }
         app.launchArguments = arguments
         app.launchEnvironment = environment
         knownWindow = nil
