@@ -1,6 +1,6 @@
 import XCTest
 
-/// duet/walk8: a hands-on walk of the unchanged app, driven by step files (Coordination/duet/DUET-BRIEF-8.md).
+/// duet/walk9: a hands-on walk of the unchanged app, driven by step files (Coordination/duet/DUET-BRIEF-9.md).
 ///
 /// One long test. It waits for DUET_DIR/in/<n>.json (a list of steps), performs each step with real taps, swipes and
 /// typing, saves a picture after each to DUET_DIR/out/<n>/, and writes DUET_DIR/out/<n>/DONE. It ends when
@@ -20,6 +20,7 @@ final class DuetWalkTests: XCTestCase {
     private let spotlight = XCUIApplication(bundleIdentifier: "com.apple.Spotlight")
     /// Safari on the copy of the website on this machine, for a look at a page beside the app's. Its answers forbid the page every other host.
     private let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+    private let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")   // for the way iPad windows behave, and to stand beside the app
     private var other: XCUIApplication?
     private var stage: XCUIApplication { onBoard ? (other ?? springboard) : app }
     private var root = "", dir = "", port = "49173"
@@ -76,13 +77,13 @@ final class DuetWalkTests: XCTestCase {
         let name = s["name"] as? String ?? verb
         issues = []
         let place = s["in"] as? String ?? ""
-        onBoard = ["springboard", "spotlight", "site"].contains(place)
-        other = place == "spotlight" ? spotlight : place == "site" ? safari : nil
+        onBoard = ["springboard", "spotlight", "site", "settings"].contains(place)
+        other = place == "spotlight" ? spotlight : place == "site" ? safari : place == "settings" ? settings : nil
         defer { onBoard = false }
         let t0 = Date()
         // Never a tap while the system's share sheet is up: its "Open in Safari" would visit the live site.
         var text = ""
-        if verb == "unshare" || (!onBoard && !["shot", "wait", "host", "net", "film", "cut", "duo", "launch", "home", "terminate", "leave", "touch", "rotate", "slider", "openurl"].contains(verb) && shareUp()) {
+        if verb == "unshare" || (!onBoard && !["shot", "wait", "host", "net", "film", "cut", "duo", "launch", "home", "terminate", "leave", "touch", "rotate", "slider", "openurl", "key", "openapp", "hover"].contains(verb) && shareUp()) {
             app.terminate(); app.launch(); _ = app.buttons.firstMatch.waitForExistence(timeout: 15)
             text = shareUp() ? "SHARE SHEET STILL UP" : "(the share sheet was closed by quitting the app) "
             if shareUp() || verb == "unshare" { say("\(verb) [\(name)]: \(text)"); return }
@@ -384,6 +385,29 @@ final class DuetWalkTests: XCTestCase {
                 if s["turn"] != nil { XCUIDevice.shared.orientation = .portrait }
             }
             return "left and came back \(delays.count) times, \(bad) not the same process: " + out.joined(separator: " ")
+        case "key":     // keys of a hardware keyboard: HID numbers, the last pressed while the others are held
+            guard let k = NSClassFromString("AMDuetKeys") as? NSObject.Type else { return "no keyboard helper" }
+            let codes = (s["codes"] as? [NSNumber]) ?? []
+            for _ in 0..<max(1, Int(num(s, "times", 1))) { _ = k.perform(NSSelectorFromString("press:"), with: codes as NSArray); usleep(UInt32(num(s, "gap", 0.15) * 1_000_000)) }
+            let f = app.descendants(matching: .any).matching(NSPredicate(format: "hasKeyboardFocus == true")).firstMatch
+            return "pressed \(codes), keyboard \(app.keyboards.count > 0 ? "shown" : "not shown"), focus " + ((s["ask"] as? Bool) ?? false ? (f.exists ? "'\(f.label.prefix(60))' \(f.identifier) \(f.frame)" : "nothing") : "not asked")
+        case "openapp":
+            guard let a = other else { return "no such app" }
+            a.activate(); return "state \(a.state.rawValue), frame \(a.frame)"
+        case "frames":
+            return "app \(app.frame), first window \(app.windows.firstMatch.frame), state \(app.state.rawValue), board \(springboard.frame)"
+        case "hover":   // the pointer of a trackpad, resting on a thing; "click" presses there
+            guard XCUIDevice.shared.supportsPointerInteraction else { return "no pointer on this device" }
+            if s["x"] != nil { let p = at(num(s, "x", 0.5), num(s, "y", 0.5)); p.hover(); if (s["click"] as? Bool) ?? false { p.click() }; return "pointer at \(num(s, "x", 0.5)), \(num(s, "y", 0.5))" }
+            guard let (e, what) = find(s) else { return "NOT FOUND \(spec(s))" }
+            let g = e.frame, v = app.frame
+            let q = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: g.midX + num(s, "ox", 0) - v.minX, dy: g.midY + num(s, "oy", 0) - v.minY))
+            q.hover(); if (s["click"] as? Bool) ?? false { usleep(500_000); q.click() }
+            return "pointer on \(what)"
+        case "wheel":   // a trackpad's two fingers
+            guard XCUIDevice.shared.supportsPointerInteraction else { return "no pointer on this device" }
+            at(num(s, "x", 0.5), num(s, "y", 0.5)).scroll(byDeltaX: CGFloat(num(s, "dx", 0)), deltaY: CGFloat(num(s, "dy", -300)))
+            return "scrolled by the trackpad"
         case "keyboard":
             let f = app.descendants(matching: .any).matching(NSPredicate(format: "hasKeyboardFocus == true")).firstMatch
             return "keyboard \(app.keyboards.count > 0 ? "shown" : "not shown"), focus \(f.exists ? f.label + " " + f.identifier : "nothing")"

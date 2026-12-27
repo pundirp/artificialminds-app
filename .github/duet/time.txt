@@ -1,2 +1,0 @@
-Brief 8, part 4: the start of the app, timed once more for the films that had company
-commit: bc5154d1b7454eadd28ff5bbec3d1ac434b0c300

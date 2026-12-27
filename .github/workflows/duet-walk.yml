@@ -1,5 +1,5 @@
-# Duet's walk for brief 8 of the unchanged app (the rules of Coordination/duet/DUET-BRIEF-8.md).
-# Runs only on a push to duet/walk8 that changes .github/duet/run.txt, or by hand; never on pull_request. No secret, no
+# Duet's walk for brief 9 of the unchanged app (the rules of Coordination/duet/DUET-BRIEF-9.md).
+# Runs only on a push to duet/walk9 that changes .github/duet/run.txt, or by hand; never on pull_request. No secret, no
 # certificate, nothing uploaded to Apple. Pattern of gate/dd24f65 (6362b7a) and of Astra's walkthrough: a quiet fetch, every
 # printed line through a filter, everything inside the job's workspace, simulators named am-ci-<run id>-<key>, only
 # those deleted. run.txt names the commit of the app that is walked; this branch lends it only UITests/Duet and .github/duet.
@@ -7,11 +7,11 @@
 # "where: mac" is the owner's Mac (a job under 30 minutes, one at a time); "where: hosted" is GitHub's own Mac.
 # The builds are signed for this machine alone ("-", no certificate), so that the app and its widget share their folder as on
 # a phone; the entitlement for links from the live site is taken out, so no simulator asks about that site.
-name: duet-walk8
+name: duet-walk9
 
 on:
   push:
-    branches: ['duet/walk8']
+    branches: ['duet/walk9']
     paths: ['.github/duet/run.txt']
   workflow_dispatch:
 
