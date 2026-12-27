@@ -1135,3 +1135,16 @@ A full refresh in the order above, with `reading-minutes.py`. Every page's HTML 
   took the keys back from the page. It leaves them there now while words are selected.
 - `reader.js` tells the app when the reader goes more than one screen down (`far`), and the Menu offers Top of page there alone.
 - `bundle-pages.py` needs Playwright's WebKit. Where it lies elsewhere, set `PLAYWRIGHT_BROWSERS_PATH`.
+
+## The pages of 27 December 2026 (site commit ab86eee)
+
+A full refresh in the order above. Every page's HTML changed, no word of the index did, and the app's layer needed no change.
+- The end mark of nine essays is a button now (`.am-ink-end` in `p.am-last`): a drop, three dots, the square, once each time
+  the last line comes into view and again on a tap. The essay on feeling and the Canon have none. With Reduce Motion the button
+  is away and the static square stands there.
+- The site's script moves the dots of its header unless the page comes from `amsite:`. The page tests serve the pages from
+  `https:`, so there that code runs on the hidden header. To see what the app does, change the scheme's name in a copy of the pages.
+- A card under Continue reading lifts its drawing under a pointer or a finger (`pm-card`, the site's script of 25 December).
+- The drawings of articles 2 and 10 are the site's files again; their pixels are those the app had.
+- `bundle-files.py` and `bundle-cards.py` read the live site. On a day when the copy and the live site differ, answer their
+  reads from the copy. Three files that the first one's manifest no longer names were deleted.
