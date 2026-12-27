@@ -96,7 +96,13 @@ extension FingerCase {
           backs.textContent = 'body:not(.revealed) .face.back { opacity: 0 !important; }';
           document.head.append(backs);
           function open(yes) { folds.forEach(function (d) { d.open = yes; }); }
-          // The parts of the appendix, each open while it is measured. The site moves a part for a third of a second as it opens.
+          // The parts of the appendix, each open while it is measured, by itself. The site moves a part for a third of a second as it opens.
+          function inside(row) {
+            var next = Array.from(document.querySelectorAll('.apx2-row, [data-apx2-end]')).filter(function (e) { return row.compareDocumentPosition(e) & 4; })[0];
+            var all = Array.from(document.body.querySelectorAll('*')).filter(function (e) { return row.compareDocumentPosition(e) & 4 && next.compareDocumentPosition(e) & 2 && !e.contains(next); });
+            var set = new Set(all);
+            return [row].concat(all.filter(function (e) { return !set.has(e.parentElement) && !row.contains(e); }));
+          }
           function parts(at, then) {
             var rows = Array.from(document.querySelectorAll('.apx2-rowbtn')), before = words;
             (function next(i) {
@@ -105,9 +111,10 @@ extension FingerCase {
               setTimeout(function () {
                 var frame = seen('.apx2-box')[0], b = frame && frame.getBoundingClientRect();
                 if (seen('.apx2-open').length !== 1 || !b || b.left < 0 || b.right > document.documentElement.clientWidth) faults.push(at + ' part ' + (i + 1) + ' of the appendix does not stand open in its frame');
-                before = words; look(at); if (words < before + 20) faults.push(at + ' part ' + (i + 1) + ' of the appendix draws no words');
+                window.__measureOnly = inside(rows[i].closest('.apx2-row'));
+                before = words; look(at); delete window.__measureOnly; if (words < before + 20) faults.push(at + ' part ' + (i + 1) + ' of the appendix draws no words');
                 next(i + 1);
-              }, 900);
+              }, 550);
             })(0);
           }
           setTimeout(function () {
