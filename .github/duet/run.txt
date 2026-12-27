@@ -1,7 +1,8 @@
-Brief 7: Contents, the iPad turned with Contents and Share open, VoiceOver and the largest text
+Brief 7: does Home keep its place on a phone that is turned, build 50 beside build 46
 app: main 1b478aba (build 50)
-devices: se pro ipad
+devices: se pro
 commit: 1b478aba938bc2db2b18cdfad39b776e54eb15eb
 site: 3d94c95ba7748687661f4519291200ae619aa231
 wait: 5
 where: mac
+apps: b46=68d666d5b910c9c3fd2f97b4d49acf33a1e335c1
