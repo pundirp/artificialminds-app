@@ -1,0 +1,7 @@
+001 launch [se-s2] 4311 ms: launched with []
+001 root [root] 3056 ms: at the tabs after 1 taps
+001 tap [menu] 1653 ms: tap 'Menu' id= [327,22 44x44]
+001 tap [menu-all] 1709 ms: tapped after a scroll by the test: 'Load more' id=menu-more [120,666 135x44]
+001 until [menu-to-6b] 3339 ms: in sight after 2 swipes: '8, How Attention Works in a Transformer' id=tile-6b [193,307 165x205]
+002 tap [attention-open] 1917 ms: tap '8, How Attention Works in a Transformer' id=tile-6b [193,241 165x205]
+054 walk [attention] 122735 ms: end after 51 screens
