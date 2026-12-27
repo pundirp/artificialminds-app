@@ -1,6 +1,7 @@
 # The merge gate: is this branch ready for main?
 #
 #   tree:   settles which commit is tested and which main is joined into it, for every job of the run
+#           main becomes a commit that passed as ready/... minutes before: then this run says so and leaves the Mac alone
 #   mac:    mac.yml on the owner's Mac: the screen tests of level gate on an iPhone SE and an iPad Pro 13-inch, side by
 #           side, and beside them the build that Apple would get
 #   leaks:  searches the logs and the uploaded files of this run for a path of the Mac, also when the run was cancelled
@@ -52,7 +53,11 @@ jobs:
     name: What is tested
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
     outputs:
+      passed: ${{ steps.passed.outputs.passed }}
       head: ${{ steps.plan.outputs.head }}
       main: ${{ steps.plan.outputs.main }}
       join: ${{ steps.plan.outputs.join }}
@@ -65,10 +70,19 @@ jobs:
           REF: ${{ inputs.ref || github.sha }}
           NAME: ${{ inputs.ref || github.ref_name }}
         run: python3 Tests/gate/join_main.py --plan "$REF" "$NAME"
+      - name: Has this commit of main passed as ready/... already
+        id: passed
+        if: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/gate.yml/runs?head_sha=$GITHUB_SHA&event=push&status=success" --jq '[.workflow_runs[] | select(.head_branch | startswith("ready/"))] | length')
+          if [ "${n:-0}" -gt 0 ]; then echo passed=yes >> "$GITHUB_OUTPUT"; fi
 
   mac:
     name: Screen tests
     needs: [tree]
+    if: ${{ needs.tree.outputs.passed != 'yes' }}
     uses: ./.github/workflows/mac.yml
     with:
       level: gate
@@ -79,8 +93,8 @@ jobs:
 
   leaks:
     name: No path of the Mac in public
-    needs: [mac]
-    if: ${{ always() }}
+    needs: [tree, mac]
+    if: ${{ always() && needs.tree.outputs.passed != 'yes' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -102,18 +116,26 @@ jobs:
     permissions:
       contents: read
       actions: read
+    env:
+      PASSED: ${{ needs.tree.outputs.passed }}
     steps:
+      - name: This commit passed as ready/...
+        if: env.PASSED == 'yes'
+        run: echo "This very commit passed the merge gate as ready/... before main became it." >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/checkout@v7
+        if: env.PASSED != 'yes'
         with:
           ref: ${{ needs.tree.outputs.head || github.sha }}
       - name: Join main
         if: needs.tree.outputs.join == 'yes' && !needs.tree.outputs.trouble
         run: python3 Tests/gate/join_main.py --join ${{ needs.tree.outputs.main }}
       - uses: actions/download-artifact@v7
+        if: env.PASSED != 'yes'
         with:
           pattern: gate-*
           path: artifacts/parts
       - name: What the jobs did
+        if: env.PASSED != 'yes'
         env:
           GH_TOKEN: ${{ github.token }}
           HEAD: ${{ needs.tree.outputs.head }}
@@ -121,13 +143,13 @@ jobs:
           TROUBLE: ${{ needs.tree.outputs.trouble }}
         run: python3 Tests/gate/ask_github.py artifacts/parts
       - name: One summary
-        if: ${{ !inputs.plants }}
+        if: ${{ !inputs.plants && env.PASSED != 'yes' }}
         run: python3 tools/test.py gate --combine artifacts/parts
       - name: One summary of the planted faults
         if: ${{ inputs.plants }}
         run: python3 tools/plant.py --judge artifacts/parts "$PLANTS"
       - uses: actions/upload-artifact@v7
-        if: always()
+        if: ${{ always() && env.PASSED != 'yes' }}
         with:
           name: summary
           path: artifacts/test-results
