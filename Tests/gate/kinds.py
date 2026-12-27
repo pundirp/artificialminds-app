@@ -10,7 +10,7 @@ import re
 import subprocess
 import sys
 
-STARTS = {"se": "iPhone SE (", "ipad": "iPad Pro 13-inch (", "duo": "iPhone Duo", "mini": "iPad mini"}
+STARTS = {"se": "iPhone SE (", "ipad": "iPad Pro 13-inch (", "duo": "iPhone 17 Pro", "mini": "iPad mini"}
 
 
 def simctl(what):
@@ -22,7 +22,7 @@ def main(short):
                      key=lambda r: [int(n) for n in re.findall(r"\d+", r["version"])], reverse=True)
     # The newest of its kind: "iPhone SE (3rd generation)", "iPad Pro 13-inch (M5)", and "iPhone Duo", which has no number.
     start = STARTS[short]
-    named = sorted((t for t in simctl("devicetypes") if t["name"].startswith(start)),
+    named = sorted((t for t in simctl("devicetypes") if t["name"].startswith(start) and "Max" not in t["name"]),
                    key=lambda t: int(re.search(r"\d+", t["name"][len(start):] + "0")[0]))
     found = [(r["identifier"], t["identifier"], r["version"], t["name"]) for r in systems for t in reversed(named)
              if any(s.get("identifier") == t["identifier"] for s in r.get("supportedDeviceTypes", []))]

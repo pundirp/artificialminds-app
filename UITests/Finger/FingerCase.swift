@@ -38,6 +38,14 @@ class FingerCase: XCTestCase {
         super.record(issue)
     }
 
+    /// Scratch branch alone: a picture for the report.
+    func keep(_ what: String, _ shot: XCUIScreenshot? = nil) {
+        let a = XCTAttachment(screenshot: shot ?? XCUIScreen.main.screenshot())
+        a.name = what
+        a.lifetime = .keepAlways
+        add(a)
+    }
+
     func say(_ text: String) {
         print("FINGER \(isPad ? "ipad" : "iphone") \(name.dropFirst(2).dropLast()) \(Int(Date().timeIntervalSince(began)))s: \(text)")
     }

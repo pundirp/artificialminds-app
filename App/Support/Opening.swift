@@ -29,8 +29,6 @@ final class Opening {
     @ObservationIgnored private var tabs = false
     @ObservationIgnored private var early: String?
     @ObservationIgnored private let clock = InkClock()
-    /// The name is about to leave the middle, and the white to draw up behind it.
-    private(set) var lifts = false
 
     private init() {
         // Tests of anything else start on Home at rest. `-uiTestingForce OPENING` asks for it, SLOWOPENING makes it ten times as long.
@@ -58,7 +56,6 @@ final class Opening {
             told = t * 3_600_000
             let now = LogoOpening.moment(passed, home: came)
             if now != ms { ms = now }
-            if now >= LogoOpening.lifts, !lifts { lifts = true }
             if now >= LogoOpening.milliseconds { end("done") }
         }
     }
@@ -109,15 +106,12 @@ final class Opening {
 /// Over the whole app while the opening plays.
 struct OpeningOverlay: View {
     @Environment(AppModel.self) private var model
-    /// An iPad on its side has the system's column of tabs beside Home, and the opening covers it too: one white from edge to edge.
-    /// Were the white and the name to follow Home alone, the column would stand beside them as soon as the tabs came.
-    static let overTheSidebar = UIDevice.current.userInterfaceIdiom == .pad
 
     var body: some View {
         if Opening.shared.plays {
             OpeningPicture()
                 .dynamicTypeSize(...DynamicTypeSize.xxxLarge)        // as the bar's name
-                .background(InputWatch(keys: !(Opening.shared.lifts && Self.overTheSidebar)))
+                .background(InputWatch())
                 .allowsHitTesting(false).accessibilityHidden(true)
                 .onAppear { Opening.shared.start() }
                 .onChange(of: [model.tab.rawValue, model.openScreenKey, model.openHomeCard, "\(model.showSearch) \(model.showSettings) \(model.backToTop.count)"] as [String?]) {
@@ -136,15 +130,14 @@ private struct OpeningPicture: View {
             let opening = Opening.shared, ms = opening.ms, all = g.frame(in: .global), safe = g.safeAreaInsets
             let window = CGRect(x: 0, y: 0, width: all.width + safe.leading + safe.trailing, height: all.height + safe.top + safe.bottom)
             let real = opening.settled
-            let page = Double(safe.leading)...Double(max(safe.leading, window.width - safe.trailing)), pad = OpeningOverlay.overTheSidebar
-            let first = LogoOpening.place(at: 0, column: page, height: window.height,
+            let first = LogoOpening.place(at: 0, column: safe.leading...max(safe.leading, window.width - safe.trailing), height: window.height,
                                           home: .init(x: 0, y: 0, width: bar * 2203 / 276))
             let name = real.map { r in
-                first.toward(LogoOpening.place(at: ms, column: pad ? page : Double(r.home.minX)...Double(r.home.maxX), height: window.height,
+                first.toward(LogoOpening.place(at: ms, column: r.home.minX...r.home.maxX, height: window.height,
                                                home: .init(x: r.logo.midX, y: r.logo.midY, width: r.logo.width)), r.part)
             } ?? first
             let veil = LogoOpening.veil(at: ms, height: window.height, name: name), clear = LogoOpening.clear(at: ms)
-            let home = pad ? window : real?.home ?? window, logo = real?.logo ?? .zero
+            let home = real?.home ?? window, logo = real?.logo ?? .zero
             let _ = OpeningRecord.shared.drew(CGRect(x: name.x - name.width / 2, y: name.y - name.width * 138 / 2203,
                                                      width: name.width, height: name.width * 276 / 2203))
             ZStack(alignment: .topLeading) {
@@ -209,22 +202,15 @@ private struct OpeningDrops: View {
 /// Hears a finger, a scroll with a trackpad or a wheel, and a key, anywhere in the window, and takes nothing from them: what lies
 /// under them gets all of it. A pointer that only moves is no wish to go on.
 private struct InputWatch: UIViewRepresentable {
-    /// While it hears keys the system takes it for the chosen thing on the screen, and an iPad's column of tabs shows Home in grey. So
-    /// it lets go of them before the white uncovers the column, and Home is red there from the first look.
-    var keys: Bool
     func makeUIView(context: Context) -> Finder {
         let v = Finder()
         v.isUserInteractionEnabled = false
         return v
     }
-    func updateUIView(_ v: Finder, context: Context) {
-        v.keys = keys
-        if !keys, v.isFirstResponder { DispatchQueue.main.async { v.resignFirstResponder() } }
-    }
+    func updateUIView(_ v: Finder, context: Context) {}
 
     final class Finder: UIView {
         private let ear = Ear(target: nil, action: nil)
-        var keys = true
         override func didMoveToWindow() {
             super.didMoveToWindow()
             ear.view?.removeGestureRecognizer(ear)
@@ -236,7 +222,7 @@ private struct InputWatch: UIViewRepresentable {
         }
 
         // Keys come to it first, and go on to the app from here. It never brings a keyboard.
-        override var canBecomeFirstResponder: Bool { keys }
+        override var canBecomeFirstResponder: Bool { true }
         private let noKeyboard = UIView(frame: .zero)
         override var inputView: UIView? { noKeyboard }
         override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {

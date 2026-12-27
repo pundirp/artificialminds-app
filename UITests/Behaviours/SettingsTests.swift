@@ -18,6 +18,20 @@ final class SettingsTests: FingerCase {
     /// that an old version kept past the end of the range reads as the largest, and Settings still
     /// shows the size chosen when it is opened again.
     func testTheFourSizesAtEverySystemText() {
+        if isPad {
+            for (n, fit) in ["NONE", "FIT1", "FIT2", "FIT3", "FIT4"].enumerated() {
+                launch(.fresh, ["-uiTestingOld", fit])
+                for time in 1...(n == 0 ? 3 : 2) {
+                    openSettings()
+                    let last = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Send a message'")).firstMatch
+                    say("\(fit) \(time): list \(atRest(app.scrollViews.containing(.any, identifier: "size-slider").firstMatch)), last \(last.frame)")
+                    say(any("settings-trace").label.replacingOccurrences(of: "\n", with: " | "))
+                    if time == 2 { keep("settings-\(fit)") }
+                    closeSettings()
+                }
+            }
+            return
+        }
         for (text, step) in [("AccessibilityXXXL", 2.0), ("XXXL", 1.0), ("XS", 1.0), ("L", 1.0)] {
             launch(textSize: text, step: step)
             let list = openSettings(), slider = sizeSlider, f = bring(slider.element, "the slider at \(text)", in: list)

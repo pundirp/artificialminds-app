@@ -16,8 +16,6 @@ public struct PictureStand: Equatable, Sendable {
     public static let row = 44.0
     /// Clear between the picture and the words under it.
     public static let clear = 4.0
-    /// What stays clear at either end of a note that takes those points too.
-    public static let least = 1.0
     /// What a picture keeps of its size when its note is long. At 0.79 five lines go whole under most upright pictures on an
     /// iPhone 17 Pro. At 0.80 the fifth is cut.
     public static let keep = 0.79
@@ -61,20 +59,5 @@ public struct PictureStand: Equatable, Sendable {
     /// The room a note has over its title, under a picture drawn this tall.
     public func roomForNote(tall: Double, title: Double) -> Double {
         max(0, height - Self.foot - Self.rows(title) - Self.clear - middle - tall / 2)
-    }
-
-    /// The window that shows a note, and how far its foot stands over the title's row (under 0: it reaches into the row's empty top).
-    ///
-    /// A note that is a little taller than its room takes the clear points round it too, those over the title's words first and those
-    /// under the picture last. Whole, it has no fade: until 27 December 2026 the last word of "Eight Hundred Years on One Stone" was
-    /// cut for want of 9 points, with 12 empty ones round it. A longer one shows as many whole lines as fit, and never half a line.
-    /// `line`: the height of one line of the note, `gap`: the space between two.
-    public func window(tall: Double, title: Double, note: Double, line: Double, gap: Double) -> (height: Double, foot: Double) {
-        let box = max(Self.row, title), over = Self.rows(title) - box
-        let room = roomForNote(tall: tall, title: title), empty = over + (box - title) / 2
-        let most = room + Self.clear + empty - 2 * Self.least
-        let lines = max(1, ((most + gap) / (line + gap) + 0.01).rounded(.down))
-        let height = note <= most ? note : lines * (line + gap) - gap
-        return (height, over - min(max(0, height - room), empty - Self.least))
     }
 }

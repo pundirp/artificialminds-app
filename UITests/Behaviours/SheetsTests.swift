@@ -52,7 +52,10 @@ final class SheetsTests: FingerCase {
     /// no hair lines: space parts its sections.
     func testTheFiveSheetsShareTheirEdges() {
         launch()
-        if isPad { settingsIsWhole("over Home") }
+        if isPad {
+            launch()
+            settingsIsWhole("over Home")
+        }
         openEssay(.toddler)
         openMenu()
         let field = app.textFields["menu-field"].firstMatch

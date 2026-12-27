@@ -188,6 +188,8 @@ final class HomeTests: FingerCase {
                 turn(.landscapeLeft)
                 turn(.portrait)
                 settledLook(readable)
+                keep("home-turn-\(n)")
+                say(any("app-trace-keys").label.components(separatedBy: "\n").joined(separator: " | "))
                 holds("after \(n) turn\(n == 1 ? "" : "s") there and back")
             }
         }
