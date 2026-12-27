@@ -1,0 +1,11 @@
+001 launch [a] 4320 ms: launched with []
+001 root [root] 146 ms: at the tabs after 0 taps
+001 tap [menu] 1850 ms: tap 'Menu' id= [696,98 44x44]
+001 until [menu-to-2a] 752 ms: in sight after 0 swipes: '2, Can Artificial Minds Feel? Search Me.' id=tile-2a [284,501 175x170]
+002 tap [feel-open] 1906 ms: tap '2, Can Artificial Minds Feel? Search Me.' id=tile-2a [284,501 175x170]
+026 walk [feel] 61931 ms: end after 23 screens
+026 root [root] 4616 ms: at the tabs after 2 taps
+026 tap [menu] 1734 ms: tap 'Menu' id= [696,98 44x44]
+026 until [menu-to-2b] 671 ms: in sight after 0 swipes: '3, Artificial Minds and the Law' id=tile-2b [471,501 174x170]
+027 tap [law-open] 1814 ms: tap '3, Artificial Minds and the Law' id=tile-2b [471,501 174x170]
+059 walk [law] 108163 ms: end after 31 screens

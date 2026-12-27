@@ -1,0 +1,16 @@
+001 launch [a] 4429 ms: launched with []
+001 root [root] 127 ms: at the tabs after 0 taps
+001 tap [m] 1809 ms: tap 'Menu' id= [327,22 44x44]
+002 tap [xl-set] 1784 ms: tap 'Settings' id=menu-settings [16,182 343x48]
+003 slider [xl-3] 2377 ms: tap: 'Standard 100%' became 'Extra large 135%' 'Text size' id=size-slider [16,114 343x96]
+003 root [root] 1642 ms: at the tabs after 1 taps
+003 root [root] 135 ms: at the tabs after 0 taps
+003 tap [menu] 1741 ms: tap 'Menu' id= [327,22 44x44]
+003 until [menu-to-2a] 575 ms: in sight after 0 swipes: '2, Can Artificial Minds Feel? Search Me.' id=tile-2a [193,284 165x185]
+004 tap [feel-xl-open] 1948 ms: tap '2, Can Artificial Minds Feel? Search Me.' id=tile-2a [193,284 165x185]
+084 walk [feel-xl] 180018 ms: end after 79 screens
+084 root [root] 2744 ms: at the tabs after 1 taps
+084 tap [menu] 1624 ms: tap 'Menu' id= [327,22 44x44]
+084 until [menu-to-2b] 1852 ms: in sight after 1 swipes: '3, Artificial Minds and the Law' id=tile-2b [16,379 165x185]
+085 tap [law-xl-open] 1774 ms: tap '3, Artificial Minds and the Law' id=tile-2b [16,380 165x185]
+194 walk [law-xl] 342045 ms: end after 108 screens

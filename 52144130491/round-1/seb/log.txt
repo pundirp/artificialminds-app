@@ -1,0 +1,18 @@
+001 launch [a] 4434 ms: launched with []
+001 root [root] 130 ms: at the tabs after 0 taps
+001 tap [m] 1831 ms: tap 'Menu' id= [327,22 44x44]
+002 tap [xl-set] 1754 ms: tap 'Settings' id=menu-settings [16,182 343x48]
+003 slider [xl-3] 2347 ms: tap: 'Standard 100%' became 'Extra large 135%' 'Text size' id=size-slider [16,114 343x96]
+003 root [root] 1630 ms: at the tabs after 1 taps
+003 root [root] 140 ms: at the tabs after 0 taps
+003 tap [menu] 1758 ms: tap 'Menu' id= [327,22 44x44]
+003 tap [menu-all] 1786 ms: tapped after a scroll by the test: 'Load more' id=menu-more [120,666 135x44]
+003 until [menu-to-8] 3689 ms: in sight after 2 swipes: '10, Your Order Is on the Truck' id=tile-8 [193,510 165x164]
+004 tap [truck-xl-open] 1951 ms: tap '10, Your Order Is on the Truck' id=tile-8 [193,446 165x164]
+186 walk [truck-xl] 620695 ms: end after 181 screens
+186 root [root] 6158 ms: at the tabs after 1 taps
+186 tap [menu] 1643 ms: tap 'Menu' id= [327,22 44x44]
+186 tap [menu-all] 1656 ms: tapped after a scroll by the test: 'Load more' id=menu-more [120,666 135x44]
+186 until [menu-to-10] 4585 ms: in sight after 3 swipes: '12, Same Camera, New Lens LoRA Fine‑Tuning' id=tile-10 [193,421 165x185]
+187 tap [camera-xl-open] 1778 ms: tap '12, Same Camera, New Lens LoRA Fine‑Tuning' id=tile-10 [193,423 165x185]
+284 walk [camera-xl] 282694 ms: end after 96 screens
