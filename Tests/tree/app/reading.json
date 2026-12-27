@@ -34,6 +34,10 @@
       "tests": [
         {"level": "quick", "kind": "page", "test": "Tests/pages/appendix.mjs"},
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testTheAppendixStandsClosedAndAPartOpensInPlace", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "appendix-pictures", "says": "Scratch.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/AppendixPicturesTests/testPictures", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
+    { "id": "appendix-lengths", "says": "Scratch too.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/AppendixPicturesTests/testLengths", "places": ["iPhone SE"]} ] },
     { "id": "timeline-drawings",
       "says": "The timeline of A Likely Story has its drawings.",
       "tests": [

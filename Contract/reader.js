@@ -1011,6 +1011,7 @@
   /* The site opens a part without its movement when the browser's own search has found words in it. That is the word it
      listens for, and the rows stand still for the landing that follows. */
   function openPart(el) {
+    if (window.__amShut) return;
     var row = partRow(el);
     if (row && !isOpen(row)) row.dispatchEvent(new Event('beforematch', { bubbles: true }));
   }

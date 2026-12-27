@@ -55,6 +55,7 @@ def main(exported, results, out, root=os.path.dirname(os.path.dirname(os.path.di
             file = a.get("exportedFileName", "")
             if file.lower().endswith((".png", ".jpg", ".jpeg", ".heic")) and kept < 60:
                 kept += 1
+                name = re.sub(r"\W+", "_", a.get("suggestedHumanReadableName") or "picture")[:60]
                 shutil.copy(os.path.join(exported, file), os.path.join(out, f"{name}-{kept:02d}{os.path.splitext(file)[1]}"))
     print(f"GATE pictures of failed tries kept: {kept}")
 

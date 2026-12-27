@@ -530,6 +530,10 @@ struct SiteWebView: UIViewRepresentable {
             controller.add(coordinator, contentWorld: .page, name: VisitCounter.dryRunHandlerName)
         }
         if bridge {
+            if TestSwitch.old("APXSHUT") { controller.addUserScript(WKUserScript(source: "window.__amShut = true;", injectionTime: .atDocumentStart, forMainFrameOnly: true, in: Self.world)) }
+            if TestSwitch.old("APX") {
+                controller.addUserScript(WKUserScript(source: "new MutationObserver(function () { document.querySelectorAll('[data-apx2-part]').forEach(function (h) { h.removeAttribute('data-apx2-part'); }); }).observe(document, { childList: true, subtree: true });", injectionTime: .atDocumentStart, forMainFrameOnly: true, in: Self.world))
+            }
             if let js = Bundle.main.url(forResource: "reader", withExtension: "js", subdirectory: "Contract")
                 .flatMap({ try? String(contentsOf: $0, encoding: .utf8) }) {
                 controller.addUserScript(WKUserScript(source: js, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: Self.world))

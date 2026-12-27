@@ -10,7 +10,7 @@ import re
 import subprocess
 import sys
 
-STARTS = {"se": "iPhone SE (", "ipad": "iPad Pro 13-inch (", "duo": "iPhone Duo", "mini": "iPad mini"}
+STARTS = {"se": "iPhone SE (", "ipad": "iPad Pro 13-inch (", "duo": "iPhone 17 Pro Max", "mini": "iPad mini"}
 
 
 def simctl(what):

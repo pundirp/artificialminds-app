@@ -62,6 +62,7 @@ class FingerCase: XCTestCase {
                 lastVisit: String = "", at address: String? = nil, environment: [String: String] = [:],
                 file: StaticString = #filePath, line: UInt = #line) {
         var arguments = ["-uiTesting"] + more
+        if !name.contains("AppendixPictures") { arguments += ["-uiTestingOld", name.contains("SearchTests") || name.contains("LinksTests") ? "APXSHUT" : "APX"] }
         if !more.contains("-uiTestingSiteAt"), !more.contains("-uiTestingSiteDown") { arguments.append("-uiTestingOffline") }
         switch start {
         case .fresh: arguments += ["-uiTestingFreshFolder", "-uiTestingForgetPlace", "-latestLastVisit", lastVisit, "-introDismissed", intro ? "NO" : "YES", "-textStep", "\(step)"]
