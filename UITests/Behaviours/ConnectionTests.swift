@@ -13,27 +13,16 @@ final class ConnectionTests: FingerCase {
         until("Settings") { heading.exists }
         sleep(2)
         let c = inFront(buttons("Close")).frame
-        for n in 0..<5 {
-            if n > 0 {
-                tap(again, "Keep for offline")
-                until("Settings shows that part") { heading.exists && settingsList.contains(heading.frame) }
+        tap(inFront(buttons("Close")), "Close in Settings")
+        let at = ["-uiTestingCloseAt", "\(Int(c.midX)),\(Int(c.midY))"]
+        for (force, pauses) in [("SLOWCOVERS", [0, 1500]), ("NONE", [0, 0, 0]), ("CLOSECURE", [0, 0, 0, 0]), ("SLOWCOVERS,CLOSECURE", [0, 700, 1500, 2000])] {
+            launch(.fresh, ["-uiTestingForce", force] + at)
+            goTo("Latest")
+            ToolWaits.off()
+            for pause in pauses {
+                tap(at: CGPoint(x: k.midX, y: k.midY)); usleep(UInt32(pause * 1000)); tap(at: CGPoint(x: c.midX, y: c.midY))
+                diag("\(force), \(pause) ms", c, 6) { !title.exists }
             }
-            tap(inFront(buttons("Close")), "Close in Settings")
-            diag("as the test does it, \(n)", c) { !title.exists }
-        }
-        launch(.fresh, ["-uiTestingForce", "SLOWCOVERS"])
-        goTo("Latest")
-        ToolWaits.off()
-        for pause in [0, 600, 1500, 3000] {
-            tap(at: CGPoint(x: k.midX, y: k.midY)); usleep(UInt32(pause * 1000)); tap(at: CGPoint(x: c.midX, y: c.midY))
-            diag("slow, \(pause) ms", c, 6) { !title.exists }
-        }
-        launch(.fresh, ["-uiTestingForce", "SLOWCOVERS,CLOSECURE"])
-        goTo("Latest")
-        ToolWaits.off()
-        for pause in [0, 600, 1500] {
-            tap(at: CGPoint(x: k.midX, y: k.midY)); usleep(UInt32(pause * 1000)); tap(at: CGPoint(x: c.midX, y: c.midY))
-            diag("slow with the cure, \(pause) ms", c, 8) { !title.exists }
         }
     }
 

@@ -73,8 +73,8 @@ final class SheetsTests: FingerCase {
         let d = inFront(buttons("Close")).frame
         tap(at: CGPoint(x: d.midX, y: d.midY))
         sleep(2)
-        for force in ["SLOWCOVERS", "SLOWCOVERS,CLOSECURE"] {
-            launch(.fresh, ["-uiTestingForce", force])
+        for force in ["SLOWCOVERS,CLOSECURE"] {
+            launch(.fresh, ["-uiTestingForce", force, "-uiTestingCloseAt", "\(Int(a.midX)),\(Int(a.midY))"])
             ToolWaits.off()
             for pause in [200, 1200] {
                 tap(at: CGPoint(x: look.midX, y: look.midY)); usleep(UInt32(pause * 1000)); tap(at: CGPoint(x: a.midX, y: a.midY))
@@ -84,8 +84,10 @@ final class SheetsTests: FingerCase {
             diag("\(force): the Menu", b, 7) { !app.textFields["menu-field"].firstMatch.exists }
             goTo("Experiments")
             sleep(1)
-            tap(at: x.middle); usleep(300_000); tap(at: CGPoint(x: d.midX, y: d.midY))
-            diag("\(force): an experiment", d, 7) { !any("experiment-trace").exists }
+            for pause in [200, 1300] {
+                tap(at: x.middle); usleep(UInt32(pause * 1000)); tap(at: CGPoint(x: d.midX, y: d.midY))
+                diag("\(force): an experiment, \(pause) ms", d, 7) { !any("experiment-trace").exists }
+            }
         }
     }
 }

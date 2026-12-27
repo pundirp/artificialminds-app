@@ -85,13 +85,14 @@ final class ComingBackTests: FingerCase {
     /// closed stays closed.
     func testAScreenLeftOpenComesBack() {
         launch(.keeping, [Self.namedPictures])
-        for force in ["", "", "", "CLOSECURE", "CLOSECURE", "CLOSECURE"] {
+        ToolWaits.off()
+        for force in ["NONE", "NONE", "NONE", "CLOSECURE", "CLOSECURE", "CLOSECURE", "SLOWCOVERS,CLOSECURE"] {
             guard let _ = openAPicture() else { return }
             let c = any("viewer-close").frame
-            quitAndComeBack([Self.namedPictures] + (force.isEmpty ? [] : ["-uiTestingForce", force]))
+            quitAndComeBack([Self.namedPictures, "-uiTestingForce", force, "-uiTestingCloseAt", "\(Int(c.midX)),\(Int(c.midY))"])
             appears(any("viewer-title"), "a picture, after a quit", within: Self.patienceAtStart)
             tap(any("viewer-close"), "Close")
-            diag("the picture after a quit, \(force)", c) { !any("viewer-close").exists }
+            diag("the picture after a quit, \(force)", c, 6) { !any("viewer-close").exists }
         }
     }
 }
