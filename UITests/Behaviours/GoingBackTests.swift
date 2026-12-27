@@ -38,6 +38,7 @@ final class GoingBackTests: FingerCase {
         homeIsFresh("after the logo")
         let home = app.buttons["bar-title"].firstMatch.frame
         XCTAssertEqual(home.minX, logo.minX, accuracy: 1, "the logo stands where Home's does")
+        XCTAssertEqual(home.minX, window.minX + 16, accuracy: 1, "16 points from the edge, where no window buttons are")
         XCTAssertEqual(home.width, logo.width, accuracy: 1, "and is as large")
         tap(app.buttons["continue-reading"].firstMatch, "Home's strip")
         articleShown("the essay of the strip")
@@ -73,6 +74,28 @@ final class GoingBackTests: FingerCase {
         tap(arrowBack, "the arrow")
         until("the results are back") { isInReach(field) && row.exists }
         XCTAssertEqual(field.value as? String, "toddler", "with their word")
+    }
+
+    /// In a window smaller than an iPad's screen the system draws its three window buttons over the top left corner. The bar stands clear of
+    /// them, on Home and over an article, and one tap on the arrow leads back to the results with their word.
+    func testTheArrowGoesBackInASmallWindow() {
+        launch()
+        makeTheWindowSmall()
+        /// The three buttons and their room, from the window's left edge.
+        let taken: CGFloat = 60
+        let name = atRest(app.buttons["bar-title"].firstMatch)
+        XCTAssertGreaterThan(name.minX, window.minX + taken, "on Home the name starts beside the window's buttons")
+        XCTAssertLessThan(name.maxX, inFront(self.buttons("Search")).frame.minX + 1, "and ends before Search")
+
+        let field = searchInFull(for: "memory")
+        tap(found("search-row"), "the first result")
+        articleShown("the article of the result")
+        theArrowIsThere("in a small window")
+        say("in a window at \(window) the name on Home at \(name), the arrow at \(arrowBack.frame), the logo at \(app.readerLogo.frame)")
+        XCTAssertGreaterThan(arrowBack.frame.minX, window.minX + taken, "the arrow stands beside the window's buttons")
+        tap(arrowBack, "the arrow")
+        until("one tap brings the results back") { isInReach(field) && found("search-row").exists }
+        XCTAssertEqual(field.value as? String, "memory", "with their word")
     }
 
     /// A finger that lands near the left edge, up to 28 points in, and goes across goes one page back, from an article and from an experiment. One
