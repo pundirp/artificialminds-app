@@ -1,6 +1,6 @@
 # Notes for App Review, version 1.0
 
-A draft for the owner to edit. Checked against `main` 52eec054 (TestFlight build 31) on 23 December 2026, and written for the build that is submitted.
+A draft for the owner to edit. Checked against `main` 53556c3c on iPhone and iPad by Duet's walks 7 and 8 on 27 December 2026, and written for the build that is submitted.
 
 The block is plain ASCII with no Markdown. App Store Connect's Notes field takes up to 4000 bytes ([Apple](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/)). Leave "Sign-in required" unticked: there is no account. The contact name, phone and email go in App Store Connect's own fields and never in this repository.
 
@@ -19,14 +19,14 @@ What the app does that the website does not (guideline 4.2):
 How to see each feature:
 1. Offline: open the app once, turn on Airplane Mode, then open an essay, an experiment and Search.
 2. Home: tap a band to open its card. Tap the card to open the essay. The Artificial Minds logo at the top left always returns to Home.
-3. Reader: open "Artificial Minds and the Law". The top bar slides away as you scroll down and returns as you scroll up. The list button opens Contents. Swipe from the left edge to go back. When the page behind is not Home, a back arrow also stands before the logo.
+3. Reader: open "Artificial Minds and the Law". On iPhone the top bar slides away as you scroll down and returns as you scroll up. The list button opens and closes Contents. On iPad, Contents is open at the start. Swipe from the left edge to go back. When the page behind is not Home, a back arrow also stands before the logo.
 4. Share: tap the share button at the top of an essay, an experiment or a tab. The panel has Copy link, Email, WhatsApp, LinkedIn, X, Bluesky, and More options for the system share sheet. "Share this article" at the end of each essay opens the same panel. The app holds no social accounts and posts nothing itself.
 5. Menu: on Home, tap "..." at the top right. Full site map, About Artificial Minds and Settings are rows at the top, with the articles below. Load more shows all twelve.
 6. Settings: text size on a slider, one switch that keeps the gallery's pictures offline (the size stands under it, before anything is downloaded), About Artificial Minds, Privacy policy and Send a message. Send a message opens the contact form on my website in Safari.
 7. Search: tap the magnifying glass on Home and type "thermostat".
 8. Gallery: "About Still Point" at the top opens the introduction. Tap a picture to open it. On a picture that has a note, the "i" shows it, and "..." has Share, Copy link and Save to Photos.
-9. Experiments: open "Where the Light Begins". Drag the red line, then the marker.
-10. Widget: touch and hold the Home Screen, tap Edit, Add Widget, and search for Artificial Minds.
+9. Experiments: open "Where the Light Begins". Drag the red handle on the line up or down, then drag the marker.
+10. Widget: touch and hold the Home Screen, tap Edit (a paintbrush on newer systems), then Add Widget, and search for Artificial Minds.
 11. Spotlight: swipe down on the Home Screen and type "Aldous Finch".
 
 Essays are pages from my own site, shown in the app's reader so that they keep their maps, figures and interactive parts. The reader loads only my site. Links to other websites open in Safari.
