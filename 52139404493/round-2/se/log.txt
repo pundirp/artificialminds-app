@@ -1,0 +1,7 @@
+001 launch [se-s1] 4331 ms: launched with []
+001 root [root] 4458 ms: at the tabs after 1 taps
+001 tap [menu] 1668 ms: tap 'Menu' id= [327,22 44x44]
+001 tap [menu-all] 1708 ms: tapped after a scroll by the test: 'Load more' id=menu-more [120,666 135x44]
+001 until [menu-to-5] 2000 ms: in sight after 1 swipes: '6, A Talking Machine of Your Own' id=tile-5 [193,426 165x165]
+002 tap [talking-open] 1858 ms: tap '6, A Talking Machine of Your Own' id=tile-5 [193,357 165x165]
+067 walk [talking] 150178 ms: end after 64 screens
