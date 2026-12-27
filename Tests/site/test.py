@@ -168,6 +168,7 @@ def prepublish(a):
         if code and not faults:
             raise Stop(f"the run ended with status {code} and named no fault, see {log}")
         put(os.path.join(OUT, "changes.txt"), "\n".join(changes) + "\n")
+        stuck = lines([c for p in parts for c in p.get("stuck", [])])
         if faults:
             code, said = 1, [f"FAIL: {len(faults)} fault(s). {what}."] + faults[:20] + ([f"and {len(faults) - 20} more, all in {log}"] if len(faults) > 20 else [])
         elif changes:
@@ -175,6 +176,7 @@ def prepublish(a):
         else:
             code, said = 0, [f"PASS: nothing is broken, and nothing is other for a reader. {what}."]
         said += (["Other for a reader:"] if faults and changes else []) + changes[:40] + ([f"and {len(changes) - 40} more, all in {os.path.join(OUT, 'changes.txt')}"] if len(changes) > 40 else [])
+        said += ["Made a second time, because the page gave no answer: " + x for x in stuck]
         if code != 1:
             said.append(('When each line is meant, put' if changes else 'Put') + ' this line into the commit message of the site: "Short test: read"')
     except Stop as e:
@@ -237,6 +239,9 @@ def join(a):
     gone = [f"{r[1]}: {r[2]} [{r[0]}]" for i, r in enumerate(parts[0]["rows"] if parts else []) if i not in met]
     out = [f"## {'PASS' if state == 'passed' else 'FAIL' if state == 'failed' else 'NOT TESTED'}: the website at {a.commit[:8]}", ""]
     out += ["- " + x for x in why]
+    stuck = lines([c for p in parts for c in p.get("stuck", [])])
+    if stuck:
+        out += ["", f"**{len(stuck)} visit(s) got no answer from the page and were made a second time.** If the same page stands here again, look at it:"] + ["- " + x for x in stuck]
     if parts:
         out += ["", f"{len(rows)} tests, {sum(p['visits'] for p in parts)} visits, {len(faults)} fault(s), {len(known)} known, {len(changes)} change(s) for a reader. Machine time: {round(sum(p['seconds'] for p in parts) / 60)} minutes, the slowest {round(max(p['seconds'] for p in parts) / 60, 1)}."]
         for title, some in (("Other for a reader, and read", changes if a.read == "yes" else []), ("Known faults", known), ("Known faults that are gone: take these rows out of Tests/site/known-faults.json", gone)):

@@ -36,7 +36,7 @@ export async function canon(w, { what, r }) {
 // ---- the large picture against the gallery's list
 export async function gallery(w, { what, r }) {
   if (!touched(r, /^#(bcap|bimg|bf|read|said|measure)/) || touched(r, /^gone: #bcap/)) return;
-  const is = await w.in(() => { if (!document.getElementById('box').classList.contains('open')) return null; const i = document.getElementById('bimg'), bf = document.getElementById('bf'); return { id: location.hash.slice(1), name: document.querySelector('#bcap .nm').textContent, note: document.getElementById('bnote').textContent, file: decodeURI(i.currentSrc || i.src), whole: decodeURI(i.src), alt: i.alt, number: +document.getElementById('measure').getAttribute('aria-valuenow'), artist: bf.getAttribute('data-artist'), read: document.getElementById('read')?.innerText.replace(/\s+/g, ' ').trim() }; });
+  const is = await w.in(() => { if (!document.getElementById('box').classList.contains('open')) return null; const i = document.getElementById('bimg'), bf = document.getElementById('bf'); return { id: location.hash.slice(1), name: document.querySelector('#bcap .nm').textContent, note: document.getElementById('bnote').textContent, file: decodeURI(i.currentSrc || i.src), whole: decodeURI(i.src), alt: i.alt, number: +document.getElementById('measure').getAttribute('aria-valuenow'), artist: bf.getAttribute('data-artist'), tip: document.getElementById('gttl').textContent, read: document.getElementById('read')?.innerText.replace(/\s+/g, ' ').trim() }; });
   if (!is) return;
   const { t } = w, ids = Object.keys(t.facts.pictures), id = ids[is.number - 1], p = t.facts.pictures[id], bad = [];
   if (!p) return [`the ruler says picture ${is.number}, and there are ${ids.length}`];
@@ -44,6 +44,7 @@ export async function gallery(w, { what, r }) {
   if (w.write && !(w.pictures ||= new Set()).has(id)) { w.pictures.add(id); w.write(`what stands with "${p.title}"`, [`note "${is.note}"`, `made by ${is.artist}`]); }
   const own = p.file.replace(/\.\w+$/, '');
   if (!t.same(is.name, `"${p.title}"`)) bad.push(`it is called ${is.name}`);
+  if (/its track pressed at \d+%$/.test(what) && is.tip && !t.same(is.tip, p.title)) bad.push(`the ruler called it "${is.tip}"`);
   if (!t.same(is.note, p.note)) bad.push(`its note reads "${is.note.slice(0, 60)}"`);
   if (!is.file.replace(/-\d+w(?=\.\w+$)/, '').replace(/\.\w+$/, '').endsWith(own)) bad.push(`the file ${is.file.split('/').pop()} shows, and its own is ${p.file}`);
   if (!is.whole.endsWith('/' + p.file)) bad.push(`its whole picture is ${is.whole.split('/').pop()}`);
@@ -57,12 +58,13 @@ export async function gallery(w, { what, r }) {
 }
 
 // ---- the state that shows against the list of all fifty
-export async function law(w, { r }) {
+export async function law(w, { what, r }) {
   if (!touched(r, /^#fm-(read|sheet)/)) return;
   const is = await w.in(() => ['#fm-sheet', '#fm-read .fm-s.on'].map((q) => document.querySelector(q)).filter((b) => b && b.checkVisibility() && b.querySelector('.fm-name')).map((b) => ({ name: b.querySelector('.fm-name').textContent, group: b.querySelector('.fm-cat').textContent, stories: [...b.querySelectorAll('.fm-pt')].map((e) => e.textContent), colour: b.querySelector('.fm-sw')?.getAttribute('class') || '' }))[0]);
   if (!is) return;
   const { t } = w, s = Object.values(t.facts.states).find((x) => t.same(x.name, is.name)), bad = [];
   if (!s) return [`the map tells of "${is.name}", and the list has no such state`];
+  const asked = / (?:thing|button) "([^"]+)"(?:, p\w+ [^:]*)?$/.exec(what)?.[1], other = asked && !t.same(asked, is.name) && Object.values(t.facts.states).some((x) => t.same(x.name, asked)); if (other) return [`${asked} was asked for, and the story is that of ${is.name}`];
   const group = t.facts.groups[s.group].name.replace(/\.$/, '');
   if (!t.same(is.group, group) || !is.colour.split(' ').includes(s.group)) bad.push(`it stands under "${is.group}", and its group is "${group}"`);
   if (!t.starts(is.stories[0], s.law)) bad.push(`its story about personhood reads "${(is.stories[0] || '').slice(0, 60)}"`);
@@ -71,8 +73,8 @@ export async function law(w, { r }) {
 }
 
 // ---- Where the Light Begins: both answers worked out from the two places
-export async function light(w, { r }) {
-  if (!touched(r, /^#(line|title|body|amark|ptitle|pbody|psource|row|scar)/)) return;
+export async function light(w, { what, r }) {
+  if (what === 'the page opens' || !touched(r, /^#(line|title|body|amark|ptitle|pbody|psource|row|scar)/)) return;
   const { t } = w, is = await w.in(() => { const x = (i) => document.getElementById(i).textContent, a = document.getElementById('amark'), l = document.getElementById('line'); return { line: +l.getAttribute('aria-valuenow'), placed: !!x('title').trim() && document.getElementById('title').checkVisibility(), title: x('title'), body: x('body'), source: x('source'), scar: document.getElementById('scar').hidden ? '' : x('scar'), lit: [...document.querySelectorAll('.cell.inside')].map((e) => +e.dataset.i).sort((a, b) => a - b).join(), mark: a.getAttribute('aria-valuenow') === null ? null : +a.getAttribute('aria-valuenow'), ptitle: x('ptitle'), pbody: x('pbody'), psource: x('psource'), says: a.getAttribute('aria-valuetext') || '', here: [...document.querySelectorAll('li.here[data-g]')].map((e) => +e.dataset.g) }; });
   if (!is.placed) return;
   const L = t.facts.light[is.line], N = t.facts.things, bad = [], words = is.line === 0 ? 'everything is inside' : is.line === 10 ? 'nothing is inside' : `from the ${N[is.line]} up`;
@@ -120,12 +122,13 @@ export async function story(w, { r }) {
 // ---- the box about weights: the share worked out from the model that is marked
 export async function weights(w, { what, r }) {
   if (!touched(r, /^#wk-share/) && what !== 'the page opens') return;
-  const { t } = w, is = await w.in(() => { const b = document.querySelector('#wk-share .wk-live button[aria-pressed=true]'); return b && { name: b.textContent.replace(/\s+/g, ' ').trim(), pct: document.querySelector('#wk-share .wk-pct').textContent.trim(), note: document.querySelector('#wk-share .wk-note').textContent.replace(/\s+/g, ' ').trim(), side: document.querySelector('.wk-kept').getBoundingClientRect().width / document.querySelector('.wk-sq').getBoundingClientRect().width }; });
+  const { t } = w, is = await w.in(() => { const b = document.querySelector('#wk-share .wk-live button[aria-pressed=true]'); return b && { name: b.textContent.replace(/\s+/g, ' ').trim(), src: document.querySelector('#wk-share .wk-note a')?.getAttribute('href'), pct: document.querySelector('#wk-share .wk-pct').textContent.trim(), note: document.querySelector('#wk-share .wk-note').textContent.replace(/\s+/g, ' ').trim(), side: document.querySelector('.wk-kept').getBoundingClientRect().width / document.querySelector('.wk-sq').getBoundingClientRect().width }; });
   if (!is) return ['no model is marked in the box about weights'];
   const m = t.facts.models[is.name], box = FIXED['weights box']; if (!m) return [`"${is.name}" is not in the figure's own list`];
   const right = (m.weights * box['bits in a number'] / 8) / (m.tokens * box['bytes in a token']) * 100, bad = [];
   if (is.pct !== String(Number(right.toPrecision(2))) + '%') bad.push(`it says ${is.pct}, and its numbers give ${Number(right.toPrecision(2))}%`);
   if (!t.starts(is.note, `${m.full}, ${m.maker}, ${m.date}:`)) bad.push(`the note reads "${is.note.slice(0, 70)}"`);
+  if (is.src !== '#src-' + m.src) bad.push(`its source is ${is.src}, and the list has #src-${m.src}`);
   if (Math.abs(Math.sqrt(right / 100) - is.side) > .02) bad.push(`the small square is drawn to ${Math.round(is.side * is.side * 1e4) / 100}%`);
   return bad.map((x) => `the box about weights, ${is.name}: ${x}`);
 }
@@ -139,7 +142,7 @@ export async function search(w, { r }) {
   // A heading that is a result and its first sentence share a line now and then, so a hair is left open.
   if (is.n && total && Math.abs(count - total) > Math.max(1, total * .08) && !is.groups.some((g) => g.lines === 0 && g.rest)) bad.push(`the search says "${is.n}", and ${total} can be counted`);
   const { inside } = await import('../lib/site.mjs');
-  for (const [words, href, cls] of is.links) { if (/ams-line/.test(cls)) continue; const to = inside(href, t.page), f = to && fits(t.site, { words, to }); if (f && f.best < .5) bad.push(`the search result "${words.slice(0, 60)}" opens "${f.there.slice(0, 60)}"`); }
+  for (const [words, href, cls] of is.links) { if (/ams-line/.test(cls)) continue; const to = inside(href.replace(t.base, '/'), t.page), f = to && fits(t.site, { words, to }); if (f && f.best < .5) bad.push(`the search result "${words.slice(0, 60)}" opens "${f.there.slice(0, 60)}"`); }
   return [...new Set(bad)].slice(0, 5);
 }
 
@@ -164,7 +167,10 @@ export async function home(w, { r }) {
 }
 
 // ---- the Stitched Movie: the blinks, the eye jumps and the time not seen, worked out from the time on the page
-export async function movie(w) {
+export async function movie(w, { what }) {
+  // The clock of the search goes on where it stood when the reader paused.
+  const look = await w.in(() => (/(\d+):(\d+)/.exec(document.getElementById('fTimer').textContent) || []).slice(1).reduce((n, x) => n * 60 + +x, 0)), had = w.looked; w.looked = look;
+  if (/button "Resume"$/.test(what) && look < had) return [`the clock stood at ${had} seconds, and goes on from ${look}`];
   const R = FIXED.movie, t = await w.in(() => ['mTime', 'mBlinks', 'mSacc', 'mLost'].map((i) => document.getElementById(i).textContent.trim())), [m, s] = t[0].split(':').map(Number), secs = m * 60 + s;
   const round = (n) => n < 100 ? Math.round(n) : n < 1000 ? Math.round(n / 10) * 10 : Math.round(n / 100) * 100, lost = parseFloat(t[3]) * (/minute/.test(t[3]) ? 60 : 1);
   // The page may have counted a second further than it shows.
@@ -176,4 +182,13 @@ export async function movie(w) {
 export async function clipping(w) {
   const small = await w.in(() => { const b = document.getElementById('clip-box'); if (!b || !b.checkVisibility()) return 0; const s = b.querySelector('.clip-box-scroll'), i = s.querySelector('img'); return i.complete && (i.naturalWidth < 2000 || s.scrollWidth <= s.clientWidth) ? i.naturalWidth || 1 : 0; });
   if (small) return [`the old newspaper page opens ${small} points wide and not at its full size`];
+}
+// ---- Mirror Search: the report that is filed is the one that was written
+export async function mirror(w, { what }) {
+  const typed = /, "([^"]+)"(?: \(\d+ letters\))? typed$/.exec(what)?.[1]; if (typed) w.typed = typed; if (!w.typed || !/, then key Enter$/.test(what)) return;
+  const is = await w.in(() => document.getElementById('yourstext').textContent); if (!is.includes(w.typed.slice(0, 40))) return [`"${w.typed}" was written, and the report reads "${is.slice(0, 60)}"`];
+}
+// ---- the Grammar Trap: the word that was lifted is the last in the tray
+export async function grammar(w, { what }) {
+  const word = /button "Lift the subject: ([^"]+)"$/.exec(what)?.[1], is = word && await w.in(() => [...document.querySelectorAll('.tray-item')].at(-1)?.textContent); if (word && is !== word) return [`"${word}" was lifted, and "${is}" lies in the tray`];
 }

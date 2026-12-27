@@ -24,12 +24,15 @@ on:
       read:
         description: 'yes: I have read what changed for a reader, and it is meant'
         default: ''
+      plants:
+        description: 'yes: only the planted faults, each in a copy of the site. For a change of the tests'
+        default: ''
 
 permissions:
   contents: read
 
 concurrency:
-  group: site-${{ github.ref }}
+  group: site-${{ github.ref }}${{ inputs.plants == 'yes' && '-plants' || '' }}
   cancel-in-progress: false
 
 defaults:
@@ -42,6 +45,7 @@ env:
 jobs:
   look:
     name: Has the website changed
+    if: ${{ inputs.plants != 'yes' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
@@ -143,6 +147,23 @@ jobs:
         with:
           name: site-${{ strategy.job-index }}
           path: artifacts/test-results/site
+
+  plants:
+    name: Planted faults ${{ matrix.part }}
+    if: ${{ inputs.plants == 'yes' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1/10, 2/10, 3/10, 4/10, 5/10, 6/10, 7/10, 8/10, 9/10, 10/10]
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          git init -q site-copy; git -C site-copy fetch -q --depth 1 "$SITE" "$(tr -d '[:space:]' < Tests/site/pinned.txt)"; git -C site-copy checkout -q FETCH_HEAD
+          python3 Tests/pages/install.py
+          cd Tests/pages && npx playwright install chromium
+      - run: python3 Tests/site/plants.py --site site-copy --part ${{ matrix.part }}
 
   site:
     name: Website

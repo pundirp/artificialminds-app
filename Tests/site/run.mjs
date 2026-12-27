@@ -50,7 +50,7 @@ close(); await closeOld();
 process.exit(failed ? 1 : 0);
 
 async function run(engine) {
-  const began = Date.now(), report = { did: {}, faults: [], notes: [], changes: [] }, planned = new Set(), seconds = {}, jobs = [], load = Array(parts).fill(0);
+  const began = Date.now(), report = { did: {}, faults: [], notes: [], changes: [], stuck: [] }, planned = new Set(), seconds = {}, jobs = [], load = Array(parts).fill(0);
   let version = '', count = 0;
   if (engine === 'files') for (const [id, check] of Object.entries(checks)) {
     if (only && !only.includes(id) || part !== 1) continue;
@@ -86,7 +86,7 @@ async function run(engine) {
   for (const f of report.faults) { const k = [f.page, f.id, f.key, f.known].join('|'), g = join.get(k); if (!g) join.set(k, { ...f, widths: f.width ? [f.width] : [] }); else { if (f.width && !g.widths.includes(f.width)) g.widths.push(f.width); g.shot ||= f.shot; } }
   const list = [...join.values()], faults = list.filter((f) => !f.known);
   for (const x of planned) if (!report.did[x] && !list.some((f) => f.id === x)) faults.push({ id: x, page: 'the tests', key: 'NOTHING', widths: [], engine, says: `${x} looked at nothing` });
-  const r = { engine, version, part, parts, pages: pages.length, visits: count, seconds: Math.round((Date.now() - began) / 1000), planned: [...planned], did: report.did, each: seconds, faults, known: list.filter((f) => f.known), met, rows: rows.map((k) => [k.id, k.page, k.says]), notes: report.notes, changes: report.changes };
+  const r = { engine, version, part, parts, pages: pages.length, visits: count, seconds: Math.round((Date.now() - began) / 1000), planned: [...planned], did: report.did, each: seconds, faults, known: list.filter((f) => f.known), met, rows: rows.map((k) => [k.id, k.page, k.says]), notes: report.notes, changes: report.changes, stuck: report.stuck };
   fs.writeFileSync(path.join(out, engine + '.json'), JSON.stringify(r, null, 1));
   for (const f of faults) console.log(`FAULT ${f.page}: ${f.says}, at ${f.widths.join(', ') || 'any width'}, ${engine} [${f.id}]${f.shot ? ` (${f.shot})` : ''}`);
   for (const c of r.changes) console.log(`CHANGE ${c.page}, ${c.engine} ${c.width}: ${c.says}`);
@@ -99,9 +99,11 @@ async function visits(browser, engine, jobs, report, seconds) {
     if (!browser.isConnected()) { report.faults.push({ id: j.test.id, page: 'the browser', width: 0, engine, says: `the browser closed itself, and ${jobs.length + 1} visits were not made`, key: 'CLOSED' }); jobs.length = 0; return; }
     const t = new Reader({ site, old, base, browser, engine, out, walks, report }, j), then = Date.now(), had = report.faults.length, did = report.did[j.test.id] || 0; let clock;
     try {
-      await Promise.race([j.test.run(t), new Promise((_, no) => { clock = setTimeout(() => no(new Error(`was not over after ${(j.test.limit || LIMIT) / 1000} seconds`)), j.test.limit || LIMIT); })]);
+      await Promise.race([j.test.run(t), new Promise((_, no) => { clock = setTimeout(() => no(Object.assign(new Error(`was not over after ${(j.test.limit || LIMIT) / 1000} seconds, waiting for: ${t.asking}`), { stuck: true })), j.test.limit || LIMIT); })]);
       if (report.faults.length === had && (report.did[j.test.id] || 0) === did) await t.fault('the test ended without looking at anything', { key: 'NOTHING' });
     } catch (e) {
+      // A page that never answers is asked once more, in a new visit, and the summary says so. The second time it is a fault.
+      if (e.stuck && !j.again) { j.again = true; jobs.push(j); report.stuck.push({ page: j.page, engine, width: j.width, says: `${j.test.id} ${e.message}` }); console.log(`STUCK ${j.page}, ${engine} ${j.width}: ${j.test.id} ${e.message}`); continue; }
       const words = String(e.message).replace(/\u001b\[\d+m/g, '').split('\n').filter((x) => x.trim() && !/^Call log|^\s*- /.test(x)).slice(0, 2).join(' ').replaceAll(base, '/').slice(0, 260), line = (String(e.stack).match(/(\w[\w-]*\.mjs):(\d+)/g) || []).find((x) => !/^(reader|run)\.mjs/.test(x)) || '';
       await t.fault(`the test could not go on: ${words} (${line})`, { key: 'STUCK ' + line.split(':')[0] });
     } finally {

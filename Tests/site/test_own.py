@@ -95,7 +95,7 @@ class Tools(unittest.TestCase):
         for want, passed, words, how in (("passed", "c" * 40, "PASS", {}), ("failed", "p", "words are cut", {"faults": [{**FAULT, "engine": "webkit"}]}),
                                          ("lost", "p", "Firefox: 0 machine", {"drop": "firefox"}), ("lost", "p", "did not run", {"tests": ["site-links"]}),
                                          ("lost", "p", "is not installed", {"error": "the browser webkit is not installed"}),
-                                         ("passed", "c" * 40, "now 2", {"changes": [change]}), ("failed", "p", "Nobody has said", {"changes": [change], "read": "no"})):
+                                         ("passed", "c" * 40, "now 2", {"changes": [change]}), ("failed", "p", "Nobody has said", {"changes": [change], "read": "no"}), ("passed", "c" * 40, "made a second time", {"stuck": [change]})):
             with self.subTest(want=want, how=how):
                 code, state, out = self.join(**how)
                 self.assertEqual((state["state"], state["passed"], code), (want, passed, 0 if want == "passed" else 1))

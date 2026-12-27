@@ -24,7 +24,10 @@
   const colour = (c) => { const m = /rgba?\(([\d.]+), ?([\d.]+), ?([\d.]+)(?:, ?([\d.]+))?\)/.exec(c); if (!m) return c; if (m[4] !== undefined && +m[4] < .02) return ''; return '#' + [1, 2, 3].map((i) => Math.round(+m[i]).toString(16).padStart(2, '0')).join('') + (m[4] !== undefined && +m[4] < .98 ? '/' + (+m[4]).toFixed(1) : ''); };
   // How a link or a button looks changes under the hand: that is told by its state, not by its look.
   const handled = (e) => !!e.closest('a[href],button,summary,[role=button],label');
-  const look = (e, s) => { if (handled(e)) return ''; let b = ''; for (let a = e, k = 0; a && a !== document.body && !b && k < 3; a = a.parentElement, k++) b = colour((a === e ? s : getComputedStyle(a)).backgroundColor); const d = s.textDecorationLine; return [colour(s.color), +s.fontWeight >= 600 ? 'bold' : '', s.fontStyle === 'italic' ? 'italic' : '', d && d !== 'none' ? d + ' ' + colour(s.textDecorationColor) : '', b && b !== '#ffffff' ? 'on ' + b : '', parseFloat(s.borderBottomWidth) > 0 && s.borderBottomStyle !== 'none' ? 'line ' + colour(s.borderBottomColor) : ''].filter(Boolean).join(' '); };
+  const look = (e, s) => { if (handled(e)) return ''; let b = ''; for (let a = e, k = 0; a && a !== document.body && !b && k < 3; a = a.parentElement, k++) b = colour((a === e ? s : getComputedStyle(a)).backgroundColor); const d = s.textDecorationLine; return [colour(s.color), +s.fontWeight >= 600 ? 'bold' : '', s.fontStyle === 'italic' ? 'italic' : '', other(s), d && d !== 'none' ? d + ' ' + colour(s.textDecorationColor) : '', b && b !== '#ffffff' ? 'on ' + b : '', parseFloat(s.borderBottomWidth) > 0 && s.borderBottomStyle !== 'none' ? 'line ' + colour(s.borderBottomColor) : ''].filter(Boolean).join(' '); };
+  // The typeface and the size of the letters, where they are other than those of the page.
+  const face = (s) => `${s.fontFamily.split(',')[0].replace(/["']/g, '')} ${Math.round(parseFloat(s.fontSize) * 2) / 2}`; let usual = '';
+  const type = () => usual = face(getComputedStyle(document.body)), other = (s) => { const f = face(s); return f === (usual || type()) ? '' : f; };
   const neat = (v) => String(v).replace(/-?\d+\.\d+/g, (n) => String(Math.round(n * 100) / 100)).replace(/\s+/g, ' ').trim();
   // What a movement leaves behind when it is over: moved by nothing, turned by nothing.
   const idle = (x) => x === 'opacity: 1' || x === 'transform: none' || /^transform: /.test(x) && !/[1-9]/.test(x.slice(11).replace(/3d|scale\(1(, 1)?\)/g, ''));
@@ -217,6 +220,8 @@
   // A drawing on a canvas as 64 grey steps, for a comparison that forgives a hair.
   const grey = (c) => { try { const k = document.createElement('canvas'); k.width = k.height = 8; const g = k.getContext('2d', { willReadFrequently: true }); g.fillStyle = '#fff'; g.fillRect(0, 0, 8, 8); g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, 8, 8); const d = g.getImageData(0, 0, 8, 8).data; let s = ''; for (let i = 0; i < d.length; i += 4) s += Math.round((d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11) / 17).toString(16); return s; } catch { return 'cannot be read'; } };
   const canvases = () => [...document.querySelectorAll('canvas')].filter(visible).map((c) => [place(c), grey(c)]);
+  // What stays over a third of the window or more, whatever the reader scrolls to.
+  const covered = () => { const takes = new Map(); let n = 0; for (let y = 5; y < innerHeight; y += innerHeight / 12) for (let x = 5; x < innerWidth; x += innerWidth / 8) { n++; for (let e = document.elementFromPoint(x, y); e && e !== document.body; e = e.parentElement) if (getComputedStyle(e).position === 'fixed') { takes.set(e, (takes.get(e) || 0) + 1); break; } } const [e, k] = [...takes].sort((a, b) => b[1] - a[1])[0] || [0, 0]; return k / n > .33 ? `"${short(e.innerText || place(e), 60)}" lies over ${Math.round(k / n * 20) * 5} percent` : ''; };
   const overlays = () => [...document.querySelectorAll('[popover],dialog,[aria-modal=true],[role=dialog]')].filter(visible);
   // A box that lies over the page is whole: inside the window or able to scroll, its pictures there, no word cut or run out.
   const fits = () => {
@@ -241,5 +246,5 @@
     for (const i of root.querySelectorAll('img')) if (visible(i) && i.complete && !i.naturalWidth && (i.currentSrc || i.src)) bad.push(`its picture ${file(i.currentSrc || i.src)} does not show`);
     return { box: place(root), bad };
   };
-  window.siteEyes = { met: () => [...met], unmet, fits, named, overlays, see, controls: () => controls().map(describe), describe: (n) => { const e = find(n); return e && describe(e); }, find, spot, landing, canvases, visible, short, own, hash, words, place };
+  window.siteEyes = { covered, type, met: () => [...met], unmet, fits, named, overlays, see, controls: () => controls().map(describe), describe: (n) => { const e = find(n); return e && describe(e); }, find, spot, landing, canvases, visible, short, own, hash, words, place };
 })();

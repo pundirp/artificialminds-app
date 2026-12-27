@@ -51,6 +51,9 @@ export const linkWords = (honest) => (s) => {
   const faults = []; let n = 0;
   for (const page of s.pages) {
     const notes = noteOrder(s, page), first = new Map();
+    // The list of contents names the chapters in the order in which they stand, each once.
+    const m = parts(s.text(page)).markup, from = m.indexOf('id="contents"'); let was = -1;
+    if (from > 0) for (const x of m.slice(from, m.indexOf('</ol>', from)).matchAll(/<a [^>]*href="#([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) { n++; const at = m.indexOf(` id="${x[1]}"`); if (at >= 0 && at <= was) faults.push({ page, says: `in the list of contents "${plain(x[2]).slice(0, 60)}" leads to #${x[1]}, which stands before or at the chapter named above it` }); was = Math.max(was, at); }
     for (const l of promises(s, page)) {
       if (!l.to || l.to.broken || !s.files.has(l.to.file)) continue;
       const id = l.to.hash;
