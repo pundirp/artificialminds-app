@@ -136,9 +136,10 @@ A tap on the logo goes Home at once from every kind of screen, and [the three do
 | A card, another tab or Menu right after the tap | They open, and the name is whole on the way back. My finger came just after the juggle's end, so I am walking this once more with the dots held in the air. |
 | The app left in the middle | [The name is whole](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52373789596/round-1/pro/026-jaway-after.jpg) on the way back. |
 | A swipe back from an essay | Nothing moves. |
-| Reduce Motion, on iPhone SE | Home comes and [nothing juggles](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52373789596/round-1/se/031-jstill-after.jpg). |
-| The largest text, on iPhone SE | The throws are lower, and [no dot touches the clock](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52373789596/round-1/se/021-jz-air-ax5.jpg). |
+| Reduce Motion, on iPhone SE and iPad Pro | Home comes and [nothing juggles](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52373789596/round-1/se/031-jstill-after.jpg). |
+| The largest text, on iPhone SE and iPad Pro | The throws are lower, and [no dot touches the clock](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52373789596/round-1/se/021-jz-air-ax5.jpg). |
 | The dots held in the air, then the phone turned | They stand over the right letters [on iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52373789596/round-1/se/006-jz-side.jpg) and [on the folded Duo](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52373789596/round-1/duo/006-jz-side.jpg). |
+| An iPad window of half the screen, and one of 380 by 500 points | The dots juggle [beside the window's own buttons](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/juggle-windows.jpg), also after a tap in an essay. |
 | The open Duo | [The dots fly](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52373789596/round-1/duo/013-jz-air-open.jpg) and [come to rest](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52373789596/round-1/duo/015-jz-end-open.jpg). |
 
 **At rest the name is the same.** I laid Home's bar over the pictures of `fb0194c2` from this morning. On iPhone 17 Pro, iPhone SE and iPad Pro no pixel differs.
