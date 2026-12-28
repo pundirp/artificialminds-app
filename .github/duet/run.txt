@@ -1,9 +1,9 @@
-The launch day: a new essay, a page that moved, a new experiment, bad files
+The launch day: no connection, half a connection, the way back
 app: main fb0194c2
 devices: proa prob mini ipad
 commit: fb0194c24e043442f5fe5b36e6c75356d6295c86
 site: 9a416fab168ef9344d0ee8ce063db5ea8fe7a0d9
 wait: 5
 where: mac
-states: essay moved exper half empty errpage dead
-try: 165230
+states: word all first
+try: 171439
