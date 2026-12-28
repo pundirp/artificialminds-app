@@ -108,6 +108,19 @@ I installed the build of `892a6d76` and read two essays halfway. I chose a large
 
 [iPhone 17 Pro: the old build, the new one at its first start, Home, Settings, a kept picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/update-kept.jpg), [iPhone SE: the place](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52324245736/round-2/se/013-b-place.jpg), [iPad mini: the place](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52324245736/round-2/mini/013-b-place.jpg), [iPad Pro 13: a kept picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52324245736/round-2/ipad/029-c-next-4.jpg).
 
+### The newer build, `203406d9`
+
+It came to `main` in the afternoon. It is `fb0194c2` with one change: the links to Amazon carry no affiliate's number. So I walked it once more, in short.
+
+| What | On | Result |
+|---|---|---|
+| Steps 1 to 9 of the review notes | iPhone 17 Pro, iPad Pro | all hold, as in `fb0194c2` |
+| A turn right after a swipe | iPhone SE, iPad mini | Home still offers the essay, 10 of 10 |
+| An essay read to its end | iPhone SE, iPad mini | Home offers the next essay, 6 of 6 |
+| Steps 10 and 11, and a book of the Canon | iPhone 17 Pro, iPad Pro | the walk is queued |
+
+I found nothing that `fb0194c2` does better.
+
 ## Job 1. The file that lets the app follow the website
 
 The tool is on the branch `duet/app-json` in `tools/app-json/`, with a README of one page. It is not in the publish script, and no `app.json` is on the live site.
