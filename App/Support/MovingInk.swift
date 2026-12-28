@@ -242,7 +242,7 @@ final class LogoTap {
             }
             // A busy app draws less of it in a second, and skips nothing.
             passed += min(step, 50)
-            if let at = TestSwitch.juggleAt, passed > at, held < 10_000 { held += step; passed = at }
+            if let at = TestSwitch.juggleAt, passed > at, held < 15_000 { held += step; passed = at }
             guard home, over == nil, passed < LogoJuggle.milliseconds else { return rest() }
             if ms != passed { ms = passed; InkPlay.drawn += 1 }
         }
@@ -276,7 +276,7 @@ struct LogoInk: View {
                         ForEach(LogoOpening.dots.indices, id: \.self) { i in Stem(i: i).modifier(Lean(i: i, stem: LogoJuggle.stem(i, at: ms))) }
                         Juggled(ms: ms).fill()
                     }
-                    .accessibilityHidden(true)
+                    .allowsHitTesting(false)
                 }
             }
             .transaction { $0.animation = nil }
@@ -307,7 +307,7 @@ struct LogoInk: View {
         }
     }
 
-    private static var drawing: some View { Image("am-logo").renderingMode(.template).resizable().aspectRatio(contentMode: .fit) }
+    private static var drawing: some View { Image(decorative: "am-logo").renderingMode(.template).resizable().aspectRatio(contentMode: .fit) }
 
     /// The name without the three i's that have a dot of their own. The app's opening draws the dots itself, and the i's one by one, as the
     /// juggle does.

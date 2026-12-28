@@ -1218,4 +1218,4 @@ The owner: a tap on the logo in the app did not show Astra's new animation. It h
 - Nothing else starts it: not the start of the app, a swipe, Back, a link, or the words "Artificial Minds" at an essay's foot, which also go Home.
 - The dots rise over the name by three quarters of its height. A larger text has less room over the name in the bar, and there the throws are lower (`Juggled`). The website has no such rule.
 - At rest the name is drawn as before. While it moves, the letters, the i's and the opening's i's are the same pieces of the same drawing.
-- Under test `-uiTestingJuggleAt 300` holds it at that millisecond for 10 s.
+- Under test `-uiTestingJuggleAt 300` holds it at that millisecond for 15 s.
