@@ -283,12 +283,14 @@ I ran it on a copy of the site at `9a416fab`. It also reads the five versions of
 
 | Check | Result |
 |---|---|
-| The tool's own test: 38 checks, 26 of them planted faults that must stop it | all right |
+| The tool's own test: 43 checks, 28 of them planted faults that must stop it | all right |
 | `tools/check-pages.py` on the site and on eight changed copies of it | all right |
 | `am-index-check` on the first file, after the file the app was built with | accepted, 1,258 hashes match the published files |
 | `am-index-check` on a changed word, a new essay, a new experiment, new pictures, an essay taken off (left out, and marked as withdrawn), a page that moved, all of these at once, and the way back | accepted each time |
 | `am-index-check` on a file cut in half, an empty file and an error page | refused each time |
 | `am-index-check` on a file that names a page that does not exist | stopped, and it names the page |
+
+**New, for build 65: the numbers in Contents.** The branch `fable/five-1228-m11` gives the chapters of "Same Camera, New Lens" and "Artificial Minds and the Law" the numbers that their pages print. It also puts the Law's sections, 1.1 to 5.2, into its Contents. The website's map holds none of them. A file from the tool as it stood this morning would have taken all of them off again on launch day. The tool now reads them in the page's own Contents. For the site at `22c1ba9b` its chapters are the same as those in that branch's `Starter/app.json`, to the letter.
 
 **The first file is not quite the file in the app.** The words, the order and the pictures are the same. Four things differ, and in each the tool follows the site as it stands today:
 
