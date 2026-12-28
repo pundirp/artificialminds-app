@@ -10,9 +10,9 @@
 | 4. The app in other lives of a phone | Not begun. |
 | 5. The website on a phone | Not begun. |
 
-**What the next agent has to do first, if I stop here:** nothing waits on a repair. The plans for all walks are in the branch `duet/walk11`, and the branch `duet/app-json` holds the tool.
+**What the next agent has to do first, if I stop here:** walk the newer build `203406d9`. It came to `main` this afternoon, and it is `fb0194c2` without the owner's number in the Amazon links and with new words in the review notes. The plans for all walks are in the branch `duet/walk11`, and the branch `duet/app-json` holds the tool.
 
-I walked `main` at `fb0194c2` on 28 December 2026, on simulators. I made the build myself from that commit. The site's copy stood at `9a416fab`.
+I walked `fb0194c2` on 28 December 2026, on simulators. I made the build myself from that commit. The site's copy stood at `9a416fab`.
 
 ## Job 2. The build meant for App Review
 
@@ -81,7 +81,7 @@ Each step ran on a fresh install.
 
 **The new words are true.** "The list button opens Contents." fits both devices. On an iPad Contents is already open, as the notes say, and the button shuts it and opens it again. "On iPhone, scroll below the websites to see the essay." is right too: the essay stood under three websites, and a tap on it opened "Who Killed Aldous Finch?". [iPhone 17 Pro: after the tap](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52321138555/round-4/pro/028-r11b-later.jpg).
 
-**The new words are not on `main` yet.** `Submission/REVIEW-NOTES.md` at `fb0194c2` still has the old ones. The new ones are on `fable/plain-1228-k14` since this afternoon.
+**The new words came after this build.** `Submission/REVIEW-NOTES.md` at `fb0194c2` still has the old ones. The new ones are on `main` with `203406d9`, since this afternoon.
 
 ### The opening and the end mark
 
@@ -121,9 +121,9 @@ I ran it on a copy of the site at `9a416fab`. It also reads the five versions of
 | Check | Result |
 |---|---|
 | The tool's own test: 38 checks, 26 of them planted faults that must stop it | all right |
-| `tools/check-pages.py` on the site and on seven changed copies of it | all right |
+| `tools/check-pages.py` on the site and on eight changed copies of it | all right |
 | `am-index-check` on the first file, after the file the app was built with | accepted, 1,258 hashes match the published files |
-| `am-index-check` on a changed word, a new essay, a new experiment, new pictures, an essay taken off, a page that moved, all of these at once, and the way back | accepted each time |
+| `am-index-check` on a changed word, a new essay, a new experiment, new pictures, an essay taken off (left out, and marked as withdrawn), a page that moved, all of these at once, and the way back | accepted each time |
 | `am-index-check` on a file cut in half, an empty file and an error page | refused each time |
 | `am-index-check` on a file that names a page that does not exist | stopped, and it names the page |
 
@@ -177,12 +177,12 @@ Each walk starts from an app as it is installed from the store. The reader sets 
 I read `LISTING.md`, `REVIEW-NOTES.md`, `CHECKLIST.md`, `SCREENSHOTS.md`, `APP-PRIVACY.md`, the public support page and the privacy policy against [Apple's guidelines](https://developer.apple.com/app-store/review/guidelines/) as they stand today. These are the points that a reviewer could use, the worst first.
 
 1. **Guideline 4.2, a website in an app. Possible, and the likeliest of all.** The reviewer opens an essay and sees the page that Safari shows. The guideline asks for something "beyond a repackaged website". *Smallest answer:* change nothing now. The notes open with what the app adds, and that is right. Keep a screen recording of thirty seconds ready for a reply: the app started in airplane mode, the widget, a picture under two fingers, and an essay that opens where the reader left it.
-2. **Guideline 5.2.1, other people's work. Possible.** "The AI-Future Canon" shows the covers of 70 books, and "Same Camera, New Lens" redraws a figure from Apple. A reviewer may ask for permission in writing. *Smallest answer:* the owner answers the content rights question truthfully, as `LISTING.md` 11 says, and one sentence in the notes says what the covers are for. That sentence is on `fable/plain-1228-k14` since this afternoon. Title cards in place of the covers are the way out if Apple insists.
+2. **Guideline 5.2.1, other people's work. Possible.** "The AI-Future Canon" shows the covers of 70 books, and "Same Camera, New Lens" redraws a figure from Apple. A reviewer may ask for permission in writing. *Smallest answer:* the owner answers the content rights question truthfully, as `LISTING.md` 11 says, and one sentence in the notes says what the covers are for. That sentence is on `main` with `203406d9`. Title cards in place of the covers are the way out if Apple insists.
 3. **Guidelines 2.3, 2.3.3 and 2.3.10, the store pictures. Possible.** The newest finished tiles in the repository are of 23 December, on `submission/kit`. An agent took new screens on 27 December, and the final tiles are in the owner's folder, where I cannot see them. Three things in the old set would give a reviewer a reason. Tile 08 names "Google Pixel phones" on both devices. Tile 02 says "Seven artificial minds", and the description and the app have eight. Tiles 01 and 03 show no screen of the app. *Smallest answer:* look for these three in the final set before the upload.
-4. **Guidelines 2.3 and 5.2.2, the Amazon links. Unlikely with Apple, and there is a rule of Amazon's too.** Each of the 70 books has a button "Find on Amazon", and in `fb0194c2` its address carries the owner's Amazon number. The page says: "As an Amazon Associate, I earn from qualifying purchases." The description says "There are no advertisements", and the notes say "no ads". A strict reader can call a paid link an ad. [Amazon's own rules](https://affiliate-program.amazon.com/help/operating/policies) pay nothing for a sale through an app that Amazon has not accepted. *Smallest answer:* it is on its way. The owner decided today that the app sends plain links and earns nothing, and an agent has made the change on `fable/plain-1228-k14`. The next build needs a short walk of the Canon.
-5. **Guideline 2.1, the notes do not fit the app. Unlikely to end in a no.** `Submission/REVIEW-NOTES.md` on `main` at `fb0194c2` has the old words in step 3 and step 11. On an iPhone the button is under the sheet, and the essay stands below three websites. *Smallest answer:* the new words are on `fable/plain-1228-k14`. Paste the notes from there, or from `main` once that branch is in.
+4. **Guidelines 2.3 and 5.2.2, the Amazon links. Unlikely with Apple, and there is a rule of Amazon's too.** Each of the 70 books has a button "Find on Amazon", and in `fb0194c2` its address carries the owner's Amazon number. The page says: "As an Amazon Associate, I earn from qualifying purchases." The description says "There are no advertisements", and the notes say "no ads". A strict reader can call a paid link an ad. [Amazon's own rules](https://affiliate-program.amazon.com/help/operating/policies) pay nothing for a sale through an app that Amazon has not accepted. *Smallest answer:* it is done in `203406d9`. The owner decided today that the app sends plain links and earns nothing.
+5. **Guideline 2.1, the notes do not fit the app. Unlikely to end in a no.** `Submission/REVIEW-NOTES.md` at `fb0194c2` has the old words in step 3 and step 11. On an iPhone the button is under the sheet, and the essay stands below three websites. *Smallest answer:* the new words are on `main` with `203406d9`. Paste the notes from there.
 6. **Guideline 2.3, one sentence of the description. Unlikely.** "Every illustration, from the smallest drawing in the margins to the works in Still Point Gallery, was created expressly for Artificial Minds." The 70 covers were not. *Smallest answer:* say "Every drawing", or leave it. The words are the owner's.
-7. **Guideline 2.3.1, new content after the review. Unlikely.** The app takes new essays from the site when `app.json` is there. The notes on `main` do not say so. *Smallest answer:* the notes on `fable/plain-1228-k14` say it now. And no first `app.json` goes live while the review runs.
+7. **Guideline 2.3.1, new content after the review. Unlikely.** The app takes new essays from the site when `app.json` is there. The notes at `fb0194c2` do not say so. *Smallest answer:* the notes on `main` say it since `203406d9`. And no first `app.json` goes live while the review runs.
 8. **Guideline 2.3.6, the age rating. Unlikely with the answers in `LISTING.md`.** "Artificial Minds and the Law" reports a teenager's suicide. *Smallest answer:* keep the answers that give 13+.
 9. **Guideline 1.5, how to reach the owner. Unlikely.** The support page leads to a form on the About page and names no email address. The guideline asks for "an easy way to contact you", and a form is one. *Smallest answer:* leave it. An address on the support page would end any question.
 
@@ -201,3 +201,17 @@ I read `LISTING.md`, `REVIEW-NOTES.md`, `CHECKLIST.md`, `SCREENSHOTS.md`, `APP-P
 
 Nothing here gives a reviewer a reason for a no.
 
+## What I could not test
+
+- **A real iPhone or iPad.** Everything ran on simulators with my own build. I did not see build 63 from TestFlight.
+- **VoiceOver itself.** It does not run on a simulator.
+- **Real airplane mode.** My tests cut the app's own network.
+- **The live website.** The app showed the public copy of the site at `9a416fab`, served from the same Mac. I put nothing on the live site.
+- **What leaves the app.** I did not press Send a message, the rows of Share that open another app, or the links to other websites.
+- **The final store pictures.** They are in the owner's folder.
+
+## Open questions
+
+1. When does the first `app.json` go live? It must not be during the review. I would put it there after the release, first with nothing changed, so that nothing moves on any phone.
+2. Should a later build keep an essay on the screen that is taken off while a reader has it open? The tool's `withdrawn` covers it from the website's side.
+3. An essay counts as unread when a reader throws the page past its end with "Sources" open. Is that worth a change in a later build? I would leave it.
