@@ -3,11 +3,16 @@
 
     python3 build_app_json.py SITE_FOLDER                     writes SITE_FOLDER/app.json
     python3 build_app_json.py SITE_FOLDER --out FILE          writes it somewhere else
+    python3 build_app_json.py SITE_FOLDER --previous LIVE     also reads the app.json that is live now, for a piece that is taken off
     python3 build_app_json.py SITE_FOLDER --generated 2026-12-28T10:00:00Z    a given time instead of the clock's
 
 SITE_FOLDER is the website exactly as it will be published, after every other step has written its files. The tool only
-reads that folder. It uses no network, no other input and nothing but Python's standard library. The same folder gives the
-same bytes, but for the time in "generated".
+reads that folder, and the live file where one is named. It uses no network and nothing but Python's standard library. The
+same folder gives the same bytes, but for the time in "generated".
+
+A piece of the live file that the site no longer has is written once more, last in the list and with the status "withdrawn".
+A reader who has it open at that moment keeps the page. Without the live file it is left out, and the page that was open
+turns white (seen on an iPad with the app of 28 December 2026).
 
 Every word that a reader sees is copied from the site. Where each field comes from:
 
@@ -581,6 +586,26 @@ def build(site, now):
             "pictures": pictures, "retired": retired, "files": files}
 
 
+def live_pieces(path):
+    """The pieces of the app.json that is live now."""
+    try:
+        with open(path, "rb") as f:
+            j = json.loads(f.read())
+        out = [p for p in j["pieces"] if p["id"] and p["url"].startswith(SITE) and p["kind"] and p["title"]]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        stop(f"{path} is not a whole app.json, so it cannot say which pieces were live")
+    return out or stop(f"{path} lists no piece")
+
+
+def withdrawn(index, before):
+    """What the live file has and the site has no more: the words and the address, and no hash of a file that is gone."""
+    here = {p["id"] for p in index["pieces"]} | {p["url"] for p in index["pieces"]}
+    moved = {m["old"] for m in index["moved"]}
+    keep = ("id", "kind", "title", "subtitle", "url", "date", "modified", "description", "project", "lang", "label")
+    return [{**{k: p[k] for k in keep if k in p}, "status": "withdrawn"} for p in before
+            if p["id"] not in here and p["url"] not in here and p["url"] not in moved]
+
+
 def remarks(site, index):
     """Not faults: things worth a look before the file goes live."""
     out = []
@@ -589,17 +614,17 @@ def remarks(site, index):
         with open(links, encoding="utf-8") as f:
             text = f.read()
         for p in index["pieces"]:
-            if '"/' + urllib.parse.unquote(p["url"][len(SITE):]) + '"' not in text:
+            if p["status"] == "live" and '"/' + urllib.parse.unquote(p["url"][len(SITE):]) + '"' not in text:
                 out.append(f"{p['url'][len(SITE):]} has no line in .well-known/apple-app-site-association, so a link to it opens Safari and not the app")
     for p in index["pieces"]:
-        if p["kind"] == "essay" and urllib.parse.unquote(p["url"][len(SITE):]) not in LASTING and "was" not in p \
+        if p["kind"] == "essay" and p["status"] == "live" and urllib.parse.unquote(p["url"][len(SITE):]) not in LASTING and "was" not in p \
                 and not os.path.isfile(f"{site.root}/img/menu/p{p['id']}.webp"):
             out.append(f"the app's Menu looks for img/menu/p{p['id']}.webp, the drawing of the new essay {p['title']!r}, and shows the card's picture without it")
     return out
 
 
 def main(argv):
-    args, opts = [], {"--out": None, "--generated": None}
+    args, opts = [], {"--out": None, "--generated": None, "--previous": None}
     it = iter(argv)
     for a in it:
         if a in opts:
@@ -619,6 +644,8 @@ def main(argv):
         site = Site(args[0].rstrip("/") or "/")
         index = build(site, now)
         out = opts["--out"] or os.path.join(site.root, "app.json")
+        off = withdrawn(index, live_pieces(opts["--previous"])) if opts["--previous"] else []
+        index["pieces"] += off
         data = (json.dumps(index, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
         part = out + ".part"   # never half a file at the real name
         with open(part, "wb") as f:
@@ -630,9 +657,11 @@ def main(argv):
     except OSError as e:
         print(f"STOPPED: {e.strerror}: {e.filename}")
         return 1
-    kinds = [p["kind"] for p in index["pieces"]]
+    kinds = [p["kind"] for p in index["pieces"] if p["status"] == "live"]
     print(f"wrote {out}: {len(data)} bytes, {kinds.count('essay')} essays, {kinds.count('experiment')} experiments, "
           f"{len(index['pictures'])} pictures, {len(index['moved'])} moved pages, {len(index['files'])} other files")
+    for p in off:
+        print(f"LOOK: {p['title']!r} is no longer on the site and is marked as withdrawn")
     for r in remarks(site, index):
         print("LOOK: " + r)
     return 0

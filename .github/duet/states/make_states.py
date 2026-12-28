@@ -275,7 +275,7 @@ def moved(s):
         s.sub(f, "a-likely-story.html", "a-very-likely-story.html", 0)
 
 
-MAKE = {"first": [], "word": [word], "essay": [essay], "exper": [exper], "pics": [pics], "gone": [gone], "moved": [moved],
+MAKE = {"first": [], "word": [word], "essay": [essay], "exper": [exper], "pics": [pics], "gone": [gone], "off": [gone], "moved": [moved],
         "all": [word, exper, pics, essay], "starter": [], "half": [word], "empty": [word], "errpage": [word], "dead": [essay]}
 
 
@@ -285,7 +285,8 @@ def main():
         s = State(site, out, name)
         for f in MAKE[name]:
             f(s)
-        r = subprocess.run([sys.executable, os.path.join(HERE, "build_app_json.py"), s.d, "--generated", "2026-12-29T10:00:00Z"], capture_output=True, text=True)
+        r = subprocess.run([sys.executable, os.path.join(HERE, "build_app_json.py"), s.d, "--generated", "2026-12-29T10:00:00Z",
+                            *(["--previous", os.path.join(out, "first", "app.json")] if name == "off" else [])], capture_output=True, text=True)
         print(f"{name}: " + r.stdout.strip().replace(s.d + "/", ""))
         if r.returncode:
             return 1
