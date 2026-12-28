@@ -1,10 +1,18 @@
-892a6d76 is ready for App Review: not decided yet, no fault that must be mended so far.
+892a6d76 is ready for App Review: not decided yet, one fault, and it can wait.
 
-This report grows with each job. So far jobs 1, 2, 5 and 6 are done, and most of jobs 3 and 4. One thing in the appendix is being tried again.
+This report grows with each job. So far jobs 1, 2, 5 and 6 are done, and most of jobs 3 and 4. The fault below is being narrowed down.
 
 I walked `main` at `892a6d76` on 27 and 28 December 2026, on simulators. I made the build myself from that commit. The site's copy stood at `ec7846c`.
 
 ## The faults
+
+1. **A turned device can lose the reader's place. It can wait for the next build.** On iPad mini held sideways and on the open iPhone Duo. These are the steps:
+   1. Open "A Likely Story" and scroll five times, so that you are near its start.
+   2. In Contents tap "Sources", and scroll down twice in it.
+   3. Turn the device upright and then back.
+   4. Go Home.
+
+   Home now offers "A Talking Machine of Your Own", the next essay. The app has counted "A Likely Story" as read to its end, and the essay opens at its appendix from then on. [iPad mini: the reader's place, the part, turned, turned back, Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-9/turned-place.jpg), [the open Duo](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52204192351/round-1/duo/009-h1-home.jpg). The same happened with "Same Camera, New Lens" on both. Without a turn Home kept offering the right essay. On iPad Pro 13 it did so with a turn too.
 
 ## The eleven steps on four devices
 
