@@ -1,8 +1,8 @@
-The search box of the website in Safari, on GitHub's Mac
+The way back to Search, once more with an empty field
 app: main e31b588b
-devices: sea proa
+devices: pro ipad
 commit: e31b588bdddcc9144c33850b4e76b26ab2ef046c
 site: 22c1ba9b5565fd3fc0fa996e769403b3e51eaee7
 wait: 5
-where: hosted
-try: 224703
+where: mac
+try: 230845
