@@ -56,6 +56,7 @@ final class Opening {
             // While the app loads it can miss many pictures in a row. The opening then plays that much later and skips nothing.
             passed += min(t * 3_600_000 - told, 50) / slow
             told = t * 3_600_000
+            if let at = TestSwitch.openingAt { passed = min(passed, at) }
             let now = LogoOpening.moment(passed, home: came)
             if now != ms { ms = now }
             if now >= LogoOpening.lifts, !lifts { lifts = true }
@@ -69,7 +70,7 @@ final class Opening {
         tabs = true
         if let early { return end(early) }
         // Whatever happens, Home never stays covered.
-        DispatchQueue.main.asyncAfter(deadline: .now() + (LogoOpening.milliseconds * slow + 1500) / 1000) { [weak self] in self?.end("late") }
+        DispatchQueue.main.asyncAfter(deadline: .now() + (LogoOpening.milliseconds * slow + 1500 + (TestSwitch.openingAt == nil ? 0 : 20_000)) / 1000) { [weak self] in self?.end("late") }
     }
 
     func place(home: CGRect? = nil, logo: CGRect? = nil) {
