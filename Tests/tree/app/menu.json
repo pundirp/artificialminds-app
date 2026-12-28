@@ -17,8 +17,14 @@
       "says": "Top of page, Contents and About Still Point in the Menu lead there, from an essay and from the Gallery.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTopOfPageAndContentsDoTheirWork", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
-    { "id": "five-pictures", "says": "Scratch: pictures of the five.", "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/FiveTests/testTheFivePictures", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "five-story", "says": "Scratch Story.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/FiveTests/testStory", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "five-attention", "says": "Scratch Attention.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/FiveTests/testAttention", "places": ["iPhone SE", "iPad Pro 13-inch", "iPad mini"]} ] },
+    { "id": "five-camera", "says": "Scratch Camera.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/FiveTests/testCamera", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "five-largest", "says": "Scratch Largest.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/FiveTests/testLargest", "places": ["iPhone SE"]} ] },
     { "id": "menu-load-more",
       "says": "The Menu starts with full rows of articles, the open one marked among them, and Load more brings the rest.",
       "tests": [
