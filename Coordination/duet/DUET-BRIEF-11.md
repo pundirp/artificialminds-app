@@ -1,4 +1,4 @@
-GO for build 64: e31b588b (main; the version meant for App Review). Do job 6 at once.
+New, 28 December, 16:55 New York: job 7 at the end of this brief comes first. Build 64 will not be submitted; build 65 follows tonight. Finish the walk that is running, and start no other walk of build 64.
 
 # Brief 11 for Duet: the launch day, rehearsed
 
@@ -64,3 +64,13 @@ The rules of brief 7 and brief 10 hold. Push to your own scratch branches, duet/
 4. The eleven steps once more on one iPhone and one iPad, with the notes as they stand in Submission/REVIEW-NOTES.md on main now.
 5. The words of Submission/LISTING.md section 4 (new since this afternoon) against the app.
 First line of the report for this job: "<commit> is ready for App Review: yes." or "no, N faults."
+
+## Job 7. The way back, everywhere (first)
+
+The owner opened About Artificial Minds from Settings, tapped the arrow at the top, and did not come back to Settings. Your walks and our tests had called that way right, so the ways in differ. Please walk `e31b588b` on one iPhone and one iPad:
+
+1. **Every way into Settings, then About and Privacy policy, then the arrow, the edge swipe and Escape:** from the Menu on each of the four tabs, from the Menu over an essay, over an experiment, over a page opened from Search, and over About itself. Say where each one ends.
+2. **Every other arrow and Close:** an essay from Home, Latest, Search, Contents, a link in another essay, "Continue reading", Spotlight and the widget; an experiment from the tab, from an essay and from Search; a picture from the gallery, the widget, Search and an essay. One step back leads to the screen that was there before, at its place.
+3. **The search field in the Menu.** Over an essay the magnifying glass opens the Menu, and "therm" finds nothing there, because that field looks at titles alone. This one is known and is being repaired. Tell us of any other field that behaves differently from Search on Home.
+
+Write the table into WALK-10.md as you go, the wrong ones first, so that nothing is lost when your credits end. A builder is mending the way from Settings at this moment on `fable/five-1228-m11`.
