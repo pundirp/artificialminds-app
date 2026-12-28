@@ -6,7 +6,7 @@
         {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ContentsTests/testAChapterLandsUnderTheBarAndIsMarked", "places": ["iPhone SE", "iPad Pro 13-inch"]},
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ContentsTests/testAChapterLandsUnderTheBarAndIsMarked", "places": ["iPhone Duo folded", "iPhone SE, turned", "iPad Pro 13-inch, turned"]} ] },
     { "id": "contents-card-and-parts",
-      "says": "Contents has the article's card and all its parts in order with the page's own numbers, the Law's sections among them, and each row leads to its place.",
+      "says": "Contents has the article's card and all its parts in order with the page's own numbers, its numbered sections among them, and each row leads to its place.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ContentsTests/testContentsHoldsTheArticlesCardAndItsParts", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "contents-address-marked",
@@ -16,7 +16,7 @@
          "waiting": {"at": ["iPad Pro 13-inch"], "says": "a chapter opened by its address is marked",
                      "why": "likely an app fault, now and then: on an iPad the column marks nothing until the page is scrolled (red in 4 of 12 tries)"}} ] },
     { "id": "contents-mark-follows",
-      "says": "Beside the page the mark in Contents follows it, also under a moving finger, and at the title nothing is marked.",
+      "says": "Beside the page the mark in Contents follows it, from section to section too, also under a moving finger, and at the title nothing is marked.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ContentsTests/testTheMarkFollowsThePage", "places": ["iPad Pro 13-inch"]} ] },
     { "id": "contents-marked-row-in-sight",

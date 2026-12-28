@@ -37,10 +37,10 @@ final class KeyboardTests: FingerCase {
 
         // An open part of the appendix takes the key first: when the app holds the keys, and after a tap on the page. A panel over it comes before both.
         for tapped in [false, true] {
-            openEssay(.law)
-            goToChapter("appx-b")
-            let words = "Laws, bills and official"
-            until("the sources stand open") { pageHas(words) }
+            openEssay(.truck)            // its whole Contents stand on the screen, so no finger has to look for the part
+            goToChapter("appx-a")
+            let words = "Researchers and companies have published"
+            until("the part stands open") { pageHas(words) }
             if tapped {
                 if let one = pageWordsInSight().first(where: { $0.label.contains(words) }) { tapWhere(one.frame) }
             } else {

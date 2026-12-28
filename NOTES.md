@@ -1239,8 +1239,8 @@ The owner: when you press the icon, nothing happens. Astra's ink stamp answers t
 The owner walked the build on his own iPhone.
 - **Contents has the page's numbers.** The index took its numbers from the site map, which prints none for articles 3 and 12. `tools/sync-index-words.py` now takes them
   from the page's own Contents where the site map has none, and `--check-bundle` holds every number against the bundled page. A chapter can carry `sections`
-  (`Contract/app-json-v1.md`): the Law has its 1.1 to 5.2, one step in. `SiteOutline.rows(sections: true)` is for an article's Contents alone; the site map and
-  Search keep to the chapters. An index without either field works as before. Articles 5, 8 and 12 have numbered sections on their pages too, and the app does not list them.
+  (`Contract/app-json-v1.md`), taken from the page's own Contents too: articles 3, 5, 8 and 12 have them, one step in. The page check `appendix` lands on each of them. `SiteOutline.rows(sections: true)` is for an article's Contents alone; the site map and
+  Search keep to the chapters. An index without either field works as before.
 - **Copy link's icon moves.** `CopyLinkMotion` in AMCore has the website's style sheet moment by moment, held against WebKit's own answers. `CopyLinkInk` draws it.
   A tap while the clipboard stands there takes it back and plays it again; the website only starts its two seconds anew. The picture viewer's Copy link is in a system menu, which closes, and keeps its line.
 - **Back leads to Settings over a page too.** Settings over a page belong to `ReaderStack` and no longer to a page's bar. The page that they open remembers its row (`ReaderTarget.fromSettings`).
