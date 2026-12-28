@@ -5,7 +5,7 @@
 | Job of brief 11 | State |
 |---|---|
 | 2. The build meant for App Review | Done. `fb0194c2` is ready: yes. So is the newer `203406d9`. |
-| 6. Build 64, `e31b588b` | Under way. The press of the logo and its juggle are right, with one small thing that can wait. Nine of ten books on Amazon and the eleven steps still run. |
+| 6. Build 64, `e31b588b` | Under way. The press of the logo and its juggle are right, with one small thing that can wait. Nine books open at Amazon by their plain addresses. Steps 10 and 11 hold, and steps 1 to 9 still run. |
 | 1. The file that lets the app follow the website | Done. The tool is written, and the rehearsal of launch day held in all cases but one. The one is an essay that is taken off while a reader has it open. The tool now works around it, and I saw that this holds. |
 | 3. The reviewer who wants to say no | Done, with nine points below. None of them has to hold this build. |
 | 4. The app in other lives of a phone | Done, but for bold text on an iPhone. Contrast, motion, dark mode, the largest text, a full disk, four languages and bold text on iPad mini are right. |
@@ -124,7 +124,7 @@ It came to `main` in the afternoon. It is `fb0194c2` with one change: the links 
 
 ## Job 6. Build 64
 
-I am not done with this build. The GO came at 20:28 UTC, for `e31b588b`, and I walk that commit with the site at `22c1ba9b`. The press and the juggle are right. Nine of the ten books and the eleven steps still run.
+I am not done with this build. The GO came at 20:28 UTC, for `e31b588b`, and I walk that commit with the site at `22c1ba9b`. The press and the juggle are right. Steps 1 to 9 still run.
 
 ### The press
 
@@ -171,7 +171,9 @@ Steps 10 and 11 hold. The widget goes on the Home Screen of [iPhone 17 Pro](http
 
 ### The books on Amazon
 
-"Exhalation" opens its own page at Amazon, and Safari's address is `https://www.amazon.com/dp/1101972084`, with nothing after it. The first times Amazon asked for a tap on "Continue shopping" before it showed the book. The foot of the essay says "Book links go to Amazon.", the sentence about earning is gone, and [there is no gap where it stood](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52386829838/round-1/se/058-cf-foot.jpg).
+I pressed "Find on Amazon" for nine books of the shelves and "The Next 50", and Safari opened each. The address was always `https://www.amazon.com/dp/` and the book's own number, with nothing after it. I compared the numbers with the site's list, and all nine belong to the right title: "Exhalation", "The Machine Stops", "Player Piano", "Klara and the Sun", "Blindsight", "Empire of AI", "Power and Progress", "Blood in the Machine" and "The Ordinal Society". My finger missed the tenth, "The Alignment Problem", and I am trying it again.
+
+Amazon often asked my new Safari for a tap on "Continue shopping" first, so I saw the book's own page only for "Exhalation". The foot of the essay says "Book links go to Amazon." The sentence about earning is gone, and [there is no gap where it stood](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52386829838/round-1/se/058-cf-foot.jpg).
 
 One of my pictures of Amazon's page showed the area that Amazon guesses for the Mac. I took it off `duet/shots` within ten minutes and replaced the commit that had it. The books run without pictures of Amazon now.
 
