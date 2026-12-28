@@ -1233,3 +1233,17 @@ The owner: when you press the icon, nothing happens. Astra's ink stamp answers t
 - The juggle runs inside it: `LogoTap` and `Press` know nothing of each other. A press in the middle of a juggle showed a faint grey edge round the
   places of the printed dots, as `LogoInk.Rest` cut them out with less than a pixel to spare. The cut is wider now and leaves about a pixel or more on each side.
 - The bundled pages are those of the finished website of that afternoon, before its publish. Nineteen pages changed, by the header's script alone.
+
+## Five things found on build 64 (28 December 2026)
+
+The owner walked the build on his own iPhone.
+- **Contents has the page's numbers.** The index took its numbers from the site map, which prints none for articles 3 and 12. `tools/sync-index-words.py` now takes them
+  from the page's own Contents where the site map has none, and `--check-bundle` holds every number against the bundled page. A chapter can carry `sections`
+  (`Contract/app-json-v1.md`): the Law has its 1.1 to 5.2, one step in. `SiteOutline.rows(sections: true)` is for an article's Contents alone; the site map and
+  Search keep to the chapters. An index without either field works as before. Articles 5, 8 and 12 have numbered sections on their pages too, and the app does not list them.
+- **Copy link's icon moves.** `CopyLinkMotion` in AMCore has the website's style sheet moment by moment, held against WebKit's own answers. `CopyLinkInk` draws it.
+  A tap while the clipboard stands there takes it back and plays it again; the website only starts its two seconds anew. The picture viewer's Copy link is in a system menu, which closes, and keeps its line.
+- **Back leads to Settings over a page too.** Settings over a page belong to `ReaderStack` and no longer to a page's bar. The page that they open remembers its row (`ReaderTarget.fromSettings`).
+- **The Menu's field is Search's.** `SearchContent` stands in both. The Menu gives it what lies under the empty field (`rest`), so the field, the keyboard and the letters stay as the list changes.
+  A result over a page comes back to that page. One over a tab comes back to the results, which then stand in Search (`AppModel.openFromTheMenu`).
+- **About Still Point** stands in the Menu over the Gallery alone, with the Gallery's icon. It opens the introduction from its own line on.
