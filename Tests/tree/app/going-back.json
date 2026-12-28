@@ -8,6 +8,12 @@
       "says": "So it does from an experiment, a search result and About, and on Home it closes the open card. The juggle comes to rest whatever the reader does next, and no other way Home starts it.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/HomeTests/testTheLogoGoesHomeFromEverywhereElse", "places": ["iPhone SE", "iPad Pro 13-inch"], "pictures": false} ] },
+    { "id": "scratch-rest", "says": "Scratch: scratch-rest.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/PressTests/testAtRest", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
+    { "id": "scratch-press", "says": "Scratch: scratch-press.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/PressTests/testThePress", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
+    { "id": "scratch-held", "says": "Scratch: scratch-held.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/PressTests/testHeldPictures", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
     { "id": "arrow-back",
       "says": "The arrow in the bar goes back one page, and there is none where one page back is Home.",
       "tests": [
