@@ -29,7 +29,7 @@ How to see each feature:
 10. Widget: touch and hold the Home Screen, tap Edit (a paintbrush on newer systems), then Add Widget, and search for Artificial Minds.
 11. Spotlight: swipe down on the Home Screen and type "Aldous Finch". On iPhone, scroll below the websites to see the essay.
 
-Essays are pages from my own site, shown in the app's reader so that they keep their maps, figures and interactive parts. The reader loads only my site. Links to other websites open in Safari. The covers in the essay "The AI-Future Canon" identify the 70 books that it discusses. New essays from the Artificial Minds site will appear in the app, as pages in the same reader.
+Essays are pages from the Artificial Minds site, shown in the app's reader so that they keep their maps, figures and interactive parts. The reader loads only that site. Links to other websites open in Safari. The covers in the essay "The AI-Future Canon" identify the 70 books that it discusses. New essays from the Artificial Minds site will appear in the app, as pages in the same reader.
 
 The app runs on iPhone and iPad and is light mode only.
 
