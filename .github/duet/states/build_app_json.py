@@ -409,7 +409,7 @@ def contents(site, path, e, heads_listed):
 
 def dates(site, path, days):
     known = re.compile(r"\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?")
-    first, last = meta(site, path, "article:published_time")[:10], meta(site, path, "article:modified_time")[:10]
+    first, last = (re.sub(r"T.*", "", meta(site, path, "article:" + k)) for k in ("published_time", "modified_time"))
     for d in (first, last):
         if not known.fullmatch(d):
             stop(f"{path}: {d!r} is not a date (YYYY-MM-DD or YYYY-MM)")

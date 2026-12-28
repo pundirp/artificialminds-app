@@ -142,6 +142,16 @@
 "group": "p1"
 },
 {
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nc",
+"settle": 1.2,
+"shot": false
+},
+{
 "do": "tap",
 "name": "c",
 "label": "Contents",
@@ -403,6 +413,16 @@
 "name": "p2-place",
 "settle": 2,
 "group": "p2"
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nc",
+"settle": 1.2,
+"shot": false
 },
 {
 "do": "tap",
@@ -674,6 +694,16 @@
 "group": "p3"
 },
 {
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nc",
+"settle": 1.2,
+"shot": false
+},
+{
 "do": "tap",
 "name": "c",
 "label": "Contents",
@@ -943,6 +973,16 @@
 "group": "p4"
 },
 {
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nc",
+"settle": 1.2,
+"shot": false
+},
+{
 "do": "tap",
 "name": "c",
 "label": "Contents",
@@ -1210,6 +1250,16 @@
 "name": "p5-place",
 "settle": 2,
 "group": "p5"
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nc",
+"settle": 1.2,
+"shot": false
 },
 {
 "do": "tap",
@@ -1483,6 +1533,16 @@
 "group": "p1"
 },
 {
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nc",
+"settle": 1.2,
+"shot": false
+},
+{
 "do": "tap",
 "name": "c",
 "label": "Contents",
@@ -1744,6 +1804,16 @@
 "name": "p2-place",
 "settle": 2,
 "group": "p2"
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nc",
+"settle": 1.2,
+"shot": false
 },
 {
 "do": "tap",
@@ -2015,6 +2085,16 @@
 "group": "p3"
 },
 {
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nc",
+"settle": 1.2,
+"shot": false
+},
+{
 "do": "tap",
 "name": "c",
 "label": "Contents",
@@ -2284,6 +2364,16 @@
 "group": "p4"
 },
 {
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nc",
+"settle": 1.2,
+"shot": false
+},
+{
 "do": "tap",
 "name": "c",
 "label": "Contents",
@@ -2551,6 +2641,16 @@
 "name": "p5-place",
 "settle": 2,
 "group": "p5"
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nc",
+"settle": 1.2,
+"shot": false
 },
 {
 "do": "tap",
@@ -4134,6 +4234,16 @@
 "group": "p1"
 },
 {
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nc",
+"settle": 1.2,
+"shot": false
+},
+{
 "do": "tap",
 "name": "c",
 "label": "Contents",
@@ -4395,6 +4505,16 @@
 "name": "p2-place",
 "settle": 2,
 "group": "p2"
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nc",
+"settle": 1.2,
+"shot": false
 },
 {
 "do": "tap",
@@ -4666,6 +4786,16 @@
 "group": "p3"
 },
 {
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nc",
+"settle": 1.2,
+"shot": false
+},
+{
 "do": "tap",
 "name": "c",
 "label": "Contents",
@@ -4935,6 +5065,16 @@
 "group": "p4"
 },
 {
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nc",
+"settle": 1.2,
+"shot": false
+},
+{
 "do": "tap",
 "name": "c",
 "label": "Contents",
@@ -5202,6 +5342,16 @@
 "name": "p5-place",
 "settle": 2,
 "group": "p5"
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nc",
+"settle": 1.2,
+"shot": false
 },
 {
 "do": "tap",
