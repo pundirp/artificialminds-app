@@ -116,6 +116,17 @@ def five(pad,x=""):
     n="c4-clear"+x; a+=[ROOT]+H()+MF("therm",n)+[CLR,S(n+"-empty",settle=1.2),TYPE("zzqx",n+"-none",settle=1.6),CLR,B("Close",n+"-shut",wait=1.5,settle=1)]
     return a+[ROOT]
 P["b65c"]=[{"pro":A7+five(False),"se":A7+five(False),"ipad":pad_(A7+five(True)),"mini":pad_(A7+five(True))}]
+def after(x=""):   # what comes after the way back to Settings: nothing may stay behind and come up later
+    ST=[MENU(),T("st",id="menu-settings",wait=2,settle=1.6,shot=False)]; ROW=lambda n,w="About Artificial Minds": T(n,has=w,wait=2,settle=2.4,type="button",shot=False)
+    SHUT=lambda n: B("Close",n,wait=1.5,settle=1.4)
+    n="d1"+x; a=ctx("essay",n)+[S(n+"-place",settle=0.3)]+ST+[ROW(n+"-r"),ARROW(n+"-1")]+WHERE(n+"-1")+[ROW(n+"-r2","Privacy policy"),ARROW(n+"-2")]+WHERE(n+"-2")+[SHUT(n+"-3")]+WHERE(n+"-3")+[ARROW(n+"-4")]+WHERE(n+"-4")
+    n="d2"+x; a+=ctx("essay",n)+ST+[ROW(n+"-r"),T(n+"-logo",id="reader-home",wait=2,settle=2)]+WHERE(n+"-logo")+newmenu(OPENP("4",n+"-next",shot=False))+[ARROW(n+"-5")]+WHERE(n+"-5")
+    n="d3"+x; a+=[ROOT]+H()+ST+[ROW(n+"-r"),T(n+"-logo",id="reader-home",wait=2,settle=2)]+WHERE(n+"-logo")+newmenu(OPENP("4",n+"-next",shot=False))+[ARROW(n+"-6")]+WHERE(n+"-6")
+    n="d4"+x; a+=ctx("essay",n)+ST+[ROT("left",n+"-t1"),ROW(n+"-r"),ARROW(n+"-7"),ROT("portrait",n+"-t2")]+WHERE(n+"-t2")+[SHUT(n+"-8")]+WHERE(n+"-8")
+    n="d5"+x; a+=[ROOT,tab("Latest","t",shot=False),MENU(),T("f",id="menu-field",wait=2,settle=0.8,shot=False),CLR,TYPE("therm\n","ty",settle=1.8,shot=False),T(n+"-go",id="search-row",wait=2,settle=2.6,shot=False),ARROW(n+"-9"),SHUT(n+"-10"),tab("Home",n+"-home")]
+    n="d6"+x; a+=[ROOT]+H()+[MENU(),T("f",id="menu-field",wait=2,settle=0.8,shot=False),CLR,TYPE("lying down\n","ty",settle=1.8,shot=False),T(n+"-go",id="search-row",wait=2,settle=2.4,shot=False),T(n+"-11",id="viewer-close",wait=2,settle=2),SHUT(n+"-12")]
+    return a+[ROOT]
+P["b65c"]=[{"pro":A7+five(False)+after(),"se":A7+five(False),"ipad":pad_(A7+five(True)+after()),"mini":pad_(A7+five(True))}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; o=sys.argv[2]; os.makedirs(o,exist_ok=True)
     for f in os.listdir(o): os.remove(o+"/"+f)
