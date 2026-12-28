@@ -1,0 +1,4 @@
+200 first /app.json
+200 first /search-index.json
+200 first /img/home/28-law-cookie-cutter-700.webp
+200 first /img/home/29-attention-angler-700.webp
