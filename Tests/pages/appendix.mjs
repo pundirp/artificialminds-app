@@ -232,6 +232,14 @@ async function essay(browser, s, target, size, fault) {
       T.finger(); scrollTo(0, scrollY + T.top(T.parts()[0].row) - innerHeight * .6); await T.rest();
       return { open, all, up, end: T.said().pop() };
     }, last);
+    // The same end, seen for the first time in a swipe that the turn cuts short: read to the end all the same.
+    await page.evaluate(async () => { T.finger(); scrollBy(0, -2 * innerHeight); await T.rest(); T.said(); scrollTo(0, scrollY + T.top(T.parts()[0].row) - innerHeight * .8); T.glided = 0; await T.glide(); });
+    const waiting = await page.evaluate(() => T.said().length);
+    await page.setViewportSize(other);
+    const cut = await page.evaluate(async () => { await T.rest(); return T.said()[0]; });
+    await page.setViewportSize({ width: size.width, height: size.height });
+    await page.evaluate(() => T.rest());
+    says(!waiting && String(cut) === 'false,true', `a turn in the swipe that reaches the essay's end has the place ${cut}, ${waiting} before it: [in the back, at the end]`);
     says(turned.went.every((d) => d >= 12) && turned.said.length > 1 && shut.open && shut.all.length > 0 && turned.said.concat(shut.all).every(([back, end]) => back && !end), `a look at the last part, turned there and back in a swipe, and its X, have the places ${JSON.stringify([turned, shut])}: [in the back, at the end]`);
     says(String(shut.up) === 'false,false' && String(shut.end) === 'false,true', `after that look the essay two screens up has the place ${shut.up}, and its end ${shut.end}: [in the back, at the end]`);
   }
