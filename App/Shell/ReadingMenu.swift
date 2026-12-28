@@ -47,16 +47,22 @@ private struct InkPress: ViewModifier {
         let v = press.amount
         // The drawing has no lines to thicken. So under it lie two more of it, each moved by half of the ink that the website's line adds.
         let ink = max(0, v) * height * InkStamp.ink / 2 / 276
-        content
-            .background {
-                if ink > 0 {
-                    ZStack { content.offset(x: -ink, y: -ink * 0.4); content.offset(x: ink, y: ink * 0.4) }
-                        .allowsHitTesting(false).accessibilityHidden(true)
-                }
+        ZStack {
+            if v == 0, !press.pale, TestSwitch.force("PLAINREST") {
+                content
+            } else {
+                content
+                    .background {
+                        if ink > 0 {
+                            ZStack { content.offset(x: -ink, y: -ink * 0.4); content.offset(x: ink, y: ink * 0.4) }
+                                .allowsHitTesting(false).accessibilityHidden(true)
+                        }
+                    }
+                    .scaleEffect(1 - InkStamp.shrinks * v)
+                    .offset(y: InkStamp.sinks * v * height)
+                    .opacity(press.pale ? 0.55 : 1)
             }
-            .scaleEffect(1 - InkStamp.shrinks * v)
-            .offset(y: InkStamp.sinks * v * height)
-            .opacity(press.pale ? 0.55 : 1)
+        }
             .transaction { $0.animation = nil }
             .onChange(of: down) { press.finger(down) }
             .onChange(of: phase) { if phase != .active { press.rest() } }

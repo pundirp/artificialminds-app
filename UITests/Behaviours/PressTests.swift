@@ -38,96 +38,58 @@ final class PressTests: FingerCase {
         let a = XCTAttachment(data: i.pngData()!, uniformTypeIdentifier: "public.png"); a.name = what; a.lifetime = .keepAlways; add(a)
     }
 
+    private func press(_ p: CGPoint, _ seconds: Double) { app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: p.x, dy: p.y)).press(forDuration: seconds) }
+
     func testAtRest() {
         ToolWaits.off()
-        for size in ["XS", "L", "XXXL", "AccessibilityXXXL"] {
-            launch(textSize: size)
-            let f = atRest(logo)
-            keep("rest-\(size)", around(f))
-            guard size == "L" else { continue }
-            say("TREE \(logo.label) \(logo.frame) \(logo.isHittable) pieces \(logo.descendants(matching: .any).count) all \(app.buttons.matching(identifier: "bar-title").count)")
-            // The place to tap: just inside its corners, and just outside.
-            for (dx, dy) in [(CGFloat(2), CGFloat(2)), (f.width - 2, f.height - 2)] { tap(at: CGPoint(x: f.minX + dx, y: f.minY + dy)); usleep(700_000); say("AREA inside \(homes)") }
-            tap(at: CGPoint(x: f.maxX + 6, y: f.midY)); usleep(500_000); say("AREA outside \(homes)")
-            sleep(2)
-            keep("after-L", around(f))
-            openFromItsCard(.talkingMachine); showTheBar()
-            keep("reader-L", around(atRest(app.readerLogo)))
-            say("TREE reader \(app.readerLogo.label) \(app.readerLogo.frame) pieces \(app.readerLogo.descendants(matching: .any).count)")
+        for how in ["AS-IT-IS", "PLAINREST"] {
+            for size in ["XS", "S", "L", "XL", "XXXL"] {
+                launch(.fresh, ["-uiTestingForce", how], textSize: size)
+                let f = atRest(logo)
+                keep("\(how) \(size)", around(f))
+                guard size == "L" else { continue }
+                let film = watching(after: 0.6) { move(from: CGPoint(x: f.midX, y: f.midY), to: CGPoint(x: f.midX + 20, y: f.midY + 220), rest: 0.5) }
+                strip("strip-\(how)", film, CGRect(x: 0, y: max(0, f.minY - 4), width: f.maxX + 20, height: f.height + 8))
+                sleep(1); keep("\(how) after", around(f))
+            }
         }
-        launch()
-        openExperiment("mirror-search")
-        let e = atRest(app.readerLogo)
-        keep("experiment-L", CGRect(x: 0, y: 0, width: min(window.width, 420), height: e.maxY + 8))
-        say("TREE experiment \(app.readerLogo.label) \(e)")
-        let film = watching(after: 0.4) { move(from: CGPoint(x: e.midX, y: e.midY), to: CGPoint(x: e.midX + 20, y: e.midY + 220), rest: 0.9) }
-        strip("experiment-press", film, CGRect(x: 0, y: max(0, e.minY - 4), width: min(window.width, e.maxX + 60), height: e.height + 8))
-        sleep(1); keep("experiment-after", CGRect(x: 0, y: 0, width: min(window.width, 420), height: e.maxY + 8))
         XCTFail("the pictures are kept")
     }
 
+    /// The name is down as its screen goes away.
     func testThePress() {
         ToolWaits.off()
         launch()
-        let f = atRest(logo), rest = settledLook(around(f)), room = CGRect(x: 0, y: max(0, f.minY - 4), width: min(window.width, f.maxX + 60), height: f.height + 8), mid = CGPoint(x: f.midX, y: f.midY)
+        let f = atRest(logo), rest = settledLook(around(f)), room = CGRect(x: 0, y: max(0, f.minY - 4), width: min(window.width, f.maxX + 60), height: f.height + 8)
         func still(_ what: String) { say("STILL \(what): \(String(format: "%.4f", settledLook(around(f)).differs(from: rest))) homes \(homes) told \(juggles)") }
-        // Quick taps.
-        var film = watching(after: 1.1) { tap(at: mid) }
-        say("QUICK one tap, tops \(film.map { String(format: "%.3f", tops(f, $0)) })")
-        strip("quick", film, room); sleep(1); still("after one tap")
-        film = watching(after: 1.1) { for _ in 0..<5 { tap(at: mid) } }
-        say("QUICK five taps, tops \(film.map { String(format: "%.3f", tops(f, $0)) })")
-        sleep(1); still("after five more")
-        // Held for two seconds from rest, then a press held through a whole juggle.
-        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: mid.x, dy: mid.y)).press(forDuration: 2); sleep(2); still("after a long press")
-        tap(at: mid)
-        film = watching(after: 0.3) { app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: mid.x, dy: mid.y)).press(forDuration: 1.6) }
-        strip("through", film, room); sleep(2); still("after a tap and a press through its juggle")
-        // Slides off down and to the side, as a scroll that begins on it.
-        let before = homes
-        film = watching(after: 0.5) { move(from: mid, to: CGPoint(x: mid.x + 20, y: mid.y + 220), rest: 0.3) }
-        strip("slide", film, room); still("after a slide off, \(homes - before) more homes")
-        // The app leaves the front, and the device turns, with the finger on the name.
-        func during(_ act: @escaping @Sendable () -> Void) {
-            DispatchQueue.global().asyncAfter(deadline: .now() + 1.2, execute: act)
-            app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: mid.x, dy: mid.y)).press(forDuration: 2.5)
-        }
-        during { DispatchQueue.main.async {}; XCUIDevice.shared.orientation = .landscapeLeft }
-        sleep(1); turn(.portrait); still("after a turn under the finger")
-        during { XCUIDevice.shared.press(.home) }
-        sleep(1); app.activate(); _ = app.wait(for: .runningForeground, timeout: 10); sleep(1); still("after another app under the finger")
-        // In the reader and in another tab: the screen goes away with the name down.
         openFromItsCard(.talkingMachine); showTheBar()
         let r = atRest(app.readerLogo)
-        film = watching(after: 1.4) { app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: r.midX, dy: r.midY)).press(forDuration: 0.4) }
-        strip("reader", film, room); sleep(1); still("Home after the reader's name")
-        goTo("Latest"); let l = atRest(inFront(app.buttons.matching(identifier: "bar-title"))), was = settledLook(around(l))
+        var film = watching(after: 1.4) { press(CGPoint(x: r.midX, y: r.midY), 0.4) }
+        strip("reader", film, CGRect(x: 0, y: 0, width: room.width, height: room.maxY)); sleep(1); still("Home after the reader's name")
+        goTo("Latest")
+        let l = atRest(inFront(app.buttons.matching(identifier: "bar-title"))), was = settledLook(around(l))
         film = watching(after: 1.2) { tap(at: CGPoint(x: l.midX, y: l.midY)) }
-        strip("latest", film, CGRect(x: 0, y: max(0, l.minY - 4), width: room.width, height: room.height))
-        goTo("Latest"); say("STILL Latest's own again: \(settledLook(around(l)).differs(from: was))"); goTo("Home"); still("Home after Latest's")
+        strip("latest", film, room); sleep(1); still("Home after Latest's name")
+        goTo("Latest"); say("STILL Latest's own again: \(settledLook(around(l)).differs(from: was))")
+        goTo("Home"); still("Home again")
         XCTFail("the pictures are kept")
     }
 
+    /// The device turns, and then the app leaves the front, with the finger on the name.
     func testHeldPictures() {
         ToolWaits.off()
-        func held(_ what: String, _ p: CGPoint, _ r: CGRect) {
-            let film = watching { app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: p.x, dy: p.y)).press(forDuration: 1.8) }
-            keep(what, r, of: film[max(0, film.count * 2 / 3)])
-        }
-        for (what, size, more) in [("L", "L", []), ("XXXL", "XXXL", []), ("pale", "L", ["-uiTestingReduceMotion"]), ("air-L", "L", ["-uiTestingJuggleAt", "390"]), ("air-XXXL", "XXXL", ["-uiTestingJuggleAt", "300"])] as [(String, String, [String])] {
-            launch(.fresh, more, textSize: size)
-            let f = atRest(logo), p = CGPoint(x: f.minX + 14, y: f.midY)
-            if what.hasPrefix("air") { tap(at: p); usleep(900_000) }
-            held("held-\(what)", p, CGRect(x: 0, y: 0, width: min(window.width, 420), height: f.maxY + 6))
-            if what == "pale" { sleep(1); keep("pale-after", CGRect(x: 0, y: 0, width: min(window.width, 420), height: f.maxY + 6)) }
-        }
-        if isPad {
-            launch(.fresh, ["-uiTestingJuggleAt", "390"])
-            makeTheWindowSmall()
-            let f = logo.frame, w = window, p = CGPoint(x: f.minX + 14, y: f.midY), r = CGRect(x: w.minX - 6, y: w.minY - 6, width: w.width, height: f.maxY - w.minY + 12)
-            held("small", p, r); usleep(500_000)
-            held("small-air", p, r)
-        }
+        launch()
+        let f = atRest(logo), rest = settledLook(around(f)), mid = CGPoint(x: f.midX, y: f.midY)
+        func still(_ what: String) { say("STILL \(what): \(String(format: "%.4f", settledLook(around(f)).differs(from: rest))) homes \(homes) told \(juggles)") }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { XCUIDevice.shared.press(.home) }
+        press(mid, 3)
+        sleep(1); say("STATE after the home press \(app.state.rawValue)")
+        app.activate(); _ = app.wait(for: .runningForeground, timeout: 10); sleep(2); still("after the app left the front under the finger")
+        keep("away", around(f))
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { XCUIDevice.shared.orientation = .landscapeLeft }
+        press(mid, 3)
+        sleep(1); knownWindow = nil; say("STATE after the turn \(window)")
+        turn(.portrait); still("after a turn under the finger"); keep("turned", around(f))
         XCTFail("the pictures are kept")
     }
 }
