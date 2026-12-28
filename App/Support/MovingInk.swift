@@ -225,7 +225,7 @@ final class LogoTap {
     }
 
     func tapped(_ model: AppModel) {
-        guard !InkPlay.still, !under else { return }
+        guard !InkPlay.still, !under, TestSwitch.force("STRIP") else { return }        // the planted fault: nothing moves
         under = true
         let covering = Self.over.map(ObjectIdentifier.init)
         var told = 0.0, passed = 0.0, held = 0.0
