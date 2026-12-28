@@ -83,6 +83,29 @@ final class TryM12Tests: FingerCase {
 
     func testListsA() { lists([.searchMe, .law, .toddler, .likelyStory]) }
     func testListsB() { lists([.talkingMachine, .finch, .attention, .canon]) }
+    /// The three essays whose sections came with the newest commit: the list, where some of them land, and the mark.
+    func testListsNew() {
+        lists([.likelyStory, .attention, .camera])
+        let some: [(Essay, [(String, String)])] = [(.likelyStory, [("mimic", "An AI trained to mimic another AI"), ("watermark-limits", "What a watermark cannot do")]),
+                                                   (.attention, [("vectors", "Words become tokens, and tokens become numbers"), ("output", "Picking the next word")]),
+                                                   (.camera, [("s2-2", "Changing adapters on one AI model"), ("s3-3", "Five words with no adapter and with each adapter")])]
+        for (essay, parts) in some {
+            launch(page: essay.path)
+            for (id, title) in parts {
+                goToChapter(id)
+                usleep(700_000)
+                let bar = app.readerLogo.exists ? app.readerLogo.frame.maxY : 0
+                let y: CGFloat = headingTop(title) ?? -1
+                say("LAND \(essay.id) \(id): its title at \(Int(y)), the bar's foot \(Int(bar))")
+                check(y >= bar - 4 && y < window.height * 0.35, "\(essay.id) \(id) lands under the bar, at \(y)")
+                _ = openContents()
+                usleep(400_000)
+                check(marked == [id], "\(essay.id) \(id) is marked after its tap, marked: \(marked)")
+                if !isPad { tap(inFront(buttons("Close")), "Close in Contents"); goes(app.scrollViews["contents-list"].firstMatch, "Contents") }
+            }
+        }
+    }
+
     func testListsC() { lists([.truck, .folding, .camera]) }
 
     private func headingTop(_ title: String) -> CGFloat? {
@@ -313,6 +336,8 @@ final class TryM12Tests: FingerCase {
         launch(page: Essay.law.path)
         closeTheColumn()
         for _ in 0..<4 { drag(-0.6 * readable.height, speed: 1200) }
+        showTheBar()               // the pull that brings the bar back is made before the place is noted
+        sleep(1)
         settledLook(pagePart)
         guard let mark = whereTheReaderStands() else { return }
         for round in 1...3 {
@@ -374,13 +399,14 @@ final class TryM12Tests: FingerCase {
         closeTheColumn()
         settledLook(pagePart)
         settingsToAbout()
-        let link = app.webViews.links.matching(NSPredicate(format: "label CONTAINS 'A Likely Story'")).firstMatch
-        bring(link, "an essay's link in About")
-        tapLink(link, "an essay's link in About")
-        until("the essay of the link is there") { isPage(.likelyStory) }
+        let link = app.webViews.links.matching(NSPredicate(format: "label ==[c] 'Privacy policy'")).firstMatch
+        bring(link, "the link in About")
+        tapLink(link, "the link in About")
+        until("the page of the link is there") { !pageHas("illustrated and") && isInReach(app.readerLogo) }
+        articleShown("the page of the link")
         sleep(1)
-        tap(app.buttons["reader-back"].firstMatch, "the arrow in the essay of the link")
-        until("About is there again") { !isPage(.likelyStory) }
+        tap(app.buttons["reader-back"].firstMatch, "the arrow in the page of the link")
+        until("About is there again") { pageHas("illustrated and") }
         noSettings("over About, one step back from the link")
         arrowToSettings("About, after a link in it")
         closeSettings()
@@ -425,6 +451,8 @@ final class TryM12Tests: FingerCase {
         launch(page: Essay.law.path)
         closeTheColumn()
         for _ in 0..<3 { drag(-0.6 * readable.height, speed: 1200) }
+        showTheBar()               // the pull that brings the bar back is made before the place is noted
+        sleep(1)
         settledLook(pagePart)
         guard let mark = whereTheReaderStands() else { return }
         settingsToAbout()
@@ -515,6 +543,8 @@ final class TryM12Tests: FingerCase {
         launch(page: Essay.law.path)
         closeTheColumn()
         for _ in 0..<2 { drag(-0.6 * readable.height, speed: 1200) }
+        showTheBar()               // the pull that brings the bar back is made before the place is noted
+        sleep(1)
         settledLook(pagePart)
         guard let mark = whereTheReaderStands() else { return }
         openMenu()
@@ -609,8 +639,11 @@ final class TryM12Tests: FingerCase {
         tap(menuField, "the Menu's field")
         typeFast("mirror")
         until("results for mirror", within: 6) { resultCount.exists }
-        let group = found("search-group", "Mirror")
-        if isThere(group, within: 2) { bring(group, "an experiment among the results", in: searchList); tap(group, "an experiment among the results") } else { tap(found("search-section", "Mirror"), "an experiment among the results") }
+        pressSearchKey()
+        goes(app.keyboards.firstMatch, "the keyboard after its Search key")
+        let part = found("search-section", "The Mirror Search")
+        bring(part, "an experiment among the results", in: searchList)
+        tap(part, "an experiment among the results")
         sleep(3)
         shot("mirror-open")
         if app.readerLogo.exists { tap(app.readerLogo, "the logo") }
@@ -665,5 +698,39 @@ final class TryM12Tests: FingerCase {
         open("on its side and far down")
         turn(.portrait)
         shot("story-turned-back")
+    }
+
+    /// Is it the turn, or a list that still glides? And does Top of page do the same?
+    func testStoryGliding() {
+        launch()
+        goTo("Gallery")
+        settledLook(readable)
+        ToolWaits.off()
+        let line = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'About Still Point' AND identifier != 'menu-still-point'")).firstMatch
+        func go(_ id: String, _ when: String, pause: UInt32) {
+            for _ in 0..<3 { flick() }
+            sleep(pause)
+            let began = Date()
+            openMenu()
+            tap(app.buttons[id].firstMatch, "\(id), \(when)")
+            var seen: [String] = []
+            for _ in 0..<6 {
+                let y = line.exists ? Int(line.frame.minY) : -99999
+                seen.append(String(format: "%.1f s: %d", Date().timeIntervalSince(began), y))
+                usleep(400_000)
+            }
+            let y = line.exists ? line.frame.minY : -99999
+            say("GLIDE \(id), \(when): its line at \(seen)")
+            check(y >= 0 && y < readable.minY + 100, "\(id) leads there, \(when), at \(y)")
+            sleep(2)
+        }
+        go("menu-still-point", "upright and at once", pause: 0)
+        go("menu-still-point", "upright after a pause", pause: 5)
+        go("menu-top", "upright and at once", pause: 0)
+        turn(.landscapeLeft)
+        go("menu-still-point", "on its side after a pause", pause: 5)
+        go("menu-still-point", "on its side and at once", pause: 0)
+        go("menu-top", "on its side and at once", pause: 0)
+        go("menu-top", "on its side after a pause", pause: 5)
     }
 }

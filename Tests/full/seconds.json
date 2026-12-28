@@ -1,4 +1,6 @@
 {
+"UITests/Behaviours/TryM12Tests/testStoryGliding": {"ipad": 150, "se": 150, "duo": 150},
+"UITests/Behaviours/TryM12Tests/testListsNew": {"ipad": 150, "se": 150, "duo": 150},
 "UITests/Behaviours/TryM12Tests/testListsA": {"ipad": 110, "se": 110, "duo": 110},
 "UITests/Behaviours/TryM12Tests/testListsB": {"ipad": 110, "se": 110, "duo": 110},
 "UITests/Behaviours/TryM12Tests/testListsC": {"ipad": 110, "se": 110, "duo": 110},
