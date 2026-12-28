@@ -1,0 +1,4 @@
+200 off /app.json
+200 off /search-index.json
+200 off /img/home/28-law-cookie-cutter-700.webp
+200 off /img/home/29-attention-angler-700.webp
