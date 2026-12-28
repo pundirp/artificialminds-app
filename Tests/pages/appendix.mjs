@@ -60,22 +60,22 @@ const END = async (moments) => {
   const seen = () => [...b.querySelectorAll('rect')].filter((r) => r.style.opacity !== '0').map((r) => { const q = r.getBoundingClientRect(); return { x: (q.left + q.width / 2 - home.left) / home.width, foot: (q.bottom - home.top) / home.height, wide: q.width / home.width, high: q.height / home.height }; });
   b.click();
   const at = moments.map((t) => { now = t; const all = [...waits.values()]; waits.clear(); all.forEach((f) => f(t)); return seen(); });
-  const waiting = waits.size;
   performance.now = real[0]; window.requestAnimationFrame = real[1]; window.cancelAnimationFrame = real[2];
-  return { marks: marks.length, paper, at, waiting };
+  waits.forEach((f) => requestAnimationFrame(f));      // the page's own scripts asked for some of them
+  return { marks: marks.length, paper, at };
 };
 async function ending(page, fault) {
   // The page was opened with Reduce Motion, where the square stands alone. It hears of the change at once.
   const still = await page.evaluate(() => { const b = document.querySelector('.am-ink-end'), p = document.querySelector('p.am-last'); return [!!b && b.getClientRects().length, getComputedStyle(p, '::after').content !== 'none']; });
   if (still[0] || !still[1]) fault(`with Reduce Motion the end mark is not the square alone: ${still}`);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  const r = await page.evaluate(END, [0, 1100, 1696, 1796, 1900]);
+  const r = await page.evaluate(END, [0, 1100, 1696, 1796, 1900, 2600]);
   if (r.marks !== 1 || r.paper !== 'none') return fault(`the essay ends in ${r.marks} moving marks, and beside them ${r.paper}`);
-  const [, three, low, tall, rest] = r.at, near = (a, b) => Math.abs(a - b) < .02, is = (all, wide, high) => all.length === 1 && near(all[0].x, .5) && near(all[0].foot, 1) && near(all[0].wide, wide) && near(all[0].high, high);
+  const [, three, low, tall, rest, later] = r.at, near = (a, b) => Math.abs(a - b) < .02, is = (all, wide, high) => all.length === 1 && near(all[0].x, .5) && near(all[0].foot, 1) && near(all[0].wide, wide) && near(all[0].high, high);
   if (three.length !== 3 || !(three[1].x - three[0].x > .8 && three[2].x - three[1].x > .8)) fault(`at 1.1 seconds the end mark has no three dots: ${JSON.stringify(three)}`);
   if (!is(low, 1.21, .79)) fault(`as the dots meet the square does not give: ${JSON.stringify(low)}, and not 1.21 wide and .79 high on its foot`);
   if (!is(tall, .925, 1.075)) fault(`the square does not spring back: ${JSON.stringify(tall)}, and not .925 wide and 1.075 high on its foot`);
-  if (!is(rest, 1, 1) || r.waiting) fault(`at 1.9 seconds the square is not at rest: ${JSON.stringify(rest)}, ${r.waiting} more to come`);
+  if (!is(rest, 1, 1) || !is(later, 1, 1)) fault(`at 1.9 seconds the square is not at rest: ${JSON.stringify(rest)}, and later ${JSON.stringify(later)}`);
 }
 
 async function essay(browser, s, target, size, fault) {
