@@ -750,7 +750,8 @@
 "type": "button",
 "wait": 2,
 "settle": 2.5,
-"group": "e4"
+"group": "e4",
+"idhas": "contents-"
 },
 {
 "do": "drag",
@@ -800,7 +801,8 @@
 "type": "button",
 "wait": 2,
 "settle": 2.5,
-"group": "e4"
+"group": "e4",
+"idhas": "contents-"
 },
 {
 "do": "drag",
@@ -1652,7 +1654,8 @@
 "type": "button",
 "wait": 2,
 "settle": 2.5,
-"group": "e4"
+"group": "e4",
+"idhas": "contents-"
 },
 {
 "do": "drag",
@@ -1702,7 +1705,8 @@
 "type": "button",
 "wait": 2,
 "settle": 2.5,
-"group": "e4"
+"group": "e4",
+"idhas": "contents-"
 },
 {
 "do": "drag",
@@ -2557,7 +2561,8 @@
 "type": "button",
 "wait": 2,
 "settle": 2.5,
-"group": "e4"
+"group": "e4",
+"idhas": "contents-"
 },
 {
 "do": "drag",
@@ -2597,7 +2602,8 @@
 "type": "button",
 "wait": 2,
 "settle": 2.5,
-"group": "e4"
+"group": "e4",
+"idhas": "contents-"
 },
 {
 "do": "drag",
@@ -3472,7 +3478,8 @@
 "type": "button",
 "wait": 2,
 "settle": 2.5,
-"group": "e4"
+"group": "e4",
+"idhas": "contents-"
 },
 {
 "do": "drag",
@@ -3522,7 +3529,8 @@
 "type": "button",
 "wait": 2,
 "settle": 2.5,
-"group": "e4"
+"group": "e4",
+"idhas": "contents-"
 },
 {
 "do": "drag",

@@ -6,7 +6,7 @@ import os, re, signal, subprocess, sys, time
 udid, d, port = sys.argv[1], sys.argv[2], sys.argv[3]
 SIZES = {"extra-small", "small", "medium", "large", "extra-large", "extra-extra-large", "extra-extra-extra-large", "accessibility-medium",
          "accessibility-large", "accessibility-extra-large", "accessibility-extra-extra-large", "accessibility-extra-extra-extra-large"}
-film = None
+film, told, disk = None, 0, None
 BUNDLE, T0 = "org.artificial-minds.app", time.time()
 def asked(word):   # the switches of one start: always the copy of the site on this machine
     base = ["-uiTestingSiteAt", port]
@@ -28,6 +28,12 @@ def stop():
     except subprocess.TimeoutExpired: film.kill()
     film = None
     return True
+def undisk():
+    global disk
+    if not disk: return False
+    done = subprocess.run(["hdiutil", "detach", "-force", disk], capture_output=True).returncode == 0
+    disk = None
+    return done
 while not os.path.exists(d + "/host.stop"):
     try:
         ask = open(d + "/host.ask").read().split()
@@ -39,6 +45,24 @@ while not os.path.exists(d + "/host.stop"):
         ok = subprocess.run(["xcrun", "simctl", "ui", udid, "content_size", ask[1]], capture_output=True).returncode == 0
     elif len(ask) == 2 and ask[0] == "appearance" and ask[1] in ("light", "dark"):
         ok = subprocess.run(["xcrun", "simctl", "ui", udid, "appearance", ask[1]], capture_output=True).returncode == 0
+    elif len(ask) == 2 and ask[0] == "contrast" and ask[1] in ("enabled", "disabled"):
+        ok = subprocess.run(["xcrun", "simctl", "ui", udid, "increase_contrast", ask[1]], capture_output=True).returncode == 0
+    elif len(ask) == 2 and ask[0] == "lang" and re.fullmatch(r"[a-z]{2}_[A-Z]{2}", ask[1]):   # the language and region of this simulator, for the next start of an app
+        w = ["xcrun", "simctl", "spawn", udid, "defaults", "write", "-g"]
+        ok = all(subprocess.run(w + x, capture_output=True).returncode == 0 for x in (["AppleLanguages", "-array", ask[1].replace("_", "-")], ["AppleLocale", ask[1]]))
+    elif len(ask) == 2 and ask[0] == "clock" and ask[1] in ("24", "12"):
+        ok = subprocess.run(["xcrun", "simctl", "spawn", udid, "defaults", "write", "-g", "AppleICUForce24HourTime", "-bool", "true" if ask[1] == "24" else "false"], capture_output=True).returncode == 0
+    elif len(ask) == 2 and ask[0] == "disk" and ask[1] in ("full", "free"):   # a small disk of 24 MB where the app keeps its files, so that it fills up in earnest and nothing else does
+        if ask[1] == "free":
+            ok = undisk()
+        else:
+            r = subprocess.run(["xcrun", "simctl", "get_app_container", udid, BUNDLE, "groups"], capture_output=True, text=True)
+            g = next((l.split("\t")[1] for l in r.stdout.splitlines() if "\t" in l and "artificial-minds" in l.split("\t")[0]), "")
+            place = g + "/Library/Application Support/ArtificialMinds/store"
+            if g and os.path.isdir(place):
+                subprocess.run(["hdiutil", "create", "-size", "24m", "-fs", "HFS+", "-volname", "duet", "-ov", d + "/small.dmg"], capture_output=True)
+                ok = subprocess.run(["hdiutil", "attach", "-nobrowse", "-mountpoint", place, d + "/small.dmg"], capture_output=True).returncode == 0
+                if ok: disk = place
     elif len(ask) == 2 and ask[0] == "motion" and ask[1] in ("reduced", "full"):
         flag = "true" if ask[1] == "reduced" else "false"
         ok = all(subprocess.run(["xcrun", "simctl", "spawn", udid, "defaults", "write", "com.apple.Accessibility", k, "-bool", flag], capture_output=True).returncode == 0
@@ -47,7 +71,7 @@ while not os.path.exists(d + "/host.stop"):
             subprocess.run(["xcrun", "simctl", "spawn", udid, "notifyutil", "-p", n], capture_output=True)
     elif len(ask) == 2 and ask[0] == "browse" and re.fullmatch(r"[A-Za-z0-9_/-]+\.html(#[A-Za-z0-9_-]+)?", ask[1]):   # the site's copy on this machine, in the simulator's Safari
         ok = subprocess.run(["xcrun", "simctl", "openurl", udid, f"http://127.0.0.1:{port}/{ask[1]}"], capture_output=True).returncode == 0
-    elif len(ask) == 2 and ask[0] == "net" and ask[1] in ("fast", "phone", "slow"):
+    elif len(ask) == 2 and ask[0] == "net" and ask[1] in ("fast", "phone", "slow", "cutindex", "cutall", "none"):
         with open(d + "/net", "w") as f: f.write(ask[1])
         ok = True
     elif len(ask) == 3 and ask[0] == "film" and re.fullmatch(r"\d+", ask[1]) and re.fullmatch(r"[a-z0-9-]+", ask[2]):
@@ -61,9 +85,16 @@ while not os.path.exists(d + "/host.stop"):
             if "Recording started" in open(log).read(): ok = True; break
             if film.poll() is not None: break
             time.sleep(0.1)
-    elif len(ask) == 2 and ask[0] == "site" and ask[1] in ("site", "site2"):   # which state of the site's copy answers
+    elif len(ask) == 2 and ask[0] == "site" and re.fullmatch(r"[a-z0-9]+", ask[1]):   # which state of the site's copy answers
         with open(d + "/which", "w") as f: f.write(ask[1])
         ok = True
+    elif len(ask) == 2 and ask[0] == "asked" and re.fullmatch(r"[a-z0-9-]+", ask[1]):   # what the app asked the site for since the last time: path, answer, state
+        import glob
+        with open(d + "/mirror.log") as f: f.seek(told); new = f.read(); told = f.tell()
+        rows = re.findall(r'"(GET|HEAD) (\S+) HTTP[^"]*" (\d+) (\w+)', new)
+        with open(sorted(glob.glob(d + "/out/*"), key=lambda v: int(os.path.basename(v)))[-1] + f"/kept-asked-{ask[1]}.txt", "w") as f:
+            f.write("\n".join(f"{c} {s} {p}" for _, p, c, s in rows) or "nothing was asked for")
+        ok = True; more = f" {len(rows)} requests: " + " ".join(f"{p.split('/')[-1][:44]}={c}" for _, p, c, _ in rows[:14])
     elif len(ask) == 2 and ask[0] == "install" and re.fullmatch(r"[a-z0-9]+", ask[1]):   # over what is there, as an update from the App Store
         ok = subprocess.run(["xcrun", "simctl", "install", udid, f"{d}/../apps/{ask[1]}.app"], capture_output=True, timeout=30).returncode == 0
     elif ask == ["uninstall", "app"]:
@@ -138,3 +169,4 @@ while not os.path.exists(d + "/host.stop"):
     with open(d + "/host.tmp", "w") as f: f.write("ok" + more if ok else "refused")
     os.replace(d + "/host.tmp", d + "/host.done")
 stop()
+undisk()
