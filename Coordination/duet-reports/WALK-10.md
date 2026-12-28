@@ -6,7 +6,7 @@
 |---|---|
 | 2. The build meant for App Review | Done. `fb0194c2` is ready: yes. So is the newer `203406d9`. |
 | 6. Build 64, `e31b588b` | Done. The press, the juggle, nine of ten books and the eleven steps hold. It is not ready all the same: no, 1 fault, the way back in job 7. |
-| 7. The way back, everywhere | Under way. From About and Privacy policy the arrow comes back to Settings on the four tabs. Over an essay, a page from Search or About itself it does not. Essays, experiments, pictures and search fields still run. |
+| 7. The way back, everywhere | Under way. From About and Privacy policy the arrow comes back to Settings on the four tabs. Over an essay, a page from Search or About itself it does not. All other ways that I have walked are right. Search fields, the widget and pictures from Search still run. |
 | 1. The file that lets the app follow the website | Done. The tool is written, and the rehearsal of launch day held in all cases but one. The one is an essay that is taken off while a reader has it open. The tool now works around it, and I saw that this holds. |
 | 3. The reviewer who wants to say no | Done, with nine points below. None of them has to hold this build. |
 | 4. The app in other lives of a phone | Done, but for bold text on an iPhone. Contrast, motion, dark mode, the largest text, a full disk, four languages and bold text on iPad mini are right. |
@@ -145,6 +145,28 @@ The arrow comes back to Settings when Settings was opened on a tab. When it was 
 **The cause, as I read the code.** `SettingsView.swift` sets `model.readerReturn = .settings` when `model.readerPath` is empty, and it is empty on the tabs alone. Over a page the row opens the next page on top of that path, and nothing remembers Settings.
 
 **Why my earlier walks called it right.** Step 6 of the review notes opens Settings on Home, and I never opened it over a page and went back.
+
+### Every other way in
+
+Nothing here is wrong. I left each screen by the arrow or the X, then by the edge swipe or a pull down, then by Escape. The screen before came back at its place each time.
+
+| Opened from | Ends at |
+|---|---|
+| an essay from Home | [Home, with the card open](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52394880146/round-1/pro/007-b2-home-swipe.jpg). There is no arrow over Home, because the logo goes there. |
+| an essay from Latest | [Latest, at the row](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52394880146/round-1/pro/013-b2-latest-arrow.jpg) |
+| an essay from Search | [the results, with the words still typed](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52394880146/round-1/pro/022-b2-search-arrow.jpg) |
+| an essay by a link in another essay | [the first essay, at the link](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52394880146/round-1/pro/040-b2-link-arrow.jpg) |
+| an essay from "Continue reading" | [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52394880146/round-1/pro/061-b2-continue-swipe.jpg) |
+| an experiment from the tab | [Experiments, as far down](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52394880146/round-1/se/004-b3-tab-arrow.jpg) |
+| an experiment from its essay | [the essay, at the card](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52394880146/round-1/se/013-b3-essay-arrow.jpg) |
+| a picture from the gallery | [the gallery, as far down](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52394880146/round-1/mini/034-b4-gallery-pull.jpg) |
+
+**Two ways that an owner may want to decide.** Both do the same on every device.
+
+- **From the Menu over an essay, the list is gone.** I opened "A Likely Story" from the full site map in the Menu, and a picture from a search in the Menu. One step back led to [the essay under the Menu](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52394880146/round-1/pro/049-b2-map-arrow.jpg), at its place, and the Menu was closed. After a search on Home the results come back.
+- **A chapter from Contents is no step.** I read an essay, opened Contents and tapped "How do you run one yourself?". The swipe and Escape then led [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52394880146/round-1/pro/034-b2-chapter-swipe.jpg). The line where I had been before the jump is gone.
+
+Still to come: an experiment and a picture from Search, the widget and Spotlight.
 
 ## Job 6. Build 64
 
