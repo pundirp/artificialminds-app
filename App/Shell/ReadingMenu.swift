@@ -20,79 +20,10 @@ struct BarLogo: View {
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { if isHomeTab { Opening.shared.place(logo: $0) } }
                 .frame(maxWidth: height * 2203 / 276, maxHeight: height, alignment: .leading)
                 .frame(width: ownWidth ? height * 2203 / 276 : nil)
+                .frame(minHeight: 44).contentShape(Rectangle())
         }
-        .buttonStyle(InkStampStyle(height: height)).foregroundStyle(Theme.ink)
+        .buttonStyle(.plain).foregroundStyle(Theme.ink)
         .accessibilityLabel(Text(label)).accessibilityIdentifier(identifier)
-    }
-}
-
-/// The logo under a finger, a pointer or a key: it is pressed like an ink stamp (InkStamp). It has no other pressed look, and what a finger
-/// can reach stays where it is. Nothing waits for it, and the juggle runs inside it and knows nothing of it.
-private struct InkStampStyle: ButtonStyle {
-    /// The name's own height in points.
-    var height: CGFloat
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label.modifier(InkPress(down: configuration.isPressed, height: height))
-            .frame(minHeight: 44).contentShape(Rectangle())
-    }
-}
-
-private struct InkPress: ViewModifier {
-    var down: Bool
-    var height: CGFloat
-    @Environment(\.scenePhase) private var phase
-    @State private var press = Press()
-
-    func body(content: Content) -> some View {
-        let v = press.amount
-        // The drawing has no lines to thicken. So under it lie two more of it, each moved by half of the ink that the website's line adds.
-        let ink = max(0, v) * height * InkStamp.ink / 2 / 276
-        content
-            .background {
-                if ink > 0 {
-                    ZStack { content.offset(x: -ink, y: -ink * 0.4); content.offset(x: ink, y: ink * 0.4) }
-                        .allowsHitTesting(false).accessibilityHidden(true)
-                }
-            }
-            .scaleEffect(1 - InkStamp.shrinks * v)
-            .offset(y: InkStamp.sinks * v * height)
-            .opacity(press.pale ? 0.55 : 1)
-            .transaction { $0.animation = nil }
-            .onChange(of: down) { press.finger(down) }
-            .onChange(of: phase) { if phase != .active { press.rest() } }
-            .onDisappear { press.rest() }
-    }
-
-    /// How far down the name is, by one clock of its own. With Reduce Motion it is paler while it is pressed, and does not move.
-    @Observable @MainActor
-    final class Press {
-        private(set) var amount = 0.0
-        private(set) var pale = false
-        @ObservationIgnored private let clock = InkClock()
-        @ObservationIgnored private var came: CFTimeInterval = 0
-
-        func finger(_ down: Bool) {
-            if InkPlay.still { rest(); pale = down; return }
-            let from = amount, held = (CACurrentMediaTime() - came) * 1000
-            if down {
-                came = CACurrentMediaTime()
-                amount = InkStamp.down(0, from: from)
-                clock.run(0.061) { [weak self] t in self?.amount = InkStamp.down(t * 61, from: from) }
-            } else if came > 0 {
-                came = 0
-                clock.run(0.5) { [weak self] t in
-                    guard let self else { return }
-                    if let v = InkStamp.up(t * 500, from: from, held: held) { amount = v } else { rest() }
-                }
-            }
-        }
-
-        func rest() {
-            clock.stop()
-            came = 0
-            if amount != 0 { amount = 0 }
-            if pale { pale = false }
-        }
     }
 }
 
