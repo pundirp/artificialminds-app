@@ -1,0 +1,28 @@
+installed: 1.0 (21), pages 98461688646c
+data/./.com.apple.mobile_container_manager.metadata.plist: 601 bytes
+data/Library/Saved Application State/org.artificial-minds.app.savedState/AF68FB6D-E223-476C-9C7B-E0854CBC0F2A/data.data: 2136 bytes
+data/Library/Saved Application State/org.artificial-minds.app.savedState/AF68FB6D-E223-476C-9C7B-E0854CBC0F2A/userInfo.data: 1302 bytes
+data/Library/Saved Application State/org.artificial-minds.app.savedState/KnownSceneSessions/data.data: 1246 bytes
+data/Library/WebKit/org.artificial-minds.app/ContentRuleLists/ContentRuleList-am-site-only: 922 bytes
+data/Library/WebKit/org.artificial-minds.app/ContentRuleLists/ContentRuleList-com.apple.WebPrivacy.DefaultContentRuleList: 4075 bytes
+data/Library/Preferences/org.artificial-minds.app.plist: 172 bytes
+    {'textStep': 1.1, 'lastOpenScreen': 'reader:9', 'com.apple.WebPrivacy.DefaultContentRuleListVersion': 'qrsAAAGhoX68gMF3DI0='}
+data/Library/SplashBoard/Snapshots/org.artificial-minds.app - {DEFAULT GROUP}/26885EC2-76F0-4CFA-925F-2F82A11D0851@2x.ktx: 989 bytes
+data/Library/SplashBoard/Snapshots/org.artificial-minds.app - {DEFAULT GROUP}/2E105994-3774-4384-87AD-E74F479CF477@2x.ktx: 2441 bytes
+data/Library/SplashBoard/Snapshots/org.artificial-minds.app - {DEFAULT GROUP}/C54C81EC-6B4D-4B33-A82B-67A5932C20FC@2x.ktx: 2441 bytes
+data/Library/SplashBoard/Snapshots/org.artificial-minds.app - {DEFAULT GROUP}/E8F9723D-1256-4ECC-8230-E81B582B8191@2x.ktx: 1289 bytes
+data/Library/SplashBoard/Snapshots/org.artificial-minds.app - {DEFAULT GROUP}/downscaled/5A00D3BD-BAD5-49B8-9AC8-EB0CFD30C30C@2x.ktx: 582 bytes
+data/Library/Caches/com.apple.WebKit.GPU/functions.data: 425984 bytes
+data/Library/Caches/com.apple.WebKit.GPU/functions.list: 4412 bytes
+data/Library/Caches/com.apple.WebKit.GPU/libraries.data: 442368 bytes
+data/Library/Caches/com.apple.WebKit.GPU/libraries.list: 1724 bytes
+data/Library/Caches/com.apple.WebKit.GPU/modules.timestamp: 0 bytes
+data/Library/Caches/com.apple.WebKit.GPU/299FC8IWT5E20/modules.idx: 148132 bytes
+data/Library/Caches/com.apple.WebKit.GPU/299FC8IWT5E20/monolithic_metal.pcm: 17994324 bytes
+group/./.com.apple.mobile_container_manager.metadata.plist: 610 bytes
+group/Library/Application Support/ArtificialMinds/ledger.json: 68940 bytes
+group/Library/Application Support/ArtificialMinds/places.json: 1488 bytes
+    {"read":{"https:\/\/artificial-minds.org\/folding-a-protein-folding-a-shirt\/folding-a-protein-folding-a-shirt.html":{"finished":false,"at":820165108.608848},"https:\/\/artificial-minds.org\/did-ai-write-this\/a-likely-story.html":{"finished":false,"at":820165018.507697}},"seen":["https:\/\/artificial-minds.org\/did-ai-write-this\/a-likely-story.html","https:\/\/artificial-minds.org\/folding-a-protein-folding-a-shirt\/folding-a-protein-folding-a-shirt.html"],"places":{"https:\/\/artificial-minds.org\/folding-a-protein-folding-a-shirt\/folding-a-protein-folding-a-shirt.html":{"atEnd":false,"anchorFraction":0,"anchorID":"s-the-dozen-networks","headingID":"s-the-dozen-networks","savedAt":820165190.577195,"quote":"Chapter II","pageHash":"4f665cfb8de1aabf07a284c635a51624afc2adf4b321ba67aa3184cc4c4cd396","path":[5,5,0],"url":"https:\/\/artificial-minds.org\/folding-a-protein-folding-a-shirt\/folding-a-protein-folding-a-shirt.html","fraction":-5.277643260694108,"progress":0.16971873129862358,"inBack":false,"key":"2594d218"},"https:\/\/artificial-minds.org\/did-ai-write-this\/a-likely-story.html":{"fraction":0.20438058035714285,"atEnd":false,"headingID":"clues","progress":0.24714089661482158,"inBack":false,"pageHash":"8c4da8118ef5e4bdcfd41f141dcab01683b400fdb05b95a42d91071dd054597a","savedAt":820165011.559544,"quote":"Inside the first design sits an AI model","path":[5,3,14],"key":"e6330624","url":"https:\/\/artificial-minds.org\/did-ai-write-this\/a-likely-story.html"}}}
+group/Library/Application Support/ArtificialMinds/index/index-meta.json: 32 bytes
+    {"lastAttempt":820164952.989758}
+group/Library/Application Support/ArtificialMinds/store/files: 315 files, 56438535 bytes

@@ -1,0 +1,25 @@
+installed: 1.0 (21), pages 98461688646c
+data/./.com.apple.mobile_container_manager.metadata.plist: 601 bytes
+data/Library/Saved Application State/org.artificial-minds.app.savedState/F01B3083-94CF-4930-ABDD-2283ED7B98F3/data.data: 2136 bytes
+data/Library/Saved Application State/org.artificial-minds.app.savedState/F01B3083-94CF-4930-ABDD-2283ED7B98F3/userInfo.data: 1302 bytes
+data/Library/Saved Application State/org.artificial-minds.app.savedState/KnownSceneSessions/data.data: 1246 bytes
+data/Library/WebKit/org.artificial-minds.app/ContentRuleLists/ContentRuleList-am-site-only: 922 bytes
+data/Library/WebKit/org.artificial-minds.app/ContentRuleLists/ContentRuleList-com.apple.WebPrivacy.DefaultContentRuleList: 4075 bytes
+data/Library/Preferences/org.artificial-minds.app.plist: 144 bytes
+    {'com.apple.WebPrivacy.DefaultContentRuleListVersion': 'qrsAAAGhoX68gMF3DI0=', 'textStep': 1.2}
+data/Library/SplashBoard/Snapshots/org.artificial-minds.app - {DEFAULT GROUP}/160E9349-24CE-48EF-9A4B-3B8DA5E9E232@2x.ktx: 3824 bytes
+data/Library/SplashBoard/Snapshots/org.artificial-minds.app - {DEFAULT GROUP}/1FB53F6B-C0C3-466F-BEA2-FFA6665139C1@2x.ktx: 1347 bytes
+data/Library/SplashBoard/Snapshots/org.artificial-minds.app - {DEFAULT GROUP}/8B8D60AE-8536-402E-B300-BE3D95BDA546@2x.ktx: 1658 bytes
+data/Library/SplashBoard/Snapshots/org.artificial-minds.app - {DEFAULT GROUP}/C8147703-99BF-45E6-B129-F4B921B551C3@2x.ktx: 3824 bytes
+data/Library/SplashBoard/Snapshots/org.artificial-minds.app - {DEFAULT GROUP}/downscaled/CD70D29C-0817-44B7-ABBF-8F8EC82F13CA@2x.ktx: 723 bytes
+data/Library/Caches/com.apple.WebKit.GPU/functions.data: 360448 bytes
+data/Library/Caches/com.apple.WebKit.GPU/functions.list: 3404 bytes
+data/Library/Caches/com.apple.WebKit.GPU/libraries.data: 311296 bytes
+data/Library/Caches/com.apple.WebKit.GPU/libraries.list: 1276 bytes
+group/./.com.apple.mobile_container_manager.metadata.plist: 610 bytes
+group/Library/Application Support/ArtificialMinds/ledger.json: 68941 bytes
+group/Library/Application Support/ArtificialMinds/places.json: 1490 bytes
+    {"read":{"https:\/\/artificial-minds.org\/A-Salon-of-Witnesses\/how-attention-works-in-a-transformer.html":{"finished":false,"at":820165088.941785},"https:\/\/artificial-minds.org\/did-ai-write-this\/a-likely-story.html":{"finished":false,"at":820165017.324211}},"places":{"https:\/\/artificial-minds.org\/A-Salon-of-Witnesses\/how-attention-works-in-a-transformer.html":{"pageHash":"58c5ca1cf0f7bb6f2e24501cf7c4a7c00bffa27ad3968512d6b811453d0ecbc7","key":"ee79e25e","headingID":"inside-one-layer","url":"https:\/\/artificial-minds.org\/A-Salon-of-Witnesses\/how-attention-works-in-a-transformer.html","quote":"Shares in the 12 heads, when “Gate” come","fraction":0.16351877710002205,"inBack":false,"progress":0.5641528981951033,"savedAt":820165086.509419,"path":[19,0,3],"atEnd":false},"https:\/\/artificial-minds.org\/did-ai-write-this\/a-likely-story.html":{"url":"https:\/\/artificial-minds.org\/did-ai-write-this\/a-likely-story.html","atEnd":false,"pageHash":"8c4da8118ef5e4bdcfd41f141dcab01683b400fdb05b95a42d91071dd054597a","progress":0.33043775942487913,"path":[5,3,23,2],"fraction":0.1814814814814815,"anchorFraction":0.12040672800797046,"headingID":"clues","key":"8a8b2859","savedAt":820165010.476005,"quote":"Each passage from the quiz has an empty ","anchorID":"pangram-both","inBack":false}},"seen":["https:\/\/artificial-minds.org\/A-Salon-of-Witnesses\/how-attention-works-in-a-transformer.html","https:\/\/artificial-minds.org\/did-ai-write-this\/a-likely-story.html"]}
+group/Library/Application Support/ArtificialMinds/index/index-meta.json: 32 bytes
+    {"lastAttempt":820164952.520743}
+group/Library/Application Support/ArtificialMinds/store/files: 315 files, 56438535 bytes

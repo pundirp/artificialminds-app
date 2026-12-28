@@ -1,0 +1,22 @@
+installed: 1.0 (21), pages 98461688646c
+data/./.com.apple.mobile_container_manager.metadata.plist: 601 bytes
+data/Library/Saved Application State/org.artificial-minds.app.savedState/3E666975-4031-4F97-80FD-2285CD4A14DB/data.data: 2136 bytes
+data/Library/Saved Application State/org.artificial-minds.app.savedState/3E666975-4031-4F97-80FD-2285CD4A14DB/userInfo.data: 1302 bytes
+data/Library/Saved Application State/org.artificial-minds.app.savedState/KnownSceneSessions/data.data: 1246 bytes
+data/Library/WebKit/org.artificial-minds.app/ContentRuleLists/ContentRuleList-am-site-only: 922 bytes
+data/Library/WebKit/org.artificial-minds.app/ContentRuleLists/ContentRuleList-com.apple.WebPrivacy.DefaultContentRuleList: 4075 bytes
+data/Library/Preferences/org.artificial-minds.app.plist: 144 bytes
+    {'com.apple.WebPrivacy.DefaultContentRuleListVersion': 'qrsAAAGhoX68gMF3DI0=', 'textStep': 1.2}
+data/Library/SplashBoard/Snapshots/org.artificial-minds.app - {DEFAULT GROUP}/7C02FBE2-FC19-4F1D-AB73-82EF821BF562@2x.ktx: 1020 bytes
+data/Library/SplashBoard/Snapshots/org.artificial-minds.app - {DEFAULT GROUP}/99FF3DDC-6A7A-4B0C-B84E-745437BDA9EA@2x.ktx: 1020 bytes
+data/Library/Caches/com.apple.WebKit.GPU/functions.data: 360448 bytes
+data/Library/Caches/com.apple.WebKit.GPU/functions.list: 3180 bytes
+data/Library/Caches/com.apple.WebKit.GPU/libraries.data: 311296 bytes
+data/Library/Caches/com.apple.WebKit.GPU/libraries.list: 1164 bytes
+group/./.com.apple.mobile_container_manager.metadata.plist: 610 bytes
+group/Library/Application Support/ArtificialMinds/ledger.json: 68941 bytes
+group/Library/Application Support/ArtificialMinds/places.json: 1359 bytes
+    {"seen":["https:\/\/artificial-minds.org\/did-ai-write-this\/a-likely-story.html","https:\/\/artificial-minds.org\/lora-fine-tuning\/same-camera-new-lens.html"],"places":{"https:\/\/artificial-minds.org\/lora-fine-tuning\/same-camera-new-lens.html":{"atEnd":false,"headingID":"s1","savedAt":820165085.926661,"pageHash":"8511366c6482d15bbd31fe71dfa9d5aa7ee2ce95447cab01f850f37fef2aea47","progress":0.21540447504302926,"fraction":0.9284903518728718,"url":"https:\/\/artificial-minds.org\/lora-fine-tuning\/same-camera-new-lens.html","anchorFraction":0.6251732525841771,"key":"9d65bb51","path":[5,4,0,8],"inBack":false,"quote":"The three ways solve different problems.","anchorID":"s1-1"},"https:\/\/artificial-minds.org\/did-ai-write-this\/a-likely-story.html":{"quote":"The readers who did well in 2025 were as","fraction":0.4399744572158365,"url":"https:\/\/artificial-minds.org\/did-ai-write-this\/a-likely-story.html","key":"ad47eea0","progress":0.11082070047046524,"pageHash":"8c4da8118ef5e4bdcfd41f141dcab01683b400fdb05b95a42d91071dd054597a","atEnd":false,"inBack":false,"savedAt":820165016.408899,"path":[5,3,4]}},"read":{"https:\/\/artificial-minds.org\/lora-fine-tuning\/same-camera-new-lens.html":{"finished":false,"at":820165088.508126},"https:\/\/artificial-minds.org\/did-ai-write-this\/a-likely-story.html":{"finished":false,"at":820165016.0577}}}
+group/Library/Application Support/ArtificialMinds/index/index-meta.json: 32 bytes
+    {"lastAttempt":820164952.131728}
+group/Library/Application Support/ArtificialMinds/store/files: 315 files, 56438535 bytes
