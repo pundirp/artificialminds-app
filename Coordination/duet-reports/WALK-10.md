@@ -4,19 +4,19 @@
 
 | Job of brief 11 | State |
 |---|---|
-| 2. The build meant for App Review | Done. `fb0194c2` is ready: yes. |
+| 2. The build meant for App Review | Done. `fb0194c2` is ready: yes. So is the newer `203406d9`. |
 | 1. The file that lets the app follow the website | Done. The tool is written, and the rehearsal of launch day held in all cases but one. The one is an essay that is taken off while a reader has it open. The tool now works around it. |
 | 3. The reviewer who wants to say no | Done, with nine points below. None of them has to hold this build. |
 | 4. The app in other lives of a phone | Not begun. |
 | 5. The website on a phone | Not begun. |
 
-**What the next agent has to do first, if I stop here:** walk the newer build `203406d9`. It came to `main` this afternoon, and it is `fb0194c2` without the owner's number in the Amazon links and with new words in the review notes. The plans for all walks are in the branch `duet/walk11`, and the branch `duet/app-json` holds the tool.
+**What the next agent has to do first, if I stop here:** nothing waits on a repair. The plans for all walks are in the branch `duet/walk11`, and the branch `duet/app-json` holds the tool.
 
 I walked `fb0194c2` on 28 December 2026, on simulators. I made the build myself from that commit. The site's copy stood at `9a416fab`.
 
 ## Job 2. The build meant for App Review
 
-fb0194c2 is ready for App Review: yes.
+fb0194c2 is ready for App Review: yes. The newer build `203406d9` is ready too.
 
 Both faults of WALK-9 are gone, all eleven steps hold, and nothing is lost when this build goes over the old one. I found three small things that can wait. None of them shows in the eleven steps.
 
@@ -114,12 +114,12 @@ It came to `main` in the afternoon. It is `fb0194c2` with one change: the links 
 
 | What | On | Result |
 |---|---|---|
-| Steps 1 to 9 of the review notes | iPhone 17 Pro, iPad Pro | all hold, as in `fb0194c2` |
+| The eleven steps of the review notes | iPhone 17 Pro, iPad Pro | all hold, as in `fb0194c2`. The new words of steps 3 and 11 fit what I saw. |
 | A turn right after a swipe | iPhone SE, iPad mini | Home still offers the essay, 10 of 10 |
 | An essay read to its end | iPhone SE, iPad mini | Home offers the next essay, 6 of 6 |
-| Steps 10 and 11, and a book of the Canon | iPhone 17 Pro, iPad Pro | the walk is queued |
+| "The AI-Future Canon" | iPhone 17 Pro, iPad Pro | [A book](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52360306140/round-1/pro/003-cn-book.jpg) opens with its button, and [the foot of the page](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52360306140/round-1/pro/004-cn2-foot.jpg) has no line about earning. I did not follow a link to Amazon. |
 
-I found nothing that `fb0194c2` does better.
+`203406d9` is as ready for App Review as `fb0194c2`, and its notes fit the app. If it becomes the build, I would send that one.
 
 ## Job 1. The file that lets the app follow the website
 
