@@ -85,6 +85,9 @@ plant('page-takes-the-room-under-the-bar', 'layout-widths', "The site's white pa
 plant('drawing-fills-the-ipad', 'layout-widths', 'At Extra large on an iPad a drawing takes the whole width, its letters twice as large as the caption',
       ('Contract/reader.css', 'html[data-am-large] figure svg.ff { max-inline-size: min(100%, calc(var(--ff-w) * 1rem)); }', ''),
       says='larger than its caption')
+plant('a-book-pays-the-owner', 'layout-widths', "A book of the Canon opens the shop with the owner's number, which Amazon does not allow in an app it has not accepted",
+      ('Contract/reader.js', 'try { plainShop(); } catch (e) {}', ''),
+      says="the owner's number at Amazon")
 plant('progress-runs-backwards', 'unit-logic', 'Continue reading counts what is left as what is read',
       ('AMCore/Sources/AMCore/Place/ReadingPlace.swift', 'min(1, max(0, progress))', 'min(1, max(0, 1 - progress))'),
       says='failed', needs='swift')

@@ -33,6 +33,38 @@ const EDGES = () => {
   }
   return out;
 };
+// No link of a page leaves the app with the owner's number at Amazon, and the sentence about earning by it is not there. Looked at on
+// the page as it is, on links that come or change while it is open (the list the unit tests of LinkRouter read too), and in every book of the
+// Canon. [what is wrong, its words] for each fault. The address itself is never printed: the log is public.
+const SHOPS = async (list) => {
+  const out = [], tick = () => new Promise((f) => setTimeout(f, 0));
+  const named = (a) => { const u = new URL(a.href, document.baseURI); return /(^|\.)(amazon|amzn)\./.test(u.hostname) && (/ref=/.test(u.pathname) || [...u.searchParams.keys()].some((k) => /^(tag|ref_?|link.*|asc.*|creative.*|camp)$/i.test(k))); };
+  const look = (where) => document.querySelectorAll('a[href]').forEach((a) => { if (named(a)) out.push([where, a.textContent.trim()]); });
+  look('a link of the page');
+  for (const e of document.querySelectorAll('p, li, footer')) {
+    if (/amazon associate|qualifying purchases/i.test(e.textContent)) out.push(['the sentence about earning', 'Amazon Associate']);
+  }
+  const box = document.body.appendChild(document.createElement('div')), old = box.appendChild(document.createElement('a'));
+  for (const [i, [from, to]] of list.entries()) {
+    box.insertAdjacentHTML('beforeend', `<p><a>${i}</a></p>`);
+    const late = box.lastChild.firstChild;
+    late.remove(); late.href = from; box.lastChild.append(late); old.href = from;
+    await tick();
+    for (const [a, how] of [[late, 'that came late'], [old, 'with a new address']]) if (a.getAttribute('href') !== to) out.push(['a link ' + how, 'row ' + (i + 1) + ' of shop-links.json']);
+  }
+  box.remove();
+  const books = location.pathname.includes('ai-future-canon') ? [...document.querySelectorAll('.card[data-id]')] : [];
+  let plain = 0;
+  for (const b of books) {
+    b.click();
+    await tick();
+    const buy = document.getElementById('modalBuy');
+    if (/^https:\/\/www\.amazon\.com\/(dp\/[0-9X]{10}|s\?k=[^&]+)$/.test(buy.href)) plain++; else out.push(['a book of the Canon', b.querySelector('.book-title')?.textContent || b.dataset.id]);
+    document.getElementById('modalClose').click();
+    for (let i = 0; i < 100 && document.querySelector('#modal.open'); i++) await new Promise((f) => setTimeout(f, 20));
+  }
+  return { faults: out, books: books.length, plain };
+};
 const percent = (f) => Math.round(f * 100) + '%';
 
 export async function layout(check, windows, { root, out, only }) {
@@ -46,7 +78,8 @@ export async function layout(check, windows, { root, out, only }) {
   const weight = (p) => fs.statSync(path.join(root, s.files[p.url])).size;
   const jobs = [...pages].sort((a, b) => weight(b) - weight(a)).flatMap((page) => windows.map((window) => ({ page, window })));
   const planned = jobs.reduce((n, j) => n + sizes(j.window).length, 0), faults = [], seconds = {};
-  let measured = 0, texts = 0, opened = 0;
+  let measured = 0, texts = 0, opened = 0, books = 0;
+  const shops = JSON.parse(fs.readFileSync(path.join(root, 'AMCore/Tests/AMCoreTests/Fixtures/shop-links.json'), 'utf8')).links;
   const known = JSON.parse(fs.readFileSync(path.join(HERE, '../known-faults.json'), 'utf8')).filter((k) => k.check === check);
   fs.mkdirSync(out, { recursive: true });
   const shot = new Set();
@@ -162,6 +195,12 @@ export async function layout(check, windows, { root, out, only }) {
           await look(o, page, window, factor, base);
           await parts(o, page, window, factor, bases);
         }
+        if (window === windows[0]) {
+          const r = await o.page.evaluate(SHOPS, shops);
+          books += r.plain;
+          if (page.at.includes('ai-future-canon') && !r.books) r.faults.push(['the Canon', 'no book was found on it']);
+          for (const [where, words] of r.faults) faults.push({ page: page.id, window: window.name, width: window.width, factor: 1, kind: 'SHOP', where, words, by: 0 });
+        }
       } catch (e) {
         faults.push({ page: page.id, window: window.name, width: window.width, factor, kind: 'FAILED', where: 'the page', words: String(e.message).split('\n')[0].slice(0, 300), by: 0 });
       } finally { if (o) await o.close(); }
@@ -205,7 +244,7 @@ export async function layout(check, windows, { root, out, only }) {
   fs.writeFileSync(path.join(out, check + '.json'), JSON.stringify({ check, planned, measured, texts, seconds, faults }, null, 1));
   return {
     ok: !lines.some((l) => l.startsWith('FAULT')), lines,
-    summary: `${pages.length} pages${only ? ' (a part, chosen by hand)' : ''}, ${windows.length} windows (${windows.map((w) => w.width).join(', ')}), text ${offered.map(percent).join(', ')}: ${measured} of ${planned} measured, ${opened} parts of the appendix opened, ${texts} pieces of text, ${groups.size} places with a fault, ${old.size} known, ${Math.round((Date.now() - started) / 1000)} s with ${workers} at a time`,
+    summary: `${pages.length} pages${only ? ' (a part, chosen by hand)' : ''}, ${windows.length} windows (${windows.map((w) => w.width).join(', ')}), text ${offered.map(percent).join(', ')}: ${measured} of ${planned} measured, ${opened} parts of the appendix opened, ${texts} pieces of text, ${groups.size} places with a fault, ${old.size} known, ${books} books with a plain link, ${Math.round((Date.now() - started) / 1000)} s with ${workers} at a time`,
   };
 }
 
@@ -226,6 +265,7 @@ const SAYS = {
   MISSING: () => 'a file the page asks for is not in the bundle',
   SCRIPT: () => 'a script stopped with an error',
   UNSTEADY: (g) => `under Reduce Motion a new height is held back by ${g.by} points, so the layout comes to rest by chance`,
+  SHOP: () => "the owner's number at Amazon, or the sentence about earning by it, is in the app",
   RESTLESS: () => 'the layout never came to rest',
   FAILED: () => 'could not be measured',
 };

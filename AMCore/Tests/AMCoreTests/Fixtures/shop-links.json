@@ -1,0 +1,15 @@
+{ "about": "Addresses as a page may write them, and as they leave the app: [written, leaves]. The tag is made up. LinkRouterTests and Tests/pages/lib/layout.mjs both read this list, for the app's two places that make an address plain.",
+  "links": [
+    ["https://www.amazon.com/dp/0000000000?tag=madeup-20", "https://www.amazon.com/dp/0000000000"],
+    ["https://www.amazon.com/s?k=Two%20Words%20%26%20More&tag=madeup-20", "https://www.amazon.com/s?k=Two%20Words%20%26%20More"],
+    ["https://www.amazon.com/s?tag=madeup-20&k=two+words&i=stripbooks", "https://www.amazon.com/s?k=two+words&i=stripbooks"],
+    ["https://amazon.co.uk/dp/0000000000/ref=as_li_tl?ie=UTF8&camp=1&creative=2&creativeASIN=0000000000&linkCode=as2&%74ag=madeup-21&linkId=abc#reviews", "https://amazon.co.uk/dp/0000000000?ie=UTF8#reviews"],
+    ["http://smile.amazon.de/gp/product/0000000000/ref=nosim/?TAG=madeup-21&ascsubtag=x&asc_source=y&ref_=z&th=1", "http://smile.amazon.de/gp/product/0000000000/?th=1"],
+    ["https://amzn.com/0000000000?tag=madeup-20", "https://amzn.com/0000000000"],
+    ["https://www.amazon.com/dp/0000000000", "https://www.amazon.com/dp/0000000000"],
+    ["https://www.amazon.com/s?k=tag&page=2", "https://www.amazon.com/s?k=tag&page=2"],
+    ["https://aws.amazon.com/blogs/?tag=storage&ref=menu", "https://aws.amazon.com/blogs/?tag=storage&ref=menu"],
+    ["https://notamazon.com/dp/1?tag=madeup-20", "https://notamazon.com/dp/1?tag=madeup-20"],
+    ["https://amazon.com.example.org/dp/1?tag=madeup-20", "https://amazon.com.example.org/dp/1?tag=madeup-20"],
+    ["https://example.org/a?tag=news&ref=home&link=https://www.amazon.com/", "https://example.org/a?tag=news&ref=home&link=https://www.amazon.com/"]
+  ] }

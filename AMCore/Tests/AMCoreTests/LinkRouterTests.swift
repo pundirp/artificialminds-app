@@ -39,6 +39,15 @@ final class LinkRouterTests: XCTestCase {
         XCTAssertEqual(router.route(u("amsite://evil.example/x")), .ignore)
     }
 
+    /// An address of Amazon leaves the app without the part that names an affiliate and opens the same page; every other address leaves
+    /// as it is written. The page tests hold the links on a page against the same list.
+    func testAnAddressOfAmazonLeavesWithoutTheAffiliate() throws {
+        struct List: Decodable { var links: [[String]] }
+        let rows = try JSONDecoder().decode(List.self, from: Fixture.data("shop-links.json")).links
+        XCTAssertGreaterThanOrEqual(rows.count, 12)
+        for row in rows { XCTAssertEqual(router.route(u(row[0])), .outside(u(row[1])), row[0]) }
+    }
+
     func testWithdrawnAndHeld() throws {
         let i = try IndexDecoder.decode(Fixture.appJSON { top in
             Fixture.piece(&top, "3") { $0["status"] = "withdrawn" }

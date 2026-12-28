@@ -432,8 +432,15 @@ final class ReadingTests: FingerCase {
 
     /// A book of the Canon opens over the shelf with the reader's bar there, also when it was away, and a swipe back returns to the shelf
     /// where it stood. The table of rankings that nobody opened is closed when the reader comes back to the Canon.
+    /// The book's way to the shop is the shop's plain address, by the page's own word, and the page has no sentence about earning by it.
+    /// The word is "plain" or "not plain": the address stands in no log, and nothing here opens it.
     func testABookOpensOverTheShelfAndBackReturns() {
-        launch()
+        launch(environment: ["AM_PROBE": """
+            (function () {
+              var a = document.querySelector('#modal.open #modalBuy');
+              return a ? JSON.stringify({ shop: /^https:\\/\\/www\\.amazon\\.com\\/dp\\/[0-9X]{10}$/.test(a.href) ? 'plain' : 'not plain' }) : '';
+            })()
+            """])
         openEssay(.canon)
         closeTheColumn()
         let card = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Open details for Exhalation'")).firstMatch
@@ -445,6 +452,8 @@ final class ReadingTests: FingerCase {
         let buy = app.webViews.links.matching(NSPredicate(format: "label CONTAINS 'Find on Amazon'")).firstMatch
         appears(buy, "the book, with its way to a shop")
         barStands(true, "over the book")
+        let told = app.staticTexts.matching(NSPredicate(format: "identifier == 'reader-trace-tail' AND label CONTAINS %@", "\"shop\":\"plain\"")).firstMatch
+        appears(told, "the page's word that the way to the shop is the book's plain address", within: 5)
         goBack()
         goes(buy, "the book, after a swipe back")
         XCTAssertTrue(app.readerLogo.exists, "the Canon is still open")
@@ -458,6 +467,9 @@ final class ReadingTests: FingerCase {
         openEssay(.canon)
         let cell = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == 'Fiction top 10'")).firstMatch
         XCTAssertFalse(cell.exists, "the table of rankings is closed, as nobody opened it")
+        let words = { (part: String) in self.app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", part)).firstMatch }
+        XCTAssertTrue(words("Book links go to Amazon").exists, "the page says where its book links go")
+        XCTAssertFalse(words("Amazon Associate").exists, "the page has no sentence about earning by them")
     }
 
     /// The cover shown while a page loads is that page's own top: its drawings and its title stand in the same places. An iPad is also
