@@ -15,8 +15,8 @@ struct BarLogo: View {
     @Environment(\.isHomeTab) private var isHomeTab
 
     var body: some View {
-        Button { LogoTap.shared.tapped(model); model.goHome() } label: {
-            LogoInk(home: isHomeTab)
+        Button { LogoTap.shared.tapped(); model.goHome() } label: {
+            LogoInk()
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { if isHomeTab { Opening.shared.place(logo: $0) } }
                 .frame(maxWidth: height * 2203 / 276, maxHeight: height, alignment: .leading)
                 .frame(width: ownWidth ? height * 2203 / 276 : nil)

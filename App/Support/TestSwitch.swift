@@ -43,8 +43,6 @@ enum TestSwitch {
     static let cutFor: Double = value("-uiTestingCutFor") ?? 3600
     /// `-uiTestingOpeningAt 1316`: the app's opening stands still at that millisecond, for 20 s at most (Opening).
     static let openingAt: Double? = value("-uiTestingOpeningAt")
-    /// `-uiTestingJuggleAt 300`: the juggle of the name in Home's bar stands still at that millisecond for 15 s, then goes on (LogoTap).
-    static let juggleAt: Double? = value("-uiTestingJuggleAt")
     /// fix/f18-address: `-uiTestingReopenPause 6`: the kept screen comes back 6 s after the tabs are ready (0.35 s
     /// otherwise), so a test can hand the app an address inside that pause.
     static let reopenPause: Double? = value("-uiTestingReopenPause")
@@ -128,7 +126,6 @@ enum TestSwitch {
     static let cutAt: Double? = nil
     static let cutFor: Double = 0
     static let openingAt: Double? = nil
-    static let juggleAt: Double? = nil
     static let reopenPause: Double? = nil
     static let lateAddress: URL? = nil
     static let siteAt: UInt16? = nil

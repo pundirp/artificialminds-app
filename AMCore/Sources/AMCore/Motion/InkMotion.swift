@@ -96,6 +96,26 @@ extension InkMotion {
     }
 }
 
+/// The dots of the i's in the app's drawn name hop one after the other, as the website's (its `am-dot-hop`). The drawing is 2203
+/// by 276 and has three i's with a dot: the second i of "Artificial" is joined to its f and has none.
+public enum LogoHop {
+    public static let milliseconds = 460
+    /// Where the letters of the three i's start. Each dot reaches from 15 to 61 beside that and from 30.5 to 75.5 down.
+    public static let letters: [Double] = [509, 943, 1626]
+
+    /// How high a dot stands over its place at `t`, from 0 to 1 of the whole.
+    public static func height(of dot: Int, at t: Double) -> Double {
+        let own = (t * Double(milliseconds) - 60 * Double(dot)) / 340
+        switch own {
+        case ..<0, 1...: return 0
+        case ..<0.38: return 64 * Ease.out(own / 0.38)
+        case ..<0.76: return 64 * (1 - Ease.inOut((own - 0.38) / 0.38))
+        case ..<0.87: return 8 * Ease.curve(0, 0, 0.58, 1, (own - 0.76) / 0.11)
+        default: return 8 * (1 - Ease.curve(0.42, 0, 1, 1, (own - 0.87) / 0.13))
+        }
+    }
+}
+
 /// How a motion runs from 0 to 1 and back.
 public enum Ease {
     /// 0 up to `a`, 1 from `b` on, and smooth between them.
