@@ -81,6 +81,18 @@ Each step ran on a fresh install.
 
 **The new words are not in the file.** `Submission/REVIEW-NOTES.md` on `main` at `fb0194c2` still has the old ones in both steps, and I did not find the new ones on another branch. Somebody has to put them in before the notes are pasted.
 
+### The opening and the end mark
+
+Neither looks odd. I filmed both on iPhone 17 Pro, iPhone SE, iPhone 17 Pro Max and iPad Pro 13, and I stopped the opening at sixteen moments to look at the letters. iPad mini and the Duo are still to come.
+
+- **The opening.** Each i becomes a little shorter as its dot lands, and it stands at its full height before the name moves. No letter jumps and none is cut. It is the same with the device on its side. [iPhone 17 Pro at sixteen moments](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/opening-iphone.jpg), [iPad Pro 13](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/opening-ipad.jpg). The iPad was slower than my camera at 1440, 1480 and 1620, so these three pictures show an earlier moment.
+- **A turn during the opening.** The drop goes on falling in the middle of the turned screen, and Home comes in its place.
+- **Leaving the app during the opening,** at four moments: the reader comes back to Home, at once and complete.
+- **The end mark.** One ball falls, splits into three, and the three are pressed into the red square in one squeeze. The square then stands right after the last word. A tap plays it again. [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/end-mark.jpg).
+- **A turn or a leave in the middle of the end mark:** afterwards the plain red square stands after the last word. [Left and back](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/end-mark-left.jpg), [turned](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52327040927/round-2/pro/009-mtruck-turned.jpg).
+
+**One small thing, and it can wait.** I turned iPhone 17 Pro in the first moments of a cold start, while the app was still loading. For about a quarter of a second half of Home showed beside the falling drop. [The film, picture by picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/opening-early-turn.jpg). On iPhone SE and iPhone 17 Pro Max that half was black for as long. Four simulators were working on one Mac then, so a real iPhone should show less of it.
+
 ### The new build over the old one
 
 I installed the build of `892a6d76` and read two essays halfway. I chose a larger text and kept the gallery offline. Then I installed `fb0194c2` over it on iPhone 17 Pro, iPhone SE, iPad mini and iPad Pro 13. Nothing was lost.
