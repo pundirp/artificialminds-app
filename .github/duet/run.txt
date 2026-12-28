@@ -1,8 +1,8 @@
-Search into a part, and A Likely Story's question
+A reader deep in an essay turns the device
 app: main 892a6d76
-devices: pro mini
+devices: pro mini ipad
 commit: 892a6d7675d6b65ea78d4da41c1913d310b5f1b8
 site: ec7846cca2df345a6594d896f626ca6d59974f7b
 wait: 5
 where: mac
-try: 024417
+try: 024830
