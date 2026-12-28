@@ -207,54 +207,118 @@ struct LensIcon: View {
     }
 }
 
-/// The last tap on the drawn name. Every bar has a name of its own, and a tap leads from one bar to Home's, so the dots hop
-/// in the bar that is left and in the bar that comes.
+/// The juggle of the drawn name (LogoJuggle) after a tap on the logo of any bar. The tap goes Home and waits for nothing. Once Home stands, with
+/// nothing over it, the name in its bar plays once. This has the one clock, and says at which moment the name is.
 @Observable @MainActor
 final class LogoTap {
     static let shared = LogoTap()
-    private(set) var count = 0
-    @ObservationIgnored private var at: CFTimeInterval = 0
-    func tapped() { at = CACurrentMediaTime(); count += 1 }
-    /// A bar that was hidden hears of a tap when it next shows, which may be much later: it stays still then.
-    var isNew: Bool { CACurrentMediaTime() - at < 0.6 }
+    /// The juggle's own time in milliseconds, nil at rest.
+    private(set) var ms: Double?
+    @ObservationIgnored private let clock = InkClock()
+    /// A tap that waits for Home, or whose juggle plays: another one changes nothing.
+    @ObservationIgnored private var under = false
+
+    private init() {
+        NotificationCenter.default.addObserver(forName: UIApplication.willResignActiveNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.rest() }
+        }
+    }
+
+    func tapped(_ model: AppModel) {
+        guard !InkPlay.still, !under else { return }
+        under = true
+        let covering = Self.over.map(ObjectIdentifier.init)
+        var told = 0.0, passed = 0.0, held = 0.0
+        clock.run(3600) { [weak self, weak model] t in
+            guard let self, let model else { return }
+            let step = t * 3_600_000 - told
+            told += step
+            let over = Self.over.map(ObjectIdentifier.init), home = model.tab == .home
+            guard ms != nil else {
+                // What stood over Home goes first. The reader went elsewhere, or it takes too long: then nothing plays.
+                if !home || (over != nil && over != covering) || told > 3000 { rest() }
+                else if over == nil, !Opening.shared.plays { ms = 0; InkPlay.note("logo", Int(LogoJuggle.milliseconds)) }
+                return
+            }
+            // A busy app draws less of it in a second, and skips nothing.
+            passed += min(step, 50)
+            if let at = TestSwitch.juggleAt, passed > at, held < 10_000 { held += step; passed = at }
+            guard home, over == nil, passed < LogoJuggle.milliseconds else { return rest() }
+            ms = passed
+            InkPlay.drawn += 1
+        }
+    }
+
+    private func rest() {
+        clock.stop()
+        under = false
+        if ms != nil { ms = nil }
+    }
+
+    /// The screen or sheet over the tabs, also while it goes.
+    private static var over: UIViewController? {
+        let windows = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows)
+        return (windows.first { $0.isKeyWindow } ?? windows.first)?.rootViewController?.presentedViewController
+    }
 }
 
-/// The app's drawn name in the bars. On a tap the dots of its i's hop one after the other.
+/// The app's drawn name in the bars. After a tap the name in Home's bar juggles the dots of its i's.
 struct LogoInk: View {
-    @State private var run: InkRun?
+    /// This is the name in Home's bar, the only one that moves.
+    var home = false
 
     var body: some View {
+        let ms = home ? LogoTap.shared.ms : nil
         Self.drawing
-            .mask { if run == nil { Rectangle() } else { Dots(heights: nil).fill(style: FillStyle(eoFill: true)) } }
+            .mask { if ms == nil { Rectangle() } else { Rest().fill(style: FillStyle(eoFill: true)) } }
             .overlay {
-                if let run {
-                    TimelineView(.animation) { now in
-                        let t = run.part(now.date)
-                        let _ = InkPlay.drawn += 1
-                        Dots(heights: LogoHop.letters.indices.map { LogoHop.height(of: $0, at: t) }).fill()
+                if let ms {
+                    ZStack {
+                        ForEach(LogoOpening.dots.indices, id: \.self) { i in Stem(i: i).modifier(Lean(i: i, stem: LogoJuggle.stem(i, at: ms))) }
+                        Juggled(ms: ms).fill()
                     }
                 }
             }
             .transaction { $0.animation = nil }
-            .onChange(of: LogoTap.shared.count) {
-                guard !InkPlay.still, LogoTap.shared.isNew else { return }
-                let now = InkRun("logo", LogoHop.milliseconds)
-                run = now
-                now.atItsEnd { if run === now { run = nil } }
+    }
+
+    /// An i on its foot, as it throws and catches.
+    private struct Lean: GeometryEffect {
+        var i: Int
+        var stem: LogoJuggle.Stem
+        func effectValue(size: CGSize) -> ProjectionTransform {
+            let k = size.width / 2203, x = LogoOpening.dots[i] * k, foot = LogoOpening.foot * k
+            return ProjectionTransform(CGAffineTransform(a: stem.wide, b: 0, c: stem.lean, d: stem.tall,
+                                                         tx: x - stem.wide * x - stem.lean * foot, ty: foot - stem.tall * foot))
+        }
+    }
+
+    /// The three dots in the air. They rise over the name by three quarters of its height, which the bar of 48 points has room for at the
+    /// usual text size. A larger name has less room over it, and its throws are as much lower, so no dot comes under the clock.
+    private struct Juggled: Shape {
+        var ms: Double
+        func path(in r: CGRect) -> Path {
+            let k = r.width / 2203, room = max(0, (48 - r.height) / 2 - 1) / k
+            return Path { p in
+                for d in LogoJuggle.dots(at: ms, lift: min(1, (room + 17) / 229)) {
+                    LogoInk.dot(in: &p, wide: d.wide, tall: d.tall) { CGPoint(x: r.minX + (d.x + $0) * k, y: r.minY + (d.y + $1) * k) }
+                }
             }
+        }
     }
 
     private static var drawing: some View { Image("am-logo").renderingMode(.template).resizable().aspectRatio(contentMode: .fit) }
 
-    /// The name without the three i's that have a dot of their own. The app's opening draws the dots itself, and the i's one by one.
+    /// The name without the three i's that have a dot of their own. The app's opening draws the dots itself, and the i's one by one, as the
+    /// juggle does.
     struct Letters: View {
-        var body: some View { LogoInk.drawing.mask { Dots(heights: nil, stems: true).fill(style: FillStyle(eoFill: true)) } }
+        var body: some View { LogoInk.drawing.mask { Rest().fill(style: FillStyle(eoFill: true)) } }
     }
 
     /// One of those i's, without its dot, in its place in the name: the same drawing, so at rest nothing shows that it stands alone.
     struct Stem: View {
         var i: Int
-        var body: some View { LogoInk.drawing.mask { Room(x: LogoHop.letters[i]) } }
+        var body: some View { LogoInk.drawing.mask { Room(x: LogoOpening.letters[i]) } }
 
         private struct Room: Shape {
             var x: Double
@@ -276,23 +340,15 @@ struct LogoInk: View {
         p.addCurve(to: at(-x, 0), control1: at(x, y), control2: at(-x, y))
     }
 
-    /// The dots at their heights, as the drawing has them, or, with none given, everything but the dots' places. `stems`: and but the
-    /// i's under them.
-    private struct Dots: Shape {
-        var heights: [Double]?
-        var stems = false
+    /// Everything but those i's and their dots.
+    private struct Rest: Shape {
         func path(in r: CGRect) -> Path {
             let k = r.width / 2203
-            func at(_ x: Double, _ y: Double) -> CGPoint { CGPoint(x: r.minX + x * k, y: r.minY + y * k) }
             return Path { p in
-                if heights == nil { p.addRect(r) }
-                for (i, x) in LogoHop.letters.enumerated() {
-                    guard let heights else {
-                        p.addRect(CGRect(x: r.minX + (x + 11) * k, y: r.minY + 26 * k, width: 54 * k, height: 54 * k))
-                        if stems { p.addRect(LogoInk.stem(x, in: r)) }
-                        continue
-                    }
-                    LogoInk.dot(in: &p) { at(x + 38 + $0, 53 - heights[i] + $1) }
+                p.addRect(r)
+                for x in LogoOpening.letters {
+                    p.addRect(CGRect(x: r.minX + (x + 11) * k, y: r.minY + 26 * k, width: 54 * k, height: 54 * k))
+                    p.addRect(LogoInk.stem(x, in: r))
                 }
             }
         }
