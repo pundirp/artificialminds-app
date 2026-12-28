@@ -133,8 +133,7 @@ A tap on the logo goes Home at once from every kind of screen, and [the three do
 | What I tried | What the app did |
 |---|---|
 | Seven quick taps on Home, on iPhone 17 Pro, iPhone SE and iPad Pro | A tap in the middle of a juggle starts nothing new. The next tap after its end starts the next one. |
-| A tap on a card in the middle | The card opens, and the juggle goes on to its end. |
-| Another tab, or Menu, in the middle | The new screen comes, and the name is whole when Home comes back. |
+| A card, another tab or Menu right after the tap | They open, and the name is whole on the way back. My finger came just after the juggle's end, so I am walking this once more with the dots held in the air. |
 | The app left in the middle | [The name is whole](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52373789596/round-1/pro/026-jaway-after.jpg) on the way back. |
 | A swipe back from an essay | Nothing moves. |
 | Reduce Motion, on iPhone SE | Home comes and [nothing juggles](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52373789596/round-1/se/031-jstill-after.jpg). |
