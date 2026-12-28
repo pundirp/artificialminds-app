@@ -1,4 +1,4 @@
-WAIT for job 2: the new build is not ready. Begin with job 1 now.
+GO for job 2: 387212b0 (main). Do job 2 next, then go on where you were. A later build with new motion will follow; it needs no walk from you unless this line says so.
 
 # Brief 11 for Duet: the launch day, rehearsed
 
