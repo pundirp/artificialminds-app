@@ -81,6 +81,17 @@ Each step ran on a fresh install.
 
 **The new words are not in the file.** `Submission/REVIEW-NOTES.md` on `main` at `fb0194c2` still has the old ones in both steps, and I did not find the new ones on another branch. Somebody has to put them in before the notes are pasted.
 
+### The new build over the old one
+
+I installed the build of `892a6d76` and read two essays halfway. I chose a larger text and kept the gallery offline. Then I installed `fb0194c2` over it on iPhone 17 Pro, iPhone SE, iPad mini and iPad Pro 13. Nothing was lost.
+
+- **The place.** Both essays opened at the line where I had left them. An essay that was open when I quit the old build was open at its line at the first start of the new one.
+- **The text size** stood where I had put it.
+- **The gallery.** All pictures opened with no connection, and the switch in Settings was still on.
+- **Home** offered the same essay as before.
+
+[iPhone 17 Pro: the old build, the new one at its first start, Home, Settings, a kept picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/update-kept.jpg), [iPhone SE: the place](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52324245736/round-2/se/013-b-place.jpg), [iPad mini: the place](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52324245736/round-2/mini/013-b-place.jpg), [iPad Pro 13: a kept picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52324245736/round-2/ipad/029-c-next-4.jpg).
+
 ## Job 1. The file that lets the app follow the website
 
 The tool is on the branch `duet/app-json` in `tools/app-json/`, with a README of one page. It is not in the publish script, and no `app.json` is on the live site.
