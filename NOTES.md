@@ -1159,8 +1159,9 @@ Later that day the site published thirteen pages once more (site commit 79bde42)
 And three pages once more the same evening (site commit ec7846c), in the same order, with no other file changed: Where the Light Begins (the
 marker's first key), Human or Machine? (the bar after a reveal with no answers) and A Likely Story (the chosen answers and the result, for VoiceOver).
 
-## Astra's ten movements, 28 December 2026 (the app has two of them)
+## Astra's ten movements, 28 December 2026 (the app has three of them)
 
+- Number 02, the juggle after a tap on the logo: see "The logo juggles its dots" below.
 - Number 03, the opening: each of the three i's gives way under its dot, at 1273, 1356.6 and 1297.7 ms, less at the second landing, and stands
   still before the name moves at 2010. `LogoOpening.give` has the numbers, from Astra's 03-opening.js, which the vectors come from now. The letters are still the
   app's own drawing: `LogoInk.Letters` leaves the three i's out and `LogoInk.Stem` shows one of them, so at rest nothing is other than before.
@@ -1229,5 +1230,6 @@ The owner: when you press the icon, nothing happens. Astra's ink stamp answers t
 - The name is a picture with no lines to thicken. While it is pressed two more of it lie under it, each moved by half the ink. At rest there is one, drawn as before.
 - The frame that a finger can reach is outside the press and never moves.
 - Reduce Motion: .55 of its strength while it is pressed, and no motion.
-- The juggle runs inside it: `LogoTap` and `Press` know nothing of each other.
+- The juggle runs inside it: `LogoTap` and `Press` know nothing of each other. A press in the middle of a juggle showed a faint grey edge round the
+  places of the printed dots, as `LogoInk.Rest` cut them out with less than a pixel to spare. The cut is wider now and leaves about a pixel or more on each side.
 - The bundled pages are those of the finished website of that afternoon, before its publish. Nineteen pages changed, by the header's script alone.

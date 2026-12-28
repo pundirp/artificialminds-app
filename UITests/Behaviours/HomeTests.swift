@@ -355,6 +355,7 @@ final class HomeTests: FingerCase {
 
         tap(logo, "the logo on Home")
         dotsFly(over: at.air, "on Home itself")
+        thePrintedDotsLeaveNoTrace(at)
         turn(.landscapeLeft)
         turn(.portrait)
         leaveAndReturn()
@@ -366,5 +367,26 @@ final class HomeTests: FingerCase {
         sleep(2)
         isAtRest("after a swipe back")
         XCTAssertEqual(juggles, 2, "a swipe back moves nothing")
+    }
+
+    /// While the dots fly, paper stands where the drawing has them, to the last pixel: before a finger rests on the name, while it is
+    /// pressed, and when the finger has slid off. A pressed name stands lower and is smaller (InkStamp), which its first letter tells.
+    private func thePrintedDotsLeaveNoTrace(_ at: (all: CGRect, air: CGRect, letter: CGRect), line: UInt = #line) {
+        let a = at.letter, k: CGFloat = (at.all.width - 4) / 2203, middle = CGPoint(x: a.minX + 1101.5 * k, y: a.midY)
+        func trace(_ shot: UIImage, pressed: Bool) -> Int {
+            let unit: CGFloat = pressed ? k * 0.967 : k, line: CGFloat = pressed ? middle.y + a.height * 0.1 : middle.y
+            return [CGFloat(547), 981, 1664].map { (x: CGFloat) -> Int in
+                let left: CGFloat = middle.x + (x - 1101.5 - 32) * unit
+                return darkest(CGRect(x: left, y: line - 118 * unit, width: 64 * unit, height: 56 * unit), in: shot)
+            }.min() ?? 0
+        }
+        let first = XCUIScreen.main.screenshot().image
+        let film = watching { drag(readable.height * 0.4, from: middle, rest: 2) }
+        let held = film.filter { darkest(CGRect(x: a.minX, y: a.minY, width: a.width, height: a.height * 0.1), in: $0) > 240 }
+        let seen = [trace(first, pressed: false)] + held.map { trace($0, pressed: true) } + [trace(XCUIScreen.main.screenshot().image, pressed: false)]
+        say("the darkest pixel where the printed dots lie, before, pressed and after: \(seen)")
+        XCTAssertGreaterThan(held.count, 2, "the press is on film", line: line)
+        XCTAssertGreaterThan(seen.min() ?? 0, 250, "no trace of the printed dots while they fly", line: line)
+        dotsFly(over: at.air, "and they still fly then", line: line)
     }
 }
