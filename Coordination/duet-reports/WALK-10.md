@@ -59,6 +59,28 @@ I read essays to their end in five ways and then went Home. Home offered the nex
 
 **One small thing, and it can wait.** I looked at "Sources" from Contents and jumped back to a chapter, so "Sources" stayed open under the essay. Then I threw the page to its foot with 45 fast swipes and never rested at the essay's end. This essay did not count as read, on all four devices. Home went on offering it, at the chapter. A reader who stops at the red square is counted, and with the parts closed the same fast swipes count too. [iPad mini: Home afterwards](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52316340914/round-1/mini/048-e4-home.jpg), [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52318980825/round-2/pro/019-e4-home.jpg).
 
+### The eleven steps of the review notes
+
+Each step ran on a fresh install.
+
+| Step | iPhone 17 Pro | iPad Pro 13 | The words |
+|---|---|---|---|
+| 1. Offline | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52321138555/round-1/pro/004-r1-essay-open.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52321138555/round-1/ipad/004-r1-essay-open.jpg) | fit |
+| 2. Home | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52321138555/round-1/pro/012-r2-band.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52321138555/round-1/ipad/012-r2-band.jpg) | fit |
+| 3. Reader | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52321138555/round-1/pro/022-r3-contents.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52321138555/round-1/ipad/022-r3-contents.jpg) | see below |
+| 4. Share | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52321138555/round-2/pro/005-r4-share.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52321138555/round-2/ipad/005-r4-share.jpg) | fit |
+| 5. Menu | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52321138555/round-2/pro/013-r5-menu.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52321138555/round-2/ipad/013-r5-menu.jpg) | fit |
+| 6. Settings | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52321138555/round-2/pro/024-r6-settings.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52321138555/round-2/ipad/023-r6-settings.jpg) | fit |
+| 7. Search | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52321138555/round-3/pro/003-r7-typed.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52321138555/round-3/ipad/003-r7-typed.jpg) | fit |
+| 8. Gallery | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52321138555/round-3/pro/010-r8-note.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52321138555/round-3/ipad/010-r8-note.jpg) | fit |
+| 9. Experiments | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52321138555/round-3/pro/024-l9-marker.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52321138555/round-3/ipad/024-l9-marker.jpg) | fit |
+| 10. Widget | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52321138555/round-4/pro/013-r10-done.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52321138555/round-4/ipad/013-r10-done.jpg) | fit |
+| 11. Spotlight | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52321138555/round-4/pro/025-r11b-scrolled.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52321138555/round-4/ipad/018-r11-typed.jpg) | see below |
+
+**The new words are true.** "The list button opens Contents." fits both devices. On an iPad Contents is already open, as the notes say, and the button shuts it and opens it again. "On iPhone, scroll below the websites to see the essay." is right too: the essay stood under three websites, and a tap on it opened "Who Killed Aldous Finch?". [iPhone 17 Pro: after the tap](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52321138555/round-4/pro/028-r11b-later.jpg).
+
+**The new words are not in the file.** `Submission/REVIEW-NOTES.md` on `main` at `fb0194c2` still has the old ones in both steps, and I did not find the new ones on another branch. Somebody has to put them in before the notes are pasted.
+
 ## Job 1. The file that lets the app follow the website
 
 The tool is on the branch `duet/app-json` in `tools/app-json/`, with a README of one page. It is not in the publish script, and no `app.json` is on the live site.
