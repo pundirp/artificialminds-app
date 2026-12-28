@@ -1,0 +1,6 @@
+000 host [browse-AI-future-canon/ai-future-canon.html] 539 ms: host browse AI-future-canon/ai-future-canon.html: ok
+001 shot [w7-first] 0 ms: picture only | APP NOT IN FRONT (state 1)
+126 walk [w7] 249681 ms: end after 124 screens
+126 host [browse-can-artificial-minds-feel/can-artificial-minds-feel.html] 213 ms: host browse can-artificial-minds-feel/can-artificial-minds-feel.html: ok
+127 shot [w0-first] 0 ms: picture only | APP NOT IN FRONT (state 1)
+201 walk [w0] 157001 ms: end after 73 screens

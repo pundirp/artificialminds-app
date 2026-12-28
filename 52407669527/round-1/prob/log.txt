@@ -1,0 +1,6 @@
+000 host [browse-artificial-mind-of-your-own/a-talking-machine-of-your-own.html] 326 ms: host browse artificial-mind-of-your-own/a-talking-machine-of-your-own.html: ok
+001 shot [w4-first] 0 ms: picture only | APP NOT IN FRONT (state 1)
+049 walk [w4] 114748 ms: end after 47 screens
+049 host [browse-AI-future-canon/ai-future-canon.html] 213 ms: host browse AI-future-canon/ai-future-canon.html: ok
+050 shot [w7-first] 0 ms: picture only | APP NOT IN FRONT (state 1)
+106 walk [w7] 116909 ms: end after 55 screens

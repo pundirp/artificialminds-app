@@ -1,0 +1,37 @@
+000 host [browse-index.html] 430 ms: host browse index.html: ok
+001 shot [ws-home] 0 ms: picture only | APP NOT IN FRONT (state 1)
+    SPEAK ready
+001 dump-only [ws-l] 0 ms: picture only
+002 tap [ws-open] 1363 ms: NOT FOUND label=Search the site
+002 dump-only [ws-open-l] 0 ms: picture only
+002 film [home-web-search] 320 ms: film home-web-search: ok | film -0.32 to 0.00 s | APP NOT IN FRONT (state 1)
+003 type [ws-typed] 7976 ms: typed 'thermostat', keyboard NOT shown before | film 0.81 to 8.79 s | XCTest: Failed to synthesize event: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: Application, pid: 50978, label: 'Safari'
+  Window (Main)
+    Other
+      Other
+        Other, identifier: 'SafariWindow?View=Narrow&BarsKeptMinimized=false&UUID=094A66A6-BB76-4474-992D-41FA80D
+003 cut [cut] 208 ms: film ended: ok | APP NOT IN FRONT (state 1)
+003 dump-only [ws-typed-l] 0 ms: picture only
+004 shot [ws-later] 0 ms: picture only | APP NOT IN FRONT (state 1)
+005 drag [ws-down] 1123 ms: dragged
+006 drag [ws-down2] 992 ms: dragged
+006 host [browse-site-map/site-map.html] 310 ms: host browse site-map/site-map.html: ok
+007 shot [ws-map] 0 ms: picture only | APP NOT IN FRONT (state 1)
+007 dump-only [ws-map-l] 0 ms: picture only
+008 tap [ws-map-field] 1534 ms: NOT FOUND label=Search the site
+008 film [home-web-map] 323 ms: film home-web-map: ok | film -0.32 to 0.00 s | APP NOT IN FRONT (state 1)
+009 type [ws-map-typed] 34078 ms: typed 'thermostat', keyboard NOT shown before | film 0.81 to 34.88 s | XCTest: Failed to synthesize event: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: Application, pid: 50978, label: 'Safari'
+  Window (Main)
+    Other
+      Other
+        Other, identifier: 'SafariWindow?View=Narrow&BarsKeptMinimized=false&UUID=094A66A6-BB76-4474-992D-41FA80D
+009 cut [cut] 100 ms: film ended: ok | APP NOT IN FRONT (state 1)
+010 shot [ws-map-later] 0 ms: picture only | APP NOT IN FRONT (state 1)
+010 host [browse-index.html] 323 ms: host browse index.html: ok
+011 shot [ws-h2] 0 ms: picture only | APP NOT IN FRONT (state 1)
+012 tap [ws-menu] 1933 ms: tap 'Menu' id= [317,20 45x45]
+012 dump-only [ws-menu-l] 0 ms: picture only
+013 drag [ws-menu-d] 1084 ms: dragged
+013 host [browse-did-ai-write-this/a-likely-story.html] 321 ms: host browse did-ai-write-this/a-likely-story.html: ok
+014 shot [w3-first] 0 ms: picture only | APP NOT IN FRONT (state 1)
+104 walk [w3] 217213 ms: end after 89 screens
