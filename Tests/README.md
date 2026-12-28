@@ -144,6 +144,8 @@ It runs the gate and the full run. `pipeline-rules` refuses a workflow that brea
 - **The Mac is asleep or off.** The gate waits, and GitHub gives up after 24 hours. Nothing merges. In an emergency the owner
   alone can let a commit in without the gate. The merge commit then says `Gate: not run, <reason>`. A new Mac needs Xcode with both
   simulators, 15 GB free, and runners named `am-mac`, `am-mac-2` and `am-mac-3` with the label `pundir-mac`.
+- **GitHub refuses a push to main.** If the owner has switched on the ruleset for main, the commit lacks a green "Quick check" or
+  "Merge gate", or main has moved: take the branch through "Into main" again. In an emergency the owner sets the ruleset to Disabled, and to Active again after it.
 - **A check is red on main.** The next merge is the repair, or takes back what broke it. Do not rerun it until it is green.
 - **An install failed.** The summary says so at the top. It is no fault of the app or the tests, and the run may start again.
 - **A path of the Mac is in a public log.** The job "No path of the Mac in public" names the run and prints the command that
