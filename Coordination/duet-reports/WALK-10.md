@@ -5,7 +5,8 @@
 | Job of brief 11 | State |
 |---|---|
 | 2. The build meant for App Review | Done. `fb0194c2` is ready: yes. So is the newer `203406d9`. |
-| 6. Build 64, `e31b588b` | Under way. The press of the logo and its juggle are right, with one small thing that can wait. Nine books open at Amazon by their plain addresses. Steps 10 and 11 hold, and steps 1 to 9 still run. |
+| 6. Build 64, `e31b588b` | Done. The press, the juggle, nine of ten books and the eleven steps hold. It is not ready all the same: no, 1 fault, the way back in job 7. |
+| 7. The way back, everywhere | Under way. |
 | 1. The file that lets the app follow the website | Done. The tool is written, and the rehearsal of launch day held in all cases but one. The one is an essay that is taken off while a reader has it open. The tool now works around it, and I saw that this holds. |
 | 3. The reviewer who wants to say no | Done, with nine points below. None of them has to hold this build. |
 | 4. The app in other lives of a phone | Done, but for bold text on an iPhone. Contrast, motion, dark mode, the largest text, a full disk, four languages and bold text on iPad mini are right. |
@@ -124,7 +125,9 @@ It came to `main` in the afternoon. It is `fb0194c2` with one change: the links 
 
 ## Job 6. Build 64
 
-I am not done with this build. The GO came at 20:28 UTC, for `e31b588b`, and I walk that commit with the site at `22c1ba9b`. The press and the juggle are right. Steps 1 to 9 still run.
+`e31b588b` is ready for App Review: no, 1 fault. The owner found it: the arrow on "About Artificial Minds" does not always lead back to Settings. I walk the ways in under job 7. Everything that job 6 asks for holds, with one small thing that can wait.
+
+I walked `e31b588b` with the site at `22c1ba9b`.
 
 ### The press
 
@@ -167,11 +170,25 @@ I walked this part on `9b630224`, the commit before the press came in. A tap on 
 
 ### The eleven steps on this build
 
-Steps 10 and 11 hold. The widget goes on the Home Screen of [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52388184091/round-1/pro/016-r10-placed.jpg) and iPad Pro 13. "Aldous Finch" finds the essay from the Home Screen on both, and on the iPhone it stands [below the websites](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52388184091/round-1/pro/029-r11b-scrolled.jpg), as the notes say. Steps 1 to 9 are running.
+All eleven hold on both devices, and the words of `Submission/REVIEW-NOTES.md` at `e31b588b` fit them.
+
+| Step | iPhone 17 Pro | iPad Pro 13 |
+|---|---|---|
+| 1. Offline | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52391960386/round-1/pro/005-r1-essay-open.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52391960386/round-1/ipad/005-r1-essay-open.jpg) |
+| 2. Home | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52391960386/round-1/pro/013-r2-band.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52391960386/round-1/ipad/013-r2-band.jpg) |
+| 3. Reader | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52391960386/round-1/pro/023-r3-contents.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52391960386/round-1/ipad/023-r3-contents.jpg) |
+| 4. Share | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52391960386/round-1/pro/032-r4-share.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52391960386/round-1/ipad/032-r4-share.jpg) |
+| 5. Menu | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52391960386/round-1/pro/040-r5-menu.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52391960386/round-1/ipad/040-r5-menu.jpg) |
+| 6. Settings | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52391960386/round-1/pro/051-r6-settings.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52391960386/round-1/ipad/050-r6-settings.jpg) |
+| 7. Search | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52391960386/round-2/pro/003-r7-typed.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52391960386/round-2/ipad/003-r7-typed.jpg) |
+| 8. Gallery | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52391960386/round-2/pro/011-r8-more.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52391960386/round-2/ipad/011-r8-more.jpg) |
+| 9. Experiments | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52391960386/round-2/pro/024-l9-marker.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52391960386/round-2/ipad/024-l9-marker.jpg) |
+| 10. Widget | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52388184091/round-1/pro/016-r10-placed.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52388184091/round-1/ipad/016-r10-placed.jpg) |
+| 11. Spotlight | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52388184091/round-1/pro/029-r11b-scrolled.jpg), below the websites as the notes say | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52388184091/round-1/ipad/022-r11-typed.jpg) |
 
 ### The books on Amazon
 
-I pressed "Find on Amazon" for nine books of the shelves and "The Next 50", and Safari opened each. The address was always `https://www.amazon.com/dp/` and the book's own number, with nothing after it. I compared the numbers with the site's list, and all nine belong to the right title: "Exhalation", "The Machine Stops", "Player Piano", "Klara and the Sun", "Blindsight", "Empire of AI", "Power and Progress", "Blood in the Machine" and "The Ordinal Society". My finger missed the tenth, "The Alignment Problem", and I am trying it again.
+I pressed "Find on Amazon" for nine books of the shelves and "The Next 50", and Safari opened each. The address was always `https://www.amazon.com/dp/` and the book's own number, with nothing after it. I compared the numbers with the site's list, and all nine belong to the right title: "Exhalation", "The Machine Stops", "Player Piano", "Klara and the Sun", "Blindsight", "Empire of AI", "Power and Progress", "Blood in the Machine" and "The Ordinal Society". My finger missed the tenth, "The Alignment Problem". I left it there, because the brief now asks for no further walk of this build.
 
 Amazon often asked my new Safari for a tap on "Continue shopping" first, so I saw the book's own page only for "Exhalation". The foot of the essay says "Book links go to Amazon." The sentence about earning is gone, and [there is no gap where it stood](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52386829838/round-1/se/058-cf-foot.jpg).
 
