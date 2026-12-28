@@ -1,4 +1,4 @@
-GO for job 2: 387212b0 (main). Do job 2 next, then go on where you were. A later build with new motion will follow; it needs no walk from you unless this line says so.
+GO for job 2: fb0194c2 (main, TestFlight build 63, the version meant for App Review). If you have not begun, do job 2 first, then job 1.
 
 # Brief 11 for Duet: the launch day, rehearsed
 
@@ -29,7 +29,8 @@ After the launch the owner will publish new essays on the website. An installed 
 1. Your two faults of WALK-9 by the same steps and with the same counts as in your tables, on iPhone 17 Pro, iPhone SE, iPad mini and the open Duo. A turn within a second of a swipe, in the essay itself and in a part. The link "Appendix".
 2. The other side of the same cure: a reader who truly reads to the end, by slow scrolls and by fast ones, turned and not turned. The essay must count as read, and Home must offer the next one. The same for a reader who looked at Sources, went back and then read to the end.
 3. The eleven steps of the review notes on iPhone 17 Pro and iPad Pro 13, on a fresh install. In step 3 the notes now say "The list button opens Contents." and step 11 ends "On iPhone, scroll below the websites to see the essay."
-4. The new build installed over the build of 892a6d76, with an essay half read, a text size chosen and the gallery kept offline. Nothing may be lost.
+4. New since your ninth walk: in the app's opening each i of the name gives way a little under its dot, and at the end of an essay the three dots are pressed into the red square with one squeeze. Does either look odd, on any device, also after a turn or when the app is left in the middle?
+5. The new build installed over the build of 892a6d76, with an essay half read, a text size chosen and the gallery kept offline. Nothing may be lost.
 
 First line of the report for this job: "<commit> is ready for App Review: yes." or "no, N faults."
 
