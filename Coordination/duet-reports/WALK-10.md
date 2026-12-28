@@ -6,7 +6,7 @@
 |---|---|
 | 2. The build meant for App Review | Done. `fb0194c2` is ready: yes. So is the newer `203406d9`. |
 | 6. Build 64, `e31b588b` | Done. The press, the juggle, nine of ten books and the eleven steps hold. It is not ready all the same: no, 1 fault, the way back in job 7. |
-| 7. The way back, everywhere | Under way. From About and Privacy policy the arrow comes back to Settings on the four tabs. Over an essay, a page from Search or About itself it does not. All other ways that I have walked are right. Search fields, the widget and pictures from Search still run. |
+| 7. The way back, everywhere | Under way. From About and Privacy policy the arrow comes back to Settings on the four tabs. Over an essay, a page from Search or About itself it does not. All other ways that I have walked are right. The field in the Menu looks at titles alone on the tabs too. Pictures and experiments from Search are still to come. |
 | 1. The file that lets the app follow the website | Done. The tool is written, and the rehearsal of launch day held in all cases but one. The one is an essay that is taken off while a reader has it open. The tool now works around it, and I saw that this holds. |
 | 3. The reviewer who wants to say no | Done, with nine points below. None of them has to hold this build. |
 | 4. The app in other lives of a phone | Done, but for bold text on an iPhone. Contrast, motion, dark mode, the largest text, a full disk, four languages and bold text on iPad mini are right. |
@@ -159,6 +159,7 @@ Nothing here is wrong. I left each screen by the arrow or the X, then by the edg
 | an essay from "Continue reading" | [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52394880146/round-1/pro/061-b2-continue-swipe.jpg) |
 | an experiment from the tab | [Experiments, as far down](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52394880146/round-1/se/004-b3-tab-arrow.jpg) |
 | an experiment from its essay | [the essay, at the card](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52394880146/round-1/se/013-b3-essay-arrow.jpg) |
+| a picture from the widget | [Latest](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52398204207/round-1/se/004-b5-widget.jpg), where the app had been before I went to the Home Screen |
 | a picture from the gallery | [the gallery, as far down](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52394880146/round-1/mini/034-b4-gallery-pull.jpg) |
 
 **Two ways that an owner may want to decide.** Both do the same on every device.
@@ -166,7 +167,23 @@ Nothing here is wrong. I left each screen by the arrow or the X, then by the edg
 - **From the Menu over an essay, the list is gone.** I opened "A Likely Story" from the full site map in the Menu, and a picture from a search in the Menu. One step back led to [the essay under the Menu](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52394880146/round-1/pro/049-b2-map-arrow.jpg), at its place, and the Menu was closed. After a search on Home the results come back.
 - **A chapter from Contents is no step.** I read an essay, opened Contents and tapped "How do you run one yourself?". The swipe and Escape then led [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52394880146/round-1/pro/034-b2-chapter-swipe.jpg). The line where I had been before the jump is gone.
 
-Still to come: an experiment and a picture from Search, the widget and Spotlight.
+### The search fields
+
+I typed "therm" into every field, on iPhone 17 Pro and iPad Pro. Search on Home finds two articles with it.
+
+| Field | Finds | |
+|---|---|---|
+| the Menu on Home | [no article, only the rows "Search" and "Full site map"](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52398204207/round-1/pro/006-b6-menu-home.jpg) | wrong, the same as over an essay |
+| the Menu on the gallery | [the same](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52398204207/round-1/pro/008-b6-menu-gallery.jpg) | wrong |
+| the Menu over an essay | [the same](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52398204207/round-1/pro/010-b6-menu-essay.jpg) | wrong, the one you know |
+| Search on Home, Latest, the gallery and Experiments | [both articles](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52398204207/round-1/pro/003-b6-latest.jpg) | right |
+| an experiment | It has no search field. | |
+
+The return key helps in the Menu: after it [both articles stand there](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52398204207/round-1/pro/011-b6-menu-essay-enter.jpg). So the fault is the field in the Menu itself, wherever the Menu is opened. My tool takes no pictures of About. By the code its magnifying glass opens the same Menu, so it should have the same fault.
+
+**A small thing beside it.** Search keeps the last words after a tap on the logo. A reader who opens it again and types gets [the new letters beside the old ones](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52398204207/round-1/pro/021-b6-glass-search.jpg). "Clear" takes them away.
+
+Still to come: an experiment and a picture from Search. Spotlight's essay I left only by the logo.
 
 ## Job 6. Build 64
 
