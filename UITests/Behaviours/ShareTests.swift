@@ -19,7 +19,7 @@ final class ShareTests: FingerCase {
         XCTAssertLessThan(redInTheIcon(), 0.002, "the chain of Copy link is black at rest")
         tap(copy, "Copy link")
         let said = app.staticTexts["Link copied"].firstMatch
-        until("the chain lies on a red clipboard, at the left of the row", within: 2) { redInTheIcon() > 0.03 }
+        until("the chain lies on a red clipboard, at the left of the row", within: 2) { redInTheIcon() > 0.02 }
         XCTAssertTrue(said.waitForExistence(timeout: 2), "the row says 'Link copied' after a tap")
         XCTAssertTrue(said.waitForNonExistence(timeout: 8), "and goes back to 'Copy link' alone")
         XCTAssertLessThan(redInTheIcon(), 0.002, "with its black chain")
@@ -32,8 +32,7 @@ final class ShareTests: FingerCase {
 
     /// The share of red in Copy link's icon. The icon stands in the first 28 points of its row.
     private func redInTheIcon() -> Double {
-        let f = app.buttons["Copy link"].firstMatch.frame
-        return share(of: CGRect(x: f.minX, y: f.midY - 14, width: 28, height: 28)) { r, g, b in r - g > 70 && r - b > 70 }
+        share(of: app.buttons["Copy link"].firstMatch.frame.divided(atDistance: 28, from: .minXEdge).slice) { r, g, b in r - g > 70 && r - b > 70 }
     }
 
     /// Copy link in the panel from the bar: its icon moves once for each tap, as on the website, and with Reduce Motion the clipboard is there
@@ -47,7 +46,7 @@ final class ShareTests: FingerCase {
             atRest(copy)
             for time in ["once", "a second time"] {
                 tap(copy, "Copy link, \(time)")
-                until("the red clipboard comes \(time)", within: 2) { redInTheIcon() > 0.03 }
+                until("the red clipboard comes \(time)", within: 2) { redInTheIcon() > 0.02 }
                 until("and goes \(time)", within: 4) { redInTheIcon() < 0.002 }
             }
             tap(any("share-close"), "Close in the panel")
