@@ -390,6 +390,8 @@ struct TodayBlock: View {
     var width: CGFloat
     /// The gallery's height, so on a wide screen the whole picture shows with the start of the collection under it.
     var height: CGFloat
+    /// UI tests only: whether the picture has come.
+    @State private var state = GalleryTileState.loading
 
     var body: some View {
         // On a wide screen the picture stands in the middle with its words under its left edge. Beside it, the words
@@ -404,7 +406,7 @@ struct TodayBlock: View {
             }
         } label: {
             VStack(alignment: .leading, spacing: 0) {
-                GalleryPicture(picture: picture, large: true)
+                GalleryPicture(picture: picture, large: true, tileState: AppModel.uiTesting ? $state : nil)
                     .frame(width: picWidth, height: picWidth / aspect)
                     .opacity(PictureFlight.shared.away == PictureFlight.today ? 0 : 1)
                     .background { ThumbnailPlace(key: PictureFlight.today) }
@@ -417,6 +419,15 @@ struct TodayBlock: View {
         // One element, read once: the button's own label replaces what is inside it (tester A11).
         .accessibilityLabel(Text("\(Words.todaysPicture): \(picture.title)"))
         .accessibilityIdentifier("gallery-today")
+        .background(alignment: .topLeading) {
+            // UI tests only: where the picture itself stands, since the button's frame holds its words too.
+            if AppModel.uiTesting {
+                Color.clear.frame(width: picWidth, height: picWidth / aspect)
+                    .accessibilityElement()
+                    .accessibilityLabel(Text(verbatim: state == .loaded ? "loaded" : state.failure.map { "failed: \($0)" } ?? "loading"))
+                    .accessibilityIdentifier("app-trace-today")
+            }
+        }
         .frame(maxWidth: .infinity)
     }
 

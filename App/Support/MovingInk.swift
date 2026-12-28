@@ -246,9 +246,26 @@ struct LogoInk: View {
 
     private static var drawing: some View { Image("am-logo").renderingMode(.template).resizable().aspectRatio(contentMode: .fit) }
 
-    /// The name without the dots of its i's: the app's opening draws those itself.
+    /// The name without the three i's that have a dot of their own. The app's opening draws the dots itself, and the i's one by one.
     struct Letters: View {
-        var body: some View { LogoInk.drawing.mask { Dots(heights: nil).fill(style: FillStyle(eoFill: true)) } }
+        var body: some View { LogoInk.drawing.mask { Dots(heights: nil, stems: true).fill(style: FillStyle(eoFill: true)) } }
+    }
+
+    /// One of those i's, without its dot, in its place in the name: the same drawing, so at rest nothing shows that it stands alone.
+    struct Stem: View {
+        var i: Int
+        var body: some View { LogoInk.drawing.mask { Room(x: LogoHop.letters[i]) } }
+
+        private struct Room: Shape {
+            var x: Double
+            func path(in r: CGRect) -> Path { Path(LogoInk.stem(x, in: r)) }
+        }
+    }
+
+    /// The room of an i under its dot, for the letter that begins at `x`: from white to white on all sides.
+    nonisolated private static func stem(_ x: Double, in r: CGRect) -> CGRect {
+        let k = r.width / 2203
+        return CGRect(x: r.minX + (x - 5) * k, y: r.minY + 84 * k, width: 85 * k, height: 186 * k)
     }
 
     /// One dot as the drawing has it, 23 to each side of its middle. `at`: where a place beside the middle stands.
@@ -259,9 +276,11 @@ struct LogoInk: View {
         p.addCurve(to: at(-x, 0), control1: at(x, y), control2: at(-x, y))
     }
 
-    /// The dots at their heights, as the drawing has them, or, with none given, everything but the dots' places.
+    /// The dots at their heights, as the drawing has them, or, with none given, everything but the dots' places. `stems`: and but the
+    /// i's under them.
     private struct Dots: Shape {
         var heights: [Double]?
+        var stems = false
         func path(in r: CGRect) -> Path {
             let k = r.width / 2203
             func at(_ x: Double, _ y: Double) -> CGPoint { CGPoint(x: r.minX + x * k, y: r.minY + y * k) }
@@ -270,6 +289,7 @@ struct LogoInk: View {
                 for (i, x) in LogoHop.letters.enumerated() {
                     guard let heights else {
                         p.addRect(CGRect(x: r.minX + (x + 11) * k, y: r.minY + 26 * k, width: 54 * k, height: 54 * k))
+                        if stems { p.addRect(LogoInk.stem(x, in: r)) }
                         continue
                     }
                     LogoInk.dot(in: &p) { at(x + 38 + $0, 53 - heights[i] + $1) }

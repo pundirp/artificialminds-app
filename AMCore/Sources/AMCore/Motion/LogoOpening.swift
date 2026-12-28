@@ -3,6 +3,7 @@ import Foundation
 /// The app's opening, "One becomes three" (Astra, approved by the owner on 26 December 2026): on a cold launch into Home a drop
 /// falls, splits into three, and the three become the dots of the app's drawn name, which then moves up to its place in the bar.
 /// This file has the times and the geometry, ported from Astra's opening.js number for number; App/Support/Opening.swift paints it.
+/// Since 28 December 2026 each i gives way under its dot (number 03 of her ten movements, 03-opening.js and OpeningCatch.swift).
 ///
 /// The name is a drawing of 2203 by 276, and x and y are places in it. A time is in milliseconds from the first picture.
 public enum LogoOpening {
@@ -22,7 +23,31 @@ public enum LogoOpening {
     public static func drops(at ms: Double) -> [Drop] {
         let t = unit(ms / 1900)
         // From here on the reference has the three dots of the drawing itself.
-        return dots.indices.map { t >= 0.958 ? Drop(x: dots[$0], y: line, rx: reach, ry: reach) : drop($0, t) }
+        return dots.indices.map { j in
+            var d = t >= 0.958 ? Drop(x: dots[j], y: line, rx: reach, ry: reach) : drop(j, t)
+            d.y += give(j, at: ms).down
+            return d
+        }
+    }
+
+    /// How an i takes its dot. `down` is how far the dot sinks with it, and the i, which keeps its foot where it is, gets as much
+    /// shorter and a little wider.
+    public struct Give: Equatable, Sendable {
+        public var down: Double
+        public var wide: Double { 1 + 0.002 * down }
+        public var tall: Double { 1 - down / 161 }
+    }
+    /// The foot of the three i's: how far down the drawing they stand.
+    public static let foot = 260.0
+
+    /// The i under dot `j`. It gives as the dot first lands, at 1273, 1356.6 and 1297.7 milliseconds, springs back a little past its
+    /// height, and gives about half as much the second time. All three stand still before the name moves.
+    public static func give(_ j: Int, at ms: Double) -> Give {
+        let dt = ms - [0.670, 0.714, 0.683][j] * 1900
+        func rise(_ a: Double, _ b: Double) -> Double { 0.5 - 0.5 * cos(Double.pi * unit((dt - a) / (b - a))) }
+        func beat(_ a: Double, _ b: Double, _ c: Double) -> Double { rise(a, b) - rise(b, c) }
+        let first = 34 * beat(-24, 43, 115) - 10 * beat(58, 126, 200)
+        return Give(down: first + 15 * beat(289, 345, 404) - 4 * beat(360, 416, 468))
     }
 
     /// One drop at `t`, from 0 to 1 of the first 1,900 milliseconds: opening.js, bubble().

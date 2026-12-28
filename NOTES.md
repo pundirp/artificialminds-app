@@ -1159,6 +1159,16 @@ Later that day the site published thirteen pages once more (site commit 79bde42)
 And three pages once more the same evening (site commit ec7846c), in the same order, with no other file changed: Where the Light Begins (the
 marker's first key), Human or Machine? (the bar after a reveal with no answers) and A Likely Story (the chosen answers and the result, for VoiceOver).
 
+## Astra's ten movements, 28 December 2026 (the app has two of them)
+
+- Number 03, the opening: each of the three i's gives way under its dot, at 1273, 1356.6 and 1297.7 ms, less at the second landing, and stands
+  still before the name moves at 2010. `LogoOpening.give` has the numbers, from Astra's 03-opening.js, which the vectors come from now. The letters are still the
+  app's own drawing: `LogoInk.Letters` leaves the three i's out and `LogoInk.Stem` shows one of them, so at rest nothing is other than before.
+- Number 04, the end of an essay: the site's own script, in a full refresh of the pages in the order above. Every page's HTML changed, no word and no
+  picture did. The pages are those of the finished website before its publish, so `link-drift` and `release` name them until the site is out. The app draws no end mark of its own.
+- The other eight are the website's alone. The header's motion does not run under `amsite:`, as before.
+- `tools/refresh-hashes.py` takes the hashes from the live site and has no help text: any call writes them. Do not run it on a day when the pages come from a copy.
+
 ## The appendix folds, as on the website (27 December 2026)
 
 The owner, on build 52: the articles are way too long with the appendix open. That takes back his decision of 22 December. The site's own
