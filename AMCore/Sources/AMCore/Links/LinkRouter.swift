@@ -48,7 +48,7 @@ public struct LinkRouter: Sendable {
             return .outside(url)
         }
         guard SiteURL.isOwn(url) else {
-            return scheme == SiteURL.scheme ? .ignore : .outside(Self.plainShop(url))
+            return scheme == SiteURL.scheme ? .ignore : .outside(url)
         }
 
         let web = SiteURL.canonical(url)
