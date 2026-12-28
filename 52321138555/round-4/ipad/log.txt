@@ -1,0 +1,29 @@
+000 swap [swap-this] 2058 ms: removed: ok, installed this: ok | APP NOT IN FRONT (state 1)
+001 launch [r10-first-open] 3296 ms: launched with []
+001 root [root] 142 ms: at the tabs after 0 taps
+001 wait [w] 5003 ms: waited
+002 home [r10-home] 469 ms: home
+003 pressxy [r10-held] 2539 ms: held 0.5, 0.7
+004 tap [r10-edit] 1561 ms: tap 'Edit' id= [16,16 60x26]
+005 tap [r10-add] 1815 ms: tap 'Add Widget' id= [12,40 224x38]
+006 tap [r10-field] 1815 ms: tap 'Search Widgets' id= [24,172 190x44]
+007 type [r10-typed] 548 ms: typed 'Artificial', keyboard shown before
+008 tap [r10-ours] 1922 ms: tap 'Artificial Minds' id= [20,238 198x56]
+008 dump-only [r10-l] 0 ms: picture only
+009 drag [r10-medium] 714 ms: dragged
+010 drag [r10-large] 750 ms: dragged
+011 drag [r10-more] 747 ms: dragged
+012 tap [r10-placed] 1769 ms: tap ' Add Widget' id= [397,1251 460x50]
+013 tap [r10-done] 1619 ms: tap 'Done' id= [956,16 60x26]
+014 shot [r10-on-screen] 0 ms: picture only
+014 swap [swap-this] 1891 ms: removed: ok, installed this: ok | APP NOT IN FRONT (state 1)
+015 launch [r11-first-open] 3330 ms: launched with []
+015 root [root] 134 ms: at the tabs after 0 taps
+015 wait [w] 12007 ms: waited
+016 home [r11-home] 477 ms: home
+017 drag [r11-pulled] 762 ms: dragged
+018 type [r11-typed] 492 ms: typed 'Aldous Finch', keyboard shown before
+018 dump-only [r11-l] 0 ms: picture only
+019 tap [r11-ours] 1274 ms: NOT FOUND has=Aldous Finch type=cell
+020 frames [r11-then] 67 ms: app (0.0, 0.0, 1032.0, 1376.0), first window (0.0, 0.0, 1032.0, 1376.0), state 3, board (0.0, 0.0, 1032.0, 1376.0) | APP NOT IN FRONT (state 3)
+020 host [crashes-st-up] 4124 ms: host crashes st-up: ok 0 reports
