@@ -298,14 +298,16 @@ final class ViewerTests: FingerCase {
     private func todaysPictureIsDrawn(_ size: String) {
         let place = any("app-trace-today")
         until("\(size): today's picture has come, and not '\(place.label)'") { place.label == "loaded" }
-        func inSight() -> CGRect { atRest(place).intersection(readable) }
-        var seen = inSight()
-        let need = min(250, place.frame.height - 1)
-        for _ in 0..<6 where seen.isNull || seen.height < need {
-            drag(-min(readable.height * 0.6, max(60, need - (seen.isNull ? 0 : seen.height) + 20)))
-            seen = inSight()
+        // At the largest text it begins at the screen's foot. A drag can glide on, so each one starts from where the picture is by then.
+        var f = atRest(place), room = readable, seen = f.intersection(room)
+        let need = min(250, f.height - 1)
+        for _ in 0..<10 where seen.isNull || seen.height < need {
+            let gap = f.midY > room.midY ? min(room.height * 0.5, max(40, f.maxY - room.maxY + 14)) : -min(room.height * 0.5, max(40, room.minY - f.minY + 14))
+            drag(-gap, speed: 400, hold: 0.5)
+            (f, room) = (atRest(place), readable)
+            seen = f.intersection(room)
         }
-        guard !seen.isNull, seen.height >= need else { return XCTFail("\(size): today's picture does not come into sight: \(place.frame) in \(readable)") }
+        guard !seen.isNull, seen.height >= need else { return XCTFail("\(size): today's picture does not come into sight: \(f) in \(room)") }
         let shades = Set(look(seen.insetBy(dx: 3, dy: 3)).px).count
         say("\(size): today's picture has \(shades) shades in \(seen)")
         XCTAssertGreaterThan(shades, 20, "\(size): today's picture is drawn, and its place is not one flat shade")
