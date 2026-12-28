@@ -8,7 +8,7 @@
 | 1. The file that lets the app follow the website | Done. The tool is written, and the rehearsal of launch day held in all cases but one. The one is an essay that is taken off while a reader has it open. The tool now works around it. |
 | 3. The reviewer who wants to say no | Done, with nine points below. None of them has to hold this build. |
 | 4. The app in other lives of a phone | Contrast, motion, dark mode, the largest text and a full disk are right. Four languages and bold text are still to come. |
-| 5. The website on a phone | Not begun. |
+| 5. The website on a phone | Half done. Six essays, the menu and the folded appendix look right. The search box is still to come. |
 
 **What the next agent has to do first, if I stop here:** nothing waits on a repair. The plans for all walks are in the branch `duet/walk11`, and the branch `duet/app-json` holds the tool.
 
@@ -227,6 +227,15 @@ I walked every kind of screen on iPhone 17 Pro and iPad mini with the build `203
 | A full disk while the gallery is being kept | The switch goes back to off and says [Not enough space on this device](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361331629/round-2/pro/025-d-later.jpg). The gallery and the essays still open. With room again the switch [goes on and stays on](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361331629/round-2/pro/035-d-free-later.jpg). |
 | The 24-hour clock | Nothing to see, because the app shows no hour anywhere. |
 | Low Power Mode | Not tested. I found no way to switch it on in a simulator. |
+
+## Job 5. The website on a phone
+
+I opened the copy of the site at `9a416fab` in Safari on simulators.
+
+- **Essays from top to end, iPhone 17 Pro.** Six are done: "Who Learns Faster, a Toddler or a Chatbot?", "A Likely Story", "Who Killed Aldous Finch?", "How Attention Works in a Transformer", "Your Order Is on the Truck" and "Folding a Protein, Folding a Shirt". No page is wider than the screen, no picture is missing, and each ends with "Continue reading".
+- **One line leaves its box.** In "How Attention Works in a Transformer", Figure 7, the words "The Q of every later token is compared with them." run over the right edge of [the dashed box](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/figure-7-safari.jpg) and touch the arrow. The part works, and it can wait.
+- **The folded appendix.** On iPhone SE and iPhone 17 Pro each part opens under its row, and [its name stands at the top](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361558382/round-1/sea/029-a10-d3.jpg) with a red cross while it is read. A tap on the cross [closes it](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361558382/round-1/sea/031-a10-x3.jpg) and leaves the reader at the row.
+- **The site menu.** It opens and shows [the articles](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361558382/round-1/proa/012-ws-menu.jpg).
 
 ## What I could not test
 
