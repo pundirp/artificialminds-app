@@ -1,8 +1,8 @@
-The website on a phone, first half
+Bold text and no glass
 app: main 203406d9
-devices: sea proa seb prob
+devices: pro mini
 commit: 203406d9c1d7807c5a8a5ec264a265ea5c5f2d9e
 site: 9a416fab168ef9344d0ee8ce063db5ea8fe7a0d9
 wait: 5
 where: mac
-try: 184715
+try: 190614
