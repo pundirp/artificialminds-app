@@ -49,10 +49,11 @@ final class IconMotionTests: FingerCase {
     func testATappedIconMovesOnceAndTheTapWaitsForNothing() {
         let names = ["Latest", "Gallery", "Experiments", "Home", "Latest"]
         let tabs = isPad ? [] : names.map { "am-\($0.lowercased())-current" }
-        twice(tabs + ["logo", "am-search", "lens", "am-share", "am-chevron-down", "am-settings", "am-open-external", "am-chevron-right"], least: 1) {
+        twice(tabs + ["juggle", "am-search", "lens", "am-share", "am-chevron-down", "am-settings", "am-open-external", "am-chevron-right"], least: 1) {
             launch(.fresh, $0)
             var times = names.map { name in seconds(to: tab(name), "the \(name) tab") { tab(name).isSelected } }
             times.append(seconds(to: inFront(app.buttons.matching(identifier: "bar-title")), "the name in the bar") { tab("Home").isSelected })
+            sleep(1)                         // Home's name juggles, and Search would end it
 
             let field = app.textFields["search-field"].firstMatch, heading = any("share-heading"), row = found("search-row")
             times.append(seconds(to: inFront(buttons("Search")), "Search in the bar") { field.exists })

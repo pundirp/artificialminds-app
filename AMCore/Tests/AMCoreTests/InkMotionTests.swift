@@ -130,22 +130,7 @@ final class InkMotionTests: XCTestCase {
         XCTAssertEqual(tops, tops.sorted(), "it falls and never rises")
     }
 
-    // MARK: The drawn name
-
-    func testTheDotsHopOneAfterTheOtherAndLand() {
-        XCTAssertEqual(LogoHop.letters.count, 3, "the drawing's three i's with a dot")
-        let times = stride(from: 0.0, through: 1, by: 0.01).map { $0 }
-        let peaks = LogoHop.letters.indices.map { dot -> Double in
-            let way = times.map { LogoHop.height(of: dot, at: $0) }
-            XCTAssertEqual(way.max() ?? 0, 64, accuracy: 1.5, "dot \(dot)")
-            XCTAssertGreaterThanOrEqual(way.min() ?? -1, 0, "dot \(dot) never sinks")
-            XCTAssertEqual(way.first, 0)
-            XCTAssertEqual(way.last ?? 9, 0, accuracy: 0.01, "dot \(dot) lands")
-            return times[way.firstIndex(of: way.max()!)!]
-        }
-        XCTAssertLessThan(peaks[0], peaks[1])
-        XCTAssertLessThan(peaks[1], peaks[2])
-    }
+    // MARK: The website's curves
 
     func testTheWebsitesCurves() {
         XCTAssertEqual(Ease.curve(0, 0, 1, 1, 0.3), 0.3, accuracy: 0.001)

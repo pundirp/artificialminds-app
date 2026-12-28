@@ -1208,3 +1208,14 @@ The owner: Amazon allows an affiliate's links only in an app that it has accepte
 - A short address (amzn.to, a.co) hides what it carries, so nothing can be taken out of it. `check_bundle.py` refuses one in the bundle. It does not see
   a page that comes later by app.json: the website must write the long address.
 - The day Amazon accepts the app: take out both functions, their tests and the list.
+
+## The logo juggles its dots (28 December 2026)
+
+The owner: a tap on the logo in the app did not show Astra's new animation. It has the website's juggle now, number 02 of her ten movements, in place of the older hop.
+- `LogoJuggle` in AMCore has the numbers of `juggle` and `flex` from her 01-02-header.js, 784 ms. `LogoTap` has the one clock, and `LogoInk` draws.
+- The name in Home's bar alone moves, once Home stands: the clock waits until no screen or sheet is over the tabs (3 s at most). The tap itself waits for nothing.
+- A tap while it waits or plays changes nothing. Another tab, a sheet, or the app leaving the front ends it at once, with the name at rest. Reduce Motion: it never starts.
+- Nothing else starts it: not the start of the app, a swipe, Back, a link, or the words "Artificial Minds" at an essay's foot, which also go Home.
+- The dots rise over the name by three quarters of its height. A larger text has less room over the name in the bar, and there the throws are lower (`Juggled`). The website has no such rule.
+- At rest the name is drawn as before. While it moves, the letters, the i's and the opening's i's are the same pieces of the same drawing.
+- Under test `-uiTestingJuggleAt 300` holds it at that millisecond for 15 s.

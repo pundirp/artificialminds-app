@@ -11,6 +11,8 @@ public enum LogoOpening {
     /// The middle of each of the three dots at rest. All three lie 53 down and reach 23 from their middle.
     public static let dots: [Double] = [547, 981, 1664]
     public static let line = 53.0, reach = 23.0
+    /// Where the letters of those three i's start. The second i of "Artificial" is joined to its f and has no dot of its own.
+    public static let letters: [Double] = dots.map { $0 - 38 }
 
     /// A drop, by its middle and how far it reaches sideways and up.
     public struct Drop: Equatable, Sendable {

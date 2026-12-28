@@ -250,17 +250,46 @@ final class HomeTests: FingerCase {
         XCTAssertEqual(topCard(), "band-1", "and at the next start")
     }
 
-    /// The logo in the reader's bar goes Home in one step from the second article, with every card closed.
+    /// The logo in the reader's bar goes Home in one step from the second article, with every card closed. Home's name then juggles its dots
+    /// once. The juggle is held at 300 milliseconds here, so that a tap on the logo falls in the middle of it: that tap does its job too.
     func testTheLogoGoesHomeFromTheSecondArticleWithEveryCardClosed() {
-        launch()
+        launch(.fresh, ["-uiTestingJuggleAt", "300"])
         let all = cards()
         XCTAssertGreaterThan(all.count, 1, "Home shows its cards")
+        let name = nameAndAir(), rest = settledLook(name.all)
         openFromItsCard(.talkingMachine)
         openFromTheMenu(.law)
         showTheBar()
+        XCTAssertEqual(juggles, 0, "the name moves for a tap on the logo alone")
+        ToolWaits.off()                      // the tool would wait for the name to come to rest, which a reader does not
         tap(app.readerLogo, "the logo in the reader's bar")
         homeIsFresh("after a tap on the logo")
         XCTAssertEqual(cards(), all, "every card stands closed in the list, as before")
+        dotsFly(over: name.air, "over Home")
+        openCard(.attention)
+        dotsFly(over: name.air, "with a card open")
+        tapOver(app.buttons["bar-title"].firstMatch, left: 30, "the logo, with its dots in the air")
+        homeIsFresh("after a tap on the logo in the middle of its juggle")
+        until("Home's name stands as before", within: 25) { look(name.all).differs(from: rest) < Self.sameLook }
+        XCTAssertEqual(juggles, 1, "it has juggled its dots once")
+    }
+
+    private func dotsFly(over air: CGRect, _ when: String, line: UInt = #line) {
+        until("\(when) the dots are in the air, there is \(look(air).ink) ink", line: line) { look(air).ink > 0.02 }
+    }
+
+    /// How often the name in Home's bar has juggled its dots since the start. The app says it half a second after each.
+    private var juggles: Int {
+        let told = any("app-trace-icons")
+        return told.exists ? told.label.components(separatedBy: ", ").filter { $0.hasPrefix("juggle ") }.count : 0
+    }
+
+    /// The drawn name in Home's bar with the room over it, that room alone, where only thrown dots come, and its first letter.
+    private func nameAndAir() -> (all: CGRect, air: CGRect, letter: CGRect) {
+        let f = atRest(app.buttons["bar-title"].firstMatch), h = f.width * 276 / 2203, top = f.midY - h / 2
+        return (CGRect(x: f.minX - 2, y: top - h * 0.75, width: f.width + 4, height: h * 1.75 + 2),
+                CGRect(x: f.minX + f.width * 0.25, y: top - h * 0.7, width: f.width * 0.5, height: h * 0.62),
+                CGRect(x: f.minX, y: top, width: f.width * 0.12, height: h))
     }
 
     /// So it does from an experiment over an essay, from Latest, from a search result and from About over Settings, and no sheet comes back.
@@ -298,5 +327,44 @@ final class HomeTests: FingerCase {
         openCard(.attention)
         tap(app.buttons["bar-title"].firstMatch, "the logo on Home")
         homeIsFresh("on Home itself")
+        until("each of the five taps has juggled the name once, and not \(juggles)") { juggles == 5 }
+        theNameJugglesAndComesToRest()
+    }
+
+    /// The juggle is stopped at 300 milliseconds, with the dots in the air over the name. A second tap changes nothing, another tab, a turn
+    /// and another app leave the name at rest and right, and a swipe back to Home moves nothing.
+    private func theNameJugglesAndComesToRest() {
+        ToolWaits.off()                      // the tool would wait for the name to come to rest, which a reader does not
+        launch(.fresh, ["-uiTestingJuggleAt", "300"])
+        let at = nameAndAir(), rest = settledLook(at.all), letter = look(at.letter), logo = app.buttons["bar-title"].firstMatch
+        XCTAssertLessThan(look(at.air).ink, Self.blankInk, "nothing stands over the name at rest")
+        func isAtRest(_ when: String, line: UInt = #line) {
+            XCTAssertLessThan(settledLook(at.all).differs(from: rest), Self.sameLook, "\(when) the name stands as before", line: line)
+        }
+        openFromItsCard(.talkingMachine)
+        tap(app.readerLogo, "the logo over an essay")
+        dotsFly(over: at.air, "over Home, after a tap in an essay,")
+        XCTAssertFalse(app.readerLogo.exists, "Home stands before its name moves")
+        XCTAssertLessThan(look(at.letter).differs(from: letter), Self.sameLook, "the A keeps still")
+        say("the tool finds the logo in a finger's reach while its dots are in the air: \(logo.isHittable)")
+        tapOver(logo, left: 30, "the logo, with its dots in the air")
+        dotsFly(over: at.air, "after a second tap on it")
+        goTo("Latest")
+        goTo("Home")
+        isAtRest("after another tab")
+
+        tap(logo, "the logo on Home")
+        dotsFly(over: at.air, "on Home itself")
+        turn(.landscapeLeft)
+        turn(.portrait)
+        leaveAndReturn()
+        isAtRest("after a turn and another app")
+        until("two juggles, one for each tap at rest, and not \(juggles)") { juggles == 2 }
+
+        openFromItsCard(.talkingMachine)
+        leaveTheReader()
+        sleep(2)
+        isAtRest("after a swipe back")
+        XCTAssertEqual(juggles, 2, "a swipe back moves nothing")
     }
 }
