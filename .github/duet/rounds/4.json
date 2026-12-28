@@ -1,5 +1,5 @@
 {
-"pro": [
+"ipad": [
 {
 "do": "swap",
 "to": "this",
@@ -234,7 +234,7 @@
 "settle": 0
 }
 ],
-"se": [
+"mini": [
 {
 "do": "swap",
 "to": "this",

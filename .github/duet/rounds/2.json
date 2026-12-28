@@ -1,5 +1,5 @@
 {
-"pro": [
+"ipad": [
 {
 "do": "swap",
 "to": "this",
@@ -40,7 +40,6 @@
 "do": "tap",
 "name": "h",
 "label": "Home",
-"type": "button",
 "settle": 1.5,
 "shot": false
 },
@@ -203,7 +202,6 @@
 "do": "tap",
 "name": "e",
 "label": "Experiments",
-"type": "button",
 "settle": 1.5,
 "shot": false
 },
@@ -259,7 +257,6 @@
 "do": "tap",
 "name": "h",
 "label": "Home",
-"type": "button",
 "settle": 1.5,
 "shot": false
 },
@@ -392,7 +389,6 @@
 "do": "tap",
 "name": "h",
 "label": "Home",
-"type": "button",
 "settle": 1.5,
 "shot": false
 },
@@ -505,7 +501,7 @@
 "settle": 0.8
 }
 ],
-"se": [
+"mini": [
 {
 "do": "swap",
 "to": "this",
@@ -546,7 +542,6 @@
 "do": "tap",
 "name": "h",
 "label": "Home",
-"type": "button",
 "settle": 1.5,
 "shot": false
 },
@@ -709,7 +704,6 @@
 "do": "tap",
 "name": "e",
 "label": "Experiments",
-"type": "button",
 "settle": 1.5,
 "shot": false
 },
@@ -765,7 +759,6 @@
 "do": "tap",
 "name": "h",
 "label": "Home",
-"type": "button",
 "settle": 1.5,
 "shot": false
 },
@@ -898,7 +891,6 @@
 "do": "tap",
 "name": "h",
 "label": "Home",
-"type": "button",
 "settle": 1.5,
 "shot": false
 },

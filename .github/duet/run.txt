@@ -1,8 +1,8 @@
-The eleven review steps on iPhone 17 Pro and iPhone SE
+The eleven review steps on iPad Pro 13 and iPad mini
 app: main 892a6d76
-devices: pro se
+devices: ipad mini
 commit: 892a6d7675d6b65ea78d4da41c1913d310b5f1b8
 site: ec7846cca2df345a6594d896f626ca6d59974f7b
 wait: 5
 where: mac
-try: 001144
+try: 001430

@@ -1,5 +1,5 @@
 {
-"pro": [
+"ipad": [
 {
 "do": "swap",
 "to": "this",
@@ -32,7 +32,6 @@
 "do": "tap",
 "name": "h",
 "label": "Home",
-"type": "button",
 "settle": 1.5,
 "shot": false
 },
@@ -81,7 +80,6 @@
 "do": "tap",
 "name": "e",
 "label": "Experiments",
-"type": "button",
 "settle": 1.5,
 "shot": false
 },
@@ -111,7 +109,6 @@
 "do": "tap",
 "name": "h",
 "label": "Home",
-"type": "button",
 "settle": 1.5,
 "shot": false
 },
@@ -177,7 +174,6 @@
 "do": "tap",
 "name": "r2-home",
 "label": "Home",
-"type": "button",
 "settle": 1.5,
 "shot": false
 },
@@ -230,7 +226,6 @@
 "do": "tap",
 "name": "r2-latest",
 "label": "Latest",
-"type": "button",
 "settle": 1.5
 },
 {
@@ -362,22 +357,12 @@
 "group": "r3"
 },
 {
-"do": "exists",
-"name": "r3-list-button-under-sheet",
-"wait": 0.8,
-"shot": false,
-"settle": 0,
+"do": "tap",
+"name": "r3-contents-again",
 "label": "Contents",
 "type": "button",
-"group": "r3"
-},
-{
-"do": "tap",
-"name": "r3-contents-shut",
-"label": "Close",
-"type": "button",
+"settle": 1.6,
 "wait": 2,
-"settle": 1.5,
 "group": "r3"
 },
 {
@@ -451,7 +436,7 @@
 "settle": 0.8
 }
 ],
-"se": [
+"mini": [
 {
 "do": "swap",
 "to": "this",
@@ -484,7 +469,6 @@
 "do": "tap",
 "name": "h",
 "label": "Home",
-"type": "button",
 "settle": 1.5,
 "shot": false
 },
@@ -533,7 +517,6 @@
 "do": "tap",
 "name": "e",
 "label": "Experiments",
-"type": "button",
 "settle": 1.5,
 "shot": false
 },
@@ -563,7 +546,6 @@
 "do": "tap",
 "name": "h",
 "label": "Home",
-"type": "button",
 "settle": 1.5,
 "shot": false
 },
@@ -629,7 +611,6 @@
 "do": "tap",
 "name": "r2-home",
 "label": "Home",
-"type": "button",
 "settle": 1.5,
 "shot": false
 },
@@ -682,7 +663,6 @@
 "do": "tap",
 "name": "r2-latest",
 "label": "Latest",
-"type": "button",
 "settle": 1.5
 },
 {
@@ -814,22 +794,12 @@
 "group": "r3"
 },
 {
-"do": "exists",
-"name": "r3-list-button-under-sheet",
-"wait": 0.8,
-"shot": false,
-"settle": 0,
+"do": "tap",
+"name": "r3-contents-again",
 "label": "Contents",
 "type": "button",
-"group": "r3"
-},
-{
-"do": "tap",
-"name": "r3-contents-shut",
-"label": "Close",
-"type": "button",
+"settle": 1.6,
 "wait": 2,
-"settle": 1.5,
 "group": "r3"
 },
 {

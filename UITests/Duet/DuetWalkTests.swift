@@ -535,7 +535,8 @@ final class DuetWalkTests: XCTestCase {
         if let v = s["has"] as? String { parts.append(NSPredicate(format: "label CONTAINS[c] %@", v)) }
         if let v = s["id"] as? String { parts.append(NSPredicate(format: "identifier == %@", v)) }
         if let v = s["idhas"] as? String { parts.append(NSPredicate(format: "identifier BEGINSWITH %@", v)) }
-        var q = stage.descendants(matching: kind)
+        let page = (s["web"] as? Bool) ?? false   // a thing of the page itself, not of the app's own bars and sheets
+        var q = (page && !onBoard ? app.webViews.firstMatch : stage).descendants(matching: kind)
         if !parts.isEmpty { q = q.matching(NSCompoundPredicate(andPredicateWithSubpredicates: parts)) }
         let nth = Int(num(s, "nth", 0))
         let first = q.element(boundBy: nth)
