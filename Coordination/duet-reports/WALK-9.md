@@ -1,6 +1,6 @@
 892a6d76 is ready for App Review: not decided yet, two faults, and both can wait.
 
-This report grows with each job. So far jobs 1, 2, 5 and 6 are done, and most of jobs 3 and 4. Two short checks are left.
+This report grows with each job. So far jobs 1, 2, 5 and 6 are done, and most of jobs 3 and 4. One short check is left.
 
 I walked `main` at `892a6d76` on 27 and 28 December 2026, on simulators. I made the build myself from that commit. The site's copy stood at `ec7846c`.
 
@@ -11,7 +11,7 @@ I walked `main` at `892a6d76` on 27 and 28 December 2026, on simulators. I made 
    2. Go back to the essay. In the list of contents on the page tap the word "Appendix".
    3. Go Home.
 
-   Home now offers "Folding a Protein, Folding a Shirt". The essay from the first step opens at its appendix, and the reader's place in it is gone. [iPhone 17 Pro: Home before, the link, after the tap, Home after, the essay opened again](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-9/appendix-link.jpg). "Folding a Protein, Folding a Shirt" did the same on iPad mini, also after I quit the app. [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52204192351/round-2/mini/007-lb-start.jpg). "A Likely Story" and "How Attention Works in a Transformer" have the same link. The links to a single part, like "B. Words to know", do not do this. The app's script tells a look at the appendix from reading by the part that the link leads to, and this link leads to the heading above the parts (`look` in `Contract/reader.js`).
+   Home now offers "Folding a Protein, Folding a Shirt". The essay from the first step opens at its appendix, and the reader's place in it is gone. [iPhone 17 Pro: Home before, the link, after the tap, Home after, the essay opened again](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-9/appendix-link.jpg). "Folding a Protein, Folding a Shirt" did the same on iPad mini, also after I quit the app. [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52204192351/round-2/mini/007-lb-start.jpg). "A Likely Story" did it on iPad mini. "How Attention Works in a Transformer" has the same link, and I did not try it. The links to a single part, like "B. Words to know", do not do this. The app's script tells a look at the appendix from reading by the part that the link leads to, and this link leads to the heading above the parts (`look` in `Contract/reader.js`).
 2. **A look at the appendix can make an essay count as read when the device is turned. It can wait for the next build.** On iPhone 17 Pro, iPhone SE, iPad mini and the open iPhone Duo, though not every time. These are the steps on iPhone 17 Pro:
    1. Hold the phone upright. Open "A Likely Story" and scroll five times, so that you are near its start.
    2. In Contents tap "Sources", and scroll down twice in it.
@@ -70,6 +70,7 @@ I walked it on iPhone 17 Pro, on iPad mini upright and on its side, on iPhone Du
 - **By Contents.** The part opens at its top, and the dot in Contents moves to it. [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/mini/015-wc-to-sources.jpg).
 - **Turned in the middle of a part.** The same lines stay at the top of the screen, and they are still there after the turn back. [Before](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/mini/017-wc-down2.jpg), [on its side](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/mini/018-wc-turned.jpg), [turned back](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/mini/019-wc-turned-back.jpg).
 - **Quit in the middle of a part.** The app starts again in the same essay, at the line where the reader left the essay itself, and the list is closed. Home offers the same essay. The two faults above are the exceptions. [Started again](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/mini/011-wl-start.jpg), [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/mini/012-wl-home.jpg).
+- **In half of an iPad's screen.** With the app's bar away, the slim bar starts to the right of the window's three buttons, on both iPads. One tap on its X closes the part. Two small things can wait. In half of an iPad mini's screen the bar has so little room beside "Back to the essay" that the title is cut to "H..". And when a link opens a part while the app's bar is away, the word "Appendix" stands under the window's buttons until the reader scrolls. [iPad mini twice, with the app's bar, and iPad Pro 13](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-9/slim-half.jpg).
 
 ## A reader who cannot see
 
