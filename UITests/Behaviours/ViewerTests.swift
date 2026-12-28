@@ -262,8 +262,6 @@ final class ViewerTests: FingerCase {
             appears(today, "today's picture")
             appears(fold, "the line About Still Point")
             let line = atRest(fold), room = readable
-            XCTAssertGreaterThan(look(today.frame.intersection(room)).ink, 0.05, "\(size): today's picture is drawn, with no connection too")
-            XCTAssertFalse(any("picture-failed").exists, "\(size): no picture says that it did not come")
             say("\(size): today's picture \(today.frame), the line \(line) in \(room)")
             XCTAssertTrue(line.maxY <= room.maxY && line.maxX <= window.maxX && isInReach(fold), "\(size): the line can be tapped with no scroll")
             if size == "L", isPad {
@@ -275,6 +273,8 @@ final class ViewerTests: FingerCase {
                 XCTAssertEqual(atRest(today).midX, fold.frame.midX, accuracy: 2, "and so it does on its side")
                 turn(.portrait)
             }
+            todaysPictureIsDrawn(size)
+            bring(fold, "the line About Still Point, over today's picture")
             let first = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH[c] 'A Catalogue of Ninety-Nine Works'")).firstMatch
             let last = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'The goal is stillness.'")).firstMatch
             XCTAssertFalse(last.exists, "\(size): the introduction is closed at first")
@@ -290,5 +290,24 @@ final class ViewerTests: FingerCase {
             tap(fold, "the line About Still Point")
             goes(last, "\(size): the introduction, after a second tap on the line")
         }
+    }
+
+    /// The picture has come, with no connection too, and stands on the glass. Another one comes each day, and some are nearly white. So
+    /// nothing is asked of how dark it is: its place while it waits, or when nothing came, has one shade from edge to edge, and each of the
+    /// 99 has 47 shades of grey or more in its first 250 points (28 December 2026, on a phone's width).
+    private func todaysPictureIsDrawn(_ size: String) {
+        let place = any("app-trace-today")
+        until("\(size): today's picture has come, and not '\(place.label)'") { place.label == "loaded" }
+        func inSight() -> CGRect { atRest(place).intersection(readable) }
+        var seen = inSight()
+        let need = min(250, place.frame.height - 1)
+        for _ in 0..<6 where seen.isNull || seen.height < need {
+            drag(-min(readable.height * 0.6, max(60, need - (seen.isNull ? 0 : seen.height) + 20)))
+            seen = inSight()
+        }
+        guard !seen.isNull, seen.height >= need else { return XCTFail("\(size): today's picture does not come into sight: \(place.frame) in \(readable)") }
+        let shades = Set(look(seen.insetBy(dx: 3, dy: 3)).px).count
+        say("\(size): today's picture has \(shades) shades in \(seen)")
+        XCTAssertGreaterThan(shades, 20, "\(size): today's picture is drawn, and its place is not one flat shade")
     }
 }
