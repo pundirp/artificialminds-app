@@ -1,0 +1,3 @@
+000 host [browse-artificial-mind-of-your-own/a-talking-machine-of-your-own.html] 312 ms: host browse artificial-mind-of-your-own/a-talking-machine-of-your-own.html: ok
+001 shot [w4-first] 0 ms: picture only | APP NOT IN FRONT (state 1)
+003 walk [w4] 7994 ms: end after 1 screens

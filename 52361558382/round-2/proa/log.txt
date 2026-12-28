@@ -1,0 +1,6 @@
+000 host [browse-A-Salon-of-Witnesses/who-killed-aldous-finch.html] 308 ms: host browse A-Salon-of-Witnesses/who-killed-aldous-finch.html: ok
+001 shot [w5-first] 0 ms: picture only | APP NOT IN FRONT (state 1)
+023 walk [w5] 48932 ms: end after 21 screens
+023 host [browse-A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html] 323 ms: host browse A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html: ok
+024 shot [w6-first] 0 ms: picture only | APP NOT IN FRONT (state 1)
+055 walk [w6] 70046 ms: end after 30 screens

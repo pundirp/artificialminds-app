@@ -1,0 +1,6 @@
+000 host [browse-feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html] 216 ms: host browse feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html: ok
+001 shot [w8-first] 0 ms: picture only | APP NOT IN FRONT (state 1)
+066 walk [w8] 188764 ms: end after 64 screens
+066 host [browse-folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html] 317 ms: host browse folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html: ok
+067 shot [w9-first] 0 ms: picture only | APP NOT IN FRONT (state 1)
+138 walk [w9] 225535 ms: end after 70 screens
