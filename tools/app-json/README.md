@@ -22,9 +22,13 @@ A line that starts with `LOOK:` is no fault. It names something to look at, for 
 ## What the site has to say for a new piece
 
 - **A new essay:** a card on the home page, an entry in the site map, an entry in `search-index.json`, and on its own page the description, the share picture with its size and words, and `article:published_time` with the day.
+  Name every picture whole in the page. The app cannot see a name that a script puts together, so it fetches such a picture again at each opening and may not have it offline.
+  The Menu looks for a drawing at `img/menu/p<id>.webp` and shows the card's picture without it.
 - **A new experiment:** a card on its essay's page, a line in the site map under "Experiments", and an entry in `search-index.json`.
 - **A picture:** `stillpoint/data.js` alone. The id of a picture that is taken out goes into `GALLERY_RETIRED`.
 - **A page that moved:** a page at the old address that sends the reader on, as the site does today.
+- **An essay that is taken off:** its card, its line in the site map and its entry in `search-index.json` go. Readers get no word about it. Look for its title in the other essays, because they keep it.
+- **The number of pictures:** the words "Ninety-nine pictures" on the home page, the two gallery pages and the site map are typed by hand. Change them when pictures come or go.
 - **A changed text:** `article:modified_time` on the page. The app marks the essay "Updated" in Latest by that date alone.
 
 The first seventeen pieces keep the short ids the app has always known them by. They stand in the table `LASTING` in the tool. A new piece needs no line there: its id is its `id` in `search-index.json`, and it must not change later.
