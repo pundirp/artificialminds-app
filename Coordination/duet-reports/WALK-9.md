@@ -1,12 +1,18 @@
-892a6d76 is ready for App Review: not decided yet, one fault, and it can wait.
+892a6d76 is ready for App Review: not decided yet, two faults, and both can wait.
 
-This report grows with each job. So far jobs 1, 2, 5 and 6 are done, and most of jobs 3 and 4. The fault below is being narrowed down.
+This report grows with each job. So far jobs 1, 2, 5 and 6 are done, and most of jobs 3 and 4. The second fault below is being narrowed down.
 
 I walked `main` at `892a6d76` on 27 and 28 December 2026, on simulators. I made the build myself from that commit. The site's copy stood at `ec7846c`.
 
 ## The faults
 
-1. **A turned device can lose the reader's place. It can wait for the next build.** On iPad mini held sideways and on the open iPhone Duo. These are the steps:
+1. **The link "Appendix" makes an essay count as read. It can wait for the next build.** On iPhone 17 Pro and iPad mini. These are the steps:
+   1. Open "Your Order Is on the Truck" and read a little. Go Home, and Home offers that essay.
+   2. Go back to the essay. In the list of contents on the page tap the word "Appendix".
+   3. Go Home.
+
+   Home now offers "Folding a Protein, Folding a Shirt". The essay from the first step opens at its appendix, and the reader's place in it is gone. [iPhone 17 Pro: Home before, the link, after the tap, Home after, the essay opened again](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-9/appendix-link.jpg). "Folding a Protein, Folding a Shirt" did the same on iPad mini, also after I quit the app. [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52204192351/round-2/mini/007-lb-start.jpg). "A Likely Story" and "How Attention Works in a Transformer" have the same link. The links to a single part, like "B. Words to know", do not do this. The app's script tells a look at the appendix from reading by the part that the link leads to, and this link leads to the heading above the parts (`look` in `Contract/reader.js`).
+2. **A turned device can lose the reader's place. It can wait for the next build.** On iPad mini held sideways and on the open iPhone Duo. These are the steps:
    1. Open "A Likely Story" and scroll five times, so that you are near its start.
    2. In Contents tap "Sources", and scroll down twice in it.
    3. Turn the device upright and then back.
@@ -86,3 +92,28 @@ I walked every tab, a card on Home, one essay, one experiment, a picture with it
 - **iPhone 17 Pro Max:** [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-1/max/002-x-home.jpg), [Home on its side](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-1/max/004-x-home-left.jpg), [a card](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-1/max/023-x-card-left.jpg), [the essay](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-1/max/029-xe-left.jpg), [the experiment](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-1/max/046-xx-left.jpg), [the viewer](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-1/max/051-x-note-left.jpg).
 - **iPhone Duo, folded:** [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-1/duo/002-x-home.jpg), [a card on its side](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-1/duo/023-x-card-left.jpg), [Contents on its side](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-1/duo/040-xe-contents-left.jpg), [the experiment](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-1/duo/046-xx-left.jpg), [the viewer](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-1/duo/051-x-note-left.jpg).
 - **iPhone Duo, open:** [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-2/duo/002-x-home-open.jpg), [a card](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-2/duo/022-x-card-open.jpg), [Contents](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-2/duo/039-xe-open-contents.jpg), [the experiment](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-2/duo/048-xx-up-open.jpg), [the viewer](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-2/duo/050-x-note-open.jpg), [Share](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-2/duo/060-x-share-open.jpg).
+
+## What I could not test
+
+- **A real iPhone or iPad.** Everything ran on simulators with my own build. I did not see a build from TestFlight.
+- **VoiceOver itself.** I read the list of what it is given. I did not hear it.
+- **Real airplane mode.** Step 1 ran with the app's own switch for tests, which cuts its network.
+- **The live website.** The app showed the public copy of the site at `ec7846c`, served from the same Mac.
+- **What leaves the app.** I did not press Send a message, the rows of Share that open another app, or the links to other websites.
+- **Full Keyboard Access.** The simulator does not pass my Tab key to it, as in WALK-8.
+
+## Open questions
+
+1. Should the two faults above wait for the next build, as I suggest, or be mended first?
+2. Should the review notes say "The list button opens Contents" in step 3 and "Scroll below the websites" in step 11? Both would help a reviewer with an iPhone.
+3. Should the button of the slim bar say what it closes, like "Close Sources"? This is for the website.
+
+## For the owner's ten minutes with a real iPhone
+
+1. **The opening.** Close the app fully and open it, three times. Look for a white page before the drop falls.
+2. **The folded appendix.** Open "Same Camera, New Lens" and scroll to its end. Open part A, read down in it, close it with the X, and see that the list comes back under your eye.
+3. **A turn in a part.** Hold the phone on its side, open an essay near its start, open Sources by Contents, turn the phone upright and go Home. Home should still offer that essay.
+4. **VoiceOver.** Turn it on, open one part of an appendix and swipe through the first lines. Listen for "collapsed" and "expanded" on the rows, and see whether the frame stands round the row it speaks.
+5. **Spotlight.** Open the app once, wait a minute, swipe down on the Home Screen and type "Aldous Finch". Scroll below the websites and tap the article.
+6. **The gallery with no connection.** Turn on "Keep the gallery's pictures offline" in Settings, wait until it is done, turn on airplane mode and open a picture that you have not opened before.
+7. **Send a message.** Tap the row in Settings and see that Safari opens with the form.
