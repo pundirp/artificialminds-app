@@ -1,0 +1,68 @@
+001 launch [r11b-open] 4221 ms: launched with []
+001 root [root] 135 ms: at the tabs after 0 taps
+001 wait [w] 8010 ms: waited
+002 home [r11b-home] 583 ms: home
+003 drag [r11b-pulled] 745 ms: dragged
+004 type [r11b-typed] 538 ms: typed 'Aldous Finch', keyboard shown before
+005 drag [r11b-scrolled] 1015 ms: dragged
+006 tap [r11b-ours] 1805 ms: tap 'Who Killed Aldous Finch? A Transformer Explainer, Solve the murder and you will ' id=Identifier:ResultCell,Section:2,Row:0 [0,584 402x96]
+007 frames [r11b-then] 155 ms: app (0.0, 0.0, 402.0, 874.0), first window (0.0, 0.0, 402.0, 874.0), state 4, board (0.0, 0.0, 402.0, 874.0)
+008 shot [r11b-later] 0 ms: picture only
+009 launch [a-open] 4699 ms: launched with []
+009 root [root] 2437 ms: at the tabs after 1 taps
+009 tap [menu] 1768 ms: tap 'Menu' id= [354,64 44x44]
+009 tap [menu-all] 1821 ms: tap 'Load more' id=menu-more [133,685 134x44]
+009 until [menu-to-10] 3524 ms: in sight after 2 swipes: '12, Same Camera, New Lens LoRA Fine‑Tuning' id=tile-10 [207,581 179x194]
+010 tap [rd-open] 1933 ms: tap '12, Same Camera, New Lens LoRA Fine‑Tuning' id=tile-10 [207,587 179x194]
+074 walk [rd-read] 143193 ms: end after 63 screens
+075 until [rd-list] 3803 ms: in sight after 1 swipes: 'A How the adapters were trained' id= [16,383 370x46]
+    SPEAK ready
+075 dump-only [rd-l] 99 ms: picture only
+075 reach [rd-a-reach] 2237 ms: in the middle after 0 moves: 'A How the adapters were trained' id= [16,491 370x46]
+076 tap [rd-a-opened] 2832 ms: tap 'A How the adapters were trained' id= [16,491 370x46]
+076 drag [rd-a-d1] 1785 ms: dragged
+076 drag [rd-a-d2] 1830 ms: dragged
+077 drag [rd-a-d3] 1817 ms: dragged
+078 drag [rd-a-bar-back] 1721 ms: dragged
+078 dump-only [rd-a-in-l] 185 ms: picture only
+079 tap [rd-a-shut] 3919 ms: tap 'Close' id= [342,141 44x33]
+079 tap [rd-a-again] 2761 ms: tap 'A How the adapters were trained' id= [16,263 370x46]
+092 walk [rd-a-read] 36391 ms: end after 12 screens
+092 reach [rd-a-row] 9689 ms: in the middle after 7 moves: 'A How the adapters were trained' id= [16,-8463 370x46]
+093 tap [rd-a-shut-row] 3888 ms: tapped after a scroll by the test: 'A How the adapters were trained' id= [16,2042 370x46]
+093 reach [rd-b-reach] 2243 ms: in the middle after 0 moves: 'B Where the strips sit inside a transformer' id= [16,521 370x69]
+094 tap [rd-b-opened] 2784 ms: tap 'B Where the strips sit inside a transformer' id= [16,521 370x69]
+094 drag [rd-b-d1] 1442 ms: dragged
+094 drag [rd-b-d2] 1472 ms: dragged
+095 drag [rd-b-d3] 1462 ms: dragged
+096 drag [rd-b-bar-back] 1334 ms: dragged
+096 dump-only [rd-b-in-l] 105 ms: picture only
+097 tap [rd-b-shut] 2812 ms: tap 'Close' id= [342,141 44x33]
+097 tap [rd-b-again] 2757 ms: tap 'B Where the strips sit inside a transformer' id= [16,263 370x69]
+101 walk [rd-b-read] 11627 ms: end after 3 screens
+101 reach [rd-b-row] 5503 ms: in the middle after 3 moves: 'B Where the strips sit inside a transformer' id= [16,-1908 370x69]
+102 tap [rd-b-shut-row] 2829 ms: tap 'B Where the strips sit inside a transformer' id= [16,304 370x69]
+102 reach [rd-c-reach] 2268 ms: in the middle after 0 moves: 'C Glossary' id= [16,373 370x46]
+103 tap [rd-c-opened] 2789 ms: tap 'C Glossary' id= [16,373 370x46]
+103 drag [rd-c-d1] 1477 ms: dragged
+103 drag [rd-c-d2] 1499 ms: dragged
+104 drag [rd-c-d3] 1516 ms: dragged
+105 drag [rd-c-bar-back] 1362 ms: dragged
+105 dump-only [rd-c-in-l] 107 ms: picture only
+106 tap [rd-c-shut] 2560 ms: NOT FOUND label=Close type=button
+106 tap [rd-c-again] 4004 ms: tapped after a scroll by the test: 'C Glossary' id= [16,-868 370x46]
+108 walk [rd-c-read] 7047 ms: end after 1 screens
+108 reach [rd-c-row] 5832 ms: in the middle after 2 moves: 'C Glossary' id= [16,-114 370x46]
+109 tap [rd-c-shut-row] 2779 ms: tap 'C Glossary' id= [16,167 370x46]
+109 reach [rd-d-reach] 4212 ms: in the middle after 1 moves: 'D Sources' id= [16,1049 370x46]
+110 tap [rd-d-opened] 2896 ms: tap 'D Sources' id= [16,181 370x46]
+110 drag [rd-d-d1] 1514 ms: dragged
+110 drag [rd-d-d2] 1514 ms: dragged
+111 drag [rd-d-d3] 1539 ms: dragged
+112 drag [rd-d-bar-back] 1400 ms: dragged
+112 dump-only [rd-d-in-l] 115 ms: picture only
+113 tap [rd-d-shut] 2567 ms: NOT FOUND label=Close type=button
+113 tap [rd-d-again] 4137 ms: tapped after a scroll by the test: 'D Sources' id= [16,-1547 370x46]
+115 walk [rd-d-read] 7053 ms: end after 1 screens
+115 reach [rd-d-row] 5838 ms: in the middle after 2 moves: 'D Sources' id= [16,-68 370x46]
+116 tap [rd-d-shut-row] 2815 ms: tap 'D Sources' id= [16,108 370x46]
