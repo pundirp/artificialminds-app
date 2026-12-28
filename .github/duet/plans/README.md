@@ -6,7 +6,7 @@ A plan is a list of steps for each simulator. `walk11f.py` holds the plans for b
 - `b65c` on `pro se ipad mini`: Contents with its numbers and sections, the icon of Copy link, the Menu's field and what comes after it, About Still Point, and what comes after the way back to Settings
 - `b65b` on `pro ipad se`: the eleven steps of the review notes, the logo, and Bold Text on an iPhone
 
-`walk11c.py` holds `web3` and `web2`, the website in Safari, on `sea proa seb prob`.
+`walk11c.py` holds `web4`, the website in Safari, on `sea proa seb prob`.
 
 To start one, from the top of this branch:
 

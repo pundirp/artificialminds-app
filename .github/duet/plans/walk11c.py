@@ -77,6 +77,12 @@ P["web1"]=[{"sea":searchweb()+appx(10,"a10",ROWS["10"]),"proa":searchweb()+appx(
 P["web2"]=[{"sea":pageweb(4,.7)+pageweb(8,.7),"proa":sum([[HOST("browse","can-artificial-minds-feel/"+e+".html"),S("x-"+e[:3],settle=3),SW_("x-"+e[:3]+"w",30)] for e in EXPS],[]),"seb":pageweb(5,.7)+pageweb(1,.7),"prob":pageweb(10)+pageweb(0)}]
 P["web3"]=[{"sea":searchweb()+pageweb(3,.7),"proa":searchweb()+pageweb(1),"seb":pageweb(7,.7)+pageweb(0,.7),"prob":pageweb(4)+pageweb(7)}]
 P["websearch"]=[{"sea":searchweb(),"proa":searchweb()}]
+def searchweb2(n="wt"):   # the address that the magnifying glass on Home leads to (a link in Safari is never tapped here), the word typed, the field tapped again, Clear; then the same from the site map's own button
+    L=lambda nm: ST(LIST(nm))
+    a=[HOST("browse","index.html"),S(n+"-home",settle=4),FILM("home-web-search"),HOST("browse","site-map/site-map.html#search"),S(n+"-open",settle=4),L(n+"-open-l"),ST(T(n+"-field",type="field",web=True,wait=3,settle=2)),ST(TYPE("thermostat",n+"-typed",settle=0.6)),S(n+"-later",settle=2.5),L(n+"-later-l"),ST(T(n+"-again",type="field",web=True,wait=2,settle=2)),L(n+"-again-l"),CUT]
+    a+=[ST(DOWN(n+"-down")),ST(DOWN(n+"-down2")),HOST("browse","site-map/site-map.html"),S(n+"-map",settle=4),FILM("home-web-map"),ST(T(n+"-map-open",label="search",type="button",web=True,wait=3,settle=2.5)),ST(TYPE("thermostat",n+"-map-typed",settle=0.6)),S(n+"-map-later",settle=2.5),L(n+"-map-later-l"),CUT]
+    return a
+P["web4"]=[dict(P["web2"][0],sea=searchweb2()+pageweb(8,.7),proa=searchweb2()+P["web2"][0]["proa"])]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)
