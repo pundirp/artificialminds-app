@@ -8,7 +8,7 @@
 | 6. Build 64, `e31b588b` | Under way. The press of the logo and its juggle are right, with one small thing that can wait. Nine of ten books on Amazon and the eleven steps still run. |
 | 1. The file that lets the app follow the website | Done. The tool is written, and the rehearsal of launch day held in all cases but one. The one is an essay that is taken off while a reader has it open. The tool now works around it, and I saw that this holds. |
 | 3. The reviewer who wants to say no | Done, with nine points below. None of them has to hold this build. |
-| 4. The app in other lives of a phone | Contrast, motion, dark mode, the largest text and a full disk are right. Bold text is right on iPad mini. Four languages are still to come. |
+| 4. The app in other lives of a phone | Done, but for bold text on an iPhone. Contrast, motion, dark mode, the largest text, a full disk, four languages and bold text on iPad mini are right. |
 | 5. The website on a phone | Half done. Six essays, the menu and the folded appendix look right. The search box is still to come. |
 
 **What the next agent has to do first, if I stop here:** nothing waits on a repair. The plans for all walks are in the branch `duet/walk11`, and the branch `duet/app-json` holds the tool.
@@ -283,6 +283,7 @@ I walked every kind of screen on iPhone 17 Pro and iPad mini with the build `203
 
 | Life | What I saw |
 |---|---|
+| Arabic, Hindi, German and Japanese, with `e31b588b` | The app stays English and reads from left to right in all four: [Home in Arabic](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52389002885/round-1/pro/002-t-home-ar.jpg), [Settings in Hindi](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52389002885/round-1/mini/029-t-set-hi.jpg), [Latest in Japanese](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52389002885/round-1/pro/064-t-latest-ja.jpg). Search works with [an Arabic keyboard](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52389002885/round-1/pro/008-t-typed-ar.jpg). The typed word stands at the field's right end there, as Arabic does. Months and sizes are in English. |
 | Increase Contrast | Nothing cut and nothing unreadable: [Settings](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361331629/round-1/pro/039-t-set-contrast.jpg), [an essay](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361331629/round-1/pro/042-q-contrast-open.jpg) |
 | Reduce Motion | The same screens, and nothing is missing: [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361331629/round-1/pro/052-t-home-still.jpg) |
 | Bold Text and Reduce Transparency, on iPad mini with `e31b588b` | The app's own words are bold, and every sheet is solid. Nothing is cut: [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52388184091/round-1/mini/026-t-home-bold.jpg), [Search](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52388184091/round-1/mini/032-t-typed-bold.jpg), [Settings](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52388184091/round-1/mini/033-t-set-bold.jpg). The essays keep their usual weight, because they are web pages. |
