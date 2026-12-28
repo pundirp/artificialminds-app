@@ -43,7 +43,7 @@ The essay opened again at the reader's line. [iPhone 17 Pro: the essay, turned, 
 
 ### A reader who does read to the end
 
-I read essays to their end in five ways and then went Home. Home offered the next essay 27 times out of 27, and after the last essay of the list it offered the first one again.
+I read essays to their end in five ways and then went Home. Home offered the next essay 30 times out of 30, and after the last essay of the list it offered the first one again.
 
 | How I read | Counted as read |
 |---|---|
@@ -53,11 +53,11 @@ I read essays to their end in five ways and then went Home. Home offered the nex
 | By fast swipes, turned twice at once | all four devices |
 | As far as the red square and no further, then turned twice | all four devices |
 | A look at a part by a link in the text, "Back to the essay", then to the end | all four devices |
-| A look at "Sources" from Contents, back to a chapter, then to the red square | iPad mini. The phones and the Duo are still to come. |
+| A look at "Sources" from Contents, back to a chapter, then to the red square | iPhone 17 Pro, iPhone SE and iPad mini, each of them |
 
 [iPhone SE: Home after "Who Learns Faster, a Toddler or a Chatbot?"](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52316340914/round-1/se/045-e1-home.jpg), [iPhone 17 Pro: Home after the turns](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52316340914/round-2/pro/071-e5-home.jpg), [the open Duo](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52316340914/round-2/duo/100-e7-home.jpg), [iPad mini: Home after a look at "Sources"](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52316340914/round-2/mini/078-e8-home.jpg).
 
-**One small thing, and it can wait.** On iPad mini and the open Duo I looked at "Sources" from Contents and jumped back to a chapter, so "Sources" stayed open under the essay. Then I threw the page to its foot with 45 fast swipes and never rested at the essay's end. This essay did not count as read, 2 times out of 2. A reader who stops at the red square is counted. [iPad mini: Home afterwards](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52316340914/round-1/mini/048-e4-home.jpg).
+**One small thing, and it can wait.** I looked at "Sources" from Contents and jumped back to a chapter, so "Sources" stayed open under the essay. Then I threw the page to its foot with 45 fast swipes and never rested at the essay's end. This essay did not count as read, on all four devices. Home went on offering it, at the chapter. A reader who stops at the red square is counted, and with the parts closed the same fast swipes count too. [iPad mini: Home afterwards](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52316340914/round-1/mini/048-e4-home.jpg), [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52318980825/round-2/pro/019-e4-home.jpg).
 
 ## Job 1. The file that lets the app follow the website
 
