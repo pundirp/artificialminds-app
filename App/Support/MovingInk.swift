@@ -237,15 +237,14 @@ final class LogoTap {
             guard ms != nil else {
                 // What stood over Home goes first. The reader went elsewhere, or it takes too long: then nothing plays.
                 if !home || (over != nil && over != covering) || told > 3000 { rest() }
-                else if over == nil, !Opening.shared.plays { ms = 0; InkPlay.note("logo", Int(LogoJuggle.milliseconds)) }
+                else if over == nil, !Opening.shared.plays { ms = 0; InkPlay.note("juggle", Int(LogoJuggle.milliseconds)) }
                 return
             }
             // A busy app draws less of it in a second, and skips nothing.
             passed += min(step, 50)
             if let at = TestSwitch.juggleAt, passed > at, held < 10_000 { held += step; passed = at }
             guard home, over == nil, passed < LogoJuggle.milliseconds else { return rest() }
-            ms = passed
-            InkPlay.drawn += 1
+            if ms != passed { ms = passed; InkPlay.drawn += 1 }
         }
     }
 
@@ -277,6 +276,7 @@ struct LogoInk: View {
                         ForEach(LogoOpening.dots.indices, id: \.self) { i in Stem(i: i).modifier(Lean(i: i, stem: LogoJuggle.stem(i, at: ms))) }
                         Juggled(ms: ms).fill()
                     }
+                    .accessibilityHidden(true)
                 }
             }
             .transaction { $0.animation = nil }

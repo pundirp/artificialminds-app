@@ -271,7 +271,7 @@ final class HomeTests: FingerCase {
     /// How often the name in Home's bar has juggled its dots since the start. The app says it half a second after each.
     private var juggles: Int {
         let told = any("app-trace-icons")
-        return told.exists ? told.label.components(separatedBy: ", ").filter { $0.hasPrefix("logo ") }.count : 0
+        return told.exists ? told.label.components(separatedBy: ", ").filter { $0.hasPrefix("juggle ") }.count : 0
     }
 
     /// The drawn name in Home's bar with the room over it, that room alone, where only thrown dots come, and its first letter.
@@ -339,8 +339,9 @@ final class HomeTests: FingerCase {
         dotsFly("over Home, after a tap in an essay,")
         XCTAssertFalse(app.readerLogo.exists, "Home stands before its name moves")
         XCTAssertLessThan(look(at.letter).differs(from: letter), Self.sameLook, "the A keeps still")
-        tap(logo, "the logo, with its dots in the air")
-        dotsFly("after a second tap")
+        say("the tool finds the logo in a finger's reach while its dots are in the air: \(logo.isHittable)")
+        tap(at: CGPoint(x: at.letter.midX, y: at.letter.midY))
+        dotsFly("after a second tap on it")
         goTo("Latest")
         goTo("Home")
         isAtRest("after another tab")
