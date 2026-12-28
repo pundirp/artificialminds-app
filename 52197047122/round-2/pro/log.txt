@@ -1,0 +1,121 @@
+000 root [root] 2985 ms: at the tabs after 1 taps
+000 tap [menu] 1690 ms: tap 'Menu' id= [354,64 44x44]
+000 tap [menu-all] 1786 ms: tap 'Load more' id=menu-more [133,685 134x44]
+000 until [menu-to-10] 3348 ms: in sight after 2 swipes: '12, Same Camera, New Lens LoRA Fine‑Tuning' id=tile-10 [207,581 179x194]
+000 tap [wl-open] 1849 ms: tap '12, Same Camera, New Lens LoRA Fine‑Tuning' id=tile-10 [207,587 179x194]
+000 reach [wl-r] 13660 ms: in the middle after 14 moves: 'Appendix B' id= [16,-12856 89x24]
+001 shot [wl-line] 0 ms: picture only
+002 tap [wl-tapped] 3956 ms: tapped after a scroll by the test: 'Appendix B' id= [16,-240 89x24]
+002 dump-only [wl-l] 104 ms: picture only
+003 drag [wl-down] 1481 ms: dragged
+004 drag [wl-nudge] 1376 ms: dragged
+005 rotate [wl-turned] 40 ms: turned to left
+006 rotate [wl-turned-back] 29 ms: turned to portrait
+007 tap [wl-back] 2908 ms: tap 'Back to the essay' id= [178,125 147x20]
+008 tap [wl-tapped2] 2742 ms: tap 'Appendix B' id= [16,486 89x24]
+009 drag [wl-down2] 1437 ms: dragged
+009 terminate [q] 1054 ms: quit
+009 host [start] 326 ms: host start plain: ok 2116
+009 wait [w] 5009 ms: waited | APP NOT IN FRONT (state 1)
+010 shot [wl-start] 0 ms: picture only
+010 dump-only [wl-start-l] 98 ms: picture only
+010 root [root] 2702 ms: at the tabs after 1 taps
+010 tap [h] 1609 ms: tap 'Home' id= [25,795 101x54]
+010 exists [wl-strip] 971 ms: there: 'Continue reading, Same Camera, New Lens LoRA Fine‑Tuning' id=continue-reading [22,517 358x80] at (22.0, 517.3333333333333, 358.0, 80.0)
+011 shot [wl-home] 0 ms: picture only
+012 tap [wl-strip-open] 1579 ms: tap 'Continue reading, Same Camera, New Lens LoRA Fine‑Tuning' id=continue-reading [22,517 358x80]
+012 root [root] 2696 ms: at the tabs after 1 taps
+012 tap [menu] 1567 ms: tap 'Menu' id= [354,64 44x44]
+012 tap [menu-all] 1645 ms: tap 'Load more' id=menu-more [133,685 134x44]
+012 until [menu-to-4] 1795 ms: in sight after 1 swipes: '5, A Likely Story' id=tile-4 [16,372 179x173]
+012 tap [wc-open] 1749 ms: tap '5, A Likely Story' id=tile-4 [16,274 179x173]
+012 drag [d0] 1630 ms: dragged
+012 drag [d1] 1600 ms: dragged
+012 drag [d2] 1597 ms: dragged
+012 drag [d3] 1605 ms: dragged
+012 drag [d4] 1619 ms: dragged
+013 shot [wc-place] 0 ms: picture only
+013 drag [nn] 1476 ms: dragged
+014 tap [wc-contents] 3391 ms: tap 'Contents' id= [266,64 44x44]
+015 tap [wc-to-sources] 3518 ms: tap 'Sources' id=contents-sources [16,688 370x48]
+015 dump-only [wc-l] 151 ms: picture only
+016 tap [wc-contents2] 3852 ms: tap 'Contents' id= [266,64 44x44]
+016 tap [wc-cshut] 3943 ms: tap 'Close' id= [346,72 44x44]
+017 drag [wc-down] 1806 ms: dragged
+018 drag [wc-down2] 1860 ms: dragged
+019 rotate [wc-turned] 29 ms: turned to left
+020 rotate [wc-turned-back] 29 ms: turned to portrait
+021 tap [wc-shut] 3858 ms: tap 'Close' id= [342,118 44x42]
+021 terminate [q] 1011 ms: quit
+021 host [start] 211 ms: host start plain: ok 2636
+021 wait [w] 5008 ms: waited | APP NOT IN FRONT (state 1)
+022 shot [wc-start] 0 ms: picture only
+022 dump-only [wc-start-l] 153 ms: picture only
+022 root [root] 3338 ms: at the tabs after 1 taps
+022 tap [h] 1635 ms: tap 'Home' id= [25,795 101x54]
+022 exists [wc-strip] 989 ms: there: 'Continue reading, A Likely Story' id=continue-reading [22,517 358x80] at (22.0, 517.3333333333333, 358.0, 80.0)
+023 shot [wc-home] 0 ms: picture only
+024 tap [wc-strip-open] 1632 ms: tap 'Continue reading, A Likely Story' id=continue-reading [22,517 358x80]
+024 root [root] 3228 ms: at the tabs after 1 taps
+024 tap [h] 1635 ms: tap 'Home' id= [25,795 101x54]
+024 tap [s] 1614 ms: tap 'Search' id= [266,64 44x44]
+024 tap [f] 1877 ms: tap 'Search Artificial Minds' id=search-field [56,73 272x42]
+024 clear [c] 727 ms: cleared
+025 type [ws-typed] 719 ms: typed 'Moffatt v. Air Canada', keyboard shown before
+025 dump-only [ws-typed-l] 20 ms: picture only
+026 tap [ws-open] 1253 ms: NOT FOUND id=search-row
+026 dump-only [ws-l] 20 ms: picture only
+027 drag [ws-down] 1017 ms: dragged
+028 back [ws-back] 675 ms: swiped from the left edge
+028 root [root] 1559 ms: at the tabs after 1 taps
+028 tap [s] 1611 ms: tap 'Search' id= [266,64 44x44]
+028 tap [f] 1688 ms: tap 'Search Artificial Minds' id=search-field [56,73 197x42]
+028 clear [c] 692 ms: cleared
+029 type [wsm-typed] 492 ms: typed 'MacBook Pro', keyboard shown before
+030 tap [wsm-open] 1786 ms: tap '…a programmer named Georgi Gerganov set out to make Llama run on his MacBook, al' id=search-row [16,330 370x76]
+031 drag [wsm-nudge] 1313 ms: dragged
+032 rotate [wsm-turned] 31 ms: turned to left
+033 rotate [wsm-turned-back] 28 ms: turned to portrait
+033 root [root] 3299 ms: at the tabs after 2 taps
+033 root [root] 90 ms: at the tabs after 0 taps
+033 tap [h] 1636 ms: tap 'Home' id= [25,795 101x54]
+033 exists [ws-strip] 984 ms: there: 'Continue reading, A Likely Story' id=continue-reading [22,517 358x80] at (22.0, 517.3333333333333, 358.0, 80.0)
+034 shot [ws-home] 0 ms: picture only
+034 root [root] 90 ms: at the tabs after 0 taps
+034 tap [menu] 1569 ms: tap 'Menu' id= [354,64 44x44]
+034 tap [menu-all] 1674 ms: tap 'Load more' id=menu-more [133,685 134x44]
+034 until [menu-to-4] 1822 ms: in sight after 1 swipes: '5, A Likely Story' id=tile-4 [16,364 179x173]
+034 tap [wt-open] 1764 ms: tap '5, A Likely Story' id=tile-4 [16,272 179x173]
+034 reach [wt-r] 11215 ms: in the middle after 6 moves: 'C. Timeline' id= [16,3534 89x24]
+035 shot [wt-line] 0 ms: picture only
+036 tap [wt-tapped] 3268 ms: tap 'C. Timeline' id= [16,675 89x24]
+037 tap [wt-back] 3481 ms: tap 'Back to the essay' id= [16,211 147x42]
+038 tap [wt-appendix] 3273 ms: tap 'Appendix' id= [16,642 74x25]
+038 root [root] 3213 ms: at the tabs after 1 taps
+038 root [root] 98 ms: at the tabs after 0 taps
+038 tap [menu] 1604 ms: tap 'Menu' id= [354,64 44x44]
+038 tap [menu-all] 1631 ms: tap 'Load more' id=menu-more [133,685 134x44]
+038 until [menu-to-5] 1818 ms: in sight after 1 swipes: '6, A Talking Machine of Your Own' id=tile-5 [207,363 179x173]
+039 tap [fi-open] 1808 ms: tap '6, A Talking Machine of Your Own' id=tile-5 [207,274 179x173]
+100 walk [fi-read] 131451 ms: stopped at 60 screens, the end not reached
+101 until [fi-list] 33280 ms: NEVER IN SIGHT has=Small glossary type=button
+101 wait [w] 3009 ms: waited
+101 reach [fi-reach] 13449 ms: in the middle after 13 moves: 'Small glossary' id= [16,23015 370x46]
+102 tap [fi-opened] 2688 ms: tap 'Small glossary' id= [16,171 370x46]
+103 drag [fi-d1] 1454 ms: dragged
+104 drag [fi-d2] 1446 ms: dragged
+104 terminate [q] 1060 ms: quit
+104 host [start] 203 ms: host start plain: ok 4258
+104 wait [w] 5006 ms: waited | APP NOT IN FRONT (state 1)
+105 shot [fi-start] 0 ms: picture only
+105 dump-only [fi-start-l] 86 ms: picture only
+105 root [root] 2712 ms: at the tabs after 1 taps
+105 tap [h] 1589 ms: tap 'Home' id= [25,795 101x54]
+105 exists [fi-strip] 985 ms: there: 'Continue reading, Same Camera, New Lens LoRA Fine‑Tuning' id=continue-reading [22,517 358x80] at (22.0, 517.3333333333333, 358.0, 80.0)
+106 shot [fi-home] 0 ms: picture only
+106 root [root] 87 ms: at the tabs after 0 taps
+106 tap [menu] 1574 ms: tap 'Menu' id= [354,64 44x44]
+106 tap [menu-all] 1634 ms: tap 'Load more' id=menu-more [133,685 134x44]
+106 until [menu-to-5] 1799 ms: in sight after 1 swipes: '6, A Talking Machine of Your Own' id=tile-5 [207,356 179x173]
+107 tap [fi-2-open] 1706 ms: tap '6, A Talking Machine of Your Own' id=tile-5 [207,264 179x173]
+107 root [root] 2707 ms: at the tabs after 1 taps
