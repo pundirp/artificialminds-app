@@ -3,7 +3,7 @@ import XCTest
 /// What Home offers to read on, and what the app shows after a quit. The kept place itself is in ContinueReadingTests and ReadingTests.
 final class ComingBackTests: FingerCase {
     /// Home's strip offers the first essay on a first launch, one that was opened and not read, then the one that was read, also after a look
-    /// at its sources by Contents, which leaves the reader's place where it was. It goes back to
+    /// at its sources by Contents, with the device turned there in the middle of a swipe, which leaves the reader's place where it was. It goes back to
     /// that one when another was read to the end of its own text, with a part of the appendix open and still ahead. What it offers when nothing is left
     /// unfinished is held by the unit tests of the rule (ContinueReading in AMCoreTests).
     func testAFinishedEssayGivesWay() {
@@ -25,11 +25,17 @@ final class ComingBackTests: FingerCase {
         goToChapter("sources")
         let sources = partRow("Sources")
         until("the sources stand open") { pageHas("Milestones by 2 years") }
-        tap(sources, "the X of the sources")
+        // The page is longer upright. A swipe that still glides as it turns stands in the middle of the essay for a moment.
+        turn(.landscapeLeft)
+        drag(-0.42 * window.height, speed: 850, hold: 0.05)
+        turn(.portrait)
+        let close = app.webViews.buttons["Close"].firstMatch
+        if !isInReach(close) { bring(sources, "the row of the sources") }
+        tap(isInReach(close) ? close : sources, "the X of the sources")
         until("the sources are closed") { !pageHas("Milestones by 2 years") }
         sleep(3)                             // the place is written down every two seconds at most
         leaveTheReader()
-        offers(.toddler, "after it was read, with a look at its sources")
+        offers(.toddler, "after it was read, with a look at its sources and a turn there")
         openEssay(.attention)
         read(for: 20)
         goToChapter("conclusion")

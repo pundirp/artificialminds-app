@@ -527,7 +527,7 @@
     if (!el && section && root.contains(section)) el = blockAt(readingLine, section);
     if (!el) el = blockAt(readingLine);
     return el ? { el: el, fraction: fractionAt(el.getBoundingClientRect()), anchor: anchorAt(el), y: scrollY,
-      progress: share() } : null;
+      progress: share(), atEnd: atEnd() } : null;
   }
   /* The Canon closes back to the exact shelf offset unless the title moved
      during detail. After a reflow keep its old screen position where possible,
@@ -698,7 +698,11 @@
     placeEl = el;
     if (!el) return null;
     var h = chapter || headingAbove(el);
-    /* with a sample, both fractions are of the layout it was taken in: a turn can come before this */
+    /* With a sample, all that is measured is of the layout it was taken in: a turn can come before this. In the new
+       layout the page still stands at its old offset for a moment. The essay's end looked reached there from the middle
+       of an essay, or far off from inside its sources, and either way the essay counted as read (28 December 2026). */
+    var end = sample ? sample.atEnd : atEnd();
+    if (sample && !end) looking = false;
     var anchor = sample && sample.el === el ? sample.anchor : anchorAt(el);
     if (!saysWhere(anchor)) anchor = null;
     var place = {
@@ -706,7 +710,7 @@
       key: placeKey(el.textContent), path: pathOf(el), quote: quote(el.textContent),
       headingId: h ? (chapterIDs.get(h) || h.id) : null,
       fraction: sample ? sample.fraction : fractionAt(el.getBoundingClientRect()),
-      progress: sample ? sample.progress : share(), inBack: stillLooking() || inBack(el), atEnd: !looking && atEnd()
+      progress: sample ? sample.progress : share(), inBack: looking || inBack(el), atEnd: !looking && end
     };
     if (canonChips) {
       var active = canonChips.find(function (c) { return c.getAttribute('aria-pressed') === 'true'; });
@@ -1055,19 +1059,32 @@
   }
   /* A look: the reader was brought into the appendix by Contents, a search result, a link or an address, and did not read
      the essay to its end. It lasts, also with the part closed again and the list under the eye, until the reader is back
-     in the essay, with its end off the screen. Till then no place is the essay's, and none counts as its end. */
+     in the essay, with its end off the screen: by a scroll of the reader's own (currentPlace), or by "Back to the essay".
+     A turn does not end it. Till then no place is the essay's, and none counts as its end. */
   var looking = false;
-  function look(el) { looking = !!partRow(el); }
-  function stillLooking() { return (looking = looking && atEnd()); }
+  function look(el) { looking = inAppendix(el); }
+  /* A part, or the heading "Appendix" over the parts, or a box that begins with that heading. */
+  function inAppendix(el) {
+    if (partRow(el)) return true;
+    var head = document.querySelector('[data-apx2-head]');
+    if (!el || !head) return false;
+    if (head.contains(el)) return true;
+    if (!el.contains(head)) return false;
+    var before = document.createRange();
+    before.setStart(el, 0);
+    before.setEndBefore(head);
+    return !before.toString().trim();
+  }
   /* A part opened or closed under the reader's finger (or VoiceOver's, which sends a click alone): nothing still on its
      way may move the page, the move of the page by the site's script is no scroll of the reader's, and the place is
      read anew, since the block it was kept by can be folded away now. */
-  function readerTurnedAPart(target) {
+  function readerTurnedAPart(target, back) {
     byUser(); movedSinceGoto = true;
     pendingLine = null; clearTimeout(placeT); clearTimeout(keepT);
     jumpUntil = Date.now() + 700;
     requestAnimationFrame(function () {
       if (target) { landOn(target); look(target); }
+      else if (back && !atEnd()) looking = false;
       pendingLine = null; clearTimeout(placeT);
       lastY = scrollY;
       keep();
@@ -1171,7 +1188,7 @@
           var to = document.getElementById(decodeURIComponent(a.hash.slice(1)));
           /* The site's script has opened the part by now and lands in the next frame, by its own bar's height. The app's
              landing comes right after it, by the app's bar. */
-          if (partRow(to)) readerTurnedAPart(to);
+          if (inAppendix(to)) readerTurnedAPart(to);
           reveal(to);
         } catch (_) {}
       }
@@ -1484,7 +1501,8 @@
   }
   function onClick(e) {
     if (restoringFilter) return;
-    if (e.target.closest && e.target.closest('.apx2-rowbtn, .apx2-xb, .apx2-back, .apx2-bback')) { readerTurnedAPart(); return; }
+    var part = e.target.closest && e.target.closest('.apx2-rowbtn, .apx2-xb, .apx2-back, .apx2-bback');
+    if (part) { readerTurnedAPart(null, part.matches('.apx2-back, .apx2-bback')); return; }
     var a = e.target.closest && e.target.closest('a[href]');
     if (a) {
       var href = a.getAttribute('href') || '';

@@ -7,7 +7,8 @@
 //   the ways  a row of Contents, a search result and a link in the essay open the part and land clear of the bars, and
 //             "Back to the essay" returns to the line; a number that opens a note leaves the page alone
 //   the place an open part changes neither the essay's place nor its share, and a turn keeps the line. A look into
-//             the appendix from the middle of the essay moves no place and finishes nothing, also once the part is closed
+//             the appendix from the middle of the essay moves no place and finishes nothing, also once the part is closed,
+//             by the word "Appendix" too, and with turns in the middle of a swipe. Who reads on to the end finishes the essay
 //   Escape    closes the part first, and goes back only when none is open
 //   node Tests/pages/appendix.mjs [page id ...]       exits 1 when it finds a fault
 import os from 'node:os';
@@ -35,7 +36,11 @@ const HELP = () => {
       bar: bar.hidden ? null : { top: b.top, bottom: b.bottom, words: Math.min(...[...bar.querySelectorAll('.apx2-bl, .apx2-bt')].filter((e) => e.offsetWidth).map((e) => e.getBoundingClientRect().left)), cross: bar.querySelector('.apx2-x').getBoundingClientRect().right },
       column: (({ left, right }) => ({ left, right }))(document.querySelector('nav.cr').getBoundingClientRect()), head: (() => { const g = document.createRange(); g.selectNodeContents(document.querySelector('[data-apx2-head]') || document.querySelector('.apx2-zh')); const r = g.getBoundingClientRect(); return { left: r.left, gap: top(parts()[0].row) - r.bottom }; })(), frame: frame.hidden ? null : { left: f.left, right: f.right, top: f.top, bottom: f.bottom }, y: scrollY, wide: document.documentElement.clientWidth, high: innerHeight };
   }
-  window.T = { wait, frames, parts, top, finger, place, rest, blockAt, clear, state };
+  // A swipe that is still gliding when the window changes: the page then has a place to work out, and the new layout stands at the
+  // old offset. The glide goes on until the new width is there, so that this moment comes every time. T.glided is how far it went.
+  async function glide() { const wide = document.documentElement.clientWidth, y = scrollY; finger(); scrollBy(0, 4); (function on() { if (document.documentElement.clientWidth === wide) { scrollBy(0, 2); T.glided = scrollY - y; requestAnimationFrame(on); } })(); for (let i = 0; i < 3; i++) await frames(); }
+  const said = () => { const all = window.__am.filter((m) => m.type === 'place').map((m) => [m.inBack, m.atEnd]); window.__am.length = 0; return all; };
+  window.T = { wait, frames, parts, top, finger, place, rest, blockAt, clear, state, glide, said };
 };
 
 async function essay(browser, s, target, size, fault) {
@@ -64,6 +69,32 @@ async function essay(browser, s, target, size, fault) {
   says(list < 100 * n + 130, `the closed list of ${n} is ${Math.round(list)} points long`);
   const own = await page.evaluate(() => { const p = T.place(); return p && { back: p.inBack, chapter: p.headingId, progress: p.progress }; });
   says(own && !own.back && !ids.includes(own.chapter), `at the closed list the place is ${JSON.stringify(own)}`);
+
+  // The word "Appendix" leads to the heading over the parts: a tap on it in the essay's own list of contents, and its address.
+  // Each is a look, also after a little scroll at the list.
+  const over = (target.piece.appendix || []).find((a) => a.title === 'Appendix' && !ids.includes(a.id));
+  const upThere = () => page.evaluate(async () => { T.finger(); scrollTo(0, 2500); await T.rest(); T.said(); });
+  const looked = async (what) => {
+    const said = await page.evaluate(async () => {
+      await T.rest();
+      const at = T.top(document.querySelector('[data-apx2-head]')), all = T.said();
+      T.finger(); scrollBy(0, -30); await T.rest();
+      return { at: Math.round(at), all: all.concat(T.said()) };
+    });
+    says(said.at >= size.top - 1 && said.at < size.height * .4 && said.all.length > 1 && said.all.every(([back, end]) => back && !end), `${what} has its heading at ${said.at} and the places ${JSON.stringify(said.all)}: [in the back, at the end]`);
+  };
+  if (over) {
+    await upThere();
+    await send({ type: 'goto', steps: [{ kind: 'heading', id: over.id }], chosen: true });
+    await looked('the address of the appendix');
+    const word = page.locator(`a[href="#${over.id}"]`);
+    if (await word.count()) {
+      await upThere();
+      await word.first().evaluate(async (a) => { a.scrollIntoView({ block: 'center', behavior: 'instant' }); await T.rest(); T.said(); });
+      await word.first().tap();
+      await looked('a tap on the word Appendix in the essay');
+    }
+  }
 
   for (let k = 0; k < n; k++) {
     const row = page.locator('.apx2-rowbtn').nth(k), id = await page.evaluate((k) => T.parts()[k].row.id, k), at = `part ${id.slice(5).toUpperCase()}: `;
@@ -160,8 +191,49 @@ async function essay(browser, s, target, size, fault) {
       await page.locator('.apx2-open .apx2-back').tap();
       const home = await look();
       says(!home.open.length && near(home.y, link, 1.5), `${at}Back to the essay leads to ${home.y}, the link stood at ${link}, open: ${home.open || 'none'}`);
+      const mine = await page.evaluate(() => ({ back: T.place().inBack, end: T.top(T.parts()[0].row) <= innerHeight }));
+      says(!mine.back || mine.end, `${at}after Back to the essay the place is still the appendix's`);
       await page.evaluate(() => document.querySelector('[data-test-link]').removeAttribute('data-test-link'));
     }
+  }
+
+  // Turned in the middle of a swipe, once to a wider and once to a narrower page: no layout in between is a place of the reader's.
+  // Far down the essay itself, and then in a look at its last part, which its X closes.
+  const other = size.width < 700 ? { width: size.height, height: size.width } : { width: 516, height: size.height };
+  const there = async () => {
+    const went = [];
+    for (const to of [other, { width: size.width, height: size.height }]) {
+      await page.evaluate(() => { T.glided = 0; return T.glide(); });
+      await page.setViewportSize(to);
+      await page.evaluate(() => T.rest());
+      went.push(await page.evaluate(() => T.glided));
+    }
+    return { went, said: await page.evaluate(() => T.said()) };
+  };
+  const deep = await page.evaluate(async () => {
+    const now = T.parts().find((p) => p.open);
+    if (now) now.btn.click();
+    T.finger(); scrollTo(0, (scrollY + T.top(T.parts()[0].row)) * .8); await T.rest(); T.said();
+    return Math.round(T.top(T.parts()[0].row) - innerHeight);
+  });
+  const mid = await there();
+  says(mid.went.every((d) => d >= 12) && mid.said.length > 1 && mid.said.every(([back, end]) => !back && !end), `a turn there and back in a swipe, ${deep} points before the essay's end, has the places ${JSON.stringify(mid)}: [in the back, at the end]`);
+  const last = ids.length - 1;
+  if (last >= 0) {
+    await send({ type: 'goto', steps: [{ kind: 'heading', id: ids[last] }], tint: true });
+    await page.evaluate(async () => { await T.rest(); T.finger(); scrollBy(0, 200); await T.rest(); });
+    const turned = await there(), shut = await page.evaluate(async (k) => {
+      const open = T.parts()[k].open;
+      T.parts()[k].btn.click(); await T.rest();
+      const all = T.said();
+      // Back up in the essay by the reader's own scroll, and from there on to its end.
+      T.finger(); scrollBy(0, -2 * innerHeight); await T.rest();
+      const up = T.said().pop();
+      T.finger(); scrollTo(0, scrollY + T.top(T.parts()[0].row) - innerHeight * .6); await T.rest();
+      return { open, all, up, end: T.said().pop() };
+    }, last);
+    says(turned.went.every((d) => d >= 12) && turned.said.length > 1 && shut.open && shut.all.length > 0 && turned.said.concat(shut.all).every(([back, end]) => back && !end), `a look at the last part, turned there and back in a swipe, and its X, have the places ${JSON.stringify([turned, shut])}: [in the back, at the end]`);
+    says(String(shut.up) === 'false,false' && String(shut.end) === 'false,true', `after that look the essay two screens up has the place ${shut.up}, and its end ${shut.end}: [in the back, at the end]`);
   }
 
   // An open part leaves the essay's place and its share alone.
