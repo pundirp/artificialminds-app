@@ -4,15 +4,22 @@
 
 | Job of brief 11 | State |
 |---|---|
-| 2. The build meant for App Review | Done. `fb0194c2` is ready: yes. So is the newer `203406d9`. |
-| 6. Build 64, `e31b588b` | Done. The press, the juggle, nine of ten books and the eleven steps hold. It is not ready all the same: no, 1 fault, the way back in job 7. |
 | 7. The way back, everywhere | Under way. From About and Privacy policy the arrow comes back to Settings on the four tabs. Over an essay, a page from Search or About itself it does not. All other ways that I have walked are right. The field in the Menu looks at titles alone on the tabs too. Pictures and experiments from Search are still to come. |
+| 6. Build 64, `e31b588b` | Done. The press, the juggle, nine of ten books and the eleven steps hold. It is not ready all the same: no, 1 fault, the way back in job 7. |
+| 2. The build meant for App Review | Done. `fb0194c2` is ready: yes. So is the newer `203406d9`. |
 | 1. The file that lets the app follow the website | Done. The tool is written, and the rehearsal of launch day held in all cases but one. The one is an essay that is taken off while a reader has it open. The tool now works around it, and I saw that this holds. |
 | 3. The reviewer who wants to say no | Done, with nine points below. None of them has to hold this build. |
 | 4. The app in other lives of a phone | Done, but for bold text on an iPhone. Contrast, motion, dark mode, the largest text, a full disk, four languages and bold text on iPad mini are right. |
 | 5. The website on a phone | Half done. Six essays, the menu and the folded appendix look right. The search box is still to come. |
 
-**What the next agent has to do first, if I stop here:** nothing waits on a repair. The plans for all walks are in the branch `duet/walk11`, and the branch `duet/app-json` holds the tool.
+**What the next agent has to do first, if I stop here:** walk build 65 when it stands, and begin with the two faults of job 7.
+
+1. Open Settings over an essay, over a page from Search and over About, then a row, then the arrow. It has to end at Settings.
+2. Type "therm" into the Menu's field on Home, on the gallery and over an essay. It has to find two articles.
+3. Switch on Bold Text on an iPhone and look at every screen.
+4. Type "thermostat" into the website's search box in Safari on a phone, and see whether the page jumps.
+
+The plans for all walks are in the branch `duet/walk11`, and the branch `duet/app-json` holds the tool.
 
 For job 2 I walked `fb0194c2` on 28 December 2026, on simulators. I made the build myself from that commit. The site's copy stood at `9a416fab`.
 
@@ -388,8 +395,10 @@ I opened the copy of the site at `9a416fab` in Safari on simulators.
 - **A real iPhone or iPad.** Everything ran on simulators with my own build. I did not see build 63 from TestFlight.
 - **VoiceOver itself.** It does not run on a simulator.
 - **Real airplane mode.** My tests cut the app's own network.
-- **The live website.** The app showed the public copy of the site at `9a416fab`, served from the same Mac. I put nothing on the live site.
-- **What leaves the app.** I did not press Send a message, the rows of Share that open another app, or the links to other websites.
+- **The live website.** The app showed the public copy of the site at `9a416fab`, and for build 64 at `22c1ba9b`, served from the same Mac. I put nothing on the live site.
+- **What leaves the app.** I did not press Send a message, the rows of Share that open another app, or links to other websites. The one exception is "Find on Amazon" in job 6.
+- **The way back from About, in pictures.** My tool takes none of that page, because a person's name stands on it. I read the buttons in the bar there.
+- **A finger that lies on the logo while a second one taps.** I did it with a made event on a simulator, and the second finger tapped twice.
 - **The final store pictures.** They are in the owner's folder.
 
 ## Open questions
@@ -397,3 +406,5 @@ I opened the copy of the site at `9a416fab` in Safari on simulators.
 1. When does the first `app.json` go live? It must not be during the review. I would put it there after the release, first with nothing changed, so that nothing moves on any phone.
 2. Should a later build keep an essay on the screen that is taken off while a reader has it open? The tool covers it from the website's side.
 3. An essay counts as unread when a reader throws the page past its end with "Sources" open. Is that worth a change in a later build? I would leave it.
+4. Should one step back from a page opened in the Menu lead back to the Menu's list? Today it leads to the page under the Menu.
+5. Should one step back after a chapter from Contents lead to the line before the jump? Today it leaves the essay.
