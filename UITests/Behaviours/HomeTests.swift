@@ -411,23 +411,23 @@ final class HomeTests: FingerCase {
             guard let cut = cg.cropping(to: CGRect(x: part.minX * z, y: part.minY * z, width: part.width * z, height: part.height * z)) else { return }
             let a = XCTAttachment(image: UIImage(cgImage: cut)); a.name = name; a.lifetime = .keepAlways; add(a)
         }
-        for (what, old) in [("main", ["-uiTestingOld", "PLAIN,CUT"]), ("old", ["-uiTestingOld", "CUT"]), ("new", [])] {
+        for (what, old) in [("main", ["-uiTestingOld", "PLAIN,CUT"]), ("new", []), ("old", ["-uiTestingOld", "CUT"])] {
             launch(.fresh, ["-uiTestingJuggleAt", "300"] + old)
             let at = nameAndAir(), logo = app.buttons["bar-title"].firstMatch
             settledLook(at.all)
             names.append(bytes(at.all))
+            if what == "new" {
+                let far = zip(names[0], names[1]).map { abs(Int($0) - Int($1)) }.max() ?? 255
+                say("at rest, this branch beside main's name: \(names.map(\.count)) bytes, the largest difference of a shade is \(far)")
+                XCTAssertTrue(names[0].count > 1000 && names[0].count == names[1].count && far == 0, "at rest the name is main's")
+            }
             if what == "main" { continue }
             tap(logo, "the logo on Home")
             dotsFly(over: at.air, what)
-            if what == "old" { XCTExpectFailure("the old cut shows the printed dots") { thePrintedDotsLeaveNoTrace(at) } } else { thePrintedDotsLeaveNoTrace(at) }
             let f = CGRect(x: at.letter.midX + at.all.width / 2 - at.letter.width / 2, y: at.letter.midY, width: 0, height: 0), wide = at.all.insetBy(dx: -8, dy: -6)
             let film = watching { drag(200, from: CGPoint(x: f.minX, y: f.minY), rest: 2) }
             keep(film[0], wide, what + "-before"); keep(film[film.count / 2], wide, what + "-held"); keep(film[film.count - 1], wide, what + "-after")
+            if what == "old" { XCTExpectFailure("the old cut shows the printed dots") { thePrintedDotsLeaveNoTrace(at) } } else { thePrintedDotsLeaveNoTrace(at) }
         }
-        let far = zip(names[0], names[2]).map { abs(Int($0) - Int($1)) }.max() ?? 255
-        say("at rest, this branch beside main's name: \(names.map(\.count)) bytes, the largest difference of a shade is \(far)")
-        XCTAssertFalse(names[0].isEmpty)
-        XCTAssertEqual(names[0].count, names[2].count)
-        XCTAssertEqual(far, 0)
     }
 }
