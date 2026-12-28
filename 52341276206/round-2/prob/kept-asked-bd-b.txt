@@ -1,0 +1,6 @@
+200 dead /app.json
+200 dead /search-index.json
+200 dead /img/home/30-launch-test-700.webp
+200 dead /img/home/28-law-cookie-cutter-700.webp
+200 dead /img/home/29-attention-angler-700.webp
+404 dead /a-test-of-the-launch/a-test-of-the-launch.html

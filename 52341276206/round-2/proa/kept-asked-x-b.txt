@@ -1,0 +1,5 @@
+200 exper /app.json
+200 exper /search-index.json
+200 exper /can-artificial-minds-feel/sketch-07-launch-test.webp
+200 exper /img/home/28-law-cookie-cutter-700.webp
+200 exper /img/home/29-attention-angler-700.webp

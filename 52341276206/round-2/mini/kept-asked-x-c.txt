@@ -1,0 +1,6 @@
+200 exper /can-artificial-minds-feel/can-artificial-minds-feel.html
+200 exper /can-artificial-minds-feel/sketch-07-launch-test-card.webp
+200 exper /can-artificial-minds-feel/c10-launch-test.html
+200 exper /can-artificial-minds-feel/sketch-07-launch-test-card.webp
+200 exper /can-artificial-minds-feel/c10-launch-test.html
+304 exper /app.json
