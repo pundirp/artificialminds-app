@@ -1,6 +1,6 @@
-892a6d76 is ready for App Review: not decided yet, no fault so far.
+892a6d76 is ready for App Review: not decided yet, no fault that must be mended so far.
 
-This report grows with each job. So far jobs 1 and 2 are done: the eleven steps on four devices, and the two faults of WALK-8.
+This report grows with each job. So far jobs 1, 2 and 5 are done, and most of jobs 3 and 4. Job 6 and the three newer pages follow.
 
 I walked `main` at `892a6d76` on 27 and 28 December 2026, on simulators. I made the build myself from that commit. The site's copy stood at `ec7846c`.
 
@@ -32,3 +32,33 @@ Each step ran on a fresh install, by the words of the review notes at this commi
 
 1. **The back arrow in an iPad's window: gone.** I took the same steps on iPad Pro 13 and iPad mini: the app in the left half of the screen, Search, "memory", the first line found. The arrow and the app's name now start to the right of the window's three buttons. One tap on the arrow led back to Search, with the word still there. A tap on the name led Home. The same holds in a wide window, and on Latest, Gallery and Home. [Both iPads: the essay, and after one tap on the arrow](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-9/window-arrow.jpg), [the wide window](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52195232848/round-1/ipad/016-fw-essay-wide.jpg).
 2. **One Escape: gone.** With the Menu over an essay, one Escape closed the Menu, and the essay stayed at its place. A second Escape left the essay. The same held for Share, for Settings, for the system's own share sheet, for Share over an experiment and for a picture's share sheet. With a part of the appendix open and the Menu over it, three presses closed the Menu, then the part, then the essay. [Both iPads: the Menu, and after one Escape](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-9/escape-menu.jpg), [the part still open after the Menu has gone](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52195232848/round-2/ipad/018-ep-1.jpg).
+
+## The folded appendix as a reader meets it
+
+So far on iPhone 17 Pro, on iPad mini upright and on the folded iPhone Duo. iPad mini on its side and the open Duo are being walked. I read "Same Camera, New Lens" and "A Talking Machine of Your Own" screen by screen on iPhone 17 Pro, and the ends and lists of six essays with every part opened, read and closed. All of it holds.
+
+- **The list.** It is short and easy to take in: a letter, a title and a plus on a line of its own. It fits on one screen of an iPhone. [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/pro/075-rd-list.jpg), [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/mini/037-wt-appendix.jpg), [folded Duo](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/duo/055-sw-list.jpg).
+- **Open, read, close.** The row I tapped stayed under my finger, the plus turned into a red X, and a thin box stood round the part. When the app's bar goes away the slim bar takes its place, and when the app's bar returns the slim bar hangs under it. Its line shows how far the reader is in the part. The X and the row itself both close the part, and the row comes back into sight. [Open](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/pro/076-rd-a-opened.jpg), [the slim bar alone](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/pro/077-rd-a-d3.jpg), [under the app's bar](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/pro/078-rd-a-bar-back.jpg), [closed](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/pro/079-rd-a-shut.jpg).
+- **A second part.** With one part open I tapped the next row at its end. The first part closed, the second opened, and the row stayed where my finger was. [Before](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/duo/057-sw-before.jpg), [after](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/duo/058-sw-next.jpg).
+- **By a link in the text.** The part opens at its top and offers "Back to the essay", in the part and in the slim bar. That button leads back to the very line. [The part](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/mini/003-wl-tapped.jpg), [back in the essay](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/mini/008-wl-back.jpg).
+- **By Contents.** The part opens at its top, and the dot in Contents moves to it. [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/mini/015-wc-to-sources.jpg).
+- **Turned in the middle of a part.** The same lines stay at the top of the screen, and they are still there after the turn back. [Before](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/mini/017-wc-down2.jpg), [on its side](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/mini/018-wc-turned.jpg), [turned back](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/mini/019-wc-turned-back.jpg).
+- **Quit in the middle of a part.** The app starts again in the same essay, at the line where the reader left the essay itself, and the list is closed. Home offers the same essay. [Started again](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/mini/011-wl-start.jpg), [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/mini/012-wl-home.jpg).
+
+## A reader who cannot see
+
+I read the lists of what VoiceOver is given, on the closed list, on open parts and with the slim bar in sight. VoiceOver itself does not run on a simulator.
+
+- **The closed list.** The order is right: the heading "Appendix", then each row, then "Continue reading". Each row is a heading of the third level that holds one button, named by its letter and title, like "B Sources". The page marks the button as collapsed or expanded, and my tool cannot show how VoiceOver says it.
+- **A closed part is silent.** None of its words are in the list. When a part opens, its words come right after its row, and the other parts stay silent.
+- **The slim bar.** It gives its letter, its title, "Back to the essay" when there is one, and a button "Close". These stand after the page's last line, so a reader who swipes from the row goes into the part and reaches the bar only at the very end. The row itself closes the part too, so nobody is shut in. The name "Close" alone does not say what it closes, and on an iPad Contents has a "Close" too. "Close Sources" would be clearer. It is the website's, it is small, and it can wait.
+
+## The words that Apple reads
+
+I held `Submission/LISTING.md`, `Submission/REVIEW-NOTES.md` and `Submission/APP-PRIVACY.md` against this build. I found no untrue sentence.
+
+- **The listing.** The counts are right: twelve articles, five experiments, 99 pictures from eight makers, a canon of 70 books and three sizes of widget. The drawings on Home do move. The app is for iPhone and iPad with iOS 26, and it is light only.
+- **The review notes.** The block for Apple holds 3,355 characters, under the limit of 4,000, all of them plain. Every step holds, as the table shows. The one loose phrase is the list button of step 3 on an iPhone.
+- **Privacy.** The counting is off in this build, the app holds nobody else's code, and its privacy lists name no data that is collected. So "no data collected" is true. "Send a message" opens the site's form in Safari. I read that in the code and did not press it.
+
+Three lines in the folder are out of date. Apple sees none of them, so they can wait. `LISTING.md` says 18 bundled pages, and there are 19. The head of `REVIEW-NOTES.md` says it was checked against `53556c3c`. `CHECKLIST.md` says the pages come from the site's commit `79bde42`, and they come from `ec7846c`.
