@@ -49,12 +49,19 @@ final class SearchTests: FingerCase {
 
     /// Duet's third walk, N1: a result was looked at for two seconds, and the same article, opened from the list later, came
     /// up at that line, near its end. A look that short leaves no place: the article opens at its title, and Home's strip offers what
-    /// it did before.
+    /// it did before. So it does after a tap on the word "Appendix" in an essay's own list of contents, and after a turn in the middle of
+    /// a swipe, far down an essay: neither is its end (Duet's ninth walk).
     func testALookAtAResultLeavesNoPlaceInTheArticle() {
         launch()
         // An essay counts as read after 20 seconds. Before any was, the strip offers whatever was opened last.
         openEssay(.truck)
         read(for: 24)
+        let word = app.webViews.links.matching(NSPredicate(format: "label == 'Appendix'")).firstMatch
+        bring(word, "the word Appendix in the list of contents")
+        tapLink(word, "the word Appendix in the list of contents")
+        let first = partRow("Twelve RAG methods")
+        until("the list of the appendix is in reach") { isInReach(first) }
+        sleep(3)                             // the place is written down every two seconds at most
         leaveTheReader()
         goTo("Home")
         let strip = app.buttons["continue-reading"].firstMatch
@@ -79,6 +86,13 @@ final class SearchTests: FingerCase {
         sleep(1)                             // a kept place is put back up to half a second after the page
         let at = atRest(title)
         XCTAssertTrue(window.contains(at), "the article opens at its title, which stands at \(Int(at.minY)) in a window \(Int(window.height)) high")
+        goToChapter("putting-it-together")
+        sleep(18)                            // long enough to count as read
+        drag(-0.42 * window.height, speed: 850, hold: 0.05)
+        turn(.landscapeLeft)
+        leaveTheReader()
+        goTo("Home")
+        until("Home offers \(Essay.attention.title) after a turn in a swipe, and not '\(strip.label)'") { strip.label.contains(Essay.attention.title) }
     }
 
     /// Words typed, Search closed, the device turned: Search and the Menu are paper and rows down to their foot.
