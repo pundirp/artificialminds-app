@@ -29,16 +29,17 @@ Every word that a reader sees is copied from the site. Where each field comes fr
                             and feed.xml has the day, the feed's day is taken, because Latest is ordered by it
   chapters, appendix        the site map's groups "Chapters" and "Appendix". Where the site map prints no number for a chapter,
                             the number is the one in the page's own Contents
-  chapters[].sections       the numbered links under a chapter in the page's own Contents, for the pages in SECTIONS alone
+  chapters[].sections       the numbered links under a chapter in the page's own Contents. A chapter that the site map lists by
+                            itself (essay 9's networks) is no section
   was, moved                the pages that only send a reader on (<meta http-equiv="refresh">)
   gallery, pictures,        stillpoint/data.js
   retired
   hash, bytes               the file's own bytes in the folder
   files                     every other file that a page or a screen of the app can load
 
-Three facts are nowhere on the site. Two stand below in LASTING: the short id by which the app has known each of the first
-seventeen pieces since its first build, and for a few of them the day of the month. The third is SECTIONS, the articles whose
-Contents in the app shows the sections too. Nothing has to be added to either. A new piece gets the id that the site's own search index gives its page, and keeps it as long as its address stays.
+Two facts are nowhere on the site, so they stand below in LASTING: the short id by which the app has known each of the first
+seventeen pieces since its first build, and for a few of them the day of the month. Nothing has to be added there. A new
+piece gets the id that the site's own search index gives its page, and keeps it as long as its address stays.
 
 The tool stops, writes nothing and says why in one line when something is missing, when two places on the site disagree, or
 when a chapter leads nowhere. Exit status 0: written. 1: stopped. 2: wrong arguments.
@@ -68,9 +69,6 @@ LASTING = {
     "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html": ("9", None),
     "lora-fine-tuning/same-camera-new-lens.html": ("10", None),
 }
-
-# The articles whose Contents in the app shows the numbered sections under each chapter, as the app's own index has them.
-SECTIONS = {"artificial-minds-and-the-law/artificial-minds-and-the-law.html"}
 
 GALLERY, COLLECTION, DATA = "stillpoint/stillpoint.html", "stillpoint/collection.html", "stillpoint/data.js"
 # What a page or a screen of the app can load. The folders and files left out are never shown in the app.
@@ -438,13 +436,13 @@ def contents(site, path, e, heads_listed):
 
     chapters = [{"num": n, "title": t, "id": place(t, f, "Chapters")} for n, t, f in e["chapters"]]
     numbers, under = own_contents(page)
+    listed = {c["id"] for c in chapters}
     for c in chapters:
         if not c["num"] and not re.fullmatch(r"n\d+", c["id"]):   # a network of essay 9 keeps none: the app knows it by that
             c["num"] = numbers.get(c["id"], "")
-        if path in SECTIONS and c["id"] in under:
-            c["sections"] = [{"num": n, "title": t, "id": place(t, f, "Contents")} for n, t, f in under[c["id"]]]
-    if path in SECTIONS and not any("sections" in c for c in chapters):
-        stop(f"{path}: the page's own Contents has no numbered sections under its chapters, and the app shows them")
+        own = [(n, t, f) for n, t, f in under.get(c["id"], []) if f not in listed]
+        if own:
+            c["sections"] = [{"num": n, "title": t, "id": place(t, f, "Contents")} for n, t, f in own]
     appendix = [{"title": f"{n}. {t}" if n else t, "id": place(t, f, "Appendix")} for n, t, f in e["appendix"]]
     if appendix:   # the app opens the list with the heading over the parts, whose id the search index has
         over = next((h[1] for h in heads_listed if words(h[0]) == "Appendix"), None)

@@ -62,7 +62,6 @@ FAULTS = {
     "the search index is half written": (lambda s: cut(s, "search-index.json"), "search-index.json cannot be read as JSON"),
     "a chapter leads nowhere": (lambda s: s.sub("site-map/site-map.html", "same-camera-new-lens.html#s2", "same-camera-new-lens.html#s22"), "nothing on the page has the id 's22'"),
     "a section leads nowhere": (lambda s: s.sub(LAW, 'href="#ch6b">Can', 'href="#ch66">Can'), "nothing on the page has the id 'ch66', to which the page's own Contents entry"),
-    "the Law's Contents has no sections": (lambda s: s.put(LAW, re.sub(r'<span class="subnum[^>]*>[^<]*</span>', "", s.read(LAW))), "has no numbered sections"),
     "an experiment has no card": (lambda s: s.sub(FEEL, '<a class="card" href="c05-grammar-trap.html"', '<a class="cart" href="c05-grammar-trap.html"'), "has no card for the experiment"),
     "a gallery picture is missing": (lambda s: s.drop("stillpoint/_img/Opus 4.8/nearer-now-600w.jpg"), "nearer-now-600w.jpg is not in the folder"),
     "two pictures have one id": (twice, "two pictures have the id"),
@@ -112,7 +111,8 @@ def main():
     check("the numbers that a page prints and the site map does not", [[c["num"] for c in p[i]["chapters"]] for i in ("10", "2b")] == [["1", "2", "3", "4", ""], ["1", "2", "3", "4", "5", ""]])
     check("the Law's sections, one step in", [[c["num"] for c in x.get("sections", [])] for x in p["2b"]["chapters"]] ==
           [["1.1", "1.2"], ["2.1", "2.2", "2.3", "2.4", "2.5"], ["3.1", "3.2", "3.3", "3.4"], ["4.1", "4.2", "4.3"], ["5.1", "5.2"], []])
-    check("and no other article's", not any("sections" in c for x in p.values() if x["id"] != "2b" for c in x.get("chapters", [])))
+    check("the other articles with sections", {x["id"]: sum(len(c.get("sections", [])) for c in x.get("chapters", [])) for x in p.values() if any("sections" in c for c in x.get("chapters", []))} ==
+          {"2b": 16, "4": 10, "6b": 8, "10": 9})
     check("an experiment's label, line and parent", (p["mirror-search"]["label"], p["mirror-search"]["partOf"]) == ("Experiment 1", "2a"))
     check("no file of another site", not re.search(r'"url": "(?!https://artificial-minds\.org/)', outs[0].decode()))
     check("app.json does not list itself", not any(f["url"].endswith("/app.json") for f in j["files"]))
