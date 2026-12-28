@@ -111,6 +111,28 @@ def main():
     check("no file of another site", not re.search(r'"url": "(?!https://artificial-minds\.org/)', outs[0].decode()))
     check("app.json does not list itself", not any(f["url"].endswith("/app.json") for f in j["files"]))
 
+    # An essay is taken off, and the live file still has it: it stays in the list, last, as withdrawn, and stays so in the next file.
+    from make_states import gone
+    s = State(site, tmp, "off")
+    gone(s)
+    code, said = run(s.d, "--previous", f"{tmp}/1.json")
+    with open(s.d + "/app.json", "rb") as f:
+        first = f.read()
+    q = json.loads(first)["pieces"]
+    check("an essay that is taken off is marked as withdrawn", (code, q[-1]["id"], q[-1]["status"], "hash" in q[-1], len(q)) == (0, "8", "withdrawn", False, len(p)), said.splitlines()[1])
+    shutil.copy(s.d + "/app.json", f"{tmp}/live.json")
+    code, said = run(s.d, "--previous", f"{tmp}/live.json")
+    with open(s.d + "/app.json", "rb") as f:
+        check("and it stays so in the next file", f.read() == first)
+    code, said = run(site, "--previous", f"{tmp}/live.json", "--out", f"{tmp}/back.json")
+    with open(f"{tmp}/back.json", "rb") as f:
+        check("an essay that comes back is live again", f.read() == outs[0])
+    with open(f"{tmp}/live.json", "wb") as f:
+        f.write(first[:5000])
+    code, said = run(site, "--previous", f"{tmp}/live.json", "--out", f"{tmp}/no.json")
+    check("stops when the live file is half written", code == 1 and said.startswith("STOPPED: ") and not os.path.exists(f"{tmp}/no.json"), said.replace(tmp, ""))
+    shutil.rmtree(s.d)
+
     def fault(item):
         n, (what, (plant, says)) = item
         s = State(site, tmp, f"f{n}")

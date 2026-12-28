@@ -23,11 +23,11 @@ jobs:
           echo "the website is at $(git -C "$RUNNER_TEMP/site" rev-parse --short HEAD)"; rm -rf "$RUNNER_TEMP/site/.git"
       - name: The tool's own test
         run: python3 tools/app-json/test_build_app_json.py "$RUNNER_TEMP/site"
-      - name: Twelve states of the site, each with its app.json
+      - name: Thirteen states of the site, each with its app.json
         run: python3 tools/app-json/make_states.py "$RUNNER_TEMP/site" "$RUNNER_TEMP/st"
       - name: The page hooks (SITE-SIDE.md, section 5, 1)
         run: |
-          for s in first word essay exper pics gone moved all; do printf '%s: ' $s; python3 tools/check-pages.py "$RUNNER_TEMP/st/$s" --baseline tools/page-hooks.json > /tmp/o 2>&1 && tail -1 /tmp/o || { grep -E 'FAIL|lost' /tmp/o || tail -5 /tmp/o; echo "$s" >> /tmp/bad; }; done
+          for s in first word essay exper pics gone off moved all; do printf '%s: ' $s; python3 tools/check-pages.py "$RUNNER_TEMP/st/$s" --baseline tools/page-hooks.json > /tmp/o 2>&1 && tail -1 /tmp/o || { grep -E 'FAIL|lost' /tmp/o || tail -5 /tmp/o; echo "$s" >> /tmp/bad; }; done
           [ ! -f /tmp/bad ]
       - name: Build the app's own checker
         run: swift build --package-path AMCore --product am-index-check 2>&1 | tail -3
@@ -37,7 +37,7 @@ jobs:
           T="$RUNNER_TEMP/st"; C="$(swift build --package-path AMCore --product am-index-check --show-bin-path)/am-index-check"; bad=0
           one() { echo "== $1, after $2"; r=0; "$C" "$T/$1" --previous "$3" || r=$?; echo "status $r"; [ $r = "$4" ] || bad=1; }
           one first "the file in the app" Starter/app.json 0
-          for s in word essay exper pics gone moved all; do one $s first "$T/first/app.json" 0; done
+          for s in word essay exper pics gone off moved all; do one $s first "$T/first/app.json" 0; done
           one first all "$T/all/app.json" 0
           for s in half empty errpage dead; do one $s first "$T/first/app.json" 1; done
           exit $bad

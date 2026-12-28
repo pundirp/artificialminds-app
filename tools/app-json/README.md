@@ -6,7 +6,9 @@ Made by Duet on 28 December 2026, on the branch `duet/app-json`. It is not part 
 
 ## Use
 
-    python3 build_app_json.py SITE_FOLDER
+    python3 build_app_json.py SITE_FOLDER --previous LIVE_APP_JSON
+
+`LIVE_APP_JSON` is the file that is live now. Before the first publish, leave `--previous` out.
 
 It needs Python 3.9 or newer and nothing else. It reads the folder, and it writes `SITE_FOLDER/app.json`. When something on the site is missing or two places disagree, it writes nothing, says why in one line that starts with `STOPPED:`, and leaves with status 1. An older `app.json` in the folder then stays as it was, so a publish script must stop too.
 
@@ -27,7 +29,7 @@ A line that starts with `LOOK:` is no fault. It names something to look at, for 
 - **A new experiment:** a card on its essay's page, a line in the site map under "Experiments", and an entry in `search-index.json`.
 - **A picture:** `stillpoint/data.js` alone. The id of a picture that is taken out goes into `GALLERY_RETIRED`.
 - **A page that moved:** a page at the old address that sends the reader on, as the site does today.
-- **An essay that is taken off:** its card, its line in the site map and its entry in `search-index.json` go. Readers get no word about it. Look for its title in the other essays, because they keep it.
+- **An essay that is taken off:** its card, its line in the site map and its entry in `search-index.json` go. The tool then needs `--previous`: it marks the essay as `withdrawn`, and a reader who has it open at that moment keeps the page. Without it the page that is open turns white. Look for its title in the other essays, because they keep it.
 - **The number of pictures:** the words "Ninety-nine pictures" on the home page, the two gallery pages and the site map are typed by hand. Change them when pictures come or go.
 - **A changed text:** `article:modified_time` on the page. The app marks the essay "Updated" in Latest by that date alone.
 
@@ -35,6 +37,6 @@ The first seventeen pieces keep the short ids the app has always known them by. 
 
 ## The other files here
 
-- `test_build_app_json.py SITE_FOLDER` checks the tool: the same folder gives the same bytes, and 25 planted faults each stop it.
-- `make_states.py SITE_FOLDER OUT_FOLDER` makes twelve states of the site for a rehearsal: a changed word, a new essay, a page that moved, a file cut in half and so on. Its texts are for a test and must never be published.
+- `test_build_app_json.py SITE_FOLDER` checks the tool: the same folder gives the same bytes, an essay that is taken off stays in the list as withdrawn, and 25 planted faults each stop it.
+- `make_states.py SITE_FOLDER OUT_FOLDER` makes thirteen states of the site for a rehearsal: a changed word, a new essay, a page that moved, a file cut in half and so on. Its texts are for a test and must never be published.
 - `.github/workflows/app-json.yml` runs all checks on GitHub's Linux machine on a push to this branch.
