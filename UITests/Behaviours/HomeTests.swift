@@ -380,6 +380,7 @@ final class HomeTests: FingerCase {
                 return darkest(CGRect(x: left, y: line - 118 * unit, width: 64 * unit, height: 56 * unit), in: shot)
             }.min() ?? 0
         }
+        settledLook(at.air)                  // the dots have come to where the juggle is stopped, and none is on its way over a place of its own
         let first = XCUIScreen.main.screenshot().image
         let film = watching { drag(readable.height * 0.4, from: middle, rest: 2) }
         let held = film.filter { darkest(CGRect(x: a.minX, y: a.minY, width: a.width, height: a.height * 0.1), in: $0) > 240 }
