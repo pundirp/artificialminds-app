@@ -5,7 +5,7 @@
 | Job of brief 11 | State |
 |---|---|
 | 2. The build meant for App Review | Done. `fb0194c2` is ready: yes. So is the newer `203406d9`. |
-| 6. Build 64 | Begun on the newest `main`, `9b630224`, before the GO. The logo's juggle is right, with one small thing that can wait. Ten books on Amazon and the eleven steps still run. |
+| 6. Build 64, `e31b588b` | Under way. The logo's juggle is right on the commit before it, `9b630224`, with one small thing that can wait. The press, ten books on Amazon and the eleven steps wait for the Mac. |
 | 1. The file that lets the app follow the website | Done. The tool is written, and the rehearsal of launch day held in all cases but one. The one is an essay that is taken off while a reader has it open. The tool now works around it, and I saw that this holds. |
 | 3. The reviewer who wants to say no | Done, with nine points below. None of them has to hold this build. |
 | 4. The app in other lives of a phone | Contrast, motion, dark mode, the largest text and a full disk are right. Four languages and bold text are still to come. |
@@ -124,7 +124,7 @@ It came to `main` in the afternoon. It is `fb0194c2` with one change: the links 
 
 ## Job 6. Build 64
 
-I am not done with this build. Line 1 of the brief had no GO yet at 20:13 UTC, so I took the newest commit on `main`, `9b630224`. It has the Amazon links without the affiliate's part, the logo's juggle and the owner's new words for the store. The ten books and the eleven steps still run.
+I am not done with this build. The GO came at 20:28 UTC, for `e31b588b`. It adds the press of the logo to `9b630224`, the commit on which I had begun. The part below about the juggle comes from `9b630224`. I walk `e31b588b` as soon as the full run of `main` has left the Mac: the press, the juggle, ten books on Amazon and the eleven steps.
 
 ### The logo juggles its dots
 
@@ -145,6 +145,14 @@ A tap on the logo goes Home at once from every kind of screen, and [the three do
 **At rest the name is the same.** I laid Home's bar over the pictures of `fb0194c2` from this morning. On iPhone 17 Pro, iPhone SE and iPad Pro no pixel differs.
 
 **One small thing, and it can wait.** I tapped the logo and turned the device within half a second. While the screen turns, [three letters i stand beside their places](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/juggle-turn.jpg) for about a quarter of a second. When the turn ends the name is right. It is the same on iPhone 17 Pro, iPhone SE and iPad Pro.
+
+### The new words for the store
+
+I read section 4 of `Submission/LISTING.md` at `e31b588b` against the app and the site's pages.
+
+- **"Follow a loaf of bread through a bakery."** No essay does this. "Your Order Is on the Truck" follows a bakery's late order of flour. The only loaf in it is a drawing on an envelope. I would write: "Follow a late order of flour to a bakery to understand how an artificial mind can tell a perfectly convincing lie."
+- **"Every illustration, from the smallest drawing in the margins to the works in Still Point Gallery, was created expressly for Artificial Minds."** "Same Camera, New Lens" says that its Figure C is redrawn from Apple's own, and "A Likely Story" says that a chart is redrawn from The Economist. "The AI-Future Canon" shows the covers of 70 books. A reader can take "every illustration" to cover those too. "Every drawing" with "apart from book covers" would be exact.
+- **The rest fits.** The murder mystery, the toddler, the two passages, the experiments on the reader's own mind, no account, no advertisements and no subscriptions are all in the app as described.
 
 ## Job 1. The file that lets the app follow the website
 
