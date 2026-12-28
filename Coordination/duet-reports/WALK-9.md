@@ -1,6 +1,6 @@
 892a6d76 is ready for App Review: not decided yet, no fault so far.
 
-This report grows with each job. So far job 1 is done: the eleven steps on four devices.
+This report grows with each job. So far jobs 1 and 2 are done: the eleven steps on four devices, and the two faults of WALK-8.
 
 I walked `main` at `892a6d76` on 27 and 28 December 2026, on simulators. I made the build myself from that commit. The site's copy stood at `ec7846c`.
 
@@ -27,3 +27,8 @@ Each step ran on a fresh install, by the words of the review notes at this commi
 **Step 3.** "The list button opens and closes Contents." These words were my own proposal, and they fit an iPad only. On an iPhone Contents is a sheet that covers the button, and the X closes it. A reviewer will find the X, so the words can stay. "The list button opens Contents" would be true on both.
 
 **Step 11.** On an iPhone iOS puts its own suggestions and three websites first. The essay stands below them, under the heading "Artificial Minds" and behind the keyboard, so on an iPhone a reviewer must scroll to see it. On both iPads it stands in sight. "Scroll below the websites" would help.
+
+## The two faults of WALK-8
+
+1. **The back arrow in an iPad's window: gone.** I took the same steps on iPad Pro 13 and iPad mini: the app in the left half of the screen, Search, "memory", the first line found. The arrow and the app's name now start to the right of the window's three buttons. One tap on the arrow led back to Search, with the word still there. A tap on the name led Home. The same holds in a wide window, and on Latest, Gallery and Home. [Both iPads: the essay, and after one tap on the arrow](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-9/window-arrow.jpg), [the wide window](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52195232848/round-1/ipad/016-fw-essay-wide.jpg).
+2. **One Escape: gone.** With the Menu over an essay, one Escape closed the Menu, and the essay stayed at its place. A second Escape left the essay. The same held for Share, for Settings, for the system's own share sheet, for Share over an experiment and for a picture's share sheet. With a part of the appendix open and the Menu over it, three presses closed the Menu, then the part, then the essay. [Both iPads: the Menu, and after one Escape](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-9/escape-menu.jpg), [the part still open after the Menu has gone](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52195232848/round-2/ipad/018-ep-1.jpg).
