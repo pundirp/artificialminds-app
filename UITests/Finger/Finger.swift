@@ -356,8 +356,9 @@ extension FingerCase {
             guard Self.kinds[x.type] != nil, x.frame.intersects(place) else { return false }
             if (x.label + x.id).isEmpty, x.frame.contains(window) { return false }                      // a ground as large as the screen: the picture tells
             if x.inPage, [.staticText, .image, .other].contains(x.type) { return false }                 // a page's words and pictures cover nothing
-            // The system's own frame round a whole screen calls itself a bar. A bar that covers is a strip.
-            if [.toolbar, .navigationBar, .tabBar].contains(x.type), x.frame.height > window.height / 2 { return false }
+            // The system's own frame round a whole screen, or round a sheet on an iPad (660 points in a window of 1376), calls itself a bar.
+            // A bar that covers is a strip.
+            if [.toolbar, .navigationBar, .tabBar].contains(x.type), x.frame.height > 300 { return false }
             // A surface with a name and no kind counts when it lies over a part of the thing and stands outside its list, such as
             // a strip at the side. What holds the whole screen lies around everything. One without a name shows in the picture.
             if x.type == .other, (x.label + x.id).isEmpty || x.frame.contains(f) || (x.inList && own.inList) { return false }
