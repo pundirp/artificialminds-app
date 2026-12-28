@@ -141,7 +141,7 @@ final class SettingsTests: FingerCase {
         }
     }
 
-    private enum Way { case arrow, swipe }
+    private enum Way { case arrow, swipe, escape }
 
     /// Opens Settings by the Menu and in it this page, and goes one step back: Settings stands there again, at the row. Then it is closed.
     private func throughSettings(_ name: String, back way: Way, from place: String, line: UInt = #line) {
@@ -158,6 +158,7 @@ final class SettingsTests: FingerCase {
         switch way {
         case .arrow: tap(app.buttons["reader-back"].firstMatch, "the arrow in \(name)", line: line)
         case .swipe: goBack()
+        case .escape: press(.escape, line: line)
         }
         appears(any("settings-title"), "Settings over \(place), one step back from \(name) by \(way)", line: line)
         atRest(any("settings-title"))
@@ -166,9 +167,9 @@ final class SettingsTests: FingerCase {
     }
 
     /// Back from a page that was opened in Settings returns to Settings at its row wherever Settings was opened: over a tab, over an article and
-    /// over a result of a search, by the arrow and by a swipe, one step at a time. Close then leads to what was under Settings. Escape does the
-    /// same (KeyboardTests).
-    func testBackLeadsToSettingsWhereverTheyWereOpened() {
+    /// over a result of a search, by the arrow, by a swipe and on an iPad by Escape, one step at a time. Close then leads to what was under Settings.
+    func testBackLeadsToSettingsWhereverTheyWereOpened() throws {
+        if isPad { try needsTheTestKeyboard() }
         let about = "About Artificial Minds", privacy = "Privacy policy"
         launch()
         for (tabName, way) in [("Latest", Way.arrow), ("Experiments", .swipe)] {
@@ -180,7 +181,7 @@ final class SettingsTests: FingerCase {
 
         // Over an article: each step back is one, also when a page was opened from the one that Settings opened.
         openEssay(.law)
-        for (name, way) in [(about, Way.arrow), (privacy, .swipe)] {
+        for (name, way) in [(about, Way.arrow), (privacy, isPad ? .escape : .swipe)] {
             throughSettings(name, back: way, from: "the Law")
             XCTAssertTrue(isPage(.law), "the Law stands under Settings")
         }
