@@ -14,6 +14,7 @@
     if (!handler) return;
     var m = { v: V, type: type };
     for (var k in body) m[k] = body[k];
+    if (type === 'place') { diag('PLACE back ' + m.inBack + ' end ' + m.atEnd + ' ' + m.headingId); setTimeout(function () { try { handler.postMessage({ v: V, type: 'diag', line: hist.join('|') }); } catch (e) {} }, 0); }
     if (type === 'place' || type === 'restoredPosition' || type === 'passing') markedChapter = m.headingId;
     try { handler.postMessage(m); } catch (e) {}
   }
@@ -37,6 +38,17 @@
   }
   function quote(text) { return String(text || '').replace(/\s+/g, ' ').trim().slice(0, 40); }
 
+  var hist = [], hist0 = Date.now(), histUntil = 0;
+  function diag(what) {
+    try {
+      var row = document.querySelector('.apx2-row');
+      hist.push([Date.now() - hist0, what, innerWidth + '/' + document.documentElement.clientWidth + 'x' + innerHeight, 'y' + Math.round(scrollY), 'h' + document.documentElement.scrollHeight,
+        'r' + (row ? Math.round(row.getBoundingClientRect().top) : '-'), 'e' + (atEnd() ? 1 : 0), 'l' + (looking ? 1 : 0), 's' + (settling ? 1 : 0), 'u' + (Date.now() < userUntil ? 1 : 0)].join(' '));
+      if (hist.length > 260) hist.splice(0, hist.length - 260);
+    } catch (e) {}
+  }
+  addEventListener('resize', function () { diag('RESIZE'); histUntil = Date.now() + 1000; }, true);
+  addEventListener('scroll', function () { var n = Date.now(); if (n < histUntil || !hist.length || hist[hist.length - 1].indexOf(' scroll ') < 0 || atEnd() !== (hist[hist.length - 1].indexOf(' e1 ') > 0) || n - hist0 - parseInt(hist[hist.length - 1]) > 120) diag('scroll'); }, true);
   /* ------------------------------------------------------------ state */
   var env = { text: 1, insets: { top: 0, bottom: 0, side: 0 }, reduceMotion: false, assistive: false };
   var baseRoot = 0, textMax = 2, readingLine = 0, lastY = 0, userScrolled = false, appendixIds = {};
@@ -412,6 +424,7 @@
     post('key', { key: 'escape' });
   });
   function setInsets(i) {
+    diag('INSETS ' + i.top);
     var s = document.documentElement.style;
     s.setProperty('--am-top', (i.top || 0) + 'px');
     s.setProperty('--am-bottom', (i.bottom || 0) + 'px');
@@ -691,6 +704,7 @@
     });
   }
   function currentPlace(sample, chapter) {
+    diag('current ' + (sample ? 'sample ' + Math.round(sample.y) : 'keep') + ' ' + (new Error().stack || '').split('\n').slice(1, 4).map(function (l) { return l.split('@')[0]; }).join('<'));
     var el = sample ? sample.el : blockAt(readingLine);
     // A resolved chapter is authoritative on a direct jump. The first block at
     // the rule can still belong to the previous section while layout settles.

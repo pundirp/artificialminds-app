@@ -167,7 +167,7 @@ final class AppModel {
         }
     }
     /// UI tests only (`-uiTestingWatchFile`): the last line saying how the watched file was served (follow the site).
-    private(set) var watchedFile = ""
+    var watchedFile = ""
     /// UI tests only: the start watch's lines and the cover's lift, newest last (step 7e).
     private(set) var startTrace: [String] = []
     /// UI tests only: what came back at launch and the addresses from outside, newest last (fix/f18-address).
