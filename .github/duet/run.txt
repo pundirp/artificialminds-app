@@ -1,8 +1,8 @@
-Walk 8's two faults by the same steps: the arrow in an iPad's window, one Escape
+The folded appendix: read to the end, opened, closed, left and found again
 app: main 892a6d76
-devices: ipad mini
+devices: pro mini duo
 commit: 892a6d7675d6b65ea78d4da41c1913d310b5f1b8
 site: ec7846cca2df345a6594d896f626ca6d59974f7b
 wait: 5
 where: mac
-try: 002921
+try: 004404
