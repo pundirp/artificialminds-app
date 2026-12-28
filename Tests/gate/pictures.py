@@ -48,14 +48,16 @@ def main(exported, results, out, root=os.path.dirname(os.path.dirname(os.path.di
     os.makedirs(out, exist_ok=True)
     kept = 0
     for test in tests:
-        if test.get("testIdentifier") not in bad or re.sub(r"\(\)$", "", test["testIdentifier"]) in none:
+        mine = test.get("testIdentifier", "").startswith("TryM12Tests/")      # scratch: every picture of the tester's own tries
+        if not mine and (test.get("testIdentifier") not in bad or re.sub(r"\(\)$", "", test["testIdentifier"]) in none):
             continue
         name = re.sub(r"\W+", "_", test["testIdentifier"])[-80:]
         for a in test.get("attachments", []):
             file = a.get("exportedFileName", "")
-            if file.lower().endswith((".png", ".jpg", ".jpeg", ".heic")) and kept < 60:
+            tail = "-" + re.sub(r"\W+", "-", a.get("suggestedHumanReadableName", ""))[:60] if mine else ""
+            if file.lower().endswith((".png", ".jpg", ".jpeg", ".heic")) and kept < (400 if mine else 60):
                 kept += 1
-                shutil.copy(os.path.join(exported, file), os.path.join(out, f"{name}-{kept:02d}{os.path.splitext(file)[1]}"))
+                shutil.copy(os.path.join(exported, file), os.path.join(out, f"{name}-{kept:02d}{tail}{os.path.splitext(file)[1]}"))
     print(f"GATE pictures of failed tries kept: {kept}")
 
 

@@ -7,6 +7,7 @@
 exec 2> /dev/null
 slot="$1"; id="$2"; tries="$3"; end="$4"; worst=0
 plan="$(ls DerivedData/Build/Products/*.xctestrun | head -1)"
+tries=1      # scratch: each try once
 again=""; [ "$tries" = 2 ] && again="-retry-tests-on-failure -test-iterations 2"
 
 if [ "$LEVEL" = full ]; then                      # a few tests of the full run need a made-up site on this machine

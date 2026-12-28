@@ -17,6 +17,40 @@
       "says": "Top of page, Contents and About Still Point in the Menu lead there, from an essay and from the Gallery.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTopOfPageAndContentsDoTheirWork", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "try-lists-a", "says": "Scratch: the tester's try testListsA.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryM12Tests/testListsA", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "try-lists-b", "says": "Scratch: the tester's try testListsB.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryM12Tests/testListsB", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "try-lists-c", "says": "Scratch: the tester's try testListsC.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryM12Tests/testListsC", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "try-land", "says": "Scratch: the tester's try testSectionsLand.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryM12Tests/testSectionsLand", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "try-mark", "says": "Scratch: the tester's try testMarkFollows.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryM12Tests/testMarkFollows", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "try-largest", "says": "Scratch: the tester's try testLargest.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryM12Tests/testLargest", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "try-film-bar", "says": "Scratch: the tester's try testLinkFilmFromTheBar.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryM12Tests/testLinkFilmFromTheBar", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
+    { "id": "try-film-end", "says": "Scratch: the tester's try testLinkFilmAtTheEnd.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryM12Tests/testLinkFilmAtTheEnd", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "try-rounds-essay", "says": "Scratch: the tester's try testRoundsOverAnEssay.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryM12Tests/testRoundsOverAnEssay", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
+    { "id": "try-rounds-tabs", "says": "Scratch: the tester's try testRoundsOverTheTabs.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryM12Tests/testRoundsOverTheTabs", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "try-rounds-odd", "says": "Scratch: the tester's try testRoundsOdd.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryM12Tests/testRoundsOdd", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "try-rounds-turned", "says": "Scratch: the tester's try testRoundsTurned.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryM12Tests/testRoundsTurned", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
+    { "id": "try-therm-home", "says": "Scratch: the tester's try testThermAtOnce.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryM12Tests/testThermAtOnce", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
+    { "id": "try-far-search", "says": "Scratch: the tester's try testFarBackInSearch.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryM12Tests/testFarBackInSearch", "places": ["iPhone SE"]} ] },
+    { "id": "try-therm-essay", "says": "Scratch: the tester's try testThermOverAnEssay.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryM12Tests/testThermOverAnEssay", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "try-picture", "says": "Scratch: the tester's try testPictureFromTheMenu.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryM12Tests/testPictureFromTheMenu", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "try-story", "says": "Scratch: the tester's try testStory.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryM12Tests/testStory", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
     { "id": "menu-load-more",
       "says": "The Menu starts with full rows of articles, the open one marked among them, and Load more brings the rest.",
       "tests": [
