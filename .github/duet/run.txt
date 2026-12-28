@@ -1,8 +1,8 @@
-The phone in Arabic, Hindi, German and Japanese
+The newer build without the Amazon tag: eleven steps, a turn, the end
 app: main 203406d9
-devices: pro mini
+devices: pro ipad se mini
 commit: 203406d9c1d7807c5a8a5ec264a265ea5c5f2d9e
 site: 9a416fab168ef9344d0ee8ce063db5ea8fe7a0d9
 wait: 5
-where: hosted
-try: 181044
+where: mac
+try: 181135
