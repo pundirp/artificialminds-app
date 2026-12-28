@@ -1255,6 +1255,7 @@ struct SiteWebView: UIViewRepresentable {
                 // The page's own rule (reader.js moveBar); a pop-up that opens on the page also asks for the bar, since it
                 // stops the page from scrolling (tester C-23).
                 if let up = body["up"] as? Bool { parent.onEvent(.bars(up: up)) }
+            case "diag": parent.model.watchedFile = body["line"] as? String ?? ""
             case "note":
                 let note = SourceNote(items: body["items"] as? [String] ?? [],
                                       links: body["links"] as? [[String: String]] ?? [])
