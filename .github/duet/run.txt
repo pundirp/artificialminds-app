@@ -1,8 +1,8 @@
-The website on a phone: the search box, and four more essays
+The website on a phone, second half
 app: main e31b588b
 devices: sea proa seb prob
 commit: e31b588bdddcc9144c33850b4e76b26ab2ef046c
 site: 22c1ba9b5565fd3fc0fa996e769403b3e51eaee7
 wait: 5
 where: mac
-try: 214914
+try: 215424
