@@ -37,7 +37,7 @@ final class SiteOutlineTests: XCTestCase {
     }
 
     /// The numbers are those that each page prints (the quick check holds the index against the pages). An article's own Contents has the
-    /// numbered sections of the Law one step in, and the site map has its chapters alone.
+    /// numbered sections that its page lists, one step in, and the site map has the chapters alone.
     func testTheChaptersOfEachArticleHaveThePagesNumbers() throws {
         let numbers = outline.articles.map { $0.rows.filter { $0.part == .chapters && !$0.nested }.map { $0.number.isEmpty ? "-" : $0.number }.joined(separator: " ") }
         XCTAssertEqual(numbers.prefix(12), ["", "I II III IV", "1 2 3 4 5 -", "1 2 3 4 - -", "1 2 3 - - -", "1 2 3 4 5 6", "- 1 2 3 4 5 -", "1 2 3 -",
@@ -49,7 +49,16 @@ final class SiteOutlineTests: XCTestCase {
         XCTAssertEqual(rows.first { $0.number == "2.5" }?.url.fragment, "ch6b")
         XCTAssertEqual(rows.filter { !$0.section }, SiteOutline.rows(of: law, in: Self.index), "without its sections it is the site map's list")
         XCTAssertEqual(law.chapters.flatMap(\.withSections).map(\.id), rows.filter { $0.part == .chapters }.map(\.id), "the page is told of each")
-        for p in Self.index.pieces where p.id != "2b" { XCTAssertEqual(SiteOutline.rows(of: p, in: Self.index, sections: true), SiteOutline.rows(of: p, in: Self.index), p.id) }
+        var sections: [String: String] = [:]
+        for p in Self.index.pieces {
+            let all = SiteOutline.rows(of: p, in: Self.index, sections: true)
+            XCTAssertEqual(all.filter { !$0.section }, SiteOutline.rows(of: p, in: Self.index), p.id)
+            XCTAssertEqual(Set(all.map(\.id)).count, all.count, "\(p.id): each row once")
+            let own = all.filter(\.section).map(\.number).joined(separator: " ")
+            if !own.isEmpty { sections[p.id] = own }
+        }
+        XCTAssertEqual(sections, ["2b": "1.1 1.2 2.1 2.2 2.3 2.4 2.5 3.1 3.2 3.3 3.4 4.1 4.2 4.3 5.1 5.2", "4": "1.1 1.2 1.3 2.1 2.2 2.3 2.4 2.5 3.1 3.2",
+                                  "6b": "1.1 1.2 1.3 2.1 2.2 2.3 3.1 3.2", "10": "1.1 1.2 2.1 2.2 3.1 3.2 3.3 4.1 4.2"])
     }
 
     /// An index that knows no sections and no numbers gives the chapters as before. A section without a title or an id is left out.
