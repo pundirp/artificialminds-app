@@ -141,6 +141,72 @@ final class SettingsTests: FingerCase {
         }
     }
 
+    private enum Way { case arrow, swipe }
+
+    /// Opens Settings by the Menu and in it this page, and goes one step back: Settings stands there again, at the row. Then it is closed.
+    private func throughSettings(_ name: String, back way: Way, from place: String, line: UInt = #line) {
+        bring(buttons(name).firstMatch, "\(name) in Settings over \(place)", in: openSettings(line: line), line: line)
+        tap(buttons(name).firstMatch, "\(name) in Settings over \(place)", line: line)
+        goes(any("settings-title"), "Settings over \(place)", line: line)
+        articleShown("\(name), opened over \(place)", line: line)
+        sleep(1)
+        oneStepBack(way, to: name, from: place, line: line)
+        closeSettings(line: line)
+    }
+
+    private func oneStepBack(_ way: Way, to name: String, from place: String, line: UInt = #line) {
+        switch way {
+        case .arrow: tap(app.buttons["reader-back"].firstMatch, "the arrow in \(name)", line: line)
+        case .swipe: goBack()
+        }
+        appears(any("settings-title"), "Settings over \(place), one step back from \(name) by \(way)", line: line)
+        atRest(any("settings-title"))
+        let row = buttons(name).firstMatch
+        until("\(name) is whole in sight in Settings over \(place)", line: line) { isInReach(row) && row.frame.maxY <= window.maxY + 1 }
+    }
+
+    /// Back from a page that was opened in Settings returns to Settings at its row wherever Settings was opened: over a tab, over an article and
+    /// over a result of a search, by the arrow and by a swipe, one step at a time. Close then leads to what was under Settings. Escape does the
+    /// same (KeyboardTests).
+    func testBackLeadsToSettingsWhereverTheyWereOpened() {
+        let about = "About Artificial Minds", privacy = "Privacy policy"
+        launch()
+        for (tabName, way) in [("Latest", Way.arrow), ("Experiments", .swipe)] {
+            goTo(tabName)
+            throughSettings(about, back: way, from: tabName)
+            XCTAssertFalse(app.readerLogo.exists, "no page is left over \(tabName)")
+            XCTAssertTrue(tab(tabName).isSelected, "\(tabName) stands under Settings")
+        }
+
+        // Over an article: each step back is one, also when a page was opened from the one that Settings opened.
+        openEssay(.law)
+        for (name, way) in [(about, Way.arrow), (privacy, .swipe)] {
+            throughSettings(name, back: way, from: "the Law")
+            XCTAssertTrue(isPage(.law), "the Law stands under Settings")
+        }
+        bring(buttons(about).firstMatch, about, in: openSettings())
+        tap(buttons(about).firstMatch, about)
+        articleShown(about)
+        openFromTheMenu(.toddler)
+        tap(app.buttons["reader-back"].firstMatch, "the arrow in the article opened over About")
+        until("About is back, with no Settings over it") { !isPage(.toddler) && isInReach(app.readerLogo) && !any("settings-title").exists }
+        sleep(1)
+        oneStepBack(.arrow, to: about, from: "the Law")
+        closeSettings()
+        XCTAssertTrue(isPage(.law), "the Law stands under Settings")
+        goBack()
+        goes(app.readerLogo, "the Law, one step back")
+        XCTAssertFalse(any("settings-title").exists, "and no Settings come with it")
+
+        // Over a result of a search.
+        let field = searchInFull(for: "watermark")
+        tap(found("search-row"), "the first result")
+        articleShown("the article of the result")
+        throughSettings(privacy, back: .arrow, from: "a result")
+        goBack()
+        until("the results are back") { isInReach(field) && found("search-row").exists }
+    }
+
     private func isPageUp(_ name: String) -> Bool { isInReach(app.readerLogo) && !app.webViews.buttons["Begin"].firstMatch.exists }
 
     /// A finger that scrolls Settings sets nothing and opens nothing, wherever it goes down and however long it rests: on the slider, on the

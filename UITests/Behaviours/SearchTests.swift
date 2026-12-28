@@ -439,23 +439,23 @@ final class SearchTests: FingerCase {
     /// search is as it was. From Home the Menu's search does the same, and Back from a result of it returns to its results.
     func testTheMenusSearchLeavesTheFirstSearchAsItWas() {
         launch()
-        let count = app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "^[0-9,]+ results?$"))
         func fromTheMenu(_ word: String) -> String {
             openMenu()
-            typeWords(word, into: inFront(app.textFields.matching(NSPredicate(format: "identifier != 'search-field'"))), "the Menu's search field")
+            let field = app.textFields["menu-field"].firstMatch
+            typeWords(word, into: field, "the Menu's search field")
             pressSearchKey()
-            let field = inFront(app.textFields.matching(identifier: "search-field"))
             until("the Menu's search holds its own word") { field.value as? String == word }
-            appears(inFront(count), "its count")
-            return inFront(count).label
+            until("its count") { resultCount.exists }
+            return resultCount.label
         }
         let alone = fromTheMenu("octopus"), hit = found("search-row")
         follow(hit, "the first result of the Menu's search")
         pageIsUp("the page of the result")
         backToTheResults(hit, "the first result of the Menu's search")
-        XCTAssertEqual(inFront(count).label, alone, "the results of the Menu's search are there again")
+        XCTAssertEqual(resultCount.label, alone, "the results of the Menu's search are there again")
+        XCTAssertEqual(fieldInFront.value as? String, "octopus", "with their word")
         closeSearch()
-        let field = searchInFull(for: "protein"), article = found("search-group", Essay.folding.title), before = inFront(count).label
+        let field = searchInFull(for: "protein"), article = found("search-group", Essay.folding.title), before = resultCount.label
         follow(article, "an article among the results")
         pageShown(.folding)
         XCTAssertEqual(fromTheMenu("octopus"), alone, "the Menu's search finds the same from Home and over an article")
@@ -464,7 +464,7 @@ final class SearchTests: FingerCase {
         goBack()
         until("the first search is back") { isInReach(field) }
         XCTAssertEqual(field.value as? String, "protein", "with its word")
-        XCTAssertEqual(inFront(count).label, before, "and its results")
+        XCTAssertEqual(resultCount.label, before, "and its results")
     }
 
     /// The longest run of words that two texts share.

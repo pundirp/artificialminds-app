@@ -294,17 +294,23 @@ extension FingerCase {
         return field
     }
 
+    /// The field in front: Search's, or the Menu's, which finds the same.
+    var fieldInFront: XCUIElement { inFront(app.textFields.matching(NSPredicate(format: "identifier IN {'search-field', 'menu-field'}"))) }
+
+    /// How many results the search in front counts: "33 results".
+    var resultCount: XCUIElement { inFront(app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "^[0-9,]+ results?$"))) }
+
     /// Clear, then another word on the keyboard: the field holds that word and nothing of the last one.
     func searchAgain(for word: String, file: StaticString = #filePath, line: UInt = #line) {
-        let field = inFront(app.textFields.matching(identifier: "search-field"))
+        let field = fieldInFront
         tap(inFront(buttons("Clear")), "Clear", file: file, line: line)
         typeWords(word, into: field, "the search field", file: file, line: line)
         until("the field holds '\(word)' alone after Clear, it holds '\(field.value as? String ?? "")'", within: 4, file: file, line: line) { field.value as? String == word }
     }
 
-    /// The part of the screen that Search's list has: under its field, over the keyboard.
+    /// The part of the screen that the list of Search or of the Menu's search has: under its field, over the keyboard.
     var searchList: CGRect {
-        let field = inFront(app.textFields.matching(identifier: "search-field")).frame
+        let field = fieldInFront.frame
         let list = app.scrollViews.containing(NSPredicate(format: "identifier IN {'search-group', 'search-row', 'search-section'}")).firstMatch
         let f = list.exists ? list.frame.intersection(window) : window, top = max(f.minY, field.maxY)
         return CGRect(x: f.minX, y: top, width: f.width, height: max(1, min(keyboardTop ?? .infinity, f.maxY) - top))

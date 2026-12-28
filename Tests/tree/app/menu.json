@@ -10,11 +10,11 @@
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testAFingerThatScrollsTheSiteMapOpensNothing", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "menu-actions-on-top",
-      "says": "The Menu's rows are those that apply to the page under it.",
+      "says": "The Menu's rows are those that apply to the page under it: About Still Point over the Gallery alone.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTheRowsAreThoseOfThePageUnderTheMenu", "places": ["iPhone SE", "iPad Pro 13-inch"], "pictures": false} ] },
     { "id": "menu-top-and-contents",
-      "says": "Top of page and Contents in the Menu lead there, from an essay and from the Gallery.",
+      "says": "Top of page, Contents and About Still Point in the Menu lead there, from an essay and from the Gallery.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTopOfPageAndContentsDoTheirWork", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "menu-load-more",
@@ -22,9 +22,9 @@
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTheFirstViewHoldsFullRowsAndLoadMoreShowsTheRest", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "menu-typing",
-      "says": "Typing in the Menu finds articles and chapters, offers the full search where it finds none, and an empty field brings the rows back.",
+      "says": "Typing in the Menu finds at each letter what Search finds, over a tab and over an essay, one step back from a result leads where the reader was, and an empty field brings the rows back.",
       "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTypingInTheMenuFindsArticlesAndChapters", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTypingInTheMenuFindsWhatSearchFinds", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "menu-map-is-searchs-map",
       "says": "The site map in the Menu is the one in Search, and its rows open their place.",
       "tests": [
