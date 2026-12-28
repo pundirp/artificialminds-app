@@ -1,9 +1,8 @@
-An essay taken off while it is open, once more
-app: main 203406d9
-devices: se ipad
-commit: 203406d9c1d7807c5a8a5ec264a265ea5c5f2d9e
+The logo juggles its dots
+app: main 9b630224
+devices: pro se ipad duo
+commit: 9b6302241be24a6a255bcdd9c61a539107df7238
 site: 9a416fab168ef9344d0ee8ce063db5ea8fe7a0d9
 wait: 5
 where: mac
-states: first gone off
-try: 192120
+try: 195731
