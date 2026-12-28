@@ -1,8 +1,8 @@
-Build 64 on GitHub's Mac: the logo under a finger
+Build 64: the logo under a finger, ten books on Amazon
 app: main e31b588b
-devices: pro
+devices: pro se ipad duo
 commit: e31b588bdddcc9144c33850b4e76b26ab2ef046c
 site: 22c1ba9b5565fd3fc0fa996e769403b3e51eaee7
 wait: 5
-where: hosted
-try: 203146
+where: mac
+try: 211332
