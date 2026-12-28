@@ -1219,3 +1219,15 @@ The owner: a tap on the logo in the app did not show Astra's new animation. It h
 - The dots rise over the name by three quarters of its height. A larger text has less room over the name in the bar, and there the throws are lower (`Juggled`). The website has no such rule.
 - At rest the name is drawn as before. While it moves, the letters, the i's and the opening's i's are the same pieces of the same drawing.
 - Under test `-uiTestingJuggleAt 300` holds it at that millisecond for 15 s.
+
+## The logo is pressed like an ink stamp (28 December 2026)
+
+The owner: when you press the icon, nothing happens. Astra's ink stamp answers that, on the website and in the app.
+- `InkStamp` in AMCore has the numbers of her ink-stamp.js, the website's: down in 61 ms, up in 174, a tenth of the name's height, .967 of its size, a line of 8 in the drawing of 276. Her
+  Swift helper starts the press from rest and draws with shadows. The app takes the website's curve, so that both feel alike.
+- `InkStampStyle` in `ReadingMenu.swift` is the button style of `BarLogo`, so every bar has it. It takes the place of the system's plain style, whose dim under a finger is gone.
+- The name is a picture with no lines to thicken. While it is pressed two more of it lie under it, each moved by half the ink. At rest there is one, drawn as before.
+- The frame that a finger can reach is outside the press and never moves.
+- Reduce Motion: .55 of its strength while it is pressed, and no motion.
+- The juggle runs inside it: `LogoTap` and `Press` know nothing of each other.
+- The bundled pages are those of the finished website of that afternoon, before its publish. Nineteen pages changed, by the header's script alone.
