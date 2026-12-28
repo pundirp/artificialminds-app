@@ -2,7 +2,7 @@
 
 Brought over from branch `submission/kit` on 23 December 2026 and checked against `main` 52eec054. The name, subtitle, promotional text and description are the owner's approved copy, set character for character. Nobody edits them here. The claims were checked one by one in `Submission/COPY-FACTCHECK.md` on that branch. The rest of this file is a draft for the owner.
 
-The approved words still fit the app: five experiments, 99 pictures, eight artificial minds, no account, no ads. "Independent publication" is the one claim only the owner can confirm.
+The owner changed the description on 28 December 2026: it is a literary publication, the numbers of experiments, pictures and artificial minds are out because they will change, and "Why an app" is new.
 
 ## 1. Name (approved)
 
@@ -38,7 +38,7 @@ Apple: "Limited to 4000 characters. The description should be in plain text, wit
 ```text
 How does a machine learn to write a poem? Could it ever understand what it has written? And how would we know if it did?
 
-Artificial Minds is an independent publication for anyone curious about the extraordinary minds we have built and still don't entirely understand. Discover illustrated essays, interactive stories, experiments and an original collection of art, all created in collaboration with artificial minds themselves.
+Artificial Minds is an interactive literary publication about humans and artificial minds living side by side. It is for anyone curious about the extraordinary minds we have built and still don't entirely understand. It has illustrated essays, stories, experiments and an original collection of art.
 
 ESSAYS AND STORIES
 
@@ -48,7 +48,7 @@ Along the way, wander into philosophy, neuroscience, literature and the law. Muc
 
 EXPERIMENTS AND INTERACTIVE FEATURES
 
-Can you tell which of two passages was written by an AI? How good are the machines at telling them apart? And before deciding whether an artificial mind might be conscious, try five experiments on your own consciousness.
+Can you tell which of two passages was written by an AI? How good are the machines at telling them apart? And before deciding whether an artificial mind might be conscious, try a few experiments on your own consciousness.
 
 Throughout the essays, you are invited to make predictions, test your intuitions and discover things for yourself.
 
@@ -56,11 +56,15 @@ STILL POINT GALLERY
 
 Can an artificial mind make art that quiets a human mind?
 
-Eight artificial minds were given a deceptively simple question. What would make someone stop and look?
+Artificial minds were given a deceptively simple question. What would make someone stop and look?
 
-Still Point brings together ninety-nine original works of art, selected from the many hundreds created in pursuit of an answer. The collection is an exploration of stillness, of the fleeting moment between seeing something and giving it a name.
+Still Point brings together original works of art, selected from the many hundreds created in pursuit of an answer. The collection is an exploration of stillness, of the fleeting moment between seeing something and giving it a name.
 
 There is no particular order in which to visit the gallery, and no hurry to leave.
+
+WHY AN APP
+
+Every essay and experiment opens without a connection. The app keeps your place, so you can stop in the middle of an essay and pick it up later. Zoom into a picture with two fingers, swipe to the next one, and save the ones you love to Photos. A widget brings a new picture to your Home Screen each day.
 
 A NOTE ON HOW WE WORK
 
@@ -76,7 +80,7 @@ Read everything without creating an account. There are no advertisements, subscr
 
 We are curious about artificial minds. Your own is your business.
 ```
-Count: 2588 of 4000 characters, line breaks included (2588 bytes; every character is ASCII). The headings in capitals are plain text, as Apple asks.
+Count: 2881 of 4000 characters, line breaks included (2881 bytes; every character is ASCII). The headings in capitals are plain text, as Apple asks.
 
 ## 5. Keywords
 
