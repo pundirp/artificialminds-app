@@ -89,6 +89,33 @@ final class IconMotionTests: FingerCase {
         }
         launch()
         XCTAssertTrue(moved().isEmpty, "no icon moves without a tap")
+        for still in [false, true] { theLogoIsPressedLikeAStamp(still: still) }
+    }
+
+    /// A finger rests on the logo of Latest for two seconds and a half and then slides off. While it rests the whole name stands lower: where its
+    /// tallest letters begin there is paper. With Reduce Motion it keeps its place and is paler. Then it is at rest as before, and nobody went Home.
+    private func theLogoIsPressedLikeAStamp(still: Bool, line: UInt = #line) {
+        let when = still ? "with Reduce Motion" : "under a finger"
+        launch(.fresh, still ? ["-uiTestingReduceMotion"] : [])
+        goTo("Latest")
+        let f = atRest(inFront(app.buttons.matching(identifier: "bar-title"))), h = f.width * 276 / 2203, top = f.midY - h / 2
+        let name = CGRect(x: f.minX, y: top, width: f.width, height: h), tops = CGRect(x: f.minX, y: top, width: f.width, height: h / 10)
+        func dark(_ part: CGRect, _ shot: UIImage) -> Double { share(of: part, in: shot) { max($0, $1, $2) < 100 } }
+        func drawn(_ part: CGRect, _ shot: UIImage) -> Double { share(of: part, in: shot) { max($0, $1, $2) < 170 } }
+        let rest = settledLook(name.insetBy(dx: -2, dy: -4)), first = XCUIScreen.main.screenshot().image
+        XCTAssertGreaterThan(drawn(tops, first), 0.007, "the tallest letters begin at the name's top", line: line)
+        let film = watching { drag(readable.height * 0.4, from: CGPoint(x: f.midX, y: f.midY), rest: 2.5) }
+        let seen = film.map { [drawn(tops, $0), dark(name, $0), drawn(name, $0)] }
+        say("the logo \(when): \(seen.map { $0.map { String(format: "%.3f", $0) }.joined(separator: " ") })")
+        XCTAssertGreaterThan(film.count, 3, "the press is on film", line: line)
+        if still {
+            XCTAssertTrue(seen.contains { $0[1] == 0 && $0[2] > 0.1 }, "\(when) the name is paler while a finger is on it", line: line)
+            XCTAssertTrue(seen.allSatisfy { $0[0] > 0.007 }, "\(when) it keeps its place", line: line)
+        } else {
+            XCTAssertTrue(seen.contains { $0[0] == 0 && $0[1] > dark(name, first) }, "\(when) the name sinks and has more ink", line: line)
+        }
+        XCTAssertLessThan(settledLook(name.insetBy(dx: -2, dy: -4)).differs(from: rest), Self.sameLook, "\(when), and off it again, the name is at rest as before", line: line)
+        XCTAssertTrue(tab("Latest").isSelected, "a finger that slides off the logo goes nowhere", line: line)
     }
 
     /// Contents in the reader's bar and in the Menu, the arrow back, the two arrows under a picture, and the save that starts.

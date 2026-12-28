@@ -340,14 +340,15 @@ struct LogoInk: View {
         p.addCurve(to: at(-x, 0), control1: at(x, y), control2: at(-x, y))
     }
 
-    /// Everything but those i's and their dots.
+    /// Everything but those i's and their dots. The cut round a dot leaves about a pixel or more of paper on each side, so that no edge of it shows,
+    /// also when the name is pressed (InkStamp). The nearest letter is 55 from a dot's middle, and the i itself begins at 99.
     private struct Rest: Shape {
         func path(in r: CGRect) -> Path {
             let k = r.width / 2203
             return Path { p in
                 p.addRect(r)
                 for x in LogoOpening.letters {
-                    p.addRect(CGRect(x: r.minX + (x + 11) * k, y: r.minY + 26 * k, width: 54 * k, height: 54 * k))
+                    p.addRect(CGRect(x: r.minX + (x + 2) * k, y: r.minY + 17 * k, width: 72 * k, height: 67 * k))
                     p.addRect(LogoInk.stem(x, in: r))
                 }
             }

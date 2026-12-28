@@ -1,7 +1,7 @@
 { "product": "app", "area": "Motion", "order": 17,
   "behaviours": [
     { "id": "icons-tabs-and-menu",
-      "says": "A tapped icon on the tabs, the bar and the Menu moves once and the tap waits for nothing, and with Reduce Motion none moves.",
+      "says": "A tapped icon on the tabs, the bar and the Menu moves once and the tap waits for nothing, and with Reduce Motion none moves. The logo sinks under a finger like a stamp, stays down with it and comes back.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/IconMotionTests/testATappedIconMovesOnceAndTheTapWaitsForNothing", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "icons-over-a-page",
