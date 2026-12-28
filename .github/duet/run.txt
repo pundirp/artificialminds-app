@@ -1,8 +1,8 @@
-The opening and the end mark
+The opening and the end mark on iPad mini and iPhone Duo
 app: main fb0194c2
-devices: se pro max ipad
+devices: mini duo
 commit: fb0194c24e043442f5fe5b36e6c75356d6295c86
 site: 9a416fab168ef9344d0ee8ce063db5ea8fe7a0d9
 wait: 5
 where: mac
-try: 153320
+try: 154306
