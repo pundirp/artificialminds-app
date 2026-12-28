@@ -39,6 +39,24 @@ The essay opened again at the reader's line. [iPhone 17 Pro: the essay, turned, 
 
 **A correction to WALK-9.** I wrote there that a turn inside an open part lost the place in 4 of 10 tries on iPhone 17 Pro and iPhone SE. Those four were my own test's fault. It had tapped the row "Sources" in the page itself, and to reach that row it had scrolled through the essay's last lines. The app was right to count the essay as read. I am repeating the test on all four devices with the row in Contents.
 
+### A reader who does read to the end
+
+I read essays to their end in five ways and then went Home. Home offered the next essay 27 times out of 27, and after the last essay of the list it offered the first one again.
+
+| How I read | Counted as read |
+|---|---|
+| Slowly, screen by screen, as far as the foot | iPhone 17 Pro, iPhone SE and iPad mini |
+| The same, then turned twice two seconds after the end | all four devices |
+| By fast swipes | all four devices |
+| By fast swipes, turned twice at once | all four devices |
+| As far as the red square and no further, then turned twice | all four devices |
+| A look at a part by a link in the text, "Back to the essay", then to the end | all four devices |
+| A look at "Sources" from Contents, back to a chapter, then to the red square | iPad mini. The phones and the Duo are still to come. |
+
+[iPhone SE: Home after "Who Learns Faster, a Toddler or a Chatbot?"](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52316340914/round-1/se/045-e1-home.jpg), [iPhone 17 Pro: Home after the turns](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52316340914/round-2/pro/071-e5-home.jpg), [the open Duo](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52316340914/round-2/duo/100-e7-home.jpg), [iPad mini: Home after a look at "Sources"](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52316340914/round-2/mini/078-e8-home.jpg).
+
+**One small thing, and it can wait.** On iPad mini and the open Duo I looked at "Sources" from Contents and jumped back to a chapter, so "Sources" stayed open under the essay. Then I threw the page to its foot with 45 fast swipes and never rested at the essay's end. This essay did not count as read, 2 times out of 2. A reader who stops at the red square is counted. [iPad mini: Home afterwards](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52316340914/round-1/mini/048-e4-home.jpg).
+
 ## Job 1. The file that lets the app follow the website
 
 The tool is on the branch `duet/app-json` in `tools/app-json/`, with a README of one page. It is not in the publish script, and no `app.json` is on the live site.
@@ -71,7 +89,7 @@ I read `LISTING.md`, `REVIEW-NOTES.md`, `CHECKLIST.md`, `SCREENSHOTS.md`, `APP-P
 
 1. **Guideline 4.2, a website in an app. Possible, and the likeliest of all.** The reviewer opens an essay and sees the page that Safari shows. The guideline asks for something "beyond a repackaged website". *Smallest answer:* change nothing now. The notes open with what the app adds, and that is right. Keep a screen recording of thirty seconds ready for a reply: the app started in airplane mode, the widget, a picture under two fingers, and an essay that opens where the reader left it.
 2. **Guideline 5.2.1, other people's work. Possible.** "The AI-Future Canon" shows the covers of 70 books, and "Same Camera, New Lens" redraws a figure from Apple. A reviewer may ask for permission in writing. *Smallest answer:* the owner answers the content rights question truthfully, as `LISTING.md` 11 says, and one sentence goes into the notes: "The covers identify the 70 books that one essay discusses." Title cards in place of the covers are the way out if Apple insists.
-3. **Guidelines 2.3.3 and 2.3.10, the store pictures. Possible.** `SCREENSHOTS.md` says that one tile in each set names "Google Pixel phones", that some tiles show an older bar, and that two in each set show no screen of the app. I have not seen the tiles. *Smallest answer:* make the changes in that file before the upload, the Pixel tile first.
+3. **Guidelines 2.3, 2.3.3 and 2.3.10, the store pictures. Possible.** The newest finished tiles in the repository are of 23 December, on `submission/kit`. An agent took new screens on 27 December, and the final tiles are in the owner's folder, where I cannot see them. Three things in the old set would give a reviewer a reason. Tile 08 names "Google Pixel phones" on both devices. Tile 02 says "Seven artificial minds", and the description and the app have eight. Tiles 01 and 03 show no screen of the app. *Smallest answer:* look for these three in the final set before the upload.
 4. **Guidelines 2.3 and 5.2.2, the Amazon links. Unlikely with Apple, and there is a rule of Amazon's too.** Each of the 70 books has a button "Find on Amazon", and its address carries the owner's Amazon number. The page says: "As an Amazon Associate, I earn from qualifying purchases." The description says "There are no advertisements", and the notes say "no ads". A strict reader can call a paid link an ad. [Amazon's own rules](https://affiliate-program.amazon.com/help/operating/policies) pay nothing for a sale through an app that Amazon has not accepted. They ask that the app is in a store, is free and has its own content, and Amazon then says yes or no. *Smallest answer:* one sentence in the notes: "The 70 books in one essay link to Amazon in Safari, and I may earn a commission." After the release the owner can give Amazon the app's address.
 5. **Guideline 2.1, the notes do not fit the app. Unlikely to end in a no.** The brief says that step 3 and step 11 have new words. `Submission/REVIEW-NOTES.md` on `main` at `fb0194c2` still has the old ones. Step 3 says "The list button opens and closes Contents", and step 11 ends at "Aldous Finch". On an iPhone the button is under the sheet, and the essay stands below three websites. *Smallest answer:* put the new words into the file before anybody pastes it.
 6. **Guideline 2.3, one sentence of the description. Unlikely.** "Every illustration, from the smallest drawing in the margins to the works in Still Point Gallery, was created expressly for Artificial Minds." The 70 covers were not. *Smallest answer:* say "Every drawing", or leave it. The words are the owner's.
