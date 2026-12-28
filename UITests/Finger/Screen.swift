@@ -191,6 +191,13 @@ extension FingerCase {
         return runs.count > (numbered ? 1 : 0) ? runs[numbered ? 1 : 0].from : -1
     }
 
+    /// The darkest single pixel of a part of a picture taken earlier, 0 to 255: a trace too thin and too pale for `look`.
+    func darkest(_ part: CGRect, in shot: UIImage) -> Int {
+        let k = CGFloat(shot.cgImage?.width ?? 0) / max(1, window.width)
+        let all = CGRect(x: part.minX * k, y: part.minY * k, width: part.width * k, height: part.height * k).integral
+        return Int(grey(CGRect(x: all.minX / k, y: all.minY / k, width: all.width / k, height: all.height / k), Int(all.width), Int(all.height), of: shot).min() ?? 0)
+    }
+
     func look(_ part: CGRect) -> Look { Look(px: grey(part, Int(part.width / 2), Int(part.height / 2))) }
 
     /// The lines of a part of the screen from its top down, `k` for each point, each at a quarter of the width.
