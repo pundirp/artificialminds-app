@@ -389,4 +389,44 @@ final class HomeTests: FingerCase {
         XCTAssertGreaterThan(seen.min() ?? 0, 250, "no trace of the printed dots while they fly", line: line)
         dotsFly(over: at.air, "and they still fly then", line: line)
     }
+
+    /// Scratch, never merge: the old cut fails the standing check and the new one passes it, and at rest the name is main's to the last pixel.
+    func testTheTraceBeforeAndAfter() {
+        ToolWaits.off()
+        var names: [[UInt8]] = []
+        func bytes(_ part: CGRect) -> [UInt8] {
+            guard let cg = XCUIScreen.main.screenshot().image.cgImage else { return [] }
+            let z = CGFloat(cg.width) / window.width, r = CGRect(x: part.minX * z, y: part.minY * z, width: part.width * z, height: part.height * z).integral
+            guard let cut = cg.cropping(to: r) else { return [] }
+            let w = cut.width, h = cut.height
+            var px = [UInt8](repeating: 0, count: w * h * 4)
+            guard let c = CGContext(data: &px, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { return [] }
+            c.draw(cut, in: CGRect(x: 0, y: 0, width: w, height: h))
+            return px
+        }
+        func keep(_ shot: UIImage, _ part: CGRect, _ name: String) {
+            guard let cg = shot.cgImage else { return }
+            let z = CGFloat(cg.width) / window.width
+            guard let cut = cg.cropping(to: CGRect(x: part.minX * z, y: part.minY * z, width: part.width * z, height: part.height * z)) else { return }
+            let a = XCTAttachment(image: UIImage(cgImage: cut)); a.name = name; a.lifetime = .keepAlways; add(a)
+        }
+        for (what, old) in [("main", ["-uiTestingOld", "PLAIN,CUT"]), ("old", ["-uiTestingOld", "CUT"]), ("new", [])] {
+            launch(.fresh, ["-uiTestingJuggleAt", "300"] + old)
+            let at = nameAndAir(), logo = app.buttons["bar-title"].firstMatch
+            settledLook(at.all)
+            names.append(bytes(at.all))
+            if what == "main" { continue }
+            tap(logo, "the logo on Home")
+            dotsFly(over: at.air, what)
+            if what == "old" { XCTExpectFailure("the old cut shows the printed dots") { thePrintedDotsLeaveNoTrace(at) } } else { thePrintedDotsLeaveNoTrace(at) }
+            let f = CGRect(x: at.letter.midX + at.all.width / 2 - at.letter.width / 2, y: at.letter.midY, width: 0, height: 0), wide = at.all.insetBy(dx: -8, dy: -6)
+            let film = watching { drag(200, from: CGPoint(x: f.minX, y: f.minY), rest: 2) }
+            keep(film[0], wide, what + "-before"); keep(film[film.count / 2], wide, what + "-held"); keep(film[film.count - 1], wide, what + "-after")
+        }
+        let far = zip(names[0], names[2]).map { abs(Int($0) - Int($1)) }.max() ?? 255
+        say("at rest, this branch beside main's name: \(names.map(\.count)) bytes, the largest difference of a shade is \(far)")
+        XCTAssertFalse(names[0].isEmpty)
+        XCTAssertEqual(names[0].count, names[2].count)
+        XCTAssertEqual(far, 0)
+    }
 }

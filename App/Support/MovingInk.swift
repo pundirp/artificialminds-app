@@ -348,7 +348,8 @@ struct LogoInk: View {
             return Path { p in
                 p.addRect(r)
                 for x in LogoOpening.letters {
-                    p.addRect(CGRect(x: r.minX + (x + 2) * k, y: r.minY + 17 * k, width: 72 * k, height: 67 * k))
+                    if TestSwitch.old("CUT") { p.addRect(CGRect(x: r.minX + (x + 11) * k, y: r.minY + 26 * k, width: 54 * k, height: 54 * k)) } else {
+                    p.addRect(CGRect(x: r.minX + (x + 2) * k, y: r.minY + 17 * k, width: 72 * k, height: 67 * k)) }
                     p.addRect(LogoInk.stem(x, in: r))
                 }
             }

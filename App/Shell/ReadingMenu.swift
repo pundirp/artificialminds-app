@@ -32,8 +32,10 @@ private struct InkStampStyle: ButtonStyle {
     /// The name's own height in points.
     var height: CGFloat
     func makeBody(configuration: Configuration) -> some View {
+        if TestSwitch.old("PLAIN") { configuration.label.frame(minHeight: 44).contentShape(Rectangle()) } else {
         configuration.label.modifier(InkPress(down: configuration.isPressed, height: height))
             .frame(minHeight: 44).contentShape(Rectangle())
+        }
     }
 }
 
