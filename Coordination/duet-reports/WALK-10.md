@@ -6,7 +6,7 @@
 |---|---|
 | 2. The build meant for App Review | Done. `fb0194c2` is ready: yes. So is the newer `203406d9`. |
 | 6. Build 64, `e31b588b` | Done. The press, the juggle, nine of ten books and the eleven steps hold. It is not ready all the same: no, 1 fault, the way back in job 7. |
-| 7. The way back, everywhere | Under way. |
+| 7. The way back, everywhere | Under way. From About and Privacy policy the arrow comes back to Settings on the four tabs. Over an essay, a page from Search or About itself it does not. Essays, experiments, pictures and search fields still run. |
 | 1. The file that lets the app follow the website | Done. The tool is written, and the rehearsal of launch day held in all cases but one. The one is an essay that is taken off while a reader has it open. The tool now works around it, and I saw that this holds. |
 | 3. The reviewer who wants to say no | Done, with nine points below. None of them has to hold this build. |
 | 4. The app in other lives of a phone | Done, but for bold text on an iPhone. Contrast, motion, dark mode, the largest text, a full disk, four languages and bold text on iPad mini are right. |
@@ -123,9 +123,32 @@ It came to `main` in the afternoon. It is `fb0194c2` with one change: the links 
 
 `203406d9` is as ready for App Review as `fb0194c2`, and its notes fit the app. If it becomes the build, I would send that one.
 
+## Job 7. The way back, everywhere
+
+I walked `e31b588b` on iPhone 17 Pro, iPhone SE, iPad Pro 13 and iPad mini. On the first iPhone and the first iPad I opened "About Artificial Minds", on the other two "Privacy policy". The four devices never differed.
+
+### From Settings to About or Privacy policy, and back
+
+The arrow comes back to Settings when Settings was opened on a tab. When it was opened over a page, the arrow goes to that page, and Settings is gone. The edge swipe and Escape do the same as the arrow in every case.
+
+| Settings opened from the Menu | The arrow, the swipe and Escape end at | |
+|---|---|---|
+| over an essay | [the essay](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52393929519/round-1/pro/019-b1-es-a-arrow.jpg), at its place | wrong |
+| over a page opened from Search | [that page](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52393929519/round-1/pro/028-b1-se-a-swipe.jpg) | wrong, seen with the swipe alone |
+| over About itself | the first About page. The second one, or Privacy policy, had come over it. | wrong |
+| on Home | [Settings](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52393929519/round-1/pro/003-b1-ho-a-arrow.jpg) | right |
+| on Latest | [Settings](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52393929519/round-1/se/007-b1-la-p-arrow.jpg) | right |
+| on the gallery | [Settings](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52393929519/round-1/ipad/011-b1-ga-a-arrow.jpg) | right |
+| on Experiments | [Settings](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52393929519/round-1/mini/015-b1-ex-p-arrow.jpg) | right |
+| over an experiment | An experiment has no Menu, so nobody can open Settings there. | |
+
+**The cause, as I read the code.** `SettingsView.swift` sets `model.readerReturn = .settings` when `model.readerPath` is empty, and it is empty on the tabs alone. Over a page the row opens the next page on top of that path, and nothing remembers Settings.
+
+**Why my earlier walks called it right.** Step 6 of the review notes opens Settings on Home, and I never opened it over a page and went back.
+
 ## Job 6. Build 64
 
-`e31b588b` is ready for App Review: no, 1 fault. The owner found it: the arrow on "About Artificial Minds" does not always lead back to Settings. I walk the ways in under job 7. Everything that job 6 asks for holds, with one small thing that can wait.
+`e31b588b` is ready for App Review: no, 1 fault. The owner found it: the arrow on "About Artificial Minds" does not always lead back to Settings. Job 7 says where it does and where it does not. Everything that job 6 asks for holds, with one small thing that can wait.
 
 I walked `e31b588b` with the site at `22c1ba9b`.
 
