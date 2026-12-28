@@ -1,8 +1,8 @@
-Build 64: the logo under a finger, ten books on Amazon
+Build 64: the eleven steps
 app: main e31b588b
-devices: pro se ipad duo
+devices: pro ipad mini se
 commit: e31b588bdddcc9144c33850b4e76b26ab2ef046c
 site: 22c1ba9b5565fd3fc0fa996e769403b3e51eaee7
 wait: 5
 where: mac
-try: 211332
+try: 212128
