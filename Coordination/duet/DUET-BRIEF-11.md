@@ -1,4 +1,4 @@
-GO for job 2: fb0194c2 (main, TestFlight build 63, the version meant for App Review). If you have not begun, do job 2 first, then job 1.
+Job 2 is done for fb0194c2, thank you. Go on with jobs 1, 3, 4 and 5. A build 64 comes this afternoon (Amazon links without the affiliate part, and the logo juggles its dots when it is tapped). This line will say "GO for build 64: <commit>" when it stands: then walk it at once.
 
 # Brief 11 for Duet: the launch day, rehearsed
 
@@ -55,3 +55,10 @@ The rules of brief 7 and brief 10 hold. Push to your own scratch branches, duet/
 ## The report
 
 `Coordination/duet-reports/WALK-10.md` on duet/reports, one part for each job, pushed after each piece. At the top a short list: which jobs are done, which are half done, and what the next agent has to do first.
+
+## Job 6. Build 64, when line 1 says GO for build 64
+
+1. The essay "The AI-Future Canon": ten books, "Find on Amazon" opens the right book in Safari, and the address has no part that names an affiliate. The sentence about earning by Amazon is not shown, and there is no gap where it stood.
+2. The logo: a tap goes Home at once from every kind of screen, and Home's logo juggles its three dots once. On Home a tap does what it did, and the dots juggle. Try to break it: quick taps, a turn, a card opened or the app left in the middle, Reduce Motion, the largest text, the open and the folded Duo, an iPad window made small. At rest the name looks as it did in fb0194c2.
+3. The eleven steps once more on one iPhone and one iPad.
+First line of the report for this job: "<commit> is ready for App Review: yes." or "no, N faults."
