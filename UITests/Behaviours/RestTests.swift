@@ -19,37 +19,44 @@ final class RestTests: FingerCase {
     private var logo: XCUIElement { app.buttons["bar-title"].firstMatch }
     private func press() { logo.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.5)).tap() }
 
+    private func top(_ what: String) {
+        knownWindow = nil
+        let f = logo.frame, w = window
+        keep(what, CGRect(x: max(0, w.minX - 6), y: max(0, w.minY - 6), width: min(w.width, 430), height: f.maxY - max(0, w.minY - 6) + 6))
+    }
+
     func testTheNameAtRestAndAtTheEdges() {
         ToolWaits.off()
-        for size in ["XS", "L", "XXXL", "AccessibilityXXXL"] {
-            launch(textSize: size)
-            let f = atRest(logo)
-            keep("rest-\(size)", f.insetBy(dx: -4, dy: 0))
-            if size == "L" {
-                press()
-                sleep(4)
-                keep("after-L", f.insetBy(dx: -4, dy: 0))
-                openFromItsCard(.talkingMachine)
-                showTheBar()
-                keep("reader-L", atRest(app.readerLogo).insetBy(dx: -4, dy: 0))
-            }
-        }
-        for (size, ms) in [("XXXL", 300), ("L", 390)] {
-            launch(.fresh, ["-uiTestingJuggleAt", "\(ms)"], textSize: size)
-            let f = atRest(logo)
-            press()
-            usleep(1_500_000)
-            keep("middle-\(size)-\(ms)", CGRect(x: 0, y: 0, width: min(window.width, 420), height: f.maxY + 6))
-        }
-        launch(.fresh, ["-uiTestingForce", "OPENING", "-uiTestingJuggleAt", "300"])
-        keep("opening", window)
+        // A tap on the bar's name while the opening plays: the opening ends, and the juggle comes after it.
+        launch(.fresh, ["-uiTestingJuggleAt", "300"])
+        let at = atRest(logo), spot = CGPoint(x: at.minX + 14, y: at.midY)
+        launch(.fresh, ["-uiTestingForce", "OPENING,SLOWOPENING", "-uiTestingJuggleAt", "300"])
+        keep("opening-before", window)
+        tap(at: spot)
+        usleep(300_000)
+        keep("opening-after", window)
         if isPad {
-            makeTheWindowSmall()
             launch(.fresh, ["-uiTestingJuggleAt", "390"])
-            let f = atRest(logo), w = window
             press()
-            usleep(1_500_000)
-            keep("small-window", CGRect(x: w.minX, y: w.minY, width: min(w.width, 420), height: f.maxY - w.minY + 6))
+            makeTheWindowSmall()
+            top("resized-in-the-middle")
+            sleep(17)
+            top("resized-at-the-end")
+            press()
+            usleep(1_200_000)
+            top("small-middle")
+            sleep(17)
+            top("small-end")
+        } else {
+            launch(.fresh, ["-uiTestingJuggleAt", "390"])
+            turn(.landscapeLeft)
+            press()
+            usleep(1_200_000)
+            keep("turned-middle", CGRect(origin: .zero, size: XCUIScreen.main.screenshot().image.size))
+            turn(.portrait)
+            top("turned-back-in-the-middle")
+            sleep(16)
+            top("turned-back-at-the-end")
         }
         XCTFail("the pictures are kept")
     }
