@@ -1,8 +1,8 @@
-The essay's place after a look at a part, and the link Appendix
+The slim bar in half of an iPad's screen, and where VoiceOver's frames stand
 app: main 892a6d76
-devices: mini ipad duo pro
+devices: ipad mini max
 commit: 892a6d7675d6b65ea78d4da41c1913d310b5f1b8
 site: ec7846cca2df345a6594d896f626ca6d59974f7b
 wait: 5
 where: mac
-try: 014257
+try: 020402
