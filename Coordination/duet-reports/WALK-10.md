@@ -4,7 +4,7 @@
 
 | Job of brief 11 | State |
 |---|---|
-| 7. The way back, everywhere | Under way. From About and Privacy policy the arrow comes back to Settings on the four tabs. Over an essay, a page from Search or About itself it does not. All other ways that I have walked are right. The field in the Menu looks at titles alone on the tabs too. Pictures and experiments from Search are still to come. |
+| 7. The way back, everywhere | Done on build 64, with two faults. From About and Privacy policy the arrow comes back to Settings on the four tabs. Over an essay, a page from Search or About itself it does not. All other ways that I have walked are right. The field in the Menu looks at titles alone on the tabs too. |
 | 6. Build 64, `e31b588b` | Done. The press, the juggle, nine of ten books and the eleven steps hold. It is not ready all the same: no, 1 fault, the way back in job 7. |
 | 2. The build meant for App Review | Done. `fb0194c2` is ready: yes. So is the newer `203406d9`. |
 | 1. The file that lets the app follow the website | Done. The tool is written, and the rehearsal of launch day held in all cases but one. The one is an essay that is taken off while a reader has it open. The tool now works around it, and I saw that this holds. |
@@ -141,13 +141,15 @@ The arrow comes back to Settings when Settings was opened on a tab. When it was 
 | Settings opened from the Menu | The arrow, the swipe and Escape end at | |
 |---|---|---|
 | over an essay | [the essay](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52393929519/round-1/pro/019-b1-es-a-arrow.jpg), at its place | wrong |
-| over a page opened from Search | [that page](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52393929519/round-1/pro/028-b1-se-a-swipe.jpg) | wrong, seen with the swipe alone |
+| over a page opened from Search | [that page](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52405503888/round-1/pro/030-b7-set-arrow.jpg) | wrong |
 | over About itself | the first About page. The second one, or Privacy policy, had come over it. | wrong |
 | on Home | [Settings](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52393929519/round-1/pro/003-b1-ho-a-arrow.jpg) | right |
 | on Latest | [Settings](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52393929519/round-1/se/007-b1-la-p-arrow.jpg) | right |
 | on the gallery | [Settings](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52393929519/round-1/ipad/011-b1-ga-a-arrow.jpg) | right |
 | on Experiments | [Settings](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52393929519/round-1/mini/015-b1-ex-p-arrow.jpg) | right |
 | over an experiment | An experiment has no Menu, so nobody can open Settings there. | |
+
+**Two pages over Settings.** I opened Settings on Home, then "Privacy policy", then Settings from the Menu over that page, then "Privacy policy" again. The first arrow led to [the first of the two pages](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52405503888/round-1/pro/036-b7-two-1.jpg) and the second one to [Settings](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52405503888/round-1/pro/037-b7-two-2.jpg). It is the same fault: the first arrow should have led to Settings too.
 
 **The cause, as I read the code.** `SettingsView.swift` sets `model.readerReturn = .settings` when `model.readerPath` is empty, and it is empty on the tabs alone. Over a page the row opens the next page on top of that path, and nothing remembers Settings.
 
@@ -161,11 +163,12 @@ Nothing here is wrong. I left each screen by the arrow or the X, then by the edg
 |---|---|
 | an essay from Home | [Home, with the card open](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52394880146/round-1/pro/007-b2-home-swipe.jpg). There is no arrow over Home, because the logo goes there. |
 | an essay from Latest | [Latest, at the row](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52394880146/round-1/pro/013-b2-latest-arrow.jpg) |
-| an essay from Search | [the results, with the words still typed](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52394880146/round-1/pro/022-b2-search-arrow.jpg) |
+| an essay from Search | [the results, with the words still typed](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52405503888/round-1/pro/004-b7-essay-arrow.jpg), as far down |
 | an essay by a link in another essay | [the first essay, at the link](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52394880146/round-1/pro/040-b2-link-arrow.jpg) |
 | an essay from "Continue reading" | [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52394880146/round-1/pro/061-b2-continue-swipe.jpg) |
 | an experiment from the tab | [Experiments, as far down](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52394880146/round-1/se/004-b3-tab-arrow.jpg) |
 | an experiment from its essay | [the essay, at the card](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52394880146/round-1/se/013-b3-essay-arrow.jpg) |
+| a picture from Search | [the results, with the words still typed](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52405503888/round-1/pro/025-b7-pic-pull.jpg), by the X, a pull down and Escape |
 | a picture from the widget | [Latest](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52398204207/round-1/se/004-b5-widget.jpg), where the app had been before I went to the Home Screen |
 | a picture from the gallery | [the gallery, as far down](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52394880146/round-1/mini/034-b4-gallery-pull.jpg) |
 
@@ -190,7 +193,7 @@ The return key helps in the Menu: after it [both articles stand there](https://r
 
 **A small thing beside it.** Search keeps the last words after a tap on the logo. A reader who opens it again and types gets [the new letters beside the old ones](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52398204207/round-1/pro/021-b6-glass-search.jpg). "Clear" takes them away.
 
-Still to come: an experiment and a picture from Search. Spotlight's essay I left only by the logo.
+**Not seen.** I did not open an experiment from Search on this build, because my finger met the keyboard on the iPhone and a line of the essay on the iPad. The plan for build 65 has it. Spotlight's essay I left only by the logo.
 
 ## Job 6. Build 64
 
