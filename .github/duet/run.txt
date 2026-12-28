@@ -1,8 +1,8 @@
-The logo juggles its dots
+Ten books of the Canon, and the juggle in small windows
 app: main 9b630224
-devices: pro se ipad duo
+devices: pro ipad
 commit: 9b6302241be24a6a255bcdd9c61a539107df7238
 site: 9a416fab168ef9344d0ee8ce063db5ea8fe7a0d9
 wait: 5
 where: mac
-try: 195731
+try: 195828
