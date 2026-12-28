@@ -1,8 +1,8 @@
-Build 64: steps one to nine
+The website on a phone: the search box, and four more essays
 app: main e31b588b
-devices: pro ipad
+devices: sea proa seb prob
 commit: e31b588bdddcc9144c33850b4e76b26ab2ef046c
 site: 22c1ba9b5565fd3fc0fa996e769403b3e51eaee7
 wait: 5
 where: mac
-try: 214404
+try: 214914
