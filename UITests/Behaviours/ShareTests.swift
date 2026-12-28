@@ -15,15 +15,50 @@ final class ShareTests: FingerCase {
         appears(copy, "the choices of Share, with Copy link", within: 5)
         XCTAssertTrue(app.buttons["More options"].firstMatch.exists, "the choices end with More options")
         XCTAssertTrue(any("share-card").label.hasPrefix(Essay.finch.title), "their card names this essay: \(any("share-card").label)")
+        atRest(copy)
+        XCTAssertLessThan(redInTheIcon(), 0.002, "the chain of Copy link is black at rest")
         tap(copy, "Copy link")
         let said = app.staticTexts["Link copied"].firstMatch
+        until("the chain lies on a red clipboard, at the left of the row", within: 2) { redInTheIcon() > 0.03 }
         XCTAssertTrue(said.waitForExistence(timeout: 2), "the row says 'Link copied' after a tap")
         XCTAssertTrue(said.waitForNonExistence(timeout: 8), "and goes back to 'Copy link' alone")
+        XCTAssertLessThan(redInTheIcon(), 0.002, "with its black chain")
         launch()                             // what was copied stays with the phone
         tap(inFront(buttons("Search")), "the Search button")
         let field = app.textFields["search-field"].firstMatch
         appears(field, "the search field")
         XCTAssertEqual(paste(into: field, "the search field"), Essay.finch.address, "the copied link is the essay's address")
+    }
+
+    /// The share of red in Copy link's icon. The icon stands in the first 28 points of its row.
+    private func redInTheIcon() -> Double {
+        let f = app.buttons["Copy link"].firstMatch.frame
+        return share(of: CGRect(x: f.minX, y: f.midY - 14, width: 28, height: 28)) { r, g, b in r - g > 70 && r - b > 70 }
+    }
+
+    /// Copy link in the panel from the bar: its icon moves once for each tap, as on the website, and with Reduce Motion the clipboard is there
+    /// and gone with no motion between.
+    private func copyLinkMoves() {
+        for still in [false, true] {
+            launch(.fresh, still ? ["-uiTestingReduceMotion"] : [])
+            tap(inFront(buttons("Share")), "Share in the bar")
+            let copy = app.buttons["Copy link"].firstMatch
+            appears(copy, "Copy link")
+            atRest(copy)
+            for time in ["once", "a second time"] {
+                tap(copy, "Copy link, \(time)")
+                until("the red clipboard comes \(time)", within: 2) { redInTheIcon() > 0.03 }
+                until("and goes \(time)", within: 4) { redInTheIcon() < 0.002 }
+            }
+            tap(any("share-close"), "Close in the panel")
+            goes(any("share-heading"), "the panel")
+            sleep(1)
+            let told = any("app-trace-icons").exists ? any("app-trace-icons").label : ""
+            say("the icons that moved: \(told)")
+            let moved = told.components(separatedBy: ", ").filter { $0.hasPrefix("am-copy-link ") }.compactMap { Int($0.split(separator: " ")[1]) }
+            XCTAssertEqual(moved.count, still ? 0 : 2, "one motion for each tap, and none with Reduce Motion")
+            for pictures in moved { XCTAssertGreaterThan(pictures, 10, "it is seen to move") }
+        }
     }
 
     private static let choices = ["Copy link", "Email", "WhatsApp", "LinkedIn", "X", "Bluesky", "More options"]
@@ -74,6 +109,7 @@ final class ShareTests: FingerCase {
         openThePanel("Share this article", Essay.searchMe.title)
         tap(app.buttons["More options"].firstMatch, "More options")
         appears(systemsSheet, "the system's own sheet", within: 40)
+        copyLinkMoves()
     }
 
     private var systemsSheet: XCUIElement {

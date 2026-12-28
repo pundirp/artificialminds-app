@@ -1,12 +1,12 @@
 { "product": "app", "area": "Contents", "order": 7,
   "behaviours": [
     { "id": "contents-to-chapter",
-      "says": "A chapter chosen in Contents lands under the bar and is marked.",
+      "says": "A chapter chosen in Contents lands under the bar and is marked, with the number that the page has.",
       "tests": [
         {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ContentsTests/testAChapterLandsUnderTheBarAndIsMarked", "places": ["iPhone SE", "iPad Pro 13-inch"]},
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ContentsTests/testAChapterLandsUnderTheBarAndIsMarked", "places": ["iPhone Duo folded", "iPhone SE, turned", "iPad Pro 13-inch, turned"]} ] },
     { "id": "contents-card-and-parts",
-      "says": "Contents has the article's card and all its parts in order, and each row leads to its place.",
+      "says": "Contents has the article's card and all its parts in order with the page's own numbers, the Law's sections among them, and each row leads to its place.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ContentsTests/testContentsHoldsTheArticlesCardAndItsParts", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "contents-address-marked",

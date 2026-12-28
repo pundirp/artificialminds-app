@@ -1,7 +1,7 @@
 import XCTest
 
 final class ContentsTests: FingerCase {
-    /// A tap on a chapter in Contents sets the chapter's heading under the bar, and Contents marks that chapter.
+    /// A tap on a chapter in Contents sets the chapter's heading under the bar, and Contents marks that chapter. Its number is the page's.
     func testAChapterLandsUnderTheBarAndIsMarked() {
         launch()
         openEssay(.law)
@@ -15,11 +15,13 @@ final class ContentsTests: FingerCase {
         }
         let row = openContents().buttons["contents-sec3"].firstMatch
         until("Contents marks the chapter '\(chapter)'") { row.exists && row.isSelected }
+        XCTAssertEqual(row.value as? String, "3", "the chapter has the number that the page prints over it, Section 3")
     }
 
     /// Contents has the article's card, then its chapters and the appendix in order with their numbers. A chapter's row marks it, the card goes
     /// to the top, a part of the appendix stands open where it lands, an experiment's row opens the experiment, and the twelve networks
-    /// stand on the edge of their chapter, each marked when it was tapped.
+    /// stand on the edge of their chapter, each marked when it was tapped. The Law has its numbered sections too, one step in under their
+    /// chapters, and one of them lands under the bar and is marked as a chapter is.
     func testContentsHoldsTheArticlesCardAndItsParts() {
         launch(page: Essay.likelyStory.path)
         var list = openContents()
@@ -39,6 +41,22 @@ final class ContentsTests: FingerCase {
         until("nothing is marked at the article's title, and not \(marked)") { marked.isEmpty }
 
         launch(page: Essay.law.path)
+        list = openContents()
+        let law = everything().filter { $0.type == .button && $0.id.hasPrefix("contents-") && $0.id != "contents-card" }
+        XCTAssertEqual(law.map { app.buttons[$0.id].firstMatch.value as? String ?? "" },
+                       ["1", "1.1", "1.2", "2", "2.1", "2.2", "2.3", "2.4", "2.5", "3", "3.1", "3.2", "3.3", "3.4", "4", "4.1", "4.2", "4.3", "5", "5.1", "5.2", "", "A", "B"],
+                       "the numbers that the page prints over its chapters and sections")
+        let one = list.buttons["contents-sec1"].firstMatch, inner = list.buttons["contents-ch1"].firstMatch
+        let edge = titleStart(bring(one, "the first chapter of the Law", in: list.frame.intersection(window)), numbered: true)
+        XCTAssertGreaterThan(titleStart(bring(inner, "its first section", in: list.frame.intersection(window)), numbered: true), edge + 25, "a section stands one step in")
+        goToChapter("ch8")
+        let title = "AI inventors outside the United States"
+        until("the section's title stands under the bar") {
+            pageItems().contains { $0.type == .staticText && $0.label == title && $0.frame.height > 4 && $0.frame.minY >= readable.minY - 2 && $0.frame.midY < window.midY }
+        }
+        _ = openContents()
+        until("the section tapped is marked, and not \(marked)") { marked == ["ch8"] }
+        if !isPad { tap(inFront(buttons("Close")), "Close in Contents"); goes(app.scrollViews["contents-list"].firstMatch, "Contents, after Close") }
         goToChapter("appx-b")
         until("the sources stand open where Contents lands") { pageWordsInSight().contains { $0.label.contains("Laws, bills and official") } }
         let sources = partRow("Sources")
