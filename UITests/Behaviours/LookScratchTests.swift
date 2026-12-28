@@ -59,18 +59,18 @@ final class LookScratchTests: FingerCase {
         sleep(1)
     }
 
-    private func home(_ essay: Essay, _ what: String) {
+    private func home(_ essay: Essay, _ what: String, finished: Bool = false) {
         if isDuo {
             press(app.readerLogo, "the logo")
             press(app.buttons["Home"].firstMatch, "Home")
         } else {
-            leaveTheReader()
+            if app.readerLogo.exists { leaveTheReader() }
             goTo("Home")
         }
         let strip = app.buttons["continue-reading"].firstMatch
         appears(strip, "the strip")
-        let good = strip.label.contains(essay.title)
-        say("LOOK \(good ? "KEPT" : "LOST") \(what), \(essay.title): \(strip.label)")
+        let good = strip.label.contains(essay.title) != finished
+        say("LOOK \(good ? (finished ? "FINISHED" : "KEPT") : (finished ? "NOT FINISHED" : "LOST")) \(what), \(essay.title): \(strip.label)")
         if good { kept += 1 } else { lost.append("\(what) \(essay.title)") }
     }
 
@@ -95,43 +95,71 @@ final class LookScratchTests: FingerCase {
         home(essay, what)
     }
 
-    /// The middle of an essay, a swipe, and the turn at once. No part of the appendix is opened.
-    private func swipe(_ essay: Essay, _ name: String, from: UIDeviceOrientation, to: UIDeviceOrientation) {
-        open(essay)
-        chapter(name)
+    /// Far down an essay, a swipe, and the turn at once. No part of the appendix is opened. `finds`: by a search and its first line.
+    private func swipe(_ essay: Essay, _ name: String, from: UIDeviceOrientation, to: UIDeviceOrientation, finds: String? = nil, ends: Bool = false) {
+        if let finds, !isDuo {
+            searchInFull(for: finds)
+            tap(app.buttons.matching(identifier: "search-row").firstMatch, "the first line found")
+            articleShown(essay.title)
+        } else {
+            open(essay)
+            chapter(name)
+        }
         sleep(18)
         pull()
+        if ends { pull() }
         hold(to)
-        let what = "swipe, \(from.rawValue) to \(to.rawValue)"
+        let what = "\(ends ? "to the end" : "swipe"), \(from.rawValue) to \(to.rawValue)"
         diag("\(essay.id) \(what)")
+        if finds != nil, !isDuo { goBack(); if any("search-field").exists { closeSearch() } }
+        home(essay, what, finished: ends)
         hold(from)
-        home(essay, what)
     }
 
     private func end() { XCTAssertEqual(lost, [], "essays that counted as read") }
 
     func testLookOne() {
-        begin(.landscapeLeft)
-        look(.likelyStory, "sources", from: .landscapeLeft, to: .portrait, gap: 0.9)
-        look(.camera, "apx-d", from: .landscapeLeft, to: .portrait, gap: 0.3)
-        end()
-    }
-    func testLookFour() {
-        begin(.landscapeLeft)
-        look(.truck, "sources", from: .landscapeLeft, to: .portrait, gap: 0)
-        look(.toddler, "sources", from: .landscapeLeft, to: .portrait, gap: 0.9)
+        begin(.portrait)
+        if isDuo { swipeDuo() } else {
+            swipe(.law, "", from: .portrait, to: .landscapeLeft, finds: "Lobsters, octopus")
+            swipe(.camera, "s4", from: .portrait, to: .landscapeLeft)
+        }
         end()
     }
     func testLookTwo() {
         begin(.portrait)
-        look(.likelyStory, "sources", from: .portrait, to: .landscapeLeft, gap: 0.9)
-        look(.camera, "apx-d", from: .portrait, to: .landscapeLeft, gap: 0.3)
+        if isDuo { swipeDuo() } else {
+            swipe(.truck, "s8", from: .portrait, to: .landscapeLeft)
+            swipe(.likelyStory, "humanizers", from: .portrait, to: .landscapeLeft)
+        }
         end()
     }
     func testLookThree() {
         begin(.portrait)
-        swipe(.camera, "s4", from: .portrait, to: .landscapeLeft)
-        look(.toddler, "sources", from: .portrait, to: .landscapeLeft, gap: 0.3)
+        if isDuo { swipeDuo() } else {
+            swipe(.law, "sec4", from: .portrait, to: .landscapeLeft)
+            swipe(.camera, "s4", from: .portrait, to: .landscapeLeft)
+        }
         end()
+    }
+    func testLookFour() {
+        begin(.portrait)
+        swipe(.camera, "conclusion", from: .portrait, to: .landscapeLeft, ends: true)
+        end()
+    }
+    /// The open Duo is narrow when it is held on its side. Contents is opened while it is wide, then it is held on its side to read, and the
+    /// turn after the swipe makes the page shorter.
+    private func swipeDuo() {
+        for (essay, name) in [(Essay.camera, "s4"), (Essay.truck, "ending")] {
+            open(essay)
+            chapter(name)
+            hold(.landscapeLeft)
+            sleep(16)
+            pull()
+            hold(.portrait)
+            let what = "swipe, 3 to 1"
+            diag("\(essay.id) \(what)")
+            home(essay, what)
+        }
     }
 }
