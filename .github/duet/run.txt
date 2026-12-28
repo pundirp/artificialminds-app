@@ -1,8 +1,8 @@
-Ten books of the Canon on Amazon, by their addresses
+Build 64: steps one to nine
 app: main e31b588b
-devices: se pro
+devices: pro ipad
 commit: e31b588bdddcc9144c33850b4e76b26ab2ef046c
 site: 22c1ba9b5565fd3fc0fa996e769403b3e51eaee7
 wait: 5
 where: mac
-try: 213418
+try: 214404
