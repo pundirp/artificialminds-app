@@ -56,10 +56,13 @@ final class PressTests: FingerCase {
             say("TREE reader \(app.readerLogo.label) \(app.readerLogo.frame) pieces \(app.readerLogo.descendants(matching: .any).count)")
         }
         launch()
-        openExperiment("c01")
+        openExperiment("mirror-search")
         let e = atRest(app.readerLogo)
         keep("experiment-L", CGRect(x: 0, y: 0, width: min(window.width, 420), height: e.maxY + 8))
         say("TREE experiment \(app.readerLogo.label) \(e)")
+        let film = watching(after: 0.4) { move(from: CGPoint(x: e.midX, y: e.midY), to: CGPoint(x: e.midX + 20, y: e.midY + 220), rest: 0.9) }
+        strip("experiment-press", film, CGRect(x: 0, y: max(0, e.minY - 4), width: min(window.width, e.maxX + 60), height: e.height + 8))
+        sleep(1); keep("experiment-after", CGRect(x: 0, y: 0, width: min(window.width, 420), height: e.maxY + 8))
         XCTFail("the pictures are kept")
     }
 
