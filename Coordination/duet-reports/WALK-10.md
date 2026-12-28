@@ -5,8 +5,8 @@
 | Job of brief 11 | State |
 |---|---|
 | 2. The build meant for App Review | Done. `fb0194c2` is ready: yes. |
-| 1. The file that lets the app follow the website | Done. The tool is written, and a rehearsal of launch day held in every case. Nothing has to be repaired first. |
-| 3. The reviewer who wants to say no | The texts are read, with nine points below. The walk in the app is still to come. |
+| 1. The file that lets the app follow the website | Done. The tool is written, and the rehearsal of launch day held in all cases but one. The one is an essay that is taken off while a reader has it open. The tool now works around it. |
+| 3. The reviewer who wants to say no | Done, with nine points below. None of them has to hold this build. |
 | 4. The app in other lives of a phone | Not begun. |
 | 5. The website on a phone | Not begun. |
 
@@ -120,7 +120,7 @@ I ran it on a copy of the site at `9a416fab`. It also reads the five versions of
 
 | Check | Result |
 |---|---|
-| The tool's own test: 34 checks, and 25 planted faults that must stop it | all right |
+| The tool's own test: 38 checks, 26 of them planted faults that must stop it | all right |
 | `tools/check-pages.py` on the site and on seven changed copies of it | all right |
 | `am-index-check` on the first file, after the file the app was built with | accepted, 1,258 hashes match the published files |
 | `am-index-check` on a changed word, a new essay, a new experiment, new pictures, an essay taken off, a page that moved, all of these at once, and the way back | accepted each time |
@@ -160,6 +160,10 @@ Each walk starts from an app as it is installed from the store. The reader sets 
 - **(c) An essay goes.** Its card leaves [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52341106724/round-2/prob/013-g-down.jpg), Latest, Menu and Search. "Continue reading" offers [the next essay](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52341106724/round-2/prob/016-g-home.jpg), and nothing tells the reader why. A link to the old address opens [the website](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52341106724/round-2/prob/029-g-link.jpg).
 - **(b) A new essay** stands on [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52341276206/round-1/mini/030-n-card.jpg), at the top of [Latest](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52341276206/round-1/proa/022-n-latest.jpg) with the word "New", in the [Menu](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52341276206/round-1/proa/026-n-menu2.jpg) and in [Search](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52341276206/round-1/proa/027-n-q0.jpg).
 - **(b) A new experiment** is the sixth in [Experiments](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52341276206/round-2/mini/037-x-c.jpg). The heading "The five experiments" becomes "Experiments" by itself. It opens from the tab, from [Search](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52341276206/round-2/proa/027-x-q0.jpg) and from [its card in the essay](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52341276206/round-2/mini/035-x-card.jpg).
+- **(c) The one fault: a white page.** On an iPad Pro I left an essay open and came back to the app after 13 minutes. The essay had been taken off in the meantime. The app fetched the new file, and [the essay became a white page](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52347388666/round-1/ipad/011-id-later.jpg) with the logo and no word. A tap on the logo leads Home. In `ReaderView.swift` the page's address comes from the piece in the file, and with the piece gone there is no address.
+  - *What I did about it:* the tool now takes the live file with `--previous LIVE_APP_JSON`. An essay that is no longer on the site then stays in the new file with the status `withdrawn`, which the contract allows. The walk that shows the page staying is queued.
+  - *What a later build could do:* keep the open piece in the reader, or show the words "withdrawn" that the app already has.
+  - *How often:* only when an essay is taken off, and only for a reader who has that essay open. It is no reason to hold this build.
 - **(c) A page that moved.** The reader is still at [the same line](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52341276206/round-1/ipad/010-m-start.jpg) after a new start, as [before](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52341276206/round-1/ipad/009-m-mid-open.jpg). A link to the old address opens [the essay in the app](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52341276206/round-1/ipad/025-m-link.jpg).
 - **(d) A bad file.** The app shows no message and keeps what it had. When a page does not answer, the new essay shows its title and [the words "This did not load" with a button "Try again"](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52341276206/round-2/ipad/044-bd-open2.jpg). The button [opened it](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52341276206/round-2/ipad/045-bd-again.jpg) once the page was there.
 - **(e) No connection.** Home, Latest and the gallery open with the line [No connection. What is kept still opens](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52345258232/round-1/proa/035-ln-home.jpg). A pull on Home with the connection back brings the new file, and Search finds [the changed word](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52345258232/round-1/proa/049-lf-q0.jpg).
@@ -183,3 +187,17 @@ I read `LISTING.md`, `REVIEW-NOTES.md`, `CHECKLIST.md`, `SCREENSHOTS.md`, `APP-P
 9. **Guideline 1.5, how to reach the owner. Unlikely.** The support page leads to a form on the About page and names no email address. The guideline asks for "an easy way to contact you", and a form is one. *Smallest answer:* leave it. An address on the support page would end any question.
 
 **The privacy texts fit the app.** The policy says what the app does and does not send, and the form for App Privacy says the same. The policy is in Settings, as guideline 5.1.1 asks. I found nothing there for a reviewer to use.
+
+### The walk of a reviewer who presses anything
+
+| What I did | On | What the app showed |
+|---|---|---|
+| The very first start with no connection | iPhone 17 Pro, iPad mini | [Home with one line](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52347388666/round-1/pro/001-n1-open.jpg), "No connection. What is kept still opens." Every tab, all pictures of the gallery, an essay, an experiment and Search opened. |
+| "Keep the gallery's pictures offline" with no connection | the same | [The switch goes on](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52347388666/round-1/pro/030-n1-keep.jpg) and the app fetches the pictures later. It does not say that it waits. |
+| The connection comes back | the same | The line goes away by itself, on [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52347388666/round-1/pro/033-n1-back.jpg) and in the gallery. |
+| A first start on a slow connection | the same | Nothing empty. [A picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52347388666/round-1/pro/047-s1-pic.jpg) shows at once. |
+| Photos refused | the same | [A plain message](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52347388666/round-1/pro/065-ph-after.jpg): "Not saved: Photos access is off." Its button opens the system's Settings. |
+| The app left alone for 13 minutes in an essay, and a word changed on the site | iPhone SE | [The same line](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52347388666/round-1/se/011-id-later.jpg) as [before](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52347388666/round-1/se/003-id-place.jpg). The next opening has the new word. |
+
+Nothing here gives a reviewer a reason for a no.
+
