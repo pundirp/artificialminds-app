@@ -28,6 +28,8 @@
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/LookScratchTests/testLookTwo", "places": ["iPhone SE", "iPad mini", "iPhone Duo folded"]} ] },
     { "id": "scratch-3", "says": "Scratch 3.", "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/LookScratchTests/testLookThree", "places": ["iPhone SE", "iPad mini", "iPhone Duo folded"]} ] },
+    { "id": "scratch-4", "says": "Scratch 4.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/LookScratchTests/testLookFour", "places": ["iPhone SE", "iPad mini", "iPhone Duo folded"]} ] },
     { "id": "search-look-leaves-no-place",
       "says": "A glance at a search result takes neither Home's strip nor the place in the article.",
       "tests": [

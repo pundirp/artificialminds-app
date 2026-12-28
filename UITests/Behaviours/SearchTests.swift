@@ -49,12 +49,18 @@ final class SearchTests: FingerCase {
 
     /// Duet's third walk, N1: a result was looked at for two seconds, and the same article, opened from the list later, came
     /// up at that line, near its end. A look that short leaves no place: the article opens at its title, and Home's strip offers what
-    /// it did before.
+    /// it did before. So it does after a tap on the word "Appendix" in an essay's own list of contents (the ninth walk, 1).
     func testALookAtAResultLeavesNoPlaceInTheArticle() {
         launch()
         // An essay counts as read after 20 seconds. Before any was, the strip offers whatever was opened last.
         openEssay(.truck)
         read(for: 24)
+        let word = app.webViews.links.matching(NSPredicate(format: "label == 'Appendix'")).firstMatch
+        bring(word, "the word Appendix in the list of contents")
+        tapLink(word, "the word Appendix in the list of contents")
+        let first = partRow("Twelve RAG methods")
+        until("the list of the appendix is in reach") { isInReach(first) }
+        sleep(3)                             // the place is written down every two seconds at most
         leaveTheReader()
         goTo("Home")
         let strip = app.buttons["continue-reading"].firstMatch
