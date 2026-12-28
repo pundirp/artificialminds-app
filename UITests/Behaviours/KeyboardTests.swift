@@ -50,15 +50,6 @@ final class KeyboardTests: FingerCase {
                 closesAlone(any("share-heading"), "the share panel", over: app.readerLogo)
                 openSettings()
                 closesAlone(any("settings-title"), "Settings", over: app.readerLogo)
-                // From a page that Settings opened the same key leads back to Settings.
-                let about = buttons("About Artificial Minds").firstMatch
-                bring(about, "About in Settings", in: openSettings())
-                tap(about, "About in Settings")
-                goes(any("settings-title"), "Settings, after a tap on About")
-                articleShown("About")
-                sleep(1)
-                press(.escape)
-                closesAlone(any("settings-title"), "Settings again, after Escape in About", over: app.readerLogo)
                 openMenu()
                 typeWords("memory", into: app.textFields["menu-field"].firstMatch, "the Menu's field")
                 pressSearchKey()

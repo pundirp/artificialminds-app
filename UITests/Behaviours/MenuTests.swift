@@ -78,6 +78,7 @@ final class MenuTests: FingerCase {
     /// The rows, one under the other from the search field down, then the heading and the articles, and no other word.
     private func checkActions(_ names: [String], over page: String, file: StaticString = #filePath, line: UInt = #line) {
         let list = openMenu(file: file, line: line), rows = actions(), first = articles()
+        settledLook(list)                    // the hair lines are read off the picture, and the sheet still comes up in it
         say("over \(page): \(rows.map { "\($0.label) \($0.frame)" }), list \(list)")
         XCTAssertEqual(rows.map(\.label), names, "the rows over \(page)", file: file, line: line)
         guard let top = rows.first, let foot = rows.last, let card = first.first else { return XCTFail("no rows", file: file, line: line) }
