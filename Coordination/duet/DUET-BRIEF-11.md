@@ -1,4 +1,4 @@
-Job 2 is done for fb0194c2, thank you. Go on with jobs 1, 3, 4 and 5. A build 64 comes this afternoon (Amazon links without the affiliate part, and the logo juggles its dots when it is tapped). This line will say "GO for build 64: <commit>" when it stands: then walk it at once.
+GO for build 64: e31b588b (main; the version meant for App Review). Do job 6 at once.
 
 # Brief 11 for Duet: the launch day, rehearsed
 
@@ -60,5 +60,7 @@ The rules of brief 7 and brief 10 hold. Push to your own scratch branches, duet/
 
 1. The essay "The AI-Future Canon": ten books, "Find on Amazon" opens the right book in Safari, and the address has no part that names an affiliate. The sentence about earning by Amazon is not shown, and there is no gap where it stood.
 2. The logo: a tap goes Home at once from every kind of screen, and Home's logo juggles its three dots once. On Home a tap does what it did, and the dots juggle. Try to break it: quick taps, a turn, a card opened or the app left in the middle, Reduce Motion, the largest text, the open and the folded Duo, an iPad window made small. At rest the name looks as it did in fb0194c2.
-3. The eleven steps once more on one iPhone and one iPad.
+3. The press: under a finger the whole logo sinks a little and gets a little heavier, stays down while it is held, and springs back. The action waits for nothing. Hold it through a whole juggle, press it twice quickly, slide off, start a scroll on it, turn the device or open a card with the finger on it, and with Reduce Motion (then it is paler and still). Nothing is left behind afterwards.
+4. The eleven steps once more on one iPhone and one iPad, with the notes as they stand in Submission/REVIEW-NOTES.md on main now.
+5. The words of Submission/LISTING.md section 4 (new since this afternoon) against the app.
 First line of the report for this job: "<commit> is ready for App Review: yes." or "no, N faults."
