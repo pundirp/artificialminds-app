@@ -1,51 +1,133 @@
 {
-"ipad": [
+"pro": [
 {
 "do": "launch",
-"name": "hs-open",
+"name": "a-open",
 "args": [],
 "settle": 4
 },
 {
-"do": "openapp",
-"name": "beside",
-"settle": 2,
+"do": "root",
+"name": "root",
 "shot": false,
-"in": "settings"
-},
-{
-"do": "front",
-"name": "front",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "resize",
-"w": 380,
-"h": 500,
-"name": "hs-small",
-"settle": 2
-},
-{
-"do": "arrange",
-"to": "Left",
-"name": "hs-half",
-"settle": 2
-},
-{
-"do": "wait",
-"seconds": 4,
-"name": "w",
-"shot": false,
-"settle": 0
+"settle": 0.8
 },
 {
 "do": "tap",
 "name": "h",
 "label": "Home",
 "type": "button",
-"settle": 2,
+"settle": 1.5,
 "shot": false
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Search",
+"type": "button",
+"shot": false,
+"settle": 1.6
+},
+{
+"do": "tap",
+"id": "search-field",
+"name": "f",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "clear",
+"n": 30,
+"name": "c",
+"shot": false
+},
+{
+"do": "type",
+"text": "Lobsters, octopus",
+"name": "s1-typed",
+"settle": 2.5
+},
+{
+"do": "until",
+"id": "search-row",
+"has": "Lobsters",
+"name": "s1-row",
+"from": 0.45,
+"to": 0.25,
+"max": 8
+},
+{
+"do": "tap",
+"name": "s1-open",
+"id": "search-row",
+"has": "Lobsters",
+"wait": 3,
+"settle": 3
+},
+{
+"do": "dump-only",
+"name": "s1-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "s1-n",
+"settle": 1.0
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "s1-d",
+"settle": 0.9
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "s1-turned",
+"settle": 2.5
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "s1-turned-back",
+"settle": 2.5
+},
+{
+"do": "tap",
+"name": "s1-shut",
+"wait": 2,
+"settle": 1.4,
+"label": "Close",
+"type": "button",
+"web": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "shot",
+"name": "s1-home"
 },
 {
 "do": "root",
@@ -71,104 +153,64 @@
 },
 {
 "do": "until",
-"id": "tile-10",
+"id": "tile-4",
 "from": 0.62,
 "to": 0.4,
 "max": 14,
-"name": "menu-to-10",
+"name": "menu-to-4",
 "shot": false,
 "settle": 0.3
 },
 {
 "do": "tap",
-"name": "hs-open",
-"id": "tile-10",
+"name": "q-open",
+"id": "tile-4",
 "settle": 2.5,
 "need": true,
-"group": "hs",
+"group": "q",
 "hit": true,
 "shot": false
 },
 {
 "do": "reach",
-"name": "hs-r",
+"name": "q-r",
 "shot": false,
 "settle": 0.6,
-"has": "Appendix A",
-"type": "link",
+"label": "Not sure",
+"type": "switch",
 "web": true,
-"group": "hs"
+"group": "q"
 },
 {
 "do": "tap",
-"name": "hs-part",
-"has": "Appendix A",
-"type": "link",
+"name": "q-a",
+"label": "Passage A",
+"type": "switch",
 "web": true,
 "wait": 2,
-"settle": 2,
+"settle": 1.2,
 "hit": false,
-"group": "hs"
+"group": "q"
 },
 {
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "hs-d1",
-"settle": 0.9,
-"group": "hs"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "hs-d2",
-"settle": 0.9,
-"group": "hs"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "hs-d3",
-"settle": 0.9,
-"group": "hs"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "hs-d4",
-"settle": 0.9,
-"group": "hs"
-},
-{
-"do": "exists",
-"name": "hs-x",
-"wait": 0.8,
-"shot": false,
-"settle": 0,
-"label": "Close",
-"type": "button",
+"do": "tap",
+"name": "q-ns",
+"label": "Not sure",
+"type": "switch",
 "web": true,
-"group": "hs"
+"wait": 2,
+"settle": 1.8,
+"hit": false,
+"group": "q"
 },
 {
-"do": "exists",
-"name": "hs-bar",
-"wait": 0.8,
+"do": "dump-only",
+"name": "q-l",
+"dump": true,
+"all": true,
 "shot": false,
-"settle": 0,
-"id": "reader-home",
-"group": "hs"
+"settle": 0.2,
+"group": "q"
 },
 {
 "do": "drag",
@@ -176,9 +218,9 @@
 "y2": 0.56,
 "seconds": 0.4,
 "hold": 0.05,
-"name": "hs-nudge",
+"name": "q-answer",
 "settle": 1.0,
-"group": "hs"
+"group": "q"
 },
 {
 "do": "drag",
@@ -186,81 +228,23 @@
 "y2": 0.3,
 "seconds": 0.5,
 "hold": 0.05,
-"name": "hs-d5",
+"name": "q-answer2",
 "settle": 0.9,
-"group": "hs"
-},
-{
-"do": "tap",
-"name": "hs-shut",
-"wait": 2,
-"settle": 1.4,
-"label": "Close",
-"type": "button",
-"web": true,
-"group": "hs"
+"group": "q"
 },
 {
 "do": "root",
 "name": "root",
 "shot": false,
 "settle": 0.8
-},
-{
-"do": "resize",
-"w": 2000,
-"h": 2000,
-"name": "hs-full",
-"settle": 2
 }
 ],
 "mini": [
 {
 "do": "launch",
-"name": "hs-open",
+"name": "a-open",
 "args": [],
 "settle": 4
-},
-{
-"do": "openapp",
-"name": "beside",
-"settle": 2,
-"shot": false,
-"in": "settings"
-},
-{
-"do": "front",
-"name": "front",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "resize",
-"w": 380,
-"h": 500,
-"name": "hs-small",
-"settle": 2
-},
-{
-"do": "arrange",
-"to": "Left",
-"name": "hs-half",
-"settle": 2
-},
-{
-"do": "wait",
-"seconds": 4,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 2,
-"shot": false
 },
 {
 "do": "root",
@@ -270,120 +254,62 @@
 },
 {
 "do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-10",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-10",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "hs-open",
-"id": "tile-10",
-"settle": 2.5,
-"need": true,
-"group": "hs",
-"hit": true,
+"name": "h",
+"label": "Home",
+"settle": 1.5,
 "shot": false
 },
 {
-"do": "reach",
-"name": "hs-r",
+"do": "tap",
+"name": "s",
+"label": "Search",
+"type": "button",
 "shot": false,
-"settle": 0.6,
-"has": "Appendix A",
-"type": "link",
-"web": true,
-"group": "hs"
+"settle": 1.6
 },
 {
 "do": "tap",
-"name": "hs-part",
-"has": "Appendix A",
-"type": "link",
-"web": true,
-"wait": 2,
-"settle": 2,
-"hit": false,
-"group": "hs"
+"id": "search-field",
+"name": "f",
+"settle": 1.0,
+"shot": false
 },
 {
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "hs-d1",
-"settle": 0.9,
-"group": "hs"
+"do": "clear",
+"n": 30,
+"name": "c",
+"shot": false
 },
 {
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "hs-d2",
-"settle": 0.9,
-"group": "hs"
+"do": "type",
+"text": "Lobsters, octopus",
+"name": "s1-typed",
+"settle": 2.5
 },
 {
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "hs-d3",
-"settle": 0.9,
-"group": "hs"
+"do": "until",
+"id": "search-row",
+"has": "Lobsters",
+"name": "s1-row",
+"from": 0.45,
+"to": 0.25,
+"max": 8
 },
 {
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "hs-d4",
-"settle": 0.9,
-"group": "hs"
+"do": "tap",
+"name": "s1-open",
+"id": "search-row",
+"has": "Lobsters",
+"wait": 3,
+"settle": 3
 },
 {
-"do": "exists",
-"name": "hs-x",
-"wait": 0.8,
+"do": "dump-only",
+"name": "s1-l",
+"dump": true,
+"all": true,
 "shot": false,
-"settle": 0,
-"label": "Close",
-"type": "button",
-"web": true,
-"group": "hs"
-},
-{
-"do": "exists",
-"name": "hs-bar",
-"wait": 0.8,
-"shot": false,
-"settle": 0,
-"id": "reader-home",
-"group": "hs"
+"settle": 0.2
 },
 {
 "do": "drag",
@@ -391,9 +317,8 @@
 "y2": 0.56,
 "seconds": 0.4,
 "hold": 0.05,
-"name": "hs-nudge",
-"settle": 1.0,
-"group": "hs"
+"name": "s1-n",
+"settle": 1.0
 },
 {
 "do": "drag",
@@ -401,19 +326,29 @@
 "y2": 0.3,
 "seconds": 0.5,
 "hold": 0.05,
-"name": "hs-d5",
-"settle": 0.9,
-"group": "hs"
+"name": "s1-d",
+"settle": 0.9
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "s1-turned",
+"settle": 2.5
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "s1-turned-back",
+"settle": 2.5
 },
 {
 "do": "tap",
-"name": "hs-shut",
+"name": "s1-shut",
 "wait": 2,
 "settle": 1.4,
 "label": "Close",
 "type": "button",
-"web": true,
-"group": "hs"
+"web": true
 },
 {
 "do": "root",
@@ -422,11 +357,15 @@
 "settle": 0.8
 },
 {
-"do": "resize",
-"w": 2000,
-"h": 2000,
-"name": "hs-full",
-"settle": 2
+"do": "tap",
+"name": "h",
+"label": "Home",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "shot",
+"name": "s1-home"
 }
 ]
 }
