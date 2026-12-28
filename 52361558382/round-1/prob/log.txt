@@ -1,0 +1,6 @@
+000 host [browse-why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html] 445 ms: host browse why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html: ok
+001 shot [w2-first] 39 ms: picture only | APP NOT IN FRONT (state 1)
+037 walk [w2] 103133 ms: end after 35 screens
+037 host [browse-did-ai-write-this/a-likely-story.html] 332 ms: host browse did-ai-write-this/a-likely-story.html: ok
+038 shot [w3-first] 0 ms: picture only | APP NOT IN FRONT (state 1)
+078 walk [w3] 111159 ms: end after 39 screens
