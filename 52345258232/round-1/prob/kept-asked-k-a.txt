@@ -1,0 +1,7 @@
+404 site /app.json
+404 site /app.json
+200 site /search-index.json
+200 site /stillpoint/data.js
+200 site /og/artificial-minds-and-the-law-2026-12-02.jpg
+200 site /og/same-camera-new-lens-2026-12-01.jpg
+200 site /og/folding-a-protein-folding-a-shirt-2026-11-11.jpg

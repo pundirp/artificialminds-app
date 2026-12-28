@@ -1,0 +1,17 @@
+200 all /can-artificial-minds-feel/sketch-07-launch-test-card.webp
+404 all /img/menu/pa-test-of-the-launch.webp
+200 all /a-test-of-the-launch/lora-art/hero-cap.webp
+200 all /a-test-of-the-launch/lora-art/hero-cap-patch.webp
+200 all /a-test-of-the-launch/lora-art/hero-spec-patch.webp
+200 all /a-test-of-the-launch/lora-art/hero-spec.webp
+200 all /can-artificial-minds-feel/sketch-07-launch-test-card.webp
+200 all /can-artificial-minds-feel/c10-launch-test.html
+200 all /a-test-of-the-launch/lora-art/hero-cap.webp
+200 all /a-test-of-the-launch/lora-art/hero-cap-patch.webp
+200 all /a-test-of-the-launch/lora-art/hero-spec.webp
+200 all /a-test-of-the-launch/lora-art/hero-spec-patch.webp
+200 first /app.json
+200 first /search-index.json
+200 first /stillpoint/_img/Astra/the-space-has-equal-weight-600w.jpg
+200 first /og/folding-a-protein-folding-a-shirt-2026-11-11.jpg
+200 first /stillpoint/_img/Astra/the-space-has-equal-weight.jpg

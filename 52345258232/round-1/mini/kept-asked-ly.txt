@@ -1,0 +1,8 @@
+200 all /app.json
+200 all /search-index.json
+200 all /can-artificial-minds-feel/sketch-07-launch-test.webp
+200 all /img/home/30-launch-test-700.webp
+200 all /stillpoint/_img/Launch%20Test/launch-test-1-600w.jpg
+200 all /stillpoint/_img/Launch%20Test/launch-test-2-600w.jpg
+200 all /stillpoint/_img/Launch%20Test/launch-test-3-600w.jpg
+200 all /a-test-of-the-launch/a-test-of-the-launch.html
