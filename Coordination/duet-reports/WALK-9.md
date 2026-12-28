@@ -1,36 +1,39 @@
-892a6d76 is ready for App Review: not decided yet, two faults, and both can wait.
+892a6d76 is ready for App Review: yes.
 
-This report grows with each job. So far jobs 1, 2, 5 and 6 are done, and most of jobs 3 and 4. One short check is left.
+All eleven steps of the review notes hold on all four devices, and both faults of WALK-8 are gone. I found two new faults. Neither shows in the eleven steps, neither stops the app, and both can wait for the next build.
 
 I walked `main` at `892a6d76` on 27 and 28 December 2026, on simulators. I made the build myself from that commit. The site's copy stood at `ec7846c`.
 
 ## The faults
 
-1. **The link "Appendix" makes an essay count as read. It can wait for the next build.** On iPhone 17 Pro and iPad mini. These are the steps:
+1. **Turn the device right after a swipe, and the essay can count as read. It can wait for the next build, and I would mend it first there.** On iPhone 17 Pro, iPhone SE, iPad mini and the open iPhone Duo. These are the steps on iPhone 17 Pro:
+   1. Hold the phone upright. Search for "Lobsters, octopus" and open the first line found. It stands past the middle of "Artificial Minds and the Law".
+   2. Read for twenty seconds, then swipe once.
+   3. Turn the phone on its side within a second, and go Home.
+
+   Home now offers "Who Learns Faster, a Toddler or a Chatbot?", as if the first essay were finished. The essay itself still opens at the reader's line. [iPhone 17 Pro: the essay, turned, Home, the essay opened again](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-9/turn-after-swipe.jpg).
+
+   With a part of the appendix open the place is lost too. I opened "Sources" by Contents near the start of "A Likely Story", scrolled in it, turned the phone and went Home. The next time the essay opened at its end. [iPhone 17 Pro: the place, the part, turned, Home, Home upright, the essay opened again and scrolled](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-9/turned-place.jpg), [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52204192351/round-1/mini/009-h1-home.jpg), [the open Duo](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52204192351/round-1/duo/009-h1-home.jpg).
+
+   | What I did | Home no longer offered the essay |
+   |---|---|
+   | In the essay, a turn up to a second after a swipe | 9 of 9 |
+   | In the essay, a turn three seconds or more after a swipe | 0 of 21 |
+   | In the essay, a swipe and no turn | 0 of 12 |
+   | In a part, a turn one or two seconds after a swipe: iPhone 17 Pro and SE | 4 of 10 |
+   | The same on iPad mini | 5 of 12 |
+   | The same on the open Duo | 5 of 9 |
+   | The same on iPad Pro 13 | 0 of 5 |
+
+   The script in `Contract/reader.js` explains it. A place that is still waiting from the swipe is worked out after the turn (`flushPlace` in `retainThroughLayout`). The page is then shorter or longer, and the old scroll position can already stand at the essay's end. So `atEnd` answers yes for a moment. Both are older than the fold, so the build of WALK-8 probably has this fault too.
+
+   Two notes on the counts. I left out six tries in which my own fast swipes may have shown the essay's end. And without a turn in the part the place was kept eight times out of nine. The ninth was on the open Duo.
+2. **The link "Appendix" makes an essay count as read. It can wait for the next build.** On iPhone 17 Pro and iPad mini. These are the steps:
    1. Open "Your Order Is on the Truck" and read a little. Go Home, and Home offers that essay.
    2. Go back to the essay. In the list of contents on the page tap the word "Appendix".
    3. Go Home.
 
    Home now offers "Folding a Protein, Folding a Shirt". The essay from the first step opens at its appendix, and the reader's place in it is gone. [iPhone 17 Pro: Home before, the link, after the tap, Home after, the essay opened again](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-9/appendix-link.jpg). "Folding a Protein, Folding a Shirt" did the same on iPad mini, also after I quit the app. [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52204192351/round-2/mini/007-lb-start.jpg). "A Likely Story" did it on iPad mini. "How Attention Works in a Transformer" has the same link, and I did not try it. The links to a single part, like "B. Words to know", do not do this. The app's script tells a look at the appendix from reading by the part that the link leads to, and this link leads to the heading above the parts (`look` in `Contract/reader.js`).
-2. **A look at the appendix can make an essay count as read when the device is turned. It can wait for the next build.** On iPhone 17 Pro, iPhone SE, iPad mini and the open iPhone Duo, though not every time. These are the steps on iPhone 17 Pro:
-   1. Hold the phone upright. Open "A Likely Story" and scroll five times, so that you are near its start.
-   2. In Contents tap "Sources", and scroll down twice in it.
-   3. Turn the phone on its side and go Home.
-
-   Home does not offer "A Likely Story". The next time the essay opens at its end, and the reader's place is gone. [iPhone 17 Pro: the place, the part, turned, Home, Home upright, the essay opened again and scrolled](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-9/turned-place.jpg), [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52204192351/round-1/mini/009-h1-home.jpg), [the open Duo](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52204192351/round-1/duo/009-h1-home.jpg).
-
-   I tried this 37 times with several essays, and the place was lost 14 times:
-
-   | Device | Lost |
-   |---|---|
-   | iPhone 17 Pro | 2 of 5 |
-   | iPhone SE | 2 of 5 |
-   | iPad mini | 5 of 12 |
-   | iPad Pro 13 | 0 of 5 |
-   | iPhone Duo, folded | 0 of 1 |
-   | iPhone Duo, open | 5 of 9 |
-
-   Without a turn I tried it nine times, and the place was lost once, on the open Duo. I did not find the cause. I suspect the same rule as in fault 1: it ends the look as soon as the page stands above the appendix for a moment, and a turn can do that.
 
 ## The eleven steps on four devices
 
@@ -126,7 +129,7 @@ I walked every tab, a card on Home, one essay, one experiment, a picture with it
 
 1. **The opening.** Close the app fully and open it, three times. Look for a white page before the drop falls.
 2. **The folded appendix.** Open "Same Camera, New Lens" and scroll to its end. Open part A, read down in it, close it with the X, and see that the list comes back under your eye.
-3. **A turn in a part.** Open an essay that you have not finished, read a little, open Sources by Contents, scroll in it, turn the phone on its side and go Home. This is fault 2. Decide whether it waits for the next build.
+3. **A turn after a swipe.** Read past the middle of an essay that you have not finished. Swipe once, turn the phone on its side at once and go Home. This is fault 1. Decide whether it waits for the next build.
 4. **VoiceOver.** Turn it on, open one part of an appendix and swipe through the first lines. Listen for "collapsed" and "expanded" on the rows, and see whether the frame stands round the row it speaks.
 5. **Spotlight.** Open the app once, wait a minute, swipe down on the Home Screen and type "Aldous Finch". Scroll below the websites and tap the article.
 6. **The gallery with no connection.** Turn on "Keep the gallery's pictures offline" in Settings, wait until it is done, turn on airplane mode and open a picture that you have not opened before.
