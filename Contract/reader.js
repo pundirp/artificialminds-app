@@ -1533,7 +1533,50 @@
      sits there to say what the page belongs to ("A reading list for the age of AI") moves
      to after the date line, or, on a page with none, to the end of the title's block, in small capitals. Obsolete project labels are dropped. The website's page is not changed; only the reader's copy. */
   /* am-top-begin */
+  /* A link to Amazon leaves the app without the part of its address that names an affiliate, and the sentence about
+     earning by such links is not shown (the owner, 28 December 2026). The website keeps both. The link itself is made
+     plain, since the menu of a long press, a copy and a drag take the address from the page, and it is made plain again
+     when the page's script gives it a new one. LinkRouter.plainShop does the same to an address on its way out. */
+  function plainShop() {
+    function plain(href) {
+      var u;
+      try { u = new URL(href, document.baseURI); } catch (e) { return href; }
+      if (!/^https?:$/.test(u.protocol) || !/(^|\.)(amazon|amzn)\.(com?\.)?[a-z]{2,3}$/.test(u.hostname) || /(^|\.)aws\./.test(u.hostname)) return href;
+      var parts = u.search.slice(1).split('&'), kept = parts.filter(function (p) {
+        var name = p.split('=')[0];
+        try { name = decodeURIComponent(name); } catch (e) {}
+        return !/^(tag|ref_?|link_?code|linkid|ascsubtag|asc_.*|creative|creativeasin|camp|subscriptionid|maas)$/i.test(name);
+      });
+      var path = u.pathname.replace(/\/ref=[^\/]*/gi, '');
+      if (kept.length === parts.length && path === u.pathname) return href;
+      u.pathname = path;
+      u.search = kept.join('&');
+      return u.href;
+    }
+    function clean(a) {
+      var href = a.getAttribute && a.getAttribute('href'), to = href && plain(href);
+      if (to !== href) a.setAttribute('href', to);
+    }
+    function all(root) {
+      clean(root);
+      if (root.querySelectorAll) Array.prototype.forEach.call(root.querySelectorAll('a[href], area[href]'), clean);
+    }
+    all(document);
+    new MutationObserver(function (list) {
+      list.forEach(function (m) {
+        if (m.type === 'attributes') clean(m.target); else Array.prototype.forEach.call(m.addedNodes, all);
+      });
+    }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['href'] });
+    var words = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), node, line = /\s*\bAs an Amazon Associate,?\s+I earn from qualifying purchases\.?/gi;
+    while ((node = words.nextNode())) {
+      if (node.nodeValue.search(line) < 0 || node.parentElement.closest('script, style')) continue;
+      node.nodeValue = node.nodeValue.replace(line, '');
+      /* a paragraph that held this sentence alone goes with its space */
+      if (!node.parentElement.textContent.trim()) node.parentElement.style.setProperty('display', 'none', 'important');
+    }
+  }
   function tidyTop() {
+    try { plainShop(); } catch (e) {}
     /* An experiment has no reader.css: the site's bar and menu (22 December 2026) go here. */
     Array.prototype.forEach.call(document.querySelectorAll('.am-band, #am-mini'), function (e) {
       e.style.setProperty('display', 'none', 'important');

@@ -27,6 +27,7 @@ SITE = "https://artificial-minds.org/"
 OWN = {"artificial-minds.org", "www.artificial-minds.org", "pundirp.github.io"}
 READER_PAGES = {"about/about.html", "privacy/privacy.html"}     # LinkRouter.readerPages
 HOME = {"", "index.html", "404.html"}
+SHORT = {"amzn.to", "amzn.eu", "amzn.asia", "a.co"}
 # What the reader hides (SiteWebView.chromeCSS, reader.css): a link in here is never tapped in the app.
 HIDDEN = {"id": {"site-menu", "site-menu-all", "share-panel", "write-h", "msg", "e-form", "done"},
           "class": {"site-menu", "menu-open", "menu-fallback", "runhead", "topnav", "backnav"}}
@@ -136,6 +137,7 @@ def main():
                 if s.scheme not in ("mailto", "tel"): say("note" if s.scheme == "javascript" else "FAIL", "links", p, f"scheme {s.scheme}: {href[:80]}")
                 continue
             if s.hostname not in OWN:
+                if s.hostname in SHORT and not hid: say("FAIL", "links", p, f"{s.hostname}: a short address can hide an affiliate's number from the app, which sends none out. The page needs the long one")
                 outside[u].add(p); continue
             t = key(u); frag = u.split("#", 1)[1] if "#" in u else ""
             bad = "note" if hid else "FAIL"

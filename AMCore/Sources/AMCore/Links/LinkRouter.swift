@@ -48,7 +48,7 @@ public struct LinkRouter: Sendable {
             return .outside(url)
         }
         guard SiteURL.isOwn(url) else {
-            return scheme == SiteURL.scheme ? .ignore : .outside(url)
+            return scheme == SiteURL.scheme ? .ignore : .outside(Self.plainShop(url))
         }
 
         let web = SiteURL.canonical(url)
@@ -98,6 +98,27 @@ public struct LinkRouter: Sendable {
         if path == "about/about.html", fragment == "write-h" { return .outside(web) }
         if readerPages.contains(path) { return .sitePage(web) }
         return .outside(web)
+    }
+
+    /// An address of Amazon without the part that names an affiliate: the app sends none out (the owner, 28 December 2026).
+    /// The same page opens. Every other address stays as it is. `plainShop` in Contract/reader.js does the same to the links
+    /// on a page, and both are held against Fixtures/shop-links.json.
+    static func plainShop(_ url: URL) -> URL {
+        let any: String.CompareOptions = [.regularExpression, .caseInsensitive]
+        guard var c = URLComponents(url: url, resolvingAgainstBaseURL: true), let host = c.host,
+              host.range(of: #"(^|\.)(amazon|amzn)\.(com?\.)?[a-z]{2,3}$"#, options: any) != nil,
+              host.range(of: #"(^|\.)aws\."#, options: any) == nil else { return url }
+        let parts = c.percentEncodedQuery?.components(separatedBy: "&") ?? []
+        let kept = parts.filter { part in
+            let raw = String(part.prefix { $0 != "=" })
+            return (raw.removingPercentEncoding ?? raw).range(
+                of: "^(tag|ref_?|link_?code|linkid|ascsubtag|asc_.*|creative|creativeasin|camp|subscriptionid|maas)$", options: any) == nil
+        }
+        let path = c.percentEncodedPath.replacingOccurrences(of: "/ref=[^/]*", with: "", options: any)
+        guard kept.count < parts.count || path != c.percentEncodedPath else { return url }
+        c.percentEncodedPath = path
+        c.percentEncodedQuery = kept.isEmpty ? nil : kept.joined(separator: "&")
+        return c.url ?? url
     }
 
     func route(for piece: Piece, fragment: String?) -> Route {

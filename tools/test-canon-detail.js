@@ -34,7 +34,7 @@
     };
     const modal = { parentElement:doc.body, classList:{add(){}, contains:()=>open},
       setAttribute(){}, removeAttribute(){}, querySelector:()=>dialog };
-    env.MutationObserver = class { constructor(fn) { notify = fn; } observe() {} };
+    env.MutationObserver = class { constructor(fn) { this.fn = fn; } observe(what) { if (what === modal) notify = this.fn; } };
     card.querySelector = s => s === '.book-title' ? title : null;
     card.closest = s => s === '[data-id]' ? card : null;
     card.getAttribute = () => 'r11';
