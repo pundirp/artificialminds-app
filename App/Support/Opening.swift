@@ -166,7 +166,7 @@ private struct OpeningPicture: View {
                         // Each i gives way under its dot, with its foot on the line.
                         ForEach(LogoOpening.dots.indices, id: \.self) { i in
                             let give = LogoOpening.give(i, at: ms)
-                            LogoInk.Stem(i: i).scaleEffect(x: give.wide, y: give.tall,
+                            LogoInk.Stem(i: i).scaleEffect(x: OpeningOverlay.overTheSidebar ? 1 : give.wide, y: OpeningOverlay.overTheSidebar ? 1 : give.tall,
                                                            anchor: UnitPoint(x: LogoOpening.dots[i] / 2203, y: LogoOpening.foot / 276))
                         }
                     }

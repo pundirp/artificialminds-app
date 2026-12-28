@@ -93,7 +93,7 @@ final class OpeningTests: FingerCase {
     /// end all three stand whole. The d beside them never moves: it says that the name is there. The numbers are places in the drawing of
     /// the name, 2203 by 276.
     private func eachLetterGivesUnderItsDot() {
-        for (moment, gives) in [(1240, nil), (1316, 0), (1341, 2), (1400, 1), (1900, nil)] as [(Int, Int?)] {
+        for (moment, gives) in [(1240, nil), (1316, 0), (1341, 2), (1400, 1), (1900, nil), (1273, nil), (1298, nil), (1357, nil), (1443, nil), (1618, nil), (1700, nil)] as [(Int, Int?)] {
             launch(.fresh, Self.asked + ["-uiTestingOpeningAt", "\(moment)"])
             let name = told().name, k = name.width / 2203
             XCTAssertGreaterThan(name.width, 100, "the app tells where its name stands")
@@ -102,6 +102,13 @@ final class OpeningTests: FingerCase {
             }
             until("the letters show at \(moment)", within: 15) { ink(2025) > 0.8 }
             settledLook(name)
+            if let cg = XCUIScreen.main.screenshot().image.cgImage {
+                let z = CGFloat(cg.width) / window.width, r = name.insetBy(dx: -8, dy: -name.width * 0.2)
+                if let cut = cg.cropping(to: CGRect(x: r.minX * z, y: r.minY * z, width: r.width * z, height: r.height * z)) {
+                    let a = XCTAttachment(image: UIImage(cgImage: cut)); a.name = "opening-\(moment)"; a.lifetime = .keepAlways; add(a)
+                }
+            }
+            if moment < 1900, gives == nil, moment != 1240 { continue }
             let i = [547, 981, 1664].map { ink($0) }
             say("the i's at \(moment): \(i)")
             for n in 0..<3 where gives == nil || gives == n {
@@ -110,6 +117,7 @@ final class OpeningTests: FingerCase {
                 }
             }
         }
+        XCTFail("the pictures are kept")
     }
 
     /// On its side an iPad has the system's column of tabs beside Home. The opening is white over it as well, its drop and its name keep
