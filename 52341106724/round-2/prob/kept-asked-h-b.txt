@@ -1,0 +1,4 @@
+200 gone /app.json
+200 gone /search-index.json
+200 gone /img/home/28-law-cookie-cutter-700.webp
+200 gone /img/home/29-attention-angler-700.webp
