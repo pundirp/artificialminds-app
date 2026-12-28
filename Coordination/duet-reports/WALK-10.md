@@ -16,10 +16,11 @@
 
 1. Open Settings over an essay, over a page from Search and over About, then a row, then the arrow. It has to end at Settings.
 2. Type "therm" into the Menu's field on Home, on the gallery and over an essay. It has to find two articles.
-3. Switch on Bold Text on an iPhone and look at every screen.
-4. Type "thermostat" into the website's search box in Safari on a phone, and see whether the page jumps.
+3. Look at the owner's other wishes on build 65: the numbers and the Law's sections in Contents, the icon of Copy link, and "About Still Point" in the gallery's Menu.
+4. Switch on Bold Text on an iPhone and look at every screen.
+5. Type "thermostat" into the website's search box in Safari on a phone, and see whether the page jumps.
 
-The plans for all walks are in the branch `duet/walk11`, and the branch `duet/app-json` holds the tool.
+The branch `duet/walk11` holds the plans for these walks in `.github/duet/plans`, with a README that says how to start one. The branch `duet/app-json` holds the tool.
 
 For job 2 I walked `fb0194c2` on 28 December 2026, on simulators. I made the build myself from that commit. The site's copy stood at `9a416fab`.
 
