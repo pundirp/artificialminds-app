@@ -6,7 +6,7 @@
 |---|---|
 | 2. The build meant for App Review | Half done. No fault so far. |
 | 1. The file that lets the app follow the website | The tool is written and checked. The rehearsal on simulators is still to come. |
-| 3. The reviewer who wants to say no | I have read the texts against Apple's rules. The walk in the app is still to come. |
+| 3. The reviewer who wants to say no | The texts are read, with nine points below. The walk in the app is still to come. |
 | 4. The app in other lives of a phone | Not begun. |
 | 5. The website on a phone | Not begun. |
 
@@ -32,9 +32,9 @@ The essay opened again at the reader's line. [iPhone 17 Pro: the essay, turned, 
 
 **2. The link "Appendix": gone on three of the four devices.** I read a little, tapped "Appendix" in the page's own list of contents and went Home. Home still offered the same essay, and it opened again at the line where I had left it.
 
-- **iPhone 17 Pro:** "Your Order Is on the Truck" and "How Attention Works in a Transformer". [Home before, the link, after the tap, Home after, opened again](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/link-kept.jpg).
+- **iPhone 17 Pro:** "Your Order Is on the Truck" and "How Attention Works in a Transformer". [Opened again](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52312563134/round-3/pro/007-la-again-open.jpg).
 - **iPhone SE:** "Folding a Protein, Folding a Shirt". [Home after](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52312563134/round-3/se/007-ld-home.jpg). On this phone I did not try a second essay with the link.
-- **iPad mini:** "A Likely Story" and "How Attention Works in a Transformer". [Home after](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52312563134/round-3/mini/007-lb-home.jpg), [Home after](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52312563134/round-3/mini/015-lc-home.jpg).
+- **iPad mini:** "A Likely Story" and "How Attention Works in a Transformer". [Home before, the link, after the tap, Home after, opened again](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/link-kept.jpg), [Home after](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52312563134/round-3/mini/015-lc-home.jpg).
 - **The open Duo:** my own walker had already read those essays to the end, so this try says nothing. I am doing it again.
 
 **A correction to WALK-9.** I wrote there that a turn inside an open part lost the place in 4 of 10 tries on iPhone 17 Pro and iPhone SE. Those four were my own test's fault. It had tapped the row "Sources" in the page itself, and to reach that row it had scrolled through the essay's last lines. The app was right to count the essay as read. I am repeating the test on all four devices with the row in Contents.
@@ -64,3 +64,19 @@ I ran it on a copy of the site at `9a416fab`, the newest commit today. These are
 - The home page shows new small drawings for "Artificial Minds and the Law" and "How Attention Works in a Transformer". The app's copy names the old ones.
 - The date of "Folding a Protein, Folding a Shirt" differs by one day, 10 November on the site and 11 November in the app.
 - The app's copy holds an old check number for the gallery page.
+
+## Job 3. The reviewer who wants to say no
+
+I read `LISTING.md`, `REVIEW-NOTES.md`, `CHECKLIST.md`, `SCREENSHOTS.md`, `APP-PRIVACY.md`, the public support page and the privacy policy against [Apple's guidelines](https://developer.apple.com/app-store/review/guidelines/) as they stand today. These are the points that a reviewer could use, the worst first.
+
+1. **Guideline 4.2, a website in an app. Possible, and the likeliest of all.** The reviewer opens an essay and sees the page that Safari shows. The guideline asks for something "beyond a repackaged website". *Smallest answer:* change nothing now. The notes open with what the app adds, and that is right. Keep a screen recording of thirty seconds ready for a reply: the app started in airplane mode, the widget, a picture under two fingers, and an essay that opens where the reader left it.
+2. **Guideline 5.2.1, other people's work. Possible.** "The AI-Future Canon" shows the covers of 70 books, and "Same Camera, New Lens" redraws a figure from Apple. A reviewer may ask for permission in writing. *Smallest answer:* the owner answers the content rights question truthfully, as `LISTING.md` 11 says, and one sentence goes into the notes: "The covers identify the 70 books that one essay discusses." Title cards in place of the covers are the way out if Apple insists.
+3. **Guidelines 2.3.3 and 2.3.10, the store pictures. Possible.** `SCREENSHOTS.md` says that one tile in each set names "Google Pixel phones", that some tiles show an older bar, and that two in each set show no screen of the app. I have not seen the tiles. *Smallest answer:* make the changes in that file before the upload, the Pixel tile first.
+4. **Guidelines 2.3 and 5.2.2, the Amazon links. Unlikely with Apple, and there is a rule of Amazon's too.** Each of the 70 books has a button "Find on Amazon", and its address carries the owner's Amazon number. The page says: "As an Amazon Associate, I earn from qualifying purchases." The description says "There are no advertisements", and the notes say "no ads". A strict reader can call a paid link an ad. [Amazon's own rules](https://affiliate-program.amazon.com/help/operating/policies) pay nothing for a sale through an app that Amazon has not accepted. They ask that the app is in a store, is free and has its own content, and Amazon then says yes or no. *Smallest answer:* one sentence in the notes: "The 70 books in one essay link to Amazon in Safari, and I may earn a commission." After the release the owner can give Amazon the app's address.
+5. **Guideline 2.1, the notes do not fit the app. Unlikely to end in a no.** The brief says that step 3 and step 11 have new words. `Submission/REVIEW-NOTES.md` on `main` at `fb0194c2` still has the old ones. Step 3 says "The list button opens and closes Contents", and step 11 ends at "Aldous Finch". On an iPhone the button is under the sheet, and the essay stands below three websites. *Smallest answer:* put the new words into the file before anybody pastes it.
+6. **Guideline 2.3, one sentence of the description. Unlikely.** "Every illustration, from the smallest drawing in the margins to the works in Still Point Gallery, was created expressly for Artificial Minds." The 70 covers were not. *Smallest answer:* say "Every drawing", or leave it. The words are the owner's.
+7. **Guideline 2.3.1, new content after the review. Unlikely.** The app takes new essays from the site when `app.json` is there. The notes do not say so. *Smallest answer:* one sentence in the notes: "New essays from my site appear in the app, as pages in the same reader." And no first `app.json` while the review runs.
+8. **Guideline 2.3.6, the age rating. Unlikely with the answers in `LISTING.md`.** "Artificial Minds and the Law" reports a teenager's suicide. *Smallest answer:* keep the answers that give 13+.
+9. **Guideline 1.5, how to reach the owner. Unlikely.** The support page leads to a form on the About page and names no email address. The guideline asks for "an easy way to contact you", and a form is one. *Smallest answer:* leave it. An address on the support page would end any question.
+
+**The privacy texts fit the app.** The policy says what the app does and does not send, and the form for App Privacy says the same. The policy is in Settings, as guideline 5.1.1 asks. I found nothing there for a reviewer to use.
