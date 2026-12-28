@@ -27,7 +27,8 @@ Where each field comes from (the table is FIELDS below; NOTES.md, sitting of ste
                              Contents does (the Law, article 12), the page's number is taken
   piece.chapters[].sections[]
                              the numbered links under a chapter in the page's own Contents (<nav data-am-toc>), with
-                             the page's numbers, words and ids. Only where the index has the list: the Law
+                             the page's numbers, words and ids, for every essay whose Contents has them. A chapter
+                             that the index lists by itself (essay 9's networks) is no section
   piece.appendix[]           the site map's "Appendix" group: the letter in <span class="cn">, ". " and the link's
                              words to title; #fragment = id. The index's first entry, "Appendix", is the heading
                              over them: its id is that heading's in the search index, else the first part's
@@ -319,15 +320,22 @@ def own_contents(doc):
     return numbers, sections
 
 
-def numbered(chapters, doc, have):
-    """The chapters with the numbers that the page prints. A network of essay 9 keeps none: the app knows it by that."""
+def numbered(chapters, doc):
+    """The chapters with the numbers that the page prints, and the numbered sections that its Contents lists under them. A
+    network of essay 9 keeps no number: the app knows it by that."""
     numbers, sections = own_contents(doc)
-    listed = {c["id"] for c in have if "sections" in c}
+    ids = {n.attrs["id"] for n in doc.walk() if n.attrs.get("id")}
+    listed = {c["id"] for c in chapters}
     out = []
     for c in chapters:
         c = dict(c, num=c["num"] or ("" if re.fullmatch(r"n\d+", c["id"]) else numbers.get(c["id"], "")))
-        if c["id"] in listed:
-            c["sections"] = sections.get(c["id"], [])
+        c.pop("sections", None)
+        own = [s for s in sections.get(c["id"], []) if s["id"] not in listed]
+        for s in own:
+            if s["id"] not in ids:
+                stop(f"section {s['num']} {s['title']!r}: nothing on the page has the id {s['id']!r}, to which its Contents leads")
+        if own:
+            c["sections"] = own
         out.append(c)
     return out
 
@@ -374,7 +382,7 @@ def expected_words(index, site):
         sub = subtitle_from_title(head_title(doc, url), e["title"])
         put(pid, "subtitle", sub, "page: <title> after the piece's title")
         have = p.get("chapters") or []
-        put(pid, "chapters", numbered(with_kept_chapters(have, e["chapters"], heads.get(url, [])), doc, have),
+        put(pid, "chapters", numbered(with_kept_chapters(have, e["chapters"], heads.get(url, [])), doc),
             "site map: the Chapters group, and the page's own Contents")
         put(pid, "appendix", with_appendix_heading(p.get("appendix") or [], e["appendix"], heads.get(url, [])),
             "site map: the Appendix group")
@@ -466,7 +474,12 @@ def apply(index, want, structure=False):
                     if n["id"].startswith(":~:text=") and slug(n["title"]) != h["id"]:
                         changes.append((pid, f"{path}[{i}].id", h["id"], slug(n["title"]), source + ", the title's slug"))
                         h["id"] = slug(n["title"])
-                    for f in ("num", "title", "sections"):
+                    if h.get("sections") != n.get("sections"):
+                        changes.append((pid, f"{path}[{i}]", h.get("sections"), n.get("sections"), source))
+                        h.pop("sections", None)
+                        if n.get("sections"):
+                            h["sections"] = n["sections"]
+                    for f in ("num", "title"):
                         if f not in h:
                             if n.get(f):
                                 not_in_index.append((pid, f"{path}[{i}].{f}", n[f]))
@@ -610,7 +623,7 @@ def check_bundle(index):
         # Wherever the page's own Contents prints a number, the index has it, and none where the page prints none.
         if doc is not None and own_contents(doc)[0]:
             have = p.get("chapters", [])
-            for i, (c, n) in enumerate(zip(have, numbered([dict(c, num="") for c in have], doc, have))):
+            for i, (c, n) in enumerate(zip(have, numbered([dict(c, num="") for c in have], doc))):
                 expect(pid, f"chapters[{i}].num", c.get("num", ""), n["num"], "page's own Contents")
                 expect(pid, f"chapters[{i}].sections", c.get("sections"), n.get("sections"), "page's own Contents")
         for i, c in enumerate(p.get("appendix", [])):

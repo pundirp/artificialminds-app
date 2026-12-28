@@ -74,7 +74,7 @@ export async function open(browser, s, target, size, factor, motion = 'reduce') 
     const p = target.piece, textMax = (p && p.textMax) || 1.35;
     await page.evaluate((m) => window.__amReceive(m), { v: 1, type: 'env', text: factor, textMax, insets: { top: size.top, bottom: size.bottom, side: 0 }, reduceMotion: motion === 'reduce', assistive: false, platform: 'ios' });
     if (p) {
-      await page.evaluate((m) => window.__amReceive(m), { v: 1, type: 'ending', chapters: (p.chapters || []).map((c) => c.id), sections: (p.appendix || []).map((a) => ({ id: a.id, title: a.title })) });
+      await page.evaluate((m) => window.__amReceive(m), { v: 1, type: 'ending', chapters: contents(p).map((c) => c.id), sections: (p.appendix || []).map((a) => ({ id: a.id, title: a.title })) });
     }
   }
   // Read once from top to bottom, so that pictures and parts that wait for the reader are there. Then every fold opens, and
@@ -96,6 +96,9 @@ export async function open(browser, s, target, size, factor, motion = 'reduce') 
   await settle(page, notes);
   return { page, notes, close: () => context.close() };
 }
+
+// What the app's Contents lists of an essay before its appendix: each chapter and its numbered sections, in the page's order.
+export const contents = (piece) => (piece.chapters || []).flatMap((c) => [c, ...(c.sections || [])]);
 
 // How many points short a box reads right after it was made 100 points taller. A page that sizes its boxes from each other
 // needs 0: when a transition holds the new height back, it reads the old one and comes to rest at a chance layout.

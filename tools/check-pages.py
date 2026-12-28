@@ -187,7 +187,7 @@ def check_page(html, piece):
     ids = {n.attrs.get("id") for n in root.all() if n.attrs.get("id")}
     out["heading ids"] = len(find(root, "h1[id], h2[id], h3[id]"))
     # Contents: each chapter id in app.json is on the page, or found by its words (patch 4, headingBySlug).
-    chapters = (piece or {}).get("chapters", []) + (piece or {}).get("appendix", [])
+    chapters = [x for c in (piece or {}).get("chapters", []) for x in [c] + c.get("sections", [])] + (piece or {}).get("appendix", [])
     missing, by_words = [], []
     headings = [(h, slug(h.words())) for h in find(root, "h1, h2, h3, h4")]
     for c in chapters:
