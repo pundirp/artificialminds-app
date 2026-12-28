@@ -1,8 +1,8 @@
-The website on a phone, second half
+The way back from Settings, everywhere
 app: main e31b588b
-devices: sea proa seb prob
+devices: pro se ipad mini
 commit: e31b588bdddcc9144c33850b4e76b26ab2ef046c
 site: 22c1ba9b5565fd3fc0fa996e769403b3e51eaee7
 wait: 5
 where: mac
-try: 215424
+try: 215603
