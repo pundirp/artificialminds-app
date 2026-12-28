@@ -90,6 +90,8 @@ final class AppModel {
         if let gone = old.last { places.closed(atLine: gone.fragment != nil, covered: readerPath.count > old.count) }
         if readerPath.count < old.count, let id = readerPath.last?.pieceID, let p = piece(id) { places.opened(p) }
         if !old.isEmpty { saveState() }
+        // The reader took its Settings down with it. Closed first, SwiftUI has two dismissals to run, one inside the other.
+        if readerPath.isEmpty, readerSettings { later(after: .reader) { self.readerSettings = false } }
     }
     /// The time the app is away is not reading time.
     func readingPaused() { places.paused() }
@@ -125,6 +127,11 @@ final class AppModel {
     /// Paper over the tabs between a sheet going and a screen coming (R2-a-02).
     var curtain = false
     var showSettings = false
+    /// Settings over a page of the reader, and the row it comes back to (ReaderStack).
+    var readerSettings = false
+    var readerSettingsRow: SettingsView.Page?
+    /// Set by those Settings just before they open a page over the one under them.
+    @ObservationIgnored var nextFromSettings: SettingsView.Page?
     // SearchView is recreated after Done. Keep submission intent with the in-memory
     // query, clearing it immediately on edit even if the same words are retyped.
     var searchSubmitted = false
@@ -982,7 +989,25 @@ final class AppModel {
     }
 
     /// The same for an experiment, which can stand over an article too.
-    var behindExperimentIsNotHome: Bool { !readerPath.isEmpty || experimentIsOverSearch || tab != .home }
+    var behindExperimentIsNotHome: Bool { !readerPath.isEmpty || experimentIsOverSearch || readerReturn != .none || tab != .home }
+
+    /// A result chosen in the Menu over a tab. One step back leads to the results again, which then stand in Search.
+    func openFromTheMenu(_ url: URL, galleryLine: String?, passage: Bool, words: String, submitted: Bool) {
+        searchQuery = words
+        searchSubmitted = submitted
+        if passage { openResult(url, galleryLine: galleryLine) } else { open(url) }
+        if coverUp { readerReturn = .search }
+    }
+
+    /// "About Still Point" in the Menu over the Gallery: its introduction, open and at the top of the screen (GalleryView).
+    func showStillPointStory() { gallerySearchLine = GalleryView.storyLine }
+
+    /// An experiment or a picture over a tab has gone. Unless a page follows it, the results that it came from come back.
+    func backToTheResults() {
+        guard readerReturn == .search, !coverUp, afterDismissal.isEmpty else { return }
+        readerReturn = .none
+        showSearch = true
+    }
 
     func go(_ route: Route) { navigate(route, galleryLine: nil) }
 
@@ -1014,6 +1039,16 @@ final class AppModel {
     private func navigate(_ route: Route, galleryLine: String?, experimentFragment: String? = nil) {
         SharePanel.close(now: true)      // a link from outside: nothing opens over the panel
         gallerySearchLine = nil
+        if readerSettings, !readerPath.isEmpty {
+            switch route {
+            case .reader, .sitePage, .withdrawn: readerSettings = false       // the page is there as they go
+            case .experiment, .picture:
+                readerSettings = false
+                later(after: .readerSettings) { self.navigate(route, galleryLine: galleryLine, experimentFragment: experimentFragment) }
+                return
+            default: break
+            }
+        }
         // Back belongs to the reader stack. A picture or experiment presented over
         // that stack leaves it intact. A standalone cover has no reader to return from.
         switch route {
@@ -1135,7 +1170,7 @@ final class AppModel {
 
     /// What presents a screen. SwiftUI presents one screen at a time from a view (review R-02), and drops a
     /// presentation asked for while a dismissal is still animating.
-    enum Presenter: Hashable { case reader, experiment, picture, readerExperiment, readerPicture, search, settings }
+    enum Presenter: Hashable { case reader, experiment, picture, readerExperiment, readerPicture, readerSettings, search, settings }
     private struct AfterDismissal { var id: Int; var presenter: Presenter; var run: @MainActor () -> Void }
     @ObservationIgnored private var afterDismissal: [AfterDismissal] = []
     @ObservationIgnored private var afterDismissalCount = 0
@@ -1178,6 +1213,8 @@ final class AppModel {
     private func pushReader(_ t: ReaderTarget) {
         var t = t
         if nextReaderAtTop { t.atTop = true; nextReaderAtTop = false }
+        t.fromSettings = nextFromSettings
+        nextFromSettings = nil
         // Opened as the reader starts, before its page is fetched, so a keep pass that plans meanwhile keeps the page
         // (hunt SAN-1: marked only once the page had loaded, a pass planned in between removed it).
         if let id = t.pieceID, let p = piece(id) { markOpened(p) }
@@ -1249,6 +1286,8 @@ struct ReaderTarget: Hashable {
     /// Opened from a link in another page: at its top, as the website opens it, not at a place kept from an earlier
     /// read (tester A retest R2-a-07).
     var atTop = false
+    /// Opened in Settings over another page, by this row: Back leads to Settings again.
+    var fromSettings: SettingsView.Page?
 }
 
 struct PictureTarget: Identifiable, Hashable { var pictureID: String; var id: String { pictureID } }

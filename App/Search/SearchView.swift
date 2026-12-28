@@ -28,13 +28,21 @@ struct SearchView: View {
     }
 }
 
-/// A menu over the reader shares the results UI but has its own query. Only the
-/// original Search sheet hosts covers, even when that sheet is under this reader.
+/// The field and what it finds, the same in Search and in the Menu, which has a query of its own. The original Search sheet
+/// alone hosts covers, also when that sheet is under the reader.
 struct SearchContent: View {
     @Environment(AppModel.self) private var model
     @Binding var query: String
     @Binding var submitted: Bool
+    /// The Menu's: a result closes the Menu and opens from there.
     var readerDestination: ((_ url: URL, _ galleryLine: String?, _ passage: Bool) -> Void)? = nil
+    /// What the Menu has under its field while the field is empty. Search has the whole site map there. The field is one and the same
+    /// before and after the first letter, so the keyboard stays up and no letter is lost.
+    var rest: AnyView? = nil
+    var label = SearchWords.label
+    var fieldID = "search-field"
+    /// The field has the keyboard as the sheet comes up.
+    var ready = true
     @Environment(\.dismiss) private var dismiss
     @State private var results: SearchResults = .empty
     @State private var resultsPosition = ScrollPosition()
@@ -55,7 +63,7 @@ struct SearchContent: View {
                 // of a result shows above the field (blind A21).
                 VStack(alignment: .leading, spacing: 0) {
                     SheetHeader(close: Words.close) { dismiss() } lead: {
-                        SearchField(text: $query, focused: $fieldFocused, plays: glances, label: SearchWords.label, id: "search-field",
+                        SearchField(text: $query, focused: $fieldFocused, plays: glances, label: label, id: fieldID,
                                     onSubmit: searchKey, onEscape: { dismiss() })
                     }
                     let note = SearchWords.note(status), count = SearchWords.count(status)
@@ -75,17 +83,21 @@ struct SearchContent: View {
                 .dynamicTypeSize(...SearchField.cap)
                 .background(Theme.paper)
                 .zIndex(1)
-                ScrollView {
-                    // The site map's order and the search engine's matches (AMCore OutlineLayout).
-                    LazyVStack(alignment: .leading, spacing: 0) {
-                        ForEach(items) { row($0) }
+                if let rest, query.allSatisfy(\.isWhitespace) {
+                    rest
+                } else {
+                    ScrollView {
+                        // The site map's order and the search engine's matches (AMCore OutlineLayout).
+                        LazyVStack(alignment: .leading, spacing: 0) {
+                            ForEach(items) { row($0) }
+                        }
+                        .padding(.top, SheetGrid.first)
+                        .padding(.bottom, SheetGrid.foot)
+                        .watchesDrags(drag)
                     }
-                    .padding(.top, SheetGrid.first)
-                    .padding(.bottom, SheetGrid.foot)
-                    .watchesDrags(drag)
+                    .scrollPosition($resultsPosition)
+                    .scrollDismissesKeyboard(.interactively)
                 }
-                .scrollPosition($resultsPosition)
-                .scrollDismissesKeyboard(.interactively)
             }
             .onSheetGrid()
             .background(Theme.paper)
@@ -138,7 +150,7 @@ struct SearchContent: View {
             .task {
                 try? await Task.sleep(for: .milliseconds(350))
                 // Back from a result, the query is there and the list is what the reader came back to: no keyboard over it.
-                if query.isEmpty { fieldFocused = true }
+                if ready, query.isEmpty { fieldFocused = true }
             }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(item: $homeLine) { homeIntroduction($0) }
@@ -191,6 +203,10 @@ struct SearchContent: View {
     /// showed the keyboard rising over the results (step 7, S7-firstrun-01).
     private func putKeyboardAway() {
         guard !TestSwitch.old("S701") else { return }
+        Self.keyboardGoes()
+    }
+
+    static func keyboardGoes() {
         UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
     }
 
@@ -247,20 +263,13 @@ struct SearchContent: View {
         fieldFocused = false
         putKeyboardAway()
         // The gallery opens its introduction for a line of it.
-        let story = item.isStory ? Self.storyLine : nil
+        let story = item.isStory ? GalleryView.storyLine : nil
         if let readerDestination { readerDestination(url, story, story != nil); return }
         model.readerReturn = .search
         if TestSwitch.old("F1") { dismiss() }
         if let story { model.openResult(url, galleryLine: story) } else { model.open(url) }
         if model.showSearch && !model.coverIsOverSearch { dismiss() }
     }
-
-    /// The first line of the gallery's introduction.
-    private static let storyLine: String? = {
-        guard let file = Bundle.main.url(forResource: "stillpoint-intro", withExtension: "json", subdirectory: "Starter"),
-              let data = try? Data(contentsOf: file) else { return nil }
-        return try? JSONDecoder().decode(JSONValue.self, from: data)["kicker"]?.string
-    }()
 
     private func openPage(_ page: SearchPage, line: SearchLine) {
         if showIntroduction(page, line: line.text) { return }

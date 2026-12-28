@@ -16,7 +16,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PARTS = "App/Support/SheetParts.swift"
 SHEETS = {
-    "Menu": ([("App/Shell/ReadingMenu.swift", "ReadingMenu"), ("App/Shell/ReadingMenu.swift", "ArticleMap"),
+    "Menu": ([("App/Shell/ReadingMenu.swift", "ReadingMenu"), ("App/Search/SearchView.swift", "SearchContent"),
               ("App/Shell/MenuCards.swift", "MenuCards"), ("App/Shell/MenuCards.swift", "LoadMore")],
              ["SheetHeader", "SearchField", "SheetHeading", "SheetRow", "ArticleCard"]),
     "Contents": ([("App/Reader/ContentsSheet.swift", "ContentsSheet")],

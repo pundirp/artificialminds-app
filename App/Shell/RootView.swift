@@ -81,12 +81,12 @@ struct RootView: View {
         }
         .fullScreenCover(item: Binding(get: { model.coversOverSearch ? nil : model.presentedExperiment },
                                        set: { model.presentedExperiment = $0 }),
-                         onDismiss: { model.dismissed(.experiment) }) { target in
+                         onDismiss: { model.backToTheResults(); model.dismissed(.experiment) }) { target in
             ExperimentScreen(pieceID: target.pieceID).environment(model)
         }
         .fullScreenCover(item: Binding(get: { model.coversOverSearch ? nil : model.presentedPicture },
                                        set: { model.presentedPicture = $0 }),
-                         onDismiss: { model.dismissed(.picture) }) { target in
+                         onDismiss: { model.backToTheResults(); model.dismissed(.picture) }) { target in
             PictureViewer(startID: target.pictureID).environment(model)
         }
         .sheet(isPresented: $model.showSearch, onDismiss: { model.searchGone() }) {
@@ -98,7 +98,7 @@ struct RootView: View {
             settingsReturn = nil
             model.dismissed(.settings)
         }) {
-            SettingsView(returningTo: $settingsReturn) { settingsLink = $0 }.environment(model)
+            SettingsView(returningTo: $settingsReturn) { model.readerReturn = .settings; settingsLink = $0 }.environment(model)
         }
         // Back where the reader left the app (C-21): the tab, Home's place and open card; the gallery keeps its row.
         .onAppear {

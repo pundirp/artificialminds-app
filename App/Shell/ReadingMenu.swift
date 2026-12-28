@@ -131,7 +131,6 @@ struct ReadingBar: View {
     @State private var menu = false
     /// Top of page is offered: settled as the Menu opens.
     @State private var top = false
-    @State private var settings = false
     @State private var afterClose: (() -> Void)?
     @State private var searching = false
     @State private var contentsPlays = 0
@@ -170,21 +169,15 @@ struct ReadingBar: View {
             afterClose = nil
             next?()
         }) {
-            ReadingMenu(current: piece?.id, page: back == nil ? nil : url, searching: searching, overReader: back != nil, submit: { query in
+            ReadingMenu(current: piece?.id, page: back == nil ? nil : url, searching: searching, destination: { found, galleryLine, passage, words, submitted in
                 afterClose = {
-                    model.searchQuery = query
-                    model.searchSubmitted = true
-                    model.showSearch = true
-                }
-                menu = false
-            }, destination: { url, galleryLine, passage in
-                afterClose = {
-                    if passage { model.openResult(url, galleryLine: galleryLine) }
-                    else { model.open(url) }
+                    if back == nil { model.openFromTheMenu(found, galleryLine: galleryLine, passage: passage, words: words, submitted: submitted) }
+                    else if passage { model.openResult(found, galleryLine: galleryLine) }
+                    else if found != url { model.open(found) }        // the article that is open is there already
                 }
                 menu = false
             }, settings: {
-                afterClose = { if back == nil { model.showSettings = true } else { settings = true } }
+                afterClose = { if back == nil { model.showSettings = true } else { model.readerSettings = true } }
                 menu = false
             }, toTop: offersTop ? {
                 afterClose = { ReaderTop.scroll() }
@@ -193,7 +186,10 @@ struct ReadingBar: View {
             } : nil, contents: openContents.map { open in {
                 afterClose = open
                 menu = false
-            } }, select: { destination in
+            } }, stillPoint: back == nil && model.tab == .gallery ? {
+                afterClose = { model.showStillPointStory() }
+                menu = false
+            } : nil, select: { destination in
                 // The current tile and its map heading just close the menu. A chapter
                 // carries a fragment and still opens its own destination.
                 if back != nil && destination == url {
@@ -204,7 +200,6 @@ struct ReadingBar: View {
                 menu = false
             }).environment(model)
         }
-        .sheet(isPresented: $settings) { SettingsView().environment(model) }
     }
 
     private func icon(_ name: String, _ label: String, plays: Int = 0, _ action: @escaping () -> Void) -> some View {
@@ -230,20 +225,19 @@ private struct ReadingMenu: View {
     /// The address of the page under the Menu; none on the tabs.
     var page: URL?
     var searching: Bool
-    var overReader: Bool
-    var submit: (String) -> Void
-    var destination: (URL, String?, Bool) -> Void
+    /// A result: its address, a line of the gallery's introduction, whether it is a place in a page, and the search that found it.
+    var destination: (URL, String?, Bool, String, Bool) -> Void
     var settings: () -> Void
     /// On an article, an experiment or the Still Point collection, and there more than one screen down (the owner, 23 December 2026).
     var toTop: (() -> Void)?
     /// None where the open page has no contents, and on the tabs.
     var contents: (() -> Void)?
+    /// The gallery's introduction. Over the Gallery alone: Still Point has no other screen with this Menu.
+    var stillPoint: (() -> Void)?
     var select: (URL) -> Void
     @State private var query = ""
-    @State private var map = false
-    @State private var resultsVisible = false
     @State private var submitted = false
-    @State private var focus = false
+    @State private var map = false
     @State private var drag = DragGuard()
     @State private var width: CGFloat?
     /// After Load more, until the Menu closes.
@@ -251,84 +245,44 @@ private struct ReadingMenu: View {
     /// How often each row was tapped: its icon moves once for each.
     @State private var plays: [String: Int] = [:]
 
+    /// The field finds here what it finds in Search, at each letter. While it is empty the Menu's own rows stand under it.
     var body: some View {
-        if resultsVisible {
-            SearchContent(query: Binding(get: { query }, set: { value in
-                if query != value { submitted = false }
-                query = value
-            }), submitted: $submitted, readerDestination: destination)
-        } else {
-            menuBody
-        }
+        SearchContent(query: Binding(get: { query }, set: { value in
+            if query != value { submitted = false }
+            query = value
+        }), submitted: $submitted, readerDestination: { destination($0, $1, $2, query, submitted) },
+                      rest: AnyView(rows), label: Words.search, fieldID: "menu-field", ready: searching)
     }
 
-    private func runSearch() {
-        focus = false
-        let words = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !words.isEmpty else { return }
-        let term = String(words.prefix(SearchCap.characters))
-        // A reader may itself be presented over Search. Keep both that query
-        // and the current reading stack intact until a destination is chosen.
-        if overReader {
-            query = term
-            submitted = true
-            resultsVisible = true
-        } else {
-            submit(term)
-        }
-    }
-
-    private var menuBody: some View {
+    private var rows: some View {
         let shown = (model.index?.pieces ?? []).filter { $0.status.isShown }
         let pages = shown.filter { $0.kind == .essay || $0.kind == .gallery }
-        let filter = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        let about = "About Artificial Minds"
-        let showAbout = !filter.isEmpty && !onAbout && ReaderSearch.matches(about, query: filter)
-        return VStack(spacing: 0) {
-            SheetHeader(close: Words.close, escape: false) { dismiss() } lead: {
-                SearchField(text: $query, focused: $focus, label: Words.search, id: "menu-field", onSubmit: runSearch, onEscape: { dismiss() })
+        return ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                if map {
+                    // The way back from the site map to the articles.
+                    row("am-chevron-left", Words.articles, id: "menu-articles", first: true) { map = false }
+                        .padding(.bottom, SheetGrid.first)
+                    SiteMapList(drag: drag, select: select)
+                } else if let width {
+                    actions
+                    SheetHeading(text: Words.articles)
+                        .accessibilityAddTraits(.isHeader).accessibilityIdentifier("menu-heading")
+                    MenuCards(pages: pages, current: current, width: width, drag: drag, all: $all, select: select)
+                }
             }
-            ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
-                    if map || !filter.isEmpty {
-                        if filter.isEmpty {
-                            // The way back from the site map to the articles.
-                            row("am-chevron-left", Words.articles, id: "menu-articles", first: true) { map = false }
-                                .padding(.bottom, SheetGrid.first)
-                        }
-                        if filter.isEmpty { SiteMapList(drag: drag, select: select) }
-                        else { ArticleMap(query: filter, drag: drag, select: select) }
-                        if !filter.isEmpty && !showAbout && !shown.contains(where: { page in
-                            ReaderSearch.matches(page.title, query: filter) ||
-                            page.chapters.contains { ReaderSearch.matches($0.title, query: filter) }
-                        }) {
-                            row("am-search", Words.search, id: "menu-full-search", first: true, action: runSearch)
-                        }
-                    } else if let width {
-                        actions
-                        SheetHeading(text: Words.articles)
-                            .accessibilityAddTraits(.isHeader).accessibilityIdentifier("menu-heading")
-                        MenuCards(pages: pages, current: current, width: width, drag: drag, all: $all, select: select)
-                    }
-                    // Under what the typed words find.
-                    VStack(alignment: .leading, spacing: 0) {
-                        if !filter.isEmpty { row("am-site-map", "Full site map", id: "menu-map", action: openMap) }
-                        if showAbout { row("am-about", about, id: "menu-about", action: openAbout) }
-                    }.padding(.top, SheetGrid.between).padding(.bottom, SheetGrid.foot)      // Load more stands clear of the screen's foot
-                }.frame(maxWidth: .infinity, alignment: .leading).padding(.top, SheetGrid.first).watchesDrags(drag)
-            }.scrollDismissesKeyboard(.interactively)
-                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
-                .id("\(map) \(filter)")
-        }.onSheetGrid().background(Theme.paper).roomForKeyboard().buttonStyle(.plain)
-            .closesOnEscape { dismiss() }
-            .task {
-                guard searching else { return }
-                try? await Task.sleep(for: .milliseconds(350))        // as Search: once the sheet is up
-                focus = true
-            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.top, SheetGrid.first)
+            .padding(.bottom, SheetGrid.between + SheetGrid.foot)      // Load more stands clear of the screen's foot
+            .watchesDrags(drag)
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+        .id(map)
+        .buttonStyle(.plain)
     }
 
-    private func openMap() { focus = false; map = true; query = "" }
+    private func openMap() { SearchContent.keyboardGoes(); map = true }
     private func openAbout() { select(Self.about) }
     private static let about = SiteURL.root.appendingPathComponent("about/about.html")
     /// No row leads to the page it is on. The site map has none of these rows: it takes their place in the Menu.
@@ -341,6 +295,7 @@ private struct ReadingMenu: View {
             if let contents { row("am-contents", Words.contents, id: "menu-contents", first: toTop == nil, action: contents) }
             row("am-site-map", "Full site map", id: "menu-map", first: toTop == nil && contents == nil, action: openMap)
             if !onAbout { row("am-about", "About Artificial Minds", id: "menu-about", action: openAbout) }
+            if let stillPoint { row("am-gallery", "About Still Point", id: "menu-still-point", action: stillPoint) }
             row("am-settings", Words.settings, id: "menu-settings", action: settings)
             SheetRule()
         }
@@ -352,51 +307,5 @@ private struct ReadingMenu: View {
         }
         .buttonStyle(SheetPress())
         .accessibilityLabel(name).accessibilityIdentifier(id)
-    }
-}
-
-/// The titles and chapters that have the words typed in the Menu's field: each article's card, and its chapters under it.
-struct ArticleMap: View {
-    @Environment(AppModel.self) private var model
-    var query: String
-    /// The list's drags: a finger that scrolls it opens nothing.
-    var drag: DragGuard
-    var select: (URL) -> Void
-
-    private struct Found: Identifiable { var id: String, page: Piece, number: String, rows: [SiteOutline.Row], ruled: Set<String> }
-
-    private var found: [Found] {
-        guard let index = model.index else { return [] }
-        return index.pieces.filter { $0.status.isShown }.compactMap { page in
-            let rows = SiteOutline.rows(of: page, in: index).filter { $0.part == .chapters }
-            let all = ReaderSearch.matches(page.title, query: query)
-            let shown = all ? rows : rows.filter { ReaderSearch.matches($0.title, query: query) }
-            // No line over the first, nor over a row that belongs to the one over it: its chapter, or another of the same chapter.
-            var chapter: [String: String] = [:], last = ""
-            for r in rows { if !r.nested { last = r.id }; chapter[r.id] = last }
-            let ruled = zip(shown, shown.dropFirst()).filter { !$1.nested || chapter[$0.id] != chapter[$1.id] }.map(\.1.id)
-            return all || !shown.isEmpty ? Found(id: page.id, page: page, number: SiteOutline.number(of: page, in: index), rows: shown, ruled: Set(ruled)) : nil
-        }
-    }
-
-    var body: some View {
-        let found = self.found
-        VStack(alignment: .leading, spacing: 0) {
-            ForEach(found) { f in
-                Button { drag.tap { select(f.page.url) } } label: {
-                    ArticleCard(number: f.number, title: f.page.title, drawing: SiteCard.drawing(for: f.page), fallback: f.page.card?.url)
-                }
-                .padding(.top, f.id == found.first?.id ? 0 : SheetGrid.between)
-                .padding(.bottom, f.rows.isEmpty ? 0 : SheetGrid.first)
-                ForEach(f.rows) { row in
-                    Button { drag.tap { select(row.url) } } label: {
-                        SheetRow(mark: .numeral(row.number), words: row.title, rule: f.ruled.contains(row.id))
-                            .accessibilityElement(children: .ignore)
-                            .accessibilityLabel(Text(row.title)).accessibilityValue(Text(row.number))
-                    }
-                }
-            }
-        }
-        .buttonStyle(.plain)
     }
 }

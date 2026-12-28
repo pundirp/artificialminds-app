@@ -6,6 +6,7 @@ import AMCore
 struct SettingsView: View {
     enum Page: Hashable { case about, privacy, offline }
     private let returningTo: Binding<Page?>
+    /// Told just before one of its rows opens a page: Back from that page leads here again, to this row.
     private let leaving: (Page) -> Void
 
     init(returningTo page: Binding<Page?> = .constant(nil), leaving: @escaping (Page) -> Void = { _ in }) {
@@ -59,12 +60,12 @@ struct SettingsView: View {
 
                     SheetHeading(text: Words.appName, over: .section)
                     NavRow(title: "About Artificial Minds", drag: drag) {   // the mock's words
-                        if model.readerPath.isEmpty { model.readerReturn = .settings; leaving(.about) }
+                        leaving(.about)
                         model.open(URL(string: "https://artificial-minds.org/about/about.html")!); dismiss()
                     }
                     .id(Page.about)
                     NavRow(title: Words.privacyPolicy, drag: drag) {
-                        if model.readerPath.isEmpty { model.readerReturn = .settings; leaving(.privacy) }
+                        leaving(.privacy)
                         model.open(URL(string: "https://artificial-minds.org/privacy/privacy.html")!); dismiss()
                     }
                     .id(Page.privacy)

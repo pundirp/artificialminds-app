@@ -35,6 +35,11 @@ struct GalleryView: View {
         Introduction.bundled?.passage(for: text) != nil
     }
 
+    /// The first line of the introduction, which stands for all of it.
+    static var storyLine: String? { Introduction.bundled?.kicker }
+    /// The line "About Still Point" and what it opens.
+    private static let story = "about-still-point"
+
     @Environment(AppModel.self) private var model
     @State private var introductionOpen = false
     @State private var restored = false
@@ -182,8 +187,11 @@ struct GalleryView: View {
                                 guard let target = Introduction.bundled?.passage(for: line) else { return }
                                 gridOrigin = nil
                                 restored = true
+                                rest.move?.cancel()
+                                rest.place = nil
                                 model.gallerySearchLine = nil
-                                proxy.scrollTo(target, anchor: .top)
+                                // All of it from its own line on, which also closes it.
+                                if target == .kicker { proxy.scrollTo(Self.story, anchor: .top) } else { proxy.scrollTo(target, anchor: .top) }
                             }
                         } label: {
                             // Leading too when the largest sizes wrap it: a button centres its lines.
@@ -195,6 +203,7 @@ struct GalleryView: View {
                                 // the reader's size.
                                 .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                         }.font(Theme.serif(19)).padding(.top, 14)
+                        .id(Self.story)
                         .onChange(of: model.gallerySearchLine, initial: true) { _, line in
                             guard line != nil else { return }
                             guard Introduction.bundled?.passage(for: line) != nil else {

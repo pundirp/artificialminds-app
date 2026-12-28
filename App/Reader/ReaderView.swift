@@ -37,6 +37,13 @@ struct ReaderStack: View {
         .fullScreenCover(item: $model.readerPicture, onDismiss: { model.dismissed(.readerPicture) }) { t in
             PictureViewer(startID: t.pictureID).environment(model)
         }
+        // Settings over a page belongs to the stack and not to that page's bar: Back from About leads here again as About goes.
+        .sheet(isPresented: $model.readerSettings, onDismiss: {
+            model.readerSettingsRow = nil
+            model.dismissed(.readerSettings)
+        }) {
+            SettingsView(returningTo: $model.readerSettingsRow) { model.nextFromSettings = $0 }.environment(model)
+        }
     }
 }
 
@@ -827,7 +834,10 @@ struct ReaderView: View {
     private func back() {
         if bookOpen { dismissBook += 1; return }
         model.saveState()
-        if model.readerPath.count > 1 { model.readerPath.removeLast(); return }
+        if model.readerPath.count > 1 {
+            if let row = model.readerPath.removeLast().fromSettings { model.readerSettingsRow = row; model.readerSettings = true }
+            return
+        }
         let back = model.readerReturn
         model.readerReturn = .none
         // Search or Settings comes back once the reader's cover has gone, from the cover's onDismiss (RootView), not
