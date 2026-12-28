@@ -209,33 +209,35 @@ async function right(t, q, want) {
   const more = Object.keys(b).filter((k) => ![...Object.keys(want), 'elapsed', 'website'].includes(k)); if (more.length) bad.push(`it also carries ${more.join(', ')}`);
   await t.expect(!bad.length, `what the page sends is not what the reader wrote: ${bad.join('; ')}`, { key: `SENT ${bad.map((x) => x.split(' is ')[0]).join(' ')}` });
 }
-// Sent with a telephone; sent from India and not to be shown; refused in four ways; and the line dead. The mistakes that the page
+// Sent with a telephone and the box as it stands, not ticked; sent from India with the box ticked, so it may be shown; refused in four ways; and the line dead. The mistakes that the page
 // points out before anything leaves are walked, with the rule that nothing leaves then.
 test('site-form', { pages: ['about/about.html'], on: [COMPUTER, PHONE], weight: () => 40 }, async (t) => {
   let sent = await form(t, { status: 200, body: { ok: true }, wait: 700 });
   await fill(t, { phone: '2025550143' });
+  // The owner, 27 December 2026: a message may be shown only when its writer ticks the box.
+  const ticked = () => t.p.locator('#f-public').isChecked();
+  await t.expect(!await ticked(), 'the box for "may be published" is ticked at first');
   await t.p.locator('#f-send').click({ noWaitAfter: true });
   await t.expect(async () => await t.until(() => { const b = document.getElementById('f-send'); return b.disabled && b.textContent === 'Sending'; }, null, 1500), 'while the message is on its way the button does not say so');
   await t.expect(async () => await t.sees('#done', 5000) && /Thank you/.test(await t.words('#done')) && !await t.p.locator('#msg').isVisible(), 'a good message was sent and no thank-you takes the place of the form');
   await t.expect(sent.length === 1, `one message was written and ${sent.length} were sent`);
-  await right(t, sent[0], { email: GOOD.email, message: GOOD.message, phone: '+12025550143', country_code: '1', phone_national: '2025550143', public: true });
+  await right(t, sent[0], { email: GOOD.email, message: GOOD.message, phone: '+12025550143', country_code: '1', phone_national: '2025550143', public: false });
   const message = 'Second message.\nIt has two lines, "quotes", an ampersand & and a letter: \u00e9.' + ' And it is a long one.'.repeat(60);
   sent = await form(t, { status: 200, body: { ok: true } });
   await fill(t, { email: 'someone.else+tag@example.org', message: '' });
   await t.p.locator('#f-message').fill(message);
   await t.p.locator('#f-country').selectOption({ label: await t.p.locator('#f-country option[data-cc=IN]').innerText() });
   await t.type('#f-phone', '98765 43210');
-  const tick = t.p.locator('#f-public');
-  await t.expect(await tick.isChecked(), 'the tick for "may be shown" is not there at first');
+  await t.expect(!await ticked(), 'the box for "may be published" is ticked at first');
   // The words beside the tick are pressed: they belong to it, and the box itself may be a drawn one.
   const box = await t.p.evaluate(() => { const i = document.getElementById('f-public'), l = i.closest('label') || document.querySelector('label[for=f-public]'); (l || i).setAttribute('data-site-tick', ''); return !!l; });
   await t.expect(box, 'no words belong to the tick');
   await t.press(t.p.locator('[data-site-tick]'));
-  await t.expect(async () => !await tick.isChecked(), 'the tick was pressed and stays');
+  await t.expect(async () => await ticked(), 'the words beside the box were pressed and it is not ticked');
   const wait = Math.max(0, 5200 - (Date.now() - t.loaded)); await t.pause(wait);
   await t.press('#f-send');
   await t.expect(() => t.sees('#done', 5000), 'a good message was sent and no thank-you shows');
-  await right(t, sent[0], { email: 'someone.else+tag@example.org', message, phone: '+919876543210', country_code: '91', phone_national: '98765 43210', public: false });
+  await right(t, sent[0], { email: 'someone.else+tag@example.org', message, phone: '+919876543210', country_code: '91', phone_national: '98765 43210', public: true });
   t.excuse(/status of (?:4|5)\d\d|Cross-Origin Request Blocked/);
   const says = [{ status: 429, body: { ok: false, error: 'Too many messages from here. Please try again in an hour.' }, at: '#e-form' }, { status: 400, body: { ok: false, field: 'email', error: 'That address cannot get mail.' }, at: '#e-email' },
     { status: 400, body: { ok: false, field: 'phone', error: 'That number is not right for this country.' }, at: '#e-phone' }, { status: 502, body: { ok: false }, at: '#e-form', words: 'The message could not be sent. Please try again.' }];
