@@ -158,7 +158,7 @@ enum SharePanel {
     var up = false
     var closing = false
     var copied = false
-    @ObservationIgnored var copies = 0
+    var copies = 0
 }
 
 private struct SharePanelView: View {
@@ -206,11 +206,11 @@ private struct SharePanelView: View {
                     .accessibilityIdentifier("share-card")
                     .padding(.vertical, SheetGrid.first)
                 ForEach(ShareChoice.allCases, id: \.rawValue) { choice in
-                    ShareRow(title: choice.title, icon: choice.icon, rule: choice != .copyLink,
+                    ShareRow(title: choice.title, mark: choice == .copyLink ? .copyLink(copies: state.copies) : .icon(choice.icon), rule: choice != .copyLink,
                              status: choice == .copyLink && state.copied ? Words.linkCopied : nil) { _ in run(choice) }
                         .accessibilityIdentifier("share-" + choice.rawValue)
                 }
-                ShareRow(title: Words.moreOptions, icon: "am-more-options", rule: true) { row in
+                ShareRow(title: Words.moreOptions, mark: .icon("am-more-options"), rule: true) { row in
                     ShareSheet.present(page.target, anchor: row)
                 }
                 .accessibilityIdentifier("share-more")
@@ -268,7 +268,7 @@ private struct SharePanelView: View {
         #endif
     }
 
-    /// The panel stays, and says at the row's right end for four seconds that the link is copied.
+    /// The panel stays, and says at the row's right end for four seconds that the link is copied. The row's icon moves (CopyLinkInk).
     private func copy(_ link: URL) {
         #if !AM_ISOLATED_REGRESSION
         UIPasteboard.general.setItems([[UTType.url.identifier: link, UTType.utf8PlainText.identifier: link.absoluteString]])
@@ -287,7 +287,7 @@ private struct SharePanelView: View {
 /// accessibility sizes under the button's words, which have the width to themselves.
 private struct ShareRow: View {
     var title: String
-    var icon: String
+    var mark: SheetMark
     var rule: Bool
     var status: String?
     var action: (CGRect) -> Void
@@ -298,7 +298,7 @@ private struct ShareRow: View {
         let large = size.isAccessibilitySize
         let layout = large ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0)) : AnyLayout(HStackLayout(spacing: SheetGrid.gap))
         layout {
-            Button { action(frame) } label: { SheetRow(mark: .icon(icon), words: title, rule: rule) }
+            Button { action(frame) } label: { SheetRow(mark: mark, words: title, rule: rule) }
                 .buttonStyle(SheetPress())
             if let status {
                 SheetLabel(text: status).accessibilityIdentifier("share-status")

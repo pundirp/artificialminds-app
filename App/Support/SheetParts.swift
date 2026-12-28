@@ -496,6 +496,8 @@ enum SheetMark {
     /// A numeral or a letter; empty where the row has none.
     case numeral(String)
     case icon(String, plays: Int = 0, turned: Double = 0)
+    /// Copy link's, which moves once the link has been copied.
+    case copyLink(copies: Int)
 }
 
 /// A row: its mark, its words with a grey line or more under them, and something at the right margin. One line is 48 high.
@@ -506,6 +508,8 @@ struct SheetRow<Under: View, Trailing: View>: View {
     var words: String
     /// A hair line stands over every row but the first of its group and one that belongs to the row over it.
     var rule = true
+    /// It stands one step in: its number under the first letter of the words over it. At the accessibility sizes it has the screen's width.
+    var stepped = false
     @ViewBuilder var under: Under
     @ViewBuilder var trailing: Trailing
 
@@ -517,12 +521,14 @@ struct SheetRow<Under: View, Trailing: View>: View {
             case .numeral(let n):
                 if !large {      // at the accessibility sizes it stands in the line, so that the words have the screen's width
                     Text(n).monospacedDigit().lineLimit(1).fixedSize().sheetType(.small)
-                        .frame(width: SheetGrid.mark, height: line)
+                        .frame(width: SheetGrid.mark, height: line, alignment: stepped ? .leading : .center)
                 }
             case .icon(let name, let plays, let turned):
                 MovingInk(name, size: 24, plays: plays).rotationEffect(.degrees(turned)).foregroundStyle(Theme.ink)
                     .frame(width: SheetGrid.mark, height: line)
                     .accessibilityHidden(true)
+            case .copyLink(let copies):
+                CopyLinkInk(copies: copies).frame(width: SheetGrid.mark, height: line)
             }
             VStack(alignment: .leading, spacing: 0) {
                 name(inline: large)
@@ -532,6 +538,7 @@ struct SheetRow<Under: View, Trailing: View>: View {
             trailing.frame(minHeight: line)
         }
         .padding(.vertical, 12)
+        .padding(.leading, stepped && !large ? SheetGrid.mark + SheetGrid.gap : 0)
         .overlay(alignment: .top) { if rule { SheetRule() } }
         .contentShape(Rectangle())
     }
@@ -546,8 +553,8 @@ struct SheetRow<Under: View, Trailing: View>: View {
 }
 
 extension SheetRow where Under == EmptyView {
-    init(mark: SheetMark = .none, words: String, rule: Bool = true, @ViewBuilder trailing: () -> Trailing) {
-        self.init(mark: mark, words: words, rule: rule, under: { EmptyView() }, trailing: trailing)
+    init(mark: SheetMark = .none, words: String, rule: Bool = true, stepped: Bool = false, @ViewBuilder trailing: () -> Trailing) {
+        self.init(mark: mark, words: words, rule: rule, stepped: stepped, under: { EmptyView() }, trailing: trailing)
     }
 }
 
