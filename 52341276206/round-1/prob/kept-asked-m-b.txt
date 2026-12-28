@@ -1,0 +1,5 @@
+200 moved /app.json
+200 moved /search-index.json
+200 moved /img/home/28-law-cookie-cutter-700.webp
+200 moved /img/home/29-attention-angler-700.webp
+200 moved /did-ai-write-this/a-very-likely-story.html
