@@ -42,7 +42,7 @@ Artificial Minds is an interactive literary publication about humans and artific
 
 ESSAYS AND STORIES
 
-Solve a murder mystery and discover how chatbots work. Find out why a toddler needs so few words to learn a language and a chatbot needs trillions. Follow a loaf of bread through a bakery to understand how an artificial mind can tell a perfectly convincing lie.
+Solve a murder mystery and discover how chatbots work. Find out why a toddler needs so few words to learn a language and a chatbot needs trillions. Follow a late order of flour to a bakery to understand how an artificial mind can tell a perfectly convincing lie.
 
 Along the way, wander into philosophy, neuroscience, literature and the law. Much of what is interesting about artificial intelligence lies outside the computer science department.
 
@@ -72,7 +72,7 @@ We like our essays playful and our facts painstakingly checked.
 
 In the course of writing them, we have installed and run AI models, fine-tuned them, conducted experiments and examined their actual responses. We follow claims back to their original sources, check every quotation three times and credit the people whose work we draw upon. Where experts disagree, we explore why. Where an answer remains elusive, we say so.
 
-Every illustration, from the smallest drawing in the margins to the works in Still Point Gallery, was created expressly for Artificial Minds.
+Most illustrations, from the smallest drawing in the margins to the works in Still Point Gallery, were created expressly for Artificial Minds.
 
 YOUR PRIVACY
 
