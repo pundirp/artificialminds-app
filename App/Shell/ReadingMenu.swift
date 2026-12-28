@@ -72,6 +72,7 @@ private struct InkPress: ViewModifier {
         @ObservationIgnored private var came: CFTimeInterval = 0
 
         func finger(_ down: Bool) {
+            guard TestSwitch.force("STRIP") else { return }        // the planted fault: a press shows nothing
             if InkPlay.still { rest(); pale = down; return }
             let from = amount, held = (CACurrentMediaTime() - came) * 1000
             if down {
