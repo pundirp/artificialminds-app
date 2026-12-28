@@ -10,7 +10,7 @@
 | 1. The file that lets the app follow the website | Done. The tool is written, and the rehearsal of launch day held in all cases but one. The one is an essay that is taken off while a reader has it open. The tool now works around it, and I saw that this holds. |
 | 3. The reviewer who wants to say no | Done, with nine points below. None of them has to hold this build. |
 | 4. The app in other lives of a phone | Done, but for bold text on an iPhone. Contrast, motion, dark mode, the largest text, a full disk, four languages and bold text on iPad mini are right. |
-| 5. The website on a phone | Half done. Six essays, the menu and the folded appendix look right. The search box is still to come. |
+| 5. The website on a phone | Nearly done. Ten of eleven essays, the menu and the folded appendix hold. Four small places do not fit, such as a line of Figure 3 that is cut in "A Likely Story". The search box and one essay are still to come. |
 
 **What the next agent has to do first, if I stop here:** walk build 65 when it stands, and begin with the two faults of job 7.
 
@@ -389,10 +389,14 @@ I walked every kind of screen on iPhone 17 Pro and iPad mini with the build `203
 
 ## Job 5. The website on a phone
 
-I opened the copy of the site at `9a416fab` in Safari on simulators.
+I opened the copy of the site at `9a416fab`, and later at `22c1ba9b`, in Safari on simulators.
 
-- **Essays from top to end, iPhone 17 Pro.** Six are done: "Who Learns Faster, a Toddler or a Chatbot?", "A Likely Story", "Who Killed Aldous Finch?", "How Attention Works in a Transformer", "Your Order Is on the Truck" and "Folding a Protein, Folding a Shirt". No page is wider than the screen, no picture is missing, and each ends with "Continue reading".
-- **One line leaves its box.** In "How Attention Works in a Transformer", Figure 7, the words "The Q of every later token is compared with them." run over the right edge of [the dashed box](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/figure-7-safari.jpg) and touch the arrow. The part works, and it can wait.
+I looked for pages that are wider than the screen, for missing pictures and for words that do not fit. Ten of the eleven essays are done from top to end, and each ends with "Continue reading". No page is wider than the screen. "Same Camera, New Lens" is still to come. Four small places do not fit. All of them can wait.
+
+- **A line of Figure 3 is cut.** In "A Likely Story" the line under the bars ends at the edge of the box: "The upright line on each bar is the chance the word had before the k". The last word, "key", is gone. It happens on [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/safari-cuts.jpg) and on [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361558382/round-1/prob/059-w3-020.jpg).
+- **A heading loses its last letter.** In section 2.4 of the same essay the table says "Watermar" where it should say "Watermark", on [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52407669527/round-1/sea/067-w3-052.jpg) and on [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361558382/round-1/prob/061-w3-022.jpg). My first look at this essay missed both places.
+- **A title breaks inside a word.** In "The AI-Future Canon" on iPhone SE, the seventh nonfiction book reads [“The Unaccountabil” and “ity Machine”](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52407669527/round-1/seb/029-w7-027.jpg), with no hyphen.
+- **One line leaves its box.** In "How Attention Works in a Transformer", Figure 7, the words "The Q of every later token is compared with them." run over the right edge of [the dashed box](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/figure-7-safari.jpg) and touch the arrow. The part works.
 - **The folded appendix.** On iPhone SE and iPhone 17 Pro each part opens under its row, and [its name stands at the top](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361558382/round-1/sea/029-a10-d3.jpg) with a red cross while it is read. A tap on the cross [closes it](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361558382/round-1/sea/031-a10-x3.jpg) and leaves the reader at the row.
 - **The site menu.** It opens and shows [the articles](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361558382/round-1/proa/012-ws-menu.jpg).
 
