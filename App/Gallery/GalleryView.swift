@@ -406,7 +406,14 @@ struct TodayBlock: View {
             }
         } label: {
             VStack(alignment: .leading, spacing: 0) {
-                GalleryPicture(picture: picture, large: true, tileState: AppModel.uiTesting ? $state : nil)
+                ZStack {
+                    picture.waitingColour
+                    if UIDevice.current.userInterfaceIdiom == .pad {
+                        StoredImage(url: URL(string: "https://artificial-minds.org/stillpoint/_img/not-there.webp"), tint: picture.waitingColour, alt: "", tileState: $state)
+                    } else {
+                        GalleryPicture(picture: picture, large: true, tileState: $state).opacity(0)
+                    }
+                }
                     .frame(width: picWidth, height: picWidth / aspect)
                     .opacity(PictureFlight.shared.away == PictureFlight.today ? 0 : 1)
                     .background { ThumbnailPlace(key: PictureFlight.today) }
