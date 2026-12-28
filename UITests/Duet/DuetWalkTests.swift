@@ -330,6 +330,23 @@ final class DuetWalkTests: XCTestCase {
             let there = q.exists && q.isHittable
             if !there, q.exists, Double(q.frame.midY) > high * 3 { return String(format: "ANOTHER PAGE gap %.2f, rest y %.0f, away %.0f, event %@ in %.2f s", num(s, "gap", 0.1), rest.midY, away.midY, done, took) }
             return String(format: "%@ gap %.2f, rest y %.0f, away %.0f, now %.0f, event %@ in %.2f s", there ? "DEAD TAP" : "opened", num(s, "gap", 0.1), rest.midY, away.midY, q.exists ? q.frame.midY : 0, done, took)
+        case "fingers": // fingers on things, each with the second it comes down and the second it lifts, while the device turns or a picture is taken
+            guard let hand = NSClassFromString("AMDuetFinger") as? NSObject.Type else { return "no finger" }
+            var all: [[[Double]]] = [], said: [String] = [], last = 0.0
+            for q in s["fingers"] as? [[String: Any]] ?? [] {
+                guard let (e, what) = find(q) else { return "NOT FOUND \(spec(q))" }
+                let f = e.frame, w = pane == nil ? app.frame : .zero, x = Double(f.midX - w.minX) + num(q, "ox", 0), y = Double(f.midY - w.minY) + num(q, "oy", 0)
+                let down = num(q, "down", 0), up = num(q, "up", 0.06), dx = num(q, "dx", 0), dy = num(q, "dy", 0), slow = num(q, "slide", 0.3)
+                var path = [[down, x, y]]
+                if dx != 0 || dy != 0 { path.append([max(down + 0.01, up - slow), x, y]); for i in 1...10 { let k = Double(i) / 10; path.append([up - slow + slow * k, x + dx * k, y + dy * k]) } } else { path.append([up, x, y]) }
+                all.append(path); said.append(what); last = max(last, up)
+            }
+            let t0 = Date(), answer = hand.perform(NSSelectorFromString("fingers:"), with: all as NSArray)
+            func until(_ t: Double) { let left = t - Date().timeIntervalSince(t0); if left > 0 { RunLoop.current.run(until: Date().addingTimeInterval(left)) } }
+            if s["mid"] != nil { until(num(s, "mid", 1)); shot(name + "-mid") }
+            if let to = s["turn"] as? String { until(num(s, "at", 1)); XCUIDevice.shared.orientation = to == "left" ? .landscapeLeft : .portrait; if s["mid"] != nil { until(num(s, "at", 1) + 0.9); shot(name + "-mid2") } }
+            until(last + 0.3)
+            return "\((answer?.takeUnretainedValue() as? String) ?? "nothing"), \(all.count) fingers on \(said.joined(separator: " and "))"
         case "probe":      // where XCTest says the thing is, again and again after a swipe past the page's end
             let q = app.webViews.buttons.matching(NSPredicate(format: "label ==[c] %@", s["label"] as? String ?? "Load more")).firstMatch
             drag(0.5, num(s, "y1", 0.62), 0.5, num(s, "y2", 0.4), num(s, "seconds", 0.12), 0)
