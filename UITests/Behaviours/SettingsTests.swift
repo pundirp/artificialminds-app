@@ -116,7 +116,8 @@ final class SettingsTests: FingerCase {
     }
 
     /// Back from a page that was opened in Settings returns to Settings at its row: at the largest text, and by way of an experiment
-    /// opened over the page. A new visit to Settings starts at its top.
+    /// opened over the page. A new visit to Settings starts at its top. So it is
+    /// over other tabs and over a result of a search.
     func testBackFromAPageReturnsToItsRow() {
         for (text, name) in [("AccessibilityXXXL", "Privacy policy"), ("L", "About Artificial Minds")] {
             launch(textSize: text)
@@ -139,6 +140,7 @@ final class SettingsTests: FingerCase {
             openSettings()
             XCTAssertTrue(isInReach(any("settings-reading")), "a new visit to Settings starts at its top")
         }
+        overTheOtherTabsAndAResult()
     }
 
     private enum Way { case arrow, swipe, escape }
@@ -166,44 +168,53 @@ final class SettingsTests: FingerCase {
         until("\(name) is whole in sight in Settings over \(place)", line: line) { isInReach(row) && row.frame.maxY <= window.maxY + 1 }
     }
 
-    /// Back from a page that was opened in Settings returns to Settings at its row wherever Settings was opened: over a tab, over an article and
-    /// over a result of a search, by the arrow, by a swipe and on an iPad by Escape, one step at a time. Close then leads to what was under Settings.
-    func testBackLeadsToSettingsWhereverTheyWereOpened() throws {
+    /// Settings over a page: over an article and over About itself. Back from About and from the privacy policy returns to Settings at its row, by the
+    /// arrow, by a swipe and on an iPad by Escape, one step at a time, and Close then leads to the page that was under Settings.
+    func testBackLeadsToSettingsOverAPageToo() throws {
         if isPad { try needsTheTestKeyboard() }
-        let about = "About Artificial Minds", privacy = "Privacy policy"
         launch()
-        for (tabName, way) in [("Latest", Way.arrow), ("Experiments", .swipe)] {
-            goTo(tabName)
-            throughSettings(about, back: way, from: tabName)
-            XCTAssertFalse(app.readerLogo.exists, "no page is left over \(tabName)")
-            XCTAssertTrue(tab(tabName).isSelected, "\(tabName) stands under Settings")
-        }
-
-        // Over an article: each step back is one, also when a page was opened from the one that Settings opened.
         openEssay(.law)
-        for (name, way) in [(about, Way.arrow), (privacy, isPad ? .escape : .swipe)] {
+        for (name, way) in [(Self.about, Way.arrow), (Self.privacy, isPad ? .escape : .swipe)] {
             throughSettings(name, back: way, from: "the Law")
             XCTAssertTrue(isPage(.law), "the Law stands under Settings")
         }
-        bring(buttons(about).firstMatch, about, in: openSettings())
-        tap(buttons(about).firstMatch, about)
-        articleShown(about)
+        bring(buttons(Self.about).firstMatch, Self.about, in: openSettings())
+        tap(buttons(Self.about).firstMatch, Self.about)
+        articleShown(Self.about)
         openFromTheMenu(.toddler)
         tap(app.buttons["reader-back"].firstMatch, "the arrow in the article opened over About")
-        until("About is back, with no Settings over it") { !isPage(.toddler) && isInReach(app.readerLogo) && !any("settings-title").exists }
-        sleep(1)
-        oneStepBack(.arrow, to: about, from: "the Law")
+        func aboutIsInFront(_ when: String, line: UInt = #line) {
+            until("About is in front \(when), with no Settings over it", line: line) { isInReach(app.readerLogo) && pageHas("illustrated and") && !any("settings-title").exists }
+        }
+        aboutIsInFront("one step back from the article")
+        for (name, way) in [(Self.about, Way.swipe), (Self.privacy, .arrow)] {
+            throughSettings(name, back: way, from: "About itself")
+            aboutIsInFront("under Settings")
+        }
+        oneStepBack(.arrow, to: Self.about, from: "the Law")
         closeSettings()
         XCTAssertTrue(isPage(.law), "the Law stands under Settings")
         goBack()
         goes(app.readerLogo, "the Law, one step back")
         XCTAssertFalse(any("settings-title").exists, "and no Settings come with it")
+    }
 
-        // Over a result of a search.
+    private static let about = "About Artificial Minds", privacy = "Privacy policy"
+
+    /// The same from Settings over two other tabs, and over a result of a search, which then leads back to the results.
+    private func overTheOtherTabsAndAResult() {
+        launch()
+        for (tabName, way) in [("Latest", Way.arrow), ("Experiments", .swipe)] {
+            goTo(tabName)
+            throughSettings(Self.about, back: way, from: tabName)
+            XCTAssertFalse(app.readerLogo.exists, "no page is left over \(tabName)")
+            XCTAssertTrue(tab(tabName).isSelected, "\(tabName) stands under Settings")
+        }
         let field = searchInFull(for: "watermark")
         tap(found("search-row"), "the first result")
         articleShown("the article of the result")
-        throughSettings(privacy, back: .arrow, from: "a result")
+        throughSettings(Self.privacy, back: .arrow, from: "a result")
+        throughSettings(Self.about, back: .swipe, from: "a result")
         goBack()
         until("the results are back") { isInReach(field) && found("search-row").exists }
     }
