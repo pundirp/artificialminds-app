@@ -83,7 +83,33 @@ final class OpeningTests: FingerCase {
         XCTAssertEqual(left.began, 1, "it does not begin again on the way back")
         XCTAssertFalse(left.stands, "nothing of it stands over Home then")
 
+        eachLetterGivesUnderItsDot()
+
         if isPad { onItsSideItCoversTheTabsToo() }
+    }
+
+    /// Ten times as slow, on film. Where the top of an i stands at rest the paper shows for a moment as its dot lands on it, first on the
+    /// first i, then on the last and then on the middle one. The l beside them never moves: it says in which pictures the name stands in
+    /// the middle. The numbers are places in the drawing of the name, 2203 by 276.
+    private func eachLetterGivesUnderItsDot() {
+        launch(.fresh, Self.slowly)
+        let name = told().name, k = name.width / 2203
+        XCTAssertGreaterThan(name.width, 100, "the app tells where its name stands")
+        func ink(_ middle: Double, _ shot: UIImage) -> Double {
+            share(of: CGRect(x: name.minX + (middle - 14) * k, y: name.minY + 114 * k, width: 28 * k, height: 16 * k), in: shot) { max($0, $1, $2) < 110 }
+        }
+        func l(_ shot: UIImage) -> Bool { ink(1226, shot) > 0.8 }
+        until("the letters show", within: 30) { l(XCUIScreen.main.screenshot().image) }
+        let film = watching { sleep(9) }.drop { !l($0) }.prefix { l($0) }
+        let i = [547, 981, 1664.0].map { x in film.map { ink(x, $0) } }
+        say("the i's in \(film.count) pictures: \(i.map { $0.map { String(format: "%.1f", $0) }.joined(separator: " ") })")
+        XCTAssertGreaterThan(film.count, 12, "the landings are on film")
+        let gave = i.map { $0.firstIndex { $0 < 0.3 } ?? -1 }
+        for (n, each) in i.enumerated() {
+            XCTAssertGreaterThan(gave[n], 0, "i number \(n + 1) stands whole first and then gives way")
+            XCTAssertGreaterThan(each.last ?? 0, 0.8, "i number \(n + 1) stands whole again at the end")
+        }
+        XCTAssertTrue(gave[0] <= gave[2] && gave[2] <= gave[1], "they give way in the order in which the dots land, and not at \(gave)")
     }
 
     /// On its side an iPad has the system's column of tabs beside Home. The opening is white over it as well, its drop and its name keep

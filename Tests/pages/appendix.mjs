@@ -10,6 +10,8 @@
 //             the appendix from the middle of the essay moves no place and finishes nothing, also once the part is closed,
 //             by the word "Appendix" too, and with turns in the middle of a swipe. Who reads on to the end finishes the essay
 //   Escape    closes the part first, and goes back only when none is open
+//   the end   one red square stands after the essay's last word. Three dots become it, it gives once as they meet and stands still at
+//             1.9 seconds, with its foot on the line. The essay on Aldous Finch, which has no appendix, ends so too
 //   node Tests/pages/appendix.mjs [page id ...]       exits 1 when it finds a fault
 import os from 'node:os';
 import path from 'node:path';
@@ -17,6 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { launch, open, setText, site } from './lib/harness.mjs';
 
 const SIZES = [{ name: 'iPhone SE', width: 375, height: 667, top: 64, bottom: 16, clock: 20, scale: 1 }, { name: 'iPad', width: 1024, height: 1290, top: 86, bottom: 36, clock: 42, scale: 1 }];
+const MARK = /<p[^>]* class="[^"]*am-last/;
 const root = path.resolve(fileURLToPath(new URL('../..', import.meta.url))), only = process.argv.slice(2);
 
 // Runs in the page once: what the steps below ask of it.
@@ -42,6 +45,38 @@ const HELP = () => {
   const said = () => { const all = window.__am.filter((m) => m.type === 'place').map((m) => [m.inBack, m.atEnd]); window.__am.length = 0; return all; };
   window.T = { wait, frames, parts, top, finger, place, rest, blockAt, clear, state, glide, said };
 };
+
+// The end mark at moments of its own time: the script's clock is stopped and set by hand. One tap, and then the boxes of the square's three
+// parts and of the whole square, in shares of the square at rest, from its middle and its foot.
+const END = async (moments) => {
+  const marks = document.querySelectorAll('.am-ink-end'), b = marks[0], p = b && b.closest('p');
+  if (!b) return { marks: 0 };
+  const real = [performance.now, requestAnimationFrame, cancelAnimationFrame];
+  let now = 0, id = 0, waits = new Map();
+  performance.now = () => now; window.requestAnimationFrame = (f) => { waits.set(++id, f); return id; }; window.cancelAnimationFrame = (i) => waits.delete(i);
+  b.scrollIntoView({ block: 'center', behavior: 'instant' });
+  await new Promise((f) => setTimeout(f, 150));
+  const paper = getComputedStyle(p, '::after').content, home = b.getBoundingClientRect();
+  const seen = () => [...b.querySelectorAll('rect')].filter((r) => r.style.opacity !== '0').map((r) => { const q = r.getBoundingClientRect(); return { x: (q.left + q.width / 2 - home.left) / home.width, foot: (q.bottom - home.top) / home.height, wide: q.width / home.width, high: q.height / home.height }; });
+  b.click();
+  const at = moments.map((t) => { now = t; const all = [...waits.values()]; waits.clear(); all.forEach((f) => f(t)); return seen(); });
+  const waiting = waits.size;
+  performance.now = real[0]; window.requestAnimationFrame = real[1]; window.cancelAnimationFrame = real[2];
+  return { marks: marks.length, paper, at, waiting };
+};
+async function ending(page, fault) {
+  // The page was opened with Reduce Motion, where the square stands alone. It hears of the change at once.
+  const still = await page.evaluate(() => { const b = document.querySelector('.am-ink-end'), p = document.querySelector('p.am-last'); return [!!b && b.getClientRects().length, getComputedStyle(p, '::after').content !== 'none']; });
+  if (still[0] || !still[1]) fault(`with Reduce Motion the end mark is not the square alone: ${still}`);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const r = await page.evaluate(END, [0, 1100, 1696, 1796, 1900]);
+  if (r.marks !== 1 || r.paper !== 'none') return fault(`the essay ends in ${r.marks} moving marks, and beside them ${r.paper}`);
+  const [, three, low, tall, rest] = r.at, near = (a, b) => Math.abs(a - b) < .02, is = (all, wide, high) => all.length === 1 && near(all[0].x, .5) && near(all[0].foot, 1) && near(all[0].wide, wide) && near(all[0].high, high);
+  if (three.length !== 3 || !(three[1].x - three[0].x > .8 && three[2].x - three[1].x > .8)) fault(`at 1.1 seconds the end mark has no three dots: ${JSON.stringify(three)}`);
+  if (!is(low, 1.21, .79)) fault(`as the dots meet the square does not give: ${JSON.stringify(low)}, and not 1.21 wide and .79 high on its foot`);
+  if (!is(tall, .925, 1.075)) fault(`the square does not spring back: ${JSON.stringify(tall)}, and not .925 wide and 1.075 high on its foot`);
+  if (!is(rest, 1, 1) || r.waiting) fault(`at 1.9 seconds the square is not at rest: ${JSON.stringify(rest)}, ${r.waiting} more to come`);
+}
 
 async function essay(browser, s, target, size, fault) {
   const o = await open(browser, s, target, size, 1), page = o.page, line = size.top + 16;
@@ -298,6 +333,7 @@ async function essay(browser, s, target, size, fault) {
     return { note: window.__am.some((m) => m.type === 'note'), open: T.parts().filter((p) => p.open).length, moved: scrollY - y };
   });
   says(!note || (note.note && !note.open && !note.moved), `a source's number: ${JSON.stringify(note)}`);
+  if (MARK.test(s.read(target))) await ending(page, fault);
   for (const w of o.notes) fault(w);
   await o.close();
   return n;
@@ -306,18 +342,24 @@ async function essay(browser, s, target, size, fault) {
 try {
   const started = Date.now(), s = site(root), faults = [];
   const pages = s.pages.filter((p) => p.piece && p.piece.kind === 'essay' && /data-apx2-part=/.test(s.read(p)) && (!only.length || only.includes(p.id)));
-  if (only.length && pages.length !== only.length) throw new Error('a page was named that has no appendix, or is not in the bundle');
+  const marked = s.pages.filter((p) => MARK.test(s.read(p)) && (!only.length || only.includes(p.id)));
+  if (!only.every((id) => pages.concat(marked).some((p) => p.id === id))) throw new Error('a page was named that has neither an appendix nor an end mark, or is not in the bundle');
   const jobs = pages.flatMap((p) => SIZES.map((size) => [p, size])), browser = await launch();
+  if (!only.length && marked.length < 9) faults.push(`FAULT appendix: ${marked.length} essays have an end mark, and nine had one`);
+  for (const p of marked) if (!pages.includes(p)) jobs.push([p, SIZES[0]]);
   let parts = 0;
   await Promise.all(Array.from({ length: Math.max(2, Math.min(4, os.availableParallelism())) }, async () => {
     for (let job; (job = jobs.shift());) {
       const [p, size] = job, fault = (words) => faults.push(`FAULT appendix ${p.id}, ${size.width} wide: ${words}`);
-      try { const n = await essay(browser, s, p, size, fault); parts += n; } catch (e) { fault('it could not be tried: ' + String(e.message).split('\n')[0].slice(0, 300)); }
+      try {
+        if (pages.includes(p)) { const n = await essay(browser, s, p, size, fault); parts += n; }
+        else { const o = await open(browser, s, p, size, 1); await ending(o.page, fault); o.notes.forEach(fault); await o.close(); }
+      } catch (e) { fault('it could not be tried: ' + String(e.message).split('\n')[0].slice(0, 300)); }
     }
   }));
   await browser.close();
   faults.forEach((f) => console.log(f));
-  console.log(`${faults.length ? 'FAIL' : 'PASS'} appendix: ${pages.length} essays, ${SIZES.length} windows, ${parts} parts opened, ${faults.length} fault(s), ${Math.round((Date.now() - started) / 1000)} s`);
+  console.log(`${faults.length ? 'FAIL' : 'PASS'} appendix: ${pages.length} essays, ${SIZES.length} windows, ${parts} parts opened, ${faults.length} fault(s), ${marked.length} end marks, ${Math.round((Date.now() - started) / 1000)} s`);
   process.exitCode = faults.length ? 1 : 0;
 } catch (e) {
   // The check itself could not run. That is a failure, never a skip.

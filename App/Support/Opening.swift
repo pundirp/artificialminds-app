@@ -160,7 +160,16 @@ private struct OpeningPicture: View {
                 Theme.paper.frame(width: logo.width + 4, height: logo.height + 3)
                     .offset(x: logo.minX - 2, y: logo.minY - 1.5).opacity(clear < 1 ? 0 : 1)
                 ZStack {
-                    LogoInk.Letters().opacity(LogoOpening.letters(at: ms))
+                    ZStack {
+                        LogoInk.Letters()
+                        // Each i gives way under its dot, with its foot on the line.
+                        ForEach(LogoOpening.dots.indices, id: \.self) { i in
+                            let give = LogoOpening.give(i, at: ms)
+                            LogoInk.Stem(i: i).scaleEffect(x: give.wide, y: give.tall,
+                                                           anchor: UnitPoint(x: LogoOpening.dots[i] / 2203, y: LogoOpening.foot / 276))
+                        }
+                    }
+                    .opacity(LogoOpening.letters(at: ms))
                     OpeningDrops(ms: ms)
                 }
                 .foregroundStyle(Theme.ink)

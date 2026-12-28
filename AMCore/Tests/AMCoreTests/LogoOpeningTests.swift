@@ -2,7 +2,7 @@ import Foundation
 import XCTest
 @testable import AMCore
 
-/// The app's opening against Astra's own opening.js (vectors from Tests/tools/opening-vectors.mjs), and its way to Home's bar.
+/// The app's opening against Astra's own 03-opening.js (vectors from Tests/tools/opening-vectors.mjs), and its way to Home's bar.
 final class LogoOpeningTests: XCTestCase {
     func testTheDropsAndTheirNecksAreThoseOfTheReference() throws {
         let v = try JSONSerialization.jsonObject(with: Fixture.data("opening-vectors.json")) as! [[String: Any]]
@@ -12,6 +12,12 @@ final class LogoOpeningTests: XCTestCase {
             let ms = (r["ms"] as! NSNumber).doubleValue, drops = LogoOpening.drops(at: ms)
             for (mine, theirs) in zip(drops, r["drops"] as! [[NSNumber]]) {
                 for (a, b) in zip([mine.x, mine.y, mine.wide, mine.tall], theirs) { XCTAssertEqual(a, b.doubleValue, accuracy: 0.0001, "a drop at \(ms)") }
+            }
+            let stems = r["stems"] as! [[NSNumber]]
+            XCTAssertEqual(stems.count, 3)
+            for (j, theirs) in stems.enumerated() {
+                let give = LogoOpening.give(j, at: ms)
+                for (a, b) in zip([LogoOpening.dots[j], LogoOpening.foot, give.wide, give.tall], theirs) { XCTAssertEqual(a, b.doubleValue, accuracy: 0.0001, "the i under dot \(j) at \(ms)") }
             }
             let own = zip(drops, drops.dropFirst()).map(LogoOpening.neck).filter { !$0.isEmpty }, theirs = r["necks"] as! [[NSNumber]]
             XCTAssertEqual(own.count, theirs.count, "the necks at \(ms)")
@@ -42,6 +48,22 @@ final class LogoOpeningTests: XCTestCase {
                 XCTAssertLessThan(hypot(a.x - b.x, a.y - b.y), 40, "at \(ms)")
             }
             last = now
+        }
+    }
+
+    /// Each i gives way as its dot lands: most 43 milliseconds after the first landing, less at the second, and it is still before
+    /// the name leaves the middle. Its dot goes down with it.
+    func testEachLetterGivesUnderItsDotAndIsStillBeforeTheNameLeaves() {
+        for (j, lands) in [1273, 1356.6, 1297.7].enumerated() {
+            func down(_ ms: Double) -> Double { LogoOpening.give(j, at: ms).down }
+            XCTAssertEqual(down(lands - 25), 0, "nothing before dot \(j) is there")
+            XCTAssertEqual(down(lands + 43), 34, accuracy: 0.01)
+            XCTAssertEqual(LogoOpening.give(j, at: lands + 43).tall, 127.0 / 161, accuracy: 0.0001)
+            XCTAssertLessThan(down(lands + 126), -5, "it springs back past its height")
+            XCTAssertEqual(down(lands + 345), 15, accuracy: 0.01, "the second landing is softer")
+            for ms in stride(from: lands + 468, through: LogoOpening.milliseconds, by: 5) { XCTAssertEqual(down(ms), 0, accuracy: 1e-9, "still at \(ms)") }
+            XCTAssertLessThan(lands + 468, LogoOpening.lifts)
+            XCTAssertEqual(LogoOpening.drops(at: LogoOpening.lifts)[j], .init(x: LogoOpening.dots[j], y: LogoOpening.line, rx: 23, ry: 23), "the dot of the drawing itself")
         }
     }
 
