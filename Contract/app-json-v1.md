@@ -82,7 +82,7 @@ Rules that hold for every hash in the file, `files` included (section 5 has the 
 | `partOf` | string | **The id of the piece this one belongs under.** See section 5 | `"2a"` (an experiment); today 2b says `"2"` | NOW, optional |
 | `label` | string | Short name in a list of parts | `"Experiment 1"` | NOW, optional |
 | `experiments` | array of piece ids | The essay's experiments, in order (Experiments tab) | `["mirror-search", "human-or-machine", ...]` on 2a | NOW, optional |
-| `chapters` | array of `{num?, title, id}` | Contents, and Spotlight's chapter items. `id` is the heading's anchor on the page | `{"num": "I", "title": "Is there anyone in there to feel? First, the artificial mind", "id": "ch1"}` | NOW, optional |
+| `chapters` | array of `{num?, title, id, sections?}` | Contents, and Spotlight's chapter items. `id` is the heading's anchor on the page. `num`: the number that the page prints, without a point. `sections` (28 December 2026): the numbered sections under a chapter, `{num, title, id}` each, which the article's own Contents shows one step in; the site map and Search leave them out | `{"num": "I", "title": "Is there anyone in there to feel? First, the artificial mind", "id": "ch1"}` | NOW, optional |
 | `appendix` | same | Contents' appendix entries | `{"title": "Appendix", "id": "appendix"}` | NOW, optional |
 | `was` | string or array of strings | The piece's earlier addresses | `[".../why-so-much-data/why-so-much-data.html"]` | NOW, optional |
 | `hash` | string, 64 lowercase hex | SHA-256 of the page's bytes as published (section 5) | `"ae0d5745...5daa7"` | NOW, optional; must be right (section 5) |

@@ -1090,7 +1090,7 @@ struct SiteWebView: UIViewRepresentable {
         private func installEnding() {
             guard let page = parent.piece, page.kind == .essay || page.kind == .gallery else { return }
             send(["type": "ending",
-                  "chapters": page.chapters.map(\.id),
+                  "chapters": page.chapters.flatMap(\.withSections).map(\.id),
                   "sections": page.appendix.map { ["id": $0.id, "title": $0.title] }])
         }
 

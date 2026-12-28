@@ -23,7 +23,11 @@ Where each field comes from (the table is FIELDS below; NOTES.md, sitting of ste
                              words to title; the link's #fragment must equal the chapter's id. A chapter of the
                              index that the group leaves out stays while the site's search index has its heading,
                              and takes its words from there. A row set one step in (class "in": essay 9's twelve
-                             networks) keeps an empty num
+                             networks) keeps an empty num. Where the site map prints no number and the page's own
+                             Contents does (the Law, article 12), the page's number is taken
+  piece.chapters[].sections[]
+                             the numbered links under a chapter in the page's own Contents (<nav data-am-toc>), with
+                             the page's numbers, words and ids. Only where the index has the list: the Law
   piece.appendix[]           the site map's "Appendix" group: the letter in <span class="cn">, ". " and the link's
                              words to title; #fragment = id. The index's first entry, "Appendix", is the heading
                              over them: its id is that heading's in the search index, else the first part's
@@ -292,6 +296,42 @@ def experiment_cards(site, essay_url):
     return out
 
 
+# ---------------------------------------------------------------- the page's own Contents
+
+def own_contents(doc):
+    """What the page's Contents prints: {id: number} for each link with a number before it, and {chapter id: its numbered
+    sections}. Both are empty for a page that has no Contents of its own (6a, 7)."""
+    nav = next((n for n in doc.find_all("nav") if "data-am-toc" in n.attrs), None) or doc.find("nav", "contents")
+    numbers, sections = {}, {}
+    for li in nav.find_all("li") if nav else []:
+        first = [n for n in li.walk() if n.tag in ("span", "a") and next(a for a in ancestors(n) if a.tag == "li") is li]
+        link = next((n for n in first if n.tag == "a"), None)
+        if link is None:
+            continue
+        at, num = fragment(link.attrs.get("href", "")), first[0].text() if first[0].tag == "span" else ""
+        num = num if re.fullmatch(r"\d+(\.\d+)*|[IVX]+", num) else ""
+        if num:
+            numbers[at] = num
+        over = next((a for a in ancestors(li) if a.tag == "li"), None)
+        if over is not None and num:
+            chapter = next(n for n in over.walk() if n.tag == "a")
+            sections.setdefault(fragment(chapter.attrs["href"]), []).append({"num": num, "title": link.text(), "id": at})
+    return numbers, sections
+
+
+def numbered(chapters, doc, have):
+    """The chapters with the numbers that the page prints. A network of essay 9 keeps none: the app knows it by that."""
+    numbers, sections = own_contents(doc)
+    listed = {c["id"] for c in have if "sections" in c}
+    out = []
+    for c in chapters:
+        c = dict(c, num=c["num"] or ("" if re.fullmatch(r"n\d+", c["id"]) else numbers.get(c["id"], "")))
+        if c["id"] in listed:
+            c["sections"] = sections.get(c["id"], [])
+        out.append(c)
+    return out
+
+
 # ---------------------------------------------------------------- the mapping
 
 def expected_words(index, site):
@@ -333,8 +373,9 @@ def expected_words(index, site):
         put(pid, "card.alt", e["pic_alt"], "site map: <div class=\"pic\"> img alt")
         sub = subtitle_from_title(head_title(doc, url), e["title"])
         put(pid, "subtitle", sub, "page: <title> after the piece's title")
-        put(pid, "chapters", with_kept_chapters(p.get("chapters") or [], e["chapters"], heads.get(url, [])),
-            "site map: the Chapters group")
+        have = p.get("chapters") or []
+        put(pid, "chapters", numbered(with_kept_chapters(have, e["chapters"], heads.get(url, [])), doc, have),
+            "site map: the Chapters group, and the page's own Contents")
         put(pid, "appendix", with_appendix_heading(p.get("appendix") or [], e["appendix"], heads.get(url, [])),
             "site map: the Appendix group")
         if "gallery" in p:
@@ -425,7 +466,7 @@ def apply(index, want, structure=False):
                     if n["id"].startswith(":~:text=") and slug(n["title"]) != h["id"]:
                         changes.append((pid, f"{path}[{i}].id", h["id"], slug(n["title"]), source + ", the title's slug"))
                         h["id"] = slug(n["title"])
-                    for f in ("num", "title"):
+                    for f in ("num", "title", "sections"):
                         if f not in h:
                             if n.get(f):
                                 not_in_index.append((pid, f"{path}[{i}].{f}", n[f]))
@@ -566,6 +607,12 @@ def check_bundle(index):
             else:
                 bad.append(f"{pid} chapters[{i}].title: {c['title']!r} is not the next chapter heading in the bundled "
                            f"search index ({top})")
+        # Wherever the page's own Contents prints a number, the index has it, and none where the page prints none.
+        if doc is not None and own_contents(doc)[0]:
+            have = p.get("chapters", [])
+            for i, (c, n) in enumerate(zip(have, numbered([dict(c, num="") for c in have], doc, have))):
+                expect(pid, f"chapters[{i}].num", c.get("num", ""), n["num"], "page's own Contents")
+                expect(pid, f"chapters[{i}].sections", c.get("sections"), n.get("sections"), "page's own Contents")
         for i, c in enumerate(p.get("appendix", [])):
             checked += 1
             if c["title"] not in heads and c["title"] != "Appendix":

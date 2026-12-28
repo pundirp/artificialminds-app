@@ -171,7 +171,12 @@ public enum IndexDecoder {
     static func chapters(_ any: JSONValue?) -> [Chapter] {
         (any?.array ?? []).compactMap { o in
             guard let t = o["title"]?.string, let id = o["id"]?.string, !id.isEmpty else { return nil }
-            return Chapter(num: o["num"]?.string, title: t, id: id)
+            // One level: the sections of a section are not read.
+            let sections = (o["sections"]?.array ?? []).compactMap { s -> Chapter? in
+                guard let t = s["title"]?.string, let id = s["id"]?.string, !id.isEmpty else { return nil }
+                return Chapter(num: s["num"]?.string, title: t, id: id)
+            }
+            return Chapter(num: o["num"]?.string, title: t, id: id, sections: sections)
         }
     }
 

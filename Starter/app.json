@@ -267,29 +267,119 @@
    "bytes": 582967,
    "chapters": [
     {
-     "num": "",
+     "num": "1",
      "title": "Legal person",
-     "id": "sec1"
+     "id": "sec1",
+     "sections": [
+      {
+       "num": "1.1",
+       "title": "What a legal person is",
+       "id": "ch1"
+      },
+      {
+       "num": "1.2",
+       "title": "New Zealand made a river a legal person",
+       "id": "ch2"
+      }
+     ]
     },
     {
-     "num": "",
+     "num": "2",
      "title": "In the United States",
-     "id": "sec2"
+     "id": "sec2",
+     "sections": [
+      {
+       "num": "2.1",
+       "title": "State-by-state overview",
+       "id": "ch3"
+      },
+      {
+       "num": "2.2",
+       "title": "Four states say no to AI personhood",
+       "id": "ch4"
+      },
+      {
+       "num": "2.3",
+       "title": "Nonsentient, by law",
+       "id": "ch5"
+      },
+      {
+       "num": "2.4",
+       "title": "What a chatbot may call itself",
+       "id": "ch6"
+      },
+      {
+       "num": "2.5",
+       "title": "Can an AI be an inventor?",
+       "id": "ch6b"
+      }
+     ]
     },
     {
-     "num": "",
+     "num": "3",
      "title": "Outside the United States",
-     "id": "sec3"
+     "id": "sec3",
+     "sections": [
+      {
+       "num": "3.1",
+       "title": "Europe’s brush with robot personhood",
+       "id": "ch7"
+      },
+      {
+       "num": "3.2",
+       "title": "AI inventors outside the United States",
+       "id": "ch8"
+      },
+      {
+       "num": "3.3",
+       "title": "Argentina’s sociedad automatizada",
+       "id": "ch9"
+      },
+      {
+       "num": "3.4",
+       "title": "Mandating “I am an AI”",
+       "id": "ch10"
+      }
+     ]
     },
     {
-     "num": "",
+     "num": "4",
      "title": "The arguments",
-     "id": "sec4"
+     "id": "sec4",
+     "sections": [
+      {
+       "num": "4.1",
+       "title": "Who pays when an AI messes up",
+       "id": "ch11"
+      },
+      {
+       "num": "4.2",
+       "title": "Ban now, or wait",
+       "id": "ch12"
+      },
+      {
+       "num": "4.3",
+       "title": "Nonsentient, for how long?",
+       "id": "ch13"
+      }
+     ]
     },
     {
-     "num": "",
+     "num": "5",
      "title": "What comes next",
-     "id": "sec5"
+     "id": "sec5",
+     "sections": [
+      {
+       "num": "5.1",
+       "title": "State bills for 2027",
+       "id": "ch14"
+      },
+      {
+       "num": "5.2",
+       "title": "Artificial Minds and Congress",
+       "id": "ch15"
+      }
+     ]
     },
     {
      "num": "",
@@ -968,22 +1058,22 @@
    "bytes": 464363,
    "chapters": [
     {
-     "num": "",
+     "num": "1",
      "title": "LoRA and other ways to change an AI model",
      "id": "s1"
     },
     {
-     "num": "",
+     "num": "2",
      "title": "How LoRA works",
      "id": "s2"
     },
     {
-     "num": "",
+     "num": "3",
      "title": "Three adapters trained for this article",
      "id": "s3"
     },
     {
-     "num": "",
+     "num": "4",
      "title": "Using LoRA",
      "id": "s4"
     },

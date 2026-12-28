@@ -25,8 +25,10 @@ public struct SiteOutline: Sendable, Equatable {
         public var number: String
         public var title: String
         public var url: URL
-        /// One of article 11's twelve networks, one step in under the chapter before it.
+        /// One of article 11's twelve networks, or a numbered section: it belongs to the chapter before it.
         public var nested = false
+        /// A numbered section of its chapter ("2.1"). It stands one step in.
+        public var section = false
         /// The row's name in the search index.
         var key: String
     }
@@ -60,7 +62,8 @@ public struct SiteOutline: Sendable, Equatable {
         HomeList.cards(index).first { $0.piece.id == piece.id }?.number ?? ""
     }
 
-    public static func rows(of piece: Piece, in index: ContentIndex) -> [Row] {
+    /// `sections`: with the numbered sections under their chapters, as the article's own Contents has them. The site map leaves them out.
+    public static func rows(of piece: Piece, in index: ContentIndex, sections: Bool = false) -> [Row] {
         if piece.kind == .gallery {
             var rows = [Row(id: story, part: .pages, number: "", title: "The story behind it", url: piece.url, key: "")]
             if let url = piece.companion?.url ?? index.gallery?.url {
@@ -83,6 +86,12 @@ public struct SiteOutline: Sendable, Equatable {
             }
             rows.append(Row(id: c.id, part: .chapters, number: number, title: title, url: place(c.id, on: piece.url),
                             nested: nested, key: fold(title)))
+            for s in sections ? c.sections : [] {
+                let title = s.title.trimmingCharacters(in: .whitespacesAndNewlines)
+                guard !title.isEmpty, seen.insert(s.id).inserted else { continue }
+                rows.append(Row(id: s.id, part: .chapters, number: s.num?.trimmingCharacters(in: .whitespacesAndNewlines) ?? "", title: title,
+                                url: place(s.id, on: piece.url), nested: true, section: true, key: fold(title)))
+            }
         }
         let shown = index.pieces.filter { $0.status.isShown && $0.kind == .experiment }
         var experiments = piece.experiments.compactMap { id in shown.first { $0.id == id } }

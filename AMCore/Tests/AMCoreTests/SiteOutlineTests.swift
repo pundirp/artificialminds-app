@@ -36,6 +36,39 @@ final class SiteOutlineTests: XCTestCase {
         XCTAssertEqual(outline.articles.flatMap(\.rows).filter(\.nested).count, 12)
     }
 
+    /// The numbers are those that each page prints (the quick check holds the index against the pages). An article's own Contents has the
+    /// numbered sections of the Law one step in, and the site map has its chapters alone.
+    func testTheChaptersOfEachArticleHaveThePagesNumbers() throws {
+        let numbers = outline.articles.map { $0.rows.filter { $0.part == .chapters && !$0.nested }.map { $0.number.isEmpty ? "-" : $0.number }.joined(separator: " ") }
+        XCTAssertEqual(numbers.prefix(12), ["", "I II III IV", "1 2 3 4 5 -", "1 2 3 4 - -", "1 2 3 - - -", "1 2 3 4 5 6", "- 1 2 3 4 5 -", "1 2 3 -",
+                                            "- - -", "1 2 3 4 5 6 7 8 -", "I II III IV", "1 2 3 4 -"])
+        let law = try XCTUnwrap(Self.index.pieces.first { $0.id == "2b" }), rows = SiteOutline.rows(of: law, in: Self.index, sections: true)
+        XCTAssertEqual(rows.filter { $0.part == .chapters }.map(\.number), ["1", "1.1", "1.2", "2", "2.1", "2.2", "2.3", "2.4", "2.5", "3", "3.1", "3.2", "3.3", "3.4",
+                                                                             "4", "4.1", "4.2", "4.3", "5", "5.1", "5.2", ""])
+        XCTAssertTrue(rows.allSatisfy { $0.section == $0.number.contains(".") && $0.nested == $0.section })
+        XCTAssertEqual(rows.first { $0.number == "2.5" }?.url.fragment, "ch6b")
+        XCTAssertEqual(rows.filter { !$0.section }, SiteOutline.rows(of: law, in: Self.index), "without its sections it is the site map's list")
+        XCTAssertEqual(law.chapters.flatMap(\.withSections).map(\.id), rows.filter { $0.part == .chapters }.map(\.id), "the page is told of each")
+        for p in Self.index.pieces where p.id != "2b" { XCTAssertEqual(SiteOutline.rows(of: p, in: Self.index, sections: true), SiteOutline.rows(of: p, in: Self.index), p.id) }
+    }
+
+    /// An index that knows no sections and no numbers gives the chapters as before. A section without a title or an id is left out.
+    func testAnIndexWithoutSectionsStillWorks() throws {
+        func law(_ change: ([String: Any]) -> [String: Any]) throws -> [SiteOutline.Row] {
+            var top = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: StarterTests.starter.appendingPathComponent("app.json"))) as? [String: Any])
+            Fixture.piece(&top, "2b") { $0["chapters"] = ($0["chapters"] as? [[String: Any]] ?? []).map(change) }
+            let index = try IndexDecoder.decode(JSONSerialization.data(withJSONObject: top))
+            return SiteOutline.rows(of: try XCTUnwrap(index.pieces.first { $0.id == "2b" }), in: index, sections: true).filter { $0.part == .chapters }
+        }
+        let old = try law { c in c.filter { $0.key == "title" || $0.key == "id" } }
+        XCTAssertEqual(old.map(\.id), ["sec1", "sec2", "sec3", "sec4", "sec5", "conclusion"])
+        XCTAssertTrue(old.allSatisfy { $0.number.isEmpty && !$0.nested })
+        let odd = try law { c in c.merging(["sections": [["num": "9.1", "title": "Good", "id": (c["id"] as? String ?? "") + "-a"], ["title": "", "id": "x"], ["num": "9.3"], 7] as [Any]]) { $1 } }
+        XCTAssertEqual(odd.count, 12)
+        XCTAssertEqual(odd.filter(\.section).map(\.title), Array(repeating: "Good", count: 6))
+        XCTAssertEqual(try law { c in c.merging(["sections": "no list"]) { $1 } }.count, 6)
+    }
+
     func testTheMapDrawsARuleBetweenArticlesOnly() {
         let items = OutlineLayout.map(outline)
         XCTAssertEqual(items.filter { $0.kind == .article }.count, 14)
