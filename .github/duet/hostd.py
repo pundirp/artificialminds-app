@@ -13,6 +13,7 @@ def asked(word):   # the switches of one start: always the copy of the site on t
     if word == "plain": return base
     if word == "offline": return base + ["-uiTestingOffline"]
     if word == "trace": return base + ["-uiTestingTrace"]
+    if re.fullmatch(r"at:\d{1,5}", word): return base + ["-uiTestingOpeningAt", word[3:]]
     if word.startswith("adjust:"): return base + ["-uiTestingAdjust", word[7:]]
     return base + ["-uiTestingForce", word]
 def pid():
@@ -106,7 +107,7 @@ while not os.path.exists(d + "/host.stop"):
         with open(sorted(glob.glob(d + "/out/*"), key=lambda v: int(os.path.basename(v)))[-1] + f"/widgetlog-{ask[1]}.txt", "w") as f:
             f.write(f"{len(r.stdout.splitlines())} lines read\n" + "\n".join(f"{n} x {t}" for t, n in list(seen.items())[:60]))
         ok = r.returncode == 0
-    elif len(ask) == 2 and ask[0] in ("start", "startnow") and re.fullmatch(r"[a-z:-]+|[A-Z,]+", ask[1]):   # a cold launch by the system's own tool, which waits for nothing
+    elif len(ask) == 2 and ask[0] in ("start", "startnow") and re.fullmatch(r"[a-z:-]+|at:[0-9]{1,5}|[A-Z,]+", ask[1]):   # a cold launch by the system's own tool, which waits for nothing
         cmd = ["xcrun", "simctl", "launch", "--terminate-running-process", udid, BUNDLE] + asked(ask[1])
         if ask[0] == "startnow": subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); ok = True
         else:
