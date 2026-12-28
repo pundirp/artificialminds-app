@@ -9,16 +9,19 @@ struct CopyLinkInk: View {
     var copies: Int
     @State private var show = CopyLinkMotion.Show()
     @State private var moves = false
+    /// The clip comes from over the icon's square, and the board dips under its foot, as on the website: a canvas cuts what lies outside it.
+    private static let air: CGFloat = 4
 
     private static func now(_ date: Date = Date()) -> Double { date.timeIntervalSinceReferenceDate * 1000 }
 
     var body: some View {
         TimelineView(.animation(paused: !moves)) { moment in
-            Canvas { g, box in
-                draw(moves ? show.pose(at: Self.now(moment.date), still: InkPlay.still) : .rest, in: g, box.width / 128)
+            Canvas { g, _ in
+                draw(moves ? show.pose(at: Self.now(moment.date), still: InkPlay.still) : .rest, in: g, size / 128)
             }
         }
-        .frame(width: size, height: size)
+        .frame(width: size + 2 * Self.air, height: size + 2 * Self.air)
+        .padding(-Self.air)
         .transaction { $0.animation = nil }
         .accessibilityHidden(true)
         .task(id: copies) {
@@ -35,6 +38,7 @@ struct CopyLinkInk: View {
     private func draw(_ p: CopyLinkMotion.Pose, in ground: GraphicsContext, _ k: CGFloat) {
         var g = ground
         if moves { InkPlay.drawn += 1 }
+        g.translateBy(x: Self.air, y: Self.air)
         g.scaleBy(x: k, y: k)
         g.translateBy(x: 0, y: p.dip)
         func line(_ path: Path, _ colour: Color, _ width: Double, in g: GraphicsContext) {
