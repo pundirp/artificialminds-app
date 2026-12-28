@@ -5,7 +5,7 @@
 | Job of brief 11 | State |
 |---|---|
 | 2. The build meant for App Review | Done. `fb0194c2` is ready: yes. So is the newer `203406d9`. |
-| 6. Build 64, `e31b588b` | Under way. The logo's juggle is right on the commit before it, `9b630224`, with one small thing that can wait. The press, ten books on Amazon and the eleven steps wait for the Mac. |
+| 6. Build 64, `e31b588b` | Under way. The press of the logo and its juggle are right, with one small thing that can wait. Nine of ten books on Amazon and the eleven steps still run. |
 | 1. The file that lets the app follow the website | Done. The tool is written, and the rehearsal of launch day held in all cases but one. The one is an essay that is taken off while a reader has it open. The tool now works around it, and I saw that this holds. |
 | 3. The reviewer who wants to say no | Done, with nine points below. None of them has to hold this build. |
 | 4. The app in other lives of a phone | Contrast, motion, dark mode, the largest text and a full disk are right. Four languages and bold text are still to come. |
@@ -124,16 +124,35 @@ It came to `main` in the afternoon. It is `fb0194c2` with one change: the links 
 
 ## Job 6. Build 64
 
-I am not done with this build. The GO came at 20:28 UTC, for `e31b588b`. It adds the press of the logo to `9b630224`, the commit on which I had begun. The part below about the juggle comes from `9b630224`. I walk `e31b588b` as soon as the full run of `main` has left the Mac: the press, the juggle, ten books on Amazon and the eleven steps.
+I am not done with this build. The GO came at 20:28 UTC, for `e31b588b`, and I walk that commit with the site at `22c1ba9b`. The press and the juggle are right. Nine of the ten books and the eleven steps still run.
+
+### The press
+
+Under a finger [the whole name sinks a little and gets heavier](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/press.jpg). The picture shows it at rest, held, held while the dots fly, still held after the juggle, at rest again, and pressed with Reduce Motion. I filmed these tries on iPhone 17 Pro, iPhone SE and iPad Pro 13.
+
+| What the finger did | What the app did |
+|---|---|
+| Held for two seconds and lifted | The name stayed down as long as the finger. Then it came back, and the dots juggled. In an essay the lift went Home. |
+| Tapped, then held through a whole juggle | The dots flew over the pressed name, and it stayed down after them. The lift started the next juggle. |
+| Pressed twice, and three times, within a third of a second | One juggle for two presses and one for three. |
+| Held in Latest, then slid off | The name came back, and Latest stayed. |
+| Began a scroll on the logo, at once and after a rest | The name came back, and nothing opened. |
+| Held while the device turned | The turn ended the press, and [the name is whole on the side](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52386829838/round-1/pro/019-k-turn-mid2.jpg). |
+| Held while a second finger opened a card or Menu | Both opened under the held name. The lift went Home. |
+| Held with Reduce Motion, on iPhone 17 Pro | [The name is paler and still](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52386829838/round-1/pro/029-k-still-mid.jpg). |
+| Held at the largest text, on iPhone 17 Pro | [It sinks in the same way](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52386829838/round-1/pro/033-k-ax5-mid.jpg). |
+
+**Nothing is left behind.** After all of these the bar on each of the three devices is the same to the pixel as before the first press. On the Duo, folded and open, I only pressed and looked afterwards, and the name was right.
 
 ### The logo juggles its dots
 
-A tap on the logo goes Home at once from every kind of screen, and [the three dots change places once](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/juggle.jpg) in 0.8 seconds. I filmed each case on iPhone 17 Pro and iPad Pro 13: Home, Home far down, Home with a card open, Latest, Experiments, the gallery, an essay, an experiment, a page opened from Search and the privacy policy over Settings. On the open Duo I looked at pictures, because the Duo's simulator takes no films.
+I walked this part on `9b630224`, the commit before the press came in. A tap on the logo goes Home at once from every kind of screen, and [the three dots change places once](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/juggle.jpg) in 0.8 seconds. I filmed each case on iPhone 17 Pro and iPad Pro 13: Home, Home far down, Home with a card open, Latest, Experiments, the gallery, an essay, an experiment, a page opened from Search and the privacy policy over Settings. On the open Duo I looked at pictures, because the Duo's simulator takes no films.
 
 | What I tried | What the app did |
 |---|---|
 | Seven quick taps on Home, on iPhone 17 Pro, iPhone SE and iPad Pro | A tap in the middle of a juggle starts nothing new. The next tap after its end starts the next one. |
-| A card, another tab or Menu right after the tap | They open, and the name is whole on the way back. My finger came just after the juggle's end, so I am walking this once more with the dots held in the air. |
+| Another tab or Menu while the dots are held in the air, on `e31b588b` | [The name is whole](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52386829838/round-1/pro/038-mj-latest-back.jpg) when Home comes back. |
+| A card opened while the dots are held in the air, on `e31b588b` | [The card opens](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52386829838/round-1/pro/042-mj-band.jpg), and the dots go on. |
 | The app left in the middle | [The name is whole](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52373789596/round-1/pro/026-jaway-after.jpg) on the way back. |
 | A swipe back from an essay | Nothing moves. |
 | Reduce Motion, on iPhone SE and iPad Pro | Home comes and [nothing juggles](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52373789596/round-1/se/031-jstill-after.jpg). |
@@ -145,6 +164,12 @@ A tap on the logo goes Home at once from every kind of screen, and [the three do
 **At rest the name is the same.** I laid Home's bar over the pictures of `fb0194c2` from this morning. On iPhone 17 Pro, iPhone SE and iPad Pro no pixel differs.
 
 **One small thing, and it can wait.** I tapped the logo and turned the device within half a second. While the screen turns, [three letters i stand beside their places](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/juggle-turn.jpg) for about a quarter of a second. When the turn ends the name is right. It is the same on iPhone 17 Pro, iPhone SE and iPad Pro.
+
+### The books on Amazon
+
+"Exhalation" opens its own page at Amazon, and Safari's address is `https://www.amazon.com/dp/1101972084`, with nothing after it. The first times Amazon asked for a tap on "Continue shopping" before it showed the book. The foot of the essay says "Book links go to Amazon.", the sentence about earning is gone, and [there is no gap where it stood](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52386829838/round-1/se/058-cf-foot.jpg).
+
+One of my pictures of Amazon's page showed the area that Amazon guesses for the Mac. I took it off `duet/shots` within ten minutes and replaced the commit that had it. The books run without pictures of Amazon now.
 
 ### The new words for the store
 
