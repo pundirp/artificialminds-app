@@ -21,395 +21,11 @@
 "settle": 0.8
 },
 {
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "until",
-"id": "tile-3",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-3",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "e1-open",
-"id": "tile-3",
-"settle": 2.5,
-"need": true,
-"group": "e1",
-"hit": true,
-"shot": false
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d0",
-"settle": 4.5,
-"shot": false,
-"group": "e1"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d1",
-"settle": 4.5,
-"shot": false,
-"group": "e1"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d2",
-"settle": 4.5,
-"shot": false,
-"group": "e1"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d3",
-"settle": 4.5,
-"shot": false,
-"group": "e1"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d4",
-"settle": 4.5,
-"shot": false,
-"group": "e1"
-},
-{
-"do": "shot",
-"name": "e1-place",
-"settle": 1,
-"group": "e1"
-},
-{
-"do": "walk",
-"name": "e1-read",
-"from": 0.86,
-"to": 0.17,
-"seconds": 0.9,
-"settle": 0.5,
-"max": 190,
-"group": "e1"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 2,
-"shot": false
-},
-{
-"do": "exists",
-"name": "e1-strip",
-"wait": 0.8,
-"shot": false,
-"settle": 0,
-"id": "continue-reading"
-},
-{
-"do": "shot",
-"name": "e1-home",
-"settle": 0.5
-},
-{
 "do": "rotate",
 "to": "portrait",
-"name": "up",
+"name": "p1-held",
 "settle": 2.5,
 "shot": false
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "until",
-"id": "tile-3",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-3",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "e1-re-open",
-"id": "tile-3",
-"settle": 2.5,
-"need": true,
-"group": "e1-re",
-"hit": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "swap",
-"to": "this",
-"fresh": true,
-"name": "swap-this",
-"shot": false,
-"settle": 1.5
-},
-{
-"do": "launch",
-"name": "a-open",
-"args": [],
-"settle": 4
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-9",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-9",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "e2-open",
-"id": "tile-9",
-"settle": 2.5,
-"need": true,
-"group": "e2",
-"hit": true,
-"shot": false
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d0",
-"settle": 4.5,
-"shot": false,
-"group": "e2"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d1",
-"settle": 4.5,
-"shot": false,
-"group": "e2"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d2",
-"settle": 4.5,
-"shot": false,
-"group": "e2"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d3",
-"settle": 4.5,
-"shot": false,
-"group": "e2"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d4",
-"settle": 4.5,
-"shot": false,
-"group": "e2"
-},
-{
-"do": "shot",
-"name": "e2-place",
-"settle": 1,
-"group": "e2"
-},
-{
-"do": "fling",
-"times": 45,
-"name": "e2-end",
-"settle": 2,
-"group": "e2"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 2,
-"shot": false
-},
-{
-"do": "exists",
-"name": "e2-strip",
-"wait": 0.8,
-"shot": false,
-"settle": 0,
-"id": "continue-reading"
-},
-{
-"do": "shot",
-"name": "e2-home",
-"settle": 0.5
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "up",
-"settle": 2.5,
-"shot": false
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-9",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-9",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "e2-re-open",
-"id": "tile-9",
-"settle": 2.5,
-"need": true,
-"group": "e2-re",
-"hit": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "swap",
-"to": "this",
-"fresh": true,
-"name": "swap-this",
-"shot": false,
-"settle": 1.5
-},
-{
-"do": "launch",
-"name": "a-open",
-"args": [],
-"settle": 4
 },
 {
 "do": "root",
@@ -445,11 +61,11 @@
 },
 {
 "do": "tap",
-"name": "e3-open",
+"name": "p1-open",
 "id": "tile-10",
 "settle": 2.5,
 "need": true,
-"group": "e3",
+"group": "p1",
 "hit": true,
 "shot": false
 },
@@ -460,9 +76,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d0",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e3"
+"group": "p1"
 },
 {
 "do": "drag",
@@ -471,9 +87,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d1",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e3"
+"group": "p1"
 },
 {
 "do": "drag",
@@ -482,9 +98,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d2",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e3"
+"group": "p1"
 },
 {
 "do": "drag",
@@ -493,9 +109,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d3",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e3"
+"group": "p1"
 },
 {
 "do": "drag",
@@ -504,36 +120,336 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d4",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e3"
+"group": "p1"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d5",
+"settle": 2.4,
+"shot": false,
+"group": "p1"
 },
 {
 "do": "shot",
-"name": "e3-place",
-"settle": 1,
-"group": "e3"
+"name": "p1-place",
+"settle": 2,
+"group": "p1"
 },
 {
-"do": "fling",
-"times": 45,
-"name": "e3-end",
-"settle": 0.1,
-"group": "e3"
+"do": "tap",
+"name": "c",
+"label": "Contents",
+"type": "button",
+"wait": 2,
+"settle": 1.6,
+"shot": false,
+"group": "p1"
+},
+{
+"do": "tap",
+"name": "p1-to",
+"has": "Sources",
+"type": "button",
+"wait": 2,
+"settle": 2.2,
+"group": "p1",
+"idhas": "contents-"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p1-down",
+"settle": 0.9,
+"shot": false,
+"group": "p1"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p1-down2",
+"settle": 2,
+"group": "p1"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 2,
+"shot": false
+},
+{
+"do": "exists",
+"name": "p1-strip",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "continue-reading"
+},
+{
+"do": "shot",
+"name": "p1-home",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "up",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-10",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-10",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "p1-re-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "p1-re",
+"hit": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "swap",
+"to": "this",
+"fresh": true,
+"name": "swap-this",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "launch",
+"name": "a-open",
+"args": [],
+"settle": 4
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "p2-held",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-10",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-10",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "p2-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "p2",
+"hit": true,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d0",
+"settle": 2.4,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d1",
+"settle": 2.4,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d2",
+"settle": 2.4,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d3",
+"settle": 2.4,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d4",
+"settle": 2.4,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d5",
+"settle": 2.4,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "shot",
+"name": "p2-place",
+"settle": 2,
+"group": "p2"
+},
+{
+"do": "tap",
+"name": "c",
+"label": "Contents",
+"type": "button",
+"wait": 2,
+"settle": 1.6,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "tap",
+"name": "p2-to",
+"has": "Sources",
+"type": "button",
+"wait": 2,
+"settle": 2.2,
+"group": "p2",
+"idhas": "contents-"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p2-down",
+"settle": 0.9,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p2-down2",
+"settle": 2,
+"group": "p2"
 },
 {
 "do": "rotate",
 "to": "left",
-"name": "e3-t1",
-"settle": 2.5,
-"group": "e3"
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "e3-t2",
-"settle": 2.5,
-"group": "e3"
+"name": "p2-t1",
+"settle": 3
 },
 {
 "do": "root",
@@ -551,7 +467,7 @@
 },
 {
 "do": "exists",
-"name": "e3-strip",
+"name": "p2-strip",
 "wait": 0.8,
 "shot": false,
 "settle": 0,
@@ -559,7 +475,7 @@
 },
 {
 "do": "shot",
-"name": "e3-home",
+"name": "p2-home",
 "settle": 0.5
 },
 {
@@ -603,11 +519,11 @@
 },
 {
 "do": "tap",
-"name": "e3-re-open",
+"name": "p2-re-open",
 "id": "tile-10",
 "settle": 2.5,
 "need": true,
-"group": "e3-re",
+"group": "p2-re",
 "hit": true
 },
 {
@@ -629,6 +545,288 @@
 "name": "a-open",
 "args": [],
 "settle": 4
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "p3-held",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-10",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-10",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "p3-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "p3",
+"hit": true,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d0",
+"settle": 2.4,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d1",
+"settle": 2.4,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d2",
+"settle": 2.4,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d3",
+"settle": 2.4,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d4",
+"settle": 2.4,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d5",
+"settle": 2.4,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "shot",
+"name": "p3-place",
+"settle": 2,
+"group": "p3"
+},
+{
+"do": "tap",
+"name": "c",
+"label": "Contents",
+"type": "button",
+"wait": 2,
+"settle": 1.6,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "tap",
+"name": "p3-to",
+"has": "Sources",
+"type": "button",
+"wait": 2,
+"settle": 2.2,
+"group": "p3",
+"idhas": "contents-"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p3-down",
+"settle": 0.9,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p3-down2",
+"settle": 8,
+"group": "p3"
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "p3-t1",
+"settle": 3
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 2,
+"shot": false
+},
+{
+"do": "exists",
+"name": "p3-strip",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "continue-reading"
+},
+{
+"do": "shot",
+"name": "p3-home",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "up",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-10",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-10",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "p3-re-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "p3-re",
+"hit": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "swap",
+"to": "this",
+"fresh": true,
+"name": "swap-this",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "launch",
+"name": "a-open",
+"args": [],
+"settle": 4
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "p4-held",
+"settle": 2.5,
+"shot": false
 },
 {
 "do": "root",
@@ -664,11 +862,11 @@
 },
 {
 "do": "tap",
-"name": "e4-open",
+"name": "p4-open",
 "id": "tile-4",
 "settle": 2.5,
 "need": true,
-"group": "e4",
+"group": "p4",
 "hit": true,
 "shot": false
 },
@@ -679,9 +877,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d0",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e4"
+"group": "p4"
 },
 {
 "do": "drag",
@@ -690,9 +888,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d1",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e4"
+"group": "p4"
 },
 {
 "do": "drag",
@@ -701,9 +899,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d2",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e4"
+"group": "p4"
 },
 {
 "do": "drag",
@@ -712,9 +910,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d3",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e4"
+"group": "p4"
 },
 {
 "do": "drag",
@@ -723,15 +921,26 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d4",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e4"
+"group": "p4"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d5",
+"settle": 2.4,
+"shot": false,
+"group": "p4"
 },
 {
 "do": "shot",
-"name": "e4-place",
-"settle": 1,
-"group": "e4"
+"name": "p4-place",
+"settle": 2,
+"group": "p4"
 },
 {
 "do": "tap",
@@ -741,16 +950,16 @@
 "wait": 2,
 "settle": 1.6,
 "shot": false,
-"group": "e4"
+"group": "p4"
 },
 {
 "do": "tap",
-"name": "e4-to",
+"name": "p4-to",
 "has": "Sources",
 "type": "button",
 "wait": 2,
-"settle": 2.5,
-"group": "e4",
+"settle": 2.2,
+"group": "p4",
 "idhas": "contents-"
 },
 {
@@ -759,9 +968,10 @@
 "y2": 0.3,
 "seconds": 0.5,
 "hold": 0.05,
-"name": "e4-sd",
+"name": "p4-down",
 "settle": 0.9,
-"group": "e4"
+"shot": false,
+"group": "p4"
 },
 {
 "do": "drag",
@@ -769,57 +979,15 @@
 "y2": 0.3,
 "seconds": 0.5,
 "hold": 0.05,
-"name": "e4-sd2",
+"name": "p4-down2",
 "settle": 2,
-"group": "e4"
+"group": "p4"
 },
 {
-"do": "drag",
-"y1": 0.45,
-"y2": 0.56,
-"seconds": 0.4,
-"hold": 0.05,
-"name": "nn",
-"settle": 1.0,
-"shot": false,
-"group": "e4"
-},
-{
-"do": "tap",
-"name": "c",
-"label": "Contents",
-"type": "button",
-"wait": 2,
-"settle": 1.6,
-"shot": false,
-"group": "e4"
-},
-{
-"do": "tap",
-"name": "e4-ch",
-"has": "Humanizers",
-"type": "button",
-"wait": 2,
-"settle": 2.5,
-"group": "e4",
-"idhas": "contents-"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "e4-chd",
-"settle": 2,
-"group": "e4"
-},
-{
-"do": "fling",
-"times": 45,
-"name": "e4-end",
-"settle": 2,
-"group": "e4"
+"do": "rotate",
+"to": "left",
+"name": "p4-t1",
+"settle": 3
 },
 {
 "do": "root",
@@ -837,7 +1005,7 @@
 },
 {
 "do": "exists",
-"name": "e4-strip",
+"name": "p4-strip",
 "wait": 0.8,
 "shot": false,
 "settle": 0,
@@ -845,7 +1013,7 @@
 },
 {
 "do": "shot",
-"name": "e4-home",
+"name": "p4-home",
 "settle": 0.5
 },
 {
@@ -889,11 +1057,280 @@
 },
 {
 "do": "tap",
-"name": "e4-re-open",
+"name": "p4-re-open",
 "id": "tile-4",
 "settle": 2.5,
 "need": true,
-"group": "e4-re",
+"group": "p4-re",
+"hit": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "swap",
+"to": "this",
+"fresh": true,
+"name": "swap-this",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "launch",
+"name": "a-open",
+"args": [],
+"settle": 4
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "p5-held",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-10",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-10",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "p5-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "p5",
+"hit": true,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d0",
+"settle": 2.4,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d1",
+"settle": 2.4,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d2",
+"settle": 2.4,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d3",
+"settle": 2.4,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d4",
+"settle": 2.4,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d5",
+"settle": 2.4,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "shot",
+"name": "p5-place",
+"settle": 2,
+"group": "p5"
+},
+{
+"do": "tap",
+"name": "c",
+"label": "Contents",
+"type": "button",
+"wait": 2,
+"settle": 1.6,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "tap",
+"name": "p5-to",
+"has": "Sources",
+"type": "button",
+"wait": 2,
+"settle": 2.2,
+"group": "p5",
+"idhas": "contents-"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p5-down",
+"settle": 0.9,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p5-down2",
+"settle": 2,
+"group": "p5"
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "p5-t1",
+"settle": 3
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 2,
+"shot": false
+},
+{
+"do": "exists",
+"name": "p5-strip",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "continue-reading"
+},
+{
+"do": "shot",
+"name": "p5-home",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "up",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-10",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-10",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "p5-re-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "p5-re",
 "hit": true
 },
 {
@@ -925,395 +1362,11 @@
 "settle": 0.8
 },
 {
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "until",
-"id": "tile-3",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-3",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "e1-open",
-"id": "tile-3",
-"settle": 2.5,
-"need": true,
-"group": "e1",
-"hit": true,
-"shot": false
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d0",
-"settle": 4.5,
-"shot": false,
-"group": "e1"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d1",
-"settle": 4.5,
-"shot": false,
-"group": "e1"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d2",
-"settle": 4.5,
-"shot": false,
-"group": "e1"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d3",
-"settle": 4.5,
-"shot": false,
-"group": "e1"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d4",
-"settle": 4.5,
-"shot": false,
-"group": "e1"
-},
-{
-"do": "shot",
-"name": "e1-place",
-"settle": 1,
-"group": "e1"
-},
-{
-"do": "walk",
-"name": "e1-read",
-"from": 0.86,
-"to": 0.17,
-"seconds": 0.9,
-"settle": 0.5,
-"max": 190,
-"group": "e1"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 2,
-"shot": false
-},
-{
-"do": "exists",
-"name": "e1-strip",
-"wait": 0.8,
-"shot": false,
-"settle": 0,
-"id": "continue-reading"
-},
-{
-"do": "shot",
-"name": "e1-home",
-"settle": 0.5
-},
-{
 "do": "rotate",
 "to": "portrait",
-"name": "up",
+"name": "p1-held",
 "settle": 2.5,
 "shot": false
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "until",
-"id": "tile-3",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-3",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "e1-re-open",
-"id": "tile-3",
-"settle": 2.5,
-"need": true,
-"group": "e1-re",
-"hit": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "swap",
-"to": "this",
-"fresh": true,
-"name": "swap-this",
-"shot": false,
-"settle": 1.5
-},
-{
-"do": "launch",
-"name": "a-open",
-"args": [],
-"settle": 4
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-9",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-9",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "e2-open",
-"id": "tile-9",
-"settle": 2.5,
-"need": true,
-"group": "e2",
-"hit": true,
-"shot": false
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d0",
-"settle": 4.5,
-"shot": false,
-"group": "e2"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d1",
-"settle": 4.5,
-"shot": false,
-"group": "e2"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d2",
-"settle": 4.5,
-"shot": false,
-"group": "e2"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d3",
-"settle": 4.5,
-"shot": false,
-"group": "e2"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d4",
-"settle": 4.5,
-"shot": false,
-"group": "e2"
-},
-{
-"do": "shot",
-"name": "e2-place",
-"settle": 1,
-"group": "e2"
-},
-{
-"do": "fling",
-"times": 45,
-"name": "e2-end",
-"settle": 2,
-"group": "e2"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 2,
-"shot": false
-},
-{
-"do": "exists",
-"name": "e2-strip",
-"wait": 0.8,
-"shot": false,
-"settle": 0,
-"id": "continue-reading"
-},
-{
-"do": "shot",
-"name": "e2-home",
-"settle": 0.5
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "up",
-"settle": 2.5,
-"shot": false
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-9",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-9",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "e2-re-open",
-"id": "tile-9",
-"settle": 2.5,
-"need": true,
-"group": "e2-re",
-"hit": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "swap",
-"to": "this",
-"fresh": true,
-"name": "swap-this",
-"shot": false,
-"settle": 1.5
-},
-{
-"do": "launch",
-"name": "a-open",
-"args": [],
-"settle": 4
 },
 {
 "do": "root",
@@ -1349,11 +1402,11 @@
 },
 {
 "do": "tap",
-"name": "e3-open",
+"name": "p1-open",
 "id": "tile-10",
 "settle": 2.5,
 "need": true,
-"group": "e3",
+"group": "p1",
 "hit": true,
 "shot": false
 },
@@ -1364,9 +1417,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d0",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e3"
+"group": "p1"
 },
 {
 "do": "drag",
@@ -1375,9 +1428,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d1",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e3"
+"group": "p1"
 },
 {
 "do": "drag",
@@ -1386,9 +1439,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d2",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e3"
+"group": "p1"
 },
 {
 "do": "drag",
@@ -1397,9 +1450,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d3",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e3"
+"group": "p1"
 },
 {
 "do": "drag",
@@ -1408,36 +1461,336 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d4",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e3"
+"group": "p1"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d5",
+"settle": 2.4,
+"shot": false,
+"group": "p1"
 },
 {
 "do": "shot",
-"name": "e3-place",
-"settle": 1,
-"group": "e3"
+"name": "p1-place",
+"settle": 2,
+"group": "p1"
 },
 {
-"do": "fling",
-"times": 45,
-"name": "e3-end",
-"settle": 0.1,
-"group": "e3"
+"do": "tap",
+"name": "c",
+"label": "Contents",
+"type": "button",
+"wait": 2,
+"settle": 1.6,
+"shot": false,
+"group": "p1"
+},
+{
+"do": "tap",
+"name": "p1-to",
+"has": "Sources",
+"type": "button",
+"wait": 2,
+"settle": 2.2,
+"group": "p1",
+"idhas": "contents-"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p1-down",
+"settle": 0.9,
+"shot": false,
+"group": "p1"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p1-down2",
+"settle": 2,
+"group": "p1"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 2,
+"shot": false
+},
+{
+"do": "exists",
+"name": "p1-strip",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "continue-reading"
+},
+{
+"do": "shot",
+"name": "p1-home",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "up",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-10",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-10",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "p1-re-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "p1-re",
+"hit": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "swap",
+"to": "this",
+"fresh": true,
+"name": "swap-this",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "launch",
+"name": "a-open",
+"args": [],
+"settle": 4
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "p2-held",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-10",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-10",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "p2-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "p2",
+"hit": true,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d0",
+"settle": 2.4,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d1",
+"settle": 2.4,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d2",
+"settle": 2.4,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d3",
+"settle": 2.4,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d4",
+"settle": 2.4,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d5",
+"settle": 2.4,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "shot",
+"name": "p2-place",
+"settle": 2,
+"group": "p2"
+},
+{
+"do": "tap",
+"name": "c",
+"label": "Contents",
+"type": "button",
+"wait": 2,
+"settle": 1.6,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "tap",
+"name": "p2-to",
+"has": "Sources",
+"type": "button",
+"wait": 2,
+"settle": 2.2,
+"group": "p2",
+"idhas": "contents-"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p2-down",
+"settle": 0.9,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p2-down2",
+"settle": 2,
+"group": "p2"
 },
 {
 "do": "rotate",
 "to": "left",
-"name": "e3-t1",
-"settle": 2.5,
-"group": "e3"
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "e3-t2",
-"settle": 2.5,
-"group": "e3"
+"name": "p2-t1",
+"settle": 3
 },
 {
 "do": "root",
@@ -1455,7 +1808,7 @@
 },
 {
 "do": "exists",
-"name": "e3-strip",
+"name": "p2-strip",
 "wait": 0.8,
 "shot": false,
 "settle": 0,
@@ -1463,7 +1816,7 @@
 },
 {
 "do": "shot",
-"name": "e3-home",
+"name": "p2-home",
 "settle": 0.5
 },
 {
@@ -1507,11 +1860,11 @@
 },
 {
 "do": "tap",
-"name": "e3-re-open",
+"name": "p2-re-open",
 "id": "tile-10",
 "settle": 2.5,
 "need": true,
-"group": "e3-re",
+"group": "p2-re",
 "hit": true
 },
 {
@@ -1533,6 +1886,288 @@
 "name": "a-open",
 "args": [],
 "settle": 4
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "p3-held",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-10",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-10",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "p3-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "p3",
+"hit": true,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d0",
+"settle": 2.4,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d1",
+"settle": 2.4,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d2",
+"settle": 2.4,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d3",
+"settle": 2.4,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d4",
+"settle": 2.4,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d5",
+"settle": 2.4,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "shot",
+"name": "p3-place",
+"settle": 2,
+"group": "p3"
+},
+{
+"do": "tap",
+"name": "c",
+"label": "Contents",
+"type": "button",
+"wait": 2,
+"settle": 1.6,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "tap",
+"name": "p3-to",
+"has": "Sources",
+"type": "button",
+"wait": 2,
+"settle": 2.2,
+"group": "p3",
+"idhas": "contents-"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p3-down",
+"settle": 0.9,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p3-down2",
+"settle": 8,
+"group": "p3"
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "p3-t1",
+"settle": 3
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 2,
+"shot": false
+},
+{
+"do": "exists",
+"name": "p3-strip",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "continue-reading"
+},
+{
+"do": "shot",
+"name": "p3-home",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "up",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-10",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-10",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "p3-re-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "p3-re",
+"hit": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "swap",
+"to": "this",
+"fresh": true,
+"name": "swap-this",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "launch",
+"name": "a-open",
+"args": [],
+"settle": 4
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "p4-held",
+"settle": 2.5,
+"shot": false
 },
 {
 "do": "root",
@@ -1568,11 +2203,11 @@
 },
 {
 "do": "tap",
-"name": "e4-open",
+"name": "p4-open",
 "id": "tile-4",
 "settle": 2.5,
 "need": true,
-"group": "e4",
+"group": "p4",
 "hit": true,
 "shot": false
 },
@@ -1583,9 +2218,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d0",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e4"
+"group": "p4"
 },
 {
 "do": "drag",
@@ -1594,9 +2229,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d1",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e4"
+"group": "p4"
 },
 {
 "do": "drag",
@@ -1605,9 +2240,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d2",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e4"
+"group": "p4"
 },
 {
 "do": "drag",
@@ -1616,9 +2251,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d3",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e4"
+"group": "p4"
 },
 {
 "do": "drag",
@@ -1627,15 +2262,26 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d4",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e4"
+"group": "p4"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d5",
+"settle": 2.4,
+"shot": false,
+"group": "p4"
 },
 {
 "do": "shot",
-"name": "e4-place",
-"settle": 1,
-"group": "e4"
+"name": "p4-place",
+"settle": 2,
+"group": "p4"
 },
 {
 "do": "tap",
@@ -1645,16 +2291,16 @@
 "wait": 2,
 "settle": 1.6,
 "shot": false,
-"group": "e4"
+"group": "p4"
 },
 {
 "do": "tap",
-"name": "e4-to",
+"name": "p4-to",
 "has": "Sources",
 "type": "button",
 "wait": 2,
-"settle": 2.5,
-"group": "e4",
+"settle": 2.2,
+"group": "p4",
 "idhas": "contents-"
 },
 {
@@ -1663,9 +2309,10 @@
 "y2": 0.3,
 "seconds": 0.5,
 "hold": 0.05,
-"name": "e4-sd",
+"name": "p4-down",
 "settle": 0.9,
-"group": "e4"
+"shot": false,
+"group": "p4"
 },
 {
 "do": "drag",
@@ -1673,57 +2320,15 @@
 "y2": 0.3,
 "seconds": 0.5,
 "hold": 0.05,
-"name": "e4-sd2",
+"name": "p4-down2",
 "settle": 2,
-"group": "e4"
+"group": "p4"
 },
 {
-"do": "drag",
-"y1": 0.45,
-"y2": 0.56,
-"seconds": 0.4,
-"hold": 0.05,
-"name": "nn",
-"settle": 1.0,
-"shot": false,
-"group": "e4"
-},
-{
-"do": "tap",
-"name": "c",
-"label": "Contents",
-"type": "button",
-"wait": 2,
-"settle": 1.6,
-"shot": false,
-"group": "e4"
-},
-{
-"do": "tap",
-"name": "e4-ch",
-"has": "Humanizers",
-"type": "button",
-"wait": 2,
-"settle": 2.5,
-"group": "e4",
-"idhas": "contents-"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "e4-chd",
-"settle": 2,
-"group": "e4"
-},
-{
-"do": "fling",
-"times": 45,
-"name": "e4-end",
-"settle": 2,
-"group": "e4"
+"do": "rotate",
+"to": "left",
+"name": "p4-t1",
+"settle": 3
 },
 {
 "do": "root",
@@ -1741,7 +2346,7 @@
 },
 {
 "do": "exists",
-"name": "e4-strip",
+"name": "p4-strip",
 "wait": 0.8,
 "shot": false,
 "settle": 0,
@@ -1749,7 +2354,7 @@
 },
 {
 "do": "shot",
-"name": "e4-home",
+"name": "p4-home",
 "settle": 0.5
 },
 {
@@ -1793,11 +2398,280 @@
 },
 {
 "do": "tap",
-"name": "e4-re-open",
+"name": "p4-re-open",
 "id": "tile-4",
 "settle": 2.5,
 "need": true,
-"group": "e4-re",
+"group": "p4-re",
+"hit": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "swap",
+"to": "this",
+"fresh": true,
+"name": "swap-this",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "launch",
+"name": "a-open",
+"args": [],
+"settle": 4
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "p5-held",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-10",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-10",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "p5-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "p5",
+"hit": true,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d0",
+"settle": 2.4,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d1",
+"settle": 2.4,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d2",
+"settle": 2.4,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d3",
+"settle": 2.4,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d4",
+"settle": 2.4,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d5",
+"settle": 2.4,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "shot",
+"name": "p5-place",
+"settle": 2,
+"group": "p5"
+},
+{
+"do": "tap",
+"name": "c",
+"label": "Contents",
+"type": "button",
+"wait": 2,
+"settle": 1.6,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "tap",
+"name": "p5-to",
+"has": "Sources",
+"type": "button",
+"wait": 2,
+"settle": 2.2,
+"group": "p5",
+"idhas": "contents-"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p5-down",
+"settle": 0.9,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p5-down2",
+"settle": 2,
+"group": "p5"
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "p5-t1",
+"settle": 3
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 2,
+"shot": false
+},
+{
+"do": "exists",
+"name": "p5-strip",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "continue-reading"
+},
+{
+"do": "shot",
+"name": "p5-home",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "up",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-10",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-10",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "p5-re-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "p5-re",
 "hit": true
 },
 {
@@ -1829,409 +2703,11 @@
 "settle": 0.8
 },
 {
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-3",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-3",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "e1-open",
-"id": "tile-3",
-"settle": 2.5,
-"need": true,
-"group": "e1",
-"hit": true,
-"shot": false
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d0",
-"settle": 4.5,
-"shot": false,
-"group": "e1"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d1",
-"settle": 4.5,
-"shot": false,
-"group": "e1"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d2",
-"settle": 4.5,
-"shot": false,
-"group": "e1"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d3",
-"settle": 4.5,
-"shot": false,
-"group": "e1"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d4",
-"settle": 4.5,
-"shot": false,
-"group": "e1"
-},
-{
-"do": "shot",
-"name": "e1-place",
-"settle": 1,
-"group": "e1"
-},
-{
-"do": "walk",
-"name": "e1-read",
-"from": 0.86,
-"to": 0.17,
-"seconds": 0.9,
-"settle": 0.5,
-"max": 190,
-"group": "e1"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"settle": 2,
-"shot": false
-},
-{
-"do": "exists",
-"name": "e1-strip",
-"wait": 0.8,
-"shot": false,
-"settle": 0,
-"id": "continue-reading"
-},
-{
-"do": "shot",
-"name": "e1-home",
-"settle": 0.5
-},
-{
 "do": "rotate",
 "to": "portrait",
-"name": "up",
+"name": "p1-held",
 "settle": 2.5,
 "shot": false
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-3",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-3",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "e1-re-open",
-"id": "tile-3",
-"settle": 2.5,
-"need": true,
-"group": "e1-re",
-"hit": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "swap",
-"to": "this",
-"fresh": true,
-"name": "swap-this",
-"shot": false,
-"settle": 1.5
-},
-{
-"do": "launch",
-"name": "a-open",
-"args": [],
-"settle": 4
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-9",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-9",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "e2-open",
-"id": "tile-9",
-"settle": 2.5,
-"need": true,
-"group": "e2",
-"hit": true,
-"shot": false
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d0",
-"settle": 4.5,
-"shot": false,
-"group": "e2"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d1",
-"settle": 4.5,
-"shot": false,
-"group": "e2"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d2",
-"settle": 4.5,
-"shot": false,
-"group": "e2"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d3",
-"settle": 4.5,
-"shot": false,
-"group": "e2"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d4",
-"settle": 4.5,
-"shot": false,
-"group": "e2"
-},
-{
-"do": "shot",
-"name": "e2-place",
-"settle": 1,
-"group": "e2"
-},
-{
-"do": "fling",
-"times": 45,
-"name": "e2-end",
-"settle": 2,
-"group": "e2"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"settle": 2,
-"shot": false
-},
-{
-"do": "exists",
-"name": "e2-strip",
-"wait": 0.8,
-"shot": false,
-"settle": 0,
-"id": "continue-reading"
-},
-{
-"do": "shot",
-"name": "e2-home",
-"settle": 0.5
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "up",
-"settle": 2.5,
-"shot": false
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-9",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-9",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "e2-re-open",
-"id": "tile-9",
-"settle": 2.5,
-"need": true,
-"group": "e2-re",
-"hit": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "swap",
-"to": "this",
-"fresh": true,
-"name": "swap-this",
-"shot": false,
-"settle": 1.5
-},
-{
-"do": "launch",
-"name": "a-open",
-"args": [],
-"settle": 4
 },
 {
 "do": "root",
@@ -2267,11 +2743,11 @@
 },
 {
 "do": "tap",
-"name": "e3-open",
+"name": "p1-open",
 "id": "tile-10",
 "settle": 2.5,
 "need": true,
-"group": "e3",
+"group": "p1",
 "hit": true,
 "shot": false
 },
@@ -2282,9 +2758,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d0",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e3"
+"group": "p1"
 },
 {
 "do": "drag",
@@ -2293,9 +2769,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d1",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e3"
+"group": "p1"
 },
 {
 "do": "drag",
@@ -2304,9 +2780,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d2",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e3"
+"group": "p1"
 },
 {
 "do": "drag",
@@ -2315,9 +2791,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d3",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e3"
+"group": "p1"
 },
 {
 "do": "drag",
@@ -2326,36 +2802,315 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d4",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e3"
+"group": "p1"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d5",
+"settle": 2.4,
+"shot": false,
+"group": "p1"
 },
 {
 "do": "shot",
-"name": "e3-place",
-"settle": 1,
-"group": "e3"
+"name": "p1-place",
+"settle": 2,
+"group": "p1"
 },
 {
-"do": "fling",
-"times": 45,
-"name": "e3-end",
-"settle": 0.1,
-"group": "e3"
+"do": "tap",
+"name": "p1-to",
+"has": "Sources",
+"type": "button",
+"wait": 2,
+"settle": 2.2,
+"group": "p1",
+"idhas": "contents-"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p1-down",
+"settle": 0.9,
+"shot": false,
+"group": "p1"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p1-down2",
+"settle": 2,
+"group": "p1"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"settle": 2,
+"shot": false
+},
+{
+"do": "exists",
+"name": "p1-strip",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "continue-reading"
+},
+{
+"do": "shot",
+"name": "p1-home",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "up",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-10",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-10",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "p1-re-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "p1-re",
+"hit": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "swap",
+"to": "this",
+"fresh": true,
+"name": "swap-this",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "launch",
+"name": "a-open",
+"args": [],
+"settle": 4
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "p2-held",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-10",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-10",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "p2-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "p2",
+"hit": true,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d0",
+"settle": 2.4,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d1",
+"settle": 2.4,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d2",
+"settle": 2.4,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d3",
+"settle": 2.4,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d4",
+"settle": 2.4,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d5",
+"settle": 2.4,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "shot",
+"name": "p2-place",
+"settle": 2,
+"group": "p2"
+},
+{
+"do": "tap",
+"name": "p2-to",
+"has": "Sources",
+"type": "button",
+"wait": 2,
+"settle": 2.2,
+"group": "p2",
+"idhas": "contents-"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p2-down",
+"settle": 0.9,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p2-down2",
+"settle": 2,
+"group": "p2"
 },
 {
 "do": "rotate",
 "to": "left",
-"name": "e3-t1",
-"settle": 2.5,
-"group": "e3"
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "e3-t2",
-"settle": 2.5,
-"group": "e3"
+"name": "p2-t1",
+"settle": 3
 },
 {
 "do": "root",
@@ -2372,7 +3127,7 @@
 },
 {
 "do": "exists",
-"name": "e3-strip",
+"name": "p2-strip",
 "wait": 0.8,
 "shot": false,
 "settle": 0,
@@ -2380,7 +3135,7 @@
 },
 {
 "do": "shot",
-"name": "e3-home",
+"name": "p2-home",
 "settle": 0.5
 },
 {
@@ -2424,11 +3179,11 @@
 },
 {
 "do": "tap",
-"name": "e3-re-open",
+"name": "p2-re-open",
 "id": "tile-10",
 "settle": 2.5,
 "need": true,
-"group": "e3-re",
+"group": "p2-re",
 "hit": true
 },
 {
@@ -2450,6 +3205,277 @@
 "name": "a-open",
 "args": [],
 "settle": 4
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "p3-held",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-10",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-10",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "p3-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "p3",
+"hit": true,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d0",
+"settle": 2.4,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d1",
+"settle": 2.4,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d2",
+"settle": 2.4,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d3",
+"settle": 2.4,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d4",
+"settle": 2.4,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d5",
+"settle": 2.4,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "shot",
+"name": "p3-place",
+"settle": 2,
+"group": "p3"
+},
+{
+"do": "tap",
+"name": "p3-to",
+"has": "Sources",
+"type": "button",
+"wait": 2,
+"settle": 2.2,
+"group": "p3",
+"idhas": "contents-"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p3-down",
+"settle": 0.9,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p3-down2",
+"settle": 8,
+"group": "p3"
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "p3-t1",
+"settle": 3
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"settle": 2,
+"shot": false
+},
+{
+"do": "exists",
+"name": "p3-strip",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "continue-reading"
+},
+{
+"do": "shot",
+"name": "p3-home",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "up",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-10",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-10",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "p3-re-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "p3-re",
+"hit": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "swap",
+"to": "this",
+"fresh": true,
+"name": "swap-this",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "launch",
+"name": "a-open",
+"args": [],
+"settle": 4
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "p4-held",
+"settle": 2.5,
+"shot": false
 },
 {
 "do": "root",
@@ -2485,11 +3511,11 @@
 },
 {
 "do": "tap",
-"name": "e4-open",
+"name": "p4-open",
 "id": "tile-4",
 "settle": 2.5,
 "need": true,
-"group": "e4",
+"group": "p4",
 "hit": true,
 "shot": false
 },
@@ -2500,9 +3526,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d0",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e4"
+"group": "p4"
 },
 {
 "do": "drag",
@@ -2511,9 +3537,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d1",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e4"
+"group": "p4"
 },
 {
 "do": "drag",
@@ -2522,9 +3548,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d2",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e4"
+"group": "p4"
 },
 {
 "do": "drag",
@@ -2533,9 +3559,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d3",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e4"
+"group": "p4"
 },
 {
 "do": "drag",
@@ -2544,24 +3570,35 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d4",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e4"
+"group": "p4"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d5",
+"settle": 2.4,
+"shot": false,
+"group": "p4"
 },
 {
 "do": "shot",
-"name": "e4-place",
-"settle": 1,
-"group": "e4"
+"name": "p4-place",
+"settle": 2,
+"group": "p4"
 },
 {
 "do": "tap",
-"name": "e4-to",
+"name": "p4-to",
 "has": "Sources",
 "type": "button",
 "wait": 2,
-"settle": 2.5,
-"group": "e4",
+"settle": 2.2,
+"group": "p4",
 "idhas": "contents-"
 },
 {
@@ -2570,40 +3607,10 @@
 "y2": 0.3,
 "seconds": 0.5,
 "hold": 0.05,
-"name": "e4-sd",
+"name": "p4-down",
 "settle": 0.9,
-"group": "e4"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "e4-sd2",
-"settle": 2,
-"group": "e4"
-},
-{
-"do": "drag",
-"y1": 0.45,
-"y2": 0.56,
-"seconds": 0.4,
-"hold": 0.05,
-"name": "nn",
-"settle": 1.0,
 "shot": false,
-"group": "e4"
-},
-{
-"do": "tap",
-"name": "e4-ch",
-"has": "Humanizers",
-"type": "button",
-"wait": 2,
-"settle": 2.5,
-"group": "e4",
-"idhas": "contents-"
+"group": "p4"
 },
 {
 "do": "drag",
@@ -2611,16 +3618,15 @@
 "y2": 0.3,
 "seconds": 0.5,
 "hold": 0.05,
-"name": "e4-chd",
+"name": "p4-down2",
 "settle": 2,
-"group": "e4"
+"group": "p4"
 },
 {
-"do": "fling",
-"times": 45,
-"name": "e4-end",
-"settle": 2,
-"group": "e4"
+"do": "rotate",
+"to": "left",
+"name": "p4-t1",
+"settle": 3
 },
 {
 "do": "root",
@@ -2637,7 +3643,7 @@
 },
 {
 "do": "exists",
-"name": "e4-strip",
+"name": "p4-strip",
 "wait": 0.8,
 "shot": false,
 "settle": 0,
@@ -2645,7 +3651,7 @@
 },
 {
 "do": "shot",
-"name": "e4-home",
+"name": "p4-home",
 "settle": 0.5
 },
 {
@@ -2689,11 +3695,269 @@
 },
 {
 "do": "tap",
-"name": "e4-re-open",
+"name": "p4-re-open",
 "id": "tile-4",
 "settle": 2.5,
 "need": true,
-"group": "e4-re",
+"group": "p4-re",
+"hit": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "swap",
+"to": "this",
+"fresh": true,
+"name": "swap-this",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "launch",
+"name": "a-open",
+"args": [],
+"settle": 4
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "p5-held",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-10",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-10",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "p5-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "p5",
+"hit": true,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d0",
+"settle": 2.4,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d1",
+"settle": 2.4,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d2",
+"settle": 2.4,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d3",
+"settle": 2.4,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d4",
+"settle": 2.4,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d5",
+"settle": 2.4,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "shot",
+"name": "p5-place",
+"settle": 2,
+"group": "p5"
+},
+{
+"do": "tap",
+"name": "p5-to",
+"has": "Sources",
+"type": "button",
+"wait": 2,
+"settle": 2.2,
+"group": "p5",
+"idhas": "contents-"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p5-down",
+"settle": 0.9,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p5-down2",
+"settle": 2,
+"group": "p5"
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "p5-t1",
+"settle": 3
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"settle": 2,
+"shot": false
+},
+{
+"do": "exists",
+"name": "p5-strip",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "continue-reading"
+},
+{
+"do": "shot",
+"name": "p5-home",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "up",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-10",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-10",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "p5-re-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "p5-re",
 "hit": true
 },
 {
@@ -2749,395 +4013,11 @@
 "settle": 0.8
 },
 {
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "until",
-"id": "tile-3",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-3",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "e1-open",
-"id": "tile-3",
-"settle": 2.5,
-"need": true,
-"group": "e1",
-"hit": true,
-"shot": false
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d0",
-"settle": 4.5,
-"shot": false,
-"group": "e1"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d1",
-"settle": 4.5,
-"shot": false,
-"group": "e1"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d2",
-"settle": 4.5,
-"shot": false,
-"group": "e1"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d3",
-"settle": 4.5,
-"shot": false,
-"group": "e1"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d4",
-"settle": 4.5,
-"shot": false,
-"group": "e1"
-},
-{
-"do": "shot",
-"name": "e1-place",
-"settle": 1,
-"group": "e1"
-},
-{
-"do": "walk",
-"name": "e1-read",
-"from": 0.86,
-"to": 0.17,
-"seconds": 0.9,
-"settle": 0.5,
-"max": 190,
-"group": "e1"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 2,
-"shot": false
-},
-{
-"do": "exists",
-"name": "e1-strip",
-"wait": 0.8,
-"shot": false,
-"settle": 0,
-"id": "continue-reading"
-},
-{
-"do": "shot",
-"name": "e1-home",
-"settle": 0.5
-},
-{
 "do": "rotate",
 "to": "portrait",
-"name": "up",
+"name": "p1-held",
 "settle": 2.5,
 "shot": false
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "until",
-"id": "tile-3",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-3",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "e1-re-open",
-"id": "tile-3",
-"settle": 2.5,
-"need": true,
-"group": "e1-re",
-"hit": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "swap",
-"to": "this",
-"fresh": true,
-"name": "swap-this",
-"shot": false,
-"settle": 1.5
-},
-{
-"do": "launch",
-"name": "a-open",
-"args": [],
-"settle": 4
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-9",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-9",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "e2-open",
-"id": "tile-9",
-"settle": 2.5,
-"need": true,
-"group": "e2",
-"hit": true,
-"shot": false
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d0",
-"settle": 4.5,
-"shot": false,
-"group": "e2"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d1",
-"settle": 4.5,
-"shot": false,
-"group": "e2"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d2",
-"settle": 4.5,
-"shot": false,
-"group": "e2"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d3",
-"settle": 4.5,
-"shot": false,
-"group": "e2"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d4",
-"settle": 4.5,
-"shot": false,
-"group": "e2"
-},
-{
-"do": "shot",
-"name": "e2-place",
-"settle": 1,
-"group": "e2"
-},
-{
-"do": "fling",
-"times": 45,
-"name": "e2-end",
-"settle": 2,
-"group": "e2"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 2,
-"shot": false
-},
-{
-"do": "exists",
-"name": "e2-strip",
-"wait": 0.8,
-"shot": false,
-"settle": 0,
-"id": "continue-reading"
-},
-{
-"do": "shot",
-"name": "e2-home",
-"settle": 0.5
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "up",
-"settle": 2.5,
-"shot": false
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-9",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-9",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "e2-re-open",
-"id": "tile-9",
-"settle": 2.5,
-"need": true,
-"group": "e2-re",
-"hit": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "swap",
-"to": "this",
-"fresh": true,
-"name": "swap-this",
-"shot": false,
-"settle": 1.5
-},
-{
-"do": "launch",
-"name": "a-open",
-"args": [],
-"settle": 4
 },
 {
 "do": "root",
@@ -3173,11 +4053,11 @@
 },
 {
 "do": "tap",
-"name": "e3-open",
+"name": "p1-open",
 "id": "tile-10",
 "settle": 2.5,
 "need": true,
-"group": "e3",
+"group": "p1",
 "hit": true,
 "shot": false
 },
@@ -3188,9 +4068,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d0",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e3"
+"group": "p1"
 },
 {
 "do": "drag",
@@ -3199,9 +4079,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d1",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e3"
+"group": "p1"
 },
 {
 "do": "drag",
@@ -3210,9 +4090,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d2",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e3"
+"group": "p1"
 },
 {
 "do": "drag",
@@ -3221,9 +4101,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d3",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e3"
+"group": "p1"
 },
 {
 "do": "drag",
@@ -3232,36 +4112,336 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d4",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e3"
+"group": "p1"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d5",
+"settle": 2.4,
+"shot": false,
+"group": "p1"
 },
 {
 "do": "shot",
-"name": "e3-place",
-"settle": 1,
-"group": "e3"
+"name": "p1-place",
+"settle": 2,
+"group": "p1"
 },
 {
-"do": "fling",
-"times": 45,
-"name": "e3-end",
-"settle": 0.1,
-"group": "e3"
+"do": "tap",
+"name": "c",
+"label": "Contents",
+"type": "button",
+"wait": 2,
+"settle": 1.6,
+"shot": false,
+"group": "p1"
+},
+{
+"do": "tap",
+"name": "p1-to",
+"has": "Sources",
+"type": "button",
+"wait": 2,
+"settle": 2.2,
+"group": "p1",
+"idhas": "contents-"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p1-down",
+"settle": 0.9,
+"shot": false,
+"group": "p1"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p1-down2",
+"settle": 2,
+"group": "p1"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 2,
+"shot": false
+},
+{
+"do": "exists",
+"name": "p1-strip",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "continue-reading"
+},
+{
+"do": "shot",
+"name": "p1-home",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "up",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-10",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-10",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "p1-re-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "p1-re",
+"hit": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "swap",
+"to": "this",
+"fresh": true,
+"name": "swap-this",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "launch",
+"name": "a-open",
+"args": [],
+"settle": 4
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "p2-held",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-10",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-10",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "p2-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "p2",
+"hit": true,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d0",
+"settle": 2.4,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d1",
+"settle": 2.4,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d2",
+"settle": 2.4,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d3",
+"settle": 2.4,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d4",
+"settle": 2.4,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d5",
+"settle": 2.4,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "shot",
+"name": "p2-place",
+"settle": 2,
+"group": "p2"
+},
+{
+"do": "tap",
+"name": "c",
+"label": "Contents",
+"type": "button",
+"wait": 2,
+"settle": 1.6,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "tap",
+"name": "p2-to",
+"has": "Sources",
+"type": "button",
+"wait": 2,
+"settle": 2.2,
+"group": "p2",
+"idhas": "contents-"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p2-down",
+"settle": 0.9,
+"shot": false,
+"group": "p2"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p2-down2",
+"settle": 2,
+"group": "p2"
 },
 {
 "do": "rotate",
 "to": "left",
-"name": "e3-t1",
-"settle": 2.5,
-"group": "e3"
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "e3-t2",
-"settle": 2.5,
-"group": "e3"
+"name": "p2-t1",
+"settle": 3
 },
 {
 "do": "root",
@@ -3279,7 +4459,7 @@
 },
 {
 "do": "exists",
-"name": "e3-strip",
+"name": "p2-strip",
 "wait": 0.8,
 "shot": false,
 "settle": 0,
@@ -3287,7 +4467,7 @@
 },
 {
 "do": "shot",
-"name": "e3-home",
+"name": "p2-home",
 "settle": 0.5
 },
 {
@@ -3331,11 +4511,11 @@
 },
 {
 "do": "tap",
-"name": "e3-re-open",
+"name": "p2-re-open",
 "id": "tile-10",
 "settle": 2.5,
 "need": true,
-"group": "e3-re",
+"group": "p2-re",
 "hit": true
 },
 {
@@ -3357,6 +4537,288 @@
 "name": "a-open",
 "args": [],
 "settle": 4
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "p3-held",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-10",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-10",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "p3-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "p3",
+"hit": true,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d0",
+"settle": 2.4,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d1",
+"settle": 2.4,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d2",
+"settle": 2.4,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d3",
+"settle": 2.4,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d4",
+"settle": 2.4,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d5",
+"settle": 2.4,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "shot",
+"name": "p3-place",
+"settle": 2,
+"group": "p3"
+},
+{
+"do": "tap",
+"name": "c",
+"label": "Contents",
+"type": "button",
+"wait": 2,
+"settle": 1.6,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "tap",
+"name": "p3-to",
+"has": "Sources",
+"type": "button",
+"wait": 2,
+"settle": 2.2,
+"group": "p3",
+"idhas": "contents-"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p3-down",
+"settle": 0.9,
+"shot": false,
+"group": "p3"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p3-down2",
+"settle": 8,
+"group": "p3"
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "p3-t1",
+"settle": 3
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 2,
+"shot": false
+},
+{
+"do": "exists",
+"name": "p3-strip",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "continue-reading"
+},
+{
+"do": "shot",
+"name": "p3-home",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "up",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-10",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-10",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "p3-re-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "p3-re",
+"hit": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "swap",
+"to": "this",
+"fresh": true,
+"name": "swap-this",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "launch",
+"name": "a-open",
+"args": [],
+"settle": 4
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "p4-held",
+"settle": 2.5,
+"shot": false
 },
 {
 "do": "root",
@@ -3392,11 +4854,11 @@
 },
 {
 "do": "tap",
-"name": "e4-open",
+"name": "p4-open",
 "id": "tile-4",
 "settle": 2.5,
 "need": true,
-"group": "e4",
+"group": "p4",
 "hit": true,
 "shot": false
 },
@@ -3407,9 +4869,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d0",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e4"
+"group": "p4"
 },
 {
 "do": "drag",
@@ -3418,9 +4880,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d1",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e4"
+"group": "p4"
 },
 {
 "do": "drag",
@@ -3429,9 +4891,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d2",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e4"
+"group": "p4"
 },
 {
 "do": "drag",
@@ -3440,9 +4902,9 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d3",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e4"
+"group": "p4"
 },
 {
 "do": "drag",
@@ -3451,15 +4913,26 @@
 "seconds": 0.5,
 "hold": 0.05,
 "name": "d4",
-"settle": 4.5,
+"settle": 2.4,
 "shot": false,
-"group": "e4"
+"group": "p4"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d5",
+"settle": 2.4,
+"shot": false,
+"group": "p4"
 },
 {
 "do": "shot",
-"name": "e4-place",
-"settle": 1,
-"group": "e4"
+"name": "p4-place",
+"settle": 2,
+"group": "p4"
 },
 {
 "do": "tap",
@@ -3469,16 +4942,16 @@
 "wait": 2,
 "settle": 1.6,
 "shot": false,
-"group": "e4"
+"group": "p4"
 },
 {
 "do": "tap",
-"name": "e4-to",
+"name": "p4-to",
 "has": "Sources",
 "type": "button",
 "wait": 2,
-"settle": 2.5,
-"group": "e4",
+"settle": 2.2,
+"group": "p4",
 "idhas": "contents-"
 },
 {
@@ -3487,9 +4960,10 @@
 "y2": 0.3,
 "seconds": 0.5,
 "hold": 0.05,
-"name": "e4-sd",
+"name": "p4-down",
 "settle": 0.9,
-"group": "e4"
+"shot": false,
+"group": "p4"
 },
 {
 "do": "drag",
@@ -3497,57 +4971,15 @@
 "y2": 0.3,
 "seconds": 0.5,
 "hold": 0.05,
-"name": "e4-sd2",
+"name": "p4-down2",
 "settle": 2,
-"group": "e4"
+"group": "p4"
 },
 {
-"do": "drag",
-"y1": 0.45,
-"y2": 0.56,
-"seconds": 0.4,
-"hold": 0.05,
-"name": "nn",
-"settle": 1.0,
-"shot": false,
-"group": "e4"
-},
-{
-"do": "tap",
-"name": "c",
-"label": "Contents",
-"type": "button",
-"wait": 2,
-"settle": 1.6,
-"shot": false,
-"group": "e4"
-},
-{
-"do": "tap",
-"name": "e4-ch",
-"has": "Humanizers",
-"type": "button",
-"wait": 2,
-"settle": 2.5,
-"group": "e4",
-"idhas": "contents-"
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "e4-chd",
-"settle": 2,
-"group": "e4"
-},
-{
-"do": "fling",
-"times": 45,
-"name": "e4-end",
-"settle": 2,
-"group": "e4"
+"do": "rotate",
+"to": "left",
+"name": "p4-t1",
+"settle": 3
 },
 {
 "do": "root",
@@ -3565,7 +4997,7 @@
 },
 {
 "do": "exists",
-"name": "e4-strip",
+"name": "p4-strip",
 "wait": 0.8,
 "shot": false,
 "settle": 0,
@@ -3573,7 +5005,7 @@
 },
 {
 "do": "shot",
-"name": "e4-home",
+"name": "p4-home",
 "settle": 0.5
 },
 {
@@ -3617,11 +5049,280 @@
 },
 {
 "do": "tap",
-"name": "e4-re-open",
+"name": "p4-re-open",
 "id": "tile-4",
 "settle": 2.5,
 "need": true,
-"group": "e4-re",
+"group": "p4-re",
+"hit": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "swap",
+"to": "this",
+"fresh": true,
+"name": "swap-this",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "launch",
+"name": "a-open",
+"args": [],
+"settle": 4
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "p5-held",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-10",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-10",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "p5-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "p5",
+"hit": true,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d0",
+"settle": 2.4,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d1",
+"settle": 2.4,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d2",
+"settle": 2.4,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d3",
+"settle": 2.4,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d4",
+"settle": 2.4,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d5",
+"settle": 2.4,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "shot",
+"name": "p5-place",
+"settle": 2,
+"group": "p5"
+},
+{
+"do": "tap",
+"name": "c",
+"label": "Contents",
+"type": "button",
+"wait": 2,
+"settle": 1.6,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "tap",
+"name": "p5-to",
+"has": "Sources",
+"type": "button",
+"wait": 2,
+"settle": 2.2,
+"group": "p5",
+"idhas": "contents-"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p5-down",
+"settle": 0.9,
+"shot": false,
+"group": "p5"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "p5-down2",
+"settle": 2,
+"group": "p5"
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "p5-t1",
+"settle": 3
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 2,
+"shot": false
+},
+{
+"do": "exists",
+"name": "p5-strip",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "continue-reading"
+},
+{
+"do": "shot",
+"name": "p5-home",
+"settle": 0.5
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "up",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-10",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-10",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "p5-re-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "p5-re",
 "hit": true
 },
 {
