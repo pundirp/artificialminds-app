@@ -1,399 +1,76 @@
 {
-"pro": [
+"sea": [
 {
-"do": "swap",
-"to": "this",
-"fresh": true,
-"name": "swap-this",
-"shot": false,
-"settle": 1.5
+"do": "host",
+"what": "browse",
+"to": "index.html",
+"name": "browse-index.html",
+"settle": 1.5,
+"shot": false
 },
 {
-"do": "launch",
-"name": "j7-open",
-"args": [],
+"do": "shot",
+"name": "ws-home",
 "settle": 4
 },
 {
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Search",
-"type": "button",
-"shot": false,
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "f",
-"id": "search-field",
-"wait": 2,
-"settle": 0.8,
-"shot": false
-},
-{
-"do": "clear",
-"n": 12,
-"name": "c",
-"shot": false
-},
-{
-"do": "type",
-"text": "therm",
-"name": "b6-home",
-"settle": 2
-},
-{
 "do": "dump-only",
-"name": "b6-home-l",
+"name": "ws-l",
 "dump": true,
 "all": true,
 "shot": false,
-"settle": 0.2
+"settle": 0.2,
+"in": "site"
 },
 {
-"do": "root",
-"name": "root",
+"do": "tap",
+"name": "ws-open",
+"label": "Search the site",
+"wait": 3,
+"settle": 2,
+"in": "site"
+},
+{
+"do": "dump-only",
+"name": "ws-open-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2,
+"in": "site"
+},
+{
+"do": "film",
+"name": "home-web-search",
 "shot": false,
 "settle": 0.8
 },
 {
-"do": "tap",
-"name": "t",
-"label": "Latest",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Search",
-"type": "button",
-"shot": false,
-"settle": 1.4,
-"wait": 2
-},
-{
-"do": "tap",
-"name": "f",
-"id": "search-field",
-"wait": 2,
-"settle": 0.8,
-"shot": false
-},
-{
-"do": "clear",
-"n": 12,
-"name": "c",
-"shot": false
-},
-{
 "do": "type",
-"text": "therm",
-"name": "b6-latest",
-"settle": 2
+"text": "thermostat",
+"name": "ws-typed",
+"settle": 2.5,
+"in": "site"
 },
 {
-"do": "dump-only",
-"name": "b6-latest-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "t",
-"label": "Gallery",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Search",
-"type": "button",
-"shot": false,
-"settle": 1.4,
-"wait": 2
-},
-{
-"do": "tap",
-"name": "f",
-"id": "search-field",
-"wait": 2,
-"settle": 0.8,
-"shot": false
-},
-{
-"do": "clear",
-"n": 12,
-"name": "c",
-"shot": false
-},
-{
-"do": "type",
-"text": "therm",
-"name": "b6-gallery",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-gallery-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "t",
-"label": "Experiments",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Search",
-"type": "button",
-"shot": false,
-"settle": 1.4,
-"wait": 2
-},
-{
-"do": "tap",
-"name": "f",
-"id": "search-field",
-"wait": 2,
-"settle": 0.8,
-"shot": false
-},
-{
-"do": "clear",
-"n": 12,
-"name": "c",
-"shot": false
-},
-{
-"do": "type",
-"text": "therm",
-"name": "b6-experiments",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-experiments-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "t",
-"label": "Home",
-"type": "button",
-"settle": 1.2,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "tap",
-"name": "f",
-"id": "menu-field",
-"wait": 2,
-"settle": 0.8,
-"shot": false
-},
-{
-"do": "clear",
-"n": 12,
-"name": "c",
-"shot": false
-},
-{
-"do": "type",
-"text": "therm",
-"name": "b6-menu-home",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-menu-home-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "type",
-"text": "\n",
-"name": "b6-menu-home-enter",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-menu-home-enter-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "t",
-"label": "Gallery",
-"type": "button",
-"settle": 1.2,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "tap",
-"name": "f",
-"id": "menu-field",
-"wait": 2,
-"settle": 0.8,
-"shot": false
-},
-{
-"do": "clear",
-"n": 12,
-"name": "c",
-"shot": false
-},
-{
-"do": "type",
-"text": "therm",
-"name": "b6-menu-gallery",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-menu-gallery-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "type",
-"text": "\n",
-"name": "b6-menu-gallery-enter",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-menu-gallery-enter-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-5",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-5",
+"do": "cut",
+"name": "cut",
 "shot": false,
 "settle": 0.3
 },
 {
-"do": "tap",
-"name": "b6-menu-essay-in-open",
-"id": "tile-5",
-"settle": 2.5,
-"need": true,
-"group": "b6-menu-essay-in",
-"hit": true,
-"shot": false
+"do": "dump-only",
+"name": "ws-typed-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2,
+"in": "site"
+},
+{
+"do": "shot",
+"name": "ws-later",
+"settle": 2
 },
 {
 "do": "drag",
@@ -401,9 +78,9 @@
 "y2": 0.3,
 "seconds": 0.5,
 "hold": 0.05,
-"name": "d",
+"name": "ws-down",
 "settle": 0.9,
-"shot": false
+"in": "site"
 },
 {
 "do": "drag",
@@ -411,1182 +88,93 @@
 "y2": 0.3,
 "seconds": 0.5,
 "hold": 0.05,
-"name": "d",
+"name": "ws-down2",
 "settle": 0.9,
-"shot": false
+"in": "site"
 },
 {
-"do": "drag",
-"y1": 0.45,
-"y2": 0.56,
-"seconds": 0.4,
-"hold": 0.05,
-"name": "nn",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "tap",
-"name": "f",
-"id": "menu-field",
-"wait": 2,
-"settle": 0.8,
-"shot": false
-},
-{
-"do": "clear",
-"n": 12,
-"name": "c",
-"shot": false
-},
-{
-"do": "type",
-"text": "therm",
-"name": "b6-menu-essay",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-menu-essay-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "type",
-"text": "\n",
-"name": "b6-menu-essay-enter",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-menu-essay-enter-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
+"do": "host",
+"what": "browse",
+"to": "site-map/site-map.html",
+"name": "browse-site-map/site-map.html",
 "settle": 1.5,
 "shot": false
-},
-{
-"do": "tap",
-"name": "b6-menu-experiment-in-open",
-"has": "The Mirror Search",
-"type": "button",
-"settle": 2,
-"need": true,
-"group": "b6-menu-experiment-in",
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "tap",
-"name": "f",
-"id": "menu-field",
-"wait": 2,
-"settle": 0.8,
-"shot": false
-},
-{
-"do": "clear",
-"n": 12,
-"name": "c",
-"shot": false
-},
-{
-"do": "type",
-"text": "therm",
-"name": "b6-menu-experiment",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-menu-experiment-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "type",
-"text": "\n",
-"name": "b6-menu-experiment-enter",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-menu-experiment-enter-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Search",
-"type": "button",
-"shot": false,
-"settle": 1.4
-},
-{
-"do": "tap",
-"id": "search-field",
-"name": "f",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "type",
-"text": "octopus",
-"name": "ty",
-"settle": 1.8,
-"shot": false
-},
-{
-"do": "tap",
-"name": "b6-menu-search-in",
-"id": "search-row",
-"settle": 2.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "tap",
-"name": "f",
-"id": "menu-field",
-"wait": 2,
-"settle": 0.8,
-"shot": false
-},
-{
-"do": "clear",
-"n": 12,
-"name": "c",
-"shot": false
-},
-{
-"do": "type",
-"text": "therm",
-"name": "b6-menu-search",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-menu-search-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "type",
-"text": "\n",
-"name": "b6-menu-search-enter",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-menu-search-enter-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "tap",
-"name": "b6-menu-about-in",
-"id": "menu-about",
-"wait": 2,
-"settle": 2.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "tap",
-"name": "f",
-"id": "menu-field",
-"wait": 2,
-"settle": 0.8,
-"shot": false
-},
-{
-"do": "clear",
-"n": 12,
-"name": "c",
-"shot": false
-},
-{
-"do": "type",
-"text": "therm",
-"name": "b6-menu-about",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-menu-about-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "type",
-"text": "\n",
-"name": "b6-menu-about-enter",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-menu-about-enter-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "b6-glass-experiment-in-open",
-"has": "The Mirror Search",
-"type": "button",
-"settle": 2,
-"need": true,
-"group": "b6-glass-experiment-in",
-"shot": false
-},
-{
-"do": "tap",
-"name": "b6-glass-experiment-open",
-"label": "Search",
-"type": "button",
-"wait": 1.5,
-"settle": 1.6
-},
-{
-"do": "type",
-"text": "therm",
-"name": "b6-glass-experiment",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-glass-experiment-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Search",
-"type": "button",
-"shot": false,
-"settle": 1.4
-},
-{
-"do": "tap",
-"id": "search-field",
-"name": "f",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "type",
-"text": "octopus",
-"name": "ty",
-"settle": 1.8,
-"shot": false
-},
-{
-"do": "tap",
-"name": "b6-glass-search-in",
-"id": "search-row",
-"settle": 2.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "b6-glass-search-open",
-"label": "Search",
-"type": "button",
-"wait": 1.5,
-"settle": 1.6
-},
-{
-"do": "type",
-"text": "therm",
-"name": "b6-glass-search",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-glass-search-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "tap",
-"name": "b6-glass-about-in",
-"id": "menu-about",
-"wait": 2,
-"settle": 2.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "b6-glass-about-open",
-"label": "Search",
-"type": "button",
-"wait": 1.5,
-"settle": 1.6
-},
-{
-"do": "type",
-"text": "therm",
-"name": "b6-glass-about",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-glass-about-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "tap",
-"name": "b6-map",
-"has": "Full site map",
-"wait": 2,
-"settle": 1.5
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-}
-],
-"se": [
-{
-"do": "swap",
-"to": "this",
-"fresh": true,
-"name": "swap-this",
-"shot": false,
-"settle": 1.5
-},
-{
-"do": "launch",
-"name": "j7-open",
-"args": [],
-"settle": 4
-},
-{
-"do": "launch",
-"name": "w-a",
-"args": [],
-"settle": 4
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "wait",
-"seconds": 3,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "home",
-"name": "hh",
-"settle": 2,
-"shot": false
-},
-{
-"do": "pressxy",
-"x": 0.5,
-"y": 0.7,
-"seconds": 2.2,
-"name": "b5-w1",
-"settle": 1.5,
-"shot": false,
-"in": "springboard"
-},
-{
-"do": "tap",
-"name": "w2",
-"label": "Edit",
-"type": "button",
-"wait": 3,
-"settle": 1.5,
-"shot": false,
-"in": "springboard"
-},
-{
-"do": "tap",
-"name": "w3",
-"label": "Add Widget",
-"type": "button",
-"wait": 3,
-"settle": 3,
-"shot": false,
-"in": "springboard"
-},
-{
-"do": "tap",
-"name": "w4",
-"type": "search",
-"wait": 4,
-"settle": 1.5,
-"shot": false,
-"in": "springboard"
-},
-{
-"do": "type",
-"text": "Artificial",
-"name": "w5",
-"settle": 2.5,
-"shot": false,
-"in": "springboard"
-},
-{
-"do": "tap",
-"name": "w6",
-"has": "Artificial Minds",
-"wait": 4,
-"settle": 4,
-"shot": false,
-"in": "springboard"
-},
-{
-"do": "tap",
-"name": "w7",
-"has": "Add Widget",
-"type": "button",
-"wait": 3,
-"settle": 4,
-"shot": false,
-"in": "springboard"
-},
-{
-"do": "tap",
-"name": "w8",
-"label": "Done",
-"type": "button",
-"wait": 3,
-"settle": 2,
-"shot": false,
-"in": "springboard"
 },
 {
 "do": "shot",
-"name": "b5-widget0",
-"settle": 5,
-"in": "springboard"
+"name": "ws-map",
+"settle": 4
 },
 {
 "do": "dump-only",
-"name": "b5-widget0-l",
+"name": "ws-map-l",
 "dump": true,
 "all": true,
 "shot": false,
 "settle": 0.2,
-"in": "springboard"
-},
-{
-"do": "front",
-"name": "fr",
-"settle": 2,
-"shot": false
-},
-{
-"do": "home",
-"name": "hh",
-"settle": 6,
-"shot": false
-},
-{
-"do": "shot",
-"name": "b5-widget",
-"settle": 1,
-"in": "springboard"
-},
-{
-"do": "dump-only",
-"name": "b5-widget-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2,
-"in": "springboard"
-},
-{
-"do": "front",
-"name": "fr",
-"settle": 2,
-"shot": false
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
+"in": "site"
 },
 {
 "do": "tap",
-"name": "t",
-"label": "Latest",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "home",
-"name": "hh",
-"settle": 2,
-"shot": false
-},
-{
-"do": "tap",
-"name": "b5-widget-go",
-"has": "picture",
+"name": "ws-map-field",
+"label": "Search the site",
 "wait": 3,
-"settle": 4,
-"shot": false,
-"in": "springboard"
+"settle": 2,
+"in": "site"
 },
 {
-"do": "front",
-"name": "fr",
-"settle": 1
-},
-{
-"do": "shot",
-"name": "b5-widget-in"
-},
-{
-"do": "tap",
-"name": "b5-widget",
-"id": "viewer-close",
-"wait": 2,
-"settle": 2
-},
-{
-"do": "exists",
-"name": "b5-widget=settings",
-"wait": 0.4,
-"shot": false,
-"settle": 0,
-"id": "size-slider"
-},
-{
-"do": "exists",
-"name": "b5-widget=reader",
-"wait": 0.4,
-"shot": false,
-"settle": 0,
-"id": "reader-home"
-},
-{
-"do": "exists",
-"name": "b5-widget=arrow",
-"wait": 0.4,
-"shot": false,
-"settle": 0,
-"id": "reader-back"
-},
-{
-"do": "root",
-"name": "root",
+"do": "film",
+"name": "home-web-map",
 "shot": false,
 "settle": 0.8
-}
-],
-"ipad": [
-{
-"do": "swap",
-"to": "this",
-"fresh": true,
-"name": "swap-this",
-"shot": false,
-"settle": 1.5
-},
-{
-"do": "launch",
-"name": "j7-open",
-"args": [],
-"settle": 4
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Search",
-"type": "button",
-"shot": false,
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "f",
-"id": "search-field",
-"wait": 2,
-"settle": 0.8,
-"shot": false
-},
-{
-"do": "clear",
-"n": 12,
-"name": "c",
-"shot": false
 },
 {
 "do": "type",
-"text": "therm",
-"name": "b6-home",
-"settle": 2
+"text": "thermostat",
+"name": "ws-map-typed",
+"settle": 2.5,
+"in": "site"
 },
 {
-"do": "dump-only",
-"name": "b6-home-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "t",
-"label": "Latest",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Search",
-"type": "button",
-"shot": false,
-"settle": 1.4,
-"wait": 2
-},
-{
-"do": "tap",
-"name": "f",
-"id": "search-field",
-"wait": 2,
-"settle": 0.8,
-"shot": false
-},
-{
-"do": "clear",
-"n": 12,
-"name": "c",
-"shot": false
-},
-{
-"do": "type",
-"text": "therm",
-"name": "b6-latest",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-latest-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "t",
-"label": "Gallery",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Search",
-"type": "button",
-"shot": false,
-"settle": 1.4,
-"wait": 2
-},
-{
-"do": "tap",
-"name": "f",
-"id": "search-field",
-"wait": 2,
-"settle": 0.8,
-"shot": false
-},
-{
-"do": "clear",
-"n": 12,
-"name": "c",
-"shot": false
-},
-{
-"do": "type",
-"text": "therm",
-"name": "b6-gallery",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-gallery-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "t",
-"label": "Experiments",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Search",
-"type": "button",
-"shot": false,
-"settle": 1.4,
-"wait": 2
-},
-{
-"do": "tap",
-"name": "f",
-"id": "search-field",
-"wait": 2,
-"settle": 0.8,
-"shot": false
-},
-{
-"do": "clear",
-"n": 12,
-"name": "c",
-"shot": false
-},
-{
-"do": "type",
-"text": "therm",
-"name": "b6-experiments",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-experiments-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "t",
-"label": "Home",
-"settle": 1.2,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "tap",
-"name": "f",
-"id": "menu-field",
-"wait": 2,
-"settle": 0.8,
-"shot": false
-},
-{
-"do": "clear",
-"n": 12,
-"name": "c",
-"shot": false
-},
-{
-"do": "type",
-"text": "therm",
-"name": "b6-menu-home",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-menu-home-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "type",
-"text": "\n",
-"name": "b6-menu-home-enter",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-menu-home-enter-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "t",
-"label": "Gallery",
-"settle": 1.2,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "tap",
-"name": "f",
-"id": "menu-field",
-"wait": 2,
-"settle": 0.8,
-"shot": false
-},
-{
-"do": "clear",
-"n": 12,
-"name": "c",
-"shot": false
-},
-{
-"do": "type",
-"text": "therm",
-"name": "b6-menu-gallery",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-menu-gallery-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "type",
-"text": "\n",
-"name": "b6-menu-gallery-enter",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-menu-gallery-enter-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-5",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-5",
+"do": "cut",
+"name": "cut",
 "shot": false,
 "settle": 0.3
 },
 {
-"do": "tap",
-"name": "b6-menu-essay-in-open",
-"id": "tile-5",
-"settle": 2.5,
-"need": true,
-"group": "b6-menu-essay-in",
-"hit": true,
+"do": "shot",
+"name": "ws-map-later",
+"settle": 2
+},
+{
+"do": "host",
+"what": "browse",
+"to": "index.html",
+"name": "browse-index.html",
+"settle": 1.5,
 "shot": false
+},
+{
+"do": "shot",
+"name": "ws-h2",
+"settle": 3
+},
+{
+"do": "tap",
+"name": "ws-menu",
+"label": "Menu",
+"wait": 3,
+"settle": 2,
+"in": "site"
+},
+{
+"do": "dump-only",
+"name": "ws-menu-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2,
+"in": "site"
 },
 {
 "do": "drag",
@@ -1594,793 +182,197 @@
 "y2": 0.3,
 "seconds": 0.5,
 "hold": 0.05,
-"name": "d",
+"name": "ws-menu-d",
 "settle": 0.9,
-"shot": false
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "d",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "drag",
-"y1": 0.45,
-"y2": 0.56,
-"seconds": 0.4,
-"hold": 0.05,
-"name": "nn",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "tap",
-"name": "f",
-"id": "menu-field",
-"wait": 2,
-"settle": 0.8,
-"shot": false
-},
-{
-"do": "clear",
-"n": 12,
-"name": "c",
-"shot": false
-},
-{
-"do": "type",
-"text": "therm",
-"name": "b6-menu-essay",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-menu-essay-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "type",
-"text": "\n",
-"name": "b6-menu-essay-enter",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-menu-essay-enter-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "b6-menu-experiment-in-open",
-"has": "The Mirror Search",
-"type": "button",
-"settle": 2,
-"need": true,
-"group": "b6-menu-experiment-in",
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "tap",
-"name": "f",
-"id": "menu-field",
-"wait": 2,
-"settle": 0.8,
-"shot": false
-},
-{
-"do": "clear",
-"n": 12,
-"name": "c",
-"shot": false
-},
-{
-"do": "type",
-"text": "therm",
-"name": "b6-menu-experiment",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-menu-experiment-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "type",
-"text": "\n",
-"name": "b6-menu-experiment-enter",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-menu-experiment-enter-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Search",
-"type": "button",
-"shot": false,
-"settle": 1.4
-},
-{
-"do": "tap",
-"id": "search-field",
-"name": "f",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "type",
-"text": "octopus",
-"name": "ty",
-"settle": 1.8,
-"shot": false
-},
-{
-"do": "tap",
-"name": "b6-menu-search-in",
-"id": "search-row",
-"settle": 2.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "tap",
-"name": "f",
-"id": "menu-field",
-"wait": 2,
-"settle": 0.8,
-"shot": false
-},
-{
-"do": "clear",
-"n": 12,
-"name": "c",
-"shot": false
-},
-{
-"do": "type",
-"text": "therm",
-"name": "b6-menu-search",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-menu-search-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "type",
-"text": "\n",
-"name": "b6-menu-search-enter",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-menu-search-enter-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "tap",
-"name": "b6-menu-about-in",
-"id": "menu-about",
-"wait": 2,
-"settle": 2.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "tap",
-"name": "f",
-"id": "menu-field",
-"wait": 2,
-"settle": 0.8,
-"shot": false
-},
-{
-"do": "clear",
-"n": 12,
-"name": "c",
-"shot": false
-},
-{
-"do": "type",
-"text": "therm",
-"name": "b6-menu-about",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-menu-about-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "type",
-"text": "\n",
-"name": "b6-menu-about-enter",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-menu-about-enter-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "b6-glass-experiment-in-open",
-"has": "The Mirror Search",
-"type": "button",
-"settle": 2,
-"need": true,
-"group": "b6-glass-experiment-in",
-"shot": false
-},
-{
-"do": "tap",
-"name": "b6-glass-experiment-open",
-"label": "Search",
-"type": "button",
-"wait": 1.5,
-"settle": 1.6
-},
-{
-"do": "type",
-"text": "therm",
-"name": "b6-glass-experiment",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-glass-experiment-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Search",
-"type": "button",
-"shot": false,
-"settle": 1.4
-},
-{
-"do": "tap",
-"id": "search-field",
-"name": "f",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "type",
-"text": "octopus",
-"name": "ty",
-"settle": 1.8,
-"shot": false
-},
-{
-"do": "tap",
-"name": "b6-glass-search-in",
-"id": "search-row",
-"settle": 2.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "b6-glass-search-open",
-"label": "Search",
-"type": "button",
-"wait": 1.5,
-"settle": 1.6
-},
-{
-"do": "type",
-"text": "therm",
-"name": "b6-glass-search",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-glass-search-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "tap",
-"name": "b6-glass-about-in",
-"id": "menu-about",
-"wait": 2,
-"settle": 2.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "b6-glass-about-open",
-"label": "Search",
-"type": "button",
-"wait": 1.5,
-"settle": 1.6
-},
-{
-"do": "type",
-"text": "therm",
-"name": "b6-glass-about",
-"settle": 2
-},
-{
-"do": "dump-only",
-"name": "b6-glass-about-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "tap",
-"name": "b6-map",
-"has": "Full site map",
-"wait": 2,
-"settle": 1.5
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
+"in": "site"
 }
 ],
-"mini": [
+"proa": [
 {
-"do": "swap",
-"to": "this",
-"fresh": true,
-"name": "swap-this",
-"shot": false,
-"settle": 1.5
-},
-{
-"do": "launch",
-"name": "j7-open",
-"args": [],
-"settle": 4
-},
-{
-"do": "launch",
-"name": "w-a",
-"args": [],
-"settle": 4
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "wait",
-"seconds": 3,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "home",
-"name": "hh",
-"settle": 2,
+"do": "host",
+"what": "browse",
+"to": "index.html",
+"name": "browse-index.html",
+"settle": 1.5,
 "shot": false
 },
 {
-"do": "pressxy",
-"x": 0.5,
-"y": 0.7,
-"seconds": 2.2,
-"name": "b5-w1",
-"settle": 1.5,
+"do": "shot",
+"name": "ws-home",
+"settle": 4
+},
+{
+"do": "dump-only",
+"name": "ws-l",
+"dump": true,
+"all": true,
 "shot": false,
-"in": "springboard"
+"settle": 0.2,
+"in": "site"
 },
 {
 "do": "tap",
-"name": "w2",
-"label": "Edit",
-"type": "button",
+"name": "ws-open",
+"label": "Search the site",
 "wait": 3,
-"settle": 1.5,
-"shot": false,
-"in": "springboard"
+"settle": 2,
+"in": "site"
 },
 {
-"do": "tap",
-"name": "w3",
-"label": "Add Widget",
-"type": "button",
-"wait": 3,
-"settle": 3,
+"do": "dump-only",
+"name": "ws-open-l",
+"dump": true,
+"all": true,
 "shot": false,
-"in": "springboard"
+"settle": 0.2,
+"in": "site"
 },
 {
-"do": "tap",
-"name": "w4",
-"type": "search",
-"wait": 4,
-"settle": 1.5,
+"do": "film",
+"name": "home-web-search",
 "shot": false,
-"in": "springboard"
+"settle": 0.8
 },
 {
 "do": "type",
-"text": "Artificial",
-"name": "w5",
+"text": "thermostat",
+"name": "ws-typed",
 "settle": 2.5,
-"shot": false,
-"in": "springboard"
+"in": "site"
 },
 {
-"do": "tap",
-"name": "w6",
-"has": "Artificial Minds",
-"wait": 4,
-"settle": 4,
+"do": "cut",
+"name": "cut",
 "shot": false,
-"in": "springboard"
-},
-{
-"do": "tap",
-"name": "w7",
-"has": "Add Widget",
-"type": "button",
-"wait": 3,
-"settle": 4,
-"shot": false,
-"in": "springboard"
-},
-{
-"do": "tap",
-"name": "w8",
-"label": "Done",
-"type": "button",
-"wait": 3,
-"settle": 2,
-"shot": false,
-"in": "springboard"
-},
-{
-"do": "shot",
-"name": "b5-widget0",
-"settle": 5,
-"in": "springboard"
+"settle": 0.3
 },
 {
 "do": "dump-only",
-"name": "b5-widget0-l",
+"name": "ws-typed-l",
 "dump": true,
 "all": true,
 "shot": false,
 "settle": 0.2,
-"in": "springboard"
-},
-{
-"do": "front",
-"name": "fr",
-"settle": 2,
-"shot": false
-},
-{
-"do": "home",
-"name": "hh",
-"settle": 6,
-"shot": false
+"in": "site"
 },
 {
 "do": "shot",
-"name": "b5-widget",
-"settle": 1,
-"in": "springboard"
+"name": "ws-later",
+"settle": 2
 },
 {
-"do": "dump-only",
-"name": "b5-widget-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2,
-"in": "springboard"
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "ws-down",
+"settle": 0.9,
+"in": "site"
 },
 {
-"do": "front",
-"name": "fr",
-"settle": 2,
-"shot": false
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "ws-down2",
+"settle": 0.9,
+"in": "site"
 },
 {
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "t",
-"label": "Latest",
+"do": "host",
+"what": "browse",
+"to": "site-map/site-map.html",
+"name": "browse-site-map/site-map.html",
 "settle": 1.5,
 "shot": false
 },
 {
-"do": "home",
-"name": "hh",
-"settle": 2,
-"shot": false
+"do": "shot",
+"name": "ws-map",
+"settle": 4
+},
+{
+"do": "dump-only",
+"name": "ws-map-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2,
+"in": "site"
 },
 {
 "do": "tap",
-"name": "b5-widget-go",
-"has": "picture",
+"name": "ws-map-field",
+"label": "Search the site",
 "wait": 3,
-"settle": 4,
-"shot": false,
-"in": "springboard"
+"settle": 2,
+"in": "site"
 },
 {
-"do": "front",
-"name": "fr",
-"settle": 1
+"do": "film",
+"name": "home-web-map",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "type",
+"text": "thermostat",
+"name": "ws-map-typed",
+"settle": 2.5,
+"in": "site"
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
 },
 {
 "do": "shot",
-"name": "b5-widget-in"
-},
-{
-"do": "tap",
-"name": "b5-widget",
-"id": "viewer-close",
-"wait": 2,
+"name": "ws-map-later",
 "settle": 2
 },
 {
-"do": "exists",
-"name": "b5-widget=settings",
-"wait": 0.4,
-"shot": false,
-"settle": 0,
-"id": "size-slider"
+"do": "host",
+"what": "browse",
+"to": "index.html",
+"name": "browse-index.html",
+"settle": 1.5,
+"shot": false
 },
 {
-"do": "exists",
-"name": "b5-widget=reader",
-"wait": 0.4,
-"shot": false,
-"settle": 0,
-"id": "reader-home"
+"do": "shot",
+"name": "ws-h2",
+"settle": 3
 },
 {
-"do": "exists",
-"name": "b5-widget=arrow",
-"wait": 0.4,
-"shot": false,
-"settle": 0,
-"id": "reader-back"
+"do": "tap",
+"name": "ws-menu",
+"label": "Menu",
+"wait": 3,
+"settle": 2,
+"in": "site"
 },
 {
-"do": "root",
-"name": "root",
+"do": "dump-only",
+"name": "ws-menu-l",
+"dump": true,
+"all": true,
 "shot": false,
-"settle": 0.8
+"settle": 0.2,
+"in": "site"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "ws-menu-d",
+"settle": 0.9,
+"in": "site"
 }
 ]
 }
