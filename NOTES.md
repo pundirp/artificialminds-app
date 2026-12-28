@@ -1201,8 +1201,8 @@ script and style do the folding, byte for byte. `reader.js` works round them and
 
 The owner: Amazon allows an affiliate's links only in an app that it has accepted, so the app sends none out and earns nothing. The website keeps them, and no file in `Pages/` changes.
 - On the page: `plainShop` in `reader.js`, called by `tidyTop`, so essays, other pages and experiments all have it. It takes the affiliate's part out of
-  every link to Amazon, also of one that comes or changes later (each book of the Canon sets its link as it opens). The menu of a long press, a copy, a drag and
-  a source note take the address from there. It also takes out the sentence "As an Amazon Associate, I earn from qualifying purchases.", in that wording.
+  every link to Amazon, also of one that comes or changes later (each book of the Canon sets its link as it opens). A copy of the words, a drag and a source
+  note take the address from there. A long press selects words here and shows no menu of the link (`allowsLinkPreview` is off). It also takes out the sentence "As an Amazon Associate, I earn from qualifying purchases.", in that wording.
 - On the way out: `LinkRouter.plainShop`, for a tap, a new window, a source note and any address the app opens.
 - The two have one list of names (tag, linkCode, ref and so on), written twice. `Fixtures/shop-links.json` holds both to the same answers.
 - A short address (amzn.to, a.co) hides what it carries, so nothing can be taken out of it. `check_bundle.py` refuses one in the bundle. It does not see

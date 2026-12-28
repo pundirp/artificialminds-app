@@ -1535,8 +1535,8 @@
   /* am-top-begin */
   /* A link to Amazon leaves the app without the part of its address that names an affiliate, and the sentence about
      earning by such links is not shown (the owner, 28 December 2026). The website keeps both. The link itself is made
-     plain, since the menu of a long press, a copy and a drag take the address from the page, and it is made plain again
-     when the page's script gives it a new one. LinkRouter.plainShop does the same to an address on its way out. */
+     plain, since a copy of the words and a drag take the address from the page, and it is made plain again when the
+     page's script gives it a new one. LinkRouter.plainShop does the same to an address on its way out. */
   function plainShop() {
     function plain(href) {
       var u;
