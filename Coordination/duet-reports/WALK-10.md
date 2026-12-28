@@ -5,6 +5,7 @@
 | Job of brief 11 | State |
 |---|---|
 | 2. The build meant for App Review | Done. `fb0194c2` is ready: yes. So is the newer `203406d9`. |
+| 6. Build 64 | Begun on the newest `main`, `9b630224`, before the GO. The logo's juggle is right, with one small thing that can wait. Ten books on Amazon and the eleven steps still run. |
 | 1. The file that lets the app follow the website | Done. The tool is written, and the rehearsal of launch day held in all cases but one. The one is an essay that is taken off while a reader has it open. The tool now works around it, and I saw that this holds. |
 | 3. The reviewer who wants to say no | Done, with nine points below. None of them has to hold this build. |
 | 4. The app in other lives of a phone | Contrast, motion, dark mode, the largest text and a full disk are right. Four languages and bold text are still to come. |
@@ -12,7 +13,7 @@
 
 **What the next agent has to do first, if I stop here:** nothing waits on a repair. The plans for all walks are in the branch `duet/walk11`, and the branch `duet/app-json` holds the tool.
 
-I walked `fb0194c2` on 28 December 2026, on simulators. I made the build myself from that commit. The site's copy stood at `9a416fab`.
+For job 2 I walked `fb0194c2` on 28 December 2026, on simulators. I made the build myself from that commit. The site's copy stood at `9a416fab`.
 
 ## Job 2. The build meant for App Review
 
@@ -120,6 +121,30 @@ It came to `main` in the afternoon. It is `fb0194c2` with one change: the links 
 | "The AI-Future Canon" | iPhone 17 Pro, iPad Pro | [A book](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52360306140/round-1/pro/003-cn-book.jpg) opens with its button, and [the foot of the page](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52360306140/round-1/pro/004-cn2-foot.jpg) has no line about earning. I did not follow a link to Amazon. |
 
 `203406d9` is as ready for App Review as `fb0194c2`, and its notes fit the app. If it becomes the build, I would send that one.
+
+## Job 6. Build 64
+
+I am not done with this build. Line 1 of the brief had no GO yet at 20:13 UTC, so I took the newest commit on `main`, `9b630224`. It has the Amazon links without the affiliate's part, the logo's juggle and the owner's new words for the store. The ten books and the eleven steps still run.
+
+### The logo juggles its dots
+
+A tap on the logo goes Home at once from every kind of screen, and [the three dots change places once](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/juggle.jpg) in 0.8 seconds. I filmed each case on iPhone 17 Pro and iPad Pro 13: Home, Home far down, Home with a card open, Latest, Experiments, the gallery, an essay, an experiment, a page opened from Search and the privacy policy over Settings. On the open Duo I looked at pictures, because the Duo's simulator takes no films.
+
+| What I tried | What the app did |
+|---|---|
+| Seven quick taps on Home, on iPhone 17 Pro, iPhone SE and iPad Pro | A tap in the middle of a juggle starts nothing new. The next tap after its end starts the next one. |
+| A tap on a card in the middle | The card opens, and the juggle goes on to its end. |
+| Another tab, or Menu, in the middle | The new screen comes, and the name is whole when Home comes back. |
+| The app left in the middle | [The name is whole](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52373789596/round-1/pro/026-jaway-after.jpg) on the way back. |
+| A swipe back from an essay | Nothing moves. |
+| Reduce Motion, on iPhone SE | Home comes and [nothing juggles](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52373789596/round-1/se/031-jstill-after.jpg). |
+| The largest text, on iPhone SE | The throws are lower, and [no dot touches the clock](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52373789596/round-1/se/021-jz-air-ax5.jpg). |
+| The dots held in the air, then the phone turned | They stand over the right letters [on iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52373789596/round-1/se/006-jz-side.jpg) and [on the folded Duo](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52373789596/round-1/duo/006-jz-side.jpg). |
+| The open Duo | [The dots fly](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52373789596/round-1/duo/013-jz-air-open.jpg) and [come to rest](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52373789596/round-1/duo/015-jz-end-open.jpg). |
+
+**At rest the name is the same.** I laid Home's bar over the pictures of `fb0194c2` from this morning. On iPhone 17 Pro, iPhone SE and iPad Pro no pixel differs.
+
+**One small thing, and it can wait.** I tapped the logo and turned the device within half a second. While the screen turns, [three letters i stand beside their places](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/juggle-turn.jpg) for about a quarter of a second. When the turn ends the name is right. It is the same on iPhone 17 Pro, iPhone SE and iPad Pro.
 
 ## Job 1. The file that lets the app follow the website
 
