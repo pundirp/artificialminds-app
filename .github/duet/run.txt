@@ -1,8 +1,8 @@
-the figures that move sideways in the attention essay, Human or Machine on iPhone SE
-app: main 53556c3c
-devices: sea seb mini
-commit: 53556c3c8310cfa6f367146d061d537032d26271
-site: ab86eee16c22bc9bf7bda709c423618e6df7e4e4
+The eleven review steps on iPhone 17 Pro and iPhone SE
+app: main 892a6d76
+devices: pro se
+commit: 892a6d7675d6b65ea78d4da41c1913d310b5f1b8
+site: ec7846cca2df345a6594d896f626ca6d59974f7b
 wait: 5
 where: mac
-try: 192424
+try: 001144

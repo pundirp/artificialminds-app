@@ -1,0 +1,472 @@
+{
+"pro": [
+{
+"do": "swap",
+"to": "this",
+"fresh": true,
+"name": "swap-this",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "launch",
+"name": "r10-first-open",
+"args": [],
+"settle": 5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "wait",
+"seconds": 5,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "home",
+"name": "r10-home",
+"settle": 2
+},
+{
+"do": "pressxy",
+"x": 0.5,
+"y": 0.7,
+"seconds": 2.2,
+"name": "r10-held",
+"settle": 1.5,
+"in": "springboard"
+},
+{
+"do": "tap",
+"name": "r10-edit",
+"label": "Edit",
+"type": "button",
+"wait": 3,
+"settle": 1.5,
+"in": "springboard"
+},
+{
+"do": "tap",
+"name": "r10-add",
+"label": "Add Widget",
+"type": "button",
+"wait": 3,
+"settle": 3,
+"in": "springboard"
+},
+{
+"do": "tap",
+"name": "r10-field",
+"type": "search",
+"wait": 4,
+"settle": 1.5,
+"in": "springboard"
+},
+{
+"do": "type",
+"text": "Artificial",
+"name": "r10-typed",
+"settle": 2.5,
+"in": "springboard"
+},
+{
+"do": "tap",
+"name": "r10-ours",
+"has": "Artificial Minds",
+"wait": 4,
+"settle": 4,
+"in": "springboard"
+},
+{
+"do": "dump-only",
+"name": "r10-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2,
+"in": "springboard"
+},
+{
+"do": "drag",
+"x1": 0.62,
+"y1": 0.5,
+"x2": 0.38,
+"y2": 0.5,
+"seconds": 0.25,
+"hold": 0,
+"name": "r10-medium",
+"settle": 3,
+"in": "springboard"
+},
+{
+"do": "drag",
+"x1": 0.62,
+"y1": 0.5,
+"x2": 0.38,
+"y2": 0.5,
+"seconds": 0.25,
+"hold": 0,
+"name": "r10-large",
+"settle": 3,
+"in": "springboard"
+},
+{
+"do": "drag",
+"x1": 0.62,
+"y1": 0.5,
+"x2": 0.38,
+"y2": 0.5,
+"seconds": 0.25,
+"hold": 0,
+"name": "r10-more",
+"settle": 3,
+"in": "springboard"
+},
+{
+"do": "tap",
+"name": "r10-placed",
+"has": "Add Widget",
+"type": "button",
+"wait": 3,
+"settle": 4,
+"in": "springboard"
+},
+{
+"do": "tap",
+"name": "r10-done",
+"label": "Done",
+"type": "button",
+"wait": 3,
+"settle": 2,
+"in": "springboard"
+},
+{
+"do": "shot",
+"name": "r10-on-screen",
+"settle": 5,
+"in": "springboard"
+},
+{
+"do": "swap",
+"to": "this",
+"fresh": true,
+"name": "swap-this",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "launch",
+"name": "r11-first-open",
+"args": [],
+"settle": 5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "wait",
+"seconds": 12,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "home",
+"name": "r11-home",
+"settle": 2
+},
+{
+"do": "drag",
+"x1": 0.5,
+"y1": 0.45,
+"x2": 0.5,
+"y2": 0.75,
+"seconds": 0.3,
+"hold": 0,
+"name": "r11-pulled",
+"settle": 2,
+"in": "springboard"
+},
+{
+"do": "type",
+"text": "Aldous Finch",
+"name": "r11-typed",
+"settle": 5,
+"in": "spotlight"
+},
+{
+"do": "dump-only",
+"name": "r11-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2,
+"in": "spotlight"
+},
+{
+"do": "tap",
+"type": "cell",
+"has": "Aldous Finch",
+"name": "r11-ours",
+"settle": 5,
+"wait": 3,
+"in": "spotlight"
+},
+{
+"do": "frames",
+"name": "r11-then",
+"settle": 1
+},
+{
+"do": "host",
+"what": "crashes",
+"to": "st-up",
+"name": "crashes-st-up",
+"shot": false,
+"settle": 0
+}
+],
+"se": [
+{
+"do": "swap",
+"to": "this",
+"fresh": true,
+"name": "swap-this",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "launch",
+"name": "r10-first-open",
+"args": [],
+"settle": 5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "wait",
+"seconds": 5,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "home",
+"name": "r10-home",
+"settle": 2
+},
+{
+"do": "pressxy",
+"x": 0.5,
+"y": 0.7,
+"seconds": 2.2,
+"name": "r10-held",
+"settle": 1.5,
+"in": "springboard"
+},
+{
+"do": "tap",
+"name": "r10-edit",
+"label": "Edit",
+"type": "button",
+"wait": 3,
+"settle": 1.5,
+"in": "springboard"
+},
+{
+"do": "tap",
+"name": "r10-add",
+"label": "Add Widget",
+"type": "button",
+"wait": 3,
+"settle": 3,
+"in": "springboard"
+},
+{
+"do": "tap",
+"name": "r10-field",
+"type": "search",
+"wait": 4,
+"settle": 1.5,
+"in": "springboard"
+},
+{
+"do": "type",
+"text": "Artificial",
+"name": "r10-typed",
+"settle": 2.5,
+"in": "springboard"
+},
+{
+"do": "tap",
+"name": "r10-ours",
+"has": "Artificial Minds",
+"wait": 4,
+"settle": 4,
+"in": "springboard"
+},
+{
+"do": "dump-only",
+"name": "r10-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2,
+"in": "springboard"
+},
+{
+"do": "drag",
+"x1": 0.62,
+"y1": 0.5,
+"x2": 0.38,
+"y2": 0.5,
+"seconds": 0.25,
+"hold": 0,
+"name": "r10-medium",
+"settle": 3,
+"in": "springboard"
+},
+{
+"do": "drag",
+"x1": 0.62,
+"y1": 0.5,
+"x2": 0.38,
+"y2": 0.5,
+"seconds": 0.25,
+"hold": 0,
+"name": "r10-large",
+"settle": 3,
+"in": "springboard"
+},
+{
+"do": "drag",
+"x1": 0.62,
+"y1": 0.5,
+"x2": 0.38,
+"y2": 0.5,
+"seconds": 0.25,
+"hold": 0,
+"name": "r10-more",
+"settle": 3,
+"in": "springboard"
+},
+{
+"do": "tap",
+"name": "r10-placed",
+"has": "Add Widget",
+"type": "button",
+"wait": 3,
+"settle": 4,
+"in": "springboard"
+},
+{
+"do": "tap",
+"name": "r10-done",
+"label": "Done",
+"type": "button",
+"wait": 3,
+"settle": 2,
+"in": "springboard"
+},
+{
+"do": "shot",
+"name": "r10-on-screen",
+"settle": 5,
+"in": "springboard"
+},
+{
+"do": "swap",
+"to": "this",
+"fresh": true,
+"name": "swap-this",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "launch",
+"name": "r11-first-open",
+"args": [],
+"settle": 5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "wait",
+"seconds": 12,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "home",
+"name": "r11-home",
+"settle": 2
+},
+{
+"do": "drag",
+"x1": 0.5,
+"y1": 0.45,
+"x2": 0.5,
+"y2": 0.75,
+"seconds": 0.3,
+"hold": 0,
+"name": "r11-pulled",
+"settle": 2,
+"in": "springboard"
+},
+{
+"do": "type",
+"text": "Aldous Finch",
+"name": "r11-typed",
+"settle": 5,
+"in": "spotlight"
+},
+{
+"do": "dump-only",
+"name": "r11-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2,
+"in": "spotlight"
+},
+{
+"do": "tap",
+"type": "cell",
+"has": "Aldous Finch",
+"name": "r11-ours",
+"settle": 5,
+"wait": 3,
+"in": "spotlight"
+},
+{
+"do": "frames",
+"name": "r11-then",
+"settle": 1
+},
+{
+"do": "host",
+"what": "crashes",
+"to": "st-up",
+"name": "crashes-st-up",
+"shot": false,
+"settle": 0
+}
+]
+}
