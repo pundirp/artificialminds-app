@@ -33,10 +33,12 @@ A line that starts with `LOOK:` is no fault. It names something to look at, for 
 - **The number of pictures:** the words "Ninety-nine pictures" on the home page, the two gallery pages and the site map are typed by hand. Change them when pictures come or go.
 - **A changed text:** `article:modified_time` on the page. The app marks the essay "Updated" in Latest by that date alone.
 
+The numbers in Contents come from the page. The site map prints none for the chapters of "Same Camera, New Lens" and "Artificial Minds and the Law", so the tool reads them in the page's own Contents. The app shows the Law's sections too (1.1 to 5.2), and the tool writes them for the pages in its table `SECTIONS`. An app that does not know the sections passes over them.
+
 The first seventeen pieces keep the short ids the app has always known them by. They stand in the table `LASTING` in the tool. A new piece needs no line there: its id is its `id` in `search-index.json`, and it must not change later.
 
 ## The other files here
 
-- `test_build_app_json.py SITE_FOLDER` checks the tool: the same folder gives the same bytes, an essay that is taken off stays in the list as withdrawn, and 25 planted faults each stop it.
+- `test_build_app_json.py SITE_FOLDER` checks the tool: the same folder gives the same bytes, an essay that is taken off stays in the list as withdrawn, and 27 planted faults each stop it.
 - `make_states.py SITE_FOLDER OUT_FOLDER` makes thirteen states of the site for a rehearsal: a changed word, a new essay, a page that moved, a file cut in half and so on. Its texts are for a test and must never be published.
 - `.github/workflows/app-json.yml` runs all checks on GitHub's Linux machine on a push to this branch.
