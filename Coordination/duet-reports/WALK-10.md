@@ -8,7 +8,7 @@
 | 6. Build 64, `e31b588b` | Under way. The press of the logo and its juggle are right, with one small thing that can wait. Nine of ten books on Amazon and the eleven steps still run. |
 | 1. The file that lets the app follow the website | Done. The tool is written, and the rehearsal of launch day held in all cases but one. The one is an essay that is taken off while a reader has it open. The tool now works around it, and I saw that this holds. |
 | 3. The reviewer who wants to say no | Done, with nine points below. None of them has to hold this build. |
-| 4. The app in other lives of a phone | Contrast, motion, dark mode, the largest text and a full disk are right. Four languages and bold text are still to come. |
+| 4. The app in other lives of a phone | Contrast, motion, dark mode, the largest text and a full disk are right. Bold text is right on iPad mini. Four languages are still to come. |
 | 5. The website on a phone | Half done. Six essays, the menu and the folded appendix look right. The search box is still to come. |
 
 **What the next agent has to do first, if I stop here:** nothing waits on a repair. The plans for all walks are in the branch `duet/walk11`, and the branch `duet/app-json` holds the tool.
@@ -146,7 +146,7 @@ Under a finger [the whole name sinks a little and gets heavier](https://raw.gith
 
 ### The logo juggles its dots
 
-I walked this part on `9b630224`, the commit before the press came in. A tap on the logo goes Home at once from every kind of screen, and [the three dots change places once](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/juggle.jpg) in 0.8 seconds. I filmed each case on iPhone 17 Pro and iPad Pro 13: Home, Home far down, Home with a card open, Latest, Experiments, the gallery, an essay, an experiment, a page opened from Search and the privacy policy over Settings. On the open Duo I looked at pictures, because the Duo's simulator takes no films.
+I walked this part on `9b630224`, the commit before the press came in. A tap on the logo goes Home at once from every kind of screen, and [the three dots change places once](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/juggle.jpg) in 0.8 seconds. I filmed each case on iPhone 17 Pro and iPad Pro 13: Home, Home far down, Home with a card open, Latest, Experiments, the gallery, an essay, an experiment, a page opened from Search and the privacy policy over Settings. On `e31b588b` I filmed all of them again on iPhone SE, and it is the same. On the open Duo I looked at pictures, because the Duo's simulator takes no films.
 
 | What I tried | What the app did |
 |---|---|
@@ -164,6 +164,10 @@ I walked this part on `9b630224`, the commit before the press came in. A tap on 
 **At rest the name is the same.** I laid Home's bar over the pictures of `fb0194c2` from this morning. On iPhone 17 Pro, iPhone SE and iPad Pro no pixel differs.
 
 **One small thing, and it can wait.** I tapped the logo and turned the device within half a second. While the screen turns, [three letters i stand beside their places](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/juggle-turn.jpg) for about a quarter of a second. When the turn ends the name is right. It is the same on iPhone 17 Pro, iPhone SE and iPad Pro.
+
+### The eleven steps on this build
+
+Steps 10 and 11 hold. The widget goes on the Home Screen of [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52388184091/round-1/pro/016-r10-placed.jpg) and iPad Pro 13. "Aldous Finch" finds the essay from the Home Screen on both, and on the iPhone it stands [below the websites](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52388184091/round-1/pro/029-r11b-scrolled.jpg), as the notes say. Steps 1 to 9 are running.
 
 ### The books on Amazon
 
@@ -281,6 +285,7 @@ I walked every kind of screen on iPhone 17 Pro and iPad mini with the build `203
 |---|---|
 | Increase Contrast | Nothing cut and nothing unreadable: [Settings](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361331629/round-1/pro/039-t-set-contrast.jpg), [an essay](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361331629/round-1/pro/042-q-contrast-open.jpg) |
 | Reduce Motion | The same screens, and nothing is missing: [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361331629/round-1/pro/052-t-home-still.jpg) |
+| Bold Text and Reduce Transparency, on iPad mini with `e31b588b` | The app's own words are bold, and every sheet is solid. Nothing is cut: [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52388184091/round-1/mini/026-t-home-bold.jpg), [Search](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52388184091/round-1/mini/032-t-typed-bold.jpg), [Settings](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52388184091/round-1/mini/033-t-set-bold.jpg). The essays keep their usual weight, because they are web pages. |
 | Dark mode | The app stays light everywhere, the keyboard too: [Search](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361331629/round-1/pro/078-t-typed-dark.jpg), [the menu of a picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361331629/round-1/pro/090-t-more-dark.jpg) |
 | The largest text | All words are whole and wrap, and every sheet scrolls to its end: [Latest](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361331629/round-2/pro/004-t-latest-ax5.jpg), [Settings](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361331629/round-2/pro/010-t-set-low-ax5.jpg), [Share](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361331629/round-2/mini/011-t-share-ax5.jpg) |
 | A full disk while the gallery is being kept | The switch goes back to off and says [Not enough space on this device](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361331629/round-2/pro/025-d-later.jpg). The gallery and the essays still open. With room again the switch [goes on and stays on](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361331629/round-2/pro/035-d-free-later.jpg). |
