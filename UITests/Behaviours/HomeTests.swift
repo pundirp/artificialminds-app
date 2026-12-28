@@ -340,7 +340,7 @@ final class HomeTests: FingerCase {
         XCTAssertFalse(app.readerLogo.exists, "Home stands before its name moves")
         XCTAssertLessThan(look(at.letter).differs(from: letter), Self.sameLook, "the A keeps still")
         say("the tool finds the logo in a finger's reach while its dots are in the air: \(logo.isHittable)")
-        tap(at: CGPoint(x: at.letter.midX, y: at.letter.midY))
+        tapOver(logo, left: 30, "the logo, with its dots in the air")
         dotsFly("after a second tap on it")
         goTo("Latest")
         goTo("Home")
