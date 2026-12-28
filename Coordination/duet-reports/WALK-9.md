@@ -1,6 +1,6 @@
 892a6d76 is ready for App Review: not decided yet, no fault that must be mended so far.
 
-This report grows with each job. So far jobs 1, 2 and 5 are done, and most of jobs 3 and 4. Job 6 and the three newer pages follow.
+This report grows with each job. So far jobs 1, 2, 5 and 6 are done, and most of jobs 3 and 4. One thing in the appendix is being tried again.
 
 I walked `main` at `892a6d76` on 27 and 28 December 2026, on simulators. I made the build myself from that commit. The site's copy stood at `ec7846c`.
 
@@ -35,7 +35,7 @@ Each step ran on a fresh install, by the words of the review notes at this commi
 
 ## The folded appendix as a reader meets it
 
-So far on iPhone 17 Pro, on iPad mini upright and on the folded iPhone Duo. iPad mini on its side and the open Duo are being walked. I read "Same Camera, New Lens" and "A Talking Machine of Your Own" screen by screen on iPhone 17 Pro, and the ends and lists of six essays with every part opened, read and closed. All of it holds.
+I walked it on iPhone 17 Pro, on iPad mini upright and on its side, on iPhone Duo folded and open, and on iPhone SE and iPhone 17 Pro Max.
 
 - **The list.** It is short and easy to take in: a letter, a title and a plus on a line of its own. It fits on one screen of an iPhone. [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/pro/075-rd-list.jpg), [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/mini/037-wt-appendix.jpg), [folded Duo](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/duo/055-sw-list.jpg).
 - **Open, read, close.** The row I tapped stayed under my finger, the plus turned into a red X, and a thin box stood round the part. When the app's bar goes away the slim bar takes its place, and when the app's bar returns the slim bar hangs under it. Its line shows how far the reader is in the part. The X and the row itself both close the part, and the row comes back into sight. [Open](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/pro/076-rd-a-opened.jpg), [the slim bar alone](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/pro/077-rd-a-d3.jpg), [under the app's bar](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/pro/078-rd-a-bar-back.jpg), [closed](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52197047122/round-1/pro/079-rd-a-shut.jpg).
@@ -62,3 +62,19 @@ I held `Submission/LISTING.md`, `Submission/REVIEW-NOTES.md` and `Submission/APP
 - **Privacy.** The counting is off in this build, the app holds nobody else's code, and its privacy lists name no data that is collected. So "no data collected" is true. "Send a message" opens the site's form in Safari. I read that in the code and did not press it.
 
 Three lines in the folder are out of date. Apple sees none of them, so they can wait. `LISTING.md` says 18 bundled pages, and there are 19. The head of `REVIEW-NOTES.md` says it was checked against `53556c3c`. `CHECKLIST.md` says the pages come from the site's commit `79bde42`, and they come from `ec7846c`.
+
+## The three newer pages
+
+I walked them on iPhone SE in this build, and two of them on iPhone 17 Pro Max too. All three are right.
+
+- **Human or Machine?** With all ten chosen the page gave "Your score: 6 of 10", and with nine chosen it counted nine. With nothing chosen, "Reveal anyway" shows every answer and the bar says "Answers revealed". [All ten](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-2/max/042-hpm-after-001.jpg), [nine](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-1/se/018-hp-after-001.jpg), [nothing chosen](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-1/se/009-hm-reveal.jpg).
+- **Where the Light Begins.** The line and the marker follow the finger, the words under them change, and both stay where I left them. [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-1/se/027-l9-marker.jpg).
+- **A Likely Story.** The two passages and the question under them fit iPhone SE. [The question](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-1/se/038-lk-ns.jpg).
+
+## iPhone 17 Pro Max and iPhone Duo
+
+I walked every tab, a card on Home, one essay, one experiment, a picture with its note and its menu, Search, the Menu, Settings and Share. I turned the device to the left, to the right and back on each of the first seven. Nothing was cut or lost, and a sheet that was open stayed open.
+
+- **iPhone 17 Pro Max:** [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-1/max/002-x-home.jpg), [Home on its side](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-1/max/004-x-home-left.jpg), [a card](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-1/max/023-x-card-left.jpg), [the essay](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-1/max/029-xe-left.jpg), [the experiment](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-1/max/046-xx-left.jpg), [the viewer](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-1/max/051-x-note-left.jpg).
+- **iPhone Duo, folded:** [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-1/duo/002-x-home.jpg), [a card on its side](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-1/duo/023-x-card-left.jpg), [Contents on its side](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-1/duo/040-xe-contents-left.jpg), [the experiment](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-1/duo/046-xx-left.jpg), [the viewer](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-1/duo/051-x-note-left.jpg).
+- **iPhone Duo, open:** [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-2/duo/002-x-home-open.jpg), [a card](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-2/duo/022-x-card-open.jpg), [Contents](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-2/duo/039-xe-open-contents.jpg), [the experiment](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-2/duo/048-xx-up-open.jpg), [the viewer](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-2/duo/050-x-note-open.jpg), [Share](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52201236625/round-2/duo/060-x-share-open.jpg).
