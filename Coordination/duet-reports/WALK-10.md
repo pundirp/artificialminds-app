@@ -20,7 +20,7 @@ Not finished yet. So far I have found no fault in `fb0194c2`.
 
 ### The two faults of WALK-9
 
-**1. A turn right after a swipe: gone in the essay itself.** I took the same steps on iPhone 17 Pro, iPhone SE, iPad mini and the open iPhone Duo. I searched for "Lobsters, octopus", opened the first line, read for twenty seconds, swiped and turned the device. I did the same with a chapter opened from Contents.
+**1. A turn right after a swipe: gone.** I took the same steps on iPhone 17 Pro, iPhone SE, iPad mini and the open iPhone Duo. I searched for "Lobsters, octopus", opened the first line, read for twenty seconds, swiped and turned the device. I did the same with a chapter opened from Contents.
 
 | What I did | Home still offered the essay | WALK-9 |
 |---|---|---|
@@ -30,6 +30,8 @@ Not finished yet. So far I have found no fault in `fb0194c2`.
 
 The essay opened again at the reader's line. [iPhone 17 Pro: the essay, turned, Home, opened again](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/turn-kept.jpg), [the open Duo](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52312563134/round-1/duo/014-b-home.jpg), [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52312563134/round-1/mini/012-b-home.jpg), [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52312563134/round-1/se/012-b-home.jpg).
 
+**With a part of the appendix open it is gone too.** I read in "Same Camera, New Lens" and in "A Likely Story", opened "Sources" from Contents, swiped twice in it and turned the device. Home still offered the essay 20 times out of 20, on all four devices. Twelve of these tries had the turn two seconds after the swipe, from upright and from the side. The essay opened again at the reader's own line. [iPhone 17 Pro: the essay, the part, turned, opened again](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/part-kept.jpg), [the open Duo](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52318980825/round-1/duo/014-p2-home.jpg), [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52318980825/round-1/mini/033-p5-home.jpg), [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52318980825/round-1/se/027-p4-re-open.jpg).
+
 **2. The link "Appendix": gone on three of the four devices.** I read a little, tapped "Appendix" in the page's own list of contents and went Home. Home still offered the same essay, and it opened again at the line where I had left it.
 
 - **iPhone 17 Pro:** "Your Order Is on the Truck" and "How Attention Works in a Transformer". [Opened again](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52312563134/round-3/pro/007-la-again-open.jpg).
@@ -37,7 +39,7 @@ The essay opened again at the reader's line. [iPhone 17 Pro: the essay, turned, 
 - **iPad mini:** "A Likely Story" and "How Attention Works in a Transformer". [Home before, the link, after the tap, Home after, opened again](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/link-kept.jpg), [Home after](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52312563134/round-3/mini/015-lc-home.jpg).
 - **The open Duo:** my own walker had already read those essays to the end, so this try says nothing. I am doing it again.
 
-**A correction to WALK-9.** I wrote there that a turn inside an open part lost the place in 4 of 10 tries on iPhone 17 Pro and iPhone SE. Those four were my own test's fault. It had tapped the row "Sources" in the page itself, and to reach that row it had scrolled through the essay's last lines. The app was right to count the essay as read. I am repeating the test on all four devices with the row in Contents.
+**A correction to WALK-9.** I wrote there that a turn inside an open part lost the place in 4 of 10 tries on iPhone 17 Pro and iPhone SE. Those four were my own test's fault. It had tapped the row "Sources" in the page itself, and to reach that row it had scrolled through the essay's last lines. The app was right to count the essay as read. The losses on iPad mini and most of those on the open Duo came from the row in Contents, and they were real.
 
 ### A reader who does read to the end
 
@@ -65,7 +67,7 @@ The tool is on the branch `duet/app-json` in `tools/app-json/`, with a README of
 - **When something is missing** it writes no file and gives one plain line that says what is wrong. An older `app.json` stays as it was.
 - **Same folder, same bytes.** Two runs over one folder differ in the field `generated` alone.
 
-I ran it on a copy of the site at `9a416fab`, the newest commit today. These are the checks:
+I ran it on a copy of the site at `9a416fab`, the newest commit today. It also reads the five versions of the site before that one. These are the checks:
 
 | Check | Result |
 |---|---|
