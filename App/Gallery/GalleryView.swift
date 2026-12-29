@@ -114,10 +114,6 @@ struct GalleryView: View {
 
     /// Before the app itself goes somewhere in the gallery: the list may still glide under the Menu, and where it stood is no place any more.
     private func stopTheGlide() {
-        drag.stopTheGlide()
-        rest.move?.cancel()
-        rest.place = nil
-        rest.scrolled = false
     }
 
     /// The moment Today's picture is reckoned for. Moved on at midnight, on a change of time zone or clock, and when

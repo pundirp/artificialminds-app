@@ -209,7 +209,6 @@ struct SearchContent: View {
     }
 
     private func choose(_ item: OutlineItem) {
-        if readerDestination != nil, item.kind != .more { model.searchPlace = .init(words: query, row: item.id, expanded: expanded) }
         if item.kind == .more { expanded.insert(item.articleID) }
         else if let page = item.page, let line = item.line { openPage(page, line: line) }
         else { open(item) }
