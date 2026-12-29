@@ -102,7 +102,6 @@ struct ExperimentsView: View {
                 .onScrollPhaseChange { _, phase in
                     if phase == .interacting || phase == .animating { origin = nil }
                 }
-                .whenAtItsTop { origin = nil }       // a tap on the clock: a turn must not bring the row of the last visit back
                 .onChange(of: model.tab) { _, tab in
                     if tab != .experiments { origin = nil }
                 }
@@ -176,8 +175,6 @@ struct ExperimentScreen: View {
     /// (step 7, S7-firstrun-02: 2 to 3 s of an empty white body under the bar). `-uiTestingOld S702`: none, as before.
     @State private var coverGone = TestSwitch.old("S702")
     @State private var spinnerDue = false
-    /// How often the system ended this page's process: its cover then stands again until the page is back.
-    @State private var endings = 0
     @Environment(AppModel.self) private var model
     @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = 17
     @Environment(\.dismiss) private var dismiss
@@ -214,10 +211,6 @@ struct ExperimentScreen: View {
                                             // A load stopped by Close is not a failure (review R-04).
                                             if (err as NSError).domain == NSURLErrorDomain && (err as NSError).code == NSURLErrorCancelled { break }
                                             machine.failed(.didNotLoad); model.noteNetworkFailure(err)
-                                        case .processEnded:
-                                            machine.retry(now: Date())
-                                            coverGone = TestSwitch.old("S702"); spinnerDue = false
-                                            endings += 1
                                         case .processGone: machine.failed(.didNotLoad)   // never a white page (review R-01)
                                         case .needsNewView: attempt += 1
                                         // A link in the experiment ("From the essay", "Back to the essay", another page):
@@ -261,11 +254,11 @@ struct ExperimentScreen: View {
                     }
                     .roomForKeyboard()
                     .onAppear { model.traceOpen("experiment \(piece.id)") }
-                    .task(id: [attempt, endings]) {
+                    .task(id: attempt) {
                         try? await Task.sleep(for: .seconds(1))
                         if !Task.isCancelled { spinnerDue = true }
                     }
-                    .task(id: [attempt, endings]) {
+                    .task(id: attempt) {
                         while true {
                             try? await Task.sleep(for: .milliseconds(500))
                             guard !Task.isCancelled, machine.state != .shown else { return }   // Try again or Close (review R-04)

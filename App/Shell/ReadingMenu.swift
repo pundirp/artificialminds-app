@@ -32,10 +32,8 @@ private struct InkStampStyle: ButtonStyle {
     /// The name's own height in points.
     var height: CGFloat
     func makeBody(configuration: Configuration) -> some View {
-        Group {
-            if TestSwitch.force("PLAINNAME") { configuration.label } else { configuration.label.modifier(InkPress(down: configuration.isPressed, height: height)) }
-        }
-        .frame(minHeight: 44).contentShape(Rectangle())
+        configuration.label.modifier(InkPress(down: configuration.isPressed, height: height))
+            .frame(minHeight: 44).contentShape(Rectangle())
     }
 }
 
@@ -49,24 +47,16 @@ private struct InkPress: ViewModifier {
         let v = press.amount
         // The drawing has no lines to thicken. So under it lie two more of it, each moved by half of the ink that the website's line adds.
         let ink = max(0, v) * height * InkStamp.ink / 2 / 276
-        ZStack {
-            // At rest it is the drawing alone. A scale and an offset that do nothing still set it between two pixels at some text sizes, and
-            // it stood half a pixel lower there, with softer edges.
-            if v == 0, !press.pale {
-                content
-            } else {
-                content
-                    .background {
-                        if ink > 0 {
-                            ZStack { content.offset(x: -ink, y: -ink * 0.4); content.offset(x: ink, y: ink * 0.4) }
-                                .allowsHitTesting(false).accessibilityHidden(true)
-                        }
-                    }
-                    .scaleEffect(1 - InkStamp.shrinks * v)
-                    .offset(y: InkStamp.sinks * v * height)
-                    .opacity(press.pale ? 0.55 : 1)
+        content
+            .background {
+                if ink > 0 {
+                    ZStack { content.offset(x: -ink, y: -ink * 0.4); content.offset(x: ink, y: ink * 0.4) }
+                        .allowsHitTesting(false).accessibilityHidden(true)
+                }
             }
-        }
+            .scaleEffect(1 - InkStamp.shrinks * v)
+            .offset(y: InkStamp.sinks * v * height)
+            .opacity(press.pale ? 0.55 : 1)
             .transaction { $0.animation = nil }
             .onChange(of: down) { press.finger(down) }
             .onChange(of: phase) { if phase != .active { press.rest() } }
@@ -82,15 +72,7 @@ private struct InkPress: ViewModifier {
         @ObservationIgnored private var came: CFTimeInterval = 0
 
         func finger(_ down: Bool) {
-            if InkPlay.still {
-                rest()
-                pale = down
-                #if DEBUG
-                if down, TestSwitch.force("STILLENDS") { DispatchQueue.main.asyncAfter(deadline: .now() + 1) { InkPlay.stillIsOver = true } }
-                #endif
-                return
-            }
-            if pale { pale = false }             // Reduce Motion was switched off while the finger was on the name
+            if InkPlay.still { rest(); pale = down; return }
             let from = amount, held = (CACurrentMediaTime() - came) * 1000
             if down {
                 came = CACurrentMediaTime()

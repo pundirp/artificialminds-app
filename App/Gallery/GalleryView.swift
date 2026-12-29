@@ -276,14 +276,6 @@ struct GalleryView: View {
                     LastPlace.save(nil, LastPlace.galleryPicture)
                 }
             }
-            // A tap on the clock, as the tab's own second tap below: nothing of an older place is left.
-            .whenAtItsTop {
-                gridOrigin = nil
-                rest.move?.cancel()
-                rest.place = nil
-                LastPlace.save(nil, LastPlace.galleryPicture)
-                LastPlace.save(nil, LastPlace.galleryRow)
-            }
             .onAppear {
                 // Back at the row the reader left (C-21): the picture last viewed, else the row last at the top.
                 if !restored, Introduction.bundled?.passage(for: model.gallerySearchLine) == nil {

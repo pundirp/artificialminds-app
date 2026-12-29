@@ -4,31 +4,16 @@
  "order": 99,
  "behaviours": [
   {
-   "id": "m19-gonefromlatest",
-   "says": "Scratch testGoneFromLatest",
+   "id": "m19-cardsbyclose",
+   "says": "Scratch testCardsByClose",
    "tests": [
     {
      "level": "full",
      "kind": "screen",
-     "test": "UITests/Behaviours/TryM19Tests/testGoneFromLatest",
+     "test": "UITests/Behaviours/TryM19Tests/testCardsByClose",
      "places": [
       "iPhone SE",
-      "iPad Pro 13-inch"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "m19-goneoveranotheressay",
-   "says": "Scratch testGoneOverAnotherEssay",
-   "tests": [
-    {
-     "level": "full",
-     "kind": "screen",
-     "test": "UITests/Behaviours/TryM19Tests/testGoneOverAnotherEssay",
-     "places": [
-      "iPhone SE",
-      "iPad Pro 13-inch"
+      "iPhone Duo folded"
      ]
     }
    ]

@@ -98,10 +98,6 @@ struct ReaderView: View {
     @State private var head: (title: CGRect?, picture: CGRect?)?
     @State private var landed = false
     @State private var coverGone = false
-    /// How often the system ended this page's process. The cover then stands until the page is back.
-    @State private var endings = 0
-    /// The page was not at its top as that happened: the cover is paper with the spinner, since the title is not where the reader is.
-    @State private var plainCover = false
     /// The kept place has been put back for the last time on load (SiteWebView's `.restored`).
     @State private var restoreSettled = false
     /// The page's fonts are in and it has drawn two frames (SiteWebView's `.painted`).
@@ -143,12 +139,7 @@ struct ReaderView: View {
     @State private var coverStateHeight: CGFloat = 0
     @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = 17
 
-    /// The article of this page as it was last listed. One that is taken off the website while it is open leaves the list, and the page
-    /// that is on the device stays.
-    @State private var listed: Piece?
-    var piece: Piece? { target.pieceID.flatMap { model.piece($0) } ?? listed }
-    /// It is in no list any more.
-    private var takenOff: Bool { target.pieceID.map { model.index != nil && model.piece($0) == nil } ?? false }
+    var piece: Piece? { target.pieceID.flatMap { model.piece($0) } }
     var pageURL: URL? { piece?.url ?? target.url }
 
     /// The column shows on an iPad at a regular width of 700 points or more, when the page has Contents.
@@ -398,10 +389,9 @@ struct ReaderView: View {
             .ignoresSafeArea(.keyboard)        // no field here (KeyboardRoom)
             .presentationDetents([.fraction(0.4), .large])
         }
-        .task(id: round) { await watchSlow() }
+        .task(id: attempt) { await watchSlow() }
         .onAppear {
             if behind == nil { behind = model.behindIsNotHome(target) }
-            if listed == nil { listed = piece }
             model.traceOpen("reader \(piece?.id ?? pageURL?.lastPathComponent ?? "")")
             if piece == nil && !target.withdrawn && !TestSwitch.old("SPIN") { model.trace("cover with the spinner") }
             if Self.assistiveTechRunning { barsShown = true }
@@ -493,13 +483,13 @@ struct ReaderView: View {
         // Duo a three-line title never runs into "This did not load."), but never below the window's foot: on a phone
         // on its side, or a short iPad window, the title starts 360 to 560 points down (Starter/covers.json) and the
         // spinner, the line and Try again were off the screen, with a blank-looking reader (hunt app-review-2).
-        let under = plainCover ? barTop + 16 : b.title.minY + (piece != nil ? coverTitleHeight + 28 : 0)
+        let under = b.title.minY + (piece != nil ? coverTitleHeight + 28 : 0)
         let foot = height - bottomInset - 16 - coverStateHeight
         let lifted = under > foot
         let stateY = max(barTop + 8, min(under, foot))
         return ZStack(alignment: .topLeading) {
             Theme.paper
-            if !plainCover, let p = b.picture, let u = b.pictureURL {
+            if let p = b.picture, let u = b.pictureURL {
                 ZStack(alignment: .topLeading) {
                     StoredImage(url: u, tint: .clear, contentMode: .fit, alt: piece?.listPicture?.alt ?? "")
                         .frame(width: p.width, height: p.height)
@@ -512,7 +502,7 @@ struct ReaderView: View {
                 .modifier(SoftEdges(soft: b.soft))
                 .offset(x: p.minX, y: p.minY)
             }
-            if !plainCover, let piece {
+            if let piece {
                 // Set as the page sets it: its size, line height, letter spacing and balanced lines (sitting 10).
                 CoverTitle(text: pageURL.flatMap { model.coverPlan.coverTitle(for: $0) } ?? piece.title, size: b.fontSize, lineHeight: b.lineHeight, tracking: b.tracking,
                            width: b.title.width, centered: b.centered, balanced: b.balanced)
@@ -526,7 +516,7 @@ struct ReaderView: View {
                 switch machine.state {
                 case .slow:
                     ProgressView().progressViewStyle(.circular).tint(Theme.ink)   // a sign that moves (tester C-09)
-                case .cover where (piece == nil || plainCover) && !TestSwitch.old("SPIN"):
+                case .cover where piece == nil && !TestSwitch.old("SPIN"):
                     // A site page (About, Privacy policy) has no title on its cover, and About no picture: plain paper read
                     // as a blank page for 1 to 4 s (step 7b, S7-firstrun-08). The spinner shows from the first frame.
                     ProgressView().progressViewStyle(.circular).tint(Theme.ink)
@@ -575,20 +565,12 @@ struct ReaderView: View {
         return min(box, full / lines * 1.08 + fontSize)
     }
 
-    /// One wait for the page: it begins with each web view, and again when the page's process has ended.
-    private var round: [Int] { [attempt, endings] }
-
-    private func startsAgain() {
+    private func retry() {
         bookOpen = false
         partOpen = false
         machine.retry(now: Date())
         pageLoaded = false; head = nil; landed = false; coverGone = false; restoreSettled = false; painted = false
         waitingForDraw = false
-    }
-
-    private func retry() {
-        startsAgain()
-        plainCover = false
         secondView = false
         attempt += 1
     }
@@ -598,10 +580,10 @@ struct ReaderView: View {
     /// fragment the page is not at its top, so there is nothing to glide to: the cover only fades.
     private func handOver(force: Bool = false) {
         guard !coverGone else { return }
-        let atTop = !plainCover && target.fragment == nil && (target.atTop || piece.flatMap { model.places.place(for: $0.url) } == nil)
+        let atTop = target.fragment == nil && (target.atTop || piece.flatMap { model.places.place(for: $0.url) } == nil)
         // A kept place: the cover stays until the page is there, so it lifts on the place and never on the page's top
         // (step 7, S7-firstrun-05). The 1.5 s backstop after the load still lifts it.
-        if !atTop && (plainCover || target.fragment == nil) && !restoreSettled && !force && !TestSwitch.old("S705") { return }
+        if !atTop && target.fragment == nil && !restoreSettled && !force && !TestSwitch.old("S705") { return }
         // Never onto a page WebKit has not drawn yet (step 7, S7-firstrun-02). The 3 s backstop after the load lifts it.
         if !painted && !force && !TestSwitch.old("PAINT") { return }
         let reduce = UIAccessibility.isReduceMotionEnabled
@@ -635,14 +617,9 @@ struct ReaderView: View {
         // load." with Try again when the wait has gone on too long (tester C-03: never a cover for good). How long is
         // ReaderStateMachine's: 30 s with nothing come, or 45 s after the page's first bytes; a load that fails puts the
         // line up itself, sooner (step 6, F2: at 15 s the line came while a slow page was still on its way).
-        var halfSeconds = 0, last = Date()
+        var halfSeconds = 0
         while true {
             try? await Task.sleep(for: .milliseconds(500))
-            // iOS held the app still in the background, where it most often ends a page's process: that time is no wait of the reader's, and
-            // must not end it in "This did not load." on the way back.
-            let awake = Date()
-            if awake.timeIntervalSince(last) > 5, !Task.isCancelled, !coverGone, machine.state == .cover || machine.state == .slow { machine.retry(now: awake) }
-            last = awake
             // A cancelled wait (Try again, or the reader closed) ends here, never marks the new attempt or the app (R-04).
             guard !Task.isCancelled, !coverGone else { return }
             // A loaded page: the cover goes when the page says it is drawn, or at the backstop 4 s after the load.
@@ -678,11 +655,11 @@ struct ReaderView: View {
             // The page is parsed and its text is there: if every picture has not arrived 0.8 s later, show it anyway
             // (testers A14, B-23, C-19; sitting 14: was 3 s, a wait the owner saw as a blank page). The pages are in
             // the app now, so the full load is usually first.
-            let a = round
+            let a = attempt
             Task { @MainActor in
                 try? await Task.sleep(for: .milliseconds(800))
                 // Only for the same attempt (review R-17).
-                if !pageLoaded && a == round { model.trace("shown before every picture"); handle(.loaded) }
+                if !pageLoaded && a == attempt { model.trace("shown before every picture"); handle(.loaded) }
             }
         case .arrived:
             // The page's first bytes: a failure line the timer put up goes, and the progress line shows (F2).
@@ -707,10 +684,10 @@ struct ReaderView: View {
             // view needs a page process of its own, which on a busy simulator took 1 to 18 s to start and once more than
             // 23 s, under a cover with a spinner; and a "painted" that came 2 ms after the 4 s threw a drawn page away.
             // A "painted" that comes late keeps the page. `-uiTestingOld RELOAD` keeps the step 7 way.
-            let a = round
+            let a = attempt
             Task {
                 try? await Task.sleep(for: .milliseconds(4000))
-                guard a == round, !coverGone else { return }
+                guard a == attempt, !coverGone else { return }
                 if TestSwitch.old("RELOAD") && !painted && !redrawn {
                     redrawn = true
                     model.trace("not drawn 4 s after the load: a new web view")
@@ -751,8 +728,6 @@ struct ReaderView: View {
         case .failed(let err):
             // A load WebKit stopped because the reader closed or moved on is not a failure (review R-04).
             if (err as NSError).domain == NSURLErrorDomain && (err as NSError).code == NSURLErrorCancelled { return }
-            // Taken off the website, and not on the device either: Try again could never bring it.
-            if takenOff { model.trace("taken off, and not on the device: back"); back(); return }
             machine.failed(ReaderFailure.from(err, online: model.online))
             model.noteNetworkFailure(err)
         case .restored:
@@ -770,14 +745,6 @@ struct ReaderView: View {
             // Nothing of the page has come, so nothing is thrown away; the wait and its limits go on (step 7e).
             secondView = true
             attempt += 1
-        case .processEnded:
-            // By the page's own last word: WebKit has set its view back to the top by now.
-            let atTop = progress <= 0.0005
-            startsAgain()
-            plainCover = !atTop
-            endings += 1
-            model.trace(atTop ? "cover back, as at an opening" : "cover back, plain")
-            showBar(true)
         case .processGone:
             // WebKit's page process died three times in a row: the reader starts again with its cover (review R-01).
             model.trace("reader starts again")

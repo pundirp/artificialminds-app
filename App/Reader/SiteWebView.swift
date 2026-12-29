@@ -25,8 +25,6 @@ enum BridgeEvent {
     case failed(Error)
     /// WebKit's page process died three times in a row: start the screen again.
     case processGone
-    /// The system ended the page's process, and the page is asked for again: until it is back its view is white.
-    case processEnded
     /// The web view was made before the rule list was ready: make it again (the screen bumps its id).
     case needsNewView
     /// Where the page set its title and lead picture, in page points (reader.js, on load).
@@ -937,9 +935,6 @@ struct SiteWebView: UIViewRepresentable {
         var reloads = 0
         var keyToken = 0
         var drawKick = 0
-        /// The page's process has ended in this view, and the last place that the page told before.
-        private var ended = false
-        private var lastPlace: ReadingPlace?
         /// reader.js said "ready": a jump can be sent.
         var isReady = false
         /// A head whose top did not match the bar: the insets are sent again once, then the head is taken (review R-13).
@@ -1048,17 +1043,6 @@ struct SiteWebView: UIViewRepresentable {
         var paper: NSKeyValueObservation?
 
         #if DEBUG
-        private func killOnce() {
-            guard !SiteWebView.killed else { return }
-            SiteWebView.killed = true
-            DispatchQueue.main.asyncAfter(deadline: .now() + 6) { [weak self] in
-                guard let self, let web = self.web else { return }
-                self.parent.model.trace("killing the page process")
-                let sel = NSSelectorFromString("_killWebContentProcess")
-                if web.responds(to: sel) { _ = web.perform(sel) }
-            }
-        }
-
         /// Tests of a still page (SteadyWatch): on only with AM_STEADY.
         private var steady: SteadyWatch?
         func watchSteady(landing: Bool = false) {
@@ -1189,12 +1173,7 @@ struct SiteWebView: UIViewRepresentable {
             case "part":
                 parent.onEvent(.part(body["open"] as? Bool == true))
             case "far":
-                if let far = body["far"] as? Bool {
-                    parent.onEvent(.far(far))
-                    #if DEBUG
-                    if far, TestSwitch.killWebOnce, TestSwitch.force("KILLFARDOWN") { killOnce() }
-                    #endif
-                }
+                if let far = body["far"] as? Bool { parent.onEvent(.far(far)) }
             case "shareArticle":
                 if let r = body["rect"] as? [Double], r.count == 4 { sharePage(CGRect(x: r[0], y: r[1], width: r[2], height: r[3])) }
             case "ready":
@@ -1239,7 +1218,15 @@ struct SiteWebView: UIViewRepresentable {
                 #if DEBUG
                 // UI tests only: WebKit's page process killed once, 6 s after the page is ready, as iOS does to an app
                 // in the background (review R-01). At 2 s the page went while the test still looked whether it had come.
-                if TestSwitch.killWebOnce && !TestSwitch.force("KILLFARDOWN") { killOnce() }
+                if TestSwitch.killWebOnce && !SiteWebView.killed, let web {
+                    SiteWebView.killed = true
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 6) { [weak web] in
+                        guard let web else { return }
+                        self.parent.model.trace("killing the page process")
+                        let sel = NSSelectorFromString("_killWebContentProcess")
+                        if web.responds(to: sel) { _ = web.perform(sel) }
+                    }
+                }
                 #endif
             case "restoredPosition", "passing":   // "passing": the chapter going by while the page moves
                 guard let progress = body["progress"] as? Double, progress.isFinite else { return }
@@ -1264,7 +1251,6 @@ struct SiteWebView: UIViewRepresentable {
                     place.canonBook = CanonBookPlace(id: id, title: title, block: block,
                                                     fraction: fraction, progress: progress)
                 }
-                lastPlace = place
                 parent.onEvent(.place(place))
             case "bars":
                 // Bars never hide while VoiceOver, Voice Control or Switch Control runs.
@@ -1313,11 +1299,6 @@ struct SiteWebView: UIViewRepresentable {
         }
 
         func restore() {
-            if ended {
-                // Back where the reader was, also when the page had been opened at a line or a chapter, or at its top.
-                if let piece = parent.piece, let place = lastPlace { return putBack(place, of: piece) }
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in self?.parent.onEvent(.restored) }
-            }
             // About and Privacy have no piece, but a search landing on them is found as on any page (review R-11).
             if let f = parent.fragment, let r = f.range(of: ":~:text=") {
                 // The website's text link: "[prefix-,]start[,end][,-suffix]", each part percent-encoded (search.js
@@ -1365,10 +1346,6 @@ struct SiteWebView: UIViewRepresentable {
                 parent.model.trace("restore: none (\(parent.piece == nil ? "no piece" : parent.atTop ? "at top" : "no place kept"))")
                 return
             }
-            putBack(place, of: piece)
-        }
-
-        private func putBack(_ place: ReadingPlace, of piece: Piece) {
             parent.model.trace(String(format: "restore: place %.3f '%@'", place.progress, String(place.quote.prefix(24))))
             let steps: [[String: Any]] = RestoreStep.messages(for: place, currentPageHash: piece.hash)
             // Only a saved place restores its filter. Layout retries must respect newer choices.
@@ -1492,7 +1469,6 @@ struct SiteWebView: UIViewRepresentable {
             if DrawDiag.on && parent.bridge { parent.model.trace("draw: at didFinish: " + DrawDiag.ui(webView)) }
             // UI tests only: a test hands in a script that measures the page, and reads its answer in the trace.
             if !parent.bridge { watchSteady() }
-            if !parent.bridge, TestSwitch.killWebOnce, TestSwitch.force("KILLEXPERIMENT") { killOnce() }
             if TestSwitch.uiTesting, let probe = ProcessInfo.processInfo.environment["AM_PROBE"] { measure(webView, with: probe) }
             #endif
             parent.onEvent(.loaded)
@@ -1608,8 +1584,6 @@ struct SiteWebView: UIViewRepresentable {
             // experiment), never a white page (review R-01).
             guard reloads < 2 else { parent.onEvent(.processGone); return }
             reloads += 1
-            ended = true
-            parent.onEvent(.processEnded)
             webView.reload()
         }
     }
