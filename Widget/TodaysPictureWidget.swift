@@ -25,23 +25,25 @@ struct TodaysPictureWidget: Widget {
 }
 
 struct TodayProvider: TimelineProvider {
-    func placeholder(in context: Context) -> TodayEntry { .placeholder }
+    /// While the system waits for the first days it draws this one, grayed out.
+    func placeholder(in context: Context) -> TodayEntry { WidgetData.opening(WidgetData.kind(context.family), size: context.displaySize) }
 
     func getSnapshot(in context: Context, completion: @escaping (TodayEntry) -> Void) {
         let kind = WidgetData.kind(context.family), size = context.displaySize
-        Task { @MainActor in
-            completion(WidgetData.entries(kind, size: size, count: 1).first ?? .placeholder)
-        }
+        // The list where people add widgets always begins with the same quiet picture (WidgetFirstDay).
+        completion(context.isPreview ? WidgetData.opening(kind, size: size) : WidgetData.entries(kind, size: size, count: 1).first ?? .placeholder)
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<TodayEntry>) -> Void) {
         let kind = WidgetData.kind(context.family), size = context.displaySize
-        Task { @MainActor in
-            let entries = WidgetData.entries(kind, size: size)
-            // New days are asked for at each midnight, well inside the system's budget. When the system is late, the days
-            // in hand go on: two more on the large ones, six on the small ones.
-            completion(Timeline(entries: entries.isEmpty ? [.placeholder] : entries,
-                                policy: entries.count > 1 ? .after(entries[1].date) : .after(Date().addingTimeInterval(3600))))
+        guard !context.isPreview else {
+            return completion(Timeline(entries: [WidgetData.opening(kind, size: size)], policy: .never))
         }
+        WidgetFirstDay.begin()               // the widget stands on a Home Screen
+        let entries = WidgetData.entries(kind, size: size)
+        // New days are asked for at each midnight, well inside the system's budget. When the system is late, the days in hand
+        // go on: two more on the large ones, six on the small ones.
+        completion(Timeline(entries: entries.isEmpty ? [.placeholder] : entries,
+                            policy: entries.count > 1 ? .after(entries[1].date) : .after(Date().addingTimeInterval(3600))))
     }
 }

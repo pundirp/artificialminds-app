@@ -20,22 +20,11 @@ struct TodayEntry: TimelineEntry {
     static let placeholder = TodayEntry(date: Date())
 }
 
-/// Reads the index that the app keeps in the App Group and the posters that the build carries. With nothing kept, the index
-/// bundled with the widget answers. The posters need no connection.
+/// Reads the index that the app keeps in the folder it shares with the widget, and the posters that the build carries. With
+/// nothing kept, the index bundled with the widget answers. The posters need no connection.
 enum WidgetData {
-    static let group = "group.org.artificial-minds.shared"
-
-    /// The app's own folder, when the app draws the widget's preview (an unsigned simulator build has no App Group).
-    nonisolated(unsafe) static var supportOverride: URL?
-
-    static var support: URL? {
-        if let o = supportOverride { return o }
-        return FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group)?
-            .appendingPathComponent("Library/Application Support/ArtificialMinds", isDirectory: true)
-    }
-
     static func index() -> ContentIndex? {
-        if let s = support, let d = try? Data(contentsOf: s.appendingPathComponent("index/index.json")),
+        if let s = SharedFolder.support, let d = try? Data(contentsOf: s.appendingPathComponent("index/index.json")),
            let i = try? IndexDecoder.decode(d) { return i }
         // The widget carries app.json alone. The app, for its preview, has it in Starter/.
         for folder in [nil, "Starter"] {
@@ -62,26 +51,36 @@ enum WidgetData {
 
     /// The next days for a widget of this size in points: seven, or three for the large ones. `posters`: the pictures that
     /// have posters, and the preview leaves one out.
-    @MainActor
     static func entries(_ kind: WidgetPosters.Kind, size: CGSize, count: Int? = nil, posters ids: Set<String>? = WidgetPosters.bundledIDs) -> [TodayEntry] {
-        guard let index = index(), let posters = WidgetPosters.bundled else { return [] }
+        guard let index = index() else { return [] }
         let links = Dictionary(index.pictures.compactMap { p in p.url.map { (p.id, $0) } }, uniquingKeysWith: { a, _ in a })
         var last: TodayEntry?
         return TodaysPicture.timeline(index: index, count: count ?? kind.days, posters: ids).map { day in
-            guard let of = posters.pictures[day.pictureID] else { return kept(last, on: day.date) }
-            // The wide posters are for the iPad alone, and an iPhone's download leaves them out. Where the size is asked
-            // for all the same, the medium one, which has nearly the same shape, stands in.
-            let tries: [WidgetPosters.Kind] = kind == .wide ? [.wide, .medium] : [kind]
-            for kind in tries {
-                guard let image = image(of[kind]) else { continue }
-                var entry = TodayEntry(date: day.date, title: of.title, poster: of[kind], design: posters.design[kind], image: image,
-                                       link: links[day.pictureID])
-                entry.words = words(of[kind], design: posters.design[kind], size: size)
-                last = entry
-                return entry
-            }
-            return kept(last, on: day.date)
+            guard let entry = entry(day.pictureID, kind, size: size, date: day.date, link: links[day.pictureID]) else { return kept(last, on: day.date) }
+            last = entry
+            return entry
         }
+    }
+
+    /// What stands in the list where people add widgets, and where the system waits for the first days: Before It Falls. When
+    /// that has left the gallery, today's picture.
+    static func opening(_ kind: WidgetPosters.Kind, size: CGSize) -> TodayEntry {
+        let picture = index().flatMap { TodaysPicture.openingPicture(index: $0) }
+        return picture.flatMap { entry($0.id, kind, size: size, date: Date(), link: $0.url) } ?? entries(kind, size: size, count: 1).first ?? .placeholder
+    }
+
+    private static func entry(_ id: String, _ kind: WidgetPosters.Kind, size: CGSize, date: Date, link: URL?) -> TodayEntry? {
+        guard let posters = WidgetPosters.bundled, let of = posters.pictures[id] else { return nil }
+        // The wide posters are for the iPad alone, and an iPhone's download leaves them out. Where the size is asked for all
+        // the same, the medium one, which has nearly the same shape, stands in.
+        let tries: [WidgetPosters.Kind] = kind == .wide ? [.wide, .medium] : [kind]
+        for kind in tries {
+            guard let image = image(of[kind]) else { continue }
+            let poster = of[kind], design = posters.design[kind]
+            return TodayEntry(date: date, title: of.title, poster: poster, design: design, image: image,
+                              words: PosterWords.picture(poster, layout(poster, design: design, size: size)), link: link)
+        }
+        return nil
     }
 
     /// A day whose file cannot be read keeps the picture before it, so the widget is not empty.
@@ -89,15 +88,6 @@ enum WidgetData {
         var entry = last ?? .placeholder
         entry.date = date
         return entry
-    }
-
-    /// The label as a picture, of the same view that writes it.
-    @MainActor
-    private static func words(_ poster: WidgetPosters.Poster, design: WidgetPosters.Design, size: CGSize) -> UIImage? {
-        guard size.width > 0, size.height > 0 else { return nil }
-        let renderer = ImageRenderer(content: PosterWords(poster: poster, layout: layout(poster, design: design, size: size)))
-        renderer.scale = 3
-        return renderer.uiImage
     }
 
     static func layout(_ poster: WidgetPosters.Poster, design: WidgetPosters.Design, size: CGSize) -> PosterLayout {
@@ -113,8 +103,32 @@ struct PosterWords: View {
 
     /// The width of the widest line at a size of one point.
     static func lineWidth(_ lines: [String]) -> Double {
-        let font = UIFont(name: "IowanOldStyle-Roman", size: 100) ?? .systemFont(ofSize: 100)
-        return lines.map { ($0 as NSString).size(withAttributes: [.font: font]).width / 100 }.max() ?? 0
+        lines.map { ($0 as NSString).size(withAttributes: [.font: letters(100)]).width / 100 }.max() ?? 0
+    }
+
+    private static func letters(_ size: Double) -> UIFont { UIFont(name: "IowanOldStyle-Roman", size: size) ?? .systemFont(ofSize: size) }
+
+    /// The same label as a picture, each line in the middle of its height as in `body`. The widget's provider makes it away from
+    /// the main thread, where a view cannot be drawn.
+    static func picture(_ poster: WidgetPosters.Poster, _ layout: PosterLayout) -> UIImage? {
+        let size = CGSize(width: layout.label.width, height: layout.label.height)
+        guard size.width > 0, size.height > 0 else { return nil }
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 3
+        format.opaque = false
+        let color = UIColor(Color(poster: poster.color))
+        return UIGraphicsImageRenderer(size: size, format: format).image { _ in
+            func write(_ line: String, _ letters: UIFont, tracking: Double, top: Double, height: Double) {
+                let text = NSAttributedString(string: line, attributes: [.font: letters, .foregroundColor: color, .kern: tracking])
+                let box = text.size()
+                text.draw(at: CGPoint(x: poster.align == "center" ? (size.width - box.width) / 2 : 0, y: top + (height - box.height) / 2))
+            }
+            for (n, line) in poster.lines.enumerated() {
+                write(line, Self.letters(layout.titleSize), tracking: 0, top: Double(n) * layout.titleLine, height: layout.titleLine)
+            }
+            write(Words.stillPoint, Self.letters(layout.stillPointSize), tracking: 0.02 * layout.stillPointSize,
+                  top: Double(poster.lines.count) * layout.titleLine + 1, height: layout.stillPointLine)
+        }
     }
 
     var body: some View {
@@ -157,7 +171,7 @@ struct TodayView: View {
                 .frame(width: layout.width, height: layout.height, alignment: .topLeading)
                 .padding(layout.border)
             } else {
-                // While the system waits for the first picture: a plain shape, no logo, no words (decision 12). On a clear or
+                // When there is nothing to read at all: a plain shape, no logo, no words (decision 12). On a clear or
                 // tinted Home Screen it would be a white block, so there it is faint.
                 ContainerRelativeShape().fill(Color(red: 0.93, green: 0.92, blue: 0.90).opacity(mode == .accented ? 0.15 : 1)).padding(7)
             }
