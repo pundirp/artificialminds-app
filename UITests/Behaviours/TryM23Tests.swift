@@ -107,8 +107,6 @@ final class TryM23Tests: FingerCase {
         return empty.count
     }
 
-    private var told: String { let t = any("reader-trace-start"); return t.exists ? t.label : "" }
-    private func isUp(_ e: Essay) -> Bool { isPage(e) && look(pagePart).ink > Self.blankInk }
 
     // MARK: 1. The card of an experiment after turns
 
