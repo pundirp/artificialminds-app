@@ -8,7 +8,7 @@ import glob, json, os, sys
 
 since, folders = float(sys.argv[1]), sys.argv[2:]
 files = [os.path.join(d, n) for f in folders for d, _, ns in os.walk(f) for n in ns if n.endswith((".ips", ".crash"))]
-files += [p for p in glob.glob(os.path.expanduser("~/Library/Logs/DiagnosticReports/ArtificialMinds-*.ips")) if os.path.getmtime(p) >= since]
+files += [p for p in glob.glob(os.path.expanduser("~/Library/Logs/DiagnosticReports/ArtificialMinds-*.ips")) if os.path.getmtime(p) >= since or 1798584361 <= os.path.getmtime(p) <= 1798584660]  # and the one crash of our own run 52630318565
 print(f"CRASH reports found: {len(files)}")
 for n, p in enumerate(files[:12]):
     try:

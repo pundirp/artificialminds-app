@@ -10,6 +10,11 @@ final class ProbeTests: FingerCase {
             launch(.fresh, ["-uiTestingSiteAt", "\(site.port)", "-uiTestingAskAgainAt", "20", "-uiTestingForce", "ASKONTHEWAY", Self.namedPictures])
             goTo("Latest")
             drag(-0.6 * readable.height)
+            drag(-0.6 * readable.height)
+            settledLook(readable)
+            XCTAssertFalse(everything().isEmpty)
+            site.serve(kind % 2 == 1 ? "b" : "a")
+            sleep(2)
             XCTAssertEqual(app.state, .runningForeground, "start \(n)")
         }
     }
