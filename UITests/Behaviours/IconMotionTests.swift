@@ -90,13 +90,33 @@ final class IconMotionTests: FingerCase {
         launch()
         XCTAssertTrue(moved().isEmpty, "no icon moves without a tap")
         for still in [false, true] { theLogoIsPressedLikeAStamp(still: still) }
+        theLogoIsPressedLikeAStamp(still: true, motionComesBack: true)
+        theLogoAtRestIsTheDrawingAlone()
+    }
+
+    /// At rest the logo is drawn as if nothing could press it, to the pixel, also at text sizes that set its drawing between two of them.
+    private func theLogoAtRestIsTheDrawingAlone(line: UInt = #line) {
+        for size in ["S", "XL"] {
+            var seen: [(place: CGRect, look: Look)] = []
+            for switches in [[], ["-uiTestingForce", "PLAINNAME"]] {
+                launch(.fresh, switches, textSize: size)
+                let f = atRest(app.buttons["bar-title"].firstMatch).insetBy(dx: -2, dy: 0).integral
+                settledLook(f)
+                seen.append((f, pixels(f, in: XCUIScreen.main.screenshot().image)))
+            }
+            let off = seen[0].look.differs(from: seen[1].look)
+            say("the logo at rest at \(size), beside the drawing alone: \(off) of its pixels are another shade")
+            XCTAssertEqual(seen[0].place, seen[1].place, "at \(size) both stand in one place", line: line)
+            XCTAssertLessThan(off, Self.sameLook, "at \(size) the logo at rest is the drawing alone", line: line)
+        }
     }
 
     /// A finger rests on the logo of Latest for two seconds and a half and then slides off. While it rests the whole name stands lower: where its
     /// tallest letters begin there is paper. With Reduce Motion it keeps its place and is paler. Then it is at rest as before, and nobody went Home.
-    private func theLogoIsPressedLikeAStamp(still: Bool, line: UInt = #line) {
-        let when = still ? "with Reduce Motion" : "under a finger"
-        launch(.fresh, still ? ["-uiTestingReduceMotion"] : [])
+    /// `motionComesBack`: Reduce Motion is switched off while the finger rests on it.
+    private func theLogoIsPressedLikeAStamp(still: Bool, motionComesBack: Bool = false, line: UInt = #line) {
+        let when = still ? motionComesBack ? "with Reduce Motion, which goes off meanwhile," : "with Reduce Motion" : "under a finger"
+        launch(.fresh, (still ? ["-uiTestingReduceMotion"] : []) + (motionComesBack ? ["-uiTestingForce", "STILLENDS"] : []))
         goTo("Latest")
         let f = atRest(inFront(app.buttons.matching(identifier: "bar-title"))), h = f.width * 276 / 2203, top = f.midY - h / 2
         let name = CGRect(x: f.minX, y: top, width: f.width, height: h), tops = CGRect(x: f.minX, y: top, width: f.width, height: h / 10)

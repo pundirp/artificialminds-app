@@ -69,7 +69,9 @@ final class InkRun {
 @MainActor
 enum InkPlay {
     /// No icon moves: the reader's Reduce Motion.
-    static var still: Bool { UIAccessibility.isReduceMotionEnabled || TestSwitch.still }
+    static var still: Bool { UIAccessibility.isReduceMotionEnabled || (TestSwitch.still && !stillIsOver) }
+    /// UI tests only (`-uiTestingForce STILLENDS`): Reduce Motion went off a second after a finger came down on the logo.
+    static var stillIsOver = false
 
     /// The icon at `t` of its motion, as a template.
     static func picture(_ motion: InkMotion, at t: Double, size: CGFloat) -> UIImage { draw(motion.steps(at: t), of: motion.rawValue, size: size) }
@@ -227,13 +229,16 @@ final class LogoTap {
     func tapped(_ model: AppModel) {
         guard !InkPlay.still, !under else { return }
         under = true
-        let covering = Self.over.map(ObjectIdentifier.init)
+        let covering = Self.over.map(ObjectIdentifier.init), size = Self.window?.bounds.size
         var told = 0.0, passed = 0.0, held = 0.0
         clock.run(3600) { [weak self, weak model] t in
             guard let self, let model else { return }
             let step = t * 3_600_000 - told
             told += step
             let over = Self.over.map(ObjectIdentifier.init), home = model.tab == .home
+            // A turn, or a window drawn to another size: the name glides to its new place, and its letters i, which the juggle draws anew at each
+            // moment, would stand there before the others.
+            if ms != nil, Self.window?.bounds.size != size { return rest() }
             guard ms != nil else {
                 // What stood over Home goes first. The reader went elsewhere, or it takes too long: then nothing plays.
                 if !home || (over != nil && over != covering) || told > 3000 { rest() }
@@ -255,9 +260,10 @@ final class LogoTap {
     }
 
     /// The screen or sheet over the tabs, also while it goes.
-    private static var over: UIViewController? {
+    private static var over: UIViewController? { window?.rootViewController?.presentedViewController }
+    private static var window: UIWindow? {
         let windows = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows)
-        return (windows.first { $0.isKeyWindow } ?? windows.first)?.rootViewController?.presentedViewController
+        return windows.first { $0.isKeyWindow } ?? windows.first
     }
 }
 

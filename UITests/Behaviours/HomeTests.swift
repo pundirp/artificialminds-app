@@ -332,8 +332,8 @@ final class HomeTests: FingerCase {
         theNameJugglesAndComesToRest()
     }
 
-    /// The juggle is stopped at 300 milliseconds, with the dots in the air over the name. A second tap changes nothing, another tab, a turn
-    /// and another app leave the name at rest and right, and a swipe back to Home moves nothing.
+    /// The juggle is stopped at 300 milliseconds, with the dots in the air over the name. A second tap changes nothing, another tab, a turn, which
+    /// ends it, and another app leave the name at rest and right, and a swipe back to Home moves nothing.
     private func theNameJugglesAndComesToRest() {
         ToolWaits.off()                      // the tool would wait for the name to come to rest, which a reader does not
         launch(.fresh, ["-uiTestingJuggleAt", "300"])
@@ -357,7 +357,9 @@ final class HomeTests: FingerCase {
         tap(logo, "the logo on Home")
         dotsFly(over: at.air, "on Home itself")
         thePrintedDotsLeaveNoTrace(at)
+        // The device turns in the middle of the juggle, which is over with that. Else its dots would still stand in the air here.
         turn(.landscapeLeft)
+        XCTAssertLessThan(upright(nameAndAir().air).ink, Self.blankInk, "on its side the name is at rest, with nothing over it")
         turn(.portrait)
         leaveAndReturn()
         isAtRest("after a turn and another app")

@@ -198,6 +198,12 @@ extension FingerCase {
         return Int(grey(CGRect(x: all.minX / k, y: all.minY / k, width: all.width / k, height: all.height / k), Int(all.width), Int(all.height), of: shot).min() ?? 0)
     }
 
+    /// A part of a picture taken earlier to its last pixel, for what is out of place by less than a point.
+    func pixels(_ part: CGRect, in shot: UIImage) -> Look {
+        let k = CGFloat(shot.cgImage?.width ?? 0) / max(1, window.width)
+        return Look(px: grey(part, Int(part.width * k), Int(part.height * k), of: shot))
+    }
+
     func look(_ part: CGRect) -> Look { Look(px: grey(part, Int(part.width / 2), Int(part.height / 2))) }
 
     /// The lines of a part of the screen from its top down, `k` for each point, each at a quarter of the width.
