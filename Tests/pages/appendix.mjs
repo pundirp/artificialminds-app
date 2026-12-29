@@ -280,6 +280,20 @@ async function essay(browser, s, target, size, fault, rows) {
       T.finger(); scrollTo(0, scrollY + T.top(T.parts()[0].row) - innerHeight * .6); await T.rest();
       return { open, all, up, end: T.said().pop() };
     }, last);
+    // With that part open again by Contents, back up in the essay by the reader's own scroll, and then one throw that comes to rest deep in the
+    // open part. No place is told on its way, so the one at its rest is the part's and says that the essay's end was passed (ReadingPlace).
+    await send({ type: 'goto', steps: [{ kind: 'heading', id: ids[last] }], tint: true });
+    const thrown = await page.evaluate(async (k) => {
+      await T.rest(); T.finger(); scrollBy(0, T.top(T.parts()[0].row) - 2 * innerHeight); await T.rest();
+      const up = T.said().pop(), to = scrollY + T.top(T.parts()[k].row) + 300;
+      T.finger();
+      for (let i = 0; i < 400 && scrollY < to - 1; i++) { scrollBy(0, Math.min(250, to - scrollY)); await new Promise((f) => requestAnimationFrame(f)); }
+      const way = T.said().length; await T.rest();
+      const all = T.said();
+      T.parts()[k].btn.click(); await T.rest(); T.said();
+      return { open: T.parts()[k].open, up, way, all };
+    }, last);
+    says(!thrown.open && String(thrown.up) === 'false,false' && !thrown.way && thrown.all.length > 0 && thrown.all.every(([back, end]) => back && end), `a throw from the essay into its open last part has the places ${JSON.stringify(thrown)}: [in the back, at the end]`);
     // The same end, seen for the first time in a swipe that the turn cuts short: read to the end all the same.
     await page.evaluate(async () => { T.finger(); scrollBy(0, -2 * innerHeight); await T.rest(); T.said(); scrollTo(0, scrollY + T.top(T.parts()[0].row) - innerHeight * .8); T.glided = 0; await T.glide(); });
     const waiting = await page.evaluate(() => T.said().length);
