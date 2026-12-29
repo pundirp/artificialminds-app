@@ -17,12 +17,21 @@ if [ ! -f "$F" ]; then
     sleep 6
   done
 fi
-if [ ! -s "$F" ] || grep -qE '"end": *\[' "$F"; then
+if [ ! -s "$F" ] || grep -qE '^"end": *\[' "$F"; then
   echo "DUET round $N: no more steps"; touch "$W/over"
   for k in $(cut -d' ' -f1 "$W/sims.txt"); do touch "$W/$k/in/end"; done
   exit 0
 fi
 T0=$(date +%s)
+if [ "$N" -gt 1 ]; then
+  P=49273
+  while read -r key id; do
+    Z="$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get("boot",{}).get(sys.argv[2],""))' "$F" "$key")"
+    [ -n "$Z" ] && { bash .github/duet/walker.sh "$key" "$id" "$P" "$N" "$Z" & }
+    P=$((P + 1))
+  done < "$W/sims.txt"
+  wait
+fi
 KEYS="$(python3 -I - "$F" "$W" "$N" <<'PY'
 import json, os, sys
 f, w, n = sys.argv[1:4]

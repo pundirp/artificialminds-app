@@ -1,8 +1,8 @@
-Build 65: the eleven steps, the logo, bold text on an iPhone
-app: main d01942d0
-devices: pro ipad se
-commit: d01942d08087e6e37166c8b44878edfc470cce50
+All 99 posters at the widgets' own sizes
+app: a34afa25
+devices: ipad
+commit: 4d8ad10293312d44bb9b60f50be311602a4e07b6
 site: 22c1ba9b5565fd3fc0fa996e769403b3e51eaee7
 wait: 5
-where: mac
-try: 031630
+where: hosted
+try: 223837

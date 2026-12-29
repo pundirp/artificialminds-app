@@ -2,7 +2,7 @@
 # job's simulator only. Usage: hostd.py UDID FOLDER PORT. Ends when FOLDER/host.stop exists.
 # A film whose name begins with "private-" goes to FOLDER/private, which is never copied out of the job: round.sh measures
 # the movement in it on this machine and deletes it.
-import os, re, signal, subprocess, sys, time
+import json, os, re, signal, subprocess, sys, time
 udid, d, port = sys.argv[1], sys.argv[2], sys.argv[3]
 SIZES = {"extra-small", "small", "medium", "large", "extra-large", "extra-extra-large", "extra-extra-extra-large", "accessibility-medium",
          "accessibility-large", "accessibility-extra-large", "accessibility-extra-extra-large", "accessibility-extra-extra-extra-large"}
@@ -20,6 +20,10 @@ def pid():
     r = subprocess.run(["xcrun", "simctl", "spawn", udid, "launchctl", "list"], capture_output=True, text=True, timeout=20)
     m = re.search(r"^(\d+)\s+\S+\s+UIKitApplication:org\.artificial-minds\.app\[", r.stdout, re.M)
     return m[1] if m else "none"
+def group_():
+    r = subprocess.run(["xcrun", "simctl", "get_app_container", udid, BUNDLE, "groups"], capture_output=True, text=True, timeout=30)
+    g = next((l.split("\t")[1] for l in r.stdout.splitlines() if "\t" in l and "artificial-minds" in l.split("\t")[0]), "")
+    return g + "/Library/Application Support/ArtificialMinds" if g else ""
 def stop():
     global film
     if not film: return False
@@ -164,6 +168,26 @@ while not os.path.exists(d + "/host.stop"):
             except Exception as e: out.append("a report that could not be read: " + type(e).__name__)
         with open(sorted(glob.glob(d + "/out/*"), key=lambda v: int(os.path.basename(v)))[-1] + f"/crashes-{ask[1]}.txt", "w") as f: f.write("\n".join(out) or "no crash report of the app on this simulator")
         ok = True; more = f" {sum(x.startswith('report') for x in out)} reports"
+    elif ask == ["group", "read"]:   # what the widget wrote down as its first day, and the order of days that is kept
+        g = group_(); f = g + "/widget-first-day.txt"; i = g + "/index/index.json"
+        ok = bool(g); more = " first day " + (open(f).read()[:12] if os.path.exists(f) else "none") + ", list " + ("none" if not os.path.exists(i) else "kept, order " + str((json.load(open(i)).get("rotation") or {}).get("ids", ["the app's own"])[:3]))
+    elif len(ask) == 2 and ask[0] == "begun" and re.fullmatch(r"none|\d{4}-\d\d-\d\d", ask[1]):   # the first day, as it stands after days with the widget
+        g = group_(); f = g + "/widget-first-day.txt"
+        if g:
+            os.makedirs(g, exist_ok=True)
+            if ask[1] == "none": os.path.exists(f) and os.remove(f)
+            else: open(f, "w").write(ask[1])
+            ok = True
+    elif len(ask) == 2 and ask[0] == "pick" and re.fullmatch(r"[a-z0-9,-]+", ask[1]):   # the day's picture, by an order in the list that the app keeps, and a first day long past
+        g = group_(); i = g + "/index/index.json"
+        if g:
+            os.makedirs(g + "/index", exist_ok=True)
+            src = i if os.path.exists(i) else subprocess.run(["xcrun", "simctl", "get_app_container", udid, BUNDLE, "app"], capture_output=True, text=True).stdout.strip() + "/Starter/app.json"
+            v = json.load(open(src)); off = int(open(d + "/offset").read()) if os.path.exists(d + "/offset") else -time.timezone
+            v["rotation"] = {"start": time.strftime("%Y-%m-%d", time.gmtime(time.time() + off)), "ids": ask[1].split(",")}
+            open(i, "w").write(json.dumps(v, ensure_ascii=False)); open(g + "/widget-first-day.txt", "w").write("2026-12-01"); ok = True
+    elif len(ask) == 2 and ask[0] == "media" and re.fullmatch(r"[a-z]+", ask[1]):   # a made picture for the wallpaper
+        ok = subprocess.run(["xcrun", "simctl", "addmedia", udid, f"{d}/../../.github/duet/wall/{ask[1]}.jpg"], capture_output=True, timeout=60).returncode == 0
     elif ask[:1] == ["cut"]:
         ok = stop()
     with open(d + "/host.tmp", "w") as f: f.write("ok" + more if ok else "refused")

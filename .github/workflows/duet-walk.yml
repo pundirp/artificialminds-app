@@ -1,5 +1,5 @@
-# Duet's walk for brief 11 of the unchanged app (the rules of Coordination/duet/DUET-BRIEF-11.md).
-# Runs only on a push to duet/walk11 that changes .github/duet/run.txt, or by hand; never on pull_request. No secret, no
+# Duet's walk for brief 13 of the unchanged app (the rules of Coordination/duet/DUET-BRIEF-13.md).
+# Runs only on a push to duet/walk13 that changes .github/duet/run.txt, or by hand; never on pull_request. No secret, no
 # certificate, nothing uploaded to Apple. Pattern of gate/dd24f65 (6362b7a) and of Astra's walkthrough: a quiet fetch, every
 # printed line through a filter, everything inside the job's workspace, simulators named am-ci-<run id>-<key>, only
 # those deleted. run.txt names the commit of the app that is walked; this branch lends it only UITests/Duet and .github/duet.
@@ -7,11 +7,11 @@
 # "where: mac" is the owner's Mac (a job under 30 minutes, one at a time); "where: hosted" is GitHub's own Mac.
 # The builds are signed for this machine alone ("-", no certificate), so that the app and its widget share their folder as on
 # a phone; the entitlement for links from the live site is taken out, so no simulator asks about that site.
-name: duet-walk11
+name: duet-walk13
 
 on:
   push:
-    branches: ['duet/walk11']
+    branches: ['duet/walk13']
     paths: ['.github/duet/run.txt']
   workflow_dispatch:
 
@@ -184,22 +184,16 @@ jobs:
             perl -e 'alarm shift; exec @ARGV' 40 xcrun simctl status_bar "$id" override --time '9:41' --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 > /dev/null 2>&1 < /dev/null || true
             echo "DUET $key has started, $(( $(date +%s) - JOB_T0 )) s into the job"
           done < .duet/sims.txt
-          MIN=$(( (JOB_T0 + BUDGET * 60 - $(date +%s)) / 60 ))
           while read -r key id; do
             W="$PWD/.duet/$key"; PORT=$(( ${PORT:-49272} + 1 )); echo fast > "$W/net"
             nohup python3 -I .github/duet/site.py "$PORT" "$PWD/.duet/site" "$W" > "$W/mirror.log" 2>&1 < /dev/null &
             echo $! > "$W/mirror.pid"
             sleep 1; kill -0 "$(cat "$W/mirror.pid")" 2> /dev/null || { echo "DUET the site copy did not start"; exit 1; }
             nohup python3 -I .github/duet/hostd.py "$id" "$W" "$PORT" > /dev/null 2>&1 < /dev/null &
-            TEST_RUNNER_DUET_DIR="$W" TEST_RUNNER_DUET_KEY="$key" TEST_RUNNER_DUET_SITE_PORT=$PORT TEST_RUNNER_DUET_MINUTES="$MIN" \
-              nohup perl -e 'alarm shift; exec @ARGV' $(( MIN * 60 + 60 )) xcodebuild test-without-building \
-              -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$id" -derivedDataPath "$PWD/DerivedData" \
-              -resultBundlePath "$PWD/.duet/results/$key.xcresult" -only-testing:ArtificialMindsUITests/DuetWalkTests/testWalk \
-              > "$W/test-raw.log" 2>&1 < /dev/null &
-            echo $! > "$W/pid"
-            for i in $(seq 1 240); do [ -f "$W/READY" ] && break; sleep 1; done
-            if [ -f "$W/READY" ]; then echo "DUET $key ready"; else echo "DUET $key NOT ready"; { grep -E "error|Failed|failed" "$W/test-raw.log" || true; } | head -12 | python3 -I -u .github/duet/scrub.py; fi
+            Z="$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get("boot",{}).get(sys.argv[2],""))' .github/duet/rounds/1.json "$key")"
+            bash .github/duet/walker.sh "$key" "$id" "$PORT" 1 "$Z" &
           done < .duet/sims.txt
+          sleep 2; for k in $(cut -d" " -f1 .duet/sims.txt); do for i in $(seq 1 330); do [ -f ".duet/$k/READY" ] && break; sleep 1; done; done
 
       - name: Round 1
         timeout-minutes: 72

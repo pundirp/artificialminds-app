@@ -1,6 +1,6 @@
 import XCTest
 
-/// duet/walk11: a hands-on walk of the unchanged app, driven by step files (Coordination/duet/DUET-BRIEF-11.md).
+/// duet/walk13: a hands-on walk of the unchanged app, driven by step files (Coordination/duet/DUET-BRIEF-13.md).
 ///
 /// One long test. It waits for DUET_DIR/in/<n>.json (a list of steps), performs each step with real taps, swipes and
 /// typing, saves a picture after each to DUET_DIR/out/<n>/, and writes DUET_DIR/out/<n>/DONE. It ends when
@@ -42,7 +42,7 @@ final class DuetWalkTests: XCTestCase {
         XCUIDevice.shared.orientation = .portrait
         let fm = FileManager.default
         try? "ready".write(toFile: root + "/READY", atomically: true, encoding: .utf8)
-        var n = 1
+        var n = Int(env["DUET_FROM"] ?? "") ?? 1
         while Date() < end {
             if fm.fileExists(atPath: root + "/in/end") { break }
             let file = root + "/in/\(n).json"
@@ -79,11 +79,12 @@ final class DuetWalkTests: XCTestCase {
         let place = s["in"] as? String ?? ""
         onBoard = ["springboard", "spotlight", "site", "settings"].contains(place)
         other = place == "spotlight" ? spotlight : place == "site" ? safari : place == "settings" ? settings : nil
+        if ["whome", "wpage", "wadd", "wlist", "wremove", "wlook", "wlock"].contains(verb) || (verb == "wclock") { onBoard = true }
         defer { onBoard = false }
         let t0 = Date()
         // Never a tap while the system's share sheet is up: its "Open in Safari" would visit the live site.
         var text = ""
-        if verb == "unshare" || (!onBoard && !["shot", "wait", "host", "net", "film", "cut", "duo", "launch", "home", "terminate", "leave", "touch", "rotate", "slider", "openurl", "key", "openapp", "hover", "resize", "arrange", "wheel"].contains(verb) && shareUp()) {
+        if verb == "unshare" || (!onBoard && !["shot", "wait", "host", "net", "film", "cut", "duo", "launch", "home", "terminate", "leave", "touch", "rotate", "slider", "openurl", "key", "openapp", "hover", "resize", "arrange", "wheel", "wclock", "wuntil", "whome", "wpage", "wadd", "wlist", "wtap", "wremove", "wlook", "wtoday", "wsheet", "wlock"].contains(verb) && shareUp()) {
             app.terminate(); app.launch(); _ = app.buttons.firstMatch.waitForExistence(timeout: 15)
             text = shareUp() ? "SHARE SHEET STILL UP" : "(the share sheet was closed by quitting the app) "
             if shareUp() || verb == "unshare" { say("\(verb) [\(name)]: \(text)"); return }
@@ -101,6 +102,7 @@ final class DuetWalkTests: XCTestCase {
         }
         dumpAll = (s["all"] as? Bool) ?? false
         if (s["dump"] as? Bool) ?? false { dump(name) }
+        if (s["full"] as? Bool) ?? false { full(name) }
         if !onBoard && app.state != .runningForeground && verb != "home" && verb != "terminate" && verb != "host" {
             text += " | APP NOT IN FRONT (state \(app.state.rawValue))"
         }
@@ -457,7 +459,7 @@ final class DuetWalkTests: XCTestCase {
         case "keyboard":
             let f = app.descendants(matching: .any).matching(NSPredicate(format: "hasKeyboardFocus == true")).firstMatch
             return "keyboard \(app.keyboards.count > 0 ? "shown" : "not shown"), focus \(f.exists ? f.label + " " + f.identifier : "nothing")"
-        default: return "picture only"
+        default: return widget(verb, s, name) ?? "picture only"
         }
     }
 
@@ -574,9 +576,197 @@ final class DuetWalkTests: XCTestCase {
         return (e, "'\(e.label.prefix(80))' id=\(e.identifier) [\(Int(f.minX)),\(Int(f.minY)) \(Int(f.width))x\(Int(f.height))]")
     }
 
+
+    // MARK: The widget on the Home Screen (brief 13)
+
+    private var pad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
+    private func nap(_ t: Double) { Thread.sleep(forTimeInterval: t) }
+    private func bp(_ x: Double, _ y: Double) -> XCUICoordinate { springboard.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)) }
+    private func goHome(twice: Bool = false) {
+        XCUIDevice.shared.press(.home); nap(1.3)
+        if own().state == .runningForeground { springboard.activate(); nap(1.5) }   // the Duo has no answer to the button
+        if twice { XCUIDevice.shared.press(.home); nap(1.0) }
+    }
+    private func turnPage(_ on: Bool = true) {
+        bp(on ? 0.9 : 0.1, 0.7).press(forDuration: 0.05, thenDragTo: bp(on ? 0.1 : 0.9, 0.7)); nap(1.6)
+    }
+    private func ours() -> [XCUIElement] {
+        let b = springboard.frame
+        return springboard.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Today's picture")).allElementsBoundByIndex
+            .filter { $0.exists && $0.frame.width > 60 && $0.frame.minX >= -1 && $0.frame.maxX <= b.width + 1 && $0.isHittable }
+    }
+    private func size(_ f: CGRect) -> Int { f.width / max(f.height, 1) > 1.6 ? (f.width > 500 ? 3 : 1) : (f.width < 200 ? 0 : 2) }
+    private func boardTap(_ words: String, wait: Double = 8) -> Bool {
+        let e = springboard.descendants(matching: .any).matching(NSPredicate(format: "label ENDSWITH[c] %@", words))
+        guard e.firstMatch.waitForExistence(timeout: wait) else { return false }
+        let all = e.allElementsBoundByIndex
+        (all.first { $0.isHittable && $0.elementType == .button } ?? all.first { $0.isHittable } ?? e.firstMatch).tap(); nap(1.4)
+        return true
+    }
+    private func edit(_ entry: String) -> String? {
+        for _ in 0..<4 {
+            bp(0.5, pad ? 0.72 : 0.66).press(forDuration: 1.7); nap(1.4)
+            if springboard.buttons["Edit"].firstMatch.waitForExistence(timeout: 2.5) { break }
+            goHome(); turnPage()
+        }
+        for _ in 0..<3 {
+            guard boardTap("Edit", wait: 4) else { return "no Edit" }
+            if springboard.descendants(matching: .any).matching(NSPredicate(format: "label ENDSWITH[c] %@", entry)).firstMatch.waitForExistence(timeout: 3), boardTap(entry, wait: 2) { return nil }
+        }
+        return "no \(entry)"
+    }
+    /// The words that stand on the screen of the Home Screen now.
+    private func wordsHere(_ most: Int = 40) -> String {
+        guard let snap = try? springboard.snapshot() else { return "nothing" }
+        var out: [String] = []
+        func go(_ e: XCUIElementSnapshot) {
+            if out.count < most, !e.label.isEmpty, [.staticText, .button, .searchField, .image, .cell].contains(e.elementType), e.frame.intersects(snap.frame) {
+                let t = "\(e.elementType.rawValue) '\(e.label.replacingOccurrences(of: "\n", with: " / ").prefix(110))' [\(Int(e.frame.minX)),\(Int(e.frame.minY)) \(Int(e.frame.width))x\(Int(e.frame.height))]"
+                if !out.contains(t) { out.append(t) }
+            }
+            e.children.forEach(go)
+        }
+        go(snap); return out.joined(separator: " ; ")
+    }
+    /// The whole screen in its own pixels, or one part of it, kept as it is.
+    private func full(_ name: String, _ part: CGRect? = nil, _ given: UIImage? = nil) {
+        count += 1
+        let img = given ?? picture(), number = count, dir = self.dir, board = springboard.frame
+        writer.async {
+            let k = img.size.width / max(board.width, 1), r = part.map { CGRect(x: $0.minX * k, y: $0.minY * k, width: $0.width * k, height: $0.height * k) } ?? CGRect(origin: .zero, size: img.size)
+            let f = UIGraphicsImageRendererFormat(); f.scale = img.scale; f.opaque = true
+            let small = UIGraphicsImageRenderer(size: r.size, format: f).image { _ in img.draw(at: CGPoint(x: -r.minX, y: -r.minY)) }
+            let safe = name.replacingOccurrences(of: "[^A-Za-z0-9._-]", with: "-", options: .regularExpression)
+            try? small.jpegData(compressionQuality: 0.85)?.write(to: URL(fileURLWithPath: dir + "/" + String(format: "%03d-", number) + safe + "-slit.jpg"))
+        }
+    }
+    private func clockNow() -> String {
+        let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        return "\(Int(Date().timeIntervalSince1970)) = \(f.string(from: Date())) in \(TimeZone.current.identifier)"
+    }
+    private func midnight() -> Double { Double((try? String(contentsOfFile: root + "/midnight", encoding: .utf8))?.trimmingCharacters(in: .whitespacesAndNewlines) ?? "") ?? 0 }
+
+    private func widget(_ verb: String, _ s: [String: Any], _ name: String) -> String? {
+        switch verb {
+        case "wclock": return clockNow() + String(format: ", midnight in %.0f s", midnight() - Date().timeIntervalSince1970)
+        case "wuntil":   // so many seconds after the midnight of this simulator, or at a moment of its own
+            let at = (s["at"] == nil ? midnight() : num(s, "at", 0)) + num(s, "after", 0), left = at - Date().timeIntervalSince1970
+            if left > 0 { nap(min(left, num(s, "most", 1200))) }
+            return String(format: "waited %.0f s, ", max(0, left)) + clockNow()
+        case "whome": goHome(twice: true); return "Home Screen"
+        case "wpage": turnPage((s["back"] as? Bool) != true); return "another page"
+        case "wadd":
+            let n = Int(num(s, "size", 0)), t0 = Date()
+            goHome()
+            if let bad = edit("Add Widget") { shot(name + "-stuck"); return "NOT ADDED: \(bad). \(wordsHere())" }
+            let field = springboard.searchFields.firstMatch
+            guard field.waitForExistence(timeout: 12) else { shot(name + "-stuck"); return "NOT ADDED: no search field. \(wordsHere())" }
+            field.tap(); nap(0.8); field.typeText(s["words"] as? String ?? "Artificial"); nap(2)
+            if (s["see"] as? Bool) ?? false { shot(name + "-found"); say("    FOUND " + wordsHere(60)) }
+            let q = springboard.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Artificial Minds"))
+            guard q.firstMatch.waitForExistence(timeout: 8) else { shot(name + "-stuck"); return "NOT ADDED: not in the list. \(wordsHere())" }
+            let rows = q.allElementsBoundByIndex.filter { $0.isHittable }
+            (rows.first { $0.elementType == .cell || $0.elementType == .button } ?? rows.first ?? q.firstMatch).tap(); nap(3)
+            for k in 0..<max(n, 0) {
+                if (s["see"] as? Bool) ?? false { nap(1.5); shot(name + "-list\(k)") }
+                bp(pad ? 0.7 : 0.75, 0.55).press(forDuration: 0.01, thenDragTo: bp(pad ? 0.5 : 0.15, 0.55), withVelocity: .fast, thenHoldForDuration: 0); nap(1.6)
+            }
+            nap(num(s, "rest", 1.5)); shot(name + "-list")
+            if (s["see"] as? Bool) ?? false { full(name + "-list"); say("    LIST " + wordsHere(60)) }
+            if (s["only"] as? Bool) ?? false { goHome(twice: true); return "looked at the list, nothing added" }
+            guard boardTap("Add Widget") else { shot(name + "-stuck"); return "NOT ADDED: no button. \(wordsHere())" }
+            let at = clockNow()
+            nap(0.6); goHome(); nap(num(s, "stay", 2.5))
+            let here = ours().map { "\(Int($0.frame.width))x\(Int($0.frame.height)) \($0.label)" }
+            return String(format: "added size %d in %.0f s at ", n, Date().timeIntervalSince(t0)) + at + "; here now: \(here)"
+        case "wlist":    // every widget of ours, page by page, with its words and a picture of its own
+            goHome(twice: true)
+            var out: [String] = []
+            for page in 0..<Int(num(s, "pages", 3)) {
+                if page > 0 { turnPage() }
+                let img = picture(), all = ours()
+                shot(name + "-p\(page)", img)
+                for (k, w) in all.enumerated() {
+                    let f = w.frame
+                    out.append("p\(page) \(Int(f.width))x\(Int(f.height)) at \(Int(f.minX)),\(Int(f.minY)) '\(w.label)'")
+                    if (s["crop"] as? Bool) ?? true { full(name + "-p\(page)w\(k)", f.insetBy(dx: -8, dy: -8), img) }
+                }
+            }
+            goHome(twice: true)
+            return clockNow() + " WIDGETS " + (out.isEmpty ? "none" : out.joined(separator: " | "))
+        case "wtap":     // a tap on the widget of one size, then what the app shows
+            goHome(twice: true)
+            for page in 0..<4 {
+                if page > 0 { turnPage() }
+                guard let w = ours().first(where: { size($0.frame) == Int(num(s, "size", 0)) }) else { continue }
+                let label = w.label, t0 = Date()
+                w.coordinate(withNormalizedOffset: CGVector(dx: num(s, "x", 0.5), dy: num(s, "y", 0.5))).tap()
+                app = own()
+                let title = app.descendants(matching: .any).matching(identifier: "viewer-title").firstMatch
+                let came = title.waitForExistence(timeout: 20), ms = Int(Date().timeIntervalSince(t0) * 1000)
+                let right = came && label.hasSuffix(": " + title.label.trimmingCharacters(in: CharacterSet(charactersIn: "\u{201C}\u{201D}")))
+                return "\(right ? "RIGHT" : "WRONG") widget \(label), the app shows \(came ? title.label : "no viewer"), \(ms) ms"
+            }
+            return "NOT FOUND a widget of size \(Int(num(s, "size", 0)))"
+        case "wremove":
+            goHome(twice: true)
+            for page in 0..<4 {
+                if page > 0 { turnPage() }
+                guard let w = ours().first(where: { size($0.frame) == Int(num(s, "size", 0)) }) else { continue }
+                w.press(forDuration: 1.4); nap(1)
+                if (s["see"] as? Bool) ?? false { shot(name + "-menu") }
+                guard boardTap("Remove Widget", wait: 4) else { let t = wordsHere(); goHome(); return "NOT REMOVED: no row. \(t)" }
+                _ = boardTap("Remove", wait: 4); nap(1.5)
+                return "removed, left on this page: \(ours().count)"
+            }
+            return "NOT FOUND a widget of size \(Int(num(s, "size", 0)))"
+        case "wlook":    // the Home Screen's own Customize panel
+            goHome()
+            if let bad = edit("Customize") { shot(name + "-stuck"); return "NO PANEL: \(bad) \(wordsHere())" }
+            if (s["see"] as? Bool) ?? false { shot(name + "-panel"); say("    PANEL " + wordsHere(60)) }
+            var got: [String] = []
+            for want in s["to"] as? [String] ?? [] { got.append("\(want) \(boardTap(want, wait: 4) ? "pressed" : "NOT THERE")") }
+            nap(0.8); shot(name + "-panel-after"); goHome(twice: true); nap(2)
+            return got.joined(separator: ", ")
+        case "wtoday":   // the Gallery's own picture of the day
+            app = own()
+            if app.state != .runningForeground { app.activate() }
+            _ = app.buttons.firstMatch.waitForExistence(timeout: 15)
+            if (s["go"] as? Bool) ?? true {
+                let tab = app.tabBars.buttons["Gallery"].exists ? app.tabBars.buttons["Gallery"].firstMatch : app.buttons["Gallery"].firstMatch
+                if tab.waitForExistence(timeout: 8) { tab.tap(); nap(1) }
+            }
+            let e = app.buttons["gallery-today"].firstMatch
+            return clockNow() + " GALLERY " + (e.waitForExistence(timeout: 12) ? e.label : "nothing")
+        case "wsheet":   // page after page of posters, in the build that shows nothing else
+            var n = 0
+            let said = app.descendants(matching: .any).matching(identifier: "duet-sheet").firstMatch
+            guard said.waitForExistence(timeout: 20) else { return "NO SHEET" }
+            while n < Int(num(s, "max", 60)) {
+                nap(num(s, "rest", 0.7)); let t = said.label
+                count += 1; let img = XCUIScreen.main.screenshot().image, number = count, dir = self.dir, tag = name
+                writer.async { try? img.jpegData(compressionQuality: 0.82)?.write(to: URL(fileURLWithPath: dir + "/" + String(format: "%03d-%@-%03d-slit.jpg", number, tag, n))) }
+                say("    SHEET \(n) \(t)"); n += 1
+                if t.hasSuffix("END") { break }
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+            }
+            return "\(n) sheets"
+        case "wlock":    // the lock button, for StandBy on a side
+            let lock = NSSelectorFromString("pressLockButton")
+            guard XCUIDevice.shared.responds(to: lock) else { return "no lock button" }
+            XCUIDevice.shared.perform(lock); return "locked or woken"
+        default: return nil
+        }
+    }
+
     // MARK: Pictures
 
     private func picture() -> UIImage {
+        if onBoard {   // the Home Screen: on the open Duo the screen that is lit is the large one
+            let all = XCUIScreen.screens
+            guard duoOpen, all.count > 1 else { return XCUIScreen.main.screenshot().image }
+            return all.map { $0.screenshot().image }.max { $0.size.width * $0.size.height * $0.scale < $1.size.width * $1.size.height * $1.scale } ?? XCUIScreen.main.screenshot().image
+        }
         // On the open Duo the main screen is still the cover: the app's own window is the one to look at.
         // Turned, the app's own picture comes out cut, so there the screen that is lit is taken whole.
         if ProcessInfo.processInfo.environment["DUET_KEY"] == "duo" {
@@ -589,7 +779,7 @@ final class DuetWalkTests: XCTestCase {
 
     private func shot(_ name: String, _ given: UIImage? = nil) {
         count += 1
-        if look { personal = app.staticTexts.matching(NSPredicate(format: "label ==[c] 'About me'")).firstMatch.exists; look = false }
+        if look && !onBoard { personal = app.staticTexts.matching(NSPredicate(format: "label ==[c] 'About me'")).firstMatch.exists; look = false }
         if personal { return }   // the About page holds a person's name: no picture of it is kept
         let img = given ?? picture(), number = count, dir = self.dir
         writer.async { [self] in write(img, name, number, dir) }
