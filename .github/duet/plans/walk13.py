@@ -36,6 +36,62 @@ def SHEET(n,kind,size,**o): return [LAUNCH("sh-"+n,"-uiTestingWidgets","-duetShe
 P["sheets"]=[{"ipad":SHEET("ipad-small","small","170x170")+SHEET("ipad-medium","medium","378.5x170")+SHEET("ipad-large","large","378.5x378.5")+SHEET("ipad-wide","wide","795x378.5")
   +SHEET("mini-small","small","141x141")+SHEET("mini-medium","medium","305.5x141")+SHEET("mini-large","large","305.5x305.5")+SHEET("mini-wide","wide","634.5x305.5")},
   {"ipad":SHEET("se-small","small","146x146")+SHEET("se-medium","medium","319x146")+SHEET("se-large","large","319x318")+SHEET("max-large","large","364x382")+SHEET("max-medium","medium","364x170")+SHEET("duo-medium","medium","334x158")}]
+import walk11f as w
+# days of 75 seconds (the branch duet/w13-fast): ten midnights with the app closed and no connection, and what a first day can meet
+BASE=int(os.environ.get("BASE","0")); DAY=75
+FAST=lambda k,after,n="day": V("wuntil",n,base=BASE,day=DAY,k=k,after=after)
+FCLOCK=lambda n: dict(CLOCK(n),base=BASE,day=DAY)
+def away(sizes,days=10,pages=2):
+    a=[LAUNCH("a-open"),HOST("net","none","plane"),QUIT,FAST(1,3)]+[ADD(k,"a-add%d"%k,stay=1) for k in sizes]+[FCLOCK("a-c"),LISTW("a-day0",pages=pages),READ("a-begun")]
+    for i in range(1,days+1): a+=[FAST(1,9),FCLOCK("d%02d-c"%i),LISTW("d%02d"%i,pages=pages,crop=i in(1,days))]
+    return a+[LAUNCH("e-open"),FCLOCK("e-c"),TODAY("e-gallery"),LISTW("e-list",pages=pages)]
+SWAP=lambda to,n,fresh=False: {"do":"swap","to":to,"fresh":fresh,"name":n,"shot":False,"settle":2}
+def firsts():
+    a=[LAUNCH("a-open"),QUIT,FAST(1,3),ADD(0,"a-add",stay=1),READ("a-read"),FCLOCK("a-c"),LISTW("a-list",pages=1),TODAY("a-gallery"),QUIT]
+    a+=[FAST(1,9),FCLOCK("b-c"),LISTW("b-list",pages=1),TODAY("b-gallery"),QUIT]
+    a+=[FAST(1,5),ADD(1,"c-add-second",stay=2),FCLOCK("c-c"),LISTW("c-list",pages=1),READ("c-read"),QUIT]
+    a+=[FAST(1,5),REM(0,"d-off0",see=True),REM(1,"d-off1"),LISTW("d-none",pages=1),QUIT,FAST(1,5),ADD(2,"e-back",stay=2),FCLOCK("e-c"),LISTW("e-list",pages=2),TODAY("e-gallery"),QUIT]
+    a+=[FAST(1,3),SWAP("this","f-new",True),HOME,LISTW("f-gone",pages=2),LAUNCH("f-open"),READ("f-read"),TODAY("f-gallery0"),ADD(0,"f-add",stay=2),FCLOCK("f-c"),LISTW("f-list",pages=2),READ("f-read2"),TODAY("f-gallery"),QUIT]
+    return a+[FAST(1,9),FCLOCK("g-c"),LISTW("g-list",pages=2),TODAY("g-gallery"),QUIT]
+P["fast"]=[{"pro":away([0,1,2]),"ipad":away([2,3]),"se":firsts()}]
+# from build 65 with its old widget on the Home Screen
+def update(sizes,wait=0): return [CLOCK("c0"),SWAP("old","a-old",True),LAUNCH("a-open",settle=5)]+[ADD(k,"a-add%d"%k,see=k==0) for k in sizes]+[LISTW("a-old-list"),TODAY("a-old-gallery"),QUIT,SWAP("this","b-new"),WAIT(12),LISTW("b-list"),READ("b-read"),WAIT(25),LISTW("b-list2"),READ("b-read2"),TODAY("b-gallery"),TAP(0,"b-tap"),CLOSE("b-close"),QUIT,CLOCK("b-c"),WAITM(9),LISTW("c-list"),TODAY("c-gallery")]
+P["update"]=[{"boot":{"pro":"mid+10","mini":"mid+10","se":"mid+10"},"pro":update([0,1]),"mini":update([0,1]),"se":update([0,1])}]
+# a tap, from every state of the app
+STATE=("closed","home","latest","gallery","experiments","essay","essayclosed","experiment","search","about","menu","settings","picture","share")
+def go(st,n):
+    if st=="closed": return [w.ROOT,w.tab("Home","t",shot=False),QUIT]
+    if st in("home","latest","gallery","experiments","essay","experiment","search","about"): return w.ctx(st,n)
+    if st=="essayclosed": return w.ctx("essay",n)+[HOME,WAIT(1),QUIT]
+    if st=="menu": return w.ctx("latest",n)+[w.MENU()]
+    if st=="settings": return w.ctx("essay",n)+[w.MENU(),w.T("st",id="menu-settings",wait=2,settle=1.6,shot=False)]
+    if st=="picture": return w.ctx("gallery",n)+[w.DOWN("d",shot=False),w.DOWN("d",shot=False),dict(w.XY(0.3,0.5,n+"-other"),settle=2.2)]
+    if st=="share": return w.ctx("essay",n)+[w.B("Share","sh",settle=1.6,wait=2,shot=False)]
+def tapset(k,states,pad=False,back="close"):
+    a=[]
+    for st in states:
+        n="t%d-%s"%(k,st); leave={"close":CLOSE(n+"-back"),"pull":{"do":"drag","x1":0.5,"y1":0.4,"x2":0.5,"y2":0.85,"seconds":0.25,"hold":0,"name":n+"-back","settle":1.8}}[back]
+        a+=go(st,n)+[S(n+"-from",settle=0.4),TAP(k,n)]+[leave]+w.WHERE(n+"-back")
+    return a+[w.ROOT]
+SOME=("closed","essay","picture")
+def tapdev(sizes,full_,pad=False):
+    a=[w.FRESH,LAUNCH("a-open",settle=4)]+[ADD(k,"a-add%d"%k,stay=1.5) for k in sizes]+[LISTW("a-list")]
+    a+=tapset(full_,STATE)
+    for k in sizes:
+        if k!=full_: a+=tapset(k,SOME,back="pull")
+    return w.pad_(a) if pad else a
+P["taps"]=[{"max":tapdev([0,1,2],1),"se":tapdev([0,1,2],0),"mini":tapdev([0,1,2,3],2,True),"ipad":tapdev([0,1,2,3],3,True)}]
+# Home Screens: plain, dark, clear, tinted, small and large icons, two wallpapers, and the pictures whose words stand nearest to their ground
+PICK=lambda i,n: [HOST("pick",i,"pick-"+n),LAUNCH("pl"),HOME,WAIT(4)]
+def looks(sizes,pages=2,wall=True):
+    a=[LAUNCH("a-open"),HOST("net","none","plane"),QUIT]+[ADD(k,"a-add%d"%k,stay=1) for k in sizes]
+    L=lambda n: LISTW(n,pages=pages)
+    a+=PICK("held-up-to-the-window","held")+[READ("a-read"),L("held-plain"),LOOK("k-dark","Dark",see=True),L("held-dark"),LOOK("k-clear","Clear",see=True),L("held-clear")]
+    a+=PICK("the-sea-as-i-know-it","sea")+[L("sea-clear")]+PICK("black-noon","noon")+[L("noon-clear"),LOOK("k-tint","Tinted",see=True),L("noon-tinted")]+PICK("held-up-to-the-window","held2")+[L("held-tinted")]
+    a+=[LOOK("k-big","Default","Large"),L("held-large")]
+    if wall: a+=[HOST("media","busy"),V("wwall","busy"),L("held-busy"),LOOK("k-clear2","Clear"),L("held-busy-clear"),HOST("media","quiet"),V("wwall","quiet"),L("held-quiet-clear"),LOOK("k-def","Default","Small"),L("held-quiet")]
+    return a
+P["looks"]=[{"pro":looks([0,1,2]),"ipad":looks([0,1,3]),"se":looks([1,0])}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

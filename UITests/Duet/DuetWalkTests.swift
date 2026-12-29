@@ -79,12 +79,12 @@ final class DuetWalkTests: XCTestCase {
         let place = s["in"] as? String ?? ""
         onBoard = ["springboard", "spotlight", "site", "settings"].contains(place)
         other = place == "spotlight" ? spotlight : place == "site" ? safari : place == "settings" ? settings : nil
-        if ["whome", "wpage", "wadd", "wlist", "wremove", "wlook", "wlock"].contains(verb) || (verb == "wclock") { onBoard = true }
+        if ["whome", "wpage", "wadd", "wlist", "wremove", "wlook", "wlock", "wwall", "wclock"].contains(verb) { onBoard = true }
         defer { onBoard = false }
         let t0 = Date()
         // Never a tap while the system's share sheet is up: its "Open in Safari" would visit the live site.
         var text = ""
-        if verb == "unshare" || (!onBoard && !["shot", "wait", "host", "net", "film", "cut", "duo", "launch", "home", "terminate", "leave", "touch", "rotate", "slider", "openurl", "key", "openapp", "hover", "resize", "arrange", "wheel", "wclock", "wuntil", "whome", "wpage", "wadd", "wlist", "wtap", "wremove", "wlook", "wtoday", "wsheet", "wlock"].contains(verb) && shareUp()) {
+        if verb == "unshare" || (!onBoard && !["shot", "wait", "host", "net", "film", "cut", "duo", "launch", "home", "terminate", "leave", "touch", "rotate", "slider", "openurl", "key", "openapp", "hover", "resize", "arrange", "wheel", "wclock", "wuntil", "whome", "wpage", "wadd", "wlist", "wtap", "wremove", "wlook", "wtoday", "wsheet", "wlock", "wwall"].contains(verb) && shareUp()) {
             app.terminate(); app.launch(); _ = app.buttons.firstMatch.waitForExistence(timeout: 15)
             text = shareUp() ? "SHARE SHEET STILL UP" : "(the share sheet was closed by quitting the app) "
             if shareUp() || verb == "unshare" { say("\(verb) [\(name)]: \(text)"); return }
@@ -648,9 +648,14 @@ final class DuetWalkTests: XCTestCase {
 
     private func widget(_ verb: String, _ s: [String: Any], _ name: String) -> String? {
         switch verb {
-        case "wclock": return clockNow() + String(format: ", midnight in %.0f s", midnight() - Date().timeIntervalSince1970)
+        case "wclock": return clockNow() + String(format: ", midnight in %.0f s", midnight() - Date().timeIntervalSince1970) + (s["base"] == nil ? "" : String(format: ", short day %.2f", (Date().timeIntervalSince1970 - num(s, "base", 0)) / num(s, "day", 75)))
         case "wuntil":   // so many seconds after the midnight of this simulator, or at a moment of its own
-            let at = (s["at"] == nil ? midnight() : num(s, "at", 0)) + num(s, "after", 0), left = at - Date().timeIntervalSince1970
+            var at = midnight() + num(s, "after", 0)
+            if s["base"] != nil {   // days that are shorter: the k-th beginning of one from now on
+                let b = num(s, "base", 0), d = num(s, "day", 75)
+                at = b + (floor((Date().timeIntervalSince1970 - b) / d) + num(s, "k", 1)) * d + num(s, "after", 0)
+            }
+            let left = at - Date().timeIntervalSince1970
             if left > 0 { nap(min(left, num(s, "most", 1200))) }
             return String(format: "waited %.0f s, ", max(0, left)) + clockNow()
         case "whome": goHome(twice: true); return "Home Screen"
@@ -744,13 +749,46 @@ final class DuetWalkTests: XCTestCase {
             guard said.waitForExistence(timeout: 20) else { return "NO SHEET" }
             while n < Int(num(s, "max", 60)) {
                 nap(num(s, "rest", 0.7)); let t = said.label
-                count += 1; let img = XCUIScreen.main.screenshot().image, number = count, dir = self.dir, tag = name
-                writer.async { try? img.jpegData(compressionQuality: 0.82)?.write(to: URL(fileURLWithPath: dir + "/" + String(format: "%03d-%@-%03d-slit.jpg", number, tag, n))) }
+                count += 1; let img = XCUIScreen.main.screenshot().image, number = count, dir = self.dir, tag = name, page = n
+                writer.async { try? img.jpegData(compressionQuality: 0.82)?.write(to: URL(fileURLWithPath: dir + "/" + String(format: "%03d-", number) + tag + String(format: "-%03d-slit.jpg", page))) }
                 say("    SHEET \(n) \(t)"); n += 1
                 if t.hasSuffix("END") { break }
                 app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
             }
             return "\(n) sheets"
+        case "wwall":    // the newest picture in Photos becomes the wallpaper, by the rows that a person uses
+            let photos = XCUIApplication(bundleIdentifier: "com.apple.mobileslideshow")
+            photos.launch(); nap(3)
+            func press(_ words: [String], _ a: XCUIApplication, _ t: Double = 5) -> Bool {
+                for word in words {
+                    let q = a.descendants(matching: .any).matching(NSPredicate(format: "label ==[c] %@", word))
+                    if q.firstMatch.waitForExistence(timeout: t) { (q.allElementsBoundByIndex.first { $0.isHittable } ?? q.firstMatch).tap(); nap(1.6); return true }
+                }
+                return false
+            }
+            func words(_ a: XCUIApplication) -> String {
+                var out: [String] = []
+                for e in a.buttons.allElementsBoundByIndex.prefix(40) { let t = e.label; if !t.isEmpty { out.append(String(t.prefix(40))) } }
+                for e in a.staticTexts.allElementsBoundByIndex.prefix(30) { let t = e.label; if !t.isEmpty { out.append(String(t.prefix(40))) } }
+                return out.joined(separator: " ; ")
+            }
+            var did: [String] = []
+            for _ in 0..<4 where press(["Continue", "Not Now", "Get Started", "Dismiss"], photos, 1.5) { did.append("welcome") }
+            shot(name + "-photos")
+            let pics = photos.images.matching(NSPredicate(format: "label BEGINSWITH 'Photo'")), n = pics.count
+            guard n > 0 else { return "NO PICTURE in Photos: \(words(photos))" }
+            pics.element(boundBy: n - 1).tap(); nap(2); shot(name + "-one")
+            guard press(["Share"], photos) else { return "NO SHARE: \(words(photos))" }
+            nap(1.5); var found = false
+            for _ in 0..<4 { if press(["Use as Wallpaper"], photos, 1.5) { found = true; break }; photos.swipeUp(); nap(1) }
+            guard found else { shot(name + "-share"); return "NO ROW Use as Wallpaper: \(words(photos))" }
+            nap(2.5); shot(name + "-poster")
+            let poster = XCUIApplication(bundleIdentifier: "com.apple.PosterBoard")
+            for a in [photos, springboard, poster] { if press(["Add", "Set", "Done"], a, 2) { did.append("add"); break } }
+            nap(1.5); shot(name + "-pair")
+            for a in [photos, springboard, poster] { if press(["Set as Wallpaper Pair", "Set Wallpaper Pair", "Set Both", "Set as Both"], a, 2) { did.append("pair"); break } }
+            nap(2); goHome(twice: true); photos.terminate(); goHome(); shot(name + "-home")
+            return "wallpaper: \(did)"
         case "wlock":    // the lock button, for StandBy on a side
             let lock = NSSelectorFromString("pressLockButton")
             guard XCUIDevice.shared.responds(to: lock) else { return "no lock button" }
