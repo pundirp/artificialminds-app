@@ -4,6 +4,49 @@
  "order": 99,
  "behaviours": [
   {
+   "id": "m23-updateoverbuild65",
+   "says": "Scratch testUpdateOverBuild65",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM23Tests/testUpdateOverBuild65",
+     "places": [
+      "iPhone SE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m23-listswithodddates",
+   "says": "Scratch testListsWithOddDates",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM23Tests/testListsWithOddDates",
+     "places": [
+      "iPhone SE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m23-thesiteanswersbutitslisthangsagain",
+   "says": "Scratch testTheSiteAnswersButItsListHangsAgain",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM23Tests/testTheSiteAnswersButItsListHangsAgain",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch"
+     ]
+    }
+   ]
+  },
+  {
    "id": "m23-throwsaresmooth",
    "says": "Scratch",
    "tests": [
