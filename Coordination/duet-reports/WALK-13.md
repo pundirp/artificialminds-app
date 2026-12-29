@@ -1,0 +1,61 @@
+**The Still Point widget at `a34afa25`: not decided yet.** So far nothing that I found has to hold it. The walk goes on, and this line changes when it ends.
+
+# WALK-13: the Still Point widget (job 1 of brief 13)
+
+**Where this report stands**
+
+| Part of job 1 | State |
+|---|---|
+| The first day | Partly done: right on three devices. The second widget, the widget taken off and put back, and the app installed again come next. |
+| 1. The four sizes | The sheets for both iPads are read. The Home Screens in all positions come next. |
+| 2. Home Screens | Not yet. |
+| 3. A tap | Not yet. |
+| 4. Midnight | One midnight, a restart and two changes of time zone are right. Ten days come next. |
+| 5. Coming from build 65 | Not yet. |
+| 6. Where people add widgets | The name and the sentence are whole. The white preview below is being timed. |
+| 7. StandBy and VoiceOver | Not yet. |
+| 8. All 99 pictures | Read for iPad Pro 13 and iPad mini. |
+
+The builder has gone on since: `834aa6e` changes the second day and the words on a clear Home Screen. I walk `a34afa25`, as line 1 of the brief says, and look at those two changes on `834aa6e` as well.
+
+## How I moved the clock
+
+Each simulator starts in a time zone of its own, so that its midnight comes a few minutes later. The Mac's clock stays as it is. The app is `a34afa25` with one line of test code changed: when the system starts the app, it asks the site's copy on the same machine and never the live site.
+
+## The first day and midnight
+
+On iPhone SE, iPhone 17 Pro Max and iPad mini the app was started before any widget was there. Its Gallery showed "Nothing Was Poured Here", the picture that the order has for 29 December.
+
+| What I did | What the widget and the Gallery showed |
+|---|---|
+| Small and medium on iPhone SE, extra-large on iPad mini, five minutes before midnight | "Before It Falls" on each widget, and in the Gallery |
+| Small on iPhone 17 Pro Max, 47 seconds before midnight | "Before It Falls" |
+| Midnight, with the app closed on both iPhones | "Sky in the Hollow" on every widget and in the Gallery, 6 to 25 seconds later. That is the picture of the order |
+| Midnight on iPad mini, with the Gallery open | the open Gallery had changed 6 seconds later, and so had the widget |
+| The device switched off and on again | "Sky in the Hollow" |
+| The same evening, three hours further west, where it is still 29 December | "Before It Falls" again, on the widget and in the app |
+| Back in the first time zone | "Sky in the Hollow" |
+
+[The same two widgets before and after midnight](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/first-midnight.jpg).
+
+## Found so far
+
+**1. On an iPad mini "Still Point" touches the edge of the poster in two pictures.** In the small widget "One Thread of Quiet" and "Suds" have their words at the right. The smallest letters are 11 points on every device, so on the smallest widget the line ends about 2 points from the edge, where the corner is round: [One Thread of Quiet, beside two that are right](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/mini-still-point-edge.jpg). On iPhone SE 4 points are left. This is from the widget's own view at the mini's size, and I check it on the Home Screen next. It can wait.
+
+**2. In the large widget on iPads and iPhone SE the top of "The Black Meridian" is cut.** The poster shows the spindle whole, with its fine hairs at the top. Those devices have a square large widget, so about 2.5 percent goes at the top and at the bottom, and the hairs are gone: [poster above, widget below](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/large-against-poster.jpg). The other posters that show something whole keep it. It can wait: a `hold` of `top` for this one poster would do.
+
+**3. The order is tied to the number of pictures.** The website's list has no `rotation` yet, so app and widget shuffle the list themselves. One picture more, or one taken out, shuffles all days anew. I worked it out with the app's own rule: with one more picture at the end of the list 0 of the next 99 days keep their picture. A reader who gets the new list on day 30 sees 15 of the 99 not at all in that round and others twice, and a phone that has not fetched the new list shows another picture on the same date. Nothing is wrong today. Before the gallery changes, the website's `app.json` should carry the `rotation` that the app can already read.
+
+**4. A widget added on 27 February or 6 June 2027 shows "One Came Undone" two days running.** The order has "Before It Falls" on the next day, so the picture after it comes a day early and then again on its own day. `834aa6e` changes this.
+
+**5. The list where people add widgets showed a white block for more than five seconds, once.** That was on iPhone SE, right after the app was installed: [the small widget is white, the medium one is there](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/list-white.jpg). On iPhone 17 Pro Max "Before It Falls" was there at once. I time it next.
+
+**6. Submission/REVIEW-NOTES.md, line 13,** says "in three sizes". On an iPad there are four.
+
+## All 99 pictures
+
+I looked at all 396 poster files, and at every poster in the widget's own view at the sizes that iPad Pro 13 and iPad mini give it. None is empty, blurred or wrong. No title is cut or broken. The weakest contrast is in "The Sea, as I Know It", where single threads of the cloth come near the color of the letters, and it can still be read.
+
+- iPad Pro 13: [medium](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sheet-ipad-medium.jpg) and [large](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sheet-ipad-large.jpg)
+- iPad mini: [small](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sheet-mini-small-b.jpg), [large](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sheet-mini-large.jpg) and [extra-large](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sheet-mini-extra-large.jpg)
+- [All sheets in full size](https://github.com/pundirp/artificialminds-app/tree/duet/shots/52634231978/round-1/ipad)
