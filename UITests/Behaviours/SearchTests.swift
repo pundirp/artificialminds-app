@@ -466,10 +466,13 @@ final class SearchTests: FingerCase {
         settledLook(searchList)
         guard let far = inSight().last(where: { !atTheTop.contains($0.label) }) else { return XCTFail("no sentence far down") }
         tapWhere(far.frame)
-        articleShown("the article of a result far down")
+        pageIsUp("the article of a result far down")
         goBack()
+        goes(app.readerLogo, "the article of a result far down, after a step back")
         let same = app.buttons.matching(NSPredicate(format: "identifier == 'search-row' AND label == %@", far.label)).firstMatch
         until("the result far down is in sight again") { isInReach(same) && searchList.contains(same.frame) }
+        let now = inSight()
+        say("far down: \(atTheTop.count) sentences stood at the top; '\(far.label.prefix(40))' stood at \(far.frame) and stands at \(same.frame) in \(searchList); \(now.filter { atTheTop.contains($0.label) }.count) of the first are in sight now")
         closeSearch()
         let field = searchInFull(for: "protein"), article = found("search-group", Essay.folding.title), before = resultCount.label
         follow(article, "an article among the results")
