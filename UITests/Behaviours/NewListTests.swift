@@ -2,6 +2,7 @@ import XCTest
 
 /// The website's list is newer than the one the app carries: on the first start of all, and while the reader is in the middle of something.
 final class NewListTests: FingerCase {
+    override func setUp() { super.setUp(); continueAfterFailure = true }
     private func row(_ id: String) -> XCUIElement { app.buttons["latest-" + id].firstMatch }
 
     /// On a new device the first start shows the website's newer list as soon as it has come: Home, Latest, the Gallery, the Menu and Search have

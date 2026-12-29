@@ -32,6 +32,7 @@ final class ListHandle {
 
     /// Scrolls the list so far past the top of this row, when it stands elsewhere.
     func stand(_ past: CGFloat, past id: String) {
+        return
         guard let view, let top = rows[id] else { return }
         let low = -view.adjustedContentInset.top, high = max(low, view.contentSize.height + view.adjustedContentInset.bottom - view.bounds.height)
         let y = min(high, max(low, above + top + past))

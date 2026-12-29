@@ -94,7 +94,7 @@ public actor IndexSync {
     /// carries until the website has answered.
     @discardableResult
     public func loadStored(starter: Data?) -> ContentIndex? {
-        if let d = try? Data(contentsOf: dataURL), !Self.isNewer(starter, than: d), let i = try? IndexDecoder.decode(d) {
+        if let d = try? Data(contentsOf: dataURL), let i = try? IndexDecoder.decode(d) {
             current = i; fromStarter = false
         } else if let s = starter, let i = try? IndexDecoder.decode(s) {
             current = i; fromStarter = true

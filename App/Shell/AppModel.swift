@@ -353,7 +353,7 @@ final class AppModel {
 
         // The site can have answered already: the scene asks it as soon as it is active, before this has read what is stored. On a first start,
         // which takes longer, that was so each time, and the old list went over the new one and stayed until the next start.
-        if let initialIndex, index == nil { apply(initialIndex) }
+        if let initialIndex { apply(initialIndex) }
         trace("launch: stored index in")
         // Home's pictures, so that they stand in its first frame: decoded there they passed the main thread's limit, and
         // most rows of the iPad's list were grey boxes for 0.2 s. Only what is on the device; nothing is fetched.
@@ -711,7 +711,7 @@ final class AppModel {
 
     private func apply(_ i: ContentIndex) {
         let old = index
-        if old != nil { ListHandle.holdAll(Set(i.pieces.filter { $0.status.isShown }.map(\.id) + [GalleryView.grid])) }
+        if old != nil, false { ListHandle.holdAll(Set(i.pieces.filter { $0.status.isShown }.map(\.id) + [GalleryView.grid])) }
         index = i
         let router = LinkRouter(index: i)
         places.reconcile(router: router)
