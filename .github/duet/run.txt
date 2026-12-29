@@ -1,8 +1,8 @@
-The search box of the website in Safari, on GitHub's Mac, once more
+The website on a phone, the search box and the rest
 app: main e31b588b
-devices: sea proa
+devices: sea proa seb prob
 commit: e31b588bdddcc9144c33850b4e76b26ab2ef046c
 site: 22c1ba9b5565fd3fc0fa996e769403b3e51eaee7
 wait: 5
-where: hosted
-try: 000947
+where: mac
+try: 011851

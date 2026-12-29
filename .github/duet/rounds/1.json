@@ -170,6 +170,29 @@
 "name": "cut",
 "shot": false,
 "settle": 0.3
+},
+{
+"do": "host",
+"what": "browse",
+"to": "feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html",
+"name": "browse-feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "shot",
+"name": "w8-first",
+"settle": 4
+},
+{
+"do": "walk",
+"name": "w8",
+"from": 0.7,
+"to": 0.17,
+"seconds": 0.9,
+"settle": 0.5,
+"max": 150,
+"in": "site"
 }
 ],
 "proa": [
@@ -343,6 +366,217 @@
 "name": "cut",
 "shot": false,
 "settle": 0.3
+},
+{
+"do": "host",
+"what": "browse",
+"to": "can-artificial-minds-feel/c01-mirror-search.html",
+"name": "browse-can-artificial-minds-feel/c01-mirror-search.html",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "shot",
+"name": "x-c01",
+"settle": 3
+},
+{
+"do": "walk",
+"name": "x-c01w",
+"from": 0.86,
+"to": 0.17,
+"seconds": 0.9,
+"settle": 0.5,
+"max": 30,
+"in": "site"
+},
+{
+"do": "host",
+"what": "browse",
+"to": "can-artificial-minds-feel/c03-two-reports.html",
+"name": "browse-can-artificial-minds-feel/c03-two-reports.html",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "shot",
+"name": "x-c03",
+"settle": 3
+},
+{
+"do": "walk",
+"name": "x-c03w",
+"from": 0.86,
+"to": 0.17,
+"seconds": 0.9,
+"settle": 0.5,
+"max": 30,
+"in": "site"
+},
+{
+"do": "host",
+"what": "browse",
+"to": "can-artificial-minds-feel/c05-grammar-trap.html",
+"name": "browse-can-artificial-minds-feel/c05-grammar-trap.html",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "shot",
+"name": "x-c05",
+"settle": 3
+},
+{
+"do": "walk",
+"name": "x-c05w",
+"from": 0.86,
+"to": 0.17,
+"seconds": 0.9,
+"settle": 0.5,
+"max": 30,
+"in": "site"
+},
+{
+"do": "host",
+"what": "browse",
+"to": "can-artificial-minds-feel/c09-stitched-movie.html",
+"name": "browse-can-artificial-minds-feel/c09-stitched-movie.html",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "shot",
+"name": "x-c09",
+"settle": 3
+},
+{
+"do": "walk",
+"name": "x-c09w",
+"from": 0.86,
+"to": 0.17,
+"seconds": 0.9,
+"settle": 0.5,
+"max": 30,
+"in": "site"
+},
+{
+"do": "host",
+"what": "browse",
+"to": "can-artificial-minds-feel/c08-where-light-begins.html",
+"name": "browse-can-artificial-minds-feel/c08-where-light-begins.html",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "shot",
+"name": "x-c08",
+"settle": 3
+},
+{
+"do": "walk",
+"name": "x-c08w",
+"from": 0.86,
+"to": 0.17,
+"seconds": 0.9,
+"settle": 0.5,
+"max": 30,
+"in": "site"
+}
+],
+"seb": [
+{
+"do": "host",
+"what": "browse",
+"to": "A-Salon-of-Witnesses/who-killed-aldous-finch.html",
+"name": "browse-A-Salon-of-Witnesses/who-killed-aldous-finch.html",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "shot",
+"name": "w5-first",
+"settle": 4
+},
+{
+"do": "walk",
+"name": "w5",
+"from": 0.7,
+"to": 0.17,
+"seconds": 0.9,
+"settle": 0.5,
+"max": 150,
+"in": "site"
+},
+{
+"do": "host",
+"what": "browse",
+"to": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"name": "browse-artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "shot",
+"name": "w1-first",
+"settle": 4
+},
+{
+"do": "walk",
+"name": "w1",
+"from": 0.7,
+"to": 0.17,
+"seconds": 0.9,
+"settle": 0.5,
+"max": 150,
+"in": "site"
+}
+],
+"prob": [
+{
+"do": "host",
+"what": "browse",
+"to": "lora-fine-tuning/same-camera-new-lens.html",
+"name": "browse-lora-fine-tuning/same-camera-new-lens.html",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "shot",
+"name": "w10-first",
+"settle": 4
+},
+{
+"do": "walk",
+"name": "w10",
+"from": 0.86,
+"to": 0.17,
+"seconds": 0.9,
+"settle": 0.5,
+"max": 150,
+"in": "site"
+},
+{
+"do": "host",
+"what": "browse",
+"to": "can-artificial-minds-feel/can-artificial-minds-feel.html",
+"name": "browse-can-artificial-minds-feel/can-artificial-minds-feel.html",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "shot",
+"name": "w0-first",
+"settle": 4
+},
+{
+"do": "walk",
+"name": "w0",
+"from": 0.86,
+"to": 0.17,
+"seconds": 0.9,
+"settle": 0.5,
+"max": 150,
+"in": "site"
 }
 ]
 }
