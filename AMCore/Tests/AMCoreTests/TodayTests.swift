@@ -76,20 +76,23 @@ final class TodayTests: XCTestCase {
     }
 
     /// On the day the widget came to a Home Screen for the first time the app and the widget show Before It Falls, wherever the order
-    /// stands, and from the next midnight on the shared order holds. When that has it on the next day, the picture after it takes the day.
+    /// stands, and from the next midnight on the shared order holds. When that has it on the next day, the picture that the first day
+    /// pushed aside takes the day. So on none of the 99 days to begin on does a picture come twice running.
     func testTheWidgetsFirstDayHasBeforeItFalls() throws {
         let index = Fixture.index, r = try XCTUnwrap(TodaysPicture.rotation(for: index)), n = r.ids.count
         let opening = try XCTUnwrap(r.ids.firstIndex(of: TodaysPicture.opening), "Before It Falls is in the gallery")
         var utc = Calendar(identifier: .gregorian)
         utc.timeZone = TimeZone(identifier: "UTC")!
-        for at in [0, 40, opening, (opening + n - 1) % n, (opening + n - 2) % n, n - 1] {
+        XCTAssertEqual(n, 99)
+        for at in 0..<n {
             let now = Date(timeIntervalSince1970: Double(TodaysPicture.dayNumber(r.start) + at) * 86400 + 80000)
             let first = TodaysPicture.localDay(now, calendar: utc)
-            let week = TodaysPicture.timeline(index: index, from: now, count: 7, calendar: utc, posters: nil, firstDay: first)
-            var want = (0..<7).map { r.ids[(at + $0) % n] }
+            let week = TodaysPicture.timeline(index: index, from: now, count: 10, calendar: utc, posters: nil, firstDay: first)
+            var want = (0..<10).map { r.ids[(at + $0) % n] }
             want[0] = TodaysPicture.opening
-            if want[1] == TodaysPicture.opening { want[1] = r.ids[(at + 2) % n] }
+            if want[1] == TodaysPicture.opening { want[1] = r.ids[at] }
             XCTAssertEqual(week.map(\.pictureID), want, "begun at place \(at)")
+            for (a, b) in zip(week, week.dropFirst()) { XCTAssertNotEqual(a.pictureID, b.pictureID, "\(a.day) and \(b.day), begun at place \(at)") }
             for e in week {
                 XCTAssertEqual(TodaysPicture.today(index: index, now: e.date, calendar: utc, posters: nil, firstDay: first)?.id, e.pictureID, "the app on \(e.day)")
             }
@@ -98,6 +101,11 @@ final class TodayTests: XCTestCase {
             XCTAssertEqual(TodaysPicture.today(index: index, now: before, calendar: utc, posters: nil, firstDay: first)?.id, r.ids[(at + n - 1) % n])
             XCTAssertEqual(TodaysPicture.today(index: index, now: now, calendar: utc, posters: nil, firstDay: nil)?.id, r.ids[at])
         }
+        // The one pushed aside has no poster: the next that can be shown takes the second day.
+        let eve = Date(timeIntervalSince1970: Double(TodaysPicture.dayNumber(r.start) + opening - 1) * 86400 + 80000)
+        let aside = TodaysPicture.timeline(index: index, from: eve, count: 2, calendar: utc, posters: Set(r.ids).subtracting([r.ids[opening - 1]]),
+                                           firstDay: TodaysPicture.localDay(eve, calendar: utc))
+        XCTAssertEqual(aside.map(\.pictureID), [TodaysPicture.opening, r.ids[opening + 1]])
         // Gone from the gallery, or without a poster: the shared order holds, from the first day on.
         let now = Date(timeIntervalSince1970: Double(TodaysPicture.dayNumber(r.start) + 40) * 86400), first = TodaysPicture.localDay(now, calendar: utc)
         let gone = try IndexDecoder.decode(Fixture.appJSON { $0["retired"] = [TodaysPicture.opening] })

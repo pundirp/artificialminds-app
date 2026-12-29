@@ -47,12 +47,12 @@ public enum TodaysPicture {
     /// (it came with a new list, before the build that brings its posters) gives way to the next one that has. When no
     /// picture has one, posters are not asked for. The app and the widget both go through here, so they always agree.
     ///
-    /// On the widget's first day it is `opening`, while the gallery has it. When the order has it on the day after too, the next
-    /// one takes that day.
+    /// On the widget's first day it is `opening`, while the gallery has it. When the order has it on the day after, that day shows
+    /// the picture that the first day pushed aside, so nothing comes twice running and nothing is lost.
     static func picture(on day: PieceDate, rotation r: Rotation, index: ContentIndex, posters: Set<String>?, firstDay: PieceDate?) -> Picture? {
         let since = firstDay.map { dayNumber(day) - dayNumber($0) }
-        let first = since == 0 || since == 1 ? openingPicture(index: index, posters: posters) : nil
-        if since == 0, let first { return first }
+        let begins = since == 0 || since == 1 ? openingPicture(index: index, posters: posters) : nil
+        if since == 0, let begins { return begins }
         let want = id(on: day, rotation: r)
         let ids = r.ids
         guard let at = ids.firstIndex(of: want) else { return nil }
@@ -64,7 +64,10 @@ public enum TodaysPicture {
             }
             return nil
         }
-        return next(posters, but: first?.id) ?? next(posters) ?? next(nil)
+        let shared = next(posters) ?? next(nil)
+        guard let first = begins?.id, let firstDay, shared?.id == first else { return shared }
+        let aside = picture(on: firstDay, rotation: r, index: index, posters: posters, firstDay: nil)
+        return aside?.id == first ? next(posters, but: first) ?? shared : aside
     }
 
     /// The picture that the widget begins with, or nil when it has left the gallery or has no poster.
