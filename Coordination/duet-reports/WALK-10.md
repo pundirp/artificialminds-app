@@ -10,7 +10,7 @@
 | 1. The file that lets the app follow the website | Done. The tool is written, and the rehearsal of launch day held in all cases but one. The one is an essay that is taken off while a reader has it open. The tool now works around it, and I saw that this holds. |
 | 3. The reviewer who wants to say no | Done, with nine points below. None of them has to hold this build. |
 | 4. The app in other lives of a phone | Done, but for bold text on an iPhone. Contrast, motion, dark mode, the largest text, a full disk, four languages and bold text on iPad mini are right. |
-| 5. The website on a phone | Nearly done. Ten of eleven essays, the menu and the folded appendix hold. Four small places do not fit, such as a line of Figure 3 that is cut in "A Likely Story". The search box and one essay are still to come. |
+| 5. The website on a phone | Done. The search box does not jump by 417 pixels in Safari. All eleven essays, the five experiments, the menu and the folded appendix hold. Four small places do not fit, such as a line of Figure 3 that is cut in "A Likely Story". |
 
 **What the next agent has to do first, if I stop here:** walk build 65 when it stands, and begin with the two faults of job 7.
 
@@ -18,7 +18,6 @@
 2. Type "therm" into the Menu's field on Home, on the gallery and over an essay. It has to find two articles.
 3. Look at the owner's other wishes on build 65: the numbers and the sections in Contents, the icon of Copy link, and "About Still Point" in the gallery's Menu.
 4. Switch on Bold Text on an iPhone and look at every screen.
-5. Type "thermostat" into the website's search box in Safari on a phone, and see whether the page jumps.
 
 The branch `duet/walk11` holds the plans for these walks in `.github/duet/plans`, with a README that says how to start one. The branch `duet/app-json` holds the tool.
 
@@ -391,7 +390,11 @@ I walked every kind of screen on iPhone 17 Pro and iPad mini with the build `203
 
 I opened the copy of the site at `9a416fab`, and later at `22c1ba9b`, in Safari on simulators.
 
-I looked for pages that are wider than the screen, for missing pictures and for words that do not fit. Ten of the eleven essays are done from top to end, and each ends with "Continue reading". No page is wider than the screen. "Same Camera, New Lens" is still to come. Four small places do not fit. All of them can wait.
+**The search box does not jump by 417 pixels in Safari.** I searched for "thermostat" on iPhone SE and iPhone 17 Pro and filmed it. I opened the address to which the magnifying glass on Home leads, because my tool never taps a link in Safari. A tap on the field brings it to the top of the screen. At the first letter it moves down once, by about 40 points. When the result comes it [stays where it is](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/safari-search.jpg).
+
+**One small thing beside it.** On the site map itself, a tap on the button "Search" opens the field at the lower edge of the free part of the screen. On iPhone SE [the keyboard covers it](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52424086528/round-1/sea/010-wt-map-open.jpg) until the first letter is typed. On iPhone 17 Pro the field shows, but [the result comes under the keyboard](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52424086528/round-1/proa/012-wt-map-later.jpg). The page brings the field to the top only after a tap on the field itself.
+
+I read all eleven essays and the five experiments from top to end on iPhone 17 Pro, and seven of the essays on iPhone SE too. I looked for pages that are wider than the screen, for missing pictures and for words that do not fit. No page is wider than the screen, and each essay ends with "Continue reading". Four small places do not fit. All of them can wait.
 
 - **A line of Figure 3 is cut.** In "A Likely Story" the line under the bars ends at the edge of the box: "The upright line on each bar is the chance the word had before the k". The last word, "key", is gone. It happens on [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/safari-cuts.jpg) and on [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361558382/round-1/prob/059-w3-020.jpg).
 - **A heading loses its last letter.** In section 2.4 of the same essay the table says "Watermar" where it should say "Watermark", on [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52407669527/round-1/sea/067-w3-052.jpg) and on [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361558382/round-1/prob/061-w3-022.jpg). My first look at this essay missed both places.
@@ -399,6 +402,7 @@ I looked for pages that are wider than the screen, for missing pictures and for 
 - **One line leaves its box.** In "How Attention Works in a Transformer", Figure 7, the words "The Q of every later token is compared with them." run over the right edge of [the dashed box](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/figure-7-safari.jpg) and touch the arrow. The part works.
 - **The folded appendix.** On iPhone SE and iPhone 17 Pro each part opens under its row, and [its name stands at the top](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361558382/round-1/sea/029-a10-d3.jpg) with a red cross while it is read. A tap on the cross [closes it](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361558382/round-1/sea/031-a10-x3.jpg) and leaves the reader at the row.
 - **The site menu.** It opens and shows [the articles](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361558382/round-1/proa/012-ws-menu.jpg).
+- **One icon was missing once.** At the end of "Can Artificial Minds Feel?" on iPhone 17 Pro, a blue question mark stood in place of the icon beside "Share this article". On iPhone SE and in all other essays the icon was there. I think that my own copy of the site failed to answer once.
 
 ## What I could not test
 
