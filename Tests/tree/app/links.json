@@ -29,7 +29,7 @@
     { "id": "new-list-moves-nothing",
       "says": "When the website's newer list comes in while the reader is far down a list, or in an essay opened from there, the rows in sight stand still, and a list on its way to its top gets there.",
       "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/NewListTests/testANewListMovesNothingUnderTheReader", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/NewListTests/testANewListMovesNothingUnderTheReader", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
     { "id": "essay-taken-off-stays",
       "says": "An essay that is taken off the website while it is open stays on the screen at its line, and one step back leaves it.",
       "tests": [

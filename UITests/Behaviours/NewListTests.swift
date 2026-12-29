@@ -4,8 +4,8 @@ import XCTest
 final class NewListTests: FingerCase {
     private func row(_ id: String) -> XCUIElement { app.buttons["latest-" + id].firstMatch }
 
-    /// On a new device the first start shows the website's newer list as soon as it has come: Home, Latest, the Gallery, the Menu and Search have
-    /// what it adds and no longer have what it takes away. So does a start without a connection, once
+    /// On a new device the first start shows the website's newer list as soon as it has come: Home, Latest, the Gallery, Experiments, the Menu and
+    /// Search have what it adds and no longer have what it takes away. So does a start without a connection, once
     /// the site answers, also when its list hangs at first. Then the line that there is no connection is gone too.
     func testTheFirstStartHasTheWebsitesList() throws {
         let site = try MadeUpSite(port: madeUpSite("AM_SITE_PORT"))
@@ -29,6 +29,9 @@ final class NewListTests: FingerCase {
             goTo("Gallery")
             appears(app.staticTexts.matching(NSPredicate(format: "label ==[c] %@", "All \(site.says("picturesB")) AI artworks")).firstMatch, "the Gallery's new count, \(when)")
             guard when == "at once" else { continue }
+            goTo("Experiments")
+            let renamed = app.buttons["experiment-grammar-trap"].firstMatch
+            until("Experiments has the new title, and not '\(renamed.exists ? renamed.label : "nothing")'") { renamed.exists && renamed.label.contains(site.says("experimentTitle")) }
             let list = openMenu()
             loadMoreArticles(in: list)
             XCTAssertTrue(app.buttons["tile-11"].firstMatch.exists && !app.buttons["tile-4"].firstMatch.exists, "the Menu has the new article and not the old one")
@@ -61,7 +64,10 @@ final class NewListTests: FingerCase {
             XCTAssertFalse(before.isEmpty, "\(place): something far down is in sight")
             site.serve("b")
             // Not the Gallery, which is a tab, nor the essay that goes.
-            if reads, let id = before.keys.sorted().first(where: { !["latest-1", "latest-" + Essay.likelyStory.id].contains($0) && isInReach(app.buttons[$0].firstMatch) }) {
+            if reads {
+                guard let id = before.keys.sorted().first(where: { !["latest-1", "latest-" + Essay.likelyStory.id].contains($0) && isInReach(app.buttons[$0].firstMatch) }) else {
+                    return XCTFail("\(place): no essay of the list is in reach")
+                }
                 tap(app.buttons[id].firstMatch, "\(id) in Latest")
                 articleShown("the essay of \(id)")
             }
@@ -70,10 +76,12 @@ final class NewListTests: FingerCase {
             if reads { leaveTheReader() }
             let after = inSight()
             say("\(place): \(before) and then \(after)")
-            // On an iPad and a folded Duo the card that goes is itself in sight on Home: the cards under it close up, and those over it stand.
+            // On an iPad and a folded Duo the card that goes is itself in sight on Home: the cards over it stand, and those under it close up by
+            // its height.
             let gone = name == "Home" ? before[Essay.likelyStory.title] ?? .infinity : .infinity
-            for (what, y) in before where what != "latest-" + Essay.likelyStory.id && y < gone {
-                XCTAssertEqual(after[what] ?? -1, y, accuracy: 2, "\(place): '\(what)' stands where it stood")
+            let high = (before.values.filter { $0 > gone + 1 }.min() ?? gone) - gone
+            for (what, y) in before where what != "latest-" + Essay.likelyStory.id && what != Essay.likelyStory.title {
+                XCTAssertEqual(after[what] ?? -1, y > gone ? y - high : y, accuracy: 2, "\(place): '\(what)' stands where it should, it stood at \(y)")
             }
             guard name == "Latest" else { continue }
             tap(tab(name), "the Latest tab once more")

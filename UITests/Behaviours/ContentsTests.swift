@@ -52,19 +52,15 @@ final class ContentsTests: FingerCase {
         // The dot comes to a row whose words nearly fill it. They stay as they are, and so does all under them.
         let tight = isPad ? "ch6b" : "ch11", before = words(of: tight)
         goToChapter(tight)
+        let title = isPad ? "Can an AI be an inventor?" : "Who pays when an AI messes up"
+        until("the section's title stands under the bar") {
+            pageItems().contains { $0.type == .staticText && $0.label == title && $0.frame.height > 4 && $0.frame.minY >= readable.minY - 2 && $0.frame.midY < window.midY }
+        }
         _ = openContents()
         until("the row is marked, and not \(marked)") { marked == [tight] }
         let after = words(of: tight)
         XCTAssertEqual(after.size.height, before.size.height, accuracy: 1, "the row of 2.5, or 4.1 on a phone, is as high with its mark as without")
         XCTAssertLessThan(after.look.differs(from: before.look), 0.01, "and its words wrap where they did")
-        goToChapter("ch8")
-        let title = "AI inventors outside the United States"
-        until("the section's title stands under the bar") {
-            pageItems().contains { $0.type == .staticText && $0.label == title && $0.frame.height > 4 && $0.frame.minY >= readable.minY - 2 && $0.frame.midY < window.midY }
-        }
-        _ = openContents()
-        until("the section tapped is marked, and not \(marked)") { marked == ["ch8"] }
-        if !isPad { tap(inFront(buttons("Close")), "Close in Contents"); goes(app.scrollViews["contents-list"].firstMatch, "Contents, after Close") }
         goToChapter("appx-b")
         until("the sources stand open where Contents lands") { pageWordsInSight().contains { $0.label.contains("Laws, bills and official") } }
         let sources = partRow("Sources")
