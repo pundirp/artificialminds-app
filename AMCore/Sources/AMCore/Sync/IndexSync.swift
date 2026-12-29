@@ -75,6 +75,8 @@ public actor IndexSync {
     /// never replaces a newer one (SAN-2).
     var sent = 0
     var settled = 0
+    /// The newest request got no answer for want of a connection: the list is still to be asked for (SiteWatch).
+    public private(set) var owed = false
 
     public init(client: HTTPClient, folder: URL, address: URL = IndexSync.address) {
         self.client = client
@@ -131,6 +133,7 @@ public actor IndexSync {
         do {
             response = try await client.send(HTTPRequest(url: address, headers: headers))
         } catch let e as NetError {
+            if number > settled, e == .offline || e == .timeout { owed = true }
             return .failed(e)
         } catch {
             return .failed(.other(String(describing: error)))
@@ -139,10 +142,11 @@ public actor IndexSync {
         if number < settled, response.status == 200 || response.status == 304 { return .unchanged }
         if response.status == 304 {
             settled = number
+            owed = false
             meta.lastSuccess = now; saveMeta()
             return .unchanged
         }
-        guard response.status == 200 else { return .failed(.status(response.status)) }
+        guard response.status == 200 else { owed = false; return .failed(.status(response.status)) }
         let fresh: ContentIndex
         do { fresh = try IndexDecoder.decode(response.body) } catch let e as IndexError {
             return .rejected(e)
@@ -158,6 +162,7 @@ public actor IndexSync {
         let old = current
         if let oldData = try? Data(contentsOf: dataURL), oldData == response.body, !fromStarter {
             settled = number
+            owed = false
             meta.etag = response.headers["etag"]; meta.lastSuccess = now; saveMeta()
             return .unchanged
         }
@@ -165,6 +170,7 @@ public actor IndexSync {
             return .failed(.other("could not keep the index"))
         }
         settled = number
+        owed = false
         current = fresh
         fromStarter = false
         meta.etag = response.headers["etag"]

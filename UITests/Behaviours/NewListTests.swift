@@ -5,15 +5,23 @@ final class NewListTests: FingerCase {
     private func row(_ id: String) -> XCUIElement { app.buttons["latest-" + id].firstMatch }
 
     /// On a new device the first start shows the website's newer list as soon as it has come: Home, Latest, the Gallery, the Menu and Search have
-    /// what it adds and no longer have what it takes away. So does a start in which the site answers only after a while.
+    /// what it adds and no longer have what it takes away. So does a start without a connection, once
+    /// the site answers, also when its list hangs at first. Then the line that there is no connection is gone too.
     func testTheFirstStartHasTheWebsitesList() throws {
         let site = try MadeUpSite(port: madeUpSite("AM_SITE_PORT"))
         site.serve("b")
         site.holdItsList(for: 0)
-        for (when, more) in [("at once", []), ("after a while", ["-uiTestingCutAt", "0", "-uiTestingCutFor", "8"])] {
+        for (when, more) in [("at once", []), ("after a while", ["-uiTestingCutAt", "0", "-uiTestingCutFor", "4"])] {
+            let hangs = when != "at once", asked = site.timesAsked("/app.json")
+            if hangs { site.holdItsList(for: 60) }
             launch(.fresh, ["-uiTestingSiteAt", "\(site.port)"] + more)
             goTo("Latest")
-            until("Latest has the new essay, with a site that answers \(when)", within: 25) { row("11").exists }
+            if hangs {
+                until("the app asks for the list, which hangs", within: 20) { site.timesAsked("/app.json") > asked }
+                site.holdItsList(for: 0)
+            }
+            until("Latest has the new essay, with a site that answers \(when)", within: 30) { row("11").exists }
+            until("no line says that there is no connection, with a site that answers \(when)", within: 10) { !app.staticTexts["offline-line"].firstMatch.exists }
             XCTAssertFalse(row(Essay.likelyStory.id).exists, "Latest no longer has the one taken away, \(when)")
             goTo("Home")
             let card = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'band-' AND label BEGINSWITH %@", site.says("newTitle"))).firstMatch
@@ -38,7 +46,7 @@ final class NewListTests: FingerCase {
         for (name, prefix, reads) in [("Latest", "latest-", false), ("Latest", "latest-", true), ("Home", "band-", false), ("Gallery", "gallery-loaded-", false)] {
             let place = name + (reads ? ", behind an essay" : "")
             site.serve("a")
-            launch(.fresh, ["-uiTestingSiteAt", "\(site.port)", "-uiTestingAskAgainAt", "20", Self.namedPictures])
+            launch(.fresh, ["-uiTestingSiteAt", "\(site.port)", "-uiTestingAskAgainAt", "20", "-uiTestingForce", "ASKONTHEWAY", Self.namedPictures])
             goTo(name)
             drag(-0.6 * readable.height)
             drag(-0.6 * readable.height)
@@ -70,6 +78,14 @@ final class NewListTests: FingerCase {
             guard name == "Latest" else { continue }
             tap(tab(name), "the Latest tab once more")
             until("\(place): the new essay is at its top") { isInReach(row("11")) }
+            guard !reads else { continue }
+            // Another list comes in while Latest is on its way to its top: it gets there all the same.
+            drag(-0.6 * readable.height)
+            drag(-0.6 * readable.height)
+            site.serve("a")
+            tap(tab(name), "the Latest tab, from far down")
+            until("the list that came in on the way is there") { !row("11").exists }
+            until("and Latest has come to its top") { isInReach(row(Essay.law.id)) }
         }
     }
 }

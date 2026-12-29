@@ -3,6 +3,7 @@
 One line for each decision: date | who asked | behaviour | COVERED, EXTEND, NEW, OUT or WAITING | why.
 A change of the gate has the word "gate". A higher budget has "budget" and "owner approved". A mark on a red test has "mark".
 
+2026-12-29 | the second reader | first-start-has-the-sites-list, new-list-moves-nothing | EXTEND | the site answers again and its list hangs once: the app stayed offline with nobody asking (run 52620860977). And a new list stopped another on its way to its top. The asking itself, with its pauses, is held by the unit tests SiteWatchTests
 2026-12-29 | the tester | first-start-has-the-sites-list | NEW | the steward: on a new device the app put its own old list over the website's newer one, which had come first, and kept it until the next start (runs 52586408118 and 52593217758). app-follows-the-site starts with the list that the app carries, so it could not see this
 2026-12-29 | the tester | new-list-moves-nothing | NEW | the steward: with the list now in time on the first start, it often comes while somebody reads down a list, where a new row over the ones in sight pushed them on. No test had the list come in with a list scrolled
 2026-12-29 | the tester | experiment-row-after-a-turn, latest-back-to-the-row | EXTEND | turned there and back over an experiment, the list had lost its place, and nothing put it back, since its size was the old one again. It has the folded Duo too, where the tester met it. Latest was right in this, and its test now says so

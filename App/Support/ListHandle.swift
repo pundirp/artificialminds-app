@@ -14,12 +14,40 @@ final class ListHandle {
     private var rows: [String: CGFloat] = [:]
     /// Noted before the list changes: the row at the top of the screen that will still be there, and how far the list was scrolled past its top.
     private var held: (id: String, past: CGFloat)?
+    /// Where the list stood as its place was noted, and then where it was last put. Elsewhere, something else has moved it since: a finger, or the
+    /// app's own way to the top.
+    private var stood: CGFloat = 0
+    /// Where the list was at the last look (rest).
+    private var seen: CGFloat?
+    private var isStill = true
     /// The time in which a new layout may still come in. nil while the list is on no screen: it then begins as the list comes back.
     private var until: Date?
 
     private static let all = NSHashTable<ListHandle>.weakObjects()
 
     init() { Self.all.add(self) }
+
+    /// Waits until no list on the screen moves: no finger is on one, none glides on, and none is on its way to its top after a tap on the tab or
+    /// the clock. A newer list that went in then would stop it. A list that goes on moving by itself for four seconds is waited for no longer.
+    static func rest() async {
+        var looks = 0
+        while looks < 40 {
+            // While a finger has a list, and while it glides on, the main thread's loop is in a mode of its own.
+            await withCheckedContinuation { c in RunLoop.main.perform(inModes: [.default]) { c.resume() } }
+            for list in all.allObjects { list.look() }
+            guard all.allObjects.contains(where: { $0.seen != nil }) else { return }
+            try? await Task.sleep(for: .milliseconds(100))
+            for list in all.allObjects { list.look() }
+            if all.allObjects.allSatisfy(\.isStill) { return }
+            if !all.allObjects.contains(where: { $0.view?.isTracking == true }) { looks += 1 }
+        }
+    }
+
+    private func look() {
+        let y = view?.window == nil ? nil : view?.contentOffset.y
+        isStill = y == nil || (y == seen && view?.isTracking == false && view?.isDecelerating == false)
+        seen = y
+    }
 
     /// Every list notes its place, right before the website's newer list goes in. `rows`: what will still be there.
     static func holdAll(_ stays: Set<String>) { for list in all.allObjects { list.hold(stays) } }
@@ -43,12 +71,13 @@ final class ListHandle {
         defer { rows = rows.filter { stays.contains($0.key) } }
         // At its top a list stays at its top, and shows what is new there. Over its first row it is at something of its own, such as Today's
         // picture.
-        guard let view, view.contentOffset.y + view.adjustedContentInset.top > 20 else { return }
+        guard let view, isStill, view.contentOffset.y + view.adjustedContentInset.top > 20 else { return }
         let y = view.contentOffset.y - above, now = rows.sorted { $0.value < $1.value }
         guard let at = now.lastIndex(where: { $0.value <= y + 1 }) else { return }
         // One that goes away gives its place to the next under it, which stays where it stood.
         guard let row = now[at...].first(where: { stays.contains($0.key) }) ?? now[..<at].last(where: { stays.contains($0.key) }) else { return }
         held = (row.key, y - row.value)
+        stood = view.contentOffset.y
         until = view.window == nil ? nil : Date().addingTimeInterval(1)
     }
 
@@ -57,12 +86,14 @@ final class ListHandle {
         guard let held, held.id == id, let view else { return }
         if until == nil { until = Date().addingTimeInterval(1) }
         // A finger has the list now, or the change is long over: then this is another change.
-        guard let until, Date() < until, !view.isTracking, !view.isDragging else { self.held = nil; return }
+        guard let until, Date() < until, !view.isTracking, !view.isDragging, abs(view.contentOffset.y - stood) < 1 else { self.held = nil; return }
         stand(held.past, past: id)
+        stood = view.contentOffset.y
         // The list hears of its new length after its rows have their places.
         DispatchQueue.main.async { [weak self] in
-            guard let self, let held = self.held, held.id == id, self.view?.isTracking == false else { return }
+            guard let self, let held = self.held, held.id == id, let view = self.view, !view.isTracking, abs(view.contentOffset.y - self.stood) < 1 else { return }
             self.stand(held.past, past: id)
+            self.stood = view.contentOffset.y
         }
     }
 

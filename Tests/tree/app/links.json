@@ -23,11 +23,11 @@
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/FollowTheSiteTests/testTheAppFollowsTheSite", "places": ["iPhone SE"], "pictures": false} ] },
     { "id": "first-start-has-the-sites-list",
-      "says": "On a new device the first start shows the website's newer list as soon as it has come, everywhere in the app, also when the site answers only after a while.",
+      "says": "On a new device the first start shows the website's newer list as soon as it has come, everywhere in the app, also when the site answers only after a while and its list hangs at first.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/NewListTests/testTheFirstStartHasTheWebsitesList", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "new-list-moves-nothing",
-      "says": "When the website's newer list comes in while the reader is far down a list, or in an essay opened from there, the rows in sight stand still.",
+      "says": "When the website's newer list comes in while the reader is far down a list, or in an essay opened from there, the rows in sight stand still, and a list on its way to its top gets there.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/NewListTests/testANewListMovesNothingUnderTheReader", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "essay-taken-off-stays",
