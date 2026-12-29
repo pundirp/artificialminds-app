@@ -1342,7 +1342,9 @@
         pendingLine = null;
         if (!afterHistory && (m.tint || m.chosen) && afterClipping(m)) break;
         if (!m.tint && !m.chosen) restoreCanon(m.canonFilter);
+        dbg('goto before chosen' + !!m.chosen);
         var how = applySteps(m.steps || []);
+        dbg('goto after ' + (how && how.kind));
         /* An immediate turn may precede the first scroll event after a Contents
            jump. Cache the destination synchronously, even on a long page. */
         if (how) {
@@ -1360,9 +1362,6 @@
             // Update the visible chapter without making a layout retry a new reading place.
             post('restoredPosition', { headingId: keptPlace.headingId, progress: keptPlace.progress });
           }
-          /* A later try for a chapter's address. If the page was moved off it in between, by itself, the app was told
-             of that other place, and Contents marked it, or nothing at the title, until the reader's next scroll. */
-          else if (m.unlessMoved && keptPlace && keptPlace.headingId !== markedChapter) post('place', keptPlace);
         }
         if (canonDetail && m.restore && !m.unlessMoved && !m.tint && !m.chosen) canonDetail.reopen(m.canonBook);
         var button = how && how.el && how.el.matches('.apx2-row') && how.el.querySelector('.apx2-rowbtn');
@@ -1427,7 +1426,9 @@
     keptY = sample.y;
     if (keptPlace) post('place', keptPlace);
   }
+  function dbg(s) { post('dbg', { s: s + ' y' + Math.round(scrollY) + ' h' + document.documentElement.scrollHeight + ' w' + innerWidth + ' ' + document.readyState }); }
   function onScroll() {
+    dbg('scroll');
     if (canonDetail && canonDetail.showing()) return;
     var y = scrollY, dy = y - lastY;
     if (clippingBack && clippingBack.returning) {

@@ -1165,6 +1165,7 @@ struct SiteWebView: UIViewRepresentable {
                   body["v"] as? Int == 1, let type = body["type"] as? String else { return }
             if type != "place" && type != "restoredPosition" && type != "passing" && type != "layout" { parent.model.trace("bridge \(type)") }
             switch type {
+            case "dbg": parent.model.trace("dbg \(body["s"] as? String ?? "")")
             case "book":
                 parent.onEvent(.book(body["open"] as? Bool == true))
             case "part":

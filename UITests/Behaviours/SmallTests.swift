@@ -10,49 +10,30 @@ final class SmallTests: FingerCase {
         say("PICTURE \(what)")
     }
 
-    func testAddresses() {
-        var bad = 0
-        for n in 0..<9 {
-            launch(page: Essay.searchMe.path + "#ch2")
-            _ = openContents()
-            let ok = comes(within: 5) { marked == ["ch2"] }
-            if !ok { bad += 1 }
-            let lines = any("reader-trace").label.components(separatedBy: "\n").filter { l in ["passing", "chapter", "cover lifted", "nudg", "ready", "painted", "blank", "layout", "place"].contains { l.contains($0) } }
-            say("ADDRESS \(n) \(ok ? "right" : "WRONG \(marked)"): " + lines.suffix(25).joined(separator: " / "))
-        }
-        say("ADDRESSES wrong \(bad) of 9")
-    }
+    func test1aLaw() { launch(); openEssay(.law); goToChapter("sec3"); let row = openContents().buttons["contents-sec3"].firstMatch; until("marked") { row.isSelected } }
+    func test1bAddress() { address(1) }
+    func test2aLaw() { launch(); openEssay(.law); goToChapter("sec3"); let row = openContents().buttons["contents-sec3"].firstMatch; until("marked") { row.isSelected } }
+    func test2bAddress() { address(2) }
+    func test3aLaw() { launch(); openEssay(.law); goToChapter("sec3"); let row = openContents().buttons["contents-sec3"].firstMatch; until("marked") { row.isSelected } }
+    func test3bAddress() { address(3) }
+    func test4aLaw() { launch(); openEssay(.law); goToChapter("sec3"); let row = openContents().buttons["contents-sec3"].firstMatch; until("marked") { row.isSelected } }
+    func test4bAddress() { address(4) }
+    func test5aLaw() { launch(); openEssay(.law); goToChapter("sec3"); let row = openContents().buttons["contents-sec3"].firstMatch; until("marked") { row.isSelected } }
+    func test5bAddress() { address(5) }
+    func test6aLaw() { launch(); openEssay(.law); goToChapter("sec3"); let row = openContents().buttons["contents-sec3"].firstMatch; until("marked") { row.isSelected } }
+    func test6bAddress() { address(6) }
 
-    func testCaretCursor() {
-        launch(environment: ["AM_CARET": "cursor"])
-        let began = Date()
-        let field = search(for: "wa")
-        say("CARET cursor: \(field.value ?? "") after \(Int(Date().timeIntervalSince(began))) s")
-        searchAgain(for: "to")
-        say("CARET cursor: again after \(Int(Date().timeIntervalSince(began))) s")
-    }
-
-    func testCaretBox() {
-        launch(environment: ["AM_CARET": "box"])
-        tap(inFront(buttons("Search")), "the Search button")
-        let began = Date()
-        tap(app.textFields["search-field"].firstMatch, "the field")
-        say("CARET box: one tap took \(Int(Date().timeIntervalSince(began))) s")
-    }
-
-    func testAddressesAgain() { testAddresses() }
-
-    /// After the cursor a box begins that never rests: the picture finds it.
-    func testBoxAfterCursor() {
-        launch(environment: ["AM_CARET": "later"])
-        let began = Date()
-        let field = search(for: "wa"), f = field.frame
-        let one = Date()
-        for _ in 0..<5 { tap(at: CGPoint(x: f.midX, y: f.midY)) }
-        say("AFTER: five taps by the picture took \(Date().timeIntervalSince(one)) s, \(Int(Date().timeIntervalSince(began))) s after the start")
-        while Date().timeIntervalSince(began) < 46 { usleep(200_000) }
-        let two = Date()
-        tap(at: CGPoint(x: f.midX, y: f.midY))
-        say("AFTER: one tap with the box took \(Int(Date().timeIntervalSince(two))) s")
+    private func address(_ n: Int) {
+        launch(page: Essay.searchMe.path + "#ch2")
+        let early = any("reader-trace").label
+        _ = openContents()
+        let ok = comes(within: 5) { marked == ["ch2"] }
+        let late = any("reader-trace").exists ? any("reader-trace").label : "no trace"
+        if !isPad { tap(inFront(buttons("Close")), "Close"); goes(app.scrollViews["contents-list"].firstMatch, "Contents") }
+        let after = any("reader-trace").label
+        say("ADDRESS \(n) \(ok ? "right" : "WRONG \(marked)") at \(Date().timeIntervalSince1970)")
+        for (w, t) in ok && n > 1 ? [] : [("early", early), ("late", late), ("after", after)] { for l in t.components(separatedBy: "\n") { say("T \(n) \(w) \(l.prefix(200))") } }
+        let words = pageWordsInSight().prefix(3).map { $0.label.prefix(50) }
+        say("ADDRESS \(n) the page shows \(words)")
     }
 }

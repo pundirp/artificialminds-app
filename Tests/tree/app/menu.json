@@ -17,16 +17,30 @@
       "says": "Top of page, Contents and About Still Point in the Menu lead there, from an essay and from the Gallery.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTopOfPageAndContentsDoTheirWork", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
-    { "id": "small-addresses", "says": "Scratch addresses.", "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/testAddresses", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
-    { "id": "small-addresses2", "says": "Scratch addresses2.", "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/testAddressesAgain", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
-    { "id": "small-cursor", "says": "Scratch cursor.", "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/testCaretCursor", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
-    { "id": "small-box", "says": "Scratch box.", "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/testCaretBox", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
-    { "id": "small-after", "says": "Scratch after.", "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/testBoxAfterCursor", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "small-1a", "says": "Scratch 1a.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/test1aLaw", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "small-1b", "says": "Scratch 1b.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/test1bAddress", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "small-2a", "says": "Scratch 2a.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/test2aLaw", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "small-2b", "says": "Scratch 2b.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/test2bAddress", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "small-3a", "says": "Scratch 3a.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/test3aLaw", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "small-3b", "says": "Scratch 3b.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/test3bAddress", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "small-4a", "says": "Scratch 4a.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/test4aLaw", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "small-4b", "says": "Scratch 4b.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/test4bAddress", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "small-5a", "says": "Scratch 5a.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/test5aLaw", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "small-5b", "says": "Scratch 5b.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/test5bAddress", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "small-6a", "says": "Scratch 6a.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/test6aLaw", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "small-6b", "says": "Scratch 6b.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/test6bAddress", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "menu-load-more",
       "says": "The Menu starts with full rows of articles, the open one marked among them, and Load more brings the rest.",
       "tests": [

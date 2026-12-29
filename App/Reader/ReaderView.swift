@@ -753,9 +753,11 @@ struct ReaderView: View {
             // Reflect the resolved position, including a fallback after a page edit.
             // Only a reader-selected place updates the saved history below.
             progress = fraction
+            model.trace("chapter set \(headingID ?? "none")")
             selectedChapter = headingID
         case .place(let p):
             progress = p.progress
+            model.trace("chapter set by place \(p.headingID ?? "none")")
             selectedChapter = p.headingID
             model.places.save(p)
             model.placesChanged()
