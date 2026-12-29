@@ -28,7 +28,10 @@ final class M22WidgetProbe: XCTestCase {
         return true
     }
 
-    private func home() { XCUIDevice.shared.press(.home); sleep(2) }
+    private func home() {
+        XCUIDevice.shared.press(.home); sleep(2)
+        if XCUIApplication().state == .runningForeground { board.activate(); sleep(2) }        // the Duo has no answer to the button
+    }
 
     /// The Home Screen's edit state, and one entry of its Edit menu.
     private func edit(_ entry: String, optional: Bool = false) -> Bool {
@@ -38,7 +41,10 @@ final class M22WidgetProbe: XCTestCase {
             if board.buttons["Edit"].firstMatch.waitForExistence(timeout: 3) { break }
             home(); for _ in 0..<2 { swipe() }
         }
-        guard press("Edit", optional: optional) else { return false }
+        for _ in 0..<3 {
+            guard press("Edit", optional: optional) else { return false }
+            if board.descendants(matching: .any).matching(NSPredicate(format: "label ENDSWITH[c] %@", entry)).firstMatch.waitForExistence(timeout: 4) { return press(entry, optional: optional) }
+        }
         return press(entry, optional: optional)
     }
 
