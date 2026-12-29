@@ -101,7 +101,7 @@ final class M22WidgetProbe: XCTestCase {
         press(name, optional: true)
         sleep(2); shot("customize-\(name)")
         if name == "Clear" { tree("customize-tree") }
-        home(); home(); sleep(5)
+        home(); home(); sleep(40)
         pages(name.lowercased())
     }
 
