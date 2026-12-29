@@ -86,12 +86,12 @@ final class ListHandle {
         guard let held, held.id == id, let view else { return }
         if until == nil { until = Date().addingTimeInterval(1) }
         // A finger has the list now, or the change is long over: then this is another change.
-        guard let until, Date() < until, !view.isTracking, !view.isDragging, abs(view.contentOffset.y - stood) < 1 else { self.held = nil; return }
+        guard let until, Date() < until, !view.isTracking, !view.isDragging else { self.held = nil; return }
         stand(held.past, past: id)
         stood = view.contentOffset.y
         // The list hears of its new length after its rows have their places.
         DispatchQueue.main.async { [weak self] in
-            guard let self, let held = self.held, held.id == id, let view = self.view, !view.isTracking, abs(view.contentOffset.y - self.stood) < 1 else { return }
+            guard let self, let held = self.held, held.id == id, let view = self.view, !view.isTracking else { return }
             self.stand(held.past, past: id)
             self.stood = view.contentOffset.y
         }
