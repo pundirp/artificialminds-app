@@ -1,0 +1,24 @@
+000 launch [a-open] 4509 ms: launched with []
+000 terminate [quit] 1015 ms: quit
+    FOUND 75 'Artificial Minds' [20,238 198x56] ; 48 'Artificial Minds' [76,256 112x20] ; 45 'Search Widgets' [24,172 190x44] ; 43 'Search' [46,183 20x20] ; 9 'Clear text' [169,183 20x20] ; 9 'undo' [28,979 22x49] ; 9 'Redo' [74,979 22x49] ; 9 'Paste' [120,979 22x49] ; 9 'Tab' [0,1085 109x68] ; 9 'search' [907,1153 125x68] ; 9 'shift' [0,1221 161x68] ; 9 'Emoji' [0,1290 100x68] ; 9 'Dictate' [201,1290 101x68] ; 9 'Hide keyboard' [881,1290 151x68]
+    WATCH pictures at 0.2, 1.3, 2.5, 3.6, 4.8, 5.9, 7.1, 8.2, 9.4, 10.5 s
+    LIST 75 'Artificial Minds' [20,238 198x56] ; 48 'Artificial Minds' [76,256 112x20] ; 45 'Search Widgets' [24,172 190x44] ; 43 'Search' [46,183 20x20] ; 9 'Clear text' [169,183 20x20] ; 48 'Artificial Minds: Still Point' [246,178 762x33] ; 48 'See a new image every day from the Artificial Minds Still Point Gallery.' [246,215 762x20] ; 9 'Artificial Minds, Artificial Minds: Still Point' [547,620 160x160] ; 9 ' Add Widget' [397,1251 460x50] ; 48 ' Add Widget' [590,1265 94x20]
+014 wadd [l1-0] 37509 ms: looked at the list, nothing added
+016 wadd [l1-1] 30841 ms: looked at the list, nothing added
+018 wadd [l1-2] 32757 ms: looked at the list, nothing added
+020 wadd [l1-3] 34834 ms: looked at the list, nothing added
+    WATCH pictures at 0.1, 1.3, 2.4, 3.6, 4.7, 5.9 s
+028 wadd [l2] 31570 ms: looked at the list, nothing added
+    FOUND 43 'Search' [90,517 57x54] ; 48 'No Results for “Still Point”' [44,586 149x54] ; 48 'Check the spelling or try a new search.' [44,644 149x38] ; 45 'Search Widgets' [24,172 190x44] ; 43 'Search' [46,183 20x20] ; 9 'Clear text' [169,183 20x20] ; 9 'undo' [28,979 22x49] ; 9 'Redo' [74,979 22x49] ; 9 'Paste' [120,979 22x49] ; 9 'Tab' [0,1085 109x68] ; 9 'search' [907,1153 125x68] ; 9 'shift' [0,1221 161x68] ; 9 'Emoji' [0,1290 100x68] ; 9 'Dictate' [201,1290 101x68] ; 9 'Hide keyboard' [881,1290 151x68]
+    NOTHING FOUND at first
+    LIST 75 'Artificial Minds' [20,238 198x56] ; 48 'Artificial Minds' [76,256 112x20] ; 45 'Search Widgets' [24,172 190x44] ; 43 'Search' [46,183 20x20] ; 9 'Clear text' [169,183 20x20] ; 48 'Artificial Minds: Still Point' [246,178 762x33] ; 48 'See a new image every day from the Artificial Minds Still Point Gallery.' [246,215 762x20] ; 9 'Artificial Minds, Artificial Minds: Still Point' [547,620 160x160] ; 9 ' Add Widget' [397,1251 460x50] ; 48 ' Add Widget' [590,1265 94x20]
+033 wadd [l3-word] 35713 ms: looked at the list, nothing added
+033 swap [new] 34095 ms: removed: ok, installed this: ok | APP NOT IN FRONT (state 1)
+    FOUND 75 'Artificial Minds' [20,238 198x56] ; 48 'Artificial Minds' [76,256 112x20] ; 45 'Search Widgets' [24,172 190x44] ; 43 'Search' [46,183 20x20] ; 9 'Clear text' [169,183 20x20] ; 9 'undo' [28,979 22x49] ; 9 'Redo' [74,979 22x49] ; 9 'Paste' [120,979 22x49] ; 9 'Tab' [0,1085 109x68] ; 9 'search' [907,1153 125x68] ; 9 'shift' [0,1221 161x68] ; 9 'Emoji' [0,1290 100x68] ; 9 'Dictate' [201,1290 101x68] ; 9 'Hide keyboard' [881,1290 151x68]
+    WATCH pictures at 0.2, 1.4, 2.6, 3.8, 5.0, 6.1, 7.3, 8.5, 9.7, 10.9, 12.1, 13.4 s
+    LIST 75 'Artificial Minds' [20,238 198x56] ; 48 'Artificial Minds' [76,256 112x20] ; 45 'Search Widgets' [24,172 190x44] ; 43 'Search' [46,183 20x20] ; 9 'Clear text' [169,183 20x20] ; 48 'Artificial Minds: Still Point' [246,178 762x33] ; 48 'See a new image every day from the Artificial Minds Still Point Gallery.' [246,215 762x20] ; 9 'Artificial Minds, Artificial Minds: Still Point' [547,620 160x160] ; 9 ' Add Widget' [397,1251 460x50] ; 48 ' Add Widget' [590,1265 94x20]
+049 wadd [l4-never-opened] 45739 ms: added size 0 in 46 s at 1798588626 = 2026-12-29 18:57:06 in America/New_York; here now: ["160x160 Today\'s picture: Before It Falls"]
+053 wlist [l4-home] 16814 ms: 1798588649 = 2026-12-29 18:57:29 in America/New_York WIDGETS p0 160x160 at 138,642 'Today's picture: Before It Falls'
+053 host [l4-read] 320 ms: host group read: ok first day 2026-12-29, list none
+055 wadd [l5-last] 43191 ms: added size 3 in 43 s at 1798588687 = 2026-12-29 18:58:07 in America/New_York; here now: ["160x160 Today\'s picture: Before It Falls", "748x356 Today\'s picture: Before It Falls"]
+060 wlist [l5-home] 17501 ms: 1798588711 = 2026-12-29 18:58:31 in America/New_York WIDGETS p0 160x160 at 138,642 'Today's picture: Before It Falls' | p0 748x356 at 142,838 'Today's picture: Before It Falls'

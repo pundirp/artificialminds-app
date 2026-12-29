@@ -1,0 +1,23 @@
+000 launch [a-open] 4293 ms: launched with []
+000 terminate [quit] 1037 ms: quit
+    FOUND 9 'Sheet Grabber' [137,62 100x24] ; 75 'Artificial Minds' [0,160 375x72] ; 48 'Artificial Minds' [92,186 119x20] ; 45 'Search Widgets' [28,94 264x44] ; 43 'Search' [50,104 23x22] ; 9 'Clear text' [244,104 23x23] ; 9 'Close' [303,94 44x44] ; 9 'shift' [4,566 48x54] ; 9 'Emoji' [50,620 46x54] ; 9 'Dictate' [96,620 37x54] ; 9 'search' [280,620 92x54]
+    WATCH pictures at 0.0, 1.1, 2.2, 3.2, 4.3, 5.3, 6.4, 7.4, 8.5, 9.5 s
+    LIST 9 'Sheet Grabber' [137,82 100x24] ; 48 'Artificial Minds: Still Point' [16,173 343x33] ; 48 'See a new image every day from the Artificial Minds Still Point Gallery.' [16,211 343x42] ; 9 'Artificial Minds, Artificial Minds: Still Point' [114,332 146x146] ; 9 ' Add Widget' [24,593 327x50] ; 48 ' Add Widget' [150,607 94x20] ; 9 'close' [332,101 22x21]
+014 wadd [l1-0] 35348 ms: looked at the list, nothing added
+016 wadd [l1-1] 32684 ms: looked at the list, nothing added
+018 wadd [l1-2] 32561 ms: looked at the list, nothing added
+    WATCH pictures at 0.0, 1.1, 2.2, 3.2, 4.3, 5.4 s
+026 wadd [l2] 30906 ms: looked at the list, nothing added
+    FOUND 9 'Sheet Grabber' [137,62 100x24] ; 43 'Search' [159,175 57x54] ; 48 'No Results for “Still Point”' [54,244 266x26] ; 48 'Check the spelling or try a new search.' [54,274 266x18] ; 45 'Search Widgets' [28,94 264x44] ; 43 'Search' [50,104 23x22] ; 9 'Clear text' [244,104 23x23] ; 9 'Close' [303,94 44x44] ; 9 'shift' [4,566 48x54] ; 9 'Emoji' [50,620 46x54] ; 9 'Dictate' [96,620 37x54] ; 9 'search' [280,620 92x54]
+    NOTHING FOUND at first
+    LIST 9 'Sheet Grabber' [137,82 100x24] ; 48 'Artificial Minds: Still Point' [16,173 343x33] ; 48 'See a new image every day from the Artificial Minds Still Point Gallery.' [16,211 343x42] ; 9 'Artificial Minds, Artificial Minds: Still Point' [114,332 146x146] ; 9 ' Add Widget' [24,593 327x50] ; 48 ' Add Widget' [150,607 94x20] ; 9 'close' [332,101 22x21]
+031 wadd [l3-word] 34169 ms: looked at the list, nothing added
+031 swap [new] 10621 ms: removed: ok, installed this: ok | APP NOT IN FRONT (state 1)
+    FOUND 9 'Sheet Grabber' [137,62 100x24] ; 75 'Artificial Minds' [0,160 375x72] ; 48 'Artificial Minds' [92,186 119x20] ; 45 'Search Widgets' [28,94 264x44] ; 43 'Search' [50,104 23x22] ; 9 'Clear text' [244,104 23x23] ; 9 'Close' [303,94 44x44] ; 9 'shift' [4,566 48x54] ; 9 'Emoji' [50,620 46x54] ; 9 'Dictate' [96,620 37x54] ; 9 'search' [280,620 92x54]
+    WATCH pictures at 0.1, 1.1, 2.2, 3.2, 4.3, 5.4, 6.4, 7.5, 8.6, 9.6, 10.7, 11.8 s
+    LIST 9 'Sheet Grabber' [137,82 100x24] ; 48 'Artificial Minds: Still Point' [16,173 343x33] ; 48 'See a new image every day from the Artificial Minds Still Point Gallery.' [16,211 343x42] ; 9 'Artificial Minds, Artificial Minds: Still Point' [114,332 146x146] ; 9 ' Add Widget' [24,593 327x50] ; 48 ' Add Widget' [150,607 94x20] ; 9 'close' [332,101 22x21]
+047 wadd [l4-never-opened] 43865 ms: added size 0 in 44 s at 1798588562 = 2026-12-29 18:56:02 in America/New_York; here now: ["146x146 Today\'s picture: Before It Falls"]
+051 wlist [l4-home] 13007 ms: 1798588581 = 2026-12-29 18:56:21 in America/New_York WIDGETS p0 146x146 at 28,30 'Today's picture: Before It Falls'
+051 host [l4-read] 2331 ms: host group read: ok first day 2026-12-29, list none
+053 wadd [l5-last] 39316 ms: added size 2 in 39 s at 1798588617 = 2026-12-29 18:56:57 in America/New_York; here now: ["319x318 Today\'s picture: Before It Falls", "146x146 Today\'s picture: Before It Falls"]
+058 wlist [l5-home] 13734 ms: 1798588637 = 2026-12-29 18:57:17 in America/New_York WIDGETS p0 319x318 at 28,30 'Today's picture: Before It Falls' | p0 146x146 at 28,374 'Today's picture: Before It Falls'
