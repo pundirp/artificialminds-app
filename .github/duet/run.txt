@@ -1,8 +1,8 @@
-All 99 posters at the widgets' own sizes
+The widget's first day, a midnight, a restart, two time zones
 app: a34afa25
-devices: ipad
-commit: 4d8ad10293312d44bb9b60f50be311602a4e07b6
+devices: se max mini
+commit: 9620c75a9ab106adb84d76699389c2b5e2dc69c7
 site: 22c1ba9b5565fd3fc0fa996e769403b3e51eaee7
 wait: 5
-where: hosted
-try: 224033
+where: mac
+try: 224406
