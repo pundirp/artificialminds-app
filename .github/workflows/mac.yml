@@ -163,6 +163,7 @@ jobs:
               lost="$(cat .gate/*."$slot".log | grep -c kAXErrorIPCTimeout)"
               [ "$lost" = 0 ] || echo "GATE simulator $slot did not answer the test tool $lost time(s)" | tee -a gate-out/notes.txt
               { grep "the tool waited" "gate-out/lines-$slot.txt" || true; } | sed 's/^FINGER/GATE a wait that never ended:/' | tee -a gate-out/notes.txt
+              { grep "the system brought back the small window" "gate-out/lines-$slot.txt" || true; } | sed 's/^FINGER/GATE a window that was filled again:/' | tee -a gate-out/notes.txt
             done < .gate/sims.txt
             [ -z "$PLANTS" ] || worst=0                  # there a failure is what was asked for; the last job judges it
             [ "$LEVEL" != full ] || worst=0              # a waiting test may be red. The last job judges each result, and one that is missing

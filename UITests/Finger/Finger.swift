@@ -521,8 +521,9 @@ extension FingerCase {
         XCUIDevice.shared.orientation = to
         until("the window follows the turn", file: file, line: line) {
             knownWindow = nil
-            // A small window that the system brings back stands upright on either side.
-            return (window.width > window.height) == to.isLandscape || (isPad && UserDefaults.standard.bool(forKey: Self.smallOnce) && !isWhole(window, wholeScreen))
+            // A small window that the system brings back stands upright on either side. It is narrower and lower than the screen: a whole
+            // one that has not followed yet is only one of the two, and the turn waits for it.
+            return (window.width > window.height) == to.isLandscape || (isPad && UserDefaults.standard.bool(forKey: Self.smallOnce) && isSmall(window, wholeScreen))
         }
         sleep(2)
         knownWindow = nil
@@ -547,6 +548,7 @@ extension FingerCase {
     /// Kept by the simulator for the tests that come later, also when the tool itself starts anew.
     private static let smallOnce = "a test made the window small"
     private var wholeScreen: CGRect { CGRect(origin: .zero, size: XCUIScreen.main.screenshot().image.size) }
+    private func isSmall(_ w: CGRect, _ whole: CGRect) -> Bool { w.width < whole.width - 1 && w.height < whole.height - 1 }
     private func isWhole(_ w: CGRect, _ whole: CGRect) -> Bool { abs(w.width - whole.width) < 0.1 && abs(w.height - whole.height) < 0.1 }
 
     /// An iPad's reader makes the app's window small: a finger takes its lower right corner and draws it in. The system chooses how
