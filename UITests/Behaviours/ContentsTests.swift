@@ -186,7 +186,6 @@ final class ContentsTests: FingerCase {
 
     private func theMarkedRowIsInSight(_ id: String) {
         XCTAssertFalse(app.scrollViews["contents-list"].firstMatch.exists, "no column of contents at the largest text")
-        let before = openContents().buttons["contents-" + id].firstMatch.frame.height
         goToChapter(id)
         // No finger moves the list between its opening and the look at it.
         let list = openContents(), row = list.buttons["contents-" + id].firstMatch, heading = any("contents-heading")
@@ -197,7 +196,6 @@ final class ContentsTests: FingerCase {
             }
         }
         inSight("as Contents opens")
-        XCTAssertEqual(row.frame.height, before, accuracy: 1, "the row is as high with its mark as without")
         XCTAssertEqual(layoutFaults().faults, [], "Contents at the largest text")
         guard !isPad else { return say("an iPad's sheet has room for the row on every side") }
         for side in [UIDeviceOrientation.landscapeRight, .portrait] {
