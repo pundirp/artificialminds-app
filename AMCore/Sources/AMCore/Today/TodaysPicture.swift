@@ -25,10 +25,12 @@ public enum TodaysPicture {
         return rotation.ids[((d % n) + n) % n]
     }
 
-    /// The picture for the reader's today, by their own calendar and time zone.
-    public static func today(index: ContentIndex, now: Date = Date(), calendar: Calendar = .current) -> Picture? {
+    /// The picture for the reader's today, by their own calendar and time zone. `posters`: the pictures that the widget has
+    /// posters for. The app and the widget both leave it at what the build carries, so that they show the same one.
+    public static func today(index: ContentIndex, now: Date = Date(), calendar: Calendar = .current,
+                             posters: Set<String>? = WidgetPosters.bundledIDs) -> Picture? {
         guard let r = rotation(for: index) else { return nil }
-        return picture(on: localDay(now, calendar: calendar), rotation: r, index: index)
+        return picture(on: localDay(now, calendar: calendar), rotation: r, index: index, posters: posters)
     }
 
     /// Whether a picture may be shown: not retired by its own date, and not in the index's top-level `retired`
@@ -38,18 +40,22 @@ public enum TodaysPicture {
     }
 
     /// The picture shown on a calendar day: the rotation's id, else, when the pictures do not hold it or it is
-    /// retired (taken out between files), the next one in the order that can be shown. The app and the widget
-    /// both go through here, so they always agree.
-    static func picture(on day: PieceDate, rotation r: Rotation, index: ContentIndex) -> Picture? {
+    /// retired (taken out between files), the next one in the order that can be shown. A picture that has no poster yet
+    /// (it came with a new list, before the build that brings its posters) gives way to the next one that has. When no
+    /// picture has one, posters are not asked for. The app and the widget both go through here, so they always agree.
+    static func picture(on day: PieceDate, rotation r: Rotation, index: ContentIndex, posters: Set<String>?) -> Picture? {
         let want = id(on: day, rotation: r)
-        func shown(_ id: String) -> Picture? { index.pictures.first { $0.id == id && isShown($0, in: index) } }
-        if let p = shown(want) { return p }
         let ids = r.ids
         guard let at = ids.firstIndex(of: want) else { return nil }
-        for i in 1..<max(ids.count, 2) {
-            if let p = shown(ids[(at + i) % ids.count]) { return p }
+        func first(_ asked: Set<String>?) -> Picture? {
+            for i in 0..<ids.count {
+                let id = ids[(at + i) % ids.count]
+                if asked?.contains(id) == false { continue }
+                if let p = index.pictures.first(where: { $0.id == id && isShown($0, in: index) }) { return p }
+            }
+            return nil
         }
-        return nil
+        return first(posters) ?? (posters == nil ? nil : first(nil))
     }
 
     public struct Entry: Sendable, Equatable {
@@ -60,7 +66,7 @@ public enum TodaysPicture {
 
     /// The widget's timeline: the next `count` local midnights (the first entry is now).
     public static func timeline(index: ContentIndex, from now: Date = Date(), count: Int = 7,
-                                calendar: Calendar = .current) -> [Entry] {
+                                calendar: Calendar = .current, posters: Set<String>? = WidgetPosters.bundledIDs) -> [Entry] {
         guard let r = rotation(for: index) else { return [] }
         var out: [Entry] = []
         let startOfToday = calendar.startOfDay(for: now)
@@ -72,7 +78,7 @@ public enum TodaysPicture {
             let date = i == 0 ? now : midnight
             let day = localDay(date, calendar: calendar)
             // The picture today() shows then (a missing or retired id moves on to the next), else the bare id.
-            let pick = picture(on: day, rotation: r, index: index)?.id ?? id(on: day, rotation: r)
+            let pick = picture(on: day, rotation: r, index: index, posters: posters)?.id ?? id(on: day, rotation: r)
             out.append(Entry(date: date, day: day, pictureID: pick))
         }
         return out

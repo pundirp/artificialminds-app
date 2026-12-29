@@ -53,6 +53,28 @@ final class TodayTests: XCTestCase {
         XCTAssertEqual(Set(t.map(\.pictureID)).count, 7)
     }
 
+    /// A picture without a poster (it came with a new list, before the build that brings its posters) gives way to the next one in the
+    /// order that has one, in the app and in the widget alike, and the other days stay as they are. With no poster at all the day keeps its picture.
+    func testAPictureWithoutAPosterGivesWayToTheNext() throws {
+        let index = Fixture.index, r = try XCTUnwrap(TodaysPicture.rotation(for: index))
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = TimeZone(identifier: "UTC")!
+        let all = Set(r.ids), n = r.ids.count
+        for at in [0, 5, n - 1] {                // the last one of the order goes round to the first
+            let day = Date(timeIntervalSince1970: Double(TodaysPicture.dayNumber(r.start) + at) * 86400 + 3600)
+            for gone in [1, 2] {
+                let posters = all.subtracting((0..<gone).map { r.ids[(at + $0) % n] })
+                XCTAssertEqual(TodaysPicture.today(index: index, now: day, calendar: utc, posters: posters)?.id, r.ids[(at + gone) % n])
+                let week = TodaysPicture.timeline(index: index, from: day, count: 7, calendar: utc, posters: posters).map(\.pictureID)
+                XCTAssertEqual(week, (0..<7).map { r.ids[(at + max($0, gone)) % n] }, "\(gone) without posters from place \(at)")
+            }
+        }
+        for posters in [nil, [], ["a-picture-of-another-list"]] as [Set<String>?] {
+            XCTAssertEqual(TodaysPicture.today(index: index, now: utc.startOfDay(for: Date(timeIntervalSince1970: Double(TodaysPicture.dayNumber(r.start)) * 86400)),
+                                               calendar: utc, posters: posters)?.id, r.ids[0])
+        }
+    }
+
     func testDayNumbers() {
         XCTAssertEqual(TodaysPicture.dayNumber(PieceDate(year: 1970, month: 1, day: 1)), 0)
         XCTAssertEqual(TodaysPicture.dayNumber(PieceDate(year: 2026, month: 1, day: 1)), 20454)
