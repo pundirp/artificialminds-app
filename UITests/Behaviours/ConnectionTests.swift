@@ -156,16 +156,42 @@ final class ConnectionTests: FingerCase {
         XCTAssertGreaterThanOrEqual((went.count > 1 ? went[1] : 0) - (went.first ?? 0), 0.9, "a page with nothing drawn is pushed, so that it draws")
     }
 
-    /// The system ends the page's process, as it does to an app in the background. The page comes back in the same reader, and one step leaves
-    /// it.
+    /// The system ends the page's process, as it does to an app when memory is short. The page comes back in the same reader, and one step leaves
+    /// it. Until then the reader is never shown an empty page: at the page's top its cover stands, as at an opening, and further down paper with a
+    /// spinner, and then the page is where it was.
     func testAPageComesBackWhenItsProcessEnds() {
-        launch(.fresh, ["-uiTestingKillWebOnce"])
-        openEssay(.law)
-        XCTAssertFalse(opened.contains("killing the page process") || trace.contains("killing the page process"), "the page stood before its process was ended")
-        until("the page's process was ended") { opened.contains("killing the page process") || trace.contains("killing the page process") }
-        sleep(4)
-        until("the page is back with its words", within: 15) { isPage(.law) && look(pagePart).ink > Self.blankInk }
-        leaveTheReader()
-        XCTAssertTrue(isInReach(app.buttons["latest-" + Essay.law.id].firstMatch), "one step back is the list, with no second copy on the way")
+        for deep in [false, true] {
+            let place = deep ? "far down the page" : "at the page's top"
+            launch(.fresh, ["-uiTestingKillWebOnce"] + (deep ? ["-uiTestingForce", "KILLFARDOWN"] : []))
+            openEssay(deep ? .toddler : .law)
+            var mark: Seen?
+            if deep {
+                drag(-0.8 * readable.height)
+                drag(-0.8 * readable.height)
+                mark = whereTheReaderStands()
+            }
+            let told = any("reader-trace-start"), part = pagePart, list = app.scrollViews["contents-list"].firstMatch
+            let left = list.exists ? list.frame.maxX : window.minX
+            // Under the bar, in the middle of the page: where the spinner stands.
+            let spinner = CGRect(x: (left + window.maxX) / 2 - 40, y: isPad ? 90 : 68, width: 80, height: 70)
+            XCTAssertFalse(told.label.contains("killing the page process"), "the page stood before its process was ended")
+            var ended: Date?, seen: [String] = [], empty = 0
+            let began = Date()
+            while Date().timeIntervalSince(ended ?? began) < (ended == nil ? 25 : 7) {
+                let page = look(part).ink, turning = look(spinner).ink
+                if page <= Self.blankInk, turning < 0.005 { empty += 1 }
+                seen.append(String(format: "%.4f %.3f", page, turning))
+                if ended == nil, told.label.contains("killing the page process") { ended = Date() }
+            }
+            say("\(place), the ink of the page and of the spinner's place: \(seen)")
+            XCTAssertNotNil(ended, "the page's process was ended")
+            until("the page is back with its words", within: 15) { isPage(deep ? .toddler : .law) && look(part).ink > Self.blankInk }
+            say("\(place): \(told.label)")
+            XCTAssertEqual(empty, 0, "\(place): the reader never has an empty page, of \(seen.count) looks")
+            XCTAssertTrue(told.label.contains(deep ? "cover back, plain" : "cover back, as at an opening"), "\(place): the right cover stood meanwhile")
+            if let mark { standsWhereItStood(mark, "after its process ended") }
+            leaveTheReader()
+            XCTAssertTrue(isInReach(app.buttons["latest-" + (deep ? Essay.toddler : .law).id].firstMatch), "one step back is the list, with no second copy on the way")
+        }
     }
 }

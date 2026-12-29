@@ -30,7 +30,7 @@
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ConnectionTests/testAPageThatNeverDrawsEndsOnTryAgain", "places": ["iPhone SE"], "pictures": false} ] },
     { "id": "page-process-ends",
-      "says": "When the system ends the page's process the page comes back, and one step back leaves it.",
+      "says": "When the system ends the page's process its cover stands until the page is back where it was, and one step back leaves it.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ConnectionTests/testAPageComesBackWhenItsProcessEnds", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] }
   ] }
