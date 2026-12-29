@@ -52,18 +52,21 @@ final class ExperimentsTests: FingerCase {
     }
 
     /// At the largest text, with the device turned while the experiment is open, its card is in sight under the bar after
-    /// Close, and also when the reader goes back by way of the essay.
+    /// Close, and also when the reader goes back by way of the essay. Turned there and back it stands where it stood.
     func testTheRowIsInSightAfterATurn() {
         let id = "where-the-light-begins", row = app.buttons["experiment-" + id].firstMatch
-        for way in ["Close", "the essay"] {
+        for way in ["Close", "the essay", "Close after a turn there and back"] {
             // Upright at each start. Left on its side by the first round, nothing turned in the second, and the list rightly stood where it had
             // been left: with the middle of the card in sight, which is taller than the screen there.
-            if way == "the essay" { turn(.portrait) }
+            if way != "Close" { turn(.portrait) }
             launch(textSize: "AccessibilityXXXL")
             XCTAssertLessThan(window.width, window.height, "the device is upright before the turn")
-            openExperiment(id)
+            let stood = openExperiment(id)
             turn(.landscapeRight)
-            if way == "Close" { tap(app.buttons["Close"].firstMatch, "Close") } else {
+            if way != "the essay" {
+                if way != "Close" { turn(.portrait) }
+                tap(app.buttons["Close"].firstMatch, "Close")
+            } else {
                 let link = app.webViews.links.matching(NSPredicate(format: "label CONTAINS[c] 'From the essay'")).firstMatch
                 bring(link, "From the essay")
                 tap(link, "From the essay")
@@ -72,6 +75,10 @@ final class ExperimentsTests: FingerCase {
             }
             goes(app.readerLogo, "the experiment, after \(way)")
             appears(row, "the card of the experiment, back by \(way)")
+            if way == "Close after a turn there and back" {
+                until("back by \(way): the card stands where it stood, at \(stood.minY) and not \(row.frame.minY)", within: 5) { abs(row.frame.minY - stood.minY) <= 3 }
+                continue
+            }
             let room = readable
             until("back by \(way): the card's title is clear of the bar, it stands at \(row.frame)", within: 5) { row.frame.minY >= room.minY - 3 }
             let f = atRest(row)

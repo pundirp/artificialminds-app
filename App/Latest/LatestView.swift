@@ -9,6 +9,8 @@ private struct LatestLayout: Equatable {
 private struct LatestOrigin {
     let pieceID: String
     let layout: LatestLayout
+    /// How far the list was scrolled past the row's top.
+    let past: CGFloat?
 }
 
 /// Separate row IDs from month headings and the tab's back-to-top marker.
@@ -25,6 +27,7 @@ struct LatestView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var origin: LatestOrigin?
+    @State private var list = ListHandle()
     @AppStorage("latestLastVisit") private var lastVisitText = ""
     @State private var sections: [LatestSection] = []
     @State private var needsConnection = false
@@ -48,7 +51,7 @@ struct LatestView: View {
                         TabOfflineNotice(listInset: CGFloat(Layout.side))
                         ForEach(sections, id: \.key) { section in
                             LatestMonth(section: section, wide: wide, columns: columns, needsConnection: $needsConnection) { id in
-                                origin = LatestOrigin(pieceID: id, layout: layout)
+                                origin = LatestOrigin(pieceID: id, layout: layout, past: list.past(id))
                             }
                         }
                     }
@@ -56,6 +59,7 @@ struct LatestView: View {
                     .padding(.horizontal, Layout.side)
                     .padding(.bottom, 24)
                     .frame(maxWidth: .infinity)
+                    .knownTo(list)
                 }
                 .remembersScroll(LastPlace.latestOffset)
                 // A cover can hide Latest while the layout changes. Only reposition after reflow:
@@ -69,8 +73,12 @@ struct LatestView: View {
                         return
                     }
                     // Back can reveal the old dimensions one frame before a size change arrives.
-                    // Leave that row in place until the new layout or the reader's next scroll.
-                    guard saved.layout != layout else { return }
+                    // Leave that row in place until the new layout or the reader's next scroll. After a turn there and back the
+                    // dimensions are the old ones too, and the list has lost its place: the row goes back to where it stood.
+                    guard saved.layout != layout else {
+                        if let past = saved.past { list.stand(past, past: saved.pieceID) }
+                        return
+                    }
                     origin = nil
                     proxy.scrollTo(LatestTarget(pieceID: saved.pieceID), anchor: .top)
                 }
@@ -184,6 +192,7 @@ struct LatestRow: View {
             if card { cardLabel } else { rowLabel }
         }
         .id(LatestTarget(pieceID: row.piece.id))
+        .listRow(row.piece.id)
         .buttonStyle(.plain)
         .opacity(setBack ? Availability.setBackOpacity : 1)
         .accessibilityHint(setBack ? Text(Words.needsConnection) : Text(""))

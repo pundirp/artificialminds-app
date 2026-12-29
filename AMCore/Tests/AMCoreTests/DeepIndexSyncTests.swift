@@ -321,4 +321,29 @@ final class DeepIndexDiffTests: XCTestCase {
         }
         smallest.report("IndexDiff")
     }
+
+    /// After an update of the app: its own list is the newer one, or the kept one is. The site's answer replaces either.
+    func testTheNewerOfTheKeptAndTheCarriedListIsTaken() async throws {
+        func list(_ made: String?, _ title: String) -> Data {
+            Fixture.appJSON { top in
+                top["generated"] = made
+                Fixture.piece(&top, "2b") { $0["title"] = title }
+            }
+        }
+        func title(kept: String?, carried: String?) async -> String? {
+            let folder = tempDir()
+            try? list(kept, "kept").write(to: folder.appendingPathComponent("index.json"))
+            let i = await IndexSync(client: DSSNet(), folder: folder).loadStored(starter: list(carried, "carried"))
+            return i?.pieces.first { $0.id == "2b" }?.title
+        }
+        let day = "2026-12-09T07:34:26Z", later = "2026-12-29T09:00:00Z"
+        var taken = await title(kept: day, carried: later)
+        XCTAssertEqual(taken, "carried", "the app's own list is newer")
+        taken = await title(kept: later, carried: day)
+        XCTAssertEqual(taken, "kept", "the site's list is newer")
+        taken = await title(kept: day, carried: day)
+        XCTAssertEqual(taken, "kept", "as old as each other")
+        taken = await title(kept: nil, carried: later)
+        XCTAssertEqual(taken, "kept", "a list that does not say when it was made")
+    }
 }

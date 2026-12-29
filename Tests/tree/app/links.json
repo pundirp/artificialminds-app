@@ -22,6 +22,14 @@
       "says": "The app follows the website: new, changed and removed pieces arrive, and a bad file changes nothing.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/FollowTheSiteTests/testTheAppFollowsTheSite", "places": ["iPhone SE"], "pictures": false} ] },
+    { "id": "first-start-has-the-sites-list",
+      "says": "On a new device the first start shows the website's newer list as soon as it has come, everywhere in the app, also when the site answers only after a while.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/NewListTests/testTheFirstStartHasTheWebsitesList", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "new-list-moves-nothing",
+      "says": "When the website's newer list comes in while the reader is far down a list, the rows in sight stand still.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/NewListTests/testANewListMovesNothingUnderTheReader", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "essay-taken-off-stays",
       "says": "An essay that is taken off the website while it is open stays on the screen at its line, and one step back leaves it.",
       "tests": [

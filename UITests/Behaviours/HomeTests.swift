@@ -303,7 +303,8 @@ final class HomeTests: FingerCase {
         tap(mirror, "The Mirror Search in the site map")
         appears(app.buttons["Close"].firstMatch, "the experiment, with its Close")
         pageIsUp("The Mirror Search")
-        tap(app.readerLogo, "the logo over an experiment")
+        // The essay under it has a logo too, which a folded Duo's experiment covers at another place than its own.
+        tap(inFront(app.buttons.matching(identifier: "reader-home")), "the logo over an experiment")
         homeIsFresh("from an experiment")
 
         openCard(.talkingMachine)

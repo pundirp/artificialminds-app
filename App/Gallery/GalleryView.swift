@@ -74,6 +74,9 @@ struct GalleryView: View {
     }
     @State private var rest = Rest()
     @State private var drag = DragGuard()
+    @State private var list = ListHandle()
+    /// The rows of the collection, all of them, as the list knows them (ListHandle): they are not made until they come near.
+    static let grid = "the collection"
 
     /// Notes the place at this offset from the top, for this layout's rows, here and for the next launch.
     private func settle(at y: CGFloat, _ rows: [GalleryGrid.Row]) {
@@ -253,12 +256,14 @@ struct GalleryView: View {
                     // Rebuild the lazy row cache when the available pixel-rounded width changes.
                     .id(inner)
                     .onGeometryChange(for: CGFloat.self, of: { $0.frame(in: .named("gallery")).minY }) { rest.rowsTop = $0 }
+                    .listRow(Self.grid)
                     .padding(.top, 12)
                     .padding(.bottom, 28)
                 }
                 .padding(.horizontal, side)
                 .coordinateSpace(.named("gallery"))
                 .watchesDrags(drag)
+                .knownTo(list)
             }
             .onScrollGeometryChange(for: Bool.self, of: { $0.contentOffset.y + $0.contentInsets.top > $0.bounds.height }) { _, far in
                 model.galleryFarDown = far
@@ -308,6 +313,13 @@ struct GalleryView: View {
             // At a launch that comes straight back to the gallery, it can appear before the list of pictures is read.
             .onChange(of: rows.isEmpty) { _, empty in
                 if !empty { restore(proxy, rowOf, height: g.size.height + g.safeAreaInsets.top + g.safeAreaInsets.bottom, turned: false) }
+            }
+            // The website's newer list has another picture over the one that stood at the top: the rows above are others now.
+            .onChange(of: rows.map(\.pictureIDs)) { old, new in
+                guard !old.isEmpty, model.presentedPicture == nil, case .row(let picture) = rest.place,
+                      let was = old.firstIndex(where: { $0.contains(picture) }), new.first(where: { $0.contains(picture) }) != nil,
+                      Set(old.joined()) != Set(new.joined()), !new.starts(with: old[...was]) else { return }
+                restore(proxy, rowOf, height: g.size.height + g.safeAreaInsets.top + g.safeAreaInsets.bottom, turned: false)
             }
             // Turned, or in a window of another width, the rows change and the old offset showed other pictures.
             .onChange(of: layout.width) { _, _ in

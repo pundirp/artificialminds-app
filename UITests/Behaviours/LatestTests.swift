@@ -31,22 +31,23 @@ final class LatestTests: FingerCase {
     }
 
     /// Back from an essay Latest stands where it was left. At the largest text, and with a turn of the device while the essay
-    /// is open or right after Back, its row is still in sight.
+    /// is open or right after Back, its row is still in sight. Turned there and back over the essay, Latest stands where it was left.
     func testBackReturnsToTheSameRow() {
         launch(textSize: "AccessibilityXXXL")
         goTo("Latest")
         let row = app.buttons["latest-" + Essay.toddler.id].firstMatch, what = Essay.toddler.title + " in Latest"
-        for turned in ["not at all", "while the essay is open", "right after Back"] {
+        for turned in ["not at all", "there and back while the essay is open", "while the essay is open", "right after Back"] {
             let stood = bring(row, what)
             tap(row, what)
             pageShown(.toddler)
-            if turned == "while the essay is open" { turn(.landscapeLeft) }
+            if turned.hasSuffix("while the essay is open") { turn(.landscapeLeft) }
+            if turned.hasPrefix("there and back") { turn(.portrait) }
             leaveTheReader()
             if turned == "right after Back" { turn(.landscapeLeft) }
             appears(row, what + ", after Back")
             let now = atRest(row)
             say("turned \(turned): the row stood at \(Int(stood.minY)) and stands at \(Int(now.minY)) in \(window)")
-            if turned == "not at all" { XCTAssertEqual(now.minY, stood.minY, accuracy: 3, "Latest stands where it was left") } else {
+            if turned == "not at all" || turned.hasPrefix("there and back") { XCTAssertEqual(now.minY, stood.minY, accuracy: 3, "Latest stands where it was left") } else {
                 XCTAssertTrue(isInReach(row), "turned \(turned): the row is in reach")
                 XCTAssertGreaterThanOrEqual(now.minY, readable.minY - 3, "turned \(turned): the row's title is clear of the bar")
                 turn(.portrait)
