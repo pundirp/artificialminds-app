@@ -292,8 +292,11 @@ final class MenuTests: FingerCase {
     private func tapInTheMenuOverAGlidingList(_ row: String, _ what: String) {
         let button = inFront(buttons("Menu")).frame
         ToolWaits.off()
-        for _ in 0..<3 { flick() }
+        for _ in 0..<3 { drag(-0.55 * readable.height, in: readable, rest: 0.02, speed: 4000, hold: 0) }
         tapWhere(button)
+        let first = app.buttons["tile-1"].firstMatch      // a sheet that is still rising takes no tap
+        appears(first, "the Menu's articles")
+        atRest(first)
         tap(app.buttons[row].firstMatch, what)
         ToolWaits.on()
     }
