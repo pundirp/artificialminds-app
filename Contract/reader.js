@@ -1362,6 +1362,10 @@
             // Update the visible chapter without making a layout retry a new reading place.
             post('restoredPosition', { headingId: keptPlace.headingId, progress: keptPlace.progress });
           }
+          /* A later try for a chapter's address. After the first jump WebKit can show the page at its top for some 60 ms.
+             When the scroll event fell into them, the app was told of no chapter, and Contents marked none until the
+             reader scrolled (29 December 2026). */
+          else if (m.unlessMoved && keptPlace && keptPlace.headingId !== markedChapter) post('place', keptPlace);
         }
         if (canonDetail && m.restore && !m.unlessMoved && !m.tint && !m.chosen) canonDetail.reopen(m.canonBook);
         var button = how && how.el && how.el.matches('.apx2-row') && how.el.querySelector('.apx2-rowbtn');

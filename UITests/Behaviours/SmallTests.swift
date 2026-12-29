@@ -32,7 +32,7 @@ final class SmallTests: FingerCase {
         if !isPad { tap(inFront(buttons("Close")), "Close"); goes(app.scrollViews["contents-list"].firstMatch, "Contents") }
         let after = any("reader-trace").label
         say("ADDRESS \(n) \(ok ? "right" : "WRONG \(marked)") at \(Date().timeIntervalSince1970)")
-        for (w, t) in ok && n > 1 ? [] : [("early", early), ("late", late), ("after", after)] { for l in t.components(separatedBy: "\n") { say("T \(n) \(w) \(l.prefix(200))") } }
+        for (w, t) in ok && !after.contains("chapter set none") ? [] : [("early", early), ("late", late), ("after", after)] { for l in t.components(separatedBy: "\n") { say("T \(n) \(w) \(l.prefix(200))") } }
         let words = pageWordsInSight().prefix(3).map { $0.label.prefix(50) }
         say("ADDRESS \(n) the page shows \(words)")
     }
