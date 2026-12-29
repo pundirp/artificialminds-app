@@ -10,6 +10,8 @@ class FingerCase: XCTestCase {
     private(set) var app: XCUIApplication!
     /// The window's frame, asked for once after a launch or a turn: on a long article every question takes a while.
     var knownWindow: CGRect?
+    /// This test has made the iPad's window small itself (makeTheWindowSmall).
+    var madeSmall = false
     private let began = Date()
 
     var isPad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
@@ -89,6 +91,7 @@ class FingerCase: XCTestCase {
         if start != .comingBack, address == nil, !more.contains("-uiTestingWidgets") {
             XCTAssertTrue(comes(within: 60) { tab("Home").exists }, "the app did not come up with its Home tab", file: file, line: line)
             settledLook(window, most: 1.5)
+            keepTheWindowWhole("at the start", file: file, line: line)
             if state == "turned" { turn(.landscapeLeft, file: file, line: line) }
         }
     }

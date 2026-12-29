@@ -1213,11 +1213,11 @@ struct SiteWebView: UIViewRepresentable {
                     send(["type": "goto", "steps": [["kind": "heading", "id": jump.id]], "tint": true])
                 }
                 #if DEBUG
-                // UI tests only: WebKit's page process killed once, 2 s after the page is ready, as iOS does to an app
-                // in the background (review R-01).
+                // UI tests only: WebKit's page process killed once, 6 s after the page is ready, as iOS does to an app
+                // in the background (review R-01). At 2 s the page went while the test still looked whether it had come.
                 if TestSwitch.killWebOnce && !SiteWebView.killed, let web {
                     SiteWebView.killed = true
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak web] in
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 6) { [weak web] in
                         guard let web else { return }
                         self.parent.model.trace("killing the page process")
                         let sel = NSSelectorFromString("_killWebContentProcess")
