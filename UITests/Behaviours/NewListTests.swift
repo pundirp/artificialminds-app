@@ -30,7 +30,7 @@ final class NewListTests: FingerCase {
         }
     }
 
-    /// The newer list comes in while the reader is far down a list, or in an essay opened from there. No row in sight moves, whether the list now
+    /// The newer list comes in while the reader is far down a list, or in an essay opened from there. No row in sight moves but those under one that goes, whether the list now
     /// has more over it or less.
     func testANewListMovesNothingUnderTheReader() throws {
         let site = try MadeUpSite(port: madeUpSite("AM_SITE_PORT"))
@@ -62,7 +62,9 @@ final class NewListTests: FingerCase {
             if reads { leaveTheReader() }
             let after = inSight()
             say("\(place): \(before) and then \(after)")
-            for (what, y) in before where what != "latest-" + Essay.likelyStory.id && what != Essay.likelyStory.title {
+            // On an iPad and a folded Duo the card that goes is itself in sight on Home: the cards under it close up, and those over it stand.
+            let gone = name == "Home" ? before[Essay.likelyStory.title] ?? .infinity : .infinity
+            for (what, y) in before where what != "latest-" + Essay.likelyStory.id && y < gone {
                 XCTAssertEqual(after[what] ?? -1, y, accuracy: 2, "\(place): '\(what)' stands where it stood")
             }
             guard name == "Latest" else { continue }
