@@ -15,6 +15,8 @@ enum ToolWaits {
     /// loop has to be idle, as ever, and after it the screen has to stand still but for that cursor. Whatever else moves for 10 seconds
     /// gets the tool's whole wait. So a frozen app, whose own loop is busy, and an animation that a reader sees without end still hold
     /// the test until its three minutes are over. What goes by unseen: an endless motion as thin and as low as a cursor, inside a field.
+    /// After such a wait also what begins between two acts, and what moves over or in a web page: a page's own motions are none of the
+    /// app's, and a picture cannot tell the two apart. The look after the 15 seconds passes over nothing but the cursor.
     nonisolated(unsafe) private static var told: ((String) -> Void)?
     nonisolated(unsafe) private static var measured = false, inside = false, byPicture = false
 
@@ -22,6 +24,7 @@ enum ToolWaits {
         told = say
         inside = false
         byPicture = false
+        patience?.set(whole)                 // a test that ended inside a shorter wait left that one behind
         guard !measured, kept.isEmpty, let process: AnyClass = NSClassFromString("XCUIApplicationProcess") else { return }
         measured = true
         typealias One = @convention(c) (AnyObject, Selector, Bool) -> Void
@@ -56,11 +59,11 @@ enum ToolWaits {
         var took = 0.0
         if byPicture {
             own(false)
-            if before || standsStill(for: 0.2, within: 10) { return }
+            if before || standsStill(for: 0.2, within: 10, passingOverPages: true) { return }
         } else {
             took = seconds { if let patience { patience.at(most: 15) { own(animations) } } else { own(animations) } }
             guard took >= 14 else { return }
-            if says("eventLoopHasIdled") == true, says("animationsHaveFinished") == false, standsStill(for: 3, within: 7) {
+            if says("eventLoopHasIdled") == true, says("animationsHaveFinished") == false, standsStill(for: 3, within: 7, passingOverPages: false) {
                 byPicture = true
                 told?("the tool waited \(Int(took)) s for an animation, and nothing moves on the screen: from here on the picture tells")
                 return
@@ -82,21 +85,23 @@ enum ToolWaits {
     private struct Patience {
         let get: @convention(c) () -> Double, set: @convention(c) (Double) -> Void
         func at(most seconds: Double, _ act: () -> Void) {
-            let whole = get()
-            set(min(whole, seconds))
+            set(min(ToolWaits.whole, seconds))
             act()
-            set(whole)
+            set(ToolWaits.whole)
         }
     }
+    private static let whole = patience?.get() ?? 60
     private static let patience: Patience? = {
         let all = UnsafeMutableRawPointer(bitPattern: -2)         // RTLD_DEFAULT
-        guard let get = dlsym(all, "_XCTApplicationStateTimeout"), let set = dlsym(all, "_XCTSetApplicationStateTimeout") else { return nil }
+        guard let get = dlsym(all, "_XCTApplicationStateTimeout"), let set = dlsym(all, "_XCTSetApplicationStateTimeout") else {
+            print("FINGER the tool's 60 second wait could not be made shorter: this Xcode has other names for it")
+            return nil
+        }
         return Patience(get: unsafeBitCast(get, to: (@convention(c) () -> Double).self), set: unsafeBitCast(set, to: (@convention(c) (Double) -> Void).self))
     }()
 
-    /// Whether the screen comes to stand still for so many seconds, but for the cursor of a text field. The motions of a web page are
-    /// none of the app's, and the tool never waits for them.
-    private static func standsStill(for seconds: Double, within most: Double) -> Bool {
+    /// Whether the screen comes to stand still for so many seconds, but for the cursor of a text field and, when asked, a web page.
+    private static func standsStill(for seconds: Double, within most: Double, passingOverPages: Bool) -> Bool {
         func shot() -> (picture: CGImage, data: CFData, size: CGSize)? {
             let image = XCUIScreen.main.screenshot().image
             guard let cg = image.cgImage, cg.bitsPerPixel == 32, let data = cg.dataProvider?.data else { return nil }
@@ -110,7 +115,7 @@ enum ToolWaits {
             while still, Date() < until {
                 usleep(100_000)
                 guard let b = shot(), CFDataGetLength(a.data) == CFDataGetLength(b.data), a.picture.bytesPerRow == b.picture.bytesPerRow else { return false }
-                if let change = changed(a.data, b.data, a.picture, a.size) { still = isACursor(change) || isAPages(change) }
+                if let change = changed(a.data, b.data, a.picture, a.size) { still = isACursor(change) || (passingOverPages && isOverAPage(change)) }
             }
             if still { return true }
         } while Date() < end
@@ -147,8 +152,8 @@ enum ToolWaits {
         return [app.textFields, app.searchFields, app.textViews].contains { $0.allElementsBoundByIndex.contains { $0.frame.insetBy(dx: -2, dy: -2).contains(change) } }
     }
 
-    /// Inside a web page that no sheet covers.
-    private static func isAPages(_ change: CGRect) -> Bool {
+    /// Inside the frame of a web page that no sheet covers. What the app draws over the page lies there too.
+    private static func isOverAPage(_ change: CGRect) -> Bool {
         XCUIApplication().webViews.allElementsBoundByIndex.contains { $0.frame.contains(change) && $0.isHittable }
     }
 
