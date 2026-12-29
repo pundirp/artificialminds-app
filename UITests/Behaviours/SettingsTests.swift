@@ -222,7 +222,8 @@ final class SettingsTests: FingerCase {
     private func isPageUp(_ name: String) -> Bool { isInReach(app.readerLogo) && !app.webViews.buttons["Begin"].firstMatch.exists }
 
     /// A finger that scrolls Settings sets nothing and opens nothing, wherever it goes down and however long it rests: on the slider, on the
-    /// switch or on a row. The list goes under a clean title, Close stays in its place, and at the largest text the list has most of the screen.
+    /// switch or on a row. Nor does one that slides sideways over the switch's words or over a row. The list goes under a
+    /// clean title, Close stays in its place, and at the largest text the list has most of the screen.
     func testAFingerThatScrollsSettingsSetsNothing() {
         launch()
         let list = openSettings(), slider = sizeSlider, about = buttons("About Artificial Minds").firstMatch, keep = any("keep-gallery")
@@ -238,6 +239,16 @@ final class SettingsTests: FingerCase {
             XCTAssertTrue(title.exists && done.frame == stood, "Close and the title stay where they are")
             XCTAssertEqual(slider.name, "Standard 100%", "a finger that scrolled over the sizes chose none")
             XCTAssertEqual((keep.value as? String)?.hasPrefix("Off"), true, "a finger that scrolled over the switch left it off")
+        }
+
+        // Where nothing scrolls, the finger leaves the row above and lifts off it. Here it stays on its row, sideways, on every device.
+        for (start, what) in [(keep, "the switch's row"), (about, "About")] {
+            let f = bring(start, what, in: list)
+            move(from: CGPoint(x: f.midX, y: f.midY), to: CGPoint(x: f.midX - 100, y: f.midY), rest: 0.3, speed: 300)
+            atRest(start)
+            XCTAssertEqual((keep.value as? String)?.hasPrefix("Off"), true, "a finger that slid and scrolled over the switch left it off")
+            XCTAssertFalse(app.readerLogo.exists, "a finger that slid over \(what) opened a page")
+            XCTAssertTrue(title.exists, "a finger that slid over \(what) opened a page, and Settings went away")
         }
 
         // On an iPad Pro 13-inch held upright all of Settings fits, at the largest text too (gate run 52082855043), so nothing can pass under its title.

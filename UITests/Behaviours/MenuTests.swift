@@ -268,18 +268,14 @@ final class MenuTests: FingerCase {
         goTo("Gallery")
         settledLook(readable)
         let start = app.staticTexts["Still Point Gallery"].firstMatch, stood = start.frame.minY
-        openTheMenuOverAGlidingList()
-        tap(app.buttons["menu-top"].firstMatch, "Top of page in the Menu")
-        ToolWaits.on()
+        tapInTheMenuOverAGlidingList("menu-top", "Top of page in the Menu")
         until("the Gallery is at its start again") { start.exists && abs(start.frame.minY - stood) < 2 }
 
         let line = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'About Still Point' AND identifier != 'menu-still-point'")).firstMatch
         let story = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'Ninety-Nine Works'")).firstMatch
         XCTAssertFalse(story.exists, "the introduction is closed at first")
         for state in ["closed", "open"] {
-            openTheMenuOverAGlidingList()
-            tap(app.buttons["menu-still-point"].firstMatch, "About Still Point in the Menu, with the introduction \(state)")
-            ToolWaits.on()
+            tapInTheMenuOverAGlidingList("menu-still-point", "About Still Point in the Menu, with the introduction \(state)")
             goes(app.buttons["tile-1"].firstMatch, "the Menu, after About Still Point")
             until("the introduction, which was \(state), is open in sight") { isInReach(story) }
             settledLook(readable)
@@ -291,11 +287,18 @@ final class MenuTests: FingerCase {
         }
     }
 
-    /// Far down a list that still glides as the Menu comes up. The tool would wait until it has come to rest, which a reader does not.
-    private func openTheMenuOverAGlidingList() {
+    /// A row of the Menu, tapped far down a list that still glides. The tool would wait until the list has come to rest, which a reader
+    /// does not, so the place of the Menu's button is read before the flicks.
+    private func tapInTheMenuOverAGlidingList(_ row: String, _ what: String) {
+        let button = inFront(buttons("Menu")).frame
         ToolWaits.off()
-        for _ in 0..<3 { flick() }
-        openMenu()
+        for _ in 0..<3 { drag(-0.55 * readable.height, in: readable, rest: 0.02, speed: 4000, hold: 0) }
+        tapWhere(button)
+        let first = app.buttons["tile-1"].firstMatch      // a sheet that is still rising takes no tap
+        appears(first, "the Menu's articles")
+        atRest(first)
+        tap(app.buttons[row].firstMatch, what)
+        ToolWaits.on()
     }
 
     /// At the largest text four articles are shown, and the rows and the cards hold their words whole.

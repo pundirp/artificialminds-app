@@ -96,8 +96,9 @@ A new test needs nothing here: it has its places in the tree, and counts as 70 s
 `Tests/full/servers.py` serves the made-up sites that a few tests need, on the Mac itself.
 When a test stands still for 25 seconds, `Tests/gate/stalls.py` keeps its last steps, the main threads of the app and of the test tool,
 and two pictures: the folder `stalls-...` in the job's files. An app frozen in its own code shows there. The tool alone can also wait
-for an animation that it never sees end, now and then as the keyboard goes: one minute, a line in the summary, and the test goes on
-if nothing moves on the screen.
+for an animation that it never sees end, now and then as the keyboard comes or goes: after 15 seconds and a line in the summary the test
+goes on, if nothing moves on the screen but a text field's cursor. From then on it waits by the picture, and
+an endless motion over or in a web page goes by unseen until the test's end (`UITests/Finger/ToolWaits.swift`).
 
 ## Into main
 
