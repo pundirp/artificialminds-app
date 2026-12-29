@@ -22,7 +22,7 @@ if cat .gate/tests-*."$slot".txt | grep -q testUpdate; then
     old="$PWD/.gate/old"; bin="$(sh tools/install-xcodegen.sh)"; rm -rf "$old"; mkdir -p "$old"
     git -C "$old" init -q . && git -C "$old" fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git d01942d08087e6e37166c8b44878edfc470cce50
     git -C "$old" checkout -q FETCH_HEAD && cd "$old" && "$bin/xcodegen" generate --spec project.yml &&
-    xcodebuild build -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -configuration Debug -destination "id=$id" -derivedDataPath "$old/dd" -enableCodeCoverage NO COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO
+    xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$id" -derivedDataPath "$old/dd" -enableCodeCoverage NO COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO
   ) > .gate/old.log 2>&1
   echo "GATE the old app: $(ls -d .gate/old/dd/Build/Products/*/*.app | wc -l) app(s) made"
   app="$(ls -d .gate/old/dd/Build/Products/Debug-iphonesimulator/*.app | grep -v -i test | head -1)"; [ -d "$app" ] || app=""
