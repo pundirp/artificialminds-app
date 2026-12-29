@@ -56,7 +56,7 @@ Piece (every field the app reads today):
 | `partOf` | the id of the piece this one belongs under (an experiment: its essay; 2b: `"2a"`; 6b: `"6a"`) |
 | `label` | the short name in a list of parts (`"Experiment 1"`) |
 | `experiments` | on an essay: its experiments' ids, in order |
-| `chapters`, `appendix` | `{num, title, id}` per Contents entry; `id` must be an `id` on the page (`tools/check-pages.py` reports any that is not) |
+| `chapters`, `appendix` | `{num, title, id}` per Contents entry, with the number that the page's own Contents prints, and `sections` where that Contents lists numbered sections under a chapter (1.1, 1.2 and so on); `id` must be an `id` on the page (`tools/check-pages.py` reports any that is not) |
 | `was` | earlier addresses of the page |
 | `hash`, `bytes` | of the page as published (section 4) |
 | `gallery` | on the gallery piece only: `{url, title, hash, bytes}` for `stillpoint/collection.html` |

@@ -154,6 +154,11 @@ public struct Chapter: Sendable, Equatable, Hashable {
     public var num: String?
     public var title: String
     public var id: String
+    /// Its numbered sections, as the page's own Contents has them under it (`sections`: "1.1", "1.2"). None in an index that does not say.
+    public var sections: [Chapter] = []
+
+    /// It and its sections, in the page's order.
+    public var withSections: [Chapter] { [self] + sections }
 }
 
 /// A file the page loads, with its hash and size (from the website's request log). Not in the

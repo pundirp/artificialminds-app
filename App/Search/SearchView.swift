@@ -28,16 +28,26 @@ struct SearchView: View {
     }
 }
 
-/// A menu over the reader shares the results UI but has its own query. Only the
-/// original Search sheet hosts covers, even when that sheet is under this reader.
+/// The field and what it finds, the same in Search and in the Menu, which has a query of its own. The original Search sheet
+/// alone hosts covers, also when that sheet is under the reader.
 struct SearchContent: View {
     @Environment(AppModel.self) private var model
     @Binding var query: String
     @Binding var submitted: Bool
+    /// The Menu's: a result closes the Menu and opens from there.
     var readerDestination: ((_ url: URL, _ galleryLine: String?, _ passage: Bool) -> Void)? = nil
+    /// What the Menu has under its field while the field is empty. Search has the whole site map there. The field is one and the same
+    /// before and after the first letter, so the keyboard stays up and no letter is lost.
+    var rest: AnyView? = nil
+    var label = SearchWords.label
+    var fieldID = "search-field"
+    /// The field has the keyboard as the sheet comes up.
+    var ready = true
     @Environment(\.dismiss) private var dismiss
     @State private var results: SearchResults = .empty
     @State private var resultsPosition = ScrollPosition()
+    /// The row to bring into sight once the list has been drawn (backToItsPlace).
+    @State private var backAt: String?
     /// A finger that scrolls the list opens nothing in it.
     @State private var drag = DragGuard()
     @State private var expanded = Set<String>()
@@ -55,7 +65,7 @@ struct SearchContent: View {
                 // of a result shows above the field (blind A21).
                 VStack(alignment: .leading, spacing: 0) {
                     SheetHeader(close: Words.close) { dismiss() } lead: {
-                        SearchField(text: $query, focused: $fieldFocused, plays: glances, label: SearchWords.label, id: "search-field",
+                        SearchField(text: $query, focused: $fieldFocused, plays: glances, label: label, id: fieldID,
                                     onSubmit: searchKey, onEscape: { dismiss() })
                     }
                     let note = SearchWords.note(status), count = SearchWords.count(status)
@@ -75,17 +85,28 @@ struct SearchContent: View {
                 .dynamicTypeSize(...SearchField.cap)
                 .background(Theme.paper)
                 .zIndex(1)
-                ScrollView {
-                    // The site map's order and the search engine's matches (AMCore OutlineLayout).
-                    LazyVStack(alignment: .leading, spacing: 0) {
-                        ForEach(items) { row($0) }
+                if let rest, query.allSatisfy(\.isWhitespace) {
+                    rest
+                } else {
+                    ScrollViewReader { proxy in
+                        ScrollView {
+                            // The site map's order and the search engine's matches (AMCore OutlineLayout).
+                            LazyVStack(alignment: .leading, spacing: 0) {
+                                ForEach(items) { row($0) }
+                            }
+                            .padding(.top, SheetGrid.first)
+                            .padding(.bottom, SheetGrid.foot)
+                            .watchesDrags(drag)
+                        }
+                        .scrollPosition($resultsPosition)
+                        .scrollDismissesKeyboard(.interactively)
+                        .onChange(of: backAt) { _, row in
+                            guard let row else { return }
+                            backAt = nil
+                            proxy.scrollTo(row, anchor: .center)
+                        }
                     }
-                    .padding(.top, SheetGrid.first)
-                    .padding(.bottom, SheetGrid.foot)
-                    .watchesDrags(drag)
                 }
-                .scrollPosition($resultsPosition)
-                .scrollDismissesKeyboard(.interactively)
             }
             .onSheetGrid()
             .background(Theme.paper)
@@ -117,14 +138,17 @@ struct SearchContent: View {
                     if results == .empty {
                         results = model.search?.searchForReader(q, pass: .searchKey) ?? .empty
                     }
+                    backToItsPlace()
                     _ = lens.looks(after: results.status)
                     return
                 }
                 results = model.search?.searchForReader(q, pass: .typing) ?? .empty
+                backToItsPlace()
                 if results.status == .tooShort { _ = lens.looks(after: .tooShort) }      // cleared: it starts anew
                 try? await Task.sleep(for: .milliseconds(400))
                 guard !Task.isCancelled, !submitted else { return }
                 results = model.search?.searchForReader(q, pass: .paused) ?? .empty
+                backToItsPlace()
                 if lens.looks(after: results.status) { glances += 1 }
             }
             // VoiceOver says what was found a second and a half after the last letter, or after Search, so a slow
@@ -138,7 +162,7 @@ struct SearchContent: View {
             .task {
                 try? await Task.sleep(for: .milliseconds(350))
                 // Back from a result, the query is there and the list is what the reader came back to: no keyboard over it.
-                if query.isEmpty { fieldFocused = true }
+                if ready, query.isEmpty { fieldFocused = true }
             }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(item: $homeLine) { homeIntroduction($0) }
@@ -174,7 +198,18 @@ struct SearchContent: View {
 
     private static let names: [OutlineItem.Kind: String] = [.article: "search-group", .section: "search-section", .sentence: "search-row", .more: "search-more"]
 
+    /// Back at the row that was opened in the Menu, once the list has it.
+    private func backToItsPlace() {
+        guard readerDestination == nil, let place = model.searchPlace else { return }
+        guard place.words == query else { model.searchPlace = nil; return }
+        expanded = place.expanded
+        guard items.contains(where: { $0.id == place.row }) else { return }      // the fuller pass may bring it
+        model.searchPlace = nil
+        backAt = place.row
+    }
+
     private func choose(_ item: OutlineItem) {
+        if readerDestination != nil, item.kind != .more { model.searchPlace = .init(words: query, row: item.id, expanded: expanded) }
         if item.kind == .more { expanded.insert(item.articleID) }
         else if let page = item.page, let line = item.line { openPage(page, line: line) }
         else { open(item) }
@@ -191,6 +226,10 @@ struct SearchContent: View {
     /// showed the keyboard rising over the results (step 7, S7-firstrun-01).
     private func putKeyboardAway() {
         guard !TestSwitch.old("S701") else { return }
+        Self.keyboardGoes()
+    }
+
+    static func keyboardGoes() {
         UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
     }
 
@@ -247,20 +286,13 @@ struct SearchContent: View {
         fieldFocused = false
         putKeyboardAway()
         // The gallery opens its introduction for a line of it.
-        let story = item.isStory ? Self.storyLine : nil
+        let story = item.isStory ? GalleryView.storyLine : nil
         if let readerDestination { readerDestination(url, story, story != nil); return }
         model.readerReturn = .search
         if TestSwitch.old("F1") { dismiss() }
         if let story { model.openResult(url, galleryLine: story) } else { model.open(url) }
         if model.showSearch && !model.coverIsOverSearch { dismiss() }
     }
-
-    /// The first line of the gallery's introduction.
-    private static let storyLine: String? = {
-        guard let file = Bundle.main.url(forResource: "stillpoint-intro", withExtension: "json", subdirectory: "Starter"),
-              let data = try? Data(contentsOf: file) else { return nil }
-        return try? JSONDecoder().decode(JSONValue.self, from: data)["kicker"]?.string
-    }()
 
     private func openPage(_ page: SearchPage, line: SearchLine) {
         if showIntroduction(page, line: line.text) { return }

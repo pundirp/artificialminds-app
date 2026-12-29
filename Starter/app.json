@@ -267,29 +267,119 @@
    "bytes": 582967,
    "chapters": [
     {
-     "num": "",
+     "num": "1",
      "title": "Legal person",
-     "id": "sec1"
+     "id": "sec1",
+     "sections": [
+      {
+       "num": "1.1",
+       "title": "What a legal person is",
+       "id": "ch1"
+      },
+      {
+       "num": "1.2",
+       "title": "New Zealand made a river a legal person",
+       "id": "ch2"
+      }
+     ]
     },
     {
-     "num": "",
+     "num": "2",
      "title": "In the United States",
-     "id": "sec2"
+     "id": "sec2",
+     "sections": [
+      {
+       "num": "2.1",
+       "title": "State-by-state overview",
+       "id": "ch3"
+      },
+      {
+       "num": "2.2",
+       "title": "Four states say no to AI personhood",
+       "id": "ch4"
+      },
+      {
+       "num": "2.3",
+       "title": "Nonsentient, by law",
+       "id": "ch5"
+      },
+      {
+       "num": "2.4",
+       "title": "What a chatbot may call itself",
+       "id": "ch6"
+      },
+      {
+       "num": "2.5",
+       "title": "Can an AI be an inventor?",
+       "id": "ch6b"
+      }
+     ]
     },
     {
-     "num": "",
+     "num": "3",
      "title": "Outside the United States",
-     "id": "sec3"
+     "id": "sec3",
+     "sections": [
+      {
+       "num": "3.1",
+       "title": "Europe’s brush with robot personhood",
+       "id": "ch7"
+      },
+      {
+       "num": "3.2",
+       "title": "AI inventors outside the United States",
+       "id": "ch8"
+      },
+      {
+       "num": "3.3",
+       "title": "Argentina’s sociedad automatizada",
+       "id": "ch9"
+      },
+      {
+       "num": "3.4",
+       "title": "Mandating “I am an AI”",
+       "id": "ch10"
+      }
+     ]
     },
     {
-     "num": "",
+     "num": "4",
      "title": "The arguments",
-     "id": "sec4"
+     "id": "sec4",
+     "sections": [
+      {
+       "num": "4.1",
+       "title": "Who pays when an AI messes up",
+       "id": "ch11"
+      },
+      {
+       "num": "4.2",
+       "title": "Ban now, or wait",
+       "id": "ch12"
+      },
+      {
+       "num": "4.3",
+       "title": "Nonsentient, for how long?",
+       "id": "ch13"
+      }
+     ]
     },
     {
-     "num": "",
+     "num": "5",
      "title": "What comes next",
-     "id": "sec5"
+     "id": "sec5",
+     "sections": [
+      {
+       "num": "5.1",
+       "title": "State bills for 2027",
+       "id": "ch14"
+      },
+      {
+       "num": "5.2",
+       "title": "Artificial Minds and Congress",
+       "id": "ch15"
+      }
+     ]
     },
     {
      "num": "",
@@ -416,17 +506,73 @@
     {
      "num": "1",
      "title": "AI detectors",
-     "id": "clues"
+     "id": "clues",
+     "sections": [
+      {
+       "num": "1.1",
+       "title": "An AI trained to mimic another AI",
+       "id": "mimic"
+      },
+      {
+       "num": "1.2",
+       "title": "An AI trained to catch another AI",
+       "id": "catch"
+      },
+      {
+       "num": "1.3",
+       "title": "What an AI detector cannot do",
+       "id": "detector-limits"
+      }
+     ]
     },
     {
      "num": "2",
      "title": "Watermarks",
-     "id": "watermark"
+     "id": "watermark",
+     "sections": [
+      {
+       "num": "2.1",
+       "title": "How the watermark is planted",
+       "id": "planted"
+      },
+      {
+       "num": "2.2",
+       "title": "How a checker finds watermarks",
+       "id": "checker"
+      },
+      {
+       "num": "2.3",
+       "title": "Two real designs",
+       "id": "designs"
+      },
+      {
+       "num": "2.4",
+       "title": "Who watermarks text today",
+       "id": "who-watermarks"
+      },
+      {
+       "num": "2.5",
+       "title": "What a watermark cannot do",
+       "id": "watermark-limits"
+      }
+     ]
     },
     {
      "num": "3",
      "title": "Editing history",
-     "id": "record"
+     "id": "record",
+     "sections": [
+      {
+       "num": "3.1",
+       "title": "What an editing history looks like",
+       "id": "history-looks"
+      },
+      {
+       "num": "3.2",
+       "title": "What an editing history cannot do",
+       "id": "history-limits"
+      }
+     ]
     },
     {
      "num": "",
@@ -634,17 +780,63 @@
     {
      "num": "1",
      "title": "The big picture",
-     "id": "big-picture"
+     "id": "big-picture",
+     "sections": [
+      {
+       "num": "1.1",
+       "title": "The model predicts the next word",
+       "id": "job"
+      },
+      {
+       "num": "1.2",
+       "title": "Words become tokens, and tokens become numbers",
+       "id": "vectors"
+      },
+      {
+       "num": "1.3",
+       "title": "The numbers pass through twelve layers",
+       "id": "stack"
+      }
+     ]
     },
     {
      "num": "2",
      "title": "Inside each layer",
-     "id": "inside-one-layer"
+     "id": "inside-one-layer",
+     "sections": [
+      {
+       "num": "2.1",
+       "title": "Every layer has two steps",
+       "id": "layer"
+      },
+      {
+       "num": "2.2",
+       "title": "Step one: attention looks back at earlier words",
+       "id": "attention"
+      },
+      {
+       "num": "2.3",
+       "title": "Step two: feed-forward checks each word against learned patterns",
+       "id": "feedforward"
+      }
+     ]
     },
     {
      "num": "3",
      "title": "Putting it together",
-     "id": "putting-it-together"
+     "id": "putting-it-together",
+     "sections": [
+      {
+       "num": "3.1",
+       "title": "How “Golden” changes what comes after “Gate”",
+       "id": "bank"
+      },
+      {
+       "num": "3.2",
+       "title": "Picking the next word",
+       "id": "output"
+      }
+     ]
     },
     {
      "num": "",
@@ -968,24 +1160,77 @@
    "bytes": 464363,
    "chapters": [
     {
-     "num": "",
+     "num": "1",
      "title": "LoRA and other ways to change an AI model",
-     "id": "s1"
+     "id": "s1",
+     "sections": [
+      {
+       "num": "1.1",
+       "title": "Three ways to change an AI model’s answers",
+       "id": "s1-1"
+      },
+      {
+       "num": "1.2",
+       "title": "Full fine-tuning and LoRA",
+       "id": "s1-2"
+      }
+     ]
     },
     {
-     "num": "",
+     "num": "2",
      "title": "How LoRA works",
-     "id": "s2"
+     "id": "s2",
+     "sections": [
+      {
+       "num": "2.1",
+       "title": "The two strips beside each table",
+       "id": "s2-1"
+      },
+      {
+       "num": "2.2",
+       "title": "Changing adapters on one AI model",
+       "id": "s2-2"
+      }
+     ]
     },
     {
-     "num": "",
+     "num": "3",
      "title": "Three adapters trained for this article",
-     "id": "s3"
+     "id": "s3",
+     "sections": [
+      {
+       "num": "3.1",
+       "title": "The three dictionaries",
+       "id": "s3-1"
+      },
+      {
+       "num": "3.2",
+       "title": "A prompt compared with an adapter",
+       "id": "s3-2"
+      },
+      {
+       "num": "3.3",
+       "title": "Five words with no adapter and with each adapter",
+       "id": "s3-3"
+      }
+     ]
     },
     {
-     "num": "",
+     "num": "4",
      "title": "Using LoRA",
-     "id": "s4"
+     "id": "s4",
+     "sections": [
+      {
+       "num": "4.1",
+       "title": "Jobs that suit an adapter",
+       "id": "s4-1"
+      },
+      {
+       "num": "4.2",
+       "title": "Three things to know before using an adapter",
+       "id": "s4-2"
+      }
+     ]
     },
     {
      "num": "",

@@ -65,7 +65,7 @@ final class MenuTests: FingerCase {
 
     /// The Menu's rows over the articles, from the top down.
     private func actions() -> [Seen] {
-        let ids = ["menu-top", "menu-contents", "menu-map", "menu-about", "menu-settings"]
+        let ids = ["menu-top", "menu-contents", "menu-map", "menu-about", "menu-still-point", "menu-settings"]
         return everything().filter { $0.type == .button && ids.contains($0.id) }.sorted { $0.frame.minY < $1.frame.minY }
     }
 
@@ -78,6 +78,7 @@ final class MenuTests: FingerCase {
     /// The rows, one under the other from the search field down, then the heading and the articles, and no other word.
     private func checkActions(_ names: [String], over page: String, file: StaticString = #filePath, line: UInt = #line) {
         let list = openMenu(file: file, line: line), rows = actions(), first = articles()
+        settledLook(list)                    // the hair lines are read off the picture, and the sheet still comes up in it
         say("over \(page): \(rows.map { "\($0.label) \($0.frame)" }), list \(list)")
         XCTAssertEqual(rows.map(\.label), names, "the rows over \(page)", file: file, line: line)
         guard let top = rows.first, let foot = rows.last, let card = first.first else { return XCTFail("no rows", file: file, line: line) }
@@ -99,7 +100,8 @@ final class MenuTests: FingerCase {
     }
 
     /// What can be done stands over the articles: Top of page over an article or the Gallery more than one screen down and nowhere else, Contents
-    /// where the page has contents, and always the site map, About and Settings but over themselves. No line stands over the first row.
+    /// where the page has contents, About Still Point over the Gallery alone, and always the site map, About and Settings but over themselves.
+    /// No line stands over the first row.
     func testTheRowsAreThoseOfThePageUnderTheMenu() {
         launch()
         let always = ["Full site map", "About Artificial Minds", "Settings"]
@@ -128,10 +130,20 @@ final class MenuTests: FingerCase {
         closeMenu()
         goTo("Gallery")
         settledLook(readable)
-        checkActions(always, over: "the Gallery's start")
+        let there = ["Full site map", "About Artificial Minds", "About Still Point", "Settings"]
+        checkActions(there, over: "the Gallery's start")
         closeMenu()
         readPastOneScreen()
-        checkActions(["Top of page"] + always, over: "the Gallery far down")
+        checkActions(["Top of page"] + there, over: "the Gallery far down")
+        // A page over the Gallery is not the Gallery.
+        openFromTheOpenMenu("menu-about", "About Artificial Minds")
+        checkActions(["Full site map", "Settings"], over: "About over the Gallery")
+    }
+
+    private func openFromTheOpenMenu(_ id: String, _ name: String) {
+        tap(app.buttons[id].firstMatch, "\(name) in the Menu")
+        articleShown("\(name), by its row in the Menu")
+        sleep(1)
     }
 
     /// The hair line that a row has over it when another stands above: the share of its place that is not paper.
@@ -219,7 +231,8 @@ final class MenuTests: FingerCase {
     }
 
     /// Top of page takes a page that was read to its start and closes the Menu. Contents closes it and opens the contents,
-    /// and never closes an iPad's column that stands open. The Gallery goes to its start as an article does.
+    /// and never closes an iPad's column that stands open. The Gallery goes to its start as an article does. About Still Point opens the
+    /// Gallery's introduction at the top of the screen from far down, closed or open.
     func testTopOfPageAndContentsDoTheirWork() {
         launch()
         openEssay(.law)
@@ -255,10 +268,34 @@ final class MenuTests: FingerCase {
         goTo("Gallery")
         settledLook(readable)
         let start = app.staticTexts["Still Point Gallery"].firstMatch, stood = start.frame.minY
-        readPastOneScreen()
-        openMenu()
+        openTheMenuOverAGlidingList()
         tap(app.buttons["menu-top"].firstMatch, "Top of page in the Menu")
+        ToolWaits.on()
         until("the Gallery is at its start again") { start.exists && abs(start.frame.minY - stood) < 2 }
+
+        let line = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'About Still Point' AND identifier != 'menu-still-point'")).firstMatch
+        let story = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'Ninety-Nine Works'")).firstMatch
+        XCTAssertFalse(story.exists, "the introduction is closed at first")
+        for state in ["closed", "open"] {
+            openTheMenuOverAGlidingList()
+            tap(app.buttons["menu-still-point"].firstMatch, "About Still Point in the Menu, with the introduction \(state)")
+            ToolWaits.on()
+            goes(app.buttons["tile-1"].firstMatch, "the Menu, after About Still Point")
+            until("the introduction, which was \(state), is open in sight") { isInReach(story) }
+            settledLook(readable)
+            let at = line.frame, top = readable.minY
+            say("the introduction, \(state) before: its line at \(at), its first words at \(story.frame), the list from \(top)")
+            XCTAssertTrue(at.minY >= top - 2 && at.minY < top + 60, "its line stands at the top, at \(at)")
+            XCTAssertGreaterThan(story.frame.minY, at.midY, "its words begin under that line")
+            XCTAssertLessThan(story.frame.minY, top + 140, "and right under it")
+        }
+    }
+
+    /// Far down a list that still glides as the Menu comes up. The tool would wait until it has come to rest, which a reader does not.
+    private func openTheMenuOverAGlidingList() {
+        ToolWaits.off()
+        for _ in 0..<3 { flick() }
+        openMenu()
     }
 
     /// At the largest text four articles are shown, and the rows and the cards hold their words whole.
@@ -294,44 +331,84 @@ final class MenuTests: FingerCase {
         XCTAssertEqual(articles().count, 12, "all twelve after Load more")
     }
 
-    /// While the reader types, the list holds what the words find and none of the rows, the heading, the cards or a name without the
-    /// words. An empty field brings them back.
-    func testTypingInTheMenuFindsArticlesAndChapters() {
+    /// The Menu's field finds what Search finds, at each letter and with the keyboard up: a word of a sentence too, as "therm", which no title and no
+    /// chapter has. Over a tab and over an article. No row of the Menu's own is left then, and an empty field brings them back. A result over an
+    /// article comes back to that article, and one over a tab to the results. A word that nobody wrote is said to be one.
+    func testTypingInTheMenuFindsWhatSearchFinds() {
         launch()
-        openMenu()
-        let field = app.textFields.firstMatch
-        typeWords("fold", into: field, "the Menu's search field")
-        appears(app.buttons["Predict how a protein folds"].firstMatch, "a chapter that has the word")
-        XCTAssertFalse(menuIsUp, "no cards while the reader types")
-        XCTAssertFalse(app.buttons["menu-settings"].exists || app.buttons["menu-more"].exists || app.staticTexts["Articles"].exists, "no rows while the reader types")
-        XCTAssertTrue(app.buttons["menu-map"].firstMatch.exists, "the site map is offered under the finds")
-        let finds = app.scrollViews.containing(.button, identifier: "menu-map").firstMatch
-        XCTAssertFalse(finds.buttons["Still Point Gallery"].exists, "a name without the word is not among the finds")
+        // The app has just started for the first time.
+        let first = search(for: "therm")
+        appears(found("search-row"), "a sentence that has 'therm', in Search")
+        XCTAssertEqual(first.value as? String, "therm", "no letter is lost")
+        sleep(1)
+        let count = resultCount.label, sentence = found("search-row").label
+        say("Search finds \(count) for 'therm', the first: \(sentence)")
+        closeSearch()
+
+        func finds(over place: String, line: UInt = #line) {
+            openMenu(line: line)
+            let field = app.textFields["menu-field"].firstMatch
+            typeWords("t", into: field, "the Menu's search field over \(place)", line: line)
+            appears(found("search-group"), "the site map, at the first letter", line: line)
+            XCTAssertTrue(app.keyboards.firstMatch.exists, "the keyboard stays as the list changes", line: line)
+            for ch in "herm" { tapKey(ch, line: line) }
+            until("the field holds 'therm' over \(place), it holds '\(field.value as? String ?? "")'", within: 4, line: line) { field.value as? String == "therm" }
+            until("the Menu over \(place) finds as much as Search, \(count)", line: line) { resultCount.exists && resultCount.label == count }
+            XCTAssertTrue(app.keyboards.firstMatch.exists, "the keyboard is still up", line: line)
+            XCTAssertEqual(found("search-row").label, sentence, "and the same sentence first", line: line)
+            XCTAssertFalse(menuIsUp || app.buttons["menu-settings"].exists || app.buttons["menu-more"].exists || app.staticTexts["Articles"].exists, "none of the Menu's own rows while the reader types", line: line)
+        }
+        finds(over: "Home")
+        let field = app.textFields["menu-field"].firstMatch
         until("the field is empty again", within: 20) {
             tap(app.keyboards.keys["delete"].firstMatch, "the delete key")
             return ["", field.placeholderValue].contains(field.value as? String ?? "")      // an empty field reads as its grey words
         }
         appears(app.buttons["tile-1"].firstMatch, "the cards, when the field is empty again")
+        XCTAssertTrue(app.keyboards.firstMatch.exists, "the keyboard is still up")
         XCTAssertEqual(actions().map(\.label), ["Full site map", "About Artificial Minds", "Settings"])
-
-        typeWords("fold", into: field, "the Menu's search field")
-        let map = app.buttons["menu-map"].firstMatch
-        bring(map, "Full site map, under the finds", in: app.scrollViews.containing(.button, identifier: "menu-map").firstMatch.frame.intersection(window))
-        tap(map, "Full site map, under the finds")
+        tap(app.buttons["menu-map"].firstMatch, "Full site map, with the keyboard up")
         appears(app.buttons["menu-articles"].firstMatch, "the whole site map")
-        XCTAssertTrue(["", field.placeholderValue].contains(field.value as? String ?? ""), "the site map clears the word: \(field.value as? String ?? "")")
         goes(app.keyboards.firstMatch, "the keyboard over the site map")
-
-        typeWords("about", into: field, "the Menu's search field")
-        appears(app.buttons["menu-about"].firstMatch, "About Artificial Minds, by its name")
-        tap(inFront(buttons("Clear")), "Clear in the Menu's field")
         typeWords("zebra", into: field, "the Menu's search field")
-        let full = app.buttons["menu-full-search"].firstMatch
-        appears(full, "the full search, where no name on the map has the word")
-        XCTAssertFalse(app.buttons["menu-about"].exists, "About has not the word either")
-        tap(full, "the full search")
-        appears(app.staticTexts[Self.nothingFound].firstMatch, "Search, which says that it found nothing either")
-        XCTAssertFalse(found("search-row").exists, "and shows no result")
+        appears(app.staticTexts[Self.nothingFound].firstMatch, "the line that nobody wrote this word")
+        XCTAssertFalse(found("search-row").exists, "there is no result")
+        tap(inFront(buttons("Clear")), "Clear in the Menu's field")
+        appears(app.buttons["menu-articles"].firstMatch, "what stood there before the word")
+        tap(inFront(buttons("Close")), "Close in the Menu")
+        goes(field, "the Menu, after Close")
+
+        // The first of the two is an experiment: over a tab Close leads back to the results, and to the tab under them.
+        goTo("Latest")
+        finds(over: "Latest")
+        let row = found("search-row")
+        bring(row, "a sentence of an experiment, over the keyboard", in: searchList)
+        tap(row, "a sentence of an experiment, with the keyboard up")
+        pageIsUp("the experiment of the sentence")
+        tap(inFront(buttons("Close")), "Close in the experiment")
+        until("the results are back") { isInReach(row) && resultCount.label == count }
+        XCTAssertFalse(app.keyboards.firstMatch.exists, "with no keyboard over them")
+        closeSearch()
+        XCTAssertTrue(tab("Latest").isSelected, "and Latest under them")
+
+        openEssay(.law)
+        closeTheColumn()
+        finds(over: "an article")
+        let other = found("search-row", "Thermodynamics")
+        bring(other, "a sentence of another article", in: searchList)
+        tap(other, "a sentence of another article")
+        goes(field, "the Menu, after a tap on a result")
+        until("another page stands over the article") { isInReach(app.readerLogo) && !isPage(.law) }
+        sleep(1)
+        goBack()
+        until("one step back is the article again") { isPage(.law) }
+    }
+
+    /// One key of the keyboard that is up.
+    private func tapKey(_ ch: Character, line: UInt = #line) {
+        let keys = app.keyboards.firstMatch.keys
+        guard let key = [String(ch), String(ch).uppercased()].map({ keys[$0] }).first(where: { $0.exists }) else { return XCTFail("no key for '\(ch)': the keyboard has gone", line: line) }
+        tapWhere(key.frame)
     }
 
     /// The site map in the Menu is Search's: the same names, numbers and edges. Its first row goes back to the articles, a chapter in it opens
@@ -366,7 +443,7 @@ final class MenuTests: FingerCase {
         let last = app.buttons["Privacy Policy"].firstMatch, chapter = app.buttons["The answer points back at humans"].firstMatch
         bring(chapter, "a chapter in the site map", in: list)
         bring(last, "the map's last row", in: list)
-        XCTAssertFalse(app.buttons["menu-full-search"].exists || app.buttons["menu-about"].exists, "nothing stands under the map")
+        XCTAssertFalse(app.buttons["menu-about"].exists, "nothing stands under the map")
         bring(chapter, "a chapter in the site map", in: list)
         tap(chapter, "a chapter in the site map")
         articleShown("the essay of the chapter")

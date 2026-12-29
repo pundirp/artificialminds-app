@@ -4,6 +4,7 @@
 //   open      a tap opens the part in place inside its frame, alone, and the row stays under the finger
 //   the bar   the website's slim bar hangs from the foot of the app's bar and follows it, clear of a small window's
 //             own buttons, and its X brings the row back
+//   Contents  each chapter and each numbered section lands with its top under the app's bar and is the one marked
 //   the ways  a row of Contents, a search result and a link in the essay open the part and land clear of the bars, and
 //             "Back to the essay" returns to the line; a number that opens a note leaves the page alone
 //   the place an open part changes neither the essay's place nor its share, and a turn keeps the line. A look into
@@ -16,7 +17,7 @@
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { launch, open, setText, site } from './lib/harness.mjs';
+import { contents, launch, open, setText, site } from './lib/harness.mjs';
 
 const SIZES = [{ name: 'iPhone SE', width: 375, height: 667, top: 64, bottom: 16, clock: 20, scale: 1 }, { name: 'iPad', width: 1024, height: 1290, top: 86, bottom: 36, clock: 42, scale: 1 }];
 const MARK = /<p[^>]* class="[^"]*am-last/;
@@ -78,7 +79,7 @@ async function ending(page, fault) {
   if (!is(rest, 1, 1) || !is(later, 1, 1)) fault(`at 1.9 seconds the square is not at rest: ${JSON.stringify(rest)}, and later ${JSON.stringify(later)}`);
 }
 
-async function essay(browser, s, target, size, fault) {
+async function essay(browser, s, target, size, fault, rows) {
   const o = await open(browser, s, target, size, 1), page = o.page, line = size.top + 16;
   const says = (ok, words) => { if (!ok) fault(words); }, near = (a, b, by) => Math.abs(a - b) <= by;
   const ids = (target.piece.appendix || []).filter((a) => a.title !== 'Appendix').map((a) => a.id);
@@ -129,6 +130,18 @@ async function essay(browser, s, target, size, fault) {
       await word.first().tap();
       await looked('a tap on the word Appendix in the essay');
     }
+  }
+
+  // Each row of Contents before the appendix, from the last to the first, so that none is reached by the one before it.
+  for (const c of contents(target.piece).reverse()) {
+    await send({ type: 'goto', steps: [{ kind: 'heading', id: c.id }], tint: true });
+    const at = await page.evaluate(async (id) => {
+      await T.rest();
+      const e = document.getElementById(id), h = e && (e.matches('h2, h3') ? e : e.querySelector('h2, h3')), p = T.place();
+      return { on: document.querySelectorAll(`[id="${CSS.escape(id)}"]`).length, top: e && Math.round(T.top(e)), words: h && Math.round(T.top(h)), clear: !!h && T.clear(h), mark: p && p.headingId, back: p && p.inBack };
+    }, c.id);
+    says(at.on === 1 && near(at.top, line, 3) && at.clear && at.words < size.height * .5 && at.mark === c.id && !at.back, `${c.num || ''} '${c.title}' of Contents lands ${JSON.stringify(at)}, the reading line is ${line}`);
+    rows.push(c.id);
   }
 
   for (let k = 0; k < n; k++) {
@@ -347,19 +360,20 @@ try {
   const jobs = pages.flatMap((p) => SIZES.map((size) => [p, size])), browser = await launch();
   if (!only.length && marked.length < 9) faults.push(`FAULT appendix: ${marked.length} essays have an end mark, and nine had one`);
   for (const p of marked) if (!pages.includes(p)) jobs.push([p, SIZES[0]]);
+  const rows = [];
   let parts = 0;
   await Promise.all(Array.from({ length: Math.max(2, Math.min(4, os.availableParallelism())) }, async () => {
     for (let job; (job = jobs.shift());) {
       const [p, size] = job, fault = (words) => faults.push(`FAULT appendix ${p.id}, ${size.width} wide: ${words}`);
       try {
-        if (pages.includes(p)) { const n = await essay(browser, s, p, size, fault); parts += n; }
+        if (pages.includes(p)) { const n = await essay(browser, s, p, size, fault, rows); parts += n; }
         else { const o = await open(browser, s, p, size, 1); await ending(o.page, fault); o.notes.forEach(fault); await o.close(); }
       } catch (e) { fault('it could not be tried: ' + String(e.message).split('\n')[0].slice(0, 300)); }
     }
   }));
   await browser.close();
   faults.forEach((f) => console.log(f));
-  console.log(`${faults.length ? 'FAIL' : 'PASS'} appendix: ${pages.length} essays, ${SIZES.length} windows, ${parts} parts opened, ${faults.length} fault(s), ${marked.length} end marks, ${Math.round((Date.now() - started) / 1000)} s`);
+  console.log(`${faults.length ? 'FAIL' : 'PASS'} appendix: ${pages.length} essays, ${SIZES.length} windows, ${parts} parts opened, ${rows.length} rows of Contents, ${faults.length} fault(s), ${marked.length} end marks, ${Math.round((Date.now() - started) / 1000)} s`);
   process.exitCode = faults.length ? 1 : 0;
 } catch (e) {
   // The check itself could not run. That is a failure, never a skip.

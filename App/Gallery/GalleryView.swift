@@ -35,6 +35,11 @@ struct GalleryView: View {
         Introduction.bundled?.passage(for: text) != nil
     }
 
+    /// The first line of the introduction, which stands for all of it.
+    static var storyLine: String? { Introduction.bundled?.kicker }
+    /// The line "About Still Point" and what it opens.
+    private static let story = "about-still-point"
+
     @Environment(AppModel.self) private var model
     @State private var introductionOpen = false
     @State private var restored = false
@@ -68,6 +73,7 @@ struct GalleryView: View {
         var move: Task<Void, Never>?
     }
     @State private var rest = Rest()
+    @State private var drag = DragGuard()
 
     /// Notes the place at this offset from the top, for this layout's rows, here and for the next launch.
     private func settle(at y: CGFloat, _ rows: [GalleryGrid.Row]) {
@@ -104,6 +110,14 @@ struct GalleryView: View {
                 }
             }
         }
+    }
+
+    /// Before the app itself goes somewhere in the gallery: the list may still glide under the Menu, and where it stood is no place any more.
+    private func stopTheGlide() {
+        drag.stopTheGlide()
+        rest.move?.cancel()
+        rest.place = nil
+        rest.scrolled = false
     }
 
     /// The moment Today's picture is reckoned for. Moved on at midnight, on a change of time zone or clock, and when
@@ -182,8 +196,11 @@ struct GalleryView: View {
                                 guard let target = Introduction.bundled?.passage(for: line) else { return }
                                 gridOrigin = nil
                                 restored = true
+                                stopTheGlide()
                                 model.gallerySearchLine = nil
-                                proxy.scrollTo(target, anchor: .top)
+                                guard target == .kicker else { return proxy.scrollTo(target, anchor: .top) }
+                                // All of it from its own line on, which also closes it.
+                                proxy.scrollTo(Self.story, anchor: .top)
                             }
                         } label: {
                             // Leading too when the largest sizes wrap it: a button centres its lines.
@@ -195,6 +212,7 @@ struct GalleryView: View {
                                 // the reader's size.
                                 .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                         }.font(Theme.serif(19)).padding(.top, 14)
+                        .id(Self.story)
                         .onChange(of: model.gallerySearchLine, initial: true) { _, line in
                             guard line != nil else { return }
                             guard Introduction.bundled?.passage(for: line) != nil else {
@@ -240,6 +258,7 @@ struct GalleryView: View {
                 }
                 .padding(.horizontal, side)
                 .coordinateSpace(.named("gallery"))
+                .watchesDrags(drag)
             }
             .onScrollGeometryChange(for: Bool.self, of: { $0.contentOffset.y + $0.contentInsets.top > $0.bounds.height }) { _, far in
                 model.galleryFarDown = far
@@ -322,8 +341,7 @@ struct GalleryView: View {
             .onChange(of: model.backToTop) { _, r in
                 guard r.tab == .gallery else { return }
                 gridOrigin = nil
-                rest.move?.cancel()
-                rest.place = nil
+                stopTheGlide()
                 LastPlace.save(nil, LastPlace.galleryPicture)
                 LastPlace.save(nil, LastPlace.galleryRow)
                 withAnimation(reduceMotion ? nil : .default) { proxy.scrollTo(BackToTop.anchor, anchor: .top) }
