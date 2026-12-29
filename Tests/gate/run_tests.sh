@@ -24,8 +24,9 @@ if cat .gate/tests-*."$slot".txt | grep -q testUpdate; then
     git -C "$old" checkout -q FETCH_HEAD && cd "$old" && "$bin/xcodegen" generate --spec project.yml &&
     xcodebuild build -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -configuration Debug -destination "id=$id" -derivedDataPath "$old/dd" -enableCodeCoverage NO COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO
   ) > .gate/old.log 2>&1
-  app="$(ls -d .gate/old/dd/Build/Products/Debug-iphonesimulator/*.app | grep -v -i test | head -1)"
-  [ -n "$app" ] && echo "GATE the old app is built" || { echo "GATE the old app is not built"; grep -E "error:" .gate/old.log | sort -u | head -5 | python3 Tests/gate/scrub.py; }
+  echo "GATE the old app: $(ls -d .gate/old/dd/Build/Products/*/*.app | wc -l) app(s) made"
+  app="$(ls -d .gate/old/dd/Build/Products/Debug-iphonesimulator/*.app | grep -v -i test | head -1)"; [ -d "$app" ] || app=""
+  [ -n "$app" ] && echo "GATE the old app is built" || { echo "GATE the old app is not built"; { grep -iE "error|fatal|not found" .gate/old.log | sort -u | head -6; echo ---; tail -4 .gate/old.log; ls .gate/old | head -20 | tr '\n' ' '; } | cut -c1-300 | python3 Tests/gate/scrub.py; }
   name="$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")"
   xcrun simctl install "$id" "$app" && echo "GATE the old app is on the simulator"
   n=0
