@@ -6,11 +6,11 @@
 
 | Part of job 1 | State |
 |---|---|
-| The first day | Partly done: right on three devices. The second widget, the widget taken off and put back, and the app installed again come next. |
+| The first day | Done: right in every case of the brief. |
 | 1. The four sizes | The sheets for five devices are read. The Home Screens in all positions come next. |
 | 2. Home Screens | Not yet. |
 | 3. A tap | Not yet. |
-| 4. Midnight | One midnight, a restart and two changes of time zone are right. Ten days come next. |
+| 4. Midnight | Done: one real midnight, ten short days with the app closed and no connection, a restart and two changes of time zone. All right. |
 | 5. Coming from build 65 | Not yet. |
 | 6. Where people add widgets | The name and the sentence are whole. The white preview below is being timed. |
 | 7. StandBy and VoiceOver | Not yet. |
@@ -37,6 +37,29 @@ On iPhone SE, iPhone 17 Pro Max and iPad mini the app was started before any wid
 | Back in the first time zone | "Sky in the Hollow" |
 
 [The same two widgets before and after midnight](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/first-midnight.jpg).
+
+## Ten days with the app closed and no connection
+
+A simulator cannot move its clock ten days on. So I made a scratch build in which a day of the widget and of the Gallery lasts 75 seconds, and nothing else is changed. On iPhone 17 Pro stood a small, a medium and a large widget, on iPad Pro 13 a large and an extra-large one. The app was closed before the first widget was added. The site's copy gave no answer the whole time, as in Airplane Mode. The app was opened again after the tenth day.
+
+Ten midnights passed on each device. I looked 9 seconds after each one. Every widget had the picture that the order gives for that day, 50 looks out of 50. None was empty and none was a day behind. The large sizes have three days in hand and the small ones seven, so both went past what they had been given at the start. When the app was opened after the ten days, its Gallery had the same picture as the widgets.
+
+[The ten days on iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/ten-days-iphone-17-pro.jpg), [the ten days on iPad Pro 13](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/ten-days-ipad-pro-13.jpg).
+
+## The first day, the other cases
+
+On iPhone SE, with the same short days:
+
+| What I did | What the widget and the Gallery showed |
+|---|---|
+| A small widget on day 1 | "Before It Falls" |
+| Day 2 | "Black Noon", the picture of the order |
+| A second widget, medium, on day 3 | "Nothing Caught Yet" on both and in the Gallery. The second one does not begin with "Before It Falls" |
+| Both taken off on day 4, a large one added on day 5 | "The Egret, Listening", the picture of the order |
+| The app deleted and installed again on day 6 | "Before It Falls" on the widgets and in the Gallery: a new first day |
+| Two days later | "Nearer Now" on both, and in the Gallery |
+
+After the app was deleted and at once installed again, the old large widget was still on the Home Screen, with "Before It Falls". The system keeps the place for a moment. That is right for a new first day.
 
 ## Found so far
 
