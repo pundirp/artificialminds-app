@@ -95,12 +95,14 @@ struct WidgetPreview: View {
         for (kind, sizes) in Self.sizes {
             for size in sizes {
                 for (id, of) in posters.pictures {
-                    let poster = of[kind], layout = WidgetData.layout(poster, design: posters.design[kind], size: size)
-                    guard let ink = Self.ink(PosterWords.picture(poster, layout)), let all = Self.ink(PosterWords.picture(poster, layout, spare: 16)) else { continue }
-                    looked += 1
-                    if ink.size != all.size { cut.append("\(id) \(kind.rawValue) \(size.width)") }
-                    let frame = PosterWords.frame(poster, layout), left = layout.label.x + frame.minX + ink.minX, top = layout.label.y + frame.minY + ink.minY
-                    if left < 0 || top < 0 || left + ink.width > layout.width || top + ink.height > layout.height { over.append("\(id) \(kind.rawValue) \(size.width)") }
+                    autoreleasepool {
+                        let poster = of[kind], layout = WidgetData.layout(poster, design: posters.design[kind], size: size)
+                        guard let ink = Self.ink(PosterWords.picture(poster, layout)), let all = Self.ink(PosterWords.picture(poster, layout, spare: 16)) else { return }
+                        looked += 1
+                        if ink.size != all.size { cut.append("\(id) \(kind.rawValue) \(size.width)") }
+                        let frame = PosterWords.frame(poster, layout), left = layout.label.x + frame.minX + ink.minX, top = layout.label.y + frame.minY + ink.minY
+                        if left < 0 || top < 0 || left + ink.width > layout.width || top + ink.height > layout.height { over.append("\(id) \(kind.rawValue) \(size.width)") }
+                    }
                 }
             }
         }
