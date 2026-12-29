@@ -238,7 +238,7 @@ final class LogoTap {
             let over = Self.over.map(ObjectIdentifier.init), home = model.tab == .home
             // A turn, or a window drawn to another size: the name glides to its new place, and its letters i, which the juggle draws anew at each
             // moment, would stand there before the others.
-            if ms != nil, Self.window?.bounds.size != size { return rest() }
+            _ = size
             guard ms != nil else {
                 // What stood over Home goes first. The reader went elsewhere, or it takes too long: then nothing plays.
                 if !home || (over != nil && over != covering) || told > 3000 { rest() }

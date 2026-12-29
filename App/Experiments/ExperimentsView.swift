@@ -97,7 +97,6 @@ struct ExperimentsView: View {
                         return
                     }
                     origin = ExperimentOrigin(card: saved.card, layout: nil)
-                    proxy.scrollTo(saved.card, anchor: .top)
                 }
                 .onScrollPhaseChange { _, phase in
                     if phase == .interacting || phase == .animating { origin = nil }

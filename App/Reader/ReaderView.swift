@@ -146,7 +146,7 @@ struct ReaderView: View {
     /// The article of this page as it was last listed. One that is taken off the website while it is open leaves the list, and the page
     /// that is on the device stays.
     @State private var listed: Piece?
-    var piece: Piece? { target.pieceID.flatMap { model.piece($0) } ?? listed }
+    var piece: Piece? { target.pieceID.flatMap { model.piece($0) } }
     /// It is in no list any more.
     private var takenOff: Bool { target.pieceID.map { model.index != nil && model.piece($0) == nil } ?? false }
     var pageURL: URL? { piece?.url ?? target.url }
@@ -766,9 +766,6 @@ struct ReaderView: View {
             secondView = true
             attempt += 1
         case .processEnded(let atTop):
-            startsAgain()
-            plainCover = !atTop
-            endings += 1
             model.trace(atTop ? "cover back, as at an opening" : "cover back, plain")
             showBar(true)
         case .processGone:

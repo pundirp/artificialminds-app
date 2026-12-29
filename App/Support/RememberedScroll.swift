@@ -56,7 +56,7 @@ private struct AtItsTop: ViewModifier {
             .onDisappear { rest.laidOut = .distantFuture }
             .onScrollGeometryChange(for: Stand.self, of: { Stand(y: $0.contentOffset.y + $0.contentInsets.top, window: $0.containerSize, length: $0.contentSize) }) { was, now in
                 guard was.window == now.window, was.length == now.length else { rest.laidOut = Date(); return }
-                if was.y > 1, now.y <= 1, Date().timeIntervalSince(rest.laidOut) > 0.5 { tell() }
+                if was.y > 1, now.y <= 1, Date().timeIntervalSince(rest.laidOut) > 0.5 { _ = tell }
             }
     }
 }

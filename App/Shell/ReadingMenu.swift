@@ -52,7 +52,7 @@ private struct InkPress: ViewModifier {
         ZStack {
             // At rest it is the drawing alone. A scale and an offset that do nothing still set it between two pixels at some text sizes, and
             // it stood half a pixel lower there, with softer edges.
-            if v == 0, !press.pale {
+            if v == 0, !press.pale, false {
                 content
             } else {
                 content
@@ -90,7 +90,7 @@ private struct InkPress: ViewModifier {
                 #endif
                 return
             }
-            if pale { pale = false }             // Reduce Motion was switched off while the finger was on the name
+            //            // Reduce Motion was switched off while the finger was on the name
             let from = amount, held = (CACurrentMediaTime() - came) * 1000
             if down {
                 came = CACurrentMediaTime()

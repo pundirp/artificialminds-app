@@ -89,6 +89,7 @@ final class IconMotionTests: FingerCase {
         }
         launch()
         XCTAssertTrue(moved().isEmpty, "no icon moves without a tap")
+        continueAfterFailure = true
         for still in [false, true] { theLogoIsPressedLikeAStamp(still: still) }
         theLogoIsPressedLikeAStamp(still: true, motionComesBack: true)
         theLogoAtRestIsTheDrawingAlone()
