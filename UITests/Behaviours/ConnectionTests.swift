@@ -161,6 +161,7 @@ final class ConnectionTests: FingerCase {
     func testAPageComesBackWhenItsProcessEnds() {
         launch(.fresh, ["-uiTestingKillWebOnce"])
         openEssay(.law)
+        XCTAssertFalse(opened.contains("killing the page process") || trace.contains("killing the page process"), "the page stood before its process was ended")
         until("the page's process was ended") { opened.contains("killing the page process") || trace.contains("killing the page process") }
         sleep(4)
         until("the page is back with its words", within: 15) { isPage(.law) && look(pagePart).ink > Self.blankInk }

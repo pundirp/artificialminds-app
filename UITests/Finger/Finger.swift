@@ -521,17 +521,41 @@ extension FingerCase {
         XCUIDevice.shared.orientation = to
         until("the window follows the turn", file: file, line: line) {
             knownWindow = nil
-            return (window.width > window.height) == to.isLandscape
+            // A small window that the system brings back stands upright on either side.
+            return (window.width > window.height) == to.isLandscape || (isPad && UserDefaults.standard.bool(forKey: Self.smallOnce) && !isWhole(window, wholeScreen))
         }
         sleep(2)
         knownWindow = nil
+        keepTheWindowWhole("after a turn", file: file, line: line)
     }
+
+    /// Every test but one needs the app in the whole of an iPad's screen: the pictures are measured by it. The system can bring a small
+    /// window back long after the test that made it had filled the screen again: seven tests later, as another test turned the iPad (runs
+    /// 52429257681, 52468682670 and 52487873359). Then the screen is filled anew. A window that is small though no test on this
+    /// simulator ever made it so is the app's own fault, and fails.
+    func keepTheWindowWhole(_ when: String, file: StaticString = #filePath, line: UInt = #line) {
+        guard isPad, !madeSmall else { return }
+        let whole = wholeScreen
+        guard !isWhole(window, whole) else { return }
+        guard UserDefaults.standard.bool(forKey: Self.smallOnce) else {
+            return XCTFail("the app's window is \(window) \(when), on a screen of \(whole.size), and no test had made it small", file: file, line: line)
+        }
+        say("the system brought back the small window of an earlier test \(when): \(window) on a screen of \(whole.size)")
+        fillTheScreen(whole, file: file, line: line)
+    }
+
+    /// Kept by the simulator for the tests that come later, also when the tool itself starts anew.
+    private static let smallOnce = "a test made the window small"
+    private var wholeScreen: CGRect { CGRect(origin: .zero, size: XCUIScreen.main.screenshot().image.size) }
+    private func isWhole(_ w: CGRect, _ whole: CGRect) -> Bool { abs(w.width - whole.width) < 0.1 && abs(w.height - whole.height) < 0.1 }
 
     /// An iPad's reader makes the app's window small: a finger takes its lower right corner and draws it in. The system chooses how
     /// small, and where the window then stands. It keeps the size for the next start of the app, so the test hands the window back
     /// at its end as it was, also when it fails.
     func makeTheWindowSmall(file: StaticString = #filePath, line: UInt = #line) {
-        let whole = CGRect(origin: .zero, size: XCUIScreen.main.screenshot().image.size)
+        let whole = wholeScreen
+        madeSmall = true
+        UserDefaults.standard.set(true, forKey: Self.smallOnce)
         addTeardownBlock { [weak self] in self?.fillTheScreen(whole, file: file, line: line) }
         fillTheScreen(whole, file: file, line: line)        // a test that was cut off may have left it small
         move(from: CGPoint(x: whole.maxX - 12, y: whole.maxY - 12), to: CGPoint(x: whole.midX, y: whole.midY), rest: 0.1, hold: 0.4)
@@ -548,7 +572,7 @@ extension FingerCase {
     private func fillTheScreen(_ whole: CGRect, file: StaticString, line: UInt) {
         if app.state != .runningForeground { app.activate() }
         knownWindow = nil
-        guard window.width < whole.width - 1 else { return }
+        guard !isWhole(window, whole) else { return }
         let w = window
         sleep(4)                                            // large buttons, after a tap on them, are small again by then
         tap(at: CGPoint(x: w.minX + 25, y: w.minY + 14))
@@ -556,7 +580,7 @@ extension FingerCase {
         tap(at: CGPoint(x: w.minX + 103, y: w.minY + 28))
         until("the window fills the screen again", file: file, line: line) {
             knownWindow = nil
-            return window.width >= whole.width - 1
+            return isWhole(window, whole)
         }
     }
 }
