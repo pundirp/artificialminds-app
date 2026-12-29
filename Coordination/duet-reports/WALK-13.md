@@ -7,14 +7,14 @@
 | Part of job 1 | State |
 |---|---|
 | The first day | Partly done: right on three devices. The second widget, the widget taken off and put back, and the app installed again come next. |
-| 1. The four sizes | The sheets for both iPads are read. The Home Screens in all positions come next. |
+| 1. The four sizes | The sheets for five devices are read. The Home Screens in all positions come next. |
 | 2. Home Screens | Not yet. |
 | 3. A tap | Not yet. |
 | 4. Midnight | One midnight, a restart and two changes of time zone are right. Ten days come next. |
 | 5. Coming from build 65 | Not yet. |
 | 6. Where people add widgets | The name and the sentence are whole. The white preview below is being timed. |
 | 7. StandBy and VoiceOver | Not yet. |
-| 8. All 99 pictures | Read for iPad Pro 13 and iPad mini. |
+| 8. All 99 pictures | Done: none empty, blurred or wrong. |
 
 The builder has gone on since: `834aa6e` changes the second day and the words on a clear Home Screen. I walk `a34afa25`, as line 1 of the brief says, and look at those two changes on `834aa6e` as well.
 
@@ -44,7 +44,7 @@ On iPhone SE, iPhone 17 Pro Max and iPad mini the app was started before any wid
 
 **2. In the large widget on iPads and iPhone SE the top of "The Black Meridian" is cut.** The poster shows the spindle whole, with its fine hairs at the top. Those devices have a square large widget, so about 2.5 percent goes at the top and at the bottom, and the hairs are gone: [poster above, widget below](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/large-against-poster.jpg). The other posters that show something whole keep it. It can wait: a `hold` of `top` for this one poster would do.
 
-**3. The order is tied to the number of pictures.** The website's list has no `rotation` yet, so app and widget shuffle the list themselves. One picture more, or one taken out, shuffles all days anew. I worked it out with the app's own rule: with one more picture at the end of the list 0 of the next 99 days keep their picture. A reader who gets the new list on day 30 sees 15 of the 99 not at all in that round and others twice, and a phone that has not fetched the new list shows another picture on the same date. Nothing is wrong today. Before the gallery changes, the website's `app.json` should carry the `rotation` that the app can already read.
+**3. The order is tied to the number of pictures.** The website publishes no list yet, and the app's own list has no `rotation`, so app and widget shuffle the pictures themselves. One picture more, or one taken out, shuffles all days anew. I worked it out with the app's own rule: with one more picture at the end of the list 0 of the next 99 days keep their picture. A reader who gets the new list on day 30 sees 15 of the 99 not at all in that round and others twice, and a phone that has not fetched the new list shows another picture on the same date. Nothing is wrong today. The app can already read a `rotation` from the website's `app.json`. The tool on `duet/app-json` does not write one yet, and it should before the first list goes up.
 
 **4. A widget added on 27 February or 6 June 2027 shows "One Came Undone" two days running.** The order has "Before It Falls" on the next day, so the picture after it comes a day early and then again on its own day. `834aa6e` changes this.
 
@@ -54,8 +54,11 @@ On iPhone SE, iPhone 17 Pro Max and iPad mini the app was started before any wid
 
 ## All 99 pictures
 
-I looked at all 396 poster files, and at every poster in the widget's own view at the sizes that iPad Pro 13 and iPad mini give it. None is empty, blurred or wrong. No title is cut or broken. The weakest contrast is in "The Sea, as I Know It", where single threads of the cloth come near the color of the letters, and it can still be read.
+I looked at all 396 poster files. Then I looked at every poster in the widget's own view, at the sizes that five devices give it. None is empty, blurred or wrong, and no title is cut or broken. The weakest contrast is in "The Sea, as I Know It", where single threads of the cloth come near the color of the letters. It can still be read.
 
-- iPad Pro 13: [medium](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sheet-ipad-medium.jpg) and [large](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sheet-ipad-large.jpg)
+- iPhone SE: [small](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sheet-se-small.jpg), [medium](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sheet-se-medium.jpg) and [large](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sheet-se-large.jpg)
+- iPhone 17 Pro Max: [medium](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sheet-pro-max-medium.jpg) and [large](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sheet-pro-max-large.jpg)
+- Duo: [medium](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sheet-duo-medium.jpg)
 - iPad mini: [small](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sheet-mini-small-b.jpg), [large](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sheet-mini-large.jpg) and [extra-large](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sheet-mini-extra-large.jpg)
-- [All sheets in full size](https://github.com/pundirp/artificialminds-app/tree/duet/shots/52634231978/round-1/ipad)
+- iPad Pro 13: [medium](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sheet-ipad-medium.jpg), [large](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sheet-ipad-large.jpg) and [extra-large](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sheet-ipad-extra-large.jpg)
+- [All sheets in full size](https://github.com/pundirp/artificialminds-app/tree/duet/shots/52634231978/round-1/ipad), with [the rest here](https://github.com/pundirp/artificialminds-app/tree/duet/shots/52634231978/round-2/ipad)
