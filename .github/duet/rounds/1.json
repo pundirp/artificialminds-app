@@ -1,732 +1,4 @@
 {
-"pro": [
-{
-"do": "launch",
-"name": "a-open",
-"args": [],
-"settle": 3,
-"shot": false
-},
-{
-"do": "host",
-"what": "net",
-"to": "none",
-"name": "plane",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "terminate",
-"name": "quit",
-"settle": 1,
-"shot": false
-},
-{
-"do": "wuntil",
-"name": "day",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 3
-},
-{
-"do": "wadd",
-"name": "a-add0",
-"settle": 0.3,
-"shot": true,
-"size": 0,
-"stay": 1
-},
-{
-"do": "wadd",
-"name": "a-add1",
-"settle": 0.3,
-"shot": true,
-"size": 1,
-"stay": 1
-},
-{
-"do": "wadd",
-"name": "a-add2",
-"settle": 0.3,
-"shot": true,
-"size": 2,
-"stay": 1
-},
-{
-"do": "wclock",
-"name": "a-c",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75
-},
-{
-"do": "wlist",
-"name": "a-day0",
-"settle": 0.3,
-"shot": false,
-"pages": 2
-},
-{
-"do": "host",
-"what": "group",
-"to": "read",
-"name": "a-begun",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "wuntil",
-"name": "day",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 9
-},
-{
-"do": "wclock",
-"name": "d01-c",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75
-},
-{
-"do": "wlist",
-"name": "d01",
-"settle": 0.3,
-"shot": false,
-"pages": 2,
-"crop": true
-},
-{
-"do": "wuntil",
-"name": "day",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 9
-},
-{
-"do": "wclock",
-"name": "d02-c",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75
-},
-{
-"do": "wlist",
-"name": "d02",
-"settle": 0.3,
-"shot": false,
-"pages": 2,
-"crop": false
-},
-{
-"do": "wuntil",
-"name": "day",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 9
-},
-{
-"do": "wclock",
-"name": "d03-c",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75
-},
-{
-"do": "wlist",
-"name": "d03",
-"settle": 0.3,
-"shot": false,
-"pages": 2,
-"crop": false
-},
-{
-"do": "wuntil",
-"name": "day",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 9
-},
-{
-"do": "wclock",
-"name": "d04-c",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75
-},
-{
-"do": "wlist",
-"name": "d04",
-"settle": 0.3,
-"shot": false,
-"pages": 2,
-"crop": false
-},
-{
-"do": "wuntil",
-"name": "day",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 9
-},
-{
-"do": "wclock",
-"name": "d05-c",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75
-},
-{
-"do": "wlist",
-"name": "d05",
-"settle": 0.3,
-"shot": false,
-"pages": 2,
-"crop": false
-},
-{
-"do": "wuntil",
-"name": "day",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 9
-},
-{
-"do": "wclock",
-"name": "d06-c",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75
-},
-{
-"do": "wlist",
-"name": "d06",
-"settle": 0.3,
-"shot": false,
-"pages": 2,
-"crop": false
-},
-{
-"do": "wuntil",
-"name": "day",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 9
-},
-{
-"do": "wclock",
-"name": "d07-c",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75
-},
-{
-"do": "wlist",
-"name": "d07",
-"settle": 0.3,
-"shot": false,
-"pages": 2,
-"crop": false
-},
-{
-"do": "wuntil",
-"name": "day",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 9
-},
-{
-"do": "wclock",
-"name": "d08-c",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75
-},
-{
-"do": "wlist",
-"name": "d08",
-"settle": 0.3,
-"shot": false,
-"pages": 2,
-"crop": false
-},
-{
-"do": "wuntil",
-"name": "day",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 9
-},
-{
-"do": "wclock",
-"name": "d09-c",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75
-},
-{
-"do": "wlist",
-"name": "d09",
-"settle": 0.3,
-"shot": false,
-"pages": 2,
-"crop": false
-},
-{
-"do": "wuntil",
-"name": "day",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 9
-},
-{
-"do": "wclock",
-"name": "d10-c",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75
-},
-{
-"do": "wlist",
-"name": "d10",
-"settle": 0.3,
-"shot": false,
-"pages": 2,
-"crop": true
-},
-{
-"do": "launch",
-"name": "e-open",
-"args": [],
-"settle": 3,
-"shot": false
-},
-{
-"do": "wclock",
-"name": "e-c",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75
-},
-{
-"do": "wtoday",
-"name": "e-gallery",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "wlist",
-"name": "e-list",
-"settle": 0.3,
-"shot": false,
-"pages": 2
-}
-],
-"ipad": [
-{
-"do": "launch",
-"name": "a-open",
-"args": [],
-"settle": 3,
-"shot": false
-},
-{
-"do": "host",
-"what": "net",
-"to": "none",
-"name": "plane",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "terminate",
-"name": "quit",
-"settle": 1,
-"shot": false
-},
-{
-"do": "wuntil",
-"name": "day",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 3
-},
-{
-"do": "wadd",
-"name": "a-add2",
-"settle": 0.3,
-"shot": true,
-"size": 2,
-"stay": 1
-},
-{
-"do": "wadd",
-"name": "a-add3",
-"settle": 0.3,
-"shot": true,
-"size": 3,
-"stay": 1
-},
-{
-"do": "wclock",
-"name": "a-c",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75
-},
-{
-"do": "wlist",
-"name": "a-day0",
-"settle": 0.3,
-"shot": false,
-"pages": 2
-},
-{
-"do": "host",
-"what": "group",
-"to": "read",
-"name": "a-begun",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "wuntil",
-"name": "day",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 9
-},
-{
-"do": "wclock",
-"name": "d01-c",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75
-},
-{
-"do": "wlist",
-"name": "d01",
-"settle": 0.3,
-"shot": false,
-"pages": 2,
-"crop": true
-},
-{
-"do": "wuntil",
-"name": "day",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 9
-},
-{
-"do": "wclock",
-"name": "d02-c",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75
-},
-{
-"do": "wlist",
-"name": "d02",
-"settle": 0.3,
-"shot": false,
-"pages": 2,
-"crop": false
-},
-{
-"do": "wuntil",
-"name": "day",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 9
-},
-{
-"do": "wclock",
-"name": "d03-c",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75
-},
-{
-"do": "wlist",
-"name": "d03",
-"settle": 0.3,
-"shot": false,
-"pages": 2,
-"crop": false
-},
-{
-"do": "wuntil",
-"name": "day",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 9
-},
-{
-"do": "wclock",
-"name": "d04-c",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75
-},
-{
-"do": "wlist",
-"name": "d04",
-"settle": 0.3,
-"shot": false,
-"pages": 2,
-"crop": false
-},
-{
-"do": "wuntil",
-"name": "day",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 9
-},
-{
-"do": "wclock",
-"name": "d05-c",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75
-},
-{
-"do": "wlist",
-"name": "d05",
-"settle": 0.3,
-"shot": false,
-"pages": 2,
-"crop": false
-},
-{
-"do": "wuntil",
-"name": "day",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 9
-},
-{
-"do": "wclock",
-"name": "d06-c",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75
-},
-{
-"do": "wlist",
-"name": "d06",
-"settle": 0.3,
-"shot": false,
-"pages": 2,
-"crop": false
-},
-{
-"do": "wuntil",
-"name": "day",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 9
-},
-{
-"do": "wclock",
-"name": "d07-c",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75
-},
-{
-"do": "wlist",
-"name": "d07",
-"settle": 0.3,
-"shot": false,
-"pages": 2,
-"crop": false
-},
-{
-"do": "wuntil",
-"name": "day",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 9
-},
-{
-"do": "wclock",
-"name": "d08-c",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75
-},
-{
-"do": "wlist",
-"name": "d08",
-"settle": 0.3,
-"shot": false,
-"pages": 2,
-"crop": false
-},
-{
-"do": "wuntil",
-"name": "day",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 9
-},
-{
-"do": "wclock",
-"name": "d09-c",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75
-},
-{
-"do": "wlist",
-"name": "d09",
-"settle": 0.3,
-"shot": false,
-"pages": 2,
-"crop": false
-},
-{
-"do": "wuntil",
-"name": "day",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 9
-},
-{
-"do": "wclock",
-"name": "d10-c",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75
-},
-{
-"do": "wlist",
-"name": "d10",
-"settle": 0.3,
-"shot": false,
-"pages": 2,
-"crop": true
-},
-{
-"do": "launch",
-"name": "e-open",
-"args": [],
-"settle": 3,
-"shot": false
-},
-{
-"do": "wclock",
-"name": "e-c",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75
-},
-{
-"do": "wtoday",
-"name": "e-gallery",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "wlist",
-"name": "e-list",
-"settle": 0.3,
-"shot": false,
-"pages": 2
-}
-],
 "se": [
 {
 "do": "launch",
@@ -742,313 +14,206 @@
 "shot": false
 },
 {
-"do": "wuntil",
-"name": "day",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 3
-},
-{
 "do": "wadd",
-"name": "a-add",
+"name": "l1-0",
 "settle": 0.3,
 "shot": true,
 "size": 0,
-"stay": 1
-},
-{
-"do": "host",
-"what": "group",
-"to": "read",
-"name": "a-read",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "wclock",
-"name": "a-c",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75
-},
-{
-"do": "wlist",
-"name": "a-list",
-"settle": 0.3,
-"shot": false,
-"pages": 1
-},
-{
-"do": "wtoday",
-"name": "a-gallery",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "terminate",
-"name": "quit",
-"settle": 1,
-"shot": false
-},
-{
-"do": "wuntil",
-"name": "day",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 9
-},
-{
-"do": "wclock",
-"name": "b-c",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75
-},
-{
-"do": "wlist",
-"name": "b-list",
-"settle": 0.3,
-"shot": false,
-"pages": 1
-},
-{
-"do": "wtoday",
-"name": "b-gallery",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "terminate",
-"name": "quit",
-"settle": 1,
-"shot": false
-},
-{
-"do": "wuntil",
-"name": "day",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 5
-},
-{
-"do": "wadd",
-"name": "c-add-second",
-"settle": 0.3,
-"shot": true,
-"size": 1,
-"stay": 2
-},
-{
-"do": "wclock",
-"name": "c-c",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75
-},
-{
-"do": "wlist",
-"name": "c-list",
-"settle": 0.3,
-"shot": false,
-"pages": 1
-},
-{
-"do": "host",
-"what": "group",
-"to": "read",
-"name": "c-read",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "terminate",
-"name": "quit",
-"settle": 1,
-"shot": false
-},
-{
-"do": "wuntil",
-"name": "day",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 5
-},
-{
-"do": "wremove",
-"name": "d-off0",
-"settle": 0.3,
-"shot": true,
-"size": 0,
+"only": true,
+"watch": 10,
 "see": true
 },
 {
-"do": "wremove",
-"name": "d-off1",
+"do": "wadd",
+"name": "l1-1",
 "settle": 0.3,
 "shot": true,
-"size": 1
-},
-{
-"do": "wlist",
-"name": "d-none",
-"settle": 0.3,
-"shot": false,
-"pages": 1
-},
-{
-"do": "terminate",
-"name": "quit",
-"settle": 1,
-"shot": false
-},
-{
-"do": "wuntil",
-"name": "day",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 5
+"size": 1,
+"only": true
 },
 {
 "do": "wadd",
-"name": "e-back",
+"name": "l1-2",
 "settle": 0.3,
 "shot": true,
 "size": 2,
-"stay": 2
+"only": true
 },
 {
-"do": "wclock",
-"name": "e-c",
+"do": "wadd",
+"name": "l2",
 "settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75
+"shot": true,
+"size": 0,
+"only": true,
+"watch": 6
 },
 {
-"do": "wlist",
-"name": "e-list",
+"do": "wadd",
+"name": "l3-word",
 "settle": 0.3,
-"shot": false,
-"pages": 2
-},
-{
-"do": "wtoday",
-"name": "e-gallery",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "terminate",
-"name": "quit",
-"settle": 1,
-"shot": false
-},
-{
-"do": "wuntil",
-"name": "day",
-"settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 3
+"shot": true,
+"size": 0,
+"only": true,
+"words": "Still Point",
+"see": true
 },
 {
 "do": "swap",
 "to": "this",
 "fresh": true,
-"name": "f-new",
+"name": "new",
 "shot": false,
 "settle": 2
 },
 {
-"do": "whome",
-"name": "home",
-"shot": false,
-"settle": 0.5
+"do": "wadd",
+"name": "l4-never-opened",
+"settle": 0.3,
+"shot": true,
+"size": 0,
+"watch": 12,
+"see": true
 },
 {
 "do": "wlist",
-"name": "f-gone",
+"name": "l4-home",
 "settle": 0.3,
-"shot": false,
-"pages": 2
+"shot": false
 },
 {
+"do": "host",
+"what": "group",
+"to": "read",
+"name": "l4-read",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "wadd",
+"name": "l5-last",
+"settle": 0.3,
+"shot": true,
+"size": 2
+},
+{
+"do": "wlist",
+"name": "l5-home",
+"settle": 0.3,
+"shot": false
+}
+],
+"pro": [
+{
 "do": "launch",
-"name": "f-open",
+"name": "a-open",
 "args": [],
 "settle": 3,
 "shot": false
 },
 {
-"do": "host",
-"what": "group",
-"to": "read",
-"name": "f-read",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "wtoday",
-"name": "f-gallery0",
-"settle": 1.2,
-"shot": true
+"do": "terminate",
+"name": "quit",
+"settle": 1,
+"shot": false
 },
 {
 "do": "wadd",
-"name": "f-add",
+"name": "l1-0",
 "settle": 0.3,
 "shot": true,
 "size": 0,
-"stay": 2
+"only": true,
+"watch": 10,
+"see": true
 },
 {
-"do": "wclock",
-"name": "f-c",
+"do": "wadd",
+"name": "l1-1",
 "settle": 0.3,
+"shot": true,
+"size": 1,
+"only": true
+},
+{
+"do": "wadd",
+"name": "l1-2",
+"settle": 0.3,
+"shot": true,
+"size": 2,
+"only": true
+},
+{
+"do": "wadd",
+"name": "l2",
+"settle": 0.3,
+"shot": true,
+"size": 0,
+"only": true,
+"watch": 6
+},
+{
+"do": "wadd",
+"name": "l3-word",
+"settle": 0.3,
+"shot": true,
+"size": 0,
+"only": true,
+"words": "Still Point",
+"see": true
+},
+{
+"do": "swap",
+"to": "this",
+"fresh": true,
+"name": "new",
 "shot": false,
-"base": 1798587150,
-"day": 75
+"settle": 2
+},
+{
+"do": "wadd",
+"name": "l4-never-opened",
+"settle": 0.3,
+"shot": true,
+"size": 0,
+"watch": 12,
+"see": true
 },
 {
 "do": "wlist",
-"name": "f-list",
+"name": "l4-home",
 "settle": 0.3,
-"shot": false,
-"pages": 2
+"shot": false
 },
 {
 "do": "host",
 "what": "group",
 "to": "read",
-"name": "f-read2",
+"name": "l4-read",
 "shot": false,
 "settle": 0.3
 },
 {
-"do": "wtoday",
-"name": "f-gallery",
-"settle": 1.2,
-"shot": true
+"do": "wadd",
+"name": "l5-last",
+"settle": 0.3,
+"shot": true,
+"size": 2
+},
+{
+"do": "wlist",
+"name": "l5-home",
+"settle": 0.3,
+"shot": false
+}
+],
+"ipad": [
+{
+"do": "launch",
+"name": "a-open",
+"args": [],
+"settle": 3,
+"shot": false
 },
 {
 "do": "terminate",
@@ -1057,40 +222,100 @@
 "shot": false
 },
 {
-"do": "wuntil",
-"name": "day",
+"do": "wadd",
+"name": "l1-0",
 "settle": 0.3,
-"shot": false,
-"base": 1798587150,
-"day": 75,
-"k": 1,
-"after": 9
+"shot": true,
+"size": 0,
+"only": true,
+"watch": 10,
+"see": true
 },
 {
-"do": "wclock",
-"name": "g-c",
+"do": "wadd",
+"name": "l1-1",
 "settle": 0.3,
+"shot": true,
+"size": 1,
+"only": true
+},
+{
+"do": "wadd",
+"name": "l1-2",
+"settle": 0.3,
+"shot": true,
+"size": 2,
+"only": true
+},
+{
+"do": "wadd",
+"name": "l1-3",
+"settle": 0.3,
+"shot": true,
+"size": 3,
+"only": true
+},
+{
+"do": "wadd",
+"name": "l2",
+"settle": 0.3,
+"shot": true,
+"size": 0,
+"only": true,
+"watch": 6
+},
+{
+"do": "wadd",
+"name": "l3-word",
+"settle": 0.3,
+"shot": true,
+"size": 0,
+"only": true,
+"words": "Still Point",
+"see": true
+},
+{
+"do": "swap",
+"to": "this",
+"fresh": true,
+"name": "new",
 "shot": false,
-"base": 1798587150,
-"day": 75
+"settle": 2
+},
+{
+"do": "wadd",
+"name": "l4-never-opened",
+"settle": 0.3,
+"shot": true,
+"size": 0,
+"watch": 12,
+"see": true
 },
 {
 "do": "wlist",
-"name": "g-list",
+"name": "l4-home",
 "settle": 0.3,
+"shot": false
+},
+{
+"do": "host",
+"what": "group",
+"to": "read",
+"name": "l4-read",
 "shot": false,
-"pages": 2
+"settle": 0.3
 },
 {
-"do": "wtoday",
-"name": "g-gallery",
-"settle": 1.2,
-"shot": true
+"do": "wadd",
+"name": "l5-last",
+"settle": 0.3,
+"shot": true,
+"size": 3
 },
 {
-"do": "terminate",
-"name": "quit",
-"settle": 1,
+"do": "wlist",
+"name": "l5-home",
+"settle": 0.3,
 "shot": false
 }
 ]

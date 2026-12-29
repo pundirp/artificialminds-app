@@ -1,8 +1,8 @@
-Ten short days with the app closed and no connection, and the first day
+The list where people add widgets, right after an install
 app: a34afa25
-devices: pro ipad se
-commit: 3843f87bbc44eeccb2ebe6bf359fc054c0a037c4
+devices: se pro ipad
+commit: 9620c75a9ab106adb84d76699389c2b5e2dc69c7
 site: 22c1ba9b5565fd3fc0fa996e769403b3e51eaee7
 wait: 5
 where: mac
-try: 233233
+try: 234952
