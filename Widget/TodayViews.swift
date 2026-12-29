@@ -165,12 +165,28 @@ struct TodayView: View {
         .accessibilityLabel(entry.title.isEmpty ? Text(Words.todaysPicture) : Text("\(Words.todaysPicture): \(entry.title)"))
     }
 
-    /// One shadow, of two parts. Each has its own shape under the poster: a second `.shadow` would shade the first one again.
+    /// One shadow, of two parts, each with its own shape under the poster. It is made of a black picture: on a clear or tinted
+    /// Home Screen the system turns a shape's shadow white, and a picture keeps its color.
     private var shadow: some View {
         ZStack {
-            ContainerRelativeShape().fill(Self.gray).shadow(color: .black.opacity(0.60), radius: 3.5, y: 2)
-            ContainerRelativeShape().fill(Self.gray).shadow(color: .black.opacity(0.70), radius: 1, y: 1)
+            shade(0.60, blur: 3.5, down: 2)
+            shade(0.70, blur: 1, down: 1)
         }
+    }
+
+    private func shade(_ opacity: Double, blur: Double, down: Double) -> some View {
+        Image(uiImage: Self.black)
+            .resizable()
+            .widgetAccentedRenderingMode(.fullColor)
+            .clipShape(ContainerRelativeShape())
+            .opacity(opacity)
+            .blur(radius: blur)
+            .offset(y: down)
+    }
+
+    private static let black = UIGraphicsImageRenderer(size: CGSize(width: 1, height: 1)).image { c in
+        UIColor.black.setFill()
+        c.fill(CGRect(x: 0, y: 0, width: 1, height: 1))
     }
 
     private func picture(_ image: UIImage, _ layout: PosterLayout) -> some View {
