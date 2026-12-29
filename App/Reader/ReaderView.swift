@@ -635,9 +635,14 @@ struct ReaderView: View {
         // load." with Try again when the wait has gone on too long (tester C-03: never a cover for good). How long is
         // ReaderStateMachine's: 30 s with nothing come, or 45 s after the page's first bytes; a load that fails puts the
         // line up itself, sooner (step 6, F2: at 15 s the line came while a slow page was still on its way).
-        var halfSeconds = 0
+        var halfSeconds = 0, last = Date()
         while true {
             try? await Task.sleep(for: .milliseconds(500))
+            // iOS held the app still in the background, where it most often ends a page's process: that time is no wait of the reader's, and
+            // must not end it in "This did not load." on the way back.
+            let awake = Date()
+            if awake.timeIntervalSince(last) > 5, !Task.isCancelled, !coverGone, machine.state == .cover || machine.state == .slow { machine.retry(now: awake) }
+            last = awake
             // A cancelled wait (Try again, or the reader closed) ends here, never marks the new attempt or the app (R-04).
             guard !Task.isCancelled, !coverGone else { return }
             // A loaded page: the cover goes when the page says it is drawn, or at the backstop 4 s after the load.
