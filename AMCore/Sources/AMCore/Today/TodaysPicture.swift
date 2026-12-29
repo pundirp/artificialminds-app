@@ -59,7 +59,7 @@ public enum TodaysPicture {
         func next(_ asked: Set<String>?, but shown: String? = nil) -> Picture? {
             for i in 0..<ids.count {
                 let id = ids[(at + i) % ids.count]
-                if id == shown || asked?.contains(id) == false { continue }
+                if id == shown { continue }
                 if let p = index.pictures.first(where: { $0.id == id && isShown($0, in: index) }) { return p }
             }
             return nil
