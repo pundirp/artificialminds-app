@@ -1,0 +1,27 @@
+000 host [browse-index.html] 323 ms: host browse index.html: ok
+001 shot [wt-home] 0 ms: picture only | APP NOT IN FRONT (state 1)
+001 film [home-web-search] 325 ms: film home-web-search: ok | film -0.33 to 0.00 s | APP NOT IN FRONT (state 1)
+001 host [browse-site-map/site-map.html#search] 218 ms: host browse site-map/site-map.html#search: ok | film 0.81 to 1.03 s
+002 shot [wt-open] 0 ms: picture only | film 2.53 to 2.53 s | APP NOT IN FRONT (state 1)
+    SPEAK ready
+002 dump-only [wt-open-l] 0 ms: picture only | film 8.59 to 8.59 s
+003 tap [wt-field] 3021 ms: tap 'Search Artificial Minds' id= [51,153 256x48] | film 11.23 to 14.25 s
+004 type [wt-typed] 637 ms: typed 'thermostat', keyboard shown before | film 18.31 to 18.95 s
+005 shot [wt-later] 0 ms: picture only | film 21.61 to 21.61 s | APP NOT IN FRONT (state 1)
+005 dump-only [wt-later-l] 0 ms: picture only | film 26.15 to 26.15 s
+006 tap [wt-again] 1845 ms: tap 'Search Artificial Minds' id= [51,71 102x48] | film 28.48 to 30.33 s
+006 dump-only [wt-again-l] 0 ms: picture only | film 34.39 to 34.39 s
+006 cut [cut] 209 ms: film ended: ok | APP NOT IN FRONT (state 1)
+007 drag [wt-down] 1046 ms: dragged
+008 drag [wt-down2] 1066 ms: dragged
+008 host [browse-site-map/site-map.html] 1253 ms: host browse site-map/site-map.html: ok
+009 shot [wt-map] 0 ms: picture only | APP NOT IN FRONT (state 1)
+009 film [home-web-map] 1702 ms: film home-web-map: ok | film -1.70 to 0.00 s | APP NOT IN FRONT (state 1)
+010 tap [wt-map-open] 3365 ms: tap 'search' id= [255,404 105x45] | film 0.80 to 4.17 s
+011 type [wt-map-typed] 759 ms: typed 'thermostat', keyboard shown before | film 8.74 to 9.50 s
+012 shot [wt-map-later] 0 ms: picture only | film 12.17 to 12.17 s | APP NOT IN FRONT (state 1)
+012 dump-only [wt-map-later-l] 0 ms: picture only | film 16.74 to 16.74 s
+012 cut [cut] 220 ms: film ended: ok | APP NOT IN FRONT (state 1)
+012 host [browse-feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html] 1729 ms: host browse feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html: ok
+013 shot [w8-first] 0 ms: picture only | APP NOT IN FRONT (state 1)
+163 walk [w8] 503433 ms: stopped at 150 screens, the end not reached

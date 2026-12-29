@@ -1,0 +1,6 @@
+000 host [browse-A-Salon-of-Witnesses/who-killed-aldous-finch.html] 318 ms: host browse A-Salon-of-Witnesses/who-killed-aldous-finch.html: ok
+001 shot [w5-first] 30 ms: picture only | APP NOT IN FRONT (state 1)
+048 walk [w5] 106210 ms: end after 46 screens
+048 host [browse-artificial-minds-and-the-law/artificial-minds-and-the-law.html] 859 ms: host browse artificial-minds-and-the-law/artificial-minds-and-the-law.html: ok
+049 shot [w1-first] 0 ms: picture only | APP NOT IN FRONT (state 1)
+124 walk [w1] 205011 ms: end after 74 screens

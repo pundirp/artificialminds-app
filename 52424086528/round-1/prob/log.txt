@@ -1,0 +1,6 @@
+000 host [browse-lora-fine-tuning/same-camera-new-lens.html] 429 ms: host browse lora-fine-tuning/same-camera-new-lens.html: ok
+001 shot [w10-first] 0 ms: picture only | APP NOT IN FRONT (state 1)
+032 walk [w10] 80413 ms: end after 30 screens
+032 host [browse-can-artificial-minds-feel/can-artificial-minds-feel.html] 638 ms: host browse can-artificial-minds-feel/can-artificial-minds-feel.html: ok
+033 shot [w0-first] 0 ms: picture only | APP NOT IN FRONT (state 1)
+066 walk [w0] 83644 ms: end after 32 screens
