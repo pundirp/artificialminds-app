@@ -11,10 +11,10 @@ enum ToolWaits {
     /// Now and then the same happens as the keyboard comes or goes: 3 of 22 tries on an iPhone SE in run 52013344707, and one search test
     /// in each whole run on an iPad. The app's main thread is idle and it answers a tap, but three such waits in a row ended the test at
     /// its three minutes. So after 15 seconds the screen is looked at. When animations alone were left and nothing moves there but the
-    /// cursor of a text field, the wait is over, and `say` is told. From then on the picture tells: before each step the app's loop has to
-    /// be idle, as ever, and the screen has to stand still but for that cursor. Whatever else moves for 10 seconds gets the tool's whole
-    /// wait. So a frozen app, whose own loop is busy, and an animation that a reader sees without end still hold the test until its three
-    /// minutes are over.
+    /// cursor of a text field, the wait is over, and `say` is told. From then on the picture tells: before and after each act the app's
+    /// loop has to be idle, as ever, and after it the screen has to stand still but for that cursor. Whatever else moves for 10 seconds
+    /// gets the tool's whole wait. So a frozen app, whose own loop is busy, and an animation that a reader sees without end still hold
+    /// the test until its three minutes are over. What goes by unseen: an endless motion as thin and as low as a cursor, inside a field.
     nonisolated(unsafe) private static var told: ((String) -> Void)?
     nonisolated(unsafe) private static var measured = false, inside = false, byPicture = false
 
@@ -29,18 +29,19 @@ enum ToolWaits {
         let a = NSSelectorFromString("waitForQuiescenceIncludingAnimationsIdle:"), b = NSSelectorFromString("waitForQuiescenceIncludingAnimationsIdle:isPreEvent:")
         if let m = class_getInstanceMethod(process, a) {
             let own = unsafeBitCast(method_getImplementation(m), to: One.self)
-            let block: @convention(block) (AnyObject, Bool) -> Void = { me, x in waited(me, x) { own(me, a, $0) } }
+            let block: @convention(block) (AnyObject, Bool) -> Void = { me, x in waited(me, x, before: false) { own(me, a, $0) } }
             method_setImplementation(m, imp_implementationWithBlock(block))
         }
         if let m = class_getInstanceMethod(process, b) {
             let own = unsafeBitCast(method_getImplementation(m), to: Two.self)
-            let block: @convention(block) (AnyObject, Bool, Bool) -> Void = { me, x, y in waited(me, x) { own(me, b, $0, y) } }
+            let block: @convention(block) (AnyObject, Bool, Bool) -> Void = { me, x, y in waited(me, x, before: y) { own(me, b, $0, y) } }
             method_setImplementation(m, imp_implementationWithBlock(block))
         }
     }
 
-    /// One wait of the tool. `own` is its own way to do it: for the app's loop alone, or with its animations.
-    private static func waited(_ me: AnyObject, _ animations: Bool, _ own: (Bool) -> Void) {
+    /// One wait of the tool, before a finger's act or after it. `own` is its own way to do it: for the app's loop alone, or with its
+    /// animations. A picture of an iPad's screen takes a third of a second, so the picture is looked at after an act alone.
+    private static func waited(_ me: AnyObject, _ animations: Bool, before: Bool, _ own: (Bool) -> Void) {
         if inside { return own(animations) }
         inside = true
         defer { inside = false }
@@ -55,7 +56,7 @@ enum ToolWaits {
         var took = 0.0
         if byPicture {
             own(false)
-            if standsStill(for: 0.35, within: 10) { return }
+            if before || standsStill(for: 0.2, within: 10) { return }
         } else {
             took = seconds { if let patience { patience.at(most: 15) { own(animations) } } else { own(animations) } }
             guard took >= 14 else { return }
