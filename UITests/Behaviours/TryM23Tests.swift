@@ -300,7 +300,9 @@ final class TryM23Tests: FingerCase {
     // MARK: The connection
 
     /// The site is away at the start, and when it answers again its list hangs. Then all is well.
-    func testTheSiteAnswersButItsListHangs() throws {
+    func testTheSiteAnswersButItsListHangs() throws { try hangs() }
+    func testTheSiteAnswersButItsListHangsAgain() throws { try hangs() }
+    private func hangs() throws {
         let (s, start, own) = try site("b")
         s.holdItsList(for: 60)
         launch(.keeping, start + ["-uiTestingCutAt", "0", "-uiTestingCutFor", "8"], environment: own)
@@ -338,8 +340,8 @@ final class TryM23Tests: FingerCase {
 
     private func titleNow() -> String {
         goTo("Latest"); sleep(1)
-        let e = app.buttons["latest-10"].firstMatch
-        return e.exists ? e.label : "none"
+        for (id, name) in [("9", "Older List"), ("8", "Equal List"), ("7", "Newer List"), ("6b", "No Date List"), ("5", "Bad Date List")] where !app.buttons["latest-" + id].firstMatch.exists { return name }
+        return app.buttons["latest-4"].firstMatch.exists ? "Same Camera, the app's own" : "the changed site's"
     }
 
     /// run_tests.sh has put build 65's code on this simulator and started it once with each of three lists. This app is laid over it.

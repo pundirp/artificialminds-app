@@ -123,6 +123,7 @@
 "TryM23Tests/testListsBehindOtherTabsAndAfterARestart": {"se": 120, "ipad": 144, "duo": 120},
 "TryM23Tests/testListsWithOddDates": {"se": 130},
 "TryM23Tests/testTheSiteAnswersButItsListHangs": {"se": 175},
+"TryM23Tests/testTheSiteAnswersButItsListHangsAgain": {"ipad": 180, "se": 180},
 "TryM23Tests/testThrowsAreSmooth": {"se": 200, "ipad": 240},
 "TryM23Tests/testUpdateOverBuild65": {"se": 420},
 "ViewerTests/testAPictureThatCannotBeReadSaysSo": {"se": 14},

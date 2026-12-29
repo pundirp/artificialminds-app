@@ -151,7 +151,8 @@ def main():
         write(os.path.join(out, name), "app.json", json.dumps(i, ensure_ascii=False, indent=1).encode("utf-8"))
 
     def named(i, title):
-        next(p for p in i["pieces"] if p["id"] == "10")["title"] = title
+        out_ = {"Older List": "9", "Equal List": "8", "Newer List": "7", "No Date List": "6b", "Bad Date List": "5"}[title]
+        i["pieces"] = [p for p in i["pieces"] if p["id"] != out_]
 
     def older(i): i["generated"] = "2026-12-01T07:00:00Z"; named(i, "Older List")
     def equal(i): named(i, "Equal List")

@@ -36,7 +36,7 @@ if cat .gate/tests-*."$slot".txt | grep -q testUpdate; then
     sleep 14
     xcrun simctl terminate "$id" "$name" > /dev/null
     kept="$(xcrun simctl get_app_container "$id" "$name" data)/tmp/site-test-$key/Library/Application Support/ArtificialMinds/index/index.json"
-    echo "GATE the old app kept a list: $(grep -o '"[A-Z][a-z]* List"' "$kept" | head -1)"
+    echo "GATE the old app kept its list: without $(python3 -I -c "import json,sys; a={p['id'] for p in json.load(open(sys.argv[1]))['pieces']}; print(sorted({'5','6b','7','8','9'}-a))" "$kept")"
   done
 fi
 
