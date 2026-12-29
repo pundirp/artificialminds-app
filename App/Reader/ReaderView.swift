@@ -765,7 +765,9 @@ struct ReaderView: View {
             // Nothing of the page has come, so nothing is thrown away; the wait and its limits go on (step 7e).
             secondView = true
             attempt += 1
-        case .processEnded(let atTop):
+        case .processEnded:
+            // By the page's own last word: WebKit has set its view back to the top by now.
+            let atTop = progress <= 0.0005
             startsAgain()
             plainCover = !atTop
             endings += 1
