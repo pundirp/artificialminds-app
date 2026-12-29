@@ -89,6 +89,10 @@ final class IconMotionTests: FingerCase {
         }
         launch()
         XCTAssertTrue(moved().isEmpty, "no icon moves without a tap")
+    }
+
+    /// The logo sinks under a finger and is at rest after it, with Reduce Motion it is paler, and at rest it is the drawing alone.
+    func testTheLogoIsPressedLikeAStampAndComesToRest() {
         for still in [false, true] { theLogoIsPressedLikeAStamp(still: still) }
         theLogoIsPressedLikeAStamp(still: true, motionComesBack: true)
         theLogoAtRestIsTheDrawingAlone()
