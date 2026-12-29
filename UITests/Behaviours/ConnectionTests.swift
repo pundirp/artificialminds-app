@@ -160,11 +160,36 @@ final class ConnectionTests: FingerCase {
     /// it.
     func testAPageComesBackWhenItsProcessEnds() {
         launch(.fresh, ["-uiTestingKillWebOnce"])
-        openEssay(.law)
+        openRow()
         until("the page's process was ended") { opened.contains("killing the page process") || trace.contains("killing the page process") }
         sleep(4)
         until("the page is back with its words", within: 15) { isPage(.law) && look(pagePart).ink > Self.blankInk }
         leaveTheReader()
         XCTAssertTrue(isInReach(app.buttons["latest-" + Essay.law.id].firstMatch), "one step back is the list, with no second copy on the way")
+    }
+}
+
+extension ConnectionTests {
+    /// Scratch: openEssay(.law), step by step, with the time of each look.
+    func openRow() {
+        goTo("Latest")
+        let row = app.buttons["latest-" + Essay.law.id].firstMatch
+        bring(row, "the row")
+        tap(row, "the row")
+        let zero = Date()
+        func t() -> String { String(format: "%.1f", Date().timeIntervalSince(zero)) }
+        articleShown("the Law")
+        var line = ["shown \(t())"]
+        until("the page is the Law", within: 8) { isPage(.law) }
+        line.append("is the Law \(t())")
+        usleep(600_000)
+        let end = Date().addingTimeInterval(12)
+        while Date() < end {
+            let part = pagePart, ink = look(part).ink
+            line.append("\(t()) \(Int(ink * 1000)) in \(Int(part.minX)),\(Int(part.minY)),\(Int(part.width)),\(Int(part.height))")
+            usleep(200_000)
+        }
+        say("LOOKS \(line.joined(separator: " | "))")
+        for l in any("reader-trace").label.components(separatedBy: "\n") where !l.contains("served") { say("LOOKS T \(l.prefix(150))") }
     }
 }

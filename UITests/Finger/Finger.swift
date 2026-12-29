@@ -525,6 +525,7 @@ extension FingerCase {
         }
         sleep(2)
         knownWindow = nil
+        sized("turned")
     }
 
     /// An iPad's reader makes the app's window small: a finger takes its lower right corner and draws it in. The system chooses how

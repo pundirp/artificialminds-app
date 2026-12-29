@@ -20,7 +20,14 @@ class FingerCase: XCTestCase {
         ToolWaits.watch { [weak self] in self?.say($0) }
     }
 
+    func sized(_ what: String) {
+        guard isPad, app.state == .runningForeground else { return }
+        let w = app.windows.firstMatch.frame, s = XCUIScreen.main.screenshot().image.size
+        say("SIZE \(what): \(w.size == s ? "whole" : "SMALL \(w) on \(s)") \(XCUIDevice.shared.orientation.rawValue)")
+    }
+
     override func tearDown() {
+        sized("at the end")
         app?.terminate()                     // first, so that a turn that never comes to rest cannot hold up what follows
         XCUIDevice.shared.orientation = .portrait
         ToolWaits.on()
@@ -89,6 +96,7 @@ class FingerCase: XCTestCase {
         if start != .comingBack, address == nil, !more.contains("-uiTestingWidgets") {
             XCTAssertTrue(comes(within: 60) { tab("Home").exists }, "the app did not come up with its Home tab", file: file, line: line)
             settledLook(window, most: 1.5)
+            sized("started")
             if state == "turned" { turn(.landscapeLeft, file: file, line: line) }
         }
     }
