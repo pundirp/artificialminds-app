@@ -98,7 +98,7 @@ def five(pad,x=""):
     # an experiment from Search, with the keyboard put away first
     a+=one("b8-exp"+x,lambda n: [ROOT]+H()+[B("Search","s",shot=False,settle=1.4),FIELD,CLR,TYPE("grammar trap\n",n+"-from",settle=1.8),LIST(n+"-l"),T(n+"-go",id="search-row",nth=1,settle=2.6,shot=False,wait=3)])
     # 1 Contents: the page's numbers, and the Law's sections
-    for i,n,go in(("2b","c1-law"+x,"What a chatbot may call itself"),("10","c1-lens"+x,"Using LoRA"),("5","c1-five"+x,"How do you run one yourself"),("8","c1-eight"+x,None)):
+    for i,n,go in(("2b","c1-law"+x,"What a chatbot may call itself"),("10","c1-lens"+x,"The three dictionaries"),("5","c1-five"+x,"How do you run one yourself"),("4","c1-four"+x,"Who watermarks text today"),("6b","c1-six"+x,"Picking the next word")):
         a+=newmenu(OPENP(i,n+"-in",shot=False))+[DOWN("d",shot=False),DOWN("d",shot=False),NUDGE("nn",shot=False)]+[B("Contents",n,wait=2,settle=1.6),LIST(n+"-l")]
         if go: a+=[RE("rr",idhas="contents-",has=go,type="button"),T(n+"-go",idhas="contents-",has=go,type="button",wait=2,settle=2.4),NUDGE("nn",shot=False)]+([] if pad else [B("Contents",n+"-after",wait=2,settle=1.4)])
     # 2 the icon of Copy link
