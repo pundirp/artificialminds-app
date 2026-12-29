@@ -1,35 +1,106 @@
 {
-"boot": {
-"se": "same",
-"max": "same@-180",
-"mini": "same"
-},
-"all": [
+"ipad": [
 {
-"do": "wclock",
-"name": "c2",
+"do": "launch",
+"name": "sh-se-small",
+"args": [
+"-uiTestingWidgets",
+"-duetSheet",
+"small:146x146"
+],
+"settle": 3,
+"shot": false
+},
+{
+"do": "wsheet",
+"name": "se-small",
 "settle": 0.3,
 "shot": false
 },
 {
-"do": "wlist",
-"name": "c-restart",
+"do": "launch",
+"name": "sh-se-medium",
+"args": [
+"-uiTestingWidgets",
+"-duetSheet",
+"medium:319x146"
+],
+"settle": 3,
+"shot": false
+},
+{
+"do": "wsheet",
+"name": "se-medium",
 "settle": 0.3,
 "shot": false
 },
 {
-"do": "host",
-"what": "group",
-"to": "read",
-"name": "c-read",
-"shot": false,
-"settle": 0.3
+"do": "launch",
+"name": "sh-se-large",
+"args": [
+"-uiTestingWidgets",
+"-duetSheet",
+"large:319x318"
+],
+"settle": 3,
+"shot": false
 },
 {
-"do": "wtoday",
-"name": "c-gallery",
-"settle": 1.2,
-"shot": true
+"do": "wsheet",
+"name": "se-large",
+"settle": 0.3,
+"shot": false
+},
+{
+"do": "launch",
+"name": "sh-max-large",
+"args": [
+"-uiTestingWidgets",
+"-duetSheet",
+"large:364x382"
+],
+"settle": 3,
+"shot": false
+},
+{
+"do": "wsheet",
+"name": "max-large",
+"settle": 0.3,
+"shot": false
+},
+{
+"do": "launch",
+"name": "sh-max-medium",
+"args": [
+"-uiTestingWidgets",
+"-duetSheet",
+"medium:364x170"
+],
+"settle": 3,
+"shot": false
+},
+{
+"do": "wsheet",
+"name": "max-medium",
+"settle": 0.3,
+"shot": false
+},
+{
+"do": "launch",
+"name": "sh-duo-medium",
+"args": [
+"-uiTestingWidgets",
+"-duetSheet",
+"medium:334x158"
+],
+"settle": 3,
+"shot": false
+},
+{
+"do": "wsheet",
+"name": "duo-medium",
+"settle": 0.3,
+"shot": false
 }
 ]
 }

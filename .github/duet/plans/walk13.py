@@ -92,6 +92,13 @@ def looks(sizes,pages=2,wall=True):
     if wall: a+=[HOST("media","busy"),V("wwall","busy"),L("held-busy"),LOOK("k-clear2","Clear"),L("held-busy-clear"),HOST("media","quiet"),V("wwall","quiet"),L("held-quiet-clear"),LOOK("k-def","Default","Small"),L("held-quiet")]
     return a
 P["looks"]=[{"pro":looks([0,1,2]),"ipad":looks([0,1,3]),"se":looks([1,0])}]
+# the list where people add widgets, right after the app was installed and again; the words Still Point; every size turned over
+def lists(n):
+    a=[LAUNCH("a-open"),QUIT]
+    a+=[ADD(k,"l1-%d"%k,only=True,watch=10 if k==0 else None,see=True) if k==0 else ADD(k,"l1-%d"%k,only=True) for k in range(n)]
+    a+=[ADD(0,"l2",only=True,watch=6),ADD(0,"l3-word",only=True,words="Still Point",see=True),SWAP("this","new",True),ADD(0,"l4-never-opened",watch=12,see=True),LISTW("l4-home"),READ("l4-read"),ADD(n-1,"l5-last"),LISTW("l5-home")]
+    return a
+P["lists"]=[{"se":lists(3),"pro":lists(3),"ipad":lists(4)}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

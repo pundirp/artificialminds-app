@@ -668,10 +668,20 @@ final class DuetWalkTests: XCTestCase {
             guard field.waitForExistence(timeout: 12) else { shot(name + "-stuck"); return "NOT ADDED: no search field. \(wordsHere())" }
             field.tap(); nap(0.8); field.typeText(s["words"] as? String ?? "Artificial"); nap(2)
             if (s["see"] as? Bool) ?? false { shot(name + "-found"); say("    FOUND " + wordsHere(60)) }
+            // The first letters can come before the list knows a new app: then the word is typed once more, as a person would.
+            if springboard.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'No Results'")).firstMatch.exists {
+                shot(name + "-nothing"); say("    NOTHING FOUND at first"); nap(2)
+                field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 12)); nap(1); field.typeText("Artificial"); nap(2.5)
+            }
             let q = springboard.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Artificial Minds"))
             guard q.firstMatch.waitForExistence(timeout: 8) else { shot(name + "-stuck"); return "NOT ADDED: not in the list. \(wordsHere())" }
             let rows = q.allElementsBoundByIndex.filter { $0.isHittable }
-            (rows.first { $0.elementType == .cell || $0.elementType == .button } ?? rows.first ?? q.firstMatch).tap(); nap(3)
+            (rows.first { $0.elementType == .cell || $0.elementType == .button } ?? rows.first ?? q.firstMatch).tap()
+            if s["watch"] != nil {   // how long the list takes to show its picture
+                let t1 = Date(); var at: [String] = []
+                for k in 0..<Int(num(s, "watch", 8)) { shot(name + String(format: "-t%02d", k)); at.append(String(format: "%.1f", Date().timeIntervalSince(t1))); nap(1.0) }
+                say("    WATCH pictures at " + at.joined(separator: ", ") + " s")
+            } else { nap(3) }
             for k in 0..<max(n, 0) {
                 if (s["see"] as? Bool) ?? false { nap(1.5); shot(name + "-list\(k)") }
                 bp(pad ? 0.7 : 0.75, 0.55).press(forDuration: 0.01, thenDragTo: bp(pad ? 0.5 : 0.15, 0.55), withVelocity: .fast, thenHoldForDuration: 0); nap(1.6)
@@ -700,9 +710,9 @@ final class DuetWalkTests: XCTestCase {
             goHome(twice: true)
             return clockNow() + " WIDGETS " + (out.isEmpty ? "none" : out.joined(separator: " | "))
         case "wtap":     // a tap on the widget of one size, then what the app shows
-            goHome(twice: true)
-            for page in 0..<4 {
-                if page > 0 { turnPage() }
+            goHome(twice: true); nap(1.2)
+            for page in 0..<6 {
+                if page == 3 { goHome(twice: true); nap(1.5) } else if page > 0 { turnPage() }
                 guard let w = ours().first(where: { size($0.frame) == Int(num(s, "size", 0)) }) else { continue }
                 let label = w.label, t0 = Date()
                 w.coordinate(withNormalizedOffset: CGVector(dx: num(s, "x", 0.5), dy: num(s, "y", 0.5))).tap()
@@ -714,9 +724,9 @@ final class DuetWalkTests: XCTestCase {
             }
             return "NOT FOUND a widget of size \(Int(num(s, "size", 0)))"
         case "wremove":
-            goHome(twice: true)
-            for page in 0..<4 {
-                if page > 0 { turnPage() }
+            goHome(twice: true); nap(1.2)
+            for page in 0..<6 {
+                if page == 3 { goHome(twice: true); nap(1.5) } else if page > 0 { turnPage() }
                 guard let w = ours().first(where: { size($0.frame) == Int(num(s, "size", 0)) }) else { continue }
                 w.press(forDuration: 1.4); nap(1)
                 if (s["see"] as? Bool) ?? false { shot(name + "-menu") }
