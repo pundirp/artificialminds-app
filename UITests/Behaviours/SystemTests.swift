@@ -31,8 +31,8 @@ final class SystemTests: FingerCase {
         XCTAssertEqual(says["second day"], tomorrow == begins ? today : tomorrow, "the second day has the shared order's picture, or the one that the first day pushed aside")
         XCTAssertNotEqual(says["second day"], begins, "the first day's picture does not come twice")
         XCTAssertEqual(Set((says["in the list"] ?? "").components(separatedBy: ", ")), [begins], "the list where people add widgets, in each size")
-        // On a clear or tinted Home Screen the words are a picture, and a picture cuts what does not fit: 99 titles at 18 widget sizes.
-        XCTAssertTrue((says["words"] ?? "").hasPrefix("1782 looked at, 0 cut, 0 off the poster"), "every title is whole on a clear Home Screen: \(says["words"] ?? "")")
+        // On a clear or tinted Home Screen the words are a picture, and a picture cuts what does not fit: every title at 18 widget sizes.
+        XCTAssertTrue((says["words"] ?? "").hasPrefix("0 missed, 0 cut, 0 off the poster"), "every title is whole on a clear Home Screen: \(says["words"] ?? "")")
         launch(.keeping)
         goTo("Gallery")
         appears(app.buttons["gallery-today"].firstMatch, "today's picture in the Gallery on the widget's first day")

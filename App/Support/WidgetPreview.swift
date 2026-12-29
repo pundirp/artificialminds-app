@@ -90,15 +90,14 @@ struct WidgetPreview: View {
     /// The words as a clear or tinted Home Screen has them, of every picture at every size: has the picture of the words all the ink
     /// that the same words have in a picture with far more room, and does the ink stay on the poster?
     nonisolated private static func words() -> String {
-        guard let posters = WidgetPosters.bundled else { return "words: none" }
-        var looked = 0, cut: [String] = [], over: [String] = []
+        guard let posters = WidgetPosters.bundled, !posters.pictures.isEmpty else { return "words: none" }
+        var missed = 0, cut: [String] = [], over: [String] = []
         for (kind, sizes) in Self.sizes {
             for size in sizes {
                 for (id, of) in posters.pictures {
                     autoreleasepool {
                         let poster = of[kind], layout = WidgetData.layout(poster, design: posters.design[kind], size: size)
-                        guard let ink = Self.ink(PosterWords.picture(poster, layout)), let all = Self.ink(PosterWords.picture(poster, layout, spare: 16)) else { return }
-                        looked += 1
+                        guard let ink = Self.ink(PosterWords.picture(poster, layout)), let all = Self.ink(PosterWords.picture(poster, layout, spare: 16)) else { missed += 1; return }
                         if ink.size != all.size { cut.append("\(id) \(kind.rawValue) \(size.width)") }
                         let frame = PosterWords.frame(poster, layout), left = layout.label.x + frame.minX + ink.minX, top = layout.label.y + frame.minY + ink.minY
                         if left < 0 || top < 0 || left + ink.width > layout.width || top + ink.height > layout.height { over.append("\(id) \(kind.rawValue) \(size.width)") }
@@ -106,7 +105,7 @@ struct WidgetPreview: View {
                 }
             }
         }
-        return "words: \(looked) looked at, \(cut.count) cut, \(over.count) off the poster \((cut + over).prefix(5).joined(separator: ", "))"
+        return "words: \(missed) missed, \(cut.count) cut, \(over.count) off the poster \((cut + over).prefix(5).joined(separator: ", "))"
     }
 
     /// The part of a picture that has ink, in points.
