@@ -457,9 +457,14 @@ final class SearchTests: FingerCase {
         // A result far down the list: Back leads to that row.
         closeSearch()
         _ = fromTheMenu("protein")
+        settledLook(searchList)
+        func inSight() -> [(label: String, frame: CGRect)] {
+            everything().filter { $0.id == "search-row" && searchList.contains($0.frame) }.map { ($0.label, $0.frame) }
+        }
+        let atTheTop = inSight().map(\.label)
         for _ in 0..<3 { drag(-0.6 * searchList.height, in: searchList) }
         settledLook(searchList)
-        guard let far = everything().first(where: { $0.id == "search-row" && searchList.insetBy(dx: 0, dy: 30).contains($0.frame) }) else { return XCTFail("no sentence far down") }
+        guard let far = inSight().last(where: { !atTheTop.contains($0.label) }) else { return XCTFail("no sentence far down") }
         tapWhere(far.frame)
         articleShown("the article of a result far down")
         goBack()
