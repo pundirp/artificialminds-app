@@ -733,4 +733,83 @@ final class TryM12Tests: FingerCase {
         go("menu-top", "on its side and at once", pause: 0)
         go("menu-top", "on its side after a pause", pause: 5)
     }
+
+    /// The newest commit: asked for while the list glides, five times upright and three on the side; then a finger scrolls at once.
+    func testGlideAgain() {
+        launch()
+        goTo("Gallery")
+        settledLook(readable)
+        ToolWaits.off()
+        let line = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'About Still Point' AND identifier != 'menu-still-point'")).firstMatch
+        func place() -> CGFloat { line.exists ? line.frame.minY : -99999 }
+        func go(_ when: String) {
+            for _ in 0..<3 { flick() }
+            openMenu()
+            tap(app.buttons["menu-still-point"].firstMatch, "About Still Point, \(when)")
+            sleep(3)
+            let y = place()
+            say("AGAIN \(when): its line at \(Int(y))")
+            check(y >= 0 && y < readable.minY + 100, "the introduction is there, \(when), at \(y)")
+        }
+        for k in 1...4 { go("upright, time \(k)") }
+        for _ in 0..<2 { flick() }
+        openMenu()
+        tap(app.buttons["menu-still-point"].firstMatch, "About Still Point, before a finger scrolls")
+        until("the introduction comes", within: 4) { place() > 0 }
+        drag(-0.5 * readable.height, speed: 900)
+        let left = place()
+        sleep(3)
+        say("FINGER left it at \(Int(left)), three seconds later \(Int(place()))")
+        check(left < 60 && abs(place() - left) < 40, "a finger that scrolls on at once is let go: \(left), then \(place())")
+        turn(.landscapeLeft)
+        for k in 1...3 { go("on its side, time \(k)") }
+    }
+
+    /// Back to a far result that stood under Show more, over Latest; to an article's own row; and a new Search after it.
+    func testFarBackMore() {
+        launch()
+        goTo("Latest")
+        openMenu()
+        tap(menuField, "the Menu's field")
+        typeFast("memory")
+        pressSearchKey()
+        goes(app.keyboards.firstMatch, "the keyboard after its Search key")
+        let more = found("search-more")
+        bring(more, "Show more", in: searchList)
+        let before = everything().filter { $0.id == "search-row" }.map(\.label)
+        tap(more, "Show more")
+        sleep(1)
+        let new = everything().first(where: { (x: Seen) -> Bool in x.id == "search-row" && !before.contains(x.label) })
+        guard let new else { return XCTFail("no row came with Show more") }
+        let row = found("search-row", String(new.label.prefix(40)))
+        bring(row, "a row that came with Show more", in: searchList)
+        tap(row, "a row that came with Show more")
+        pageIsUp("its page")
+        goBack()
+        sleep(2)
+        shot("more-back")
+        check(isInReach(row), "the row under Show more is in sight again, at \(row.exists ? row.frame : .null)")
+        // The finger scrolls on from there, and nothing pulls the list back.
+        let list = searchList
+        drag(-0.5 * list.height, in: list, speed: 900)
+        let at = row.exists ? row.frame.minY : -9999
+        sleep(2)
+        let then = row.exists ? row.frame.minY : -9999
+        check(abs(at - then) < 3, "the list stays where the finger left it, \(at) and \(then)")
+        closeSearch()
+        check(tab("Latest").isSelected, "Latest under the results")
+        openMenu()
+        tap(menuField, "the Menu's field")
+        typeFast("memory")
+        pressSearchKey()
+        goes(app.keyboards.firstMatch, "the keyboard after its Search key")
+        let group = found("search-group", "Your Order")
+        bring(group, "an article far down", in: searchList)
+        tap(group, "an article far down")
+        pageShown(.truck)
+        goBack()
+        sleep(2)
+        shot("group-back")
+        check(isInReach(group), "the article far down is in sight again")
+    }
 }

@@ -59,6 +59,10 @@
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryM12OldTests/testBehindTheMenu", "places": ["iPad Pro 13-inch"]} ] },
     { "id": "try-top", "says": "Scratch: the tester's try testTopGliding.", "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryM12OldTests/testTopGliding", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
+    { "id": "try-again", "says": "Scratch: the tester's try testGlideAgain.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryM12Tests/testGlideAgain", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
+    { "id": "try-far-more", "says": "Scratch: the tester's try testFarBackMore.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryM12Tests/testFarBackMore", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
     { "id": "menu-load-more",
       "says": "The Menu starts with full rows of articles, the open one marked among them, and Load more brings the rest.",
       "tests": [
