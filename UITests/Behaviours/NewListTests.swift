@@ -31,31 +31,46 @@ final class NewListTests: FingerCase {
         }
     }
 
-    /// The newer list comes in while the reader is far down a list, in an essay or at a picture. Nothing in sight moves, and back from the essay
-    /// the list stands where it was.
+    /// The newer list comes in while the reader is far down a list, or in an essay opened from there. No row in sight moves but those under one that goes, whether the list now
+    /// has more over it or less.
     func testANewListMovesNothingUnderTheReader() throws {
         let site = try MadeUpSite(port: madeUpSite("AM_SITE_PORT"))
-        for (name, prefix) in [("Latest", "latest-"), ("Home", "band-"), ("Gallery", "gallery-loaded-")] {
+        site.holdItsList(for: 0)
+        for (name, prefix, reads) in [("Latest", "latest-", false), ("Latest", "latest-", true), ("Home", "band-", false), ("Gallery", "gallery-loaded-", false)] {
+            let place = name + (reads ? ", behind an essay" : "")
             site.serve("a")
             launch(.fresh, ["-uiTestingSiteAt", "\(site.port)", "-uiTestingAskAgainAt", "20", Self.namedPictures])
             goTo(name)
             drag(-0.6 * readable.height)
             drag(-0.6 * readable.height)
             settledLook(readable)
+            // Home's bands are numbered, and those after one that went have other numbers: there the title says which it is.
             func inSight() -> [String: CGFloat] {
                 let part = readable
-                return Dictionary(everything().filter { $0.id.hasPrefix(prefix) && part.contains($0.middle) }.map { ($0.label, $0.frame.minY) }, uniquingKeysWith: { a, _ in a })
+                return Dictionary(everything().filter { $0.id.hasPrefix(prefix) && part.contains($0.middle) }.map { (name == "Home" ? $0.label : $0.id, $0.frame.minY) },
+                                  uniquingKeysWith: { a, _ in a })
             }
             let before = inSight(), asked = site.timesAsked("/app.json")
-            XCTAssertFalse(before.isEmpty, "\(name) shows something far down")
+            XCTAssertFalse(before.isEmpty, "\(place): something far down is in sight")
             site.serve("b")
-            until("the app asks the site again", within: 25) { site.timesAsked("/app.json") > asked }
-            sleep(2)
-            let after = inSight()
-            say("\(name): \(before) and then \(after)")
-            for (what, y) in before where !what.contains(Essay.likelyStory.title) {
-                XCTAssertEqual(after[what] ?? -1, y, accuracy: 2, "\(name): '\(what)' stands where it stood")
+            // Not the Gallery, which is a tab, nor the essay that goes.
+            if reads, let id = before.keys.sorted().first(where: { !["latest-1", "latest-" + Essay.likelyStory.id].contains($0) && isInReach(app.buttons[$0].firstMatch) }) {
+                tap(app.buttons[id].firstMatch, "\(id) in Latest")
+                articleShown("the essay of \(id)")
             }
+            until("\(place): the app asks the site again", within: 25) { site.timesAsked("/app.json") > asked }
+            sleep(2)
+            if reads { leaveTheReader() }
+            let after = inSight()
+            say("\(place): \(before) and then \(after)")
+            // On an iPad and a folded Duo the card that goes is itself in sight on Home: the cards under it close up, and those over it stand.
+            let gone = name == "Home" ? before[Essay.likelyStory.title] ?? .infinity : .infinity
+            for (what, y) in before where what != "latest-" + Essay.likelyStory.id && y < gone {
+                XCTAssertEqual(after[what] ?? -1, y, accuracy: 2, "\(place): '\(what)' stands where it stood")
+            }
+            guard name == "Latest" else { continue }
+            tap(tab(name), "the Latest tab once more")
+            until("\(place): the new essay is at its top") { isInReach(row("11")) }
         }
     }
 }
