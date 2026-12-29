@@ -144,6 +144,9 @@ def main():
         shutil.copytree(b, os.path.join(out, name))
         write(os.path.join(out, name), "app.json", body)
 
+    shutil.copytree(b, os.path.join(out, "c"))          # scratch: the list has the new essay, and its page is not there
+    shutil.rmtree(os.path.join(out, "c", "follow-site-test"))
+
     expect = {"word": WORD, "newSentence": NEW_SENTENCE, "aboutSentence": ABOUT_SENTENCE, "newTitle": NEW_TITLE,
               "newText": NEW_TEXT, "pictureTitle": PICTURE_TITLE, "removedTitle": removed["title"],
               "essayTitle": p10["title"], "heroBytesA": len(read(a, hero)), "heroBytesB": len(new_hero),

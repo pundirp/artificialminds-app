@@ -119,7 +119,7 @@ final class TryM19Tests: FingerCase {
             ("on its side, turned upright", .landscapeRight, [.portrait]), ("on its side, turned upright and back", .landscapeRight, [.portrait, .landscapeRight]),
             ("on its side, not turned", .landscapeRight, [])]
         for (name, start, turns) in ways {
-            if window.width > window.height { turn(.portrait) }
+            if app.state == .runningForeground, window.width > window.height { turn(.portrait) }
             launch(textSize: "AccessibilityXXXL")
             if start != .portrait { turn(start) }
             goTo("Experiments")
@@ -259,11 +259,11 @@ final class TryM19Tests: FingerCase {
         goToChapter("sources")
         until("the sources stand open") { pageHas("Milestones by 2 years") }
         flick(); sleep(1); flick(); sleep(1)
-        let was = pageWordsInSight().first?.label ?? "none"
+        let was = pageWordsInSight().first?.label ?? "none", mark = whereTheReaderStands()
         develop(film(7) { tell("kill.shown") }, "the process ends in the open sources")
         until("the page is back", within: 15) { isUp(.toddler) || !pageWordsInSight().isEmpty }
         say("SOURCES before: \(was); after: \(pageWordsInSight().map { $0.label }.prefix(3))")
-        check(pageWordsInSight().contains { $0.label == was }, "in the sources the page comes back at its line")
+        if let mark { standsWhereItStood(mark, "in the open sources") }
         drag(-0.3 * readable.height); sleep(1); drag(-0.3 * readable.height)
         check(offered("a look at the sources").contains(Essay.toddler.title), "a look at the sources from the middle, with the process ended there, is not read")
     }
@@ -492,6 +492,7 @@ final class TryM19Tests: FingerCase {
             openEssay(.toddler)
             if deep { for _ in 0..<4 { drag(-0.7 * readable.height) } }
             sleep(1)
+            showTheBar(); sleep(1)
             let mark = whereTheReaderStands(), name = "\(deep ? "in the middle" : "at the top"), \(wait) s behind"
             openFromTheMenu(.law)
             tell("kill.hidden"); sleep(UInt32(wait))
@@ -523,5 +524,148 @@ final class TryM19Tests: FingerCase {
         launch(); openEssay(.law)
         say("DUO logo over an essay \(app.readerLogo.frame), hittable \(app.readerLogo.isHittable)")
         shot("an essay on this device")
+    }
+
+    // MARK: The second round
+
+    private func state(_ what: String) {
+        let t = trace.replacingOccurrences(of: "\n", with: " / ")
+        let whole = any("reader-trace"), first = whole.exists ? whole.label.components(separatedBy: "\n").first ?? "" : "no reader"
+        say("STATE \(what): \(first) | \(t.suffix(1500))")
+        say("WORDS \(what): \(everything().filter { [.staticText, .button].contains($0.type) && !$0.label.isEmpty }.map { "\($0.label.prefix(24))@\(Int($0.frame.minY))" }.prefix(24))")
+        shot(what)
+    }
+
+    private func newRow(_ s: MadeUpSite) -> XCUIElement {
+        app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'latest-' AND label CONTAINS %@", s.says("newTitle"))).firstMatch
+    }
+    private func tapTryAgain(_ what: String) {
+        let again = app.buttons["Try again"].firstMatch
+        guard again.exists else { say("\(what): there is no Try again"); return }
+        develop(film(5) { tap(again, "Try again") }, "\(what), after Try again")
+        state("\(what), after Try again")
+    }
+
+    /// The list still has the essay, its page is not there and was never on the device. Then the list loses it too.
+    func testGoneFromLatest() throws {
+        let (s, start, own) = try site()
+        s.serve("c")
+        launch(.keeping, start, environment: own)
+        goTo("Latest"); ask(s, "c")
+        let new = newRow(s)
+        appears(new, "the new essay in Latest", within: 15)
+        develop(film(12) { tap(new, "the new essay") }, "its page is not there")
+        state("its page is not there, the list has it")
+        ask(s, "a"); sleep(3)
+        state("the list has lost it too")
+        check(look(pagePart).ink > Self.blankInk, "not empty when the list has lost it")
+        tapTryAgain("gone from the list")
+        check(!app.readerLogo.exists && inLatest(.camera).exists, "the reader is back in Latest")
+        check(!new.exists, "and the row has gone")
+    }
+
+    /// The same over another essay, by the Menu.
+    func testGoneOverAnotherEssay() throws {
+        let (s, start, own) = try site()
+        s.serve("c")
+        launch(.keeping, start, environment: own)
+        ask(s, "c"); sleep(3)
+        openEssay(.law); drag(-0.7 * readable.height); drag(-0.7 * readable.height); showTheBar(); sleep(1)
+        let mark = whereTheReaderStands()
+        openTheNewOne()
+        develop(film(12) {}, "over the Law: its page is not there")
+        state("over the Law: its page is not there")
+        ask(s, "a"); sleep(3)
+        state("over the Law: the list has lost it too")
+        check(look(pagePart).ink > Self.blankInk, "over the Law: not empty when the list has lost it")
+        tapTryAgain("over the Law")
+        check(isPage(.law), "back at the Law")
+        if let mark { standsWhereItStood(mark, "the Law under it") }
+    }
+
+    private func openTheNewOne() {
+        let list = openMenu(), tile = app.buttons["tile-11"].firstMatch
+        if !tile.exists, app.buttons["menu-more"].firstMatch.exists { loadMoreArticles(in: list) }
+        bring(tile, "the new essay's tile", in: list); tap(tile, "the new essay's tile")
+    }
+
+    /// The new essay was there, and is taken off soon after it was opened, over another essay: right after the tap, and once it stands.
+    func testTakenOffSoonAfterItsOpening() throws {
+        let (s, start, own) = try site()
+        for early in [true, false] {
+            s.serve("b")
+            launch(.keeping, start, environment: own)
+            ask(s, "b"); sleep(1)
+            openEssay(.law); drag(-0.7 * readable.height); drag(-0.7 * readable.height); showTheBar(); sleep(1)
+            let mark = whereTheReaderStands(), name = early ? "gone before the tap" : "gone once it stood"
+            if early { s.serve("a") }
+            openTheNewOne(); sleep(3)
+            state("\(name): 3 s after the tap")
+            develop(film(8) { ask(s, "a") }, "\(name): the list loses it")
+            state("\(name): the list has lost it")
+            check(look(pagePart).ink > Self.blankInk, "\(name): the page is not empty")
+            tapTryAgain(name)
+            sleep(5)
+            state("\(name): 5 s later")
+            check(look(pagePart).ink > Self.blankInk, "\(name): not empty 5 s later")
+            if !isPage(.law) { develop(film(3) { goBack() }, "\(name): back"); state("\(name): back") }
+            check(isPage(.law), "\(name): one step back is the Law")
+            if let mark { standsWhereItStood(mark, "\(name): the Law under it") }
+        }
+    }
+
+    /// A picture in sight is opened after a tap on the clock and a drag: where its tile stands before and after.
+    func testGalleryPlaceAfterTheClock() {
+        launch(.keeping, [Self.namedPictures])
+        goTo("Gallery")
+        for n in 1...3 {
+            drag(-0.7 * readable.height); drag(-0.7 * readable.height); tapTheClock(); sleep(2)
+            for _ in 0..<(n + 1) { drag(-0.7 * readable.height) }
+            sleep(2)
+            guard let tile = everything().filter({ $0.id.hasPrefix("gallery-loaded-") && readable.insetBy(dx: 0, dy: 40).contains($0.frame) }).first else { check(false, "no picture in sight"); continue }
+            let e = app.buttons[tile.id].firstMatch, was = atRest(e)
+            tap(e, "a picture"); appears(any("viewer-title"), "the picture"); sleep(1); closeThePicture(); sleep(1)
+            let now = atRest(e)
+            check(abs(now.minY - was.minY) < 3, "round \(n): the picture's tile stands where it stood, \(Int(was.minY)) and now \(Int(now.minY))")
+            goTo("Latest"); goTo("Gallery"); sleep(1)
+            check(abs(atRest(e).minY - was.minY) < 3, "round \(n): and after another tab, \(Int(atRest(e).minY))")
+        }
+    }
+
+    /// As the standing test comes there: from Home's card, by the Menu's site map.
+    func testDuoLogoAsTheStandingTest() {
+        for (n, spot) in [0.5, 0.15, 0.85].enumerated() {
+            launch()
+            openFromItsCard(.searchMe)
+            let map = openTheMenusMap(), mirror = app.scrollViews.containing(.button, identifier: "menu-articles").buttons["The Mirror Search"].firstMatch
+            bring(mirror, "The Mirror Search in the site map", in: map); tap(mirror, "The Mirror Search in the site map")
+            appears(app.buttons["Close"].firstMatch, "the experiment"); pageIsUp("The Mirror Search"); sleep(2)
+            let all = app.buttons.matching(identifier: "reader-home").allElementsBoundByIndex
+            for (i, e) in all.enumerated() { say("DUO home button \(i): \(e.frame), hittable \(e.isHittable)") }
+            for (i, e) in app.buttons.matching(identifier: "reader-back").allElementsBoundByIndex.enumerated() { say("DUO arrow \(i): \(e.frame), hittable \(e.isHittable)") }
+            say("DUO Close \(app.buttons["Close"].firstMatch.frame)")
+            if n == 0 { shot("an experiment over an essay from Home") }
+            // Where the eye sees the logo: the last of them, in the experiment's own bar.
+            guard let f = all.last?.frame else { continue }
+            tap(at: CGPoint(x: f.minX + f.width * spot, y: f.midY)); sleep(3)
+            shot("after a finger at \(spot) of \(Int(f.minX)), \(Int(f.minY))")
+            check(!app.readerLogo.exists && tab("Home").isSelected, "from the site map: a finger at \(spot) of the logo goes Home")
+        }
+    }
+
+    func testProcessEndsInTheBackground() {
+        launch()
+        openEssay(.law)
+        for _ in 0..<4 { drag(-0.7 * readable.height) }
+        sleep(1)
+        let mark = whereTheReaderStands()
+        for wait in [0, 6] {
+            XCUIDevice.shared.press(.home); sleep(1); tell("kill")
+            if wait > 0 { sleep(UInt32(wait)) }
+            develop(film(6) { app.activate() }, "process ended in the background, back after \(wait) s")
+            say("BACKGROUND \(wait): \(told.replacingOccurrences(of: "\n", with: " / ").suffix(500))")
+            until("the page is back", within: 15) { isUp(.law) }
+            if let mark { standsWhereItStood(mark, "after the background") }
+        }
     }
 }
