@@ -322,7 +322,12 @@ public struct PlaceBook: Codable, Sendable, Equatable {
         if place.inBack {
             // A page that says where its text ends has said so on the way down. What it calls the back then can be a look:
             // Sources by Contents from the last chapter lay within a tenth of the page, and finished the essay.
-            if place.atEnd == nil, let from = v.inText ?? v.before?.progress, place.progress >= from, place.progress - from < 0.1 {
+            // But it can say in the back alone that the end was passed: a fast throw comes to rest deep in an open part, and no place is told on
+            // its way. In a look the page never says so (reader.js `looking`).
+            if place.atEnd == true {
+                v.finished = true
+                v.end = v.end ?? v.inText ?? v.before?.progress ?? place.progress
+            } else if place.atEnd == nil, let from = v.inText ?? v.before?.progress, place.progress >= from, place.progress - from < 0.1 {
                 v.finished = true
                 v.end = v.end ?? from
             }

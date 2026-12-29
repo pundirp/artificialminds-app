@@ -21,5 +21,9 @@
     { "id": "app-follows-the-site",
       "says": "The app follows the website: new, changed and removed pieces arrive, and a bad file changes nothing.",
       "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/FollowTheSiteTests/testTheAppFollowsTheSite", "places": ["iPhone SE"], "pictures": false} ] }
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/FollowTheSiteTests/testTheAppFollowsTheSite", "places": ["iPhone SE"], "pictures": false} ] },
+    { "id": "essay-taken-off-stays",
+      "says": "An essay that is taken off the website while it is open stays on the screen at its line, and one step back leaves it.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/FollowTheSiteTests/testAnEssayTakenOffTheSiteStaysOpen", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] }
   ] }

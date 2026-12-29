@@ -113,12 +113,12 @@ class FingerCase: XCTestCase {
     }
 
     /// The app is put away, quit and started again, as a reader does overnight. It gets no hint of what it was showing.
-    func quitAndComeBack(_ more: [String] = []) {
+    func quitAndComeBack(_ more: [String] = [], environment: [String: String] = [:]) {
         sleep(3)                             // the app writes the reader's place down every two seconds at most
         XCUIDevice.shared.press(.home)
         sleep(1)
         app.terminate()
-        launch(.comingBack, more)
+        launch(.comingBack, more, environment: environment)
     }
 
     /// The reader goes to another app, the system's Settings, and comes back to this one, which was not quit. The Home button would

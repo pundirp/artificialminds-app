@@ -187,7 +187,8 @@ final class GoingBackTests: FingerCase {
         goes(app.readerLogo, "the article, by the same drag once the drawing is at its start")
     }
 
-    /// A tap on the tab that is chosen goes to the top of its list, however far down it was, and a turn afterwards stays there.
+    /// A tap on the tab that is chosen goes to the top of its list, however far down it was, and a turn afterwards stays there. A tap on the clock,
+    /// the system's own way with no finger on the list, does the same for each list, also after something in it was opened, and at the next start.
     func testATapOnTheChosenTabGoesToTheTop() {
         launch()
         goTo("Latest")
@@ -204,5 +205,48 @@ final class GoingBackTests: FingerCase {
         }
         turn(.landscapeLeft)
         until("the Gallery is still at its top after a turn") { isInReach(today) }
+        turn(.portrait)
+
+        launch(.keeping, [Self.namedPictures])
+        var tops: [(name: String, top: XCUIElement, y: CGFloat)] = []
+        func atItsTop(_ list: (name: String, top: XCUIElement, y: CGFloat), _ when: String, line: UInt = #line) {
+            until("\(list.name) is at its top \(when), its first thing at \(list.top.exists ? list.top.frame.minY : -1) and not \(list.y)", line: line) { list.top.exists && abs(list.top.frame.minY - list.y) <= 3 }
+        }
+        for (name, top) in [("Latest", first), ("Gallery", today), ("Experiments", app.buttons["experiment-mirror-search"].firstMatch)] {
+            goTo(name)
+            appears(top, "the top of \(name)")
+            let list = (name: name, top: top, y: atRest(top).minY)
+            tops.append(list)
+            drag(-0.7 * readable.height)
+            drag(-0.7 * readable.height)
+            settledLook(readable)
+            let far = !top.exists || top.frame.minY < list.y - 100
+            if isPad, name == "Experiments", !far { say("all of \(name) fits on this screen"); continue }
+            XCTAssertTrue(far, "\(name) has gone down")
+            // Something is opened from there and closed again: the list keeps in mind what it was.
+            if name == "Gallery" {
+                guard let _ = openAPicture() else { return }
+                closeThePicture()
+            } else if let row = everything().filter({ $0.id.hasPrefix(name == "Latest" ? "latest-" : "experiment-") && readable.insetBy(dx: 0, dy: 20).contains($0.middle) }).first {
+                tap(app.buttons[row.id].firstMatch, "a row of \(name)")
+                appears(app.readerLogo, "what it opens")
+                sleep(1)
+                goBack()
+                goes(app.readerLogo, "what was opened from \(name)")
+            } else { XCTFail("\(name) has no row in sight") }
+            tapTheClock()
+            atItsTop(list, "after a tap on the clock")
+            turn(.landscapeLeft)
+            turn(.portrait)
+            sleep(1)                         // a late move to the old row comes up to 0.8 seconds after the turn
+            atItsTop(list, "after the clock and a turn there and back")
+        }
+        quitAndComeBack([Self.namedPictures])
+        until("the last tab is back", within: Self.patienceAtStart) { tab("Experiments").exists && tab("Experiments").isSelected }
+        for list in tops.reversed() {
+            goTo(list.name)
+            sleep(1)
+            atItsTop(list, "after the clock and at the next start")
+        }
     }
 }

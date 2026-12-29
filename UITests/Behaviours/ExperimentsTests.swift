@@ -56,7 +56,11 @@ final class ExperimentsTests: FingerCase {
     func testTheRowIsInSightAfterATurn() {
         let id = "where-the-light-begins", row = app.buttons["experiment-" + id].firstMatch
         for way in ["Close", "the essay"] {
+            // Upright at each start. Left on its side by the first round, nothing turned in the second, and the list rightly stood where it had
+            // been left: with the middle of the card in sight, which is taller than the screen there.
+            if way == "the essay" { turn(.portrait) }
             launch(textSize: "AccessibilityXXXL")
+            XCTAssertLessThan(window.width, window.height, "the device is upright before the turn")
             openExperiment(id)
             turn(.landscapeRight)
             if way == "Close" { tap(app.buttons["Close"].firstMatch, "Close") } else {

@@ -164,6 +164,22 @@ final class ContinueReadingRuleTests: XCTestCase {
         XCTAssertEqual(book.continueReading(router: router)?.place.progress, 0.3)
     }
 
+    /// With the sources open one fast throw goes from the middle of the essay past its end, and comes to rest among them. The page tells no
+    /// place on the way, and says at rest that the end was passed.
+    func testAThrowPastTheEndIntoAnOpenPartFinishes() {
+        read("4", to: 0.3, start: 0, seconds: 60)
+        book.opened(essay("3"), at: at(100))
+        scroll("3", to: 0.5, at: 130, atEnd: false); scroll("3", to: 0.8, at: 132, inBack: true, atEnd: true)
+        book.closed(at: at(140))
+        XCTAssertEqual(strip, "4", "read to its end: the older unfinished essay is offered")
+        XCTAssertEqual(book.place(for: essay("3").url)?.progress, 0.5, "the place stays in the essay's own text")
+        // A look back up keeps it finished, and a new start ends that.
+        book.opened(essay("3"), at: at(200)); scroll("3", to: 0.4, at: 230, atEnd: false); book.closed(at: at(240))
+        XCTAssertEqual(strip, "4")
+        book.opened(essay("3"), at: at(300)); scroll("3", to: 0.1, at: 330, atEnd: false); book.closed(at: at(340))
+        XCTAssertEqual(strip, "3")
+    }
+
     /// Contents, Sources, from the last chapter: the page says that the text's end was not read, however near the sources lie.
     func testALookAtTheSourcesFromTheLastChapterDoesNotFinish() {
         book.opened(essay("4"), at: at(0))

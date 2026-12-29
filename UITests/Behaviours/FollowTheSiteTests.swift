@@ -70,4 +70,33 @@ final class FollowTheSiteTests: FingerCase {
         }
         site.serve("b")
     }
+
+    /// An essay is taken off the website while it is open. The page that is on the device stays, at its line, and one step back leaves it to a
+    /// list that no longer has it. The reader had quit the app in that essay; it comes back at the next start, and the site's new list comes some
+    /// seconds later.
+    func testAnEssayTakenOffTheSiteStaysOpen() throws {
+        let site = try MadeUpSite(port: madeUpSite("AM_SITE_PORT")), essay = Essay.likelyStory
+        XCTAssertEqual(site.says("removedTitle"), essay.title, "the essay that the changed site no longer has")
+        let start = ["-uiTestingSiteAt", "\(site.port)"], own = ["AM_SITE_TEST_ID": UUID().uuidString], row = app.buttons["latest-" + essay.id].firstMatch
+        site.serve("a")
+        launch(.keeping, start, environment: own)
+        openEssay(essay)
+        for _ in 0..<3 { drag(-0.7 * readable.height) }
+        sleep(1)
+        guard let mark = whereTheReaderStands() else { return }
+        site.serve("b")
+        site.holdItsList(for: 6)
+        let asked = site.timesAsked("/app.json")
+        quitAndComeBack(start, environment: own)
+        articleShown("the essay, after a quit", within: Self.patienceAtStart)
+        XCTAssertGreaterThan(site.timesAsked("/app.json"), asked, "the start asks the site for its list")
+        sleep(8)
+        site.holdItsList(for: 0)
+        XCTAssertGreaterThan(look(pagePart).ink, Self.blankInk, "the page still stands, though the site no longer has it")
+        standsWhereItStood(mark, "after the site's new list")
+        leaveTheReader()
+        goTo("Latest")
+        appears(app.buttons["latest-" + Essay.camera.id].firstMatch, "the list")
+        XCTAssertFalse(row.exists, "the new list was there: Latest has the essay no more")
+    }
 }
