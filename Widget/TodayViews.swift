@@ -55,7 +55,8 @@ enum WidgetData {
         guard let index = index() else { return [] }
         let links = Dictionary(index.pictures.compactMap { p in p.url.map { (p.id, $0) } }, uniquingKeysWith: { a, _ in a })
         var last: TodayEntry?
-        return TodaysPicture.timeline(index: index, count: count ?? kind.days, posters: ids).map { day in
+        return TodaysPicture.timeline(index: index, from: FastClock.seen(Date()), count: count ?? kind.days, posters: ids).map { d in
+            var day = d; day.date = FastClock.real(d.date)
             guard let entry = entry(day.pictureID, kind, size: size, date: day.date, link: links[day.pictureID]) else { return kept(last, on: day.date) }
             last = entry
             return entry

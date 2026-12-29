@@ -39,7 +39,7 @@ struct TodayProvider: TimelineProvider {
         guard !context.isPreview else {
             return completion(Timeline(entries: [WidgetData.opening(kind, size: size)], policy: .never))
         }
-        WidgetFirstDay.begin()               // the widget stands on a Home Screen
+        WidgetFirstDay.begin(now: FastClock.seen(Date()))               // the widget stands on a Home Screen
         let entries = WidgetData.entries(kind, size: size)
         // New days are asked for at each midnight, well inside the system's budget. When the system is late, the days in hand
         // go on: two more on the large ones, six on the small ones.

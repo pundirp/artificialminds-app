@@ -149,7 +149,7 @@ struct GalleryView: View {
     var body: some View {
         let pictures = model.index?.pictures.filter { $0.retired == nil } ?? []
         let byID = Dictionary(pictures.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
-        let today = model.index.flatMap { TodaysPicture.today(index: $0, now: now) }
+        let today = model.index.flatMap { TodaysPicture.today(index: $0, now: FastClock.seen(now)) }
         // Width from a GeometryReader, not from state (see HomeView: that feedback hung the iPhone).
         GeometryReader { g in
             let side = CGFloat(Layout.side)
