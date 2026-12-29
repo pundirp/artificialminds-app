@@ -17,6 +17,10 @@
       "says": "Top of page and Contents in the Menu lead there, from an essay and from the Gallery.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTopOfPageAndContentsDoTheirWork", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "try-behind", "says": "Scratch: the tester's try testBehindTheMenu.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryM12OldTests/testBehindTheMenu", "places": ["iPad Pro 13-inch"]} ] },
+    { "id": "try-top", "says": "Scratch: the tester's try testTopGliding.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/TryM12OldTests/testTopGliding", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
     { "id": "menu-load-more",
       "says": "The Menu starts with full rows of articles, the open one marked among them, and Load more brings the rest.",
       "tests": [
