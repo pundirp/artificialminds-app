@@ -1,4 +1,4 @@
-**Build 65, `d01942d0`: the walk is under way. Four of my five points hold on two iPhones and two iPads. Bold text on an iPhone and the eleven steps are left. My yes or no follows here.**
+**Build 65: `d01942d0` is ready for App Review: yes.** My five points and all eleven steps hold on iPhone and iPad.
 
 # WALK-10: the build of 28 December, and the tool for launch day
 
@@ -6,19 +6,20 @@
 
 | Job of brief 11 | State |
 |---|---|
-| 7. The way back, everywhere | Done on build 64, with two faults. From About and Privacy policy the arrow comes back to Settings on the four tabs. Over an essay, a page from Search or About itself it does not. All other ways that I have walked are right. The field in the Menu looks at titles alone on the tabs too. |
-| 6. Build 64, `e31b588b` | Done. The press, the juggle, nine of ten books and the eleven steps hold. It is not ready all the same: no, 1 fault, the way back in job 7. |
+| Build 65, `d01942d0` | Done. It is ready: yes. The way back to Settings and the field in the Menu are mended, and nothing else broke. |
+| 7. The way back, everywhere | Done on build 64, with two faults that build 65 mends. From About and Privacy policy the arrow comes back to Settings on the four tabs. Over an essay, a page from Search or About itself it does not. All other ways that I have walked are right. The field in the Menu looks at titles alone on the tabs too. |
+| 6. Build 64, `e31b588b` | Done. The press, the juggle, nine of ten books and the eleven steps hold. It was not ready all the same because of the way back in job 7. Build 65 replaces it. |
 | 2. The build meant for App Review | Done. `fb0194c2` is ready: yes. So is the newer `203406d9`. |
 | 1. The file that lets the app follow the website | Done. The tool is written, and the rehearsal of launch day held in all cases but one. The one is an essay that is taken off while a reader has it open. The tool now works around it, and I saw that this holds. |
 | 3. The reviewer who wants to say no | Done, with nine points below. None of them has to hold this build. |
-| 4. The app in other lives of a phone | Done, but for bold text on an iPhone. Contrast, motion, dark mode, the largest text, a full disk, four languages and bold text on iPad mini are right. |
+| 4. The app in other lives of a phone | Done. Contrast, motion, dark mode, the largest text, bold text, a full disk and four languages are right. |
 | 5. The website on a phone | Done. The search box does not jump by 417 pixels in Safari. All eleven essays, the five experiments, the menu and the folded appendix hold. Four small places do not fit, such as a line of Figure 3 that is cut in "A Likely Story". |
 
-**What the next agent has to do first, if I stop here:** finish the walk of build 65. The section below says which points are done. The branch `duet/walk11` holds the plans in `.github/duet/plans`, with a README that says how to start one. The branch `duet/app-json` holds the tool.
+**For the next agent:** no walk is open. The branch `duet/walk11` holds the plans in `.github/duet/plans`, with a README that says how to start one. The branch `duet/app-json` holds the tool of job 1.
 
 ## Build 65, `d01942d0`
 
-The builder's gate passed it, and it is on `main`. I made the build myself from that commit, and the site's copy stood at `22c1ba9b`. These are my five points and the eleven steps.
+The builder's gate passed it, and it is on `main`. The builder's full test had 259 of 264 right at once. Four tests on the iPad ran a second time and passed. One waits: at the largest text on iPhone SE, a card stands too high after a turn over an experiment. The builder had listed it before. I made the build myself from that commit, and the site's copy stood at `22c1ba9b`. These are my five points and the eleven steps.
 
 **1. The way back to Settings: mended.** I opened Settings over an essay, over a page from Search, over About, on Home and on Experiments. Then I opened "About Artificial Minds" on [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52427509949/round-1/pro/003-b1-es-a-arrow.jpg) and iPad Pro, and "Privacy policy" on iPhone SE and iPad mini. The arrow, the swipe and Escape led back to Settings in 60 of 60 tries. [Over a page from Search](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52427509949/round-1/ipad/022-b1-se-a-swipe.jpg).
 
@@ -34,6 +35,29 @@ The builder's gate passed it, and it is on `main`. I made the build myself from 
 - **Contents** shows the numbers and the sections in [the Law](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52428442015/round-1/pro/011-c1-law.jpg), [“Same Camera, New Lens”](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52428442015/round-1/pro/014-c1-lens.jpg), [“A Likely Story”](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52428442015/round-1/se/020-c1-four.jpg) and [“How Attention Works in a Transformer”](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52428442015/round-1/pro/023-c1-six.jpg). A tap on 2.4 of the Law opens [2.4](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52428442015/round-1/pro/012-c1-law-go.jpg).
 - **The icon of Copy link** gets its red clipboard and is a chain again after two seconds, on [iPhone 17 Pro and iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/copy-link.jpg) and on both iPads. A second tap plays it again.
 - **"About Still Point"** stands in [the Menu over the gallery](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52428442015/round-1/pro/028-c5-menu.jpg), and [the Menu on Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52428442015/round-1/pro/031-c5-home.jpg) does not have it. It opens [the introduction](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52428442015/round-1/pro/029-c5-go.jpg).
+- **In the iPad's column** a tap on 2.4 opens [the Law](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-1/ipad/003-c9-law-go.jpg) and [“A Likely Story”](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-1/ipad/005-c9-four-go.jpg) at that section, and the dot stands beside it.
+
+**4. Bold text on an iPhone: right.** The app's own words are bold and none is cut, and with Reduce Transparency every sheet is solid: [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-2/pro/060-t-home-bold.jpg), [the gallery](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-2/pro/063-t-gal-bold.jpg), [the Menu](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-2/pro/065-t-menu-bold.jpg), [Search](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-2/pro/066-t-typed-bold.jpg), [Settings](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-2/pro/067-t-set-bold.jpg) and [Contents](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-2/pro/074-q-bold-contents.jpg). The essays keep their usual weight, as on iPad mini.
+
+**5. The logo: as before.** On iPhone SE I pressed it, held it, slid off it, turned the phone under the finger and tapped it on every kind of screen, as in job 6. [It sinks, and the dots change places](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-10/logo-65.jpg). After every try the name is the same to the pixel as at the start.
+
+**The eleven steps.** Each step ran on a fresh install. The words of `Submission/REVIEW-NOTES.md` at `d01942d0` fit what I saw.
+
+| Step | iPhone 17 Pro | iPad Pro 13 |
+|---|---|---|
+| 1. Offline | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-1/pro/005-r1-essay-open.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-1/ipad/009-r1-essay-open.jpg) |
+| 2. Home | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-1/pro/013-r2-band.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-1/ipad/017-r2-band.jpg) |
+| 3. Reader | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-1/pro/023-r3-contents.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-1/ipad/027-r3-contents.jpg) |
+| 4. Share | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-1/pro/032-r4-share.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-1/ipad/036-r4-share.jpg) |
+| 5. Menu | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-1/pro/040-r5-menu.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-1/ipad/044-r5-menu.jpg) |
+| 6. Settings | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-1/pro/051-r6-settings.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-1/ipad/054-r6-settings.jpg) |
+| 7. Search | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-2/pro/003-r7-typed.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-2/ipad/003-r7-typed.jpg) |
+| 8. Gallery | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-2/pro/011-r8-more.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-2/ipad/011-r8-more.jpg) |
+| 9. Experiments | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-2/pro/024-l9-marker.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-2/ipad/024-l9-marker.jpg) |
+| 10. Widget | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-2/pro/037-r10-placed.jpg) | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-2/ipad/037-r10-placed.jpg) |
+| 11. Spotlight | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-2/pro/050-r11b-scrolled.jpg), below the websites as the notes say | [holds](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-2/ipad/043-r11-typed.jpg) |
+
+**One small thing, and it can wait.** In the iPad's column the row "2.5 Can an AI be an inventor?" fits on one line. When the dot comes to it, [the words wrap to two lines](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-1/ipad/040-r4-end-share.jpg) and the rows below move down by one line.
 
 For job 2 I walked `fb0194c2` on 28 December 2026, on simulators. I made the build myself from that commit. The site's copy stood at `9a416fab`.
 
@@ -282,7 +306,7 @@ One of my pictures of Amazon's page showed the area that Amazon guesses for the 
 
 ### The new words for the store
 
-I read section 4 of `Submission/LISTING.md` at `e31b588b` against the app and the site's pages.
+I read section 4 of `Submission/LISTING.md` at `e31b588b` against the app and the site's pages. At `d01942d0` both sentences below are mended: the text now has a late order of flour, and "Most illustrations".
 
 - **"Follow a loaf of bread through a bakery."** No essay does this. "Your Order Is on the Truck" follows a bakery's late order of flour. The only loaf in it is a drawing on an envelope. I would write: "Follow a late order of flour to a bakery to understand how an artificial mind can tell a perfectly convincing lie."
 - **"Every illustration, from the smallest drawing in the margins to the works in Still Point Gallery, was created expressly for Artificial Minds."** "Same Camera, New Lens" says that its Figure C is redrawn from Apple's own, and "A Likely Story" says that a chart is redrawn from The Economist. "The AI-Future Canon" shows the covers of 70 books. A reader can take "every illustration" to cover those too. "Every drawing" with "apart from book covers" would be exact.
@@ -394,6 +418,7 @@ I walked every kind of screen on iPhone 17 Pro and iPad mini with the build `203
 | Increase Contrast | Nothing cut and nothing unreadable: [Settings](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361331629/round-1/pro/039-t-set-contrast.jpg), [an essay](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361331629/round-1/pro/042-q-contrast-open.jpg) |
 | Reduce Motion | The same screens, and nothing is missing: [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361331629/round-1/pro/052-t-home-still.jpg) |
 | Bold Text and Reduce Transparency, on iPad mini with `e31b588b` | The app's own words are bold, and every sheet is solid. Nothing is cut: [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52388184091/round-1/mini/026-t-home-bold.jpg), [Search](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52388184091/round-1/mini/032-t-typed-bold.jpg), [Settings](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52388184091/round-1/mini/033-t-set-bold.jpg). The essays keep their usual weight, because they are web pages. |
+| Bold Text, on iPhone 17 Pro with build 65 | The same as on iPad mini: [Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-2/pro/060-t-home-bold.jpg), [Latest](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-2/pro/062-t-latest-bold.jpg), [Settings](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52439655992/round-2/pro/067-t-set-bold.jpg) |
 | Dark mode | The app stays light everywhere, the keyboard too: [Search](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361331629/round-1/pro/078-t-typed-dark.jpg), [the menu of a picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361331629/round-1/pro/090-t-more-dark.jpg) |
 | The largest text | All words are whole and wrap, and every sheet scrolls to its end: [Latest](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361331629/round-2/pro/004-t-latest-ax5.jpg), [Settings](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361331629/round-2/pro/010-t-set-low-ax5.jpg), [Share](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361331629/round-2/mini/011-t-share-ax5.jpg) |
 | A full disk while the gallery is being kept | The switch goes back to off and says [Not enough space on this device](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361331629/round-2/pro/025-d-later.jpg). The gallery and the essays still open. With room again the switch [goes on and stays on](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52361331629/round-2/pro/035-d-free-later.jpg). |
@@ -420,10 +445,10 @@ I read all eleven essays and the five experiments from top to end on iPhone 17 P
 
 ## What I could not test
 
-- **A real iPhone or iPad.** Everything ran on simulators with my own build. I did not see build 63 from TestFlight.
+- **A real iPhone or iPad.** Everything ran on simulators with my own build. I did not see build 63 or build 65 from TestFlight.
 - **VoiceOver itself.** It does not run on a simulator.
 - **Real airplane mode.** My tests cut the app's own network.
-- **The live website.** The app showed the public copy of the site at `9a416fab`, and for build 64 at `22c1ba9b`, served from the same Mac. I put nothing on the live site.
+- **The live website.** The app showed the public copy of the site at `9a416fab`, and for builds 64 and 65 at `22c1ba9b`, served from the same Mac. I put nothing on the live site.
 - **What leaves the app.** I did not press Send a message, the rows of Share that open another app, or links to other websites. The one exception is "Find on Amazon" in job 6.
 - **The way back from About, in pictures.** My tool takes none of that page, because a person's name stands on it. I read the buttons in the bar there.
 - **A finger that lies on the logo while a second one taps.** I did it with a made event on a simulator, and the second finger tapped twice.
