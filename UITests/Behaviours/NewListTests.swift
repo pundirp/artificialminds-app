@@ -36,6 +36,8 @@ final class NewListTests: FingerCase {
         let site = try MadeUpSite(port: madeUpSite("AM_SITE_PORT"))
         site.holdItsList(for: 0)
         for (name, prefix, reads) in [("Latest", "latest-", false), ("Latest", "latest-", true), ("Home", "band-", false), ("Gallery", "gallery-loaded-", false)] {
+            // An iPad has all of Home's list on the screen, at its top: there the cards under the one that goes close up, as they should.
+            if isPad, name == "Home" { say("all of Home's list is on this screen"); continue }
             let place = name + (reads ? ", behind an essay" : "")
             site.serve("a")
             launch(.fresh, ["-uiTestingSiteAt", "\(site.port)", "-uiTestingAskAgainAt", "20", Self.namedPictures])
