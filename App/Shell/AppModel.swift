@@ -138,6 +138,9 @@ final class AppModel {
     var searchQuery = "" {
         didSet { if searchQuery != oldValue { searchSubmitted = false } }
     }
+    /// The row of the Menu's search that was opened, by which its results come back in Search where the reader left them.
+    struct SearchPlace { var words: String, row: String, expanded: Set<String> }
+    @ObservationIgnored var searchPlace: SearchPlace?
     /// One-shot target for an excerpt in the Gallery introduction. GalleryView consumes it after navigation.
     var gallerySearchLine: String?
     /// The Home card open when the reader left, so Back returns to it.

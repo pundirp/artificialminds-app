@@ -148,6 +148,7 @@ struct ReadingBar: View {
             else {
                 icon("am-search", Words.search, plays: searchPlays) {
                     searchPlays += 1
+                    model.searchPlace = nil
                     if back == nil { model.showSearch = true }
                     else { openMenu(searching: true) }
                 }.keyboardShortcut("f", modifiers: .command)
@@ -172,7 +173,7 @@ struct ReadingBar: View {
             ReadingMenu(current: piece?.id, page: back == nil ? nil : url, searching: searching, destination: { found, galleryLine, passage, words, submitted in
                 afterClose = {
                     if back == nil { model.openFromTheMenu(found, galleryLine: galleryLine, passage: passage, words: words, submitted: submitted) }
-                    else if passage { model.openResult(found, galleryLine: galleryLine) }
+                    else if passage { model.searchPlace = nil; model.openResult(found, galleryLine: galleryLine) }
                     else if found != url { model.open(found) }        // the article that is open is there already
                 }
                 menu = false

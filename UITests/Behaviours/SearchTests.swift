@@ -454,6 +454,17 @@ final class SearchTests: FingerCase {
         backToTheResults(hit, "the first result of the Menu's search")
         XCTAssertEqual(resultCount.label, alone, "the results of the Menu's search are there again")
         XCTAssertEqual(fieldInFront.value as? String, "octopus", "with their word")
+        // A result far down the list: Back leads to that row.
+        closeSearch()
+        _ = fromTheMenu("protein")
+        for _ in 0..<3 { drag(-0.6 * searchList.height, in: searchList) }
+        settledLook(searchList)
+        guard let far = everything().first(where: { $0.id == "search-row" && searchList.insetBy(dx: 0, dy: 30).contains($0.frame) }) else { return XCTFail("no sentence far down") }
+        tapWhere(far.frame)
+        articleShown("the article of a result far down")
+        goBack()
+        let same = app.buttons.matching(NSPredicate(format: "identifier == 'search-row' AND label == %@", far.label)).firstMatch
+        until("the result far down is in sight again") { isInReach(same) && searchList.contains(same.frame) }
         closeSearch()
         let field = searchInFull(for: "protein"), article = found("search-group", Essay.folding.title), before = resultCount.label
         follow(article, "an article among the results")

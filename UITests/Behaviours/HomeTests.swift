@@ -297,7 +297,8 @@ final class HomeTests: FingerCase {
     func testTheLogoGoesHomeFromEverywhereElse() {
         launch()
         openFromItsCard(.searchMe)
-        let map = openTheMenusMap(), mirror = app.buttons["The Mirror Search"].firstMatch
+        // Not the row of the same name in an iPad's column of contents, behind the Menu.
+        let map = openTheMenusMap(), mirror = app.scrollViews.containing(.button, identifier: "menu-articles").buttons["The Mirror Search"].firstMatch
         bring(mirror, "The Mirror Search in the site map", in: map)
         tap(mirror, "The Mirror Search in the site map")
         appears(app.buttons["Close"].firstMatch, "the experiment, with its Close")
