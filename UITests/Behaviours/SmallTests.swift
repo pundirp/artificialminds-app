@@ -44,12 +44,12 @@ final class SmallTests: FingerCase {
         try XCTSkipUnless(isPad)
         launch()
         makeTheWindowSmall()
-        goTo("Latest")
-        let row = app.buttons["latest-" + Essay.attention.id].firstMatch
-        bring(row, "the row")
-        tap(row, "the row")
+        _ = searchInFull(for: "memory")
+        tap(found("search-row"), "the first result")
         articleShown("Attention")
         for n in 0..<4 { keep("page \(n)") }
+        turn(.landscapeLeft)
+        for n in 0..<2 { keep("on its side \(n)") }
         XCTFail("the pictures are kept")
     }
 
