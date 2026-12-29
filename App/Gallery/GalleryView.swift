@@ -190,8 +190,17 @@ struct GalleryView: View {
                                 rest.move?.cancel()
                                 rest.place = nil
                                 model.gallerySearchLine = nil
-                                // All of it from its own line on, which also closes it.
-                                if target == .kicker { proxy.scrollTo(Self.story, anchor: .top) } else { proxy.scrollTo(target, anchor: .top) }
+                                guard target == .kicker else { return proxy.scrollTo(target, anchor: .top) }
+                                // All of it from its own line on, which also closes it. A list that still glides under the Menu would go on
+                                // from there, so it is asked until the glide is over. A finger ends that.
+                                proxy.scrollTo(Self.story, anchor: .top)
+                                rest.move = Task { @MainActor in
+                                    for _ in 0..<12 {
+                                        try? await Task.sleep(for: .milliseconds(200))
+                                        guard !Task.isCancelled else { return }
+                                        proxy.scrollTo(Self.story, anchor: .top)
+                                    }
+                                }
                             }
                         } label: {
                             // Leading too when the largest sizes wrap it: a button centres its lines.

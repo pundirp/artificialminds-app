@@ -278,7 +278,7 @@ final class MenuTests: FingerCase {
         XCTAssertFalse(story.exists, "the introduction is closed at first")
         for state in ["closed", "open"] {
             readPastOneScreen()
-            readPastOneScreen()
+            flick()                          // the list still glides as the Menu comes up
             openMenu()
             tap(app.buttons["menu-still-point"].firstMatch, "About Still Point in the Menu, with the introduction \(state)")
             goes(app.buttons["tile-1"].firstMatch, "the Menu, after About Still Point")

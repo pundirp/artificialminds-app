@@ -46,6 +46,8 @@ struct SearchContent: View {
     @Environment(\.dismiss) private var dismiss
     @State private var results: SearchResults = .empty
     @State private var resultsPosition = ScrollPosition()
+    /// The row to bring into sight once the list has been drawn (backToItsPlace).
+    @State private var backAt: String?
     /// A finger that scrolls the list opens nothing in it.
     @State private var drag = DragGuard()
     @State private var expanded = Set<String>()
@@ -86,17 +88,24 @@ struct SearchContent: View {
                 if let rest, query.allSatisfy(\.isWhitespace) {
                     rest
                 } else {
-                    ScrollView {
-                        // The site map's order and the search engine's matches (AMCore OutlineLayout).
-                        LazyVStack(alignment: .leading, spacing: 0) {
-                            ForEach(items) { row($0) }
+                    ScrollViewReader { proxy in
+                        ScrollView {
+                            // The site map's order and the search engine's matches (AMCore OutlineLayout).
+                            LazyVStack(alignment: .leading, spacing: 0) {
+                                ForEach(items) { row($0) }
+                            }
+                            .padding(.top, SheetGrid.first)
+                            .padding(.bottom, SheetGrid.foot)
+                            .watchesDrags(drag)
                         }
-                        .padding(.top, SheetGrid.first)
-                        .padding(.bottom, SheetGrid.foot)
-                        .watchesDrags(drag)
+                        .scrollPosition($resultsPosition)
+                        .scrollDismissesKeyboard(.interactively)
+                        .onChange(of: backAt) { _, row in
+                            guard let row else { return }
+                            backAt = nil
+                            proxy.scrollTo(row, anchor: .center)
+                        }
                     }
-                    .scrollPosition($resultsPosition)
-                    .scrollDismissesKeyboard(.interactively)
                 }
             }
             .onSheetGrid()
@@ -129,14 +138,17 @@ struct SearchContent: View {
                     if results == .empty {
                         results = model.search?.searchForReader(q, pass: .searchKey) ?? .empty
                     }
+                    backToItsPlace()
                     _ = lens.looks(after: results.status)
                     return
                 }
                 results = model.search?.searchForReader(q, pass: .typing) ?? .empty
+                backToItsPlace()
                 if results.status == .tooShort { _ = lens.looks(after: .tooShort) }      // cleared: it starts anew
                 try? await Task.sleep(for: .milliseconds(400))
                 guard !Task.isCancelled, !submitted else { return }
                 results = model.search?.searchForReader(q, pass: .paused) ?? .empty
+                backToItsPlace()
                 if lens.looks(after: results.status) { glances += 1 }
             }
             // VoiceOver says what was found a second and a half after the last letter, or after Search, so a slow
@@ -186,7 +198,18 @@ struct SearchContent: View {
 
     private static let names: [OutlineItem.Kind: String] = [.article: "search-group", .section: "search-section", .sentence: "search-row", .more: "search-more"]
 
+    /// Back at the row that was opened in the Menu, once the list has it.
+    private func backToItsPlace() {
+        guard readerDestination == nil, let place = model.searchPlace else { return }
+        guard place.words == query else { model.searchPlace = nil; return }
+        expanded = place.expanded
+        guard items.contains(where: { $0.id == place.row }) else { return }      // the fuller pass may bring it
+        model.searchPlace = nil
+        backAt = place.row
+    }
+
     private func choose(_ item: OutlineItem) {
+        if readerDestination != nil, item.kind != .more { model.searchPlace = .init(words: query, row: item.id, expanded: expanded) }
         if item.kind == .more { expanded.insert(item.articleID) }
         else if let page = item.page, let line = item.line { openPage(page, line: line) }
         else { open(item) }
