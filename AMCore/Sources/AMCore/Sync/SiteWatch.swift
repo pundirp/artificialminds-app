@@ -53,7 +53,7 @@ public final class SiteWatch {
                 if !site.isGone() {
                     if !owes { runs = false; return }
                 } else {
-                    continue        // the list did not come: whether the site is still there is asked at once
+                    runs = false; return    // SCRATCH FAULT: as it was, nobody asks on
                 }
             }
             await site.pause(pause)

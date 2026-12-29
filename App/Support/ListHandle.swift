@@ -30,7 +30,7 @@ final class ListHandle {
     /// Waits until no list on the screen moves: no finger is on one, none glides on, and none is on its way to its top after a tap on the tab or
     /// the clock. A newer list that went in then would stop it. A list that goes on moving by itself for four seconds is waited for no longer.
     static func rest() async {
-        var looks = 0
+        var looks = 40      // SCRATCH FAULT: it waits for nothing
         while looks < 40 {
             // While a finger has a list, and while it glides on, the main thread's loop is in a mode of its own.
             await withCheckedContinuation { c in RunLoop.main.perform(inModes: [.default]) { c.resume() } }
