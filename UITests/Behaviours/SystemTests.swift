@@ -28,7 +28,7 @@ final class SystemTests: FingerCase {
 
         let begins = "Before It Falls"
         XCTAssertEqual(says["first day"], begins, "the widget's first day")
-        XCTAssertEqual(says["second day"], tomorrow == begins ? says["second day"] : tomorrow, "from the second day on the shared order holds")
+        XCTAssertEqual(says["second day"], tomorrow == begins ? today : tomorrow, "the second day has the shared order's picture, or the one that the first day pushed aside")
         XCTAssertNotEqual(says["second day"], begins, "the first day's picture does not come twice")
         XCTAssertEqual(Set((says["in the list"] ?? "").components(separatedBy: ", ")), [begins], "the list where people add widgets, in each size")
         launch(.keeping)
