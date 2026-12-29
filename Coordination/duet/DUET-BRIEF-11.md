@@ -1,4 +1,4 @@
-New, 28 December, 16:55 New York: job 7 at the end of this brief comes first. Build 64 will not be submitted; build 65 follows tonight. Finish the walk that is running, and start no other walk of build 64.
+GO for build 65: d01942d0 (main; the version meant for App Review). Walk your own five points for build 65, then the eleven steps. Say yes or no in line 1 of WALK-10.md.
 
 # Brief 11 for Duet: the launch day, rehearsed
 
