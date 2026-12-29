@@ -10,8 +10,15 @@ d["rotation"] = {"start": today, "ids": ["held-up-to-the-window", "nearer-now", 
 json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False)
 p = "Widget/TodayViews.swift"
 s = open(p).read()
+zone = "calendar: { var c = Calendar(identifier: .gregorian); c.timeZone = TimeZone(secondsFromGMT: %d)!; return c }()" % off
 a = "count: count ?? kind.days, posters: ids)"
 assert s.count(a) == 1
-s = s.replace(a, "count: count ?? kind.days, calendar: { var c = Calendar(identifier: .gregorian); c.timeZone = TimeZone(secondsFromGMT: %d)!; return c }(), posters: ids)" % off)
+s = s.replace(a, "count: count ?? kind.days, " + zone + ", posters: ids)")
+open(p, "w").write(s)
+p = "Widget/TodaysPictureWidget.swift"
+s = open(p).read()
+a = "WidgetFirstDay.begin()"
+assert s.count(a) == 1
+s = s.replace(a, "WidgetFirstDay.begin(" + zone + ")")
 open(p, "w").write(s)
 print(at)

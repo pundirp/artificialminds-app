@@ -12,8 +12,8 @@ play() {  # TEST TAG FAMILY SECONDS
     -collect-test-diagnostics never -only-testing:ArtificialMindsUITests/M22WidgetProbe/$1 > ".gate/$name-$2.log" 2>&1
   { echo "M22 $name $2 ended with $?"; grep -hE "^Test Case .*(passed|failed)|: error: |^M22 " ".gate/$name-$2.log" | cut -c1-400; } | python3 -u Tests/gate/scrub.py
   xcrun simctl spawn "$id" log show --start "$t0" --style compact --predicate \
-    'eventMessage CONTAINS "M22SAY" OR eventMessage CONTAINS "too large" OR eventMessage CONTAINS "imageTooLarge" OR eventMessage CONTAINS "eload failed" OR eventMessage CONTAINS "memory limit" OR (eventMessage CONTAINS "TodaysPicture" AND eventMessage CONTAINS[c] "error")' > ".gate/$name-$2.sys" 2> /dev/null
-  { grep -oE "M22SAY .*|image being too large.{0,90}|TodaysPicture:system[A-Za-z]*:.{0,14}error: WidgetKit[^/]*|TodaysPicture.{0,160}[Ee]rror.{0,160}" ".gate/$name-$2.sys" | sed -E "s/0x[0-9a-f]+//g; s/[0-9]{4}-[0-9-]+T[0-9:-]+//g; s/[0-9A-F-]{36}//g" | sort | uniq -c | cut -c1-300 | sed "s/^/M22 $name $2: /"; } | python3 -u Tests/gate/scrub.py
+    'eventMessage CONTAINS "M22SAY" OR eventMessage CONTAINS "too large" OR eventMessage CONTAINS "imageTooLarge" OR eventMessage CONTAINS "eload failed" OR eventMessage CONTAINS "memory limit"' > ".gate/$name-$2.sys" 2> /dev/null
+  { grep -oE "M22SAY .*|image being too large.{0,90}|TodaysPicture:system[A-Za-z]*:.{0,14}error: WidgetKit[^/]*|TodaysPicture\] Reload failed.{0,200}" ".gate/$name-$2.sys" | sed -E "s/0x[0-9a-f]+//g; s/[0-9]{4}-[0-9-]+T[0-9:-]+//g; s/[0-9A-F-]{36}//g" | sort | uniq -c | cut -c1-300 | sed "s/^/M22 $name $2: /"; } | python3 -u Tests/gate/scrub.py
 }
 if [ "$mode" = plain ]; then
   play testAll all 0 900

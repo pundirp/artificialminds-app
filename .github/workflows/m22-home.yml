@@ -66,7 +66,7 @@ jobs:
             head -1 .gate/xcodegen.log
             rc=0
             xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$FIRST" \
-              -derivedDataPath "$PWD/DD" -enableCodeCoverage NO COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > ".gate/build.log" 2>&1 || rc=$?
+              -derivedDataPath "$PWD/DD" -enableCodeCoverage NO COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= > ".gate/build.log" 2>&1 || rc=$?
             { grep -E "error:|\*\* (TEST )?BUILD|warning: .*(Widget|Poster)" ".gate/build.log" || true; } | sort -u | head -40
             echo "M22 build ended with $rc"
             du -sk DD/Build/Products/Debug-iphonesimulator/ArtificialMinds.app/PlugIns/*.appex/* | awk '{print "M22 " $1 " KB " $2}' | sed 's#DD/.*/##' | head -20

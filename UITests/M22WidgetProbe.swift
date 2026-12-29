@@ -115,13 +115,25 @@ final class M22WidgetProbe: XCTestCase {
     func testAll() {
         XCUIApplication().launch(); sleep(3)
         for n in (env["M22_FAMILIES"] ?? "0 1 2").split(separator: " ").compactMap({ Int($0) }) { add(n) }
-        pages("plain"); tree("home-tree")
+        pages("plain"); tree("home-tree"); gallery("first-day")
         if pad {
             XCUIDevice.shared.orientation = .landscapeLeft; sleep(4); pages("turned")
             XCUIDevice.shared.orientation = .portrait; sleep(4)
         }
         taps()
         for name in ["Clear", "Tinted"] { look(name) }
+    }
+
+    /// The app's Gallery beside it: the same picture on the same day.
+    private func gallery(_ name: String) {
+        let app = XCUIApplication()
+        app.launch(); sleep(3)
+        let tab = app.tabBars.buttons["Gallery"].exists ? app.tabBars.buttons["Gallery"].firstMatch : app.buttons["Gallery"].firstMatch
+        if tab.waitForExistence(timeout: 10) { tab.tap() }
+        let today = app.buttons["gallery-today"].firstMatch
+        print("M22 the Gallery, \(name): \(today.waitForExistence(timeout: 15) ? today.label : "nothing")")
+        shot("gallery-\(name)")
+        home()
     }
 
     /// A tap on each widget opens the app at the picture.
@@ -166,7 +178,7 @@ final class M22WidgetProbe: XCTestCase {
         print("M22 \(Int(at - Date().timeIntervalSince1970)) s before the widget's midnight")
         if at - Date().timeIntervalSince1970 > 5 { shot("before-midnight") }
         while Date().timeIntervalSince1970 < at + 20, at - Date().timeIntervalSince1970 < 900 { sleep(5) }
-        shot("after-midnight-20s"); sleep(40); shot("after-midnight-60s"); pages("next-day")
+        shot("after-midnight-20s"); if !pad { gallery("after-midnight") }; sleep(40); shot("after-midnight-60s"); pages("next-day")
         // StandBy, if this simulator has it: locked, on its side.
         guard !pad else { return }
         XCUIDevice.shared.orientation = .landscapeLeft; sleep(2)
