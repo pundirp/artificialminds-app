@@ -6,7 +6,7 @@
 
 | Job of brief 11 | State |
 |---|---|
-| Build 65, `d01942d0` | Done. It is ready: yes. The way back to Settings and the field in the Menu are mended, and nothing else broke. |
+| Build 65, `d01942d0` | Done. It is ready: yes. The way back to Settings and the field in the Menu are mended, and I found nothing new that is broken. |
 | 7. The way back, everywhere | Done on build 64, with two faults that build 65 mends. From About and Privacy policy the arrow comes back to Settings on the four tabs. Over an essay, a page from Search or About itself it does not. All other ways that I have walked are right. The field in the Menu looks at titles alone on the tabs too. |
 | 6. Build 64, `e31b588b` | Done. The press, the juggle, nine of ten books and the eleven steps hold. It was not ready all the same because of the way back in job 7. Build 65 replaces it. |
 | 2. The build meant for App Review | Done. `fb0194c2` is ready: yes. So is the newer `203406d9`. |
