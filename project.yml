@@ -154,6 +154,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: org.artificial-minds.app.uitests
         TEST_TARGET_NAME: ArtificialMinds
+        GENERATE_INFOPLIST_FILE: YES
         SWIFT_VERSION: "5.0"
 
 schemes:
