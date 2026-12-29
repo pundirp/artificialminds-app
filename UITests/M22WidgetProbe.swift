@@ -32,7 +32,12 @@ final class M22WidgetProbe: XCTestCase {
 
     /// The Home Screen's edit state, and one entry of its Edit menu.
     private func edit(_ entry: String, optional: Bool = false) -> Bool {
-        board.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: pad ? 0.72 : 0.74)).press(forDuration: 1.8); sleep(2)
+        // An empty place of the Home Screen: on the first page that has one.
+        for _ in 0..<4 {
+            board.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: pad ? 0.72 : 0.66)).press(forDuration: 1.8); sleep(2)
+            if board.buttons["Edit"].firstMatch.waitForExistence(timeout: 3) { break }
+            home(); for _ in 0..<2 { swipe() }
+        }
         guard press("Edit", optional: optional) else { return false }
         return press(entry, optional: optional)
     }
@@ -41,9 +46,8 @@ final class M22WidgetProbe: XCTestCase {
         let field = board.searchFields.firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 15), "no search field")
         field.tap(); sleep(1)
-        if let old = field.value as? String, !old.isEmpty, old != field.placeholderValue {
-            field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: old.count))
-        }
+        let x = board.buttons["Clear text"].firstMatch
+        if x.exists, x.isHittable { x.tap(); sleep(1); field.tap(); sleep(1) }
         field.typeText(words); sleep(3)
         return board.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "Artificial Minds"))
     }
@@ -75,8 +79,8 @@ final class M22WidgetProbe: XCTestCase {
         (rows.first { $0.elementType == .cell || $0.elementType == .button } ?? rows.first ?? ours.firstMatch).tap()
         sleep(6)
         for _ in 0..<n {
-            board.coordinate(withNormalizedOffset: CGVector(dx: 0.75, dy: 0.55))
-                .press(forDuration: 0.05, thenDragTo: board.coordinate(withNormalizedOffset: CGVector(dx: pad ? 0.4 : 0.15, dy: 0.55)))
+            board.coordinate(withNormalizedOffset: CGVector(dx: pad ? 0.7 : 0.75, dy: 0.55))
+                .press(forDuration: 0.01, thenDragTo: board.coordinate(withNormalizedOffset: CGVector(dx: pad ? 0.5 : 0.15, dy: 0.55)), withVelocity: .fast, thenHoldForDuration: 0)
             sleep(2)
         }
         sleep(4); shot("add-\(n)")
@@ -156,6 +160,12 @@ final class M22WidgetProbe: XCTestCase {
         print("M22 \(Int(at - Date().timeIntervalSince1970)) s before the widget's midnight")
         if at - Date().timeIntervalSince1970 > 5 { shot("before-midnight") }
         while Date().timeIntervalSince1970 < at + 20, at - Date().timeIntervalSince1970 < 900 { sleep(5) }
-        shot("after-midnight-20s"); sleep(40); shot("after-midnight-60s")
+        shot("after-midnight-20s"); sleep(40); shot("after-midnight-60s"); pages("next-day")
+        // StandBy, if this simulator has it: locked, on its side.
+        guard !pad else { return }
+        XCUIDevice.shared.orientation = .landscapeLeft; sleep(2)
+        let lock = NSSelectorFromString("pressLockButton")
+        if XCUIDevice.shared.responds(to: lock) { XCUIDevice.shared.perform(lock) }
+        sleep(8); shot("standby-1"); sleep(10); shot("standby-2")
     }
 }

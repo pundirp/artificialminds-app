@@ -13,7 +13,7 @@ play() {  # TEST TAG FAMILY SECONDS
   { echo "M22 $name $2 ended with $?"; grep -hE "^Test Case .*(passed|failed)|: error: |^M22 " ".gate/$name-$2.log" | cut -c1-400; } | python3 -u Tests/gate/scrub.py
   xcrun simctl spawn "$id" log show --start "$t0" --style compact --predicate \
     'eventMessage CONTAINS "M22SAY" OR eventMessage CONTAINS "too large" OR eventMessage CONTAINS "imageTooLarge" OR eventMessage CONTAINS "eload failed" OR eventMessage CONTAINS "memory limit"' > ".gate/$name-$2.sys" 2> /dev/null
-  { grep -oE "M22SAY .*|image being too large.{0,90}|TodaysPicture:system[A-Za-z]*:.{0,14}error: WidgetKit[^/]*|\] Reload failed" ".gate/$name-$2.sys" | sort | uniq -c | cut -c1-300 | sed "s/^/M22 $name $2: /"; } | python3 -u Tests/gate/scrub.py
+  { grep -oE "M22SAY .*|image being too large.{0,90}|TodaysPicture:system[A-Za-z]*:.{0,14}error: WidgetKit[^/]*|Reload failed.{0,200}|.{0,60}(refus|exceed|jetsam).{0,120}" ".gate/$name-$2.sys" | sort | uniq -c | cut -c1-300 | sed "s/^/M22 $name $2: /"; } | python3 -u Tests/gate/scrub.py
 }
 if [ "$mode" = plain ]; then
   play testAll all 0 900
