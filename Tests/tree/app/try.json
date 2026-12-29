@@ -1,0 +1,188 @@
+{
+ "product": "app",
+ "area": "Try",
+ "order": 99,
+ "behaviours": [
+  {
+   "id": "m23-cardsbyclose",
+   "says": "Scratch testCardsByClose",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM23Tests/testCardsByClose",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch",
+      "iPhone Duo folded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m23-cardsbytheessay",
+   "says": "Scratch testCardsByTheEssay",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM23Tests/testCardsByTheEssay",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch",
+      "iPhone Duo folded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m23-listsbehindothertabsandafterarestart",
+   "says": "Scratch testListsBehindOtherTabsAndAfterARestart",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM23Tests/testListsBehindOtherTabsAndAfterARestart",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch",
+      "iPhone Duo folded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m23-listwhilealistgoestoitstop",
+   "says": "Scratch testListWhileAListGoesToItsTop",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM23Tests/testListWhileAListGoesToItsTop",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m23-listwhileacardopensandalistglides",
+   "says": "Scratch testListWhileACardOpensAndAListGlides",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM23Tests/testListWhileACardOpensAndAListGlides",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m23-ashorterlistattheend",
+   "says": "Scratch testAShorterListAtTheEnd",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM23Tests/testAShorterListAtTheEnd",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m23-apictureabovethereader",
+   "says": "Scratch testAPictureAboveTheReader",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM23Tests/testAPictureAboveTheReader",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch",
+      "iPhone Duo folded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m23-thesiteanswersbutitslisthangs",
+   "says": "Scratch testTheSiteAnswersButItsListHangs",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM23Tests/testTheSiteAnswersButItsListHangs",
+     "places": [
+      "iPhone SE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m23-aslowfirststartwhilereading",
+   "says": "Scratch testASlowFirstStartWhileReading",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM23Tests/testASlowFirstStartWhileReading",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m23-updateoverbuild65",
+   "says": "Scratch testUpdateOverBuild65",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM23Tests/testUpdateOverBuild65",
+     "places": [
+      "iPhone SE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m23-listswithodddates",
+   "says": "Scratch testListsWithOddDates",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM23Tests/testListsWithOddDates",
+     "places": [
+      "iPhone SE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m23-throwsaresmooth",
+   "says": "Scratch testThrowsAreSmooth",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM23Tests/testThrowsAreSmooth",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch"
+     ]
+    }
+   ]
+  }
+ ]
+}

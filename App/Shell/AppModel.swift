@@ -306,6 +306,9 @@ final class AppModel {
     func start() async {
         guard !started else { return }
         started = true
+        #if DEBUG
+        TryKill.listen(self)
+        #endif
         watchTheClock()
         store?.sweepTemporary()
         // Check the saved catalog before restoring artwork. A partial store still needs its

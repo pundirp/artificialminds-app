@@ -144,6 +144,25 @@ def main():
         shutil.copytree(b, os.path.join(out, name))
         write(os.path.join(out, name), "app.json", body)
 
+    def version(name, change, base=a):          # scratch: other lists over the same files
+        shutil.copytree(base, os.path.join(out, name))
+        i = json.loads(app_a if base == a else app_b)
+        change(i)
+        write(os.path.join(out, name), "app.json", json.dumps(i, ensure_ascii=False, indent=1).encode("utf-8"))
+
+    def named(i, title):
+        next(p for p in i["pieces"] if p["id"] == "10")["title"] = title
+
+    def older(i): i["generated"] = "2026-12-01T07:00:00Z"; named(i, "Older List")
+    def equal(i): named(i, "Equal List")
+    def newer(i): i["generated"] = "2026-12-30T07:00:00Z"; named(i, "Newer List")
+    def nodate(i): i.pop("generated", None); named(i, "No Date List")
+    def baddate(i): i["generated"] = "yesterday"; named(i, "Bad Date List")
+    def few(i): i["pieces"] = [p for p in i["pieces"] if p["id"] not in ("5", "8", "9", "6b")]
+    def above(i): i["pictures"].insert(2, dict(pic))
+    for f in (older, equal, newer, nodate, baddate, few, above):
+        version(f.__name__, f)
+
     expect = {"word": WORD, "newSentence": NEW_SENTENCE, "aboutSentence": ABOUT_SENTENCE, "newTitle": NEW_TITLE,
               "newText": NEW_TEXT, "pictureTitle": PICTURE_TITLE, "removedTitle": removed["title"],
               "essayTitle": p10["title"], "heroBytesA": len(read(a, hero)), "heroBytesB": len(new_hero),

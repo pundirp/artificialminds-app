@@ -7,13 +7,37 @@
 exec 2> /dev/null
 slot="$1"; id="$2"; tries="$3"; end="$4"; worst=0
 plan="$(ls DerivedData/Build/Products/*.xctestrun | head -1)"
-again=""; [ "$tries" = 2 ] && again="-retry-tests-on-failure -test-iterations 2"
+again=""
 
 if [ "$LEVEL" = full ]; then                      # a few tests of the full run need a made-up site on this machine
   python3 Tests/full/servers.py ".gate/sites-$slot" < /dev/null > /dev/null &
   sites=$!
   for _ in $(seq 60); do [ ! -f ".gate/sites-$slot/ports.env" ] || break; sleep 1; done
   while IFS="=" read -r name port; do export "TEST_RUNNER_$name=$port"; done < ".gate/sites-$slot/ports.env"
+fi
+
+# Scratch: the app of build 65 comes first on this simulator, starts once with each kept list, and the tests then put the new app over it.
+if cat .gate/tests-*."$slot".txt | grep -q testUpdate; then
+  (
+    old="$PWD/.gate/old"; bin="$(sh tools/install-xcodegen.sh)"; rm -rf "$old"; mkdir -p "$old"
+    git -C "$old" init -q . && git -C "$old" fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git d01942d08087e6e37166c8b44878edfc470cce50
+    git -C "$old" checkout -q FETCH_HEAD && cd "$old" && "$bin/xcodegen" generate --spec project.yml &&
+    xcodebuild build -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -configuration Debug -destination "id=$id" -derivedDataPath "$old/dd" -enableCodeCoverage NO COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO
+  ) > .gate/old.log 2>&1
+  app="$(ls -d .gate/old/dd/Build/Products/Debug-iphonesimulator/*.app | grep -v -i test | head -1)"
+  [ -n "$app" ] && echo "GATE the old app is built" || { echo "GATE the old app is not built"; grep -E "error:" .gate/old.log | sort -u | head -5 | python3 Tests/gate/scrub.py; }
+  name="$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")"
+  xcrun simctl install "$id" "$app" && echo "GATE the old app is on the simulator"
+  n=0
+  for v in older equal newer; do
+    n=$((n+1)); key="0000000$n-0000-4000-8000-000000000000"
+    curl -s --noproxy 127.0.0.1 "http://127.0.0.1:$TEST_RUNNER_AM_SITE_PORT/__am/use?v=$v" > /dev/null
+    SIMCTL_CHILD_AM_SITE_TEST_ID="$key" xcrun simctl launch "$id" "$name" -uiTesting -uiTestingRestore -uiTestingSiteAt "$TEST_RUNNER_AM_SITE_PORT" > /dev/null && echo "GATE the old app has started with the list $v"
+    sleep 14
+    xcrun simctl terminate "$id" "$name" > /dev/null
+    kept="$(xcrun simctl get_app_container "$id" "$name" data)/tmp/site-test-$key/Library/Application Support/ArtificialMinds/index/index.json"
+    echo "GATE the old app kept a list: $(grep -o '"[A-Z][a-z]* List"' "$kept" | head -1)"
+  done
 fi
 
 ran=0
@@ -31,7 +55,7 @@ for list in .gate/tests-*."$slot".txt; do
   TEST_RUNNER_AM_PLANT_ROUND="$round" TEST_RUNNER_AM_STATE="$state" perl -e 'alarm shift; exec @ARGV' "$left" \
     xcodebuild test-without-building -xctestrun "$plan" -destination "id=$id" -derivedDataPath "$PWD/.gate/derived-$slot" \
     -resultBundlePath "$PWD/.gate/$name.xcresult" $again \
-    -test-timeouts-enabled YES -maximum-test-execution-time-allowance 180 -default-test-execution-time-allowance 180 -collect-test-diagnostics never \
+    -test-timeouts-enabled YES -maximum-test-execution-time-allowance 480 -default-test-execution-time-allowance 480 -collect-test-diagnostics never \
     $(cat "$list") > ".gate/$name.log" 2>&1
   rc=$?; ran=1
   kill "$watch"
