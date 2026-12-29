@@ -4,38 +4,6 @@
  "order": 99,
  "behaviours": [
   {
-   "id": "m19-cardsbyclose",
-   "says": "Scratch testCardsByClose",
-   "tests": [
-    {
-     "level": "full",
-     "kind": "screen",
-     "test": "UITests/Behaviours/TryM19Tests/testCardsByClose",
-     "places": [
-      "iPhone SE",
-      "iPad Pro 13-inch",
-      "iPhone Duo folded"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "m19-cardsbytheessay",
-   "says": "Scratch testCardsByTheEssay",
-   "tests": [
-    {
-     "level": "full",
-     "kind": "screen",
-     "test": "UITests/Behaviours/TryM19Tests/testCardsByTheEssay",
-     "places": [
-      "iPhone SE",
-      "iPad Pro 13-inch",
-      "iPhone Duo folded"
-     ]
-    }
-   ]
-  },
-  {
    "id": "m19-gonefromlatest",
    "says": "Scratch testGoneFromLatest",
    "tests": [
@@ -66,86 +34,13 @@
    ]
   },
   {
-   "id": "m19-takenoffsoonafteritsopening",
-   "says": "Scratch testTakenOffSoonAfterItsOpening",
+   "id": "m19-thefirststarthasthesiteslist",
+   "says": "Scratch testTheFirstStartHasTheSitesList",
    "tests": [
     {
      "level": "full",
      "kind": "screen",
-     "test": "UITests/Behaviours/TryM19Tests/testTakenOffSoonAfterItsOpening",
-     "places": [
-      "iPhone SE",
-      "iPad Pro 13-inch"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "m19-galleryplaceaftertheclock",
-   "says": "Scratch testGalleryPlaceAfterTheClock",
-   "tests": [
-    {
-     "level": "full",
-     "kind": "screen",
-     "test": "UITests/Behaviours/TryM19Tests/testGalleryPlaceAfterTheClock",
-     "places": [
-      "iPhone SE",
-      "iPad Pro 13-inch"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "m19-duologoasthestandingtest",
-   "says": "Scratch testDuoLogoAsTheStandingTest",
-   "tests": [
-    {
-     "level": "full",
-     "kind": "screen",
-     "test": "UITests/Behaviours/TryM19Tests/testDuoLogoAsTheStandingTest",
-     "places": [
-      "iPhone Duo folded"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "m19-processendsinthebackground",
-   "says": "Scratch testProcessEndsInTheBackground",
-   "tests": [
-    {
-     "level": "full",
-     "kind": "screen",
-     "test": "UITests/Behaviours/TryM19Tests/testProcessEndsInTheBackground",
-     "places": [
-      "iPhone SE",
-      "iPad Pro 13-inch"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "m19-alookatthesourcesisnotread",
-   "says": "Scratch testALookAtTheSourcesIsNotRead",
-   "tests": [
-    {
-     "level": "full",
-     "kind": "screen",
-     "test": "UITests/Behaviours/TryM19Tests/testALookAtTheSourcesIsNotRead",
-     "places": [
-      "iPhone SE"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "m19-processendsbehindanotherpage",
-   "says": "Scratch testProcessEndsBehindAnotherPage",
-   "tests": [
-    {
-     "level": "full",
-     "kind": "screen",
-     "test": "UITests/Behaviours/TryM19Tests/testProcessEndsBehindAnotherPage",
+     "test": "UITests/Behaviours/TryM19Tests/testTheFirstStartHasTheSitesList",
      "places": [
       "iPhone SE"
      ]

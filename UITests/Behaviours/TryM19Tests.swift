@@ -549,9 +549,9 @@ final class TryM19Tests: FingerCase {
     /// The list still has the essay, its page is not there and was never on the device. Then the list loses it too.
     func testGoneFromLatest() throws {
         let (s, start, own) = try site()
-        s.serve("c")
+        s.serve("a")
         launch(.keeping, start, environment: own)
-        goTo("Latest"); ask(s, "c")
+        sleep(4); goTo("Latest"); ask(s, "c")
         let new = newRow(s)
         appears(new, "the new essay in Latest", within: 15)
         develop(film(12) { tap(new, "the new essay") }, "its page is not there")
@@ -567,9 +567,9 @@ final class TryM19Tests: FingerCase {
     /// The same over another essay, by the Menu.
     func testGoneOverAnotherEssay() throws {
         let (s, start, own) = try site()
-        s.serve("c")
+        s.serve("a")
         launch(.keeping, start, environment: own)
-        ask(s, "c"); sleep(3)
+        sleep(4); ask(s, "c"); sleep(3)
         openEssay(.law); drag(-0.7 * readable.height); drag(-0.7 * readable.height); showTheBar(); sleep(1)
         let mark = whereTheReaderStands()
         openTheNewOne()
@@ -667,5 +667,25 @@ final class TryM19Tests: FingerCase {
             until("the page is back", within: 15) { isUp(.law) }
             if let mark { standsWhereItStood(mark, "after the background") }
         }
+    }
+
+    /// A first start on a new device, while the website has a newer list than the app carries.
+    func testTheFirstStartHasTheSitesList() throws {
+        let (s, start, own) = try site(), before = s.timesAsked("/app.json")
+        s.serve("b")
+        launch(.keeping, start, environment: own)
+        sleep(6)
+        goTo("Latest"); sleep(4)
+        say("FIRST the site's list was asked for \(s.timesAsked("/app.json") - before) times, the new essay is there: \(newRow(s).exists)")
+        shot("Latest at the first start")
+        openEssay(.law)
+        say("FIRST \(told.replacingOccurrences(of: "\n", with: " / "))")
+        leaveTheReader()
+        ask(s, "b"); sleep(3)
+        say("FIRST after asking once more: \(newRow(s).exists)")
+        quitAndComeBack(start, environment: own); sleep(5)
+        goTo("Latest"); sleep(1)
+        say("FIRST at the second start: \(newRow(s).exists)")
+        shot("Latest at the second start")
     }
 }
