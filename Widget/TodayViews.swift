@@ -102,26 +102,37 @@ struct PosterWords: View {
     var layout: PosterLayout
 
     /// The width of the widest line at a size of one point.
-    static func lineWidth(_ lines: [String]) -> Double {
+    nonisolated static func lineWidth(_ lines: [String]) -> Double {
         lines.map { ($0 as NSString).size(withAttributes: [.font: letters(100)]).width / 100 }.max() ?? 0
     }
 
-    private static func letters(_ size: Double) -> UIFont { UIFont(name: "IowanOldStyle-Roman", size: size) ?? .systemFont(ofSize: size) }
+    nonisolated private static func letters(_ size: Double) -> UIFont { UIFont(name: "IowanOldStyle-Roman", size: size) ?? .systemFont(ofSize: size) }
+
+    /// Where the picture of the label stands, from the label's own corner. Letters may run over the label (on an iPad mini they are
+    /// larger than its width allows), and a picture cuts what is outside it. So it is as wide as its widest line, and has some
+    /// points more on each side for a letter that leans out.
+    nonisolated static func frame(_ poster: WidgetPosters.Poster, _ layout: PosterLayout, spare: Double = 4) -> CGRect {
+        let longest = max(lineWidth(poster.lines) * layout.titleSize, lineWidth([Words.stillPoint]) * layout.stillPointSize * 1.1)
+        let width = max(layout.label.width, longest).rounded(.up), height = layout.label.height.rounded(.up)
+        return CGRect(x: poster.align == "center" ? (layout.label.width - width) / 2 : 0, y: 0, width: width, height: height)
+            .insetBy(dx: -spare, dy: -spare)
+    }
 
     /// The same label as a picture, each line in the middle of its height as in `body`. The widget's provider makes it away from
     /// the main thread, where a view cannot be drawn.
-    static func picture(_ poster: WidgetPosters.Poster, _ layout: PosterLayout) -> UIImage? {
-        let size = CGSize(width: layout.label.width, height: layout.label.height)
-        guard size.width > 0, size.height > 0 else { return nil }
+    nonisolated static func picture(_ poster: WidgetPosters.Poster, _ layout: PosterLayout, spare: Double = 4) -> UIImage? {
+        let frame = Self.frame(poster, layout, spare: spare)
+        guard layout.label.width > 0, layout.label.height > 0 else { return nil }
         let format = UIGraphicsImageRendererFormat()
         format.scale = 3
         format.opaque = false
         let color = UIColor(Color(poster: poster.color))
-        return UIGraphicsImageRenderer(size: size, format: format).image { _ in
+        return UIGraphicsImageRenderer(size: frame.size, format: format).image { _ in
             func write(_ line: String, _ letters: UIFont, tracking: Double, top: Double, height: Double) {
                 let text = NSAttributedString(string: line, attributes: [.font: letters, .foregroundColor: color, .kern: tracking])
                 let box = text.size()
-                text.draw(at: CGPoint(x: poster.align == "center" ? (size.width - box.width) / 2 : 0, y: top + (height - box.height) / 2))
+                text.draw(at: CGPoint(x: (poster.align == "center" ? (layout.label.width - box.width) / 2 : 0) - frame.minX,
+                                      y: top + (height - box.height) / 2 - frame.minY))
             }
             for (n, line) in poster.lines.enumerated() {
                 write(line, Self.letters(layout.titleSize), tracking: 0, top: Double(n) * layout.titleLine, height: layout.titleLine)
@@ -216,10 +227,12 @@ struct TodayView: View {
 
     @ViewBuilder private func words(_ poster: WidgetPosters.Poster, _ layout: PosterLayout) -> some View {
         if mode == .accented, let words = entry.words {
+            let frame = PosterWords.frame(poster, layout)
             Image(uiImage: words)
                 .resizable()
                 .widgetAccentedRenderingMode(.fullColor)
-                .frame(width: layout.label.width, height: layout.label.height)
+                .frame(width: frame.width, height: frame.height)
+                .offset(x: frame.minX, y: frame.minY)
         } else {
             PosterWords(poster: poster, layout: layout)
         }

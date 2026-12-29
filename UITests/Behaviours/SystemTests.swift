@@ -8,7 +8,7 @@ final class SystemTests: FingerCase {
     func testTheWidgetHasItsPictureFromTheBundle() {
         launch(.keeping, ["-uiTestingWidgets"])
         let told = app.staticTexts["widget-bundle-only"].firstMatch
-        until("the widget is read", within: 30) { told.exists && told.label != "not read" }
+        until("the widget is read", within: 60) { told.exists && told.label != "not read" }
         var says: [String: String] = [:]
         for line in told.label.components(separatedBy: "\n") {
             let parts = line.components(separatedBy: ": ")
@@ -31,6 +31,8 @@ final class SystemTests: FingerCase {
         XCTAssertEqual(says["second day"], tomorrow == begins ? today : tomorrow, "the second day has the shared order's picture, or the one that the first day pushed aside")
         XCTAssertNotEqual(says["second day"], begins, "the first day's picture does not come twice")
         XCTAssertEqual(Set((says["in the list"] ?? "").components(separatedBy: ", ")), [begins], "the list where people add widgets, in each size")
+        // On a clear or tinted Home Screen the words are a picture, and a picture cuts what does not fit: 99 titles at 18 widget sizes.
+        XCTAssertTrue((says["words"] ?? "").hasPrefix("1782 looked at, 0 cut, 0 off the poster"), "every title is whole on a clear Home Screen: \(says["words"] ?? "")")
         launch(.keeping)
         goTo("Gallery")
         appears(app.buttons["gallery-today"].firstMatch, "today's picture in the Gallery on the widget's first day")

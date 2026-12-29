@@ -72,6 +72,66 @@ struct WidgetPreview: View {
         let begun = WidgetData.entries(.small, size: small)
         says += ["first day: \(begun.first?.title ?? "")", "second day: \(begun.dropFirst().first?.title ?? "")",
                  "in the list: \(kinds.map { WidgetData.opening($0, size: design($0)).title }.joined(separator: ", "))"]
-        told = says.joined(separator: "\n")
+        let read = says
+        Task.detached {
+            let words = Self.words()
+            await MainActor.run { told = (read + [words]).joined(separator: "\n") }
+        }
+    }
+
+    /// The widget's sizes in points on iPhones, the Duo and iPads.
+    nonisolated private static let sizes: [(WidgetPosters.Kind, [CGSize])] = [
+        (.small, [141, 146, 158, 164.33, 170].map { CGSize(width: $0, height: $0) }),
+        (.medium, [(305.5, 141), (319, 146), (334, 158), (349.67, 164.33), (378.5, 170)].map { CGSize(width: $0.0, height: $0.1) }),
+        (.large, [(305.5, 305.5), (319, 318), (334, 354), (349.67, 365), (378.5, 378.5)].map { CGSize(width: $0.0, height: $0.1) }),
+        (.wide, [(634.5, 305.5), (795, 378.5), (860, 411)].map { CGSize(width: $0.0, height: $0.1) }),
+    ]
+
+    /// The words as a clear or tinted Home Screen has them, of every picture at every size: has the picture of the words all the ink
+    /// that the same words have in a picture with far more room, and does the ink stay on the poster?
+    nonisolated private static func words() -> String {
+        guard let posters = WidgetPosters.bundled else { return "words: none" }
+        var looked = 0, cut: [String] = [], over: [String] = []
+        for (kind, sizes) in Self.sizes {
+            for size in sizes {
+                for (id, of) in posters.pictures {
+                    let poster = of[kind], layout = WidgetData.layout(poster, design: posters.design[kind], size: size)
+                    guard let ink = Self.ink(PosterWords.picture(poster, layout)), let all = Self.ink(PosterWords.picture(poster, layout, spare: 16)) else { continue }
+                    looked += 1
+                    if ink.size != all.size { cut.append("\(id) \(kind.rawValue) \(size.width)") }
+                    let frame = PosterWords.frame(poster, layout), left = layout.label.x + frame.minX + ink.minX, top = layout.label.y + frame.minY + ink.minY
+                    if left < 0 || top < 0 || left + ink.width > layout.width || top + ink.height > layout.height { over.append("\(id) \(kind.rawValue) \(size.width)") }
+                }
+            }
+        }
+        return "words: \(looked) looked at, \(cut.count) cut, \(over.count) off the poster \((cut + over).prefix(5).joined(separator: ", "))"
+    }
+
+    /// The part of a picture that has ink, in points.
+    nonisolated private static func ink(_ picture: UIImage?) -> CGRect? {
+        guard let picture, let image = picture.cgImage else { return nil }
+        let w = image.width, h = image.height
+        var alpha = [UInt8](repeating: 0, count: w * h)
+        let drawn = alpha.withUnsafeMutableBytes { bytes -> Bool in
+            guard let c = CGContext(data: bytes.baseAddress, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w,
+                                    space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.alphaOnly.rawValue) else { return false }
+            c.draw(image, in: CGRect(x: 0, y: 0, width: w, height: h))
+            return true
+        }
+        guard drawn else { return nil }
+        var left = w, right = -1, top = h, bottom = -1
+        alpha.withUnsafeBufferPointer { a in
+            for y in 0..<h {
+                for x in 0..<w where a[y * w + x] > 40 {
+                    if x < left { left = x }
+                    if x > right { right = x }
+                    if y < top { top = y }
+                    bottom = y
+                }
+            }
+        }
+        guard right >= 0 else { return nil }
+        let s = picture.scale
+        return CGRect(x: Double(left) / s, y: Double(top) / s, width: Double(right - left + 1) / s, height: Double(bottom - top + 1) / s)
     }
 }
