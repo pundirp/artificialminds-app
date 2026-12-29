@@ -20,6 +20,12 @@ final class DragGuard {
     /// How many times a finger has come down on the list.
     fileprivate(set) var touches = 0
 
+    /// A list that still glides after a flick stands still where it is. Asked to go somewhere while it glides, it glides on from where it was.
+    func stopTheGlide() {
+        guard let list = pan?.view as? UIScrollView, list.isDecelerating else { return }
+        list.setContentOffset(list.contentOffset, animated: false)
+    }
+
     /// Runs a row's tap, unless the finger that lifts was scrolling the list.
     func tap(_ action: () -> Void) {
         // `-uiTestingOld DRAG`: as before the guard, so one run compares the two (Debug builds only).
