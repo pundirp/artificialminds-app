@@ -65,7 +65,7 @@ enum WidgetData {
     @MainActor
     static func entries(_ kind: WidgetPosters.Kind, size: CGSize, count: Int? = nil, posters ids: Set<String>? = WidgetPosters.bundledIDs) -> [TodayEntry] {
         guard let index = index(), let posters = WidgetPosters.bundled else { return [] }
-        let links = Dictionary(index.pictures.map { ($0.id, $0.url) }, uniquingKeysWith: { a, _ in a })
+        let links = Dictionary(index.pictures.compactMap { p in p.url.map { (p.id, $0) } }, uniquingKeysWith: { a, _ in a })
         var last: TodayEntry?
         return TodaysPicture.timeline(index: index, count: count ?? kind.days, posters: ids).map { day in
             guard let of = posters.pictures[day.pictureID] else { return kept(last, on: day.date) }
