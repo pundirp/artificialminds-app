@@ -52,7 +52,8 @@ final class NewListTests: FingerCase {
             let before = inSight(), asked = site.timesAsked("/app.json")
             XCTAssertFalse(before.isEmpty, "\(place): something far down is in sight")
             site.serve("b")
-            if reads, let id = before.keys.sorted().first(where: { $0 != "latest-" + Essay.likelyStory.id && isInReach(app.buttons[$0].firstMatch) }) {
+            // Not the Gallery, which is a tab, nor the essay that goes.
+            if reads, let id = before.keys.sorted().first(where: { !["latest-1", "latest-" + Essay.likelyStory.id].contains($0) && isInReach(app.buttons[$0].firstMatch) }) {
                 tap(app.buttons[id].firstMatch, "\(id) in Latest")
                 articleShown("the essay of \(id)")
             }

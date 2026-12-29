@@ -9,8 +9,6 @@ private struct LatestLayout: Equatable {
 private struct LatestOrigin {
     let pieceID: String
     let layout: LatestLayout
-    /// How far the list was scrolled past the row's top.
-    let past: CGFloat?
 }
 
 /// Separate row IDs from month headings and the tab's back-to-top marker.
@@ -51,7 +49,7 @@ struct LatestView: View {
                         TabOfflineNotice(listInset: CGFloat(Layout.side))
                         ForEach(sections, id: \.key) { section in
                             LatestMonth(section: section, wide: wide, columns: columns, needsConnection: $needsConnection) { id in
-                                origin = LatestOrigin(pieceID: id, layout: layout, past: list.past(id))
+                                origin = LatestOrigin(pieceID: id, layout: layout)
                             }
                         }
                     }
@@ -73,12 +71,8 @@ struct LatestView: View {
                         return
                     }
                     // Back can reveal the old dimensions one frame before a size change arrives.
-                    // Leave that row in place until the new layout or the reader's next scroll. After a turn there and back the
-                    // dimensions are the old ones too, and the list has lost its place: the row goes back to where it stood.
-                    guard saved.layout != layout else {
-                        if let past = saved.past { list.stand(past, past: saved.pieceID) }
-                        return
-                    }
+                    // Leave that row in place until the new layout or the reader's next scroll.
+                    guard saved.layout != layout else { return }
                     origin = nil
                     proxy.scrollTo(LatestTarget(pieceID: saved.pieceID), anchor: .top)
                 }
