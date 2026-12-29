@@ -92,6 +92,16 @@ def looks(sizes,pages=2,wall=True):
     if wall: a+=[HOST("media","busy"),V("wwall","busy"),L("held-busy"),LOOK("k-clear2","Clear"),L("held-busy-clear"),HOST("media","quiet"),V("wwall","quiet"),L("held-quiet-clear"),LOOK("k-def","Default","Small"),L("held-quiet")]
     return a
 P["looks"]=[{"pro":looks([0,1,2]),"ipad":looks([0,1,3]),"se":looks([1,0])}]
+# the words on a clear and on a tinted Home Screen, picture after picture: an iPad mini has the smallest widgets
+EDGE=[("suds","suds"),("thread","one-thread-of-quiet"),("lip","the-lip-of-the-far-field"),("meridian","the-black-meridian")]
+def clear(sizes,ids,pages=2):
+    a=[LAUNCH("a-open"),HOST("net","none","plane"),QUIT]+[ADD(k,"a-add%d"%k,stay=1) for k in sizes]
+    for n,i in EDGE: a+=PICK(i,n+"-p")+[LISTW(n+"-plain",pages=pages)]
+    a+=PICK(ids[0][1],ids[0][0])+[LISTW(ids[0][0]+"-plain",pages=pages),LOOK("k-clear","Clear",see=True),LISTW(ids[0][0]+"-clear",pages=pages)]
+    for n,i in ids[1:]: a+=PICK(i,n)+[LISTW(n+"-clear",pages=pages)]
+    return a+[LOOK("k-tint","Tinted"),LISTW(ids[-1][0]+"-tinted",pages=pages)]
+CIDS=[("held","held-up-to-the-window"),("suds","suds"),("thread","one-thread-of-quiet"),("bell","what-the-small-bell-kept"),("stones","the-stones-go-under-at-a-hands-depth"),("night","where-the-night-wears-thin"),("crowd","what-the-crowd-agrees-to"),("mirror","what-the-mirror-sees-when-you-leave")]
+P["clear"]=[{"mini":clear([0,1,2],CIDS),"se":clear([0,2],CIDS),"duo":clear([0,1],CIDS)}]
 # the list where people add widgets, right after the app was installed and again; the words Still Point; every size turned over
 def lists(n):
     a=[LAUNCH("a-open"),QUIT]
@@ -99,6 +109,14 @@ def lists(n):
     a+=[ADD(0,"l2",only=True,watch=6),ADD(0,"l3-word",only=True,words="Still Point",see=True),SWAP("this","new",True),ADD(0,"l4-never-opened",watch=12,see=True),LISTW("l4-home"),READ("l4-read"),ADD(n-1,"l5-last"),LISTW("l5-home")]
     return a
 P["lists"]=[{"se":lists(3),"pro":lists(3),"ipad":lists(4)}]
+# the sizes on their Home Screens, upright and on a side, the Duo closed and open; what VoiceOver finds; StandBy
+import layouts
+ELS=lambda n: dict(S(n,settle=0.5),**{"in":"springboard","dump":True,"all":True})
+def four(sizes,pages=3): return [LAUNCH("a-open"),HOST("net","none","plane"),QUIT]+[ADD(k,"a-add%d"%k,stay=1) for k in sizes]+PICK("eight-hundred-years-on-one-stone","stone")
+def sides(pages=3): return [LISTW("up",pages=pages),HOME,ELS("els"),ROT("left","tl"),WAIT(2),LISTW("side",pages=pages),HOST("pick","it-will-not-be-filled","p2"),LAUNCH("pl"),HOME,WAIT(3),LISTW("side2",pages=pages),TAP(0,"side-tap"),CLOSE("side-close"),ROT("portrait","tp"),WAIT(2),LISTW("up2",pages=pages)]
+def standby(): return [LISTW("up"),HOME,ELS("els"),ROT("left","tl"),V("wlock","lock"),WAIT(6),dict(S("sb-1"),**{"in":"springboard"}),WAIT(12),dict(S("sb-2"),**{"in":"springboard"}),V("wlock","lock2"),WAIT(4),dict(S("sb-3"),**{"in":"springboard"}),ROT("portrait","tp")]
+def duo_(): return [LISTW("closed"),HOME,ELS("els"),{"do":"duo","degrees":180,"name":"unfold","settle":3,"shot":False},LISTW("open"),TAP(1,"open-tap"),CLOSE("open-close"),HOME,ROT("left","tl"),WAIT(2),LISTW("open-side"),ROT("portrait","tp"),{"do":"duo","degrees":0,"name":"fold","settle":3,"shot":False},LISTW("closed-again")]
+P["turn"]=[{"ipad":four([0,1,2,3])+sides(4),"mini":four([0,1,2,3])+sides(4),"duo":four([0,1,2])+duo_(),"max":four([0,1,2])+standby()}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

@@ -1,8 +1,8 @@
-All 99 posters at the widgets' own sizes
+Ten short days with the app closed and no connection, and the first day
 app: a34afa25
-devices: ipad
-commit: 4d8ad10293312d44bb9b60f50be311602a4e07b6
+devices: pro ipad se
+commit: 3843f87bbc44eeccb2ebe6bf359fc054c0a037c4
 site: 22c1ba9b5565fd3fc0fa996e769403b3e51eaee7
 wait: 5
 where: mac
-try: 231050
+try: 233233
