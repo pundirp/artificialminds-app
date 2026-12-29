@@ -42,15 +42,17 @@ final class SmallTests: FingerCase {
 
     func testAddressesAgain() { testAddresses() }
 
-    /// The lost end of an animation comes while the test goes on: a box that never rests is still found by the picture.
+    /// After the cursor a box begins that never rests: the picture finds it.
     func testBoxAfterCursor() {
-        launch(environment: ["AM_CARET": "cursor"])
+        launch(environment: ["AM_CARET": "later"])
         let began = Date()
-        let field = search(for: "wa")
-        say("AFTER: a stretch by the picture took \(Int(Date().timeIntervalSince(began))) s, \(field.value ?? "")")
-        // A tap on a picture that moves for ever: the experiments' cards play while they are in sight.
+        let field = search(for: "wa"), f = field.frame
         let one = Date()
-        for _ in 0..<5 { tap(at: CGPoint(x: field.frame.midX, y: field.frame.midY)) }
-        say("AFTER: five taps took \(Date().timeIntervalSince(one)) s")
+        for _ in 0..<5 { tap(at: CGPoint(x: f.midX, y: f.midY)) }
+        say("AFTER: five taps by the picture took \(Date().timeIntervalSince(one)) s, \(Int(Date().timeIntervalSince(began))) s after the start")
+        while Date().timeIntervalSince(began) < 46 { usleep(200_000) }
+        let two = Date()
+        tap(at: CGPoint(x: f.midX, y: f.midY))
+        say("AFTER: one tap with the box took \(Int(Date().timeIntervalSince(two))) s")
     }
 }

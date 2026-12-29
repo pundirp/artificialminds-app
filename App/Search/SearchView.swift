@@ -423,6 +423,14 @@ struct PlainSearchField: UIViewRepresentable {
             v.backgroundColor = .red
             f.addSubview(v)
             UIView.animate(withDuration: 0.5, delay: 0, options: [.repeat, .autoreverse]) { v.alpha = 0 }
+            if kind == "later" {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 40) {
+                    let w = UIView(frame: CGRect(x: 160, y: 10, width: 14, height: 14))
+                    w.backgroundColor = .red
+                    f.addSubview(w)
+                    UIView.animate(withDuration: 0.5, delay: 0, options: [.repeat, .autoreverse]) { w.alpha = 0 }
+                }
+            }
         }
         func textFieldDidEndEditing(_ f: UITextField) { if parent.focused { parent.focused = false } }
 
