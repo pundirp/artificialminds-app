@@ -1,3 +1,5 @@
+**Build 65, `d01942d0`: the walk is under way. Points 1 and 2 of five hold on two iPhones and two iPads. My yes or no follows here.**
+
 # WALK-10: the build of 28 December, and the tool for launch day
 
 **Where this report stands**
@@ -12,14 +14,15 @@
 | 4. The app in other lives of a phone | Done, but for bold text on an iPhone. Contrast, motion, dark mode, the largest text, a full disk, four languages and bold text on iPad mini are right. |
 | 5. The website on a phone | Done. The search box does not jump by 417 pixels in Safari. All eleven essays, the five experiments, the menu and the folded appendix hold. Four small places do not fit, such as a line of Figure 3 that is cut in "A Likely Story". |
 
-**What the next agent has to do first, if I stop here:** walk build 65 when it stands, and begin with the two faults of job 7.
+**What the next agent has to do first, if I stop here:** finish the walk of build 65. The section below says which points are done. The branch `duet/walk11` holds the plans in `.github/duet/plans`, with a README that says how to start one. The branch `duet/app-json` holds the tool.
 
-1. Open Settings over an essay, over a page from Search and over About, then a row, then the arrow. It has to end at Settings.
-2. Type "therm" into the Menu's field on Home, on the gallery and over an essay. It has to find two articles.
-3. Look at the owner's other wishes on build 65: the numbers and the sections in Contents, the icon of Copy link, and "About Still Point" in the gallery's Menu.
-4. Switch on Bold Text on an iPhone and look at every screen.
+## Build 65, `d01942d0`
 
-The branch `duet/walk11` holds the plans for these walks in `.github/duet/plans`, with a README that says how to start one. The branch `duet/app-json` holds the tool.
+The builder's gate passed it, and it is on `main`. I made the build myself from that commit, and the site's copy stood at `22c1ba9b`. These are my five points and the eleven steps.
+
+**1. The way back to Settings: mended.** I opened Settings over an essay, over a page from Search, over About, on Home and on Experiments. Then I opened "About Artificial Minds" on [iPhone 17 Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52427509949/round-1/pro/003-b1-es-a-arrow.jpg) and iPad Pro, and "Privacy policy" on iPhone SE and iPad mini. The arrow, the swipe and Escape led back to Settings in 60 of 60 tries. [Over a page from Search](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52427509949/round-1/ipad/022-b1-se-a-swipe.jpg).
+
+**2. The field in the Menu: mended.** "therm" finds the same two articles in [the Menu on Home](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52427509949/round-1/pro/029-b6-menu-home.jpg), [on the gallery](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52427509949/round-1/pro/031-b6-menu-gallery.jpg) and [over an essay](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52427509949/round-1/pro/033-b6-menu-essay.jpg) as in [Search](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52427509949/round-1/pro/025-b6-home.jpg), at the last letter and with the keyboard still up. It is the same on [iPad Pro](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/52427509949/round-1/ipad/033-b6-menu-essay.jpg).
 
 For job 2 I walked `fb0194c2` on 28 December 2026, on simulators. I made the build myself from that commit. The site's copy stood at `9a416fab`.
 
