@@ -1,8 +1,8 @@
-Build 65: Contents, Copy link, the field in the Menu, About Still Point
+Build 65: the eleven steps, the logo, bold text on an iPhone
 app: main d01942d0
-devices: pro se ipad mini
+devices: pro ipad se
 commit: d01942d08087e6e37166c8b44878edfc470cce50
 site: 22c1ba9b5565fd3fc0fa996e769403b3e51eaee7
 wait: 5
 where: mac
-try: 015126
+try: 031630

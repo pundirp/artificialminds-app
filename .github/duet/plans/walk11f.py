@@ -127,6 +127,13 @@ def after(x=""):   # what comes after the way back to Settings: nothing may stay
     n="d6"+x; a+=[ROOT]+H()+[MENU(),T("f",id="menu-field",wait=2,settle=0.8,shot=False),CLR,TYPE("lying down\n","ty",settle=1.8,shot=False),T(n+"-go",id="search-row",wait=2,settle=2.4,shot=False),T(n+"-11",id="viewer-close",wait=2,settle=2),SHUT(n+"-12")]
     return a+[ROOT]
 P["b65c"]=[{"pro":A7+five(False)+after(),"se":A7+five(False)+newmenu(OPENP("4","v4",shot=False))+[LONG("v4",max=70),ROOT],"ipad":pad_(A7+five(True)+after()),"mini":pad_(A7+five(True))}]
+# on an iPad Contents is a column that stands open: its rows, a section tapped, and the mark right after it
+def column():
+    a=[]
+    for i,n,go in (("2b","c9-law","What a chatbot may call itself"),("4","c9-four","Who watermarks text today")):
+        a+=newmenu(OPENP(i,n))+[RE("rr",idhas="contents-",has=go,type="button"),T(n+"-go",idhas="contents-",has=go,type="button",wait=3,settle=2.6)]
+    return a+[ROOT]
+P["b65b"][0]["ipad"]=pad_(A7+column())+W1[0]["ipad"]+W1[1]["ipad"]
 if __name__=="__main__":
     R=P[sys.argv[1]]; o=sys.argv[2]; os.makedirs(o,exist_ok=True)
     for f in os.listdir(o): os.remove(o+"/"+f)
