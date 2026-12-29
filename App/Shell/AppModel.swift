@@ -353,7 +353,7 @@ final class AppModel {
 
         // The site can have answered already: the scene asks it as soon as it is active, before this has read what is stored. On a first start,
         // which takes longer, that was so each time, and the old list went over the new one and stayed until the next start.
-        if let initialIndex { apply(initialIndex) }
+        if let initialIndex, index == nil { apply(initialIndex) }
         trace("launch: stored index in")
         // Home's pictures, so that they stand in its first frame: decoded there they passed the main thread's limit, and
         // most rows of the iPad's list were grey boxes for 0.2 s. Only what is on the device; nothing is fetched.
@@ -620,7 +620,7 @@ final class AppModel {
                    r.status == 200, (r.headers["content-type"] ?? "").contains("icon") || (r.headers["content-type"] ?? "").hasPrefix("image/") {
                     setLink { $0.siteAnswered() }; probedOffline = false
                     // Asked for in any case: the last try, which counts for the ten minutes, was one that failed.
-                    await refresh(force: true)
+                    await refresh(force: false)
                     return
                 }
                 try? await Task.sleep(for: .seconds(pause))
