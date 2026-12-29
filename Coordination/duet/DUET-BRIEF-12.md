@@ -1,4 +1,4 @@
-GO: job 1 now, on build 65 (main d01942d0). Write into Coordination/duet-reports/WALK-12.md as you go, so that nothing is lost when your credits end.
+HOLD: do not start this brief. The owner saves the credits until the new experiments and the new widget are ready. A new brief follows then.
 
 # Duet, brief 12: read the experiments as a stranger
 
