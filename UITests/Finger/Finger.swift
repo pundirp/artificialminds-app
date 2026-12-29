@@ -545,7 +545,7 @@ extension FingerCase {
     }
 
     /// The window's own green button: a tap on the three small buttons makes them large, and the last one fills the screen.
-    private func fillTheScreen(_ whole: CGRect, file: StaticString, line: UInt) {
+    func fillTheScreen(_ whole: CGRect, file: StaticString, line: UInt) {
         if app.state != .runningForeground { app.activate() }
         knownWindow = nil
         guard window.width < whole.width - 1 else { return }

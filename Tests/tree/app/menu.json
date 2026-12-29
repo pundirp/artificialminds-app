@@ -17,6 +17,28 @@
       "says": "Top of page, Contents and About Still Point in the Menu lead there, from an essay and from the Gallery.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTopOfPageAndContentsDoTheirWork", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "small-a1", "says": "Scratch testA1Kill.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/testA1Kill", "places": ["iPad Pro 13-inch"]} ] },
+    { "id": "small-a2", "says": "Scratch testA2Kill.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/testA2Kill", "places": ["iPad Pro 13-inch"]} ] },
+    { "id": "small-a3", "says": "Scratch testA3Kill.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/testA3Kill", "places": ["iPad Pro 13-inch"]} ] },
+    { "id": "small-b1", "says": "Scratch testB1New.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/testB1New", "places": ["iPad Pro 13-inch"]} ] },
+    { "id": "small-b2", "says": "Scratch testB2Small.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/testB2Small", "places": ["iPad Pro 13-inch"]} ] },
+    { "id": "small-b3", "says": "Scratch testB3After.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/testB3After", "places": ["iPad Pro 13-inch"]} ] },
+    { "id": "small-b4", "says": "Scratch testB4AfterThat.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/testB4AfterThat", "places": ["iPad Pro 13-inch"]} ] },
+    { "id": "small-b5", "says": "Scratch testB5SmallAgain.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/testB5SmallAgain", "places": ["iPad Pro 13-inch"]} ] },
+    { "id": "small-b6", "says": "Scratch testB6FilledOnItsSide.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/testB6FilledOnItsSide", "places": ["iPad Pro 13-inch"]} ] },
+    { "id": "small-b7", "says": "Scratch testB7After.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/testB7After", "places": ["iPad Pro 13-inch"]} ] },
+    { "id": "small-b8", "says": "Scratch testB8AfterThat.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/testB8AfterThat", "places": ["iPad Pro 13-inch"]} ] },
     { "id": "menu-load-more",
       "says": "The Menu starts with full rows of articles, the open one marked among them, and Load more brings the rest.",
       "tests": [
