@@ -20,7 +20,7 @@ final class ContentsTests: FingerCase {
 
     /// Contents has the article's card, then its chapters and the appendix in order with their numbers. A chapter's row marks it, the card goes
     /// to the top, a part of the appendix stands open where it lands, an experiment's row opens the experiment, and the twelve networks
-    /// stand on the edge of their chapter, each marked when it was tapped. An article whose page lists numbered sections has them too, one
+    /// stand on the edge of their chapter, each marked when it was tapped. The dot wraps no words anew. An article whose page lists numbered sections has them too, one
     /// step in under their chapters, and one of them lands under the bar and is marked as a chapter is.
     func testContentsHoldsTheArticlesCardAndItsParts() {
         launch(page: Essay.likelyStory.path)
@@ -49,6 +49,14 @@ final class ContentsTests: FingerCase {
         let one = list.buttons["contents-sec1"].firstMatch, inner = list.buttons["contents-ch1"].firstMatch
         let edge = titleStart(bring(one, "the first chapter of the Law", in: list.frame.intersection(window)), numbered: true)
         XCTAssertGreaterThan(titleStart(bring(inner, "its first section", in: list.frame.intersection(window)), numbered: true), edge + 25, "a section stands one step in")
+        // The dot comes to a row whose words nearly fill it. They stay as they are, and so does all under them.
+        let tight = isPad ? "ch6b" : "ch11", before = words(of: tight)
+        goToChapter(tight)
+        _ = openContents()
+        until("the row is marked, and not \(marked)") { marked == [tight] }
+        let after = words(of: tight)
+        XCTAssertEqual(after.size.height, before.size.height, accuracy: 1, "the row of 2.5, or 4.1 on a phone, is as high with its mark as without")
+        XCTAssertLessThan(after.look.differs(from: before.look), 0.01, "and its words wrap where they did")
         goToChapter("ch8")
         let title = "AI inventors outside the United States"
         until("the section's title stands under the bar") {
@@ -144,6 +152,13 @@ final class ContentsTests: FingerCase {
         XCTAssertEqual(places, places.sorted(), "in their order")
     }
 
+    /// How large a row of Contents is, and a picture of its words, without the place of the dot at its right end.
+    private func words(of id: String) -> (size: CGSize, look: Look) {
+        let list = openContents(), row = list.buttons["contents-" + id].firstMatch
+        let f = bring(row, "the row \(id) in Contents", in: list.frame.intersection(window))
+        return (f.size, settledLook(CGRect(x: f.minX, y: f.minY + 4, width: f.width - 16, height: f.height - 8)))
+    }
+
     /// The chapters that the app marked while the page moved, and when, in its own words. It keeps its last 60 lines.
     private func passed() -> [(id: String, at: Double)] {
         let told = app.staticTexts.matching(NSPredicate(format: "identifier ENDSWITH '-trace' AND label CONTAINS 'contents passing '")).firstMatch
@@ -171,6 +186,7 @@ final class ContentsTests: FingerCase {
 
     private func theMarkedRowIsInSight(_ id: String) {
         XCTAssertFalse(app.scrollViews["contents-list"].firstMatch.exists, "no column of contents at the largest text")
+        let before = openContents().buttons["contents-" + id].firstMatch.frame.height
         goToChapter(id)
         // No finger moves the list between its opening and the look at it.
         let list = openContents(), row = list.buttons["contents-" + id].firstMatch, heading = any("contents-heading")
@@ -181,6 +197,7 @@ final class ContentsTests: FingerCase {
             }
         }
         inSight("as Contents opens")
+        XCTAssertEqual(row.frame.height, before, accuracy: 1, "the row is as high with its mark as without")
         XCTAssertEqual(layoutFaults().faults, [], "Contents at the largest text")
         guard !isPad else { return say("an iPad's sheet has room for the row on every side") }
         for side in [UIDeviceOrientation.landscapeRight, .portrait] {

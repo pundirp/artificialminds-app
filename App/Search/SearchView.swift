@@ -417,6 +417,7 @@ struct PlainSearchField: UIViewRepresentable {
         func textFieldDidBeginEditing(_ f: UITextField) {
             if !parent.focused { parent.focused = true }
             guard let kind = ProcessInfo.processInfo.environment["AM_CARET"], f.viewWithTag(77) == nil else { return }
+            f.tintColor = .clear
             let v = UIView(frame: kind == "box" ? CGRect(x: 160, y: 10, width: 14, height: 14) : CGRect(x: 160, y: 10, width: 2, height: 22))
             v.tag = 77
             v.backgroundColor = .red

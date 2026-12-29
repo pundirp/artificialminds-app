@@ -227,6 +227,31 @@
     p.send({ type: 'goto', steps, unlessMoved: true });
     check('Contents wins over delayed fragment', p.env.scrollY, 4000);
   }
+  // A page that has just opened is moved back to its top, not by the reader. The next try lands at the chapter again, and says so.
+  for (const ms of [40, 700, 1400]) {
+    const p = page(), when = 'back at the top after ' + ms + ' ms: ';
+    p.block('title', 90, 50);
+    p.block('ch1', 1080, 60);
+    p.block('ch2', 4080, 60);
+    p.start();
+    p.send({ type: 'ending', chapters: ['ch1', 'ch2'], links: [], sections: [] });
+    p.env.scrollTo = opts => { p.env.scrollY = opts.top; };      // WebKit's event comes later
+    const steps = [{ kind: 'heading', id: 'ch2' }], told = () => p.posted.filter(m => /^(place|passing|restoredPosition)$/.test(m.type));
+    p.send({ type: 'goto', steps, chosen: true });
+    p.advance(ms);
+    p.scroll(0);
+    p.advance(200);
+    check(when + 'nothing is marked', Number(told().pop().headingId === null), 1);
+    p.send({ type: 'goto', steps, unlessMoved: true });
+    p.fire('scroll');
+    check(when + 'the next try is at the chapter', p.env.scrollY, 4000);
+    check(when + 'the chapter is marked again', Number(told().pop().headingId === 'ch2'), 1);
+    check(when + 'and is the place that is kept', Number(p.posted.filter(m => m.type === 'place').pop().headingId === 'ch2'), 1);
+    const count = told().length;
+    p.advance(300);
+    p.send({ type: 'goto', steps, unlessMoved: true });
+    check(when + 'a try that finds the mark right says nothing', told().length, count);
+  }
   {
     const p = page();
     p.block('saved', 1080, 60);
