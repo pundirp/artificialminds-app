@@ -112,7 +112,7 @@ struct ContentsSheet: View {
     private func row(_ r: Row, first: Bool) -> some View {
         let here = r.id == current
         return Button { drag.tap { if let url = r.url { open(url) } else { go(r.id) } } } label: {
-            SheetRow(mark: .numeral(r.number), words: r.title, rule: !first && !r.nested, stepped: r.stepped) { SheetDot(shown: here) }
+            SheetRow(mark: .numeral(r.number), words: r.title, rule: !first && !r.nested, stepped: r.stepped) { if here { SheetDot() } }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(Text(r.title)).accessibilityValue(Text(r.number))
         }

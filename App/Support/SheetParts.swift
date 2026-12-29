@@ -569,14 +569,9 @@ struct SheetRule: View {
     var body: some View { Rectangle().fill(Theme.hair).frame(height: 1).accessibilityHidden(true) }
 }
 
-/// At a row's right end: the black dot of the one that is being read. Every row keeps its room, so no words wrap anew when it comes.
-/// It stands 6 points from the longest words, half a row's gap: with the whole gap twice as many rows would take one line more.
+/// At a row's right end: the black dot of the one that is chosen or being read.
 struct SheetDot: View {
-    var shown: Bool
-    var body: some View {
-        Circle().fill(Theme.ink).frame(width: 9, height: 9).opacity(shown ? 1 : 0)
-            .padding(.leading, 6 - SheetGrid.gap).accessibilityHidden(true)
-    }
+    var body: some View { Circle().fill(Theme.ink).frame(width: 9, height: 9).accessibilityHidden(true) }
 }
 
 /// At a row's right end: a chevron, or the drawing for what opens outside the app.
