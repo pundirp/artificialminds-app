@@ -1,19 +1,23 @@
-WAIT. Job 1 starts when this line says "GO for job 1: <commit>". Job 2 starts when it says "GO for build 66: <commit>".
+GO for job 1: a34afa25 (branch fable/widget-1229-m22). Job 2 waits: it starts when this line says "GO for build 66: <commit>".
 
 # Duet, brief 13: the new widget, then the whole app
 
-The app has changed a good deal since build 65. Walk it as a reader would, find what is wrong, repair nothing. Write into Coordination/duet-reports/WALK-13.md as you go. Its first line is your answer: yes or no, with the commit.
+The app has changed a good deal since build 65. Walk it as a reader would, find what is wrong, repair nothing. Write into Coordination/duet-reports/WALK-13.md as you go. For job 1 that is on your branch duet/reports. Its first line is your answer: yes or no, with the commit.
 
-## Job 1. The Still Point widget, as soon as it is built
+## Job 1. The Still Point widget. Start now, and do this job alone
 
 What it should be stands in Widget/README.md and WidgetPosters/posters.json on the branch that line 1 names. One picture a day in a finished poster, its title and "Still Point" as a small label. No arrows. A tap opens the app at that picture.
+
+**The first picture is always "Before It Falls".** The list where people add widgets always shows it. A new widget shows it until midnight. After that every day has the next picture of one shuffled order: all 99 come once before any comes again, and everybody has the same one on the same date. If that order would bring "Before It Falls" on the second day, the next picture in the order comes. The app's Gallery shows the same picture as the widget, on the first day too.
+
+Known, so leave it out: Apple's list finds the widget under "Artificial Minds" and has no result for "Still Point". The builder has played an iPhone 17 Pro, SE, Duo, iPad mini and iPad Pro 13, clear and tinted, and one midnight. Spend your credits first on what he has not: number 3 with every state of the app, number 4 beyond one midnight, number 5, and the first day: a second widget added days later, the widget taken off and put back, the app deleted and installed again, two sizes added on different days, and a widget added a minute before midnight.
 
 1. **The four sizes** on an iPhone SE, a large iPhone, an iPhone Duo closed and open, an iPad mini and a 13 inch iPad, upright and on its side. Extra-large is for the iPad alone. No title cut, broken or outside its poster. No edge of the art lost that the poster shows whole.
 2. **Home Screens:** plain, dark, clear, tinted, with small and with large icons, on a quiet and on a busy wallpaper. Can the words be read on pale and on dark pictures? Look first of all at "Held Up to the Window".
 3. **A tap** on each size, with the app closed, open on another tab, open in an essay, and with another picture open. The right picture opens, and Back leads where it should.
 4. **Midnight:** the picture changes, in the widget and in the app, to the same one. Try it with the app never opened for ten days, in Airplane Mode, after a change of time zone and after a restart. The widget is never empty and never a day behind.
 5. **Coming from build 65** with the old widget on the Home Screen: it turns into the new one by itself.
-6. **Where people add widgets:** the name "Artificial Minds: Still Point" and its sentence, whole or cut. Which searches find it: "Artificial Minds", "Still Point"?
+6. **Where people add widgets:** the name "Artificial Minds: Still Point" and its sentence, whole or cut.
 7. **StandBy** and VoiceOver, as far as a simulator lets you.
 8. All 99 pictures once in each size, as sheets: any that looks wrong, blurred or empty?
 
