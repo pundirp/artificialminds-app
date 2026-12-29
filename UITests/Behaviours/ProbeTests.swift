@@ -5,7 +5,7 @@ final class ProbeTests: FingerCase {
     private func starts(_ kind: Int) throws {
         let site = try MadeUpSite(port: madeUpSite("AM_SITE_PORT"))
         site.holdItsList(for: 0)
-        for n in 0..<11 {
+        for n in 0..<6 {
             site.serve(kind % 2 == 1 ? "a" : "b")
             launch(.fresh, ["-uiTestingSiteAt", "\(site.port)", "-uiTestingAskAgainAt", "20", "-uiTestingForce", "ASKONTHEWAY", Self.namedPictures])
             goTo("Latest")

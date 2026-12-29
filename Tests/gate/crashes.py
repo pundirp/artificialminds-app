@@ -26,3 +26,13 @@ for n, p in enumerate(files[:12]):
     for f in t.get("frames", [])[:45]:
         i = f.get("imageIndex", -1)
         print(f"CRASH {n}   {images[i].get('name') if 0 <= i < len(images) else '?'} {f.get('symbol', hex(f.get('imageOffset', 0)))[:160]} {f.get('sourceFile', '')}:{f.get('sourceLine', '')}")
+    print(f"CRASH {n} kind: {e.get('subtype')}")
+    for f in (r.get("lastExceptionBacktrace") or [])[:20]:
+        i = f.get("imageIndex", -1)
+        print(f"CRASH {n} last exception   {images[i].get('name') if 0 <= i < len(images) else '?'} {str(f.get('symbol'))[:140]}")
+    for k, other in enumerate(r.get("threads") or []):
+        fs = other.get("frames", [])
+        own = [f for f in fs if 0 <= f.get("imageIndex", -1) < len(images) and "ArtificialMinds" in str(images[f["imageIndex"]].get("name"))]
+        if k == r.get("faultingThread") or not own: continue
+        print(f"CRASH {n} thread {k} {other.get('queue') or other.get('name')}")
+        for f in fs[:3] + own[:8]: print(f"CRASH {n}     {images[f.get('imageIndex', 0)].get('name')} {str(f.get('symbol'))[:140]} {f.get('sourceFile', '')}:{f.get('sourceLine', '')}")
