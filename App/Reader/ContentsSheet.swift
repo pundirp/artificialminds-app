@@ -28,6 +28,8 @@ struct ContentsSheet: View {
     /// A finger that scrolls the list, or slides over it, opens nothing in it.
     @State private var drag = DragGuard()
 
+    static let dotWay = ProcessInfo.processInfo.environment["AM_DOT"] ?? "old"
+
     private struct Row: Identifiable {
         var id: String
         var part: SiteOutline.Part
@@ -112,7 +114,15 @@ struct ContentsSheet: View {
     private func row(_ r: Row, first: Bool) -> some View {
         let here = r.id == current
         return Button { drag.tap { if let url = r.url { open(url) } else { go(r.id) } } } label: {
-            SheetRow(mark: .numeral(r.number), words: r.title, rule: !first && !r.nested, stepped: r.stepped) { if here { SheetDot() } }
+            SheetRow(mark: .numeral(r.number), words: r.title, rule: !first && !r.nested, stepped: r.stepped) {
+                switch Self.dotWay {
+                case "room": SheetDot().opacity(here ? 1 : 0)
+                case "less": SheetDot().opacity(here ? 1 : 0).padding(.leading, -6)
+                case "margin": EmptyView()
+                default: if here { SheetDot() }
+                }
+            }
+            .overlay(alignment: .topTrailing) { if here, Self.dotWay == "margin" { SheetDot().frame(height: 24).offset(x: 12.5, y: 12) } }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(Text(r.title)).accessibilityValue(Text(r.number))
         }

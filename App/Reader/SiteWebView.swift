@@ -1239,6 +1239,7 @@ struct SiteWebView: UIViewRepresentable {
                                          inBack: body["inBack"] as? Bool ?? false, savedAt: Date(),
                                          canonFilter: body["canonFilter"] as? String)
                 place.atEnd = body["atEnd"] as? Bool
+                parent.model.trace("place told \(place.headingID ?? "none") \(String(format: "%.3f", place.progress))")
                 place.anchorID = body["anchor"] as? String
                 place.anchorFraction = body["anchorFraction"] as? Double
                 if let b = body["canonBook"] as? [String: Any],

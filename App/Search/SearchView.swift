@@ -414,7 +414,15 @@ struct PlainSearchField: UIViewRepresentable {
 
         @objc func changed(_ f: UITextField) { parent.text = f.text ?? "" }
 
-        func textFieldDidBeginEditing(_ f: UITextField) { if !parent.focused { parent.focused = true } }
+        func textFieldDidBeginEditing(_ f: UITextField) {
+            if !parent.focused { parent.focused = true }
+            guard let kind = ProcessInfo.processInfo.environment["AM_CARET"], f.viewWithTag(77) == nil else { return }
+            let v = UIView(frame: kind == "box" ? CGRect(x: 160, y: 10, width: 14, height: 14) : CGRect(x: 160, y: 10, width: 2, height: 22))
+            v.tag = 77
+            v.backgroundColor = .red
+            f.addSubview(v)
+            UIView.animate(withDuration: 0.5, delay: 0, options: [.repeat, .autoreverse]) { v.alpha = 0 }
+        }
         func textFieldDidEndEditing(_ f: UITextField) { if parent.focused { parent.focused = false } }
 
         /// The field holds what is searched: the first 200 characters (review R-21), so a longer paste is cut in the
