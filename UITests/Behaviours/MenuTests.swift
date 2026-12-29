@@ -268,19 +268,18 @@ final class MenuTests: FingerCase {
         goTo("Gallery")
         settledLook(readable)
         let start = app.staticTexts["Still Point Gallery"].firstMatch, stood = start.frame.minY
-        readPastOneScreen()
-        openMenu()
+        openTheMenuOverAGlidingList()
         tap(app.buttons["menu-top"].firstMatch, "Top of page in the Menu")
+        ToolWaits.on()
         until("the Gallery is at its start again") { start.exists && abs(start.frame.minY - stood) < 2 }
 
         let line = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'About Still Point' AND identifier != 'menu-still-point'")).firstMatch
         let story = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'Ninety-Nine Works'")).firstMatch
         XCTAssertFalse(story.exists, "the introduction is closed at first")
         for state in ["closed", "open"] {
-            readPastOneScreen()
-            flick()                          // the list still glides as the Menu comes up
-            openMenu()
+            openTheMenuOverAGlidingList()
             tap(app.buttons["menu-still-point"].firstMatch, "About Still Point in the Menu, with the introduction \(state)")
+            ToolWaits.on()
             goes(app.buttons["tile-1"].firstMatch, "the Menu, after About Still Point")
             until("the introduction, which was \(state), is open in sight") { isInReach(story) }
             settledLook(readable)
@@ -290,6 +289,13 @@ final class MenuTests: FingerCase {
             XCTAssertGreaterThan(story.frame.minY, at.midY, "its words begin under that line")
             XCTAssertLessThan(story.frame.minY, top + 140, "and right under it")
         }
+    }
+
+    /// Far down a list that still glides as the Menu comes up. The tool would wait until it has come to rest, which a reader does not.
+    private func openTheMenuOverAGlidingList() {
+        ToolWaits.off()
+        for _ in 0..<3 { flick() }
+        openMenu()
     }
 
     /// At the largest text four articles are shown, and the rows and the cards hold their words whole.

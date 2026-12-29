@@ -73,6 +73,7 @@ struct GalleryView: View {
         var move: Task<Void, Never>?
     }
     @State private var rest = Rest()
+    @State private var drag = DragGuard()
 
     /// Notes the place at this offset from the top, for this layout's rows, here and for the next launch.
     private func settle(at y: CGFloat, _ rows: [GalleryGrid.Row]) {
@@ -109,6 +110,14 @@ struct GalleryView: View {
                 }
             }
         }
+    }
+
+    /// Before the app itself goes somewhere in the gallery: the list may still glide under the Menu, and where it stood is no place any more.
+    private func stopTheGlide() {
+        drag.stopTheGlide()
+        rest.move?.cancel()
+        rest.place = nil
+        rest.scrolled = false
     }
 
     /// The moment Today's picture is reckoned for. Moved on at midnight, on a change of time zone or clock, and when
@@ -187,20 +196,11 @@ struct GalleryView: View {
                                 guard let target = Introduction.bundled?.passage(for: line) else { return }
                                 gridOrigin = nil
                                 restored = true
-                                rest.move?.cancel()
-                                rest.place = nil
+                                stopTheGlide()
                                 model.gallerySearchLine = nil
                                 guard target == .kicker else { return proxy.scrollTo(target, anchor: .top) }
-                                // All of it from its own line on, which also closes it. A list that still glides under the Menu would go on
-                                // from there, so it is asked until the glide is over. A finger ends that.
+                                // All of it from its own line on, which also closes it.
                                 proxy.scrollTo(Self.story, anchor: .top)
-                                rest.move = Task { @MainActor in
-                                    for _ in 0..<12 {
-                                        try? await Task.sleep(for: .milliseconds(200))
-                                        guard !Task.isCancelled else { return }
-                                        proxy.scrollTo(Self.story, anchor: .top)
-                                    }
-                                }
                             }
                         } label: {
                             // Leading too when the largest sizes wrap it: a button centres its lines.
@@ -258,6 +258,7 @@ struct GalleryView: View {
                 }
                 .padding(.horizontal, side)
                 .coordinateSpace(.named("gallery"))
+                .watchesDrags(drag)
             }
             .onScrollGeometryChange(for: Bool.self, of: { $0.contentOffset.y + $0.contentInsets.top > $0.bounds.height }) { _, far in
                 model.galleryFarDown = far
@@ -340,8 +341,7 @@ struct GalleryView: View {
             .onChange(of: model.backToTop) { _, r in
                 guard r.tab == .gallery else { return }
                 gridOrigin = nil
-                rest.move?.cancel()
-                rest.place = nil
+                stopTheGlide()
                 LastPlace.save(nil, LastPlace.galleryPicture)
                 LastPlace.save(nil, LastPlace.galleryRow)
                 withAnimation(reduceMotion ? nil : .default) { proxy.scrollTo(BackToTop.anchor, anchor: .top) }
