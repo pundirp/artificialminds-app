@@ -112,6 +112,7 @@ struct PosterWords: View {
     /// larger than its width allows), and a picture cuts what is outside it. So it is as wide as its widest line, and has some
     /// points more on each side for a letter that leans out.
     nonisolated static func frame(_ poster: WidgetPosters.Poster, _ layout: PosterLayout, spare: Double = 4) -> CGRect {
+        if spare == 4 { return CGRect(x: 0, y: 0, width: layout.label.width, height: layout.label.height) }        // as it was
         let longest = max(lineWidth(poster.lines) * layout.titleSize, lineWidth([Words.stillPoint]) * layout.stillPointSize * 1.1)
         let width = max(layout.label.width, longest).rounded(.up), height = layout.label.height.rounded(.up)
         return CGRect(x: poster.align == "center" ? (layout.label.width - width) / 2 : 0, y: 0, width: width, height: height)

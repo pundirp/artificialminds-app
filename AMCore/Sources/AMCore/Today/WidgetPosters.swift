@@ -128,7 +128,7 @@ public struct PosterLayout: Sendable, Equatable {
         let cover = max(width / designWidth, height / designHeight)
         let pw = designWidth * cover, ph = designHeight * cover
         let across = p.hold == "left" ? 0 : p.hold == "right" ? 1 : 0.5
-        let down = 0.5
+        let down = p.hold == "top" ? 0 : p.hold == "bottom" ? 1 : 0.5
         picture = Box(x: (width - pw) * across, y: (height - ph) * down, width: pw, height: ph)
 
         let title = max(Self.smallestLetters, p.titleSize * k)

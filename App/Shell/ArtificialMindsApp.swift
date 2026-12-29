@@ -9,7 +9,7 @@ struct ArtificialMindsApp: App {
     @State private var model = AppModel()
     @Environment(\.scenePhase) private var scenePhase
 
-    init() { SharedFolder.support = nil }       // the same as the widget's, but for a build without the group
+    init() { SharedFolder.support = AppPaths.support }       // the same as the widget's, but for a build without the group
 
     var body: some Scene {
         WindowGroup {
