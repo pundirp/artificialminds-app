@@ -126,16 +126,32 @@ final class ContentsTests: FingerCase {
         XCTAssertEqual(rows.count, 17, "the card, four chapters, their eight sections and the appendix")
         for r in rows { XCTAssertTrue(r.frame.minX >= column.minX && r.frame.maxX <= column.maxX, "\(r.label) stands inside the column, at \(r.frame) in \(column)") }
         let order = rows.map { String($0.id.dropFirst("contents-".count)) }
-        var walked: [String] = []
+        // A drag can go by a short section and end in the next one, so the app's own word of each mark on the way counts too.
+        goToChapter("big-picture")
+        var walked: [String] = [], read = passed().last?.at ?? 0
         let latest = Date().addingTimeInterval(45)
         while walked.last != "attention", Date() < latest {
-            drag(-0.35 * readable.height, from: CGPoint(x: pagePart.midX, y: readable.maxY - 40), speed: 1200, hold: 0.1)
-            if let m = marked.first, m != walked.last { walked.append(m) }
+            drag(-0.7 * readable.height, from: CGPoint(x: pagePart.midX, y: readable.maxY - 40), speed: 900, hold: 0.2)
+            settledLook(pagePart, most: 1.5)
+            let way = passed()
+            for m in way.filter({ $0.at > read }).map(\.id) + marked where m != walked.last { walked.append(m) }
+            read = way.last?.at ?? read
         }
         say("the mark went \(walked)")
-        XCTAssertGreaterThanOrEqual(walked.filter { ["job", "vectors", "stack", "layer", "attention"].contains($0) }.count, 4, "the mark goes through the sections of the first two chapters: \(walked)")
+        XCTAssertEqual(walked.filter { ["job", "vectors", "stack", "layer", "attention"].contains($0) }, ["job", "vectors", "stack", "layer", "attention"],
+                       "the mark goes through every section of the first two chapters, once each: \(walked)")
         let places = walked.compactMap(order.firstIndex(of:))
         XCTAssertEqual(places, places.sorted(), "in their order")
+    }
+
+    /// The chapters that the app marked while the page moved, and when, in its own words. It keeps its last 60 lines.
+    private func passed() -> [(id: String, at: Double)] {
+        let told = app.staticTexts.matching(NSPredicate(format: "identifier ENDSWITH '-trace' AND label CONTAINS 'contents passing '")).firstMatch
+        guard told.exists else { return [] }
+        return told.label.components(separatedBy: "\n").compactMap { line in
+            let words = line.components(separatedBy: "contents passing ").last?.components(separatedBy: " at ") ?? []
+            return words.count == 2 ? Double(words[1]).map { (words[0], $0) } : nil
+        }
     }
 
     /// At the largest text Contents opens with its marked row in sight, also far down the list and when the phone turns under it. An iPad

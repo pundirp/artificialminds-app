@@ -8,61 +8,147 @@ import XCTest
 enum ToolWaits {
     nonisolated(unsafe) private static var kept: [(Method, IMP)] = []
 
-    /// Now and then the same happens as the keyboard goes away, mostly on an iPhone SE: 3 of 22 tries in run 52013344707. The app's
-    /// main thread was idle, its picture stood still and it answered a tap, but three such waits in a row ended the test at its three
-    /// minutes. So a wait of 20 seconds or more is told to `say`, and when animations alone were left and nothing moves on the screen,
-    /// the test goes on without the tool's wait until its end. An app whose own loop is busy is a frozen app, and an animation that a
-    /// reader sees without end is a fault: in both the tool goes on waiting, and the test ends at its three minutes.
+    /// Now and then the same happens as the keyboard comes or goes: 3 of 22 tries on an iPhone SE in run 52013344707, and one search test
+    /// in each whole run on an iPad. The app's main thread is idle and it answers a tap, but three such waits in a row ended the test at
+    /// its three minutes. So after 15 seconds the screen is looked at. When animations alone were left and nothing moves there but the
+    /// cursor of a text field, the wait is over, and `say` is told. From then on the picture tells: before each step the app's loop has to
+    /// be idle, as ever, and the screen has to stand still but for that cursor. Whatever else moves for 10 seconds gets the tool's whole
+    /// wait. So a frozen app, whose own loop is busy, and an animation that a reader sees without end still hold the test until its three
+    /// minutes are over.
     nonisolated(unsafe) private static var told: ((String) -> Void)?
-    nonisolated(unsafe) private static var measured = false, inside = false
+    nonisolated(unsafe) private static var measured = false, inside = false, byPicture = false
 
     static func watch(_ say: @escaping (String) -> Void) {
         told = say
         inside = false
+        byPicture = false
         guard !measured, kept.isEmpty, let process: AnyClass = NSClassFromString("XCUIApplicationProcess") else { return }
         measured = true
-        func timed(_ me: AnyObject, _ wait: () -> Void) {
-            if inside { return wait() }
-            inside = true
-            let began = Date()
-            wait()
-            inside = false
-            let took = Date().timeIntervalSince(began)
-            guard took >= 20 else { return }
-            func says(_ name: String) -> Bool? {
-                me.responds(to: NSSelectorFromString(name)) ? (me as? NSObject)?.value(forKey: name) as? Bool : nil
-            }
-            let loop = says("eventLoopHasIdled"), still = says("animationsHaveFinished"), alone = loop == true && still == false, moves = alone && screenMoves()
-            told?("the tool waited \(Int(took)) s for the app to come to rest, " + (moves ? "and something on the screen moves without end"
-                  : alone ? "for an animation alone, and nothing moves on the screen: from here on it does not wait"
-                  : "the app's loop idle: \(loop.map(String.init) ?? "not known"), animations over: \(still.map(String.init) ?? "not known")"))
-            if alone, !moves { off() }
-        }
         typealias One = @convention(c) (AnyObject, Selector, Bool) -> Void
         typealias Two = @convention(c) (AnyObject, Selector, Bool, Bool) -> Void
         let a = NSSelectorFromString("waitForQuiescenceIncludingAnimationsIdle:"), b = NSSelectorFromString("waitForQuiescenceIncludingAnimationsIdle:isPreEvent:")
         if let m = class_getInstanceMethod(process, a) {
             let own = unsafeBitCast(method_getImplementation(m), to: One.self)
-            let block: @convention(block) (AnyObject, Bool) -> Void = { me, x in timed(me) { own(me, a, x) } }
+            let block: @convention(block) (AnyObject, Bool) -> Void = { me, x in waited(me, x) { own(me, a, $0) } }
             method_setImplementation(m, imp_implementationWithBlock(block))
         }
         if let m = class_getInstanceMethod(process, b) {
             let own = unsafeBitCast(method_getImplementation(m), to: Two.self)
-            let block: @convention(block) (AnyObject, Bool, Bool) -> Void = { me, x, y in timed(me) { own(me, b, x, y) } }
+            let block: @convention(block) (AnyObject, Bool, Bool) -> Void = { me, x, y in waited(me, x) { own(me, b, $0, y) } }
             method_setImplementation(m, imp_implementationWithBlock(block))
         }
     }
 
-    /// Whether any point of the screen changes within three seconds. A picture that cannot be read counts as a change.
-    private static func screenMoves() -> Bool {
-        func points() -> Data? { XCUIScreen.main.screenshot().image.cgImage?.dataProvider?.data as Data? }
-        guard let first = points() else { return true }
-        let end = Date().addingTimeInterval(3)
-        while Date() < end {
-            usleep(130_000)
-            if points() != first { return true }
+    /// One wait of the tool. `own` is its own way to do it: for the app's loop alone, or with its animations.
+    private static func waited(_ me: AnyObject, _ animations: Bool, _ own: (Bool) -> Void) {
+        if inside { return own(animations) }
+        inside = true
+        defer { inside = false }
+        func seconds(_ act: () -> Void) -> Double {
+            let began = Date()
+            act()
+            return Date().timeIntervalSince(began)
         }
+        func says(_ name: String) -> Bool? {
+            me.responds(to: NSSelectorFromString(name)) ? (me as? NSObject)?.value(forKey: name) as? Bool : nil
+        }
+        var took = 0.0
+        if byPicture {
+            own(false)
+            if standsStill(for: 0.35, within: 10) { return }
+        } else {
+            took = seconds { if let patience { patience.at(most: 15) { own(animations) } } else { own(animations) } }
+            guard took >= 14 else { return }
+            if says("eventLoopHasIdled") == true, says("animationsHaveFinished") == false, standsStill(for: 3, within: 7) {
+                byPicture = true
+                told?("the tool waited \(Int(took)) s for an animation, and nothing moves on the screen: from here on the picture tells")
+                return
+            }
+            if patience == nil { told?(held(took, says)); return }
+        }
+        let more = seconds { own(animations) }
+        guard more >= 20 else { return byPicture = false }        // the tool sees the end again
+        told?(held(took + more, says))
+    }
+
+    private static func held(_ took: Double, _ says: (String) -> Bool?) -> String {
+        let loop = says("eventLoopHasIdled"), still = says("animationsHaveFinished")
+        return "the tool waited \(Int(took)) s for the app to come to rest, " + (loop == true && still == false ? "and something on the screen moves without end"
+            : "the app's loop idle: \(loop.map(String.init) ?? "not known"), animations over: \(still.map(String.init) ?? "not known")")
+    }
+
+    /// How long the tool waits at most: two functions of its own. When an Xcode has other names for them, its waits keep their 60 seconds.
+    private struct Patience {
+        let get: @convention(c) () -> Double, set: @convention(c) (Double) -> Void
+        func at(most seconds: Double, _ act: () -> Void) {
+            let whole = get()
+            set(min(whole, seconds))
+            act()
+            set(whole)
+        }
+    }
+    private static let patience: Patience? = {
+        let all = UnsafeMutableRawPointer(bitPattern: -2)         // RTLD_DEFAULT
+        guard let get = dlsym(all, "_XCTApplicationStateTimeout"), let set = dlsym(all, "_XCTSetApplicationStateTimeout") else { return nil }
+        return Patience(get: unsafeBitCast(get, to: (@convention(c) () -> Double).self), set: unsafeBitCast(set, to: (@convention(c) (Double) -> Void).self))
+    }()
+
+    /// Whether the screen comes to stand still for so many seconds, but for the cursor of a text field. The motions of a web page are
+    /// none of the app's, and the tool never waits for them.
+    private static func standsStill(for seconds: Double, within most: Double) -> Bool {
+        func shot() -> (picture: CGImage, data: CFData, size: CGSize)? {
+            let image = XCUIScreen.main.screenshot().image
+            guard let cg = image.cgImage, cg.bitsPerPixel == 32, let data = cg.dataProvider?.data else { return nil }
+            return (cg, data, image.size)
+        }
+        let end = Date().addingTimeInterval(most)
+        repeat {
+            guard let a = shot() else { return false }
+            let until = Date().addingTimeInterval(seconds)
+            var still = true
+            while still, Date() < until {
+                usleep(100_000)
+                guard let b = shot(), CFDataGetLength(a.data) == CFDataGetLength(b.data), a.picture.bytesPerRow == b.picture.bytesPerRow else { return false }
+                if let change = changed(a.data, b.data, a.picture, a.size) { still = isACursor(change) || isAPages(change) }
+            }
+            if still { return true }
+        } while Date() < end
         return false
+    }
+
+    /// The box round every point that differs in two pictures of the screen, in the screen's points; nil when none does.
+    private static func changed(_ a: CFData, _ b: CFData, _ like: CGImage, _ screen: CGSize) -> CGRect? {
+        guard let a = CFDataGetBytePtr(a), let b = CFDataGetBytePtr(b) else { return nil }
+        let line = like.bytesPerRow, wide = like.width
+        var from = wide, to = -1, top = -1, foot = -1
+        for y in 0..<like.height where memcmp(a + y * line, b + y * line, wide * 4) != 0 {
+            func differs(_ x: Int) -> Bool { memcmp(a + y * line + x * 4, b + y * line + x * 4, 4) != 0 }
+            if top < 0 { top = y }
+            foot = y
+            var x = 0
+            while x < from, !differs(x) { x += 1 }
+            from = min(from, x)
+            x = wide - 1
+            while x > to, !differs(x) { x -= 1 }
+            to = max(to, x)
+        }
+        guard top >= 0 else { return nil }
+        // On its side the picture lies as the panel has it, and no place in it is known here.
+        guard (wide > like.height) == (screen.width > screen.height) else { return CGRect(origin: .zero, size: screen) }
+        let k = CGFloat(wide) / screen.width
+        return CGRect(x: CGFloat(from) / k, y: CGFloat(top) / k, width: CGFloat(to - from + 1) / k, height: CGFloat(foot - top + 1) / k)
+    }
+
+    /// The cursor is a thin upright line inside a text field.
+    private static func isACursor(_ change: CGRect) -> Bool {
+        guard change.width <= 4, change.height <= 44 else { return false }
+        let app = XCUIApplication()
+        return [app.textFields, app.searchFields, app.textViews].contains { $0.allElementsBoundByIndex.contains { $0.frame.insetBy(dx: -2, dy: -2).contains(change) } }
+    }
+
+    /// Inside a web page that no sheet covers.
+    private static func isAPages(_ change: CGRect) -> Bool {
+        XCUIApplication().webViews.allElementsBoundByIndex.contains { $0.frame.contains(change) && $0.isHittable }
     }
 
     static func off() {
