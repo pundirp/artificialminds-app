@@ -60,6 +60,7 @@ struct RootView: View {
                     .font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)
                     .accessibilityIdentifier("app-trace-return")
                 CountTraceLabel()
+                TimelineView(.periodic(from: .now, by: 0.5)) { _ in Text(String(model.probe18.joined(separator: "\n").suffix(2100))).font(.system(size: 1)).opacity(0.01) }.allowsHitTesting(false).accessibilityIdentifier("app-trace-probe")
                 Text(InkRecord.shared.played.joined(separator: ", ")).font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)
                     .accessibilityIdentifier("app-trace-icons")
                 Text(OpeningRecord.shared.words).font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)

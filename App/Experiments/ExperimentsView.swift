@@ -85,6 +85,7 @@ struct ExperimentsView: View {
                 // A normal Close keeps the exact offset. A late resize, including one during
                 // the transition from an experiment into its essay, still knows the card.
                 .task(id: visible ? layout : nil) {
+                    model.trace("S18 task visible \(visible) layout \(layout.width)x\(layout.height) origin \(origin.map { "\($0.card.pieceID) \(String(describing: $0.layout))" } ?? "nil")")
                     guard visible, layout.width > 0, layout.height > 0,
                           let saved = origin, saved.layout != layout else { return }
                     await Task.yield()
@@ -97,6 +98,7 @@ struct ExperimentsView: View {
                         return
                     }
                     origin = ExperimentOrigin(card: saved.card, layout: nil)
+                    model.trace("S18 scrollTo card")
                     proxy.scrollTo(saved.card, anchor: .top)
                 }
                 .onScrollPhaseChange { _, phase in

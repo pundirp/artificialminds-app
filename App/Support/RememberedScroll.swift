@@ -9,10 +9,18 @@ struct RememberedScroll: ViewModifier {
     @State private var offset: CGFloat = 0
     @State private var inset: CGFloat = 0
     @State private var restored = false
+    @Environment(AppModel.self) private var model
+    @State private var was: [CGFloat] = []
+    @State private var window: [CGFloat] = []
 
     func body(content: Content) -> some View {
         content
             .scrollPosition($position)
+            .onScrollGeometryChange(for: [CGFloat].self, of: { [$0.contentOffset.y, $0.contentInsets.top, $0.containerSize.width, $0.containerSize.height, $0.contentSize.height, $0.bounds.height] }) { a, v in
+                model.trace("S18 \(key) y \(Int(v[0])) inset \(Int(v[1])) win \(Int(v[2]))x\(Int(v[3])) len \(Int(v[4])) b \(Int(v[5]))")
+            }
+            .onScrollPhaseChange { a, b in model.trace("S18 \(key) phase \(a)>\(b)") }
+            .onChange(of: position) { _, p in model.trace("S18 \(key) position point \(String(describing: p.point)) edge \(String(describing: p.edge)) id \(String(describing: p.viewID)) byUser \(p.isPositionedByUser)") }
             .onScrollGeometryChange(for: [CGFloat].self, of: { [$0.contentOffset.y, $0.contentInsets.top] }) { _, v in
                 offset = v[0]; inset = v[1]
             }

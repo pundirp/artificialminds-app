@@ -159,8 +159,10 @@ final class AppModel {
     private(set) var readerTrace: [String] = []
     /// When the last reader or experiment was asked for: every trace line carries the milliseconds since then.
     @ObservationIgnored private var traceZero = Date.distantPast
+    @ObservationIgnored var probe18: [String] = []
     func trace(_ line: String) {
         guard Self.tracing else { return }
+        if line.hasPrefix("S18") { probe18.append("[\(Int(Date().timeIntervalSince(traceZero) * 1000))] " + line.dropFirst(4)); if probe18.count > 400 { probe18.removeFirst() }; return }
         let stamped = (traceZero == .distantPast ? "" : "[\(Int(Date().timeIntervalSince(traceZero) * 1000)) ms] ") + line
         readerTrace.append(stamped)
         TraceFile.write(line)   // the whole trace, with the clock, for a test's video (step 7)

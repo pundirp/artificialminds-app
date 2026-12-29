@@ -17,6 +17,18 @@
       "says": "Top of page, Contents and About Still Point in the Menu lead there, from an essay and from the Gallery.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTopOfPageAndContentsDoTheirWork", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "p-latest", "says": "Scratch testP1Latest.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ProbeTests/testP1Latest", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "p-gallery", "says": "Scratch testP2Gallery.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ProbeTests/testP2Gallery", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "p-exp", "says": "Scratch testP3Experiments.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ProbeTests/testP3Experiments", "places": ["iPhone SE"]} ] },
+    { "id": "p-row", "says": "Scratch testP4Row.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ProbeTests/testP4Row", "places": ["iPhone SE"]} ] },
+    { "id": "p-turn", "says": "Scratch testP5Turn.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ProbeTests/testP5Turn", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "p-gone", "says": "Scratch testP6Gone.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ProbeTests/testP6Gone", "places": ["iPhone SE"]} ] },
     { "id": "menu-load-more",
       "says": "The Menu starts with full rows of articles, the open one marked among them, and Load more brings the rest.",
       "tests": [

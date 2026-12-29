@@ -17,6 +17,7 @@ import http.server
 import os
 import sys
 import threading
+import time
 from urllib.parse import urlsplit, parse_qs, unquote
 
 TYPES = {".html": "text/html; charset=utf-8", ".json": "application/json", ".css": "text/css", ".js": "text/javascript",
@@ -52,6 +53,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
             with lock:
                 state["v"] = v
             return self.answer(200, f"ok {v}".encode())
+        if u.path == "/__am/hold":
+            with lock:
+                state["hold"] = float((q.get("s") or ["0"])[0])
+            return self.answer(200, b"ok")
         if u.path == "/__am/expect":
             with open(os.path.join(root, "expect.json"), "rb") as f:
                 return self.answer(200, f.read(), {"Content-Type": "application/json"})
@@ -64,6 +69,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
         with lock:
             state["counts"][path] = state["counts"].get(path, 0) + 1
             v = state["v"]
+        if path == "/app.json":
+            time.sleep(state.get("hold", 0))
         rel = path.lstrip("/") or "index.html"
         base = os.path.realpath(os.path.join(root, v))
         file = os.path.realpath(os.path.join(base, rel))
