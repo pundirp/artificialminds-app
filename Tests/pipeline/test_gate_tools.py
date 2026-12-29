@@ -184,6 +184,8 @@ class ReleaseBuild(Folder):
         self.put("A.app/Info.plist", plistlib.dumps({"CFBundleIcons": {}} if icon else {"A": 1}))
         self.put("A.app/" + release_build.WIDGET + "/Info.plist", plistlib.dumps({"NSExtension": {"NSExtensionPointIdentifier": "w"}}))
         self.put("A.app/Assets.car", b"x")
+        for name in ("posters.json", "Assets.car"):
+            self.put("A.app/" + release_build.WIDGET + "/" + name, b"x")
         return app
 
     def look(self, app):
@@ -208,6 +210,11 @@ class ReleaseBuild(Folder):
         self.assertEqual(status, 1)
         self.assertIn("no Assets.car", out)
         self.assertIn("1 program(s) found", out)
+        app = self.app()
+        os.remove(os.path.join(app, release_build.WIDGET, "Assets.car"))
+        status, out = self.look(app)
+        self.assertEqual(status, 1)
+        self.assertIn("the widget has no Assets.car", out)
 
     @unittest.skipUnless(sys.platform != "win32", "it needs a shell script")
     def test_a_build_that_fails_says_why_and_no_path(self):
