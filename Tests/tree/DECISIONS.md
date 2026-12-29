@@ -3,6 +3,7 @@
 One line for each decision: date | who asked | behaviour | COVERED, EXTEND, NEW, OUT or WAITING | why.
 A change of the gate has the word "gate". A higher budget has "budget" and "owner approved". A mark on a red test has "mark".
 
+2026-12-29 | the full run | contents-address-marked | EXTEND | the quick check reader-place moves the page off an address before the next try lands there, as WebKit may: the app has to be told of the chapter again
 2026-12-28 | the builder | settings-back-over-a-page | WAITING | no steward at hand: Back from About, opened in Settings over an essay, led to the essay (the owner, on build 64). settings-back-to-its-row opened Settings over Home alone, and with these pages in it the test would pass its three minutes. On an iPad one of the steps is Escape
 2026-12-28 | Duet's tenth walk | settings-back-to-its-row | EXTEND | Settings over two other tabs and over a result of a search, whose way back led past Settings. About and the privacy policy both
 2026-12-28 | the owner | menu-typing | EXTEND | a word that no title has gave an empty list with one row "Search". The Menu's field finds at each letter what Search finds, counted against Search itself right after the first start of a new app, with the keyboard up all the while. The parts that asked for the finds by title alone, the row "Full site map" under them and the row "Search" went with those rows

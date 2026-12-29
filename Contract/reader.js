@@ -1360,6 +1360,9 @@
             // Update the visible chapter without making a layout retry a new reading place.
             post('restoredPosition', { headingId: keptPlace.headingId, progress: keptPlace.progress });
           }
+          /* A later try for a chapter's address. If the page was moved off it in between, by itself, the app was told
+             of that other place, and Contents marked it, or nothing at the title, until the reader's next scroll. */
+          else if (m.unlessMoved && keptPlace && keptPlace.headingId !== markedChapter) post('place', keptPlace);
         }
         if (canonDetail && m.restore && !m.unlessMoved && !m.tint && !m.chosen) canonDetail.reopen(m.canonBook);
         var button = how && how.el && how.el.matches('.apx2-row') && how.el.querySelector('.apx2-rowbtn');
