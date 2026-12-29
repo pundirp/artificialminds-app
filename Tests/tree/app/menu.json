@@ -17,6 +17,28 @@
       "says": "Top of page, Contents and About Still Point in the Menu lead there, from an essay and from the Gallery.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTopOfPageAndContentsDoTheirWork", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "again-01", "says": "Scratch ExperimentsTests/testAgain01.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testAgain01", "places": ["iPhone SE"]} ] },
+    { "id": "again-02", "says": "Scratch ExperimentsTests/testAgain02.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testAgain02", "places": ["iPhone SE"]} ] },
+    { "id": "again-03", "says": "Scratch ExperimentsTests/testAgain03.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testAgain03", "places": ["iPhone SE"]} ] },
+    { "id": "again-04", "says": "Scratch ExperimentsTests/testAgain04.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testAgain04", "places": ["iPhone SE"]} ] },
+    { "id": "again-05", "says": "Scratch ExperimentsTests/testAgain05.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testAgain05", "places": ["iPhone SE"]} ] },
+    { "id": "again-06", "says": "Scratch ExperimentsTests/testAgain06.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testAgain06", "places": ["iPhone SE"]} ] },
+    { "id": "again-07", "says": "Scratch ExperimentsTests/testAgain07.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testAgain07", "places": ["iPhone SE"]} ] },
+    { "id": "again-08", "says": "Scratch ExperimentsTests/testAgain08.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testAgain08", "places": ["iPhone SE"]} ] },
+    { "id": "again-09", "says": "Scratch ExperimentsTests/testAgain09.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testAgain09", "places": ["iPhone SE"]} ] },
+    { "id": "again-10", "says": "Scratch ExperimentsTests/testAgain10.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testAgain10", "places": ["iPhone SE"]} ] },
+    { "id": "p-turn", "says": "Scratch ProbeTests/testTurn.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ProbeTests/testTurn", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
     { "id": "menu-load-more",
       "says": "The Menu starts with full rows of articles, the open one marked among them, and Load more brings the rest.",
       "tests": [

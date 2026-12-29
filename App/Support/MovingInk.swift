@@ -238,7 +238,7 @@ final class LogoTap {
             let over = Self.over.map(ObjectIdentifier.init), home = model.tab == .home
             // A turn, or a window drawn to another size: the name glides to its new place, and its letters i, which the juggle draws anew at each
             // moment, would stand there before the others.
-            if ms != nil, Self.window?.bounds.size != size { return rest() }
+            if ms != nil, Self.window?.bounds.size != size, !TestSwitch.force("OLDTURN") { return rest() }
             guard ms != nil else {
                 // What stood over Home goes first. The reader went elsewhere, or it takes too long: then nothing plays.
                 if !home || (over != nil && over != covering) || told > 3000 { rest() }
@@ -246,7 +246,7 @@ final class LogoTap {
                 return
             }
             // A busy app draws less of it in a second, and skips nothing.
-            passed += min(step, 50)
+            passed += min(step, 50) / (TestSwitch.force("SLOWJUGGLE") ? 8 : 1)
             if let at = TestSwitch.juggleAt, passed > at, held < 15_000 { held += step; passed = at }
             guard home, over == nil, passed < LogoJuggle.milliseconds else { return rest() }
             if ms != passed { ms = passed; InkPlay.drawn += 1 }

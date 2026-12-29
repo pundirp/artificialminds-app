@@ -168,4 +168,14 @@ final class ExperimentsTests: FingerCase {
         tap(back, "Put the blank back")
         appears(page.buttons["Remove the blank"].firstMatch, "Remove the blank again")
     }
+    func testAgain01() { testTheRowIsInSightAfterATurn() }
+    func testAgain02() { testTheRowIsInSightAfterATurn() }
+    func testAgain03() { testTheRowIsInSightAfterATurn() }
+    func testAgain04() { testTheRowIsInSightAfterATurn() }
+    func testAgain05() { testTheRowIsInSightAfterATurn() }
+    func testAgain06() { testTheRowIsInSightAfterATurn() }
+    func testAgain07() { testTheRowIsInSightAfterATurn() }
+    func testAgain08() { testTheRowIsInSightAfterATurn() }
+    func testAgain09() { testTheRowIsInSightAfterATurn() }
+    func testAgain10() { testTheRowIsInSightAfterATurn() }
 }
