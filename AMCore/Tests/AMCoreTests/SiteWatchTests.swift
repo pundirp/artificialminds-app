@@ -4,7 +4,7 @@ import XCTest
 /// The app and a site that comes and goes, each answer written down beforehand. The pauses take no time and are noted.
 @MainActor
 final class SiteWatchTests: XCTestCase {
-    private final class App {
+    @MainActor private final class App {
         let watch = SiteWatch()
         /// What the site says to each asking, in order: the small file, and the list. The last one stays.
         var icons: [Bool], lists: [Bool]
