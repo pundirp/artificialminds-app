@@ -77,6 +77,7 @@ struct LatestView: View {
                 .onScrollPhaseChange { _, phase in
                     if phase == .interacting || phase == .animating { origin = nil }
                 }
+                .whenAtItsTop { origin = nil }       // a tap on the clock: a turn must not bring the row of the last visit back
                 .onChange(of: model.tab) { _, tab in
                     if tab != .latest { origin = nil }
                 }
