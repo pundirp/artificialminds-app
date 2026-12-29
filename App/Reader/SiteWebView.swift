@@ -1489,6 +1489,7 @@ struct SiteWebView: UIViewRepresentable {
             if DrawDiag.on && parent.bridge { parent.model.trace("draw: at didFinish: " + DrawDiag.ui(webView)) }
             // UI tests only: a test hands in a script that measures the page, and reads its answer in the trace.
             if !parent.bridge { watchSteady() }
+            if !parent.bridge, TestSwitch.killWebOnce, TestSwitch.force("KILLEXPERIMENT") { killOnce() }
             if TestSwitch.uiTesting, let probe = ProcessInfo.processInfo.environment["AM_PROBE"] { measure(webView, with: probe) }
             #endif
             parent.onEvent(.loaded)
