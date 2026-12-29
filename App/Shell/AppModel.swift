@@ -354,9 +354,7 @@ final class AppModel {
         }
         monitor.start(queue: DispatchQueue(label: "am.path"))
 
-        // The site can have answered already: the scene asks it as soon as it is active, before this has read what is stored. On a first start,
-        // which takes longer, that was so each time, and the old list went over the new one and stayed until the next start.
-        if let initialIndex, index == nil { apply(initialIndex) }
+        if let initialIndex { apply(initialIndex) }
         trace("launch: stored index in")
         // Home's pictures, so that they stand in its first frame: decoded there they passed the main thread's limit, and
         // most rows of the iPad's list were grey boxes for 0.2 s. Only what is on the device; nothing is fetched.
@@ -386,12 +384,6 @@ final class AppModel {
         await refresh(force: true)
         launch = LaunchState.resolve(hasIndex: index != nil, online: online, loading: false)
         openPending()
-        #if DEBUG
-        if let later = TestSwitch.askAgainAt {
-            try? await Task.sleep(for: .seconds(later))
-            await refresh(force: true)
-        }
-        #endif
     }
 
     /// Try again on "The first visit needs a connection.": the index is asked for again, and nothing else of start().
@@ -622,8 +614,7 @@ final class AppModel {
                 if let r = try? await client.send(HTTPRequest(url: SiteURL.root.appendingPathComponent("favicon-brain.ico"))),
                    r.status == 200, (r.headers["content-type"] ?? "").contains("icon") || (r.headers["content-type"] ?? "").hasPrefix("image/") {
                     setLink { $0.siteAnswered() }; probedOffline = false
-                    // Asked for in any case: the last try, which counts for the ten minutes, was one that failed.
-                    await refresh(force: true)
+                    await refresh(force: false)
                     return
                 }
                 try? await Task.sleep(for: .seconds(pause))
@@ -674,7 +665,6 @@ final class AppModel {
         switch outcome {
         case .updated:
             changed = true
-            await Self.noListMoves()
             if let i = await sync.current { apply(i) }
             await refreshSearchIndex()
             // The first visit's index came later (the probe found the site again): the tabs come (F20).
@@ -689,11 +679,6 @@ final class AppModel {
         }
         // With nothing new, a pass that is running finishes rather than starting again on every return to the app.
         planKeeping(restart: changed)
-    }
-
-    /// A newer list never goes in under a finger, nor while a list glides on: the main thread's loop has a mode of its own for as long.
-    private static func noListMoves() async {
-        await withCheckedContinuation { c in RunLoop.main.perform(inModes: [.default]) { c.resume() } }
     }
 
     /// Pull to refresh on Home: at least 0.9 s of the system spinner, then nothing if nothing is new.
@@ -714,7 +699,6 @@ final class AppModel {
 
     private func apply(_ i: ContentIndex) {
         let old = index
-        if old != nil { ListHandle.holdAll(Set(i.pieces.filter { $0.status.isShown }.map(\.id) + [GalleryView.grid])) }
         index = i
         let router = LinkRouter(index: i)
         places.reconcile(router: router)
@@ -798,8 +782,6 @@ final class AppModel {
         guard let index, let r = try? await client.send(HTTPRequest(url: SiteURL.root.appendingPathComponent("search-index.json"))),
               self.index == index,
               r.status == 200, let s = try? SearchIndex.decode(r.body) else { return }
-        await Self.noListMoves()                 // results can stand in a list too
-        guard self.index == index else { return }
         try? r.body.write(to: AppPaths.index.appendingPathComponent("search-index.json"), options: .atomic)
         installSearch(s)
     }

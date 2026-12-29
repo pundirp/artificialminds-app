@@ -593,7 +593,6 @@ struct HomeBands: View {
     /// First paint: the slices unroll from the top, one after another (the website's hm-unroll).
     @State private var unrolled = false
     @State private var drag = DragGuard()
-    @State private var list = ListHandle()
 
     var bandHeight: CGFloat { CGFloat(model.homeArt.bandHeight(width: Double(width))) }
 
@@ -636,7 +635,6 @@ struct HomeBands: View {
                             // its last place at once, and the bands slid over its picture.
                             .geometryGroup()
                             .id(card.id)
-                            .listRow(card.id)
                         }
                     }
                     .scrollTargetLayout()
@@ -648,7 +646,6 @@ struct HomeBands: View {
                     .padding(.bottom, 24)
                 }
                 .watchesDrags(drag)
-                .knownTo(list)
             }
             .modifier(NoteHomeTop(cards: cards))
             .onAppear {
@@ -749,7 +746,6 @@ struct HomeSplit: View {
     /// How often the logo has closed the card: the side beside the list starts at its top again each time.
     @State private var closed = 0
     @State private var drag = DragGuard()
-    @State private var list = ListHandle()
     /// How far the open card's grey reaches past its words.
     private let reach: CGFloat = 12
 
@@ -780,7 +776,6 @@ struct HomeSplit: View {
                                 if reduceMotion { open = card.id } else { withAnimation(Theme.change()) { open = card.id } }   // S-17
                             }
                             .id(card.id)
-                            .listRow(card.id)
                     }
                 }
                 .scrollTargetLayout()
@@ -788,7 +783,6 @@ struct HomeSplit: View {
                 .overlay(RoundedRectangle(cornerRadius: 13).stroke(Theme.hair, lineWidth: 1))
                 .padding(.top, 16)
                 .padding(.bottom, 24)
-                .knownTo(list)
             }
             .modifier(NoteHomeTop(cards: cards))
             .onAppear { if let top = model.homeTopCard { DispatchQueue.main.async { proxy.scrollTo(top, anchor: .top) } } }
