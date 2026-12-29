@@ -58,7 +58,7 @@ enum TestSwitch {
     }()
     /// Follow the site (17 December 2026): `-uiTestingSiteAt <port>` sends every request for the site to a test server
     /// on this machine's loopback address, 127.0.0.1, at that port (LocalSiteClient). Nothing reaches the live site.
-    static let siteAt: UInt16? = value("-uiTestingSiteAt").flatMap { UInt16(exactly: $0) }
+    static let siteAt: UInt16? = (value("-uiTestingSiteAt") ?? Double(ProcessInfo.processInfo.environment["DUET_SITE_PORT"] ?? "")).flatMap { UInt16(exactly: $0) }
     /// `-uiTestingWatchFile hero.webp`: the last "served" line of the reader's trace for that file name is kept apart
     /// (AppModel.watchedFile), so a test can read which copy of one file a page got, and its size.
     static let watchFile: String? = {
