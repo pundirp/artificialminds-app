@@ -1,0 +1,42 @@
+# Scratch, never merge: how large the app is before and after the posters. No secret, nothing signed, nothing uploaded to Apple.
+name: m22-size
+on:
+  push:
+    branches: ['fable/widget-1229-m22-size']
+    paths: ['.github/m22/**']
+permissions:
+  contents: read
+concurrency:
+  group: m22-home
+defaults:
+  run:
+    shell: bash
+jobs:
+  size:
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 29
+    steps:
+      - name: Get the commit
+        timeout-minutes: 4
+        run: |
+          exec 2> /dev/null
+          case "$RUNNER_NAME" in am-mac|am-mac-2|am-mac-3) ;; *) echo "SIZE STOP: unknown runner"; exit 1;; esac
+          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} + || true
+          git init -q . > /dev/null
+          for x in "$GITHUB_SHA new" "main old"; do
+            read -r sha folder <<< "$x"
+            git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "$sha" > /dev/null || { echo "SIZE cannot fetch"; exit 1; }
+            git worktree add -q --detach "$folder" FETCH_HEAD > /dev/null || exit 1
+          done
+          mkdir -p .gate; cp -R new/Tests/gate .gate/tools; cp new/.github/m22/size.sh .gate/
+          echo "SIZE the trees are ready"
+      - name: Build and weigh
+        timeout-minutes: 24
+        run: |
+          exec 2> /dev/null
+          { bash .gate/size.sh old old; bash .gate/size.sh new new; } | python3 -u .gate/tools/scrub.py
+      - name: Clean up
+        if: always()
+        run: |
+          exec 2> /dev/null
+          rm -rf DD-* w-* || true
