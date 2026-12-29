@@ -52,19 +52,26 @@ struct WidgetPreview: View {
 
     /// Reads with nothing kept and no App Group, as a widget does whose app was never opened, and writes down for the test:
     /// today's picture with its address, the picture of tomorrow, and the one that takes today's place when that has no poster.
+    /// Then a widget is added for the first time, in the app's own folder: its first day, the day after, and what the list
+    /// where people add widgets shows.
     private func read(room: Double) {
-        WidgetData.supportOverride = FileManager.default.temporaryDirectory.appendingPathComponent("widget-empty-\(UUID().uuidString)")
-        defer { WidgetData.supportOverride = AppPaths.support }
+        SharedFolder.support = FileManager.default.temporaryDirectory.appendingPathComponent("widget-empty-\(UUID().uuidString)")
+        defer { SharedFolder.support = AppPaths.support }
         tiles = kinds.compactMap { kind in
             let d = design(kind), k = min(1, room / d.width)
             let size = CGSize(width: d.width * k, height: d.height * k)
             return WidgetData.entries(kind, size: size, count: 1).first.map { Tile(id: kind, entry: $0, size: size) }
         }
-        let days = WidgetData.entries(.small, size: design(.small))
+        let small = design(.small), days = WidgetData.entries(.small, size: small)
         guard let first = days.first, let link = first.link, let id = link.fragment else { told = "no entry"; return }
-        let without = WidgetData.entries(.small, size: design(.small), count: 1, posters: WidgetPosters.bundledIDs?.subtracting([id])).first
-        told = (tiles.map { "\($0.id.rawValue): \($0.entry.image == nil ? "no picture" : "picture \($0.entry.title)")" }
-            + ["address: \(link.absoluteString)", "tomorrow: \(days.dropFirst().first?.title ?? "")", "without its poster: \(without?.title ?? "")"])
-            .joined(separator: "\n")
+        let without = WidgetData.entries(.small, size: small, count: 1, posters: WidgetPosters.bundledIDs?.subtracting([id])).first
+        var says = tiles.map { "\($0.id.rawValue): \($0.entry.image == nil ? "no picture" : "picture \($0.entry.title)")" }
+        says += ["address: \(link.absoluteString)", "tomorrow: \(days.dropFirst().first?.title ?? "")", "without its poster: \(without?.title ?? "")"]
+        SharedFolder.support = AppPaths.support
+        WidgetFirstDay.begin()
+        let begun = WidgetData.entries(.small, size: small)
+        says += ["first day: \(begun.first?.title ?? "")", "second day: \(begun.dropFirst().first?.title ?? "")",
+                 "in the list: \(kinds.map { WidgetData.opening($0, size: design($0)).title }.joined(separator: ", "))"]
+        told = says.joined(separator: "\n")
     }
 }

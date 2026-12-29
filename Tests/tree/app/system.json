@@ -1,7 +1,7 @@
 { "product": "app", "area": "Widget and Spotlight", "order": 19,
   "behaviours": [
     { "id": "widget-picture",
-      "says": "The widget has its poster in each size from the bundle alone, of the picture that the app calls today's. A tap leads to that picture, and one without a poster gives way to the next.",
+      "says": "The widget has its poster in each size from the bundle alone, of the picture that the app calls today's. A tap leads to that picture, and one without a poster gives way to the next. On its first day it has Before It Falls, in the app too.",
       "tests": [
         {"level": "quick", "kind": "unit", "test": "AMCoreTests/WidgetPostersTests"},
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SystemTests/testTheWidgetHasItsPictureFromTheBundle", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
