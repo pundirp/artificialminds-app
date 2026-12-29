@@ -25,9 +25,8 @@ enum BridgeEvent {
     case failed(Error)
     /// WebKit's page process died three times in a row: start the screen again.
     case processGone
-    /// The system ended the page's process, and the page is asked for again: until it is back its view is white. `atTop`: the page
-    /// stood at its top.
-    case processEnded(atTop: Bool)
+    /// The system ended the page's process, and the page is asked for again: until it is back its view is white.
+    case processEnded
     /// The web view was made before the rule list was ready: make it again (the screen bumps its id).
     case needsNewView
     /// Where the page set its title and lead picture, in page points (reader.js, on load).
@@ -1606,7 +1605,7 @@ struct SiteWebView: UIViewRepresentable {
             guard reloads < 2 else { parent.onEvent(.processGone); return }
             reloads += 1
             ended = true
-            parent.onEvent(.processEnded(atTop: webView.scrollView.contentOffset.y <= 8))
+            parent.onEvent(.processEnded)
             webView.reload()
         }
     }
