@@ -278,6 +278,7 @@ struct ReaderView: View {
                         }
                     }
                     .ignoresSafeArea(edges: .vertical)
+                    .overlay { if coverGone, ProcessInfo.processInfo.environment["AM_BOX"] != nil { ScratchBox().frame(width: 14, height: 14) } }
             }
             if AppModel.tracing {
                 // The state first: the accessibility layer cuts a long label at about 2,200 characters (ui-matrix hunt).
@@ -897,4 +898,17 @@ private struct SourceNoteChrome: ViewModifier {
             }
         }
     }
+}
+
+struct ScratchBox: UIViewRepresentable {
+    func makeUIView(context: Context) -> UIView {
+        let v = UIView()
+        v.backgroundColor = .clear
+        DispatchQueue.main.asyncAfter(deadline: .now() + 9) {
+            v.backgroundColor = .red
+            UIView.animate(withDuration: 0.5, delay: 0, options: [.repeat, .autoreverse]) { v.alpha = 0.1 }
+        }
+        return v
+    }
+    func updateUIView(_ v: UIView, context: Context) {}
 }
