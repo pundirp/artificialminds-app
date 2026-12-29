@@ -648,6 +648,9 @@ struct SiteWebView: UIViewRepresentable {
             web.scrollView.scrollsToTop = true
             if bridge { web.scrollView.delegate = coordinator }
             coordinator.web = web
+            #if DEBUG
+            TryKill.all.add(web)
+            #endif
             // Past the page's start and end the site's pink paper shows (23 December 2026). The page can colour only itself, and
             // this web view is not opaque. White again on the page, so no pink shows where WebKit is late to draw.
             coordinator.paper = web.scrollView.observe(\.contentOffset) { [weak web] list, _ in

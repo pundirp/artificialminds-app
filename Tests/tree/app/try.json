@@ -1,0 +1,249 @@
+{
+ "product": "app",
+ "area": "Try",
+ "order": 99,
+ "behaviours": [
+  {
+   "id": "m19-cardsbyclose",
+   "says": "Scratch testCardsByClose",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM19Tests/testCardsByClose",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch",
+      "iPhone Duo folded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m19-cardsbytheessay",
+   "says": "Scratch testCardsByTheEssay",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM19Tests/testCardsByTheEssay",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch",
+      "iPhone Duo folded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m19-clockandaway",
+   "says": "Scratch testClockAndAway",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM19Tests/testClockAndAway",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m19-clockafterarestart",
+   "says": "Scratch testClockAfterARestart",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM19Tests/testClockAfterARestart",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m19-throwwithsourcesopen",
+   "says": "Scratch testThrowWithSourcesOpen",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM19Tests/testThrowWithSourcesOpen",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m19-throwwithsourcesclosed",
+   "says": "Scratch testThrowWithSourcesClosed",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM19Tests/testThrowWithSourcesClosed",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m19-alookatthesourcesisnotread",
+   "says": "Scratch testALookAtTheSourcesIsNotRead",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM19Tests/testALookAtTheSourcesIsNotRead",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m19-logoatrestatfoursizes",
+   "says": "Scratch testLogoAtRestAtFourSizes",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM19Tests/testLogoAtRestAtFourSizes",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m19-logothroughaturnandapress",
+   "says": "Scratch testLogoThroughATurnAndAPress",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM19Tests/testLogoThroughATurnAndAPress",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m19-takenoffwhileopen",
+   "says": "Scratch testTakenOffWhileOpen",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM19Tests/testTakenOffWhileOpen",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m19-takenoffandnotonthedevice",
+   "says": "Scratch testTakenOffAndNotOnTheDevice",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM19Tests/testTakenOffAndNotOnTheDevice",
+     "places": [
+      "iPhone SE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m19-processendsinanessay",
+   "says": "Scratch testProcessEndsInAnEssay",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM19Tests/testProcessEndsInAnEssay",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch",
+      "iPhone Duo folded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m19-processendsafterasearchresultandachapter",
+   "says": "Scratch testProcessEndsAfterASearchResultAndAChapter",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM19Tests/testProcessEndsAfterASearchResultAndAChapter",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m19-processendsinanexperiment",
+   "says": "Scratch testProcessEndsInAnExperiment",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM19Tests/testProcessEndsInAnExperiment",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m19-processendsbehindanotherpage",
+   "says": "Scratch testProcessEndsBehindAnotherPage",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM19Tests/testProcessEndsBehindAnotherPage",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch",
+      "iPhone Duo folded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m19-duologooveranexperiment",
+   "says": "Scratch testDuoLogoOverAnExperiment",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM19Tests/testDuoLogoOverAnExperiment",
+     "places": [
+      "iPhone Duo folded"
+     ]
+    }
+   ]
+  }
+ ]
+}

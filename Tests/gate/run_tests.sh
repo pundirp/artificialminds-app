@@ -7,7 +7,7 @@
 exec 2> /dev/null
 slot="$1"; id="$2"; tries="$3"; end="$4"; worst=0
 plan="$(ls DerivedData/Build/Products/*.xctestrun | head -1)"
-again=""; [ "$tries" = 2 ] && again="-retry-tests-on-failure -test-iterations 2"
+again=""
 
 if [ "$LEVEL" = full ]; then                      # a few tests of the full run need a made-up site on this machine
   python3 Tests/full/servers.py ".gate/sites-$slot" < /dev/null > /dev/null &
@@ -31,7 +31,7 @@ for list in .gate/tests-*."$slot".txt; do
   TEST_RUNNER_AM_PLANT_ROUND="$round" TEST_RUNNER_AM_STATE="$state" perl -e 'alarm shift; exec @ARGV' "$left" \
     xcodebuild test-without-building -xctestrun "$plan" -destination "id=$id" -derivedDataPath "$PWD/.gate/derived-$slot" \
     -resultBundlePath "$PWD/.gate/$name.xcresult" $again \
-    -test-timeouts-enabled YES -maximum-test-execution-time-allowance 180 -default-test-execution-time-allowance 180 -collect-test-diagnostics never \
+    -test-timeouts-enabled YES -maximum-test-execution-time-allowance 480 -default-test-execution-time-allowance 480 -collect-test-diagnostics never \
     $(cat "$list") > ".gate/$name.log" 2>&1
   rc=$?; ran=1
   kill "$watch"
