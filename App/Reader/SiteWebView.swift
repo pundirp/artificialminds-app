@@ -1217,7 +1217,7 @@ struct SiteWebView: UIViewRepresentable {
                 // in the background (review R-01). At 2 s the page went while the test still looked whether it had come.
                 if TestSwitch.killWebOnce && !SiteWebView.killed, let web {
                     SiteWebView.killed = true
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 6) { [weak web] in
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 3.5) { [weak web] in
                         guard let web else { return }
                         self.parent.model.trace("killing the page process")
                         let sel = NSSelectorFromString("_killWebContentProcess")

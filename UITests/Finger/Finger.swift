@@ -545,7 +545,7 @@ extension FingerCase {
     }
 
     /// Kept by the simulator for the tests that come later, also when the tool itself starts anew.
-    private static let smallOnce = "a test made the window small"
+    static let smallOnce = "a test made the window small"
     private var wholeScreen: CGRect { CGRect(origin: .zero, size: XCUIScreen.main.screenshot().image.size) }
     private func isWhole(_ w: CGRect, _ whole: CGRect) -> Bool { abs(w.width - whole.width) < 0.1 && abs(w.height - whole.height) < 0.1 }
 

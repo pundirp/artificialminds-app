@@ -17,6 +17,12 @@
       "says": "Top of page, Contents and About Still Point in the Menu lead there, from an essay and from the Gallery.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTopOfPageAndContentsDoTheirWork", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "small-a1", "says": "Scratch testA1Kill.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/testA1Kill", "places": ["iPhone SE", "iPad Pro 13-inch", "iPad mini"]} ] },
+    { "id": "small-b1", "says": "Scratch testB1PageInASmallWindow.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/testB1PageInASmallWindow", "places": ["iPad Pro 13-inch"]} ] },
+    { "id": "small-b2", "says": "Scratch testB2NobodyMadeIt.", "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SmallTests/testB2NobodyMadeIt", "places": ["iPad Pro 13-inch"]} ] },
     { "id": "menu-load-more",
       "says": "The Menu starts with full rows of articles, the open one marked among them, and Load more brings the rest.",
       "tests": [
