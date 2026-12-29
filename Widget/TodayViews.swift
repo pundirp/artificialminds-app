@@ -157,8 +157,9 @@ struct TodayView: View {
                 .frame(width: layout.width, height: layout.height, alignment: .topLeading)
                 .padding(layout.border)
             } else {
-                // While the system waits for the first picture: a plain shape, no logo, no words (decision 12).
-                ContainerRelativeShape().fill(Color(red: 0.93, green: 0.92, blue: 0.90)).padding(7)
+                // While the system waits for the first picture: a plain shape, no logo, no words (decision 12). On a clear or
+                // tinted Home Screen it would be a white block, so there it is faint.
+                ContainerRelativeShape().fill(Color(red: 0.93, green: 0.92, blue: 0.90).opacity(mode == .accented ? 0.15 : 1)).padding(7)
             }
         }
         .accessibilityElement()
