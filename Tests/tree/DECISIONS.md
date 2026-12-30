@@ -3,6 +3,7 @@
 One line for each decision: date | who asked | behaviour | COVERED, EXTEND, NEW, OUT or WAITING | why.
 A change of the gate has the word "gate". A higher budget has "budget" and "owner approved". A mark on a red test has "mark".
 
+2026-12-30 | the builder | new-list-moves-nothing | EXTEND | flaky on a slow Mac (52668207143): the app asked for its list once, 20 s after the start, and the test had not got that far. It asks every 20 s now. The checks are the same
 2026-12-29 | the coordinator | escape-over-an-essay | NEW | the steward: escape-closes took 166 of its 180 seconds, so what it did over an essay is a test of its own. No check went, and one start of the app came
 2026-12-29 | the coordinator | escape-closes | EXTEND | the steward: it keeps the picture, the tabs' panels, Settings, Search and the two experiments. The essay, its open part and Contents are in escape-over-an-essay
 2026-12-29 | the second reader | first-start-has-the-sites-list | EXTEND | unit tests. DeepIndexSyncTests asks after each answer whether the list is still to come: after a broken one it was, for as long as the app was open. SiteWatchTests has the words for Search, still to come when the connection goes after the list, also after a quit

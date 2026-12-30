@@ -390,9 +390,11 @@ final class AppModel {
         launch = LaunchState.resolve(hasIndex: index != nil, online: online, loading: false)
         openPending()
         #if DEBUG
-        if let later = TestSwitch.askAgainAt {
-            try? await Task.sleep(for: .seconds(later))
-            await refresh(force: true)
+        if let pause = TestSwitch.askAgainAt {
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(pause))
+                await refresh(force: true)
+            }
         }
         #endif
     }
