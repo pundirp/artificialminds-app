@@ -1,0 +1,21 @@
+{
+ "product": "app",
+ "area": "Try",
+ "order": 99,
+ "behaviours": [
+  {
+   "id": "m29-hotel",
+   "says": "Scratch",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM29Tests/testAHotelsSignIn",
+     "places": [
+      "iPhone SE"
+     ]
+    }
+   ]
+  }
+ ]
+}
