@@ -1,8 +1,8 @@
-Words on a clear and a tinted Home Screen, at a34afa25
-app: a34afa25
+Words on a clear and a tinted Home Screen, at 834aa6e
+app: 834aa6e
 devices: mini se duo
-commit: 9620c75a9ab106adb84d76699389c2b5e2dc69c7
+commit: 8acc5cf6982cf03307d9f9283d43372eebb77e74
 site: 22c1ba9b5565fd3fc0fa996e769403b3e51eaee7
 wait: 5
 where: mac
-try: 014558
+try: 021838

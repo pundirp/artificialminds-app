@@ -1062,7 +1062,7 @@
 "name": "suds-plain",
 "settle": 0.3,
 "shot": false,
-"pages": 2
+"pages": 3
 },
 {
 "do": "host",
@@ -1097,7 +1097,7 @@
 "name": "thread-plain",
 "settle": 0.3,
 "shot": false,
-"pages": 2
+"pages": 3
 },
 {
 "do": "host",
@@ -1132,7 +1132,7 @@
 "name": "lip-plain",
 "settle": 0.3,
 "shot": false,
-"pages": 2
+"pages": 3
 },
 {
 "do": "host",
@@ -1167,7 +1167,7 @@
 "name": "meridian-plain",
 "settle": 0.3,
 "shot": false,
-"pages": 2
+"pages": 3
 },
 {
 "do": "host",
@@ -1202,7 +1202,7 @@
 "name": "held-plain",
 "settle": 0.3,
 "shot": false,
-"pages": 2
+"pages": 3
 },
 {
 "do": "wlook",
@@ -1219,7 +1219,7 @@
 "name": "held-clear",
 "settle": 0.3,
 "shot": false,
-"pages": 2
+"pages": 3
 },
 {
 "do": "host",
@@ -1254,7 +1254,7 @@
 "name": "suds-clear",
 "settle": 0.3,
 "shot": false,
-"pages": 2
+"pages": 3
 },
 {
 "do": "host",
@@ -1289,7 +1289,7 @@
 "name": "thread-clear",
 "settle": 0.3,
 "shot": false,
-"pages": 2
+"pages": 3
 },
 {
 "do": "host",
@@ -1324,147 +1324,7 @@
 "name": "bell-clear",
 "settle": 0.3,
 "shot": false,
-"pages": 2
-},
-{
-"do": "host",
-"what": "pick",
-"to": "the-stones-go-under-at-a-hands-depth",
-"name": "pick-stones",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "launch",
-"name": "pl",
-"args": [],
-"settle": 3,
-"shot": false
-},
-{
-"do": "whome",
-"name": "home",
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 4,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "wlist",
-"name": "stones-clear",
-"settle": 0.3,
-"shot": false,
-"pages": 2
-},
-{
-"do": "host",
-"what": "pick",
-"to": "where-the-night-wears-thin",
-"name": "pick-night",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "launch",
-"name": "pl",
-"args": [],
-"settle": 3,
-"shot": false
-},
-{
-"do": "whome",
-"name": "home",
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 4,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "wlist",
-"name": "night-clear",
-"settle": 0.3,
-"shot": false,
-"pages": 2
-},
-{
-"do": "host",
-"what": "pick",
-"to": "what-the-crowd-agrees-to",
-"name": "pick-crowd",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "launch",
-"name": "pl",
-"args": [],
-"settle": 3,
-"shot": false
-},
-{
-"do": "whome",
-"name": "home",
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 4,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "wlist",
-"name": "crowd-clear",
-"settle": 0.3,
-"shot": false,
-"pages": 2
-},
-{
-"do": "host",
-"what": "pick",
-"to": "what-the-mirror-sees-when-you-leave",
-"name": "pick-mirror",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "launch",
-"name": "pl",
-"args": [],
-"settle": 3,
-"shot": false
-},
-{
-"do": "whome",
-"name": "home",
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 4,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "wlist",
-"name": "mirror-clear",
-"settle": 0.3,
-"shot": false,
-"pages": 2
+"pages": 3
 },
 {
 "do": "wlook",
@@ -1477,10 +1337,10 @@
 },
 {
 "do": "wlist",
-"name": "mirror-tinted",
+"name": "bell-tinted",
 "settle": 0.3,
 "shot": false,
-"pages": 2
+"pages": 3
 }
 ]
 }

@@ -101,7 +101,7 @@ def clear(sizes,ids,pages=2):
     for n,i in ids[1:]: a+=PICK(i,n)+[LISTW(n+"-clear",pages=pages)]
     return a+[LOOK("k-tint","Tinted"),LISTW(ids[-1][0]+"-tinted",pages=pages)]
 CIDS=[("held","held-up-to-the-window"),("suds","suds"),("thread","one-thread-of-quiet"),("bell","what-the-small-bell-kept"),("stones","the-stones-go-under-at-a-hands-depth"),("night","where-the-night-wears-thin"),("crowd","what-the-crowd-agrees-to"),("mirror","what-the-mirror-sees-when-you-leave")]
-P["clear"]=[{"mini":clear([0,1,2],CIDS),"se":clear([0,2],CIDS),"duo":clear([0,1],CIDS)}]
+P["clear"]=[{"mini":clear([0,1,2],CIDS),"se":clear([0,2],CIDS),"duo":clear([0,1],CIDS[:4],pages=3)}]
 # the list where people add widgets, right after the app was installed and again; the words Still Point; every size turned over
 def lists(n):
     a=[LAUNCH("a-open"),QUIT]
@@ -129,6 +129,11 @@ def sides(pages=3): return [LISTW("up",pages=pages),HOME,ELS("els"),ROT("left","
 def standby(): return [LISTW("up"),HOME,ELS("els"),ROT("left","tl"),V("wlock","lock"),WAIT(6),dict(S("sb-1"),**{"in":"springboard"}),WAIT(12),dict(S("sb-2"),**{"in":"springboard"}),V("wlock","lock2"),WAIT(4),dict(S("sb-3"),**{"in":"springboard"}),ROT("portrait","tp")]
 def duo_(): return [LISTW("closed"),{"do":"duo","degrees":180,"name":"unfold","settle":3,"shot":False},LISTW("open"),TAP(1,"open-tap"),CLOSE("open-close"),HOME,ROT("left","tl"),WAIT(2),LISTW("open-side"),ROT("portrait","tp"),{"do":"duo","degrees":0,"name":"fold","settle":3,"shot":False},LISTW("closed-again")]
 P["turn"]=[{"ipad":four([0,1,2,3])+sides(4),"mini":four([0,1,2,3])+sides(4),"duo":four([0,1,2])+duo_(),"max":four([0,1,2])+standby()}]
+# the open Duo takes no finger on its Home Screen here: so the page is chosen while it is closed, and then it is opened
+UNF=lambda n,d: {"do":"duo","degrees":d,"name":n,"settle":3,"shot":False}
+SEE=lambda n: V("wwatch",n,times=2,gap=2)
+def duopen(): return [LISTW("closed"),V("wpage","t"),SEE("one-closed"),UNF("u",180),SEE("one-open"),ROT("left","tl"),WAIT(2),SEE("one-side"),ROT("portrait","tp"),WAIT(2),UNF("f",0),SEE("one-again"),V("wpage","t"),SEE("two-closed"),UNF("u",180),SEE("two-open"),ROT("left","tl"),WAIT(2),SEE("two-side"),ROT("portrait","tp"),UNF("f",0),LISTW("closed-end")]
+P["duopen"]=[{"duo":four([0,1,2])+duopen()}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)
