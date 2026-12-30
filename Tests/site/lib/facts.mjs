@@ -65,7 +65,7 @@ const READ = {
   steps: (s) => set(s.text(PAGE.mirror), 'Q').map((q) => ({ name: flat(q.name), asks: flat(q.h), answers: q.a.map(([key, label, says]) => ({ key, label: flat(label), says: flat(says) })) })),
   cards: (s) => set(s.text(PAGE.reports), 'CARDS').map((c) => ({ by: c.by, name: flat(c.name), year: c.year, text: flat(c.text), note: flat(c.note), source: flat(c.source) })),
   lifted: (s) => set(s.text(PAGE.grammar), 'LINES').map((l) => { const say = (ws) => flat(ws.map((w) => w.map((p) => p[1]).join('')).join(' ')); return { word: l.sub, before: say(l.before), after: say(l.after), says: flat(l.why) }; }),
-  lines: (s) => { const t = s.text(PAGE.light), m = set(t, 'MIND'); return { things: set(t, 'IT').map((x) => x[0]), facts: set(t, 'FACT').map(flat), above: flat(m.above), below: flat(m.below) }; },
+  lines: (s) => { const t = s.text(PAGE.light), m = set(t, 'MIND'); return { things: set(t, 'IT').map((x) => x[0]), facts: set(t, 'FACT').map(flat), above: flat(m.above), below: flat(m.below), hint: flat(set(t, 'HINT').one) }; },
   changes: (s) => { const t = s.text(PAGE.movie); return set(t, 'LIST').map((k) => { const m = must(new RegExp(`\\n ${k}:\\{[\\s\\S]*?nm:"([^"]+)"[\\s\\S]*?what:"([^"]+)"`).exec(t), 'the picture ' + k); return { name: m[1], says: flat(m[2]) }; }); },
   models: (s) => Object.fromEntries(JSON.parse(must(/id="data-wk-share">([\s\S]*?)<\/script>/.exec(s.text(PAGE.truck)), 'the list of models')[1]).models.map((m) => [m.name, { full: m.full, maker: m.org, date: m.date, weights: m.p, tokens: m.t, moe: m.moe, src: m.src }])),
   // A Likely Story: Pangram's five scores, the four sentences, the moves of the game.
