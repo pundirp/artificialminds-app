@@ -1,8 +1,8 @@
-The sizes upright, on a side and on the open Duo, VoiceOver and StandBy
+The widget on plain, dark, clear and tinted Home Screens
 app: a34afa25
-devices: ipad mini duo max
+devices: pro ipad se
 commit: 9620c75a9ab106adb84d76699389c2b5e2dc69c7
 site: 22c1ba9b5565fd3fc0fa996e769403b3e51eaee7
 wait: 5
 where: mac
-try: 003734
+try: 005043

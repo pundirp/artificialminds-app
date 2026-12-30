@@ -586,6 +586,14 @@ final class DuetWalkTests: XCTestCase {
         XCUIDevice.shared.press(.home); nap(1.3)
         if own().state == .runningForeground { springboard.activate(); nap(1.5) }   // the Duo has no answer to the button
         if twice { XCUIDevice.shared.press(.home); nap(1.0) }
+        guard twice, ProcessInfo.processInfo.environment["DUET_KEY"] == "duo" else { return }
+        // On the Duo it stays on the page it was on: back, page by page, to the first.
+        for _ in 0..<7 {
+            let dots = springboard.pageIndicators.firstMatch
+            if dots.exists, let v = dots.value as? String, v.lowercased().hasPrefix("page 1 ") { return }
+            turnPage(false)
+        }
+        say("    FIRST PAGE not found"); turnPage()
     }
     private func turnPage(_ on: Bool = true) {
         bp(on ? 0.9 : 0.1, 0.7).press(forDuration: 0.05, thenDragTo: bp(on ? 0.1 : 0.9, 0.7)); nap(1.6)

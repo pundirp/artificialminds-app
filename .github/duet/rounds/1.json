@@ -1,4 +1,342 @@
 {
+"pro": [
+{
+"do": "launch",
+"name": "a-open",
+"args": [],
+"settle": 3,
+"shot": false
+},
+{
+"do": "host",
+"what": "net",
+"to": "none",
+"name": "plane",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "terminate",
+"name": "quit",
+"settle": 1,
+"shot": false
+},
+{
+"do": "wadd",
+"name": "a-add0",
+"settle": 0.3,
+"shot": true,
+"size": 0,
+"stay": 1
+},
+{
+"do": "wadd",
+"name": "a-add1",
+"settle": 0.3,
+"shot": true,
+"size": 1,
+"stay": 1
+},
+{
+"do": "wadd",
+"name": "a-add2",
+"settle": 0.3,
+"shot": true,
+"size": 2,
+"stay": 1
+},
+{
+"do": "host",
+"what": "pick",
+"to": "held-up-to-the-window",
+"name": "pick-held",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "launch",
+"name": "pl",
+"args": [],
+"settle": 3,
+"shot": false
+},
+{
+"do": "whome",
+"name": "home",
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 4,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "host",
+"what": "group",
+"to": "read",
+"name": "a-read",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "wlist",
+"name": "held-plain",
+"settle": 0.3,
+"shot": false,
+"pages": 2
+},
+{
+"do": "wlook",
+"name": "k-dark",
+"settle": 0.3,
+"shot": false,
+"to": [
+"Dark"
+],
+"see": true
+},
+{
+"do": "wlist",
+"name": "held-dark",
+"settle": 0.3,
+"shot": false,
+"pages": 2
+},
+{
+"do": "wlook",
+"name": "k-clear",
+"settle": 0.3,
+"shot": false,
+"to": [
+"Clear"
+],
+"see": true
+},
+{
+"do": "wlist",
+"name": "held-clear",
+"settle": 0.3,
+"shot": false,
+"pages": 2
+},
+{
+"do": "host",
+"what": "pick",
+"to": "the-sea-as-i-know-it",
+"name": "pick-sea",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "launch",
+"name": "pl",
+"args": [],
+"settle": 3,
+"shot": false
+},
+{
+"do": "whome",
+"name": "home",
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 4,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "wlist",
+"name": "sea-clear",
+"settle": 0.3,
+"shot": false,
+"pages": 2
+},
+{
+"do": "host",
+"what": "pick",
+"to": "black-noon",
+"name": "pick-noon",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "launch",
+"name": "pl",
+"args": [],
+"settle": 3,
+"shot": false
+},
+{
+"do": "whome",
+"name": "home",
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 4,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "wlist",
+"name": "noon-clear",
+"settle": 0.3,
+"shot": false,
+"pages": 2
+},
+{
+"do": "wlook",
+"name": "k-tint",
+"settle": 0.3,
+"shot": false,
+"to": [
+"Tinted"
+],
+"see": true
+},
+{
+"do": "wlist",
+"name": "noon-tinted",
+"settle": 0.3,
+"shot": false,
+"pages": 2
+},
+{
+"do": "host",
+"what": "pick",
+"to": "held-up-to-the-window",
+"name": "pick-held2",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "launch",
+"name": "pl",
+"args": [],
+"settle": 3,
+"shot": false
+},
+{
+"do": "whome",
+"name": "home",
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 4,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "wlist",
+"name": "held-tinted",
+"settle": 0.3,
+"shot": false,
+"pages": 2
+},
+{
+"do": "wlook",
+"name": "k-big",
+"settle": 0.3,
+"shot": false,
+"to": [
+"Default",
+"Large"
+]
+},
+{
+"do": "wlist",
+"name": "held-large",
+"settle": 0.3,
+"shot": false,
+"pages": 2
+},
+{
+"do": "host",
+"what": "media",
+"to": "busy",
+"name": "media",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "wwall",
+"name": "busy",
+"settle": 0.3,
+"shot": false
+},
+{
+"do": "wlist",
+"name": "held-busy",
+"settle": 0.3,
+"shot": false,
+"pages": 2
+},
+{
+"do": "wlook",
+"name": "k-clear2",
+"settle": 0.3,
+"shot": false,
+"to": [
+"Clear"
+]
+},
+{
+"do": "wlist",
+"name": "held-busy-clear",
+"settle": 0.3,
+"shot": false,
+"pages": 2
+},
+{
+"do": "host",
+"what": "media",
+"to": "quiet",
+"name": "media",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "wwall",
+"name": "quiet",
+"settle": 0.3,
+"shot": false
+},
+{
+"do": "wlist",
+"name": "held-quiet-clear",
+"settle": 0.3,
+"shot": false,
+"pages": 2
+},
+{
+"do": "wlook",
+"name": "k-def",
+"settle": 0.3,
+"shot": false,
+"to": [
+"Default",
+"Small"
+]
+},
+{
+"do": "wlist",
+"name": "held-quiet",
+"settle": 0.3,
+"shot": false,
+"pages": 2
+}
+],
 "ipad": [
 {
 "do": "launch",
@@ -39,14 +377,6 @@
 },
 {
 "do": "wadd",
-"name": "a-add2",
-"settle": 0.3,
-"shot": true,
-"size": 2,
-"stay": 1
-},
-{
-"do": "wadd",
 "name": "a-add3",
 "settle": 0.3,
 "shot": true,
@@ -56,8 +386,85 @@
 {
 "do": "host",
 "what": "pick",
-"to": "eight-hundred-years-on-one-stone",
-"name": "pick-stone",
+"to": "held-up-to-the-window",
+"name": "pick-held",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "launch",
+"name": "pl",
+"args": [],
+"settle": 3,
+"shot": false
+},
+{
+"do": "whome",
+"name": "home",
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 4,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "host",
+"what": "group",
+"to": "read",
+"name": "a-read",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "wlist",
+"name": "held-plain",
+"settle": 0.3,
+"shot": false,
+"pages": 2
+},
+{
+"do": "wlook",
+"name": "k-dark",
+"settle": 0.3,
+"shot": false,
+"to": [
+"Dark"
+],
+"see": true
+},
+{
+"do": "wlist",
+"name": "held-dark",
+"settle": 0.3,
+"shot": false,
+"pages": 2
+},
+{
+"do": "wlook",
+"name": "k-clear",
+"settle": 0.3,
+"shot": false,
+"to": [
+"Clear"
+],
+"see": true
+},
+{
+"do": "wlist",
+"name": "held-clear",
+"settle": 0.3,
+"shot": false,
+"pages": 2
+},
+{
+"do": "host",
+"what": "pick",
+"to": "the-sea-as-i-know-it",
+"name": "pick-sea",
 "shot": false,
 "settle": 0.3
 },
@@ -83,51 +490,16 @@
 },
 {
 "do": "wlist",
-"name": "up",
+"name": "sea-clear",
 "settle": 0.3,
 "shot": false,
-"pages": 4
-},
-{
-"do": "whome",
-"name": "home",
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "shot",
-"name": "els",
-"settle": 0.5,
-"in": "springboard",
-"dump": true,
-"all": true
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "tl",
-"settle": 2,
-"shot": false
-},
-{
-"do": "wait",
-"seconds": 2,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "wlist",
-"name": "side",
-"settle": 0.3,
-"shot": false,
-"pages": 4
+"pages": 2
 },
 {
 "do": "host",
 "what": "pick",
-"to": "it-will-not-be-filled",
-"name": "p2",
+"to": "black-noon",
+"name": "pick-noon",
 "shot": false,
 "settle": 0.3
 },
@@ -146,55 +518,164 @@
 },
 {
 "do": "wait",
-"seconds": 3,
+"seconds": 4,
 "name": "w",
 "shot": false,
 "settle": 0
 },
 {
 "do": "wlist",
-"name": "side2",
+"name": "noon-clear",
 "settle": 0.3,
 "shot": false,
-"pages": 4
+"pages": 2
 },
 {
-"do": "wtap",
-"name": "side-tap",
-"settle": 1.5,
-"shot": true,
-"size": 0
+"do": "wlook",
+"name": "k-tint",
+"settle": 0.3,
+"shot": false,
+"to": [
+"Tinted"
+],
+"see": true
 },
 {
-"do": "tap",
-"id": "viewer-close",
-"name": "side-close",
-"wait": 2,
-"settle": 1.5
+"do": "wlist",
+"name": "noon-tinted",
+"settle": 0.3,
+"shot": false,
+"pages": 2
 },
 {
-"do": "rotate",
-"to": "portrait",
-"name": "tp",
-"settle": 2,
+"do": "host",
+"what": "pick",
+"to": "held-up-to-the-window",
+"name": "pick-held2",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "launch",
+"name": "pl",
+"args": [],
+"settle": 3,
 "shot": false
 },
 {
+"do": "whome",
+"name": "home",
+"shot": false,
+"settle": 0.5
+},
+{
 "do": "wait",
-"seconds": 2,
+"seconds": 4,
 "name": "w",
 "shot": false,
 "settle": 0
 },
 {
 "do": "wlist",
-"name": "up2",
+"name": "held-tinted",
 "settle": 0.3,
 "shot": false,
-"pages": 4
+"pages": 2
+},
+{
+"do": "wlook",
+"name": "k-big",
+"settle": 0.3,
+"shot": false,
+"to": [
+"Default",
+"Large"
+]
+},
+{
+"do": "wlist",
+"name": "held-large",
+"settle": 0.3,
+"shot": false,
+"pages": 2
+},
+{
+"do": "host",
+"what": "media",
+"to": "busy",
+"name": "media",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "wwall",
+"name": "busy",
+"settle": 0.3,
+"shot": false
+},
+{
+"do": "wlist",
+"name": "held-busy",
+"settle": 0.3,
+"shot": false,
+"pages": 2
+},
+{
+"do": "wlook",
+"name": "k-clear2",
+"settle": 0.3,
+"shot": false,
+"to": [
+"Clear"
+]
+},
+{
+"do": "wlist",
+"name": "held-busy-clear",
+"settle": 0.3,
+"shot": false,
+"pages": 2
+},
+{
+"do": "host",
+"what": "media",
+"to": "quiet",
+"name": "media",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "wwall",
+"name": "quiet",
+"settle": 0.3,
+"shot": false
+},
+{
+"do": "wlist",
+"name": "held-quiet-clear",
+"settle": 0.3,
+"shot": false,
+"pages": 2
+},
+{
+"do": "wlook",
+"name": "k-def",
+"settle": 0.3,
+"shot": false,
+"to": [
+"Default",
+"Small"
+]
+},
+{
+"do": "wlist",
+"name": "held-quiet",
+"settle": 0.3,
+"shot": false,
+"pages": 2
 }
 ],
-"mini": [
+"se": [
 {
 "do": "launch",
 "name": "a-open",
@@ -218,14 +699,6 @@
 },
 {
 "do": "wadd",
-"name": "a-add0",
-"settle": 0.3,
-"shot": true,
-"size": 0,
-"stay": 1
-},
-{
-"do": "wadd",
 "name": "a-add1",
 "settle": 0.3,
 "shot": true,
@@ -234,25 +707,17 @@
 },
 {
 "do": "wadd",
-"name": "a-add2",
+"name": "a-add0",
 "settle": 0.3,
 "shot": true,
-"size": 2,
-"stay": 1
-},
-{
-"do": "wadd",
-"name": "a-add3",
-"settle": 0.3,
-"shot": true,
-"size": 3,
+"size": 0,
 "stay": 1
 },
 {
 "do": "host",
 "what": "pick",
-"to": "eight-hundred-years-on-one-stone",
-"name": "pick-stone",
+"to": "held-up-to-the-window",
+"name": "pick-held",
 "shot": false,
 "settle": 0.3
 },
@@ -277,337 +742,59 @@
 "settle": 0
 },
 {
-"do": "wlist",
-"name": "up",
-"settle": 0.3,
-"shot": false,
-"pages": 4
-},
-{
-"do": "whome",
-"name": "home",
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "shot",
-"name": "els",
-"settle": 0.5,
-"in": "springboard",
-"dump": true,
-"all": true
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "tl",
-"settle": 2,
-"shot": false
-},
-{
-"do": "wait",
-"seconds": 2,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "wlist",
-"name": "side",
-"settle": 0.3,
-"shot": false,
-"pages": 4
-},
-{
 "do": "host",
-"what": "pick",
-"to": "it-will-not-be-filled",
-"name": "p2",
+"what": "group",
+"to": "read",
+"name": "a-read",
 "shot": false,
 "settle": 0.3
 },
 {
-"do": "launch",
-"name": "pl",
-"args": [],
-"settle": 3,
-"shot": false
-},
-{
-"do": "whome",
-"name": "home",
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 3,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
 "do": "wlist",
-"name": "side2",
+"name": "held-plain",
 "settle": 0.3,
 "shot": false,
-"pages": 4
+"pages": 2
 },
 {
-"do": "wtap",
-"name": "side-tap",
-"settle": 1.5,
-"shot": true,
-"size": 0
-},
-{
-"do": "tap",
-"id": "viewer-close",
-"name": "side-close",
-"wait": 2,
-"settle": 1.5
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "tp",
-"settle": 2,
-"shot": false
-},
-{
-"do": "wait",
-"seconds": 2,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "wlist",
-"name": "up2",
+"do": "wlook",
+"name": "k-dark",
 "settle": 0.3,
 "shot": false,
-"pages": 4
-}
+"to": [
+"Dark"
 ],
-"duo": [
-{
-"do": "launch",
-"name": "a-open",
-"args": [],
-"settle": 3,
-"shot": false
-},
-{
-"do": "host",
-"what": "net",
-"to": "none",
-"name": "plane",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "terminate",
-"name": "quit",
-"settle": 1,
-"shot": false
-},
-{
-"do": "wadd",
-"name": "a-add0",
-"settle": 0.3,
-"shot": true,
-"size": 0,
-"stay": 1
-},
-{
-"do": "wadd",
-"name": "a-add1",
-"settle": 0.3,
-"shot": true,
-"size": 1,
-"stay": 1
-},
-{
-"do": "wadd",
-"name": "a-add2",
-"settle": 0.3,
-"shot": true,
-"size": 2,
-"stay": 1
-},
-{
-"do": "host",
-"what": "pick",
-"to": "eight-hundred-years-on-one-stone",
-"name": "pick-stone",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "launch",
-"name": "pl",
-"args": [],
-"settle": 3,
-"shot": false
-},
-{
-"do": "whome",
-"name": "home",
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 4,
-"name": "w",
-"shot": false,
-"settle": 0
+"see": true
 },
 {
 "do": "wlist",
-"name": "closed",
+"name": "held-dark",
 "settle": 0.3,
-"shot": false
-},
-{
-"do": "whome",
-"name": "home",
 "shot": false,
-"settle": 0.5
+"pages": 2
 },
 {
-"do": "shot",
-"name": "els",
-"settle": 0.5,
-"in": "springboard",
-"dump": true,
-"all": true
-},
-{
-"do": "duo",
-"degrees": 180,
-"name": "unfold",
-"settle": 3,
-"shot": false
-},
-{
-"do": "wlist",
-"name": "open",
+"do": "wlook",
+"name": "k-clear",
 "settle": 0.3,
-"shot": false
-},
-{
-"do": "wtap",
-"name": "open-tap",
-"settle": 1.5,
-"shot": true,
-"size": 1
-},
-{
-"do": "tap",
-"id": "viewer-close",
-"name": "open-close",
-"wait": 2,
-"settle": 1.5
-},
-{
-"do": "whome",
-"name": "home",
 "shot": false,
-"settle": 0.5
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "tl",
-"settle": 2,
-"shot": false
-},
-{
-"do": "wait",
-"seconds": 2,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "wlist",
-"name": "open-side",
-"settle": 0.3,
-"shot": false
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "tp",
-"settle": 2,
-"shot": false
-},
-{
-"do": "duo",
-"degrees": 0,
-"name": "fold",
-"settle": 3,
-"shot": false
-},
-{
-"do": "wlist",
-"name": "closed-again",
-"settle": 0.3,
-"shot": false
-}
+"to": [
+"Clear"
 ],
-"max": [
-{
-"do": "launch",
-"name": "a-open",
-"args": [],
-"settle": 3,
-"shot": false
+"see": true
 },
 {
-"do": "host",
-"what": "net",
-"to": "none",
-"name": "plane",
+"do": "wlist",
+"name": "held-clear",
+"settle": 0.3,
 "shot": false,
-"settle": 0.3
-},
-{
-"do": "terminate",
-"name": "quit",
-"settle": 1,
-"shot": false
-},
-{
-"do": "wadd",
-"name": "a-add0",
-"settle": 0.3,
-"shot": true,
-"size": 0,
-"stay": 1
-},
-{
-"do": "wadd",
-"name": "a-add1",
-"settle": 0.3,
-"shot": true,
-"size": 1,
-"stay": 1
-},
-{
-"do": "wadd",
-"name": "a-add2",
-"settle": 0.3,
-"shot": true,
-"size": 2,
-"stay": 1
+"pages": 2
 },
 {
 "do": "host",
 "what": "pick",
-"to": "eight-hundred-years-on-one-stone",
-"name": "pick-stone",
+"to": "the-sea-as-i-know-it",
+"name": "pick-sea",
 "shot": false,
 "settle": 0.3
 },
@@ -633,8 +820,24 @@
 },
 {
 "do": "wlist",
-"name": "up",
+"name": "sea-clear",
 "settle": 0.3,
+"shot": false,
+"pages": 2
+},
+{
+"do": "host",
+"what": "pick",
+"to": "black-noon",
+"name": "pick-noon",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "launch",
+"name": "pl",
+"args": [],
+"settle": 3,
 "shot": false
 },
 {
@@ -644,57 +847,56 @@
 "settle": 0.5
 },
 {
-"do": "shot",
-"name": "els",
-"settle": 0.5,
-"in": "springboard",
-"dump": true,
-"all": true
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "tl",
-"settle": 2,
-"shot": false
-},
-{
-"do": "wlock",
-"name": "lock",
-"settle": 0.3,
-"shot": false
-},
-{
 "do": "wait",
-"seconds": 6,
+"seconds": 4,
 "name": "w",
 "shot": false,
 "settle": 0
 },
 {
-"do": "shot",
-"name": "sb-1",
-"settle": 1,
-"in": "springboard"
-},
-{
-"do": "wait",
-"seconds": 12,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "shot",
-"name": "sb-2",
-"settle": 1,
-"in": "springboard"
-},
-{
-"do": "wlock",
-"name": "lock2",
+"do": "wlist",
+"name": "noon-clear",
 "settle": 0.3,
+"shot": false,
+"pages": 2
+},
+{
+"do": "wlook",
+"name": "k-tint",
+"settle": 0.3,
+"shot": false,
+"to": [
+"Tinted"
+],
+"see": true
+},
+{
+"do": "wlist",
+"name": "noon-tinted",
+"settle": 0.3,
+"shot": false,
+"pages": 2
+},
+{
+"do": "host",
+"what": "pick",
+"to": "held-up-to-the-window",
+"name": "pick-held2",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "launch",
+"name": "pl",
+"args": [],
+"settle": 3,
 "shot": false
+},
+{
+"do": "whome",
+"name": "home",
+"shot": false,
+"settle": 0.5
 },
 {
 "do": "wait",
@@ -704,17 +906,103 @@
 "settle": 0
 },
 {
-"do": "shot",
-"name": "sb-3",
-"settle": 1,
-"in": "springboard"
+"do": "wlist",
+"name": "held-tinted",
+"settle": 0.3,
+"shot": false,
+"pages": 2
 },
 {
-"do": "rotate",
-"to": "portrait",
-"name": "tp",
-"settle": 2,
+"do": "wlook",
+"name": "k-big",
+"settle": 0.3,
+"shot": false,
+"to": [
+"Default",
+"Large"
+]
+},
+{
+"do": "wlist",
+"name": "held-large",
+"settle": 0.3,
+"shot": false,
+"pages": 2
+},
+{
+"do": "host",
+"what": "media",
+"to": "busy",
+"name": "media",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "wwall",
+"name": "busy",
+"settle": 0.3,
 "shot": false
+},
+{
+"do": "wlist",
+"name": "held-busy",
+"settle": 0.3,
+"shot": false,
+"pages": 2
+},
+{
+"do": "wlook",
+"name": "k-clear2",
+"settle": 0.3,
+"shot": false,
+"to": [
+"Clear"
+]
+},
+{
+"do": "wlist",
+"name": "held-busy-clear",
+"settle": 0.3,
+"shot": false,
+"pages": 2
+},
+{
+"do": "host",
+"what": "media",
+"to": "quiet",
+"name": "media",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "wwall",
+"name": "quiet",
+"settle": 0.3,
+"shot": false
+},
+{
+"do": "wlist",
+"name": "held-quiet-clear",
+"settle": 0.3,
+"shot": false,
+"pages": 2
+},
+{
+"do": "wlook",
+"name": "k-def",
+"settle": 0.3,
+"shot": false,
+"to": [
+"Default",
+"Small"
+]
+},
+{
+"do": "wlist",
+"name": "held-quiet",
+"settle": 0.3,
+"shot": false,
+"pages": 2
 }
 ]
 }
