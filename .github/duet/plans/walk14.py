@@ -302,6 +302,13 @@ def zoom150b():
     a+=[V("tapxy","z-in%d"%i,x=.71,y=.929,settle=1) for i in range(3)]+[S("z-after"),V("chrome","z-bars2",settle=0),V("tapxy","z-close",x=.5,y=.12,settle=1.2),L("z-page")]
     return a+short5("z")
 P["end"]=[{"se":swipedrag()+unzoom(),"max":zoom150b()+unzoom(),"duo":swipedrag()+unzoom()}]
+def sidese():   # the small phone on its side: a scroll by hand, then the black line
+    a=[]
+    for to in ("left","right"):
+        k="s"+to[0]; a+=[ROT(to),OPEN(5,k+"5"),DOWN(k+"-scroll",y1=.8,y2=.42,speed=300,settle=1.2)]
+        a+=[LQ(k+"-black","black",4,plain=True,shot=True),LQ(k+"-red","red",7,plain=True,shot=True),LQ(k+"-black2","black",8,plain=True,shot=True),T(k+"-mean",MEAN,settle=1.4,shot=True)]
+    return a+[ROT("portrait")]
+P["sidese"]=[{"se":sidese()}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)
