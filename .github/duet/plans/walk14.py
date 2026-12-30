@@ -257,6 +257,16 @@ P["edges"]=[{"all":edges()}]
 P["views1"]=P["edges"]+P["views1"]
 P["views2"]=P["views2"]
 P["rest"]=P["inout"]+P["views2"]
+SW=lambda n,**k: V("edge",n,mode="raw",x=1,secs=.3,settle=1.8,shot=True,**k)
+def edges2():   # the swipe that Safari takes, in the middle of each experiment and at its end; then the black line from as near the edge as its ring reaches
+    a=[ESSAY("g1-0"),INTO(1,"g1-in"),START("s")]+steps1(3)+[SW("g1-swipe"),SW("g1-swipe2")]
+    a+=[ESSAY("g3-0"),INTO(3,"g3-in"),T("w1",WORDS[0],settle=1),T("w2",WORDS[1],settle=1),SW("g3-swipe")]
+    a+=[ESSAY("g4-0"),INTO(4,"g4-in"),T("s","Start",settle=2),T("sh","Show me",settle=1.2),T("n1","Next picture",settle=1.8),SW("g4-swipe"),V("edge","g4-fwd",mode="raw",x=1,secs=.3,settle=1.8,shot=True)]
+    a+=[V("open","g5-0",path=PAGE[0]+"#s4-5",has="Draw the line where",settle=1.5),DOWN("n1",y1=.6,y2=.25,speed=500,settle=1.5),INTO(5,"g5-in")]
+    for i,(x,sec) in enumerate(((-14,.3),(-18,.3),(-22,.3),(-14,.15))): a+=[LQ("g5-d%d"%i,"black",3+i,ox=x,dx=250,secs=sec,shot=True)]
+    a+=[LQ("g5-red","red",7),SW("g5-swipe",y=.35)]
+    return a
+P["last"]=[{"all":edges2()}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)
