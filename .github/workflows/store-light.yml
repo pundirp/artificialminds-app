@@ -1,0 +1,53 @@
+# Scratch, never merge: one screen of the app for a store picture, on GitHub's own Mac. No secret, nothing is signed.
+name: store-light
+on:
+  push:
+    branches: ['fable/store-1230-real']
+permissions:
+  contents: read
+concurrency:
+  group: store-1230-real
+  cancel-in-progress: false
+jobs:
+  take:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - name: The project
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then sudo xcode-select -s /Applications/Xcode_27.2.app; fi
+          xcodebuild -version
+          cp .github/store1230/StoreLight.swift UITests/
+          BIN="$(sh tools/install-xcodegen.sh)"; "$BIN/xcodegen" generate --spec project.yml
+      - name: Simulators
+        run: |
+          python3 - <<'PY' | tee sims.txt
+          import json, re, subprocess
+          get = lambda w: json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", w]))[w]
+          rts = sorted((r for r in get("runtimes") if r.get("isAvailable") and r["name"].startswith("iOS")), key=lambda r: [int(n) for n in re.findall(r"\d+", r["version"])], reverse=True)
+          for short, start in (("mini", "iPad mini"), ("ipad", "iPad Pro 13-inch (")):
+              found = [(r["identifier"], t["identifier"]) for r in rts for t in reversed(get("devicetypes")) if t["name"].startswith(start) and any(s.get("identifier") == t["identifier"] for s in r.get("supportedDeviceTypes", []))]
+              print(short, subprocess.check_output(["xcrun", "simctl", "create", "am-" + short, found[0][1], found[0][0]], text=True).strip())
+          PY
+      - name: Build
+        run: |
+          id="$(awk 'NR==1{print $2}' sims.txt)"
+          xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$id" -derivedDataPath DD \
+            -enableCodeCoverage NO COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E "error:" build.log | sort -u | head -20; tail -20 build.log; exit 1; }
+      - name: Take
+        run: |
+          mkdir -p out
+          while read -r short id; do
+            xcrun simctl boot "$id" || true; xcrun simctl bootstatus "$id" -b > /dev/null
+            xcrun simctl ui "$id" appearance light || true
+            xcrun simctl status_bar "$id" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100
+            xcodebuild test-without-building -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$id" -derivedDataPath DD -resultBundlePath "$short.xcresult" \
+              -only-testing:ArtificialMindsUITests/StoreLight < /dev/null 2>&1 | grep -E "^Test Case .*(passed|failed)|: error: " | cut -c1-400 || true
+            mkdir -p "out/$short"; xcrun xcresulttool export attachments --path "$short.xcresult" --output-path "out/$short" || true
+            xcrun simctl shutdown "$id" || true
+          done < sims.txt
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: {name: store-light, path: out/, retention-days: 7}
