@@ -31,18 +31,22 @@ const HINTS = {
       { name: 'a message with no telephone, and the box ticked', steps: [{ type: '#f-email', words: 'reader@example.com' }, { type: '#f-message', words: 'Hello there.\nTwo lines.' }, { press: '#f-public' }, { wait: 6000 }, '#f-send'] }] },
 };
 HINTS['AI-future-canon/ai-future-canon.html'] = { check: check.canon, skip: [{ what: '^#modal thing "modalBackdrop"|^thing "modalBackdrop"', why: 'the open book lies in a layer above it, so a press beside the book falls on that layer: the walk makes that press' }] };
-const answers = (f) => Array.from({ length: 10 }, (_, i) => [`#grid .card:nth-of-type(${i + 1}) .choice[data-choice=${f(i)}]`]);
-HINTS[FEEL + 'c03-two-reports.html'] = { check: check.reports, noPairs: ['^#grid '], games: [
-  { name: 'every sentence is called human', steps: [...answers(() => 'person'), '#revealBtn', '#revealBtn'] },
-  { name: 'every sentence is called machine', steps: [...answers(() => 'machine'), '#revealBtn'] },
-  { name: 'answers in turn', steps: [...answers((i) => i % 2 ? 'person' : 'machine'), ...answers((i) => i % 3 ? 'person' : 'machine').slice(0, 4), '#revealBtn'] }] };
-HINTS[FEEL + 'c05-grammar-trap.html'] = { check: check.grammar };
-HINTS[FEEL + 'c01-mirror-search.html'] = { check: check.mirror, type: { rep: ['only more looking, and then a second look that found the looking itself'] }, enter: true };
-HINTS[FEEL + 'c09-stitched-movie.html'] = { check: check.movie, games: [{ name: 'the shelf is looked for', steps: ['#fStart', { press: '#scene', at: [.9, .9] }, { press: '#scene', at: [.2, .65] }, { press: '#scene', at: [.2, .26] }] }] };
+// The five experiments are played to their last screens. What shows there, and in the lists on the way, no press on the first screen brings out.
+const eight = (f) => ['#start', ...Array.from({ length: 8 }, (_, i) => [[`#pair [data-g=${f(i)}]`], '#next']).flat()], out = [1, 2, 3, 4].map((n) => [`#rows .row:nth-child(${n}) .tile`]), PART = '[id^=apx2-] [aria-expanded]';
+HINTS[FEEL + 'c01-mirror-search.html'] = { check: check.mirror, type: { line: ['only more looking, and then a second look that found the looking itself'] }, games: [
+  { name: 'a line is written, and an answer is changed on the last screen', steps: ['#first button', ...['no', 'yes', 'unsure', 'chest', 'no', 'thought'].map((k) => [`.step.on [data-a=${k}]`]), { type: '#line', words: 'only more looking' }, '#on', [PART], ['#rows tr:nth-child(3) button'], ['.step.on [data-a=no]'], '#over'] }] };
+HINTS[FEEL + 'c03-two-reports.html'] = { check: check.reports, skip: [{ what: '^#guesses button |^#stage button "Read it again", number', why: 'its name has the guess in it, and each guess gives another name. A game goes back to the first card by its row, turns it and goes on' }], games: [
+  { name: 'every card is called human', steps: [...eight(() => 'human'), '#over'] },
+  { name: 'guesses in turn, and the first card is looked at again', steps: [...eight((i) => i % 2 ? 'human' : 'machine').slice(0, 7), ['#guesses li:nth-child(1) button'], ['#stage .reread'], '#next', ...eight((i) => i % 2 ? 'human' : 'machine').slice(7), ['#pile-human button'], ['#pile-machine button']] }] };
+HINTS[FEEL + 'c05-grammar-trap.html'] = { check: check.grammar, games: [{ name: 'all four words are taken out', steps: [...out, '#back', ...out, '#on', '#over'] }] };
+HINTS[FEEL + 'c08-where-light-begins.html'] = { check: check.light, handle: { black: '#black .knob', red: '#red .knob' }, noTrack: ['black', 'red'], skip: [{ what: '^#after link |^link "Back to the essay, Can', why: 'it stands on the last screen, which shows once both lines were moved. Two games go there, and site-links and site-link-words follow the link' }], games: [
+  { name: 'artificial minds above the line', steps: [{ key: 'ArrowDown', on: '#black', times: 5 }, { key: 'ArrowUp', on: '#red', times: 7 }, '#go', [PART], '#over'] },
+  { name: 'both lines at one place', steps: [{ key: 'End', on: '#black', times: 1 }, { key: 'End', on: '#red', times: 1 }, '#go'] }] };
+HINTS[FEEL + 'c09-stitched-movie.html'] = { check: check.movie, skip: [{ what: '^#(strips|part2) ', why: 'the second part comes after three pictures: a game goes there, presses a strip and then the button for all' }], games: [
+  { name: 'both parts to the end', steps: ['#start', { press: '#pic', at: [.95, .05] }, ['#acts .hint'], ['#acts .show'], '#next', ['#acts .show'], '#next', ['#acts .show'], '#next', ['.strip:nth-child(1) .track'], ['.strip:nth-child(1) .track'], ['.strip:nth-child(3) .track'], '#gaps', '#gaps', '#next', '#over'] }] };
 HINTS['artificial-mind-of-your-own/a-talking-machine-of-your-own.html'] = { check: check.clipping };
 HINTS['stillpoint/collection.html'] = { check: check.gallery, unmet: /^#po label/ };                // the address in a field of its own: for a browser that refuses to copy
 HINTS['artificial-minds-and-the-law/artificial-minds-and-the-law.html'] = { check: check.law, once: /^#fig-map thing /, skip: [{ what: '^#fig-map thing ', few: 3, touch: true, why: 'one more shape of the map: the computer presses each, and the key under the map has every state for a finger' }] };       // a small state beside another: a second press may fall on either
-HINTS[FEEL + 'c08-where-light-begins.html'] = { check: check.light };
 HINTS['did-ai-write-this/a-likely-story.html'] = { check: check.story };
 HINTS['feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html'] = { check: check.weights };
 HINTS['index.html'] = { check: check.home };

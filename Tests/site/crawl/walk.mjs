@@ -33,6 +33,7 @@ export class Walk {
     if (this.hints.stub) await this.hints.stub(this);
     this.guard = true;
     await this.in(() => siteClock.settle(2500));
+    this.stood = await this.in(() => JSON.stringify(history.state) + location.hash);          // Back from here leaves the page
     // Down the page once, so that what waits for the reader's eye has come.
     await this.in(async () => { for (let k = 0; k < 400; k++) { const y = scrollY; scrollBy({ top: innerHeight * .9, behavior: 'instant' }); if (Math.abs(scrollY - y) < 2) break; await new Promise((f) => siteClock.real.frame(f)); siteClock.run(60, 60); } await siteClock.settle(1500); scrollTo({ top: 0, behavior: 'instant' }); await siteClock.settle(600); siteStep.look(); });
     if (this.ticks) await this.in((l) => l.forEach((x) => siteStep.ticking.add(x)), this.ticks);
@@ -167,7 +168,7 @@ async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); aw
     this.sliders = [...(this.sliders || []), { c, name, up, lo, hi }];
     // By hand: a press on its track, and a drag from its handle, at a spread of places with both ends.
     let box;
-    const measure = async () => { box = await this.in(([n, q]) => { const e = siteEyes.find(n); let b = q ? document.querySelector(q) : e; if (!q) for (let a = e; a && a !== document.body; a = a.parentElement) if (['pointerdown', 'mousedown', 'touchstart'].some((x) => siteClock.heard.get(a)?.has(x))) { b = a; break; } const r0 = b.getBoundingClientRect(); if (r0.top < 60 || r0.bottom > innerHeight) b.scrollIntoView({ block: r0.height > innerHeight - 60 ? 'start' : 'center' }); const r = b.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, tall: r.height > r.width, H: innerHeight }; }, [c.n, this.hints.track?.[c.id]]); };
+    const measure = async () => { box = await this.in(([n, q]) => { const e = siteEyes.find(n); let b = q ? document.querySelector(q) : e; if (!q) for (let a = e; a && a !== document.body; a = a.parentElement) if (['pointerdown', 'mousedown', 'touchstart'].some((x) => siteClock.heard.get(a)?.has(x))) { b = a; break; } const r0 = b.getBoundingClientRect(); if (r0.top < 60 || r0.bottom > innerHeight) b.scrollIntoView({ block: r0.height > innerHeight - 60 ? 'start' : 'center' }); const r = b.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, tall: e.getAttribute('aria-orientation') === 'vertical' || r.height > r.width, H: innerHeight }; }, [c.n, this.hints.track?.[c.id]]); };
     await measure();
     const point = (u) => box.tall ? [box.x + box.w * (this.hints.across?.[c.id] ?? .5), Math.min(box.H - 6, box.y + box.h * u)] : [box.x + box.w * u, box.y + box.h / 2];
     const spread = [.01, .13, .26, .38, .5, .63, .77, .88, .99];
@@ -209,7 +210,7 @@ async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); aw
     for (let k = 0; k < 4; k++) {
       const way = ways[(this.turn = (this.turn ?? -1) + 1) % 4], had = await this.in(() => siteStep.sign());
       if (way === 'button') { const l = (await this.controls()).filter((c) => LAST.test(c.words) && c.kind === 'button'); let hit = false; for (const c of l.reverse()) { const s = await this.spot(c.n); if (s.x !== undefined) { await this.act(`${over || 'what lies over the page'} put away by ${c.name}`, () => this.click(s.x, s.y)); hit = true; break; } } if (!hit) continue; }
-      else if (way === 'Back') { if (!await this.in(() => !!history.state || location.hash.length > 1)) continue; await this.act(`${over || 'what lies over the page'} put away by the browser's Back`, async () => { await this.in(() => { history.back(); }); }); }
+      else if (way === 'Back') { if (!await this.in((was) => (!!history.state || location.hash.length > 1) && JSON.stringify(history.state) + location.hash !== was, this.stood)) continue; await this.act(`${over || 'what lies over the page'} put away by the browser's Back`, async () => { await this.in(() => { history.back(); }); }); }
       else if (way === 'beside') { if (this.hints.noBeside) continue; await this.act(`${over || 'what lies over the page'} put away by a press beside it`, () => this.click(3, Math.round(this.p.viewportSize().height / 2))); }
       else await this.act(`${over || 'what lies over the page'} put away by ${way}`, () => this.key(way));
       if (await this.in(() => siteStep.sign()) !== had) return true;
@@ -377,6 +378,8 @@ async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); aw
     const find = (q) => this.in((q) => { const l = siteEyes.controls(); const e = document.querySelector(q); return l.find((c) => siteEyes.find(c.n) === e) || null; }, q);
     for (const s of steps) {
       if (s.wait) { await this.in((ms) => siteClock.settle(ms, 250), s.wait); await this.in(() => siteStep.look()); continue; }
+      if (s.key && !await this.in((q) => !!document.querySelector(q), s.on)) { this.write(`${name}: ${s.on}`, ['it is not there to be moved']); continue; }
+      if (s.key) { await this.act(`${name}: key ${s.key}, ${s.times} times, on ${s.on}`, async () => { await this.in((q) => document.querySelector(q).focus({ preventScroll: true }), s.on); for (let k = 0; k < s.times; k++) await this.key(s.key); }); continue; }
       const q = Array.isArray(s) ? s[0] : typeof s === 'string' ? s : s.type || s.choose || s.press, c = await find(q);
       if (!c) { this.write(`${name}: ${q}`, ['it is not there to be pressed']); continue; }
       if (s.type) { await this.act(`${name}: ${c.name}, "${s.words.slice(0, 30)}" typed`, () => this.type(c, s.words), { by: c }); continue; }

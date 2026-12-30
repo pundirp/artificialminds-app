@@ -52,11 +52,5 @@
   "west": 73.95,
   "tilt": 23.44,
   "seconds for a turn": 34
- },
- "movie": {
-  "blinks in a minute": 17,
-  "seconds of a blink": 0.12,
-  "eye jumps in a second": 3,
-  "seconds of an eye jump": 0.05
  }
 }
