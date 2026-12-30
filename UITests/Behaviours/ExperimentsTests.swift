@@ -13,7 +13,7 @@ final class ExperimentsTests: FingerCase {
         until("the box holds the typed line '\(line)'", within: 4) { (field.value as? String)?.lowercased() == line }
         say("the line is typed")
         let keys = app.keyboards.firstMatch, said = pageSays()
-        for (e, what) in [(field, "the box")] + ["answer", "on"].map({ (page.buttons[said[$0] as? String ?? "?"].firstMatch, "the button '\($0)'") }) {
+        for (e, what) in [(field, "the box")] + ["answer", "on"].map({ (pressable(said[$0] as? String ?? "?"), "the button '\($0)'") }) {
             let f = atRest(e)
             XCTAssertTrue(keys.exists && f.maxY <= keys.frame.minY + 1 && f.minY >= readable.minY - 1, "\(what) stands above the keyboard: it is at \(f), the keyboard at \(keys.frame)")
         }

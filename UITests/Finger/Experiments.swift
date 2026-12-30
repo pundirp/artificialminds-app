@@ -53,6 +53,11 @@ extension FingerCase {
     })()
     """
 
+    /// A button or a link of the page. An answer that can stay chosen is a switch to the system, so any kind but plain words will do.
+    func pressable(_ name: String) -> XCUIElement {
+        app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == %@ AND elementType != %d", name, XCUIElement.ElementType.staticText.rawValue)).firstMatch
+    }
+
     /// Of several links with this name the lowest on the page.
     func lowestLink(_ name: String) -> XCUIElement? {
         app.webViews.links.matching(NSPredicate(format: "label CONTAINS %@", name)).allElementsBoundByIndex.max { $0.frame.minY < $1.frame.minY }
@@ -69,9 +74,9 @@ extension FingerCase {
     }
 
     func press(named name: String, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
-        let kind = NSPredicate(format: "elementType IN %@", [XCUIElement.ElementType.button.rawValue, XCUIElement.ElementType.link.rawValue])
-        let b = app.webViews.descendants(matching: .any).matching(kind).matching(NSPredicate(format: "label == %@", name)).firstMatch
-        bring(b, what, file: file, line: line)
+        let b = pressable(name)
+        // The pages fit themselves into the window, and on an iPhone SE their last row reaches into its lowest 30 points, which `bring` leaves free.
+        if !(comes(within: 3) { isInReach(b) } && window.contains(atRest(b))) { bring(b, what, file: file, line: line) }
         tap(b, what, file: file, line: line)
         usleep(1_200_000)                    // an experiment lets a second press go that comes too soon after the first
     }
