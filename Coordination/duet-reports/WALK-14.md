@@ -13,8 +13,10 @@ The first fault is the one to mend soon, because a web view that is set like the
 | 3 | The Grammar Trap and The Stitched Movie keep empty holes after the closed Duo was turned to its side and back | Safari on the closed Duo | [before and after](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-14/2-turned-duo.jpg), [like the app](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-14/3-turned-duo-app-view.jpg) | Can wait. Like the app, The Grammar Trap has no hole |
 | 4 | Safari's bar lies on the button that moves on, and on two of the red words. A scroll frees them. With Safari's text at 150 percent it lies on "Human" and "Machine" too, and my tap there hit Safari's reload button and lost the round | Safari on iPhone SE and the closed Duo, at 150 percent on iPhone 17 Pro Max too | [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-14/4-bar-se.jpg), [150 percent](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-14/4-bar-150.jpg) | Can wait. The app has no such bar |
 | 5 | A swipe from the left edge in the middle leaves the experiment for the essay, and the answers are gone. Mirror Search alone goes back one step | Safari on the same three | [before and after the swipe](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-14/5-swipe-out.jpg) | Can wait. The app has this swipe switched off in its pages |
-| 6 | A print that starts in the first four seconds after a page has opened gives an empty sheet | This Mac's web engine, 11 of 11 tries. Safari itself is still being checked | [empty, right, and a last screen](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-14/6-print.jpg) | Can wait. It concerns the website |
+| 6 | A print that starts in the first four seconds after a page has opened gives an empty sheet | This Mac's web engine, 11 of 11 tries. In Safari itself I am still checking it | [empty, right, and a last screen](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-14/6-print.jpg) | Can wait. It concerns the website |
 | 7 | The Stitched Movie, part 2: a strip that is held opens Safari's menu for pictures | Safari on the same three | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-14/5-strip-menu.jpg) | Can wait. Like the app, no menu opens |
+
+**The way back from the zoom.** A second double tap zoomed in further. My light pinches changed nothing, and a strong one opened Safari's list of tabs. A hand may do better than my tool here.
 
 **What I think is behind them.** This is a guess from reading the pages.
 
@@ -34,9 +36,9 @@ Devices: iPhone SE, iPhone 17 Pro Max, iPhone Duo (closed and open) and iPad min
 |---|---|---|
 | First screen to last | Each experiment at least twice on every device | All finished. It is clear on every screen what to do |
 | Turning in the middle and on the last screen | 14 turns to the side on each device, most of them with the turn back | Nothing is lost. Fault 3 |
-| Lines on a turned device | 6 to 8 drags on each device, turned left and right | Both lines move |
+| Lines on a turned device | 6 to 10 drags on each device, turned left and right | Both lines move |
 | Back: the page's own, Safari's, "Leave the experiment" | Every step of Mirror Search, once or twice in the others | All lead to the right place. Fault 5 |
-| Drags of the lines from the left edge | 6 on the closed Duo, 10 each on iPhone 17 Pro Max and iPad mini. iPhone SE is still running | None started the swipe |
+| Drags of the lines from the left edge | 12 on the closed Duo, 10 each on iPhone 17 Pro Max and iPad mini, 6 on iPhone SE, all with a page behind to go back to | None started the swipe |
 | Another app, locked screen, another tab, reload | Each experiment once on each device, the other app for a minute once | All stays. The Stitched Movie stops itself and shows "Paused". A reload starts anew, as the page means it to |
 | Double taps, two buttons at once, a tap while something moves, drags out of the frame, scrolls that begin on a button | 34 such moves on each device | Nothing is counted twice or skipped. Fault 1 |
 | Largest system text | iPhone SE | The words keep their size. Safari's bar grows and covers more, and a flick frees what it covers |
