@@ -1,23 +1,28 @@
 [
  {
-  "words": "Can artificial minds feel? Search me.",
+  "words": "Back to the essay, Can Artificial Minds Feel? Search Me.",
   "to": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
   "why": "the way back from an experiment goes to the list of experiments in the essay"
  },
  {
-  "words": "Can artificial minds feel? Search me.",
+  "words": "Back to the essay",
+  "to": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
+  "why": "the way back from an experiment goes to the list of experiments in the essay"
+ },
+ {
+  "words": "Back to the essay, Can Artificial Minds Feel? Search Me.",
   "to": "can-artificial-minds-feel/can-artificial-minds-feel.html#s4-5",
   "why": "the way back from this experiment goes to the place in chapter four that speaks of it"
  },
  {
-  "words": "Back to the essay, at chapter four",
+  "words": "Back to the essay",
   "to": "can-artificial-minds-feel/can-artificial-minds-feel.html#s4-5",
-  "why": "s4-5 is a part of chapter four"
+  "why": "the way back from this experiment goes to the place in chapter four that speaks of it"
  },
  {
-  "words": "Try the experiment",
-  "to": "can-artificial-minds-feel/c09-stitched-movie.html#sec-2",
-  "why": "the experiment is the second part of the page"
+  "words": "Leave the experiment",
+  "to": "can-artificial-minds-feel/can-artificial-minds-feel.html#s4-5",
+  "why": "the way back from this experiment goes to the place in chapter four that speaks of it"
  },
  {
   "words": "The whole page at full size",
