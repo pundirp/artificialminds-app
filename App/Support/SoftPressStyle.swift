@@ -21,7 +21,7 @@ private struct SoftFace<Label: View>: View {
     @State private var over = false
 
     var body: some View {
-        let shape = SoftPress.Shape(height: height), at = SoftPress.Amount.rest, active = enabled && (over || press.shows)
+        let shape = SoftPress.Shape(height: height), at = SoftPress.Amount.rest, active = enabled && over
         label
             .font(Theme.serif(shape.text))
             .foregroundStyle(Color(hex: SoftPress.Colour.words))
