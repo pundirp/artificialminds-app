@@ -40,6 +40,18 @@ class W:
     def fit(s,name):   # what is cut, what stands out of the window, how far the page can be scrolled
         r=s.js("""var o=[],w=innerWidth;document.querySelectorAll('main *,#after *').forEach(function(e){var c=getComputedStyle(e);if(c.visibility=='hidden'||!e.offsetParent||e.closest('.vh,[aria-hidden=true]'))return;var r=e.getBoundingClientRect();if(r.width>1&&(r.right>w+1||r.left<-1)&&!e.closest('.five'))o.push('OUT '+e.tagName+'.'+e.className+' '+Math.round(r.right));if((c.overflow=='hidden'||c.overflowX=='hidden')&&e.scrollWidth>e.clientWidth+2&&e.textContent.trim()&&c.textOverflow!='ellipsis')o.push('CUT '+e.tagName+'.'+e.className)});return {w:w,h:innerHeight,doc:document.documentElement.scrollHeight,y:Math.round(scrollY),o:o.slice(0,8)}""")
         say(f"  {name}: window {r['w']}x{r['h']}, page {r['doc']} high, at {r['y']}",r['o'] or "")
+
+class E(W):   # the Mac's web engine without Safari's window: used where Safari itself may not be driven
+    def __init__(s): s.p=subprocess.Popen([".duet/web",os.path.abspath(".duet/print.pdf")],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
+    def ask(s,**k): s.p.stdin.write(json.dumps(k)+"\n"); s.p.stdin.flush(); v=json.loads(s.p.stdout.readline())["value"]; return v if not(isinstance(v,str) and v.startswith("ERROR")) else say("  SCRIPT",v)
+    def do(s,m,p,d=None):
+        if p=="/url": return s.ask(do="url",url=d["url"])
+        if p=="/execute/sync": return s.ask(do="js",script=d["script"],args=d["args"])
+        if p=="/screenshot": return s.ask(do="shot")
+        if p=="/window/rect": return s.ask(do="size",w=d["width"],h=d["height"]) if d else ""
+        if p=="/print": return s.ask(do="print")
+        if p=="/actions" and d["actions"][0]["type"]=="pointer": return s.ask(do="mouse",acts=d["actions"][0]["actions"])
+    def keys(s,t): s.ask(do="text",text=t); time.sleep(.3)
 LONG="When I look for the one who is looking I only ever find another look, and then a small warm feeling somewhere behind my eyes that says hello."
 def mirror(w,p,line="I found only words"):
     w.go(1); w.shot(p+"-first"); w.fit(p+"-first"); w.click("Start"); w.shot(p+"-s1"); w.fit(p+"-s1")
@@ -73,7 +85,7 @@ def light(w,p):
     w.shot(p+"-top"); say("  same place",line(w,"black",0)); w.shot(p+"-same"); say("  fast",line(w,"black",9,40,0,600),line(w,"red",5,40,300,-900),line(w,"black",5,30)); w.shot(p+"-fast")
     w.click("What does this mean?"); w.shot(p+"-end"); w.fit(p+"-end")
 def walk(w):
-    for size in ((1280,800),(1024,640)):
+    for size in (((1280,720),(1024,560)) if isinstance(w,E) else ((1280,800),(1024,640))):
         w.do("POST","/window/rect",{"x":0,"y":0,"width":size[0],"height":size[1]}); time.sleep(.5); p=f"{size[0]}"; say("WINDOW",size,w.do("GET","/window/rect"))
         for f,i in ((mirror,1),(cards,2),(grammar,3),(movie,4),(light,5)):
             say("EXPERIMENT",i)
@@ -117,7 +129,8 @@ if __name__=="__main__":
     if "probe" in plan: w=W(4445); w.go(1); w.shot("probe"); w.do("DELETE",""); w.p.kill(); sys.exit(0)
     if "hand" in plan: hand(); subprocess.run(["osascript","-e",'tell application "Safari" to quit']); time.sleep(2)
     if "walk" in plan or "print" in plan:
-        w=W()
+        w=E() if "engine" in plan else W()
+        if "engine" in plan: say("The engine", w.js("return navigator.userAgent")); w.do("POST","/window/rect",{"width":1280,"height":720})
         if "walk" in plan: walk(w)
         if "print" in plan: print_(w)
         w.do("DELETE",""); w.p.kill()
