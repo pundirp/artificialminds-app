@@ -13,6 +13,7 @@ const agrees = async (t, rule, part) => { const bad = () => rule({ t, in: (f, a)
 // the clock runs, a line is dragged, and a second reader plays with the keys alone and asked for less motion.
 const FEEL = 'can-artificial-minds-feel/', C01 = FEEL + 'c01-mirror-search.html', C03 = FEEL + 'c03-two-reports.html', C05 = FEEL + 'c05-grammar-trap.html', C08 = FEEL + 'c08-where-light-begins.html', C09 = FEEL + 'c09-stitched-movie.html';
 const middle = async (t, sel) => { const b = await t.at(sel).boundingBox(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; }, value = (t, id) => t.at(id).getAttribute('aria-valuenow').then(Number), says = (t, sel, words, what) => t.expect(async () => t.same(await t.words(sel), words), async () => `${what}: the page says "${(await t.words(sel)).slice(0, 90)}", and "${words.slice(0, 90)}" is meant`);
+const shows = (t, sel) => t.expect(() => t.sees(sel), `${sel} does not come on the way to the last screen`);
 // A press by hand, or the key Enter on the thing.
 const push = async (t, sel, keys) => { if (!keys) return t.press(sel); await t.at(sel).waitFor({ state: 'visible' }); await t.at(sel).evaluate((e) => e.focus()); await t.key('Enter', 700); };          // the pages take no second press within a third of a second, and none while a card still turns
 // Where the thing that changes stands in the picture, as parts of its width and height.
@@ -29,7 +30,7 @@ const PLAY = {
       await t.until((n) => document.getElementById('where').textContent === `Step ${n} of 7`, i + 2); await t.pause(400);
     }
     if (keys) await push(t, '.step.on [data-a=kept]', keys); else { await t.type('#line', mine); await t.press('#on'); }
-    await t.sees('#found');
+    await shows(t, '#found');
     await says(t, '#yours', keys ? given[4] : mine, "the reader's own line on the last screen");
     const rows = await t.p.evaluate(() => [...document.querySelectorAll('#rows .said')].map((e) => e.textContent)), k = given.findIndex((g, i) => !t.same(rows[i], g));
     await t.expect(k < 0, `step ${k + 1} was answered "${given[k]}", and the last screen says "${rows[k]}"`);
@@ -46,7 +47,7 @@ const PLAY = {
       if (!i) { await t.pause(400); await push(t, '#stage .card.back:not([hidden]) .reread', keys); await t.expect(on, 'Read it again does not bring the words of the card back'); await t.rest(); }
       await t.pause(700); await push(t, '#next', keys);
     }
-    await t.sees('#result');
+    await shows(t, '#result');
     await says(t, '#line', `You got ${t.facts.cards.filter((c, i) => c.by === (i % 2 ? 'human' : 'machine')).length} of 8 right`, 'the score');
   } },
   // Four words out, all back, and out again.
@@ -55,7 +56,7 @@ const PLAY = {
     const out = async () => { for (const [i, f] of F.entries()) { await push(t, line(i) + ' .tile', keys); await reads(i, f.after); await t.rest(); } };
     await out(); await push(t, '#back', keys); for (const [i, f] of F.entries()) await reads(i, f.before); await t.rest();
     await push(t, '#on', keys); await t.expect(async () => !await t.at('#read').isVisible(), 'What does this mean? leads on while the words are still in their sentences');
-    await out(); await push(t, '#on', keys); await t.sees('#read');
+    await out(); await push(t, '#on', keys); await shows(t, '#read');
   } },
   // Both lines to a place of their own: dragged by one reader, moved with the arrow keys by the other.
   [C08]: { rule: light, first: '#left .key', async play(t, keys) {
@@ -69,7 +70,8 @@ const PLAY = {
       await t.expect(async () => await value(t, id) === to, async () => `the line ${id} was brought to place ${to} and stands at ${await value(t, id)}`);
     }
     await t.pause(400); await t.expect(async () => await agreed(t, light), async () => (await t.ruled).join('; '));
-    await push(t, '#go', keys); await t.sees('#res');
+    for (const q of t.phone ? ['#one'] : ['#sayb', '#sayr']) await shows(t, q);
+    await push(t, '#go', keys); await shows(t, '#res'); await shows(t, '#rh');
   } },
   // Three pictures: one found, one found after two hints, one shown. Then three strips, one by one and all at once.
   [C09]: { rule: movie, first: '#open', async play(t, keys) {
@@ -87,17 +89,17 @@ const PLAY = {
       } else await push(t, '#acts .show', keys);
       await says(t, '#ask', `${i < 2 ? 'You found it.' : 'Here it is.'} ${c.says}`, `picture ${i + 1}`); await t.pause(400); await push(t, '#next', keys);
     }
-    await t.sees('#part2'); await t.pause(400);
+    await shows(t, '#part2'); await t.pause(400);
     // The gaps are closed when the pieces of a strip touch.
     const shut = (i) => t.p.evaluate((i) => { const r = [...document.querySelectorAll('.track')[i].children].map((e) => e.getBoundingClientRect()); return r.every((b, k) => !k || b.left - r[k - 1].right < 1.5); }, i);
     await t.expect(async () => !await shut(0) && !await shut(1) && !await shut(2), 'a strip has no gaps to close');
     await push(t, '.strip:nth-child(1) .track', keys); await t.expect(async () => await shut(0) && !await shut(1), 'a press on the first strip does not close its gaps alone');
     await t.pause(400); await push(t, '#gaps', keys); await t.expect(async () => await shut(0) && await shut(1) && await shut(2), 'Close all the gaps leaves gaps');
-    await t.pause(400); await push(t, '#next', keys); await t.sees('#result'); await says(t, '#mh', 'You found 2 of 3 changes', 'the score');
+    await t.pause(400); await push(t, '#next', keys); await shows(t, '#result'); await says(t, '#mh', 'You found 2 of 3 changes', 'the score');
     await t.expect(async () => (await t.words('#three li:nth-child(2)')).includes('two hints'), 'the last screen forgets the two hints');
   } },
 };
-const agreed = async (t, rule) => { t.ruled = Promise.resolve(await rule({ t, in: (f, a) => t.p.evaluate(f, a) }, { what: '', r: { lines: [] } }) || []); return !(await t.ruled).length; };
+const agreed = async (t, rule) => { t.ruled = Promise.resolve(await rule({ t, in: (f, a) => t.p.evaluate(f, a) }, { what: '', r: { lines: [] } }) || ['the rule for this page finds none of its parts: crawl/checks.mjs']); return !(await t.ruled).length; };
 // The first screen, and nothing of the visit before it.
 const anew = (t, when) => t.expect(async () => await t.at(PLAY[t.page].first).isVisible() && !await t.at('#after').isVisible() && await t.p.evaluate(() => !document.querySelector('.row.out') && [...document.querySelectorAll('main textarea')].every((e) => !e.value) && (!document.getElementById('black') || document.querySelectorAll('.ln.wait').length === 2)), `${when} the reader does not find the first screen as a new visitor does`);
 test('site-experiments', { pages: Object.keys(PLAY), on: [COMPUTER, PHONE], limit: 400000, weight: () => 60 }, async (t) => {
