@@ -1,7 +1,7 @@
-In and out, the faults once more, the live site, dark, high contrast, Reduce Motion
+Largest text on the small phone, Safari's own zoom, swipes from the edge in the middle of each experiment
 app: the website at 6c1a41f
-devices: se max duo mini
+devices: se max duo
 site: 6c1a41f52345f7e791e73c03478be8210c5ea505
 wait: 5
 where: mac
-try: 160838
+try: 163157

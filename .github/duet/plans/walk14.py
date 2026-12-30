@@ -267,6 +267,17 @@ def edges2():   # the swipe that Safari takes, in the middle of each experiment 
     a+=[LQ("g5-red","red",7),SW("g5-swipe",y=.35)]
     return a
 P["last"]=[{"all":edges2()}]
+def big():   # largest system text on the small phone: can the foot of a page that is hardly taller than the window be reached?
+    F=lambda n: DOWN(n,y1=.7,y2=.1,speed=2500,settle=1.2)
+    a=[HOST("textsize accessibility-extra-extra-extra-large",settle=2),OPEN(3,"b3"),T("w1",WORDS[0],settle=1),F("b3-flick"),F("b3-flick2"),V("chrome","b3-bars",settle=0),V("quick","b3-w3",label=WORDS[2],nth=0,settle=1.2,shot=True)]
+    a+=[OPEN(5,"b5"),LQ("b","black",4),F("b5-flick"),F("b5-flick2"),LQ("b5-red","red",7,shot=True),V("quick","b5-mean",label=MEAN,settle=1.4,shot=True)]
+    return a+[OPEN(4,"b4"),T("s","Start",settle=2.2),F("b4-flick"),F("b4-flick2"),V("quick","b4-show",label="Show me",settle=1.4,shot=True),V("quick","b4-next",label="Next picture",settle=1.8,shot=True),HOST("textsize large")]
+def zoom150():
+    ANY=["Zoom In","plus","Increase","Zoom in","plus.magnifyingglass","IncreaseZoom","ZoomIn","textformat.size.larger","Larger"]
+    a=[OPEN(1,"z-first"),V("bar","z-menu",any=["MoreMenuButton"],settle=1.5),V("bar","z-zoom",any=["Page Zoom"],settle=1.5,shot=True),V("chrome","z-bars",settle=0)]
+    a+=[V("bar","z-in%d"%i,any=ANY,wait=1.5,settle=1) for i in range(3)]+[S("z-after"),V("chrome","z-bars2",settle=0),V("tapxy","z-close",x=.5,y=.2,settle=1.2),L("z-page")]
+    return a+short5("z")
+P["last"]=[{"se":big()+edges2(),"max":zoom150()+edges2(),"duo":edges2()}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)
