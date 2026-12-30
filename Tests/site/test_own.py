@@ -141,6 +141,27 @@ class Tools(unittest.TestCase):
             self.put(f"new/{f}.html", site.text(f"{self.d}/new/{f}.html").replace("<nav>", "\nx=1;\ny=2;\n<nav>"))
         self.put("new/b.html", b.replace("<nav>", "\ny=2;\nx=1;\n<nav>"))
         self.assertIn("b.html", whole())
+        # The same new line at another place, a file that the page named in vain until now, and two lines outside the signs that change places.
+        for f in "bcd":
+            for d in ("old", "new"):
+                had = site.text(f"{self.d}/{d}/{f}.html").replace("\nx=1;\ny=2;\n", "").replace("\ny=2;\nx=1;\n", "")
+                self.put(f"{d}/{f}.html", had.replace("<nav>", "\n%sq;\nr;\n<nav>" % ("x=1;\n" if d == "new" else "")))
+        self.assertNotIn("b.html", whole())
+        self.put("new/b.html", site.text(self.d + "/new/b.html").replace("x=1;\nq;\n", "q;\nx=1;\n"))
+        self.assertIn("b.html", whole())
+        for d in ("old", "new"):          # "fresh" is a picture of the new menu alone, and "late" stood on the page before
+            self.put(f"{d}/h.html", site.text(f"{self.d}/{d}/index.html").replace("a.webp", "late.webp"))
+        for p, name in (("h", "late"), ("g", "fresh")):
+            self.put(f"new/{p}.html", site.text(f"{self.d}/new/{p}.html").replace("<nav>", f'<nav><img src="{name}.webp">'))
+            self.put(f"new/{name}.webp")
+        self.assertIn("h.html", changed()["own"])
+        self.assertNotIn("g.html", changed()["own"])
+        for i in range(7):
+            for d in ("old", "new"):
+                self.put(f"{d}/many{i}.html", f"<p>one{i}</p>\n<p>two{i}</p>\n<p>three</p>" + ("\n<i>new on all</i>" if d == "new" else ""))
+        self.assertEqual(len(changed()["alike"]), 7)
+        self.put("new/many3.html", "<p>two3</p>\n<p>one3</p>\n<p>three</p>\n<i>new on all</i>")
+        self.assertIn("many3.html", changed()["own"])
         self.put("new/a.webp", "another picture")
         self.assertEqual(changed()["menu"], [])
 
