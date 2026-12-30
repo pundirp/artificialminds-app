@@ -144,6 +144,13 @@ def hand():   # Safari as a person uses it: no driver
     say(osa('tell application "System Events" to tell process "Safari" to get {position, size} of window 1')); say(osa('tell application "System Events" to tell process "Safari" to set size of window 1 to {1280, 900}'))
     say(ax("list")[:3000])
     say(osa('tell application "System Events" to keystroke "p" using command down')); time.sleep(7); snap("hand-print"); osa('tell application "System Events" to key code 53'); time.sleep(1)
+def sheets(w):   # real Safari on GitHub's Mac: pictures of the screen itself, and the print sheet with its preview
+    w.do("POST","/window/rect",{"x":0,"y":31,"width":1024,"height":700}); time.sleep(1)
+    def sheet(name):
+        w.js("setTimeout(function(){print()},50);return 1"); time.sleep(6); snap(name); osa('tell application "System Events" to key code 53'); time.sleep(1.5)
+    for i in (1,2,3,4,5):
+        w.go(i); sheet(f"s{i}-print-at-once"); snap(f"s{i}-first"); time.sleep(6); sheet(f"s{i}-print-later")
+        w.go(i); FIN[i](w); time.sleep(5); snap(f"s{i}-end"); sheet(f"s{i}-print-end")
 if __name__=="__main__":
     plan=sys.argv[1:]
     if "probe" in plan: w=W(4445); w.go(1); w.shot("probe"); w.do("DELETE",""); w.p.kill(); sys.exit(0)
@@ -158,4 +165,5 @@ if __name__=="__main__":
         if "print3" in plan: print3(w)
         if "print4" in plan: print4(w)
         w.do("DELETE",""); w.p.kill()
+    if "sheets" in plan: w=W(4446); sheets(w); w.do("DELETE",""); w.p.kill()
     say("END")
