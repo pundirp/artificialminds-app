@@ -48,7 +48,8 @@ final class DeepIndexSyncTests: XCTestCase {
     /// Random sequences of answers (good indexes, the same index again, damaged ones, 304, 500, no connection),
     /// starting with or without the bundled starter. After every step: the file on the device is the last good one
     /// served (a refused file is never kept), the index in memory is that file decoded, the outcome says what
-    /// happened, the ETag is sent only for a copy on the device, and a restart reads the same index.
+    /// happened, the ETag is sent only for a copy on the device, the list is still to come only when the site did not answer, and a restart
+    /// reads the same index.
     func testRandomAnswerSequencesKeepTheLastGoodIndex() async throws {
         XCTAssertGreaterThanOrEqual(DSSBodies.bad.count, 8, "the refused examples")
         var smallest = DSSSmallest()
@@ -109,6 +110,9 @@ final class DeepIndexSyncTests: XCTestCase {
                 }
                 let asked = await net.count()
                 if asked != step + 1 { problem = problem ?? "asked \(asked) times after \(step + 1) refreshes" }
+                // Asked on for (SiteWatch) only while the site has not answered: after a broken list too it would be asked for as long as the app is open.
+                let owed = await sync.owed
+                if owed != (roll >= 90) { problem = problem ?? "the list counts as still to come: \(owed)" }
                 let last = await net.last()
                 if last?.headers["If-None-Match"] != header {
                     problem = problem ?? "sent If-None-Match \(String(describing: last?.headers["If-None-Match"])), want \(String(describing: header))"
