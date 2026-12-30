@@ -7,7 +7,7 @@ final class DuetSafari: XCTestCase {
     private var safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
     private let board = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     private var root = "", dir = "", port = "0", lines: [String] = [], issues: [String] = [], count = 0, duoOpen = false
-    private var marks: [String: [Item]] = [:], filmStart: Date?
+    private var spots: [String: CGPoint] = [:], marks: [String: [Item]] = [:], filmStart: Date?
     private var key: String { ProcessInfo.processInfo.environment["DUET_KEY"] ?? "" }
     override func record(_ issue: XCTIssue) { issues.append(String(issue.compactDescription.prefix(200))) }
 
@@ -240,10 +240,31 @@ final class DuetSafari: XCTestCase {
             else { point(c).tap() }
             return "\(verb) \(line(i))\(note)"
         case "tapxy": let p = part(num(s, "x", 0.5), num(s, "y", 0.5)); point(p).tap(); return "tapped at \(Int(p.x)),\(Int(p.y))"
-        case "seq":     // several things one after another in one breath: raw taps at given seconds, on places read before the first
+        case "seq":     // several things one after another in one breath: raw taps at given seconds, on places read before the first (or kept by "spot")
             var all: [[[Double]]] = [], last = 0.0; let p = page()
-            for q in s["taps"] as? [[String: Any]] ?? [] { let r = match(q, p), n = Int(num(q, "nth", 0)); guard r.count > n else { return "NOT FOUND \(spec(q))" }; let c = r[n].frame, t = num(q, "at", 0); all.append([[t, c.midX + num(q, "ox", 0), c.midY + num(q, "oy", 0)], [t + num(q, "for", 0.05), c.midX + num(q, "ox", 0), c.midY + num(q, "oy", 0)]]); last = max(last, t + 0.1) }
-            let r = fingers(all); nap(last + 0.2); return "\(all.count) taps in \(last) s: \(r)"
+            for q in s["taps"] as? [[String: Any]] ?? [] {
+                var at = CGPoint.zero
+                if let k = q["spot"] as? String { guard let c = spots[k] else { return "NO SPOT \(k)" }; at = c } else { let r = match(q, p), n = Int(num(q, "nth", 0)); guard r.count > n else { return "NOT FOUND \(spec(q))" }; at = CGPoint(x: r[n].frame.midX, y: r[n].frame.midY) }
+                at.x += num(q, "ox", 0); at.y += num(q, "oy", 0); let t = num(q, "at", 0)
+                if q["dy"] != nil { all.append(path(at, CGPoint(x: at.x, y: at.y + num(q, "dy", 0)), start: t, rest: 0, secs: num(q, "secs", 0.2), hold: 0)); last = max(last, t + num(q, "secs", 0.2)) } else { all.append([[t, at.x, at.y], [t + num(q, "for", 0.05), at.x, at.y]]); last = max(last, t + 0.1) }
+            }
+            let sent = Date(), r = fingers(all)
+            if let th = s["then"] as? String {   // something that is no finger, at a second counted from the first finger
+                nap(num(s, "thenAt", 0.6) - Date().timeIntervalSince(sent)); let a = Date().timeIntervalSince(sent)
+                if th == "home" { XCUIDevice.shared.press(.home) } else if th == "app" { XCUIApplication(bundleIdentifier: "com.apple.Preferences").activate() } else { XCUIDevice.shared.orientation = ["left": .landscapeLeft, "right": .landscapeRight][th] ?? .portrait }
+                return "\(all.count) fingers (\(r)), then \(th) from \(String(format: "%.2f to %.2f", a, Date().timeIntervalSince(sent))) s"
+            }
+            nap(last + 0.2); return "\(all.count) fingers in \(last) s: \(r)"
+        case "spot":    // keeps the place of a thing on the page, or of a button of Safari's bar, for "seq"
+            let k = s["as"] as? String ?? name
+            if let w = s["bar"] as? String { guard let i = chrome().first(where: { $0.id == w && $0.frame.width > 4 }) else { return "NOT FOUND in the bars" }; spots[k] = CGPoint(x: i.frame.midX, y: i.frame.midY); return "\(k) at \(box(i.frame))" }
+            guard let i = find(s) else { return "NOT FOUND \(spec(s))" }; spots[k] = CGPoint(x: i.frame.midX, y: i.frame.midY); return "\(k): \(line(i))"
+        case "count":   // where the reader stands: the number, the ticks in the list, the question, the buttons that show
+            let p = page(), w = window, on = p.filter { $0.frame.intersects(w) && $0.frame.width > 1 }
+            let n = on.filter { i in i.kind == .staticText && ["Step ", "Card ", "Picture ", "Part "].contains { i.label.hasPrefix($0) } && i.label.contains(" of ") }.map { "'\($0.label)' \(box($0.frame))" }
+            let ticks = p.filter { $0.label.contains("done, change this answer") }.count, big = on.filter { $0.kind == .staticText && $0.frame.height > 18 && $0.label.count > 8 }.prefix(5).map { "'\($0.label.prefix(44))'" }
+            let b = on.filter { $0.kind == .button && !$0.label.contains("done, change") }.map { $0.label.prefix(24) + ($0.chosen ? "*" : "") }
+            return "NUMBER \(n.joined(separator: " ")) TICKS \(ticks) WORDS \(big.joined(separator: " ")) BUTTONS \(b.joined(separator: ", ").prefix(260))"
         case "drag":
             let a = part(num(s, "x1", 0.5), num(s, "y1", 0.7)), b = part(num(s, "x2", 0.5), num(s, "y2", 0.3))
             if duoOpen || yes(s, "plain") { point(a).press(forDuration: num(s, "rest", 0.03), thenDragTo: point(b), withVelocity: XCUIGestureVelocity(rawValue: num(s, "speed", 900)), thenHoldForDuration: num(s, "hold", 0)); return "dragged" }

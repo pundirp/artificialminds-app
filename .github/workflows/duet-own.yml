@@ -23,7 +23,7 @@ jobs:
       - name: The new pages into a copy of the site
         timeout-minutes: 6
         run: |
-          python3 -I -u .github/duet/new15.py "$PWD/.duet/site" "$(sed -n 2p .github/duet/own.txt)" look 2>&1 | python3 -I -u .github/duet/scrub.py; exit ${PIPESTATUS[0]}
+          python3 -I -u .github/duet/new15.py "$PWD/.duet/site" "$(sed -n 2p .github/duet/own.txt)" look live 2>&1 | python3 -I -u .github/duet/scrub.py; exit ${PIPESTATUS[0]}
       - name: Walk, and seal what was seen
         timeout-minutes: 15
         run: |
@@ -43,7 +43,7 @@ jobs:
         with: { name: round-1, path: duet-out/seal-1, retention-days: 1 }
       - name: Take the copy away
         if: always()
-        run: rm -rf .duet/site
+        run: rm -rf .duet/site .duet/site2
   publish:
     name: Publish what is sealed
     runs-on: ubuntu-24.04

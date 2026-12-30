@@ -27,13 +27,18 @@ say("copy of Final website: rsync",r.returncode,"files",sum(len(f) for _,_,f in 
 sha=lambda b: hashlib.sha256(b).hexdigest()[:12]
 def block(b):
     m=re.search(rb"<!-- print-view begin -->.*?<!-- print-view end -->",b,re.S); return sha(re.sub(rb"\d{4}-\d\d-\d\d","".encode(),m[0])) if m else "none"
+# "live": a second copy, with the pages as Final website has them, stands beside the first; and are the two movements the same lines in both?
+if "live" in sys.argv: subprocess.run(["cp","-Rc",dest,os.path.dirname(dest)+"/site2"]); say("the live copy stands beside it:",os.path.isdir(os.path.dirname(dest)+"/site2"))
+def piece(b,a,z):
+    m=re.search(re.escape(a)+rb".*?"+re.escape(z),b,re.S); return sha(m[0]) if m else "none"
+MOVES=((b"/* One bounce, by Astra",b"return {set,stop,reset}"),(b"/* File the answer, by Astra",b"function line(){"),(b"/* files: this change",b"function answer("),(b"/* File the answer (30",b"@media print"),(b"amCount.set(",b";"))
 for f in files:
     b=open(new+"/"+f,"rb").read(); n=os.path.basename(f)
     old=[p for p in glob.glob(glob.escape(dest)+"/**/"+glob.escape(n),recursive=True)]
     line=f"{f}: {len(b)} bytes, {sha(b)}"
     if len(old)==1:
         o=open(old[0],"rb").read(); A,B=set(o.splitlines()),set(b.splitlines())
-        line+=f", in its place there was {sha(o)}, lines gone {len(A-B)}, lines new {len(B-A)}, print part the same: {block(o)==block(b)} ({block(b)})"; shutil.copyfile(new+"/"+f,old[0])
+        line+=f", in its place there was {sha(o)}, lines gone {len(A-B)}, lines new {len(B-A)}, print part the same: {block(o)==block(b)} ({block(b)})"; line+=" | movements now/live: "+" ".join(piece(b,*m)+"/"+piece(o,*m) for m in MOVES); shutil.copyfile(new+"/"+f,old[0])
     else: line+=f", {len(old)} old files of that name"; (len(old)==0 and n.endswith((".webp",".svg",".js",".css",".png",".jpg",".avif",".mp3",".m4a",".json"))) and shutil.copyfile(new+"/"+f,dest+"/can-artificial-minds-feel/"+n)
     say(line)
 bad=[f for f in files if sha(open(new+"/"+f,"rb").read()) not in {sha(open(p,"rb").read()) for p in glob.glob(glob.escape(dest)+"/**/"+glob.escape(os.path.basename(f)),recursive=True)}]

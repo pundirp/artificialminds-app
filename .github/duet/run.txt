@@ -1,7 +1,7 @@
-VoiceOver's own press, a whole round
+The two movements, job 2: walked, filmed, cut short
 app: five pages before they go live
-devices: se mini
-which: first
+devices: se max duo mini
+which: second
 wait: 5
 where: mac
-try: 204210
+try: 230355

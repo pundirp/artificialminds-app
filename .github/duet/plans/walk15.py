@@ -155,6 +155,63 @@ def links15b():   # the two links on a phone, with the page at rest before the t
 def app2(): return [INAPP(2,"ap"),T("ap-s","Start",settle=1.2,shot=True),G("wrong","ap-g",shot=True,list=True),PASS("ap-again"),G("right","ap-new",shot=True),T("ap-n","Next",settle=1.1,shot=True),V("twice","ap-g2",label="Human",settle=1.5,shot=True),T("ap-n2","Next",settle=1.1),T("ap-first",has="Susan Blackmore, 2009",type="button",settle=1.2,shot=True),INAPP(4,"ap4"),V("twice","ap4-start2",label="Start",settle=2,shot=True),V("insafari","back")]
 P["five"]=[{"all":links15b()+app2()}]
 P["six"]=[{"all":voice15()}]
+
+# ---- job 2: the number that bounces, the answer that flies into its row ----
+C=lambda n,**k: V("count",n,**dict(dict(settle=0,shot=True),**k))
+FILM=lambda n: V("film",n,settle=.5)
+CUT=V("cut","cut",settle=.2)
+SPOT=lambda k,**s: V("spot","spot-"+k,**dict({"as":k,"settle":0},**s))
+def MS(k): return [REOPEN(1,"m"),T("s","Start",settle=.8)]+[T("s%d"%i,a,settle=1.25) for i,a in enumerate(A1[:k],1)]
+def SEQ(n,*t,**k): return V("seq",n,taps=list(t),**dict(dict(settle=1.5),**k))
+def at(what,t,**k): return dict({"label":what} if isinstance(what,str) and what[0]!="#" else {"spot":what[1:]},at=t,**k)
+def breakfly():   # an answer pressed at 0: the flight runs from about 0.5 to 1.1 s
+    a=MS(6)+[SPOT("field",type="field"),C("b-step7")]
+    a+=[REOPEN(1,"b"),SPOT("sback",bar="BackButton"),FILM("film-fly")]
+    for t in (.58,.72,.86,1.0):   # the same place again, while it flies
+        n="b-same%d"%(t*100); a+=MS(2)[:]+[SEQ(n,at(A1[2],0),at(A1[2],t)),C(n+"-c")]
+    for t in (.6,.8,1.0):         # the page's Back while it flies
+        n="b-back%d"%(t*100); a+=MS(2)+[SEQ(n,at(A1[2],0),at("Back",t)),C(n+"-c")]
+    for t in (.7,.95): n="b-sback%d"%(t*100); a+=MS(3)+[SEQ(n,at(A1[3],0),at("#sback",t),settle=2.2),C(n+"-c")]
+    for t in (.55,.8): n="b-scroll%d"%(t*100); a+=MS(1)+[SEQ(n,at(A1[1],0),dict(at(A1[1],t),dy=-120,secs=.2,ox=-60)),C(n+"-c")]
+    a+=[CUT,FILM("film-fly2")]
+    for t in (.35,.6): n="b-turn%d"%(t*100); a+=MS(3)+[SEQ(n,at(A1[3],0),then="left",thenAt=t,settle=2),C(n+"-side"),dict(ROT("portrait",n+"-up"),shot=True),C(n+"-c",shot=False)]
+    for t in (.55,.75): n="b-home%d"%(t*100); a+=MS(4)+[SEQ(n,at(A1[4],0),then="home",thenAt=t,settle=2.5),V("front",n+"-front",settle=1),C(n+"-c")]
+    n="b-app"; a+=MS(4)+[SEQ(n,at(A1[4],0),then="app",thenAt=.55,settle=3),V("front",n+"-front",settle=1),C(n+"-c")]
+    # step 7 at once: the box is pressed while the answer still flies, then the letters
+    for t in (.62,.85): n="b-type%d"%(t*100); a+=MS(5)+[SEQ(n,at(A1[5],0),at("#field",t),settle=.1),V("type",n+"-w",text="I found only words",settle=.4,shot=True),C(n+"-c",shot=False),T(n+"-both","See both lines",settle=1.2,shot=True)]
+    a+=MS(5)+[T("s6",A1[5],settle=0),V("keyboard","b-kb0"),T("b-typeslow",type="field",settle=.2),V("type","b-typeslow-w",text="Words",settle=.4,shot=True)]
+    a+=[]
+    return a+[CUT]
+def breakcount():   # Next at 0: the number bounces from about 0 to 0.45 s
+    GO=[REOPEN(2,"c"),START("s"),G("right")]; a=[FILM("film-card")]
+    for t in (.12,.25,.4,.6): n="n-guess%d"%(t*100); a+=GO+[SEQ(n,at("Next",0),at("Machine",t)),C(n+"-c")]
+    for t in (.15,.3,.5): n="n-next%d"%(t*100); a+=GO+[SEQ(n,at("Next",0),at("Next",t)),C(n+"-c")]
+    for t in (.2,.35): n="n-old%d"%(t*100); a+=GO+[V("spot","spot-old",**{"as":"old","has":"2009","type":"button","settle":0}),SEQ(n,at("Next",0),at("#old",t)),C(n+"-c")]
+    for t in (.05,.25): n="n-turn%d"%(t*100); a+=GO+[SEQ(n,at("Next",0),then="left",thenAt=t,settle=2),C(n+"-side"),dict(ROT("portrait",n+"-up"),shot=True)]
+    a+=GO+[SEQ("n-home",at("Next",0),then="home",thenAt=.15,settle=2.5),V("front","n-front",settle=1),C("n-home-c"),CUT,FILM("film-picture")]
+    MO=[REOPEN(4,"c4"),T("s","Start",settle=2),T("x","Show me",settle=1.2)]
+    for t in (.15,.35): n="p-back%d"%(t*100); a+=MO+[SEQ(n,at("Next picture",0),at("Back",t),settle=2),C(n+"-c")]
+    for t in (.2,.5): n="p-again%d"%(t*100); a+=MO+[SEQ(n,at("Next picture",0),at("Next picture",t),settle=2),C(n+"-c")]
+    a+=MO+[SEQ("p-turn",at("Next picture",0),then="left",thenAt=.15,settle=2),C("p-side"),dict(ROT("portrait","p-up"),shot=True)]
+    return a+[CUT]
+def quiet():   # what must not bounce, filmed: Back, a look at an earlier step or card, an edit, a hint, a pause, a new start
+    a=MS(4)+[V("spot","spot-row",**{"as":"row","has":"done, change","type":"button","nth":1,"settle":0}),FILM("film-quiet"),T("q-back","Back",settle=1.2),C("q-back-c"),SBACK("q-sback"),C("q-sback-c")]
+    a+=MS(4)+[T("q-row",has="done, change",type="button",nth=1,settle=1.3),C("q-row-c"),T("q-edit",A1[0],settle=1.4),C("q-edit-c")]
+    a+=MS(6)+[T("k","Keep it to myself",settle=1.2),T("q-tab","Your exact steps and answers",type="button",settle=1.2),T("q-change",has="Change your answer: Your next thought",wait=2,settle=1.3),C("q-change-c"),T("q-new","I’m not sure",settle=1.4),AGAIN("q-again"),START("s"),C("q-start-c")]
+    a+=[REOPEN(2,"q2"),START("s"),G("wrong"),NX(),G("wrong"),NX(),T("q2-old",has="2009",type="button",settle=1.3),C("q2-old-c"),PASS("q2-again"),G("right","q2-anew"),C("q2-anew-c"),T("q2-backto",has="Back to card",wait=2,settle=1.3),C("q2-backto-c")]
+    a+=[REOPEN(4,"q4"),T("s","Start",settle=2),T("q4-hint","Give me a hint",settle=1.2),T("q4-pause","Pause the blinking",settle=.8),T("q4-go","Go on",wait=2,settle=.8),T("x","Show me",settle=1.2),T("y","Next picture",settle=1.6),T("q4-back","Back",settle=1.6),C("q4-back-c"),CUT]
+    return a
+def filmed(p,fast=False):   # one whole round of each, as a reader goes, with nothing else running
+    a=[OPEN(1,p+"-first"),T("s","Start",settle=1),FILM("film-"+p+"-mirror")]+[T(p+"-a%d"%i,x,settle=1.7) for i,x in enumerate(A1,1)]+[CUT,C(p+"-s7")]
+    a+=[REOPEN(2,"c"),START("s"),FILM("film-"+p+"-cards")]+[x for i in range(1,4) for x in (G("right",p+"-g%d"%i),NX(p+"-n%d"%i,settle=1.3))]+[CUT]
+    a+=[REOPEN(4,"c"),T("s","Start",settle=2),FILM("film-"+p+"-movie")]
+    for i in range(3): a+=[T("x","Show me",settle=1.2),T(p+"-p%d"%i,"Next picture" if i<2 else GAPS,settle=1.6)]
+    return a+[CUT,C(p+"-part2")]
+MO=lambda to: HOST("motion "+to,settle=1.5)
+P["seven"]=[{"se":filmed("f"),"max":[],"duo":[],"mini":[]},{"mini":filmed("f"),"se":[],"max":[],"duo":[]},{"all":breakfly()},{"all":breakcount()}]
+P["eight"]=[{"all":quiet()},{"all":[MO("reduced")]+filmed("m")+[MO("full")]}]
+LV=[HOST("site site2",settle=.5)]
+P["live"]=[{"se":LV+filmed("v"),"max":[],"mini":[]},{"mini":LV+filmed("v"),"se":[],"max":[]},{"all":LV+breakfly()},{"all":LV+breakcount()}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

@@ -1,0 +1,738 @@
+{
+"all": [
+{
+"do": "film",
+"name": "film-card",
+"settle": 0.5
+},
+{
+"do": "open",
+"name": "c",
+"path": "can-artificial-minds-feel/c03-two-reports.html",
+"has": "Human or Machine?",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.3
+},
+{
+"do": "seq",
+"name": "n-guess12",
+"taps": [
+{
+"label": "Next",
+"at": 0
+},
+{
+"label": "Machine",
+"at": 0.12
+}
+],
+"settle": 1.5
+},
+{
+"do": "count",
+"name": "n-guess12-c",
+"settle": 0,
+"shot": true
+},
+{
+"do": "open",
+"name": "c",
+"path": "can-artificial-minds-feel/c03-two-reports.html",
+"has": "Human or Machine?",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.3
+},
+{
+"do": "seq",
+"name": "n-guess25",
+"taps": [
+{
+"label": "Next",
+"at": 0
+},
+{
+"label": "Machine",
+"at": 0.25
+}
+],
+"settle": 1.5
+},
+{
+"do": "count",
+"name": "n-guess25-c",
+"settle": 0,
+"shot": true
+},
+{
+"do": "open",
+"name": "c",
+"path": "can-artificial-minds-feel/c03-two-reports.html",
+"has": "Human or Machine?",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.3
+},
+{
+"do": "seq",
+"name": "n-guess40",
+"taps": [
+{
+"label": "Next",
+"at": 0
+},
+{
+"label": "Machine",
+"at": 0.4
+}
+],
+"settle": 1.5
+},
+{
+"do": "count",
+"name": "n-guess40-c",
+"settle": 0,
+"shot": true
+},
+{
+"do": "open",
+"name": "c",
+"path": "can-artificial-minds-feel/c03-two-reports.html",
+"has": "Human or Machine?",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.3
+},
+{
+"do": "seq",
+"name": "n-guess60",
+"taps": [
+{
+"label": "Next",
+"at": 0
+},
+{
+"label": "Machine",
+"at": 0.6
+}
+],
+"settle": 1.5
+},
+{
+"do": "count",
+"name": "n-guess60-c",
+"settle": 0,
+"shot": true
+},
+{
+"do": "open",
+"name": "c",
+"path": "can-artificial-minds-feel/c03-two-reports.html",
+"has": "Human or Machine?",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.3
+},
+{
+"do": "seq",
+"name": "n-next15",
+"taps": [
+{
+"label": "Next",
+"at": 0
+},
+{
+"label": "Next",
+"at": 0.15
+}
+],
+"settle": 1.5
+},
+{
+"do": "count",
+"name": "n-next15-c",
+"settle": 0,
+"shot": true
+},
+{
+"do": "open",
+"name": "c",
+"path": "can-artificial-minds-feel/c03-two-reports.html",
+"has": "Human or Machine?",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.3
+},
+{
+"do": "seq",
+"name": "n-next30",
+"taps": [
+{
+"label": "Next",
+"at": 0
+},
+{
+"label": "Next",
+"at": 0.3
+}
+],
+"settle": 1.5
+},
+{
+"do": "count",
+"name": "n-next30-c",
+"settle": 0,
+"shot": true
+},
+{
+"do": "open",
+"name": "c",
+"path": "can-artificial-minds-feel/c03-two-reports.html",
+"has": "Human or Machine?",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.3
+},
+{
+"do": "seq",
+"name": "n-next50",
+"taps": [
+{
+"label": "Next",
+"at": 0
+},
+{
+"label": "Next",
+"at": 0.5
+}
+],
+"settle": 1.5
+},
+{
+"do": "count",
+"name": "n-next50-c",
+"settle": 0,
+"shot": true
+},
+{
+"do": "open",
+"name": "c",
+"path": "can-artificial-minds-feel/c03-two-reports.html",
+"has": "Human or Machine?",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.3
+},
+{
+"do": "spot",
+"name": "spot-old",
+"as": "old",
+"has": "2009",
+"type": "button",
+"settle": 0
+},
+{
+"do": "seq",
+"name": "n-old20",
+"taps": [
+{
+"label": "Next",
+"at": 0
+},
+{
+"spot": "old",
+"at": 0.2
+}
+],
+"settle": 1.5
+},
+{
+"do": "count",
+"name": "n-old20-c",
+"settle": 0,
+"shot": true
+},
+{
+"do": "open",
+"name": "c",
+"path": "can-artificial-minds-feel/c03-two-reports.html",
+"has": "Human or Machine?",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.3
+},
+{
+"do": "spot",
+"name": "spot-old",
+"as": "old",
+"has": "2009",
+"type": "button",
+"settle": 0
+},
+{
+"do": "seq",
+"name": "n-old35",
+"taps": [
+{
+"label": "Next",
+"at": 0
+},
+{
+"spot": "old",
+"at": 0.35
+}
+],
+"settle": 1.5
+},
+{
+"do": "count",
+"name": "n-old35-c",
+"settle": 0,
+"shot": true
+},
+{
+"do": "open",
+"name": "c",
+"path": "can-artificial-minds-feel/c03-two-reports.html",
+"has": "Human or Machine?",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.3
+},
+{
+"do": "seq",
+"name": "n-turn5",
+"taps": [
+{
+"label": "Next",
+"at": 0
+}
+],
+"settle": 2,
+"then": "left",
+"thenAt": 0.05
+},
+{
+"do": "count",
+"name": "n-turn5-side",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "n-turn5-up",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "open",
+"name": "c",
+"path": "can-artificial-minds-feel/c03-two-reports.html",
+"has": "Human or Machine?",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.3
+},
+{
+"do": "seq",
+"name": "n-turn25",
+"taps": [
+{
+"label": "Next",
+"at": 0
+}
+],
+"settle": 2,
+"then": "left",
+"thenAt": 0.25
+},
+{
+"do": "count",
+"name": "n-turn25-side",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "n-turn25-up",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "open",
+"name": "c",
+"path": "can-artificial-minds-feel/c03-two-reports.html",
+"has": "Human or Machine?",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.3
+},
+{
+"do": "seq",
+"name": "n-home",
+"taps": [
+{
+"label": "Next",
+"at": 0
+}
+],
+"settle": 2.5,
+"then": "home",
+"thenAt": 0.15
+},
+{
+"do": "front",
+"name": "n-front",
+"settle": 1
+},
+{
+"do": "count",
+"name": "n-home-c",
+"settle": 0,
+"shot": true
+},
+{
+"do": "cut",
+"name": "cut",
+"settle": 0.2
+},
+{
+"do": "film",
+"name": "film-picture",
+"settle": 0.5
+},
+{
+"do": "open",
+"name": "c4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 1.2
+},
+{
+"do": "seq",
+"name": "p-back15",
+"taps": [
+{
+"label": "Next picture",
+"at": 0
+},
+{
+"label": "Back",
+"at": 0.15
+}
+],
+"settle": 2
+},
+{
+"do": "count",
+"name": "p-back15-c",
+"settle": 0,
+"shot": true
+},
+{
+"do": "open",
+"name": "c4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 1.2
+},
+{
+"do": "seq",
+"name": "p-back35",
+"taps": [
+{
+"label": "Next picture",
+"at": 0
+},
+{
+"label": "Back",
+"at": 0.35
+}
+],
+"settle": 2
+},
+{
+"do": "count",
+"name": "p-back35-c",
+"settle": 0,
+"shot": true
+},
+{
+"do": "open",
+"name": "c4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 1.2
+},
+{
+"do": "seq",
+"name": "p-again20",
+"taps": [
+{
+"label": "Next picture",
+"at": 0
+},
+{
+"label": "Next picture",
+"at": 0.2
+}
+],
+"settle": 2
+},
+{
+"do": "count",
+"name": "p-again20-c",
+"settle": 0,
+"shot": true
+},
+{
+"do": "open",
+"name": "c4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 1.2
+},
+{
+"do": "seq",
+"name": "p-again50",
+"taps": [
+{
+"label": "Next picture",
+"at": 0
+},
+{
+"label": "Next picture",
+"at": 0.5
+}
+],
+"settle": 2
+},
+{
+"do": "count",
+"name": "p-again50-c",
+"settle": 0,
+"shot": true
+},
+{
+"do": "open",
+"name": "c4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 1.2
+},
+{
+"do": "seq",
+"name": "p-turn",
+"taps": [
+{
+"label": "Next picture",
+"at": 0
+}
+],
+"settle": 2,
+"then": "left",
+"thenAt": 0.15
+},
+{
+"do": "count",
+"name": "p-side",
+"settle": 0,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "p-up",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "cut",
+"name": "cut",
+"settle": 0.2
+}
+]
+}

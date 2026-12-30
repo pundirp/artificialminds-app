@@ -64,7 +64,7 @@ jobs:
           git checkout -q FETCH_HEAD > /dev/null 2>&1
           echo "DUET the walker is $(git rev-parse --short HEAD)"
           mkdir -p .duet duet-out
-          python3 -I -u .github/duet/new15.py "$PWD/.duet/site" "$(grep '^which:' .github/duet/run.txt | cut -d' ' -f2)" 2>&1 | python3 -I -u .github/duet/scrub.py | grep -v ': [0-9]* bytes'
+          python3 -I -u .github/duet/new15.py "$PWD/.duet/site" "$(grep '^which:' .github/duet/run.txt | cut -d' ' -f2)" live 2>&1 | python3 -I -u .github/duet/scrub.py | grep -v ': [0-9]* bytes'
           [ "${PIPESTATUS[0]}" = 0 ] || exit 1
           cp Duet14/diag.html .duet/site/duet-diag.html
           echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
@@ -302,7 +302,7 @@ jobs:
           done
           while read -r key id; do kill "$(cat ".duet/$key/pid" 2> /dev/null)" 2> /dev/null || true; done < .duet/sims.txt
           while read -r key id; do kill "$(cat ".duet/$key/mirror.pid" 2> /dev/null)" 2> /dev/null || true; rm -rf ".duet/$key/private"; done < .duet/sims.txt
-          rm -rf .duet/site duet-out/round-* .duet/*/out .duet/results
+          rm -rf .duet/site .duet/site2 duet-out/round-* .duet/*/out .duet/results
           sleep 2
           for m in $(hdiutil info | grep -E "$GITHUB_RUN_ID|CoreSimulator.*ArtificialMinds/store" | grep -oE '^/dev/disk[0-9]+' | sort -u); do hdiutil detach -force "$m" > /dev/null 2>&1 || true; done
           while read -r key id; do
