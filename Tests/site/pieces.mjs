@@ -50,14 +50,18 @@ const PLAY = {
     const C = t.facts.cards, given = [], card = '#stage .card:not(.unseen)', high = new Set(), guess = (g) => keys ? t.key(g === 'human' ? 'ArrowLeft' : 'ArrowRight') : t.press(`#pair [data-g=${g}]`);
     const words = async (c) => await t.at(card + ' .say').isVisible() && t.same(await t.words(card + ' .say'), c.text), over = () => t.p.evaluate((c) => document.querySelector(c + ' .say').getBoundingClientRect().bottom <= document.querySelector(c + ' .band').getBoundingClientRect().top + 1, card), alone = (c, what) => t.expect(async () => await words(c) && !await t.at(card + ' .name').isVisible(), what);
     const came = (c, i, g) => t.expect(async () => await words(c) && await t.words(card + '.back .name') === c.name && await t.words(card + '.back .verdict') === (g === c.by ? 'Right' : 'Not quite') && await over() && await inView(t, '#next'), `card ${i + 1} was called ${g}, and its words do not stay with ${c.name}, a ${c.by}, under them and Next in view`);
+    // An iPhone SE with Safari's bars: the row of numbers, the card and Next stand in the window together.
+    if (t.phone) await t.p.setViewportSize({ width: 375, height: 548 });
+    const whole = async (when) => !t.phone || await t.expect(() => t.p.evaluate(() => { const n = [...document.querySelectorAll('#guesses .n img, #guesses .n')].filter((e) => e.tagName === 'IMG' || !e.children.length).map((e) => e.getBoundingClientRect().top); return n.length > 7 && Math.min(...n) > -1 && document.getElementById('next').getBoundingClientRect().bottom <= innerHeight; }), `${when} the row of numbers and Next do not stand in the window together`);
     await push(t, '#start', keys);
     for (const [i, c] of C.entries()) {
       let g = i % 2 ? 'human' : 'machine'; await alone(c, `card ${i + 1} does not show the words of ${c.name} alone`); await t.pause(700);          // the page takes no answer in the first moment, so that a double press on Next gives none
+      await whole(`before the guess on card ${i + 1}`);
       // Next works from the moment it is black: every second time the hand is there already.
       const soon = !keys && i % 2 && i < 7 && t.p.evaluate(() => new Promise((f) => { const n = document.getElementById('next'), look = () => { const r = n.getBoundingClientRect(); if (n.matches('.am-black')) f([r.left + r.width / 2, r.top + r.height / 2]); else requestAnimationFrame(look); }; look(); }));
       await guess(g);
       if (soon) { const at = await soon; if (t.touch) await t.p.touchscreen.tap(...at); else await t.p.mouse.click(...at); given.push(g); if (await t.expect(async () => await t.words('#where') === `Card ${i + 2} of 8`, `Next is black after card ${i + 1} and does nothing yet`)) continue; }
-      await came(c, i, g); await t.rest();
+      await came(c, i, g); await t.rest(); await whole(`with the author of card ${i + 1}`);
       if (!i) { await t.pause(500); await push(t, keys ? '#peek' : card, keys); await alone(c, 'a press on the card does not take the author away'); await t.pause(700); g = 'human'; await guess(g); await came(c, i, g); await t.rest(); }
       if (!soon) given.push(g); high.add(await t.p.evaluate(() => document.getElementById('stage').offsetHeight));
       await t.pause(500); await push(t, '#next', keys);
@@ -109,6 +113,10 @@ const PLAY = {
           if (!i) { await t.tapAt(...await at(t, .06, .94)); await t.expect(async () => await t.at('#miss').isVisible(), 'a press beside the change is not answered with No change here'); }
           await t.reach('#pic'); await t.tapAt(...await at(t, c.x, c.y));
         }
+      } else if (t.touch && !keys) {
+        // The button goes with the first of two quick taps. The page takes the second one away, or Safari zooms. Its clock stands still between them, because a busy machine makes two quick taps slow.
+        await t.reach('#acts .show'); const p = await middle(t, '#acts .show'); await t.p.evaluate(() => { const now = Date.now(), real = Date.now; Date.now = () => now; window.siteTestClock = () => { Date.now = real; }; window.siteTestTaps = []; addEventListener('touchend', (e) => window.siteTestTaps.push(e.defaultPrevented)); });
+        await t.p.touchscreen.tap(p.x, p.y); await t.pause(60); await t.p.touchscreen.tap(p.x, p.y); await t.p.evaluate(() => window.siteTestClock()); await t.expect(() => t.p.evaluate(() => window.siteTestTaps.join() === 'false,true'), 'the second of two quick taps on Show me is not taken away, and Safari zooms the page');
       } else await push(t, '#acts .show', keys);
       await says(t, '#ask', `${i < 2 ? 'You found it.' : 'Here it is.'} ${c.says}`, `picture ${i + 1}`); await t.expect(() => inView(t, '#next'), `picture ${i + 1} is solved, and the way on stands under the edge of the window`); await t.pause(400); await push(t, '#next', keys);
     }
