@@ -20,7 +20,7 @@
     return (home ? '#' + home.id + ' > ' : '') + own;
   }
   // #unseen, in the loop over the words: Human or Machine? lays all its cards on top of each other there, unseen, for the height of the tallest.
-  // #stage .front .band: the author, who waits unseen under the words of the card until there is a guess.
+  // #stage .front .band: the author, who waits under the words of the card until there is a guess. Passed over only while the page hides that band.
   // Not for the eye, or not part of the page as the app shows it: hidden, see-through, one point wide for VoiceOver,
   // or laid out of flow over the page (a pinned bar stands over words by design).
   const hidden = new Map();
@@ -97,7 +97,9 @@
   const words = roots.flatMap((root) => { const all = [], walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); for (let n; (n = walk.nextNode());) all.push(n); return all; });
   for (const n of words) {
     const e = n.parentElement;
-    if (!n.data.trim() || !e || out(e) || e.closest('#unseen, #stage .front .band')) continue;
+    if (!n.data.trim() || !e || out(e) || e.closest('#unseen')) continue;
+    const author = e.closest('#stage .front .band');
+    if (author && style(author).visibility === 'hidden') continue;
     range.selectNodeContents(n);
     const drawing = outerSVG(e), { list, lines } = cutters(drawing ? drawing.parentElement : e), tilt = turned(e);
     if (lines) continue;
