@@ -278,6 +278,18 @@ def zoom150():
     a+=[V("bar","z-in%d"%i,any=ANY,wait=1.5,settle=1) for i in range(3)]+[S("z-after"),V("chrome","z-bars2",settle=0),V("tapxy","z-close",x=.5,y=.2,settle=1.2),L("z-page")]
     return a+short5("z")
 P["last"]=[{"se":big()+edges2(),"max":zoom150()+edges2(),"duo":edges2()}]
+def aside():   # on its side: does a line move? with the raw finger and with XCTest's own; and where does each finger land (pointer check)
+    a=[]
+    for to in ("left","right"):
+        k="a"+to[0]
+        a+=[ROT(to),V("open",k+"-diag",path="duet-diag.html",has="Pointer check",settle=1)]
+        a+=[V("drag",k+"-raw",x1=.3,y1=.4,x2=.6,y2=.6,secs=.4,settle=1,shot=True),V("read",k+"-raw-r",texts=["POINTER","TOUCH"]),V("open",k+"-diag2",path="duet-diag.html",has="Pointer check",settle=1),V("drag",k+"-own",x1=.3,y1=.4,x2=.6,y2=.6,plain=True,settle=1,shot=True),V("read",k+"-own-r",texts=["POINTER","TOUCH"])]
+        a+=[OPEN(5,k+"5")]
+        for i,(w,t) in enumerate((("black",4),("red",7),("black",2),("red",5))): a+=[LQ(k+"5-own%d"%i,w,t,plain=True,shot=True)]
+        a+=[LQ(k+"5-raw","black",6,shot=True),T(k+"5-mean",MEAN,settle=1.4,shot=True)]
+    return a+[ROT("portrait")]
+def darkmovie(): return [HOST("appearance dark",settle=2),REOPEN(4,"dm"),WAIT(4),T("dm-start","Start",settle=2.4,shot=True),T("dm-hint","Give me a hint",settle=1.4,shot=True),T("dm-show","Show me",settle=1.4,shot=True),T("n","Next picture",settle=1.8),T("sh","Show me",settle=1.2),T("n","Next picture",settle=1.8),T("sh","Show me",settle=1.2),T("dm-strips","Next: Close the gaps",settle=1.2,shot=True),T("dm-shut","Close all the gaps",settle=2,shot=True),T("dm-mean",MEAN,settle=1.4,shot=True),HOST("appearance light")]
+P["side"]=[{"se":aside()+darkmovie(),"max":aside(),"duo":aside(),"mini":aside()}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

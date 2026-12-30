@@ -354,7 +354,7 @@ final class DuetSafari: XCTestCase {
             let y = l.0 + l.1 * num(s, "to", 5) + num(s, "out", 0) + (yes(s, "byname") ? (red ? -26 : 26) : 0), b = CGPoint(x: a.x + num(s, "dx", 0), y: y)
             let via = (s["via"] as? [[NSNumber]] ?? []).map { CGPoint(x: a.x + $0[0].doubleValue, y: l.0 + l.1 * $0[1].doubleValue) }
             let secs = num(s, "secs", 0.5), h = num(s, "hold", 0.12), rest = num(s, "rest", 0.05); var r = ""
-            if duoOpen { point(a).press(forDuration: rest, thenDragTo: point(b), withVelocity: XCUIGestureVelocity(rawValue: max(60, Double(abs(b.y - a.y)) / secs)), thenHoldForDuration: h) } else { r = fingers([path(a, b, start: 0, rest: rest, secs: secs, hold: h, via: via)]) }
+            if duoOpen || yes(s, "plain") { point(a).press(forDuration: rest, thenDragTo: point(b), withVelocity: XCUIGestureVelocity(rawValue: max(60, Double(abs(b.y - a.y)) / secs)), thenHoldForDuration: h) } else { r = fingers([path(a, b, start: 0, rest: rest, secs: secs, hold: h, via: via)]) }
             let n = Int(num(s, "watch", 0)); if n > 0 { for k in 0..<n { shot(name + String(format: "-w%02d", k)) } } else if !duoOpen { nap(rest + secs + h) }
             nap(num(s, "after", 0.5))
             return "\(red ? "red" : "black") to place \(num(s, "to", 5)) (\(r)): \(linesNow(page()))\(note)"
