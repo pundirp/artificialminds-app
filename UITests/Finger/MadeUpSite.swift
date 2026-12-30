@@ -18,6 +18,7 @@ struct MadeUpSite {
     func serve(_ version: String) { XCTAssertEqual(Self.get("/__am/use?v=\(version)", port), "ok \(version)", "the made-up site serves \(version)") }
     /// The site answers for its list only after so many seconds.
     func holdItsList(for seconds: Double) { XCTAssertEqual(Self.get("/__am/hold?s=\(seconds)", port), "ok", "the made-up site takes its time") }
+    func signIn(_ yes: Bool) { XCTAssertEqual(Self.get("/__am/signin?s=\(yes ? 1 : 0)", port), "ok", "every address has the sign-in page") }
     func timesAsked(_ path: String) -> Int { Int(Self.get("/__am/count?path=\(path)", port) ?? "") ?? -1 }
 
     private final class Answer: @unchecked Sendable { var data = Data() }
