@@ -1,0 +1,36 @@
+# Scratch, never merge.
+name: Scratch crash m25
+on:
+  push:
+    branches: [fable/crash-1229-m25-try]
+permissions:
+  contents: read
+concurrency:
+  group: crash-m25
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+jobs:
+  mac:
+    name: Mac
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 5
+    steps:
+      - name: Get the commit
+        timeout-minutes: 3
+        env:
+          HEAD: ${{ github.sha }}
+        run: |
+          exec 2> /dev/null
+          case "$RUNNER_NAME" in am-mac|am-mac-2|am-mac-3) ;; *) echo "GATE STOP: unknown runner"; exit 1;; esac
+          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} + || true
+          git init -q . > /dev/null
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "$HEAD" > /dev/null || { echo "GATE the commit cannot be fetched"; exit 1; }
+          git checkout -q FETCH_HEAD > /dev/null
+          echo "GATE the tree is ready"
+      - name: The report
+        timeout-minutes: 2
+        run: |
+          exec 2> /dev/null
+          python3 -I Scratch/report.py | python3 -u Tests/gate/scrub.py
