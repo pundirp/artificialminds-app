@@ -7,7 +7,7 @@ From the app's own copy of the site (Pages/ with its manifest, Starter/app.json,
   OUT/a         version A: the site exactly as the app ships it.
   OUT/b         version B: one essay's words changed (10, with a word found nowhere else), a new essay with its card
                 and menu drawing (11), an essay removed (4), About changed (listed in the schema 1.1 top-level
-                "files"), a picture replaced under the same name (10's lora-art/hero.webp, listed in 10's "files"), a
+                "files"), an experiment's title changed, a picture replaced under the same name (10's lora-art/hero.webp, listed in 10's "files"), a
                 new gallery picture, and the search words of version B.
   OUT/bad-html  version B's files, with app.json an HTML error page answered with 200.
   OUT/bad-half  version B's files, with app.json half-built (three pieces).
@@ -31,6 +31,7 @@ ABOUT_SENTENCE = "Version B of About, served by the test server."
 NEW_TITLE = "Follow Site Test Essay"
 NEW_TEXT = "This essay exists only in version B."
 PICTURE_TITLE = "Follow Site Test Picture"
+EXPERIMENT_TITLE = "Follow Site Test Experiment"
 
 
 def sha(b):
@@ -114,6 +115,9 @@ def main():
     removed = next(p for p in pieces if p["id"] == "4")
     index["pieces"] = [p for p in pieces if p["id"] != "4"]
 
+    # An experiment with another title (its page is as it was).
+    next(p for p in pieces if p["id"] == "grammar-trap")["title"] = EXPERIMENT_TITLE
+
     # 5. About changed, listed in schema 1.1's top-level files.
     about = SITE + "about/about.html"
     new_about = after_h1(read(a, about), f'<p class="follow-site-test">{ABOUT_SENTENCE}</p>')
@@ -145,7 +149,7 @@ def main():
         write(os.path.join(out, name), "app.json", body)
 
     expect = {"word": WORD, "newSentence": NEW_SENTENCE, "aboutSentence": ABOUT_SENTENCE, "newTitle": NEW_TITLE,
-              "newText": NEW_TEXT, "pictureTitle": PICTURE_TITLE, "removedTitle": removed["title"],
+              "newText": NEW_TEXT, "pictureTitle": PICTURE_TITLE, "experimentTitle": EXPERIMENT_TITLE, "removedTitle": removed["title"],
               "essayTitle": p10["title"], "heroBytesA": len(read(a, hero)), "heroBytesB": len(new_hero),
               "picturesA": len(json.loads(app_a)["pictures"]), "picturesB": len(index["pictures"])}
     with open(os.path.join(out, "expect.json"), "w") as f:

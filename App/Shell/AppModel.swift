@@ -149,7 +149,13 @@ final class AppModel {
     /// Not observed: scrolling writes it, and nothing redraws because of it.
     @ObservationIgnored var homeTopCard: String? { didSet { LastPlace.save(homeTopCard, LastPlace.homeTop) } }
     /// A tap on the tab already shown: that tab goes back to its top (blind A09).
-    var backToTop = BackToTop(tab: .home, count: 0)
+    var backToTop = BackToTop(tab: .home, count: 0) {
+        didSet {
+            #if DEBUG
+            if TestSwitch.force("ASKONTHEWAY") { Task { try? await Task.sleep(for: .milliseconds(100)); await refresh(force: true) } }
+            #endif
+        }
+    }
 
     /// UI tests only (launch argument `-uiTesting`): what the reader's web view did, shown in a
     /// hidden label the tests read, because CI has no other window into WebKit (sitting 2).
@@ -351,7 +357,9 @@ final class AppModel {
         }
         monitor.start(queue: DispatchQueue(label: "am.path"))
 
-        if let initialIndex { apply(initialIndex) }
+        // The site can have answered already: the scene asks it as soon as it is active, before this has read what is stored. On a first start,
+        // which takes longer, that was so each time, and the old list went over the new one and stayed until the next start.
+        if let initialIndex, index == nil { apply(initialIndex) }
         trace("launch: stored index in")
         // Home's pictures, so that they stand in its first frame: decoded there they passed the main thread's limit, and
         // most rows of the iPad's list were grey boxes for 0.2 s. Only what is on the device; nothing is fetched.
@@ -381,6 +389,12 @@ final class AppModel {
         await refresh(force: true)
         launch = LaunchState.resolve(hasIndex: index != nil, online: online, loading: false)
         openPending()
+        #if DEBUG
+        if let later = TestSwitch.askAgainAt {
+            try? await Task.sleep(for: .seconds(later))
+            await refresh(force: true)
+        }
+        #endif
     }
 
     /// Try again on "The first visit needs a connection.": the index is asked for again, and nothing else of start().
@@ -591,33 +605,27 @@ final class AppModel {
     /// A page or experiment failed to load although the system says the network is there (a dead Wi-Fi, a captive
     /// portal: tester C-08). The app then counts as offline, so the offline line shows, and asks the site every 5 s
     /// until it answers.
-    @ObservationIgnored private var probing = false
+    /// The asking itself, with its growing pause, is AMCore's SiteWatch.
+    @ObservationIgnored private let watch = SiteWatch()
     func noteNetworkFailure(_ error: Error? = nil) {
         guard !TestSwitch.offline else { return }
         // Only a failure of the connection counts: not a 404, not a load the reader cancelled (review R-04).
         if let error, !Self.isConnectionFailure(error) { return }
-        // Offline at once, even while a probe already runs (a path that came back may have cleared the failure).
+        // Offline at once, even while the watch already runs (a path that came back may have cleared the failure).
         setLink { $0.siteDidNotAnswer() }
         probedOffline = true
-        guard !probing else { return }
-        probing = true
-        Task { @MainActor in
-            defer { probing = false }
-            // Asked again with a growing pause (5 s to a minute) for as long as it takes, not given up after ten
-            // minutes (review R-10). Online only when the site's own icon comes back: a captive portal's login page
-            // answers 200 too.
-            var pause = 5.0
-            while !Task.isCancelled {
-                if let r = try? await client.send(HTTPRequest(url: SiteURL.root.appendingPathComponent("favicon-brain.ico"))),
-                   r.status == 200, (r.headers["content-type"] ?? "").contains("icon") || (r.headers["content-type"] ?? "").hasPrefix("image/") {
-                    setLink { $0.siteAnswered() }; probedOffline = false
-                    await refresh(force: false)
-                    return
-                }
-                try? await Task.sleep(for: .seconds(pause))
-                pause = min(60, pause * 1.5)
-            }
-        }
+        watch.begin(.init(
+            // Online only when the site's own icon comes back: a captive portal's login page answers 200 too.
+            answers: { [client] in
+                guard let r = try? await client.send(HTTPRequest(url: SiteURL.root.appendingPathComponent("favicon-brain.ico"))), r.status == 200 else { return false }
+                let type = r.headers["content-type"] ?? ""
+                return type.contains("icon") || type.hasPrefix("image/")
+            },
+            isThere: { self.setLink { $0.siteAnswered() }; self.probedOffline = false },
+            askForTheList: { await self.refresh(force: $0) },
+            owes: { let list = await self.sync.owed; return list || self.searchOwed },
+            isGone: { self.link.siteFailed },
+            pause: { try? await Task.sleep(for: .seconds($0)) }))
     }
     /// What a request found (ReportingHTTPClient): the first that got no answer puts the offline line up, the first
     /// the site answered takes it down (step 6, F3).
@@ -656,13 +664,16 @@ final class AppModel {
     func refresh(force: Bool) async {
         if TodaysPicture.localDay(Date(), calendar: .current) != today { clockChanged(zone: false) }
         guard !TestSwitch.offline else { return }
-        if probedOffline && !probing { noteNetworkFailure() }   // back in the app: ask the site again (review R-10)
+        if probedOffline && !watch.runs { noteNetworkFailure() }   // back in the app: ask the site again (review R-10)
         let outcome = await sync.refresh(force: force)
         var changed = false
         switch outcome {
         case .updated:
             changed = true
-            if let i = await sync.current { apply(i) }
+            searchOwed = true
+            await ListHandle.rest()
+            // Another refresh can have put the same list in while this one waited.
+            if let i = await sync.current, i != index { apply(i) }
             await refreshSearchIndex()
             // The first visit's index came later (the probe found the site again): the tabs come (F20).
             if launch == .firstVisitNeedsConnection, index != nil { launch = .ready; openPending() }
@@ -672,7 +683,8 @@ final class AppModel {
             // in front of the reader, so nothing ever said it). A 404 or a refused file is not a lost connection.
             if Self.isConnectionFailure(e) { noteNetworkFailure(e) }
         case .rejected, .skipped, .unchanged:
-            break
+            // The connection can go between the list and the words for Search, and the list then says "unchanged" from there on.
+            if searchOwed { await refreshSearchIndex() }
         }
         // With nothing new, a pass that is running finishes rather than starting again on every return to the app.
         planKeeping(restart: changed)
@@ -696,6 +708,7 @@ final class AppModel {
 
     private func apply(_ i: ContentIndex) {
         let old = index
+        if old != nil { ListHandle.holdAll(Set(i.pieces.filter { $0.status.isShown }.map(\.id) + [GalleryView.grid])) }
         index = i
         let router = LinkRouter(index: i)
         places.reconcile(router: router)
@@ -775,10 +788,28 @@ final class AppModel {
         installSearch(source)
     }
 
+    /// The words for Search that belong to the newest list are still to come. Kept beside them, since the app can be quit in between, and the
+    /// site then says of its list alone that nothing is new.
+    private var searchOwed: Bool {
+        get { FileManager.default.fileExists(atPath: Self.searchDebt.path) }
+        set { if newValue { try? Data().write(to: Self.searchDebt) } else { try? FileManager.default.removeItem(at: Self.searchDebt) } }
+    }
+    private static let searchDebt = AppPaths.index.appendingPathComponent("search-owed")
+
     private func refreshSearchIndex() async {
-        guard let index, let r = try? await client.send(HTTPRequest(url: SiteURL.root.appendingPathComponent("search-index.json"))),
-              self.index == index,
-              r.status == 200, let s = try? SearchIndex.decode(r.body) else { return }
+        guard let index else { return }
+        let r: HTTPResponse
+        do {
+            r = try await client.send(HTTPRequest(url: SiteURL.root.appendingPathComponent("search-index.json")))
+        } catch {
+            if Self.isConnectionFailure(error) { noteNetworkFailure(error) } else { searchOwed = false }
+            return
+        }
+        guard self.index == index else { return }
+        searchOwed = false
+        guard r.status == 200, let s = try? SearchIndex.decode(r.body) else { return }
+        await ListHandle.rest()                  // results can stand in a list too
+        guard self.index == index else { return }
         try? r.body.write(to: AppPaths.index.appendingPathComponent("search-index.json"), options: .atomic)
         installSearch(s)
     }

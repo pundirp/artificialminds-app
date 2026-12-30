@@ -13,8 +13,9 @@ private struct ExperimentCardID: Hashable {
 
 private struct ExperimentOrigin {
     let card: ExperimentCardID
-    // Nil after the first reflow. Another cover can open before the list is on screen.
-    let layout: ExperimentsLayout?
+    let layout: ExperimentsLayout
+    /// How far the list was scrolled past the card's top.
+    let past: CGFloat?
 }
 
 /// Experiments: the essay they come from, then each experiment with its number, title, line and sketch.
@@ -27,6 +28,7 @@ struct ExperimentsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var origin: ExperimentOrigin?
+    @State private var list = ListHandle()
 
     var body: some View {
         let groups = model.index.map(ExperimentList.groups) ?? []
@@ -48,13 +50,14 @@ struct ExperimentsView: View {
                                 SmallCapsLabel(text: Words.fromTheEssay).padding(.top, 18).padding(.bottom, 8)
                                 let card = ExperimentCardID(pieceID: essay.id)
                                 Button {
-                                    origin = ExperimentOrigin(card: card, layout: layout)
+                                    origin = ExperimentOrigin(card: card, layout: layout, past: list.past(card.pieceID))
                                     model.go(.reader(pieceID: essay.id, fragment: nil))
                                 } label: {
                                     ExperimentRowCard(piece: essay, number: nil, tile: tile)
                                 }
                                 .buttonStyle(.plain)
                                 .id(card)
+                                .listRow(essay.id)
                                 .accessibilityLabel(Text("\(Words.fromTheEssay): \(essay.title)"))
                             }
                             SmallCapsLabel(text: grp.experiments.count == 5 ? Words.fiveExperiments : Words.Tab.experiments)
@@ -63,13 +66,14 @@ struct ExperimentsView: View {
                                 ForEach(Array(grp.experiments.enumerated()), id: \.element.id) { i, e in
                                     let card = ExperimentCardID(pieceID: e.id)
                                     Button {
-                                        origin = ExperimentOrigin(card: card, layout: layout)
+                                        origin = ExperimentOrigin(card: card, layout: layout, past: list.past(card.pieceID))
                                         model.presentedExperiment = ExperimentTarget(pieceID: e.id)
                                     } label: {
                                         ExperimentRowCard(piece: e, number: i + 1, tile: tile)
                                     }
                                     .buttonStyle(.plain)
                                     .id(card)
+                                    .listRow(e.id)
                                     .accessibilityLabel(Text("\(i + 1). \(e.title)" + (e.subtitle.map { ". \($0)" } ?? "")))   // the line too (S-19)
                                     .accessibilityIdentifier("experiment-" + e.id)
                                 }
@@ -79,14 +83,15 @@ struct ExperimentsView: View {
                     .frame(width: column, alignment: .leading)
                     .padding(.bottom, 24)
                     .frame(maxWidth: .infinity)
+                    .knownTo(list)
                 }
                 .remembersScroll(LastPlace.experimentsOffset)
                 // Height matters even when both iPad orientations use the same capped column.
-                // A normal Close keeps the exact offset. A late resize, including one during
-                // the transition from an experiment into its essay, still knows the card.
+                // A late resize, including one during the transition from an experiment into its essay, still knows the card. In the
+                // layout in which it was tapped the card goes back to where it stood: after a normal Close it stands there, and after
+                // a turn there and back the list has lost its place.
                 .task(id: visible ? layout : nil) {
-                    guard visible, layout.width > 0, layout.height > 0,
-                          let saved = origin, saved.layout != layout else { return }
+                    guard visible, layout.width > 0, layout.height > 0, let saved = origin else { return }
                     await Task.yield()
                     guard !Task.isCancelled, origin?.card == saved.card else { return }
                     let id = saved.card.pieceID
@@ -96,8 +101,8 @@ struct ExperimentsView: View {
                         origin = nil
                         return
                     }
-                    origin = ExperimentOrigin(card: saved.card, layout: nil)
-                    proxy.scrollTo(saved.card, anchor: .top)
+                    if saved.layout == layout, let past = saved.past { list.stand(past, past: id) }
+                    else if saved.layout != layout { proxy.scrollTo(saved.card, anchor: .top) }
                 }
                 .onScrollPhaseChange { _, phase in
                     if phase == .interacting || phase == .animating { origin = nil }

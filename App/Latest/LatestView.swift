@@ -25,6 +25,7 @@ struct LatestView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var origin: LatestOrigin?
+    @State private var list = ListHandle()
     @AppStorage("latestLastVisit") private var lastVisitText = ""
     @State private var sections: [LatestSection] = []
     @State private var needsConnection = false
@@ -56,6 +57,7 @@ struct LatestView: View {
                     .padding(.horizontal, Layout.side)
                     .padding(.bottom, 24)
                     .frame(maxWidth: .infinity)
+                    .knownTo(list)
                 }
                 .remembersScroll(LastPlace.latestOffset)
                 // A cover can hide Latest while the layout changes. Only reposition after reflow:
@@ -184,6 +186,7 @@ struct LatestRow: View {
             if card { cardLabel } else { rowLabel }
         }
         .id(LatestTarget(pieceID: row.piece.id))
+        .listRow(row.piece.id)
         .buttonStyle(.plain)
         .opacity(setBack ? Availability.setBackOpacity : 1)
         .accessibilityHint(setBack ? Text(Words.needsConnection) : Text(""))

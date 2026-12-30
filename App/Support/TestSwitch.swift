@@ -66,6 +66,8 @@ enum TestSwitch {
         guard let i = a.firstIndex(of: "-uiTestingWatchFile"), i + 1 < a.count else { return nil }
         return a[i + 1]
     }()
+    /// `-uiTestingAskAgainAt 12`: the app asks the site for its list once more, 12 s after its start has.
+    static let askAgainAt: Double? = value("-uiTestingAskAgainAt")
     private static func value(_ name: String) -> Double? {
         let a = ProcessInfo.processInfo.arguments
         guard let i = a.firstIndex(of: name), i + 1 < a.count else { return nil }
@@ -102,6 +104,7 @@ enum TestSwitch {
     /// PLAINNAME: the logo in the bars is drawn as nothing but the drawing, to lay the real one at rest beside it (InkPress).
     /// KILLFARDOWN: with `-uiTestingKillWebOnce`, the page's process ends 6 s after the reader has gone more than a screen down the page.
     /// KILLEXPERIMENT: with it, the process of the first experiment's page ends, 6 s after that page has loaded.
+    /// ASKONTHEWAY: the app asks the site for its list a tenth of a second after a tap on the chosen tab, while the list is on its way to its top.
     /// BUSY: the main thread is held most of the time for 6 s from an address's arrival, as on a slow machine.
     static func force(_ name: String) -> Bool { forced.contains(name) }
     private static let forced: Set<String> = list("-uiTestingForce")
@@ -136,6 +139,7 @@ enum TestSwitch {
     static let reopenPause: Double? = nil
     static let lateAddress: URL? = nil
     static let siteAt: UInt16? = nil
+    static let askAgainAt: Double? = nil
     static let watchFile: String? = nil
     static func old(_ fix: String) -> Bool { false }
     static func force(_ name: String) -> Bool { false }
