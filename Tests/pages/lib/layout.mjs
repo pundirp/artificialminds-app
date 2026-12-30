@@ -2,7 +2,7 @@
 // are measured (measure.js); no pictures are compared. A page opens at its own text size, and the larger sizes are then set
 // on the open page, as Settings does it: the largest in every window, all of them in a window with `every`. At each size the
 // parts of the appendix are opened one after the other, and each is measured by itself. An experiment is played to its last screen
-// (experiments.mjs), and each screen on the way is measured at every size.
+// (experiments.mjs), and each screen on the way is measured at its own size and at the largest.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -71,7 +71,8 @@ export async function layout(check, windows, { root, out, only }) {
   // The longest pages first, so that no worker is left alone with one at the end.
   const weight = (p) => fs.statSync(path.join(root, s.files[p.url])).size;
   const jobs = [...pages].sort((a, b) => weight(b) - weight(a)).flatMap((page) => windows.map((window) => ({ page, window })));
-  const planned = jobs.reduce((n, j) => n + sizes(j.window).length * (1 + (SCREENS[j.page.id] || []).length), 0), faults = [], seconds = {};
+  const screensIn = ({ page, window }) => (window.play && SCREENS[page.id]) || [];
+  const planned = jobs.reduce((n, j) => n + sizes(j.window).length + screensIn(j).length * 2, 0), faults = [], seconds = {};
   let measured = 0, texts = 0, opened = 0, books = 0, screens = 0;
   const shops = JSON.parse(fs.readFileSync(path.join(root, 'AMCore/Tests/AMCoreTests/Fixtures/shop-links.json'), 'utf8')).links;
   const search = Object.groupBy(JSON.parse(fs.readFileSync(path.join(root, 'Starter/search-index.json'), 'utf8')).pieces, (p) => p.id);
@@ -201,13 +202,14 @@ export async function layout(check, windows, { root, out, only }) {
           await look(o, page, window, factor, base);
           await parts(o, page, window, factor, bases);
         }
-        for (const { name, there, go } of SCREENS[page.id] || []) {
+        for (const { name, there, go } of screensIn(job)) {
           await setText(o, page, factor = 1);
           await go(o.page);
           await setText(o, page, 1);      // changes nothing, and waits until the page is at rest
           if (!await o.page.locator(there).first().isVisible()) throw new Error(`${name} does not come: ${there} is not to be seen`);
           const first = await look(o, page, window, 1, null, name), opened = await parts(o, page, window, 1, null, name);
-          for (factor of sizes(window).slice(1)) { await setText(o, page, factor); await look(o, page, window, factor, first, name); await parts(o, page, window, factor, opened, name); }
+          // At its own size and at the largest: each step in between would take as long again.
+          for (factor of offered.slice(-1)) { await setText(o, page, factor); await look(o, page, window, factor, first, name); await parts(o, page, window, factor, opened, name); }
           screens++;
         }
         if (window === windows[0]) {

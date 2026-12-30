@@ -1,7 +1,7 @@
 // The way through each of the five experiments, screen by screen: what a reader sees after the first screen stands nowhere on the page
 // until it is played. A step presses the page's own buttons and ends on a screen that `there` names. Reduce Motion is on, as in every measure.
 const wait = (page, ms) => page.waitForTimeout(ms);
-const press = async (page, q, n = 1, ms = 620) => {
+const press = async (page, q, n = 1, ms = 560) => {
   for (let i = 0; i < n; i++) {
     if (!await page.evaluate((q) => { const e = [...document.querySelectorAll(q)].find((x) => x.checkVisibility()); if (e) e.click(); return !!e; }, q)) throw new Error('there is nothing to press at ' + q);
     await wait(page, ms);      // the pages take a second press that comes sooner for a double one
