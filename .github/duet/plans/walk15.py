@@ -154,6 +154,7 @@ def links15b():   # the two links on a phone, with the page at rest before the t
     return a
 def app2(): return [INAPP(2,"ap"),T("ap-s","Start",settle=1.2,shot=True),G("wrong","ap-g",shot=True,list=True),PASS("ap-again"),G("right","ap-new",shot=True),T("ap-n","Next",settle=1.1,shot=True),V("twice","ap-g2",label="Human",settle=1.5,shot=True),T("ap-n2","Next",settle=1.1),T("ap-first",has="Susan Blackmore, 2009",type="button",settle=1.2,shot=True),INAPP(4,"ap4"),V("twice","ap4-start2",label="Start",settle=2,shot=True),V("insafari","back")]
 P["five"]=[{"all":links15b()+app2()}]
+P["six"]=[{"all":voice15()}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

@@ -54,12 +54,18 @@ static id symbol(const char *name) {
         NSMutableString *t = [NSMutableString stringWithFormat:@"%s:", g.methodReturnType];
         for (NSUInteger i = 2; i < g.numberOfArguments; i++) [t appendFormat:@" %s", [g getArgumentTypeAtIndex:i]];
         char k = [g getArgumentTypeAtIndex:2][0];
-        NSInvocation *v = [NSInvocation invocationWithMethodSignature:g]; v.target = iface; v.selector = s;
-        int small = 2010; long long big = 2010; NSNumber *boxed = @2010; __unsafe_unretained id el = element, none = nil; NSError *__autoreleasing err = nil; NSError *__autoreleasing *where = &err;
-        if (k == 'i' || k == 'I') [v setArgument:&small atIndex:2]; else if (k == 'q' || k == 'Q') [v setArgument:&big atIndex:2]; else if (k == '@') [v setArgument:&boxed atIndex:2]; else return [@"unknown " stringByAppendingString:t];
-        [v setArgument:&el atIndex:3]; [v setArgument:&none atIndex:4]; [v setArgument:&where atIndex:5];
-        [v invoke]; BOOL ok = NO; if (g.methodReturnLength == sizeof(BOOL)) [v getReturnValue:&ok];
-        return ok ? [@"done " stringByAppendingString:t] : [NSString stringWithFormat:@"refused %@ (%@)", err.localizedDescription ?: @"", t];
-    } @catch (NSException *e) { return e.name; }
+        // an XCTest that takes an object gets, one after the other, the number and the names an action can have
+        NSArray *tries = k == '@' ? @[@"AXPress", @"XCAXPress", @"2010", @2010] : @[@2010]; NSMutableString *said = [NSMutableString string];
+        for (id one in tries) { @try {
+            NSInvocation *v = [NSInvocation invocationWithMethodSignature:g]; v.target = iface; v.selector = s;
+            int small = 2010; long long big = 2010; __unsafe_unretained id boxed = one, el = element, none = nil; NSError *__autoreleasing err = nil; NSError *__autoreleasing *where = &err;
+            if (k == 'i' || k == 'I') [v setArgument:&small atIndex:2]; else if (k == 'q' || k == 'Q') [v setArgument:&big atIndex:2]; else if (k == '@') [v setArgument:&boxed atIndex:2]; else return [@"unknown " stringByAppendingString:t];
+            [v setArgument:&el atIndex:3]; [v setArgument:&none atIndex:4]; [v setArgument:&where atIndex:5];
+            [v invoke]; BOOL ok = NO; if (g.methodReturnLength == sizeof(BOOL)) [v getReturnValue:&ok];
+            if (ok) return [NSString stringWithFormat:@"done with %@ %@ %@", [one class], one, t];
+            [said appendFormat:@" [%@ refused: %@]", one, err.localizedDescription ?: @""];
+        } @catch (NSException *e) { [said appendFormat:@" [%@: %@]", one, [e.reason substringToIndex:MIN((NSUInteger)160, e.reason.length)]]; } }
+        return [NSString stringWithFormat:@"NOTHING %@%@", t, said];
+    } @catch (NSException *e) { return [NSString stringWithFormat:@"%@ %@", e.name, e.reason ?: @""]; }
 }
 @end

@@ -2,296 +2,177 @@
 "all": [
 {
 "do": "open",
-"name": "l1",
-"path": "can-artificial-minds-feel/c09-stitched-movie.html",
-"has": "The Stitched Movie",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 2
-},
-{
-"do": "tap",
-"name": "x",
-"label": "Show me",
-"settle": 0.9
-},
-{
-"do": "tap",
-"name": "y",
-"label": "Next picture",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "x",
-"label": "Show me",
-"settle": 0.9
-},
-{
-"do": "tap",
-"name": "y",
-"label": "Next picture",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "x",
-"label": "Show me",
-"settle": 0.9
-},
-{
-"do": "tap",
-"name": "y",
-"label": "Go to part 2",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "g",
-"label": "Close all the gaps",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "m",
-"label": "What does this mean?",
-"settle": 1.2
-},
-{
-"do": "drag",
-"name": "l1-down",
-"x1": 0.5,
-"y1": 0.7,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 350,
-"shot": true,
-"settle": 2.5,
-"hold": 0.3
-},
-{
-"do": "tap",
-"name": "l1-tap",
-"has": "Still Point",
-"type": "link",
-"nth": 0,
-"settle": 4,
-"shot": true
-},
-{
-"do": "bar",
-"name": "l1-tabs",
-"any": [
-"TabOverviewButton"
-],
-"wait": 2,
-"settle": 2,
-"shot": true
-},
-{
-"do": "bar",
-"name": "l1-done",
-"any": [
-"Done",
-"TabOverviewDoneButton",
-"checkmark"
-],
-"wait": 2,
-"settle": 1.5
-},
-{
-"do": "open",
-"name": "l2",
-"path": "can-artificial-minds-feel/c09-stitched-movie.html",
-"has": "The Stitched Movie",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 2
-},
-{
-"do": "tap",
-"name": "x",
-"label": "Show me",
-"settle": 0.9
-},
-{
-"do": "tap",
-"name": "y",
-"label": "Next picture",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "x",
-"label": "Show me",
-"settle": 0.9
-},
-{
-"do": "tap",
-"name": "y",
-"label": "Next picture",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "x",
-"label": "Show me",
-"settle": 0.9
-},
-{
-"do": "tap",
-"name": "y",
-"label": "Go to part 2",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "g",
-"label": "Close all the gaps",
-"settle": 1.4
-},
-{
-"do": "tap",
-"name": "m",
-"label": "What does this mean?",
-"settle": 1.2
-},
-{
-"do": "drag",
-"name": "l2-down",
-"x1": 0.5,
-"y1": 0.7,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 350,
-"shot": true,
-"settle": 2.5,
-"hold": 0.3
-},
-{
-"do": "tap",
-"name": "l2-tap",
-"has": "Rensink",
-"type": "link",
-"nth": 0,
-"settle": 4,
-"shot": true
-},
-{
-"do": "bar",
-"name": "l2-tabs",
-"any": [
-"TabOverviewButton"
-],
-"wait": 2,
-"settle": 2,
-"shot": true
-},
-{
-"do": "bar",
-"name": "l2-done",
-"any": [
-"Done",
-"TabOverviewDoneButton",
-"checkmark"
-],
-"wait": 2,
-"settle": 1.5
-},
-{
-"do": "inapp",
-"name": "ap",
+"name": "v2",
 "path": "can-artificial-minds-feel/c03-two-reports.html",
 "has": "Human or Machine?",
-"settle": 1.5,
-"shot": true,
-"list": true
+"settle": 1.2
 },
 {
-"do": "tap",
-"name": "ap-s",
+"do": "vo",
+"name": "vo-start",
 "label": "Start",
 "settle": 1.2,
 "shot": true
 },
 {
-"do": "card",
-"name": "ap-g",
-"want": "wrong",
-"settle": 1.3,
-"shot": true,
-"list": true
+"do": "speak",
+"name": "v2-s1"
 },
 {
-"do": "passage",
-"name": "ap-again",
-"settle": 1.0,
-"shot": true
-},
-{
-"do": "card",
-"name": "ap-new",
-"want": "right",
-"settle": 1.3,
-"shot": true
-},
-{
-"do": "tap",
-"name": "ap-n",
-"label": "Next",
-"settle": 1.1,
-"shot": true
-},
-{
-"do": "twice",
-"name": "ap-g2",
+"do": "vo",
+"name": "v2-g1",
 "label": "Human",
-"settle": 1.5,
-"shot": true
-},
-{
-"do": "tap",
-"name": "ap-n2",
-"label": "Next",
-"settle": 1.1
-},
-{
-"do": "tap",
-"name": "ap-first",
-"has": "Susan Blackmore, 2009",
-"type": "button",
 "settle": 1.2,
 "shot": true
 },
 {
-"do": "inapp",
-"name": "ap4",
-"path": "can-artificial-minds-feel/c09-stitched-movie.html",
-"has": "The Stitched Movie",
-"settle": 1.5,
-"shot": true,
-"list": true
+"do": "speak",
+"name": "v2-s2"
 },
 {
-"do": "twice",
-"name": "ap4-start2",
-"label": "Start",
-"settle": 2,
+"do": "vo",
+"name": "v2-hide",
+"label": "Hide author",
+"settle": 1.2,
 "shot": true
 },
 {
-"do": "insafari",
-"name": "back"
+"do": "speak",
+"name": "v2-s3"
+},
+{
+"do": "vo",
+"name": "v2-show",
+"label": "Show author",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "speak",
+"name": "v2-s4",
+"settle": 0
+},
+{
+"do": "vo",
+"name": "v2-hide2",
+"label": "Hide author",
+"settle": 1.2
+},
+{
+"do": "vo",
+"name": "v2-g1b",
+"label": "Machine",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "vo",
+"name": "v2-n1",
+"label": "Next",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "vo",
+"name": "v2-g2",
+"label": "Machine",
+"settle": 1.2
+},
+{
+"do": "vo",
+"name": "v2-n2",
+"label": "Next",
+"settle": 1.2,
+"shot": false
+},
+{
+"do": "vo",
+"name": "v2-g3",
+"label": "Machine",
+"settle": 1.2
+},
+{
+"do": "vo",
+"name": "v2-n3",
+"label": "Next",
+"settle": 1.2,
+"shot": false
+},
+{
+"do": "vo",
+"name": "v2-g4",
+"label": "Human",
+"settle": 1.2
+},
+{
+"do": "vo",
+"name": "v2-n4",
+"label": "Next",
+"settle": 1.2,
+"shot": false
+},
+{
+"do": "vo",
+"name": "v2-g5",
+"label": "Machine",
+"settle": 1.2
+},
+{
+"do": "vo",
+"name": "v2-n5",
+"label": "Next",
+"settle": 1.2,
+"shot": false
+},
+{
+"do": "vo",
+"name": "v2-g6",
+"label": "Human",
+"settle": 1.2
+},
+{
+"do": "vo",
+"name": "v2-n6",
+"label": "Next",
+"settle": 1.2,
+"shot": false
+},
+{
+"do": "vo",
+"name": "v2-g7",
+"label": "Human",
+"settle": 1.2
+},
+{
+"do": "vo",
+"name": "v2-n7",
+"label": "Next",
+"settle": 1.2,
+"shot": false
+},
+{
+"do": "vo",
+"name": "v2-g8",
+"label": "Machine",
+"settle": 1.2
+},
+{
+"do": "vo",
+"name": "v2-n8",
+"label": "See results",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "read",
+"name": "v2-score",
+"texts": [
+"You got"
+]
+},
+{
+"do": "speak",
+"name": "v2-send"
 }
 ]
 }

@@ -1,7 +1,7 @@
-The two links on a phone, and the cards in a web view like the app's
+VoiceOver's own press, one phone
 app: five pages before they go live
-devices: se max duo
+devices: se
 which: first
 wait: 5
 where: mac
-try: 202713
+try: 202938
