@@ -137,6 +137,7 @@ final class HuntLiveSiteAssetsTests: XCTestCase {
 
         // Three experiments put the names of their pictures together in a script: "c08-" and "01-adult" and ".webp", some with "-small" or "-1500" before
         // the point. Such a picture counts when a page of its folder begins an address with those letters and has the name in the middle, in quotes.
+        // The three strips of The Stitched Movie stand whole in a data-src, which its script reads.
         var scripts = ""
         for (addr, file) in files where MIME.type(for: addr) == "text/html" && SiteURL.relativePath(addr).hasPrefix("can-artificial-minds-feel/c") {
             scripts += String(decoding: try Data(contentsOf: file), as: UTF8.self)
@@ -144,6 +145,7 @@ final class HuntLiveSiteAssetsTests: XCTestCase {
         func quoted(_ s: String, _ after: String = "") -> Bool { ["'", "\""].contains { scripts.contains($0 + s + $0 + after) || (!after.isEmpty && scripts.contains(s + $0 + after)) } }
         func putTogether(_ path: String) -> Bool {
             guard let r = path.range(of: #"^can-artificial-minds-feel/c\d\d-"#, options: .regularExpression), path.hasSuffix(".webp") else { return false }
+            if scripts.contains("data-src=\"" + path.dropFirst("can-artificial-minds-feel/".count) + "\"") { return true }
             let first = String(path[r].suffix(4)), name = String(path[r.upperBound...].dropLast(5))
             let middles = [name] + ["-small", "-1500"].filter(name.hasSuffix).map { String(name.dropLast($0.count)) }
             return quoted(first, "+") && middles.contains { quoted($0) }
