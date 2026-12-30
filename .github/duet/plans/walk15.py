@@ -226,6 +226,19 @@ def two():   # is it the page or my hand that loses the second tap?
     for t in (.62,.75,.9,1.05,1.2,1.4,1.7): n="w-%d"%round(t*100); a+=MS(5)+[SEQ(n,at(A1[5],0),at("#field",t),apart=True,settle=.9),V("keyboard",n+"-kb"),S(n+"-s")]
     return a+[CUT,FILM("film-two2")]+[x for t in (.62,.8,.95,1.1,1.3) for x in MS(2)+[SEQ("w-back%d"%round(t*100),at(A1[2],0),at("Back",t),apart=True),C("w-back%d-c"%round(t*100))]]+[x for t in (.62,.8,.95,1.1,1.3) for x in MS(2)+[SEQ("w-same%d"%round(t*100),at(A1[2],0),at(A1[2],t),apart=True),C("w-same%d-c"%round(t*100))]]+[CUT]
 P["ten"]=[{"all":two()}]
+def taps():   # every cut by a second finger again, each finger an event of its own
+    Q=lambda n,*t,**k: SEQ(n,*t,apart=True,**k); a=[FILM("film-taps")]
+    for t in (.65,.8,.95,1.1): n="e-same%d"%round(t*100); a+=MS(2)+[Q(n,at(A1[2],0),at(A1[2],t)),C(n+"-c")]
+    for t in (.65,.8,.95,1.1): n="e-back%d"%round(t*100); a+=MS(2)+[Q(n,at(A1[2],0),at("Back",t)),C(n+"-c")]
+    for t in (.7,.95): n="e-scroll%d"%round(t*100); a+=MS(1)+[Q(n,at(A1[1],0),dict(at(A1[1],t),dy=-120,secs=.2,ox=-60)),C(n+"-c")]
+    a+=[CUT,FILM("film-taps2")]; GO=[REOPEN(2,"c"),START("s"),G("right")]
+    for w in ("Machine","Next"):
+        for t in (.15,.3,.5,.7): n="e-%s%d"%(w.lower(),round(t*100)); a+=GO+[Q(n,at("Next",0),at(w,t)),C(n+"-c")]
+    GM=[REOPEN(4,"c4"),T("s","Start",settle=2),T("x","Show me",settle=1.2)]
+    for w in ("Back","Next picture"):
+        for t in (.15,.3,.45): n="e-%s%d"%(w[:4].lower(),round(t*100)); a+=GM+[Q(n,at("Next picture",0),at(w,t),settle=2),C(n+"-c")]
+    return a+[CUT]
+P["eleven"]=[{"se":two(),"mini":two(),"max":[],"duo":[]},{"all":taps()}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

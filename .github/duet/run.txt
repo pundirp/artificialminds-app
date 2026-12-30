@@ -1,7 +1,7 @@
-Is it the page or my hand that loses the second tap
+Every cut by a second finger, each finger its own event
 app: five pages before they go live
-devices: se mini
+devices: se max duo mini
 which: second
 wait: 5
 where: mac
-try: 232026
+try: 232829
