@@ -1378,6 +1378,10 @@ struct CutClient: HTTPClient {
     init(inner: any HTTPClient, from: Date, for length: Double) { self.inner = inner; self.from = from; self.length = length }
     func send(_ request: HTTPRequest) async throws -> HTTPResponse {
         let t = Date().timeIntervalSince(from)
+        #if DEBUG
+        await TryKill.count(request.url.lastPathComponent)
+        if TestSwitch.force("FLAP"), Int(max(0, t)) % 8 < 4 { throw NetError.offline }
+        #endif
         if t >= 0 && t < length { throw NetError.offline }
         return try await inner.send(request)
     }

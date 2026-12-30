@@ -4,41 +4,13 @@
  "order": 99,
  "behaviours": [
   {
-   "id": "m23-updateoverbuild65",
-   "says": "Scratch testUpdateOverBuild65",
+   "id": "m23-thelisthangsonceandtwice",
+   "says": "Scratch testTheListHangsOnceAndTwice",
    "tests": [
     {
      "level": "full",
      "kind": "screen",
-     "test": "UITests/Behaviours/TryM23Tests/testUpdateOverBuild65",
-     "places": [
-      "iPhone SE"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "m23-listswithodddates",
-   "says": "Scratch testListsWithOddDates",
-   "tests": [
-    {
-     "level": "full",
-     "kind": "screen",
-     "test": "UITests/Behaviours/TryM23Tests/testListsWithOddDates",
-     "places": [
-      "iPhone SE"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "m23-thesiteanswersbutitslisthangsagain",
-   "says": "Scratch testTheSiteAnswersButItsListHangsAgain",
-   "tests": [
-    {
-     "level": "full",
-     "kind": "screen",
-     "test": "UITests/Behaviours/TryM23Tests/testTheSiteAnswersButItsListHangsAgain",
+     "test": "UITests/Behaviours/TryM23Tests/testTheListHangsOnceAndTwice",
      "places": [
       "iPhone SE",
       "iPad Pro 13-inch"
@@ -47,16 +19,133 @@
    ]
   },
   {
-   "id": "m23-throwsaresmooth",
-   "says": "Scratch",
+   "id": "m23-requeststhatfailandasitethatcomesandgoes",
+   "says": "Scratch testRequestsThatFailAndASiteThatComesAndGoes",
    "tests": [
     {
      "level": "full",
      "kind": "screen",
-     "test": "UITests/Behaviours/TryM23Tests/testThrowsAreSmooth",
+     "test": "UITests/Behaviours/TryM23Tests/testRequestsThatFailAndASiteThatComesAndGoes",
      "places": [
       "iPhone SE",
       "iPad Pro 13-inch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m23-abrokenlistafteronethathung",
+   "says": "Scratch testABrokenListAfterOneThatHung",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM23Tests/testABrokenListAfterOneThatHung",
+     "places": [
+      "iPhone SE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m23-thewatchinthebackground",
+   "says": "Scratch testTheWatchInTheBackground",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM23Tests/testTheWatchInTheBackground",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m23-thewordsforsearchcomelater",
+   "says": "Scratch testTheWordsForSearchComeLater",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM23Tests/testTheWordsForSearchComeLater",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m23-listwhilealistgoestoitstop",
+   "says": "Scratch testListWhileAListGoesToItsTop",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM23Tests/testListWhileAListGoesToItsTop",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m23-aslowfirststartwhilereading",
+   "says": "Scratch testASlowFirstStartWhileReading",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM23Tests/testASlowFirstStartWhileReading",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m23-listwhileacardopensandalistglides",
+   "says": "Scratch testListWhileACardOpensAndAListGlides",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM23Tests/testListWhileACardOpensAndAListGlides",
+     "places": [
+      "iPhone SE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m23-listsbehindothertabsandafterarestart",
+   "says": "Scratch testListsBehindOtherTabsAndAfterARestart",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM23Tests/testListsBehindOtherTabsAndAfterARestart",
+     "places": [
+      "iPhone SE",
+      "iPhone Duo folded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m23-ashorterlistattheend",
+   "says": "Scratch testAShorterListAtTheEnd",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/TryM23Tests/testAShorterListAtTheEnd",
+     "places": [
+      "iPhone SE"
      ]
     }
    ]

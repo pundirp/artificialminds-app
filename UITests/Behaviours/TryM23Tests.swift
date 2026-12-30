@@ -389,4 +389,117 @@ final class TryM23Tests: FingerCase {
             }
         }
     }
+
+    // MARK: The watch over the site (de402a57)
+
+    private var noLine: XCUIElement { app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'No connection'")).firstMatch }
+    private var newest: Bool { app.buttons["latest-11"].firstMatch.exists }
+    /// Every request goes through the app's own counter: a cut long over.
+    private let counted = ["-uiTestingCutAt", "0", "-uiTestingCutFor", "0.01"]
+    /// What stands on Latest every two seconds.
+    private func diary(_ seconds: Int, _ s: MadeUpSite) -> [String] {
+        var out: [String] = []
+        for k in 0..<(seconds / 2) { sleep(2); out.append("\(k * 2 + 2):\(noLine.exists ? "off" : "on")\(newest ? "+" : "")\(s.timesAsked("/app.json"))") }
+        return out
+    }
+
+    func testTheListHangsOnceAndTwice() throws {
+        for times in [1, 2] {
+            let (s, start, own) = try site("b"), n = s.timesAsked("/app.json")
+            s.holdItsList(for: 60)
+            launch(.keeping, start + ["-uiTestingCutAt", "0", "-uiTestingCutFor", "6"], environment: own)
+            goTo("Latest")
+            until("the list hangs \(times) time(s)", within: 60) { s.timesAsked("/app.json") >= n + times }
+            s.holdItsList(for: 0)
+            let began = Date()
+            until("the new list, after \(times)", within: 60) { newest }
+            say("HUNG \(times): the new list \(Int(Date().timeIntervalSince(began))) s after the site was well, \(told())")
+            let after = diary(40, s)
+            say("HUNG \(times), then: \(after)")
+            check(!noLine.exists, "hung \(times): no line, and it stays away")
+            check(!after.contains { $0.contains("off") }, "hung \(times): the line does not come back")
+        }
+    }
+
+    /// Requests fail every two seconds with a site that is well, then the site comes and goes every four seconds.
+    func testRequestsThatFailAndASiteThatComesAndGoes() throws {
+        for flap in [false, true] {
+            let (s, start, own) = try site("a")
+            launch(.keeping, start + counted + (flap ? ["-uiTestingForce", "FLAP"] : []), environment: own); sleep(5)
+            goTo("Latest")
+            say("STORM flap \(flap), before: \(told())")
+            let began = Date()
+            var line = 0, looks = 0
+            while Date().timeIntervalSince(began) < 80 { signal("fail"); usleep(1_900_000); looks += 1; if noLine.exists { line += 1 } }
+            say("STORM flap \(flap), after 80 s of failures, the line on \(line) of \(looks) looks: \(told())")
+            sleep(30)
+            say("STORM flap \(flap), 30 s later: \(told()), line \(noLine.exists)")
+            if !flap { check(!noLine.exists, "the line is gone after the failures") }
+        }
+    }
+
+    /// After a list that hung, the site has a broken list. How often is it asked for, and does the good one come then?
+    func testABrokenListAfterOneThatHung() throws {
+        let (s, start, own) = try site("a")
+        launch(.keeping, start + counted, environment: own); sleep(5)
+        goTo("Latest")
+        s.holdItsList(for: 60); signal("ask")
+        let n = s.timesAsked("/app.json")
+        until("the list hangs", within: 20) { s.timesAsked("/app.json") > n || noLine.exists }
+        s.serve("bad-html"); s.holdItsList(for: 0); sleep(10)
+        say("BROKEN \(told()); \(diary(150, s))")
+        s.serve("b")
+        until("the good list comes by itself", within: 75) { newest }
+        let last = s.timesAsked("/app.json"); sleep(70)
+        check(s.timesAsked("/app.json") == last, "with the good list the asking ends: \(s.timesAsked("/app.json") - last) more")
+    }
+
+    /// The watch runs, and the app goes to the background for 50 seconds.
+    func testTheWatchInTheBackground() throws {
+        let (s, start, own) = try site("b")
+        s.holdItsList(for: 60)
+        launch(.keeping, start + ["-uiTestingCutAt", "0", "-uiTestingCutFor", "6"], environment: own)
+        goTo("Latest"); sleep(12)
+        XCUIDevice.shared.press(.home)
+        var asked: [Int] = []
+        for _ in 0..<10 { sleep(5); asked.append(s.timesAsked("/app.json")) }
+        s.holdItsList(for: 0)
+        app.activate()
+        let began = Date()
+        until("the new list, back in the app", within: 70) { newest }
+        say("BACKGROUND asked \(asked), the new list \(Int(Date().timeIntervalSince(began))) s after the return, \(told())")
+        sleep(5)
+        check(!noLine.exists, "and the line is gone")
+    }
+
+    // MARK: The words for Search
+
+    private func finds(_ s: MadeUpSite, _ when: String) -> Bool {
+        searchInFull(for: s.says("word")); sleep(1)
+        let one = app.staticTexts["1 result"].firstMatch.exists
+        shot("Search, \(when)"); closeSearch()
+        say("WORDS \(when): \(one)")
+        return one
+    }
+
+    func testTheWordsForSearchComeLater() throws {
+        for quits in [false, true] {
+            let (s, start, own) = try site("a")
+            s.holdItsWords(for: 0)
+            launch(.keeping, start + counted, environment: own); sleep(5)
+            goTo("Latest")
+            s.holdItsWords(for: 60); s.serve("b"); signal("ask")
+            until("the new list", within: 20) { newest }
+            sleep(2)
+            check(!finds(s, "while they hang, quits \(quits)"), "the new words are not there yet")
+            if quits {
+                app.terminate(); s.holdItsWords(for: 0)
+                launch(.keeping, start + counted, environment: own); sleep(6)
+            } else { sleep(8); s.holdItsWords(for: 0); sleep(25) }
+            say("WORDS \(told())")
+            check(finds(s, "later, quits \(quits)"), "the new words have come, quits \(quits)")
+            goTo("Latest"); let n = s.timesAsked("/search-index.json"); sleep(25)
+            check(s.timesAsked("/search-index.json") == n && !noLine.exists, "and nobody asks for them any more")
+        }
+    }
 }

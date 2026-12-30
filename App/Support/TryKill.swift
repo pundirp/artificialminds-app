@@ -1,6 +1,7 @@
 #if DEBUG
 import UIKit
 import WebKit
+import AMCore
 
 /// Scratch, never merge: a tester's signals from outside the app. They end the page processes, or ask the site for its list.
 @MainActor
@@ -13,7 +14,7 @@ enum TryKill {
         guard !on, TestSwitch.uiTesting else { return }
         on = true
         model = m
-        for name in ["am.try.ask", "am.try.ask.300", "am.try.ask.700", "am.try.ask.1100", "am.try.top.ask", "am.try.tell", "am.try.meter.on", "am.try.meter.off"] {
+        for name in ["am.try.ask", "am.try.fail", "am.try.ask.300", "am.try.ask.700", "am.try.ask.1100", "am.try.top.ask", "am.try.tell", "am.try.meter.on", "am.try.meter.off"] {
             CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(), nil, { _, _, name, _, _ in
                 let said = name.map { $0.rawValue as String } ?? ""
                 DispatchQueue.main.async { MainActor.assumeIsolated { TryKill.heard(said) } }
@@ -27,6 +28,7 @@ enum TryKill {
         case "am.try.meter.on": meter = Meter(); return
         case "am.try.meter.off": meter?.stop(); show("METER " + (meter?.words ?? "none")); meter = nil; return
         case "am.try.tell": show(state(model)); return
+        case "am.try.fail": model.noteNetworkFailure(NetError.offline); return
         case "am.try.top.ask":
             // What a tap on the chosen tab does, and the site's list in the middle of the way to the top.
             model.backToTop = BackToTop(tab: model.tab, count: model.backToTop.count + 1)
@@ -36,6 +38,10 @@ enum TryKill {
             Task { try? await Task.sleep(for: .milliseconds(wait)); await model.refresh(force: true); show(state(model)) }
         }
     }
+
+    private static var counts: [String: Int] = [:]
+    /// Every request that the app makes, those that fail too.
+    static func count(_ name: String) { if ["app.json", "search-index.json", "favicon-brain.ico"].contains(name) { counts[name, default: 0] += 1 } }
 
     private static func state(_ model: AppModel) -> String {
         var lists: [String] = []
@@ -47,7 +53,7 @@ enum TryKill {
             v.subviews.forEach(walk)
         }
         window.map(walk)
-        return "TELL pieces \(model.index?.pieces.count ?? -1), pictures \(model.index?.pictures.count ?? -1), online \(model.online), lists: \(lists.joined(separator: "; "))"
+        return "TELL tried \(counts.sorted { $0.key < $1.key }.map { "\($0.key) \($0.value)" }.joined(separator: ", ")), pieces \(model.index?.pieces.count ?? -1), pictures \(model.index?.pictures.count ?? -1), online \(model.online), lists: \(lists.joined(separator: "; "))"
     }
     private static var window: UIWindow? { UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows).first { $0.isKeyWindow } }
     private static let label = UILabel()
