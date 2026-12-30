@@ -23,12 +23,13 @@ int main(void) { @autoreleasepool {
     if ((r ^ y) == raw) { printf("MATCH A: retain of %s%s, class %llx: ", i < n ? "" : "meta ", class_getName(c), y); where(r); printf("\n"); }
     // any other method of that class under any selector cannot be: the selector was compared. But say who is near.
     if (class_respondsToSelector(c, fast)) { uint64_t f = (uint64_t)class_getMethodImplementation(c, fast), land = f ^ y ^ x;
-      printf("MATCH B: %s%s class %llx would land at %llx = ", i < n ? "" : "meta ", class_getName(c), y, land); where(land); printf(" (wanted 1c01b1b0c to 1c01b1b36)\n"); }
+      if (land >= 0x1c01b1a00 && land < 0x1c01b1b48) { printf("MATCH B: %s%s class %llx would land at %llx = ", i < n ? "" : "meta ", class_getName(c), y, land); where(land); printf("\n"); } }
   }
   free(all); printf("MATCH tried %u, sound B %llx\n", tried, goodB);
   extern void objc_msgSend(void); extern void objc_msgLookup(void);
   printf("RANGE objc_msgSend at "); where((uint64_t)&objc_msgSend); printf(" %p\n", (void *)&objc_msgSend);
   for (uint32_t i = 0; i < _dyld_image_count(); i++) { const char *q = strrchr(_dyld_get_image_name(i), '/'); if (q && !strncmp(q, "/libobjc", 8)) printf("RANGE image %s %p\n", q + 1, (void *)_dyld_get_image_header(i)); }
   range_t *t = dlsym(RTLD_DEFAULT, "objc_restartableRanges"); printf("RANGE table %s\n", t ? "found" : "not exported");
-  for (int i = 0; t && t[i].location && i < 40; i++) { printf("RANGE %llx length %u ", t[i].location, t[i].length); where(t[i].location); printf("\n"); }
+  if (t) { printf("RANGE table at %p in ", (void *)t); where((uint64_t)t); printf("\n"); for (int i = 0; i < 48; i++) printf("RAW %d %016llx\n", i, ((uint64_t *)t)[i]); }
+  for (int i = 0; 0 && t && t[i].location && i < 40; i++) { printf("RANGE %llx length %u ", t[i].location, t[i].length); where(t[i].location); printf("\n"); }
 } return 0; }

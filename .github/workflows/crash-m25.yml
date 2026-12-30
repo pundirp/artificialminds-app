@@ -39,7 +39,7 @@ jobs:
         run: |
           exec 2> /dev/null
           {
-            for t in match stress; do xcrun -sdk iphonesimulator clang -arch arm64 -mios-simulator-version-min=26.0 -O1 -fno-objc-arc -framework Foundation Scratch/$t.m -o $t-sim 2> $t.err || { echo "$t does not build"; grep -o "error: .*" $t.err | head -5; }; done
+            for t in match stress; do xcrun -sdk iphonesimulator clang -arch arm64 -mios-simulator-version-min=26.0 -O1 -fno-objc-arc -framework Foundation Scratch/$t.m -o $t-sim 2> $t.err || { echo "$t does not build"; grep -A3 -i -E "error|undefined" $t.err | sed "s,^.*Scratch/,," | head -20; }; done
             xcrun -sdk macosx clang -arch arm64 -O1 -fno-objc-arc -framework Foundation Scratch/stress.m -o stress-mac || echo "stress for the Mac does not build"
             IFS="|" read -r system type version name <<< "$(python3 Tests/gate/kinds.py se)"
             echo "DUMP iOS $version"
