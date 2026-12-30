@@ -1,5 +1,5 @@
 """bounce15.py: the two movements in this Mac's own web engine, in four sizes: how often each one starts, how long, how evenly, and what is left when it is cut short."""
-import sys,time,json
+import sys,time,json,subprocess
 sys.path.insert(0,".github/duet")
 from mac14 import E,say
 WATCH="""var W=window.__w={b:0,f:0,t:0,log:[]};new MutationObserver(function(l){l.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.nodeType!=1)return;var c=String(n.className);
@@ -21,7 +21,24 @@ def to(k):   # The Mirror Search with k answers
 def st(): return J(STATE)
 def short(s): return f"{s['where'] or '-'} | {s['q']!r} | ticks {s['ticks']} done {s['done']} now {s['now']} on {s['on']} | left {s['left']} styles {s['styles']} | bounces {s['b']} flights {s['t']}"
 SIZES=[("se",375,667),("max",440,956),("mini",744,1133),("ipad",1024,1366),("side",956,440)]
-for name,W,H in SIZES:
+ME=sys.argv[1] if len(sys.argv)>1 else ""      # no word: the measured walk, one size after another; then one process for each size cuts short
+def cuts():
+        for what in ("Back","back","scroll","resize","key","Can’t find it"):
+            out=[]
+            for d in (500,640,780,900,1040):
+                to(2); J(PRESS,A[2],d,what); time.sleep(1.9); s=st(); m=J("return window.__mid"); out.append(f"{d}ms mid {m} -> {s['where']}/{s['q'][:14]!r} ticks {s['ticks']} now {s['now']} on {s['on']} left {s['left']} styles {len(s['styles'])}")
+            say("  cut by",what); [say("     ",o) for o in out]
+        # presses one after another as fast as a hand can
+        for gap in (120,200,330,520,700):
+            to(0); 
+            for a in A[:4]: J(PRESS,a,9999999,"none"); time.sleep(gap/1000)
+            time.sleep(1.6); say("  four answers, one each",gap,"ms:",short(st()))
+if ME:
+    name,W,H=next(x for x in SIZES if x[0]==ME); w.do("POST","/window/rect",{"x":0,"y":0,"width":W,"height":H}); time.sleep(.4); say("CUT SHORT",name,W,H)
+    try: cuts()
+    except Exception as e: say("  STOPPED",type(e).__name__,str(e)[:200])
+    w.p.kill(); sys.exit(0)
+for name,W,H in SIZES[:4]:
     w.do("POST","/window/rect",{"x":0,"y":0,"width":W,"height":H}); time.sleep(.4); say("WINDOW",name,W,H)
     try:
         to(0); w.shot(name+"-s1")
@@ -34,21 +51,10 @@ for name,W,H in SIZES:
         to(4); n=st(); J("document.querySelectorAll('#list .done button')[1].click()"); time.sleep(1); say("  an earlier step by the list",short(st()))
         J(PRESS,A[0],9999999,"none"); time.sleep(1.3); say("  changed there, and on",short(st()))
         J(PRESS,"Back",9999999,"none"); time.sleep(1); say("  Back",short(st())); J("history.back()"); time.sleep(1); say("  the browser's Back",short(st())); J("history.forward()"); time.sleep(1); say("  forward",short(st()))
-        # cut short, at many moments. The flight begins about 480 ms after the press
-        for what in ("Back","back","scroll","resize","key","Can’t find it"):
-            out=[]
-            for d in (500,560,640,720,800,860,940,1020,1060):
-                to(2); J(PRESS,A[2],d,what); time.sleep(2.4); s=st(); m=J("return window.__mid"); out.append(f"{d}ms mid {m} -> {s['where']}/{s['q'][:14]!r} ticks {s['ticks']} now {s['now']} on {s['on']} left {s['left']} styles {len(s['styles'])}")
-            say("  cut by",what); [say("     ",o) for o in out]
-        # presses one after another as fast as a hand can
-        for gap in (120,200,330,520,700):
-            to(0); 
-            for a in A[:4]: J(PRESS,a,9999999,"none"); time.sleep(gap/1000)
-            time.sleep(1.6); say("  four answers, one each",gap,"ms:",short(st()))
     except Exception as e: say("  STOPPED",type(e).__name__,str(e)[:200])
 CARD="""var r=[],w=document.getElementById('where');return w.textContent+' | bounces '+__w.b+' | left '+document.querySelectorAll('.am-count,.am-count canvas').length"""
 def press(t,wait=1.2): r=J(PRESS,t,9999999,"none"); time.sleep(wait); return r
-for name,W,H in SIZES[:3]:
+for name,W,H in SIZES[:3:2]:
     w.do("POST","/window/rect",{"x":0,"y":0,"width":W,"height":H}); time.sleep(.4); say("WINDOW",name,W,H)
     try:
         w.go(2); J(WATCH); press("Start"); say("  Start:",J(CARD))
@@ -68,4 +74,7 @@ for name,W,H in SIZES[:3]:
             w.go(4); J(WATCH); press("Start",2); press("Show me"); J(PRESS,"Next picture",d,"Back"); time.sleep(2); say(f"  Next picture, Back after {d} ms: mid {J('return window.__mid')}",J(CARD))
             w.go(4); J(WATCH); press("Start",2); press("Show me"); J(PRESS,"Next picture",d,"Give me a hint"); time.sleep(2); say(f"  Next picture, a hint after {d} ms: mid {J('return window.__mid')}",J(CARD))
     except Exception as e: say("  STOPPED",type(e).__name__,str(e)[:200])
-w.p.kill(); say("END")
+w.p.kill()
+q=[subprocess.Popen([sys.executable,"-u",__file__,x[0]],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True) for x in SIZES]
+for x in q: say(x.communicate()[0])
+say("END")
