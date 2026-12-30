@@ -7,7 +7,7 @@ final class M27Look: FingerCase {
     override func setUp() { super.setUp(); continueAfterFailure = true }
     private func write(_ name: String, _ image: UIImage) {
         guard let dir = env["M27_OUT"], let data = image.pngData() else { return }
-        try? data.write(to: URL(fileURLWithPath: "\(dir)/\(name).png"))
+        try? data.write(to: URL(fileURLWithPath: "\(dir)/\(name.filter { $0.isLetter || $0.isNumber || $0 == "-" }).png"))
     }
     private func shot(_ what: String, wait: UInt32 = 500_000) {
         usleep(wait); n += 1
@@ -23,9 +23,10 @@ final class M27Look: FingerCase {
     private func start(_ id: String, _ name: String, large: Bool = false) {
         name5 = name; n = 0
         launch(textSize: large ? "AccessibilityXXXL" : nil, environment: ["AM_PROBE": Self.probe])
-        if env["M27_OPEN"] == "1", let pose = NSClassFromString("AMLookPose") as? NSObject.Type { _ = pose.perform(NSSelectorFromString("pose:"), with: NSNumber(value: 180)); knownWindow = nil; print("M27 window \(window)") }
         if env["M27_TURN"] == "1" { turn(.landscapeLeft) }
-        openExperiment(id); shot("first", wait: 900_000)
+        openExperiment(id)
+        if env["M27_OPEN"] == "1", let pose = NSClassFromString("AMLookPose") as? NSObject.Type { _ = pose.perform(NSSelectorFromString("pose:"), with: NSNumber(value: 180)); knownWindow = nil; print("M27 window \(window)") }
+        shot("first", wait: 900_000)
     }
     private func ends(_ most: Int = 4) {
         shot("last")
