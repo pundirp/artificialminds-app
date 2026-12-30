@@ -66,7 +66,7 @@ enum TestSwitch {
         guard let i = a.firstIndex(of: "-uiTestingWatchFile"), i + 1 < a.count else { return nil }
         return a[i + 1]
     }()
-    /// `-uiTestingAskAgainAt 12`: the app asks the site for its list once more, 12 s after its start has.
+    /// `-uiTestingAskAgainAt 12`: the app asks the site for its list every 12 s from its start on. Once was not enough: on a slow Mac it was over before the test was there.
     static let askAgainAt: Double? = value("-uiTestingAskAgainAt")
     private static func value(_ name: String) -> Double? {
         let a = ProcessInfo.processInfo.arguments

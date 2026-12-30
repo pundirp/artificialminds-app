@@ -1,9 +1,13 @@
 { "product": "app", "area": "Keyboard", "order": 18,
   "behaviours": [
     { "id": "escape-closes",
-      "says": "Escape closes every screen, one at a time: a panel first, then an open part of an appendix, then the essay. The arrow keys change the picture.",
+      "says": "Escape closes every screen, one at a time, and a panel over it first. The arrow keys change the picture.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/KeyboardTests/testEscapeClosesEveryScreen", "places": ["iPad Pro 13-inch"]} ] },
+    { "id": "escape-over-an-essay",
+      "says": "Over an essay Escape closes a panel first, then an open part of the appendix, then the essay, also after a tap on the page.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/KeyboardTests/testEscapeOverAnEssayClosesOneThingAtATime", "places": ["iPad Pro 13-inch"]} ] },
     { "id": "no-keyboard-without-a-field",
       "says": "No keyboard stands on a screen that has no field.",
       "tests": [

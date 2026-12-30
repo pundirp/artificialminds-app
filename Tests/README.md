@@ -99,6 +99,7 @@ and two pictures: the folder `stalls-...` in the job's files. An app frozen in i
 for an animation that it never sees end, now and then as the keyboard comes or goes: after 15 seconds and a line in the summary the test
 goes on, if nothing moves on the screen but a text field's cursor. From then on it waits by the picture, and
 an endless motion over or in a web page goes by unseen until the test's end (`UITests/Finger/ToolWaits.swift`).
+When the app crashes on a simulator of the job, the summary has the kind of the crash, its codes and the functions of the thread that crashed (`Tests/gate/crashes.py`).
 
 ## Into main
 

@@ -251,7 +251,8 @@ final class ReadingTests: FingerCase {
         until("the first part stands open under its row") { pageHas(inFirst) }
         let opened = settledLook(title), given = film.map { look(title, in: $0) }.map { min($0.differs(from: closed), $0.differs(from: opened)) }
         say("the row's title in a short tap, as unlike the closed and the open one: \(given.map { String(format: "%.3f", $0) })")
-        XCTAssertGreaterThan(given.max() ?? 0, 0.02, "the row gives under a short tap")
+        // Without the press the frame that comes round the open part made it 0.043 once.
+        XCTAssertGreaterThan(given.max() ?? 0, 0.06, "the row gives under a short tap")
         XCTAssertEqual(atRest(first).minY, stood.minY, accuracy: 3, "the row stays where the finger met it")
         XCTAssertGreaterThan(next.frame.minY - first.frame.minY, 2000, "the part stands between the rows")
 
