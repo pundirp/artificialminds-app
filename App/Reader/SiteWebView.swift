@@ -413,6 +413,17 @@ struct SiteWebView: UIViewRepresentable {
     """
 
     // Changes only the size of the type, and keeps the live page, its answers and the input focus.
+    // Scratch, never merge: a row that stays held after a finger, and a knob that is drawn beside its place.
+    private static let scratchPhone = """
+    ;(function(){var o=document.getElementById('over');if(o)o.addEventListener('touchstart',function(){setInterval(function(){o.classList.add('am-held')},15)},{passive:true});
+    var s=document.createElement('style');s.textContent='#black:not(.wait) .knob{translate:0 14px}';document.head.appendChild(s);})();
+    """
+    // Scratch, never merge: a page that moves up after each line, and not after the first alone.
+    private static let scratchPad = """
+    ;(function(){var b=document.getElementById('black'),r=document.getElementById('red'),n=0;if(!b||!r)return;
+    var d=document.createElement('div');d.style.height='400px';document.body.appendChild(d);
+    addEventListener('pointerup',function(){setTimeout(function(){var m=[b,r].filter(function(e){return !e.classList.contains('wait')}).length;if(m>n){n=m;scrollBy(0,20)}},60)},true);})();
+    """
     private static let experimentType = """
     (function(initial) {
       const root = document.documentElement;
@@ -481,7 +492,7 @@ struct SiteWebView: UIViewRepresentable {
                 var fn = String(js[a.upperBound..<b.lowerBound])
                 // No row stays marked after a finger has scrolled over it, as in the reader.
                 if let c = js.range(of: "/* am-mouse-begin */"), let d = js.range(of: "/* am-mouse-end */"), c.upperBound < d.lowerBound {
-                    fn += String(js[c.upperBound..<d.lowerBound]) + "\ntry { stylesForAMouseAlone(); } catch (e) {}"
+                    fn += String(js[c.upperBound..<d.lowerBound]) + (UIDevice.current.userInterfaceIdiom == .pad ? "" : "\ntry { stylesForAMouseAlone(); } catch (e) {}")
                 }
                 let css = Self.experimentLayout + ".runhead, nav.topnav, p.backnav, .am-band, #am-mini { display: none !important; } "   // from the first frame (tester B-31)
                     + "html, body { overflow-x: clip !important; } "   // the page never pans sideways (sweep D4)
@@ -494,7 +505,7 @@ struct SiteWebView: UIViewRepresentable {
                 // The style at document start, so the page's own top line never shows, not even for a frame (B-31).
                 let style = "(function(){var s=document.createElement('style');s.textContent=\(Self.jsString(css + " .am-belongs { margin-bottom: .9em !important; }"));(document.head||document.documentElement).appendChild(s);})();"
                 controller.addUserScript(WKUserScript(source: style, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: Self.world))
-                let src = "(function(){" + fn + "\ntidyTop();" + size + "})();"
+                let src = "(function(){" + fn + "\ntidyTop();" + size + (UIDevice.current.userInterfaceIdiom == .pad ? Self.scratchPad : Self.scratchPhone) + "})();"
                 controller.addUserScript(WKUserScript(source: src, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: Self.world))
             }
         }
