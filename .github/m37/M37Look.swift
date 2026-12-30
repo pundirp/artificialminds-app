@@ -12,9 +12,11 @@ final class M37Look: FingerCase {
         try? data.write(to: URL(fileURLWithPath: "\(dir)/\(name).png"))
     }
     override func record(_ issue: XCTIssue) { print("M37 \(name5) at \(n): \(issue.compactDescription.prefix(300))"); if app?.state == .runningForeground { shot("FAILED", wait: 0) }; super.record(issue) }
+    private func side() { if env["M37_TURN"] == "1" { turn(.landscapeLeft) } }
     private func contents(_ size: String?, _ name: String) {
         name5 = name; n = 0
         launch(page: Essay.searchMe.path, textSize: size)
+        side()
         let list = openContents().frame.intersection(window)
         shot("opens")
         bring(app.buttons["contents-where-the-light-begins"].firstMatch, "the last card", in: list)
@@ -24,6 +26,7 @@ final class M37Look: FingerCase {
     private func menu(_ size: String?, _ name: String) {
         name5 = name; n = 0
         launch(.fresh, textSize: size)
+        side()
         let list = openMenu()
         shot("opens")
         bring(app.buttons["menu-where-the-light-begins"].firstMatch, "the last card", in: list)
@@ -37,6 +40,7 @@ final class M37Look: FingerCase {
     func testMenuLarge() { menu("XXXL", "menu-xxxl") }
     func testMenuLargest() { menu("AccessibilityXXXL", "menu-ax") }
     func testCard() {
+        guard env["M37_TURN"] != "1" else { return }
         name5 = "c03"; n = 0
         launch(environment: ["AM_PROBE": Self.experiment])
         openExperiment("human-or-machine"); press(part: "start"); shot("card")

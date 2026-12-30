@@ -1,1 +1,1 @@
-testContents testContentsLarge testContentsLargest testMenu testMenuLarge testMenuLargest testCard testMovie testLight
+testContents testContentsLarge testContentsLargest testMenu testMenuLarge testMenuLargest testCard

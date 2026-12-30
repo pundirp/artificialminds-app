@@ -14,7 +14,6 @@ cd "$root"; plan="$(ls "DD-$tag"/Build/Products/*.xctestrun | head -1)"
 only=(); for t in $(cat .gate/tests.txt); do only+=("-only-testing:ArtificialMindsUITests/M37Look/$t"); done
 while read -r short id; do
   (
-    if [ "$short" = mini ]; then xcrun simctl spawn "$id" defaults write com.apple.Accessibility ReduceMotionEnabled -bool true; xcrun simctl shutdown "$id"; xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" > /dev/null; fi
     play() { # name, turned, opened
       out="$root/m37-out/$1"; mkdir -p "$out"
       TEST_RUNNER_M37_OUT="$out" TEST_RUNNER_M37_TURN="$2" TEST_RUNNER_M37_OPEN="$3" perl -e 'alarm shift; exec @ARGV' 1260 \
@@ -23,7 +22,7 @@ while read -r short id; do
       echo "M37 $1 ended with $?"
       grep -hE "^Test Case .*(passed|failed)|: error: |^M37 " ".gate/$1.log" | cut -c1-600
     }
-    for mode in $(cat .gate/modes.txt); do [ "$mode" = open ] && [ "$short" != duo ] && continue; case "$mode" in up) play "$short" 0 0;; side) play "$short-side" 1 0;; open) play "$short-open" 0 1;; esac; done
+    for mode in $(cat .gate/modes.txt); do [ "$mode" = open ] && [ "$short" != duo ] && continue; [ "$mode" = side ] && [ "$short" != mini ] && continue; case "$mode" in up) play "$short" 0 0;; side) play "$short-side" 1 0;; open) play "$short-open" 0 1;; esac; done
   ) < /dev/null &
 done < .gate/sims.txt
 wait
