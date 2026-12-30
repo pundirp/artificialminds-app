@@ -1,27 +1,26 @@
 {
-"all": [
+"se": [
 {
-"do": "open",
-"name": "e0",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
-"has": "Try to find the one doing",
-"settle": 1.5,
-"shot": true
+"do": "host",
+"name": "textsize-accessibility-extra-extra-extra-large",
+"ask": "textsize accessibility-extra-extra-extra-large",
+"settle": 2
 },
 {
-"do": "tap",
-"name": "e1",
-"has": "Try to find the one doing",
-"type": "link",
-"wait": 8,
-"settle": 2.2,
-"shot": true
+"do": "open",
+"name": "x1-first",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.5,
+"shot": true,
+"list": true
 },
 {
 "do": "tap",
 "name": "s",
 "label": "Start",
-"settle": 1.0
+"settle": 1,
+"shot": true
 },
 {
 "do": "tap",
@@ -37,658 +36,2358 @@
 },
 {
 "do": "tap",
-"name": "e1-back",
-"label": "Back",
-"settle": 1,
-"shot": true
-},
-{
-"do": "tap",
-"name": "e1-back2",
-"label": "Back",
-"settle": 1
-},
-{
-"do": "tap",
-"name": "e1-back3",
-"label": "Back",
-"settle": 1,
-"shot": true
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "e1-again1",
-"label": "Found it",
-"settle": 1,
-"shot": true
-},
-{
-"do": "tap",
-"name": "x",
-"label": "Found it",
-"settle": 1
-},
-{
-"do": "bar",
-"name": "e1-sback",
-"any": [
-"BackButton"
-],
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "edge",
-"name": "e1-edge",
-"y": 0.5,
-"settle": 1.6,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "y",
-"label": "Found it",
-"settle": 1
-},
-{
-"do": "tap",
-"name": "y2",
-"label": "Can’t find it",
-"settle": 1
-},
-{
-"do": "tap",
-"name": "y3",
+"name": "s3",
 "label": "I’m not sure",
-"settle": 1
+"settle": 0.9
+},
+{
+"do": "shot",
+"name": "x1-s4",
+"settle": 0.3,
+"shot": true
 },
 {
 "do": "tap",
-"name": "y4",
+"name": "s4",
 "label": "Behind my eyes",
-"settle": 1
+"settle": 0.9
 },
 {
 "do": "tap",
-"name": "y5",
+"name": "s5",
 "label": "Can’t find it",
-"settle": 1
+"settle": 0.9
 },
 {
 "do": "tap",
-"name": "y6",
+"name": "s6",
 "label": "A thought",
-"settle": 1
+"settle": 0.9
+},
+{
+"do": "shot",
+"name": "x1-s7",
+"settle": 0.3,
+"shot": true
 },
 {
 "do": "tap",
-"name": "e1-keep",
+"name": "k",
 "label": "Keep it to myself",
 "settle": 1.2,
 "shot": true
 },
 {
-"do": "edge",
-"name": "e1-end-edge",
-"y": 0.5,
-"settle": 1.6,
+"do": "drag",
+"name": "x1e-d1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
 "shot": true,
-"list": true
-},
-{
-"do": "bar",
-"name": "e1-fwd",
-"any": [
-"ForwardButton",
-"Forward"
-],
-"wait": 1,
-"settle": 1.5,
-"shot": true
-},
-{
-"do": "edge",
-"name": "e1-fwd2",
-"right": true,
-"y": 0.5,
-"settle": 1.6,
-"shot": true
-},
-{
-"do": "url",
-"name": "w1",
-"settle": 0
-},
-{
-"do": "tap",
-"name": "e1-leave0",
-"label": "Take the experiment again",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "q",
-"label": "Found it",
 "settle": 0.9
 },
 {
-"do": "tap",
-"name": "e1-leave",
-"label": "Leave the experiment",
-"settle": 2.5,
-"shot": true
-},
-{
-"do": "url",
-"name": "w1b",
-"settle": 0
-},
-{
-"do": "bar",
-"name": "e1-return",
-"any": [
-"BackButton"
-],
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "shot",
-"name": "e1-return-l",
-"settle": 0.3,
+"do": "drag",
+"name": "x1e-d2",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
 "shot": true,
-"list": true
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "x1e-d3",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
 },
 {
 "do": "open",
-"name": "e2-0",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
-"has": "Try to find the one doing",
+"name": "x2-first",
+"path": "can-artificial-minds-feel/c03-two-reports.html",
+"has": "Human or Machine?",
 "settle": 1.5,
-"shot": true
-},
-{
-"do": "tap",
-"name": "e2",
-"has": "Guess who wrote each one",
-"type": "link",
-"wait": 8,
-"settle": 2.2,
-"shot": true
+"shot": true,
+"list": true
 },
 {
 "do": "tap",
 "name": "s",
 "label": "Start",
-"settle": 1.0
+"settle": 1.2,
+"shot": true
 },
 {
 "do": "card",
-"name": "c",
-"want": "right",
-"settle": 1.4
+"name": "g",
+"want": "wrong",
+"settle": 1.4,
+"shot": true
 },
 {
 "do": "tap",
 "name": "n",
 "label": "Next",
-"settle": 1.2
+"settle": 1.1
 },
 {
 "do": "card",
-"name": "c",
-"want": "wrong",
-"settle": 1.4
-},
-{
-"do": "edge",
-"name": "e2-edge",
-"y": 0.5,
-"settle": 1.6,
-"shot": true,
-"list": true
-},
-{
-"do": "url",
-"name": "w2",
-"settle": 0
-},
-{
-"do": "edge",
-"name": "e2-fwd",
-"right": true,
-"y": 0.5,
-"settle": 1.6,
-"shot": true
-},
-{
-"do": "shot",
-"name": "e2-fwd-l",
-"settle": 0.3,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.0
-},
-{
-"do": "card",
-"name": "c",
+"name": "g",
 "want": "right",
-"settle": 1.4
+"settle": 1.35
 },
 {
 "do": "tap",
-"name": "e2-leave",
-"label": "Leave the experiment",
-"settle": 2.5,
-"shot": true
+"name": "n",
+"label": "Next",
+"settle": 1.1
 },
 {
-"do": "open",
-"name": "e3-0",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
-"has": "Try to find the one doing",
-"settle": 1.5,
-"shot": true
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.35
 },
 {
 "do": "tap",
-"name": "e3",
-"has": "Take the word I out",
-"type": "link",
-"wait": 8,
-"settle": 2.2,
-"shot": true
+"name": "n",
+"label": "Next",
+"settle": 1.1
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.35
 },
 {
 "do": "tap",
-"name": "w1",
-"label": "Lift out “It”",
-"settle": 1
+"name": "n",
+"label": "Next",
+"settle": 1.1
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.35
 },
 {
 "do": "tap",
-"name": "w2",
-"label": "Lift out “The lightning”",
-"settle": 1
+"name": "n",
+"label": "Next",
+"settle": 1.1
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.35
 },
 {
 "do": "tap",
-"name": "w3",
-"label": "Lift out “I”",
-"settle": 1
+"name": "n",
+"label": "Next",
+"settle": 1.1
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.35
 },
 {
 "do": "tap",
-"name": "w4",
-"label": "Lift out “I”",
-"settle": 1.4
+"name": "n",
+"label": "Next",
+"settle": 1.1
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.35
 },
 {
 "do": "tap",
-"name": "m",
-"label": "What does this mean?",
-"settle": 1
-},
-{
-"do": "edge",
-"name": "e3-edge",
-"y": 0.5,
-"settle": 1.6,
-"shot": true,
-"list": true
-},
-{
-"do": "bar",
-"name": "e3-fwd",
-"any": [
-"ForwardButton",
-"Forward"
-],
-"wait": 1,
-"settle": 1.2
-},
-{
-"do": "edge",
-"name": "e3-fwd2",
-"right": true,
-"y": 0.5,
-"settle": 1.6,
-"shot": true
-},
-{
-"do": "edge",
-"name": "e3-edge2",
-"y": 0.5,
-"settle": 1.6,
-"shot": true,
-"list": true
-},
-{
-"do": "edge",
-"name": "e3-edge3",
-"y": 0.5,
-"settle": 1.6,
-"shot": true,
-"list": true
-},
-{
-"do": "url",
-"name": "w3",
-"settle": 0
-},
-{
-"do": "edge",
-"name": "e3-fwd3",
-"right": true,
-"y": 0.5,
-"settle": 1.6,
-"shot": true
-},
-{
-"do": "shot",
-"name": "e3-l",
-"settle": 0.3,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "e3-leave",
-"label": "Leave the experiment",
-"settle": 2.5,
-"shot": true
-},
-{
-"do": "open",
-"name": "e4-0",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
-"has": "Try to find the one doing",
-"settle": 1.5,
-"shot": true
-},
-{
-"do": "tap",
-"name": "e4",
-"has": "Check whether experience really",
-"type": "link",
-"wait": 8,
-"settle": 2.2,
-"shot": true
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 2
-},
-{
-"do": "tap",
-"name": "sh",
-"label": "Show me",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "n1",
-"label": "Next picture",
-"settle": 1.8
-},
-{
-"do": "tap",
-"name": "e4-back",
-"label": "Back",
-"settle": 1.8,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "sh",
-"label": "Show me",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "n1",
-"label": "Next picture",
-"settle": 1.8
-},
-{
-"do": "edge",
-"name": "e4-edge",
-"y": 0.5,
-"settle": 1.6,
-"shot": true,
-"list": true
-},
-{
-"do": "url",
-"name": "w4",
-"settle": 0
-},
-{
-"do": "edge",
-"name": "e4-fwd",
-"right": true,
-"y": 0.5,
-"settle": 1.6,
-"shot": true
-},
-{
-"do": "shot",
-"name": "e4-l",
-"settle": 0.3,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 2
-},
-{
-"do": "tap",
-"name": "e4-back0",
-"label": "Back",
+"name": "x2-end",
+"label": "See results",
 "settle": 1.2,
 "shot": true
 },
 {
 "do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 2
-},
-{
-"do": "tap",
-"name": "e4-leave",
-"label": "Leave the experiment",
-"settle": 2.5,
+"name": "x2-row",
+"has": "Hume, 1739",
+"type": "button",
+"settle": 1,
 "shot": true
 },
 {
+"do": "drag",
+"name": "x2e-d1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "x2e-d2",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "x2e-d3",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
 "do": "open",
-"name": "e5-0",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#s4-5",
-"has": "Draw the line where",
+"name": "x3-first",
+"path": "can-artificial-minds-feel/c05-grammar-trap.html",
+"has": "The Grammar Trap",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "x3-w1",
+"label": "Lift out “It”",
+"settle": 1.1,
+"shot": true
+},
+{
+"do": "tap",
+"name": "w2",
+"label": "Lift out “The lightning”",
+"settle": 1.1
+},
+{
+"do": "tap",
+"name": "w3",
+"label": "Lift out “I”",
+"settle": 1.1
+},
+{
+"do": "tap",
+"name": "x3-w4",
+"label": "Lift out “I”",
 "settle": 1.5,
 "shot": true
 },
 {
 "do": "tap",
-"name": "e5",
-"has": "Draw the line where feeling ends",
-"type": "link",
-"wait": 8,
+"name": "x3-mean",
+"label": "What does this mean?",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "drag",
+"name": "x3e-d1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "x3e-d2",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "x3e-d3",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "open",
+"name": "x4-first",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "x4-start",
+"label": "Start",
 "settle": 2.2,
 "shot": true
 },
 {
-"do": "url",
-"name": "w5",
-"settle": 0
+"do": "tap",
+"name": "x4-hint",
+"label": "Give me a hint",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "tap",
+"name": "x4-show",
+"label": "Show me",
+"settle": 2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next picture",
+"settle": 1.8
+},
+{
+"do": "tap",
+"name": "sh",
+"label": "Show me",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next picture",
+"settle": 1.8
+},
+{
+"do": "tap",
+"name": "sh",
+"label": "Show me",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "x4-strips",
+"label": "Next: Close the gaps",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "x4-shut",
+"label": "Close all the gaps",
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "x4-mean",
+"label": "What does this mean?",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "drag",
+"name": "x4e-d1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "x4e-d2",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "x4e-d3",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "open",
+"name": "x5-first",
+"path": "can-artificial-minds-feel/c08-where-light-begins.html",
+"has": "Where the Light Begins",
+"settle": 1.5,
+"shot": true,
+"list": true
 },
 {
 "do": "line",
-"name": "e5-d0",
+"name": "x5-b",
 "which": "black",
-"to": 3,
+"to": 4,
 "settle": 0,
 "after": 0.45,
-"ox": -14,
-"dx": 250,
-"secs": 0.25,
 "shot": true
 },
 {
 "do": "line",
-"name": "e5-d1",
-"which": "black",
-"to": 8,
+"name": "x5-r",
+"which": "red",
+"to": 7,
 "settle": 0,
 "after": 0.45,
-"ox": -15,
-"dx": 300,
-"secs": 0.12,
-"shot": false
-},
-{
-"do": "line",
-"name": "e5-d2",
-"which": "black",
-"to": 2,
-"settle": 0,
-"after": 0.45,
-"ox": -14,
-"dx": 280,
-"secs": 0.5,
-"shot": false
-},
-{
-"do": "line",
-"name": "e5-d3",
-"which": "black",
-"to": 9,
-"settle": 0,
-"after": 0.45,
-"ox": -12,
-"dx": 200,
-"secs": 0.08,
-"shot": false
-},
-{
-"do": "line",
-"name": "e5-d4",
-"which": "black",
-"to": 5,
-"settle": 0,
-"after": 0.45,
-"ox": -15,
-"dx": 320,
-"secs": 0.9,
-"shot": false
-},
-{
-"do": "line",
-"name": "e5-d5",
-"which": "black",
-"to": 1,
-"settle": 0,
-"after": 0.45,
-"ox": -15,
-"dx": 300,
-"secs": 0.2,
 "shot": true
 },
 {
-"do": "url",
-"name": "w5b",
+"do": "tap",
+"name": "x5-mean",
+"label": "What does this mean?",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "drag",
+"name": "x5e-d1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "x5e-d2",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "x5e-d3",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "x5e-d4",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "host",
+"name": "textsize-large",
+"ask": "textsize large"
+}
+],
+"max": [
+{
+"do": "open",
+"name": "z-first",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "bar",
+"name": "z-menu",
+"any": [
+"MoreMenuButton"
+],
+"settle": 1.5,
+"shot": true
+},
+{
+"do": "chrome",
+"name": "z-bars",
 "settle": 0
+},
+{
+"do": "bar",
+"name": "z-more",
+"any": [
+"Show More",
+"More",
+"ellipsis",
+"PageMenuMoreButton"
+],
+"wait": 1,
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "chrome",
+"name": "z-bars2",
+"settle": 0
+},
+{
+"do": "bar",
+"name": "z-in0",
+"any": [
+"Zoom In",
+"Increase Text Size",
+"ZoomInButton",
+"textformat.size.larger",
+"Larger Text",
+"plus.magnifyingglass"
+],
+"wait": 1.5,
+"settle": 1
+},
+{
+"do": "bar",
+"name": "z-in1",
+"any": [
+"Zoom In",
+"Increase Text Size",
+"ZoomInButton",
+"textformat.size.larger",
+"Larger Text",
+"plus.magnifyingglass"
+],
+"wait": 1.5,
+"settle": 1
+},
+{
+"do": "bar",
+"name": "z-in2",
+"any": [
+"Zoom In",
+"Increase Text Size",
+"ZoomInButton",
+"textformat.size.larger",
+"Larger Text",
+"plus.magnifyingglass"
+],
+"wait": 1.5,
+"settle": 1
+},
+{
+"do": "bar",
+"name": "z-in3",
+"any": [
+"Zoom In",
+"Increase Text Size",
+"ZoomInButton",
+"textformat.size.larger",
+"Larger Text",
+"plus.magnifyingglass"
+],
+"wait": 1.5,
+"settle": 1
 },
 {
 "do": "shot",
-"name": "e5-still",
+"name": "z-after",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "chrome",
+"name": "z-bars3",
+"settle": 0
+},
+{
+"do": "tapxy",
+"name": "z-close",
+"x": 0.5,
+"y": 0.25,
+"settle": 1.2
+},
+{
+"do": "shot",
+"name": "z-page",
 "settle": 0.3,
 "shot": true,
 "list": true
 },
 {
-"do": "edge",
-"name": "e5-edge",
-"y": 0.62,
-"settle": 1.6,
+"do": "open",
+"name": "z1-first",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.5,
 "shot": true,
 "list": true
 },
 {
-"do": "url",
-"name": "w5c",
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1,
+"shot": true
+},
+{
+"do": "tap",
+"name": "s1",
+"label": "Found it",
+"settle": 0.9
+},
+{
+"do": "tap",
+"name": "s2",
+"label": "Can’t find it",
+"settle": 0.9
+},
+{
+"do": "tap",
+"name": "s3",
+"label": "I’m not sure",
+"settle": 0.9
+},
+{
+"do": "shot",
+"name": "z1-s4",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "tap",
+"name": "s4",
+"label": "Behind my eyes",
+"settle": 0.9
+},
+{
+"do": "tap",
+"name": "s5",
+"label": "Can’t find it",
+"settle": 0.9
+},
+{
+"do": "tap",
+"name": "s6",
+"label": "A thought",
+"settle": 0.9
+},
+{
+"do": "shot",
+"name": "z1-s7",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "tap",
+"name": "k",
+"label": "Keep it to myself",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "drag",
+"name": "z1e-d1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "z1e-d2",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "z1e-d3",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "open",
+"name": "z2-first",
+"path": "can-artificial-minds-feel/c03-two-reports.html",
+"has": "Human or Machine?",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "card",
+"name": "g",
+"want": "wrong",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.1
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.35
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.1
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.35
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.1
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.35
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.1
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.35
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.1
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.35
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.1
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.35
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.1
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.35
+},
+{
+"do": "tap",
+"name": "z2-end",
+"label": "See results",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "z2-row",
+"has": "Hume, 1739",
+"type": "button",
+"settle": 1,
+"shot": true
+},
+{
+"do": "drag",
+"name": "z2e-d1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "z2e-d2",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "z2e-d3",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "open",
+"name": "z3-first",
+"path": "can-artificial-minds-feel/c05-grammar-trap.html",
+"has": "The Grammar Trap",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "z3-w1",
+"label": "Lift out “It”",
+"settle": 1.1,
+"shot": true
+},
+{
+"do": "tap",
+"name": "w2",
+"label": "Lift out “The lightning”",
+"settle": 1.1
+},
+{
+"do": "tap",
+"name": "w3",
+"label": "Lift out “I”",
+"settle": 1.1
+},
+{
+"do": "tap",
+"name": "z3-w4",
+"label": "Lift out “I”",
+"settle": 1.5,
+"shot": true
+},
+{
+"do": "tap",
+"name": "z3-mean",
+"label": "What does this mean?",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "drag",
+"name": "z3e-d1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "z3e-d2",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "z3e-d3",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "open",
+"name": "z4-first",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "z4-start",
+"label": "Start",
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "z4-hint",
+"label": "Give me a hint",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "tap",
+"name": "z4-show",
+"label": "Show me",
+"settle": 2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next picture",
+"settle": 1.8
+},
+{
+"do": "tap",
+"name": "sh",
+"label": "Show me",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next picture",
+"settle": 1.8
+},
+{
+"do": "tap",
+"name": "sh",
+"label": "Show me",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "z4-strips",
+"label": "Next: Close the gaps",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "z4-shut",
+"label": "Close all the gaps",
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "z4-mean",
+"label": "What does this mean?",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "drag",
+"name": "z4e-d1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "z4e-d2",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "z4e-d3",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "open",
+"name": "z5-first",
+"path": "can-artificial-minds-feel/c08-where-light-begins.html",
+"has": "Where the Light Begins",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "line",
+"name": "z5-b",
+"which": "black",
+"to": 4,
+"settle": 0,
+"after": 0.45,
+"shot": true
+},
+{
+"do": "line",
+"name": "z5-r",
+"which": "red",
+"to": 7,
+"settle": 0,
+"after": 0.45,
+"shot": true
+},
+{
+"do": "tap",
+"name": "z5-mean",
+"label": "What does this mean?",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "drag",
+"name": "z5e-d1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "z5e-d2",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "z5e-d3",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "z5e-d4",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+}
+],
+"duo": [
+{
+"do": "duo",
+"name": "unfold",
+"degrees": 180,
+"settle": 3
+},
+{
+"do": "open",
+"name": "o1-first",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1,
+"shot": true
+},
+{
+"do": "tap",
+"name": "s1",
+"label": "Found it",
+"settle": 0.9
+},
+{
+"do": "tap",
+"name": "s2",
+"label": "Can’t find it",
+"settle": 0.9
+},
+{
+"do": "tap",
+"name": "s3",
+"label": "I’m not sure",
+"settle": 0.9
+},
+{
+"do": "shot",
+"name": "o1-s4",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "tap",
+"name": "s4",
+"label": "Behind my eyes",
+"settle": 0.9
+},
+{
+"do": "tap",
+"name": "s5",
+"label": "Can’t find it",
+"settle": 0.9
+},
+{
+"do": "tap",
+"name": "s6",
+"label": "A thought",
+"settle": 0.9
+},
+{
+"do": "shot",
+"name": "o1-s7",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "tap",
+"name": "k",
+"label": "Keep it to myself",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "drag",
+"name": "o1e-d1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "o1e-d2",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "o1e-d3",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "open",
+"name": "o2-first",
+"path": "can-artificial-minds-feel/c03-two-reports.html",
+"has": "Human or Machine?",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "card",
+"name": "g",
+"want": "wrong",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.1
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.35
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.1
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.35
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.1
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.35
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.1
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.35
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.1
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.35
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.1
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.35
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.1
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.35
+},
+{
+"do": "tap",
+"name": "o2-end",
+"label": "See results",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "o2-row",
+"has": "Hume, 1739",
+"type": "button",
+"settle": 1,
+"shot": true
+},
+{
+"do": "drag",
+"name": "o2e-d1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "o2e-d2",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "o2e-d3",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "open",
+"name": "o3-first",
+"path": "can-artificial-minds-feel/c05-grammar-trap.html",
+"has": "The Grammar Trap",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "o3-w1",
+"label": "Lift out “It”",
+"settle": 1.1,
+"shot": true
+},
+{
+"do": "tap",
+"name": "w2",
+"label": "Lift out “The lightning”",
+"settle": 1.1
+},
+{
+"do": "tap",
+"name": "w3",
+"label": "Lift out “I”",
+"settle": 1.1
+},
+{
+"do": "tap",
+"name": "o3-w4",
+"label": "Lift out “I”",
+"settle": 1.5,
+"shot": true
+},
+{
+"do": "tap",
+"name": "o3-mean",
+"label": "What does this mean?",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "drag",
+"name": "o3e-d1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "o3e-d2",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "o3e-d3",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "open",
+"name": "o4-first",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "o4-start",
+"label": "Start",
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "o4-hint",
+"label": "Give me a hint",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "tap",
+"name": "o4-show",
+"label": "Show me",
+"settle": 2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next picture",
+"settle": 1.8
+},
+{
+"do": "tap",
+"name": "sh",
+"label": "Show me",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next picture",
+"settle": 1.8
+},
+{
+"do": "tap",
+"name": "sh",
+"label": "Show me",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "o4-strips",
+"label": "Next: Close the gaps",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "o4-shut",
+"label": "Close all the gaps",
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "o4-mean",
+"label": "What does this mean?",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "drag",
+"name": "o4e-d1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "o4e-d2",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "o4e-d3",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "open",
+"name": "o5-first",
+"path": "can-artificial-minds-feel/c08-where-light-begins.html",
+"has": "Where the Light Begins",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "line",
+"name": "o5-b",
+"which": "black",
+"to": 4,
+"settle": 0,
+"after": 0.45,
+"shot": true
+},
+{
+"do": "line",
+"name": "o5-r",
+"which": "red",
+"to": 7,
+"settle": 0,
+"after": 0.45,
+"shot": true
+},
+{
+"do": "tap",
+"name": "o5-mean",
+"label": "What does this mean?",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "drag",
+"name": "o5e-d1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "o5e-d2",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "o5e-d3",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "o5e-d4",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "duo",
+"name": "fold",
+"degrees": 0,
+"settle": 2
+}
+],
+"mini": [
+{
+"do": "open",
+"name": "v1-first",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "speak",
+"name": "v1-vo0",
 "settle": 0
 },
 {
-"do": "edge",
-"name": "e5-fwd",
-"right": true,
-"y": 0.5,
-"settle": 1.6,
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1,
 "shot": true
 },
 {
-"do": "line",
-"name": "b",
-"which": "black",
-"to": 5,
-"settle": 0,
-"after": 0.45
-},
-{
-"do": "line",
-"name": "r",
-"which": "red",
-"to": 8,
-"settle": 0,
-"after": 0.45
+"do": "speak",
+"name": "v1-vo1",
+"settle": 0
 },
 {
 "do": "tap",
-"name": "m",
-"label": "What does this mean?",
-"settle": 1.5
+"name": "s1",
+"label": "Found it",
+"settle": 0.9
 },
 {
-"do": "edge",
-"name": "e5-end-edge",
-"y": 0.5,
-"settle": 1.6,
+"do": "tap",
+"name": "s2",
+"label": "Can’t find it",
+"settle": 0.9
+},
+{
+"do": "tap",
+"name": "s3",
+"label": "I’m not sure",
+"settle": 0.9
+},
+{
+"do": "shot",
+"name": "v1-s4",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "tap",
+"name": "s4",
+"label": "Behind my eyes",
+"settle": 0.9
+},
+{
+"do": "tap",
+"name": "s5",
+"label": "Can’t find it",
+"settle": 0.9
+},
+{
+"do": "tap",
+"name": "s6",
+"label": "A thought",
+"settle": 0.9
+},
+{
+"do": "shot",
+"name": "v1-s7",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "speak",
+"name": "v1-vo7",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "k",
+"label": "Keep it to myself",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "speak",
+"name": "v1-voend",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "v1e-d1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "v1e-d2",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "v1e-d3",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "open",
+"name": "v2-first",
+"path": "can-artificial-minds-feel/c03-two-reports.html",
+"has": "Human or Machine?",
+"settle": 1.5,
 "shot": true,
 "list": true
 },
 {
 "do": "tap",
-"name": "e5-leave",
-"label": "Leave the experiment",
-"settle": 2.5,
+"name": "s",
+"label": "Start",
+"settle": 1.2,
 "shot": true
+},
+{
+"do": "speak",
+"name": "v2-vo1",
+"settle": 0
+},
+{
+"do": "card",
+"name": "g",
+"want": "wrong",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "speak",
+"name": "v2-vo2",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.1
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.35
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.1
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.35
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.1
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.35
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.1
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.35
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.1
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.35
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.1
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.35
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.1
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.35
+},
+{
+"do": "tap",
+"name": "v2-end",
+"label": "See results",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "speak",
+"name": "v2-voend",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "v2-row",
+"has": "Hume, 1739",
+"type": "button",
+"settle": 1,
+"shot": true
+},
+{
+"do": "drag",
+"name": "v2e-d1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "v2e-d2",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "v2e-d3",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "open",
+"name": "v3-first",
+"path": "can-artificial-minds-feel/c05-grammar-trap.html",
+"has": "The Grammar Trap",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "speak",
+"name": "v3-vo0",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "v3-w1",
+"label": "Lift out “It”",
+"settle": 1.1,
+"shot": true
+},
+{
+"do": "speak",
+"name": "v3-vo1",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "w2",
+"label": "Lift out “The lightning”",
+"settle": 1.1
+},
+{
+"do": "tap",
+"name": "w3",
+"label": "Lift out “I”",
+"settle": 1.1
+},
+{
+"do": "tap",
+"name": "v3-w4",
+"label": "Lift out “I”",
+"settle": 1.5,
+"shot": true
+},
+{
+"do": "speak",
+"name": "v3-vo4",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "v3-mean",
+"label": "What does this mean?",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "drag",
+"name": "v3e-d1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "v3e-d2",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "v3e-d3",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "open",
+"name": "v4-first",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "speak",
+"name": "v4-vo0",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "v4-start",
+"label": "Start",
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "speak",
+"name": "v4-vo1",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "v4-hint",
+"label": "Give me a hint",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "tap",
+"name": "v4-show",
+"label": "Show me",
+"settle": 2,
+"shot": true
+},
+{
+"do": "speak",
+"name": "v4-vo2",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next picture",
+"settle": 1.8
+},
+{
+"do": "tap",
+"name": "sh",
+"label": "Show me",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next picture",
+"settle": 1.8
+},
+{
+"do": "tap",
+"name": "sh",
+"label": "Show me",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "v4-strips",
+"label": "Next: Close the gaps",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "speak",
+"name": "v4-vo3",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "v4-shut",
+"label": "Close all the gaps",
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "v4-mean",
+"label": "What does this mean?",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "speak",
+"name": "v4-voend",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "v4e-d1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "v4e-d2",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "v4e-d3",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "open",
+"name": "v5-first",
+"path": "can-artificial-minds-feel/c08-where-light-begins.html",
+"has": "Where the Light Begins",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "speak",
+"name": "v5-vo0",
+"settle": 0
+},
+{
+"do": "line",
+"name": "v5-b",
+"which": "black",
+"to": 4,
+"settle": 0,
+"after": 0.45,
+"shot": true
+},
+{
+"do": "line",
+"name": "v5-r",
+"which": "red",
+"to": 7,
+"settle": 0,
+"after": 0.45,
+"shot": true
+},
+{
+"do": "speak",
+"name": "v5-vo1",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "v5-mean",
+"label": "What does this mean?",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "speak",
+"name": "v5-voend",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "v5e-d1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "v5e-d2",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "v5e-d3",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "v5e-d4",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
 }
 ]
 }

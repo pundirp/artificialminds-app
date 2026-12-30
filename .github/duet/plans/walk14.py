@@ -247,6 +247,15 @@ def recheck():   # the faults once more, in Safari and in a web view like the ap
     return a+[V("insafari","back")]
 P["recheck"]=[{"all":recheck()}]
 P["inout"]=[{"all":inout()},{"all":recheck()},{"max":live(),"mini":live()}]
+def edges():   # which finger does Safari take for a swipe from the edge? first on Human or Machine?, then on the lines
+    a=[]; W=[dict(mode="raw",x=1),dict(mode="raw",x=4,secs=.5),dict(mode="raw",x=0,secs=.2,rest=.1),dict(mode="slow",x=0),dict(mode="slow",x=2,speed=1200,rest=0),dict(mode="raw",x=60)]
+    for i,w in enumerate(W): a+=[ESSAY("e%d-0"%i),INTO(2,"e%d-in"%i),START("s"),V("edge","e%d-swipe"%i,y=.5,settle=1.8,shot=True,**w),V("expect","e%d-left"%i,has="Four experiments",wait=1,settle=0)]
+    a+=[V("open","l-0",path=PAGE[0]+"#s4-5",has="Draw the line where",settle=1.5),DOWN("nudge",y1=.6,y2=.45,speed=300),INTO(5,"l-in")]
+    for i,(x,sec) in enumerate(((-14,.3),(-15,.5),(-14,.2),(-15,.3))): a+=[LQ("l-d%d"%i,"black",3+i,ox=x,dx=250,secs=sec,shot=True)]
+    return a+[V("expect","l-still",has="Drag the two lines",wait=1,settle=0)]
+P["edges"]=[{"all":edges()}]
+P["views1"]=P["edges"]+P["views1"]
+P["views2"]=P["views2"]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

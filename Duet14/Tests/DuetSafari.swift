@@ -261,7 +261,12 @@ final class DuetSafari: XCTestCase {
             webview().pinch(withScale: CGFloat(num(s, "scale", 1.6)), velocity: num(s, "scale", 1.6) > 1 ? 1.5 : -1.5); return "pinched"
         case "edge":    // the swipe from the edge of the screen
             let y = num(s, "y", 0.5), right = yes(s, "right")
-            let a = part(right ? 0.998 : 0.002, y), b = part(right ? 0.1 : 0.9, y)
+            var a = part(right ? 0.998 : 0.002, y), b = part(right ? 0.1 : 0.9, y)
+            if let m = s["mode"] as? String {   // raw: a finger with its own path; slow: XCTest's finger, slower and from the very edge
+                a.x = window.minX + num(s, "x", 1); b.x = window.minX + window.width * num(s, "to", 0.85)
+                if m == "raw" { let r = fingers([path(a, b, start: 0, rest: num(s, "rest", 0), secs: num(s, "secs", 0.3), hold: 0)]); nap(num(s, "secs", 0.3) + 0.3); return "raw finger from \(Int(a.x)) to \(Int(b.x)): \(r)" }
+                point(a).press(forDuration: num(s, "rest", 0.1), thenDragTo: point(b), withVelocity: XCUIGestureVelocity(rawValue: num(s, "speed", 350)), thenHoldForDuration: 0.05); return "slow finger from \(Int(a.x)) to \(Int(b.x))"
+            }
             point(a).press(forDuration: 0.03, thenDragTo: point(b), withVelocity: XCUIGestureVelocity(rawValue: num(s, "speed", 900)), thenHoldForDuration: 0); return "swiped from the \(right ? "right" : "left") edge at \(y)"
         case "bar":     // a button of Safari's own bars
             let words = s["any"] as? [String] ?? [s["label"] as? String ?? ""], end = Date().addingTimeInterval(num(s, "wait", 4))

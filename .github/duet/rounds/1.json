@@ -1,414 +1,326 @@
 {
 "all": [
 {
-"do": "film",
-"name": "film-app"
-},
-{
-"do": "inapp",
-"name": "p1-first",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.5,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "p1-start",
-"label": "Start",
-"settle": 0.7,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "p1-s1",
-"label": "Found it",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "p1-s2",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "p1-s3",
-"label": "I’m not sure",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "p1-s4",
-"label": "Behind my eyes",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "p1-s5",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "p1-s6",
-"label": "A thought",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "p1-field",
-"type": "field",
-"settle": 1.3,
-"shot": true,
-"list": true
-},
-{
-"do": "keyboard",
-"name": "p1-kb"
-},
-{
-"do": "shot",
-"name": "p1-up",
-"settle": 0.3,
-"shot": true
-},
-{
-"do": "type",
-"name": "p1-t0",
-"text": "I",
-"settle": 0.8,
-"shot": true
-},
-{
-"do": "type",
-"name": "p1-t1",
-"text": " found",
-"settle": 0.8,
-"shot": true
-},
-{
-"do": "type",
-"name": "p1-t2",
-"text": " a voice that says it is me and then nothing",
-"settle": 0.8,
-"shot": true
-},
-{
-"do": "type",
-"name": "p1-t3",
-"text": " more",
-"settle": 0.8,
-"shot": true
-},
-{
-"do": "quick",
-"name": "p1-both",
-"label": "See both lines",
+"do": "open",
+"name": "e0-0",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
+"has": "Try to find the one doing",
 "settle": 1.5,
 "shot": true
 },
 {
-"do": "expect",
-"name": "p1-there",
-"texts": [
-"Written by you"
-],
-"settle": 0,
-"wait": 1
-},
-{
-"do": "cut",
-"name": "c"
-},
-{
-"do": "inapp",
-"name": "p2-first",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.5,
-"shot": true,
-"list": true
-},
-{
 "do": "tap",
-"name": "p2-start",
-"label": "Start",
-"settle": 0.7,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "p2-s1",
-"label": "Found it",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "p2-s2",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "p2-s3",
-"label": "I’m not sure",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "p2-s4",
-"label": "Behind my eyes",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "p2-s5",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "p2-s6",
-"label": "A thought",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "p2-field",
-"type": "field",
-"settle": 1.3,
-"shot": true,
-"list": true
-},
-{
-"do": "keyboard",
-"name": "p2-kb"
-},
-{
-"do": "type",
-"name": "p2-long",
-"text": "When I look for the one who is looking I only ever find another look, and then a small warm feeling somewhere behind my eyes that says hello.",
-"settle": 0.8,
-"shot": true
-},
-{
-"do": "quick",
-"name": "p2-both",
-"label": "See both lines",
-"settle": 1.5,
-"shot": true
-},
-{
-"do": "expect",
-"name": "p2-there",
-"texts": [
-"Written by you"
-],
-"settle": 0,
-"wait": 1
-},
-{
-"do": "inapp",
-"name": "p3-first",
-"path": "can-artificial-minds-feel/c03-two-reports.html",
-"has": "Human or Machine?",
-"settle": 1.5,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "card",
-"name": "p3-c",
-"want": "right",
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "inapp",
-"name": "p4-first",
-"path": "can-artificial-minds-feel/c05-grammar-trap.html",
-"has": "The Grammar Trap",
-"settle": 1.5,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "p4-w0",
-"label": "Lift out “It”",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "tap",
-"name": "p4-w1",
-"label": "Lift out “The lightning”",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "tap",
-"name": "p4-w2",
-"label": "Lift out “I”",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "tap",
-"name": "p4-w3",
-"label": "Lift out “I”",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "tap",
-"name": "p4-mean",
-"label": "What does this mean?",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "inapp",
-"name": "p5-first",
-"path": "can-artificial-minds-feel/c09-stitched-movie.html",
-"has": "The Stitched Movie",
-"settle": 1.5,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "p5-s",
-"label": "Start",
+"name": "e0-in",
+"has": "Guess who wrote each one",
+"type": "link",
+"wait": 8,
 "settle": 2.2,
 "shot": true
 },
 {
 "do": "tap",
-"name": "p5-show",
-"label": "Show me",
-"settle": 1.4,
-"shot": true
+"name": "s",
+"label": "Start",
+"settle": 1.0
 },
 {
-"do": "tap",
-"name": "n",
-"label": "Next picture",
-"settle": 1.8
-},
-{
-"do": "tap",
-"name": "sh",
-"label": "Show me",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "n",
-"label": "Next picture",
-"settle": 1.8
-},
-{
-"do": "tap",
-"name": "sh",
-"label": "Show me",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "p5-strips",
-"label": "Next: Close the gaps",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "hold",
-"name": "p5-hold",
-"has": "Two days",
-"type": "button",
-"secs": 1.4,
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "tapxy",
-"name": "p5-away",
-"x": 0.5,
-"y": 0.12,
-"settle": 1
-},
-{
-"do": "inapp",
-"name": "p6-first",
-"path": "can-artificial-minds-feel/c08-where-light-begins.html",
-"has": "Where the Light Begins",
-"settle": 1.5,
+"do": "edge",
+"name": "e0-swipe",
+"y": 0.5,
+"settle": 1.8,
 "shot": true,
-"list": true
+"mode": "raw",
+"x": 1
+},
+{
+"do": "expect",
+"name": "e0-left",
+"has": "Four experiments",
+"wait": 1,
+"settle": 0
+},
+{
+"do": "open",
+"name": "e1-0",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
+"has": "Try to find the one doing",
+"settle": 1.5,
+"shot": true
+},
+{
+"do": "tap",
+"name": "e1-in",
+"has": "Guess who wrote each one",
+"type": "link",
+"wait": 8,
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0
+},
+{
+"do": "edge",
+"name": "e1-swipe",
+"y": 0.5,
+"settle": 1.8,
+"shot": true,
+"mode": "raw",
+"x": 4,
+"secs": 0.5
+},
+{
+"do": "expect",
+"name": "e1-left",
+"has": "Four experiments",
+"wait": 1,
+"settle": 0
+},
+{
+"do": "open",
+"name": "e2-0",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
+"has": "Try to find the one doing",
+"settle": 1.5,
+"shot": true
+},
+{
+"do": "tap",
+"name": "e2-in",
+"has": "Guess who wrote each one",
+"type": "link",
+"wait": 8,
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0
+},
+{
+"do": "edge",
+"name": "e2-swipe",
+"y": 0.5,
+"settle": 1.8,
+"shot": true,
+"mode": "raw",
+"x": 0,
+"secs": 0.2,
+"rest": 0.1
+},
+{
+"do": "expect",
+"name": "e2-left",
+"has": "Four experiments",
+"wait": 1,
+"settle": 0
+},
+{
+"do": "open",
+"name": "e3-0",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
+"has": "Try to find the one doing",
+"settle": 1.5,
+"shot": true
+},
+{
+"do": "tap",
+"name": "e3-in",
+"has": "Guess who wrote each one",
+"type": "link",
+"wait": 8,
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0
+},
+{
+"do": "edge",
+"name": "e3-swipe",
+"y": 0.5,
+"settle": 1.8,
+"shot": true,
+"mode": "slow",
+"x": 0
+},
+{
+"do": "expect",
+"name": "e3-left",
+"has": "Four experiments",
+"wait": 1,
+"settle": 0
+},
+{
+"do": "open",
+"name": "e4-0",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
+"has": "Try to find the one doing",
+"settle": 1.5,
+"shot": true
+},
+{
+"do": "tap",
+"name": "e4-in",
+"has": "Guess who wrote each one",
+"type": "link",
+"wait": 8,
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0
+},
+{
+"do": "edge",
+"name": "e4-swipe",
+"y": 0.5,
+"settle": 1.8,
+"shot": true,
+"mode": "slow",
+"x": 2,
+"speed": 1200,
+"rest": 0
+},
+{
+"do": "expect",
+"name": "e4-left",
+"has": "Four experiments",
+"wait": 1,
+"settle": 0
+},
+{
+"do": "open",
+"name": "e5-0",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
+"has": "Try to find the one doing",
+"settle": 1.5,
+"shot": true
+},
+{
+"do": "tap",
+"name": "e5-in",
+"has": "Guess who wrote each one",
+"type": "link",
+"wait": 8,
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0
+},
+{
+"do": "edge",
+"name": "e5-swipe",
+"y": 0.5,
+"settle": 1.8,
+"shot": true,
+"mode": "raw",
+"x": 60
+},
+{
+"do": "expect",
+"name": "e5-left",
+"has": "Four experiments",
+"wait": 1,
+"settle": 0
+},
+{
+"do": "open",
+"name": "l-0",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#s4-5",
+"has": "Draw the line where",
+"settle": 1.5
+},
+{
+"do": "drag",
+"name": "nudge",
+"x1": 0.5,
+"y1": 0.6,
+"x2": 0.5,
+"y2": 0.45,
+"plain": true,
+"speed": 300,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "tap",
+"name": "l-in",
+"has": "Draw the line where feeling ends",
+"type": "link",
+"wait": 8,
+"settle": 2.2,
+"shot": true
 },
 {
 "do": "line",
-"name": "b",
+"name": "l-d0",
+"which": "black",
+"to": 3,
+"settle": 0,
+"after": 0.45,
+"ox": -14,
+"dx": 250,
+"secs": 0.3,
+"shot": true
+},
+{
+"do": "line",
+"name": "l-d1",
 "which": "black",
 "to": 4,
 "settle": 0,
 "after": 0.45,
+"ox": -15,
+"dx": 250,
+"secs": 0.5,
 "shot": true
 },
 {
 "do": "line",
-"name": "r",
-"which": "red",
-"to": 7,
+"name": "l-d2",
+"which": "black",
+"to": 5,
 "settle": 0,
 "after": 0.45,
+"ox": -14,
+"dx": 250,
+"secs": 0.2,
 "shot": true
 },
 {
-"do": "tap",
-"name": "p6-mean",
-"label": "What does this mean?",
-"settle": 1.4,
+"do": "line",
+"name": "l-d3",
+"which": "black",
+"to": 6,
+"settle": 0,
+"after": 0.45,
+"ox": -15,
+"dx": 250,
+"secs": 0.3,
 "shot": true
 },
 {
-"do": "insafari",
-"name": "back"
+"do": "expect",
+"name": "l-still",
+"has": "Drag the two lines",
+"wait": 1,
+"settle": 0
 }
 ]
 }
