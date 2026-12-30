@@ -16,9 +16,9 @@ final class M27Look: FingerCase {
     override func record(_ issue: XCTIssue) { print("M27 \(name5) at \(n): \(issue.compactDescription.prefix(300))"); if app?.state == .runningForeground { shot("FAILED", wait: 0) }; super.record(issue) }
     private var page: XCUIElementQuery { app.webViews }
     private func press(_ label: String, _ pause: UInt32 = 900_000) {
-        let b = page.descendants(matching: .any).matching(NSPredicate(format: "label == %@ AND (elementType == 9 OR elementType == 39)", label)).firstMatch
+        let b = page.descendants(matching: .any).matching(NSPredicate(format: "label == %@ AND elementType != 48", label)).firstMatch
         guard b.waitForExistence(timeout: 8) else { print("M27 \(name5): no \(label)"); shot("no-" + label.prefix(8)); return }
-        bring(b, label); tap(b, label); usleep(pause)
+        if !(isInReach(b) && window.contains(b.frame)) { bring(b, label) }; tap(b, label); usleep(pause)
     }
     private func start(_ id: String, _ name: String, large: Bool = false) {
         name5 = name; n = 0
@@ -27,7 +27,7 @@ final class M27Look: FingerCase {
         if env["M27_TURN"] == "1" { turn(.landscapeLeft) }
         openExperiment(id); shot("first", wait: 900_000)
     }
-    private func ends(_ most: Int = 6) {
+    private func ends(_ most: Int = 4) {
         shot("last")
         for i in 1...most { let was = settledLook(readable, most: 1); drag(-0.62 * readable.height); usleep(300_000); if settledLook(readable, most: 1).differs(from: was) < 0.0005 { break }; shot("last-\(i)", wait: 100_000) }
     }
