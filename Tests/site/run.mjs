@@ -39,7 +39,7 @@ const site = readSite(path.resolve(opt.site)), old = opt.old && readSite(path.re
 fs.mkdirSync(out, { recursive: true });
 
 // Which pages: all, or those that are other than in the old site. Where a page has only what changed on many at once, it is looked at,
-// and one essay, which has all that the pages share, is walked for them. Where the menu alone is other, two pages of each version of it are walked.
+// and one essay, which has all that the pages share, is walked for them. Where the menu alone is other, a page of each version of it is walked, and two at least.
 let pages = site.pages, seen = new Set();
 if (opt.cut) {
   const { own, alike, menu } = changed(old, site, THREE), one = alike.find((p) => p === THREE[1]) || alike[0], played = menu.flatMap((g) => g.whole);

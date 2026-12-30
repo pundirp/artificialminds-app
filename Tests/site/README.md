@@ -46,8 +46,9 @@ It takes 2 to 12 minutes: about four for one essay, about ten for A Likely Story
 
 It runs every check of the files (seconds), and opens only the pages that are other than on the published site, whatever made them so: the
 page's own file, a style, a script, a picture. When a script changed the same lines on many pages, each page is looked at, and one is walked.
-Where nothing but the menu between its `site-menu` signs is other, two pages of each version of the menu are walked, and the others are looked
-at with their menu open. One letter outside the signs, and the page is walked for itself. The
+Where nothing but the menu between its `site-menu` signs is other, a page of each version is walked, two at least, and the others are looked at
+with their menu open. A version is the exact list of lines that changed, scripts and styles too. One letter outside the signs, and the page is
+walked for itself. The
 run after a publish has the rest: Firefox, the other window sizes, scripts off, the keyboard, the search, the moving drawings.
 
 ## On GitHub

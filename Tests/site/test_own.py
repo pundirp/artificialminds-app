@@ -128,8 +128,19 @@ class Tools(unittest.TestCase):
             lib = "file://" + os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib/site.mjs")
             return json.loads(subprocess.run(["node", "-e", code, lib, self.d + "/old", self.d + "/new"], check=True, capture_output=True, text=True).stdout)
         is_ = changed()
-        self.assertEqual({g["version"]: (g["pages"], g["whole"]) for g in is_["menu"]}, {"line": (["b.html", "c.html", "d.html"], ["d.html", "b.html"]), "cards": (["g.html", "index.html"], ["index.html", "g.html"])})
+        self.assertEqual({g["parts"]: (g["pages"], g["whole"]) for g in is_["menu"]}, {"line": (["b.html", "c.html", "d.html"], ["d.html", "c.html"]), "cards": (["g.html", "index.html"], ["g.html", "index.html"])})
         self.assertEqual((is_["own"], is_["alike"]), (["e.html", "f.html"], []))          # one point outside the signs, and a picture that is another
+        # Another script between the signs of one page, or its lines in another order: that page is walked too.
+        whole = lambda: {p for g in changed()["menu"] for p in g["whole"]}
+        self.assertNotIn("b.html", whole())
+        b = site.text(self.d + "/new/b.html")
+        self.put("new/b.html", b.replace("<nav>", "<script>addEventListener('keydown', (e) => e.preventDefault(), true)</script><nav>"))
+        self.assertIn("b.html", whole())
+        self.put("new/b.html", b)
+        for f in "bcd":
+            self.put(f"new/{f}.html", site.text(f"{self.d}/new/{f}.html").replace("<nav>", "\nx=1;\ny=2;\n<nav>"))
+        self.put("new/b.html", b.replace("<nav>", "\ny=2;\nx=1;\n<nav>"))
+        self.assertIn("b.html", whole())
         self.put("new/a.webp", "another picture")
         self.assertEqual(changed()["menu"], [])
 

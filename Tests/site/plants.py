@@ -193,6 +193,13 @@ def _(s): s.sub(C01,'<span class="vh">Not done yet</span>',"'+name+'")
 def _(s): s.sub(C03,"&&stage.classList.contains('turnable')","&&stage.classList.contains('turned')")
 @p('W1: Menu: the line Experiments does not open','site-outcomes',LORA)
 def _(s): s.sub(LORA,"    experiments(on);\n","    experiments(false);\n")
+@p('W4: Menu: the line Experiments does not say what it opens','site-layout',LORA)
+def _(s): s.sub(LORA,' aria-controls="am-exp"','')
+@p('W5: The menu is other on every page, and on one a script in it stops every key','site-outcomes',APP)
+def _(s):
+    for f in glob.glob(s.d+'/**/*.html',recursive=True):
+        f=os.path.relpath(f,s.d); t=s.read(f); a='<nav id="am-mini" class="am-mini"'
+        if a in t: s.write(f,t.replace(a,('<script>addEventListener("keydown",function(e){e.stopImmediatePropagation();e.preventDefault()},true)</script>' if f==APP else '')+a+' data-other="yes"'))
 @p('W2: The menu is other on every page, and on one a word outside of it as well','site-outcomes',APP)
 def _(s):
     for f in glob.glob(s.d+'/**/*.html',recursive=True):

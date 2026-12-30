@@ -48,27 +48,44 @@ export function uses(site, page) {
 }
 const sumOf = (site, f) => { const sums = (site.sums ||= new Map()); if (!sums.has(f)) sums.set(f, createHash('sha256').update(fs.readFileSync(path.join(site.root, f))).digest('hex')); return sums.get(f); };
 export const signOf = (site, page) => createHash('sha256').update(uses(site, page).map((f) => (f === page ? '' : f) + sumOf(site, f)).join()).digest('hex').slice(0, 20);
-// What the menu's script writes into a page stands between these signs, its styles too. Nothing else may be other on a page of `menu`: outside
-// the signs it is the same byte for byte, and each file that it uses is the same file. A page's version of the menu goes by the kinds of parts
-// (classes) that came into the block or left it, so a menu with a closed line is another version than one with open cards.
+// What the menu's script writes into a page stands between these signs, its styles and scripts too. Nothing else may be other on a page of
+// `menu`: outside the signs it is the same byte for byte, and each file that it uses is the same file. Its version of the menu is the exact list of
+// lines that came or went between the signs, in their order, with ../ taken off. One more letter in a script there, and it is another version.
 const BLOCK = /<!-- site-menu begin -->[\s\S]*?<!-- site-menu end -->|\/\* site-menu begin \*\/[\s\S]*?\/\* site-menu end \*\//g;
 const kinds = (block) => new Set([...block.replace(/<(style|script)\b[\s\S]*?<\/\1>/g, '').matchAll(/\sclass="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)).filter(Boolean));
+// The lines that are other in b than in a, as a list: "- gone" and "+ new", and "=" where lines that stayed lie between.
+function lineDiff(a, b) {
+  let from = 0, end = 0; while (from < a.length && from < b.length && a[from] === b[from]) from++;
+  while (end < a.length - from && end < b.length - from && a[a.length - 1 - end] === b[b.length - 1 - end]) end++;
+  const x = a.slice(from, a.length - end), y = b.slice(from, b.length - end), w = y.length + 1, most = new Uint32Array((x.length + 1) * w), out = [];
+  for (let i = x.length - 1; i >= 0; i--) for (let k = y.length - 1; k >= 0; k--) most[i * w + k] = x[i] === y[k] ? most[(i + 1) * w + k + 1] + 1 : Math.max(most[(i + 1) * w + k], most[i * w + k + 1]);
+  for (let i = 0, k = 0; i < x.length || k < y.length;) {
+    if (i < x.length && k < y.length && x[i] === y[k]) { if (out.at(-1) !== '=') out.push('='); i++; k++; } else if (k >= y.length || i < x.length && most[(i + 1) * w + k] >= most[i * w + k + 1]) out.push('- ' + x[i++]); else out.push('+ ' + y[k++]);
+  }
+  return out;
+}
 function menuAlone(old, site, page) {
   if (!old.pages.includes(page)) return null;
   const [was, now] = [old, site].map((s) => ({ all: s.text(page), rest: s.text(page).replace(BLOCK, '<!-- the menu -->'), block: (s.text(page).match(BLOCK) || []).join('\n') }));
   if (was.all === now.all || was.rest !== now.rest) return null;
   for (const f of new Set([...uses(old, page), ...uses(site, page)])) if (f !== page && (!site.files.has(f) || old.files.has(f) && sumOf(old, f) !== sumOf(site, f))) return null;
-  const a = kinds(was.block), b = kinds(now.block); return [...b].filter((x) => !a.has(x)).concat([...a].filter((x) => !b.has(x)).map((x) => '-' + x)).sort().join(' ');
+  const lines = (x) => x.block.split('\n').map((l) => l.replaceAll('../', '').trim()), a = kinds(was.block), b = kinds(now.block);
+  return { version: createHash('sha256').update(lineDiff(lines(was), lines(now)).join('\n')).digest('hex').slice(0, 12), parts: [...b].filter((x) => !a.has(x)).concat([...a].filter((x) => !b.has(x)).map((x) => '-' + x)).sort().join(' ') };
 }
-// The pages that are other than in the old site. `menu`: those where the menu alone is other, one group for each version of it, with two pages
-// that are played `whole` (first those of `first`, where the walk presses the menu itself, then the shortest). `alike`: those that have only what
-// changed on many pages at once. `own`: all others, each with a change of its own.
+// The pages that are other than in the old site. `menu`: those where the menu alone is other, in groups by the kinds of parts (classes) that came
+// into it or left it. Of each version one page is played `whole`, and of each group two at least: first a page of `first`, where the walk presses the
+// menu itself, and the page of middle length, so that a full article is among them. `alike`: those that have only what changed on many pages at
+// once. `own`: all others, each with a change of its own.
 export function changed(old, site, first = []) {
   const list = site.pages.filter((p) => !old.pages.includes(p) || signOf(old, p) !== signOf(site, p)), count = new Map(), what = new Map();
   const lines = (s, p) => new Set(s.text(p).split('\n').map((l) => l.replaceAll('../', '').trim()).concat(uses(s, p).filter((f) => f !== p).map((f) => f + ' ' + sumOf(s, f))));
   for (const p of list) { const now = lines(site, p), was = old.pages.includes(p) ? lines(old, p) : new Set(), l = [...now].filter((x) => !was.has(x)).concat([...was].filter((x) => !now.has(x)).map((x) => 'gone ' + x)); what.set(p, l); for (const x of l) count.set(x, (count.get(x) || 0) + 1); }
-  const groups = new Map(); for (const p of list) { const v = menuAlone(old, site, p); if (v !== null) groups.set(v, [...(groups.get(v) || []), p]); }
-  const rank = (p) => (first.includes(p) ? first.indexOf(p) : first.length), menu = [...groups].map(([version, all]) => ({ version, pages: all, whole: [...all].sort((a, b) => rank(a) - rank(b) || site.text(a).length - site.text(b).length).slice(0, 2) }));
+  const groups = new Map(), size = new Map(); for (const p of list) { const m = menuAlone(old, site, p); if (m) { groups.set(m.parts, [...(groups.get(m.parts) || []), { page: p, ...m }]); size.set(p, words(site.text(p)).length); } }
+  const menu = [...groups].map(([parts, all]) => {
+    const long = [...all].sort((x, y) => size.get(x.page) - size.get(y.page)), middle = long[long.length >> 1].page, rank = (x) => (first.includes(x.page) ? first.indexOf(x.page) : x.page === middle ? first.length : first.length + 1);
+    const line = [...long].sort((x, y) => rank(x) - rank(y)), one = line.filter((x, i) => rank(x) <= first.length || line.findIndex((y) => y.version === x.version) === i), whole = one.concat(line.filter((x) => !one.includes(x)).slice(0, Math.max(0, 2 - one.length)));
+    return { parts, versions: new Set(all.map((x) => x.version)).size, pages: all.map((x) => x.page), whole: whole.map((x) => x.page) };
+  });
   const taken = new Set(menu.flatMap((g) => g.pages)), alike = list.filter((p) => !taken.has(p) && old.pages.includes(p) && what.get(p).every((x) => count.get(x) > 5));
   return { own: list.filter((p) => !taken.has(p) && !alike.includes(p)), alike, menu };
 }

@@ -108,7 +108,11 @@ const FULL = async () => {
 async function menu(t) {
   const look = async (when) => { await t.rest(); const bad = await t.p.evaluate(FULL); t.did('site-layout'); for (const x of bad.slice(0, 6)) await t.fault(`the menu is open${when}: ${x}`, { id: 'site-layout', key: `MENU ${x}` }); };
   await look('');
-  for (const id of await t.p.evaluate(() => [...document.querySelectorAll('#am-mini button[aria-expanded][aria-controls]')].map((b) => b.getAttribute('aria-controls')))) {
+  // Every button but Load more is a line that folds. It says what it holds, or nobody could tell whether it does its work.
+  const lines = await t.p.evaluate(() => { const m = document.getElementById('am-mini'), all = [...m.querySelectorAll('button:not(.am-more)')], held = (b) => b.hasAttribute('aria-expanded') && b.getAttribute('aria-controls') || ''; return { ids: all.map(held).filter((i) => i && document.getElementById(i)), lost: all.filter((b) => !document.getElementById(held(b))).map((b) => b.textContent.trim().slice(0, 40)), shut: [...m.querySelectorAll('section')].filter((s) => ![...s.querySelectorAll('a')].some((a) => a.checkVisibility()) && !all.some((b) => s.contains(document.getElementById(held(b))))).map((s) => s.textContent.replace(/\s+/g, ' ').trim().slice(0, 40)) }; });
+  for (const x of lines.lost) await t.fault(`the button "${x}" in the menu does not say what it opens, or that is not there`, { id: 'site-layout', key: `LINE ${x} lost` });
+  for (const x of lines.shut) await t.fault(`a part of the menu shows none of its links, and no line opens it: "${x}"`, { id: 'site-layout', key: `PART ${x}` });
+  for (const id of lines.ids) {
     const line = `#am-mini button[aria-controls="${id}"]`, is = (on) => t.until(([q, id, on]) => document.querySelector(q).getAttribute('aria-expanded') === String(on) && document.getElementById(id).checkVisibility() === on, [line, id, on], 3000), name = await t.words(line);
     await t.expect(await is(false), `the line ${name} in the menu is open before anybody presses it`, { id: 'site-layout', key: `LINE ${name} first` });
     await t.press(line); if (!await t.expect(await is(true), `the line ${name} in the menu was pressed, and what it holds does not show`, { id: 'site-layout', key: `LINE ${name} opens` })) continue;
