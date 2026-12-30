@@ -1259,3 +1259,6 @@ Astra's button, on the website since that evening. A full refresh in the order a
   SoftPressTests names each number that differs. The motion is held against the site's own script (`AMCore/Tests/tools/press-vectors.mjs`).
 - No place in the app asks for the black button, so there is none. If one does: under a pointer its letters gain .48 of ink in 150 ms, and nothing else changes.
 - The button's paddings are whole points. With a part of a point the words "Try again" ended in three dots.
+- **A fault of the site's script** (run 52691779063): its clock runs from the tap. When the page draws its first picture more than about 141 ms later, as while a long part opens, the
+  press is over before any picture of it. It meets taps that are over within one picture; a finger that stays 80 ms was seen each time. The page check says so: "its press stood
+  from 0 to 142 ms, and the first picture came at 141 ms". The mend belongs into the site's `button.js`. The app's own button starts its clock with the first picture and has no such fault.
