@@ -181,6 +181,50 @@ def dead():   # the first tap after a scroll that makes Safari's bar small
 P["again"]=[{"all":fingers2()+keyb2()},{"all":dead()}]
 P["moves1"]=[P["again"][0],{"all":turns()},{"all":clumsy()}]
 P["moves2"]=[{"all":backs()},{"all":away()},P["again"][1]]
+
+# ---- how it looks and what is said ----
+def short5(p,vo=False,each=False):   # every experiment once, with a look at each kind of screen
+    v=(lambda n:[V("speak",n,settle=0)]) if vo else (lambda n:[])
+    a=[OPEN(1,p+"1-first")]+v(p+"1-vo0")+[T("s","Start",settle=1,shot=True)]+v(p+"1-vo1")+steps1(3)+[S(p+"1-s4")]+[T("s%d"%i,x,settle=.9) for i,x in enumerate(A1[3:],4)]+[S(p+"1-s7")]+v(p+"1-vo7")+[T("k","Keep it to myself",settle=1.2,shot=True)]+v(p+"1-voend")+downs(p+"1e",3)
+    a+=[OPEN(2,p+"2-first"),T("s","Start",settle=1.2,shot=True)]+v(p+"2-vo1")+[V("card","g",want="wrong",settle=1.4,shot=True)]+v(p+"2-vo2")
+    for i in range(7): a+=[T("n","Next",settle=1.1),V("card","g",want="right",settle=1.35)]
+    a+=[T(p+"2-end","See results",settle=1.2,shot=True)]+v(p+"2-voend")+[T(p+"2-row",has="Hume, 1739",type="button",settle=1,shot=True)]+downs(p+"2e",3)
+    a+=[OPEN(3,p+"3-first")]+v(p+"3-vo0")+[T(p+"3-w1",WORDS[0],settle=1.1,shot=True)]+v(p+"3-vo1")+[T("w2",WORDS[1],settle=1.1),T("w3",WORDS[2],settle=1.1),T(p+"3-w4",WORDS[2],settle=1.5,shot=True)]+v(p+"3-vo4")+[T(p+"3-mean",MEAN,settle=1.2,shot=True)]+downs(p+"3e",3)
+    a+=[OPEN(4,p+"4-first")]+v(p+"4-vo0")+[T(p+"4-start","Start",settle=2.2,shot=True)]+v(p+"4-vo1")+[T(p+"4-hint","Give me a hint",settle=1.4,shot=True),T(p+"4-show","Show me",settle=2,shot=True)]+v(p+"4-vo2")+[T("n","Next picture",settle=1.8),T("sh","Show me",settle=1.2,shot=True),T("n","Next picture",settle=1.8),T("sh","Show me",settle=1.2),T(p+"4-strips","Next: Close the gaps",settle=1.2,shot=True)]+v(p+"4-vo3")+[T(p+"4-shut","Close all the gaps",settle=2.2,shot=True),T(p+"4-mean",MEAN,settle=1.2,shot=True)]+v(p+"4-voend")+downs(p+"4e",3)
+    a+=[OPEN(5,p+"5-first")]+v(p+"5-vo0")+[LQ(p+"5-b","black",4,shot=True),LQ(p+"5-r","red",7,shot=True)]+v(p+"5-vo1")+[T(p+"5-mean",MEAN,settle=1.4,shot=True)]+v(p+"5-voend")+downs(p+"5e",4)
+    return a
+def zoomed():   # Safari's own text size at 150 percent, by the buttons of its page menu
+    a=[OPEN(1,"z-first"),V("bar","z-menu",any=["MoreMenuButton"],settle=1.5,shot=True),V("chrome","z-bars",settle=0)]
+    a+=[V("bar","z-more",any=["Show More","More","ellipsis","PageMenuMoreButton"],wait=1,settle=1.2,shot=True),V("chrome","z-bars2",settle=0)]
+    for i in range(4): a+=[V("bar","z-in%d"%i,any=["Zoom In","Increase Text Size","ZoomInButton","textformat.size.larger","Larger Text","plus.magnifyingglass"],wait=1.5,settle=1)]
+    return a+[S("z-after"),V("chrome","z-bars3",settle=0),V("tapxy","z-close",x=.5,y=.25,settle=1.2),L("z-page")]
+P["views1"]=[{"se":[HOST("textsize accessibility-extra-extra-extra-large",settle=2)]+short5("x")+[HOST("textsize large")],
+ "max":zoomed()+short5("z"),
+ "duo":[V("duo","unfold",degrees=180,settle=3)]+short5("o")+[V("duo","fold",degrees=0,settle=2)],
+ "mini":short5("v",vo=True)}]
+P["views2"]=[{"se":[HOST("appearance dark",settle=2)]+short5("k")+[HOST("appearance light")],
+ "max":[HOST("contrast enabled",settle=2)]+short5("h",vo=True)+[HOST("contrast disabled")],
+ "duo":[HOST("motion reduced",settle=2)]+short5("m")+[HOST("motion full")],
+ "mini":[HOST("motion reduced",settle=2),dict(ROT("left"))]+short5("n")+[HOST("motion full"),ROT("portrait")]}]
+# ---- the way in and out ----
+APX=lambda n,w: [T(n,w,type="button",settle=1.3,shot=True),DOWN(n+"-d",speed=700),V("read",n+"-r",texts=["Close",w]),T(n+"-shut",w,type="button",settle=1.2,shot=True)]
+def inout():
+    a=[]
+    for i in (1,2,3,4,5):
+        n="i%d"%i
+        a+=[V("open",n+"-essay",path=PAGE[0]+("#s4-5" if i==5 else "#experiments"),has=CARD[i],settle=1.5,shot=True),DOWN(n+"-nudge",y1=.6,y2=.52,speed=300),V("mark","m",**{"as":n}),INTO(i,n+"-in"),SBACK(n+"-out",settle=2),V("moved",n+"-moved",**{"as":n}),INTO(i,n+"-in2"),T(n+"-wayback",has="Back to the essay, Can",type="link",settle=2.2,shot=True) if i in(1,2,4) else T(n+"-leave","Leave the experiment",settle=2.2,shot=True),WH(n+"-w")]
+        if i==5: a+=[INTO(5,n+"-in3"),T("x","Search the site",type="link",settle=2.2,shot=True),SBACK("b",settle=1.5)]
+    a+=mirror("ia",line=None,each=False,look=False)+APX("ia-table","Your exact steps and answers")+[T("ia-open2","Your exact steps and answers",type="button",settle=1.2),T("ia-change","Change your answer: Your next thought",wait=2,settle=1.3,shot=True),T("ia-new","I’m not sure",settle=1.4,shot=True)]+APX("ia-src","Sources")+[T("ia-next",has="Next experiment",type="link",settle=2.2,shot=True)]
+    a+=[REOPEN(5,"ib"),LQ("b","black",4),LQ("r","red",7),T("m",MEAN,settle=1.4)]+APX("ib-src","Sources")+[T("ib-essay",label="Back to the essay",type="link",settle=2.2,shot=True)]
+    a+=[REOPEN(1,"ic"),T("ic-share",has="Share this page",settle=2,shot=True,list=True),V("chrome","ic-sheet",settle=0),V("bar","ic-close",any=["Close","header.closeButton","Cancel"],wait=2,settle=1.2,shot=True),T("ic-menu","Menu",type="button",settle=1.5,shot=True)]
+    return a
+LIVE=lambda i,n: V("live",n,path=PAGE[i],has=HEAD[i],settle=3,shot=True)
+def live():   # the live site itself, once
+    a=[]
+    for i,f in ((1,lambda:[START("s")]+steps1(6)+[T("k","Keep it to myself",settle=1.2,shot=True)]),(2,lambda:[START("s"),V("card","g",want="right",settle=1.4,shot=True)]),(3,lambda:[T("w%d"%j,WORDS[j if j<3 else 2],settle=1.2) for j in range(4)]+[T("m",MEAN,settle=1.2,shot=True)]),(4,lambda:[T("s","Start",settle=2.2),V("change","e",pic="eggs",settle=1.4,shot=True)]),(5,lambda:[LQ("b","black",4),LQ("r","red",7,shot=True),T("m",MEAN,settle=1.4,shot=True)])):
+        a+=[LIVE(i,"live%d"%i)]+f()
+    return a
+P["inout"]=[{"all":inout()},{"max":live(),"mini":live()}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

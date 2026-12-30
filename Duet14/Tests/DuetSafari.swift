@@ -129,7 +129,8 @@ final class DuetSafari: XCTestCase {
     }
     private func scrollDrag(_ dy: CGFloat, _ x: Double = 0.97) {   // a slow finger at the right edge of the page, with a rest at its end, so nothing coasts
         let c = clearPart(), most = c.height * 0.7, d = max(-most, min(most, dy)), w = window
-        let from = CGPoint(x: w.minX + w.width * x, y: d < 0 ? c.maxY - 20 : c.minY + 20)
+        let wide = w.width > 700   // an iPad's window has its handle in that corner
+        let from = CGPoint(x: w.minX + w.width * (wide ? 0.88 : x), y: d < 0 ? c.maxY - (wide ? 90 : 20) : c.minY + 20)
         point(from).press(forDuration: 0.02, thenDragTo: point(CGPoint(x: from.x, y: from.y + d)), withVelocity: XCUIGestureVelocity(rawValue: 700), thenHoldForDuration: 0.25); nap(1.0)
     }
     /// Where the thing is, brought into the clear part of the window by a scroll when a reader would have to scroll.

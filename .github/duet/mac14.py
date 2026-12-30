@@ -99,6 +99,14 @@ def print_(w):
             r=w.do("POST","/print",{"background":True})
             if r:
                 f=f".duet/{i}{st}.pdf"; open(f,"wb").write(base64.b64decode(r)); say(f"PRINT {i} {st}",subprocess.run([".duet/pdf",f,OUT+f"9{i}0-print-{i}-{st}"],capture_output=True,text=True).stdout.strip())
+def pr(w,name):
+    r=w.do("POST","/print",{"background":True})
+    if r:
+        f=f".duet/{name}.pdf"; open(f,"wb").write(base64.b64decode(r)); say("PRINT",name,len(r),subprocess.run([".duet/pdf",f,OUT+f"print2-{name}"],capture_output=True,text=True).stdout.strip())
+def print2(w):   # the first screens again, with time to settle, and a screen in the middle
+    for i,go in ((1,lambda:w.click("Start",wait=1)),(3,None),(5,lambda:line(w,"black",4))):
+        w.go(i); time.sleep(4); w.shot(f"p{i}-first"); pr(w,f"{i}-a-first"); time.sleep(2); pr(w,f"{i}-b-again")
+        if go: go(); time.sleep(1); w.shot(f"p{i}-mid"); pr(w,f"{i}-c-mid")
 def f1(w):
     w.click("Start",wait=.5)
     for a in ["Found it","Can’t find it","I’m not sure","Behind my eyes","Can’t find it","A thought"]: w.click(a,wait=.8)
@@ -128,10 +136,11 @@ if __name__=="__main__":
     plan=sys.argv[1:]
     if "probe" in plan: w=W(4445); w.go(1); w.shot("probe"); w.do("DELETE",""); w.p.kill(); sys.exit(0)
     if "hand" in plan: hand(); subprocess.run(["osascript","-e",'tell application "Safari" to quit']); time.sleep(2)
-    if "walk" in plan or "print" in plan:
+    if {"walk","print","print2"}&set(plan):
         w=E() if "engine" in plan else W()
         if "engine" in plan: say("The engine", w.js("return navigator.userAgent")); w.do("POST","/window/rect",{"width":1280,"height":720})
         if "walk" in plan: walk(w)
         if "print" in plan: print_(w)
+        if "print2" in plan: print2(w)
         w.do("DELETE",""); w.p.kill()
     say("END")
