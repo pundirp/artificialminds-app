@@ -41,4 +41,17 @@ static id symbol(const char *name) {
         return [NSString stringWithFormat:@"%@%@", [v boolValue] ? @"E" : @"-", traits && d[traits] ? [NSString stringWithFormat:@"%llx", [d[traits] unsignedLongLongValue]] : @""];
     } @catch (NSException *e) { return nil; }
 }
+/// The double tap of VoiceOver on one thing: the element's own "activate", without a finger. "done", or what went wrong.
++ (NSString *)press:(id)snapshot {
+    if (!iface) return @"no interface";
+    @try {
+        id element = [snapshot valueForKey:@"accessibilityElement"];
+        if (!element) return @"no element";
+        SEL s = NSSelectorFromString(@"performAction:onElement:value:error:");
+        if (![iface respondsToSelector:s]) return @"no method";
+        NSError *err = nil;
+        BOOL ok = ((BOOL (*)(id, SEL, int, id, id, NSError **))objc_msgSend)(iface, s, 2010, element, nil, &err);
+        return ok ? @"done" : [NSString stringWithFormat:@"refused %ld", (long)err.code];
+    } @catch (NSException *e) { return e.name; }
+}
 @end

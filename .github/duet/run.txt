@@ -1,7 +1,7 @@
-The five new pages from end to end, and the old faults
+What is new: cards guessed anew, quick taps, VoiceOver's press, pause, links, put back
 app: five pages before they go live
 devices: se max duo mini
 which: first
 wait: 5
 where: mac
-try: 195838
+try: 200531

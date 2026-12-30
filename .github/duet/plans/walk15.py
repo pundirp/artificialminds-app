@@ -4,6 +4,7 @@ _s=open(os.path.dirname(os.path.abspath(__file__))+"/walk14.py").read().split('i
 GAPS="Go to part 2"
 exec(_s)
 P={}
+WORDS=("Lift out “It”","Lift out “The lightning”","Lift out “I” from “I am reading this sentence”","Lift out “I” from “I feel curious”")
 # two fingers that go apart, as a reader zooms
 APART=lambda n,**k: V("pair",n,**dict(dict(a=[.45,.42,.12,.25],b=[.55,.5,.88,.7],settle=1.2,shot=True,list=True),**k))
 UP=lambda n: mirror(n,line="x",each=False,look=False)[:-3]    # Mirror Search up to step 7, the field not yet pressed
@@ -32,6 +33,79 @@ def light15(p): return light(p)
 P["one"]=[{"all":all5("u",(3,3,3,3,3))},
  {"all":zooms("r",REOPEN)+keep("r",REOPEN)+typing("r",REOPEN),"mini":typing("r",REOPEN)+zooms("r",REOPEN)},
  {"duo":holes("h",REOPEN),"se":zooms("q",INAPP)+keep("q",INAPP)+typing("q",INAPP)+[V("insafari","back")],"max":typing("q",INAPP)+zooms("q",INAPP)+[V("insafari","back")],"mini":holes("h",REOPEN)}]
+
+# ---- what is new ----
+def grammar(p,order=(0,1,2,3),start=True):
+    a=[OPEN(3,p+"-first")] if start else []
+    return a+[T(p+"-w%d"%k,WORDS[i],settle=1.2,shot=True,list=True) for k,i in enumerate(order,1)]+[T(p+"-mean",MEAN,settle=1.0,shot=True,list=True)]
+G=lambda want,n="g",**k: V("card",n,want=want,**dict(dict(settle=1.3),**k))
+NX=lambda n="n",**k: T(n,"Next",**dict(dict(settle=1.0),**k))
+PASS=lambda n="again",**k: V("passage",n,**dict(dict(settle=1.0,shot=True),**k))
+CARDXY=lambda at,oy=130: {"has":"Who wrote this?","type":"text","at":at,"oy":oy,"ox":60}
+B=lambda w,at: {"label":w,"at":at}
+SEE=lambda n: T(n,"See results",settle=1.2,shot=True,list=True)
+def cards15():
+    # every card guessed wrong first; the card tapped, guessed anew and right; the score keeps the first
+    a=[OPEN(2,"k1-first"),START("s"),V("film","film-card",settle=.2),G("wrong","k1-g1",shot=True,list=True),PASS("k1-again1",list=True),G("right","k1-new1",shot=True,list=True),PASS("k1-again1b"),V("tapxy","k1-shut",x=.5,y=.4,settle=1,shot=True),V("cut","c"),V("list","k1-l")]
+    a+=[T("k1-next-anyway","Next",settle=1.0,shot=True,list=True)]
+    for i in range(2,8): a+=[G("wrong","k1-g%d"%i),PASS("k1-again%d"%i,shot=i<4),G("right","k1-new%d"%i,shot=i<4),NX("k1-n%d"%i)]
+    a+=[G("wrong","k1-g8"),SEE("k1-end"),EXP("k1-score","You got 0 of 8",wait=1)]
+    # the review at the end
+    a+=[T("k1-row1",has="William James, 1890",type="button",settle=1,shot=True,list=True),T("k1-row2",has="Gemini Neon, 2026",type="button",settle=1,shot=True),T("k1-row1b",has="William James, 1890",type="button",settle=1,shot=True)]
+    a+=[SBACK("k1-sback"),V("bar","k1-fwd",any=["ForwardButton","Forward"],wait=1,settle=1.2,shot=True)]
+    return a
+def fast15():
+    a=[REOPEN(2,"f1"),V("twice","f1-start2",label="Start",settle=1.2,shot=True),V("film","film-fast",settle=.2)]
+    a+=[V("seq","f1-both",taps=[B("Human",0),B("Machine",.03)],settle=1.4,shot=True,list=True),NX("f1-n1")]
+    a+=[V("seq","f1-early-next",taps=[B("Machine",0),B("Next",.15)],settle=1.4,shot=True),V("read","f1-r1",texts=["of 8"])]
+    a+=[V("seq","f1-early-next2",taps=[B("Machine",0),B("Next",.35)],settle=1.4,shot=True),V("read","f1-r2",texts=["of 8"])]
+    a+=[V("seq","f1-card-mid",taps=[B("Human",0),CARDXY(.12)],settle=1.4,shot=True,list=True),V("seq","f1-card-mid2",taps=[CARDXY(0),CARDXY(.15),CARDXY(.3)],settle=1.4,shot=True,list=True),V("read","f1-r3",texts=["of 8"])]
+    a+=[V("seq","f1-guess-mid",taps=[B("Machine",0),CARDXY(.2),B("Human",.4)],settle=1.4,shot=True),V("cut","c"),V("read","f1-r4",texts=["of 8"])]
+    a+=[REOPEN(2,"f2"),START("s"),V("seq","f2-rush",taps=[x for i in range(4) for x in (B("Human",i*.5),B("Next",i*.5+.25))],settle=1.5,shot=True),V("read","f2-r1",texts=["of 8"]),V("seq","f2-rush2",taps=[x for i in range(4) for x in (B("Machine",i*.9),B("Next",i*.9+.5))],settle=1.5,shot=True,list=True),V("read","f2-r2",texts=["of 8","You got"])]
+    return a
+def early15():   # an earlier card by its picture in the row; Safari's Back in the middle; away and back
+    a=[REOPEN(2,"b1"),START("s"),G("right"),NX(),G("wrong"),NX(),T("b1-first",has="Susan Blackmore, 2009",type="button",settle=1.2,shot=True,list=True),PASS("b1-first-again"),G("wrong","b1-first-new",shot=True),T("b1-backto",has="Back to card",wait=2,settle=1.2,shot=True,list=True),G("right"),V("app","b1-app",settle=1),WAIT(5),V("front","b1-front",settle=1.2),S("b1-after"),NX()]
+    for i in range(4): a+=[G("right"),NX()]
+    a+=[G("right"),SEE("b1-end"),EXP("b1-score","You got 7 of 8",wait=1),AGAIN("b1-new"),START("s"),G("right","b1-newg",shot=True)]
+    return a
+def turn15():
+    a=[REOPEN(2,"t2"),START("s")]+TURN("t2a")+[G("right")]+TURN("t2b")+[PASS("t2-again")]+TURN("t2c")+[dict(ROT("left","t2-side"),shot=True),G("wrong","t2-sg",shot=True,list=True),T("t2-sn","Next",settle=1.1,shot=True),G("right","t2-sg2",shot=True,list=True),PASS("t2-sagain"),G("wrong","t2-sg3",shot=True),V("seq","t2-turnmid",taps=[B("Next",0)],settle=.5),V("card","t2-mid",want="right",settle=0),dict(ROT("portrait","t2-mid-up"),shot=True,list=True)]
+    return a
+VO=lambda w,n=None,**k: V("vo",n or "vo-"+w.replace(" ","-").lower(),label=w,**dict(dict(settle=1.2),**k))
+def voice15():
+    a=[REOPEN(2,"v2"),VO("Start",shot=True),V("speak","v2-s1"),VO("Human","v2-g1",shot=True),V("speak","v2-s2"),VO("Hide author","v2-hide",shot=True),V("speak","v2-s3"),VO("Show author","v2-show",shot=True),V("speak","v2-s4",settle=0),VO("Hide author","v2-hide2"),VO("Machine","v2-g1b",shot=True),VO("Next","v2-n1",shot=True)]
+    for i,x in enumerate("mmhmhhm",2): a+=[VO("Human" if x=="h" else "Machine","v2-g%d"%i),VO("Next" if i<8 else "See results","v2-n%d"%i,shot=i==8)]
+    return a+[V("read","v2-score",texts=["You got"]),V("speak","v2-send")]
+def movie15():
+    PA=lambda n: T(n,"Pause the blinking",settle=.6,shot=True,list=True)
+    a=[OPEN(4,"m1-first"),T("s","Start",settle=2),V("change","m1-eggs",pic="eggs",settle=1.4,shot=True,list=True),PA("m1-pause"),V("shot","m1-still",settle=0,burst=8,gap=.12),V("app","m1-app",settle=1),WAIT(4),V("front","m1-front",settle=1),V("shot","m1-still2",settle=0,burst=5,gap=.15),L("m1-paused-l"),T("m1-go","Go on",wait=2,settle=.8,shot=True,list=True),PA("m1-pause2"),T("m1-out","Take the blinks out",settle=1.2,shot=True,list=True),T("m1-in","Put the blinks back",settle=1.2,shot=True,list=True)]
+    a+=[PA("m1-pause3"),T("m1-n1","Next picture",settle=2,shot=True,list=True),T("m1-pause4","Pause the blinking",wait=2,settle=.6,shot=True),T("m1-show","Show me",settle=1.4,shot=True,list=True),V("shot","m1-still3",settle=0,burst=6,gap=.15),T("m1-back","Back",settle=1.5,shot=True,list=True),T("m1-n1b","Next picture",settle=1.6,shot=True,list=True),T("x","Show me",wait=2,settle=1),T("m1-n2","Next picture",settle=1.8),T("m1-show3","Show me",settle=1.2),T("m1-part2","Go to part 2",settle=1.2,shot=True),T("m1-back2","Back",settle=1.4,shot=True,list=True),T("m1-part2b","Go to part 2",settle=1.2),T("g","Close all the gaps",settle=1.6),T("m","What does this mean?",settle=1.2,list=True)]
+    a+=[T("m1-link1",has="Still Point",type="link",nth=0,settle=3,shot=True),V("url","m1-u1"),V("bar","m1-tabs",any=["TabOverviewButton"],wait=2,settle=1.5,shot=True),V("list","x")]
+    return a
+def links15(): # each of the two links on its own
+    a=[]
+    for n,h in (("l1","Still Point"),("l2","Rensink")):
+        a+=[REOPEN(4,n),T("s","Start",settle=2)]
+        for i in range(3): a+=[T("x","Show me",settle=.9),T("y","Next picture" if i<2 else GAPS,settle=1.4)]
+        a+=[T("g","Close all the gaps",settle=1.4),T("m",MEAN,settle=1.2),DOWN(n+"-down",speed=700,list=True),T(n+"-tap",has=h,type="link",nth=0,settle=4,shot=True),V("url",n+"-url"),V("chrome",n+"-bars",settle=0)]
+    return a
+def back15():   # Put them back, a link at every width
+    P4=lambda n: [T(n+"-w%d"%i,w,settle=.9,shot=i==3) for i,w in enumerate(WORDS)]
+    PB=lambda n: T(n,"Put them back",settle=1.3,shot=True,list=True)
+    a=[OPEN(3,"p-first"),T("p-w",WORDS[0],settle=1,shot=True),PB("p-back1")]+P4("p1")+[PB("p-back2")]+P4("p2")+[T("p-one","Put “It” back",settle=1.1,shot=True),T("p-one2",WORDS[0],settle=1.1),V("twice","p-twice",label="Put them back",settle=1.4,shot=True,list=True)]
+    a+=[V("seq","p-fast",taps=[{"label":WORDS[0],"at":0},{"label":WORDS[1],"at":.15},{"label":WORDS[2],"at":.3},{"label":WORDS[3],"at":.45}],settle=1.6,shot=True,list=True),PB("p-back3")]+P4("p3")+[T("p-mean",MEAN,settle=1.1,shot=True,list=True),SBACK("p-sback")]
+    return a+[PB("p-back4"),V("read","p-r",texts=["Lift out","Put"])]
+def red15(): return [OPEN(5,"r-first"),LQ("r-red","red",4,shot=True,list=True),LQ("r-black","black",6,shot=True),REOPEN(5,"r2"),ROT("left"),LQ("r-side-black","black",4,plain=True,shot=True,list=True),ROT("portrait")]
+def bars15():   # the button that moves on, with no scroll by hand and then after one short scroll, where Safari's bar lies on it
+    a=[]
+    F=lambda n: DOWN(n,y1=.6,y2=.35,speed=900,settle=1.0)
+    a+=[OPEN(3,"w3")]+[T("x",w,settle=.9) for w in WORDS]+[S("w3-all"),V("quick","w3-mean",label=MEAN,settle=1.2,shot=True)]
+    a+=[REOPEN(3,"w3b")]+[T("x",w,settle=.9) for w in WORDS[:3]]+[F("w3b-f"),V("quick","w3b-last",label=WORDS[3],settle=1.2,shot=True),V("quick","w3b-mean",label=MEAN,settle=1.2,shot=True)]
+    a+=[REOPEN(4,"w4"),T("s","Start",settle=2)]
+    for i in range(3): a+=[V("quick","w4-show%d"%i,label="Show me",settle=1.1,shot=i==0),V("quick","w4-n%d"%i,label="Next picture" if i<2 else GAPS,settle=1.6,shot=True)]
+    a+=[F("w4-f"),V("quick","w4-close",label="Close all the gaps",settle=1.6,shot=True),V("quick","w4-mean",label=MEAN,settle=1.2,shot=True)]
+    return a+[REOPEN(5,"w5"),LQ("b","black",4),LQ("r","red",7),V("quick","w5-mean",label=MEAN,settle=1.3,shot=True)]
+P["two"]=[{"all":cards15()+fast15()},{"all":early15()+turn15()+voice15()},{"all":movie15()+back15()+red15()},{"se":bars15()+links15(),"duo":bars15()+links15(),"max":bars15()+holes("h",REOPEN),"mini":links15()}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

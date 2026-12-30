@@ -321,6 +321,20 @@ final class DuetSafari: XCTestCase {
                 e.children.forEach(go)
             }
             go(snap); return "\(ready), \(n) stops"
+        case "vo":      // what VoiceOver's double tap does: the thing's own action, no finger on the glass
+            guard let sp = NSClassFromString("AMDuetSpeak") as? NSObject.Type else { return "none" }
+            _ = sp.perform(NSSelectorFromString("start")); let want = s["label"] as? String ?? "", end = Date().addingTimeInterval(num(s, "wait", 4))
+            repeat {
+                var hit: XCUIElementSnapshot?
+                func seek(_ e: XCUIElementSnapshot) { if hit != nil { return }; if e.elementType != .staticText && e.label.replacingOccurrences(of: "\u{00A0}", with: " ").hasPrefix(want) && !e.label.isEmpty { hit = e; return }; e.children.forEach(seek) }
+                if let snap = try? webview().snapshot() { seek(snap) }
+                if let h = hit { return "VoiceOver's press on '\(h.label.prefix(60))' \(box(h.frame)): " + ((sp.perform(NSSelectorFromString("press:"), with: h)?.takeUnretainedValue() as? String) ?? "?") }
+                nap(0.3)
+            } while Date() < end
+            return "NOT FOUND \(want)"
+        case "passage": // a finger on the words of the card that shows
+            guard let i = page().filter({ $0.kind == .staticText && $0.label.count > 50 && !$0.label.contains("asked to look") && $0.frame.width > 100 && $0.frame.height > 40 }).first else { return "NOT FOUND the passage" }
+            point(CGPoint(x: i.frame.midX, y: i.frame.midY)).tap(); return "a tap on the card's words: \(line(i))"
         case "audit":
             var n = 0
             do { try safari.performAccessibilityAudit(for: .all) { i in n += 1; let e = i.element; self.say("      AUDIT \(i.compactDescription) | '\((e?.label ?? "").prefix(80))' \(self.box(e?.frame ?? .zero))"); return true } } catch { return "stopped \(String(describing: error).prefix(100))" }
