@@ -390,6 +390,7 @@ final class AppModel {
         launch = LaunchState.resolve(hasIndex: index != nil, online: online, loading: false)
         openPending()
         #if DEBUG
+        if TestSwitch.force("CRASH") { try? await Task.sleep(for: .seconds(1)); Task.detached { print(Self.aCrashMadeOnPurpose([1])) } }
         if let later = TestSwitch.askAgainAt {
             try? await Task.sleep(for: .seconds(later))
             await refresh(force: true)
@@ -790,6 +791,9 @@ final class AppModel {
 
     /// The words for Search on the site, and whether they are still to come.
     @ObservationIgnored private lazy var words = SearchWords(client: client, folder: AppPaths.index) { Self.isConnectionFailure($0) }
+
+    /// SCRATCH, never merge: a crash made on purpose.
+    nonisolated static func aCrashMadeOnPurpose(_ list: [Int]) -> Int { list[list.count + 3] }
 
     private func refreshSearchIndex() async {
         guard let index else { return }

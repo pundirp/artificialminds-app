@@ -1156,7 +1156,7 @@ struct SiteWebView: UIViewRepresentable {
         func escape(_ done: @escaping (Bool) -> Void) {
             guard let web else { done(false); return }
             let model = parent.model
-            web.evaluateJavaScript("window.__amEscape ? window.__amEscape() : false", in: nil, in: SiteWebView.world) { result in
+            web.evaluateJavaScript("false", in: nil, in: SiteWebView.world) { result in
                 // WebKit calls back on the main thread.
                 MainActor.assumeIsolated {
                     var used = false

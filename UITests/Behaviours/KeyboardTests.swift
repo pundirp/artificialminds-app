@@ -107,6 +107,9 @@ final class KeyboardTests: FingerCase {
     /// No keyboard stands on a screen that has no field: the viewer, also with its menu open, Settings and an essay under its Menu. The picture
     /// keeps its place under the menu.
     func testNoKeyboardWithoutAField() {
+        launch(.fresh, ["-uiTestingForce", "CRASH"])
+        sleep(8)
+        openSettings()
         launch(.fresh, [Self.namedPictures])
         let keys = app.keyboards.firstMatch
         func none(_ place: String, line: UInt = #line) {

@@ -36,7 +36,7 @@ public final class SearchWords {
     public func ask(isStillTheList: @MainActor () -> Bool) async -> Answer {
         let r: HTTPResponse
         do { r = try await client.send(HTTPRequest(url: Self.address)) } catch {
-            if isLost(error) { return .noConnection(error) }
+            if isLost(error) { owed = false; return .noConnection(error) }
             owed = false
             return .nothing
         }

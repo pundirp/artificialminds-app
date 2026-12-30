@@ -141,7 +141,7 @@ public actor IndexSync {
         // A newer request has already settled the index: this older answer says nothing newer.
         if number < settled, response.status == 200 || response.status == 304 { return .unchanged }
         // The site has answered. A broken list, or one that finds no room here, does not get better by asking on: the next one is asked for in its time.
-        owed = false
+        if response.status != 200 || (try? IndexDecoder.decode(response.body)) != nil { owed = false }     // SCRATCH FAULT: as it was
         if response.status == 304 {
             settled = number
             meta.lastSuccess = now; saveMeta()
