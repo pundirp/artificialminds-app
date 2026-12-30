@@ -133,6 +133,8 @@ final class DeepPageAssetsTests: XCTestCase {
             ("<div style=\"background-image:url( 'bg.webp' )\"></div><style>.x{background:URL(\"/u.png\")}</style>", ["a/bg.webp", "u.png"]),
             ("<div data-full=\"/big.webp\" data-layers='/l.webp'></div>", ["big.webp", "l.webp"]),
             ("<span class=\"dg\" data-full=\"45000000\">45 million</span>", []),
+            // Where the Light Begins puts its ten drawings together in a script (30 December 2026).
+            ("<script>f('<li><img src=\"c08-'+d[1]+'.webp\" alt=\"\">'+t+'<img src=\"whole.webp\">')</script>", ["a/whole.webp"]),
             ("<img src=\"my pic.webp\">", ["a/my%20pic.webp"]),
             ("<img src=\"https://www.artificial-minds.org/w.webp\">", ["https://www.artificial-minds.org/w.webp"]),
             ("<img src=\"amsite://artificial-minds.org/m.webp\">", ["m.webp"]),

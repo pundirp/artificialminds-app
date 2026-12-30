@@ -62,8 +62,8 @@
    "project": "2",
    "status": "live",
    "lang": "en",
-   "hash": "ea9fbfa19e10ebeb8273ca2e6a655eefd8e57ac1c895307831042fceb02b7b2b",
-   "bytes": 721573,
+   "hash": "1793f4abdae63ff9086cd56e6f293e74e76c4ba68286892a044c54d290b33392",
+   "bytes": 722133,
    "chapters": [
     {
      "num": "I",
@@ -101,8 +101,8 @@
    "url": "https://artificial-minds.org/can-artificial-minds-feel/c01-mirror-search.html",
    "date": "2026-09",
    "modified": "2026-12-09",
-   "description": "Look inside for the one who experiences, in ninety seconds and nine paced lines. Then read what an artificial mind reported on the same search, and what an empty result can and cannot prove.",
-   "subtitle": "Try to catch the one doing the reading.",
+   "description": "Seven small steps to look for the one in you who is doing the looking. It takes about two minutes. At the end you can write one line and see it beside a line by an artificial mind.",
+   "subtitle": "Try to find the one doing the looking.",
    "card": {
     "url": "https://artificial-minds.org/can-artificial-minds-feel/sketch-01-mirror-search.webp",
     "width": 203,
@@ -120,8 +120,8 @@
    "label": "Experiment 1",
    "status": "live",
    "lang": "en",
-   "hash": "8d328a60762454acdcf7dc7613277ef49a0605927885ab16a917ee8307247bcc",
-   "bytes": 295247
+   "hash": "1944a66aad029e9b2d89cd109aab81024de4b6099e3e1cb21ab39e88510bd6d5",
+   "bytes": 354235
   },
   {
    "id": "human-or-machine",
@@ -130,7 +130,7 @@
    "url": "https://artificial-minds.org/can-artificial-minds-feel/c03-two-reports.html",
    "date": "2026-09",
    "modified": "2026-12-09",
-   "description": "Ten sentences about looking inside for the one who experiences. Five come from people, from Hume to Douglas Harding, and five from an artificial mind. Can you spot the AI? Choose, then reveal.",
+   "description": "Eight short texts about looking inside yourself. People wrote four of them and three AIs wrote the other four. Guess who wrote each one.",
    "subtitle": "Guess who wrote each one.",
    "card": {
     "url": "https://artificial-minds.org/can-artificial-minds-feel/sketch-02-human-or-machine.webp",
@@ -149,8 +149,8 @@
    "label": "Experiment 2",
    "status": "live",
    "lang": "en",
-   "hash": "64086d143af1f677d97d10191f7f70372ac442fd808d0b37a06c04d9fa8a76ba",
-   "bytes": 379062
+   "hash": "62fe57148c72ff70a89523965ef867b3e619cdc3a6aa89c4c96c7b2487e66603",
+   "bytes": 330439
   },
   {
    "id": "grammar-trap",
@@ -159,7 +159,7 @@
    "url": "https://artificial-minds.org/can-artificial-minds-feel/c05-grammar-trap.html",
    "date": "2026-09",
    "modified": "2026-12-09",
-   "description": "Tap the red word to take the subject out of four sentences and watch the experience they describe stay the size it was. It is raining. The lightning flashes. I feel curious. Why a machine says I.",
+   "description": "Tap the red word to take the subject out of four sentences, such as “It is raining”. Then look at what is left, and read why a machine says “I”.",
    "subtitle": "Take the word I out. See what is left.",
    "card": {
     "url": "https://artificial-minds.org/can-artificial-minds-feel/sketch-03-grammar-trap.webp",
@@ -178,8 +178,8 @@
    "label": "Experiment 3",
    "status": "live",
    "lang": "en",
-   "hash": "c80f0723789c6ca5de7c949a5c24a9a4b0aa500556a077cf6f67eae31d8576b1",
-   "bytes": 333777
+   "hash": "a4b8b40dbb37f28d9dd617ca1f117dffc576e70d940b0a5efaeaee9ce1d72d22",
+   "bytes": 324178
   },
   {
    "id": "stitched-movie",
@@ -188,7 +188,7 @@
    "url": "https://artificial-minds.org/can-artificial-minds-feel/c09-stitched-movie.html",
    "date": "2026-09",
    "modified": "2026-12-09",
-   "description": "Is consciousness continuous? Run a change blindness flicker, count your own blinks and eye jumps, and see why an unbroken stream cannot be what separates humans from artificial minds.",
+   "description": "One thing in each picture comes and goes. Try to find it. Then close the gaps in three picture strips. It takes about three minutes.",
    "subtitle": "Check whether experience really runs unbroken.",
    "card": {
     "url": "https://artificial-minds.org/can-artificial-minds-feel/sketch-04-stitched-movie-r10.webp",
@@ -207,8 +207,8 @@
    "label": "Experiment 4",
    "status": "live",
    "lang": "en",
-   "hash": "67771d0da42e4a3f3c2aac28d71315f249dd32dbfbf9bc2d74e63b4e9b374152",
-   "bytes": 307909
+   "hash": "aefb965179c19c6d3da6a67f70ea24deafbb498217bfcca120221b6a3e498ce5",
+   "bytes": 348659
   },
   {
    "id": "where-the-light-begins",
@@ -217,8 +217,8 @@
    "url": "https://artificial-minds.org/can-artificial-minds-feel/c08-where-light-begins.html",
    "date": "2026-09",
    "modified": "2026-12-09",
-   "description": "Where does consciousness begin? Drag a line down a column of ten, from an adult human to a stone, then place artificial minds on it. Every spot gets the strongest argument against it.",
-   "subtitle": "Draw the line where feeling starts. Then place the artificial mind.",
+   "description": "There is a list of ten things, from an adult to a stone. Drag one line to where you think feeling ends. Drag a second line to where you think artificial minds belong.",
+   "subtitle": "Draw the line where feeling ends. Then draw one for artificial minds.",
    "card": {
     "url": "https://artificial-minds.org/can-artificial-minds-feel/sketch-05-where-light-begins.webp",
     "width": 435,
@@ -236,8 +236,8 @@
    "label": "Experiment 5",
    "status": "live",
    "lang": "en",
-   "hash": "7ba933b2e15bda070158e3292a266bee903607bbf72666ddc121a2d8107a4945",
-   "bytes": 333319
+   "hash": "503d12738bf058662842811cbf212166711249c275eea0c16da9794bb3bca57a",
+   "bytes": 358165
   },
   {
    "id": "2b",
@@ -263,8 +263,8 @@
    "project": "3",
    "status": "live",
    "lang": "en",
-   "hash": "8b65feba30c8965cf4b0819941e678911e3fe3b07a551120106e3632c7ecf25e",
-   "bytes": 593434,
+   "hash": "acbf1bc9f91ce23b822f345c3bbcc03f6de45cd8652182d11d25c9ece6f945c8",
+   "bytes": 593993,
    "chapters": [
     {
      "num": "1",
@@ -427,8 +427,8 @@
    "project": "4",
    "status": "live",
    "lang": "en",
-   "hash": "6c7c8c5fa135830e3ef58c7b54301ab71918531984735f12d113a86d8d45effa",
-   "bytes": 535806,
+   "hash": "1383797602efabcdbe5d91f67a1343d780bb680f6bdc07d11b19765862f70675",
+   "bytes": 536365,
    "chapters": [
     {
      "num": "1",
@@ -500,8 +500,8 @@
    "project": "5",
    "status": "live",
    "lang": "en",
-   "hash": "add41bd5727fae26927a8a6cce5994faebc2f36467d106c34e0080a354af142f",
-   "bytes": 951116,
+   "hash": "c16ca568f629284875fd0ee2cf270243f8b4dc5f8ebea4fd9654cc71734a0531",
+   "bytes": 951675,
    "chapters": [
     {
      "num": "1",
@@ -637,8 +637,8 @@
    "project": "6",
    "status": "live",
    "lang": "en",
-   "hash": "cb8992e2f5b14fe6ee27a9c5c917144916fc2ff58adc9bc79ff7480f780fc2fb",
-   "bytes": 547506,
+   "hash": "5e0af41d572ef37919c0b5d4f067322ddad74424adb72f4c8141652334ae1792",
+   "bytes": 548065,
    "chapters": [
     {
      "num": "1",
@@ -709,8 +709,8 @@
    "project": "7",
    "status": "live",
    "lang": "en",
-   "hash": "8a1520d6e0cad08485931532f324d9bd8e5557480f2c337f991520d4a11f2946",
-   "bytes": 340797,
+   "hash": "a8a17a1fa2267c5921cac081488357a7d5729b8657e4ecfbe5feb29ac4ab3239",
+   "bytes": 341356,
    "chapters": [
     {
      "num": "",
@@ -774,8 +774,8 @@
    "project": "8",
    "status": "live",
    "lang": "en",
-   "hash": "f08b3c9724f25ec28623a63ca02e4d43ad3a09980c5c430e8420e74fc85ad080",
-   "bytes": 934300,
+   "hash": "97ba136c6dbdf5232eec5de2abd2661bdeacf6b52d7275b1d946a405e46be124",
+   "bytes": 934859,
    "chapters": [
     {
      "num": "1",
@@ -892,8 +892,8 @@
    "project": "9",
    "status": "live",
    "lang": "en",
-   "hash": "3fb1fe09cc5ed5ea59499337fea78130f73fd2ef951ccb0597e52a847f1904ab",
-   "bytes": 733390,
+   "hash": "a7c20869562dec1bc2dde9a1eebdb75598cf3d356f98fe071835c62c4619e6b3",
+   "bytes": 733949,
    "chapters": [
     {
      "num": "",
@@ -937,8 +937,8 @@
    "project": "10",
    "status": "live",
    "lang": "en",
-   "hash": "ce3192d9154f63c372918dd721fa08fd4f01f22067a981d95116b1c592ffe38f",
-   "bytes": 671449,
+   "hash": "931bd47319a70e4700484a42ded4904536a93ba44d80f25d31e72a49a9974bef",
+   "bytes": 672008,
    "chapters": [
     {
      "num": "1",
@@ -1033,8 +1033,8 @@
    "project": "11",
    "status": "live",
    "lang": "en",
-   "hash": "facb5c6af3012f88f795bb9af7d0a87b4c04f38a5dbde62fa21dc8e1d2190d70",
-   "bytes": 675636,
+   "hash": "da959530e51a43c38787baa1d827a9c5d9605a2319e8d5efd0fa2503d4640e75",
+   "bytes": 676195,
    "chapters": [
     {
      "num": "I",
@@ -1156,8 +1156,8 @@
    "project": "12",
    "status": "live",
    "lang": "en",
-   "hash": "7f1c0dc06cec6cbf53f5845783ac85327e011663b30a1eeec163eb251f81370c",
-   "bytes": 474860,
+   "hash": "5c3313a3cb184d275045b4ba0209e5f2dbc54896ce58694b530fe3d827868812",
+   "bytes": 475419,
    "chapters": [
     {
      "num": "1",
