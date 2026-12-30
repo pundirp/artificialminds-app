@@ -2,477 +2,577 @@
 "all": [
 {
 "do": "open",
-"name": "k1-first",
-"path": "can-artificial-minds-feel/c03-two-reports.html",
-"has": "Human or Machine?",
-"settle": 1.5,
-"shot": true,
-"list": true
+"name": "z",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
 },
 {
 "do": "tap",
 "name": "s",
 "label": "Start",
-"settle": 1.0
+"settle": 2
 },
 {
-"do": "film",
-"name": "film-card",
-"settle": 0.2
-},
-{
-"do": "card",
-"name": "k1-g1",
-"want": "wrong",
-"settle": 1.3,
+"do": "twice",
+"name": "z-show-7",
+"gapp": 0.07,
+"settle": 1.4,
 "shot": true,
-"list": true
+"label": "Show me"
 },
 {
-"do": "passage",
-"name": "k1-again1",
-"settle": 1.0,
-"shot": true,
-"list": true
-},
-{
-"do": "card",
-"name": "k1-new1",
-"want": "right",
-"settle": 1.3,
-"shot": true,
-"list": true
-},
-{
-"do": "passage",
-"name": "k1-again1b",
-"settle": 1.0,
-"shot": true
-},
-{
-"do": "tapxy",
-"name": "k1-shut",
-"x": 0.5,
-"y": 0.4,
-"settle": 1,
-"shot": true
-},
-{
-"do": "cut",
-"name": "c"
-},
-{
-"do": "list",
-"name": "k1-l"
-},
-{
-"do": "tap",
-"name": "k1-next-anyway",
-"label": "Next",
-"settle": 1.0,
-"shot": true,
-"list": true
-},
-{
-"do": "card",
-"name": "k1-g2",
-"want": "wrong",
-"settle": 1.3
-},
-{
-"do": "passage",
-"name": "k1-again2",
-"settle": 1.0,
-"shot": true
-},
-{
-"do": "card",
-"name": "k1-new2",
-"want": "right",
-"settle": 1.3,
-"shot": true
-},
-{
-"do": "tap",
-"name": "k1-n2",
-"label": "Next",
-"settle": 1.0
-},
-{
-"do": "card",
-"name": "k1-g3",
-"want": "wrong",
-"settle": 1.3
-},
-{
-"do": "passage",
-"name": "k1-again3",
-"settle": 1.0,
-"shot": true
-},
-{
-"do": "card",
-"name": "k1-new3",
-"want": "right",
-"settle": 1.3,
-"shot": true
-},
-{
-"do": "tap",
-"name": "k1-n3",
-"label": "Next",
-"settle": 1.0
-},
-{
-"do": "card",
-"name": "k1-g4",
-"want": "wrong",
-"settle": 1.3
-},
-{
-"do": "passage",
-"name": "k1-again4",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "card",
-"name": "k1-new4",
-"want": "right",
-"settle": 1.3,
-"shot": false
-},
-{
-"do": "tap",
-"name": "k1-n4",
-"label": "Next",
-"settle": 1.0
-},
-{
-"do": "card",
-"name": "k1-g5",
-"want": "wrong",
-"settle": 1.3
-},
-{
-"do": "passage",
-"name": "k1-again5",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "card",
-"name": "k1-new5",
-"want": "right",
-"settle": 1.3,
-"shot": false
-},
-{
-"do": "tap",
-"name": "k1-n5",
-"label": "Next",
-"settle": 1.0
-},
-{
-"do": "card",
-"name": "k1-g6",
-"want": "wrong",
-"settle": 1.3
-},
-{
-"do": "passage",
-"name": "k1-again6",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "card",
-"name": "k1-new6",
-"want": "right",
-"settle": 1.3,
-"shot": false
-},
-{
-"do": "tap",
-"name": "k1-n6",
-"label": "Next",
-"settle": 1.0
-},
-{
-"do": "card",
-"name": "k1-g7",
-"want": "wrong",
-"settle": 1.3
-},
-{
-"do": "passage",
-"name": "k1-again7",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "card",
-"name": "k1-new7",
-"want": "right",
-"settle": 1.3,
-"shot": false
-},
-{
-"do": "tap",
-"name": "k1-n7",
-"label": "Next",
-"settle": 1.0
-},
-{
-"do": "card",
-"name": "k1-g8",
-"want": "wrong",
-"settle": 1.3
-},
-{
-"do": "tap",
-"name": "k1-end",
-"label": "See results",
-"settle": 1.2,
-"shot": true,
-"list": true
-},
-{
-"do": "expect",
-"name": "k1-score",
+"do": "read",
+"name": "z-show-7-z",
 "texts": [
-"You got 0 of 8"
+"Artificial Minds, home"
 ],
-"settle": 0,
-"wait": 1
-},
-{
-"do": "tap",
-"name": "k1-row1",
-"has": "William James, 1890",
-"type": "button",
-"settle": 1,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "k1-row2",
-"has": "Gemini Neon, 2026",
-"type": "button",
-"settle": 1,
-"shot": true
-},
-{
-"do": "tap",
-"name": "k1-row1b",
-"has": "William James, 1890",
-"type": "button",
-"settle": 1,
-"shot": true
-},
-{
-"do": "bar",
-"name": "k1-sback",
-"any": [
-"BackButton"
-],
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "bar",
-"name": "k1-fwd",
-"any": [
-"ForwardButton",
-"Forward"
-],
-"wait": 1,
-"settle": 1.2,
-"shot": true
+"settle": 0
 },
 {
 "do": "open",
-"name": "f1",
+"name": "z",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2
+},
+{
+"do": "twice",
+"name": "z-show-12",
+"gapp": 0.12,
+"settle": 1.4,
+"shot": true,
+"label": "Show me"
+},
+{
+"do": "read",
+"name": "z-show-12-z",
+"texts": [
+"Artificial Minds, home"
+],
+"settle": 0
+},
+{
+"do": "open",
+"name": "z",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2
+},
+{
+"do": "twice",
+"name": "z-show-20",
+"gapp": 0.2,
+"settle": 1.4,
+"shot": true,
+"label": "Show me"
+},
+{
+"do": "read",
+"name": "z-show-20-z",
+"texts": [
+"Artificial Minds, home"
+],
+"settle": 0
+},
+{
+"do": "open",
+"name": "z",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2
+},
+{
+"do": "twice",
+"name": "z-show-30",
+"gapp": 0.3,
+"settle": 1.4,
+"shot": true,
+"label": "Show me"
+},
+{
+"do": "read",
+"name": "z-show-30-z",
+"texts": [
+"Artificial Minds, home"
+],
+"settle": 0
+},
+{
+"do": "open",
+"name": "z",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "twice",
+"name": "z-start4",
+"gapp": 0.12,
+"settle": 1.4,
+"shot": true,
+"label": "Start"
+},
+{
+"do": "read",
+"name": "z-start4-z",
+"texts": [
+"Artificial Minds, home"
+],
+"settle": 0
+},
+{
+"do": "open",
+"name": "z",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2
+},
+{
+"do": "twice",
+"name": "z-hint",
+"gapp": 0.12,
+"settle": 1.4,
+"shot": true,
+"label": "Give me a hint"
+},
+{
+"do": "read",
+"name": "z-hint-z",
+"texts": [
+"Artificial Minds, home"
+],
+"settle": 0
+},
+{
+"do": "open",
+"name": "z",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Give me a hint",
+"settle": 1.2
+},
+{
+"do": "twice",
+"name": "z-hint2",
+"gapp": 0.12,
+"settle": 1.4,
+"shot": true,
+"label": "Another hint"
+},
+{
+"do": "read",
+"name": "z-hint2-z",
+"texts": [
+"Artificial Minds, home"
+],
+"settle": 0
+},
+{
+"do": "open",
+"name": "z",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2
+},
+{
+"do": "tap",
+"name": "sh",
+"label": "Show me",
+"settle": 1
+},
+{
+"do": "twice",
+"name": "z-out",
+"gapp": 0.12,
+"settle": 1.4,
+"shot": true,
+"label": "Take the blinks out"
+},
+{
+"do": "read",
+"name": "z-out-z",
+"texts": [
+"Artificial Minds, home"
+],
+"settle": 0
+},
+{
+"do": "open",
+"name": "z",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2
+},
+{
+"do": "tap",
+"name": "sh",
+"label": "Show me",
+"settle": 1
+},
+{
+"do": "twice",
+"name": "z-next",
+"gapp": 0.12,
+"settle": 1.4,
+"shot": true,
+"label": "Next picture"
+},
+{
+"do": "read",
+"name": "z-next-z",
+"texts": [
+"Artificial Minds, home"
+],
+"settle": 0
+},
+{
+"do": "open",
+"name": "z",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.9
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.6
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.9
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.6
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.9
+},
+{
+"do": "twice",
+"name": "z-part2",
+"gapp": 0.12,
+"settle": 1.4,
+"shot": true,
+"label": "Go to part 2"
+},
+{
+"do": "read",
+"name": "z-part2-z",
+"texts": [
+"Artificial Minds, home"
+],
+"settle": 0
+},
+{
+"do": "open",
+"name": "z",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.9
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.6
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.9
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.6
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.9
+},
+{
+"do": "tap",
+"name": "p",
+"label": "Go to part 2",
+"settle": 1
+},
+{
+"do": "twice",
+"name": "z-strip",
+"gapp": 0.12,
+"settle": 1.4,
+"shot": true,
+"has": "Two days",
+"type": "button"
+},
+{
+"do": "read",
+"name": "z-strip-z",
+"texts": [
+"Artificial Minds, home"
+],
+"settle": 0
+},
+{
+"do": "twice",
+"name": "z-close",
+"gapp": 0.12,
+"settle": 1.4,
+"shot": true,
+"label": "Close all the gaps"
+},
+{
+"do": "read",
+"name": "z-close-z",
+"texts": [
+"Artificial Minds, home"
+],
+"settle": 0
+},
+{
+"do": "open",
+"name": "z",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.2
+},
+{
+"do": "twice",
+"name": "z-start1",
+"gapp": 0.12,
+"settle": 1.4,
+"shot": true,
+"label": "Start"
+},
+{
+"do": "read",
+"name": "z-start1-z",
+"texts": [
+"Artificial Minds, home"
+],
+"settle": 0
+},
+{
+"do": "open",
+"name": "z",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 0.9
+},
+{
+"do": "twice",
+"name": "z-found",
+"gapp": 0.12,
+"settle": 1.4,
+"shot": true,
+"label": "Found it"
+},
+{
+"do": "read",
+"name": "z-found-z",
+"texts": [
+"Artificial Minds, home"
+],
+"settle": 0
+},
+{
+"do": "twice",
+"name": "z-back1",
+"gapp": 0.12,
+"settle": 1.4,
+"shot": true,
+"label": "Back"
+},
+{
+"do": "read",
+"name": "z-back1-z",
+"texts": [
+"Artificial Minds, home"
+],
+"settle": 0
+},
+{
+"do": "open",
+"name": "z",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 0.7
+},
+{
+"do": "tap",
+"name": "s1",
+"label": "Found it",
+"settle": 0.9
+},
+{
+"do": "tap",
+"name": "s2",
+"label": "Can’t find it",
+"settle": 0.9
+},
+{
+"do": "tap",
+"name": "s3",
+"label": "I’m not sure",
+"settle": 0.9
+},
+{
+"do": "tap",
+"name": "s4",
+"label": "Behind my eyes",
+"settle": 0.9
+},
+{
+"do": "tap",
+"name": "s5",
+"label": "Can’t find it",
+"settle": 0.9
+},
+{
+"do": "tap",
+"name": "s6",
+"label": "A thought",
+"settle": 0.9
+},
+{
+"do": "twice",
+"name": "z-keep",
+"gapp": 0.12,
+"settle": 1.4,
+"shot": true,
+"label": "Keep it to myself"
+},
+{
+"do": "read",
+"name": "z-keep-z",
+"texts": [
+"Artificial Minds, home"
+],
+"settle": 0
+},
+{
+"do": "open",
+"name": "z",
 "path": "can-artificial-minds-feel/c03-two-reports.html",
 "has": "Human or Machine?",
 "settle": 1.2
 },
 {
 "do": "twice",
-"name": "f1-start2",
-"label": "Start",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "film",
-"name": "film-fast",
-"settle": 0.2
-},
-{
-"do": "seq",
-"name": "f1-both",
-"taps": [
-{
-"label": "Human",
-"at": 0
-},
-{
-"label": "Machine",
-"at": 0.03
-}
-],
+"name": "z-start2",
+"gapp": 0.12,
 "settle": 1.4,
 "shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "f1-n1",
-"label": "Next",
-"settle": 1.0
-},
-{
-"do": "seq",
-"name": "f1-early-next",
-"taps": [
-{
-"label": "Machine",
-"at": 0
-},
-{
-"label": "Next",
-"at": 0.15
-}
-],
-"settle": 1.4,
-"shot": true
+"label": "Start"
 },
 {
 "do": "read",
-"name": "f1-r1",
+"name": "z-start2-z",
 "texts": [
-"of 8"
-]
-},
-{
-"do": "seq",
-"name": "f1-early-next2",
-"taps": [
-{
-"label": "Machine",
-"at": 0
-},
-{
-"label": "Next",
-"at": 0.35
-}
+"Artificial Minds, home"
 ],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "read",
-"name": "f1-r2",
-"texts": [
-"of 8"
-]
-},
-{
-"do": "seq",
-"name": "f1-card-mid",
-"taps": [
-{
-"label": "Human",
-"at": 0
-},
-{
-"has": "Who wrote this?",
-"type": "text",
-"at": 0.12,
-"oy": 130,
-"ox": 60
-}
-],
-"settle": 1.4,
-"shot": true,
-"list": true
-},
-{
-"do": "seq",
-"name": "f1-card-mid2",
-"taps": [
-{
-"has": "Who wrote this?",
-"type": "text",
-"at": 0,
-"oy": 130,
-"ox": 60
-},
-{
-"has": "Who wrote this?",
-"type": "text",
-"at": 0.15,
-"oy": 130,
-"ox": 60
-},
-{
-"has": "Who wrote this?",
-"type": "text",
-"at": 0.3,
-"oy": 130,
-"ox": 60
-}
-],
-"settle": 1.4,
-"shot": true,
-"list": true
-},
-{
-"do": "read",
-"name": "f1-r3",
-"texts": [
-"of 8"
-]
-},
-{
-"do": "seq",
-"name": "f1-guess-mid",
-"taps": [
-{
-"label": "Machine",
-"at": 0
-},
-{
-"has": "Who wrote this?",
-"type": "text",
-"at": 0.2,
-"oy": 130,
-"ox": 60
-},
-{
-"label": "Human",
-"at": 0.4
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "cut",
-"name": "c"
-},
-{
-"do": "read",
-"name": "f1-r4",
-"texts": [
-"of 8"
-]
+"settle": 0
 },
 {
 "do": "open",
-"name": "f2",
+"name": "z",
 "path": "can-artificial-minds-feel/c03-two-reports.html",
 "has": "Human or Machine?",
 "settle": 1.2
@@ -481,103 +581,103 @@
 "do": "tap",
 "name": "s",
 "label": "Start",
-"settle": 1.0
+"settle": 1
 },
 {
-"do": "seq",
-"name": "f2-rush",
-"taps": [
-{
-"label": "Human",
-"at": 0.0
-},
-{
-"label": "Next",
-"at": 0.25
-},
-{
-"label": "Human",
-"at": 0.5
-},
-{
-"label": "Next",
-"at": 0.75
-},
-{
-"label": "Human",
-"at": 1.0
-},
-{
-"label": "Next",
-"at": 1.25
-},
-{
-"label": "Human",
-"at": 1.5
-},
-{
-"label": "Next",
-"at": 1.75
-}
-],
-"settle": 1.5,
-"shot": true
-},
-{
-"do": "read",
-"name": "f2-r1",
-"texts": [
-"of 8"
-]
-},
-{
-"do": "seq",
-"name": "f2-rush2",
-"taps": [
-{
-"label": "Machine",
-"at": 0.0
-},
-{
-"label": "Next",
-"at": 0.5
-},
-{
-"label": "Machine",
-"at": 0.9
-},
-{
-"label": "Next",
-"at": 1.4
-},
-{
-"label": "Machine",
-"at": 1.8
-},
-{
-"label": "Next",
-"at": 2.3
-},
-{
-"label": "Machine",
-"at": 2.7
-},
-{
-"label": "Next",
-"at": 3.2
-}
-],
-"settle": 1.5,
+"do": "twice",
+"name": "z-human",
+"gapp": 0.12,
+"settle": 1.4,
 "shot": true,
-"list": true
+"label": "Human"
 },
 {
 "do": "read",
-"name": "f2-r2",
+"name": "z-human-z",
 "texts": [
-"of 8",
-"You got"
-]
+"Artificial Minds, home"
+],
+"settle": 0
+},
+{
+"do": "twice",
+"name": "z-next2",
+"gapp": 0.12,
+"settle": 1.4,
+"shot": true,
+"label": "Next"
+},
+{
+"do": "read",
+"name": "z-next2-z",
+"texts": [
+"Artificial Minds, home"
+],
+"settle": 0
+},
+{
+"do": "card",
+"name": "g",
+"want": "right",
+"settle": 1.3
+},
+{
+"do": "twice",
+"name": "z-card",
+"gapp": 0.12,
+"settle": 1.4,
+"shot": true,
+"has": "Who wrote this?",
+"type": "text",
+"oy": 130,
+"ox": 60
+},
+{
+"do": "read",
+"name": "z-card-z",
+"texts": [
+"Artificial Minds, home"
+],
+"settle": 0
+},
+{
+"do": "open",
+"name": "z",
+"path": "can-artificial-minds-feel/c05-grammar-trap.html",
+"has": "The Grammar Trap",
+"settle": 1.2
+},
+{
+"do": "twice",
+"name": "z-tile",
+"gapp": 0.12,
+"settle": 1.4,
+"shot": true,
+"label": "Lift out “It”"
+},
+{
+"do": "read",
+"name": "z-tile-z",
+"texts": [
+"Artificial Minds, home"
+],
+"settle": 0
+},
+{
+"do": "twice",
+"name": "z-put",
+"gapp": 0.12,
+"settle": 1.4,
+"shot": true,
+"label": "Put them back"
+},
+{
+"do": "read",
+"name": "z-put-z",
+"texts": [
+"Artificial Minds, home"
+],
+"settle": 0
 }
 ]
 }

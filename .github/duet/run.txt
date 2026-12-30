@@ -1,7 +1,7 @@
-What is new: cards guessed anew, quick taps, VoiceOver's press, pause, links, put back
+Which button zooms, two fingers, print on a phone, 150 percent
 app: five pages before they go live
-devices: se max duo mini
+devices: se max duo
 which: first
 wait: 5
 where: mac
-try: 200531
+try: 200726

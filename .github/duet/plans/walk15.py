@@ -106,6 +106,42 @@ def bars15():   # the button that moves on, with no scroll by hand and then afte
     a+=[F("w4-f"),V("quick","w4-close",label="Close all the gaps",settle=1.6,shot=True),V("quick","w4-mean",label=MEAN,settle=1.2,shot=True)]
     return a+[REOPEN(5,"w5"),LQ("b","black",4),LQ("r","red",7),V("quick","w5-mean",label=MEAN,settle=1.3,shot=True)]
 P["two"]=[{"all":cards15()+fast15()},{"all":early15()+turn15()+voice15()},{"all":movie15()+back15()+red15()},{"se":bars15()+links15(),"duo":bars15()+links15(),"max":bars15()+holes("h",REOPEN),"mini":links15()}]
+
+Z=lambda n: V("read",n,texts=["Artificial Minds, home"],settle=0)     # 112 points wide: not zoomed
+M3=[T("x","Show me",settle=.9),T("y","Next picture",settle=1.6),T("x","Show me",settle=.9),T("y","Next picture",settle=1.6),T("x","Show me",settle=.9)]
+def TW(n,g=.12,**k): return [V("twice",n,gapp=g,settle=1.4,shot=True,**k),Z(n+"-z")]
+def zoom15():
+    a=[]
+    for g in (.07,.12,.2,.3): a+=[REOPEN(4,"z"),T("s","Start",settle=2)]+TW("z-show-%d"%(g*100),g,label="Show me")
+    a+=[REOPEN(4,"z")]+TW("z-start4",label="Start")+[REOPEN(4,"z"),T("s","Start",settle=2)]+TW("z-hint",label="Give me a hint")+[REOPEN(4,"z"),T("s","Start",settle=2),T("h","Give me a hint",settle=1.2)]+TW("z-hint2",label="Another hint")
+    a+=[REOPEN(4,"z"),T("s","Start",settle=2),T("sh","Show me",settle=1)]+TW("z-out",label="Take the blinks out")+[REOPEN(4,"z"),T("s","Start",settle=2),T("sh","Show me",settle=1)]+TW("z-next",label="Next picture")
+    a+=[REOPEN(4,"z"),T("s","Start",settle=2)]+M3+TW("z-part2",label=GAPS)+[REOPEN(4,"z"),T("s","Start",settle=2)]+M3+[T("p",GAPS,settle=1)]+TW("z-strip",has="Two days",type="button")+TW("z-close",label="Close all the gaps")
+    a+=[REOPEN(1,"z")]+TW("z-start1",label="Start")+[REOPEN(1,"z"),T("s","Start",settle=.9)]+TW("z-found",label="Found it")+TW("z-back1",label="Back")
+    a+=[REOPEN(1,"z"),T("s","Start",settle=.7)]+steps1(6)+TW("z-keep",label="Keep it to myself")
+    a+=[REOPEN(2,"z")]+TW("z-start2",label="Start")+[REOPEN(2,"z"),T("s","Start",settle=1)]+TW("z-human",label="Human")+TW("z-next2",label="Next")+[G("right")]+TW("z-card",has="Who wrote this?",type="text",oy=130,ox=60)
+    a+=[REOPEN(3,"z")]+TW("z-tile",label=WORDS[0])+TW("z-put",label="Put them back")
+    return a
+def pinch15():
+    a=[]
+    for n,o in (("essay",ESSAY("p0")),("diag",V("open","pd",path="duet-diag.html",has="Pointer check",settle=.8)),("p1",REOPEN(1,"p1")),("p4",REOPEN(4,"p4")),("p2",REOPEN(2,"p2"))):
+        a+=[o,V("pinch",n+"-x2",scale=2.2,settle=1.4,shot=True),Z(n+"-z"),o,APART(n+"-raw",list=False,a=[.47,.44,.2,.3],b=[.53,.48,.8,.62]),Z(n+"-z2")]
+    return a
+def paper15():
+    a=[]
+    for i in (1,2,3,4,5): a+=[OPEN(i,"pr%d"%i),T("pr%d-share"%i,has="Share this page",settle=2,shot=True),V("drag","up",x1=.5,y1=.8,x2=.5,y2=.2,plain=True,speed=1500,settle=1.2,shot=True),V("chrome","pr-c",settle=0),V("bar","pr%d-print"%i,any=["Print"],wait=2,settle=4,shot=True),V("bar","pr%d-cancel"%i,any=["Cancel","Close","close"],wait=2,settle=1.2,shot=True)]
+    return a
+def rest150(p):
+    a=[OPEN(2,p+"2"),T(p+"2-start","Start",settle=1.2,shot=True,list=True),G("wrong",p+"2-g",shot=True,list=True),PASS(p+"2-again"),G("right",p+"2-g2",shot=True),V("quick",p+"2-next",label="Next",settle=1.2,shot=True)]
+    a+=[G("right"),T("n","Next",settle=1),G("right",p+"2-g3",shot=True),V("quick",p+"2-n3",label="Next",settle=1.2,shot=True)]
+    a+=[OPEN(3,p+"3")]+[T(p+"3-w%d"%i,w,settle=1,shot=True) for i,w in enumerate(WORDS)]+[T(p+"3-m",MEAN,settle=1.2,shot=True)]
+    a+=[OPEN(4,p+"4"),T(p+"4-s","Start",settle=2,shot=True)]
+    for i in range(3): a+=[T(p+"4-show%d"%i,"Show me",settle=1.2,shot=True),T(p+"4-n%d"%i,"Next picture" if i<2 else GAPS,settle=1.6,shot=True)]
+    a+=[T(p+"4-g","Close all the gaps",settle=1.6,shot=True),T(p+"4-m",MEAN,settle=1.2,shot=True)]
+    a+=[OPEN(5,p+"5"),LQ(p+"5-b","black",4,shot=True),LQ(p+"5-r","red",7,shot=True),T(p+"5-m",MEAN,settle=1.4,shot=True)]
+    a+=[OPEN(1,p+"1"),T(p+"1-s","Start",settle=1,shot=True)]+[T(p+"1-a%d"%i,x,settle=.9,shot=i in(3,5)) for i,x in enumerate(A1)]+[T(p+"1-k","Keep it to myself",settle=1.2,shot=True)]
+    return a
+def big150(): return [OPEN(1,"z-first"),V("bar","z-menu",any=["MoreMenuButton"],settle=1.5,shot=True),V("bar","z-zoom",any=["Page Zoom"],settle=1.5,shot=True),V("chrome","z-bars",settle=0)]+[V("tapxy","z-in%d"%i,x=.71,y=.929,settle=1) for i in range(3)]+[S("z-after"),V("tapxy","z-shut",x=.5,y=.12,settle=1.2),L("z-page")]+rest150("z")
+P["three"]=[{"all":zoom15()},{"se":pinch15()+paper15(),"max":big150(),"duo":pinch15()}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)
