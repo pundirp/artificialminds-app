@@ -151,6 +151,12 @@ def sheets(w):   # real Safari on GitHub's Mac: pictures of the screen itself, a
     for i in (1,2,3,4,5):
         w.go(i); sheet(f"s{i}-print-at-once"); snap(f"s{i}-first"); time.sleep(6); sheet(f"s{i}-print-later")
         w.go(i); FIN[i](w); time.sleep(5); snap(f"s{i}-end"); sheet(f"s{i}-print-end")
+def paper():   # real Safari by hand on GitHub's Mac, no driver: Command+P soon after a page opens, and again later
+    key=lambda k: osa('tell application "System Events" to '+k)
+    for i in (1,2,3,4,5):
+        subprocess.run(["open","-a","Safari",SITE+PG[i]+f"?n={time.time():.0f}"]); time.sleep(1.5 if i>1 else 5)
+        say(i,"soon",key('keystroke "p" using command down')); time.sleep(5); snap(f"paper{i}-soon"); key("key code 53"); time.sleep(6)
+        say(i,"later",key('keystroke "p" using command down')); time.sleep(5); snap(f"paper{i}-later"); key("key code 53"); time.sleep(1.5)
 if __name__=="__main__":
     plan=sys.argv[1:]
     if "probe" in plan: w=W(4445); w.go(1); w.shot("probe"); w.do("DELETE",""); w.p.kill(); sys.exit(0)
@@ -165,5 +171,6 @@ if __name__=="__main__":
         if "print3" in plan: print3(w)
         if "print4" in plan: print4(w)
         w.do("DELETE",""); w.p.kill()
+    if "paper" in plan: paper()
     if "sheets" in plan: w=W(4446); sheets(w); w.do("DELETE",""); w.p.kill()
     say("END")

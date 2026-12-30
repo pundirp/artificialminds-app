@@ -19,7 +19,7 @@ jobs:
           SITE="$(grep '^site:' .github/duet/run.txt | cut -d' ' -f2)"; mkdir -p .duet duet-out/round-1/mac
           git init -q .duet/site && cd .duet/site && git fetch -q --depth 1 https://github.com/pundirp/artificialminds.git "$SITE" && git checkout -q FETCH_HEAD
       - name: Walk
-        timeout-minutes: 40
+        timeout-minutes: 8
         run: |
           sw_vers; safaridriver --version; sudo safaridriver --enable; system_profiler SPDisplaysDataType | grep -i resol || true
           swiftc -O .github/duet/pdf.swift -o .duet/pdf && echo pdf tool built
