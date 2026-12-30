@@ -60,7 +60,7 @@ final class NewListTests: FingerCase {
                 return Dictionary(everything().filter { $0.id.hasPrefix(prefix) && part.contains($0.middle) }.map { (name == "Home" ? $0.label : $0.id, $0.frame.minY) },
                                   uniquingKeysWith: { a, _ in a })
             }
-            sleep(18)       // SCRATCH: a slow Mac
+            if name == "Latest", !reads { sleep(18) }       // SCRATCH: a slow Mac
             let before = inSight(), asked = site.timesAsked("/app.json")
             XCTAssertFalse(before.isEmpty, "\(place): something far down is in sight")
             site.serve("b")
