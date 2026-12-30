@@ -16,7 +16,7 @@ export const SCREENS = {
     { name: 'the last screen', there: '#found', go: (p) => press(p, '#on') },
   ],
   'c03-two-reports': [
-    { name: 'a card', there: '#game', go: (p) => press(p, '#first button') },
+    { name: 'a card', there: '#game', go: (p) => press(p, '#first button', 1, 700) },
     { name: 'a card turned over', there: '.card.back', go: (p) => press(p, '#pair .am-soft', 1, 900) },
     { name: 'the last screen', there: '#result', go: async (p) => { for (let i = 0; i < 7; i++) { await press(p, '#next'); await press(p, `#pair .am-soft:nth-of-type(${1 + i % 2})`, 1, 900); } await press(p, '#next'); } },
   ],

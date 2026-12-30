@@ -104,7 +104,7 @@ extension FingerCase {
             return [row].concat(all.filter(function (e) { return !set.has(e.parentElement) && !row.contains(e); }));
           }
           function parts(at, then) {
-            var rows = Array.from(document.querySelectorAll('.apx2-rowbtn')), before = words;
+            var rows = seen('.apx2-rowbtn'), before = words;       // an experiment has them on its last screen
             if (!rows.length) { then(false); return; }
             (function next(i) {
               if (i === rows.length) { if (rows[i - 1].getAttribute('aria-expanded') === 'true') rows[i - 1].click(); setTimeout(function () { then(true); }, 100); return; }

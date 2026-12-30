@@ -522,11 +522,12 @@ struct SiteWebView: UIViewRepresentable {
             if bridge { web.scrollView.delegate = coordinator }
             coordinator.web = web
             // Past the page's start and end the site's pink paper shows (23 December 2026). The page can colour only itself, and
-            // this web view is not opaque. White again on the page, so no pink shows where WebKit is late to draw.
+            // this web view is not opaque. White again on the page, so no pink shows where WebKit is late to draw. A finger pulls it there: a page
+            // that moves its field clear of the keyboard stood 8 points past its end, with a pink band over the keys.
             coordinator.paper = web.scrollView.observe(\.contentOffset) { [weak web] list, _ in
                 MainActor.assumeIsolated {
                     let y = list.contentOffset.y, foot = max(0, list.contentSize.height + list.contentInset.bottom - list.bounds.height)
-                    let colour = y < -1 || y > foot + 1 ? Self.pastTheEnd : UIColor.white
+                    let colour = (y < -1 || y > foot + 1) && (list.isDragging || list.isDecelerating) ? Self.pastTheEnd : UIColor.white
                     if web?.backgroundColor != colour { web?.backgroundColor = colour }
                 }
             }
