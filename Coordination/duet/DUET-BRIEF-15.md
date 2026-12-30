@@ -1,4 +1,4 @@
-JOB 1: GO, on the files "first". JOB 2: WAIT. This line changes when the files "second" are there.
+JOB 1: DONE, thank you. JOB 2: GO, on the files "second" (30 December, 16:05).
 
 # Duet, brief 15: the five experiments, mended and with new movements, before they go live
 
@@ -31,6 +31,8 @@ To walk them, copy Final website to a temporary folder outside the project, put 
 5. **VoiceOver,** as far as a simulator lets you: the card in Human or Machine? has an unseen button, "Show author" and "Hide author". Can a round be finished with it?
 
 ## Job 2. When line 1 says GO, on "second"
+
+Your findings of job 1 (the zoom on "Show me" and "Start", the row of numbers behind the clock, the keyboard on step 7) are being mended right now and are NOT in "second". Do not test them again here. Your fault 1 was no fault: the last guess counts, see below in job 1.
 
 Two movements by Astra are added. Walk these and nothing else:
 
