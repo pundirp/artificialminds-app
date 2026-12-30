@@ -217,6 +217,15 @@ def atonce(ts=(.55,.7,.85,1.0,1.15,1.3,1.6)):   # step 7: from when on does a pr
     for t in ts: n="y-%d"%round(t*100); a+=MS(5)+[SEQ(n,at(A1[5],0),at("#field",t),settle=.9),V("keyboard",n+"-kb"),S(n+"-s")]
     return a+[CUT]
 P["nine"]=[{"all":atonce()},{"all":quiet()},{"all":LV+atonce((.7,.85,1.0,1.3))},{"all":[HOST("site site",settle=.3),MO("reduced")]+filmed("m")+[MO("full")]}]
+def two():   # is it the page or my hand that loses the second tap?
+    D=lambda n: V("open",n,path="duet-diag.html",has="Pointer check",settle=.8); X=lambda x,y,t: {"spot":"mid","ox":x,"oy":y,"at":t}
+    a=[D("d0"),V("spot","spot-mid",**{"as":"mid","has":"Pointer check","settle":0})]
+    for ap in (False,True):
+        for t in (.3,.6,1.6): n="d-%s%d"%("apart" if ap else "one",t*100); a+=[D(n),SEQ(n+"-t",X(0,200,0),X(20,260,t),apart=ap,settle=.6),V("read",n+"-r",texts=["POINTER","TOUCH"]),S(n+"-s")]
+    a+=MS(6)+[SPOT("field",type="field"),FILM("film-two")]
+    for t in (.62,.75,.9,1.05,1.2,1.4,1.7): n="w-%d"%round(t*100); a+=MS(5)+[SEQ(n,at(A1[5],0),at("#field",t),apart=True,settle=.9),V("keyboard",n+"-kb"),S(n+"-s")]
+    return a+[CUT,FILM("film-two2")]+[x for t in (.62,.8,.95,1.1,1.3) for x in MS(2)+[SEQ("w-back%d"%round(t*100),at(A1[2],0),at("Back",t),apart=True),C("w-back%d-c"%round(t*100))]]+[x for t in (.62,.8,.95,1.1,1.3) for x in MS(2)+[SEQ("w-same%d"%round(t*100),at(A1[2],0),at(A1[2],t),apart=True),C("w-same%d-c"%round(t*100))]]+[CUT]
+P["ten"]=[{"all":two()}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

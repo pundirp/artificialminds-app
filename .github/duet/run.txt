@@ -1,7 +1,7 @@
-Step 7 at once, what stays quiet, Reduce Motion
+Is it the page or my hand that loses the second tap
 app: five pages before they go live
-devices: se max duo mini
+devices: se mini
 which: second
 wait: 5
 where: mac
-try: 231357
+try: 232026

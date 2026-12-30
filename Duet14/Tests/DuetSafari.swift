@@ -248,6 +248,11 @@ final class DuetSafari: XCTestCase {
                 at.x += num(q, "ox", 0); at.y += num(q, "oy", 0); let t = num(q, "at", 0)
                 if q["dy"] != nil { all.append(path(at, CGPoint(x: at.x, y: at.y + num(q, "dy", 0)), start: t, rest: 0, secs: num(q, "secs", 0.2), hold: 0)); last = max(last, t + num(q, "secs", 0.2)) } else { all.append([[t, at.x, at.y], [t + num(q, "for", 0.05), at.x, at.y]]); last = max(last, t + 0.1) }
             }
+            if yes(s, "apart") {   // each finger an event of its own, sent at its second
+                let t0 = Date(); var r = ""
+                for f in all.sorted(by: { $0[0][0] < $1[0][0] }) { nap(f[0][0] - Date().timeIntervalSince(t0)); let z = f[0][0]; r += String(format: "%.2f ", Date().timeIntervalSince(t0)) + fingers([f.map { [$0[0] - z, $0[1], $0[2]] }]) + " " }
+                nap(0.3); return "\(all.count) events: \(r)"
+            }
             let sent = Date(), r = fingers(all)
             if let th = s["then"] as? String {   // something that is no finger, at a second counted from the first finger
                 nap(num(s, "thenAt", 0.6) - Date().timeIntervalSince(sent)); let a = Date().timeIntervalSince(sent)
