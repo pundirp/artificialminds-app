@@ -1,9 +1,8 @@
-How long a widget stands empty when the Home Screen changes its color
+The Duo opened and on a side
 app: a34afa25
-devices: ipad mini pro
+devices: duo
 commit: 9620c75a9ab106adb84d76699389c2b5e2dc69c7
 site: 22c1ba9b5565fd3fc0fa996e769403b3e51eaee7
 wait: 5
 where: mac
-apps: old=d01942d08087e6e37166c8b44878edfc470cce50
-try: 011533
+try: 013702

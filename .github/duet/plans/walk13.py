@@ -127,7 +127,7 @@ ELS=lambda n: dict(S(n,settle=0.5),**{"in":"springboard","dump":True,"all":True}
 def four(sizes,pages=3): return [LAUNCH("a-open"),HOST("net","none","plane"),QUIT]+[ADD(k,"a-add%d"%k,stay=1) for k in sizes]+PICK("eight-hundred-years-on-one-stone","stone")
 def sides(pages=3): return [LISTW("up",pages=pages),HOME,ELS("els"),ROT("left","tl"),WAIT(2),LISTW("side",pages=pages),HOST("pick","it-will-not-be-filled","p2"),LAUNCH("pl"),HOME,WAIT(3),LISTW("side2",pages=pages),TAP(0,"side-tap"),CLOSE("side-close"),ROT("portrait","tp"),WAIT(2),LISTW("up2",pages=pages)]
 def standby(): return [LISTW("up"),HOME,ELS("els"),ROT("left","tl"),V("wlock","lock"),WAIT(6),dict(S("sb-1"),**{"in":"springboard"}),WAIT(12),dict(S("sb-2"),**{"in":"springboard"}),V("wlock","lock2"),WAIT(4),dict(S("sb-3"),**{"in":"springboard"}),ROT("portrait","tp")]
-def duo_(): return [LISTW("closed"),HOME,ELS("els"),{"do":"duo","degrees":180,"name":"unfold","settle":3,"shot":False},LISTW("open"),TAP(1,"open-tap"),CLOSE("open-close"),HOME,ROT("left","tl"),WAIT(2),LISTW("open-side"),ROT("portrait","tp"),{"do":"duo","degrees":0,"name":"fold","settle":3,"shot":False},LISTW("closed-again")]
+def duo_(): return [LISTW("closed"),{"do":"duo","degrees":180,"name":"unfold","settle":3,"shot":False},LISTW("open"),TAP(1,"open-tap"),CLOSE("open-close"),HOME,ROT("left","tl"),WAIT(2),LISTW("open-side"),ROT("portrait","tp"),{"do":"duo","degrees":0,"name":"fold","settle":3,"shot":False},LISTW("closed-again")]
 P["turn"]=[{"ipad":four([0,1,2,3])+sides(4),"mini":four([0,1,2,3])+sides(4),"duo":four([0,1,2])+duo_(),"max":four([0,1,2])+standby()}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
