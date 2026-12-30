@@ -1,0 +1,45 @@
+# Duet, brief 14: Safari on the owner's Mac, as the brief asks, through safaridriver's own separate window. No setting is changed, no password asked,
+# no picture of the screen is taken: only the page in that window. If automation is off on this Mac, the job says so and ends.
+name: duet-own14
+on:
+  push:
+    branches: ['duet/walk14']
+    paths: ['.github/duet/own.txt']
+permissions:
+  contents: read
+jobs:
+  walk:
+    name: Walk
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 25
+    defaults: { run: { shell: bash } }
+    steps:
+      - name: Get this commit and the site's public copy (quiet)
+        run: |
+          exec 2> /dev/null
+          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2> /dev/null || true
+          git init -q . && git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "$GITHUB_SHA" && git checkout -q FETCH_HEAD
+          SITE="$(grep '^site:' .github/duet/run.txt | cut -d' ' -f2)"; mkdir -p .duet/w duet-out/round-1/mac
+          git init -q .duet/site && cd .duet/site && git fetch -q --depth 1 https://github.com/pundirp/artificialminds.git "$SITE" && git checkout -q FETCH_HEAD && echo "DUET ready"
+      - name: Walk
+        run: |
+          exec 2> /dev/null
+          swiftc -O .github/duet/pdf.swift -o .duet/pdf > /dev/null 2>&1 && echo "DUET pdf tool built"
+          echo fast > .duet/w/net
+          nohup python3 -I .github/duet/site.py 49272 "$PWD/.duet/site" "$PWD/.duet/w" > .duet/w/log 2>&1 < /dev/null &
+          P=$!; sleep 1
+          python3 -u .github/duet/mac14.py $(head -1 .github/duet/own.txt) 2>&1 | python3 -I -u .github/duet/scrub.py | tee duet-out/round-1/mac/log.txt
+          kill $P
+      - uses: actions/upload-artifact@v7
+        if: always() && hashFiles('duet-out/round-1/mac/log.txt') != ''
+        with: { name: round-1, path: duet-out/round-1, retention-days: 1 }
+  publish:
+    name: Publish pictures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions: { contents: write, actions: read }
+    env: { REPO: "${{ github.repository }}", GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - run: |
+          git init -q src && cd src && git fetch -q --depth 1 "https://github.com/$REPO.git" "$GITHUB_SHA" && git checkout -q FETCH_HEAD -- .github/duet
+          python3 -m pip install -q pillow imageio-ffmpeg; cd ..; python3 -u src/.github/duet/publish.py "$GITHUB_RUN_ID"

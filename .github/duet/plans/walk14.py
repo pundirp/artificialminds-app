@@ -113,6 +113,51 @@ def blinks():
 P["places"]=[{"all":lines()+throws()+ends([(0,0),(10,10),(1,4),(5,9),(2,2)])},{"all":keyb()},{"all":score()},{"all":orders()+blinks()}]
 def all5(p,k=(5,4,4,5,5)): return mirror(p+"1")+downs(p+"1e",k[0])+cards(p+"2")+downs(p+"2e",k[1])+grammar(p+"3")+downs(p+"3e",k[2])+movie(p+"4")+downs(p+"4e",k[3])+light(p+"5")+downs(p+"5e",k[4])
 P["first"]=[{"all":[V("open","a-open",path=PAGE[1],has=HEAD[1],settle=3,shot=True,list=True),V("chrome","a-bars"),V("words","a-words")]+all5("u")}]
+
+# ---- turning, going back, going away, clumsy fingers ----
+START=lambda n: T(n,"Start",settle=1.0)
+TURN=lambda n,back=True: [V("mark","m",**{"as":n}),dict(ROT("left",n+"-side"),shot=True,list=True)]+([dict(ROT("portrait",n+"-up"),shot=True),V("moved",n+"-moved",**{"as":n})] if back else [])
+def steps1(k): return [T("s%d"%i,a,settle=.9) for i,a in enumerate(A1[:k],1)]
+def turns():
+    a=[OPEN(1,"t1-first")]+TURN("t1a")+[START("s")]+steps1(3)+TURN("t1b")+[T("s4",A1[3],settle=.9),T("s5",A1[4],settle=.9),T("s6",A1[5],settle=1),T("t1-field",type="field",settle=1.2),V("type","t1-type",text="Half a line",settle=.5)]+TURN("t1c")+[V("type","t1-type2",text=" and the rest",settle=.4),T("t1-both","See both lines",settle=1.2,shot=True)]+TURN("t1d")
+    a+=[REOPEN(2,"t2"),START("s"),V("card","g1",want="right",settle=1.4)]+TURN("t2a")+[T("n1","Next",settle=1.2)]+TURN("t2b")
+    a+=[REOPEN(3,"t3"),T("w1",WORDS[0],settle=1),T("w2",WORDS[1],settle=1)]+TURN("t3a",False)+[T("w3",WORDS[2],settle=1.2,shot=True),dict(ROT("portrait","t3-up"),shot=True),T("w4",WORDS[2],settle=1.4),T("t3-mean",MEAN,settle=1),DOWN("t3-low")]+TURN("t3b")
+    a+=[OPEN(4,"t4-first")]+TURN("t4z")+[T("s","Start",settle=2.2),T("h","Give me a hint",settle=1.4)]+TURN("t4a",False)+[V("change","t4-found",pic="eggs",settle=1.6,shot=True,list=True),dict(ROT("portrait","t4-up"),shot=True),T("n1","Next picture",settle=1.6),T("s2","Show me",settle=1.2),T("n2","Next picture",settle=1.6),T("s3","Show me",settle=1.2),T("n3","Next: Close the gaps",settle=1),T("t4-one",has="Two days",type="button",settle=.8)]+TURN("t4b")+[T("t4-all","Close all the gaps",settle=1.5),T("t4-mean",MEAN,settle=1,shot=True)]+TURN("t4c")
+    a+=[REOPEN(5,"t5"),LQ("b","black",4),LQ("r","red",7),LS]+TURN("t5a",False)+[LS,LQ("b2","black",6,shot=True),LQ("r2","red",2,shot=True),dict(ROT("portrait","t5-up"),shot=True),LS,V("turnheld","t5-held",settle=1,shot=True),LS,dict(ROT("portrait","t5-up2"),shot=True),T("t5-mean",MEAN,settle=1.4),DOWN("t5-low")]+TURN("t5b")
+    return a
+ESSAY=lambda n: V("open",n,path=PAGE[0]+"#experiments",has="Try to find the one doing",settle=1.5,shot=True)
+CARD={1:"Try to find the one doing",2:"Guess who wrote each one",3:"Take the word I out",4:"Check whether experience really",5:"Draw the line where feeling ends"}
+def INTO(i,n): return T(n,has=CARD[i],type="link",wait=8,settle=2.2,shot=True)
+EDGE=lambda n,y=.5,**k: V("edge",n,y=y,**dict(dict(settle=1.6,shot=True,list=True),**k))
+FWD=lambda n: V("edge",n,right=True,y=.5,settle=1.6,shot=True)
+WH=lambda n: V("url",n,settle=0)
+def backs():
+    a=[ESSAY("e0"),INTO(1,"e1"),START("s")]+steps1(2)+[T("e1-back","Back",settle=1,shot=True),T("e1-back2","Back",settle=1),T("e1-back3","Back",settle=1,shot=True),START("s"),T("e1-again1","Found it",settle=1,shot=True),T("x","Found it",settle=1),SBACK("e1-sback"),EDGE("e1-edge",.5),T("y",A1[0],settle=1)]
+    a+=[T("y%d"%i,x,settle=1) for i,x in enumerate(A1[1:],2)]+[T("e1-keep","Keep it to myself",settle=1.2,shot=True),EDGE("e1-end-edge"),V("bar","e1-fwd",any=["ForwardButton","Forward"],wait=1,settle=1.5,shot=True),FWD("e1-fwd2"),WH("w1"),T("e1-leave0","Take the experiment again",settle=1.2,shot=True),START("s"),T("q",A1[0],settle=.9),T("e1-leave","Leave the experiment",settle=2.5,shot=True),WH("w1b"),SBACK("e1-return"),L("e1-return-l")]
+    a+=[ESSAY("e2-0"),INTO(2,"e2"),START("s"),V("card","c",want="right",settle=1.4),T("n","Next",settle=1.2),V("card","c",want="wrong",settle=1.4),EDGE("e2-edge"),WH("w2"),FWD("e2-fwd"),L("e2-fwd-l"),START("s"),V("card","c",want="right",settle=1.4),T("e2-leave","Leave the experiment",settle=2.5,shot=True)]
+    a+=[ESSAY("e3-0"),INTO(3,"e3"),T("w1",WORDS[0],settle=1),T("w2",WORDS[1],settle=1),T("w3",WORDS[2],settle=1),T("w4",WORDS[2],settle=1.4),T("m",MEAN,settle=1),EDGE("e3-edge"),V("bar","e3-fwd",any=["ForwardButton","Forward"],wait=1,settle=1.2),FWD("e3-fwd2"),EDGE("e3-edge2"),EDGE("e3-edge3"),WH("w3"),FWD("e3-fwd3"),L("e3-l"),T("e3-leave","Leave the experiment",settle=2.5,shot=True)]
+    a+=[ESSAY("e4-0"),INTO(4,"e4"),T("s","Start",settle=2),T("sh","Show me",settle=1.2),T("n1","Next picture",settle=1.8),T("e4-back","Back",settle=1.8,shot=True,list=True),T("sh","Show me",settle=1.2),T("n1","Next picture",settle=1.8),EDGE("e4-edge"),WH("w4"),FWD("e4-fwd"),L("e4-l"),T("s","Start",settle=2),T("e4-back0","Back",settle=1.2,shot=True),T("s","Start",settle=2),T("e4-leave","Leave the experiment",settle=2.5,shot=True)]
+    a+=[V("open","e5-0",path=PAGE[0]+"#s4-5",has="Draw the line where",settle=1.5,shot=True),INTO(5,"e5"),WH("w5")]
+    a+=[LQ("e5-d%d"%i,"black",to,ox=ox,dx=dx,secs=sec,shot=i in(0,5)) for i,(to,ox,dx,sec) in enumerate([(3,-14,250,.25),(8,-15,300,.12),(2,-14,280,.5),(9,-12,200,.08),(5,-15,320,.9),(1,-15,300,.2)])]+[WH("w5b"),L("e5-still"),EDGE("e5-edge",.62),WH("w5c"),FWD("e5-fwd"),LQ("b","black",5),LQ("r","red",8),T("m",MEAN,settle=1.5),EDGE("e5-end-edge"),T("e5-leave","Leave the experiment",settle=2.5,shot=True)]
+    return a
+MID={1:[START("s")]+steps1(3),2:[START("s"),V("card","c",want="right",settle=1.4),T("n","Next",settle=1.2),V("card","c",want="right",settle=1.4)],3:[T("w1",WORDS[0],settle=1),T("w2",WORDS[1],settle=1.2)],4:[T("s","Start",settle=2),T("h","Give me a hint",settle=1.2)],5:[LQ("b","black",4),LQ("r","red",7)]}
+def away():
+    a=[]
+    for i in (1,2,3,4,5):
+        n="a%d"%i; t=60 if i==4 else 8
+        a+=[REOPEN(i,n)]+MID[i]+[S(n+"-before"),V("mark","m",**{"as":n}),V("app",n+"-app",settle=1),WAIT(t),V("front",n+"-front",settle=1.2),S(n+"-after"),V("moved",n+"-app-moved",**{"as":n})]+([LS] if i==5 else [])
+        a+=[V("lock",n+"-lock",settle=5),V("lock",n+"-wake",settle=1),V("unlock",n+"-unlock",settle=1),V("front",n+"-front2",settle=1.2),S(n+"-after-lock"),V("moved",n+"-lock-moved",**{"as":n})]
+        a+=[V("bar",n+"-tabs",any=["TabOverviewButton"],settle=1.5,shot=i==1),V("bar",n+"-new",any=["NewTabButton","New Tab","Add"],wait=2,settle=1.5,shot=i==1),V("bar",n+"-tabs2",any=["TabOverviewButton"],settle=1.5),S(n+"-tabview"),V("tapxy",n+"-tabback",x=.27,y=.3,settle=1.5),S(n+"-after-tab"),L(n+"-after-tab-l")] if i in(1,4) else []
+        a+=[V("bar",n+"-reload",any=["ReloadButton"],settle=2.5,shot=True)]
+    return a
+def clumsy():
+    a=[REOPEN(1,"c1"),V("twice","c1-start2",label="Start",settle=1.2,shot=True),V("twice","c1-found2",label="Found it",settle=1.4,shot=True),V("twice","c1-slow2",label="Can’t find it",gapp=.35,settle=1.4,shot=True),V("seq","c1-two",taps=[{"label":"Found it","at":0},{"label":"I’m not sure","at":0.0}],settle=1.4,shot=True),V("dragfrom","c1-scroll",label="Behind my eyes",dy=-160,settle=.8,shot=True),V("dragfrom","c1-off",label="Behind my eyes",dx=0,dy=90,secs=.6,hold=.3,settle=1,shot=True),V("pinch","c1-pinch",settle=1,shot=True),V("pinch","c1-pinch2",scale=.5,settle=1,shot=True)]
+    a+=[REOPEN(2,"c2"),V("twice","c2-start2",label="Start",settle=1.4,shot=True),V("seq","c2-both",taps=[{"label":"Human","at":0},{"label":"Machine","at":0}],settle=1.5,shot=True),V("twice","c2-next2",label="Next",settle=1.5,shot=True),V("seq","c2-quick",taps=[{"label":"Machine","at":0},{"label":"Next","at":.3},{"label":"Next","at":.6},{"label":"Next","at":.9}],settle=1.6,shot=True),V("twice","c2-guess2",label="Human",settle=1.6,shot=True),V("tap","c2-gap",label="Human",ox=80,settle=1.4,shot=True),V("dragfrom","c2-scroll",label="Machine",dy=-140,settle=1,shot=True)]
+    a+=[REOPEN(3,"c3"),V("twice","c3-tile2",label=WORDS[0],settle=1.4,shot=True),V("seq","c3-two",taps=[{"label":WORDS[1],"at":0},{"label":WORDS[2],"at":0}],settle=1.4,shot=True),V("dragfrom","c3-scroll",has="Lift out",type="button",dy=-150,settle=1,shot=True),V("dragfrom","c3-dragtile",has="Lift out",type="button",dx=200,secs=.5,settle=1.2,shot=True)]
+    a+=[REOPEN(4,"c4"),V("twice","c4-start2",label="Start",settle=2.2,shot=True),V("twice","c4-hint2",label="Give me a hint",settle=1.6,shot=True),V("seq","c4-two",taps=[{"has":"58 eggs in rows","at":0,"ox":-60},{"has":"58 eggs in rows","at":0,"ox":40}],settle=.4,shot=True),V("dragfrom","c4-scroll",has="58 eggs in rows",dy=-150,settle=1,shot=True),V("twice","c4-show2",label="Show me",settle=1.6,shot=True),V("twice","c4-next2",label="Next picture",settle=2,shot=True),T("x","Show me",settle=1.2),T("x","Next picture",settle=1.8),T("x","Show me",settle=1.2),V("twice","c4-gaps2",label="Next: Close the gaps",settle=1.4,shot=True),V("twice","c4-strip2",has="Two days",type="button",settle=1.2,shot=True),V("twice","c4-all2",label="Close all the gaps",settle=1.6,shot=True),V("dragfrom","c4-strip-scroll",has="Ten seconds",type="button",dy=-140,settle=1,shot=True),V("twice","c4-mean2",label=MEAN,settle=1.6,shot=True)]
+    a+=[REOPEN(5,"c5"),V("drag","c5-scroll-list",x1=.5,y1=.55,x2=.5,y2=.35,secs=.3,settle=1,shot=True),LS,V("drag","c5-scroll-up",x1=.5,y1=.4,x2=.5,y2=.6,secs=.3,settle=1),LQ("b","black",5),LQ("r","red",5,shot=True),V("twice","c5-mean2",label=MEAN,settle=1.6,shot=True),DOWN("c5-low"),V("twice","c5-again2",label="Take the experiment again",settle=1.6,shot=True),LS]
+    return a
+P["moves"]=[{"all":turns()},{"all":backs()},{"all":clumsy()},{"all":away()}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

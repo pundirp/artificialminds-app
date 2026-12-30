@@ -7,7 +7,9 @@ def say(*a): print(*a,flush=True)
 class W:
     def __init__(s,port=4444):
         s.p=subprocess.Popen(["safaridriver","-p",str(port)]); s.b=f"http://127.0.0.1:{port}"; time.sleep(2)
-        r=s.call("POST","/session",{"capabilities":{"alwaysMatch":{"browserName":"safari"}}}); s.s="/session/"+r["sessionId"]; say("Safari",r["capabilities"].get("browserVersion"),r["capabilities"].get("platformVersion"))
+        r=s.call("POST","/session",{"capabilities":{"alwaysMatch":{"browserName":"safari"}}})
+        if not r: say("DUET no session: see the line above"); s.p.kill(); sys.exit(0)
+        s.s="/session/"+r["sessionId"]; say("Safari",r["capabilities"].get("browserVersion"),r["capabilities"].get("platformVersion"))
     def call(s,m,p,d=None):
         q=urllib.request.Request(s.b+p,method=m,data=None if d is None else json.dumps(d).encode(),headers={"Content-Type":"application/json"})
         try: return json.load(urllib.request.urlopen(q,timeout=90))["value"]
@@ -112,6 +114,7 @@ def hand():   # Safari as a person uses it: no driver
     say(osa('tell application "System Events" to keystroke "p" using command down')); time.sleep(7); snap("hand-print"); osa('tell application "System Events" to key code 53'); time.sleep(1)
 if __name__=="__main__":
     plan=sys.argv[1:]
+    if "probe" in plan: w=W(4445); w.go(1); w.shot("probe"); w.do("DELETE",""); w.p.kill(); sys.exit(0)
     if "hand" in plan: hand(); subprocess.run(["osascript","-e",'tell application "Safari" to quit']); time.sleep(2)
     if "walk" in plan or "print" in plan:
         w=W()
