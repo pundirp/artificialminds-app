@@ -142,6 +142,8 @@ def _(s): s.sub(C03,"'You got '+right()+' of '","'You got '+(set.length-right()+
 def _(s): s.sub(C03,"make('div','ink'),who(s,i))","make('div','ink'),who(i==null?s:set[(i+1)%8],i))")
 @p('V21: Stitched Movie: the second of two quick taps reaches Safari','site-experiments',C09,'webkit')
 def _(s): s.sub(C09,'if(o&&a.t-o.t<400','if(o&&a.t-o.t<0')
+@p('V23: Stitched Movie: the page takes the second of two quick taps away for a twentieth of a second alone','site-experiments',C09,'webkit')
+def _(s): s.sub(C09,'if(o&&a.t-o.t<400','if(o&&a.t-o.t<50')
 @p('V22: Human or Machine: on an iPhone SE the row of numbers stands above the window','site-experiments',C03,'webkit')
 def _(s): css(s,C03,'@media (max-width:480px){.side .row{min-height:4.4rem!important}}')
 @p('O1: Grammar Trap: a sentence without its word keeps the ending it had','site-cross',C05)
