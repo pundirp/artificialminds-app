@@ -3,8 +3,8 @@
 One line for each decision: date | who asked | behaviour | COVERED, EXTEND, NEW, OUT or WAITING | why.
 A change of the gate has the word "gate". A higher budget has "budget" and "owner approved". A mark on a red test has "mark".
 
-2026-12-30 | the owner | page-slow | WAITING | EXTEND asked for: Try again is Soft Press now. A finger rests on it: the face gives and has its tint, then all is as before, nothing is asked for, it is 44 points high, and its words are whole
-2026-12-30 | the owner | appendix-folds | WAITING | EXTEND asked for: a short tap on a row of the appendix is seen on its title. The page check taps a row, an open row, Share this article and a button for a moment, on nine essays at two widths: each gives and comes back, the open row closes without it, and nothing stays pressed
+2026-12-30 | the owner | page-slow | EXTEND | the steward: Try again is Soft Press now. A finger rests on it: the face gives and has its tint, then all is as before, nothing is asked for, it is 44 points high, and its words are whole
+2026-12-30 | the owner | appendix-folds | EXTEND | the steward: a short tap on a row of the appendix is seen on its title. The page check taps a row, an open row, Share this article and a button for a moment, on nine essays at two widths: each gives and comes back, the open row closes without it, and nothing stays pressed
 2026-12-30 | the second reader | first-start-has-the-sites-list | EXTEND | unit tests. The sign-in page of a hotel's Wi-Fi stands in for the list and for the words: both are still to come after it. With an answer of any kind the old list stayed after the reader had signed in (run 52682421377)
 2026-12-30 | the builder | new-list-moves-nothing | EXTEND | flaky on a slow Mac (52668207143): the app asked for its list once, 20 s after the start, and the test had not got that far. It asks every 20 s now. The checks are the same
 2026-12-29 | the coordinator | escape-over-an-essay | NEW | the steward: escape-closes took 166 of its 180 seconds, so what it did over an essay is a test of its own. No check went, and one start of the app came
