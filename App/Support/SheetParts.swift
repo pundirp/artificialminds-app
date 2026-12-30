@@ -652,7 +652,7 @@ struct ArticleCard: View {
 /// fewer where the longest word of a name would break. At the accessibility sizes they are rows, as the chapters are.
 struct ExperimentCards: View {
     static let gap: CGFloat = 8
-    private static let padding: CGFloat = 6, inner: CGFloat = 2
+    private static let padding: CGFloat = 5, inner: CGFloat = 1
 
     @Environment(\.dynamicTypeSize) private var size
     var rows: [SiteOutline.Row]

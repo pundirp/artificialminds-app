@@ -1281,3 +1281,10 @@ The same pages once more, later that day (site commit 308dd66), with one line of
 - They take away a second tap on one place within 0.4 seconds, by the time of the touch. A screen test waits 1.2 seconds after each press.
 - In Human or Machine? the card turns no more: the author comes up under the words. Where the Light Begins moves its page up once in a low window after the first line has moved.
 - The warning of The Stitched Movie stands over Start. At the largest text on an iPhone SE Start is under the first screen: the owner's decision, a named row in `known-faults.json`.
+
+## The experiments as cards, 30 December 2026
+
+`ExperimentCards` in `SheetParts.swift` draws the website's small cards in Contents and at the end of the Menu, always open. Their order and numbers come from `SiteOutline`.
+- Three stand in a row and two under them, on an iPhone and in the Menu of an iPad. In the iPad's column of contents two stand in a row. Fewer where the longest word of a name
+  would break, and at the accessibility sizes they are rows as before.
+- The cards stand 8 points apart, with 5 points round the drawing and the words 1 point inside its edge. With 6 and 2 "The Grammar" was a point or so too wide for one line on an iPhone SE.
