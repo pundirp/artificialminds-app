@@ -5,7 +5,7 @@ final class KeyboardTests: FingerCase {
     /// A panel over any of them closes alone, and the next Escape is for what stood under it. The arrow keys change the picture.
     func testEscapeClosesEveryScreen() throws {
         try needsTheTestKeyboard()
-        launch(.fresh, [Self.namedPictures])
+        launch(.fresh, [Self.namedPictures], environment: ["AM_PROBE": Self.experiment])
         guard let _ = openAPicture() else { return }
         let n = placeInCollection()
         press(.right)
