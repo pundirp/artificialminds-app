@@ -35,8 +35,11 @@ for when, p in seen:
     top = [str(f.get("symbol", ""))[:60] for f in t.get("frames", [])[:3]]
     print(f"LIST {time.strftime('%Y-%m-%d %H:%M', time.gmtime(when))} {e.get('type')} {e.get('signal')} {safe(e.get('subtype'))} on {safe(t.get('queue') or t.get('name'))} | {top} | {own} | {safe((r.get('termination') or {}).get('indicator'))}")
 for when, p in seen:
-    if not FROM <= when <= TO: continue
     r = load(p)
+    if (r.get('exception') or {}).get('type') != 'EXC_BAD_ACCESS': continue
+    print('REPORT ================', time.strftime('%Y-%m-%d %H:%M', time.gmtime(when)))
+    print('FULL bytes', json.dumps(r.get('instructionByteStream')))
+    print('FULL parent', safe(r.get('parentProc')), 'version', json.dumps(r.get('bundleInfo')))
     print("FULL exception", json.dumps({k: safe(v) for k, v in (r.get("exception") or {}).items()}))
     print("FULL termination", safe((r.get("termination") or {}).get("namespace")), safe((r.get("termination") or {}).get("code")), safe((r.get("termination") or {}).get("indicator")))
     print("FULL region", safe(r.get("vmRegionInfo") or r.get("vmregioninfo")))
