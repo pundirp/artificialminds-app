@@ -214,6 +214,7 @@ final class ReadingTests: FingerCase {
     /// So do the five experiments. Their pages reach the screen's foot, and while one runs its last button stands clear of the home indicator.
     func testExperimentsHoldInTheApp() throws {
         launch(environment: ["AM_PROBE": try Self.layoutScript()])
+        var withButtons = 0
         for (id, page) in [("mirror-search", "c01-mirror-search"), ("human-or-machine", "c03-two-reports"), ("grammar-trap", "c05-grammar-trap"),
                            ("where-the-light-begins", "c08-where-light-begins"), ("stitched-movie", "c09-stitched-movie")] {
             openExperiment(id)
@@ -222,6 +223,7 @@ final class ReadingTests: FingerCase {
             XCTAssertEqual(web?.frame.maxY ?? 0, window.maxY, accuracy: 1, "\(id): no white band under the page")
             // Two of them run from their first screen on, with a row of buttons under the box.
             if let lowest = pageSays()["lowest"] as? String, !lowest.isEmpty {
+                withButtons += 1
                 let button = app.webViews.buttons[lowest].firstMatch
                 XCTAssertTrue(isInReach(button), "the last button of \(id) is in reach without a scroll")
                 XCTAssertLessThanOrEqual(atRest(button).maxY, window.maxY - (window.height > 800 ? 20 : 0), "the last button of \(id) is clear of the home indicator")
@@ -229,6 +231,7 @@ final class ReadingTests: FingerCase {
             goBack()
             goes(app.readerLogo, "\(id), after a swipe back")
         }
+        XCTAssertGreaterThanOrEqual(withButtons, 2, "the pages that run from their first screen on name their last button")
     }
 
     /// The appendix stands closed under the essay as a short list. A tap opens a part in place, alone. Far down in it the app's bar goes

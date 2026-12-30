@@ -120,8 +120,8 @@
    "label": "Experiment 1",
    "status": "live",
    "lang": "en",
-   "hash": "1944a66aad029e9b2d89cd109aab81024de4b6099e3e1cb21ab39e88510bd6d5",
-   "bytes": 354235
+   "hash": "957d42c392b86fbdfe858f43baf431c67fa8971908433009cd60ee04f26edae6",
+   "bytes": 372490
   },
   {
    "id": "human-or-machine",
@@ -149,8 +149,8 @@
    "label": "Experiment 2",
    "status": "live",
    "lang": "en",
-   "hash": "62fe57148c72ff70a89523965ef867b3e619cdc3a6aa89c4c96c7b2487e66603",
-   "bytes": 330439
+   "hash": "8b022feb54edcd2adfdf5a1a1721583c1f385eb31f6bf3efc6a4e02a29be96c3",
+   "bytes": 344527
   },
   {
    "id": "grammar-trap",
@@ -159,7 +159,7 @@
    "url": "https://artificial-minds.org/can-artificial-minds-feel/c05-grammar-trap.html",
    "date": "2026-09",
    "modified": "2026-12-09",
-   "description": "Tap the red word to take the subject out of four sentences, such as “It is raining”. Then look at what is left, and read why a machine says “I”.",
+   "description": "Tap the red part to take the subject out of four sentences, such as “It is raining”. Then look at what is left, and read why a machine says “I”.",
    "subtitle": "Take the word I out. See what is left.",
    "card": {
     "url": "https://artificial-minds.org/can-artificial-minds-feel/sketch-03-grammar-trap.webp",
@@ -178,8 +178,8 @@
    "label": "Experiment 3",
    "status": "live",
    "lang": "en",
-   "hash": "a4b8b40dbb37f28d9dd617ca1f117dffc576e70d940b0a5efaeaee9ce1d72d22",
-   "bytes": 324178
+   "hash": "c01fe6cbcddd0e0d4c5d0c9c5719207881dc10c65bd0b46bbd267268a533d2f1",
+   "bytes": 328082
   },
   {
    "id": "stitched-movie",
@@ -207,8 +207,8 @@
    "label": "Experiment 4",
    "status": "live",
    "lang": "en",
-   "hash": "aefb965179c19c6d3da6a67f70ea24deafbb498217bfcca120221b6a3e498ce5",
-   "bytes": 348659
+   "hash": "a89d9cea46f893247009c67e01af1fdd0f310fcb754f73205b0003a11b54c80e",
+   "bytes": 362108
   },
   {
    "id": "where-the-light-begins",
@@ -236,8 +236,8 @@
    "label": "Experiment 5",
    "status": "live",
    "lang": "en",
-   "hash": "503d12738bf058662842811cbf212166711249c275eea0c16da9794bb3bca57a",
-   "bytes": 358165
+   "hash": "123e943d4cbffc892cc4008cbb6fbc72cb0763e71b4c0dd21aae048aa4c42e36",
+   "bytes": 363554
   },
   {
    "id": "2b",
@@ -709,8 +709,8 @@
    "project": "7",
    "status": "live",
    "lang": "en",
-   "hash": "a8a17a1fa2267c5921cac081488357a7d5729b8657e4ecfbe5feb29ac4ab3239",
-   "bytes": 341356,
+   "hash": "7eea3a0c6aca89d3afd8e4c8cbc4065229ff3af0684054a24f5cc79f11e78afb",
+   "bytes": 341368,
    "chapters": [
     {
      "num": "",

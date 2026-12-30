@@ -19,6 +19,8 @@
     const home = e.parentElement && e.parentElement.closest('[id]');
     return (home ? '#' + home.id + ' > ' : '') + own;
   }
+  // #unseen, in the loop over the words: Human or Machine? lays all its cards on top of each other there, unseen, for the height of the tallest.
+  // #stage .front .band: the author, who waits under the words of the card until there is a guess. Passed over only while the page hides that band.
   // Not for the eye, or not part of the page as the app shows it: hidden, see-through, one point wide for VoiceOver,
   // or laid out of flow over the page (a pinned bar stands over words by design).
   const hidden = new Map();
@@ -95,7 +97,9 @@
   const words = roots.flatMap((root) => { const all = [], walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); for (let n; (n = walk.nextNode());) all.push(n); return all; });
   for (const n of words) {
     const e = n.parentElement;
-    if (!n.data.trim() || !e || out(e) || style(e).visibility !== 'visible') continue;
+    if (!n.data.trim() || !e || out(e) || e.closest('#unseen')) continue;
+    const author = e.closest('#stage .front .band');
+    if (author && style(author).visibility === 'hidden') continue;
     range.selectNodeContents(n);
     const drawing = outerSVG(e), { list, lines } = cutters(drawing ? drawing.parentElement : e), tilt = turned(e);
     if (lines) continue;
@@ -113,7 +117,7 @@
         if (!across && c.x !== 'visible' && !scrolls && !c.dots) { const by = Math.max(r - c.r.right, c.r.left - l); if (by > 2) add('CUT', e, n.data, by, q); }
         if (!along && c.y !== 'visible' && !scrolls && !c.fades) { const by = Math.max(b - c.r.bottom, c.r.top - a); if (by > (b - a) * .15 + 1) add('CUT', e, n.data, by, q); }
         if (across || along) scrolls = true;
-        if (c.dots) dots = true;      // the line ends in dots at this box's edge
+        if (c.dots && c.p.matches('.pile .bit')) dots = true;      // the first words of a card end in dots, on the last screen of Human or Machine?
         l = Math.max(l, c.r.left); r = Math.min(r, c.r.right); a = Math.max(a, c.r.top); b = Math.min(b, c.r.bottom);
       }
       if (gone) continue;
@@ -144,7 +148,7 @@
 
   const boxes = 'button, summary, input, textarea, table, [role=slider], figure, figcaption, figure svg, h1, .panel, .stage, .choices, .xc';
   for (const e of roots.flatMap((root) => [root, ...root.querySelectorAll(boxes)]).filter((x) => x.matches(boxes))) {
-    if (out(e) || style(e).visibility !== 'visible' || cutters(e.parentElement).list.some((c) => /auto|scroll/.test(c.x))) continue;
+    if (out(e) || cutters(e.parentElement).list.some((c) => /auto|scroll/.test(c.x))) continue;
     const r = e.getBoundingClientRect();
     if (r.width && r.height && (r.right > W + 2 || r.left < -2)) add('BOX', e, e.textContent || e.tagName, Math.max(r.right - W, -r.left), r);
   }
