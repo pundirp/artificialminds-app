@@ -16,11 +16,11 @@
       "says": "A page that does not load says so in sight, and Try again asks again.",
       "tests": [
         {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ConnectionTests/testAPageThatDoesNotLoadSaysSoAndTriesAgain", "places": ["iPhone SE", "iPad Pro 13-inch"]},
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ConnectionTests/testAPageThatDoesNotLoadSaysSoAndTriesAgain", "places": ["iPhone SE, turned"]} ] },
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ConnectionTests/testAPageThatDoesNotLoadSaysSoAndTriesAgain", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
     { "id": "page-slow",
       "says": "A slow page shows by itself, with a spinner in sight until then.",
       "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ConnectionTests/testASlowPageShowsByItself", "places": ["iPhone SE"]} ] },
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ConnectionTests/testASlowPageShowsByItself", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
     { "id": "page-never-starts",
       "says": "A page that never starts is asked for again, then moved to a second web view, and ends on Try again.",
       "tests": [

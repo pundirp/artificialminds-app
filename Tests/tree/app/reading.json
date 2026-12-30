@@ -33,7 +33,7 @@
       "says": "The appendix stands closed under the essay, and a part opens and closes in place.",
       "tests": [
         {"level": "quick", "kind": "page", "test": "Tests/pages/appendix.mjs"},
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testTheAppendixStandsClosedAndAPartOpensInPlace", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testTheAppendixStandsClosedAndAPartOpensInPlace", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
     { "id": "timeline-drawings",
       "says": "The timeline of A Likely Story has its drawings.",
       "tests": [
@@ -45,7 +45,7 @@
     { "id": "essay-end-leads-on",
       "says": "At an essay's end other essays, Load more, Share and the words that go Home each do their work.",
       "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testTheEndOfAnEssayLeadsOn", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testTheEndOfAnEssayLeadsOn", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
     { "id": "source-note",
       "says": "A source opens as a note over the page, can always be closed, and its link leads on and back.",
       "tests": [
