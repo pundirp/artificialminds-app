@@ -2,12 +2,10 @@
 "all": [
 {
 "do": "open",
-"name": "m1-first",
+"name": "l1",
 "path": "can-artificial-minds-feel/c09-stitched-movie.html",
 "has": "The Stitched Movie",
-"settle": 1.5,
-"shot": true,
-"list": true
+"settle": 1.2
 },
 {
 "do": "tap",
@@ -16,486 +14,284 @@
 "settle": 2
 },
 {
-"do": "change",
-"name": "m1-eggs",
-"pic": "eggs",
-"settle": 1.4,
-"shot": true,
-"list": true
-},
-{
 "do": "tap",
-"name": "m1-pause",
-"label": "Pause the blinking",
-"settle": 0.6,
-"shot": true,
-"list": true
-},
-{
-"do": "shot",
-"name": "m1-still",
-"settle": 0,
-"burst": 8,
-"gap": 0.12
-},
-{
-"do": "app",
-"name": "m1-app",
-"settle": 1
-},
-{
-"do": "wait",
-"name": "w",
-"seconds": 4,
-"settle": 0
-},
-{
-"do": "front",
-"name": "m1-front",
-"settle": 1
-},
-{
-"do": "shot",
-"name": "m1-still2",
-"settle": 0,
-"burst": 5,
-"gap": 0.15
-},
-{
-"do": "shot",
-"name": "m1-paused-l",
-"settle": 0.3,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "m1-go",
-"label": "Go on",
-"wait": 2,
-"settle": 0.8,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "m1-pause2",
-"label": "Pause the blinking",
-"settle": 0.6,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "m1-out",
-"label": "Take the blinks out",
-"settle": 1.2,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "m1-in",
-"label": "Put the blinks back",
-"settle": 1.2,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "m1-pause3",
-"label": "Pause the blinking",
-"settle": 0.6,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "m1-n1",
-"label": "Next picture",
-"settle": 2,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "m1-pause4",
-"label": "Pause the blinking",
-"wait": 2,
-"settle": 0.6,
-"shot": true
-},
-{
-"do": "tap",
-"name": "m1-show",
+"name": "x",
 "label": "Show me",
-"settle": 1.4,
-"shot": true,
-"list": true
-},
-{
-"do": "shot",
-"name": "m1-still3",
-"settle": 0,
-"burst": 6,
-"gap": 0.15
+"settle": 0.9
 },
 {
 "do": "tap",
-"name": "m1-back",
-"label": "Back",
-"settle": 1.5,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "m1-n1b",
+"name": "y",
 "label": "Next picture",
-"settle": 1.6,
-"shot": true,
-"list": true
+"settle": 1.4
 },
 {
 "do": "tap",
 "name": "x",
 "label": "Show me",
-"wait": 2,
-"settle": 1
+"settle": 0.9
 },
 {
 "do": "tap",
-"name": "m1-n2",
+"name": "y",
 "label": "Next picture",
-"settle": 1.8
+"settle": 1.4
 },
 {
 "do": "tap",
-"name": "m1-show3",
+"name": "x",
 "label": "Show me",
-"settle": 1.2
+"settle": 0.9
 },
 {
 "do": "tap",
-"name": "m1-part2",
+"name": "y",
 "label": "Go to part 2",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "tap",
-"name": "m1-back2",
-"label": "Back",
-"settle": 1.4,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "m1-part2b",
-"label": "Go to part 2",
-"settle": 1.2
+"settle": 1.4
 },
 {
 "do": "tap",
 "name": "g",
 "label": "Close all the gaps",
-"settle": 1.6
+"settle": 1.4
 },
 {
 "do": "tap",
 "name": "m",
 "label": "What does this mean?",
-"settle": 1.2,
-"list": true
+"settle": 1.2
+},
+{
+"do": "drag",
+"name": "l1-down",
+"x1": 0.5,
+"y1": 0.7,
+"x2": 0.5,
+"y2": 0.3,
+"plain": true,
+"speed": 350,
+"shot": true,
+"settle": 2.5,
+"hold": 0.3
 },
 {
 "do": "tap",
-"name": "m1-link1",
+"name": "l1-tap",
 "has": "Still Point",
 "type": "link",
 "nth": 0,
-"settle": 3,
+"settle": 4,
 "shot": true
 },
 {
-"do": "url",
-"name": "m1-u1"
-},
-{
 "do": "bar",
-"name": "m1-tabs",
+"name": "l1-tabs",
 "any": [
 "TabOverviewButton"
 ],
 "wait": 2,
-"settle": 1.5,
+"settle": 2,
 "shot": true
-},
-{
-"do": "list",
-"name": "x"
-},
-{
-"do": "open",
-"name": "p-first",
-"path": "can-artificial-minds-feel/c05-grammar-trap.html",
-"has": "The Grammar Trap",
-"settle": 1.5,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "p-w",
-"label": "Lift out “It”",
-"settle": 1,
-"shot": true
-},
-{
-"do": "tap",
-"name": "p-back1",
-"label": "Put them back",
-"settle": 1.3,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "p1-w0",
-"label": "Lift out “It”",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "tap",
-"name": "p1-w1",
-"label": "Lift out “The lightning”",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "tap",
-"name": "p1-w2",
-"label": "Lift out “I” from “I am reading this sentence”",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "tap",
-"name": "p1-w3",
-"label": "Lift out “I” from “I feel curious”",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "tap",
-"name": "p-back2",
-"label": "Put them back",
-"settle": 1.3,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "p2-w0",
-"label": "Lift out “It”",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "tap",
-"name": "p2-w1",
-"label": "Lift out “The lightning”",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "tap",
-"name": "p2-w2",
-"label": "Lift out “I” from “I am reading this sentence”",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "tap",
-"name": "p2-w3",
-"label": "Lift out “I” from “I feel curious”",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "tap",
-"name": "p-one",
-"label": "Put “It” back",
-"settle": 1.1,
-"shot": true
-},
-{
-"do": "tap",
-"name": "p-one2",
-"label": "Lift out “It”",
-"settle": 1.1
-},
-{
-"do": "twice",
-"name": "p-twice",
-"label": "Put them back",
-"settle": 1.4,
-"shot": true,
-"list": true
-},
-{
-"do": "seq",
-"name": "p-fast",
-"taps": [
-{
-"label": "Lift out “It”",
-"at": 0
-},
-{
-"label": "Lift out “The lightning”",
-"at": 0.15
-},
-{
-"label": "Lift out “I” from “I am reading this sentence”",
-"at": 0.3
-},
-{
-"label": "Lift out “I” from “I feel curious”",
-"at": 0.45
-}
-],
-"settle": 1.6,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "p-back3",
-"label": "Put them back",
-"settle": 1.3,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "p3-w0",
-"label": "Lift out “It”",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "tap",
-"name": "p3-w1",
-"label": "Lift out “The lightning”",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "tap",
-"name": "p3-w2",
-"label": "Lift out “I” from “I am reading this sentence”",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "tap",
-"name": "p3-w3",
-"label": "Lift out “I” from “I feel curious”",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "tap",
-"name": "p-mean",
-"label": "What does this mean?",
-"settle": 1.1,
-"shot": true,
-"list": true
 },
 {
 "do": "bar",
-"name": "p-sback",
+"name": "l1-done",
 "any": [
-"BackButton"
+"Done",
+"TabOverviewDoneButton",
+"checkmark"
 ],
+"wait": 2,
+"settle": 1.5
+},
+{
+"do": "open",
+"name": "l2",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.9
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.9
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.9
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Go to part 2",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "g",
+"label": "Close all the gaps",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "m",
+"label": "What does this mean?",
+"settle": 1.2
+},
+{
+"do": "drag",
+"name": "l2-down",
+"x1": 0.5,
+"y1": 0.7,
+"x2": 0.5,
+"y2": 0.3,
+"plain": true,
+"speed": 350,
+"shot": true,
+"settle": 2.5,
+"hold": 0.3
+},
+{
+"do": "tap",
+"name": "l2-tap",
+"has": "Rensink",
+"type": "link",
+"nth": 0,
+"settle": 4,
+"shot": true
+},
+{
+"do": "bar",
+"name": "l2-tabs",
+"any": [
+"TabOverviewButton"
+],
+"wait": 2,
+"settle": 2,
+"shot": true
+},
+{
+"do": "bar",
+"name": "l2-done",
+"any": [
+"Done",
+"TabOverviewDoneButton",
+"checkmark"
+],
+"wait": 2,
+"settle": 1.5
+},
+{
+"do": "inapp",
+"name": "ap",
+"path": "can-artificial-minds-feel/c03-two-reports.html",
+"has": "Human or Machine?",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "ap-s",
+"label": "Start",
 "settle": 1.2,
 "shot": true
 },
 {
-"do": "tap",
-"name": "p-back4",
-"label": "Put them back",
+"do": "card",
+"name": "ap-g",
+"want": "wrong",
 "settle": 1.3,
 "shot": true,
 "list": true
 },
 {
-"do": "read",
-"name": "p-r",
-"texts": [
-"Lift out",
-"Put"
-]
+"do": "passage",
+"name": "ap-again",
+"settle": 1.0,
+"shot": true
 },
 {
-"do": "open",
-"name": "r-first",
-"path": "can-artificial-minds-feel/c08-where-light-begins.html",
-"has": "Where the Light Begins",
+"do": "card",
+"name": "ap-new",
+"want": "right",
+"settle": 1.3,
+"shot": true
+},
+{
+"do": "tap",
+"name": "ap-n",
+"label": "Next",
+"settle": 1.1,
+"shot": true
+},
+{
+"do": "twice",
+"name": "ap-g2",
+"label": "Human",
+"settle": 1.5,
+"shot": true
+},
+{
+"do": "tap",
+"name": "ap-n2",
+"label": "Next",
+"settle": 1.1
+},
+{
+"do": "tap",
+"name": "ap-first",
+"has": "Susan Blackmore, 2009",
+"type": "button",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "inapp",
+"name": "ap4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
 "settle": 1.5,
 "shot": true,
 "list": true
 },
 {
-"do": "line",
-"name": "r-red",
-"which": "red",
-"to": 4,
-"settle": 0,
-"after": 0.45,
-"shot": true,
-"list": true
-},
-{
-"do": "line",
-"name": "r-black",
-"which": "black",
-"to": 6,
-"settle": 0,
-"after": 0.45,
+"do": "twice",
+"name": "ap4-start2",
+"label": "Start",
+"settle": 2,
 "shot": true
 },
 {
-"do": "open",
-"name": "r2",
-"path": "can-artificial-minds-feel/c08-where-light-begins.html",
-"has": "Where the Light Begins",
-"settle": 1.2
-},
-{
-"do": "rotate",
-"name": "turn-left",
-"to": "left",
-"settle": 1.8
-},
-{
-"do": "line",
-"name": "r-side-black",
-"which": "black",
-"to": 4,
-"settle": 0,
-"after": 0.45,
-"plain": true,
-"shot": true,
-"list": true
-},
-{
-"do": "rotate",
-"name": "turn-portrait",
-"to": "portrait",
-"settle": 1.8
+"do": "insafari",
+"name": "back"
 }
 ]
 }

@@ -144,6 +144,16 @@ def big150(): return [OPEN(1,"z-first"),V("bar","z-menu",any=["MoreMenuButton"],
 P["three"]=[{"all":zoom15()},{"se":pinch15()+paper15(),"max":big150(),"duo":pinch15()}]
 
 P["four"]=[{"all":movie15()+back15()+red15()},{"se":bars15()+links15(),"duo":bars15()+links15(),"max":bars15()+holes("h",REOPEN),"mini":links15()},{"all":voice15()}]
+
+def links15b():   # the two links on a phone, with the page at rest before the tap
+    a=[]
+    for n,h in (("l1","Still Point"),("l2","Rensink")):
+        a+=[REOPEN(4,n),T("s","Start",settle=2)]
+        for i in range(3): a+=[T("x","Show me",settle=.9),T("y","Next picture" if i<2 else GAPS,settle=1.4)]
+        a+=[T("g","Close all the gaps",settle=1.4),T("m",MEAN,settle=1.2),DOWN(n+"-down",y1=.7,y2=.3,speed=350,hold=.3,settle=2.5),T(n+"-tap",has=h,type="link",nth=0,settle=4,shot=True),V("bar",n+"-tabs",any=["TabOverviewButton"],wait=2,settle=2,shot=True),V("bar",n+"-done",any=["Done","TabOverviewDoneButton","checkmark"],wait=2,settle=1.5)]
+    return a
+def app2(): return [INAPP(2,"ap"),T("ap-s","Start",settle=1.2,shot=True),G("wrong","ap-g",shot=True,list=True),PASS("ap-again"),G("right","ap-new",shot=True),T("ap-n","Next",settle=1.1,shot=True),V("twice","ap-g2",label="Human",settle=1.5,shot=True),T("ap-n2","Next",settle=1.1),T("ap-first",has="Susan Blackmore, 2009",type="button",settle=1.2,shot=True),INAPP(4,"ap4"),V("twice","ap4-start2",label="Start",settle=2,shot=True),V("insafari","back")]
+P["five"]=[{"all":links15b()+app2()}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)
