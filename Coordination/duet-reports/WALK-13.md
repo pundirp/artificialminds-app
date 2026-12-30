@@ -7,8 +7,8 @@
 | Part of job 1 | State |
 |---|---|
 | The first day | Done: right in every case of the brief. |
-| 1. The four sizes | Both iPads are right in all positions. The Duo comes once more. |
-| 2. Home Screens | Not yet. |
+| 1. The four sizes | iPhone SE, iPhone 17 Pro, iPhone 17 Pro Max, the closed Duo and both iPads are right. The open Duo comes once more. |
+| 2. Home Screens | Readable on plain, dark, clear and tinted. An empty widget on the iPad (8) is being timed. |
 | 3. A tap | Done: 86 taps, every one opened the right picture. One thing about the way back is under 7 below. |
 | 4. Midnight | Done: one real midnight, ten short days with the app closed and no connection, a restart and two changes of time zone. All right. |
 | 5. Coming from build 65 | Done: the old widget turns into the new one by itself, on three devices. |
@@ -63,7 +63,11 @@ After the app was deleted and at once installed again, the old large widget was 
 
 ## The sizes on their Home Screens
 
-On iPad mini and iPad Pro 13 all four sizes stood on the Home Screen, upright, on the left side and upright again. I looked at "Eight Hundred Years on One Stone", which has one of the longest titles, and at "It Will Not Be Filled". No title is cut or outside its poster, and the art is whole. A widget keeps its size when the iPad is turned. The picture of the app changed while the iPad was on its side, and all four sizes followed. A tap in that position opened the right picture: [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sides-ipad-mini.jpg), [iPad Pro 13](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sides-ipad-pro-13.jpg). On iPhone 17 Pro Max the three sizes are right too.
+On iPad mini and iPad Pro 13 all four sizes stood on the Home Screen, upright, on the left side and upright again. I looked at "Eight Hundred Years on One Stone", which has one of the longest titles, and at "It Will Not Be Filled". No title is cut or outside its poster, and the art is whole. A widget keeps its size when the iPad is turned. The picture of the app changed while the iPad was on its side, and all four sizes followed. A tap in that position opened the right picture: [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sides-ipad-mini.jpg), [iPad Pro 13](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sides-ipad-pro-13.jpg). On iPhone 17 Pro Max and on the closed Duo the three sizes are right too: [the closed Duo](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/duo-closed.jpg).
+
+## Home Screens in every color
+
+On iPhone SE, iPhone 17 Pro and iPad Pro 13 I took the Home Screen through plain, dark, clear and tinted. I looked at "Held Up to the Window" first, then at "The Sea, as I Know It" and "Black Noon". Every word can be read in all of them, on the pale posters and on the dark ones. The poster keeps its own colors in each. The gray frame around it stays pale on a dark Home Screen, and turns to glass on a clear or tinted one. On both iPhones I also set a busy wallpaper: [iPhone SE: plain, dark, clear, tinted, busy, busy and clear, Black Noon](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/home-screens-iphone-se.jpg), [the words close up](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/words-close-up.jpg).
 
 ## VoiceOver and StandBy
 
@@ -117,6 +121,8 @@ On iPhone SE, iPhone 17 Pro and iPad Pro 13 I opened the list right after the ap
 **6. Submission/REVIEW-NOTES.md, line 13,** says "in three sizes". On an iPad there are four.
 
 **7. A tap on the widget takes away an open experiment.** With "The Mirror Search" open, the tap shows the picture, and Close then leads to the list of experiments: [before, the picture, after](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/experiment-gone.jpg). An essay comes back in the same case. The code does this on purpose for every link from outside, and build 65 did it too. A reader who is in the middle of an experiment has to open it again. I did not try whether their answers are still there. In the same way, an essay that was open when the system closed the app does not come back after a tap on the widget. Home still offers it under "Continue reading". It can wait.
+
+**8. On iPad Pro 13 a widget stands empty for a while after the Home Screen changes its color.** I changed to clear, and some seconds later the small and the extra-large widget were blank glass, while the medium one and Apple's own widgets had their pictures: [after two changes to clear, and one moment later](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/empty-after-clear.jpg). It came in 4 of 7 changes on the iPad and in none of 14 on the iPhones, and the pictures came back by themselves. I time it next, and compare it with build 65.
 
 ## All 99 pictures
 
