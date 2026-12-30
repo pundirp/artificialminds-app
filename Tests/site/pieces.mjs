@@ -15,10 +15,16 @@ const FEEL = 'can-artificial-minds-feel/', C01 = FEEL + 'c01-mirror-search.html'
 const middle = async (t, sel) => { const b = await t.at(sel).boundingBox(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; }, value = (t, id) => t.at(id).getAttribute('aria-valuenow').then(Number), says = (t, sel, words, what) => t.expect(async () => t.same(await t.words(sel), words), async () => `${what}: the page says "${(await t.words(sel)).slice(0, 90)}", and "${words.slice(0, 90)}" is meant`);
 const shows = (t, sel) => t.expect(() => t.sees(sel), `${sel} does not come on the way to the last screen`);
 // A press by hand, or the key Enter on the thing.
-const push = async (t, sel, keys) => { if (!keys) return t.press(sel); await t.at(sel).waitFor({ state: 'visible' }); await t.at(sel).evaluate((e) => e.focus()); await t.key('Enter', 700); };          // the pages take no second press within a third of a second, and none while a card still turns
+const push = async (t, sel, keys) => { if (!keys) return t.press(sel); await t.at(sel).waitFor({ state: 'visible' }); await t.at(sel).evaluate((e) => e.focus()); await t.key('Enter', 700); };          // the pages take no second press within a third of a second, so each press waits a little
+const inView = (t, sel) => t.at(sel).evaluate((e) => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; });
 // Where the thing that changes stands in the picture, as parts of its width and height.
 const change = (t) => t.p.evaluate(() => { const [x, y, w, h] = document.getElementById('ring').getAttribute('viewBox').split(' ').map(Number), n = document.querySelector('#ring .red').getAttribute('d').match(/[\d.]+/g).map(Number), mid = (k) => { const l = n.filter((_, i) => i % 2 === k); return (Math.min(...l) + Math.max(...l)) / 2; }; return { x: (mid(0) - x) / w, y: (mid(1) - y) / h }; });
 const at = (t, u, v) => t.p.evaluate(([u, v]) => { const r = document.getElementById('pic').getBoundingClientRect(); return [r.left + r.width * u, r.top + r.height * v]; }, [u, v]);
+// One bounce: which numerals move, noted as they begin. They move on the way on, once each, and never on a way back or with less motion. A small phone leaves out the line with the step.
+const bounces = (t) => t.p.evaluate(() => { window.siteTestBounces = []; new MutationObserver((l) => { for (const m of l) for (const n of m.addedNodes) if (n.classList?.contains('am-count')) window.siteTestBounces.push(m.target.textContent.trim().split(':')[0]); else if (n.classList?.contains('ticket')) window.siteTestBounces.push('an answer flies'); }).observe(document.body, { childList: true, subtree: true }); });
+const bounced = async (t, page, keys) => { const to = (word, n, of) => Array.from({ length: n - 1 }, (_, i) => `${word} ${i + 2} of ${of}`), must = keys ? [] : { [C01]: to('Step', 7, 7).flatMap((x) => t.phone ? ['an answer flies'] : [x, 'an answer flies']), [C03]: to('Card', 8, 8), [C09]: [...to('Picture', 3, 3), 'Part 2 of 2'] }[page] || [];
+  const is = await t.p.evaluate(() => window.siteTestBounces); await t.expect(is.join() === must.join(), `these numerals moved: ${is.join(', ') || 'none'}. Meant are: ${must.join(', ') || 'none'}`);
+  await t.expect(() => t.p.evaluate(() => !document.querySelector('.am-count, .film, .ticket, .wasnumber')), 'something of a movement stays on the page'); };
 const PLAY = {
   // Seven steps, each answered. One reader writes a line, the other keeps it.
   [C01]: { rule: mirror, first: '#first', async play(t, keys) {
@@ -29,34 +35,52 @@ const PLAY = {
       const a = s.answers[(i + (keys ? 1 : 0)) % s.answers.length]; given.push(a.label); await push(t, `.step.on [data-a="${a.key}"]`, keys);
       await t.until((n) => document.getElementById('where').textContent === `Step ${n} of 7`, i + 2); await t.pause(400);
     }
-    if (keys) await push(t, '.step.on [data-a=kept]', keys); else { await t.type('#line', mine); await t.press('#on'); }
+    // An unfinished line is there again after Back. Keep it to myself forgets it.
+    await t.type('#line', 'a warm wind'); await push(t, '#back', keys); await says(t, '#where', 'Step 6 of 7', 'Back from the line'); await t.pause(400); await push(t, '#on', keys);
+    await t.expect(async () => await t.at('#line').isVisible() && await t.at('#line').inputValue() === 'a warm wind', 'a line was begun, and after Back and the way on it is gone');
+    if (keys) await push(t, '.step.on [data-a=kept]', keys); else { await t.press('#line'); await t.key('End'); await t.at('#line').pressSequentially(mine.slice(11), { delay: 45 }); await t.press('#on'); }
     await shows(t, '#found');
     await says(t, '#yours', keys ? given[4] : mine, "the reader's own line on the last screen");
     const rows = await t.p.evaluate(() => [...document.querySelectorAll('#rows .said')].map((e) => e.textContent)), k = given.findIndex((g, i) => !t.same(rows[i], g));
+    if (keys) await t.expect(() => t.p.evaluate(() => [...document.querySelectorAll('main textarea')].every((e) => !e.value)), 'Keep it to myself was pressed, and a box of the page still holds the line');
     await t.expect(k < 0, `step ${k + 1} was answered "${given[k]}", and the last screen says "${rows[k]}"`);
   } },
-  // Eight cards, every second one called human. The first is turned back to be read again.
+  // Eight cards, every second one called human. The author of the first is taken away again, and another guess counts.
   [C03]: { rule: reports, first: '#first', async play(t, keys) {
+    const C = t.facts.cards, given = [], card = '#stage .card:not(.unseen)', high = new Set(), guess = (g) => keys ? t.key(g === 'human' ? 'ArrowLeft' : 'ArrowRight') : t.press(`#pair [data-g=${g}]`);
+    const words = async (c) => await t.at(card + ' .say').isVisible() && t.same(await t.words(card + ' .say'), c.text), over = () => t.p.evaluate((c) => document.querySelector(c + ' .say').getBoundingClientRect().bottom <= document.querySelector(c + ' .band').getBoundingClientRect().top + 1, card), alone = (c, what) => t.expect(async () => await words(c) && !await t.at(card + ' .name').isVisible(), what);
+    const came = (c, i, g) => t.expect(async () => await words(c) && await t.words(card + '.back .name') === c.name && await t.words(card + '.back .verdict') === (g === c.by ? 'Right' : 'Not quite') && await over() && await inView(t, '#next'), `card ${i + 1} was called ${g}, and its words do not stay with ${c.name}, a ${c.by}, under them and Next in view`);
+    // An iPhone SE with Safari's bars: the row of numbers, the card and Next stand in the window together.
+    if (t.phone) await t.p.setViewportSize({ width: 375, height: 548 });
+    const whole = async (when) => !t.phone || await t.expect(() => t.p.evaluate(() => { const n = [...document.querySelectorAll('#guesses .n img, #guesses .n')].filter((e) => e.tagName === 'IMG' || !e.children.length).map((e) => e.getBoundingClientRect().top); return n.length > 7 && Math.min(...n) > -1 && document.getElementById('next').getBoundingClientRect().bottom <= innerHeight; }), `${when} the row of numbers and Next do not stand in the window together`);
     await push(t, '#start', keys);
-    for (const [i, c] of t.facts.cards.entries()) {
-      const g = i % 2 ? 'human' : 'machine', on = async () => t.same(await t.words('#stage .card.front:not([hidden]) .say'), c.text);
-      await t.expect(on, `card ${i + 1} does not show the words of ${c.name}`); await t.pause(700);          // the page takes no answer while the card still turns
-      if (keys) await t.key(g === 'human' ? 'ArrowLeft' : 'ArrowRight'); else await t.press(`#pair [data-g=${g}]`);
-      await t.expect(async () => await t.words('#stage .card.back:not([hidden]) .name') === c.name && (await t.words('#stage .card.back:not([hidden]) .verdict')) === (g === c.by ? 'Right' : 'Not quite'), `card ${i + 1} was called ${g}, and its back does not name ${c.name}, a ${c.by}`);
-      await t.rest();
-      if (!i) { await t.pause(400); await push(t, '#stage .card.back:not([hidden]) .reread', keys); await t.expect(on, 'Read it again does not bring the words of the card back'); await t.rest(); }
-      await t.pause(700); await push(t, '#next', keys);
+    for (const [i, c] of C.entries()) {
+      let g = i % 2 ? 'human' : 'machine'; await alone(c, `card ${i + 1} does not show the words of ${c.name} alone`); await t.pause(700);          // the page takes no answer in the first moment, so that a double press on Next gives none
+      await whole(`before the guess on card ${i + 1}`);
+      // Next works from the moment it is black: at cards 2, 4 and 6 the hand is there already, on the phone at card 3. So by hand too each author is looked at.
+      const soon = !keys && (t.phone ? i === 2 : i % 2 && i < 7) && t.p.evaluate(() => new Promise((f) => { const n = document.getElementById('next'), look = () => { const r = n.getBoundingClientRect(); if (n.matches('.am-black')) f([r.left + r.width / 2, r.top + r.height / 2]); else requestAnimationFrame(look); }; look(); }));
+      await guess(g);
+      if (soon) { const at = await soon; if (t.touch) await t.p.touchscreen.tap(...at); else await t.p.mouse.click(...at); given.push(g); if (await t.expect(async () => await t.words('#where') === `Card ${i + 2} of 8`, `Next is black after card ${i + 1} and does nothing yet`)) continue; }
+      await came(c, i, g); await t.rest(); await whole(`with the author of card ${i + 1}`);
+      if (!i) { await t.pause(500); await push(t, keys ? '#peek' : card, keys); await alone(c, 'a press on the card does not take the author away'); await t.pause(700);
+        await push(t, keys ? '#peek' : card, keys); await came(c, i, g); await t.pause(700); await push(t, keys ? '#peek' : card, keys); await alone(c, 'a third press on the card does not take the author away'); await t.pause(700); g = 'human'; await guess(g); await came(c, i, g); await t.rest(); }
+      if (!soon) given.push(g); high.add(await t.p.evaluate(() => document.getElementById('stage').offsetHeight));
+      await t.pause(500); await push(t, '#next', keys);
     }
     await shows(t, '#result');
-    await says(t, '#line', `You got ${t.facts.cards.filter((c, i) => c.by === (i % 2 ? 'human' : 'machine')).length} of 8 right`, 'the score');
+    await t.expect(high.size === 1, `the cards are ${[...high].join(' and ')} points high, so the page moves from one to the next`);
+    await says(t, '#line', `You got ${C.filter((c, i) => c.by === given[i]).length} of 8 right`, 'the score');
   } },
   // Four words out, all back, and out again.
   [C05]: { rule: grammar, first: '#time', async play(t, keys) {
+    if (t.phone) await t.p.setViewportSize({ width: 360, height: 640 });          // Put them back was missing here once
     const F = t.facts.lifted, line = (i) => `#rows .row:nth-child(${i + 1})`, reads = (i, f) => t.expect(async () => t.same(await t.p.locator(line(i) + ' .words .vh').textContent(), f), `sentence ${i + 1} does not read "${f}"`);
     const out = async () => { for (const [i, f] of F.entries()) { await push(t, line(i) + ' .tile', keys); await reads(i, f.after); await t.rest(); } };
-    await out(); await push(t, '#back', keys); for (const [i, f] of F.entries()) await reads(i, f.before); await t.rest();
+    await out(); if (!await t.expect(() => t.sees('#back'), 'all four words are out, and Put them back is not there')) return;
+    await push(t, '#back', keys); for (const [i, f] of F.entries()) await reads(i, f.before); await t.rest();
     await push(t, '#on', keys); await t.expect(async () => !await t.at('#read').isVisible(), 'What does this mean? leads on while the words are still in their sentences');
-    await out(); await push(t, '#on', keys); await shows(t, '#read');
+    await out(); await t.expect(() => t.p.evaluate(() => document.getElementById('say').textContent.endsWith(document.getElementById('sum').textContent)), 'the fourth word is out, and a screen reader does not hear the closing words');
+    await push(t, '#on', keys); await shows(t, '#read');
   } },
   // Both lines to a place of their own: dragged by one reader, moved with the arrow keys by the other.
   [C08]: { rule: light, first: '#left .key', async play(t, keys) {
@@ -68,13 +92,18 @@ const PLAY = {
         if (t.touch) await t.fingerDrag(h, goal); else { const m = t.p.mouse; await m.move(h.x, h.y); await m.down(); for (let k = 1; k <= 12; k++) { await m.move(h.x, h.y + (goal.y - h.y) * k / 12); await t.pause(20); } await m.up(); }
       }
       await t.expect(async () => await value(t, id) === to, async () => `the line ${id} was brought to place ${to} and stands at ${await value(t, id)}`);
+      await t.pause(400); await t.expect(async () => await agreed(t, light), async () => (await t.ruled).join('; '));
     }
-    await t.pause(400); await t.expect(async () => await agreed(t, light), async () => (await t.ruled).join('; '));
     for (const q of t.phone ? ['#one'] : ['#sayb', '#sayr']) await shows(t, q);
     await push(t, '#go', keys); await shows(t, '#res'); await shows(t, '#rh');
+    // The open row of sources stands in the window at every width of a computer.
+    if (!t.phone && !keys) { await t.press('[id^=apx2-] [aria-expanded]'); for (const width of [740, 1024, 1200, 1280]) { await t.p.setViewportSize({ width, height: 800 }); await t.expect(() => t.p.evaluate(() => { const r = document.querySelector('.apx2-box').getBoundingClientRect(); return r.width > 100 && r.left >= 0 && r.right <= innerWidth; }), `at ${width} the open row of sources stands partly beside the window`); } }
   } },
   // Three pictures: one found, one found after two hints, one shown. Then three strips, one by one and all at once.
   [C09]: { rule: movie, first: '#open', async play(t, keys) {
+    if (t.phone) await t.p.setViewportSize({ width: 375, height: 548 });          // an iPhone SE with Safari's bars
+    // The warning is read before Start, and belongs to it. On a phone it also stands over it.
+    await t.expect(() => t.p.evaluate((phone) => { const w = document.getElementById('warn'), s = document.getElementById('start'); return !!(w.compareDocumentPosition(s) & 4) && s.getAttribute('aria-describedby') === 'warn' && (!phone || w.getBoundingClientRect().bottom <= s.getBoundingClientRect().top && s.getBoundingClientRect().bottom <= innerHeight); }, t.phone), 'the warning does not come before Start');
     await push(t, '#start', keys);
     for (const [i, c] of t.facts.changes.entries()) {
       await says(t, '#where', `Picture ${i + 1} of 3`, 'the three pictures');
@@ -86,8 +115,12 @@ const PLAY = {
           if (!i) { await t.tapAt(...await at(t, .06, .94)); await t.expect(async () => await t.at('#miss').isVisible(), 'a press beside the change is not answered with No change here'); }
           await t.reach('#pic'); await t.tapAt(...await at(t, c.x, c.y));
         }
+      } else if (t.touch && !keys) {
+        // The button goes with the first of two quick taps. The page takes the second one away, or Safari zooms. Time stands still for them, the page's and the finger's, because a busy machine makes two quick taps slow.
+        await t.reach('#acts .show'); const p = await middle(t, '#acts .show'); await t.p.evaluate(() => { const now = Date.now(), real = Date.now, mark = performance.now(); Date.now = () => now; Object.defineProperty(TouchEvent.prototype, 'timeStamp', { configurable: true, get: () => mark }); window.siteTestClock = () => { Date.now = real; delete TouchEvent.prototype.timeStamp; }; window.siteTestTaps = []; addEventListener('touchend', (e) => window.siteTestTaps.push(e.defaultPrevented)); });
+        await t.p.touchscreen.tap(p.x, p.y); await t.pause(60); await t.p.touchscreen.tap(p.x, p.y); await t.p.evaluate(() => window.siteTestClock()); await t.expect(() => t.p.evaluate(() => window.siteTestTaps.join() === 'false,true'), 'the second of two quick taps on Show me is not taken away, and Safari zooms the page');
       } else await push(t, '#acts .show', keys);
-      await says(t, '#ask', `${i < 2 ? 'You found it.' : 'Here it is.'} ${c.says}`, `picture ${i + 1}`); await t.pause(400); await push(t, '#next', keys);
+      await says(t, '#ask', `${i < 2 ? 'You found it.' : 'Here it is.'} ${c.says}`, `picture ${i + 1}`); await t.expect(() => inView(t, '#next'), `picture ${i + 1} is solved, and the way on stands under the edge of the window`); await t.pause(400); await push(t, '#next', keys);
     }
     await shows(t, '#part2'); await t.pause(400);
     // The gaps are closed when the pieces of a strip touch.
@@ -106,7 +139,7 @@ test('site-experiments', { pages: Object.keys(PLAY), on: [COMPUTER, PHONE], limi
   const { play, rule } = PLAY[t.page], kept = () => t.p.evaluate(() => [...Object.keys(localStorage), ...Object.keys(sessionStorage)].concat(/wind/.test(JSON.stringify(history.state)) ? 'the line, in the history' : [], document.cookie || []));
   const end = async () => { await t.expect(async () => await t.at('#after').isVisible() && await t.at('#over').isVisible(), 'the last screen has no way on'); await t.expect(async () => await agreed(t, rule), async () => (await t.ruled).join('; ')); await t.rest(); await looks(t); t.did(); };
   await t.open(); await anew(t, 'on the first visit');
-  await play(t, false); await end();
+  await bounces(t); await play(t, false); await bounced(t, t.page, false); await end();
   const had = (await kept()).concat((await t.context.cookies()).map((c) => c.name)); await t.expect(!had.length, `the page keeps something of the visit: ${had.join(', ')}`);
   // The browser may keep a page as it was left and show it again: these two events are all that the page hears of it.
   const leave = () => t.p.evaluate(() => { dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })); dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })); });
@@ -118,13 +151,16 @@ test('site-experiments', { pages: Object.keys(PLAY), on: [COMPUTER, PHONE], limi
   // The second reader. Nothing moves by itself for longer than an eye can tell.
   await t.open(t.page, { calm: true });
   await t.p.evaluate(() => { window.siteTestMoves = new Set(); const look = () => { for (const a of document.getAnimations()) { const k = a.effect?.getComputedTiming(), of = a.transitionProperty || a.animationName || Object.keys(a.effect.getKeyframes()[0] || {}).join(' '); if (k && k.activeDuration > 40 && /transform|translate|scale|rotate|left|top|inset|width|height|clip/.test(of)) window.siteTestMoves.add(`${a.effect.target?.id || a.effect.target?.className} ${of}`); } requestAnimationFrame(look); }; look(); });
-  await play(t, true); await end();
+  await bounces(t); await play(t, true); await bounced(t, t.page, true); await end();
   const moves = await t.p.evaluate(() => [...window.siteTestMoves].slice(0, 4)); await t.expect(!moves.length, `the reader asked for less motion, and this moves: ${moves.join(', ')}`);
   await push(t, '#over', true); await anew(t, 'after Take the experiment again');
 });
 
 test('site-light-finger', { pages: [C08], on: [PHONE, 'chromium 375'] }, async (t) => {
   await t.open(); await t.still('#black .knob');
+  // A line may belong where it starts: a tap on its handle leaves it there and counts.
+  for (const id of ['#black', '#red']) { const h = await middle(t, id + ' .knob'), was = await value(t, id); await t.tapAt(h.x, h.y); await t.expect(async () => !await t.at(id + '.wait').count() && await value(t, id) === was, `a tap on the handle of ${id} does not count, or moves the line`); await t.pause(500); await t.expect(async () => await agreed(t, light), async () => (await t.ruled).join('; ')); }
+  await t.still('#black .knob');
   const step = await t.p.evaluate((n) => document.getElementById('full').getBoundingClientRect().height / n, t.facts.lines.things.length), top = await t.p.evaluate(() => scrollY);
   for (const [id, by] of [['#black', 4], ['#red', -5]]) {
     const h = await middle(t, id + ' .knob'), was = await value(t, id), goal = { x: h.x, y: h.y + by * step }; let held = 0;
@@ -151,8 +187,14 @@ test('site-flicker', { pages: [C09] }, async (t) => {
   await t.expect(!(w.greys > 9 || w.close < 460), `the picture flashes faster than twice a second: ${w.greys} times in 4.2 seconds, two of them ${Math.round(w.close)} thousandths apart`);
   await t.press('#hold'); const p = await watch(1500); await t.expect(!p.greys && p.faces.length === 1 && await t.at('#paused').isVisible(), 'Pause does not hold the picture still');
   await t.press('#hold'); await t.expect((await watch(2500)).greys > 0, 'Go on does not go on');
-  await t.press('#acts .show'); await t.pause(1900); await t.press('#acts .am-soft'); await t.pause(700);
+  // Who paused it and then asks for the answer gets a picture that stays still, and the same button sets it going.
+  const held = async (what) => { const h = await watch(2600); await t.expect(!h.greys && h.faces.length === 1, what); };
+  await t.press('#hold'); await t.press('#acts .show'); await t.pause(700); await held('the picture was paused, and with the answer it blinks again');
+  await t.press('#hold'); await t.expect((await watch(2600)).greys > 0, 'with the answer there Go on does not go on');
+  await t.press('#hold'); await t.pause(200); await held('with the answer there Pause does not hold the picture still');
+  await t.press('#acts .am-soft'); await t.pause(700);
   const out = await watch(2600); await t.expect(!out.greys && out.faces === 'AB', 'Take the blinks out leaves the blinks, or stops the change');
+  await t.press('#hold'); await t.pause(200); await held('without the blinks Pause does not hold the picture still');
   // Less motion: no grey moment at all, and one slow change for each press.
   await t.open(t.page, { calm: true });
   await t.expect(async () => /^Nothing flashes/.test(await t.words('#warn')), 'the reader asked for less motion, and the first screen does not say that nothing flashes');
@@ -160,6 +202,7 @@ test('site-flicker', { pages: [C09] }, async (t) => {
   await t.press('#acts .other'); const slow = await watch(2600); await t.expect(!slow.greys && slow.faces === 'AB', 'Show the other version does not show it');
   for (const [i, x] of t.facts.changes.entries()) {
     await t.pause(400); await t.press('#acts .show'); await t.pause(700); await t.rest();
+    if (i) await t.expect(async () => await t.words('#clock') === '0:00', async () => `nobody has started the clock of ${x.name}, and it says ${await t.words('#clock')}`);
     const shot = async () => (await t.at('#pic').screenshot({ animations: 'disabled' })).toString('base64'), one = await shot(); await t.press('#acts .am-soft', { calm: 700 }); const two = await shot();
     const d = await t.p.evaluate(async ([a, b]) => {
       const px = async (x) => { const i = new Image(); i.src = 'data:image/png;base64,' + x; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, c.width, c.height); };

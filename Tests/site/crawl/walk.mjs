@@ -106,7 +106,10 @@ export class Walk {
   }
 async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); await f(); await this.in(([k, n]) => siteStep.arrived(k, n), [kind, n]); if (this.t.touch) await this.t.pause(50); }
   key(k) { return this.sure('keydown', () => this.p.keyboard.press(k)); }
-  click(x, y) { const m = this.p; return this.sure('click', async () => { if (this.t.touch) await m.touchscreen.tap(x, y); else { await m.mouse.move(x - 2, y - 1); await m.mouse.move(x, y); await m.mouse.down(); await m.mouse.up(); } }); }
+  click(x, y) { const m = this.p; return this.sure('click', async () => { if (this.t.touch) await this.tap(x, y); else { await m.mouse.move(x - 2, y - 1); await m.mouse.move(x, y); await m.mouse.down(); await m.mouse.up(); } }); }
+  // Two taps on one place within 0.4 seconds are a double tap, for Safari and for a page that takes the second one away. Both go by the time of the
+  // finger, which is real time, also where the page's own clock is held. The walk never means a double tap, so its finger waits half a second.
+  async tap(x, y) { const l = this.tapped, wait = l && Math.hypot(l.x - x, l.y - y) < 45 ? 500 - (Date.now() - l.at) : 0; if (wait > 0) await this.t.pause(wait); await this.p.touchscreen.tap(x, y); this.tapped = { x, y, at: Date.now() }; }
   async press(n, what, o = {}) {
     const s = await this.spot(n);
     if (s.x === undefined) return { over: s.over || 'it is gone' };
@@ -378,6 +381,8 @@ async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); aw
     const find = (q) => this.in((q) => { const l = siteEyes.controls(); const e = document.querySelector(q); return l.find((c) => siteEyes.find(c.n) === e) || null; }, q);
     for (const s of steps) {
       if (s.wait) { await this.in((ms) => siteClock.settle(ms, 250), s.wait); await this.in(() => siteStep.look()); continue; }
+      // A place that the walk's eyes do not take for a control, such as a card that listens as a whole.
+      if (s.tap) { const p = await this.in((q) => { const e = document.querySelector(q); if (!e) return null; e.scrollIntoView({ block: 'nearest' }); const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, s.tap); if (p) await this.act(`${name}: ${s.tap} pressed`, () => this.click(...p)); else this.write(`${name}: ${s.tap}`, ['it is not there to be pressed']); continue; }
       if (s.key && !await this.in((q) => !!document.querySelector(q), s.on)) { this.write(`${name}: ${s.on}`, ['it is not there to be moved']); continue; }
       if (s.key) { await this.act(`${name}: key ${s.key}, ${s.times} times, on ${s.on}`, async () => { await this.in((q) => document.querySelector(q).focus({ preventScroll: true }), s.on); for (let k = 0; k < s.times; k++) await this.key(s.key); }); continue; }
       const q = Array.isArray(s) ? s[0] : typeof s === 'string' ? s : s.type || s.choose || s.press, c = await find(q);
