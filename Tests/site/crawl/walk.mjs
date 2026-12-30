@@ -106,7 +106,10 @@ export class Walk {
   }
 async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); await f(); await this.in(([k, n]) => siteStep.arrived(k, n), [kind, n]); if (this.t.touch) await this.t.pause(50); }
   key(k) { return this.sure('keydown', () => this.p.keyboard.press(k)); }
-  click(x, y) { const m = this.p; return this.sure('click', async () => { if (this.t.touch) await m.touchscreen.tap(x, y); else { await m.mouse.move(x - 2, y - 1); await m.mouse.move(x, y); await m.mouse.down(); await m.mouse.up(); } }); }
+  click(x, y) { const m = this.p; return this.sure('click', async () => { if (this.t.touch) await this.tap(x, y); else { await m.mouse.move(x - 2, y - 1); await m.mouse.move(x, y); await m.mouse.down(); await m.mouse.up(); } }); }
+  // Two taps on one place within 0.4 seconds are a double tap, for Safari and for a page that takes the second one away. Both go by the time of the
+  // finger, which is real time, also where the page's own clock is held. The walk never means a double tap, so its finger waits half a second.
+  async tap(x, y) { const l = this.tapped, wait = l && Math.hypot(l.x - x, l.y - y) < 45 ? 500 - (Date.now() - l.at) : 0; if (wait > 0) await this.t.pause(wait); await this.p.touchscreen.tap(x, y); this.tapped = { x, y, at: Date.now() }; }
   async press(n, what, o = {}) {
     const s = await this.spot(n);
     if (s.x === undefined) return { over: s.over || 'it is gone' };
