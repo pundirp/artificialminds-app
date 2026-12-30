@@ -1247,3 +1247,15 @@ The owner walked the build on his own iPhone.
 - **The Menu's field is Search's.** `SearchContent` stands in both. The Menu gives it what lies under the empty field (`rest`), so the field, the keyboard and the letters stay as the list changes.
   A result over a page comes back to that page. One over a tab comes back to the results, which then stand in Search (`AppModel.openFromTheMenu`).
 - **About Still Point** stands in the Menu over the Gallery alone, with the Gallery's icon. It opens the introduction from its own line on.
+
+## Soft Press, and the pages of 29 December 2026 (site commit f3bd638)
+
+Astra's button, on the website since that evening. A full refresh in the order above: every page's HTML changed, and no word did.
+- The pictures of articles 3 and 5 are files of their own now (site commit 4cbcc74), so the bundle has 105 files more and is a little smaller.
+- The app's layer needed no change. The page's own script shows the press of a button, of a closed row and of Share this article. It goes by `pointerdown`, so it is
+  seen after a short tap in the app too. `reader.js` takes the tap on Share for the app's panel, and that leaves the press alone.
+- The app's own button is `SoftPressStyle`, in the place of the black pill: Try again in three places, and Send on the message page, which is not in use. All four are the white
+  one with the darker line. `SoftPress` in AMCore has every number, those of the website's `soft-press.json`. `Fixtures/soft-press.json` is a copy of that file, and
+  SoftPressTests names each number that differs. The motion is held against the site's own script (`AMCore/Tests/tools/press-vectors.mjs`).
+- No place in the app asks for the black button, so there is none. If one does: under a pointer its letters gain .48 of ink in 150 ms, and nothing else changes.
+- The button's paddings are whole points. With a part of a point the words "Try again" ended in three dots.
