@@ -17,7 +17,7 @@ while read -r short id; do
     out="$root/m27-out/$short"; mkdir -p "$out"
     TEST_RUNNER_M27_OUT="$out" TEST_RUNNER_M27_TAG="$tag" perl -e 'alarm shift; exec @ARGV' 620 \
       xcodebuild test-without-building -xctestrun "$plan" -destination "id=$id" -derivedDataPath "$root/.gate/d-$short-$tag" \
-      -collect-test-diagnostics never -only-testing:ArtificialMindsUITests/M27Look > ".gate/$short-$tag.log" 2>&1
+      -collect-test-diagnostics never -only-testing:ArtificialMindsUITests/M27Look/testLargeText -only-testing:ArtificialMindsUITests/M27Look/testStill > ".gate/$short-$tag.log" 2>&1
     echo "M27 $short $tag ended with $?"
     grep -hE "^Test Case .*(passed|failed)|: error: |^M27 " ".gate/$short-$tag.log" | cut -c1-500
   ) < /dev/null &

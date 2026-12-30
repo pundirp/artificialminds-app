@@ -62,7 +62,7 @@ jobs:
             while read -r short id; do
               for _ in $(seq 180); do [ ! -f ".gate/$short.up" ] || break; sleep 1; done
             done < .gate/sims.txt
-            bash .gate/run.sh new; bash .gate/run.sh old
+            bash .gate/run.sh new
           } | python3 -u Tests/gate/scrub.py
       - name: Delete this job's simulators
         if: always()

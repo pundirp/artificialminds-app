@@ -67,6 +67,16 @@ final class M27Look: FingerCase {
         launch(page: Essay.likelyStory.path, probe: "(function(){var e=document.querySelector('.sp-endbtn');if(e&&!window.__m27){window.__m27=1;e.scrollIntoView({block:'center',behavior:'instant'})}return 1})()")
         sleep(4); both(app.pageShare, "share")
     }
+    func testLargeText() {
+        for size in ["XXXL", "AccessibilityXXXL"] {
+            launch(.fresh, ["-uiTestingNetFail", "-uiTestingLateAddress", Self.site + Essay.attention.path], textSize: size)
+            both(app.buttons["Try again"].firstMatch, "text\(size)")
+        }
+    }
+    func testStill() {
+        launch(.fresh, ["-uiTestingNetFail", "-uiTestingReduceMotion", "-uiTestingLateAddress", Self.site + Essay.attention.path])
+        both(app.buttons["Try again"].firstMatch, "still")
+    }
     func testHover() {
         guard isPad else { return }
         launch(.fresh, ["-uiTestingNetFail", "-uiTestingLateAddress", Self.site + Essay.attention.path])
