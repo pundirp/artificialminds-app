@@ -7,13 +7,13 @@
 | Part of job 1 | State |
 |---|---|
 | The first day | Done: right in every case of the brief. |
-| 1. The four sizes | The sheets for five devices are read. The Home Screens in all positions come next. |
+| 1. The four sizes | Both iPads are right in all positions. The Duo comes once more. |
 | 2. Home Screens | Not yet. |
 | 3. A tap | Done: 86 taps, every one opened the right picture. One thing about the way back is under 7 below. |
 | 4. Midnight | Done: one real midnight, ten short days with the app closed and no connection, a restart and two changes of time zone. All right. |
 | 5. Coming from build 65 | Done: the old widget turns into the new one by itself, on three devices. |
 | 6. Where people add widgets | Done: the name and the sentence are whole, and every size shows "Before It Falls". |
-| 7. StandBy and VoiceOver | Not yet. |
+| 7. StandBy and VoiceOver | VoiceOver: what it finds is right. StandBy: a simulator does not show it. |
 | 8. All 99 pictures | Done: none empty, blurred or wrong. |
 
 The builder has gone on since: `834aa6e` changes the second day and the words on a clear Home Screen. I walk `a34afa25`, as line 1 of the brief says, and look at those two changes on `834aa6e` as well.
@@ -61,13 +61,23 @@ On iPhone SE, with the same short days:
 
 After the app was deleted and at once installed again, the old large widget was still on the Home Screen, with "Before It Falls". The system keeps the place for a moment. That is right for a new first day.
 
+## The sizes on their Home Screens
+
+On iPad mini and iPad Pro 13 all four sizes stood on the Home Screen, upright, on the left side and upright again. I looked at "Eight Hundred Years on One Stone", which has one of the longest titles, and at "It Will Not Be Filled". No title is cut or outside its poster, and the art is whole. A widget keeps its size when the iPad is turned. The picture of the app changed while the iPad was on its side, and all four sizes followed. A tap in that position opened the right picture: [iPad mini](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sides-ipad-mini.jpg), [iPad Pro 13](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sides-ipad-pro-13.jpg). On iPhone 17 Pro Max the three sizes are right too.
+
+## VoiceOver and StandBy
+
+VoiceOver itself does not run on a simulator, so I read the list of things that it would find. Each widget is one thing with one name: "Today's picture: Eight Hundred Years on One Stone". The Gallery uses the same words. The name has no "Still Point" in it.
+
+StandBy did not come. I turned iPhone 17 Pro Max on its side, locked it and waited 18 seconds, with the simulator showing a charger. The lock screen stayed upright. This needs a real iPhone.
+
 ## A tap
 
 I tapped the widget 86 times: the small one on iPhone SE, the medium one on iPhone 17 Pro Max, the large one on iPad mini and the extra-large one on iPad Pro 13, each from 14 states of the app. The other sizes I tapped on the same devices with the app closed, in an essay and with another picture open. Every tap opened the right picture. It took about 2 seconds with the app open and 3 to 5 with the app closed, on a Mac that ran four simulators at once.
 
 | Where the app was | Where Close leads |
 |---|---|
-| Closed | Home, or the tab that was open last |
+| Closed | Home |
 | Home, Latest, Gallery, Experiments | the same tab, at the same place |
 | In an essay, some screens down | the essay, at the same line |
 | In an essay, with Settings or Share open | the essay, at the same line. The panel is closed |
@@ -78,7 +88,7 @@ I tapped the widget 86 times: the small one on iPhone SE, the medium one on iPho
 | Closed while an essay was open | the tab under the essay |
 | In an experiment | the Experiments tab. The experiment is gone (7) |
 
-Pulling the picture down leads to the same places as Close, 24 times out of 24. The arrow beside the name is missing in an essay that was opened from Home, and that is the app's own rule.
+Pulling the picture down leads to the same places as Close, 30 times out of 30. The arrow beside the name is missing in an essay that was opened from Home, and that is the app's own rule.
 
 [iPhone SE: before, the picture, after Close](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/taps-iphone-se.jpg), [iPad Pro 13](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/taps-ipad-pro-13.jpg).
 
@@ -106,7 +116,7 @@ On iPhone SE, iPhone 17 Pro and iPad Pro 13 I opened the list right after the ap
 
 **6. Submission/REVIEW-NOTES.md, line 13,** says "in three sizes". On an iPad there are four.
 
-**7. A tap on the widget takes away an open experiment.** With "The Mirror Search" open, the tap shows the picture, and Close then leads to the list of experiments: [before, the picture, after](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/experiment-gone.jpg). An essay comes back in the same case. The code does this on purpose for every link from outside, and build 65 did it too. A reader who is in the middle of an experiment loses what they had. In the same way, an essay that was open when the system closed the app does not come back after a tap on the widget. Home still offers it under "Continue reading". It can wait.
+**7. A tap on the widget takes away an open experiment.** With "The Mirror Search" open, the tap shows the picture, and Close then leads to the list of experiments: [before, the picture, after](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/experiment-gone.jpg). An essay comes back in the same case. The code does this on purpose for every link from outside, and build 65 did it too. A reader who is in the middle of an experiment has to open it again. I did not try whether their answers are still there. In the same way, an essay that was open when the system closed the app does not come back after a tap on the widget. Home still offers it under "Continue reading". It can wait.
 
 ## All 99 pictures
 
