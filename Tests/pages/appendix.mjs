@@ -107,8 +107,9 @@ async function presses(page, fault) {
   if (row.is !== 'true' || again.is !== 'false') fault(`two taps on a row leave it ${row.is} and then ${again.is}`);
   if (again.least !== 1 || again.held) fault(`an open row that closes is pressed: ${JSON.stringify(again)}`);
   if (share.told.filter((t) => t === 'shareArticle').length !== 1) fault(`a tap on Share this article told the app ${share.told}`);
-  if (await page.locator('.am-soft:visible').count()) gives(await press(page, '.am-soft:visible'), 'a button');
+  if (await page.locator('.am-soft:visible').count()) { gives(await press(page, '.am-soft:visible'), 'a button'); buttons++; }
 }
+let buttons = 0;
 
 async function essay(browser, s, target, size, fault, rows) {
   const o = await open(browser, s, target, size, 1), page = o.page, line = size.top + 16;
@@ -416,6 +417,7 @@ try {
     }
   }));
   await browser.close();
+  if (!only.length && !buttons) faults.push('FAULT appendix: no page has a button to press, and A Likely Story had 14');
   faults.forEach((f) => console.log(f));
   console.log(`${faults.length ? 'FAIL' : 'PASS'} appendix: ${pages.length} essays, ${SIZES.length} windows, ${parts} parts opened, ${rows.length} rows of Contents, ${faults.length} fault(s), ${marked.length} end marks, ${Math.round((Date.now() - started) / 1000)} s`);
   process.exitCode = faults.length ? 1 : 0;
