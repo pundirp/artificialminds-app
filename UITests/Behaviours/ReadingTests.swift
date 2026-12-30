@@ -223,7 +223,7 @@ final class ReadingTests: FingerCase {
             // Two of them run from their first screen on, with a row of buttons under the box.
             if let lowest = pageSays()["lowest"] as? String, !lowest.isEmpty {
                 let button = app.webViews.buttons[lowest].firstMatch
-                bring(button, "the last button of \(id)")
+                XCTAssertTrue(isInReach(button), "the last button of \(id) is in reach without a scroll")
                 XCTAssertLessThanOrEqual(atRest(button).maxY, window.maxY - (window.height > 800 ? 20 : 0), "the last button of \(id) is clear of the home indicator")
             }
             goBack()
