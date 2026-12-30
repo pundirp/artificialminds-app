@@ -1,15 +1,15 @@
-**No for `a34afa25`: on a clear or tinted Home Screen letters of the words are cut (9).** Nothing else that I found holds it. `834aa6e` mends the cut letters, and I test it for that next. This line changes when the walk ends.
+**No for `a34afa25`: on a clear or tinted Home Screen letters of the words are cut (1 below).** Nothing else that I found holds it. `834aa6e` mends the cut letters, and I test it for that next. This line changes when the walk ends.
 
 # WALK-13: the Still Point widget (job 1 of brief 13)
 
-**Where this report stands**
+**What the brief asks, one by one**
 
 | Part of job 1 | State |
 |---|---|
 | The first day | Done: right in every case of the brief. |
 | 1. The four sizes | iPhone SE, iPhone 17 Pro, iPhone 17 Pro Max, the closed Duo and both iPads are right. The open Duo comes once more. |
-| 2. Home Screens | Readable on plain, dark, clear and tinted, with small and large icons, on a quiet and a busy wallpaper. What I found on iPads is under 8. |
-| 3. A tap | Done: 86 taps, every one opened the right picture. One thing about the way back is under 7 below. |
+| 2. Home Screens | Readable on plain, dark, clear and tinted, with small and large icons, on a quiet and a busy wallpaper. Cut letters are under 1, empty widgets under 2. |
+| 3. A tap | Done: 86 taps, every one opened the right picture. One thing about the way back is under 4. |
 | 4. Midnight | Done: one real midnight, ten short days with the app closed and no connection, a restart and two changes of time zone. All right. |
 | 5. Coming from build 65 | Done: the old widget turns into the new one by itself, on three devices. |
 | 6. Where people add widgets | Done: the name and the sentence are whole, and every size shows "Before It Falls". |
@@ -17,6 +17,38 @@
 | 8. All 99 pictures | Done: none empty, blurred or wrong. |
 
 The builder has gone on since: `834aa6e` changes the second day and the words on a clear Home Screen. I walk `a34afa25`, as line 1 of the brief says, and look at those two changes on `834aa6e` as well.
+
+## What I found
+
+| | What | |
+|---|---|---|
+| 1 | Letters are cut on a clear or tinted Home Screen | **Holds `a34afa25`.** Mended in `834aa6e` |
+| 2 | On iPads a widget can stand empty for a while after the Home Screen changes its color | Can wait, build 65 does it too |
+| 3 | The order is tied to the number of pictures | Can wait until the first list goes up |
+| 4 | A tap on the widget takes away an open experiment | Can wait, build 65 does it too |
+| 5 | On two dates a new widget shows one picture two days running | Can wait. Mended in `834aa6e` |
+| 6 | "Still Point" touches the edge of the poster in two pictures on iPad mini | Can wait |
+| 7 | The top of "The Black Meridian" is cut in the large widget on iPads and iPhone SE | Can wait |
+| 8 | The list where people add widgets once showed a white block for five seconds | Can wait |
+| 9 | One line of REVIEW-NOTES.md speaks of three sizes | Before the next review |
+
+**1. On a clear or tinted Home Screen letters are cut.** There the words are drawn as a picture that is as wide as their field, and what is wider is cut off. On iPad mini it hit 7 of the 8 small widgets that I looked at: "The Stones Go Unde", "What the Mirror See", "Still Poi". It also cuts "Still Point" in "Suds" in the medium and the large widget there. On iPhone SE it cuts "Still Point" in "Suds" and in "One Thread of Quiet": [the clearest five](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/clear-cut-letters.jpg), [iPad mini, twelve small widgets](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/clear-ipad-mini-a34afa25.jpg), [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/clear-iphone-se-a34afa25.jpg). By my count 81 of the 99 small widgets have a line that is wider than its field on iPad mini. The builder found this on iPad mini too and mended it in `2d8912c`, which is part of `834aa6e`.
+
+**2. On iPads a widget can stand empty for a while after the Home Screen changes its color.** I changed the color 18 times on two iPads. After 6 of these changes one or two of our widgets were blank, while Apple's own beside them had their pictures. On iPad mini they were still blank 24 seconds after the change: [new build in the upper row, build 65 below](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/empty-timed-ipad-mini.jpg), [iPad Pro 13](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/empty-after-clear.jpg). Where I kept looking, the picture came back by itself, within about a minute. On the iPhones it never came in 18 changes. Build 65 does the same on iPad mini, after 2 of 4 changes, so it is not new. On the Duo Apple's own Maps and Calendar widgets were blank in the same way right after it was closed: [Maps and Calendar blank, ours there](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/duo-apple-widgets-blank.jpg). The Mac ran several simulators at that time, and a real iPad may be faster. It can wait, and one look on a real iPad would settle it.
+
+**3. The order is tied to the number of pictures.** The website publishes no list yet, and the app's own list has no `rotation`, so app and widget shuffle the pictures themselves. One picture more, or one taken out, shuffles all days anew. I worked it out with the app's own rule: with one more picture at the end of the list 0 of the next 99 days keep their picture. A reader who gets the new list on day 30 sees 15 of the 99 not at all in that round and others twice, and a phone that has not fetched the new list shows another picture on the same date. Nothing is wrong today. The app can already read a `rotation` from the website's `app.json`. The tool on `duet/app-json` does not write one yet, and it should before the first list goes up.
+
+**4. A tap on the widget takes away an open experiment.** With "The Mirror Search" open, the tap shows the picture, and Close then leads to the list of experiments: [before, the picture, after](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/experiment-gone.jpg). An essay comes back in the same case. The code does this on purpose for every link from outside, and that code is the same in build 65. A reader who is in the middle of an experiment has to open it again. I did not try whether their answers are still there. In the same way, an essay that was open when the system closed the app does not come back after a tap on the widget. Home still offers it under "Continue reading". It can wait.
+
+**5. A widget added on 27 February or 6 June 2027 shows "One Came Undone" two days running.** The order has "Before It Falls" on the next day, so the picture after it comes a day early and then again on its own day. `834aa6e` changes this.
+
+**6. On an iPad mini "Still Point" touches the edge of the poster in two pictures.** In the small widget "One Thread of Quiet" and "Suds" have their words at the right. The smallest letters are 11 points on every device, so on the smallest widget the line ends about 2 points from the edge, where the corner is round: [One Thread of Quiet, beside two that are right](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/mini-still-point-edge.jpg). On iPhone SE 4 points are left. It is the same on the Home Screen: [Suds and One Thread of Quiet, first and second](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/clear-ipad-mini-a34afa25.jpg). It can wait.
+
+**7. In the large widget on iPads and iPhone SE the top of "The Black Meridian" is cut.** The poster shows the spindle whole, with its fine hairs at the top. Those devices have a square large widget, so about 2.5 percent goes at the top and at the bottom, and the hairs are gone: [poster above, widget below](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/large-against-poster.jpg). The other posters that show something whole keep it. It can wait: a `hold` of `top` for this one poster would do.
+
+**8. The list where people add widgets once showed a white block for more than five seconds.** That was on iPhone SE, right after the app was installed: [the small widget is white, the medium one is there](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/list-white.jpg). I then took a picture every second, nine openings on three devices, six of them right after an install. A white or gray block was there while the page came up, and the picture stood there one second later each time. So I saw the long wait once in twelve openings. It can wait.
+
+**9. Submission/REVIEW-NOTES.md, line 13,** says "in three sizes". On an iPad there are four.
 
 ## How I moved the clock
 
@@ -90,7 +122,7 @@ I tapped the widget 86 times: the small one on iPhone SE, the medium one on iPho
 | On About Artificial Minds | About |
 | With another picture open | the Gallery, at the same place |
 | Closed while an essay was open | the tab under the essay |
-| In an experiment | the Experiments tab. The experiment is gone (7) |
+| In an experiment | the Experiments tab. The experiment is gone (4) |
 
 Pulling the picture down leads to the same places as Close, 30 times out of 30. The arrow beside the name is missing in an essay that was opened from Home, and that is the app's own rule.
 
@@ -106,26 +138,6 @@ An update counts as the first day. So on that one day the picture changes once i
 
 On iPhone SE, iPhone 17 Pro and iPad Pro 13 I opened the list right after the app was installed, once more a little later, and again after the app was deleted and installed anew and never opened. The name "Artificial Minds: Still Point" stands whole on one line. The sentence is whole: two lines on the iPhones, one on the iPad. Every size shows "Before It Falls", three sizes on an iPhone and four on an iPad: [iPhones](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/list-iphones.jpg), [iPad Pro 13](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/list-ipad-pro-13.jpg). A widget added before the app was ever opened shows "Before It Falls" too.
 
-## Found so far
-
-**9. Holds `a34afa25`: on a clear or tinted Home Screen letters are cut.** There the words are drawn as a picture that is as wide as their field, and what is wider is cut off. On iPad mini it hit 7 of the 8 small widgets that I looked at: "The Stones Go Unde", "What the Mirror See", "Still Poi". It also cuts "Still Point" in "Suds" in the medium and the large widget there. On iPhone SE it cuts "Still Point" in "Suds" and in "One Thread of Quiet": [the clearest five](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/clear-cut-letters.jpg), [iPad mini, twelve small widgets](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/clear-ipad-mini-a34afa25.jpg), [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/clear-iphone-se-a34afa25.jpg). By my count 81 of the 99 small widgets have a line that is wider than its field on iPad mini. The builder found this on iPad mini too and mended it in `2d8912c`, which is part of `834aa6e`.
-
-**1. On an iPad mini "Still Point" touches the edge of the poster in two pictures.** In the small widget "One Thread of Quiet" and "Suds" have their words at the right. The smallest letters are 11 points on every device, so on the smallest widget the line ends about 2 points from the edge, where the corner is round: [One Thread of Quiet, beside two that are right](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/mini-still-point-edge.jpg). On iPhone SE 4 points are left. It is the same on the Home Screen: [Suds and One Thread of Quiet, first and second](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/clear-ipad-mini-a34afa25.jpg). It can wait.
-
-**2. In the large widget on iPads and iPhone SE the top of "The Black Meridian" is cut.** The poster shows the spindle whole, with its fine hairs at the top. Those devices have a square large widget, so about 2.5 percent goes at the top and at the bottom, and the hairs are gone: [poster above, widget below](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/large-against-poster.jpg). The other posters that show something whole keep it. It can wait: a `hold` of `top` for this one poster would do.
-
-**3. The order is tied to the number of pictures.** The website publishes no list yet, and the app's own list has no `rotation`, so app and widget shuffle the pictures themselves. One picture more, or one taken out, shuffles all days anew. I worked it out with the app's own rule: with one more picture at the end of the list 0 of the next 99 days keep their picture. A reader who gets the new list on day 30 sees 15 of the 99 not at all in that round and others twice, and a phone that has not fetched the new list shows another picture on the same date. Nothing is wrong today. The app can already read a `rotation` from the website's `app.json`. The tool on `duet/app-json` does not write one yet, and it should before the first list goes up.
-
-**4. A widget added on 27 February or 6 June 2027 shows "One Came Undone" two days running.** The order has "Before It Falls" on the next day, so the picture after it comes a day early and then again on its own day. `834aa6e` changes this.
-
-**5. The list where people add widgets once showed a white block for more than five seconds.** That was on iPhone SE, right after the app was installed: [the small widget is white, the medium one is there](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/list-white.jpg). I then took a picture every second, nine openings on three devices, six of them right after an install. A white or gray block was there while the page came up, and the picture stood there one second later each time. So I saw the long wait once in twelve openings. It can wait.
-
-**6. Submission/REVIEW-NOTES.md, line 13,** says "in three sizes". On an iPad there are four.
-
-**7. A tap on the widget takes away an open experiment.** With "The Mirror Search" open, the tap shows the picture, and Close then leads to the list of experiments: [before, the picture, after](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/experiment-gone.jpg). An essay comes back in the same case. The code does this on purpose for every link from outside, and build 65 did it too. A reader who is in the middle of an experiment has to open it again. I did not try whether their answers are still there. In the same way, an essay that was open when the system closed the app does not come back after a tap on the widget. Home still offers it under "Continue reading". It can wait.
-
-**8. On iPads a widget can stand empty for a while after the Home Screen changes its color.** I changed the color 18 times on two iPads. After 6 of these changes one or two of our widgets were blank, while Apple's own beside them had their pictures. On iPad mini they were still blank 24 seconds after the change: [new build in the upper row, build 65 below](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/empty-timed-ipad-mini.jpg), [iPad Pro 13](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/empty-after-clear.jpg). Where I kept looking, the picture came back by itself, within about a minute. On the iPhones it never came in 18 changes. Build 65 does the same on iPad mini, after 2 of 4 changes, so it is not new. On the Duo Apple's own Maps and Calendar widgets were blank in the same way right after it was closed: [Maps and Calendar blank, ours there](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/duo-apple-widgets-blank.jpg). The Mac ran several simulators at that time, and a real iPad may be faster. It can wait, and one look on a real iPad would settle it.
-
 ## All 99 pictures
 
 I looked at all 396 poster files. Then I looked at every poster in the widget's own view, at the sizes that five devices give it. None is empty, blurred or wrong, and no title is cut or broken. The weakest contrast is in "The Sea, as I Know It", where single threads of the cloth come near the color of the letters. It can still be read.
@@ -136,3 +148,12 @@ I looked at all 396 poster files. Then I looked at every poster in the widget's 
 - iPad mini: [small](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sheet-mini-small-b.jpg), [large](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sheet-mini-large.jpg) and [extra-large](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sheet-mini-extra-large.jpg)
 - iPad Pro 13: [medium](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sheet-ipad-medium.jpg), [large](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sheet-ipad-large.jpg) and [extra-large](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/sheet-ipad-extra-large.jpg)
 - [All sheets in full size](https://github.com/pundirp/artificialminds-app/tree/duet/shots/52634231978/round-1/ipad), with [the rest here](https://github.com/pundirp/artificialminds-app/tree/duet/shots/52634231978/round-2/ipad)
+
+## What I could not try
+
+- A real iPhone or iPad. All of this is from simulators with iOS 27.3.
+- StandBy, and VoiceOver's own voice.
+- Ten real days. The ten days here are short ones, in a build whose clock runs faster.
+- A change of time zone while the device is on. Each simulator got its new time zone with a restart.
+- The switch of Airplane Mode itself. The site's copy gave no answer instead, and the widget needs no connection for its posters.
+- A tap on the widget on the open Duo. Its Home Screen takes no finger from the test there.
