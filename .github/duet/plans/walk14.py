@@ -256,6 +256,7 @@ def edges():   # which finger does Safari take for a swipe from the edge? first 
 P["edges"]=[{"all":edges()}]
 P["views1"]=P["edges"]+P["views1"]
 P["views2"]=P["views2"]
+P["rest"]=P["inout"]+P["views2"]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

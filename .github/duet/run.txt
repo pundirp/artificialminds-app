@@ -1,7 +1,7 @@
-Edge swipes, large text, zoom, the Duo open, what VoiceOver finds
+In and out, the faults once more, the live site, dark, high contrast, Reduce Motion
 app: the website at 6c1a41f
 devices: se max duo mini
 site: 6c1a41f52345f7e791e73c03478be8210c5ea505
 wait: 5
 where: mac
-try: 155905
+try: 160838

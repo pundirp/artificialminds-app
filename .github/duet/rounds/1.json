@@ -2,265 +2,311 @@
 "all": [
 {
 "do": "open",
-"name": "e0-0",
+"name": "i1-essay",
 "path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
 "has": "Try to find the one doing",
 "settle": 1.5,
 "shot": true
-},
-{
-"do": "tap",
-"name": "e0-in",
-"has": "Guess who wrote each one",
-"type": "link",
-"wait": 8,
-"settle": 2.2,
-"shot": true
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.0
-},
-{
-"do": "edge",
-"name": "e0-swipe",
-"y": 0.5,
-"settle": 1.8,
-"shot": true,
-"mode": "raw",
-"x": 1
-},
-{
-"do": "expect",
-"name": "e0-left",
-"has": "Four experiments",
-"wait": 1,
-"settle": 0
-},
-{
-"do": "open",
-"name": "e1-0",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
-"has": "Try to find the one doing",
-"settle": 1.5,
-"shot": true
-},
-{
-"do": "tap",
-"name": "e1-in",
-"has": "Guess who wrote each one",
-"type": "link",
-"wait": 8,
-"settle": 2.2,
-"shot": true
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.0
-},
-{
-"do": "edge",
-"name": "e1-swipe",
-"y": 0.5,
-"settle": 1.8,
-"shot": true,
-"mode": "raw",
-"x": 4,
-"secs": 0.5
-},
-{
-"do": "expect",
-"name": "e1-left",
-"has": "Four experiments",
-"wait": 1,
-"settle": 0
-},
-{
-"do": "open",
-"name": "e2-0",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
-"has": "Try to find the one doing",
-"settle": 1.5,
-"shot": true
-},
-{
-"do": "tap",
-"name": "e2-in",
-"has": "Guess who wrote each one",
-"type": "link",
-"wait": 8,
-"settle": 2.2,
-"shot": true
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.0
-},
-{
-"do": "edge",
-"name": "e2-swipe",
-"y": 0.5,
-"settle": 1.8,
-"shot": true,
-"mode": "raw",
-"x": 0,
-"secs": 0.2,
-"rest": 0.1
-},
-{
-"do": "expect",
-"name": "e2-left",
-"has": "Four experiments",
-"wait": 1,
-"settle": 0
-},
-{
-"do": "open",
-"name": "e3-0",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
-"has": "Try to find the one doing",
-"settle": 1.5,
-"shot": true
-},
-{
-"do": "tap",
-"name": "e3-in",
-"has": "Guess who wrote each one",
-"type": "link",
-"wait": 8,
-"settle": 2.2,
-"shot": true
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.0
-},
-{
-"do": "edge",
-"name": "e3-swipe",
-"y": 0.5,
-"settle": 1.8,
-"shot": true,
-"mode": "slow",
-"x": 0
-},
-{
-"do": "expect",
-"name": "e3-left",
-"has": "Four experiments",
-"wait": 1,
-"settle": 0
-},
-{
-"do": "open",
-"name": "e4-0",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
-"has": "Try to find the one doing",
-"settle": 1.5,
-"shot": true
-},
-{
-"do": "tap",
-"name": "e4-in",
-"has": "Guess who wrote each one",
-"type": "link",
-"wait": 8,
-"settle": 2.2,
-"shot": true
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.0
-},
-{
-"do": "edge",
-"name": "e4-swipe",
-"y": 0.5,
-"settle": 1.8,
-"shot": true,
-"mode": "slow",
-"x": 2,
-"speed": 1200,
-"rest": 0
-},
-{
-"do": "expect",
-"name": "e4-left",
-"has": "Four experiments",
-"wait": 1,
-"settle": 0
-},
-{
-"do": "open",
-"name": "e5-0",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
-"has": "Try to find the one doing",
-"settle": 1.5,
-"shot": true
-},
-{
-"do": "tap",
-"name": "e5-in",
-"has": "Guess who wrote each one",
-"type": "link",
-"wait": 8,
-"settle": 2.2,
-"shot": true
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.0
-},
-{
-"do": "edge",
-"name": "e5-swipe",
-"y": 0.5,
-"settle": 1.8,
-"shot": true,
-"mode": "raw",
-"x": 60
-},
-{
-"do": "expect",
-"name": "e5-left",
-"has": "Four experiments",
-"wait": 1,
-"settle": 0
-},
-{
-"do": "open",
-"name": "l-0",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#s4-5",
-"has": "Draw the line where",
-"settle": 1.5
 },
 {
 "do": "drag",
-"name": "nudge",
+"name": "i1-nudge",
 "x1": 0.5,
 "y1": 0.6,
 "x2": 0.5,
-"y2": 0.45,
+"y2": 0.52,
 "plain": true,
 "speed": 300,
 "shot": true,
 "settle": 0.9
 },
 {
+"do": "mark",
+"name": "m",
+"as": "i1"
+},
+{
 "do": "tap",
-"name": "l-in",
+"name": "i1-in",
+"has": "Try to find the one doing",
+"type": "link",
+"wait": 8,
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "bar",
+"name": "i1-out",
+"any": [
+"BackButton"
+],
+"settle": 2,
+"shot": true
+},
+{
+"do": "moved",
+"name": "i1-moved",
+"as": "i1"
+},
+{
+"do": "tap",
+"name": "i1-in2",
+"has": "Try to find the one doing",
+"type": "link",
+"wait": 8,
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "i1-wayback",
+"has": "Back to the essay, Can",
+"type": "link",
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "url",
+"name": "i1-w",
+"settle": 0
+},
+{
+"do": "open",
+"name": "i2-essay",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
+"has": "Guess who wrote each one",
+"settle": 1.5,
+"shot": true
+},
+{
+"do": "drag",
+"name": "i2-nudge",
+"x1": 0.5,
+"y1": 0.6,
+"x2": 0.5,
+"y2": 0.52,
+"plain": true,
+"speed": 300,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "mark",
+"name": "m",
+"as": "i2"
+},
+{
+"do": "tap",
+"name": "i2-in",
+"has": "Guess who wrote each one",
+"type": "link",
+"wait": 8,
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "bar",
+"name": "i2-out",
+"any": [
+"BackButton"
+],
+"settle": 2,
+"shot": true
+},
+{
+"do": "moved",
+"name": "i2-moved",
+"as": "i2"
+},
+{
+"do": "tap",
+"name": "i2-in2",
+"has": "Guess who wrote each one",
+"type": "link",
+"wait": 8,
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "i2-wayback",
+"has": "Back to the essay, Can",
+"type": "link",
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "url",
+"name": "i2-w",
+"settle": 0
+},
+{
+"do": "open",
+"name": "i3-essay",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
+"has": "Take the word I out",
+"settle": 1.5,
+"shot": true
+},
+{
+"do": "drag",
+"name": "i3-nudge",
+"x1": 0.5,
+"y1": 0.6,
+"x2": 0.5,
+"y2": 0.52,
+"plain": true,
+"speed": 300,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "mark",
+"name": "m",
+"as": "i3"
+},
+{
+"do": "tap",
+"name": "i3-in",
+"has": "Take the word I out",
+"type": "link",
+"wait": 8,
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "bar",
+"name": "i3-out",
+"any": [
+"BackButton"
+],
+"settle": 2,
+"shot": true
+},
+{
+"do": "moved",
+"name": "i3-moved",
+"as": "i3"
+},
+{
+"do": "tap",
+"name": "i3-in2",
+"has": "Take the word I out",
+"type": "link",
+"wait": 8,
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "i3-leave",
+"label": "Leave the experiment",
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "url",
+"name": "i3-w",
+"settle": 0
+},
+{
+"do": "open",
+"name": "i4-essay",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
+"has": "Check whether experience really",
+"settle": 1.5,
+"shot": true
+},
+{
+"do": "drag",
+"name": "i4-nudge",
+"x1": 0.5,
+"y1": 0.6,
+"x2": 0.5,
+"y2": 0.52,
+"plain": true,
+"speed": 300,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "mark",
+"name": "m",
+"as": "i4"
+},
+{
+"do": "tap",
+"name": "i4-in",
+"has": "Check whether experience really",
+"type": "link",
+"wait": 8,
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "bar",
+"name": "i4-out",
+"any": [
+"BackButton"
+],
+"settle": 2,
+"shot": true
+},
+{
+"do": "moved",
+"name": "i4-moved",
+"as": "i4"
+},
+{
+"do": "tap",
+"name": "i4-in2",
+"has": "Check whether experience really",
+"type": "link",
+"wait": 8,
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "i4-wayback",
+"has": "Back to the essay, Can",
+"type": "link",
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "url",
+"name": "i4-w",
+"settle": 0
+},
+{
+"do": "open",
+"name": "i5-essay",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#s4-5",
+"has": "Draw the line where feeling ends",
+"settle": 1.5,
+"shot": true
+},
+{
+"do": "drag",
+"name": "i5-nudge",
+"x1": 0.5,
+"y1": 0.6,
+"x2": 0.5,
+"y2": 0.52,
+"plain": true,
+"speed": 300,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "mark",
+"name": "m",
+"as": "i5"
+},
+{
+"do": "tap",
+"name": "i5-in",
 "has": "Draw the line where feeling ends",
 "type": "link",
 "wait": 8,
@@ -268,59 +314,353 @@
 "shot": true
 },
 {
-"do": "line",
-"name": "l-d0",
-"which": "black",
-"to": 3,
-"settle": 0,
-"after": 0.45,
-"ox": -14,
-"dx": 250,
-"secs": 0.3,
+"do": "bar",
+"name": "i5-out",
+"any": [
+"BackButton"
+],
+"settle": 2,
 "shot": true
 },
 {
+"do": "moved",
+"name": "i5-moved",
+"as": "i5"
+},
+{
+"do": "tap",
+"name": "i5-in2",
+"has": "Draw the line where feeling ends",
+"type": "link",
+"wait": 8,
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "i5-leave",
+"label": "Leave the experiment",
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "url",
+"name": "i5-w",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "i5-in3",
+"has": "Draw the line where feeling ends",
+"type": "link",
+"wait": 8,
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Search the site",
+"type": "link",
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "bar",
+"name": "b",
+"any": [
+"BackButton"
+],
+"settle": 1.5,
+"shot": true
+},
+{
+"do": "open",
+"name": "ia-first",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "ia-start",
+"label": "Start",
+"settle": 0.7,
+"shot": false,
+"list": false
+},
+{
+"do": "tap",
+"name": "ia-s1",
+"label": "Found it",
+"settle": 1.0,
+"shot": false,
+"list": false
+},
+{
+"do": "tap",
+"name": "ia-s2",
+"label": "Can’t find it",
+"settle": 1.0,
+"shot": false,
+"list": false
+},
+{
+"do": "tap",
+"name": "ia-s3",
+"label": "I’m not sure",
+"settle": 1.0,
+"shot": false,
+"list": false
+},
+{
+"do": "tap",
+"name": "ia-s4",
+"label": "Behind my eyes",
+"settle": 1.0,
+"shot": false,
+"list": false
+},
+{
+"do": "tap",
+"name": "ia-s5",
+"label": "Can’t find it",
+"settle": 1.0,
+"shot": false,
+"list": false
+},
+{
+"do": "tap",
+"name": "ia-s6",
+"label": "A thought",
+"settle": 1.0,
+"shot": false,
+"list": false
+},
+{
+"do": "tap",
+"name": "ia-keep",
+"label": "Keep it to myself",
+"settle": 1.2,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "ia-table",
+"label": "Your exact steps and answers",
+"type": "button",
+"settle": 1.3,
+"shot": true
+},
+{
+"do": "drag",
+"name": "ia-table-d",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 700,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "read",
+"name": "ia-table-r",
+"texts": [
+"Close",
+"Your exact steps and answers"
+]
+},
+{
+"do": "tap",
+"name": "ia-table-shut",
+"label": "Your exact steps and answers",
+"type": "button",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "ia-open2",
+"label": "Your exact steps and answers",
+"type": "button",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "ia-change",
+"label": "Change your answer: Your next thought",
+"wait": 2,
+"settle": 1.3,
+"shot": true
+},
+{
+"do": "tap",
+"name": "ia-new",
+"label": "I’m not sure",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "tap",
+"name": "ia-src",
+"label": "Sources",
+"type": "button",
+"settle": 1.3,
+"shot": true
+},
+{
+"do": "drag",
+"name": "ia-src-d",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 700,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "read",
+"name": "ia-src-r",
+"texts": [
+"Close",
+"Sources"
+]
+},
+{
+"do": "tap",
+"name": "ia-src-shut",
+"label": "Sources",
+"type": "button",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "ia-next",
+"has": "Next experiment",
+"type": "link",
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "open",
+"name": "ib",
+"path": "can-artificial-minds-feel/c08-where-light-begins.html",
+"has": "Where the Light Begins",
+"settle": 1.2
+},
+{
 "do": "line",
-"name": "l-d1",
+"name": "b",
 "which": "black",
 "to": 4,
 "settle": 0,
-"after": 0.45,
-"ox": -15,
-"dx": 250,
-"secs": 0.5,
-"shot": true
+"after": 0.45
 },
 {
 "do": "line",
-"name": "l-d2",
-"which": "black",
-"to": 5,
+"name": "r",
+"which": "red",
+"to": 7,
 "settle": 0,
-"after": 0.45,
-"ox": -14,
-"dx": 250,
-"secs": 0.2,
+"after": 0.45
+},
+{
+"do": "tap",
+"name": "m",
+"label": "What does this mean?",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "ib-src",
+"label": "Sources",
+"type": "button",
+"settle": 1.3,
 "shot": true
 },
 {
-"do": "line",
-"name": "l-d3",
-"which": "black",
-"to": 6,
-"settle": 0,
-"after": 0.45,
-"ox": -15,
-"dx": 250,
-"secs": 0.3,
+"do": "drag",
+"name": "ib-src-d",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 700,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "read",
+"name": "ib-src-r",
+"texts": [
+"Close",
+"Sources"
+]
+},
+{
+"do": "tap",
+"name": "ib-src-shut",
+"label": "Sources",
+"type": "button",
+"settle": 1.2,
 "shot": true
 },
 {
-"do": "expect",
-"name": "l-still",
-"has": "Drag the two lines",
-"wait": 1,
+"do": "tap",
+"name": "ib-essay",
+"label": "Back to the essay",
+"type": "link",
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "open",
+"name": "ic",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "ic-share",
+"has": "Share this page",
+"settle": 2,
+"shot": true,
+"list": true
+},
+{
+"do": "chrome",
+"name": "ic-sheet",
 "settle": 0
+},
+{
+"do": "bar",
+"name": "ic-close",
+"any": [
+"Close",
+"header.closeButton",
+"Cancel"
+],
+"wait": 2,
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "ic-menu",
+"label": "Menu",
+"type": "button",
+"settle": 1.5,
+"shot": true
 }
 ]
 }
