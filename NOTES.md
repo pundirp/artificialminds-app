@@ -1287,4 +1287,4 @@ The same pages once more, later that day (site commit 308dd66), with one line of
 `ExperimentCards` in `SheetParts.swift` draws the website's small cards in Contents and at the end of the Menu, always open. Their order and numbers come from `SiteOutline`.
 - Three stand in a row and two under them, on an iPhone and in the Menu of an iPad. In the iPad's column of contents two stand in a row. Fewer where the longest word of a name
   would break, and at the accessibility sizes they are rows as before.
-- The cards stand 8 points apart and the words 2 points inside the drawing's edge, so that "The Grammar" can keep one line on an iPhone SE.
+- The cards stand 8 points apart, with 5 points round the drawing and the words 1 point inside its edge. With 6 and 2 "The Grammar" was a point or so too wide for one line on an iPhone SE.
