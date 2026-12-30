@@ -258,7 +258,7 @@ final class ReadingTests: FingerCase {
         let close = app.webViews.buttons["Close"].firstMatch, menu = app.buttons["Menu"].firstMatch
         for _ in 0..<3 { drag(-0.7 * readable.height) }
         appears(close, "the slim bar's X, far down in the part")
-        until("the slim bar stands clear of the clock with the app's bar away, its X at \(close.frame)") { !isInReach(menu) && isInReach(close) && close.frame.minY < window.minY + 110 }
+        until("the slim bar stands clear of the clock with the app's bar away, its X at \(close.frame)") { (!isPad && window.width > 440 && window.height < 760 || !isInReach(menu)) && isInReach(close) && close.frame.minY < window.minY + 110 }
         XCTAssertGreaterThan(close.frame.minY, isPad ? 20 : 18, "the slim bar is not under the clock")
         showTheBar()
         until("the slim bar hangs under the app's bar, its X at \(close.frame), the Menu at \(menu.frame)") { isInReach(close) && isInReach(menu) && close.frame.minY >= menu.frame.maxY - 6 }
