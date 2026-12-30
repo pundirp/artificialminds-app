@@ -50,7 +50,7 @@ final class M27Look: FingerCase {
     private func page(_ path: String, _ selector: String, _ n: Int, _ label: String, _ name: String) -> XCUIElement? {
         launch(page: path, probe: "(function(){var e=document.querySelectorAll('\(selector)')[\(n)];if(e&&!window.__m27){window.__m27=1;e.scrollIntoView({block:'center',behavior:'instant'})}return e?Math.round(e.getBoundingClientRect().top):'none'})()")
         sleep(4)
-        let all = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH[c] %@", label)).allElementsBoundByIndex.filter { window.insetBy(dx: 0, dy: 60).contains($0.frame) }
+        let all = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH[c] %@", label)).allElementsBoundByIndex.filter { window.insetBy(dx: 0, dy: 60).contains($0.frame) && $0.frame.height > 36 && $0.frame.height < 90 }
         guard let e = all.min(by: { abs($0.frame.midY - window.midY) < abs($1.frame.midY - window.midY) }) else { print("M27 \(name): not in sight"); shot("\(name)-missing"); return nil }
         return e
     }
@@ -61,7 +61,7 @@ final class M27Look: FingerCase {
         if let e = page(path, "[data-act=next]", 0, "Next move", "next") { both(e, "next") }
     }
     func testRow() {
-        if let e = page(Essay.likelyStory.path, ".apx2-rowbtn", 2, "C ", "row") { both(e, "row"); e.tap(); sleep(1); shot("row-open") }
+        if let e = page(Essay.likelyStory.path, ".apx2-rowbtn", 2, "C", "row") { both(e, "row"); e.tap(); sleep(1); shot("row-open") }
     }
     func testShare() {
         launch(page: Essay.likelyStory.path, probe: "(function(){var e=document.querySelector('.sp-endbtn');if(e&&!window.__m27){window.__m27=1;e.scrollIntoView({block:'center',behavior:'instant'})}return 1})()")
