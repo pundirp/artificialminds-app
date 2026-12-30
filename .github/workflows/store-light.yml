@@ -43,9 +43,12 @@ jobs:
             xcrun simctl boot "$id" || true; xcrun simctl bootstatus "$id" -b > /dev/null
             xcrun simctl ui "$id" appearance light || true
             xcrun simctl status_bar "$id" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100
-            xcodebuild test-without-building -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$id" -derivedDataPath DD -resultBundlePath "$short.xcresult" \
+            mkdir -p "out/$short"; M="$PWD/mark.txt"
+            ( while [ ! -f done.txt ]; do if [ -f "$M" ]; then n="$(cat "$M" 2>/dev/null)"; xcrun simctl io "$id" screenshot --type png "out/$short/${n:-none}-$(date +%H%M%S)-$RANDOM.png" > /dev/null 2>&1 || true; else sleep 0.1; fi; done ) &
+            TEST_RUNNER_AM_MARK="$M" xcodebuild test-without-building -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$id" -derivedDataPath DD -resultBundlePath "$short.xcresult" \
               -only-testing:ArtificialMindsUITests/StoreLight < /dev/null 2>&1 | grep -E "^Test Case .*(passed|failed)|: error: |^store " | cut -c1-400 || true
-            mkdir -p "out/$short"; xcrun xcresulttool export attachments --path "$short.xcresult" --output-path "out/$short" || true
+            touch done.txt; wait || true; ls "out/$short" | wc -l
+            xcrun xcresulttool export attachments --path "$short.xcresult" --output-path "out/$short-results" || true
             xcrun simctl shutdown "$id" || true
           done < sims.txt
       - uses: actions/upload-artifact@v7
