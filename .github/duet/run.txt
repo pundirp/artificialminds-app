@@ -1,7 +1,7 @@
-VoiceOver's own press, with its action
+VoiceOver's own press, a whole round
 app: five pages before they go live
-devices: se
+devices: se mini
 which: first
 wait: 5
 where: mac
-try: 203803
+try: 204210
