@@ -1,8 +1,8 @@
-The widget on plain, dark, clear and tinted Home Screens
+The Duo closed, open and on a side
 app: a34afa25
-devices: pro ipad se
+devices: duo
 commit: 9620c75a9ab106adb84d76699389c2b5e2dc69c7
 site: 22c1ba9b5565fd3fc0fa996e769403b3e51eaee7
 wait: 5
 where: mac
-try: 005043
+try: 010719
