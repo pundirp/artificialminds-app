@@ -1,17 +1,12 @@
-# Duet's walk for brief 13 of the unchanged app (the rules of Coordination/duet/DUET-BRIEF-13.md).
-# Runs only on a push to duet/walk13 that changes .github/duet/run.txt, or by hand; never on pull_request. No secret, no
-# certificate, nothing uploaded to Apple. Pattern of gate/dd24f65 (6362b7a) and of Astra's walkthrough: a quiet fetch, every
-# printed line through a filter, everything inside the job's workspace, simulators named am-ci-<run id>-<key>, only
-# those deleted. run.txt names the commit of the app that is walked; this branch lends it only UITests/Duet and .github/duet.
-# The app asks a copy of the public site repository on 127.0.0.1:49273 and up, one per simulator, never the live site.
-# "where: mac" is the owner's Mac (a job under 30 minutes, one at a time); "where: hosted" is GitHub's own Mac.
-# The builds are signed for this machine alone ("-", no certificate), so that the app and its widget share their folder as on
-# a phone; the entitlement for links from the live site is taken out, so no simulator asks about that site.
-name: duet-walk13
+# Duet's walk for brief 14 (Coordination/duet/DUET-BRIEF-14.md): five pages of the website in the simulator's Safari.
+# Runs only on a push to duet/walk14 that changes .github/duet/run.txt, or by hand; never on pull_request. No secret, no certificate, nothing
+# goes to Apple. Pattern of duet-walk13: a quiet fetch, every printed line through a filter, everything inside the job's workspace, simulators
+# named am-ci-<run id>-<key>, only those deleted. The pages come from a copy of the public site repository on 127.0.0.1.
+name: duet-walk14
 
 on:
   push:
-    branches: ['duet/walk13']
+    branches: ['duet/walk14']
     paths: ['.github/duet/run.txt']
   workflow_dispatch:
 
@@ -66,10 +61,7 @@ jobs:
           git init -q . > /dev/null 2>&1
           git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "$GITHUB_SHA" > /dev/null 2>&1 || { echo "DUET fetch failed"; exit 1; }
           git checkout -q FETCH_HEAD > /dev/null 2>&1
-          MINE="$(git rev-parse HEAD)"; APP="$(grep '^commit:' .github/duet/run.txt | cut -d' ' -f2)"
-          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "$APP" > /dev/null 2>&1 || { echo "DUET the app's commit cannot be fetched"; exit 1; }
-          git checkout -q FETCH_HEAD > /dev/null 2>&1; git checkout -q "$MINE" -- .github/duet UITests/Duet > /dev/null 2>&1
-          echo "DUET the app is $(git rev-parse --short HEAD), the walker $(git rev-parse --short "$MINE")"
+          echo "DUET the walker is $(git rev-parse --short HEAD)"
           mkdir -p .duet duet-out
           SITE="$(grep '^site:' .github/duet/run.txt | cut -d' ' -f2)"
           git init -q .duet/site > /dev/null 2>&1
@@ -80,11 +72,6 @@ jobs:
             git init -q .duet/site2 > /dev/null 2>&1
             ( cd .duet/site2 && git fetch -q --depth 1 https://github.com/pundirp/artificialminds.git "$SITE2" && git checkout -q --detach FETCH_HEAD ) > .duet/site.log 2>&1 || { echo "DUET second site copy failed"; exit 1; }
             echo "DUET second site copy at $(git -C .duet/site2 rev-parse --short HEAD)"
-          fi
-          STATES="$(grep '^states:' .github/duet/run.txt | cut -d' ' -f2- || true)"
-          if [ -n "$STATES" ]; then
-            mkdir -p .duet/st
-            STARTER="$PWD/Starter/app.json" python3 -I .github/duet/states/make_states.py "$PWD/.duet/site" "$PWD/.duet/st" $STATES 2>&1 | python3 -I -u .github/duet/scrub.py | sed 's/^/DUET /'
           fi
           echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
           echo "DUET_WAIT=$(grep '^wait:' .github/duet/run.txt | cut -d' ' -f2)" >> "$GITHUB_ENV"
@@ -106,10 +93,8 @@ jobs:
           exec 2> /dev/null
           BIN="$(sh tools/install-xcodegen.sh 2> /dev/null)"
           rc=0
-          python3 -I -c 'p="project.yml"; s=open(p).read(); a="        TEST_TARGET_NAME: ArtificialMinds\n"; assert a in s; open(p,"w").write(s.replace(a, a + "        GENERATE_INFOPLIST_FILE: YES\n"))'   # the test bundle is signed too
-          "$BIN/xcodegen" generate --spec project.yml > .duet/xcodegen.log 2>&1 || rc=$?
+          "$BIN/xcodegen" generate --spec Duet14/project.yml > .duet/xcodegen.log 2>&1 || rc=$?
           tail -2 .duet/xcodegen.log | python3 -I -u .github/duet/scrub.py || true
-          python3 -I .github/duet/nolinks.py App/Resources/ArtificialMinds.entitlements
           exit "$rc"
 
       - name: Create this job's simulators (am-ci-<run id>- prefix)
@@ -144,32 +129,16 @@ jobs:
           if pgrep -x Simulator > /dev/null 2>&1; then echo "DUET the Simulator app is running"; else echo "DUET the Simulator app is not running: no hardware keyboard"; fi
 
       - name: Build for testing
-        timeout-minutes: 30
+        timeout-minutes: 12
         run: |
           exec 2> /dev/null
           read -r _ FIRST < .duet/sims.txt
           T0=$(date +%s); rc=0
-          SIGN="CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= CODE_SIGNING_REQUIRED=NO"
-          xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$FIRST" \
-            -derivedDataPath "$PWD/DerivedData" CURRENT_PROJECT_VERSION=99 $SIGN > .duet/build-raw.log 2>&1 || rc=$?
-          { grep -E "error:|\*\* (TEST )?BUILD" .duet/build-raw.log || true; } | head -40 | python3 -I -u .github/duet/scrub.py || true
+          xcodebuild build-for-testing -project Duet14/Duet14.xcodeproj -scheme Duet14 -destination "id=$FIRST" \
+            -derivedDataPath "$PWD/DerivedData" > .duet/build-raw.log 2>&1 || rc=$?
+          { grep -E "error:|\*\* (TEST )?BUILD" .duet/build-raw.log || true; } | sort -u | head -40 | python3 -I -u .github/duet/scrub.py || true
           rm -f .duet/build-raw.log
           echo "DUET build rc=$rc, $(( $(date +%s) - T0 )) s"
-          mkdir -p .duet/apps; N=20
-          [ "$rc" = 0 ] && cp -R DerivedData/Build/Products/Debug-iphonesimulator/ArtificialMinds.app .duet/apps/this.app
-          for one in $(grep '^apps:' .github/duet/run.txt | cut -d' ' -f2-); do   # other builds of the app, to update from or to
-            TAG="${one%%=*}"; N=$((N + 1)); mkdir -p ".duet/src-$TAG"
-            ( cd ".duet/src-$TAG" && git init -q . && git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "${one#*=}" && git checkout -q FETCH_HEAD ) > /dev/null 2>&1 || { echo "DUET $TAG cannot be fetched"; exit 1; }
-            BIN="$(sh tools/install-xcodegen.sh 2> /dev/null)"; BIN="$(cd "$BIN" && pwd)"
-            ( cd ".duet/src-$TAG" && "$BIN/xcodegen" generate --spec project.yml && python3 -I "$OLDPWD/.github/duet/nolinks.py" App/Resources/ArtificialMinds.entitlements ) > /dev/null 2>&1
-            xcodebuild build -project ".duet/src-$TAG/ArtificialMinds.xcodeproj" -scheme ArtificialMinds -destination "id=$FIRST" \
-              -derivedDataPath "$PWD/.duet/dd-$TAG" CURRENT_PROJECT_VERSION=$N $SIGN > .duet/build-raw.log 2>&1
-            { grep -E "error:|\*\* BUILD" .duet/build-raw.log || true; } | head -12 | python3 -I -u .github/duet/scrub.py || true
-            cp -R ".duet/dd-$TAG/Build/Products/Debug-iphonesimulator/ArtificialMinds.app" ".duet/apps/$TAG.app" 2> /dev/null && echo "DUET build $TAG at $(git -C ".duet/src-$TAG" rev-parse --short HEAD), $(( $(date +%s) - T0 )) s" || { echo "DUET build $TAG failed"; rc=1; }
-            rm -rf ".duet/dd-$TAG"
-          done
-          codesign -d --entitlements - .duet/apps/this.app 2> /dev/null | grep -c 'group.org' | sed 's/^/DUET lines that name the shared folder: /' || true
-          xcrun --sdk macosx swiftc -O .github/duet/shift.swift -o .duet/shift > .duet/shift.log 2>&1 && echo "DUET measuring tool built" || { echo "DUET the measuring tool did not build"; grep error: .duet/shift.log | head -12 | python3 -I -u .github/duet/scrub.py; }
           exit "$rc"
 
       - name: Start the site copy and the walkers

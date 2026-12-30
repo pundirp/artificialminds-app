@@ -18,8 +18,8 @@ fi
 MIN=$(( (JOB_T0 + BUDGET * 60 - $(date +%s)) / 60 )); [ "$MIN" -lt 1 ] && MIN=1
 TEST_RUNNER_DUET_DIR="$W" TEST_RUNNER_DUET_KEY="$key" TEST_RUNNER_DUET_SITE_PORT="$PORT" TEST_RUNNER_DUET_MINUTES="$MIN" TEST_RUNNER_DUET_FROM="$N" \
   nohup perl -e 'alarm shift; exec @ARGV' $(( MIN * 60 + 60 )) xcodebuild test-without-building \
-  -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$id" -derivedDataPath "$PWD/DerivedData" \
-  -resultBundlePath "$PWD/.duet/results/$key-$N.xcresult" -only-testing:ArtificialMindsUITests/DuetWalkTests/testWalk \
+  -project Duet14/Duet14.xcodeproj -scheme Duet14 -destination "id=$id" -derivedDataPath "$PWD/DerivedData" \
+  -resultBundlePath "$PWD/.duet/results/$key-$N.xcresult" -only-testing:Duet14Tests/DuetSafari/testWalk \
   > "$W/test-raw.log" 2>&1 < /dev/null &
 echo $! > "$W/pid"
 for i in $(seq 1 200); do [ -f "$W/READY" ] && break; sleep 1; done

@@ -75,6 +75,17 @@ while not os.path.exists(d + "/host.stop"):
             subprocess.run(["xcrun", "simctl", "spawn", udid, "notifyutil", "-p", n], capture_output=True)
     elif len(ask) == 2 and ask[0] == "browse" and re.fullmatch(r"[A-Za-z0-9_/-]+\.html(#[A-Za-z0-9_-]+)?", ask[1]):   # the site's copy on this machine, in the simulator's Safari
         ok = subprocess.run(["xcrun", "simctl", "openurl", udid, f"http://127.0.0.1:{port}/{ask[1]}"], capture_output=True).returncode == 0
+    elif len(ask) == 2 and ask[0] == "live" and re.fullmatch(r"can-artificial-minds-feel/(c0[1-9]-[a-z-]+|can-artificial-minds-feel)\.html", ask[1]):   # brief 14 alone: a page of the live site
+        ok = subprocess.run(["xcrun", "simctl", "openurl", udid, "https://artificial-minds.org/" + ask[1]], capture_output=True).returncode == 0
+    elif ask == ["busy", "apps"]:   # other apps of this simulator start one after another, while the page is in use
+        for b in ("com.apple.Maps", "com.apple.mobileslideshow", "com.apple.Preferences", "com.apple.mobilecal", "com.apple.Health"):
+            subprocess.Popen(["xcrun", "simctl", "spawn", udid, "launchctl", "print", "system"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            subprocess.Popen(["xcrun", "simctl", "launch", udid, b], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        ok = True
+    elif len(ask) == 2 and ask[0] == "load" and ask[1] in ("on", "off"):   # work for this simulator's processors: at most 25 seconds
+        if ask[1] == "on":
+            for _ in range(6): subprocess.Popen(["perl", "-e", "alarm 25; 1 while 1"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        ok = True
     elif len(ask) == 2 and ask[0] == "net" and ask[1] in ("fast", "phone", "slow", "cutindex", "cutall", "none"):
         with open(d + "/net", "w") as f: f.write(ask[1])
         ok = True

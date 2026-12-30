@@ -1,0 +1,23 @@
+# Brief 14: a walker of its own for Safari. Nothing of the app is built here; the small app only lets Xcode start the test.
+name: Duet14
+options:
+  bundleIdPrefix: org.artificial-minds.duet14
+  deploymentTarget: { iOS: "26.0" }
+settings:
+  base: { SWIFT_VERSION: "5.0", GENERATE_INFOPLIST_FILE: YES, CODE_SIGN_IDENTITY: "-", CODE_SIGNING_REQUIRED: NO, CODE_SIGNING_ALLOWED: NO }
+targets:
+  Duet14:
+    type: application
+    platform: iOS
+    sources: [App]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: org.artificial-minds.duet14, TARGETED_DEVICE_FAMILY: "1,2", INFOPLIST_KEY_UILaunchScreen_Generation: YES } }
+  Duet14Tests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests]
+    dependencies: [{ target: Duet14 }]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: org.artificial-minds.duet14.tests, TEST_TARGET_NAME: Duet14 } }
+schemes:
+  Duet14:
+    build: { targets: { Duet14: all, Duet14Tests: [test] } }
+    test: { targets: [Duet14Tests] }

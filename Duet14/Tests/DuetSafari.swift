@@ -1,0 +1,357 @@
+import XCTest
+
+/// duet/walk14: a walk of the five new experiments in the simulator's Safari (Coordination/duet/DUET-BRIEF-14.md).
+/// It waits for DUET_DIR/in/<n>.json (a list of steps), acts with real fingers, saves pictures and a log to DUET_DIR/out/<n>/.
+/// The page is the public copy of the site on this machine; "live" opens one of the five pages of the live site and nothing else.
+final class DuetSafari: XCTestCase {
+    private let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+    private let board = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+    private var root = "", dir = "", port = "0", lines: [String] = [], issues: [String] = [], count = 0, duoOpen = false
+    private var marks: [String: [Item]] = [:], filmStart: Date?
+    private var key: String { ProcessInfo.processInfo.environment["DUET_KEY"] ?? "" }
+    override func record(_ issue: XCTIssue) { issues.append(String(issue.compactDescription.prefix(200))) }
+
+    func testWalk() throws {
+        continueAfterFailure = true
+        let env = ProcessInfo.processInfo.environment
+        guard let d = env["DUET_DIR"], !d.isEmpty else { throw XCTSkip("duet: run by its workflow only") }
+        root = d; port = env["DUET_SITE_PORT"] ?? "0"
+        let end = Date().addingTimeInterval(60 * (Double(env["DUET_MINUTES"] ?? "") ?? 20))
+        if let quick = NSClassFromString("AMDuetQuick") as? NSObject.Type { _ = quick.perform(NSSelectorFromString("start")) }
+        XCUIDevice.shared.orientation = .portrait
+        let fm = FileManager.default
+        try? "ready".write(toFile: root + "/READY", atomically: true, encoding: .utf8)
+        var n = Int(env["DUET_FROM"] ?? "") ?? 1
+        while Date() < end {
+            if fm.fileExists(atPath: root + "/in/end") { break }
+            guard let data = fm.contents(atPath: root + "/in/\(n).json"), let steps = (try? JSONSerialization.jsonObject(with: data)) as? [[String: Any]] else { nap(0.5); continue }
+            dir = root + "/out/\(n)"; try? fm.createDirectory(atPath: dir, withIntermediateDirectories: true)
+            lines = []; count = 0
+            for s in steps { if Date() >= end { say("TIME IS UP at \(s["name"] ?? "")"); break }; run(s) }
+            flush(); writer.sync {}
+            try? "done".write(toFile: dir + "/DONE", atomically: true, encoding: .utf8)
+            n += 1
+        }
+    }
+
+    // MARK: small things
+    private func nap(_ t: Double) { if t > 0 { Thread.sleep(forTimeInterval: t) } }
+    private func say(_ t: String) { lines.append(t); flush() }
+    private func flush() { try? (lines.joined(separator: "\n") + "\n").write(toFile: dir + "/log.txt", atomically: true, encoding: .utf8) }
+    private func num(_ s: [String: Any], _ k: String, _ d: Double) -> Double { (s[k] as? NSNumber)?.doubleValue ?? d }
+    private func yes(_ s: [String: Any], _ k: String) -> Bool { (s[k] as? Bool) ?? false }
+    private func box(_ f: CGRect) -> String { "[\(Int(f.minX)),\(Int(f.minY)) \(Int(f.width))x\(Int(f.height))]" }
+    private func host(_ ask: String) -> String {
+        let a = root + "/host.ask", d = root + "/host.done", fm = FileManager.default
+        try? fm.removeItem(atPath: d)
+        try? ask.write(toFile: a + ".tmp", atomically: true, encoding: .utf8); try? fm.moveItem(atPath: a + ".tmp", toPath: a)
+        for _ in 0..<300 { if let t = try? String(contentsOfFile: d, encoding: .utf8) { try? fm.removeItem(atPath: d); return t }; nap(0.1) }
+        return "no answer"
+    }
+
+    // MARK: what is on the page
+    struct Item { var kind: XCUIElement.ElementType, label: String, value: String, id: String, frame: CGRect, on: Bool, chosen: Bool, inside: Bool }
+    private let names: [XCUIElement.ElementType: String] = [.button: "button", .link: "link", .staticText: "text", .image: "image", .slider: "slider", .textView: "field", .textField: "field", .other: "other", .webView: "web", .searchField: "search", .toggle: "toggle", .cell: "cell", .table: "table", .menuItem: "menuitem"]
+    private func gather(_ e: XCUIElementSnapshot, _ out: inout [Item], _ inside: Bool = false, skipWeb: Bool = false) {
+        if skipWeb && e.elementType == .webView { return }
+        let v = (e.value as? String) ?? (e.value as? NSNumber)?.stringValue ?? ""
+        if !e.label.isEmpty || !v.isEmpty || !e.identifier.isEmpty || [.button, .link, .slider, .textView, .textField].contains(e.elementType) {
+            out.append(Item(kind: e.elementType, label: e.label.replacingOccurrences(of: "\n", with: " / ").replacingOccurrences(of: "\u{00A0}", with: " "), value: v, id: e.identifier, frame: e.frame, on: e.isEnabled, chosen: e.isSelected, inside: inside))
+        }
+        let holds = inside || [.button, .link].contains(e.elementType)
+        for c in e.children { gather(c, &out, holds, skipWeb: skipWeb) }
+    }
+    private func webview() -> XCUIElement {
+        let q = safari.webViews
+        for i in 0..<min(q.count, 4) where q.element(boundBy: i).isHittable { return q.element(boundBy: i) }
+        return q.firstMatch
+    }
+    private func page() -> [Item] {
+        var out: [Item] = []
+        for _ in 0..<3 { if let s = try? webview().snapshot() { gather(s, &out); if !out.isEmpty { return out } }; nap(0.4) }
+        return out
+    }
+    private func chrome() -> [Item] { var out: [Item] = []; if let s = try? safari.snapshot() { gather(s, &out, skipWeb: true) }; return out }
+    private var window: CGRect { duoOpen ? webview().frame : safari.frame }
+    /// The part of the window that no bar of Safari lies on, and no keyboard.
+    private var barTop: CGFloat = 0, barFoot: CGFloat = 0, barsAt = Date.distantPast
+    private func clearPart(_ fresh: Bool = true) -> CGRect {
+        let w = window; var top = w.minY, foot = w.maxY
+        for i in chrome() where [.button, .textField, .searchField, .key].contains(i.kind) && i.frame.width > 8 && i.frame.height > 8 && i.frame.height < 130 && i.frame.intersects(w) {
+            if i.frame.midY < w.minY + w.height * 0.3 { top = max(top, i.frame.maxY) } else if i.frame.midY > w.minY + w.height * 0.55 { foot = min(foot, i.frame.minY) }
+        }
+        let k = safari.keyboards.firstMatch; if k.exists, k.frame.height > 60 { foot = min(foot, k.frame.minY) }
+        return CGRect(x: w.minX, y: top, width: w.width, height: max(0, foot - top))
+    }
+    private func line(_ i: Item) -> String {
+        "\(i.inside ? "^" : "")\(names[i.kind] ?? "k\(i.kind.rawValue)") '\(i.label.prefix(170))'\(i.value.isEmpty || i.value == i.label ? "" : " v='\(i.value.prefix(120))'")\(i.id.isEmpty ? "" : " id=\(i.id.prefix(50))")\(i.on ? "" : " OFF")\(i.chosen ? " CHOSEN" : "") \(box(i.frame))"
+    }
+    private func match(_ s: [String: Any], _ all: [Item]) -> [Item] {
+        let kind = s["type"] as? String
+        let r = all.filter { i in
+            if let k = kind, names[i.kind] != k { return false }
+            if i.frame.width < 1 || i.frame.height < 0 { return false }
+            if let v = s["label"] as? String { return i.label.caseInsensitiveCompare(v) == .orderedSame }
+            if let v = s["has"] as? String { return i.label.localizedCaseInsensitiveContains(v) || i.value.localizedCaseInsensitiveContains(v) }
+            return kind != nil
+        }
+        let order: [XCUIElement.ElementType] = [.button, .link, .slider, .textView, .textField]
+        return kind != nil ? r : r.enumerated().sorted { a, b in let x = order.firstIndex(of: a.element.kind) ?? 9, y = order.firstIndex(of: b.element.kind) ?? 9; return x == y ? a.offset < b.offset : x < y }.map(\.element)
+    }
+    private func spec(_ s: [String: Any]) -> String { ["label", "has", "type", "nth"].compactMap { k in s[k].map { "\(k)=\($0)" } }.joined(separator: " ") }
+    private func find(_ s: [String: Any]) -> Item? {
+        let end = Date().addingTimeInterval(num(s, "wait", 5)), nth = Int(num(s, "nth", 0))
+        repeat { let r = match(s, page()); if r.count > nth { return r[nth] }; nap(0.25) } while Date() < end
+        return nil
+    }
+
+    // MARK: fingers
+    private func point(_ p: CGPoint) -> XCUICoordinate {
+        if duoOpen { let w = webview(); return w.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: p.x - w.frame.minX, dy: p.y - w.frame.minY)) }
+        let w = safari.frame; return safari.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: p.x - w.minX, dy: p.y - w.minY))
+    }
+    private func part(_ x: Double, _ y: Double) -> CGPoint { let w = window; return CGPoint(x: w.minX + w.width * x, y: w.minY + w.height * y) }
+    private var side: NSNumber { switch XCUIDevice.shared.orientation { case .landscapeLeft: return 3; case .landscapeRight: return 4; default: return 1 } }
+    /// Raw fingers: each a list of [second, x, y].
+    private func fingers(_ all: [[[Double]]]) -> String {
+        guard let hand = NSClassFromString("AMDuetFinger") as? NSObject.Type else { return "no finger" }
+        let r = hand.perform(NSSelectorFromString("fingers:side:"), with: all as NSArray, with: side)
+        return (r?.takeUnretainedValue() as? String) ?? "nothing"
+    }
+    private func path(_ from: CGPoint, _ to: CGPoint, start: Double, rest: Double = 0.06, secs: Double, hold: Double = 0.1, via: [CGPoint] = []) -> [[Double]] {
+        var out: [[Double]] = [[start, from.x, from.y]], t = start + rest, last = from
+        if rest > 0.02 { out.append([t, from.x, from.y]) }
+        let stops = via + [to], each = secs / Double(stops.count)
+        for q in stops { let n = max(3, Int(each / 0.016)); for i in 1...n { let k = Double(i) / Double(n); out.append([t + each * k, last.x + (q.x - last.x) * k, last.y + (q.y - last.y) * k]) }; t += each; last = q }
+        if hold > 0 { out.append([t + hold, to.x, to.y]) }
+        return out
+    }
+    private func scrollDrag(_ dy: CGFloat, _ x: Double = 0.97) {   // a slow finger at the right edge of the page, with a rest at its end, so nothing coasts
+        let c = clearPart(), most = c.height * 0.7, d = max(-most, min(most, dy)), w = window
+        let from = CGPoint(x: w.minX + w.width * x, y: d < 0 ? c.maxY - 20 : c.minY + 20)
+        point(from).press(forDuration: 0.02, thenDragTo: point(CGPoint(x: from.x, y: from.y + d)), withVelocity: XCUIGestureVelocity(rawValue: 700), thenHoldForDuration: 0.25); nap(0.35)
+    }
+    /// Where the thing is, brought into the clear part of the window by a scroll when a reader would have to scroll.
+    private func bring(_ s: [String: Any], _ i: Item) -> (Item, String) {
+        var it = i, words = ""
+        for k in 0..<8 {
+            let c = clearPart(), y = it.frame.midY
+            if y > c.minY + 4 && y < c.maxY - 4 { return (it, words) }
+            if k == 0 { words = " | NEEDED A SCROLL: \(box(it.frame)), clear part \(box(c))" }
+            scrollDrag(c.midY - y); guard let again = find(s) else { break }; it = again
+        }
+        return (it, words)
+    }
+
+    // MARK: steps
+    private func run(_ s: [String: Any]) {
+        let verb = s["do"] as? String ?? "shot", name = s["name"] as? String ?? verb
+        issues = []; let t0 = Date()
+        var text = perform(verb, s, name)
+        let ms = Int(Date().timeIntervalSince(t0) * 1000)
+        if let f = filmStart { text += String(format: " | film %.2f to %.2f s", t0.timeIntervalSince(f), Date().timeIntervalSince(f)) }
+        let burst = Int(num(s, "burst", 0))
+        if burst > 0 { for i in 1...burst { shot(name + String(format: "-b%02d", i)); nap(num(s, "gap", 0.1)) } }
+        nap(num(s, "settle", 0.6))
+        if yes(s, "shot") { shot(name) }
+        if yes(s, "list") { list(name) }
+        if !issues.isEmpty { text += " | XCTest: " + issues.joined(separator: " / ") }
+        say(String(format: "%03d", count) + " \(verb) [\(name)] \(ms) ms: \(text)")
+    }
+    private func list(_ name: String, all: Bool = false) {
+        let w = window, c = clearPart(), p = page()
+        say("    LIST [\(name)] window \(box(w)) clear \(box(c)) web \(box(webview().frame)) things \(p.count)")
+        var n = 0
+        for i in p where all || (i.frame.intersects(w) && i.frame.width > 0) {
+            if i.kind == .staticText && i.inside { continue }
+            n += 1; if n > 140 { break }
+            let hid = i.frame.maxY > c.maxY + 1 || i.frame.minY < c.minY - 1
+            say("      " + line(i) + (hid ? " UNDER A BAR OR OUT" : ""))
+        }
+    }
+
+    private let pics: [String: (w: Double, h: Double, low: Double?, mid: Double, sq: [Double], box: [Double])] = [
+        "eggs": (1200, 800, 757, 0, [372, 0, 800], [823, 535, 959, 639]), "word": (1200, 1220, 1062, 0, [100, 200, 1000], [474, 804, 764, 916]), "door": (1200, 1200, nil, 530, [430, 130, 760], [973, 498, 1063, 676])]
+    /// Where the change of a picture stands on the screen (the page's own rule for the part that a frame shows).
+    private func change(_ k: String, _ f: CGRect, narrow: Bool) -> CGPoint {
+        let P = pics[k]!, ratio = Double(f.width / f.height); var w = 0.0, h = 0.0, x = 0.0, y = 0.0
+        if !narrow { w = P.w; h = w / ratio; x = 0; y = P.low.map { $0 - h } ?? P.mid - h / 2; if h > P.h { h = P.h; w = h * ratio; x = (P.w - w) / 2 } }
+        else { let q = P.sq[2]; w = ratio >= 1 ? q : q * ratio; h = w / ratio; x = P.sq[0] + (q - w) / 2; y = P.sq[1] + (q - h) / 2
+            x = min(max(x, P.box[2] + 40 - w), P.box[0] - 40); y = min(max(y, P.box[3] + 40 - h), P.box[1] - 40) }
+        x = max(0, min(P.w - w, x)); y = max(0, min(P.h - h, y))
+        return CGPoint(x: Double(f.minX) + ((P.box[0] + P.box[2]) / 2 - x) / w * Double(f.width), y: Double(f.minY) + ((P.box[1] + P.box[3]) / 2 - y) / h * Double(f.height))
+    }
+    private func picture14() -> Item? { page().first { $0.label.contains("Move the circle") } }
+
+    private func ladder(_ p: [Item]) -> (CGFloat, CGFloat)? {   // the y of the top of the list, and the height of one place
+        guard let a = p.first(where: { $0.label == "Adult" }), let z = p.last(where: { $0.label == "Stone" }) else { return nil }
+        let h = (z.frame.midY - a.frame.midY) / 9; return (a.frame.midY - h / 2, h)
+    }
+    private func lineItem(_ red: Bool, _ p: [Item]) -> Item? { p.first { $0.kind == .slider && $0.label.hasPrefix(red ? "Artificial minds" : "Feeling ends") } ?? p.first { $0.label.hasPrefix(red ? "Artificial minds. The up" : "Feeling ends here. The up") } }
+    private func linesNow(_ p: [Item]) -> String {
+        let l = ladder(p); return [false, true].map { r in guard let i = lineItem(r, p) else { return "\(r ? "red" : "black") NOT FOUND" }
+            return "\(r ? "red" : "black") '\(i.value)' y \(String(format: "%.1f", i.frame.minY))" + (l.map { String(format: " = place %.2f", (i.frame.minY - $0.0) / $0.1) } ?? "") }.joined(separator: ", ")
+    }
+    private func hold(_ red: Bool, _ p: [Item]) -> CGPoint? { lineItem(red, p).map { CGPoint(x: red ? $0.frame.maxX - 16 : $0.frame.minX + 16, y: $0.frame.minY) } }
+
+    private func perform(_ verb: String, _ s: [String: Any], _ name: String) -> String {
+        switch verb {
+        case "open", "live":
+            let t = s["path"] as? String ?? ""
+            let r = host((verb == "open" ? "browse " : "live ") + t)
+            _ = safari.wait(for: .runningForeground, timeout: 15)
+            if let h = s["has"] as? String { return "\(t): \(r), " + (find(["has": h, "wait": 20]) == nil ? "NOT SHOWN '\(h)'" : "there: '\(h)'") }
+            return "\(t): \(r)"
+        case "shot": return ""
+        case "wait": nap(num(s, "seconds", 1)); return "waited"
+        case "list": list(name, all: yes(s, "all")); return "listed"
+        case "chrome":
+            for i in chrome().prefix(120) { say("      BAR " + line(i)) }
+            return "bars listed, clear part \(box(clearPart()))"
+        case "expect":
+            let end = Date().addingTimeInterval(num(s, "wait", 5)), want = s["texts"] as? [String] ?? [s["has"] as? String ?? ""]
+            var left = want
+            repeat { let p = page(); left = want.filter { t in !p.contains { $0.label.localizedCaseInsensitiveContains(t) || $0.value.localizedCaseInsensitiveContains(t) } }; if left.isEmpty { return "YES \(want)" }; nap(0.3) } while Date() < end
+            return "MISSING \(left)"
+        case "absent":
+            let t = s["has"] as? String ?? ""; let p = page().filter { $0.label.localizedCaseInsensitiveContains(t) }
+            return p.isEmpty ? "YES, '\(t)' is not there" : "STILL THERE " + line(p[0])
+        case "read":    // every thing that holds one of these words, with its place
+            let p = page(); for t in s["texts"] as? [String] ?? [] { let m = p.filter { $0.label.localizedCaseInsensitiveContains(t) || $0.value.localizedCaseInsensitiveContains(t) }.prefix(4); say("      '\(t)': " + (m.isEmpty ? "NOTHING" : m.map(line).joined(separator: " ; "))) }
+            return "read, clear part \(box(clearPart()))"
+        case "tap", "hold", "twice", "quick":
+            guard let i0 = find(s) else { return "NOT FOUND \(spec(s))" }
+            let (i, note) = bring(s, i0), c = CGPoint(x: i.frame.midX + num(s, "ox", 0), y: i.frame.midY + num(s, "oy", 0))
+            if verb == "hold" { point(c).press(forDuration: num(s, "seconds", 1.2)) }
+            else if verb == "twice" { let g = num(s, "gapp", 0.12); let r = fingers([[[0, c.x, c.y], [0.05, c.x, c.y]], [[0.05 + g, c.x, c.y], [0.1 + g, c.x, c.y]]]); nap(0.3 + g); return "two quick taps (\(r)) on \(line(i))\(note)" }
+            else { point(c).tap() }
+            return "\(verb) \(line(i))\(note)"
+        case "tapxy": let p = part(num(s, "x", 0.5), num(s, "y", 0.5)); point(p).tap(); return "tapped at \(Int(p.x)),\(Int(p.y))"
+        case "seq":     // several things one after another in one breath: raw taps at given seconds, on places read before the first
+            var all: [[[Double]]] = [], last = 0.0; let p = page()
+            for q in s["taps"] as? [[String: Any]] ?? [] { let r = match(q, p), n = Int(num(q, "nth", 0)); guard r.count > n else { return "NOT FOUND \(spec(q))" }; let c = r[n].frame, t = num(q, "at", 0); all.append([[t, c.midX + num(q, "ox", 0), c.midY + num(q, "oy", 0)], [t + num(q, "for", 0.05), c.midX + num(q, "ox", 0), c.midY + num(q, "oy", 0)]]); last = max(last, t + 0.1) }
+            let r = fingers(all); nap(last + 0.2); return "\(all.count) taps in \(last) s: \(r)"
+        case "drag":
+            let a = part(num(s, "x1", 0.5), num(s, "y1", 0.7)), b = part(num(s, "x2", 0.5), num(s, "y2", 0.3))
+            if duoOpen || yes(s, "plain") { point(a).press(forDuration: num(s, "rest", 0.03), thenDragTo: point(b), withVelocity: XCUIGestureVelocity(rawValue: num(s, "speed", 900)), thenHoldForDuration: num(s, "hold", 0)); return "dragged" }
+            let r = fingers([path(a, b, start: 0, rest: num(s, "rest", 0), secs: num(s, "secs", 0.3), hold: num(s, "hold", 0))]); nap(num(s, "secs", 0.3) + num(s, "hold", 0) + num(s, "rest", 0) + 0.2)
+            return "dragged \(Int(a.x)),\(Int(a.y)) to \(Int(b.x)),\(Int(b.y)): \(r)"
+        case "dragfrom":  // a finger that comes down on a thing and moves by so many points
+            guard let i0 = find(s) else { return "NOT FOUND \(spec(s))" }
+            let (i, note) = bring(s, i0), a = CGPoint(x: i.frame.midX + num(s, "ox", 0), y: i.frame.midY + num(s, "oy", 0)), b = CGPoint(x: a.x + num(s, "dx", 0), y: a.y + num(s, "dy", 0))
+            let r = fingers([path(a, b, start: 0, rest: num(s, "rest", 0.02), secs: num(s, "secs", 0.3), hold: num(s, "hold", 0))]); nap(num(s, "secs", 0.3) + num(s, "hold", 0) + 0.3)
+            return "from \(line(i)) by \(Int(b.x - a.x)),\(Int(b.y - a.y)): \(r)\(note)"
+        case "pinch":
+            webview().pinch(withScale: CGFloat(num(s, "scale", 1.6)), velocity: num(s, "scale", 1.6) > 1 ? 1.5 : -1.5); return "pinched"
+        case "edge":    // the swipe from the edge of the screen
+            let y = num(s, "y", 0.5), right = yes(s, "right")
+            let a = part(right ? 0.998 : 0.002, y), b = part(right ? 0.1 : 0.9, y)
+            point(a).press(forDuration: 0.03, thenDragTo: point(b), withVelocity: XCUIGestureVelocity(rawValue: num(s, "speed", 900)), thenHoldForDuration: 0); return "swiped from the \(right ? "right" : "left") edge at \(y)"
+        case "bar":     // a button of Safari's own bars
+            let words = s["any"] as? [String] ?? [s["label"] as? String ?? ""], end = Date().addingTimeInterval(num(s, "wait", 4))
+            repeat {
+                let c = chrome()
+                for w in words { if let i = c.first(where: { ($0.label.caseInsensitiveCompare(w) == .orderedSame || $0.id == w) && $0.frame.width > 4 && [.button, .textField, .cell, .menuItem, .other, .link, .staticText, .toggle].contains($0.kind) && $0.frame.intersects(safari.frame) }) {
+                    if s["seconds"] != nil { point(CGPoint(x: i.frame.midX, y: i.frame.midY)).press(forDuration: num(s, "seconds", 1)) } else { point(CGPoint(x: i.frame.midX, y: i.frame.midY)).tap() }
+                    return "Safari's own: \(line(i))" } }
+                nap(0.4)
+            } while Date() < end
+            return "NOT FOUND in the bars: \(words)"
+        case "type": safari.typeText(s["text"] as? String ?? ""); return "typed \((s["text"] as? String ?? "").count) letters, keyboard \(safari.keyboards.count > 0 ? "up " + box(safari.keyboards.firstMatch.frame) : "NOT up")"
+        case "clear": safari.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: Int(num(s, "n", 30)))); return "cleared"
+        case "keyboard": let k = safari.keyboards.firstMatch; return k.exists ? "up \(box(k.frame)), clear part \(box(clearPart()))" : "NOT up"
+        case "rotate":
+            let o: [String: UIDeviceOrientation] = ["portrait": .portrait, "left": .landscapeLeft, "right": .landscapeRight]
+            XCUIDevice.shared.orientation = o[s["to"] as? String ?? "portrait"] ?? .portrait; return "turned to \(s["to"] ?? "")"
+        case "duo":
+            guard let pose = NSClassFromString("AMDuetPose") as? NSObject.Type else { return "no pose helper" }
+            _ = pose.perform(NSSelectorFromString("pose:"), with: NSNumber(value: num(s, "degrees", 180))); duoOpen = num(s, "degrees", 180) > 90
+            return "hinge \(num(s, "degrees", 180)), window \(box(window)), \(XCUIScreen.screens.count) screens"
+        case "words": return ((NSClassFromString("AMDuetFinger") as? NSObject.Type)?.perform(NSSelectorFromString("words"))?.takeUnretainedValue() as? String) ?? "none"
+        case "home": XCUIDevice.shared.press(.home); return "Home Screen"
+        case "front": safari.activate(); return "Safari in front, state \(safari.state.rawValue)"
+        case "app": let a = XCUIApplication(bundleIdentifier: s["id"] as? String ?? "com.apple.Preferences"); a.activate(); return "another app, state \(a.state.rawValue)"
+        case "quit": safari.terminate(); return "Safari closed"
+        case "lock":
+            let l = NSSelectorFromString("pressLockButton"); guard XCUIDevice.shared.responds(to: l) else { return "no lock button" }
+            XCUIDevice.shared.perform(l); return "lock button"
+        case "unlock":
+            XCUIDevice.shared.press(.home); nap(1); let w = board.frame
+            board.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.995)).press(forDuration: 0.05, thenDragTo: board.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3))); nap(1.2); _ = w
+            return "unlocked, Safari state \(safari.state.rawValue)"
+        case "film": let r = host("film \((dir as NSString).lastPathComponent) \(name)"); filmStart = Date(); return r
+        case "cut": let r = host("cut"); filmStart = nil; return r
+        case "host": return host(s["ask"] as? String ?? "")
+        case "mark": marks[s["as"] as? String ?? "m"] = page().filter { !$0.inside }; return "marked"
+        case "moved":   // what stands elsewhere than at the mark
+            let was = marks[s["as"] as? String ?? "m"] ?? [], now = page().filter { !$0.inside }; var out: [String] = []
+            for a in was where !a.label.isEmpty { guard let b = now.first(where: { $0.label == a.label && $0.kind == a.kind }) else { out.append("GONE '\(a.label.prefix(40))'"); continue }
+                let dx = b.frame.minX - a.frame.minX, dy = b.frame.minY - a.frame.minY; if abs(dx) > 1 || abs(dy) > 1 || abs(b.frame.height - a.frame.height) > 1 { out.append("'\(a.label.prefix(30))' by \(Int(dx)),\(Int(dy)) high \(Int(a.frame.height))>\(Int(b.frame.height))") } }
+            return out.isEmpty ? "nothing moved" : "MOVED " + out.prefix(14).joined(separator: " ; ")
+        case "speak":   // the things at which VoiceOver stops, in its order
+            guard let sp = NSClassFromString("AMDuetSpeak") as? NSObject.Type else { return "none" }
+            let ready = (sp.perform(NSSelectorFromString("start"))?.takeUnretainedValue() as? String) ?? "none"
+            guard let snap = try? webview().snapshot() else { return "no page" }
+            var n = 0
+            func go(_ e: XCUIElementSnapshot) {
+                if n > 110 { return }
+                let r = (sp.perform(NSSelectorFromString("look:"), with: e)?.takeUnretainedValue() as? String) ?? "?"
+                if r.hasPrefix("E") { n += 1; let v = (e.value as? String) ?? ""; say("      VO \(n) \(names[e.elementType] ?? "\(e.elementType.rawValue)") '\(e.label.replacingOccurrences(of: "\n", with: " / ").prefix(200))'\(v.isEmpty || v == e.label ? "" : " v='\(v.prefix(100))'") traits \(r.dropFirst())\(e.isEnabled ? "" : " OFF") \(box(e.frame))") }
+                e.children.forEach(go)
+            }
+            go(snap); return "\(ready), \(n) stops"
+        case "audit":
+            var n = 0
+            do { try safari.performAccessibilityAudit(for: .all) { i in n += 1; let e = i.element; self.say("      AUDIT \(i.compactDescription) | '\((e?.label ?? "").prefix(80))' \(self.box(e?.frame ?? .zero))"); return true } } catch { return "stopped \(String(describing: error).prefix(100))" }
+            return "\(n) remarks"
+
+        // The Stitched Movie
+        case "change":  // a tap on the thing that comes and goes; ox, oy in points
+            guard let k = s["pic"] as? String, let i = picture14() else { return "NOT FOUND the picture" }
+            let w = window, short = w.height <= 520 && w.width >= 560, c = change(k, i.frame, narrow: w.width <= 760 && !short), p = CGPoint(x: c.x + num(s, "ox", 0), y: c.y + num(s, "oy", 0))
+            if s["seconds"] != nil { point(p).press(forDuration: num(s, "seconds", 1.5)) } else { point(p).tap() }
+            return "\(k): picture \(box(i.frame)), finger at \(Int(p.x)),\(Int(p.y))"
+
+        // Where the Light Begins
+        case "lines": return linesNow(page())
+        case "line":    // one line to a place 0 to 10. secs: how fast. dx: how far the finger wanders aside. out: past the end by so many points
+            let red = (s["which"] as? String) == "red"; var p = page()
+            guard var a = hold(red, p), var l = ladder(p) else { return "NOT FOUND the line" }
+            let c = clearPart(); var note = ""
+            let toY = l.0 + l.1 * num(s, "to", 5)
+            if a.y > c.maxY - 6 || toY > c.maxY - 6 || a.y < c.minY + 6 { note = " | NEEDED A SCROLL, clear \(box(c)), line at \(Int(a.y)), goal \(Int(toY))"; scrollDrag(c.midY - (l.0 + l.1 * 5), 0.5); p = page(); a = hold(red, p) ?? a; l = ladder(p) ?? l }
+            if yes(s, "name") { a.x += red ? -45 : 45; a.y += red ? -26 : 26 }
+            let y = l.0 + l.1 * num(s, "to", 5) + num(s, "out", 0) + (yes(s, "name") ? (red ? -26 : 26) : 0), b = CGPoint(x: a.x + num(s, "dx", 0), y: y)
+            let via = (s["via"] as? [[NSNumber]] ?? []).map { CGPoint(x: a.x + $0[0].doubleValue, y: l.0 + l.1 * $0[1].doubleValue) }
+            let secs = num(s, "secs", 0.5), h = num(s, "hold", 0.12), rest = num(s, "rest", 0.05); var r = ""
+            if duoOpen { point(a).press(forDuration: rest, thenDragTo: point(b), withVelocity: XCUIGestureVelocity(rawValue: max(60, Double(abs(b.y - a.y)) / secs)), thenHoldForDuration: h) } else { r = fingers([path(a, b, start: 0, rest: rest, secs: secs, hold: h, via: via)]) }
+            let n = Int(num(s, "watch", 0)); if n > 0 { for k in 0..<n { shot(name + String(format: "-w%02d", k)) } } else if !duoOpen { nap(rest + secs + h) }
+            nap(num(s, "after", 0.5))
+            return "\(red ? "red" : "black") to place \(num(s, "to", 5)) (\(r)): \(linesNow(page()))\(note)"
+        case "both":    // two fingers, a line each, at once
+            let p = page(); guard let a = hold(false, p), let b = hold(true, p), let l = ladder(p) else { return "NOT FOUND" }
+            let secs = num(s, "secs", 0.8)
+            let r = fingers([path(a, CGPoint(x: a.x, y: l.0 + l.1 * num(s, "black", 7)), start: 0, secs: secs), path(b, CGPoint(x: b.x, y: l.0 + l.1 * num(s, "red", 3)), start: 0.05, secs: secs)])
+            nap(secs * 0.6); shot(name + "-mid"); nap(secs + 0.9); return "both (\(r)): \(linesNow(page()))"
+        case "turnheld":   // a finger holds a line while the device turns
+            let p = page(); guard let a = hold(false, p), let l = ladder(p) else { return "NOT FOUND" }
+            let r = fingers([path(a, CGPoint(x: a.x, y: l.0 + l.1 * 5), start: 0, secs: 0.5, hold: 2.5)]); nap(1); XCUIDevice.shared.orientation = .landscapeLeft; nap(1); shot(name + "-mid"); nap(2.5)
+            return "held while turned (\(r)): \(linesNow(page()))"
+        default: return "UNKNOWN VERB"
+        }
+    }
+
+    // MARK: pictures
+    private let writer = DispatchQueue(label: "duet.pictures", qos: .userInitiated)
+    private func shot(_ name: String) {
+        count += 1; let number = count, dir = self.dir, all = XCUIScreen.screens
+        let img = duoOpen && all.count > 1 ? all.map { $0.screenshot().image }.max { $0.size.width * $0.size.height * $0.scale < $1.size.width * $1.size.height * $1.scale }! : XCUIScreen.main.screenshot().image
+        writer.async {
+            let long = max(img.size.width, img.size.height) * img.scale, k = min(1, 1600 / long), size = CGSize(width: img.size.width * img.scale * k, height: img.size.height * img.scale * k)
+            let f = UIGraphicsImageRendererFormat(); f.scale = 1; f.opaque = true
+            let small = UIGraphicsImageRenderer(size: size, format: f).image { _ in img.draw(in: CGRect(origin: .zero, size: size)) }
+            let safe = name.replacingOccurrences(of: "[^A-Za-z0-9._-]", with: "-", options: .regularExpression)
+            try? small.jpegData(compressionQuality: 0.8)?.write(to: URL(fileURLWithPath: dir + "/" + String(format: "%03d-", number) + safe + ".jpg"))
+        }
+    }
+}
