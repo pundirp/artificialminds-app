@@ -275,7 +275,8 @@ final class ContentsTests: FingerCase {
     /// The app runs this in its page. From then on the page looks at its rows thirty times a second: which row WebKit counts
     /// as pointed at, and which row has another color or line than when the page came. WebKit points at a row while a finger
     /// is on it, and when the finger lifts the mark goes, stays or jumps to the row that has come to that place. So both are
-    /// kept from the first touch on. A row that a finger holds down (`am-held`) shows that it is held, which is no mark.
+    /// kept from the first touch on. A row that a finger holds down (`am-held`) shows that it is held,
+    /// which is no mark. One that is still held when the page gives its answer counts as changed: the last answer comes long after the finger has gone.
     private static let rowsScript = """
     (function () {
     if (!window.amRows) {
@@ -287,7 +288,7 @@ final class ContentsTests: FingerCase {
         }).join();
       };
       var first = rows.map(look), name = function (a) { return a.textContent.replace(/\\s+/g, ' ').trim().slice(0, 40); };
-      window.amRows = { touched: [], changed: [] };
+      window.amRows = { touched: [], changed: [], rows: rows, name: name };
       setInterval(function () {
         rows.forEach(function (a, i) {
           if (a.matches(':hover') && amRows.touched.indexOf(name(a)) < 0) amRows.touched.push(name(a));
@@ -295,7 +296,8 @@ final class ContentsTests: FingerCase {
         });
       }, 30);
     }
-    return 'ROWS touched: ' + (amRows.touched.join('; ') || 'none') + ', changed: ' + (amRows.changed.join('; ') || 'none');
+    var held = amRows.rows.filter(function (a) { return a.matches('.am-held'); }).map(amRows.name).filter(function (n) { return amRows.changed.indexOf(n) < 0; });
+    return 'ROWS touched: ' + (amRows.touched.join('; ') || 'none') + ', changed: ' + (amRows.changed.concat(held).join('; ') || 'none');
     })()
     """
 
