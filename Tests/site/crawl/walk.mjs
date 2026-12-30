@@ -377,6 +377,7 @@ async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); aw
     const find = (q) => this.in((q) => { const l = siteEyes.controls(); const e = document.querySelector(q); return l.find((c) => siteEyes.find(c.n) === e) || null; }, q);
     for (const s of steps) {
       if (s.wait) { await this.in((ms) => siteClock.settle(ms, 250), s.wait); await this.in(() => siteStep.look()); continue; }
+      if (s.key && !await this.in((q) => !!document.querySelector(q), s.on)) { this.write(`${name}: ${s.on}`, ['it is not there to be moved']); continue; }
       if (s.key) { await this.act(`${name}: key ${s.key}, ${s.times} times, on ${s.on}`, async () => { await this.in((q) => document.querySelector(q).focus({ preventScroll: true }), s.on); for (let k = 0; k < s.times; k++) await this.key(s.key); }); continue; }
       const q = Array.isArray(s) ? s[0] : typeof s === 'string' ? s : s.type || s.choose || s.press, c = await find(q);
       if (!c) { this.write(`${name}: ${q}`, ['it is not there to be pressed']); continue; }
