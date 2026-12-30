@@ -270,7 +270,7 @@ struct FirstLaunchView: View {
                 if model.retrying {
                     ProgressView().frame(minWidth: 96, minHeight: 44).accessibilityIdentifier("first-visit-trying")
                 } else {
-                    Button(Words.tryAgain) { Task { await model.retryFirstVisit() } }.buttonStyle(PillButtonStyle())
+                    Button(Words.tryAgain) { Task { await model.retryFirstVisit() } }.buttonStyle(SoftPressStyle())
                 }
             }
         }

@@ -13,6 +13,8 @@
 //   Escape    closes the part first, and goes back only when none is open
 //   the end   one red square stands after the essay's last word. Three dots become it, it gives once as they meet and stands still at
 //             1.9 seconds, with its foot on the line. The essay on Aldous Finch, which has no appendix, ends so too
+//   the press a tap that is over at once still shows: the words of a closed row and of Share this article, and the face of a button, give and come back.
+//             An open row closes without it, and nothing stays pressed
 //   node Tests/pages/appendix.mjs [page id ...]       exits 1 when it finds a fault
 import os from 'node:os';
 import path from 'node:path';
@@ -77,6 +79,35 @@ async function ending(page, fault) {
   if (!is(low, 1.21, .79)) fault(`as the dots meet the square does not give: ${JSON.stringify(low)}, and not 1.21 wide and .79 high on its foot`);
   if (!is(tall, .925, 1.075)) fault(`the square does not spring back: ${JSON.stringify(tall)}, and not .925 wide and 1.075 high on its foot`);
   if (!is(rest, 1, 1) || !is(later, 1, 1)) fault(`at 1.9 seconds the square is not at rest: ${JSON.stringify(rest)}, and later ${JSON.stringify(later)}`);
+}
+
+// A finger that is gone at once, on the first of these: how far down its words or its face went, how it stood after that, and what it did.
+async function press(page, selector) {
+  const e = page.locator(selector).first();
+  await e.evaluate(async (e) => {
+    e.scrollIntoView({ block: 'center', behavior: 'instant' }); await T.rest();
+    window.__am.length = 0;
+    const words = e.querySelector('.am-press'), film = window.__film = { least: 1, opened: e.getAttribute('aria-expanded'), on: true };
+    (function look() {
+      const m = words ? getComputedStyle(words).transform : e.style.getPropertyValue('--am-face-motion'), all = /\(([^)]*)\)/.exec(m);
+      const now = all ? +all[1].split(',')[words ? 0 : 1] : 1;
+      film.least = Math.min(film.least, now); film.now = now; film.held = document.querySelectorAll('.am-held').length;
+      if (film.on) requestAnimationFrame(look);
+    })();
+  });
+  await e.tap();
+  await page.waitForTimeout(900);
+  return e.evaluate(async (e) => { await T.frames(); const f = window.__film; f.on = false; return { least: f.least, now: f.now, held: f.held, was: f.opened, is: e.getAttribute('aria-expanded'), told: window.__am.map((m) => m.type) }; });
+}
+async function presses(page, fault) {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const gives = (r, what) => { if (!(r.least < .95) || r.now !== 1 || r.held) fault(`a short tap on ${what} is not seen: ${JSON.stringify(r)}, least is how small it became, and in the end it is 1 with none held`); };
+  const row = await press(page, '.apx2-rowbtn'), again = await press(page, '.apx2-rowbtn'), share = await press(page, '.sp-endbtn');
+  gives(row, 'a closed row'); gives(share, 'Share this article');
+  if (row.is !== 'true' || again.is !== 'false') fault(`two taps on a row leave it ${row.is} and then ${again.is}`);
+  if (again.least !== 1 || again.held) fault(`an open row that closes is pressed: ${JSON.stringify(again)}`);
+  if (share.told.filter((t) => t === 'shareArticle').length !== 1) fault(`a tap on Share this article told the app ${share.told}`);
+  if (await page.locator('.am-soft:visible').count()) gives(await press(page, '.am-soft:visible'), 'a button');
 }
 
 async function essay(browser, s, target, size, fault, rows) {
@@ -359,6 +390,7 @@ async function essay(browser, s, target, size, fault, rows) {
   });
   says(!note || (note.note && !note.open && !note.moved), `a source's number: ${JSON.stringify(note)}`);
   if (MARK.test(s.read(target))) await ending(page, fault);
+  await presses(page, fault);
   for (const w of o.notes) fault(w);
   await o.close();
   return n;

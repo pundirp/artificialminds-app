@@ -97,7 +97,7 @@ struct MessageView: View {
                     say(formLine)
                     let sendTitle: String = sending ? "Sending" : "Send"
                     Button { send() } label: { Text(sendTitle).frame(maxWidth: .infinity) }   // full width, as the mock
-                        .buttonStyle(PillButtonStyle())
+                        .buttonStyle(SoftPressStyle())
                         .disabled(sending)
                         .padding(.top, 14)
                 }

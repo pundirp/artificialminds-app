@@ -89,7 +89,7 @@ final class ConnectionTests: FingerCase {
     private var failed: XCUIElement { app.staticTexts.matching(NSPredicate(format: "label IN {'This did not load.', 'This needs a connection.'}")).firstMatch }
 
     /// Every file of the page takes 20 seconds. A spinner stands in sight the whole time, also after a turn, the words of a failure never come, and
-    /// the page shows by itself. Files that fail at once bring the words at once, and again when Try again fails too.
+    /// the page shows by itself. Files that fail at once bring the words at once, and again when Try again fails too. That button gives under a finger.
     func testASlowPageShowsByItself() {
         launch(.fresh, ["-uiTestingNetSlow", "-uiTestingLateAddress", Self.site + Essay.attention.path])
         ToolWaits.off()                      // else the tool waits for the spinner to end
@@ -106,10 +106,28 @@ final class ConnectionTests: FingerCase {
         appears(failed, "the words that the page did not come", within: 25)
         func loads() -> Int { opened.components(separatedBy: "load amsite").count }
         XCTAssertFalse(opened.contains("gave up waiting"), "the failure itself brings them, and no clock")
-        let before = loads()
-        tap(app.buttons["Try again"].firstMatch, "Try again")
+        let before = loads(), again = app.buttons["Try again"].firstMatch
+        givesUnderAFinger(again, "Try again")
+        XCTAssertEqual(loads(), before, "a finger that slides off Try again asks for nothing")
+        tap(again, "Try again")
         until("Try again loads the page anew") { loads() > before }
         appears(failed, "the words again, as the second try fails too", within: 25)
+    }
+
+    /// The app's own button is Soft Press (SoftPress). A finger rests on it for two seconds and slides off. While it rests the painted face is lower, so
+    /// that paper is where its upper line was, and it has the tint of a pressed one. Then all of it is as before, in the same place.
+    private func givesUnderAFinger(_ button: XCUIElement, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
+        let f = atRest(button), upper = CGRect(x: f.minX + 14, y: f.minY - 0.5, width: f.width - 28, height: 3), inside = f.insetBy(dx: 6, dy: 8)
+        func lined(_ shot: UIImage) -> Double { share(of: upper, in: shot) { max($0, $1, $2) < 150 } }
+        func tinted(_ shot: UIImage) -> Double { share(of: inside, in: shot) { abs($0 - 253) < 3 && abs($1 - 245) < 3 && abs($2 - 243) < 3 } }
+        let rest = settledLook(f), first = XCUIScreen.main.screenshot().image
+        XCTAssertEqual(f.height, 44, accuracy: 0.6, "\(what) is as high as before", file: file, line: line)
+        XCTAssertTrue(lined(first) > 0.2 && tinted(first) == 0, "\(what) at rest is white in a line, \(lined(first)) and \(tinted(first))", file: file, line: line)
+        let seen = watching { drag(0.3 * readable.height, from: CGPoint(x: f.midX, y: f.midY), rest: 2) }.map { (lined($0), tinted($0)) }
+        say("\(what) under a finger, its upper line and its tint: \(seen.map { String(format: "%.2f %.2f", $0.0, $0.1) })")
+        XCTAssertTrue(seen.contains { $0.0 < 0.02 && $0.1 > 0.4 }, "\(what) gives under a finger", file: file, line: line)
+        XCTAssertLessThan(settledLook(f).differs(from: rest), Self.sameLook, "\(what) is at rest as before", file: file, line: line)
+        XCTAssertEqual(button.frame, f, "\(what) has not moved", file: file, line: line)
     }
 
     /// A page whose load is lost is asked for again, then moved to a second web view, which shows it with no tap. When none starts, the

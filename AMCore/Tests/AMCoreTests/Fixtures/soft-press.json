@@ -1,0 +1,92 @@
+{
+  "note": "GENERATED from tokens.json by build.py. Do not edit by hand. Lengths are points at a face 41 points high. perHeight times the height of a face gives its length, held between least and most where these stand. Times are milliseconds.",
+  "name": "Soft Press",
+  "height": 41,
+  "proportions": {
+    "corner": {
+      "value": 8,
+      "perHeight": 0.19512,
+      "least": 6,
+      "most": 10
+    },
+    "side": {
+      "value": 17,
+      "perHeight": 0.41463,
+      "least": 10,
+      "most": 24
+    },
+    "side-text": {
+      "value": 9,
+      "perHeight": 0.21951,
+      "least": 6,
+      "most": 12
+    },
+    "ends": {
+      "value": 8.5,
+      "perHeight": 0.20732,
+      "least": 4,
+      "most": 12
+    },
+    "text": {
+      "value": 17,
+      "perHeight": 0.41463,
+      "least": 13
+    },
+    "rest": {
+      "value": 0.5,
+      "perHeight": 0.0122,
+      "least": 0,
+      "most": 1
+    },
+    "dip": {
+      "value": 2.35,
+      "perHeight": 0.05732,
+      "least": 1.2,
+      "most": 3.5
+    }
+  },
+  "fixed": {
+    "line-height": 1.24,
+    "outline": 1,
+    "outline-active": 0.45,
+    "black-ink": 0.48,
+    "black-ink-time": 150,
+    "finger": 44.5,
+    "disabled": 0.5,
+    "still": 0.68
+  },
+  "colors": {
+    "face": "#fff",
+    "face-active": "#fdf5f3",
+    "line": "#bcbcbc",
+    "line-primary": "#555",
+    "line-active": "#111",
+    "words": "#222",
+    "text-words": "#555",
+    "black": "#151515",
+    "black-active": "#000",
+    "black-words": "#fff"
+  },
+  "motion": {
+    "press": 85,
+    "face-back": 202,
+    "label-delay": 16,
+    "label-back": 255,
+    "face-narrower": 0.012,
+    "face-lower": 0.104,
+    "pivot": 85,
+    "label-narrower": 0.082,
+    "label-lower": 0.099,
+    "face-start": 0.18,
+    "label-start": 0.14,
+    "face-swing": 0.19,
+    "label-swing": 0.43,
+    "ink-until": 0.32
+  },
+  "press": {
+    "scale": 0.9,
+    "down": 30,
+    "back": 280,
+    "fade": 0.5
+  }
+}
