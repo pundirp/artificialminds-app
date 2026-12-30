@@ -145,11 +145,11 @@ final class ExperimentsTests: FingerCase {
         move(from: black, to: CGPoint(x: min(web.maxX - 30, black.x + 220), y: black.y + 6), speed: 900)
         XCTAssertTrue(app.readerLogo.exists && lines().black.at == 5, "a finger that takes the black line to the right does not leave the experiment")
         // Thrown up over the list's head, and let go in the movement.
-        let red = lines().red.knob
-        move(from: red, to: CGPoint(x: red.x, y: high - 40), speed: 3000, hold: 0)
-        let thrown = lines().red
+        let before = lines(), red = before.red.knob
+        move(from: red, to: CGPoint(x: red.x, y: high - (before.down - first.down) - 40), speed: 3000, hold: 0)
+        let after = lines(), thrown = after.red, up = after.down - first.down
         say("thrown, the red line is at \(thrown.at), its knob at \(thrown.knob)")
-        XCTAssertTrue((0...9).contains(thrown.at) && thrown.knob.y >= high - 4 && thrown.knob.y < low, "a line that is thrown stays on the list")
+        XCTAssertTrue((0...9).contains(thrown.at) && thrown.knob.y >= high - up - 4 && thrown.knob.y < low - up, "a line that is thrown stays on the list")
         carry("red", to: 5)
         let last = lines()
         XCTAssertEqual(last.black.at, 5, "the black line stays")

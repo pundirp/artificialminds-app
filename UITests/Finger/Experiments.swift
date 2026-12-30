@@ -25,7 +25,7 @@ extension FingerCase {
       if (seen('#rh')) o.heading = flat(document.getElementById('rh').textContent);
       if (seen('#mh')) o.heading = flat(document.getElementById('mh').textContent);
       if (seen('#black')) {
-        o.step = document.getElementById('full').getBoundingClientRect().height / 10;
+        o.step = document.getElementById('full').getBoundingClientRect().height / 10; o.down = Math.round(scrollY);
         ['black', 'red'].forEach(function (n) {
           var e = document.getElementById(n), k = e.querySelector('.knob').getBoundingClientRect();
           o[n] = { x: Math.round(k.x + k.width / 2), y: Math.round(k.y + k.height / 2), at: +e.getAttribute('aria-valuenow'), waits: e.classList.contains('wait') };
@@ -139,8 +139,9 @@ extension FingerCase {
 
     struct Line { var knob: CGPoint, at: Int, waits: Bool }
 
-    /// The two lines, and how far apart two places in the list are.
-    func lines(file: StaticString = #filePath, line: UInt = #line) -> (black: Line, red: Line, step: CGFloat, page: CGRect) {
+    /// The two lines, how far apart two places in the list are, and how far the page has moved up: in a low window it does so once by itself, to show
+    /// what stands under the list.
+    func lines(file: StaticString = #filePath, line: UInt = #line) -> (black: Line, red: Line, step: CGFloat, down: CGFloat, page: CGRect) {
         let said = pageSays(file: file, line: line)
         // The page with the lines, also when the essay it was opened from stands under it.
         let web = app.webViews.containing(.slider, identifier: nil).firstMatch.frame
@@ -149,7 +150,7 @@ extension FingerCase {
             func n(_ k: String) -> CGFloat { l[k] as? CGFloat ?? -1 }
             return Line(knob: CGPoint(x: web.minX + n("x"), y: web.minY + n("y")), at: l["at"] as? Int ?? -1, waits: l["waits"] as? Bool ?? false)
         }
-        return (one("black"), one("red"), said["step"] as? CGFloat ?? 0, web)
+        return (one("black"), one("red"), said["step"] as? CGFloat ?? 0, said["down"] as? CGFloat ?? 0, web)
     }
 
     /// A finger takes the line's knob and carries it to a place in the list, 0 over the first thing and 10 under the last.
@@ -161,6 +162,6 @@ extension FingerCase {
         say("the \(name) line went from \(was.at) to \(now.at), its knob to \(now.knob)")
         XCTAssertEqual(now.at, place, "the \(name) line is where the finger brought it", file: file, line: line)
         XCTAssertFalse(now.waits, "the \(name) line has been moved", file: file, line: line)
-        XCTAssertEqual(now.knob.y, goal.y, accuracy: 8, "the \(name) line's knob is under the finger", file: file, line: line)
+        XCTAssertEqual(now.knob.y + after.down, goal.y + all.down, accuracy: 8, "the \(name) line's knob is under the finger", file: file, line: line)
     }
 }
