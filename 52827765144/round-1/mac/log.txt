@@ -1,0 +1,47 @@
+plain keys: asked to print 1.07 s after the page was asked for ()
+mirror keys: asked to print 1.50 s after the page was asked for ()
+mirror keys: asked to print 3.03 s after the page was asked for ()
+mirror keys-again: asked to print 10.69 s after the page was asked for ()
+human keys: asked to print 1.54 s after the page was asked for ()
+human keys: asked to print 3.07 s after the page was asked for ()
+human keys-again: asked to print 10.85 s after the page was asked for ()
+grammar keys: asked to print 1.51 s after the page was asked for ()
+grammar keys: asked to print 3.00 s after the page was asked for ()
+grammar keys-again: asked to print 10.63 s after the page was asked for ()
+movie keys: asked to print 1.57 s after the page was asked for ()
+movie keys: asked to print 3.06 s after the page was asked for ()
+movie keys-again: asked to print 10.91 s after the page was asked for ()
+light keys: asked to print 1.54 s after the page was asked for ()
+light keys: asked to print 3.01 s after the page was asked for ()
+light keys-again: asked to print 10.97 s after the page was asked for ()
+mirror menu: asked to print 2.03 s after the page was asked for (menu item Print… of menu File of menu bar item File of menu )
+mirror keys: asked to print 0.65 s after the page was asked for ()
+human menu: asked to print 2.05 s after the page was asked for (menu item Print… of menu File of menu bar item File of menu )
+human keys: asked to print 0.67 s after the page was asked for ()
+grammar menu: asked to print 2.03 s after the page was asked for (menu item Print… of menu File of menu bar item File of menu )
+grammar keys: asked to print 0.66 s after the page was asked for ()
+movie menu: asked to print 2.07 s after the page was asked for (menu item Print… of menu File of menu bar item File of menu )
+movie keys: asked to print 0.67 s after the page was asked for ()
+light menu: asked to print 2.07 s after the page was asked for (menu item Print… of menu File of menu bar item File of menu )
+light keys: asked to print 0.65 s after the page was asked for ()
+mirror keys: asked to print 8.09 s after the page was asked for ()
+human keys: asked to print 8.04 s after the page was asked for ()
+grammar keys: asked to print 8.08 s after the page was asked for ()
+movie keys: asked to print 8.02 s after the page was asked for ()
+light keys: asked to print 8.03 s after the page was asked for ()
+mirror keys: asked to print 4.04 s after the page was asked for ()
+human keys: asked to print 4.01 s after the page was asked for ()
+grammar keys: asked to print 4.08 s after the page was asked for ()
+movie keys: asked to print 4.06 s after the page was asked for ()
+light keys: asked to print 4.03 s after the page was asked for ()
+PRINT engine-mirror-a 95080 pages 1
+PRINT engine-mirror-b 95080 pages 1
+PRINT engine-human-a 1200 pages 1
+PRINT engine-human-b 93156 pages 1
+PRINT engine-grammar-a 1208 pages 1
+PRINT engine-grammar-b 146176 pages 1
+PRINT engine-movie-a 1212 pages 1
+PRINT engine-movie-b 147224 pages 1
+PRINT engine-light-a 1204 pages 1
+PRINT engine-light-b 640980 pages 1
+END
