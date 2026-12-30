@@ -33,6 +33,7 @@ export class Walk {
     if (this.hints.stub) await this.hints.stub(this);
     this.guard = true;
     await this.in(() => siteClock.settle(2500));
+    this.stood = await this.in(() => JSON.stringify(history.state) + location.hash);          // Back from here leaves the page
     // Down the page once, so that what waits for the reader's eye has come.
     await this.in(async () => { for (let k = 0; k < 400; k++) { const y = scrollY; scrollBy({ top: innerHeight * .9, behavior: 'instant' }); if (Math.abs(scrollY - y) < 2) break; await new Promise((f) => siteClock.real.frame(f)); siteClock.run(60, 60); } await siteClock.settle(1500); scrollTo({ top: 0, behavior: 'instant' }); await siteClock.settle(600); siteStep.look(); });
     if (this.ticks) await this.in((l) => l.forEach((x) => siteStep.ticking.add(x)), this.ticks);
@@ -209,7 +210,7 @@ async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); aw
     for (let k = 0; k < 4; k++) {
       const way = ways[(this.turn = (this.turn ?? -1) + 1) % 4], had = await this.in(() => siteStep.sign());
       if (way === 'button') { const l = (await this.controls()).filter((c) => LAST.test(c.words) && c.kind === 'button'); let hit = false; for (const c of l.reverse()) { const s = await this.spot(c.n); if (s.x !== undefined) { await this.act(`${over || 'what lies over the page'} put away by ${c.name}`, () => this.click(s.x, s.y)); hit = true; break; } } if (!hit) continue; }
-      else if (way === 'Back') { if (!await this.in(() => !!history.state || location.hash.length > 1)) continue; await this.act(`${over || 'what lies over the page'} put away by the browser's Back`, async () => { await this.in(() => { history.back(); }); }); }
+      else if (way === 'Back') { if (!await this.in((was) => (!!history.state || location.hash.length > 1) && JSON.stringify(history.state) + location.hash !== was, this.stood)) continue; await this.act(`${over || 'what lies over the page'} put away by the browser's Back`, async () => { await this.in(() => { history.back(); }); }); }
       else if (way === 'beside') { if (this.hints.noBeside) continue; await this.act(`${over || 'what lies over the page'} put away by a press beside it`, () => this.click(3, Math.round(this.p.viewportSize().height / 2))); }
       else await this.act(`${over || 'what lies over the page'} put away by ${way}`, () => this.key(way));
       if (await this.in(() => siteStep.sign()) !== had) return true;
