@@ -226,9 +226,12 @@ export async function clipping(w) {
 export async function mirror(w, { what }) {
   const typed = /, "([^"]+)"(?: \(\d+ letters\))? typed$/.exec(what)?.[1]; if (typed) w.typed = typed;
   const { t } = w, is = await asks(w, `if (!document.getElementById('steps')) return null; const on = document.querySelector('.step.on');
-    return { step: +(/Step (\\d) of 7/.exec(T('#where')) || [])[1], asks: on ? T('h2', on) : '', done: L('#list .done').length, list: [...document.querySelectorAll('#list li')].map((x) => ({ done: x.matches('.done'), name: x.querySelector('.w')?.textContent || '' })), end: !!L('#found').length, yours: T('#yours'), by: T('#yoursby'), rows: [...document.querySelectorAll('#rows tr')].map((r) => ['th', '.said', '.note'].map((q) => r.querySelector(q).textContent.trim())) };`);
+    return { run: L('#run').length, step: on ? [...document.querySelectorAll('#steps .step')].indexOf(on) + 1 : 0, says: document.getElementById('where').checkVisibility() ? T('#where') : null, asks: on ? T('h2', on) : '', done: L('#list .done').length, list: [...document.querySelectorAll('#list li')].map((x) => ({ done: x.matches('.done'), name: x.querySelector('.w')?.textContent || '' })), end: !!L('#found').length, yours: T('#yours'), by: T('#yoursby'), rows: [...document.querySelectorAll('#rows tr')].map((r) => ['th', '.said', '.note'].map((q) => r.querySelector(q).textContent.trim())) };`);
   if (!is) return;
   const S = t.facts.steps, bad = [];
+  if (is.run && !is.step) bad.push('the steps have begun, and none of them is open');
+  // A small phone leaves out the line with the step.
+  if (is.step && is.says !== null && is.says !== `Step ${is.step} of ${S.length}`) bad.push(`step ${is.step} is open, and over it stands "${is.says}"`);
   if (is.step && !t.same(is.asks, S[is.step - 1].asks)) bad.push(`step ${is.step} asks "${is.asks}"`);
   // The list beside the question names a step once it is answered. The others have their number alone.
   is.list.forEach((x, i) => { if (is.step && !t.same(x.name, x.done ? S[i].name : '')) bad.push(`step ${i + 1} is ${x.done ? '' : 'not '}answered, and the list calls it "${x.name}"`); });

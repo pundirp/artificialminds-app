@@ -57,12 +57,13 @@ const PLAY = {
     for (const [i, c] of C.entries()) {
       let g = i % 2 ? 'human' : 'machine'; await alone(c, `card ${i + 1} does not show the words of ${c.name} alone`); await t.pause(700);          // the page takes no answer in the first moment, so that a double press on Next gives none
       await whole(`before the guess on card ${i + 1}`);
-      // Next works from the moment it is black: every second time the hand is there already.
-      const soon = !keys && i % 2 && i < 7 && t.p.evaluate(() => new Promise((f) => { const n = document.getElementById('next'), look = () => { const r = n.getBoundingClientRect(); if (n.matches('.am-black')) f([r.left + r.width / 2, r.top + r.height / 2]); else requestAnimationFrame(look); }; look(); }));
+      // Next works from the moment it is black: at cards 2, 4 and 6 the hand is there already, on the phone at card 3. So by hand too each author is looked at.
+      const soon = !keys && (t.phone ? i === 2 : i % 2 && i < 7) && t.p.evaluate(() => new Promise((f) => { const n = document.getElementById('next'), look = () => { const r = n.getBoundingClientRect(); if (n.matches('.am-black')) f([r.left + r.width / 2, r.top + r.height / 2]); else requestAnimationFrame(look); }; look(); }));
       await guess(g);
       if (soon) { const at = await soon; if (t.touch) await t.p.touchscreen.tap(...at); else await t.p.mouse.click(...at); given.push(g); if (await t.expect(async () => await t.words('#where') === `Card ${i + 2} of 8`, `Next is black after card ${i + 1} and does nothing yet`)) continue; }
       await came(c, i, g); await t.rest(); await whole(`with the author of card ${i + 1}`);
-      if (!i) { await t.pause(500); await push(t, keys ? '#peek' : card, keys); await alone(c, 'a press on the card does not take the author away'); await t.pause(700); g = 'human'; await guess(g); await came(c, i, g); await t.rest(); }
+      if (!i) { await t.pause(500); await push(t, keys ? '#peek' : card, keys); await alone(c, 'a press on the card does not take the author away'); await t.pause(700);
+        await push(t, keys ? '#peek' : card, keys); await came(c, i, g); await t.pause(700); await push(t, keys ? '#peek' : card, keys); await alone(c, 'a third press on the card does not take the author away'); await t.pause(700); g = 'human'; await guess(g); await came(c, i, g); await t.rest(); }
       if (!soon) given.push(g); high.add(await t.p.evaluate(() => document.getElementById('stage').offsetHeight));
       await t.pause(500); await push(t, '#next', keys);
     }
@@ -75,7 +76,8 @@ const PLAY = {
     if (t.phone) await t.p.setViewportSize({ width: 360, height: 640 });          // Put them back was missing here once
     const F = t.facts.lifted, line = (i) => `#rows .row:nth-child(${i + 1})`, reads = (i, f) => t.expect(async () => t.same(await t.p.locator(line(i) + ' .words .vh').textContent(), f), `sentence ${i + 1} does not read "${f}"`);
     const out = async () => { for (const [i, f] of F.entries()) { await push(t, line(i) + ' .tile', keys); await reads(i, f.after); await t.rest(); } };
-    await out(); await push(t, '#back', keys); for (const [i, f] of F.entries()) await reads(i, f.before); await t.rest();
+    await out(); if (!await t.expect(() => t.sees('#back'), 'all four words are out, and Put them back is not there')) return;
+    await push(t, '#back', keys); for (const [i, f] of F.entries()) await reads(i, f.before); await t.rest();
     await push(t, '#on', keys); await t.expect(async () => !await t.at('#read').isVisible(), 'What does this mean? leads on while the words are still in their sentences');
     await out(); await t.expect(() => t.p.evaluate(() => document.getElementById('say').textContent.endsWith(document.getElementById('sum').textContent)), 'the fourth word is out, and a screen reader does not hear the closing words');
     await push(t, '#on', keys); await shows(t, '#read');
