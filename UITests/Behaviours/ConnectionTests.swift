@@ -107,11 +107,13 @@ final class ConnectionTests: FingerCase {
         func loads() -> Int { opened.components(separatedBy: "load amsite").count }
         XCTAssertFalse(opened.contains("gave up waiting"), "the failure itself brings them, and no clock")
         let before = loads(), again = app.buttons["Try again"].firstMatch
-        givesUnderAFinger(again, "Try again")
-        XCTAssertEqual(loads(), before, "a finger that slides off Try again asks for nothing")
         tap(again, "Try again")
         until("Try again loads the page anew") { loads() > before }
         appears(failed, "the words again, as the second try fails too", within: 25)
+        turn(.portrait)
+        let tried = loads()
+        givesUnderAFinger(again, "Try again")
+        XCTAssertEqual(loads(), tried, "a finger that slides off Try again asks for nothing")
     }
 
     /// The app's own button is Soft Press (SoftPress). A finger rests on it for two seconds and slides off. While it rests the painted face is lower, so
@@ -123,7 +125,7 @@ final class ConnectionTests: FingerCase {
         let rest = settledLook(f), first = XCUIScreen.main.screenshot().image
         XCTAssertEqual(f.height, 44, accuracy: 0.6, "\(what) is as high as before", file: file, line: line)
         XCTAssertTrue(lined(first) > 0.2 && tinted(first) == 0, "\(what) at rest is white in a line, \(lined(first)) and \(tinted(first))", file: file, line: line)
-        let seen = watching { drag(0.3 * readable.height, from: CGPoint(x: f.midX, y: f.midY), rest: 2) }.map { (lined($0), tinted($0)) }
+        let seen = watching { drag(-0.4 * readable.height, from: CGPoint(x: f.midX, y: f.midY), rest: 2) }.map { (lined($0), tinted($0)) }
         say("\(what) under a finger, its upper line and its tint: \(seen.map { String(format: "%.2f %.2f", $0.0, $0.1) })")
         XCTAssertTrue(seen.contains { $0.0 < 0.02 && $0.1 > 0.4 }, "\(what) gives under a finger", file: file, line: line)
         XCTAssertLessThan(settledLook(f).differs(from: rest), Self.sameLook, "\(what) is at rest as before", file: file, line: line)
