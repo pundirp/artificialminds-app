@@ -2,8 +2,7 @@
 # Scratch. run.sh TAG: builds the tree in the folder TAG and plays the look on each simulator.
 exec 2> /dev/null
 tag="$1"; root="$PWD"; cd "$tag" || exit 1
-cp "$root/.gate/M27Look.swift" UITests/
-sed -i '' 's/messageRoute: MessageRoute = .safari/messageRoute: MessageRoute = .inApp/' App/Support/Provisional.swift
+cp "$root/.gate/M27Look.swift" "$root/.gate/AMLookPose.m" UITests/
 BIN="$(sh tools/install-xcodegen.sh)"
 "$BIN/xcodegen" generate --spec project.yml > "$root/.gate/gen-$tag.log" || { echo "M27 $tag no project"; exit 1; }
 read -r _ FIRST < "$root/.gate/sims.txt"
@@ -12,14 +11,18 @@ xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme Artifici
 echo "M27 build $tag ended with $?"
 grep -E "error:" "$root/.gate/build-$tag.log" | sort -u | head -20
 cd "$root"; plan="$(ls "DD-$tag"/Build/Products/*.xctestrun | head -1)"
+only=(); for t in $(cat .gate/tests.txt); do only+=("-only-testing:ArtificialMindsUITests/M27Look/$t"); done
 while read -r short id; do
   (
-    out="$root/m27-out/$short"; mkdir -p "$out"
-    TEST_RUNNER_M27_OUT="$out" TEST_RUNNER_M27_TAG="$tag" perl -e 'alarm shift; exec @ARGV' 620 \
-      xcodebuild test-without-building -xctestrun "$plan" -destination "id=$id" -derivedDataPath "$root/.gate/d-$short-$tag" \
-      -collect-test-diagnostics never -only-testing:ArtificialMindsUITests/M27Look/testLargeText -only-testing:ArtificialMindsUITests/M27Look/testStill > ".gate/$short-$tag.log" 2>&1
-    echo "M27 $short $tag ended with $?"
-    grep -hE "^Test Case .*(passed|failed)|: error: |^M27 " ".gate/$short-$tag.log" | cut -c1-500
+    play() { # name, turned, opened
+      out="$root/m27-out/$1"; mkdir -p "$out"
+      TEST_RUNNER_M27_OUT="$out" TEST_RUNNER_M27_TURN="$2" TEST_RUNNER_M27_OPEN="$3" perl -e 'alarm shift; exec @ARGV' 1260 \
+        xcodebuild test-without-building -xctestrun "$plan" -destination "id=$id" -derivedDataPath "$root/.gate/d-$1" \
+        -collect-test-diagnostics never "${only[@]}" > ".gate/$1.log" 2>&1
+      echo "M27 $1 ended with $?"
+      grep -hE "^Test Case .*(passed|failed)|: error: |^M27 " ".gate/$1.log" | cut -c1-600
+    }
+    for mode in $(cat .gate/modes.txt); do case "$mode" in up) play "$short" 0 0;; side) play "$short-side" 1 0;; open) play "$short-open" 0 1;; esac; done
   ) < /dev/null &
 done < .gate/sims.txt
 wait

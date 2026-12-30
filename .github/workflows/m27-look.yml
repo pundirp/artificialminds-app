@@ -23,7 +23,7 @@ jobs:
           case "$RUNNER_NAME" in am-mac|am-mac-2|am-mac-3) ;; *) echo "M27 STOP: unknown runner"; exit 1;; esac
           find . -mindepth 1 -maxdepth 1 -exec rm -rf {} + || true
           git init -q . > /dev/null
-          for x in "$GITHUB_SHA new" "main old"; do
+          for x in "$GITHUB_SHA new"; do
             read -r sha folder <<< "$x"
             git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "$sha" > /dev/null || { echo "M27 cannot fetch"; exit 1; }
             git worktree add -q --detach "$folder" FETCH_HEAD > /dev/null || exit 1
@@ -35,14 +35,14 @@ jobs:
         run: |
           exec 2> /dev/null
           {
-            python3 -I - pro ipad > .gate/kinds.txt <<'PY'
+            python3 -I - $(cat .gate/sims-wanted.txt) > .gate/kinds.txt <<'PY'
           import json, re, subprocess, sys
           get = lambda w: json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", w]))[w]
           rts = sorted((r for r in get("runtimes") if r.get("isAvailable") and r["name"].startswith("iOS")), key=lambda r: [int(n) for n in re.findall(r"\d+", r["version"])], reverse=True)
           types = get("devicetypes")
-          starts = {"se": "iPhone SE (3rd", "mini": "iPad mini", "pro": "iPhone 17 Pro", "ipad": "iPad Pro 13-inch (", "duo": "iPhone Duo"}
+          starts = {"se": "iPhone SE (3rd", "mini": "iPad mini", "max": "iPhone 17 Pro Max", "ipad": "iPad Pro 13-inch (", "duo": "iPhone Duo"}
           for short in sys.argv[1:]:
-              named = [t for t in types if t["name"].startswith(starts[short]) and "Max" not in t["name"]]
+              named = [t for t in types if t["name"].startswith(starts[short])]
               found = [(r["identifier"], t["identifier"], t["name"], r["version"]) for r in rts for t in reversed(named) if any(s.get("identifier") == t["identifier"] for s in r.get("supportedDeviceTypes", []))]
               if found: print("|".join((short, *found[0])))
           PY
