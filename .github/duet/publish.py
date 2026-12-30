@@ -61,6 +61,8 @@ def take(name, art):
     rows = {}
     for n in sorted(z.namelist()):
         parts = n.split("/")
+        if re.fullmatch(r"sealed-[a-z]+", n):   # brief 15: a round of pages that are not live yet, sealed on the Mac
+            os.makedirs(f"shots/{run}/{name}", exist_ok=True); open(f"shots/{run}/{name}/{n}", "wb").write(z.read(n)); continue
         if len(parts) == 1 and n.endswith(".txt"):
             folder = f"shots/{run}/{name}"; os.makedirs(folder, exist_ok=True)
             open(f"{folder}/{os.path.basename(n)}", "wb").write(z.read(n)); continue

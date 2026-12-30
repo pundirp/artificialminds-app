@@ -1,12 +1,13 @@
-# Duet's walk for brief 14 (Coordination/duet/DUET-BRIEF-14.md): five pages of the website in the simulator's Safari.
-# Runs only on a push to duet/walk14 that changes .github/duet/run.txt, or by hand; never on pull_request. No secret, no certificate, nothing
+# Duet's walk for brief 15 (Coordination/duet/DUET-BRIEF-15.md): five pages that are not live yet, in the simulator's Safari on the owner's Mac.
+# Runs only on a push to duet/walk15 that changes .github/duet/run.txt, or by hand; never on pull_request. No secret, no certificate, nothing
 # goes to Apple. Pattern of duet-walk13: a quiet fetch, every printed line through a filter, everything inside the job's workspace, simulators
-# named am-ci-<run id>-<key>, only those deleted. The pages come from a copy of the public site repository on 127.0.0.1.
-name: duet-walk14
+# named am-ci-<run id>-<key>, only those deleted. The pages come from the project folder on that Mac, are served on
+# 127.0.0.1 alone, and never leave it. Pictures and lists go out sealed, for the walker's eyes.
+name: duet-walk15
 
 on:
   push:
-    branches: ['duet/walk14']
+    branches: ['duet/walk15']
     paths: ['.github/duet/run.txt']
   workflow_dispatch:
 
@@ -26,7 +27,7 @@ jobs:
       - id: p
         run: |
           git init -q src && cd src && git fetch -q --depth 1 "https://github.com/${{ github.repository }}.git" "$GITHUB_SHA" && git checkout -q FETCH_HEAD -- .github/duet
-          if grep -q '^where: hosted' .github/duet/run.txt; then echo 'where=hosted'; echo 'on="xcode-27"'; echo 'minutes=75'; else echo 'where=mac'; echo 'on=["self-hosted","pundir-mac"]'; echo 'minutes=30'; fi | tee -a "$GITHUB_OUTPUT"
+          { echo 'where=mac'; echo 'on=["self-hosted","pundir-mac"]'; echo 'minutes=30'; } | tee -a "$GITHUB_OUTPUT"
 
   walk:
     name: Walk
@@ -63,16 +64,9 @@ jobs:
           git checkout -q FETCH_HEAD > /dev/null 2>&1
           echo "DUET the walker is $(git rev-parse --short HEAD)"
           mkdir -p .duet duet-out
-          SITE="$(grep '^site:' .github/duet/run.txt | cut -d' ' -f2)"
-          git init -q .duet/site > /dev/null 2>&1
-          ( cd .duet/site && git fetch -q --depth 1 https://github.com/pundirp/artificialminds.git "$SITE" && git checkout -q --detach FETCH_HEAD ) > .duet/site.log 2>&1 || { echo "DUET site copy failed"; exit 1; }
-          cp Duet14/diag.html .duet/site/duet-diag.html; echo "DUET site copy at $(git -C .duet/site rev-parse --short HEAD)"
-          SITE2="$(grep '^site2:' .github/duet/run.txt | cut -d' ' -f2 || true)"
-          if [ -n "$SITE2" ]; then
-            git init -q .duet/site2 > /dev/null 2>&1
-            ( cd .duet/site2 && git fetch -q --depth 1 https://github.com/pundirp/artificialminds.git "$SITE2" && git checkout -q --detach FETCH_HEAD ) > .duet/site.log 2>&1 || { echo "DUET second site copy failed"; exit 1; }
-            echo "DUET second site copy at $(git -C .duet/site2 rev-parse --short HEAD)"
-          fi
+          python3 -I -u .github/duet/new15.py "$PWD/.duet/site" "$(grep '^which:' .github/duet/run.txt | cut -d' ' -f2)" 2>&1 | python3 -I -u .github/duet/scrub.py | grep -v ': [0-9]* bytes'
+          [ "${PIPESTATUS[0]}" = 0 ] || exit 1
+          cp Duet14/diag.html .duet/site/duet-diag.html
           echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
           echo "DUET_WAIT=$(grep '^wait:' .github/duet/run.txt | cut -d' ' -f2)" >> "$GITHUB_ENV"
 
@@ -170,10 +164,10 @@ jobs:
           exec 2> /dev/null
           bash .github/duet/round.sh 1
       - uses: actions/upload-artifact@v7
-        if: always() && hashFiles('duet-out/round-1/*/log.txt') != ''
+        if: always() && hashFiles('duet-out/seal-1/*') != ''
         with:
           name: round-1
-          path: duet-out/round-1
+          path: duet-out/seal-1
           retention-days: 1
           compression-level: 0
 
@@ -183,10 +177,10 @@ jobs:
           exec 2> /dev/null
           bash .github/duet/round.sh 2
       - uses: actions/upload-artifact@v7
-        if: always() && hashFiles('duet-out/round-2/*/log.txt') != ''
+        if: always() && hashFiles('duet-out/seal-2/*') != ''
         with:
           name: round-2
-          path: duet-out/round-2
+          path: duet-out/seal-2
           retention-days: 1
           compression-level: 0
 
@@ -196,10 +190,10 @@ jobs:
           exec 2> /dev/null
           bash .github/duet/round.sh 3
       - uses: actions/upload-artifact@v7
-        if: always() && hashFiles('duet-out/round-3/*/log.txt') != ''
+        if: always() && hashFiles('duet-out/seal-3/*') != ''
         with:
           name: round-3
-          path: duet-out/round-3
+          path: duet-out/seal-3
           retention-days: 1
           compression-level: 0
 
@@ -209,10 +203,10 @@ jobs:
           exec 2> /dev/null
           bash .github/duet/round.sh 4
       - uses: actions/upload-artifact@v7
-        if: always() && hashFiles('duet-out/round-4/*/log.txt') != ''
+        if: always() && hashFiles('duet-out/seal-4/*') != ''
         with:
           name: round-4
-          path: duet-out/round-4
+          path: duet-out/seal-4
           retention-days: 1
           compression-level: 0
 
@@ -222,10 +216,10 @@ jobs:
           exec 2> /dev/null
           bash .github/duet/round.sh 5
       - uses: actions/upload-artifact@v7
-        if: always() && hashFiles('duet-out/round-5/*/log.txt') != ''
+        if: always() && hashFiles('duet-out/seal-5/*') != ''
         with:
           name: round-5
-          path: duet-out/round-5
+          path: duet-out/seal-5
           retention-days: 1
           compression-level: 0
 
@@ -235,10 +229,10 @@ jobs:
           exec 2> /dev/null
           bash .github/duet/round.sh 6
       - uses: actions/upload-artifact@v7
-        if: always() && hashFiles('duet-out/round-6/*/log.txt') != ''
+        if: always() && hashFiles('duet-out/seal-6/*') != ''
         with:
           name: round-6
-          path: duet-out/round-6
+          path: duet-out/seal-6
           retention-days: 1
           compression-level: 0
 
@@ -248,10 +242,10 @@ jobs:
           exec 2> /dev/null
           bash .github/duet/round.sh 7
       - uses: actions/upload-artifact@v7
-        if: always() && hashFiles('duet-out/round-7/*/log.txt') != ''
+        if: always() && hashFiles('duet-out/seal-7/*') != ''
         with:
           name: round-7
-          path: duet-out/round-7
+          path: duet-out/seal-7
           retention-days: 1
           compression-level: 0
 
@@ -261,10 +255,10 @@ jobs:
           exec 2> /dev/null
           bash .github/duet/round.sh 8
       - uses: actions/upload-artifact@v7
-        if: always() && hashFiles('duet-out/round-8/*/log.txt') != ''
+        if: always() && hashFiles('duet-out/seal-8/*') != ''
         with:
           name: round-8
-          path: duet-out/round-8
+          path: duet-out/seal-8
           retention-days: 1
           compression-level: 0
 
@@ -274,10 +268,10 @@ jobs:
           exec 2> /dev/null
           bash .github/duet/round.sh 9
       - uses: actions/upload-artifact@v7
-        if: always() && hashFiles('duet-out/round-9/*/log.txt') != ''
+        if: always() && hashFiles('duet-out/seal-9/*') != ''
         with:
           name: round-9
-          path: duet-out/round-9
+          path: duet-out/seal-9
           retention-days: 1
           compression-level: 0
 
@@ -287,10 +281,10 @@ jobs:
           exec 2> /dev/null
           bash .github/duet/round.sh 10
       - uses: actions/upload-artifact@v7
-        if: always() && hashFiles('duet-out/round-10/*/log.txt') != ''
+        if: always() && hashFiles('duet-out/seal-10/*') != ''
         with:
           name: round-10
-          path: duet-out/round-10
+          path: duet-out/seal-10
           retention-days: 1
           compression-level: 0
 
@@ -308,6 +302,7 @@ jobs:
           done
           while read -r key id; do kill "$(cat ".duet/$key/pid" 2> /dev/null)" 2> /dev/null || true; done < .duet/sims.txt
           while read -r key id; do kill "$(cat ".duet/$key/mirror.pid" 2> /dev/null)" 2> /dev/null || true; rm -rf ".duet/$key/private"; done < .duet/sims.txt
+          rm -rf .duet/site duet-out/round-* .duet/*/out .duet/results
           sleep 2
           for m in $(hdiutil info | grep -E "$GITHUB_RUN_ID|CoreSimulator.*ArtificialMinds/store" | grep -oE '^/dev/disk[0-9]+' | sort -u); do hdiutil detach -force "$m" > /dev/null 2>&1 || true; done
           while read -r key id; do

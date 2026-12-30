@@ -64,5 +64,9 @@ for k in $KEYS; do
   echo "DUET round $N $k: $(ls "$OUT/$k" | grep -c jpg) pictures, $([ -f "$W/$k/out/$N/DONE" ] && echo complete || echo NOT complete)"
 done
 cat "$W"/*/mirror.log 2> /dev/null | grep -oE '"(GET|HEAD) [^"]*" [0-9]+' | sort | uniq -c > "$OUT/mirror-requests.txt"
+# These pages are not live yet: everything that was seen goes out sealed, in pieces of 40 MB, and the open pictures are deleted here.
+S="$PWD/duet-out/seal-$N"; mkdir -p "$S"
+tar -C "$PWD/duet-out" -czf "$W/round.tgz" "round-$N" && openssl smime -encrypt -aes256 -binary -outform DER -in "$W/round.tgz" -out "$W/round.sealed" .github/duet/lists.pem && split -b 40m "$W/round.sealed" "$S/sealed-"
+echo "DUET sealed: $(ls "$S" | wc -l | tr -d ' ') pieces, $(stat -f %z "$W/round.sealed") bytes"; rm -rf "$W/round.tgz" "$W/round.sealed" "$OUT"
 echo "DUET round $N took $(( $(date +%s) - T0 )) s"
 exit 0
