@@ -88,7 +88,7 @@ logic in Firefox alone; words that a window of 768 points alone shows wrong; the
 
 - `test.py` is the command, `run.mjs` runs the tests in the browsers, `issue.py` keeps the issue. `test_own.py` tests the first and the last.
 - `files.mjs`, `files-more.mjs`: checks of the files, with no browser. `visit.mjs`: what holds for every page. `shared.mjs`: the keyboard, the
-  bar, the search. `pieces.mjs`: acts that the walk cannot make, such as a finger's drag.
+  bar, the search. `pieces.mjs`: acts that the walk cannot make, such as a finger's drag, and the five experiments, each played to its last screen.
 - `crawl/`: the walk. `clock.js`, `eyes.js` and `diff.js` run in the page. `pages.mjs` holds what the walk must be told of a page: words to type,
   games to play, what is left alone and why. `compare.mjs` puts two walks side by side.
 - `known-faults.json`: broken rules that the owner knows of, one row for one cause. They are printed and do not fail. One more of the same kind

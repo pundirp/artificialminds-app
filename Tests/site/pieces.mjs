@@ -1,79 +1,174 @@
 // The acts that the walk cannot make, page by page: a finger, a clock that runs, a drawing that moves, a message that is refused.
 // Before you add one: Tests/STEWARD.md.
 import crypto from 'node:crypto';
-import { gallery, light } from './crawl/checks.mjs';
+import { gallery, grammar, light, mirror, movie, reports } from './crawl/checks.mjs';
 import { FIXED } from './files-more.mjs';
 import { COMPUTER, PHONE, test } from './lib/tests.mjs';
+import { looks } from './visit.mjs';
 
 // What stands on the page now, judged by the walk's own rules for that page (crawl/checks.mjs).
 const agrees = async (t, rule, part) => { const bad = () => rule({ t, in: (f, a) => t.p.evaluate(f, a) }, { what: '', r: { lines: [part] } }); await t.expect(async () => !(await bad())?.length, async () => (await bad()).join('; ')); };
 
-// ---- Where the Light Begins
-const value = (t, id) => t.p.locator(id).getAttribute('aria-valuenow').then(Number);
-test('site-light-finger', { pages: ['can-artificial-minds-feel/c08-where-light-begins.html'], on: [PHONE, 'chromium 375'] }, async (t) => {
-  await t.open();
-  const middle = async (sel) => { const b = await t.p.locator(sel).boundingBox(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; };
-  await t.p.locator('#handle').evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' })); await t.pause(400); await t.still('#handle');
-  const h = await middle('#handle'), was = await value(t, '#line'), one = await middle('.cell[data-i="1"]'), two = await middle('.cell[data-i="2"]'), gap = one.y - two.y;
-  await t.expect(await t.swipes(h.x, h.y), 'a finger on the red line scrolls the page and does not move the line');
-  const top = await t.p.evaluate(() => scrollY), goal = { x: h.x, y: h.y - 2 * gap };
-  let held = 0;
-  await t.fingerDrag(h, goal, { hold: async () => { for (let k = 0; k < 20; k++) { held = Math.abs((await middle('#handle')).y - goal.y); if (held < 14) break; await t.pause(80); } await t.expect(Math.abs(await t.p.evaluate(() => scrollY) - top) < 3, 'the page scrolls while a finger drags the red line'); } });
-  await t.expect(held < 14, `the red line lies ${Math.round(held)} points away from the finger that drags it`);
-  await t.expect(async () => await value(t, '#line') === was + 2, async () => `a finger dragged the red line two rows up and it stands at ${await value(t, '#line')}, ${was + 2} is meant`);
-  await agrees(t, light, '#line');
-  await t.p.locator('#amark .chip').evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' })); await t.pause(400); await t.still('#amark .chip');
-  const c = await middle('#amark .chip');
-  await t.expect(await t.swipes(c.x, c.y), 'a finger on the marker scrolls the page and does not move the marker');
-  const target = await middle('.cell[data-i="1"]'), below = await middle('.cell[data-i="0"]');
-  await t.fingerDrag(c, { x: c.x, y: (target.y + below.y) / 2 });
-  await t.expect(async () => await value(t, '#amark') === 1, async () => `a finger dragged the marker under the second thing and it stands at ${await value(t, '#amark')}`);
-  await agrees(t, light, '#line');
+// ---- The five experiments, from the first screen to the last. The walk presses all that can be pressed, with the page's clock in its hand. Here
+// the clock runs, a line is dragged, and a second reader plays with the keys alone and asked for less motion.
+const FEEL = 'can-artificial-minds-feel/', C01 = FEEL + 'c01-mirror-search.html', C03 = FEEL + 'c03-two-reports.html', C05 = FEEL + 'c05-grammar-trap.html', C08 = FEEL + 'c08-where-light-begins.html', C09 = FEEL + 'c09-stitched-movie.html';
+const middle = async (t, sel) => { const b = await t.at(sel).boundingBox(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; }, value = (t, id) => t.at(id).getAttribute('aria-valuenow').then(Number), says = (t, sel, words, what) => t.expect(async () => t.same(await t.words(sel), words), async () => `${what}: the page says "${(await t.words(sel)).slice(0, 90)}", and "${words.slice(0, 90)}" is meant`);
+// A press by hand, or the key Enter on the thing.
+const push = async (t, sel, keys) => { if (!keys) return t.press(sel); await t.at(sel).waitFor({ state: 'visible' }); await t.at(sel).evaluate((e) => e.focus()); await t.key('Enter', 700); };          // the pages take no second press within a third of a second, and none while a card still turns
+// Where the thing that changes stands in the picture, as parts of its width and height.
+const change = (t) => t.p.evaluate(() => { const [x, y, w, h] = document.getElementById('ring').getAttribute('viewBox').split(' ').map(Number), n = document.querySelector('#ring .red').getAttribute('d').match(/[\d.]+/g).map(Number), mid = (k) => { const l = n.filter((_, i) => i % 2 === k); return (Math.min(...l) + Math.max(...l)) / 2; }; return { x: (mid(0) - x) / w, y: (mid(1) - y) / h }; });
+const at = (t, u, v) => t.p.evaluate(([u, v]) => { const r = document.getElementById('pic').getBoundingClientRect(); return [r.left + r.width * u, r.top + r.height * v]; }, [u, v]);
+const PLAY = {
+  // Seven steps, each answered. One reader writes a line, the other keeps it.
+  [C01]: { rule: mirror, first: '#first', async play(t, keys) {
+    const S = t.facts.steps, given = [], mine = 'a warm wind, and nobody holding it';
+    await push(t, '#first .am-soft', keys);
+    for (const [i, s] of S.slice(0, 6).entries()) {
+      await says(t, '#where', `Step ${i + 1} of 7`, 'the seven steps'); await says(t, '.step.on h2', s.asks, `step ${i + 1}`);
+      const a = s.answers[(i + (keys ? 1 : 0)) % s.answers.length]; given.push(a.label); await push(t, `.step.on [data-a="${a.key}"]`, keys);
+      await t.until((n) => document.getElementById('where').textContent === `Step ${n} of 7`, i + 2); await t.pause(400);
+    }
+    if (keys) await push(t, '.step.on [data-a=kept]', keys); else { await t.type('#line', mine); await t.press('#on'); }
+    await t.sees('#found');
+    await says(t, '#yours', keys ? given[4] : mine, "the reader's own line on the last screen");
+    const rows = await t.p.evaluate(() => [...document.querySelectorAll('#rows .said')].map((e) => e.textContent)), k = given.findIndex((g, i) => !t.same(rows[i], g));
+    await t.expect(k < 0, `step ${k + 1} was answered "${given[k]}", and the last screen says "${rows[k]}"`);
+  } },
+  // Eight cards, every second one called human. The first is turned back to be read again.
+  [C03]: { rule: reports, first: '#first', async play(t, keys) {
+    await push(t, '#start', keys);
+    for (const [i, c] of t.facts.cards.entries()) {
+      const g = i % 2 ? 'human' : 'machine', on = async () => t.same(await t.words('#stage .card.front:not([hidden]) .say'), c.text);
+      await t.expect(on, `card ${i + 1} does not show the words of ${c.name}`); await t.pause(700);          // the page takes no answer while the card still turns
+      if (keys) await t.key(g === 'human' ? 'ArrowLeft' : 'ArrowRight'); else await t.press(`#pair [data-g=${g}]`);
+      await t.expect(async () => await t.words('#stage .card.back:not([hidden]) .name') === c.name && (await t.words('#stage .card.back:not([hidden]) .verdict')) === (g === c.by ? 'Right' : 'Not quite'), `card ${i + 1} was called ${g}, and its back does not name ${c.name}, a ${c.by}`);
+      await t.rest();
+      if (!i) { await t.pause(400); await push(t, '#stage .card.back:not([hidden]) .reread', keys); await t.expect(on, 'Read it again does not bring the words of the card back'); await t.rest(); }
+      await t.pause(700); await push(t, '#next', keys);
+    }
+    await t.sees('#result');
+    await says(t, '#line', `You got ${t.facts.cards.filter((c, i) => c.by === (i % 2 ? 'human' : 'machine')).length} of 8 right`, 'the score');
+  } },
+  // Four words out, all back, and out again.
+  [C05]: { rule: grammar, first: '#time', async play(t, keys) {
+    const F = t.facts.lifted, line = (i) => `#rows .row:nth-child(${i + 1})`, reads = (i, f) => t.expect(async () => t.same(await t.p.locator(line(i) + ' .words .vh').textContent(), f), `sentence ${i + 1} does not read "${f}"`);
+    const out = async () => { for (const [i, f] of F.entries()) { await push(t, line(i) + ' .tile', keys); await reads(i, f.after); await t.rest(); } };
+    await out(); await push(t, '#back', keys); for (const [i, f] of F.entries()) await reads(i, f.before); await t.rest();
+    await push(t, '#on', keys); await t.expect(async () => !await t.at('#read').isVisible(), 'What does this mean? leads on while the words are still in their sentences');
+    await out(); await push(t, '#on', keys); await t.sees('#read');
+  } },
+  // Both lines to a place of their own: dragged by one reader, moved with the arrow keys by the other.
+  [C08]: { rule: light, first: '#left .key', async play(t, keys) {
+    const N = t.facts.lines.things.length;
+    for (const [id, to] of [['#black', 5], ['#red', 3]]) {
+      const from = await value(t, id);
+      if (keys) { await t.at(id).evaluate((e) => e.focus()); for (let k = 0; k < Math.abs(to - from); k++) await t.key(to > from ? 'ArrowDown' : 'ArrowUp', 60); } else {
+        await t.still(id + ' .knob'); const h = await middle(t, id + ' .knob'), step = await t.p.evaluate((n) => document.getElementById('full').getBoundingClientRect().height / n, N), goal = { x: h.x, y: h.y + (to - from) * step };
+        if (t.touch) await t.fingerDrag(h, goal); else { const m = t.p.mouse; await m.move(h.x, h.y); await m.down(); for (let k = 1; k <= 12; k++) { await m.move(h.x, h.y + (goal.y - h.y) * k / 12); await t.pause(20); } await m.up(); }
+      }
+      await t.expect(async () => await value(t, id) === to, async () => `the line ${id} was brought to place ${to} and stands at ${await value(t, id)}`);
+    }
+    await t.pause(400); await t.expect(async () => await agreed(t, light), async () => (await t.ruled).join('; '));
+    await push(t, '#go', keys); await t.sees('#res');
+  } },
+  // Three pictures: one found, one found after two hints, one shown. Then three strips, one by one and all at once.
+  [C09]: { rule: movie, first: '#open', async play(t, keys) {
+    await push(t, '#start', keys);
+    for (const [i, c] of t.facts.changes.entries()) {
+      await says(t, '#where', `Picture ${i + 1} of 3`, 'the three pictures');
+      await t.until((keys) => keys || document.getElementById('clock').textContent !== '0:00' || !document.getElementById('blank').hidden, keys); await t.pause(1200);
+      if (i === 1) for (const w of ['half', 'quarter']) { await push(t, '#acts .hint', keys); await t.expect(async () => (await t.words('#say')).includes(w), `the hint about the ${w} does not come`); await t.pause(1100); }
+      if (i < 2) {
+        const c = await change(t);
+        if (keys) { const v = await t.p.evaluate(() => { const [, , w, h] = document.getElementById('ring').getAttribute('viewBox').split(' ').map(Number); return w / h; }), go = async (d, k) => { for (let n = Math.round(Math.abs(d)); n; n--) await t.key(k[d > 0 ? 1 : 0], 15); }; await go((c.x - .12) / .04, ['ArrowLeft', 'ArrowRight']); await go((c.y - .12) / .04 / v, ['ArrowUp', 'ArrowDown']); await t.key('Enter'); } else {
+          if (!i) { await t.tapAt(...await at(t, .06, .94)); await t.expect(async () => await t.at('#miss').isVisible(), 'a press beside the change is not answered with No change here'); }
+          await t.reach('#pic'); await t.tapAt(...await at(t, c.x, c.y));
+        }
+      } else await push(t, '#acts .show', keys);
+      await says(t, '#ask', `${i < 2 ? 'You found it.' : 'Here it is.'} ${c.says}`, `picture ${i + 1}`); await t.pause(400); await push(t, '#next', keys);
+    }
+    await t.sees('#part2'); await t.pause(400);
+    // The gaps are closed when the pieces of a strip touch.
+    const shut = (i) => t.p.evaluate((i) => { const r = [...document.querySelectorAll('.track')[i].children].map((e) => e.getBoundingClientRect()); return r.every((b, k) => !k || b.left - r[k - 1].right < 1.5); }, i);
+    await t.expect(async () => !await shut(0) && !await shut(1) && !await shut(2), 'a strip has no gaps to close');
+    await push(t, '.strip:nth-child(1) .track', keys); await t.expect(async () => await shut(0) && !await shut(1), 'a press on the first strip does not close its gaps alone');
+    await t.pause(400); await push(t, '#gaps', keys); await t.expect(async () => await shut(0) && await shut(1) && await shut(2), 'Close all the gaps leaves gaps');
+    await t.pause(400); await push(t, '#next', keys); await t.sees('#result'); await says(t, '#mh', 'You found 2 of 3 changes', 'the score');
+    await t.expect(async () => (await t.words('#three li:nth-child(2)')).includes('two hints'), 'the last screen forgets the two hints');
+  } },
+};
+const agreed = async (t, rule) => { t.ruled = Promise.resolve(await rule({ t, in: (f, a) => t.p.evaluate(f, a) }, { what: '', r: { lines: [] } }) || []); return !(await t.ruled).length; };
+// The first screen, and nothing of the visit before it.
+const anew = (t, when) => t.expect(async () => await t.at(PLAY[t.page].first).isVisible() && !await t.at('#after').isVisible() && await t.p.evaluate(() => !document.querySelector('.row.out') && [...document.querySelectorAll('main textarea')].every((e) => !e.value) && (!document.getElementById('black') || document.querySelectorAll('.ln.wait').length === 2)), `${when} the reader does not find the first screen as a new visitor does`);
+test('site-experiments', { pages: Object.keys(PLAY), on: [COMPUTER, PHONE], limit: 400000, weight: () => 60 }, async (t) => {
+  const { play, rule } = PLAY[t.page], kept = () => t.p.evaluate(() => [...Object.keys(localStorage), ...Object.keys(sessionStorage)].concat(/wind/.test(JSON.stringify(history.state)) ? 'the line, in the history' : [], document.cookie || []));
+  const end = async () => { await t.expect(async () => await t.at('#after').isVisible() && await t.at('#over').isVisible(), 'the last screen has no way on'); await t.expect(async () => await agreed(t, rule), async () => (await t.ruled).join('; ')); await t.rest(); await looks(t); t.did(); };
+  await t.open(); await anew(t, 'on the first visit');
+  await play(t, false); await end();
+  const had = (await kept()).concat((await t.context.cookies()).map((c) => c.name)); await t.expect(!had.length, `the page keeps something of the visit: ${had.join(', ')}`);
+  // The browser may keep a page as it was left and show it again: these two events are all that the page hears of it.
+  const leave = () => t.p.evaluate(() => { dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })); dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })); });
+  await leave(); await anew(t, 'after the last screen was left and opened again');
+  if (t.page !== C05 && t.page !== C08) { await t.pause(700); await push(t, PLAY[t.page].first + ' button', false); await t.expect(async () => !await t.at(PLAY[t.page].first).isVisible(), 'a second visit does not start'); }
+  await t.p.goto(t.base + 'about/about.html', { waitUntil: 'load' }); await t.p.goBack({ waitUntil: 'load' }); await anew(t, 'after another page and Back');
+  if (t.phone) return;
+  // The second reader. Nothing moves by itself for longer than an eye can tell.
+  await t.open(t.page, { calm: true });
+  await t.p.evaluate(() => { window.siteTestMoves = new Set(); const look = () => { for (const a of document.getAnimations()) { const k = a.effect?.getComputedTiming(), of = a.transitionProperty || a.animationName || Object.keys(a.effect.getKeyframes()[0] || {}).join(' '); if (k && k.activeDuration > 40 && /transform|translate|scale|rotate|left|top|inset|width|height|clip/.test(of)) window.siteTestMoves.add(`${a.effect.target?.id || a.effect.target?.className} ${of}`); } requestAnimationFrame(look); }; look(); });
+  await play(t, true); await end();
+  const moves = await t.p.evaluate(() => [...window.siteTestMoves].slice(0, 4)); await t.expect(!moves.length, `the reader asked for less motion, and this moves: ${moves.join(', ')}`);
+  await push(t, '#over', true); await anew(t, 'after Take the experiment again');
+});
+
+test('site-light-finger', { pages: [C08], on: [PHONE, 'chromium 375'] }, async (t) => {
+  await t.open(); await t.still('#black .knob');
+  const step = await t.p.evaluate((n) => document.getElementById('full').getBoundingClientRect().height / n, t.facts.lines.things.length), top = await t.p.evaluate(() => scrollY);
+  for (const [id, by] of [['#black', 4], ['#red', -5]]) {
+    const h = await middle(t, id + ' .knob'), was = await value(t, id), goal = { x: h.x, y: h.y + by * step }; let held = 0;
+    await t.expect(await t.swipes(h.x, h.y), `a finger on the line ${id} scrolls the page and does not move the line`);
+    await t.fingerDrag(h, goal, { hold: async () => { for (let k = 0; k < 20; k++) { held = Math.abs((await middle(t, id + ' .knob')).y - goal.y); if (held < 14) break; await t.pause(80); } await t.expect(Math.abs(await t.p.evaluate(() => scrollY) - top) < 3, `the page scrolls while a finger drags the line ${id}`); } });
+    await t.expect(held < 14, `the line ${id} lies ${Math.round(held)} points away from the finger that drags it`);
+    await t.expect(async () => await value(t, id) === was + by, async () => `a finger dragged the line ${id} by ${by} places from ${was}, and it stands at ${await value(t, id)}`); await t.still(id + ' .knob');
+  }
+  await t.expect(async () => await agreed(t, light), async () => (await t.ruled).join('; '));
+  // Beside the two handles the page scrolls as everywhere.
+  const pale = await middle(t, '#pale li:nth-child(8) img'); await t.expect(!await t.swipes(pale.x, pale.y), 'a finger on the drawings cannot scroll the page');
   t.did();
 });
 
-// ---- The Stitched Movie: the flicker is told in real time, and the two pictures are compared point by point.
-test('site-flicker', { pages: ['can-artificial-minds-feel/c09-stitched-movie.html'] }, async (t) => {
-  await t.open();
-  await t.orientation('#sec-2 > p', '#fStart', /Press start/);
-  if (!await t.expect(async () => await t.until(() => !document.getElementById('fStart').disabled, null, 9000), 'Start the flicker never becomes ready')) return;
-  const seen = () => t.p.evaluate(async () => { const s = new Set(), end = performance.now() + 2300; while (performance.now() < end) { for (const id of ['varA', 'varB', 'blank']) if (getComputedStyle(document.getElementById(id)).visibility === 'visible') s.add(id); await new Promise((f) => setTimeout(f, 40)); } return [...s].sort().join(' '); });
-  await t.press('#fStart');
-  await t.expect(async () => await seen() === 'blank varA varB', 'the two pictures do not alternate with a blank between them');
-  await t.expect(async () => /^looking 0:0\d/.test(await t.words('#fTimer')), 'the clock beside the pictures does not run');
-  await t.expect(async () => !await t.p.locator('#fCap').isVisible(), 'the answer is told before the reader asks for it');
-  await t.press('#fPause');
-  await t.expect(async () => (await seen()).split(' ').length === 1 && await t.words('#fPause') === 'Resume', 'Pause does not stop the pictures');
-  await t.press('#fPlain');
-  await t.expect(async () => !/blank| /.test(await seen()), 'the pictures were paused and move again when the blank is removed');
-  await t.expect(async () => (await t.words('#fCap')).startsWith('The change was a whole shelf'), 'the answer does not show once the blank is gone');
-  await t.press('#fPause');
-  await t.expect(async () => await seen() === 'varA varB', 'without the blank the two pictures do not swap directly');
-  await t.press('#fPlain');
-  await t.expect(async () => await t.words('#fPlain') === 'Remove the blank' && /blank/.test(await seen()), 'Put the blank back does not put it back');
-  const view = await t.p.locator('#scene').evaluate((e) => { const v = e.viewBox.baseVal; return { w: v.width, h: v.height }; });
-  // For a reader who asked for less motion nothing runs by itself: each press shows the next picture.
+// ---- The Stitched Movie: how fast it blinks is a promise to readers with epilepsy, so it is counted in real time. The two pictures are compared
+// point by point: they differ inside the red line that tells the answer, and nowhere else.
+test('site-flicker', { pages: [C09] }, async (t) => {
+  await t.open(); await t.orientation('#open .first .text', '#start', /find what changes/);
+  await t.expect(async () => /^Warning:.*flashing images/.test(await t.words('#warn')), 'nothing warns of the flashing pictures before Start');
+  const watch = (ms) => t.p.evaluate(async (ms) => { const at = [], faces = new Set(), end = performance.now() + ms, off = document.getElementById('blank'), B = document.getElementById('imB'); let was = !off.hidden; while (performance.now() < end) { const on = !off.hidden; if (on && !was) at.push(performance.now()); was = on; faces.add(+getComputedStyle(B).opacity > .5 ? 'B' : 'A'); await new Promise((f) => requestAnimationFrame(f)); } return { greys: at.length, close: Math.min(...at.slice(1).map((x, i) => x - at[i])), faces: [...faces].sort().join('') }; }, ms);
+  await t.press('#start'); await t.until(() => !document.getElementById('blank').hidden);
+  const w = await watch(4200);
+  await t.expect(w.faces === 'AB' && w.greys >= 4, `in four seconds ${w.greys} grey moments came and the picture ${w.faces === 'AB' ? 'changed' : 'never changed'}`);
+  await t.expect(!(w.greys > 9 || w.close < 460), `the picture flashes faster than twice a second: ${w.greys} times in 4.2 seconds, two of them ${Math.round(w.close)} thousandths apart`);
+  await t.press('#hold'); const p = await watch(1500); await t.expect(!p.greys && p.faces.length === 1 && await t.at('#paused').isVisible(), 'Pause does not hold the picture still');
+  await t.press('#hold'); await t.expect((await watch(2500)).greys > 0, 'Go on does not go on');
+  await t.press('#acts .show'); await t.pause(1900); await t.press('#acts .am-soft'); await t.pause(700);
+  const out = await watch(2600); await t.expect(!out.greys && out.faces === 'AB', 'Take the blinks out leaves the blinks, or stops the change');
+  // Less motion: no grey moment at all, and one slow change for each press.
   await t.open(t.page, { calm: true });
-  await t.until(() => !document.getElementById('fStart').disabled, null, 9000);
-  await t.expect(async () => await t.words('#fStart') === 'Next picture' && /Each press of Next picture/.test(await t.words('#howto')), 'with less motion the button and its sentence still speak of a flicker');
-  const shown = () => t.p.evaluate(() => ['varA', 'varB', 'blank'].filter((i) => getComputedStyle(document.getElementById(i)).visibility === 'visible').join(' '));
-  const one = await shown();
-  await t.press('#fStart', { calm: 600 });
-  const two = await shown();
-  await t.pause(1200);
-  await t.expect(async () => one === 'varA' && two === 'varB' && await shown() === two, 'with less motion Next picture does not show the other picture and rest on it');
-  // The two pictures differ on the top shelf of the bookcase, where the answer lies, and nowhere else.
-  const picture = async () => (await t.p.locator('#scene').screenshot({ animations: 'disabled' })).toString('base64');
-  const B = await picture(); await t.press('#fStart', { calm: 700 }); const A = await picture();
-  const change = await t.p.evaluate(async ([a, b, W, H]) => {
-    const px = async (x) => { const i = new Image(); i.src = 'data:image/png;base64,' + x; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, c.width, c.height); };
-    const p = await px(a), q = await px(b); if (p.width !== q.width || p.height !== q.height) return { on: 0, off: 1 };
-    let on = 0, off = 0, area = 0, rest = 0;
-    for (let y = 0; y < p.height; y++) for (let x = 0; x < p.width; x++) { const k = (y * p.width + x) * 4, d = Math.abs(p.data[k] - q.data[k]) + Math.abs(p.data[k + 1] - q.data[k + 1]) + Math.abs(p.data[k + 2] - q.data[k + 2]) > 60, u = x / p.width * W, v = y / p.height * H, shelf = u > 18 && u < 254 && v > 58 && v < 157; if (shelf) { area++; on += d; } else { rest++; off += d; } }
-    return { on: on / area, off: off / rest };
-  }, [A, B, view.w, view.h]);
-  await t.expect(change.on > .05, `the shelf that is told to change is the same in both pictures (${Math.round(change.on * 100)} percent of it differs)`);
-  await t.expect(change.off < .002, `the two pictures differ in ${(change.off * 100).toFixed(1)} percent of the part that is told to stay put`);
+  await t.expect(async () => /^Nothing flashes/.test(await t.words('#warn')), 'the reader asked for less motion, and the first screen does not say that nothing flashes');
+  await t.press('#start'); await t.pause(1500); const c = await watch(2500); await t.expect(!c.greys && c.faces === 'A', 'the reader asked for less motion, and the picture changes by itself');
+  await t.press('#acts .other'); const slow = await watch(2600); await t.expect(!slow.greys && slow.faces === 'AB', 'Show the other version does not show it');
+  for (const [i, x] of t.facts.changes.entries()) {
+    await t.pause(400); await t.press('#acts .show'); await t.pause(700); await t.rest();
+    const shot = async () => (await t.at('#pic').screenshot({ animations: 'disabled' })).toString('base64'), one = await shot(); await t.press('#acts .am-soft', { calm: 700 }); const two = await shot();
+    const d = await t.p.evaluate(async ([a, b]) => {
+      const px = async (x) => { const i = new Image(); i.src = 'data:image/png;base64,' + x; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, c.width, c.height); };
+      const p = await px(a), q = await px(b), ring = document.getElementById('ring'), [X, Y, W, H] = ring.getAttribute('viewBox').split(' ').map(Number), n = ring.querySelector('.red').getAttribute('d').match(/[\d.]+/g).map(Number), xs = n.filter((_, i) => !(i % 2)), ys = n.filter((_, i) => i % 2), pad = 26, box = [Math.min(...xs) - pad, Math.max(...xs) + pad, Math.min(...ys) - pad, Math.max(...ys) + pad];
+      let on = 0, off = 0, area = 0, rest = 0;
+      for (let y = 0; y < p.height; y++) for (let x = 0; x < p.width; x++) { const k = (y * p.width + x) * 4, d = Math.abs(p.data[k] - q.data[k]) + Math.abs(p.data[k + 1] - q.data[k + 1]) + Math.abs(p.data[k + 2] - q.data[k + 2]) > 60, u = X + x / p.width * W, v = Y + y / p.height * H; if (u > box[0] && u < box[1] && v > box[2] && v < box[3]) { area++; on += d; } else { rest++; off += d; } }
+      return { on: on / area, off: off / rest };
+    }, [one, two]);
+    await t.expect(d.on > .05, `${x.name}: what is told to change is the same in both pictures (${Math.round(d.on * 100)} percent of it differs)`);
+    await t.expect(d.off < .002, `${x.name}: the two pictures differ outside the red line as well (${Math.round(d.off * 1000) / 10} percent of the rest)`);
+    if (i < 2) { await t.pause(400); await t.press('#next'); await t.pause(1200); }
+  }
   t.did();
 });
 

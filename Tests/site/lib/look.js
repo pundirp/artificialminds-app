@@ -80,8 +80,9 @@
       faint *= +s.opacity;
       if (s.backgroundImage !== 'none' || (p !== e && s.mixBlendMode !== 'normal')) return null;      // a picture behind words cannot be judged from its colours
       // A page can carry its colour on a layer of its own that lies behind its words and over its own ground.
-      const l = getComputedStyle(p, '::before');
-      if (l.content !== 'none' && l.position === 'absolute' && +l.zIndex < 0 && s.isolation === 'isolate' && l.visibility === 'visible' && l.display !== 'none' && parseFloat(l.width) >= p.clientWidth - 1 && parseFloat(l.height) >= p.clientHeight - 1 && parseFloat(l.top) <= 0 && parseFloat(l.left) <= 0) {
+      // The face of the site's button is such a layer. What a style calls its width leaves out its outline.
+      const l = getComputedStyle(p, '::before'), more = (...n) => l.boxSizing === 'border-box' ? 0 : n.reduce((x, k) => x + (parseFloat(l[k]) || 0), 0);
+      if (l.content !== 'none' && l.position === 'absolute' && +l.zIndex < 0 && s.isolation === 'isolate' && l.visibility === 'visible' && l.display !== 'none' && parseFloat(l.width) + more('borderLeftWidth', 'borderRightWidth', 'paddingLeft', 'paddingRight') >= p.clientWidth - 1 && parseFloat(l.height) + more('borderTopWidth', 'borderBottomWidth', 'paddingTop', 'paddingBottom') >= p.clientHeight - 1 && parseFloat(l.top) <= 0 && parseFloat(l.left) <= 0) {
         if (l.backgroundImage !== 'none') return null;
         const v = rgba(l.backgroundColor), k = v[3] * +l.opacity;
         if (k > 0) { layers.push([v[0], v[1], v[2], k]); if (k === 1) break; }
