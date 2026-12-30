@@ -651,8 +651,8 @@ struct ArticleCard: View {
 /// name. In Contents and in the Menu, and always open. Three stand in a row and two under them, two in a row in the iPad's column, and
 /// fewer where the longest word of a name would break. At the accessibility sizes they are rows, as the chapters are.
 struct ExperimentCards: View {
-    static let gap: CGFloat = 10
-    private static let padding: CGFloat = 6, inner: CGFloat = 3
+    static let gap: CGFloat = 8
+    private static let padding: CGFloat = 6, inner: CGFloat = 2
 
     @Environment(\.dynamicTypeSize) private var size
     var rows: [SiteOutline.Row]
