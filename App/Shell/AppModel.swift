@@ -765,6 +765,7 @@ final class AppModel {
                 searchable.pages[i].sentences.removeAll { $0.heading < 0 }
             }
         }
+        for i in searchable.pages.indices where searchable.pages[i].kind == "experiment" { searchable.pages[i].sentences.removeAll() }
         search = SearchEngine(index: searchable)
     }
 

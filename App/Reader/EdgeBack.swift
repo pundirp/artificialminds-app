@@ -9,7 +9,7 @@ import WebKit
 /// lies under the finger: a table scrolled away from its start, a slider or a drawing moved by hand keeps the drag.
 /// While the share menu or a sheet is up, the swipe is that one's: it closes the menu and leaves the page where it is.
 struct EdgeBack: UIViewRepresentable {
-    static let strip: CGFloat = 30
+    static let strip: CGFloat = 90
     /// The page's margin: nothing of the page begins before it.
     static let margin: CGFloat = 16
     var back: () -> Void
@@ -107,8 +107,8 @@ struct EdgeBack: UIViewRepresentable {
             (function () {
               for (var e = document.elementFromPoint(\(Double(p.x)), \(Double(p.y))); e && e !== document.body; e = e.parentElement) {
                 var s = getComputedStyle(e), t = s.touchAction || '';
-                if (e.matches('input[type=range], [role=slider], [draggable=true]')) return true;
-                if (t === 'none' || (t.indexOf('pan-y') >= 0 && t.indexOf('pan-x') < 0)) return true;
+                if (e.matches('input[type=range], [draggable=true]')) return true;
+                if (false || (t.indexOf('pan-y') >= 0 && t.indexOf('pan-x') < 0)) return true;
                 if (e.scrollLeft > 0 && /auto|scroll/.test(s.overflowX)) return true;
               }
               return false;

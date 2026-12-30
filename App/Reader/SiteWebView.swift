@@ -409,7 +409,6 @@ struct SiteWebView: UIViewRepresentable {
     private static let experimentLayout = """
     body { padding-bottom: var(--am-bottom, 0px) !important; }
     body.running { padding-bottom: 0 !important; }
-    body.running .ways { padding-bottom: var(--am-bottom, 0px); }
     """
 
     // Changes only the size of the type, and keeps the live page, its answers and the input focus.
@@ -494,7 +493,7 @@ struct SiteWebView: UIViewRepresentable {
                 // The style at document start, so the page's own top line never shows, not even for a frame (B-31).
                 let style = "(function(){var s=document.createElement('style');s.textContent=\(Self.jsString(css + " .am-belongs { margin-bottom: .9em !important; }"));(document.head||document.documentElement).appendChild(s);})();"
                 controller.addUserScript(WKUserScript(source: style, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: Self.world))
-                let src = "(function(){" + fn + "\ntidyTop();" + size + "})();"
+                let src = "(function(){" + fn + "\ntidyTop();" + size + "document.addEventListener('visibilitychange', function(e) { e.stopImmediatePropagation(); }, true);})();"
                 controller.addUserScript(WKUserScript(source: src, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: Self.world))
             }
         }
@@ -527,7 +526,7 @@ struct SiteWebView: UIViewRepresentable {
             coordinator.paper = web.scrollView.observe(\.contentOffset) { [weak web] list, _ in
                 MainActor.assumeIsolated {
                     let y = list.contentOffset.y, foot = max(0, list.contentSize.height + list.contentInset.bottom - list.bounds.height)
-                    let colour = (y < -1 || y > foot + 1) && (list.isDragging || list.isDecelerating) ? Self.pastTheEnd : UIColor.white
+                    let colour = (y < -1 || y > foot + 1) ? Self.pastTheEnd : UIColor.white
                     if web?.backgroundColor != colour { web?.backgroundColor = colour }
                 }
             }
