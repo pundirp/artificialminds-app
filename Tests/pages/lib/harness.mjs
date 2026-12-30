@@ -59,7 +59,8 @@ export async function open(browser, s, target, size, factor, motion = 'reduce') 
     return route.fulfill({ status: 200, contentType: MIME[file.split('.').pop()] || 'application/octet-stream', body: fs.readFileSync(path.join(s.root, file)) });
   });
   const page = await context.newPage();
-  page.on('pageerror', (e) => notes.push('SCRIPT ' + String(e.message).slice(0, 160)));
+  // WebKit's note that it tells one more size with the next picture is no fault: no script stops, and the page is measured when it is at rest.
+  page.on('pageerror', (e) => { if (e.message !== 'ResizeObserver loop completed with undelivered notifications.') notes.push('SCRIPT ' + String(e.message).slice(0, 160)); });
   await page.addInitScript({ content: "window.__pageTestResizes = 0; window.addEventListener('resize', function () { window.__pageTestResizes++; });" });
   await page.addInitScript({ content: style(s.fonts) });
   if (experiment) await page.addInitScript({ content: style(s.layer.experiment.style) + atEnd(s.layer.experiment.end(factor)) });

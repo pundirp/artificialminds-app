@@ -17,7 +17,7 @@ export const SCREENS = {
   ],
   'c03-two-reports': [
     { name: 'a card', there: '#game', go: (p) => press(p, '#first button', 1, 700) },
-    { name: 'a card turned over', there: '.card.back', go: (p) => press(p, '#pair .am-soft', 1, 900) },
+    { name: 'a card with its author', there: '.card.back .band .name', go: (p) => press(p, '#pair .am-soft', 1, 900) },
     { name: 'the last screen', there: '#result', go: async (p) => { for (let i = 0; i < 7; i++) { await press(p, '#next'); await press(p, `#pair .am-soft:nth-of-type(${1 + i % 2})`, 1, 900); } await press(p, '#next'); } },
   ],
   'c05-grammar-trap': [
@@ -39,6 +39,6 @@ export const SCREENS = {
 // What each screen is asked besides its words and boxes: [what is wrong, points] for each fault.
 // While an experiment runs, its last row of buttons stands whole above the home indicator, reached by a scroll at most. null: none runs, or it has no row.
 export const ROW = (bottom) => {
-  const e = document.querySelector('main.frame .ways'), r = e && e.checkVisibility() && document.body.classList.contains('running') && [...e.querySelectorAll('.am-soft')].filter((b) => b.checkVisibility()).map((b) => b.getBoundingClientRect().bottom + scrollY);
+  const e = document.querySelector('main.frame .ways'), r = e && e.checkVisibility() && document.body.classList.contains('running') && [...e.querySelectorAll('.am-soft, .plain')].filter((b) => b.checkVisibility()).map((b) => b.getBoundingClientRect().bottom + scrollY);
   return r && r.length ? Math.max(...r) + bottom - document.documentElement.scrollHeight : null;
 };
