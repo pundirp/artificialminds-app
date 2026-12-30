@@ -119,13 +119,13 @@ final class ConnectionTests: FingerCase {
     /// The app's own button is Soft Press (SoftPress). A finger rests on it for two seconds and slides off. While it rests the painted face is lower, so
     /// that paper is where its upper line was, and it has the tint of a pressed one. Then all of it is as before, in the same place.
     private func givesUnderAFinger(_ button: XCUIElement, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
-        let f = atRest(button), upper = CGRect(x: f.minX + 14, y: f.minY - 0.5, width: f.width - 28, height: 3), inside = f.insetBy(dx: 6, dy: 8)
+        let f = atRest(button), upper = CGRect(x: f.minX + 14, y: f.minY - 0.5, width: f.width - 28, height: f.height / 14), inside = f.insetBy(dx: 6, dy: 8)
         func lined(_ shot: UIImage) -> Double { share(of: upper, in: shot) { max($0, $1, $2) < 150 } }
         func tinted(_ shot: UIImage) -> Double { share(of: inside, in: shot) { abs($0 - 253) < 3 && abs($1 - 245) < 3 && abs($2 - 243) < 3 } }
         let rest = settledLook(f), first = XCUIScreen.main.screenshot().image
         // The last letter stands where the words end. In place of words cut short there are dots, at the letters' foot alone.
         let words = inkRuns(f.insetBy(dx: 6, dy: 8), gap: 14), end = words.last?.to ?? f.maxX
-        XCTAssertTrue(words.count == 1 && share(of: CGRect(x: end - 8, y: f.midY - 3, width: 10, height: 5), in: first) { max($0, $1, $2) < 150 } > 0.08,
+        XCTAssertTrue(words.count == 1 && share(of: CGRect(x: end - 8, y: f.midY - 3, width: f.height / 4, height: f.height / 9), in: first) { max($0, $1, $2) < 150 } > 0.08,
                       "the words of \(what) stand whole on it, from \(words.first?.from ?? 0) to \(end)", file: file, line: line)
         XCTAssertEqual(f.height, 44, accuracy: 0.6, "\(what) is as high as before", file: file, line: line)
         XCTAssertTrue(lined(first) > 0.2 && tinted(first) == 0, "\(what) at rest is white in a line, \(lined(first)) and \(tinted(first))", file: file, line: line)
