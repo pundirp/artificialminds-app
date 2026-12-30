@@ -13,7 +13,7 @@ The first fault is the one to mend soon, because a web view that is set like the
 | 3 | The Grammar Trap and The Stitched Movie keep empty holes after the closed Duo was turned to its side and back | Safari on the closed Duo | [before and after](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-14/2-turned-duo.jpg), [like the app](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-14/3-turned-duo-app-view.jpg) | Can wait. Like the app, The Grammar Trap has no hole |
 | 4 | Safari's bar lies on the button that moves on, and on two of the red words. A scroll frees them. With Safari's text at 150 percent it lies on "Human" and "Machine" too, and my tap there hit Safari's reload button and lost the round | Safari on iPhone SE and the closed Duo, at 150 percent on iPhone 17 Pro Max too | [iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-14/4-bar-se.jpg), [150 percent](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-14/4-bar-150.jpg) | Can wait. The app has no such bar |
 | 5 | A swipe from the left edge in the middle leaves the experiment for the essay, and the answers are gone. Mirror Search alone goes back one step | Safari on the same three | [before and after the swipe](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-14/5-swipe-out.jpg) | Can wait. The app has this swipe switched off in its pages |
-| 6 | A print that starts in the first four seconds after a page has opened gives an empty sheet | This Mac's web engine, 11 of 11 tries. In Safari itself I am still checking it | [empty, right, and a last screen](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-14/6-print.jpg) | Can wait. It concerns the website |
+| 6 | A print that starts in the first four seconds after a page has opened gives an empty sheet | This Mac's web engine, 11 of 11 tries. Not confirmed in Safari itself: one print there, about six seconds after opening, was right | [empty, right, and a last screen](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-14/6-print.jpg) | Can wait. It concerns the website |
 | 7 | The Stitched Movie, part 2: a strip that is held opens Safari's menu for pictures | Safari on the same three | [picture](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-14/5-strip-menu.jpg) | Can wait. Like the app, no menu opens |
 
 **The way back from the zoom.** A second double tap zoomed in further. My light pinches changed nothing, and a strong one opened Safari's list of tabs. A hand may do better than my tool here.
@@ -37,7 +37,7 @@ Devices: iPhone SE, iPhone 17 Pro Max, iPhone Duo (closed and open) and iPad min
 | First screen to last | Each experiment at least twice on every device | All finished. It is clear on every screen what to do |
 | Turning in the middle and on the last screen | 14 turns to the side on each device, most of them with the turn back | Nothing is lost. Fault 3 |
 | Lines on a turned device | 6 to 10 drags on each device, turned left and right | Both lines move |
-| Back: the page's own, Safari's, "Leave the experiment" | Every step of Mirror Search, once or twice in the others | All lead to the right place. Fault 5 |
+| Back: the page's own, Safari's, "Leave the experiment" | Four times in Mirror Search, once or twice in each of the others | All lead to the right place. Fault 5 |
 | Drags of the lines from the left edge | 12 on the closed Duo, 10 each on iPhone 17 Pro Max and iPad mini, 6 on iPhone SE, all with a page behind to go back to | None started the swipe |
 | Another app, locked screen, another tab, reload | Each experiment once on each device, the other app for a minute once | All stays. The Stitched Movie stops itself and shows "Paused". A reload starts anew, as the page means it to |
 | Double taps, two buttons at once, a tap while something moves, drags out of the frame, scrolls that begin on a button | 34 such moves on each device | Nothing is counted twice or skipped. Fault 1 |
@@ -56,7 +56,7 @@ Devices: iPhone SE, iPhone 17 Pro Max, iPhone Duo (closed and open) and iPad min
 | The Stitched Movie, pictures | Found at once, found after one and two hints, shown | All right. The pictures are sharp |
 | The blinks | Filmed on two iPhones | 0.53 seconds apart, so never more than two a second. They are even |
 | The clock | Three seconds of pause, on each device | It stops. A finger that only rests on the picture does not stop it |
-| The warning | All devices | It stands whole on the first screen, right under Start |
+| The warning | All devices | At the usual text size it stands whole on the first screen, right under Start |
 | Where the Light Begins | Both lines to all 11 places on each device, same place, crossing, fast throws, busy processor | Right each time. The line that flies off the screen never came back |
 
 **Job 3**
@@ -65,7 +65,7 @@ Devices: iPhone SE, iPhone 17 Pro Max, iPhone Duo (closed and open) and iPad min
 |---|---|---|
 | The essay's cards and back | Each card once or twice on each device | They open the right page. Safari's back lands where one left |
 | Appendix, "Change", Share, Menu, Next experiment | Once on each device | All work. I sent and shared nothing |
-| Print | First and last screen of each page | The sheets are clean. Fault 6 |
+| Print | In this Mac's web engine: the last screen of each page once, the first screen of three pages twice and of the other two once. In Safari's own preview: the first screen of Mirror Search | The last screens came out clean. The first screens were empty at the first try and right at the second, fault 6. I did not print the first screens of Human or Machine? and The Stitched Movie a second time. Safari's preview was right |
 
 **Safari on the Mac.** Safari on this Mac does not let itself be steered, and I left its setting alone. So I walked the five pages in Safari 27 on a rented Mac from GitHub, in two window sizes, and in this Mac's own web engine. All five can be finished in both.
 
@@ -74,5 +74,6 @@ Devices: iPhone SE, iPhone 17 Pro Max, iPhone Duo (closed and open) and iPad min
 - VoiceOver itself. A simulator shows what it would find, and it does not speak.
 - Two fingers on the two lines at once. The simulator mixes them up.
 - A real finger, a real iPhone and a real printer.
+- Safari's print preview for the other four pages. The rented Mac did not come free in time.
 - The 13-inch iPad. I took the iPad mini.
 - WhatsApp, Mail and the other ways to share, beyond opening the list.
