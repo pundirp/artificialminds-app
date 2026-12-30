@@ -116,8 +116,8 @@ const PLAY = {
           await t.reach('#pic'); await t.tapAt(...await at(t, c.x, c.y));
         }
       } else if (t.touch && !keys) {
-        // The button goes with the first of two quick taps. The page takes the second one away, or Safari zooms. Its clock stands still between them, because a busy machine makes two quick taps slow.
-        await t.reach('#acts .show'); const p = await middle(t, '#acts .show'); await t.p.evaluate(() => { const now = Date.now(), real = Date.now; Date.now = () => now; window.siteTestClock = () => { Date.now = real; }; window.siteTestTaps = []; addEventListener('touchend', (e) => window.siteTestTaps.push(e.defaultPrevented)); });
+        // The button goes with the first of two quick taps. The page takes the second one away, or Safari zooms. Time stands still for them, the page's and the finger's, because a busy machine makes two quick taps slow.
+        await t.reach('#acts .show'); const p = await middle(t, '#acts .show'); await t.p.evaluate(() => { const now = Date.now(), real = Date.now, mark = performance.now(); Date.now = () => now; Object.defineProperty(TouchEvent.prototype, 'timeStamp', { configurable: true, get: () => mark }); window.siteTestClock = () => { Date.now = real; delete TouchEvent.prototype.timeStamp; }; window.siteTestTaps = []; addEventListener('touchend', (e) => window.siteTestTaps.push(e.defaultPrevented)); });
         await t.p.touchscreen.tap(p.x, p.y); await t.pause(60); await t.p.touchscreen.tap(p.x, p.y); await t.p.evaluate(() => window.siteTestClock()); await t.expect(() => t.p.evaluate(() => window.siteTestTaps.join() === 'false,true'), 'the second of two quick taps on Show me is not taken away, and Safari zooms the page');
       } else await push(t, '#acts .show', keys);
       await says(t, '#ask', `${i < 2 ? 'You found it.' : 'Here it is.'} ${c.says}`, `picture ${i + 1}`); await t.expect(() => inView(t, '#next'), `picture ${i + 1} is solved, and the way on stands under the edge of the window`); await t.pause(400); await push(t, '#next', keys);
