@@ -130,7 +130,7 @@ final class DuetSafari: XCTestCase {
     private func scrollDrag(_ dy: CGFloat, _ x: Double = 0.97) {   // a slow finger at the right edge of the page, with a rest at its end, so nothing coasts
         let c = clearPart(), most = c.height * 0.7, d = max(-most, min(most, dy)), w = window
         let from = CGPoint(x: w.minX + w.width * x, y: d < 0 ? c.maxY - 20 : c.minY + 20)
-        point(from).press(forDuration: 0.02, thenDragTo: point(CGPoint(x: from.x, y: from.y + d)), withVelocity: XCUIGestureVelocity(rawValue: 700), thenHoldForDuration: 0.25); nap(0.35)
+        point(from).press(forDuration: 0.02, thenDragTo: point(CGPoint(x: from.x, y: from.y + d)), withVelocity: XCUIGestureVelocity(rawValue: 700), thenHoldForDuration: 0.25); nap(1.0)
     }
     /// Where the thing is, brought into the clear part of the window by a scroll when a reader would have to scroll.
     private func bring(_ s: [String: Any], _ i: Item) -> (Item, String) {
@@ -229,7 +229,7 @@ final class DuetSafari: XCTestCase {
             return "read, clear part \(box(clearPart()))"
         case "tap", "hold", "twice", "quick":
             guard let i0 = find(s) else { return "NOT FOUND \(spec(s))" }
-            let (i, note) = bring(s, i0), c = CGPoint(x: i.frame.midX + num(s, "ox", 0), y: i.frame.midY + num(s, "oy", 0))
+            let (i, note) = verb == "quick" ? (i0, " in clear part \(box(clearPart()))") : bring(s, i0), c = CGPoint(x: i.frame.midX + num(s, "ox", 0), y: i.frame.midY + num(s, "oy", 0))
             if verb == "hold" { point(c).press(forDuration: num(s, "seconds", 1.2)) }
             else if verb == "twice" { let g = num(s, "gapp", 0.12); let r = fingers([[[0, c.x, c.y], [0.05, c.x, c.y]], [[0.05 + g, c.x, c.y], [0.1 + g, c.x, c.y]]]); nap(0.3 + g); return "two quick taps (\(r)) on \(line(i))\(note)" }
             else { point(c).tap() }
@@ -249,6 +249,9 @@ final class DuetSafari: XCTestCase {
             let (i, note) = bring(s, i0), a = CGPoint(x: i.frame.midX + num(s, "ox", 0), y: i.frame.midY + num(s, "oy", 0)), b = CGPoint(x: a.x + num(s, "dx", 0), y: a.y + num(s, "dy", 0))
             let r = fingers([path(a, b, start: 0, rest: num(s, "rest", 0.02), secs: num(s, "secs", 0.3), hold: num(s, "hold", 0))]); nap(num(s, "secs", 0.3) + num(s, "hold", 0) + 0.3)
             return "from \(line(i)) by \(Int(b.x - a.x)),\(Int(b.y - a.y)): \(r)\(note)"
+        case "pair":    // two fingers at once: [x1, y1, x2, y2] of the window each
+            func q(_ k: String) -> [[Double]] { let v = (s[k] as? [NSNumber] ?? []).map(\.doubleValue); return path(part(v[0], v[1]), part(v[2], v[3]), start: k == "a" ? 0 : 0.05, secs: 0.8) }
+            let a = q("a"), b = q("b"), r = fingers([a, b]); nap(1.4); return "left \(a.first!.dropFirst()) to \(a.last!.dropFirst()), right \(b.first!.dropFirst()) to \(b.last!.dropFirst()): \(r)"
         case "pinch":
             webview().pinch(withScale: CGFloat(num(s, "scale", 1.6)), velocity: num(s, "scale", 1.6) > 1 ? 1.5 : -1.5); return "pinched"
         case "edge":    // the swipe from the edge of the screen

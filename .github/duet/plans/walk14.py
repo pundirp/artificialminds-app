@@ -158,6 +158,29 @@ def clumsy():
     a+=[REOPEN(5,"c5"),V("drag","c5-scroll-list",x1=.5,y1=.55,x2=.5,y2=.35,secs=.3,settle=1,shot=True),LS,V("drag","c5-scroll-up",x1=.5,y1=.4,x2=.5,y2=.6,secs=.3,settle=1),LQ("b","black",5),LQ("r","red",5,shot=True),V("twice","c5-mean2",label=MEAN,settle=1.6,shot=True),DOWN("c5-low"),V("twice","c5-again2",label="Take the experiment again",settle=1.6,shot=True),LS]
     return a
 P["moves"]=[{"all":turns()},{"all":backs()},{"all":clumsy()},{"all":away()}]
+
+# ---- again, with care: what looked wrong in the first runs ----
+def fingers2():   # is it the page or the simulator that changes two fingers for each other?
+    F=lambda n,a,b: V("pair",n,a=a,b=b,settle=.5,shot=True)
+    a=[]
+    for i,(u,v) in enumerate([([.1,.45,.1,.6],[.9,.45,.9,.3]),([.1,.45,.1,.3],[.9,.45,.9,.6]),([.1,.45,.1,.45],[.9,.45,.9,.6])]): a+=[V("open","f%d-page"%i,path="duet-diag.html",has="Pointer check",settle=.8),F("f%d"%i,u,v),V("read","f%d-r"%i,texts=["POINTER","TOUCH"])]
+    return a
+def keyb2():
+    a=[]
+    up=lambda n: mirror(n,line="x",each=False,look=False)[:-2]
+    a+=[V("film","film-keys")]+up("m1")+[S("m1-up")]+[V("type","m1-t%d"%i,text=t,settle=.8,shot=True,list=i==0) for i,t in enumerate(["I"," found"," a voice that says it is me and then nothing"," more"])]+[V("quick","m1-both",label="See both lines",settle=1.5,shot=True),EXP("m1-there","What you found",wait=1),V("quick","m1-both2",label="See both lines",wait=1,settle=1.5,shot=True),EXP("m1-there2","What you found",wait=1),V("cut","c")]
+    a+=up("m2")+[V("type","m2-t",text="Short",settle=.8,shot=True),V("bar","m2-done",any=["Done"],settle=1.2,shot=True),V("quick","m2-both",label="See both lines",settle=1.5,shot=True),EXP("m2-there","What you found",wait=1)]
+    a+=up("m3")+[V("type","m3-t",text=LONG,settle=.8,shot=True),V("bar","m3-done",any=["Done"],settle=1.2,shot=True),V("quick","m3-both",label="See both lines",settle=1.5,shot=True),EXP("m3-there","What you found",wait=1),DOWN("m3-low",speed=600)]
+    a+=up("m4")+[V("type","m4-t",text="Short",settle=.8),DOWN("m4-scroll",y1=.35,y2=.15,speed=500),V("quick","m4-both",label="See both lines",settle=1.5,shot=True),EXP("m4-there","What you found",wait=1),V("quick","m4-keep",label="Keep it to myself",wait=1,settle=1.5,shot=True)]
+    return a
+def dead():   # the first tap after a scroll that makes Safari's bar small
+    a=[]
+    for k,t in enumerate((.1,1.5)):
+        a+=cards("d%d"%k,"hhhhhhhh",each=False)+[DOWN("d%d-down1"%k,speed=700,settle=t),DOWN("d%d-down2"%k,speed=700,settle=t),V("quick","d%d-tap"%k,label="Take the experiment again",settle=1.2,shot=True),V("read","d%d-r"%k,texts=["You got","Start"])]
+    return a
+P["again"]=[{"all":fingers2()+keyb2()},{"all":dead()}]
+P["moves1"]=[P["again"][0],{"all":turns()},{"all":clumsy()}]
+P["moves2"]=[{"all":backs()},{"all":away()},P["again"][1]]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

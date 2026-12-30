@@ -66,7 +66,7 @@ jobs:
           SITE="$(grep '^site:' .github/duet/run.txt | cut -d' ' -f2)"
           git init -q .duet/site > /dev/null 2>&1
           ( cd .duet/site && git fetch -q --depth 1 https://github.com/pundirp/artificialminds.git "$SITE" && git checkout -q --detach FETCH_HEAD ) > .duet/site.log 2>&1 || { echo "DUET site copy failed"; exit 1; }
-          echo "DUET site copy at $(git -C .duet/site rev-parse --short HEAD)"
+          cp Duet14/diag.html .duet/site/duet-diag.html; echo "DUET site copy at $(git -C .duet/site rev-parse --short HEAD)"
           SITE2="$(grep '^site2:' .github/duet/run.txt | cut -d' ' -f2 || true)"
           if [ -n "$SITE2" ]; then
             git init -q .duet/site2 > /dev/null 2>&1

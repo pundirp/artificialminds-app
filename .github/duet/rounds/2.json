@@ -2,7 +2,7 @@
 "all": [
 {
 "do": "open",
-"name": "k1-first",
+"name": "t1-first",
 "path": "can-artificial-minds-feel/c01-mirror-search.html",
 "has": "The Mirror Search",
 "settle": 1.5,
@@ -10,453 +10,652 @@
 "list": true
 },
 {
+"do": "mark",
+"name": "m",
+"as": "t1a"
+},
+{
+"do": "rotate",
+"name": "t1a-side",
+"to": "left",
+"settle": 1.8,
+"shot": true,
+"list": true
+},
+{
+"do": "rotate",
+"name": "t1a-up",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "moved",
+"name": "t1a-moved",
+"as": "t1a"
+},
+{
 "do": "tap",
-"name": "k1-start",
+"name": "s",
 "label": "Start",
-"settle": 0.7,
-"shot": false,
-"list": false
+"settle": 1.0
 },
 {
 "do": "tap",
-"name": "k1-s1",
+"name": "s1",
 "label": "Found it",
-"settle": 1.0,
-"shot": false,
-"list": false
+"settle": 0.9
 },
 {
 "do": "tap",
-"name": "k1-s2",
+"name": "s2",
 "label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false
+"settle": 0.9
 },
 {
 "do": "tap",
-"name": "k1-s3",
+"name": "s3",
 "label": "I’m not sure",
-"settle": 1.0,
-"shot": false,
-"list": false
+"settle": 0.9
+},
+{
+"do": "mark",
+"name": "m",
+"as": "t1b"
+},
+{
+"do": "rotate",
+"name": "t1b-side",
+"to": "left",
+"settle": 1.8,
+"shot": true,
+"list": true
+},
+{
+"do": "rotate",
+"name": "t1b-up",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "moved",
+"name": "t1b-moved",
+"as": "t1b"
 },
 {
 "do": "tap",
-"name": "k1-s4",
+"name": "s4",
 "label": "Behind my eyes",
-"settle": 1.0,
-"shot": false,
-"list": false
+"settle": 0.9
 },
 {
 "do": "tap",
-"name": "k1-s5",
+"name": "s5",
 "label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false
+"settle": 0.9
 },
 {
 "do": "tap",
-"name": "k1-s6",
+"name": "s6",
 "label": "A thought",
-"settle": 1.0,
-"shot": false,
-"list": false
+"settle": 1
 },
 {
 "do": "tap",
-"name": "k1-field",
+"name": "t1-field",
 "type": "field",
-"settle": 1.3,
+"settle": 1.2
+},
+{
+"do": "type",
+"name": "t1-type",
+"text": "Half a line",
+"settle": 0.5
+},
+{
+"do": "mark",
+"name": "m",
+"as": "t1c"
+},
+{
+"do": "rotate",
+"name": "t1c-side",
+"to": "left",
+"settle": 1.8,
 "shot": true,
 "list": true
 },
 {
-"do": "keyboard",
-"name": "k1-kb"
+"do": "rotate",
+"name": "t1c-up",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "moved",
+"name": "t1c-moved",
+"as": "t1c"
 },
 {
 "do": "type",
-"name": "k1-long",
-"text": "When I look for the one who is looking I only ever find another look, and then a small warm feeling somewhere behind my eyes that says hello.",
-"settle": 0.7,
+"name": "t1-type2",
+"text": " and the rest",
+"settle": 0.4
+},
+{
+"do": "tap",
+"name": "t1-both",
+"label": "See both lines",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "mark",
+"name": "m",
+"as": "t1d"
+},
+{
+"do": "rotate",
+"name": "t1d-side",
+"to": "left",
+"settle": 1.8,
 "shot": true,
 "list": true
 },
 {
-"do": "keyboard",
-"name": "k1-kb"
+"do": "rotate",
+"name": "t1d-up",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
 },
 {
-"do": "type",
-"name": "k1-more",
-"text": " and more than the box takes",
-"settle": 0.5,
+"do": "moved",
+"name": "t1d-moved",
+"as": "t1d"
+},
+{
+"do": "open",
+"name": "t2",
+"path": "can-artificial-minds-feel/c03-two-reports.html",
+"has": "Human or Machine?",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0
+},
+{
+"do": "card",
+"name": "g1",
+"want": "right",
+"settle": 1.4
+},
+{
+"do": "mark",
+"name": "m",
+"as": "t2a"
+},
+{
+"do": "rotate",
+"name": "t2a-side",
+"to": "left",
+"settle": 1.8,
+"shot": true,
+"list": true
+},
+{
+"do": "rotate",
+"name": "t2a-up",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "moved",
+"name": "t2a-moved",
+"as": "t2a"
+},
+{
+"do": "tap",
+"name": "n1",
+"label": "Next",
+"settle": 1.2
+},
+{
+"do": "mark",
+"name": "m",
+"as": "t2b"
+},
+{
+"do": "rotate",
+"name": "t2b-side",
+"to": "left",
+"settle": 1.8,
+"shot": true,
+"list": true
+},
+{
+"do": "rotate",
+"name": "t2b-up",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "moved",
+"name": "t2b-moved",
+"as": "t2b"
+},
+{
+"do": "open",
+"name": "t3",
+"path": "can-artificial-minds-feel/c05-grammar-trap.html",
+"has": "The Grammar Trap",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "w1",
+"label": "Lift out “It”",
+"settle": 1
+},
+{
+"do": "tap",
+"name": "w2",
+"label": "Lift out “The lightning”",
+"settle": 1
+},
+{
+"do": "mark",
+"name": "m",
+"as": "t3a"
+},
+{
+"do": "rotate",
+"name": "t3a-side",
+"to": "left",
+"settle": 1.8,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "w3",
+"label": "Lift out “I”",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "t3-up",
+"to": "portrait",
+"settle": 1.8,
 "shot": true
 },
 {
 "do": "tap",
-"name": "k1-both",
-"label": "See both lines",
-"settle": 1.4,
-"shot": true,
-"list": true
+"name": "w4",
+"label": "Lift out “I”",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "t3-mean",
+"label": "What does this mean?",
+"settle": 1
 },
 {
 "do": "drag",
-"name": "k1-end",
+"name": "t3-low",
 "x1": 0.5,
 "y1": 0.75,
 "x2": 0.5,
 "y2": 0.25,
 "plain": true,
-"speed": 600,
+"speed": 1200,
 "shot": true,
 "settle": 0.9
 },
 {
+"do": "mark",
+"name": "m",
+"as": "t3b"
+},
+{
+"do": "rotate",
+"name": "t3b-side",
+"to": "left",
+"settle": 1.8,
+"shot": true,
+"list": true
+},
+{
+"do": "rotate",
+"name": "t3b-up",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "moved",
+"name": "t3b-moved",
+"as": "t3b"
+},
+{
 "do": "open",
-"name": "k2-first",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
+"name": "t4-first",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
 "settle": 1.5,
 "shot": true,
 "list": true
 },
 {
+"do": "mark",
+"name": "m",
+"as": "t4z"
+},
+{
+"do": "rotate",
+"name": "t4z-side",
+"to": "left",
+"settle": 1.8,
+"shot": true,
+"list": true
+},
+{
+"do": "rotate",
+"name": "t4z-up",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "moved",
+"name": "t4z-moved",
+"as": "t4z"
+},
+{
 "do": "tap",
-"name": "k2-start",
+"name": "s",
 "label": "Start",
-"settle": 0.7,
-"shot": false,
-"list": false
+"settle": 2.2
 },
 {
 "do": "tap",
-"name": "k2-s1",
-"label": "Found it",
-"settle": 1.0,
-"shot": false,
-"list": false
+"name": "h",
+"label": "Give me a hint",
+"settle": 1.4
 },
 {
-"do": "tap",
-"name": "k2-s2",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false
+"do": "mark",
+"name": "m",
+"as": "t4a"
 },
 {
-"do": "tap",
-"name": "k2-s3",
-"label": "I’m not sure",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "k2-s4",
-"label": "Behind my eyes",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "k2-s5",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "k2-s6",
-"label": "A thought",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "k2-field",
-"type": "field",
-"settle": 1.3,
+"do": "rotate",
+"name": "t4a-side",
+"to": "left",
+"settle": 1.8,
 "shot": true,
 "list": true
 },
 {
-"do": "keyboard",
-"name": "k2-kb"
-},
-{
-"do": "type",
-"name": "k2-type",
-"text": "I found 🙂 and 👩‍👩‍👧, twice 🙂🙂",
-"settle": 0.6,
+"do": "change",
+"name": "t4-found",
+"pic": "eggs",
+"settle": 1.6,
 "shot": true,
 "list": true
+},
+{
+"do": "rotate",
+"name": "t4-up",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
 },
 {
 "do": "tap",
-"name": "k2-both",
-"label": "See both lines",
-"settle": 1.3,
+"name": "n1",
+"label": "Next picture",
+"settle": 1.6
+},
+{
+"do": "tap",
+"name": "s2",
+"label": "Show me",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "n2",
+"label": "Next picture",
+"settle": 1.6
+},
+{
+"do": "tap",
+"name": "s3",
+"label": "Show me",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "n3",
+"label": "Next: Close the gaps",
+"settle": 1
+},
+{
+"do": "tap",
+"name": "t4-one",
+"has": "Two days",
+"type": "button",
+"settle": 0.8
+},
+{
+"do": "mark",
+"name": "m",
+"as": "t4b"
+},
+{
+"do": "rotate",
+"name": "t4b-side",
+"to": "left",
+"settle": 1.8,
 "shot": true,
 "list": true
+},
+{
+"do": "rotate",
+"name": "t4b-up",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "moved",
+"name": "t4b-moved",
+"as": "t4b"
+},
+{
+"do": "tap",
+"name": "t4-all",
+"label": "Close all the gaps",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "t4-mean",
+"label": "What does this mean?",
+"settle": 1,
+"shot": true
+},
+{
+"do": "mark",
+"name": "m",
+"as": "t4c"
+},
+{
+"do": "rotate",
+"name": "t4c-side",
+"to": "left",
+"settle": 1.8,
+"shot": true,
+"list": true
+},
+{
+"do": "rotate",
+"name": "t4c-up",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "moved",
+"name": "t4c-moved",
+"as": "t4c"
+},
+{
+"do": "open",
+"name": "t5",
+"path": "can-artificial-minds-feel/c08-where-light-begins.html",
+"has": "Where the Light Begins",
+"settle": 1.2
+},
+{
+"do": "line",
+"name": "b",
+"which": "black",
+"to": 4,
+"settle": 0,
+"after": 0.45
+},
+{
+"do": "line",
+"name": "r",
+"which": "red",
+"to": 7,
+"settle": 0,
+"after": 0.45
+},
+{
+"do": "lines",
+"name": "lines",
+"settle": 0
+},
+{
+"do": "mark",
+"name": "m",
+"as": "t5a"
+},
+{
+"do": "rotate",
+"name": "t5a-side",
+"to": "left",
+"settle": 1.8,
+"shot": true,
+"list": true
+},
+{
+"do": "lines",
+"name": "lines",
+"settle": 0
+},
+{
+"do": "line",
+"name": "b2",
+"which": "black",
+"to": 6,
+"settle": 0,
+"after": 0.45,
+"shot": true
+},
+{
+"do": "line",
+"name": "r2",
+"which": "red",
+"to": 2,
+"settle": 0,
+"after": 0.45,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "t5-up",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "lines",
+"name": "lines",
+"settle": 0
+},
+{
+"do": "turnheld",
+"name": "t5-held",
+"settle": 1,
+"shot": true
+},
+{
+"do": "lines",
+"name": "lines",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "t5-up2",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "tap",
+"name": "t5-mean",
+"label": "What does this mean?",
+"settle": 1.4
 },
 {
 "do": "drag",
-"name": "k2-end",
+"name": "t5-low",
 "x1": 0.5,
 "y1": 0.75,
 "x2": 0.5,
 "y2": 0.25,
 "plain": true,
-"speed": 600,
+"speed": 1200,
 "shot": true,
 "settle": 0.9
 },
 {
-"do": "open",
-"name": "k3-first",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.5,
+"do": "mark",
+"name": "m",
+"as": "t5b"
+},
+{
+"do": "rotate",
+"name": "t5b-side",
+"to": "left",
+"settle": 1.8,
 "shot": true,
 "list": true
 },
 {
-"do": "tap",
-"name": "k3-start",
-"label": "Start",
-"settle": 0.7,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "k3-s1",
-"label": "Found it",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "k3-s2",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "k3-s3",
-"label": "I’m not sure",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "k3-s4",
-"label": "Behind my eyes",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "k3-s5",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "k3-s6",
-"label": "A thought",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "k3-keep",
-"label": "Keep it to myself",
-"settle": 1.2,
-"shot": true,
-"list": true
-},
-{
-"do": "open",
-"name": "k4-first",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.5,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "k4-start",
-"label": "Start",
-"settle": 0.7,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "k4-s1",
-"label": "Found it",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "k4-s2",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "k4-s3",
-"label": "I’m not sure",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "k4-s4",
-"label": "Behind my eyes",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "k4-s5",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "k4-s6",
-"label": "A thought",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "k4-field",
-"type": "field",
-"settle": 1.3,
-"shot": true,
-"list": true
-},
-{
-"do": "type",
-"name": "k4-return",
-"text": "Return works\n",
-"settle": 1.4,
+"do": "rotate",
+"name": "t5b-up",
+"to": "portrait",
+"settle": 1.8,
 "shot": true
 },
 {
-"do": "open",
-"name": "k5-first",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.5,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "k5-start",
-"label": "Start",
-"settle": 0.7,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "k5-s1",
-"label": "Found it",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "k5-s2",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "k5-s3",
-"label": "I’m not sure",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "k5-s4",
-"label": "Behind my eyes",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "k5-s5",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "k5-s6",
-"label": "A thought",
-"settle": 1.0,
-"shot": false,
-"list": false
-},
-{
-"do": "tap",
-"name": "k5-empty",
-"label": "See both lines",
-"settle": 1.0,
-"shot": true,
-"list": true
-},
-{
-"do": "bar",
-"name": "k5-done",
-"any": [
-"Done",
-"done",
-"checkmark"
-],
-"settle": 1.2,
-"shot": true
+"do": "moved",
+"name": "t5b-moved",
+"as": "t5b"
 }
 ]
 }

@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pointer check</title>
+<style>body{margin:0;font:15px sans-serif}#s{height:400px;background:#eee;touch-action:none;position:relative}#s div{position:absolute;width:60px;height:60px;top:150px;background:#ccc}#l{left:10px}#r{right:10px}</style>
+<h1>Pointer check</h1><div id="s"><div id="l">L</div><div id="r">R</div></div><p id="o">nothing yet</p><p id="t">no touch</p>
+<script>
+var o=document.getElementById('o'),t=document.getElementById('t'),s=document.getElementById('s'),d={},n=0,T={};
+s.addEventListener('pointerdown',function(e){e.preventDefault();s.setPointerCapture(e.pointerId);d[e.pointerId]={from:e.target.id+' '+Math.round(e.clientX)+','+Math.round(e.clientY)};w()});
+s.addEventListener('pointermove',function(e){var q=d[e.pointerId];if(q){q.to=Math.round(e.clientX)+','+Math.round(e.clientY);w()}});
+s.addEventListener('pointerup',function(e){var q=d[e.pointerId];if(q){q.up=Math.round(e.clientX)+','+Math.round(e.clientY);w()}});
+s.addEventListener('touchstart',tt);s.addEventListener('touchmove',function(e){e.preventDefault();tt(e)},{passive:false});
+function tt(e){[].forEach.call(e.touches,function(q){T[q.identifier]=T[q.identifier]||{from:Math.round(q.clientX)+','+Math.round(q.clientY)};T[q.identifier].to=Math.round(q.clientX)+','+Math.round(q.clientY)});t.textContent='TOUCH '+JSON.stringify(T)}
+function w(){o.textContent='POINTER '+JSON.stringify(d)}
+</script>
