@@ -10,7 +10,7 @@ permissions:
 jobs:
   walk:
     name: Walk
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 45
     steps:
       - name: Get this commit and the site's public copy
