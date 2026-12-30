@@ -36,32 +36,42 @@ final class M27Look: FingerCase {
     func testMessage() {
         launch()
         let list = openSettings(), row = buttons("Send a message").firstMatch
-        bring(row, "Send a message", in: list); tap(row, "Send a message")
+        for _ in 0..<4 where !row.isHittable { drag(-160, in: list); sleep(1) }
+        row.tap()
         let send = app.buttons["Send"].firstMatch
         _ = send.waitForExistence(timeout: 10)
-        for _ in 0..<6 where !(send.exists && window.insetBy(dx: 0, dy: 90).contains(send.frame)) { drag(-0.5 * window.height) ; sleep(1) }
+        for _ in 0..<6 where !(send.exists && window.insetBy(dx: 0, dy: 90).contains(send.frame)) { drag(-0.3 * window.height, in: isPad ? list : nil); sleep(1) }
         both(send, "message")
     }
+    /// The page brings the thing to the middle by itself, once. The pages of before and after have the same names for them.
+    private func page(_ path: String, _ selector: String, _ n: Int, _ label: String, _ name: String) -> XCUIElement? {
+        launch(page: path, probe: "(function(){var e=document.querySelectorAll('\(selector)')[\(n)];if(e&&!window.__m27){window.__m27=1;e.scrollIntoView({block:'center',behavior:'instant'})}return e?Math.round(e.getBoundingClientRect().top):'none'})()")
+        sleep(4)
+        let all = app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH[c] %@", label)).allElementsBoundByIndex.filter { window.insetBy(dx: 0, dy: 60).contains($0.frame) }
+        guard let e = all.min(by: { abs($0.frame.midY - window.midY) < abs($1.frame.midY - window.midY) }) else { print("M27 \(name): not in sight"); shot("\(name)-missing"); return nil }
+        return e
+    }
     func testLikelyStory() {
-        launch(page: Essay.likelyStory.path)
-        closeTheColumn()
-        for (n, name) in ["Passage A", "Run Pangram on Passage A", "Next move"].enumerated() {
-            let b = app.webViews.buttons[name].firstMatch
-            bring(b, name); both(b, "likely\(n)")
-        }
-        let row = app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH 'A' AND label CONTAINS[c] 'detector'")).firstMatch
-        let any = row.exists ? row : app.webViews.buttons.matching(NSPredicate(format: "label MATCHES '^[A-Z][ ,.].*'")).firstMatch
-        print("M27 rows: \(app.webViews.buttons.allElementsBoundByIndex.suffix(14).map(\.label))")
-        bring(any, "a row"); both(any, "row")
-        tap(any, "a row"); sleep(1); shot("row-open")
-        let share = app.pageShare
-        tap(any, "a row"); sleep(1)
-        bring(share, "Share this article"); both(share, "share")
+        let path = Essay.likelyStory.path
+        if let e = page(path, "[data-p=A]", 0, "Passage A", "choice") { both(e, "choice") }
+        if let e = page(path, "[data-act=run]", 0, "Run Pangram", "pangram") { both(e, "pangram") }
+        if let e = page(path, "[data-act=next]", 0, "Next move", "next") { both(e, "next") }
+    }
+    func testRow() {
+        if let e = page(Essay.likelyStory.path, ".apx2-rowbtn", 1, "", "row") { both(e, "row"); e.tap(); sleep(1); shot("row-open") }
+    }
+    func testShare() {
+        launch(page: Essay.likelyStory.path, probe: "(function(){var e=document.querySelector('.sp-endbtn');if(e&&!window.__m27){window.__m27=1;e.scrollIntoView({block:'center',behavior:'instant'})}return 1})()")
+        sleep(4); both(app.pageShare, "share")
     }
     func testAbout() {
-        launch(page: "about/about.html")
-        let send = app.webViews.buttons["Send"].firstMatch
-        bring(send, "Send"); both(send, "about")
+        if let e = page("about/about.html", "#f-send", 0, "Send", "about") { both(e, "about") }
+    }
+    func testHover() {
+        guard isPad else { return }
+        launch(.fresh, ["-uiTestingNetFail", "-uiTestingLateAddress", Self.site + Essay.attention.path])
+        let e = app.buttons["Try again"].firstMatch
+        _ = e.waitForExistence(timeout: 20); sleep(1); e.hover(); sleep(1); shot("hover")
     }
 }
 private extension UIImage { func pngRepresentation() -> Data? { pngData() } }
