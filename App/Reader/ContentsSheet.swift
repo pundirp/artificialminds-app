@@ -37,14 +37,18 @@ struct ContentsSheet: View {
         var nested = false
         /// A numbered section, one step in.
         var stepped = false
-        var url: URL?
+    }
+
+    /// The experiments of this article, as the site map has them.
+    private var experiments: [SiteOutline.Row] {
+        guard let piece, let index = model.index else { return [] }
+        return SiteOutline.rows(of: piece, in: index).filter { $0.part == .experiments }
     }
 
     private var rows: [Row] {
         if let piece, let index = model.index, !(piece.chapters.isEmpty && piece.appendix.isEmpty) {
             return SiteOutline.rows(of: piece, in: index, sections: true).map {
-                Row(id: $0.id, part: $0.part, number: $0.number, title: $0.title, nested: $0.nested, stepped: $0.section,
-                    url: $0.part == .experiments ? $0.url : nil)
+                Row(id: $0.id, part: $0.part, number: $0.number, title: $0.title, nested: $0.nested, stepped: $0.section)
             }
         }
         return chapters.map { Row(id: $0.id, part: .chapters, number: $0.number ?? "", title: $0.title) }
@@ -73,7 +77,11 @@ struct ContentsSheet: View {
                             let own = rows.filter { $0.part == part }
                             if !own.isEmpty {
                                 SheetHeading(text: part.label, first: piece == nil && own.first?.id == rows.first?.id)
-                                ForEach(own) { row($0, first: $0.id == own.first?.id) }
+                                if part == .experiments {
+                                    ExperimentCards(rows: experiments, pieces: model.index?.pieces ?? [], most: onClose == nil ? 3 : 2, prefix: "contents-") { url in
+                                        drag.tap { open(url) }
+                                    }
+                                } else { ForEach(own) { row($0, first: $0.id == own.first?.id) } }
                             }
                         }
                     }
@@ -111,7 +119,7 @@ struct ContentsSheet: View {
 
     private func row(_ r: Row, first: Bool) -> some View {
         let here = r.id == current
-        return Button { drag.tap { if let url = r.url { open(url) } else { go(r.id) } } } label: {
+        return Button { drag.tap { go(r.id) } } label: {
             SheetRow(mark: .numeral(r.number), words: r.title, rule: !first && !r.nested, stepped: r.stepped) { SheetDot(shown: here) }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(Text(r.title)).accessibilityValue(Text(r.number))

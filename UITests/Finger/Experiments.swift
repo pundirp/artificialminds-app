@@ -100,6 +100,41 @@ extension FingerCase {
         say("\(names.count - 1) questions are answered")
     }
 
+    // MARK: The cards in Contents and in the Menu
+
+    static let experimentIDs = ["mirror-search", "human-or-machine", "grammar-trap", "stitched-movie", "where-the-light-begins"]
+
+    /// The five cards, open, in their order and `n` in a row, each with its number, its drawing on the pale pink ground and its name. A tap on
+    /// one opens the experiment.
+    func experimentCards(_ prefix: String, inARow n: Int, in list: CGRect, open id: String, file: StaticString = #filePath, line: UInt = #line) {
+        bring(app.buttons[prefix + (Self.experimentIDs.last ?? "")].firstMatch, "the last card of an experiment", in: list, file: file, line: line)
+        let cards = Self.experimentIDs.map { app.buttons[prefix + $0].firstMatch }, places = cards.map { atRest($0) }
+        say("the cards stand at \(places) in \(list)")
+        XCTAssertEqual(cards.map { $0.value as? String ?? "" }, ["1", "2", "3", "4", "5"], "the numbers of the experiments", file: file, line: line)
+        for (k, f) in places.enumerated() {
+            let name = cards[k].label, over = k >= n ? places[k - n] : f, left = k % n > 0 ? places[k - 1] : f
+            XCTAssertTrue(f.minX >= list.minX + 15 && f.maxX <= list.maxX - 15, "\(name) stands between the margins", file: file, line: line)
+            XCTAssertEqual(f.minX, places[k % n].minX, accuracy: 1, "\(name): \(n) in a row", file: file, line: line)
+            XCTAssertEqual(f.size.width, places[0].size.width, accuracy: 1, "\(name) is as wide as the others", file: file, line: line)
+            if k >= n { XCTAssertGreaterThan(f.minY, over.maxY + 4, "\(name) stands clear of the card over it", file: file, line: line) }
+            if k % n > 0 {
+                XCTAssertGreaterThan(f.minX, left.maxX + 4, "\(name) stands clear of the card beside it", file: file, line: line)
+                XCTAssertEqual(f.minY, left.minY, accuracy: 1, "\(name) stands level with the card beside it", file: file, line: line)
+                XCTAssertEqual(f.height, left.height, accuracy: 1, "\(name) is as tall as its row", file: file, line: line)
+            }
+            guard list.contains(f) else { continue }
+            let part = f.insetBy(dx: 7, dy: 7).divided(atDistance: (f.width - 14) * 0.75, from: .minYEdge)
+            XCTAssertGreaterThan(look(part.slice).ink, 0.005, "\(name): its drawing", file: file, line: line)
+            XCTAssertGreaterThan(share(of: part.slice) { r, g, b in r > 249 && (241...249).contains(g) && (239...247).contains(b) }, 0.3, "\(name): the pale pink ground", file: file, line: line)
+            XCTAssertGreaterThan(look(part.remainder).ink, 0.02, "\(name): its number and name", file: file, line: line)
+        }
+        XCTAssertTrue(places.last.map { list.contains($0) } == true, "the last card is in sight", file: file, line: line)
+        let card = app.buttons[prefix + id].firstMatch, name = card.label
+        bring(card, name, in: list, file: file, line: line)
+        tap(card, name, file: file, line: line)
+        appears(app.webViews.staticTexts[name].firstMatch, "\(name), by its card", file: file, line: line)
+    }
+
     // MARK: Where the Light Begins
 
     struct Line { var knob: CGPoint, at: Int, waits: Bool }

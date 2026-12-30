@@ -95,8 +95,8 @@ final class MenuTests: FingerCase {
         XCTAssertGreaterThan(card.frame.minY, heading.frame.maxY, "the articles are under their heading", file: file, line: line)
         XCTAssertLessThan(self.line(over: top, in: list), Self.blankInk, "no line stands over the first row over \(page)", file: file, line: line)
         XCTAssertGreaterThan(self.line(over: foot, in: list), 0.03, "a line stands over the last row over \(page)", file: file, line: line)
-        let words = everything().filter { [.staticText, .button].contains($0.type) && $0.inList && !$0.inButton && list.contains($0.middle) && !$0.id.hasPrefix("tile-") }
-        XCTAssertEqual(Set(words.map(\.label)).subtracting(names + ["Articles", "Load more"]), [], "no other word in the list", file: file, line: line)
+        let words = everything().filter { [.staticText, .button].contains($0.type) && $0.inList && !$0.inButton && list.contains($0.middle) && !$0.id.hasPrefix("tile-") && !Self.experimentIDs.map { "menu-" + $0 }.contains($0.id) }
+        XCTAssertEqual(Set(words.map(\.label)).subtracting(names + ["Articles", "Load more", "Experiments"]), [], "no other word in the list", file: file, line: line)
     }
 
     /// What can be done stands over the articles: Top of page over an article or the Gallery more than one screen down and nowhere else, Contents
@@ -190,6 +190,8 @@ final class MenuTests: FingerCase {
         XCTAssertGreaterThanOrEqual(more.frame.minY, (articles().last?.frame.maxY ?? .infinity) - 1, "Load more is under the cards")
         loadMoreArticles(in: list)
         check(Array(1...12), "after Load more")
+        let heading = app.staticTexts["menu-experiments"].firstMatch
+        XCTAssertGreaterThan(heading.exists ? heading.frame.minY : 0, articles().last?.frame.maxY ?? .infinity, "the experiments stand under all the articles")
         for card in articles() where list.contains(card.frame) {
             // The drawing fills the card's upper part, three to two, and the number and the title stand under it.
             let part = card.frame.insetBy(dx: 8, dy: 8).divided(atDistance: (card.frame.width - 16) / 1.5, from: .minYEdge)
@@ -228,6 +230,7 @@ final class MenuTests: FingerCase {
         openMenu()
         check(Array(1...few), "over article 3, which is among the first")
         XCTAssertTrue(app.buttons["tile-" + Essay.law.id].firstMatch.isSelected, "the open article is marked")
+        experimentCards("menu-", inARow: 3, in: list, open: "where-the-light-begins")
     }
 
     /// Top of page takes a page that was read to its start and closes the Menu. Contents closes it and opens the contents,

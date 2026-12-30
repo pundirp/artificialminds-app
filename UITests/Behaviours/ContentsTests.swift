@@ -19,7 +19,7 @@ final class ContentsTests: FingerCase {
     }
 
     /// Contents has the article's card, then its chapters and the appendix in order with their numbers. A chapter's row marks it, the card goes
-    /// to the top, a part of the appendix stands open where it lands, an experiment's row opens the experiment, and the twelve networks
+    /// to the top, a part of the appendix stands open where it lands, an experiment's card opens the experiment, and the twelve networks
     /// stand on the edge of their chapter, each marked when it was tapped. The dot wraps no words anew. An article whose page lists numbered sections has them too, one
     /// step in under their chapters, and one of them lands under the bar and is marked as a chapter is.
     func testContentsHoldsTheArticlesCardAndItsParts() {
@@ -84,10 +84,7 @@ final class ContentsTests: FingerCase {
 
         launch(page: Essay.searchMe.path + "#ch2")
         list = openContents()
-        let mirror = list.buttons["contents-mirror-search"].firstMatch
-        bring(mirror, "The Mirror Search in Contents", in: list.frame.intersection(window))
-        tap(mirror, "The Mirror Search in Contents")
-        appears(app.webViews.staticTexts["The Mirror Search"].firstMatch, "The Mirror Search, by its row in Contents")
+        experimentCards("contents-", inARow: isPad ? 2 : 3, in: list.frame.intersection(window), open: "mirror-search")
     }
 
     /// A link that leads to a chapter has it marked in Contents, as a tap on its row has.
