@@ -26,11 +26,11 @@ private struct SoftFace<Label: View>: View {
             .font(Theme.serif(shape.text))
             .foregroundStyle(Color(hex: SoftPress.Colour.words))
             .multilineTextAlignment(.center)
-            .padding(.horizontal, shape.side)
-            .padding(.top, shape.ends + shape.rest).padding(.bottom, shape.ends - shape.rest)
+            // Whole points: the system sets a frame on whole pixels, and with a part of one missing the words ended in three dots.
+            .padding(.horizontal, shape.side.rounded()).padding(.vertical, shape.ends.rounded())
             .frame(minWidth: 96, minHeight: height)
             .scaleEffect(x: 1 - SoftPress.labelNarrower * at.label, y: 1 - SoftPress.labelLower * at.label)
-            .offset(y: shape.dip * at.label)
+            .offset(y: shape.rest + shape.dip * at.label)
             .background {
                 let face = RoundedRectangle(cornerRadius: shape.corner, style: .circular)
                 face.fill(Color(hex: active ? SoftPress.Colour.faceActive : SoftPress.Colour.face))

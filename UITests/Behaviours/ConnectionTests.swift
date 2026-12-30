@@ -123,6 +123,10 @@ final class ConnectionTests: FingerCase {
         func lined(_ shot: UIImage) -> Double { share(of: upper, in: shot) { max($0, $1, $2) < 150 } }
         func tinted(_ shot: UIImage) -> Double { share(of: inside, in: shot) { abs($0 - 253) < 3 && abs($1 - 245) < 3 && abs($2 - 243) < 3 } }
         let rest = settledLook(f), first = XCUIScreen.main.screenshot().image
+        // The last letter stands where the words end. In place of words cut short there are dots, at the letters' foot alone.
+        let words = inkRuns(f.insetBy(dx: 6, dy: 8), gap: 14), end = words.last?.to ?? f.maxX
+        XCTAssertTrue(words.count == 1 && share(of: CGRect(x: end - 8, y: f.midY - 3, width: 10, height: 5), in: first) { max($0, $1, $2) < 150 } > 0.08,
+                      "the words of \(what) stand whole on it, from \(words.first?.from ?? 0) to \(end)", file: file, line: line)
         XCTAssertEqual(f.height, 44, accuracy: 0.6, "\(what) is as high as before", file: file, line: line)
         XCTAssertTrue(lined(first) > 0.2 && tinted(first) == 0, "\(what) at rest is white in a line, \(lined(first)) and \(tinted(first))", file: file, line: line)
         let seen = watching { drag(-0.4 * readable.height, from: CGPoint(x: f.midX, y: f.midY), rest: 2) }.map { (lined($0), tinted($0)) }
