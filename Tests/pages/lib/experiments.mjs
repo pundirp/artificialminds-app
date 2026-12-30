@@ -37,8 +37,8 @@ export const SCREENS = {
 };
 
 // What each screen is asked besides its words and boxes: [what is wrong, points] for each fault.
-// While an experiment runs, its last row of buttons stands whole above the home indicator, reached by a scroll at most.
+// While an experiment runs, its last row of buttons stands whole above the home indicator, reached by a scroll at most. null: none runs, or it has no row.
 export const ROW = (bottom) => {
   const e = document.querySelector('main.frame .ways'), r = e && e.checkVisibility() && document.body.classList.contains('running') && [...e.querySelectorAll('.am-soft')].filter((b) => b.checkVisibility()).map((b) => b.getBoundingClientRect().bottom + scrollY);
-  return r && r.length ? Math.max(...r) + bottom - document.documentElement.scrollHeight : 0;
+  return r && r.length ? Math.max(...r) + bottom - document.documentElement.scrollHeight : null;
 };
