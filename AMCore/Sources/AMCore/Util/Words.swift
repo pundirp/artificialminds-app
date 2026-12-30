@@ -48,7 +48,11 @@ public enum Words {
     public static let todaysPicture = "Today's picture"
     /// What VoiceOver calls the picture viewer's line, in the website's own words. NEW STRING.
     public static let whereInCollection = "Where you are in the collection."
-    public static let todaysPictureDescription = "See one picture from the Still Point Gallery each day."
+    /// The widget's name and sentence in the list where people add widgets, and the one word on the widget beside the
+    /// picture's title. The extension's own name (Widget/Info.plist, project.yml) is the same as the first.
+    public static let widgetName = "Artificial Minds: Still Point"
+    public static let widgetDescription = "See a new image every day from the Artificial Minds Still Point Gallery."
+    public static let stillPoint = "Still Point"
     public static let fromTheEssay = "From the essay"
     /// The website's heading over the experiments' cards (c01 to c09 pages, 11 December 2026).
     public static let fiveExperiments = "The five experiments"

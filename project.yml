@@ -13,6 +13,7 @@ options:
   groupSortPosition: top
   generateEmptyDirectories: true
   xcodeVersion: "27.2"
+  preGenCommand: python3 tools/widget-posters.py      # makes Widget/Posters.xcassets from WidgetPosters/
 
 settings:
   base:
@@ -106,9 +107,11 @@ targets:
     platform: iOS
     deploymentTarget: "26.0"
     sources:
-      - path: Widget
-      - path: Starter
-        type: folder
+      - path: Widget                      # with Posters.xcassets, the finished posters, made by the preGenCommand above
+        excludes: ["*.md"]
+      - path: WidgetPosters/posters.json  # the words of the posters and their places
+        buildPhase: resources
+      - path: Starter/app.json            # the pictures and their order, while the app has kept no newer list
         buildPhase: resources
     dependencies:
       - package: AMCore
@@ -123,6 +126,8 @@ targets:
         SKIP_INSTALL: YES
         SWIFT_VERSION: "5.0"
         SWIFT_STRICT_CONCURRENCY: minimal
+        # A build for an iPhone alone would leave the iPad's posters out, and the tests put one build on both.
+        ENABLE_ONLY_ACTIVE_RESOURCES: NO
     entitlements:
       path: Widget/TodaysPictureWidget.entitlements
       properties:
@@ -131,7 +136,7 @@ targets:
     info:
       path: Widget/Info.plist
       properties:
-        CFBundleDisplayName: Today's picture
+        CFBundleDisplayName: "Artificial Minds: Still Point"
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:

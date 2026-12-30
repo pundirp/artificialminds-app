@@ -107,3 +107,4 @@ if replaced:
 print(f"{len(gallery)} pictures; {len(changed)} changes:")
 for c in changed:
     print("  " + c)
+print("Next: the widget's posters, Widget/README.md")

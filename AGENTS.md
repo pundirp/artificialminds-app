@@ -53,4 +53,5 @@ owner its name and the test's answer.
 | A new test, or a change of the gate | Tests/STEWARD.md |
 | What is tested, in plain sentences | `python3 tools/test.py tree` |
 | The website's tests | Tests/site/README.md |
+| The Still Point widget, or a picture that came into the gallery, changed or left it | Widget/README.md |
 | A job on the owner's Mac | Tests/README.md, "The owner's Mac" |

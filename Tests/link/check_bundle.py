@@ -14,7 +14,8 @@ What it looks at:
   4. Each piece has its card picture, its search entry and its Continue reading.
   5. The article numbers agree in the index, on Home, in the Menu and in Search.
   6. The old addresses lead to live pieces.
-  7. With --site: each bundled file and the links file equal the site's own copy.
+  7. Each picture of the gallery has the widget's four posters, made from the picture and the title as they are (Widget/README.md).
+  8. With --site: each bundled file and the links file equal the site's own copy.
 
 Prints one line per finding: "FAIL <check> <page>: <what>" or "note ...". Exit status 1 when there is a FAIL.
 Taken from tools/fable-corners/check-bundle.py of the corners round (December 2026). Standard library only.
@@ -85,6 +86,57 @@ class Page(HTMLParser):
 
     def handle_data(self, d):
         if self.instyle: self.css.append(d)
+
+
+POSTERS = {"small": (468, 468), "medium": (1050, 468), "large": (1038, 1092), "wide": (1554, 720)}     # pixels
+
+
+def sha(path):
+    with open(path, "rb") as f: return hashlib.sha256(f.read()).hexdigest()
+
+
+def jpeg_size(path):
+    with open(path, "rb") as f: d = f.read()
+    i = 2
+    while d[:2] == b"\xff\xd8" and i + 9 < len(d) and d[i] == 0xFF:
+        if 0xC0 <= d[i + 1] <= 0xC3: return int.from_bytes(d[i + 7:i + 9], "big"), int.from_bytes(d[i + 5:i + 7], "big")
+        i += 2 + int.from_bytes(d[i + 2:i + 4], "big")
+    return None
+
+
+def check_posters(index):
+    """Each picture of the gallery has its four posters, and each poster has its picture. Returns how many were looked at."""
+    bad = lambda i, text: say("FAIL", "posters", i, text)
+    try:
+        with open("WidgetPosters/posters.json", encoding="utf-8") as f: made = json.load(f)
+        entries, order = made["pictures"], made["order"]
+        with open("Starter/files/manifest.json") as f: small = json.load(f)["files"]
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        bad("WidgetPosters/", f"posters.json or the manifest of Starter/files cannot be read ({type(e).__name__})"); return 0
+    gone = {r["id"] if isinstance(r, dict) else r for r in index.get("retired", [])}
+    shown = [p for p in index["pictures"] if not p.get("retired") and p["id"] not in gone]
+    files, looked = {"posters.json"}, 0
+    for p in shown:
+        i, e = p["id"], entries.get(p["id"])
+        if not e: bad(i, "has no posters"); continue
+        if e.get("title") != p["title"]: bad(i, f"the posters say \"{e.get('title')}\", the gallery says \"{p['title']}\"")
+        copy = os.path.join("Starter/files", small.get(p.get("sizes", {}).get("600"), "none"))
+        if not os.path.isfile(copy): bad(i, "its 600-pixel copy is not in Starter/files, so nobody can tell whether the posters are of this picture")
+        elif sha(copy) != e.get("picture_600_sha256"): bad(i, "the picture is another file now than the one its posters were made from")
+        for size, pixels in POSTERS.items():
+            name = (e.get(size) or {}).get("file")
+            path = os.path.join("WidgetPosters", str(name))
+            if name != f"{i}-{size}.jpg" or not os.path.isfile(path): bad(i, f"no {size} poster"); continue
+            files.add(name); looked += 1
+            if sha(path) != e[size].get("sha256"): bad(i, f"the {size} poster is not the file that was approved")
+            elif jpeg_size(path) != pixels: bad(i, f"the {size} poster is not {pixels[0]} x {pixels[1]} pixels")
+    ids = {p["id"] for p in shown}
+    for i in sorted(set(entries) - ids): bad(i, "has posters and is not in the gallery")
+    if set(order) != set(entries): bad("WidgetPosters/posters.json", "its order does not name the pictures that it has")
+    for f in sorted(set(os.listdir("WidgetPosters")) - files):
+        if f[0] != "." and not any(f.startswith(i + "-") for i in ids if i not in entries): bad(f, "is in WidgetPosters and belongs to no picture of the gallery")
+    if not shown: bad("Starter/app.json", "names no picture: nothing was checked")
+    return looked
 
 
 def key(u):
@@ -265,7 +317,10 @@ def main():
                 if r: say("FAIL", "old addresses", rel, f"a redirect page of the site the app does not know ({r})")
     for p, t, to in old_links: print(f"note link to an old address on {p}: {t} (the app opens {to})")
 
-    # 7. The bundle against the site.
+    # 7. The widget's posters.
+    print(f"checked {check_posters(index)} posters of the widget")
+
+    # 8. The bundle against the site.
     if o.site:
         same = 0
         for f, v in sorted(bundle.items()):
@@ -291,6 +346,7 @@ def main():
     c = collections.Counter(out)
     print(f"RESULT {c['FAIL']} FAIL, {c['note']} notes")
     if o.json: json.dump(results, open(o.json, "w"), indent=1, ensure_ascii=False)
+    if any(r["kind"] == "FAIL" for r in results.get("posters", [])): print("FIX: Widget/README.md, When the gallery changes")
     return 1 if c["FAIL"] else 0
 
 

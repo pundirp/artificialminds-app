@@ -69,6 +69,9 @@ def look(app):
             faults.append(("icon", "the app has no Assets.car, so no icon"))
         if "NSExtensionPointIdentifier" not in info(os.path.join(app, WIDGET)).get("NSExtension", {}):
             faults.append(("icon", "the widget's Info.plist does not say what kind of extension it is"))
+        for name in ("posters.json", "Assets.car"):
+            if not os.path.isfile(os.path.join(app, WIDGET, name)):
+                faults.append(("icon", f"the widget has no {name}, so no posters: tools/widget-posters.py"))
     except (OSError, plistlib.InvalidFileException) as e:
         faults.append(("icon", f"an Info.plist of the app or its widget cannot be read ({type(e).__name__})"))
     return faults
