@@ -4,7 +4,7 @@ import Foundation
 /// app can be quit there. The site then says of its list alone that nothing is new. So a small file beside the kept words holds that they are
 /// still to come, from the moment the list is in until they are kept, or until the site has answered that it has none that can be read.
 @MainActor
-public final class SearchWords {
+public final class WordsForSearch {
     public enum Answer {
         case came(SearchIndex, Data)
         /// The site has none that can be read, or another list has come in the meantime.

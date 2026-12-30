@@ -71,10 +71,10 @@ final class SiteWatchTests: XCTestCase {
     func testTheWordsForSearchAreStillToComeAfterTheirListHasCome() async throws {
         let folder = tempDir(), net = DSSNet(), body = Fixture.data("search-index.json")
         defer { try? FileManager.default.removeItem(at: folder) }
-        func start() -> SearchWords { SearchWords(client: net, folder: folder) { $0 as? NetError == .offline } }
+        func start() -> WordsForSearch { WordsForSearch(client: net, folder: folder) { $0 as? NetError == .offline } }
         func kept() -> Data? { try? Data(contentsOf: folder.appendingPathComponent("search-index.json")) }
         /// The words that one asking brings.
-        func ask(_ words: SearchWords, newest: Bool = true) async -> Data? {
+        func ask(_ words: WordsForSearch, newest: Bool = true) async -> Data? {
             if case .came(_, let d) = await words.ask(isStillTheList: { newest }) { return d }
             return nil
         }
@@ -82,13 +82,13 @@ final class SiteWatchTests: XCTestCase {
         var words = start()
         XCTAssertFalse(words.owed, "nothing is owed before a list has come")
         words.aListCame()
-        await net.on(SearchWords.address, .failure(.offline))
+        await net.on(WordsForSearch.address, .failure(.offline))
         guard case .noConnection = await words.ask(isStillTheList: { true }) else { return XCTFail("no connection") }
         XCTAssertTrue(words.owed, "the connection went before the words had come")
 
         words = start()
         XCTAssertTrue(words.owed, "and a quit does not lose that")
-        await net.on(SearchWords.address, dssOK(body))
+        await net.on(WordsForSearch.address, dssOK(body))
         let old = await ask(words, newest: false)
         XCTAssertNil(old, "words of a list that is no longer the newest")
         XCTAssertTrue(words.owed)
@@ -102,7 +102,7 @@ final class SiteWatchTests: XCTestCase {
         // An answer that holds no words ends it, or the app would ask on for as long as it is open. The kept words stay.
         for answer in [dssStatus(404), dssStatus(500), dssOK(Data("broken".utf8))] {
             words.aListCame()
-            await net.on(SearchWords.address, answer)
+            await net.on(WordsForSearch.address, answer)
             let none = await ask(words)
             XCTAssertNil(none)
             XCTAssertFalse(words.owed)
