@@ -2,6 +2,7 @@
 //   stress SECONDS CHILDREN     each child runs so long, and the parent counts how they ended
 #import <Foundation/Foundation.h>
 #import <objc/runtime.h>
+#import <objc/message.h>
 #import <pthread.h>
 #import <spawn.h>
 #import <sys/wait.h>
