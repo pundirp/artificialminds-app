@@ -18,8 +18,8 @@ final class M27Look: FingerCase {
         let down = f.midY > window.midY
         let film = watching { drag((down ? -0.45 : 0.45) * readable.height, from: CGPoint(x: min(f.midX, f.minX + 120), y: f.midY), rest: 0.42) }
         // The frame that is least like the button at rest, while the finger was on it: before the page or the list moved.
-        let first = look(f, in: film[0]), beside = CGRect(x: f.minX, y: max(130, f.minY - 60), width: f.width, height: 40), still = look(beside, in: film[0])
-        let best = film.filter { look(beside, in: $0).differs(from: still) < 0.004 }.max { look(f, in: $0).differs(from: first) < look(f, in: $1).differs(from: first) }
+        let first = look(f, in: film[0]), beside = CGRect(x: 0, y: 130, width: window.width, height: max(40, f.minY - 140)), still = look(beside, in: film[0])
+        let best = film.filter { look(beside, in: $0).differs(from: still) < 0.001 }.max { look(f, in: $0).differs(from: first) < look(f, in: $1).differs(from: first) }
         write("\(name)-held", best ?? film[0])
         sleep(1)
     }
@@ -61,7 +61,7 @@ final class M27Look: FingerCase {
         if let e = page(path, "[data-act=next]", 0, "Next move", "next") { both(e, "next") }
     }
     func testRow() {
-        if let e = page(Essay.likelyStory.path, ".apx2-rowbtn", 2, "C", "row") { both(e, "row"); e.tap(); sleep(1); shot("row-open") }
+        if let e = page(Essay.likelyStory.path, ".apx2-rowbtn", 2, "C", "row") { both(e, "row"); sleep(1); shot("row-closed"); e.tap(); sleep(1); shot("row-open") }
     }
     func testShare() {
         launch(page: Essay.likelyStory.path, probe: "(function(){var e=document.querySelector('.sp-endbtn');if(e&&!window.__m27){window.__m27=1;e.scrollIntoView({block:'center',behavior:'instant'})}return 1})()")
