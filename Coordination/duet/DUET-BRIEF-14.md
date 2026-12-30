@@ -1,4 +1,4 @@
-WAIT: the new experiments are being published. Start when this line says "GO: <commit of the website>".
+GO: 6c1a41f. The five new experiments are live on the website since 30 December, 9:50 New York.
 
 # Duet, brief 14: the five new experiments, on the website
 
