@@ -314,6 +314,8 @@ def _(s): s.swap(HOME,'img/home/01-stillpoint-knot-700','img/home/10-feel-search
 def _(s): css(s,PRIV,'body{-webkit-user-select:none!important;user-select:none!important}')
 @p('A reader on a phone cannot enlarge the page','site-heads',PRIV)
 def _(s): s.write(PRIV,re.sub(r'<meta name="viewport"[^>]*>','<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">',s.read(PRIV),count=1))
+@p('A sentence is cut after its first words, with dots','site-layout',PRIV)
+def _(s): css(s,PRIV,'.q31{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}'); s.para(PRIV,1,'class="q31"')
 @p('On phones the page does not scroll','site-layout',PRIV,'webkit')
 def _(s): css(s,PRIV,'@media(max-width:600px){html,body{overflow:hidden!important;height:100%!important}}')
 @p('The page stands frozen after it opens','site-loads',PRIV)

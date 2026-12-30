@@ -45,8 +45,9 @@ export async function measure(t) {
   await t.p.evaluate(() => {
     // What a closed list holds has a place on the page for the measuring, and none for the eye.
     for (const e of document.querySelectorAll('details:not([open]) > :not(summary)')) if (!e.classList.contains('am-hide')) { e.classList.add('am-hide'); e.setAttribute('data-site-hid', ''); }
-    // A line that ends in dots runs on behind them, and nobody sees that. Its box has to stand in the window.
-    for (const e of document.querySelectorAll('body *')) { const s = getComputedStyle(e), r = e.getBoundingClientRect(); if (s.textOverflow === 'ellipsis' && s.overflowX === 'hidden' && e.scrollWidth > e.clientWidth && r.left >= 0 && r.right <= innerWidth && !e.classList.contains('am-hide')) { e.classList.add('am-hide'); e.setAttribute('data-site-hid', ''); } }
+    // Two lines end in dots because they are meant to, and run on behind them: the first words of a card in the two lists of Human or Machine, and
+    // the title in the slim bar of an open appendix. Their boxes have to stand in the window. Any other line with dots is measured whole.
+    for (const e of document.querySelectorAll('.pile .bit,.apx2-bt')) { const s = getComputedStyle(e), r = e.getBoundingClientRect(); if (s.textOverflow === 'ellipsis' && s.overflowX === 'hidden' && e.scrollWidth > e.clientWidth && r.left >= 0 && r.right <= innerWidth && !e.classList.contains('am-hide')) { e.classList.add('am-hide'); e.setAttribute('data-site-hid', ''); } }
     for (const e of document.querySelectorAll('[aria-hidden=true],.col:not(.is-open) > .col-in > .panel,.c-text,a,.skip')) {
       const s = getComputedStyle(e);
       if (!e.classList.contains('am-hide') && (e.matches('.panel') || s.writingMode !== 'horizontal-tb' || s.backfaceVisibility === 'hidden' || (s.position === 'absolute' && e.getBoundingClientRect().right < -200))) { e.classList.add('am-hide'); e.setAttribute('data-site-hid', ''); }
