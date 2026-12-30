@@ -1,0 +1,42 @@
+# Duet, brief 14: the five experiments once in Safari on a Mac, on GitHub's own Mac, so that no setting of the owner's Mac changes.
+# Runs only on a push to duet/walk14 that changes .github/duet/mac.txt. The pages come from a copy of the public site on 127.0.0.1.
+name: duet-mac14
+on:
+  push:
+    branches: ['duet/walk14']
+    paths: ['.github/duet/mac.txt']
+permissions:
+  contents: read
+jobs:
+  walk:
+    name: Walk
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - name: Get this commit and the site's public copy
+        run: |
+          git init -q . && git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "$GITHUB_SHA" && git checkout -q FETCH_HEAD
+          SITE="$(grep '^site:' .github/duet/run.txt | cut -d' ' -f2)"; mkdir -p .duet duet-out/round-1/mac
+          git init -q .duet/site && cd .duet/site && git fetch -q --depth 1 https://github.com/pundirp/artificialminds.git "$SITE" && git checkout -q FETCH_HEAD
+      - name: Walk
+        timeout-minutes: 40
+        run: |
+          sw_vers; safaridriver --version; sudo safaridriver --enable; system_profiler SPDisplaysDataType | grep -i resol || true
+          swiftc -O .github/duet/pdf.swift -o .duet/pdf && echo pdf tool built
+          swiftc -O .github/duet/ax.swift -o .duet/ax && echo ax tool built
+          mkdir -p .duet/w; echo fast > .duet/w/net
+          nohup python3 -I .github/duet/site.py 49272 "$PWD/.duet/site" "$PWD/.duet/w" > .duet/w/log 2>&1 &
+          sleep 1; python3 -u .github/duet/mac14.py $(cat .github/duet/mac.txt | head -1) 2>&1 | tee duet-out/round-1/mac/log.txt
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: round-1, path: duet-out/round-1, retention-days: 1 }
+  publish:
+    name: Publish pictures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions: { contents: write, actions: read }
+    env: { REPO: "${{ github.repository }}", GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - run: |
+          git init -q src && cd src && git fetch -q --depth 1 "https://github.com/$REPO.git" "$GITHUB_SHA" && git checkout -q FETCH_HEAD -- .github/duet
+          python3 -m pip install -q pillow imageio-ffmpeg; cd ..; python3 -u src/.github/duet/publish.py "$GITHUB_RUN_ID"
