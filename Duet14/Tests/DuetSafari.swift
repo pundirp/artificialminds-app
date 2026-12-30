@@ -326,8 +326,8 @@ final class DuetSafari: XCTestCase {
             _ = sp.perform(NSSelectorFromString("start")); let want = s["label"] as? String ?? "", end = Date().addingTimeInterval(num(s, "wait", 4))
             repeat {
                 var hit: XCUIElementSnapshot?
-                func seek(_ e: XCUIElementSnapshot) { if hit != nil { return }; if [.button, .link, .other].contains(e.elementType) && e.frame.height < 120 && e.label.replacingOccurrences(of: "\u{00A0}", with: " ").hasPrefix(want) && !e.label.isEmpty { hit = e; return }; e.children.forEach(seek) }
-                if let snap = try? webview().snapshot() { seek(snap) }
+                func seek(_ e: XCUIElementSnapshot, _ whole: Bool) { if hit != nil { return }; if [.button, .link, .other].contains(e.elementType) && e.frame.height < 120 && e.label.replacingOccurrences(of: "\u{00A0}", with: " ").hasPrefix(want) && (!whole || e.label.count == want.count) && !e.label.isEmpty { hit = e; return }; e.children.forEach { seek($0, whole) } }
+                if let snap = try? webview().snapshot() { seek(snap, true); if hit == nil { seek(snap, false) } }
                 if let h = hit { return "VoiceOver's press on '\(h.label.prefix(60))' \(box(h.frame)): " + ((sp.perform(NSSelectorFromString("press:"), with: h)?.takeUnretainedValue() as? String) ?? "?") }
                 nap(0.3)
             } while Date() < end

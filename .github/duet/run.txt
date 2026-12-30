@@ -1,7 +1,7 @@
-VoiceOver's own press, one phone
+VoiceOver's own press, once more
 app: five pages before they go live
 devices: se
 which: first
 wait: 5
 where: mac
-try: 202938
+try: 203430
