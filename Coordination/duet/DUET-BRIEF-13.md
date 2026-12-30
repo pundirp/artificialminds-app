@@ -1,4 +1,4 @@
-GO for job 1: a34afa25 (branch fable/widget-1229-m22). Job 2 waits: it starts when this line says "GO for build 66: <commit>".
+Job 1 is done, thank you: the widget is in main at 556c7881 since your yes. WAIT for job 2: it starts when this line says "GO for build 66: <commit>".
 
 # Duet, brief 13: the new widget, then the whole app
 
