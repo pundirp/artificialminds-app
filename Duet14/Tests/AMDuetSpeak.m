@@ -49,9 +49,17 @@ static id symbol(const char *name) {
         if (!element) return @"no element";
         SEL s = NSSelectorFromString(@"performAction:onElement:value:error:");
         if (![iface respondsToSelector:s]) return @"no method";
-        NSError *err = nil;
-        BOOL ok = ((BOOL (*)(id, SEL, int, id, id, NSError **))objc_msgSend)(iface, s, 2010, element, nil, &err);
-        return ok ? @"done" : [NSString stringWithFormat:@"refused %ld", (long)err.code];
+        // the arguments' types are read first: an XCTest that takes other ones gets no call, and says which it takes
+        NSMethodSignature *g = [iface methodSignatureForSelector:s]; if (!g) return @"no signature";
+        NSMutableString *t = [NSMutableString stringWithFormat:@"%s:", g.methodReturnType];
+        for (NSUInteger i = 2; i < g.numberOfArguments; i++) [t appendFormat:@" %s", [g getArgumentTypeAtIndex:i]];
+        char k = [g getArgumentTypeAtIndex:2][0];
+        NSInvocation *v = [NSInvocation invocationWithMethodSignature:g]; v.target = iface; v.selector = s;
+        int small = 2010; long long big = 2010; NSNumber *boxed = @2010; __unsafe_unretained id el = element, none = nil; NSError *__autoreleasing err = nil; NSError *__autoreleasing *where = &err;
+        if (k == 'i' || k == 'I') [v setArgument:&small atIndex:2]; else if (k == 'q' || k == 'Q') [v setArgument:&big atIndex:2]; else if (k == '@') [v setArgument:&boxed atIndex:2]; else return [@"unknown " stringByAppendingString:t];
+        [v setArgument:&el atIndex:3]; [v setArgument:&none atIndex:4]; [v setArgument:&where atIndex:5];
+        [v invoke]; BOOL ok = NO; if (g.methodReturnLength == sizeof(BOOL)) [v getReturnValue:&ok];
+        return ok ? [@"done " stringByAppendingString:t] : [NSString stringWithFormat:@"refused %@ (%@)", err.localizedDescription ?: @"", t];
     } @catch (NSException *e) { return e.name; }
 }
 @end

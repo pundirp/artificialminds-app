@@ -1,3 +1,178 @@
 {
-"end": []
+"all": [
+{
+"do": "open",
+"name": "v2",
+"path": "can-artificial-minds-feel/c03-two-reports.html",
+"has": "Human or Machine?",
+"settle": 1.2
+},
+{
+"do": "vo",
+"name": "vo-start",
+"label": "Start",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "speak",
+"name": "v2-s1"
+},
+{
+"do": "vo",
+"name": "v2-g1",
+"label": "Human",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "speak",
+"name": "v2-s2"
+},
+{
+"do": "vo",
+"name": "v2-hide",
+"label": "Hide author",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "speak",
+"name": "v2-s3"
+},
+{
+"do": "vo",
+"name": "v2-show",
+"label": "Show author",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "speak",
+"name": "v2-s4",
+"settle": 0
+},
+{
+"do": "vo",
+"name": "v2-hide2",
+"label": "Hide author",
+"settle": 1.2
+},
+{
+"do": "vo",
+"name": "v2-g1b",
+"label": "Machine",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "vo",
+"name": "v2-n1",
+"label": "Next",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "vo",
+"name": "v2-g2",
+"label": "Machine",
+"settle": 1.2
+},
+{
+"do": "vo",
+"name": "v2-n2",
+"label": "Next",
+"settle": 1.2,
+"shot": false
+},
+{
+"do": "vo",
+"name": "v2-g3",
+"label": "Machine",
+"settle": 1.2
+},
+{
+"do": "vo",
+"name": "v2-n3",
+"label": "Next",
+"settle": 1.2,
+"shot": false
+},
+{
+"do": "vo",
+"name": "v2-g4",
+"label": "Human",
+"settle": 1.2
+},
+{
+"do": "vo",
+"name": "v2-n4",
+"label": "Next",
+"settle": 1.2,
+"shot": false
+},
+{
+"do": "vo",
+"name": "v2-g5",
+"label": "Machine",
+"settle": 1.2
+},
+{
+"do": "vo",
+"name": "v2-n5",
+"label": "Next",
+"settle": 1.2,
+"shot": false
+},
+{
+"do": "vo",
+"name": "v2-g6",
+"label": "Human",
+"settle": 1.2
+},
+{
+"do": "vo",
+"name": "v2-n6",
+"label": "Next",
+"settle": 1.2,
+"shot": false
+},
+{
+"do": "vo",
+"name": "v2-g7",
+"label": "Human",
+"settle": 1.2
+},
+{
+"do": "vo",
+"name": "v2-n7",
+"label": "Next",
+"settle": 1.2,
+"shot": false
+},
+{
+"do": "vo",
+"name": "v2-g8",
+"label": "Machine",
+"settle": 1.2
+},
+{
+"do": "vo",
+"name": "v2-n8",
+"label": "See results",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "read",
+"name": "v2-score",
+"texts": [
+"You got"
+]
+},
+{
+"do": "speak",
+"name": "v2-send"
+}
+]
 }

@@ -1,7 +1,7 @@
-Which button zooms, two fingers, print on a phone, 150 percent
+Pause, links, put back, Safari's bar, VoiceOver's press
 app: five pages before they go live
-devices: se max duo
+devices: se max duo mini
 which: first
 wait: 5
 where: mac
-try: 200726
+try: 201443

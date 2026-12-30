@@ -142,6 +142,8 @@ def rest150(p):
     return a
 def big150(): return [OPEN(1,"z-first"),V("bar","z-menu",any=["MoreMenuButton"],settle=1.5,shot=True),V("bar","z-zoom",any=["Page Zoom"],settle=1.5,shot=True),V("chrome","z-bars",settle=0)]+[V("tapxy","z-in%d"%i,x=.71,y=.929,settle=1) for i in range(3)]+[S("z-after"),V("tapxy","z-shut",x=.5,y=.12,settle=1.2),L("z-page")]+rest150("z")
 P["three"]=[{"all":zoom15()},{"se":pinch15()+paper15(),"max":big150(),"duo":pinch15()}]
+
+P["four"]=[{"all":movie15()+back15()+red15()},{"se":bars15()+links15(),"duo":bars15()+links15(),"max":bars15()+holes("h",REOPEN),"mini":links15()},{"all":voice15()}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)
