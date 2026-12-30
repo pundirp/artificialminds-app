@@ -10,7 +10,8 @@ targets:
     type: application
     platform: iOS
     sources: [App]
-    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: org.artificial-minds.duet14, TARGETED_DEVICE_FAMILY: "1,2", INFOPLIST_KEY_UILaunchScreen_Generation: YES } }
+    info: { path: App/Info.plist, properties: { UILaunchScreen: {}, NSAppTransportSecurity: { NSAllowsLocalNetworking: true, NSExceptionDomains: { '127.0.0.1': { NSExceptionAllowsInsecureHTTPLoads: true } } }, UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight], CFBundleShortVersionString: '1', CFBundleVersion: '1' } }
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: org.artificial-minds.duet14, TARGETED_DEVICE_FAMILY: "1,2" , GENERATE_INFOPLIST_FILE: NO } }
   Duet14Tests:
     type: bundle.ui-testing
     platform: iOS

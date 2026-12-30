@@ -225,6 +225,18 @@ def live():   # the live site itself, once
         a+=[LIVE(i,"live%d"%i)]+f()
     return a
 P["inout"]=[{"all":inout()},{"max":live(),"mini":live()}]
+def INAPP(i,n): return V("inapp",n,path=PAGE[i],has=HEAD[i],settle=1.5,shot=True,list=True)
+def inapp():   # the pages in a web view set as the app sets its own: the keyboard, and where the button that moves on stands
+    a=[V("film","film-app"),INAPP(1,"p1-first")]+mirror("p1",line="x",each=False,look=False,start=False)[:-2]+[S("p1-up")]
+    a+=[V("type","p1-t%d"%i,text=t,settle=.8,shot=True) for i,t in enumerate(["I"," found"," a voice that says it is me and then nothing"," more"])]+[V("quick","p1-both",label="See both lines",settle=1.5,shot=True),EXP("p1-there","Written by you",wait=1),V("cut","c")]
+    a+=[INAPP(1,"p2-first")]+mirror("p2",line="x",each=False,look=False,start=False)[:-2]+[V("type","p2-long",text=LONG,settle=.8,shot=True),V("quick","p2-both",label="See both lines",settle=1.5,shot=True),EXP("p2-there","Written by you",wait=1)]
+    a+=[INAPP(2,"p3-first"),T("s","Start",settle=1.2,shot=True),V("card","p3-c",want="right",settle=1.4,shot=True)]
+    a+=[INAPP(3,"p4-first")]+[T("p4-w%d"%j,WORDS[j if j<3 else 2],settle=1.2,shot=True) for j in range(4)]+[T("p4-mean",MEAN,settle=1.2,shot=True)]
+    a+=[INAPP(4,"p5-first"),T("p5-s","Start",settle=2.2,shot=True),T("p5-show","Show me",settle=1.4,shot=True),T("n","Next picture",settle=1.8),T("sh","Show me",settle=1.2),T("n","Next picture",settle=1.8),T("sh","Show me",settle=1.2),T("p5-strips","Next: Close the gaps",settle=1.2,shot=True),V("hold","p5-hold",has="Two days",type="button",secs=1.4,settle=1.2,shot=True),V("tapxy","p5-away",x=.5,y=.12,settle=1)]
+    a+=[INAPP(5,"p6-first"),LQ("b","black",4,shot=True),LQ("r","red",7,shot=True),T("p6-mean",MEAN,settle=1.4,shot=True),V("insafari","back")]
+    return a
+P["inapp"]=[{"all":inapp()}]
+P["moves2"]=[{"all":inapp()}]+P["moves2"]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

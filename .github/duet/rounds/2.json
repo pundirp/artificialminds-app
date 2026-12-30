@@ -2,37 +2,20 @@
 "all": [
 {
 "do": "open",
-"name": "t1-first",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
+"name": "e0",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
+"has": "Try to find the one doing",
 "settle": 1.5,
-"shot": true,
-"list": true
-},
-{
-"do": "mark",
-"name": "m",
-"as": "t1a"
-},
-{
-"do": "rotate",
-"name": "t1a-side",
-"to": "left",
-"settle": 1.8,
-"shot": true,
-"list": true
-},
-{
-"do": "rotate",
-"name": "t1a-up",
-"to": "portrait",
-"settle": 1.8,
 "shot": true
 },
 {
-"do": "moved",
-"name": "t1a-moved",
-"as": "t1a"
+"do": "tap",
+"name": "e1",
+"has": "Try to find the one doing",
+"type": "link",
+"wait": 8,
+"settle": 2.2,
+"shot": true
 },
 {
 "do": "tap",
@@ -54,134 +37,198 @@
 },
 {
 "do": "tap",
-"name": "s3",
-"label": "I’m not sure",
-"settle": 0.9
+"name": "e1-back",
+"label": "Back",
+"settle": 1,
+"shot": true
 },
 {
-"do": "mark",
-"name": "m",
-"as": "t1b"
+"do": "tap",
+"name": "e1-back2",
+"label": "Back",
+"settle": 1
 },
 {
-"do": "rotate",
-"name": "t1b-side",
-"to": "left",
-"settle": 1.8,
+"do": "tap",
+"name": "e1-back3",
+"label": "Back",
+"settle": 1,
+"shot": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "e1-again1",
+"label": "Found it",
+"settle": 1,
+"shot": true
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Found it",
+"settle": 1
+},
+{
+"do": "bar",
+"name": "e1-sback",
+"any": [
+"BackButton"
+],
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "edge",
+"name": "e1-edge",
+"y": 0.5,
+"settle": 1.6,
 "shot": true,
 "list": true
 },
 {
-"do": "rotate",
-"name": "t1b-up",
-"to": "portrait",
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "moved",
-"name": "t1b-moved",
-"as": "t1b"
+"do": "tap",
+"name": "y",
+"label": "Found it",
+"settle": 1
 },
 {
 "do": "tap",
-"name": "s4",
-"label": "Behind my eyes",
-"settle": 0.9
-},
-{
-"do": "tap",
-"name": "s5",
+"name": "y2",
 "label": "Can’t find it",
-"settle": 0.9
+"settle": 1
 },
 {
 "do": "tap",
-"name": "s6",
+"name": "y3",
+"label": "I’m not sure",
+"settle": 1
+},
+{
+"do": "tap",
+"name": "y4",
+"label": "Behind my eyes",
+"settle": 1
+},
+{
+"do": "tap",
+"name": "y5",
+"label": "Can’t find it",
+"settle": 1
+},
+{
+"do": "tap",
+"name": "y6",
 "label": "A thought",
 "settle": 1
 },
 {
 "do": "tap",
-"name": "t1-field",
-"type": "field",
-"settle": 1.2
-},
-{
-"do": "type",
-"name": "t1-type",
-"text": "Half a line",
-"settle": 0.5
-},
-{
-"do": "mark",
-"name": "m",
-"as": "t1c"
-},
-{
-"do": "rotate",
-"name": "t1c-side",
-"to": "left",
-"settle": 1.8,
-"shot": true,
-"list": true
-},
-{
-"do": "rotate",
-"name": "t1c-up",
-"to": "portrait",
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "moved",
-"name": "t1c-moved",
-"as": "t1c"
-},
-{
-"do": "type",
-"name": "t1-type2",
-"text": " and the rest",
-"settle": 0.4
-},
-{
-"do": "tap",
-"name": "t1-both",
-"label": "See both lines",
+"name": "e1-keep",
+"label": "Keep it to myself",
 "settle": 1.2,
 "shot": true
 },
 {
-"do": "mark",
-"name": "m",
-"as": "t1d"
-},
-{
-"do": "rotate",
-"name": "t1d-side",
-"to": "left",
-"settle": 1.8,
+"do": "edge",
+"name": "e1-end-edge",
+"y": 0.5,
+"settle": 1.6,
 "shot": true,
 "list": true
 },
 {
-"do": "rotate",
-"name": "t1d-up",
-"to": "portrait",
-"settle": 1.8,
+"do": "bar",
+"name": "e1-fwd",
+"any": [
+"ForwardButton",
+"Forward"
+],
+"wait": 1,
+"settle": 1.5,
 "shot": true
 },
 {
-"do": "moved",
-"name": "t1d-moved",
-"as": "t1d"
+"do": "edge",
+"name": "e1-fwd2",
+"right": true,
+"y": 0.5,
+"settle": 1.6,
+"shot": true
+},
+{
+"do": "url",
+"name": "w1",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "e1-leave0",
+"label": "Take the experiment again",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "q",
+"label": "Found it",
+"settle": 0.9
+},
+{
+"do": "tap",
+"name": "e1-leave",
+"label": "Leave the experiment",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "url",
+"name": "w1b",
+"settle": 0
+},
+{
+"do": "bar",
+"name": "e1-return",
+"any": [
+"BackButton"
+],
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "e1-return-l",
+"settle": 0.3,
+"shot": true,
+"list": true
 },
 {
 "do": "open",
-"name": "t2",
-"path": "can-artificial-minds-feel/c03-two-reports.html",
-"has": "Human or Machine?",
-"settle": 1.2
+"name": "e2-0",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
+"has": "Try to find the one doing",
+"settle": 1.5,
+"shot": true
+},
+{
+"do": "tap",
+"name": "e2",
+"has": "Guess who wrote each one",
+"type": "link",
+"wait": 8,
+"settle": 2.2,
+"shot": true
 },
 {
 "do": "tap",
@@ -191,72 +238,85 @@
 },
 {
 "do": "card",
-"name": "g1",
+"name": "c",
 "want": "right",
 "settle": 1.4
 },
 {
-"do": "mark",
-"name": "m",
-"as": "t2a"
-},
-{
-"do": "rotate",
-"name": "t2a-side",
-"to": "left",
-"settle": 1.8,
-"shot": true,
-"list": true
-},
-{
-"do": "rotate",
-"name": "t2a-up",
-"to": "portrait",
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "moved",
-"name": "t2a-moved",
-"as": "t2a"
-},
-{
 "do": "tap",
-"name": "n1",
+"name": "n",
 "label": "Next",
 "settle": 1.2
 },
 {
-"do": "mark",
-"name": "m",
-"as": "t2b"
+"do": "card",
+"name": "c",
+"want": "wrong",
+"settle": 1.4
 },
 {
-"do": "rotate",
-"name": "t2b-side",
-"to": "left",
-"settle": 1.8,
+"do": "edge",
+"name": "e2-edge",
+"y": 0.5,
+"settle": 1.6,
 "shot": true,
 "list": true
 },
 {
-"do": "rotate",
-"name": "t2b-up",
-"to": "portrait",
-"settle": 1.8,
+"do": "url",
+"name": "w2",
+"settle": 0
+},
+{
+"do": "edge",
+"name": "e2-fwd",
+"right": true,
+"y": 0.5,
+"settle": 1.6,
 "shot": true
 },
 {
-"do": "moved",
-"name": "t2b-moved",
-"as": "t2b"
+"do": "shot",
+"name": "e2-fwd-l",
+"settle": 0.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0
+},
+{
+"do": "card",
+"name": "c",
+"want": "right",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "e2-leave",
+"label": "Leave the experiment",
+"settle": 2.5,
+"shot": true
 },
 {
 "do": "open",
-"name": "t3",
-"path": "can-artificial-minds-feel/c05-grammar-trap.html",
-"has": "The Grammar Trap",
-"settle": 1.2
+"name": "e3-0",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
+"has": "Try to find the one doing",
+"settle": 1.5,
+"shot": true
+},
+{
+"do": "tap",
+"name": "e3",
+"has": "Take the word I out",
+"type": "link",
+"wait": 8,
+"settle": 2.2,
+"shot": true
 },
 {
 "do": "tap",
@@ -271,31 +331,10 @@
 "settle": 1
 },
 {
-"do": "mark",
-"name": "m",
-"as": "t3a"
-},
-{
-"do": "rotate",
-"name": "t3a-side",
-"to": "left",
-"settle": 1.8,
-"shot": true,
-"list": true
-},
-{
 "do": "tap",
 "name": "w3",
 "label": "Lift out “I”",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "rotate",
-"name": "t3-up",
-"to": "portrait",
-"settle": 1.8,
-"shot": true
+"settle": 1
 },
 {
 "do": "tap",
@@ -305,233 +344,320 @@
 },
 {
 "do": "tap",
-"name": "t3-mean",
+"name": "m",
 "label": "What does this mean?",
 "settle": 1
 },
 {
-"do": "drag",
-"name": "t3-low",
-"x1": 0.5,
-"y1": 0.75,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 1200,
-"shot": true,
-"settle": 0.9
-},
-{
-"do": "mark",
-"name": "m",
-"as": "t3b"
-},
-{
-"do": "rotate",
-"name": "t3b-side",
-"to": "left",
-"settle": 1.8,
-"shot": true,
-"list": true
-},
-{
-"do": "rotate",
-"name": "t3b-up",
-"to": "portrait",
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "moved",
-"name": "t3b-moved",
-"as": "t3b"
-},
-{
-"do": "open",
-"name": "t4-first",
-"path": "can-artificial-minds-feel/c09-stitched-movie.html",
-"has": "The Stitched Movie",
-"settle": 1.5,
-"shot": true,
-"list": true
-},
-{
-"do": "mark",
-"name": "m",
-"as": "t4z"
-},
-{
-"do": "rotate",
-"name": "t4z-side",
-"to": "left",
-"settle": 1.8,
-"shot": true,
-"list": true
-},
-{
-"do": "rotate",
-"name": "t4z-up",
-"to": "portrait",
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "moved",
-"name": "t4z-moved",
-"as": "t4z"
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 2.2
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Give me a hint",
-"settle": 1.4
-},
-{
-"do": "mark",
-"name": "m",
-"as": "t4a"
-},
-{
-"do": "rotate",
-"name": "t4a-side",
-"to": "left",
-"settle": 1.8,
-"shot": true,
-"list": true
-},
-{
-"do": "change",
-"name": "t4-found",
-"pic": "eggs",
+"do": "edge",
+"name": "e3-edge",
+"y": 0.5,
 "settle": 1.6,
 "shot": true,
 "list": true
 },
 {
-"do": "rotate",
-"name": "t4-up",
-"to": "portrait",
-"settle": 1.8,
+"do": "bar",
+"name": "e3-fwd",
+"any": [
+"ForwardButton",
+"Forward"
+],
+"wait": 1,
+"settle": 1.2
+},
+{
+"do": "edge",
+"name": "e3-fwd2",
+"right": true,
+"y": 0.5,
+"settle": 1.6,
 "shot": true
+},
+{
+"do": "edge",
+"name": "e3-edge2",
+"y": 0.5,
+"settle": 1.6,
+"shot": true,
+"list": true
+},
+{
+"do": "edge",
+"name": "e3-edge3",
+"y": 0.5,
+"settle": 1.6,
+"shot": true,
+"list": true
+},
+{
+"do": "url",
+"name": "w3",
+"settle": 0
+},
+{
+"do": "edge",
+"name": "e3-fwd3",
+"right": true,
+"y": 0.5,
+"settle": 1.6,
+"shot": true
+},
+{
+"do": "shot",
+"name": "e3-l",
+"settle": 0.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "e3-leave",
+"label": "Leave the experiment",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "open",
+"name": "e4-0",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
+"has": "Try to find the one doing",
+"settle": 1.5,
+"shot": true
+},
+{
+"do": "tap",
+"name": "e4",
+"has": "Check whether experience really",
+"type": "link",
+"wait": 8,
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2
+},
+{
+"do": "tap",
+"name": "sh",
+"label": "Show me",
+"settle": 1.2
 },
 {
 "do": "tap",
 "name": "n1",
 "label": "Next picture",
-"settle": 1.6
+"settle": 1.8
 },
 {
 "do": "tap",
-"name": "s2",
+"name": "e4-back",
+"label": "Back",
+"settle": 1.8,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "sh",
 "label": "Show me",
 "settle": 1.2
 },
 {
 "do": "tap",
-"name": "n2",
+"name": "n1",
 "label": "Next picture",
-"settle": 1.6
+"settle": 1.8
 },
 {
-"do": "tap",
-"name": "s3",
-"label": "Show me",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "n3",
-"label": "Next: Close the gaps",
-"settle": 1
-},
-{
-"do": "tap",
-"name": "t4-one",
-"has": "Two days",
-"type": "button",
-"settle": 0.8
-},
-{
-"do": "mark",
-"name": "m",
-"as": "t4b"
-},
-{
-"do": "rotate",
-"name": "t4b-side",
-"to": "left",
-"settle": 1.8,
+"do": "edge",
+"name": "e4-edge",
+"y": 0.5,
+"settle": 1.6,
 "shot": true,
 "list": true
 },
 {
-"do": "rotate",
-"name": "t4b-up",
-"to": "portrait",
-"settle": 1.8,
+"do": "url",
+"name": "w4",
+"settle": 0
+},
+{
+"do": "edge",
+"name": "e4-fwd",
+"right": true,
+"y": 0.5,
+"settle": 1.6,
 "shot": true
 },
 {
-"do": "moved",
-"name": "t4b-moved",
-"as": "t4b"
-},
-{
-"do": "tap",
-"name": "t4-all",
-"label": "Close all the gaps",
-"settle": 1.5
-},
-{
-"do": "tap",
-"name": "t4-mean",
-"label": "What does this mean?",
-"settle": 1,
-"shot": true
-},
-{
-"do": "mark",
-"name": "m",
-"as": "t4c"
-},
-{
-"do": "rotate",
-"name": "t4c-side",
-"to": "left",
-"settle": 1.8,
+"do": "shot",
+"name": "e4-l",
+"settle": 0.3,
 "shot": true,
 "list": true
 },
 {
-"do": "rotate",
-"name": "t4c-up",
-"to": "portrait",
-"settle": 1.8,
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2
+},
+{
+"do": "tap",
+"name": "e4-back0",
+"label": "Back",
+"settle": 1.2,
 "shot": true
 },
 {
-"do": "moved",
-"name": "t4c-moved",
-"as": "t4c"
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2
+},
+{
+"do": "tap",
+"name": "e4-leave",
+"label": "Leave the experiment",
+"settle": 2.5,
+"shot": true
 },
 {
 "do": "open",
-"name": "t5",
-"path": "can-artificial-minds-feel/c08-where-light-begins.html",
-"has": "Where the Light Begins",
-"settle": 1.2
+"name": "e5-0",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#s4-5",
+"has": "Draw the line where",
+"settle": 1.5,
+"shot": true
+},
+{
+"do": "tap",
+"name": "e5",
+"has": "Draw the line where feeling ends",
+"type": "link",
+"wait": 8,
+"settle": 2.2,
+"shot": true
+},
+{
+"do": "url",
+"name": "w5",
+"settle": 0
+},
+{
+"do": "line",
+"name": "e5-d0",
+"which": "black",
+"to": 3,
+"settle": 0,
+"after": 0.45,
+"ox": -14,
+"dx": 250,
+"secs": 0.25,
+"shot": true
+},
+{
+"do": "line",
+"name": "e5-d1",
+"which": "black",
+"to": 8,
+"settle": 0,
+"after": 0.45,
+"ox": -15,
+"dx": 300,
+"secs": 0.12,
+"shot": false
+},
+{
+"do": "line",
+"name": "e5-d2",
+"which": "black",
+"to": 2,
+"settle": 0,
+"after": 0.45,
+"ox": -14,
+"dx": 280,
+"secs": 0.5,
+"shot": false
+},
+{
+"do": "line",
+"name": "e5-d3",
+"which": "black",
+"to": 9,
+"settle": 0,
+"after": 0.45,
+"ox": -12,
+"dx": 200,
+"secs": 0.08,
+"shot": false
+},
+{
+"do": "line",
+"name": "e5-d4",
+"which": "black",
+"to": 5,
+"settle": 0,
+"after": 0.45,
+"ox": -15,
+"dx": 320,
+"secs": 0.9,
+"shot": false
+},
+{
+"do": "line",
+"name": "e5-d5",
+"which": "black",
+"to": 1,
+"settle": 0,
+"after": 0.45,
+"ox": -15,
+"dx": 300,
+"secs": 0.2,
+"shot": true
+},
+{
+"do": "url",
+"name": "w5b",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "e5-still",
+"settle": 0.3,
+"shot": true,
+"list": true
+},
+{
+"do": "edge",
+"name": "e5-edge",
+"y": 0.62,
+"settle": 1.6,
+"shot": true,
+"list": true
+},
+{
+"do": "url",
+"name": "w5c",
+"settle": 0
+},
+{
+"do": "edge",
+"name": "e5-fwd",
+"right": true,
+"y": 0.5,
+"settle": 1.6,
+"shot": true
 },
 {
 "do": "line",
 "name": "b",
 "which": "black",
-"to": 4,
+"to": 5,
 "settle": 0,
 "after": 0.45
 },
@@ -539,123 +665,30 @@
 "do": "line",
 "name": "r",
 "which": "red",
-"to": 7,
+"to": 8,
 "settle": 0,
 "after": 0.45
 },
 {
-"do": "lines",
-"name": "lines",
-"settle": 0
-},
-{
-"do": "mark",
+"do": "tap",
 "name": "m",
-"as": "t5a"
+"label": "What does this mean?",
+"settle": 1.5
 },
 {
-"do": "rotate",
-"name": "t5a-side",
-"to": "left",
-"settle": 1.8,
+"do": "edge",
+"name": "e5-end-edge",
+"y": 0.5,
+"settle": 1.6,
 "shot": true,
 "list": true
-},
-{
-"do": "lines",
-"name": "lines",
-"settle": 0
-},
-{
-"do": "line",
-"name": "b2",
-"which": "black",
-"to": 6,
-"settle": 0,
-"after": 0.45,
-"shot": true
-},
-{
-"do": "line",
-"name": "r2",
-"which": "red",
-"to": 2,
-"settle": 0,
-"after": 0.45,
-"shot": true
-},
-{
-"do": "rotate",
-"name": "t5-up",
-"to": "portrait",
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "lines",
-"name": "lines",
-"settle": 0
-},
-{
-"do": "turnheld",
-"name": "t5-held",
-"settle": 1,
-"shot": true
-},
-{
-"do": "lines",
-"name": "lines",
-"settle": 0
-},
-{
-"do": "rotate",
-"name": "t5-up2",
-"to": "portrait",
-"settle": 1.8,
-"shot": true
 },
 {
 "do": "tap",
-"name": "t5-mean",
-"label": "What does this mean?",
-"settle": 1.4
-},
-{
-"do": "drag",
-"name": "t5-low",
-"x1": 0.5,
-"y1": 0.75,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 1200,
-"shot": true,
-"settle": 0.9
-},
-{
-"do": "mark",
-"name": "m",
-"as": "t5b"
-},
-{
-"do": "rotate",
-"name": "t5b-side",
-"to": "left",
-"settle": 1.8,
-"shot": true,
-"list": true
-},
-{
-"do": "rotate",
-"name": "t5b-up",
-"to": "portrait",
-"settle": 1.8,
+"name": "e5-leave",
+"label": "Leave the experiment",
+"settle": 2.5,
 "shot": true
-},
-{
-"do": "moved",
-"name": "t5b-moved",
-"as": "t5b"
 }
 ]
 }

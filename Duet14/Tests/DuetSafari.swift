@@ -4,7 +4,7 @@ import XCTest
 /// It waits for DUET_DIR/in/<n>.json (a list of steps), acts with real fingers, saves pictures and a log to DUET_DIR/out/<n>/.
 /// The page is the public copy of the site on this machine; "live" opens one of the five pages of the live site and nothing else.
 final class DuetSafari: XCTestCase {
-    private let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+    private var safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
     private let board = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     private var root = "", dir = "", port = "0", lines: [String] = [], issues: [String] = [], count = 0, duoOpen = false
     private var marks: [String: [Item]] = [:], filmStart: Date?
@@ -211,6 +211,10 @@ final class DuetSafari: XCTestCase {
             _ = safari.wait(for: .runningForeground, timeout: 15)
             if let h = s["has"] as? String { return "\(t): \(r), " + (find(["has": h, "wait": 20]) == nil ? "NOT SHOWN '\(h)'" : "there: '\(h)'") }
             return "\(t): \(r)"
+        case "inapp":   // the same page in a web view set as the app's own
+            safari = XCUIApplication(); safari.launchEnvironment["DUET_PAGE"] = "http://127.0.0.1:\(port)/" + (s["path"] as? String ?? ""); safari.launch()
+            return find(["has": s["has"] as? String ?? "", "wait": 20]) == nil ? "NOT SHOWN" : "shown in the small app's web view"
+        case "insafari": safari.terminate(); safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari"); safari.activate(); return "back to Safari"
         case "shot": return ""
         case "wait": nap(num(s, "seconds", 1)); return "waited"
         case "list": list(name, all: yes(s, "all")); return "listed"

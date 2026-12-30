@@ -1,7 +1,7 @@
-Turning, clumsy fingers, the keyboard again
+The app's own kind of web view, back at every step, away and back
 app: the website at 6c1a41f
 devices: se max duo mini
 site: 6c1a41f52345f7e791e73c03478be8210c5ea505
 wait: 5
 where: mac
-try: 153408
+try: 154532

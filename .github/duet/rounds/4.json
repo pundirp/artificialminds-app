@@ -1,3 +1,370 @@
 {
-"end": []
+"all": [
+{
+"do": "open",
+"name": "d0-first",
+"path": "can-artificial-minds-feel/c03-two-reports.html",
+"has": "Human or Machine?",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "d0-start",
+"label": "Start",
+"settle": 1.0,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "d0-g1",
+"label": "Human",
+"settle": 1.25,
+"shot": false,
+"list": false
+},
+{
+"do": "tap",
+"name": "d0-n1",
+"label": "Next",
+"settle": 0.95,
+"shot": false
+},
+{
+"do": "tap",
+"name": "d0-g2",
+"label": "Human",
+"settle": 1.25,
+"shot": false,
+"list": false
+},
+{
+"do": "tap",
+"name": "d0-n2",
+"label": "Next",
+"settle": 0.95,
+"shot": false
+},
+{
+"do": "tap",
+"name": "d0-g3",
+"label": "Human",
+"settle": 1.25,
+"shot": false,
+"list": false
+},
+{
+"do": "tap",
+"name": "d0-n3",
+"label": "Next",
+"settle": 0.95,
+"shot": false
+},
+{
+"do": "tap",
+"name": "d0-g4",
+"label": "Human",
+"settle": 1.25,
+"shot": false,
+"list": false
+},
+{
+"do": "tap",
+"name": "d0-n4",
+"label": "Next",
+"settle": 0.95,
+"shot": false
+},
+{
+"do": "tap",
+"name": "d0-g5",
+"label": "Human",
+"settle": 1.25,
+"shot": false,
+"list": false
+},
+{
+"do": "tap",
+"name": "d0-n5",
+"label": "Next",
+"settle": 0.95,
+"shot": false
+},
+{
+"do": "tap",
+"name": "d0-g6",
+"label": "Human",
+"settle": 1.25,
+"shot": false,
+"list": false
+},
+{
+"do": "tap",
+"name": "d0-n6",
+"label": "Next",
+"settle": 0.95,
+"shot": false
+},
+{
+"do": "tap",
+"name": "d0-g7",
+"label": "Human",
+"settle": 1.25,
+"shot": false,
+"list": false
+},
+{
+"do": "tap",
+"name": "d0-n7",
+"label": "Next",
+"settle": 0.95,
+"shot": false
+},
+{
+"do": "tap",
+"name": "d0-g8",
+"label": "Human",
+"settle": 1.25,
+"shot": false,
+"list": false
+},
+{
+"do": "tap",
+"name": "d0-n8",
+"label": "See results",
+"settle": 0.95,
+"shot": false
+},
+{
+"do": "shot",
+"name": "d0-end",
+"settle": 0.5,
+"shot": true,
+"list": true
+},
+{
+"do": "drag",
+"name": "d0-down1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 700,
+"shot": true,
+"settle": 0.1
+},
+{
+"do": "drag",
+"name": "d0-down2",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 700,
+"shot": true,
+"settle": 0.1
+},
+{
+"do": "quick",
+"name": "d0-tap",
+"label": "Take the experiment again",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "read",
+"name": "d0-r",
+"texts": [
+"You got",
+"Start"
+]
+},
+{
+"do": "open",
+"name": "d1-first",
+"path": "can-artificial-minds-feel/c03-two-reports.html",
+"has": "Human or Machine?",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "d1-start",
+"label": "Start",
+"settle": 1.0,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "d1-g1",
+"label": "Human",
+"settle": 1.25,
+"shot": false,
+"list": false
+},
+{
+"do": "tap",
+"name": "d1-n1",
+"label": "Next",
+"settle": 0.95,
+"shot": false
+},
+{
+"do": "tap",
+"name": "d1-g2",
+"label": "Human",
+"settle": 1.25,
+"shot": false,
+"list": false
+},
+{
+"do": "tap",
+"name": "d1-n2",
+"label": "Next",
+"settle": 0.95,
+"shot": false
+},
+{
+"do": "tap",
+"name": "d1-g3",
+"label": "Human",
+"settle": 1.25,
+"shot": false,
+"list": false
+},
+{
+"do": "tap",
+"name": "d1-n3",
+"label": "Next",
+"settle": 0.95,
+"shot": false
+},
+{
+"do": "tap",
+"name": "d1-g4",
+"label": "Human",
+"settle": 1.25,
+"shot": false,
+"list": false
+},
+{
+"do": "tap",
+"name": "d1-n4",
+"label": "Next",
+"settle": 0.95,
+"shot": false
+},
+{
+"do": "tap",
+"name": "d1-g5",
+"label": "Human",
+"settle": 1.25,
+"shot": false,
+"list": false
+},
+{
+"do": "tap",
+"name": "d1-n5",
+"label": "Next",
+"settle": 0.95,
+"shot": false
+},
+{
+"do": "tap",
+"name": "d1-g6",
+"label": "Human",
+"settle": 1.25,
+"shot": false,
+"list": false
+},
+{
+"do": "tap",
+"name": "d1-n6",
+"label": "Next",
+"settle": 0.95,
+"shot": false
+},
+{
+"do": "tap",
+"name": "d1-g7",
+"label": "Human",
+"settle": 1.25,
+"shot": false,
+"list": false
+},
+{
+"do": "tap",
+"name": "d1-n7",
+"label": "Next",
+"settle": 0.95,
+"shot": false
+},
+{
+"do": "tap",
+"name": "d1-g8",
+"label": "Human",
+"settle": 1.25,
+"shot": false,
+"list": false
+},
+{
+"do": "tap",
+"name": "d1-n8",
+"label": "See results",
+"settle": 0.95,
+"shot": false
+},
+{
+"do": "shot",
+"name": "d1-end",
+"settle": 0.5,
+"shot": true,
+"list": true
+},
+{
+"do": "drag",
+"name": "d1-down1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 700,
+"shot": true,
+"settle": 1.5
+},
+{
+"do": "drag",
+"name": "d1-down2",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 700,
+"shot": true,
+"settle": 1.5
+},
+{
+"do": "quick",
+"name": "d1-tap",
+"label": "Take the experiment again",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "read",
+"name": "d1-r",
+"texts": [
+"You got",
+"Start"
+]
+}
+]
 }
