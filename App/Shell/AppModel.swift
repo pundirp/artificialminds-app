@@ -390,9 +390,11 @@ final class AppModel {
         launch = LaunchState.resolve(hasIndex: index != nil, online: online, loading: false)
         openPending()
         #if DEBUG
-        if let later = TestSwitch.askAgainAt {
-            try? await Task.sleep(for: .seconds(later))
-            await refresh(force: true)
+        if let pause = TestSwitch.askAgainAt {
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(pause))
+                await refresh(force: true)
+            }
         }
         #endif
     }
@@ -623,7 +625,7 @@ final class AppModel {
             },
             isThere: { self.setLink { $0.siteAnswered() }; self.probedOffline = false },
             askForTheList: { await self.refresh(force: $0) },
-            owes: { let list = await self.sync.owed; return list || self.searchOwed },
+            owes: { let list = await self.sync.owed; return list || self.words.owed },
             isGone: { self.link.siteFailed },
             pause: { try? await Task.sleep(for: .seconds($0)) }))
     }
@@ -670,7 +672,7 @@ final class AppModel {
         switch outcome {
         case .updated:
             changed = true
-            searchOwed = true
+            words.aListCame()
             await ListHandle.rest()
             // Another refresh can have put the same list in while this one waited.
             if let i = await sync.current, i != index { apply(i) }
@@ -684,7 +686,7 @@ final class AppModel {
             if Self.isConnectionFailure(e) { noteNetworkFailure(e) }
         case .rejected, .skipped, .unchanged:
             // The connection can go between the list and the words for Search, and the list then says "unchanged" from there on.
-            if searchOwed { await refreshSearchIndex() }
+            if words.owed { await refreshSearchIndex() }
         }
         // With nothing new, a pass that is running finishes rather than starting again on every return to the app.
         planKeeping(restart: changed)
@@ -788,30 +790,20 @@ final class AppModel {
         installSearch(source)
     }
 
-    /// The words for Search that belong to the newest list are still to come. Kept beside them, since the app can be quit in between, and the
-    /// site then says of its list alone that nothing is new.
-    private var searchOwed: Bool {
-        get { FileManager.default.fileExists(atPath: Self.searchDebt.path) }
-        set { if newValue { try? Data().write(to: Self.searchDebt) } else { try? FileManager.default.removeItem(at: Self.searchDebt) } }
-    }
-    private static let searchDebt = AppPaths.index.appendingPathComponent("search-owed")
+    /// The words for Search on the site, and whether they are still to come.
+    @ObservationIgnored private lazy var words = WordsForSearch(client: client, folder: AppPaths.index) { Self.isConnectionFailure($0) }
 
     private func refreshSearchIndex() async {
         guard let index else { return }
-        let r: HTTPResponse
-        do {
-            r = try await client.send(HTTPRequest(url: SiteURL.root.appendingPathComponent("search-index.json")))
-        } catch {
-            if Self.isConnectionFailure(error) { noteNetworkFailure(error) } else { searchOwed = false }
-            return
+        switch await words.ask(isStillTheList: { self.index == index }) {
+        case .nothing: break
+        case .noConnection(let error): noteNetworkFailure(error)
+        case .came(let source, let body):
+            await ListHandle.rest()              // results can stand in a list too
+            guard self.index == index else { return }
+            words.keep(body)
+            installSearch(source)
         }
-        guard self.index == index else { return }
-        searchOwed = false
-        guard r.status == 200, let s = try? SearchIndex.decode(r.body) else { return }
-        await ListHandle.rest()                  // results can stand in a list too
-        guard self.index == index else { return }
-        try? r.body.write(to: AppPaths.index.appendingPathComponent("search-index.json"), options: .atomic)
-        installSearch(s)
     }
 
     /// Fetches what the app keeps by itself, in the background, unless in Low Data Mode. With `restart` false (a return

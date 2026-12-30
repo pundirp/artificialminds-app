@@ -1,8 +1,8 @@
 import XCTest
 
 final class KeyboardTests: FingerCase {
-    /// Escape on an attached keyboard closes every screen: a picture, Settings, Search, an essay after a tap on its words, a part of its appendix before the essay, and two experiments, one after its
-    /// field was typed in. A panel over any of them closes alone, and the next Escape is for what stood under it. The arrow keys change the picture.
+    /// Escape on an attached keyboard closes every screen: a picture, Settings, Search and two experiments, one after its field was typed in.
+    /// A panel over any of them closes alone, and the next Escape is for what stood under it. The arrow keys change the picture.
     func testEscapeClosesEveryScreen() throws {
         try needsTheTestKeyboard()
         launch(.fresh, [Self.namedPictures])
@@ -29,6 +29,29 @@ final class KeyboardTests: FingerCase {
         press(.escape)
         goes(app.textFields["search-field"].firstMatch, "Search, after Escape")
 
+        openExperiment("where-the-light-begins")
+        tap(inFront(buttons("Share")), "Share over the experiment")
+        closesAlone(any("share-heading"), "the share panel", over: app.readerLogo)
+        press(.escape)
+        goes(app.readerLogo, "Where the Light Begins, after Escape")
+        openExperiment("mirror-search")
+        for name in ["Begin", "Skip"] {
+            bring(app.webViews.buttons[name].firstMatch, name)
+            tap(app.webViews.buttons[name].firstMatch, name)
+        }
+        typeWords("sea", into: app.webViews.textFields.firstMatch, "the field for one line")
+        tap(inFront(buttons("Share")), "Share, while the page's field has the keys")
+        closesAlone(any("share-heading"), "the share panel", over: app.readerLogo)
+        tap(app.webViews.buttons["File it"].firstMatch, "File it")
+        goes(app.keyboards.firstMatch, "the keyboard, after File it")
+        press(.escape)
+        goes(app.readerLogo, "The Mirror Search, after typing and Escape")
+    }
+
+    /// Over an essay Escape closes one thing at a time: a panel, then an open part of the appendix, then the essay, also after a tap on the page.
+    func testEscapeOverAnEssayClosesOneThingAtATime() throws {
+        try needsTheTestKeyboard()
+        launch(.fresh)
         openEssay(.law)
         guard let words = pageWordsInSight().first(where: { $0.label.count > 60 }) else { return XCTFail("no words to tap") }
         tapWhere(words.frame)                // from here on the page has the keys
@@ -61,24 +84,6 @@ final class KeyboardTests: FingerCase {
             press(.escape)
             goes(app.readerLogo, "the essay, after a second Escape")
         }
-
-        openExperiment("where-the-light-begins")
-        tap(inFront(buttons("Share")), "Share over the experiment")
-        closesAlone(any("share-heading"), "the share panel", over: app.readerLogo)
-        press(.escape)
-        goes(app.readerLogo, "Where the Light Begins, after Escape")
-        openExperiment("mirror-search")
-        for name in ["Begin", "Skip"] {
-            bring(app.webViews.buttons[name].firstMatch, name)
-            tap(app.webViews.buttons[name].firstMatch, name)
-        }
-        typeWords("sea", into: app.webViews.textFields.firstMatch, "the field for one line")
-        tap(inFront(buttons("Share")), "Share, while the page's field has the keys")
-        closesAlone(any("share-heading"), "the share panel", over: app.readerLogo)
-        tap(app.webViews.buttons["File it"].firstMatch, "File it")
-        goes(app.keyboards.firstMatch, "the keyboard, after File it")
-        press(.escape)
-        goes(app.readerLogo, "The Mirror Search, after typing and Escape")
 
         // At the largest sizes of the text Contents is a sheet on an iPad too.
         launch(textSize: "AccessibilityM")

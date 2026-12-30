@@ -197,6 +197,7 @@ jobs:
               xcrun xcresulttool export attachments --path "$bundle" --output-path ".gate/pictures-$name" > /dev/null || true
               python3 Tests/gate/pictures.py ".gate/pictures-$name" "gate-out/screen-$name.json" "gate-out/pictures-$name"
             done
+            { python3 Tests/gate/crashes.py .gate/sims.txt "$T0" || true; } | python3 -u Tests/gate/scrub.py | tee -a gate-out/notes.txt
             find gate-out -name '*[*?:"<>|]*' -delete          # GitHub refuses a whole upload for one such name
             echo "{\"started_at\": $T0, \"ended_at\": $(date +%s), \"attempt\": $GITHUB_RUN_ATTEMPT, \"build_seconds\": $(cat .gate/build-seconds || echo 0)}" > gate-out/mac.json
           } | python3 -u Tests/gate/scrub.py

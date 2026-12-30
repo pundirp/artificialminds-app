@@ -25,7 +25,7 @@ def tool(name):
     return module
 
 
-join_main, ask_github, release_build, pictures, stalls = (tool(n) for n in ("join_main", "ask_github", "release_build", "pictures", "stalls"))
+join_main, ask_github, release_build, pictures, stalls, crashes = (tool(n) for n in ("join_main", "ask_github", "release_build", "pictures", "stalls", "crashes"))
 
 
 class Folder(unittest.TestCase):
@@ -294,6 +294,70 @@ class Stalls(unittest.TestCase):
     def test_the_main_thread_alone_and_no_path(self):
         report = "Path: /somewhere/App\nCall graph:\n    90 Thread_1   DispatchQueue_1: com.apple.main-thread  (serial)\n    + 90 start  (in dyld) + 6992  [0x18f]\n    90 Thread_2\n    + 90 other\n\nBinary Images:\n /somewhere/App\n"
         self.assertEqual(stalls.main_thread(report), ["90 Thread_1   DispatchQueue_1: com.apple.main-thread  (serial)", "    + 90 start  (in dyld) + 6992"])
+
+
+class Crashes(Folder):
+    HOME = "/" + "Users/somebody"
+
+    def report(self, name, sim, when=200, **more):
+        body = {"procPath": f"{self.HOME}/Devices/{sim}/ArtificialMinds.app/ArtificialMinds", "faultingThread": 1,
+                "exception": {"type": "EXC_BAD_ACCESS", "signal": "SIGSEGV", "subtype": "KERN_INVALID_ADDRESS at 0x40", "codes": "0x1, 0x40"},
+                "termination": {"indicator": "Segmentation fault: 11", "byProc": "exc handler"}, "asi": {"lib": [self.HOME + "/a note"]},
+                "usedImages": [{"name": "libobjc.A.dylib", "path": self.HOME + "/libobjc.A.dylib"}],
+                "threads": [{"frames": [{"symbol": "the_main_thread", "imageIndex": 0}]},
+                            {"queue": "am.queue", "frames": [{"symbol": "objc_msgSend", "imageIndex": 0}, {"imageIndex": 0},
+                                                            {"symbol": "static KeepPass.finish(_:index:)", "sourceFile": self.HOME + "/KeepPass.swift"}]}], **more}
+        self.put(name, (json.dumps({"app_name": "ArtificialMinds"}) + "\n" + json.dumps(body)).encode())
+        os.utime(os.path.join(self.root, name), (when, when))
+
+    def told(self):
+        self.put("sims.txt", b"1 AAAA-1\n2 BBBB-2\n")
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            crashes.main(os.path.join(self.root, "sims.txt"), "100", self.root)
+        return out.getvalue()
+
+    def test_the_kind_the_codes_and_the_functions_and_no_path(self):
+        self.report("ArtificialMinds-1.ips", "BBBB-2")
+        said = self.told()
+        self.assertEqual(said, "GATE the app crashed on simulator 2: EXC_BAD_ACCESS, SIGSEGV, KERN_INVALID_ADDRESS 0x40, 0x1 0x40, "
+                               "on thread 1 (am.queue): objc_msgSend < ? in libobjc.A.dylib < static KeepPass.finish(_:index:)\n")
+        self.report("ArtificialMinds-1.ips", "BBBB-2", exception={"type": self.HOME, "codes": "0x1 " + self.HOME}, usedImages=[], threads=[{"name": self.HOME}], faultingThread=0)
+        self.assertNotIn("/", self.told())
+
+    def test_what_is_no_name_of_a_function_a_queue_or_a_module_stays_out(self):
+        odd = ["somebody@example.com", "Somebodys-MacBook.local", "0A1B2C3D-0A1B-0A1B-0A1B-0A1B2C3D4E5F", "Holiday Photos", self.HOME + "/Holiday Photos/x"]
+        for word in odd:
+            self.report("ArtificialMinds-1.ips", "AAAA-1", exception={k: word for k in ("type", "signal", "subtype", "codes")}, termination={"namespace": word, "code": 1, "indicator": word},
+                        usedImages=[{"name": word}], faultingThread=0, threads=[{"queue": word, "frames": [{"symbol": word}, {"imageIndex": 0}, {"symbol": "f(_:) in " + word}]}])
+            said = self.told()
+            for part in re.findall(r"[A-Za-z0-9]{4,}", word):
+                self.assertNotIn(part, said.partition(": ")[2], word)
+            self.assertIn("f(_:) in ?", said)
+
+    def test_the_names_that_real_reports_have_come_through_whole(self):
+        real = ["closure #1 in closure #1 in _assertionFailure(_:_:file:line:flags:)", "static AppModel.aCrashMadeOnPurpose(_:)", "-[NSString commonPrefixWithString:options:]",
+                "partial apply for closure #6 in AppModel.start()", "__52-[AXBinaryMonitor _processLoadedImagesMatchingName:]_block_invoke", "CFRetain", "_pthread_wqthread",
+                "thunk for @escaping @callee_guaranteed @Sendable () -> ()", "specialized Slice.withContiguousStorageIfAvailable<A>(_:)", "WebCore::Page::go(int, unsigned long) const",
+                "completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)"]
+        self.assertEqual([crashes.function(x) for x in real], real)
+        for queue in ("com.apple.main-thread", "com.apple.root.utility-qos.cooperative", "AXBinaryMonitorQueue", "am.stall-watch"):
+            self.assertEqual(crashes.shaped(crashes.QUEUE, queue, 80), queue)
+        self.assertIn("FRONTBOARD 0x8badf00d", crashes.told({"termination": {"namespace": "FRONTBOARD", "code": 0x8badf00d}}))
+
+    def test_only_a_crash_of_this_job(self):
+        self.report("ArtificialMinds-1.ips", "CCCC-3")                  # another job's simulator, or the owner's own
+        self.report("ArtificialMinds-2.ips", "AAAA-1", when=50)         # before this job
+        self.report("SomethingElse-3.ips", "AAAA-1")
+        self.assertEqual(self.told(), "")
+
+    def test_a_report_that_cannot_be_read_and_many(self):
+        self.put("ArtificialMinds-1.ips", b"AAAA-1\n{half")
+        self.assertEqual(self.told(), "GATE the app crashed on simulator ?: its report cannot be read\n")
+        self.put("ArtificialMinds-1.ips", b"AAAA-1\n" + b"[" * 200000)                   # nested so deep that reading it fails
+        self.assertEqual(self.told(), "GATE the app crashed on simulator ?: its report cannot be read\n")
+        for n in range(2, 10):
+            self.report(f"ArtificialMinds-{n}.ips", "AAAA-1")
+        self.assertEqual(len(self.told().splitlines()), crashes.MOST + 1)
 
 
 class Pictures(Folder):
