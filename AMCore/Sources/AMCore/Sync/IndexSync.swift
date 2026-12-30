@@ -75,6 +75,8 @@ public actor IndexSync {
     /// never replaces a newer one (SAN-2).
     var sent = 0
     var settled = 0
+    /// The newest request got no answer for want of a connection: the list is still to be asked for (SiteWatch).
+    public private(set) var owed = false
 
     public init(client: HTTPClient, folder: URL, address: URL = IndexSync.address) {
         self.client = client
@@ -90,14 +92,29 @@ public actor IndexSync {
 
     /// The index to draw at once: the last good copy, else the starter bundled with the app.
     /// Nil only when neither can be read: the first visit needs a connection.
+    /// After an update of the app its own list can be newer than the kept one. Then it is taken: the kept one would hide an essay that the app
+    /// carries until the website has answered.
     @discardableResult
     public func loadStored(starter: Data?) -> ContentIndex? {
-        if let d = try? Data(contentsOf: dataURL), let i = try? IndexDecoder.decode(d) {
+        if let d = try? Data(contentsOf: dataURL), !Self.isNewer(starter, than: d), let i = try? IndexDecoder.decode(d) {
             current = i; fromStarter = false
         } else if let s = starter, let i = try? IndexDecoder.decode(s) {
             current = i; fromStarter = true
         }
         return current
+    }
+
+    /// Whether this list was made later than that one, by the moment that each names (`generated`), and can be read.
+    static func isNewer(_ list: Data?, than kept: Data) -> Bool {
+        func made(_ d: Data) -> Date? {
+            // Found in the bytes: this runs at each start, before the first screen, and nothing else of the second list is needed.
+            guard let key = d.range(of: Data("\"generated\"".utf8)) else { return nil }
+            let words = String(decoding: d[key.upperBound...].prefix(60), as: UTF8.self).split(separator: "\"", omittingEmptySubsequences: false)
+            guard words.count > 2, words[0].allSatisfy({ $0 == ":" || $0.isWhitespace }) else { return nil }
+            return ISO8601DateFormatter().date(from: String(words[1]))
+        }
+        guard let list, let new = made(list), let old = made(kept), new > old else { return false }
+        return (try? IndexDecoder.decode(list)) != nil
     }
 
     /// Asks the website for a newer index, at most every 10 minutes unless `force`.
@@ -116,6 +133,7 @@ public actor IndexSync {
         do {
             response = try await client.send(HTTPRequest(url: address, headers: headers))
         } catch let e as NetError {
+            if number > settled, e == .offline || e == .timeout { owed = true }
             return .failed(e)
         } catch {
             return .failed(.other(String(describing: error)))
@@ -124,10 +142,11 @@ public actor IndexSync {
         if number < settled, response.status == 200 || response.status == 304 { return .unchanged }
         if response.status == 304 {
             settled = number
+            owed = false
             meta.lastSuccess = now; saveMeta()
             return .unchanged
         }
-        guard response.status == 200 else { return .failed(.status(response.status)) }
+        guard response.status == 200 else { owed = false; return .failed(.status(response.status)) }
         let fresh: ContentIndex
         do { fresh = try IndexDecoder.decode(response.body) } catch let e as IndexError {
             return .rejected(e)
@@ -143,6 +162,7 @@ public actor IndexSync {
         let old = current
         if let oldData = try? Data(contentsOf: dataURL), oldData == response.body, !fromStarter {
             settled = number
+            owed = false
             meta.etag = response.headers["etag"]; meta.lastSuccess = now; saveMeta()
             return .unchanged
         }
@@ -150,6 +170,7 @@ public actor IndexSync {
             return .failed(.other("could not keep the index"))
         }
         settled = number
+        owed = false
         current = fresh
         fromStarter = false
         meta.etag = response.headers["etag"]

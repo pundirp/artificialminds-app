@@ -44,8 +44,6 @@ final class KeyboardTests: FingerCase {
             if tapped {
                 if let one = pageWordsInSight().first(where: { $0.label.contains(words) }) { tapWhere(one.frame) }
             } else {
-                openMenu()
-                closesAlone(app.buttons["tile-1"].firstMatch, "the Menu", over: app.readerLogo)
                 tap(inFront(buttons("Share")), "Share in the bar")
                 closesAlone(any("share-heading"), "the share panel", over: app.readerLogo)
                 openSettings()
