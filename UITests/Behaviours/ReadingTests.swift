@@ -249,7 +249,7 @@ final class ReadingTests: FingerCase {
         // A tap is short, and the title is seen to give all the same: for a moment it looks neither as before nor as after.
         let film = watching(after: 0.6) { tap(first, "the first row of the appendix") }
         until("the first part stands open under its row") { pageHas(inFirst) }
-        let opened = settledLook(title), given = film.map { pixels(title, in: $0) }.map { min($0.differs(from: closed), $0.differs(from: opened)) }
+        let opened = settledLook(title), given = film.map { look(title, in: $0) }.map { min($0.differs(from: closed), $0.differs(from: opened)) }
         say("the row's title in a short tap, as unlike the closed and the open one: \(given.map { String(format: "%.3f", $0) })")
         XCTAssertGreaterThan(given.max() ?? 0, 0.02, "the row gives under a short tap")
         XCTAssertEqual(atRest(first).minY, stood.minY, accuracy: 3, "the row stays where the finger met it")
