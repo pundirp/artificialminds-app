@@ -72,6 +72,7 @@ def page_files(page, html):
     out = []
     for u in urls:
         if u.startswith("data:") or u.startswith("#"): continue
+        if "'+" in u or "+'" in u: continue   # put together by a script (Where the Light Begins): the crawl below finds the files
         a = clean(urllib.parse.urljoin(page, u))
         if a.startswith(SITE) and "zgo" not in a: out.append(a)
     return sorted(set(out))

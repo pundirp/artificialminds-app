@@ -95,14 +95,14 @@
   const words = roots.flatMap((root) => { const all = [], walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); for (let n; (n = walk.nextNode());) all.push(n); return all; });
   for (const n of words) {
     const e = n.parentElement;
-    if (!n.data.trim() || !e || out(e)) continue;
+    if (!n.data.trim() || !e || out(e) || style(e).visibility !== 'visible') continue;
     range.selectNodeContents(n);
     const drawing = outerSVG(e), { list, lines } = cutters(drawing ? drawing.parentElement : e), tilt = turned(e);
     if (lines) continue;
     for (const q of range.getClientRects()) {
       if (q.width < 2 || q.height < 4) continue;
       const before = faults.length;
-      let l = q.left, r = q.right, [a, b] = tilt ? [q.top, q.bottom] : ink(e, q), gone = false, scrolls = false;
+      let l = q.left, r = q.right, [a, b] = tilt ? [q.top, q.bottom] : ink(e, q), gone = false, scrolls = false, dots = false;
       if (drawing) {
         const d = drawing.getBoundingClientRect(), over = Math.max(r - d.right, d.left - l), down = Math.max(b - d.bottom, d.top - a);
         if (style(drawing).overflowX !== 'visible' && (over > 3 || down > (b - a) * .2 + 1)) add('CUT', e, n.data, Math.max(over, down), q);
@@ -113,10 +113,12 @@
         if (!across && c.x !== 'visible' && !scrolls && !c.dots) { const by = Math.max(r - c.r.right, c.r.left - l); if (by > 2) add('CUT', e, n.data, by, q); }
         if (!along && c.y !== 'visible' && !scrolls && !c.fades) { const by = Math.max(b - c.r.bottom, c.r.top - a); if (by > (b - a) * .15 + 1) add('CUT', e, n.data, by, q); }
         if (across || along) scrolls = true;
+        if (c.dots) dots = true;      // the line ends in dots at this box's edge
         l = Math.max(l, c.r.left); r = Math.min(r, c.r.right); a = Math.max(a, c.r.top); b = Math.min(b, c.r.bottom);
       }
       if (gone) continue;
-      if (!scrolls && faults.length === before && (q.right > W + 1 || q.left < -1)) add('OFFSCREEN', e, n.data, Math.max(q.right - W, -q.left), q);
+      const right = dots ? r : q.right;
+      if (!scrolls && faults.length === before && (right > W + 1 || q.left < -1)) add('OFFSCREEN', e, n.data, Math.max(right - W, -q.left), q);
       texts.push({ e, n, t: n.data, l, r, a, b, tilt, svg: !!drawing, home: e.closest('figure, table, .panel, .stage, .choices') || drawing });
     }
     if (!drawing && style(e).hyphens !== 'auto' && e.closest('figure, table, button')) {
@@ -142,7 +144,7 @@
 
   const boxes = 'button, summary, input, textarea, table, [role=slider], figure, figcaption, figure svg, h1, .panel, .stage, .choices, .xc';
   for (const e of roots.flatMap((root) => [root, ...root.querySelectorAll(boxes)]).filter((x) => x.matches(boxes))) {
-    if (out(e) || cutters(e.parentElement).list.some((c) => /auto|scroll/.test(c.x))) continue;
+    if (out(e) || style(e).visibility !== 'visible' || cutters(e.parentElement).list.some((c) => /auto|scroll/.test(c.x))) continue;
     const r = e.getBoundingClientRect();
     if (r.width && r.height && (r.right > W + 2 || r.left < -2)) add('BOX', e, e.textContent || e.tagName, Math.max(r.right - W, -r.left), r);
   }

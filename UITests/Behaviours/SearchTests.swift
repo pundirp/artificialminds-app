@@ -141,7 +141,7 @@ final class SearchTests: FingerCase {
         until("the chapter's heading is in sight") { pageWordsInSight().contains { $0.label == "The answer points back at humans" } }
         backToTheResults(chapter, "a chapter")
         follow(mirror, "an experiment")
-        appears(app.webViews.buttons["Begin"].firstMatch, "The Mirror Search")
+        appears(app.webViews.buttons["Start"].firstMatch, "The Mirror Search")
         pageIsUp("The Mirror Search")
         backToTheResults(mirror, "an experiment")
         bring(found("search-group", "Still Point Gallery"), "the Gallery's row", in: searchList)

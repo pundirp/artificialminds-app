@@ -5,7 +5,7 @@ const source = fs.readFileSync('App/Reader/SiteWebView.swift', 'utf8');
 const body = source.split('private static let experimentLanding = #"""')[1].split('"""#')[0];
 const run = new Function('fragment', 'document', 'window', 'NodeFilter', 'getComputedStyle', 'innerHeight', body);
 const movie = JSON.parse(fs.readFileSync('Starter/search-index.json', 'utf8')).pieces.find(p => p.id === 'c09-stitched-movie');
-const line = movie.s.find(s => s[0].startsWith('They jump about'))[0];
+const line = movie.s.find(s => s[0].startsWith('Then you close the gaps'))[0];
 
 function test(fragment, expected, options = {}) {
     let y = 0;
@@ -54,7 +54,7 @@ function test(fragment, expected, options = {}) {
     if (y !== expected) throw Error(fragment + ' landed at ' + y + ', expected ' + expected);
 }
 
-test('sec-3:~:text=' + encodeURIComponent(line), 1020, {start: 'They jump'});
+test('sec-3:~:text=' + encodeURIComponent(line), 1020, {start: 'Then you'});
 test('sec-3', 820);
 test('sec-3:~:text=missing', 820);
 test(':~:text=Distant%20words', 30);

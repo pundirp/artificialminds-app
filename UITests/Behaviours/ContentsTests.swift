@@ -87,7 +87,7 @@ final class ContentsTests: FingerCase {
         let mirror = list.buttons["contents-mirror-search"].firstMatch
         bring(mirror, "The Mirror Search in Contents", in: list.frame.intersection(window))
         tap(mirror, "The Mirror Search in Contents")
-        appears(app.webViews.buttons["Begin"].firstMatch, "The Mirror Search, by its row in Contents")
+        appears(app.webViews.buttons["Start"].firstMatch, "The Mirror Search, by its row in Contents")
     }
 
     /// A link that leads to a chapter has it marked in Contents, as a tap on its row has.
@@ -262,7 +262,7 @@ final class ContentsTests: FingerCase {
         XCTAssertTrue(article.hasSuffix("changed: none"), "a row of the article looks other than before the finger scrolled over it: \(article)")
         leaveTheReader()
         openExperiment("stitched-movie")
-        let experiment = rowsAfterAFinger(over: "A change in plain sight", trace: "experiment-trace-tail")
+        let experiment = rowsAfterAFinger(over: "All images in this experiment come from", trace: "experiment-trace-tail")
         XCTAssertTrue(experiment.hasSuffix("changed: none"), "a row of the experiment looks other than before the finger scrolled over it: \(experiment)")
     }
 
@@ -273,7 +273,7 @@ final class ContentsTests: FingerCase {
     private static let rowsScript = """
     (function () {
     if (!window.amRows) {
-      var rows = Array.from(document.querySelectorAll('nav.contents a, .contents a'));
+      var rows = Array.from(document.querySelectorAll('nav.contents a, .contents a, a.seat'));
       if (!rows.length) return '';
       var look = function (a) {
         return [a].concat(Array.from(a.querySelectorAll('*'))).map(function (e) {

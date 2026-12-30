@@ -35,15 +35,12 @@ final class KeyboardTests: FingerCase {
         press(.escape)
         goes(app.readerLogo, "Where the Light Begins, after Escape")
         openExperiment("mirror-search")
-        for name in ["Begin", "Skip"] {
-            bring(app.webViews.buttons[name].firstMatch, name)
-            tap(app.webViews.buttons[name].firstMatch, name)
-        }
-        typeWords("sea", into: app.webViews.textFields.firstMatch, "the field for one line")
+        answerTheSixQuestions()
+        typeWords("sea", into: app.webViews.textViews.firstMatch, "the box for one line")
         tap(inFront(buttons("Share")), "Share, while the page's field has the keys")
         closesAlone(any("share-heading"), "the share panel", over: app.readerLogo)
-        tap(app.webViews.buttons["File it"].firstMatch, "File it")
-        goes(app.keyboards.firstMatch, "the keyboard, after File it")
+        tap(app.webViews.buttons["See both lines"].firstMatch, "See both lines")
+        goes(app.keyboards.firstMatch, "the keyboard, after See both lines")
         press(.escape)
         goes(app.readerLogo, "The Mirror Search, after typing and Escape")
     }

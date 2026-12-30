@@ -72,35 +72,54 @@ export async function law(w, { what, r }) {
   return bad.map((x) => `${s.name}: ${x}`);
 }
 
-// ---- Where the Light Begins: both answers worked out from the two places
-export async function light(w, { what, r }) {
-  if (what === 'the page opens' || !touched(r, /^#(line|title|body|amark|ptitle|pbody|psource|row|scar)/)) return;
-  const { t } = w, is = await w.in(() => { const x = (i) => document.getElementById(i).textContent, a = document.getElementById('amark'), l = document.getElementById('line'); return { line: +l.getAttribute('aria-valuenow'), placed: !!x('title').trim() && document.getElementById('title').checkVisibility(), title: x('title'), body: x('body'), source: x('source'), scar: document.getElementById('scar').hidden ? '' : x('scar'), lit: [...document.querySelectorAll('.cell.inside')].map((e) => +e.dataset.i).sort((a, b) => a - b).join(), mark: a.getAttribute('aria-valuenow') === null ? null : +a.getAttribute('aria-valuenow'), ptitle: x('ptitle'), pbody: x('pbody'), psource: x('psource'), says: a.getAttribute('aria-valuetext') || '', here: [...document.querySelectorAll('li.here[data-g]')].map((e) => +e.dataset.g) }; });
-  if (!is.placed) return;
-  const L = t.facts.light[is.line], N = t.facts.things, bad = [], words = is.line === 0 ? 'everything is inside' : is.line === 10 ? 'nothing is inside' : `from the ${N[is.line]} up`;
-  if (!t.same(is.title, L.title)) bad.push(`the answer is headed "${is.title}"`);
-  if (!t.starts(is.body, L.body)) bad.push(`the answer reads "${is.body.slice(0, 70)}"`);
-  if (!t.same(is.source, L.source)) bad.push(`its source is "${is.source}"`);
-  if (!t.same(is.scar, L.scar) && !(L.scar.length > 150 && t.starts(is.scar, L.scar))) bad.push(`the line about its history reads "${is.scar.slice(0, 60)}"`);
-  if (is.lit !== Array.from({ length: 10 }, (_, i) => i).filter((i) => i >= is.line).join()) bad.push(`the things ${is.lit || 'none'} are lit`);
-  if (is.here.some((g) => g !== is.line)) bad.push(`the list of old lines lights the line at ${is.here.join()}`);
-  if (is.ptitle.trim() && /Artificial minds go/.test(is.says)) {
-    const m = is.mark, M = t.facts.marker[m > is.line ? 'inside' : m < is.line ? 'outside' : 'edge'], at = m === 0 ? 'below the stone' : m === 10 ? 'above the adult' : `between the ${N[m - 1]} and the ${N[m]}`;
-    if (!t.same(is.ptitle, M.title) || !t.starts(is.pbody, M.body)) bad.push(`with the marker ${at}, its answer is "${is.ptitle}"`);
-    if (!t.same(is.psource, `The line: ${words}. The marker: ${at}.`)) bad.push(`the words under the marker are "${is.psource}"`);
+// ---- The five experiments. Each rule looks at the page as it stands and asks the page's own list of words what must stand there. (A page of
+// before 30 December 2026 has none of these parts, and no rule: it is walked as the page that was.)
+const SEEN = `const T = (q, r = document) => { const e = typeof q === 'string' ? r.querySelector(q) : q; return e && e.checkVisibility() ? e.textContent.replace(/\\s+/g, ' ').trim() : ''; }, L = (q, r = document) => [...r.querySelectorAll(q)].filter((e) => e.checkVisibility());`;
+const asks = (w, code) => w.in(`(() => { ${SEEN} ${code} })()`);
+
+// ---- Where the Light Begins: the words beside each line are those of its place, and the last screen tells where both were left
+export async function light(w) {
+  const { t } = w, is = await asks(w, `if (!document.getElementById('black')) return null; const v = (i) => { const e = document.getElementById(i); return { at: +e.getAttribute('aria-valuenow'), told: e.getAttribute('aria-valuetext'), moved: !e.classList.contains('wait') }; };
+    return { b: v('black'), r: v('red'), said: ['#sayb', '#sayr', '#one'].map((q) => { const e = document.querySelector(q); return T(q) && !e.matches('.off,.wait') ? T(q) : ''; }), go: document.getElementById('go').getAttribute('aria-disabled') !== 'true',
+      head: T('#rh'), list: [...document.querySelectorAll('#out > li')].map((e) => e.matches('.mk') ? L('.l', e).map((l) => l.matches('.b') ? 'b' : 'r').join('') : e.matches('.it') ? '.' : '').join('') };`);
+  if (!is) return;
+  const F = t.facts.lines, N = F.things.map((x) => x.toLowerCase()), bad = [], where = (k) => k === 0 ? 'above the adult' : k === 10 ? 'below the stone' : `between the ${N[k - 1]} and the ${N[k]}`, both = is.b.moved && is.r.moved;
+  for (const [n, l] of [['black', is.b], ['red', is.r]]) if (l.told !== (l.moved ? '' : 'Not moved yet, ') + where(l.at)) bad.push(`a screen reader hears of the ${n} line "${l.told}", and it stands ${where(l.at)}`);
+  if (is.go !== both) bad.push(is.go ? 'What does this mean? can be pressed before both lines were moved' : 'both lines were moved, and What does this mean? stays off');
+  const own = [F.facts[is.b.at], is.b.at === is.r.at ? '' : is.r.at < is.b.at ? F.above : F.below], known = new Set([...F.facts, F.above, F.below].map((x) => x.toLowerCase()));
+  // What stands beside a line that moved is a sentence of its place. One about other places is the fault that no reader could see.
+  for (const x of is.said) if (x && known.has(x.toLowerCase()) && !(is.b.moved && t.same(x, own[0])) && !(both && t.same(x, own[1]))) bad.push(`beside the lines stands "${x.slice(0, 70)}", which belongs to another place`);
+  if (is.head) {
+    const a = (k) => (k ? 'a ' : 'an ') + N[k], first = is.b.at === 0 ? 'You think nothing on this list can feel.' : is.b.at === 10 ? 'You think everything on this list can feel, even a stone.' : `You think ${a(is.b.at - 1)} can feel and ${a(is.b.at)} can\u2019t.`, then = is.r.at < is.b.at ? 'You think artificial minds can feel.' : is.r.at > is.b.at ? 'You think artificial minds can\u2019t feel.' : 'You put artificial minds';
+    if (!t.starts(is.head, `${first} ${then}`)) bad.push(`the last screen is headed "${is.head}", and "${first} ${then}" is what the lines say`);
+    const at = (n) => is.list.slice(0, is.list.indexOf(n)).replace(/[^.]/g, '').length;
+    for (const [n, l, says] of [['b', is.b, 'black'], ['r', is.r, 'red']]) if (!is.list.includes(n) || at(n) !== l.at) bad.push(`the ${says} line is drawn ${is.list.includes(n) ? where(at(n)) : 'nowhere'} on the last screen`);
   }
-  return bad.map((x) => `the red line stands ${words}: ${x}`);
+  return bad.map((x) => `the black line stands ${where(is.b.at)} and the red line ${where(is.r.at)}: ${x}`);
 }
 
-// ---- Human or Machine: the score is counted from the marked answers
-export async function reports(w, { r }) {
-  if (!touched(r, /^(#tally|#score|#grid|#bar|#after)/) && !touched(r, /tally|score/i)) return;
-  const { t } = w, is = await w.in(() => ({ cards: [...document.querySelectorAll('#grid .card')].map((c) => ({ pick: c.querySelector('.choice[aria-pressed=true]')?.dataset.choice || c.dataset.guess || '', guess: c.querySelector('.guess')?.textContent.trim() || '', verdict: c.querySelector('.verdict')?.textContent.trim() || '' })), tally: document.getElementById('tally').textContent.trim(), score: document.getElementById('score').checkVisibility() ? document.getElementById('score').textContent.replace(/\s+/g, ' ').trim() : '', after: !!document.querySelector('.front[aria-hidden=true]') }));
-  const chosen = is.cards.filter((c) => c.pick).length, right = is.cards.filter((c, i) => c.pick && c.pick === t.facts.sentences[i + 1].writer).length, bad = [];
-  if (!is.after) { if (is.tally !== `${chosen} of ${is.cards.length} chosen`) bad.push(`${chosen} sentences are answered, and the bar says "${is.tally}"`); return bad; }
-  if (is.score && !is.score.startsWith(`Your score: ${right} of ${chosen}`)) bad.push(`${right} of ${chosen} answers are right, and the page says "${is.score.slice(0, 40)}"`);
-  if (/score/.test(is.tally) && is.tally !== `Your score: ${right} of ${chosen}`) bad.push(`${right} of ${chosen} answers are right, and the bar at the foot says "${is.tally}"`);
-  is.cards.forEach((c, i) => { const f = t.facts.sentences[i + 1]; if (c.verdict !== (f.writer === 'person' ? 'Human.' : 'Machine.')) bad.push(`the back of sentence ${i + 1} says "${c.verdict}"`); if (c.pick && c.guess && !c.guess.includes(c.pick === 'person' ? 'Human' : 'Machine')) bad.push(`sentence ${i + 1} was answered ${c.pick}, and its back says "${c.guess}"`); });
+// ---- Human or Machine: the back of a card names who wrote its words, and the score is counted from the two lists
+export async function reports(w) {
+  const { t } = w, is = await asks(w, `if (!document.getElementById('pile-human')) return null; const up = L('#stage .card:not(.unseen)').at(-1);
+    return { at: +(/Card (\\d+) of/.exec(T('#where')) || [])[1], front: up && up.matches('.front') ? T('.say', up) : '', name: up && up.matches('.back') ? T('.name', up) : '', job: up ? T('.job', up) : '', note: up ? T('.note', up) : '', verdict: up ? T('.verdict', up) : '', chosen: L('#pair [aria-pressed=true]').map((b) => b.dataset.g)[0] || '',
+      line: T('#line'), piles: ['human', 'machine'].map((g) => ({ g, head: T('#pile-' + g + ' h3'), rows: [...document.querySelectorAll('#pile-' + g + ' li')].map((l) => ({ off: l.matches('.off'), name: l.querySelector('.nm').textContent.trim(), text: l.querySelector('.foldbody .text').textContent, from: l.querySelector('.foldbody .small').textContent })) })) };`);
+  if (!is) return;
+  const C = t.facts.cards, bad = [], of = (text) => C.find((c) => t.same(c.text, text));
+  if (is.front) { if (!of(is.front)) bad.push(`card ${is.at} reads "${is.front.slice(0, 60)}", and no such card is in the list`); (w.fronts ||= {})[is.at] = is.front; }
+  if (is.name && w.fronts?.[is.at]) {
+    const c = of(w.fronts[is.at]); if (!c) return bad;
+    if (is.name !== c.name || !is.job.endsWith(String(c.year)) || !t.same(is.note, c.note)) bad.push(`${c.name}, ${c.year}, wrote card ${is.at}, and its back says ${is.name}, ${is.job}`);
+    if (is.chosen && is.verdict !== (is.chosen === c.by ? 'Right' : 'Not quite')) bad.push(`card ${is.at} is by a ${c.by}, it was called ${is.chosen}, and its back says "${is.verdict}"`);
+  }
+  if (is.line) {
+    let right = 0, all = 0;
+    for (const p of is.piles) {
+      const n = p.rows.length; all += n;
+      if (p.head !== (n ? `You said ${p.g} ${n === 1 ? 'once' : n + ' times'}` : `You never said ${p.g}`)) bad.push(`${n} cards stand under "${p.head}"`);
+      for (const r of p.rows) { const c = of(r.text), ok = c?.by === p.g; right += ok; if (!c || !r.name.startsWith(`${c.name}, ${c.year}`) || !t.same(r.from, c.source)) bad.push(`"${r.text.slice(0, 50)}" stands under the name ${r.name}`); if (ok === r.off) bad.push(`${r.name} was called ${p.g} and is marked ${r.off ? 'wrong' : 'right'}`); }
+    }
+    if (all !== C.length || is.line !== `You got ${right} of ${C.length} right`) bad.push(`${right} of ${all} guesses are right, and the page says "${is.line}"`);
+  }
   return bad;
 }
 
@@ -166,29 +185,64 @@ export async function home(w, { r }) {
   const { t } = w; return loose.concat(is.filter((c) => c.closed && c.open && !t.starts(c.open.replace(/^\d+\s*/, ''), c.closed.slice(0, 18)) && !t.starts(c.closed, c.open.replace(/^\d+\s*/, '').slice(0, 18))).map((c) => `closed, card ${c.i} is called "${c.closed}", and open it is "${c.open}"`));
 }
 
-// ---- the Stitched Movie: the blinks, the eye jumps and the time not seen, worked out from the time on the page
+// ---- The Stitched Movie: the answer is that of the picture, a strip's words fit its gaps, and the score is counted from the three pictures
 export async function movie(w, { what }) {
-  // The clock of the search goes on where it stood when the reader paused.
-  const look = await w.in(() => (/(\d+):(\d+)/.exec(document.getElementById('fTimer').textContent) || []).slice(1).reduce((n, x) => n * 60 + +x, 0)), had = w.looked; w.looked = look;
-  if (/button "Resume"$/.test(what) && look < had) return [`the clock stood at ${had} seconds, and goes on from ${look}`];
-  const R = FIXED.movie, t = await w.in(() => ['mTime', 'mBlinks', 'mSacc', 'mLost'].map((i) => document.getElementById(i).textContent.trim())), [m, s] = t[0].split(':').map(Number), secs = m * 60 + s;
-  const round = (n) => n < 100 ? Math.round(n) : n < 1000 ? Math.round(n / 10) * 10 : Math.round(n / 100) * 100, lost = parseFloat(t[3]) * (/minute/.test(t[3]) ? 60 : 1);
-  // The page may have counted a second further than it shows.
-  const near = (a, f, slack) => [secs, secs + 1].some((x) => Math.abs(a - f(x)) <= slack + 1e-6), blinks = (x) => x / 60 * R['blinks in a minute'], jumps = (x) => x * R['eye jumps in a second'];
-  if (near(+t[1], (x) => round(blinks(x)), 1) && near(+t[2], (x) => round(jumps(x)), secs < 30 ? 3 : 10) && near(lost, (x) => blinks(x) * R['seconds of a blink'] + jumps(x) * R['seconds of an eye jump'], /minute/.test(t[3]) ? 3.1 : 1)) return;
-  return [`after ${t[0]} on the page it counts ${t[1]} blinks, ${t[2]} eye jumps and ${t[3]} not seen, and the rates give ${round(blinks(secs))}, ${round(jumps(secs))} and ${Math.round(blinks(secs) * R['seconds of a blink'] + jumps(secs) * R['seconds of an eye jump'])} seconds`];
+  const { t } = w, is = await asks(w, `const lab = document.getElementById('lab'); if (!lab || !lab.dataset.state) return null; const at = (e, k) => Math.abs(parseFloat(e.style.left) - e.dataset[k]) < .01;
+    return { state: lab.dataset.state, at: +(/Picture (\\d) of/.exec(T('#where')) || [])[1], clock: T('#clock').split(':').reduce((n, x) => n * 60 + +x, 0), ask: T('#ask'), file: document.getElementById('imA').src.split('/').pop(), other: document.getElementById('imB').src.split('/').pop(), ring: !!L('#ring').length, next: T('#next'), nextOn: document.getElementById('next').getAttribute('aria-disabled') !== 'true',
+      strips: lab.dataset.state === 'strips' ? L('.strip').map((d) => { const p = d.querySelector('.then'), s = [...d.querySelectorAll('.track span')]; return { words: T(p), shut: s.every((e) => at(e, 'shut')), open: s.every((e) => at(e, 'open')), says: [p.dataset.shut, p.dataset.open] }; }) : [], all: T('#gaps'),
+      head: T('#mh'), three: L('#three li').map((l) => [T('.tm', l), T('.small', l)]) };`);
+  if (!is) return;
+  const P = t.facts.changes, bad = [], had = w.looked; w.looked = is.clock;
+  if (/button "hold"(, pressed \d+ times)?$/.test(what) && is.clock < had) bad.push(`the clock stood at ${had} seconds, was held, and goes on from ${is.clock}`);
+  if (is.state === 'look' || is.state === 'found') {
+    const own = ['eggs', 'word', 'door'][is.at - 1], says = P[is.at - 1].says;
+    if (!is.file.startsWith('c09-' + own) || !is.other.startsWith(`c09-${own}-gone`)) bad.push(`picture ${is.at} shows ${is.file} and ${is.other}`);
+    if (is.ask.includes(says) !== (is.state === 'found') || is.ring !== (is.state === 'found')) bad.push(is.state === 'found' ? `picture ${is.at} was solved, and the page says "${is.ask.slice(0, 70)}"` : `the answer to picture ${is.at} stands there before anyone asked`);
+    if (is.nextOn !== (is.state === 'found')) bad.push(`the way on is ${is.nextOn ? 'open' : 'shut'} while picture ${is.at} is ${is.state === 'found' ? 'solved' : 'looked at'}`);
+  }
+  for (const [i, s] of is.strips.entries()) if (!(s.shut || s.open) || s.words !== s.says[s.shut ? 0 : 1].replace(/\s+/g, ' ')) bad.push(`strip ${i + 1} has its gaps ${s.shut ? 'closed' : s.open ? 'open' : 'neither open nor closed'}, and beside it stands "${s.words}"`);
+  if (is.strips.length && (is.all === 'Open all the gaps') !== is.strips.every((s) => s.shut)) bad.push(`the button under the strips says "${is.all}"`);
+  if (is.head) {
+    const n = is.three.filter(([time]) => time !== 'Shown').length;
+    if (is.head !== (n ? `You found ${n} of 3 changes` : 'Here are the Three Changes')) bad.push(`${n} of the three pictures have a time beside them, and the page says "${is.head}"`);
+    is.three.forEach(([, name], i) => { if (!name.startsWith(P[i].name)) bad.push(`picture ${i + 1} is called "${name}" on the last screen`); });
+  }
+  return bad;
 }
 // ---- the old newspaper page opens at its full size
 export async function clipping(w) {
   const small = await w.in(() => { const b = document.getElementById('clip-box'); if (!b || !b.checkVisibility()) return 0; const s = b.querySelector('.clip-box-scroll'), i = s.querySelector('img'); return i.complete && (i.naturalWidth < 2000 || s.scrollWidth <= s.clientWidth) ? i.naturalWidth || 1 : 0; });
   if (small) return [`the old newspaper page opens ${small} points wide and not at its full size`];
 }
-// ---- Mirror Search: the report that is filed is the one that was written
+// ---- The Mirror Search: each row of the last screen has a real answer to its step and what the page's own list says of that answer
 export async function mirror(w, { what }) {
-  const typed = /, "([^"]+)"(?: \(\d+ letters\))? typed$/.exec(what)?.[1]; if (typed) w.typed = typed; if (!w.typed || !/, then key Enter$/.test(what)) return;
-  const is = await w.in(() => document.getElementById('yourstext').textContent); if (!is.includes(w.typed.slice(0, 40))) return [`"${w.typed}" was written, and the report reads "${is.slice(0, 60)}"`];
+  const typed = /, "([^"]+)"(?: \(\d+ letters\))? typed$/.exec(what)?.[1]; if (typed) w.typed = typed;
+  const { t } = w, is = await asks(w, `if (!document.getElementById('steps')) return null; const on = document.querySelector('.step.on');
+    return { step: +(/Step (\\d) of 7/.exec(T('#where')) || [])[1], asks: on ? T('h2', on) : '', done: L('#list .done').length, end: !!L('#found').length, yours: T('#yours'), by: T('#yoursby'), rows: [...document.querySelectorAll('#rows tr')].map((r) => ['th', '.said', '.note'].map((q) => r.querySelector(q).textContent.trim())) };`);
+  if (!is) return;
+  const S = t.facts.steps, bad = [];
+  if (is.step && !t.same(is.asks, S[is.step - 1].asks)) bad.push(`step ${is.step} asks "${is.asks}"`);
+  if (!is.end) return bad;
+  if (is.rows.length !== S.length) return [`the last screen has ${is.rows.length} answers to ${S.length} steps`];
+  is.rows.forEach(([name, said, note], i) => { const a = S[i].answers.find((x) => t.same(x.label, said)); if (!t.same(name, S[i].name) || !a || !t.same(note, a.says)) bad.push(`the answer to step ${i + 1}, "${said}", stands beside "${name}" and "${note.slice(0, 60)}"`); });
+  const line = t.same(is.rows[6][1], S[6].answers[0].label);
+  if (line ? w.typed && !is.yours.startsWith(w.typed.slice(0, 40)) || is.by !== 'Written by you, just now' : !t.same(is.yours, is.rows[4][1]) || !t.same(is.by, `Your answer to \u201c${S[4].asks}\u201d`)) bad.push(`in the reader's box stands "${is.yours.slice(0, 60)}", ${is.by}`);
+  return bad;
 }
-// ---- the Grammar Trap: the word that was lifted is the last in the tray
-export async function grammar(w, { what }) {
-  const word = /button "Lift the subject: ([^"]+)"$/.exec(what)?.[1], is = word && await w.in(() => [...document.querySelectorAll('.tray-item')].at(-1)?.textContent); if (word && is !== word) return [`"${word}" was lifted, and "${is}" lies in the tray`];
+
+// ---- The Grammar Trap: a sentence without its word is the one that the page's list has, and the way on opens with the fourth word
+export async function grammar(w) {
+  const { t } = w, is = await asks(w, `if (!document.querySelector('.rows .tile')) return null;
+    return { rows: L('#rows .row').map((r) => ({ out: r.matches('.out'), word: r.querySelector('.tile').textContent, lies: !!r.querySelector('.slot .tile'), rest: r.querySelector('.words .vh').textContent, drawn: [...r.querySelectorAll('.words .w')].map((x) => [...x.querySelectorAll('.pc')].map((p) => (p.querySelector('.new') || p.firstChild).textContent).join('')).join(' '), why: r.querySelector('.why').textContent, tells: r.querySelector('.tile').getAttribute('aria-label') })),
+      on: document.getElementById('on').getAttribute('aria-disabled') !== 'true', read: !!L('#read').length };`);
+  if (!is) return;
+  const F = t.facts.lifted, bad = [];
+  is.rows.forEach((r, i) => {
+    const f = F[i], must = r.out ? f.after : f.before;
+    if (r.word !== f.word || r.lies !== r.out || !t.same(r.rest, must) || !t.same(r.drawn, must)) bad.push(`"${f.word}" is ${r.out ? 'out' : 'in'}, it lies ${r.lies ? 'beside' : 'in'} the sentence, and the rest reads "${r.drawn}"`);
+    if (!t.same(r.why, f.says)) bad.push(`under sentence ${i + 1} stands "${r.why.slice(0, 60)}"`);
+    if (!r.tells.startsWith(r.out ? 'Put' : 'Lift out')) bad.push(`a screen reader hears "${r.tells}" of a word that is ${r.out ? 'out' : 'in'}`);
+  });
+  if (is.rows.length && is.on !== is.rows.every((r) => r.out)) bad.push(`What does this mean? is ${is.on ? 'open' : 'shut'} with ${is.rows.filter((r) => r.out).length} words out`);
+  return bad;
 }

@@ -45,6 +45,9 @@ export async function measure(t) {
   await t.p.evaluate(() => {
     // What a closed list holds has a place on the page for the measuring, and none for the eye.
     for (const e of document.querySelectorAll('details:not([open]) > :not(summary)')) if (!e.classList.contains('am-hide')) { e.classList.add('am-hide'); e.setAttribute('data-site-hid', ''); }
+    // Two lines end in dots because they are meant to, and run on behind them: the first words of a card in the two lists of Human or Machine, and
+    // the title in the slim bar of an open appendix. Their boxes have to stand in the window. Any other line with dots is measured whole.
+    for (const e of document.querySelectorAll('.pile .bit,.apx2-bt')) { const s = getComputedStyle(e), r = e.getBoundingClientRect(); if (s.textOverflow === 'ellipsis' && s.overflowX === 'hidden' && e.scrollWidth > e.clientWidth && r.left >= 0 && r.right <= innerWidth && !e.classList.contains('am-hide')) { e.classList.add('am-hide'); e.setAttribute('data-site-hid', ''); } }
     for (const e of document.querySelectorAll('[aria-hidden=true],.col:not(.is-open) > .col-in > .panel,.c-text,a,.skip')) {
       const s = getComputedStyle(e);
       if (!e.classList.contains('am-hide') && (e.matches('.panel') || s.writingMode !== 'horizontal-tb' || s.backfaceVisibility === 'hidden' || (s.position === 'absolute' && e.getBoundingClientRect().right < -200))) { e.classList.add('am-hide'); e.setAttribute('data-site-hid', ''); }
@@ -71,6 +74,12 @@ async function wide(t) {
     return { wide, moved, note: note.checkVisibility(), words: note.parentElement.textContent.replace(/\s+/g, ' ').trim().slice(0, 40) };
   }));
   for (const f of list) { await t.expect(f.wide === f.note, f.wide ? `a figure is wider than the page and no note says to scroll it: ${f.words}` : `a note says to scroll a figure that fits: ${f.words}`, { id: 'site-layout' }); if (f.wide) await t.expect(f.moved, `a figure that is wider than the page cannot be scrolled: ${f.words}`, { id: 'site-layout' }); }
+}
+
+// A screen that shows later on the way: its layout, and the look of its words and pictures, as site-loads has them for the first one.
+export async function looks(t) {
+  await layout(t); const seen = await t.p.evaluate(LOOK);
+  for (const [list, id] of [['pictures', 'site-pictures'], ['names', 'site-names'], ['headings', 'site-headings'], ['contrast', 'site-contrast'], ['odd', 'site-contrast'], ['type', 'site-layout']]) for (const f of seen[list]) if (f.kind !== 'LOST') await report(t, id, f);
 }
 
 // The letters that stand in the page against the letters a reader sees, with scripts on.

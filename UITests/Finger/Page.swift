@@ -129,8 +129,8 @@ extension FingerCase {
             seen('.am-band, #am-mini, #share-panel').forEach(function (e) { faults.push('the website\'s own ' + (e.id || e.className)); });
             seen('img').forEach(function (i) { if (i.complete && !i.naturalWidth) faults.push('no picture ' + (i.currentSrc || i.src).split('/').pop()); });
             seen('.mini-top .year').forEach(function (y) { if (y.getBoundingClientRect().right > y.closest('.mini-card, .shelf-card').getBoundingClientRect().right - 6) faults.push('a year outside its card'); });
-            [['c08', '.am-belongs', 'h1'], ['c08', '.expnav', 'h1'], ['c09', '.tb-track', '.tb-row .label']].forEach(function (x) {
-              if (location.pathname.indexOf('/' + x[0]) > 0 && left(x[1]) !== left(x[2])) faults.push(x[1] + ' starts at ' + left(x[1]) + ', ' + x[2] + ' at ' + left(x[2])); });
+            [['.am-belongs', '.exphead'], ['.am-belongs', '#first, .open']].forEach(function (x) {
+              if (document.querySelector('main.frame') && seen(x[0])[0] && seen(x[1])[0] && left(x[0]) !== left(x[1])) faults.push(x[0] + ' starts at ' + left(x[0]) + ', ' + x[1] + ' at ' + left(x[1])); });
             parts('100', function () {
               size(1.35);
               setTimeout(function () {

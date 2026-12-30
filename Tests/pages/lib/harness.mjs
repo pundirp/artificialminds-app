@@ -84,6 +84,7 @@ export async function open(browser, s, target, size, factor, motion = 'reduce') 
     const frame = () => new Promise((f) => requestAnimationFrame(f));
     for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight * 2) { scrollTo(0, y); await frame(); }
     for (const p of window.APX2M ? APX2M.parts : []) {
+      if (!p.row.checkVisibility()) continue;      // an experiment has its appendix on its last screen
       p.btn.click();
       for (const b of p.blocks) { b.scrollIntoView(); await frame(); }
       for (let y = scrollY, to = p.row.getBoundingClientRect().top + y; y > to; y -= innerHeight * 2) { scrollTo(0, y); await frame(); }
@@ -135,8 +136,7 @@ export async function setText(p, target, factor) {
 //   1. No transition or animation with an end is still to finish. With Reduce Motion on, an experiment gives every element
 //      a transition of .01 ms on every property, so a new text size goes down the page one level a frame, for a second or
 //      more, and its boxes can rest between two levels.
-//   2. No resize event came. After a new text size the app asks an experiment to measure itself again every 100 ms until
-//      it agrees with itself (experimentType's remeasure).
+//   2. No resize event came. After a new text size the app sends one, so that an experiment measures itself again.
 //   3. The boxes stand where they stood.
 // Two frames are drawn before each look, and not time alone: reader.js puts a crowded figure back to the site's own size
 // in the next frame, and on a busy machine a quarter of a second can pass without one.

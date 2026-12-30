@@ -157,7 +157,7 @@ PATCH_HOOKS = [
     ("patch2 .shelf-title-wrap", ".shelf-title-wrap", "same", "Contract/reader.css"),
     ("patch2 .gcard", ".gcard", "page 9's network cards stack at a large text size", "Contract/reader.css"),
     ("patch2 .g-art", ".gcard .g-art", "same", "Contract/reader.css"),
-    ("patch3 .choices", ".choices", "c03's buttons wrap at a larger text size", "App/Reader/SiteWebView.swift"),
+    ("run .ways", "main.frame .ways", "the last row of a running experiment stands above the home indicator", "App/Reader/SiteWebView.swift"),
     ("patch5 .modal", ".modal", "Escape reaches the pop-up; the pop-up sits under the app's bar", "Contract/reader.js, reader.css"),
     ("patch5 .modal-dialog", ".modal .modal-dialog", "the pop-up's height", "Contract/reader.css"),
     ("patch6 header.chapter[id]", "header.chapter[id]", "page 3's chapters, whose header stands before the text", "Contract/reader.js chapterAfter"),

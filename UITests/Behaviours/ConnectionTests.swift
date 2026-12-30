@@ -111,17 +111,34 @@ final class ConnectionTests: FingerCase {
         until("Try again loads the page anew") { loads() > before }
         appears(failed, "the words again, as the second try fails too", within: 25)
         turn(.portrait)
+        givesUnderAShortTap(again, "Try again") { self.appears(self.failed, "the words again after a short tap", within: 25) }
         let tried = loads()
         givesUnderAFinger(again, "Try again")
         XCTAssertEqual(loads(), tried, "a finger that slides off Try again asks for nothing")
     }
 
+    /// A tap of 0.07 seconds, and the button goes as it acts: a film of it may have no picture from that moment. So a few taps are filmed, each on a
+    /// button that has come back, until one is seen on it. Without the press none ever is.
+    private func givesUnderAShortTap(_ button: XCUIElement, _ what: String, file: StaticString = #filePath, line: UInt = #line, comesBack: () -> Void) {
+        var most: [Double] = []
+        repeat {
+            let f = atRest(button), film = watching(after: 0.3) { tap(button, what, file: file, line: line) }
+            most.append(film.map { tint($0, on: f) }.max() ?? 0)
+            comesBack()
+        } while most.last! < 0.4 && most.count < 8
+        say("\(what) in short taps, its tint: \(most.map { String(format: "%.2f", $0) })")
+        XCTAssertGreaterThan(most.last!, 0.4, "\(what) gives under a short tap", file: file, line: line)
+    }
+
+    /// How much of a button's face has the tint that it has while it is pressed.
+    private func tint(_ shot: UIImage, on f: CGRect) -> Double { share(of: f.insetBy(dx: 6, dy: 8), in: shot) { abs($0 - 253) < 3 && abs($1 - 245) < 3 && abs($2 - 243) < 3 } }
+
     /// The app's own button is Soft Press (SoftPress). A finger rests on it for two seconds and slides off. While it rests the painted face is lower, so
     /// that paper is where its upper line was, and it has the tint of a pressed one. Then all of it is as before, in the same place.
     private func givesUnderAFinger(_ button: XCUIElement, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
-        let f = atRest(button), upper = CGRect(x: f.minX + 14, y: f.minY - 0.5, width: f.width - 28, height: f.height / 14), inside = f.insetBy(dx: 6, dy: 8)
+        let f = atRest(button), upper = CGRect(x: f.minX + 14, y: f.minY - 0.5, width: f.width - 28, height: f.height / 14)
         func lined(_ shot: UIImage) -> Double { share(of: upper, in: shot) { max($0, $1, $2) < 150 } }
-        func tinted(_ shot: UIImage) -> Double { share(of: inside, in: shot) { abs($0 - 253) < 3 && abs($1 - 245) < 3 && abs($2 - 243) < 3 } }
+        func tinted(_ shot: UIImage) -> Double { tint(shot, on: f) }
         let rest = settledLook(f), first = XCUIScreen.main.screenshot().image
         // The last letter stands where the words end. In place of words cut short there are dots, at the letters' foot alone.
         let words = inkRuns(f.insetBy(dx: 6, dy: 8), gap: 14), end = words.last?.to ?? f.maxX
