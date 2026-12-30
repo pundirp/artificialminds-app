@@ -11,7 +11,7 @@
 | 2. Home Screens | Not yet. |
 | 3. A tap | Not yet. |
 | 4. Midnight | Done: one real midnight, ten short days with the app closed and no connection, a restart and two changes of time zone. All right. |
-| 5. Coming from build 65 | Not yet. |
+| 5. Coming from build 65 | Done: the old widget turns into the new one by itself, on three devices. |
 | 6. Where people add widgets | Done: the name and the sentence are whole, and every size shows "Before It Falls". |
 | 7. StandBy and VoiceOver | Not yet. |
 | 8. All 99 pictures | Done: none empty, blurred or wrong. |
@@ -60,6 +60,12 @@ On iPhone SE, with the same short days:
 | Two days later | "Nearer Now" on both, and in the Gallery |
 
 After the app was deleted and at once installed again, the old large widget was still on the Home Screen, with "Before It Falls". The system keeps the place for a moment. That is right for a new first day.
+
+## Coming from build 65
+
+On iPhone SE, iPhone 17 Pro and iPad mini I installed build 65 (`d01942d0`), added its small and its medium widget and closed the app. Then the new build was installed over it, and I opened nothing. When I looked, 12 seconds later, both widgets were the new ones on all three devices, in the same place and with "Before It Falls". The Gallery had the same picture. A tap opened the right one. At midnight, with the app closed, both changed to "Sky in the Hollow", and so did the Gallery: [build 65, the new build, the day after](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/from-build-65.jpg).
+
+An update counts as the first day. So on that one day the picture changes once in the middle of the day, from the picture of the order to "Before It Falls".
 
 ## Where people add widgets
 
