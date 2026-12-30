@@ -1,0 +1,438 @@
+{
+"all": [
+{
+"do": "open",
+"name": "o1-first",
+"path": "can-artificial-minds-feel/c05-grammar-trap.html",
+"has": "The Grammar Trap",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "o1-w1",
+"label": "Lift out “I”",
+"nth": 1,
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "o1-w2",
+"label": "Lift out “The lightning”",
+"nth": 0,
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "o1-w3",
+"label": "Lift out “It”",
+"nth": 0,
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "o1-w4",
+"label": "Lift out “I”",
+"nth": 0,
+"settle": 1.3,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "o1-mean",
+"label": "What does this mean?",
+"settle": 1.0,
+"shot": true,
+"list": true
+},
+{
+"do": "bar",
+"name": "o1-back",
+"any": [
+"BackButton"
+],
+"settle": 1.2,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "o1-put",
+"label": "Put them back",
+"settle": 1.6,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "o2-w1",
+"label": "Lift out “The lightning”",
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "o2-w2",
+"label": "Lift out “I”",
+"nth": 1,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "o2-back1",
+"label": "Put “The lightning” back",
+"settle": 1.0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "o2-w3",
+"label": "Lift out “It”",
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "o2-w4",
+"label": "Lift out “I”",
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "o2-w5",
+"label": "Lift out “The lightning”",
+"settle": 1.2,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "o2-back2",
+"label": "Put “It” back",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "o2-early",
+"label": "What does this mean?",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "tap",
+"name": "o2-w6",
+"label": "Lift out “It”",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "o2-mean",
+"label": "What does this mean?",
+"settle": 1.0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "o2-again",
+"label": "Take the experiment again",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "seq",
+"name": "o3-fast",
+"taps": [
+{
+"label": "Lift out “It”",
+"nth": 0,
+"at": 0
+},
+{
+"label": "Lift out “The lightning”",
+"nth": 0,
+"at": 0.18
+}
+],
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "twice",
+"name": "o3-twice",
+"label": "Lift out “I”",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "o3-end",
+"settle": 0.3,
+"shot": true,
+"list": true
+},
+{
+"do": "open",
+"name": "b-first",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "b-start",
+"label": "Start",
+"settle": 0.1
+},
+{
+"do": "film",
+"name": "film-blink",
+"settle": 9
+},
+{
+"do": "cut",
+"name": "c"
+},
+{
+"do": "read",
+"name": "b-clock1",
+"texts": [
+"0:0",
+"0:1",
+"0:2"
+],
+"settle": 0
+},
+{
+"do": "hold",
+"name": "b-hold",
+"type": "other",
+"has": "58 eggs in rows",
+"seconds": 2.5,
+"settle": 0.4,
+"shot": true
+},
+{
+"do": "read",
+"name": "b-clock2",
+"texts": [
+"0:0",
+"0:1",
+"0:2"
+],
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b-pause",
+"label": "Pause the blinking",
+"settle": 0.4,
+"shot": true
+},
+{
+"do": "read",
+"name": "b-clock3",
+"texts": [
+"0:0",
+"0:1",
+"0:2"
+],
+"settle": 0
+},
+{
+"do": "wait",
+"name": "w",
+"seconds": 3,
+"settle": 0
+},
+{
+"do": "read",
+"name": "b-clock4",
+"texts": [
+"0:0",
+"0:1",
+"0:2"
+],
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b-go",
+"label": "Go on",
+"settle": 0.5
+},
+{
+"do": "tap",
+"name": "b-hint",
+"label": "Give me a hint",
+"settle": 1.6,
+"shot": true
+},
+{
+"do": "tap",
+"name": "b-hint2",
+"label": "Another hint",
+"settle": 1.6,
+"shot": true,
+"list": true
+},
+{
+"do": "change",
+"name": "b-eggs",
+"pic": "eggs",
+"settle": 2.4,
+"shot": true,
+"list": true
+},
+{
+"do": "film",
+"name": "film-flip",
+"settle": 0.2
+},
+{
+"do": "tap",
+"name": "b-out",
+"label": "Take the blinks out",
+"settle": 3,
+"shot": true
+},
+{
+"do": "tap",
+"name": "b-in",
+"label": "Put the blinks back",
+"settle": 3
+},
+{
+"do": "cut",
+"name": "c"
+},
+{
+"do": "hold",
+"name": "b-hold2",
+"has": "58 eggs in rows",
+"seconds": 1.8,
+"settle": 0.5,
+"shot": true
+},
+{
+"do": "tap",
+"name": "b-n1",
+"label": "Next picture",
+"settle": 2.0
+},
+{
+"do": "tap",
+"name": "b-early",
+"label": "Next picture",
+"settle": 0.5,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "b-miss",
+"x": 0.3,
+"y": 0.52,
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "tap",
+"name": "b-w-hint",
+"label": "Give me a hint",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "change",
+"name": "b-word",
+"pic": "word",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "tap",
+"name": "b-n2",
+"label": "Next picture",
+"settle": 2.0
+},
+{
+"do": "tap",
+"name": "b-show",
+"label": "Show me",
+"settle": 1.6,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "b-n3",
+"label": "Next: Close the gaps",
+"settle": 1.0
+},
+{
+"do": "hold",
+"name": "b-strip-hold",
+"has": "Ten seconds of looking",
+"type": "button",
+"seconds": 1.6,
+"settle": 0.8,
+"shot": true
+},
+{
+"do": "tap",
+"name": "b-s2",
+"has": "Two days",
+"type": "button",
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "b-s3",
+"has": "Ten minutes of chat",
+"type": "button",
+"settle": 0.8,
+"shot": true
+},
+{
+"do": "tap",
+"name": "b-s1",
+"has": "Ten seconds of looking",
+"type": "button",
+"settle": 0.8,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "b-open",
+"label": "Open all the gaps",
+"settle": 1.0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "b-mean",
+"label": "What does this mean?",
+"settle": 1.0,
+"shot": true,
+"list": true
+},
+{
+"do": "hold",
+"name": "b-res-hold",
+"has": "The egg",
+"seconds": 1.5,
+"oy": -60,
+"settle": 0.6,
+"shot": true
+}
+]
+}

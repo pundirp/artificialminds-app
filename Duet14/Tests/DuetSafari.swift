@@ -77,10 +77,11 @@ final class DuetSafari: XCTestCase {
     private var barTop: CGFloat = 0, barFoot: CGFloat = 0, barsAt = Date.distantPast
     private func clearPart(_ fresh: Bool = true) -> CGRect {
         let w = window; var top = w.minY, foot = w.maxY
-        for i in chrome() where [.button, .textField, .searchField, .key].contains(i.kind) && i.frame.width > 8 && i.frame.height > 8 && i.frame.height < 130 && i.frame.intersects(w) {
+        for i in chrome() where [.button, .textField, .searchField, .key].contains(i.kind) && i.frame.width > 8 && i.frame.height > 8 && i.frame.height < 130 && i.frame.intersects(w) && i.frame.midX < w.minX + w.width * 0.8 {
             if i.frame.midY < w.minY + w.height * 0.3 { top = max(top, i.frame.maxY) } else if i.frame.midY > w.minY + w.height * 0.55 { foot = min(foot, i.frame.minY) }
         }
         let k = safari.keyboards.firstMatch; if k.exists, k.frame.height > 60 { foot = min(foot, k.frame.minY) }
+        if foot < w.maxY - 1 { foot -= 10 }   // the glass takes a finger a little above what it paints
         return CGRect(x: w.minX, y: top, width: w.width, height: max(0, foot - top))
     }
     private func line(_ i: Item) -> String {
@@ -189,10 +190,17 @@ final class DuetSafari: XCTestCase {
     }
     private func lineItem(_ red: Bool, _ p: [Item]) -> Item? { p.first { $0.kind == .slider && $0.label.hasPrefix(red ? "Artificial minds" : "Feeling ends") } ?? p.first { $0.label.hasPrefix(red ? "Artificial minds. The up" : "Feeling ends here. The up") } }
     private func linesNow(_ p: [Item]) -> String {
-        let l = ladder(p); return [false, true].map { r in guard let i = lineItem(r, p) else { return "\(r ? "red" : "black") NOT FOUND" }
-            return "\(r ? "red" : "black") '\(i.value)' y \(String(format: "%.1f", i.frame.minY))" + (l.map { String(format: " = place %.2f", (i.frame.minY - $0.0) / $0.1) } ?? "") }.joined(separator: ", ")
+        [false, true].map { r in guard let i = lineItem(r, p) else { return "\(r ? "red" : "black") NOT FOUND" }; return "\(r ? "red" : "black") \(placeOf(i.value) ?? -1) '\(i.value)'" }.joined(separator: ", ")
     }
-    private func hold(_ red: Bool, _ p: [Item]) -> CGPoint? { lineItem(red, p).map { CGPoint(x: red ? $0.frame.maxX - 16 : $0.frame.minX + 16, y: $0.frame.minY) } }
+    private let list10 = ["adult", "baby", "dog", "crow", "fish", "bee", "worm", "bacterium", "thermostat", "stone"]
+    private func placeOf(_ v: String) -> Int? {
+        if v.contains("above the adult") { return 0 }; if v.contains("below the stone") { return 10 }
+        guard let m = v.range(of: "and the ") else { return nil }; return list10.firstIndex(of: String(v[m.upperBound...]))
+    }
+    private func hold(_ red: Bool, _ p: [Item]) -> CGPoint? {
+        guard let i = lineItem(red, p), let l = ladder(p), let k = placeOf(i.value) else { return nil }
+        return CGPoint(x: red ? i.frame.maxX - 16 : i.frame.minX + 16, y: l.0 + l.1 * CGFloat(k))
+    }
 
     private func perform(_ verb: String, _ s: [String: Any], _ name: String) -> String {
         switch verb {
@@ -305,6 +313,15 @@ final class DuetSafari: XCTestCase {
             do { try safari.performAccessibilityAudit(for: .all) { i in n += 1; let e = i.element; self.say("      AUDIT \(i.compactDescription) | '\((e?.label ?? "").prefix(80))' \(self.box(e?.frame ?? .zero))"); return true } } catch { return "stopped \(String(describing: error).prefix(100))" }
             return "\(n) remarks"
 
+        case "card":    // a guess on the card that shows: "right", "wrong", "h" or "m"
+            let people = ["I know there must be something", "When I stop describing", "When I go in most closely", "For once, words really failed"], p = page()
+            let human = p.contains { i in people.contains { i.label.hasPrefix($0) } }, w = s["want"] as? String ?? "right"
+            let h = w == "h" || (w == "right" && human) || (w == "wrong" && !human)
+            guard let i = match(["label": h ? "Human" : "Machine"], p).first else { return "NOT FOUND the buttons" }
+            let words = p.first { $0.kind == .staticText && $0.label.count > 50 }?.label.prefix(34) ?? "?"
+            point(CGPoint(x: i.frame.midX, y: i.frame.midY)).tap(); return "'\(words)' is \(human ? "human" : "machine"), guessed \(h ? "human" : "machine"): \(h == human ? "RIGHT" : "WRONG")"
+        case "url": let c = chrome(); return "address '\(c.first { $0.id == "TabBarItemTitle" }?.value ?? "?")' back \(c.first { $0.id == "BackButton" }?.on ?? false)"
+
         // The Stitched Movie
         case "change":  // a tap on the thing that comes and goes; ox, oy in points
             guard let k = s["pic"] as? String, let i = picture14() else { return "NOT FOUND the picture" }
@@ -318,10 +335,10 @@ final class DuetSafari: XCTestCase {
             let red = (s["which"] as? String) == "red"; var p = page()
             guard var a = hold(red, p), var l = ladder(p) else { return "NOT FOUND the line" }
             let c = clearPart(); var note = ""
-            let toY = l.0 + l.1 * num(s, "to", 5)
+            let toY = l.0 + l.1 * num(s, "to", 5); a.x += num(s, "ox", 0)
             if a.y > c.maxY - 6 || toY > c.maxY - 6 || a.y < c.minY + 6 { note = " | NEEDED A SCROLL, clear \(box(c)), line at \(Int(a.y)), goal \(Int(toY))"; scrollDrag(c.midY - (l.0 + l.1 * 5), 0.5); p = page(); a = hold(red, p) ?? a; l = ladder(p) ?? l }
-            if yes(s, "name") { a.x += red ? -45 : 45; a.y += red ? -26 : 26 }
-            let y = l.0 + l.1 * num(s, "to", 5) + num(s, "out", 0) + (yes(s, "name") ? (red ? -26 : 26) : 0), b = CGPoint(x: a.x + num(s, "dx", 0), y: y)
+            if yes(s, "byname") { a.x += red ? -45 : 45; a.y += red ? -26 : 26 }
+            let y = l.0 + l.1 * num(s, "to", 5) + num(s, "out", 0) + (yes(s, "byname") ? (red ? -26 : 26) : 0), b = CGPoint(x: a.x + num(s, "dx", 0), y: y)
             let via = (s["via"] as? [[NSNumber]] ?? []).map { CGPoint(x: a.x + $0[0].doubleValue, y: l.0 + l.1 * $0[1].doubleValue) }
             let secs = num(s, "secs", 0.5), h = num(s, "hold", 0.12), rest = num(s, "rest", 0.05); var r = ""
             if duoOpen { point(a).press(forDuration: rest, thenDragTo: point(b), withVelocity: XCUIGestureVelocity(rawValue: max(60, Double(abs(b.y - a.y)) / secs)), thenHoldForDuration: h) } else { r = fingers([path(a, b, start: 0, rest: rest, secs: secs, hold: h, via: via)]) }
