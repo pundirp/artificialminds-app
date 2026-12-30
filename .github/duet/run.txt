@@ -1,5 +1,5 @@
 Drags of the lines with a page behind, once more; the way back from the zoom; the small phone on its side
-app: the website at 6c1a41f
+app: the website, public state 1d0345e
 devices: se duo
 site: 6c1a41f52345f7e791e73c03478be8210c5ea505
 wait: 5
