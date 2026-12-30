@@ -25,6 +25,7 @@ jobs:
         run: |
           exec 2> /dev/null
           swiftc -O .github/duet/pdf.swift -o .duet/pdf > /dev/null 2>&1 && echo "DUET pdf tool built"
+          swiftc -O .github/duet/may.swift -o .duet/may > /dev/null 2>&1 && .duet/may 2>&1 | sed 's/^/DUET may: /' | tee .duet/may.txt
           swiftc -swift-version 5 -O .github/duet/web.swift -o .duet/web > .duet/web.log 2>&1 && echo "DUET engine built" || { grep error: .duet/web.log | head -8 | python3 -I -u .github/duet/scrub.py; }
           echo fast > .duet/w/net
           nohup python3 -I .github/duet/site.py 49272 "$PWD/.duet/site" "$PWD/.duet/w" > .duet/w/log 2>&1 < /dev/null &

@@ -112,6 +112,13 @@ def print3(w):   # is the empty first print the tool's? a page with nothing but 
     w.do("POST","/url",{"url":"http://127.0.0.1:49272/plain.html"}); time.sleep(3); pr(w,"plain-a"); time.sleep(2); pr(w,"plain-b")
     w.go(0); time.sleep(4); pr(w,"essay-a")
     w.go(1); time.sleep(3); w.mouse([{"type":"pointerMove","duration":50,"x":900,"y":500},{"type":"pointerDown","button":0},{"type":"pointerUp","button":0}]); time.sleep(1); pr(w,"1-after-press")
+def print4(w):   # what makes the first print of a first screen empty
+    w.go(1); time.sleep(2); w.click("Start",wait=1); pr(w,"q1-mid-as-first")
+    w.go(3); time.sleep(2); w.click("Lift out “I”",wait=1); pr(w,"q3-word-as-first")
+    w.go(1); time.sleep(2); w.js("dispatchEvent(new Event('beforeprint'));dispatchEvent(new Event('afterprint'));return 1"); time.sleep(1); pr(w,"q1-events-before")
+    w.go(1); time.sleep(2); w.do("POST","/window/rect",{"width":1280,"height":420}); time.sleep(1); pr(w,"q1-low-window"); w.do("POST","/window/rect",{"width":1280,"height":720})
+    w.go(1); time.sleep(2); w.js("addEventListener('beforeprint',function(e){e.stopImmediatePropagation()},true);return 1"); pr(w,"q1-no-page-work")
+    w.go(1); time.sleep(12); pr(w,"q1-late")
 def f1(w):
     w.click("Start",wait=.5)
     for a in ["Found it","Can’t find it","I’m not sure","Behind my eyes","Can’t find it","A thought"]: w.click(a,wait=.8)
@@ -140,13 +147,15 @@ def hand():   # Safari as a person uses it: no driver
 if __name__=="__main__":
     plan=sys.argv[1:]
     if "probe" in plan: w=W(4445); w.go(1); w.shot("probe"); w.do("DELETE",""); w.p.kill(); sys.exit(0)
+    if os.path.exists(".duet/may.txt"): say(open(".duet/may.txt").read())
     if "hand" in plan: hand(); subprocess.run(["osascript","-e",'tell application "Safari" to quit']); time.sleep(2)
-    if {"walk","print","print2","print3"}&set(plan):
+    if {"walk","print","print2","print3","print4"}&set(plan):
         w=E() if "engine" in plan else W()
         if "engine" in plan: say("The engine", w.js("return navigator.userAgent")); w.do("POST","/window/rect",{"width":1280,"height":720})
         if "walk" in plan: walk(w)
         if "print" in plan: print_(w)
         if "print2" in plan: print2(w)
         if "print3" in plan: print3(w)
+        if "print4" in plan: print4(w)
         w.do("DELETE",""); w.p.kill()
     say("END")

@@ -237,6 +237,16 @@ def inapp():   # the pages in a web view set as the app sets its own: the keyboa
     return a
 P["inapp"]=[{"all":inapp()}]
 P["moves2"]=[{"all":inapp()}]+P["moves2"]
+def recheck():   # the faults once more, in Safari and in a web view like the app's; and quick double presses on what moves on
+    a=[]
+    for k,O in (("r",REOPEN),("q",INAPP)):
+        a+=[O(4,k+"4"),T("s","Start",settle=2.2),V("twice",k+"-show2",label="Show me",settle=1.6,shot=True),V("twice",k+"-next2",label="Next picture",settle=1.8,shot=True),T("x","Show me",settle=1.2),T("x","Next picture",settle=1.8),T(k+"-show1","Show me",settle=1.2,shot=True),T("x","Next: Close the gaps",settle=1.2),V("hold",k+"-strip",has="Two days",type="button",seconds=1.6,settle=1.2,shot=True),V("tapxy",k+"-away",x=.5,y=.1,settle=1.2,shot=True)]
+        a+=[O(2,k+"2"),V("twice",k+"-start2",label="Start",settle=1.4),V("card","g",want="right",settle=1.4),V("twice",k+"-n2",label="Next",settle=1.6,shot=True),V("card","g",want="right",settle=1.4),V("twice",k+"-read2",label="Read it again",settle=1.6,shot=True),V("read",k+"-r",texts=["Card","Right"])]
+        a+=[O(3,k+"3"),T("w1",WORDS[0],settle=1),T("w2",WORDS[1],settle=1),S(k+"3-before")]+TURN(k+"3t",False)+[dict(ROT("portrait",k+"3-up"),shot=True)]
+        a+=[O(1,k+"1")]+mirror(k+"1",line="x",each=False,look=False,start=False)[:-2]+[V("type",k+"1-type",text="Nobody home",settle=.8,shot=True),V("twice",k+"1-ret2",label="Keep it to myself",settle=1.6,shot=True)]
+    return a+[V("insafari","back")]
+P["recheck"]=[{"all":recheck()}]
+P["inout"]=[{"all":inout()},{"all":recheck()},{"max":live(),"mini":live()}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)
