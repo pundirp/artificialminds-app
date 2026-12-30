@@ -39,13 +39,16 @@ jobs:
         run: |
           exec 2> /dev/null
           {
-            xcrun -sdk iphonesimulator clang -arch arm64 -mios-simulator-version-min=26.0 -fobjc-arc -framework Foundation Scratch/dump.m -o dump || echo "DUMP does not build"
+            for t in match stress; do xcrun -sdk iphonesimulator clang -arch arm64 -mios-simulator-version-min=26.0 -O1 -fno-objc-arc -framework Foundation Scratch/$t.m -o $t-sim 2> $t.err || { echo "$t does not build"; grep -o "error: .*" $t.err | head -5; }; done
+            xcrun -sdk macosx clang -arch arm64 -O1 -fno-objc-arc -framework Foundation Scratch/stress.m -o stress-mac || echo "stress for the Mac does not build"
             IFS="|" read -r system type version name <<< "$(python3 Tests/gate/kinds.py se)"
             echo "DUMP iOS $version"
             id="$(xcrun simctl create "am-ci-${{ github.run_id }}-m25" "$type" "$system")" || { echo "DUMP no simulator"; exit 1; }
             echo "$id" > sim.txt
             xcrun simctl bootstatus "$id" -b > /dev/null || true
-            xcrun simctl spawn "$id" "$PWD/dump" || echo "DUMP ended badly"
+            xcrun simctl spawn "$id" "$PWD/match-sim" || echo "MATCH ended badly"
+            echo "SIMULATOR"; xcrun simctl spawn "$id" "$PWD/stress-sim" 5 12 || echo "STRESS ended badly"
+            echo "MAC"; ./stress-mac 5 12 || echo "STRESS ended badly"
           } | python3 -u Tests/gate/scrub.py
       - name: Delete the simulator
         if: always()
