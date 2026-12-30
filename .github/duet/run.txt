@@ -1,8 +1,8 @@
-A tap on each size from every state of the app
+The sizes upright, on a side and on the open Duo, VoiceOver and StandBy
 app: a34afa25
-devices: max se mini ipad
+devices: ipad mini duo max
 commit: 9620c75a9ab106adb84d76699389c2b5e2dc69c7
 site: 22c1ba9b5565fd3fc0fa996e769403b3e51eaee7
 wait: 5
 where: mac
-try: 001504
+try: 003734
