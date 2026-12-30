@@ -35,7 +35,7 @@ public enum SoftPress {
     }
 
     /// All the way down the face is narrower and lower by these shares, about a point near its foot, and so are the words about their middle.
-    public static let faceNarrower = 0.012, faceLower = 0.104, pivot = 0.85, labelNarrower = 0.082, labelLower = 0.099
+    public static let faceNarrower = 0.012, faceLower = 0.14, pivot = 0.85, labelNarrower = 0.082, labelLower = 0.099
 
     /// How far down the face and the words are.
     public struct Amount: Sendable, Equatable {
@@ -66,7 +66,7 @@ public enum SoftPress {
         switch t {
         case ...0: return 1
         case ..<0.51: return mix(1, -swing, t / 0.51)
-        case ..<0.79: return mix(-swing, swing * 0.16, (t - 0.51) / 0.28)
+        case ..<0.79: return mix(-swing, swing * 0.3, (t - 0.51) / 0.28)
         case ..<1: return mix(swing * 0.16, 0, (t - 0.79) / 0.21)
         default: return 0
         }
