@@ -143,14 +143,14 @@ final class ReaderSearchTests: XCTestCase {
     }
 
     /// B13: "octopus" gave 3 results while typing and 1 after Search. The website's own search.js, run on this index,
-    /// gives 3 (law 2, Where the Light Begins 1) once typing pauses.
+    /// gives 2, both in the Law, once typing pauses (3 until 30 December 2026: an experiment had the word too).
     func testSearchKeyKeepsWhatTypingFound() throws {
         let engine = try bundled()
         for pass in [SearchPass.typing, .paused, .searchKey] {
             let r = engine.searchForReader("octopus", pass: pass)
-            XCTAssertEqual(r.total, 3, "\(pass)")
-            XCTAssertEqual(r.groups.map(\.page.id), ["artificial-minds-and-the-law", "c08-where-light-begins"], "\(pass)")
-            XCTAssertEqual(r.groups.map(\.hits.count), [2, 1], "\(pass)")
+            XCTAssertEqual(r.total, 2, "\(pass)")
+            XCTAssertEqual(r.groups.map(\.page.id), ["artificial-minds-and-the-law"], "\(pass)")
+            XCTAssertEqual(r.groups.map(\.hits.count), [2], "\(pass)")
         }
         for word in ["octopus", "octopuses", "art", "law", "toddler", "octopus law", "séance", "octpus", "xyzzyqqq", "\"still point\""] {
             XCTAssertEqual(engine.searchForReader(word, pass: .searchKey), engine.searchForReader(word, pass: .paused), word)

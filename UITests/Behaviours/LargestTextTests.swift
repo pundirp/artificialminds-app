@@ -49,7 +49,7 @@ final class LargestTextTests: FingerCase {
         XCTAssertFalse(heading.frame.intersects(all.frame.insetBy(dx: 1, dy: 1)), "the heading and its count are clear of each other")
         check("the Gallery's heading")
 
-        let field = search(for: "thermostat"), group = found("search-group"), keys = app.keyboards.firstMatch
+        let field = search(for: "watermark"), group = found("search-group"), keys = app.keyboards.firstMatch
         appears(group, "the result")
         let f = atRest(group)
         XCTAssertLessThan(f.minY, keys.frame.minY, "the first result begins over the keyboard")

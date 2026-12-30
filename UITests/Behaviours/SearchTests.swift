@@ -141,7 +141,7 @@ final class SearchTests: FingerCase {
         until("the chapter's heading is in sight") { pageWordsInSight().contains { $0.label == "The answer points back at humans" } }
         backToTheResults(chapter, "a chapter")
         follow(mirror, "an experiment")
-        appears(app.webViews.buttons["Start"].firstMatch, "The Mirror Search")
+        appears(app.webViews.staticTexts["The Mirror Search"].firstMatch, "The Mirror Search")
         pageIsUp("The Mirror Search")
         backToTheResults(mirror, "an experiment")
         bring(found("search-group", "Still Point Gallery"), "the Gallery's row", in: searchList)
@@ -149,6 +149,23 @@ final class SearchTests: FingerCase {
         tap(own, "the Gallery's introduction")
         goes(app.textFields["search-field"].firstMatch, "Search, after a tap on the Gallery's row")
         appears(app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'Ninety-Nine Works'")).firstMatch, "the Gallery's introduction, open")
+    }
+
+    /// Two words that stand together in one sentence of an experiment and in no other of the website's index, and that sentence. The index is asked, so that
+    /// the website may write its experiments anew.
+    private static func wordsOfAnExperiment() throws -> (words: String, sentence: String) {
+        let file = try JSONSerialization.jsonObject(with: Data(contentsOf: repository.appendingPathComponent("Starter/search-index.json"))) as? [String: Any]
+        let pieces = file?["pieces"] as? [[String: Any]] ?? []
+        func lines(_ p: [String: Any]) -> [String] { ["s", "h"].flatMap { p[$0] as? [[Any]] ?? [] }.compactMap { $0.first as? String } + ["t", "b", "l"].compactMap { p[$0] as? String } }
+        let all = pieces.flatMap(lines).map { $0.lowercased() }
+        for sentence in pieces.filter({ $0["k"] as? String == "experiment" }).flatMap({ ($0["s"] as? [[Any]] ?? []).compactMap { $0.first as? String } }) {
+            // As they stand, in small letters: the finger types them so, and the page is asked for the first of them.
+            let words = sentence.split(separator: " ").map(String.init).filter { $0.count > 4 && $0.allSatisfy { ("a"..."z").contains($0) } }
+            for (i, a) in words.enumerated() {
+                for b in words[(i + 1)...] where a != b && all.filter({ $0.contains(a.prefix(5)) && $0.contains(b.prefix(5)) }).count == 1 { return (a + " " + b, sentence) }
+            }
+        }
+        throw XCTSkip("no such words")
     }
 
     /// Each kind of find opens its own place: a figure's caption, tapped with the keyboard up, a picture's caption, a sentence of an
@@ -187,12 +204,13 @@ final class SearchTests: FingerCase {
         XCTAssertEqual(pictureName, "The Egret, Listening")
         backToTheResults(egret, "the caption of a picture")
 
-        searchAgain(for: "thermostat")
+        guard let (words, sentence) = try? Self.wordsOfAnExperiment() else { return XCTFail("no two words stand in one sentence of an experiment alone") }
+        searchAgain(for: words)
         pressSearchKey()
-        let kept = found("search-row", "thermostat")
+        let kept = found("search-row", sentence)
         follow(kept, "a sentence of an experiment")
         pageIsUp("the experiment of the sentence")
-        until("the sentence is in sight") { pageWordsInSight().contains { $0.label.lowercased().contains("thermostat") } }
+        until("the sentence is in sight") { pageWordsInSight().contains { $0.label.contains(words.components(separatedBy: " ")[0]) } }
         backToTheResults(kept, "a sentence of an experiment")
 
         searchAgain(for: "getting wet")

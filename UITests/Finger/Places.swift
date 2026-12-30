@@ -64,22 +64,6 @@ extension FingerCase {
         return stood
     }
 
-    /// The Mirror Search, open at its first screen: Start, and an answer to each question but the last, which asks for a line.
-    func answerTheSixQuestions(file: StaticString = #filePath, line: UInt = #line) {
-        let page = app.webViews, start = page.buttons["Start"].firstMatch
-        XCTAssertTrue(isInReach(start), "Start can be pressed without a scroll", file: file, line: line)
-        tap(start, "Start in The Mirror Search", file: file, line: line)
-        for (question, answer) in [("Find the voice that is reading this to you.", "Found it"), ("Find the feeling of paying attention.", "Found it"),
-                                   ("Find the next thought that comes to you.", "Found it"), ("Find the spot where you seem to be.", "Behind my eyes"),
-                                   ("Now find the one doing the looking.", "Found it"), ("Lift one finger, whenever you like.", "Me")] {
-            appears(page.staticTexts[question].firstMatch, "the question '\(question)'", file: file, line: line)
-            let b = page.buttons[answer].firstMatch
-            bring(b, "\(answer), under '\(question)'", file: file, line: line)
-            tap(b, "\(answer), under '\(question)'", file: file, line: line)
-        }
-        say("six questions are answered")
-    }
-
     /// The closed card of an essay on Home. On a phone an open card has none.
     func card(_ essay: Essay) -> XCUIElement {
         app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'band-' AND label BEGINSWITH %@", essay.title)).firstMatch

@@ -1,0 +1,117 @@
+import XCTest
+
+/// The five experiments by the parts of their pages, and never by their words: the website may change those with any publish. The page itself says
+/// what stands on its buttons, and the finger goes to the button of that name.
+extension FingerCase {
+    /// What an experiment shows now. A part that is not on the screen's page is left out.
+    static let experiment = """
+    (function () {
+      if (!document.querySelector('main.frame')) return '';
+      var seen = function (q) { return Array.from(document.querySelectorAll(q)).filter(function (e) { return e.checkVisibility({ visibilityProperty: true }); })[0]; };
+      var flat = function (s) { return (s || '').replace(/\\s+/g, ' ').trim(); }, name = function (e) { return flat(e.getAttribute('aria-label') || e.textContent); }, o = {};
+      var parts = { start: '#first .am-soft, #start', answer: '.step.on [data-a], #pair .am-soft:not([aria-disabled]), #rows .row:not(.out) .tile',
+        on: '#on:not([aria-disabled]), #next:not([aria-disabled]), #go:not([aria-disabled])', hold: '#hold', hint: '#acts .hint', show: '#acts .show', gaps: '#gaps', essay: '.end a[href*="can-artificial"]' };
+      Object.keys(parts).forEach(function (k) { var e = seen(parts[k]); if (e) o[k] = name(e); });
+      // The Mirror Search: the first answer to each question, in their order.
+      var steps = Array.from(document.querySelectorAll('.step')).map(function (s) { return s.querySelector('[data-a]'); });
+      if (steps.length) o.answers = steps.map(name);
+      // The last link of the page, which shows with the last screen, and the last button of a screen that runs.
+      var end = document.querySelector('p.foot a'), low = Array.from(document.querySelectorAll('main .ways .am-soft')).filter(function (e) { return e.checkVisibility(); }).pop();
+      if (end) o.foot = name(end);
+      if (low) o.lowest = name(low);
+      if (seen('#line')) o.box = true;
+      if (seen('#after')) o.last = true;
+      if (seen('#yours')) o.pair = [flat(document.getElementById('yours').textContent), flat(seen('.qbox.mind p').textContent)];
+      if (seen('#rh')) o.heading = flat(document.getElementById('rh').textContent);
+      if (seen('#mh')) o.heading = flat(document.getElementById('mh').textContent);
+      if (seen('#black')) {
+        o.step = document.getElementById('full').getBoundingClientRect().height / 10;
+        ['black', 'red'].forEach(function (n) {
+          var e = document.getElementById(n), k = e.querySelector('.knob').getBoundingClientRect();
+          o[n] = { x: Math.round(k.x + k.width / 2), y: Math.round(k.y + k.height / 2), at: +e.getAttribute('aria-valuenow'), waits: e.classList.contains('wait') };
+        });
+      }
+      var grey = document.getElementById('blank'), miss = document.getElementById('miss'), pic = seen('#pic');
+      if (grey && !window.amGrey) {
+        window.amGrey = []; window.amLeast = 1e6;
+        new MutationObserver(function () {
+          if (grey.hidden) return;
+          var now = performance.now(); if (amGrey.length) amLeast = Math.min(amLeast, now - amGrey[amGrey.length - 1]); amGrey.push(now);
+        }).observe(grey, { attributes: true, attributeFilter: ['hidden'] });
+        new MutationObserver(function () { if (!miss.hidden) window.amMiss = true; }).observe(miss, { attributes: true, attributeFilter: ['hidden'] });
+      }
+      if (pic) {
+        // How far the change is from the middle of the picture, whether the picture blinks, and whether two grey moments came within half a second.
+        var ring = document.getElementById('ring'), box = ring.getAttribute('viewBox').split(' ').map(Number), n = ring.lastElementChild.getAttribute('d').match(/[0-9.]+/g), p = pic.getBoundingClientRect();
+        var mid = function (i) { var a = n.filter(function (_, k) { return k % 2 === i; }).map(Number); return (Math.min.apply(0, a) + Math.max.apply(0, a)) / 2; };
+        o.left = Math.round((.5 - (mid(0) - box[0]) / box[2]) * p.width); o.up = Math.round((.5 - (mid(1) - box[1]) / box[3]) * p.height); o.wide = Math.round(p.width); o.high = Math.round(p.height);
+        o.picture = pic.getAttribute('aria-label') || ''; o.blinks = amGrey.length > 1 && performance.now() - amGrey[amGrey.length - 1] < 900;
+        o.found = !ring.hasAttribute('hidden'); o.missed = !!window.amMiss; o.paused = !document.getElementById('paused').hidden;
+      }
+      if (grey) o.fast = amLeast < 500;
+      return JSON.stringify(o);
+    })()
+    """
+
+    /// Of several links with this name the lowest on the page.
+    func lowestLink(_ name: String) -> XCUIElement? {
+        app.webViews.links.matching(NSPredicate(format: "label CONTAINS %@", name)).allElementsBoundByIndex.max { $0.frame.minY < $1.frame.minY }
+    }
+
+    /// Presses a button of the experiment by its part: "start", "on" for the one that leads on, and so on (`experiment`).
+    func press(part: String, file: StaticString = #filePath, line: UInt = #line) {
+        var name = ""
+        until("the experiment has its part '\(part)'", within: 12, file: file, line: line) {
+            name = pageSays(file: file, line: line)[part] as? String ?? ""
+            return !name.isEmpty
+        }
+        press(named: name, "the experiment's part '\(part)'", file: file, line: line)
+    }
+
+    func press(named name: String, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
+        let kind = NSPredicate(format: "elementType IN %@", [XCUIElement.ElementType.button.rawValue, XCUIElement.ElementType.link.rawValue])
+        let b = app.webViews.descendants(matching: .any).matching(kind).matching(NSPredicate(format: "label == %@", name)).firstMatch
+        bring(b, what, file: file, line: line)
+        tap(b, what, file: file, line: line)
+        usleep(1_200_000)                    // an experiment lets a second press go that comes too soon after the first
+    }
+
+    /// The Mirror Search from its first screen to the box that takes a line. Start and the first answer to each question.
+    func answerTheQuestions(file: StaticString = #filePath, line: UInt = #line) {
+        let said = pageSays(file: file, line: line), names = said["answers"] as? [String] ?? [], start = app.webViews.buttons[said["start"] as? String ?? ""].firstMatch
+        XCTAssertTrue(isInReach(start) && names.count > 1, "the first screen has its button, which can be pressed without a scroll", file: file, line: line)
+        press(part: "start", file: file, line: line)
+        for (n, name) in names.dropLast().enumerated() { press(named: name, "the first answer to question \(n + 1)", file: file, line: line) }
+        appears(app.webViews.textViews.firstMatch, "the box for one line, after \(names.count - 1) questions", file: file, line: line)
+        say("\(names.count - 1) questions are answered")
+    }
+
+    // MARK: Where the Light Begins
+
+    struct Line { var knob: CGPoint, at: Int, waits: Bool }
+
+    /// The two lines, and how far apart two places in the list are.
+    func lines(file: StaticString = #filePath, line: UInt = #line) -> (black: Line, red: Line, step: CGFloat, page: CGRect) {
+        let said = pageSays(file: file, line: line)
+        // The page with the lines, also when the essay it was opened from stands under it.
+        let web = app.webViews.containing(.slider, identifier: nil).firstMatch.frame
+        func one(_ name: String) -> Line {
+            let l = said[name] as? [String: Any] ?? [:]
+            func n(_ k: String) -> CGFloat { l[k] as? CGFloat ?? -1 }
+            return Line(knob: CGPoint(x: web.minX + n("x"), y: web.minY + n("y")), at: l["at"] as? Int ?? -1, waits: l["waits"] as? Bool ?? false)
+        }
+        return (one("black"), one("red"), said["step"] as? CGFloat ?? 0, web)
+    }
+
+    /// A finger takes the line's knob and carries it to a place in the list, 0 over the first thing and 10 under the last.
+    func carry(_ name: String, to place: Int, file: StaticString = #filePath, line: UInt = #line) {
+        let all = lines(file: file, line: line), was = name == "black" ? all.black : all.red
+        let goal = CGPoint(x: was.knob.x, y: was.knob.y + CGFloat(place - was.at) * all.step)
+        move(from: was.knob, to: goal, speed: 500, hold: 0.4)
+        let after = lines(file: file, line: line), now = name == "black" ? after.black : after.red
+        say("the \(name) line went from \(was.at) to \(now.at), its knob to \(now.knob)")
+        XCTAssertEqual(now.at, place, "the \(name) line is where the finger brought it", file: file, line: line)
+        XCTAssertFalse(now.waits, "the \(name) line has been moved", file: file, line: line)
+        XCTAssertEqual(now.knob.y, goal.y, accuracy: 8, "the \(name) line's knob is under the finger", file: file, line: line)
+    }
+}

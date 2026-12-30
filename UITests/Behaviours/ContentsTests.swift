@@ -87,7 +87,7 @@ final class ContentsTests: FingerCase {
         let mirror = list.buttons["contents-mirror-search"].firstMatch
         bring(mirror, "The Mirror Search in Contents", in: list.frame.intersection(window))
         tap(mirror, "The Mirror Search in Contents")
-        appears(app.webViews.buttons["Start"].firstMatch, "The Mirror Search, by its row in Contents")
+        appears(app.webViews.staticTexts["The Mirror Search"].firstMatch, "The Mirror Search, by its row in Contents")
     }
 
     /// A link that leads to a chapter has it marked in Contents, as a tap on its row has.
@@ -258,11 +258,18 @@ final class ContentsTests: FingerCase {
     func testAFingerThatScrollsOverARowLeavesNoMark() {
         launch(.fresh, environment: ["AM_PROBE": Self.rowsScript])
         openEssay(.toddler)
-        let article = rowsAfterAFinger(over: "45 million words against", trace: "reader-trace-tail")
+        let words = "45 million words against"
+        let article = rowsAfterAFinger(over: app.webViews.links.matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch, words, trace: "reader-trace-tail")
         XCTAssertTrue(article.hasSuffix("changed: none"), "a row of the article looks other than before the finger scrolled over it: \(article)")
         leaveTheReader()
-        openExperiment("stitched-movie")
-        let experiment = rowsAfterAFinger(over: "All images in this experiment come from", trace: "experiment-trace-tail")
+        // The last screen of The Grammar Trap is long, and its last link answers a mouse.
+        launch(.fresh, environment: ["AM_PROBE": "(function () { return document.body.classList.contains('done') ? \(Self.rowsScript.trimmingCharacters(in: .whitespacesAndNewlines)) : \(Self.experiment.trimmingCharacters(in: .whitespacesAndNewlines)); })()"])
+        openExperiment("grammar-trap")
+        let name = pageSays()["foot"] as? String ?? "?"
+        for _ in 0..<4 { press(part: "answer") }
+        press(part: "on")
+        guard let last = lowestLink(name) else { return XCTFail("the last screen has no link \(name)") }
+        let experiment = rowsAfterAFinger(over: last, name, trace: "experiment-trace-tail")
         XCTAssertTrue(experiment.hasSuffix("changed: none"), "a row of the experiment looks other than before the finger scrolled over it: \(experiment)")
     }
 
@@ -273,7 +280,7 @@ final class ContentsTests: FingerCase {
     private static let rowsScript = """
     (function () {
     if (!window.amRows) {
-      var rows = Array.from(document.querySelectorAll('nav.contents a, .contents a, a.seat'));
+      var rows = Array.from(document.querySelectorAll('nav.contents a, .contents a, p.foot a'));
       if (!rows.length) return '';
       var look = function (a) {
         return [a].concat(Array.from(a.querySelectorAll('*'))).map(function (e) {
@@ -294,8 +301,8 @@ final class ContentsTests: FingerCase {
     """
 
     /// A finger lands on the row, scrolls the page and rests before it lifts. Returns what the page then says of its rows.
-    private func rowsAfterAFinger(over words: String, trace: String) -> String {
-        let row = app.webViews.links.matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch, what = "the row '\(words)'"
+    private func rowsAfterAFinger(over row: XCUIElement, _ words: String, trace: String) -> String {
+        let what = "the row '\(words)'"
         let stood = bringToTheMiddle(row, what)
         // The first of the row's lines: between two lines there may be nothing to touch.
         drag(-0.2 * readable.height, from: CGPoint(x: stood.minX + 30, y: stood.minY + 10), speed: 400, hold: 0.5)

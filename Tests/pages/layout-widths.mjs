@@ -6,14 +6,14 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// The part of the screen left for a page. top and bottom: what the app's bar and the home indicator cover of an essay.
+// The part of the screen left for a page. play: the experiments are played to their last screens in it. top and bottom: what the app's bar and the home indicator cover of an essay.
 const windows = [
-  { name: 'iPhone SE, zoomed display', width: 320, height: 460, top: 74, bottom: 16, every: true },
+  { name: 'iPhone SE, zoomed display', width: 320, height: 460, top: 74, bottom: 16, every: true, play: true },
   { name: 'iPhone SE', width: 375, height: 560, top: 68, bottom: 16, every: true },
   { name: 'iPhone Pro Max', width: 440, height: 820, top: 116, bottom: 50 },
-  { name: 'iPhone on its side', width: 740, height: 340, top: 44, bottom: 37 },
-  { name: 'iPad 11-inch upright', width: 834, height: 1050, top: 86, bottom: 36, every: true },
-  { name: 'iPad 11-inch on its side', width: 1194, height: 740, top: 86, bottom: 36 },
+  { name: 'iPhone on its side', width: 740, height: 340, top: 44, bottom: 37, play: true },
+  { name: 'iPad 11-inch upright', width: 834, height: 1050, top: 86, bottom: 36, every: true, play: true },
+  { name: 'iPad 11-inch on its side', width: 1194, height: 740, top: 86, bottom: 36, play: true },
 ];
 
 const rest = process.argv.slice(2), options = {};

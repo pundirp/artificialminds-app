@@ -112,7 +112,9 @@ export async function leave(o) {
 // The same in the appendix: each part opened by its row and read at three places.
 async function leaveParts(o) {
   const places = [];
-  for (let k = 0, n = await openPart(o, -1); k < n; k++) {
+  // An experiment has its appendix on its last screen alone, and is read here at its first.
+  const shown = await o.page.evaluate(() => { const e = document.querySelector('.apx2-row'); return !!e && e.checkVisibility(); });
+  for (let k = 0, n = shown ? await openPart(o, -1) : 0; k < n; k++) {
     await openPart(o, k);
     for (const share of [.15, .5, .85]) places.push(await o.page.evaluate(async ([k, share, line]) => {
       const p = APX2M.parts[k], from = p.row.getBoundingClientRect().bottom + scrollY, to = Math.max(...p.blocks.map((b) => b.getBoundingClientRect().bottom)) + scrollY;

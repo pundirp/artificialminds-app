@@ -220,11 +220,11 @@ final class ReadingTests: FingerCase {
             pageHolds("/" + page + ".html", id)
             let web = pageItems().first
             XCTAssertEqual(web?.frame.maxY ?? 0, window.maxY, accuracy: 1, "\(id): no white band under the page")
-            if let name = ["human-or-machine": "Next", "where-the-light-begins": "What does this mean?"][id] {
-                if name == "Next" { tap(app.webViews.buttons["Start"].firstMatch, "Start in \(id)") }
-                let button = app.webViews.buttons[name].firstMatch
-                bring(button, "\(name) in \(id)")
-                XCTAssertLessThanOrEqual(atRest(button).maxY, window.maxY - (window.height > 800 ? 20 : 0), "\(name) in \(id) is clear of the home indicator")
+            // Two of them run from their first screen on, with a row of buttons under the box.
+            if let lowest = pageSays()["lowest"] as? String, !lowest.isEmpty {
+                let button = app.webViews.buttons[lowest].firstMatch
+                bring(button, "the last button of \(id)")
+                XCTAssertLessThanOrEqual(atRest(button).maxY, window.maxY - (window.height > 800 ? 20 : 0), "the last button of \(id) is clear of the home indicator")
             }
             goBack()
             goes(app.readerLogo, "\(id), after a swipe back")
