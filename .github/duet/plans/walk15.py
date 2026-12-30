@@ -212,6 +212,11 @@ P["seven"]=[{"se":filmed("f"),"max":[],"duo":[],"mini":[]},{"mini":filmed("f"),"
 P["eight"]=[{"all":quiet()},{"all":[MO("reduced")]+filmed("m")+[MO("full")]}]
 LV=[HOST("site site2",settle=.5)]
 P["live"]=[{"se":LV+filmed("v"),"max":[],"mini":[]},{"mini":LV+filmed("v"),"se":[],"max":[]},{"all":LV+breakfly()},{"all":LV+breakcount()}]
+def atonce(ts=(.55,.7,.85,1.0,1.15,1.3,1.6)):   # step 7: from when on does a press on the box bring the keyboard
+    a=MS(6)+[SPOT("field",type="field"),SEQ("y-rest",at("#field",0),settle=1),V("keyboard","y-rest-kb"),S("y-rest-s"),FILM("film-once")]
+    for t in ts: n="y-%d"%round(t*100); a+=MS(5)+[SEQ(n,at(A1[5],0),at("#field",t),settle=.9),V("keyboard",n+"-kb"),S(n+"-s")]
+    return a+[CUT]
+P["nine"]=[{"all":atonce()},{"all":quiet()},{"all":LV+atonce((.7,.85,1.0,1.3))},{"all":[HOST("site site",settle=.3),MO("reduced")]+filmed("m")+[MO("full")]}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

@@ -1,6 +1,12 @@
 {
 "all": [
 {
+"do": "host",
+"name": "site-site2",
+"ask": "site site2",
+"settle": 0.5
+},
+{
 "do": "open",
 "name": "m",
 "path": "can-artificial-minds-feel/c01-mirror-search.html",
@@ -57,860 +63,30 @@
 "type": "field"
 },
 {
-"do": "count",
-"name": "b-step7",
-"settle": 0,
+"do": "seq",
+"name": "y-rest",
+"taps": [
+{
+"spot": "field",
+"at": 0
+}
+],
+"settle": 1
+},
+{
+"do": "keyboard",
+"name": "y-rest-kb"
+},
+{
+"do": "shot",
+"name": "y-rest-s",
+"settle": 0.3,
 "shot": true
-},
-{
-"do": "open",
-"name": "b",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.2
-},
-{
-"do": "spot",
-"name": "spot-sback",
-"as": "sback",
-"settle": 0,
-"bar": "BackButton"
 },
 {
 "do": "film",
-"name": "film-fly",
+"name": "film-once",
 "settle": 0.5
-},
-{
-"do": "open",
-"name": "m",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "s1",
-"label": "Found it",
-"settle": 1.25
-},
-{
-"do": "tap",
-"name": "s2",
-"label": "Can’t find it",
-"settle": 1.25
-},
-{
-"do": "seq",
-"name": "b-same57",
-"taps": [
-{
-"label": "I’m not sure",
-"at": 0
-},
-{
-"label": "I’m not sure",
-"at": 0.58
-}
-],
-"settle": 1.5
-},
-{
-"do": "count",
-"name": "b-same57-c",
-"settle": 0,
-"shot": true
-},
-{
-"do": "open",
-"name": "m",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "s1",
-"label": "Found it",
-"settle": 1.25
-},
-{
-"do": "tap",
-"name": "s2",
-"label": "Can’t find it",
-"settle": 1.25
-},
-{
-"do": "seq",
-"name": "b-same72",
-"taps": [
-{
-"label": "I’m not sure",
-"at": 0
-},
-{
-"label": "I’m not sure",
-"at": 0.72
-}
-],
-"settle": 1.5
-},
-{
-"do": "count",
-"name": "b-same72-c",
-"settle": 0,
-"shot": true
-},
-{
-"do": "open",
-"name": "m",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "s1",
-"label": "Found it",
-"settle": 1.25
-},
-{
-"do": "tap",
-"name": "s2",
-"label": "Can’t find it",
-"settle": 1.25
-},
-{
-"do": "seq",
-"name": "b-same86",
-"taps": [
-{
-"label": "I’m not sure",
-"at": 0
-},
-{
-"label": "I’m not sure",
-"at": 0.86
-}
-],
-"settle": 1.5
-},
-{
-"do": "count",
-"name": "b-same86-c",
-"settle": 0,
-"shot": true
-},
-{
-"do": "open",
-"name": "m",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "s1",
-"label": "Found it",
-"settle": 1.25
-},
-{
-"do": "tap",
-"name": "s2",
-"label": "Can’t find it",
-"settle": 1.25
-},
-{
-"do": "seq",
-"name": "b-same100",
-"taps": [
-{
-"label": "I’m not sure",
-"at": 0
-},
-{
-"label": "I’m not sure",
-"at": 1.0
-}
-],
-"settle": 1.5
-},
-{
-"do": "count",
-"name": "b-same100-c",
-"settle": 0,
-"shot": true
-},
-{
-"do": "open",
-"name": "m",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "s1",
-"label": "Found it",
-"settle": 1.25
-},
-{
-"do": "tap",
-"name": "s2",
-"label": "Can’t find it",
-"settle": 1.25
-},
-{
-"do": "seq",
-"name": "b-back60",
-"taps": [
-{
-"label": "I’m not sure",
-"at": 0
-},
-{
-"label": "Back",
-"at": 0.6
-}
-],
-"settle": 1.5
-},
-{
-"do": "count",
-"name": "b-back60-c",
-"settle": 0,
-"shot": true
-},
-{
-"do": "open",
-"name": "m",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "s1",
-"label": "Found it",
-"settle": 1.25
-},
-{
-"do": "tap",
-"name": "s2",
-"label": "Can’t find it",
-"settle": 1.25
-},
-{
-"do": "seq",
-"name": "b-back80",
-"taps": [
-{
-"label": "I’m not sure",
-"at": 0
-},
-{
-"label": "Back",
-"at": 0.8
-}
-],
-"settle": 1.5
-},
-{
-"do": "count",
-"name": "b-back80-c",
-"settle": 0,
-"shot": true
-},
-{
-"do": "open",
-"name": "m",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "s1",
-"label": "Found it",
-"settle": 1.25
-},
-{
-"do": "tap",
-"name": "s2",
-"label": "Can’t find it",
-"settle": 1.25
-},
-{
-"do": "seq",
-"name": "b-back100",
-"taps": [
-{
-"label": "I’m not sure",
-"at": 0
-},
-{
-"label": "Back",
-"at": 1.0
-}
-],
-"settle": 1.5
-},
-{
-"do": "count",
-"name": "b-back100-c",
-"settle": 0,
-"shot": true
-},
-{
-"do": "open",
-"name": "m",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "s1",
-"label": "Found it",
-"settle": 1.25
-},
-{
-"do": "tap",
-"name": "s2",
-"label": "Can’t find it",
-"settle": 1.25
-},
-{
-"do": "tap",
-"name": "s3",
-"label": "I’m not sure",
-"settle": 1.25
-},
-{
-"do": "seq",
-"name": "b-sback70",
-"taps": [
-{
-"label": "Behind my eyes",
-"at": 0
-},
-{
-"spot": "sback",
-"at": 0.7
-}
-],
-"settle": 2.2
-},
-{
-"do": "count",
-"name": "b-sback70-c",
-"settle": 0,
-"shot": true
-},
-{
-"do": "open",
-"name": "m",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "s1",
-"label": "Found it",
-"settle": 1.25
-},
-{
-"do": "tap",
-"name": "s2",
-"label": "Can’t find it",
-"settle": 1.25
-},
-{
-"do": "tap",
-"name": "s3",
-"label": "I’m not sure",
-"settle": 1.25
-},
-{
-"do": "seq",
-"name": "b-sback95",
-"taps": [
-{
-"label": "Behind my eyes",
-"at": 0
-},
-{
-"spot": "sback",
-"at": 0.95
-}
-],
-"settle": 2.2
-},
-{
-"do": "count",
-"name": "b-sback95-c",
-"settle": 0,
-"shot": true
-},
-{
-"do": "open",
-"name": "m",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "s1",
-"label": "Found it",
-"settle": 1.25
-},
-{
-"do": "seq",
-"name": "b-scroll55",
-"taps": [
-{
-"label": "Can’t find it",
-"at": 0
-},
-{
-"label": "Can’t find it",
-"at": 0.55,
-"dy": -120,
-"secs": 0.2,
-"ox": -60
-}
-],
-"settle": 1.5
-},
-{
-"do": "count",
-"name": "b-scroll55-c",
-"settle": 0,
-"shot": true
-},
-{
-"do": "open",
-"name": "m",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "s1",
-"label": "Found it",
-"settle": 1.25
-},
-{
-"do": "seq",
-"name": "b-scroll80",
-"taps": [
-{
-"label": "Can’t find it",
-"at": 0
-},
-{
-"label": "Can’t find it",
-"at": 0.8,
-"dy": -120,
-"secs": 0.2,
-"ox": -60
-}
-],
-"settle": 1.5
-},
-{
-"do": "count",
-"name": "b-scroll80-c",
-"settle": 0,
-"shot": true
-},
-{
-"do": "cut",
-"name": "cut",
-"settle": 0.2
-},
-{
-"do": "film",
-"name": "film-fly2",
-"settle": 0.5
-},
-{
-"do": "open",
-"name": "m",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "s1",
-"label": "Found it",
-"settle": 1.25
-},
-{
-"do": "tap",
-"name": "s2",
-"label": "Can’t find it",
-"settle": 1.25
-},
-{
-"do": "tap",
-"name": "s3",
-"label": "I’m not sure",
-"settle": 1.25
-},
-{
-"do": "seq",
-"name": "b-turn35",
-"taps": [
-{
-"label": "Behind my eyes",
-"at": 0
-}
-],
-"settle": 2,
-"then": "left",
-"thenAt": 0.35
-},
-{
-"do": "count",
-"name": "b-turn35-side",
-"settle": 0,
-"shot": true
-},
-{
-"do": "rotate",
-"name": "b-turn35-up",
-"to": "portrait",
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "count",
-"name": "b-turn35-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "open",
-"name": "m",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "s1",
-"label": "Found it",
-"settle": 1.25
-},
-{
-"do": "tap",
-"name": "s2",
-"label": "Can’t find it",
-"settle": 1.25
-},
-{
-"do": "tap",
-"name": "s3",
-"label": "I’m not sure",
-"settle": 1.25
-},
-{
-"do": "seq",
-"name": "b-turn60",
-"taps": [
-{
-"label": "Behind my eyes",
-"at": 0
-}
-],
-"settle": 2,
-"then": "left",
-"thenAt": 0.6
-},
-{
-"do": "count",
-"name": "b-turn60-side",
-"settle": 0,
-"shot": true
-},
-{
-"do": "rotate",
-"name": "b-turn60-up",
-"to": "portrait",
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "count",
-"name": "b-turn60-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "open",
-"name": "m",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "s1",
-"label": "Found it",
-"settle": 1.25
-},
-{
-"do": "tap",
-"name": "s2",
-"label": "Can’t find it",
-"settle": 1.25
-},
-{
-"do": "tap",
-"name": "s3",
-"label": "I’m not sure",
-"settle": 1.25
-},
-{
-"do": "tap",
-"name": "s4",
-"label": "Behind my eyes",
-"settle": 1.25
-},
-{
-"do": "seq",
-"name": "b-home55",
-"taps": [
-{
-"label": "Can’t find it",
-"at": 0
-}
-],
-"settle": 2.5,
-"then": "home",
-"thenAt": 0.55
-},
-{
-"do": "front",
-"name": "b-home55-front",
-"settle": 1
-},
-{
-"do": "count",
-"name": "b-home55-c",
-"settle": 0,
-"shot": true
-},
-{
-"do": "open",
-"name": "m",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "s1",
-"label": "Found it",
-"settle": 1.25
-},
-{
-"do": "tap",
-"name": "s2",
-"label": "Can’t find it",
-"settle": 1.25
-},
-{
-"do": "tap",
-"name": "s3",
-"label": "I’m not sure",
-"settle": 1.25
-},
-{
-"do": "tap",
-"name": "s4",
-"label": "Behind my eyes",
-"settle": 1.25
-},
-{
-"do": "seq",
-"name": "b-home75",
-"taps": [
-{
-"label": "Can’t find it",
-"at": 0
-}
-],
-"settle": 2.5,
-"then": "home",
-"thenAt": 0.75
-},
-{
-"do": "front",
-"name": "b-home75-front",
-"settle": 1
-},
-{
-"do": "count",
-"name": "b-home75-c",
-"settle": 0,
-"shot": true
-},
-{
-"do": "open",
-"name": "m",
-"path": "can-artificial-minds-feel/c01-mirror-search.html",
-"has": "The Mirror Search",
-"settle": 1.2
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "s1",
-"label": "Found it",
-"settle": 1.25
-},
-{
-"do": "tap",
-"name": "s2",
-"label": "Can’t find it",
-"settle": 1.25
-},
-{
-"do": "tap",
-"name": "s3",
-"label": "I’m not sure",
-"settle": 1.25
-},
-{
-"do": "tap",
-"name": "s4",
-"label": "Behind my eyes",
-"settle": 1.25
-},
-{
-"do": "seq",
-"name": "b-app",
-"taps": [
-{
-"label": "Can’t find it",
-"at": 0
-}
-],
-"settle": 3,
-"then": "app",
-"thenAt": 0.55
-},
-{
-"do": "front",
-"name": "b-app-front",
-"settle": 1
-},
-{
-"do": "count",
-"name": "b-app-c",
-"settle": 0,
-"shot": true
 },
 {
 "do": "open",
@@ -957,7 +133,7 @@
 },
 {
 "do": "seq",
-"name": "b-type62",
+"name": "y-70",
 "taps": [
 {
 "label": "A thought",
@@ -965,29 +141,19 @@
 },
 {
 "spot": "field",
-"at": 0.62
+"at": 0.7
 }
 ],
-"settle": 0.1
+"settle": 0.9
 },
 {
-"do": "type",
-"name": "b-type62-w",
-"text": "I found only words",
-"settle": 0.4,
-"shot": true
+"do": "keyboard",
+"name": "y-70-kb"
 },
 {
-"do": "count",
-"name": "b-type62-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "b-type62-both",
-"label": "See both lines",
-"settle": 1.2,
+"do": "shot",
+"name": "y-70-s",
+"settle": 0.3,
 "shot": true
 },
 {
@@ -1035,7 +201,7 @@
 },
 {
 "do": "seq",
-"name": "b-type85",
+"name": "y-85",
 "taps": [
 {
 "label": "A thought",
@@ -1046,26 +212,16 @@
 "at": 0.85
 }
 ],
-"settle": 0.1
+"settle": 0.9
 },
 {
-"do": "type",
-"name": "b-type85-w",
-"text": "I found only words",
-"settle": 0.4,
-"shot": true
+"do": "keyboard",
+"name": "y-85-kb"
 },
 {
-"do": "count",
-"name": "b-type85-c",
-"settle": 0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "b-type85-both",
-"label": "See both lines",
-"settle": 1.2,
+"do": "shot",
+"name": "y-85-s",
+"settle": 0.3,
 "shot": true
 },
 {
@@ -1112,26 +268,96 @@
 "settle": 1.25
 },
 {
-"do": "tap",
-"name": "s6",
+"do": "seq",
+"name": "y-100",
+"taps": [
+{
 "label": "A thought",
-"settle": 0
+"at": 0
+},
+{
+"spot": "field",
+"at": 1.0
+}
+],
+"settle": 0.9
 },
 {
 "do": "keyboard",
-"name": "b-kb0"
+"name": "y-100-kb"
+},
+{
+"do": "shot",
+"name": "y-100-s",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "open",
+"name": "m",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.2
 },
 {
 "do": "tap",
-"name": "b-typeslow",
-"type": "field",
-"settle": 0.2
+"name": "s",
+"label": "Start",
+"settle": 0.8
 },
 {
-"do": "type",
-"name": "b-typeslow-w",
-"text": "Words",
-"settle": 0.4,
+"do": "tap",
+"name": "s1",
+"label": "Found it",
+"settle": 1.25
+},
+{
+"do": "tap",
+"name": "s2",
+"label": "Can’t find it",
+"settle": 1.25
+},
+{
+"do": "tap",
+"name": "s3",
+"label": "I’m not sure",
+"settle": 1.25
+},
+{
+"do": "tap",
+"name": "s4",
+"label": "Behind my eyes",
+"settle": 1.25
+},
+{
+"do": "tap",
+"name": "s5",
+"label": "Can’t find it",
+"settle": 1.25
+},
+{
+"do": "seq",
+"name": "y-130",
+"taps": [
+{
+"label": "A thought",
+"at": 0
+},
+{
+"spot": "field",
+"at": 1.3
+}
+],
+"settle": 0.9
+},
+{
+"do": "keyboard",
+"name": "y-130-kb"
+},
+{
+"do": "shot",
+"name": "y-130-s",
+"settle": 0.3,
 "shot": true
 },
 {
