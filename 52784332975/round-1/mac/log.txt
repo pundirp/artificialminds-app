@@ -1,0 +1,6 @@
+The engine Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Safari/605.1.15
+PRINT plain-a 14036 pages 1
+PRINT plain-b 14036 pages 1
+PRINT essay-a 3184180 pages 21
+PRINT 1-after-press 1208 pages 1
+END
