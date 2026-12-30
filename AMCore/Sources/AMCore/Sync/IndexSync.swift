@@ -75,7 +75,7 @@ public actor IndexSync {
     /// never replaces a newer one (SAN-2).
     var sent = 0
     var settled = 0
-    /// The newest request got no answer for want of a connection: the list is still to be asked for (SiteWatch).
+    /// The newest request got no answer for want of a connection: the list is still to be asked for (SiteWatch). An answer of the site's ends it.
     public private(set) var owed = false
 
     public init(client: HTTPClient, folder: URL, address: URL = IndexSync.address) {
@@ -129,9 +129,9 @@ public actor IndexSync {
         var headers: [String: String] = ["Accept": "application/json"]
         // The ETag is only worth sending when the copy it describes is still on the device.
         if let e = meta.etag, !fromStarter, current != nil { headers["If-None-Match"] = e }
-        let response: HTTPResponse
+        let request = HTTPRequest(url: address, headers: headers), response: HTTPResponse
         do {
-            response = try await client.send(HTTPRequest(url: address, headers: headers))
+            response = try await client.send(request)
         } catch let e as NetError {
             if number > settled, e == .offline || e == .timeout { owed = true }
             return .failed(e)
@@ -140,13 +140,15 @@ public actor IndexSync {
         }
         // A newer request has already settled the index: this older answer says nothing newer.
         if number < settled, response.status == 200 || response.status == 304 { return .unchanged }
+        // The site has answered. A broken list, or one that finds no room here, does not get better by asking on: the next one is asked for in its
+        // time. The sign-in page of a hotel's Wi-Fi is no answer of the site's, and the list is still to come after it.
+        if SiteSignal.ends(request, response) { owed = false }
         if response.status == 304 {
             settled = number
-            owed = false
             meta.lastSuccess = now; saveMeta()
             return .unchanged
         }
-        guard response.status == 200 else { owed = false; return .failed(.status(response.status)) }
+        guard response.status == 200 else { return .failed(.status(response.status)) }
         let fresh: ContentIndex
         do { fresh = try IndexDecoder.decode(response.body) } catch let e as IndexError {
             return .rejected(e)
@@ -162,7 +164,6 @@ public actor IndexSync {
         let old = current
         if let oldData = try? Data(contentsOf: dataURL), oldData == response.body, !fromStarter {
             settled = number
-            owed = false
             meta.etag = response.headers["etag"]; meta.lastSuccess = now; saveMeta()
             return .unchanged
         }
@@ -170,7 +171,6 @@ public actor IndexSync {
             return .failed(.other("could not keep the index"))
         }
         settled = number
-        owed = false
         current = fresh
         fromStarter = false
         meta.etag = response.headers["etag"]
