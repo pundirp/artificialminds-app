@@ -112,7 +112,8 @@ test('site-experiments', { pages: Object.keys(PLAY), on: [COMPUTER, PHONE], limi
   const leave = () => t.p.evaluate(() => { dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })); dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })); });
   await leave(); await anew(t, 'after the last screen was left and opened again');
   if (t.page !== C05 && t.page !== C08) { await t.pause(700); await push(t, PLAY[t.page].first + ' button', false); await t.expect(async () => !await t.at(PLAY[t.page].first).isVisible(), 'a second visit does not start'); }
-  await t.p.goto(t.base + 'about/about.html', { waitUntil: 'load' }); await t.p.goBack({ waitUntil: 'load' }); await anew(t, 'after another page and Back');
+  // Safari's engine breaks when a page is left while its pictures are on their way (reader.mjs): 8 of 120 times here, and 0 of 120 with the wait.
+  await t.arrived(); await t.p.goto(t.base + 'about/about.html', { waitUntil: 'load' }); await t.arrived(); await t.p.goBack({ waitUntil: 'load' }); await t.arrived(); await anew(t, 'after another page and Back');
   if (t.phone) return;
   // The second reader. Nothing moves by itself for longer than an eye can tell.
   await t.open(t.page, { calm: true });
