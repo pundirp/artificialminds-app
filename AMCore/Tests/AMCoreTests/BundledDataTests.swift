@@ -46,11 +46,11 @@ final class BundledDataTests: XCTestCase {
                 if !keys.contains(SiteURL.key(u)) { missing.append("\(base.lastPathComponent) -> \(SiteURL.relativePath(u))") }
             }
         }
-        XCTAssertGreaterThan(seen, 30, "the bundled pages draw SVG pictures (c09, essay 9, 6a, 6b)")
+        XCTAssertGreaterThan(seen, 30, "the bundled pages draw SVG pictures (essay 9, 6a, 6b)")
         XCTAssertEqual(missing.count, 0, "pictures bundled pages draw in SVG but Pages/ lacks (blank offline):\n"
                        + Array(Set(missing)).sorted().joined(separator: "\n"))
         let all = Array(keys)
-        for part in ["about/globe-", "01-hero-truck-weights", "00-hero-weights", "folding-art/fig-step-4", "room-top-row"] {
+        for part in ["about/globe-", "01-hero-truck-weights", "00-hero-weights", "folding-art/fig-step-4"] {
             XCTAssertTrue(all.contains { $0.contains(part) }, "Pages/ carries the script-loaded \(part)…")
         }
     }

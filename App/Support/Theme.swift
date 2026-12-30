@@ -63,18 +63,6 @@ struct SmallCapsLabel: View {
     }
 }
 
-/// The black pill: Read, Open the gallery, Try again.
-struct PillButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(Theme.sans(16, weight: .semibold))
-            .foregroundStyle(.white)
-            .padding(.horizontal, 22)
-            .frame(minWidth: 96, minHeight: 44)
-            .background(Capsule().fill(Theme.ink.opacity(configuration.isPressed ? 0.8 : 1)))
-    }
-}
-
 /// "No connection. What is kept still opens." at the top of every tab while offline.
 struct OfflineLine: View {
     @Environment(\.settingsDestination) private var destination

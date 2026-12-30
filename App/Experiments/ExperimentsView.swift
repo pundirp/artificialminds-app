@@ -251,7 +251,7 @@ struct ExperimentScreen: View {
                                 Button(Words.tryAgain) {
                                     machine.retry(now: Date()); attempt += 1
                                     coverGone = TestSwitch.old("S702"); spinnerDue = false
-                                }.buttonStyle(PillButtonStyle())
+                                }.buttonStyle(SoftPressStyle())
                             }
                         default: EmptyView()
                         }

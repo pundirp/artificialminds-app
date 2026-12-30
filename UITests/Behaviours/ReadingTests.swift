@@ -211,7 +211,7 @@ final class ReadingTests: FingerCase {
         leaveTheReader()
     }
 
-    /// So do the five experiments. Their pages reach the screen's foot, and Reveal in Human or Machine? stands clear of the home indicator.
+    /// So do the five experiments. Their pages reach the screen's foot, and while one runs its last button stands clear of the home indicator.
     func testExperimentsHoldInTheApp() throws {
         launch(environment: ["AM_PROBE": try Self.layoutScript()])
         for (id, page) in [("mirror-search", "c01-mirror-search"), ("human-or-machine", "c03-two-reports"), ("grammar-trap", "c05-grammar-trap"),
@@ -220,10 +220,11 @@ final class ReadingTests: FingerCase {
             pageHolds("/" + page + ".html", id)
             let web = pageItems().first
             XCTAssertEqual(web?.frame.maxY ?? 0, window.maxY, accuracy: 1, "\(id): no white band under the page")
-            if id == "human-or-machine" {
-                let reveal = app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'reveal'")).firstMatch
-                XCTAssertTrue(isInReach(reveal), "Reveal is in reach")
-                XCTAssertLessThanOrEqual(atRest(reveal).maxY, window.maxY - (window.height > 800 ? 20 : 0), "Reveal is clear of the home indicator")
+            // Two of them run from their first screen on, with a row of buttons under the box.
+            if let lowest = pageSays()["lowest"] as? String, !lowest.isEmpty {
+                let button = app.webViews.buttons[lowest].firstMatch
+                XCTAssertTrue(isInReach(button), "the last button of \(id) is in reach without a scroll")
+                XCTAssertLessThanOrEqual(atRest(button).maxY, window.maxY - (window.height > 800 ? 20 : 0), "the last button of \(id) is clear of the home indicator")
             }
             goBack()
             goes(app.readerLogo, "\(id), after a swipe back")
@@ -244,9 +245,15 @@ final class ReadingTests: FingerCase {
         XCTAssertFalse(pageHas(inFirst) || pageHas(inLast), "no part stands open, and what it holds is not read out")
         XCTAssertLessThan(next.frame.minY - first.frame.minY, 420, "the closed list of four is short")
         XCTAssertGreaterThanOrEqual(first.frame.height, 43.5, "a row is a finger's size")
-        let stood = atRest(first)
-        tap(first, "the first row of the appendix")
+        let stood = atRest(first), title = CGRect(x: stood.minX, y: stood.minY, width: stood.width * 0.7, height: stood.height)
+        let closed = settledLook(title)
+        // A tap is short, and the title is seen to give all the same: for a moment it looks neither as before nor as after.
+        let film = watching(after: 0.6) { tap(first, "the first row of the appendix") }
         until("the first part stands open under its row") { pageHas(inFirst) }
+        let opened = settledLook(title), given = film.map { look(title, in: $0) }.map { min($0.differs(from: closed), $0.differs(from: opened)) }
+        say("the row's title in a short tap, as unlike the closed and the open one: \(given.map { String(format: "%.3f", $0) })")
+        // Without the press the frame that comes round the open part made it 0.043 once.
+        XCTAssertGreaterThan(given.max() ?? 0, 0.06, "the row gives under a short tap")
         XCTAssertEqual(atRest(first).minY, stood.minY, accuracy: 3, "the row stays where the finger met it")
         XCTAssertGreaterThan(next.frame.minY - first.frame.minY, 2000, "the part stands between the rows")
 

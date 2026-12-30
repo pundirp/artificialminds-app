@@ -1,39 +1,31 @@
 import XCTest
 
 final class ExperimentsTests: FingerCase {
-    /// The Mirror Search takes a line typed on the keyboard, after a pause to think too. File it stands above the
-    /// keyboard, and once pressed the page shows the line, asks its question and goes on after the answer.
+    /// The Mirror Search takes a line typed on the keyboard, after a pause to think too. The box and both buttons stand above the keyboard, and
+    /// once the lower one is pressed the last screen has the line, and beside it the one by an artificial mind.
     func testTheMirrorSearchTakesATypedLineAndFilesIt() {
-        launch()
+        launch(environment: ["AM_PROBE": Self.experiment])
         openExperiment("mirror-search")
-        let page = app.webViews
-        XCTAssertTrue(isInReach(page.buttons["Begin"].firstMatch), "Begin can be pressed without a scroll")
-        for name in ["Begin", "Skip"] {
-            let b = page.buttons[name].firstMatch
-            bring(b, "\(name) in The Mirror Search")
-            tap(b, "\(name) in The Mirror Search")
-            say("\(name) is pressed")          // it once hung for three minutes and left no word of where
-        }
-        let field = page.textFields.firstMatch, line = "blue sky"
-        appears(field, "the field for one line")
-        bring(field, "the field for one line")
-        typeWords(line, into: field, "the field for one line", pause: 2)
-        until("the field holds the typed line '\(line)'", within: 4) { (field.value as? String)?.lowercased() == line }
+        answerTheQuestions()
+        let page = app.webViews, field = page.textViews.firstMatch, line = "blue sky"
+        bring(field, "the box for one line")
+        typeWords(line, into: field, "the box for one line", pause: 2)
+        until("the box holds the typed line '\(line)'", within: 4) { (field.value as? String)?.lowercased() == line }
         say("the line is typed")
-        let file = page.buttons["File it"].firstMatch, keys = app.keyboards.firstMatch
-        appears(file, "File it")
-        let f = atRest(file)
-        XCTAssertTrue(keys.exists && f.maxY <= keys.frame.minY + 1 && f.minY >= readable.minY - 1, "File it stands above the keyboard: it is at \(f), the keyboard at \(keys.frame)")
-        tap(file, "File it")
-        let shown = page.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", line)).firstMatch
-        appears(shown, "the filed line on the page", within: 6)
-        say("the line is filed")
-        appears(page.staticTexts["Did you find the one doing the looking?"].firstMatch, "the page's question")
-        for name in ["Yes", "No", "Skip"] { XCTAssertTrue(page.buttons[name].firstMatch.exists, "the answer \(name)") }
-        let unsure = page.buttons["I'm not sure"].firstMatch
-        bring(unsure, "the answer I'm not sure")
-        tap(unsure, "the answer I'm not sure")
-        appears(page.staticTexts.matching(NSPredicate(format: "label CONTAINS 'I find only more describing'")).firstMatch, "the next report, after the answer")
+        let keys = app.keyboards.firstMatch, said = pageSays()
+        for (e, what) in [(field, "the box")] + ["answer", "on"].map({ (pressable(said[$0] as? String ?? "?"), "the button '\($0)'") }) {
+            let f = atRest(e)
+            XCTAssertTrue(keys.exists && f.maxY <= keys.frame.minY + 1 && f.minY >= readable.minY - 1, "\(what) stands above the keyboard: it is at \(f), the keyboard at \(keys.frame)")
+        }
+        let foot = atRest(pressable(said["on"] as? String ?? "?")).maxY
+        let over = window.divided(atDistance: foot, from: .minYEdge).remainder.divided(atDistance: max(4, keys.frame.minY - foot), from: .minYEdge).slice
+        XCTAssertLessThan(share(of: over) { abs($0 - 252) < 3 && abs($1 - 238) < 3 && abs($2 - 235) < 3 }, 0.01, "no pink of a pulled page stands over the keyboard")
+        press(part: "on")
+        goes(keys, "the keyboard, on the last screen")
+        let pair = pageSays()["pair"] as? [String] ?? []
+        XCTAssertTrue(pair.count == 2 && pair[0].lowercased() == line && pair[1].count > 10, "the last screen has the typed line and one by an artificial mind: \(pair)")
+        for words in pair { appears(page.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch, "'\(words)' on the last screen", within: 6) }
+        say("both lines are there")
         drag(-0.5 * readable.height)
         until("words stand on the screen after a scroll") { !pageWordsInSight().isEmpty }
     }
@@ -54,7 +46,7 @@ final class ExperimentsTests: FingerCase {
     /// At the largest text, with the device turned while the experiment is open, its card is in sight under the bar after
     /// Close, and also when the reader goes back by way of the essay. Turned there and back it stands where it stood.
     func testTheRowIsInSightAfterATurn() {
-        let id = "where-the-light-begins", row = app.buttons["experiment-" + id].firstMatch
+        let id = "stitched-movie", row = app.buttons["experiment-" + id].firstMatch     // its first screen has the way to the essay at every width
         for way in ["Close", "the essay", "Close after a turn there and back"] {
             // Upright at each start. Left on its side by the first round, nothing turned in the second, and the list rightly stood where it had
             // been left: with the middle of the card in sight, which is taller than the screen there.
@@ -87,92 +79,114 @@ final class ExperimentsTests: FingerCase {
         }
     }
 
-    /// An experiment opened from its essay goes back to that essay by Close and by From the essay, and one step back from there is
-    /// Home. From the tab, From the essay opens it, and so does the link at an experiment's end.
+    /// An experiment opened from its essay goes back to that essay by Close and by the button at its end, and one step back from there is Home.
+    /// From the tab, From the essay opens it, and so does the button at an experiment's end: at the place of the experiments.
     func testAnEssayAndItsExperimentLeadToEachOther() {
-        launch()
-        let from = app.webViews.links.matching(NSPredicate(format: "label CONTAINS[c] 'From the essay'")).firstMatch
-        func goToTheEssay() {
-            bring(from, "From the essay in the experiment")
-            tap(from, "From the essay")
-            goes(from, "the experiment, after From the essay")
-        }
+        launch(environment: ["AM_PROBE": Self.experiment])
         openFromItsCard(.searchMe)
         goToChapter("ch4")
-        let link = app.webViews.links.matching(NSPredicate(format: "label CONTAINS 'Where the Light Begins'")).firstMatch
-        for way in ["Close", "From the essay"] {
+        let link = app.webViews.links.matching(NSPredicate(format: "label CONTAINS 'Where the Light Begins'")).firstMatch, line = app.webViews.sliders.firstMatch
+        for way in ["Close", "the button at its end"] {
             bring(link, "the essay's link to Where the Light Begins")
             tap(link, "the essay's link to Where the Light Begins")
-            appears(from, "the experiment over its essay")
-            if way == "Close" { tap(inFront(buttons("Close")), "Close") } else { goToTheEssay() }
-            goes(from, "the experiment, after \(way)")
+            appears(line, "the experiment over its essay", within: Self.patience)
+            if way == "Close" { tap(inFront(buttons("Close")), "Close") } else {
+                sleep(1)
+                carry("black", to: 4)
+                carry("red", to: 6)
+                press(part: "on")
+                press(part: "essay")
+            }
+            goes(app.webViews.sliders.firstMatch, "the experiment, after \(way)")
             until("the essay's link is in reach after \(way)") { isInReach(link) }
         }
         leaveTheReader()
         XCTAssertTrue(tab("Home").isSelected, "one step back from the essay is Home, with no second copy of it on the way")
         openExperiment("mirror-search")
-        goToTheEssay()
-        pageShown(.searchMe)
+        let from = app.webViews.links.matching(NSPredicate(format: "label CONTAINS[c] 'From the essay'")).firstMatch
+        bring(from, "From the essay in the experiment")
+        tap(from, "From the essay")
+        goes(from, "the experiment, after From the essay")
+        landedAtTheExperiments("From the essay")
         leaveTheReader()
         openExperiment("grammar-trap")
-        let end = app.webViews.links.matching(NSPredicate(format: "label CONTAINS[c] 'back to the essay'")).firstMatch
-        // The tool cannot say whether a finger reaches this link, so its place is looked at, and the finger goes there.
-        let stop = Date().addingTimeInterval(30)
-        while !(end.exists && readable.contains(end.frame)), Date() < stop { drag(-0.5 * readable.height) }
-        XCTAssertTrue(end.exists && readable.contains(end.frame), "Back to the essay stands at the experiment's end")
-        tapLink(end, "Back to the essay")
-        pageShown(.searchMe)
+        for _ in 0..<4 { press(part: "answer") }
+        press(part: "on")
+        press(part: "essay")
+        landedAtTheExperiments("the button at the end of The Grammar Trap")
     }
 
-    /// In Where the Light Begins a finger that scrolls over the column answers nothing. One that takes the marker carries it, and a
-    /// tap places the line.
+    /// The essay is open where it shows the experiments: the link to the first of them is on the screen, or one screen under it.
+    private func landedAtTheExperiments(_ way: String) {
+        pageShown(.searchMe)
+        let first = lowestLink("The Mirror Search")
+        until("\(way) leads to the experiments in the essay, the first of them stands at \(first?.frame ?? .null)") {
+            guard let first, first.exists else { return false }
+            return (readable.minY...readable.maxY + readable.height).contains(first.frame.minY)
+        }
+    }
+
+    /// In Where the Light Begins a finger that moves over the list moves no line. One that takes a line's knob carries it, also a finger that
+    /// goes off to the right, which is no swipe back, and one that throws the line. Two lines can lie at one place, and each can still be taken.
     func testAScrollOverTheColumnAnswersNothing() {
-        launch()
+        launch(environment: ["AM_PROBE": Self.experiment])
         openExperiment("where-the-light-begins")
-        func words(_ s: String) -> XCUIElement { app.webViews.staticTexts[s].firstMatch }
-        let noLine = words("Drag the red line."), noMarker = words("Then drag the marker."), bee = words("Bee")
-        bringToTheMiddle(bee, "the column of animals", x: bring(bee, "the column of animals").midX)      // beside the marker, which a finger would carry
-        XCTAssertTrue(noLine.exists && noMarker.exists, "nothing is answered yet")
-        let part = readable
-        // The line's band at the left, the middle, and the marker's band at the right.
-        for share in [0.13, 0.5, 0.78] as [CGFloat] {
+        let first = lines(), web = first.page, high = first.black.knob.y, low = first.red.knob.y
+        XCTAssertTrue(first.black.waits && first.red.waits, "nothing is answered yet")
+        for share in [0.3, 0.5, 0.7] as [CGFloat] {
             for up in [true, false] {
-                let row = bee.frame, start = CGPoint(x: part.minX + part.width * share, y: min(max(row.midY + (up ? 40 : -40), part.minY + 60), part.maxY - 60))
-                drag(up ? -150 : 150, from: start, speed: 700)
-                let went = atRest(bee).midY - row.midY
-                XCTAssertGreaterThan(up ? -went : went, 60, "the page follows a finger at \(share) of its width")
-                XCTAssertTrue(noLine.exists && noMarker.exists, "a finger that scrolls at \(share) of the width answers nothing")
+                drag(up ? -120 : 120, from: CGPoint(x: web.minX + web.width * share, y: (high + low) / 2 + (up ? 40 : -40)), speed: 700)
+                let now = lines()
+                XCTAssertTrue(now.black.waits && now.red.waits, "a finger that moves over the list at \(share) of the width answers nothing")
             }
         }
-        let marker = app.webViews.sliders.matching(NSPredicate(format: "label BEGINSWITH 'Marker for artificial minds'")).firstMatch
-        let held = bring(marker, "the marker for artificial minds")
-        drag(-0.3 * part.height, from: CGPoint(x: held.maxX - 40, y: held.midY), rest: 0.2)
-        goes(noMarker, "the words that ask for the marker, once it is carried up")
-        XCTAssertTrue(noLine.exists, "the line is not placed with it")
-        bring(words("Dog"), "the word Dog")
-        tap(words("Dog"), "the word Dog on the column")
-        goes(noLine, "the words that ask for the line, after a tap on the column")
+        carry("black", to: 5)
+        let black = lines().black.knob
+        move(from: black, to: CGPoint(x: min(web.maxX - 30, black.x + 220), y: black.y + 6), speed: 900)
+        XCTAssertTrue(app.readerLogo.exists && lines().black.at == 5, "a finger that takes the black line to the right does not leave the experiment")
+        // Thrown up over the list's head, and let go in the movement.
+        let red = lines().red.knob
+        move(from: red, to: CGPoint(x: red.x, y: high - 40), speed: 3000, hold: 0)
+        let thrown = lines().red
+        say("thrown, the red line is at \(thrown.at), its knob at \(thrown.knob)")
+        XCTAssertTrue((0...9).contains(thrown.at) && thrown.knob.y >= high - 4 && thrown.knob.y < low, "a line that is thrown stays on the list")
+        carry("red", to: 5)
+        let last = lines()
+        XCTAssertEqual(last.black.at, 5, "the black line stays")
+        XCTAssertGreaterThan(abs(last.red.knob.x - last.black.knob.x), 44, "both knobs can be taken")
+        press(part: "on")
+        until("the last screen has its answer") { !(pageSays()["heading"] as? String ?? "").isEmpty }
     }
 
-    /// The Stitched Movie: a tap beside the change finds nothing, one on the shelf finds it, and the blank goes and comes back.
+    /// The Stitched Movie from its first screen to its last: a tap beside the change finds nothing, one on it finds it. The picture stops when
+    /// the reader leaves the app, waits until it is told to go on, and never turns grey more than twice in a second. The last screen has the score.
     func testTheStitchedMovieAnswersATapOnTheChange() {
-        launch()
+        launch(environment: ["AM_PROBE": Self.experiment])
         openExperiment("stitched-movie")
-        let page = app.webViews, start = page.buttons["Start the flicker"].firstMatch
-        bring(start, "Start the flicker")
-        tap(start, "Start the flicker")
-        appears(page.buttons["Remove the blank"].firstMatch, "Remove the blank, once it runs")
-        let room = page.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'A room at night'")).firstMatch
-        bring(room, "the picture of the room")
-        let f = atRest(room)
-        tapOver(room, up: -0.2 * f.height, left: -0.3 * f.width, "the room, beside the change")
-        appears(page.staticTexts["That part stays put. Try another spot."].firstMatch, "the answer to a tap beside the change")
-        // The picture is 640 by 409; the shelf that changes is its part from 22 to 250 and from 63 to 152.
-        tapOver(room, up: f.height * (0.5 - 107.0 / 409), left: f.width * (0.5 - 136.0 / 640), "the shelf in the room")
-        appears(page.staticTexts["Yes, there."].firstMatch, "the answer to a tap on the shelf")
-        let back = page.buttons["Put the blank back"].firstMatch
-        bring(back, "Put the blank back")
-        tap(back, "Put the blank back")
-        appears(page.buttons["Remove the blank"].firstMatch, "Remove the blank again")
+        func says(_ key: String) -> Bool { pageSays()[key] as? Bool ?? false }
+        press(part: "start")
+        until("the picture blinks", within: 20) { says("blinks") }
+        tapInThePage("beside", "the picture, far from the change")
+        until("the page answers a tap beside the change", within: 6) { says("missed") }
+        XCTAssertFalse(says("found"), "a tap beside the change does not find it")
+        leaveAndComeBack()
+        until("the picture waits for the reader who left the app", within: 10) { says("paused") && !says("blinks") }
+        press(part: "hold")
+        until("the picture blinks again", within: 10) { says("blinks") && !says("paused") }
+        sleep(2)
+        XCTAssertFalse(says("fast"), "two grey moments came within half a second")
+        tapInThePage("change", "the thing that comes and goes")
+        until("a tap on the change finds it") { says("found") }
+        for number in 2...3 {
+            press(part: "on")
+            until("picture \(number) blinks", within: 12) { says("blinks") }
+            press(part: "show")
+        }
+        press(part: "on")
+        press(part: "gaps")
+        press(part: "on")
+        let score = pageSays()["heading"] as? String ?? ""
+        XCTAssertTrue(score.contains("1") && score.contains("3"), "the last screen says that 1 of 3 changes was found: '\(score)'")
+        XCTAssertFalse(says("fast"), "two grey moments came within half a second")
     }
 }

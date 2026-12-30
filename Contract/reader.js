@@ -1608,6 +1608,7 @@
       var a = rh.querySelector('a');
       if (a) {
         a.textContent = 'From the essay ' + a.textContent.replace(/^[\s\u2190]+/, '').trim();   /* draft words */
+        a.removeAttribute('aria-label');   /* the site's own words for it, "Back to the essay", are no longer what stands there */
         lines.push(a);
       }
     }

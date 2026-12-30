@@ -402,90 +402,21 @@ struct SiteWebView: UIViewRepresentable {
     })();
     """#
 
-    // Experiments have no reader bridge. This function stays in the isolated world and changes
-    // only layout, keeping the live page, answers and input focus across type changes.
-    // The experiment world has no reader bridge. Keep the same accessible
-    // Begin control in flow, pinned only until its natural position is visible.
+    // Experiments have no reader bridge. The website made its five pages of 30 December 2026 with the app in mind: they size
+    // themselves for each window and text size, and move clear of the keyboard. So this layer is small. While one runs (body.running) its last
+    // row of buttons (.ways) is part of what a page fits into the window. The room for the home indicator belongs to that row then, and
+    // everything stands above the indicator. The other screens scroll, and have it at their end.
     private static let experimentLayout = """
-    html[data-am-large] :is(main, article, header, .panel, .field, .stage, .choices, .fieldrow, .xc) {
-      min-inline-size: 0;
-      overflow-wrap: anywhere;
-    }
-    html[data-am-large] :is(button, input, textarea) {
-      max-inline-size: 100%;
-      box-sizing: border-box;
-      overflow-wrap: anywhere;
-    }
-    html[data-am-large] :is(.fieldrow, .choices, .foot:has(.skipall)) { flex-wrap: wrap; }
-    html[data-am-large] .grid:has(.choices) {
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)) !important;
-    }
-    html[data-am-large] .face.front .choices { grid-column: 1 / -1; grid-row: 3; }
-    html[data-am-large] .choice { min-width: 0; white-space: normal; }
-    html[data-am-large] #stage:has(#p-intro.on) { padding-block: 12px; }
-    html[data-am-large] #p-intro .glyph { max-height: 48px; margin-block: 0 8px; }
-    html[data-am-large] #p-intro h1 { margin-block: .35em; }
-    html[data-am-large] #p-intro .lede { margin-bottom: .6em; }
-    /* On the shortest screens it is below the edge at the site's own size too. */
-    /* While it is pinned, a band of the page's paper runs beside and under it, so no line of words shows in part. */
-    #p-intro #begin {
-      position: sticky; bottom: calc(12px + var(--am-bottom, 0px)); z-index: 1;
-      box-shadow: 0px 0px 0 6px var(--paper, white), 90px 0px 0 6px var(--paper, white), 180px 0px 0 6px var(--paper, white), 270px 0px 0 6px var(--paper, white), 360px 0px 0 6px var(--paper, white), 450px 0px 0 6px var(--paper, white), 540px 0px 0 6px var(--paper, white), 630px 0px 0 6px var(--paper, white), 0px 14px 0 6px var(--paper, white), 90px 14px 0 6px var(--paper, white), 180px 14px 0 6px var(--paper, white), 270px 14px 0 6px var(--paper, white), 360px 14px 0 6px var(--paper, white), 450px 14px 0 6px var(--paper, white), 540px 14px 0 6px var(--paper, white), 630px 14px 0 6px var(--paper, white);
-    }
-    html[data-am-large] #p-intro #begin {
-      position: sticky;
-      bottom: calc(12px + var(--am-bottom, 0px));
-      z-index: 1;
-      display: block;
-      margin: 0;
-      min-height: 44px;
-    }
     body { padding-bottom: var(--am-bottom, 0px) !important; }
-    .bar:has(#revealBtn) { padding-bottom: calc(.55rem + var(--am-bottom, 0px)) !important; }
-    /* Where the Light Begins under a finger: the two bands a finger could drag in cover the column from top to bottom,
-       so a swipe to read on placed the marker. Under a finger only the red handle and the marker themselves are held
-       (touchGrips); a swipe anywhere else scrolls, and a tap still places. */
-    @media (pointer: coarse) {
-      #spectrum > .dragzone { pointer-events: none; }
-      #spectrum .am-grip { position: absolute; inset: 0; width: auto; height: auto; touch-action: none; pointer-events: auto; }
-      #spectrum .handle .am-grip { inset: -8px -11px; }
-      #spectrum .lanehint { touch-action: pan-y; }
-    }
-    .field[data-am-short] { display: flex; flex-direction: column; }
-    .field[data-am-short] .fieldnote { order: 1; }
-    /* The Mirror Search holds the second report and the text back for five seconds after the line is filed. The held
-       text kept its room, so a swipe led to an empty screen (B3). It takes its room when it shows. */
-    #after:has(> #body[style*="hidden"]) > :not(#reports), #after:has(> #body[style*="hidden"]) ~ .expwrap { display: none !important; }
-    /* The Stitched Movie: the film strips stand on the same margin as their labels and captions (B21). */
-    .tb-sheet .tb-track { width: auto; margin-inline: var(--tb-pad, 12px); }
-    /* Where the Light Begins: "From the essay" and the row of experiments in the title's column (B22). */
-    .wrap:has(> .stage) > :is(.am-belongs, .expnav) { grid-column: 2 !important; }
-    @media (max-width: 1000px) { .wrap:has(> .stage) > :is(.am-belongs, .expnav) { grid-column: 1 !important; } }
-    /* Human or Machine?: once revealed, the text runs in a narrow column. The row of experiments stands on it (B23). */
-    body.revealed .wrap > .expnav { max-width: var(--measure); margin-inline: auto; }
+    body.running { padding-bottom: 0 !important; }
+    body.running .ways { padding-bottom: var(--am-bottom, 0px); }
     """
 
+    // Changes only the size of the type, and keeps the live page, its answers and the input focus.
     private static let experimentType = """
     (function(initial) {
       const root = document.documentElement;
-      let factor, width, base, pass = 0;
-      // Where the Light Begins sizes its boxes from each other and comes to rest after a few passes. One pass left the
-      // rail and "Drag up to place" at the old height, over the names. Asked again until several passes agree.
-      function remeasure() {
-        const mine = ++pass;
-        let last = '', calm = 0, tries = 0;
-        (function again() {
-          if (mine !== pass) return;
-          window.dispatchEvent(new Event('resize'));
-          const now = Array.from(document.querySelectorAll('#spectrum, #row, #baseline')).map(function(el) {
-            const box = el.getBoundingClientRect();
-            return Math.round(box.top + window.scrollY) + ',' + Math.round(box.height);
-          }).join('|');
-          calm = now === last ? calm + 1 : 0;
-          last = now;
-          if (calm < 3 && ++tries < 25) setTimeout(again, 100);
-        })();
-      }
+      let factor, width, base;
       function apply(next) {
         if (next === factor && width === window.innerWidth) return;
         const first = factor === undefined;
@@ -504,20 +435,14 @@ struct SiteWebView: UIViewRepresentable {
           width = window.innerWidth;
         }
         factor = next;
-        root.toggleAttribute('data-am-large', factor > 1.05);
         root.style.fontSize = factor === 1 ? '' : base * factor + 'px';
-        // Let the experiment remeasure diagrams just as it does after rotation.
-        if (live || (first && factor !== 1)) {
-          remeasure();
-        }
+        // Let the experiment measure itself again, just as it does after rotation.
+        if (live || (first && factor !== 1)) window.dispatchEvent(new Event('resize'));
         if (anchor && anchor.isConnected) window.scrollBy(0, anchor.getBoundingClientRect().top - top);
       }
       apply(initial);
       window.__amExperimentType = apply;
       window.addEventListener('resize', function() { apply(factor); });
-      const late = function() { if (factor !== 1) remeasure(); };
-      window.addEventListener('load', late);
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(late);
     })
     """
 
@@ -560,13 +485,7 @@ struct SiteWebView: UIViewRepresentable {
                 }
                 let css = Self.experimentLayout + ".runhead, nav.topnav, p.backnav, .am-band, #am-mini { display: none !important; } "   // from the first frame (tester B-31)
                     + "html, body { overflow-x: clip !important; } "   // the page never pans sideways (sweep D4)
-                    // Mirror Search on phones. Keep the actions above the keyboard and let the meter yield to the dots.
-                    + "@media(max-width: 540px) { .field:has(#rep) .fieldnote { margin-top: .5rem; line-height: 1.35; } "
-                    + ".field:has(#rep) .fieldrow { margin-top: .5rem; gap: .7rem; } "
-                    + ".foot:has(.skipall) { gap: 10px; flex-wrap: wrap; row-gap: 16px; } "
-                    + ".foot:has(.skipall) .meter { flex: 1 1 32px; max-width: 88px; } } "
-                    + "html[data-am-large] .choices { flex-wrap: wrap !important; } "   // c03's buttons at a larger text (D2-12)
-                    + ".am-belongs { margin: .7em 0 0 !important; padding: 0 !important; font-size: .82rem; line-height: 1.35; font-variant-caps: small-caps; letter-spacing: .06em; color: #666666; } "
+                    + ".am-belongs { margin: .7em 0 0 !important; padding: 0 !important; font-size: .82rem; line-height: 1.35; font-variant-caps: small-caps; letter-spacing: .06em; color: #666666; text-wrap: balance; } "
                     // 44 points (sweep N3-05). This note stays outside the string: inside it, the CSS parser dropped
                     // the rule after it, the line's space below (step 4, S4-webkit-01).
                     + ".am-belongs a { color: inherit; text-decoration: none; display: inline-block; padding: 12px 0; margin: -12px 0; } "
@@ -575,53 +494,7 @@ struct SiteWebView: UIViewRepresentable {
                 // The style at document start, so the page's own top line never shows, not even for a frame (B-31).
                 let style = "(function(){var s=document.createElement('style');s.textContent=\(Self.jsString(css + " .am-belongs { margin-bottom: .9em !important; }"));(document.head||document.documentElement).appendChild(s);})();"
                 controller.addUserScript(WKUserScript(source: style, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: Self.world))
-                // WebKit centres the input without accounting for its two actions. Once the keyboard settles, scroll just
-                // far enough to reveal them. The keyboard can come later than a fixed wait (the folded Duo: "File it" was
-                // out of reach in two tries of four), so every change of the visible room asks again. Where the note
-                // between the field and its actions leaves no room for both, the actions go above the note.
-                let reveal = """
-                const field = document.getElementById('rep');
-                if (field && window.visualViewport) {
-                    const v = window.visualViewport, box = field.closest('.field'), actions = field.parentElement.querySelector('.fieldrow');
-                    let timer = 0;
-                    const fit = function() {
-                        if (!actions || document.activeElement !== field) return;
-                        const need = function() { return actions.getBoundingClientRect().bottom - v.offsetTop - v.height + 16; };
-                        const room = function() { return field.getBoundingClientRect().top - v.offsetTop - 12; };
-                        if (need() > room() && box) box.setAttribute('data-am-short', '');
-                        const delta = need();
-                        if (delta > 0) window.scrollBy(0, Math.min(Math.max(room(), 0), delta));
-                    };
-                    const soon = function() { clearTimeout(timer); timer = setTimeout(fit, 120); };
-                    field.addEventListener('focus', function() { [600, 1200, 2000].forEach(function(ms) { setTimeout(fit, ms); }); });
-                    field.addEventListener('input', soon);
-                    v.addEventListener('resize', soon);
-                }
-                """
-                // The page itself knows a held control by the class of its drag bands: each control gets one of its own size.
-                // The words "Drag up to place" scroll under a finger; a tap on them still places the marker, by its key.
-                let touchGrips = """
-                const column = document.getElementById('spectrum');
-                if (column && matchMedia('(pointer: coarse)').matches) {
-                    column.querySelectorAll('#handle, #amark .chip').forEach(function(control) {
-                        const grip = document.createElement('span');
-                        grip.className = 'dragzone am-grip';
-                        grip.setAttribute('aria-hidden', 'true');
-                        if (getComputedStyle(control).position === 'static') control.style.position = 'relative';
-                        control.append(grip);
-                    });
-                    const hint = document.getElementById('lanehint'), mark = document.getElementById('amark');
-                    if (hint && mark) {
-                        addEventListener('pointerdown', function(e) {
-                            if (e.pointerType === 'touch' && e.target === hint) e.stopPropagation();
-                        }, true);
-                        hint.addEventListener('click', function() {
-                            mark.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true, cancelable: true }));
-                        });
-                    }
-                }
-                """
-                let src = "(function(){" + fn + "\ntidyTop();" + size + reveal + touchGrips + "})();"
+                let src = "(function(){" + fn + "\ntidyTop();" + size + "})();"
                 controller.addUserScript(WKUserScript(source: src, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: Self.world))
             }
         }
@@ -649,11 +522,12 @@ struct SiteWebView: UIViewRepresentable {
             if bridge { web.scrollView.delegate = coordinator }
             coordinator.web = web
             // Past the page's start and end the site's pink paper shows (23 December 2026). The page can colour only itself, and
-            // this web view is not opaque. White again on the page, so no pink shows where WebKit is late to draw.
+            // this web view is not opaque. White again on the page, so no pink shows where WebKit is late to draw. A finger pulls it there: a page
+            // that moves its field clear of the keyboard stood 8 points past its end, with a pink band over the keys.
             coordinator.paper = web.scrollView.observe(\.contentOffset) { [weak web] list, _ in
                 MainActor.assumeIsolated {
                     let y = list.contentOffset.y, foot = max(0, list.contentSize.height + list.contentInset.bottom - list.bounds.height)
-                    let colour = y < -1 || y > foot + 1 ? Self.pastTheEnd : UIColor.white
+                    let colour = (y < -1 || y > foot + 1) && (list.isDragging || list.isDecelerating) ? Self.pastTheEnd : UIColor.white
                     if web?.backgroundColor != colour { web?.backgroundColor = colour }
                 }
             }

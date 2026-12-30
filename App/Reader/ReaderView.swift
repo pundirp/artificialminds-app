@@ -534,7 +534,7 @@ struct ReaderView: View {
                     // The mock: the line and Try again centred under the title.
                     Text(f.message).font(Theme.serif(19)).foregroundStyle(Theme.inkSoft)
                         .multilineTextAlignment(.center)
-                    Button(Words.tryAgain) { retry() }.buttonStyle(PillButtonStyle())
+                    Button(Words.tryAgain) { retry() }.buttonStyle(SoftPressStyle())
                 default:
                     EmptyView()
                 }

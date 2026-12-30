@@ -62,9 +62,6 @@ final class HuntLiveSiteAssetsTests: XCTestCase {
     static let liveOnly: Set<String> = Set([
         "A-Salon-of-Witnesses/img/99e946c2f758cada.webp",
         "A-Salon-of-Witnesses/img/da4ec9912bb67ea3.webp",
-        "can-artificial-minds-feel/room-base.jpg",
-        "can-artificial-minds-feel/room-top-row.jpg",
-        "can-artificial-minds-feel/sketch-04-stitched-movie.webp",
     ]).union(["arm-red", "arm", "cam", "dog-big", "dog-small", "dog", "earth-red", "earth", "eye", "fold-red", "ink-photo",
              "ink-red", "noise-red", "noise", "run-0", "run-1", "run-2", "run-3", "scan", "scene-noisy", "scene", "scroll",
              "step-0", "step-1", "step-2", "step-3", "step-4"].map { "folding-a-protein-folding-a-shirt/folding-art/fig-\($0).webp" })
@@ -138,12 +135,24 @@ final class HuntLiveSiteAssetsTests: XCTestCase {
         XCTAssertGreaterThan(pages, 10)
         XCTAssertEqual(missing.sorted(), [], "files PageAssets finds that the bundle lacks and that are not listed live-only (a 404 or a new gap)")
 
+        // The experiments put the names of their pictures together in a script, "c08-" and a name and ".webp". Such a picture is named
+        // by a page of its folder that has its first letters so, with the quote and the plus behind them.
+        var scripts: [String: String] = [:]
+        for (addr, file) in files where MIME.type(for: addr) == "text/html" {
+            scripts[(SiteURL.relativePath(addr) as NSString).deletingLastPathComponent, default: ""] += String(decoding: try Data(contentsOf: file), as: UTF8.self)
+        }
+        func putTogether(_ path: String) -> Bool {
+            let p = path as NSString
+            guard let dash = p.lastPathComponent.firstIndex(of: "-"), let page = scripts[p.deletingLastPathComponent] else { return false }
+            let first = p.lastPathComponent[...dash]
+            return ["'", "\""].contains { page.contains(first + $0 + "+") }
+        }
         var unfound: [String] = []
         for (addr, _) in pm["pages"] as! [String: [String: String]] {
             let u = URL(string: addr)!
             let path = SiteURL.relativePath(u)
             if MIME.type(for: u) == "text/html" || found.contains(SiteURL.key(u)) || Self.loadedOtherwise(path)
-                || Self.otherSizeOfAFoundSet(path, found: foundPaths) { continue }
+                || Self.otherSizeOfAFoundSet(path, found: foundPaths) || putTogether(path) { continue }
             unfound.append(path)
         }
         XCTAssertEqual(unfound.sorted(), [], "files Pages/ carries that no bundled page or style sheet names any more")

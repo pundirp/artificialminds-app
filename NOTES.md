@@ -1247,3 +1247,31 @@ The owner walked the build on his own iPhone.
 - **The Menu's field is Search's.** `SearchContent` stands in both. The Menu gives it what lies under the empty field (`rest`), so the field, the keyboard and the letters stay as the list changes.
   A result over a page comes back to that page. One over a tab comes back to the results, which then stand in Search (`AppModel.openFromTheMenu`).
 - **About Still Point** stands in the Menu over the Gallery alone, with the Gallery's icon. It opens the introduction from its own line on.
+
+## Soft Press, and the pages of 29 December 2026 (site commit f3bd638)
+
+Astra's button, on the website since that evening. A full refresh in the order above: every page's HTML changed, and no word did.
+- The pictures of articles 3 and 5 are files of their own now (site commit 4cbcc74), so the bundle has 105 files more and is a little smaller.
+- The app's layer needed no change. The page's own script shows the press of a button, of a closed row and of Share this article. It goes by `pointerdown`, so it is
+  seen after a short tap in the app too. `reader.js` takes the tap on Share for the app's panel, and that leaves the press alone.
+- The app's own button is `SoftPressStyle`, in the place of the black pill: Try again in three places, and Send on the message page, which is not in use. All four are the white
+  one with the darker line. `SoftPress` in AMCore has every number, those of the website's `soft-press.json`. `Fixtures/soft-press.json` is a copy of that file, and
+  SoftPressTests names each number that differs. The motion is held against the site's own script (`AMCore/Tests/tools/press-vectors.mjs`).
+- No place in the app asks for the black button, so there is none. If one does: under a pointer its letters gain .48 of ink in 150 ms, and nothing else changes.
+- The button's paddings are whole points. With a part of a point the words "Try again" ended in three dots.
+- The site's script had a fault (run 52691779063): its clock ran from the tap, so on a page that stood still the press was over before the first picture of it. It is mended on the
+  site since 6c1a41f, and the page check taps on a page that stands still for 0.4 seconds. The app's own button starts its clock with the first picture.
+
+## Five new experiments, 30 December 2026 (site commit 6c1a41f)
+
+A full refresh in the order above. The five experiment pages are new from the ground up; the 12 others changed in the button's lines alone. 37 new pictures came, and the
+17 that no page uses any more went out of the bundle by themselves.
+- The pages know of the app. They hide `.am-belongs`, the link that `tidyTop` makes of their way back, while an experiment runs on a phone, and leave room over the name because the app
+  takes the row above it away, with "Leave the experiment" in it: the app's own Close and Back do that. They measure themselves again for a window, a text size and a keyboard.
+- So `experimentLayout` in `SiteWebView.swift` is three rules now. While an experiment runs its last row of buttons has the room for the home indicator, since the pages fit
+  themselves into the window by that row. The rules, the script for the keyboard and the one for fingers that served the old pages are gone.
+- Search showed the old pages' first screens alone, by three filters. The site's index holds nothing else now, so the filters are gone, and `layout-widths` asks that each line that
+  Search finds stands on the first screen.
+- `layout-widths` plays each experiment to its last screen (`Tests/pages/lib/experiments.mjs`) and measures each screen at every size.
+- The pink past a page's ends shows under a finger's pull alone. The Mirror Search moves its field clear of the keyboard and stood 8 points past its end, with a pink band over the keys.
+- Where the Light Begins puts the names of its drawings together in a script. The bundling tool and `PageAssets` took the pieces for addresses. They pass over them.

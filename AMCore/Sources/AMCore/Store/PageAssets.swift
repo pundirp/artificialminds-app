@@ -16,6 +16,7 @@ public enum PageAssets {
         for attr in ["src", "poster", "data-full", "data-layers"] {
             out += values(of: attr, in: tags, tagFilter: attr == "src" ? ["img", "script", "source", "video", "audio"] : nil)
                 .filter { !($0.allSatisfy(\.isNumber) && attr == "data-full") }
+                .filter { !$0.contains("'+") && !$0.contains("+'") }     // put together by a script: '<img src="c08-'+name+'.webp">'
         }
         // srcset: every candidate. Any white space separates a candidate's address from its size; isWhitespace also
         // covers a CR LF line break, which Swift reads as one Character ("\r\n" != "\n").

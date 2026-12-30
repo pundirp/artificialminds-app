@@ -104,7 +104,7 @@ extension FingerCase {
             return [row].concat(all.filter(function (e) { return !set.has(e.parentElement) && !row.contains(e); }));
           }
           function parts(at, then) {
-            var rows = Array.from(document.querySelectorAll('.apx2-rowbtn')), before = words;
+            var rows = seen('.apx2-rowbtn'), before = words;       // an experiment has them on its last screen
             if (!rows.length) { then(false); return; }
             (function next(i) {
               if (i === rows.length) { if (rows[i - 1].getAttribute('aria-expanded') === 'true') rows[i - 1].click(); setTimeout(function () { then(true); }, 100); return; }
@@ -129,15 +129,15 @@ extension FingerCase {
             seen('.am-band, #am-mini, #share-panel').forEach(function (e) { faults.push('the website\'s own ' + (e.id || e.className)); });
             seen('img').forEach(function (i) { if (i.complete && !i.naturalWidth) faults.push('no picture ' + (i.currentSrc || i.src).split('/').pop()); });
             seen('.mini-top .year').forEach(function (y) { if (y.getBoundingClientRect().right > y.closest('.mini-card, .shelf-card').getBoundingClientRect().right - 6) faults.push('a year outside its card'); });
-            [['c08', '.am-belongs', 'h1'], ['c08', '.expnav', 'h1'], ['c09', '.tb-track', '.tb-row .label']].forEach(function (x) {
-              if (location.pathname.indexOf('/' + x[0]) > 0 && left(x[1]) !== left(x[2])) faults.push(x[1] + ' starts at ' + left(x[1]) + ', ' + x[2] + ' at ' + left(x[2])); });
+            [['.am-belongs', '.exphead'], ['.am-belongs', '#first, .open']].forEach(function (x) {
+              if (document.querySelector('main.frame') && seen(x[0])[0] && seen(x[1])[0] && left(x[0]) !== left(x[1])) faults.push(x[0] + ' starts at ' + left(x[0]) + ', ' + x[1] + ' at ' + left(x[1])); });
             parts('100', function () {
               size(1.35);
               setTimeout(function () {
                 look('135');
                 parts('135', function (any) {
                   size(1); open(false);
-                  function done() { P.said = JSON.stringify({ path: location.pathname, words: words, faults: faults.slice(0, 12) }); }
+                  function done() { var low = seen('main.frame .ways .am-soft').pop(); P.said = JSON.stringify({ path: location.pathname, lowest: low ? low.textContent.replace(/\s+/g, ' ').trim() : '', words: words, faults: faults.slice(0, 12) }); }
                   if (!any) { done(); return; }
                   // The rows were tapped far down, and there the app keeps the reader through a new size. A finger's scroll ends that.
                   setTimeout(function () { dispatchEvent(new WheelEvent('wheel')); scrollTo(0, 0); done(); }, 300);

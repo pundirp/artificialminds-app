@@ -763,17 +763,6 @@ final class AppModel {
                 // The web collection's introductory and download controls have no native
                 // destination. Keep the artwork headings and all lines under them.
                 searchable.pages[i].sentences.removeAll { $0.heading < 0 }
-            } else if page.kind == "experiment" {
-                searchable.pages[i].omitQuizReveal()
-                searchable.pages[i].preparePanelResults()
-                // The live meter replaces its three zero estimates before a reader can
-                // follow them. Later static paragraphs also share the mLost anchor.
-                if page.id == "c09-stitched-movie" {
-                    searchable.pages[i].sentences.removeAll { line in
-                        page.anchors.indices.contains(line.anchor) && page.anchors[line.anchor] == "mLost"
-                            && line.text.split(whereSeparator: { $0.isWhitespace }).contains { $0 == "0" || $0 == "0:00." }
-                    }
-                }
             }
         }
         search = SearchEngine(index: searchable)
