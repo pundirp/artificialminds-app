@@ -65,4 +65,56 @@ final class SiteWatchTests: XCTestCase {
         await app.play()
         XCTAssertFalse(app.watch.runs || app.gone)
     }
+
+    /// The connection goes between a new list and its words for Search, and the app is quit there. The words are still to come after that, though the
+    /// site then says that the list is not new, and they are asked for until the site has answered.
+    func testTheWordsForSearchAreStillToComeAfterTheirListHasCome() async throws {
+        let folder = tempDir(), net = DSSNet(), body = Fixture.data("search-index.json")
+        defer { try? FileManager.default.removeItem(at: folder) }
+        func start() -> WordsForSearch { WordsForSearch(client: net, folder: folder) { $0 as? NetError == .offline } }
+        func kept() -> Data? { try? Data(contentsOf: folder.appendingPathComponent("search-index.json")) }
+        /// The words that one asking brings.
+        func ask(_ words: WordsForSearch, newest: Bool = true) async -> Data? {
+            if case .came(_, let d) = await words.ask(isStillTheList: { newest }) { return d }
+            return nil
+        }
+
+        var words = start()
+        XCTAssertFalse(words.owed, "nothing is owed before a list has come")
+        words.aListCame()
+        await net.on(WordsForSearch.address, .failure(.offline))
+        guard case .noConnection = await words.ask(isStillTheList: { true }) else { return XCTFail("no connection") }
+        XCTAssertTrue(words.owed, "the connection went before the words had come")
+
+        words = start()
+        XCTAssertTrue(words.owed, "and a quit does not lose that")
+        await net.on(WordsForSearch.address, dssOK(body))
+        let old = await ask(words, newest: false)
+        XCTAssertNil(old, "words of a list that is no longer the newest")
+        XCTAssertTrue(words.owed)
+        let new = await ask(words)
+        XCTAssertEqual(new, body)
+        XCTAssertTrue(words.owed, "a quit before they are kept does not lose them either")
+        words.keep(body)
+        XCTAssertFalse(words.owed)
+        XCTAssertEqual(kept(), body)
+
+        // The sign-in page of a hotel's Wi-Fi, in the place of the words, does not.
+        words.aListCame()
+        await net.on(WordsForSearch.address, .success(HTTPResponse(status: 200, headers: ["Content-Type": "text/html"], body: Data("Sign in".utf8))))
+        let page = await ask(words)
+        XCTAssertNil(page)
+        XCTAssertTrue(words.owed, "the site itself has not answered")
+        XCTAssertEqual(kept(), body)
+
+        // An answer that holds no words ends it, or the app would ask on for as long as it is open. The kept words stay.
+        for answer in [dssStatus(404), dssStatus(500), dssOK(Data("broken".utf8))] {
+            words.aListCame()
+            await net.on(WordsForSearch.address, answer)
+            let none = await ask(words)
+            XCTAssertNil(none)
+            XCTAssertFalse(words.owed)
+            XCTAssertEqual(kept(), body)
+        }
+    }
 }
