@@ -66,10 +66,16 @@ class Handler(http.server.BaseHTTPRequestHandler):
             with lock:
                 n = state["counts"].get(p, 0)
             return self.answer(200, str(n).encode())
+        if u.path == "/__am/signin":
+            with lock:
+                state["signin"] = (q.get("s") or ["0"])[0] == "1"
+            return self.answer(200, b"ok")
         path = unquote(u.path)
         with lock:
             state["counts"][path] = state["counts"].get(path, 0) + 1
             v = state["v"]
+        if state.get("signin"):
+            return self.answer(200, b"<!DOCTYPE html><title>Sign in</title>", {"Content-Type": "text/html; charset=utf-8"})
         if path == "/app.json":
             time.sleep(state.get("hold", 0))
         rel = path.lstrip("/") or "index.html"
