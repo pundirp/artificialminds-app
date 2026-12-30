@@ -418,10 +418,11 @@ struct SiteWebView: UIViewRepresentable {
     ;(function(){var o=document.getElementById('over');if(o)o.addEventListener('touchstart',function(){setInterval(function(){o.classList.add('am-held')},15)},{passive:true});
     var s=document.createElement('style');s.textContent='#black:not(.wait) .knob{translate:0 14px}';document.head.appendChild(s);})();
     """
-    // Scratch, never merge: a page that moves up after each line, and not after the first alone.
+    // Scratch, never merge: a row that keeps its darker line while WebKit points at it, and a page that moves up after each line.
     private static let scratchPad = """
-    ;(function(){var b=document.getElementById('black'),r=document.getElementById('red'),n=0;if(!b||!r)return;
-    var d=document.createElement('div');d.style.height='400px';document.body.appendChild(d);
+    ;(function(){var t=document.createElement('style');t.textContent='#over:hover>.am-press{text-decoration-color:#111!important}';document.head.appendChild(t);
+    var b=document.getElementById('black'),r=document.getElementById('red'),n=0;if(!b||!r)return;
+    var d=document.createElement('div');d.style.cssText='flex:none;height:2000px';document.body.appendChild(d);
     addEventListener('pointerup',function(){setTimeout(function(){var m=[b,r].filter(function(e){return !e.classList.contains('wait')}).length;if(m>n){n=m;scrollBy(0,20)}},60)},true);})();
     """
     private static let experimentType = """
