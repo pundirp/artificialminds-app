@@ -48,8 +48,8 @@ const PLAY = {
   // Eight cards, every second one called human. The author of the first is taken away again, and another guess counts.
   [C03]: { rule: reports, first: '#first', async play(t, keys) {
     const C = t.facts.cards, given = [], card = '#stage .card:not(.unseen)', high = new Set(), guess = (g) => keys ? t.key(g === 'human' ? 'ArrowLeft' : 'ArrowRight') : t.press(`#pair [data-g=${g}]`);
-    const words = async (c) => t.same(await t.words(card + ' .say'), c.text), alone = (c, what) => t.expect(async () => await words(c) && !await t.at(card + ' .name').isVisible(), what);
-    const came = (c, i, g) => t.expect(async () => await words(c) && await t.words(card + '.back .name') === c.name && await t.words(card + '.back .verdict') === (g === c.by ? 'Right' : 'Not quite') && await inView(t, '#next'), `card ${i + 1} was called ${g}, and its words do not stay with ${c.name}, a ${c.by}, under them and Next in view`);
+    const words = async (c) => await t.at(card + ' .say').isVisible() && t.same(await t.words(card + ' .say'), c.text), over = () => t.p.evaluate((c) => document.querySelector(c + ' .say').getBoundingClientRect().bottom <= document.querySelector(c + ' .band').getBoundingClientRect().top + 1, card), alone = (c, what) => t.expect(async () => await words(c) && !await t.at(card + ' .name').isVisible(), what);
+    const came = (c, i, g) => t.expect(async () => await words(c) && await t.words(card + '.back .name') === c.name && await t.words(card + '.back .verdict') === (g === c.by ? 'Right' : 'Not quite') && await over() && await inView(t, '#next'), `card ${i + 1} was called ${g}, and its words do not stay with ${c.name}, a ${c.by}, under them and Next in view`);
     await push(t, '#start', keys);
     for (const [i, c] of C.entries()) {
       let g = i % 2 ? 'human' : 'machine'; await alone(c, `card ${i + 1} does not show the words of ${c.name} alone`); await t.pause(700);          // the page takes no answer in the first moment, so that a double press on Next gives none

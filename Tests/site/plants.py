@@ -156,6 +156,8 @@ def _(s): css(s,C05,'@media (max-width:360px){#back{display:none!important}}')
 def _(s): s.sub(C08,'if(q.go||!moved[n]&&e.type==="pointerup")put(','if(q.go)put(')
 @p('Q6: Human or Machine: the words go when the author comes','site-experiments',C03)
 def _(s): css(s,C03,'#stage .card.back .say{display:none!important}')
+@p('Q20: Human or Machine: the author lies over the words','site-experiments',C03,'webkit')
+def _(s): css(s,C03,'#stage .card.back .band{top:-9rem!important}')
 @p('Q7: Stitched Movie: the warning comes after Start','site-experiments',C09,'webkit')
 def _(s):
     t=s.read(C09); w='<p class="small warn" id="warn"></p>'; assert t.count(w)==1
