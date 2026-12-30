@@ -32,14 +32,19 @@ static void code(const char *im, uint64_t from, uint64_t to, const char *what) {
 int main(void) { @autoreleasepool {
   for (NSString *p in @[@"/System/Library/PrivateFrameworks/AXCoreUtilities.framework/AXCoreUtilities"]) {
     NSString *r = NSProcessInfo.processInfo.environment[@"SIMULATOR_ROOT"] ?: @""; void *h = dlopen([r stringByAppendingString:p].UTF8String, RTLD_NOW); if (!h) h = dlopen(p.UTF8String, RTLD_NOW); printf("CODE loaded %d\n", h != NULL); }
-  code("CoreFoundation", 0x67af8 - 68 - 16, 0x67af8 + 200, "getCharacters:range:");
-  code("CoreFoundation", 0x1c0ffc - 20 - 16, 0x1c0ffc + 40, "its cold part");
-  code("CoreFoundation", 0x155568 - 132 - 16, 0x155568 + 80, "__CFFullMethodName");
-  code("Foundation", 0xa35564 - 176 - 16, 0xa35564 + 260, "Slice.withContiguousStorageIfAvailable");
-  code("Foundation", 0xa2e4bc - 260, 0xa2e4bc + 60, "RFC3986Parser.parse");
-  code("Foundation", 0xa155b4 - 116, 0xa155b4 + 40, "_URLComponents.init");
-  code("AXCoreUtilities", 0x1acf8 - 164 - 16, 0x1acf8 + 420, "_loadedImagePathsMatchingName:");
+  printf("BASE CoreFoundation %p Foundation %p\n", base("CoreFoundation"), base("Foundation"));
+  code("CoreFoundation", 0x6ba50 - 8, 0x6ba50 + 100, "OUTLINED_FUNCTION_0");
+  code("CoreFoundation", 0x11d3c - 220, 0x11d3c + 80, "the caller in crash A");
+  code("Foundation", 0x9f2cb8 - 60, 0x9f2cb8 + 20, "where crash A landed");
+  code("Foundation", 0x106584c, 0x106584c + 16, "stub");
+  { const uint32_t *w = (const uint32_t *)(base("Foundation") + 0x106584c); // adrp x16; ldr x16 (or add); br
+    for (int k = 0; k < 3; k++) if ((w[k] & 0x9f000000) == 0x90000000) { int64_t imm = (((int64_t)(w[k] >> 5) & 0x7ffff) << 2 | ((w[k] >> 29) & 3)); if (imm & (1 << 20)) imm -= (1 << 21);
+      uint64_t page = ((uint64_t)(w + k) & ~0xfffULL) + (imm << 12); uint32_t n = w[k + 1]; uint64_t t = (n & 0xffc00000) == 0xf9400000 ? *(uint64_t *)(page + ((n >> 10) & 0xfff) * 8) : page + ((n >> 10) & 0xfff);
+      printf("STUB leads to"); name(t); printf("\n");
+      for (int i = 0; i < 60; i++) { uint32_t x = ((uint32_t *)t)[i]; printf("W %x %08x", i * 4, x); if ((x & 0x7c000000) == 0x14000000) { int64_t d = x & 0x3ffffff; if (d & 0x2000000) d -= 0x4000000; name(t + i * 4 + d * 4); } printf("\n"); } } }
+  { extern void objc_msgSend(void); const uint32_t *w = (const uint32_t *)&objc_msgSend; printf("CODE objc_msgSend\n"); for (int i = 0; i < 80; i++) printf("W %x %08x\n", i * 4, w[i]); }
   Class c = NSClassFromString(@"__NSCFString");
-  for (NSString *s in @[@"getCharacters:range:", @"_fastCStringContents:", @"_fastCharacterContents", @"lastPathComponent", @"length", @"containsString:", @"retain", @"release", @"_getCString:maxLength:encoding:", @"characterAtIndex:", @"hash", @"isEqualToString:"]) {
-    printf("IMP %s", s.UTF8String); name((uint64_t)class_getMethodImplementation(c, NSSelectorFromString(s))); printf("\n"); }
+  for (NSString *s in @[@"getCharacters:range:", @"_fastCStringContents:", @"_fastCharacterContents", @"lastPathComponent", @"length", @"containsString:", @"retain", @"release", @"_getCString:maxLength:encoding:", @"characterAtIndex:", @"hash", @"isEqualToString:", @"stringWithUTF8String:", @"rangeOfString:", @"copy", @"hasSuffix:", @"hasPrefix:", @"isNSString__", @"_isDeallocating", @"_tryRetain", @"allowsWeakReference", @"_cfTypeID", @"UTF8String", @"autorelease"]) {
+    printf("IMP %s sel %p imp %p", s.UTF8String, (void *)NSSelectorFromString(s), (void *)class_getMethodImplementation(c, NSSelectorFromString(s))); name((uint64_t)class_getMethodImplementation(c, NSSelectorFromString(s))); printf("\n"); }
+  printf("CLASS __NSCFString %p\n", (__bridge void *)c); printf("SEL A 0x237ad455a = %.60s\n", (const char *)0x237ad455a); SEL q = (SEL)0x237ad455a; if (strlen(sel_getName(q)) < 60) { printf("IMP A %p", (void *)class_getMethodImplementation(c, sel_registerName(sel_getName(q)))); name((uint64_t)class_getMethodImplementation(c, sel_registerName(sel_getName(q)))); printf("\n"); }
 } return 0; }
