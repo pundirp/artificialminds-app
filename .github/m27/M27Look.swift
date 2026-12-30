@@ -98,4 +98,36 @@ final class M27Look: FingerCase {
         let back = page.links["Back to the essay"].firstMatch; bring(back, "Back"); shot("end-foot"); tap(back, "Back"); sleep(4); shot("essay-s4-5")
     }
     private func openThePanel5() { tap(inFront(buttons("Share")), "Share"); sleep(2) }
+
+    /// The open Duo: the tool's finger does not land there, so the page presses its own buttons once the window is wide.
+    private static let drive = """
+    (function () { if (innerWidth < 800 || !document.querySelector('main.frame')) return '';
+      var c = function (q) { return function () { var e = Array.from(document.querySelectorAll(q)).filter(function (x) { return x.checkVisibility(); })[0]; if (e) e.click(); }; };
+      var line = function (id, n, key) { return function () { var e = document.getElementById(id); for (var i = 0; i < n; i++) { e.focus(); e.dispatchEvent(new KeyboardEvent('keydown', { key: key, bubbles: true, cancelable: true })); } }; };
+      var many = function (f, n) { var a = []; for (var i = 0; i < n; i++) a.push(f); return a; }, end = function () { scrollTo(0, 1e5); }, pause = function () {};
+      if (!window.amQ) { var at = location.pathname; window.amN = 0; window.amLast = Date.now(); window.amQ = [pause].concat(
+        /c01/.test(at) ? [c('[data-start]')].concat(many(c('.step.on [data-a]'), 6), [function () { var l = document.getElementById('line'); l.value = 'I found a voice'; l.dispatchEvent(new Event('input')); }, c('#on'), end]) :
+        /c03/.test(at) ? [c('#first button')].concat([].concat.apply([], many([c('#pair .am-soft'), c('#next')], 8)), [end]) :
+        /c05/.test(at) ? many(c('#rows .row:not(.out) .tile'), 4).concat([pause, c('#on'), end]) :
+        /c08/.test(at) ? [line('black', 5, 'ArrowDown'), line('red', 7, 'ArrowUp'), c('#go'), end] :
+        [c('#start'), pause, c('#acts .hint'), c('#acts .show'), c('#next'), pause, c('#acts .show'), c('#next'), pause, c('#acts .show'), c('#next'), c('#gaps'), c('#next'), end]); }
+      if (Date.now() - window.amLast > 2600 && amQ.length) { window.amLast = Date.now(); amN++; amQ.shift()(); }
+      return JSON.stringify({ n: amN, left: amQ.length, iw: innerWidth, ih: innerHeight, sh: document.documentElement.scrollHeight, sw: document.documentElement.scrollWidth }); })()
+    """
+    private func pose(_ d: Double) { if let p = NSClassFromString("AMLookPose") as? NSObject.Type { _ = p.perform(NSSelectorFromString("pose:"), with: NSNumber(value: d)); knownWindow = nil } }
+    func testOpenDuo() {
+        for (id, n) in [("mirror-search", "c01"), ("human-or-machine", "c03"), ("grammar-trap", "c05"), ("where-the-light-begins", "c08"), ("stitched-movie", "c09")] {
+            name5 = n; self.n = 0
+            launch(environment: ["AM_PROBE": Self.drive]); openExperiment(id); pose(180)
+            var seen = -1
+            let stop = Date().addingTimeInterval(75)
+            while Date() < stop {
+                guard let last = trace.components(separatedBy: "\n").last(where: { $0.contains("PROBE {") }), let at = last.range(of: "PROBE "), let o = (try? JSONSerialization.jsonObject(with: Data(last[at.upperBound...].utf8))) as? [String: Any], let k = o["n"] as? Int else { usleep(200_000); continue }
+                if k != seen { seen = k; print("M27 \(n) open \(last.suffix(120))"); shot("open", wait: 1_100_000) }
+                if o["left"] as? Int == 0 { break }
+                usleep(150_000)
+            }
+            pose(0); sleep(1)
+        }
+    }
 }
