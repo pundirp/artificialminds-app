@@ -1,6 +1,232 @@
 {
 "se": [
 {
+"do": "open",
+"name": "h5",
+"path": "can-artificial-minds-feel/c08-where-light-begins.html",
+"has": "Where the Light Begins",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "line",
+"name": "b",
+"which": "black",
+"to": 4,
+"settle": 0,
+"after": 0.45
+},
+{
+"do": "line",
+"name": "r",
+"which": "red",
+"to": 7,
+"settle": 0,
+"after": 0.45
+},
+{
+"do": "tap",
+"name": "m",
+"label": "What does this mean?",
+"settle": 1.4
+},
+{
+"do": "drag",
+"name": "h5-f1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1500,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "h5-f2",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1500,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "h5-f3",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1500,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "quick",
+"name": "h5-again",
+"label": "Take the experiment again",
+"settle": 1.6,
+"shot": true
+},
+{
+"do": "line",
+"name": "h5-d0",
+"which": "black",
+"to": 3,
+"settle": 0,
+"after": 0.45,
+"ox": -14,
+"dx": 240,
+"secs": 0.3
+},
+{
+"do": "expect",
+"name": "h5-still0",
+"has": "Drag the two lines",
+"wait": 1
+},
+{
+"do": "line",
+"name": "h5-d1",
+"which": "black",
+"to": 4,
+"settle": 0,
+"after": 0.45,
+"ox": -15,
+"dx": 240,
+"secs": 0.15
+},
+{
+"do": "expect",
+"name": "h5-still1",
+"has": "Drag the two lines",
+"wait": 1
+},
+{
+"do": "line",
+"name": "h5-d2",
+"which": "black",
+"to": 5,
+"settle": 0,
+"after": 0.45,
+"ox": -12,
+"dx": 240,
+"secs": 0.3
+},
+{
+"do": "expect",
+"name": "h5-still2",
+"has": "Drag the two lines",
+"wait": 1
+},
+{
+"do": "line",
+"name": "h5-d3",
+"which": "black",
+"to": 6,
+"settle": 0,
+"after": 0.45,
+"ox": -14,
+"dx": 240,
+"secs": 0.5
+},
+{
+"do": "expect",
+"name": "h5-still3",
+"has": "Drag the two lines",
+"wait": 1
+},
+{
+"do": "line",
+"name": "h5-d4",
+"which": "black",
+"to": 7,
+"settle": 0,
+"after": 0.45,
+"ox": -15,
+"dx": 240,
+"secs": 0.3
+},
+{
+"do": "expect",
+"name": "h5-still4",
+"has": "Drag the two lines",
+"wait": 1
+},
+{
+"do": "line",
+"name": "h5-d5",
+"which": "black",
+"to": 8,
+"settle": 0,
+"after": 0.45,
+"ox": -10,
+"dx": 240,
+"secs": 0.2
+},
+{
+"do": "expect",
+"name": "h5-still5",
+"has": "Drag the two lines",
+"wait": 1
+},
+{
+"do": "shot",
+"name": "h5-after",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "edge",
+"name": "h5-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 1.8,
+"shot": true,
+"y": 0.35
+},
+{
+"do": "open",
+"name": "gz",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2.2
+},
+{
+"do": "twice",
+"name": "gz-zoomed",
+"label": "Show me",
+"settle": 1.6,
+"shot": true
+},
+{
+"do": "pinch",
+"name": "gz-p1",
+"scale": 0.85,
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "pinch",
+"name": "gz-p2",
+"scale": 0.85,
+"settle": 1.4,
+"shot": true
+},
+{
 "do": "rotate",
 "name": "turn-left",
 "to": "left",
@@ -133,6 +359,234 @@
 "name": "turn-portrait",
 "to": "portrait",
 "settle": 1.8
+}
+],
+"duo": [
+{
+"do": "open",
+"name": "h5",
+"path": "can-artificial-minds-feel/c08-where-light-begins.html",
+"has": "Where the Light Begins",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "line",
+"name": "b",
+"which": "black",
+"to": 4,
+"settle": 0,
+"after": 0.45
+},
+{
+"do": "line",
+"name": "r",
+"which": "red",
+"to": 7,
+"settle": 0,
+"after": 0.45
+},
+{
+"do": "tap",
+"name": "m",
+"label": "What does this mean?",
+"settle": 1.4
+},
+{
+"do": "drag",
+"name": "h5-f1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1500,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "h5-f2",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1500,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "h5-f3",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.25,
+"plain": true,
+"speed": 1500,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "quick",
+"name": "h5-again",
+"label": "Take the experiment again",
+"settle": 1.6,
+"shot": true
+},
+{
+"do": "line",
+"name": "h5-d0",
+"which": "black",
+"to": 3,
+"settle": 0,
+"after": 0.45,
+"ox": -14,
+"dx": 240,
+"secs": 0.3
+},
+{
+"do": "expect",
+"name": "h5-still0",
+"has": "Drag the two lines",
+"wait": 1
+},
+{
+"do": "line",
+"name": "h5-d1",
+"which": "black",
+"to": 4,
+"settle": 0,
+"after": 0.45,
+"ox": -15,
+"dx": 240,
+"secs": 0.15
+},
+{
+"do": "expect",
+"name": "h5-still1",
+"has": "Drag the two lines",
+"wait": 1
+},
+{
+"do": "line",
+"name": "h5-d2",
+"which": "black",
+"to": 5,
+"settle": 0,
+"after": 0.45,
+"ox": -12,
+"dx": 240,
+"secs": 0.3
+},
+{
+"do": "expect",
+"name": "h5-still2",
+"has": "Drag the two lines",
+"wait": 1
+},
+{
+"do": "line",
+"name": "h5-d3",
+"which": "black",
+"to": 6,
+"settle": 0,
+"after": 0.45,
+"ox": -14,
+"dx": 240,
+"secs": 0.5
+},
+{
+"do": "expect",
+"name": "h5-still3",
+"has": "Drag the two lines",
+"wait": 1
+},
+{
+"do": "line",
+"name": "h5-d4",
+"which": "black",
+"to": 7,
+"settle": 0,
+"after": 0.45,
+"ox": -15,
+"dx": 240,
+"secs": 0.3
+},
+{
+"do": "expect",
+"name": "h5-still4",
+"has": "Drag the two lines",
+"wait": 1
+},
+{
+"do": "line",
+"name": "h5-d5",
+"which": "black",
+"to": 8,
+"settle": 0,
+"after": 0.45,
+"ox": -10,
+"dx": 240,
+"secs": 0.2
+},
+{
+"do": "expect",
+"name": "h5-still5",
+"has": "Drag the two lines",
+"wait": 1
+},
+{
+"do": "shot",
+"name": "h5-after",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "edge",
+"name": "h5-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 1.8,
+"shot": true,
+"y": 0.35
+},
+{
+"do": "open",
+"name": "gz",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2.2
+},
+{
+"do": "twice",
+"name": "gz-zoomed",
+"label": "Show me",
+"settle": 1.6,
+"shot": true
+},
+{
+"do": "pinch",
+"name": "gz-p1",
+"scale": 0.85,
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "pinch",
+"name": "gz-p2",
+"scale": 0.85,
+"settle": 1.4,
+"shot": true
 }
 ]
 }

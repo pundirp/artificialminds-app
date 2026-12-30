@@ -291,7 +291,7 @@ def aside():   # on its side: does a line move? with the raw finger and with XCT
 def darkmovie(): return [HOST("appearance dark",settle=2),REOPEN(4,"dm"),WAIT(4),T("dm-start","Start",settle=2.4,shot=True),T("dm-hint","Give me a hint",settle=1.4,shot=True),T("dm-show","Show me",settle=1.4,shot=True),T("n","Next picture",settle=1.8),T("sh","Show me",settle=1.2),T("n","Next picture",settle=1.8),T("sh","Show me",settle=1.2),T("dm-strips","Next: Close the gaps",settle=1.2,shot=True),T("dm-shut","Close all the gaps",settle=2,shot=True),T("dm-mean",MEAN,settle=1.4,shot=True),HOST("appearance light")]
 P["side"]=[{"se":aside()+darkmovie(),"max":aside(),"duo":aside(),"mini":aside()}]
 def swipedrag():   # the lines from as near the edge as the ring reaches, with a page behind it that a swipe would open
-    a=[OPEN(5,"h5"),LQ("b","black",4),LQ("r","red",7),T("m",MEAN,settle=1.4),T("h5-again","Take the experiment again",settle=1.6,shot=True)]
+    a=[OPEN(5,"h5"),LQ("b","black",4),LQ("r","red",7),T("m",MEAN,settle=1.4),DOWN("h5-f1",speed=1500),DOWN("h5-f2",speed=1500),DOWN("h5-f3",speed=1500),V("quick","h5-again",label="Take the experiment again",settle=1.6,shot=True)]
     for i,(x,sec) in enumerate(((-14,.3),(-15,.15),(-12,.3),(-14,.5),(-15,.3),(-10,.2))): a+=[LQ("h5-d%d"%i,"black",3+i,ox=x,dx=240,secs=sec),V("expect","h5-still%d"%i,has="Drag the two lines",wait=1)]
     return a+[S("h5-after"),SW("h5-swipe",y=.35)]
 def unzoom():   # can a reader get back from the zoom?
@@ -309,6 +309,10 @@ def sidese():   # the small phone on its side: a scroll by hand, then the black 
         a+=[LQ(k+"-black","black",4,plain=True,shot=True),LQ(k+"-red","red",7,plain=True,shot=True),LQ(k+"-black2","black",8,plain=True,shot=True),T(k+"-mean",MEAN,settle=1.4,shot=True)]
     return a+[ROT("portrait")]
 P["sidese"]=[{"se":sidese()}]
+def gently():
+    a=[REOPEN(4,"gz"),T("s","Start",settle=2.2),V("twice","gz-zoomed",label="Show me",settle=1.6,shot=True)]
+    return a+[V("pinch","gz-p1",scale=.85,settle=1.4,shot=True),V("pinch","gz-p2",scale=.85,settle=1.4,shot=True)]
+P["fin"]=[{"se":swipedrag()+gently()+sidese(),"duo":swipedrag()+gently()}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

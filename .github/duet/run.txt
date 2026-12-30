@@ -1,7 +1,7 @@
-The small phone on its side: the black line after a scroll by hand
+Drags of the lines with a page behind, once more; the way back from the zoom; the small phone on its side
 app: the website at 6c1a41f
-devices: se
+devices: se duo
 site: 6c1a41f52345f7e791e73c03478be8210c5ea505
 wait: 5
 where: mac
-try: 164612
+try: 165221
