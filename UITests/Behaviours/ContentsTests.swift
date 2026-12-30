@@ -262,14 +262,13 @@ final class ContentsTests: FingerCase {
         let article = rowsAfterAFinger(over: app.webViews.links.matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch, words, trace: "reader-trace-tail")
         XCTAssertTrue(article.hasSuffix("changed: none"), "a row of the article looks other than before the finger scrolled over it: \(article)")
         leaveTheReader()
-        // The last screen of The Grammar Trap is long, and its last link answers a mouse.
+        // The last screen of The Grammar Trap is long, and its button to take it again gets a line under a mouse.
         launch(.fresh, environment: ["AM_PROBE": "(function () { return document.body.classList.contains('done') ? \(Self.rowsScript.trimmingCharacters(in: .whitespacesAndNewlines)) : \(Self.experiment.trimmingCharacters(in: .whitespacesAndNewlines)); })()"])
         openExperiment("grammar-trap")
-        let name = pageSays()["foot"] as? String ?? "?"
+        let name = pageSays()["again"] as? String ?? "?"
         for _ in 0..<4 { press(part: "answer") }
         press(part: "on")
-        guard let last = lowestLink(name) else { return XCTFail("the last screen has no link \(name)") }
-        let experiment = rowsAfterAFinger(over: last, name, trace: "experiment-trace-tail")
+        let experiment = rowsAfterAFinger(over: pressable(name), name, trace: "experiment-trace-tail")
         XCTAssertTrue(experiment.hasSuffix("changed: none"), "a row of the experiment looks other than before the finger scrolled over it: \(experiment)")
     }
 
@@ -280,7 +279,7 @@ final class ContentsTests: FingerCase {
     private static let rowsScript = """
     (function () {
     if (!window.amRows) {
-      var rows = Array.from(document.querySelectorAll('nav.contents a, .contents a, p.foot a'));
+      var rows = Array.from(document.querySelectorAll('nav.contents a, .contents a, #over'));
       if (!rows.length) return '';
       var look = function (a) {
         return [a].concat(Array.from(a.querySelectorAll('*'))).map(function (e) {
@@ -305,8 +304,9 @@ final class ContentsTests: FingerCase {
         let what = "the row '\(words)'"
         let stood = bringToTheMiddle(row, what)
         // The first of the row's lines: between two lines there may be nothing to touch.
-        drag(-0.2 * readable.height, from: CGPoint(x: stood.minX + 30, y: stood.minY + 10), speed: 400, hold: 0.5)
-        XCTAssertLessThan(atRest(row).minY, stood.minY - 20, "\(what): the finger on it scrolled the page")
+        // Near the end of a page it stands under the middle, and the page goes back alone.
+        drag((stood.midY > readable.midY + 40 ? 0.12 : -0.2) * readable.height, from: CGPoint(x: stood.minX + 30, y: stood.minY + 10), speed: 400, hold: 0.5)
+        XCTAssertGreaterThan(abs(atRest(row).minY - stood.minY), 20, "\(what): the finger on it scrolled the page")
         func says() -> String {
             any(trace).label.components(separatedBy: "\n").last { $0.contains("ROWS touched") }?.components(separatedBy: "PROBE ").last ?? "nothing"
         }

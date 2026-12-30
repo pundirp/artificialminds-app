@@ -17,6 +17,9 @@ final class ExperimentsTests: FingerCase {
             let f = atRest(e)
             XCTAssertTrue(keys.exists && f.maxY <= keys.frame.minY + 1 && f.minY >= readable.minY - 1, "\(what) stands above the keyboard: it is at \(f), the keyboard at \(keys.frame)")
         }
+        let foot = atRest(pressable(said["on"] as? String ?? "?")).maxY
+        let over = window.divided(atDistance: foot, from: .minYEdge).remainder.divided(atDistance: max(4, keys.frame.minY - foot), from: .minYEdge).slice
+        XCTAssertLessThan(share(of: over) { abs($0 - 252) < 3 && abs($1 - 238) < 3 && abs($2 - 235) < 3 }, 0.01, "no pink of a pulled page stands over the keyboard")
         press(part: "on")
         goes(keys, "the keyboard, on the last screen")
         let pair = pageSays()["pair"] as? [String] ?? []
@@ -43,7 +46,7 @@ final class ExperimentsTests: FingerCase {
     /// At the largest text, with the device turned while the experiment is open, its card is in sight under the bar after
     /// Close, and also when the reader goes back by way of the essay. Turned there and back it stands where it stood.
     func testTheRowIsInSightAfterATurn() {
-        let id = "where-the-light-begins", row = app.buttons["experiment-" + id].firstMatch
+        let id = "stitched-movie", row = app.buttons["experiment-" + id].firstMatch     // its first screen has the way to the essay at every width
         for way in ["Close", "the essay", "Close after a turn there and back"] {
             // Upright at each start. Left on its side by the first round, nothing turned in the second, and the list rightly stood where it had
             // been left: with the middle of the card in sight, which is taller than the screen there.
@@ -163,12 +166,7 @@ final class ExperimentsTests: FingerCase {
         func says(_ key: String) -> Bool { pageSays()[key] as? Bool ?? false }
         press(part: "start")
         until("the picture blinks", within: 20) { says("blinks") }
-        let there = pageSays(), name = there["picture"] as? String ?? "?"
-        let picture = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == %@", name)).firstMatch
-        func n(_ k: String) -> CGFloat { there[k] as? CGFloat ?? 0 }
-        XCTAssertEqual(atRest(picture).width, n("wide"), accuracy: 2, "the picture is what the finger aims at")
-        // The corner that is farthest from the change.
-        tapOver(picture, up: (n("up") > 0 ? -0.4 : 0.4) * n("high"), left: (n("left") > 0 ? -0.42 : 0.42) * n("wide"), "the picture, far from the change")
+        tapInThePage("beside", "the picture, far from the change")
         until("the page answers a tap beside the change", within: 6) { says("missed") }
         XCTAssertFalse(says("found"), "a tap beside the change does not find it")
         leaveAndComeBack()
@@ -177,7 +175,7 @@ final class ExperimentsTests: FingerCase {
         until("the picture blinks again", within: 10) { says("blinks") && !says("paused") }
         sleep(2)
         XCTAssertFalse(says("fast"), "two grey moments came within half a second")
-        tapOver(picture, up: n("up"), left: n("left"), "the change")
+        tapInThePage("change", "the thing that comes and goes")
         until("a tap on the change finds it") { says("found") }
         for number in 2...3 {
             press(part: "on")

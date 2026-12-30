@@ -15,9 +15,9 @@ extension FingerCase {
       // The Mirror Search: the first answer to each question, in their order.
       var steps = Array.from(document.querySelectorAll('.step')).map(function (s) { return s.querySelector('[data-a]'); });
       if (steps.length) o.answers = steps.map(name);
-      // The last link of the page, which shows with the last screen, and the last button of a screen that runs.
-      var end = document.querySelector('p.foot a'), low = Array.from(document.querySelectorAll('main .ways .am-soft')).filter(function (e) { return e.checkVisibility(); }).pop();
-      if (end) o.foot = name(end);
+      // The button to take it again, which shows with the last screen, and the last button of a screen that runs.
+      var end = document.getElementById('over'), low = Array.from(document.querySelectorAll('main .ways .am-soft')).filter(function (e) { return e.checkVisibility(); }).pop();
+      if (end) o.again = name(end);
       if (low) o.lowest = name(low);
       if (seen('#line')) o.box = true;
       if (seen('#after')) o.last = true;
@@ -41,11 +41,13 @@ extension FingerCase {
         new MutationObserver(function () { if (!miss.hidden) window.amMiss = true; }).observe(miss, { attributes: true, attributeFilter: ['hidden'] });
       }
       if (pic) {
-        // How far the change is from the middle of the picture, whether the picture blinks, and whether two grey moments came within half a second.
+        // How far the change, and a place in the picture far from it, are from the middle of the page. Whether the picture blinks, and whether two grey
+        // moments came within half a second.
         var ring = document.getElementById('ring'), box = ring.getAttribute('viewBox').split(' ').map(Number), n = ring.lastElementChild.getAttribute('d').match(/[0-9.]+/g), p = pic.getBoundingClientRect();
         var mid = function (i) { var a = n.filter(function (_, k) { return k % 2 === i; }).map(Number); return (Math.min.apply(0, a) + Math.max.apply(0, a)) / 2; };
-        o.left = Math.round((.5 - (mid(0) - box[0]) / box[2]) * p.width); o.up = Math.round((.5 - (mid(1) - box[1]) / box[3]) * p.height); o.wide = Math.round(p.width); o.high = Math.round(p.height);
-        o.picture = pic.getAttribute('aria-label') || ''; o.blinks = amGrey.length > 1 && performance.now() - amGrey[amGrey.length - 1] < 900;
+        var fx = (mid(0) - box[0]) / box[2], fy = (mid(1) - box[1]) / box[3];
+        var from = function (x, y) { return { left: Math.round(innerWidth / 2 - p.x - x * p.width), up: Math.round(innerHeight / 2 - p.y - y * p.height) }; };
+        o.change = from(fx, fy); o.beside = from(fx < .5 ? .92 : .08, fy < .5 ? .9 : .1); o.blinks = amGrey.length > 1 && performance.now() - amGrey[amGrey.length - 1] < 900;
         o.found = !ring.hasAttribute('hidden'); o.missed = !!window.amMiss; o.paused = !document.getElementById('paused').hidden;
       }
       if (grey) o.fast = amLeast < 500;
@@ -56,6 +58,13 @@ extension FingerCase {
     /// A button or a link of the page. An answer that can stay chosen is a switch to the system, so any kind but plain words will do.
     func pressable(_ name: String) -> XCUIElement {
         app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == %@ AND elementType != %d", name, XCUIElement.ElementType.staticText.rawValue)).firstMatch
+    }
+
+    /// A tap at a place of the page that the page itself has named (`change`, `beside`).
+    func tapInThePage(_ key: String, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
+        let said = pageSays(file: file, line: line), place = said[key] as? [String: Any] ?? [:]
+        guard let left = place["left"] as? CGFloat, let up = place["up"] as? CGFloat, let name = said["show"] as? String else { return XCTFail("the page names no place for \(what)", file: file, line: line) }
+        tapOver(app.webViews.containing(NSPredicate(format: "label == %@", name)).firstMatch, up: up, left: left, what, file: file, line: line)
     }
 
     /// Of several links with this name the lowest on the page.
