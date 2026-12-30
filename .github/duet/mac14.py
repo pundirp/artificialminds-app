@@ -107,6 +107,11 @@ def print2(w):   # the first screens again, with time to settle, and a screen in
     for i,go in ((1,lambda:w.click("Start",wait=1)),(3,None),(5,lambda:line(w,"black",4))):
         w.go(i); time.sleep(4); w.shot(f"p{i}-first"); pr(w,f"{i}-a-first"); time.sleep(2); pr(w,f"{i}-b-again")
         if go: go(); time.sleep(1); w.shot(f"p{i}-mid"); pr(w,f"{i}-c-mid")
+def print3(w):   # is the empty first print the tool's? a page with nothing but a line, the essay, and page 1 after a press
+    open(".duet/site/plain.html","w").write("<!doctype html><title>x</title><h1>A plain page</h1>")
+    w.do("POST","/url",{"url":"http://127.0.0.1:49272/plain.html"}); time.sleep(3); pr(w,"plain-a"); time.sleep(2); pr(w,"plain-b")
+    w.go(0); time.sleep(4); pr(w,"essay-a")
+    w.go(1); time.sleep(3); w.mouse([{"type":"pointerMove","duration":50,"x":900,"y":500},{"type":"pointerDown","button":0},{"type":"pointerUp","button":0}]); time.sleep(1); pr(w,"1-after-press")
 def f1(w):
     w.click("Start",wait=.5)
     for a in ["Found it","Can’t find it","I’m not sure","Behind my eyes","Can’t find it","A thought"]: w.click(a,wait=.8)
@@ -136,11 +141,12 @@ if __name__=="__main__":
     plan=sys.argv[1:]
     if "probe" in plan: w=W(4445); w.go(1); w.shot("probe"); w.do("DELETE",""); w.p.kill(); sys.exit(0)
     if "hand" in plan: hand(); subprocess.run(["osascript","-e",'tell application "Safari" to quit']); time.sleep(2)
-    if {"walk","print","print2"}&set(plan):
+    if {"walk","print","print2","print3"}&set(plan):
         w=E() if "engine" in plan else W()
         if "engine" in plan: say("The engine", w.js("return navigator.userAgent")); w.do("POST","/window/rect",{"width":1280,"height":720})
         if "walk" in plan: walk(w)
         if "print" in plan: print_(w)
         if "print2" in plan: print2(w)
+        if "print3" in plan: print3(w)
         w.do("DELETE",""); w.p.kill()
     say("END")
