@@ -5,7 +5,8 @@
 
 SIMS is .gate/sims.txt, "number id" on each line, and SINCE the start of the job in seconds since 1970. macOS writes a report of each crash into
 one folder, for all simulators and for the Mac itself: only a report that names a simulator of this job is used. Such a report is full of paths. What is
-printed is put together from a few of its fields, and a word with a slash in it is left out.
+printed is put together from a few of its fields, and each lets through only what looks as it should: a name in capitals, a number, the name of a
+function, a queue or a module. A word that does not is a "?". Nothing here may turn a run red.
 """
 import glob
 import json
@@ -16,8 +17,29 @@ import sys
 MOST, DEEP = 6, 25
 
 
-def plain(text, most=90):
-    return " ".join(w for w in str(text or "").split() if "/" not in w)[:most]
+# The words that stand between the names in what the tools of Swift and C++ write for a function.
+BETWEEN = set("""closure in of for to from with and partial apply thunk specialized static class implicit function signature merged outlined copy destroy init take
+assign release retain getter setter modify read reabstraction helper async await suspend resume protocol witness conformance type metadata accessor
+lazy cache variable default argument initialization expression property wrapper backing key path one-time initializer infix prefix postfix operator inout
+some any throws where const unsigned signed int long short char bool void float double non-virtual virtual block invoke -> == & * A B C""".split())
+QUEUE = re.compile(r"(com\.apple|org\.artificial-minds|am)\.[A-Za-z0-9_.-]+|[A-Za-z_]\w*")
+ID = re.compile(r"[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-")
+
+
+def shaped(shape, text, most=40):
+    text = str(text or "")
+    return text[:most] if re.fullmatch(shape, text) and not ID.search(text) else ""
+
+
+def function(text, most=90):
+    """The name of a function, without the words that are no part of one: no path, no address of a person, no name with a hyphen as a Mac has it."""
+    words = str(text or "").split()
+
+    def fits(w):
+        if w in BETWEEN:
+            return True
+        return bool(re.fullmatch(r"[\w$:.,()<>\[\]@&*~+\-#=?!^|{}']+", w)) and not re.search(r"[\w.]@\w|\w-\w", w) and (len(words) == 1 or bool(re.search(r"[_:.()<>\[\]#@]", w)))
+    return " ".join(w if fits(w) else "?" for w in words)[:most]
 
 
 def told(report):
@@ -27,12 +49,18 @@ def told(report):
     thread = threads[at] if at < len(threads) else {}
     images = report.get("usedImages") or []
 
-    def function(f):
+    def called(f):
         i = f.get("imageIndex", -1)
-        return plain(f.get("symbol")) or "? in " + (plain(images[i].get("name")) if 0 <= i < len(images) else "?")
-    what = [plain(x) for x in (kind.get("type"), kind.get("signal"), kind.get("subtype"), kind.get("codes"), end.get("indicator"))]
-    where = plain(thread.get("queue") or thread.get("name")) or "no name"
-    return f"{', '.join(w for w in what if w) or 'of no known kind'}, on thread {at} ({where}): " + " < ".join(function(f) for f in (thread.get("frames") or [])[:DEEP])
+        module = shaped(r"[\w.+]+", images[i].get("name")) if 0 <= i < len(images) else ""
+        return function(f.get("symbol")) or f"? in {module or '?'}"
+    code = end.get("code")
+    ended = shaped(r"[A-Z_]{3,}", end.get("namespace"))                 # the system ended it, say for a main thread that stood still
+    what = [shaped(r"EXC_[A-Z_]+", kind.get("type")), shaped(r"SIG[A-Z0-9]+", kind.get("signal")),
+            " ".join(re.findall(r"\bKERN_[A-Z_]+\b|\b0x[0-9a-fA-F]+\b", str(kind.get("subtype") or ""))[:4]),
+            " ".join(re.findall(r"\b0x[0-9a-fA-F]+\b", str(kind.get("codes") or ""))[:4]),
+            f"{ended} {code:#x}" if ended and ended != "SIGNAL" and isinstance(code, int) else ""]
+    where = shaped(QUEUE, thread.get("queue") or thread.get("name"), 80) or "?"
+    return f"{', '.join(w for w in what if w) or 'of no known kind'}, on thread {int(at)} ({where}): " + " < ".join(called(f) for f in (thread.get("frames") or [])[:DEEP])
 
 
 def crashes(sims, since, folder):
@@ -48,7 +76,7 @@ def crashes(sims, since, folder):
             if slot is None:
                 continue
             found.append((slot, told(json.loads(text.partition("\n")[2]))))
-        except (OSError, ValueError, AttributeError, TypeError):
+        except Exception:                                               # a report nested too deep among them
             found.append(("?", "its report cannot be read"))
     return found
 
@@ -66,5 +94,5 @@ def main(sims, since, folder=os.path.expanduser("~/Library/Logs/DiagnosticReport
 if __name__ == "__main__":
     try:
         main(*sys.argv[1:3])
-    except (OSError, ValueError, TypeError):
+    except Exception:
         print("GATE the crash reports cannot be read")

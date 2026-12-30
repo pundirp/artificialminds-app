@@ -66,6 +66,7 @@ final class DeepIndexSyncTests: XCTestCase {
             var etag: String? = nil
             var t = Date(timeIntervalSince1970: 1_800_000_000)
             var trace: [String] = []
+            var toCome = false
             for step in 0..<10 {
                 t = t.addingTimeInterval(Double(r.int(in: 601...5_000)))
                 let force = r.chance(0.3)
@@ -86,7 +87,14 @@ final class DeepIndexSyncTests: XCTestCase {
                     }
                     if body == disk && !fromStarter && out != .unchanged { problem = "the same bytes again gave \(out)" }
                     disk = body; current = try IndexDecoder.decode(body); fromStarter = false; etag = tag
-                case 45..<70:
+                case 45..<53:
+                    // A hotel's Wi-Fi answers every address with its sign-in page, until the reader has signed in.
+                    await net.on(address, .success(HTTPResponse(status: 200, headers: ["Content-Type": "text/html; charset=utf-8", "ETag": "\"in\""],
+                                                                body: Data("<!DOCTYPE html><title>Sign in</title>".utf8))))
+                    let out = await sync.refresh(now: t, force: force)
+                    trace.append("sign-in page -> \(out)")
+                    if case .rejected = out {} else { problem = "a sign-in page gave \(out)" }
+                case 53..<70:
                     let body = r.pick(DSSBodies.bad)
                     await net.on(address, dssOK(body, etag: "\"bad\""))
                     let out = await sync.refresh(now: t, force: force)
@@ -111,8 +119,10 @@ final class DeepIndexSyncTests: XCTestCase {
                 let asked = await net.count()
                 if asked != step + 1 { problem = problem ?? "asked \(asked) times after \(step + 1) refreshes" }
                 // Asked on for (SiteWatch) only while the site has not answered: after a broken list too it would be asked for as long as the app is open.
+                // A sign-in page changes nothing: a list that was to come still is.
+                if !(45..<53).contains(roll) { toCome = roll >= 90 }
                 let owed = await sync.owed
-                if owed != (roll >= 90) { problem = problem ?? "the list counts as still to come: \(owed)" }
+                if owed != toCome { problem = problem ?? "the list counts as still to come: \(owed)" }
                 let last = await net.last()
                 if last?.headers["If-None-Match"] != header {
                     problem = problem ?? "sent If-None-Match \(String(describing: last?.headers["If-None-Match"])), want \(String(describing: header))"

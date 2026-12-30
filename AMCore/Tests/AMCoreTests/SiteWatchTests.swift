@@ -99,6 +99,14 @@ final class SiteWatchTests: XCTestCase {
         XCTAssertFalse(words.owed)
         XCTAssertEqual(kept(), body)
 
+        // The sign-in page of a hotel's Wi-Fi, in the place of the words, does not.
+        words.aListCame()
+        await net.on(WordsForSearch.address, .success(HTTPResponse(status: 200, headers: ["Content-Type": "text/html"], body: Data("Sign in".utf8))))
+        let page = await ask(words)
+        XCTAssertNil(page)
+        XCTAssertTrue(words.owed, "the site itself has not answered")
+        XCTAssertEqual(kept(), body)
+
         // An answer that holds no words ends it, or the app would ask on for as long as it is open. The kept words stay.
         for answer in [dssStatus(404), dssStatus(500), dssOK(Data("broken".utf8))] {
             words.aListCame()

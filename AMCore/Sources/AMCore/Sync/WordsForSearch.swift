@@ -34,14 +34,17 @@ public final class WordsForSearch {
 
     /// Asks the site. `isStillTheList`: whether the list they were asked for is still the newest.
     public func ask(isStillTheList: @MainActor () -> Bool) async -> Answer {
-        let r: HTTPResponse
-        do { r = try await client.send(HTTPRequest(url: Self.address)) } catch {
+        let request = HTTPRequest(url: Self.address), r: HTTPResponse
+        do { r = try await client.send(request) } catch {
             if isLost(error) { return .noConnection(error) }
             owed = false
             return .nothing
         }
         guard isStillTheList() else { return .nothing }
-        guard r.status == 200, let words = try? SearchIndex.decode(r.body) else { owed = false; return .nothing }
+        guard r.status == 200, let words = try? SearchIndex.decode(r.body) else {
+            if SiteSignal.ends(request, r) { owed = false }          // a hotel's sign-in page does not
+            return .nothing
+        }
         return .came(words, r.body)
     }
 
