@@ -129,7 +129,7 @@ final class SettingsTests: FingerCase {
                 let map = openTheMenusMap(), mirror = app.buttons["The Mirror Search"].firstMatch
                 bring(mirror, "The Mirror Search in the site map", in: map)
                 tap(mirror, "The Mirror Search in the site map")
-                appears(app.webViews.buttons["Begin"].firstMatch, "The Mirror Search over About")
+                appears(app.webViews.buttons["Start"].firstMatch, "The Mirror Search over About")
                 tap(inFront(buttons("Close")), "Close in the experiment")
                 until("About is in front again") { isPageUp("About") }
             }
@@ -219,7 +219,7 @@ final class SettingsTests: FingerCase {
         until("the results are back") { isInReach(field) && found("search-row").exists }
     }
 
-    private func isPageUp(_ name: String) -> Bool { isInReach(app.readerLogo) && !app.webViews.buttons["Begin"].firstMatch.exists }
+    private func isPageUp(_ name: String) -> Bool { isInReach(app.readerLogo) && !app.webViews.buttons["Start"].firstMatch.exists }
 
     /// A finger that scrolls Settings sets nothing and opens nothing, wherever it goes down and however long it rests: on the slider, on the
     /// switch or on a row. Nor does one that slides sideways over the switch's words or over a row. The list goes under a

@@ -117,8 +117,6 @@ final class ConnectionTests: FingerCase {
         XCTAssertEqual(loads(), tried, "a finger that slides off Try again asks for nothing")
     }
 
-    /// The app's own button is Soft Press (SoftPress). A finger rests on it for two seconds and slides off. While it rests the painted face is lower, so
-    /// that paper is where its upper line was, and it has the tint of a pressed one. Then all of it is as before, in the same place.
     /// A tap of 0.07 seconds, and the button goes as it acts: a film of it may have no picture from that moment. So a few taps are filmed, each on a
     /// button that has come back, until one is seen on it. Without the press none ever is.
     private func givesUnderAShortTap(_ button: XCUIElement, _ what: String, file: StaticString = #filePath, line: UInt = #line, comesBack: () -> Void) {
@@ -135,6 +133,8 @@ final class ConnectionTests: FingerCase {
     /// How much of a button's face has the tint that it has while it is pressed.
     private func tint(_ shot: UIImage, on f: CGRect) -> Double { share(of: f.insetBy(dx: 6, dy: 8), in: shot) { abs($0 - 253) < 3 && abs($1 - 245) < 3 && abs($2 - 243) < 3 } }
 
+    /// The app's own button is Soft Press (SoftPress). A finger rests on it for two seconds and slides off. While it rests the painted face is lower, so
+    /// that paper is where its upper line was, and it has the tint of a pressed one. Then all of it is as before, in the same place.
     private func givesUnderAFinger(_ button: XCUIElement, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
         let f = atRest(button), upper = CGRect(x: f.minX + 14, y: f.minY - 0.5, width: f.width - 28, height: f.height / 14)
         func lined(_ shot: UIImage) -> Double { share(of: upper, in: shot) { max($0, $1, $2) < 150 } }

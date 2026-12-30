@@ -211,7 +211,7 @@ final class ReadingTests: FingerCase {
         leaveTheReader()
     }
 
-    /// So do the five experiments. Their pages reach the screen's foot, and Reveal in Human or Machine? stands clear of the home indicator.
+    /// So do the five experiments. Their pages reach the screen's foot, and while one runs its last button stands clear of the home indicator.
     func testExperimentsHoldInTheApp() throws {
         launch(environment: ["AM_PROBE": try Self.layoutScript()])
         for (id, page) in [("mirror-search", "c01-mirror-search"), ("human-or-machine", "c03-two-reports"), ("grammar-trap", "c05-grammar-trap"),
@@ -220,10 +220,11 @@ final class ReadingTests: FingerCase {
             pageHolds("/" + page + ".html", id)
             let web = pageItems().first
             XCTAssertEqual(web?.frame.maxY ?? 0, window.maxY, accuracy: 1, "\(id): no white band under the page")
-            if id == "human-or-machine" {
-                let reveal = app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'reveal'")).firstMatch
-                XCTAssertTrue(isInReach(reveal), "Reveal is in reach")
-                XCTAssertLessThanOrEqual(atRest(reveal).maxY, window.maxY - (window.height > 800 ? 20 : 0), "Reveal is clear of the home indicator")
+            if let name = ["human-or-machine": "Next", "where-the-light-begins": "What does this mean?"][id] {
+                if name == "Next" { tap(app.webViews.buttons["Start"].firstMatch, "Start in \(id)") }
+                let button = app.webViews.buttons[name].firstMatch
+                bring(button, "\(name) in \(id)")
+                XCTAssertLessThanOrEqual(atRest(button).maxY, window.maxY - (window.height > 800 ? 20 : 0), "\(name) in \(id) is clear of the home indicator")
             }
             goBack()
             goes(app.readerLogo, "\(id), after a swipe back")

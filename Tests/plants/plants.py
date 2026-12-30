@@ -79,6 +79,9 @@ plant('the-runner-forgets-failures', 'pipeline-self-tests', 'The runner calls a 
 plant('a-wide-table', 'layout-widths', 'A table on About is wider than a phone, so the page slides sideways',
       ('page:about/about.html', '</main>', '<table style="width:520px"><tr><td>a</td><td>b</td></tr></table></main>'),
       says='about')
+plant('buttons-under-the-home-indicator', 'layout-widths', 'While an experiment runs its last buttons lie under the home indicator',
+      ('App/Reader/SiteWebView.swift', '    body.running .ways { padding-bottom: var(--am-bottom, 0px); }\n', ''),
+      says='too low for the home indicator')
 plant('page-takes-the-room-under-the-bar', 'layout-widths', "The site's white paper takes the room under the bar, so every essay begins behind it: found on 23 December",
       ('Contract/reader.css', 'html { padding-top: var(--am-top, 0px) !important; padding-bottom: var(--am-bottom, 0px) !important; }', 'body::before { content: ""; display: block; height: var(--am-top, 0px); }'),
       says="behind the app's bar")

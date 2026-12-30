@@ -87,7 +87,7 @@ export function appLayer(root) {
       if (experiment) return experiment;
       holds('Self.jsString(css + " .am-belongs { margin-bottom: .9em !important; }")', "an experiment's style");
       holds('Self.experimentType + "(\\(min(textFactor, 1.35)));"', "an experiment's text size");
-      holds('"(function(){" + fn + "\\ntidyTop();" + size + reveal + touchGrips + "})();"', "an experiment's script");
+      holds('"(function(){" + fn + "\\ntidyTop();" + size + "})();"', "an experiment's script");
       // let css = Self.experimentLayout + "..." + "...": a sum of plain texts, with comments between them.
       let css = named(swift, 'private static let experimentLayout'), i = only(install, 'let css = Self.experimentLayout', "an experiment's style");
       for (i = skipGap(install, i); install[i] === '+'; i = skipGap(install, i)) {
@@ -96,11 +96,11 @@ export function appLayer(root) {
         i = part.end;
       }
       if (!/^let\b/.test(install.slice(i, i + 4))) stop("an experiment's style", 'the sum of texts ends in something this test cannot read');
-      const type = named(swift, 'private static let experimentType'), rest = named(install, 'let reveal') + named(install, 'let touchGrips');
+      const type = named(swift, 'private static let experimentType');
       const tidy = between(readerJS, '/* am-top-begin */', '/* am-top-end */', 'Contract/reader.js');
       return (experiment = {
         style: css + ' .am-belongs { margin-bottom: .9em !important; }',
-        end: (factor) => `(function(){${tidy}\ntidyTop();${type}(${Math.min(factor, 1.35)});${rest}})();`,
+        end: (factor) => `(function(){${tidy}\ntidyTop();${type}(${Math.min(factor, 1.35)});})();`,
       });
     },
     // The sizes Settings offers.

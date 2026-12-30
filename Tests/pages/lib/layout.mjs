@@ -1,17 +1,19 @@
 // The work of layout-widths.mjs. Every page of the bundle opens in WebKit with the app's own layer on it and its rectangles
 // are measured (measure.js); no pictures are compared. A page opens at its own text size, and the larger sizes are then set
 // on the open page, as Settings does it: the largest in every window, all of them in a window with `every`. At each size the
-// parts of the appendix are opened one after the other, and each is measured by itself.
+// parts of the appendix are opened one after the other, and each is measured by itself. An experiment is played to its last screen
+// (experiments.mjs), and each screen on the way is measured at every size.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ROW, SCREENS } from './experiments.mjs';
 import { heldBack, launch, open, openPart, setText, site } from './harness.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MEASURE = fs.readFileSync(path.join(HERE, 'measure.js'), 'utf8');
 // What belongs on one edge, as [what, points beside it]: an essay's ending on its last heading, the rows of its appendix on both edges of that ending, the Canon's in the middle of the page, and in
-// the experiments the links on the title or the text, and the film's strip on its label, 8 points or more inside its sheet.
+// the experiments the link to the essay on the name, and the row of five on the buttons over it.
 const EDGES = () => {
   const seen = (q) => [...document.querySelectorAll(q)].filter((e) => e.getClientRects().length), box = (q) => seen(q)[0]?.getBoundingClientRect(), out = [];
   const same = (q, on) => { const a = box(q), b = box(on); out.push([q, a && b ? Math.abs(a.left - b.left) : 99]); };
@@ -20,17 +22,9 @@ const EDGES = () => {
   else if (end) out.push(['nav.cr', head ? Math.abs(end.left - head.getBoundingClientRect().left) : 99]);
   // The rows of the appendix are as wide as that column, at both ends.
   const row = box('.apx2-row');
-  if (row) out.push(['.apx2-row', end ? Math.max(Math.abs(row.left - end.left), Math.abs(row.right - end.right)) : 99]);
-  if (location.pathname.includes('/c08-')) { same('.am-belongs', 'h1'); same('.expnav', 'h1'); }
-  if (location.pathname.includes('/c09-')) {
-    same('.tb-track', '.tb-row .label');
-    const track = box('.tb-track'), sheet = box('.tb-sheet');
-    out.push(['.tb-sheet', track && sheet ? 9.5 - Math.min(track.left - sheet.left, sheet.right - track.right) : 99]);        // 8 points of room, and the 1.5 that are let go
-  }
-  if (location.pathname.includes('/c03-')) {
-    const was = document.body.classList.contains('revealed');
-    document.body.classList.add('revealed'); same('.expnav', '.after'); document.body.classList.toggle('revealed', was);
-  }
+  if (row && !document.querySelector('main.frame')) out.push(['.apx2-row', end ? Math.max(Math.abs(row.left - end.left), Math.abs(row.right - end.right)) : 99]);
+  if (box('.exphead') && box('.am-belongs')) same('.am-belongs', '.exphead');
+  if (box('.five')) same('.five', '.end');
   return out;
 };
 // No link of a page leaves the app with the owner's number at Amazon, and the sentence about earning by it is not there. Looked at on
@@ -77,14 +71,15 @@ export async function layout(check, windows, { root, out, only }) {
   // The longest pages first, so that no worker is left alone with one at the end.
   const weight = (p) => fs.statSync(path.join(root, s.files[p.url])).size;
   const jobs = [...pages].sort((a, b) => weight(b) - weight(a)).flatMap((page) => windows.map((window) => ({ page, window })));
-  const planned = jobs.reduce((n, j) => n + sizes(j.window).length, 0), faults = [], seconds = {};
-  let measured = 0, texts = 0, opened = 0, books = 0;
+  const planned = jobs.reduce((n, j) => n + sizes(j.window).length * (1 + (SCREENS[j.page.id] || []).length), 0), faults = [], seconds = {};
+  let measured = 0, texts = 0, opened = 0, books = 0, screens = 0;
   const shops = JSON.parse(fs.readFileSync(path.join(root, 'AMCore/Tests/AMCoreTests/Fixtures/shop-links.json'), 'utf8')).links;
+  const search = Object.groupBy(JSON.parse(fs.readFileSync(path.join(root, 'Starter/search-index.json'), 'utf8')).pieces, (p) => p.id);
   const known = JSON.parse(fs.readFileSync(path.join(HERE, '../known-faults.json'), 'utf8')).filter((k) => k.check === check);
   fs.mkdirSync(out, { recursive: true });
   const shot = new Set();
 
-  async function look(o, page, window, factor, base) {
+  async function look(o, page, window, factor, base, screen) {
     const r = await o.page.evaluate(MEASURE);
     if (!r.texts) r.faults.push({ kind: 'EMPTY', where: 'the page', words: 'no words were drawn', by: 0 });
     for (const n of o.notes.splice(0)) r.faults.push({ kind: n.split(' ')[0], where: 'the page', words: n.slice(n.indexOf(' ') + 1), by: 0 });
@@ -110,19 +105,29 @@ export async function layout(check, windows, { root, out, only }) {
       const t = v.querySelector('text'), c = v.closest('figure').querySelector('figcaption'), size = (e) => parseFloat(getComputedStyle(e).fontSize);
       return t && c ? { words: t.textContent.trim(), by: size(t) * v.getScreenCTM().a - size(c) } : { words: 'no lettering or no caption', by: 99 };
     }))) if (f.by > 1) r.faults.push({ kind: 'LETTERS', where: 'svg.ff', words: f.words, by: Math.round(f.by * 10) / 10 });
-    if (page.at.endsWith('/c01-mirror-search.html')) {
-      const b = await o.page.evaluate(() => {
-        const e = document.querySelector('#p-intro.on #begin'), q = e && e.getBoundingClientRect();
-        return q ? { top: q.top, over: q.bottom - innerHeight, hit: e.contains(document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2)) } : null;
+    if (page.kind === 'experiment') {
+      // What a reader touches first is in sight at once: Start, the first red word, the knob of the black line. With the largest text in
+      // the two lowest windows it may take a scroll.
+      const b = screen || (factor > 1.2 && window.height < 500) ? undefined : await o.page.evaluate(() => {
+        const e = ['#first .am-soft', '#start', '.tile', '#black .knob'].map((q) => document.querySelector(q)).find((x) => x && x.checkVisibility()), q = e && e.getBoundingClientRect();
+        return q ? { top: q.top, over: q.bottom - innerHeight } : null;
       });
-      if (!b) r.faults.push({ kind: 'BEGIN', where: '#begin', words: 'the Begin button is not on the page', by: 0 });
-      else if (b.top < 0 || b.over > 1 || !b.hit) r.faults.push({ kind: 'BEGIN', where: '#begin', words: 'Begin cannot be pressed without a scroll', by: Math.round(b.over) });
+      if (b === null) r.faults.push({ kind: 'BEGIN', where: 'the first screen', words: 'nothing to begin with is on the page', by: 0 });
+      else if (b && (b.top < 0 || b.over > 1)) r.faults.push({ kind: 'BEGIN', where: 'the first screen', words: 'what a reader touches first is out of sight', by: Math.round(b.over) });
+      // Search opens an experiment as a new reader finds it, so each of its lines has to stand on the first screen.
+      if (!screen && factor === 1) {
+        const lines = search[page.id].flatMap((p) => [...p.h, ...p.s]).map(([words]) => words);
+        if (!lines.length) r.faults.push({ kind: 'SEARCH', where: 'search-index.json', words: 'no line of it', by: 0 });
+        for (const words of await o.page.evaluate((lines) => { const flat = (s) => s.replace(/\s+/g, ' '), has = flat(document.body.innerText); return lines.filter((l) => !has.includes(flat(l))); }, lines)) r.faults.push({ kind: 'SEARCH', where: 'the first screen', words, by: 0 });
+      }
+      const row = await o.page.evaluate(ROW, window.bottom);
+      if (row > 1) r.faults.push({ kind: 'ROW', where: '.ways', words: 'the last row of buttons', by: Math.round(row) });
     }
     for (const [where, by] of await o.page.evaluate(EDGES)) if (by > 1.5) r.faults.push({ kind: 'EDGE', where, words: 'its left edge', by: Math.round(by) });
     for (const f of r.faults) {
-      const entry = { page: page.id, window: window.name, width: window.width, factor, ...f };
+      const entry = { page: page.id, window: window.name, width: window.width, factor, ...f, ...(screen && { screen }) };
       faults.push(entry);
-      const key = page.id + f.kind + f.where;
+      const key = page.id + (screen || '') + f.kind + f.where;
       if (f.box && !shot.has(key) && shot.size < 60) { shot.add(key); entry.shot = await picture(o.page, page, window, factor, f, shot.size); }
     }
     measured++; texts += r.texts;
@@ -130,8 +135,9 @@ export async function layout(check, windows, { root, out, only }) {
   }
 
   // The parts of the appendix, each open while it is measured, with its frame inside the window.
-  async function parts(o, page, window, factor, bases) {
-    const n = await openPart(o, -1), labels = [];
+  async function parts(o, page, window, factor, bases, screen) {
+    // An experiment keeps its appendix for its last screen.
+    const n = await o.page.evaluate(() => { const e = document.querySelector('.apx2-row'); return !e || e.checkVisibility(); }) ? await openPart(o, -1) : 0, labels = [];
     for (let k = 0; k < n; k++) {
       await openPart(o, k);
       const r = await o.page.evaluate(`(() => { const p = APX2M.parts[${k}]; window.__measureOnly = [p.row, ...p.blocks]; const r = ${MEASURE.replace(/^(\/\/.*\n)+/, '').trim()}; delete window.__measureOnly;
@@ -144,7 +150,7 @@ export async function layout(check, windows, { root, out, only }) {
         if (base[i] && base[i][0] === words && base[i][1] && size > base[i][1] + .12) r.faults.push({ kind: 'GREW', where, words, by: Math.round((size - base[i][1]) * 10) / 10 });
       });
       for (const f of r.faults) {
-        const entry = { page: page.id, window: window.name, width: window.width, factor, ...f }, key = page.id + f.kind + f.where;
+        const entry = { page: page.id, window: window.name, width: window.width, factor, ...f, ...(screen && { screen }) }, key = page.id + f.kind + f.where;
         faults.push(entry);
         if (f.box && !shot.has(key) && shot.size < 60) { shot.add(key); entry.shot = await picture(o.page, page, window, factor, f, shot.size); }
       }
@@ -195,6 +201,15 @@ export async function layout(check, windows, { root, out, only }) {
           await look(o, page, window, factor, base);
           await parts(o, page, window, factor, bases);
         }
+        for (const { name, there, go } of SCREENS[page.id] || []) {
+          await setText(o, page, factor = 1);
+          await go(o.page);
+          await setText(o, page, 1);      // changes nothing, and waits until the page is at rest
+          if (!await o.page.locator(there).first().isVisible()) throw new Error(`${name} does not come: ${there} is not to be seen`);
+          const first = await look(o, page, window, 1, null, name), opened = await parts(o, page, window, 1, null, name);
+          for (factor of sizes(window).slice(1)) { await setText(o, page, factor); await look(o, page, window, factor, first, name); await parts(o, page, window, factor, opened, name); }
+          screens++;
+        }
         if (window === windows[0]) {
           const r = await o.page.evaluate(SHOPS, shops);
           books += r.plain;
@@ -221,7 +236,7 @@ export async function layout(check, windows, { root, out, only }) {
   const same = (k, f) => k.page === f.page && k.kind === f.kind && k.where === f.where && k.words === f.words && k.width === f.width && String(f.factor) in k.by && f.by <= k.by[f.factor] + (k.kind === 'BROKEN' ? 0 : SLACK);
   const old = new Map();
   for (const f of faults) {
-    const k = known.find((x) => same(x, f) && !(old.get(x) || new Set()).has(f.factor)), group = [f.page, f.kind, f.where.split(' > ')[0]].join('|');
+    const k = known.find((x) => same(x, f) && !(old.get(x) || new Set()).has(f.factor)), group = [f.page, f.screen, f.kind, f.where.split(' > ')[0]].join('|');
     if (k) { old.set(k, (old.get(k) || new Set()).add(f.factor)); continue; }
     const g = groups.get(group) || { ...f, at: new Set(), all: new Set() };
     if (f.by > g.by) Object.assign(g, { where: f.where, words: f.words, by: f.by, shot: f.shot || g.shot });
@@ -230,7 +245,7 @@ export async function layout(check, windows, { root, out, only }) {
   const order = Object.keys(SAYS), ranked = [...groups.values()].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
   const lines = ranked.slice(0, 40).map((g) => {
     const at = [...g.at];
-    return `FAULT ${g.page}: ${SAYS[g.kind](g)} [${g.kind} ${g.where} "${g.words}"${g.all.size > 1 ? ` and ${g.all.size - 1} more there` : ''}] at ${at.slice(0, 6).join(', ')}${at.length > 6 ? ` and ${at.length - 6} more` : ''}${g.shot ? ' (' + g.shot + ')' : ''}`;
+    return `FAULT ${g.page}${g.screen ? ', ' + g.screen : ''}: ${SAYS[g.kind](g)} [${g.kind} ${g.where} "${g.words}"${g.all.size > 1 ? ` and ${g.all.size - 1} more there` : ''}] at ${at.slice(0, 6).join(', ')}${at.length > 6 ? ` and ${at.length - 6} more` : ''}${g.shot ? ' (' + g.shot + ')' : ''}`;
   });
   if (ranked.length > 40) lines.push(`FAULT and ${ranked.length - 40} more; all of them are in ${check}.json`);
   for (const k of known) {
@@ -244,7 +259,7 @@ export async function layout(check, windows, { root, out, only }) {
   fs.writeFileSync(path.join(out, check + '.json'), JSON.stringify({ check, planned, measured, texts, seconds, faults }, null, 1));
   return {
     ok: !lines.some((l) => l.startsWith('FAULT')), lines,
-    summary: `${pages.length} pages${only ? ' (a part, chosen by hand)' : ''}, ${windows.length} windows (${windows.map((w) => w.width).join(', ')}), text ${offered.map(percent).join(', ')}: ${measured} of ${planned} measured, ${opened} parts of the appendix opened, ${texts} pieces of text, ${groups.size} places with a fault, ${old.size} known, ${books} books with a plain link, ${Math.round((Date.now() - started) / 1000)} s with ${workers} at a time`,
+    summary: `${pages.length} pages${only ? ' (a part, chosen by hand)' : ''}, ${windows.length} windows (${windows.map((w) => w.width).join(', ')}), text ${offered.map(percent).join(', ')}: ${measured} of ${planned} measured, ${screens} screens of the experiments played, ${opened} parts of the appendix opened, ${texts} pieces of text, ${groups.size} places with a fault, ${old.size} known, ${books} books with a plain link, ${Math.round((Date.now() - started) / 1000)} s with ${workers} at a time`,
   };
 }
 
@@ -258,8 +273,10 @@ const SAYS = {
   SPILL: (g) => `words run ${g.by} points out of their button`,
   GREW: (g) => `a drawing's label grew by ${g.by} points`,
   LETTERS: (g) => `the lettering of a drawing is ${g.by} points larger than its caption`,
-  BEGIN: () => 'the first button is out of reach',
+  BEGIN: () => 'the first thing to touch is out of sight',
+  ROW: (g) => `the last row of a running experiment stands ${g.by} points too low for the home indicator`,
   BAR: (g) => `the page begins ${g.by} points too high, behind the app's bar`,
+  SEARCH: (g) => `Search finds a line that its reader does not see: "${g.words}"`,
   EDGE: (g) => `a part stands ${g.by} points beside the edge it belongs on`,
   EMPTY: () => 'nothing is drawn',
   MISSING: () => 'a file the page asks for is not in the bundle',

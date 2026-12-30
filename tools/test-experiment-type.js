@@ -8,7 +8,6 @@ function check(value, reason) {
 }
 const script = source.match(/private static let experimentType = """\n([\s\S]*?)\n    """/);
 check(script && source.includes('coordinator.resizeExperiment(in: web)'), 'missing live sizing');
-check(source.includes('html[data-am-large] .choices'), 'choice wrapping must be reversible');
 const install = new Function('document', 'window', 'getComputedStyle', 'Event', 'return ' + script[1]);
 for (const initial of [1, 1.35, .85]) {
   const root = {
@@ -18,10 +17,6 @@ for (const initial of [1, 1.35, .85]) {
         check(name === 'font-size', 'unexpected property');
         this.fontSize = '';
       }
-    },
-    toggleAttribute(name, state) {
-      check(name === 'data-am-large', 'unexpected attribute');
-      this.large = state;
     }
   };
   let baseline = 17.5;
@@ -55,7 +50,6 @@ for (const initial of [1, 1.35, .85]) {
     const before = resized;
     win.__amExperimentType(factor);
     check(Math.abs(pixels() - baseline * factor) < .001, 'compounded size');
-    check(root.large === (factor > 1.05), 'stale wrapping');
     if (factor === 1) check(root.style.fontSize === '', 'default CSS not restored');
     check(resized === before + Number(factor !== previous), 'missing or duplicate resize');
     check(Math.abs(field.getBoundingClientRect().top - y) < .001, 'anchor moved');
