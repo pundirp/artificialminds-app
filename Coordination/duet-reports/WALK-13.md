@@ -8,7 +8,7 @@
 |---|---|
 | The first day | Done: right in every case of the brief. |
 | 1. The four sizes | iPhone SE, iPhone 17 Pro, iPhone 17 Pro Max, the closed Duo and both iPads are right. The open Duo comes once more. |
-| 2. Home Screens | Readable on plain, dark, clear and tinted. An empty widget on the iPad (8) is being timed. |
+| 2. Home Screens | Readable on plain, dark, clear and tinted, with small and large icons, on a quiet and a busy wallpaper. What I found on iPads is under 8. |
 | 3. A tap | Done: 86 taps, every one opened the right picture. One thing about the way back is under 7 below. |
 | 4. Midnight | Done: one real midnight, ten short days with the app closed and no connection, a restart and two changes of time zone. All right. |
 | 5. Coming from build 65 | Done: the old widget turns into the new one by itself, on three devices. |
@@ -67,7 +67,7 @@ On iPad mini and iPad Pro 13 all four sizes stood on the Home Screen, upright, o
 
 ## Home Screens in every color
 
-On iPhone SE, iPhone 17 Pro and iPad Pro 13 I took the Home Screen through plain, dark, clear and tinted. I looked at "Held Up to the Window" first, then at "The Sea, as I Know It" and "Black Noon". Every word can be read in all of them, on the pale posters and on the dark ones. The poster keeps its own colors in each. The gray frame around it stays pale on a dark Home Screen, and turns to glass on a clear or tinted one. On both iPhones I also set a busy wallpaper: [iPhone SE: plain, dark, clear, tinted, busy, busy and clear, Black Noon](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/home-screens-iphone-se.jpg), [the words close up](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/words-close-up.jpg).
+On iPhone SE, iPhone 17 Pro and iPad Pro 13 I took the Home Screen through plain, dark, clear and tinted. I looked at "Held Up to the Window" first, then at "The Sea, as I Know It" and "Black Noon". Every word can be read in all of them, on the pale posters and on the dark ones. The poster keeps its own colors in each. The gray frame around it stays pale on a dark Home Screen, and turns to glass on a clear or tinted one. I also set large icons, a busy and a quiet wallpaper on iPhone 17 Pro and iPad Pro 13, the busy one on iPhone SE, and large icons on iPad mini. All are right: [iPhone 17 Pro with large icons, busy and quiet, iPad mini with large icons](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/large-icons-and-wallpapers.jpg), [iPhone SE: plain, dark, clear, tinted, busy, busy and clear, Black Noon](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/home-screens-iphone-se.jpg), [the words close up](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/words-close-up.jpg).
 
 ## VoiceOver and StandBy
 
@@ -122,7 +122,7 @@ On iPhone SE, iPhone 17 Pro and iPad Pro 13 I opened the list right after the ap
 
 **7. A tap on the widget takes away an open experiment.** With "The Mirror Search" open, the tap shows the picture, and Close then leads to the list of experiments: [before, the picture, after](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/experiment-gone.jpg). An essay comes back in the same case. The code does this on purpose for every link from outside, and build 65 did it too. A reader who is in the middle of an experiment has to open it again. I did not try whether their answers are still there. In the same way, an essay that was open when the system closed the app does not come back after a tap on the widget. Home still offers it under "Continue reading". It can wait.
 
-**8. On iPad Pro 13 a widget stands empty for a while after the Home Screen changes its color.** I changed to clear, and some seconds later the small and the extra-large widget were blank glass, while the medium one and Apple's own widgets had their pictures: [after two changes to clear, and one moment later](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/empty-after-clear.jpg). It came in 4 of 7 changes on the iPad and in none of 14 on the iPhones, and the pictures came back by themselves. I time it next, and compare it with build 65.
+**8. On iPads a widget can stand empty for half a minute after the Home Screen changes its color.** I changed the color 18 times on two iPads. After 6 of these changes one or two of our widgets were blank, while Apple's own beside them had their pictures. On iPad mini they were still blank 24 seconds after the change: [new build in the upper row, build 65 below](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/empty-timed-ipad-mini.jpg), [iPad Pro 13](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/empty-after-clear.jpg). All came back by themselves, the slowest after 34 seconds or more. On the iPhones it never came in 18 changes. Build 65 does the same on iPad mini, after 2 of 4 changes, so it is not new. The Mac ran several simulators at that time, and a real iPad may be faster. It can wait, and one look on a real iPad would settle it.
 
 ## All 99 pictures
 
