@@ -790,7 +790,7 @@ final class AppModel {
     }
 
     /// The words for Search on the site, and whether they are still to come.
-    @ObservationIgnored private lazy var words = SearchWords(client: client, folder: AppPaths.index) { Self.isConnectionFailure($0) }
+    @ObservationIgnored private lazy var words = WordsForSearch(client: client, folder: AppPaths.index) { Self.isConnectionFailure($0) }
 
     /// SCRATCH, never merge: a crash made on purpose.
     nonisolated static func aCrashMadeOnPurpose(_ list: [Int]) -> Int { list[list.count + 3] }
