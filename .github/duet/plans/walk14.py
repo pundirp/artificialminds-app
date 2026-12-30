@@ -290,6 +290,18 @@ def aside():   # on its side: does a line move? with the raw finger and with XCT
     return a+[ROT("portrait")]
 def darkmovie(): return [HOST("appearance dark",settle=2),REOPEN(4,"dm"),WAIT(4),T("dm-start","Start",settle=2.4,shot=True),T("dm-hint","Give me a hint",settle=1.4,shot=True),T("dm-show","Show me",settle=1.4,shot=True),T("n","Next picture",settle=1.8),T("sh","Show me",settle=1.2),T("n","Next picture",settle=1.8),T("sh","Show me",settle=1.2),T("dm-strips","Next: Close the gaps",settle=1.2,shot=True),T("dm-shut","Close all the gaps",settle=2,shot=True),T("dm-mean",MEAN,settle=1.4,shot=True),HOST("appearance light")]
 P["side"]=[{"se":aside()+darkmovie(),"max":aside(),"duo":aside(),"mini":aside()}]
+def swipedrag():   # the lines from as near the edge as the ring reaches, with a page behind it that a swipe would open
+    a=[OPEN(5,"h5"),LQ("b","black",4),LQ("r","red",7),T("m",MEAN,settle=1.4),T("h5-again","Take the experiment again",settle=1.6,shot=True)]
+    for i,(x,sec) in enumerate(((-14,.3),(-15,.15),(-12,.3),(-14,.5),(-15,.3),(-10,.2))): a+=[LQ("h5-d%d"%i,"black",3+i,ox=x,dx=240,secs=sec),V("expect","h5-still%d"%i,has="Drag the two lines",wait=1)]
+    return a+[S("h5-after"),SW("h5-swipe",y=.35)]
+def unzoom():   # can a reader get back from the zoom?
+    a=[REOPEN(4,"zz"),T("s","Start",settle=2.2),V("twice","zz-zoomed",label="Show me",settle=1.6,shot=True)]
+    return a+[V("pinch","zz-pinch",scale=.4,settle=1.4,shot=True),REOPEN(4,"zy"),T("s","Start",settle=2.2),V("twice","zy-zoomed",label="Show me",settle=1.6,shot=True),V("twice","zy-back",has="Part 1 of 2",settle=1.6,shot=True)]
+def zoom150b():
+    a=[OPEN(1,"z-first"),V("bar","z-menu",any=["MoreMenuButton"],settle=1.5),V("bar","z-zoom",any=["Page Zoom"],settle=1.5)]
+    a+=[V("tapxy","z-in%d"%i,x=.71,y=.929,settle=1) for i in range(3)]+[S("z-after"),V("chrome","z-bars2",settle=0),V("tapxy","z-close",x=.5,y=.12,settle=1.2),L("z-page")]
+    return a+short5("z")
+P["end"]=[{"se":swipedrag()+unzoom(),"max":zoom150b()+unzoom(),"duo":swipedrag()+unzoom()}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

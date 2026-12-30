@@ -1,7 +1,7 @@
-On its side: do the lines move; dark mode, The Stitched Movie
+Drags of the lines with a page behind, Safari's text at 150 percent, a way back from the zoom
 app: the website at 6c1a41f
-devices: se max duo mini
+devices: se max duo
 site: 6c1a41f52345f7e791e73c03478be8210c5ea505
 wait: 5
 where: mac
-try: 163535
+try: 164248
