@@ -45,7 +45,9 @@ judge: other words, another picture, another order.
 It takes 2 to 12 minutes: about four for one essay, about ten for A Likely Story, the longest.
 
 It runs every check of the files (seconds), and opens only the pages that are other than on the published site, whatever made them so: the
-page's own file, a style, a script, a picture. When a script changed the menu on every page, each page is looked at, and one is walked. The
+page's own file, a style, a script, a picture. When a script changed the same lines on many pages, each page is looked at, and one is walked.
+Where nothing but the menu between its `site-menu` signs is other, two pages of each version of the menu are walked, and the others are looked
+at with their menu open. One letter outside the signs, and the page is walked for itself. The
 run after a publish has the rest: Firefox, the other window sizes, scripts off, the keyboard, the search, the moving drawings.
 
 ## On GitHub
@@ -86,7 +88,7 @@ logic in Firefox alone; words that a window of 768 points alone shows wrong; the
 
 ## Where things are
 
-- `test.py` is the command, `run.mjs` runs the tests in the browsers, `issue.py` keeps the issue. `test_own.py` tests the first and the last.
+- `test.py` is the command, `run.mjs` runs the tests in the browsers, `issue.py` keeps the issue. `test_own.py` tests the first and the last, and which pages the short test plays.
 - `files.mjs`, `files-more.mjs`: checks of the files, with no browser. `visit.mjs`: what holds for every page. `shared.mjs`: the keyboard, the
   bar, the search. `pieces.mjs`: acts that the walk cannot make, such as a finger's drag, and the five experiments, each played to its last screen.
 - `crawl/`: the walk. `clock.js`, `eyes.js` and `diff.js` run in the page. `pages.mjs` holds what the walk must be told of a page: words to type,

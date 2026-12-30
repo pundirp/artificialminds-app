@@ -1,4 +1,4 @@
-"""The tests of the website's own tools: what test.py and issue.py decide, with no browser and no network.  python3 Tests/site/test_own.py"""
+"""The tests of the website's own tools: what test.py and issue.py decide, and which pages are played, with no browser and no network.  python3 Tests/site/test_own.py"""
 import contextlib
 import io
 import json
@@ -109,6 +109,29 @@ class Tools(unittest.TestCase):
         two = site.lines([{**FAULT, "engine": "webkit"}, {**FAULT, "engine": "chromium"}, {**FAULT, "engine": "webkit", "says": "another"}, {**FAULT, "engine": "webkit", "page": "b.html"}])
         self.assertEqual([x.split(":")[0] for x in two], ["a.html", "b.html", "a.html"])
         self.assertIn("Safari's engine at 375, Chrome's engine at 375", two[0])
+
+    # ---- which pages the short test plays, when the menu alone is other
+    def test_pages_with_a_new_menu(self):
+        old, new = ("<!-- site-menu begin --><nav>%s</nav><!-- site-menu end -->" % x for x in ('<a class="row">1</a>', '<a class="row">2</a><p class="%s"></p>'))
+        page = lambda menu, words="", style="": f'<style>/* site-menu begin */a{{}}{style}/* site-menu end */</style><img src="a.webp"><p>words{words}</p>{menu}'
+        for i, p in enumerate(("index", "b", "c", "d", "e", "f", "g")):
+            self.put(f"old/{p}.html", page(old) + "-" * i)
+            self.put(f"new/{p}.html", page(new % ("line" if p in "bcde" else "cards"), "." if p == "e" else "", "b{}") + "-" * i)
+        self.put("new/f.html", page(old).replace("a.webp", "b.webp") + "-----")
+        self.put("old/f.html", page(old).replace("a.webp", "b.webp") + "-----")
+        for f in ("old/a.webp", "new/a.webp", "old/b.webp"):
+            self.put(f)
+        self.put("new/b.webp", "another picture")
+
+        def changed():
+            code = "import(process.argv[1]).then((m) => console.log(JSON.stringify(m.changed(m.readSite(process.argv[2]), m.readSite(process.argv[3]), ['d.html']))))"
+            lib = "file://" + os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib/site.mjs")
+            return json.loads(subprocess.run(["node", "-e", code, lib, self.d + "/old", self.d + "/new"], check=True, capture_output=True, text=True).stdout)
+        is_ = changed()
+        self.assertEqual({g["version"]: (g["pages"], g["whole"]) for g in is_["menu"]}, {"line": (["b.html", "c.html", "d.html"], ["d.html", "b.html"]), "cards": (["g.html", "index.html"], ["index.html", "g.html"])})
+        self.assertEqual((is_["own"], is_["alike"]), (["e.html", "f.html"], []))          # one point outside the signs, and a picture that is another
+        self.put("new/a.webp", "another picture")
+        self.assertEqual(changed()["menu"], [])
 
     # ---- the one issue
     def test_issue(self):

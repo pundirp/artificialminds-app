@@ -8,6 +8,7 @@ test of Tests/tree/site/ has one at least. Those with a letter and a number bega
 FAIL is a broken rule, READ a line that a person must read, MISSED nothing. Exit status 0: every plant was seen.
 """
 import argparse
+import glob
 import json
 import os
 import re
@@ -125,7 +126,7 @@ def _(s): s.swap(STORY,'<a href="#watermark">Watermarks','<a href="#record">Edit
 @p('L2: Contents of the toddler essay: chapter 3 opens chapter 4','site-outcomes',TOD)
 def _(s): s.sub(TOD,'<a href="#ch3">Four Harry Potter books','<a href="#ch4">Four Harry Potter books')
 @p('M1: The five experiments: The Grammar Trap opens The Stitched Movie','site-link-words',C01)
-def _(s): s.sub(C01,'c05-grammar-trap.html"><span class="art">','c09-stitched-movie.html"><span class="art">')
+def _(s): s.sub(C01,'c05-grammar-trap.html"><span class="art">','c09-stitched-movie.html"><span class="art">',all=True)          # in the menu and at the end
 @p('M2: Mirror Search: the last screen shows an empty line for the one that was written','site-experiments',C01)
 def _(s): s.sub(C01,"mine=draft=v;ans[6]='line'","mine='';draft=v;ans[6]='line'")
 @p('M3: Mirror Search: step 4 is told what belongs to step 3','site-cross',C01)
@@ -190,6 +191,16 @@ def _(s): s.sub(C01,'scraps.push(()=>{fly.remove();','scraps.push(()=>{')
 def _(s): s.sub(C01,'<span class="vh">Not done yet</span>',"'+name+'")
 @p('V19: Human or Machine: a tap on the card does not take the author away','site-experiments',C03)
 def _(s): s.sub(C03,"&&stage.classList.contains('turnable')","&&stage.classList.contains('turned')")
+@p('W1: Menu: the line Experiments does not open','site-outcomes',LORA)
+def _(s): s.sub(LORA,"    experiments(on);\n","    experiments(false);\n")
+@p('W2: The menu is other on every page, and on one a word outside of it as well','site-outcomes',APP)
+def _(s):
+    for f in glob.glob(s.d+'/**/*.html',recursive=True):
+        f=os.path.relpath(f,s.d); t=s.read(f)
+        if '<nav id="am-mini" class="am-mini"' in t: s.write(f,t.replace('<nav id="am-mini" class="am-mini"','<nav id="am-mini" class="am-mini" data-other="yes"'))
+    s.para(APP,0,'data-second="yes"'); t=s.read(APP); i=t.index('data-second="yes"'); i=t.index('>',i)+1; s.write(APP,t[:i]+'Moreover, '+t[i:])
+@p('W3: Menu: a name runs out of its card','site-layout',PRIV)
+def _(s): css(s,PRIV,'#am-mini .amv-t{white-space:nowrap!important}')
 @p('Q1: Truck: the box opens with one model marked and the numbers of another','site-outcomes',TRUCK)
 def _(s): s.sub(TRUCK,"    render(d.start);\n    /* round 22","    render((d.start + 1) % d.models.length);\n    /* round 22")
 @p('Q2: Truck: the source beside each model is the source of another model','site-outcomes',TRUCK)

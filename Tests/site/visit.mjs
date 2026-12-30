@@ -89,6 +89,33 @@ export async function hiddenText(t, id = 'site-hidden-text') {
   for (const x of r.lost.filter((y) => y.letters >= 12).slice(0, 8)) await t.fault(x.letters === 9999 ? `something over the page ${x.why} [${x.where} "${x.words}"]` : `${x.letters} of the page's ${r.letters} letters cannot be seen: this part ${x.why} [${x.where} "${x.words}"]`, { id, key: `UNSEEN ${x.why.replace(/\d+ percent/, '')} ${x.where} "${x.words.slice(0, 40)}"`, by: x.letters === 9999 ? undefined : x.letters, box: x.box });
 }
 
+// The open menu, on every page: each word stays in its card, no card lies on another or runs out of the panel, each picture is there, and the end
+// can be reached. A line that folds, as Experiments, opens what it holds and closes it again.
+const FULL = async () => {
+  const m = document.getElementById('am-mini'), box = (e) => e.getBoundingClientRect(), name = (e) => e.textContent.replace(/\s+/g, ' ').trim().slice(0, 40), bad = new Set(), range = document.createRange(), p = box(m);
+  const items = [...m.querySelectorAll('li > *, button')].filter((e) => e.checkVisibility()), cards = items.filter((e) => e.localName !== 'button'); if (!cards.length) return ['it is empty'];
+  if (m.scrollWidth > m.clientWidth + 1) bad.add('it slides sideways');
+  for (const e of items) {
+    const r = box(e), walk = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); if (r.left < p.left - 1 || r.right > p.right + 1) bad.add(`"${name(e)}" runs out of it`);
+    for (let n; (n = walk.nextNode());) { if (!n.data.trim() || !n.parentElement.checkVisibility() || box(n.parentElement).width < 2) continue; range.selectNodeContents(n); for (const q of range.getClientRects()) if (q.width > 1 && (q.left < r.left - 1 || q.right > r.right + 1 || q.bottom > r.bottom + 4)) bad.add(`a word runs out of its card "${name(e)}"`); }
+  }
+  cards.forEach((e, i) => { const a = box(e); for (const f of cards.slice(i + 1)) { const b = box(f); if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2) bad.add(`"${name(e)}" and "${name(f)}" lie on each other`); } });
+  const go = (y) => { m.scrollTo({ top: y, behavior: 'instant' }); return new Promise((f) => requestAnimationFrame(() => requestAnimationFrame(f))); }, at = m.scrollTop;
+  await go(1e6); const low = items.reduce((a, b) => (box(b).bottom > box(a).bottom ? b : a)); if (box(low).bottom > Math.min(p.bottom, innerHeight) + 1) bad.add(`its end, "${name(low)}", cannot be reached`);
+  for (const i of [...m.querySelectorAll('img')].filter((x) => x.checkVisibility())) { i.scrollIntoView({ block: 'nearest', behavior: 'instant' }); for (let k = 0; k < 60 && !(i.complete && i.naturalWidth); k++) await new Promise((f) => setTimeout(f, 100)); if (!i.naturalWidth) bad.add(`the picture ${(i.currentSrc || i.src).split('/').pop()} does not come`); }
+  await go(at); return [...bad];
+};
+async function menu(t) {
+  const look = async (when) => { await t.rest(); const bad = await t.p.evaluate(FULL); t.did('site-layout'); for (const x of bad.slice(0, 6)) await t.fault(`the menu is open${when}: ${x}`, { id: 'site-layout', key: `MENU ${x}` }); };
+  await look('');
+  for (const id of await t.p.evaluate(() => [...document.querySelectorAll('#am-mini button[aria-expanded][aria-controls]')].map((b) => b.getAttribute('aria-controls')))) {
+    const line = `#am-mini button[aria-controls="${id}"]`, is = (on) => t.until(([q, id, on]) => document.querySelector(q).getAttribute('aria-expanded') === String(on) && document.getElementById(id).checkVisibility() === on, [line, id, on], 3000), name = await t.words(line);
+    await t.expect(await is(false), `the line ${name} in the menu is open before anybody presses it`, { id: 'site-layout', key: `LINE ${name} first` });
+    await t.press(line); if (!await t.expect(await is(true), `the line ${name} in the menu was pressed, and what it holds does not show`, { id: 'site-layout', key: `LINE ${name} opens` })) continue;
+    await look(` with ${name}`); await t.pause(300); await t.press(line); await t.expect(await is(false), `the line ${name} in the menu does not close again`, { id: 'site-layout', key: `LINE ${name} closes` });
+  }
+}
+
 // The buttons of the bar answer at once, on every page, and Copy link copies the address of this page.
 async function hands(t) {
   const has = await t.p.evaluate(() => {
@@ -101,6 +128,7 @@ async function hands(t) {
     const ms = await t.until((i) => window.siteTestBar[i] !== undefined, id, 1500) ? await t.p.evaluate((i) => window.siteTestBar[i], id) : Infinity;
     if (!await t.expect(ms < 1000, `${name} was pressed and ${ms === Infinity ? 'nothing opens' : `it opens only after ${Math.round(ms / 100) / 10} seconds`}`, { key: `SLOW ${name}` })) return;
     if (id === 'share-panel') { await t.press('#share-panel .sp-copy'); const own = ADDRESS + (t.page === 'index.html' ? '' : t.page), is = await t.p.evaluate(() => window.siteTestBar.copied); await t.expect(is === own, `Copy link copies ${is ? is.slice(0, 120) : 'nothing'}, and the page is ${own}`, { key: 'COPY' }); }
+    if (id === 'am-mini' && [PHONE, COMPUTER].includes(`${t.engine} ${t.width}`)) await menu(t);
     await t.key('Escape', 400);
   }
 }

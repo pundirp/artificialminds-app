@@ -48,14 +48,29 @@ export function uses(site, page) {
 }
 const sumOf = (site, f) => { const sums = (site.sums ||= new Map()); if (!sums.has(f)) sums.set(f, createHash('sha256').update(fs.readFileSync(path.join(site.root, f))).digest('hex')); return sums.get(f); };
 export const signOf = (site, page) => createHash('sha256').update(uses(site, page).map((f) => (f === page ? '' : f) + sumOf(site, f)).join()).digest('hex').slice(0, 20);
-// The pages that are other than in the old site: `own` have a change of their own, `alike` only what changed on many pages at once, such as
-// a new menu that a script wrote into all of them.
-export function changed(old, site) {
+// What the menu's script writes into a page stands between these signs, its styles too. Nothing else may be other on a page of `menu`: outside
+// the signs it is the same byte for byte, and each file that it uses is the same file. A page's version of the menu goes by the kinds of parts
+// (classes) that came into the block or left it, so a menu with a closed line is another version than one with open cards.
+const BLOCK = /<!-- site-menu begin -->[\s\S]*?<!-- site-menu end -->|\/\* site-menu begin \*\/[\s\S]*?\/\* site-menu end \*\//g;
+const kinds = (block) => new Set([...block.replace(/<(style|script)\b[\s\S]*?<\/\1>/g, '').matchAll(/\sclass="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)).filter(Boolean));
+function menuAlone(old, site, page) {
+  if (!old.pages.includes(page)) return null;
+  const [was, now] = [old, site].map((s) => ({ all: s.text(page), rest: s.text(page).replace(BLOCK, '<!-- the menu -->'), block: (s.text(page).match(BLOCK) || []).join('\n') }));
+  if (was.all === now.all || was.rest !== now.rest) return null;
+  for (const f of new Set([...uses(old, page), ...uses(site, page)])) if (f !== page && (!site.files.has(f) || old.files.has(f) && sumOf(old, f) !== sumOf(site, f))) return null;
+  const a = kinds(was.block), b = kinds(now.block); return [...b].filter((x) => !a.has(x)).concat([...a].filter((x) => !b.has(x)).map((x) => '-' + x)).sort().join(' ');
+}
+// The pages that are other than in the old site. `menu`: those where the menu alone is other, one group for each version of it, with two pages
+// that are played `whole` (first those of `first`, where the walk presses the menu itself, then the shortest). `alike`: those that have only what
+// changed on many pages at once. `own`: all others, each with a change of its own.
+export function changed(old, site, first = []) {
   const list = site.pages.filter((p) => !old.pages.includes(p) || signOf(old, p) !== signOf(site, p)), count = new Map(), what = new Map();
   const lines = (s, p) => new Set(s.text(p).split('\n').map((l) => l.replaceAll('../', '').trim()).concat(uses(s, p).filter((f) => f !== p).map((f) => f + ' ' + sumOf(s, f))));
   for (const p of list) { const now = lines(site, p), was = old.pages.includes(p) ? lines(old, p) : new Set(), l = [...now].filter((x) => !was.has(x)).concat([...was].filter((x) => !now.has(x)).map((x) => 'gone ' + x)); what.set(p, l); for (const x of l) count.set(x, (count.get(x) || 0) + 1); }
-  const alike = list.filter((p) => old.pages.includes(p) && what.get(p).every((x) => count.get(x) > 5));
-  return { own: list.filter((p) => !alike.includes(p)), alike };
+  const groups = new Map(); for (const p of list) { const v = menuAlone(old, site, p); if (v !== null) groups.set(v, [...(groups.get(v) || []), p]); }
+  const rank = (p) => (first.includes(p) ? first.indexOf(p) : first.length), menu = [...groups].map(([version, all]) => ({ version, pages: all, whole: [...all].sort((a, b) => rank(a) - rank(b) || site.text(a).length - site.text(b).length).slice(0, 2) }));
+  const taken = new Set(menu.flatMap((g) => g.pages)), alike = list.filter((p) => !taken.has(p) && old.pages.includes(p) && what.get(p).every((x) => count.get(x) > 5));
+  return { own: list.filter((p) => !taken.has(p) && !alike.includes(p)), alike, menu };
 }
 
 // A page's source in parts: its markup without scripts, styles and comments, and those three apart.
