@@ -1273,4 +1273,5 @@ A full refresh in the order above. The five experiment pages are new from the gr
 - Search showed the old pages' first screens alone, by three filters. The site's index holds nothing else now, so the filters are gone, and `layout-widths` asks that each line that
   Search finds stands on the first screen.
 - `layout-widths` plays each experiment to its last screen (`Tests/pages/lib/experiments.mjs`) and measures each screen at every size.
+- The pink past a page's ends shows under a finger's pull alone. The Mirror Search moves its field clear of the keyboard and stood 8 points past its end, with a pink band over the keys.
 - Where the Light Begins puts the names of its drawings together in a script. The bundling tool and `PageAssets` took the pieces for addresses. They pass over them.
