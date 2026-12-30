@@ -12,7 +12,7 @@
 | 3. A tap | Not yet. |
 | 4. Midnight | Done: one real midnight, ten short days with the app closed and no connection, a restart and two changes of time zone. All right. |
 | 5. Coming from build 65 | Not yet. |
-| 6. Where people add widgets | The name and the sentence are whole. The white preview below is being timed. |
+| 6. Where people add widgets | Done: the name and the sentence are whole, and every size shows "Before It Falls". |
 | 7. StandBy and VoiceOver | Not yet. |
 | 8. All 99 pictures | Done: none empty, blurred or wrong. |
 
@@ -54,12 +54,16 @@ On iPhone SE, with the same short days:
 |---|---|
 | A small widget on day 1 | "Before It Falls" |
 | Day 2 | "Black Noon", the picture of the order |
-| A second widget, medium, on day 3 | "Nothing Caught Yet" on both and in the Gallery. The second one does not begin with "Before It Falls" |
+| A second widget, medium, on day 3 | "Nothing Caught Yet" on both widgets. The second one does not begin with "Before It Falls" |
 | Both taken off on day 4, a large one added on day 5 | "The Egret, Listening", the picture of the order |
 | The app deleted and installed again on day 6 | "Before It Falls" on the widgets and in the Gallery: a new first day |
 | Two days later | "Nearer Now" on both, and in the Gallery |
 
 After the app was deleted and at once installed again, the old large widget was still on the Home Screen, with "Before It Falls". The system keeps the place for a moment. That is right for a new first day.
+
+## Where people add widgets
+
+On iPhone SE, iPhone 17 Pro and iPad Pro 13 I opened the list right after the app was installed, once more a little later, and again after the app was deleted and installed anew and never opened. The name "Artificial Minds: Still Point" stands whole on one line. The sentence is whole: two lines on the iPhones, one on the iPad. Every size shows "Before It Falls", three sizes on an iPhone and four on an iPad: [iPhones](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/list-iphones.jpg), [iPad Pro 13](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/list-ipad-pro-13.jpg). A widget added before the app was ever opened shows "Before It Falls" too.
 
 ## Found so far
 
@@ -71,7 +75,7 @@ After the app was deleted and at once installed again, the old large widget was 
 
 **4. A widget added on 27 February or 6 June 2027 shows "One Came Undone" two days running.** The order has "Before It Falls" on the next day, so the picture after it comes a day early and then again on its own day. `834aa6e` changes this.
 
-**5. The list where people add widgets showed a white block for more than five seconds, once.** That was on iPhone SE, right after the app was installed: [the small widget is white, the medium one is there](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/list-white.jpg). On iPhone 17 Pro Max "Before It Falls" was there at once. I time it next.
+**5. The list where people add widgets once showed a white block for more than five seconds.** That was on iPhone SE, right after the app was installed: [the small widget is white, the medium one is there](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/list-white.jpg). I then took a picture every second, nine openings on three devices, six of them right after an install. A white or gray block was there while the page came up, and the picture stood there one second later each time. So I saw the long wait once in twelve openings. It can wait.
 
 **6. Submission/REVIEW-NOTES.md, line 13,** says "in three sizes". On an iPad there are four.
 
