@@ -27,7 +27,7 @@ jobs:
           import json, re, subprocess
           get = lambda w: json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", w]))[w]
           rts = sorted((r for r in get("runtimes") if r.get("isAvailable") and r["name"].startswith("iOS")), key=lambda r: [int(n) for n in re.findall(r"\d+", r["version"])], reverse=True)
-          for short, start in (("mini", "iPad mini"), ("ipad", "iPad Pro 13-inch (")):
+          for short, start in (("mini", "iPad mini"),):
               found = [(r["identifier"], t["identifier"]) for r in rts for t in reversed(get("devicetypes")) if t["name"].startswith(start) and any(s.get("identifier") == t["identifier"] for s in r.get("supportedDeviceTypes", []))]
               print(short, subprocess.check_output(["xcrun", "simctl", "create", "am-" + short, found[0][1], found[0][0]], text=True).strip())
           PY
@@ -44,7 +44,7 @@ jobs:
             xcrun simctl ui "$id" appearance light || true
             xcrun simctl status_bar "$id" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100
             xcodebuild test-without-building -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -destination "id=$id" -derivedDataPath DD -resultBundlePath "$short.xcresult" \
-              -only-testing:ArtificialMindsUITests/StoreLight < /dev/null 2>&1 | grep -E "^Test Case .*(passed|failed)|: error: " | cut -c1-400 || true
+              -only-testing:ArtificialMindsUITests/StoreLight < /dev/null 2>&1 | grep -E "^Test Case .*(passed|failed)|: error: |^store " | cut -c1-400 || true
             mkdir -p "out/$short"; xcrun xcresulttool export attachments --path "$short.xcresult" --output-path "out/$short" || true
             xcrun simctl shutdown "$id" || true
           done < sims.txt
