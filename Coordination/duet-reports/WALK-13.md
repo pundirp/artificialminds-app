@@ -9,7 +9,7 @@
 | The first day | Done: right in every case of the brief. |
 | 1. The four sizes | The sheets for five devices are read. The Home Screens in all positions come next. |
 | 2. Home Screens | Not yet. |
-| 3. A tap | Not yet. |
+| 3. A tap | Done: 86 taps, every one opened the right picture. One thing about the way back is under 7 below. |
 | 4. Midnight | Done: one real midnight, ten short days with the app closed and no connection, a restart and two changes of time zone. All right. |
 | 5. Coming from build 65 | Done: the old widget turns into the new one by itself, on three devices. |
 | 6. Where people add widgets | Done: the name and the sentence are whole, and every size shows "Before It Falls". |
@@ -61,6 +61,27 @@ On iPhone SE, with the same short days:
 
 After the app was deleted and at once installed again, the old large widget was still on the Home Screen, with "Before It Falls". The system keeps the place for a moment. That is right for a new first day.
 
+## A tap
+
+I tapped the widget 86 times: the small one on iPhone SE, the medium one on iPhone 17 Pro Max, the large one on iPad mini and the extra-large one on iPad Pro 13, each from 14 states of the app. The other sizes I tapped on the same devices with the app closed, in an essay and with another picture open. Every tap opened the right picture. It took about 2 seconds with the app open and 3 to 5 with the app closed, on a Mac that ran four simulators at once.
+
+| Where the app was | Where Close leads |
+|---|---|
+| Closed | Home, or the tab that was open last |
+| Home, Latest, Gallery, Experiments | the same tab, at the same place |
+| In an essay, some screens down | the essay, at the same line |
+| In an essay, with Settings or Share open | the essay, at the same line. The panel is closed |
+| With the Menu open | the tab under it |
+| In something opened from Search | the results, with the words still there |
+| On About Artificial Minds | About |
+| With another picture open | the Gallery, at the same place |
+| Closed while an essay was open | the tab under the essay |
+| In an experiment | the Experiments tab. The experiment is gone (7) |
+
+Pulling the picture down leads to the same places as Close, 24 times out of 24. The arrow beside the name is missing in an essay that was opened from Home, and that is the app's own rule.
+
+[iPhone SE: before, the picture, after Close](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/taps-iphone-se.jpg), [iPad Pro 13](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/taps-ipad-pro-13.jpg).
+
 ## Coming from build 65
 
 On iPhone SE, iPhone 17 Pro and iPad mini I installed build 65 (`d01942d0`), added its small and its medium widget and closed the app. Then the new build was installed over it, and I opened nothing. When I looked, 12 seconds later, both widgets were the new ones on all three devices, in the same place and with "Before It Falls". The Gallery had the same picture. A tap opened the right one. At midnight, with the app closed, both changed to "Sky in the Hollow", and so did the Gallery: [build 65, the new build, the day after](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/from-build-65.jpg).
@@ -84,6 +105,8 @@ On iPhone SE, iPhone 17 Pro and iPad Pro 13 I opened the list right after the ap
 **5. The list where people add widgets once showed a white block for more than five seconds.** That was on iPhone SE, right after the app was installed: [the small widget is white, the medium one is there](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/list-white.jpg). I then took a picture every second, nine openings on three devices, six of them right after an install. A white or gray block was there while the page came up, and the picture stood there one second later each time. So I saw the long wait once in twelve openings. It can wait.
 
 **6. Submission/REVIEW-NOTES.md, line 13,** says "in three sizes". On an iPad there are four.
+
+**7. A tap on the widget takes away an open experiment.** With "The Mirror Search" open, the tap shows the picture, and Close then leads to the list of experiments: [before, the picture, after](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-13/experiment-gone.jpg). An essay comes back in the same case. The code does this on purpose for every link from outside, and build 65 did it too. A reader who is in the middle of an experiment loses what they had. In the same way, an essay that was open when the system closed the app does not come back after a tap on the widget. Home still offers it under "Continue reading". It can wait.
 
 ## All 99 pictures
 
