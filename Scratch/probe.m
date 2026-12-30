@@ -12,6 +12,8 @@
 #include <string.h>
 #include <stdlib.h>
 static uint64_t imp0(id s, SEL c) { return 7; }
+static _Atomic long wrongly;
+static uint64_t wrong(id s, SEL c) { wrongly++; return 9; }      // nobody ever sends a message to this function
 static id thing; static SEL ask;
 static void *reader(void *a) { uint64_t (*send)(id, SEL) = (void *)objc_msgSend; uint64_t x = 0; for (;;) x += send(thing, ask); return (void *)x; }
 static uint64_t (*sendQ)(id, SEL) = (void *)objc_msgSend;
@@ -39,21 +41,23 @@ static void users(void) {          // who in libobjc reads the runtime's table o
 }
 int main(int argc, char **argv) { @autoreleasepool {
   setvbuf(stdout, NULL, _IOLBF, 0);
-  users(); if (argc > 1) return 0;
   ask = sel_registerName("am_ask"); Class c = objc_allocateClassPair([NSObject class], "AMProbe", 0); class_addMethod(c, ask, (IMP)imp0, "Q@:"); objc_registerClassPair(c); thing = class_createInstance(c, 0);
   pthread_t t; pthread_create(&t, NULL, reader, NULL); usleep(20000); mach_port_t r = pthread_mach_thread_np(t);
-  uint64_t f = (uint64_t)&objc_msgSend; int stood = 0, freed = 0, filled = 0, outside = 0, outsideFreed = 0; char name[64];
-  for (int n = 0; n < 200000 && stood < 40; n++) {
+  uint64_t f = (uint64_t)&objc_msgSend; int stood = 0, kept = 0, again = 0, used = 0; char name[64];
+  for (int n = 0; n < 400000 && stood < 200; n++) {
     thread_suspend(r); arm_thread_state64_t s; mach_msg_type_number_t count = ARM_THREAD_STATE64_COUNT;
     thread_get_state(r, ARM_THREAD_STATE64, (thread_state_t)&s, &count); uint64_t pc = arm_thread_state64_get_pc(s);
-    if (pc >= f + 0x1c && pc <= f + 0x28 && malloc_size((void *)s.__x[10]) > 0) {          // x10 holds the cache and nothing of it has been read
-      void *cache = (void *)s.__x[10]; uint64_t was[4]; memcpy(was, cache, 32);
-      snprintf(name, 64, "am_new_%d", n); class_addMethod(c, sel_registerName(name), (IMP)imp0, "Q@:"); churn(60); stood++;
-      int gone = malloc_size(cache) == 0, other = memcmp(was, cache, 32) != 0; freed += gone; filled += !gone && other;
-      if (stood <= 5) printf("PROBE stopped at objc_msgSend+%llx, its cache is %s\n", pc - f, gone ? "FREED" : other ? "FREED AND FILLED WITH SOMETHING ELSE" : "still there");
-      if (gone || other) { printf("PROBE after %d such stops: freed under the reader\n", stood); if (stood >= 5) { _exit(0); } s.__x[10] = 0; arm_thread_state64_set_pc_fptr(s, (void *)objc_msgSend); thread_set_state(r, ARM_THREAD_STATE64, (thread_state_t)&s, ARM_THREAD_STATE64_COUNT); }
-    }
-    thread_resume(r); for (volatile int i = 0; i < (n * 37) % 400; i++) {}
+    uint64_t now = ((uint64_t *)c)[2] & 0xffffffffffffULL; void *cache = (void *)now; size_t size = malloc_size(cache); void *mine[4000]; int m = 0;
+    if (pc > f && pc < f + 0x40 && s.__x[10] == now && size >= 32) {       // it has read where the cache is, and not yet what is in it
+      snprintf(name, 64, "am_new_%d", n); class_addMethod(c, sel_registerName(name), (IMP)imp0, "Q@:"); churn(12); stood++;
+      if (malloc_size(cache) > 0) kept++;
+      else { while (m < 4000 && (m == 0 || mine[m - 1] != cache)) mine[m++] = malloc(size);
+        if (mine[m - 1] == cache) { again++; uint64_t *w = cache; for (size_t i = 0; i + 1 < size / 8; i += 2) { w[i] = (uint64_t)(void *)wrong ^ (uint64_t)c; w[i + 1] = (uint64_t)ask; } } }
+      long before = wrongly; thread_resume(r); usleep(3000); used += wrongly > before;
+      if (stood <= 3) printf("PROBE stopped at objc_msgSend+%llx: its cache is %s\n", pc - f, wrongly > before ? "freed, and the thread then called a function out of what somebody else wrote there" : m ? "freed" : "still there");
+      for (int i = 0; i < m; i++) free(mine[i]);
+    } else thread_resume(r);
+    for (volatile int i = 0; i < (n * 37) % 400; i++) {}
   }
-  printf("PROBE %d stops inside, freed %d, filled again %d\n", stood, freed, filled);
+  printf("PROBE %d stops with the cache's address in hand: not freed or in other hands %d, freed and written by this probe %d, the wrong function called %d\n", stood, kept, again, used);
 } return 0; }
