@@ -79,12 +79,12 @@ final class DuetWalkTests: XCTestCase {
         let place = s["in"] as? String ?? ""
         onBoard = ["springboard", "spotlight", "site", "settings"].contains(place)
         other = place == "spotlight" ? spotlight : place == "site" ? safari : place == "settings" ? settings : nil
-        if ["whome", "wpage", "wadd", "wlist", "wremove", "wlook", "wlock", "wwall", "wclock"].contains(verb) { onBoard = true }
+        if ["whome", "wpage", "wadd", "wlist", "wremove", "wlook", "wwatch", "wlock", "wwall", "wclock"].contains(verb) { onBoard = true }
         defer { onBoard = false }
         let t0 = Date()
         // Never a tap while the system's share sheet is up: its "Open in Safari" would visit the live site.
         var text = ""
-        if verb == "unshare" || (!onBoard && !["shot", "wait", "host", "net", "film", "cut", "duo", "launch", "home", "terminate", "leave", "touch", "rotate", "slider", "openurl", "key", "openapp", "hover", "resize", "arrange", "wheel", "wclock", "wuntil", "whome", "wpage", "wadd", "wlist", "wtap", "wremove", "wlook", "wtoday", "wsheet", "wlock", "wwall"].contains(verb) && shareUp()) {
+        if verb == "unshare" || (!onBoard && !["shot", "wait", "host", "net", "film", "cut", "duo", "launch", "home", "terminate", "leave", "touch", "rotate", "slider", "openurl", "key", "openapp", "hover", "resize", "arrange", "wheel", "wclock", "wuntil", "whome", "wpage", "wadd", "wlist", "wtap", "wremove", "wlook", "wwatch", "wtoday", "wsheet", "wlock", "wwall"].contains(verb) && shareUp()) {
             app.terminate(); app.launch(); _ = app.buttons.firstMatch.waitForExistence(timeout: 15)
             text = shareUp() ? "SHARE SHEET STILL UP" : "(the share sheet was closed by quitting the app) "
             if shareUp() || verb == "unshare" { say("\(verb) [\(name)]: \(text)"); return }
@@ -595,6 +595,7 @@ final class DuetWalkTests: XCTestCase {
         }
         say("    FIRST PAGE not found"); turnPage()
     }
+    private var pressed = Date()
     private func turnPage(_ on: Bool = true) {
         bp(on ? 0.9 : 0.1, 0.7).press(forDuration: 0.05, thenDragTo: bp(on ? 0.1 : 0.9, 0.7)); nap(1.6)
     }
@@ -748,9 +749,18 @@ final class DuetWalkTests: XCTestCase {
             if let bad = edit("Customize") { shot(name + "-stuck"); return "NO PANEL: \(bad) \(wordsHere())" }
             if (s["see"] as? Bool) ?? false { shot(name + "-panel"); say("    PANEL " + wordsHere(60)) }
             var got: [String] = []
-            for want in s["to"] as? [String] ?? [] { got.append("\(want) \(boardTap(want, wait: 4) ? "pressed" : "NOT THERE")") }
+            for want in s["to"] as? [String] ?? [] { got.append("\(want) \(boardTap(want, wait: 4) ? "pressed" : "NOT THERE")"); if got.count == 1 { pressed = Date().addingTimeInterval(-1.4) } }
+            if (s["quick"] as? Bool) ?? false { XCUIDevice.shared.press(.home); nap(0.8); XCUIDevice.shared.press(.home); nap(0.6); return got.joined(separator: ", ") }
             nap(0.8); shot(name + "-panel-after"); goHome(twice: true); nap(2)
             return got.joined(separator: ", ")
+        case "wwatch":   // the page as it stands, again and again, with the seconds since the last press in the Customize panel
+            var saw: [String] = []
+            for k in 0..<Int(num(s, "times", 10)) {
+                let at = Date().timeIntervalSince(pressed); shot(name + String(format: "-%02d", k))
+                let here = ours().map { "\(size($0.frame))" }.sorted().joined()
+                saw.append(String(format: "%.1f s: ", at) + (here.isEmpty ? "none" : here)); nap(num(s, "gap", 1.2))
+            }
+            return saw.joined(separator: " | ")
         case "wtoday":   // the Gallery's own picture of the day
             app = own()
             if app.state != .runningForeground { app.activate() }
@@ -792,6 +802,7 @@ final class DuetWalkTests: XCTestCase {
             }
             var did: [String] = []
             for _ in 0..<4 where press(["Continue", "Not Now", "Get Started", "Dismiss"], photos, 1.5) { did.append("welcome") }
+            if photos.buttons["Back"].firstMatch.exists { photos.buttons["Back"].firstMatch.tap(); nap(1.5); did.append("back") }
             shot(name + "-photos")
             let pics = photos.images.matching(NSPredicate(format: "label BEGINSWITH 'Photo'")), n = pics.count
             guard n > 0 else { return "NO PICTURE in Photos: \(words(photos))" }
@@ -802,6 +813,7 @@ final class DuetWalkTests: XCTestCase {
             guard found else { shot(name + "-share"); return "NO ROW Use as Wallpaper: \(words(photos))" }
             nap(2.5); shot(name + "-poster")
             let poster = XCUIApplication(bundleIdentifier: "com.apple.PosterBoard")
+            for a in [photos, springboard, poster] { if press(["OK"], a, 1.5) { did.append("ok"); nap(2); break } }   // an iPad speaks of widgets first
             for a in [photos, springboard, poster] { if press(["Add", "Set", "Done"], a, 2) { did.append("add"); break } }
             nap(1.5); shot(name + "-pair")
             for a in [photos, springboard, poster] { if press(["Set as Wallpaper Pair", "Set Wallpaper Pair", "Set Both", "Set as Both"], a, 2) { did.append("pair"); break } }

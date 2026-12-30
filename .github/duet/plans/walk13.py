@@ -111,6 +111,18 @@ def lists(n):
 P["lists"]=[{"se":lists(3),"pro":lists(3),"ipad":lists(4)}]
 # the sizes on their Home Screens, upright and on a side, the Duo closed and open; what VoiceOver finds; StandBy
 import layouts
+# how long a widget stands empty after the Home Screen's color is changed: this build, then build 65 as the measure; large icons, two wallpapers
+def sw(n,cols,times=10):
+    a=[]
+    for i,c in enumerate(cols): a+=[LOOK("%s%d-%s"%(n,i,c.lower()),c,quick=True),V("wwatch","%s%d-w"%(n,i),times=times)]
+    return a
+def switch(sizes,old,wall):
+    a=[LAUNCH("a-open"),HOST("net","none","plane"),QUIT]+[ADD(k,"a-add%d"%k,stay=1) for k in sizes]+[LISTW("a-list",pages=2)]
+    a+=sw("n",("Clear","Default","Clear","Dark","Tinted","Default"))
+    a+=[LOOK("big","Default","Large app icons",see=True),LISTW("big-list",pages=2),LOOK("small","Default","Small app icons")]
+    a+=[HOST("media","busy"),V("wwall","busy"),LISTW("busy-list",pages=2),HOST("media","quiet"),V("wwall","quiet"),LISTW("quiet-list",pages=2)] if wall else []
+    return a+[SWAP("old","o-old",True),LAUNCH("o-open",settle=5),QUIT]+[ADD(k,"o-add%d"%k,stay=1) for k in old]+[LISTW("o-list",pages=2)]+sw("o",("Clear","Default","Clear","Default"))
+P["switch"]=[{"ipad":switch([0,1,2,3],[0,1,2],True),"mini":switch([0,1,2],[0,1,2],False),"pro":switch([0,1,2],[0,1,2],True)}]
 ELS=lambda n: dict(S(n,settle=0.5),**{"in":"springboard","dump":True,"all":True})
 def four(sizes,pages=3): return [LAUNCH("a-open"),HOST("net","none","plane"),QUIT]+[ADD(k,"a-add%d"%k,stay=1) for k in sizes]+PICK("eight-hundred-years-on-one-stone","stone")
 def sides(pages=3): return [LISTW("up",pages=pages),HOME,ELS("els"),ROT("left","tl"),WAIT(2),LISTW("side",pages=pages),HOST("pick","it-will-not-be-filled","p2"),LAUNCH("pl"),HOME,WAIT(3),LISTW("side2",pages=pages),TAP(0,"side-tap"),CLOSE("side-close"),ROT("portrait","tp"),WAIT(2),LISTW("up2",pages=pages)]
