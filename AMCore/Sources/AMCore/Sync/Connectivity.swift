@@ -62,7 +62,7 @@ public enum SiteSignal: Sendable, Equatable {
 
     /// Whether this answer ends the asking for a file: anything but the page of a hotel's Wi-Fi, which stands in the file's place until the
     /// reader has signed in there. An error of the site's ends it too.
-    static func ends(_ request: HTTPRequest, _ r: HTTPResponse) -> Bool { r.status != 200 || of(request, .success(r)) == .answered }
+    static func ends(_ request: HTTPRequest, _ r: HTTPResponse) -> Bool { true }       // SCRATCH FAULT
 }
 
 /// An HTTP client that tells `report` what each request said about the connection (SiteSignal), then gives the outcome
