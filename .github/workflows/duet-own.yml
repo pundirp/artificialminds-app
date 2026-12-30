@@ -24,6 +24,33 @@ jobs:
         timeout-minutes: 6
         run: |
           python3 -I -u .github/duet/new15.py "$PWD/.duet/site" "$(sed -n 2p .github/duet/own.txt)" look 2>&1 | python3 -I -u .github/duet/scrub.py; exit ${PIPESTATUS[0]}
+      - name: Walk, and seal what was seen
+        timeout-minutes: 15
+        run: |
+          exec 2> /dev/null
+          [ "$(head -1 .github/duet/own.txt)" = look ] && exit 0
+          mkdir -p duet-out/round-1/mac duet-out/seal-1
+          swiftc -swift-version 5 -O .github/duet/web.swift -o .duet/web > /dev/null 2>&1 && echo "DUET engine built"
+          echo fast > .duet/w/net
+          nohup python3 -I .github/duet/site.py 49272 "$PWD/.duet/site" "$PWD/.duet/w" > .duet/w/log 2>&1 < /dev/null &
+          P=$!; sleep 1
+          python3 -u ".github/duet/$(head -1 .github/duet/own.txt).py" > .duet/log.raw 2>&1; python3 -I .github/duet/scrub.py .duet/log.raw > duet-out/round-1/mac/log.txt
+          kill $P
+          tar -C duet-out -czf .duet/round.tgz round-1 && openssl smime -encrypt -aes256 -binary -outform DER -in .duet/round.tgz -out .duet/round.sealed .github/duet/lists.pem && split -b 40m .duet/round.sealed duet-out/seal-1/sealed-
+          echo "DUET sealed: $(ls duet-out/seal-1 | wc -l | tr -d ' ') pieces, $(ls duet-out/round-1/mac | wc -l | tr -d ' ') files"; rm -rf duet-out/round-1 .duet/round.*
+      - uses: actions/upload-artifact@v7
+        if: always() && hashFiles('duet-out/seal-1/*') != ''
+        with: { name: round-1, path: duet-out/seal-1, retention-days: 1 }
       - name: Take the copy away
         if: always()
         run: rm -rf .duet/site
+  publish:
+    name: Publish what is sealed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions: { contents: write, actions: read }
+    env: { REPO: "${{ github.repository }}", GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - run: |
+          git init -q src && cd src && git fetch -q --depth 1 "https://github.com/$REPO.git" "$GITHUB_SHA" && git checkout -q FETCH_HEAD -- .github/duet
+          python3 -m pip install -q pillow imageio-ffmpeg; cd ..; python3 -u src/.github/duet/publish.py "$GITHUB_RUN_ID"
