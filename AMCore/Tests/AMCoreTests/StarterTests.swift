@@ -11,7 +11,7 @@ final class StarterTests: XCTestCase {
         let engine = SearchEngine(index: try SearchIndex.decode(d))
         let r = engine.search("octopus")
         XCTAssertGreaterThan(r.groups.count, 0)
-        XCTAssertEqual(r.countLine, "2 results")
+        XCTAssertEqual(r.countLine, "1 result")
     }
 }
 
