@@ -1,0 +1,45 @@
+000 launch [a-open] 5510 ms: launched with []
+000 host [plane] 112 ms: host net none: ok
+000 terminate [quit] 1098 ms: quit
+002 wadd [a-add0] 32865 ms: added size 0 in 33 s at 1798593562 = 2026-12-29 20:19:22 in America/New_York; here now: ["160x160 Today\'s picture: Before It Falls"]
+004 wadd [a-add1] 36151 ms: added size 1 in 36 s at 1798593597 = 2026-12-29 20:19:57 in America/New_York; here now: ["356x160 Today\'s picture: Before It Falls", "160x160 Today\'s picture: Before It Falls"]
+006 wadd [a-add2] 38490 ms: added size 2 in 38 s at 1798593636 = 2026-12-29 20:20:36 in America/New_York; here now: ["356x160 Today\'s picture: Before It Falls", "160x160 Today\'s picture: Before It Falls", "356x356 Today\'s picture: Before It Falls"]
+008 wadd [a-add3] 38828 ms: added size 3 in 39 s at 1798593677 = 2026-12-29 20:21:17 in America/New_York; here now: ["748x356 Today\'s picture: Before It Falls"]
+014 wlist [a-list] 12603 ms: 1798593694 = 2026-12-29 20:21:34 in America/New_York WIDGETS p0 356x160 at 537,446 'Today's picture: Before It Falls' | p0 160x160 at 138,642 'Today's picture: Before It Falls' | p0 356x356 at 139,838 'Today's picture: Before It Falls' | p1 748x356 at 142,54 'Today's picture: Before It Falls'
+014 wlook [n0-clear] 18927 ms: Clear pressed
+024 wwatch [n0-w] 27174 ms: 4.1 s: 012 | 6.9 s: 012 | 9.7 s: 012 | 12.5 s: 012 | 15.3 s: 012 | 17.9 s: 012 | 20.8 s: 012 | 23.4 s: 012 | 26.0 s: 012 | 28.6 s: 012
+024 wlook [n1-default] 18751 ms: Default pressed
+034 wwatch [n1-w] 36712 ms: 4.1 s: 012 | 6.6 s: 012 | 9.3 s: 012 | 11.9 s: 012 | 14.4 s: 012 | 17.0 s: 012 | 19.6 s: 012 | 22.2 s: 012 | 24.8 s: 012 | 27.5 s: 012
+034 wlook [n2-clear] 18693 ms: Clear pressed
+044 wwatch [n2-w] 27117 ms: 4.1 s: 012 | 6.7 s: 012 | 9.4 s: 012 | 12.1 s: 012 | 14.7 s: 012 | 17.4 s: 012 | 20.2 s: 012 | 23.0 s: 012 | 25.7 s: 012 | 28.4 s: 012
+044 wlook [n3-dark] 18972 ms: Dark pressed
+054 wwatch [n3-w] 30604 ms: 4.1 s: 012 | 6.9 s: 012 | 10.3 s: 012 | 13.6 s: 012 | 16.7 s: 012 | 19.9 s: 012 | 22.9 s: 012 | 25.9 s: 012 | 28.8 s: 012 | 31.8 s: 012
+054 wlook [n4-tinted] 18717 ms: Tinted pressed
+064 wwatch [n4-w] 28590 ms: 4.1 s: 012 | 6.9 s: 012 | 9.8 s: 012 | 12.7 s: 012 | 15.6 s: 012 | 18.4 s: 012 | 21.2 s: 012 | 24.0 s: 012 | 26.9 s: 012 | 29.8 s: 012
+064 wlook [n5-default] 18642 ms: Default pressed
+074 wwatch [n5-w] 27548 ms: 4.1 s: 012 | 6.8 s: 012 | 9.6 s: 012 | 12.3 s: 012 | 15.1 s: 012 | 17.9 s: 012 | 20.6 s: 012 | 23.4 s: 012 | 26.2 s: 012 | 28.9 s: 012
+    PANEL 
+076 wlook [big] 25921 ms: Default pressed, Large app icons pressed
+079 wlist [big-list] 11011 ms: 1798594025 = 2026-12-29 20:27:05 in America/New_York WIDGETS p1 748x356 at 142,46 'Today's picture: Before It Falls'
+080 wlook [small] 26839 ms: Default pressed, Small app icons NOT THERE
+080 host [media] 324 ms: host media busy: ok
+085 wwall [busy] 83681 ms: wallpaper: ["welcome", "ok", "add", "pair"]
+091 wlist [busy-list] 12414 ms: 1798594150 = 2026-12-29 20:29:10 in America/New_York WIDGETS p0 356x160 at 537,446 'Today's picture: Before It Falls' | p0 160x160 at 138,642 'Today's picture: Before It Falls' | p0 356x356 at 139,838 'Today's picture: Before It Falls' | p1 748x356 at 142,54 'Today's picture: Before It Falls'
+091 host [media] 209 ms: host media quiet: ok
+096 wwall [quiet] 82331 ms: wallpaper: ["back", "add", "pair"]
+102 wlist [quiet-list] 14119 ms: 1798594248 = 2026-12-29 20:30:48 in America/New_York WIDGETS p0 356x160 at 537,446 'Today's picture: Before It Falls' | p0 160x160 at 138,642 'Today's picture: Before It Falls' | p0 356x356 at 139,838 'Today's picture: Before It Falls' | p1 748x356 at 142,54 'Today's picture: Before It Falls'
+102 swap [o-old] 6037 ms: removed: ok, installed old: ok | APP NOT IN FRONT (state 1)
+102 launch [o-open] 4050 ms: launched with []
+102 terminate [quit] 4018 ms: quit
+104 wadd [o-add0] 31490 ms: added size 0 in 31 s at 1798594298 = 2026-12-29 20:31:38 in America/New_York; here now: []
+106 wadd [o-add1] 33929 ms: added size 1 in 34 s at 1798594332 = 2026-12-29 20:32:12 in America/New_York; here now: []
+108 wadd [o-add2] 36911 ms: added size 2 in 37 s at 1798594370 = 2026-12-29 20:32:50 in America/New_York; here now: []
+110 wlist [o-list] 11318 ms: 1798594385 = 2026-12-29 20:33:05 in America/New_York WIDGETS none
+110 wlook [o0-clear] 19351 ms: Clear pressed
+120 wwatch [o0-w] 14920 ms: 4.1 s: none | 5.6 s: none | 7.2 s: none | 8.7 s: none | 10.2 s: none | 11.6 s: none | 13.1 s: none | 14.5 s: none | 16.0 s: none | 17.5 s: none
+120 wlook [o1-default] 18991 ms: Default pressed
+130 wwatch [o1-w] 14444 ms: 4.1 s: none | 5.5 s: none | 6.9 s: none | 8.4 s: none | 9.9 s: none | 11.3 s: none | 12.7 s: none | 14.2 s: none | 15.6 s: none | 17.1 s: none
+130 wlook [o2-clear] 19019 ms: Clear pressed
+140 wwatch [o2-w] 14461 ms: 4.1 s: none | 5.5 s: none | 7.0 s: none | 8.4 s: none | 9.9 s: none | 11.3 s: none | 12.8 s: none | 14.2 s: none | 15.7 s: none | 17.1 s: none
+140 wlook [o3-default] 18949 ms: Default pressed
+150 wwatch [o3-w] 14396 ms: 4.1 s: none | 5.5 s: none | 7.0 s: none | 8.4 s: none | 9.8 s: none | 11.3 s: none | 12.7 s: none | 14.1 s: none | 15.6 s: none | 17.0 s: none
