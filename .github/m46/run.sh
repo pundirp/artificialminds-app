@@ -24,7 +24,6 @@ while read -r kind id; do
       xcodebuild test-without-building -xctestrun "$plan" -destination "id=$id" -derivedDataPath "$root/.gate/d-$short" \
       -collect-test-diagnostics never "${only[@]}" > ".gate/$short.log" 2>&1
     echo "M46 $short ended with $?"
-    echo "M46 $short holds: $(xcrun simctl pbpaste "$id" | cut -c1-200)"
     find "$HOME/Library/Developer/CoreSimulator/Devices/$id/data" -name "Bookmarks*.db" 2> /dev/null | while read -r db; do
       cp "$db" ".gate/$short.db"; for x in wal shm; do [ ! -f "$db-$x" ] || cp "$db-$x" ".gate/$short.db-$x"; done
       sqlite3 ".gate/$short.db" "select title || ' | ' || url from bookmarks where url like '%minds%'" | sed "s/^/M46 $short reading list: /"
