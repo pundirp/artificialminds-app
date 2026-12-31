@@ -1291,7 +1291,10 @@ And the pages of 31 December (site commit 2c2e358): the five experiments, the si
 - A quick tap acts up to 0.15 seconds after the finger, so that the press is seen before the screen changes. The app's own button acts at once: what it does leaves it in sight.
 - The black button changed in `soft-press.json` (`black-ink`, `black-active`) and two times came, `shown` and `shown-most`. The app has no black button, so the copy alone changed.
 - With the keyboard up in The Mirror Search a turn left the field under the app's bar: WebKit moved the page once more after the last resize, 47 points on an iPhone SE.
-  `experimentType` in `SiteWebView.swift` brings the field back into sight once all is still. The page cannot: `visualViewport.pageTop` keeps the old place there (52918774493). On its side an iPhone SE has 23 points between its bar and the keyboard, so the field cannot stand there.
+  `experimentType` in `SiteWebView.swift` brings the field back into sight once all is still. The page does it only now and then: it goes by `visualViewport.pageTop`, which can
+  still have an older place there (52918774493). On its side an iPhone SE has 23 points between its bar and the keyboard, so the field cannot stand there.
+
+After Load more in the Menu no card takes a finger for 0.8 seconds (`MenuCards.swift`). On an iPad the Menu grows from its middle, so one of the first cards comes under the finger.
 
 ## A place that was never told, 31 December 2026
 
