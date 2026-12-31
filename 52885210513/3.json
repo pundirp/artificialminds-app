@@ -1,0 +1,507 @@
+{
+"all": [
+{
+"do": "live",
+"name": "first",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 2
+},
+{
+"do": "live",
+"name": "j-feel",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#contents",
+"has": "Can artificial minds feel",
+"settle": 2,
+"shot": true
+},
+{
+"do": "menu",
+"name": "j-m0",
+"settle": 0,
+"zone": "The five experiments"
+},
+{
+"do": "tap",
+"name": "j-card1",
+"has": "The Mirror Search",
+"type": "link",
+"zone": "The five experiments",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-u1"
+},
+{
+"do": "bar",
+"name": "j-back1",
+"any": [
+"BackButton"
+],
+"settle": 2,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-v1"
+},
+{
+"do": "menu",
+"name": "j-m1",
+"settle": 0,
+"zone": "The five experiments"
+},
+{
+"do": "tap",
+"name": "j-card2",
+"has": "Human or Machine?",
+"type": "link",
+"zone": "The five experiments",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-u2"
+},
+{
+"do": "bar",
+"name": "j-back2",
+"any": [
+"BackButton"
+],
+"settle": 2,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-v2"
+},
+{
+"do": "menu",
+"name": "j-m2",
+"settle": 0,
+"zone": "The five experiments"
+},
+{
+"do": "tap",
+"name": "j-card3",
+"has": "The Grammar Trap",
+"type": "link",
+"zone": "The five experiments",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-u3"
+},
+{
+"do": "bar",
+"name": "j-back3",
+"any": [
+"BackButton"
+],
+"settle": 2,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-v3"
+},
+{
+"do": "menu",
+"name": "j-m3",
+"settle": 0,
+"zone": "The five experiments"
+},
+{
+"do": "tap",
+"name": "j-card4",
+"has": "The Stitched Movie",
+"type": "link",
+"zone": "The five experiments",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-u4"
+},
+{
+"do": "bar",
+"name": "j-back4",
+"any": [
+"BackButton"
+],
+"settle": 2,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-v4"
+},
+{
+"do": "menu",
+"name": "j-m4",
+"settle": 0,
+"zone": "The five experiments"
+},
+{
+"do": "tap",
+"name": "j-card5",
+"has": "Where the Light Begins",
+"type": "link",
+"zone": "The five experiments",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-u5"
+},
+{
+"do": "bar",
+"name": "j-back5",
+"any": [
+"BackButton"
+],
+"settle": 2,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-v5"
+},
+{
+"do": "menu",
+"name": "j-m5",
+"settle": 0,
+"zone": "The five experiments"
+},
+{
+"do": "rotate",
+"name": "j-left",
+"to": "left",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "menu",
+"name": "j-side",
+"settle": 0,
+"zone": "The five experiments"
+},
+{
+"do": "rotate",
+"name": "j-up",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "menu",
+"name": "j-up-m",
+"settle": 0,
+"zone": "The five experiments"
+}
+],
+"ipad": [
+{
+"do": "live",
+"name": "first",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 2
+},
+{
+"do": "live",
+"name": "j-feel",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#contents",
+"has": "Can artificial minds feel",
+"settle": 2,
+"shot": true
+},
+{
+"do": "menu",
+"name": "j-m0",
+"settle": 0,
+"zone": "The five experiments"
+},
+{
+"do": "tap",
+"name": "j-card1",
+"has": "The Mirror Search",
+"type": "link",
+"zone": "The five experiments",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-u1"
+},
+{
+"do": "bar",
+"name": "j-back1",
+"any": [
+"BackButton"
+],
+"settle": 2,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-v1"
+},
+{
+"do": "menu",
+"name": "j-m1",
+"settle": 0,
+"zone": "The five experiments"
+},
+{
+"do": "tap",
+"name": "j-card2",
+"has": "Human or Machine?",
+"type": "link",
+"zone": "The five experiments",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-u2"
+},
+{
+"do": "bar",
+"name": "j-back2",
+"any": [
+"BackButton"
+],
+"settle": 2,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-v2"
+},
+{
+"do": "menu",
+"name": "j-m2",
+"settle": 0,
+"zone": "The five experiments"
+},
+{
+"do": "tap",
+"name": "j-card3",
+"has": "The Grammar Trap",
+"type": "link",
+"zone": "The five experiments",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-u3"
+},
+{
+"do": "bar",
+"name": "j-back3",
+"any": [
+"BackButton"
+],
+"settle": 2,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-v3"
+},
+{
+"do": "menu",
+"name": "j-m3",
+"settle": 0,
+"zone": "The five experiments"
+},
+{
+"do": "tap",
+"name": "j-card4",
+"has": "The Stitched Movie",
+"type": "link",
+"zone": "The five experiments",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-u4"
+},
+{
+"do": "bar",
+"name": "j-back4",
+"any": [
+"BackButton"
+],
+"settle": 2,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-v4"
+},
+{
+"do": "menu",
+"name": "j-m4",
+"settle": 0,
+"zone": "The five experiments"
+},
+{
+"do": "tap",
+"name": "j-card5",
+"has": "Where the Light Begins",
+"type": "link",
+"zone": "The five experiments",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-u5"
+},
+{
+"do": "bar",
+"name": "j-back5",
+"any": [
+"BackButton"
+],
+"settle": 2,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-v5"
+},
+{
+"do": "menu",
+"name": "j-m5",
+"settle": 0,
+"zone": "The five experiments"
+},
+{
+"do": "rotate",
+"name": "j-left",
+"to": "left",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "menu",
+"name": "j-side",
+"settle": 0,
+"zone": "The five experiments"
+},
+{
+"do": "rotate",
+"name": "j-up",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "menu",
+"name": "j-up-m",
+"settle": 0,
+"zone": "The five experiments"
+},
+{
+"do": "live",
+"name": "k5",
+"path": "can-artificial-minds-feel/c08-where-light-begins.html",
+"has": "Where the Light Begins",
+"settle": 2
+},
+{
+"do": "line",
+"name": "b",
+"which": "black",
+"to": 4,
+"settle": 0,
+"after": 0.45
+},
+{
+"do": "line",
+"name": "r",
+"which": "red",
+"to": 7,
+"settle": 0,
+"after": 0.45
+},
+{
+"do": "tap",
+"name": "m",
+"label": "What does this mean?",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "k-src",
+"label": "Sources",
+"type": "button",
+"settle": 1.5,
+"shot": true
+},
+{
+"do": "drag",
+"name": "k-d",
+"x1": 0.5,
+"y1": 0.6,
+"x2": 0.5,
+"y2": 0.4,
+"plain": true,
+"speed": 700,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "tap",
+"name": "k-shut",
+"label": "Sources",
+"type": "button",
+"settle": 1
+},
+{
+"do": "bar",
+"name": "z-menu",
+"any": [
+"MoreMenuButton",
+"PageFormatMenuButton",
+"Page Menu"
+],
+"settle": 1.5,
+"shot": true
+},
+{
+"do": "chrome",
+"name": "z-bars",
+"settle": 0
+},
+{
+"do": "bar",
+"name": "z-zoom",
+"any": [
+"Page Zoom",
+"Zoom"
+],
+"settle": 1.5,
+"shot": true
+},
+{
+"do": "chrome",
+"name": "z-bars2",
+"settle": 0
+}
+]
+}
