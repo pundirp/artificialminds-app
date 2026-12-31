@@ -1,0 +1,32 @@
+{
+"se": [
+{"do": "h-in", "name": "in2"},
+{"do": "h-article", "name": "page", "n": 12, "delays": [0.3, 0.8, 2]},
+{"do": "h-finger", "name": "finger", "n": 4},
+{"do": "h-finger", "name": "fingertab", "way": "tab", "n": 2},
+{"do": "h-finger", "name": "drag", "drag": true, "n": 3},
+{"do": "h-hand", "name": "hand", "n": 3},
+{"do": "h-keep", "name": "rest"}
+],
+"max": [
+{"do": "h-in", "name": "in2"},
+{"do": "h-article", "name": "page", "n": 12, "delays": [0.3, 0.8, 2]},
+{"do": "h-finger", "name": "finger", "n": 4},
+{"do": "h-finger", "name": "fingertab", "way": "tab", "n": 2},
+{"do": "h-finger", "name": "drag", "drag": true, "n": 3},
+{"do": "h-hand", "name": "hand", "n": 3},
+{"do": "h-keep", "name": "rest"}
+],
+"duo": [
+{"do": "h-in", "name": "in2"},
+{"do": "h-article", "name": "page", "n": 12, "delays": [0.3, 0.8, 2]},
+{"do": "h-finger", "name": "finger", "n": 4},
+{"do": "h-finger", "name": "fingertab", "way": "tab", "n": 2},
+{"do": "h-finger", "name": "drag", "drag": true, "n": 3},
+{"do": "h-hand", "name": "hand", "n": 3},
+{"do": "h-keep", "name": "rest"}
+],
+"mini": [
+{"do": "h-keep", "name": "rest"}
+]
+}
