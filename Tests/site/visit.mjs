@@ -101,43 +101,44 @@ const FIND = (menu) => {
   });
   const at = (e) => box(e.querySelector('img')).top - box(e).top, rest = list.map((e) => [at(e), drawn(e)]);
   window.siteTestCards = { list, up: (i) => at(list[i]) < rest[i][0] - 2 && drawn(list[i]) > rest[i][1], still: (i) => Math.abs(at(list[i]) - rest[i][0]) < .6 && drawn(list[i]) === rest[i][1] };
-  return list.map((e) => e.textContent.replace(/\s+/g, ' ').trim().slice(0, 40));
+  // The list nearest around each card: the script knows the cards by their lists, so a list rises or stands still as a whole.
+  const lists = [], near = (e) => e.closest('ol,ul') || e.parentElement; return list.map((e) => { const l = near(e); if (!lists.includes(l)) lists.push(l); return { name: e.textContent.replace(/\s+/g, ' ').trim().slice(0, 40), list: lists.indexOf(l) }; });
 };
 export async function cards(t, least, where, menu = false) {
   // The mouse still lies where the last press was, and a card may have come under it. It has to be down again before its place is taken.
   if (!t.touch) await t.p.mouse.move(3, await t.p.evaluate(() => innerHeight) - 3);
   await t.rest(); for (let last = '', same = 0, k = 0; same < 3 && k < 40; k++) { const now = await t.p.evaluate(() => [...document.querySelectorAll('a[href] img')].map((i) => { const a = i.closest('a'); return Math.round((i.getBoundingClientRect().top - a.getBoundingClientRect().top) * 10) + '.' + [...a.querySelectorAll('*')].filter((x) => x.getClientRects().length).length; }).join()); same = now === last ? same + 1 : 0; last = now; await t.pause(120); }
-  const names = await t.p.evaluate(FIND, menu); t.did('site-cards', 1 + names.length);
+  const found = await t.p.evaluate(FIND, menu), names = found.map((x) => x.name); t.did('site-cards', 1 + names.length);
   if (process.env.SITE_SHOW) console.log(`${names.length} cards ${where}: ${t.page} ${t.engine} ${t.width}`);
   await t.expect(names.length >= least, `${names.length} cards with a picture stand ${where}, and ${least} are meant`, { id: 'site-cards', key: `FEW ${where}` });
   if (t.width < 1000 || !names.length) return;
+  // The first, the middle and the last of each list. On two pages the mouse goes to every card.
+  const three = [...new Set(found.map((x) => x.list))].flatMap((l) => { const of = [...names.keys()].filter((i) => found[i].list === l); return [...new Set([of[0], of[of.length >> 1], of.at(-1)])]; }), all = EACH.includes(t.page) ? [...names.keys()] : three;
   const go = (i) => t.p.evaluate((i) => { const e = siteTestCards.list[i]; e.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height * .7]; }, i), is = (how, i) => t.until(([how, i]) => window.siteTestCards[how](i), [how, i], 2500);
   const away = async () => { await t.p.evaluate(() => document.activeElement?.blur()); await t.p.mouse.move(3, await t.p.evaluate(() => innerHeight) - 3); }, bad = { lift: [], down: [], key: [], move: [] };
   const calm = await t.p.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const quiet = async () => { for (const i of new Set([0, names.length >> 1, names.length - 1])) { await t.p.mouse.move(...await go(i)); await t.pause(450); if (!await t.p.evaluate((i) => window.siteTestCards.still(i), i)) bad.move.push(names[i]); } await away(); };
+  const quiet = async () => { for (const i of three) { await t.p.mouse.move(...await go(i)); await t.pause(450); if (!await t.p.evaluate((i) => window.siteTestCards.still(i), i)) bad.move.push(names[i]); } await away(); };
   if (!calm) {
-    for (const i of names.keys()) { await t.p.mouse.move(...await go(i), { steps: 2 }); if (!await is('up', i)) bad.lift.push(names[i]); if (i && !await is('still', i - 1)) bad.down.push(names[i - 1]); if (bad.lift.length > 4) break; }
-    await away(); if (!bad.lift.length && !await is('still', names.length - 1)) bad.down.push(names.at(-1));
-    // The same for a reader with a keyboard: the first, the middle and the last.
-    if (!bad.lift.length) { await t.key('Tab', 120); for (const i of new Set([0, names.length >> 1, names.length - 1])) { await t.p.evaluate((i) => { document.documentElement.removeAttribute('data-ptr'); window.siteTestCards.list[i].focus(); }, i); if (!await is('up', i)) bad.key.push(names[i]); if (bad.key.length > 4) break; } await away(); await is('still', names.length - 1); }
+    for (const [k, i] of all.entries()) { await t.p.mouse.move(...await go(i), { steps: 2 }); if (!await is('up', i)) bad.lift.push(names[i]); if (k && !await is('still', all[k - 1])) bad.down.push(names[all[k - 1]]); if (bad.lift.length > 4) break; }
+    await away(); if (!bad.lift.length && !await is('still', all.at(-1))) bad.down.push(names[all.at(-1)]);
+    // The same for a reader with a keyboard.
+    if (!bad.lift.length) { await t.key('Tab', 120); for (const i of three) { await t.p.evaluate((i) => { document.documentElement.removeAttribute('data-ptr'); window.siteTestCards.list[i].focus(); }, i); if (!await is('up', i)) bad.key.push(names[i]); if (bad.key.length > 4) break; } await away(); await is('still', three.at(-1)); }
     await t.p.emulateMedia({ reducedMotion: 'reduce' });
   }
   await quiet(); if (!calm) await t.p.emulateMedia({ reducedMotion: 'no-preference' });
   for (const [k, says] of [['lift', 'does not rise under the mouse'], ['down', 'does not go down again when the mouse has left it'], ['key', 'does not rise for the keyboard'], ['move', 'moves for a reader who asked for less motion']]) for (const n of bad[k].slice(0, 5)) await t.fault(`the card "${n}" ${where} ${says}`, { id: 'site-cards', key: `${k} ${where} "${n}"` });
 }
-// How many cards a page has at least, once Load more was pressed. The menu has eleven articles and four experiments, beside the page itself. The
-// experiments show their four on the last screen: site-experiments goes there.
-const FOOT = ['A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html', 'A-Salon-of-Witnesses/who-killed-aldous-finch.html', 'AI-future-canon/ai-future-canon.html', 'artificial-mind-of-your-own/a-talking-machine-of-your-own.html', 'artificial-minds-and-the-law/artificial-minds-and-the-law.html', 'did-ai-write-this/a-likely-story.html',
-  'feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html', 'lora-fine-tuning/same-camera-new-lens.html', 'stillpoint/collection.html', 'why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html'];
-const LEAST = { ...Object.fromEntries(FOOT.map((p) => [p, 11])), 'can-artificial-minds-feel/can-artificial-minds-feel.html': 20, 'folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html': 23 };
+// How many cards a page has at least, once Load more was pressed: eleven articles at its end. Two pages have cards in the text as well. The menu has
+// seventeen, and sixteen where the page itself is one of them. The experiments show their four on the last screen: site-experiments goes there.
+const LEAST = { 'can-artificial-minds-feel/can-artificial-minds-feel.html': 20, 'folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html': 23 }, EACH = [THREE[1], 'can-artificial-minds-feel/can-artificial-minds-feel.html'];
 async function pageCards(t) {
   const more = t.p.locator('button:visible').filter({ hasText: /^\s*Load more/ }).first(); if (await more.count()) { await t.press(more); await t.pause(500); }
-  await cards(t, LEAST[t.page] || 0, 'on the page');
+  await cards(t, LEAST[t.page] || (await t.at('.cr-list').count() ? 11 : 0), 'on the page');
 }
 async function menuCards(t) {
   const more = t.at('#am-mini .am-more'); if (await more.isVisible()) await t.press(more);
   const line = t.at('#am-mini button[aria-expanded="false"]'); if (await line.count() && await line.isVisible()) { await t.press(line); await t.pause(400); }
-  await cards(t, 15, 'in the menu', true);
+  await cards(t, await t.at('#am-mini [aria-current=page]').count() ? 16 : 17, 'in the menu', true);
 }
 
 // The open menu, on every page: each word stays in its card, no card lies on another or runs out of the panel, each picture is there, and the end
