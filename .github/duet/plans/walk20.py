@@ -95,4 +95,17 @@ P["five"].append({"se":PAD("se",sidefour()),"mini":PAD("mini",sidefour())}); P["
 P["place"].append({"se":[],"max":sidefour(),"duo":sidefour(),"mini":[]})
 _p=P["place"]; P["place"]=[_p[0],{k:_p[3][k]+_p[4][k] for k in D4},_p[1],_p[2]]
 _f=P["five"]; P["rest"]=[dict(_f[0],ipad=P["pane"][0]["ipad"]),dict(_f[1],ipad=[]),dict(_f[2],ipad=PAD("ipad",loadvo()+scrolls())),{"se":[],"mini":P["pane"][0]["mini"][2:],"ipad":[]}]
+# ---- point 3 as a person quits: the app leaves the screen first (it writes its state then), and is ended after that ----
+def leaves(i,tries,x="",duo=False):
+    a=[]
+    for j,(k,d) in enumerate(tries,1):
+        n="q%s%s-%d"%(i,x,j)
+        a+=[w.LAUNCH(n+"-open",settle=2.5)]+w.newmenu(w.OPENP(i,n+"-in",shot=False))+[w.FILM("home-"+n)]+[FLICK(n+"-f%d"%m,settle=.35) for m in range(1,k)]+[FLICK(n+"-last")]+([w.WAIT(d)] if d else [])+([w.S(n+"-before",settle=0)] if duo else [])
+        a+=[dict(q.SETAPP,name=n+"-away",settle=1.2) if duo else {"do":"home","name":n+"-home","settle":1.2,"shot":False}]
+        a+=[dict(w.QUIT(n+"-quit"),settle=.6,shot=False),w.CUT,w.LAUNCH(n+"-back",settle=4),w.S(n+"-kept",settle=0),PG("list",n+"-l",settle=0)]
+    return a+[w.ROOT]
+LV=[(6,0),(4,.3),(7,.8),(5,1.5),(3,0),(8,.3),(5,.8)]; LF=[(6,0),(4,.6)]
+P["leave"]=[{"se":[],"max":[],"duo":[],"mini":PAD("mini",A_+leaves("10",LV))},
+ {"se":A_+leaves("10",LV),"max":A_+leaves("10",LV),"duo":A_+leaves("10",LV,duo=True),"mini":PAD("mini",leaves("4",LF)+leaves("8",LF)+leaves("9",LF))},
+ {"se":leaves("4",LF)+leaves("2b",LF),"max":leaves("5",LF)+leaves("8",LF),"duo":leaves("3",LF,duo=True)+leaves("7",LF,duo=True),"mini":PAD("mini",leaves("10",LV[:4],"z"))}]
 if __name__=="__main__": q.write(sys.argv[1],sys.argv[2],"live" in sys.argv)
