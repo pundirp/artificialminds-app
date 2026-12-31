@@ -30,6 +30,12 @@ while read -r kind id; do
     grep -hE "^Test Case .*(passed|failed)|: error: |FINGER" ".gate/$short.log" | sed "s/^/$short /" | cut -c1-420
     grep -B80 ": error: " ".gate/$short.log" | python3 "$tag/Tests/gate/scrub.py" | cut -c1-300 > "$out/steps.txt"
     grep -iE "terminat|exited|exit reason|jetsam|watchdog|killed|died|crash" ".gate/$short.system" | python3 "$tag/Tests/gate/scrub.py" | sed -E 's#/(private/)?(var|Users)/[^ ]*#FOLDER#g' | cut -c1-400 > "$out/system.txt"
+    if grep -q ": error: " ".gate/$short.log"; then
+      tail -60 "$out/steps.txt" | sed "s/^/$short step /"
+      tail -90 "$out/system.txt" | sed "s/^/$short system /"
+    fi
+    echo "$short system lines $(wc -l < "$out/system.txt")"
+    tail -3 "$out/system.txt" | sed "s/^/$short last /"
   ) < /dev/null &
 done < .gate/sims.txt
 for j in $(jobs -p); do [ "$j" = "$sites" ] || wait "$j"; done
