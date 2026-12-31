@@ -11,6 +11,11 @@ def read(path):
     return [raw[i:i+n] for i in range(0,len(raw),n)]
 def measure(device,variant):
     path=Path('proof')/(device+'-'+variant+'.mp4')
+    if variant=='today':path=Path('earlier')/path.name
+    elif device!='ipad':path=Path('phones')/path.name
+    diag=subprocess.run([ff,'-i',str(path),'-vf','showinfo','-f','null','-'],stderr=subprocess.PIPE).stderr.decode(errors='replace')
+    times=[float(l.split('pts_time:')[1].split()[0]) for l in diag.splitlines() if 'pts_time:' in l and 'showinfo' in l]
+    print(device,variant,'stalls',[(round(a,2),round(b,2)) for a,b in zip(times,times[1:]) if b-a>.099 and a>7][-15:],flush=True)
     frames=read(path)
     stats=[]
     for fr in frames:

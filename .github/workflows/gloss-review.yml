@@ -22,7 +22,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 Tests/pipeline/scan_log.py --run 53044989004
-          python3 Tests/pipeline/scan_log.py --run 53044618264
+          python3 Tests/pipeline/scan_log.py --run 53047591959
           python3 Tests/pipeline/scan_log.py --run 53046592285
       - uses: actions/download-artifact@v8
         with:
@@ -30,6 +30,18 @@ jobs:
           run-id: 53046592285
           github-token: ${{ github.token }}
           path: proof
+      - uses: actions/download-artifact@v8
+        with:
+          name: gloss-film
+          run-id: 53044989004
+          github-token: ${{ github.token }}
+          path: earlier
+      - uses: actions/download-artifact@v8
+        with:
+          name: gloss-film
+          run-id: 53047591959
+          github-token: ${{ github.token }}
+          path: phones
       - name: Align and compare fresh simulator captures
         run: |
           python3 -m pip install --quiet imageio-ffmpeg==0.6.0
