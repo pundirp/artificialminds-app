@@ -3,7 +3,7 @@
 # certificate, nothing uploaded to Apple. Pattern of gate/dd24f65 (6362b7a) and of Astra's walkthrough: a quiet fetch, every
 # printed line through a filter, everything inside the job's workspace, simulators named am-ci-<run id>-<key>, only
 # those deleted. run.txt names the commit of the app that is walked; this branch lends it only UITests/Duet and .github/duet.
-# The app asks a copy of the public site repository on 127.0.0.1:49273 and up, one per simulator, never the live site.
+# The app asks a copy of the public site repository on 127.0.0.1:49373 and up, one per simulator, never the live site.
 # "where: mac" is the owner's Mac (a job under 30 minutes, one at a time); "where: hosted" is GitHub's own Mac.
 # The builds are signed for this machine alone ("-", no certificate), so that the app and its widget share their folder as on
 # a phone; pictures and lists go out sealed, and are looked at before any is shown; the entitlement for links from the live site is taken out, so no simulator asks about that site.
@@ -185,7 +185,7 @@ jobs:
             echo "DUET $key has started, $(( $(date +%s) - JOB_T0 )) s into the job"
           done < .duet/sims.txt
           while read -r key id; do
-            W="$PWD/.duet/$key"; PORT=$(( ${PORT:-49272} + 1 )); echo fast > "$W/net"
+            W="$PWD/.duet/$key"; PORT=$(( ${PORT:-49372} + 1 )); echo fast > "$W/net"
             nohup python3 -I .github/duet/site.py "$PORT" "$PWD/.duet/site" "$W" > "$W/mirror.log" 2>&1 < /dev/null &
             echo $! > "$W/mirror.pid"
             sleep 1; kill -0 "$(cat "$W/mirror.pid")" 2> /dev/null || { echo "DUET the site copy did not start"; exit 1; }

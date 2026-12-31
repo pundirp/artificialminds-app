@@ -141,6 +141,116 @@ def widget(sizes,pad=False):
 P["press"]=[{"se":A_+likely(),"max":A_+foot(),"mini":pad_(A_+likely()),"duo":A_+foot()},
  {"se":foot("8")+tryagain(),"max":likely()+tryagain(),"mini":pad_(foot())+tryagain(),"duo":still_()},
  {"se":[w.FRESH]+widget([0,1]),"max":[w.FRESH]+widget([0,1,2]),"mini":pad_([w.FRESH]+widget([0,1,2,3])),"duo":[]}]
+# ---- job 4: the whole app once more ----
+def article(i,first=False):   # opened, read a little, left, opened again (the place kept), to its end, left, opened again
+    n="a"+i; o=lambda m,**k: w.newmenu(w.OPENP(i,m,**k))
+    return o(n+"-top")+[w.DOWN(n+"-d%d"%k,shot=False,settle=1.2) for k in range(4)]+[w.NUDGE(n+"-place",settle=1),w.ROOT]+o(n+"-kept")+[w.END(n+"-end",45,settle=1.8),w.ROOT]+o(n+"-again")+[w.ROOT]
+def tabsplace():   # every tab scrolled, left for the next, and come back to
+    a=[w.ROOT]
+    for t in ("Home","Latest","Gallery","Experiments"): a+=[w.tab(t,"tb-"+t.lower(),settle=1.8),w.DOWN("d",shot=False),w.DOWN("tb-"+t.lower()+"-low",settle=1.2)]
+    for t in ("Home","Latest","Gallery","Experiments"): a+=[w.tab(t,"tb-"+t.lower()+"-back",settle=1.5)]
+    return a+[w.tab("Home","h",shot=False)]
+LONGQ="a very long question about whether an artificial mind can look inside itself and find somebody there who is doing the looking while it reads this sentence to the end and then goes on reading"
+def searches():
+    a=[]
+    for n,q in (("word","thermostat"),("xp","grammar"),("xp2","blinks"),("none","zzyzx"),("long",LONGQ),("odd","  \u201cwho?\u201d  ")):
+        a+=[w.ROOT]+w.H()+[w.B("Search","s",shot=False,settle=1.4),w.FIELD,w.TYPE(q,"s-"+n,settle=1.8),LS("s-"+n+"-l")]
+        if n in("word","xp"): a+=[w.T("s-"+n+"-go",id="search-row",wait=2,settle=3),w.B("Search","s-"+n+"-over",wait=1.5,settle=1.6)]
+        if n=="long": a+=[w.TYPE("\n","s-long-enter",settle=1.5)]
+    return a+[w.ROOT]
+PULL=lambda n,dx,ox=0,**k: dict({"do":"dragel","id":"viewer-line","ox":ox,"dx":dx,"name":n,"settle":2.2},**k)
+SWP=lambda n,l=True: {"do":"drag","x1":.85 if l else .15,"y1":.4,"x2":.15 if l else .85,"y2":.4,"hold":0,"seconds":.2,"name":n,"settle":1.8}
+def gallery(pad=False):   # swipe, the marker to both ends, zoom, a turn, the note, share, back to where one was
+    L=(.3 if pad else .5); K=(-.3 if pad else -.5)
+    a=[w.ROOT,w.tab("Gallery","g",shot=False),w.tab("Gallery","g-top",settle=2),w.T("g-pic",id="gallery-today",wait=3,settle=2.5),w.LIST("g-pic-l"),SWP("g-next"),SWP("g-next2"),SWP("g-prev",False)]
+    a+=[PULL("g-mid",0),PULL("g-right",L),w.LIST("g-right-l"),SWP("g-right-more"),PULL("g-left",K,ox=140 if not pad else 200),PULL("g-left2",K),w.LIST("g-left-l"),SWP("g-left-less",False)]
+    a+=[w.S("g-end0",settle=.5),{"do":"pinch","scale":2.6,"name":"g-zoom","settle":1.5},{"do":"drag","x1":.6,"y1":.4,"x2":.3,"y2":.5,"hold":0,"seconds":.4,"name":"g-zoom-move","settle":1.2},w.ROT("left","g-zoom-side"),w.ROT("portrait","g-zoom-up"),{"do":"pinch","scale":.3,"name":"g-small","settle":1.5},w.ROT("left","g-side"),SWP("g-side-next"),w.ROT("portrait","g-up")]
+    a+=[w.T("g-note",id="viewer-about",wait=1.5,settle=1.5),w.T("g-note-off",id="viewer-about",wait=1.5,settle=1.2),w.B("More","g-more",settle=1.3),w.B("Copy link","g-copied",settle=1.2),w.B("More","g-more2",settle=1.3,shot=False),w.B("Share","g-share",settle=2.5),{"do":"unshare","name":"away"},w.T("g-shut",id="viewer-close",wait=2,settle=2)]
+    return a+[w.ROOT]
+def settings():
+    a=w.SETT("e-set")+[w.LIST("e-set-l")]+[w.SLIDE("e-size%d"%k,stop=k) for k in (3,0)]+[w.ROOT]+w.newmenu(w.OPENP("5","e-small"))+[w.ROOT]+w.SETT("e-set2")+[w.SLIDE("e-size3",stop=3),w.ROOT]+w.newmenu(w.OPENP("5","e-large"))+[w.ROOT]
+    a+=XP(2,"e-xp",shot=True)+[w.ROOT]+w.SETT("e-set3")+[w.SLIDE("e-size1",stop=1),w.T("e-keep",id="keep-gallery",settle=2),w.WAIT(20),w.S("e-kept"),w.LIST("e-kept-l"),w.QUIT("q"),w.LAUNCH("e-off","-uiTestingOffline",settle=4),w.ROOT,w.tab("Gallery","e-off-gal",settle=2),w.DOWN("e-off-gal1"),w.DOWN("e-off-gal2")]
+    a+=[w.tab("Gallery","g",shot=False),w.T("e-off-pic",id="gallery-today",wait=3,settle=2.5),PULL("e-off-far",.3),w.ROOT]+w.SETT("e-set4")+[w.T("e-keep-off",id="keep-gallery",settle=2.5),w.LIST("e-keep-off-l"),w.ROOT,w.LAUNCH("e-end",settle=3)]
+    return a
+ART=[("2a","2b","3"),("4","5","6a"),("6b","7","8"),("9","10","1")]
+def arts(*ids): return sum([article(i) for i in ids],[])
+D4=("se","max","mini","ipad")
+padded=lambda k,s: pad_(s) if k in("mini","ipad") else s
+P["whole1"]=[{k:padded(k,A_+arts(*(ART[0]+ART[2] if k in("se","mini") else ART[1]+ART[3]))) for k in D4},
+ {k:padded(k,(tabsplace()+searches()) if k in("se","ipad") else (tabsplace()+gallery(k=="mini"))) for k in D4},
+ {k:padded(k,gallery(k=="ipad") if k in("se","ipad") else searches()) for k in D4}]
+def shares():
+    a=w.newmenu(w.OPENP("10","h-in",shot=False))+[w.B("Share","h-art",settle=1.6,wait=2),LS("h-art-l"),w.B("Copy link","h-copied",settle=1.2),w.T("sc",id="share-close",wait=2,shot=False,settle=1),w.B("Share","h2",settle=1.4,wait=2,shot=False),w.B("More options","h-more",settle=2.5),{"do":"unshare","name":"away"},w.ROOT]
+    a+=XP(4,"h-xp")+[w.B("Share","h-xp-share",settle=1.6,wait=2),LS("h-xp-l"),w.B("More options","h-xp-more",settle=2.5),{"do":"unshare","name":"away"},w.ROOT]
+    return a
+def spotlight(q,has,n):
+    return [w.LAUNCH(n+"-open",settle=3),w.ROOT,w.WAIT(10),{"do":"home","name":n+"-home","settle":2,"shot":False},w.SB({"do":"drag","x1":.5,"y1":.45,"x2":.5,"y2":.75,"seconds":.3,"hold":0,"name":n+"-pulled","settle":2,"shot":False}),w.SP(w.TYPE(q,n+"-typed",settle=5)),w.SP(w.LIST(n+"-l")),w.SP({"do":"drag","x1":.5,"y1":.5,"x2":.5,"y2":.2,"seconds":.4,"hold":.1,"name":n+"-scrolled","settle":1.5}),w.SP(w.CELL(n+"-ours",has)),{"do":"frames","name":n+"-then","settle":2},w.S(n+"-later",settle=2)]
+def spots(): return spotlight("Same Camera, New Lens","Same Camera","sp1")+[w.ROOT]+spotlight("The Stitched Movie","Stitched Movie","sp2")+[w.ROOT]
+def windows(x=""):
+    a=[w.LAUNCH("n-open",settle=4),dict(w.FULL,shot=False)]
+    for n,(ww,hh) in (("half",(600,1000)),("third",(380,1000)),("small",(380,500))): a+=[w.RSZ("n-"+n+x,ww,hh)]+w.tour9("-"+n+x)
+    for i in (1,2,5): a+=[dict(w.FULL,shot=False)]+XP(i,"n-x%d"%i+x,shot=True)+[w.RSZ("n-x%d-third"%i+x,380,1000),w.RSZ("n-x%d-half"%i+x,600,900),dict(w.FULL,name="n-x%d-full"%i+x),w.ROOT]
+    return a
+def voice(i="8"):
+    return w.newmenu(w.OPENP(i,"vv-in",shot=False))+[SPK("vv-top"),w.DOWN("d",shot=False),w.DOWN("d2",shot=False),SPK("vv-mid"),w.END("vv-end",45,settle=1.5),SPK("vv-foot"),w.ROOT]+w.H()+[w.MENU(),SPK("vv-menu"),w.ROOT]
+def looks18(pts):
+    a=[w.HOST("contrast","enabled")]+w.tour("-contrast")+XP(5,"lk-x5",shot=True)+[w.ROOT,w.HOST("contrast","disabled"),w.HOST("appearance","dark")]+w.tour("-dark","4")+XP(1,"lk-x1",shot=True)+[w.ROOT,w.HOST("appearance","light")]
+    return a
+P["whole2"]=[{"se":settings(),"max":w.firstdark(),"mini":pad_(w.firstdark()),"ipad":pad_(settings())},
+ {"se":shares()+spots(),"max":looks18(None)+voice(),"mini":pad_(w.loose(shares()+spots())),"ipad":pad_(w.loose(windows()))},
+ {"se":voice()+looks18(None),"max":shares()+spots(),"mini":pad_(w.loose(windows("-m"))),"ipad":pad_(w.loose(w.keysk()))}]
+P["whole3"]=[{"pro":[w.QUIT("q")]+w.sw2("-bold",((.848,.183),(.848,.4657)))+w.tour("-bold")+sum([XP(i,"bo-x%d"%i,shot=True) for i in range(1,6)],[]),"mini":pad_(w.loose([w.QUIT("q")]+w.sw2("-bold",((.912,.1147),(.912,.3327)))+w.tour("-bold")+sum([XP(i,"bo-x%d"%i,shot=True) for i in range(1,6)],[])+voice()))}]
+# ---- job 1, the rest ----
+def nolink():   # no connection from the start, lost in the middle, the page ended by the system, the app ended by the system
+    a=[w.LAUNCH("nl-open","-uiTestingOffline",settle=4)]+conv(y.short5("nl"))
+    a+=[w.LAUNCH("lm-open",settle=4)]
+    for i in (2,4): a+=XP(i,"lm%d"%i)+conv(y.MID[i])+[w.HOST("net","none"),w.WAIT(2),w.S("lm%d-lost"%i),MARK("lm%d"%i),SETAPP,w.WAIT(4),FRONT("lm%d-app"%i),MOVED("lm%d"%i)]+conv([y.T("lm%d-on"%i,"Next" if i==2 else "Show me",settle=1.4,shot=True)])+[w.HOST("net","fast")]
+    a+=[w.ROOT]
+    return a
+def ended():
+    a=[]
+    for j in (1,2): a+=[w.LAUNCH("kl-open%d"%j,"-uiTestingKillWebOnce","-uiTestingForce","KILLEXPERIMENT",settle=4)]+XP((1,3)[j-1],"kl%d"%j,shot=True)+conv(y.MID[(1,3)[j-1]])+[w.S("kl%d-mid"%j,settle=.2),w.S("kl%d-after"%j,settle=6),w.LIST("kl%d-l"%j),w.S("kl%d-later"%j,settle=6),w.ROOT]
+    for i in (1,2,4,5): a+=[w.LAUNCH("ke-open%d"%i,settle=4)]+XP(i,"ke%d"%i)+conv(y.MID[i])+[SETAPP,w.WAIT(3),w.QUIT("q"),w.LAUNCH("ke%d-back"%i,settle=4),w.LIST("ke%d-l"%i),w.ROOT,w.tab("Experiments","ke%d-tab"%i)]
+    return a+[w.ROOT]
+CARDW={1:"Try to find the one doing",2:"Guess who wrote each one",3:"Take the word I out",4:"Check whether experience really",5:"Draw the line where feeling ends"}
+def fromessay(i,n):   # the essay at the card of this experiment, and the card
+    return w.newmenu(w.OPENP("2a",n+"-es",shot=False))+[w.RE(n+"-r",has=CARDW[i],type="link",web=True),w.NUDGE("nn",shot=False),w.S(n+"-from",settle=.5),MARK(n),w.T(n+"-in",has=CARDW[i],type="link",web=True,wait=3,settle=3,hit=False)]
+def backs18():   # Back at every step, and the ways out: the X, the edge, Escape; where each leads and whether the essay stands
+    out=[SHUTX,lambda n: SWB(n),ESCX]
+    a=[]
+    BK=lambda n: PG("tap",n,label="Back",settle=1.0,shot=True)
+    for i,b,o in ((1,3,0),(2,1,1),(3,0,2),(4,2,0),(5,0,1)):
+        n="b%d"%i; a+=fromessay(i,n)+[w.LIST(n+"-l")]+conv(y.MID[i])+[BK(n+"-back%d"%k) for k in range(1,b+1)]+[out[o](n+"-out"),MOVED(n)]
+        a+=[w.T(n+"-in2",has=CARDW[i],type="link",web=True,wait=3,settle=3,hit=False)]+conv(y.MID[i])+[SWB(n+"-swipe"),MOVED(n)]
+    a+=fromessay(1,"be")+conv(y.mirror("bm",line=None,each=False,look=False,start=False))+[SWB("be-end-swipe"),MOVED("be"),w.ROOT]
+    for i,o in ((1,1),(2,0),(5,0)): a+=XP(i,"bt%d"%i)+conv(y.MID[i])+[out[o]("bt%d-out"%i)]
+    return a+[w.ROOT]
+UNF=[{"do":"duo","name":"unfold","degrees":180,"settle":3}]
+P["xp2"]=[{"se":A_+conv(y.filmed("f"))+conv(y.keyb()),"max":A_+conv(y.keyb())+conv(y.blinks()),"duo":A_+UNF+conv(y.short5("o")),"mini":pad_(A_+conv(y.keyb())+conv(y.blinks()))},
+ {"se":[w.HOST("textsize","extra-extra-extra-large")]+conv(y.short5("x"))+[w.HOST("textsize","large")],"max":[w.HOST("textsize","accessibility-large")]+conv(y.short5("y"))+[w.HOST("textsize","large")],"duo":nolink(),"mini":[w.ROOT,w.ROT("left","tl",shot=False)]+conv(y.short5("n"))+[w.ROT("portrait","tu",shot=False)]},
+ {"se":nolink(),"max":ended(),"duo":ended(),"mini":ended()}]
+P["xp3"]=[{"se":A_+backs18(),"max":A_+backs18(),"duo":A_+backs18(),"mini":pad_(A_+backs18())},
+ {"se":[w.HOST("textsize","accessibility-extra-extra-extra-large")]+conv(y.short5("z"))+[w.HOST("textsize","large")],"max":conv(y.short5("v",vo=True)),"duo":conv(y.keyb()),"mini":nolink()},
+ {"se":[w.HOST("motion","reduced")]+conv(y.filmed("m"))+[w.HOST("motion","full")]+conv(y.blinks()),"max":conv(y.quiet()),"duo":conv(y.blinks()),"mini":[w.HOST("textsize","accessibility-large")]+conv(y.short5("y"))+[w.HOST("textsize","large")]}]
+P["pad13"]=[{"ipad":pad_(A_+conv(y.short5("i"))+[w.ROT("left","tl",shot=False)]+conv(y.short5("is"))+[w.ROT("portrait","tu",shot=False)]+backs18())}]
+# ---- job 5: what Apple will do ----
+def nine(pad):   # step 9 as the note has it, on the page as it is now: the red line, then whatever could be the marker
+    a=[w.FRESH,w.LAUNCH("r9-first-open",settle=4)]+XP(5,"r9-in",shot=True)+[LS("r9-l")]
+    a+=conv([y.LQ("r9-red-up","red",3,shot=True),y.LQ("r9-red-down","red",8,shot=True),y.LQ("r9-black","black",4,shot=True)])+[LS("r9-l2")]+conv([y.T("r9-mean",y.MEAN,settle=1.4,shot=True)])+[w.DOWN("r9-low"),LS("r9-l3")]
+    return pad_(a) if pad else a
+def apple():
+    import copy
+    R=copy.deepcopy(w.walk11.P["steps"])
+    for r in R:
+        for k in r:
+            n=[x.get("name") for x in r[k]]
+            for x in r[k]:
+                if x.get("name")=="r1-exp-begun": x["label"]="Start"
+            if "l9-open" in n:
+                i=n.index("l9-open"); r[k]=r[k][:i-1]+nine(k=="ipad")
+    return R
+P["apple"]=apple()
+P["apple"][3]["ipad"]=P["apple"][3]["ipad"]
 def write(name,out,live=False):
     R=P[name]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)
