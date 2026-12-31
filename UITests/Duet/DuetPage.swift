@@ -52,7 +52,8 @@ final class DuetPage {
     private var kept: CGRect?
     private func clearNow() -> CGRect { if let k = kept { return k }; let c = clearPart(); kept = c; return c }
     private func chrome() -> [Item] { var out: [Item] = []; if let s = try? safari.snapshot() { gather(s, &out, skipWeb: true) }; return out }
-    private var window: CGRect { duoOpen ? webview().frame : safari.frame }
+    private static var lastWindow = CGRect.zero, asLast = false
+    private var window: CGRect { if Self.asLast && Self.lastWindow.width > 100 { return Self.lastWindow }; let w = duoOpen ? webview().frame : safari.frame; if w.width > 100 { Self.lastWindow = w }; return w }
     /// The part of the window that no bar of Safari lies on, and no keyboard.
     private var barTop: CGFloat = 0, barFoot: CGFloat = 0, barsAt = Date.distantPast
     private func clearPart(_ fresh: Bool = true) -> CGRect {
@@ -240,6 +241,7 @@ final class DuetPage {
             let b = on.filter { $0.kind == .button && !$0.label.contains("done, change") }.map { $0.label.prefix(24) + ($0.chosen ? "*" : "") }
             return "NUMBER \(n.joined(separator: " ")) TICKS \(ticks) WORDS \(big.joined(separator: " ")) BUTTONS \(b.joined(separator: ", ").prefix(260))"
         case "drag":
+            Self.asLast = yes(s, "aslast"); defer { Self.asLast = false }
             let a = part(num(s, "x1", 0.5), num(s, "y1", 0.7)), b = part(num(s, "x2", 0.5), num(s, "y2", 0.3))
             if duoOpen || yes(s, "plain") { point(a).press(forDuration: num(s, "rest", 0.03), thenDragTo: point(b), withVelocity: XCUIGestureVelocity(rawValue: num(s, "speed", 900)), thenHoldForDuration: num(s, "hold", 0)); return "dragged" }
             let r = fingers([path(a, b, start: 0, rest: num(s, "rest", 0), secs: num(s, "secs", 0.3), hold: num(s, "hold", 0))]); nap(num(s, "secs", 0.3) + num(s, "hold", 0) + num(s, "rest", 0) + 0.2)

@@ -117,4 +117,14 @@ def panes2(n,text):
     return a+conv([y.V("type",n+"-more",text=" x",settle=1,shot=True)])+[BOX(n+"-more-box")]
 P["pane2"]=[{k:PAD(k,A_+panes2("p","")+panes2("q",ONE)+panes2("r",FOUR)+[dict(w.FULL,shot=False)]) for k in("mini","ipad")},{"mini":PAD("mini",loadvo()),"ipad":PAD("ipad",loadvo()),"se":loadvo()}]
 P["pane2"][0]["se"]=[]
+# ---- point 3 from the App Switcher: a slow finger up from the lower edge, then the card is thrown up ----
+def switch(i,tries,x=""):
+    a=[]
+    for j,(k,d) in enumerate(tries,1):
+        n="s%s%s-%d"%(i,x,j)
+        a+=[w.LAUNCH(n+"-open",settle=2.5)]+w.newmenu(w.OPENP(i,n+"-in",shot=False))+[w.FILM("home-"+n)]+[FLICK(n+"-f%d"%m,settle=.35) for m in range(1,k)]+[FLICK(n+"-last")]+([w.WAIT(d)] if d else [])
+        a+=[PG("drag",n+"-away",x1=.5,x2=.5,y1=.997,y2=.6,secs=.45,rest=0,hold=.8,settle=.4),w.S(n+"-cards",settle=0),PG("drag",n+"-throw",aslast=True,x1=.5,x2=.5,y1=.5,y2=.03,secs=.15,rest=0,hold=0,settle=1.5),w.S(n+"-gone",settle=.3),w.CUT,w.LAUNCH(n+"-back",settle=4),w.S(n+"-kept",settle=0),PG("list",n+"-l",settle=0)]
+    return a+[w.ROOT]
+SW=[(4,0),(5,.3),(3,0),(4,.8)]
+P["switch"]=[{"max":A_+switch("10",SW)+switch("4",SW[:2]),"mini":PAD("mini",A_+switch("10",SW)+switch("4",SW[:2]))}]
 if __name__=="__main__": q.write(sys.argv[1],sys.argv[2],"live" in sys.argv)
