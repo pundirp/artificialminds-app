@@ -629,7 +629,7 @@ struct HomeBands: View {
                                 if open == card.id {
                                     OpenBand(card: card, drag: drag, room: height).transition(openTransition)
                                 } else {
-                                    closedBand(card, index: i, proxy: proxy).transition(closedTransition)
+                                    closedBand(card, index: i).transition(closedTransition)
                                 }
                             }
                             // A card that opens moves with its place in the list, as the bands do. Without this it stood at
@@ -656,17 +656,11 @@ struct HomeBands: View {
                 if let top = model.homeTopCard { DispatchQueue.main.async { proxy.scrollTo(top, anchor: .top) } }
             }
             .onChange(of: model.backToTop) { _, r in
-                if r.tab == .home && r.collapse {
-                    // The logo: every card closed, then the top. The scroll waits a turn, as in `toggle`.
-                    withAnimation(reduceMotion ? nil : Theme.change(HomeMotion.open)) { open = nil }
-                    DispatchQueue.main.async {
-                        withAnimation(reduceMotion ? nil : Theme.change(HomeMotion.open)) { proxy.scrollTo(BackToTop.anchor, anchor: .top) }
-                    }
-                    model.homeTopCard = nil
-                    return
-                }
-                // A tap on Home when Home is shown: back to the introduction (review S-29).
-                if r.tab == .home { withAnimation(reduceMotion ? nil : .default) { proxy.scrollTo(BackToTop.anchor, anchor: .top) }; model.homeTopCard = nil }
+                guard r.tab == .home else { return }
+                // The logo: every card closed, and the top. A tap on Home when Home is shown: back to the introduction (review S-29).
+                if r.collapse { withAnimation(reduceMotion ? nil : Theme.change(HomeMotion.open)) { open = nil } }
+                model.homeTopCard = nil
+                list.go(to: .top, reduceMotion ? .atOnce : r.collapse ? .withACard : .usual) { model.homeTopCard = nil }
             }
         }
         .onAppear {
@@ -687,51 +681,39 @@ struct HomeBands: View {
         reduceMotion ? .identity : .asymmetric(insertion: AnyTransition.opacity.animation(.easeOut(duration: HomeMotion.sliceFade)), removal: .identity)
     }
 
-    private func closedBand(_ card: HomeCard, index i: Int, proxy: ScrollViewProxy) -> some View {
+    private func closedBand(_ card: HomeCard, index i: Int) -> some View {
         let slice: CGFloat = sliceWidth(card, rowWidth: width - 24, band: bandHeight,
                                         pr: model.homeArt.pr, pr1: model.homeArt.pr1, minWords: 140)
         // The website's closed title: clamp(.77rem, 4.1vw, .94rem) at its phone size of 17 px (index.html `.c-title`).
         let title: CGFloat = max(13.09, min(width * 0.041, 15.98))
         return BandRow(card: card, height: bandHeight, sliceWidth: slice, titleSize: title,
                        unrolled: unrolled || reduceMotion, unrollDelay: HomeMotion.unrollDelay(index: i), rowWidth: width - 24)
-            .onTapGesture { toggle(card, proxy) }
+            .onTapGesture { toggle(card) }
     }
 
     /// A tap on a closed band opens it (700 ms on the website's curve; a close starts 120 ms late). Reduce Motion:
     /// at once, with no travel.
-    func toggle(_ card: HomeCard, _ proxy: ScrollViewProxy) {
-        let closing = open == card.id
+    func toggle(_ card: HomeCard) {
+        let closing = open == card.id, id = card.id, noted = id == cards.first?.id ? nil : id
         if reduceMotion {
-            open = closing ? nil : card.id
+            open = closing ? nil : id
             model.openHomeCard = open
-            // Once the page has its new length, as below.
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { proxy.scrollTo(card.id, anchor: .top) }
+            // Once the page has its new length.
+            list.go(to: .row(id), .atOnce, after: 0.05)
             // The page has just changed its length, so NoteHomeTop does not take the jump for a move.
-            model.homeTopCard = card.id == cards.first?.id ? nil : card.id
+            model.homeTopCard = noted
             return
         }
         let change = Theme.change(HomeMotion.open)
-        model.openHomeCard = closing ? nil : card.id
+        model.openHomeCard = closing ? nil : id
         if closing {
             withAnimation(change.delay(HomeMotion.closeDelay)) { open = nil }
         } else {
-            let id = card.id, touches = drag.touches
-            // The whole card in view once it has opened. A scroll can go no further than the page is long at that moment,
-            // so a card low in the list, tapped before the page had grown, stayed where it was, its title and Read under
-            // the screen. When the card has its full height the scroll is asked for again; it moves nothing where the first
-            // one reached the card, and it leaves a list alone that a finger has touched since.
-            withAnimation(change, completionCriteria: .logicallyComplete) { open = card.id } completion: {
-                guard open == id, drag.touches == touches else { return }
-                withAnimation(Theme.change(HomeMotion.sliceFade)) { proxy.scrollTo(id, anchor: .top) }
-            }
-            // As on the website: the scroll goes with the opening. It starts a moment later, once the new layout (one card
-            // closing, another opening) is laid out, not in the same transaction: computed together, the scroll's target
-            // and the two transitions fought, and once a band stood half drawn for 14 seconds (blind A01, run 4's video,
-            // frames 329 to 357).
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
-                guard open == id, drag.touches == touches else { return }
-                withAnimation(change) { proxy.scrollTo(id, anchor: .top) }
-            }
+            withAnimation(change) { open = id }
+            // As on the website: the scroll goes with the opening. It starts a moment later, once the new layout (one card closing, another
+            // opening) is laid out. A list is no longer than it is at that moment, and a card low in it has its place at the top of the screen
+            // only once it has all of its height: the way goes on until then.
+            list.go(to: .row(id), .withACard, after: 0.05) { if open == id { model.homeTopCard = noted } }
         }
     }
 }
@@ -796,7 +778,7 @@ struct HomeSplit: View {
                 // The logo: no card chosen, the introduction beside the list, both at their tops.
                 guard r.tab == .home, r.collapse else { return }
                 withAnimation(reduceMotion ? nil : Theme.change()) { open = nil; closed += 1 }
-                DispatchQueue.main.async { withAnimation(reduceMotion ? nil : Theme.change()) { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }
+                list.go(to: .top, reduceMotion ? .atOnce : .withACard) { model.homeTopCard = nil }
                 model.homeTopCard = nil
             }
             }

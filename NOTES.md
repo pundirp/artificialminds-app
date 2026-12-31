@@ -1303,6 +1303,16 @@ And the package of the same day (site commit 4792923), another full refresh:
 
 After Load more in the Menu no card takes a finger for 0.8 seconds (`MenuCards.swift`). On an iPad the Menu grows from its middle, so one of the first cards comes under the finger.
 
+## Home goes to its top by the clock, 31 December 2026
+
+A tap on the logo closes Home's open card and brings the list to its top. Two times in 100 the card closed and the list stayed at its end. SwiftUI drops a request to scroll now and then
+while a card opens or closes and the list changes its length: `ScrollViewReader`, `ScrollPosition` tied to the top edge (7 of 282) and both in one movement (4 of 138) alike, and once with no
+movement in the list at all. Asked for again after the close it held, with a second movement that a reader sees.
+- `ListHandle.go` moves the list itself: at each picture of the screen the place follows from the time, with the curve and the 0.7 seconds of the card, and from where the goal is then.
+  A card that opens goes to its place in the same way. With SwiftUI's way for the one and the clock for the other, the two pulled the list to and fro (2 of 232).
+- A tap on the Home tab while a card was opening was undone in 75 of 141 tries: the card asked for its place again once it had opened. A newer way ends an older one now.
+- Latest, the Gallery and the experiments still go SwiftUI's way to their tops. No list changes its length there, and 98 quick taps on three devices showed no fault.
+
 ## The header of the system's share sheet, 31 December 2026
 
 A picture is shared as an essay is: its name, and under it "artificial-minds.org", which the system writes by itself. The maker's name was in the header until today. Nobody saw it on

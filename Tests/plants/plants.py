@@ -110,6 +110,9 @@ plant('sheet-with-a-title-of-its-own', 'sheets-shared-parts', 'Contents draws it
 
 # ---------------------------------------------------------------- the gate, on the Mac
 
+plant('card-fetches-the-list-back', 'HomeTests/testHomeReachesItsTopWhileACardOpens', 'A card that has opened asks for its place again, and undoes a tap on the Home tab: the fault until 31 December, half a second later than it was',
+      ('App/Home/HomeView.swift', '            withAnimation(change) { open = id }\n', '            withAnimation(change) { open = id }\n            if TestSwitch.plant == "card-fetches-the-list-back" { DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { if open == id { list.go(to: .row(id), .withACard) } } }\n'),
+      says='Home stands at its top after a tap', on=('se',))
 plant('home-words-dead', 'HomeTests/testACardOpensAndItsWordsOpenTheEssay', "A tap on the open card's words does nothing",
       ('App/Home/HomeView.swift', 'Button { drag.tap { open() } } label: { Color.clear', 'Button { drag.tap { if TestSwitch.plant != "home-words-dead" { open() } } } label: { Color.clear'),
       says='it did not come')
@@ -154,7 +157,7 @@ plant('grey-foot-after-a-turn', 'SearchTests/testSearchAndTheMenuFillTheirSheets
       ('App/Support/KeyboardRoom.swift', '.ignoresSafeArea(Keyboard.shared.shown ? [] : .keyboard,', '.ignoresSafeArea(TestSwitch.plant == "grey-foot-after-a-turn" || Keyboard.shared.shown ? [] : .keyboard,'),
       says='is grey from')
 plant('low-card-stays-low', 'HomeTests/testALowCardOpensWholeAndInSight', 'A card that stands low on Home opens out of sight',
-      ('App/Home/HomeView.swift', '                guard open == id, drag.touches == touches else { return }\n                withAnimation(Theme.change(HomeMotion.sliceFade))', '                guard open == id, drag.touches == touches, TestSwitch.plant != "low-card-stays-low" else { return }\n                withAnimation(Theme.change(HomeMotion.sliceFade))'),
+      ('App/Home/HomeView.swift', 'list.go(to: .row(id), .withACard, after: 0.05)', 'list.go(to: TestSwitch.plant == "low-card-stays-low" ? .top : .row(id), .withACard, after: 0.05)'),
       says='the card is in sight|Read stands over the tab bar|the title is in sight')
 plant('rest-sets-a-size', 'SettingsTests/testAFingerThatScrollsSettingsSetsNothing', 'A finger that rests on a row of Settings and then scrolls sets or opens it', says='opened a page|chose none|scrolled over the switch', switches=('-uiTestingOld', 'DRAG'))
 plant('text-size-stays', 'SettingsTests/testALargerTextSizeMakesTheLinesOfTheOpenArticleGrow', 'The open page keeps its text size',
