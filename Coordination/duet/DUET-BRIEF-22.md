@@ -1,5 +1,7 @@
 GO for all jobs. The website's new version is live since 31 December, 17:59 New York, as 5be1b1f.
 
+**Three Duet tasks may have this brief at once. Split it:** the task that began it does jobs 1, 2, 3 and 5. The task named "Answer Job 4's new question" does all of job 4 and writes into WALK-22-WEBSITE.md. A task that was asked only to pull this brief again does nothing and says so. Pull duet/reports before every push, and never force a push.
+
 # Duet, brief 22: four looks that Claude hands over to you
 
 Claude's credits run low, so you take over the slow looks. Finish brief 20 and brief 21 first, or leave them half done and say so: job 1 here is the most urgent of all. Write into Coordination/duet-reports/WALK-22.md on your branch duet/reports, one part for each job, and push after each job. Find what is wrong, and where a cause is easy to see, say it. Repair nothing: Astra mends what you find.
