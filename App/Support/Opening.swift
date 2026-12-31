@@ -146,6 +146,15 @@ struct OpeningOverlay: View {
 
 private struct OpeningPicture: View {
     /// The height of the bar's name (BarLogo), for the time before the bar is there.
+    private func arrivalView(_ opening: Opening, name: LogoOpening.Place) -> GlossArrival {
+        let d = LogoOpening.drops(at: 0)[0]
+        let k: Double = name.width / 2203.0
+        let x: Double = name.x + (d.x - 1101.5) * k
+        let y: Double = name.y + (d.y - 138.0) * k
+        let target = LogoArrival.Dot(x: x, y: y, reach: d.rx * k)
+        return GlossArrival(ms: opening.arrival, pictures: opening.pictures, drop: target)
+    }
+
     @ScaledMetric(relativeTo: .headline) private var bar: CGFloat = 16
 
     var body: some View {
@@ -192,9 +201,7 @@ private struct OpeningPicture: View {
                 .frame(width: name.width, height: name.width * 276 / 2203)
                 .position(x: name.x, y: name.y).opacity(clear)
                 if opening.arrival < Opening.lead {
-                    let drop = LogoOpening.drops(at: 0)[0], k = Double(name.width) / 2203
-                    GlossArrival(ms: opening.arrival, pictures: opening.pictures,
-                                 drop: .init(x: name.x + (drop.x - 1101.5) * k, y: name.y + (drop.y - 138) * k, reach: drop.rx * k))
+                    arrivalView(opening, name: name)
                         .frame(width: window.width, height: window.height)
                 }
             }

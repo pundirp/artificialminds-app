@@ -48,7 +48,11 @@ public enum LogoArrival {
     }
 
     /// The ink in the three holes, which draws together into the drop: middle and reach, in points.
-    public struct Dot: Equatable, Sendable { public var x, y, reach: Double }
+    public struct Dot: Equatable, Sendable { public var x, y, reach: Double
+        public init(x: Double, y: Double, reach: Double) {
+            self.x = x; self.y = y; self.reach = reach
+        }
+    }
     public static func dots(at ms: Double, in t: Television, drop: Dot) -> [Dot] {
         let join = LogoOpening.portion(ms, 1000, milliseconds)
         return holes.map { h in Dot(x: mix(t.x + h.x * t.unit, drop.x, join), y: mix(t.y + h.y * t.unit, drop.y, join), reach: mix(hole * t.unit, drop.reach, join)) }

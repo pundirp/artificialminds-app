@@ -87,15 +87,23 @@ jobs:
             done < .gate/sims.txt
             bash .github/m55/run.sh
           } | python3 -u Tests/gate/scrub.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: gloss-film
+          path: proof-${{ github.run_id }}-${{ github.run_attempt }}/m55-out
+          if-no-files-found: warn
+          retention-days: 14
       - name: Check the three opening behaviours on SE
         working-directory: proof-${{ github.run_id }}-${{ github.run_attempt }}
-        timeout-minutes: 9
+        timeout-minutes: 12
         run: |
           exec 2>/dev/null
           id="$(awk '$1=="se" {print $2}' .gate/sims.txt)"
           [ -n "$id" ] || exit 1
           xcrun simctl uninstall "$id" org.artificial-minds.app || true
-          plan="$(ls DD/Build/Products/*.xctestrun|head -1)"
+          xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -configuration Debug -destination "id=$id" -derivedDataPath "$PWD/DebugProducts" -enableCodeCoverage NO COMPILER_INDEX_STORE_ENABLE=NO ENABLE_TESTABILITY=YES ENABLE_ONLY_ACTIVE_RESOURCES=NO CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= > .gate/debug.log 2>&1 || { grep 'error:' .gate/debug.log | head -14 | python3 -u Tests/gate/scrub.py; exit 1; }
+          plan="$(ls DebugProducts/Build/Products/*.xctestrun|head -1)"
           rc=0
           xcodebuild test-without-building -xctestrun "$plan" -destination "id=$id" -derivedDataPath "$PWD/.gate/check" -collect-test-diagnostics never -only-testing:ArtificialMindsUITests/OpeningTests/testItBeginsWithTheTelevisionOfTheIcon -only-testing:ArtificialMindsUITests/OpeningTests/testWhateverTheReaderDoesEndsItAtOnce -only-testing:ArtificialMindsUITests/OpeningTests/testItPlaysOnceOnAColdLaunchToHomeAndNotOtherwise > .gate/test.log 2>&1 || rc=$?
           grep -E "^Test Case .* (passed|failed)|: error:|Executed [0-9]+ tests" .gate/test.log | python3 -u Tests/gate/scrub.py | tail -24
@@ -113,13 +121,6 @@ jobs:
               xcrun simctl delete "$id" > /dev/null && echo "M55 deleted the simulator $short" || echo "::error::$short not deleted"
             done < .gate/sims.txt
           } | python3 -u Tests/gate/scrub.py
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: gloss-film
-          path: proof-${{ github.run_id }}-${{ github.run_attempt }}/m55-out
-          if-no-files-found: warn
-          retention-days: 14
       - name: Remove only this run's build products
         if: always()
         run: rm -rf "proof-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"

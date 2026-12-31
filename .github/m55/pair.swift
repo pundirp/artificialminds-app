@@ -31,14 +31,14 @@ for (j,v) in ["today","tv"].enumerated() {
     if min(a,b,c)>235 {w+=1}
     if a>110 && b<65 && c<65 {r+=1;total+=a}
   }
-  if first==nil && (j==0 ? w>1800 : r>750) {first=t}
+  if first==nil && (w>1800 || r>750) {first=t}
   if let s=first,t-s<1.0 {if w>2750 {white+=1};peak=max(peak,w);red=max(red,r)}
   rows+="\(t),\(w*100/3072),\(r*100/3072),\(total/max(1,r))\n"
   if let s=first,t-s>5.5 {break}
  }
  try rows.write(to:dir.appendingPathComponent(tag+"-"+v+".csv"),atomically:true,encoding:.utf8)
  guard let first=first else{print("PAIR missing transition "+tag+v);exit(1)}
- let start=max(0,first-0.85)
+ let start=max(0,first-0.80)
  span=min(span,duration-start-0.08)
  print("PAIR",tag,v,"first",first,"white samples",white,"peak white %",peak*100/3072,"peak red %",red*100/3072)
  let track=movie.addMutableTrack(withMediaType:.video,preferredTrackID:kCMPersistentTrackID_Invalid)!
