@@ -20,7 +20,7 @@ while read -r short id; do
         xcodebuild test-without-building -xctestrun "$plan" -destination "id=$id" -derivedDataPath "$root/.gate/d-$1" \
         -collect-test-diagnostics never "${only[@]}" > ".gate/$1.log" 2>&1
       echo "M39 $1 ended with $?"
-      grep -hE "^Test Case .*(passed|failed)|: error: |^M39 |the cards stand" ".gate/$1.log" | cut -c1-600
+      grep -hE "^Test Case .*(passed|failed)|: error: |^M39 |the cards stand|at the list's end" ".gate/$1.log" | cut -c1-600
     }
     if [ "$short" = mini ]; then export TEST_RUNNER_AM_STATE=turned; play mini-turned 0 0; else play "$short" 0 0; fi
     for mode in none; do [ "$mode" = open ] && [ "$short" != duo ] && continue; [ "$mode" = side ] && [ "$short" != mini ] && continue; case "$mode" in up) play "$short" 0 0;; side) play "$short-side" 1 0;; open) play "$short-open" 0 1;; esac; done
