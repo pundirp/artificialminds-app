@@ -7,6 +7,8 @@
 //   A place of an earlier build, which names no part of the page, in the Law and in A Likely Story, on a phone and a small
 //     iPad, when the update has reworded the very words the reader was at: less than two screens away, and less than one
 //     for the places in OLD, whose words stand elsewhere on the page too.
+//   A page that is busy for longer than a reader's scroll counts as theirs, and then stands still (STILL): the place comes all the
+//     same. A scroll is told once, and a place the app put back does not come back as the reader's own at their first touch.
 //   node Tests/pages/kept-places.mjs [page id ...]       exits 1 when it finds a fault
 // The experiments keep no place in the app. They are read here all the same, with the reader's script put on them.
 import fs from 'node:fs';
@@ -45,6 +47,9 @@ const OLD = {
   'artificial-minds-and-the-law': [['h3', 'Tennessee']],
   'a-likely-story': [['p', 'One summer blizzard'], ['#contents *', 'In summary']],
 };
+
+// The page whose drawings kept WebKit busy for up to 1.7 s, and the time the reader's script gives a touch, with a little more.
+const STILL = 'same-camera-new-lens', BUSY = 2700;
 
 // The folds of the page as its file has them: the harness opens them all.
 const FOLD = `document.querySelectorAll('details').forEach(function (d) { d.open = d.hasAttribute('data-was-open'); });`;
@@ -133,6 +138,28 @@ async function leaveParts(o) {
   return places;
 }
 
+// What the reader's script says of places when the page is busy after a scroll, after a scroll like any other, and at a touch
+// on a page that moved a little after the app had put it back. The answers that are wrong.
+async function still(o, p) {
+  const told = (what, wait) => o.page.evaluate(async ([what, wait, busy, m]) => {
+    const rest = (ms) => new Promise((f) => setTimeout(f, ms)), touch = () => dispatchEvent(new Event('touchstart'));
+    await rest(3000);                                                 // nothing of the step before is on its way
+    if (what === 'put back') { window.__amReceive(m); await rest(3000); scrollBy({ top: 40, behavior: 'instant' }); await rest(3000); }
+    window.__am.length = 0;
+    touch();
+    if (what !== 'put back') scrollTo({ top: scrollY > 3000 ? 1500 : 6000, behavior: 'instant' });
+    if (what === 'busy') for (const end = performance.now() + busy; performance.now() < end;);
+    await rest(wait);
+    return window.__am.filter((x) => x.type === 'place').length;
+  }, [what, wait, BUSY, { v: 1, type: 'goto', restore: true, steps: steps(p, true), canonFilter: p.canonFilter }]);
+  const wrong = [];
+  for (let k = 0; k < 2; k++) if (!await told('busy', 1500)) wrong.push('the place is lost when the page is busy after a scroll and then stands still');
+  const once = await told('scroll', 1500), back = await told('put back', 1500);
+  if (once !== 1) wrong.push(`one scroll is told ${once} times`);
+  if (back) wrong.push('a touch sends the place that the app had put back, as if the reader had scrolled there');
+  return wrong;
+}
+
 export const comeBack = (o, p, same) => o.page.evaluate(({ m, p, MAIN }) => {
   window.__amReceive(m);
   const y = scrollY;
@@ -168,6 +195,7 @@ export async function run({ root, only, browser: given }) {
         if (Math.abs(other.y - same.y) > window_.height) wrong(p, `under another hash the page comes back at ${Math.round(other.y)}`);
       }
     }
+    if (target.id === STILL) for (const what of await still(back, places[3])) faults.push(`FAIL kept-places ${target.id}: ${what}`);
     await back.close();
     for (const size of OLD[target.id] ? SIZES : []) {
       const o = await openPage(browser, s, target, size);

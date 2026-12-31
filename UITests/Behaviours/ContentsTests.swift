@@ -228,6 +228,7 @@ final class ContentsTests: FingerCase {
     }
 
     /// The iPad's column can be closed: the chapter stays at the top, and the text stands in the middle of the room with the column and without.
+    /// A card of an experiment on the essay's own page opens it, and Close comes back to the card.
     func testClosingTheColumnKeepsTheChapter() throws {
         try XCTSkipUnless(isPad, "a phone has no column of contents")
         for side in [UIDeviceOrientation.portrait, .landscapeLeft] {
@@ -247,6 +248,18 @@ final class ContentsTests: FingerCase {
             until("the page has the whole window") { alone = pageSays(); return (alone["wide"] as? Int ?? 0) > (beside["wide"] as? Int ?? .max) }
             XCTAssertLessThanOrEqual(alone["off"] as? Int ?? 99, 2, "the text stands in the middle without the column")
         }
+    }
+
+    /// On the page itself, on an iPad: the essay of the experiments has their cards under its own Contents.
+    func testACardOnTheEssaysPageOpensItsExperiment() throws {
+        try XCTSkipUnless(isPad, "a phone opens the lowest link, in experiment-and-its-essay")
+        launch(page: Essay.searchMe.path + "#ch1")
+        guard let card = highestLink("Where the Light Begins") else { return XCTFail("the essay has no card of its experiment") }
+        bring(card, "the essay's card of its experiment")
+        tap(card, "the essay's card of its experiment")
+        appears(app.webViews.sliders.firstMatch, "the experiment, by its card on the page", within: Self.patience)
+        tap(inFront(buttons("Close")), "Close in the experiment")
+        until("the card is in reach after Close") { isInReach(card) }
     }
 
     /// Duet's third walk, N4: a row of an article's own list of contents stayed underlined after a finger had scrolled over

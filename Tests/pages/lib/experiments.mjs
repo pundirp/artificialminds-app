@@ -4,15 +4,15 @@ const wait = (page, ms) => page.waitForTimeout(ms);
 const press = async (page, q, n = 1, ms = 560) => {
   for (let i = 0; i < n; i++) {
     if (!await page.evaluate((q) => { const e = [...document.querySelectorAll(q)].find((x) => x.checkVisibility()); if (e) e.click(); return !!e; }, q)) throw new Error('there is nothing to press at ' + q);
-    await wait(page, ms);      // the pages take a second press that comes sooner for a double one
+    await wait(page, ms);      // the pages take a second press that comes sooner for a double one. The Mirror Search needs half a second, and more on a busy machine
   }
 };
 const key = async (page, q, name, n) => { await page.locator(q).focus(); for (let i = 0; i < n; i++) await page.keyboard.press(name); await wait(page, 200); };
 
 export const SCREENS = {
   'c01-mirror-search': [
-    { name: 'the step with the most answers', there: '#q5', go: async (p) => { await press(p, '[data-start]'); await press(p, '.step.on [data-a]', 5); } },
-    { name: 'the step for a line', there: '#line', go: async (p) => { await press(p, '.step.on [data-a]'); await p.locator('#line').fill('A voice reads, and behind it I find a little more of the same voice, and nobody whom I could call the one who reads.'); } },
+    { name: 'the step with the most answers', there: '#q5', go: async (p) => { await press(p, '[data-start]'); await press(p, '.step.on [data-a]', 5, 760); } },
+    { name: 'the step for a line', there: '#line', go: async (p) => { await press(p, '.step.on [data-a]', 1, 760); await p.locator('#line').fill('A voice reads, and behind it I find a little more of the same voice, and nobody whom I could call the one who reads.'); } },
     { name: 'the last screen', there: '#found', go: (p) => press(p, '#on') },
   ],
   'c03-two-reports': [
@@ -37,8 +37,11 @@ export const SCREENS = {
 };
 
 // What each screen is asked besides its words and boxes: [what is wrong, points] for each fault.
-// While an experiment runs, its last row of buttons stands whole above the home indicator, reached by a scroll at most. null: none runs, or it has no row.
+// While an experiment runs, its last row of buttons stands whole above the home indicator, reached by a scroll at most. null: none runs, or it has no
+// row. A button that waits unseen for its turn counts where it has its place already. One that is laid out of the row until then does not.
 export const ROW = (bottom) => {
-  const e = document.querySelector('main.frame .ways'), r = e && e.checkVisibility() && document.body.classList.contains('running') && [...e.querySelectorAll('.am-soft, .plain')].filter((b) => b.checkVisibility()).map((b) => b.getBoundingClientRect().bottom + scrollY);
-  return r && r.length ? Math.max(...r) + bottom - document.documentElement.scrollHeight : null;
+  const e = document.querySelector('main.frame .ways'), all = e && e.checkVisibility() && document.body.classList.contains('running') ? [...e.querySelectorAll('.am-soft, .plain')] : [];
+  if (!all.length) return null;
+  const there = all.filter((b) => b.checkVisibility() && (b.checkVisibility({ visibilityProperty: true }) || getComputedStyle(b).position !== 'absolute'));
+  return Math.max(-1, ...there.map((b) => b.getBoundingClientRect().bottom + scrollY + bottom - document.documentElement.scrollHeight));
 };

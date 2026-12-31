@@ -1,8 +1,8 @@
 import XCTest
 
 final class ExperimentsTests: FingerCase {
-    /// The Mirror Search takes a line typed on the keyboard, after a pause to think too. The box and both buttons stand above the keyboard, and
-    /// once the lower one is pressed the last screen has the line, and beside it the one by an artificial mind.
+    /// The Mirror Search takes a line typed on the keyboard, after a pause to think too. The box and both buttons stand above the keyboard, after a turn
+    /// there and back too, and once the lower one is pressed the last screen has the line, and beside it the one by an artificial mind.
     func testTheMirrorSearchTakesATypedLineAndFilesIt() {
         launch(environment: ["AM_PROBE": Self.experiment])
         openExperiment("mirror-search")
@@ -13,13 +13,21 @@ final class ExperimentsTests: FingerCase {
         until("the box holds the typed line '\(line)'", within: 4) { (field.value as? String)?.lowercased() == line }
         say("the line is typed")
         let keys = app.keyboards.firstMatch, said = pageSays()
-        for (e, what) in [(field, "the box")] + ["answer", "on"].map({ (pressable(said[$0] as? String ?? "?"), "the button '\($0)'") }) {
+        let parts = [(field, "the box")] + ["answer", "on"].map({ (pressable(said[$0] as? String ?? "?"), "the button '\($0)'") })
+        func stands(_ f: CGRect) -> Bool { keys.exists && f.maxY <= keys.frame.minY + 1 && f.minY >= readable.minY - 1 }
+        for (e, what) in parts {
             let f = atRest(e)
-            XCTAssertTrue(keys.exists && f.maxY <= keys.frame.minY + 1 && f.minY >= readable.minY - 1, "\(what) stands above the keyboard: it is at \(f), the keyboard at \(keys.frame)")
+            XCTAssertTrue(stands(f), "\(what) stands above the keyboard: it is at \(f), the keyboard at \(keys.frame)")
         }
         let foot = atRest(pressable(said["on"] as? String ?? "?")).maxY
         let over = window.divided(atDistance: foot, from: .minYEdge).remainder.divided(atDistance: max(4, keys.frame.minY - foot), from: .minYEdge).slice
         XCTAssertLessThan(share(of: over) { abs($0 - 252) < 3 && abs($1 - 238) < 3 && abs($2 - 235) < 3 }, 0.01, "no pink of a pulled page stands over the keyboard")
+        // On its side a phone has hardly any room over the keyboard. Back upright all of it is in sight again, with no new letter.
+        for side in [UIDeviceOrientation.landscapeLeft, .portrait] {
+            turn(side)
+            usleep(2_000_000)                // WebKit moves the page once more when the turn seems over
+        }
+        until("the box and both buttons stand above the keyboard after a turn there and back", within: 6) { parts.allSatisfy { stands($0.0.frame) } }
         press(part: "on")
         goes(keys, "the keyboard, on the last screen")
         let pair = pageSays()["pair"] as? [String] ?? []
