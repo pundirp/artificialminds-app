@@ -1,6 +1,6 @@
 import XCTest
 
-/// duet/app18: what happens on a page inside the app: fingers on things of the web view, several of them in one breath, the two lines, the
+/// duet/app20: what happens on a page inside the app: fingers on things of the web view, several of them in one breath, the two lines, the
 /// pictures of The Stitched Movie, what VoiceOver finds. From duet/walk17's walker of the website, held to the app's own web view.
 /// DuetWalkTests hands it the steps that say "page": true.
 final class DuetPage {
