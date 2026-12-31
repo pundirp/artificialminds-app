@@ -1,0 +1,1178 @@
+{
+"duo": [
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.8
+},
+{
+"do": "seq",
+"name": "q-part0",
+"taps": [
+{
+"label": "Go to part 2",
+"at": 0
+},
+{
+"label": "Go to part 2",
+"at": 0.07
+}
+],
+"settle": 1.5,
+"apart": true,
+"shot": true
+},
+{
+"do": "read",
+"name": "q-part0-z",
+"texts": [
+"What does this",
+"Start",
+"Show me",
+"Close all the gaps",
+"Go to part 2",
+"Next picture",
+"The Stitched Movie"
+],
+"settle": 0
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.8
+},
+{
+"do": "seq",
+"name": "q-part1",
+"taps": [
+{
+"label": "Go to part 2",
+"at": 0
+},
+{
+"label": "Go to part 2",
+"at": 0.1
+}
+],
+"settle": 1.5,
+"apart": true,
+"shot": false
+},
+{
+"do": "read",
+"name": "q-part1-z",
+"texts": [
+"What does this",
+"Start",
+"Show me",
+"Close all the gaps",
+"Go to part 2",
+"Next picture",
+"The Stitched Movie"
+],
+"settle": 0
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.8
+},
+{
+"do": "seq",
+"name": "q-part2",
+"taps": [
+{
+"label": "Go to part 2",
+"at": 0
+},
+{
+"label": "Go to part 2",
+"at": 0.12
+}
+],
+"settle": 1.5,
+"apart": true,
+"shot": false
+},
+{
+"do": "read",
+"name": "q-part2-z",
+"texts": [
+"What does this",
+"Start",
+"Show me",
+"Close all the gaps",
+"Go to part 2",
+"Next picture",
+"The Stitched Movie"
+],
+"settle": 0
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.8
+},
+{
+"do": "seq",
+"name": "q-part3",
+"taps": [
+{
+"label": "Go to part 2",
+"at": 0
+},
+{
+"label": "Go to part 2",
+"at": 0.15
+}
+],
+"settle": 1.5,
+"apart": true,
+"shot": false
+},
+{
+"do": "read",
+"name": "q-part3-z",
+"texts": [
+"What does this",
+"Start",
+"Show me",
+"Close all the gaps",
+"Go to part 2",
+"Next picture",
+"The Stitched Movie"
+],
+"settle": 0
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.8
+},
+{
+"do": "seq",
+"name": "q-part4",
+"taps": [
+{
+"label": "Go to part 2",
+"at": 0
+},
+{
+"label": "Go to part 2",
+"at": 0.18
+}
+],
+"settle": 1.5,
+"apart": true,
+"shot": false
+},
+{
+"do": "read",
+"name": "q-part4-z",
+"texts": [
+"What does this",
+"Start",
+"Show me",
+"Close all the gaps",
+"Go to part 2",
+"Next picture",
+"The Stitched Movie"
+],
+"settle": 0
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.8
+},
+{
+"do": "seq",
+"name": "q-part5",
+"taps": [
+{
+"label": "Go to part 2",
+"at": 0
+},
+{
+"label": "Go to part 2",
+"at": 0.22
+}
+],
+"settle": 1.5,
+"apart": true,
+"shot": true
+},
+{
+"do": "read",
+"name": "q-part5-z",
+"texts": [
+"What does this",
+"Start",
+"Show me",
+"Close all the gaps",
+"Go to part 2",
+"Next picture",
+"The Stitched Movie"
+],
+"settle": 0
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.8
+},
+{
+"do": "seq",
+"name": "q-part6",
+"taps": [
+{
+"label": "Go to part 2",
+"at": 0
+},
+{
+"label": "Go to part 2",
+"at": 0.26
+}
+],
+"settle": 1.5,
+"apart": true,
+"shot": false
+},
+{
+"do": "read",
+"name": "q-part6-z",
+"texts": [
+"What does this",
+"Start",
+"Show me",
+"Close all the gaps",
+"Go to part 2",
+"Next picture",
+"The Stitched Movie"
+],
+"settle": 0
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.8
+},
+{
+"do": "seq",
+"name": "q-part7",
+"taps": [
+{
+"label": "Go to part 2",
+"at": 0
+},
+{
+"label": "Go to part 2",
+"at": 0.3
+}
+],
+"settle": 1.5,
+"apart": true,
+"shot": false
+},
+{
+"do": "read",
+"name": "q-part7-z",
+"texts": [
+"What does this",
+"Start",
+"Show me",
+"Close all the gaps",
+"Go to part 2",
+"Next picture",
+"The Stitched Movie"
+],
+"settle": 0
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.8
+},
+{
+"do": "seq",
+"name": "q-part8",
+"taps": [
+{
+"label": "Go to part 2",
+"at": 0
+},
+{
+"label": "Go to part 2",
+"at": 0.34
+}
+],
+"settle": 1.5,
+"apart": true,
+"shot": false
+},
+{
+"do": "read",
+"name": "q-part8-z",
+"texts": [
+"What does this",
+"Start",
+"Show me",
+"Close all the gaps",
+"Go to part 2",
+"Next picture",
+"The Stitched Movie"
+],
+"settle": 0
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.8
+},
+{
+"do": "seq",
+"name": "q-part9",
+"taps": [
+{
+"label": "Go to part 2",
+"at": 0
+},
+{
+"label": "Go to part 2",
+"at": 0.38
+}
+],
+"settle": 1.5,
+"apart": true,
+"shot": true
+},
+{
+"do": "read",
+"name": "q-part9-z",
+"texts": [
+"What does this",
+"Start",
+"Show me",
+"Close all the gaps",
+"Go to part 2",
+"Next picture",
+"The Stitched Movie"
+],
+"settle": 0
+},
+{
+"do": "live",
+"name": "q4b",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2
+},
+{
+"do": "pinch",
+"name": "q-pinch",
+"scale": 2.2,
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "read",
+"name": "q-pinch-z",
+"texts": [
+"What does this",
+"Start",
+"Show me",
+"Close all the gaps",
+"Go to part 2",
+"Next picture",
+"The Stitched Movie"
+],
+"settle": 0
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.8
+},
+{
+"do": "seq",
+"name": "w-part0",
+"taps": [
+{
+"label": "Go to part 2",
+"at": 0
+},
+{
+"label": "Go to part 2",
+"at": 0.07
+}
+],
+"settle": 1.5,
+"apart": true,
+"shot": true
+},
+{
+"do": "read",
+"name": "w-part0-z",
+"texts": [
+"What does this",
+"Start",
+"Show me",
+"Close all the gaps",
+"Go to part 2",
+"Next picture",
+"The Stitched Movie"
+],
+"settle": 0
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.8
+},
+{
+"do": "seq",
+"name": "w-part1",
+"taps": [
+{
+"label": "Go to part 2",
+"at": 0
+},
+{
+"label": "Go to part 2",
+"at": 0.1
+}
+],
+"settle": 1.5,
+"apart": true,
+"shot": false
+},
+{
+"do": "read",
+"name": "w-part1-z",
+"texts": [
+"What does this",
+"Start",
+"Show me",
+"Close all the gaps",
+"Go to part 2",
+"Next picture",
+"The Stitched Movie"
+],
+"settle": 0
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.8
+},
+{
+"do": "seq",
+"name": "w-part2",
+"taps": [
+{
+"label": "Go to part 2",
+"at": 0
+},
+{
+"label": "Go to part 2",
+"at": 0.12
+}
+],
+"settle": 1.5,
+"apart": true,
+"shot": false
+},
+{
+"do": "read",
+"name": "w-part2-z",
+"texts": [
+"What does this",
+"Start",
+"Show me",
+"Close all the gaps",
+"Go to part 2",
+"Next picture",
+"The Stitched Movie"
+],
+"settle": 0
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.8
+},
+{
+"do": "seq",
+"name": "w-part3",
+"taps": [
+{
+"label": "Go to part 2",
+"at": 0
+},
+{
+"label": "Go to part 2",
+"at": 0.15
+}
+],
+"settle": 1.5,
+"apart": true,
+"shot": false
+},
+{
+"do": "read",
+"name": "w-part3-z",
+"texts": [
+"What does this",
+"Start",
+"Show me",
+"Close all the gaps",
+"Go to part 2",
+"Next picture",
+"The Stitched Movie"
+],
+"settle": 0
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.8
+},
+{
+"do": "seq",
+"name": "w-part4",
+"taps": [
+{
+"label": "Go to part 2",
+"at": 0
+},
+{
+"label": "Go to part 2",
+"at": 0.18
+}
+],
+"settle": 1.5,
+"apart": true,
+"shot": false
+},
+{
+"do": "read",
+"name": "w-part4-z",
+"texts": [
+"What does this",
+"Start",
+"Show me",
+"Close all the gaps",
+"Go to part 2",
+"Next picture",
+"The Stitched Movie"
+],
+"settle": 0
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.8
+},
+{
+"do": "seq",
+"name": "w-part5",
+"taps": [
+{
+"label": "Go to part 2",
+"at": 0
+},
+{
+"label": "Go to part 2",
+"at": 0.22
+}
+],
+"settle": 1.5,
+"apart": true,
+"shot": true
+},
+{
+"do": "read",
+"name": "w-part5-z",
+"texts": [
+"What does this",
+"Start",
+"Show me",
+"Close all the gaps",
+"Go to part 2",
+"Next picture",
+"The Stitched Movie"
+],
+"settle": 0
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.8
+},
+{
+"do": "seq",
+"name": "w-part6",
+"taps": [
+{
+"label": "Go to part 2",
+"at": 0
+},
+{
+"label": "Go to part 2",
+"at": 0.26
+}
+],
+"settle": 1.5,
+"apart": true,
+"shot": false
+},
+{
+"do": "read",
+"name": "w-part6-z",
+"texts": [
+"What does this",
+"Start",
+"Show me",
+"Close all the gaps",
+"Go to part 2",
+"Next picture",
+"The Stitched Movie"
+],
+"settle": 0
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.8
+},
+{
+"do": "seq",
+"name": "w-part7",
+"taps": [
+{
+"label": "Go to part 2",
+"at": 0
+},
+{
+"label": "Go to part 2",
+"at": 0.3
+}
+],
+"settle": 1.5,
+"apart": true,
+"shot": false
+},
+{
+"do": "read",
+"name": "w-part7-z",
+"texts": [
+"What does this",
+"Start",
+"Show me",
+"Close all the gaps",
+"Go to part 2",
+"Next picture",
+"The Stitched Movie"
+],
+"settle": 0
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.8
+},
+{
+"do": "seq",
+"name": "w-part8",
+"taps": [
+{
+"label": "Go to part 2",
+"at": 0
+},
+{
+"label": "Go to part 2",
+"at": 0.34
+}
+],
+"settle": 1.5,
+"apart": true,
+"shot": false
+},
+{
+"do": "read",
+"name": "w-part8-z",
+"texts": [
+"What does this",
+"Start",
+"Show me",
+"Close all the gaps",
+"Go to part 2",
+"Next picture",
+"The Stitched Movie"
+],
+"settle": 0
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.8
+},
+{
+"do": "seq",
+"name": "w-part9",
+"taps": [
+{
+"label": "Go to part 2",
+"at": 0
+},
+{
+"label": "Go to part 2",
+"at": 0.38
+}
+],
+"settle": 1.5,
+"apart": true,
+"shot": true
+},
+{
+"do": "read",
+"name": "w-part9-z",
+"texts": [
+"What does this",
+"Start",
+"Show me",
+"Close all the gaps",
+"Go to part 2",
+"Next picture",
+"The Stitched Movie"
+],
+"settle": 0
+},
+{
+"do": "inapp",
+"name": "w4b",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2
+},
+{
+"do": "pinch",
+"name": "w-pinch",
+"scale": 2.2,
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "read",
+"name": "w-pinch-z",
+"texts": [
+"What does this",
+"Start",
+"Show me",
+"Close all the gaps",
+"Go to part 2",
+"Next picture",
+"The Stitched Movie"
+],
+"settle": 0
+},
+{
+"do": "insafari",
+"name": "back"
+}
+]
+}
