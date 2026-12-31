@@ -410,7 +410,7 @@ struct SiteWebView: UIViewRepresentable {
     body { padding-bottom: var(--am-bottom, 0px) !important; }
     body.running { padding-bottom: 0 !important; }
     body.running .ways { padding-bottom: var(--am-bottom, 0px); }
-    body.running:not(:has(#line)) .ways { position: relative; top: 140px; }
+    body:not(:has(#line)) :is(#on, #next, #go):not([aria-disabled]) { position: relative !important; top: 100vh !important; }
     """
 
     // Changes only the size of the type, and keeps the live page, its answers and the input focus.
