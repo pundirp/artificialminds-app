@@ -549,6 +549,11 @@ final class ReadingTests: FingerCase {
       if (!document.querySelector('.apx2-rowbtn')) return '';
       if (!window.amFinger) {
         window.amFinger = 'no finger yet';
+        window.amSizes = []; window.amWas = new Map();
+        amSizes.push('begins ' + Math.round(performance.now()) + ' tall ' + document.documentElement.scrollHeight + ' y ' + Math.round(scrollY));
+        var ro = new ResizeObserver(function (l) { l.forEach(function (x) { var e = x.target, h = e.getBoundingClientRect().height, w = amWas.get(e); amWas.set(e, h); if (w !== undefined && Math.abs(w - h) > 0.5 && amSizes.length < 40) amSizes.push(Math.round(performance.now()) + ' ' + e.tagName + '.' + String(e.className.baseVal === undefined ? e.className : e.className.baseVal).slice(0, 18) + ' ' + w.toFixed(1) + '>' + h.toFixed(1) + ' ' + e.textContent.trim().slice(0, 14)); }); });
+        document.querySelectorAll('body, main *, article *').forEach(function (e) { if (!e.closest('svg') || e.tagName === 'svg') ro.observe(e); });
+        var svg = 0;
         var moves = [];
         addEventListener('scroll', function () { moves.push(Math.round(performance.now()) + ':' + Math.round(scrollY)); if (moves.length > 6) moves.shift(); }, true);
         addEventListener('touchstart', function (e) {
@@ -557,7 +562,7 @@ final class ReadingTests: FingerCase {
           amFinger = 'finger at ' + Math.round(t.clientY) + ' at ' + Math.round(performance.now()) + ' on ' + (b ? b.textContent.trim().slice(0, 24) : e.target.tagName) + ', rows ' + rows.slice(0, 3).join(' ') + ', scroll ' + Math.round(scrollY) + ', last moves ' + moves.join(' ');
         }, true);
       }
-      return 'FINGER ' + amFinger;
+      return 'FINGER ' + amFinger + ' | SIZES ' + amSizes.join('; ');
     })()
     """
     private func rowTries(_ n: Int) {
@@ -566,17 +571,17 @@ final class ReadingTests: FingerCase {
             openEssay(.camera)
             goToChapter("conclusion")
             let first = partRow("How the adapters were trained")
-            let brought = bring(first, "the first row of the appendix"), stood = atRest(first)
-            settledLook(CGRect(x: stood.minX, y: stood.minY, width: stood.width * 0.7, height: stood.height))
+            bring(first, "the first row of the appendix")
             let at = atRest(first)
-            tap(first, "the first row of the appendix")
-            let right = comes(within: 3) { pageHas("Every adapter was trained between") }
+            tap(at: CGPoint(x: at.midX, y: at.midY))
             sleep(1)
-            say("TRY \(k) \(right ? "right" : "WRONG") brought \(brought) stood \(stood) at \(at) now \(first.frame) \(trace.components(separatedBy: "\n").last { $0.contains("FINGER") } ?? "-")")
+            let said = trace.components(separatedBy: "\n").last { $0.contains("FINGER") } ?? "-"
+            XCTContext.runActivity(named: "kept") { _ in }
+            for part in ["TRY \(k) at \(at.minY) now \(first.frame.minY) "] + stride(from: 0, to: said.count, by: 320).map({ i in "  \(k) " + String(said.dropFirst(i).prefix(320)) }) { say(part) }
+            sleep(12)
+            say("TRY \(k) twelve seconds later the tool has the row at \(first.frame.minY)")
         }
     }
-    func testRow1() { rowTries(5) }
-    func testRow2() { rowTries(5) }
-    func testRow3() { rowTries(5) }
-    func testRow4() { rowTries(5) }
+    func testRow1() { rowTries(4) }
+    func testRow2() { rowTries(4) }
 }

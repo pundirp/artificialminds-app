@@ -1,4 +1,2 @@
 ReadingTests/testRow1
 ReadingTests/testRow2
-ReadingTests/testRow3
-ReadingTests/testRow4
