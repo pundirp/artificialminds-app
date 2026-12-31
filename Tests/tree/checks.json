@@ -39,7 +39,7 @@
     "run": ["python3", "tools/check-pages.py", "Pages", "--index", "Starter/app.json", "--baseline", "tools/page-hooks.json"],
     "must_print": "^OK$" },
   { "id": "bundle-words", "level": "quick", "kind": "check",
-    "says": "Titles, card lines and chapters in the app equal the bundled pages.",
+    "says": "Titles, card lines, descriptions, dates and chapters in the app equal the bundled pages.",
     "run": ["python3", "tools/sync-index-words.py", "--check-bundle"],
     "must_print": "^OK: \\d+ words" },
   { "id": "visible-words", "level": "quick", "kind": "check",

@@ -177,6 +177,13 @@ def main():
         elif x.get("hash") != bundle[p]["hash"]: say("FAIL", "pieces", p, "app.json's hash is not the bundled page's")
         elif x.get("bytes") != os.path.getsize("Pages/" + bundle[p]["name"]): say("FAIL", "pieces", p, "app.json's bytes differ")
 
+    # The list's own date (tools/list-date.py): it is that of the site commit whose pages these are, and the list has not changed since it was set.
+    # An installed app compares it with the list that the website may publish one day, and takes the later one.
+    stamp = json.load(open("tools/list-date.json"))
+    rest = hashlib.sha256(json.dumps({k: v for k, v in index.items() if k != "generated"}, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+    if index["generated"] != stamp["generated"] or rest != stamp["list"]: say("FAIL", "list", "Starter/app.json", "changed since its date was set: run tools/list-date.py last")
+    if stamp["commit"] != open("Tests/site/pinned.txt").read().strip(): say("FAIL", "list", "Starter/app.json", "its date is that of another site commit than Tests/site/pinned.txt names")
+
     # 1. Links and anchors.
     outside = collections.defaultdict(set)
     old_links, n = [], 0
