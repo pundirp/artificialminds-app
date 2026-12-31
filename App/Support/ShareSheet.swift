@@ -44,6 +44,10 @@ struct ShareSheet: UIViewControllerRepresentable {
         func activityViewControllerLinkMetadata(_ c: UIActivityViewController) -> LPLinkMetadata? {
             let m = LPLinkMetadata()
             m.originalURL = url; m.url = url; m.title = heading ?? title
+            let parts = (heading ?? title).components(separatedBy: "\n"), way = UserDefaults.standard.string(forKey: "lookWay")
+            if way == "nourl" { m.originalURL = nil; m.url = nil }
+            if way == "path", parts.count > 1 { m.title = parts[0]; m.url = nil; m.originalURL = URL(fileURLWithPath: parts[1]) }
+            if way == "both", parts.count > 1 { m.title = parts[0]; m.originalURL = URL(fileURLWithPath: parts[1]) }
             if let loadImage {
                 // Loaded when the sheet asks for it, not before the sheet is shown.
                 let p = NSItemProvider()

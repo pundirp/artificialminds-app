@@ -152,24 +152,23 @@ final class ShareTests: FingerCase {
         }
     }
 
-    private func look(_ form: String, _ name: String?, _ size: String?) {
+    private func look(_ form: String, _ name: String, _ way: String, large: Bool = false) {
         var more = [Self.namedPictures, "-lookForm", form]
-        if let name { more += ["-lookName", name] }
-        if let size { more += ["-UIPreferredContentSizeCategoryName", size] }
-        launch(.fresh, more)
+        more += ["-lookName", name, "-lookWay", way]
+        launch(.fresh, more, textSize: large ? "AccessibilityXXXL" : nil)
         guard let _ = openAPicture() else { return }
         tap(inFront(buttons("More")), "More in the viewer")
         tap(inFront(buttons("Share")), "Share in the viewer's menu")
         appears(systemsSheet, "the system's own sheet", within: 40)
         Thread.sleep(forTimeInterval: 3)
         let out = ProcessInfo.processInfo.environment["M46_OUT"] ?? "/tmp"
-        let n = "\(form)-\(name == nil ? "first" : "long")-\(size == nil ? "plain" : "large")"
+        let n = "\(form)-\(name.prefix(5))-\(way)-\(large)".replacingOccurrences(of: " ", with: "")
         try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: out + "/" + n + ".png"))
         try? app.debugDescription.write(toFile: out + "/" + n + ".txt", atomically: true, encoding: .utf8)
     }
-    private static let longest = "The Stones Go Under at a Hand's Depth"
-    func testLook1() { look("full", nil, nil); look("full", Self.longest, nil) }
-    func testLook2() { look("short", nil, nil); look("short", Self.longest, nil) }
-    func testLook3() { look("old", Self.longest, nil); look("none", Self.longest, nil) }
-    func testLook4() { look("full", Self.longest, "UICTContentSizeCategoryAccessibilityXXXL") }
+    private static let longest = "The Stones Go Under at Half a Meters Depth", short = "Still Rain"
+    func testLook1() { look("full", Self.short, "path"); look("full", Self.longest, "path") }
+    func testLook2() { look("full", Self.short, "nourl"); look("full", Self.longest, "nourl") }
+    func testLook3() { look("full", Self.short, "both"); look("short", Self.longest, "path") }
+    func testLook4() { look("full", Self.short, "none"); look("full", Self.short, "path", large: true) }
 }
