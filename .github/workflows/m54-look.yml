@@ -14,7 +14,7 @@ defaults:
 jobs:
   look:
     runs-on: [self-hosted, pundir-mac]
-    timeout-minutes: 25
+    timeout-minutes: 29
     steps:
       - name: Get the commit
         timeout-minutes: 3
@@ -27,11 +27,47 @@ jobs:
           git checkout -q FETCH_HEAD > /dev/null
           mkdir -p .gate m54-out
           echo "M54 the tree is ready"
-      - name: Render
-        timeout-minutes: 6
+      - name: Simulators
+        timeout-minutes: 4
         run: |
           exec 2> /dev/null
-          if grep -q render .github/m54/mode; then bash .github/m54/render.sh | python3 -u Tests/gate/scrub.py; fi
+          {
+            python3 -I - $(cat .github/m54/mode) > .gate/kinds.txt <<'PY'
+          import json, re, subprocess, sys
+          get = lambda w: json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", w]))[w]
+          rts = sorted((r for r in get("runtimes") if r.get("isAvailable") and r["name"].startswith("iOS")), key=lambda r: [int(n) for n in re.findall(r"\d+", r["version"])], reverse=True)
+          types = get("devicetypes")
+          starts = {"se": "iPhone SE (3rd", "mini": "iPad mini", "max": "iPhone 17 Pro Max", "ipad": "iPad Pro 13-inch (", "duo": "iPhone Duo"}
+          for short in sys.argv[1:]:
+              named = [t for t in types if t["name"].startswith(starts[short])]
+              found = [(r["identifier"], t["identifier"], t["name"], r["version"]) for r in rts for t in reversed(named) if any(s.get("identifier") == t["identifier"] for s in r.get("supportedDeviceTypes", []))]
+              if found: print("|".join((short, *found[0])))
+          PY
+            while IFS="|" read -r short system type name version; do
+              id="$(xcrun simctl create "am-ci-${{ github.run_id }}-$short" "$type" "$system")" || { echo "::error::no simulator $short"; exit 1; }
+              echo "$short $id" >> .gate/sims.txt
+              xcrun simctl boot "$id" > /dev/null < /dev/null || true
+              bash Tests/gate/settle.sh "$short" "$id" < /dev/null > /dev/null &
+              echo "M54 simulator $short: $name, iOS $version"
+            done < .gate/kinds.txt
+          } | python3 -u Tests/gate/scrub.py
+      - name: Look
+        timeout-minutes: 21
+        run: |
+          exec 2> /dev/null
+          bash .github/m54/run.sh | python3 -u Tests/gate/scrub.py
+      - name: Delete this job's simulators
+        if: always()
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          {
+            [ -f .gate/sims.txt ] || exit 0
+            while read -r short id; do
+              xcrun simctl shutdown "$id" > /dev/null || true
+              xcrun simctl delete "$id" > /dev/null && echo "M54 deleted the simulator $short" || echo "::error::$short not deleted"
+            done < .gate/sims.txt
+          } | python3 -u Tests/gate/scrub.py
       - uses: actions/upload-artifact@v7
         if: always()
         with:
