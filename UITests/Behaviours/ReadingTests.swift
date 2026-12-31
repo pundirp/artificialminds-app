@@ -543,4 +543,71 @@ final class ReadingTests: FingerCase {
         XCTAssertLessThan(words.frame.maxY, window.maxY, "\(title): the title is on the first screen")
         return words.frame.minY - bar
     }
+
+    private static func pinScript(_ speed: Double) -> String { """
+    (function () {
+      var cards = Array.from(document.querySelectorAll('.placard'));
+      if (!cards.length) return '';
+      if (!window.amPins) {
+        window.amPins = { ran: {} };
+        (function each() {
+          cards.forEach(function (c, i) { c.getAnimations({ subtree: true }).forEach(function (a) { amPins.ran[i + 1] = 1; if (a.playbackRate !== \(speed) && a.playState !== 'finished') a.playbackRate = \(speed); }); });
+          requestAnimationFrame(each);
+        })();
+      }
+      var on = function (q) { return cards.map(function (c, i) { return c.matches(q) || c.querySelector(q) ? i + 1 : 0; }).filter(Boolean).join(','); };
+      var most = Math.max.apply(null, cards.map(function (c) { return c.querySelectorAll('.thread-pin').length; }));
+      return 'PINS waiting ' + on('.waiting') + ' | pin over ' + on('.thread-pin') + ' (most in one ' + most + ') | ran ' + Object.keys(amPins.ran).join(',') + ' | in sight ' + cards.map(function (c, i) { var r = c.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight ? (i + 1) + '@' + Math.round(r.top) : ''; }).filter(Boolean).join(',') + ' | hidden ' + document.hidden;
+    })()
+    """ }
+    private var pins: String { trace.components(separatedBy: "\n").last { $0.contains("PINS") } ?? "no word" }
+    private func shot(_ name: String) {
+        let out = ProcessInfo.processInfo.environment["M46_OUT"] ?? "/tmp"
+        try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: out + "/" + name + ".png"))
+        say("\(name): \(pins)")
+    }
+    private func card(_ words: String) -> XCUIElement { app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch }
+    private static let first = "Every other clock in", ellen = "I heard Mr Finch arguing"
+
+    func testPins1Motion() {
+        launch(.fresh, environment: ["AM_PROBE": Self.pinScript(0.06)])
+        openEssay(.finch)
+        for (n, words) in [("first", Self.first), ("ellen", Self.ellen)] {
+            bring(card(words), n)
+            for k in 0..<14 { shot("1-\(n)-\(k)") }
+            sleep(4); shot("1-\(n)-end")
+        }
+    }
+    func testPins2OpensAtACard() {
+        launch(.keeping, environment: ["AM_PROBE": Self.pinScript(1)])
+        openEssay(.finch)
+        bringToTheMiddle(card(Self.ellen), "Ellen's card")
+        sleep(3); shot("2-before")
+        quitAndComeBack(environment: ["AM_PROBE": Self.pinScript(0.06)])
+        for k in 0..<12 { shot("2-back-\(k)") }
+        pageShown(.finch); sleep(6); shot("2-back-end")
+    }
+    func testPins3Interrupted() {
+        launch(.fresh, environment: ["AM_PROBE": Self.pinScript(0.06)])
+        openEssay(.finch)
+        bring(card(Self.first), "the first card"); shot("3-first")
+        openMenu(); shot("3-menu"); sleep(2)
+        tap(inFront(buttons("Close")), "Close"); shot("3-menu-closed"); sleep(12); shot("3-menu-end")
+        bring(card(Self.ellen), "Ellen's card"); shot("3-ellen")
+        leaveAndReturn(); shot("3-returned"); sleep(14); shot("3-returned-end")
+    }
+    func testPins4ProcessEnds() {
+        launch(.fresh, ["-uiTestingKillWebOnce", "-uiTestingForce", "KILLFARDOWN"], environment: ["AM_PROBE": Self.pinScript(0.06)])
+        openEssay(.finch)
+        bringToTheMiddle(card(Self.ellen), "Ellen's card")
+        for k in 0..<10 { shot("4-\(k)"); usleep(400_000) }
+        sleep(12); shot("4-end")
+    }
+    func testPins5Largest() {
+        launch(.fresh, textSize: "AccessibilityXXXL", step: 1.35, environment: ["AM_PROBE": Self.pinScript(0.06)])
+        openEssay(.finch)
+        bring(card(Self.ellen), "Ellen's card")
+        for k in 0..<12 { shot("5-\(k)") }
+        sleep(12); shot("5-end")
+    }
 }
