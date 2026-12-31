@@ -1,6 +1,5 @@
 {
 "se": [
-{"do": "swap", "to": "tip", "name": "swap-tip", "settle": 1, "shot": false},
 {"do": "h-in", "name": "tipin"},
 {"do": "h-turn", "name": "tipturn", "n": 8},
 {"do": "h-turn", "name": "tipturntab", "way": "tab", "n": 4},
@@ -10,7 +9,6 @@
 {"do": "h-keep", "name": "tipmid"}
 ],
 "max": [
-{"do": "swap", "to": "tip", "name": "swap-tip", "settle": 1, "shot": false},
 {"do": "h-in", "name": "tipin"},
 {"do": "h-turn", "name": "tipturn", "n": 8},
 {"do": "h-turn", "name": "tipturntab", "way": "tab", "n": 4},
@@ -20,7 +18,6 @@
 {"do": "h-keep", "name": "tipmid"}
 ],
 "mini": [
-{"do": "swap", "to": "tip", "name": "swap-tip", "settle": 1, "shot": false},
 {"do": "h-in", "name": "tipin"},
 {"do": "h-turn", "name": "tipturn", "n": 4},
 {"do": "h-turn", "name": "tipturntab", "way": "tab", "n": 4},
@@ -28,12 +25,11 @@
 {"do": "h-in", "name": "tip-in"},
 {"do": "h-watch", "name": "tip-logo", "n": 2},
 {"do": "h-watch", "name": "tip-tab", "way": "tab", "n": 2},
-{"do": "h-loop", "name": "tip-l", "way": "logo", "n": 20, "delays": [0.1, 0.1, 0.2, 0.3, 0.5], "secs": 200},
-{"do": "h-loop", "name": "tip-t", "way": "tab", "n": 20, "delays": [0.1, 0.1, 0.2, 0.3, 0.5], "secs": 200},
+{"do": "h-loop", "name": "tip-l", "way": "logo", "n": 8, "delays": [0, 0.3, 0.5, 2.0], "secs": 200},
+{"do": "h-loop", "name": "tip-t", "way": "tab", "n": 8, "delays": [0, 0.3, 0.5, 2.0], "secs": 200},
 {"do": "h-keep", "name": "tip"}
 ],
 "duo": [
-{"do": "swap", "to": "tip", "name": "swap-tip", "settle": 1, "shot": false},
 {"do": "h-in", "name": "tipin"},
 {"do": "h-turn", "name": "tipturn", "n": 4},
 {"do": "h-turn", "name": "tipturntab", "way": "tab", "n": 4},

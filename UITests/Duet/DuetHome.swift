@@ -69,9 +69,12 @@ final class DuetHome {
     /// Two taps, the second `d` seconds after the first lifted; then, when asked, a third finger that rests on the list.
     private func taps(_ a: CGPoint, _ b: CGPoint, _ d: Double, third: (CGPoint, Double, Double)? = nil) {
         if raw {
-            var p = [[[0, a.x, a.y], [0.05, a.x, a.y]], [[0.05 + d, b.x, b.y], [0.1 + d, b.x, b.y]]]
-            if let c = third { p.append([[0.1 + d + c.1, c.0.x, c.0.y], [0.1 + d + c.1 + c.2, c.0.x, c.0.y]]) }
-            again(p); nap(0.1 + d + (third.map { $0.1 + $0.2 } ?? 0))
+            // At once: both fingers in one event, where XCTest leaves out the time between them, so the second comes 2 ms after the first lifted.
+            // Later: an event each. A second event that is sent within about 0.2 s of the first is dropped by XCTest, so nothing between is asked for.
+            let t = clock
+            if d < 0.25 { hand([[[0, a.x, a.y], [0.05, a.x, a.y]], [[0.05, b.x, b.y], [0.1, b.x, b.y]]]); nap(0.1) }
+            else { hand([[[0, a.x, a.y], [0.05, a.x, a.y]]]); nap(0.05 + d - (clock - t)); hand([[[0, b.x, b.y], [0.05, b.x, b.y]]]); nap(0.1 + d - (clock - t)) }
+            if let c = third { let z = clock; nap(max(0.25, c.1) - (clock - z)); hand([[[0, c.0.x, c.0.y], [c.2, c.0.x, c.0.y]]]); nap(c.2) }
         } else { let t = clock; at(a).tap(); nap(d - (clock - t) + 0.15); at(b).tap(); if let c = third { at(c.0).press(forDuration: c.2) } }
     }
     private func slide(_ x: Double, _ y1: Double, _ y2: Double, _ secs: Double, hold: Double = 0) {
@@ -207,10 +210,10 @@ final class DuetHome {
             var out: [String] = []
             for i in 0..<n {
                 toTop(); guard let f = toFoot() else { return "NO LIST" }
-                let g = 0.15 + 0.1 * Double(i % 4), c = CGPoint(x: column, y: high * 0.5)
+                let g = 0.27 + 0.08 * Double(i % 4), c = CGPoint(x: column, y: high * 0.5)
                 if (s["drag"] as? Bool) ?? false, raw {
-                    let y = high * 0.6, up = (0...12).map { [0.6 + g + Double($0) * 0.016, column, y - Double($0) * 10] }
-                    again([[[0, low.x, low.y], [0.05, low.x, low.y]], [[0.55, logo.x, logo.y], [0.6, logo.x, logo.y]], up]); nap(1.4 + g)
+                    let y = high * 0.6, up = (0...12).map { [Double($0) * 0.016, column, y - Double($0) * 10] }
+                    taps(low, logo, 0.5); nap(g); hand([up]); nap(0.6)
                 } else { taps(low, way == "tab" ? tab : logo, 0.5, third: (c, g, 0.8)) }
                 still(0.8); read()
                 let down = touches.last { $0.phase == 0 }?.t ?? 0, lift = touches.last { $0.phase == 3 || $0.phase == 4 }?.t ?? 0, mine = all.filter { $0.id == f.id }

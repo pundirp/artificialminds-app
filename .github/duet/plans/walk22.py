@@ -8,7 +8,7 @@ HOST=lambda a,b: {"do":"host","what":a,"to":b,"name":a+"-"+b,"settle":1.2,"shot"
 SWAP=lambda to: {"do":"swap","to":to,"name":"swap-"+to,"settle":1,"shot":False}
 DUO=lambda d: {"do":"duo","degrees":d,"name":"hinge-%d"%d,"settle":1.5,"shot":True}
 KEEP=lambda n: H("keep",n)
-D=[.1,.5,2.0]
+D=[0,.5,2.0]
 def first(side=False): return [H("kinds","kinds")]+([ROT("left")] if side else [])+[H("in","in"),H("loop","logo",way="logo",n=6,delays=D),H("loop","tab",way="tab",n=6,delays=D),H("article","page",n=2,delays=[.5,2]),KEEP("a")]
 P={}
 P["try"]=[{"se":first(),"max":first(),"duo":first(),"mini":first(True)}]
@@ -47,10 +47,16 @@ w_LAUNCH={"do":"launch","name":"open","settle":3,"shot":False}
 P["icon"]=[{"max":I(),"mini":I(),"duo":I(True)}]
 def folds(tag): return [H("in",tag+"f0"),H("fold",tag+"open1",to=180,g=.2),H("in",tag+"f1",start=False),H("fold",tag+"shut1",to=0,g=.2),H("in",tag+"f2",start=False),H("fold",tag+"open2",to=180,g=.35),H("in",tag+"f3",start=False),H("fold",tag+"shut2",to=0,g=.35),H("in",tag+"f4",start=False),H("fold",tag+"open3",to=180,g=.05,way="tab"),DUO(0),KEEP(tag+"fold")]
 def mid(tag,n=8,side=False): return [H("in",tag+"in"),H("turn",tag+"turn",n=n),H("turn",tag+"turntab",way="tab",n=4),H("quit",tag+"quit",n=4),H("quit",tag+"quittab",way="tab",n=3),H("hand",tag+"hand",n=4),KEEP(tag+"mid")]
-SHORT=lambda tag,side=False,n=20: ([ROT("left")] if side else [])+[H("in",tag+"-in"),H("watch",tag+"-logo",n=2),H("watch",tag+"-tab",way="tab",n=2),H("loop",tag+"-l",way="logo",n=n,delays=[.1,.1,.2,.3,.5],secs=200),H("loop",tag+"-t",way="tab",n=n,delays=[.1,.1,.2,.3,.5],secs=200),KEEP(tag)]
+SHORT=lambda tag,side=False,n=20: ([ROT("left")] if side else [])+[H("in",tag+"-in"),H("watch",tag+"-logo",n=2),H("watch",tag+"-tab",way="tab",n=2),H("loop",tag+"-l",way="logo",n=n,delays=[0,.3,.5,2.0],secs=200),H("loop",tag+"-t",way="tab",n=n,delays=[0,.3,.5,2.0],secs=200),KEEP(tag)]
 P["fifth"]=[{"se":[SWAP("tip")]+mid("tip"),"max":[SWAP("tip")]+mid("tip"),"mini":[SWAP("tip")]+mid("tip",4)[:3]+[ROT("left")]+SHORT("tip")[0:],"duo":[SWAP("tip")]+mid("tip",4)[:4]+folds("tip")},
  {"se":[SWAP("b67")]+mid("old")+SHORT("old"),"max":[SWAP("b67")]+mid("old")+SHORT("old"),"mini":[ROT("portrait"),SWAP("b67")]+mid("old",4)[:3]+[ROT("left")]+SHORT("old"),"duo":[SWAP("b67")]+mid("old",4)[:4]+folds("old")},
  {"se":[SWAP("tip")]+SHORT("tip")+firsts()+EXTRA,"max":[SWAP("tip")]+SHORT("tip")+calm(),"mini":[ROT("left"),SWAP("tip")]+calm(True)+rest(True,8)[1:]+[H("wheel","wheel",n=3),H("key","key",n=2)],"duo":[SWAP("tip")]+SHORT("tip")+OPEN}]
+def main40(side=False,n=40): return ([ROT("left")] if side else [])+[H("in","in"),H("loop","logo",way="logo",n=n,delays=[0,.5,2.0,.3],secs=330),H("loop","tab",way="tab",n=n if not side else 8,delays=[0,.5,2.0,.3],secs=330)]
+def after(side=False): return [H("article","page",n=9,delays=[.3,.8,2]),H("finger","finger",n=4),H("finger","drag",drag=True,n=3),KEEP("main")]
+P["main"]=[ALL(lambda side: main40(side)+after(side)),{"duo":OPEN,"se":firsts()+calm(),"max":firsts()+calm(),"mini":calm(True)+[H("wheel","wheel",n=3),H("key","key",n=2)]}]
+P["sixth"]=[{"se":mid("tip"),"max":mid("tip"),"mini":mid("tip",4)[:3]+[ROT("left")]+SHORT("tip",n=8),"duo":mid("tip",4)[:4]+folds("tip")},
+ {"se":[SWAP("b67")]+mid("old"),"max":[SWAP("b67")]+mid("old"),"mini":[ROT("portrait"),SWAP("b67")]+mid("old",4)[:3]+[ROT("left")]+SHORT("old",n=8),"duo":[SWAP("b67")]+mid("old",4)[:4]+folds("old")},
+ {"se":SHORT("old",n=16)+firsts(),"max":SHORT("old",n=16)+firsts(),"mini":[H("wheel","wheel",n=3)],"duo":SHORT("old",n=12)}]
 P["end"]=[{"end":[]}]
 def write(rounds,out):
     os.makedirs(out,exist_ok=True)

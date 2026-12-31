@@ -7,13 +7,7 @@
 {"do": "h-quit", "name": "oldquit", "n": 4},
 {"do": "h-quit", "name": "oldquittab", "way": "tab", "n": 3},
 {"do": "h-hand", "name": "oldhand", "n": 4},
-{"do": "h-keep", "name": "oldmid"},
-{"do": "h-in", "name": "old-in"},
-{"do": "h-watch", "name": "old-logo", "n": 2},
-{"do": "h-watch", "name": "old-tab", "way": "tab", "n": 2},
-{"do": "h-loop", "name": "old-l", "way": "logo", "n": 20, "delays": [0.1, 0.1, 0.2, 0.3, 0.5], "secs": 200},
-{"do": "h-loop", "name": "old-t", "way": "tab", "n": 20, "delays": [0.1, 0.1, 0.2, 0.3, 0.5], "secs": 200},
-{"do": "h-keep", "name": "old"}
+{"do": "h-keep", "name": "oldmid"}
 ],
 "max": [
 {"do": "swap", "to": "b67", "name": "swap-b67", "settle": 1, "shot": false},
@@ -23,13 +17,7 @@
 {"do": "h-quit", "name": "oldquit", "n": 4},
 {"do": "h-quit", "name": "oldquittab", "way": "tab", "n": 3},
 {"do": "h-hand", "name": "oldhand", "n": 4},
-{"do": "h-keep", "name": "oldmid"},
-{"do": "h-in", "name": "old-in"},
-{"do": "h-watch", "name": "old-logo", "n": 2},
-{"do": "h-watch", "name": "old-tab", "way": "tab", "n": 2},
-{"do": "h-loop", "name": "old-l", "way": "logo", "n": 20, "delays": [0.1, 0.1, 0.2, 0.3, 0.5], "secs": 200},
-{"do": "h-loop", "name": "old-t", "way": "tab", "n": 20, "delays": [0.1, 0.1, 0.2, 0.3, 0.5], "secs": 200},
-{"do": "h-keep", "name": "old"}
+{"do": "h-keep", "name": "oldmid"}
 ],
 "mini": [
 {"do": "rotate", "to": "portrait", "name": "turn-portrait", "settle": 2, "shot": false},
@@ -41,8 +29,8 @@
 {"do": "h-in", "name": "old-in"},
 {"do": "h-watch", "name": "old-logo", "n": 2},
 {"do": "h-watch", "name": "old-tab", "way": "tab", "n": 2},
-{"do": "h-loop", "name": "old-l", "way": "logo", "n": 20, "delays": [0.1, 0.1, 0.2, 0.3, 0.5], "secs": 200},
-{"do": "h-loop", "name": "old-t", "way": "tab", "n": 20, "delays": [0.1, 0.1, 0.2, 0.3, 0.5], "secs": 200},
+{"do": "h-loop", "name": "old-l", "way": "logo", "n": 8, "delays": [0, 0.3, 0.5, 2.0], "secs": 200},
+{"do": "h-loop", "name": "old-t", "way": "tab", "n": 8, "delays": [0, 0.3, 0.5, 2.0], "secs": 200},
 {"do": "h-keep", "name": "old"}
 ],
 "duo": [
