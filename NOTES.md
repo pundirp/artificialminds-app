@@ -116,7 +116,7 @@ Facts read tonight:
 7. One time at the Mac: Xcode Cloud's "Create Workflow" and its GitHub access grant, when the first beta is wanted.
 8. No App Store Connect API key for now; if one is ever wanted, he makes it himself under Users and Access > Integrations, and it never goes in a file.
 9. Approval of the draft words in decision 15.
-10. The app icon (the stand-in is the website's brain icon, scaled to 1024).
+10. The app icon (the stand-in is the website's brain icon, scaled to 1024). Done: see "The brain drawing is the app icon" in sitting 7, and what took its place.
 11. The website changes listed under "Findings" (through the website builders, then his publish).
 12. Later, for the links file: publish `/.well-known/apple-app-site-association` (batch 3).
 
@@ -271,7 +271,7 @@ The owner's steps, one line each:
 9. Run Actions, then TestFlight, then Run workflow; the build appears in TestFlight after Apple's processing.
 10. Delete the .p8 file from the computer.
 
-**Icon.** The stand-in is now made from the website's full-size brain drawing (`img/home/14-mind-brain-ink-full.webp`), on white at 1024, in RGB with no alpha. It replaces the blurred enlargement of the 192-pixel favicon. Dark and tinted variants are in the same single-size asset (iOS 18 and later). CI checks that the built app's Info.plist names its icon and that it carries an Assets.car.
+**Icon (until 31 December 2026, see sitting 7, decision 3).** The stand-in is now made from the website's full-size brain drawing (`img/home/14-mind-brain-ink-full.webp`), on white at 1024, in RGB with no alpha. It replaces the blurred enlargement of the 192-pixel favicon. Dark and tinted variants are in the same single-size asset (iOS 18 and later). CI checks that the built app's Info.plist names its icon and that it carries an Assets.car.
 
 Run 1 of sitting 4 (48498245826, started by hand): the build failed on one error. Home's band loop was too large for the type checker ("unable to type-check this expression in reasonable time"), and under it BandRow's arguments were out of order. The loop is now split (OpenBand, closedBand, the two transitions). Cancelled at once. Run 2 (48499056303) builds, and the icon check passes.
 
@@ -529,12 +529,13 @@ What the workflow does (`.github/workflows/testflight.yml`, run by hand only, un
 Needed from the owner:
 1. A **team** App Store Connect API key with the **Admin** role, as three repository secrets: `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`. The steps are in sitting 4, "TestFlight lane".
 2. The app record in App Store Connect (bundle ID `org.artificial-minds.app`, name Artificial Minds), unless it exists.
-3. The final app icon (1024 by 1024, no transparency). The stand-in is the website's brain drawing on white.
+3. The final app icon (1024 by 1024, no transparency). The stand-in is the website's brain drawing on white. Done: see decision 3 below.
 4. Then: Actions, TestFlight, Run workflow. The build appears in TestFlight after Apple's processing (internal testers need no review).
 
 Already in place:
 - `ITSAppUsesNonExemptEncryption` NO (export compliance).
-- `UILaunchScreen`: a plain white launch, which matches the app's first frame.
+- `UILaunchScreen`: a plain white launch, which matches the app's first frame. Since 31 December 2026 that is so only when no opening plays (Reduce Motion, a link, an essay
+  that comes back). When the opening plays, the first frame is the red television.
 - Version 1.0, with the build number from the run.
 - The privacy manifest.
 - The privacy policy URL is live.
@@ -549,6 +550,11 @@ Not yet done:
 1. **The iPhone Duo keeps Apple's own side rail (option A).** No longer provisional.
 2. **"Send a message" opens the About page's form in Safari.** Final. The privacy label stays "Data Not Collected" (version 1 counts no visits, the owner's decision of 15 December 2026; "Data Not Linked to You" is kept in APP-PRIVACY.md, section D, for the release that turns counting on). On a device the row opens Safari whatever the counting line says; test builds open nothing (BuildFlags' `openMessageForm`). The app's own form (`MessageView`) stays in the code behind `Provisional.messageRoute = .inApp`, unused.
 3. **The brain drawing is the app icon.** Approved. The icon set was checked: light, dark and tinted, each 1024 by 1024 RGB with no alpha, in one single-size set (`App/Resources/Assets.xcassets/AppIcon.appiconset`). The dark one is the drawing in light lines on black; the tinted one is grey lines on black, which the system tints. Apple forbids transparency in the light icon only; none of the three has an alpha channel.
+   - Two icons came after it. First Astra's white paper brain on deep red, one picture for all appearances (`H-1024.png`). Since 31 December 2026 the icon is Gloss: a red television with two eyes,
+     also Astra's. It is a layered Icon Composer file, `Gloss.icon` at the root, and `ASSETCATALOG_COMPILER_APPICON_NAME` is `Gloss`. The system makes the dark, clear and tinted ones from it.
+   - The App Store takes the icon from the build. After the release a new icon needs a new version and a new review
+     ([Apple](https://developer.apple.com/help/app-store-connect/manage-app-information/add-an-app-icon/)).
+   - The website keeps the paper brain until the owner says otherwise. `favicon-brain.ico` must stay at its address whatever it shows: the app asks for it to learn that the site answers again (`AppModel.noteNetworkFailure`).
 
 **TestFlight, checked against the workflow:**
 - Bundle IDs: `org.artificial-minds.app` and `org.artificial-minds.app.widget`.

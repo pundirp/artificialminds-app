@@ -22,6 +22,7 @@ Written on 23 December 2026. Build 31 is `main` 52eec054, version 1.0, uploaded 
 
 7. **Owner.** Delete the app, install build N, and walk the eleven steps of `REVIEW-NOTES.md` on the iPhone. The widget, Spotlight and Airplane Mode have been checked on simulators at most.
 8. **Owner.** The same walk on an iPad, if he has one. Reviewers test on iPad too.
+   On both: look at the icon on the Home Screen in its default, dark, clear and tinted looks, and in Settings. Both eyes must be there in each. Then quit the app and start it from the icon. The television opens the app, and the whole opening takes 3.84 seconds. Start it once more and tap during the opening, and once with Reduce Motion on, where nothing plays.
 9. **Owner.** Install build N from TestFlight on his Mac and open an essay, a picture and Search. Nobody has tried the app on a Mac.
 
 ## The store pictures
@@ -38,7 +39,7 @@ Written on 23 December 2026. Build 31 is `main` 52eec054, version 1.0, uploaded 
 16. Pricing and Availability: free; countries, without China mainland unless he has its permits; Macs with Apple silicon on; Apple Vision Pro off (`LISTING.md` 15).
 17. If the form asks for an answer under the EU Digital Services Act, only the owner can give it.
 18. Version 1.0: both picture sets, promotional text, description, keywords, support address, copyright (`LISTING.md`).
-19. Build: choose build N.
+19. Build: choose build N. The App Store takes the icon from it, so check that the page shows the red television. After the release a new icon needs a new version and a new review ([Apple](https://developer.apple.com/help/app-store-connect/manage-app-information/add-an-app-icon/)).
 20. App Review Information: sign-in not required; his name, phone (with + and the country code) and email; the notes from `REVIEW-NOTES.md`.
 21. Version release: Manual, so that the "Download the free app" links go live on the same day.
 22. Add for Review, then **Submit for Review**. The status reads "Waiting for Review".

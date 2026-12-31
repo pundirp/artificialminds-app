@@ -56,6 +56,7 @@ No line of the block waits on a change. The four changes that an earlier version
 
 Left out of the block:
 - Universal links. The links file is live, and Apple's own copy of it answered on 23 December. If the owner sees a link open the app on his iPhone, this line can be added: "A link to an essay on artificial-minds.org, tapped in Messages or Notes, opens in the app."
+- The opening. The block says nothing about what a reviewer sees at the start, so no line of it became untrue on 31 December 2026, when the opening got the television of the app icon and went from 2.56 to 3.84 seconds. It plays on a cold start that comes to Home. A tap, a scroll or a key ends it, and with Reduce Motion it does not play (`Opening`). A sentence for it waits for the owner's word.
 - Macs with Apple silicon and the iPhone Duo. Neither has been tried on a real device.
 
 Before pasting, the owner or a tester walks all eleven steps on the submitted build after a fresh install.

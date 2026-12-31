@@ -35,6 +35,8 @@ Guideline 2.3 asks that screenshots reflect the app, 2.3.3 that they show the ap
 
 The changes these tiles waited for (the bar that hides on scroll, the share panel, the "..." menu, Search and Contents) are on `main` since 23 December. A tile that shows the "..." menu, the share panel or the end of an essay needs a retake too, since all three look different now. Thirteen gallery pictures were also swapped on 23 December, so look for the old ones.
 
+**The new icon and opening, 31 December 2026.** No tile has to change for them. All thirty were looked at (`iphone-round-29-ten-tiles-current`, `ipad-round-23-ten-tiles-current`, `duo-round-2-ten-tiles-current`): none shows the app icon or the opening. The brain on iPhone 07 is a drawing from an essay. Make no tile of the opening alone: guideline 2.3.3 asks for the app in use, and names the splash screen as what does not count.
+
 ## How to take a screen
 
 - Push to `submission/kit`, or ask the agent who works there. That agent was active on 23 December. The workflow runs on the owner's Mac and checks the size, the format and the hidden test labels of each file.
