@@ -135,6 +135,7 @@ struct OpeningOverlay: View {
                 .background(InputWatch())
                 .background { if !(Opening.shared.lifts && Self.overTheSidebar) { KeyWatch() } }
                 .allowsHitTesting(false).accessibilityHidden(true)
+                .overlay { if Opening.shared.arrival < Opening.lead { TouchStop().ignoresSafeArea().accessibilityHidden(true) } }
                 .onAppear { Opening.shared.start() }
                 .onChange(of: [model.tab.rawValue, model.openScreenKey, model.openHomeCard, "\(model.showSearch) \(model.showSettings) \(model.backToTop.count)"] as [String?]) {
                     Opening.shared.way()
@@ -277,6 +278,20 @@ private struct InputWatch: UIViewRepresentable {
         }
         override func canPrevent(_ other: UIGestureRecognizer) -> Bool { false }
         override func canBePrevented(by other: UIGestureRecognizer) -> Bool { false }
+    }
+}
+
+/// While the television is in sight a finger that comes down ends the opening and does nothing else: a reader taps the eyes, and not the card
+/// under them that they cannot see. The finger is this view's until it lifts. A scroll with a trackpad or a wheel, a key and VoiceOver go to Home.
+private struct TouchStop: UIViewRepresentable {
+    func makeUIView(context: Context) -> Stop { Stop() }
+    func updateUIView(_ v: Stop, context: Context) {}
+
+    final class Stop: UIView {
+        override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+            guard event?.type == .touches, !UIAccessibility.isVoiceOverRunning else { return nil }
+            return bounds.contains(point) ? self : nil
+        }
     }
 }
 

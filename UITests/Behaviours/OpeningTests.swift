@@ -215,8 +215,11 @@ final class OpeningTests: FingerCase {
         for x in [window.minX + 12, window.maxX - 12] {
             until("the television reaches the turned window's edge") { share(of: square(x, window.midY, 12)) { r, g, b in r > 60 && r - max(g, b) > 40 } > 0.9 }
         }
-        _ = latest("while the television stands there")
+        tap(tab("Latest"), "the Latest tab under the television")
         endedBy("a finger at -900")
+        sleep(1)
+        XCTAssertFalse(tab("Latest").isSelected, "a tap on the television does nothing on the Home that it hides")
+        _ = latest("once the television is gone")
 
         // An iPad has a trackpad and keys too.
         if isPad {
