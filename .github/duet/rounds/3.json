@@ -3594,7 +3594,7 @@
 {
 "do": "tap",
 "name": "y3-w4",
-"label": "Lift out “I” from “I am reading this sentence”",
+"label": "Lift out “I” from “I feel curious”",
 "settle": 1.5,
 "shot": true,
 "page": true

@@ -17,6 +17,7 @@ def conv(steps,opener=XP,side=False):
     for s in steps:
         d=s.get("do"); q=dict(s)
         if d=="rotate": side=s.get("to")!="portrait"
+        if str(s.get("name","")).endswith("w4") and "am reading" in str(s.get("label")): q["label"]=y.WORDS[3]      # the fourth of the four words
         if d=="line" and side: q["plain"]=True      # a raw finger lands elsewhere while the device lies on its side (WALK-14); XCTest's own does not
         if d=="line" and s.get("name") in("b2","r2"): q["plain"]=True
         if d in("open","live","inapp"):
