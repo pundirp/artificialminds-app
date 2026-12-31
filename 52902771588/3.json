@@ -1504,5 +1504,167 @@
 "do": "insafari",
 "name": "back"
 }
+],
+"se": [
+{
+"do": "live",
+"name": "io",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
+"has": "run on themselves",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "io-in1",
+"has": "Experiment 1",
+"type": "link",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "url",
+"name": "io-u1"
+},
+{
+"do": "bar",
+"name": "io-back1",
+"any": [
+"BackButton"
+],
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "url",
+"name": "io-v1"
+},
+{
+"do": "live",
+"name": "io",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
+"has": "run on themselves",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "io-in2",
+"has": "Experiment 2",
+"type": "link",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "url",
+"name": "io-u2"
+},
+{
+"do": "bar",
+"name": "io-back2",
+"any": [
+"BackButton"
+],
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "url",
+"name": "io-v2"
+},
+{
+"do": "live",
+"name": "io",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
+"has": "run on themselves",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "io-in3",
+"has": "Experiment 3",
+"type": "link",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "url",
+"name": "io-u3"
+},
+{
+"do": "bar",
+"name": "io-back3",
+"any": [
+"BackButton"
+],
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "url",
+"name": "io-v3"
+},
+{
+"do": "live",
+"name": "io",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
+"has": "run on themselves",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "io-in4",
+"has": "Experiment 4",
+"type": "link",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "url",
+"name": "io-u4"
+},
+{
+"do": "bar",
+"name": "io-back4",
+"any": [
+"BackButton"
+],
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "url",
+"name": "io-v4"
+},
+{
+"do": "live",
+"name": "io",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
+"has": "run on themselves",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "io-in5",
+"has": "Experiment 5",
+"type": "link",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "url",
+"name": "io-u5"
+},
+{
+"do": "bar",
+"name": "io-back5",
+"any": [
+"BackButton"
+],
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "url",
+"name": "io-v5"
+}
 ]
 }
