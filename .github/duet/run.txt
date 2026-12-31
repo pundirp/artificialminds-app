@@ -1,8 +1,8 @@
-Brief 19, job 1: the marker on its side and on the open Duo
+Brief 19, job 5: Load more twice, a finger that rests
 app: artificial-minds.org, live
-devices: se max duo mini
+devices: se duo mini
 site: 4792923b55847a1e6d7919b7707739ca18294eba
 wait: 5
 where: mac
 also-publish: 
-try: 141637
+try: 142505

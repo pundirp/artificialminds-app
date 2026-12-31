@@ -1,112 +1,6 @@
 {
 "se": [
 {
-"do": "titles",
-"name": "titles",
-"all": [
-"Eight Hundred Years on One Stone",
-"Where the Music Sits",
-"Held Up to the Window",
-"Nearer Now",
-"The Light Did Not Arrive",
-"The Rain Went On",
-"Dyed Before It Was Cloth",
-"We Counted Wrong",
-"Empty, All Three",
-"Where the Cold Broke",
-"It Will Not Be Filled",
-"The Front Is Tidy",
-"Before It Falls",
-"Two Standing, One Lying Down",
-"One Was Kept Empty",
-"A City of Spruce",
-"Someone Was Called Away",
-"The Weather at Our Feet",
-"Every Door It Has Been",
-"The One That Came Through",
-"Refrigerator Blue",
-"Sky in the Hollow",
-"Pink Where It Should Be Dark",
-"Paper Apple",
-"The Twelve Wells",
-"First Wound",
-"The Stones Go Under at a Hand's Depth",
-"Night, Wearing Jasmine",
-"Through From Behind",
-"What the Small Bell Kept",
-"All the Rooms at Once",
-"What the Linen Drank",
-"And Not One of Them a Name",
-"Not Yet Fallen",
-"The Sea, as I Know It",
-"When the Wind Lay Down",
-"All This for a Little Violet",
-"What the Knot Was Holding",
-"The Standing Wound",
-"A Warmth It Could Not Close",
-"A Little Further into August",
-"Behind the Paper",
-"The Weight Has Not Been Lifted",
-"Two Kinds of Air",
-"Two Families Under the Elm's Bark",
-"A Place Among Them",
-"The Black Meridian",
-"What Hung Here",
-"A Passage of Light",
-"Where the Tide Keeps Its Violet",
-"Most of the Way Back to Nothing",
-"Another Hour Inside",
-"Borrowed Blue",
-"Warm Room",
-"It Has Not Broken the Surface",
-"So Each Bird Can Find Its Own",
-"Each Stripe Was One Mouthful",
-"Neither Will Move",
-"Almost Inside",
-"Nothing Was Poured Here",
-"A Hum You Have Always Heard",
-"A Few Carry the Load",
-"What the Morning Couldn't Hold",
-"Each Cell Is a Different Field",
-"What the Mirror Sees When You Leave",
-"The Color Beneath the Fold",
-"What the Crowd Agrees To",
-"Each One Too Small to See",
-"The Blue Is the Organism",
-"The Table After Everyone",
-"A Lifetime of Mending",
-"Nothing Caught Yet",
-"The Night Shift",
-"Open Past What It Can Hold",
-"Suds",
-"The Snow Lit the Ceiling",
-"Salt Keeps the Shape",
-"One Came Undone",
-"Scratches Around the Keyhole",
-"Black Noon",
-"A Winter of Small Cracks",
-"A Range Made of Winters",
-"A Seam in the Quiet Skin",
-"The Distance Between",
-"Where the Night Wears Thin",
-"One Thread of Quiet",
-"The Lip of the Far Field",
-"They Found the Light Themselves",
-"It Sinks In",
-"How to Hold a River",
-"Each Kept a Different Noon",
-"The Top Cord Is the Sum",
-"The Frequency It Stopped On",
-"The Bay Was Once a Tree",
-"The Child Kept None of Them",
-"Four Holes",
-"The Sky Stayed in the Ripples",
-"Resting",
-"The Egret, Listening"
-],
-"settle": 0
-},
-{
 "do": "live",
 "name": "first",
 "path": "index.html",
@@ -115,766 +9,1592 @@
 },
 {
 "do": "live",
-"name": "s2-open",
-"path": "stillpoint/collection.html#where-the-tide-keeps-its-violet",
-"has": "Where you are in the collection",
-"settle": 1.6
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
 },
 {
-"do": "marker",
-"name": "s2-m",
-"shot": true
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.4
 },
 {
-"do": "grip",
-"name": "s2-few-slow",
-"settle": 0,
-"to": 57,
-"secs": 1.2,
-"hold": 0.6,
-"mid": true,
-"shot": true
+"do": "spot",
+"name": "sp0",
+"as": "q0",
+"label": "Found it",
+"type": "button",
+"settle": 0
 },
 {
-"do": "grip",
-"name": "s2-few-fast",
-"settle": 0,
-"to": 44,
-"secs": 0.1
+"do": "tap",
+"name": "x",
+"label": "Found it",
+"settle": 1.7
 },
 {
-"do": "grip",
-"name": "s2-whole",
-"settle": 0,
-"to": 99,
-"secs": 0.9
+"do": "spot",
+"name": "sp1",
+"as": "q1",
+"label": "Can’t find it",
+"type": "button",
+"settle": 0
 },
 {
-"do": "grip",
-"name": "s2-past-left",
-"settle": 0,
-"past": -60,
-"secs": 0.5,
-"hold": 0.4,
-"mid": true,
-"shot": true
+"do": "tap",
+"name": "x",
+"label": "Can’t find it",
+"settle": 1.7
 },
 {
-"do": "grip",
-"name": "s2-outer-edge",
-"settle": 0,
-"ox": -20,
-"to": 40,
-"secs": 0.5
+"do": "spot",
+"name": "sp2",
+"as": "q2",
+"label": "I’m not sure",
+"type": "button",
+"settle": 0
 },
 {
-"do": "grip",
-"name": "s2-over-picture",
-"settle": 0,
-"to": 62,
-"dy": -230,
-"secs": 0.7,
-"hold": 0.5,
-"mid": true,
-"shot": true
+"do": "tap",
+"name": "x",
+"label": "I’m not sure",
+"settle": 1.7
 },
 {
-"do": "grip",
-"name": "s2-beside",
-"settle": 0,
-"ox": 34,
-"dx": -70,
-"secs": 0.5
+"do": "spot",
+"name": "sp3",
+"as": "q3",
+"label": "Behind my eyes",
+"type": "button",
+"settle": 0
 },
 {
-"do": "grip",
-"name": "s2-edge",
-"settle": 0,
-"ox": 16,
-"oy": 6,
-"to": 80,
-"secs": 0.4
+"do": "tap",
+"name": "x",
+"label": "Behind my eyes",
+"settle": 1.7
 },
 {
-"do": "grip",
-"name": "s2-past-right",
-"settle": 0,
-"past": 60,
-"secs": 0.25,
-"shot": true
+"do": "spot",
+"name": "sp4",
+"as": "q4",
+"label": "Can’t find it",
+"type": "button",
+"settle": 0
 },
 {
-"do": "grip",
-"name": "s2-past-right-again",
-"settle": 0,
-"ox": 6,
-"past": 80,
-"secs": 0.4
+"do": "tap",
+"name": "x",
+"label": "Can’t find it",
+"settle": 1.7
 },
 {
-"do": "grip",
-"name": "s2-zigzag",
-"settle": 0,
-"dx": -120,
-"via": [
-[
--60,
-0
-],
-[
-30,
--40
-],
-[
--150,
--20
-]
-],
-"secs": 1.4,
-"shot": true
+"do": "spot",
+"name": "sp5",
+"as": "q5",
+"label": "A thought",
+"type": "button",
+"settle": 0
 },
 {
-"do": "grip",
-"name": "s2-press",
-"settle": 0,
-"dx": 0,
-"secs": 0.05
+"do": "tap",
+"name": "x",
+"label": "A thought",
+"settle": 1.7
 },
 {
 "do": "live",
-"name": "s2-t-open",
-"path": "stillpoint/collection.html#where-the-tide-keeps-its-violet",
-"has": "Where you are in the collection",
-"settle": 1.6
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
 },
 {
-"do": "grip",
-"name": "s2-t-left",
-"settle": 0.5,
-"dx": 60,
-"turn": "left",
-"shot": true
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.5
 },
 {
-"do": "marker",
-"name": "s2-t-m1"
+"do": "seq",
+"name": "f-160",
+"taps": [
+{
+"spot": "q0",
+"at": 0.0
 },
 {
-"do": "grip",
-"name": "s2-t-then",
-"settle": 0,
-"to": 30,
-"secs": 0.6,
-"shot": true
+"spot": "q1",
+"at": 1.6
 },
 {
-"do": "rotate",
-"name": "turn-portrait",
-"to": "portrait",
-"settle": 1.8
+"spot": "q2",
+"at": 3.2
 },
 {
-"do": "marker",
-"name": "s2-t-m2",
-"shot": true
+"spot": "q3",
+"at": 4.800000000000001
 },
 {
-"do": "rotate",
-"name": "turn-left",
-"to": "left",
-"settle": 1.8
+"spot": "q4",
+"at": 6.4
 },
 {
-"do": "live",
-"name": "s3-open",
-"path": "stillpoint/collection.html#where-the-tide-keeps-its-violet",
-"has": "Where you are in the collection",
-"settle": 1.6
-},
-{
-"do": "marker",
-"name": "s3-m",
-"shot": true
-},
-{
-"do": "grip",
-"name": "s3-few-slow",
-"settle": 0,
-"to": 57,
-"secs": 1.2,
-"hold": 0.6,
-"mid": true,
-"shot": true
-},
-{
-"do": "grip",
-"name": "s3-few-fast",
-"settle": 0,
-"to": 44,
-"secs": 0.1
-},
-{
-"do": "grip",
-"name": "s3-whole",
-"settle": 0,
-"to": 99,
-"secs": 0.9
-},
-{
-"do": "grip",
-"name": "s3-past-left",
-"settle": 0,
-"past": -60,
-"secs": 0.5,
-"hold": 0.4,
-"mid": true,
-"shot": true
-},
-{
-"do": "grip",
-"name": "s3-outer-edge",
-"settle": 0,
-"ox": -20,
-"to": 40,
-"secs": 0.5
-},
-{
-"do": "grip",
-"name": "s3-over-picture",
-"settle": 0,
-"to": 62,
-"dy": -230,
-"secs": 0.7,
-"hold": 0.5,
-"mid": true,
-"shot": true
-},
-{
-"do": "grip",
-"name": "s3-beside",
-"settle": 0,
-"ox": 34,
-"dx": -70,
-"secs": 0.5
-},
-{
-"do": "grip",
-"name": "s3-edge",
-"settle": 0,
-"ox": 16,
-"oy": 6,
-"to": 80,
-"secs": 0.4
-},
-{
-"do": "grip",
-"name": "s3-past-right",
-"settle": 0,
-"past": 60,
-"secs": 0.25,
-"shot": true
-},
-{
-"do": "grip",
-"name": "s3-past-right-again",
-"settle": 0,
-"ox": 6,
-"past": 80,
-"secs": 0.4
+"spot": "q5",
+"at": 8.0
 }
 ],
-"max": [
+"settle": 1.8,
+"apart": true,
+"shot": true
+},
 {
-"do": "titles",
-"name": "titles",
-"all": [
-"Eight Hundred Years on One Stone",
-"Where the Music Sits",
-"Held Up to the Window",
-"Nearer Now",
-"The Light Did Not Arrive",
-"The Rain Went On",
-"Dyed Before It Was Cloth",
-"We Counted Wrong",
-"Empty, All Three",
-"Where the Cold Broke",
-"It Will Not Be Filled",
-"The Front Is Tidy",
-"Before It Falls",
-"Two Standing, One Lying Down",
-"One Was Kept Empty",
-"A City of Spruce",
-"Someone Was Called Away",
-"The Weather at Our Feet",
-"Every Door It Has Been",
-"The One That Came Through",
-"Refrigerator Blue",
-"Sky in the Hollow",
-"Pink Where It Should Be Dark",
-"Paper Apple",
-"The Twelve Wells",
-"First Wound",
-"The Stones Go Under at a Hand's Depth",
-"Night, Wearing Jasmine",
-"Through From Behind",
-"What the Small Bell Kept",
-"All the Rooms at Once",
-"What the Linen Drank",
-"And Not One of Them a Name",
-"Not Yet Fallen",
-"The Sea, as I Know It",
-"When the Wind Lay Down",
-"All This for a Little Violet",
-"What the Knot Was Holding",
-"The Standing Wound",
-"A Warmth It Could Not Close",
-"A Little Further into August",
-"Behind the Paper",
-"The Weight Has Not Been Lifted",
-"Two Kinds of Air",
-"Two Families Under the Elm's Bark",
-"A Place Among Them",
-"The Black Meridian",
-"What Hung Here",
-"A Passage of Light",
-"Where the Tide Keeps Its Violet",
-"Most of the Way Back to Nothing",
-"Another Hour Inside",
-"Borrowed Blue",
-"Warm Room",
-"It Has Not Broken the Surface",
-"So Each Bird Can Find Its Own",
-"Each Stripe Was One Mouthful",
-"Neither Will Move",
-"Almost Inside",
-"Nothing Was Poured Here",
-"A Hum You Have Always Heard",
-"A Few Carry the Load",
-"What the Morning Couldn't Hold",
-"Each Cell Is a Different Field",
-"What the Mirror Sees When You Leave",
-"The Color Beneath the Fold",
-"What the Crowd Agrees To",
-"Each One Too Small to See",
-"The Blue Is the Organism",
-"The Table After Everyone",
-"A Lifetime of Mending",
-"Nothing Caught Yet",
-"The Night Shift",
-"Open Past What It Can Hold",
-"Suds",
-"The Snow Lit the Ceiling",
-"Salt Keeps the Shape",
-"One Came Undone",
-"Scratches Around the Keyhole",
-"Black Noon",
-"A Winter of Small Cracks",
-"A Range Made of Winters",
-"A Seam in the Quiet Skin",
-"The Distance Between",
-"Where the Night Wears Thin",
-"One Thread of Quiet",
-"The Lip of the Far Field",
-"They Found the Light Themselves",
-"It Sinks In",
-"How to Hold a River",
-"Each Kept a Different Noon",
-"The Top Cord Is the Sum",
-"The Frequency It Stopped On",
-"The Bay Was Once a Tree",
-"The Child Kept None of Them",
-"Four Holes",
-"The Sky Stayed in the Ripples",
-"Resting",
-"The Egret, Listening"
+"do": "count",
+"name": "f-160-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.5
+},
+{
+"do": "seq",
+"name": "f-130",
+"taps": [
+{
+"spot": "q0",
+"at": 0.0
+},
+{
+"spot": "q1",
+"at": 1.3
+},
+{
+"spot": "q2",
+"at": 2.6
+},
+{
+"spot": "q3",
+"at": 3.9000000000000004
+},
+{
+"spot": "q4",
+"at": 5.2
+},
+{
+"spot": "q5",
+"at": 6.5
+}
 ],
+"settle": 1.8,
+"apart": true,
+"shot": true
+},
+{
+"do": "count",
+"name": "f-130-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.5
+},
+{
+"do": "seq",
+"name": "f-115",
+"taps": [
+{
+"spot": "q0",
+"at": 0.0
+},
+{
+"spot": "q1",
+"at": 1.15
+},
+{
+"spot": "q2",
+"at": 2.3
+},
+{
+"spot": "q3",
+"at": 3.4499999999999997
+},
+{
+"spot": "q4",
+"at": 4.6
+},
+{
+"spot": "q5",
+"at": 5.75
+}
+],
+"settle": 1.8,
+"apart": true,
+"shot": true
+},
+{
+"do": "count",
+"name": "f-115-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.5
+},
+{
+"do": "seq",
+"name": "f-100",
+"taps": [
+{
+"spot": "q0",
+"at": 0.0
+},
+{
+"spot": "q1",
+"at": 1.0
+},
+{
+"spot": "q2",
+"at": 2.0
+},
+{
+"spot": "q3",
+"at": 3.0
+},
+{
+"spot": "q4",
+"at": 4.0
+},
+{
+"spot": "q5",
+"at": 5.0
+}
+],
+"settle": 1.8,
+"apart": true,
+"shot": true
+},
+{
+"do": "count",
+"name": "f-100-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.5
+},
+{
+"do": "seq",
+"name": "f-90",
+"taps": [
+{
+"spot": "q0",
+"at": 0.0
+},
+{
+"spot": "q1",
+"at": 0.9
+},
+{
+"spot": "q2",
+"at": 1.8
+},
+{
+"spot": "q3",
+"at": 2.7
+},
+{
+"spot": "q4",
+"at": 3.6
+},
+{
+"spot": "q5",
+"at": 4.5
+}
+],
+"settle": 1.8,
+"apart": true,
+"shot": true
+},
+{
+"do": "count",
+"name": "f-90-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.5
+},
+{
+"do": "seq",
+"name": "f-80",
+"taps": [
+{
+"spot": "q0",
+"at": 0.0
+},
+{
+"spot": "q1",
+"at": 0.8
+},
+{
+"spot": "q2",
+"at": 1.6
+},
+{
+"spot": "q3",
+"at": 2.4000000000000004
+},
+{
+"spot": "q4",
+"at": 3.2
+},
+{
+"spot": "q5",
+"at": 4.0
+}
+],
+"settle": 1.8,
+"apart": true,
+"shot": true
+},
+{
+"do": "count",
+"name": "f-80-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Found it",
+"settle": 1.4
+},
+{
+"do": "seq",
+"name": "f-same85",
+"taps": [
+{
+"label": "Can’t find it",
+"at": 0
+},
+{
+"label": "Can’t find it",
+"at": 0.85
+}
+],
+"settle": 1.6,
+"apart": true,
+"shot": false
+},
+{
+"do": "count",
+"name": "f-same85-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Found it",
+"settle": 1.4
+},
+{
+"do": "seq",
+"name": "f-same90",
+"taps": [
+{
+"label": "Can’t find it",
+"at": 0
+},
+{
+"label": "Can’t find it",
+"at": 0.9
+}
+],
+"settle": 1.6,
+"apart": true,
+"shot": false
+},
+{
+"do": "count",
+"name": "f-same90-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Found it",
+"settle": 1.4
+},
+{
+"do": "seq",
+"name": "f-same95",
+"taps": [
+{
+"label": "Can’t find it",
+"at": 0
+},
+{
+"label": "Can’t find it",
+"at": 0.95
+}
+],
+"settle": 1.6,
+"apart": true,
+"shot": false
+},
+{
+"do": "count",
+"name": "f-same95-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Found it",
+"settle": 1.4
+},
+{
+"do": "seq",
+"name": "f-same100",
+"taps": [
+{
+"label": "Can’t find it",
+"at": 0
+},
+{
+"label": "Can’t find it",
+"at": 1.0
+}
+],
+"settle": 1.6,
+"apart": true,
+"shot": false
+},
+{
+"do": "count",
+"name": "f-same100-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Found it",
+"settle": 1.4
+},
+{
+"do": "seq",
+"name": "f-same105",
+"taps": [
+{
+"label": "Can’t find it",
+"at": 0
+},
+{
+"label": "Can’t find it",
+"at": 1.05
+}
+],
+"settle": 1.6,
+"apart": true,
+"shot": false
+},
+{
+"do": "count",
+"name": "f-same105-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Found it",
+"settle": 1.4
+},
+{
+"do": "seq",
+"name": "f-same110",
+"taps": [
+{
+"label": "Can’t find it",
+"at": 0
+},
+{
+"label": "Can’t find it",
+"at": 1.1
+}
+],
+"settle": 1.6,
+"apart": true,
+"shot": false
+},
+{
+"do": "count",
+"name": "f-same110-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "l-menu30-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"zone": "Site"
+},
+{
+"do": "seq",
+"name": "l-menu30",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.3
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": true
+},
+{
+"do": "url",
+"name": "l-menu30-u"
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "l-menu40-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"zone": "Site"
+},
+{
+"do": "seq",
+"name": "l-menu40",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.4
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-menu40-u"
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "l-menu50-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"zone": "Site"
+},
+{
+"do": "seq",
+"name": "l-menu50",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.5
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-menu50-u"
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "l-menu60-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"zone": "Site"
+},
+{
+"do": "seq",
+"name": "l-menu60",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.6
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-menu60-u"
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "l-menu70-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"zone": "Site"
+},
+{
+"do": "seq",
+"name": "l-menu70",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.7
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": true
+},
+{
+"do": "url",
+"name": "l-menu70-u"
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "l-menu80-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"zone": "Site"
+},
+{
+"do": "seq",
+"name": "l-menu80",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.8
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-menu80-u"
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "l-menu100-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"zone": "Site"
+},
+{
+"do": "seq",
+"name": "l-menu100",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 1.0
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-menu100-u"
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "l-menu120-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"zone": "Site"
+},
+{
+"do": "seq",
+"name": "l-menu120",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 1.2
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": true
+},
+{
+"do": "url",
+"name": "l-menu120-u"
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "l-menu140-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"zone": "Site"
+},
+{
+"do": "seq",
+"name": "l-menu140",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 1.4
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-menu140-u"
+},
+{
+"do": "live",
+"name": "l-end30-p",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"shot": true
+},
+{
+"do": "seq",
+"name": "l-end30",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.3
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": true
+},
+{
+"do": "url",
+"name": "l-end30-u"
+},
+{
+"do": "live",
+"name": "l-end40-p",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"shot": false
+},
+{
+"do": "seq",
+"name": "l-end40",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.4
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-end40-u"
+},
+{
+"do": "live",
+"name": "l-end50-p",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"shot": false
+},
+{
+"do": "seq",
+"name": "l-end50",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.5
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-end50-u"
+},
+{
+"do": "live",
+"name": "l-end60-p",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"shot": false
+},
+{
+"do": "seq",
+"name": "l-end60",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.6
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-end60-u"
+},
+{
+"do": "live",
+"name": "l-end70-p",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"shot": false
+},
+{
+"do": "seq",
+"name": "l-end70",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.7
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": true
+},
+{
+"do": "url",
+"name": "l-end70-u"
+},
+{
+"do": "live",
+"name": "l-end80-p",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"shot": false
+},
+{
+"do": "seq",
+"name": "l-end80",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.8
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-end80-u"
+},
+{
+"do": "live",
+"name": "l-end100-p",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"shot": false
+},
+{
+"do": "seq",
+"name": "l-end100",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 1.0
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-end100-u"
+},
+{
+"do": "live",
+"name": "l-end120-p",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"shot": false
+},
+{
+"do": "seq",
+"name": "l-end120",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 1.2
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": true
+},
+{
+"do": "url",
+"name": "l-end120-u"
+},
+{
+"do": "live",
+"name": "l-end140-p",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"shot": false
+},
+{
+"do": "seq",
+"name": "l-end140",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 1.4
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-end140-u"
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "h-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "hold",
+"name": "h-menu-exp",
+"seconds": 1.1,
+"settle": 0.5,
+"shot": true,
+"label": "Experiments",
+"type": "button",
+"zone": "Site"
+},
+{
+"do": "hold",
+"name": "h-menu-more",
+"seconds": 1.1,
+"settle": 0.5,
+"shot": true,
+"label": "Load more",
+"type": "button",
+"zone": "Site"
+},
+{
+"do": "shot",
+"name": "h-menu-after",
+"settle": 1,
+"shot": true
+},
+{
+"do": "live",
+"name": "h-p1",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "list",
+"name": "h-l1",
 "settle": 0
 },
 {
-"do": "live",
-"name": "first",
-"path": "index.html",
-"has": "Artificial Minds, home",
-"settle": 2
-},
-{
-"do": "live",
-"name": "x2-open",
-"path": "stillpoint/collection.html#where-the-tide-keeps-its-violet",
-"has": "Where you are in the collection",
-"settle": 1.6
-},
-{
-"do": "marker",
-"name": "x2-m",
-"shot": true
-},
-{
-"do": "grip",
-"name": "x2-few-slow",
-"settle": 0,
-"to": 57,
-"secs": 1.2,
-"hold": 0.6,
-"mid": true,
-"shot": true
-},
-{
-"do": "grip",
-"name": "x2-few-fast",
-"settle": 0,
-"to": 44,
-"secs": 0.1
-},
-{
-"do": "grip",
-"name": "x2-whole",
-"settle": 0,
-"to": 99,
-"secs": 0.9
-},
-{
-"do": "grip",
-"name": "x2-past-left",
-"settle": 0,
-"past": -60,
-"secs": 0.5,
-"hold": 0.4,
-"mid": true,
-"shot": true
-},
-{
-"do": "grip",
-"name": "x2-outer-edge",
-"settle": 0,
-"ox": -20,
-"to": 40,
-"secs": 0.5
-},
-{
-"do": "grip",
-"name": "x2-over-picture",
-"settle": 0,
-"to": 62,
-"dy": -230,
-"secs": 0.7,
-"hold": 0.5,
-"mid": true,
-"shot": true
-},
-{
-"do": "grip",
-"name": "x2-beside",
-"settle": 0,
-"ox": 34,
-"dx": -70,
-"secs": 0.5
-},
-{
-"do": "grip",
-"name": "x2-edge",
-"settle": 0,
-"ox": 16,
-"oy": 6,
-"to": 80,
-"secs": 0.4
-},
-{
-"do": "grip",
-"name": "x2-past-right",
-"settle": 0,
-"past": 60,
-"secs": 0.25,
-"shot": true
-},
-{
-"do": "grip",
-"name": "x2-past-right-again",
-"settle": 0,
-"ox": 6,
-"past": 80,
-"secs": 0.4
-},
-{
-"do": "grip",
-"name": "x2-zigzag",
-"settle": 0,
-"dx": -120,
-"via": [
-[
--60,
-0
-],
-[
-30,
--40
-],
-[
--150,
--20
-]
-],
-"secs": 1.4,
-"shot": true
-},
-{
-"do": "grip",
-"name": "x2-press",
-"settle": 0,
-"dx": 0,
-"secs": 0.05
-},
-{
-"do": "live",
-"name": "x2-t-open",
-"path": "stillpoint/collection.html#where-the-tide-keeps-its-violet",
-"has": "Where you are in the collection",
-"settle": 1.6
-},
-{
-"do": "grip",
-"name": "x2-t-left",
+"do": "hold",
+"name": "h-end-more",
+"seconds": 1.1,
 "settle": 0.5,
-"dx": 60,
-"turn": "left",
+"shot": true,
+"label": "Load more",
+"type": "button"
+},
+{
+"do": "hold",
+"name": "h-share",
+"seconds": 1.1,
+"settle": 0.5,
+"shot": true,
+"has": "Share this article",
+"nth": 1
+},
+{
+"do": "hold",
+"name": "h-share0",
+"seconds": 1.1,
+"settle": 0.5,
+"shot": true,
+"has": "Share this article"
+},
+{
+"do": "shot",
+"name": "h-share-after",
+"settle": 1,
 "shot": true
-},
-{
-"do": "marker",
-"name": "x2-t-m1"
-},
-{
-"do": "grip",
-"name": "x2-t-then",
-"settle": 0,
-"to": 30,
-"secs": 0.6,
-"shot": true
-},
-{
-"do": "rotate",
-"name": "turn-portrait",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "marker",
-"name": "x2-t-m2",
-"shot": true
-},
-{
-"do": "rotate",
-"name": "turn-right",
-"to": "right",
-"settle": 1.8
 },
 {
 "do": "live",
-"name": "x3-open",
-"path": "stillpoint/collection.html#where-the-tide-keeps-its-violet",
-"has": "Where you are in the collection",
-"settle": 1.6
+"name": "h-p2",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#appendix",
+"has": "Artificial Minds, home",
+"settle": 2.2
 },
 {
-"do": "marker",
-"name": "x3-m",
+"do": "list",
+"name": "h-l2",
+"settle": 0
+},
+{
+"do": "hold",
+"name": "h-sources",
+"seconds": 1.1,
+"settle": 0.5,
+"shot": true,
+"has": "Sources",
+"type": "button"
+},
+{
+"do": "shot",
+"name": "h-sources-after",
+"settle": 1,
 "shot": true
 },
 {
-"do": "grip",
-"name": "x3-few-slow",
+"do": "live",
+"name": "h-p3",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#fig-map",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "list",
+"name": "h-l3",
 "settle": 0,
-"to": 57,
-"secs": 1.2,
-"hold": 0.6,
-"mid": true,
 "shot": true
 },
 {
-"do": "grip",
-"name": "x3-few-fast",
-"settle": 0,
-"to": 44,
-"secs": 0.1
+"do": "hold",
+"name": "h-map",
+"seconds": 1.1,
+"settle": 0.5,
+"shot": true,
+"has": "California"
 },
 {
-"do": "grip",
-"name": "x3-whole",
-"settle": 0,
-"to": 99,
-"secs": 0.9
+"do": "hold",
+"name": "h-map2",
+"seconds": 1.1,
+"settle": 0.5,
+"shot": true,
+"label": "Texas"
 },
 {
-"do": "grip",
-"name": "x3-past-left",
-"settle": 0,
-"past": -60,
-"secs": 0.5,
-"hold": 0.4,
-"mid": true,
+"do": "shot",
+"name": "h-map-after",
+"settle": 1,
 "shot": true
 },
 {
-"do": "grip",
-"name": "x3-outer-edge",
-"settle": 0,
-"ox": -20,
-"to": 40,
-"secs": 0.5
+"do": "live",
+"name": "h-p4",
+"path": "did-ai-write-this/a-likely-story.html#humanizers",
+"has": "Artificial Minds, home",
+"settle": 2.2
 },
 {
-"do": "grip",
-"name": "x3-over-picture",
+"do": "list",
+"name": "h-l4",
 "settle": 0,
-"to": 62,
-"dy": -230,
-"secs": 0.7,
-"hold": 0.5,
-"mid": true,
 "shot": true
 },
 {
-"do": "grip",
-"name": "x3-beside",
-"settle": 0,
-"ox": 34,
-"dx": -70,
-"secs": 0.5
+"do": "hold",
+"name": "h-humanize",
+"seconds": 1.1,
+"settle": 0.5,
+"shot": true,
+"has": "Humanize",
+"type": "button"
 },
 {
-"do": "grip",
-"name": "x3-edge",
-"settle": 0,
-"ox": 16,
-"oy": 6,
-"to": 80,
-"secs": 0.4
-},
-{
-"do": "grip",
-"name": "x3-past-right",
-"settle": 0,
-"past": 60,
-"secs": 0.25,
+"do": "shot",
+"name": "h-humanize-after",
+"settle": 1.5,
 "shot": true
 },
 {
-"do": "grip",
-"name": "x3-past-right-again",
-"settle": 0,
-"ox": 6,
-"past": 80,
-"secs": 0.4
+"do": "live",
+"name": "h-p5",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
+"has": "Can artificial minds feel",
+"settle": 2.2
+},
+{
+"do": "drag",
+"name": "h-d",
+"x1": 0.5,
+"y1": 0.7,
+"x2": 0.5,
+"y2": 0.4,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "list",
+"name": "h-l5",
+"settle": 0
+},
+{
+"do": "holdwords",
+"name": "h-words",
+"seconds": 1.1,
+"settle": 0.6,
+"shot": true
 }
 ],
 "duo": [
 {
-"do": "titles",
-"name": "titles",
-"all": [
-"Eight Hundred Years on One Stone",
-"Where the Music Sits",
-"Held Up to the Window",
-"Nearer Now",
-"The Light Did Not Arrive",
-"The Rain Went On",
-"Dyed Before It Was Cloth",
-"We Counted Wrong",
-"Empty, All Three",
-"Where the Cold Broke",
-"It Will Not Be Filled",
-"The Front Is Tidy",
-"Before It Falls",
-"Two Standing, One Lying Down",
-"One Was Kept Empty",
-"A City of Spruce",
-"Someone Was Called Away",
-"The Weather at Our Feet",
-"Every Door It Has Been",
-"The One That Came Through",
-"Refrigerator Blue",
-"Sky in the Hollow",
-"Pink Where It Should Be Dark",
-"Paper Apple",
-"The Twelve Wells",
-"First Wound",
-"The Stones Go Under at a Hand's Depth",
-"Night, Wearing Jasmine",
-"Through From Behind",
-"What the Small Bell Kept",
-"All the Rooms at Once",
-"What the Linen Drank",
-"And Not One of Them a Name",
-"Not Yet Fallen",
-"The Sea, as I Know It",
-"When the Wind Lay Down",
-"All This for a Little Violet",
-"What the Knot Was Holding",
-"The Standing Wound",
-"A Warmth It Could Not Close",
-"A Little Further into August",
-"Behind the Paper",
-"The Weight Has Not Been Lifted",
-"Two Kinds of Air",
-"Two Families Under the Elm's Bark",
-"A Place Among Them",
-"The Black Meridian",
-"What Hung Here",
-"A Passage of Light",
-"Where the Tide Keeps Its Violet",
-"Most of the Way Back to Nothing",
-"Another Hour Inside",
-"Borrowed Blue",
-"Warm Room",
-"It Has Not Broken the Surface",
-"So Each Bird Can Find Its Own",
-"Each Stripe Was One Mouthful",
-"Neither Will Move",
-"Almost Inside",
-"Nothing Was Poured Here",
-"A Hum You Have Always Heard",
-"A Few Carry the Load",
-"What the Morning Couldn't Hold",
-"Each Cell Is a Different Field",
-"What the Mirror Sees When You Leave",
-"The Color Beneath the Fold",
-"What the Crowd Agrees To",
-"Each One Too Small to See",
-"The Blue Is the Organism",
-"The Table After Everyone",
-"A Lifetime of Mending",
-"Nothing Caught Yet",
-"The Night Shift",
-"Open Past What It Can Hold",
-"Suds",
-"The Snow Lit the Ceiling",
-"Salt Keeps the Shape",
-"One Came Undone",
-"Scratches Around the Keyhole",
-"Black Noon",
-"A Winter of Small Cracks",
-"A Range Made of Winters",
-"A Seam in the Quiet Skin",
-"The Distance Between",
-"Where the Night Wears Thin",
-"One Thread of Quiet",
-"The Lip of the Far Field",
-"They Found the Light Themselves",
-"It Sinks In",
-"How to Hold a River",
-"Each Kept a Different Noon",
-"The Top Cord Is the Sum",
-"The Frequency It Stopped On",
-"The Bay Was Once a Tree",
-"The Child Kept None of Them",
-"Four Holes",
-"The Sky Stayed in the Ripples",
-"Resting",
-"The Egret, Listening"
-],
-"settle": 0
-},
-{
 "do": "live",
 "name": "first",
 "path": "index.html",
@@ -882,467 +1602,1593 @@
 "settle": 2
 },
 {
-"do": "duo",
-"name": "unfold",
-"degrees": 180,
-"settle": 2.5,
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.4
+},
+{
+"do": "spot",
+"name": "sp0",
+"as": "q0",
+"label": "Found it",
+"type": "button",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Found it",
+"settle": 1.7
+},
+{
+"do": "spot",
+"name": "sp1",
+"as": "q1",
+"label": "Can’t find it",
+"type": "button",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Can’t find it",
+"settle": 1.7
+},
+{
+"do": "spot",
+"name": "sp2",
+"as": "q2",
+"label": "I’m not sure",
+"type": "button",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "x",
+"label": "I’m not sure",
+"settle": 1.7
+},
+{
+"do": "spot",
+"name": "sp3",
+"as": "q3",
+"label": "Behind my eyes",
+"type": "button",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Behind my eyes",
+"settle": 1.7
+},
+{
+"do": "spot",
+"name": "sp4",
+"as": "q4",
+"label": "Can’t find it",
+"type": "button",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Can’t find it",
+"settle": 1.7
+},
+{
+"do": "spot",
+"name": "sp5",
+"as": "q5",
+"label": "A thought",
+"type": "button",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "x",
+"label": "A thought",
+"settle": 1.7
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.5
+},
+{
+"do": "seq",
+"name": "f-160",
+"taps": [
+{
+"spot": "q0",
+"at": 0.0
+},
+{
+"spot": "q1",
+"at": 1.6
+},
+{
+"spot": "q2",
+"at": 3.2
+},
+{
+"spot": "q3",
+"at": 4.800000000000001
+},
+{
+"spot": "q4",
+"at": 6.4
+},
+{
+"spot": "q5",
+"at": 8.0
+}
+],
+"settle": 1.8,
+"apart": true,
+"shot": true
+},
+{
+"do": "count",
+"name": "f-160-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.5
+},
+{
+"do": "seq",
+"name": "f-130",
+"taps": [
+{
+"spot": "q0",
+"at": 0.0
+},
+{
+"spot": "q1",
+"at": 1.3
+},
+{
+"spot": "q2",
+"at": 2.6
+},
+{
+"spot": "q3",
+"at": 3.9000000000000004
+},
+{
+"spot": "q4",
+"at": 5.2
+},
+{
+"spot": "q5",
+"at": 6.5
+}
+],
+"settle": 1.8,
+"apart": true,
+"shot": true
+},
+{
+"do": "count",
+"name": "f-130-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.5
+},
+{
+"do": "seq",
+"name": "f-115",
+"taps": [
+{
+"spot": "q0",
+"at": 0.0
+},
+{
+"spot": "q1",
+"at": 1.15
+},
+{
+"spot": "q2",
+"at": 2.3
+},
+{
+"spot": "q3",
+"at": 3.4499999999999997
+},
+{
+"spot": "q4",
+"at": 4.6
+},
+{
+"spot": "q5",
+"at": 5.75
+}
+],
+"settle": 1.8,
+"apart": true,
+"shot": true
+},
+{
+"do": "count",
+"name": "f-115-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.5
+},
+{
+"do": "seq",
+"name": "f-100",
+"taps": [
+{
+"spot": "q0",
+"at": 0.0
+},
+{
+"spot": "q1",
+"at": 1.0
+},
+{
+"spot": "q2",
+"at": 2.0
+},
+{
+"spot": "q3",
+"at": 3.0
+},
+{
+"spot": "q4",
+"at": 4.0
+},
+{
+"spot": "q5",
+"at": 5.0
+}
+],
+"settle": 1.8,
+"apart": true,
+"shot": true
+},
+{
+"do": "count",
+"name": "f-100-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.5
+},
+{
+"do": "seq",
+"name": "f-90",
+"taps": [
+{
+"spot": "q0",
+"at": 0.0
+},
+{
+"spot": "q1",
+"at": 0.9
+},
+{
+"spot": "q2",
+"at": 1.8
+},
+{
+"spot": "q3",
+"at": 2.7
+},
+{
+"spot": "q4",
+"at": 3.6
+},
+{
+"spot": "q5",
+"at": 4.5
+}
+],
+"settle": 1.8,
+"apart": true,
+"shot": true
+},
+{
+"do": "count",
+"name": "f-90-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.5
+},
+{
+"do": "seq",
+"name": "f-80",
+"taps": [
+{
+"spot": "q0",
+"at": 0.0
+},
+{
+"spot": "q1",
+"at": 0.8
+},
+{
+"spot": "q2",
+"at": 1.6
+},
+{
+"spot": "q3",
+"at": 2.4000000000000004
+},
+{
+"spot": "q4",
+"at": 3.2
+},
+{
+"spot": "q5",
+"at": 4.0
+}
+],
+"settle": 1.8,
+"apart": true,
+"shot": true
+},
+{
+"do": "count",
+"name": "f-80-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Found it",
+"settle": 1.4
+},
+{
+"do": "seq",
+"name": "f-same85",
+"taps": [
+{
+"label": "Can’t find it",
+"at": 0
+},
+{
+"label": "Can’t find it",
+"at": 0.85
+}
+],
+"settle": 1.6,
+"apart": true,
+"shot": false
+},
+{
+"do": "count",
+"name": "f-same85-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Found it",
+"settle": 1.4
+},
+{
+"do": "seq",
+"name": "f-same90",
+"taps": [
+{
+"label": "Can’t find it",
+"at": 0
+},
+{
+"label": "Can’t find it",
+"at": 0.9
+}
+],
+"settle": 1.6,
+"apart": true,
+"shot": false
+},
+{
+"do": "count",
+"name": "f-same90-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Found it",
+"settle": 1.4
+},
+{
+"do": "seq",
+"name": "f-same95",
+"taps": [
+{
+"label": "Can’t find it",
+"at": 0
+},
+{
+"label": "Can’t find it",
+"at": 0.95
+}
+],
+"settle": 1.6,
+"apart": true,
+"shot": false
+},
+{
+"do": "count",
+"name": "f-same95-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Found it",
+"settle": 1.4
+},
+{
+"do": "seq",
+"name": "f-same100",
+"taps": [
+{
+"label": "Can’t find it",
+"at": 0
+},
+{
+"label": "Can’t find it",
+"at": 1.0
+}
+],
+"settle": 1.6,
+"apart": true,
+"shot": false
+},
+{
+"do": "count",
+"name": "f-same100-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Found it",
+"settle": 1.4
+},
+{
+"do": "seq",
+"name": "f-same105",
+"taps": [
+{
+"label": "Can’t find it",
+"at": 0
+},
+{
+"label": "Can’t find it",
+"at": 1.05
+}
+],
+"settle": 1.6,
+"apart": true,
+"shot": false
+},
+{
+"do": "count",
+"name": "f-same105-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Found it",
+"settle": 1.4
+},
+{
+"do": "seq",
+"name": "f-same110",
+"taps": [
+{
+"label": "Can’t find it",
+"at": 0
+},
+{
+"label": "Can’t find it",
+"at": 1.1
+}
+],
+"settle": 1.6,
+"apart": true,
+"shot": false
+},
+{
+"do": "count",
+"name": "f-same110-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "l-menu30-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"zone": "Site"
+},
+{
+"do": "seq",
+"name": "l-menu30",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.3
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": true
+},
+{
+"do": "url",
+"name": "l-menu30-u"
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "l-menu40-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"zone": "Site"
+},
+{
+"do": "seq",
+"name": "l-menu40",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.4
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-menu40-u"
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "l-menu50-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"zone": "Site"
+},
+{
+"do": "seq",
+"name": "l-menu50",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.5
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-menu50-u"
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "l-menu60-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"zone": "Site"
+},
+{
+"do": "seq",
+"name": "l-menu60",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.6
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-menu60-u"
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "l-menu70-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"zone": "Site"
+},
+{
+"do": "seq",
+"name": "l-menu70",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.7
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": true
+},
+{
+"do": "url",
+"name": "l-menu70-u"
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "l-menu80-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"zone": "Site"
+},
+{
+"do": "seq",
+"name": "l-menu80",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.8
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-menu80-u"
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "l-menu100-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"zone": "Site"
+},
+{
+"do": "seq",
+"name": "l-menu100",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 1.0
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-menu100-u"
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "l-menu120-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"zone": "Site"
+},
+{
+"do": "seq",
+"name": "l-menu120",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 1.2
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": true
+},
+{
+"do": "url",
+"name": "l-menu120-u"
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "l-menu140-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"zone": "Site"
+},
+{
+"do": "seq",
+"name": "l-menu140",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 1.4
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-menu140-u"
+},
+{
+"do": "live",
+"name": "l-end30-p",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"shot": true
+},
+{
+"do": "seq",
+"name": "l-end30",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.3
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": true
+},
+{
+"do": "url",
+"name": "l-end30-u"
+},
+{
+"do": "live",
+"name": "l-end40-p",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"shot": false
+},
+{
+"do": "seq",
+"name": "l-end40",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.4
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-end40-u"
+},
+{
+"do": "live",
+"name": "l-end50-p",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"shot": false
+},
+{
+"do": "seq",
+"name": "l-end50",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.5
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-end50-u"
+},
+{
+"do": "live",
+"name": "l-end60-p",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"shot": false
+},
+{
+"do": "seq",
+"name": "l-end60",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.6
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-end60-u"
+},
+{
+"do": "live",
+"name": "l-end70-p",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"shot": false
+},
+{
+"do": "seq",
+"name": "l-end70",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.7
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": true
+},
+{
+"do": "url",
+"name": "l-end70-u"
+},
+{
+"do": "live",
+"name": "l-end80-p",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"shot": false
+},
+{
+"do": "seq",
+"name": "l-end80",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.8
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-end80-u"
+},
+{
+"do": "live",
+"name": "l-end100-p",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"shot": false
+},
+{
+"do": "seq",
+"name": "l-end100",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 1.0
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-end100-u"
+},
+{
+"do": "live",
+"name": "l-end120-p",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"shot": false
+},
+{
+"do": "seq",
+"name": "l-end120",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 1.2
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": true
+},
+{
+"do": "url",
+"name": "l-end120-u"
+},
+{
+"do": "live",
+"name": "l-end140-p",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"shot": false
+},
+{
+"do": "seq",
+"name": "l-end140",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 1.4
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-end140-u"
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "h-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "hold",
+"name": "h-menu-exp",
+"seconds": 1.1,
+"settle": 0.5,
+"shot": true,
+"label": "Experiments",
+"type": "button",
+"zone": "Site"
+},
+{
+"do": "hold",
+"name": "h-menu-more",
+"seconds": 1.1,
+"settle": 0.5,
+"shot": true,
+"label": "Load more",
+"type": "button",
+"zone": "Site"
+},
+{
+"do": "shot",
+"name": "h-menu-after",
+"settle": 1,
 "shot": true
 },
 {
 "do": "live",
-"name": "do-open",
-"path": "stillpoint/collection.html#where-the-tide-keeps-its-violet",
-"has": "Where you are in the collection",
-"settle": 1.6
+"name": "h-p1",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
 },
 {
-"do": "marker",
-"name": "do-m",
+"do": "list",
+"name": "h-l1",
+"settle": 0
+},
+{
+"do": "hold",
+"name": "h-end-more",
+"seconds": 1.1,
+"settle": 0.5,
+"shot": true,
+"label": "Load more",
+"type": "button"
+},
+{
+"do": "hold",
+"name": "h-share",
+"seconds": 1.1,
+"settle": 0.5,
+"shot": true,
+"has": "Share this article",
+"nth": 1
+},
+{
+"do": "hold",
+"name": "h-share0",
+"seconds": 1.1,
+"settle": 0.5,
+"shot": true,
+"has": "Share this article"
+},
+{
+"do": "shot",
+"name": "h-share-after",
+"settle": 1,
 "shot": true
-},
-{
-"do": "grip",
-"name": "do-few-slow",
-"settle": 0,
-"to": 57,
-"secs": 1.2,
-"hold": 0.6,
-"mid": true,
-"shot": true
-},
-{
-"do": "grip",
-"name": "do-few-fast",
-"settle": 0,
-"to": 44,
-"secs": 0.1
-},
-{
-"do": "grip",
-"name": "do-whole",
-"settle": 0,
-"to": 99,
-"secs": 0.9
-},
-{
-"do": "grip",
-"name": "do-past-left",
-"settle": 0,
-"past": -60,
-"secs": 0.5,
-"hold": 0.4,
-"mid": true,
-"shot": true
-},
-{
-"do": "grip",
-"name": "do-outer-edge",
-"settle": 0,
-"ox": -20,
-"to": 40,
-"secs": 0.5
-},
-{
-"do": "grip",
-"name": "do-over-picture",
-"settle": 0,
-"to": 62,
-"dy": -230,
-"secs": 0.7,
-"hold": 0.5,
-"mid": true,
-"shot": true
-},
-{
-"do": "grip",
-"name": "do-beside",
-"settle": 0,
-"ox": 34,
-"dx": -110,
-"secs": 0.5
-},
-{
-"do": "grip",
-"name": "do-edge",
-"settle": 0,
-"ox": 16,
-"oy": 6,
-"to": 80,
-"secs": 0.4
-},
-{
-"do": "grip",
-"name": "do-past-right",
-"settle": 0,
-"past": 60,
-"secs": 0.25,
-"shot": true
-},
-{
-"do": "grip",
-"name": "do-past-right-again",
-"settle": 0,
-"ox": 6,
-"past": 80,
-"secs": 0.4
-},
-{
-"do": "marker",
-"name": "do-m2",
-"shot": true
-},
-{
-"do": "rotate",
-"name": "turn-left",
-"to": "left",
-"settle": 1.8
 },
 {
 "do": "live",
-"name": "dl-open",
-"path": "stillpoint/collection.html#where-the-tide-keeps-its-violet",
-"has": "Where you are in the collection",
-"settle": 1.6
+"name": "h-p2",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#appendix",
+"has": "Artificial Minds, home",
+"settle": 2.2
 },
 {
-"do": "marker",
-"name": "dl-m",
+"do": "list",
+"name": "h-l2",
+"settle": 0
+},
+{
+"do": "hold",
+"name": "h-sources",
+"seconds": 1.1,
+"settle": 0.5,
+"shot": true,
+"has": "Sources",
+"type": "button"
+},
+{
+"do": "shot",
+"name": "h-sources-after",
+"settle": 1,
 "shot": true
-},
-{
-"do": "grip",
-"name": "dl-few-slow",
-"settle": 0,
-"to": 57,
-"secs": 1.2,
-"hold": 0.6,
-"mid": true,
-"shot": true
-},
-{
-"do": "grip",
-"name": "dl-few-fast",
-"settle": 0,
-"to": 44,
-"secs": 0.1
-},
-{
-"do": "grip",
-"name": "dl-whole",
-"settle": 0,
-"to": 99,
-"secs": 0.9
-},
-{
-"do": "grip",
-"name": "dl-past-left",
-"settle": 0,
-"past": -60,
-"secs": 0.5,
-"hold": 0.4,
-"mid": true,
-"shot": true
-},
-{
-"do": "grip",
-"name": "dl-outer-edge",
-"settle": 0,
-"ox": -20,
-"to": 40,
-"secs": 0.5
-},
-{
-"do": "grip",
-"name": "dl-over-picture",
-"settle": 0,
-"to": 62,
-"dy": -230,
-"secs": 0.7,
-"hold": 0.5,
-"mid": true,
-"shot": true
-},
-{
-"do": "grip",
-"name": "dl-beside",
-"settle": 0,
-"ox": 34,
-"dx": -110,
-"secs": 0.5
-},
-{
-"do": "grip",
-"name": "dl-edge",
-"settle": 0,
-"ox": 16,
-"oy": 6,
-"to": 80,
-"secs": 0.4
-},
-{
-"do": "grip",
-"name": "dl-past-right",
-"settle": 0,
-"past": 60,
-"secs": 0.25,
-"shot": true
-},
-{
-"do": "grip",
-"name": "dl-past-right-again",
-"settle": 0,
-"ox": 6,
-"past": 80,
-"secs": 0.4
-},
-{
-"do": "rotate",
-"name": "turn-portrait",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "duo",
-"name": "fold",
-"degrees": 0,
-"settle": 2.5
 },
 {
 "do": "live",
-"name": "d2-open",
-"path": "stillpoint/collection.html#where-the-tide-keeps-its-violet",
-"has": "Where you are in the collection",
-"settle": 1.6
+"name": "h-p3",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#fig-map",
+"has": "Artificial Minds, home",
+"settle": 2.2
 },
 {
-"do": "marker",
-"name": "d2-m",
+"do": "list",
+"name": "h-l3",
+"settle": 0,
 "shot": true
 },
 {
-"do": "grip",
-"name": "d2-few-slow",
-"settle": 0,
-"to": 57,
-"secs": 1.2,
-"hold": 0.6,
-"mid": true,
+"do": "hold",
+"name": "h-map",
+"seconds": 1.1,
+"settle": 0.5,
+"shot": true,
+"has": "California"
+},
+{
+"do": "hold",
+"name": "h-map2",
+"seconds": 1.1,
+"settle": 0.5,
+"shot": true,
+"label": "Texas"
+},
+{
+"do": "shot",
+"name": "h-map-after",
+"settle": 1,
 "shot": true
 },
 {
-"do": "grip",
-"name": "d2-few-fast",
-"settle": 0,
-"to": 44,
-"secs": 0.1
+"do": "live",
+"name": "h-p4",
+"path": "did-ai-write-this/a-likely-story.html#humanizers",
+"has": "Artificial Minds, home",
+"settle": 2.2
 },
 {
-"do": "grip",
-"name": "d2-whole",
+"do": "list",
+"name": "h-l4",
 "settle": 0,
-"to": 99,
-"secs": 0.9
-},
-{
-"do": "grip",
-"name": "d2-past-left",
-"settle": 0,
-"past": -60,
-"secs": 0.5,
-"hold": 0.4,
-"mid": true,
 "shot": true
 },
 {
-"do": "grip",
-"name": "d2-outer-edge",
-"settle": 0,
-"ox": -20,
-"to": 40,
-"secs": 0.5
+"do": "hold",
+"name": "h-humanize",
+"seconds": 1.1,
+"settle": 0.5,
+"shot": true,
+"has": "Humanize",
+"type": "button"
 },
 {
-"do": "grip",
-"name": "d2-over-picture",
-"settle": 0,
-"to": 62,
-"dy": -230,
-"secs": 0.7,
-"hold": 0.5,
-"mid": true,
+"do": "shot",
+"name": "h-humanize-after",
+"settle": 1.5,
 "shot": true
 },
 {
-"do": "grip",
-"name": "d2-beside",
-"settle": 0,
-"ox": 34,
-"dx": -70,
-"secs": 0.5
+"do": "live",
+"name": "h-p5",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
+"has": "Can artificial minds feel",
+"settle": 2.2
 },
 {
-"do": "grip",
-"name": "d2-edge",
-"settle": 0,
-"ox": 16,
-"oy": 6,
-"to": 80,
-"secs": 0.4
+"do": "drag",
+"name": "h-d",
+"x1": 0.5,
+"y1": 0.7,
+"x2": 0.5,
+"y2": 0.4,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
 },
 {
-"do": "grip",
-"name": "d2-past-right",
-"settle": 0,
-"past": 60,
-"secs": 0.25,
+"do": "list",
+"name": "h-l5",
+"settle": 0
+},
+{
+"do": "holdwords",
+"name": "h-words",
+"seconds": 1.1,
+"settle": 0.6,
 "shot": true
-},
-{
-"do": "grip",
-"name": "d2-past-right-again",
-"settle": 0,
-"ox": 6,
-"past": 80,
-"secs": 0.4
-},
-{
-"do": "grip",
-"name": "d2-zigzag",
-"settle": 0,
-"dx": -120,
-"via": [
-[
--60,
-0
-],
-[
-30,
--40
-],
-[
--150,
--20
-]
-],
-"secs": 1.4,
-"shot": true
-},
-{
-"do": "grip",
-"name": "d2-press",
-"settle": 0,
-"dx": 0,
-"secs": 0.05
 }
 ],
 "mini": [
 {
-"do": "titles",
-"name": "titles",
-"all": [
-"Eight Hundred Years on One Stone",
-"Where the Music Sits",
-"Held Up to the Window",
-"Nearer Now",
-"The Light Did Not Arrive",
-"The Rain Went On",
-"Dyed Before It Was Cloth",
-"We Counted Wrong",
-"Empty, All Three",
-"Where the Cold Broke",
-"It Will Not Be Filled",
-"The Front Is Tidy",
-"Before It Falls",
-"Two Standing, One Lying Down",
-"One Was Kept Empty",
-"A City of Spruce",
-"Someone Was Called Away",
-"The Weather at Our Feet",
-"Every Door It Has Been",
-"The One That Came Through",
-"Refrigerator Blue",
-"Sky in the Hollow",
-"Pink Where It Should Be Dark",
-"Paper Apple",
-"The Twelve Wells",
-"First Wound",
-"The Stones Go Under at a Hand's Depth",
-"Night, Wearing Jasmine",
-"Through From Behind",
-"What the Small Bell Kept",
-"All the Rooms at Once",
-"What the Linen Drank",
-"And Not One of Them a Name",
-"Not Yet Fallen",
-"The Sea, as I Know It",
-"When the Wind Lay Down",
-"All This for a Little Violet",
-"What the Knot Was Holding",
-"The Standing Wound",
-"A Warmth It Could Not Close",
-"A Little Further into August",
-"Behind the Paper",
-"The Weight Has Not Been Lifted",
-"Two Kinds of Air",
-"Two Families Under the Elm's Bark",
-"A Place Among Them",
-"The Black Meridian",
-"What Hung Here",
-"A Passage of Light",
-"Where the Tide Keeps Its Violet",
-"Most of the Way Back to Nothing",
-"Another Hour Inside",
-"Borrowed Blue",
-"Warm Room",
-"It Has Not Broken the Surface",
-"So Each Bird Can Find Its Own",
-"Each Stripe Was One Mouthful",
-"Neither Will Move",
-"Almost Inside",
-"Nothing Was Poured Here",
-"A Hum You Have Always Heard",
-"A Few Carry the Load",
-"What the Morning Couldn't Hold",
-"Each Cell Is a Different Field",
-"What the Mirror Sees When You Leave",
-"The Color Beneath the Fold",
-"What the Crowd Agrees To",
-"Each One Too Small to See",
-"The Blue Is the Organism",
-"The Table After Everyone",
-"A Lifetime of Mending",
-"Nothing Caught Yet",
-"The Night Shift",
-"Open Past What It Can Hold",
-"Suds",
-"The Snow Lit the Ceiling",
-"Salt Keeps the Shape",
-"One Came Undone",
-"Scratches Around the Keyhole",
-"Black Noon",
-"A Winter of Small Cracks",
-"A Range Made of Winters",
-"A Seam in the Quiet Skin",
-"The Distance Between",
-"Where the Night Wears Thin",
-"One Thread of Quiet",
-"The Lip of the Far Field",
-"They Found the Light Themselves",
-"It Sinks In",
-"How to Hold a River",
-"Each Kept a Different Noon",
-"The Top Cord Is the Sum",
-"The Frequency It Stopped On",
-"The Bay Was Once a Tree",
-"The Child Kept None of Them",
-"Four Holes",
-"The Sky Stayed in the Ripples",
-"Resting",
-"The Egret, Listening"
-],
-"settle": 0
-},
-{
 "do": "live",
 "name": "first",
 "path": "index.html",
@@ -1350,151 +3196,1588 @@
 "settle": 2
 },
 {
-"do": "rotate",
-"name": "turn-left",
-"to": "left",
-"settle": 1.8
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.4
+},
+{
+"do": "spot",
+"name": "sp0",
+"as": "q0",
+"label": "Found it",
+"type": "button",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Found it",
+"settle": 1.7
+},
+{
+"do": "spot",
+"name": "sp1",
+"as": "q1",
+"label": "Can’t find it",
+"type": "button",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Can’t find it",
+"settle": 1.7
+},
+{
+"do": "spot",
+"name": "sp2",
+"as": "q2",
+"label": "I’m not sure",
+"type": "button",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "x",
+"label": "I’m not sure",
+"settle": 1.7
+},
+{
+"do": "spot",
+"name": "sp3",
+"as": "q3",
+"label": "Behind my eyes",
+"type": "button",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Behind my eyes",
+"settle": 1.7
+},
+{
+"do": "spot",
+"name": "sp4",
+"as": "q4",
+"label": "Can’t find it",
+"type": "button",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Can’t find it",
+"settle": 1.7
+},
+{
+"do": "spot",
+"name": "sp5",
+"as": "q5",
+"label": "A thought",
+"type": "button",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "x",
+"label": "A thought",
+"settle": 1.7
 },
 {
 "do": "live",
-"name": "ms-open",
-"path": "stillpoint/collection.html#where-the-tide-keeps-its-violet",
-"has": "Where you are in the collection",
-"settle": 1.6
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
 },
 {
-"do": "marker",
-"name": "ms-m",
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.5
+},
+{
+"do": "seq",
+"name": "f-160",
+"taps": [
+{
+"spot": "q0",
+"at": 0.0
+},
+{
+"spot": "q1",
+"at": 1.6
+},
+{
+"spot": "q2",
+"at": 3.2
+},
+{
+"spot": "q3",
+"at": 4.800000000000001
+},
+{
+"spot": "q4",
+"at": 6.4
+},
+{
+"spot": "q5",
+"at": 8.0
+}
+],
+"settle": 1.8,
+"apart": true,
 "shot": true
 },
 {
-"do": "grip",
-"name": "ms-few-slow",
+"do": "count",
+"name": "f-160-c",
 "settle": 0,
-"to": 57,
-"secs": 1.2,
-"hold": 0.6,
-"mid": true,
-"shot": true
-},
-{
-"do": "grip",
-"name": "ms-few-fast",
-"settle": 0,
-"to": 44,
-"secs": 0.1
-},
-{
-"do": "grip",
-"name": "ms-whole",
-"settle": 0,
-"to": 99,
-"secs": 0.9
-},
-{
-"do": "grip",
-"name": "ms-past-left",
-"settle": 0,
-"past": -60,
-"secs": 0.5,
-"hold": 0.4,
-"mid": true,
-"shot": true
-},
-{
-"do": "grip",
-"name": "ms-outer-edge",
-"settle": 0,
-"ox": -20,
-"to": 40,
-"secs": 0.5
-},
-{
-"do": "grip",
-"name": "ms-over-picture",
-"settle": 0,
-"to": 62,
-"dy": -230,
-"secs": 0.7,
-"hold": 0.5,
-"mid": true,
-"shot": true
-},
-{
-"do": "grip",
-"name": "ms-beside",
-"settle": 0,
-"ox": 34,
-"dx": -110,
-"secs": 0.5
-},
-{
-"do": "grip",
-"name": "ms-edge",
-"settle": 0,
-"ox": 16,
-"oy": 6,
-"to": 80,
-"secs": 0.4
-},
-{
-"do": "grip",
-"name": "ms-past-right",
-"settle": 0,
-"past": 60,
-"secs": 0.25,
-"shot": true
-},
-{
-"do": "grip",
-"name": "ms-past-right-again",
-"settle": 0,
-"ox": 6,
-"past": 80,
-"secs": 0.4
-},
-{
-"do": "rotate",
-"name": "turn-portrait",
-"to": "portrait",
-"settle": 1.8
+"shot": false
 },
 {
 "do": "live",
-"name": "m2-t-open",
-"path": "stillpoint/collection.html#where-the-tide-keeps-its-violet",
-"has": "Where you are in the collection",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.5
+},
+{
+"do": "seq",
+"name": "f-130",
+"taps": [
+{
+"spot": "q0",
+"at": 0.0
+},
+{
+"spot": "q1",
+"at": 1.3
+},
+{
+"spot": "q2",
+"at": 2.6
+},
+{
+"spot": "q3",
+"at": 3.9000000000000004
+},
+{
+"spot": "q4",
+"at": 5.2
+},
+{
+"spot": "q5",
+"at": 6.5
+}
+],
+"settle": 1.8,
+"apart": true,
+"shot": true
+},
+{
+"do": "count",
+"name": "f-130-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.5
+},
+{
+"do": "seq",
+"name": "f-115",
+"taps": [
+{
+"spot": "q0",
+"at": 0.0
+},
+{
+"spot": "q1",
+"at": 1.15
+},
+{
+"spot": "q2",
+"at": 2.3
+},
+{
+"spot": "q3",
+"at": 3.4499999999999997
+},
+{
+"spot": "q4",
+"at": 4.6
+},
+{
+"spot": "q5",
+"at": 5.75
+}
+],
+"settle": 1.8,
+"apart": true,
+"shot": true
+},
+{
+"do": "count",
+"name": "f-115-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.5
+},
+{
+"do": "seq",
+"name": "f-100",
+"taps": [
+{
+"spot": "q0",
+"at": 0.0
+},
+{
+"spot": "q1",
+"at": 1.0
+},
+{
+"spot": "q2",
+"at": 2.0
+},
+{
+"spot": "q3",
+"at": 3.0
+},
+{
+"spot": "q4",
+"at": 4.0
+},
+{
+"spot": "q5",
+"at": 5.0
+}
+],
+"settle": 1.8,
+"apart": true,
+"shot": true
+},
+{
+"do": "count",
+"name": "f-100-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.5
+},
+{
+"do": "seq",
+"name": "f-90",
+"taps": [
+{
+"spot": "q0",
+"at": 0.0
+},
+{
+"spot": "q1",
+"at": 0.9
+},
+{
+"spot": "q2",
+"at": 1.8
+},
+{
+"spot": "q3",
+"at": 2.7
+},
+{
+"spot": "q4",
+"at": 3.6
+},
+{
+"spot": "q5",
+"at": 4.5
+}
+],
+"settle": 1.8,
+"apart": true,
+"shot": true
+},
+{
+"do": "count",
+"name": "f-90-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.5
+},
+{
+"do": "seq",
+"name": "f-80",
+"taps": [
+{
+"spot": "q0",
+"at": 0.0
+},
+{
+"spot": "q1",
+"at": 0.8
+},
+{
+"spot": "q2",
+"at": 1.6
+},
+{
+"spot": "q3",
+"at": 2.4000000000000004
+},
+{
+"spot": "q4",
+"at": 3.2
+},
+{
+"spot": "q5",
+"at": 4.0
+}
+],
+"settle": 1.8,
+"apart": true,
+"shot": true
+},
+{
+"do": "count",
+"name": "f-80-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Found it",
+"settle": 1.4
+},
+{
+"do": "seq",
+"name": "f-same85",
+"taps": [
+{
+"label": "Can’t find it",
+"at": 0
+},
+{
+"label": "Can’t find it",
+"at": 0.85
+}
+],
+"settle": 1.6,
+"apart": true,
+"shot": false
+},
+{
+"do": "count",
+"name": "f-same85-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Found it",
+"settle": 1.4
+},
+{
+"do": "seq",
+"name": "f-same90",
+"taps": [
+{
+"label": "Can’t find it",
+"at": 0
+},
+{
+"label": "Can’t find it",
+"at": 0.9
+}
+],
+"settle": 1.6,
+"apart": true,
+"shot": false
+},
+{
+"do": "count",
+"name": "f-same90-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Found it",
+"settle": 1.4
+},
+{
+"do": "seq",
+"name": "f-same95",
+"taps": [
+{
+"label": "Can’t find it",
+"at": 0
+},
+{
+"label": "Can’t find it",
+"at": 0.95
+}
+],
+"settle": 1.6,
+"apart": true,
+"shot": false
+},
+{
+"do": "count",
+"name": "f-same95-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Found it",
+"settle": 1.4
+},
+{
+"do": "seq",
+"name": "f-same100",
+"taps": [
+{
+"label": "Can’t find it",
+"at": 0
+},
+{
+"label": "Can’t find it",
+"at": 1.0
+}
+],
+"settle": 1.6,
+"apart": true,
+"shot": false
+},
+{
+"do": "count",
+"name": "f-same100-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Found it",
+"settle": 1.4
+},
+{
+"do": "seq",
+"name": "f-same105",
+"taps": [
+{
+"label": "Can’t find it",
+"at": 0
+},
+{
+"label": "Can’t find it",
+"at": 1.05
+}
+],
+"settle": 1.6,
+"apart": true,
+"shot": false
+},
+{
+"do": "count",
+"name": "f-same105-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "re",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Found it",
+"settle": 1.4
+},
+{
+"do": "seq",
+"name": "f-same110",
+"taps": [
+{
+"label": "Can’t find it",
+"at": 0
+},
+{
+"label": "Can’t find it",
+"at": 1.1
+}
+],
+"settle": 1.6,
+"apart": true,
+"shot": false
+},
+{
+"do": "count",
+"name": "f-same110-c",
+"settle": 0,
+"shot": false
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
 "settle": 1.6
 },
 {
-"do": "grip",
-"name": "m2-t-left",
+"do": "burger",
+"name": "l-menu30-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"zone": "Site"
+},
+{
+"do": "seq",
+"name": "l-menu30",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.3
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": true
+},
+{
+"do": "url",
+"name": "l-menu30-u"
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "l-menu40-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"zone": "Site"
+},
+{
+"do": "seq",
+"name": "l-menu40",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.4
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-menu40-u"
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "l-menu50-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"zone": "Site"
+},
+{
+"do": "seq",
+"name": "l-menu50",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.5
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-menu50-u"
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "l-menu60-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"zone": "Site"
+},
+{
+"do": "seq",
+"name": "l-menu60",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.6
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-menu60-u"
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "l-menu70-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"zone": "Site"
+},
+{
+"do": "seq",
+"name": "l-menu70",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.7
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": true
+},
+{
+"do": "url",
+"name": "l-menu70-u"
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "l-menu80-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"zone": "Site"
+},
+{
+"do": "seq",
+"name": "l-menu80",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.8
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-menu80-u"
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "l-menu100-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"zone": "Site"
+},
+{
+"do": "seq",
+"name": "l-menu100",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 1.0
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-menu100-u"
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "l-menu120-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"zone": "Site"
+},
+{
+"do": "seq",
+"name": "l-menu120",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 1.2
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": true
+},
+{
+"do": "url",
+"name": "l-menu120-u"
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "l-menu140-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"zone": "Site"
+},
+{
+"do": "seq",
+"name": "l-menu140",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 1.4
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-menu140-u"
+},
+{
+"do": "live",
+"name": "l-end30-p",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"shot": true
+},
+{
+"do": "seq",
+"name": "l-end30",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.3
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": true
+},
+{
+"do": "url",
+"name": "l-end30-u"
+},
+{
+"do": "live",
+"name": "l-end40-p",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"shot": false
+},
+{
+"do": "seq",
+"name": "l-end40",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.4
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-end40-u"
+},
+{
+"do": "live",
+"name": "l-end50-p",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"shot": false
+},
+{
+"do": "seq",
+"name": "l-end50",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.5
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-end50-u"
+},
+{
+"do": "live",
+"name": "l-end60-p",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"shot": false
+},
+{
+"do": "seq",
+"name": "l-end60",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.6
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-end60-u"
+},
+{
+"do": "live",
+"name": "l-end70-p",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"shot": false
+},
+{
+"do": "seq",
+"name": "l-end70",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.7
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": true
+},
+{
+"do": "url",
+"name": "l-end70-u"
+},
+{
+"do": "live",
+"name": "l-end80-p",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"shot": false
+},
+{
+"do": "seq",
+"name": "l-end80",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 0.8
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-end80-u"
+},
+{
+"do": "live",
+"name": "l-end100-p",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"shot": false
+},
+{
+"do": "seq",
+"name": "l-end100",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 1.0
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-end100-u"
+},
+{
+"do": "live",
+"name": "l-end120-p",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"shot": false
+},
+{
+"do": "seq",
+"name": "l-end120",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 1.2
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": true
+},
+{
+"do": "url",
+"name": "l-end120-u"
+},
+{
+"do": "live",
+"name": "l-end140-p",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "spot",
+"name": "spot-more",
+"as": "more",
+"label": "Load more",
+"type": "button",
+"settle": 0,
+"shot": false
+},
+{
+"do": "seq",
+"name": "l-end140",
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "more",
+"at": 1.4
+}
+],
+"settle": 2.4,
+"apart": true,
+"shot": false
+},
+{
+"do": "url",
+"name": "l-end140-u"
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "h-o",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "hold",
+"name": "h-menu-exp",
+"seconds": 1.1,
 "settle": 0.5,
-"dx": 60,
-"turn": "left",
+"shot": true,
+"label": "Experiments",
+"type": "button",
+"zone": "Site"
+},
+{
+"do": "hold",
+"name": "h-menu-more",
+"seconds": 1.1,
+"settle": 0.5,
+"shot": true,
+"label": "Load more",
+"type": "button",
+"zone": "Site"
+},
+{
+"do": "shot",
+"name": "h-menu-after",
+"settle": 1,
 "shot": true
 },
 {
-"do": "marker",
-"name": "m2-t-m1"
+"do": "live",
+"name": "h-p1",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
+"has": "Artificial Minds, home",
+"settle": 2.2
 },
 {
-"do": "grip",
-"name": "m2-t-then",
+"do": "list",
+"name": "h-l1",
+"settle": 0
+},
+{
+"do": "hold",
+"name": "h-end-more",
+"seconds": 1.1,
+"settle": 0.5,
+"shot": true,
+"label": "Load more",
+"type": "button"
+},
+{
+"do": "hold",
+"name": "h-share",
+"seconds": 1.1,
+"settle": 0.5,
+"shot": true,
+"has": "Share this article",
+"nth": 1
+},
+{
+"do": "hold",
+"name": "h-share0",
+"seconds": 1.1,
+"settle": 0.5,
+"shot": true,
+"has": "Share this article"
+},
+{
+"do": "shot",
+"name": "h-share-after",
+"settle": 1,
+"shot": true
+},
+{
+"do": "live",
+"name": "h-p2",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#appendix",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "list",
+"name": "h-l2",
+"settle": 0
+},
+{
+"do": "hold",
+"name": "h-sources",
+"seconds": 1.1,
+"settle": 0.5,
+"shot": true,
+"has": "Sources",
+"type": "button"
+},
+{
+"do": "shot",
+"name": "h-sources-after",
+"settle": 1,
+"shot": true
+},
+{
+"do": "live",
+"name": "h-p3",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#fig-map",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "list",
+"name": "h-l3",
 "settle": 0,
-"to": 30,
-"secs": 0.6,
 "shot": true
 },
 {
-"do": "rotate",
-"name": "turn-portrait",
-"to": "portrait",
-"settle": 1.8
+"do": "hold",
+"name": "h-map",
+"seconds": 1.1,
+"settle": 0.5,
+"shot": true,
+"has": "California"
 },
 {
-"do": "marker",
-"name": "m2-t-m2",
+"do": "hold",
+"name": "h-map2",
+"seconds": 1.1,
+"settle": 0.5,
+"shot": true,
+"label": "Texas"
+},
+{
+"do": "shot",
+"name": "h-map-after",
+"settle": 1,
+"shot": true
+},
+{
+"do": "live",
+"name": "h-p4",
+"path": "did-ai-write-this/a-likely-story.html#humanizers",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "list",
+"name": "h-l4",
+"settle": 0,
+"shot": true
+},
+{
+"do": "hold",
+"name": "h-humanize",
+"seconds": 1.1,
+"settle": 0.5,
+"shot": true,
+"has": "Humanize",
+"type": "button"
+},
+{
+"do": "shot",
+"name": "h-humanize-after",
+"settle": 1.5,
+"shot": true
+},
+{
+"do": "live",
+"name": "h-p5",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
+"has": "Can artificial minds feel",
+"settle": 2.2
+},
+{
+"do": "drag",
+"name": "h-d",
+"x1": 0.5,
+"y1": 0.7,
+"x2": 0.5,
+"y2": 0.4,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "list",
+"name": "h-l5",
+"settle": 0
+},
+{
+"do": "holdwords",
+"name": "h-words",
+"seconds": 1.1,
+"settle": 0.6,
 "shot": true
 }
 ]

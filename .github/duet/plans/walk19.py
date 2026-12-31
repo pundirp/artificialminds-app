@@ -58,7 +58,12 @@ def hold5():
     a+=[PG("story","humanizers","h-p4"),V("list","h-l4",settle=0,shot=True),HOLD("h-humanize",has="Humanize",type="button"),S("h-humanize-after",settle=1.5)]
     a+=[PG("feel","experiments","h-p5"),DOWN("h-d",y1=.7,y2=.4),V("list","h-l5",settle=0),V("holdwords","h-words",seconds=1.1,settle=.6,shot=True)]
     return a
-P["rest"]=[{k:SKIP+more5()+hold5() for k in("se","duo","mini")}]
+def fast5():   # the six answers at places kept from a slow round, then one after another with the same time between them
+    a=[LO(1),T("s","Start",settle=1.4)]+[x for i,q in enumerate(A1) for x in (V("spot","sp%d"%i,**{"as":"q%d"%i,"label":q,"type":"button","settle":0}),T("x",q,settle=1.7))]
+    for t in (1.6,1.3,1.15,1.0,.9,.8): n="f-%d"%round(t*100); a+=[LO(1),T("s","Start",settle=1.5),SEQ(n,*[at("#q%d"%i,i*t) for i in range(6)],apart=True,settle=1.8,shot=True),WHAT(n)]
+    for t in (.85,.9,.95,1.0,1.05,1.1): n="f-same%d"%round(t*100); a+=[LO(1),T("s","Start",settle=1.2),T("x",A1[0],settle=1.4),TWO(n,A1[1],t,shot=False),WHAT(n)]
+    return a
+P["rest"]=[{k:SKIP+fast5()+more5()+hold5() for k in("se","duo","mini")}]
 
 # ---- job 3: the five from Start to the end, Back from each screen, no grey button ----
 def full(p):
