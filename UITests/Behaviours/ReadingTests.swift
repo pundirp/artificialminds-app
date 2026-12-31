@@ -441,6 +441,10 @@ final class ReadingTests: FingerCase {
     /// where it stood. The table of rankings that nobody opened is closed when the reader comes back to the Canon.
     /// The book's way to the shop is the shop's plain address, by the page's own word, and the page has no sentence about earning by it.
     /// The word is "plain" or "not plain": the address stands in no log, and nothing here opens it.
+    func testBook2() { testABookOpensOverTheShelfAndBackReturns() }
+    func testBook3() { testABookOpensOverTheShelfAndBackReturns() }
+    func testBook4() { testABookOpensOverTheShelfAndBackReturns() }
+    func testBook5() { testABookOpensOverTheShelfAndBackReturns() }
     func testABookOpensOverTheShelfAndBackReturns() {
         launch(environment: ["AM_PROBE": """
             (function () {

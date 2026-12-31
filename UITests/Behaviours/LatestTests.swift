@@ -32,6 +32,9 @@ final class LatestTests: FingerCase {
 
     /// Back from an essay Latest stands where it was left. At the largest text, and with a turn of the device while the essay
     /// is open or right after Back, its row is still in sight. Turned there and back over the essay, Latest stands where it was left.
+    func testRow2() { testBackReturnsToTheSameRow() }
+    func testRow3() { testBackReturnsToTheSameRow() }
+    func testRow4() { testBackReturnsToTheSameRow() }
     func testBackReturnsToTheSameRow() {
         launch(textSize: "AccessibilityXXXL")
         goTo("Latest")
