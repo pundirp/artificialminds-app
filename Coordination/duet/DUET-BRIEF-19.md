@@ -41,7 +41,7 @@ It stands on twelve more pages. Press "Load more", "Share this article" and one 
 
 ## What was tested already, so spend little on it
 
-432 drags that begin on and beside the marker's edges, in the engines of Chrome and Safari, none wrong. A second agent played all five experiments 32 times. Every page passed the site's own tests in three engines. No real Safari, no Mac, no real finger, no VoiceOver.
+432 drags that begin on and beside the marker's edges, in the engines of Chrome and Safari, none wrong. A second agent made 32 whole plays, spread over the five experiments. Every page passed the site's own tests in three engines. No real Safari, no Mac, no real finger, no VoiceOver.
 
 ## Known, so leave it out
 
