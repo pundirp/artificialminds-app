@@ -1,1 +1,1 @@
-testContents testMenu
+ContentsTests/testContentsHoldsTheArticlesCardAndItsParts MenuTests/testTheFirstViewHoldsFullRowsAndLoadMoreShowsTheRest M37Look/testContents M37Look/testMenu

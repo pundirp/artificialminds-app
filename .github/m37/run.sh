@@ -11,7 +11,7 @@ xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme Artifici
 echo "M37 build $tag ended with $?"
 grep -E "error:" "$root/.gate/build-$tag.log" | sort -u | head -20
 cd "$root"; plan="$(ls "DD-$tag"/Build/Products/*.xctestrun | head -1)"
-only=(); for t in $(cat .gate/tests.txt); do only+=("-only-testing:ArtificialMindsUITests/M37Look/$t"); done
+only=(); for t in $(cat .gate/tests.txt); do only+=("-only-testing:ArtificialMindsUITests/$t"); done
 while read -r short id; do
   (
     play() { # name, turned, opened
@@ -20,7 +20,7 @@ while read -r short id; do
         xcodebuild test-without-building -xctestrun "$plan" -destination "id=$id" -derivedDataPath "$root/.gate/d-$1" \
         -collect-test-diagnostics never "${only[@]}" > ".gate/$1.log" 2>&1
       echo "M37 $1 ended with $?"
-      grep -hE "^Test Case .*(passed|failed)|: error: |^M37 " ".gate/$1.log" | cut -c1-600
+      grep -hE "^Test Case .*(passed|failed)|: error: |^M37 |the cards stand" ".gate/$1.log" | cut -c1-600
     }
     for mode in $(cat .gate/modes.txt); do [ "$mode" = open ] && [ "$short" != duo ] && continue; [ "$mode" = side ] && [ "$short" != mini ] && continue; case "$mode" in up) play "$short" 0 0;; side) play "$short-side" 1 0;; open) play "$short-open" 0 1;; esac; done
   ) < /dev/null &
