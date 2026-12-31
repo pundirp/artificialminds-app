@@ -4,7 +4,7 @@ GO: app commit 78078c6f, build 67. The site's copy in it stands at 2c2e358.
 
 A short walk. Build 67 has the website's repairs of 31 December and five mends of the app, four of them from your WALK-18. Build it from the commit above and walk it in the Simulator. Find what is wrong, repair nothing. Write into Coordination/duet-reports/WALK-20.md on your branch duet/reports. Its first line is your answer: may this build become the one for Apple, as far as you can see, yes or no.
 
-Finish briefs 18 and 19 first. What you found right in build 66 need not be walked again.
+Finish brief 19 first. What you found right in build 66 need not be walked again.
 
 ## What is new
 
@@ -26,7 +26,7 @@ On iPhone SE and iPad mini. No grey button but the one exception, no empty place
 
 ## Known, so leave it out
 
-- These are mended for the website's next publish and come into the app after it: a held finger that marks a word in red, "Your line is empty" behind the top bar, a second tap in The Stitched Movie and in The Mirror Search, Load more at the end of an article pressed twice.
+- These are mended on the live website since 31 December, 08:50, and come into the next build: a held finger that marks a word in red, "Your line is empty" behind the top bar, a second tap in The Stitched Movie and in The Mirror Search, Load more at the end of an article pressed twice.
 - Search does not know the words inside the experiments.
 - What else you found in WALK-16, 17 and 18.
 
