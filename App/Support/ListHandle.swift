@@ -71,7 +71,8 @@ final class ListHandle {
     /// whatever else goes on in the list. SwiftUI's own way (ScrollViewReader, and ScrollPosition as well) was lost now and then while a card opened
     /// or closed: 2 taps on the logo in 100 closed the card and left the list at its end (31 December 2026). So nothing on Home that moves goes
     /// SwiftUI's way any more: two ways at once pulled the list to and fro. A newer way takes the place of an older one. A finger on the list, a
-    /// wheel and a scroll of the system's own end it. `there`: the list has come to its goal.
+    /// wheel and a scroll of the system's own end it. The logo is pressed over Home too, on a page that covers it whole: then the list is off the
+    /// screen for a moment, and stands at its goal as soon as it is back. `there`: the list has come to its goal.
     func go(to goal: Goal, _ pace: Pace, after wait: Double = 0, there: @escaping () -> Void = {}) {
         way?.end()
         way = nil
@@ -79,14 +80,16 @@ final class ListHandle {
         view.stopScrollingAndZooming()
         if pace == .atOnce, wait == 0 { put(view, to: goal, left: 0, from: 0); return there() }
         let begins = CACurrentMediaTime() + wait
-        var from: CGFloat?
+        var from: CGFloat?, late = false
         way = Ticker { [weak self, weak view] now in
-            guard let self, let view, view.window != nil else { return false }
+            guard let self, let view else { return false }
+            guard view.window != nil else { late = true; return now < begins + 3 }
+            if case .row(let id) = goal, self.rows[id] == nil { return false }       // it is no longer in the list
             let time = now - begins
             guard time >= 0 else { return true }
             guard !view.isTracking, !view.isDragging, !view.isDecelerating, !view.isScrollAnimating else { return false }
             if from == nil { from = view.contentOffset.y }
-            let left = pace.left(after: time), short = self.put(view, to: goal, left: left, from: from ?? 0)
+            let left = late ? 0 : pace.left(after: time), short = self.put(view, to: goal, left: left, from: from ?? 0)
             // A card low in the list: the list is not long enough before the card has all of its height.
             if left > 0 || (short && time < pace.lasts + 0.4) { return true }
             there()
@@ -130,7 +133,7 @@ final class ListHandle {
     /// Calls `step` for each picture of the screen until it says no.
     private final class Ticker: NSObject {
         private var link: CADisplayLink?
-        private let step: (CFTimeInterval) -> Bool
+        private var step: ((CFTimeInterval) -> Bool)?
 
         init(_ step: @escaping (CFTimeInterval) -> Bool) {
             self.step = step
@@ -139,8 +142,8 @@ final class ListHandle {
             link?.preferredFrameRateRange = CAFrameRateRange(minimum: 60, maximum: 120, preferred: 120)
             link?.add(to: .main, forMode: .common)
         }
-        @objc private func tick(_ link: CADisplayLink) { if !step(link.targetTimestamp) { end() } }
-        func end() { link?.invalidate(); link = nil }
+        @objc private func tick(_ link: CADisplayLink) { if step?(link.targetTimestamp) != true { end() } }
+        func end() { link?.invalidate(); link = nil; step = nil }
     }
 
     private func hold(_ stays: Set<String>) {
