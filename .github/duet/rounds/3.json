@@ -1,43 +1,8 @@
 {
-"duo": [
-{"do": "h-in", "name": "in3"},
-{"do": "h-turn", "name": "turn", "n": 4},
-{"do": "h-turn", "name": "turntab", "way": "tab", "n": 2},
-{"do": "h-keep", "name": "turn"},
-{"do": "h-in", "name": "in4"},
-{"do": "h-quit", "name": "quit", "n": 4},
-{"do": "h-quit", "name": "killed", "how": "kill", "n": 2},
-{"do": "h-quit", "name": "quittab", "way": "tab", "n": 2},
-{"do": "h-keep", "name": "quit"}
-],
-"mini": [
-{"do": "host", "what": "motion", "to": "reduced", "name": "motion-reduced", "settle": 1.2, "shot": false},
-{"do": "rotate", "to": "left", "name": "turn-left", "settle": 2, "shot": false},
-{"do": "h-in", "name": "in6"},
-{"do": "h-loop", "name": "calm", "way": "logo", "n": 9, "delays": [0.1, 0.5, 2.0]},
-{"do": "h-loop", "name": "calmtab", "way": "tab", "n": 9, "delays": [0.1, 0.5, 2.0]},
-{"do": "h-article", "name": "calmpage", "n": 3, "delays": [0.8]},
-{"do": "h-keep", "name": "calm"},
-{"do": "host", "what": "motion", "to": "full", "name": "motion-full", "settle": 1.2, "shot": false},
-{"do": "h-wheel", "name": "wheel", "n": 3},
-{"do": "h-key", "name": "key", "n": 2}
-],
 "se": [
-{"do": "h-in", "name": "in3"},
-{"do": "h-turn", "name": "turn", "n": 4},
-{"do": "h-turn", "name": "turntab", "way": "tab", "n": 2},
-{"do": "h-keep", "name": "turn"},
-{"do": "h-in", "name": "x0"},
-{"do": "h-size", "name": "size", "n": 4},
-{"do": "h-keep", "name": "size"}
+{"do": "h-safari", "name": "livelik", "path": "did-ai-write-this/a-likely-story.html", "first": "Most-visited", "n": 4}
 ],
 "max": [
-{"do": "h-in", "name": "in5"},
-{"do": "h-first", "name": "start", "n": 12, "delays": [0, 0.1, 0.2, 0.4, 0.8, 1.5]},
-{"do": "h-first", "name": "turned", "turn": true, "n": 8, "delays": [0.1, 0.3, 0.6, 1.2]},
-{"do": "h-keep", "name": "first"},
-{"do": "h-in", "name": "x0"},
-{"do": "h-size", "name": "size", "n": 4},
-{"do": "h-keep", "name": "size"}
+
 ]
 }

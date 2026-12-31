@@ -1,49 +1,10 @@
 {
 "se": [
-{"do": "h-in", "name": "in5"},
-{"do": "h-first", "name": "start", "n": 12, "delays": [0, 0.1, 0.2, 0.4, 0.8, 1.5]},
-{"do": "h-first", "name": "turned", "turn": true, "n": 8, "delays": [0.1, 0.3, 0.6, 1.2]},
-{"do": "h-keep", "name": "first"},
-{"do": "h-in", "name": "in4"},
-{"do": "h-quit", "name": "quit", "n": 4},
-{"do": "h-quit", "name": "killed", "how": "kill", "n": 2},
-{"do": "h-quit", "name": "quittab", "way": "tab", "n": 2},
-{"do": "h-keep", "name": "quit"}
+{"do": "h-rows", "name": "lik", "title": "A Likely Story", "n": 8},
+{"do": "h-safari", "name": "live", "path": "lora-fine-tuning/same-camera-new-lens.html", "near": "conclusion", "first": "How the adapters", "n": 8}
 ],
 "max": [
-{"do": "h-in", "name": "in3"},
-{"do": "h-turn", "name": "turn", "n": 4},
-{"do": "h-turn", "name": "turntab", "way": "tab", "n": 2},
-{"do": "h-keep", "name": "turn"},
-{"do": "h-in", "name": "in4"},
-{"do": "h-quit", "name": "quit", "n": 4},
-{"do": "h-quit", "name": "killed", "how": "kill", "n": 2},
-{"do": "h-quit", "name": "quittab", "way": "tab", "n": 2},
-{"do": "h-keep", "name": "quit"}
-],
-"duo": [
-{"do": "h-in", "name": "f0"},
-{"do": "h-fold", "name": "open1", "to": 180},
-{"do": "h-in", "name": "f1", "start": false},
-{"do": "h-fold", "name": "shut1", "to": 0},
-{"do": "h-in", "name": "f2", "start": false},
-{"do": "h-fold", "name": "open2", "to": 180, "way": "tab"},
-{"do": "h-in", "name": "f3", "start": false},
-{"do": "h-fold", "name": "shut2", "to": 0},
-{"do": "h-keep", "name": "fold"}
-],
-"mini": [
-{"do": "h-in", "name": "in2"},
-{"do": "h-article", "name": "page", "n": 8, "delays": [0.3, 0.8, 2]},
-{"do": "h-finger", "name": "finger", "n": 4},
-{"do": "h-finger", "name": "fingertab", "way": "tab", "n": 2},
-{"do": "h-finger", "name": "drag", "drag": true, "n": 3},
-{"do": "h-hand", "name": "hand", "n": 3},
-{"do": "h-keep", "name": "rest"},
-{"do": "h-in", "name": "in4"},
-{"do": "h-quit", "name": "quit", "n": 4},
-{"do": "h-quit", "name": "killed", "how": "kill", "n": 2},
-{"do": "h-quit", "name": "quittab", "way": "tab", "n": 2},
-{"do": "h-keep", "name": "quit"}
+{"do": "h-safari", "name": "live", "path": "lora-fine-tuning/same-camera-new-lens.html", "near": "conclusion", "first": "How the adapters", "n": 4},
+{"do": "h-rows", "name": "lik", "title": "A Likely Story", "n": 4}
 ]
 }
