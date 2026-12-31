@@ -4,6 +4,7 @@
 //   E time phase x y     B time width height     G time milliseconds (the main thread was held)
 #import <UIKit/UIKit.h>
 #import <objc/runtime.h>
+#import <WebKit/WebKit.h>
 static FILE *out; static NSHashTable *views; static CFTimeInterval looked, before; static CGSize bounds; static char KEY, LAST; static int next;
 static void (*was)(id, SEL, UIEvent *);
 static void sent(id me, SEL s, UIEvent *e) {
@@ -12,6 +13,20 @@ static void sent(id me, SEL s, UIEvent *e) {
     was(me, s, e);
 }
 static void seek(UIView *v) { if ([v isKindOfClass:UIScrollView.class]) [views addObject:v]; for (UIView *c in v.subviews) seek(c); }
+// A question to the page in front: the script in FOLDER/js.ask is played in the web view, and what it answers goes to FOLDER/js.done.
+static WKWebView *web(UIView *v) { if (v.isHidden || v.alpha < 0.02) return nil; for (UIView *c in v.subviews.reverseObjectEnumerator) { WKWebView *w = web(c); if (w) return w; }
+    return [v isKindOfClass:WKWebView.class] && v.bounds.size.height > 300 ? (WKWebView *)v : nil; }
+static void asked(void) {
+    static CFTimeInterval last; CFTimeInterval now = CACurrentMediaTime(); if (now - last < 0.05) return; last = now;
+    NSString *dir = [@(getenv("DUET_PROBE")) stringByDeletingLastPathComponent], *ask = [dir stringByAppendingPathComponent:@"js.ask"], *done = [dir stringByAppendingPathComponent:@"js.done"];
+    NSString *js = [NSString stringWithContentsOfFile:ask encoding:NSUTF8StringEncoding error:nil]; if (!js) return;
+    [NSFileManager.defaultManager removeItemAtPath:ask error:nil];
+    WKWebView *w = nil; for (UIScene *s in UIApplication.sharedApplication.connectedScenes) if ([s isKindOfClass:UIWindowScene.class]) for (UIWindow *x in ((UIWindowScene *)s).windows) { WKWebView *y = web(x); if (y) w = y; }
+    if (!w) { [@"NO PAGE" writeToFile:done atomically:YES encoding:NSUTF8StringEncoding error:nil]; return; }
+    CGRect r = [w convertRect:w.bounds toView:nil];
+    [w evaluateJavaScript:js inFrame:nil inContentWorld:WKContentWorld.defaultClientWorld completionHandler:^(id v, NSError *e) {
+        [[NSString stringWithFormat:@"%.2f %.2f %.4f\n%@", r.origin.x, r.origin.y, CACurrentMediaTime(), v ?: e.localizedDescription] writeToFile:done atomically:YES encoding:NSUTF8StringEncoding error:nil]; }];
+}
 @interface AMDuetProbe : NSObject
 @end
 @implementation AMDuetProbe
@@ -32,7 +47,7 @@ static void seek(UIView *v) { if ([v isKindOfClass:UIScrollView.class]) [views a
         objc_setAssociatedObject(v, &LAST, line, OBJC_ASSOCIATION_RETAIN);
         fprintf(out, "S %.4f %d %s\n", now, n.intValue, line.UTF8String);
     }
-    fflush(out);
+    fflush(out); asked();
 }
 @end
 __attribute__((constructor)) static void begin(void) {

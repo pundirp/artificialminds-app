@@ -12,6 +12,19 @@ D=[.1,.5,2.0]
 def first(side=False): return [H("kinds","kinds")]+([ROT("left")] if side else [])+[H("in","in"),H("loop","logo",way="logo",n=6,delays=D),H("loop","tab",way="tab",n=6,delays=D),H("article","page",n=2,delays=[.5,2]),KEEP("a")]
 P={}
 P["try"]=[{"se":first(),"max":first(),"duo":first(),"mini":first(True)}]
+# ---- job 1 ----
+def forty(side=False,n=40): return ([ROT("left")] if side else [])+[H("in","in"),H("loop","logo",way="logo",n=n,delays=D,secs=330),H("loop","tab",way="tab",n=n,delays=D,secs=330),KEEP("forty")]
+def rest(side=False,n=12): return ([ROT("left")] if side else [])+[H("in","in2"),H("article","page",n=n,delays=[.3,.8,2]),H("finger","finger",n=4),H("finger","fingertab",way="tab",n=2),H("finger","drag",drag=True,n=3),H("hand","hand",n=3),KEEP("rest")]
+def turn(side=False,n=4): return [] if side else [H("in","in3"),H("turn","turn",n=n),H("turn","turntab",way="tab",n=2),KEEP("turn")]
+def quit(side=False): return ([ROT("left")] if side else [])+[H("in","in4"),H("quit","quit",n=4),H("quit","killed",how="kill",n=2),H("quit","quittab",way="tab",n=2),KEEP("quit")]
+def firsts(side=False): return ([ROT("left")] if side else [])+[H("in","in5"),H("first","start",n=12,delays=[0,.1,.2,.4,.8,1.5]),]+([] if side else [H("first","turned",turn=True,n=8,delays=[.1,.3,.6,1.2])])+[KEEP("first")]
+def calm(side=False): return [HOST("motion","reduced")]+([ROT("left")] if side else [])+[H("in","in6"),H("loop","calm",way="logo",n=9,delays=D),H("loop","calmtab",way="tab",n=9,delays=D),H("article","calmpage",n=3,delays=[.8]),KEEP("calm"),HOST("motion","full")]
+def tip(f,side=False,**k): return [SWAP("tip")]+f(side,**k)
+ALL=lambda f,**k: {q:f(q=="mini",**k) for q in ("se","max","duo","mini")}
+P["big"]=[ALL(forty)]
+for q,f in (("rest",rest),("turn",turn),("quit",quit),("firsts",firsts),("calm",calm)): P[q]=[ALL(f)]
+P["tip"]=[ALL(lambda side: tip(rest,side)+[H("loop","tiplogo",way="logo",n=12,delays=D),H("loop","tiptab",way="tab",n=12,delays=D),KEEP("tip")])]
+P["end"]=[{"end":[]}]
 def write(rounds,out):
     os.makedirs(out,exist_ok=True)
     for i,r in enumerate(rounds,1):
