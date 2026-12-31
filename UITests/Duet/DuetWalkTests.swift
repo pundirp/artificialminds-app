@@ -566,7 +566,7 @@ final class DuetWalkTests: XCTestCase {
     }
 
     private func find(_ s: [String: Any], wait: Double? = nil) -> (XCUIElement, String)? {
-        let kinds: [String: XCUIElement.ElementType] = ["button": .button, "switch": .switch, "text": .staticText, "field": .textField, "link": .link, "image": .image,
+        let kinds: [String: XCUIElement.ElementType] = ["button": .button, "text": .staticText, "field": .textField, "link": .link, "image": .image,
                                                         "view": .textView, "cell": .cell, "search": .searchField, "switch": .switch, "slider": .slider]
         let kind = kinds[s["type"] as? String ?? ""] ?? .any
         var parts: [NSPredicate] = []
