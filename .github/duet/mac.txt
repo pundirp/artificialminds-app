@@ -1,3 +1,6 @@
-Brief 19 on a Mac: what real Safari lets a hand do
-set: mac19.py probe
-try 1
+Brief 19 on a Mac: the marker of Still Point in real Safari
+set: mac19.py probe small ground
+set: mac19.py probe broken beside
+set: mac19.py probe arrows film
+set: mac19.py probe full wide full
+try 2

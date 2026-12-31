@@ -28,11 +28,14 @@ jobs:
         run: |
           git init -q . && git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "$GITHUB_SHA" && git checkout -q FETCH_HEAD
           mkdir -p .duet duet-out/round-1/mac
+          SITE=4792923b55847a1e6d7919b7707739ca18294eba
+          git init -q .duet/site && cd .duet/site && git fetch -q --depth 1 https://github.com/pundirp/artificialminds.git "$SITE" && git checkout -q FETCH_HEAD && rm -rf .git
+          for f in stillpoint/collection.html stillpoint/data.js can-artificial-minds-feel/c0{1-mirror-search,3-two-reports,5-grammar-trap,9-stitched-movie,8-where-light-begins}.html did-ai-write-this/a-likely-story.html AI-future-canon/ai-future-canon.html A-Salon-of-Witnesses/who-killed-aldous-finch.html artificial-mind-of-your-own/a-talking-machine-of-your-own.html; do
+            curl -sL --max-time 20 "https://artificial-minds.org/$f" | cmp -s - "$f" && echo "DUET live = $SITE: $f" || echo "DUET LIVE DIFFERS: $f"; done
       - name: Walk
         timeout-minutes: 38
         run: |
           sw_vers
-          swiftc -swift-version 5 -O .github/duet/web.swift -o .duet/web && echo engine built
           python3 -u .github/duet/${{ matrix.set.jobs }} > duet-out/round-1/mac/log.txt 2>&1 || true
           grep -E "^(JOB|END|Browser|SCREEN|  took|  STOPPED|DUET)" duet-out/round-1/mac/log.txt || tail -3 duet-out/round-1/mac/log.txt
       - name: Seal what was seen

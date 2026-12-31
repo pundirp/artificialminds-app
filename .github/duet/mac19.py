@@ -15,38 +15,84 @@ class Hand:
         return r
 H=None
 class JSError(Exception): pass
-def js(body,*args):   # body uses "return"; the answer comes back as JSON
-    code="(function(){try{return JSON.stringify({v:(function(){"+body+"}).apply(null,"+json.dumps(list(args))+")})}catch(e){return JSON.stringify({e:String(e)})}})()"
-    open(".duet/q.js","w").write(code)
-    r=osa('tell application "Safari" to do JavaScript (read POSIX file "%s" as «class utf8») in document 1'%os.path.abspath(".duet/q.js"))
-    try: d=json.loads(r)
-    except Exception: raise JSError(r[:200])
+# The pages come from the site's public copy at the commit that is live, served by this job on this machine, with one small script in front that
+# answers questions about the page. So Safari needs no permission of any kind, and no page has to be asked through the system.
+import threading,http.server,queue,itertools
+SITE=os.path.abspath(".duet/site"); PORT=49300; ASK=None; LOCK=threading.Condition(); PAGE={"id":None,"seen":0}; ANS={}; NUM=itertools.count(1)
+AGENT=r"""(function(){try{localStorage.setItem('skipgc','t')}catch(e){}
+var id=String(Math.random()).slice(2),on=false,c;function loop(){if(on)return;on=true;(async function(){while(on){try{c=new AbortController();var r=await fetch('/__poll?p='+id+'&v='+document.visibilityState,{signal:c.signal,cache:'no-store'});if(r.status!=200)continue;var q=await r.json(),a;
+try{a={v:new Function(q.c).apply(null,q.a)}}catch(e){a={e:String(e)}}if(a.v===undefined&&!a.e)a.v=null;await fetch('/__ans?n='+q.n,{method:'POST',body:JSON.stringify(a),keepalive:true})}catch(e){if(on)await new Promise(function(d){setTimeout(d,120)})}}})()}
+addEventListener('pageshow',loop);document.addEventListener('visibilitychange',function(){c&&c.abort()});addEventListener('pagehide',function(){on=false;c&&c.abort()});loop()})();"""
+class Srv(http.server.SimpleHTTPRequestHandler):
+    protocol_version="HTTP/1.1"
+    def __init__(s,*a,**k): super().__init__(*a,directory=SITE,**k)
+    def log_message(s,*a): pass
+    def out(s,code,body=b"",kind="application/json"):
+        s.send_response(code); s.send_header("Content-Type",kind); s.send_header("Content-Length",str(len(body))); s.send_header("Cache-Control","no-store"); s.end_headers(); s.wfile.write(body)
+    def end_headers(s):
+        s.send_header("Content-Security-Policy","default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; form-action 'none'"); super().end_headers()
+    def do_GET(s):
+        global ASK
+        if s.path.startswith("/__poll"):
+            p=re.search(r"p=(\d+)",s.path)[1]
+            with LOCK:
+                old=PAGE.setdefault("old",set())
+                if p not in old or "v=visible" in s.path: PAGE["id"]=p; old.add(p)
+                LOCK.notify_all(); end=time.time()+20
+                while time.time()<end:
+                    if ASK and PAGE["id"]==p: q=ASK; ASK=None; return s.out(200,json.dumps(q).encode())
+                    LOCK.wait(1)
+            return s.out(204)
+        f=s.path.split("?")[0].split("#")[0]
+        if f.endswith(".html"):
+            try: b=open(SITE+"/"+f.lstrip("/"),"rb").read()
+            except OSError: return s.out(404)
+            i=b.lower().index(b"<head"); i=b.index(b">",i)+1; return s.out(200,b[:i]+b"<script>"+AGENT.encode()+b"</script>"+b[i:],"text/html; charset=utf-8")
+        return super().do_GET()
+    def do_POST(s):
+        n=int(re.search(r"n=(\d+)",s.path)[1]); b=s.rfile.read(int(s.headers["Content-Length"]))
+        with LOCK: ANS[n]=json.loads(b); LOCK.notify_all()
+        s.out(200,b"{}")
+class Many(http.server.ThreadingHTTPServer):
+    daemon_threads=True
+    def handle_error(s,*a): pass
+def serve(): threading.Thread(target=Many(("127.0.0.1",PORT),Srv).serve_forever,daemon=True).start()
+def js(body,*args,t=20):   # body uses "return"; asked of the page that spoke last
+    global ASK
+    n=next(NUM); end=time.time()+t
+    with LOCK:
+        ASK={"n":n,"c":body,"a":list(args)}; LOCK.notify_all()
+        while n not in ANS:
+            if time.time()>end: ASK=None; raise JSError("no page answers")
+            LOCK.wait(.5)
+        d=ANS.pop(n)
     if "e" in d: raise JSError(d["e"][:200])
     return d.get("v")
 def snap(name,rect=None):
     global n; n+=1; f=OUT+f"{n:03d}-{name}.jpg"; sh("screencapture","-x",*(["-R","%d,%d,%d,%d"%tuple(rect)] if rect else []),"-t","jpg",f); return f
 def start():
     global H
-    say(sh("swiftc","-swift-version","5","-O",".github/duet/hand19.swift","-o",".duet/hand19",t=200)); H=Hand()
-    for k in ("AllowJavaScriptFromAppleEvents","IncludeDevelopMenu","IncludeInternalDebugMenu","WebKitDeveloperExtrasEnabledPreferenceKey"): sh("defaults","write","com.apple.Safari",k,"-bool","true")
-    sh("defaults","write","com.apple.Safari.SandboxBroker","ShowDevelopMenu","-bool","true")
-def visit(path,wait=3.5):
-    osa('tell application "Safari" to set URL of document 1 to "%s"'%(LIVE+path)); time.sleep(wait)
+    say(sh("swiftc","-swift-version","5","-O",".github/duet/hand19.swift","-o",".duet/hand19",t=200)); H=Hand(); serve()
+LOCAL=f"http://127.0.0.1:{PORT}/"
+def front(): osa('tell application "System Events" to set frontmost of process "Safari" to true')
+def visit(path,wait=1.6,has=None):   # a page in the window that is there: its address is typed, as a person does
+    old=PAGE.get("id")
+    if old: js("var u=arguments[0];setTimeout(function(){location.assign(u)},30);return 1","/"+path)
+    else: sh("open","-a","Safari",LOCAL+path)
+    end=time.time()+25
+    while PAGE.get("id")==old and time.time()<end: time.sleep(.1)
+    if PAGE.get("id")==old: say("  NO PAGE",path)
+    time.sleep(wait)
 def first():
-    sh("open","-a","Safari",LIVE+"robots.txt"); time.sleep(7)
-    say("windows",osa('tell application "Safari" to count windows'),osa('tell application "Safari" to get URL of document 1'))
-    try: say("counter off:",js("localStorage.setItem('skipgc','t');return localStorage.getItem('skipgc')"))
-    except JSError as e: say("  no script:",e); return False
-    say("Browser",js("return navigator.userAgent"),sh("sw_vers","-productVersion"),"screen",js("return [screen.width,screen.height,devicePixelRatio]")); return True
-def window(x,y,w,h): osa('tell application "Safari" to set bounds of window 1 to {%d,%d,%d,%d}'%(x,y,x+w,y+h)); time.sleep(.8)
+    visit("index.html",4); say("windows",osa('tell application "System Events" to tell process "Safari" to get {position, size} of window 1'))
+    say("Browser",js("return navigator.userAgent"),sh("sw_vers","-productVersion"),"screen",js("return [screen.width,screen.height,devicePixelRatio,matchMedia('(prefers-reduced-motion:reduce)').matches]")); return True
+def window(x,y,w,h):
+    osa('tell application "System Events" to tell process "Safari" to set position of window 1 to {%d, %d}'%(x,y)); osa('tell application "System Events" to tell process "Safari" to set size of window 1 to {%d, %d}'%(w,h)); time.sleep(.8)
 def probe():
-    ok=first(); snap("first"); say("at",H("at")); H("m 300 300"); say("at",H("at"))
-    if not ok:
-        say(osa('tell application "System Events" to tell process "Safari" to get name of every menu bar item of menu bar 1')); say(sh("defaults","read","com.apple.Safari")[:1500])
-        say(osa('tell application "Safari" to activate')); H("key 43 cmd"); time.sleep(3); snap("settings"); say(osa('tell application "System Events" to tell process "Safari" to get name of every button of toolbar 1 of window 1')); return
-    window(40,60,900,640); visit("stillpoint/collection.html",6); snap("collection")
-    say(js("return [innerWidth,innerHeight,outerWidth,outerHeight,screenX,screenY,(window.GALLERY||[]).length,location.href]"))
+    first(); snap("first"); window(180,110,760,560); visit("stillpoint/collection.html",3); snap("collection")
+    say(js("return [innerWidth,innerHeight,outerWidth,outerHeight,screenX,screenY,(window.GALLERY||[]).length,location.href]")); t=time.time(); [js("return 1") for _ in range(10)]; say("ten questions",round(time.time()-t,2),"s")
     say(sh("screencapture","-v","-V","3","-x",os.path.abspath(".duet/t.mov"),t=20),sh("ls","-la",".duet/t.mov"))
+
 # ---------------------------------------------------------------- job 1, the marker of Still Point
 REC=r"""
 if(window.__d)return 'there';
@@ -80,12 +126,12 @@ def top():   # how far the page lies under the top of the window: a real press o
 def scr(x,y): return (x+TOP[0],y+TOP[1])
 def P(x,y): a=scr(x,y); return "%d %d"%(round(a[0]),round(a[1]))
 def opened(k=50):
-    ids=IDS or idl(); visit("stillpoint/collection.html?n=%d#%s"%(random.randrange(10**6),ids[k-1]),4); js(REC); top(); s=js(ST)
+    ids=IDS or idl(); visit("stillpoint/collection.html?n=%d#%s"%(random.randrange(10**6),ids[k-1]),2.2); js(REC); top(); s=js(ST)
     if not s["open"]: say("  NOT OPEN",s); raise RuntimeError("the view is shut")
     return s
 IDS=None
 def idl():
-    global IDS; visit("stillpoint/collection.html",4); IDS=js("return window.GALLERY.map(function(w){return w.id})"); say("pictures",len(IDS)); return IDS
+    global IDS; visit("stillpoint/collection.html",2); IDS=js("return window.GALLERY.map(function(w){return w.id})"); say("pictures",len(IDS)); return IDS
 def begin(which):
     if which=="same": return js(ST)
     k={"first":1,"middle":50,"last":len(IDS)}[which]; s=js(ST)
@@ -141,17 +187,19 @@ def marker(size):
 def small(): window(180,110,760,560); opened(); marker((760,560))
 def full():
     s=js("return [screen.availWidth,screen.availHeight,screen.availTop||25]"); window(0,s[2],s[0],s[1]); opened(); marker((s[0],s[1]))
+def wide():   # GitHub's own Mac alone: a screen as wide as a real one
+    say(sh("clang","-fobjc-arc","-framework","Foundation","-framework","CoreGraphics",".github/duet/wide.m","-o",".duet/wide")); p=subprocess.Popen([".duet/wide","1728","1080"],stdout=subprocess.PIPE,text=True); say(p.stdout.readline().strip()); time.sleep(3); window(0,25,1000,700); snap("wide"); say(js("return [screen.width,screen.height,devicePixelRatio]"))
 def ground():   # a plain press on the empty ground closes, a drag there does not; beside the line it does nothing
     window(180,110,760,560); s=opened()
     for nme,x,y,go,shut in (("beside-line",s["l"]-30,s["gy"],0,True),("within-12",s["l"]-9,s["gy"]-20,0,None),("ground-left",40,s["h"]/2,0,True),("ground-low",60,s["h"]-20,0,True),("ground-drag",40,s["h"]/2,60,False),("ground-top",300,12,0,True)):
         opened(); js(TAKE); H("m "+P(x+5,y+8),"w 80","m "+P(x,y),"w 80","d","w 60"); go and H("go 300 "+P(x+go,y)); H("u"); time.sleep(1); z=js(ST); say(f"  {nme} at {round(x)},{round(y)}: open {z['open']}, picture {z['n']}, heard",[e[1]+'@'+str(e[5]) for e in js(TAKE)["e"]],"" if shut is None or z["open"]!=shut else "NOT AS SAID")
 def broken():   # something else happens in the middle of a drag
-    window(180,110,760,560); opened(); subprocess.Popen(["open","-a","TextEdit"]); time.sleep(3); osa('tell application "Safari" to activate'); time.sleep(1); snap("two-apps")
+    window(180,110,760,560); opened(); subprocess.Popen(["open","-a","TextEdit"]); time.sleep(3); front(); time.sleep(1); snap("two-apps")
     def act(kind):
-        return {"window":"run osascript -e 'tell application \"Finder\" to activate' -e 'tell application \"Finder\" to make new Finder window'","app":"run open -a TextEdit","notice":"run osascript -e 'display notification \"A test\" with title \"Duet\"'","switch":"key 48 cmd"}.get(kind)
+        return {"window":"run open "+os.path.expanduser("~/Documents"),"app":"run open -a TextEdit","notice":"run osascript -e 'display notification \"A test\" with title \"Duet\"'","switch":"key 48 cmd"}.get(kind)
     for rnd in range(3):
         for kind in ("window","app","notice","switch","second"):
-            osa('tell application "Safari" to activate'); time.sleep(.7); s=begin("middle"); x0,y0=s["gx"],s["gy"]; nme=f"{kind}-{rnd+1}"
+            front(); time.sleep(.7); s=begin("middle"); x0,y0=s["gx"],s["gy"]; nme=f"{kind}-{rnd+1}"
             H("m "+P(x0-30,y0-70),"w 40","go 120 "+P(x0,y0),"w 120","d","w 50","go 350 "+P(x0+80,y0))
             if kind=="second": H("rd","w 60","ru","w 300")
             else: H(act(kind),"w 1300")
@@ -160,7 +208,7 @@ def broken():   # something else happens in the middle of a drag
             say(f"    in front: {front}. After it: held {m1['held']}, marker at {m1['gx']-x0:+.0f} for a hand at +80. After the next move: held {m2['held']}, marker at {m2['gx']-x0:+.0f} for a hand at -70"); judge(nme,s,a,z,0,x0-70)
             rnd==0 and snap(nme+"-after"); H("key 53") if kind=="second" else None; time.sleep(.3)
             if not js(ST)["open"]: opened()
-    sh("osascript","-e",'tell application "Finder" to close windows'); sh("pkill","TextEdit")
+    sh("pkill","TextEdit")
 def arrows():   # an arrow key and a drag, one right after the other
     window(180,110,760,560); opened(); R,L=124,123; T=(20,60,120,200,300,450,650,900)
     for rnd in range(3):
@@ -185,7 +233,7 @@ def film():   # a film of eight drags, for the eye
     window(180,110,760,560); opened(); f=os.path.abspath(OUT+"drags.mov"); q=subprocess.Popen(["screencapture","-v","-V","24","-C","-x","-R","180,110,760,560",f]); time.sleep(2.5)
     for nme,st,at,pa in (("f1","middle",(0,0),[(1500,90,0)]),("f2","same",(0,0),[(300,-160,0)]),("f3","same",(0,0),[(900,200,-150)]),("f4","same",(24,0),[(600,-120,0)]),("f5","same",(0,0),[(400,("r",120),0)]),("f6","same",(0,0),[(1200,("l",17),0)])): drag(nme,st,at,pa)
     q.wait(); say(sh("ls","-la",f)); sh("avconvert","--source",f,"--preset","PresetHighestQuality","--output",f.replace(".mov",".mp4"),"--replace",t=120)
-JOBS=dict(probe=probe,small=small,full=full,ground=ground,broken=broken,arrows=arrows,beside=beside,film=film)
+JOBS=dict(probe=probe,small=small,full=full,wide=wide,ground=ground,broken=broken,arrows=arrows,beside=beside,film=film)
 if __name__=="__main__":
     start()
     for j in sys.argv[1:]:
