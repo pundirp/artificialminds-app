@@ -4,7 +4,7 @@ GO: e26bbc9c, build 66. This is a task of its own, for a second Duet: the app al
 
 Walk the app as a person who found it in the store today, and as somebody who wants to break it. Find what is wrong, repair nothing. Another Duet walks the website at the same time (briefs 17 and 16): leave the website to her. Use branches of your own (duet/app18 for the walker), and write into Coordination/duet-reports/WALK-18.md on duet/reports. Add your file alone there, and pull before you push. Its first line is your answer: may this build go to Apple once the known things are mended, yes or no.
 
-Your walks 6 to 14 stand in the same folder. Read WALK-11 and WALK-13 first, so you test nothing twice that has not changed. What is new since then stands in jobs 1 to 3: spend most of your time there.
+Earlier walks stand in the same folder. Read WALK-13, WALK-14, WALK-15 and the report on build 65 (d01942d0) first, so you test nothing twice that has not changed. What is new since then stands in jobs 1 to 3: spend most of your time there.
 
 Devices: iPhone SE, a large iPhone, iPhone Duo closed and open, iPad mini upright and on its side, and a 13 inch iPad once.
 
