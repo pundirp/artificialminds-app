@@ -1,0 +1,49 @@
+{
+"sea": [],
+"seb": [
+{
+"do": "host",
+"name": "simapp",
+"ask": "simapp on",
+"settle": 2
+},
+{
+"do": "open",
+"name": "still-m-o",
+"path": "stillpoint/collection.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "goto",
+"name": "still-m-goto",
+"part": 0.66,
+"settle": 1.5
+},
+{
+"do": "host",
+"name": "scr",
+"ask": "screen",
+"settle": 0
+},
+{
+"do": "tries",
+"name": "still-m-mouse",
+"tool": "mouse",
+"times": 10,
+"settle": 0
+},
+{
+"do": "spy",
+"name": "still-m-mouse",
+"settle": 0
+},
+{
+"do": "host",
+"name": "scr",
+"ask": "screen",
+"settle": 0
+}
+],
+"sec": []
+}
