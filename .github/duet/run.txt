@@ -2,7 +2,7 @@ Brief 21, point 8: ten times back in Still Point and in the Canon, swipe and arr
 app: artificial-minds.org, live
 devices: se max
 site: 6239efff2ba05d7d1c8c45ef1b21ae3c1c6dcacf
-wait: 30
-where: hosted
+wait: 300
+where: mac
 also-publish: 
-try: 211025
+try: 213029
