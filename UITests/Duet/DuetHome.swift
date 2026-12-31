@@ -302,11 +302,11 @@ final class DuetHome {
     }
 
     // MARK: job 2, the rows of an appendix: where the page says they are, and where iOS does
-    private var pageX = 0.0, pageY = 0.0
+    private var pageX = 0.0, pageY = 0.0, pageHead = ""
     private func ask(_ js: String) -> String {
         let done = root + "/js.done"; try? FileManager.default.removeItem(atPath: done)
         try? js.write(toFile: root + "/js.ask", atomically: true, encoding: .utf8)
-        let end = clock + 4; while clock < end { if let r = try? String(contentsOfFile: done, encoding: .utf8) { let p = r.split(separator: "\n", maxSplits: 1); let q = p[0].split(separator: " ").compactMap { Double($0) }; if q.count > 1 { pageX = q[0]; pageY = q[1] }; return p.count > 1 ? String(p[1]) : r }; nap(0.02) }
+        let end = clock + 4; while clock < end { if let r = try? String(contentsOfFile: done, encoding: .utf8) { let p = r.split(separator: "\n", maxSplits: 1); let q = p[0].split(separator: " ").compactMap { Double($0) }; if q.count > 1 { pageX = q[0]; pageY = q[1]; pageHead = q.dropFirst(3).map { String($0) }.joined(separator: " ") }; return p.count > 1 ? String(p[1]) : r }; nap(0.02) }
         return "no answer"
     }
     private static let watch = """
@@ -321,8 +321,8 @@ final class DuetHome {
     private func bare(_ t: String) -> String { String(t.filter { !$0.isWhitespace && $0 != "\u{00A0}" }) }
     private static let whereAll = """
     (function(){ var out = []; document.querySelectorAll('h1,h2,h3,p,figcaption,li,.apx2-rowbtn').forEach(function (e) { if (!e.getClientRects().length) return; var t = e.textContent.replace(/\\s+/g, ' ').trim(); if (t.length < 8) return;
-        var r = document.createRange(); r.selectNodeContents(e); var b = r.getClientRects()[0] || e.getBoundingClientRect(), B = e.getBoundingClientRect(); out.push([e.tagName + (e.className.indexOf && e.className.indexOf('apx2-rowbtn') >= 0 ? '*' : ''), t.slice(0, 40), Math.round(b.top * 10) / 10, Math.round(B.top * 10) / 10, Math.round(B.height * 10) / 10]); });
-      return JSON.stringify({ y: scrollY, tall: document.documentElement.scrollHeight, log: (window.am22 || {}).log || [], open: Array.from(document.querySelectorAll('.apx2-rowbtn')).map(function (b) { return b.getAttribute('aria-expanded'); }).join(','), list: out }); })()
+        var r = document.createRange(); r.selectNodeContents(e); var b = r.getClientRects()[0] || e.getBoundingClientRect(), B = e.getBoundingClientRect(); out.push([e.tagName + (e.className.indexOf && e.className.indexOf('apx2-rowbtn') >= 0 ? '*' : ''), t.slice(0, 40), Math.round(b.top * 10) / 10, Math.round(B.top * 10) / 10, Math.round(B.height * 10) / 10, Math.round(B.width * 100) / 100]); });
+      return JSON.stringify({ vv: [window.visualViewport ? visualViewport.scale : 0, innerWidth, document.documentElement.scrollWidth, document.documentElement.clientWidth].join(' '), y: scrollY, tall: document.documentElement.scrollHeight, log: (window.am22 || {}).log || [], open: Array.from(document.querySelectorAll('.apx2-rowbtn')).map(function (b) { return b.getAttribute('aria-expanded'); }).join(','), list: out }); })()
     """
     /// Everything that iOS tells of the page's words, against the page itself: where the two part, and what the rows say.
     private func compare(_ say2: String) -> (last: Double, rows: [(String, CGRect, Double)]) {
@@ -338,6 +338,24 @@ final class DuetHome {
             n += 1; if n == 1 { base = Double(m.1.minY) - want; last = 0 }
             let off = Double(m.1.minY) - want - base; if row { rows.append((words, m.1, off)) }
             if abs(off - last) > 5 { if told.count < 12 { told.append("from \(tag) '\(words.prefix(26))' on by \(String(format: "%.1f", off)) (was \(String(format: "%.1f", last)))") }; last = off } }
+        // words that stand once on the page and once in iOS's list: how far iOS is off, by the place on the page
+        let head = pageHead; var pts: [(Double, Double)] = [], wide2: [Double] = [], high2: [Double] = []
+        for r in list { guard let words = r[1] as? String, let top = (r[2] as? NSNumber)?.doubleValue, let tag = r[0] as? String, !tag.hasSuffix("*"), tag != "LI" else { continue }
+            let key = String(bare(words).prefix(26)), same = list.filter { bare(($0[1] as? String) ?? "").hasPrefix(key) }; guard key.count > 14, same.count == 1 else { continue }
+            let m = seen.filter { $0.0.hasPrefix(key) && $0.1.height > 0 }; guard let f = m.first?.1, m.allSatisfy({ abs($0.1.minY - f.minY) < 3 }) else { continue }
+            pts.append((y1 + top, Double(f.minY) - pageY - top))
+            if r.count > 5, let w = (r[5] as? NSNumber)?.doubleValue, let h = (r[4] as? NSNumber)?.doubleValue, w > 100, h > 60 { wide2.append(Double(f.width) / w); high2.append(Double(f.height) / h) } }
+        if pts.count > 4 {
+            let k = Double(pts.count); var sx = 0.0, sy = 0.0; for p in pts { sx += p.0; sy += p.1 }
+            let mx = sx / k, my = sy / k; var v = 0.0, c = 0.0; for p in pts { v += (p.0 - mx) * (p.0 - mx); c += (p.0 - mx) * (p.1 - my) }
+            let slope = String(format: "%.6f", c / max(v, 1)), step = max(1, pts.count / 14)
+            var some: [String] = []; var n2 = 0; while n2 < pts.count { some.append(String(format: "%.0f:%.1f", pts[n2].0, pts[n2].1)); n2 += step }
+            some.append(String(format: "%.0f:%.1f", pts[pts.count - 1].0, pts[pts.count - 1].1))
+            let ws = wide2.sorted(), hs = high2.sorted(), w0 = ws.isEmpty ? 0 : ws[ws.count / 2], h0 = hs.isEmpty ? 0 : hs[hs.count / 2]
+            let boxes = String(format: "boxes %.5f wide %.5f high", w0, h0), vv = d["vv"] as? String ?? ""
+            say("        by the place: \(pts.count) words, slope \(slope), \(boxes); \(some.joined(separator: " "))")
+            say("        web view (zoom, least, page zoom, content, offset) \(head); page (scale, inner, scroll, client) \(vv)")
+        }
         let log = d["log"] as? [String] ?? []
         say("      \(say2): \(n) of \(list.count) compared (all by \(String(format: "%.1f", base))), page at \(Int(y1)) of \(d["tall"] ?? 0), rows off by \(rows.map { String(format: "%.1f", $0.2) }.joined(separator: " ")), open \(d["open"] ?? "")\(told.isEmpty ? "" : "; " + told.joined(separator: "; "))"); if !log.isEmpty { say("        the page: " + log.suffix(14).joined(separator: " | ")) }
         return (rows.first?.2 ?? last, rows)
@@ -367,7 +385,7 @@ final class DuetHome {
             nap(0.4); _ = compare("\(i + 1) early"); nap(num(s, "wait", 2.5))
             var c = compare("\(i + 1) at rest"); guard !c.rows.isEmpty else { say("      \(i + 1): no rows"); continue }
             // to the rows, by the page's own scroll and a small finger after it, as a reader comes there
-            _ = ask("(function(){ var b = document.querySelector('.apx2-rowbtn'); scrollTo(0, scrollY + b.getBoundingClientRect().top - innerHeight * 0.45); return 'x'; })()"); nap(0.6); slide(wide * 0.9, high * 0.6, high * 0.55, 0.3, hold: 0.15); nap(1.2)
+            _ = ask("(function(){ var b = document.querySelector('.apx2-rowbtn'); scrollTo(0, scrollY + b.getBoundingClientRect().top - innerHeight * 0.45); return 'x'; })()"); nap(0.6); _ = compare("\(i + 1) jumped"); slide(wide * 0.9, high * 0.6, high * 0.55, 0.3, hold: 0.15); nap(1.2)
             c = compare("\(i + 1) at the rows"); let bad = abs(c.last) > 5; if bad { off += 1 }
             framed("\(name)-\(i + 1)\(bad ? "-off" : "")", c.rows.map { $0.1 })
             let k = i % max(1, min(c.rows.count, 4)); guard k < c.rows.count else { continue }; let want = String(c.rows[k].0.prefix(28))

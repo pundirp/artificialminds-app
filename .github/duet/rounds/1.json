@@ -1,22 +1,8 @@
 {
 "se": [
-{"do": "h-in", "name": "once-in"},
-{"do": "h-loop", "name": "once-logo", "way": "logo", "n": 40, "delays": [0], "secs": 230},
-{"do": "h-loop", "name": "once-tab", "way": "tab", "n": 40, "delays": [0], "secs": 230}
+{"do": "h-rows", "name": "cam", "title": "Same Camera", "n": 12}
 ],
 "max": [
-{"do": "h-in", "name": "once-in"},
-{"do": "h-loop", "name": "once-logo", "way": "logo", "n": 40, "delays": [0], "secs": 230},
-{"do": "h-loop", "name": "once-tab", "way": "tab", "n": 40, "delays": [0], "secs": 230}
-],
-"duo": [
-{"do": "h-in", "name": "once-in"},
-{"do": "h-loop", "name": "once-logo", "way": "logo", "n": 40, "delays": [0], "secs": 230},
-{"do": "h-loop", "name": "once-tab", "way": "tab", "n": 40, "delays": [0], "secs": 230}
-],
-"mini": [
-{"do": "h-in", "name": "once-in"},
-{"do": "h-loop", "name": "once-logo", "way": "logo", "n": 12, "delays": [0], "secs": 230},
-{"do": "h-loop", "name": "once-tab", "way": "tab", "n": 4, "delays": [0], "secs": 230}
+{"do": "h-rows", "name": "cam", "title": "Same Camera", "n": 12}
 ]
 }

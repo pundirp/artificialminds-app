@@ -25,7 +25,7 @@ static void asked(void) {
     if (!w) { [@"NO PAGE" writeToFile:done atomically:YES encoding:NSUTF8StringEncoding error:nil]; return; }
     CGRect r = [w convertRect:w.bounds toView:nil];
     [w evaluateJavaScript:js inFrame:nil inContentWorld:WKContentWorld.defaultClientWorld completionHandler:^(id v, NSError *e) {
-        [[NSString stringWithFormat:@"%.2f %.2f %.4f\n%@", r.origin.x, r.origin.y, CACurrentMediaTime(), v ?: e.localizedDescription] writeToFile:done atomically:YES encoding:NSUTF8StringEncoding error:nil]; }];
+        [[NSString stringWithFormat:@"%.2f %.2f %.4f %.6f %.6f %.4f %.3f %.3f\n%@", r.origin.x, r.origin.y, CACurrentMediaTime(), w.scrollView.zoomScale, w.scrollView.minimumZoomScale, w.pageZoom, w.scrollView.contentSize.height, w.scrollView.contentOffset.y, v ?: e.localizedDescription] writeToFile:done atomically:YES encoding:NSUTF8StringEncoding error:nil]; }];
 }
 @interface AMDuetProbe : NSObject
 @end

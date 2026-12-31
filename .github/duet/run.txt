@@ -1,8 +1,8 @@
-Brief 22, jobs 1 and 5: at once, forty times, and the new icon
+Brief 22, job 2: the appendix, with the place of every line
 app: 4a9df21c
-devices: se max duo mini
+devices: se max
 commit: 4a9df21c0f2c3a69ae741a52eb41084906aaa5cc
 site: 2c2e3588185cf8874196ac2c2dd738f9b0e0c07e
 wait: 120
 where: mac
-try: 232827
+try: 234019
