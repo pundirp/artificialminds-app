@@ -116,7 +116,25 @@ def f4(w):
     for i in range(3): w.click("Show me",wait=.9); w.click("Next picture" if i<2 else "Go to part 2",wait=1.2)
     w.click("Close all the gaps",wait=1.4); w.click("What does this mean?")
 mac14.FIN[4]=f4
-JOBS=dict(widths=widths,slow=slow,lifts=lifts,keys=keys,closing=closing,contents=contents,ends=ends)
+def wheel(w):   # the wheel of a mouse over the open menu, past both of its ends: does the page behind stay?
+    subprocess.run(["swiftc","-O",".github/duet/wheel.swift","-o",".duet/wheel"]); size(w,1000,640)
+    for k in ("law","home"):
+        url(w,k); w.js("scrollTo({top:900,behavior:'instant'});return 1"); time.sleep(.4); w.js("scrollBy({top:-60,behavior:'instant'});return 1"); time.sleep(.5); burger(w); press(w,".am-more")
+        if k=="law": press(w,".am-exp-line")
+        st(w,k+" all open")
+        for dy,n in ((-12,20),(-30,40),(-30,40),(12,20),(30,60),(30,40)): subprocess.run([".duet/wheel","500","400",str(dy),str(n)]); time.sleep(.9); st(w,f"wheel {dy} x {n}")
+        w.shot("wheel-"+k); burger(w); st(w,k+" shut")
+        subprocess.run([".duet/wheel","500","400","-20","20"]); time.sleep(.7); st(w,"the page alone, wheel after it")
+def stay(w):   # a width drawn quickly and let go: does the menu stay sideways?
+    for k in ("home","law"):
+        for more in (False,True):
+            size(w,1900,760); url(w,k); burger(w); more and press(w,".am-more")
+            for x in (1860,1836,1822,1700,1612,1500,1300,1150,1000,905,890,700,1000,1300,1612,1836):
+                for y in range(x+60,x,-15): w.do("POST","/window/rect",{"x":0,"y":25,"width":y,"height":760}); time.sleep(.02)
+                w.do("POST","/window/rect",{"x":0,"y":25,"width":x,"height":760}); time.sleep(1.0); s=w.js(STATE); v=w.js("var m=document.getElementById('am-mini'),c=getComputedStyle(m);m.scrollLeft=99;var l=m.scrollLeft;m.scrollLeft=0;return [l,c.paddingRight,m.offsetWidth-m.clientWidth,document.documentElement.clientWidth]")
+                if s and (s['side']>0 or v[0]>0): say("    STAYS SIDEWAYS",k,more,s['w'],s['side'],"scrolls by, padding right, bar, page width:",v,s['art'],s['high'],s['room']); w.shot(f"sideways-{k}-{x}")
+        say(" ",k,"done")
+JOBS=dict(stay=stay,wheel=wheel,widths=widths,slow=slow,lifts=lifts,keys=keys,closing=closing,contents=contents,ends=ends)
 if __name__=="__main__":
     sys.argv[1].startswith("wide") and wide(*map(int,sys.argv[1][4:].split("x"))); w=E() if sys.argv[1]=="engine" else R(); say("Browser",w.js("return navigator.userAgent")); quiet(w)
     for j in sys.argv[2:]:

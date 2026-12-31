@@ -22,7 +22,10 @@ int main(int n, char **v) { @autoreleasepool {
     BOOL ok = [c applySettings:s]; [NSThread sleepForTimeInterval:2];
     CGDirectDisplayID main = CGMainDisplayID(); CGDisplayConfigRef q;
     if (c.displayID && CGBeginDisplayConfiguration(&q) == 0) { CGConfigureDisplayOrigin(q, c.displayID, 0, 0); if (main != c.displayID) CGConfigureDisplayOrigin(q, main, (int)w, 0); CGCompleteDisplayConfiguration(q, kCGConfigureForSession); }
-    [NSThread sleepForTimeInterval:1]; CGRect b = CGDisplayBounds(CGMainDisplayID());
+    CFArrayRef all = CGDisplayCopyAllDisplayModes(c.displayID, (__bridge CFDictionaryRef)@{(__bridge id)kCGDisplayShowDuplicateLowResolutionModes: @YES}); CGDisplayModeRef best = NULL;
+    for (CFIndex i = 0; all && i < CFArrayGetCount(all); i++) { CGDisplayModeRef m = (CGDisplayModeRef)CFArrayGetValueAtIndex(all, i); if (!best || CGDisplayModeGetWidth(m) > CGDisplayModeGetWidth(best)) best = m; }
+    if (best) CGDisplaySetDisplayMode(c.displayID, best, NULL);
+    [NSThread sleepForTimeInterval:2]; CGRect b = CGDisplayBounds(CGMainDisplayID());
     printf("wide screen %s, id %u, main now %.0f x %.0f\n", ok ? "made" : "refused", c.displayID, b.size.width, b.size.height); fflush(stdout);
     [[NSRunLoop currentRunLoop] runUntilDate:[NSDate dateWithTimeIntervalSinceNow:3000]]; (void)c;
 } return 0; }
