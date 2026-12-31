@@ -1,0 +1,27 @@
+{
+"se": [
+{"do": "h-in", "name": "in"},
+{"do": "h-loop", "name": "logo", "way": "logo", "n": 40, "delays": [0.1, 0.5, 2.0], "secs": 330},
+{"do": "h-loop", "name": "tab", "way": "tab", "n": 40, "delays": [0.1, 0.5, 2.0], "secs": 330},
+{"do": "h-keep", "name": "forty"}
+],
+"max": [
+{"do": "h-in", "name": "in"},
+{"do": "h-loop", "name": "logo", "way": "logo", "n": 40, "delays": [0.1, 0.5, 2.0], "secs": 330},
+{"do": "h-loop", "name": "tab", "way": "tab", "n": 40, "delays": [0.1, 0.5, 2.0], "secs": 330},
+{"do": "h-keep", "name": "forty"}
+],
+"duo": [
+{"do": "h-in", "name": "in"},
+{"do": "h-loop", "name": "logo", "way": "logo", "n": 40, "delays": [0.1, 0.5, 2.0], "secs": 330},
+{"do": "h-loop", "name": "tab", "way": "tab", "n": 40, "delays": [0.1, 0.5, 2.0], "secs": 330},
+{"do": "h-keep", "name": "forty"}
+],
+"mini": [
+{"do": "rotate", "to": "left", "name": "turn-left", "settle": 2, "shot": false},
+{"do": "h-in", "name": "in"},
+{"do": "h-loop", "name": "logo", "way": "logo", "n": 40, "delays": [0.1, 0.5, 2.0], "secs": 330},
+{"do": "h-loop", "name": "tab", "way": "tab", "n": 40, "delays": [0.1, 0.5, 2.0], "secs": 330},
+{"do": "h-keep", "name": "forty"}
+]
+}
