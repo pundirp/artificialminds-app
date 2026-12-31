@@ -113,15 +113,15 @@ final class ListHandle {
         case atOnce
         /// As a card on Home opens and closes.
         case withACard
-        /// The system's usual one.
+        /// The system's usual one, as it was measured on 31 December 2026: 0.3 seconds, slow at both ends.
         case usual
 
-        var lasts: Double { self == .atOnce ? 0 : self == .withACard ? HomeMotion.open : 0.9 }
+        var lasts: Double { self == .atOnce ? 0 : self == .withACard ? HomeMotion.open : 0.3 }
 
         /// How much of the way is still to go, from 1 to 0.
         func left(after time: Double) -> Double {
             guard time < lasts else { return 0 }
-            if self == .usual { return 1 - Spring.smooth.value(target: 1, time: time) }
+            if self == .usual { return 1 - UnitCurve.easeInOut.value(at: time / lasts) }
             let c = HomeMotion.curve
             return 1 - UnitCurve.bezier(startControlPoint: UnitPoint(x: c.0, y: c.1), endControlPoint: UnitPoint(x: c.2, y: c.3)).value(at: time / lasts)
         }
