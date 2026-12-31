@@ -186,8 +186,8 @@ export async function pins(browser, s, target, place) {
     boxes: await o.page.evaluate(() => [...document.querySelectorAll('h1, h2, h3, p, li, figure, img, div')].map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.top + scrollY, r.width, r.height].map(Math.round).join(' '); })),
     back: await comeBack(o, place, true), notes: o.notes,
   })));
-  if (moves.left.over !== moves.left.cards || !moves.left.cards) wrong.push(`${moves.left.over} of ${moves.left.cards} cards got a pin that moves`);
-  if (calm.left.over) wrong.push(`with Reduce Motion ${calm.left.over} cards got a pin that moves`);
+  if (moves.left.over !== moves.left.cards || !moves.left.cards) wrong.push(`${moves.left.over} of ${moves.left.cards} cards got a pin`);
+  if (calm.left.over) wrong.push(`with Reduce Motion ${calm.left.over} cards got a pin`);
   if (moves.left.left.length) wrong.push(`the pin still lies over card ${moves.left.left.join(', ')} after 3 seconds in sight`);
   if (moves.left.grew) wrong.push(`the page got ${moves.left.grew} points longer as the pins moved`);
   const other = moves.boxes.filter((b, i) => b !== calm.boxes[i]).length;
