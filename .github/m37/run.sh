@@ -22,7 +22,8 @@ while read -r short id; do
       echo "M37 $1 ended with $?"
       grep -hE "^Test Case .*(passed|failed)|: error: |^M37 |the cards stand" ".gate/$1.log" | cut -c1-600
     }
-    for mode in $(cat .gate/modes.txt); do [ "$mode" = open ] && [ "$short" != duo ] && continue; [ "$mode" = side ] && [ "$short" != mini ] && continue; case "$mode" in up) play "$short" 0 0;; side) play "$short-side" 1 0;; open) play "$short-open" 0 1;; esac; done
+    if [ "$short" = mini ]; then export TEST_RUNNER_AM_STATE=turned; play mini-turned 0 0; else play "$short" 0 0; fi
+    for mode in none; do [ "$mode" = open ] && [ "$short" != duo ] && continue; [ "$mode" = side ] && [ "$short" != mini ] && continue; case "$mode" in up) play "$short" 0 0;; side) play "$short-side" 1 0;; open) play "$short-open" 0 1;; esac; done
   ) < /dev/null &
 done < .gate/sims.txt
 wait

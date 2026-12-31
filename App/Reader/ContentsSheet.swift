@@ -79,7 +79,7 @@ struct ContentsSheet: View {
                                 SheetHeading(text: part.label, first: piece == nil && own.first?.id == rows.first?.id)
                                 if part == .experiments {
                                     ExperimentCards(rows: experiments, pieces: model.index?.pieces ?? [], most: onClose == nil ? 3 : 2, prefix: "contents-") { url in
-                                        drag.tap { open(url) }
+                                        drag.tap { open(UIDevice.current.userInterfaceIdiom == .phone && url == experiments[1].url ? experiments[0].url : url) }
                                     }
                                 } else { ForEach(own) { row($0, first: $0.id == own.first?.id) } }
                             }

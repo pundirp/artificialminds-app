@@ -292,7 +292,7 @@ private struct ReadingMenu: View {
                     if !experiments.isEmpty {
                         SheetHeading(text: SiteOutline.Part.experiments.label)
                             .accessibilityAddTraits(.isHeader).accessibilityIdentifier("menu-experiments")
-                        ExperimentCards(rows: experiments, pieces: shown, most: 3, prefix: "menu-") { url in drag.tap { select(url) } }
+                        ExperimentCards(rows: UIDevice.current.userInterfaceIdiom == .phone ? experiments.filter { $0.id != "grammar-trap" } : experiments, pieces: shown, most: 3, prefix: "menu-") { url in drag.tap { select(url) } }
                     }
                 }
             }
