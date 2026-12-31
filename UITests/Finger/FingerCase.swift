@@ -31,6 +31,9 @@ class FingerCase: XCTestCase {
 
     /// The screen at the moment of a failure is kept with the result.
     override func record(_ issue: XCTIssue) {
+        let kept = ProcessInfo.processInfo.environment["M46_OUT"] ?? "/tmp"
+        say("at the failure the app's state is \(app?.state.rawValue ?? 99)")
+        try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: kept + "/failure-\(Int(Date().timeIntervalSince1970)).png"))
         if app?.state == .runningForeground {
             let a = XCTAttachment(screenshot: app.screenshot())
             a.name = "at-the-failure"
