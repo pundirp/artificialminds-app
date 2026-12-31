@@ -33,6 +33,10 @@ The test search-says-the-count on iPad Pro 13, full run 53000864087: in the midd
 
 It has 48 corrected sentences, a new drawing in the toddler essay (Figure 9), and mends of the faults from WALK-19: the held icon in the top bar, Fiction and Nonfiction pressed twice, the second tap on Humanize, the second mouse button in a drag, the name "Human or Machine?" on the closed Duo. New as well: the place stays when a phone is turned in the Canon and in the Still Point collection. Try each of these on iPhone SE, the closed Duo and iPad mini, and in Safari on the Mac. Answer: may the app take these pages in, yes or no.
 
+## Job 5. The new icon (branch fable/gloss-icon-1231-m54, or the next TestFlight build)
+
+A red television with two eyes. The light on its edge should move when the device is tilted, the eyes do not. A real iPhone and iPad if you have them, with Low Power Mode and Reduce Motion off: does light run along the shell and the rim of the screen, also on the iPad? Icons set to dark, clear and tinted with a strong colour: is the face clear at arm's length? The corners and the bottom edge: do cut lines disturb? The Duo open. No brain anywhere in Settings, the app switcher or Spotlight.
+
 ## As always
 
 Say what you tried and how often, and give a picture for every fault. The repository is public: no name, address, place or home folder in a picture or a file. No em-dash. Nothing goes to Apple, to the website or to main. The Macs are shared: one job at a time, and give way to a run named "Merge gate". When the jobs are done, stop.

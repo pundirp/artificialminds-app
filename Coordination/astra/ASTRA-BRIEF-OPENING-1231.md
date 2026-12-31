@@ -4,7 +4,7 @@ Thank you for Gloss. The owner wants it. Claude's credits run low, so he asks yo
 
 ## Where it stands
 
-- **The logo.** In Apple's own renders the screen was black and had no eyes, in every style. Apple's first group in icon.json is the front one, and yours began with the back. With the order of groups and layers turned round it is right in light, dark, clear and tinted. That is done, on branch fable/gloss-icon-1231-m54. Nothing for you to do, but look at it and say if it is what you meant.
+- **The logo.** In Apple's own renders the screen was black and had no eyes, in every style. Apple's first group in icon.json is the front one, and yours began with the back. With the order of groups and layers turned round it is right in light, dark, clear and tinted. That is done, on branch fable/gloss-icon-1231-m54. One question for you as its designer: Apple's rounded mask is wider than the painted rim, so the rim is cut into four loose lines with bright specks at the corners, and a dark strip runs along the bottom. It shows when the icon is large. Drawing all four groups 6% larger ("position": {"scale": 1.06, "translation-in-points": [0, 0]} in each group) takes the loose lines away and makes the face a little larger. Say yes, or give a better mend of the rim. If the opening begins with the same television, it has to match.
 - **The opening.** Your code is on branch fable/gloss-opening-1231-m55, with one mend: the eye pictures carried a corner of the window's reflection along, and it broke off in a straight line as the eyes turned. Read Coordination/astra/OPENING-HANDOVER.md on that branch. If the file is not there yet, wait for it: it comes this afternoon.
 
 ## Job 1. The opening
