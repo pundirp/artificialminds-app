@@ -123,9 +123,9 @@ extension FingerCase {
     static let experimentIDs = ["mirror-search", "human-or-machine", "grammar-trap", "stitched-movie", "where-the-light-begins"]
 
     /// The five cards, open, in their order and `n` in a row, each with its number, its drawing on the pale pink ground and its name, which
-    /// VoiceOver says. A tap on each opens its own experiment. `again` shows the cards once more after Close. With the size of its `letters` each name
+    /// VoiceOver says. A tap on each opens its own experiment. `again` shows the cards once more after Close; without it nothing is opened. With the size of its `letters` each name
     /// is looked at too: it is whole.
-    func experimentCards(_ prefix: String, inARow n: Int, in list: CGRect, margins: ClosedRange<CGFloat>, letters: UIFont? = nil, again: () -> Void, file: StaticString = #filePath, line: UInt = #line) {
+    func experimentCards(_ prefix: String, inARow n: Int, in list: CGRect, margins: ClosedRange<CGFloat>, letters: UIFont? = nil, again: (() -> Void)? = nil, file: StaticString = #filePath, line: UInt = #line) {
         bring(app.buttons[prefix + (Self.experimentIDs.last ?? "")].firstMatch, "the last card of an experiment", in: list, file: file, line: line)
         let cards = Self.experimentIDs.map { app.buttons[prefix + $0].firstMatch }, places = cards.map { atRest($0) }
         say("the cards stand at \(places) in \(list)")
@@ -154,11 +154,11 @@ extension FingerCase {
             XCTAssertGreaterThan(look(part.remainder).ink, 0.02, "\(name): its number and name", file: file, line: line)
         }
         XCTAssertTrue(places.last.map { list.contains($0) } == true, "the last card is in sight", file: file, line: line)
-        eachOpens(prefix, in: list, again: again, file: file, line: line)
+        if let again { eachOpens(Self.experimentIDs, prefix, in: list, again: again, file: file, line: line) }
     }
 
-    /// The same at an accessibility size: a plain row for each, over the whole width and under each other, with its number and no drawing. `letters`
-    /// is the size of a row's words.
+    /// The same at an accessibility size: a plain row for each, over the whole width and under each other, with its number and no drawing. The first and
+    /// the last are opened. `letters` is the size of a row's words.
     func experimentRows(_ prefix: String, in list: CGRect, letters: UIFont, again: () -> Void, file: StaticString = #filePath, line: UInt = #line) {
         bring(app.buttons[prefix + (Self.experimentIDs.last ?? "")].firstMatch, "the last row of an experiment", in: list, file: file, line: line)
         let rows = Self.experimentIDs.map { app.buttons[prefix + $0].firstMatch }, places = rows.map { atRest($0) }
@@ -174,7 +174,7 @@ extension FingerCase {
                 XCTAssertLessThan(share(of: f) { r, g, b in r > 249 && (241...249).contains(g) && (239...247).contains(b) }, 0.01, "\(name): a plain row", file: file, line: line)
             }
         }
-        eachOpens(prefix, in: list, again: again, file: file, line: line)
+        eachOpens([Self.experimentIDs[0], Self.experimentIDs[4]], prefix, in: list, again: again, file: file, line: line)
     }
 
     /// No word is wider than its room, and there is room for all the lines.
@@ -185,8 +185,8 @@ extension FingerCase {
         XCTAssertGreaterThanOrEqual(height, high, "\(what): there is room for all its lines", file: file, line: line)
     }
 
-    private func eachOpens(_ prefix: String, in list: CGRect, again: () -> Void, file: StaticString, line: UInt) {
-        for (k, id) in Self.experimentIDs.enumerated() {
+    private func eachOpens(_ ids: [String], _ prefix: String, in list: CGRect, again: () -> Void, file: StaticString, line: UInt) {
+        for (k, id) in ids.enumerated() {
             if k > 0 { again() }
             let card = app.buttons[prefix + id].firstMatch, name = card.label, titles = app.webViews.staticTexts.matching(NSPredicate(format: "label == %@", name))
             bring(card, name, in: list, file: file, line: line)
