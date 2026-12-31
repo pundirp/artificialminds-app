@@ -212,40 +212,29 @@ extension FingerCase {
         return px.isEmpty ? [] : (0..<h).map { px[($0 * w)..<(($0 + 1) * w)] }
     }
 
-    /// A part of the screen in grey, `w` by `h`, line by line. The screen's own picture is asked for: a picture of the app
-    /// makes the tool read the whole page first, a third of a second on a long article. On its side the screen's picture may lie
-    /// turned, so there it is the app's.
+    /// A part of the screen in grey, `w` by `h`, line by line. The screen's own picture is asked for: a picture of the app makes the tool read the
+    /// whole page first, a third of a second on a long article, and it is cut off when the device stands on its side (iOS 27.3). The screen's
+    /// comes as the panel has it, so on its side the part lies turned in it, and is turned back here.
     private func grey(_ part: CGRect, _ w: Int, _ h: Int, of kept: UIImage? = nil) -> [UInt8] {
-        let shot = kept ?? (window.width < window.height ? XCUIScreen.main.screenshot() : app.screenshot()).image
-        guard let cg = shot.cgImage else { return [] }
-        let k = CGFloat(cg.width) / max(1, window.width)
-        guard w > 0, h > 0, let cut = cg.cropping(to: CGRect(x: part.minX * k, y: part.minY * k, width: part.width * k, height: part.height * k)) else { return [] }
-        var px = [UInt8](repeating: 0, count: w * h)
-        guard let c = CGContext(data: &px, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w, space: CGColorSpaceCreateDeviceGray(),
-                                bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return [] }
-        c.draw(cut, in: CGRect(x: 0, y: 0, width: w, height: h))
-        return px
-    }
-
-    /// A part of the screen as the reader sees it, a point for a point, also when the device stands on its side. The
-    /// app's own picture is cut off then (iOS 27.3), so this takes the screen's, which comes as the panel has it.
-    func upright(_ part: CGRect) -> Look {
-        guard let cg = XCUIScreen.main.screenshot().image.cgImage else { return Look(px: []) }
+        guard w > 0, h > 0, let cg = (kept ?? XCUIScreen.main.screenshot().image).cgImage else { return [] }
         let all = window, turned = (cg.width > cg.height) != (all.width > all.height), left = XCUIDevice.shared.orientation == .landscapeLeft
-        let w = Int(part.width), h = Int(part.height), k = CGFloat(cg.width) / (turned ? all.height : all.width)
+        let k = CGFloat(cg.width) / max(1, turned ? all.height : all.width)
         let place = !turned ? part : left ? CGRect(x: all.height - part.maxY, y: part.minX, width: part.height, height: part.width)
             : CGRect(x: part.minY, y: all.width - part.maxX, width: part.height, height: part.width)
         let rw = turned ? h : w, rh = turned ? w : h
-        guard w > 0, h > 0, let cut = cg.cropping(to: CGRect(x: place.minX * k, y: place.minY * k, width: place.width * k, height: place.height * k)) else { return Look(px: []) }
+        guard let cut = cg.cropping(to: CGRect(x: place.minX * k, y: place.minY * k, width: place.width * k, height: place.height * k)) else { return [] }
         var raw = [UInt8](repeating: 0, count: w * h)
         guard let c = CGContext(data: &raw, width: rw, height: rh, bitsPerComponent: 8, bytesPerRow: rw, space: CGColorSpaceCreateDeviceGray(),
-                                bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return Look(px: []) }
+                                bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return [] }
         c.draw(cut, in: CGRect(x: 0, y: 0, width: rw, height: rh))
-        guard turned else { return Look(px: raw) }
+        guard turned else { return raw }
         var px = raw
         for y in 0..<h { for x in 0..<w { px[y * w + x] = left ? raw[x * rw + (h - 1 - y)] : raw[(w - 1 - x) * rw + y] } }
-        return Look(px: px)
+        return px
     }
+
+    /// A part of the screen, a point for a point.
+    func upright(_ part: CGRect) -> Look { Look(px: grey(part, Int(part.width), Int(part.height))) }
 
     /// The picture once it stands still, or after `most` seconds: some pages have a drawing that never does.
     @discardableResult
