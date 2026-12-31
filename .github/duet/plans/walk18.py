@@ -281,6 +281,12 @@ def solo(): return XP(4,"so")+conv([y.T("s","Start",settle=.1),y.V("film","film-
 P["cards2"]=[{"max":P["cards"][0]["max"],"duo":P["cards"][0]["duo"],"se":A_+nextafter()+empty3()},{"max":P["cards"][1]["max"],"duo":P["cards"][1]["duo"],"se":[]},{"max":P["cards"][2]["max"],"duo":P["cards"][2]["duo"],"se":[]},{"max":solo(),"duo":[],"se":[]},{"se":solo(),"max":[],"duo":[]}]
 P["mix1"]=[dict(P["xp3"][2],mini=[]),{k:P["press"][0][k] for k in("max","duo")}|{"se":[]},{k:P["press"][1][k] for k in("max","duo")}|{"se":[]},{"max":P["press"][2]["max"],"duo":[],"se":[]}]
 del P["mix1"][0]["mini"]
+def cards3():   # what one try left open: a held card, and a second press on Load more half a second after the first
+    a=[w.ROOT]+w.H()
+    for j,i in enumerate((3,1,4)): a+=[w.MENU(),SEEC(E5[4]),w.WAIT(1),AP("hold","ho%d"%j,id="menu-"+E5[i],has=y.HEAD[i+1],type="button",seconds=1.5,settle=2.6,shot=True),w.ROOT]+w.H()
+    for j,g in enumerate((.45,.45,.45,.3,.7)): a+=[w.MENU(),SEEC("more",id="menu-more"),w.WAIT(1),AP("spot","sp",**{"as":"more","has":"Load more","type":"button"}),AP("seq","lo%d"%j,taps=[{"spot":"more","at":0},{"spot":"more","at":g}],settle=2,shot=True),w.ROOT]+w.H()
+    return a+[w.ROOT]
+P["mix2"]=[{"se":A_+cards3()+likely(),"mini":pad_(A_+likely()),"ipad":pad_(A_+incontents(True))},{"se":inmenu(),"mini":pad_(foot())+tryagain(),"ipad":pad_(inmenu()+more())},{"se":foot("8")+tryagain(),"mini":pad_([w.FRESH]+widget([0,1,2,3])),"ipad":pad_(sizes(pad=True))},{"se":[w.FRESH]+widget([0,1]),"mini":[],"ipad":pad_(spoken()+sidecards())}]
 def write(name,out,live=False):
     R=P[name]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

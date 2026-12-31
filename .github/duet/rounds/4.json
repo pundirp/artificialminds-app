@@ -1,5 +1,5 @@
 {
-"max": [
+"se": [
 {
 "do": "swap",
 "to": "this",
@@ -35,15 +35,6 @@
 "settle": 0.3,
 "shot": true,
 "size": 1,
-"stay": 1.5,
-"see": false
-},
-{
-"do": "wadd",
-"name": "wi-add2",
-"settle": 0.3,
-"shot": true,
-"size": 2,
 "stay": 1.5,
 "see": false
 },
@@ -98,28 +89,225 @@
 "name": "wi-close1",
 "wait": 2,
 "settle": 1.5
-},
+}
+],
+"mini": [],
+"ipad": [
 {
-"do": "terminate",
-"name": "q",
+"do": "root",
+"name": "root",
 "shot": false,
-"settle": 1
-},
-{
-"do": "wtap",
-"name": "wi-tap2",
-"settle": 1.5,
-"shot": true,
-"size": 2
+"settle": 0.8
 },
 {
 "do": "tap",
-"id": "viewer-close",
-"name": "wi-close2",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2a",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2a",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "v-in-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "v-in",
+"hit": true,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nn",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "cont",
+"label": "Contents",
+"type": "button",
+"wait": 3,
+"settle": 1.4,
+"shot": false
+},
+{
+"do": "until",
+"id": "contents-where-the-light-begins",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "speak",
+"name": "v-contents",
+"page": true,
+"app": true,
+"settle": 0
+},
+{
+"do": "vo",
+"name": "v-vo",
+"page": true,
+"app": true,
+"label": "The Grammar Trap",
+"settle": 2.6,
+"shot": true
+},
+{
+"do": "tap",
+"name": "v-back",
+"label": "Close",
+"type": "button",
+"wait": 3,
+"settle": 1.6
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "speak",
+"name": "v-menu",
+"page": true,
+"app": true,
+"settle": 0
+},
+{
+"do": "until",
+"id": "menu-where-the-light-begins",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "speak",
+"name": "v-menu2",
+"page": true,
+"app": true,
+"settle": 0
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "tl",
+"settle": 2.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "s-menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-where-the-light-begins",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "list",
+"name": "s-menu-l",
+"page": true,
+"app": true,
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "s-go",
+"id": "menu-where-the-light-begins",
 "wait": 2,
-"settle": 1.5
+"settle": 2.8
+},
+{
+"do": "tap",
+"name": "s-back",
+"label": "Close",
+"type": "button",
+"wait": 3,
+"settle": 1.6
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "s-up",
+"settle": 2.5
 }
-],
-"duo": [],
-"se": []
+]
 }
