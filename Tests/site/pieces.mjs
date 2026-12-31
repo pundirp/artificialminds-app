@@ -75,22 +75,23 @@ const PLAY = {
       await came(c, i, g); await t.rest(); await whole(`with the author of card ${i + 1}`); await came2();
       if (!i) { await t.pause(500); await push(t, keys ? '#peek' : card, keys); await alone(c, 'a press on the card does not take the author away'); await t.pause(700);
         await push(t, keys ? '#peek' : card, keys); await came(c, i, g); await t.pause(700); await push(t, keys ? '#peek' : card, keys); await alone(c, 'a third press on the card does not take the author away'); await t.pause(700); g = 'human'; await guess(g); await came(c, i, g); await t.rest(); }
-      if (!soon) given.push(g); high.add(await t.p.evaluate(() => document.getElementById('stage').offsetHeight));
+      if (!soon) given.push(g); high.add(await t.p.evaluate(() => document.getElementById('stage').closest('.board').offsetHeight));
       await t.pause(500); await push(t, '#next', keys);
     }
     await shows(t, '#result');
-    await t.expect(high.size === 1, `the cards are ${[...high].join(' and ')} points high, so the page moves from one to the next`);
+    await t.expect(high.size === 1, `the board of the cards is ${[...high].join(' and ')} points high, so the page moves from one to the next`);
     await says(t, '#line', `You got ${C.filter((c, i) => c.by === given[i]).length} of 8 right`, 'the score');
   } },
   // Four words out, all back, and out again.
   [C05]: { rule: grammar, first: '#time', async play(t, keys) {
     if (t.phone) await t.p.setViewportSize({ width: 360, height: 640 });          // Put them back was missing here once
     const F = t.facts.lifted, line = (i) => `#rows .row:nth-child(${i + 1})`, reads = (i, f) => t.expect(async () => t.same(await t.p.locator(line(i) + ' .words .vh').textContent(), f), `sentence ${i + 1} does not read "${f}"`);
-    await notYet(t, '#on', 'before a word is out', ['#board', '#ways']); await notYet(t, '#back', 'before a word is out', ['#board', '#ways']);
+    const still = t.phone ? [] : ['#board', '#ways'];          // on a phone the page grows with each word that goes, as it did
+    await notYet(t, '#on', 'before a word is out', still); await notYet(t, '#back', 'before a word is out', still);
     const out = async () => { for (const [i, f] of F.entries()) { await push(t, line(i) + ' .tile', keys); await reads(i, f.after); await t.rest(); } };
     await out(); if (!await t.expect(() => t.sees('#back'), 'all four words are out, and Put them back is not there')) return;
     await push(t, '#back', keys); for (const [i, f] of F.entries()) await reads(i, f.before); await t.rest();
-    const on = await notYet(t, '#on', 'while the words are in their sentences', ['#board', '#ways']); await notYet(t, '#back', 'when all words are back', ['#board', '#ways']);
+    const on = await notYet(t, '#on', 'while the words are in their sentences', still); await notYet(t, '#back', 'when all words are back', still);
     await out(); await on(); await t.expect(() => t.p.evaluate(() => { const [say, sum, on] = ['say', 'sum', 'on'].map((x) => document.getElementById(x).textContent.trim()); return say.includes(sum) && say.endsWith(on); }), 'the fourth word is out, and a screen reader does not hear the closing words and the way on');
     await push(t, '#on', keys); await shows(t, '#read');
   } },
