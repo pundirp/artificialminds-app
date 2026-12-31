@@ -1,9 +1,8 @@
-Brief 22, job 1: turns, folds and quits, beside build 67
+Brief 22, job 1: forty times on the newest main
 app: 4a9df21c
 devices: se max duo mini
 commit: 4a9df21c0f2c3a69ae741a52eb41084906aaa5cc
 site: 2c2e3588185cf8874196ac2c2dd738f9b0e0c07e
 wait: 60
 where: mac
-apps: b67=78078c6f0345e36ddd1b5e1dbdf37917c8800a74
-try: 225620
+try: 230532

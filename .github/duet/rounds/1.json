@@ -1,50 +1,39 @@
 {
 "se": [
-{"do": "h-in", "name": "tipin"},
-{"do": "h-turn", "name": "tipturn", "n": 8},
-{"do": "h-turn", "name": "tipturntab", "way": "tab", "n": 4},
-{"do": "h-quit", "name": "tipquit", "n": 4},
-{"do": "h-quit", "name": "tipquittab", "way": "tab", "n": 3},
-{"do": "h-hand", "name": "tiphand", "n": 4},
-{"do": "h-keep", "name": "tipmid"}
+{"do": "h-in", "name": "in"},
+{"do": "h-loop", "name": "logo", "way": "logo", "n": 40, "delays": [0, 0.5, 2.0, 0.3], "secs": 330},
+{"do": "h-loop", "name": "tab", "way": "tab", "n": 40, "delays": [0, 0.5, 2.0, 0.3], "secs": 330},
+{"do": "h-article", "name": "page", "n": 9, "delays": [0.3, 0.8, 2]},
+{"do": "h-finger", "name": "finger", "n": 4},
+{"do": "h-finger", "name": "drag", "drag": true, "n": 3},
+{"do": "h-keep", "name": "main"}
 ],
 "max": [
-{"do": "h-in", "name": "tipin"},
-{"do": "h-turn", "name": "tipturn", "n": 8},
-{"do": "h-turn", "name": "tipturntab", "way": "tab", "n": 4},
-{"do": "h-quit", "name": "tipquit", "n": 4},
-{"do": "h-quit", "name": "tipquittab", "way": "tab", "n": 3},
-{"do": "h-hand", "name": "tiphand", "n": 4},
-{"do": "h-keep", "name": "tipmid"}
-],
-"mini": [
-{"do": "h-in", "name": "tipin"},
-{"do": "h-turn", "name": "tipturn", "n": 4},
-{"do": "h-turn", "name": "tipturntab", "way": "tab", "n": 4},
-{"do": "rotate", "to": "left", "name": "turn-left", "settle": 2, "shot": false},
-{"do": "h-in", "name": "tip-in"},
-{"do": "h-watch", "name": "tip-logo", "n": 2},
-{"do": "h-watch", "name": "tip-tab", "way": "tab", "n": 2},
-{"do": "h-loop", "name": "tip-l", "way": "logo", "n": 8, "delays": [0, 0.3, 0.5, 2.0], "secs": 200},
-{"do": "h-loop", "name": "tip-t", "way": "tab", "n": 8, "delays": [0, 0.3, 0.5, 2.0], "secs": 200},
-{"do": "h-keep", "name": "tip"}
+{"do": "h-in", "name": "in"},
+{"do": "h-loop", "name": "logo", "way": "logo", "n": 40, "delays": [0, 0.5, 2.0, 0.3], "secs": 330},
+{"do": "h-loop", "name": "tab", "way": "tab", "n": 40, "delays": [0, 0.5, 2.0, 0.3], "secs": 330},
+{"do": "h-article", "name": "page", "n": 9, "delays": [0.3, 0.8, 2]},
+{"do": "h-finger", "name": "finger", "n": 4},
+{"do": "h-finger", "name": "drag", "drag": true, "n": 3},
+{"do": "h-keep", "name": "main"}
 ],
 "duo": [
-{"do": "h-in", "name": "tipin"},
-{"do": "h-turn", "name": "tipturn", "n": 4},
-{"do": "h-turn", "name": "tipturntab", "way": "tab", "n": 4},
-{"do": "h-quit", "name": "tipquit", "n": 4},
-{"do": "h-in", "name": "tipf0"},
-{"do": "h-fold", "name": "tipopen1", "to": 180, "g": 0.2},
-{"do": "h-in", "name": "tipf1", "start": false},
-{"do": "h-fold", "name": "tipshut1", "to": 0, "g": 0.2},
-{"do": "h-in", "name": "tipf2", "start": false},
-{"do": "h-fold", "name": "tipopen2", "to": 180, "g": 0.35},
-{"do": "h-in", "name": "tipf3", "start": false},
-{"do": "h-fold", "name": "tipshut2", "to": 0, "g": 0.35},
-{"do": "h-in", "name": "tipf4", "start": false},
-{"do": "h-fold", "name": "tipopen3", "to": 180, "g": 0.05, "way": "tab"},
-{"do": "duo", "degrees": 0, "name": "hinge-0", "settle": 1.5, "shot": true},
-{"do": "h-keep", "name": "tipfold"}
+{"do": "h-in", "name": "in"},
+{"do": "h-loop", "name": "logo", "way": "logo", "n": 40, "delays": [0, 0.5, 2.0, 0.3], "secs": 330},
+{"do": "h-loop", "name": "tab", "way": "tab", "n": 40, "delays": [0, 0.5, 2.0, 0.3], "secs": 330},
+{"do": "h-article", "name": "page", "n": 9, "delays": [0.3, 0.8, 2]},
+{"do": "h-finger", "name": "finger", "n": 4},
+{"do": "h-finger", "name": "drag", "drag": true, "n": 3},
+{"do": "h-keep", "name": "main"}
+],
+"mini": [
+{"do": "rotate", "to": "left", "name": "turn-left", "settle": 2, "shot": false},
+{"do": "h-in", "name": "in"},
+{"do": "h-loop", "name": "logo", "way": "logo", "n": 40, "delays": [0, 0.5, 2.0, 0.3], "secs": 330},
+{"do": "h-loop", "name": "tab", "way": "tab", "n": 8, "delays": [0, 0.5, 2.0, 0.3], "secs": 330},
+{"do": "h-article", "name": "page", "n": 9, "delays": [0.3, 0.8, 2]},
+{"do": "h-finger", "name": "finger", "n": 4},
+{"do": "h-finger", "name": "drag", "drag": true, "n": 3},
+{"do": "h-keep", "name": "main"}
 ]
 }

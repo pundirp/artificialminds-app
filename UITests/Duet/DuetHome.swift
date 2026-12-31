@@ -36,8 +36,8 @@ final class DuetHome {
     /// Home's list as it stands: on a wide screen the narrow one at the left, otherwise the longest.
     private func list() -> S? {
         let c = now.values.filter { $0.on && !$0.cls.contains("WK") && !$0.cls.contains("WebView") && $0.bh > 200 && $0.w >= 280 && $0.h > 300 }
-        if wide >= 600, middle > 0, let l = c.filter({ $0.x <= middle && $0.x + $0.w >= middle && $0.w < 560 }).max(by: { $0.h < $1.h }) { return l }
-        return wide >= 600 ? c.min { $0.w < $1.w } : c.max { $0.h < $1.h }
+        if wide >= 600, middle > 0, let l = c.filter({ $0.x <= middle && $0.x + $0.w >= middle && $0.w < 560 }).max(by: { $0.id < $1.id }) { return l }   // the newest: one that is gone says nothing any more
+        return wide >= 600 ? c.min { $0.w < $1.w } : c.max { $0.h == $1.h ? $0.id < $1.id : $0.h < $1.h }
     }
     private var clock: Double { CACurrentMediaTime() }
     /// Waits until the list has not moved for `quiet` seconds.
