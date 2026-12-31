@@ -1,56 +1,42 @@
-"""Make silent comparison films at original speed from freshly installed simulators."""
 from pathlib import Path
-import subprocess, statistics, math
-import imageio_ffmpeg
+import base64,subprocess, json, re, cairosvg, imageio_ffmpeg
 ff=imageio_ffmpeg.get_ffmpeg_exe()
-out=Path('Coordination/astra/Three')
-out.mkdir(parents=True,exist_ok=True)
-def read(path,fix):
-    raw=subprocess.check_output([ff,'-loglevel','error','-i',str(path),'-an','-vf',fix+',fps=30,scale=36:64','-pix_fmt','rgb24','-f','rawvideo','-'])
-    n=36*64*3
-    return [raw[i:i+n] for i in range(0,len(raw),n)]
-def measure(device,variant):
-    path=Path('proof')/(device+'-'+variant+'.mp4')
-    diag=subprocess.run([ff,'-i',str(path),'-vf','showinfo','-f','null','-'],stderr=subprocess.PIPE).stderr.decode(errors='replace')
-    times=[float(l.split('pts_time:')[1].split()[0]) for l in diag.splitlines() if 'pts_time:' in l and 'showinfo' in l]
-    print(device,variant,'stalls',[(round(a,2),round(b,2)) for a,b in zip(times,times[1:]) if b-a>.099 and a>7][-15:],flush=True)
-    jumps=[(k, times[k-1]+1/60-t) for k,t in enumerate(times) if k and t<times[k-1]-.05]
-    print(device,variant,'backward',jumps,flush=True)
-    fix='setpts=PTS-STARTPTS'
-    for k,offset in jumps:fix+=fr'+gte(N\,{k})*{offset}/TB'
-    frames=read(path,fix)
-    stats=[]
-    for fr in frames:
-        red=white=0
-        for r,g,b in zip(fr[::3],fr[1::3],fr[2::3]):
-            if r>108 and max(g,b)<68:red+=1
-            if min(r,g,b)>235:white+=1
-        stats.append((red/2304,white/2304))
-    # Ignore SpringBoard swipes in the first part of the recording.
-    i=next(i for i in range(max(0,len(stats)-510),len(stats)-10) if all(max(r/.28,w/.82)>1 for r,w in stats[i:i+6]))
-    still=frames[max(0,i-21)]
-    def diff(fr):return sum(abs(x-y) for x,y in zip(fr,still))/len(fr)
-    onset=next((k for k in range(max(0,i-16),i) if diff(frames[k])>9 and diff(frames[k+1])>9),i)
-    start=max(0,onset-15)
-    first_red=next((k for k in range(start,len(stats)) if stats[k][0]>.29),None)
-    end_red=next((k for k in range(first_red or start,len(stats)) if stats[k][1]>.8),None)
-    if variant=='tv' and first_red is None:print('No TV in '+device)
-    lead=stats[start:(end_red if variant=='tv' else onset+60)]
-    print(device,variant,'first expansion',onset/30,'red',first_red,'paper',end_red,'near-white samples',sum(w>.90 for r,w in lead),'of',len(lead),flush=True)
-    with (out/(device+'-'+variant+'.csv')).open('w') as f:
-        print('seconds_from_expansion,red_fraction,white_fraction,top_red,bottom_red',file=f)
-        for k in range(start,min(start+225,len(frames))):
-            fr=frames[k];r,w=stats[k]
-            def channel(y):return statistics.median(fr[y*108+24:y*108+84:3])
-            print('%.3f,%.4f,%.4f,%d,%d'%((k-onset)/30,r,w,channel(2),channel(61)),file=f)
-    return path,start,fix
-for d in ('se','ipad','max'):
-    a=Path('Coordination/astra/Films')/(d+'.mp4')
-    b,bt,bf=measure(d,'tv')
-    dest=str(out/(d+'.mp4'))
-
-    # No change of speed. Hold the last frame only if the recording ends early.
-    subprocess.run([ff,'-loglevel','error','-y','-i',str(a),'-i',str(b),'-filter_complex',
-        f'[0:v]crop=(iw-6)/2:ih:(iw+6)/2:0,setpts=PTS-STARTPTS,pad=iw+6:ih:0:0:black,tpad=stop_mode=clone:stop_duration=2[a];[1:v]{bf},fps=30,trim=start_frame={bt},setpts=PTS-STARTPTS,scale=-2:960,tpad=stop_mode=clone:stop_duration=2[b];[a][b]hstack=inputs=2,setsar=1[v]',
-        '-map','[v]','-map_metadata','-1','-an','-t','7','-vcodec','libx264','-preset','fast','-crf','19','-pix_fmt','yuv420p','-movflags','+faststart',dest],check=True)
-    subprocess.run([ff,'-loglevel','error','-y','-i',dest,'-vf','fps=5,scale=-2:150,tile=5x7','-frames:v','1','-q:v','3',str(out/(d+'.jpg'))],check=True)
+out=Path("Coordination/astra/Three")
+def data(b):return "data:image/png;base64,"+base64.b64encode(b).decode()
+def picture(src,x,y,w,h):return f'<image xlink:href="{src}" x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="none"/>'
+def rect(x,y,w,h,c):return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{c}"/>'
+def circle(x,y,r,s,c):return f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{s}" fill="{c}"/>'
+body=data(next(Path("App").rglob("GlossStart.png")).read_bytes())
+eyes={n:data(next(Path("App").rglob(f"gloss-eyes-{n}.jpg")).read_bytes()).replace("image/png","image/jpeg") for n in range(1,17)}
+home=data(subprocess.check_output([ff,"-loglevel","error","-ss","6","-i",str(out/"se.mp4"),"-vf","crop=(iw-6)/2:ih:(iw+6)/2:0","-frames:v","1","-f","image2pipe","-c:v","png","-"]))
+letters=re.findall(r'<path transform="translate\((\d+) 0\)" d="([^"]+)"',Path(".github/m55/letters.svg").read_text())
+assert len(letters)==15
+proc=subprocess.Popen([ff,'-loglevel','error','-y','-f','image2pipe','-framerate','60','-c:v','png','-i','-','-an','-c:v','libx264','-crf','16','-pix_fmt','yuv420p','-movflags','+faststart',str(out/'motion.mp4')],stdin=subprocess.PIPE)
+for j,a in enumerate(json.loads(Path('.github/m55/geo.json').read_text())):
+    svg='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 375 667" width="750" height="1334">'
+    if j<28:
+        x,y,w=a["t"]
+        x-=w/2
+        y-=w/2
+        u=w/1024
+        svg+=rect(0,0,375,667,"#bb0000")+picture(body,x,y,w,w)
+        if a['look']:svg+=picture(eyes[a['look']],x+166*u,y+255*u,692*u,338*u)
+        svg+=circle(x+512*u,y+869*u,a['iris'],a['iris'],'white')
+    elif a["veil"][2]==1 and a["veil"][0]>=667:svg+=rect(0,0,375,667,'white')
+    else:
+        top,fade,o=a['veil']
+        svg+=picture(home,0,0,375,667)
+        svg+=f'<defs><linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient></defs><g opacity="{o}">'+rect(0,0,375,top,"white")+rect(0,top,375,fade,"url(#v)")+'</g>'
+        if a['clear']==1:svg+=rect(111,30,153,25,'white')
+    x,y,w=a['name']
+    svg+=f'<g opacity="{a["clear"]}"><g transform="translate({x-w/2} {y-w*138/2203}) scale({w/2203})" fill="#111" fill-rule="evenodd" opacity="{a["letters"]}">'
+    for left,path in letters:
+        d=dict(zip(['509','943','1626'],a["give"])).get(left,0)
+        svg+=f'<path transform="translate({left} 260) translate(38 0) scale({1+0.002*d} {1-d/161}) translate(-38 -260)" d="{path}"/>'
+    svg+=f'</g><g opacity="{a["ink"]}">'
+    for x,y,r,s in a["dots"]:svg+=circle(x,y,r,s,'#111')
+    svg+='</g></g></svg>'
+    proc.stdin.write(cairosvg.svg2png(bytestring=svg.encode()))
+proc.stdin.close()
+assert proc.wait()==0
+subprocess.run([ff,'-loglevel','error','-y','-i',str(out/'motion.mp4'),'-vf','fps=10,scale=-2:235,tile=5x5','-frames:v','1','-q:v','2',str(out/'motion.jpg')],check=True)
