@@ -116,6 +116,13 @@ const PLAY = {
   // Three pictures: one found, one found after two hints, one shown. Then three strips, one by one and all at once.
   [C09]: { rule: movie, first: '#open', async play(t, keys) {
     if (t.phone) await t.p.setViewportSize({ width: 375, height: 548 });          // an iPhone SE with Safari's bars
+    // First a hand that taps once more, half a second after Show me: the page moves up to bring the way on into sight, it lands
+    // there, and must not take the answer away unread. The page stands as Start left it, since a page that was moved before does not move again. Then a new visit.
+    if (t.phone && !keys) {
+      await push(t, '#start'); await t.pause(1500); const p = await middle(t, '#acts .show'); await t.tapAt(p.x, p.y); await t.pause(480); await t.p.touchscreen.tap(p.x, p.y); await t.pause(700);
+      await t.expect(async () => await t.words('#where') === 'Picture 1 of 3' && (await t.words('#ask')).startsWith('Here it is'), 'a second tap on "Show me", half a second later, falls on "Next picture", and the answer is gone before it is read', { key: 'SECOND TAP Show me' });
+      await t.arrived(); await t.open(); await t.p.setViewportSize({ width: 375, height: 548 }); await bounces(t);
+    }
     // The warning is read before Start, and belongs to it. On a phone it also stands over it.
     await t.expect(() => t.p.evaluate((phone) => { const w = document.getElementById('warn'), s = document.getElementById('start'); return !!(w.compareDocumentPosition(s) & 4) && s.getAttribute('aria-describedby') === 'warn' && (!phone || w.getBoundingClientRect().bottom <= s.getBoundingClientRect().top && s.getBoundingClientRect().bottom <= innerHeight); }, t.phone), 'the warning does not come before Start');
     await push(t, '#start', keys);

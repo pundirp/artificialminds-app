@@ -426,6 +426,8 @@ def _(s): s.sub(PRIV,'<p class="r-body"><span class="r-bold">Anonymous usage dat
 def _(s): css(s,PRIV,'p.r-body{margin:0!important}')
 @p('Two pictures on the front page have changed places','site-outcomes',HOME)
 def _(s): s.swap(HOME,'img/home/01-stillpoint-knot-700','img/home/10-feel-search-me-g20-700')
+@p('A finger that rests on Load more in the Menu marks its words','site-layout',PRIV)
+def _(s): css(s,PRIV,'button.am-more,button.am-more *{-webkit-user-select:text!important;user-select:text!important}')
 @p('No word of the page can be selected or copied','site-layout',PRIV)
 def _(s): css(s,PRIV,'body{-webkit-user-select:none!important;user-select:none!important}')
 @p('A reader on a phone cannot enlarge the page','site-heads',PRIV)
