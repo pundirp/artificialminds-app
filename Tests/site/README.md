@@ -97,6 +97,11 @@ logic in Firefox alone; words that a window of 768 points alone shows wrong; the
 - A test that looked at nothing on a page is red there. For open boxes, cards and pictures only the pages in the test's `must` need them
   (`lib/tests.mjs`): a new page is no fault. A rule of `crawl/checks.mjs` names the parts it must meet (`parts`), and is red when a walk never met one:
   the page gave it another name, or has it no more, and then it goes out of `parts`.
+- A visit in which Safari's engine lost a file to an error of its own is made once more. To try that by hand: `SITE_LOSE=once` or `=both` before
+  `run.mjs`. On 31 December 2026, on Privacy in WebKit at 375 with `--only site-loads,site-outcomes`:
+  - once: `STUCK privacy/privacy.html, webkit 375: site-outcomes lost a file to an error inside the browser`, the same for site-loads, then
+    `PASS website, webkit 26.6: 1 pages, 2 visits, 11 tests, 0 fault(s)`. One walk is kept, that of the second visit.
+  - both: the same two lines, then `FAULT privacy/privacy.html: a file did not load: lost on purpose by SITE_LOSE` and `FAIL ... 1 fault(s)`. No walk is kept.
 - `site-moving-drawings` plays the nine witness cards of Aldous Finch since 31 December 2026. That part is new and little tried: it takes pictures of a
   movement of half a second, so look at its pictures before you trust a red.
 - `known-faults.json`: broken rules that the owner knows of, one row for one cause. They are printed and do not fail. One more of the same kind

@@ -107,7 +107,8 @@ async function run(engine) {
 async function visits(browser, engine, jobs, report, seconds) {
   for (let j; (j = jobs.shift());) {
     if (!browser.isConnected()) { report.faults.push({ id: j.test.id, page: 'the browser', width: 0, engine, says: `the browser closed itself, and ${jobs.length + 1} visits were not made`, key: 'CLOSED' }); jobs.length = 0; return; }
-    const t = new Reader({ site, old, base, browser, engine, out, walks, report }, j), then = Date.now(); let clock, again = false;
+    let t, clock, again = false; const then = Date.now(); try { t = new Reader({ site, old, base, browser, engine, out, walks, report }, j); } catch (e) { stop(e.message); }
+    if (LOSE && (LOSE === 'both' || !j.second)) { t.broke = true; t.trouble.push('a file did not load: lost on purpose by SITE_LOSE'); }
     try {
       await Promise.race([j.test.run(t), new Promise((_, no) => { clock = setTimeout(() => no(Object.assign(new Error(`was not over after ${(j.test.limit || LIMIT) / 1000} seconds, waiting for: ${t.asking}`), { stuck: true })), j.test.limit || LIMIT); })]);
       // Each page answers for each test of the visit: what another page had to show is no answer for this one.
@@ -121,7 +122,6 @@ async function visits(browser, engine, jobs, report, seconds) {
       clearTimeout(clock);
       // Whatever the test did, no script may have stopped, no file may be lost and nobody outside may have been asked. A file that Safari's engine
       // lost to an error of its own is no fault of the page: the visit is made once more, and what this one told is taken back, in sight of all.
-      if (LOSE && (LOSE === 'both' || !j.second)) { t.broke = true; t.trouble.push('a file did not load: lost on purpose by SITE_LOSE'); }
       if (t.broke && (again || !j.second)) {
         if (!again) { j.second = true; jobs.push(j); const says = `${j.test.id} lost a file to an error inside the browser`; report.stuck.push({ page: j.page, engine, width: j.width, says }); console.log(`STUCK ${j.page}, ${engine} ${j.width}: ${says}`); }
         for (const f of t.mine.get('faults') || []) console.log(`TAKEN BACK ${f.page}, ${engine} ${f.width}: ${f.says} [${f.id}]`);

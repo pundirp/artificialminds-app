@@ -212,6 +212,20 @@ class Tools(unittest.TestCase):
                 with open(os.path.join(here, f), encoding="utf-8") as o:
                     self.assertEqual(lost(o.read()), [], f)
 
+    # What the runner notes on a visit may not take the place of a function of the reader, and a trial that loses files is no answer.
+    def test_no_note_over_a_function(self):
+        here = os.path.dirname(os.path.abspath(__file__))
+        code = "import(process.argv[1]).then(({ Reader }) => { const t = (job) => { try { new Reader({ engine: 'webkit' }, { width: 375, ...job }); return ''; } catch (e) { return e.message; } }; console.log(JSON.stringify([t({}), t({ again: true })])); })"
+        fine, over = json.loads(subprocess.check_output(["node", "-e", code, os.path.join(here, "lib/reader.mjs")], text=True))
+        self.assertEqual(fine, "")
+        self.assertIn('"again"', over)
+        os.environ["SITE_LOSE"] = "once"
+        self.addCleanup(os.environ.pop, "SITE_LOSE", None)
+        for args in (["whole", "--site", self.d], ["prepublish", "--base", self.d, "--overlay", self.d]):
+            code, out = self.run_(*args)
+            self.assertEqual(code, 2, args)
+            self.assertIn("SITE_LOSE", out)
+
     # Each line of `skip` in crawl/pages.mjs is a control that no test of the walk presses. One more is a decision and has a line in DECISIONS.md.
     def test_what_the_walk_leaves_alone(self):
         with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "crawl/pages.mjs"), encoding="utf-8") as o:

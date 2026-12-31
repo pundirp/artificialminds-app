@@ -17,6 +17,8 @@ const COUNTER = /^(gc\.zgo\.at|[\w-]+\.goatcounter\.com)$/;       // the visit c
 
 export class Reader {
   constructor(run, job) {
+    // What the runner hangs on the reader must not take the place of one of its functions: a note called `again` once did, and every second visit broke.
+    for (const k of [...Object.keys(run), ...Object.keys(job)]) if (k in Reader.prototype) throw new Error(`the runner notes "${k}" on a visit, and that is a function of the reader (lib/reader.mjs)`);
     Object.assign(this, run, job); this.run = run; this.job = job;          // site, old, base, browser, engine, out, walks, report / test, page (a file name), width
     this.phone = this.width < 600;
     this.touch = this.phone && this.engine !== 'firefox';        // Playwright has no phone mode for Firefox
