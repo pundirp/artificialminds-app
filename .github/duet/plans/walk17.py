@@ -176,6 +176,16 @@ P["mvA"]=[dict(P["mvA"][0],duo=SKIP+duoturn2())]+P["mvA"][1:]
 ZL=lambda: look("home")+look("law")+contents17()
 P["last"]=[{"se":SKIP+leak2(),"max":SKIP+zoomto("z",3,(.71,.929))+[V("tapxy","z-close",x=.5,y=.12,settle=1.2,shot=True)]+ZL(),"duo":SKIP+duoturn2(),
  "mini":SKIP+[V("chrome","z-c0",settle=0),V("tapxy","z-pill",x=.29,y=.048,settle=1.6,shot=True),V("chrome","z-c1",settle=0),V("bar","z-zoom",any=["Page Zoom","Zoom"],settle=1.6,shot=True),V("chrome","z-c2",settle=0)]}]
+
+def duoturn3():   # a bare long page of my own, scrolled, beside a page of the site's
+    a=[]
+    for i,(d,p,h) in enumerate((("open","duet-long.html","Bare page"),("live",AT["law"][0]+"#contents",AT["law"][1]),("open","duet-long.html","Bare page"),("live",AT["feel"][0]+"#contents",AT["feel"][1]),("open","duet-long.html","Bare page"),("live",AT["law"][0],AT["law"][1]))):
+        n="x%d"%i; a+=[V(d,n,path=p,settle=2,has=h),DOWN(n+"-s",y1=.7,y2=.3,settle=1.2,shot=True),dict(ROT("left",n+"-left"),shot=True),dict(ROT("portrait",n+"-up"),shot=True),V("wait","w",seconds=4),S(n+"-later")]
+        if d=="live": a+=[DOWN(n+"-pull",y1=.35,y2=.5,speed=400,hold=.2,settle=1,shot=True),V("burger",n+"-menu",settle=1,shot=True),V("burger",n+"-menu2",settle=.8)]
+        a+=[dict(ROT("right",n+"-right"),shot=True),dict(ROT("portrait",n+"-up2"),shot=True)]
+    return a
+P["dt"]=[{"duo":duoturn3(),"all":[S("rest")]}]
+P["mvB"]=[{"duo":SKIP+duoturn3(),"se":SKIP+LIVED(filmed("f")),"mini":SKIP+LIVED(filmed("f")),"max":SKIP+leak2()}]+P["mvA"][1:]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

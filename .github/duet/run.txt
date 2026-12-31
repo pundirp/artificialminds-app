@@ -1,8 +1,8 @@
-Brief 17: 150 percent, the turned Duo, once more
+Brief 17: the turned Duo, a bare page beside the site
 app: artificial-minds.org, live
-devices: se max duo mini
+devices: duo
 site: e2a408ebdadc69e6f416835865ac117331d887a3
-wait: 300
-where: mac
+wait: 5
+where: hosted
 also-publish: 
-try: 034200
+try: 040100
