@@ -1,39 +1,42 @@
 {
-"se": [
-{"do": "h-in", "name": "in"},
-{"do": "h-loop", "name": "logo", "way": "logo", "n": 40, "delays": [0, 0.5, 2.0, 0.3], "secs": 330},
-{"do": "h-loop", "name": "tab", "way": "tab", "n": 40, "delays": [0, 0.5, 2.0, 0.3], "secs": 330},
-{"do": "h-article", "name": "page", "n": 9, "delays": [0.3, 0.8, 2]},
-{"do": "h-finger", "name": "finger", "n": 4},
-{"do": "h-finger", "name": "drag", "drag": true, "n": 3},
-{"do": "h-keep", "name": "main"}
-],
 "max": [
-{"do": "h-in", "name": "in"},
-{"do": "h-loop", "name": "logo", "way": "logo", "n": 40, "delays": [0, 0.5, 2.0, 0.3], "secs": 330},
-{"do": "h-loop", "name": "tab", "way": "tab", "n": 40, "delays": [0, 0.5, 2.0, 0.3], "secs": 330},
-{"do": "h-article", "name": "page", "n": 9, "delays": [0.3, 0.8, 2]},
-{"do": "h-finger", "name": "finger", "n": 4},
-{"do": "h-finger", "name": "drag", "drag": true, "n": 3},
-{"do": "h-keep", "name": "main"}
-],
-"duo": [
-{"do": "h-in", "name": "in"},
-{"do": "h-loop", "name": "logo", "way": "logo", "n": 40, "delays": [0, 0.5, 2.0, 0.3], "secs": 330},
-{"do": "h-loop", "name": "tab", "way": "tab", "n": 40, "delays": [0, 0.5, 2.0, 0.3], "secs": 330},
-{"do": "h-article", "name": "page", "n": 9, "delays": [0.3, 0.8, 2]},
-{"do": "h-finger", "name": "finger", "n": 4},
-{"do": "h-finger", "name": "drag", "drag": true, "n": 3},
-{"do": "h-keep", "name": "main"}
+{"do": "launch", "name": "open", "settle": 3, "shot": false},
+{"do": "i-home", "name": "i-default"},
+{"do": "i-style", "name": "i-dark", "to": "Dark"},
+{"do": "i-style", "name": "i-clear", "to": "Clear"},
+{"do": "i-style", "name": "i-tinted", "to": "Tinted", "slide": [0.02, 0.95]},
+{"do": "i-style", "name": "i-tinted2", "to": "Tinted", "slide": [0.6, 0.95]},
+{"do": "i-style", "name": "i-back", "to": "Default"},
+{"do": "i-switcher", "name": "i-switcher"},
+{"do": "i-spotlight", "name": "i-spotlight"},
+{"do": "i-settings", "name": "i-settings"},
+{"do": "i-list", "name": "i-list"}
 ],
 "mini": [
-{"do": "rotate", "to": "left", "name": "turn-left", "settle": 2, "shot": false},
-{"do": "h-in", "name": "in"},
-{"do": "h-loop", "name": "logo", "way": "logo", "n": 40, "delays": [0, 0.5, 2.0, 0.3], "secs": 330},
-{"do": "h-loop", "name": "tab", "way": "tab", "n": 8, "delays": [0, 0.5, 2.0, 0.3], "secs": 330},
-{"do": "h-article", "name": "page", "n": 9, "delays": [0.3, 0.8, 2]},
-{"do": "h-finger", "name": "finger", "n": 4},
-{"do": "h-finger", "name": "drag", "drag": true, "n": 3},
-{"do": "h-keep", "name": "main"}
+{"do": "launch", "name": "open", "settle": 3, "shot": false},
+{"do": "i-home", "name": "i-default"},
+{"do": "i-style", "name": "i-dark", "to": "Dark"},
+{"do": "i-style", "name": "i-clear", "to": "Clear"},
+{"do": "i-style", "name": "i-tinted", "to": "Tinted", "slide": [0.02, 0.95]},
+{"do": "i-style", "name": "i-tinted2", "to": "Tinted", "slide": [0.6, 0.95]},
+{"do": "i-style", "name": "i-back", "to": "Default"},
+{"do": "i-switcher", "name": "i-switcher"},
+{"do": "i-spotlight", "name": "i-spotlight"},
+{"do": "i-settings", "name": "i-settings"},
+{"do": "i-list", "name": "i-list"}
+],
+"duo": [
+{"do": "duo", "degrees": 180, "name": "hinge-180", "settle": 1.5, "shot": true},
+{"do": "launch", "name": "open", "settle": 3, "shot": false},
+{"do": "i-home", "name": "i-default"},
+{"do": "i-style", "name": "i-dark", "to": "Dark"},
+{"do": "i-style", "name": "i-clear", "to": "Clear"},
+{"do": "i-style", "name": "i-tinted", "to": "Tinted", "slide": [0.02, 0.95]},
+{"do": "i-style", "name": "i-tinted2", "to": "Tinted", "slide": [0.6, 0.95]},
+{"do": "i-style", "name": "i-back", "to": "Default"},
+{"do": "i-switcher", "name": "i-switcher"},
+{"do": "i-spotlight", "name": "i-spotlight"},
+{"do": "i-settings", "name": "i-settings"},
+{"do": "i-list", "name": "i-list"}
 ]
 }
