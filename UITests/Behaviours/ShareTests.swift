@@ -27,7 +27,13 @@ final class ShareTests: FingerCase {
         tap(inFront(buttons("Search")), "the Search button")
         let field = app.textFields["search-field"].firstMatch
         appears(field, "the search field")
-        XCTAssertEqual(paste(into: field, "the search field"), Essay.finch.address, "the copied link is the essay's address")
+        copied(Essay.finch.address, "the copied link is the essay's address")
+    }
+
+    /// Paste in Search gives this link. What else a clipboard holds is nobody's business, and the logs are public.
+    private func copied(_ link: String, _ what: String, line: UInt = #line) {
+        let got = paste(into: app.textFields["search-field"].firstMatch, "the search field")
+        XCTAssertTrue(got == link, "\(what), and not \(["file:", Self.site].contains { got.hasPrefix($0) } ? got : "something else")", line: line)
     }
 
     /// The share of red in Copy link's icon. The icon stands in the first 28 points of its row.
@@ -159,10 +165,7 @@ final class ShareTests: FingerCase {
         goes(systemsSheet, "the system's own sheet, after Copy")
         closeThePicture()
         tap(inFront(buttons("Search")), "the Search button")
-        let copied = paste(into: app.textFields["search-field"].firstMatch, "the search field")
-        // What else a clipboard holds is nobody's business, and the logs are public.
-        XCTAssertTrue(copied == Self.site + "stillpoint/collection.html#" + tile.id.dropFirst("gallery-loaded-".count),
-                      "the exact link of the picture is copied, and not \(["file:", Self.site].contains { copied.hasPrefix($0) } ? copied : "something else")")
+        copied(Self.site + "stillpoint/collection.html#" + tile.id.dropFirst("gallery-loaded-".count), "the exact link of the picture is copied")
     }
 
     /// The two lines of the header of the system's sheet, as VoiceOver has them.
