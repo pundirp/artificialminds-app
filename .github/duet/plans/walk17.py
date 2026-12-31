@@ -88,6 +88,8 @@ def zoomto(n,k,ys): return [V("bar",n+"-menu",any=["MoreMenuButton","PageFormatM
 P["zm"]=[{"max":SKIP+zoomto("z",3,(.71,.929))+[V("tapxy","z-close",x=.5,y=.12,settle=1.2,shot=True)]+look("home")+look("law")+contents17(),
  "all":SKIP+[V("chrome","z-c0",settle=0)]+zoomto("z",0,(0,0))}]
 
+P["rest"]=[{"duo":P["duo"][0]["duo"],"se":SKIP+voices()+large()+quietly(),"mini":SKIP+voices()+large()+quietly(),"ipad":SKIP+contents17()+frame17()+zoomto("z",0,(0,0))}]
+
 # ---- brief 16: the five experiments, live. The steps of brief 15 on the live site, each second finger an event of its own ----
 def LIVED(steps): return [dict(x,do="live") if x.get("do")=="open" and x.get("path")!="duet-diag.html" else x for x in steps]
 WIDE=lambda n,*t: V("read",n,texts=list(t),settle=0)

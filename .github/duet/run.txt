@@ -1,7 +1,7 @@
-Brief 17: the live menu by finger, second walk
+Brief 17: open Duo, voice, largest text, the large iPad
 app: artificial-minds.org, live
-devices: se max duo mini
+devices: se duo ipad mini
 site: e2a408ebdadc69e6f416835865ac117331d887a3
-wait: 60
+wait: 420
 where: mac
-try: 025334
+try: 030729

@@ -1,11 +1,18 @@
 {
-"all": [
+"duo": [
 {
 "do": "live",
 "name": "first",
 "path": "index.html",
 "has": "Artificial Minds, home",
 "settle": 2
+},
+{
+"do": "duo",
+"name": "unfold",
+"degrees": 180,
+"settle": 2.5,
+"shot": true
 },
 {
 "do": "live",
@@ -497,223 +504,6 @@
 },
 {
 "do": "live",
-"name": "go-feel",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html",
-"has": "Can artificial minds feel",
-"settle": 1.6
-},
-{
-"do": "drag",
-"name": "feel-scroll",
-"x1": 0.5,
-"y1": 0.7,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 500,
-"shot": false,
-"settle": 1.2,
-"hold": 0.2
-},
-{
-"do": "drag",
-"name": "feel-pull",
-"x1": 0.5,
-"y1": 0.35,
-"x2": 0.5,
-"y2": 0.5,
-"plain": true,
-"speed": 400,
-"shot": false,
-"settle": 0.9,
-"hold": 0.2
-},
-{
-"do": "shot",
-"name": "mark-feel",
-"settle": 0.3,
-"shot": true
-},
-{
-"do": "burger",
-"name": "feel-open",
-"settle": 0.9,
-"shot": true,
-"list": false
-},
-{
-"do": "menu",
-"name": "feel-m0",
-"settle": 0
-},
-{
-"do": "drag",
-"name": "feel-foot-u0",
-"x1": 0.5,
-"y1": 0.5,
-"x2": 0.5,
-"y2": 0.12,
-"plain": true,
-"speed": 1200,
-"shot": false,
-"settle": 0.7
-},
-{
-"do": "drag",
-"name": "feel-foot-u1",
-"x1": 0.5,
-"y1": 0.5,
-"x2": 0.5,
-"y2": 0.12,
-"plain": true,
-"speed": 1200,
-"shot": true,
-"settle": 0.7
-},
-{
-"do": "menu",
-"name": "feel-m1",
-"settle": 0
-},
-{
-"do": "drag",
-"name": "feel-top-d0",
-"x1": 0.5,
-"y1": 0.25,
-"x2": 0.5,
-"y2": 0.55,
-"plain": true,
-"speed": 1200,
-"shot": false,
-"settle": 0.7
-},
-{
-"do": "drag",
-"name": "feel-top-d1",
-"x1": 0.5,
-"y1": 0.25,
-"x2": 0.5,
-"y2": 0.55,
-"plain": true,
-"speed": 1200,
-"shot": false,
-"settle": 0.7
-},
-{
-"do": "drag",
-"name": "feel-top-d2",
-"x1": 0.5,
-"y1": 0.25,
-"x2": 0.5,
-"y2": 0.55,
-"plain": true,
-"speed": 1200,
-"shot": false,
-"settle": 0.7
-},
-{
-"do": "tap",
-"name": "feel-more",
-"zone": "Site",
-"settle": 0.9,
-"shot": true,
-"has": "Load more",
-"type": "button"
-},
-{
-"do": "menu",
-"name": "feel-m5",
-"settle": 0
-},
-{
-"do": "drag",
-"name": "feel-foot3-u0",
-"x1": 0.5,
-"y1": 0.5,
-"x2": 0.5,
-"y2": 0.12,
-"plain": true,
-"speed": 1200,
-"shot": false,
-"settle": 0.7
-},
-{
-"do": "drag",
-"name": "feel-foot3-u1",
-"x1": 0.5,
-"y1": 0.5,
-"x2": 0.5,
-"y2": 0.12,
-"plain": true,
-"speed": 1200,
-"shot": false,
-"settle": 0.7
-},
-{
-"do": "drag",
-"name": "feel-foot3-u2",
-"x1": 0.5,
-"y1": 0.5,
-"x2": 0.5,
-"y2": 0.12,
-"plain": true,
-"speed": 1200,
-"shot": true,
-"settle": 0.7
-},
-{
-"do": "menu",
-"name": "feel-m6",
-"settle": 0
-},
-{
-"do": "drag",
-"name": "feel-past-u0",
-"x1": 0.5,
-"y1": 0.5,
-"x2": 0.5,
-"y2": 0.12,
-"plain": true,
-"speed": 1200,
-"shot": true,
-"settle": 0.7
-},
-{
-"do": "burger",
-"name": "feel-x",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "shot",
-"name": "feel-moved",
-"settle": 0.6,
-"shot": true
-},
-{
-"do": "menu",
-"name": "feel-shut",
-"settle": 0
-},
-{
-"do": "burger",
-"name": "feel-again",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "menu",
-"name": "feel-m7",
-"settle": 0
-},
-{
-"do": "burger",
-"name": "feel-x2",
-"settle": 0.9,
-"shot": false
-},
-{
-"do": "live",
 "name": "go-c1",
 "path": "can-artificial-minds-feel/c01-mirror-search.html",
 "has": "Artificial Minds, home",
@@ -931,27 +721,27 @@
 },
 {
 "do": "live",
-"name": "go-truck",
-"path": "feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html",
+"name": "go-home",
+"path": "index.html",
 "has": "Artificial Minds, home",
 "settle": 1.6
 },
 {
 "do": "drag",
-"name": "truck-scroll",
+"name": "home-w-scroll",
 "x1": 0.5,
-"y1": 0.7,
+"y1": 0.75,
 "x2": 0.5,
 "y2": 0.3,
 "plain": true,
 "speed": 500,
 "shot": false,
-"settle": 1.2,
+"settle": 1,
 "hold": 0.2
 },
 {
 "do": "drag",
-"name": "truck-pull",
+"name": "home-w-pull",
 "x1": 0.5,
 "y1": 0.35,
 "x2": 0.5,
@@ -964,135 +754,260 @@
 },
 {
 "do": "shot",
-"name": "mark-truck",
+"name": "mark-whome",
 "settle": 0.3,
 "shot": true
 },
 {
 "do": "burger",
-"name": "truck-open",
+"name": "home-w-open",
 "settle": 0.9,
-"shot": true,
-"list": false
-},
-{
-"do": "menu",
-"name": "truck-m0",
-"settle": 0
-},
-{
-"do": "drag",
-"name": "truck-foot-u0",
-"x1": 0.5,
-"y1": 0.5,
-"x2": 0.5,
-"y2": 0.12,
-"plain": true,
-"speed": 1200,
-"shot": false,
-"settle": 0.7
-},
-{
-"do": "drag",
-"name": "truck-foot-u1",
-"x1": 0.5,
-"y1": 0.5,
-"x2": 0.5,
-"y2": 0.12,
-"plain": true,
-"speed": 1200,
-"shot": true,
-"settle": 0.7
-},
-{
-"do": "menu",
-"name": "truck-m1",
-"settle": 0
+"shot": false
 },
 {
 "do": "tap",
-"name": "truck-line",
+"name": "home-w-card",
 "zone": "Site",
+"settle": 2.5,
+"shot": true,
+"has": "The Grammar Trap",
+"type": "link"
+},
+{
+"do": "url",
+"name": "home-w-url"
+},
+{
+"do": "read",
+"name": "home-w-read",
+"texts": [
+"The Grammar Trap"
+]
+},
+{
+"do": "bar",
+"name": "home-w-back",
+"any": [
+"BackButton"
+],
+"settle": 2,
+"shot": true
+},
+{
+"do": "url",
+"name": "home-w-url2"
+},
+{
+"do": "shot",
+"name": "home-w-moved",
+"settle": 0.6,
+"shot": true
+},
+{
+"do": "menu",
+"name": "home-w-shut",
+"settle": 0
+},
+{
+"do": "burger",
+"name": "home-w-open2",
 "settle": 0.9,
-"shot": true,
-"has": "Experiments",
-"type": "button"
-},
-{
-"do": "menu",
-"name": "truck-m2",
-"settle": 0
-},
-{
-"do": "drag",
-"name": "truck-foot2-u0",
-"x1": 0.5,
-"y1": 0.5,
-"x2": 0.5,
-"y2": 0.12,
-"plain": true,
-"speed": 1200,
-"shot": true,
-"settle": 0.7
-},
-{
-"do": "menu",
-"name": "truck-m3",
-"settle": 0
+"shot": false
 },
 {
 "do": "tap",
-"name": "truck-line2",
+"name": "home-w-art",
 "zone": "Site",
-"settle": 0.9,
+"settle": 2.5,
 "shot": true,
-"has": "Experiments",
-"type": "button"
+"has": "Still Point Gallery",
+"type": "link"
+},
+{
+"do": "bar",
+"name": "home-w-back2",
+"any": [
+"BackButton"
+],
+"settle": 2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "home-w-moved2",
+"settle": 0.6,
+"shot": true
 },
 {
 "do": "menu",
-"name": "truck-m4",
+"name": "home-w-shut2",
 "settle": 0
 },
 {
-"do": "drag",
-"name": "truck-top-d0",
-"x1": 0.5,
-"y1": 0.25,
-"x2": 0.5,
-"y2": 0.55,
-"plain": true,
-"speed": 1200,
-"shot": false,
-"settle": 0.7
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
 },
 {
 "do": "drag",
-"name": "truck-top-d1",
+"name": "law-w-scroll",
 "x1": 0.5,
-"y1": 0.25,
+"y1": 0.75,
 "x2": 0.5,
-"y2": 0.55,
+"y2": 0.3,
 "plain": true,
-"speed": 1200,
+"speed": 500,
 "shot": false,
-"settle": 0.7
+"settle": 1,
+"hold": 0.2
 },
 {
 "do": "drag",
-"name": "truck-top-d2",
+"name": "law-w-pull",
 "x1": 0.5,
-"y1": 0.25,
+"y1": 0.35,
 "x2": 0.5,
-"y2": 0.55,
+"y2": 0.5,
 "plain": true,
-"speed": 1200,
+"speed": 400,
 "shot": false,
-"settle": 0.7
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "duo",
+"name": "fold",
+"degrees": 0,
+"settle": 2
+}
+],
+"se": [
+{
+"do": "live",
+"name": "first",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 2
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "vo",
+"name": "vo-menu",
+"label": "Menu",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "speak",
+"name": "v-open",
+"settle": 0
+},
+{
+"do": "vo",
+"name": "vo-experiments",
+"label": "Experiments",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "speak",
+"name": "v-line",
+"settle": 0
+},
+{
+"do": "vo",
+"name": "vo-load-more",
+"label": "Load more",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "speak",
+"name": "v-more",
+"settle": 0
+},
+{
+"do": "vo",
+"name": "vo-shut",
+"label": "Experiments",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "speak",
+"name": "v-shut",
+"settle": 0
+},
+{
+"do": "vo",
+"name": "vo-on",
+"label": "Experiments",
+"settle": 1.2
+},
+{
+"do": "vo",
+"name": "vo-card",
+"label": "4 The Stitched Movie",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "url",
+"name": "v-url"
+},
+{
+"do": "live",
+"name": "go-home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "vo",
+"name": "vo-menu2",
+"label": "Menu",
+"settle": 1.2
+},
+{
+"do": "speak",
+"name": "v-home",
+"settle": 0
+},
+{
+"do": "host",
+"name": "textsize-accessibility-extra-extra-extra-large",
+"ask": "textsize accessibility-extra-extra-extra-large",
+"settle": 1.5
+},
+{
+"do": "live",
+"name": "go-home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "home-L-open",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "menu",
+"name": "home-L0",
+"settle": 0
 },
 {
 "do": "tap",
-"name": "truck-more",
+"name": "home-L-more",
 "zone": "Site",
 "settle": 0.9,
 "shot": true,
@@ -1101,12 +1016,91 @@
 },
 {
 "do": "menu",
-"name": "truck-m5",
+"name": "home-L1",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "home-L-f-u0",
+"x1": 0.5,
+"y1": 0.5,
+"x2": 0.5,
+"y2": 0.12,
+"plain": true,
+"speed": 1200,
+"shot": false,
+"settle": 0.7
+},
+{
+"do": "drag",
+"name": "home-L-f-u1",
+"x1": 0.5,
+"y1": 0.5,
+"x2": 0.5,
+"y2": 0.12,
+"plain": true,
+"speed": 1200,
+"shot": false,
+"settle": 0.7
+},
+{
+"do": "drag",
+"name": "home-L-f-u2",
+"x1": 0.5,
+"y1": 0.5,
+"x2": 0.5,
+"y2": 0.12,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.7
+},
+{
+"do": "menu",
+"name": "home-L2",
+"settle": 0
+},
+{
+"do": "burger",
+"name": "home-L-x",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "law-L-open",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "menu",
+"name": "law-L0",
 "settle": 0
 },
 {
 "do": "tap",
-"name": "truck-line3",
+"name": "law-L-more",
+"zone": "Site",
+"settle": 0.9,
+"shot": true,
+"has": "Load more",
+"type": "button"
+},
+{
+"do": "menu",
+"name": "law-L1",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "law-L-line",
 "zone": "Site",
 "settle": 0.9,
 "shot": true,
@@ -1115,7 +1109,7 @@
 },
 {
 "do": "drag",
-"name": "truck-foot3-u0",
+"name": "law-L-f-u0",
 "x1": 0.5,
 "y1": 0.5,
 "x2": 0.5,
@@ -1127,7 +1121,7 @@
 },
 {
 "do": "drag",
-"name": "truck-foot3-u1",
+"name": "law-L-f-u1",
 "x1": 0.5,
 "y1": 0.5,
 "x2": 0.5,
@@ -1139,7 +1133,7 @@
 },
 {
 "do": "drag",
-"name": "truck-foot3-u2",
+"name": "law-L-f-u2",
 "x1": 0.5,
 "y1": 0.5,
 "x2": 0.5,
@@ -1151,12 +1145,291 @@
 },
 {
 "do": "menu",
-"name": "truck-m6",
+"name": "law-L2",
+"settle": 0
+},
+{
+"do": "burger",
+"name": "law-L-x",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "host",
+"name": "textsize-large",
+"ask": "textsize large",
+"settle": 1
+},
+{
+"do": "host",
+"name": "motion-reduced",
+"ask": "motion reduced",
+"settle": 1.5
+},
+{
+"do": "live",
+"name": "go-home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "film",
+"name": "film-rm-home",
+"settle": 0.5
+},
+{
+"do": "burger",
+"name": "home-r-open",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "tap",
+"name": "home-r-more",
+"zone": "Site",
+"settle": 0.9,
+"shot": true,
+"has": "Load more",
+"type": "button"
+},
+{
+"do": "burger",
+"name": "home-r-x",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "cut",
+"name": "cut",
+"settle": 0.2
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "film",
+"name": "film-rm-law",
+"settle": 0.5
+},
+{
+"do": "burger",
+"name": "law-r-open",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "tap",
+"name": "law-r-more",
+"zone": "Site",
+"settle": 0.9,
+"shot": true,
+"has": "Load more",
+"type": "button"
+},
+{
+"do": "tap",
+"name": "law-r-line",
+"zone": "Site",
+"settle": 0.9,
+"shot": true,
+"has": "Experiments",
+"type": "button"
+},
+{
+"do": "tap",
+"name": "law-r-line2",
+"zone": "Site",
+"settle": 0.9,
+"shot": true,
+"has": "Experiments",
+"type": "button"
+},
+{
+"do": "burger",
+"name": "law-r-x",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "cut",
+"name": "cut",
+"settle": 0.2
+},
+{
+"do": "host",
+"name": "motion-full",
+"ask": "motion full",
+"settle": 1.5
+}
+],
+"mini": [
+{
+"do": "live",
+"name": "first",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 2
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "vo",
+"name": "vo-menu",
+"label": "Menu",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "speak",
+"name": "v-open",
+"settle": 0
+},
+{
+"do": "vo",
+"name": "vo-experiments",
+"label": "Experiments",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "speak",
+"name": "v-line",
+"settle": 0
+},
+{
+"do": "vo",
+"name": "vo-load-more",
+"label": "Load more",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "speak",
+"name": "v-more",
+"settle": 0
+},
+{
+"do": "vo",
+"name": "vo-shut",
+"label": "Experiments",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "speak",
+"name": "v-shut",
+"settle": 0
+},
+{
+"do": "vo",
+"name": "vo-on",
+"label": "Experiments",
+"settle": 1.2
+},
+{
+"do": "vo",
+"name": "vo-card",
+"label": "4 The Stitched Movie",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "url",
+"name": "v-url"
+},
+{
+"do": "live",
+"name": "go-home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "vo",
+"name": "vo-menu2",
+"label": "Menu",
+"settle": 1.2
+},
+{
+"do": "speak",
+"name": "v-home",
+"settle": 0
+},
+{
+"do": "host",
+"name": "textsize-accessibility-extra-extra-extra-large",
+"ask": "textsize accessibility-extra-extra-extra-large",
+"settle": 1.5
+},
+{
+"do": "live",
+"name": "go-home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "home-L-open",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "menu",
+"name": "home-L0",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "home-L-more",
+"zone": "Site",
+"settle": 0.9,
+"shot": true,
+"has": "Load more",
+"type": "button"
+},
+{
+"do": "menu",
+"name": "home-L1",
 "settle": 0
 },
 {
 "do": "drag",
-"name": "truck-past-u0",
+"name": "home-L-f-u0",
+"x1": 0.5,
+"y1": 0.5,
+"x2": 0.5,
+"y2": 0.12,
+"plain": true,
+"speed": 1200,
+"shot": false,
+"settle": 0.7
+},
+{
+"do": "drag",
+"name": "home-L-f-u1",
+"x1": 0.5,
+"y1": 0.5,
+"x2": 0.5,
+"y2": 0.12,
+"plain": true,
+"speed": 1200,
+"shot": false,
+"settle": 0.7
+},
+{
+"do": "drag",
+"name": "home-L-f-u2",
 "x1": 0.5,
 "y1": 0.5,
 "x2": 0.5,
@@ -1167,38 +1440,510 @@
 "settle": 0.7
 },
 {
+"do": "menu",
+"name": "home-L2",
+"settle": 0
+},
+{
 "do": "burger",
-"name": "truck-x",
+"name": "home-L-x",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "burger",
+"name": "law-L-open",
 "settle": 0.9,
 "shot": true
+},
+{
+"do": "menu",
+"name": "law-L0",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "law-L-more",
+"zone": "Site",
+"settle": 0.9,
+"shot": true,
+"has": "Load more",
+"type": "button"
+},
+{
+"do": "menu",
+"name": "law-L1",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "law-L-line",
+"zone": "Site",
+"settle": 0.9,
+"shot": true,
+"has": "Experiments",
+"type": "button"
+},
+{
+"do": "drag",
+"name": "law-L-f-u0",
+"x1": 0.5,
+"y1": 0.5,
+"x2": 0.5,
+"y2": 0.12,
+"plain": true,
+"speed": 1200,
+"shot": false,
+"settle": 0.7
+},
+{
+"do": "drag",
+"name": "law-L-f-u1",
+"x1": 0.5,
+"y1": 0.5,
+"x2": 0.5,
+"y2": 0.12,
+"plain": true,
+"speed": 1200,
+"shot": false,
+"settle": 0.7
+},
+{
+"do": "drag",
+"name": "law-L-f-u2",
+"x1": 0.5,
+"y1": 0.5,
+"x2": 0.5,
+"y2": 0.12,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.7
+},
+{
+"do": "menu",
+"name": "law-L2",
+"settle": 0
+},
+{
+"do": "burger",
+"name": "law-L-x",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "host",
+"name": "textsize-large",
+"ask": "textsize large",
+"settle": 1
+},
+{
+"do": "host",
+"name": "motion-reduced",
+"ask": "motion reduced",
+"settle": 1.5
+},
+{
+"do": "live",
+"name": "go-home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "film",
+"name": "film-rm-home",
+"settle": 0.5
+},
+{
+"do": "burger",
+"name": "home-r-open",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "tap",
+"name": "home-r-more",
+"zone": "Site",
+"settle": 0.9,
+"shot": true,
+"has": "Load more",
+"type": "button"
+},
+{
+"do": "burger",
+"name": "home-r-x",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "cut",
+"name": "cut",
+"settle": 0.2
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "film",
+"name": "film-rm-law",
+"settle": 0.5
+},
+{
+"do": "burger",
+"name": "law-r-open",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "tap",
+"name": "law-r-more",
+"zone": "Site",
+"settle": 0.9,
+"shot": true,
+"has": "Load more",
+"type": "button"
+},
+{
+"do": "tap",
+"name": "law-r-line",
+"zone": "Site",
+"settle": 0.9,
+"shot": true,
+"has": "Experiments",
+"type": "button"
+},
+{
+"do": "tap",
+"name": "law-r-line2",
+"zone": "Site",
+"settle": 0.9,
+"shot": true,
+"has": "Experiments",
+"type": "button"
+},
+{
+"do": "burger",
+"name": "law-r-x",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "cut",
+"name": "cut",
+"settle": 0.2
+},
+{
+"do": "host",
+"name": "motion-full",
+"ask": "motion full",
+"settle": 1.5
+}
+],
+"ipad": [
+{
+"do": "live",
+"name": "first",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 2
+},
+{
+"do": "live",
+"name": "j-feel",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#contents",
+"has": "Can artificial minds feel",
+"settle": 2,
+"shot": true
+},
+{
+"do": "menu",
+"name": "j-m0",
+"settle": 0,
+"zone": "The five experiments"
+},
+{
+"do": "tap",
+"name": "j-card1",
+"has": "The Mirror Search",
+"type": "link",
+"zone": "The five experiments",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-u1"
+},
+{
+"do": "bar",
+"name": "j-back1",
+"any": [
+"BackButton"
+],
+"settle": 2,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-v1"
+},
+{
+"do": "menu",
+"name": "j-m1",
+"settle": 0,
+"zone": "The five experiments"
+},
+{
+"do": "tap",
+"name": "j-card2",
+"has": "Human or Machine?",
+"type": "link",
+"zone": "The five experiments",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-u2"
+},
+{
+"do": "bar",
+"name": "j-back2",
+"any": [
+"BackButton"
+],
+"settle": 2,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-v2"
+},
+{
+"do": "menu",
+"name": "j-m2",
+"settle": 0,
+"zone": "The five experiments"
+},
+{
+"do": "tap",
+"name": "j-card3",
+"has": "The Grammar Trap",
+"type": "link",
+"zone": "The five experiments",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-u3"
+},
+{
+"do": "bar",
+"name": "j-back3",
+"any": [
+"BackButton"
+],
+"settle": 2,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-v3"
+},
+{
+"do": "menu",
+"name": "j-m3",
+"settle": 0,
+"zone": "The five experiments"
+},
+{
+"do": "tap",
+"name": "j-card4",
+"has": "The Stitched Movie",
+"type": "link",
+"zone": "The five experiments",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-u4"
+},
+{
+"do": "bar",
+"name": "j-back4",
+"any": [
+"BackButton"
+],
+"settle": 2,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-v4"
+},
+{
+"do": "menu",
+"name": "j-m4",
+"settle": 0,
+"zone": "The five experiments"
+},
+{
+"do": "tap",
+"name": "j-card5",
+"has": "Where the Light Begins",
+"type": "link",
+"zone": "The five experiments",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-u5"
+},
+{
+"do": "bar",
+"name": "j-back5",
+"any": [
+"BackButton"
+],
+"settle": 2,
+"shot": true
+},
+{
+"do": "url",
+"name": "j-v5"
+},
+{
+"do": "menu",
+"name": "j-m5",
+"settle": 0,
+"zone": "The five experiments"
+},
+{
+"do": "rotate",
+"name": "j-left",
+"to": "left",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "menu",
+"name": "j-side",
+"settle": 0,
+"zone": "The five experiments"
+},
+{
+"do": "rotate",
+"name": "j-up",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "menu",
+"name": "j-up-m",
+"settle": 0,
+"zone": "The five experiments"
+},
+{
+"do": "live",
+"name": "k5",
+"path": "can-artificial-minds-feel/c08-where-light-begins.html",
+"has": "Where the Light Begins",
+"settle": 2
+},
+{
+"do": "line",
+"name": "b",
+"which": "black",
+"to": 4,
+"settle": 0,
+"after": 0.45
+},
+{
+"do": "line",
+"name": "r",
+"which": "red",
+"to": 7,
+"settle": 0,
+"after": 0.45
+},
+{
+"do": "tap",
+"name": "m",
+"label": "What does this mean?",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "k-src",
+"label": "Sources",
+"type": "button",
+"settle": 1.5,
+"shot": true
+},
+{
+"do": "drag",
+"name": "k-d",
+"x1": 0.5,
+"y1": 0.6,
+"x2": 0.5,
+"y2": 0.4,
+"plain": true,
+"speed": 700,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "tap",
+"name": "k-shut",
+"label": "Sources",
+"type": "button",
+"settle": 1
+},
+{
+"do": "bar",
+"name": "z-menu",
+"any": [
+"MoreMenuButton",
+"PageFormatMenuButton"
+],
+"settle": 1.6,
+"shot": true
+},
+{
+"do": "bar",
+"name": "z-zoom",
+"any": [
+"Page Zoom"
+],
+"settle": 1.6,
+"shot": true
+},
+{
+"do": "chrome",
+"name": "z-bars",
+"settle": 0
 },
 {
 "do": "shot",
-"name": "truck-moved",
-"settle": 0.6,
+"name": "z-after",
+"settle": 0.3,
 "shot": true
-},
-{
-"do": "menu",
-"name": "truck-shut",
-"settle": 0
-},
-{
-"do": "burger",
-"name": "truck-again",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "menu",
-"name": "truck-m7",
-"settle": 0
-},
-{
-"do": "burger",
-"name": "truck-x2",
-"settle": 0.9,
-"shot": false
 }
 ]
 }
