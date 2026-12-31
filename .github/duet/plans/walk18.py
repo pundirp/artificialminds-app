@@ -279,6 +279,8 @@ def empty3():   # an empty line on the smallest phone
     return a+[w.ROOT]
 def solo(): return XP(4,"so")+conv([y.T("s","Start",settle=.1),y.V("film","film-solo",settle=12),y.V("cut","c")])
 P["cards2"]=[{"max":P["cards"][0]["max"],"duo":P["cards"][0]["duo"],"se":A_+nextafter()+empty3()},{"max":P["cards"][1]["max"],"duo":P["cards"][1]["duo"],"se":[]},{"max":P["cards"][2]["max"],"duo":P["cards"][2]["duo"],"se":[]},{"max":solo(),"duo":[],"se":[]},{"se":solo(),"max":[],"duo":[]}]
+P["mix1"]=[dict(P["xp3"][2],mini=[]),{k:P["press"][0][k] for k in("max","duo")}|{"se":[]},{k:P["press"][1][k] for k in("max","duo")}|{"se":[]},{"max":P["press"][2]["max"],"duo":[],"se":[]}]
+del P["mix1"][0]["mini"]
 def write(name,out,live=False):
     R=P[name]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)
