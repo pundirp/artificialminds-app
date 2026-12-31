@@ -1,0 +1,4 @@
+ExperimentsTests/testTheMirrorSearchTakesATypedLineAndFilesIt
+HomeTests/testHomeStandsWhereItWasAfterATurn
+KeepGalleryTests/testTheSwitchTakesThePicturesAndFreesThem
+ReadingTests/testAChangedPageKeepsThePlace
