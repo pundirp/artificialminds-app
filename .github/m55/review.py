@@ -27,7 +27,7 @@ for j,a in enumerate(json.loads(Path('.github/m55/geo.json').read_text())):
         top,fade,o=a['veil']
         svg+=picture(home,0,0,375,667)
         svg+=f'<defs><linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient></defs><g opacity="{o}">'+rect(0,0,375,top,"white")+rect(0,top,375,fade,"url(#v)")+'</g>'
-        if a['clear']==1:svg+=rect(111,30,153,25,'white')
+        if a['clear']==1:svg+=rect(26,62,165,30,'white')
     x,y,w=a['name']
     svg+=f'<g opacity="{a["clear"]}"><g transform="translate({x-w/2} {y-w*138/2203}) scale({w/2203})" fill="#111" fill-rule="evenodd" opacity="{a["letters"]}">'
     for left,path in letters:
