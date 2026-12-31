@@ -1,0 +1,130 @@
+{
+"se": [
+{
+"do": "live",
+"name": "z-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "bar",
+"name": "z-menu",
+"any": [
+"MoreMenuButton",
+"PageFormatMenuButton",
+"Page Menu"
+],
+"settle": 1.6,
+"shot": true
+},
+{
+"do": "chrome",
+"name": "z-c1",
+"settle": 0
+},
+{
+"do": "bar",
+"name": "z-zoom",
+"any": [
+"Page Zoom",
+"Zoom",
+"Text Size",
+"TextSize"
+],
+"settle": 1.6,
+"shot": true
+},
+{
+"do": "chrome",
+"name": "z-c2",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "open",
+"name": "se-sfoot-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "park",
+"name": "se-sfoot-c0",
+"card": 0,
+"part": 0.333,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+}
+],
+"max": [
+{
+"do": "live",
+"name": "z-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "bar",
+"name": "z-menu",
+"any": [
+"MoreMenuButton",
+"PageFormatMenuButton",
+"Page Menu"
+],
+"settle": 1.6,
+"shot": true
+},
+{
+"do": "chrome",
+"name": "z-c1",
+"settle": 0
+},
+{
+"do": "bar",
+"name": "z-zoom",
+"any": [
+"Page Zoom",
+"Zoom",
+"Text Size",
+"TextSize"
+],
+"settle": 1.6,
+"shot": true
+},
+{
+"do": "chrome",
+"name": "z-c2",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "open",
+"name": "max-sfoot-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "park",
+"name": "max-sfoot-c0",
+"card": 0,
+"part": 0.333,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+}
+]
+}
