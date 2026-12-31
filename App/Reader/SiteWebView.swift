@@ -492,6 +492,7 @@ struct SiteWebView: UIViewRepresentable {
         if bridge {
             if let js = Bundle.main.url(forResource: "reader", withExtension: "js", subdirectory: "Contract")
                 .flatMap({ try? String(contentsOf: $0, encoding: .utf8) }) {
+                let js = ProcessInfo.processInfo.arguments.contains("-uiTestingOldPlaces") ? js.replacingOccurrences(of: "if (now - movingSince < 400 ||", with: "if (now ||") : js
                 controller.addUserScript(WKUserScript(source: js, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: Self.world))
             }
             if let css = Bundle.main.url(forResource: "reader", withExtension: "css", subdirectory: "Contract")

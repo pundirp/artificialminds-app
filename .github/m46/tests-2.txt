@@ -1,0 +1,3 @@
+ComingBackTests/testAScreenLeftOpenComesBack
+KeepGalleryTests/testTheSwitchTakesThePicturesAndFreesThem
+ReadingTests/testAChangedPageKeepsThePlace

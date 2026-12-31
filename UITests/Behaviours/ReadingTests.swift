@@ -552,4 +552,29 @@ final class ReadingTests: FingerCase {
         XCTAssertLessThan(words.frame.maxY, window.maxY, "\(title): the title is on the first screen")
         return words.frame.minY - bar
     }
+
+    private static let gaps = """
+    (function () {
+      if (!document.querySelector('.apx2-rowbtn')) return '';
+      if (!window.amGaps) {
+        window.amGaps = { last: 0, y: 0, all: [] };
+        (function each(t) {
+          if (amGaps.last && scrollY !== amGaps.y) amGaps.all.push(t - amGaps.last);
+          amGaps.last = t; amGaps.y = scrollY; requestAnimationFrame(each);
+        })(0);
+      }
+      var a = amGaps.all.slice().sort(function (x, y) { return x - y; }), n = a.length;
+      return 'GAPS ' + n + ' frames, middle ' + (n ? a[n >> 1].toFixed(1) : 0) + ', 95th ' + (n ? a[Math.floor(n * .95)].toFixed(1) : 0) + ', longest ' + (n ? a[n - 1].toFixed(1) : 0) + ', over 25 ms ' + a.filter(function (x) { return x > 25; }).length;
+    })()
+    """
+    func testSmooth() {
+        for (n, old) in [false, true, false, true].enumerated() {
+            launch(.fresh, old ? ["-uiTestingOldPlaces"] : [], environment: ["AM_PROBE": Self.gaps])
+            openEssay(.camera)
+            sleep(2)
+            for _ in 0..<12 { flick(); usleep(150_000) }
+            sleep(2)
+            say("SMOOTH \(n) \(old ? "old" : "new") \(trace.components(separatedBy: "\n").last { $0.contains("GAPS") } ?? "-")")
+        }
+    }
 }
