@@ -1,3 +1,55 @@
 {
-"end": []
+"max": [
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
+"shot": false
+},
+{
+"do": "tap",
+"name": "so",
+"id": "experiment-stitched-movie",
+"wait": 5,
+"settle": 2.0
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 0.1,
+"page": true
+},
+{
+"do": "film",
+"name": "film-solo",
+"settle": 12,
+"shot": false
+},
+{
+"do": "cut",
+"name": "c",
+"shot": false
+}
+],
+"duo": [],
+"se": []
 }
