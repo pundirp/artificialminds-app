@@ -24,6 +24,15 @@ ALL=lambda f,**k: {q:f(q=="mini",**k) for q in ("se","max","duo","mini")}
 P["big"]=[ALL(forty)]
 for q,f in (("rest",rest),("turn",turn),("quit",quit),("firsts",firsts),("calm",calm)): P[q]=[ALL(f)]
 P["tip"]=[ALL(lambda side: tip(rest,side)+[H("loop","tiplogo",way="logo",n=12,delays=D),H("loop","tiptab",way="tab",n=12,delays=D),KEEP("tip")])]
+OPEN=[DUO(180),H("glass","glass"),H("in","open"),H("loop","openlogo",way="logo",n=40,delays=D,secs=330),H("loop","opentab",way="tab",n=40,delays=D,secs=330),H("article","openpage",n=6,delays=[.5,2]),KEEP("open"),DUO(0)]
+FOLD=[H("in","f0"),H("fold","open1",to=180),H("in","f1",start=False),H("fold","shut1",to=0),H("in","f2",start=False),H("fold","open2",to=180,way="tab"),H("in","f3",start=False),H("fold","shut2",to=0),KEEP("fold")]
+EXTRA=[H("in","x0"),H("size","size",n=4),KEEP("size")]
+def half(side=False): return ([ROT("left")] if side else [])+[H("in","in"),H("loop","logo",way="logo",n=40,delays=[.1,.5,2.0,.3],secs=330),H("loop","tab",way="tab",n=40,delays=[.1,.5,2.0,.3],secs=330)]
+def fing(side=False): return [H("finger","finger",n=6),H("finger","fingertab",way="tab",n=2),H("finger","drag",drag=True,n=4)]
+P["real"]=[ALL(lambda side: half(side)+fing(side)+[KEEP("real")]),{"se":firsts()+quit(),"max":turn()+quit(),"duo":FOLD,"mini":rest(True,8)[1:]+quit(True)[1:]},
+ {"duo":turn()+quit(),"mini":calm(True)+[H("wheel","wheel",n=3),H("key","key",n=2)],"se":turn()+EXTRA,"max":firsts()+EXTRA}]
+P["second"]=[{"mini":forty(True)+rest(True,8)[2:],"duo":OPEN,"se":firsts()+quit()[0:]+EXTRA,"max":turn()+firsts()+quit()},
+ {"duo":FOLD+turn()+quit(),"mini":calm(True)+firsts(True)+quit(True)+[H("wheel","wheel",n=3),H("key","key",n=2)],"se":calm()+turn(),"max":calm()+EXTRA}]
 P["end"]=[{"end":[]}]
 def write(rounds,out):
     os.makedirs(out,exist_ok=True)

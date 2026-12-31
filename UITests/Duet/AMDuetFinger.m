@@ -56,6 +56,7 @@
 }
 static long long glass = -1;
 /// The display that the next events go to, where the Duo has two. -1: XCTest's own choice.
++ (NSString *)signs { Method m = class_getInstanceMethod(NSClassFromString(@"XCSynthesizedEventRecord"), NSSelectorFromString(@"initWithName:displayID:interfaceOrientation:")); return m ? @(method_getTypeEncoding(m)) : @"none"; }
 + (void)glass:(NSNumber *)n { glass = n.longLongValue; }
 + (NSString *)fingers:(NSArray *)all side:(NSNumber *)side {
     if (![NSProcessInfo.processInfo.environment[@"DUET_DIR"] length]) return @"not here";
@@ -68,8 +69,9 @@ static long long glass = -1;
     if (![dev respondsToSelector:maker]) return @"no way to send the event here";
     id synth = ((id (*)(id, SEL))objc_msgSend)(dev, maker);
     if (![synth respondsToSelector:send]) return @"no way to send the event here";
-    id r = ((id (*)(id, SEL, NSString *, long long))objc_msgSend)([R alloc], make, @"fingers", side.longLongValue);
-    if (glass >= 0) { SEL d = NSSelectorFromString(@"setDisplayID:"); if ([r respondsToSelector:d]) ((void (*)(id, SEL, long long))objc_msgSend)(r, d, glass); }
+    SEL two = NSSelectorFromString(@"initWithName:displayID:interfaceOrientation:");
+    id r = glass >= 0 && [R instancesRespondToSelector:two] ? ((id (*)(id, SEL, NSString *, long long, long long))objc_msgSend)([R alloc], two, @"fingers", glass, side.longLongValue)
+        : ((id (*)(id, SEL, NSString *, long long))objc_msgSend)([R alloc], make, @"fingers", side.longLongValue);
     for (NSArray *f in all) {
         NSArray *a = f.firstObject, *z = f.lastObject;
         id one = ((id (*)(id, SEL, CGPoint, double))objc_msgSend)([P alloc], begin, CGPointMake([a[1] doubleValue], [a[2] doubleValue]), [a[0] doubleValue]);

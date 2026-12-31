@@ -1,7 +1,7 @@
-"""Takes a walk run's rounds as they finish, scales the pictures to at most 900 px and pushes them to duet/shots.
+"""Takes a walk run's rounds as they finish, scales the pictures to at most 900 px and pushes them to duet/shots22.
 
 Runs on GitHub's Linux machine beside the walk, with the job's own token (no repository secret). It writes one folder
-per run and round and pushes to duet/shots alone. Usage: publish.py RUN_ID [--once]. REPO and GH_TOKEN in the environment.
+per run and round and pushes to duet/shots22 alone. Usage: publish.py RUN_ID [--once]. REPO and GH_TOKEN in the environment.
 """
 import io, json, os, re, subprocess, sys, time, zipfile
 import urllib.request
@@ -33,13 +33,13 @@ def git(*a, ok=True):
 
 
 def setup():
-    subprocess.run(["git", "init", "-q", "-b", "duet/shots", "shots"], check=True)
+    subprocess.run(["git", "init", "-q", "-b", "duet/shots22", "shots"], check=True)
     git("remote", "add", "origin", f"https://github.com/{repo}.git")
     git("config", "user.name", "Claude")
     git("config", "user.email", "noreply@anthropic.com")
     git("config", "http.https://github.com/.extraheader", "AUTHORIZATION: basic " +
         __import__("base64").b64encode(("x-access-token:" + token).encode()).decode())
-    if git("fetch", "-q", "--depth", "1", "origin", "duet/shots", ok=False).returncode == 0:
+    if git("fetch", "-q", "--depth", "1", "origin", "duet/shots22", ok=False).returncode == 0:
         git("reset", "-q", "--hard", "FETCH_HEAD")
 
 
@@ -105,9 +105,9 @@ def take(name, art):
     if git("commit", "-q", "-m", f"[Duet] Pictures of run {run}, {name} (app: {APP})", ok=False).returncode:
         print("DUET nothing new in", name, flush=True); return
     for _ in range(6):
-        if git("push", "-q", "origin", "HEAD:refs/heads/duet/shots", ok=False).returncode == 0:
+        if git("push", "-q", "origin", "HEAD:refs/heads/duet/shots22", ok=False).returncode == 0:
             print("DUET published", name, made, "pictures", flush=True); return
-        git("fetch", "-q", "--depth", "1", "origin", "duet/shots", ok=False)
+        git("fetch", "-q", "--depth", "1", "origin", "duet/shots22", ok=False)
         # Only this round's folder goes on top of what is there now, so nothing that was taken out comes back.
         here = git("rev-parse", "HEAD").stdout.strip()
         git("reset", "-q", "--hard", "FETCH_HEAD"); git("checkout", here, "--", f"{run}/{name}"); git("add", "-A")
