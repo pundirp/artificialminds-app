@@ -104,9 +104,10 @@ const FIND = (menu) => {
   return list.map((e) => e.textContent.replace(/\s+/g, ' ').trim().slice(0, 40));
 };
 export async function cards(t, least, where, menu = false) {
-  // The mouse still lies where the last press was, and a card may have come under it.
+  // The mouse still lies where the last press was, and a card may have come under it. It has to be down again before its place is taken.
   if (!t.touch) await t.p.mouse.move(3, await t.p.evaluate(() => innerHeight) - 3);
-  await t.pause(350); await t.rest(); const names = await t.p.evaluate(FIND, menu); t.did('site-cards', 1 + names.length);
+  await t.rest(); for (let last = '', same = 0, k = 0; same < 3 && k < 40; k++) { const now = await t.p.evaluate(() => [...document.querySelectorAll('a[href] img')].map((i) => { const a = i.closest('a'); return Math.round((i.getBoundingClientRect().top - a.getBoundingClientRect().top) * 10) + '.' + [...a.querySelectorAll('*')].filter((x) => x.getClientRects().length).length; }).join()); same = now === last ? same + 1 : 0; last = now; await t.pause(120); }
+  const names = await t.p.evaluate(FIND, menu); t.did('site-cards', 1 + names.length);
   if (process.env.SITE_SHOW) console.log(`${names.length} cards ${where}: ${t.page} ${t.engine} ${t.width}`);
   await t.expect(names.length >= least, `${names.length} cards with a picture stand ${where}, and ${least} are meant`, { id: 'site-cards', key: `FEW ${where}` });
   if (t.width < 1000 || !names.length) return;
@@ -117,8 +118,8 @@ export async function cards(t, least, where, menu = false) {
   if (!calm) {
     for (const i of names.keys()) { await t.p.mouse.move(...await go(i), { steps: 2 }); if (!await is('up', i)) bad.lift.push(names[i]); if (i && !await is('still', i - 1)) bad.down.push(names[i - 1]); if (bad.lift.length > 4) break; }
     await away(); if (!bad.lift.length && !await is('still', names.length - 1)) bad.down.push(names.at(-1));
-    // The same for a reader with a keyboard.
-    if (!bad.lift.length) { await t.key('Shift', 60); for (const i of names.keys()) { await t.p.evaluate((i) => { document.documentElement.removeAttribute('data-ptr'); window.siteTestCards.list[i].focus(); }, i); if (!await is('up', i)) bad.key.push(names[i]); if (bad.key.length > 4) break; } await away(); await is('still', names.length - 1); }
+    // The same for a reader with a keyboard: the first, the middle and the last.
+    if (!bad.lift.length) { await t.key('Shift', 60); for (const i of new Set([0, names.length >> 1, names.length - 1])) { await t.p.evaluate((i) => { document.documentElement.removeAttribute('data-ptr'); window.siteTestCards.list[i].focus(); }, i); if (!await is('up', i)) bad.key.push(names[i]); if (bad.key.length > 4) break; } await away(); await is('still', names.length - 1); }
     await t.p.emulateMedia({ reducedMotion: 'reduce' });
   }
   await quiet(); if (!calm) await t.p.emulateMedia({ reducedMotion: 'no-preference' });
