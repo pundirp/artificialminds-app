@@ -6,7 +6,7 @@ class NS: pass
 def load(n):
     d={"__file__":HERE+"/%s.py"%n,"__name__":n}; exec(compile(open(HERE+"/%s.py"%n).read(),n,"exec"),d); return d
 Y=load("walk15"); y=NS(); y.__dict__.update(Y)
-ID={1:"c01-mirror-search",2:"c03-two-reports",3:"c05-grammar-trap",4:"c09-stitched-movie",5:"c08-where-light-begins"}
+ID={1:"mirror-search",2:"human-or-machine",3:"grammar-trap",4:"stitched-movie",5:"where-the-light-begins"}
 PATH={v:k for k,v in Y["PAGE"].items()}
 # ---- a step of the website's walks as a step in the app ----
 NATIVE={"rotate","duo","film","cut","home","wait","quit"}

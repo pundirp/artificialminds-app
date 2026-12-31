@@ -17,7 +17,7 @@
 {
 "do": "tap",
 "name": "c1",
-"id": "experiment-c01-mirror-search",
+"id": "experiment-mirror-search",
 "wait": 5,
 "settle": 2.0,
 "shot": false
@@ -117,7 +117,7 @@
 {
 "do": "tap",
 "name": "c2",
-"id": "experiment-c03-two-reports",
+"id": "experiment-human-or-machine",
 "wait": 5,
 "settle": 2.0,
 "shot": false
@@ -223,7 +223,7 @@
 {
 "do": "tap",
 "name": "c3",
-"id": "experiment-c05-grammar-trap",
+"id": "experiment-grammar-trap",
 "wait": 5,
 "settle": 2.0,
 "shot": false
@@ -291,7 +291,7 @@
 {
 "do": "tap",
 "name": "c4",
-"id": "experiment-c09-stitched-movie",
+"id": "experiment-stitched-movie",
 "wait": 5,
 "settle": 2.0,
 "shot": false
@@ -437,7 +437,7 @@
 {
 "do": "tap",
 "name": "c5",
-"id": "experiment-c08-where-light-begins",
+"id": "experiment-where-the-light-begins",
 "wait": 5,
 "settle": 2.0,
 "shot": false

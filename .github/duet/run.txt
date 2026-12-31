@@ -1,8 +1,8 @@
-Brief 18: the five experiments in the app, carefully, carelessly, turned and left
+Brief 18: the five experiments in the app, carefully, carelessly, turned, left
 app: e26bbc9c, build 66
 devices: se max duo mini
 commit: e26bbc9c526ebab9a28494e8f2358a5279f85706
 site: e2a408ebdadc69e6f416835865ac117331d887a3
 wait: 5
 where: mac
-try: 021836
+try: 021911
