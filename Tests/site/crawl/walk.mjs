@@ -13,14 +13,15 @@ const loose = (l) => sum(l.map((x) => / (set|drawing:) /.test(x) ? x.replace(/-?
 
 export class Walk {
   constructor(t) {
-    this.t = t; this.hints = hintsFor(t.page); this.acts = []; this.done = new Map(); this.paths = new Map(); this.trails = new Map();
+    this.t = t; this.hints = hintsFor(t.page); this.acts = []; this.done = new Map(); this.paths = new Map(); this.trails = new Map(); this.away = new Set();
     this.info = new Map(); this.changed = new Map(); this.missed = new Map(); this.classes = new Map(); this.seenSigns = new Set(); this.closers = []; this.last = null; this.canvases = []; this.rules = []; this.fits = []; this.boxes = 0; this.counts = new Map(); this.began = Date.now(); this.met = new Set();
   }
   get p() { return this.t.p; }
   // The last thing pressed, and with it every press since the page was loaded. A way on that takes several presses in any order, as the
-  // four words of The Grammar Trap, is reached by all of them alone.
+  // four words of The Grammar Trap, is reached by all of them alone. A link that leads away is no part of it: a reader who took it is
+  // on another page, and what shows only after it must stay red.
   get last() { return this.latest; }
-  set last(v) { this.latest = v; this.trail = v ? [...this.trail, v[0]] : []; }
+  set last(v) { this.latest = v; this.trail = v ? this.away.has(v[0]) ? this.trail : [...this.trail, v[0]] : []; }
   in(f, a) { return this.p.evaluate(f, a); }
   // What a reader has seen so far is kept over a new load of the page.
   async keep() { if (this.p && !this.p.isClosed() && this.walked) for (const x of await this.in(() => window.siteEyes ? siteEyes.met() : [])) this.met.add(x); this.walked = true; }
@@ -135,7 +136,7 @@ async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); aw
     const [before, lay] = await this.in(() => [siteStep.sign(), siteEyes.overlays().length]);
     let r = await this.press(c.n, name, { link: kind === 'link', by: c });
     if (r.over) return this.over(c, r.over === 'it is gone' ? r.over : `${r.over} lies over it`);
-    this.done.set(name, true);
+    this.done.set(name, true); if (kind === 'link' && r.leaves) this.away.add(name);
     if (kind === 'link' && (r.leaves || r.stands || r.same)) { if (!r.same) this.last = [name, 1]; return; }
     const did = r.lines.filter((l) => l !== 'nothing changes');
     if (did.length) { this.changed.set(name, new Set(did.map((l) => l.replace(/^(gone: |after [\d.]+ seconds: )/, '').split(/ (?:"|control|drawing|set|mark|picture|heard|canvas|a drawing)/)[0]).filter((x) => x.includes('#')))); }
@@ -255,7 +256,7 @@ async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); aw
       const plain = c && c !== want && c.kind === 'link' && !c.listens.length ? pool.filter((x) => x.kind === 'link' && !x.listens.length).slice(0, Math.min(150, ...this.hints.skip.filter((s) => s.few && new RegExp(s.what).test(c.name)).map((s) => s.few))) : [];
       if (plain.length > 1) {
         let used = 0;
-        for (const r of await this.in((l) => siteStep.links(l), plain.map((x) => x.n))) { const x = plain.find((x) => x.n === r.n); if (r.over === 'it is gone') continue; if (r.over) { this.paths.delete(x.name); this.over(x, `${r.over} lies over it`); (this.blocked ||= new Set()).add(x.name); continue; } used++; this.done.set(x.name, true); if (!r.same) this.last = [x.name, 1]; this.missed.delete(x.name); this.write(x.name, r.lines); await this.check(x.name, x, r); }
+        for (const r of await this.in((l) => siteStep.links(l), plain.map((x) => x.n))) { const x = plain.find((x) => x.n === r.n); if (r.over === 'it is gone') continue; if (r.over) { this.paths.delete(x.name); this.over(x, `${r.over} lies over it`); (this.blocked ||= new Set()).add(x.name); continue; } used++; this.done.set(x.name, true); if (r.leaves) this.away.add(x.name); if (!r.same) this.last = [x.name, 1]; this.missed.delete(x.name); this.write(x.name, r.lines); await this.check(x.name, x, r); }
         if (used) stuck = 0; else if (stuck++ > 2) for (const x of plain) (this.blocked ||= new Set()).add(x.name);
         continue;
       }
