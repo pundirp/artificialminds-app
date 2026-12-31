@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import { gallery, grammar, light, mirror, movie, reports } from './crawl/checks.mjs';
 import { FIXED } from './files-more.mjs';
 import { COMPUTER, PHONE, test } from './lib/tests.mjs';
-import { looks } from './visit.mjs';
+import { cards, looks } from './visit.mjs';
 
 // What stands on the page now, judged by the walk's own rules for that page (crawl/checks.mjs).
 const agrees = async (t, rule, part) => { const bad = () => rule({ t, in: (f, a) => t.p.evaluate(f, a) }, { what: '', r: { lines: [part] } }); await t.expect(async () => !(await bad())?.length, async () => (await bad()).join('; ')); };
@@ -139,7 +139,7 @@ const agreed = async (t, rule) => { t.ruled = Promise.resolve(await rule({ t, in
 const anew = (t, when) => t.expect(async () => await t.at(PLAY[t.page].first).isVisible() && !await t.at('#after').isVisible() && await t.p.evaluate(() => !document.querySelector('.row.out') && [...document.querySelectorAll('main textarea')].every((e) => !e.value) && (!document.getElementById('black') || document.querySelectorAll('.ln.wait').length === 2)), `${when} the reader does not find the first screen as a new visitor does`);
 test('site-experiments', { pages: Object.keys(PLAY), on: [COMPUTER, PHONE], limit: 400000, weight: () => 60 }, async (t) => {
   const { play, rule } = PLAY[t.page], kept = () => t.p.evaluate(() => [...Object.keys(localStorage), ...Object.keys(sessionStorage)].concat(/wind/.test(JSON.stringify(history.state)) ? 'the line, in the history' : [], document.cookie || []));
-  const end = async () => { await t.expect(async () => await t.at('#after').isVisible() && await t.at('#over').isVisible(), 'the last screen has no way on'); await t.expect(async () => await agreed(t, rule), async () => (await t.ruled).join('; ')); await t.rest(); await looks(t); t.did(); };
+  const end = async () => { await t.expect(async () => await t.at('#after').isVisible() && await t.at('#over').isVisible(), 'the last screen has no way on'); await t.expect(async () => await agreed(t, rule), async () => (await t.ruled).join('; ')); await t.rest(); await looks(t); await cards(t, 4, 'on the last screen'); t.did(); };
   await t.open(); await anew(t, 'on the first visit');
   await bounces(t); await play(t, false); await bounced(t, t.page, false); await end();
   const had = (await kept()).concat((await t.context.cookies()).map((c) => c.name)); await t.expect(!had.length, `the page keeps something of the visit: ${had.join(', ')}`);

@@ -217,6 +217,14 @@ def _(s): css(s,LORA,'@media (min-width:1200px){#am-mini .amv-list li:nth-child(
 def _(s): css(s,HOME,'@media (min-width:1500px){#am-mini .am-more{display:none!important}}')
 @p('W11: Menu: the experiments are as wide as the articles','site-layout',HOME)
 def _(s): css(s,HOME,'@media (min-width:901px){#am-mini .five ol{grid-template-columns:repeat(auto-fill,var(--cw))!important}}')
+@p('W13: Cards: the five at the end of an experiment have a name that the script does not know','site-experiments',C05)
+def _(s):
+    t=s.read(C05); a='<nav class="five" aria-label="The five experiments">'; assert t.count(a)==1
+    t=re.sub(r'<style\b.*?</style>',lambda m:re.sub(r'\.five\b',':is(.five,.quint)',m[0]),t.replace(a,a.replace('five"','quint"',1)),flags=re.S); s.write(C05,t)
+@p('W14: Cards: at the end of every article they stand still','site-cards',LORA)
+def _(s): s.sub(LORA,".cr .cr-list a[href], #am-mini","#am-mini")
+@p('W15: Cards: they rise for a reader who asked for less motion','site-cards',LORA)
+def _(s): t=s.read(LORA); n=t.count("(prefers-reduced-motion: reduce), (forced-colors: active)"); assert n==1,n; s.write(LORA,t.replace("print, (prefers-reduced-motion: reduce), (forced-colors: active)","print").replace("@media print, (prefers-reduced-motion:reduce), (forced-colors:active) {","@media print {"))
 @p('W2: The menu is other on every page, and on one a word outside of it as well','site-outcomes',APP)
 def _(s):
     for f in glob.glob(s.d+'/**/*.html',recursive=True):
