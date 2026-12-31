@@ -111,8 +111,8 @@ P["cards"]=[{"se":A_+incontents(),"max":A_+incontents(),"duo":A_+incontents(),"i
 
 # ---- job 3: the soft press, and the widget ----
 FG,F_=w.FG,w.F_
-def one_(n,shut=None,rd=(),quick=True,**q):   # one button under every kind of finger
-    sp=dict(q,web=True); R=[w.RE("r",**sp)]; back=list(shut or [])
+def one_(n,shut=None,rd=(),quick=True,still=False,**q):   # one button under every kind of finger
+    sp=dict(q,web=True); R=[w.WAIT(.4)] if still else [w.RE("r",**sp)]; back=list(shut or [])
     READ=[PG("read",n+"-read",texts=list(rd))] if rd else []
     F=lambda up,**k: dict(dict(sp,down=0,up=up),**k)
     a=R+[w.S(n+"-rest",settle=.3)]+READ
@@ -130,7 +130,7 @@ def likely(p=""):
 SHUTP=[w.T("sc",id="share-close",wait=2,settle=1,shot=False)]
 def foot(i="8",p="",rows=("Sources",)):
     a=w.newmenu(w.OPENP(i,p+"f-in",shot=False))+[w.END("ff",45,shot=False,settle=1.5)]
-    a+=one_(p+"share",shut=SHUTP,has="Share this article")
+    a+=one_(p+"share",shut=SHUTP,has="Share this article",still=True)
     for r in rows: a+=one_(p+"ap",rd=("Close",r),has=r,type="button")
     return a+one_(p+"load",has="Load more",type="button",quick=False)+[w.ROOT]
 def tryagain():
@@ -145,7 +145,7 @@ def widget(sizes,pad=False):
 P["press"]=[{"se":A_+likely(),"max":A_+foot(),"mini":pad_(A_+likely()),"duo":A_+foot()},
  {"se":foot("8")+tryagain(),"max":likely()+tryagain(),"mini":pad_(foot())+tryagain(),"duo":still_()},
  {"se":[w.FRESH]+widget([0,1]),"max":[w.FRESH]+widget([0,1,2]),"mini":pad_([w.FRESH]+widget([0,1,2,3])),"duo":[]}]
-def shareonly(i="4",p="s"): return w.newmenu(w.OPENP(i,p+"-in",shot=False))+[w.END("ff",45,shot=False,settle=1.5)]+one_(p+"share",shut=SHUTP,has="Share this article")
+def shareonly(i="4",p="s"): return w.newmenu(w.OPENP(i,p+"-in",shot=False))+[w.END("ff",45,shot=False,settle=1.5)]+one_(p+"share",shut=SHUTP,has="Share this article",still=True)
 P["mix4"]=[{"max":A_+shareonly()+likely(),"mini":pad_(A_+shareonly())+foot("8","n"),"duo":[w.QUIT("q"),w.HOST("motion","reduced")]+A_+shareonly()+likely("m")+[w.HOST("motion","full")]},
  {"max":[w.FRESH]+widget([0,1,2]),"mini":[],"duo":tryagain()}]
 def quiz(p=""): return w.newmenu(w.OPENP("4",p+"z-in",shot=False))+one_(p+"pa",rd=("Passage A","Passage B"),label="Passage A",type="switch")+one_(p+"sure",rd=("Sure","Not sure"),label="Sure",type="switch")
@@ -329,6 +329,11 @@ def wander():   # as somebody who opens the app for the first time
     return a+w.SETT("w-set")+[w.T("w-about-am",has="About Artificial Minds",wait=2,settle=3),w.DOWN("w-about-am-d"),w.DOWN("w-about-am-d2"),w.LIST("w-about-l"),w.ROOT]
 P["free"]=[{"se":wander(),"max":A_+chain(),"mini":pad_(wander())},{"se":chain(),"max":opened(),"mini":pad_(chain())},{"se":opened(),"max":wander(),"mini":pad_(opened())}]
 P["mix3"]=[{"se":A_+keyturn()+solo(),"max":A_+sidelines()+keyturn(),"duo":A_+keyturn()},{"se":[w.HOST("motion","reduced")]+conv(y.filmed("m"))+[w.HOST("motion","full")],"max":foot(),"duo":foot()},{"se":[],"max":likely()+tryagain(),"duo":still_()},{"se":[],"max":[w.FRESH]+widget([0,1,2]),"duo":solo()}]
+P["w1a"]=[{k:padded(k,A_+arts(*(ART[0] if k in("se","mini") else ART[1]))) for k in D4}]+P["whole1"][1:3]
+P["w1b"]=[{k:padded(k,A_+arts(*(ART[2] if k in("se","mini") else ART[3]))) for k in D4},{k:P["whole1"][3][k]+P["whole2"][0][k] for k in D4}]
+P["w2"]=P["whole2"][1:]
+P["mix6"]=[{"se":[],"max":A_+shareonly("10")+likely(),"duo":[w.QUIT("q"),w.HOST("motion","reduced")]+A_+shareonly("10")+likely("m")+[w.HOST("motion","full")]},
+ {"se":A_+foot("8")+tryagain(),"max":[w.FRESH]+widget([0,1,2]),"duo":tryagain()+[w.LAUNCH("d2",settle=3)]+heldnext()}]
 def write(name,out,live=False):
     R=P[name]
     for k in R[0]:   # the first round opens the app
