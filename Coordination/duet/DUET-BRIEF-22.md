@@ -2,13 +2,13 @@ GO for jobs 1 to 3 now. Job 4 waits for a word: the website's new version is not
 
 # Duet, brief 22: four looks that Claude hands over to you
 
-Claude's credits run low, so you take over the slow looks. Finish brief 20 and brief 21 first, or leave them half done and say so: job 1 here is the most urgent of all. Write into Coordination/duet-reports/WALK-22.md on your branch duet/reports, one part for each job, and push after each job. Find what is wrong, and where a cause is easy to see, say it. Repair nothing.
+Claude's credits run low, so you take over the slow looks. Finish brief 20 and brief 21 first, or leave them half done and say so: job 1 here is the most urgent of all. Write into Coordination/duet-reports/WALK-22.md on your branch duet/reports, one part for each job, and push after each job. Find what is wrong, and where a cause is easy to see, say it. Repair nothing: Astra mends what you find.
 
 ## Job 1. The logo and the Home tab: does Home always come to its top?
 
-Branch: fable/logo-top-1231-m57 (app). It holds a mend of two faults. Before it, 2 to 4 of 100 taps on the logo closed the article and left Home where it was. A tap on the Home tab while a card was opening went to the top and came back to the card, about every second time.
+Branch: main. It holds a mend of two faults. Before it, 2 to 4 of 100 taps on the logo closed the article and left Home where it was. A tap on the Home tab while a card was opening went to the top and came back to the card, about every second time.
 
-Build the branch and try by finger on iPhone SE, iPhone 17 Pro Max, the closed and the open Duo, and an iPad on its side or an iPad mini:
+Build it and try by finger on iPhone SE, iPhone 17 Pro Max, the closed and the open Duo, and an iPad on its side or an iPad mini:
 1. Scroll Home far down, open a low card, tap the logo at once, after half a second and after two seconds. Forty times on each device. Home has to stand at its top each time, in one movement.
 2. The same with the Home tab.
 3. Then scroll with a finger, tap the status bar, pull the list past its top, open a card. No jump, and the card opens at its place.
@@ -18,7 +18,7 @@ Build the branch and try by finger on iPhone SE, iPhone 17 Pro Max, the closed a
 
 First line for this job: may this mend go into the app, yes or no.
 
-The commit to build is 035b44c8. What Claude could not see: a mini or an iPad on its side (on a 13-inch iPad upright all of Home fits, so nothing scrolls), a fold, a key, a scroll wheel, VoiceOver's own scroll, larger text in the middle of the movement, and 120 pictures a second. On the iPhone SE two taps on a card did not open it, once right after a start and once after a turn: please try that.
+It is in main since 17:12, so build main at 4a9df21c, which has two more mends of the reader and the new icon. What Claude could not see: a mini or an iPad on its side (on a 13-inch iPad upright all of Home fits, so nothing scrolls), a fold, a key, a scroll wheel, VoiceOver's own scroll, larger text in the middle of the movement, and 120 pictures a second. On the iPhone SE two taps on a card did not open it, once right after a start and once after a turn: please try that.
 
 ## Job 2. VoiceOver in an appendix
 
