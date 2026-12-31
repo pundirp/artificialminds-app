@@ -204,7 +204,7 @@ final class DuetWalkTests: XCTestCase {
         case "walk": return walk(s, name)
         case "until":   // small swipes until the thing is in sight
             // On an iPad the menu is a card in the middle, about 646 points high: a row has to stand inside it.
-            let card = (s["id"] as? String ?? "").hasPrefix("tile-") && area.width > 700
+            let card = ["tile-", "menu-"].contains { (s["id"] as? String ?? "").hasPrefix($0) } && area.width > 700
             let foot = card ? min(0.86, ((Double(area.height) + 646) / 2 - 50) / Double(area.height)) : 0.86
             for i in 0..<Int(num(s, "max", 25)) {
                 if let (e, what) = find(s, wait: 0.2) {
