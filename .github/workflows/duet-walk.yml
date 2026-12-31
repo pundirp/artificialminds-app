@@ -63,7 +63,7 @@ jobs:
           git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "$GITHUB_SHA" > /dev/null 2>&1 || { echo "DUET fetch failed"; exit 1; }
           git checkout -q FETCH_HEAD > /dev/null 2>&1
           echo "DUET the walker is $(git rev-parse --short HEAD)"
-          mkdir -p .duet duet-out
+          mkdir -p .duet duet-out; rm -f .duet/over   # a run that was cancelled leaves its mark
           SITE="$(grep '^site:' .github/duet/run.txt | cut -d' ' -f2)"
           ( git init -q .duet/site && cd .duet/site && git fetch -q --depth 1 https://github.com/pundirp/artificialminds.git "$SITE" && git checkout -q FETCH_HEAD && rm -rf .git ) > /dev/null 2>&1 || { echo "DUET no copy of the site"; exit 1; }
           for f in index.html about/about.html privacy/privacy.html can-artificial-minds-feel/can-artificial-minds-feel.html can-artificial-minds-feel/c0{1-mirror-search,3-two-reports,5-grammar-trap,9-stitched-movie,8-where-light-begins}.html artificial-minds-and-the-law/artificial-minds-and-the-law.html feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html; do
