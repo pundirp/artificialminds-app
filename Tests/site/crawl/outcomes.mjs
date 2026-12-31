@@ -27,7 +27,9 @@ export const closeOld = () => old?.then((o) => o.close());
 
 // Nothing opens over these pages but the menu and Share, which are walked on three others.
 const FEEL = 'can-artificial-minds-feel/', NO_BOX = ['404.html', 'app/app-support.html', 'privacy/privacy.html', 'stats/stats.html', 'site-map/site-map.html', 'stillpoint/stillpoint.html', 'did-ai-write-this/a-likely-story.html', 'feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html',
-  'artificial-minds-and-the-law/artificial-minds-and-the-law.html at 1280', ...['c01-mirror-search', 'c03-two-reports', 'c08-where-light-begins', 'c09-stitched-movie'].map((x) => `${FEEL}${x}.html`)];
+  'artificial-minds-and-the-law/artificial-minds-and-the-law.html at 1280', 'folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html', 'why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html', 'about/about.html',
+  'A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html', 'A-Salon-of-Witnesses/who-killed-aldous-finch.html', FEEL + 'can-artificial-minds-feel.html',
+  ...['c01-mirror-search', 'c03-two-reports', 'c08-where-light-begins', 'c09-stitched-movie'].map((x) => `${FEEL}${x}.html`)];
 const SECONDS = [[/likely/, 480, 230], [/truck/, 290, 150], [/folding/, 200, 75], [/collection|toddler/, 180, 70], [/law/, 120, 155], [/lora|attention/, 140, 65], [/canon/, 80, 70], [/^index/, 25, 100], [/talking/, 65, 35]];       // the long ones as a phone and as a computer, on GitHub's machines, to share them out
 test('site-outcomes', { pages: (s) => s.pages, on: [COMPUTER, PHONE], also: ['site-reach', 'site-cross', 'site-fits'], none: { 'site-fits': NO_BOX }, limit: 1300000, weight: (page, width) => SECONDS.find(([re]) => re.test(page))?.[width === 375 ? 1 : 2] || 30 }, async (t) => {
   // The page as it was, side by side with the page as it is.
