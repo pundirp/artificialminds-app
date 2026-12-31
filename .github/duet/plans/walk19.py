@@ -20,6 +20,8 @@ def still(k):
     return [KNOW]+ten(k)+turned(k)
 P["mark"]=[{k:SKIP+still(k) for k in("se","max","duo","mini")}]
 
+def once(p): return [SP(p+"-t-open"),GR(p+"-t-left",dx=60,turn="left",settle=.5,shot=True),V("marker",p+"-t-m1"),GR(p+"-t-then",to=30,secs=.6,shot=True),ROT("portrait"),V("marker",p+"-t-m2",shot=True)]
+P["mark2"]=[{"se":[KNOW]+SKIP+ten("s2")+once("s2")+[ROT("left")]+ten("s3")[:-2],"max":[KNOW]+SKIP+ten("x2")+once("x2")+[ROT("right")]+ten("x3")[:-2],"duo":[KNOW]+SKIP+OPENDUO+ten("do",True)[:-2]+[V("marker","do-m2",shot=True),ROT("left")]+ten("dl",True)[:-2]+[ROT("portrait"),V("duo","fold",degrees=0,settle=2.5)]+ten("d2"),"mini":[KNOW]+SKIP+[ROT("left")]+ten("ms",True)[:-2]+[ROT("portrait")]+once("m2")}]
 # ---- job 5: a second tap, a finger that rests ----
 LO=lambda i,n="re": V("live",n,path=PAGE[i],has=HEAD[i],settle=1.4)
 TWO=lambda n,l,g,**k: SEQ(n,at(l,0),at(l,g),apart=True,**dict(dict(settle=1.6,shot=True),**k))
@@ -50,7 +52,7 @@ def more5():
 HOLD=lambda n,l=None,**k: V("hold",n,**dict(dict(seconds=1.1,settle=.5,shot=True),**(dict(label=l) if l else {}),**k))
 def hold5():
     a=[GO("law"),MENU("h-o",shot=False),HOLD("h-menu-exp","Experiments",type="button",zone="Site"),HOLD("h-menu-more","Load more",type="button",zone="Site"),S("h-menu-after",settle=1)]
-    a+=[PG("law","cr-h","h-p1"),V("list","h-l1",settle=0),HOLD("h-end-more","Load more",type="button"),HOLD("h-share",has="Share this article",type="button"),S("h-share-after",settle=1)]
+    a+=[PG("law","cr-h","h-p1"),V("list","h-l1",settle=0),HOLD("h-end-more","Load more",type="button"),HOLD("h-share",has="Share this article",nth=1),HOLD("h-share0",has="Share this article"),S("h-share-after",settle=1)]
     a+=[PG("law","appendix","h-p2"),V("list","h-l2",settle=0),HOLD("h-sources",has="Sources",type="button"),S("h-sources-after",settle=1)]
     a+=[PG("law","fig-map","h-p3"),V("list","h-l3",settle=0,shot=True),HOLD("h-map",has="California",settle=.5),HOLD("h-map2",label="Texas",settle=.5),S("h-map-after",settle=1)]
     a+=[PG("story","humanizers","h-p4"),V("list","h-l4",settle=0,shot=True),HOLD("h-humanize",has="Humanize",type="button"),S("h-humanize-after",settle=1.5)]

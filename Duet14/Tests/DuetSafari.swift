@@ -440,7 +440,7 @@ final class DuetSafari: XCTestCase {
                 r = fingers([path(a, b, start: 0, secs: 0.5, hold: 3)]); nap(1.0); shot(name + "-before-the-turn"); XCUIDevice.shared.orientation = ["left": .landscapeLeft, "right": .landscapeRight][to] ?? .portrait; nap(1.4); shot(name + "-turned"); nap(2.2); shot(name + "-let-go")
                 return "from \(n), turned to \(to) with the finger down (\(r)): \(markerNow(page()).1)"
             }
-            if duoOpen || yes(s, "plain") { point(a).press(forDuration: 0.06, thenDragTo: point(b), withVelocity: XCUIGestureVelocity(rawValue: max(80, Double(hypot(b.x - a.x, b.y - a.y)) / secs)), thenHoldForDuration: h) }
+            if duoOpen || yes(s, "plain") || XCUIDevice.shared.orientation.isLandscape { point(a).press(forDuration: 0.06, thenDragTo: point(b), withVelocity: XCUIGestureVelocity(rawValue: max(80, Double(hypot(b.x - a.x, b.y - a.y)) / secs)), thenHoldForDuration: h) }
             else { r = fingers([path(a, b, start: 0, secs: secs, hold: h, via: via)]); if yes(s, "mid") { nap(0.06 + secs + min(h, 0.4)); shot(name + "-held"); nap(max(0, h - 0.4) + 0.3) } else { nap(0.1 + secs + h) } }
             nap(num(s, "after", 0.9))
             let place = min(run + 17, max(17, b.x + off - f.minX)), want = Int(((place - 17) / run * 98).rounded()) + 1, z = markerNow(page())
