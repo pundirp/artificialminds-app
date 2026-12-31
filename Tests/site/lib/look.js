@@ -130,12 +130,16 @@
     before = e;
   }
   if (tight > gaps / 2) whole('JOINED', `${tight} of ${gaps} paragraphs`); if (copy > ps / 2) whole('NO-COPY', `${copy} of ${ps} paragraphs`); if (wide > ps / 3) whole('WIDE', `${wide} of ${ps} paragraphs`);
-  // A finger that rests on a button marks its word, and Safari brings up Copy and Look Up. A sentence of the text that also listens can be marked: it
-  // is no button of its own. Each kind of button is told once, also one that is not in sight yet.
-  const marked = new Map(); for (const e of document.querySelectorAll('button')) {
-    const n = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let k; while ((k = n.nextNode()) && !flat(k.data)); if (!k) continue;
-    const s = style(k.parentElement), name = 'button' + [...e.classList].slice(0, 2).map((c) => '.' + c).join(''); if (s.userSelect === 'none' || s.webkitUserSelect === 'none') continue;
-    if (marked.has(name)) marked.get(name).by++; else marked.set(name, { kind: 'MARKS', where: name, words: flat(k.data).slice(0, 40), by: 1 });
+  // A finger that rests on a button marks its word, and Safari brings up Copy and Look Up. A line that opens a part and a state on the map of the law
+  // are buttons too. A sentence of the text, a name or a title of a book that also listens can be marked, since a reader may want to copy it. Every
+  // piece of text in a button is asked, also in one that is not in sight yet, and each kind of button is told once. Firefox and Chrome say "auto" for
+  // a piece that has no word of its own: then the thing around it decides.
+  const marked = new Map(), marks = (e) => { for (; e; e = e.parentElement) { const s = style(e), v = s.userSelect || s.webkitUserSelect; if (v && v !== 'auto') return v !== 'none'; } return true; };
+  for (const e of document.querySelectorAll('button,summary,#fig-map .fm-l')) {
+    const n = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let k, hit = '';
+    while (!hit && (k = n.nextNode())) { let p = k.parentElement, off = false; if (!flat(k.data) || p.closest('script,style')) continue; for (; p !== e && !off; p = p.parentElement) off = style(p).display === 'none'; if (!off && marks(k.parentElement)) hit = flat(k.data).slice(0, 40); }
+    if (!hit) continue; const name = e.localName + [...e.classList].slice(0, 2).map((c) => '.' + c).join('');
+    if (marked.has(name)) marked.get(name).by++; else marked.set(name, { kind: 'MARKS', where: name, words: hit, by: 1 });
   }
   out.type.push(...marked.values());
   // A picture stands the way it was drawn. The back of a card is turned, and nobody sees it.

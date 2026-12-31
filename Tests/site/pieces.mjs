@@ -34,6 +34,8 @@ const notYet = async (t, sel, when, places) => {
   return async () => { await t.expect(() => t.sees(sel), `${sel} does not come`); await t.rest(); await t.pause(250); const now = await spots(t, places), k = now.findIndex((x, i) => x.some((v, j) => j && Math.abs(v - was[i][j]) > 1.5)); await t.expect(k < 0, `"${(await t.words(sel))}" comes, and ${now[k]?.[0]} moves from ${was[k]?.slice(1).map(Math.round)} to ${now[k]?.slice(1).map(Math.round)}`, { key: `MOVES ${sel}` }); };
 };
 const type = (t, l) => t.p.evaluate((l) => l.map((q) => { const s = getComputedStyle(document.querySelector(q)); return [s.fontFamily, s.fontSize, s.fontWeight, s.fontStyle, s.color].join(' '); }), l);
+// Two taps on one place, 0.48 seconds from the first to the second: the page takes a second one away for 0.4 seconds, and holds a new button back for one.
+const twice = async (t, x, y) => { const at = Date.now(); await t.p.touchscreen.tap(x, y); await t.pause(Math.max(0, 480 - (Date.now() - at))); await t.p.touchscreen.tap(x, y); await t.pause(700); };
 const PLAY = {
   // Seven steps, each answered. One reader writes a line, the other keeps it.
   [C01]: { rule: mirror, first: '#first', async play(t, keys) {
@@ -119,7 +121,7 @@ const PLAY = {
     // First a hand that taps once more, half a second after Show me: the page moves up to bring the way on into sight, it lands
     // there, and must not take the answer away unread. The page stands as Start left it, since a page that was moved before does not move again. Then a new visit.
     if (t.phone && !keys) {
-      await push(t, '#start'); await t.pause(1500); const p = await middle(t, '#acts .show'); await t.tapAt(p.x, p.y); await t.pause(480); await t.p.touchscreen.tap(p.x, p.y); await t.pause(700);
+      await push(t, '#start'); await t.pause(1500); const p = await middle(t, '#acts .show'); await twice(t, p.x, p.y);
       await t.expect(async () => await t.words('#where') === 'Picture 1 of 3' && (await t.words('#ask')).startsWith('Here it is'), 'a second tap on "Show me", half a second later, falls on "Next picture", and the answer is gone before it is read', { key: 'SECOND TAP Show me' });
       await t.arrived(); await t.open(); await t.p.setViewportSize({ width: 375, height: 548 }); await bounces(t);
     }
@@ -150,7 +152,7 @@ const PLAY = {
       // A hand that taps once more: where the way on stood, Show me may come up. The finger falls where the two lie over each other, half a second
       // later, since the page takes a second tap away for 0.4 seconds.
       await t.reach('#next'); const n = await t.at('#next').boundingBox(), over = (a, b, c, d) => { const x = Math.max(a, c), y = Math.min(a + b, c + d); return y - x > 6 ? (x + y) / 2 : a + b / 2; }, x = over(n.x, n.width, show.x, show.width), y = over(n.y, n.height, show.y, show.height);
-      await t.tapAt(x, y); await t.pause(480); await t.p.touchscreen.tap(x, y); await t.pause(500);
+      await twice(t, x, y);
       await t.expect(async () => await t.words('#where') === `Picture ${i + 2} of 3` && !await t.at('#ring').isVisible() && !(await t.words('#ask')).startsWith('Here it is'), `a second tap on "Next picture", half a second later, falls on "Show me" and gives the answer to picture ${i + 2} away`, { key: 'SECOND TAP Next picture' });
     }
     await shows(t, '#part2'); await t.pause(400);

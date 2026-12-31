@@ -18,10 +18,10 @@ export class Walk {
   }
   get p() { return this.t.p; }
   // The last thing pressed, and with it every press since the page was loaded. A way on that takes several presses in any order, as the
-  // four words of The Grammar Trap, is reached by all of them alone. A link that leads away is no part of it: a reader who took it is
-  // on another page, and what shows only after it must stay red.
+  // four words of The Grammar Trap, is reached by all of them alone. A link that leads away is no press of this
+  // page: a reader who took it is on another one, so no way back passes through it, and what shows only after it stays red.
   get last() { return this.latest; }
-  set last(v) { this.latest = v; this.trail = v ? this.away.has(v[0]) ? this.trail : [...this.trail, v[0]] : []; }
+  set last(v) { if (v && this.away.has(v[0])) return; this.latest = v; this.trail = v ? [...this.trail, v[0]] : []; }
   in(f, a) { return this.p.evaluate(f, a); }
   // What a reader has seen so far is kept over a new load of the page.
   async keep() { if (this.p && !this.p.isClosed() && this.walked) for (const x of await this.in(() => window.siteEyes ? siteEyes.met() : [])) this.met.add(x); this.walked = true; }
