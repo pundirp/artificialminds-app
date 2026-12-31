@@ -133,6 +133,9 @@ plant('quit-loses-place', 'ReadingTests/testAQuitKeepsThePlaceAndTheTextSize', "
 plant('place-written-late', 'ReadingTests/testAQuitKeepsThePlaceAndTheTextSize', 'The place that was told is written five seconds later: an app that ends in front has lost it',
       ('App/Shell/AppModel.swift', 'let wait = 0.5 - Date()', 'let wait = (TestSwitch.plant == "place-written-late" ? 5.0 : 0.5) - Date()'),
       says='where the page was thrown to')
+plant('box-comes-back-late', 'ExperimentsTests/testTheMirrorSearchTakesATypedLineAndFilesIt', 'After a turn back the box of The Mirror Search goes under the bar, and is put back when all has been still for a while: the fault until 31 December',
+      ('App/Reader/SiteWebView.swift', "stood !== null && back < 5)", 'stood !== null && back < \\(TestSwitch.plant == "box-comes-back-late" ? 0 : 5))'),
+      says='it stays there', on=('se',))
 plant('page-moves-a-point', 'ReadingTests/testAPageHoldsStillAfterItOpens', "The page moves by a point after it has opened: the owner's comment on build 11", says='with no finger on it', switches=('-uiTestingOld', 'NUDGE'))
 plant('back-is-60-points-off', 'LinksTests/testALinkToAnotherEssayComesBackToTheSamePoint', 'Coming back from a link, the page stands 60 points off',
       ('App/Reader/SiteWebView.swift', '            parent.onEvent(.navigate(route))\n            return .cancel\n', '            if TestSwitch.plant == "back-is-60-points-off" { webView.scrollView.contentOffset.y += 60 }\n            parent.onEvent(.navigate(route))\n            return .cancel\n'),
