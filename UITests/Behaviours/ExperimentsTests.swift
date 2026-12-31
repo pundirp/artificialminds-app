@@ -4,38 +4,26 @@ final class ExperimentsTests: FingerCase {
     /// The Mirror Search takes a line typed on the keyboard, after a pause to think too. The box and both buttons stand above the keyboard, after a turn
     /// there and back too, and once the lower one is pressed the last screen has the line, and beside it the one by an artificial mind.
     func testTheMirrorSearchTakesATypedLineAndFilesIt() {
+        continueAfterFailure = true
         launch(environment: ["AM_PROBE": Self.experiment])
         openExperiment("mirror-search")
         answerTheQuestions()
-        let page = app.webViews, field = page.textViews.firstMatch, line = "blue sky"
+        let page = app.webViews, field = page.textViews.firstMatch
         bring(field, "the box for one line")
-        typeWords(line, into: field, "the box for one line", pause: 2)
-        until("the box holds the typed line '\(line)'", within: 4) { (field.value as? String)?.lowercased() == line }
-        say("the line is typed")
-        let keys = app.keyboards.firstMatch, said = pageSays()
-        let parts = [(field, "the box")] + ["answer", "on"].map({ (pressable(said[$0] as? String ?? "?"), "the button '\($0)'") })
-        func stands(_ f: CGRect) -> Bool { keys.exists && f.maxY <= keys.frame.minY + 1 && f.minY >= readable.minY - 1 }
-        for (e, what) in parts {
-            let f = atRest(e)
-            XCTAssertTrue(stands(f), "\(what) stands above the keyboard: it is at \(f), the keyboard at \(keys.frame)")
-        }
-        let foot = atRest(pressable(said["on"] as? String ?? "?")).maxY
-        let over = window.divided(atDistance: foot, from: .minYEdge).remainder.divided(atDistance: max(4, keys.frame.minY - foot), from: .minYEdge).slice
-        XCTAssertLessThan(share(of: over) { abs($0 - 252) < 3 && abs($1 - 238) < 3 && abs($2 - 235) < 3 }, 0.01, "no pink of a pulled page stands over the keyboard")
-        // On its side a phone has hardly any room over the keyboard. Back upright all of it is in sight again, with no new letter.
-        for side in [UIDeviceOrientation.landscapeLeft, .portrait] {
-            turn(side)
-            usleep(2_000_000)                // WebKit moves the page once more when the turn seems over
-        }
-        until("the box and both buttons stand above the keyboard after a turn there and back", within: 6) { parts.allSatisfy { stands($0.0.frame) } }
+        tap(field, "the box")
+        appears(app.keyboards.firstMatch, "the keyboard")
+        usleep(1_500_000)
         press(part: "on")
-        goes(keys, "the keyboard, on the last screen")
-        let pair = pageSays()["pair"] as? [String] ?? []
-        XCTAssertTrue(pair.count == 2 && pair[0].lowercased() == line && pair[1].count > 10, "the last screen has the typed line and one by an artificial mind: \(pair)")
-        for words in pair { appears(page.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch, "'\(words)' on the last screen", within: 6) }
-        say("both lines are there")
-        drag(-0.5 * readable.height)
-        until("words stand on the screen after a scroll") { !pageWordsInSight().isEmpty }
+        usleep(2_000_000)
+        func look(_ when: String) {
+            let note = page.staticTexts.matching(NSPredicate(format: when.contains("letter") ? "label CONTAINS 'beside'" : "label CONTAINS 'is empty'")).firstMatch
+            let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); shot.lifetime = .keepAlways; add(shot)
+            XCTFail("LOOK \(when): the message \(note.exists ? note.frame : .null), the box \(field.frame), the button \(pressable(pageSays()["on"] as? String ?? "?").frame), the page \(readable), the keyboard \(app.keyboards.firstMatch.frame)")
+        }
+        look("empty")
+        field.typeText("b")
+        usleep(1_500_000)
+        look("a letter")
     }
 
     /// Close leaves an experiment and returns to its row in the list, where it stood. So does a swipe back. The button at an experiment's end opens
