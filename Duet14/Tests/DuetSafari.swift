@@ -294,7 +294,7 @@ final class DuetSafari: XCTestCase {
         case "spot":    // keeps the place of a thing on the page, or of a button of Safari's bar, for "seq"
             let k = s["as"] as? String ?? name
             if let w = s["bar"] as? String { guard let i = chrome().first(where: { $0.id == w && $0.frame.width > 4 }) else { return "NOT FOUND in the bars" }; spots[k] = CGPoint(x: i.frame.midX, y: i.frame.midY); return "\(k) at \(box(i.frame))" }
-            guard let i = find(s) else { return "NOT FOUND \(spec(s))" }; spots[k] = CGPoint(x: i.frame.midX, y: i.frame.midY); return "\(k): \(line(i))"
+            guard let i0 = find(s) else { return "NOT FOUND \(spec(s))" }; var i = i0, note = ""; if yes(s, "bring") { (_, note) = bring(s, i0); nap(0.9); i = find(s) ?? i0 }; spots[k] = CGPoint(x: i.frame.midX, y: i.frame.midY); return "\(k): \(line(i))\(note)"
         case "menu":    // the open menu, or the five cards of a page: every row of cards, the line, Load more, and what lies under a bar
             let z = s["zone"] as? String ?? "Site", all = sheet(z), w = window, c = clearNow()
             if all.isEmpty { return "NO '\(z)' on the page" }

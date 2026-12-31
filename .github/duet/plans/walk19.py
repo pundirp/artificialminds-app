@@ -65,6 +65,31 @@ def fast5():   # the six answers at places kept from a slow round, then one afte
     return a
 P["rest"]=[{k:SKIP+fast5()+more5()+hold5() for k in("se","duo","mini")}]
 
+def fast6():
+    a=[LO(1),T("s","Start",settle=1.4)]+[x for i,q in enumerate(A1) for x in (V("spot","sp%d"%i,**{"as":"q%d"%i,"label":q,"settle":0}),T("x",q,settle=1.7))]
+    for t in (1.6,1.4,1.3,1.2,1.1,1.0,.9,.8): n="f-%d"%round(t*100); a+=[LO(1),T("s","Start",settle=1.5),SEQ(n,*[at("#q%d"%i,i*t) for i in range(6)],apart=True,settle=1.8,shot=t in(1.3,1.0)),WHAT(n)]
+    return a
+HOME=lambda: V("live","home",path="index.html",has="Artificial Minds, home",settle=.8)
+SPOT=lambda l,k,**z: V("spot","spot-"+k,**dict({"as":k,"bring":True,"settle":0},**(dict(label=l) if l else {}),**z))
+def more6(k):   # the finger comes down twice on the same place; at the end of an article on a tablet that place lies between two cards, so a little beside it
+    a=[]; ox={} if k!="mini" else dict(ox=-60)
+    for g in (.3,.4,.5,.6,.7,.8,.9,1.0,1.1,1.2): n="l-menu%d"%round(g*100); a+=[HOME(),GO("law"),MENU(n+"-o",shot=False),SPOT("Load more","more",type="button",zone="Site"),SEQ(n,at("#more",0),at("#more",g),apart=True,settle=2,shot=g in(.3,.7,1.2)),V("url",n+"-u"),WHAT(n)]
+    for g in (.3,.4,.5,.6,.7,.8,.9,1.0,1.1,1.2): n="l-end%d"%round(g*100); a+=[HOME(),PG("law","cr-h",n+"-p"),SPOT("Load more","more",type="button"),SEQ(n,at("#more",0,**({} if k!="mini" else dict(ox=-40))),at("#more",g,**ox),apart=True,settle=2,shot=g in(.3,.7,1.2)),V("url",n+"-u"),WHAT(n)]
+    return a
+def hold6():
+    a=[]
+    for r in (1,2,3):
+        q="h%d-"%r
+        a+=[HOME(),GO("law"),HOLD(q+"bar-share",has="Share this article"),HOLD(q+"bar-search",has="Search the site"),HOME(),GO("law"),MENU(q+"o",shot=False),SPOT("Experiments","e",type="button",zone="Site"),HOLD(q+"menu-exp","Experiments",type="button",zone="Site"),SPOT("Load more","m",type="button",zone="Site"),HOLD(q+"menu-more","Load more",type="button",zone="Site")]
+        a+=[HOME(),PG("law","cr-h",q+"p1"),SPOT("Load more","m",type="button"),HOLD(q+"end-more","Load more",type="button")]
+        a+=[HOME(),PG("law","am-next",q+"p2"),V("list",q+"l",settle=0),SPOT(None,"s",has="Share this article",nth=1),HOLD(q+"end-share",has="Share this article",nth=1)]
+        a+=[HOME(),PG("law","appendix",q+"p3"),SPOT(None,"b",has="Sources",type="button"),HOLD(q+"sources",has="Sources",type="button")]
+        a+=[HOME(),PG("law","fig-map",q+"p4"),HOLD(q+"map",label=("Texas","Montana","Colorado")[r-1]),S(q+"map-after",settle=.6)]
+        a+=[HOME(),PG("story","humanizers",q+"p5"),SPOT(None,"z",has="Humanize Passage A",type="button"),HOLD(q+"humanize",has="Humanize Passage A",type="button")]
+        a+=[HOME(),PG("feel","experiments",q+"p6"),DOWN(q+"d",y1=.7,y2=.3),V("wait","w",seconds=.8),V("holdwords",q+"words",seconds=1.1,settle=.6,shot=True)]
+    return a
+P["rest2"]=[{k:SKIP+fast6()+more6(k)+hold6() for k in("se","duo","mini")}]
+
 # ---- job 3: the five from Start to the end, Back from each screen, no grey button ----
 def full(p):
     BK=lambda n: [T(n+"-back","Back",settle=1.4,shot=True),WHAT(n+"-back")]
