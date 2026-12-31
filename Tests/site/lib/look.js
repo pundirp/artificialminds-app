@@ -136,7 +136,7 @@
   // a piece that has no word of its own: then the thing around it decides.
   // Passed over is what no finger can meet: a button for the keyboard and a screen reader alone, clipped away whole, or at most 2 by 2 points large.
   // A button in a part that is folded has no size, and is asked.
-  const marked = new Map(), away = (e) => { const s = style(e), r = e.getBoundingClientRect(); return s.clipPath === 'inset(50%)' || s.clip === 'rect(0px, 0px, 0px, 0px)' || r.width > 0 && r.height > 0 && r.width <= 2 && r.height <= 2; };
+  const marked = new Map(), away = (e) => { const s = style(e), r = e.getBoundingClientRect(); return s.clipPath === 'inset(50%)' || s.clip === 'rect(0px, 0px, 0px, 0px)' && /^(absolute|fixed)$/.test(s.position) || r.width > 0 && r.height > 0 && r.width <= 2 && r.height <= 2; };
   const marks = (e) => { for (; e; e = e.parentElement) { const s = style(e), v = s.userSelect || s.webkitUserSelect; if (v && v !== 'auto') return v !== 'none'; } return true; };
   for (const e of document.querySelectorAll('button,summary,#fig-map .fm-l')) {
     if (away(e)) continue; out.asked++;
