@@ -270,7 +270,7 @@ B.vis=function(e){var r=e.getBoundingClientRect();return r.width>0&&r.height>0&&
 B.words=function(e){return (e.getAttribute('aria-label')||e.textContent).replace(/\s+/g,' ').trim()};
 B.sig=function(){var o=[];[].forEach.call(document.querySelectorAll('main button,main a.am-soft'),function(e){if(B.vis(e)&&!e.closest('.apx')&&!e.closest('.vh')&&!e.matches('.vh,.peek'))o.push(B.words(e).slice(0,26))});var n=[];[].forEach.call(document.querySelectorAll('#where,#what,main h2'),function(e){if(B.vis(e)&&e.textContent.trim())n.push(e.textContent.replace(/\s+/g,' ').trim().slice(0,40))});return n.join(' / ')+' | '+o.join(', ')};
 B.quick=function(){var h=0,s=0;[].forEach.call(document.querySelectorAll('main button,main a.am-soft'),function(e){if(B.vis(e)&&!e.closest('.apx')){var r=e.getBoundingClientRect();s=(s*31+Math.round(r.width)+B.words(e).length*7)%1e9}});return s+(document.querySelector('#where')||{textContent:''}).textContent};
-['pointerdown','pointerup','click','keydown','keyup'].forEach(function(n){window.addEventListener(n,function(e){if(B.on)B.e.push([Math.round(performance.now()*10)/10,n,e.isTrusted?1:0,e.key||''])},true)});
+['pointerdown','pointerup','click','keydown','keyup'].forEach(function(n){window.addEventListener(n,function(e){if(B.on)B.e.push([Math.round(performance.now()*10)/10,n,e.isTrusted?1:0,(e.altKey?'Option+':'')+(e.key||'')])},true)});
 (function look(t){requestAnimationFrame(look);if(!B.on||!B.b)return;var b=B.b,l=b.querySelector('.am-label'),m=(b.style.getPropertyValue('--am-face-motion').match(/,([\d.]+)\)/)||[0,1])[1],c=getComputedStyle(b,'::before').backgroundColor;
  B.f.push([Math.round(performance.now()*10)/10,b.isConnected&&B.vis(b)?1:0,b.classList.contains('am-over')?1:0,b.classList.contains('am-held')?1:0,+m,c,l?getComputedStyle(l).webkitTextStrokeWidth:'',B.quick(),+getComputedStyle(b).opacity])})(0);
 return 'laid'"""
@@ -418,7 +418,49 @@ def own():   # one button of the page itself, once and doubled, and how often it
                 a=js(ST); q=press2(w,"click" if w in("Share this article",) else how)
                 if not q: continue
                 r=after(w,q,None,1.2); say(f"    {w} {how}: clicks",len([e for e in (r or [[],[]])[1] if e[1]=="click"]),"| before",a,"| after",js(ST))
-JOBS=dict(own=own,probe=probe,small=small,full=full,wide=wide,ground=ground,broken=broken,arrows=arrows,second=second,beside=beside,film=film,live=live,heldpic=heldpic,black=black,quickly=quickly,twice=twice,bykeys=bykeys,filmb=filmb,calm=lambda: say('  reduce motion',js("return matchMedia('(prefers-reduced-motion:reduce)').matches")),other=other)
+def fastest():   # as fast as the page takes it: every button the moment it is there, an answer again and again until it counts
+    window(0,25,1024,740); W={}
+    for i in (1,2,3,4,5,1,2,4):
+        visit(F_+EXP5[i]+".html",1.6); js(BREC); say(f"  EXPERIMENT {i}, as fast as the page takes it"); t0=time.time(); last=t0
+        for w in SEQ5[i]:
+            if w=="#line":
+                time.sleep(.3); q=js("var r=document.getElementById('line').getBoundingClientRect();return [screenX+r.left+60,screenY+outerHeight-innerHeight+r.top+r.height/2]"); H("m %d %d"%tuple(q),"d","w 40","u","w 120",*[f"key {c}" for c in(34,49,3,31,32,45,2)]); last=time.time(); continue
+            if w[0]=="#": lines5(w[1:],4 if w=="#black" else 7); last=time.time(); continue
+            n=0; s0=js("return __b.sig()"); t=time.time()
+            while n<14:
+                p=press2(w,careful=False); 
+                if not p: break
+                n+=1; black=p["black"]; time.sleep(.17); 
+                try: s1=js("return __b.sig()")
+                except JSError: js(BREC); break
+                if s1!=s0: break
+            say(f"    '{w[:24]}': press {n} counted, {time.time()-last-.17:.2f} s after the change before it"+(" BLACK" if black else "")); W.setdefault("black" if black else w[:12],[]).append(n); last=time.time()
+            if not p: say("      STOPPED"); break
+        say(f"    the whole of it in {time.time()-t0:.1f} s"); time.sleep(.5); say("    END:",js("return __b.sig()")[:170]); w="Back to the essay" if i==5 else "Next experiment"; p=press2(w,careful=False); t=time.time(); old=PAGE.get("id")
+        while PAGE.get("id")==old and time.time()-t<6: time.sleep(.05)
+        say(f"    '{w}': the next page after {time.time()-t:.2f} s"); time.sleep(1); say("    then:",js("return location.pathname.split('/').pop()+location.hash")); js(BREC)
+    say("  presses until one counted:",W)
+MS="var m=document.querySelector('.modal.open'),s=document.getElementById('share-panel'),d=document.getElementById('full-table');return {book:!!m,share:!!s&&s.matches(':popover-open'),table:d?d.open:null,chip:[].filter.call(document.querySelectorAll('.chip'),function(e){return e.getAttribute('aria-pressed')=='true'}).map(__b.words).join(),cards:document.querySelectorAll('.cr-list>li').length+'/'+[].filter.call(document.querySelectorAll('.cr li'),__b.vis).length,menu:[].filter.call(document.querySelectorAll('#am-mini li'),__b.vis).length,hum:(document.body.innerText.match(/Humanized with/gi)||[]).length,page:location.pathname.split('/').pop()+location.hash,y:Math.round(scrollY)}"
+def one(name,path,w,k=0,pre=None):
+    for how in ("click","double","triple"):
+        visit(path,2.2); js(BREC)
+        if pre: press2(*pre); time.sleep(1.2)
+        if not js(FIND,w,k): say(f"    {name} {how}: NOT THERE"); continue
+        time.sleep(.9); a=js(MS); p=press2(w,how,k)
+        if not p: continue
+        r=after(w,p,None,1.6); 
+        try: b=js(MS)
+        except JSError: js(BREC); b=js(MS)
+        say(f"    {name} {how}: clicks",len([e for e in (r or [[],[]])[1] if e[1]=="click"]),"| changed:",{q:(a[q],b[q]) for q in b if a[q]!=b[q]})
+def own2():   # the same buttons on the four other pages, each from a fresh page, once, twice and three times quickly
+    window(0,25,1024,740)
+    for k in ("story","talk","finch","canon"):
+        path=OTHER[k][0]; say("  PAGE",k); one("Load more at the end",path,"Load more"); one("Share at the end",path,"Share this article",1); one("Share in the bar",path,"Share this article"); one("Load more in the menu",path,"Load more",0,("Menu",)); one("Experiments in the menu",path,"Experiments",0,("Menu",))
+    say("  PAGE canon, its own"); path=OTHER["canon"][0]; one("chip Fiction",path,"Fiction",1); one("chip Nonfiction",path,"Nonfiction",1); one("link Fiction at the top",path,"Fiction"); one("link Nonfiction at the top",path,"Nonfiction"); one("the table",path,"See the full ranking")
+    say("  PAGE story, its own"); one("Humanize",OTHER["story"][0],"Humanize")
+def keys2():
+    globals()["SEEN"].clear(); bykeys()
+JOBS=dict(fastest=fastest,own2=own2,keys2=keys2,own=own,probe=probe,small=small,full=full,wide=wide,ground=ground,broken=broken,arrows=arrows,second=second,beside=beside,film=film,live=live,heldpic=heldpic,black=black,quickly=quickly,twice=twice,bykeys=bykeys,filmb=filmb,calm=lambda: say('  reduce motion',js("return matchMedia('(prefers-reduced-motion:reduce)').matches")),other=other)
 if __name__=="__main__":
     start()
     for j in sys.argv[1:]:

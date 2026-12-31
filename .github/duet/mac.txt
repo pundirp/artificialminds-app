@@ -1,3 +1,4 @@
-Brief 19 on a Mac: a button of each page itself, and pictures of the marker held
-set: xcode-27 mac19.py probe own heldpic
-try 7
+Brief 19 on a Mac: keys without Option held, as fast as the page takes it, the other pages from fresh
+set: xcode-27 mac19.py probe keys2 fastest
+set: xcode-27 mac19.py probe own2
+try 8

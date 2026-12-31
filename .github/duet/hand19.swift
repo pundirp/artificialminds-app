@@ -24,7 +24,7 @@ while let l = readLine() {
     case "w": usleep(UInt32(n[0] * 1000))
     case "key", "kd", "ku":
         var f: CGEventFlags = []; if a.contains("cmd") { f.insert(.maskCommand) }; if a.contains("shift") { f.insert(.maskShift) }; if a.contains("alt") { f.insert(.maskAlternate) }; if a.contains("ctrl") { f.insert(.maskControl) }
-        for on in (a[0] == "key" ? [true, false] : [a[0] == "kd"]) { let e = CGEvent(keyboardEventSource: src, virtualKey: CGKeyCode(n[0]), keyDown: on); if !f.isEmpty { e?.flags = f }; e?.post(tap: .cghidEventTap); usleep(12000) }
+        for on in (a[0] == "key" ? [true, false] : [a[0] == "kd"]) { let e = CGEvent(keyboardEventSource: src, virtualKey: CGKeyCode(n[0]), keyDown: on); e?.flags = f; e?.post(tap: .cghidEventTap); usleep(12000) }
     case "wheel": for _ in 0..<Int(n[2]) { CGEvent(scrollWheelEvent2Source: src, units: .pixel, wheelCount: 2, wheel1: Int32(n[1]), wheel2: Int32(n[0]), wheel3: 0)?.post(tap: .cghidEventTap); usleep(12000) }
     case "run": let q = Process(); q.executableURL = URL(fileURLWithPath: "/bin/sh"); q.arguments = ["-c", l.dropFirst(4).description]; q.standardOutput = FileHandle.nullDevice; q.standardError = FileHandle.nullDevice; try? q.run()
     case "at": let q = CGEvent(source: nil)!.location; print("at \(q.x) \(q.y)"); continue
