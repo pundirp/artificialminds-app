@@ -1,13 +1,13 @@
-# Duet's walks for briefs 16 and 17 (Coordination/duet/): the live site's pages in the simulator's Safari on the owner's Mac.
-# Runs only on a push to duet/walk17 that changes .github/duet/run.txt, or by hand; never on pull_request. No secret, no certificate, nothing
+# Duet's walks for brief 19 (Coordination/duet/): the live site's pages in the simulator's Safari on the owner's Mac.
+# Runs only on a push to duet/walk19 that changes .github/duet/run.txt, or by hand; never on pull_request. No secret, no certificate, nothing
 # goes to Apple. Pattern of duet-walk13: a quiet fetch, every printed line through a filter, everything inside the job's workspace, simulators
 # named am-ci-<run id>-<key>, only those deleted. The pages are the live site's own, or its public copy at the commit in run.txt, served on
 # 127.0.0.1 alone. The site's visit counter is told to skip these browsers. Pictures and lists go out sealed, and are looked at before any is shown.
-name: duet-walk17
+name: duet-walk19
 
 on:
   push:
-    branches: ['duet/walk17']
+    branches: ['duet/walk19']
     paths: ['.github/duet/run.txt']
   workflow_dispatch:
 
@@ -27,7 +27,7 @@ jobs:
       - id: p
         run: |
           git init -q src && cd src && git fetch -q --depth 1 "https://github.com/${{ github.repository }}.git" "$GITHUB_SHA" && git checkout -q FETCH_HEAD -- .github/duet
-          if grep -q '^where: hosted' .github/duet/run.txt; then { echo "where=hosted17-$GITHUB_RUN_ID"; echo 'on="xcode-27"'; echo 'minutes=95'; }; else { echo 'where=mac'; echo 'on=["self-hosted","pundir-mac"]'; echo 'minutes=30'; }; fi | tee -a "$GITHUB_OUTPUT"
+          if grep -q '^where: hosted' .github/duet/run.txt; then { echo "where=hosted19-$GITHUB_RUN_ID"; echo 'on="xcode-27"'; echo 'minutes=95'; }; else { echo 'where=mac'; echo 'on=["self-hosted","pundir-mac"]'; echo 'minutes=30'; }; fi | tee -a "$GITHUB_OUTPUT"
 
   walk:
     name: Walk

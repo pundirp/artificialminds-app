@@ -1,9 +1,9 @@
-# Duet, briefs 16 and 17: real Safari on GitHub's Mac, on the live site. Runs only on a push to duet/walk17 that changes .github/duet/mac.txt.
+# Duet, brief 19: real Safari on GitHub's Mac, on the live site. Runs only on a push to duet/walk19 that changes .github/duet/mac.txt.
 # What was seen goes out sealed and is looked at before any of it is shown.
-name: duet-mac17
+name: duet-mac19
 on:
   push:
-    branches: ['duet/walk17']
+    branches: ['duet/walk19']
     paths: ['.github/duet/mac.txt']
 permissions:
   contents: read
