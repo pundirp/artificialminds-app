@@ -27,6 +27,15 @@ On iPhone SE, a large iPhone, the closed and the open Duo, iPad mini upright and
 6. Reduce Motion on. And once changed while the page is open.
 7. A film of one pin and of Ellen's line on iPhone SE, at full speed: is it smooth?
 
+## Later, with the next TestFlight build (I tell you its number)
+
+Not part of the answer above. In the app, open a Still Point picture and share it. Under its name the header now says "Still Point Gallery, artificial-minds.org". The simulator has no Messages, Mail or Notes, so only a device can show this:
+
+1. Send one picture to yourself by Messages and by Mail, and save one in Notes. Once on an iPhone, once on an iPad.
+2. Each link opens that very picture.
+3. The card in Messages and in Notes names artificial-minds.org. It shows no address that begins with "file", and never "Still Point Gallery, artificial-minds.org" as an address.
+4. In your report cover or leave out every name, number and address of a person.
+
 ## What was tested already, so spend little on it
 
 Nine cards in the engines of Chrome, Safari and Firefox at three sizes, print, a very low window, an address in the middle. No real Safari, no simulator, no finger.
