@@ -1,3 +1,5 @@
-Brief 19 on a Mac: Humanize once, twice and three times quickly
-set: xcode-27 mac19.py probe hum
-try 9
+Brief 21 in real Safari
+set: xcode-27 mac21.py pace stops back resized
+set: xcode-27 mac21.py zoomed motion pics
+set: xcode-27 mac21.py calm quietread
+try 1
