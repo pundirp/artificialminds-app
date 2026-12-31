@@ -84,7 +84,7 @@ I built the app from that commit and walked it in the Simulator with iOS 27.3: i
 | A hardware keyboard | iPad Pro 13-inch: space, arrows, Page Down, Return and Escape on Home, in an article, over the Menu, a picture, Search, Settings and an experiment | One Escape closes the uppermost thing alone. The arrows turn the pictures, space moves the page. Tab moves nothing in the simulator, as in walk 8, so it has to be tried on a real iPad |
 | VoiceOver | All 425 stops of "A Likely Story" on iPhone SE, the first hundred of "Your Order Is on the Truck" and the Menu on iPhone 17 Pro Max, iPhone SE and iPad mini | Every stop has a name, and the order is the order of the page |
 | Bold text, with less transparency | iPhone 17 Pro and iPad mini: every tab, a card, the Menu, Search, Settings, Share, an article, Contents, a picture, four experiments | No word is cut |
-| Spotlight | Four articles and two experiments on iPhone SE, one minute after the first opening | All six are listed under "Artificial Minds", and a tap opens the right page. For the exact words "Same Camera, New Lens" the system shows websites about lenses alone on iPhone SE and iPad mini, and the article too on iPhone 17 Pro Max. "Same Camera" finds it everywhere. That order is the system's |
+| Spotlight | Four articles and two experiments, seven searches each on iPhone SE, iPhone 17 Pro and iPad mini | 20 of 21 list the page under "Artificial Minds", and a tap opens the right one. The first search for "Same Camera, New Lens" within a minute of installing shows websites alone. Later the article stands there too, so the system needs a moment |
 
 ### Job 5: what Apple will do
 
