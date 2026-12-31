@@ -410,6 +410,7 @@ struct SiteWebView: UIViewRepresentable {
     body { padding-bottom: var(--am-bottom, 0px) !important; }
     body.running { padding-bottom: 0 !important; }
     body.running .ways { padding-bottom: var(--am-bottom, 0px); }
+    body.typing #run:has(#line:focus) { row-gap: 0; }
     """
 
     // Changes only the size of the type, and keeps the live page, its answers and the input focus.
