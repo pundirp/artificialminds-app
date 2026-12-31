@@ -646,3 +646,81 @@ struct ArticleCard: View {
         .accessibilityHidden(true)
     }
 }
+
+/// The five experiments as the website's small cards (its `.five`): the drawing on the pale pink ground, the number on a line of its own, and the
+/// name. In Contents and in the Menu, and always open. Three stand in a row and two under them, two in a row in the iPad's column, and
+/// fewer where the longest word of a name would break. At the accessibility sizes they are rows, as the chapters are.
+struct ExperimentCards: View {
+    static let gap: CGFloat = 8
+    private static let padding: CGFloat = 6, inner: CGFloat = 2
+
+    @Environment(\.dynamicTypeSize) private var size
+    var rows: [SiteOutline.Row]
+    /// The index's pieces, whose cards have the drawings.
+    var pieces: [Piece]
+    /// As many as stand in a row at the usual text.
+    var most: Int
+    /// What a card's identifier begins with.
+    var prefix: String
+    var open: (URL) -> Void
+    @State private var width: CGFloat?
+
+    var body: some View {
+        if size.isAccessibilitySize {
+            ForEach(rows) { r in
+                button(r) { SheetRow(mark: .numeral(r.number), words: r.title, rule: r.id != rows.first?.id) }
+            }
+        } else {
+            let n = columns
+            VStack(spacing: Self.gap) {
+                ForEach(Array(stride(from: 0, to: rows.count, by: n)), id: \.self) { start in
+                    HStack(alignment: .top, spacing: Self.gap) {
+                        ForEach(start..<(start + n), id: \.self) { slot in
+                            if slot < rows.count { button(rows[slot]) { card(rows[slot]) } }
+                            else { Color.clear.frame(maxWidth: .infinity, maxHeight: 0) }
+                        }
+                    }.fixedSize(horizontal: false, vertical: true)       // every card is as tall as the tallest of its row
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+        }
+    }
+
+    private var columns: Int {
+        guard let width else { return most }
+        let font = SheetType.card.uiFont(size)
+        let long = rows.flatMap { $0.title.split(separator: " ") }.map { (String($0) as NSString).size(withAttributes: [.font: font]).width }.max() ?? 0
+        let need = long * (UIAccessibility.isBoldTextEnabled ? 1.12 : 1.02) + 2 * (Self.padding + Self.inner)
+        return max(1, min(most, Int((width + Self.gap) / (need + Self.gap))))
+    }
+
+    private func button(_ r: SiteOutline.Row, @ViewBuilder _ label: () -> some View) -> some View {
+        Button { open(r.url) } label: {
+            label().accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(r.title)).accessibilityValue(Text(r.number))
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(prefix + r.id)
+    }
+
+    private func card(_ r: SiteOutline.Row) -> some View {
+        let piece = pieces.first { $0.id == r.id }
+        return VStack(alignment: .leading, spacing: 0) {
+            SiteCard.tile.aspectRatio(4 / 3, contentMode: .fit)
+                .overlay {
+                    GeometryReader { g in
+                        StoredImage(url: piece.flatMap { SiteCard.drawing(for: $0) }, tint: .clear, contentMode: .fit, alt: "", fallback: piece?.card?.url)
+                            .padding(.horizontal, g.size.width * 0.16).padding(.vertical, g.size.height * 0.16)
+                    }
+                }
+                .clipShape(RoundedRectangle(cornerRadius: SiteCard.tileCorner))
+                .accessibilityHidden(true)
+            Text(verbatim: r.number).sheetType(.title).padding(.top, 4).padding(.horizontal, Self.inner)
+            Text(verbatim: r.title).sheetType(.card).padding(.horizontal, Self.inner)
+        }
+        .padding(Self.padding)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .siteCard()
+    }
+}

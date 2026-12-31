@@ -122,7 +122,9 @@ export async function layout(check, windows, { root, out, only }) {
         for (const words of await o.page.evaluate((lines) => { const flat = (s) => s.replace(/\s+/g, ' '), has = flat(document.body.innerText); return lines.filter((l) => !has.includes(flat(l))); }, lines)) r.faults.push({ kind: 'SEARCH', where: 'the first screen', words, by: 0 });
       }
       const row = await o.page.evaluate(ROW, window.bottom);
-      if (row > 1) r.faults.push({ kind: 'ROW', where: '.ways', words: 'the last row of buttons', by: Math.round(row) });
+      const way = SCREENS[page.id] || [], runs = screen && screen !== way[way.length - 1].name;      // every screen on the way but the last
+      if (runs && row === null) r.faults.push({ kind: 'ROWLESS', where: '.ways', words: 'no last row of buttons', by: 0 });
+      else if (row > 1) r.faults.push({ kind: 'ROW', where: '.ways', words: 'the last row of buttons', by: Math.round(row) });
     }
     for (const [where, by] of await o.page.evaluate(EDGES)) if (by > 1.5) r.faults.push({ kind: 'EDGE', where, words: 'its left edge', by: Math.round(by) });
     for (const f of r.faults) {
@@ -257,6 +259,9 @@ export async function layout(check, windows, { root, out, only }) {
     if (gone.length) lines.push(`FAULT ${k.page}: the known fault [${k.kind} ${k.where} "${k.words}"] is not there at ${k.width} pt ${gone.map(percent).join(', ')}. It is cured or it has grown: if it is cured, take it out of known-faults.json.`);
     else lines.unshift(`KNOWN ${k.page}: ${k.says} [${k.kind} ${k.where} "${k.words}"] at ${k.width} pt ${sizes.map((f) => `${percent(f)} by ${k.by[f]}`).join(', ')}. Since ${k.date}, ${k.seen}`);
   }
+  // An experiment that this check cannot play would be measured at its first screen alone, and nobody would hear of it.
+  for (const p of pages) if (p.kind === 'experiment' && !(SCREENS[p.id] || []).length) lines.push(`FAULT ${p.id}: this check does not know the way through this experiment. Give it a row in Tests/pages/lib/experiments.mjs.`);
+  if (!only) for (const id of Object.keys(SCREENS)) if (!pages.some((p) => p.id === id && p.kind === 'experiment')) lines.push(`FAULT Tests/pages/lib/experiments.mjs knows the way through ${id}, which is no experiment of the bundle`);
   if (measured < planned) lines.push(`FAULT ${planned - measured} of ${planned} measurements were not made; the reasons stand above.`);
   fs.writeFileSync(path.join(out, check + '.json'), JSON.stringify({ check, planned, measured, texts, seconds, faults }, null, 1));
   return {
@@ -279,6 +284,7 @@ const SAYS = {
   ROW: (g) => `the last row of a running experiment stands ${g.by} points too low for the home indicator`,
   BAR: (g) => `the page begins ${g.by} points too high, behind the app's bar`,
   SEARCH: (g) => `Search finds a line that its reader does not see: "${g.words}"`,
+  ROWLESS: () => 'an experiment that is being played does not say that it runs, so the app cannot keep its last buttons above the home indicator',
   EDGE: (g) => `a part stands ${g.by} points beside the edge it belongs on`,
   EMPTY: () => 'nothing is drawn',
   MISSING: () => 'a file the page asks for is not in the bundle',

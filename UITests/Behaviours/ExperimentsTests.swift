@@ -140,19 +140,21 @@ final class ExperimentsTests: FingerCase {
                 XCTAssertTrue(now.black.waits && now.red.waits, "a finger that moves over the list at \(share) of the width answers nothing")
             }
         }
+        let start = lines().down
         carry("black", to: 5)
-        let black = lines().black.knob
+        let after = lines(), black = after.black.knob, up = after.down - start, top = high - (after.down - first.down), foot = low - (after.down - first.down)
         move(from: black, to: CGPoint(x: min(web.maxX - 30, black.x + 220), y: black.y + 6), speed: 900)
         XCTAssertTrue(app.readerLogo.exists && lines().black.at == 5, "a finger that takes the black line to the right does not leave the experiment")
         // Thrown up over the list's head, and let go in the movement.
         let red = lines().red.knob
-        move(from: red, to: CGPoint(x: red.x, y: high - 40), speed: 3000, hold: 0)
+        move(from: red, to: CGPoint(x: red.x, y: top - 40), speed: 3000, hold: 0)
         let thrown = lines().red
         say("thrown, the red line is at \(thrown.at), its knob at \(thrown.knob)")
-        XCTAssertTrue((0...9).contains(thrown.at) && thrown.knob.y >= high - 4 && thrown.knob.y < low, "a line that is thrown stays on the list")
+        XCTAssertTrue((0...9).contains(thrown.at) && thrown.knob.y >= top - 4 && thrown.knob.y < foot, "a line that is thrown stays on the list")
         carry("red", to: 5)
         let last = lines()
         XCTAssertEqual(last.black.at, 5, "the black line stays")
+        XCTAssertEqual(last.down - start, up, accuracy: 1, "the page has moved up once at most, after the first line")
         XCTAssertGreaterThan(abs(last.red.knob.x - last.black.knob.x), 44, "both knobs can be taken")
         press(part: "on")
         until("the last screen has its answer") { !(pageSays()["heading"] as? String ?? "").isEmpty }

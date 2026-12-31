@@ -19,7 +19,7 @@ final class ContentsTests: FingerCase {
     }
 
     /// Contents has the article's card, then its chapters and the appendix in order with their numbers. A chapter's row marks it, the card goes
-    /// to the top, a part of the appendix stands open where it lands, an experiment's row opens the experiment, and the twelve networks
+    /// to the top, a part of the appendix stands open where it lands, an experiment's card opens the experiment, and the twelve networks
     /// stand on the edge of their chapter, each marked when it was tapped. The dot wraps no words anew. An article whose page lists numbered sections has them too, one
     /// step in under their chapters, and one of them lands under the bar and is marked as a chapter is.
     func testContentsHoldsTheArticlesCardAndItsParts() {
@@ -84,10 +84,8 @@ final class ContentsTests: FingerCase {
 
         launch(page: Essay.searchMe.path + "#ch2")
         list = openContents()
-        let mirror = list.buttons["contents-mirror-search"].firstMatch
-        bring(mirror, "The Mirror Search in Contents", in: list.frame.intersection(window))
-        tap(mirror, "The Mirror Search in Contents")
-        appears(app.webViews.staticTexts["The Mirror Search"].firstMatch, "The Mirror Search, by its row in Contents")
+        let edges = atRest(list.buttons["contents-card"].firstMatch)
+        experimentCards("contents-", inARow: isPad ? 2 : 3, in: list.frame.intersection(window), margins: edges.minX...edges.maxX) { _ = openContents() }
     }
 
     /// A link that leads to a chapter has it marked in Contents, as a tap on its row has.
@@ -262,7 +260,7 @@ final class ContentsTests: FingerCase {
         let article = rowsAfterAFinger(over: app.webViews.links.matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch, words, trace: "reader-trace-tail")
         XCTAssertTrue(article.hasSuffix("changed: none"), "a row of the article looks other than before the finger scrolled over it: \(article)")
         leaveTheReader()
-        // The last screen of The Grammar Trap is long, and its button to take it again gets a line under a mouse.
+        // The last screen of The Grammar Trap is long, and the line under its button to take it again gets darker under a mouse.
         launch(.fresh, environment: ["AM_PROBE": "(function () { return document.body.classList.contains('done') ? \(Self.rowsScript.trimmingCharacters(in: .whitespacesAndNewlines)) : \(Self.experiment.trimmingCharacters(in: .whitespacesAndNewlines)); })()"])
         openExperiment("grammar-trap")
         let name = pageSays()["again"] as? String ?? "?"
@@ -275,7 +273,8 @@ final class ContentsTests: FingerCase {
     /// The app runs this in its page. From then on the page looks at its rows thirty times a second: which row WebKit counts
     /// as pointed at, and which row has another color or line than when the page came. WebKit points at a row while a finger
     /// is on it, and when the finger lifts the mark goes, stays or jumps to the row that has come to that place. So both are
-    /// kept from the first touch on.
+    /// kept from the first touch on. A row that a finger holds down (`am-held`) shows that it is held,
+    /// which is no mark. One that is still held when the page gives its answer counts as changed: the last answer comes long after the finger has gone.
     private static let rowsScript = """
     (function () {
     if (!window.amRows) {
@@ -283,19 +282,20 @@ final class ContentsTests: FingerCase {
       if (!rows.length) return '';
       var look = function (a) {
         return [a].concat(Array.from(a.querySelectorAll('*'))).map(function (e) {
-          var s = getComputedStyle(e); return s.color + s.textDecorationLine + s.borderBottomColor;
+          var s = getComputedStyle(e); return s.color + s.textDecorationLine + s.textDecorationColor + s.borderBottomColor;
         }).join();
       };
       var first = rows.map(look), name = function (a) { return a.textContent.replace(/\\s+/g, ' ').trim().slice(0, 40); };
-      window.amRows = { touched: [], changed: [] };
+      window.amRows = { touched: [], changed: [], rows: rows, name: name };
       setInterval(function () {
         rows.forEach(function (a, i) {
           if (a.matches(':hover') && amRows.touched.indexOf(name(a)) < 0) amRows.touched.push(name(a));
-          if (look(a) !== first[i] && amRows.changed.indexOf(name(a)) < 0) amRows.changed.push(name(a));
+          if (!a.matches('.am-held') && look(a) !== first[i] && amRows.changed.indexOf(name(a)) < 0) amRows.changed.push(name(a));
         });
       }, 30);
     }
-    return 'ROWS touched: ' + (amRows.touched.join('; ') || 'none') + ', changed: ' + (amRows.changed.join('; ') || 'none');
+    var held = amRows.rows.filter(function (a) { return a.matches('.am-held'); }).map(amRows.name).filter(function (n) { return amRows.changed.indexOf(n) < 0; });
+    return 'ROWS touched: ' + (amRows.touched.join('; ') || 'none') + ', changed: ' + (amRows.changed.concat(held).join('; ') || 'none');
     })()
     """
 

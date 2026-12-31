@@ -18,9 +18,9 @@ PARTS = "App/Support/SheetParts.swift"
 SHEETS = {
     "Menu": ([("App/Shell/ReadingMenu.swift", "ReadingMenu"), ("App/Search/SearchView.swift", "SearchContent"),
               ("App/Shell/MenuCards.swift", "MenuCards"), ("App/Shell/MenuCards.swift", "LoadMore")],
-             ["SheetHeader", "SearchField", "SheetHeading", "SheetRow", "ArticleCard"]),
+             ["SheetHeader", "SearchField", "SheetHeading", "SheetRow", "ArticleCard", "ExperimentCards"]),
     "Contents": ([("App/Reader/ContentsSheet.swift", "ContentsSheet")],
-                 ["SheetHeader", "SheetTitle", "SheetHeading", "SheetRow", "ArticleCard"]),
+                 ["SheetHeader", "SheetTitle", "SheetHeading", "SheetRow", "ArticleCard", "ExperimentCards"]),
     "Search": ([("App/Search/SearchView.swift", "SearchContent"), ("App/Search/SearchRows.swift", "SearchItemRow"),
                 ("App/Search/SearchRows.swift", "SiteMapList")],
                ["SheetHeader", "SearchField", "SheetLabel", "SheetHeading", "SheetRow", "ArticleCard", "SecondaryText"]),

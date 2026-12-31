@@ -1275,3 +1275,16 @@ A full refresh in the order above. The five experiment pages are new from the gr
 - `layout-widths` plays each experiment to its last screen (`Tests/pages/lib/experiments.mjs`) and measures each screen at every size.
 - The pink past a page's ends shows under a finger's pull alone. The Mirror Search moves its field clear of the keyboard and stood 8 points past its end, with a pink band over the keys.
 - Where the Light Begins puts the names of its drawings together in a script. The bundling tool and `PageAssets` took the pieces for addresses. They pass over them.
+
+The same pages once more, later that day (site commit 308dd66), with one line of Who Killed Aldous Finch? The import went as before, and the app's layer needed no change:
+- The pages keep room at their foot for Safari's bar, `100lvh - 100svh`. That is nothing in the app, and `experimentLayout` sets the foot anyway. So the room is not double.
+- They take away a second tap on one place within 0.4 seconds, by the time of the touch. A screen test waits 1.2 seconds after each press.
+- In Human or Machine? the card turns no more: the author comes up under the words. Where the Light Begins moves its page up once in a low window after the first line has moved.
+- The warning of The Stitched Movie stands over Start. At the largest text on an iPhone SE Start is under the first screen: the owner's decision, a named row in `known-faults.json`.
+
+## The experiments as cards, 30 December 2026
+
+`ExperimentCards` in `SheetParts.swift` draws the website's small cards in Contents and at the end of the Menu, always open. Their order and numbers come from `SiteOutline`.
+- Three stand in a row and two under them, on an iPhone and in the Menu of an iPad. In the iPad's column of contents two stand in a row. Fewer where the longest word of a name
+  would break, and at the accessibility sizes they are rows as before.
+- The cards stand 8 points apart and the words 2 points inside the drawing's edge. On an iPhone SE The Grammar Trap takes three lines.
