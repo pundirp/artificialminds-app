@@ -1,7 +1,7 @@
-Brief 17: larger text in Safari
+Brief 17: the live menu by finger, small phone and Duo
 app: artificial-minds.org, live
-devices: max se ipad mini
+devices: se duo
 site: e2a408ebdadc69e6f416835865ac117331d887a3
-wait: 900
+wait: 90
 where: hosted
-try: 023837
+try: 025201

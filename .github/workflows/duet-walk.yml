@@ -27,7 +27,7 @@ jobs:
       - id: p
         run: |
           git init -q src && cd src && git fetch -q --depth 1 "https://github.com/${{ github.repository }}.git" "$GITHUB_SHA" && git checkout -q FETCH_HEAD -- .github/duet
-          if grep -q '^where: hosted' .github/duet/run.txt; then { echo "where=hosted17-$GITHUB_RUN_ID"; echo 'on="xcode-27"'; echo 'minutes=75'; }; else { echo 'where=mac'; echo 'on=["self-hosted","pundir-mac"]'; echo 'minutes=30'; }; fi | tee -a "$GITHUB_OUTPUT"
+          if grep -q '^where: hosted' .github/duet/run.txt; then { echo "where=hosted17-$GITHUB_RUN_ID"; echo 'on="xcode-27"'; echo 'minutes=95'; }; else { echo 'where=mac'; echo 'on=["self-hosted","pundir-mac"]'; echo 'minutes=30'; }; fi | tee -a "$GITHUB_OUTPUT"
 
   walk:
     name: Walk
@@ -120,12 +120,12 @@ jobs:
             echo "$key $id" >> .duet/sims.txt
             mkdir -p ".duet/$key/in" ".duet/$key/out"
             echo "DUET simulator am-ci-$GITHUB_RUN_ID-$key: $NAMED"
-            nohup xcrun simctl boot "$id" > /dev/null 2>&1 < /dev/null &
+            [[ "$WHERE" == hosted* ]] || nohup xcrun simctl boot "$id" > /dev/null 2>&1 < /dev/null &   # a rented Mac builds first
           done
           if pgrep -x Simulator > /dev/null 2>&1; then echo "DUET the Simulator app is running"; else echo "DUET the Simulator app is not running: no hardware keyboard"; fi
 
       - name: Build for testing
-        timeout-minutes: 12
+        timeout-minutes: 30
         run: |
           exec 2> /dev/null
           read -r _ FIRST < .duet/sims.txt
