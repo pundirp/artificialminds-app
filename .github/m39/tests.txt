@@ -1,0 +1,1 @@
+ContentsTests/testContentsHoldsTheArticlesCardAndItsParts
