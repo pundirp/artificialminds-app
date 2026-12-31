@@ -83,6 +83,11 @@ def frame17():   # Where the Light Begins at Safari's larger pages, the Sources 
 P["oneb"]=P["one"]+[{"all":contents17()}]
 P["j3"]=[{"all":SKIP+contents17(),"ipad":SKIP+contents17()+frame17()+ZOOM150()},{"all":ends17()}]
 
+# Safari's Page Zoom, by its own buttons
+def zoomto(n,k,ys): return [V("bar",n+"-menu",any=["MoreMenuButton","PageFormatMenuButton"],settle=1.6,shot=True),V("bar",n+"-zoom",any=["Page Zoom"],settle=1.6,shot=True),V("chrome",n+"-bars",settle=0)]+[V("tapxy",n+"-in%d"%i,x=ys[0],y=ys[1],settle=.8) for i in range(k)]+[S(n+"-after")]
+P["zm"]=[{"max":SKIP+zoomto("z",3,(.71,.929))+[V("tapxy","z-close",x=.5,y=.12,settle=1.2,shot=True)]+look("home")+look("law")+contents17(),
+ "all":SKIP+[V("chrome","z-c0",settle=0)]+zoomto("z",0,(0,0))}]
+
 # ---- brief 16: the five experiments, live. The steps of brief 15 on the live site, each second finger an event of its own ----
 def LIVED(steps): return [dict(x,do="live") if x.get("do")=="open" and x.get("path")!="duet-diag.html" else x for x in steps]
 WIDE=lambda n,*t: V("read",n,texts=list(t),settle=0)
@@ -131,5 +136,5 @@ P["mv3"]=[{"all":SKIP+LIVED(breakcount())},{"all":[MO("reduced")]+LIVED(filmed("
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)
-    for i,d in enumerate(R+[{"end":[]}],1): json.dump(d,open(f"{out}/{i}.json","w"),indent=0,ensure_ascii=False)
+    for i,d in enumerate(R+([] if os.environ.get("NOEND") else [{"end":[]}]),1): json.dump(d,open(f"{out}/{i}.json","w"),indent=0,ensure_ascii=False)
     print([{k:len(v) for k,v in r.items()} for r in R])

@@ -1,7 +1,7 @@
-Brief 16: quick taps on the live pages, large phone and iPad
+Brief 17: larger text in Safari
 app: artificial-minds.org, live
-devices: max mini
+devices: max se ipad mini
 site: e2a408ebdadc69e6f416835865ac117331d887a3
-wait: 90
+wait: 900
 where: hosted
-try: 023819
+try: 023837
