@@ -5,7 +5,8 @@
 FOLDER is read and never changed. The short test's own run looks for each plant, against FOLDER as the site was; a test that the short
 test leaves to the run after a publish is asked by name. A plant that no longer fits says so: the site moved, so move the plant with it. Every
 test of Tests/tree/site/ has one at least. Those with a letter and a number began as the 39 wrong results of the second verifier, of which 32 passed the older tests.
-FAIL is a broken rule, READ a line that a person must read, MISSED nothing. Exit status 0: every plant was seen.
+FAIL is a broken rule, READ a line that a person must read, MISSED nothing. A fault that another test alone sees is not seen, unless the plant names
+that test. A test that says of itself that it looked at nothing has seen no plant. Exit status 0: every plant was seen.
 """
 import argparse
 import glob
@@ -57,8 +58,9 @@ class S:
 
 
 P=[]
-def p(name,test,page='',engine='chromium'):
-    def keep(f): P.append((name,test,page,engine,f)); return f
+# other: the test that sees the fault where its own test rightly does not. Any other one alone does not count.
+def p(name,test,page='',engine='chromium',other=''):
+    def keep(f): P.append((name,test,page,engine,other,f)); return f
     return keep
 
 # ---- the second verifier's 39 wrong results
@@ -315,6 +317,10 @@ def _(s): s.head(ATT,'<style>@media(min-width:1500px){body p{transform:translate
 def _(s): s.head(MIND,'<script>if(matchMedia("(prefers-color-scheme"+": dark)").matches)document.documentElement.style.filter="invert(1)"</script>')
 @p('A search result opens the top of its page','site-search',SM)
 def _(s): s.sub('site-map/search.js',"a2.href = p.url + (l.frag ? '#' + l.frag : '');","a2.href = p.url;")
+@p('A Likely Story: the line of the answer has another name, and the rule that reads it finds nothing','site-cross',STORY)
+def _(s): s.sub(STORY,'rev1line','rev1words',all=True)
+@p('Stats: a year from now the numbers have five figures, and the label of the chart is cut at the left','site-stats-figures',STATS)
+def _(s): s.write(STATS,re.sub(r'l: Math\.max\(narrow \? 28 : 36, [^}]*\) \};','l: narrow ? 28 : 36 };',s.read(STATS)))
 @p('The open book cuts its story to one line','site-fits',CANON)
 def _(s): s.head(CANON,'<style>#modalSynopsis{white-space:nowrap!important;overflow:hidden!important}</style>')
 @p('Gallery address opens the picture 7 places on','site-landings',COL)
@@ -465,7 +471,7 @@ def main():
     later = set(re.findall(r"^test\('(site-[\w-]+)', \{.*\blater: true", code, re.M))
     untried = set(json.loads(subprocess.check_output([sys.executable, "-c", "import sys, json; sys.path.insert(0, sys.argv[1]); import test; print(json.dumps(list(test.tree())))", HERE]))) - {x[1] for x in P}
     print(f"{len(P)} plants" + (f"; no plant tries {', '.join(sorted(untried))}" if untried else ", one at least for each test"), flush=True)
-    for k, (name, test, page, engine, change) in enumerate(P):
+    for k, (name, test, page, engine, other, change) in enumerate(P):
         if k * parts // len(P) != part - 1 or f": {name} [" in had or a.words and not any(w.lower() in name.lower() for w in a.words):
             continue
         n, began, out, s, found = n + 1, time.time(), tempfile.mkdtemp(prefix="site-plant-out-"), None, []
@@ -477,18 +483,19 @@ def main():
             for f in os.listdir(out):
                 if f.endswith(".json"):
                     x = json.load(open(os.path.join(out, f), encoding="utf-8"))
-                    found += [(y["id"], y["says"]) for y in x.get("faults", []) if "could not go on" not in y["says"] and y["key"] != "NOTHING"] + [("site-outcomes", y["says"]) for y in x.get("changes", [])]
+                    found += [(y["id"], y["says"]) for y in x.get("faults", []) if "could not go on" not in y["says"] and not re.search(r"^NOTHING$|\bnever$", y["key"], re.I)] + [("site-outcomes", y["says"]) for y in x.get("changes", [])]
             if not os.path.exists(os.path.join(out, engine + ".json")):
                 raise ValueError("the browser did not run: " + (r.stderr or r.stdout).strip()[-300:])
             mine = [y for y in found if y[0] == test]
-            verdict, words = ("READ" if found and all(y[0] == "site-outcomes" for y in found) else "FAIL" if mine else "FAIL BY ANOTHER TEST" if found else "MISSED"), " || ".join(y[1][:230] for y in (mine or found)[:2]) or r.stdout.strip()[-300:]
+            ids = {y[0] for y in found}
+            verdict, words = (("READ" if ids == {"site-outcomes"} else "FAIL") if mine or other in ids else "ANOTHER TEST ALONE" if found else "MISSED"), " || ".join(y[1][:230] for y in (mine or found)[:2]) or r.stdout.strip()[-300:]
         except (AssertionError, AttributeError, ValueError, IndexError) as e:
             verdict, words = "DOES NOT FIT", str(e)[:300]
         finally:
             shutil.rmtree(out, ignore_errors=True)
             if s:
                 shutil.rmtree(s.d, ignore_errors=True)
-        if verdict in ("MISSED", "DOES NOT FIT"):
+        if verdict in ("MISSED", "ANOTHER TEST ALONE", "DOES NOT FIT"):
             bad.append(name)
         read += verdict == "READ"
         line = f"{verdict}: {name} [{', '.join(sorted({y[0] for y in found}))}] {words} ({time.time() - began:.0f} s)"

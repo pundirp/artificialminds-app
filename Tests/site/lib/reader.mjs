@@ -20,7 +20,7 @@ export class Reader {
     Object.assign(this, run, job); this.run = run; this.job = job;          // site, old, base, browser, engine, out, walks, report / test, page (a file name), width
     this.phone = this.width < 600;
     this.touch = this.phone && this.engine !== 'firefox';        // Playwright has no phone mode for Firefox
-    this.asked = []; this.trouble = []; this.outside = []; this.shots = 0;
+    this.count = {}; this.asked = []; this.trouble = []; this.outside = []; this.shots = 0;
   }
 
   // Refused messages and the like: what a test brings about on purpose is taken out of `trouble` by the words it names.
@@ -130,7 +130,7 @@ export class Reader {
   change(says) { this.report.changes.push({ page: this.page, width: this.width, engine: this.engine, says }); }
   // The same reader at another copy of the site.
   twin(site, base) { return new Reader({ ...this.run, site, base, report: { did: {}, faults: [], notes: [], changes: [] } }, this.job); }
-  did(id = this.test.id, n = 1) { this.report.did[id] = (this.report.did[id] || 0) + n; }
+  did(id = this.test.id, n = 1) { this.report.did[id] = (this.report.did[id] || 0) + n; this.count[id] = (this.count[id] || 0) + n; }
   note(says, id = this.test.id) { this.report.notes.push({ id, page: this.page, says }); }
 
   // Waits until something is true on the page. Returns whether it came true.

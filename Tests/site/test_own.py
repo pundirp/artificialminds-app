@@ -1,4 +1,5 @@
 """The tests of the website's own tools: what test.py and issue.py decide, and which pages are played, with no browser and no network.  python3 Tests/site/test_own.py"""
+import ast
 import contextlib
 import io
 import json
@@ -13,6 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import issue
 import test as site
 
+SKIPS = 11
 FAULT = {"page": "a.html", "says": "words are cut by 9 points", "id": "site-layout", "key": "CUT", "widths": [375]}
 
 
@@ -166,30 +168,53 @@ class Tools(unittest.TestCase):
         self.put("new/a.webp", "another picture")
         self.assertEqual(changed()["menu"], [])
 
-    # A second function of the same name takes the place of the first without a word. On 31 December 2026 that made the look at open boxes blind.
-    def test_no_name_twice_in_a_class(self):
-        def twice(words):
-            seen, found = set(), []
-            for line in words.split("\n"):
-                if re.match(r"(export )?(default )?class \w", line):
-                    seen = set()
-                m = re.match(r"  (?:static )?(?:async )?(\*|get |set )?([\w$#]+)\(.*\{", line)
-                if m and m[2] not in ("if", "for", "while", "switch"):
-                    name = (m[1] or "").replace("*", "") + m[2]
-                    found += [name] * (name in seen)
-                    seen.add(name)
-            return found
-        self.assertEqual(twice("class A {\n  get last() { return 1; }\n  set last(v) { x; }\n  async whole(what) { x; }\n  whole(name) { y; }\n}"), ["whole"])
-        here, classes = os.path.dirname(os.path.abspath(__file__)), 0
-        for d in ("", "crawl", "lib"):
-            for f in sorted(os.listdir(os.path.join(here, d))):
-                if f.endswith((".mjs", ".js")):
-                    with open(os.path.join(here, d, f), encoding="utf-8") as o:
-                        words = o.read()
-                    if re.search(r"^(export )?(default )?class \w", words, re.M):
-                        classes += 1
-                        self.assertEqual(twice(words), [], f + ": a class has two functions of this name, and the first is lost")
-        self.assertGreater(classes, 1)
+    # A second function, key or table of the same name takes the place of the first without a word. On 31 December 2026 that made the look at open boxes blind.
+    TWICE = r"""
+      const { parse } = require('internal/deps/acorn/acorn/dist/acorn'), fs = require('node:fs'), found = [];
+      const file = (name, text) => {
+        const twice = (list, what) => { const had = new Set(); for (const k of list) { if (had.has(k)) found.push(`${name}: ${what} ${k}`); had.add(k); } }, key = (p) => p.computed ? null : (p.static ? 'static ' : '') + (/^[gs]et$/.test(p.kind) ? p.kind + ' ' : '') + (p.key.name ?? p.key.value);
+        const look = (n) => {
+          if (!n || typeof n !== 'object') return; if (Array.isArray(n)) return n.forEach(look);
+          if (n.type === 'ClassBody') twice(n.body.filter((p) => p.key).map(key).filter((k) => k !== null), 'the class has twice');
+          if (n.type === 'ObjectExpression') twice(n.properties.filter((p) => p.type === 'Property').map(key).filter((k) => k !== null), 'an object has twice the key');
+          if (n.type === 'Program' || n.type === 'BlockStatement') { twice(n.body.filter((x) => x.type === 'FunctionDeclaration').map((x) => x.id.name), 'a script has twice the function'); }
+          if (n.type === 'Program') twice(n.body.flatMap((x) => x.type === 'ExpressionStatement' && x.expression.type === 'AssignmentExpression' && x.expression.operator === '=' ? [text.slice(x.expression.left.start, x.expression.left.end)] : x.type === 'ExpressionStatement' && x.expression.type === 'SequenceExpression' ? x.expression.expressions.filter((y) => y.type === 'AssignmentExpression').map((y) => text.slice(y.left.start, y.left.end)) : []), 'a script fills twice');
+          for (const k in n) if (k !== 'type' && typeof n[k] === 'object') look(n[k]);
+        };
+        look(parse(text, { ecmaVersion: 'latest', sourceType: name.endsWith('.mjs') ? 'module' : 'script' }));
+      };
+      for (const f of process.argv.slice(1)) file(f, fs.readFileSync(f, 'utf8'));
+      console.log(JSON.stringify(found));"""
+
+    def test_no_name_twice(self):
+        here = os.path.dirname(os.path.abspath(__file__))
+
+        def twice(*files):
+            return json.loads(subprocess.check_output(["node", "--expose-internals", "-e", self.TWICE, *files], text=True))
+        for words, says in (("class A { get last() {} set last(v) {} async whole(what) {} whole(name) {} }", "whole"), ("const a = { b: 1, 'b': 2 };", "key b"), ("(() => { function c() {} function c() {} })();", "function c"), ("const H = {}; H['x'] = 1; H['x'] = 2;", "H['x']"), ("class A { get last() {} set last(v) {} } const a = { get b() {}, set b(v) {} };", None)):
+            found = twice(self.put("a.js", words))
+            self.assertEqual(len(found), 1 if says else 0, (words, found))
+            self.assertIn(says or "", "".join(found))
+        files = [os.path.join(here, d, f) for d in ("", "crawl", "lib") for f in sorted(os.listdir(os.path.join(here, d))) if f.endswith((".mjs", ".js"))]
+        self.assertGreater(len(files), 15)
+        self.assertEqual(twice(*files), [], "the second takes the place of the first")
+
+        def lost(words):
+            out = []
+            for n in ast.walk(ast.parse(words)):
+                names = [x.name for x in getattr(n, "body", []) if isinstance(x, (ast.FunctionDef, ast.ClassDef)) and x.name != "_"] if isinstance(getattr(n, "body", None), list) else []
+                out += [x for x in set(names) if names.count(x) > 1]
+            return out
+        self.assertEqual(lost("class T:\n    def test_a(self): pass\n    def test_a(self): pass"), ["test_a"])
+        for f in sorted(os.listdir(here)):
+            if f.endswith(".py"):
+                with open(os.path.join(here, f), encoding="utf-8") as o:
+                    self.assertEqual(lost(o.read()), [], f)
+
+    # Each line of `skip` in crawl/pages.mjs is a control that no test of the walk presses. One more is a decision and has a line in DECISIONS.md.
+    def test_what_the_walk_leaves_alone(self):
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "crawl/pages.mjs"), encoding="utf-8") as o:
+            self.assertLessEqual(len(re.findall(r"\{ what: ", o.read())), SKIPS)
 
     # ---- the one issue
     def test_issue(self):

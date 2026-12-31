@@ -100,10 +100,11 @@ async function run(engine) {
 async function visits(browser, engine, jobs, report, seconds) {
   for (let j; (j = jobs.shift());) {
     if (!browser.isConnected()) { report.faults.push({ id: j.test.id, page: 'the browser', width: 0, engine, says: `the browser closed itself, and ${jobs.length + 1} visits were not made`, key: 'CLOSED' }); jobs.length = 0; return; }
-    const t = new Reader({ site, old, base, browser, engine, out, walks, report }, j), then = Date.now(), had = report.faults.length, did = report.did[j.test.id] || 0; let clock;
+    const t = new Reader({ site, old, base, browser, engine, out, walks, report }, j), then = Date.now(), had = report.faults.length; let clock;
     try {
       await Promise.race([j.test.run(t), new Promise((_, no) => { clock = setTimeout(() => no(Object.assign(new Error(`was not over after ${(j.test.limit || LIMIT) / 1000} seconds, waiting for: ${t.asking}`), { stuck: true })), j.test.limit || LIMIT); })]);
-      if (report.faults.length === had && (report.did[j.test.id] || 0) === did) await t.fault('the test ended without looking at anything', { key: 'NOTHING' });
+      // Each page answers for each test of the visit: what another page had to show is no answer for this one.
+      for (const id of j.ids) if (!t.count[id] && !report.faults.slice(had).some((f) => f.id === id) && !(j.test.none[id] || []).some((p) => p === j.page || p === `${j.page} at ${j.width}`)) await t.fault(`${id} looked at nothing on this page`, { id, key: 'NOTHING', shot: false });
     } catch (e) {
       // A page that never answers is asked once more, in a new visit, and the summary says so. The second time it is a fault.
       if (e.stuck && !j.again) { j.again = true; jobs.push(j); report.stuck.push({ page: j.page, engine, width: j.width, says: `${j.test.id} ${e.message}` }); console.log(`STUCK ${j.page}, ${engine} ${j.width}: ${j.test.id} ${e.message}`); continue; }

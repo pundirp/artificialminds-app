@@ -228,10 +228,11 @@
     const root = overlays().at(-1); if (!root) return null;
     const bad = [], range = document.createRange(), walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), W = innerWidth, cut = (n, by) => bad.push(`"${own(n.data).slice(0, 50)}" is cut or runs out by ${Math.round(by)} points`);
     const slides = (e, way) => { for (let p = e; p && p !== document.body; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p)['overflow' + way])) return true; return false; };
+    let read = 0;
     for (let n; (n = walk.nextNode()) && bad.length < 3;) {
       const e = n.parentElement; if (!n.data.trim() || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || e.closest('script,style,svg')) continue;
       const s = getComputedStyle(e); if (/rect\(0|inset\(50/.test(s.clip + s.clipPath) || e.offsetWidth <= 2 && s.display !== 'inline') continue;
-      range.selectNodeContents(n);
+      range.selectNodeContents(n); read++;
       for (const r of range.getClientRects()) {
         if (r.width < 2) continue;
         let by = Math.max(r.right - W, -r.left), scrolls = false;
@@ -244,7 +245,7 @@
     if (r.left < -1 || r.right > W + 1) bad.push('it stands partly beside the window');
     if ((r.top < -1 || r.bottom > innerHeight + 2) && !slides(box, 'Y') && ![...box.querySelectorAll('*')].some((e) => /auto|scroll/.test(getComputedStyle(e).overflowY))) bad.push('its end cannot be reached');
     for (const i of root.querySelectorAll('img')) if (visible(i) && i.complete && !i.naturalWidth && (i.currentSrc || i.src)) bad.push(`its picture ${file(i.currentSrc || i.src)} does not show`);
-    return { box: place(root), bad };
+    return { box: place(root), bad, read };
   };
   window.siteEyes = { covered, type, met: () => [...met], unmet, fits, named, overlays, see, controls: () => controls().map(describe), describe: (n) => { const e = find(n); return e && describe(e); }, find, spot, landing, canvases, visible, short, own, hash, words, place };
 })();

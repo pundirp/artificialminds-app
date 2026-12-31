@@ -11,7 +11,7 @@
     return (home ? '#' + home.id + ' > ' : '') + own;
   };
   const item = (kind, e, words, by) => { const r = e.getBoundingClientRect(); return { kind, where: place(e), words: flat(words).slice(0, 70), ...(by === undefined ? {} : { by }), box: [r.left + scrollX, r.top + scrollY, r.width, r.height].map(Math.round) }; };
-  const out = { pictures: [], names: [], headings: [], contrast: [], colours: [], odd: [], pale: [], type: [], unjudged: 0, texts: 0, images: 0, named: 0 };
+  const out = { pictures: [], names: [], headings: [], contrast: [], colours: [], odd: [], pale: [], type: [], unjudged: 0, texts: 0, images: 0, named: 0, heads: 0, asked: 0 };
 
   // A picture that is kept in the page has no file name: the words beside it stand for it.
   const count = new Map(), numbered = (w) => { count.set(w, (count.get(w) || 0) + 1); return count.get(w) > 1 ? `${w} (${count.get(w)})` : w; };
@@ -53,7 +53,7 @@
   let last = 0, ones = 0;
   for (const h of document.querySelectorAll('h1,h2,h3,h4,h5,h6,[role=heading]')) {
     if (!h.checkVisibility() || !flat(h.textContent) || h.closest('[popover],[aria-hidden=true],[role=dialog]')) continue;
-    const n = +(h.getAttribute('aria-level') || h.tagName[1]);
+    const n = +(h.getAttribute('aria-level') || h.tagName[1]); out.heads++;
     if (n === 1) ones++;
     if (last && n > last + 1) out.headings.push(item('SKIPPED', h, `${h.textContent.slice(0, 50)}: level ${n} after level ${last}`));
     last = n;
@@ -139,7 +139,7 @@
   const marked = new Map(), away = (e) => { const s = style(e), r = e.getBoundingClientRect(); return s.clipPath === 'inset(50%)' || s.clip === 'rect(0px, 0px, 0px, 0px)' || r.width > 0 && r.height > 0 && r.width <= 2 && r.height <= 2; };
   const marks = (e) => { for (; e; e = e.parentElement) { const s = style(e), v = s.userSelect || s.webkitUserSelect; if (v && v !== 'auto') return v !== 'none'; } return true; };
   for (const e of document.querySelectorAll('button,summary,#fig-map .fm-l')) {
-    if (away(e)) continue;
+    if (away(e)) continue; out.asked++;
     const n = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let k, hit = '';
     while (!hit && (k = n.nextNode())) { let p = k.parentElement, off = false; if (!flat(k.data) || p.closest('script,style')) continue; for (; p !== e && !off; p = p.parentElement) off = style(p).display === 'none'; if (!off && marks(k.parentElement)) hit = flat(k.data).slice(0, 40); }
     if (!hit) continue; const name = e.localName + [...e.classList].slice(0, 2).map((c) => '.' + c).join('');
