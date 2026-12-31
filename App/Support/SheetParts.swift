@@ -717,7 +717,7 @@ struct ExperimentCards: View {
                 .clipShape(RoundedRectangle(cornerRadius: SiteCard.tileCorner))
                 .accessibilityHidden(true)
             Text(verbatim: r.number).sheetType(.title).padding(.top, 4).padding(.horizontal, Self.inner)
-            Text(verbatim: r.title).sheetType(.card).padding(.horizontal, Self.inner)
+            Text(verbatim: r.title).sheetType(.card).lineLimit(1).padding(.horizontal, Self.inner)
         }
         .padding(Self.padding)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
