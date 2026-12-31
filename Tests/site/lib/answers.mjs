@@ -3,7 +3,7 @@
 
 // How much of the place is other in the second picture, in percent. A point counts when its lightness or its colour is other by 10 of 100. A black face
 // that turns from #141414 to #000 is other by 6, and nobody notices that.
-const OTHER = async ([a, b, points]) => {
+export const OTHER = async ([a, b, points]) => {
   const px = async (x) => { const i = new Image(); i.src = 'data:image/png;base64,' + x; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, c.width, c.height).data; };
   const lin = Array.from({ length: 256 }, (_, v) => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4), f = (v) => (v > .008856 ? Math.cbrt(v) : 7.787 * v + 16 / 116);
   const lab = (d, k) => { const r = lin[d[k]], g = lin[d[k + 1]], b = lin[d[k + 2]], x = f((.4124 * r + .3576 * g + .1805 * b) / .9505), y = f(.2126 * r + .7152 * g + .0722 * b), z = f((.0193 * r + .1192 * g + .9505 * b) / 1.089); return [116 * y - 16, 500 * (x - y), 200 * (y - z)]; };

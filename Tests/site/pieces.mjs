@@ -3,7 +3,7 @@
 import crypto from 'node:crypto';
 import { awake, gallery, grammar, light, mirror, movie, reports } from './crawl/checks.mjs';
 import { FIXED } from './files-more.mjs';
-import { answers } from './lib/answers.mjs';
+import { answers, OTHER } from './lib/answers.mjs';
 import { COMPUTER, PHONE, test } from './lib/tests.mjs';
 import { cards, looks } from './visit.mjs';
 
@@ -322,7 +322,91 @@ test('site-names-of-minds', { pages: ['stillpoint/stillpoint.html'], on: [PHONE]
 // The drawing at the top moves, and stays still for a reader who asked their device for less motion.
 const HEROES = { 'artificial-minds-and-the-law/artificial-minds-and-the-law.html': '#hero-fig', 'feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html': '.hero-img', 'artificial-mind-of-your-own/a-talking-machine-of-your-own.html': '.hero .lattice-box',
   'folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html': 'figure.hero-img', 'why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html': '.hero .wide', 'lora-fine-tuning/same-camera-new-lens.html': '.lens-fx', 'AI-future-canon/ai-future-canon.html': 'figure.hero', 'about/about.html': '#globe' };
-test('site-moving-drawings', { pages: Object.keys(HEROES), on: [COMPUTER, 'webkit 1280'], later: true, weight: () => 15 }, async (t) => {
+// Who Killed Aldous Finch?: each of the nine cards of the witnesses is fastened once by its pin when it comes into sight, and on Ellen's a pencil crosses out
+// the wrong time. The page for a reader who asked for less motion is the yardstick: there the drawing on the paper has the pin, and nothing moves. When the
+// movement is over each card has to look the same, point by point. No name of a class of the movement stands here.
+const FINCH = 'A-Salon-of-Witnesses/who-killed-aldous-finch.html', CARDS = '.col .placard', STRUCK = 1;
+// Runs in the page from its first moment: how often something begins to move in each card, and how far a letter of it is ever from its place in the card.
+const PINS = () => {
+  const w = window.siteTestPins = { runs: [], off: [], was: [], home: [], touched: [], shut: [] };
+  const letters = (c) => { const o = c.getBoundingClientRect(), l = [o.width, o.height], k = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), r = document.createRange(); for (let n; (n = k.nextNode());) if (n.data.trim() && !n.parentElement.closest('svg')) { r.selectNodeContents(n); for (const b of r.getClientRects()) l.push(b.left - o.left, b.top - o.top, b.width, b.height); } return l; };
+  w.letters = letters;
+  const look = () => {
+    document.querySelectorAll('.col .placard').forEach((c, i) => {
+      const on = c.getAnimations({ subtree: true }).some((a) => a.playState !== 'finished'); if (on && !w.was[i]) w.runs[i] = (w.runs[i] || 0) + 1; w.was[i] = on;
+      // On Ellen's card the drawn pin is gone before the pencil starts.
+      if (i === 1) for (const a of c.getAnimations({ subtree: true })) { const k = a.effect.getComputedTiming(); if (a.currentTime >= k.delay && a.currentTime < k.delay + k.duration) { if (a.effect.target.closest('.struck')) w.pencil ??= performance.now(); else w.pin = performance.now(); } }
+      const l = letters(c), key = innerWidth + 'x' + innerHeight; if (w.home[i]?.key !== key) w.home[i] = { key, l }; else if (on || !w.runs[i]) w.off[i] = Math.max(w.off[i] || 0, l.length === w.home[i].l.length ? Math.max(...l.map((x, k) => Math.abs(x - w.home[i].l[k]))) : 99);
+    });
+    requestAnimationFrame(look);
+  };
+  // In how many pictures a card stood in sight with its closed pin before the script came to it.
+  const early = () => { document.querySelectorAll('.col .placard').forEach((c, i) => { const r = c.getBoundingClientRect(); if (w.touched[i] === undefined && r.bottom > 0 && r.top < innerHeight) w.shut[i] = (w.shut[i] || 0) + 1; }); if (performance.now() < 4000) requestAnimationFrame(early); }; requestAnimationFrame(early);
+  // When something is first added to a card or changed on it.
+  new MutationObserver((l) => { const all = [...document.querySelectorAll('.col .placard')]; for (const m of l) { const i = all.indexOf(m.target); if (i >= 0 && (m.type === 'attributes' || [...m.addedNodes].some((x) => x.nodeType === 1 && !x.matches('.struck')))) w.touched[i] ??= performance.now(); } }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+  addEventListener('DOMContentLoaded', () => document.fonts.ready.then(look));
+};
+// How far across the struck words a dark line runs, in percent: the letters leave gaps, and a line has none.
+const LINE = async (a) => { const i = new Image(); i.src = 'data:image/png;base64,' + a; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data; let n = 0; for (let x = 0; x < c.width; x++) for (let y = Math.round(c.height * .3); y < c.height * .72; y++) { const k = (y * c.width + x) * 4; if (d[k] + d[k + 1] + d[k + 2] < 390) { n++; break; } } return Math.round(n / c.width * 100); };
+async function pins(t) {
+  const n = await t.p.locator(CARDS).count(), W = [[1280, 800, ''], [375, 667, ' on a phone'], [667, 375, ' on a phone on its side']], name = (i) => `witness card ${i + 1}`;
+  await t.expect(n === 9, `${n} cards of witnesses stand in the story, and nine are meant`);
+  const go = async (i, ms = 1500) => { await t.p.evaluate(([q, i]) => document.querySelectorAll(q)[i].scrollIntoView({ block: 'center', behavior: 'instant' }), [CARDS, i]); await t.pause(ms); };
+  const shot = async (i) => { const b = await t.p.locator(CARDS).nth(i).boundingBox(); return (await t.p.screenshot({ clip: { x: b.x, y: Math.max(0, b.y), width: b.width, height: Math.min(b.height, t.p.viewportSize().height - Math.max(0, b.y)) } })).toString('base64'); };
+  const struck = async () => t.p.evaluate(LINE, (await t.p.locator(CARDS).nth(STRUCK).locator('s').screenshot()).toString('base64'));
+  // Ellen's crossed-out words are drawn by the pencil in one and by the browser in the other, so they are left out of the comparison and asked for by themselves.
+  const cover = (on) => t.p.evaluate(([q, i, on]) => { document.querySelectorAll(q)[i].querySelector('.struck').style.opacity = on ? 0 : ''; }, [CARDS, STRUCK, on]);
+  const all = async () => { const l = []; await cover(true); for (let i = 0; i < n; i++) { await go(i, 120); l.push([await shot(i), await t.p.evaluate(([q, i]) => window.siteTestPins ? window.siteTestPins.letters(document.querySelectorAll(q)[i]) : [], [CARDS, i])]); } await cover(false); return l; };
+  const same = async (is, must, when) => { for (let i = 0; i < n; i++) { const by = await t.p.evaluate(OTHER, [must[i][0], is[i][0], true]), off = Math.max(0, ...is[i][1].map((x, k) => Math.abs(x - must[i][1][k]))); await t.expect(by <= 25, `${name(i)} is not as it is on the paper ${when}: ${by} points are other, so its pin is missing, stands twice or lies beside its place`, { key: `PIN ${i + 1} ${when}` }); await t.expect(off < .6 && is[i][1].length === must[i][1].length, `the words of ${name(i)} stand ${off.toFixed(1)} points from their place ${when}`, { key: `WORDS ${i + 1} ${when}` }); } };
+  const line = async (when) => { await go(STRUCK, 200); const k = await struck(); await t.expect(k >= 88, `"nine o'clock" on Ellen's card is not crossed out ${when}: the line runs over ${k} percent of it`, { key: `STROKE ${when}` }); };
+  const runs = () => t.p.evaluate((n) => Array.from({ length: n }, (_, i) => window.siteTestPins.runs[i] || 0), n);
+  t.before = PINS; const paper = {};
+  // Less motion: nothing moves, and pin and stroke are there at once.
+  for (const [width, height, where] of W) { await t.open(t.page, { calm: true }); await t.p.setViewportSize({ width, height }); await t.again(); paper[width] = await all(); await t.expect((await runs()).every((x) => !x), `a card of a witness moves although the reader asked for less motion${where}`, { key: `CALM${where}` }); if (width === 1280) { const ink = await t.p.evaluate(async (a) => { const i = new Image(); i.src = 'data:image/png;base64,' + a; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(c.width * .36 | 0, 0, c.width * .24 | 0, c.height * .32 | 0).data; let n = 0; for (let k = 0; k < d.length; k += 4) n += d[k] + d[k + 1] + d[k + 2] < 300; return n; }, paper[1280][0][0]); await t.expect(ink > 60, `with less motion the paper of a card has no pin: ${ink} dark points stand in its place`, { key: 'CALM pin' }); } }
+  for (const [width, height, where] of W) {
+    await t.open(); await t.p.setViewportSize({ width, height }); await t.again(); await t.p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await t.pause(400);
+    // One card after the other. On the third the reader scrolls away in the middle of it, and on Ellen's while the pencil draws.
+    for (let i = 0; i < n; i++) { if (i === 2 || i === STRUCK) { await go(i, i === 2 ? 250 : 800); await t.p.evaluate(() => scrollBy({ top: -innerHeight * 2, behavior: 'instant' })); await t.pause(900); } await go(i, 1400); }
+    const once = await runs(); await t.expect(once.every((x) => x === 1), `the pins move ${once.join(', ')} times${where}, and once is meant for each`, { key: `ONCE${where}` });
+    await same(await all(), paper[width], `after it was fastened${where}`); await line(`after the pencil${where}`);
+    await t.p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await t.pause(500); for (let i = 0; i < n; i++) await go(i, 350);
+    const twice = await runs(); await t.expect(twice.join() === once.join(), `a card moves again when the reader comes back to it${where}: ${twice.join(', ')} times`, { key: `AGAIN${where}` });
+    const off = await t.p.evaluate(() => Math.max(0, ...window.siteTestPins.off.filter(Boolean))); await t.expect(off < .6, `the words of a card move by ${off.toFixed(1)} points while it is fastened${where}`, { key: `MOVES${where}` });
+  }
+  // Straight into the chapter of the last three cards, by its address, as a search result leads there. What stands in sight is fastened without a scroll.
+  const place = await t.p.evaluate((q) => { const c = document.querySelectorAll(q)[6]; return [...document.querySelectorAll('h2[id]')].filter((h) => h.compareDocumentPosition(c) & 4).at(-1).id; }, CARDS);
+  await t.open(`${t.page}#${place}`); await t.p.setViewportSize({ width: 1280, height: 992 }); await t.again(); await t.pause(1800);
+  const near = await t.p.evaluate((q) => [...document.querySelectorAll(q)].map((c, i) => { const r = c.getBoundingClientRect(); return Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) >= r.height * .6 ? i : -1; }).filter((i) => i >= 0), CARDS), ran = await runs();
+  // Such a card may have been drawn before the script came. Then it keeps its closed pin and does not play: a pin that opens under the reader's eye is a fault.
+  const early = await t.p.evaluate((l) => l.filter((i) => window.siteTestPins.runs[i] && window.siteTestPins.shut[i] > 1), near);
+  await t.expect(!early.length, `a reader who comes by the address #${place} sees the closed pin of ${early.map(name).join(' and ')} open again`, { key: 'ADDRESS early' });
+  await t.expect(near.length > 0 && ran.every((x) => x <= 1), `a reader who comes by the address #${place} has ${near.length} cards in sight, and they moved ${ran.join(', ')} times`, { key: 'ADDRESS' });
+  const there = []; for (const i of near) there.push([i, await t.p.evaluate(([q, i]) => { const c = document.querySelectorAll(q)[i], x = [...c.children].filter((e) => e.localName === 'svg' && e.checkVisibility()); return x.length; }, [CARDS, i])]); await t.expect(there.every(([, k]) => !k), `a reader who comes by the address #${place} sees ${there.filter(([, k]) => k).map(([i]) => name(i)).join(' and ')} without its pin`, { key: 'ADDRESS pin' });
+  for (const i of [6, 7, 8, 5, 4, 3, 2, 1, 0]) await go(i, 1400); await t.p.setViewportSize({ width: 1280, height: 800 }); await t.pause(300);
+  await same(await all(), paper[1280], 'for a reader who came by an address and read on, down and up'); await line('for a reader who came by an address');
+  // A card that comes to rest with less than half of it in sight, but with the place of its pin, and a card in a window too low to hold half of one.
+  await t.open(); await t.p.evaluate(([q, i]) => { const r = document.querySelectorAll(q)[i].getBoundingClientRect(); scrollTo({ top: r.top + scrollY - innerHeight + r.height * .42, behavior: 'instant' }); }, [CARDS, 3]); await t.pause(1800);
+  await t.expect((await runs())[3] === 1, `${name(3)} rests at the foot of the window with the place of its pin in sight, and has no pin`, { key: 'REST' });
+  await t.open(); await t.p.setViewportSize({ width: 667, height: 110 }); await t.again(); for (const i of [0, STRUCK]) await go(i, 1500); await t.expect((await runs()).slice(0, 2).every((x) => x === 1), 'in a very low window, as with large letters on a phone on its side, a card is never fastened', { key: 'LOW' });
+  // The pencil waits until the drawn pin is gone.
+  const ends = await t.p.evaluate(() => [window.siteTestPins.pin, window.siteTestPins.pencil]); await t.expect(ends[0] < ends[1], `the pencil on Ellen's card starts ${Math.round(ends[0] - ends[1])} thousandths of a second before the pin is done`, { key: 'ORDER' });
+  // High contrast, and a browser that cannot move things: the script stays out, and the paper has its pin and the wrong time its line.
+  const crossed = () => t.p.evaluate(([q, i]) => getComputedStyle(document.querySelectorAll(q)[i].querySelector('s')).textDecorationLine.includes('line-through'), [CARDS, STRUCK]);
+  for (const [says, before] of [['in high contrast', null], ['in a browser that cannot move things', '(' + PINS + ')(); delete Element.prototype.animate;']]) {
+    t.before = before || PINS; const must = before ? paper[1280] : null; await t.open(); if (!before) { await t.p.emulateMedia({ forcedColors: 'active' }).catch(() => {}); if (!await t.p.evaluate(() => matchMedia('(forced-colors: active)').matches)) { t.note(`${t.engine} here has no high contrast to choose`); continue; } await t.again(); }
+    if (must) await same(await all(), must, says); else for (const i of [0, STRUCK]) await go(i, 900);
+    await t.expect((await runs()).every((x) => !x) && await crossed(), `${says} a card moves, or the wrong time on Ellen's card has no line through it`, { key: `OUT ${says}` });
+  }
+  t.before = PINS;
+  // On paper, before any card was seen: with the word that the browser gives before it prints, and without it.
+  const sheet = async (calm, word) => { await t.open(t.page, { calm }); await t.p.emulateMedia({ media: 'print' }); if (word) await t.p.evaluate(() => dispatchEvent(new Event('beforeprint'))); await t.pause(400); return all(); };
+  for (const word of [true, false]) { const must = await sheet(true, word), is = await sheet(false, word), when = `in print${word ? '' : ' when the browser says nothing before'}`; await same(is, must, when); await go(STRUCK, 200); await t.expect(await t.p.evaluate(([q, i]) => { const s = document.querySelectorAll(q)[i].querySelector('s'), v = s.querySelector('svg'); return getComputedStyle(s).textDecorationLine.includes('line-through') || !!v && v.checkVisibility() && [...v.querySelectorAll('path')].every((p) => parseFloat(getComputedStyle(p).strokeDashoffset) < .02); }, [CARDS, STRUCK]), `"nine o'clock" is not crossed out ${when}`, { key: `STROKE ${when}` }); }
+  // Less motion chosen while the page is open: all that still waits is there at once.
+  await t.open(); await t.p.emulateMedia({ media: 'screen', reducedMotion: 'reduce' }); await t.pause(400); await same(await all(), paper[1280], 'after the reader asked for less motion on the open page'); await t.expect((await runs()).every((x) => !x), 'a card moves after the reader asked for less motion on the open page', { key: 'CALM later' });
+  t.before = null; t.did();
+}
+test('site-moving-drawings', { pages: [...Object.keys(HEROES), FINCH], on: [COMPUTER, 'webkit 1280'], later: true, limit: 600000, weight: (page) => page === FINCH ? 150 : 15 }, async (t) => {
+  if (t.page === FINCH) { await t.open(); return pins(t); }
   const box = HEROES[t.page];
   const frames = async (n, gap) => { const l = t.p.locator(box).first(), set = new Set(); await t.reach(l); for (let i = 0; i < n; i++) { set.add((await l.screenshot({ timeout: 8000 })).toString('base64')); await t.pause(gap); if (set.size > 2) break; } return set.size; };
   await t.open(); await t.pause(700);
