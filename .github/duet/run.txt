@@ -1,8 +1,8 @@
-The widgets on the open Duo
-app: a34afa25
-devices: duo
-commit: 9620c75a9ab106adb84d76699389c2b5e2dc69c7
-site: 22c1ba9b5565fd3fc0fa996e769403b3e51eaee7
+Brief 18: the five experiments in the app, carefully, carelessly, turned and left
+app: e26bbc9c, build 66
+devices: se max duo mini
+commit: e26bbc9c526ebab9a28494e8f2358a5279f85706
+site: e2a408ebdadc69e6f416835865ac117331d887a3
 wait: 5
 where: mac
-try: 023410
+try: 021836

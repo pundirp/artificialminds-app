@@ -43,7 +43,7 @@ def setup():
         git("reset", "-q", "--hard", "FETCH_HEAD")
 
 
-def scaled(im, long=900):
+def scaled(im, long=1200):
     k = min(1, long / max(im.size))
     return im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
 
@@ -61,6 +61,8 @@ def take(name, art):
     rows = {}
     for n in sorted(z.namelist()):
         parts = n.split("/")
+        if re.fullmatch(r"sealed-[a-z]+", n):   # brief 15: a round of pages that are not live yet, sealed on the Mac
+            os.makedirs(f"shots/{run}/{name}", exist_ok=True); open(f"shots/{run}/{name}/{n}", "wb").write(z.read(n)); continue
         if len(parts) == 1 and n.endswith(".txt"):
             folder = f"shots/{run}/{name}"; os.makedirs(folder, exist_ok=True)
             open(f"{folder}/{os.path.basename(n)}", "wb").write(z.read(n)); continue
@@ -81,15 +83,15 @@ def take(name, art):
             im = Image.open(io.BytesIO(z.read(n))).convert("RGB")
             (im if "-slit" in n else scaled(im)).save(f"{folder}/{parts[1]}", quality=50, optimize=True); made += 1
             rows.setdefault(parts[0], []).append(parts[1])
-            if parts[0] in ("ipad", "mini") or (parts[0] == "duo" and min(im.size) > 900):   # a closer look: the two halves
+            if False:   # a closer look: the two halves
                 w, h = im.size
                 boxes = [(0, 0, w, h // 2 + 20), (0, h // 2 - 20, w, h)] if h > w else [(0, 0, w // 2 + 20, h), (w // 2 - 20, 0, w, h)]
                 os.makedirs(folder + "/close", exist_ok=True)
                 for tag, b in zip("ab", boxes):
                     scaled(im.crop(b)).save(f"{folder}/close/{parts[1][:-4]}-{tag}.jpg", quality=50, optimize=True)
-        elif n.endswith(".mp4") and re.fullmatch(r"(home|grid|viewer|still)-[a-z0-9-]+\.mp4", parts[1]):   # films of the tabs, never of About
+        elif n.endswith(".mp4") and re.fullmatch(r"(home|grid|viewer|still|film)-[a-z0-9-]+\.mp4", parts[1]):   # films of the tabs, never of About
             open("film.mp4", "wb").write(z.read(n))
-            r = subprocess.run([FFMPEG, "-v", "error", "-y", "-i", "film.mp4", "-fps_mode", "passthrough", "-enc_time_base", "1:600", "-video_track_timescale", "600", "-vf", "scale=600:-2", "-c:v", "libx264", "-bf", "0", "-crf", "20",
+            r = subprocess.run([FFMPEG, "-v", "error", "-y", "-i", "film.mp4", "-fps_mode", "passthrough", "-enc_time_base", "1:600", "-video_track_timescale", "600", "-vf", "scale=500:-2", "-c:v", "libx264", "-bf", "0", "-crf", "20",
                                 "-preset", "medium", "-an", "-movflags", "+faststart", f"{folder}/{parts[1]}"], capture_output=True)
             print("DUET film", name, n, "kept" if r.returncode == 0 else "could not be made smaller", flush=True)
     for key, files in rows.items():
@@ -123,6 +125,6 @@ while time.time() - t0 < 19000:
         seen.add(a["name"]); take(a["name"], a["id"])
     if once: break
     if not new:
-        jobs = [j for j in api(f"/actions/runs/{run}/jobs?per_page=50")["jobs"] if j["name"] == "Walk"]
-        if jobs and jobs[0]["status"] == "completed": break
+        jobs = [j for j in api(f"/actions/runs/{run}/jobs?per_page=50")["jobs"] if j["name"].startswith("Walk")]
+        if jobs and all(j["status"] == "completed" for j in jobs): break
         time.sleep(4)

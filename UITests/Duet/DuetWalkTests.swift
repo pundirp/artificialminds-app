@@ -1,6 +1,6 @@
 import XCTest
 
-/// duet/walk13: a hands-on walk of the unchanged app, driven by step files (Coordination/duet/DUET-BRIEF-13.md).
+/// duet/app18: a hands-on walk of the unchanged app, driven by step files (Coordination/duet/DUET-BRIEF-18.md).
 ///
 /// One long test. It waits for DUET_DIR/in/<n>.json (a list of steps), performs each step with real taps, swipes and
 /// typing, saves a picture after each to DUET_DIR/out/<n>/, and writes DUET_DIR/out/<n>/DONE. It ends when
@@ -70,6 +70,7 @@ final class DuetWalkTests: XCTestCase {
     private func num(_ s: [String: Any], _ k: String, _ d: Double) -> Double { (s[k] as? NSNumber)?.doubleValue ?? d }
 
     private var skipping = ""
+    private lazy var page = DuetPage(app, say: { [unowned self] in say($0) }, shot: { [unowned self] in shot($0) })
     private func run(_ s: [String: Any]) {
         let group = s["group"] as? String ?? ""
         if !group.isEmpty && group == skipping { say("--- skipped [\(s["name"] as? String ?? "")]: \(group) could not be opened"); return }
@@ -82,9 +83,23 @@ final class DuetWalkTests: XCTestCase {
         if ["whome", "wpage", "wadd", "wlist", "wremove", "wlook", "wwatch", "wlock", "wwall", "wclock"].contains(verb) { onBoard = true }
         defer { onBoard = false }
         let t0 = Date()
+        if (s["page"] as? Bool) ?? false {   // a step on a page inside the app
+            page.safari = app; page.duoOpen = duoOpen; page.whole = (s["app"] as? Bool) ?? false
+            var text = page.perform(verb, s, name)
+            let ms = Int(Date().timeIntervalSince(t0) * 1000)
+            if let f = filmStart { text += String(format: " | film %.2f to %.2f s", t0.timeIntervalSince(f), Date().timeIntervalSince(f)) }
+            let burst = Int(num(s, "burst", 0))
+            if burst > 0 { for i in 1...burst { shot(name + String(format: "-b%02d", i)); usleep(UInt32(num(s, "gap", 0.12) * 1_000_000)) } }
+            Thread.sleep(forTimeInterval: num(s, "settle", 0.6))
+            if (s["shot"] as? Bool) ?? false { shot(name) }
+            if (s["list"] as? Bool) ?? false { page.list(name) }
+            if app.state != .runningForeground { text += " | APP NOT IN FRONT (state \(app.state.rawValue))" }
+            if !issues.isEmpty { text += " | XCTest: " + issues.joined(separator: " / ") }
+            say(String(format: "%03d", count) + " \(verb) [\(name)] \(ms) ms: \(text)"); return
+        }
         // Never a tap while the system's share sheet is up: its "Open in Safari" would visit the live site.
         var text = ""
-        if verb == "unshare" || (!onBoard && !["shot", "wait", "host", "net", "film", "cut", "duo", "launch", "home", "terminate", "leave", "touch", "rotate", "slider", "openurl", "key", "openapp", "hover", "resize", "arrange", "wheel", "wclock", "wuntil", "whome", "wpage", "wadd", "wlist", "wtap", "wremove", "wlook", "wwatch", "wtoday", "wsheet", "wlock", "wwall"].contains(verb) && shareUp()) {
+        if verb == "unshare" || (!onBoard && !["shot", "wait", "host", "net", "film", "cut", "duo", "launch", "home", "terminate", "leave", "touch", "rotate", "slider", "openurl", "key", "openapp", "unlock", "hover", "resize", "arrange", "wheel", "wclock", "wuntil", "whome", "wpage", "wadd", "wlist", "wtap", "wremove", "wlook", "wwatch", "wtoday", "wsheet", "wlock", "wwall"].contains(verb) && shareUp()) {
             app.terminate(); app.launch(); _ = app.buttons.firstMatch.waitForExistence(timeout: 15)
             text = shareUp() ? "SHARE SHEET STILL UP" : "(the share sheet was closed by quitting the app) "
             if shareUp() || verb == "unshare" { say("\(verb) [\(name)]: \(text)"); return }
@@ -237,7 +252,11 @@ final class DuetWalkTests: XCTestCase {
             }
             return "NOT at the tabs"
         case "home": XCUIDevice.shared.press(.home); return "home"
-        case "front": app.activate(); return "back in front"
+        case "front": app.activate(); return "back in front, state \(app.state.rawValue)"
+        case "unlock":
+            XCUIDevice.shared.press(.home); nap(1)
+            springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.995)).press(forDuration: 0.05, thenDragTo: springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3))); nap(1.2)
+            return "unlocked, state \(app.state.rawValue)"
         case "terminate": app.terminate(); return "quit"
         case "wait": Thread.sleep(forTimeInterval: num(s, "seconds", 1)); return "waited"
         case "net":     // the site copy at once, or as slowly as a phone's network

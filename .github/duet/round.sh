@@ -60,9 +60,13 @@ for k in $KEYS; do
   [ -f "$OUT/$k/log.txt" ] && { python3 -I .github/duet/scrub.py "$OUT/$k/log.txt" > "$W/tmp.txt"; mv "$W/tmp.txt" "$OUT/$k/log.txt"; }
   # The files of a round can be downloaded from the run: no person's name leaves the Mac in them.
   rm -f "$OUT/$k/"*about*.jpg "$OUT/$k/"*about*.txt   # the introduction of Still Point names a person: it is looked at by its steps in the log alone
-  for f in "$OUT/$k/"*.txt; do [ -f "$f" ] && sed -E -i '' 's/, by [A-Z][a-z]+( [A-Z][a-z]+)?(: 70 Books)/\2/g' "$f"; done
+  for f in "$OUT/$k/"*.txt; do [ -f "$f" ] && sed -E -i '' -e 's/, by [A-Z][a-z]+( [A-Z][a-z]+)?(: 70 Books)/\2/g' -e 's/Pundir/(name)/g' "$f"; done
   echo "DUET round $N $k: $(ls "$OUT/$k" | grep -c jpg) pictures, $([ -f "$W/$k/out/$N/DONE" ] && echo complete || echo NOT complete)"
 done
 cat "$W"/*/mirror.log 2> /dev/null | grep -oE '"(GET|HEAD) [^"]*" [0-9]+' | sort | uniq -c > "$OUT/mirror-requests.txt"
+# Everything that was seen goes out sealed, in pieces of 40 MB, and is looked at before any of it is shown.
+S="$PWD/duet-out/seal-$N"; mkdir -p "$S"
+tar -C "$PWD/duet-out" -czf "$W/round.tgz" "round-$N" && openssl smime -encrypt -aes256 -binary -outform DER -in "$W/round.tgz" -out "$W/round.sealed" .github/duet/lists.pem && split -b 40m "$W/round.sealed" "$S/sealed-"
+echo "DUET sealed: $(ls "$S" | wc -l | tr -d ' ') pieces, $(stat -f %z "$W/round.sealed") bytes"; rm -rf "$W/round.tgz" "$W/round.sealed" "$OUT"
 echo "DUET round $N took $(( $(date +%s) - T0 )) s"
 exit 0
