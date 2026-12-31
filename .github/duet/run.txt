@@ -1,7 +1,7 @@
-Brief 17: the live menu by finger, large phone and iPad
+Brief 17: larger text in Safari
 app: artificial-minds.org, live
-devices: max mini
+devices: max se ipad mini
 site: e2a408ebdadc69e6f416835865ac117331d887a3
-wait: 90
+wait: 900
 where: hosted
-try: 025209
+try: 025219
