@@ -32,18 +32,21 @@ struct ShareSheet: UIViewControllerRepresentable {
 
     final class Item: NSObject, UIActivityItemSource {
         let url: URL, title: String
-        /// The header's words when they are not the title alone (a picture: its title, then the artist's name).
-        let heading: String?
+        /// The header's second line, where the system has the site's name by itself: a picture says where it hangs.
+        let from: String?
         let loadImage: (@Sendable () async -> UIImage?)?
-        init(url: URL, title: String, heading: String? = nil, loadImage: (@Sendable () async -> UIImage?)?) {
-            self.url = url; self.title = title; self.heading = heading; self.loadImage = loadImage
+        init(url: URL, title: String, from: String? = nil, loadImage: (@Sendable () async -> UIImage?)?) {
+            self.url = url; self.title = title; self.from = from; self.loadImage = loadImage
         }
         func activityViewControllerPlaceholderItem(_ c: UIActivityViewController) -> Any { url }
         func activityViewController(_ c: UIActivityViewController, itemForActivityType t: UIActivity.ActivityType?) -> Any? { url }
         func activityViewController(_ c: UIActivityViewController, subjectForActivityType t: UIActivity.ActivityType?) -> String { title }
         func activityViewControllerLinkMetadata(_ c: UIActivityViewController) -> LPLinkMetadata? {
             let m = LPLinkMetadata()
-            m.originalURL = url; m.url = url; m.title = heading ?? title
+            m.originalURL = url; m.url = url; m.title = title
+            // The system cuts the title to one line and writes the address's site under it. For the address of a file it writes the file's name, and that
+            // is the one public way to words of our own there. What is shared is the item above, never this field.
+            if let from { m.originalURL = URL(fileURLWithPath: from) }
             if let loadImage {
                 // Loaded when the sheet asks for it, not before the sheet is shown.
                 let p = NSItemProvider()
@@ -103,8 +106,8 @@ struct ShareTarget: Identifiable {
     var url: URL
     var title: String
     var loadImage: (@Sendable () async -> UIImage?)?
-    /// The header's words, if not the title alone.
-    var heading: String? = nil
+    /// The header's second line, if it is not the site's name.
+    var from: String? = nil
 
     @MainActor static func make(_ model: AppModel, url: URL, title: String, picture: URL?) -> ShareTarget {
         var load: (@Sendable () async -> UIImage?)?
@@ -200,7 +203,7 @@ struct ShareAnchor: UIViewRepresentable {
                 return
             }
             ShareAnchor.report?("share presenting at \(ShareAnchor.clock()) ms, after \(tries) waits for the menu")
-            let vc = UIActivityViewController(activityItems: [ShareSheet.Item(url: t.url, title: t.title, heading: t.heading, loadImage: t.loadImage)],
+            let vc = UIActivityViewController(activityItems: [ShareSheet.Item(url: t.url, title: t.title, from: t.from, loadImage: t.loadImage)],
                                               applicationActivities: nil)
             let done = onDone
             vc.completionWithItemsHandler = { _, _, _, _ in done() }

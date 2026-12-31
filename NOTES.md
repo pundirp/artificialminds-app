@@ -1303,6 +1303,12 @@ And the package of the same day (site commit 4792923), another full refresh:
 
 After Load more in the Menu no card takes a finger for 0.8 seconds (`MenuCards.swift`). On an iPad the Menu grows from its middle, so one of the first cards comes under the finger.
 
+## The header of the system's share sheet, 31 December 2026
+
+A picture is shared under its name and "Still Point Gallery, artificial-minds.org" (`Words.pictureFrom`), by the owner's word. The maker's name stays on the picture alone.
+On iOS 27.3 the system cuts the title to one line, so what stood after a line break in it was never seen, and writes the site of the link under it. For the address of a file it
+writes the file's name. `ShareSheet.Item` puts the words there (`originalURL`). What is shared is the item itself, the link. Essays and experiments have the system's own line.
+
 ## The dates of the list, 31 December 2026
 
 `Starter/app.json` follows the site in two dates more. Its words, hashes and sizes were renewed at each import already.

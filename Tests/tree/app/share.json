@@ -13,7 +13,7 @@
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ShareTests/testEachChoiceLeadsWhereTheWebsitesDoes", "places": ["iPhone SE"], "pictures": false} ] },
     { "id": "share-a-picture",
-      "says": "A picture can be shared from its viewer.",
+      "says": "A picture can be shared from its viewer, under its name and the gallery's, and what is copied is its own link.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ShareTests/testAPictureIsSharedFromItsViewer", "places": ["iPhone SE", "iPad Pro 13-inch"], "pictures": false} ] }
   ] }
