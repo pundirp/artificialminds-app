@@ -116,9 +116,11 @@ const PLAY = {
           await t.reach('#pic'); await t.tapAt(...await at(t, c.x, c.y));
         }
       } else if (t.touch && !keys) {
-        // The button goes with the first of two quick taps. The page takes the second one away, or Safari zooms. Time stands still for them, the page's and the finger's, because a busy machine makes two quick taps slow.
-        await t.reach('#acts .show'); const p = await middle(t, '#acts .show'); await t.p.evaluate(() => { const now = Date.now(), real = Date.now, mark = performance.now(); Date.now = () => now; Object.defineProperty(TouchEvent.prototype, 'timeStamp', { configurable: true, get: () => mark }); window.siteTestClock = () => { Date.now = real; delete TouchEvent.prototype.timeStamp; }; window.siteTestTaps = []; addEventListener('touchend', (e) => window.siteTestTaps.push(e.defaultPrevented)); });
-        await t.p.touchscreen.tap(p.x, p.y); await t.pause(60); await t.p.touchscreen.tap(p.x, p.y); await t.p.evaluate(() => window.siteTestClock()); await t.expect(() => t.p.evaluate(() => window.siteTestTaps.join() === 'false,true'), 'the second of two quick taps on Show me is not taken away, and Safari zooms the page');
+        // The button goes with the first of two quick taps. The page takes a second one away for 0.4 seconds, or Safari zooms, and a third a little later
+        // counts. The test sets the time of each touch, because a busy machine makes quick taps slow.
+        await t.reach('#acts .show'); const p = await middle(t, '#acts .show'); await t.p.evaluate(() => { window.siteTestTaps = []; window.siteTestTouch = performance.now(); Object.defineProperty(TouchEvent.prototype, 'timeStamp', { configurable: true, get: () => window.siteTestTouch }); addEventListener('touchend', (e) => window.siteTestTaps.push(e.defaultPrevented)); });
+        for (const later of [0, 385, 415]) { await t.p.evaluate((ms) => { window.siteTestTouch += ms; }, later); await t.p.touchscreen.tap(p.x, p.y); await t.pause(60); }
+        await t.p.evaluate(() => { delete TouchEvent.prototype.timeStamp; }); await t.expect(() => t.p.evaluate(() => window.siteTestTaps.join() === 'false,true,false'), async () => `of three taps on one place, the second after 0.385 seconds and the third after 0.415, the page has to take away the second alone, or Safari zooms or a reader's tap is lost. It took away: ${(await t.p.evaluate(() => window.siteTestTaps)).map((x, i) => (x ? ['the first', 'the second', 'the third'][i] : '')).filter(Boolean).join(' and ') || 'none'}`);
       } else await push(t, '#acts .show', keys);
       await says(t, '#ask', `${i < 2 ? 'You found it.' : 'Here it is.'} ${c.says}`, `picture ${i + 1}`); await t.expect(() => inView(t, '#next'), `picture ${i + 1} is solved, and the way on stands under the edge of the window`); await t.pause(400); await push(t, '#next', keys);
     }

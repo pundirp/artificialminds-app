@@ -6,11 +6,11 @@
         {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ContentsTests/testAChapterLandsUnderTheBarAndIsMarked", "places": ["iPhone SE", "iPad Pro 13-inch"]},
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ContentsTests/testAChapterLandsUnderTheBarAndIsMarked", "places": ["iPhone Duo folded", "iPhone SE, turned", "iPad Pro 13-inch, turned"]} ] },
     { "id": "contents-card-and-parts",
-      "says": "Contents has the article's card and all its parts in order with the page's own numbers, its numbered sections among them, and each row leads to its place. The experiments are open cards.",
+      "says": "Contents has the article's card and all its parts in order with the page's own numbers, its numbered sections among them, and each row leads to its place.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ContentsTests/testContentsHoldsTheArticlesCardAndItsParts", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "contents-address-marked",
-      "says": "A chapter that a link opened is marked in Contents.",
+      "says": "A chapter that a link opened is marked in Contents, and the experiments under the chapters are open cards.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ContentsTests/testAChapterOpenedByItsAddressIsMarked", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "contents-mark-follows",

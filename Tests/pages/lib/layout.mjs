@@ -24,7 +24,7 @@ const EDGES = () => {
   const row = box('.apx2-row');
   if (row && !document.querySelector('main.frame')) out.push(['.apx2-row', end ? Math.max(Math.abs(row.left - end.left), Math.abs(row.right - end.right)) : 99]);
   if (box('.exphead') && box('.am-belongs')) same('.am-belongs', '.exphead');
-  if (box('.five')) same('.five', '.end');
+  if (document.querySelector('main.frame') && box('.five')) same('.five', '.end');      // the essay has a row of five of its own, under its Contents
   return out;
 };
 // No link of a page leaves the app with the owner's number at Amazon, and the sentence about earning by it is not there. Looked at on

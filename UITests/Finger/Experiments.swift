@@ -68,10 +68,13 @@ extension FingerCase {
         tapOver(app.webViews.containing(NSPredicate(format: "label == %@", name)).firstMatch, up: up, left: left, what, file: file, line: line)
     }
 
-    /// Of several links with this name the lowest on the page.
-    func lowestLink(_ name: String) -> XCUIElement? {
-        app.webViews.links.matching(NSPredicate(format: "label CONTAINS %@", name)).allElementsBoundByIndex.max { $0.frame.minY < $1.frame.minY }
-    }
+    /// Of several links with this name the lowest on the page. In the essay of the experiments that is the one in its chapter.
+    func lowestLink(_ name: String) -> XCUIElement? { links(name).max { $0.frame.minY < $1.frame.minY } }
+
+    /// The highest of them: in that essay the card in the row under its Contents.
+    func highestLink(_ name: String) -> XCUIElement? { links(name).min { $0.frame.minY < $1.frame.minY } }
+
+    private func links(_ name: String) -> [XCUIElement] { app.webViews.links.matching(NSPredicate(format: "label CONTAINS %@", name)).allElementsBoundByIndex }
 
     /// Presses a button of the experiment by its part: "start", "on" for the one that leads on, and so on (`experiment`).
     func press(part: String, file: StaticString = #filePath, line: UInt = #line) {

@@ -1,4 +1,4 @@
-"""The tests of the website's own tools: what test.py and issue.py decide, with no browser and no network.  python3 Tests/site/test_own.py"""
+"""The tests of the website's own tools: what test.py and issue.py decide, and which pages are played, with no browser and no network.  python3 Tests/site/test_own.py"""
 import contextlib
 import io
 import json
@@ -109,6 +109,61 @@ class Tools(unittest.TestCase):
         two = site.lines([{**FAULT, "engine": "webkit"}, {**FAULT, "engine": "chromium"}, {**FAULT, "engine": "webkit", "says": "another"}, {**FAULT, "engine": "webkit", "page": "b.html"}])
         self.assertEqual([x.split(":")[0] for x in two], ["a.html", "b.html", "a.html"])
         self.assertIn("Safari's engine at 375, Chrome's engine at 375", two[0])
+
+    # ---- which pages the short test plays, when the menu alone is other
+    def test_pages_with_a_new_menu(self):
+        old, new = ("<!-- site-menu begin --><nav>%s</nav><!-- site-menu end -->" % x for x in ('<a class="row">1</a>', '<a class="row">2</a><p class="%s"></p>'))
+        page = lambda menu, words="", style="": f'<style>/* site-menu begin */a{{}}{style}/* site-menu end */</style><img src="a.webp"><p>words{words}</p>{menu}'
+        for i, p in enumerate(("index", "b", "c", "d", "e", "f", "g")):
+            self.put(f"old/{p}.html", page(old) + "-" * i)
+            self.put(f"new/{p}.html", page(new % ("line" if p in "bcde" else "cards"), "." if p == "e" else "", "b{}") + "-" * i)
+        self.put("new/f.html", page(old).replace("a.webp", "b.webp") + "-----")
+        self.put("old/f.html", page(old).replace("a.webp", "b.webp") + "-----")
+        for f in ("old/a.webp", "new/a.webp", "old/b.webp"):
+            self.put(f)
+        self.put("new/b.webp", "another picture")
+
+        def changed():
+            code = "import(process.argv[1]).then((m) => console.log(JSON.stringify(m.changed(m.readSite(process.argv[2]), m.readSite(process.argv[3]), ['d.html']))))"
+            lib = "file://" + os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib/site.mjs")
+            return json.loads(subprocess.run(["node", "-e", code, lib, self.d + "/old", self.d + "/new"], check=True, capture_output=True, text=True).stdout)
+        is_ = changed()
+        self.assertEqual({g["parts"]: (g["pages"], g["whole"]) for g in is_["menu"]}, {"line": (["b.html", "c.html", "d.html"], ["d.html", "c.html"]), "cards": (["g.html", "index.html"], ["g.html", "index.html"])})
+        self.assertEqual((is_["own"], is_["alike"]), (["e.html", "f.html"], []))          # one point outside the signs, and a picture that is another
+        # Another script between the signs of one page, or its lines in another order: that page is walked too.
+        whole = lambda: {p for g in changed()["menu"] for p in g["whole"]}
+        self.assertNotIn("b.html", whole())
+        b = site.text(self.d + "/new/b.html")
+        self.put("new/b.html", b.replace("<nav>", "<script>addEventListener('keydown', (e) => e.preventDefault(), true)</script><nav>"))
+        self.assertIn("b.html", whole())
+        self.put("new/b.html", b)
+        for f in "bcd":
+            self.put(f"new/{f}.html", site.text(f"{self.d}/new/{f}.html").replace("<nav>", "\nx=1;\ny=2;\n<nav>"))
+        self.put("new/b.html", b.replace("<nav>", "\ny=2;\nx=1;\n<nav>"))
+        self.assertIn("b.html", whole())
+        # The same new line at another place, a file that the page named in vain until now, and two lines outside the signs that change places.
+        for f in "bcd":
+            for d in ("old", "new"):
+                had = site.text(f"{self.d}/{d}/{f}.html").replace("\nx=1;\ny=2;\n", "").replace("\ny=2;\nx=1;\n", "")
+                self.put(f"{d}/{f}.html", had.replace("<nav>", "\n%sq;\nr;\n<nav>" % ("x=1;\n" if d == "new" else "")))
+        self.assertNotIn("b.html", whole())
+        self.put("new/b.html", site.text(self.d + "/new/b.html").replace("x=1;\nq;\n", "q;\nx=1;\n"))
+        self.assertIn("b.html", whole())
+        for d in ("old", "new"):          # "fresh" is a picture of the new menu alone, and "late" stood on the page before
+            self.put(f"{d}/h.html", site.text(f"{self.d}/{d}/index.html").replace("a.webp", "late.webp"))
+        for p, name in (("h", "late"), ("g", "fresh")):
+            self.put(f"new/{p}.html", site.text(f"{self.d}/new/{p}.html").replace("<nav>", f'<nav><img src="{name}.webp">'))
+            self.put(f"new/{name}.webp")
+        self.assertIn("h.html", changed()["own"])
+        self.assertNotIn("g.html", changed()["own"])
+        for i in range(7):
+            for d in ("old", "new"):
+                self.put(f"{d}/many{i}.html", f"<p>one{i}</p>\n<p>two{i}</p>\n<p>three</p>" + ("\n<i>new on all</i>" if d == "new" else ""))
+        self.assertEqual(len(changed()["alike"]), 7)
+        self.put("new/many3.html", "<p>two3</p>\n<p>one3</p>\n<p>three</p>\n<i>new on all</i>")
+        self.assertIn("many3.html", changed()["own"])
+        self.put("new/a.webp", "another picture")
+        self.assertEqual(changed()["menu"], [])
 
     # ---- the one issue
     def test_issue(self):
