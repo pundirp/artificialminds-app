@@ -168,6 +168,7 @@ final class ShareTests: FingerCase {
         ["LP.CaptionBar.TopCaption", "LP.CaptionBar.BottomCaption"].map { any($0).exists ? any($0).label : "?" }.joined(separator: " | ")
     }
 
+    private func spot(_ p: CGPoint) -> XCUICoordinate { app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: p.x, dy: p.y)) }
     private func shot(_ name: String, _ which: XCUIApplication? = nil) {
         let out = ProcessInfo.processInfo.environment["M46_OUT"] ?? "/tmp"
         try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: out + "/" + name + ".png"))
@@ -184,9 +185,9 @@ final class ShareTests: FingerCase {
     private func choice(_ label: String) -> XCUIElement { app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch }
     func testLook0() {
         sheet(); shot("0-sheet")
-        if !isPad { let s = systemsSheet.frame; at(CGPoint(x: window.midX, y: s.minY + 20)).press(forDuration: 0.1, thenDragTo: at(CGPoint(x: window.midX, y: 90))) }
+        if !isPad { let s = systemsSheet.frame; spot(CGPoint(x: window.midX, y: s.minY + 20)).press(forDuration: 0.1, thenDragTo: spot(CGPoint(x: window.midX, y: 90))) }
         Thread.sleep(forTimeInterval: 1); shot("0-sheet-up")
-        let r = choice("Reminders"); if r.exists { let y = r.frame.midY; for _ in 0..<2 { at(CGPoint(x: r.frame.maxX + 60, y: y)).press(forDuration: 0.05, thenDragTo: at(CGPoint(x: r.frame.minX + 5, y: y))) } }
+        let r = choice("Reminders"); if r.exists { let y = r.frame.midY; for _ in 0..<2 { spot(CGPoint(x: r.frame.maxX + 60, y: y)).press(forDuration: 0.05, thenDragTo: spot(CGPoint(x: r.frame.minX + 5, y: y))) } }
         Thread.sleep(forTimeInterval: 1); shot("0-sheet-apps")
         let more = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'More'")).allElementsBoundByIndex.last
         if let more, more.isHittable { more.tap(); Thread.sleep(forTimeInterval: 2); shot("0-sheet-more") }
