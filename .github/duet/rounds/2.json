@@ -7,408 +7,748 @@
 "settle": 0.8
 },
 {
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "o",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1,
-"page": true
-},
-{
-"do": "tap",
-"name": "s1",
-"label": "Found it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s2",
-"label": "Can’t find it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s3",
-"label": "I’m not sure",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s4",
-"label": "Behind my eyes",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s5",
-"label": "Can’t find it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s6",
-"label": "A thought",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "o-field",
-"type": "field",
-"settle": 1.5,
-"page": true
-},
-{
-"do": "type",
-"name": "o-t",
-"text": "A voice, and nobody",
-"settle": 1,
-"page": true
-},
-{
-"do": "spot",
-"name": "o-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "keyboard",
-"name": "o-kb",
-"page": true,
-"settle": 0
-},
-{
-"do": "shot",
-"name": "o-rest",
-"settle": 0.3
-},
-{
-"do": "film",
-"name": "home-o",
+"do": "root",
+"name": "root",
 "shot": false,
 "settle": 0.8
 },
 {
-"do": "rotate",
-"to": "left",
-"name": "o-01-side",
-"settle": 2.2
-},
-{
-"do": "shot",
-"name": "o-01-side",
-"settle": 0
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
 },
 {
 "do": "spot",
-"name": "o-01-sidebox",
+"name": "sm",
 "page": true,
-"as": "f",
-"type": "field",
-"settle": 0
+"app": true,
+"as": "menu",
+"label": "Menu",
+"type": "button"
 },
 {
-"do": "rotate",
-"to": "portrait",
-"name": "o-01-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-01-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-01-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "right",
-"name": "o-02-side",
-"settle": 2.2
-},
-{
-"do": "shot",
-"name": "o-02-side",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-02-sidebox",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-02-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-02-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-02-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "o-03-side",
-"settle": 2.2
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-03-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-03-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-03-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "right",
-"name": "o-04-side",
-"settle": 2.2
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-04-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-04-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-04-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "o-05-side",
-"settle": 2.2
-},
-{
-"do": "shot",
-"name": "o-05-side",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-05-sidebox",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-05-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-05-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-05-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "right",
-"name": "o-06-side",
-"settle": 2.2
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-06-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-06-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-06-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "o-07-side",
-"settle": 2.2
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-07-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-07-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-07-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "right",
-"name": "o-08-side",
-"settle": 2.2
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-08-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-08-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-08-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "o-09-side",
-"settle": 2.2
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-09-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-09-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-09-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "right",
-"name": "o-10-side",
-"settle": 2.2
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-10-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-10-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-10-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "cut",
-"name": "cut",
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
 "shot": false,
-"settle": 0.3
+"settle": 1.3,
+"wait": 2
 },
 {
-"do": "keyboard",
-"name": "o-kb2",
-"page": true,
+"do": "wait",
+"seconds": 0.6,
+"name": "w",
+"shot": false,
 "settle": 0
+},
+{
+"do": "spot",
+"name": "sx",
+"page": true,
+"app": true,
+"as": "shut",
+"label": "Close",
+"type": "button"
+},
+{
+"do": "spot",
+"name": "sc",
+"page": true,
+"app": true,
+"as": "card",
+"has": "Can Artificial Minds Feel",
+"type": "button"
+},
+{
+"do": "list",
+"name": "shut-l",
+"page": true,
+"app": true,
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "seq",
+"name": "shut1",
+"page": true,
+"app": true,
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "shut",
+"at": 0.25
+},
+{
+"spot": "menu",
+"at": 0.85
+},
+{
+"spot": "card",
+"at": 1.5
+}
+],
+"settle": 2.4,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "seq",
+"name": "shut2",
+"page": true,
+"app": true,
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "shut",
+"at": 0.25
+},
+{
+"spot": "menu",
+"at": 0.7
+},
+{
+"spot": "card",
+"at": 1.2
+}
+],
+"settle": 2.4,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "seq",
+"name": "shut3",
+"page": true,
+"app": true,
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "shut",
+"at": 0.4
+},
+{
+"spot": "menu",
+"at": 1.0
+},
+{
+"spot": "card",
+"at": 1.6
+}
+],
+"settle": 2.4,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "seq",
+"name": "shut4",
+"page": true,
+"app": true,
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "shut",
+"at": 0.15
+},
+{
+"spot": "menu",
+"at": 0.6
+},
+{
+"spot": "card",
+"at": 1.1
+}
+],
+"settle": 2.4,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "seq",
+"name": "shutslow1",
+"page": true,
+"app": true,
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "shut",
+"at": 0.3
+}
+],
+"settle": 0.6,
+"shot": true
+},
+{
+"do": "tap",
+"name": "shutslow1-menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "tap",
+"name": "shutslow1-card",
+"page": true,
+"app": true,
+"has": "Can Artificial Minds Feel",
+"type": "button",
+"settle": 2.4,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "seq",
+"name": "shutslow2",
+"page": true,
+"app": true,
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "shut",
+"at": 0.3
+}
+],
+"settle": 0.6,
+"shot": true
+},
+{
+"do": "tap",
+"name": "shutslow2-menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "tap",
+"name": "shutslow2-card",
+"page": true,
+"app": true,
+"has": "Can Artificial Minds Feel",
+"type": "button",
+"settle": 2.4,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "vo",
+"name": "vl-more",
+"page": true,
+"app": true,
+"label": "Load more",
+"settle": 0
+},
+{
+"do": "vo",
+"name": "vl-card",
+"page": true,
+"app": true,
+"label": "A Likely Story",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "vo",
+"name": "vl-more2",
+"page": true,
+"app": true,
+"label": "Load more",
+"settle": 0.1
+},
+{
+"do": "speak",
+"name": "vl-stops",
+"page": true,
+"app": true,
+"settle": 0
+},
+{
+"do": "vo",
+"name": "vl-card2",
+"page": true,
+"app": true,
+"label": "A Likely Story",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
 }
 ],
 "max": [
@@ -419,408 +759,748 @@
 "settle": 0.8
 },
 {
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "o",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1,
-"page": true
-},
-{
-"do": "tap",
-"name": "s1",
-"label": "Found it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s2",
-"label": "Can’t find it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s3",
-"label": "I’m not sure",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s4",
-"label": "Behind my eyes",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s5",
-"label": "Can’t find it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s6",
-"label": "A thought",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "o-field",
-"type": "field",
-"settle": 1.5,
-"page": true
-},
-{
-"do": "type",
-"name": "o-t",
-"text": "A voice, and nobody",
-"settle": 1,
-"page": true
-},
-{
-"do": "spot",
-"name": "o-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "keyboard",
-"name": "o-kb",
-"page": true,
-"settle": 0
-},
-{
-"do": "shot",
-"name": "o-rest",
-"settle": 0.3
-},
-{
-"do": "film",
-"name": "home-o",
+"do": "root",
+"name": "root",
 "shot": false,
 "settle": 0.8
 },
 {
-"do": "rotate",
-"to": "left",
-"name": "o-01-side",
-"settle": 2.2
-},
-{
-"do": "shot",
-"name": "o-01-side",
-"settle": 0
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
 },
 {
 "do": "spot",
-"name": "o-01-sidebox",
+"name": "sm",
 "page": true,
-"as": "f",
-"type": "field",
-"settle": 0
+"app": true,
+"as": "menu",
+"label": "Menu",
+"type": "button"
 },
 {
-"do": "rotate",
-"to": "portrait",
-"name": "o-01-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-01-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-01-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "right",
-"name": "o-02-side",
-"settle": 2.2
-},
-{
-"do": "shot",
-"name": "o-02-side",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-02-sidebox",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-02-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-02-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-02-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "o-03-side",
-"settle": 2.2
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-03-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-03-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-03-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "right",
-"name": "o-04-side",
-"settle": 2.2
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-04-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-04-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-04-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "o-05-side",
-"settle": 2.2
-},
-{
-"do": "shot",
-"name": "o-05-side",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-05-sidebox",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-05-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-05-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-05-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "right",
-"name": "o-06-side",
-"settle": 2.2
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-06-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-06-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-06-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "o-07-side",
-"settle": 2.2
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-07-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-07-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-07-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "right",
-"name": "o-08-side",
-"settle": 2.2
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-08-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-08-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-08-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "o-09-side",
-"settle": 2.2
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-09-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-09-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-09-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "right",
-"name": "o-10-side",
-"settle": 2.2
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-10-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-10-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-10-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "cut",
-"name": "cut",
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
 "shot": false,
-"settle": 0.3
+"settle": 1.3,
+"wait": 2
 },
 {
-"do": "keyboard",
-"name": "o-kb2",
-"page": true,
+"do": "wait",
+"seconds": 0.6,
+"name": "w",
+"shot": false,
 "settle": 0
+},
+{
+"do": "spot",
+"name": "sx",
+"page": true,
+"app": true,
+"as": "shut",
+"label": "Close",
+"type": "button"
+},
+{
+"do": "spot",
+"name": "sc",
+"page": true,
+"app": true,
+"as": "card",
+"has": "Can Artificial Minds Feel",
+"type": "button"
+},
+{
+"do": "list",
+"name": "shut-l",
+"page": true,
+"app": true,
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "seq",
+"name": "shut1",
+"page": true,
+"app": true,
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "shut",
+"at": 0.25
+},
+{
+"spot": "menu",
+"at": 0.85
+},
+{
+"spot": "card",
+"at": 1.5
+}
+],
+"settle": 2.4,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "seq",
+"name": "shut2",
+"page": true,
+"app": true,
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "shut",
+"at": 0.25
+},
+{
+"spot": "menu",
+"at": 0.7
+},
+{
+"spot": "card",
+"at": 1.2
+}
+],
+"settle": 2.4,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "seq",
+"name": "shut3",
+"page": true,
+"app": true,
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "shut",
+"at": 0.4
+},
+{
+"spot": "menu",
+"at": 1.0
+},
+{
+"spot": "card",
+"at": 1.6
+}
+],
+"settle": 2.4,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "seq",
+"name": "shut4",
+"page": true,
+"app": true,
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "shut",
+"at": 0.15
+},
+{
+"spot": "menu",
+"at": 0.6
+},
+{
+"spot": "card",
+"at": 1.1
+}
+],
+"settle": 2.4,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "seq",
+"name": "shutslow1",
+"page": true,
+"app": true,
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "shut",
+"at": 0.3
+}
+],
+"settle": 0.6,
+"shot": true
+},
+{
+"do": "tap",
+"name": "shutslow1-menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "tap",
+"name": "shutslow1-card",
+"page": true,
+"app": true,
+"has": "Can Artificial Minds Feel",
+"type": "button",
+"settle": 2.4,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "seq",
+"name": "shutslow2",
+"page": true,
+"app": true,
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "shut",
+"at": 0.3
+}
+],
+"settle": 0.6,
+"shot": true
+},
+{
+"do": "tap",
+"name": "shutslow2-menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "tap",
+"name": "shutslow2-card",
+"page": true,
+"app": true,
+"has": "Can Artificial Minds Feel",
+"type": "button",
+"settle": 2.4,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "vo",
+"name": "vl-more",
+"page": true,
+"app": true,
+"label": "Load more",
+"settle": 0
+},
+{
+"do": "vo",
+"name": "vl-card",
+"page": true,
+"app": true,
+"label": "A Likely Story",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "vo",
+"name": "vl-more2",
+"page": true,
+"app": true,
+"label": "Load more",
+"settle": 0.1
+},
+{
+"do": "speak",
+"name": "vl-stops",
+"page": true,
+"app": true,
+"settle": 0
+},
+{
+"do": "vo",
+"name": "vl-card2",
+"page": true,
+"app": true,
+"label": "A Likely Story",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
 }
 ],
 "duo": [
@@ -831,408 +1511,748 @@
 "settle": 0.8
 },
 {
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "o",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1,
-"page": true
-},
-{
-"do": "tap",
-"name": "s1",
-"label": "Found it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s2",
-"label": "Can’t find it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s3",
-"label": "I’m not sure",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s4",
-"label": "Behind my eyes",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s5",
-"label": "Can’t find it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s6",
-"label": "A thought",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "o-field",
-"type": "field",
-"settle": 1.5,
-"page": true
-},
-{
-"do": "type",
-"name": "o-t",
-"text": "A voice, and nobody",
-"settle": 1,
-"page": true
-},
-{
-"do": "spot",
-"name": "o-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "keyboard",
-"name": "o-kb",
-"page": true,
-"settle": 0
-},
-{
-"do": "shot",
-"name": "o-rest",
-"settle": 0.3
-},
-{
-"do": "film",
-"name": "home-o",
+"do": "root",
+"name": "root",
 "shot": false,
 "settle": 0.8
 },
 {
-"do": "rotate",
-"to": "left",
-"name": "o-01-side",
-"settle": 2.2
-},
-{
-"do": "shot",
-"name": "o-01-side",
-"settle": 0
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
 },
 {
 "do": "spot",
-"name": "o-01-sidebox",
+"name": "sm",
 "page": true,
-"as": "f",
-"type": "field",
-"settle": 0
+"app": true,
+"as": "menu",
+"label": "Menu",
+"type": "button"
 },
 {
-"do": "rotate",
-"to": "portrait",
-"name": "o-01-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-01-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-01-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "right",
-"name": "o-02-side",
-"settle": 2.2
-},
-{
-"do": "shot",
-"name": "o-02-side",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-02-sidebox",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-02-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-02-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-02-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "o-03-side",
-"settle": 2.2
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-03-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-03-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-03-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "right",
-"name": "o-04-side",
-"settle": 2.2
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-04-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-04-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-04-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "o-05-side",
-"settle": 2.2
-},
-{
-"do": "shot",
-"name": "o-05-side",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-05-sidebox",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-05-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-05-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-05-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "right",
-"name": "o-06-side",
-"settle": 2.2
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-06-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-06-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-06-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "o-07-side",
-"settle": 2.2
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-07-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-07-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-07-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "right",
-"name": "o-08-side",
-"settle": 2.2
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-08-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-08-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-08-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "o-09-side",
-"settle": 2.2
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-09-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-09-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-09-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "right",
-"name": "o-10-side",
-"settle": 2.2
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-10-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-10-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-10-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "cut",
-"name": "cut",
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
 "shot": false,
-"settle": 0.3
+"settle": 1.3,
+"wait": 2
 },
 {
-"do": "keyboard",
-"name": "o-kb2",
-"page": true,
+"do": "wait",
+"seconds": 0.6,
+"name": "w",
+"shot": false,
 "settle": 0
+},
+{
+"do": "spot",
+"name": "sx",
+"page": true,
+"app": true,
+"as": "shut",
+"label": "Close",
+"type": "button"
+},
+{
+"do": "spot",
+"name": "sc",
+"page": true,
+"app": true,
+"as": "card",
+"has": "Can Artificial Minds Feel",
+"type": "button"
+},
+{
+"do": "list",
+"name": "shut-l",
+"page": true,
+"app": true,
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "seq",
+"name": "shut1",
+"page": true,
+"app": true,
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "shut",
+"at": 0.25
+},
+{
+"spot": "menu",
+"at": 0.85
+},
+{
+"spot": "card",
+"at": 1.5
+}
+],
+"settle": 2.4,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "seq",
+"name": "shut2",
+"page": true,
+"app": true,
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "shut",
+"at": 0.25
+},
+{
+"spot": "menu",
+"at": 0.7
+},
+{
+"spot": "card",
+"at": 1.2
+}
+],
+"settle": 2.4,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "seq",
+"name": "shut3",
+"page": true,
+"app": true,
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "shut",
+"at": 0.4
+},
+{
+"spot": "menu",
+"at": 1.0
+},
+{
+"spot": "card",
+"at": 1.6
+}
+],
+"settle": 2.4,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "seq",
+"name": "shut4",
+"page": true,
+"app": true,
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "shut",
+"at": 0.15
+},
+{
+"spot": "menu",
+"at": 0.6
+},
+{
+"spot": "card",
+"at": 1.1
+}
+],
+"settle": 2.4,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "seq",
+"name": "shutslow1",
+"page": true,
+"app": true,
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "shut",
+"at": 0.3
+}
+],
+"settle": 0.6,
+"shot": true
+},
+{
+"do": "tap",
+"name": "shutslow1-menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "tap",
+"name": "shutslow1-card",
+"page": true,
+"app": true,
+"has": "Can Artificial Minds Feel",
+"type": "button",
+"settle": 2.4,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "seq",
+"name": "shutslow2",
+"page": true,
+"app": true,
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "shut",
+"at": 0.3
+}
+],
+"settle": 0.6,
+"shot": true
+},
+{
+"do": "tap",
+"name": "shutslow2-menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "tap",
+"name": "shutslow2-card",
+"page": true,
+"app": true,
+"has": "Can Artificial Minds Feel",
+"type": "button",
+"settle": 2.4,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "vo",
+"name": "vl-more",
+"page": true,
+"app": true,
+"label": "Load more",
+"settle": 0
+},
+{
+"do": "vo",
+"name": "vl-card",
+"page": true,
+"app": true,
+"label": "A Likely Story",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "vo",
+"name": "vl-more2",
+"page": true,
+"app": true,
+"label": "Load more",
+"settle": 0.1
+},
+{
+"do": "speak",
+"name": "vl-stops",
+"page": true,
+"app": true,
+"settle": 0
+},
+{
+"do": "vo",
+"name": "vl-card2",
+"page": true,
+"app": true,
+"label": "A Likely Story",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
 }
 ],
 "mini": [
@@ -1243,407 +2263,739 @@
 "settle": 0.8
 },
 {
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "o",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1,
-"page": true
-},
-{
-"do": "tap",
-"name": "s1",
-"label": "Found it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s2",
-"label": "Can’t find it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s3",
-"label": "I’m not sure",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s4",
-"label": "Behind my eyes",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s5",
-"label": "Can’t find it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s6",
-"label": "A thought",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "o-field",
-"type": "field",
-"settle": 1.5,
-"page": true
-},
-{
-"do": "type",
-"name": "o-t",
-"text": "A voice, and nobody",
-"settle": 1,
-"page": true
-},
-{
-"do": "spot",
-"name": "o-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "keyboard",
-"name": "o-kb",
-"page": true,
-"settle": 0
-},
-{
-"do": "shot",
-"name": "o-rest",
-"settle": 0.3
-},
-{
-"do": "film",
-"name": "home-o",
+"do": "root",
+"name": "root",
 "shot": false,
 "settle": 0.8
 },
 {
-"do": "rotate",
-"to": "left",
-"name": "o-01-side",
-"settle": 2.2
-},
-{
-"do": "shot",
-"name": "o-01-side",
-"settle": 0
+"do": "tap",
+"name": "h",
+"label": "Home",
+"settle": 1.5,
+"shot": false
 },
 {
 "do": "spot",
-"name": "o-01-sidebox",
+"name": "sm",
 "page": true,
-"as": "f",
-"type": "field",
-"settle": 0
+"app": true,
+"as": "menu",
+"label": "Menu",
+"type": "button"
 },
 {
-"do": "rotate",
-"to": "portrait",
-"name": "o-01-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-01-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-01-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "right",
-"name": "o-02-side",
-"settle": 2.2
-},
-{
-"do": "shot",
-"name": "o-02-side",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-02-sidebox",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-02-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-02-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-02-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "o-03-side",
-"settle": 2.2
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-03-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-03-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-03-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "right",
-"name": "o-04-side",
-"settle": 2.2
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-04-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-04-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-04-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "o-05-side",
-"settle": 2.2
-},
-{
-"do": "shot",
-"name": "o-05-side",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-05-sidebox",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-05-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-05-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-05-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "right",
-"name": "o-06-side",
-"settle": 2.2
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-06-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-06-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-06-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "o-07-side",
-"settle": 2.2
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-07-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-07-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-07-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "right",
-"name": "o-08-side",
-"settle": 2.2
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-08-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-08-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-08-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "o-09-side",
-"settle": 2.2
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-09-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-09-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-09-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "right",
-"name": "o-10-side",
-"settle": 2.2
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "o-10-up",
-"settle": 2.3
-},
-{
-"do": "shot",
-"name": "o-10-up",
-"settle": 0
-},
-{
-"do": "spot",
-"name": "o-10-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "cut",
-"name": "cut",
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
 "shot": false,
-"settle": 0.3
+"settle": 1.3,
+"wait": 2
 },
 {
-"do": "keyboard",
-"name": "o-kb2",
-"page": true,
+"do": "wait",
+"seconds": 0.6,
+"name": "w",
+"shot": false,
 "settle": 0
+},
+{
+"do": "spot",
+"name": "sx",
+"page": true,
+"app": true,
+"as": "shut",
+"label": "Close",
+"type": "button"
+},
+{
+"do": "spot",
+"name": "sc",
+"page": true,
+"app": true,
+"as": "card",
+"has": "Can Artificial Minds Feel",
+"type": "button"
+},
+{
+"do": "list",
+"name": "shut-l",
+"page": true,
+"app": true,
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "seq",
+"name": "shut1",
+"page": true,
+"app": true,
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "shut",
+"at": 0.25
+},
+{
+"spot": "menu",
+"at": 0.85
+},
+{
+"spot": "card",
+"at": 1.5
+}
+],
+"settle": 2.4,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "seq",
+"name": "shut2",
+"page": true,
+"app": true,
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "shut",
+"at": 0.25
+},
+{
+"spot": "menu",
+"at": 0.7
+},
+{
+"spot": "card",
+"at": 1.2
+}
+],
+"settle": 2.4,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "seq",
+"name": "shut3",
+"page": true,
+"app": true,
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "shut",
+"at": 0.4
+},
+{
+"spot": "menu",
+"at": 1.0
+},
+{
+"spot": "card",
+"at": 1.6
+}
+],
+"settle": 2.4,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "seq",
+"name": "shut4",
+"page": true,
+"app": true,
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "shut",
+"at": 0.15
+},
+{
+"spot": "menu",
+"at": 0.6
+},
+{
+"spot": "card",
+"at": 1.1
+}
+],
+"settle": 2.4,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "seq",
+"name": "shutslow1",
+"page": true,
+"app": true,
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "shut",
+"at": 0.3
+}
+],
+"settle": 0.6,
+"shot": true
+},
+{
+"do": "tap",
+"name": "shutslow1-menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "tap",
+"name": "shutslow1-card",
+"page": true,
+"app": true,
+"has": "Can Artificial Minds Feel",
+"type": "button",
+"settle": 2.4,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "seq",
+"name": "shutslow2",
+"page": true,
+"app": true,
+"taps": [
+{
+"spot": "more",
+"at": 0
+},
+{
+"spot": "shut",
+"at": 0.3
+}
+],
+"settle": 0.6,
+"shot": true
+},
+{
+"do": "tap",
+"name": "shutslow2-menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "tap",
+"name": "shutslow2-card",
+"page": true,
+"app": true,
+"has": "Can Artificial Minds Feel",
+"type": "button",
+"settle": 2.4,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "vo",
+"name": "vl-more",
+"page": true,
+"app": true,
+"label": "Load more",
+"settle": 0
+},
+{
+"do": "vo",
+"name": "vl-card",
+"page": true,
+"app": true,
+"label": "A Likely Story",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "until",
+"id": "menu-more",
+"name": "see",
+"max": 14,
+"from": 0.7,
+"to": 0.45,
+"shot": false,
+"settle": 0.5
+},
+{
+"do": "wait",
+"seconds": 1,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "spot",
+"name": "sp",
+"page": true,
+"app": true,
+"as": "more",
+"has": "Load more",
+"type": "button",
+"settle": 0
+},
+{
+"do": "vo",
+"name": "vl-more2",
+"page": true,
+"app": true,
+"label": "Load more",
+"settle": 0.1
+},
+{
+"do": "speak",
+"name": "vl-stops",
+"page": true,
+"app": true,
+"settle": 0
+},
+{
+"do": "vo",
+"name": "vl-card2",
+"page": true,
+"app": true,
+"label": "A Likely Story",
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
 }
 ]
 }
