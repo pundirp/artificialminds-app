@@ -16,6 +16,9 @@ final class Opening {
     private(set) var plays: Bool
     /// Its own time since its first picture, in milliseconds.
     private(set) var ms = 0.0
+    private(set) var arrival = 0.0
+    // Frozen-frame tests keep their original reference clock.
+    fileprivate let lead: Double = TestSwitch.openingAt == nil && !TestSwitch.uiTesting && Bundle.main.object(forInfoDictionaryKey: "AMNoArrival") == nil ? GlossArrival.duration : 0
     /// What Home has of the window, and its bar's drawn name, both in the window's points: null until Home is there. They follow a turn of
     /// the device; the time does not start again.
     private(set) var home = CGRect.null
@@ -57,7 +60,8 @@ final class Opening {
             passed += min(t * 3_600_000 - told, 50) / slow
             told = t * 3_600_000
             if let at = TestSwitch.openingAt { passed = min(passed, at) }
-            let now = LogoOpening.moment(passed, home: came)
+            if arrival < lead { arrival = min(passed, lead) }
+            let now = LogoOpening.moment(max(0, passed - lead), home: came.map { max(0, $0 - self.lead) })
             if now != ms { ms = now }
             if now >= LogoOpening.lifts, !lifts { lifts = true }
             if now >= LogoOpening.milliseconds { end("done") }
@@ -70,7 +74,7 @@ final class Opening {
         tabs = true
         if let early { return end(early) }
         // Whatever happens, Home never stays covered.
-        DispatchQueue.main.asyncAfter(deadline: .now() + (LogoOpening.milliseconds * slow + 1500 + (TestSwitch.openingAt == nil ? 0 : 20_000)) / 1000) { [weak self] in self?.end("late") }
+        DispatchQueue.main.asyncAfter(deadline: .now() + ((LogoOpening.milliseconds + lead) * slow + 1500 + (TestSwitch.openingAt == nil ? 0 : 20_000)) / 1000) { [weak self] in self?.end("late") }
     }
 
     func place(home: CGRect? = nil, logo: CGRect? = nil) {
@@ -176,6 +180,13 @@ private struct OpeningPicture: View {
                 .foregroundStyle(Theme.ink)
                 .frame(width: name.width, height: name.width * 276 / 2203)
                 .position(x: name.x, y: name.y).opacity(clear)
+                if opening.arrival < opening.lead, let drop = LogoOpening.drops(at: 0).first {
+                    let k = name.width / 2203
+                    GlossArrival(elapsed: opening.arrival,
+                                 destination: CGPoint(x: name.x + (drop.x - 1101.5) * k, y: name.y + (drop.y - 138) * k),
+                                 radius: drop.rx * k)
+                        .frame(width: window.width, height: window.height)
+                }
             }
             .frame(width: window.width, height: window.height)
             .offset(x: -all.minX, y: -all.minY)

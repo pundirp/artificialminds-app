@@ -115,7 +115,7 @@ enum TestSwitch {
     }
 #else
     static let uiTesting = false
-    static let offline = false
+    static let offline = true       // scratch: no film asks the live site
     static let netSlow = false
     static let netFail = false
     static let widgets = false
