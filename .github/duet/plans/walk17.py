@@ -5,7 +5,7 @@ P={}
 AT={"home":("index.html","Artificial Minds, home"),"feel":(PAGE[0],"Can artificial minds feel"),"law":("artificial-minds-and-the-law/artificial-minds-and-the-law.html","Artificial Minds, home"),
  "truck":("feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html","Artificial Minds, home"),"c1":(PAGE[1],"Artificial Minds, home"),"c5":(PAGE[5],"Artificial Minds, home"),"about":("about/about.html","Artificial Minds, home")}
 def GO(k,n=None,**k2): return V("live",n or "go-"+k,path=AT[k][0],has=AT[k][1],settle=1.6,**k2)
-SKIP=[V("live","skip",path="index.html#toggle-goatcounter",settle=3,shot=True),V("chrome","skip-l",settle=0),V("bar","skip-close",any=["Close","OK"],wait=5,settle=1)]
+SKIP=[V("live","first",path="index.html",has="Artificial Minds, home",settle=2)]     # the visit counter counts a device once a page and day; its switch in the page is a dialog that holds the walker
 MENU=lambda n,**k: V("burger",n,**dict(dict(settle=.9,shot=True),**k))
 M=lambda n,**k: V("menu",n,**dict(dict(settle=0),**k))
 IN=lambda n,h=None,**k: T(n,zone="Site",**dict(dict(settle=.9,shot=True),**(dict(has=h) if h else {}),**k))
@@ -42,6 +42,8 @@ def turns():
         if k=="law": a+=[EXPL(k+"-t-line"),M(k+"-t3")]
         a+=UPS(k+"-t-g",3,y1=.8,y2=.3)+[M(k+"-t4"),dict(ROT("portrait",k+"-t-up"),shot=True),M(k+"-t5"),dict(ROT("right",k+"-t-right"),shot=True),M(k+"-t6"),MENU(k+"-t-x"),dict(ROT("portrait",k+"-t-end"),shot=True),M(k+"-t7")]
     return a
+ALLOF=lambda n: V("list",n,all=True,settle=0)
+P["probe2"]=[{"all":SKIP+[GO("law"),MENU("q-open"),M("q-m"),ALLOF("q-l"),V("chrome","q-c",settle=0),DOWN("q-up",y1=.45,y2=.25),S("q-up2"),EXPL("q-line"),M("q-m2"),MORE("q-more"),M("q-m3"),V("speak","q-s",settle=0),GO("home"),MENU("q-hopen"),M("q-hm"),ALLOF("q-hl")]}]
 P["one"]=[{"all":SKIP+look("home",True)+look("law",True)+look("feel")+look("c1",True)+look("truck")},{"all":ways()+turns()}]
 OPENDUO=[V("duo","unfold",degrees=180,settle=2.5,shot=True)]
 P["duo"]=[{"duo":SKIP+OPENDUO+look("home",True)+look("law")+look("c1")+ways()[:20]+[V("duo","fold",degrees=0,settle=2)]}]
