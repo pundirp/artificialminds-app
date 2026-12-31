@@ -1,0 +1,1029 @@
+{
+"sea": [
+{
+"do": "live",
+"name": "se-tcanon-o",
+"path": "AI-future-canon/ai-future-canon.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "goto",
+"name": "se-tcanon-goto",
+"part": 0.66,
+"settle": 1
+},
+{
+"do": "drag",
+"name": "se-tcanon-s0-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-tcanon-s0-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-tcanon-s0-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tcanon-s0-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-tcanon-s0-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "edge",
+"name": "se-tcanon-s0-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
+},
+{
+"do": "middle",
+"name": "se-tcanon-s0-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-tcanon-s1-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-tcanon-s1-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-tcanon-s1-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tcanon-s1-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-tcanon-s1-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "edge",
+"name": "se-tcanon-s1-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
+},
+{
+"do": "middle",
+"name": "se-tcanon-s1-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-tcanon-s2-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-tcanon-s2-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-tcanon-s2-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tcanon-s2-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-tcanon-s2-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "edge",
+"name": "se-tcanon-s2-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
+},
+{
+"do": "middle",
+"name": "se-tcanon-s2-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-tcanon-s2-on",
+"x1": 0.5,
+"y1": 0.7,
+"x2": 0.5,
+"y2": 0.4,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 1,
+"hold": 0.15
+},
+{
+"do": "drag",
+"name": "se-tcanon-s3-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-tcanon-s3-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-tcanon-s3-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tcanon-s3-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-tcanon-s3-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "edge",
+"name": "se-tcanon-s3-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
+},
+{
+"do": "middle",
+"name": "se-tcanon-s3-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-tcanon-s4-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-tcanon-s4-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-tcanon-s4-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tcanon-s4-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-tcanon-s4-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "edge",
+"name": "se-tcanon-s4-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
+},
+{
+"do": "middle",
+"name": "se-tcanon-s4-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-tcanon-a0-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-tcanon-a0-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-tcanon-a0-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tcanon-a0-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-tcanon-a0-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "se-tcanon-a0-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-tcanon-a0-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-tcanon-a0-on",
+"x1": 0.5,
+"y1": 0.7,
+"x2": 0.5,
+"y2": 0.4,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 1,
+"hold": 0.15
+},
+{
+"do": "drag",
+"name": "se-tcanon-a1-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-tcanon-a1-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-tcanon-a1-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tcanon-a1-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-tcanon-a1-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "se-tcanon-a1-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-tcanon-a1-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-tcanon-a2-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-tcanon-a2-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-tcanon-a2-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tcanon-a2-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-tcanon-a2-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "se-tcanon-a2-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-tcanon-a2-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-tcanon-a3-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-tcanon-a3-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-tcanon-a3-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tcanon-a3-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-tcanon-a3-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "se-tcanon-a3-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-tcanon-a3-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-tcanon-a3-on",
+"x1": 0.5,
+"y1": 0.7,
+"x2": 0.5,
+"y2": 0.4,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 1,
+"hold": 0.15
+},
+{
+"do": "drag",
+"name": "se-tcanon-a4-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-tcanon-a4-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-tcanon-a4-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tcanon-a4-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-tcanon-a4-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "se-tcanon-a4-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-tcanon-a4-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-tcanon-c0-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-tcanon-c0-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-tcanon-c0-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tcanon-c0-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "drag",
+"name": "se-tcanon-c0-r0",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 900,
+"shot": false,
+"settle": 1.4
+},
+{
+"do": "drag",
+"name": "se-tcanon-c0-p0-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "tapxy",
+"name": "se-tcanon-c0-m0",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tcanon-c0-to0",
+"zone": "Site",
+"settle": 2.6,
+"shot": true,
+"has": "Artificial Minds and the Law",
+"type": "link"
+},
+{
+"do": "drag",
+"name": "se-tcanon-c0-r1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 900,
+"shot": false,
+"settle": 1.4
+},
+{
+"do": "drag",
+"name": "se-tcanon-c0-p1-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "tapxy",
+"name": "se-tcanon-c0-m1",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tcanon-c0-to1",
+"zone": "Site",
+"settle": 2.6,
+"shot": true,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "bar",
+"name": "se-tcanon-c0-b0",
+"any": [
+"BackButton"
+],
+"settle": 2.6,
+"shot": false
+},
+{
+"do": "bar",
+"name": "se-tcanon-c0-b1",
+"any": [
+"BackButton"
+],
+"settle": 2.6,
+"shot": false
+},
+{
+"do": "bar",
+"name": "se-tcanon-c0-b2",
+"any": [
+"BackButton"
+],
+"settle": 2.6,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-tcanon-c0-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-tcanon-c1-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-tcanon-c1-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-tcanon-c1-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tcanon-c1-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "drag",
+"name": "se-tcanon-c1-r0",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 900,
+"shot": false,
+"settle": 1.4
+},
+{
+"do": "drag",
+"name": "se-tcanon-c1-p0-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "tapxy",
+"name": "se-tcanon-c1-m0",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tcanon-c1-to0",
+"zone": "Site",
+"settle": 2.6,
+"shot": true,
+"has": "Artificial Minds and the Law",
+"type": "link"
+},
+{
+"do": "drag",
+"name": "se-tcanon-c1-r1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 900,
+"shot": false,
+"settle": 1.4
+},
+{
+"do": "drag",
+"name": "se-tcanon-c1-p1-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "tapxy",
+"name": "se-tcanon-c1-m1",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tcanon-c1-to1",
+"zone": "Site",
+"settle": 2.6,
+"shot": true,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "bar",
+"name": "se-tcanon-c1-b0",
+"any": [
+"BackButton"
+],
+"settle": 2.6,
+"shot": false
+},
+{
+"do": "bar",
+"name": "se-tcanon-c1-b1",
+"any": [
+"BackButton"
+],
+"settle": 2.6,
+"shot": false
+},
+{
+"do": "bar",
+"name": "se-tcanon-c1-b2",
+"any": [
+"BackButton"
+],
+"settle": 2.6,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-tcanon-c1-after",
+"settle": 0,
+"shot": true
+}
+],
+"seb": [
+{
+"do": "open",
+"name": "still-t-o",
+"path": "stillpoint/collection.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "goto",
+"name": "still-t-goto",
+"part": 0.66,
+"settle": 1.5
+},
+{
+"do": "tries",
+"name": "still-t-raw",
+"tool": "raw",
+"times": 8,
+"settle": 0
+},
+{
+"do": "spy",
+"name": "still-t-raw",
+"settle": 0
+},
+{
+"do": "tries",
+"name": "still-t-thumb",
+"tool": "thumb",
+"times": 8,
+"settle": 0
+},
+{
+"do": "spy",
+"name": "still-t-thumb",
+"settle": 0
+},
+{
+"do": "tries",
+"name": "still-t-element",
+"tool": "element",
+"times": 3,
+"settle": 0
+},
+{
+"do": "spy",
+"name": "still-t-element",
+"settle": 0
+}
+],
+"sec": [
+{
+"do": "open",
+"name": "canon-t-o",
+"path": "AI-future-canon/ai-future-canon.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "goto",
+"name": "canon-t-goto",
+"part": 0.66,
+"settle": 1.5
+},
+{
+"do": "tries",
+"name": "canon-t-raw",
+"tool": "raw",
+"times": 8,
+"settle": 0
+},
+{
+"do": "spy",
+"name": "canon-t-raw",
+"settle": 0
+},
+{
+"do": "tries",
+"name": "canon-t-thumb",
+"tool": "thumb",
+"times": 8,
+"settle": 0
+},
+{
+"do": "spy",
+"name": "canon-t-thumb",
+"settle": 0
+},
+{
+"do": "tries",
+"name": "canon-t-element",
+"tool": "element",
+"times": 3,
+"settle": 0
+},
+{
+"do": "spy",
+"name": "canon-t-element",
+"settle": 0
+}
+]
+}
