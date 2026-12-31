@@ -80,4 +80,18 @@ def brisk(p):   # the five as fast as somebody goes who knows them: a press as s
 def share(n="sh"):   # "Share this article" and its neighbours, filmed: is the press seen before it acts?
     return w.newmenu(w.OPENP("10",n+"-in",shot=False))+[w.END("ff",45,shot=False,settle=1.5),w.FILM("home-"+n)]+[x for j in (1,2,3) for x in [w.WAIT(.5),PG("quick",n+"%d"%j,has="Share this article",settle=1.4,shot=True)]+q.SHUTP]+[w.CUT,w.ROOT]
 P["five"]=[{k:PAD(k,A_+conv(y.all5("u",(3,3,3,3,3)))) for k in("se","mini")},{k:PAD(k,brisk("v")+conv(y.filmed("f"))+share()) for k in("se","mini")}]
+# ---- what the first run left open ----
+def sidefour(n="sf"):   # four lines, the phone on its side: line 4 has the cursor; is it in sight, and after a letter?
+    a=box(n,FOUR)
+    for j in (1,2,3): a+=[w.ROT("left",n+"%d-side"%j,settle=2.2),w.S(n+"%d-side"%j,settle=0)]+conv([y.V("type",n+"%d-letter"%j,text=" b",settle=1.5,shot=True)],side=True)+[BOX(n+"%d-box"%j),w.ROT("portrait",n+"%d-up"%j,settle=.3,burst=14,gap=.05)]
+    return a+[w.ROOT]
+def scrolls(p="sc"):   # Load more, then a finger that scrolls the cards after t seconds; the same finger with no Load more before it
+    D=dict(dy=-230,secs=.25); a=[]
+    for t in (.25,.5,.7,1.2,.25,.5,1.2): n="%s%03d-%d"%(p,round(t*100),len(a)); a+=opened()+[AP("seq",n,taps=[SP("more",0),SP("more",t,**D)],settle=1.4,shot=True)]
+    for j in (1,2): a+=opened()+[AP("seq",p+"none-%d"%j,taps=[SP("more",0,**D)],settle=1.4,shot=True)]
+    return a+[w.ROOT]
+P["place"].append({"se":scrolls(),"max":scrolls(),"duo":scrolls(),"mini":PAD("mini",scrolls())})
+P["five"].append({"se":PAD("se",sidefour()),"mini":PAD("mini",sidefour())})
+P["place"].append({"se":[],"max":sidefour(),"duo":sidefour(),"mini":[]})
+_p=P["place"]; P["place"]=[_p[0],{k:_p[3][k]+_p[4][k] for k in D4},_p[1],_p[2]]
 if __name__=="__main__": q.write(sys.argv[1],sys.argv[2],"live" in sys.argv)
