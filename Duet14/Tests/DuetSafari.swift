@@ -454,10 +454,10 @@ final class DuetSafari: XCTestCase {
                 return (at: Double(window.midY) - top, long: max(1, end - top))
             }
             var z = stand()
-            for _ in 0..<9 {
+            for _ in 0..<16 {
                 let left = goal * z.long - z.at
                 if abs(left) < high * 1.2 { break }
-                let some = max(1, min(14, Int(abs(left) / each * 0.85)))
+                let some = max(1, min(7, Int(abs(left) / each * 0.7)))
                 for _ in 0..<some { pull(left > 0 ? -high * 0.55 : high * 0.55, secs: 0.09, hold: 0); nap(0.35); n += 1 }
                 nap(1.8); let y = stand(); each = max(150, abs(y.at - z.at) / Double(some)); z = y
             }

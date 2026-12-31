@@ -39,12 +39,13 @@ def away(k):
     return a
 P["two"]=[{k:(turned(k)[:20] if k!="se" else turned(k))+away(k)+side(k) for k in("se","max","mini")}]
 FIRST="The first read told the footman"
+TMENU=lambda k,n: V("tapxy",n,settle=1.3,shot=False,**dict(se=dict(x=.908,y=.0635),max=dict(x=.92,y=.0886),duo=dict(x=.745,y=.033),mini=dict(x=.88,y=.07))[k])   # by its place on the glass: the list of things gives the band a wrong place after a scroll
 def doors(k,go="open"):   # into chapter four from Search and from Contents; to another page and back
     a=[]
     for r in (1,2):
         q=k+"-s%d"%r; a+=[V(go,q,path="site-map/site-map.html#search",has="Everything on Artificial Minds",settle=2.2,shot=r==1),T(q+"-field",type="field",settle=.8),V("type",q+"-t",text=("footman","second read")[r-1],settle=1.8,shot=True,list=r==1),T(q+"-to",has=FIRST,type="link",settle=1.2,shot=True),S(q+"-in",settle=1.2),SPY(q)]+[DOWN(q+"-d%d"%i,y1=.78,y2=.3,speed=800,hold=.15,settle=1.0,shot=True) for i in range(5)]+[SPY(q+"-on")]
         q=k+"-m%d"%r; a+=[V(go,q,path="site-map/site-map.html",has="Everything on Artificial Minds",settle=2),T(q+"-to",has=FIRST,type="link",settle=1.2,shot=True),S(q+"-in",settle=1.2),SPY(q)]+[DOWN(q+"-u%d"%i,y1=.3,y2=.75,speed=800,hold=.15,settle=1.0,shot=True) for i in range(4)]+[SPY(q+"-up")]
-    q=k+"-b"; a+=[(CO if go=="open" else LI)(q+"-o")]+[DOWN(q+"-d%d"%i,y1=.78,y2=.3,speed=800,hold=.15,settle=1.0,shot=False) for i in range(5)]+[PULL(q),S(q+"-before"),MENU(q+"-menu",shot=False),IN(q+"-to","Can Artificial Minds Feel",type="link",settle=2.4),SBACK(q+"-back",settle=2),SPY(q)]+[DOWN(q+"-e%d"%i,y1=.78,y2=.3,speed=800,hold=.15,settle=1.0,shot=i<2) for i in range(5)]+[SPY(q+"-on")]
+    q=k+"-b"; a+=[(CO if go=="open" else LI)(q+"-o")]+[DOWN(q+"-d%d"%i,y1=.78,y2=.3,speed=800,hold=.15,settle=1.0,shot=False) for i in range(5)]+[PULL(q),S(q+"-before"),dict(TMENU(k,q+"-menu"),shot=True),IN(q+"-to","Can Artificial Minds Feel",type="link",settle=2.4),SBACK(q+"-back",settle=2),SPY(q)]+[DOWN(q+"-e%d"%i,y1=.78,y2=.3,speed=800,hold=.15,settle=1.0,shot=i<2) for i in range(5)]+[SPY(q+"-on")]
     return a
 ZP=[LI("z-o"),V("bar","z-menu",any=["MoreMenuButton","PageFormatMenuButton","Page Menu"],settle=1.6,shot=True),V("chrome","z-c1",settle=0),V("bar","z-zoom",any=["Page Zoom","Zoom","Text Size","TextSize"],settle=1.6,shot=True),V("chrome","z-c2",settle=0)]
 P["three"]=[{k:ZP+doors(k) for k in("se","max","duo","mini")}]
@@ -77,6 +78,23 @@ def calm21(k):
 P["five"]=[dict({k:(turned(k)[:20] if k!="se" else turned(k)[:40])+away(k)+side(k) for k in("se","max","mini")},duo=duo21()),{k:calm21(k) for k in("se","max","duo","mini")}]
 def slow(n,go=LI): return [go(n+"-o",settle=2.5)]+[DOWN(n+"-%d"%i,y1=.78,y2=.42,speed=600,hold=.2,settle=1.8) for i in range(6)]
 P["six"]=[dict({k:tops(k+"-top")+(turned(k)[:20] if k!="se" else turned(k)[:40]) for k in("se","max","mini")},duo=tops("duo-top")+duo21()),{k:away(k)+side(k) for k in("se","max","mini")},{k:calm21(k)+doors(k) for k in("se","max","duo","mini")},{k:ZP for k in("se","max","mini")}]
+SW=lambda n: V("edge",n,mode="raw",x=1,secs=.3,settle=2.4)
+CARDS4=("Artificial Minds and the Law","Can Artificial Minds Feel","A Likely Story")
+def nine(k,page,frac,inline=None,go="live"):   # five times the swipe; then through three articles and back again, twice
+    q=k+"-9"+page; a=[V(go,q+"-o",path=AT[page][0],has="Artificial Minds, home",settle=2.5),V("goto",q+"-goto",part=frac,settle=1)]
+    LEAVE=lambda n: ([T(n+"-tap",has=inline,type="link",settle=2.6)] if inline else [TMENU(k,n+"-menu"),IN(n+"-tap","Can Artificial Minds Feel",type="link",settle=2.6,shot=False)])
+    if inline: a+=[V("spot",q+"-spot",**{"as":"l","bring":True,"settle":.8,"has":inline,"type":"link"})]
+    else: a+=[PULL(q)]
+    if go=="live":
+        for i in range(5): n=q+"-s%d"%i; a+=[MID(n+"-before")]+LEAVE(n)+[S(n+"-there",settle=0),SW(n+"-swipe"),MID(n+"-after")]
+        for i in range(0 if inline else 5): n=q+"-a%d"%i; a+=[MID(n+"-before")]+LEAVE(n)+[S(n+"-there",settle=0),SBACK(n+"-back",settle=2.2,shot=False),MID(n+"-after")]
+    for i in range(2 if go!="live" else 1):
+        n=q+"-c%d"%i; a+=[MID(n+"-before")]+LEAVE(n)
+        for j,c in enumerate(CARDS4): a+=[DOWN(n+"-r%d"%j,y1=.75,y2=.35,speed=900,settle=1.4,shot=False),PULL(n+"-p%d"%j),TMENU(k,n+"-m%d"%j),IN(n+"-to%d"%j,c,type="link",settle=2.6,shot=False)]
+        for j in range(4): a+=[SBACK(n+"-b%d"%j,settle=2.6,shot=False)]
+        a+=[MID(n+"-after")]+([SPY(n)] if go!="live" else [])
+    return a
+P["nine"]=[{k:nine(k,"still",.66)+nine(k,"canon",.66) for k in("se","max")},{k:nine(k,"talk",.87,"Folding a Protein, Folding a Shirt") for k in("se","max")},{k:nine(k,"talk",.66,go="open")+nine(k,"still",.66,go="open")+nine(k,"canon",.66,go="open") for k in("se","max")}]
 P["film"]=[{"se":SKIP+[FILM("film-one")]+slow("f1")+slow("f2")+[CUT,CO("f3-o"),FILM("film-two"),PARK("f3-c0",0,.9),PARK("f3-c1",1,.9),PARK("f3-c5",5,.9),CUT,SPY("f3")]}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)

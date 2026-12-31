@@ -2,7 +2,7 @@ Brief 21: turned, put away, on its side, open Duo, Reduce Motion, Search and Con
 app: artificial-minds.org, live
 devices: se max duo mini
 site: 6239efff2ba05d7d1c8c45ef1b21ae3c1c6dcacf
-wait: 300
+wait: 240
 where: mac
 also-publish: 
-try: 200701
+try: 202305
