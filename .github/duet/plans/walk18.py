@@ -287,8 +287,38 @@ def cards3():   # what one try left open: a held card, and a second press on Loa
     for j,g in enumerate((.45,.45,.45,.3,.7)): a+=[w.MENU(),SEEC("more",id="menu-more"),w.WAIT(1),AP("spot","sp",**{"as":"more","has":"Load more","type":"button"}),AP("seq","lo%d"%j,taps=[{"spot":"more","at":0},{"spot":"more","at":g}],settle=2,shot=True),w.ROOT]+w.H()
     return a+[w.ROOT]
 P["mix2"]=[{"se":A_+cards3()+likely(),"mini":pad_(A_+likely()),"ipad":pad_(A_+incontents(True))},{"se":inmenu(),"mini":pad_(foot())+tryagain(),"ipad":pad_(inmenu()+more())},{"se":foot("8")+tryagain(),"mini":pad_([w.FRESH]+widget([0,1,2,3])),"ipad":pad_(sizes(pad=True))},{"se":[w.FRESH]+widget([0,1]),"mini":[],"ipad":pad_(spoken()+sidecards())}]
+# ---- job 6: an hour without a plan (and the links inside the experiments) ----
+LK=lambda n,has,**k: w.T(n,has=has,type="link",web=True,wait=3,settle=2.8,hit=False,**k)
+FEND=lambda n: w.END(n,8,settle=1.2)
+ARR_=lambda n: w.T(n,id="reader-back",wait=2,settle=2)
+def chain(p="ch",pad=False):   # through all five by the black buttons at their feet, then to the essay, then back
+    a=XP(1,p+"1")+conv(y.mirror(p+"m",line=None,each=False,look=False,start=False))+[FEND(p+"1-foot"),LK(p+"2","Next experiment"),LS(p+"2-l")]
+    a+=conv([y.T("s","Start",settle=1)]+sum([[y.V("card","g",want="right",settle=1.35),y.T("n","Next" if k<7 else "See results",settle=1.1)] for k in range(8)],[]))+[FEND(p+"2-foot"),LK(p+"3","Next experiment")]
+    a+=conv(y.grammar(p+"g",start=False))+[FEND(p+"3-foot"),LK(p+"4","Next experiment"),FEND(p+"4-low"),LK(p+"4-gallery","Still Point"),LS(p+"4-gallery-l"),SWB(p+"4-gallery-back")]
+    a+=conv(y.movie(p+"v",start=False))+[FEND(p+"4-foot"),LK(p+"5","Next experiment")]+conv([y.LQ("b","black",4),y.LQ("r","red",7),y.T("m",y.MEAN,settle=1.4)])+[FEND(p+"5-foot"),LK(p+"-essay","Back to the essay"),LS(p+"-essay-l"),w.NUDGE("nn",shot=False),SWB(p+"-essay-out"),SWB(p+"-essay-out2"),w.ROOT]
+    a+=fromessay(1,p+"e")+[FEND(p+"e-foot")]+conv(y.mirror(p+"n",line=None,each=False,look=False,start=False))+[FEND(p+"e-foot2"),LK(p+"e-next","Next experiment"),SWB(p+"e-back"),w.S(p+"e-where",settle=.5),SHUTX(p+"e-x"),w.ROOT]
+    a+=fromessay(3,p+"f")+conv(y.grammar(p+"h",start=False))+[FEND(p+"f-foot"),LK(p+"f-card","The Mirror Search"),SHUTX(p+"f-x"),MOVED(p+"f"),w.ROOT]
+    return a
+def opened():   # what folds open at the end of an experiment
+    a=XP(1,"ap")+conv(y.mirror("apm",line="What I found",each=False,look=False,start=False)+[y.T("ap-table","Your exact steps and answers",type="button",settle=1.3,shot=True),y.DOWN("ap-table-d"),y.T("ap-src","Sources",type="button",settle=1.3,shot=True),y.DOWN("ap-src-d")])+[LS("ap-l"),w.ROOT]
+    for i in (3,4,5):
+        a+=XP(i,"as%d"%i)+(conv(y.grammar("asg",start=False)) if i==3 else conv(y.movie("asv",start=False)) if i==4 else conv([y.LQ("b","black",4),y.LQ("r","red",7),y.T("m",y.MEAN,settle=1.4)]))+[FEND("as%d-foot"%i)]+(conv([y.T("as%d-src"%i,"Sources",type="button",settle=1.3,shot=True),y.DOWN("as%d-src-d"%i)]) if i==5 else [])+[w.ROOT]
+    return a
+def wander():   # as somebody who opens the app for the first time
+    a=[w.FRESH,w.LAUNCH("w-open",settle=1),w.S("w-open2",settle=2),w.DOWN("w-down1"),w.DOWN("w-down2"),w.DOWN("w-down3"),w.tab("Home","w-home-again",settle=1.5),w.T("w-intro-shut",id="intro-close",wait=2,settle=1.5)]
+    a+=[w.T("w-band5",id="band-5",wait=2,settle=1.6,scroll=True),w.T("w-band6",id="band-6",wait=2,settle=1.6,scroll=True),w.T("w-read",id="open-card-read",wait=2,settle=3)]
+    a+=[w.DOWN("w-e%d"%k,settle=1.2) for k in range(1,7)]+[w.NUDGE("w-nudge"),w.B("Search","w-search",wait=2,settle=1.6),w.TYPE("octopus","w-typed",settle=1.8),w.T("w-found",id="search-row",wait=2,settle=3),ARR_("w-found-back"),SHUTX("w-search-shut"),w.ROOT]+w.H()+[w.S("w-home-after")]
+    a+=[w.T("w-continue",id="continue-reading",wait=2,settle=3),w.END("w-end",45,settle=1.5),w.LIST("w-end-l"),w.tab("Home","x",shot=False),w.ROOT]+w.H()+[w.S("w-home-end",settle=1)]
+    a+=[w.tab("Gallery","w-gal",settle=2),w.T("w-about",has="About Still Point",wait=2,settle=2),w.DOWN("w-about-d"),w.T("w-about-shut",has="About Still Point",wait=2,settle=1.5,scroll=True),w.T("w-pic",id="gallery-today",wait=3,settle=2.5,scroll=True),w.XY(.5,.4,"w-pic-double",double=True,settle=1.5),w.XY(.5,.4,"w-pic-double2",double=True,settle=1.5),{"do":"drag","x1":.5,"y1":.35,"x2":.5,"y2":.8,"hold":0,"seconds":.25,"name":"w-pic-pull","settle":2},w.ROOT]
+    a+=[w.B("Menu","w-menu",wait=2,settle=1.6),w.T("w-field",id="menu-field",wait=2,settle=1.4),w.TYPE("mirror","w-menu-typed",settle=1.8),w.T("w-menu-row",id="search-row",wait=2,settle=3),w.ROOT,w.B("Share","w-share",wait=2,settle=1.6),w.T("sc",id="share-close",wait=2,settle=1,shot=False)]
+    return a+w.SETT("w-set")+[w.T("w-about-am",has="About Artificial Minds",wait=2,settle=3),w.DOWN("w-about-am-d"),w.DOWN("w-about-am-d2"),w.LIST("w-about-l"),w.ROOT]
+P["free"]=[{"se":wander(),"max":A_+chain(),"mini":pad_(wander())},{"se":chain(),"max":opened(),"mini":pad_(chain())},{"se":opened(),"max":wander(),"mini":pad_(opened())}]
+P["mix3"]=[{"se":A_+keyturn()+solo(),"max":A_+sidelines()+keyturn(),"duo":A_+keyturn()},{"se":[w.HOST("motion","reduced")]+conv(y.filmed("m"))+[w.HOST("motion","full")],"max":foot(),"duo":foot()},{"se":[],"max":likely()+tryagain(),"duo":still_()},{"se":[],"max":[w.FRESH]+widget([0,1,2]),"duo":solo()}]
 def write(name,out,live=False):
-    R=P[name]; os.makedirs(out,exist_ok=True)
+    R=P[name]
+    for k in R[0]:   # the first round opens the app
+        if R[0][k] and not any(x.get("do") in("launch","swap","leave") for x in R[0][k][:4]): R[0][k]=A_+R[0][k]
+    os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)
     for i,d in enumerate(R+([] if live else [{"end":[]}]),1): json.dump(d,open(f"{out}/{i}.json","w"),indent=0,ensure_ascii=False)
     print([{k:len(v) for k,v in r.items()} for r in R])
