@@ -651,6 +651,7 @@ struct HomeBands: View {
                 .knownTo(list)
             }
             .modifier(NoteHomeTop(cards: cards))
+            .task { await sweepNow(proxy) }
             .onAppear {
                 // Back to the band that was at the top before the layout changed (a turn of the phone, a relaunch).
                 if let top = model.homeTopCard { DispatchQueue.main.async { proxy.scrollTo(top, anchor: .top) } }
@@ -667,6 +668,36 @@ struct HomeBands: View {
             open = model.openHomeCard
             if !unrolled { unrolled = true }
         }
+        .overlay(alignment: .topLeading) { Text(sweep).font(.system(size: 1)).frame(width: 2, height: 2).accessibilityIdentifier("sweep").accessibilityLabel(sweep) }
+    }
+    @State private var sweep = "none"
+
+    private func sweepNow(_ proxy: ScrollViewProxy) async {
+        guard let asked = ProcessInfo.processInfo.environment["LOOK_SWEEP"], sweep == "none" else { return }
+        let parts = asked.split(separator: ",").compactMap { Int($0) }, way = ProcessInfo.processInfo.environment["LOOK_WAY"] ?? ""     // card, seconds
+        sweep = "began"
+        try? await Task.sleep(for: .seconds(3))
+        var bad: [String] = [], n = 0, short: [String] = [], rises: [String] = [], paths: [String] = []
+        let began = Date()
+        while Date().timeIntervalSince(began) < Double(parts[1]) {
+            let card = cards[n % 3 == 2 ? 9 : parts[0]], d = 40 + (n * 37) % 1110
+            proxy.scrollTo(card.id, anchor: .bottom)
+            try? await Task.sleep(for: .milliseconds(300))
+            toggle(card)
+            try? await Task.sleep(for: .milliseconds(d))
+            let before = list.lookAt
+            if d > 1000, let past = list.past(card.id), abs(past) > 2, before.y < before.length - before.window - 2 { short.append("\(d)ms \(Int(past)) at \(Int(before.y)) of \(Int(before.length)) in \(Int(before.window))") }
+            if way == "tab" { model.backToTop = BackToTop(tab: .home, count: model.backToTop.count + 1) } else { model.goHome() }
+            var path: [Int] = []
+            for _ in 0..<(way == "tab" ? 13 : 11) { try? await Task.sleep(for: .milliseconds(100)); path.append(Int(list.lookAt.y)) }
+            let at = list.lookAt
+            n += 1
+            if n % 25 == 3 { paths.append("\(d)ms \(path)") }
+            if zip(path, path.dropFirst()).contains(where: { $1 > $0 + 2 }) { rises.append("\(d)ms \(path)") }
+            if at.y > 1 { bad.append("\(d)ms: from \(Int(before.y)) to \(Int(at.y)) path \(path)") }
+            if open != nil { open = nil; model.openHomeCard = nil; try? await Task.sleep(for: .milliseconds(300)) }
+        }
+        sweep = "done \(n) tries, \(bad.count) wrong, \(short.count) cards not reached \(short.prefix(3)): " + bad.prefix(8).joined(separator: " / ") + " RISES \(rises.count) \(rises.prefix(4)) PATHS " + paths.joined(separator: " ")
     }
 
     /// The card opens with its picture there and its words after; closing, it goes at once, inside its shrinking place.
@@ -735,6 +766,36 @@ struct HomeSplit: View {
     /// How far the open card's grey reaches past its words.
     private let reach: CGFloat = 12
 
+    @State private var sweep = "none"
+
+    private func sweepNow(_ proxy: ScrollViewProxy) async {
+        guard let asked = ProcessInfo.processInfo.environment["LOOK_SWEEP"], sweep == "none" else { return }
+        let parts = asked.split(separator: ",").compactMap { Int($0) }, way = ProcessInfo.processInfo.environment["LOOK_WAY"] ?? ""     // card, seconds
+        sweep = "began"
+        try? await Task.sleep(for: .seconds(3))
+        var bad: [String] = [], n = 0, short: [String] = [], rises: [String] = [], paths: [String] = []
+        let began = Date()
+        while Date().timeIntervalSince(began) < Double(parts[1]) {
+            let card = cards[n % 3 == 2 ? 9 : parts[0]], d = 40 + (n * 37) % 1110
+            proxy.scrollTo(card.id, anchor: .bottom)
+            try? await Task.sleep(for: .milliseconds(300))
+            model.openHomeCard = card.id; withAnimation(Theme.change()) { open = card.id }
+            try? await Task.sleep(for: .milliseconds(d))
+            let before = list.lookAt
+            if d > 1000, false, let past = list.past(card.id), abs(past) > 2, before.y < before.length - before.window - 2 { short.append("\(d)ms \(Int(past)) at \(Int(before.y)) of \(Int(before.length)) in \(Int(before.window))") }
+            if way == "tab" { model.backToTop = BackToTop(tab: .home, count: model.backToTop.count + 1) } else { model.goHome() }
+            var path: [Int] = []
+            for _ in 0..<(way == "tab" ? 13 : 11) { try? await Task.sleep(for: .milliseconds(100)); path.append(Int(list.lookAt.y)) }
+            let at = list.lookAt
+            n += 1
+            if n % 25 == 3 { paths.append("\(d)ms \(path)") }
+            if zip(path, path.dropFirst()).contains(where: { $1 > $0 + 2 }) { rises.append("\(d)ms \(path)") }
+            if at.y > 1 { bad.append("\(d)ms: from \(Int(before.y)) to \(Int(at.y)) path \(path)") }
+            if open != nil { open = nil; model.openHomeCard = nil; try? await Task.sleep(for: .milliseconds(300)) }
+        }
+        sweep = "done \(n) tries, \(bad.count) wrong, \(short.count) cards not reached \(short.prefix(3)): " + bad.prefix(8).joined(separator: " / ") + " RISES \(rises.count) \(rises.prefix(4)) PATHS " + paths.joined(separator: " ")
+    }
+
     var body: some View {
         let listWidth = width >= 1000 ? min(520, width * 0.4) : min(400, max(300, width * 0.42))
         let band = CGFloat(width >= 1000 ? Layout.wideBandHeight : Layout.splitBandHeight)
@@ -773,6 +834,7 @@ struct HomeSplit: View {
                 .knownTo(list)
             }
             .modifier(NoteHomeTop(cards: cards))
+            .task { await sweepNow(proxy) }
             .onAppear { if let top = model.homeTopCard { DispatchQueue.main.async { proxy.scrollTo(top, anchor: .top) } } }
             .onChange(of: model.backToTop) { _, r in
                 // The logo: no card chosen, the introduction beside the list, both at their tops.
@@ -816,6 +878,7 @@ struct HomeSplit: View {
         .padding(.leading, 16)
         .padding(.trailing, 28 - reach)
         .onAppear { open = model.openHomeCard }
+        .overlay(alignment: .topLeading) { Text(sweep).font(.system(size: 1)).frame(width: 2, height: 2).accessibilityIdentifier("sweep").accessibilityLabel(sweep) }
     }
 }
 
