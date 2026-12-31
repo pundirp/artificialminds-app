@@ -250,6 +250,13 @@ def live():   # the same hand on the live site itself: the places come from the 
     for k,(a,b,dy,ms) in enumerate(((50,57,0,1200),(57,20,0,150),(20,80,-220,600),(80,120,0,400),(99,-20,0,400),(1,40,40,500),(40,41,0,300),(41,70,300,500))):
         x=px(a); y=s["gy"]; H("m "+P(x-30,y-60),"go 120 "+P(x,y),"w 150","d","w 60",f"go {ms} "+P(px(b),y+dy),"w 250"); snap(f"live-{k+1}-held-{min(99,max(1,b))}"); H("u"); time.sleep(1.1); H("m "+P(s["w"]/2,12)); time.sleep(.5); snap(f"live-{k+1}-after-{min(99,max(1,b))}")
     say("  the names by number:",{k:js("return GALLERY[arguments[0]-1].title",k) for k in(57,20,80,99,1,40,41,70)})
+def heldpic():   # pictures from the Mac's bare engine, where a picture of a page is not white: the marker before, held, and as it stays
+    sh("swiftc","-swift-version","5","-O",".github/duet/web.swift","-o",".duet/web",t=240); import mac14; w=mac14.E(); base=LOCAL+"stillpoint/collection.html"
+    w.do("POST","/window/rect",{"width":760,"height":508}); ids=IDS or idl(); w.do("POST","/url",{"url":base+"#"+ids[49]}); time.sleep(3)
+    g=w.js("var r=document.getElementById('tick').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]"); say("marker",g)
+    def shot(n): w.shot(n); say(n,w.js("return [document.getElementById('measure').className,document.getElementById('num').textContent,document.getElementById('gnum').textContent]"))
+    shot("eng-before"); w.mouse([{"type":"pointerMove","duration":60,"x":g[0],"y":g[1]},{"type":"pointerDown","button":0},{"type":"pointerMove","duration":300,"x":g[0]+80,"y":g[1]}]); time.sleep(.8); shot("eng-held")
+    w.p.kill()
 def film():   # a film of eight drags, for the eye
     window(180,110,760,560); opened(); f=os.path.abspath(OUT+"drags.mov"); q=subprocess.Popen(["screencapture","-v","-V","24","-C","-x","-R","180,110,760,560",f]); time.sleep(2.5)
     for nme,st,at,pa in (("f1","middle",(0,0),[(1500,90,0)]),("f2","same",(0,0),[(300,-160,0)]),("f3","same",(0,0),[(900,200,-150)]),("f4","same",(24,0),[(600,-120,0)]),("f5","same",(0,0),[(400,("r",120),0)]),("f6","same",(0,0),[(1200,("l",17),0)])): drag(nme,st,at,pa)
@@ -268,7 +275,7 @@ B.quick=function(){var h=0,s=0;[].forEach.call(document.querySelectorAll('main b
  B.f.push([Math.round(performance.now()*10)/10,b.isConnected&&B.vis(b)?1:0,b.classList.contains('am-over')?1:0,b.classList.contains('am-held')?1:0,+m,c,l?getComputedStyle(l).webkitTextStrokeWidth:'',B.quick(),+getComputedStyle(b).opacity])})(0);
 return 'laid'"""
 FIND=r"""
-var w=arguments[0],k=arguments[1]||0,B=window.__b,l=[].filter.call(document.querySelectorAll('button,a,[role=button]'),function(e){return B.vis(e)&&B.words(e).indexOf(w)==0&&!e.matches(':disabled,[aria-disabled=true]')&&!e.inert&&getComputedStyle(e).opacity>.95&&!e.classList.contains('spent')});var e=l[k];if(!e)return null;
+var w=arguments[0],k=arguments[1]||0,B=window.__b,l=[].filter.call(document.querySelectorAll('button,a,summary,[role=button]'),function(e){return B.vis(e)&&B.words(e).indexOf(w)==0&&!e.matches(':disabled,[aria-disabled=true]')&&!e.inert&&getComputedStyle(e).opacity>.95&&!e.classList.contains('spent')});var e=l[k];if(!e)return null;
 var r=e.getBoundingClientRect(),far=r.top<4||r.bottom>innerHeight-4;if(far){e.scrollIntoView({block:'center',behavior:'instant'});r=e.getBoundingClientRect()}B.b=e;
 return {x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,h:r.height,far:far,black:e.classList.contains('am-black'),soft:e.classList.contains('am-soft'),over:e.classList.contains('am-over'),bg:getComputedStyle(e,'::before').backgroundColor,ink:e.querySelector('.am-label')?getComputedStyle(e.querySelector('.am-label')).webkitTextStrokeWidth:'',focus:document.activeElement===e,ring:e.matches(':focus-visible'),t:B.words(e),top:screenY+outerHeight-innerHeight,left:screenX,go:e.tagName=='A'}"""
 GREY="var B=window.__b,o=[];[].forEach.call(document.querySelectorAll('main button,main a.am-soft'),function(e){if(B.vis(e)&&!e.closest('.apx')&&(e.matches(':disabled,[aria-disabled=true]')||+getComputedStyle(e).opacity<.9))o.push(B.words(e)+' '+getComputedStyle(e).opacity)});return o"
@@ -401,7 +408,17 @@ def other():
                 r=after(w,p,None,1.4); c1=js("return [document.querySelectorAll('main li,.cr li,#readon li').length,[].filter.call(document.querySelectorAll('.cr-card,.cr li,li'),__b.vis).length,!!document.querySelector('#share-panel:popover-open'),location.pathname.split('/').pop()]"); cl=len([e for e in (r or [[],[]])[1] if e[1]=="click"]); say(f"    {w} {how}: clicks {cl}, before {c0}, after {c1}"); None
                 H("key 53"); time.sleep(.6)
                 if not js("return location.pathname").endswith(path.split("/")[-1]): say("      LEFT THE PAGE"); visit(path,2.5); js(BREC)
-JOBS=dict(probe=probe,small=small,full=full,wide=wide,ground=ground,broken=broken,arrows=arrows,second=second,beside=beside,film=film,live=live,black=black,quickly=quickly,twice=twice,bykeys=bykeys,filmb=filmb,calm=lambda: say('  reduce motion',js("return matchMedia('(prefers-reduced-motion:reduce)').matches")),other=other)
+def own():   # one button of the page itself, once and doubled, and how often it counted
+    window(0,25,1024,740)
+    ST="var c=document.getElementById('clip-box'),d=document.getElementById('full-table'),s=document.getElementById('share-panel');return {full:c?!c.hidden:null,table:d?d.open:null,chip:[].filter.call(document.querySelectorAll('.chip'),function(e){return e.getAttribute('aria-pressed')=='true'||e.classList.contains('on')||e.classList.contains('active')||e.getAttribute('aria-selected')=='true'}).map(__b.words),shown:[].filter.call(document.querySelectorAll('main li,main article,main .book,main .row'),__b.vis).length,share:!!s&&s.matches(':popover-open'),page:location.pathname.split('/').pop()+location.hash}"
+    for k,ws in (("canon",["Fiction","Nonfiction","All 50","See the full ranking"]),("talk",["The whole page at full","Close"]),("finch",["Share this article","Copy link"]),("story",["Humanize"])):
+        for how in ("click","double","triple"):
+            visit(OTHER[k][0]+("#"+OTHER[k][1] if OTHER[k][1] else ""),2.2); js(BREC); say("  PAGE",k,how)
+            for w in ws:
+                a=js(ST); q=press2(w,"click" if w in("Share this article",) else how)
+                if not q: continue
+                r=after(w,q,None,1.2); say(f"    {w} {how}: clicks",len([e for e in (r or [[],[]])[1] if e[1]=="click"]),"| before",a,"| after",js(ST))
+JOBS=dict(own=own,probe=probe,small=small,full=full,wide=wide,ground=ground,broken=broken,arrows=arrows,second=second,beside=beside,film=film,live=live,heldpic=heldpic,black=black,quickly=quickly,twice=twice,bykeys=bykeys,filmb=filmb,calm=lambda: say('  reduce motion',js("return matchMedia('(prefers-reduced-motion:reduce)').matches")),other=other)
 if __name__=="__main__":
     start()
     for j in sys.argv[1:]:
