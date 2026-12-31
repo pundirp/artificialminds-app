@@ -4,7 +4,8 @@ import UIKit.UIGestureRecognizerSubclass
 import AMCore
 
 /// The app's opening, "One becomes three" (Astra): once in the app's life in memory, on a cold launch that comes to Home. It starts with
-/// the first picture of the app, while the app still loads, so that nobody looks at white. Once Home is there it works under the
+/// the first picture of the app, while the app still loads, so that nobody looks at white. Since 31 December 2026 the television of the app's
+/// icon comes first, for 1.28 seconds, and its three holes become the drop (LogoArrival, GlossArrival). Once Home is there it works under the
 /// opening: a finger, a scroll, a key or anything else that leads somewhere ends the opening and does its job. The numbers are
 /// LogoOpening's. It keeps nothing, and all of it is gone once it is over.
 @Observable @MainActor
@@ -14,14 +15,20 @@ final class Opening {
     static var forAnAddress = false { didSet { if forAnAddress { shared.skip() } } }
 
     private(set) var plays: Bool
-    /// Its own time since its first picture, in milliseconds.
+    /// Its own time since the drop, in milliseconds.
     private(set) var ms = 0.0
+    /// And before it, since the first picture of the television. At `lead` the television is gone.
+    private(set) var arrival = 0.0
+    fileprivate static let lead = LogoArrival.milliseconds
+    /// The television's pictures, from the start to the drop.
+    @ObservationIgnored fileprivate private(set) var pictures: GlossPictures?
     /// What Home has of the window, and its bar's drawn name, both in the window's points: null until Home is there. They follow a turn of
     /// the device; the time does not start again.
     private(set) var home = CGRect.null
     private(set) var logo = CGRect.null
     /// When Home was there with both, and how long the opening had played.
     private var came: Double?
+    /// How long it has played, from the television on.
     @ObservationIgnored private var passed = 0.0
     @ObservationIgnored private var told = 0.0
     @ObservationIgnored private var began: CFTimeInterval = 0
@@ -38,6 +45,8 @@ final class Opening {
         plays = wanted && !InkPlay.still && !Self.forAnAddress
             && LastPlace.read(LastPlace.openScreen) == nil && (LastPlace.read(LastPlace.tab) ?? AppTab.home.rawValue) == AppTab.home.rawValue
         guard plays else { return }
+        // The tests of the drop have its clock alone, and begin with it.
+        if TestSwitch.openingAt.map({ $0 >= 0 }) ?? TestSwitch.force("SLOWOPENING") { passed = Self.lead; arrival = Self.lead } else { pictures = GlossPictures() }
         // A reader who leaves, also while the app loads, does not find it on the way back.
         for name in [UIApplication.willResignActiveNotification, UIApplication.didEnterBackgroundNotification] {
             NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
@@ -56,8 +65,12 @@ final class Opening {
             // While the app loads it can miss many pictures in a row. The opening then plays that much later and skips nothing.
             passed += min(t * 3_600_000 - told, 50) / slow
             told = t * 3_600_000
-            if let at = TestSwitch.openingAt { passed = min(passed, at) }
-            let now = LogoOpening.moment(passed, home: came)
+            if let at = TestSwitch.openingAt { passed = min(passed, Self.lead + at) }
+            if arrival < Self.lead {
+                arrival = min(passed, Self.lead)
+                if arrival == Self.lead { pictures = nil }
+            }
+            let now = LogoOpening.moment(max(0, passed - Self.lead), home: came.map { max(0, $0 - Self.lead) })
             if now != ms { ms = now }
             if now >= LogoOpening.lifts, !lifts { lifts = true }
             if now >= LogoOpening.milliseconds { end("done") }
@@ -70,7 +83,7 @@ final class Opening {
         tabs = true
         if let early { return end(early) }
         // Whatever happens, Home never stays covered.
-        DispatchQueue.main.asyncAfter(deadline: .now() + (LogoOpening.milliseconds * slow + 1500 + (TestSwitch.openingAt == nil ? 0 : 20_000)) / 1000) { [weak self] in self?.end("late") }
+        DispatchQueue.main.asyncAfter(deadline: .now() + ((Self.lead + LogoOpening.milliseconds) * slow + 1500 + (TestSwitch.openingAt == nil ? 0 : 20_000)) / 1000) { [weak self] in self?.end("late") }
     }
 
     func place(home: CGRect? = nil, logo: CGRect? = nil) {
@@ -101,8 +114,9 @@ final class Opening {
         guard plays else { return }
         plays = false
         clock.stop()
+        pictures = nil
         let since = began == 0 ? 0 : (CACurrentMediaTime() - began) * 1000 / slow
-        OpeningRecord.shared.ended = "\(why) at \(Int(ms)) of \(Int(since))"
+        OpeningRecord.shared.ended = "\(why) at \(Int(arrival < Self.lead ? arrival - Self.lead : ms)) of \(Int(since))"
     }
     private var slow: Double { TestSwitch.force("SLOWOPENING") ? 10 : 1 }
 }
@@ -176,6 +190,12 @@ private struct OpeningPicture: View {
                 .foregroundStyle(Theme.ink)
                 .frame(width: name.width, height: name.width * 276 / 2203)
                 .position(x: name.x, y: name.y).opacity(clear)
+                if opening.arrival < Opening.lead {
+                    let drop = LogoOpening.drops(at: 0)[0], k = Double(name.width) / 2203
+                    GlossArrival(ms: opening.arrival, pictures: opening.pictures,
+                                 drop: .init(x: name.x + (drop.x - 1101.5) * k, y: name.y + (drop.y - 138) * k, reach: drop.rx * k))
+                        .frame(width: window.width, height: window.height)
+                }
             }
             .frame(width: window.width, height: window.height)
             .offset(x: -all.minX, y: -all.minY)

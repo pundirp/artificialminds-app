@@ -139,6 +139,50 @@ final class OpeningTests: FingerCase {
         turn(.portrait)
     }
 
+    /// A small part of the screen to look at, by its middle and how far it reaches.
+    private func square(_ x: CGFloat, _ y: CGFloat, _ reach: CGFloat) -> CGRect { CGRect(x: x - reach, y: y - reach, width: 2 * reach, height: 2 * reach) }
+
+    /// The television that comes before the drop, stopped at five of its moments. Under test it lies where the reader's lies, and the numbers
+    /// are places in its drawing of 1024 by 1024, which has its middle at 49 hundredths of the window until the picture moves.
+    func testItBeginsWithTheTelevisionOfTheIcon() {
+        let red = { (r: Int, g: Int, b: Int) in r > 90 && r - max(g, b) > 70 }, cream = { (r: Int, g: Int, b: Int) in min(r, g) > 120 }, dark = { (r: Int, g: Int, b: Int) in max(r, g, b) < 60 }
+        func stands(_ moment: Int) -> (all: CGRect, shot: UIImage) {
+            launch(.fresh, Self.asked + ["-uiTestingOpeningAt", "\(moment)"])
+            let all = window
+            settledLook(all)
+            XCTAssertEqual(told().ended, "not", "the opening stands at \(moment)")
+            return (all, XCUIScreen.main.screenshot().image)
+        }
+        /// The window's corners, clear of the clock and of the bar for the thumb.
+        func corners(_ all: CGRect) -> [CGRect] {
+            [all.minX + 12, all.maxX - 12].flatMap { x in [all.minY + 82, all.maxY - 48].map { square(x, $0, 12) } }
+        }
+        for (moment, up) in [(-1180, false), (-780, true)] {
+            let (all, shot) = stands(moment), k = min(all.width * 1.24, all.height * 1.09) * (up ? 1 : 0.94 + 0.06 * 0.583) / 1024
+            func share(_ x: Double, _ y: Double, _ holds: (Int, Int, Int) -> Bool) -> Double {
+                self.share(of: square(all.midX + (x - 512) * k, all.minY + all.height * 0.49 + (y - 512) * k, 8 * k), in: shot, holds)
+            }
+            say("at \(moment): the corners are red in \(corners(all).map { self.share(of: $0, in: shot, red) }), the eye \(share(255, 384, cream)) and \(share(302, 430, cream))")
+            for r in corners(all) { XCTAssertGreaterThan(self.share(of: r, in: shot, red), 0.95, "at \(moment) the television's red goes to the window's corner at \(r)") }
+            for (x, y) in [(401.0, 903.0), (510, 868), (619, 901)] { XCTAssertGreaterThan(share(x, y, dark), 0.95, "at \(moment) a hole is where the drawing has it") }
+            XCTAssertGreaterThan(share(up ? 255 : 302, up ? 384 : 430, cream), 0.95, "at \(moment) the eyes are \(up ? "up" : "at rest")")
+            XCTAssertGreaterThan(share(up ? 302 : 255, up ? 430 : 384, dark), 0.95, "at \(moment) the pupils are \(up ? "up" : "at rest")")
+        }
+        // White has begun to grow out of the middle hole, which holds its ink.
+        let (all, shot) = stands(-350), near = 0.911, wide = min(all.width * 1.24, all.height * 1.09)      // so far has the picture moved
+        let down = (wide + (min(wide * 1.82, all.width * 2.25) - wide) * near) * 357 / 1024
+        let middle = all.minY + all.height * 0.49 * (1 - near) + (all.height * 0.47 - down) * near + down
+        XCTAssertGreaterThan(share(of: square(all.midX, middle, 12), in: shot) { max($0, $1, $2) < 60 }, 0.95, "the middle hole is ink")
+        XCTAssertGreaterThan(share(of: square(all.midX, middle - min(all.width, all.height) * 0.2, 8), in: shot) { min($0, $1, $2) > 247 }, 0.95, "white stands round it")
+        XCTAssertGreaterThan(share(of: corners(all)[1], in: shot, red), 0.95, "and has not reached the corner")
+        // Where the television ends the drop begins: the two pictures are one.
+        let last = stands(-1), room = last.all.insetBy(dx: 0, dy: 60), end = look(room, in: last.shot), drop = look(room, in: stands(0).shot)
+        say("the end of the television and the drop differ in \(drop.differs(from: end)) of their points")
+        XCTAssertGreaterThan(share(of: room, in: last.shot) { max($0, $1, $2) < 60 }, 0.0005, "the drop is there")
+        XCTAssertGreaterThan(share(of: room, in: last.shot) { min($0, $1, $2) > 247 }, 0.97, "on white")
+        XCTAssertLessThan(drop.differs(from: end), 0.0003, "the three holes have become the drop, in its place and its size")
+    }
+
     func testWhateverTheReaderDoesEndsItAtOnce() throws {
         ToolWaits.off()                      // else the tool waits for the slow opening to end before it taps, which a reader does not
         launch()
@@ -163,9 +207,23 @@ final class OpeningTests: FingerCase {
         if cut.at < 2010 { XCTAssertEqual(cut.name.midX, whole.midX, accuracy: 3, "and in its middle from side to side, also where an iPad has tabs beside Home") }
         XCTAssertFalse(cut.stands, "nothing of it is left")
 
+        // The same while the television stands there. It fills the window that the reader has turned.
+        turn(.portrait)
+        let television = Self.asked + ["-uiTestingOpeningAt", "-900"]
+        launch(.fresh, television)
+        turn(.landscapeLeft)
+        for x in [window.minX + 12, window.maxX - 12] {
+            until("the television reaches the turned window's edge") { share(of: square(x, window.midY, 12)) { r, g, b in r > 60 && r - max(g, b) > 40 } > 0.9 }
+        }
+        _ = latest("while the television stands there")
+        endedBy("a finger at -900")
+
         // An iPad has a trackpad and keys too.
         if isPad {
             turn(.portrait)
+            launch(.fresh, television)
+            scrollByTrackpad(-120)
+            endedBy("a scroll at -900")
             launch(.fresh, Self.slowly)
             scrollByTrackpad(-120)
             endedBy("a scroll")
@@ -173,6 +231,9 @@ final class OpeningTests: FingerCase {
             launch(.fresh, Self.slowly)
             press(.right)
             endedBy("a key")
+            launch(.fresh, television)
+            press(.right)
+            endedBy("a key at -900")
         }
     }
 

@@ -95,4 +95,69 @@ final class LogoOpeningTests: XCTestCase {
         XCTAssertLessThan(late.foot, 200)
         XCTAssertEqual(LogoOpening.veil(at: 2520, height: 900, name: home).clear, 0)
     }
+
+    // MARK: The television before the drop
+
+    /// Windows of an iPhone SE upright and turned, a large iPhone, an iPhone Duo open, a narrow window on an iPad and an iPad turned.
+    private static let windows = [(375.0, 667.0), (667, 375), (440, 956), (951, 669), (320, 1032), (1376, 1032)]
+
+    func testTheThreeHolesBecomeTheDrop() {
+        for (w, h) in Self.windows {
+            let drop = LogoArrival.Dot(x: w / 2 + 3, y: h * 0.4, reach: 17)
+            func at(_ ms: Double) -> (LogoArrival.Television, [LogoArrival.Dot]) {
+                let t = LogoArrival.television(at: ms, width: w, height: h, toward: drop.x)
+                return (t, LogoArrival.dots(at: ms, in: t, drop: drop))
+            }
+            // The ink comes while it lies in the holes of the drawing, and stays there until the picture is where it goes.
+            for ms in [805.0, 900, 1000] {
+                let (t, dots) = at(ms)
+                for (d, place) in zip(dots, [(403.0, 903.0), (512, 869), (621, 903)]) {
+                    XCTAssertEqual(d.x, t.x + (place.0 - 512) * t.unit, accuracy: 0.001); XCTAssertEqual(d.y, t.y + (place.1 - 512) * t.unit, accuracy: 0.001)
+                    XCTAssertEqual(d.reach, 33 * t.unit, accuracy: 0.001)
+                }
+            }
+            for d in at(1280).1 {
+                XCTAssertEqual(d.x, drop.x, accuracy: 0.001); XCTAssertEqual(d.y, drop.y, accuracy: 0.001); XCTAssertEqual(d.reach, 17, accuracy: 0.001)
+            }
+            XCTAssertEqual(LogoArrival.ink(at: 1280), 1)
+            // Nothing jumps from one picture to the next, and it comes to rest: the drop falls from there.
+            var last = at(0)
+            for ms in stride(from: 8.0, through: 1280, by: 8) {
+                let now = at(ms)
+                XCTAssertLessThan(abs(now.0.side - last.0.side) / min(w, h), 0.06, "at \(ms) in \(w) by \(h)")
+                XCTAssertLessThan(abs(now.0.x - last.0.x) + abs(now.0.y - last.0.y), max(w, h) * 0.04, "at \(ms) in \(w) by \(h)")
+                if ms > 1272 { for (a, b) in zip(last.1, now.1) { XCTAssertLessThan(hypot(a.x - b.x, a.y - b.y), 1) } }
+                last = now
+            }
+        }
+    }
+
+    func testTheWhiteCoversTheTelevisionBeforeItGoes() {
+        for (w, h) in Self.windows {
+            let t = LogoArrival.television(at: 1120, width: w, height: h, toward: w / 2), reach = LogoArrival.iris(at: 1120, width: w, height: h)
+            XCTAssertEqual(LogoArrival.iris(at: 835, width: w, height: h), 0)
+            for (x, y) in [(0, 0), (w, 0), (0, h), (w, h)] { XCTAssertLessThan(hypot(x - t.hole.x, y - t.hole.y), reach, "the corner \(x), \(y) of \(w) by \(h)") }
+        }
+    }
+
+    /// The red over the drawing's sides goes while it lies outside the window: at the window's edge there is never a step in it.
+    func testTheRedAtTheSidesNeverJumps() {
+        for (w, h) in Self.windows {
+            func red(_ ms: Double) -> Double {
+                let t = LogoArrival.television(at: ms, width: w, height: h, toward: w / 2), edge = (t.side / 2 - t.x) / t.unit
+                return LogoArrival.sidesShow(t, width: w) ? min(1, max(0, (85 - edge) / 67)) : 0
+            }
+            var last = red(0)
+            for ms in stride(from: 4.0, through: 1120, by: 4) { let now = red(ms); XCTAssertLessThan(abs(now - last), 0.15, "at \(ms) in \(w) by \(h)"); last = now }
+        }
+    }
+
+    func testTheEyesLookUpOnceAndStay() {
+        XCTAssertEqual(LogoArrival.look(at: 0), 0)
+        XCTAssertEqual(LogoArrival.look(at: 117), 0)
+        XCTAssertEqual(LogoArrival.look(at: 505), 16)
+        XCTAssertEqual(LogoArrival.look(at: 1280), 16)
+        var last = 0
+        for ms in stride(from: 0.0, through: 1280, by: 4) { let n = LogoArrival.look(at: ms); XCTAssertTrue(n == last || n == last + 1, "at \(ms)"); last = n }
+    }
 }

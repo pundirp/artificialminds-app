@@ -1343,3 +1343,12 @@ It tells only after a finger that moved, a wheel or a key: after a tap alone the
 - Three stand in a row and two under them, on an iPhone and in the Menu of an iPad. In the iPad's column of contents two stand in a row. Fewer where the longest word of a name
   would break, and at the accessibility sizes they are rows as before.
 - The cards stand 8 points apart and the words 2 points inside the drawing's edge. On an iPhone SE The Grammar Trap takes three lines.
+
+## The television before the drop, 31 December 2026
+
+The opening begins with the television of the app's icon (Astra's Gloss): 1.28 seconds more, and then the 2.56 seconds that were there. `LogoArrival` (AMCore) has the numbers,
+`GlossArrival` paints them, and `Opening` gives both parts one time. The television is `arrival`, from 0 to 1280, and `ms` starts at 0 with the drop, as before.
+- The pictures are JPEG files in `App/Resources/Gloss`, one body and sixteen looks of the eyes, 0.7 MB. Astra's PNGs were 4.8 MB. They are not in the catalogue, because the system keeps in
+  memory what it takes from there. They are unpacked when an opening plays and let go at the drop. A start without an opening never reads them.
+- Astra's pictures of the eyes carry the corner of the window's reflection along as they turn, and it broke off at the edge of the piece. In ours that corner is the body's own, so the reflection stands still.
+- `-uiTestingOpeningAt -775` stops the opening that long before the drop. From 0 on, and with SLOWOPENING, a test begins with the drop.

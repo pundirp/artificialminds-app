@@ -41,7 +41,8 @@ enum TestSwitch {
     /// after launch for 40 s, while the system's path stays up (the testers' site cut that begins mid-session).
     static let cutAt: Double? = value("-uiTestingCutAt")
     static let cutFor: Double = value("-uiTestingCutFor") ?? 3600
-    /// `-uiTestingOpeningAt 1316`: the app's opening stands still at that millisecond, for 20 s at most (Opening).
+    /// `-uiTestingOpeningAt 1316`: the app's opening stands still at that millisecond after its drop, for 20 s at most (Opening). It then begins with
+    /// the drop. `-uiTestingOpeningAt -775`: that long before the drop, in the television.
     static let openingAt: Double? = value("-uiTestingOpeningAt")
     /// `-uiTestingJuggleAt 300`: the juggle of the name in Home's bar stands still at that millisecond for 15 s, then goes on (LogoTap).
     static let juggleAt: Double? = value("-uiTestingJuggleAt")
@@ -98,7 +99,8 @@ enum TestSwitch {
     /// it holds a finger down.
     /// SLOWPICTURES: a picture on its way from its thumbnail or back, the corners after a zoom and the grip's way to a new place take ten times as long, so that a
     /// test on a busy Mac sees them (Calm).
-    /// OPENING: the app's opening plays, which it does not under `-uiTesting` alone. SLOWOPENING: it takes ten times as long.
+    /// OPENING: the app's opening plays, which it does not under `-uiTesting` alone. SLOWOPENING: it begins with the drop and takes
+    /// ten times as long.
     /// SLOWSTART: the app loads for 8 s before its tabs come.
     /// STILLENDS: with `-uiTestingReduceMotion`, that setting goes off a second after a finger comes down on the logo (InkPress).
     /// PLAINNAME: the logo in the bars is drawn as nothing but the drawing, to lay the real one at rest beside it (InkPress).
