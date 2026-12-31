@@ -86,11 +86,11 @@ const PLAY = {
   [C05]: { rule: grammar, first: '#time', async play(t, keys) {
     if (t.phone) await t.p.setViewportSize({ width: 360, height: 640 });          // Put them back was missing here once
     const F = t.facts.lifted, line = (i) => `#rows .row:nth-child(${i + 1})`, reads = (i, f) => t.expect(async () => t.same(await t.p.locator(line(i) + ' .words .vh').textContent(), f), `sentence ${i + 1} does not read "${f}"`);
-    await notYet(t, '#on', 'before a word is out', ['#rows']); await notYet(t, '#back', 'before a word is out', ['#rows']);
+    await notYet(t, '#on', 'before a word is out', ['#board', '#ways']); await notYet(t, '#back', 'before a word is out', ['#board', '#ways']);
     const out = async () => { for (const [i, f] of F.entries()) { await push(t, line(i) + ' .tile', keys); await reads(i, f.after); await t.rest(); } };
     await out(); if (!await t.expect(() => t.sees('#back'), 'all four words are out, and Put them back is not there')) return;
     await push(t, '#back', keys); for (const [i, f] of F.entries()) await reads(i, f.before); await t.rest();
-    const on = await notYet(t, '#on', 'while the words are in their sentences', ['#rows']); await notYet(t, '#back', 'when all words are back', ['#rows']);
+    const on = await notYet(t, '#on', 'while the words are in their sentences', ['#board', '#ways']); await notYet(t, '#back', 'when all words are back', ['#board', '#ways']);
     await out(); await on(); await t.expect(() => t.p.evaluate(() => { const [say, sum, on] = ['say', 'sum', 'on'].map((x) => document.getElementById(x).textContent.trim()); return say.includes(sum) && say.endsWith(on); }), 'the fourth word is out, and a screen reader does not hear the closing words and the way on');
     await push(t, '#on', keys); await shows(t, '#read');
   } },
@@ -257,7 +257,9 @@ async function marker(t, ids) {
   const line = await t.at('#measure').boundingBox(), y = line.y + 16.5, N = ids.length, end = { first: 0, last: 0 }, hand = async (to, what) => {
     const from = await middle(t, '#tick'); let off = 0; const far = async () => { off = Math.abs((await middle(t, '#tick')).x - Math.min(Math.max(to, line.x + 12), line.x + line.width - 12)); };
     if (t.touch) await t.fingerDrag({ x: from.x, y }, { x: to, y }, { hold: async () => { for (let k = 0; k < 20; k++) { await far(); if (off < 9) break; await t.pause(80); } } }); else {
-      const m = t.p.mouse; await m.move(from.x, y); await m.down(); for (let k = 1; k <= 14; k++) { await m.move(from.x + (to - from.x) * k / 14, y + (k % 3)); await t.pause(12); if (k === 7) await t.p.evaluate(() => window.dispatchEvent(new Event('blur'))); }
+      const m = t.p.mouse; await m.move(from.x, y); await m.down(); for (let k = 1; k <= 14; k++) { await m.move(from.x + (to - from.x) * k / 14, y + (k % 3)); await t.pause(12); 
+        // The browser lets go of the pointer now and then, and the window loses the focus: the hand still holds the marker.
+        if (k === 7) await t.p.evaluate(() => { window.dispatchEvent(new Event('blur')); const m = document.getElementById('measure'); for (const id of [1, 2]) try { m.releasePointerCapture(id); } catch { /* it does not have it */ } }); }
       await t.pause(60); await far(); await m.up();
     }
     await t.expect(off < 9, `${what}, the marker lies ${Math.round(off)} points away from the hand`); await t.pause(700); await t.expect(async () => await isOpen(t), `${what}, and the picture is closed`);
