@@ -710,9 +710,9 @@ struct HomeBands: View {
         @objc private func tick(_ l: CADisplayLink) { points.append((CACurrentMediaTime() - began, look())) }
         func end() -> String {
             link?.invalidate()
-            let gaps = zip(points, points.dropFirst()).filter { $0.0 < 0.9 }.map { $1.0 - $0.0 }
+            let gaps = zip(points, points.dropFirst()).filter { $0.0.0 < 0.9 }.map { $0.1.0 - $0.0.0 }
             let steps = stride(from: 0.0, through: 0.95, by: 0.05).map { t in points.last(where: { $0.0 <= t }).map { "\(Int($0.1))" } ?? "-" }
-            let stands = zip(points, points.dropFirst()).filter { $0.0 > 0.1 && $0.0 < 0.55 && $0.1 == $1.1 }.count
+            let stands = zip(points, points.dropFirst()).filter { $0.0.0 > 0.1 && $0.0.0 < 0.55 && $0.0.1 == $0.1.1 }.count
             return steps.joined(separator: ",") + " longest gap \(Int((gaps.max() ?? 0) * 1000)) ms, \(gaps.count) pictures, \(stands) stood still"
         }
     }
