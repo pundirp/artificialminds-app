@@ -440,6 +440,7 @@ struct PictureViewer: View {
                     // ShareLink: inside the menu it presented while the menu was closing, and on the iPad mini nothing
                     // came (B retest R2-B-02).
                     Button {
+                        let link = UserDefaults.standard.string(forKey: "lookLink").flatMap(URL.init(string:)) ?? link
                         var t = ShareTarget.make(model, url: link, title: p.title, picture: p.smallFile)
                         t.from = Words.pictureFrom
                         model.trace("share asked at \(ShareAnchor.clock()) ms")

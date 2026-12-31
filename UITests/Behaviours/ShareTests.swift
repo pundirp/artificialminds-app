@@ -167,4 +167,57 @@ final class ShareTests: FingerCase {
     private var header: String {
         ["LP.CaptionBar.TopCaption", "LP.CaptionBar.BottomCaption"].map { any($0).exists ? any($0).label : "?" }.joined(separator: " | ")
     }
+
+    private func shot(_ name: String, _ which: XCUIApplication? = nil) {
+        let out = ProcessInfo.processInfo.environment["M46_OUT"] ?? "/tmp"
+        try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: out + "/" + name + ".png"))
+        try? (which ?? app).debugDescription.write(toFile: out + "/" + name + ".txt", atomically: true, encoding: .utf8)
+    }
+    private func sheet(_ more: [String] = []) {
+        launch(.fresh, [Self.namedPictures] + more)
+        guard let _ = openAPicture() else { return }
+        tap(inFront(buttons("More")), "More in the viewer")
+        tap(inFront(buttons("Share")), "Share in the viewer's menu")
+        appears(systemsSheet, "the system's own sheet", within: 40)
+        Thread.sleep(forTimeInterval: 2)
+    }
+    private func choice(_ label: String) -> XCUIElement { app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch }
+    func testLook0() {
+        sheet(); shot("0-sheet")
+        if !isPad { let s = systemsSheet.frame; at(CGPoint(x: window.midX, y: s.minY + 20)).press(forDuration: 0.1, thenDragTo: at(CGPoint(x: window.midX, y: 90))) }
+        Thread.sleep(forTimeInterval: 1); shot("0-sheet-up")
+        let r = choice("Reminders"); if r.exists { let y = r.frame.midY; for _ in 0..<2 { at(CGPoint(x: r.frame.maxX + 60, y: y)).press(forDuration: 0.05, thenDragTo: at(CGPoint(x: r.frame.minX + 5, y: y))) } }
+        Thread.sleep(forTimeInterval: 1); shot("0-sheet-apps")
+        let more = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'More'")).allElementsBoundByIndex.last
+        if let more, more.isHittable { more.tap(); Thread.sleep(forTimeInterval: 2); shot("0-sheet-more") }
+    }
+    func testLook1Reminders() {
+        sheet(); choice("Reminders").tap(); Thread.sleep(forTimeInterval: 5); shot("1-reminder")
+        for l in ["Add", "Done"] { let b = app.buttons[l].firstMatch; if b.exists && b.isHittable { b.tap(); break } }
+        Thread.sleep(forTimeInterval: 2); shot("1-after")
+        let r = XCUIApplication(bundleIdentifier: "com.apple.reminders"); r.launch(); Thread.sleep(forTimeInterval: 5); shot("1-reminders", r)
+        for l in ["Continue", "Not Now"] { let b = r.buttons[l].firstMatch; if b.exists { b.tap(); Thread.sleep(forTimeInterval: 2) } }
+        let all = r.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'All'")).firstMatch; if all.exists { all.tap() }
+        Thread.sleep(forTimeInterval: 3); shot("1-reminders-all", r)
+    }
+    func testLook2ReadingList() { sheet(); choice("Add to Reading List").tap(); Thread.sleep(forTimeInterval: 4); shot("2-after") }
+    func testLook3Safari() {
+        sheet(); choice("Open in Safari").tap()
+        let s = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari"); Thread.sleep(forTimeInterval: 8); shot("3-safari", s)
+        for l in ["Continue", "Not Now"] { let b = s.buttons[l].firstMatch; if b.exists { b.tap(); Thread.sleep(forTimeInterval: 1) } }
+        let bar = s.descendants(matching: .any).matching(NSPredicate(format: "identifier IN {'TabBarItemTitle', 'URL'} OR label == 'Address'")).firstMatch
+        if bar.exists { bar.tap(); Thread.sleep(forTimeInterval: 2) }
+        shot("3-safari-bar", s)
+    }
+    func testLook4Messages() {
+        sheet()
+        let m = choice("Messages"); if m.exists { m.tap(); Thread.sleep(forTimeInterval: 10); shot("4-messages"); shot("4-messages-app", XCUIApplication(bundleIdentifier: "com.apple.MobileSMS")) } else { shot("4-none") }
+    }
+    func testLook5NoSite() { sheet(["-lookLink", "https://artificial-minds.invalid/stillpoint/collection.html"]); shot("5-no-site") }
+    func testLook6Others() {
+        launch(page: Essay.likelyStory.path); tap(app.buttons["Share"].firstMatch, "Share in the bar"); tap(app.buttons["More options"].firstMatch, "More options")
+        appears(systemsSheet, "the sheet", within: 40); Thread.sleep(forTimeInterval: 2); shot("6-essay")
+        launch(.fresh); openExperiment("mirror-search"); tap(app.buttons["Share"].firstMatch, "Share in the bar"); tap(app.buttons["More options"].firstMatch, "More options")
+        appears(systemsSheet, "the sheet", within: 40); Thread.sleep(forTimeInterval: 2); shot("6-experiment")
+    }
 }

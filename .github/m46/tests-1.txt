@@ -1,0 +1,8 @@
+ShareTests/testLook0
+ShareTests/testLook1Reminders
+ShareTests/testLook2ReadingList
+ShareTests/testLook3Safari
+ShareTests/testLook4Messages
+ShareTests/testLook5NoSite
+ShareTests/testLook6Others
+ShareTests/testAPictureIsSharedFromItsViewer
