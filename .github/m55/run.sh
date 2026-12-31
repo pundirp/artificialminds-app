@@ -17,9 +17,9 @@ for v in today white red tv; do
 done
 ls "$A" | grep -i "storyboard"; du -sk "$A/Assets.car" | awk '{print "M55 Assets.car " $1 " KB"}'
 film() { # DEVICE ID VARIANT DO SECONDS
-  local out="m55-out/$1-$3$6"; rm -rf "$A"; cp -R ".gate/v/$3" "$A"
+  local out="m55-out/$1-$3$6"; 
   xcrun simctl uninstall "$2" org.artificial-minds.app > /dev/null
-  [ -z "$7" ] || true
+  xcrun simctl install "$2" ".gate/v/$3" > /dev/null && echo "M55 installed $3 on $1" || echo "::error::$3 not installed on $1"; sleep 3
   xcrun simctl io "$2" recordVideo --codec=h264 --force "$out.mp4" > /dev/null 2> "$out.rec" &
   local rec=$!
   for _ in $(seq 50); do grep -q "Recording started" "$out.rec" && break; sleep 0.1; done
