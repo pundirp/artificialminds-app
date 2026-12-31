@@ -68,6 +68,14 @@ final class SearchTests: FingerCase {
         appears(strip, "the strip on Home")
         let offered = strip.label
         XCTAssertTrue(offered.contains(Essay.truck.title), "the strip offers the essay just read: \(offered)")
+        lookAtAResult()
+        goTo("Home")
+        appears(strip, "the strip on Home, after the look")
+        XCTAssertEqual(strip.label, offered, "a look at another essay does not take the strip")
+    }
+
+    /// A glance at a result near the end of an essay, and back.
+    private func lookAtAResult() {
         searchInFull(for: "shirt")
         let row = found("search-row", "one transformer predicts how a protein")
         bring(row, "the result near the end of \(Essay.attention.title)")
@@ -77,9 +85,13 @@ final class SearchTests: FingerCase {
         goBack()
         goes(app.readerLogo, "the article, after a swipe back")
         closeSearch()
-        goTo("Home")
-        appears(strip, "the strip on Home, after the look")
-        XCTAssertEqual(strip.label, offered, "a look at another essay does not take the strip")
+    }
+
+    /// The article of that result opens at its title afterwards, and once it is read Home offers it, also when the device is turned in a swipe.
+    func testAnArticleOpensAtItsTitleAfterALookAtItsResult() {
+        launch()
+        let strip = app.buttons["continue-reading"].firstMatch
+        lookAtAResult()
         openEssay(.attention)
         let title = app.webViews.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'How Attention'")).firstMatch
         appears(title, "the article's title")

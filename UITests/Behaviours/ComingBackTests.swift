@@ -6,7 +6,7 @@ final class ComingBackTests: FingerCase {
     /// at its sources by Contents, with the device turned there in the middle of a swipe, which leaves the reader's place where it was. It goes back to
     /// that one when another was read to the end of its own text, with a part of the appendix open and still ahead. What it offers when nothing is left
     /// unfinished is held by the unit tests of the rule (ContinueReading in AMCoreTests).
-    func testAFinishedEssayGivesWay() {
+    func testTheStripOffersWhatWasRead() {
         launch()
         let strip = app.buttons["continue-reading"].firstMatch
         func offers(_ essay: Essay, _ when: String, line: UInt = #line) {
@@ -36,6 +36,21 @@ final class ComingBackTests: FingerCase {
         sleep(3)                             // the place is written down every two seconds at most
         leaveTheReader()
         offers(.toddler, "after it was read, with a look at its sources and a turn there")
+        tap(strip, "the strip")
+        pageShown(.toddler)
+        standsWhereItStood(mark, "after a look at the sources")
+    }
+
+    /// An essay that was read to its end gives way to the unfinished one before it, which opens where it was left.
+    func testAFinishedEssayGivesWay() {
+        launch()
+        let strip = app.buttons["continue-reading"].firstMatch
+        openEssay(.toddler)
+        read(for: 22)                        // under 20 seconds it counts as a glance
+        showTheBar()
+        sleep(3)                             // the place is written down every two seconds at most
+        guard let mark = whereTheReaderStands() else { return }
+        leaveTheReader()
         openEssay(.attention)
         read(for: 20)
         goToChapter("conclusion")
@@ -46,10 +61,11 @@ final class ComingBackTests: FingerCase {
         XCTAssertFalse(isInReach(app.webViews.staticTexts["Continue reading"].firstMatch), "the page goes on far below")
         sleep(3)                             // the place is written down every two seconds at most
         leaveTheReader()
-        offers(.toddler, "after another essay was finished")
+        goTo("Home")
+        until("Home offers \(Essay.toddler.title) after another essay was finished, and not '\(strip.label)'") { strip.label.contains(Essay.toddler.title) }
         tap(strip, "the strip")
         pageShown(.toddler)
-        standsWhereItStood(mark, "after a look at the sources")
+        standsWhereItStood(mark, "after another essay was finished")
     }
 
     private func inSight(_ prefix: String) -> Set<String> {

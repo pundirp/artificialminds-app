@@ -105,7 +105,7 @@ extension FingerCase {
           }
           // A part is measured once it stands: one part alone is open, its frame has a size, its words are drawn, and all is in one place in two looks,
           // a tenth of a second apart. A busy Mac needed more than half a second for that. After 3 seconds it is measured as it is, and an empty one is a
-          // fault. After two such parts the page is at fault, and the others get half a second each. `longest`: the longest of these waits, in milliseconds.
+          // fault. After two parts that drew nothing in that time the page is at fault, and the others get half a second each. `longest`: the longest of these waits, in milliseconds.
           function still(i, then) {
             var began = Date.now(), last = '';
             (function ask() {
@@ -117,7 +117,7 @@ extension FingerCase {
                 if (drawn.length && ended) now = [b, drawn[0].getBoundingClientRect(), drawn[drawn.length - 1].getBoundingClientRect()].map(function (r) { return [r.top + scrollY, r.left, r.width, r.height].map(Math.round).join(' '); }).join('|');
               }
               var took = Date.now() - began;
-              if ((now && now === last) || took >= (late < 2 ? 3000 : 500)) { if (took >= 3000) late++; longest = Math.max(longest, took); then(); return; }
+              if ((now && now === last) || took >= (late < 2 ? 3000 : 500)) { if (took >= 3000 && !now) late++; longest = Math.max(longest, took); then(); return; }
               last = now;
               setTimeout(ask, 100);
             })();
