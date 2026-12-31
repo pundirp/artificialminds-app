@@ -8,7 +8,8 @@
 //     iPad, when the update has reworded the very words the reader was at: less than two screens away, and less than one
 //     for the places in OLD, whose words stand elsewhere on the page too.
 //   A page that is busy for longer than a reader's scroll counts as theirs, and then stands still (STILL): the place comes all the
-//     same. A scroll is told once, and a place the app put back does not come back as the reader's own at their first touch.
+//     same. A scroll is told once. A place the app put back does not come back as the reader's own at their first touch, and after a
+//     tap alone the page's own movement is not theirs.
 //   node Tests/pages/kept-places.mjs [page id ...]       exits 1 when it finds a fault
 // The experiments keep no place in the app. They are read here all the same, with the reader's script put on them.
 import fs from 'node:fs';
@@ -138,24 +139,25 @@ async function leaveParts(o) {
   return places;
 }
 
-// What the reader's script says of places when the page is busy after a scroll, after a scroll like any other, and at a touch
-// on a page that moved a little after the app had put it back. The answers that are wrong.
-async function still(o, p) {
+// What the reader's script says of places when the page is busy after a scroll, after a scroll like any other, when the page moves by
+// itself after a tap and is busy, and at a touch on a page that moved a little after the app had put it back. The answers that are wrong.
+export async function still(o, p) {
   const told = (what, wait) => o.page.evaluate(async ([what, wait, busy, m]) => {
-    const rest = (ms) => new Promise((f) => setTimeout(f, ms)), touch = () => dispatchEvent(new Event('touchstart'));
+    const rest = (ms) => new Promise((f) => setTimeout(f, ms)), touch = () => ['touchstart', what === 'tap' ? 'touchend' : 'touchmove'].forEach((t) => dispatchEvent(new Event(t)));
     await rest(3000);                                                 // nothing of the step before is on its way
     if (what === 'put back') { window.__amReceive(m); await rest(3000); scrollBy({ top: 40, behavior: 'instant' }); await rest(3000); }
     window.__am.length = 0;
     touch();
     if (what !== 'put back') scrollTo({ top: scrollY > 3000 ? 1500 : 6000, behavior: 'instant' });
-    if (what === 'busy') for (const end = performance.now() + busy; performance.now() < end;);
+    if (what === 'busy' || what === 'tap') for (const end = performance.now() + busy; performance.now() < end;);
     await rest(wait);
     return window.__am.filter((x) => x.type === 'place').length;
   }, [what, wait, BUSY, { v: 1, type: 'goto', restore: true, steps: steps(p, true), canonFilter: p.canonFilter }]);
   const wrong = [];
   for (let k = 0; k < 2; k++) if (!await told('busy', 1500)) wrong.push('the place is lost when the page is busy after a scroll and then stands still');
-  const once = await told('scroll', 1500), back = await told('put back', 1500);
+  const once = await told('scroll', 1500), tap = await told('tap', 1500), back = await told('put back', 1500);
   if (once !== 1) wrong.push(`one scroll is told ${once} times`);
+  if (tap) wrong.push('after a tap alone the page has moved by itself, and the place is sent as the reader\'s own');
   if (back) wrong.push('a touch sends the place that the app had put back, as if the reader had scrolled there');
   return wrong;
 }

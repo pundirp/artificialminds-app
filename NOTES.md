@@ -1291,13 +1291,14 @@ And the pages of 31 December (site commit 2c2e358): the five experiments, the si
 - A quick tap acts up to 0.15 seconds after the finger, so that the press is seen before the screen changes. The app's own button acts at once: what it does leaves it in sight.
 - The black button changed in `soft-press.json` (`black-ink`, `black-active`) and two times came, `shown` and `shown-most`. The app has no black button, so the copy alone changed.
 - With the keyboard up in The Mirror Search a turn left the field under the app's bar: WebKit moved the page once more after the last resize, 47 points on an iPhone SE.
-  `experimentType` in `SiteWebView.swift` asks the page to measure again once all is still. On its side an iPhone SE has 23 points between its bar and the keyboard, so the field cannot stand there.
+  `experimentType` in `SiteWebView.swift` brings the field back into sight once all is still. The page cannot: `visualViewport.pageTop` keeps the old place there (52918774493). On its side an iPhone SE has 23 points between its bar and the keyboard, so the field cannot stand there.
 
 ## A place that was never told, 31 December 2026
 
 A page that is busy after the reader's scroll sends its scroll event late. After 2.5 seconds `onScroll` took it for no scroll of the reader's, and if the page then stood still the app
 never heard of the place: after a quit the article came back where it was before. Three shadows on one drawing of Same Camera, New Lens keep WebKit busy for up to 1.7 seconds on a slow
 machine. The timer in `reader.js` that reads the place for a turn now tells the app too (`tellPolled`). A place that the app put there is not told, and a scroll like any other is told once.
+It tells only after a finger that moved, a wheel or a key: after a tap alone the page has moved by itself.
 
 ## The experiments as cards, 30 December 2026
 

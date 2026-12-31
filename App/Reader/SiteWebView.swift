@@ -443,22 +443,24 @@ struct SiteWebView: UIViewRepresentable {
       apply(initial);
       window.__amExperimentType = apply;
       // After a turn with the keyboard up WebKit moves the page once more, when the page has already put its field in sight and no resize
-      // comes: the field stood under the app's bar until the next letter. So once all is still the page is asked to measure again.
+      // comes: the field stood under the app's bar until the next letter. So once all is still the field is brought into sight here. The page
+      // cannot do it: it goes by visualViewport.pageTop, which on an iPhone SE still has the place from before that last move.
       let turned = 0, still = 0, wide = window.innerWidth;
       function settle() {
         if (wide !== window.innerWidth) { wide = window.innerWidth; turned = Date.now(); }
-        if (Date.now() - turned > 2500) return;
+        if (Date.now() - turned > 5000) return;
         clearTimeout(still);
         still = setTimeout(function() {
           const field = document.activeElement;
           if (!field || field.tagName !== 'TEXTAREA') return;
           const at = field.getBoundingClientRect(), room = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-          if (at.top < 0 || (at.bottom > room && at.height < room)) window.dispatchEvent(new Event('resize'));
+          if (at.top < 0) window.scrollBy({top: at.top - 8, behavior: 'instant'});
+          else if (at.bottom > room && at.height < room) window.scrollBy({top: at.bottom - room + 8, behavior: 'instant'});
         }, 400);
       }
       window.addEventListener('resize', settle);
       window.addEventListener('scroll', settle, {passive: true});
-      window.addEventListener('touchstart', function() { turned = 0; clearTimeout(still); }, {passive: true});
+      for (const type of ['touchstart', 'wheel']) window.addEventListener(type, function() { turned = 0; clearTimeout(still); }, {passive: true});
       window.addEventListener('resize', function() { apply(factor); });
     })
     """

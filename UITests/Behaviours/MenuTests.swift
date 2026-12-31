@@ -191,7 +191,10 @@ final class MenuTests: FingerCase {
         let heading = app.staticTexts["menu-experiments"].firstMatch, first = app.buttons["tile-1"].firstMatch
         XCTAssertEqual(heading.label, "Experiments")
         let before = heading.frame.minY - first.frame.minY
-        loadMoreArticles(in: list)
+        // Twice, and a little to the left, since in the middle of a phone's Menu the gap between two cards comes up.
+        tapTwice(more, "Load more", left: 30)
+        goes(more, "Load more, after two quick taps")
+        XCTAssertFalse(app.readerLogo.exists, "the second tap opens no article")
         check(Array(1...12), "after Load more")
         XCTAssertGreaterThan(heading.frame.minY - first.frame.minY, before + 300, "Load more pushes the experiments down")
         XCTAssertGreaterThan(heading.exists ? heading.frame.minY : 0, articles().last?.frame.maxY ?? .infinity, "the experiments stand under all the articles")

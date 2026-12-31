@@ -165,7 +165,7 @@ final class ExperimentsTests: FingerCase {
         XCTAssertEqual(last.black.at, 5, "the black line stays")
         XCTAssertEqual(last.down - start, up, accuracy: 1, "the page has moved up once at most, after the first line")
         XCTAssertGreaterThan(abs(last.red.knob.x - last.black.knob.x), 44, "both knobs can be taken")
-        press(part: "on")
+        press(part: "on", atOnce: true)
         until("the last screen has its answer") { !(pageSays()["heading"] as? String ?? "").isEmpty }
     }
 
@@ -189,13 +189,13 @@ final class ExperimentsTests: FingerCase {
         tapInThePage("change", "the thing that comes and goes")
         until("a tap on the change finds it") { says("found") }
         for number in 2...3 {
-            press(part: "on")
+            press(part: "on", atOnce: true)
             until("picture \(number) blinks", within: 12) { says("blinks") }
             press(part: "show")
         }
-        press(part: "on")
+        press(part: "on", atOnce: true)
         press(part: "gaps")
-        press(part: "on")
+        press(part: "on", atOnce: true)
         let score = pageSays()["heading"] as? String ?? ""
         XCTAssertTrue(score.contains("1") && score.contains("3"), "the last screen says that 1 of 3 changes was found: '\(score)'")
         XCTAssertFalse(says("fast"), "two grey moments came within half a second")
