@@ -120,3 +120,6 @@ jobs:
           path: proof-${{ github.run_id }}-${{ github.run_attempt }}/m55-out
           if-no-files-found: warn
           retention-days: 14
+      - name: Remove only this run's build products
+        if: always()
+        run: rm -rf "proof-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
