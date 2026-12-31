@@ -1,9 +1,9 @@
 # Duet, brief 15: the owner asked for this walk on this Mac, with the new pages from the project folder. This job only looks whether it can read them,
 # and prints the new pages with the Mac's own web engine. No page file leaves this Mac: what it writes down goes out sealed. No setting is changed.
-name: duet-own15
+name: duet-own17
 on:
   push:
-    branches: ['duet/walk15']
+    branches: ['duet/walk17']
     paths: ['.github/duet/own.txt']
 permissions:
   contents: read

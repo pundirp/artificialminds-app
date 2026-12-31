@@ -1,9 +1,9 @@
 # Duet, brief 15: Safari's own Print command on GitHub's Mac, with the site's PUBLIC pages only (the live state). The pages that are not live never come here.
-# Runs only on a push to duet/walk15 that changes .github/duet/mac.txt.
-name: duet-mac15
+# Runs only on a push to duet/walk17 that changes .github/duet/mac.txt.
+name: duet-mac17
 on:
   push:
-    branches: ['duet/walk15']
+    branches: ['duet/walk17']
     paths: ['.github/duet/mac.txt']
 permissions:
   contents: read

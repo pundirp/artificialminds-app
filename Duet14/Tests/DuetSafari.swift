@@ -1,8 +1,8 @@
 import XCTest
 
-/// duet/walk14: a walk of the five new experiments in the simulator's Safari (Coordination/duet/DUET-BRIEF-14.md).
+/// duet/walk17: walks of the live site in the simulator's Safari (Coordination/duet/DUET-BRIEF-14.md to 17).
 /// It waits for DUET_DIR/in/<n>.json (a list of steps), acts with real fingers, saves pictures and a log to DUET_DIR/out/<n>/.
-/// The page is the public copy of the site on this machine; "live" opens one of the five pages of the live site and nothing else.
+/// The page is the public copy of the site on this machine; "live" opens a page of the live site.
 final class DuetSafari: XCTestCase {
     private var safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
     private let board = XCUIApplication(bundleIdentifier: "com.apple.springboard")
@@ -50,16 +50,17 @@ final class DuetSafari: XCTestCase {
     }
 
     // MARK: what is on the page
-    struct Item { var kind: XCUIElement.ElementType, label: String, value: String, id: String, frame: CGRect, on: Bool, chosen: Bool, inside: Bool }
+    struct Item { var kind: XCUIElement.ElementType, label: String, value: String, id: String, frame: CGRect, on: Bool, chosen: Bool, inside: Bool, zone: String = "" }
     private let names: [XCUIElement.ElementType: String] = [.button: "button", .link: "link", .staticText: "text", .image: "image", .slider: "slider", .textView: "field", .textField: "field", .other: "other", .webView: "web", .searchField: "search", .toggle: "toggle", .cell: "cell", .table: "table", .menuItem: "menuitem"]
-    private func gather(_ e: XCUIElementSnapshot, _ out: inout [Item], _ inside: Bool = false, skipWeb: Bool = false) {
+    private func gather(_ e: XCUIElementSnapshot, _ out: inout [Item], _ inside: Bool = false, skipWeb: Bool = false, zone: String = "") {
+        let zone = ["Site", "The five experiments", "Contents"].contains(e.label) && e.elementType != .staticText && e.elementType != .button && e.elementType != .link ? e.label : zone
         if skipWeb && e.elementType == .webView { return }
         let v = (e.value as? String) ?? (e.value as? NSNumber)?.stringValue ?? ""
         if !e.label.isEmpty || !v.isEmpty || !e.identifier.isEmpty || [.button, .link, .slider, .textView, .textField].contains(e.elementType) {
-            out.append(Item(kind: e.elementType, label: e.label.replacingOccurrences(of: "\n", with: " / ").replacingOccurrences(of: "\u{00A0}", with: " "), value: v, id: e.identifier, frame: e.frame, on: e.isEnabled, chosen: e.isSelected, inside: inside))
+            out.append(Item(kind: e.elementType, label: e.label.replacingOccurrences(of: "\n", with: " / ").replacingOccurrences(of: "\u{00A0}", with: " "), value: v, id: e.identifier, frame: e.frame, on: e.isEnabled, chosen: e.isSelected, inside: inside, zone: zone))
         }
         let holds = inside || [.button, .link].contains(e.elementType)
-        for c in e.children { gather(c, &out, holds, skipWeb: skipWeb) }
+        for c in e.children { gather(c, &out, holds, skipWeb: skipWeb, zone: zone) }
     }
     private func webview() -> XCUIElement {
         let q = safari.webViews
@@ -85,12 +86,13 @@ final class DuetSafari: XCTestCase {
         return CGRect(x: w.minX, y: top, width: w.width, height: max(0, foot - top))
     }
     private func line(_ i: Item) -> String {
-        "\(i.inside ? "^" : "")\(names[i.kind] ?? "k\(i.kind.rawValue)") '\(i.label.prefix(170))'\(i.value.isEmpty || i.value == i.label ? "" : " v='\(i.value.prefix(120))'")\(i.id.isEmpty ? "" : " id=\(i.id.prefix(50))")\(i.on ? "" : " OFF")\(i.chosen ? " CHOSEN" : "") \(box(i.frame))"
+        "\(i.zone.isEmpty ? "" : "{\(i.zone.prefix(4))}")\(i.inside ? "^" : "")\(names[i.kind] ?? "k\(i.kind.rawValue)") '\(i.label.prefix(170))'\(i.value.isEmpty || i.value == i.label ? "" : " v='\(i.value.prefix(120))'")\(i.id.isEmpty ? "" : " id=\(i.id.prefix(50))")\(i.on ? "" : " OFF")\(i.chosen ? " CHOSEN" : "") \(box(i.frame))"
     }
     private func match(_ s: [String: Any], _ all: [Item]) -> [Item] {
         let kind = s["type"] as? String
         let r = all.filter { i in
             if let k = kind, names[i.kind] != k { return false }
+            if let z = s["zone"] as? String, i.zone != z { return false }
             if i.frame.width < 1 || i.frame.height < 0 { return false }
             if let v = s["label"] as? String { return i.label.caseInsensitiveCompare(v) == .orderedSame }
             if let v = s["has"] as? String { return i.label.localizedCaseInsensitiveContains(v) || i.value.localizedCaseInsensitiveContains(v) }
@@ -264,6 +266,18 @@ final class DuetSafari: XCTestCase {
             let k = s["as"] as? String ?? name
             if let w = s["bar"] as? String { guard let i = chrome().first(where: { $0.id == w && $0.frame.width > 4 }) else { return "NOT FOUND in the bars" }; spots[k] = CGPoint(x: i.frame.midX, y: i.frame.midY); return "\(k) at \(box(i.frame))" }
             guard let i = find(s) else { return "NOT FOUND \(spec(s))" }; spots[k] = CGPoint(x: i.frame.midX, y: i.frame.midY); return "\(k): \(line(i))"
+        case "menu":    // the open menu, or the five cards of a page: every row of cards, the line, Load more, and what lies under a bar
+            let z = s["zone"] as? String ?? "Site", all = page().filter { $0.zone == z }, w = window, c = clearPart()
+            if all.isEmpty { return "NO '\(z)' on the page" }
+            var seen = Set<String>(), rows: [(CGFloat, [Item])] = []
+            for i in all where i.frame.width > 1 && i.frame.height > 1 && (i.kind == .link || i.label.contains("You are here") || (i.inside == false && i.kind == .other && i.on && i.frame.height > 60 && i.frame.width < 260 && !i.label.isEmpty)) {
+                let k = "\(Int(i.frame.minX)) \(Int(i.frame.minY))"; if seen.contains(k) { continue }; seen.insert(k)
+                if let n = rows.firstIndex(where: { abs($0.0 - i.frame.minY) < 6 }) { rows[n].1.append(i) } else { rows.append((i.frame.minY, [i])) }
+            }
+            for r in rows { say("      ROW y \(Int(r.0)) high \(Int(r.1.map(\.frame.height).max() ?? 0)), \(r.1.count): " + r.1.map { "'\($0.label.prefix(34))' x \(Int($0.frame.minX))-\(Int($0.frame.maxX))\($0.frame.maxX > w.maxX + 1 || $0.frame.minX < w.minX - 1 ? " OUT" : "")" }.joined(separator: ", ")) }
+            for i in all where i.kind == .button { say("      BUTTON " + line(i)) }
+            let last = rows.last?.1.map(\.frame.maxY).max() ?? 0
+            return "\(z): \(rows.count) rows [\(rows.map { String($0.1.count) }.joined(separator: ","))], the last card ends at \(Int(last)), clear part \(box(c)), window \(box(w))\(last > c.maxY + 1 ? " LAST CARD UNDER A BAR OR OUT" : "")"
         case "count":   // where the reader stands: the number, the ticks in the list, the question, the buttons that show
             let p = page(), w = window, on = p.filter { $0.frame.intersects(w) && $0.frame.width > 1 }
             let n = on.filter { i in i.kind == .staticText && ["Step ", "Card ", "Picture ", "Part "].contains { i.label.hasPrefix($0) } && i.label.contains(" of ") }.map { "'\($0.label)' \(box($0.frame))" }
