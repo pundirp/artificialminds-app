@@ -379,6 +379,8 @@ def _(s): s.write(LORA,s.read(LORA).replace('site-map.html#search','site-map.htm
 def _(s): s.head('404.html','<style>h1,h2{display:none!important}</style>')
 @p('A sheet that lies over a button for ever','site-reach',C05)
 def _(s): s.add(C05,'<div style="position:relative"><button type="button">Pressed by nobody</button><div style="position:absolute;inset:0 -300px;background:#fff0;z-index:9"></div></div>')
+@p('With all four words out a sheet lies over the way on, for ever','site-reach',C05)
+def _(s): s.add(C05,'<style>#ways{position:relative}#ways .lid{position:absolute;inset:-9px;z-index:9;display:none}#board.all .lid,#board.all~* .lid{display:block}</style><script>(function(){var l=document.createElement("div");l.className="lid";document.getElementById("ways").append(l);setInterval(function(){l.style.display=document.getElementById("board").classList.contains("all")?"block":"none"},50)})()</script>')
 @p('The plus key no longer zooms the picture','site-gallery-zoom',COL)
 def _(s): s.add(COL,'<script>addEventListener("keydown",function(e){if(e.key==="+")e.stopImmediatePropagation()},true)</script>')
 @p('The list of the minds does not open','site-names-of-minds',SP,'webkit')
