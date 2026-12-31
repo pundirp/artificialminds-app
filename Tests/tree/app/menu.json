@@ -18,7 +18,7 @@
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTopOfPageAndContentsDoTheirWork", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "menu-load-more",
-      "says": "The Menu starts with full rows of articles, the open one marked among them, and Load more brings the rest.",
+      "says": "The Menu starts with full rows of articles, the open one marked among them, and Load more brings the rest. The five experiments stand under them as open cards.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTheFirstViewHoldsFullRowsAndLoadMoreShowsTheRest", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "menu-typing",

@@ -236,7 +236,7 @@ struct ReadingBar: View {
 }
 
 /// The Menu, as the website's (the owner, 23 December 2026): Search with Close beside it, the rows of what can be done in the
-/// share panel's style, then "Articles" and the website's cards: full rows alone at first, and Load more under them.
+/// share panel's style, then "Articles" and the website's cards: full rows alone at first, and Load more under them, and at the end the five experiments.
 private struct ReadingMenu: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -276,6 +276,7 @@ private struct ReadingMenu: View {
     private var rows: some View {
         let shown = (model.index?.pieces ?? []).filter { $0.status.isShown }
         let pages = shown.filter { $0.kind == .essay || $0.kind == .gallery }
+        let experiments = model.index.map { SiteOutline(index: $0).articles.flatMap(\.rows).filter { $0.part == .experiments } } ?? []
         return ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 if map {
@@ -288,6 +289,11 @@ private struct ReadingMenu: View {
                     SheetHeading(text: Words.articles)
                         .accessibilityAddTraits(.isHeader).accessibilityIdentifier("menu-heading")
                     MenuCards(pages: pages, current: current, width: width, drag: drag, all: $all, select: select)
+                    if !experiments.isEmpty {
+                        SheetHeading(text: SiteOutline.Part.experiments.label)
+                            .accessibilityAddTraits(.isHeader).accessibilityIdentifier("menu-experiments")
+                        ExperimentCards(rows: experiments, pieces: shown, most: 3, prefix: "menu-") { url in drag.tap { select(url) } }
+                    }
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
