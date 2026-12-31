@@ -1,2 +1,5 @@
-site: 1d0345e6fff80e275b5bf3f6e2fd59a768374e0a
+The live menu on a Mac, brief 17
+set: mac17.py safari closing keys lifts
+set: mac17.py safari widths contents
+set: mac17.py safari slow ends
 try 1

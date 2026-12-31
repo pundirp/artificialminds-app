@@ -125,6 +125,6 @@ while time.time() - t0 < 19000:
         seen.add(a["name"]); take(a["name"], a["id"])
     if once: break
     if not new:
-        jobs = [j for j in api(f"/actions/runs/{run}/jobs?per_page=50")["jobs"] if j["name"] == "Walk"]
-        if jobs and jobs[0]["status"] == "completed": break
+        jobs = [j for j in api(f"/actions/runs/{run}/jobs?per_page=50")["jobs"] if j["name"].startswith("Walk")]
+        if jobs and all(j["status"] == "completed" for j in jobs): break
         time.sleep(4)

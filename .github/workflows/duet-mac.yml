@@ -1,5 +1,5 @@
-# Duet, brief 15: Safari's own Print command on GitHub's Mac, with the site's PUBLIC pages only (the live state). The pages that are not live never come here.
-# Runs only on a push to duet/walk17 that changes .github/duet/mac.txt.
+# Duet, briefs 16 and 17: real Safari on GitHub's Mac, on the live site. Runs only on a push to duet/walk17 that changes .github/duet/mac.txt.
+# What was seen goes out sealed and is looked at before any of it is shown.
 name: duet-mac17
 on:
   push:
@@ -8,30 +8,44 @@ on:
 permissions:
   contents: read
 jobs:
+  plan:
+    name: Plan
+    runs-on: ubuntu-24.04
+    outputs: { sets: "${{ steps.p.outputs.sets }}" }
+    steps:
+      - id: p
+        run: |
+          git init -q src && cd src && git fetch -q --depth 1 "https://github.com/${{ github.repository }}.git" "$GITHUB_SHA" && git checkout -q FETCH_HEAD -- .github/duet
+          python3 -c 'import json; print("sets="+json.dumps([{"n":i,"jobs":l[5:].strip()} for i,l in enumerate([l for l in open(".github/duet/mac.txt") if l.startswith("set: ")],1)]))' | tee -a "$GITHUB_OUTPUT"
   walk:
     name: Walk
+    needs: plan
+    strategy: { fail-fast: false, matrix: { set: "${{ fromJSON(needs.plan.outputs.sets) }}" } }
     runs-on: xcode-27
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
-      - name: Get this commit and the site's public copy
+      - name: Get this commit
         run: |
           git init -q . && git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "$GITHUB_SHA" && git checkout -q FETCH_HEAD
-          SITE="$(grep '^site:' .github/duet/mac.txt | cut -d' ' -f2)"; mkdir -p .duet duet-out/round-1/mac
-          git init -q .duet/site && cd .duet/site && git fetch -q --depth 1 https://github.com/pundirp/artificialminds.git "$SITE" && git checkout -q FETCH_HEAD
+          mkdir -p .duet duet-out/round-1/mac
       - name: Walk
-        timeout-minutes: 22
+        timeout-minutes: 38
         run: |
           sw_vers
-          swiftc -O .github/duet/pdf.swift -o .duet/pdf && echo pdf tool built
           swiftc -swift-version 5 -O .github/duet/web.swift -o .duet/web && echo engine built
-          mkdir -p .duet/w; echo fast > .duet/w/net
-          nohup python3 -I .github/duet/site.py 49272 "$PWD/.duet/site" "$PWD/.duet/w" > .duet/w/log 2>&1 &
-          sleep 1; python3 -u .github/duet/paper15.py 2>&1 | tee duet-out/round-1/mac/log.txt
+          python3 -u .github/duet/${{ matrix.set.jobs }} > duet-out/round-1/mac/log.txt 2>&1 || true
+          grep -E "^(JOB|END|Browser|SCREEN|  took|  STOPPED|DUET)" duet-out/round-1/mac/log.txt || tail -3 duet-out/round-1/mac/log.txt
+      - name: Seal what was seen
+        if: always()
+        run: |
+          N=${{ matrix.set.n }}; mkdir -p duet-out/seal; mv duet-out/round-1 "duet-out/round-$N"
+          tar -C duet-out -czf .duet/round.tgz "round-$N" && openssl smime -encrypt -aes256 -binary -outform DER -in .duet/round.tgz -out .duet/round.sealed .github/duet/lists.pem && split -b 40m .duet/round.sealed duet-out/seal/sealed-
       - uses: actions/upload-artifact@v7
         if: always()
-        with: { name: round-1, path: duet-out/round-1, retention-days: 1 }
+        with: { name: "round-${{ matrix.set.n }}", path: duet-out/seal, retention-days: 1 }
   publish:
-    name: Publish pictures
+    name: Publish what is sealed
+    needs: plan
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     permissions: { contents: write, actions: read }
