@@ -57,6 +57,7 @@ P["main"]=[ALL(lambda side: main40(side)+after(side)),{"duo":OPEN,"se":firsts()+
 P["sixth"]=[{"se":mid("tip"),"max":mid("tip"),"mini":mid("tip",4)[:3]+[ROT("left")]+SHORT("tip",n=8),"duo":mid("tip",4)[:4]+folds("tip")},
  {"se":[SWAP("b67")]+mid("old"),"max":[SWAP("b67")]+mid("old"),"mini":[ROT("portrait"),SWAP("b67")]+mid("old",4)[:3]+[ROT("left")]+SHORT("old",n=8),"duo":[SWAP("b67")]+mid("old",4)[:4]+folds("old")},
  {"se":SHORT("old",n=16)+firsts(),"max":SHORT("old",n=16)+firsts(),"mini":[H("wheel","wheel",n=3)],"duo":SHORT("old",n=12)}]
+P["atonce"]=[ALL(lambda side: [H("in","once-in"),H("loop","once-logo",way="logo",n=40 if not side else 12,delays=[0],secs=230),H("loop","once-tab",way="tab",n=40 if not side else 4,delays=[0],secs=230)]),P["icon"][0]]
 P["end"]=[{"end":[]}]
 def write(rounds,out):
     os.makedirs(out,exist_ok=True)

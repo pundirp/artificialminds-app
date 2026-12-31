@@ -72,7 +72,7 @@ final class DuetHome {
             // At once: both fingers in one event, where XCTest leaves out the time between them, so the second comes 2 ms after the first lifted.
             // Later: an event each. A second event that is sent within about 0.2 s of the first is dropped by XCTest, so nothing between is asked for.
             let t = clock
-            if d < 0.25 { hand([[[0, a.x, a.y], [0.05, a.x, a.y]], [[0.05, b.x, b.y], [0.1, b.x, b.y]]]); nap(0.1) }
+            if d < 0.25 { hand([[[0, a.x, a.y], [0.05, a.x, a.y]], [[0.15, b.x, b.y], [0.2, b.x, b.y]]]); nap(0.1) }
             else { hand([[[0, a.x, a.y], [0.05, a.x, a.y]]]); nap(0.05 + d - (clock - t)); hand([[[0, b.x, b.y], [0.05, b.x, b.y]]]); nap(0.1 + d - (clock - t)) }
             if let c = third { let z = clock; nap(max(0.25, c.1) - (clock - z)); hand([[[0, c.0.x, c.0.y], [c.2, c.0.x, c.0.y]]]); nap(c.2) }
         } else { let t = clock; at(a).tap(); nap(d - (clock - t) + 0.15); at(b).tap(); if let c = third { at(c.0).press(forDuration: c.2) } }

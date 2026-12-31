@@ -1,42 +1,22 @@
 {
-"max": [
-{"do": "launch", "name": "open", "settle": 3, "shot": false},
-{"do": "i-home", "name": "i-default"},
-{"do": "i-style", "name": "i-dark", "to": "Dark"},
-{"do": "i-style", "name": "i-clear", "to": "Clear"},
-{"do": "i-style", "name": "i-tinted", "to": "Tinted", "slide": [0.02, 0.95]},
-{"do": "i-style", "name": "i-tinted2", "to": "Tinted", "slide": [0.6, 0.95]},
-{"do": "i-style", "name": "i-back", "to": "Default"},
-{"do": "i-switcher", "name": "i-switcher"},
-{"do": "i-spotlight", "name": "i-spotlight"},
-{"do": "i-settings", "name": "i-settings"},
-{"do": "i-list", "name": "i-list"}
+"se": [
+{"do": "h-in", "name": "once-in"},
+{"do": "h-loop", "name": "once-logo", "way": "logo", "n": 40, "delays": [0], "secs": 230},
+{"do": "h-loop", "name": "once-tab", "way": "tab", "n": 40, "delays": [0], "secs": 230}
 ],
-"mini": [
-{"do": "launch", "name": "open", "settle": 3, "shot": false},
-{"do": "i-home", "name": "i-default"},
-{"do": "i-style", "name": "i-dark", "to": "Dark"},
-{"do": "i-style", "name": "i-clear", "to": "Clear"},
-{"do": "i-style", "name": "i-tinted", "to": "Tinted", "slide": [0.02, 0.95]},
-{"do": "i-style", "name": "i-tinted2", "to": "Tinted", "slide": [0.6, 0.95]},
-{"do": "i-style", "name": "i-back", "to": "Default"},
-{"do": "i-switcher", "name": "i-switcher"},
-{"do": "i-spotlight", "name": "i-spotlight"},
-{"do": "i-settings", "name": "i-settings"},
-{"do": "i-list", "name": "i-list"}
+"max": [
+{"do": "h-in", "name": "once-in"},
+{"do": "h-loop", "name": "once-logo", "way": "logo", "n": 40, "delays": [0], "secs": 230},
+{"do": "h-loop", "name": "once-tab", "way": "tab", "n": 40, "delays": [0], "secs": 230}
 ],
 "duo": [
-{"do": "duo", "degrees": 180, "name": "hinge-180", "settle": 1.5, "shot": true},
-{"do": "launch", "name": "open", "settle": 3, "shot": false},
-{"do": "i-home", "name": "i-default"},
-{"do": "i-style", "name": "i-dark", "to": "Dark"},
-{"do": "i-style", "name": "i-clear", "to": "Clear"},
-{"do": "i-style", "name": "i-tinted", "to": "Tinted", "slide": [0.02, 0.95]},
-{"do": "i-style", "name": "i-tinted2", "to": "Tinted", "slide": [0.6, 0.95]},
-{"do": "i-style", "name": "i-back", "to": "Default"},
-{"do": "i-switcher", "name": "i-switcher"},
-{"do": "i-spotlight", "name": "i-spotlight"},
-{"do": "i-settings", "name": "i-settings"},
-{"do": "i-list", "name": "i-list"}
+{"do": "h-in", "name": "once-in"},
+{"do": "h-loop", "name": "once-logo", "way": "logo", "n": 40, "delays": [0], "secs": 230},
+{"do": "h-loop", "name": "once-tab", "way": "tab", "n": 40, "delays": [0], "secs": 230}
+],
+"mini": [
+{"do": "h-in", "name": "once-in"},
+{"do": "h-loop", "name": "once-logo", "way": "logo", "n": 12, "delays": [0], "secs": 230},
+{"do": "h-loop", "name": "once-tab", "way": "tab", "n": 4, "delays": [0], "secs": 230}
 ]
 }
