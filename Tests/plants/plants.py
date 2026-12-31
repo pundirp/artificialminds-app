@@ -110,6 +110,10 @@ plant('sheet-with-a-title-of-its-own', 'sheets-shared-parts', 'Contents draws it
 
 # ---------------------------------------------------------------- the gate, on the Mac
 
+plant('logo-scrolls-by-swiftui', 'HomeTests/testHomeReachesItsTopWhileACardOpens', "The logo closes the card and asks SwiftUI for the scroll, which it now and then drops: the fault until 31 December",
+      ('App/Home/HomeView.swift', '                list.go(to: .top, reduceMotion ? .atOnce : r.collapse ? .withACard : .usual) { model.homeTopCard = nil }\n',
+       '                if TestSwitch.plant == "logo-scrolls-by-swiftui" {\n                    DispatchQueue.main.async { withAnimation(r.collapse ? Theme.change(HomeMotion.open) : .default) { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }\n                    return\n                }\n                list.go(to: .top, reduceMotion ? .atOnce : r.collapse ? .withACard : .usual) { model.homeTopCard = nil }\n'),
+      says='Home stands at its top after a tap')
 plant('home-words-dead', 'HomeTests/testACardOpensAndItsWordsOpenTheEssay', "A tap on the open card's words does nothing",
       ('App/Home/HomeView.swift', 'Button { drag.tap { open() } } label: { Color.clear', 'Button { drag.tap { if TestSwitch.plant != "home-words-dead" { open() } } } label: { Color.clear'),
       says='it did not come')
@@ -154,7 +158,7 @@ plant('grey-foot-after-a-turn', 'SearchTests/testSearchAndTheMenuFillTheirSheets
       ('App/Support/KeyboardRoom.swift', '.ignoresSafeArea(Keyboard.shared.shown ? [] : .keyboard,', '.ignoresSafeArea(TestSwitch.plant == "grey-foot-after-a-turn" || Keyboard.shared.shown ? [] : .keyboard,'),
       says='is grey from')
 plant('low-card-stays-low', 'HomeTests/testALowCardOpensWholeAndInSight', 'A card that stands low on Home opens out of sight',
-      ('App/Home/HomeView.swift', '                guard open == id, drag.touches == touches else { return }\n                withAnimation(Theme.change(HomeMotion.sliceFade))', '                guard open == id, drag.touches == touches, TestSwitch.plant != "low-card-stays-low" else { return }\n                withAnimation(Theme.change(HomeMotion.sliceFade))'),
+      ('App/Home/HomeView.swift', 'list.go(to: .row(id), .withACard, after: 0.05)', 'list.go(to: TestSwitch.plant == "low-card-stays-low" ? .top : .row(id), .withACard, after: 0.05)'),
       says='the card is in sight|Read stands over the tab bar|the title is in sight')
 plant('rest-sets-a-size', 'SettingsTests/testAFingerThatScrollsSettingsSetsNothing', 'A finger that rests on a row of Settings and then scrolls sets or opens it', says='opened a page|chose none|scrolled over the switch', switches=('-uiTestingOld', 'DRAG'))
 plant('text-size-stays', 'SettingsTests/testALargerTextSizeMakesTheLinesOfTheOpenArticleGrow', 'The open page keeps its text size',
