@@ -7,6 +7,8 @@ import Foundation
 ///
 /// Her drawing of the television is 1024 by 1024. A time is in milliseconds from its first picture.
 public enum LogoArrival {
+    /// Advance the two existing timelines at a shared rate, preserving the landing curves.
+    public static let rate = (1280.0 + LogoOpening.milliseconds) / 3000.0
     public static let milliseconds = 1280.0
     public static let drawing = 1024.0
     /// The three holes, from the drawing's middle, and how far each reaches from its own.
@@ -25,7 +27,7 @@ public enum LogoArrival {
     /// `toward`: the middle of the drop that follows. The picture moves to the holes from side to side by it, and up and down to 47
     /// hundredths of the window.
     public static func television(at ms: Double, width: Double, height: Double, toward x: Double) -> Television {
-        let near = LogoOpening.portion(ms, 490, 1030), wide = min(width * 1.24, height * 1.09)
+        let near = LogoOpening.portion(ms, 490, 1030), wide = min(width * 1.24, height * 1.09) * 1.06
         let side = mix(wide * (0.94 + 0.06 * LogoOpening.portion(ms, 0, 180)), min(wide * 1.82, width * 2.25), near)
         return Television(x: mix(width / 2, x, near), y: mix(height * 0.49, height * 0.47 - side * holes[1].y / drawing, near), side: side)
     }

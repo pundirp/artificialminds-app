@@ -85,7 +85,7 @@ targets:
         LSRequiresIPhoneOS: true
         ITSAppUsesNonExemptEncryption: false      # only the system's HTTPS (store listing, Table 9)
         UIUserInterfaceStyle: Light               # light only; never claim Dark Interface
-        UILaunchScreen: {}                        # required on the iOS 27 SDK (TN3192): plain white
+        UILaunchStoryboardName: LaunchTelevision
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false   # iPad windows wait for 1.1 (plan, section 1)
         UISupportedInterfaceOrientations:

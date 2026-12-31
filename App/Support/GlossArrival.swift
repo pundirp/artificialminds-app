@@ -10,7 +10,7 @@ struct GlossArrival: View {
     /// The drop that follows, as the opening draws it first.
     var drop: LogoArrival.Dot
     /// The red of the television's housing.
-    static let red = Color(.sRGB, red: 0.735, green: 0, blue: 0)
+    static let red = Image("GlossRed")
 
     var body: some View {
         Canvas { context, size in
@@ -18,23 +18,13 @@ struct GlossArrival: View {
             let page = Path(CGRect(origin: .zero, size: size)), k = t.unit
             func ring(_ x: Double, _ y: Double, _ reach: Double) -> Path { Path(ellipseIn: CGRect(x: x - reach, y: y - reach, width: 2 * reach, height: 2 * reach)) }
             if ms < LogoArrival.white {
-                context.fill(page, with: .color(Self.red))
+                context.draw(Self.red, in: CGRect(origin: .zero, size: size))
                 let frame = CGRect(x: t.x - t.side / 2, y: t.y - t.side / 2, width: t.side, height: t.side)
                 if let body = pictures?.body {
                     context.draw(body, in: frame)
                     if let eyes = pictures?.eyes(LogoArrival.look(at: ms)) {
                         let e = LogoArrival.eyes
                         context.draw(eyes, in: CGRect(x: frame.minX + e.x * k, y: frame.minY + e.y * k, width: e.width * k, height: e.height * k))
-                    }
-                    func fade(_ line: (Double, Double), down: Bool) {
-                        func at(_ p: Double) -> CGPoint { down ? CGPoint(x: frame.midX, y: frame.minY + p * k) : CGPoint(x: frame.minX + p * k, y: frame.midY) }
-                        context.fill(Path(frame), with: .linearGradient(Gradient(colors: [Self.red, Self.red.opacity(0)]), startPoint: at(line.0), endPoint: at(line.1)))
-                    }
-                    fade(LogoArrival.above, down: true)
-                    fade(LogoArrival.below, down: true)
-                    if LogoArrival.sidesShow(t, width: w) {
-                        fade(LogoArrival.left, down: false)
-                        fade(LogoArrival.right, down: false)
                     }
                 }
                 context.fill(ring(t.hole.x, t.hole.y, LogoArrival.iris(at: ms, width: w, height: h)), with: .color(Theme.paper))
@@ -61,7 +51,7 @@ final class GlossPictures {
     private var looks = [Image?](repeating: nil, count: LogoArrival.looks + 1)
 
     init() {
-        body = Self.unpacked("gloss-body")
+        body = Image("GlossStart")
         DispatchQueue.global(qos: .userInitiated).async { [weak self] in
             for n in 1...LogoArrival.looks {
                 guard let picture = Self.unpacked("gloss-eyes-\(n)") else { continue }

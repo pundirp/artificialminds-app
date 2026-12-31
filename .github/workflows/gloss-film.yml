@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: owners-mac-spare
+  group: astra-gloss-film
   cancel-in-progress: false
 defaults:
   run:
@@ -29,6 +29,11 @@ jobs:
           git checkout -q FETCH_HEAD > /dev/null
           echo "T0=$(date +%s)" >> "$GITHUB_ENV"
           mkdir -p .gate m55-out
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git 9a1c989e8ab0914257bcd5a9a2768162ad77c170 || exit 1
+          git checkout FETCH_HEAD -- Gloss.icon || exit 1
+          cp .github/m55/icon.json Gloss.icon/icon.json
+          cp .github/m55/Film.swift UITests/M55Film.swift
+          python3 -I .github/m55/prepare.py
           echo "M55 the trees are ready"
       - name: Simulators
         working-directory: proof-${{ github.run_id }}-${{ github.run_attempt }}
@@ -82,6 +87,19 @@ jobs:
             done < .gate/sims.txt
             bash .github/m55/run.sh
           } | python3 -u Tests/gate/scrub.py
+      - name: Check the three opening behaviours on SE
+        working-directory: proof-${{ github.run_id }}-${{ github.run_attempt }}
+        timeout-minutes: 9
+        run: |
+          exec 2>/dev/null
+          id="$(awk '$1=="se" {print $2}' .gate/sims.txt)"
+          [ -n "$id" ] || exit 1
+          xcrun simctl uninstall "$id" org.artificial-minds.app || true
+          plan="$(ls DD/Build/Products/*.xctestrun|head -1)"
+          rc=0
+          xcodebuild test-without-building -xctestrun "$plan" -destination "id=$id" -derivedDataPath "$PWD/.gate/check" -collect-test-diagnostics never -only-testing:ArtificialMindsUITests/OpeningTests/testItBeginsWithTheTelevisionOfTheIcon -only-testing:ArtificialMindsUITests/OpeningTests/testWhateverTheReaderDoesEndsItAtOnce -only-testing:ArtificialMindsUITests/OpeningTests/testItPlaysOnceOnAColdLaunchToHomeAndNotOtherwise > .gate/test.log 2>&1 || rc=$?
+          grep -E "^Test Case .* (passed|failed)|: error:|Executed [0-9]+ tests" .gate/test.log | python3 -u Tests/gate/scrub.py | tail -24
+          exit "$rc"
       - name: Delete this job's simulators
         working-directory: proof-${{ github.run_id }}-${{ github.run_attempt }}
         if: always()

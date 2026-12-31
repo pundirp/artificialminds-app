@@ -5,7 +5,7 @@ import AMCore
 
 /// The app's opening, "One becomes three" (Astra): once in the app's life in memory, on a cold launch that comes to Home. It starts with
 /// the first picture of the app, while the app still loads, so that nobody looks at white. Since 31 December 2026 the television of the app's
-/// icon comes first, for 1.28 seconds, and its three holes become the drop (LogoArrival, GlossArrival). Once Home is there it works under the
+/// icon comes first, for one second, and its three holes become the drop (LogoArrival, GlossArrival). Once Home is there it works under the
 /// opening: a finger, a scroll, a key or anything else that leads somewhere ends the opening and does its job. The numbers are
 /// LogoOpening's. It keeps nothing, and all of it is gone once it is over.
 @Observable @MainActor
@@ -63,7 +63,7 @@ final class Opening {
         clock.run(3600) { [weak self] t in
             guard let self, plays else { return }
             // While the app loads it can miss many pictures in a row. The opening then plays that much later and skips nothing.
-            passed += min(t * 3_600_000 - told, 50) / slow
+            passed += min((t * 3_600_000 - told) / slow, 50)
             told = t * 3_600_000
             if let at = TestSwitch.openingAt { passed = min(passed, Self.lead + at) }
             if arrival < Self.lead {
@@ -118,7 +118,7 @@ final class Opening {
         let since = began == 0 ? 0 : (CACurrentMediaTime() - began) * 1000 / slow
         OpeningRecord.shared.ended = "\(why) at \(Int(arrival < Self.lead ? arrival - Self.lead : ms)) of \(Int(since))"
     }
-    private var slow: Double { TestSwitch.force("SLOWOPENING") ? 10 : 1 }
+    private var slow: Double { TestSwitch.force("SLOWOPENING") ? 10 : 1 / LogoArrival.rate }
 }
 
 /// Over the whole app while the opening plays.
@@ -135,6 +135,7 @@ struct OpeningOverlay: View {
                 .background(InputWatch())
                 .background { if !(Opening.shared.lifts && Self.overTheSidebar) { KeyWatch() } }
                 .allowsHitTesting(false).accessibilityHidden(true)
+                .overlay { if Opening.shared.arrival < Opening.lead { TouchStop().ignoresSafeArea().accessibilityHidden(true) } }
                 .onAppear { Opening.shared.start() }
                 .onChange(of: [model.tab.rawValue, model.openScreenKey, model.openHomeCard, "\(model.showSearch) \(model.showSettings) \(model.backToTop.count)"] as [String?]) {
                     Opening.shared.way()
@@ -277,6 +278,20 @@ private struct InputWatch: UIViewRepresentable {
         }
         override func canPrevent(_ other: UIGestureRecognizer) -> Bool { false }
         override func canBePrevented(by other: UIGestureRecognizer) -> Bool { false }
+    }
+}
+
+/// While the television is in sight a finger that comes down ends the opening and does nothing else: a reader taps the eyes, and not the card
+/// under them that they cannot see. The finger is this view's until it lifts. A scroll with a trackpad or a wheel, a key and VoiceOver go to Home.
+private struct TouchStop: UIViewRepresentable {
+    func makeUIView(context: Context) -> Stop { Stop() }
+    func updateUIView(_ v: Stop, context: Context) {}
+
+    final class Stop: UIView {
+        override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+            guard event?.type == .touches, !UIAccessibility.isVoiceOverRunning else { return nil }
+            return bounds.contains(point) ? self : nil
+        }
     }
 }
 

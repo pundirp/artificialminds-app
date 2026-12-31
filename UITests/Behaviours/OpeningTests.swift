@@ -158,7 +158,7 @@ final class OpeningTests: FingerCase {
             [all.minX + 12, all.maxX - 12].flatMap { x in [all.minY + 82, all.maxY - 48].map { square(x, $0, 12) } }
         }
         for (moment, up) in [(-1180, false), (-780, true)] {
-            let (all, shot) = stands(moment), k = min(all.width * 1.24, all.height * 1.09) * (up ? 1 : 0.94 + 0.06 * 0.583) / 1024
+            let (all, shot) = stands(moment), k = min(all.width * 1.24, all.height * 1.09) * 1.06 * (up ? 1 : 0.94 + 0.06 * 0.583) / 1024
             func share(_ x: Double, _ y: Double, _ holds: (Int, Int, Int) -> Bool) -> Double {
                 self.share(of: square(all.midX + (x - 512) * k, all.minY + all.height * 0.49 + (y - 512) * k, 8 * k), in: shot, holds)
             }
@@ -169,7 +169,7 @@ final class OpeningTests: FingerCase {
             XCTAssertGreaterThan(share(up ? 302 : 255, up ? 430 : 384, dark), 0.95, "at \(moment) the pupils are \(up ? "up" : "at rest")")
         }
         // White has begun to grow out of the middle hole, which holds its ink.
-        let (all, shot) = stands(-350), near = 0.911, wide = min(all.width * 1.24, all.height * 1.09)      // so far has the picture moved
+        let (all, shot) = stands(-350), near = 0.911, wide = min(all.width * 1.24, all.height * 1.09) * 1.06      // so far has the picture moved
         let down = (wide + (min(wide * 1.82, all.width * 2.25) - wide) * near) * 357 / 1024
         let middle = all.minY + all.height * 0.49 * (1 - near) + (all.height * 0.47 - down) * near + down
         XCTAssertGreaterThan(share(of: square(all.midX, middle, 12), in: shot) { max($0, $1, $2) < 60 }, 0.95, "the middle hole is ink")
@@ -215,8 +215,11 @@ final class OpeningTests: FingerCase {
         for x in [window.minX + 12, window.maxX - 12] {
             until("the television reaches the turned window's edge") { share(of: square(x, window.midY, 12)) { r, g, b in r > 60 && r - max(g, b) > 40 } > 0.9 }
         }
-        _ = latest("while the television stands there")
+        tap(tab("Latest"), "the Latest tab under the television")
         endedBy("a finger at -900")
+        sleep(1)
+        XCTAssertFalse(tab("Latest").isSelected, "a tap on the television does nothing on the Home that it hides")
+        _ = latest("once the television is gone")
 
         // An iPad has a trackpad and keys too.
         if isPad {
