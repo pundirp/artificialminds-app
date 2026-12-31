@@ -389,7 +389,7 @@ async function pins(t) {
   await t.expect((await runs())[3] === 1, `${name(3)} rests at the foot of the window with the place of its pin in sight, and has no pin`, { key: 'REST' });
   await t.open(); await t.p.setViewportSize({ width: 667, height: 110 }); await t.again(); for (const i of [0, STRUCK]) await go(i, 1500); await t.expect((await runs()).slice(0, 2).every((x) => x === 1), 'in a very low window, as with large letters on a phone on its side, a card is never fastened', { key: 'LOW' });
   // The pencil waits until the drawn pin is gone.
-  const ends = await t.p.evaluate(() => [window.siteTestPins.pin, window.siteTestPins.pencil]); await t.expect(ends[0] < ends[1], `the pencil on Ellen's card starts ${Math.round(ends[0] - ends[1])} thousandths of a second before the pin is done`, { key: 'ORDER' });
+  const ends = await t.p.evaluate(() => [window.siteTestPins.pin, window.siteTestPins.pencil]); await t.expect(ends[0] < ends[1], ends.every(Number.isFinite) ? `the pencil on Ellen's card starts ${Math.round(ends[0] - ends[1])} thousandths of a second before the pin is done` : "on Ellen's card the pin or the pencil never moves", { key: 'ORDER' });
   // High contrast, and a browser that cannot move things: the script stays out, and the paper has its pin and the wrong time its line.
   const crossed = () => t.p.evaluate(([q, i]) => getComputedStyle(document.querySelectorAll(q)[i].querySelector('s')).textDecorationLine.includes('line-through'), [CARDS, STRUCK]);
   for (const [says, before] of [['in high contrast', null], ['in a browser that cannot move things', '(' + PINS + ')(); delete Element.prototype.animate;']]) {
