@@ -151,4 +151,25 @@ final class ShareTests: FingerCase {
             goes(systemsSheet, "the system's own sheet, put away \(time)")
         }
     }
+
+    private func look(_ form: String, _ name: String?, _ size: String?) {
+        var more = [Self.namedPictures, "-lookForm", form]
+        if let name { more += ["-lookName", name] }
+        if let size { more += ["-UIPreferredContentSizeCategoryName", size] }
+        launch(.fresh, more)
+        guard let _ = openAPicture() else { return }
+        tap(inFront(buttons("More")), "More in the viewer")
+        tap(inFront(buttons("Share")), "Share in the viewer's menu")
+        appears(systemsSheet, "the system's own sheet", within: 40)
+        Thread.sleep(forTimeInterval: 3)
+        let out = ProcessInfo.processInfo.environment["M46_OUT"] ?? "/tmp"
+        let n = "\(form)-\(name == nil ? "first" : "long")-\(size == nil ? "plain" : "large")"
+        try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: out + "/" + n + ".png"))
+        try? app.debugDescription.write(toFile: out + "/" + n + ".txt", atomically: true, encoding: .utf8)
+    }
+    private static let longest = "The Stones Go Under at a Hand's Depth"
+    func testLook1() { look("full", nil, nil); look("full", Self.longest, nil) }
+    func testLook2() { look("short", nil, nil); look("short", Self.longest, nil) }
+    func testLook3() { look("old", Self.longest, nil); look("none", Self.longest, nil) }
+    func testLook4() { look("full", Self.longest, "UICTContentSizeCategoryAccessibilityXXXL") }
 }

@@ -32,7 +32,7 @@ struct ShareSheet: UIViewControllerRepresentable {
 
     final class Item: NSObject, UIActivityItemSource {
         let url: URL, title: String
-        /// The header's words when they are not the title alone (a picture: its title, then the artist's name).
+        /// The header's words when they are not the title alone (a picture: its title, then where it hangs).
         let heading: String?
         let loadImage: (@Sendable () async -> UIImage?)?
         init(url: URL, title: String, heading: String? = nil, loadImage: (@Sendable () async -> UIImage?)?) {
