@@ -1,38 +1,40 @@
 import XCTest
 
 final class ExperimentsTests: FingerCase {
-    /// The Mirror Search takes a line typed on the keyboard, after a pause to think too. The box and both buttons stand above the keyboard, and
-    /// once the lower one is pressed the last screen has the line, and beside it the one by an artificial mind.
+    /// The Mirror Search takes a line typed on the keyboard, after a pause to think too. The box and both buttons stand above the keyboard, after a turn
+    /// there and back too, and once the lower one is pressed the last screen has the line, and beside it the one by an artificial mind.
     func testTheMirrorSearchTakesATypedLineAndFilesIt() {
-        launch(environment: ["AM_PROBE": Self.fieldLook])
+        launch(environment: ["AM_PROBE": Self.experiment])
         openExperiment("mirror-search")
         answerTheQuestions()
-        let field = app.webViews.textViews.firstMatch
+        let page = app.webViews, field = page.textViews.firstMatch, line = "blue sky"
         bring(field, "the box for one line")
-        typeWords("blue", into: field, "the box for one line")
-        func look(_ when: String) {
-            usleep(2_500_000)
-            let k = app.keyboards.firstMatch
-            say("LOOK \(when): the box \(field.frame), the keyboard \(k.exists ? k.frame : .null), the window \(window), \(pageSays()["log"] ?? "?")")
+        typeWords(line, into: field, "the box for one line", pause: 2)
+        until("the box holds the typed line '\(line)'", within: 4) { (field.value as? String)?.lowercased() == line }
+        say("the line is typed")
+        let keys = app.keyboards.firstMatch, said = pageSays()
+        let parts = [(field, "the box")] + ["answer", "on"].map({ (pressable(said[$0] as? String ?? "?"), "the button '\($0)'") })
+        func stands(_ f: CGRect) -> Bool { keys.exists && f.maxY <= keys.frame.minY + 1 && f.minY >= readable.minY - 1 }
+        for (e, what) in parts {
+            let f = atRest(e)
+            XCTAssertTrue(stands(f), "\(what) stands above the keyboard: it is at \(f), the keyboard at \(keys.frame)")
         }
-        look("upright")
-        turn(.landscapeLeft); look("on its side")
-        turn(.portrait); look("back")
-        field.typeText("s"); look("after a letter")
+        let foot = atRest(pressable(said["on"] as? String ?? "?")).maxY
+        let over = window.divided(atDistance: foot, from: .minYEdge).remainder.divided(atDistance: max(4, keys.frame.minY - foot), from: .minYEdge).slice
+        XCTAssertLessThan(share(of: over) { abs($0 - 252) < 3 && abs($1 - 238) < 3 && abs($2 - 235) < 3 }, 0.01, "no pink of a pulled page stands over the keyboard")
+        // On its side a phone has hardly any room over the keyboard. Back upright all of it is in sight again, with no new letter.
+        turn(.landscapeLeft)
+        turn(.portrait)
+        until("the box and both buttons stand above the keyboard after a turn there and back", within: 6) { parts.allSatisfy { stands($0.0.frame) } }
+        press(part: "on")
+        goes(keys, "the keyboard, on the last screen")
+        let pair = pageSays()["pair"] as? [String] ?? []
+        XCTAssertTrue(pair.count == 2 && pair[0].lowercased() == line && pair[1].count > 10, "the last screen has the typed line and one by an artificial mind: \(pair)")
+        for words in pair { appears(page.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch, "'\(words)' on the last screen", within: 6) }
+        say("both lines are there")
+        drag(-0.5 * readable.height)
+        until("words stand on the screen after a scroll") { !pageWordsInSight().isEmpty }
     }
-
-    static let fieldLook = """
-    (function () {
-      var l = document.getElementById('line'), v = visualViewport;
-      if (!window.amLog && l) {
-        window.amLog = []; var t0 = Date.now(), last = '';
-        var note = function (w) { var r = l.getBoundingClientRect(), s = [innerWidth, innerHeight, Math.round(v.height), Math.round(v.pageTop), Math.round(scrollY), Math.round(r.top), Math.round(r.bottom), document.body.classList.contains('typing') ? 'T' : '-', document.activeElement === l ? 'A' : '-', Math.round(document.getElementById('foot').getBoundingClientRect().bottom), document.querySelector('main').style.paddingBottom, document.documentElement.scrollHeight].join(','); if (w || s !== last) { last = s; amLog.push((Date.now() - t0) + (w || '') + ':' + s); if (amLog.length > 24) amLog.shift(); } };
-        addEventListener('resize', function () { note('R'); }); v.addEventListener('resize', function () { note('V'); }); addEventListener('scroll', function () { note('S'); });
-        setInterval(note, 100);
-      }
-      var o = JSON.parse(EXPERIMENT || '{}'); o.log = (window.amLog || []).join(' '); return JSON.stringify(o);
-    })()
-    """.replacingOccurrences(of: "EXPERIMENT", with: FingerCase.experiment.trimmingCharacters(in: .whitespacesAndNewlines))
 
     /// Close leaves an experiment and returns to its row in the list, where it stood. So does a swipe back. The button at an experiment's end opens
     /// the essay at the place of the experiments.
