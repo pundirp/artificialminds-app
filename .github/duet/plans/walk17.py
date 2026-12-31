@@ -154,6 +154,14 @@ P["z2"]=[{"all":SKIP+zoom16(INAPP,"q")+typing("q",INAPP)+[V("insafari","back")]}
 P["mv1"]=[{"se":SKIP+LIVED(filmed("f")),"mini":[S("rest")]},{"mini":SKIP+LIVED(filmed("f")),"se":[S("rest")]},{"all":LIVED(taps())}]
 P["mv2"]=[{"all":SKIP+LIVED(breakfly())},{"all":LIVED(quiet())}]
 P["mv3"]=[{"all":SKIP+LIVED(breakcount())},{"all":[MO("reduced")]+LIVED(filmed("m"))+[MO("full")]}]
+
+def leak2():   # the same on a page that has been scrolled and still loads, as it happened once on iPhone SE
+    a=[]
+    for i,k in enumerate(("feel","feel","law","feel","feel","home","feel","feel")):
+        n="l%d-%s"%(i,k); a+=[GO(k,n),DOWN(n+"-s",y1=.75,y2=.3,speed=500,hold=.2,settle=1,shot=False),PULL(n),S(n+"-mark"),MENU(n+"-o",settle=.6,shot=False)]
+        a+=[DOWN(n+"-a",x1=.72 if i%2 else .97,x2=.72 if i%2 else .97,y1=.8,y2=.42,speed=700,hold=.25,settle=.8,shot=False),M(n+"-m"),DOWN(n+"-b",y1=.8,y2=.42,speed=700,hold=.25,settle=.8,shot=True),M(n+"-m2"),MENU(n+"-x",settle=.9,shot=True)]
+    return a
+P["mvA"]=[{"se":SKIP+leak2(),"max":SKIP+leak2(),"duo":SKIP+duoturn(),"mini":SKIP+LIVED(filmed("f"))},{"se":SKIP+LIVED(filmed("f")),"all":LIVED(breakfly())},{"all":LIVED(breakcount())}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

@@ -137,7 +137,7 @@ def frame(w):   # Where the Light Begins, larger text at the widths of an iPad: 
     h.forEach(function(e){var g=document.createRange();g.selectNodeContents(e);[].forEach.call(g.getClientRects(),function(q){if(q.width<1)return;l=Math.min(l,q.left);R=Math.max(R,q.right);T=Math.min(T,q.top);B=Math.max(B,q.bottom)})});
     return b.hidden?'HIDDEN':[r.left,r.right,l,R,r.top,T,r.bottom,B,innerWidth,document.documentElement.scrollWidth].map(function(n){return Math.round(n*10)/10})"""
     for a in ((744,820,834,1024,1032) if isinstance(w,E) else (744,820,1024)):
-        size(w,a,1000 if isinstance(w,E) else 740); w.go(5); time.sleep(.5); mac14.f5(w); time.sleep(.8); w.js("var h=[].find.call(document.querySelectorAll('.apx h3'),function(e){return /Sources/.test(e.textContent)});(h.querySelector('button')||h).click();return 1"); time.sleep(1.2)
+        size(w,a,1000 if isinstance(w,E) else 740); w.go(5); time.sleep(.5); mac14.f5(w); time.sleep(.8); w.js("document.querySelector('.apx').scrollIntoView({block:'center',behavior:'instant'});return 1"); time.sleep(.5); w.click("Sources"); say("    open:",w.js("return [].map.call(document.querySelectorAll('.apx [aria-expanded]'),function(e){return e.tagName+e.getAttribute('aria-expanded')}).join(' ')")); time.sleep(1.2)
         for z in (100,115,125,150,175,200):
             w.js("document.documentElement.style.fontSize=arguments[0]+'%';dispatchEvent(new Event('resize'));return 1",z); time.sleep(.9); v=w.js(J)
             ok=isinstance(v,list) and v[0]<v[2]-4 and v[1]>v[3]+4 and v[4]<v[5] and v[6]>v[7] and v[0]>=0
