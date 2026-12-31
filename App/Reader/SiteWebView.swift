@@ -455,7 +455,7 @@ struct SiteWebView: UIViewRepresentable {
           if (!field || field.tagName !== 'TEXTAREA') return;
           const at = field.getBoundingClientRect(), room = window.visualViewport ? window.visualViewport.height : window.innerHeight;
           const by = at.top < 0 ? at.top - 8 : at.bottom > room && at.height < room ? at.bottom - room + 8 : 0;
-          if (by) window.scrollTo({top: window.scrollY + by, behavior: 'instant'});
+          if (by) window.dispatchEvent(new Event('resize'));
         }, 400);
       }
       window.addEventListener('resize', settle);
