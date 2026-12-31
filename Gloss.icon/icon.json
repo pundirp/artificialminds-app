@@ -4,28 +4,43 @@
   },
   "groups": [
     {
-      "name": "Fixed CRT and recessed ports",
+      "name": "Clear front glass",
       "layers": [
         {
-          "name": "Screen",
-          "image-name": "Screen.png",
+          "name": "Glass",
+          "image-name": "Glass.png",
+          "glass": true,
+          "opacity": 0.025
+        }
+      ],
+      "specular": true,
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0
+      },
+      "blur-material": 0,
+      "translucency": {
+        "enabled": true,
+        "value": 0.96
+      }
+    },
+    {
+      "name": "Pupil lenses",
+      "layers": [
+        {
+          "name": "Catchlights",
+          "image-name": "Catchlights.png",
           "glass": false,
           "opacity": 1
         },
         {
-          "name": "Recesses",
-          "image-name": "Recesses.png",
-          "glass": false,
-          "opacity": 1
-        },
-        {
-          "name": "Ivory",
-          "image-name": "Ivory.png",
-          "glass": false,
+          "name": "Pupils",
+          "image-name": "Pupils.png",
+          "glass": true,
           "opacity": 1
         }
       ],
-      "specular": false,
+      "specular": true,
       "shadow": {
         "kind": "neutral",
         "opacity": 0
@@ -58,22 +73,28 @@
       }
     },
     {
-      "name": "Pupil lenses",
+      "name": "Fixed CRT and recessed ports",
       "layers": [
         {
-          "name": "Pupils",
-          "image-name": "Pupils.png",
-          "glass": true,
+          "name": "Ivory",
+          "image-name": "Ivory.png",
+          "glass": false,
           "opacity": 1
         },
         {
-          "name": "Catchlights",
-          "image-name": "Catchlights.png",
+          "name": "Recesses",
+          "image-name": "Recesses.png",
+          "glass": false,
+          "opacity": 1
+        },
+        {
+          "name": "Screen",
+          "image-name": "Screen.png",
           "glass": false,
           "opacity": 1
         }
       ],
-      "specular": true,
+      "specular": false,
       "shadow": {
         "kind": "neutral",
         "opacity": 0
@@ -82,27 +103,6 @@
       "translucency": {
         "enabled": false,
         "value": 0
-      }
-    },
-    {
-      "name": "Clear front glass",
-      "layers": [
-        {
-          "name": "Glass",
-          "image-name": "Glass.png",
-          "glass": true,
-          "opacity": 0.025
-        }
-      ],
-      "specular": true,
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0
-      },
-      "blur-material": 0,
-      "translucency": {
-        "enabled": true,
-        "value": 0.96
       }
     }
   ],
