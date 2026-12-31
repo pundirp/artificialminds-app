@@ -1,8 +1,9 @@
 // The acts that the walk cannot make, page by page: a finger, a clock that runs, a drawing that moves, a message that is refused.
 // Before you add one: Tests/STEWARD.md.
 import crypto from 'node:crypto';
-import { gallery, grammar, light, mirror, movie, reports } from './crawl/checks.mjs';
+import { awake, gallery, grammar, light, mirror, movie, reports } from './crawl/checks.mjs';
 import { FIXED } from './files-more.mjs';
+import { answers } from './lib/answers.mjs';
 import { COMPUTER, PHONE, test } from './lib/tests.mjs';
 import { cards, looks } from './visit.mjs';
 
@@ -15,7 +16,7 @@ const FEEL = 'can-artificial-minds-feel/', C01 = FEEL + 'c01-mirror-search.html'
 const middle = async (t, sel) => { const b = await t.at(sel).boundingBox(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; }, value = (t, id) => t.at(id).getAttribute('aria-valuenow').then(Number), says = (t, sel, words, what) => t.expect(async () => t.same(await t.words(sel), words), async () => `${what}: the page says "${(await t.words(sel)).slice(0, 90)}", and "${words.slice(0, 90)}" is meant`);
 const shows = (t, sel) => t.expect(() => t.sees(sel), `${sel} does not come on the way to the last screen`);
 // A press by hand, or the key Enter on the thing.
-const push = async (t, sel, keys) => { if (!keys) return t.press(sel); await t.at(sel).waitFor({ state: 'visible' }); await t.at(sel).evaluate((e) => e.focus()); await t.key('Enter', 700); };          // the pages take no second press within a third of a second, so each press waits a little
+const push = async (t, sel, keys) => { if (!keys) return t.touch ? t.press(sel) : answers(t, sel); await t.at(sel).waitFor({ state: 'visible' }); await t.at(sel).evaluate((e) => e.focus()); await t.key('Enter', 700); };          // the pages take no second press within a third of a second, so each press waits a little
 const inView = (t, sel) => t.at(sel).evaluate((e) => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; });
 // Where the thing that changes stands in the picture, as parts of its width and height.
 const change = (t) => t.p.evaluate(() => { const [x, y, w, h] = document.getElementById('ring').getAttribute('viewBox').split(' ').map(Number), n = document.querySelector('#ring .red').getAttribute('d').match(/[\d.]+/g).map(Number), mid = (k) => { const l = n.filter((_, i) => i % 2 === k); return (Math.min(...l) + Math.max(...l)) / 2; }; return { x: (mid(0) - x) / w, y: (mid(1) - y) / h }; });
@@ -25,6 +26,14 @@ const bounces = (t) => t.p.evaluate(() => { window.siteTestBounces = []; new Mut
 const bounced = async (t, page, keys) => { const to = (word, n, of) => Array.from({ length: n - 1 }, (_, i) => `${word} ${i + 2} of ${of}`), must = keys ? [] : { [C01]: to('Step', 7, 7).flatMap((x) => t.phone ? ['an answer flies'] : [x, 'an answer flies']), [C03]: to('Card', 8, 8), [C09]: [...to('Picture', 3, 3), 'Part 2 of 2'] }[page] || [];
   const is = await t.p.evaluate(() => window.siteTestBounces); await t.expect(is.join() === must.join(), `these numerals moved: ${is.join(', ') || 'none'}. Meant are: ${must.join(', ') || 'none'}`);
   await t.expect(() => t.p.evaluate(() => !document.querySelector('.am-count, .film, .ticket, .wasnumber')), 'something of a movement stays on the page'); };
+// A way on that cannot be pressed yet is not there, for the eye, the keyboard and a screen reader. When it comes, nothing else moves.
+const spots = (t, l) => t.p.evaluate((l) => l.map((q) => { const r = document.querySelector(q).getBoundingClientRect(); return [q, r.top + scrollY, r.left, r.height]; }), l);
+const notYet = async (t, sel, when, places) => {
+  await t.expect(() => t.p.evaluate((q) => { const e = document.querySelector(q); return !e || !e.getClientRects().length || getComputedStyle(e).visibility === 'hidden'; }, sel), async () => `"${(await t.at(sel).textContent()).trim()}" stands there ${when}, and it cannot be pressed yet`, { key: `NOT YET ${sel} ${when}` });
+  await t.rest(); const was = await spots(t, places);
+  return async () => { await t.expect(() => t.sees(sel), `${sel} does not come`); await t.rest(); await t.pause(250); const now = await spots(t, places), k = now.findIndex((x, i) => x.some((v, j) => j && Math.abs(v - was[i][j]) > 1.5)); await t.expect(k < 0, `"${(await t.words(sel))}" comes, and ${now[k]?.[0]} moves from ${was[k]?.slice(1).map(Math.round)} to ${now[k]?.slice(1).map(Math.round)}`, { key: `MOVES ${sel}` }); };
+};
+const type = (t, l) => t.p.evaluate((l) => l.map((q) => { const s = getComputedStyle(document.querySelector(q)); return [s.fontFamily, s.fontSize, s.fontWeight, s.fontStyle, s.color].join(' '); }), l);
 const PLAY = {
   // Seven steps, each answered. One reader writes a line, the other keeps it.
   [C01]: { rule: mirror, first: '#first', async play(t, keys) {
@@ -47,7 +56,9 @@ const PLAY = {
   } },
   // Eight cards, every second one called human. The author of the first is taken away again, and another guess counts.
   [C03]: { rule: reports, first: '#first', async play(t, keys) {
-    const C = t.facts.cards, given = [], card = '#stage .card:not(.unseen)', high = new Set(), guess = (g) => keys ? t.key(g === 'human' ? 'ArrowLeft' : 'ArrowRight') : t.press(`#pair [data-g=${g}]`);
+    const C = t.facts.cards, given = [], card = '#stage .card:not(.unseen)', high = new Set(), guess = (g) => keys ? t.key(g === 'human' ? 'ArrowLeft' : 'ArrowRight') : t.touch || given.length ? t.press(`#pair [data-g=${g}]`) : push(t, `#pair [data-g=${g}]`, keys);
+    // The question stands over the first card alone, and the number of the card at the left, both in one type. A low phone leaves the number out after that.
+    const head = async (i) => { const h = await t.p.evaluate(() => { const [q, w, b] = ['q', 'where', 'stage'].map((x) => document.getElementById(x).getBoundingClientRect()); return { asks: q.width > 20, end: q.right, left: w.left, wide: w.width, from: b.left }; }), [a, b] = await type(t, ['#q', '#where']); await t.expect(h.asks === !i, i ? `Who wrote this? still stands over card ${i + 1}` : 'nothing over the first card asks who wrote it'); if (!t.phone) await t.expect(h.left - (i ? h.from : h.end) < 40, `the number of card ${i + 1} stands at ${Math.round(h.left)}, and not at the left`); if (!i) await t.expect(a === b, `the question and the number of the card have two types: ${a} and ${b}`); };
     const words = async (c) => await t.at(card + ' .say').isVisible() && t.same(await t.words(card + ' .say'), c.text), over = () => t.p.evaluate((c) => document.querySelector(c + ' .say').getBoundingClientRect().bottom <= document.querySelector(c + ' .band').getBoundingClientRect().top + 1, card), alone = (c, what) => t.expect(async () => await words(c) && !await t.at(card + ' .name').isVisible(), what);
     const came = (c, i, g) => t.expect(async () => await words(c) && await t.words(card + '.back .name') === c.name && await t.words(card + '.back .verdict') === (g === c.by ? 'Right' : 'Not quite') && await over() && await inView(t, '#next'), `card ${i + 1} was called ${g}, and its words do not stay with ${c.name}, a ${c.by}, under them and Next in view`);
     // An iPhone SE with Safari's bars: the row of numbers, the card and Next stand in the window together.
@@ -56,12 +67,12 @@ const PLAY = {
     await push(t, '#start', keys);
     for (const [i, c] of C.entries()) {
       let g = i % 2 ? 'human' : 'machine'; await alone(c, `card ${i + 1} does not show the words of ${c.name} alone`); await t.pause(700);          // the page takes no answer in the first moment, so that a double press on Next gives none
-      await whole(`before the guess on card ${i + 1}`);
+      await whole(`before the guess on card ${i + 1}`); await head(i); const came2 = await notYet(t, '#next', `before the guess on card ${i + 1}`, ['#stage', '#pair', '#guesses']);
       // Next works from the moment it is black: at cards 2, 4 and 6 the hand is there already, on the phone at card 3. So by hand too each author is looked at.
       const soon = !keys && (t.phone ? i === 2 : i % 2 && i < 7) && t.p.evaluate(() => new Promise((f) => { const n = document.getElementById('next'), look = () => { const r = n.getBoundingClientRect(); if (n.matches('.am-black')) f([r.left + r.width / 2, r.top + r.height / 2]); else requestAnimationFrame(look); }; look(); }));
       await guess(g);
       if (soon) { const at = await soon; if (t.touch) await t.p.touchscreen.tap(...at); else await t.p.mouse.click(...at); given.push(g); if (await t.expect(async () => await t.words('#where') === `Card ${i + 2} of 8`, `Next is black after card ${i + 1} and does nothing yet`)) continue; }
-      await came(c, i, g); await t.rest(); await whole(`with the author of card ${i + 1}`);
+      await came(c, i, g); await t.rest(); await whole(`with the author of card ${i + 1}`); await came2();
       if (!i) { await t.pause(500); await push(t, keys ? '#peek' : card, keys); await alone(c, 'a press on the card does not take the author away'); await t.pause(700);
         await push(t, keys ? '#peek' : card, keys); await came(c, i, g); await t.pause(700); await push(t, keys ? '#peek' : card, keys); await alone(c, 'a third press on the card does not take the author away'); await t.pause(700); g = 'human'; await guess(g); await came(c, i, g); await t.rest(); }
       if (!soon) given.push(g); high.add(await t.p.evaluate(() => document.getElementById('stage').offsetHeight));
@@ -75,18 +86,20 @@ const PLAY = {
   [C05]: { rule: grammar, first: '#time', async play(t, keys) {
     if (t.phone) await t.p.setViewportSize({ width: 360, height: 640 });          // Put them back was missing here once
     const F = t.facts.lifted, line = (i) => `#rows .row:nth-child(${i + 1})`, reads = (i, f) => t.expect(async () => t.same(await t.p.locator(line(i) + ' .words .vh').textContent(), f), `sentence ${i + 1} does not read "${f}"`);
+    await notYet(t, '#on', 'before a word is out', ['#rows']); await notYet(t, '#back', 'before a word is out', ['#rows']);
     const out = async () => { for (const [i, f] of F.entries()) { await push(t, line(i) + ' .tile', keys); await reads(i, f.after); await t.rest(); } };
     await out(); if (!await t.expect(() => t.sees('#back'), 'all four words are out, and Put them back is not there')) return;
     await push(t, '#back', keys); for (const [i, f] of F.entries()) await reads(i, f.before); await t.rest();
-    await push(t, '#on', keys); await t.expect(async () => !await t.at('#read').isVisible(), 'What does this mean? leads on while the words are still in their sentences');
-    await out(); await t.expect(() => t.p.evaluate(() => document.getElementById('say').textContent.endsWith(document.getElementById('sum').textContent)), 'the fourth word is out, and a screen reader does not hear the closing words');
+    const on = await notYet(t, '#on', 'while the words are in their sentences', ['#rows']); await notYet(t, '#back', 'when all words are back', ['#rows']);
+    await out(); await on(); await t.expect(() => t.p.evaluate(() => { const [say, sum, on] = ['say', 'sum', 'on'].map((x) => document.getElementById(x).textContent.trim()); return say.includes(sum) && say.endsWith(on); }), 'the fourth word is out, and a screen reader does not hear the closing words and the way on');
     await push(t, '#on', keys); await shows(t, '#read');
   } },
   // Both lines to a place of their own: dragged by one reader, moved with the arrow keys by the other.
   [C08]: { rule: light, first: '#left .key', async play(t, keys) {
     const N = t.facts.lines.things.length;
+    let go;
     for (const [id, to] of [['#black', 5], ['#red', 3]]) {
-      const from = await value(t, id);
+      const from = await value(t, id); go = await notYet(t, '#go', id === '#black' ? 'before a line has moved' : 'with one line moved', ['#stage']);
       if (keys) { await t.at(id).evaluate((e) => e.focus()); for (let k = 0; k < Math.abs(to - from); k++) await t.key(to > from ? 'ArrowDown' : 'ArrowUp', 60); } else {
         await t.still(id + ' .knob'); const h = await middle(t, id + ' .knob'), step = await t.p.evaluate((n) => document.getElementById('full').getBoundingClientRect().height / n, N), goal = { x: h.x, y: h.y + (to - from) * step };
         if (t.touch) await t.fingerDrag(h, goal); else { const m = t.p.mouse; await m.move(h.x, h.y); await m.down(); for (let k = 1; k <= 12; k++) { await m.move(h.x, h.y + (goal.y - h.y) * k / 12); await t.pause(20); } await m.up(); }
@@ -95,7 +108,7 @@ const PLAY = {
       await t.pause(400); await t.expect(async () => await agreed(t, light), async () => (await t.ruled).join('; '));
     }
     for (const q of t.phone ? ['#one'] : ['#sayb', '#sayr']) await shows(t, q);
-    await push(t, '#go', keys); await shows(t, '#res'); await shows(t, '#rh');
+    await go(); await push(t, '#go', keys); await shows(t, '#res'); await shows(t, '#rh');
     // The open row of sources stands in the window at every width of a computer.
     if (!t.phone && !keys) { await t.press('[id^=apx2-] [aria-expanded]'); for (const width of [740, 1024, 1200, 1280]) { await t.p.setViewportSize({ width, height: 800 }); await t.expect(() => t.p.evaluate(() => { const r = document.querySelector('.apx2-box').getBoundingClientRect(); return r.width > 100 && r.left >= 0 && r.right <= innerWidth; }), `at ${width} the open row of sources stands partly beside the window`); } }
   } },
@@ -106,7 +119,8 @@ const PLAY = {
     await t.expect(() => t.p.evaluate((phone) => { const w = document.getElementById('warn'), s = document.getElementById('start'); return !!(w.compareDocumentPosition(s) & 4) && s.getAttribute('aria-describedby') === 'warn' && (!phone || w.getBoundingClientRect().bottom <= s.getBoundingClientRect().top && s.getBoundingClientRect().bottom <= innerHeight); }, t.phone), 'the warning does not come before Start');
     await push(t, '#start', keys);
     for (const [i, c] of t.facts.changes.entries()) {
-      await says(t, '#where', `Picture ${i + 1} of 3`, 'the three pictures');
+      await says(t, '#where', `Picture ${i + 1} of 3`, 'the three pictures'); const next = await notYet(t, '#next', `before picture ${i + 1} is solved`, ['#pic', '#ways']);
+      if (!i) { const l = await type(t, ['#what', '#where', '#clock']); await t.expect(new Set(l).size === 1, `the words over the picture have ${new Set(l).size} types: ${[...new Set(l)].join(' and ')}`); }
       await t.until((keys) => keys || document.getElementById('clock').textContent !== '0:00' || !document.getElementById('blank').hidden, keys); await t.pause(1200);
       if (i === 1) for (const w of ['half', 'quarter']) { await push(t, '#acts .hint', keys); await t.expect(async () => (await t.words('#say')).includes(w), `the hint about the ${w} does not come`); await t.pause(1100); }
       if (i < 2) {
@@ -122,19 +136,19 @@ const PLAY = {
         for (const later of [0, 385, 415]) { await t.p.evaluate((ms) => { window.siteTestTouch += ms; }, later); await t.p.touchscreen.tap(p.x, p.y); await t.pause(60); }
         await t.p.evaluate(() => { delete TouchEvent.prototype.timeStamp; }); await t.expect(() => t.p.evaluate(() => window.siteTestTaps.join() === 'false,true,false'), async () => `of three taps on one place, the second after 0.385 seconds and the third after 0.415, the page has to take away the second alone, or Safari zooms or a reader's tap is lost. It took away: ${(await t.p.evaluate(() => window.siteTestTaps)).map((x, i) => (x ? ['the first', 'the second', 'the third'][i] : '')).filter(Boolean).join(' and ') || 'none'}`);
       } else await push(t, '#acts .show', keys);
-      await says(t, '#ask', `${i < 2 ? 'You found it.' : 'Here it is.'} ${c.says}`, `picture ${i + 1}`); await t.expect(() => inView(t, '#next'), `picture ${i + 1} is solved, and the way on stands under the edge of the window`); await t.pause(400); await push(t, '#next', keys);
+      await says(t, '#ask', `${i < 2 ? 'You found it.' : 'Here it is.'} ${c.says}`, `picture ${i + 1}`); await next(); await t.expect(() => inView(t, '#next'), `picture ${i + 1} is solved, and the way on stands under the edge of the window`); await t.pause(400); await push(t, '#next', keys);
     }
     await shows(t, '#part2'); await t.pause(400);
     // The gaps are closed when the pieces of a strip touch.
     const shut = (i) => t.p.evaluate((i) => { const r = [...document.querySelectorAll('.track')[i].children].map((e) => e.getBoundingClientRect()); return r.every((b, k) => !k || b.left - r[k - 1].right < 1.5); }, i);
-    await t.expect(async () => !await shut(0) && !await shut(1) && !await shut(2), 'a strip has no gaps to close');
+    await t.expect(async () => !await shut(0) && !await shut(1) && !await shut(2), 'a strip has no gaps to close'); const end = await notYet(t, '#next', 'before the gaps are closed', ['#strips', '#gaps']);
     await push(t, '.strip:nth-child(1) .track', keys); await t.expect(async () => await shut(0) && !await shut(1), 'a press on the first strip does not close its gaps alone');
-    await t.pause(400); await push(t, '#gaps', keys); await t.expect(async () => await shut(0) && await shut(1) && await shut(2), 'Close all the gaps leaves gaps');
+    await t.pause(400); await push(t, '#gaps', keys); await t.expect(async () => await shut(0) && await shut(1) && await shut(2), 'Close all the gaps leaves gaps'); await end();
     await t.pause(400); await push(t, '#next', keys); await shows(t, '#result'); await says(t, '#mh', 'You found 2 of 3 changes', 'the score');
     await t.expect(async () => (await t.words('#three li:nth-child(2)')).includes('two hints'), 'the last screen forgets the two hints');
   } },
 };
-const agreed = async (t, rule) => { t.ruled = Promise.resolve(await rule({ t, in: (f, a) => t.p.evaluate(f, a) }, { what: '', r: { lines: [] } }) || ['the rule for this page finds none of its parts: crawl/checks.mjs']); return !(await t.ruled).length; };
+const agreed = async (t, rule) => { const w = { t, in: (f, a) => t.p.evaluate(f, a) }; t.ruled = Promise.resolve([...(await rule(w, { what: '', r: { lines: [] } }) || ['the rule for this page finds none of its parts: crawl/checks.mjs']), ...await awake(w)]); return !(await t.ruled).length; };
 // The first screen, and nothing of the visit before it.
 const anew = (t, when) => t.expect(async () => await t.at(PLAY[t.page].first).isVisible() && !await t.at('#after').isVisible() && await t.p.evaluate(() => !document.querySelector('.row.out') && [...document.querySelectorAll('main textarea')].every((e) => !e.value) && (!document.getElementById('black') || document.querySelectorAll('.ln.wait').length === 2)), `${when} the reader does not find the first screen as a new visitor does`);
 test('site-experiments', { pages: Object.keys(PLAY), on: [COMPUTER, PHONE], limit: 400000, weight: () => 60 }, async (t) => {
@@ -237,12 +251,31 @@ test('site-gallery-zoom', { pages: GALLERY }, async (t) => {
   if (!t.touch) { const b = await t.p.locator('#bimg').boundingBox(); await t.tapAt(b.x + b.width / 2, b.y + b.height / 2); await t.pause(700); await t.expect(async () => await width() > was * 2, 'a click on the picture does not zoom it'); }
   t.did();
 });
+// The marker at the foot goes with the hand and stays where it is let go, also past both ends and when the window loses the focus for a moment. The
+// picture, its number, its title and its address are those of that place.
+async function marker(t, ids) {
+  const line = await t.at('#measure').boundingBox(), y = line.y + 16.5, N = ids.length, end = { first: 0, last: 0 }, hand = async (to, what) => {
+    const from = await middle(t, '#tick'); let off = 0; const far = async () => { off = Math.abs((await middle(t, '#tick')).x - Math.min(Math.max(to, line.x + 12), line.x + line.width - 12)); };
+    if (t.touch) await t.fingerDrag({ x: from.x, y }, { x: to, y }, { hold: async () => { for (let k = 0; k < 20; k++) { await far(); if (off < 9) break; await t.pause(80); } } }); else {
+      const m = t.p.mouse; await m.move(from.x, y); await m.down(); for (let k = 1; k <= 14; k++) { await m.move(from.x + (to - from.x) * k / 14, y + (k % 3)); await t.pause(12); if (k === 7) await t.p.evaluate(() => window.dispatchEvent(new Event('blur'))); }
+      await t.pause(60); await far(); await m.up();
+    }
+    await t.expect(off < 9, `${what}, the marker lies ${Math.round(off)} points away from the hand`); await t.pause(700); await t.expect(async () => await isOpen(t), `${what}, and the picture is closed`);
+  };
+  await hand(Math.max(2, line.x - 60), 'the marker is dragged past the left end'); if (!await isOpen(t)) return; await loaded(t); await isIt(t, 0, 'the marker was let go past the left end'); end.first = (await middle(t, '#tick')).x;
+  await hand(Math.min(t.p.viewportSize().width - 2, line.x + line.width + 60), 'the marker is dragged past the right end'); if (!await isOpen(t)) return; await loaded(t); await isIt(t, N - 1, 'the marker was let go past the right end'); end.last = (await middle(t, '#tick')).x;
+  for (const part of [.4, .46, .82]) {
+    const x = Math.round(end.first + (end.last - end.first) * part), n = Math.round((x - end.first) / (end.last - end.first) * (N - 1)); await hand(x, `the marker is dragged to ${Math.round(part * 100)} percent of the line`); if (!await isOpen(t)) return;
+    await loaded(t); await isIt(t, n, `the marker was let go at ${Math.round(part * 100)} percent`); await t.pause(900); await isIt(t, n, 'a second after the marker was let go'); await t.expect(async () => Math.abs((await middle(t, '#tick')).x - (end.first + (end.last - end.first) * n / (N - 1))) < 2, 'the marker does not stand at the place of its picture');
+  }
+}
 // A finger that moves across the picture brings the next one, and back the one before.
-test('site-gallery-finger', { pages: GALLERY, on: [PHONE, 'chromium 375'] }, async (t) => {
+test('site-gallery-finger', { pages: GALLERY, on: [PHONE, 'chromium 375', COMPUTER] }, async (t) => {
   const ids = Object.keys(t.facts.pictures);
   await t.open(t.page + '#' + ids[6]);
   if (!await t.expect(async () => await isOpen(t) && await loaded(t), 'a picture opened by its address does not show')) return;
-  await t.pause(600);
+  await t.pause(600); await marker(t, ids); t.did(); if (!t.touch) return;
+  await t.open(t.page + '#' + ids[6]); await t.p.reload({ waitUntil: 'load' }); await loaded(t); await t.pause(600);
   const y = t.p.viewportSize().height * .45, W = t.width;
   await t.expect(await t.swipes(W / 2, y, 'pan-x'), 'a finger that moves sideways over the picture scrolls the page');
   await t.fingerDrag({ x: W * .8, y }, { x: W * .2, y }, { steps: 9 }); await t.pause(500);
