@@ -1095,7 +1095,7 @@ The bundle was refreshed on 23 December from the live site. That day's site diff
 - The site names the menu drawings by the article's number (`p1` to `p12`), the app asks by the piece's id. `tools/bundle-pages.py` and `tools/bundle-cards.py` keep each drawing under the address the app asks for. Before `app.json` lists these files, `App/Support/SiteCards.swift` must ask by number.
 - The site's search index has the numbers 1 to 12 itself, so it is bundled byte for byte.
 
-Order, on one copy of the site: copy `search-index.json`, `gallery-from-site.py`, `bundle-files.py`, `bundle-pages.py`, `bundle-cards.py`, `sync-index-words.py`, `reading-minutes.py`, then `check-pages.py Pages --index Starter/app.json --baseline tools/page-hooks.json`.
+Order, on one copy of the site: copy `search-index.json`, `gallery-from-site.py`, `bundle-files.py`, `bundle-pages.py`, `bundle-cards.py`, `sync-index-words.py`, `reading-minutes.py`, `list-date.py CLONE COMMIT` (since 31 December 2026), then `check-pages.py Pages --index Starter/app.json --baseline tools/page-hooks.json`.
 
 ## Thirteen pictures swapped in the gallery, 23 December 2026 (site commit a1e5db7)
 
@@ -1302,6 +1302,15 @@ And the package of the same day (site commit 4792923), another full refresh:
   (`a-few-carry-the-load`). The site's own file is the right one.
 
 After Load more in the Menu no card takes a finger for 0.8 seconds (`MenuCards.swift`). On an iPad the Menu grows from its middle, so one of the first cards comes under the finger.
+
+## The dates of the list, 31 December 2026
+
+`Starter/app.json` follows the site in two dates more. Its words, hashes and sizes were renewed at each import already.
+- `modified` of a piece is the page's `article:modified_time`, when that is later than ours. Sixteen of seventeen pages name an older day (the five experiments say 5 November, and were
+  rebuilt on 30 December), so those stay until the website renews its dates. `sync-index-words.py` lists them. Latest shows "Updated" by this field.
+- `generated`, the list's own date, is the moment of the site commit that the pages come from. It had stood at 9 December. `tools/list-date.py` sets it, as the last step of an
+  import, and writes `Tests/site/pinned.txt` too. It refuses an older commit. The day the website publishes an `app.json`, an app takes the later of the two lists by this date.
+- `bundle-words` is red when a page has a later day or another month than the list, `bundle-complete` when the list has changed since it got its date.
 
 ## A place that was never told, 31 December 2026
 

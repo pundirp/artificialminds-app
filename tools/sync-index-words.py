@@ -18,6 +18,11 @@ Where each field comes from (the table is FIELDS below; NOTES.md, sitting of ste
                              experiment: the site map's <span class="sl"> beside the experiment's link
   piece.label                experiment: the essay page's experiment card (<span class="no">, "Experiment 4")
   piece.description          the page's <meta name="description">
+  piece.modified             the page's <meta property="article:modified_time">, when it is later than the index's. Most
+                             pages still name a day before their last change (31 December 2026), and an earlier day would
+                             take "Updated" in Latest away. An older one is listed for the website and changes nothing
+  piece.date                 never written: the index has the exact day of some, the page the month alone. When its month
+                             is not that of the page's <meta property="article:published_time">, the tool stops
   piece.image.alt            the page's <meta property="og:image:alt">
   piece.chapters[]           the site map's "Chapters" group: each <li>'s <span class="cn"> to num, its link's
                              words to title; the link's #fragment must equal the chapter's id. A chapter of the
@@ -201,6 +206,19 @@ def meta(doc, key, url):
     stop(f"{url}: no <meta {key}>")
 
 
+def dates(p, doc):
+    """The day a piece was last changed: the page's when it is later than the index's. And whether the page's day is older. Days are written
+    2026-12-22, or 2026-12 when the month alone is known, and so compare as words do."""
+    url, have = p["url"], p.get("modified") or ""
+    said, came = meta(doc, "article:modified_time", url), meta(doc, "article:published_time", url)
+    for day in (said, came):
+        if not re.fullmatch(r"\d{4}-\d\d(-\d\d)?", day):
+            stop(f"{url}: {day!r} is no day as the index writes them")
+    if (p.get("date") or "")[:7] != came[:7]:
+        stop(f"piece {p['id']}: the index says it came out in {p.get('date')}, and the page says {came}")
+    return max(have, said), said < have
+
+
 def head_title(doc, url):
     for n in doc.find_all("title"):
         if not any(a.tag == "svg" for a in ancestors(n)):
@@ -357,6 +375,7 @@ def expected_words(index, site):
         doc = page(site, url, f"piece {pid}")
         put(pid, "description", meta(doc, "description", url), "page: <meta name=\"description\">")
         put(pid, "image.alt", meta(doc, "og:image:alt", url), "page: <meta property=\"og:image:alt\">")
+        put(pid, "modified", dates(p, doc)[0], "page: <meta property=\"article:modified_time\">")
         if kind == "experiment":
             parent = by_id.get(p.get("partOf"))
             if parent is None:
@@ -447,7 +466,7 @@ def apply(index, want, structure=False):
     compared = 0
     for p in index["pieces"]:
         pid = p["id"]
-        for path in ("title", "label", "subtitle", "description", "card.line", "card.alt", "image.alt",
+        for path in ("title", "label", "subtitle", "description", "modified", "card.line", "card.alt", "image.alt",
                      "gallery.title", "chapters", "appendix"):
             have = get(p, path)
             key = (pid, path)
@@ -576,6 +595,8 @@ def check_bundle(index):
                          "checked only by a run on a site copy")
         if doc is not None and "description" in p:
             expect(pid, "description", p["description"], meta(doc, "description", url), "page meta description")
+        if doc is not None:
+            expect(pid, "modified", p.get("modified"), dates(p, doc)[0], "page article:modified_time")
         if doc is not None and "image" in p and "alt" in p["image"]:
             expect(pid, "image.alt", p["image"]["alt"], meta(doc, "og:image:alt", url), "page og:image:alt")
         if "gallery" in p:
@@ -671,6 +692,8 @@ def main(argv):
         before = json.loads(raw)
         changes, unsourced, not_in_index, compared = apply(index, want, "--structure" in argv)
         _, pic = pictures_check(index, site)
+        behind = [f"{p['id']}: {meta(doc, 'article:modified_time', p['url'])}, and {p['modified']} here" for p in before["pieces"]
+                  for doc in [page(site, p["url"], p["id"])] if dates(p, doc)[1]]
     except Stop as e:
         print(f"STOPPED: {e}")
         return 1
@@ -692,6 +715,9 @@ def main(argv):
     print(f"{len(not_in_index)} source(s) on the site for a field the index does not have (not added):")
     for pid, path, new in not_in_index:
         print(f"  {pid} {path}: {new!r}")
+    print(f"{len(behind)} page(s) name an older day of their last change than the index (for the website, nothing changed here):")
+    for d in behind:
+        print("  " + d)
     if pic:
         print(f"{len(pic)} picture word(s) differ from data.js (tools/gallery-from-site.py refreshes them on purpose):")
         for d in pic:
