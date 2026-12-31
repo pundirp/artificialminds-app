@@ -1,8 +1,8 @@
-Brief 19: a first look by finger
+Brief 19: the marker by finger
 app: artificial-minds.org, live
-devices: se duo
+devices: se max duo mini
 site: 4792923b55847a1e6d7919b7707739ca18294eba
-wait: 900
+wait: 5
 where: mac
-also-publish: 
-try: 140228
+also-publish: 52978005137
+try: 140804

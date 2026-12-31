@@ -1,5 +1,12 @@
 {
-"all": [
+"se": [
+{
+"do": "live",
+"name": "first",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 2
+},
 {
 "do": "titles",
 "name": "titles",
@@ -108,26 +115,19 @@
 },
 {
 "do": "live",
-"name": "first",
-"path": "index.html",
-"has": "Artificial Minds, home",
-"settle": 2
-},
-{
-"do": "live",
-"name": "p-open",
+"name": "se-open",
 "path": "stillpoint/collection.html#where-the-tide-keeps-its-violet",
 "has": "Where you are in the collection",
 "settle": 1.6
 },
 {
 "do": "marker",
-"name": "p-m",
+"name": "se-m",
 "shot": true
 },
 {
 "do": "grip",
-"name": "p-few-slow",
+"name": "se-few-slow",
 "settle": 0,
 "to": 57,
 "secs": 1.2,
@@ -137,21 +137,21 @@
 },
 {
 "do": "grip",
-"name": "p-few-fast",
+"name": "se-few-fast",
 "settle": 0,
 "to": 44,
 "secs": 0.1
 },
 {
 "do": "grip",
-"name": "p-whole",
+"name": "se-whole",
 "settle": 0,
 "to": 99,
 "secs": 0.9
 },
 {
 "do": "grip",
-"name": "p-past-left",
+"name": "se-past-left",
 "settle": 0,
 "past": -60,
 "secs": 0.5,
@@ -160,15 +160,96 @@
 "shot": true
 },
 {
+"do": "grip",
+"name": "se-outer-edge",
+"settle": 0,
+"ox": -20,
+"to": 40,
+"secs": 0.5
+},
+{
+"do": "grip",
+"name": "se-over-picture",
+"settle": 0,
+"to": 62,
+"dy": -230,
+"secs": 0.7,
+"hold": 0.5,
+"mid": true,
+"shot": true
+},
+{
+"do": "grip",
+"name": "se-beside",
+"settle": 0,
+"ox": 34,
+"dx": -70,
+"secs": 0.5
+},
+{
+"do": "grip",
+"name": "se-edge",
+"settle": 0,
+"ox": 16,
+"oy": 6,
+"to": 80,
+"secs": 0.4
+},
+{
+"do": "grip",
+"name": "se-past-right",
+"settle": 0,
+"past": 60,
+"secs": 0.25,
+"shot": true
+},
+{
+"do": "grip",
+"name": "se-past-right-again",
+"settle": 0,
+"ox": 6,
+"past": 80,
+"secs": 0.4
+},
+{
+"do": "grip",
+"name": "se-zigzag",
+"settle": 0,
+"dx": -120,
+"via": [
+[
+-60,
+0
+],
+[
+30,
+-40
+],
+[
+-150,
+-20
+]
+],
+"secs": 1.4,
+"shot": true
+},
+{
+"do": "grip",
+"name": "se-press",
+"settle": 0,
+"dx": 0,
+"secs": 0.05
+},
+{
 "do": "live",
-"name": "p-t-open",
+"name": "se-t-open",
 "path": "stillpoint/collection.html#where-the-tide-keeps-its-violet",
 "has": "Where you are in the collection",
 "settle": 1.6
 },
 {
 "do": "grip",
-"name": "p-t-left",
+"name": "se-t-left",
 "settle": 0.5,
 "dx": 60,
 "turn": "left",
@@ -176,42 +257,1228 @@
 },
 {
 "do": "marker",
-"name": "p-t-m1"
+"name": "se-t-m1"
 },
 {
-"do": "live",
-"name": "go-law",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-"has": "Artificial Minds, home",
-"settle": 1.6
-},
-{
-"do": "list",
-"name": "p-law",
-"all": true
-},
-{
-"do": "burger",
-"name": "p-o",
-"settle": 0.9,
+"do": "grip",
+"name": "se-t-then",
+"settle": 0,
+"to": 30,
+"secs": 0.5,
 "shot": true
 },
 {
-"do": "list",
-"name": "p-menu",
-"all": true
+"do": "grip",
+"name": "se-t-up",
+"settle": 0.5,
+"dx": 60,
+"turn": "portrait",
+"shot": true
+},
+{
+"do": "marker",
+"name": "se-t-m2"
+},
+{
+"do": "grip",
+"name": "se-t-then2",
+"settle": 0,
+"to": 70,
+"secs": 0.5,
+"shot": true
+}
+],
+"max": [
+{
+"do": "live",
+"name": "first",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 2
+},
+{
+"do": "titles",
+"name": "titles",
+"all": [
+"Eight Hundred Years on One Stone",
+"Where the Music Sits",
+"Held Up to the Window",
+"Nearer Now",
+"The Light Did Not Arrive",
+"The Rain Went On",
+"Dyed Before It Was Cloth",
+"We Counted Wrong",
+"Empty, All Three",
+"Where the Cold Broke",
+"It Will Not Be Filled",
+"The Front Is Tidy",
+"Before It Falls",
+"Two Standing, One Lying Down",
+"One Was Kept Empty",
+"A City of Spruce",
+"Someone Was Called Away",
+"The Weather at Our Feet",
+"Every Door It Has Been",
+"The One That Came Through",
+"Refrigerator Blue",
+"Sky in the Hollow",
+"Pink Where It Should Be Dark",
+"Paper Apple",
+"The Twelve Wells",
+"First Wound",
+"The Stones Go Under at a Hand's Depth",
+"Night, Wearing Jasmine",
+"Through From Behind",
+"What the Small Bell Kept",
+"All the Rooms at Once",
+"What the Linen Drank",
+"And Not One of Them a Name",
+"Not Yet Fallen",
+"The Sea, as I Know It",
+"When the Wind Lay Down",
+"All This for a Little Violet",
+"What the Knot Was Holding",
+"The Standing Wound",
+"A Warmth It Could Not Close",
+"A Little Further into August",
+"Behind the Paper",
+"The Weight Has Not Been Lifted",
+"Two Kinds of Air",
+"Two Families Under the Elm's Bark",
+"A Place Among Them",
+"The Black Meridian",
+"What Hung Here",
+"A Passage of Light",
+"Where the Tide Keeps Its Violet",
+"Most of the Way Back to Nothing",
+"Another Hour Inside",
+"Borrowed Blue",
+"Warm Room",
+"It Has Not Broken the Surface",
+"So Each Bird Can Find Its Own",
+"Each Stripe Was One Mouthful",
+"Neither Will Move",
+"Almost Inside",
+"Nothing Was Poured Here",
+"A Hum You Have Always Heard",
+"A Few Carry the Load",
+"What the Morning Couldn't Hold",
+"Each Cell Is a Different Field",
+"What the Mirror Sees When You Leave",
+"The Color Beneath the Fold",
+"What the Crowd Agrees To",
+"Each One Too Small to See",
+"The Blue Is the Organism",
+"The Table After Everyone",
+"A Lifetime of Mending",
+"Nothing Caught Yet",
+"The Night Shift",
+"Open Past What It Can Hold",
+"Suds",
+"The Snow Lit the Ceiling",
+"Salt Keeps the Shape",
+"One Came Undone",
+"Scratches Around the Keyhole",
+"Black Noon",
+"A Winter of Small Cracks",
+"A Range Made of Winters",
+"A Seam in the Quiet Skin",
+"The Distance Between",
+"Where the Night Wears Thin",
+"One Thread of Quiet",
+"The Lip of the Far Field",
+"They Found the Light Themselves",
+"It Sinks In",
+"How to Hold a River",
+"Each Kept a Different Noon",
+"The Top Cord Is the Sum",
+"The Frequency It Stopped On",
+"The Bay Was Once a Tree",
+"The Child Kept None of Them",
+"Four Holes",
+"The Sky Stayed in the Ripples",
+"Resting",
+"The Egret, Listening"
+],
+"settle": 0
 },
 {
 "do": "live",
-"name": "go-story",
-"path": "did-ai-write-this/a-likely-story.html",
-"has": "Artificial Minds, home",
+"name": "max-open",
+"path": "stillpoint/collection.html#where-the-tide-keeps-its-violet",
+"has": "Where you are in the collection",
 "settle": 1.6
 },
 {
-"do": "list",
-"name": "p-story",
-"all": true
+"do": "marker",
+"name": "max-m",
+"shot": true
+},
+{
+"do": "grip",
+"name": "max-few-slow",
+"settle": 0,
+"to": 57,
+"secs": 1.2,
+"hold": 0.6,
+"mid": true,
+"shot": true
+},
+{
+"do": "grip",
+"name": "max-few-fast",
+"settle": 0,
+"to": 44,
+"secs": 0.1
+},
+{
+"do": "grip",
+"name": "max-whole",
+"settle": 0,
+"to": 99,
+"secs": 0.9
+},
+{
+"do": "grip",
+"name": "max-past-left",
+"settle": 0,
+"past": -60,
+"secs": 0.5,
+"hold": 0.4,
+"mid": true,
+"shot": true
+},
+{
+"do": "grip",
+"name": "max-outer-edge",
+"settle": 0,
+"ox": -20,
+"to": 40,
+"secs": 0.5
+},
+{
+"do": "grip",
+"name": "max-over-picture",
+"settle": 0,
+"to": 62,
+"dy": -230,
+"secs": 0.7,
+"hold": 0.5,
+"mid": true,
+"shot": true
+},
+{
+"do": "grip",
+"name": "max-beside",
+"settle": 0,
+"ox": 34,
+"dx": -70,
+"secs": 0.5
+},
+{
+"do": "grip",
+"name": "max-edge",
+"settle": 0,
+"ox": 16,
+"oy": 6,
+"to": 80,
+"secs": 0.4
+},
+{
+"do": "grip",
+"name": "max-past-right",
+"settle": 0,
+"past": 60,
+"secs": 0.25,
+"shot": true
+},
+{
+"do": "grip",
+"name": "max-past-right-again",
+"settle": 0,
+"ox": 6,
+"past": 80,
+"secs": 0.4
+},
+{
+"do": "grip",
+"name": "max-zigzag",
+"settle": 0,
+"dx": -120,
+"via": [
+[
+-60,
+0
+],
+[
+30,
+-40
+],
+[
+-150,
+-20
+]
+],
+"secs": 1.4,
+"shot": true
+},
+{
+"do": "grip",
+"name": "max-press",
+"settle": 0,
+"dx": 0,
+"secs": 0.05
+},
+{
+"do": "live",
+"name": "max-t-open",
+"path": "stillpoint/collection.html#where-the-tide-keeps-its-violet",
+"has": "Where you are in the collection",
+"settle": 1.6
+},
+{
+"do": "grip",
+"name": "max-t-left",
+"settle": 0.5,
+"dx": 60,
+"turn": "left",
+"shot": true
+},
+{
+"do": "marker",
+"name": "max-t-m1"
+},
+{
+"do": "grip",
+"name": "max-t-then",
+"settle": 0,
+"to": 30,
+"secs": 0.5,
+"shot": true
+},
+{
+"do": "grip",
+"name": "max-t-up",
+"settle": 0.5,
+"dx": 60,
+"turn": "portrait",
+"shot": true
+},
+{
+"do": "marker",
+"name": "max-t-m2"
+},
+{
+"do": "grip",
+"name": "max-t-then2",
+"settle": 0,
+"to": 70,
+"secs": 0.5,
+"shot": true
+}
+],
+"duo": [
+{
+"do": "live",
+"name": "first",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 2
+},
+{
+"do": "titles",
+"name": "titles",
+"all": [
+"Eight Hundred Years on One Stone",
+"Where the Music Sits",
+"Held Up to the Window",
+"Nearer Now",
+"The Light Did Not Arrive",
+"The Rain Went On",
+"Dyed Before It Was Cloth",
+"We Counted Wrong",
+"Empty, All Three",
+"Where the Cold Broke",
+"It Will Not Be Filled",
+"The Front Is Tidy",
+"Before It Falls",
+"Two Standing, One Lying Down",
+"One Was Kept Empty",
+"A City of Spruce",
+"Someone Was Called Away",
+"The Weather at Our Feet",
+"Every Door It Has Been",
+"The One That Came Through",
+"Refrigerator Blue",
+"Sky in the Hollow",
+"Pink Where It Should Be Dark",
+"Paper Apple",
+"The Twelve Wells",
+"First Wound",
+"The Stones Go Under at a Hand's Depth",
+"Night, Wearing Jasmine",
+"Through From Behind",
+"What the Small Bell Kept",
+"All the Rooms at Once",
+"What the Linen Drank",
+"And Not One of Them a Name",
+"Not Yet Fallen",
+"The Sea, as I Know It",
+"When the Wind Lay Down",
+"All This for a Little Violet",
+"What the Knot Was Holding",
+"The Standing Wound",
+"A Warmth It Could Not Close",
+"A Little Further into August",
+"Behind the Paper",
+"The Weight Has Not Been Lifted",
+"Two Kinds of Air",
+"Two Families Under the Elm's Bark",
+"A Place Among Them",
+"The Black Meridian",
+"What Hung Here",
+"A Passage of Light",
+"Where the Tide Keeps Its Violet",
+"Most of the Way Back to Nothing",
+"Another Hour Inside",
+"Borrowed Blue",
+"Warm Room",
+"It Has Not Broken the Surface",
+"So Each Bird Can Find Its Own",
+"Each Stripe Was One Mouthful",
+"Neither Will Move",
+"Almost Inside",
+"Nothing Was Poured Here",
+"A Hum You Have Always Heard",
+"A Few Carry the Load",
+"What the Morning Couldn't Hold",
+"Each Cell Is a Different Field",
+"What the Mirror Sees When You Leave",
+"The Color Beneath the Fold",
+"What the Crowd Agrees To",
+"Each One Too Small to See",
+"The Blue Is the Organism",
+"The Table After Everyone",
+"A Lifetime of Mending",
+"Nothing Caught Yet",
+"The Night Shift",
+"Open Past What It Can Hold",
+"Suds",
+"The Snow Lit the Ceiling",
+"Salt Keeps the Shape",
+"One Came Undone",
+"Scratches Around the Keyhole",
+"Black Noon",
+"A Winter of Small Cracks",
+"A Range Made of Winters",
+"A Seam in the Quiet Skin",
+"The Distance Between",
+"Where the Night Wears Thin",
+"One Thread of Quiet",
+"The Lip of the Far Field",
+"They Found the Light Themselves",
+"It Sinks In",
+"How to Hold a River",
+"Each Kept a Different Noon",
+"The Top Cord Is the Sum",
+"The Frequency It Stopped On",
+"The Bay Was Once a Tree",
+"The Child Kept None of Them",
+"Four Holes",
+"The Sky Stayed in the Ripples",
+"Resting",
+"The Egret, Listening"
+],
+"settle": 0
+},
+{
+"do": "live",
+"name": "dc-open",
+"path": "stillpoint/collection.html#where-the-tide-keeps-its-violet",
+"has": "Where you are in the collection",
+"settle": 1.6
+},
+{
+"do": "marker",
+"name": "dc-m",
+"shot": true
+},
+{
+"do": "grip",
+"name": "dc-few-slow",
+"settle": 0,
+"to": 57,
+"secs": 1.2,
+"hold": 0.6,
+"mid": true,
+"shot": true
+},
+{
+"do": "grip",
+"name": "dc-few-fast",
+"settle": 0,
+"to": 44,
+"secs": 0.1
+},
+{
+"do": "grip",
+"name": "dc-whole",
+"settle": 0,
+"to": 99,
+"secs": 0.9
+},
+{
+"do": "grip",
+"name": "dc-past-left",
+"settle": 0,
+"past": -60,
+"secs": 0.5,
+"hold": 0.4,
+"mid": true,
+"shot": true
+},
+{
+"do": "grip",
+"name": "dc-outer-edge",
+"settle": 0,
+"ox": -20,
+"to": 40,
+"secs": 0.5
+},
+{
+"do": "grip",
+"name": "dc-over-picture",
+"settle": 0,
+"to": 62,
+"dy": -230,
+"secs": 0.7,
+"hold": 0.5,
+"mid": true,
+"shot": true
+},
+{
+"do": "grip",
+"name": "dc-beside",
+"settle": 0,
+"ox": 34,
+"dx": -70,
+"secs": 0.5
+},
+{
+"do": "grip",
+"name": "dc-edge",
+"settle": 0,
+"ox": 16,
+"oy": 6,
+"to": 80,
+"secs": 0.4
+},
+{
+"do": "grip",
+"name": "dc-past-right",
+"settle": 0,
+"past": 60,
+"secs": 0.25,
+"shot": true
+},
+{
+"do": "grip",
+"name": "dc-past-right-again",
+"settle": 0,
+"ox": 6,
+"past": 80,
+"secs": 0.4
+},
+{
+"do": "grip",
+"name": "dc-zigzag",
+"settle": 0,
+"dx": -120,
+"via": [
+[
+-60,
+0
+],
+[
+30,
+-40
+],
+[
+-150,
+-20
+]
+],
+"secs": 1.4,
+"shot": true
+},
+{
+"do": "grip",
+"name": "dc-press",
+"settle": 0,
+"dx": 0,
+"secs": 0.05
+},
+{
+"do": "live",
+"name": "dc-t-open",
+"path": "stillpoint/collection.html#where-the-tide-keeps-its-violet",
+"has": "Where you are in the collection",
+"settle": 1.6
+},
+{
+"do": "grip",
+"name": "dc-t-left",
+"settle": 0.5,
+"dx": 60,
+"turn": "left",
+"shot": true
+},
+{
+"do": "marker",
+"name": "dc-t-m1"
+},
+{
+"do": "grip",
+"name": "dc-t-then",
+"settle": 0,
+"to": 30,
+"secs": 0.5,
+"shot": true
+},
+{
+"do": "grip",
+"name": "dc-t-up",
+"settle": 0.5,
+"dx": 60,
+"turn": "portrait",
+"shot": true
+},
+{
+"do": "marker",
+"name": "dc-t-m2"
+},
+{
+"do": "grip",
+"name": "dc-t-then2",
+"settle": 0,
+"to": 70,
+"secs": 0.5,
+"shot": true
+},
+{
+"do": "duo",
+"name": "unfold",
+"degrees": 180,
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "live",
+"name": "do-open",
+"path": "stillpoint/collection.html#where-the-tide-keeps-its-violet",
+"has": "Where you are in the collection",
+"settle": 1.6
+},
+{
+"do": "marker",
+"name": "do-m",
+"shot": true
+},
+{
+"do": "grip",
+"name": "do-few-slow",
+"settle": 0,
+"to": 57,
+"secs": 1.2,
+"hold": 0.6,
+"mid": true,
+"shot": true
+},
+{
+"do": "grip",
+"name": "do-few-fast",
+"settle": 0,
+"to": 44,
+"secs": 0.1
+},
+{
+"do": "grip",
+"name": "do-whole",
+"settle": 0,
+"to": 99,
+"secs": 0.9
+},
+{
+"do": "grip",
+"name": "do-past-left",
+"settle": 0,
+"past": -60,
+"secs": 0.5,
+"hold": 0.4,
+"mid": true,
+"shot": true
+},
+{
+"do": "grip",
+"name": "do-outer-edge",
+"settle": 0,
+"ox": -20,
+"to": 40,
+"secs": 0.5
+},
+{
+"do": "grip",
+"name": "do-over-picture",
+"settle": 0,
+"to": 62,
+"dy": -230,
+"secs": 0.7,
+"hold": 0.5,
+"mid": true,
+"shot": true
+},
+{
+"do": "grip",
+"name": "do-beside",
+"settle": 0,
+"ox": 34,
+"dx": -110,
+"secs": 0.5
+},
+{
+"do": "grip",
+"name": "do-edge",
+"settle": 0,
+"ox": 16,
+"oy": 6,
+"to": 80,
+"secs": 0.4
+},
+{
+"do": "grip",
+"name": "do-past-right",
+"settle": 0,
+"past": 60,
+"secs": 0.25,
+"shot": true
+},
+{
+"do": "grip",
+"name": "do-past-right-again",
+"settle": 0,
+"ox": 6,
+"past": 80,
+"secs": 0.4
+},
+{
+"do": "grip",
+"name": "do-zigzag",
+"settle": 0,
+"dx": -120,
+"via": [
+[
+-60,
+0
+],
+[
+30,
+-40
+],
+[
+-150,
+-20
+]
+],
+"secs": 1.4,
+"shot": true
+},
+{
+"do": "grip",
+"name": "do-press",
+"settle": 0,
+"dx": 0,
+"secs": 0.05
+},
+{
+"do": "live",
+"name": "do-t-open",
+"path": "stillpoint/collection.html#where-the-tide-keeps-its-violet",
+"has": "Where you are in the collection",
+"settle": 1.6
+},
+{
+"do": "grip",
+"name": "do-t-left",
+"settle": 0.5,
+"dx": 60,
+"turn": "left",
+"shot": true
+},
+{
+"do": "marker",
+"name": "do-t-m1"
+},
+{
+"do": "grip",
+"name": "do-t-then",
+"settle": 0,
+"to": 30,
+"secs": 0.5,
+"shot": true
+},
+{
+"do": "grip",
+"name": "do-t-up",
+"settle": 0.5,
+"dx": 60,
+"turn": "portrait",
+"shot": true
+},
+{
+"do": "marker",
+"name": "do-t-m2"
+},
+{
+"do": "grip",
+"name": "do-t-then2",
+"settle": 0,
+"to": 70,
+"secs": 0.5,
+"shot": true
+},
+{
+"do": "duo",
+"name": "fold",
+"degrees": 0,
+"settle": 2
+}
+],
+"mini": [
+{
+"do": "live",
+"name": "first",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 2
+},
+{
+"do": "titles",
+"name": "titles",
+"all": [
+"Eight Hundred Years on One Stone",
+"Where the Music Sits",
+"Held Up to the Window",
+"Nearer Now",
+"The Light Did Not Arrive",
+"The Rain Went On",
+"Dyed Before It Was Cloth",
+"We Counted Wrong",
+"Empty, All Three",
+"Where the Cold Broke",
+"It Will Not Be Filled",
+"The Front Is Tidy",
+"Before It Falls",
+"Two Standing, One Lying Down",
+"One Was Kept Empty",
+"A City of Spruce",
+"Someone Was Called Away",
+"The Weather at Our Feet",
+"Every Door It Has Been",
+"The One That Came Through",
+"Refrigerator Blue",
+"Sky in the Hollow",
+"Pink Where It Should Be Dark",
+"Paper Apple",
+"The Twelve Wells",
+"First Wound",
+"The Stones Go Under at a Hand's Depth",
+"Night, Wearing Jasmine",
+"Through From Behind",
+"What the Small Bell Kept",
+"All the Rooms at Once",
+"What the Linen Drank",
+"And Not One of Them a Name",
+"Not Yet Fallen",
+"The Sea, as I Know It",
+"When the Wind Lay Down",
+"All This for a Little Violet",
+"What the Knot Was Holding",
+"The Standing Wound",
+"A Warmth It Could Not Close",
+"A Little Further into August",
+"Behind the Paper",
+"The Weight Has Not Been Lifted",
+"Two Kinds of Air",
+"Two Families Under the Elm's Bark",
+"A Place Among Them",
+"The Black Meridian",
+"What Hung Here",
+"A Passage of Light",
+"Where the Tide Keeps Its Violet",
+"Most of the Way Back to Nothing",
+"Another Hour Inside",
+"Borrowed Blue",
+"Warm Room",
+"It Has Not Broken the Surface",
+"So Each Bird Can Find Its Own",
+"Each Stripe Was One Mouthful",
+"Neither Will Move",
+"Almost Inside",
+"Nothing Was Poured Here",
+"A Hum You Have Always Heard",
+"A Few Carry the Load",
+"What the Morning Couldn't Hold",
+"Each Cell Is a Different Field",
+"What the Mirror Sees When You Leave",
+"The Color Beneath the Fold",
+"What the Crowd Agrees To",
+"Each One Too Small to See",
+"The Blue Is the Organism",
+"The Table After Everyone",
+"A Lifetime of Mending",
+"Nothing Caught Yet",
+"The Night Shift",
+"Open Past What It Can Hold",
+"Suds",
+"The Snow Lit the Ceiling",
+"Salt Keeps the Shape",
+"One Came Undone",
+"Scratches Around the Keyhole",
+"Black Noon",
+"A Winter of Small Cracks",
+"A Range Made of Winters",
+"A Seam in the Quiet Skin",
+"The Distance Between",
+"Where the Night Wears Thin",
+"One Thread of Quiet",
+"The Lip of the Far Field",
+"They Found the Light Themselves",
+"It Sinks In",
+"How to Hold a River",
+"Each Kept a Different Noon",
+"The Top Cord Is the Sum",
+"The Frequency It Stopped On",
+"The Bay Was Once a Tree",
+"The Child Kept None of Them",
+"Four Holes",
+"The Sky Stayed in the Ripples",
+"Resting",
+"The Egret, Listening"
+],
+"settle": 0
+},
+{
+"do": "live",
+"name": "mu-open",
+"path": "stillpoint/collection.html#where-the-tide-keeps-its-violet",
+"has": "Where you are in the collection",
+"settle": 1.6
+},
+{
+"do": "marker",
+"name": "mu-m",
+"shot": true
+},
+{
+"do": "grip",
+"name": "mu-few-slow",
+"settle": 0,
+"to": 57,
+"secs": 1.2,
+"hold": 0.6,
+"mid": true,
+"shot": true
+},
+{
+"do": "grip",
+"name": "mu-few-fast",
+"settle": 0,
+"to": 44,
+"secs": 0.1
+},
+{
+"do": "grip",
+"name": "mu-whole",
+"settle": 0,
+"to": 99,
+"secs": 0.9
+},
+{
+"do": "grip",
+"name": "mu-past-left",
+"settle": 0,
+"past": -60,
+"secs": 0.5,
+"hold": 0.4,
+"mid": true,
+"shot": true
+},
+{
+"do": "grip",
+"name": "mu-outer-edge",
+"settle": 0,
+"ox": -20,
+"to": 40,
+"secs": 0.5
+},
+{
+"do": "grip",
+"name": "mu-over-picture",
+"settle": 0,
+"to": 62,
+"dy": -230,
+"secs": 0.7,
+"hold": 0.5,
+"mid": true,
+"shot": true
+},
+{
+"do": "grip",
+"name": "mu-beside",
+"settle": 0,
+"ox": 34,
+"dx": -70,
+"secs": 0.5
+},
+{
+"do": "grip",
+"name": "mu-edge",
+"settle": 0,
+"ox": 16,
+"oy": 6,
+"to": 80,
+"secs": 0.4
+},
+{
+"do": "grip",
+"name": "mu-past-right",
+"settle": 0,
+"past": 60,
+"secs": 0.25,
+"shot": true
+},
+{
+"do": "grip",
+"name": "mu-past-right-again",
+"settle": 0,
+"ox": 6,
+"past": 80,
+"secs": 0.4
+},
+{
+"do": "grip",
+"name": "mu-zigzag",
+"settle": 0,
+"dx": -120,
+"via": [
+[
+-60,
+0
+],
+[
+30,
+-40
+],
+[
+-150,
+-20
+]
+],
+"secs": 1.4,
+"shot": true
+},
+{
+"do": "grip",
+"name": "mu-press",
+"settle": 0,
+"dx": 0,
+"secs": 0.05
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "live",
+"name": "ms-open",
+"path": "stillpoint/collection.html#where-the-tide-keeps-its-violet",
+"has": "Where you are in the collection",
+"settle": 1.6
+},
+{
+"do": "marker",
+"name": "ms-m",
+"shot": true
+},
+{
+"do": "grip",
+"name": "ms-few-slow",
+"settle": 0,
+"to": 57,
+"secs": 1.2,
+"hold": 0.6,
+"mid": true,
+"shot": true
+},
+{
+"do": "grip",
+"name": "ms-few-fast",
+"settle": 0,
+"to": 44,
+"secs": 0.1
+},
+{
+"do": "grip",
+"name": "ms-whole",
+"settle": 0,
+"to": 99,
+"secs": 0.9
+},
+{
+"do": "grip",
+"name": "ms-past-left",
+"settle": 0,
+"past": -60,
+"secs": 0.5,
+"hold": 0.4,
+"mid": true,
+"shot": true
+},
+{
+"do": "grip",
+"name": "ms-outer-edge",
+"settle": 0,
+"ox": -20,
+"to": 40,
+"secs": 0.5
+},
+{
+"do": "grip",
+"name": "ms-over-picture",
+"settle": 0,
+"to": 62,
+"dy": -230,
+"secs": 0.7,
+"hold": 0.5,
+"mid": true,
+"shot": true
+},
+{
+"do": "grip",
+"name": "ms-beside",
+"settle": 0,
+"ox": 34,
+"dx": -110,
+"secs": 0.5
+},
+{
+"do": "grip",
+"name": "ms-edge",
+"settle": 0,
+"ox": 16,
+"oy": 6,
+"to": 80,
+"secs": 0.4
+},
+{
+"do": "grip",
+"name": "ms-past-right",
+"settle": 0,
+"past": 60,
+"secs": 0.25,
+"shot": true
+},
+{
+"do": "grip",
+"name": "ms-past-right-again",
+"settle": 0,
+"ox": 6,
+"past": 80,
+"secs": 0.4
+},
+{
+"do": "grip",
+"name": "ms-zigzag",
+"settle": 0,
+"dx": -120,
+"via": [
+[
+-60,
+0
+],
+[
+30,
+-40
+],
+[
+-150,
+-20
+]
+],
+"secs": 1.4,
+"shot": true
+},
+{
+"do": "grip",
+"name": "ms-press",
+"settle": 0,
+"dx": 0,
+"secs": 0.05
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "live",
+"name": "m-t-open",
+"path": "stillpoint/collection.html#where-the-tide-keeps-its-violet",
+"has": "Where you are in the collection",
+"settle": 1.6
+},
+{
+"do": "grip",
+"name": "m-t-left",
+"settle": 0.5,
+"dx": 60,
+"turn": "left",
+"shot": true
+},
+{
+"do": "marker",
+"name": "m-t-m1"
+},
+{
+"do": "grip",
+"name": "m-t-then",
+"settle": 0,
+"to": 30,
+"secs": 0.5,
+"shot": true
+},
+{
+"do": "grip",
+"name": "m-t-up",
+"settle": 0.5,
+"dx": 60,
+"turn": "portrait",
+"shot": true
+},
+{
+"do": "marker",
+"name": "m-t-m2"
+},
+{
+"do": "grip",
+"name": "m-t-then2",
+"settle": 0,
+"to": 70,
+"secs": 0.5,
+"shot": true
 }
 ]
 }
