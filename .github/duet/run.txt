@@ -1,8 +1,8 @@
-Job 4: bold text, Spotlight again, VoiceOver to the end
+Job 6: an hour without a plan, VoiceOver to the end
 app: e26bbc9c, build 66
-devices: se pro mini
+devices: se max mini
 commit: e26bbc9c526ebab9a28494e8f2358a5279f85706
 site: e2a408ebdadc69e6f416835865ac117331d887a3
 wait: 5
 where: mac
-try: 080953
+try: 082428
