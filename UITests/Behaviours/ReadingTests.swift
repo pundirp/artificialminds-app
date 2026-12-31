@@ -543,4 +543,40 @@ final class ReadingTests: FingerCase {
         XCTAssertLessThan(words.frame.maxY, window.maxY, "\(title): the title is on the first screen")
         return words.frame.minY - bar
     }
+
+    private static let fingerScript = """
+    (function () {
+      if (!document.querySelector('.apx2-rowbtn')) return '';
+      if (!window.amFinger) {
+        window.amFinger = 'no finger yet';
+        var moves = [];
+        addEventListener('scroll', function () { moves.push(Math.round(performance.now()) + ':' + Math.round(scrollY)); if (moves.length > 6) moves.shift(); }, true);
+        addEventListener('touchstart', function (e) {
+          var t = e.touches[0], rows = Array.from(document.querySelectorAll('.apx2-rowbtn')).map(function (b) { var r = b.getBoundingClientRect(); return Math.round(r.top) + '-' + Math.round(r.bottom); });
+          var b = e.target.closest && e.target.closest('.apx2-rowbtn');
+          amFinger = 'finger at ' + Math.round(t.clientY) + ' at ' + Math.round(performance.now()) + ' on ' + (b ? b.textContent.trim().slice(0, 24) : e.target.tagName) + ', rows ' + rows.slice(0, 3).join(' ') + ', scroll ' + Math.round(scrollY) + ', last moves ' + moves.join(' ');
+        }, true);
+      }
+      return 'FINGER ' + amFinger;
+    })()
+    """
+    private func rowTries(_ n: Int) {
+        for k in 1...n {
+            launch(.fresh, environment: ["AM_PROBE": Self.fingerScript])
+            openEssay(.camera)
+            goToChapter("conclusion")
+            let first = partRow("How the adapters were trained")
+            let brought = bring(first, "the first row of the appendix"), stood = atRest(first)
+            settledLook(CGRect(x: stood.minX, y: stood.minY, width: stood.width * 0.7, height: stood.height))
+            let at = atRest(first)
+            tap(first, "the first row of the appendix")
+            let right = comes(within: 3) { pageHas("Every adapter was trained between") }
+            sleep(1)
+            say("TRY \(k) \(right ? "right" : "WRONG") brought \(brought) stood \(stood) at \(at) now \(first.frame) \(trace.components(separatedBy: "\n").last { $0.contains("FINGER") } ?? "-")")
+        }
+    }
+    func testRow1() { rowTries(5) }
+    func testRow2() { rowTries(5) }
+    func testRow3() { rowTries(5) }
+    func testRow4() { rowTries(5) }
 }
