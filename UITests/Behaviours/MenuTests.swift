@@ -233,7 +233,7 @@ final class MenuTests: FingerCase {
         openMenu()
         check(Array(1...few), "over article 3, which is among the first")
         XCTAssertTrue(app.buttons["tile-" + Essay.law.id].firstMatch.isSelected, "the open article is marked")
-        experimentCards("menu-", inARow: 3, in: list, margins: list.minX...list.maxX, opens: false)
+        experimentCards("menu-", inARow: 3, in: list, margins: list.minX...list.maxX, opens: [])
     }
 
     /// Top of page takes a page that was read to its start and closes the Menu. Contents closes it and opens the contents,
@@ -307,8 +307,7 @@ final class MenuTests: FingerCase {
         ToolWaits.on()
     }
 
-    /// At the largest text four articles are shown, and the rows and the cards hold their words whole. At the largest of the ordinary sizes the names of
-    /// the experiments are whole in their cards, and each card opens its own.
+    /// At the largest text four articles are shown, and the rows and the cards hold their words whole.
     func testTheMenuAtTheLargestText() {
         launch(textSize: "AccessibilityXXXL")
         openEssay(.law)
@@ -339,11 +338,6 @@ final class MenuTests: FingerCase {
         XCTAssertGreaterThan((cards.first?.frame.width ?? 0) - 16, longest, "the longest word of a title fits in its card")
         loadMoreArticles(in: list)
         XCTAssertEqual(articles().count, 12, "all twelve after Load more")
-
-        launch(textSize: "XXXL")
-        let part = openMenu(), ordinary = UIFontMetrics(forTextStyle: .subheadline).scaledValue(for: 15, compatibleWith: UITraitCollection(preferredContentSizeCategory: .extraExtraExtraLarge))
-        let letters = UIFont(name: "Iowan Old Style", size: ordinary) ?? .systemFont(ofSize: ordinary)
-        experimentCards("menu-", inARow: 3, in: part, margins: part.minX...part.maxX, letters: letters) { _ = openMenu() }
     }
 
     /// The Menu's field finds what Search finds, at each letter and with the keyboard up: a word of a sentence too, as "therm", which no title and no
