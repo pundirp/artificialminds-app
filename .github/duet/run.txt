@@ -1,8 +1,8 @@
-Brief 17: the turned Duo, a bare page beside the site
+Brief 16: quick taps, films, the turned Duo
 app: artificial-minds.org, live
-devices: duo
+devices: se max duo mini
 site: e2a408ebdadc69e6f416835865ac117331d887a3
-wait: 5
-where: hosted
+wait: 60
+where: mac
 also-publish: 
-try: 040100
+try: 041146

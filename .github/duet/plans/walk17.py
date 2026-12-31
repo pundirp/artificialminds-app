@@ -186,6 +186,37 @@ def duoturn3():   # a bare long page of my own, scrolled, beside a page of the s
     return a
 P["dt"]=[{"duo":duoturn3(),"all":[S("rest")]}]
 P["mvB"]=[{"duo":SKIP+duoturn3(),"se":SKIP+LIVED(filmed("f")),"mini":SKIP+LIVED(filmed("f")),"max":SKIP+leak2()}]+P["mvA"][1:]
+
+def creep():   # does the page behind creep a few points with each opening, or does it only come to rest?
+    a=[]
+    for k in ("law","home"):
+        a+=[GO(k,"y-"+k),DOWN("y-s",y1=.75,y2=.3,speed=500,hold=.2,settle=1,shot=False),PULL("y-"+k),S("y-%s-0"%k),V("wait","w",seconds=3),S("y-%s-1"%k)]
+        for i in (2,3,4,5): a+=[MENU("y-o",settle=1,shot=False),MENU("y-c",settle=1.2,shot=False),S("y-%s-%d"%(k,i))]
+    return a
+P["mvB"][0]["se"]=SKIP+creep()+LIVED(filmed("f"))
+
+def two(n,l,g,**k): return SEQ(n,at(l,0),at(l,g),apart=True,settle=1.5,**k)     # each finger an event of its own: the other way does not reach the page every time
+def zoom16b(op,p,which=("start","show","part"),gaps=GAPS10):
+    a=[]; Z4=lambda n: WIDE(n+"-z","What does this","Start","Show me","Close all the gaps","Go to part 2","Next picture","The Stitched Movie")
+    for i,g in enumerate(gaps):
+        if "start" in which: a+=[op(4,p+"4"),two(p+"-start%d"%i,"Start",g,shot=i in(0,5,9)),Z4(p+"-start%d"%i)]
+        if "show" in which: a+=[op(4,p+"4"),T("s","Start",settle=1.9),two(p+"-show%d"%i,"Show me",g,shot=i in(0,5,9)),Z4(p+"-show%d"%i)]
+        if "part" in which: a+=[T("y","Next picture",settle=1.3),T("x","Show me",settle=.7),T("y","Next picture",settle=1.3),T("x","Show me",settle=.8),two(p+"-part%d"%i,GAPS,g,shot=i in(0,5,9)),Z4(p+"-part%d"%i)]
+    return a+[op(4,p+"4b"),T("s","Start",settle=2),V("pinch",p+"-pinch",scale=2.2,settle=1.4,shot=True),Z4(p+"-pinch")]
+def guard17():   # three taps on one place: if one is lost, the end shows it
+    a=[]
+    for i,t in enumerate((.45,.5,.55,.6,.8)):
+        a+=[REOPEN(4,"c4"),T("s","Start",settle=2),SEQ("h-pause%d"%i,*[at("Pause the blinking",j*t) for j in range(3)],apart=True,settle=1,shot=True),WIDE("h-pause%d-r"%i,"Pause","Go on")]
+    a+=[REOPEN(4,"c4"),T("s","Start",settle=2)]+[T("x","Show me",settle=.8),T("y","Next picture",settle=1.4)]*2+[T("x","Show me",settle=.8),T("y",GAPS,settle=1.2)]
+    S3=lambda t: [dict({"has":"Two days","type":"button"},at=j*t) for j in range(3)]
+    for i,t in enumerate((.45,.5,.55,.6,.8)): a+=[V("seq","h-strip%d"%i,taps=S3(t),apart=True,settle=1.6,shot=True),V("tap","h-strip%d-back"%i,has="Two days",type="button",settle=1.4,shot=True)]
+    for t in (.35,.45,.55,.7,.9): n="h-m%d"%round(t*100); a+=MS(1)+[two(n,A1[1],t),C(n+"-c")]      # the same place twice: the next question has an answer there too
+    for t in (.4,.45,.5,.55,.6): n="h-n%d"%round(t*100); a+=[REOPEN(2,"c"),START("s"),SEQ(n,at("Human",0),at("Next",t),apart=True,settle=1.4),C(n+"-c")]
+    return a
+P["go1"]=[{"se":SKIP+creep()+LIVED(zoom16b(REOPEN,"q")),"max":SKIP+LIVED(zoom16b(REOPEN,"q")),"duo":SKIP+duoturn3()+LIVED(zoom16b(REOPEN,"q",("start","show"))),"mini":SKIP+LIVED(filmed("f"))},
+ {"se":LIVED(filmed("f")),"mini":LIVED(guard17()),"max":LIVED(typing("y",REOPEN)+guard17()),"duo":LIVED(guard17())}]
+P["go2"]=[{"all":SKIP+LIVED(breakfly())},{"all":LIVED(breakcount())+inout16()}]
+P["go3"]=[{"all":SKIP+zoom16b(INAPP,"w",gaps=GAPS10[::2])+typing("q",INAPP)+[V("insafari","back")]}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)
