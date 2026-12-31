@@ -1,0 +1,114 @@
+{
+  "fill": {
+    "automatic-gradient": "extended-srgb:0.69000,0.00000,0.00000,1.00000"
+  },
+  "groups": [
+    {
+      "name": "Fixed CRT and recessed ports",
+      "layers": [
+        {
+          "name": "Screen",
+          "image-name": "Screen.png",
+          "glass": false,
+          "opacity": 1
+        },
+        {
+          "name": "Recesses",
+          "image-name": "Recesses.png",
+          "glass": false,
+          "opacity": 1
+        },
+        {
+          "name": "Ivory",
+          "image-name": "Ivory.png",
+          "glass": false,
+          "opacity": 1
+        }
+      ],
+      "specular": false,
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0
+      },
+      "blur-material": 0,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      }
+    },
+    {
+      "name": "Molded red plastic",
+      "layers": [
+        {
+          "name": "Housing",
+          "image-name": "Housing.png",
+          "glass": true,
+          "opacity": 1
+        }
+      ],
+      "specular": true,
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0
+      },
+      "blur-material": 0,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      }
+    },
+    {
+      "name": "Pupil lenses",
+      "layers": [
+        {
+          "name": "Pupils",
+          "image-name": "Pupils.png",
+          "glass": true,
+          "opacity": 1
+        },
+        {
+          "name": "Catchlights",
+          "image-name": "Catchlights.png",
+          "glass": false,
+          "opacity": 1
+        }
+      ],
+      "specular": true,
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0
+      },
+      "blur-material": 0,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      }
+    },
+    {
+      "name": "Clear front glass",
+      "layers": [
+        {
+          "name": "Glass",
+          "image-name": "Glass.png",
+          "glass": true,
+          "opacity": 0.025
+        }
+      ],
+      "specular": true,
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0
+      },
+      "blur-material": 0,
+      "translucency": {
+        "enabled": true,
+        "value": 0.96
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "iOS"
+    ]
+  }
+}
