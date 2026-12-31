@@ -33,7 +33,7 @@ I built the app from that commit and walked it in the Simulator with iOS 27.3: i
 | The Stitched Movie | iPhone 17 Pro Max and iPad mini | Pause holds the picture and the clock. The blinks are 0.53 seconds apart and even, also on iPhone SE |
 | Larger text | xxxLarge and the largest accessibility size on iPhone SE, a middle accessibility size on Pro Max | [Every word is whole and every button can be reached](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-18/large-text-se.jpg). In Human or Machine? the two answers then stand under the edge of iPhone SE's screen, one scroll away |
 
-### Job 2: the experiment cards (larger text and VoiceOver on iPad still to come)
+### Job 2: the experiment cards (VoiceOver on iPad still to come)
 
 | What the brief asks | How often | What I saw |
 |---|---|---|
@@ -41,8 +41,19 @@ I built the app from that commit and walked it in the Simulator with iOS 27.3: i
 | Three in the Menu of an iPad | iPad Pro 13-inch, upright | Right, [iPad and iPhone SE](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-18/menu-ipad.jpg) |
 | Two in a row in the Contents of an iPad | iPad Pro 13-inch, upright | Right. All five open their own experiment and lead back to the same line |
 | A finger held on a card | iPhone SE, three cards | Each opens its own experiment, 3 of 3 |
-| Each card opens its own experiment | 26 cards on 2 iPhones, 20 more on iPhone SE and iPad Pro 13-inch: from Contents, and from the Menu over Home, Latest, the gallery, an essay, a page from Search and About | 46 of 46 |
+| Each card opens its own experiment | 26 cards on 2 iPhones, 26 more on iPhone SE and iPad Pro 13-inch: from Contents, and from the Menu over Home, Latest, the gallery, an essay, a page from Search and About | 52 of 52 |
 | The way back | The X, the swipe and Escape | Each leads to the place where I had been, at the same line |
-| Larger text | xxxLarge, a middle and the largest accessibility size, on 2 phones | Cards up to xxxLarge, plain rows above it, every name whole |
+| Larger text | xxxLarge, a middle and the largest accessibility size, on 2 phones and iPad Pro 13-inch | Cards up to xxxLarge, plain rows above it, every name whole |
 | Clumsy taps | Two quick taps, two cards at once, a scroll that begins on a card, a finger that slides off | One experiment opens, or none |
-| VoiceOver | Contents and the Menu on Pro Max | It finds name and number of all five |
+| VoiceOver | Contents and the Menu on Pro Max, the Menu on iPad Pro 13-inch | It finds name and number of all five |
+
+### Job 3: the soft press and the widget (Reduce Motion and the large iPhone still to come)
+
+| What the brief asks | How often | What I saw |
+|---|---|---|
+| The quiz, Run Pangram and Humanize in A Likely Story | A quick tap, a finger held for 1.3 seconds, a finger that slides off, a scroll that begins on the button, two fast taps. iPhone SE and iPad mini | Each acts once or not at all, and nothing stays pressed |
+| "Next move" in A Likely Story | The same | Right on iPad mini. On iPhone SE a held finger is fault 3 |
+| Appendix, "Load more", "Share this article" | The same, on iPhone SE, iPhone 17 Pro Max, the Duo and iPad mini | A quick tap is right, and two fast taps on "Share this article" open one panel. A held finger is fault 3 |
+| "Try again" on a page that did not load | A finger that slides off, a finger held, on iPad mini | Sliding off does nothing. The held press loads the page |
+| "Send" | Not tried | "Send a message" opens the form on the website in Safari, and the brief says that nothing may be sent |
+| The widget on its first day | iPhone SE in 2 sizes, iPad mini in 4 sizes | "Before It Falls" in all six, [cut out](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-18/widget-first-day.jpg). Each tap opens that picture, and the Gallery shows the same one |
