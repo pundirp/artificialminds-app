@@ -34,6 +34,8 @@ final class DuetIcon {
             var did = press(s["to"] as? String ?? "Dark") ? "chosen" : "NOT THERE"; nap(1)
             let sl = board.sliders.allElementsBoundByIndex; did += ", \(sl.count) sliders"
             if let v = s["slide"] as? [NSNumber] { for (k, x) in v.enumerated() where k < sl.count { sl[k].coordinate(withNormalizedOffset: CGVector(dx: x.doubleValue, dy: 0.5)).tap(); nap(0.7) } }
+            if let t = s["tone"] as? [NSNumber] { at(t[0].doubleValue, t[1].doubleValue).tap(); nap(1) }
+            if let h = s["hue"] as? [NSNumber] { at(h[0].doubleValue, h[1].doubleValue).press(forDuration: 0.1, thenDragTo: at(h[2].doubleValue, h[1].doubleValue), withVelocity: .slow, thenHoldForDuration: 0.3); nap(1.2) }
             shot(name + "-panel"); home(); home(); nap(3); return did + ", " + look(name)
         case "i-switcher":
             let app = XCUIApplication(bundleIdentifier: "org.artificial-minds.app"); app.activate(); nap(3)

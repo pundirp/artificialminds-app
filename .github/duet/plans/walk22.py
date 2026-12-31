@@ -61,6 +61,11 @@ P["atonce"]=[ALL(lambda side: [H("in","once-in"),H("loop","once-logo",way="logo"
 P["rows2"]=[{"se":[H("rows","cam",title="Same Camera",n=12)],"max":[H("rows","cam",title="Same Camera",n=12)]},
  {"se":[H("rows","lik",title="A Likely Story",n=8),H("safari","live",path=CAM,near="conclusion",first="How the adapters",n=6)],"max":[H("safari","live",path=CAM,near="conclusion",first="How the adapters",n=6),H("rows","lik",title="A Likely Story",n=8)]},
  {"se":[H("safari","livelik",path=LIK,first="Most-visited",n=6)],"max":[H("safari","livelik",path=LIK,first="Most-visited",n=6)]}]
+T=lambda n,**k: dict(do="i-style",name="i-"+n,to="Tinted",**k)
+P["tint"]=[{"max":[w_LAUNCH,T("blue",hue=[.132,.752,.637]),T("bluedark",tone=[.5,.941]),T("reddark",hue=[.637,.752,.86]),T("red",tone=[.336,.941]),T("green",hue=[.86,.752,.36]),dict(do="i-style",name="i-cleardark",to="Clear",tone=[.5,.941])],
+ "mini":[w_LAUNCH,T("blue",hue=[.256,.685,.59]),T("bluedark",tone=[.5,.85]),T("reddark",hue=[.59,.685,.735]),T("red",tone=[.4,.85]),T("green",hue=[.735,.685,.41])]}]
+RIM=[SWAP("rim"),w_LAUNCH,dict(do="i-home",name="i-rim"),dict(do="i-style",name="i-rimclear",to="Clear"),dict(do="i-style",name="i-rimback",to="Default")]
+P["tint"].append({"max":RIM,"mini":RIM})
 P["end"]=[{"end":[]}]
 def write(rounds,out):
     os.makedirs(out,exist_ok=True)

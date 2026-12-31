@@ -1,10 +1,16 @@
 {
-"se": [
-{"do": "h-rows", "name": "lik", "title": "A Likely Story", "n": 8},
-{"do": "h-safari", "name": "live", "path": "lora-fine-tuning/same-camera-new-lens.html", "near": "conclusion", "first": "How the adapters", "n": 6}
-],
 "max": [
-{"do": "h-safari", "name": "live", "path": "lora-fine-tuning/same-camera-new-lens.html", "near": "conclusion", "first": "How the adapters", "n": 6},
-{"do": "h-rows", "name": "lik", "title": "A Likely Story", "n": 8}
+{"do": "swap", "to": "rim", "name": "swap-rim", "settle": 1, "shot": false},
+{"do": "launch", "name": "open", "settle": 3, "shot": false},
+{"do": "i-home", "name": "i-rim"},
+{"do": "i-style", "name": "i-rimclear", "to": "Clear"},
+{"do": "i-style", "name": "i-rimback", "to": "Default"}
+],
+"mini": [
+{"do": "swap", "to": "rim", "name": "swap-rim", "settle": 1, "shot": false},
+{"do": "launch", "name": "open", "settle": 3, "shot": false},
+{"do": "i-home", "name": "i-rim"},
+{"do": "i-style", "name": "i-rimclear", "to": "Clear"},
+{"do": "i-style", "name": "i-rimback", "to": "Default"}
 ]
 }
