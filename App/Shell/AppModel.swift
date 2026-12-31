@@ -975,6 +975,10 @@ final class AppModel {
     @ObservationIgnored private var lastPlaceWrite = Date.distantPast
     @ObservationIgnored private var laterPlaceWrite: Task<Void, Never>?
     func placesChanged() {
+        if ProcessInfo.processInfo.arguments.contains("-uiTestingOldPlaces") {
+            if Date().timeIntervalSince(lastPlaceWrite) > 2 { writePlaces() }
+            return
+        }
         guard laterPlaceWrite == nil else { return }
         let wait = 0.5 - Date().timeIntervalSince(lastPlaceWrite)
         guard wait > 0 else { return writePlaces() }

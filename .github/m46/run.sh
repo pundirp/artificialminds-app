@@ -20,10 +20,14 @@ while read -r kind id; do
   (
     only=(); for t in $(cat ".gate/tests-$n.txt"); do only+=("-only-testing:ArtificialMindsUITests/$t"); done
     out="$root/m46-out/$short"; mkdir -p "$out"
+    ( for _ in $(seq 24000); do
+        if [ -s "$out/go" ]; then w="$(cat "$out/go")"; rm -f "$out/go"; sleep "$w"; xcrun simctl terminate "$id" org.artificial-minds.app > /dev/null; fi
+        [ ! -f "$out/done" ] || exit 0; sleep 0.05
+      done ) & ender=$!
     TEST_RUNNER_M46_OUT="$out" perl -e 'alarm shift; exec @ARGV' 1200 \
       xcodebuild test-without-building -xctestrun "$plan" -destination "id=$id" -derivedDataPath "$root/.gate/d-$short" \
       -collect-test-diagnostics never "${only[@]}" > ".gate/$short.log" 2>&1
-    echo "M46 $short ended with $?"
+    r=$?; touch "$out/done"; wait "$ender"; echo "M46 $short ended with $r"
     grep -hE "^Test Case .*(passed|failed)|: error: |FINGER" ".gate/$short.log" | sed "s/^/$short /" | cut -c1-420
   ) < /dev/null &
 done < .gate/sims.txt

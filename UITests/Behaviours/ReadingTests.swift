@@ -568,13 +568,29 @@ final class ReadingTests: FingerCase {
     })()
     """
     func testSmooth() {
-        for (n, old) in [false, true, false, true].enumerated() {
-            launch(.fresh, old ? ["-uiTestingOldPlaces"] : [], environment: ["AM_PROBE": Self.gaps])
-            openEssay(.camera)
-            sleep(2)
-            for _ in 0..<12 { flick(); usleep(150_000) }
-            sleep(2)
-            say("SMOOTH \(n) \(old ? "old" : "new") \(trace.components(separatedBy: "\n").last { $0.contains("GAPS") } ?? "-")")
+        continueAfterFailure = true
+        let out = ProcessInfo.processInfo.environment["M46_OUT"] ?? ""
+        for (n, wait) in ["1.0", "1.0", "1.4", "1.4", "1.8", "1.8", "2.2", "2.2"].enumerated() {
+            let old = n % 2 == 0, more = old ? ["-uiTestingOldPlaces"] : []
+            launch(.keeping, more)
+            openEssay(.likelyStory)
+            let words = app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS 'until each drop seemed'")).firstMatch
+            bringToTheMiddle(words, "the paragraph about the tent")
+            guard let mark = whereTheReaderStands() else { continue }
+            func end() -> CGFloat? { pageItems().first { $0.type == .staticText && $0.label == mark.label }?.frame.maxY }
+            let stood = end() ?? -9999
+            sleep(3)
+            XCTExpectFailure("the app is ended from outside", options: { let o = XCTExpectedFailure.Options(); o.isStrict = false; return o }()) {
+                FileManager.default.createFile(atPath: out + "/go", contents: Data(wait.utf8))
+                flick()
+                _ = app.wait(for: .notRunning, timeout: 6)
+            }
+            let gone = app.state == .notRunning
+            launch(.comingBack, more)
+            pageShown(.likelyStory, within: 20)
+            sleep(1)
+            let left = end() ?? -9999
+            say("ENDED \(n) \(old ? "old" : "new") \(wait) s, ended \(gone), stood \(Int(stood)), comes back \(Int(left)), moved \(Int(stood - left))")
         }
     }
 }
