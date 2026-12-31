@@ -74,7 +74,7 @@ while not os.path.exists(d + "/host.stop"):
         for n in ("com.apple.accessibility.cache.reduce.motion", "com.apple.accessibility.reduce.motion.status"):
             subprocess.run(["xcrun", "simctl", "spawn", udid, "notifyutil", "-p", n], capture_output=True)
     elif len(ask) == 2 and ask[0] == "browse" and re.fullmatch(r"[A-Za-z0-9_/-]+\.html(#[A-Za-z0-9_-]+)?", ask[1]):   # the site's copy on this machine, in the simulator's Safari
-        ok = subprocess.run(["xcrun", "simctl", "openurl", udid, f"http://127.0.0.1:{port}/{ask[1]}"], capture_output=True).returncode == 0
+        ok = subprocess.run(["xcrun", "simctl", "openurl", udid, f"http://127.0.0.1:{port}/" + ask[1].replace(".html", f".html?n={int(time.time() * 10) % 10**7}", 1)], capture_output=True).returncode == 0
     elif len(ask) == 2 and ask[0] == "live" and re.fullmatch(r"([A-Za-z0-9_/-]+\.html(#[A-Za-z0-9_-]+)?)?", ask[1]):   # a page of the live site
         ok = subprocess.run(["xcrun", "simctl", "openurl", udid, "https://artificial-minds.org/" + ask[1]], capture_output=True).returncode == 0
     elif ask == ["busy", "apps"]:   # other apps of this simulator start one after another, while the page is in use

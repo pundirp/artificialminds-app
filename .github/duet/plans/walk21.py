@@ -96,6 +96,18 @@ def nine(k,page,frac,inline=None,go="live"):   # five times the swipe; then thro
     return a
 P["nine"]=[{k:nine(k,"still",.66)+nine(k,"canon",.66) for k in("se","max")},{k:nine(k,"talk",.87,"Folding a Protein, Folding a Shirt") for k in("se","max")},{k:nine(k,"talk",.66,go="open")+nine(k,"still",.66,go="open")+nine(k,"canon",.66,go="open") for k in("se","max")}]
 P["film"]=[{"se":SKIP+[FILM("film-one")]+slow("f1")+slow("f2")+[CUT,CO("f3-o"),FILM("film-two"),PARK("f3-c0",0,.9),PARK("f3-c1",1,.9),PARK("f3-c5",5,.9),CUT,SPY("f3")]}]
+def turned2(k,afs=(.24,.45),up=True):   # every card a fresh page's own, turned with its movement under way
+    a=[]
+    for r,af in enumerate(afs):
+        a+=[CO(k+"-v%d-o"%r)]
+        for c in range(9): n=k+"-v%d-c%d"%(r,c); a+=[ACT(n,c,("left","right")[(c+r)%2],af,settle=1.4),ROT("portrait",n+"-up")]
+        a+=[SPY(k+"-v%d"%r)]
+    return a
+def duo22():
+    a=OPENDUO+feet("do-foot")+tops("do-top")+turned2("do",(.05,))+[CO("do-g-o")]
+    for c in range(6): n="do-g-c%d"%c; a+=[ACT(n,c,"portrait",.05,settle=0,shot=False),V("duo",n+"-fold",degrees=0 if c%2==0 else 180,settle=1.6,shot=True)]
+    return a+[SPY("do-g"),V("duo","fold",degrees=0,settle=2)]+turned2("duo",(.3,))
+P["seven"]=[{"se":turned2("se")+away("se"),"max":turned2("max")+away("max"),"mini":turned2("mini")+away("mini"),"duo":duo22()[:44]},{k:calm21(k)+doors(k) for k in("se","max","duo","mini")},{"se":ZP+side("se"),"max":ZP+side("max"),"mini":ZP+side("mini"),"duo":OPENDUO+[CO("do-g-o")]+duo22()[45:]}]
 P["nine"][1]["se"]=P["film"][0]["se"]+P["nine"][1]["se"]   # the film comes first in that round
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)

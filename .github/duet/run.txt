@@ -1,8 +1,8 @@
-Brief 21, point 8: the swipe back, and Back through three articles; the pins on film
+Brief 21: turned and put away in a movement, Reduce Motion, Search and Contents, on its side
 app: artificial-minds.org, live
-devices: se max
+devices: se max duo mini
 site: 6239efff2ba05d7d1c8c45ef1b21ae3c1c6dcacf
 wait: 240
 where: mac
 also-publish: 
-try: 203107
+try: 205917
