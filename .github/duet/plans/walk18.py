@@ -226,7 +226,8 @@ def backs18():   # Back at every step, and the ways out: the X, the edge, Escape
     for i,o in ((1,1),(2,0),(5,0)): a+=XP(i,"bt%d"%i)+conv(y.MID[i])+[out[o]("bt%d-out"%i)]
     return a+[w.ROOT]
 UNF=[{"do":"duo","name":"unfold","degrees":180,"settle":3}]
-P["xp2"]=[{"se":A_+conv(y.filmed("f"))+conv(y.keyb()),"max":A_+conv(y.keyb())+conv(y.blinks()),"duo":A_+UNF+conv(y.short5("o")),"mini":pad_(A_+conv(y.keyb())+conv(y.blinks()))},
+def firststart(): return sum([[w.FRESH,w.LAUNCH("fs-open%d"%j,settle=4,shot=False)]+XP(1,"fs%d"%j)+[w.FILM("home-firststart%d"%j),PG("tap","fs%d-start"%j,label="Start",settle=.4,shot=True),w.S("fs%d-later"%j,settle=.6),w.S("fs%d-later2"%j,settle=1),w.CUT] for j in (1,2,3)],[])
+P["xp2"]=[{"se":firststart()+conv(y.filmed("f"))+conv(y.keyb()),"max":A_+conv(y.keyb())+conv(y.blinks()),"duo":A_+UNF+conv(y.short5("o")),"mini":pad_(firststart()+conv(y.keyb())+conv(y.blinks()))},
  {"se":[w.HOST("textsize","extra-extra-extra-large")]+conv(y.short5("x"))+[w.HOST("textsize","large")],"max":[w.HOST("textsize","accessibility-large")]+conv(y.short5("y"))+[w.HOST("textsize","large")],"duo":nolink(),"mini":[w.ROOT,w.ROT("left","tl",shot=False)]+conv(y.short5("n"))+[w.ROT("portrait","tu",shot=False)]},
  {"se":nolink(),"max":ended(),"duo":ended(),"mini":ended()}]
 P["xp3"]=[{"se":A_+backs18(),"max":A_+backs18(),"duo":A_+backs18(),"mini":pad_(A_+backs18())},
