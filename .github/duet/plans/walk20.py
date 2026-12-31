@@ -49,7 +49,7 @@ def shuts():   # Load more, Close within the 0.8 seconds, the Menu again, a card
     for j,(c,m,t) in enumerate(((.25,.85,1.5),(.25,.7,1.2),(.4,1.0,1.6),(.15,.6,1.1)),1): a+=opened()+[AP("seq","shut%d"%j,taps=[SP("more",0),SP("shut",c),SP("menu",m),SP("card",t)],settle=2.4,shot=True)]
     for j in (1,2): a+=opened()+[AP("seq","shutslow%d"%j,taps=[SP("more",0),SP("shut",.3)],settle=.6,shot=True),w.MENU("shutslow%d-menu"%j,shot=True),AP("tap","shutslow%d-card"%j,has="Can Artificial Minds Feel",type="button",settle=2.4,shot=True)]
     return a+[w.ROOT]
-def loadvo(): return opened()+[AP("vo","vl-more",label="Load more",settle=0),AP("vo","vl-card",label="5, A Likely Story",settle=2.5,shot=True)]+opened()+[AP("vo","vl-more2",label="Load more",settle=.1),SPK("vl-stops"),AP("vo","vl-card2",label="5, A Likely Story",settle=2.5,shot=True),w.ROOT]
+def loadvo(): return opened()+[AP("vo","vl-more",label="Load more",settle=0),AP("vo","vl-card",label="5, A Likely Story",tall=260,settle=2.5,shot=True)]+opened()+[AP("vo","vl-more2",label="Load more",settle=.1),SPK("vl-stops"),AP("vo","vl-card2",label="5, A Likely Story",tall=260,settle=2.5,shot=True),w.ROOT]
 P["load"]=[{k:PAD(k,A_+loads()) for k in D4},{k:PAD(k,shuts()+loadvo()) for k in D4}]
 P["load"][0]["ipad"]=PAD("ipad",A_+loads())
 P["load"][1]["ipad"]=PAD("ipad",shuts()+loadvo())
@@ -108,4 +108,13 @@ LV=[(6,0),(4,.3),(7,.8),(5,1.5),(3,0),(8,.3),(5,.8)]; LF=[(6,0),(4,.6)]
 P["leave"]=[{"se":[],"max":[],"duo":[],"mini":PAD("mini",A_+leaves("10",LV))},
  {"se":A_+leaves("10",LV),"max":A_+leaves("10",LV),"duo":A_+leaves("10",LV,duo=True),"mini":PAD("mini",leaves("4",LF)+leaves("8",LF)+leaves("9",LF))},
  {"se":leaves("4",LF)+leaves("2b",LF),"max":leaves("5",LF)+leaves("8",LF),"duo":leaves("3",LF,duo=True)+leaves("7",LF,duo=True),"mini":PAD("mini",leaves("10",LV[:4],"z"))}]
+# ---- the iPad's window, again: the six answers in the full window, then a smaller window, then the box ----
+def panes2(n,text):
+    a=[dict(w.FULL,shot=False)]+XP(1,n)+conv([y.T("s","Start",settle=1)]+y.steps1(6))+[w.RSZ(n+"-small",620,760,settle=2)]+conv([y.T(n+"-field",type="field",settle=1.8)]+([y.V("type",n+"-t",text=text,settle=1)] if text else []))
+    a+=[BOX(n+"-box"),PG("keyboard",n+"-kb",settle=0),w.S(n+"-rest",settle=.3),w.FILM("home-"+n)]
+    for k,(ww,hh) in enumerate(((380,480),(640,480),(380,480),(520,400),(640,640)),1): a+=[w.RSZ(n+"-%d"%k,ww,hh,settle=2.4),BOX(n+"-%d-box"%k),PG("keyboard",n+"-%d-kb"%k,settle=0)]
+    a+=[w.CUT,w.ARR(n+"-left","Left",settle=2.5),BOX(n+"-left-box"),PG("keyboard",n+"-left-kb",settle=0),dict(w.FULL,name=n+"-full",settle=2.4),BOX(n+"-full-box"),PG("keyboard",n+"-full-kb",settle=0)]
+    return a+conv([y.V("type",n+"-more",text=" x",settle=1,shot=True)])+[BOX(n+"-more-box")]
+P["pane2"]=[{k:PAD(k,A_+panes2("p","")+panes2("q",ONE)+panes2("r",FOUR)+[dict(w.FULL,shot=False)]) for k in("mini","ipad")},{"mini":PAD("mini",loadvo()),"ipad":PAD("ipad",loadvo()),"se":loadvo()}]
+P["pane2"][0]["se"]=[]
 if __name__=="__main__": q.write(sys.argv[1],sys.argv[2],"live" in sys.argv)

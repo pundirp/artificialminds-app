@@ -1,8 +1,8 @@
-Brief 20, job 1, point 3: the app leaves the screen and is ended
+Brief 20, job 1, point 1: the window of an iPad, again
 app: 78078c6f, build 67
-devices: se max duo mini
+devices: mini ipad
 commit: 78078c6f0345e36ddd1b5e1dbdf37917c8800a74
 site: 2c2e3588185cf8874196ac2c2dd738f9b0e0c07e
 wait: 5
 where: mac
-try: 163557
+try: 170253
