@@ -1,8 +1,8 @@
-**Not finished yet: jobs 1 and 2 of six are walked. Nothing that I found so far holds build 66.** The first line says yes or no when all six jobs are done.
+**Not finished yet: jobs 1 to 4 of six are nearly through. Nothing that I found so far holds build 66, but step 7 of the notes for Apple has to change (fault 1).** The first line says yes or no when all six jobs are done.
 
 # WALK-18: the whole app, build 66 (`e26bbc9c`)
 
-I built the app from that commit and walked it in the Simulator with iOS 27.3: iPhone SE, iPhone 17 Pro Max, iPhone Duo closed and open, iPad mini upright and on its side. The site's copy stood at `e2a408eb`. No real device was here.
+I built the app from that commit and walked it in the Simulator with iOS 27.3: iPhone SE, iPhone 17 Pro Max, iPhone Duo closed and open, iPad mini upright and on its side, and iPad Pro 13-inch. The site's copy stood at `e2a408eb`. No real device was here.
 
 ## Faults, worst first
 
@@ -13,6 +13,14 @@ I built the app from that commit and walked it in the Simulator with iOS 27.3: i
 | 3 | With the keyboard up, one cannot see what one writes. On iPhone SE on its side a strip of about 30 points is free, and the field stands behind the keyboard's bar: the first line shows its upper half, the second line does not show. On the closed Duo the field stands above the top bar after the phone was turned to its side and back, with white room under it, and the next letter brings it back. | The Mirror Search, step 7, on iPhone SE and iPhone Duo. iPhone 17 Pro Max keeps the field in sight | iPhone SE: turn it to its side, go to step 7, write a line, then more. Duo: write a few words, turn the phone, turn it back. | 6 of 6 on iPhone SE, 3 of 3 on the Duo | [SE on its side, writing](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-18/2-side-se.jpg), [turned while the keyboard is up](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-18/2-turned-keyboard.jpg) | Can wait |
 | 4 | A finger held for a second on a button marks a word in red, with two handles, and the press is lost. The mark stays when the finger is gone. Often it is a word beside or below the button. A quick tap is right everywhere, and the buttons of the five experiments do not do this. | "Sources" in the appendix, "Load more" and "Share this article" at the end of an article, on iPhone SE, iPhone 17 Pro Max, iPhone Duo and iPad mini. "Separate Twain", "Humanize" and "Next move" in A Likely Story, on the three iPhones | Open "Your Order Is on the Truck", go to its end, hold "Sources" for a second, let go. | 29 of 29 at the end of an article. In A Likely Story 13 of 20 on the iPhones, 0 of 9 on iPad mini | [Sources and Load more](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-18/3-held-button.jpg), [Share this article](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-18/3-held-share.jpg), [A Likely Story](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-18/3-held-likely-story.jpg) | Can wait |
 | 5 | A second press on "Load more" opens an article that nobody chose. After the first press the button is gone, and an article stands under the finger. | The Menu, iPhone SE, iPhone Duo and iPad Pro 13-inch | Open the Menu, press "Load more" twice, 0.3 to 0.7 seconds apart. Two presses within 0.2 seconds do no harm. | 5 of 5 on iPhone SE, 1 of 1 on the Duo and on the iPad | [before and after](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-18/4-load-more-twice.jpg) | Can wait |
+
+## Ideas, no faults
+
+- **The sentence over an empty search.** When nothing is found, the whole list of the publication follows at once under "Nothing on Artificial Minds has this word." It looks like a list of results. A small heading such as "Everything there is" would tell the two apart.
+- **"Runs in the browser".** The essay says "Each experiment takes a few minutes and runs in the browser." In the app the experiment runs in the app.
+- **Human or Machine? with very large text on iPhone SE.** The two answers stand under the edge of the screen. A reader has to find out that there is something to press.
+- **Home on an iPad at the largest text size.** "Continue reading" and "Still Point Gallery" grow to twice their size, while the names of the articles on the left and the welcome keep theirs.
+- **The Menu at the largest text size.** In "Where the Light Begins" the second line starts under the number, and in a row with one line the name starts beside it.
 
 ## What I tried
 
@@ -71,5 +79,7 @@ I built the app from that commit and walked it in the Simulator with iOS 27.3: i
 | Keep the gallery offline | Switched on, waited 20 seconds, then the app closed and opened with no connection | Pictures open from the first to the last. Switched off, the size stands there again |
 | The first start with no connection | iPhone 17 Pro Max and iPad mini, right after installing | Home, Latest, the experiments, the gallery with its pictures, an article and an experiment open. The line "No connection. What is kept still opens." is true |
 | Share | From an article, an experiment and a picture, Copy link and More options, on iPhone SE and iPad mini, a tab on iPhone 17 Pro Max | Each names the right thing, "Link copied" shows, the system's own sheet opens |
-| Windows on iPad Pro 13-inch | Half, a third and a small window: every tab, an article, Contents, a picture with its note, Search, Settings. Three experiments while the window changes its size | Nothing cut, nothing lost |
-| High contrast and dark mode | iPhone 17 Pro Max: every tab, a card, the Menu, Search, Settings, Share, an article, an experiment, a picture | Everything can be read. The app stays light in dark mode, as the notes for Apple say |
+| Windows on iPad Pro 13-inch and iPad mini | Half, a third and a small window: every tab, an article, Contents, a picture with its note, Search, Settings. Three experiments while the window changes its size | Nothing cut, nothing lost |
+| High contrast and dark mode | iPhone 17 Pro Max and iPhone SE: every tab, a card, the Menu, Search, Settings, Share, an article, an experiment, a picture | Everything can be read. The app stays light in dark mode, as the notes for Apple say |
+| A hardware keyboard | iPad Pro 13-inch: space, arrows, Page Down, Return and Escape on Home, in an article, over the Menu, a picture, Search, Settings and an experiment | One Escape closes the uppermost thing alone. The arrows turn the pictures, space moves the page. Tab moves nothing in the simulator, as in walk 8, so it has to be tried on a real iPad |
+| VoiceOver | The first hundred stops of "Your Order Is on the Truck", and the Menu, on iPhone 17 Pro Max and iPhone SE | Every stop has a name, and the order is the order of the page |
