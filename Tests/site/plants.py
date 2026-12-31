@@ -6,7 +6,7 @@ FOLDER is read and never changed. The short test's own run looks for each plant,
 test leaves to the run after a publish is asked by name. A plant that no longer fits says so: the site moved, so move the plant with it. Every
 test of Tests/tree/site/ has one at least. Those with a letter and a number began as the 39 wrong results of the second verifier, of which 32 passed the older tests.
 FAIL is a broken rule, READ a line that a person must read, MISSED nothing. A fault that another test alone sees is not seen, unless the plant names
-that test. A test that says of itself that it looked at nothing has seen no plant. Exit status 0: every plant was seen.
+that test. A line for a person counts on the planted page alone, since a walk has noise of its own on others. A test that says of itself that it looked at nothing has seen no plant. Exit status 0: every plant was seen.
 """
 import argparse
 import glob
@@ -186,7 +186,7 @@ def _(s): s.sub(C09,'clock.textContent=mmss(res.ms)','clock.textContent=mmss(Mat
 @p('V12: Where the Light Begins: the open row of sources stands beside the window','site-experiments',C08)
 def _(s): css(s,C08,'@media (min-width:700px) and (max-width:1240px){body>.apx2-box{margin-left:24rem!important}}')
 @p('V13: Stitched Movie: in a low window the way on stands under the edge','site-experiments',C09,'webkit')
-def _(s): s.sub(C09,'settle();focus(next);reach();','settle();focus(next);')
+def _(s): s.sub(C09,'if(!aside([next],reach(),true))focus(next);','if(!aside([next],0,true))focus(next);')
 @p('V14: Stitched Movie: after the third picture the button says Next picture','site-cross',C09)
 def _(s): s.sub(C09,'foot(last?"Go to part 2":"Next picture"','foot("Next picture"')
 @p('V15: Mirror Search: the numeral bounces on the way back as well','site-experiments',C01)
@@ -203,11 +203,11 @@ def _(s): s.sub(C03,"&&stage.classList.contains('turnable')","&&stage.classList.
 def _(s): s.sub(LORA,"    experiments(on);\n","    experiments(false);\n")
 @p('W4: Menu: the line Experiments does not say what it opens','site-layout',LORA)
 def _(s): s.sub(LORA,' aria-controls="am-exp"','')
-@p('W5: The menu is other on every page, and on one a script in it stops every key','site-outcomes',APP)
+@p('W5: The menu is other on every page, and on one a script in it stops every key','site-outcomes',ABOUT)
 def _(s):
     for f in glob.glob(s.d+'/**/*.html',recursive=True):
         f=os.path.relpath(f,s.d); t=s.read(f); a='<nav id="am-mini" class="am-mini"'
-        if a in t: s.write(f,t.replace(a,('<script>addEventListener("keydown",function(e){e.stopImmediatePropagation();e.preventDefault()},true)</script>' if f==APP else '')+a+' data-other="yes"'))
+        if a in t: s.write(f,t.replace(a,('<script>addEventListener("keydown",function(e){e.stopImmediatePropagation();e.preventDefault()},true)</script>' if f==ABOUT else '')+a+' data-other="yes"'))
 SIX='@media (min-width:1200px){#am-mini .am-mini-sec{--c:6!important;--cw:calc((100% - 5*var(--cg))/6)!important}.am-js #am-mini:not(.am-all) .amv-list li:nth-child(n+7){display:none!important}.am-js #am-mini:not(.am-all) .am-more{display:flex!important}/*more*/}'
 @p('W6: Menu: six giant cards on the front page of a wide window','site-layout',HOME)
 def _(s): css(s,HOME,SIX)
@@ -223,7 +223,7 @@ def _(s): css(s,LORA,'@media (min-width:1200px){#am-mini .amv-list li:nth-child(
 def _(s): css(s,HOME,'@media (min-width:1500px){#am-mini .am-more{display:none!important}}')
 @p('W11: Menu: the experiments are as wide as the articles','site-layout',HOME)
 def _(s): css(s,HOME,'@media (min-width:901px){#am-mini .five ol{grid-template-columns:repeat(auto-fill,var(--cw))!important}}')
-@p('W13: Cards: the five at the end of an experiment have a name that the script does not know','site-experiments',C05)
+@p('W13: Cards: the five at the end of an experiment have a name that the script does not know','site-cards',C05)
 def _(s):
     t=s.read(C05); a='<nav class="five" aria-label="The five experiments">'; assert t.count(a)==1
     t=re.sub(r'<style\b.*?</style>',lambda m:re.sub(r'\.five\b',':is(.five,.quint)',m[0]),t.replace(a,a.replace('five"','quint"',1)),flags=re.S); s.write(C05,t)
@@ -483,7 +483,7 @@ def main():
             for f in os.listdir(out):
                 if f.endswith(".json"):
                     x = json.load(open(os.path.join(out, f), encoding="utf-8"))
-                    found += [(y["id"], y["says"]) for y in x.get("faults", []) if "could not go on" not in y["says"] and not re.search(r"^NOTHING$|\bnever$", y["key"], re.I)] + [("site-outcomes", y["says"]) for y in x.get("changes", [])]
+                    found += [(y["id"], y["says"]) for y in x.get("faults", []) if "could not go on" not in y["says"] and not re.search(r"^NOTHING$|\bnever$", y["key"], re.I)] + [("site-outcomes", y["says"]) for y in x.get("changes", []) if y["page"] == page or not page]
             if not os.path.exists(os.path.join(out, engine + ".json")):
                 raise ValueError("the browser did not run: " + (r.stderr or r.stdout).strip()[-300:])
             mine = [y for y in found if y[0] == test]
