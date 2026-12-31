@@ -547,7 +547,7 @@ final class ReadingTests: FingerCase {
     private static let placesScript = """
     (function () {
       if (!document.querySelector('.apx2-rowbtn')) return '';
-      return 'PLACES ' + Math.round(scrollY) + ' ' + JSON.stringify(Array.from(document.querySelectorAll('h1, h2, h3, figcaption, .apx2-rowbtn')).filter(function (e) { return e.getClientRects().length && e.textContent.trim().length > 12; }).map(function (e) { var r = document.createRange(); r.selectNodeContents(e); var b = r.getClientRects()[0]; return [e.tagName[0] + e.tagName.slice(1, 2), e.textContent.replace(/\\s+/g, ' ').trim().slice(0, 15), Math.round(b.top), Math.round(e.getBoundingClientRect().height)]; }));
+      return 'PLACES ' + Math.round(performance.now() / 1500) + ' ' + JSON.stringify(Array.from(document.querySelectorAll('h1, h2, h3, figcaption, .apx2-rowbtn')).filter(function (e) { return e.getClientRects().length && e.textContent.trim().length > 12; }).map(function (e) { var r = document.createRange(); r.selectNodeContents(e); var b = r.getClientRects()[0]; return [e.tagName[0] + e.tagName.slice(1, 2), e.textContent.replace(/\\s+/g, ' ').trim().slice(0, 15), Math.round(b.top), Math.round(e.getBoundingClientRect().height)]; }));
     })()
     """
     private func placesTries(_ n: Int, _ essay: Essay) {
@@ -560,15 +560,15 @@ final class ReadingTests: FingerCase {
             let items = pageItems()
             var last = 0.0, told = 0, seen = 0
             for row in list {
-                guard let words = row[1] as? String, let top = (row[2] as? NSNumber)?.doubleValue, let item = items.first(where: { $0.label.replacingOccurrences(of: "\u{00A0}", with: " ").hasPrefix(words) && $0.type != .other }) else { continue }
+                guard let words = row[1] as? String, let top = (row[2] as? NSNumber)?.doubleValue, let item = items.filter({ $0.label.replacingOccurrences(of: "\u{00A0}", with: " ").contains(words) && $0.type != .other }).min(by: { abs($0.frame.minY - top - last) < abs($1.frame.minY - top - last) }) else { continue }
                 seen += 1
                 let off = item.frame.minY - top
-                if abs(off - last) > 3, told < 14 { told += 1; say("TRY \(k) from here the tool is off by \(Int(off.rounded())), before \(Int(last.rounded())): \(row[0]) '\(words)' at \(Int(top)), high \(row[3])") }
+                if abs(off - last) > 6, told < 14 { told += 1; say("TRY \(k) from here the tool is off by \(Int(off.rounded())), before \(Int(last.rounded())): \(row[0]) '\(words)' at \(Int(top)), high \(row[3])") }
                 last = off
             }
             say("TRY \(k) \(essay.title): \(seen) of \(list.count) looked at, \(items.count) items, off at the end by \(Int(last.rounded()))")
         }
     }
-    func testPlaces1() { placesTries(7, .camera) }
-    func testPlaces2() { placesTries(3, .law); placesTries(3, .likelyStory) }
+    func testPlaces1() { placesTries(9, .camera) }
+    func testPlaces2() { placesTries(4, .likelyStory); placesTries(4, .finch) }
 }
