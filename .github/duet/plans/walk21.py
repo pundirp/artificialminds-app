@@ -37,6 +37,30 @@ def away(k):
     for c,(act,af) in enumerate((("home",.25),("home",.4),("app",.3),("home",.6),("app",.5),("home",.3),("home",.35),("app",.4),("home",.5))): a+=[ACT(k+"-a-c%d"%c,c,act,af,shot=False),V("front","front",settle=0),S(k+"-a-c%d-back"%c,settle=.2),S(k+"-a-c%d-later"%c,settle=1),SPY(k+"-a-c%d"%c)]
     return a
 P["two"]=[{k:(turned(k)[:20] if k!="se" else turned(k))+away(k)+side(k) for k in("se","max","mini")}]
+FIRST="The first read told the footman"
+def doors(k,go="open"):   # into chapter four from Search and from Contents; to another page and back
+    a=[]
+    for r in (1,2):
+        q=k+"-s%d"%r; a+=[V(go,q,path="site-map/site-map.html#search",has="Everything on Artificial Minds",settle=2.2,shot=r==1),T(q+"-field",type="field",settle=.8),V("type",q+"-t",text=("footman","second read")[r-1],settle=1.8,shot=True,list=r==1),T(q+"-to",has=FIRST,type="link",settle=1.2,shot=True),S(q+"-in",settle=1.2),SPY(q)]+[DOWN(q+"-d%d"%i,y1=.78,y2=.3,secs=.45,hold=.12,settle=1.1,plain=False,shot=True) for i in range(5)]+[SPY(q+"-on")]
+        q=k+"-m%d"%r; a+=[V(go,q,path="site-map/site-map.html",has="Everything on Artificial Minds",settle=2),T(q+"-to",has=FIRST,type="link",settle=1.2,shot=True),S(q+"-in",settle=1.2),SPY(q)]+[DOWN(q+"-u%d"%i,y1=.3,y2=.75,secs=.45,hold=.12,settle=1.1,plain=False,shot=True) for i in range(4)]+[SPY(q+"-up")]
+    q=k+"-b"; a+=[(CO if go=="open" else LI)(q+"-o")]+[DOWN(q+"-d%d"%i,y1=.78,y2=.3,secs=.45,hold=.12,settle=1.1,plain=False,shot=False) for i in range(5)]+[PULL(q),S(q+"-before"),MENU(q+"-menu",shot=False),IN(q+"-to","Can Artificial Minds Feel",type="link",settle=2.4),SBACK(q+"-back",settle=2),SPY(q)]+[DOWN(q+"-e%d"%i,y1=.78,y2=.3,secs=.45,hold=.12,settle=1.1,plain=False,shot=i<2) for i in range(5)]+[SPY(q+"-on")]
+    return a
+ZP=[LI("z-o"),V("bar","z-menu",any=["MoreMenuButton","PageFormatMenuButton","Page Menu"],settle=1.6,shot=True),V("chrome","z-c1",settle=0),V("bar","z-zoom",any=["Page Zoom","Zoom","Text Size","TextSize"],settle=1.6,shot=True),V("chrome","z-c2",settle=0)]
+P["three"]=[{k:ZP+doors(k) for k in("se","max","duo","mini")}]
+MID=lambda n,**k: V("middle",n,**dict(dict(settle=0,shot=True),**k))
+SWIPE=lambda n: V("edge",n,settle=2.2)
+def eight(k,page,has,frac,inline=None):   # the place that was left: five times the arrow, five times the swipe, twice with Safari closed in between
+    q=k+"-8"+page; a=[V("live",q+"-o",path=AT[page][0],has=has,settle=2.5),V("goto",q+"-goto",part=frac,settle=1)]
+    for i in range(12):
+        n=q+"-%02d"%i; a+=[DOWN(n+"-on",y1=.62,y2=.45,secs=.4,hold=.15,settle=1,plain=False,shot=False)] if i and not inline else []
+        if inline: a+=[V("spot",n+"-spot",**{"as":"l","bring":True,"settle":.8,"has":inline,"type":"link"}),MID(n+"-before"),SEQ(n+"-tap",at("#l",0),apart=True,settle=2.6)]
+        else: a+=[PULL(n),MID(n+"-before"),MENU(n+"-menu",shot=False),IN(n+"-tap","Can Artificial Minds Feel",type="link",settle=2.6,shot=i==0)]
+        if i>=10: a+=[V("quit","quit",settle=1.5),V("front","front",settle=3.5),SBACK(n+"-back",settle=5,shot=False)]
+        else: a+=[SBACK(n+"-back",settle=2.2,shot=False)] if i%2==0 else [SWIPE(n+"-swipe")]
+        a+=[MID(n+"-after")]
+    return a
+AT.update({"still":("stillpoint/collection.html","")})
+P["eight"]=[{k:SKIP+eight(k,"talk","Artificial Minds, home",.84,"Folding a Protein, Folding a Shirt") for k in("se","max")},{k:eight(k,"still","Artificial Minds, home",.66) for k in("se","max")},{k:eight(k,"canon","Artificial Minds, home",.66) for k in("se","max")}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

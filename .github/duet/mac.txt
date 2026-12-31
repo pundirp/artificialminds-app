@@ -1,5 +1,4 @@
 Brief 21 in real Safari
 set: xcode-27 mac21.py pace stops back resized
-set: xcode-27 mac21.py zoomed motion pics
 set: xcode-27 mac21.py calm quietread
-try 1
+try 2

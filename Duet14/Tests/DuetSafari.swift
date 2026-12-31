@@ -447,6 +447,21 @@ final class DuetSafari: XCTestCase {
                 if let i = p.min(by: { (off($0), $0.frame.height) < (off($1), $1.frame.height) }) { words += " | \(k): '\(i.label.prefix(56))' at \(Int(i.frame.minY))" }
             }
             return "MIDDLE page top at \(Int(p.first?.frame.minY ?? 0)), its end at \(Int(p.map(\.frame.maxY).max() ?? 0))\(words)"
+        case "goto":    // by flicks to a part of the whole page, as a reader who knows where to
+            let goal = num(s, "part", 0.66), high = Double(window.height); var n = 0, each = high * 2.5
+            func stand() -> (at: Double, long: Double) {
+                let f = page().map(\.frame).filter { $0.width > 1 && $0.height > 1 }, top = Double(f.map(\.minY).min() ?? 0), end = Double(f.map(\.maxY).max() ?? 0)
+                return (at: Double(window.midY) - top, long: max(1, end - top))
+            }
+            var z = stand()
+            for _ in 0..<9 {
+                let left = goal * z.long - z.at
+                if abs(left) < high * 1.2 { break }
+                let some = max(1, min(14, Int(abs(left) / each * 0.85)))
+                for _ in 0..<some { pull(left > 0 ? -high * 0.55 : high * 0.55, secs: 0.09, hold: 0); nap(0.35); n += 1 }
+                nap(1.8); let y = stand(); each = max(150, abs(y.at - z.at) / Double(some)); z = y
+            }
+            return "at \(String(format: "%.2f", z.at / z.long)) of \(Int(z.long)) points after \(n) flicks"
         case "pull": pull(num(s, "dy", -300), secs: num(s, "secs", 0.5), hold: num(s, "hold", 0.25)); return "pulled \(Int(num(s, "dy", -300)))"
         case "park":    // card n (0 to 8) with a part of it in sight at the foot or at the top of the window; "act": brings it on quickly and does something so many seconds after the finger was sent
             let k = Int(num(s, "card", 0)), foot = (s["edge"] as? String ?? "foot") == "foot", part = num(s, "part", 0.5); var lost = 10.0
