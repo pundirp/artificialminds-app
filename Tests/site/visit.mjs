@@ -110,7 +110,8 @@ export async function cards(t, least, where, menu = false) {
   if (!t.touch) await t.p.mouse.move(3, await t.p.evaluate(() => innerHeight) - 3);
   await t.rest(); for (let last = '', same = 0, k = 0; same < 3 && k < 40; k++) { const now = await t.p.evaluate(() => [...document.querySelectorAll('a[href] img')].map((i) => { const a = i.closest('a'); return Math.round((i.getBoundingClientRect().top - a.getBoundingClientRect().top) * 10) + '.' + [...a.querySelectorAll('*')].filter((x) => x.getClientRects().length).length; }).join()); same = now === last ? same + 1 : 0; last = now; await t.pause(120); }
   const found = await t.p.evaluate(FIND, menu), names = found.map((x) => x.name); t.did('site-cards', names.length);
-  const foot = await t.p.evaluate((m) => [...document.querySelectorAll('a[href] img')].filter((i) => i.checkVisibility() && !!i.closest('#am-mini') === m && !!i.closest('ol,ul') && !i.closest('#share-panel')).length, menu); if (!names.length && foot > 3) await t.fault(`${foot} links with a picture stand in lists ${where}, and none was taken for a card`, { id: 'site-cards', key: `CARDS never ${where}` });
+  // A new essay is in no list here, and has its cards under Continue reading like the others.
+  if (!menu && !names.length && await t.p.evaluate(() => [...document.querySelectorAll('h2,h3')].some((h) => h.checkVisibility() && /^\s*continue reading\s*$/i.test(h.textContent)))) await t.fault('the page has the heading Continue reading, and no card was found there', { id: 'site-cards', key: 'CARDS never' });
   if (process.env.SITE_SHOW) console.log(`${names.length} cards ${where}: ${t.page} ${t.engine} ${t.width}`);
   await t.expect(names.length >= least, `${names.length} cards with a picture stand ${where}, and ${least} are meant`, { id: 'site-cards', key: `FEW ${where}` });
   if (t.width < 1000 || !names.length) return;
