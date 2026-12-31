@@ -1,5 +1,6 @@
 // One visit of one page at one width: what holds for every page, whatever it is about.
 import { code } from './lib/reader.mjs';
+import { THREE } from './crawl/pages.mjs';
 import { FIXED } from './files-more.mjs';
 import { ADDRESS, inside } from './lib/site.mjs';
 import { COMPUTER, PHONE, test } from './lib/tests.mjs';
@@ -89,6 +90,68 @@ export async function hiddenText(t, id = 'site-hidden-text') {
   for (const x of r.lost.filter((y) => y.letters >= 12).slice(0, 8)) await t.fault(x.letters === 9999 ? `something over the page ${x.why} [${x.where} "${x.words}"]` : `${x.letters} of the page's ${r.letters} letters cannot be seen: this part ${x.why} [${x.where} "${x.words}"]`, { id, key: `UNSEEN ${x.why.replace(/\d+ percent/, '')} ${x.where} "${x.words.slice(0, 40)}"`, by: x.letters === 9999 ? undefined : x.letters, box: x.box });
 }
 
+// The open menu, on every page: each word stays in its card, no card lies on another or runs out of the panel, each picture is there, and the end
+// can be reached. A line that folds, as Experiments, opens what it holds and closes it again.
+const FULL = async () => {
+  const m = document.getElementById('am-mini'), box = (e) => e.getBoundingClientRect(), name = (e) => e.textContent.replace(/\s+/g, ' ').trim().slice(0, 40), bad = new Set(), range = document.createRange(), p = box(m);
+  const items = [...m.querySelectorAll('li > *, button')].filter((e) => e.checkVisibility()), cards = items.filter((e) => e.localName !== 'button'); if (!cards.length) return ['it is empty'];
+  if (m.scrollWidth > m.clientWidth + 1) bad.add('it slides sideways');
+  for (const e of items) {
+    const r = box(e), walk = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); if (r.left < p.left - 1 || r.right > p.right + 1) bad.add(`"${name(e)}" runs out of it`);
+    for (let n; (n = walk.nextNode());) { if (!n.data.trim() || !n.parentElement.checkVisibility() || box(n.parentElement).width < 2) continue; range.selectNodeContents(n); for (const q of range.getClientRects()) if (q.width > 1 && (q.left < r.left - 1 || q.right > r.right + 1 || q.bottom > r.bottom + 4)) bad.add(`a word runs out of its card "${name(e)}"`); }
+  }
+  cards.forEach((e, i) => { const a = box(e); for (const f of cards.slice(i + 1)) { const b = box(f); if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2) bad.add(`"${name(e)}" and "${name(f)}" lie on each other`); } });
+  const go = (y) => { m.scrollTo({ top: y, behavior: 'instant' }); return new Promise((f) => requestAnimationFrame(() => requestAnimationFrame(f))); }, at = m.scrollTop;
+  await go(1e6); const low = items.reduce((a, b) => (box(b).bottom > box(a).bottom ? b : a)); if (box(low).bottom > Math.min(p.bottom, innerHeight) + 1) bad.add(`its end, "${name(low)}", cannot be reached`);
+  for (const i of [...m.querySelectorAll('img')].filter((x) => x.checkVisibility())) { i.scrollIntoView({ block: 'nearest', behavior: 'instant' }); for (let k = 0; k < 60 && !(i.complete && i.naturalWidth); k++) await new Promise((f) => setTimeout(f, 100)); if (!i.naturalWidth) bad.add(`the picture ${(i.currentSrc || i.src).split('/').pop()} does not come`); }
+  await go(at); return [...bad];
+};
+// The articles in the menu of a window of any width. Three stand in the row on a tablet and four on a small computer. From 1200 on nobody counts them:
+// the row holds as many as fit, and no card is wider than LARGEST, the width that it has in the menu of an article in a wide window (228.9 points, the
+// owner's word of 30 December 2026). Nor are there more cards than that takes. Load more is there as long as an article is out of sight, and brings
+// all of them. The cards of the experiments are the smaller ones.
+const LARGEST = 230;
+const ROW = () => {
+  const m = document.getElementById('am-mini'), box = (e) => e.getBoundingClientRect(), panel = m.querySelector('.am-mini-in'), list = m.querySelector('.amv-list'), all = [...list.children], gap = parseFloat(getComputedStyle(list).columnGap) || 0, r = all.filter((e) => e.getClientRects().length).map((e) => box(e.firstElementChild)), five = [...m.querySelectorAll('.five li > *')].filter((e) => e.checkVisibility()).map((e) => box(e).width);
+  return { all: all.length, on: r.length, rows: new Set(r.map((x) => Math.round(x.top))).size, card: Math.max(...r.map((x) => x.width)), least: Math.min(...r.map((x) => x.width)), room: box(panel).right - parseFloat(getComputedStyle(panel).paddingRight) - Math.max(...r.map((x) => x.right)) - gap, gap, more: m.querySelector('.am-more')?.checkVisibility() || false, five: Math.max(0, ...five) };
+};
+// The windows, and how many articles stand there where that is fixed. The widest is for the front page alone: all articles fit there.
+const WIDE = [[768, 1024, 3], [1024, 768, 4], [1512, 900], [1920, 1080], [2560, 1300]], WIDEST = [3440, 1440], ANY = [THREE[0], THREE[1], THREE[2], 'stillpoint/collection.html', 'site-map/site-map.html'];
+async function wideMenu(t) {
+  const back = t.p.viewportSize();
+  for (const [width, height, many] of t.page === THREE[0] ? [...WIDE, WIDEST] : WIDE) {
+    await t.p.setViewportSize({ width, height }); await t.band(); await t.press('.am-burger'); await t.rest(); await t.pause(300);
+    const w = await t.p.evaluate(ROW), tell = (ok, says, key) => t.expect(ok, `in a window ${width} wide the menu ${says}`, { id: 'site-layout', key: `WIDE ${width} ${key}` });
+    await tell(w.rows === 1, `has its articles in ${w.rows} rows before anybody presses Load more`, 'rows');
+    if (many) await tell(w.on === many, `shows ${w.on} articles in its row, and ${many} are meant`, 'many');
+    await tell(w.on === w.all || w.room < w.least, `has room for one more article beside the ${w.on} that it shows`, 'room');
+    await tell(w.more === w.on < w.all, w.more ? 'shows all articles, and Load more as well' : `shows ${w.on} of ${w.all} articles, and no Load more`, 'more');
+    if (w.five && width > 900) await tell(w.five <= .8 * w.card, `has cards of experiments ${Math.round(w.five)} points wide beside articles of ${Math.round(w.card)}`, 'five');
+    if (width >= 1200) await tell(w.card <= LARGEST, `has cards ${Math.round(w.card)} points wide, and ${LARGEST} is the largest`, 'card');
+    if (width >= 1200 && w.on > 6 && w.on < w.all) await tell((w.on * w.card + w.gap) / (w.on - 1) > LARGEST - 2, `has ${w.on} cards of ${Math.round(w.card)} points, and one fewer would do`, 'small');
+    if (w.more) { await t.press('#am-mini .am-more'); await t.rest(); const m = await t.p.evaluate(ROW); await tell(m.on === m.all && !m.more && Math.abs(m.card - w.card) < 1.5, `does not show all ${m.all} articles in the same size after Load more`, 'all'); }
+    for (const x of (await t.p.evaluate(FULL)).slice(0, 4)) await tell(false, `is open: ${x}`, x);
+    t.did('site-layout'); await t.key('Escape', 400);
+    if (process.env.SITE_SHOW) console.log(`the menu of ${t.page} at ${width}: ${JSON.stringify(w)}`);
+  }
+  await t.p.setViewportSize(back); await t.band();
+}
+async function menu(t) {
+  const look = async (when) => { await t.rest(); const bad = await t.p.evaluate(FULL); t.did('site-layout'); for (const x of bad.slice(0, 6)) await t.fault(`the menu is open${when}: ${x}`, { id: 'site-layout', key: `MENU ${x}` }); };
+  await look('');
+  if (t.phone) { const w = await t.p.evaluate(ROW); await t.expect(w.on === 4 && w.rows === 2, `the menu on a phone shows ${w.on} articles in ${w.rows} rows, and two rows of two are meant`, { id: 'site-layout', key: 'PHONE rows' }); }
+  // Every button but Load more is a line that folds. It says what it holds, or nobody could tell whether it does its work.
+  const lines = await t.p.evaluate(() => { const m = document.getElementById('am-mini'), all = [...m.querySelectorAll('button:not(.am-more)')], held = (b) => b.hasAttribute('aria-expanded') && b.getAttribute('aria-controls') || ''; return { ids: all.map(held).filter((i) => i && document.getElementById(i)), lost: all.filter((b) => !document.getElementById(held(b))).map((b) => b.textContent.trim().slice(0, 40)), shut: [...m.querySelectorAll('section')].filter((s) => ![...s.querySelectorAll('a')].some((a) => a.checkVisibility()) && !all.some((b) => s.contains(document.getElementById(held(b))))).map((s) => s.textContent.replace(/\s+/g, ' ').trim().slice(0, 40)) }; });
+  for (const x of lines.lost) await t.fault(`the button "${x}" in the menu does not say what it opens, or that is not there`, { id: 'site-layout', key: `LINE ${x} lost` });
+  for (const x of lines.shut) await t.fault(`a part of the menu shows none of its links, and no line opens it: "${x}"`, { id: 'site-layout', key: `PART ${x}` });
+  for (const id of lines.ids) {
+    const line = `#am-mini button[aria-controls="${id}"]`, is = (on) => t.until(([q, id, on]) => document.querySelector(q).getAttribute('aria-expanded') === String(on) && document.getElementById(id).checkVisibility() === on, [line, id, on], 3000), name = await t.words(line);
+    await t.expect(await is(false), `the line ${name} in the menu is open before anybody presses it`, { id: 'site-layout', key: `LINE ${name} first` });
+    await t.press(line); if (!await t.expect(await is(true), `the line ${name} in the menu was pressed, and what it holds does not show`, { id: 'site-layout', key: `LINE ${name} opens` })) continue;
+    await look(` with ${name}`); await t.pause(300); await t.press(line); await t.expect(await is(false), `the line ${name} in the menu does not close again`, { id: 'site-layout', key: `LINE ${name} closes` });
+  }
+}
+
 // The buttons of the bar answer at once, on every page, and Copy link copies the address of this page.
 async function hands(t) {
   const has = await t.p.evaluate(() => {
@@ -101,7 +164,9 @@ async function hands(t) {
     const ms = await t.until((i) => window.siteTestBar[i] !== undefined, id, 1500) ? await t.p.evaluate((i) => window.siteTestBar[i], id) : Infinity;
     if (!await t.expect(ms < 1000, `${name} was pressed and ${ms === Infinity ? 'nothing opens' : `it opens only after ${Math.round(ms / 100) / 10} seconds`}`, { key: `SLOW ${name}` })) return;
     if (id === 'share-panel') { await t.press('#share-panel .sp-copy'); const own = ADDRESS + (t.page === 'index.html' ? '' : t.page), is = await t.p.evaluate(() => window.siteTestBar.copied); await t.expect(is === own, `Copy link copies ${is ? is.slice(0, 120) : 'nothing'}, and the page is ${own}`, { key: 'COPY' }); }
+    if (id === 'am-mini' && [PHONE, COMPUTER].includes(`${t.engine} ${t.width}`)) await menu(t);
     await t.key('Escape', 400);
+    if (id === 'am-mini' && `${t.engine} ${t.width}` === COMPUTER && ANY.includes(t.page)) await wideMenu(t);
   }
 }
 

@@ -8,6 +8,7 @@ test of Tests/tree/site/ has one at least. Those with a letter and a number bega
 FAIL is a broken rule, READ a line that a person must read, MISSED nothing. Exit status 0: every plant was seen.
 """
 import argparse
+import glob
 import json
 import os
 import re
@@ -125,7 +126,7 @@ def _(s): s.swap(STORY,'<a href="#watermark">Watermarks','<a href="#record">Edit
 @p('L2: Contents of the toddler essay: chapter 3 opens chapter 4','site-outcomes',TOD)
 def _(s): s.sub(TOD,'<a href="#ch3">Four Harry Potter books','<a href="#ch4">Four Harry Potter books')
 @p('M1: The five experiments: The Grammar Trap opens The Stitched Movie','site-link-words',C01)
-def _(s): s.sub(C01,'c05-grammar-trap.html"><span class="art">','c09-stitched-movie.html"><span class="art">')
+def _(s): s.sub(C01,'c05-grammar-trap.html"><span class="art">','c09-stitched-movie.html"><span class="art">',all=True)          # in the menu and at the end
 @p('M2: Mirror Search: the last screen shows an empty line for the one that was written','site-experiments',C01)
 def _(s): s.sub(C01,"mine=draft=v;ans[6]='line'","mine='';draft=v;ans[6]='line'")
 @p('M3: Mirror Search: step 4 is told what belongs to step 3','site-cross',C01)
@@ -141,6 +142,8 @@ def _(s): s.sub(C03,"'You got '+right()+' of '","'You got '+(set.length-right()+
 def _(s): s.sub(C03,"make('div','ink'),who(s,i))","make('div','ink'),who(i==null?s:set[(i+1)%8],i))")
 @p('V21: Stitched Movie: the second of two quick taps reaches Safari','site-experiments',C09,'webkit')
 def _(s): s.sub(C09,'if(o&&a.t-o.t<400','if(o&&a.t-o.t<0')
+@p('V23: Stitched Movie: the page takes the second of two quick taps away for a twentieth of a second alone','site-experiments',C09,'webkit')
+def _(s): s.sub(C09,'if(o&&a.t-o.t<400','if(o&&a.t-o.t<50')
 @p('V22: Human or Machine: on an iPhone SE the row of numbers stands above the window','site-experiments',C03,'webkit')
 def _(s): css(s,C03,'@media (max-width:480px){.side .row{min-height:4.4rem!important}}')
 @p('O1: Grammar Trap: a sentence without its word keeps the ending it had','site-cross',C05)
@@ -190,6 +193,38 @@ def _(s): s.sub(C01,'scraps.push(()=>{fly.remove();','scraps.push(()=>{')
 def _(s): s.sub(C01,'<span class="vh">Not done yet</span>',"'+name+'")
 @p('V19: Human or Machine: a tap on the card does not take the author away','site-experiments',C03)
 def _(s): s.sub(C03,"&&stage.classList.contains('turnable')","&&stage.classList.contains('turned')")
+@p('W1: Menu: the line Experiments does not open','site-outcomes',LORA)
+def _(s): s.sub(LORA,"    experiments(on);\n","    experiments(false);\n")
+@p('W4: Menu: the line Experiments does not say what it opens','site-layout',LORA)
+def _(s): s.sub(LORA,' aria-controls="am-exp"','')
+@p('W5: The menu is other on every page, and on one a script in it stops every key','site-outcomes',APP)
+def _(s):
+    for f in glob.glob(s.d+'/**/*.html',recursive=True):
+        f=os.path.relpath(f,s.d); t=s.read(f); a='<nav id="am-mini" class="am-mini"'
+        if a in t: s.write(f,t.replace(a,('<script>addEventListener("keydown",function(e){e.stopImmediatePropagation();e.preventDefault()},true)</script>' if f==APP else '')+a+' data-other="yes"'))
+SIX='@media (min-width:1200px){#am-mini .am-mini-sec{--c:6!important;--cw:calc((100% - 5*var(--cg))/6)!important}.am-js #am-mini:not(.am-all) .amv-list li:nth-child(n+7){display:none!important}.am-js #am-mini:not(.am-all) .am-more{display:flex!important}/*more*/}'
+@p('W6: Menu: six giant cards on the front page of a wide window','site-layout',HOME)
+def _(s): css(s,HOME,SIX)
+@p('W7: Menu: the cards grow with the window in an article too','site-layout',LORA)
+def _(s): css(s,LORA,SIX.replace('/*more*/','.am-mini-in{max-width:none!important}'))
+@p('W8: Menu: the row stops at six with half the panel empty','site-layout',HOME)
+def _(s): css(s,HOME,SIX.replace('/*more*/','#am-mini .amv-list{max-width:1440px}'))
+@p('W12: Menu: twelve small cards on the front page where eight would do','site-layout',HOME)
+def _(s): css(s,HOME,'@media (min-width:1800px){#am-mini .am-mini-sec{--c:12!important}.am-js #am-mini:not(.am-all) .amv-list li:nth-child(-n+11){display:flex!important}.am-js #am-mini:not(.am-all) .am-more{display:flex!important}}')
+@p('W9: Menu: a second row of articles before Load more','site-layout',LORA)
+def _(s): css(s,LORA,'@media (min-width:1200px){#am-mini .amv-list li:nth-child(7){display:flex!important}}')
+@p('W10: Menu: articles are out of sight and Load more is gone','site-layout',HOME)
+def _(s): css(s,HOME,'@media (min-width:1500px){#am-mini .am-more{display:none!important}}')
+@p('W11: Menu: the experiments are as wide as the articles','site-layout',HOME)
+def _(s): css(s,HOME,'@media (min-width:901px){#am-mini .five ol{grid-template-columns:repeat(auto-fill,var(--cw))!important}}')
+@p('W2: The menu is other on every page, and on one a word outside of it as well','site-outcomes',APP)
+def _(s):
+    for f in glob.glob(s.d+'/**/*.html',recursive=True):
+        f=os.path.relpath(f,s.d); t=s.read(f)
+        if '<nav id="am-mini" class="am-mini"' in t: s.write(f,t.replace('<nav id="am-mini" class="am-mini"','<nav id="am-mini" class="am-mini" data-other="yes"'))
+    s.para(APP,0,'data-second="yes"'); t=s.read(APP); i=t.index('data-second="yes"'); i=t.index('>',i)+1; s.write(APP,t[:i]+'Moreover, '+t[i:])
+@p('W3: Menu: a name runs out of its card','site-layout',PRIV)
+def _(s): css(s,PRIV,'#am-mini .amv-t{white-space:nowrap!important}')
 @p('Q1: Truck: the box opens with one model marked and the numbers of another','site-outcomes',TRUCK)
 def _(s): s.sub(TRUCK,"    render(d.start);\n    /* round 22","    render((d.start + 1) % d.models.length);\n    /* round 22")
 @p('Q2: Truck: the source beside each model is the source of another model','site-outcomes',TRUCK)
