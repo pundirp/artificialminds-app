@@ -9,9 +9,13 @@
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SettingsTests/testTheFourSizesAtEverySystemText", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "settings-back-to-its-row",
-      "says": "Back from a page opened in Settings returns to Settings at its row, over the tabs and over a search result.",
+      "says": "Back from a page opened in Settings returns to Settings at its row, at the largest text too and by way of an experiment, and a new visit starts at the top.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SettingsTests/testBackFromAPageReturnsToItsRow", "places": ["iPhone SE", "iPad Pro 13-inch"], "pictures": false} ] },
+    { "id": "settings-back-over-the-tabs",
+      "says": "Back from a page leads to Settings at its row also when Settings stood over another tab or a search result, and Close leads to what stood under it.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SettingsTests/testBackLeadsToSettingsOverATabAndAResult", "places": ["iPhone SE", "iPad Pro 13-inch"], "pictures": false} ] },
     { "id": "settings-back-over-a-page",
       "says": "Back from About or the privacy policy leads to Settings also when Settings stood over an essay or over About itself, one step at a time, and Close leads to that page.",
       "tests": [
