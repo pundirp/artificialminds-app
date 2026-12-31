@@ -23,8 +23,10 @@ final class ExperimentsTests: FingerCase {
         let over = window.divided(atDistance: foot, from: .minYEdge).remainder.divided(atDistance: max(4, keys.frame.minY - foot), from: .minYEdge).slice
         XCTAssertLessThan(share(of: over) { abs($0 - 252) < 3 && abs($1 - 238) < 3 && abs($2 - 235) < 3 }, 0.01, "no pink of a pulled page stands over the keyboard")
         // On its side a phone has hardly any room over the keyboard. Back upright all of it is in sight again, with no new letter.
-        turn(.landscapeLeft)
-        turn(.portrait)
+        for side in [UIDeviceOrientation.landscapeLeft, .portrait] {
+            turn(side)
+            usleep(2_000_000)                // WebKit moves the page once more when the turn seems over
+        }
         until("the box and both buttons stand above the keyboard after a turn there and back", within: 6) { parts.allSatisfy { stands($0.0.frame) } }
         press(part: "on")
         goes(keys, "the keyboard, on the last screen")
