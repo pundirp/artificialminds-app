@@ -387,7 +387,7 @@ def other():
             for how in("click","double"):
                 c0=js("return [document.querySelectorAll('main li,.cr li,#readon li').length,[].filter.call(document.querySelectorAll('.cr-card,.cr li,li'),__b.vis).length,!!document.querySelector('#share-panel:popover-open')]"); p=press2(w,how)
                 if not p: continue
-                r=after(w,p,None,1.4); c1=js("return [document.querySelectorAll('main li,.cr li,#readon li').length,[].filter.call(document.querySelectorAll('.cr-card,.cr li,li'),__b.vis).length,!!document.querySelector('#share-panel:popover-open'),location.pathname.split('/').pop()]"); cl=len([e for e in (r or [[],[]])[1] if e[1]=="click"]); say(f"    {w} {how}: clicks {cl}, before {c0}, after {c1}"); snap(f"{k}-{w[:5]}-{how}")
+                r=after(w,p,None,1.4); c1=js("return [document.querySelectorAll('main li,.cr li,#readon li').length,[].filter.call(document.querySelectorAll('.cr-card,.cr li,li'),__b.vis).length,!!document.querySelector('#share-panel:popover-open'),location.pathname.split('/').pop()]"); cl=len([e for e in (r or [[],[]])[1] if e[1]=="click"]); say(f"    {w} {how}: clicks {cl}, before {c0}, after {c1}"); None
                 H("key 53"); time.sleep(.6)
                 if not js("return location.pathname").endswith(path.split("/")[-1]): say("      LEFT THE PAGE"); visit(path,2.5); js(BREC)
 JOBS=dict(probe=probe,small=small,full=full,wide=wide,ground=ground,broken=broken,arrows=arrows,beside=beside,film=film,live=live,black=black,quickly=quickly,twice=twice,bykeys=bykeys,filmb=filmb,calm=lambda: say('  reduce motion',js("return matchMedia('(prefers-reduced-motion:reduce)').matches")),other=other)
