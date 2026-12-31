@@ -578,7 +578,7 @@ final class ReadingTests: FingerCase {
         openEssay(.finch)
         bringToTheMiddle(card(Self.ellen), "Ellen's card")
         quitAndComeBack(environment: ["AM_PROBE": Self.pinScript(0.03)])
-        pageShown(.finch)
+        pageShown(.finch, within: 30)
         for k in 0..<5 { shot("6-moves-\(k)") }
         let other = XCUIApplication(bundleIdentifier: "com.apple.Preferences"); other.launch(); sleep(4); app.activate(); sleep(1)
         for k in 0..<8 { shot("6-back-\(k)"); sleep(1) }
@@ -587,6 +587,8 @@ final class ReadingTests: FingerCase {
     func testPins4ProcessEnds() {
         launch(.fresh, ["-uiTestingKillWebOnce", "-uiTestingForce", "KILLFARDOWN"], environment: ["AM_PROBE": Self.pinScript(0.06)])
         openEssay(.finch)
+        for _ in 0..<4 { drag(-0.7 * readable.height) }
+        sleep(6)
         bringToTheMiddle(card(Self.ellen), "Ellen's card")
         for k in 0..<10 { shot("7-\(k)"); usleep(400_000) }
         sleep(15); shot("7-end"); full("7-trace")
