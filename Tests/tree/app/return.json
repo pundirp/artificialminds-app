@@ -4,6 +4,11 @@
       "says": "Home offers the essay last read, and a tap opens it where it was left, also inside a picture.",
       "tests": [
         {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ContinueReadingTests/testHomeOffersTheEssayLastReadWhereItWasLeft", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "book-2", "says": "Scratch 2.", "tests": [ {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testBook2", "places": ["iPhone SE"]} ] },
+    { "id": "book-3", "says": "Scratch 3.", "tests": [ {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testBook3", "places": ["iPhone SE"]} ] },
+    { "id": "book-4", "says": "Scratch 4.", "tests": [ {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testBook4", "places": ["iPhone SE"]} ] },
+    { "id": "book-5", "says": "Scratch 5.", "tests": [ {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testBook5", "places": ["iPhone SE"]} ] },
+    { "id": "book-6", "says": "Scratch 6.", "tests": [ {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testBook6", "places": ["iPhone SE"]} ] },
     { "id": "changed-page-keeps-place",
       "says": "After an update that changed an article the reader is still at the same heading in it.",
       "tests": [
