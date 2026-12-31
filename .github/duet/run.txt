@@ -1,8 +1,9 @@
-Brief 22, job 4: corrected sentences, the mends, the turned phone
+Brief 22, job 4: a tap while the page still glides, on the site and on a plain page
 app: artificial-minds.org, live
-devices: se duo mini
+devices: se max
 site: 5be1b1f48f1dbfb01d1e34dbb88e3b4a39bc69ff
 old: 6239efff2ba05d7d1c8c45ef1b21ae3c1c6dcacf
 wait: 900
+where: hosted
 also-publish: 
-try: 233323
+try: 235200

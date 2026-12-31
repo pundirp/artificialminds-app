@@ -28,7 +28,8 @@ jobs:
       - id: p
         run: |
           git init -q src && cd src && git fetch -q --depth 1 "https://github.com/${{ github.repository }}.git" "$GITHUB_SHA" && git checkout -q FETCH_HEAD -- .github/duet
-          { echo "where=hosted22-$GITHUB_RUN_ID"; echo 'on="xcode-27"'; echo 'minutes=95'; echo "keys=$(python3 -c 'import json; l=[x for x in open(".github/duet/run.txt") if x.startswith("devices:")][0].split()[1:]; print(json.dumps([{"k":k,"i":i} for i,k in enumerate(l,1)]))')"; } | tee -a "$GITHUB_OUTPUT"
+          if grep -q '^where: mac' .github/duet/run.txt; then W=mac; ON='["self-hosted","pundir-mac"]'; M=30; else W="hosted22-$GITHUB_RUN_ID"; ON='"xcode-27"'; M=95; fi
+          { echo "where=$W"; echo "on=$ON"; echo "minutes=$M"; echo "keys=$(python3 -c 'import json; l=[x for x in open(".github/duet/run.txt") if x.startswith("devices:")][0].split()[1:]; print(json.dumps([{"k":k,"i":i} for i,k in enumerate(l,1)]))')"; } | tee -a "$GITHUB_OUTPUT"
 
   walk:
     name: Walk
@@ -37,7 +38,7 @@ jobs:
     runs-on: ${{ fromJSON(needs.plan.outputs.on) }}
     timeout-minutes: ${{ fromJSON(needs.plan.outputs.minutes) }}
     concurrency:
-      group: duet-web-${{ needs.plan.outputs.where }}-${{ matrix.d.k }}
+      group: duet-web22-${{ needs.plan.outputs.where }}-${{ matrix.d.k }}
       cancel-in-progress: false
     env:
       WHERE: ${{ needs.plan.outputs.where }}
@@ -73,7 +74,7 @@ jobs:
           ( git init -q .duet/site2 && cd .duet/site2 && git fetch -q --depth 1 https://github.com/pundirp/artificialminds.git "$OLD" && git checkout -q FETCH_HEAD && rm -rf .git ) > /dev/null 2>&1 || { echo "DUET no copy of the old site"; exit 1; }
           for f in index.html site-map/site-map.html stillpoint/collection.html did-ai-write-this/a-likely-story.html AI-future-canon/ai-future-canon.html A-Salon-of-Witnesses/who-killed-aldous-finch.html artificial-mind-of-your-own/a-talking-machine-of-your-own.html about/about.html can-artificial-minds-feel/can-artificial-minds-feel.html can-artificial-minds-feel/c0{1-mirror-search,3-two-reports,5-grammar-trap,9-stitched-movie,8-where-light-begins}.html artificial-minds-and-the-law/artificial-minds-and-the-law.html A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html lora-fine-tuning/same-camera-new-lens.html privacy/privacy.html stillpoint/stillpoint.html why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html; do
             curl -sL --max-time 20 "https://artificial-minds.org/$f" | cmp -s - ".duet/site/$f" && echo "DUET live = $SITE: $f" || echo "DUET LIVE DIFFERS: $f"; done
-          cp .github/duet/finds.json .duet/site/finds.json; for s in site site2; do cp .github/duet/menuspy.js .duet/$s/menuspy.js; for f in $(cd .duet/$s && ls */*.html index.html); do perl -0pi -e 's#(<head[^>]*>)#$1<script src="/menuspy.js"></script>#' ".duet/$s/$f"; done; done   # after the comparison, in the copies alone
+          cp .github/duet/finds.json .duet/site/finds.json; mkdir -p .duet/site/duet .duet/site2/duet; cp .github/duet/plain.html .duet/site/duet/; cp .github/duet/plain.html .duet/site2/duet/; for s in site site2; do cp .github/duet/menuspy.js .duet/$s/menuspy.js; for f in $(cd .duet/$s && ls */*.html index.html); do perl -0pi -e 's#(<head[^>]*>)#$1<script src="/menuspy.js"></script>#' ".duet/$s/$f"; done; done   # after the comparison, in the copies alone
           if [[ "$WHERE" == hosted* ]]; then swiftc -swift-version 5 -O .github/duet/simhand.swift -o .duet/simhand > .duet/simhand.log 2>&1 && echo "DUET hand built" || { echo "DUET no hand"; grep error: .duet/simhand.log | cut -c1-200; }; fi
           cp Duet14/diag.html .duet/site/duet-diag.html; cp Duet14/long.html .duet/site/duet-long.html
           echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"

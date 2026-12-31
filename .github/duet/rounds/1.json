@@ -1,1934 +1,290 @@
 {
 "se": [
 {
-"do": "open",
-"name": "w01",
-"path": "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#find-1",
-"settle": 3,
-"shot": true
+"do": "live",
+"name": "first",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 2
+},
+{
+"do": "live",
+"name": "canon-o",
+"path": "AI-future-canon/ai-future-canon.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "wait",
+"name": "w",
+"seconds": 2
+},
+{
+"do": "goto",
+"name": "canon-goto",
+"part": 0.6,
+"settle": 1.5
+},
+{
+"do": "tries",
+"name": "canon-soon",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"rest": 0.15
+},
+{
+"do": "tries",
+"name": "canon-mid",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"rest": 0.9
+},
+{
+"do": "tries",
+"name": "canon-late",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"rest": 3
 },
 {
 "do": "open",
-"name": "w02",
-"path": "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#find-2",
-"settle": 3,
-"shot": true
+"name": "plain-o",
+"path": "duet/plain.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
 },
 {
-"do": "open",
-"name": "w03",
-"path": "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#find-3",
-"settle": 3,
-"shot": true
+"do": "wait",
+"name": "w",
+"seconds": 2
 },
 {
-"do": "open",
-"name": "w04",
-"path": "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#find-4",
-"settle": 3,
-"shot": true
+"do": "goto",
+"name": "plain-goto",
+"part": 0.6,
+"settle": 1.5
 },
 {
-"do": "open",
-"name": "w05",
-"path": "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#find-5",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w06",
-"path": "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#find-6",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w07",
-"path": "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#find-7",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-how-attentio",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w08",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#find-8",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w09",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#find-9",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w10",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#find-10",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-who-killed-a",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w11",
-"path": "AI-future-canon/ai-future-canon.html#find-11",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w12",
-"path": "AI-future-canon/ai-future-canon.html#find-12",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w13",
-"path": "AI-future-canon/ai-future-canon.html#find-13",
-"settle": 3,
-"shot": true
+"do": "tries",
+"name": "plain-soon",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"rest": 0.15
 },
 {
 "do": "spy",
-"name": "w-ai-future-ca",
+"name": "plain-soon",
 "settle": 0
 },
 {
-"do": "open",
-"name": "w14",
-"path": "artificial-mind-of-your-own/a-talking-machine-of-your-own.html#find-14",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w15",
-"path": "artificial-mind-of-your-own/a-talking-machine-of-your-own.html#find-15",
-"settle": 3,
-"shot": true
+"do": "tries",
+"name": "plain-mid",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"rest": 0.9
 },
 {
 "do": "spy",
-"name": "w-a-talking-ma",
+"name": "plain-mid",
 "settle": 0
 },
 {
-"do": "open",
-"name": "w16",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#find-16",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w17",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#find-17",
-"settle": 3,
-"shot": true
+"do": "tries",
+"name": "plain-late",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"rest": 3
 },
 {
 "do": "spy",
-"name": "w-artificial-m",
+"name": "plain-late",
 "settle": 0
 },
 {
-"do": "open",
-"name": "w18",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#find-18",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w19",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#find-19",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w20",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#find-20",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w21",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#find-21",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w22",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#find-22",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w23",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#find-23",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w24",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#find-24",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w25",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#find-25",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-can-artifici",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w26",
-"path": "did-ai-write-this/a-likely-story.html#find-26",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w27",
-"path": "did-ai-write-this/a-likely-story.html#find-27",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w28",
-"path": "did-ai-write-this/a-likely-story.html#find-28",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w29",
-"path": "did-ai-write-this/a-likely-story.html#find-29",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w30",
-"path": "did-ai-write-this/a-likely-story.html#find-30",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w31",
-"path": "did-ai-write-this/a-likely-story.html#find-31",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w32",
-"path": "did-ai-write-this/a-likely-story.html#find-32",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w33",
-"path": "did-ai-write-this/a-likely-story.html#find-33",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w34",
-"path": "did-ai-write-this/a-likely-story.html#find-34",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w35",
-"path": "did-ai-write-this/a-likely-story.html#find-35",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w36",
-"path": "did-ai-write-this/a-likely-story.html#find-36",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w37",
-"path": "did-ai-write-this/a-likely-story.html#find-37",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w38",
-"path": "did-ai-write-this/a-likely-story.html#find-38",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w39",
-"path": "did-ai-write-this/a-likely-story.html#find-39",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w40",
-"path": "did-ai-write-this/a-likely-story.html#find-40",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-a-likely-sto",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w41",
-"path": "feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#find-41",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-your-order-i",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w42",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-42",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w43",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-43",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w44",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-44",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w45",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-45",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w46",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-46",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w47",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-47",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w48",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-48",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w49",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-49",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w50",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-50",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w51",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-51",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w52",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-52",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w53",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-53",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w54",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-54",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w55",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-55",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w56",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-56",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w57",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-57",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w58",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-58",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-folding-a-pr",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w59",
-"path": "lora-fine-tuning/same-camera-new-lens.html#find-59",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w60",
-"path": "lora-fine-tuning/same-camera-new-lens.html#find-60",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w61",
-"path": "lora-fine-tuning/same-camera-new-lens.html#find-61",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w62",
-"path": "lora-fine-tuning/same-camera-new-lens.html#find-62",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w63",
-"path": "lora-fine-tuning/same-camera-new-lens.html#find-63",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w64",
-"path": "lora-fine-tuning/same-camera-new-lens.html#find-64",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w65",
-"path": "lora-fine-tuning/same-camera-new-lens.html#find-65",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w66",
-"path": "lora-fine-tuning/same-camera-new-lens.html#find-66",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-same-camera-",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w67",
-"path": "privacy/privacy.html#find-67",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w68",
-"path": "privacy/privacy.html#find-68",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w69",
-"path": "privacy/privacy.html#find-69",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w70",
-"path": "privacy/privacy.html#find-70",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w71",
-"path": "privacy/privacy.html#find-71",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-privacy-html",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w72",
-"path": "site-map/site-map.html#find-72",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-site-map-htm",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w73",
-"path": "stillpoint/collection.html#find-73",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-collection-h",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w74",
-"path": "stillpoint/stillpoint.html#find-74",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-stillpoint-h",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w75",
-"path": "why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#find-75",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w76",
-"path": "why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#find-76",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w77",
-"path": "why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#find-77",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-who-learns-f",
-"settle": 0
-},
-{
-"do": "open",
-"name": "fig9",
-"path": "why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#find-77",
-"settle": 3,
-"shot": true
-},
-{
-"do": "drag",
-"name": "fig9-up",
-"x1": 0.5,
-"y1": 0.35,
-"x2": 0.5,
-"y2": 0.68,
-"plain": true,
-"speed": 700,
-"shot": true,
-"settle": 0.9,
-"hold": 0.3
-},
-{
-"do": "tapxy",
-"name": "fig9-tap",
-"x": 0.5,
-"y": 0.45,
-"settle": 1.6,
-"shot": true
+"do": "live",
+"name": "talk-o",
+"path": "artificial-mind-of-your-own/a-talking-machine-of-your-own.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "wait",
+"name": "w",
+"seconds": 1
+},
+{
+"do": "tries",
+"name": "talk-soon",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"rest": 0.15
+},
+{
+"do": "tries",
+"name": "talk-late",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"rest": 3
 }
 ],
-"duo": [
+"max": [
 {
-"do": "open",
-"name": "w01",
-"path": "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#find-1",
-"settle": 3,
-"shot": true
+"do": "live",
+"name": "first",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 2
+},
+{
+"do": "live",
+"name": "canon-o",
+"path": "AI-future-canon/ai-future-canon.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "wait",
+"name": "w",
+"seconds": 2
+},
+{
+"do": "goto",
+"name": "canon-goto",
+"part": 0.6,
+"settle": 1.5
+},
+{
+"do": "tries",
+"name": "canon-soon",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"rest": 0.15,
+"x": 404.8,
+"y": 84.7
+},
+{
+"do": "tries",
+"name": "canon-mid",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"rest": 0.9,
+"x": 404.8,
+"y": 84.7
+},
+{
+"do": "tries",
+"name": "canon-late",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"rest": 3,
+"x": 404.8,
+"y": 84.7
 },
 {
 "do": "open",
-"name": "w02",
-"path": "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#find-2",
-"settle": 3,
-"shot": true
+"name": "plain-o",
+"path": "duet/plain.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
 },
 {
-"do": "open",
-"name": "w03",
-"path": "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#find-3",
-"settle": 3,
-"shot": true
+"do": "wait",
+"name": "w",
+"seconds": 2
 },
 {
-"do": "open",
-"name": "w04",
-"path": "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#find-4",
-"settle": 3,
-"shot": true
+"do": "goto",
+"name": "plain-goto",
+"part": 0.6,
+"settle": 1.5
 },
 {
-"do": "open",
-"name": "w05",
-"path": "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#find-5",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w06",
-"path": "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#find-6",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w07",
-"path": "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#find-7",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-how-attentio",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w08",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#find-8",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w09",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#find-9",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w10",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#find-10",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-who-killed-a",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w11",
-"path": "AI-future-canon/ai-future-canon.html#find-11",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w12",
-"path": "AI-future-canon/ai-future-canon.html#find-12",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w13",
-"path": "AI-future-canon/ai-future-canon.html#find-13",
-"settle": 3,
-"shot": true
+"do": "tries",
+"name": "plain-soon",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"rest": 0.15,
+"x": 404.8,
+"y": 84.7
 },
 {
 "do": "spy",
-"name": "w-ai-future-ca",
+"name": "plain-soon",
 "settle": 0
 },
 {
-"do": "open",
-"name": "w14",
-"path": "artificial-mind-of-your-own/a-talking-machine-of-your-own.html#find-14",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w15",
-"path": "artificial-mind-of-your-own/a-talking-machine-of-your-own.html#find-15",
-"settle": 3,
-"shot": true
+"do": "tries",
+"name": "plain-mid",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"rest": 0.9,
+"x": 404.8,
+"y": 84.7
 },
 {
 "do": "spy",
-"name": "w-a-talking-ma",
+"name": "plain-mid",
 "settle": 0
 },
 {
-"do": "open",
-"name": "w16",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#find-16",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w17",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#find-17",
-"settle": 3,
-"shot": true
+"do": "tries",
+"name": "plain-late",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"rest": 3,
+"x": 404.8,
+"y": 84.7
 },
 {
 "do": "spy",
-"name": "w-artificial-m",
+"name": "plain-late",
 "settle": 0
 },
 {
-"do": "open",
-"name": "w18",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#find-18",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w19",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#find-19",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w20",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#find-20",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w21",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#find-21",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w22",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#find-22",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w23",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#find-23",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w24",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#find-24",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w25",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#find-25",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-can-artifici",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w26",
-"path": "did-ai-write-this/a-likely-story.html#find-26",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w27",
-"path": "did-ai-write-this/a-likely-story.html#find-27",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w28",
-"path": "did-ai-write-this/a-likely-story.html#find-28",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w29",
-"path": "did-ai-write-this/a-likely-story.html#find-29",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w30",
-"path": "did-ai-write-this/a-likely-story.html#find-30",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w31",
-"path": "did-ai-write-this/a-likely-story.html#find-31",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w32",
-"path": "did-ai-write-this/a-likely-story.html#find-32",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w33",
-"path": "did-ai-write-this/a-likely-story.html#find-33",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w34",
-"path": "did-ai-write-this/a-likely-story.html#find-34",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w35",
-"path": "did-ai-write-this/a-likely-story.html#find-35",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w36",
-"path": "did-ai-write-this/a-likely-story.html#find-36",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w37",
-"path": "did-ai-write-this/a-likely-story.html#find-37",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w38",
-"path": "did-ai-write-this/a-likely-story.html#find-38",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w39",
-"path": "did-ai-write-this/a-likely-story.html#find-39",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w40",
-"path": "did-ai-write-this/a-likely-story.html#find-40",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-a-likely-sto",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w41",
-"path": "feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#find-41",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-your-order-i",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w42",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-42",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w43",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-43",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w44",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-44",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w45",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-45",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w46",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-46",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w47",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-47",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w48",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-48",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w49",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-49",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w50",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-50",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w51",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-51",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w52",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-52",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w53",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-53",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w54",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-54",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w55",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-55",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w56",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-56",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w57",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-57",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w58",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-58",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-folding-a-pr",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w59",
-"path": "lora-fine-tuning/same-camera-new-lens.html#find-59",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w60",
-"path": "lora-fine-tuning/same-camera-new-lens.html#find-60",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w61",
-"path": "lora-fine-tuning/same-camera-new-lens.html#find-61",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w62",
-"path": "lora-fine-tuning/same-camera-new-lens.html#find-62",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w63",
-"path": "lora-fine-tuning/same-camera-new-lens.html#find-63",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w64",
-"path": "lora-fine-tuning/same-camera-new-lens.html#find-64",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w65",
-"path": "lora-fine-tuning/same-camera-new-lens.html#find-65",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w66",
-"path": "lora-fine-tuning/same-camera-new-lens.html#find-66",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-same-camera-",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w67",
-"path": "privacy/privacy.html#find-67",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w68",
-"path": "privacy/privacy.html#find-68",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w69",
-"path": "privacy/privacy.html#find-69",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w70",
-"path": "privacy/privacy.html#find-70",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w71",
-"path": "privacy/privacy.html#find-71",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-privacy-html",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w72",
-"path": "site-map/site-map.html#find-72",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-site-map-htm",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w73",
-"path": "stillpoint/collection.html#find-73",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-collection-h",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w74",
-"path": "stillpoint/stillpoint.html#find-74",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-stillpoint-h",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w75",
-"path": "why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#find-75",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w76",
-"path": "why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#find-76",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w77",
-"path": "why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#find-77",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-who-learns-f",
-"settle": 0
-},
-{
-"do": "open",
-"name": "fig9",
-"path": "why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#find-77",
-"settle": 3,
-"shot": true
-},
-{
-"do": "drag",
-"name": "fig9-up",
-"x1": 0.5,
-"y1": 0.35,
-"x2": 0.5,
-"y2": 0.68,
-"plain": true,
-"speed": 700,
-"shot": true,
-"settle": 0.9,
-"hold": 0.3
-},
-{
-"do": "tapxy",
-"name": "fig9-tap",
-"x": 0.5,
-"y": 0.45,
-"settle": 1.6,
-"shot": true
-}
-],
-"mini": [
-{
-"do": "open",
-"name": "w01",
-"path": "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#find-1",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w02",
-"path": "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#find-2",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w03",
-"path": "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#find-3",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w04",
-"path": "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#find-4",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w05",
-"path": "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#find-5",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w06",
-"path": "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#find-6",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w07",
-"path": "A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#find-7",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-how-attentio",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w08",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#find-8",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w09",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#find-9",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w10",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#find-10",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-who-killed-a",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w11",
-"path": "AI-future-canon/ai-future-canon.html#find-11",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w12",
-"path": "AI-future-canon/ai-future-canon.html#find-12",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w13",
-"path": "AI-future-canon/ai-future-canon.html#find-13",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-ai-future-ca",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w14",
-"path": "artificial-mind-of-your-own/a-talking-machine-of-your-own.html#find-14",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w15",
-"path": "artificial-mind-of-your-own/a-talking-machine-of-your-own.html#find-15",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-a-talking-ma",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w16",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#find-16",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w17",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#find-17",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-artificial-m",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w18",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#find-18",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w19",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#find-19",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w20",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#find-20",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w21",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#find-21",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w22",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#find-22",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w23",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#find-23",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w24",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#find-24",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w25",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#find-25",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-can-artifici",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w26",
-"path": "did-ai-write-this/a-likely-story.html#find-26",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w27",
-"path": "did-ai-write-this/a-likely-story.html#find-27",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w28",
-"path": "did-ai-write-this/a-likely-story.html#find-28",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w29",
-"path": "did-ai-write-this/a-likely-story.html#find-29",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w30",
-"path": "did-ai-write-this/a-likely-story.html#find-30",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w31",
-"path": "did-ai-write-this/a-likely-story.html#find-31",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w32",
-"path": "did-ai-write-this/a-likely-story.html#find-32",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w33",
-"path": "did-ai-write-this/a-likely-story.html#find-33",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w34",
-"path": "did-ai-write-this/a-likely-story.html#find-34",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w35",
-"path": "did-ai-write-this/a-likely-story.html#find-35",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w36",
-"path": "did-ai-write-this/a-likely-story.html#find-36",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w37",
-"path": "did-ai-write-this/a-likely-story.html#find-37",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w38",
-"path": "did-ai-write-this/a-likely-story.html#find-38",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w39",
-"path": "did-ai-write-this/a-likely-story.html#find-39",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w40",
-"path": "did-ai-write-this/a-likely-story.html#find-40",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-a-likely-sto",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w41",
-"path": "feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#find-41",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-your-order-i",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w42",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-42",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w43",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-43",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w44",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-44",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w45",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-45",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w46",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-46",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w47",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-47",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w48",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-48",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w49",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-49",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w50",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-50",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w51",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-51",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w52",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-52",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w53",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-53",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w54",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-54",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w55",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-55",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w56",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-56",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w57",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-57",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w58",
-"path": "folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#find-58",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-folding-a-pr",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w59",
-"path": "lora-fine-tuning/same-camera-new-lens.html#find-59",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w60",
-"path": "lora-fine-tuning/same-camera-new-lens.html#find-60",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w61",
-"path": "lora-fine-tuning/same-camera-new-lens.html#find-61",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w62",
-"path": "lora-fine-tuning/same-camera-new-lens.html#find-62",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w63",
-"path": "lora-fine-tuning/same-camera-new-lens.html#find-63",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w64",
-"path": "lora-fine-tuning/same-camera-new-lens.html#find-64",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w65",
-"path": "lora-fine-tuning/same-camera-new-lens.html#find-65",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w66",
-"path": "lora-fine-tuning/same-camera-new-lens.html#find-66",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-same-camera-",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w67",
-"path": "privacy/privacy.html#find-67",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w68",
-"path": "privacy/privacy.html#find-68",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w69",
-"path": "privacy/privacy.html#find-69",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w70",
-"path": "privacy/privacy.html#find-70",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w71",
-"path": "privacy/privacy.html#find-71",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-privacy-html",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w72",
-"path": "site-map/site-map.html#find-72",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-site-map-htm",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w73",
-"path": "stillpoint/collection.html#find-73",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-collection-h",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w74",
-"path": "stillpoint/stillpoint.html#find-74",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-stillpoint-h",
-"settle": 0
-},
-{
-"do": "open",
-"name": "w75",
-"path": "why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#find-75",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w76",
-"path": "why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#find-76",
-"settle": 3,
-"shot": true
-},
-{
-"do": "open",
-"name": "w77",
-"path": "why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#find-77",
-"settle": 3,
-"shot": true
-},
-{
-"do": "spy",
-"name": "w-who-learns-f",
-"settle": 0
-},
-{
-"do": "open",
-"name": "fig9",
-"path": "why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#find-77",
-"settle": 3,
-"shot": true
-},
-{
-"do": "drag",
-"name": "fig9-up",
-"x1": 0.5,
-"y1": 0.35,
-"x2": 0.5,
-"y2": 0.68,
-"plain": true,
-"speed": 700,
-"shot": true,
-"settle": 0.9,
-"hold": 0.3
-},
-{
-"do": "tapxy",
-"name": "fig9-tap",
-"x": 0.5,
-"y": 0.45,
-"settle": 1.6,
-"shot": true
+"do": "live",
+"name": "talk-o",
+"path": "artificial-mind-of-your-own/a-talking-machine-of-your-own.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "wait",
+"name": "w",
+"seconds": 1
+},
+{
+"do": "tries",
+"name": "talk-soon",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"rest": 0.15,
+"x": 404.8,
+"y": 84.7
+},
+{
+"do": "tries",
+"name": "talk-late",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"rest": 3,
+"x": 404.8,
+"y": 84.7
 }
 ]
 }

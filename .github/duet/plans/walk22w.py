@@ -67,6 +67,17 @@ def tools(k,go="open",names=("raw","thumb","element")):
     return a
 def mouse(k,go="open"): return [V("host","simapp",ask="simapp on",settle=2),OP(go,k,k+"-m-o"),TO(k+"-m-goto"),V("host","scr",ask="screen",settle=0),TR(k+"-m-mouse","mouse",10),SPY(k+"-m-mouse"),V("host","scr",ask="screen",settle=0)]
 P["menu2"]=[{"sea":SKIP+ten("se","still",.66),"seb":heights("still")+bars("still"),"sec":[SITE("site")]+heights("canon")+bars("canon")},{"sea":ten("se","canon",.66),"seb":tools("still"),"sec":tools("canon")},{"sea":[],"seb":mouse("still"),"sec":[]}]
+def old(l): return [SITE("site2")]+[dict(s,do="open") if s["do"]=="live" else s for s in l]
+def deep(k): return [OP("open",k,k+"-w-o"),V("wait","w",seconds=4),TO(k+"-w-goto"),TR(k+"-w-look",look=True),SPY(k+"-w-look"),TR(k+"-w-press","press",10),SPY(k+"-w-press")]
+P["menu3"]=[{"sea":old(ten("se","still",.66)+[SPY("ten-still")]+ten("se","canon",.66)+[SPY("ten-canon")]),"seb":[SITE("site2")]+deep("still")+deep("canon"),"sec":[SITE("site2")]+deep("canon")+[SITE("site")]+deep("canon")}]
+AT["plain"]=("duet/plain.html","")
+XY=dict(se={},max=dict(x=404.8,y=84.7))
+def glide(d,k,go,p,times=6,rests=(("soon",.15),("mid",.9),("late",3))):   # the same tap so long after the same pull
+    a=[OP(go,k,p+"-o"),V("wait","w",seconds=2),TO(p+"-goto",.6)]
+    for n,r in rests: a+=[TR(p+"-"+n,"press",times,rest=r,**XY[d])]+([SPY(p+"-"+n)] if go=="open" else [])
+    return a
+P["mac27"]=[{"se":old(ten("se","still",.66)+[SPY("ten-still")])},{"se":[SITE("site2")]+glide("se","still","open","old")+glide("se","plain","open","plain",4)}]
+P["glide"]=[{d:SKIP+glide(d,"canon","live","canon")+glide(d,"plain","open","plain")+[OP("live","talk","talk-o"),V("wait","w",seconds=1),TR("talk-soon","press",6,rest=.15,**XY[d]),TR("talk-late","press",6,rest=3,**XY[d])] for d in("se","max")}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)
