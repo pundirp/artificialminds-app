@@ -1,3 +1,1649 @@
 {
-"end": []
+"se": [
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "f",
+"id": "experiment-mirror-search",
+"wait": 5,
+"settle": 2.0
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1,
+"page": true
+},
+{
+"do": "tap",
+"name": "s1",
+"label": "Found it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s2",
+"label": "Can’t find it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s3",
+"label": "I’m not sure",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s4",
+"label": "Behind my eyes",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s5",
+"label": "Can’t find it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s6",
+"label": "A thought",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "f-field",
+"type": "field",
+"settle": 1.5,
+"page": true
+},
+{
+"do": "type",
+"name": "f-t",
+"text": "When I look for the one who is looking I only ever find another look, and then a small warm feeling somewhere behind my eyes",
+"settle": 1,
+"page": true
+},
+{
+"do": "spot",
+"name": "f-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "keyboard",
+"name": "f-kb",
+"page": true,
+"settle": 0
+},
+{
+"do": "shot",
+"name": "f-rest",
+"settle": 0.3
+},
+{
+"do": "film",
+"name": "home-f",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "f-01-side",
+"settle": 2.2
+},
+{
+"do": "shot",
+"name": "f-01-side",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-01-sidebox",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-01-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-01-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-01-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "right",
+"name": "f-02-side",
+"settle": 2.2
+},
+{
+"do": "shot",
+"name": "f-02-side",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-02-sidebox",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-02-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-02-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-02-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "f-03-side",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-03-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-03-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-03-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "right",
+"name": "f-04-side",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-04-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-04-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-04-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "f-05-side",
+"settle": 2.2
+},
+{
+"do": "shot",
+"name": "f-05-side",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-05-sidebox",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-05-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-05-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-05-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "right",
+"name": "f-06-side",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-06-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-06-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-06-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "f-07-side",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-07-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-07-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-07-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "right",
+"name": "f-08-side",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-08-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-08-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-08-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "f-09-side",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-09-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-09-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-09-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "right",
+"name": "f-10-side",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-10-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-10-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-10-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "keyboard",
+"name": "f-kb2",
+"page": true,
+"settle": 0
+}
+],
+"max": [
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "f",
+"id": "experiment-mirror-search",
+"wait": 5,
+"settle": 2.0
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1,
+"page": true
+},
+{
+"do": "tap",
+"name": "s1",
+"label": "Found it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s2",
+"label": "Can’t find it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s3",
+"label": "I’m not sure",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s4",
+"label": "Behind my eyes",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s5",
+"label": "Can’t find it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s6",
+"label": "A thought",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "f-field",
+"type": "field",
+"settle": 1.5,
+"page": true
+},
+{
+"do": "type",
+"name": "f-t",
+"text": "When I look for the one who is looking I only ever find another look, and then a small warm feeling somewhere behind my eyes",
+"settle": 1,
+"page": true
+},
+{
+"do": "spot",
+"name": "f-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "keyboard",
+"name": "f-kb",
+"page": true,
+"settle": 0
+},
+{
+"do": "shot",
+"name": "f-rest",
+"settle": 0.3
+},
+{
+"do": "film",
+"name": "home-f",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "f-01-side",
+"settle": 2.2
+},
+{
+"do": "shot",
+"name": "f-01-side",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-01-sidebox",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-01-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-01-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-01-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "right",
+"name": "f-02-side",
+"settle": 2.2
+},
+{
+"do": "shot",
+"name": "f-02-side",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-02-sidebox",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-02-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-02-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-02-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "f-03-side",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-03-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-03-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-03-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "right",
+"name": "f-04-side",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-04-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-04-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-04-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "f-05-side",
+"settle": 2.2
+},
+{
+"do": "shot",
+"name": "f-05-side",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-05-sidebox",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-05-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-05-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-05-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "right",
+"name": "f-06-side",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-06-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-06-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-06-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "f-07-side",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-07-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-07-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-07-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "right",
+"name": "f-08-side",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-08-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-08-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-08-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "f-09-side",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-09-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-09-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-09-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "right",
+"name": "f-10-side",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-10-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-10-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-10-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "keyboard",
+"name": "f-kb2",
+"page": true,
+"settle": 0
+}
+],
+"duo": [
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "f",
+"id": "experiment-mirror-search",
+"wait": 5,
+"settle": 2.0
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1,
+"page": true
+},
+{
+"do": "tap",
+"name": "s1",
+"label": "Found it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s2",
+"label": "Can’t find it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s3",
+"label": "I’m not sure",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s4",
+"label": "Behind my eyes",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s5",
+"label": "Can’t find it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s6",
+"label": "A thought",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "f-field",
+"type": "field",
+"settle": 1.5,
+"page": true
+},
+{
+"do": "type",
+"name": "f-t",
+"text": "When I look for the one who is looking I only ever find another look, and then a small warm feeling somewhere behind my eyes",
+"settle": 1,
+"page": true
+},
+{
+"do": "spot",
+"name": "f-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "keyboard",
+"name": "f-kb",
+"page": true,
+"settle": 0
+},
+{
+"do": "shot",
+"name": "f-rest",
+"settle": 0.3
+},
+{
+"do": "film",
+"name": "home-f",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "f-01-side",
+"settle": 2.2
+},
+{
+"do": "shot",
+"name": "f-01-side",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-01-sidebox",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-01-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-01-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-01-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "right",
+"name": "f-02-side",
+"settle": 2.2
+},
+{
+"do": "shot",
+"name": "f-02-side",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-02-sidebox",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-02-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-02-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-02-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "f-03-side",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-03-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-03-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-03-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "right",
+"name": "f-04-side",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-04-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-04-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-04-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "f-05-side",
+"settle": 2.2
+},
+{
+"do": "shot",
+"name": "f-05-side",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-05-sidebox",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-05-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-05-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-05-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "right",
+"name": "f-06-side",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-06-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-06-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-06-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "f-07-side",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-07-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-07-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-07-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "right",
+"name": "f-08-side",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-08-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-08-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-08-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "f-09-side",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-09-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-09-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-09-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "right",
+"name": "f-10-side",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-10-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-10-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-10-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "keyboard",
+"name": "f-kb2",
+"page": true,
+"settle": 0
+}
+],
+"mini": [
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "f",
+"id": "experiment-mirror-search",
+"wait": 5,
+"settle": 2.0
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1,
+"page": true
+},
+{
+"do": "tap",
+"name": "s1",
+"label": "Found it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s2",
+"label": "Can’t find it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s3",
+"label": "I’m not sure",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s4",
+"label": "Behind my eyes",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s5",
+"label": "Can’t find it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s6",
+"label": "A thought",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "f-field",
+"type": "field",
+"settle": 1.5,
+"page": true
+},
+{
+"do": "type",
+"name": "f-t",
+"text": "When I look for the one who is looking I only ever find another look, and then a small warm feeling somewhere behind my eyes",
+"settle": 1,
+"page": true
+},
+{
+"do": "spot",
+"name": "f-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "keyboard",
+"name": "f-kb",
+"page": true,
+"settle": 0
+},
+{
+"do": "shot",
+"name": "f-rest",
+"settle": 0.3
+},
+{
+"do": "film",
+"name": "home-f",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "f-01-side",
+"settle": 2.2
+},
+{
+"do": "shot",
+"name": "f-01-side",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-01-sidebox",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-01-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-01-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-01-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "right",
+"name": "f-02-side",
+"settle": 2.2
+},
+{
+"do": "shot",
+"name": "f-02-side",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-02-sidebox",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-02-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-02-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-02-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "f-03-side",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-03-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-03-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-03-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "right",
+"name": "f-04-side",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-04-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-04-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-04-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "f-05-side",
+"settle": 2.2
+},
+{
+"do": "shot",
+"name": "f-05-side",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-05-sidebox",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-05-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-05-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-05-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "right",
+"name": "f-06-side",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-06-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-06-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-06-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "f-07-side",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-07-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-07-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-07-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "right",
+"name": "f-08-side",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-08-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-08-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-08-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "f-09-side",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-09-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-09-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-09-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "right",
+"name": "f-10-side",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "f-10-up",
+"settle": 2.3
+},
+{
+"do": "shot",
+"name": "f-10-up",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "f-10-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "keyboard",
+"name": "f-kb2",
+"page": true,
+"settle": 0
+}
+]
 }

@@ -1,8 +1,8 @@
-The 13-inch iPad: largest text, VoiceOver, the five experiments
-app: e26bbc9c, build 66
-devices: ipad
-commit: e26bbc9c526ebab9a28494e8f2358a5279f85706
-site: e2a408ebdadc69e6f416835865ac117331d887a3
+Brief 20, job 1, point 1: the box on step 7 after a turn
+app: 78078c6f, build 67
+devices: se max duo mini
+commit: 78078c6f0345e36ddd1b5e1dbdf37917c8800a74
+site: 2c2e3588185cf8874196ac2c2dd738f9b0e0c07e
 wait: 5
 where: mac
-try: 083837
+try: 155235

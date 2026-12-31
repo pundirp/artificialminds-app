@@ -1,0 +1,1597 @@
+{
+"se": [
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "k",
+"id": "experiment-mirror-search",
+"wait": 5,
+"settle": 2.0
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1,
+"page": true
+},
+{
+"do": "tap",
+"name": "s1",
+"label": "Found it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s2",
+"label": "Can’t find it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s3",
+"label": "I’m not sure",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s4",
+"label": "Behind my eyes",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s5",
+"label": "Can’t find it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s6",
+"label": "A thought",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "k-field",
+"type": "field",
+"settle": 1.5,
+"page": true
+},
+{
+"do": "type",
+"name": "k-t",
+"text": "A voice, and nobody",
+"settle": 1,
+"page": true
+},
+{
+"do": "spot",
+"name": "k-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "keyboard",
+"name": "k-kb",
+"page": true,
+"settle": 0
+},
+{
+"do": "shot",
+"name": "k-rest",
+"settle": 0.3
+},
+{
+"do": "film",
+"name": "home-k",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-q1",
+"settle": 0.7
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-qu1",
+"settle": 2.5
+},
+{
+"do": "shot",
+"name": "k-quick1",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "k-quickbox1",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-q2",
+"settle": 0.7
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-qu2",
+"settle": 2.5
+},
+{
+"do": "shot",
+"name": "k-quick2",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "k-quickbox2",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-q3",
+"settle": 0.7
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-qu3",
+"settle": 2.5
+},
+{
+"do": "shot",
+"name": "k-quick3",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "k-quickbox3",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-h1",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-hu1",
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "k-hand1",
+"page": true,
+"x1": 0.93,
+"x2": 0.93,
+"y1": 0.18,
+"y2": 0.42,
+"plain": true,
+"speed": 700,
+"settle": 0.2
+},
+{
+"do": "spot",
+"name": "k-handbox1a",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "k-hand1",
+"settle": 2
+},
+{
+"do": "spot",
+"name": "k-handbox1b",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-h2",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-hu2",
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "k-hand2",
+"page": true,
+"x1": 0.93,
+"x2": 0.93,
+"y1": 0.18,
+"y2": 0.42,
+"plain": true,
+"speed": 700,
+"settle": 0.2
+},
+{
+"do": "spot",
+"name": "k-handbox2a",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "k-hand2",
+"settle": 2
+},
+{
+"do": "spot",
+"name": "k-handbox2b",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-h3",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-hu3",
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "k-hand3",
+"page": true,
+"x1": 0.93,
+"x2": 0.93,
+"y1": 0.18,
+"y2": 0.42,
+"plain": true,
+"speed": 700,
+"settle": 0.2
+},
+{
+"do": "spot",
+"name": "k-handbox3a",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "k-hand3",
+"settle": 2
+},
+{
+"do": "spot",
+"name": "k-handbox3b",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-l1",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-lu1",
+"settle": 0.5
+},
+{
+"do": "type",
+"name": "k-letter1",
+"text": " a",
+"settle": 2,
+"page": true
+},
+{
+"do": "shot",
+"name": "k-letters1",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "k-letterbox1",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-l2",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-lu2",
+"settle": 0.5
+},
+{
+"do": "type",
+"name": "k-letter2",
+"text": " a",
+"settle": 2,
+"page": true
+},
+{
+"do": "shot",
+"name": "k-letters2",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "k-letterbox2",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "k-both",
+"label": "See both lines",
+"settle": 1.5,
+"shot": true,
+"page": true
+}
+],
+"max": [
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "k",
+"id": "experiment-mirror-search",
+"wait": 5,
+"settle": 2.0
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1,
+"page": true
+},
+{
+"do": "tap",
+"name": "s1",
+"label": "Found it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s2",
+"label": "Can’t find it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s3",
+"label": "I’m not sure",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s4",
+"label": "Behind my eyes",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s5",
+"label": "Can’t find it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s6",
+"label": "A thought",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "k-field",
+"type": "field",
+"settle": 1.5,
+"page": true
+},
+{
+"do": "type",
+"name": "k-t",
+"text": "A voice, and nobody",
+"settle": 1,
+"page": true
+},
+{
+"do": "spot",
+"name": "k-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "keyboard",
+"name": "k-kb",
+"page": true,
+"settle": 0
+},
+{
+"do": "shot",
+"name": "k-rest",
+"settle": 0.3
+},
+{
+"do": "film",
+"name": "home-k",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-q1",
+"settle": 0.7
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-qu1",
+"settle": 2.5
+},
+{
+"do": "shot",
+"name": "k-quick1",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "k-quickbox1",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-q2",
+"settle": 0.7
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-qu2",
+"settle": 2.5
+},
+{
+"do": "shot",
+"name": "k-quick2",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "k-quickbox2",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-q3",
+"settle": 0.7
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-qu3",
+"settle": 2.5
+},
+{
+"do": "shot",
+"name": "k-quick3",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "k-quickbox3",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-h1",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-hu1",
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "k-hand1",
+"page": true,
+"x1": 0.93,
+"x2": 0.93,
+"y1": 0.18,
+"y2": 0.42,
+"plain": true,
+"speed": 700,
+"settle": 0.2
+},
+{
+"do": "spot",
+"name": "k-handbox1a",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "k-hand1",
+"settle": 2
+},
+{
+"do": "spot",
+"name": "k-handbox1b",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-h2",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-hu2",
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "k-hand2",
+"page": true,
+"x1": 0.93,
+"x2": 0.93,
+"y1": 0.18,
+"y2": 0.42,
+"plain": true,
+"speed": 700,
+"settle": 0.2
+},
+{
+"do": "spot",
+"name": "k-handbox2a",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "k-hand2",
+"settle": 2
+},
+{
+"do": "spot",
+"name": "k-handbox2b",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-h3",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-hu3",
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "k-hand3",
+"page": true,
+"x1": 0.93,
+"x2": 0.93,
+"y1": 0.18,
+"y2": 0.42,
+"plain": true,
+"speed": 700,
+"settle": 0.2
+},
+{
+"do": "spot",
+"name": "k-handbox3a",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "k-hand3",
+"settle": 2
+},
+{
+"do": "spot",
+"name": "k-handbox3b",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-l1",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-lu1",
+"settle": 0.5
+},
+{
+"do": "type",
+"name": "k-letter1",
+"text": " a",
+"settle": 2,
+"page": true
+},
+{
+"do": "shot",
+"name": "k-letters1",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "k-letterbox1",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-l2",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-lu2",
+"settle": 0.5
+},
+{
+"do": "type",
+"name": "k-letter2",
+"text": " a",
+"settle": 2,
+"page": true
+},
+{
+"do": "shot",
+"name": "k-letters2",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "k-letterbox2",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "k-both",
+"label": "See both lines",
+"settle": 1.5,
+"shot": true,
+"page": true
+}
+],
+"duo": [
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "k",
+"id": "experiment-mirror-search",
+"wait": 5,
+"settle": 2.0
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1,
+"page": true
+},
+{
+"do": "tap",
+"name": "s1",
+"label": "Found it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s2",
+"label": "Can’t find it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s3",
+"label": "I’m not sure",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s4",
+"label": "Behind my eyes",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s5",
+"label": "Can’t find it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s6",
+"label": "A thought",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "k-field",
+"type": "field",
+"settle": 1.5,
+"page": true
+},
+{
+"do": "type",
+"name": "k-t",
+"text": "A voice, and nobody",
+"settle": 1,
+"page": true
+},
+{
+"do": "spot",
+"name": "k-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "keyboard",
+"name": "k-kb",
+"page": true,
+"settle": 0
+},
+{
+"do": "shot",
+"name": "k-rest",
+"settle": 0.3
+},
+{
+"do": "film",
+"name": "home-k",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-q1",
+"settle": 0.7
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-qu1",
+"settle": 2.5
+},
+{
+"do": "shot",
+"name": "k-quick1",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "k-quickbox1",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-q2",
+"settle": 0.7
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-qu2",
+"settle": 2.5
+},
+{
+"do": "shot",
+"name": "k-quick2",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "k-quickbox2",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-q3",
+"settle": 0.7
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-qu3",
+"settle": 2.5
+},
+{
+"do": "shot",
+"name": "k-quick3",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "k-quickbox3",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-h1",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-hu1",
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "k-hand1",
+"page": true,
+"x1": 0.93,
+"x2": 0.93,
+"y1": 0.18,
+"y2": 0.42,
+"plain": true,
+"speed": 700,
+"settle": 0.2
+},
+{
+"do": "spot",
+"name": "k-handbox1a",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "k-hand1",
+"settle": 2
+},
+{
+"do": "spot",
+"name": "k-handbox1b",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-h2",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-hu2",
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "k-hand2",
+"page": true,
+"x1": 0.93,
+"x2": 0.93,
+"y1": 0.18,
+"y2": 0.42,
+"plain": true,
+"speed": 700,
+"settle": 0.2
+},
+{
+"do": "spot",
+"name": "k-handbox2a",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "k-hand2",
+"settle": 2
+},
+{
+"do": "spot",
+"name": "k-handbox2b",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-h3",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-hu3",
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "k-hand3",
+"page": true,
+"x1": 0.93,
+"x2": 0.93,
+"y1": 0.18,
+"y2": 0.42,
+"plain": true,
+"speed": 700,
+"settle": 0.2
+},
+{
+"do": "spot",
+"name": "k-handbox3a",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "k-hand3",
+"settle": 2
+},
+{
+"do": "spot",
+"name": "k-handbox3b",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-l1",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-lu1",
+"settle": 0.5
+},
+{
+"do": "type",
+"name": "k-letter1",
+"text": " a",
+"settle": 2,
+"page": true
+},
+{
+"do": "shot",
+"name": "k-letters1",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "k-letterbox1",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-l2",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-lu2",
+"settle": 0.5
+},
+{
+"do": "type",
+"name": "k-letter2",
+"text": " a",
+"settle": 2,
+"page": true
+},
+{
+"do": "shot",
+"name": "k-letters2",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "k-letterbox2",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "k-both",
+"label": "See both lines",
+"settle": 1.5,
+"shot": true,
+"page": true
+}
+],
+"mini": [
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "k",
+"id": "experiment-mirror-search",
+"wait": 5,
+"settle": 2.0
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1,
+"page": true
+},
+{
+"do": "tap",
+"name": "s1",
+"label": "Found it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s2",
+"label": "Can’t find it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s3",
+"label": "I’m not sure",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s4",
+"label": "Behind my eyes",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s5",
+"label": "Can’t find it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s6",
+"label": "A thought",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "k-field",
+"type": "field",
+"settle": 1.5,
+"page": true
+},
+{
+"do": "type",
+"name": "k-t",
+"text": "A voice, and nobody",
+"settle": 1,
+"page": true
+},
+{
+"do": "spot",
+"name": "k-box",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "keyboard",
+"name": "k-kb",
+"page": true,
+"settle": 0
+},
+{
+"do": "shot",
+"name": "k-rest",
+"settle": 0.3
+},
+{
+"do": "film",
+"name": "home-k",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-q1",
+"settle": 0.7
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-qu1",
+"settle": 2.5
+},
+{
+"do": "shot",
+"name": "k-quick1",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "k-quickbox1",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-q2",
+"settle": 0.7
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-qu2",
+"settle": 2.5
+},
+{
+"do": "shot",
+"name": "k-quick2",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "k-quickbox2",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-q3",
+"settle": 0.7
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-qu3",
+"settle": 2.5
+},
+{
+"do": "shot",
+"name": "k-quick3",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "k-quickbox3",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-h1",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-hu1",
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "k-hand1",
+"page": true,
+"x1": 0.93,
+"x2": 0.93,
+"y1": 0.18,
+"y2": 0.42,
+"plain": true,
+"speed": 700,
+"settle": 0.2
+},
+{
+"do": "spot",
+"name": "k-handbox1a",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "k-hand1",
+"settle": 2
+},
+{
+"do": "spot",
+"name": "k-handbox1b",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-h2",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-hu2",
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "k-hand2",
+"page": true,
+"x1": 0.93,
+"x2": 0.93,
+"y1": 0.18,
+"y2": 0.42,
+"plain": true,
+"speed": 700,
+"settle": 0.2
+},
+{
+"do": "spot",
+"name": "k-handbox2a",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "k-hand2",
+"settle": 2
+},
+{
+"do": "spot",
+"name": "k-handbox2b",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-h3",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-hu3",
+"settle": 0.9
+},
+{
+"do": "drag",
+"name": "k-hand3",
+"page": true,
+"x1": 0.93,
+"x2": 0.93,
+"y1": 0.18,
+"y2": 0.42,
+"plain": true,
+"speed": 700,
+"settle": 0.2
+},
+{
+"do": "spot",
+"name": "k-handbox3a",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "k-hand3",
+"settle": 2
+},
+{
+"do": "spot",
+"name": "k-handbox3b",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-l1",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-lu1",
+"settle": 0.5
+},
+{
+"do": "type",
+"name": "k-letter1",
+"text": " a",
+"settle": 2,
+"page": true
+},
+{
+"do": "shot",
+"name": "k-letters1",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "k-letterbox1",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "k-l2",
+"settle": 2.2
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "k-lu2",
+"settle": 0.5
+},
+{
+"do": "type",
+"name": "k-letter2",
+"text": " a",
+"settle": 2,
+"page": true
+},
+{
+"do": "shot",
+"name": "k-letters2",
+"settle": 0
+},
+{
+"do": "spot",
+"name": "k-letterbox2",
+"page": true,
+"as": "f",
+"type": "field",
+"settle": 0
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "k-both",
+"label": "See both lines",
+"settle": 1.5,
+"shot": true,
+"page": true
+}
+]
+}
