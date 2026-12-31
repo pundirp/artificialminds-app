@@ -132,6 +132,17 @@ def side(w):   # the same in the bare engine, for a picture; and the first openi
         for h in (range(702,716,2) if isinstance(w,E) else range(754,768,2)):
             size(w,x+60,h); url(w,"home",1); burger(w); size(w,x,h); a=w.js(P); w.shot(f"side-{x}-{h}") if a and a[0]>0 else None
             url(w,"home",1); burger(w); b=w.js(P); say("   ",x,h,"drawn narrower:",a,"opened there:",b)
+def frame(w):   # Where the Light Begins, larger text at the widths of an iPad: does the frame of the open Sources stand round the words?
+    J="""var b=document.querySelector('.apx2-box'),r=b.getBoundingClientRect(),l=1e9,R=-1e9,T=1e9,B=-1e9,h=[].filter.call(document.querySelectorAll('.apx h3,.apx li'),function(e){return e.getBoundingClientRect().height>0});
+    h.forEach(function(e){var g=document.createRange();g.selectNodeContents(e);[].forEach.call(g.getClientRects(),function(q){if(q.width<1)return;l=Math.min(l,q.left);R=Math.max(R,q.right);T=Math.min(T,q.top);B=Math.max(B,q.bottom)})});
+    return b.hidden?'HIDDEN':[r.left,r.right,l,R,r.top,T,r.bottom,B,innerWidth,document.documentElement.scrollWidth].map(function(n){return Math.round(n*10)/10})"""
+    for a in ((744,820,834,1024,1032) if isinstance(w,E) else (744,820,1024)):
+        size(w,a,1000 if isinstance(w,E) else 740); w.go(5); time.sleep(.5); mac14.f5(w); time.sleep(.8); w.js("var h=[].find.call(document.querySelectorAll('.apx h3'),function(e){return /Sources/.test(e.textContent)});(h.querySelector('button')||h).click();return 1"); time.sleep(1.2)
+        for z in (100,115,125,150,175,200):
+            w.js("document.documentElement.style.fontSize=arguments[0]+'%';dispatchEvent(new Event('resize'));return 1",z); time.sleep(.9); v=w.js(J)
+            ok=isinstance(v,list) and v[0]<v[2]-4 and v[1]>v[3]+4 and v[4]<v[5] and v[6]>v[7] and v[0]>=0
+            say(f"    {a} wide, text {z} %: {'round the words' if ok else 'WRONG'} {v}")
+            if isinstance(w,E) and z in (100,125,150,200): w.js("document.querySelector('.apx2-box').scrollIntoView({block:'center',behavior:'instant'});return 1"); time.sleep(.3); w.shot(f"frame-{a}-{z}")
 def stay(w):   # a width drawn quickly and let go: does the menu stay sideways?
     for k in ("home","law"):
         for more in (False,True):
@@ -160,7 +171,7 @@ def hand(w):   # Safari with no driver, a real pointer, pictures of its window. 
         for q in ("art","exp"):
             if a.get(q): H("glide",10,at(a[q])[1],*at(a[q])); time.sleep(.7); snap(f"hand-{k}-hover-{q}"); time.sleep(.6); snap(f"hand-{k}-hover-{q}2")
         if a.get("more"): H("click",*at(a["more"])); time.sleep(1); snap("hand-"+k+"-more")
-JOBS=dict(side=side,widest=widest,hand=hand,stay=stay,wheel=wheel,widths=widths,slow=slow,lifts=lifts,keys=keys,closing=closing,contents=contents,ends=ends)
+JOBS=dict(frame=frame,side=side,widest=widest,hand=hand,stay=stay,wheel=wheel,widths=widths,slow=slow,lifts=lifts,keys=keys,closing=closing,contents=contents,ends=ends)
 if __name__=="__main__":
     if "side" in sys.argv and os.environ.get("RUNNER_ENVIRONMENT")=="github-hosted": subprocess.run(["defaults","write","-g","AppleShowScrollBars","-string","Always"])   # GitHub's own Mac, thrown away afterwards
     sys.argv[1].startswith("wide") and wide(*map(int,sys.argv[1][4:].split("x"))); w=E() if sys.argv[1]=="engine" else R(); say("Browser",w.js("return navigator.userAgent")); quiet(w)

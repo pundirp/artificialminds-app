@@ -1,3 +1,4 @@
-The live menu on a Mac, brief 17: the widest windows
-set: mac17.py engine widest
-try 8
+The live menu on a Mac, brief 17: larger text and the frame of the Sources
+set: mac17.py engine frame
+set: mac17.py safari frame
+try 9
