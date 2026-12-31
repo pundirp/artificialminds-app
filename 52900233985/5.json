@@ -1,0 +1,387 @@
+{
+"all": [
+{
+"do": "live",
+"name": "m",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "s1",
+"label": "Found it",
+"settle": 1.25
+},
+{
+"do": "tap",
+"name": "s2",
+"label": "Can’t find it",
+"settle": 1.25
+},
+{
+"do": "tap",
+"name": "s3",
+"label": "I’m not sure",
+"settle": 1.25
+},
+{
+"do": "tap",
+"name": "s4",
+"label": "Behind my eyes",
+"settle": 1.25
+},
+{
+"do": "spot",
+"name": "spot-row",
+"as": "row",
+"has": "done, change",
+"type": "button",
+"nth": 1,
+"settle": 0
+},
+{
+"do": "film",
+"name": "film-quiet",
+"settle": 0.5
+},
+{
+"do": "tap",
+"name": "q-back",
+"label": "Back",
+"settle": 1.2
+},
+{
+"do": "count",
+"name": "q-back-c",
+"settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "q-sback",
+"any": [
+"BackButton"
+],
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "count",
+"name": "q-sback-c",
+"settle": 0,
+"shot": true
+},
+{
+"do": "live",
+"name": "m",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "s1",
+"label": "Found it",
+"settle": 1.25
+},
+{
+"do": "tap",
+"name": "s2",
+"label": "Can’t find it",
+"settle": 1.25
+},
+{
+"do": "tap",
+"name": "s3",
+"label": "I’m not sure",
+"settle": 1.25
+},
+{
+"do": "tap",
+"name": "s4",
+"label": "Behind my eyes",
+"settle": 1.25
+},
+{
+"do": "tap",
+"name": "q-row",
+"has": "done, change",
+"type": "button",
+"nth": 1,
+"settle": 1.3
+},
+{
+"do": "count",
+"name": "q-row-c",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "q-edit",
+"label": "Found it",
+"settle": 1.4
+},
+{
+"do": "count",
+"name": "q-edit-c",
+"settle": 0,
+"shot": true
+},
+{
+"do": "live",
+"name": "m",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "The Mirror Search",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "s1",
+"label": "Found it",
+"settle": 1.25
+},
+{
+"do": "tap",
+"name": "s2",
+"label": "Can’t find it",
+"settle": 1.25
+},
+{
+"do": "tap",
+"name": "s3",
+"label": "I’m not sure",
+"settle": 1.25
+},
+{
+"do": "tap",
+"name": "s4",
+"label": "Behind my eyes",
+"settle": 1.25
+},
+{
+"do": "tap",
+"name": "s5",
+"label": "Can’t find it",
+"settle": 1.25
+},
+{
+"do": "tap",
+"name": "s6",
+"label": "A thought",
+"settle": 1.25
+},
+{
+"do": "tap",
+"name": "k",
+"label": "Keep it to myself",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "q-tab",
+"label": "Your exact steps and answers",
+"type": "button",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "q-change",
+"has": "Change your answer: Your next thought",
+"wait": 2,
+"settle": 1.3
+},
+{
+"do": "count",
+"name": "q-change-c",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "q-new",
+"label": "I’m not sure",
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "q-again",
+"label": "Take the experiment again",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0
+},
+{
+"do": "count",
+"name": "q-start-c",
+"settle": 0,
+"shot": true
+},
+{
+"do": "live",
+"name": "q2",
+"path": "can-artificial-minds-feel/c03-two-reports.html",
+"has": "Human or Machine?",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0
+},
+{
+"do": "card",
+"name": "g",
+"want": "wrong",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.0
+},
+{
+"do": "card",
+"name": "g",
+"want": "wrong",
+"settle": 1.3
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "q2-old",
+"has": "2009",
+"type": "button",
+"settle": 1.3
+},
+{
+"do": "count",
+"name": "q2-old-c",
+"settle": 0,
+"shot": true
+},
+{
+"do": "passage",
+"name": "q2-again",
+"settle": 1.0,
+"shot": true
+},
+{
+"do": "card",
+"name": "q2-anew",
+"want": "right",
+"settle": 1.3
+},
+{
+"do": "count",
+"name": "q2-anew-c",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "q2-backto",
+"has": "Back to card",
+"wait": 2,
+"settle": 1.3
+},
+{
+"do": "count",
+"name": "q2-backto-c",
+"settle": 0,
+"shot": true
+},
+{
+"do": "live",
+"name": "q4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2
+},
+{
+"do": "tap",
+"name": "q4-hint",
+"label": "Give me a hint",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "q4-pause",
+"label": "Pause the blinking",
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "q4-go",
+"label": "Go on",
+"wait": 2,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "y",
+"label": "Next picture",
+"settle": 1.6
+},
+{
+"do": "tap",
+"name": "q4-back",
+"label": "Back",
+"settle": 1.6
+},
+{
+"do": "count",
+"name": "q4-back-c",
+"settle": 0,
+"shot": true
+},
+{
+"do": "cut",
+"name": "cut",
+"settle": 0.2
+}
+]
+}
