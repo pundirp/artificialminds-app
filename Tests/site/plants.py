@@ -224,7 +224,7 @@ def _(s):
 @p('W14: Cards: at the end of every article they stand still','site-cards',LORA)
 def _(s): s.sub(LORA,".cr .cr-list a[href], #am-mini","#am-mini")
 @p('W15: Cards: they rise for a reader who asked for less motion','site-cards',LORA)
-def _(s): t=s.read(LORA); n=t.count("(prefers-reduced-motion: reduce), (forced-colors: active)"); assert n==1,n; s.write(LORA,t.replace("print, (prefers-reduced-motion: reduce), (forced-colors: active)","print").replace("@media print, (prefers-reduced-motion:reduce), (forced-colors:active) {","@media print {"))
+def _(s): s.sub(LORA,"const still=matchMedia('print, (prefers-reduced-motion: reduce), (forced-colors: active)')","const still=matchMedia('print')"); s.sub(LORA,"@media print, (prefers-reduced-motion:reduce), (forced-colors:active) {\n  :is(#am-mini.am-mini a,a).pm-card {--pm-wall","@media print {\n  :is(#am-mini.am-mini a,a).pm-card {--pm-wall")
 @p('W2: The menu is other on every page, and on one a word outside of it as well','site-outcomes',APP)
 def _(s):
     for f in glob.glob(s.d+'/**/*.html',recursive=True):

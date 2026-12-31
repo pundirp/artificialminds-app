@@ -119,7 +119,7 @@ export async function cards(t, least, where, menu = false) {
     for (const i of names.keys()) { await t.p.mouse.move(...await go(i), { steps: 2 }); if (!await is('up', i)) bad.lift.push(names[i]); if (i && !await is('still', i - 1)) bad.down.push(names[i - 1]); if (bad.lift.length > 4) break; }
     await away(); if (!bad.lift.length && !await is('still', names.length - 1)) bad.down.push(names.at(-1));
     // The same for a reader with a keyboard: the first, the middle and the last.
-    if (!bad.lift.length) { await t.key('Shift', 60); for (const i of new Set([0, names.length >> 1, names.length - 1])) { await t.p.evaluate((i) => { document.documentElement.removeAttribute('data-ptr'); window.siteTestCards.list[i].focus(); }, i); if (!await is('up', i)) bad.key.push(names[i]); if (bad.key.length > 4) break; } await away(); await is('still', names.length - 1); }
+    if (!bad.lift.length) { await t.key('Tab', 120); for (const i of new Set([0, names.length >> 1, names.length - 1])) { await t.p.evaluate((i) => { document.documentElement.removeAttribute('data-ptr'); window.siteTestCards.list[i].focus(); }, i); if (!await is('up', i)) bad.key.push(names[i]); if (bad.key.length > 4) break; } await away(); await is('still', names.length - 1); }
     await t.p.emulateMedia({ reducedMotion: 'reduce' });
   }
   await quiet(); if (!calm) await t.p.emulateMedia({ reducedMotion: 'no-preference' });
