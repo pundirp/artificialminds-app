@@ -1,5 +1,6 @@
 Brief 19 on a Mac: the marker of Still Point and the black buttons in real Safari
-set: xcode-27 mac19.py probe arrows beside full wide full
-set: xcode-27 mac19.py probe bykeys quickly other
+set: xcode-27 mac19.py probe second broken arrows full wide full ground
+set: xcode-27 mac19.py probe bykeys quickly other beside
 set: xcode-27 mac19.py probe calm quickly
-try 5
+set: macos-26 mac19.py probe small second arrows
+try 6

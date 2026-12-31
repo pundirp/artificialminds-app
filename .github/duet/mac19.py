@@ -113,8 +113,8 @@ return 'laid'"""
 ST=r"""
 var G=window.GALLERY,m=document.getElementById('measure'),g=document.getElementById('tick').getBoundingClientRect(),r=m.getBoundingClientRect(),q=function(i){return document.getElementById(i).textContent.trim()},now=+m.getAttribute('aria-valuenow'),w=G[now-1]||{},want=r.left+17+(r.width-34)*(now-1)/(G.length-1);
 var im=document.getElementById('bimg'),src=decodeURI(im.currentSrc||im.src),stem=w.src?w.src.split('/').pop().replace(/\.[a-z]+$/,''):'?',bad=[];
-var name=(q('bttl')+q('blast')).replace(/\s+/g,' ');
-if(name.indexOf((w.title||'?').replace(/\s+/g,' '))<0)bad.push('name '+name+' is not '+w.title);
+var name=(q('bttl')+' '+q('blast')).replace(/\s+/g,' ');
+if(name.replace(/ /g,'').indexOf((w.title||'?').replace(/\s/g,''))<0)bad.push('name '+name+' is not '+w.title);
 if(+q('num')!=now)bad.push('number '+q('num')+' is not '+now);
 if(src.indexOf(stem)<0)bad.push('picture '+src.split('/').pop()+' is not '+stem);
 if(Math.abs(g.left+g.width/2-want)>1.5)bad.push('marker '+Math.round(g.left+g.width/2)+' should be at '+Math.round(want));
@@ -194,17 +194,18 @@ def wide():   # GitHub's own Mac alone: a screen as wide as a real one
     say(sh("clang","-fobjc-arc","-framework","Foundation","-framework","CoreGraphics",".github/duet/wide.m","-o",".duet/wide")); p=subprocess.Popen([".duet/wide","1728","1080"],stdout=subprocess.PIPE,text=True); say(p.stdout.readline().strip()); time.sleep(3); window(0,25,1000,700); snap("wide"); say(js("return [screen.width,screen.height,devicePixelRatio]"))
 def ground():   # a plain press on the empty ground closes, a drag there does not; beside the line it does nothing
     window(180,110,760,560); s=opened()
-    for nme,x,y,go,shut in (("beside-line",s["l"]-30,s["gy"],0,True),("within-12",s["l"]-9,s["gy"]-20,0,None),("ground-left",40,s["h"]/2,0,True),("ground-low",60,s["h"]-20,0,True),("ground-drag",40,s["h"]/2,60,False),("ground-top",300,12,0,True)):
+    for nme,x,y,go,shut in (("beside-line",s["l"]-30,s["gy"],0,True),("within-12",s["l"]-9,s["gy"]-20,0,None),("ground-left",40,s["h"]/2,0,True),("ground-low",60,s["h"]-20,0,True),("ground-drag",40,s["h"]/2,60,False),("ground-top",300,12,0,True),("ground-drag-low",60,s["h"]-20,90,False),("drag-to-ground",420,60,120,None)):
         opened(); js(TAKE); H("m "+P(x+5,y+8),"w 80","m "+P(x,y),"w 80","d","w 60"); go and H("go 300 "+P(x+go,y)); H("u"); time.sleep(1); z=js(ST); say(f"  {nme} at {round(x)},{round(y)}: open {z['open']}, picture {z['n']}, heard",[e[1]+'@'+str(e[5]) for e in js(TAKE)["e"]],"" if shut is None or z["open"]!=shut else "NOT AS SAID")
 def broken():   # something else happens in the middle of a drag
     window(180,110,760,560); opened(); subprocess.Popen(["open","-a","TextEdit"]); time.sleep(3); front(); time.sleep(1); snap("two-apps")
     def act(kind):
-        return {"window":"run open "+os.path.expanduser("~/Documents"),"app":"run open -a TextEdit","notice":"run osascript -e 'display notification \"A test\" with title \"Duet\"'","switch":"key 48 cmd"}.get(kind)
+        return {"window":"run open "+os.path.expanduser("~/Documents"),"app":"run open -a TextEdit","notice":"run osascript -e 'display notification \"A test\" with title \"Duet\"'","switch":None}.get(kind)
     for rnd in range(3):
         for kind in ("window","app","notice","switch","second"):
             front(); time.sleep(.7); s=begin("middle"); x0,y0=s["gx"],s["gy"]; nme=f"{kind}-{rnd+1}"
             H("m "+P(x0-30,y0-70),"w 40","go 120 "+P(x0,y0),"w 120","d","w 50","go 350 "+P(x0+80,y0))
             if kind=="second": H("rd","w 60","ru","w 300")
+            elif kind=="switch": H("kd 55 cmd","w 40","key 48 cmd","w 250","ku 55","w 1000")
             else: H(act(kind),"w 1300")
             m1=js(ST); fr=osa('tell application "System Events" to get name of first process whose frontmost is true'); rnd==0 and snap(nme+"-in-the-middle")
             H("go 400 "+P(x0-70,y0-10)); m2=js(ST); H("w 60","u"); time.sleep(.9); z=js(ST); a=js(TAKE)
@@ -212,6 +213,16 @@ def broken():   # something else happens in the middle of a drag
             rnd==0 and snap(nme+"-after"); H("key 53") if kind=="second" else None; time.sleep(.3)
             if not js(ST)["open"]: opened()
     sh("pkill","TextEdit")
+def second():   # the second button in the middle of a drag, step by step; and Control with a press
+    window(180,110,760,560); opened(); G="return document.getElementById('measure').classList.contains('held')"
+    for rnd in range(5):
+        s=begin("middle"); x0,y0=s["gx"],s["gy"]; H("m "+P(x0-30,y0-70),"w 40","go 120 "+P(x0,y0),"w 120","d","w 50","go 350 "+P(x0+80,y0),"w 60"); a=js(ST); H("rd","w 60","ru","w 500"); b=js(ST); rnd==0 and snap("second-menu"); H("go 300 "+P(x0-70,y0-10),"w 60"); c=js(ST); H("u","w 300"); d=js(ST); H("key 53","w 400"); e=js(ST)
+        H("go 200 "+P(x0-120,y0-60),"w 600"); f=js(ST); q=lambda z: f"held {z['held']} marker {z['gx']-x0:+.0f} picture {z['n']}"
+        say(f"  round {rnd+1}: at +80: {q(a)} | second button: {q(b)} | hand at -70: {q(c)} | let go: {q(d)} | menu shut with Escape: {q(e)} | next move: {q(f)}, open {f['open']} {'; '.join(f['bad'])} heard",[x[1] for x in js(TAKE)["e"]])
+        if not f["open"]: opened()
+    for rnd in range(3):   # the menu shut by a press beside it
+        s=begin("middle"); x0,y0=s["gx"],s["gy"]; H("m "+P(x0,y0),"w 100","d","w 50","go 350 "+P(x0+80,y0),"rd","w 60","ru","w 400","u","w 200","m "+P(120,300),"w 100","d","w 60","u","w 700"); f=js(ST); say(f"  shut by a press on the ground {rnd+1}: {q(f)}, open {f['open']}, {'; '.join(f['bad'])}"); 
+        if not f["open"]: opened()
 def arrows():   # an arrow key and a drag, one right after the other
     window(180,110,760,560); opened(); R,L=124,123; T=(20,60,120,200,300,450,650,900)
     for rnd in range(3):
@@ -390,7 +401,7 @@ def other():
                 r=after(w,p,None,1.4); c1=js("return [document.querySelectorAll('main li,.cr li,#readon li').length,[].filter.call(document.querySelectorAll('.cr-card,.cr li,li'),__b.vis).length,!!document.querySelector('#share-panel:popover-open'),location.pathname.split('/').pop()]"); cl=len([e for e in (r or [[],[]])[1] if e[1]=="click"]); say(f"    {w} {how}: clicks {cl}, before {c0}, after {c1}"); None
                 H("key 53"); time.sleep(.6)
                 if not js("return location.pathname").endswith(path.split("/")[-1]): say("      LEFT THE PAGE"); visit(path,2.5); js(BREC)
-JOBS=dict(probe=probe,small=small,full=full,wide=wide,ground=ground,broken=broken,arrows=arrows,beside=beside,film=film,live=live,black=black,quickly=quickly,twice=twice,bykeys=bykeys,filmb=filmb,calm=lambda: say('  reduce motion',js("return matchMedia('(prefers-reduced-motion:reduce)').matches")),other=other)
+JOBS=dict(probe=probe,small=small,full=full,wide=wide,ground=ground,broken=broken,arrows=arrows,second=second,beside=beside,film=film,live=live,black=black,quickly=quickly,twice=twice,bykeys=bykeys,filmb=filmb,calm=lambda: say('  reduce motion',js("return matchMedia('(prefers-reduced-motion:reduce)').matches")),other=other)
 if __name__=="__main__":
     start()
     for j in sys.argv[1:]:
