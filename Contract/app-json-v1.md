@@ -35,7 +35,7 @@ Schema changes: adding a field is a minor step (`"schema": "1.1"`, optional; the
 | Field | Type | Meaning | Example | App |
 |---|---|---|---|---|
 | `schema` | number or string | Major schema, optionally with a minor | `1` | NOW, required |
-| `generated` | string, ISO 8601 UTC | When the file was built | `"2026-12-09T07:34:26Z"` | NOW, optional, for the log only |
+| `generated` | string, UTC, exactly as `2026-12-31T13:51:46Z`: whole seconds, no fraction, and `Z` | When the file was built. **The app keeps the list with the later moment**: a file that is older than the list in use is not taken, so a file that is published again needs a new moment. A moment of another form, or of more than an hour from now by the Date line of the site's answer, counts as none | `"2026-12-31T13:51:46Z"` | NOW, optional: a file without it replaces the list in use |
 | `site` | string | The site's root; relative addresses resolve against it | `"https://artificial-minds.org/"` | NOW, optional (default that value); another host refuses the file |
 | `pieces` | array of Piece | Every essay, experiment and the gallery, in the website's home order, **including held and withdrawn ones** (the app removes withdrawn ones from its store, Spotlight and Continue reading) | 17 items | NOW, required |
 | `moved` | array of `{old, new}` | Pages that moved; links and saved reading places follow them | `{"old": ".../did-ai-write-this/did-ai-write-this.html", "new": ".../did-ai-write-this/a-likely-story.html"}` | NOW, optional (default none) |

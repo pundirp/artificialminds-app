@@ -31,6 +31,9 @@ plant('uncarved-drawing-on-a-card', 'card-drawings', 'The card of article 2 has 
 plant('place-lost-under-picture-script', 'reader-place', 'The place is lost where a picture stands at the top: the fault of build 17',
       ('Contract/reader.js', 'Math.min(1, (readingLine - r.top) / r.height)', 'Math.min(1, Math.max(0, (readingLine - r.top) / r.height))'),
       says='FAIL')
+plant('pin-stays-on-the-card', 'kept-places', "The pin that moves on a witness card is never taken away, and lies over the card's own",
+      ('Pages/939ec25399a6ffa0ef99.html', 'pin.remove();if(!stroke)', 'if(!stroke)'),
+      says='the pin still lies over card')
 plant('path-is-second-guessed', 'kept-places', 'On a page that did not change the kept path is not followed where a picture without words stands: the first cure of 24 December',
       ('Contract/reader.js', 'el = byPath(s.path); }', 'el = byPath(s.path); if (el && !quote(el.textContent)) el = null; }'),
       says='kept-places .* left at')
@@ -94,6 +97,9 @@ plant('a-book-pays-the-owner', 'layout-widths', "A book of the Canon opens the s
 plant('progress-runs-backwards', 'unit-logic', 'Continue reading counts what is left as what is read',
       ('AMCore/Sources/AMCore/Place/ReadingPlace.swift', 'min(1, max(0, progress))', 'min(1, max(0, 1 - progress))'),
       says='failed', needs='swift')
+plant('older-list-replaces', 'unit-logic', 'A list of the website that is older than the one in use replaces it',
+      ('AMCore/Sources/AMCore/Sync/IndexSync.swift', 'return new < old && old <= now', 'return false && new < old && old <= now'),
+      says='testAnOlderListOfTheSiteReplacesNothing', needs='swift')
 plant('search-forgets-stems', 'unit-search', 'Search finds only the exact word',
       ('AMCore/Sources/AMCore/Search/SearchEngine.swift', 'for y in stemOf[x].flatMap({ group[$0] }) ?? [] { add(y, wt) }', 'for y in [x] { add(y, wt) }'),
       says='failed', needs='swift')
@@ -128,6 +134,9 @@ plant('contents-marks-nothing', 'ContentsTests/testAChapterLandsUnderTheBarAndIs
 plant('copy-link-says-nothing', 'ShareTests/testShareAtAnEssaysEndCopiesTheLinkAndSaysSo', 'Copy link gives no sign',
       ('App/Support/SharePanel.swift', '        state.copied = true\n', '        state.copied = TestSwitch.plant != "copy-link-says-nothing"\n'),
       says='Link copied')
+plant('share-names-the-maker', 'ShareTests/testAPictureIsSharedFromItsViewer', "The share sheet's header has the picture's maker again, as until 31 December",
+      ('App/Viewer/PictureViewer.swift', 'url: link, title: p.title, picture: p.smallFile)', 'url: link, title: p.title + (TestSwitch.plant == "share-names-the-maker" ? "\\n" + (p.maker ?? "") : ""), picture: p.smallFile)'),
+      says='the header names the picture and the site alone')
 plant('try-again-dead', 'ConnectionTests/testAPageThatDoesNotLoadSaysSoAndTriesAgain', 'Try again does nothing',
       ('App/Reader/ReaderView.swift', 'Button(Words.tryAgain) { retry() }', 'Button(Words.tryAgain) { if TestSwitch.plant != "try-again-dead" { retry() } }'),
       says='still there after')

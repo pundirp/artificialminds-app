@@ -1095,7 +1095,7 @@ The bundle was refreshed on 23 December from the live site. That day's site diff
 - The site names the menu drawings by the article's number (`p1` to `p12`), the app asks by the piece's id. `tools/bundle-pages.py` and `tools/bundle-cards.py` keep each drawing under the address the app asks for. Before `app.json` lists these files, `App/Support/SiteCards.swift` must ask by number.
 - The site's search index has the numbers 1 to 12 itself, so it is bundled byte for byte.
 
-Order, on one copy of the site: copy `search-index.json`, `gallery-from-site.py`, `bundle-files.py`, `bundle-pages.py`, `bundle-cards.py`, `sync-index-words.py`, `reading-minutes.py`, then `check-pages.py Pages --index Starter/app.json --baseline tools/page-hooks.json`.
+Order, on one copy of the site: copy `search-index.json`, `gallery-from-site.py`, `bundle-files.py`, `bundle-pages.py`, `bundle-cards.py`, `sync-index-words.py`, `reading-minutes.py`, `list-date.py CLONE COMMIT` (since 31 December 2026), then `check-pages.py Pages --index Starter/app.json --baseline tools/page-hooks.json`.
 
 ## Thirteen pictures swapped in the gallery, 23 December 2026 (site commit a1e5db7)
 
@@ -1302,6 +1302,33 @@ And the package of the same day (site commit 4792923), another full refresh:
   (`a-few-carry-the-load`). The site's own file is the right one.
 
 After Load more in the Menu no card takes a finger for 0.8 seconds (`MenuCards.swift`). On an iPad the Menu grows from its middle, so one of the first cards comes under the finger.
+
+## The header of the system's share sheet, 31 December 2026
+
+A picture is shared as an essay is: its name, and under it "artificial-minds.org", which the system writes by itself. The maker's name was in the header until today. Nobody saw it on
+iOS 27.3, since the system cuts the title to one line, but VoiceOver read it. By the owner's word it stands on the picture alone.
+The second line cannot hold "Still Point Gallery, artificial-minds.org". The one way to words of our own there is a made-up address of a file in `originalURL`, and the system passes that
+on to Messages. It was tried and left out: whatever stands in that field may leave the phone.
+## The pins of the witness cards, 31 December 2026
+
+The site commit 6239eff changed one page, Who Killed Aldous Finch?. As a card comes into sight a pin is fastened on it, once, and a pencil crosses out Ellen's first time. It is the page's
+own script and runs in the app as it is: nothing of it stands in Swift, `reader.js` or `reader.css`. With Reduce Motion it does nothing.
+Every page check opens the pages with Reduce Motion, so none of them saw this script. `kept-places.mjs` has one state with motion now (`PINS`).
+
+## The dates of the list, 31 December 2026
+
+`Starter/app.json` follows the site in two dates more. Its words, hashes and sizes were renewed at each import already.
+- `modified` of a piece is the page's `article:modified_time`, when that is later than ours. Sixteen of seventeen pages name an older day (the five experiments say 5 November, and were
+  rebuilt on 30 December), so those stay until the website renews its dates. `sync-index-words.py` lists them. Latest shows "Updated" by this field.
+- `generated`, the list's own date, is the moment of the site commit that the pages come from. It had stood at 9 December. `tools/list-date.py` sets it, as the last step of an
+  import, and writes `Tests/site/pinned.txt` too. It refuses an older commit, and a page that names a later day than the commit has.
+- The app takes the later of two lists by this date: its own or the kept one at a start (`loadStored`), and since today the one in use or the website's (`refresh`), so a list
+  that the website publishes too late or twice replaces nothing newer. The form is `2026-12-31T13:51:46Z`, with no fraction of a second (Contract/app-json-v1.md). A list
+  in use that is dated more than an hour ahead keeps nothing out. "Now" is the Date line of the site's answer with its Age, and the phone's clock only where that line is missing.
+- `bundle-words` is red when a page has a later day or another month than the list, `bundle-complete` when the list has changed since it got its date.
+- **For the day the website publishes its `app.json`:** `tools/list-date.py` then takes `generated` from that file at the pinned commit, in place of the commit's own moment, or the
+  app's list would look later than the website's own. And the website's list takes over our later days of `modified` (sixteen pages, above), or Latest would lose them.
+  The website's publish tool stops when `generated` is more than a few minutes from the true UTC time, or is not later than that of the list that is live.
 
 ## A place that was never told, 31 December 2026
 

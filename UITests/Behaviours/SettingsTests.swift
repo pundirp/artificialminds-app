@@ -116,8 +116,7 @@ final class SettingsTests: FingerCase {
     }
 
     /// Back from a page that was opened in Settings returns to Settings at its row: at the largest text, and by way of an experiment
-    /// opened over the page. A new visit to Settings starts at its top. So it is
-    /// over other tabs and over a result of a search.
+    /// opened over the page. A new visit to Settings starts at its top.
     func testBackFromAPageReturnsToItsRow() {
         for (text, name) in [("AccessibilityXXXL", "Privacy policy"), ("L", "About Artificial Minds")] {
             launch(textSize: text)
@@ -140,7 +139,6 @@ final class SettingsTests: FingerCase {
             openSettings()
             XCTAssertTrue(isInReach(any("settings-reading")), "a new visit to Settings starts at its top")
         }
-        overTheOtherTabsAndAResult()
     }
 
     private enum Way { case arrow, swipe, escape }
@@ -201,8 +199,8 @@ final class SettingsTests: FingerCase {
 
     private static let about = "About Artificial Minds", privacy = "Privacy policy"
 
-    /// The same from Settings over two other tabs, and over a result of a search, which then leads back to the results.
-    private func overTheOtherTabsAndAResult() {
+    /// Back from a page to Settings at its row, from Settings over two other tabs, and over a result of a search, which then leads back to the results.
+    func testBackLeadsToSettingsOverATabAndAResult() {
         launch()
         for (tabName, way) in [("Latest", Way.arrow), ("Experiments", .swipe)] {
             goTo(tabName)

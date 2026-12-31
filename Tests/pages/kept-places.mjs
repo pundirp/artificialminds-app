@@ -10,6 +10,8 @@
 //   A page that is busy for longer than a reader's scroll counts as theirs, and then stands still (STILL): the place comes all the
 //     same. A scroll is told once. A place the app put back does not come back as the reader's own at their first touch, and after a
 //     tap alone the page's own movement is not theirs.
+//   A page whose drawings move as they come into sight (PINS) is read once with motion on, as most readers have it. Every other look at a page is
+//     with Reduce Motion, where that script does nothing. When all has moved, no paragraph, card or picture stands elsewhere than without motion, and a place comes back to it.
 //   node Tests/pages/kept-places.mjs [page id ...]       exits 1 when it finds a fault
 // The experiments keep no place in the app. They are read here all the same, with the reader's script put on them.
 import fs from 'node:fs';
@@ -51,6 +53,9 @@ const OLD = {
 
 // The page whose drawings kept WebKit busy for up to 1.7 s, and the time the reader's script gives a touch, with a little more.
 const STILL = 'same-camera-new-lens', BUSY = 2700;
+
+// The page with the pins of the nine witness cards, 31 December 2026: a pin lies over each card's own one until it has moved.
+const PINS = { page: 'who-killed-aldous-finch', card: '.placard', over: '.thread-pin', waits: '.waiting' };
 
 // The folds of the page as its file has them: the harness opens them all.
 const FOLD = `document.querySelectorAll('details').forEach(function (d) { d.open = d.hasAttribute('data-was-open'); });`;
@@ -163,6 +168,37 @@ export async function still(o, p) {
   return wrong;
 }
 
+// The page of PINS with motion on: what stays over a card, what moved a box or a word, and a place that does not come back.
+export async function pins(browser, s, target, place) {
+  const wrong = [], watch = `window.__over = 0; new MutationObserver((r) => r.forEach((x) => x.addedNodes.forEach((n) => { if (n.matches && n.matches('${PINS.over}')) window.__over++; }))).observe(document, { childList: true, subtree: true });`;
+  const watched = { newContext: async (o) => { const c = await browser.newContext(o); await c.addInitScript({ content: watch }); return c; } };
+  const all = await Promise.all(['reduce', 'no-preference'].map((motion) => open(watched, s, { ...target, kind: 'page' }, window_, 1, motion)));
+  const [calm, moves] = await Promise.all(all.map(async (o) => ({
+    left: await o.page.evaluate(async ({ card, over, waits }) => {
+      const cards = [...document.querySelectorAll(card)], left = [], tall = document.documentElement.scrollHeight;
+      for (const [i, c] of cards.entries()) {
+        scrollTo({ top: scrollY + c.getBoundingClientRect().top - innerHeight / 3, behavior: 'instant' });
+        for (let t = 0; t < 60 && (c.querySelector(over) || c.matches(waits)); t++) await new Promise((f) => setTimeout(f, 50));
+        if (c.querySelector(over) || c.matches(waits)) left.push(i + 1);
+      }
+      return { left, cards: cards.length, over: window.__over, grew: document.documentElement.scrollHeight - tall };
+    }, PINS),
+    boxes: await o.page.evaluate(() => [...document.querySelectorAll('h1, h2, h3, p, li, figure, img, div')].map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.top + scrollY, r.width, r.height].map(Math.round).join(' '); })),
+    back: await comeBack(o, place, true), notes: o.notes,
+  })));
+  if (moves.left.over !== moves.left.cards || !moves.left.cards) wrong.push(`${moves.left.over} of ${moves.left.cards} cards got a pin`);
+  if (calm.left.over) wrong.push(`with Reduce Motion ${calm.left.over} cards got a pin`);
+  if (moves.left.left.length) wrong.push(`the pin still lies over card ${moves.left.left.join(', ')} after 3 seconds in sight`);
+  if (moves.left.grew) wrong.push(`the page got ${moves.left.grew} points longer as the pins moved`);
+  const other = moves.boxes.filter((b, i) => b !== calm.boxes[i]).length;
+  if (other || moves.boxes.length !== calm.boxes.length) wrong.push(`${other} paragraphs, cards and pictures of ${calm.boxes.length} stand elsewhere than without motion`);
+  if (Math.abs(moves.back.y - moves.back.main) > 1 || Math.abs(moves.back.y - calm.back.y) > 1) wrong.push(`a place comes back at ${Math.round(moves.back.y)} and not at ${Math.round(calm.back.y)}`);
+  const failed = moves.notes.filter((n) => n.startsWith('SCRIPT'));
+  if (failed.length) wrong.push(`a script failed: ${failed[0]}`);
+  await Promise.all(all.map((o) => o.close()));
+  return wrong;
+}
+
 export const comeBack = (o, p, same) => o.page.evaluate(({ m, p, MAIN }) => {
   window.__amReceive(m);
   const y = scrollY;
@@ -200,6 +236,7 @@ export async function run({ root, only, browser: given }) {
     }
     if (target.id === STILL) for (const what of await still(back, places[3])) faults.push(`FAIL kept-places ${target.id}: ${what}`);
     await back.close();
+    if (target.id === PINS.page) for (const what of await pins(browser, s, target, places[Math.floor(places.length / 2)])) faults.push(`FAIL kept-places ${target.id}, with motion: ${what}`);
     for (const size of OLD[target.id] ? SIZES : []) {
       const o = await openPage(browser, s, target, size);
       const there = [];

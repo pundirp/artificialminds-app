@@ -99,8 +99,8 @@ and two pictures: the folder `stalls-...` in the job's files. An app frozen in i
 for an animation that it never sees end, now and then as the keyboard comes or goes: after 15 seconds and a line in the summary the test
 goes on, if nothing moves on the screen but a text field's cursor. From then on it waits by the picture, and
 an endless motion over or in a web page goes by unseen until the test's end (`UITests/Finger/ToolWaits.swift`).
-Known to be unsteady: `latest-back-to-the-row` on an iPhone, when the Mac is busy. The finger tool goes too far with a row that is nearly as tall as its room, and the
-second try passes (52877664318). It is a fault of the tool, not of the app. A new one is named here with its run.
+Known to be unsteady: `home-logo-from-everywhere-else` on an iPhone SE. Once Home's first card did not come within 8 seconds after a tap on the logo with a card open
+(52946065281). The cause is not known: 45 tries on each of two iPhones showed nothing (52957171162). It keeps its pictures now. A new one is named here with its run.
 When the app crashes on a simulator of the job, the summary has the kind of the crash, its codes and the functions of the thread that crashed (`Tests/gate/crashes.py`).
 
 ## Into main
