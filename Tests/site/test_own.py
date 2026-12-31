@@ -3,6 +3,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -164,6 +165,31 @@ class Tools(unittest.TestCase):
         self.assertIn("many3.html", changed()["own"])
         self.put("new/a.webp", "another picture")
         self.assertEqual(changed()["menu"], [])
+
+    # A second function of the same name takes the place of the first without a word. On 31 December 2026 that made the look at open boxes blind.
+    def test_no_name_twice_in_a_class(self):
+        def twice(words):
+            seen, found = set(), []
+            for line in words.split("\n"):
+                if re.match(r"(export )?(default )?class \w", line):
+                    seen = set()
+                m = re.match(r"  (?:static )?(?:async )?(\*|get |set )?([\w$#]+)\(.*\{", line)
+                if m and m[2] not in ("if", "for", "while", "switch"):
+                    name = (m[1] or "").replace("*", "") + m[2]
+                    found += [name] * (name in seen)
+                    seen.add(name)
+            return found
+        self.assertEqual(twice("class A {\n  get last() { return 1; }\n  set last(v) { x; }\n  async whole(what) { x; }\n  whole(name) { y; }\n}"), ["whole"])
+        here, classes = os.path.dirname(os.path.abspath(__file__)), 0
+        for d in ("", "crawl", "lib"):
+            for f in sorted(os.listdir(os.path.join(here, d))):
+                if f.endswith((".mjs", ".js")):
+                    with open(os.path.join(here, d, f), encoding="utf-8") as o:
+                        words = o.read()
+                    if re.search(r"^(export )?(default )?class \w", words, re.M):
+                        classes += 1
+                        self.assertEqual(twice(words), [], f + ": a class has two functions of this name, and the first is lost")
+        self.assertGreater(classes, 1)
 
     # ---- the one issue
     def test_issue(self):

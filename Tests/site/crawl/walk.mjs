@@ -13,14 +13,15 @@ const loose = (l) => sum(l.map((x) => / (set|drawing:) /.test(x) ? x.replace(/-?
 
 export class Walk {
   constructor(t) {
-    this.t = t; this.hints = hintsFor(t.page); this.acts = []; this.done = new Map(); this.paths = new Map(); this.trails = new Map();
-    this.info = new Map(); this.changed = new Map(); this.missed = new Map(); this.classes = new Map(); this.seenSigns = new Set(); this.closers = []; this.last = null; this.canvases = []; this.rules = []; this.fits = []; this.boxes = 0; this.counts = new Map(); this.began = Date.now(); this.met = new Set();
+    this.t = t; this.hints = hintsFor(t.page); this.acts = []; this.done = new Map(); this.paths = new Map(); this.trails = new Map(); this.away = new Set();
+    this.info = new Map(); this.changed = new Map(); this.missed = new Map(); this.classes = new Map(); this.seenSigns = new Set(); this.closers = []; this.last = null; this.canvases = []; this.rules = []; this.fits = []; this.boxes = 0; this.lays = 0; this.counts = new Map(); this.began = Date.now(); this.met = new Set();
   }
   get p() { return this.t.p; }
   // The last thing pressed, and with it every press since the page was loaded. A way on that takes several presses in any order, as the
-  // four words of The Grammar Trap, is reached by all of them alone.
+  // four words of The Grammar Trap, is reached by all of them alone. A link that leads away is no press of this
+  // page: a reader who took it is on another one, so no way back passes through it, and what shows only after it stays red.
   get last() { return this.latest; }
-  set last(v) { this.latest = v; this.trail = v ? [...this.trail, v[0]] : []; }
+  set last(v) { if (v && this.away.has(v[0])) return; this.latest = v; this.trail = v ? [...this.trail, v[0]] : []; }
   in(f, a) { return this.p.evaluate(f, a); }
   // What a reader has seen so far is kept over a new load of the page.
   async keep() { if (this.p && !this.p.isClosed() && this.walked) for (const x of await this.in(() => window.siteEyes ? siteEyes.met() : [])) this.met.add(x); this.walked = true; }
@@ -91,7 +92,7 @@ export class Walk {
     r.lines = lines;
     if (!quiet || lines.length) this.write(what, lines.length ? lines : [heard ? 'nothing changes' : 'the page never heard of it, and nothing changes']);
     if (r.stored && by && by.kind !== 'link') (this.keepers ||= new Set()).add(by.name);
-    if (r.lay) await this.whole(what);
+    if (r.lay) { this.lays++; await this.whole(what); }
     await this.check(what, by, r);
     return r;
   }
@@ -108,7 +109,7 @@ export class Walk {
     if (s.moved) { await this.in(() => siteClock.settle(200)); s = await this.in((n) => siteEyes.spot(n), n); }
     return s;
   }
-async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); await f(); this.heard = await this.in(([k, n]) => siteStep.arrived(k, n), [kind, n]); if (this.t.touch) await this.t.pause(50); }
+  async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); await f(); this.heard = await this.in(([k, n]) => siteStep.arrived(k, n), [kind, n]); if (this.t.touch) await this.t.pause(50); }
   key(k) { return this.sure('keydown', () => this.p.keyboard.press(k)); }
   click(x, y) { const m = this.p; return this.sure('click', async () => { if (this.t.touch) await this.tap(x, y); else { await m.mouse.move(x - 2, y - 1); await m.mouse.move(x, y); await m.mouse.down(); await m.mouse.up(); } }); }
   // Two taps on one place within 0.4 seconds are a double tap, for Safari and for a page that takes the second one away. Both go by the time of the
@@ -135,7 +136,7 @@ async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); aw
     const [before, lay] = await this.in(() => [siteStep.sign(), siteEyes.overlays().length]);
     let r = await this.press(c.n, name, { link: kind === 'link', by: c });
     if (r.over) return this.over(c, r.over === 'it is gone' ? r.over : `${r.over} lies over it`);
-    this.done.set(name, true);
+    this.done.set(name, true); if (kind === 'link' && r.leaves) this.away.add(name);
     if (kind === 'link' && (r.leaves || r.stands || r.same)) { if (!r.same) this.last = [name, 1]; return; }
     const did = r.lines.filter((l) => l !== 'nothing changes');
     if (did.length) { this.changed.set(name, new Set(did.map((l) => l.replace(/^(gone: |after [\d.]+ seconds: )/, '').split(/ (?:"|control|drawing|set|mark|picture|heard|canvas|a drawing)/)[0]).filter((x) => x.includes('#')))); }
@@ -255,7 +256,7 @@ async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); aw
       const plain = c && c !== want && c.kind === 'link' && !c.listens.length ? pool.filter((x) => x.kind === 'link' && !x.listens.length).slice(0, Math.min(150, ...this.hints.skip.filter((s) => s.few && new RegExp(s.what).test(c.name)).map((s) => s.few))) : [];
       if (plain.length > 1) {
         let used = 0;
-        for (const r of await this.in((l) => siteStep.links(l), plain.map((x) => x.n))) { const x = plain.find((x) => x.n === r.n); if (r.over === 'it is gone') continue; if (r.over) { this.paths.delete(x.name); this.over(x, `${r.over} lies over it`); (this.blocked ||= new Set()).add(x.name); continue; } used++; this.done.set(x.name, true); if (!r.same) this.last = [x.name, 1]; this.missed.delete(x.name); this.write(x.name, r.lines); await this.check(x.name, x, r); }
+        for (const r of await this.in((l) => siteStep.links(l), plain.map((x) => x.n))) { const x = plain.find((x) => x.n === r.n); if (r.over === 'it is gone') continue; if (r.over) { this.paths.delete(x.name); this.over(x, `${r.over} lies over it`); (this.blocked ||= new Set()).add(x.name); continue; } used++; this.done.set(x.name, true); if (r.leaves) this.away.add(x.name); if (!r.same) this.last = [x.name, 1]; this.missed.delete(x.name); this.write(x.name, r.lines); await this.check(x.name, x, r); }
         if (used) stuck = 0; else if (stuck++ > 2) for (const x of plain) (this.blocked ||= new Set()).add(x.name);
         continue;
       }
@@ -265,7 +266,7 @@ async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); aw
       }
       if (fresh.length && stuck < 2 && (this.cleared = (this.cleared || 0) + 1) < 12) { stuck++; this.blocked = new Set(); if (await this.putAway()) stuck = 0; continue; }
       // Things that were in sight once and are not now: the way to them is walked again from the start.
-      const lost = [...this.info.keys()].find((name) => !this.done.has(name) && (replayed.get(name) || 0) < (this.whole(name) ? 5 : 4) && !this.skipped(name));
+      const lost = [...this.info.keys()].find((name) => !this.done.has(name) && (replayed.get(name) || 0) < (this.allOf(name) ? 5 : 4) && !this.skipped(name));
       if (!lost) break;
       stuck = 0; this.blocked = new Set();
       if (await this.reopen(this.paths.get(lost), lost)) { this.wanted = lost; continue; }
@@ -274,11 +275,11 @@ async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); aw
       const twin = /^button "(Back to the essay|Close)"$/.test(lost) && [...this.paths].find(([x, p]) => /^#apx2-\w+ button "Back to the essay"$/.test(x) && p.length), path = this.paths.get(lost);
       // Then: one step less; without waiting at each step, for what shows only until its time is over; from the middle of the page; and
       // with every press that came before the thing was first in sight.
-      const k = replayed.get(lost); await this.again(k === 5 ? this.whole(lost) : twin ? twin[1] : k === 2 ? path.slice(0, -1) : path, { patience: k === 3 ? 0 : 12000, down: k === 4 }); if (await this.lookFor(lost)) this.wanted = lost;
+      const k = replayed.get(lost); await this.again(k === 5 ? this.allOf(lost) : twin ? twin[1] : k === 2 ? path.slice(0, -1) : path, { patience: k === 3 ? 0 : 12000, down: k === 4 }); if (await this.lookFor(lost)) this.wanted = lost;
     }
   }
   // Every press since the page was loaded, where that is more than the way that was tried, and no more than sixty.
-  whole(name) { const t = this.trails.get(name) || []; return t.length && t.length <= 60 && t.join() !== (this.paths.get(name) || []).join() ? t : null; }
+  allOf(name) { const t = this.trails.get(name) || []; return t.length && t.length <= 60 && t.join() !== (this.paths.get(name) || []).join() ? t : null; }
   // A panel that closed at the last press is opened again by the thing that opened it, once for each thing that is still in it.
   async reopen(path, lost) {
     if (!path.length || (this.tried ||= new Set()).has(lost)) return false;
@@ -412,6 +413,6 @@ async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); aw
   }
   async result(unmet) {
     const names = [...this.info.keys()], acted = names.filter((x) => this.done.get(x)), not = names.filter((x) => !this.done.get(x)).map((x) => { const k = this.skipped(x); return { what: x, why: k ? k.why : this.missed.get(x) || 'it went out of sight before it could be used', known: !!k }; });
-    return { seconds: Math.round((Date.now() - this.began) / 1000), acts: this.acts, found: names.length, acted: acted.length, not, notes: [...(this.notes || [])], rules: this.rules, fits: this.fits, boxes: this.boxes, unmet, canvases: this.canvases, trouble: this.t.trouble, outside: this.t.outside };
+    return { seconds: Math.round((Date.now() - this.began) / 1000), acts: this.acts, found: names.length, acted: acted.length, not, notes: [...(this.notes || [])], rules: this.rules, fits: this.fits, boxes: this.boxes, lays: this.lays, unmet, canvases: this.canvases, trouble: this.t.trouble, outside: this.t.outside };
   }
 }
