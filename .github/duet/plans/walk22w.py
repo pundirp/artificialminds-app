@@ -52,6 +52,21 @@ def turns(k,go="live"):
     a+=[SP("t-pic",37),S("t-pic0"),ROT("left"),S("t-pic1"),ROT("portrait"),S("t-pic2")]
     return a
 P["words"]=[{k:words()+fig9() for k in("se","duo","mini")},{k:SKIP+mends(k)+human(k) for k in("se","duo","mini")},{k:turns(k) for k in("se","duo","mini")}]
+def heights(k,go="open"):
+    a=[OP(go,k,k+"-h-o"),TO(k+"-h-goto")]
+    for y in(23,28,34,42.3,50,58,64): a+=[TR(k+"-y%d"%y,"press",4,x=347,y=y)]
+    for x in(327,335,358,367): a+=[TR(k+"-x%d"%x,"press",3,x=x,y=43)]
+    return a+([SPY(k+"-h")] if go=="open" else [])
+def bars(k,go="open"):
+    a=[OP(go,k,k+"-b-o"),TO(k+"-b-goto")]
+    for n,o in(("small",dict(dy=22,speed=60,hold=.4)),("mid",dict(dy=60,speed=120,hold=.3)),("large",dict(dy=260,speed=700,hold=.3)),("soon",dict(rest=.15)),("late",dict(rest=3))): a+=[TR(k+"-b-"+n,"press",6,**o)]+([SPY(k+"-b-"+n)] if go=="open" else [])
+    return a
+def tools(k,go="open",names=("raw","thumb","element")):
+    a=[OP(go,k,k+"-t-o"),TO(k+"-t-goto")]
+    for n in names: a+=[TR(k+"-t-"+n,n,3 if n=="element" else 8)]+([SPY(k+"-t-"+n)] if go=="open" else [])
+    return a
+def mouse(k,go="open"): return [V("host","simapp",ask="simapp on",settle=2),OP(go,k,k+"-m-o"),TO(k+"-m-goto"),V("host","scr",ask="screen",settle=0),TR(k+"-m-mouse","mouse",10),SPY(k+"-m-mouse"),V("host","scr",ask="screen",settle=0)]
+P["menu2"]=[{"sea":SKIP+ten("se","still",.66),"seb":heights("still")+bars("still"),"sec":[SITE("site")]+heights("canon")+bars("canon")},{"sea":ten("se","canon",.66),"seb":tools("still"),"sec":tools("canon")},{"sea":[],"seb":mouse("still"),"sec":[]}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

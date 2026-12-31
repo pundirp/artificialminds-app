@@ -1,8 +1,8 @@
-Brief 22, job 4: corrected sentences, the mends, the turned phone
+Brief 22, job 4: the Menu button on iPhone SE, a Mac for each phone
 app: artificial-minds.org, live
-devices: se duo mini
+devices: sea seb sec
 site: 5be1b1f48f1dbfb01d1e34dbb88e3b4a39bc69ff
 old: 6239efff2ba05d7d1c8c45ef1b21ae3c1c6dcacf
 wait: 900
 also-publish: 
-try: 231409
+try: 231833

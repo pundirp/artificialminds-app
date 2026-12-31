@@ -23,22 +23,25 @@ jobs:
       where: ${{ steps.p.outputs.where }}
       on: ${{ steps.p.outputs.on }}
       minutes: ${{ steps.p.outputs.minutes }}
+      keys: ${{ steps.p.outputs.keys }}
     steps:
       - id: p
         run: |
           git init -q src && cd src && git fetch -q --depth 1 "https://github.com/${{ github.repository }}.git" "$GITHUB_SHA" && git checkout -q FETCH_HEAD -- .github/duet
-          { echo "where=hosted22-$GITHUB_RUN_ID"; echo 'on="xcode-27"'; echo 'minutes=95'; } | tee -a "$GITHUB_OUTPUT"
+          { echo "where=hosted22-$GITHUB_RUN_ID"; echo 'on="xcode-27"'; echo 'minutes=95'; echo "keys=$(python3 -c 'import json; l=[x for x in open(".github/duet/run.txt") if x.startswith("devices:")][0].split()[1:]; print(json.dumps([{"k":k,"i":i} for i,k in enumerate(l,1)]))')"; } | tee -a "$GITHUB_OUTPUT"
 
   walk:
     name: Walk
     needs: plan
+    strategy: { fail-fast: false, matrix: { d: "${{ fromJSON(needs.plan.outputs.keys) }}" } }   # a rented Mac for each device
     runs-on: ${{ fromJSON(needs.plan.outputs.on) }}
     timeout-minutes: ${{ fromJSON(needs.plan.outputs.minutes) }}
     concurrency:
-      group: duet-web-${{ needs.plan.outputs.where }}
+      group: duet-web-${{ needs.plan.outputs.where }}-${{ matrix.d.k }}
       cancel-in-progress: false
     env:
       WHERE: ${{ needs.plan.outputs.where }}
+      KEY: ${{ matrix.d.k }}
     defaults:
       run:
         shell: bash
@@ -101,7 +104,7 @@ jobs:
         timeout-minutes: 12
         run: |
           exec 2> /dev/null
-          for key in $(grep '^devices:' .github/duet/run.txt | cut -d' ' -f2-); do
+          for key in $KEY; do
             read -r RT TYPE NAMED <<< "$(python3 -I - "$key" <<'PY'
           import json, re, subprocess, sys
           want = {"sea": "iPhone SE (3rd generation)", "seb": "iPhone SE (3rd generation)", "sec": "iPhone SE (3rd generation)", "proa": "iPhone 17 Pro", "prob": "iPhone 17 Pro", "se": "iPhone SE (3rd generation)", "pro": "iPhone 17 Pro", "max": "iPhone 17 Pro Max", "duo": "Duo", "mini": "iPad mini",
@@ -172,7 +175,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always() && hashFiles('duet-out/seal-1/*') != ''
         with:
-          name: round-1
+          name: round-${{ matrix.d.i }}01
           path: duet-out/seal-1
           retention-days: 1
           compression-level: 0
@@ -185,7 +188,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always() && hashFiles('duet-out/seal-2/*') != ''
         with:
-          name: round-2
+          name: round-${{ matrix.d.i }}02
           path: duet-out/seal-2
           retention-days: 1
           compression-level: 0
@@ -198,7 +201,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always() && hashFiles('duet-out/seal-3/*') != ''
         with:
-          name: round-3
+          name: round-${{ matrix.d.i }}03
           path: duet-out/seal-3
           retention-days: 1
           compression-level: 0
@@ -211,7 +214,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always() && hashFiles('duet-out/seal-4/*') != ''
         with:
-          name: round-4
+          name: round-${{ matrix.d.i }}04
           path: duet-out/seal-4
           retention-days: 1
           compression-level: 0
@@ -224,7 +227,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always() && hashFiles('duet-out/seal-5/*') != ''
         with:
-          name: round-5
+          name: round-${{ matrix.d.i }}05
           path: duet-out/seal-5
           retention-days: 1
           compression-level: 0
@@ -237,7 +240,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always() && hashFiles('duet-out/seal-6/*') != ''
         with:
-          name: round-6
+          name: round-${{ matrix.d.i }}06
           path: duet-out/seal-6
           retention-days: 1
           compression-level: 0
@@ -250,7 +253,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always() && hashFiles('duet-out/seal-7/*') != ''
         with:
-          name: round-7
+          name: round-${{ matrix.d.i }}07
           path: duet-out/seal-7
           retention-days: 1
           compression-level: 0
@@ -263,7 +266,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always() && hashFiles('duet-out/seal-8/*') != ''
         with:
-          name: round-8
+          name: round-${{ matrix.d.i }}08
           path: duet-out/seal-8
           retention-days: 1
           compression-level: 0
@@ -276,7 +279,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always() && hashFiles('duet-out/seal-9/*') != ''
         with:
-          name: round-9
+          name: round-${{ matrix.d.i }}09
           path: duet-out/seal-9
           retention-days: 1
           compression-level: 0
@@ -289,7 +292,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always() && hashFiles('duet-out/seal-10/*') != ''
         with:
-          name: round-10
+          name: round-${{ matrix.d.i }}10
           path: duet-out/seal-10
           retention-days: 1
           compression-level: 0
