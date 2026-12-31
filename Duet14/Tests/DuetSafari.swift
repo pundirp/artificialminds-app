@@ -177,6 +177,31 @@ final class DuetSafari: XCTestCase {
         _ = fingers([path(a, b, start: 0, rest: 0, secs: secs, hold: hold)]); if wait { nap(secs + hold + 0.15) }
     }
 
+    /// What the picture of the screen shows at the Menu button's place: the three lines, the red cross, or neither.
+    private func burgerNow() -> (String, String) {
+        let i = XCUIScreen.main.screenshot().image; guard let c = i.cgImage else { return ("?", "") }
+        let w = window, k = Double(c.width) / Double(i.size.width), top = Double(w.minY) + (w.height < 700 ? 20 : 62)
+        let r = CGRect(x: (Double(w.maxX) - 45) * k, y: (top + 3) * k, width: 40 * k, height: 40 * k)
+        guard let q = c.cropping(to: r) else { return ("?", "") }
+        let W = q.width, H = q.height; var px = [UInt8](repeating: 0, count: W * H * 4)
+        guard let g = CGContext(data: &px, width: W, height: H, bitsPerComponent: 8, bytesPerRow: W * 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return ("?", "") }
+        g.draw(q, in: CGRect(x: 0, y: 0, width: W, height: H)); var red = 0, dark = 0, pale = 0
+        for j in stride(from: 0, to: px.count, by: 4) { let a = Int(px[j]), b = Int(px[j + 1]), d = Int(px[j + 2]); if a > 150 && b < 110 && d < 110 { red += 1 } else if a + b + d < 480 { dark += 1 } else if a + b + d > 690 { pale += 1 } }
+        let A = Double(W * H) / 1000, R = Int(Double(red) / A), D = Int(Double(dark) / A), P = Int(Double(pale) / A)   // in thousandths of the place
+        return (P < 800 ? "no band" : R >= 12 ? "open" : D >= 20 && D < 110 ? "closed" : "no band", "(\(R) \(D) \(P))")
+    }
+    private func press(_ tool: String, _ p: CGPoint, _ s: [String: Any]) -> String {
+        switch tool {
+        case "press": point(p).press(forDuration: num(s, "secs", 0.07)); return ""
+        case "raw": let d = num(s, "secs", 0.07); let r = fingers([[[0, p.x, p.y], [d, p.x, p.y]]]); nap(d + 0.05); return r == "asked" ? "" : r
+        case "thumb":   // as a thumb: it comes down, rolls by two points, and goes
+            let r = fingers([[[0, p.x, p.y], [0.04, p.x + 0.7, p.y + 0.6], [0.08, p.x + 1.4, p.y + 1.3], [0.11, p.x + 1.6, p.y + 1.6]]]); nap(0.2); return r == "asked" ? "" : r
+        case "element": let b = webview().buttons.matching(NSPredicate(format: "label == 'Menu' OR label == 'Close menu'")).firstMatch; let f = b.frame; b.tap(); return "its frame in the list \(box(f))"
+        case "mouse": return host("click \(p.x) \(p.y) \(Int(num(s, "secs", 0.07) * 1000)) \(window.width) \(window.height)")
+        default: point(p).tap(); return ""
+        }
+    }
+
     // MARK: steps
     private func run(_ s: [String: Any]) {
         let verb = s["do"] as? String ?? "shot", name = s["name"] as? String ?? verb
@@ -500,6 +525,38 @@ final class DuetSafari: XCTestCase {
             }
             return "\(n) pulls, now \(host("where"))"
         case "url": let c = chrome(); return "address '\(c.first { $0.id == "TabBarItemTitle" }?.value ?? "?")' back \(c.first { $0.id == "BackButton" }?.on ?? false)"
+
+        // Brief 22: the Menu button, tried many times without a look through the page's list. The picture of the screen says what came of it.
+        case "tries":
+            let n = Int(num(s, "times", 10)), tool = s["tool"] as? String ?? "coord", prep = s["prep"] as? String ?? "pull", w = window
+            let p = CGPoint(x: w.minX + num(s, "x", 340.5), y: w.minY + num(s, "y", 42.3)), rest = num(s, "rest", 0.9), after = num(s, "after", 1.0)
+            var good = 0, all = 0, shut = 0, shuts = 0
+            for i in 0..<n {
+                if burgerNow().0 == "open" { _ = press(tool, p, s); nap(1); if burgerNow().0 == "open" { _ = press("coord", CGPoint(x: p.x + 5, y: p.y + 3), s); nap(1) } }
+                if prep != "none" {
+                    let up = prep == "down" ? 0.0 : num(s, "dy", 100)
+                    point(part(0.5, 0.72)).press(forDuration: 0.03, thenDragTo: point(part(0.5, 0.45)), withVelocity: 700, thenHoldForDuration: 0.15); nap(1)
+                    if up > 0 { let a = part(0.5, 0.35); point(a).press(forDuration: 0.03, thenDragTo: point(CGPoint(x: a.x, y: a.y + CGFloat(up))), withVelocity: XCUIGestureVelocity(rawValue: num(s, "speed", 400)), thenHoldForDuration: num(s, "hold", 0.2)) }
+                    nap(rest)
+                }
+                if yes(s, "look") { _ = page() }
+                let a = burgerNow(), t = Date().timeIntervalSince1970, how = press(tool, p, s); nap(after); let b = burgerNow()
+                all += 1; let ok = a.0 == "closed" && b.0 == "open"; if ok { good += 1 }
+                var more = ""
+                if ok {
+                    shuts += 1; _ = press(tool, p, s); nap(after); let c = burgerNow(); if c.0 == "closed" || c.0 == "no band" { shut += 1 }; more = ", again: \(c.0) \(c.1)"
+                } else {
+                    shot(name + "-miss\(i)"); _ = press(tool, p, s); nap(after); let c = burgerNow(); more = ", again at the same place: \(c.0) \(c.1)"
+                    if c.0 == "open" { _ = press(tool, p, s); nap(after) } else { shot(name + "-miss\(i)-again") }
+                }
+                if i == 0 && ok { shot(name + "-ok0") }
+                say("      try \(i) \(String(format: "%.3f", t)) \(tool) at \(Int(p.x)),\(Int(p.y)): before \(a.0) \(a.1), after \(b.0) \(b.1)\(more)\(how.isEmpty ? "" : " | \(how)")")
+            }
+            return "OPENED \(good) of \(all), closed again \(shut) of \(shuts), \(tool) at \(Int(p.x)),\(Int(p.y)), prep \(prep) \(num(s, "dy", 100)), rest \(rest)\(yes(s, "look") ? ", with a look" : "")"
+        case "axmenu":  // where the test tool's own list has the Menu button
+            let q = webview().buttons.matching(NSPredicate(format: "label == 'Menu' OR label == 'Close menu'")); var o: [String] = []
+            for i in 0..<min(4, q.count) { let b = q.element(boundBy: i); o.append("'\(b.label)' \(box(b.frame)) \(b.isHittable ? "hittable" : "NOT hittable")") }
+            return "in the list: \(o.joined(separator: " ; ")); the picture says \(burgerNow())"
 
         // The Stitched Movie
         case "change":  // a tap on the thing that comes and goes; ox, oy in points

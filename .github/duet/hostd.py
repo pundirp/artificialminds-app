@@ -86,6 +86,17 @@ while not os.path.exists(d + "/host.stop"):
                 except OSError: continue
                 if b'"PLAY"' in new: subprocess.run(["xcrun", "simctl", "launch", udid, "com.apple.Preferences"], capture_output=True); return
         threading.Thread(target=leave, daemon=True).start(); ok = True
+    elif ask == ["simapp", "on"] and os.environ.get("WHERE", "").startswith("hosted"):   # the Simulator's own window, on a rented Mac alone
+        subprocess.run(["defaults", "write", "com.apple.iphonesimulator", "ShowChrome", "-bool", "false"])
+        subprocess.run(["defaults", "write", "com.apple.iphonesimulator", "AllowFullscreenMode", "-bool", "false"])
+        subprocess.run(["open", "-a", subprocess.run(["xcode-select", "-p"], capture_output=True, text=True).stdout.strip() + "/Applications/Simulator.app", "--args", "-CurrentDeviceUDID", udid], capture_output=True)
+        time.sleep(12); ok = True
+        r = subprocess.run([".duet/simhand", os.path.basename(d.rstrip("/")), "-1", "0", "60", "375", "667"], capture_output=True, text=True); more = " " + r.stdout.strip()
+    elif len(ask) == 6 and ask[0] == "click" and all(re.fullmatch(r"[0-9.]+", v) for v in ask[1:]) and os.environ.get("WHERE", "").startswith("hosted"):
+        r = subprocess.run([".duet/simhand", os.path.basename(d.rstrip("/"))] + ask[1:], capture_output=True, text=True, timeout=20); ok = r.returncode == 0; more = " " + r.stdout.strip()
+    elif ask == ["screen"] and os.environ.get("WHERE", "").startswith("hosted"):   # the whole screen of the rented Mac, to see where the window stands
+        import glob
+        subprocess.run(["screencapture", "-x", "-t", "jpg", sorted(glob.glob(d + "/out/*"), key=lambda v: int(os.path.basename(v)))[-1] + f"/mac-{int(time.time()) % 10000}.jpg"]); ok = True
     elif ask == ["busy", "apps"]:   # other apps of this simulator start one after another, while the page is in use
         for b in ("com.apple.Maps", "com.apple.mobileslideshow", "com.apple.Preferences", "com.apple.mobilecal", "com.apple.Health"):
             subprocess.Popen(["xcrun", "simctl", "spawn", udid, "launchctl", "print", "system"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
