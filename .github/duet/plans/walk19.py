@@ -117,6 +117,18 @@ def hold7(k):   # each from a page of its own that never had its menu open
     for g in (.3,.4,.5,.6,.7,.9,1.0,1.1): q="l7-menu%d"%round(g*100); a+=[HOME(),GO("law"),MENU(q+"-o",shot=False),SPOT("Load more","more",type="button",zone="Site"),SEQ(q,at("#more",0),at("#more",g,ox=-60 if k!="mini" else 0),apart=True,settle=2,shot=g in(.3,.7,1.1)),V("url",q+"-u"),WHAT(q)]
     return a
 P["hold7"]=[{k:SKIP+hold7(k) for k in("se","duo","mini")}]
+def hold8(k):
+    a=[]; new=lambda key,h,q: V("live",q+"-p",path=AT[key][0]+"#"+h,has=AT[key][1],settle=2.2)
+    for r,key in enumerate(("law","story","canon"),1):
+        q="h8-"+key
+        if k=="se":
+            a+=[HOME(),new(key,"am-next",q),DOWN(q+"-d",y1=.75,y2=.1),DOWN(q+"-d2",y1=.75,y2=.1),V("wait","w",seconds=1),V("list",q+"-l",settle=0),S(q+"-share-before",settle=.2),HOLD(q+"-share",has="Share this article",nth=1)]
+            a+=[HOME(),new(key,"cr-h",q),SPOT("Load more","m",type="button"),S(q+"-more-before",settle=.3),HOLD(q+"-more","Load more",type="button",oy=-14)]
+        else:
+            for oy in (-28,-20): a+=[HOME(),new(key,"cr-h",q),SPOT("Load more","m",type="button"),S(q+"-more%d-before"%-oy,settle=.3),HOLD(q+"-more%d"%-oy,"Load more",type="button",oy=oy)]
+    a+=[HOME(),new("law","appendix","h8-src"),S("h8-src-before",settle=.3),HOLD("h8-src",has="Sources",type="button")]
+    return a
+P["hold8"]=[{k:SKIP+hold8(k) for k in("se","duo")}]
 # ---- job 3: the five from Start to the end, Back from each screen, no grey button ----
 def full(p):
     BK=lambda n: [T(n+"-back","Back",settle=1.4,shot=True),WHAT(n+"-back")]
