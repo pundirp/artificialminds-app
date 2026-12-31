@@ -1,4 +1,4 @@
-WAIT. This line changes to GO with the commit when the new menu is live.
+GO: e2a408e. The new menu is live since 30 December, 20:35 New York.
 
 # Duet, brief 17: the website's new menu, live
 
@@ -38,6 +38,13 @@ Safari in a small window, at full width, and as wide as this Mac's largest scree
 ## What was tested already, so spend little on it
 
 The open menu at some 5,000 window sizes from 320 to 3840 in the engines of Chrome and Safari, with 200 percent text and the keyboard. No real Safari, no finger, no VoiceOver.
+
+## Known, so leave it out
+
+- The black buttons of the experiments show too little when they are pointed at or pressed, and the head of Human or Machine? changes. Both are being worked on.
+- Still Point: dragging the marker under the picture does not hold, and a drag to an end leaves the page. It is being mended.
+
+Afterwards all faults go into one list, and the owner sets the order.
 
 ## As always
 

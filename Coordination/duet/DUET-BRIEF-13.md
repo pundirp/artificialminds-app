@@ -1,4 +1,4 @@
-Job 1 is done, thank you: the widget is in main at 556c7881 since your yes. WAIT for job 2: it starts when this line says "GO for build 66: <commit>".
+GO for build 66: e26bbc9c. Job 1 is done, thank you. Job 2 may start now, on this commit of main (30 December, 20:40 New York). The five new experiments are in, and their cards stand in Contents and in the Menu.
 
 # Duet, brief 13: the new widget, then the whole app
 
@@ -24,11 +24,22 @@ Known, so leave it out: Apple's list finds the widget under "Artificial Minds" a
 ## Job 2. Build 66, the whole app
 
 1. **The new press on buttons and rows** (Astra's Soft Press). Rows of the appendix, Share this article, Send, Run Pangram and the others in A Likely Story, Try again. A quick tap, a held one, a finger that slides off, a scroll that begins on one, two fast taps, a turn meanwhile, Reduce Motion, the largest text, a keyboard. Each acts once, at once, and nothing stays pressed. An appendix row opens as smoothly as before. Links that lead to another page have no press; that is meant.
-2. **The five new experiments,** if line 1 says that they are in: each one from its first screen to its end, on an iPhone and an iPad, with a turn in the middle, the largest text, no connection, and Back at every step.
+2. **The five new experiments are in:** each one from its first screen to its end, on an iPhone and an iPad, with a turn in the middle, the largest text, no connection, and Back at every step.
 3. **What was mended since build 65:** the numbers in Contents and the dot beside them; a tap on the clock, then away and back, and after a restart; a very fast throw to the end of an essay; an essay that is taken off the website while it is open; a page whose process the system ends; the logo at several text sizes, in a turn and under a finger; the first start on a new device when the website has a newer list than the app.
 4. **The way back,** your own table of brief 11, job 7, once more, short.
 5. **The eleven steps** of Submission/REVIEW-NOTES.md and the words of Submission/LISTING.md against the app, on one iPhone and one iPad.
 6. **An hour without a plan:** use it as a person who found it in the store today. Write down everything that made you stop.
+
+7. **The experiment cards** in Contents of Can Artificial Minds Feel? and in the Menu, under the articles: three and two on an iPhone, two in a row in the iPad's Contents, three in its Menu, plain rows at the accessibility text sizes. Each opens its own experiment, and the way back leads where you were. Load more pushes them down.
+
+## Known before job 2, so leave it out
+
+- The black buttons of the experiments show too little when they are pointed at or pressed. The head of Human or Machine? changes. Both are being worked on.
+- With larger text the grey frame of the Sources in Where the Light Begins runs through the words on an iPad upright, and "Susan Blackmore" is cut on a very small screen. Both are mended on the website and come into the app with the next import.
+- The website's own new menu and the cards in the page of the essay are not in the app yet.
+- In Human or Machine? the last guess counts. That is meant.
+
+This is a walk to find faults. Nobody mends anything while you walk: afterwards all faults go into one list, and the owner sets the order.
 
 ## As always
 
