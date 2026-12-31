@@ -544,44 +544,31 @@ final class ReadingTests: FingerCase {
         return words.frame.minY - bar
     }
 
-    private static let fingerScript = """
+    private static let placesScript = """
     (function () {
       if (!document.querySelector('.apx2-rowbtn')) return '';
-      if (!window.amFinger) {
-        window.amFinger = 'no finger yet';
-        window.amSizes = []; window.amWas = new Map();
-        amSizes.push('begins ' + Math.round(performance.now()) + ' tall ' + document.documentElement.scrollHeight + ' y ' + Math.round(scrollY));
-        var ro = new ResizeObserver(function (l) { l.forEach(function (x) { var e = x.target, h = e.getBoundingClientRect().height, w = amWas.get(e); amWas.set(e, h); if (w !== undefined && Math.abs(w - h) > 0.5 && amSizes.length < 40) amSizes.push(Math.round(performance.now()) + ' ' + e.tagName + '.' + String(e.className.baseVal === undefined ? e.className : e.className.baseVal).slice(0, 18) + ' ' + w.toFixed(1) + '>' + h.toFixed(1) + ' ' + e.textContent.trim().slice(0, 14)); }); });
-        document.querySelectorAll('body, main *, article *').forEach(function (e) { if (!e.closest('svg') || e.tagName === 'svg') ro.observe(e); });
-        var svg = 0;
-        var moves = [];
-        addEventListener('scroll', function () { moves.push(Math.round(performance.now()) + ':' + Math.round(scrollY)); if (moves.length > 6) moves.shift(); }, true);
-        addEventListener('touchstart', function (e) {
-          var t = e.touches[0], rows = Array.from(document.querySelectorAll('.apx2-rowbtn')).map(function (b) { var r = b.getBoundingClientRect(); return Math.round(r.top) + '-' + Math.round(r.bottom); });
-          var b = e.target.closest && e.target.closest('.apx2-rowbtn');
-          amFinger = 'finger at ' + Math.round(t.clientY) + ' at ' + Math.round(performance.now()) + ' on ' + (b ? b.textContent.trim().slice(0, 24) : e.target.tagName) + ', rows ' + rows.slice(0, 3).join(' ') + ', scroll ' + Math.round(scrollY) + ', last moves ' + moves.join(' ');
-        }, true);
-      }
-      return 'FINGER ' + amFinger + ' | SIZES ' + amSizes.join('; ');
+      return 'PLACES ' + Math.round(scrollY) + ' ' + JSON.stringify(Array.from(document.querySelectorAll('main h1, main h2, main h3, main p, main figcaption, .apx2-rowbtn')).filter(function (e) { return e.getClientRects().length && e.textContent.trim().length > 12; }).map(function (e) { var r = document.createRange(); r.selectNodeContents(e); var b = r.getClientRects()[0]; return [e.tagName.toLowerCase(), e.textContent.replace(/\\s+/g, ' ').trim().slice(0, 22), Math.round(b.top), Math.round(e.getBoundingClientRect().height)]; }));
     })()
     """
-    private func rowTries(_ n: Int) {
+    private func placesTries(_ n: Int, _ essay: Essay) {
         for k in 1...n {
-            launch(.fresh, environment: ["AM_PROBE": Self.fingerScript])
-            openEssay(.camera)
-            goToChapter("conclusion")
-            let first = partRow("How the adapters were trained")
-            bring(first, "the first row of the appendix")
-            let at = atRest(first)
-            tap(at: CGPoint(x: at.midX, y: at.midY))
-            sleep(1)
-            let said = trace.components(separatedBy: "\n").last { $0.contains("FINGER") } ?? "-"
-            XCTContext.runActivity(named: "kept") { _ in }
-            for part in ["TRY \(k) at \(at.minY) now \(first.frame.minY) "] + stride(from: 0, to: said.count, by: 320).map({ i in "  \(k) " + String(said.dropFirst(i).prefix(320)) }) { say(part) }
-            sleep(12)
-            say("TRY \(k) twelve seconds later the tool has the row at \(first.frame.minY)")
+            launch(.fresh, environment: ["AM_PROBE": Self.placesScript])
+            openEssay(essay)
+            sleep(3)
+            guard let line = trace.components(separatedBy: "\n").last(where: { $0.contains("PLACES") }), let from = line.range(of: "[["),
+                  let list = try? JSONSerialization.jsonObject(with: Data(line[from.lowerBound...].utf8)) as? [[Any]] else { say("TRY \(k) no list: \(trace.suffix(200))"); continue }
+            let items = pageItems()
+            var last = 0.0, told = 0, seen = 0
+            for row in list {
+                guard let words = row[1] as? String, let top = (row[2] as? NSNumber)?.doubleValue, let item = items.first(where: { $0.label.replacingOccurrences(of: "\u{00A0}", with: " ").hasPrefix(words) && $0.type != .other }) else { continue }
+                seen += 1
+                let off = item.frame.minY - top
+                if abs(off - last) > 3, told < 14 { told += 1; say("TRY \(k) from here the tool is off by \(Int(off.rounded())), before \(Int(last.rounded())): \(row[0]) '\(words)' at \(Int(top)), high \(row[3])") }
+                last = off
+            }
+            say("TRY \(k) \(essay.title): \(seen) of \(list.count) looked at, \(items.count) items, off at the end by \(Int(last.rounded()))")
         }
     }
-    func testRow1() { rowTries(4) }
-    func testRow2() { rowTries(4) }
+    func testPlaces1() { placesTries(7, .camera) }
+    func testPlaces2() { placesTries(3, .law); placesTries(3, .likelyStory) }
 }

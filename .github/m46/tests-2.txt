@@ -1,2 +1,2 @@
-ReadingTests/testRow1
-ReadingTests/testRow2
+ReadingTests/testPlaces1
+ReadingTests/testPlaces2
