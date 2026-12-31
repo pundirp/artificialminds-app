@@ -1305,9 +1305,10 @@ After Load more in the Menu no card takes a finger for 0.8 seconds (`MenuCards.s
 
 ## The header of the system's share sheet, 31 December 2026
 
-A picture is shared under its name and "Still Point Gallery, artificial-minds.org" (`Words.pictureFrom`), by the owner's word. The maker's name stays on the picture alone.
-On iOS 27.3 the system cuts the title to one line, so what stood after a line break in it was never seen, and writes the site of the link under it. For the address of a file it
-writes the file's name. `ShareSheet.Item` puts the words there (`originalURL`). What is shared is the item itself, the link. Essays and experiments have the system's own line.
+A picture is shared as an essay is: its name, and under it "artificial-minds.org", which the system writes by itself. The maker's name was in the header until today. Nobody saw it on
+iOS 27.3, since the system cuts the title to one line, but VoiceOver read it. By the owner's word it stands on the picture alone.
+The second line cannot hold "Still Point Gallery, artificial-minds.org". The one way to words of our own there is a made-up address of a file in `originalURL`, and the system passes that
+on to Messages. It was tried and left out: whatever stands in that field may leave the phone.
 
 ## The dates of the list, 31 December 2026
 

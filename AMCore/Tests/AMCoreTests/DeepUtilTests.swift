@@ -534,7 +534,7 @@ final class DeepWordsTests: XCTestCase {
         let all = [Words.appName, Words.Tab.home, Words.Tab.latest, Words.Tab.gallery, Words.Tab.experiments, Words.read,
                    Words.openGallery, Words.alsoInProject, Words.continueReading, Words.new, Words.updated, Words.share,
                    Words.copyLink, Words.linkCopied, Words.back, Words.close, Words.contents, Words.textSize, Words.search,
-                   Words.settings, Words.galleryName, Words.pictureFrom, Words.todaysPicture, Words.widgetName, Words.widgetDescription, Words.stillPoint, Words.fromTheEssay,
+                   Words.settings, Words.galleryName, Words.todaysPicture, Words.widgetName, Words.widgetDescription, Words.stillPoint, Words.fromTheEssay,
                    Words.fiveExperiments, Words.experiment, Words.offlineLine, Words.needsConnection, Words.didNotLoad,
                    Words.tryAgain, Words.firstVisitNeedsConnection, Words.essayWithdrawn, Words.pageWithdrawn, Words.keepForOffline,
                    Words.shareArticle, Words.sharePage, Words.keepGallery, Words.deviceFull, Words.savedToPhotos,

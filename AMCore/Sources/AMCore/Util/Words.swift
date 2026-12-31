@@ -45,8 +45,6 @@ public enum Words {
     public static func nextPicture(_ n: Int, of count: Int) -> String { "Next picture, \(n) of \(count)" }
     public static let settings = "Settings"
     public static let galleryName = "Still Point Gallery"
-    /// Under a picture's name in the system's share sheet: the owner's words, 31 December 2026.
-    public static let pictureFrom = "Still Point Gallery, artificial-minds.org"
     public static let todaysPicture = "Today's picture"
     /// What VoiceOver calls the picture viewer's line, in the website's own words. NEW STRING.
     public static let whereInCollection = "Where you are in the collection."

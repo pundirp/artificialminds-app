@@ -33,7 +33,7 @@ final class ShareTests: FingerCase {
     /// Paste in Search gives this link. What else a clipboard holds is nobody's business, and the logs are public.
     private func copied(_ link: String, _ what: String, line: UInt = #line) {
         let got = paste(into: app.textFields["search-field"].firstMatch, "the search field")
-        XCTAssertTrue(got == link, "\(what), and not \(["file:", Self.site].contains { got.hasPrefix($0) } ? got : "something else")", line: line)
+        XCTAssertTrue(got == link, what, line: line)
     }
 
     /// The share of red in Copy link's icon. The icon stands in the first 28 points of its row.
@@ -146,8 +146,7 @@ final class ShareTests: FingerCase {
     }
 
     /// A picture is shared from its viewer: Share in its menu opens the system's sheet, and again once that is put away. Its header has the picture's
-    /// name and where the picture hangs, and no maker. The words of the second line stand in a field for an address, so what is copied there is looked
-    /// at: it is the picture's own link.
+    /// name and the site's, and no maker. What is copied there is the picture's own link.
     func testAPictureIsSharedFromItsViewer() {
         launch(.fresh, [Self.namedPictures])
         guard let (tile, _, _) = openAPicture() else { return }
@@ -156,7 +155,7 @@ final class ShareTests: FingerCase {
             tap(inFront(buttons("More")), "More in the viewer, \(time)")
             tap(inFront(buttons("Share")), "Share in the viewer's menu, \(time)")
             appears(systemsSheet, "the system's own sheet, \(time)", within: 40)
-            until("the header names the picture and the gallery, and not '\(header)'") { header == name + " | Still Point Gallery, artificial-minds.org" }
+            until("the header names the picture and the site alone, and not '\(header)'") { header == name + " | artificial-minds.org" }
             if time == "a second time" { break }
             if isPad { tapAside() } else { pullDown(systemsSheet, by: window.height * 0.7) }
             goes(systemsSheet, "the system's own sheet, put away \(time)")

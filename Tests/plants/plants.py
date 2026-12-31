@@ -131,9 +131,9 @@ plant('contents-marks-nothing', 'ContentsTests/testAChapterLandsUnderTheBarAndIs
 plant('copy-link-says-nothing', 'ShareTests/testShareAtAnEssaysEndCopiesTheLinkAndSaysSo', 'Copy link gives no sign',
       ('App/Support/SharePanel.swift', '        state.copied = true\n', '        state.copied = TestSwitch.plant != "copy-link-says-nothing"\n'),
       says='Link copied')
-plant('share-sends-the-second-line', 'ShareTests/testAPictureIsSharedFromItsViewer', 'What is shared is the address that the header alone is made with',
-      ('App/Support/ShareSheet.swift', 'itemForActivityType t: UIActivity.ActivityType?) -> Any? { url }', 'itemForActivityType t: UIActivity.ActivityType?) -> Any? { TestSwitch.plant == "share-sends-the-second-line" ? URL(fileURLWithPath: from ?? "") : url }'),
-      says='the exact link of the picture')
+plant('share-names-the-maker', 'ShareTests/testAPictureIsSharedFromItsViewer', "The share sheet's header has the picture's maker again, as until 31 December",
+      ('App/Viewer/PictureViewer.swift', 'url: link, title: p.title, picture: p.smallFile)', 'url: link, title: p.title + (TestSwitch.plant == "share-names-the-maker" ? "\\n" + (p.maker ?? "") : ""), picture: p.smallFile)'),
+      says='the header names the picture and the site alone')
 plant('try-again-dead', 'ConnectionTests/testAPageThatDoesNotLoadSaysSoAndTriesAgain', 'Try again does nothing',
       ('App/Reader/ReaderView.swift', 'Button(Words.tryAgain) { retry() }', 'Button(Words.tryAgain) { if TestSwitch.plant != "try-again-dead" { retry() } }'),
       says='still there after')
