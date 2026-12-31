@@ -7,80 +7,83 @@
 "settle": 0.8
 },
 {
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
 "do": "tap",
-"name": "h",
-"label": "Home",
+"name": "e",
+"label": "Experiments",
 "type": "button",
-"settle": 1.5,
+"settle": 1.0,
 "shot": false
 },
 {
 "do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
+"name": "v1",
+"id": "experiment-mirror-search",
+"wait": 5,
+"settle": 2.0
 },
 {
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
+"do": "film",
+"name": "film-v",
+"settle": 0.5,
+"shot": false
 },
 {
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
+"do": "quick",
+"name": "s",
+"label": "Start",
+"settle": 0,
+"page": true
 },
 {
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
+"do": "quick",
+"name": "v1-1",
+"label": "Found it",
+"settle": 0,
+"page": true
 },
 {
-"do": "seq",
-"name": "sc025-0",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0
+"do": "quick",
+"name": "v1-2",
+"label": "Can’t find it",
+"settle": 0,
+"page": true
 },
 {
-"spot": "more",
-"at": 0.25,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
+"do": "quick",
+"name": "v1-3",
+"label": "I’m not sure",
+"settle": 0,
+"page": true
 },
 {
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
+"do": "quick",
+"name": "v1-4",
+"label": "Behind my eyes",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v1-5",
+"label": "Can’t find it",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v1-6",
+"label": "A thought",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v1-k",
+"label": "Keep it to myself",
+"settle": 1.2,
+"shot": true,
+"list": true,
+"page": true
 },
 {
 "do": "root",
@@ -90,73 +93,152 @@
 },
 {
 "do": "tap",
-"name": "h",
-"label": "Home",
+"name": "e",
+"label": "Experiments",
 "type": "button",
-"settle": 1.5,
+"settle": 1.0,
 "shot": false
 },
 {
 "do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
+"name": "v2",
+"id": "experiment-human-or-machine",
+"wait": 5,
+"settle": 2.0
 },
 {
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
+"do": "quick",
+"name": "s",
+"label": "Start",
+"settle": 0,
+"page": true
 },
 {
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
+"do": "quick",
+"name": "v2-g1",
+"label": "Human",
+"settle": 0,
+"page": true
 },
 {
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
+"do": "quick",
+"name": "v2-n1",
+"label": "Next",
+"settle": 0,
+"page": true
 },
 {
-"do": "seq",
-"name": "sc050-8",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0
+"do": "quick",
+"name": "v2-g2",
+"label": "Machine",
+"settle": 0,
+"page": true
 },
 {
-"spot": "more",
-"at": 0.5,
-"dy": -230,
-"secs": 0.25
-}
+"do": "quick",
+"name": "v2-n2",
+"label": "Next",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v2-g3",
+"label": "Human",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v2-n3",
+"label": "Next",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v2-g4",
+"label": "Machine",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v2-n4",
+"label": "Next",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v2-g5",
+"label": "Human",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v2-n5",
+"label": "Next",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v2-g6",
+"label": "Machine",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v2-n6",
+"label": "Next",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v2-g7",
+"label": "Human",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v2-n7",
+"label": "Next",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v2-g8",
+"label": "Machine",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v2-n8",
+"label": "See results",
+"settle": 0,
+"page": true
+},
+{
+"do": "shot",
+"name": "v2-end",
+"settle": 1.2,
+"shot": true,
+"page": true
+},
+{
+"do": "read",
+"name": "v2-score",
+"texts": [
+"You got"
 ],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
+"page": true
 },
 {
 "do": "root",
@@ -166,73 +248,64 @@
 },
 {
 "do": "tap",
-"name": "h",
-"label": "Home",
+"name": "e",
+"label": "Experiments",
 "type": "button",
-"settle": 1.5,
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
 "shot": false
 },
 {
 "do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
+"name": "v3",
+"id": "experiment-grammar-trap",
+"wait": 5,
+"settle": 2.0
 },
 {
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
+"do": "quick",
+"name": "v3-w1",
+"label": "Lift out “It”",
+"settle": 0,
+"page": true
 },
 {
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
+"do": "quick",
+"name": "v3-w2",
+"label": "Lift out “The lightning”",
+"settle": 0,
+"page": true
 },
 {
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
+"do": "quick",
+"name": "v3-w3",
+"label": "Lift out “I” from “I am reading this sentence”",
+"settle": 0,
+"page": true
 },
 {
-"do": "seq",
-"name": "sc070-16",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0
+"do": "quick",
+"name": "v3-w4",
+"label": "Lift out “I” from “I feel curious”",
+"settle": 0,
+"page": true
 },
 {
-"spot": "more",
-"at": 0.7,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
+"do": "quick",
+"name": "v3-m",
+"label": "What does this mean?",
+"settle": 1.2,
+"shot": true,
+"page": true
 },
 {
 "do": "root",
@@ -242,73 +315,92 @@
 },
 {
 "do": "tap",
-"name": "h",
-"label": "Home",
+"name": "e",
+"label": "Experiments",
 "type": "button",
-"settle": 1.5,
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
 "shot": false
 },
 {
 "do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
+"name": "v4",
+"id": "experiment-stitched-movie",
+"wait": 5,
+"settle": 2.0
 },
 {
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
+"do": "quick",
+"name": "s",
+"label": "Start",
+"settle": 0,
+"page": true
 },
 {
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
+"do": "quick",
+"name": "v4-s1",
+"label": "Show me",
+"settle": 0,
+"page": true
 },
 {
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
+"do": "quick",
+"name": "v4-n1",
+"label": "Next picture",
+"settle": 0,
+"page": true
 },
 {
-"do": "seq",
-"name": "sc120-24",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0
+"do": "quick",
+"name": "v4-s2",
+"label": "Show me",
+"settle": 0,
+"page": true
 },
 {
-"spot": "more",
-"at": 1.2,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
+"do": "quick",
+"name": "v4-n2",
+"label": "Next picture",
+"settle": 0,
+"page": true
 },
 {
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
+"do": "quick",
+"name": "v4-s3",
+"label": "Show me",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v4-n3",
+"label": "Go to part 2",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v4-g",
+"label": "Close all the gaps",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v4-m",
+"label": "What does this mean?",
+"settle": 1.2,
+"shot": true,
+"page": true
 },
 {
 "do": "root",
@@ -318,1047 +410,60 @@
 },
 {
 "do": "tap",
-"name": "h",
-"label": "Home",
+"name": "e",
+"label": "Experiments",
 "type": "button",
-"settle": 1.5,
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
 "shot": false
 },
 {
 "do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
+"name": "v5",
+"id": "experiment-where-the-light-begins",
+"wait": 5,
+"settle": 2.0
 },
 {
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
+"do": "line",
+"name": "v5-b",
+"which": "black",
+"to": 4,
+"settle": 0,
+"after": 0.45,
+"page": true
 },
 {
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
+"do": "line",
+"name": "v5-r",
+"which": "red",
+"to": 7,
+"settle": 0,
+"after": 0.45,
+"page": true
 },
 {
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
+"do": "quick",
+"name": "v5-m",
+"label": "What does this mean?",
+"settle": 1.2,
+"shot": true,
+"page": true
 },
 {
-"do": "seq",
-"name": "sc025-32",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.25,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
+"do": "cut",
+"name": "cut",
+"settle": 0.2,
 "shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "sc050-40",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.5,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "sc120-48",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 1.2,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "scnone-1",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "scnone-2",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-}
-],
-"max": [
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "sc025-0",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.25,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "sc050-8",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.5,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "sc070-16",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.7,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "sc120-24",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 1.2,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "sc025-32",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.25,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "sc050-40",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.5,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "sc120-48",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 1.2,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "scnone-1",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "scnone-2",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
 },
 {
 "do": "root",
@@ -1382,10 +487,17 @@
 },
 {
 "do": "tap",
-"name": "sf",
+"name": "f-first",
 "id": "experiment-mirror-search",
 "wait": 5,
-"settle": 2.0
+"settle": 2.0,
+"shot": true
+},
+{
+"do": "list",
+"name": "f-first-l",
+"page": true,
+"settle": 0
 },
 {
 "do": "tap",
@@ -1395,874 +507,65 @@
 "page": true
 },
 {
+"do": "film",
+"name": "film-f-mirror",
+"settle": 0.5,
+"shot": false
+},
+{
 "do": "tap",
-"name": "s1",
+"name": "f-a1",
 "label": "Found it",
-"settle": 0.9,
+"settle": 1.7,
 "page": true
 },
 {
 "do": "tap",
-"name": "s2",
+"name": "f-a2",
 "label": "Can’t find it",
-"settle": 0.9,
+"settle": 1.7,
 "page": true
 },
 {
 "do": "tap",
-"name": "s3",
+"name": "f-a3",
 "label": "I’m not sure",
-"settle": 0.9,
+"settle": 1.7,
 "page": true
 },
 {
 "do": "tap",
-"name": "s4",
+"name": "f-a4",
 "label": "Behind my eyes",
-"settle": 0.9,
+"settle": 1.7,
 "page": true
 },
 {
 "do": "tap",
-"name": "s5",
+"name": "f-a5",
 "label": "Can’t find it",
-"settle": 0.9,
+"settle": 1.7,
 "page": true
 },
 {
 "do": "tap",
-"name": "s6",
+"name": "f-a6",
 "label": "A thought",
-"settle": 0.9,
+"settle": 1.7,
 "page": true
 },
 {
-"do": "tap",
-"name": "sf-field",
-"type": "field",
-"settle": 1.5,
-"page": true
+"do": "cut",
+"name": "cut",
+"settle": 0.2,
+"shot": false
 },
 {
-"do": "type",
-"name": "sf-t",
-"text": "When I look for the one who is looking I only ever find another look, and then a small warm feeling somewhere behind my eyes",
-"settle": 1,
-"page": true
-},
-{
-"do": "spot",
-"name": "sf-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "keyboard",
-"name": "sf-kb",
-"page": true,
-"settle": 0
-},
-{
-"do": "shot",
-"name": "sf-rest",
-"settle": 0.3
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "sf1-side",
-"settle": 2.2
-},
-{
-"do": "shot",
-"name": "sf1-side",
-"settle": 0
-},
-{
-"do": "type",
-"name": "sf1-letter",
-"text": " b",
-"settle": 1.5,
+"do": "count",
+"name": "f-s7",
+"settle": 0,
 "shot": true,
 "page": true
-},
-{
-"do": "spot",
-"name": "sf1-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "sf1-up",
-"settle": 0.3,
-"burst": 14,
-"gap": 0.05
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "sf2-side",
-"settle": 2.2
-},
-{
-"do": "shot",
-"name": "sf2-side",
-"settle": 0
-},
-{
-"do": "type",
-"name": "sf2-letter",
-"text": " b",
-"settle": 1.5,
-"shot": true,
-"page": true
-},
-{
-"do": "spot",
-"name": "sf2-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "sf2-up",
-"settle": 0.3,
-"burst": 14,
-"gap": 0.05
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "sf3-side",
-"settle": 2.2
-},
-{
-"do": "shot",
-"name": "sf3-side",
-"settle": 0
-},
-{
-"do": "type",
-"name": "sf3-letter",
-"text": " b",
-"settle": 1.5,
-"shot": true,
-"page": true
-},
-{
-"do": "spot",
-"name": "sf3-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "sf3-up",
-"settle": 0.3,
-"burst": 14,
-"gap": 0.05
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-}
-],
-"duo": [
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "sc025-0",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.25,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "sc050-8",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.5,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "sc070-16",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.7,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "sc120-24",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 1.2,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "sc025-32",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.25,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "sc050-40",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.5,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "sc120-48",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 1.2,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "scnone-1",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "scnone-2",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
 },
 {
 "do": "root",
@@ -2280,197 +583,302 @@
 },
 {
 "do": "tap",
-"name": "sf",
-"id": "experiment-mirror-search",
+"name": "c",
+"id": "experiment-human-or-machine",
 "wait": 5,
-"settle": 2.0
+"settle": 2.0,
+"shot": false
 },
 {
 "do": "tap",
 "name": "s",
 "label": "Start",
-"settle": 1,
+"settle": 1.0,
+"page": true
+},
+{
+"do": "film",
+"name": "film-f-cards",
+"settle": 0.5,
+"shot": false
+},
+{
+"do": "card",
+"name": "f-g1",
+"want": "right",
+"settle": 1.3,
 "page": true
 },
 {
 "do": "tap",
-"name": "s1",
-"label": "Found it",
-"settle": 0.9,
+"name": "f-n1",
+"label": "Next",
+"settle": 1.3,
+"page": true
+},
+{
+"do": "card",
+"name": "f-g2",
+"want": "right",
+"settle": 1.3,
 "page": true
 },
 {
 "do": "tap",
-"name": "s2",
-"label": "Can’t find it",
-"settle": 0.9,
+"name": "f-n2",
+"label": "Next",
+"settle": 1.3,
+"page": true
+},
+{
+"do": "card",
+"name": "f-g3",
+"want": "right",
+"settle": 1.3,
 "page": true
 },
 {
 "do": "tap",
-"name": "s3",
-"label": "I’m not sure",
-"settle": 0.9,
+"name": "f-n3",
+"label": "Next",
+"settle": 1.3,
+"page": true
+},
+{
+"do": "cut",
+"name": "cut",
+"settle": 0.2,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
+"shot": false
+},
+{
+"do": "tap",
+"name": "c",
+"id": "experiment-stitched-movie",
+"wait": 5,
+"settle": 2.0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2,
+"page": true
+},
+{
+"do": "film",
+"name": "film-f-movie",
+"settle": 0.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 1.2,
 "page": true
 },
 {
 "do": "tap",
-"name": "s4",
-"label": "Behind my eyes",
-"settle": 0.9,
+"name": "f-p0",
+"label": "Next picture",
+"settle": 1.6,
 "page": true
 },
 {
 "do": "tap",
-"name": "s5",
-"label": "Can’t find it",
-"settle": 0.9,
+"name": "x",
+"label": "Show me",
+"settle": 1.2,
 "page": true
 },
 {
 "do": "tap",
-"name": "s6",
-"label": "A thought",
-"settle": 0.9,
+"name": "f-p1",
+"label": "Next picture",
+"settle": 1.6,
 "page": true
 },
 {
 "do": "tap",
-"name": "sf-field",
-"type": "field",
-"settle": 1.5,
+"name": "x",
+"label": "Show me",
+"settle": 1.2,
 "page": true
 },
 {
-"do": "type",
-"name": "sf-t",
-"text": "When I look for the one who is looking I only ever find another look, and then a small warm feeling somewhere behind my eyes",
-"settle": 1,
+"do": "tap",
+"name": "f-p2",
+"label": "Go to part 2",
+"settle": 1.6,
 "page": true
 },
 {
-"do": "spot",
-"name": "sf-box",
-"page": true,
-"as": "f",
-"type": "field",
-"settle": 0
+"do": "cut",
+"name": "cut",
+"settle": 0.2,
+"shot": false
 },
 {
-"do": "keyboard",
-"name": "sf-kb",
-"page": true,
-"settle": 0
+"do": "count",
+"name": "f-part2",
+"settle": 0,
+"shot": true,
+"page": true
 },
 {
-"do": "shot",
-"name": "sf-rest",
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "until",
+"id": "tile-10",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-10",
+"shot": false,
 "settle": 0.3
 },
 {
-"do": "rotate",
-"to": "left",
-"name": "sf1-side",
-"settle": 2.2
+"do": "tap",
+"name": "sh-in-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "sh-in",
+"hit": true,
+"shot": false
 },
 {
-"do": "shot",
-"name": "sf1-side",
-"settle": 0
-},
-{
-"do": "type",
-"name": "sf1-letter",
-"text": " b",
+"do": "fling",
+"times": 45,
+"name": "ff",
 "settle": 1.5,
-"shot": true,
-"page": true
+"shot": false
 },
 {
-"do": "spot",
-"name": "sf1-box",
+"do": "film",
+"name": "home-sh",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "wait",
+"seconds": 0.5,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "quick",
+"name": "sh1",
 "page": true,
-"as": "f",
-"type": "field",
+"has": "Share this article",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "tap",
+"name": "sc",
+"id": "share-close",
+"wait": 2,
+"settle": 1,
+"shot": false
+},
+{
+"do": "wait",
+"seconds": 0.5,
+"name": "w",
+"shot": false,
 "settle": 0
 },
 {
-"do": "rotate",
-"to": "portrait",
-"name": "sf1-up",
-"settle": 0.3,
-"burst": 14,
-"gap": 0.05
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "sf2-side",
-"settle": 2.2
-},
-{
-"do": "shot",
-"name": "sf2-side",
-"settle": 0
-},
-{
-"do": "type",
-"name": "sf2-letter",
-"text": " b",
-"settle": 1.5,
-"shot": true,
-"page": true
-},
-{
-"do": "spot",
-"name": "sf2-box",
+"do": "quick",
+"name": "sh2",
 "page": true,
-"as": "f",
-"type": "field",
+"has": "Share this article",
+"settle": 1.4,
+"shot": true
+},
+{
+"do": "tap",
+"name": "sc",
+"id": "share-close",
+"wait": 2,
+"settle": 1,
+"shot": false
+},
+{
+"do": "wait",
+"seconds": 0.5,
+"name": "w",
+"shot": false,
 "settle": 0
 },
 {
-"do": "rotate",
-"to": "portrait",
-"name": "sf2-up",
-"settle": 0.3,
-"burst": 14,
-"gap": 0.05
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "sf3-side",
-"settle": 2.2
-},
-{
-"do": "shot",
-"name": "sf3-side",
-"settle": 0
-},
-{
-"do": "type",
-"name": "sf3-letter",
-"text": " b",
-"settle": 1.5,
-"shot": true,
-"page": true
-},
-{
-"do": "spot",
-"name": "sf3-box",
+"do": "quick",
+"name": "sh3",
 "page": true,
-"as": "f",
-"type": "field",
-"settle": 0
+"has": "Share this article",
+"settle": 1.4,
+"shot": true
 },
 {
-"do": "rotate",
-"to": "portrait",
-"name": "sf3-up",
-"settle": 0.3,
-"burst": 14,
-"gap": 0.05
+"do": "tap",
+"name": "sc",
+"id": "share-close",
+"wait": 2,
+"settle": 1,
+"shot": false
+},
+{
+"do": "cut",
+"name": "cut",
+"shot": false,
+"settle": 0.3
 },
 {
 "do": "root",
@@ -2487,6 +895,84 @@
 "settle": 0.8
 },
 {
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "v1",
+"id": "experiment-mirror-search",
+"wait": 5,
+"settle": 2.0
+},
+{
+"do": "film",
+"name": "film-v",
+"settle": 0.5,
+"shot": false
+},
+{
+"do": "quick",
+"name": "s",
+"label": "Start",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v1-1",
+"label": "Found it",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v1-2",
+"label": "Can’t find it",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v1-3",
+"label": "I’m not sure",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v1-4",
+"label": "Behind my eyes",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v1-5",
+"label": "Can’t find it",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v1-6",
+"label": "A thought",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v1-k",
+"label": "Keep it to myself",
+"settle": 1.2,
+"shot": true,
+"list": true,
+"page": true
+},
+{
 "do": "root",
 "name": "root",
 "shot": false,
@@ -2494,664 +980,792 @@
 },
 {
 "do": "tap",
-"name": "h",
-"label": "Home",
-"settle": 1.5,
+"name": "e",
+"label": "Experiments",
+"settle": 1.0,
 "shot": false
 },
 {
 "do": "tap",
-"name": "m",
+"name": "v2",
+"id": "experiment-human-or-machine",
+"wait": 5,
+"settle": 2.0
+},
+{
+"do": "quick",
+"name": "s",
+"label": "Start",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v2-g1",
+"label": "Human",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v2-n1",
+"label": "Next",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v2-g2",
+"label": "Machine",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v2-n2",
+"label": "Next",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v2-g3",
+"label": "Human",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v2-n3",
+"label": "Next",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v2-g4",
+"label": "Machine",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v2-n4",
+"label": "Next",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v2-g5",
+"label": "Human",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v2-n5",
+"label": "Next",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v2-g6",
+"label": "Machine",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v2-n6",
+"label": "Next",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v2-g7",
+"label": "Human",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v2-n7",
+"label": "Next",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v2-g8",
+"label": "Machine",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v2-n8",
+"label": "See results",
+"settle": 0,
+"page": true
+},
+{
+"do": "shot",
+"name": "v2-end",
+"settle": 1.2,
+"shot": true,
+"page": true
+},
+{
+"do": "read",
+"name": "v2-score",
+"texts": [
+"You got"
+],
+"page": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
+"shot": false
+},
+{
+"do": "tap",
+"name": "v3",
+"id": "experiment-grammar-trap",
+"wait": 5,
+"settle": 2.0
+},
+{
+"do": "quick",
+"name": "v3-w1",
+"label": "Lift out “It”",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v3-w2",
+"label": "Lift out “The lightning”",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v3-w3",
+"label": "Lift out “I” from “I am reading this sentence”",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v3-w4",
+"label": "Lift out “I” from “I feel curious”",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v3-m",
+"label": "What does this mean?",
+"settle": 1.2,
+"shot": true,
+"page": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
+"shot": false
+},
+{
+"do": "tap",
+"name": "v4",
+"id": "experiment-stitched-movie",
+"wait": 5,
+"settle": 2.0
+},
+{
+"do": "quick",
+"name": "s",
+"label": "Start",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v4-s1",
+"label": "Show me",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v4-n1",
+"label": "Next picture",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v4-s2",
+"label": "Show me",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v4-n2",
+"label": "Next picture",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v4-s3",
+"label": "Show me",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v4-n3",
+"label": "Go to part 2",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v4-g",
+"label": "Close all the gaps",
+"settle": 0,
+"page": true
+},
+{
+"do": "quick",
+"name": "v4-m",
+"label": "What does this mean?",
+"settle": 1.2,
+"shot": true,
+"page": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
+"shot": false
+},
+{
+"do": "tap",
+"name": "v5",
+"id": "experiment-where-the-light-begins",
+"wait": 5,
+"settle": 2.0
+},
+{
+"do": "line",
+"name": "v5-b",
+"which": "black",
+"to": 4,
+"settle": 0,
+"after": 0.45,
+"page": true
+},
+{
+"do": "line",
+"name": "v5-r",
+"which": "red",
+"to": 7,
+"settle": 0,
+"after": 0.45,
+"page": true
+},
+{
+"do": "quick",
+"name": "v5-m",
+"label": "What does this mean?",
+"settle": 1.2,
+"shot": true,
+"page": true
+},
+{
+"do": "cut",
+"name": "cut",
+"settle": 0.2,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "f-first",
+"id": "experiment-mirror-search",
+"wait": 5,
+"settle": 2.0,
+"shot": true
+},
+{
+"do": "list",
+"name": "f-first-l",
+"page": true,
+"settle": 0
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1,
+"page": true
+},
+{
+"do": "film",
+"name": "film-f-mirror",
+"settle": 0.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "f-a1",
+"label": "Found it",
+"settle": 1.7,
+"page": true
+},
+{
+"do": "tap",
+"name": "f-a2",
+"label": "Can’t find it",
+"settle": 1.7,
+"page": true
+},
+{
+"do": "tap",
+"name": "f-a3",
+"label": "I’m not sure",
+"settle": 1.7,
+"page": true
+},
+{
+"do": "tap",
+"name": "f-a4",
+"label": "Behind my eyes",
+"settle": 1.7,
+"page": true
+},
+{
+"do": "tap",
+"name": "f-a5",
+"label": "Can’t find it",
+"settle": 1.7,
+"page": true
+},
+{
+"do": "tap",
+"name": "f-a6",
+"label": "A thought",
+"settle": 1.7,
+"page": true
+},
+{
+"do": "cut",
+"name": "cut",
+"settle": 0.2,
+"shot": false
+},
+{
+"do": "count",
+"name": "f-s7",
+"settle": 0,
+"shot": true,
+"page": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "c",
+"id": "experiment-human-or-machine",
+"wait": 5,
+"settle": 2.0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0,
+"page": true
+},
+{
+"do": "film",
+"name": "film-f-cards",
+"settle": 0.5,
+"shot": false
+},
+{
+"do": "card",
+"name": "f-g1",
+"want": "right",
+"settle": 1.3,
+"page": true
+},
+{
+"do": "tap",
+"name": "f-n1",
+"label": "Next",
+"settle": 1.3,
+"page": true
+},
+{
+"do": "card",
+"name": "f-g2",
+"want": "right",
+"settle": 1.3,
+"page": true
+},
+{
+"do": "tap",
+"name": "f-n2",
+"label": "Next",
+"settle": 1.3,
+"page": true
+},
+{
+"do": "card",
+"name": "f-g3",
+"want": "right",
+"settle": 1.3,
+"page": true
+},
+{
+"do": "tap",
+"name": "f-n3",
+"label": "Next",
+"settle": 1.3,
+"page": true
+},
+{
+"do": "cut",
+"name": "cut",
+"settle": 0.2,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
+"shot": false
+},
+{
+"do": "tap",
+"name": "c",
+"id": "experiment-stitched-movie",
+"wait": 5,
+"settle": 2.0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2,
+"page": true
+},
+{
+"do": "film",
+"name": "film-f-movie",
+"settle": 0.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 1.2,
+"page": true
+},
+{
+"do": "tap",
+"name": "f-p0",
+"label": "Next picture",
+"settle": 1.6,
+"page": true
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 1.2,
+"page": true
+},
+{
+"do": "tap",
+"name": "f-p1",
+"label": "Next picture",
+"settle": 1.6,
+"page": true
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 1.2,
+"page": true
+},
+{
+"do": "tap",
+"name": "f-p2",
+"label": "Go to part 2",
+"settle": 1.6,
+"page": true
+},
+{
+"do": "cut",
+"name": "cut",
+"settle": 0.2,
+"shot": false
+},
+{
+"do": "count",
+"name": "f-part2",
+"settle": 0,
+"shot": true,
+"page": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
 "label": "Menu",
 "type": "button",
 "shot": false,
-"settle": 1.3,
-"wait": 2
+"settle": 1.0
+},
+{
+"do": "tap",
+"name": "menu-all",
+"id": "menu-more",
+"wait": 1.5,
+"shot": false,
+"settle": 0.8
 },
 {
 "do": "until",
-"id": "menu-more",
-"name": "see",
+"id": "tile-10",
+"from": 0.62,
+"to": 0.4,
 "max": 14,
-"from": 0.7,
-"to": 0.45,
+"name": "menu-to-10",
 "shot": false,
-"settle": 0.5
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "sh-in-open",
+"id": "tile-10",
+"settle": 2.5,
+"need": true,
+"group": "sh-in",
+"hit": true,
+"shot": false
+},
+{
+"do": "fling",
+"times": 45,
+"name": "ff",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "film",
+"name": "home-sh",
+"shot": false,
+"settle": 0.8
 },
 {
 "do": "wait",
-"seconds": 1,
+"seconds": 0.5,
 "name": "w",
 "shot": false,
 "settle": 0
 },
 {
-"do": "spot",
-"name": "sp",
+"do": "quick",
+"name": "sh1",
 "page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "sc025-0",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.25,
-"dy": -230,
-"secs": 0.25
-}
-],
+"has": "Share this article",
 "settle": 1.4,
 "shot": true
 },
 {
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
 "do": "tap",
-"name": "h",
-"label": "Home",
-"settle": 1.5,
+"name": "sc",
+"id": "share-close",
+"wait": 2,
+"settle": 1,
 "shot": false
 },
 {
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
 "do": "wait",
-"seconds": 1,
+"seconds": 0.5,
 "name": "w",
 "shot": false,
 "settle": 0
 },
 {
-"do": "spot",
-"name": "sp",
+"do": "quick",
+"name": "sh2",
 "page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "sc050-8",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.5,
-"dy": -230,
-"secs": 0.25
-}
-],
+"has": "Share this article",
 "settle": 1.4,
 "shot": true
 },
 {
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
 "do": "tap",
-"name": "h",
-"label": "Home",
-"settle": 1.5,
+"name": "sc",
+"id": "share-close",
+"wait": 2,
+"settle": 1,
 "shot": false
 },
 {
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
 "do": "wait",
-"seconds": 1,
+"seconds": 0.5,
 "name": "w",
 "shot": false,
 "settle": 0
 },
 {
-"do": "spot",
-"name": "sp",
+"do": "quick",
+"name": "sh3",
 "page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "sc070-16",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.7,
-"dy": -230,
-"secs": 0.25
-}
-],
+"has": "Share this article",
 "settle": 1.4,
 "shot": true
 },
 {
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
 "do": "tap",
-"name": "h",
-"label": "Home",
-"settle": 1.5,
+"name": "sc",
+"id": "share-close",
+"wait": 2,
+"settle": 1,
 "shot": false
 },
 {
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
+"do": "cut",
+"name": "cut",
 "shot": false,
-"settle": 1.3,
-"wait": 2
+"settle": 0.3
 },
 {
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
+"do": "root",
+"name": "root",
 "shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "sc120-24",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 1.2,
-"dy": -230,
-"secs": 0.25
+"settle": 0.8
 }
 ],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "sc025-32",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.25,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "sc050-40",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 0.5,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "sc120-48",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0
-},
-{
-"spot": "more",
-"at": 1.2,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "scnone-1",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.3,
-"wait": 2
-},
-{
-"do": "until",
-"id": "menu-more",
-"name": "see",
-"max": 14,
-"from": 0.7,
-"to": 0.45,
-"shot": false,
-"settle": 0.5
-},
-{
-"do": "wait",
-"seconds": 1,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "spot",
-"name": "sp",
-"page": true,
-"app": true,
-"as": "more",
-"has": "Load more",
-"type": "button",
-"settle": 0
-},
-{
-"do": "seq",
-"name": "scnone-2",
-"page": true,
-"app": true,
-"taps": [
-{
-"spot": "more",
-"at": 0,
-"dy": -230,
-"secs": 0.25
-}
-],
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-}
-]
+"ipad": []
 }

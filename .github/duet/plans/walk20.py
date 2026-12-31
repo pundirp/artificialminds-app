@@ -49,7 +49,7 @@ def shuts():   # Load more, Close within the 0.8 seconds, the Menu again, a card
     for j,(c,m,t) in enumerate(((.25,.85,1.5),(.25,.7,1.2),(.4,1.0,1.6),(.15,.6,1.1)),1): a+=opened()+[AP("seq","shut%d"%j,taps=[SP("more",0),SP("shut",c),SP("menu",m),SP("card",t)],settle=2.4,shot=True)]
     for j in (1,2): a+=opened()+[AP("seq","shutslow%d"%j,taps=[SP("more",0),SP("shut",.3)],settle=.6,shot=True),w.MENU("shutslow%d-menu"%j,shot=True),AP("tap","shutslow%d-card"%j,has="Can Artificial Minds Feel",type="button",settle=2.4,shot=True)]
     return a+[w.ROOT]
-def loadvo(): return opened()+[AP("vo","vl-more",label="Load more",settle=0),AP("vo","vl-card",label="A Likely Story",settle=2.5,shot=True)]+opened()+[AP("vo","vl-more2",label="Load more",settle=.1),SPK("vl-stops"),AP("vo","vl-card2",label="A Likely Story",settle=2.5,shot=True),w.ROOT]
+def loadvo(): return opened()+[AP("vo","vl-more",label="Load more",settle=0),AP("vo","vl-card",label="5, A Likely Story",settle=2.5,shot=True)]+opened()+[AP("vo","vl-more2",label="Load more",settle=.1),SPK("vl-stops"),AP("vo","vl-card2",label="5, A Likely Story",settle=2.5,shot=True),w.ROOT]
 P["load"]=[{k:PAD(k,A_+loads()) for k in D4},{k:PAD(k,shuts()+loadvo()) for k in D4}]
 P["load"][0]["ipad"]=PAD("ipad",A_+loads())
 P["load"][1]["ipad"]=PAD("ipad",shuts()+loadvo())
@@ -91,7 +91,8 @@ def scrolls(p="sc"):   # Load more, then a finger that scrolls the cards after t
     for j in (1,2): a+=opened()+[AP("seq",p+"none-%d"%j,taps=[SP("more",0,**D)],settle=1.4,shot=True)]
     return a+[w.ROOT]
 P["place"].append({"se":scrolls(),"max":scrolls(),"duo":scrolls(),"mini":PAD("mini",scrolls())})
-P["five"].append({"se":PAD("se",sidefour()),"mini":PAD("mini",sidefour())})
+P["five"].append({"se":PAD("se",sidefour()),"mini":PAD("mini",sidefour())}); P["five"][2]={k:PAD(k,loadvo())+P["five"][2][k] for k in P["five"][2]}
 P["place"].append({"se":[],"max":sidefour(),"duo":sidefour(),"mini":[]})
 _p=P["place"]; P["place"]=[_p[0],{k:_p[3][k]+_p[4][k] for k in D4},_p[1],_p[2]]
+_f=P["five"]; P["rest"]=[dict(_f[0],ipad=P["pane"][0]["ipad"]),dict(_f[1],ipad=[]),dict(_f[2],ipad=PAD("ipad",loadvo()+scrolls())),{"se":[],"mini":P["pane"][0]["mini"][2:],"ipad":[]}]
 if __name__=="__main__": q.write(sys.argv[1],sys.argv[2],"live" in sys.argv)
