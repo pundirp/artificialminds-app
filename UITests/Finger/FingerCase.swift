@@ -29,14 +29,13 @@ class FingerCase: XCTestCase {
         super.tearDown()
     }
 
-    /// The screen at the moment of a failure is kept with the result.
+    /// The screen at the moment of a failure is kept with the result, also when the app is no longer there: then it shows what is.
     override func record(_ issue: XCTIssue) {
-        if app?.state == .runningForeground {
-            let a = XCTAttachment(screenshot: app.screenshot())
-            a.name = "at-the-failure"
-            a.lifetime = .keepAlways
-            add(a)
-        }
+        let a = XCTAttachment(screenshot: app?.state == .runningForeground ? app.screenshot() : XCUIScreen.main.screenshot())
+        a.name = "at-the-failure"
+        a.lifetime = .keepAlways
+        add(a)
+        if app?.state != .runningForeground { say("at the failure the app is not in front, its state is \(app?.state.rawValue ?? 0)") }
         super.record(issue)
     }
 

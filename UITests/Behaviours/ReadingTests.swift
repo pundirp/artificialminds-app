@@ -174,10 +174,15 @@ final class ReadingTests: FingerCase {
         for essay in Essay.all.prefix(6) { check(essay) }
     }
 
-    /// The other essays, and by their rows in Settings the privacy policy, and About with its globe, which turns.
-    func testTheOtherPagesHoldInTheApp() throws {
+    /// The other essays.
+    func testTheOtherEssaysHoldInTheApp() throws {
         launch(environment: ["AM_PROBE": try Self.layoutScript()])
         for essay in Essay.all.dropFirst(6) { check(essay) }
+    }
+
+    /// The privacy policy, by its row in Settings, and About with its globe, which turns.
+    func testTheOtherPagesHoldInTheApp() throws {
+        launch(environment: ["AM_PROBE": try Self.layoutScript()])
         let list = openSettings(), row = buttons("Privacy policy").firstMatch
         bring(row, "Privacy policy in Settings", in: list)
         tap(row, "Privacy policy in Settings")

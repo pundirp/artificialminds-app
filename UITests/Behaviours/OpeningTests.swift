@@ -82,17 +82,13 @@ final class OpeningTests: FingerCase {
         XCTAssertTrue(left.ended.hasPrefix("away"), "leaving while the app loads ends it, and not '\(left.ended)'")
         XCTAssertEqual(left.began, 1, "it does not begin again on the way back")
         XCTAssertFalse(left.stands, "nothing of it stands over Home then")
-
-        eachLetterGivesUnderItsDot()
-
-        if isPad { onItsSideItCoversTheTabsToo() }
     }
 
     /// The opening is stopped at five of its moments. Where the top of an i stands at rest there is paper while its dot presses it down: on
     /// the first i 43 milliseconds after its dot lands at 1273, on the last after 1298 and on the middle one after 1357. Before and at the
     /// end all three stand whole. The d beside them never moves: it says that the name is there. The numbers are places in the drawing of
     /// the name, 2203 by 276.
-    private func eachLetterGivesUnderItsDot() {
+    func testEachLetterGivesUnderItsDot() {
         for (moment, gives) in [(1240, nil), (1316, 0), (1341, 2), (1400, 1), (1900, nil)] as [(Int, Int?)] {
             launch(.fresh, Self.asked + ["-uiTestingOpeningAt", "\(moment)"])
             let name = told().name, k = name.width / 2203
@@ -110,6 +106,7 @@ final class OpeningTests: FingerCase {
                 }
             }
         }
+        if isPad { onItsSideItCoversTheTabsToo() }
     }
 
     /// On its side an iPad has the system's column of tabs beside Home. The opening is white over it as well, its drop and its name keep
