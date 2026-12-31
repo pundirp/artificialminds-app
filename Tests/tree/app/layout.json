@@ -14,7 +14,7 @@
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTheMenuAtTheLargestText", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "no-word-broken",
-      "says": "No title on Home or in the Menu breaks inside a word, and a one-line title stands level with its picture.",
+      "says": "No title on Home or in the Menu breaks inside a word, a one-line title stands level with its picture, and the experiments in the Menu have their names whole, in cards and at an accessibility size in plain rows.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/LargestTextTests/testNoTitleIsBrokenInsideAWord", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
     { "id": "ipad-tabs-stay",

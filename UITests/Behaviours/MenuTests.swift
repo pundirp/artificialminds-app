@@ -233,7 +233,7 @@ final class MenuTests: FingerCase {
         openMenu()
         check(Array(1...few), "over article 3, which is among the first")
         XCTAssertTrue(app.buttons["tile-" + Essay.law.id].firstMatch.isSelected, "the open article is marked")
-        experimentCards("menu-", inARow: 3, in: list, margins: list.minX...list.maxX) { _ = openMenu() }
+        experimentCards("menu-", inARow: 3, in: list, margins: list.minX...list.maxX, opens: [])
     }
 
     /// Top of page takes a page that was read to its start and closes the Menu. Contents closes it and opens the contents,
