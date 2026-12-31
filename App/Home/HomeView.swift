@@ -701,6 +701,8 @@ struct HomeBands: View {
     /// at once, with no travel.
     func toggle(_ card: HomeCard, _ proxy: ScrollViewProxy) {
         let closing = open == card.id
+        // Scratch: the logo is pressed so many milliseconds after the card's tap.
+        if let ms = ProcessInfo.processInfo.environment["AM_FIGHT"].flatMap({ Int($0) }) { DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(ms)) { model.goHome() } }
         if reduceMotion {
             open = closing ? nil : card.id
             model.openHomeCard = open
