@@ -1,4 +1,3 @@
-The live menu on a Mac, brief 17: one small fault for a picture
-set: mac17.py engine side
-set: mac17.py safari side
-try 7
+The live menu on a Mac, brief 17: the widest windows
+set: mac17.py engine widest
+try 8
