@@ -27,6 +27,7 @@ def press(w,sel,k=0,wait=.7):
     time.sleep(.15); w.mouse([{"type":"pointerMove","duration":60,"x":round(p["x"]),"y":round(p["y"])},{"type":"pointerDown","button":0},{"type":"pause","duration":50},{"type":"pointerUp","button":0}]); time.sleep(wait); return p
 def burger(w,wait=.6): return press(w,".am-burger",0,wait)
 def scr(w): return w.js("return [screen.width,screen.height,devicePixelRatio]")
+def widest(w): widths(w,((3200,1100),(3840,1100)))
 def widths(w,sizes=None):
     s=scr(w); say("SCREEN",s)
     for a,b in sizes or ((575,700),(820,700),(1024,740)) if s[0]<1200 else ((1280,800),(1440,900),(1920,1000),(2560,1100),(3200,1100),(3840,1100)):
@@ -153,7 +154,7 @@ def hand(w):   # Safari with no driver, a real pointer, pictures of its window. 
         for q in ("art","exp"):
             if a.get(q): H("glide",10,at(a[q])[1],*at(a[q])); time.sleep(.7); snap(f"hand-{k}-hover-{q}"); time.sleep(.6); snap(f"hand-{k}-hover-{q}2")
         if a.get("more"): H("click",*at(a["more"])); time.sleep(1); snap("hand-"+k+"-more")
-JOBS=dict(hand=hand,stay=stay,wheel=wheel,widths=widths,slow=slow,lifts=lifts,keys=keys,closing=closing,contents=contents,ends=ends)
+JOBS=dict(widest=widest,hand=hand,stay=stay,wheel=wheel,widths=widths,slow=slow,lifts=lifts,keys=keys,closing=closing,contents=contents,ends=ends)
 if __name__=="__main__":
     sys.argv[1].startswith("wide") and wide(*map(int,sys.argv[1][4:].split("x"))); w=E() if sys.argv[1]=="engine" else R(); say("Browser",w.js("return navigator.userAgent")); quiet(w)
     for j in sys.argv[2:]:
