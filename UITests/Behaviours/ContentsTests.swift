@@ -19,7 +19,7 @@ final class ContentsTests: FingerCase {
     }
 
     /// Contents has the article's card, then its chapters and the appendix in order with their numbers. A chapter's row marks it, the card goes
-    /// to the top, a part of the appendix stands open where it lands, an experiment's card opens the experiment, and the twelve networks
+    /// to the top, a part of the appendix stands open where it lands, and the twelve networks
     /// stand on the edge of their chapter, each marked when it was tapped. The dot wraps no words anew. An article whose page lists numbered sections has them too, one
     /// step in under their chapters, and one of them lands under the bar and is marked as a chapter is.
     func testContentsHoldsTheArticlesCardAndItsParts() {
@@ -81,18 +81,16 @@ final class ContentsTests: FingerCase {
         goToChapter("n1")
         _ = openContents()
         until("the network tapped is marked, and not \(marked)") { marked == ["n1"] }
-
-        launch(page: Essay.searchMe.path + "#ch2")
-        list = openContents()
-        let edges = atRest(list.buttons["contents-card"].firstMatch)
-        experimentCards("contents-", inARow: isPad ? 2 : 3, in: list.frame.intersection(window), margins: edges.minX...edges.maxX) { _ = openContents() }
     }
 
-    /// A link that leads to a chapter has it marked in Contents, as a tap on its row has.
+    /// A link that leads to a chapter has it marked in Contents, as a tap on its row has. Under the chapters stand the cards of that essay's
+    /// experiments, and each opens its own.
     func testAChapterOpenedByItsAddressIsMarked() {
         launch(page: Essay.searchMe.path + "#ch2")
-        _ = openContents()
+        let list = openContents()
         until("a chapter opened by its address is marked, and not \(marked)", within: 5) { marked == ["ch2"] }
+        let edges = atRest(list.buttons["contents-card"].firstMatch)
+        experimentCards("contents-", inARow: isPad ? 2 : 3, in: list.frame.intersection(window), margins: edges.minX...edges.maxX) { _ = openContents() }
     }
 
     /// Beside the page on an iPad the mark goes with the page as it is flicked, and also under a finger that never lifts.
