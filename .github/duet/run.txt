@@ -1,8 +1,8 @@
-mix4: share, likely story, Try again, Reduce Motion, widget
+mix5: cards on iPad and iPhone SE, held buttons, quiz, widget
 app: e26bbc9c, build 66
-devices: max mini duo
+devices: se mini ipad
 commit: e26bbc9c526ebab9a28494e8f2358a5279f85706
 site: e2a408ebdadc69e6f416835865ac117331d887a3
 wait: 5
 where: mac
-try: 051251
+try: 053944

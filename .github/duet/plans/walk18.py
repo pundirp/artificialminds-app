@@ -123,7 +123,7 @@ def one_(n,shut=None,rd=(),quick=True,**q):   # one button under every kind of f
     return a
 def likely(p=""):
     a=w.newmenu(w.OPENP("4",p+"l-in",shot=False))
-    a+=one_(p+"pa",rd=("Passage A","Passage B"),label="Passage A",type="button")+one_(p+"sure",rd=("Sure","Not sure"),label="Sure",type="button")
+    a+=one_(p+"pa",rd=("Passage A","Passage B"),label="Passage A",type="switch")+one_(p+"sure",rd=("Sure","Not sure"),label="Sure",type="switch")
     a+=one_(p+"run",rd=("Run Pangram",),has="Run Pangram on Passage A",type="button")+one_(p+"twain",has="Separate Twain",type="button")
     a+=one_(p+"hum",has="Humanize Passage A",type="button")+one_(p+"next",label="Next move",type="button")+[w.RE("r",label="Show all moves",web=True),w.T(p+"all",label="Show all moves",web=True,wait=2,settle=2)]
     return a+[w.ROOT]
@@ -148,6 +148,14 @@ P["press"]=[{"se":A_+likely(),"max":A_+foot(),"mini":pad_(A_+likely()),"duo":A_+
 def shareonly(i="4",p="s"): return w.newmenu(w.OPENP(i,p+"-in",shot=False))+[w.END("ff",45,shot=False,settle=1.5)]+one_(p+"share",shut=SHUTP,has="Share this article")
 P["mix4"]=[{"max":A_+shareonly()+likely(),"mini":pad_(A_+shareonly())+foot("8","n"),"duo":[w.QUIT("q"),w.HOST("motion","reduced")]+A_+shareonly()+likely("m")+[w.HOST("motion","full")]},
  {"max":[w.FRESH]+widget([0,1,2]),"mini":[],"duo":tryagain()}]
+def quiz(p=""): return w.newmenu(w.OPENP("4",p+"z-in",shot=False))+one_(p+"pa",rd=("Passage A","Passage B"),label="Passage A",type="switch")+one_(p+"sure",rd=("Sure","Not sure"),label="Sure",type="switch")
+def heldnext(p="hn"):
+    a=[]
+    for j in (1,2,3): a+=[w.RE("r",label="Next move",web=True),FG(p+"%d"%j,[dict(label="Next move",type="button",web=True,down=0,up=1.3)],mid=.6),w.S(p+"%d-after"%j,settle=1.2),PG("read",p+"%d-read"%j,texts=["Next move","2023"]),w.T(p+"%d-tap"%j,label="Next move",web=True,wait=2,settle=1.6,shot=True)]
+    return a+[w.ROOT]
+P["mix5"]=[{"se":A_+quiz()+heldnext()+inmenu(),"mini":pad_(A_+quiz()+heldnext())+tryagain(),"ipad":pad_(A_+inmenu()+more())},
+ {"se":[w.FRESH]+widget([0,1]),"mini":pad_([w.FRESH]+widget([0,1,2,3])),"ipad":pad_(spoken()+sidecards())},
+ {"se":foot("8")+tryagain(),"mini":[],"ipad":pad_(sizes(pad=True))}]
 # ---- job 4: the whole app once more ----
 def sidetype():   # step 7 with the phone on its side from the start: is what one types in sight?
     a=[]

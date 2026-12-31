@@ -20,7 +20,7 @@ final class DuetPage {
 
     // MARK: what is on the page
     struct Item { var kind: XCUIElement.ElementType, label: String, value: String, id: String, frame: CGRect, on: Bool, chosen: Bool, inside: Bool, zone: String = "" }
-    private let names: [XCUIElement.ElementType: String] = [.button: "button", .link: "link", .staticText: "text", .image: "image", .slider: "slider", .textView: "field", .textField: "field", .other: "other", .webView: "web", .searchField: "search", .toggle: "toggle", .cell: "cell", .table: "table", .menuItem: "menuitem"]
+    private let names: [XCUIElement.ElementType: String] = [.button: "button", .link: "link", .staticText: "text", .image: "image", .slider: "slider", .textView: "field", .textField: "field", .other: "other", .webView: "web", .searchField: "search", .toggle: "toggle", .switch: "switch", .cell: "cell", .table: "table", .menuItem: "menuitem"]
     private func gather(_ e: XCUIElementSnapshot, _ out: inout [Item], _ inside: Bool = false, skipWeb: Bool = false, zone: String = "") {
         let zone = ["Site", "The five experiments", "Contents"].contains(e.label) && e.elementType != .staticText && e.elementType != .button && e.elementType != .link ? e.label : zone
         if skipWeb && e.elementType == .webView { return }

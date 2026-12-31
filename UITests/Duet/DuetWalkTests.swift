@@ -434,7 +434,8 @@ final class DuetWalkTests: XCTestCase {
             a.activate(); return "state \(a.state.rawValue), frame \(a.frame)"
         case "reach":   // fast swipes until a thing of a long page stands in the middle of the screen
             guard let (e, what) = find(s, wait: num(s, "wait", 4)) else { return "NOT FOUND \(spec(s))" }
-            for n in 0..<140 {
+            let from0 = Date()
+            for n in 0..<140 where Date().timeIntervalSince(from0) < num(s, "secs", 70) {
                 let y = Double(e.frame.midY - area.minY), h = Double(area.height)
                 if y > h * 2.4 { (webOrStage).swipeUp(velocity: .fast); continue }
                 if y < -h * 1.4 { (webOrStage).swipeDown(velocity: .fast); continue }
@@ -565,7 +566,7 @@ final class DuetWalkTests: XCTestCase {
     }
 
     private func find(_ s: [String: Any], wait: Double? = nil) -> (XCUIElement, String)? {
-        let kinds: [String: XCUIElement.ElementType] = ["button": .button, "text": .staticText, "field": .textField, "link": .link, "image": .image,
+        let kinds: [String: XCUIElement.ElementType] = ["button": .button, "switch": .switch, "text": .staticText, "field": .textField, "link": .link, "image": .image,
                                                         "view": .textView, "cell": .cell, "search": .searchField, "switch": .switch, "slider": .slider]
         let kind = kinds[s["type"] as? String ?? ""] ?? .any
         var parts: [NSPredicate] = []
