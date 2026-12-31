@@ -7,14 +7,13 @@ import AMCore
 struct GlossArrival: View {
     var ms: Double
     var pictures: GlossPictures?
-    /// The drop that follows, as the opening draws it first.
-    var drop: LogoArrival.Dot
+    var center: Double
     /// The red of the television's housing.
     static let red = Image("GlossRed")
 
     var body: some View {
         Canvas { context, size in
-            let w = Double(size.width), h = Double(size.height), t = LogoArrival.television(at: ms, width: w, height: h, toward: drop.x)
+            let w = Double(size.width), h = Double(size.height), t = LogoArrival.television(at: ms, width: w, height: h, toward: center)
             let page = Path(CGRect(origin: .zero, size: size)), k = t.unit
             func ring(_ x: Double, _ y: Double, _ reach: Double) -> Path { Path(ellipseIn: CGRect(x: x - reach, y: y - reach, width: 2 * reach, height: 2 * reach)) }
             if ms < LogoArrival.white {
@@ -32,7 +31,7 @@ struct GlossArrival: View {
             guard ms >= LogoArrival.inked else { return }
             // In the shape of the drop itself, which is not quite a circle, so that nothing changes where it takes over.
             let ink = Path { p in
-                for d in LogoArrival.dots(at: ms, in: t, drop: drop) {
+                for d in LogoArrival.dots(at: ms, in: t) {
                     let r = d.reach / LogoOpening.reach
                     LogoInk.dot(in: &p, wide: r, tall: r) { CGPoint(x: d.x + $0, y: d.y + $1) }
                 }

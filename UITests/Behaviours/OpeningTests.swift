@@ -169,18 +169,23 @@ final class OpeningTests: FingerCase {
             XCTAssertGreaterThan(share(up ? 302 : 255, up ? 430 : 384, dark), 0.95, "at \(moment) the pupils are \(up ? "up" : "at rest")")
         }
         // White has begun to grow out of the middle hole, which holds its ink.
-        let (all, shot) = stands(-350), near = 0.911, wide = min(all.width * 1.24, all.height * 1.09) * 1.06      // so far has the picture moved
-        let down = (wide + (min(wide * 1.82, all.width * 2.25) - wide) * near) * 357 / 1024
+        let (all, shot) = stands(-415), near = 0.778, wide = min(all.width * 1.24, all.height * 1.09) * 1.06      // so far has the picture moved
+        let down = (wide + (min(wide * 1.16, all.width * 2.25) - wide) * near) * 357 / 1024
         let middle = all.minY + all.height * 0.49 * (1 - near) + (all.height * 0.47 - down) * near + down
         XCTAssertGreaterThan(share(of: square(all.midX, middle, 12), in: shot) { max($0, $1, $2) < 60 }, 0.95, "the middle hole is ink")
         XCTAssertGreaterThan(share(of: square(all.midX, middle - min(all.width, all.height) * 0.2, 8), in: shot) { min($0, $1, $2) > 247 }, 0.95, "white stands round it")
         XCTAssertGreaterThan(share(of: corners(all)[1], in: shot, red), 0.95, "and has not reached the corner")
-        // Where the television ends the drop begins: the two pictures are one.
+        // Where the television ends the three flights begin: the two pictures are one.
         let last = stands(-1), room = last.all.insetBy(dx: 0, dy: 60), end = look(room, in: last.shot), drop = look(room, in: stands(0).shot)
+        let unit = min(last.all.width * 1.24, last.all.height * 1.09) * 1.06 * 1.16 / 1024
+        for dx in [-109.0, 0, 109] {
+            let y = last.all.minY + last.all.height * 0.47 + (dx == 0 ? 0 : 34 * unit)
+            XCTAssertGreaterThan(share(of: square(last.all.midX + dx * unit, y, 6 * unit), in: last.shot) { max($0, $1, $2) < 60 }, 0.95, "each of the three dots is present")
+        }
         say("the end of the television and the drop differ in \(drop.differs(from: end)) of their points")
         XCTAssertGreaterThan(share(of: room, in: last.shot) { max($0, $1, $2) < 60 }, 0.0005, "the drop is there")
         XCTAssertGreaterThan(share(of: room, in: last.shot) { min($0, $1, $2) > 247 }, 0.97, "on white")
-        XCTAssertLessThan(drop.differs(from: end), 0.0003, "the three holes have become the drop, in its place and its size")
+        XCTAssertLessThan(drop.differs(from: end), 0.0003, "the three dots start exactly in the holes")
     }
 
     func testWhateverTheReaderDoesEndsItAtOnce() throws {

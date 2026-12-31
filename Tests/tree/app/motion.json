@@ -30,7 +30,7 @@
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/OpeningTests/testItPlaysOnceOnAColdLaunchToHomeAndNotOtherwise", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]},
         {"level": "quick", "kind": "unit", "test": "AMCoreTests/LogoOpeningTests"} ] },
     { "id": "opening-begins-with-the-television",
-      "says": "The opening begins with the television of the app's icon: its red fills the window, its eyes look up, white grows out of the middle hole, and the three holes become the drop with no step in place or size.",
+      "says": "The opening begins with the television of the app's icon: its red fills the window, its eyes look up, white grows out of the middle hole, and the three holes bounce separately to their letters with no step in place or size.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/OpeningTests/testItBeginsWithTheTelevisionOfTheIcon", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
     { "id": "opening-gives-way",

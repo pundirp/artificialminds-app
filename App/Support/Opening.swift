@@ -3,11 +3,8 @@ import UIKit
 import UIKit.UIGestureRecognizerSubclass
 import AMCore
 
-/// The app's opening, "One becomes three" (Astra): once in the app's life in memory, on a cold launch that comes to Home. It starts with
-/// the first picture of the app, while the app still loads, so that nobody looks at white. Since 31 December 2026 the television of the app's
-/// icon comes first, for one second, and its three holes become the drop (LogoArrival, GlossArrival). Once Home is there it works under the
-/// opening: a finger, a scroll, a key or anything else that leads somewhere ends the opening and does its job. The numbers are
-/// LogoOpening's. It keeps nothing, and all of it is gone once it is over.
+/// On a cold launch to Home the three holes in the television bounce onto the name.
+/// The name lifts to the bar. Input and navigation can interrupt the opening.
 @Observable @MainActor
 final class Opening {
     static let shared = Opening()
@@ -63,7 +60,15 @@ final class Opening {
         clock.run(3600) { [weak self] t in
             guard let self, plays else { return }
             // While the app loads it can miss many pictures in a row. The opening then plays that much later and skips nothing.
-            passed += min((t * 3_600_000 - told) / slow, 50)
+            let dt = t * 3_600_000 - told
+            if arrival < Self.lead {
+                let advance = min(dt * LogoArrival.cameraRate, 85)
+                passed += advance
+                if passed >= Self.lead {
+                    let remainder = (passed - Self.lead) / LogoArrival.cameraRate
+                    passed = Self.lead + LogoArrival.takeoff + remainder / slow
+                }
+            } else { passed += min(dt / slow, 50) }
             told = t * 3_600_000
             if let at = TestSwitch.openingAt { passed = min(passed, Self.lead + at) }
             if arrival < Self.lead {
@@ -146,15 +151,6 @@ struct OpeningOverlay: View {
 
 private struct OpeningPicture: View {
     /// The height of the bar's name (BarLogo), for the time before the bar is there.
-    private func arrivalView(_ opening: Opening, name: LogoOpening.Place) -> GlossArrival {
-        let d = LogoOpening.drops(at: 0)[0]
-        let k: Double = name.width / 2203.0
-        let x: Double = name.x + (d.x - 1101.5) * k
-        let y: Double = name.y + (d.y - 138.0) * k
-        let target = LogoArrival.Dot(x: x, y: y, reach: d.rx * k)
-        return GlossArrival(ms: opening.arrival, pictures: opening.pictures, drop: target)
-    }
-
     @ScaledMetric(relativeTo: .headline) private var bar: CGFloat = 16
 
     var body: some View {
@@ -195,15 +191,15 @@ private struct OpeningPicture: View {
                         }
                     }
                     .opacity(LogoOpening.letters(at: ms))
-                    OpeningDrops(ms: ms)
+                    OpeningDrops(drops: LogoArrival.flights(at: ms, width: window.width, height: window.height, name: name))
                 }
                 .foregroundStyle(Theme.ink)
                 .frame(width: name.width, height: name.width * 276 / 2203)
                 .position(x: name.x, y: name.y).opacity(clear)
                 if opening.arrival < Opening.lead {
-                    arrivalView(opening, name: name)
+                    GlossArrival(ms: opening.arrival, pictures: opening.pictures, center: name.x)
                         .frame(width: window.width, height: window.height)
-                        // Settle onto the actual SwiftUI drop during the last two frames, including its pixel rounding.
+                        // Settle onto the three SwiftUI dots during the last two frames, including its pixel rounding.
                         .opacity(1 - LogoOpening.portion(opening.arrival, Opening.lead - 48, Opening.lead))
                 }
             }
@@ -214,34 +210,22 @@ private struct OpeningPicture: View {
     }
 }
 
-/// The three drops and the ink between them, in the drawing of the name.
+/// Three independent dots stay separate throughout the flight.
 private struct OpeningDrops: View {
-    var ms: Double
+    let drops: [LogoOpening.Drop]
     var body: some View {
-        let drops = LogoOpening.drops(at: ms)
         ZStack {
             ForEach(drops.indices, id: \.self) { i in Ink(drop: drops[i]) }
-            ForEach(0..<2, id: \.self) { i in Ink(neck: LogoOpening.neck(drops[i], drops[i + 1])) }
         }
     }
 
     private struct Ink: Shape {
         var drop: LogoOpening.Drop?
-        var neck: [Double] = []
         func path(in r: CGRect) -> Path {
             let k = r.width / 2203
             func at(_ x: Double, _ y: Double) -> CGPoint { CGPoint(x: r.minX + x * k, y: r.minY + y * k) }
             return Path { p in
                 if let d = drop { LogoInk.dot(in: &p, wide: d.wide, tall: d.tall) { at(d.x + $0, d.y + $1) } }
-                guard neck.count == 28 else { return }
-                func point(_ i: Int) -> CGPoint { at(neck[i], neck[i + 1]) }
-                p.move(to: point(0))
-                p.addCurve(to: point(6), control1: point(2), control2: point(4))
-                p.addCurve(to: point(12), control1: point(8), control2: point(10))
-                p.addLine(to: point(14))
-                p.addCurve(to: point(20), control1: point(16), control2: point(18))
-                p.addCurve(to: point(26), control1: point(22), control2: point(24))
-                p.closeSubpath()
             }
         }
     }

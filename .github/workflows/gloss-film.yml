@@ -1,0 +1,126 @@
+# Scratch, never merge: the opening filmed from a real tap on the icon, on the owner's Mac. No secret.
+name: gloss-film
+on:
+  push:
+    branches: ['astra/gloss-opening']
+    paths: ['.github/m55/plan.sh']
+permissions:
+  contents: read
+concurrency:
+  group: astra-gloss-film
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+jobs:
+  home:
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 29
+    steps:
+      - name: Get the commit
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          case "$RUNNER_NAME" in am-mac|am-mac-2|am-mac-3) ;; *) echo "M55 STOP: unknown runner"; exit 1;; esac
+          mkdir -p "proof-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          cd "proof-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git init -q . > /dev/null
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "$GITHUB_SHA" > /dev/null || { echo "M55 cannot fetch"; exit 1; }
+          git checkout -q FETCH_HEAD > /dev/null
+          echo "T0=$(date +%s)" >> "$GITHUB_ENV"
+          mkdir -p .gate m55-out
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git 9a1c989e8ab0914257bcd5a9a2768162ad77c170 || exit 1
+          git checkout FETCH_HEAD -- Gloss.icon || exit 1
+          cp .github/m55/icon.json Gloss.icon/icon.json
+          cp .github/m55/Film.swift UITests/M55Film.swift
+          python3 -I .github/m55/prepare.py
+          echo "M55 the trees are ready"
+      - name: Simulators
+        working-directory: proof-${{ github.run_id }}-${{ github.run_attempt }}
+        timeout-minutes: 4
+        run: |
+          exec 2> /dev/null
+          {
+            python3 -I - $(cat .github/m55/sims-wanted.txt) > .gate/kinds.txt <<'PY'
+          import json, re, subprocess, sys
+          get = lambda w: json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", w]))[w]
+          rts = sorted((r for r in get("runtimes") if r.get("isAvailable") and r["name"].startswith("iOS")), key=lambda r: [int(n) for n in re.findall(r"\d+", r["version"])], reverse=True)
+          types = get("devicetypes")
+          starts = {"se": "iPhone SE (3rd", "mini": "iPad mini", "max": "iPhone 17 Pro Max", "ipad": "iPad Pro 13-inch (", "duo": "iPhone Duo"}
+          for short in sys.argv[1:]:
+              named = [t for t in types if t["name"].startswith(starts[short])]
+              found = [(r["identifier"], t["identifier"], t["name"], r["version"]) for r in rts for t in reversed(named) if any(s.get("identifier") == t["identifier"] for s in r.get("supportedDeviceTypes", []))]
+              if found: print("|".join((short, *found[0])))
+          PY
+            while IFS="|" read -r short system type name version; do
+              id="$(xcrun simctl create "am-ci-${{ github.run_id }}-$short" "$type" "$system")" || { echo "::error::no simulator $short"; exit 1; }
+              echo "$short $id" >> .gate/sims.txt
+              xcrun simctl boot "$id" > /dev/null < /dev/null || true
+              bash Tests/gate/settle.sh "$short" "$id" < /dev/null > /dev/null &
+              echo "M55 simulator $short: $name, iOS $version"
+            done < .gate/kinds.txt
+          } | python3 -u Tests/gate/scrub.py
+      - name: Build
+        working-directory: proof-${{ github.run_id }}-${{ github.run_attempt }}
+        timeout-minutes: 12
+        run: |
+          exec 2> /dev/null
+          {
+            BIN="$(sh tools/install-xcodegen.sh)"
+            read -r _ FIRST < .gate/sims.txt
+            "$BIN/xcodegen" generate --spec project.yml > .gate/xcodegen.log || { tail -5 .gate/xcodegen.log; exit 1; }
+            rc=0; began=$(date +%s)
+            xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -configuration Release -destination "id=$FIRST" \
+              -derivedDataPath "$PWD/DD" -enableCodeCoverage NO COMPILER_INDEX_STORE_ENABLE=NO ENABLE_TESTABILITY=YES ENABLE_ONLY_ACTIVE_RESOURCES=NO CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= > ".gate/build.log" 2>&1 || rc=$?
+            { grep -E "error:|\*\* (TEST )?BUILD|warning: .*(Gloss|Launch|AppIcon)" ".gate/build.log" || true; } | sort -u | head -40
+            echo "M55 build ended with $rc after $(( $(date +%s) - began )) s"
+            [ "$rc" = 0 ] || exit 1
+          } | python3 -u Tests/gate/scrub.py
+      - name: Film
+        working-directory: proof-${{ github.run_id }}-${{ github.run_attempt }}
+        timeout-minutes: 25
+        run: |
+          exec 2> /dev/null
+          {
+            while read -r short id; do
+              for _ in $(seq 180); do [ ! -f ".gate/$short.up" ] || break; sleep 1; done
+            done < .gate/sims.txt
+            bash .github/m55/run.sh
+          } | python3 -u Tests/gate/scrub.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: gloss-film
+          path: proof-${{ github.run_id }}-${{ github.run_attempt }}/m55-out
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Check the three opening behaviours on SE
+        working-directory: proof-${{ github.run_id }}-${{ github.run_attempt }}
+        timeout-minutes: 12
+        run: |
+          exec 2>/dev/null
+          id="$(awk '$1=="se" {print $2}' .gate/sims.txt)"
+          [ -n "$id" ] || exit 1
+          xcrun simctl uninstall "$id" org.artificial-minds.app || true
+          xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme ArtificialMinds -configuration Debug -destination "id=$id" -derivedDataPath "$PWD/DebugProducts" -enableCodeCoverage NO COMPILER_INDEX_STORE_ENABLE=NO ENABLE_TESTABILITY=YES ENABLE_ONLY_ACTIVE_RESOURCES=NO CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= > .gate/debug.log 2>&1 || { grep 'error:' .gate/debug.log | head -14 | python3 -u Tests/gate/scrub.py; exit 1; }
+          plan="$(ls DebugProducts/Build/Products/*.xctestrun|head -1)"
+          rc=0
+          xcodebuild test-without-building -xctestrun "$plan" -destination "id=$id" -derivedDataPath "$PWD/.gate/check" -collect-test-diagnostics never -only-testing:ArtificialMindsUITests/OpeningTests/testItBeginsWithTheTelevisionOfTheIcon -only-testing:ArtificialMindsUITests/OpeningTests/testWhateverTheReaderDoesEndsItAtOnce -only-testing:ArtificialMindsUITests/OpeningTests/testItPlaysOnceOnAColdLaunchToHomeAndNotOtherwise > .gate/test.log 2>&1 || rc=$?
+          grep -E "^Test Case .* (passed|failed)|: error:|Executed [0-9]+ tests" .gate/test.log | python3 -u Tests/gate/scrub.py | tail -24
+          exit "$rc"
+      - name: Delete this job's simulators
+        working-directory: proof-${{ github.run_id }}-${{ github.run_attempt }}
+        if: always()
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          {
+            [ -f .gate/sims.txt ] || exit 0
+            while read -r short id; do
+              xcrun simctl shutdown "$id" > /dev/null || true
+              xcrun simctl delete "$id" > /dev/null && echo "M55 deleted the simulator $short" || echo "::error::$short not deleted"
+            done < .gate/sims.txt
+          } | python3 -u Tests/gate/scrub.py
+      - name: Remove only this run's build products
+        if: always()
+        run: rm -rf "proof-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"

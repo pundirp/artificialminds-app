@@ -101,26 +101,37 @@ final class LogoOpeningTests: XCTestCase {
     /// Windows of an iPhone SE upright and turned, a large iPhone, an iPhone Duo open, a narrow window on an iPad and an iPad turned.
     private static let windows = [(375.0, 667.0), (667, 375), (440, 956), (951, 669), (320, 1032), (1376, 1032)]
 
-    func testTheThreeHolesBecomeTheDrop() {
+    func testTheThreeHolesFlyToSeparateLetters() {
         for (w, h) in Self.windows {
-            let drop = LogoArrival.Dot(x: w / 2 + 3, y: h * 0.4, reach: 17)
+            let name = LogoOpening.Place(x: w / 2 + 3, y: h * 0.47, width: w * 0.65)
             func at(_ ms: Double) -> (LogoArrival.Television, [LogoArrival.Dot]) {
-                let t = LogoArrival.television(at: ms, width: w, height: h, toward: drop.x)
-                return (t, LogoArrival.dots(at: ms, in: t, drop: drop))
+                let t = LogoArrival.television(at: ms, width: w, height: h, toward: name.x)
+                return (t, LogoArrival.dots(at: ms, in: t))
             }
             // The ink comes while it lies in the holes of the drawing, and stays there until the picture is where it goes.
-            for ms in [805.0, 900, 1000] {
+            for ms in [710.0, 805, 940] {
                 let (t, dots) = at(ms)
                 for (d, place) in zip(dots, [(403.0, 903.0), (512, 869), (621, 903)]) {
                     XCTAssertEqual(d.x, t.x + (place.0 - 512) * t.unit, accuracy: 0.001); XCTAssertEqual(d.y, t.y + (place.1 - 512) * t.unit, accuracy: 0.001)
                     XCTAssertEqual(d.reach, 33 * t.unit, accuracy: 0.001)
                 }
             }
-            for d in at(1280).1 {
-                XCTAssertEqual(d.x, drop.x, accuracy: 0.001); XCTAssertEqual(d.y, drop.y, accuracy: 0.001); XCTAssertEqual(d.reach, 17, accuracy: 0.001)
+            let start = LogoArrival.flights(at: 600, width: w, height: h, name: name)
+            for (d, a) in zip(at(1280).1, start) {
+                XCTAssertEqual(d.x, name.x + (a.x - 1101.5) * name.width / 2203, accuracy: 0.001)
+                XCTAssertEqual(d.y, name.y + (a.y - 138) * name.width / 2203, accuracy: 0.001)
+                XCTAssertEqual(d.reach, a.rx * name.width / 2203, accuracy: 0.001)
+            }
+            for ms in stride(from: 600.0, through: 1900, by: 4) {
+                let d = LogoArrival.flights(at: ms, width: w, height: h, name: name)
+                XCTAssertEqual(d.count, 3)
+                for i in 0..<2 { XCTAssertLessThan(d[i].x + d[i].rx, d[i+1].x - d[i+1].rx) }
+                for i in 0..<3 where ms >= [1273.0, 1356.6, 1297.7][i] {
+                    XCTAssertEqual(d[i], LogoOpening.drops(at: ms)[i])
+                }
             }
             XCTAssertEqual(LogoArrival.ink(at: 1280), 1)
-            // Nothing jumps from one picture to the next, and it comes to rest: the drop falls from there.
+            // Nothing jumps from one picture to the next, and it comes to rest: the dots take off from there.
             var last = at(0)
             for ms in stride(from: 8.0, through: 1280, by: 8) {
                 let now = at(ms)
@@ -135,7 +146,7 @@ final class LogoOpeningTests: XCTestCase {
     func testTheWhiteCoversTheTelevisionBeforeItGoes() {
         for (w, h) in Self.windows {
             let t = LogoArrival.television(at: 1120, width: w, height: h, toward: w / 2), reach = LogoArrival.iris(at: 1120, width: w, height: h)
-            XCTAssertEqual(LogoArrival.iris(at: 835, width: w, height: h), 0)
+            XCTAssertEqual(LogoArrival.iris(at: 710, width: w, height: h), 0)
             for (x, y) in [(0, 0), (w, 0), (0, h), (w, h)] { XCTAssertLessThan(hypot(x - t.hole.x, y - t.hole.y), reach, "the corner \(x), \(y) of \(w) by \(h)") }
         }
     }
