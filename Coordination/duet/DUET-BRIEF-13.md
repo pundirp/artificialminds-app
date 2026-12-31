@@ -1,4 +1,4 @@
-GO for build 66: e26bbc9c. Job 1 is done, thank you. Job 2 may start now, on this commit of main (30 December, 20:40 New York). The five new experiments are in, and their cards stand in Contents and in the Menu.
+Job 1 is done, thank you. JOB 2 IS NOT YOURS ANY MORE: a second Duet walks the app now, by brief 18. If you walk the website (briefs 17 and 16), leave the app to her. If you had begun job 2 already, put what you found into WALK-13.md, stop there, and go on with the website.
 
 # Duet, brief 13: the new widget, then the whole app
 
