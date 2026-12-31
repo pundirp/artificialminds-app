@@ -228,7 +228,10 @@ const BY_DESIGN = [['FAINT', '.hidden-line'], ['FAINT', '#fig-hidden-line > .hl-
 
 // Two engines at two widths, and Firefox once: layout is where the engines differ.
 const ALSO = ['site-layout', 'site-pictures', 'site-names', 'site-headings', 'site-contrast', 'site-way-back', 'site-hidden-text', 'site-cards'];
-test('site-loads', { pages: (s) => s.pages, on: [PHONE, 'webkit 1280', 'chromium 375', COMPUTER, 'firefox 1280'], also: ALSO }, async (t) => {
+// Pages with no card on the page itself: the menu's are looked at in two windows, with a number that must be there. The experiments show theirs at
+// the end, and the stats page has no menu, no button and no picture.
+const NO_CARDS = ['404.html', 'index.html', 'about/about.html', 'app/app-support.html', 'privacy/privacy.html', 'site-map/site-map.html', 'stats/stats.html', 'stillpoint/stillpoint.html', ...['c01-mirror-search', 'c03-two-reports', 'c05-grammar-trap', 'c08-where-light-begins', 'c09-stitched-movie'].map((x) => `can-artificial-minds-feel/${x}.html`)];
+test('site-loads', { pages: (s) => s.pages, on: [PHONE, 'webkit 1280', 'chromium 375', COMPUTER, 'firefox 1280'], also: ALSO, none: { 'site-cards': NO_CARDS, 'site-pictures': ['stats/stats.html'] } }, async (t) => {
   await t.open();
   const thrown = await t.readThrough(); if (thrown) await t.fault(`a reader who scrolls down is thrown back by ${thrown} points`, { key: 'THROWN' });
   // A picture that waits for the reader may have been passed too fast: go back to each and give it time.
@@ -257,7 +260,7 @@ test('site-loads', { pages: (s) => s.pages, on: [PHONE, 'webkit 1280', 'chromium
   t.did('site-pictures', seen.images); t.did('site-names', seen.named); t.did('site-headings', seen.heads); t.did('site-contrast', seen.texts);
   for (const [list, id] of [['pictures', 'site-pictures'], ['names', 'site-names'], ['headings', 'site-headings'], ['contrast', 'site-contrast'], ['odd', 'site-contrast'], ['pale', 'site-contrast'], ['type', 'site-layout']]) for (const f of seen[list]) if (!BY_DESIGN.some((x) => f.kind === x[0] && f.where.includes(x[1]))) await report(t, id, f);
 
-  await t.expect(seen.asked > 0, 'no button of the page was asked whether a resting finger marks its word', { id: 'site-layout', key: 'MARKS never' }); if (process.env.SITE_SHOW) console.log(`${seen.asked} buttons asked for marked words: ${t.page}`);
+  await t.expect(seen.asked > 0 || t.page === 'stats/stats.html', 'no button of the page was asked whether a resting finger marks its word', { id: 'site-layout', key: 'MARKS never' }); if (process.env.SITE_SHOW) console.log(`${seen.asked} buttons asked for marked words: ${t.page}`);
 
   // ---- words that stand in the page and that no reader sees
   await hiddenText(t);
