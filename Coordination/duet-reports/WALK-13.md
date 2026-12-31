@@ -157,3 +157,13 @@ I looked at all 396 poster files. Then I looked at every poster in the widget's 
 - A change of time zone while the device is on. Each simulator got its new time zone with a restart.
 - The switch of Airplane Mode itself. The site's copy gave no answer instead, and the widget needs no connection for its posters.
 - A tap on the widget on the Duo. When it is open, its Home Screen takes no finger from the test. When it is closed, I did not try it.
+
+# Job 2 of brief 13: moved to brief 18
+
+I stopped before the first walk of the app, because a second Duet walks it now by brief 18. So there is no finding from a device here, and no picture. These three things I saw while I read the papers of `e26bbc9c`. They are for the list of WALK-18, and I tried none of them in the app.
+
+| | What | Where |
+|---|---|---|
+| 1 | The widget is still described as it was: "A Today's picture widget in three sizes". Build 66 has the Still Point widget, in four sizes | Submission/REVIEW-NOTES.md, line 13 and the table near its end |
+| 2 | Step 9 asks Apple's reviewer to drag "the red handle on the line up or down, then drag the marker" in Where the Light Begins. The new page has a black line and a red line | Submission/REVIEW-NOTES.md, step 9 |
+| 3 | The count of the description: 2588 characters in one table, 2881 under the text itself | Submission/LISTING.md, "Counts against Apple's limits" and section 4 |
