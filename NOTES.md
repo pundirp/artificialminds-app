@@ -1294,6 +1294,13 @@ And the pages of 31 December (site commit 2c2e358): the five experiments, the si
   `experimentType` in `SiteWebView.swift` brings the field back into sight once all is still. The page does it only now and then: it goes by `visualViewport.pageTop`, which can
   still have an older place there (52918774493). On its side an iPhone SE has 23 points between its bar and the keyboard, so the field cannot stand there.
 
+And the package of the same day (site commit 4792923), another full refresh:
+- A second tap does no harm on the pages any more. A card that Load more brings up under the finger rests for a second, an answer of The Mirror Search for 0.6 seconds (0.9 with
+  Reduce Motion), and a button of The Stitched Movie for a second. The screen tests wait 1.2 seconds after each press.
+- "Your line is empty" scrolls into sight with the box and both buttons, where all of it fits above the keyboard.
+- `tools/bundle-files.py` asks the live site for each small picture. When one request fails it makes that picture itself from the large one, and says nothing. The poster check found it
+  (`a-few-carry-the-load`). The site's own file is the right one.
+
 After Load more in the Menu no card takes a finger for 0.8 seconds (`MenuCards.swift`). On an iPad the Menu grows from its middle, so one of the first cards comes under the finger.
 
 ## A place that was never told, 31 December 2026
