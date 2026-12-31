@@ -1303,6 +1303,12 @@ And the package of the same day (site commit 4792923), another full refresh:
 
 After Load more in the Menu no card takes a finger for 0.8 seconds (`MenuCards.swift`). On an iPad the Menu grows from its middle, so one of the first cards comes under the finger.
 
+## The pins of the witness cards, 31 December 2026
+
+The site commit 6239eff changed one page, Who Killed Aldous Finch?. As a card comes into sight a pin is fastened on it, once, and a pencil crosses out Ellen's first time. It is the page's
+own script and runs in the app as it is: nothing of it stands in Swift, `reader.js` or `reader.css`. With Reduce Motion it does nothing.
+Every page check opens the pages with Reduce Motion, so none of them saw this script. `kept-places.mjs` has one state with motion now (`PINS`).
+
 ## The dates of the list, 31 December 2026
 
 `Starter/app.json` follows the site in two dates more. Its words, hashes and sizes were renewed at each import already.
