@@ -30,9 +30,10 @@ final class ExperimentsTests: FingerCase {
         until("words stand on the screen after a scroll") { !pageWordsInSight().isEmpty }
     }
 
-    /// Close leaves an experiment and returns to its row in the list, where it stood. So does a swipe back.
+    /// Close leaves an experiment and returns to its row in the list, where it stood. So does a swipe back. The button at an experiment's end opens
+    /// the essay at the place of the experiments.
     func testCloseReturnsToTheSameRow() {
-        launch()
+        launch(environment: ["AM_PROBE": Self.experiment])
         let id = "where-the-light-begins", row = app.buttons["experiment-" + id].firstMatch
         for way in ["Close", "a swipe back"] {
             let stood = openExperiment(id)
@@ -41,6 +42,11 @@ final class ExperimentsTests: FingerCase {
             appears(row, "the row of the experiment, after \(way)")
             XCTAssertEqual(atRest(row).minY, stood.minY, accuracy: 2, "the list stands where it was left, after \(way)")
         }
+        openExperiment("grammar-trap")
+        for _ in 0..<4 { press(part: "answer") }
+        press(part: "on")
+        press(part: "essay")
+        landedAtTheExperiments("the button at the end of The Grammar Trap")
     }
 
     /// At the largest text, with the device turned while the experiment is open, its card is in sight under the bar after
@@ -80,12 +86,13 @@ final class ExperimentsTests: FingerCase {
     }
 
     /// An experiment opened from its essay goes back to that essay by Close and by the button at its end, and one step back from there is Home.
-    /// From the tab, From the essay opens it, and so does the button at an experiment's end: at the place of the experiments.
+    /// From the tab, From the essay opens it: at the place of the experiments.
     func testAnEssayAndItsExperimentLeadToEachOther() {
         launch(environment: ["AM_PROBE": Self.experiment])
         openFromItsCard(.searchMe)
         goToChapter("ch4")
-        let link = app.webViews.links.matching(NSPredicate(format: "label CONTAINS 'Where the Light Begins'")).firstMatch, line = app.webViews.sliders.firstMatch
+        guard let link = lowestLink("Where the Light Begins") else { return XCTFail("the essay has no link to Where the Light Begins") }
+        let line = app.webViews.sliders.firstMatch
         for way in ["Close", "the button at its end"] {
             bring(link, "the essay's link to Where the Light Begins")
             tap(link, "the essay's link to Where the Light Begins")
@@ -108,12 +115,6 @@ final class ExperimentsTests: FingerCase {
         tap(from, "From the essay")
         goes(from, "the experiment, after From the essay")
         landedAtTheExperiments("From the essay")
-        leaveTheReader()
-        openExperiment("grammar-trap")
-        for _ in 0..<4 { press(part: "answer") }
-        press(part: "on")
-        press(part: "essay")
-        landedAtTheExperiments("the button at the end of The Grammar Trap")
     }
 
     /// The essay is open where it shows the experiments: the link to the first of them is on the screen, or one screen under it.

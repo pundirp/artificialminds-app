@@ -1,7 +1,7 @@
 { "product": "app", "area": "Experiments", "order": 3,
   "behaviours": [
     { "id": "experiment-close-returns",
-      "says": "Close, and a swipe back, leave an experiment and return to its row in the list.",
+      "says": "Close, and a swipe back, leave an experiment and return to its row in the list. The button at an experiment's end opens the essay at the place of the experiments.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testCloseReturnsToTheSameRow", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "experiment-row-after-a-turn",
@@ -22,7 +22,7 @@
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testTheStitchedMovieAnswersATapOnTheChange", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "experiment-and-its-essay",
-      "says": "An essay leads to its experiment, and Close, From the essay and the end's Back to the essay lead back to the same essay, with no second copy, at the place of the experiments.",
+      "says": "An essay leads to its experiment, and Close and the end's Back to the essay lead back to the same essay, with no second copy. From the essay opens it at the place of the experiments.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testAnEssayAndItsExperimentLeadToEachOther", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "experiment-text-size",
