@@ -79,19 +79,17 @@ final class ExperimentsTests: FingerCase {
         }
     }
 
-    /// An experiment opened from its essay goes back to that essay: from the card under the essay's Contents by Close, and from the link in its
-    /// chapter by the button at its end. One step back from there is Home.
+    /// An experiment opened from its essay goes back to that essay by Close and by the button at its end, and one step back from there is Home.
     /// From the tab, From the essay opens it, and so does the button at an experiment's end: at the place of the experiments.
     func testAnEssayAndItsExperimentLeadToEachOther() {
         launch(environment: ["AM_PROBE": Self.experiment])
         openFromItsCard(.searchMe)
-        let name = "Where the Light Begins", line = app.webViews.sliders.firstMatch
-        appears(app.webViews.links.matching(NSPredicate(format: "label CONTAINS %@", name)).firstMatch, "the essay's links to \(name)")
+        goToChapter("ch4")
+        guard let link = lowestLink("Where the Light Begins") else { return XCTFail("the essay has no link to Where the Light Begins") }
+        let line = app.webViews.sliders.firstMatch
         for way in ["Close", "the button at its end"] {
-            if way != "Close" { goToChapter("ch4") }
-            guard let link = way == "Close" ? highestLink(name) : lowestLink(name) else { return XCTFail("the essay has no link to \(name)") }
-            bring(link, "the essay's link to \(name)")
-            tap(link, "the essay's link to \(name)")
+            bring(link, "the essay's link to Where the Light Begins")
+            tap(link, "the essay's link to Where the Light Begins")
             appears(line, "the experiment over its essay", within: Self.patience)
             if way == "Close" { tap(inFront(buttons("Close")), "Close") } else {
                 sleep(1)

@@ -44,11 +44,12 @@ final class VisitCountTests: FingerCase {
         }
         openEssay(.searchMe)
         count(1, Essay.searchMe.path, "after an essay")
-        goToChapter("ch4")
+        goToChapter("ch1")
         count(1, Essay.searchMe.path, "after a jump")
-        guard let link = lowestLink("Where the Light Begins") else { return XCTFail("the essay has no link to its experiment") }
-        bring(link, "the essay's link to its experiment")
-        tap(link, "the essay's link to its experiment")
+        // The highest of its links: the card in the row under the essay's Contents, right over the first chapter.
+        guard let link = highestLink("Where the Light Begins") else { return XCTFail("the essay has no card of its experiment") }
+        bring(link, "the essay's card of its experiment")
+        tap(link, "the essay's card of its experiment")
         count(2, "can-artificial-minds-feel/c08-where-light-begins.html", "after an experiment")
         tap(inFront(buttons("Close")), "Close")
         until("the essay is in front again") { isInReach(link) }

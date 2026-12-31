@@ -1284,7 +1284,7 @@ The same pages once more, later that day (site commit 308dd66), with one line of
 
 And the menu's publish of the same evening (site commit e2a408e). Every page changed in the website's own menu, which the app does not show. The essay of the experiments has
 a row of five cards under its Contents now, a `nav.five` of its own outside `data-am-toc`, so the app's Contents does not change. The row needs no style of the app's. Two tests
-took the first link to an experiment in that essay, and now take the lowest. The frame of the open Sources and a long name in Human or Machine? are mended.
+took the first link to an experiment in that essay: one now takes the lowest, in the chapter, and one the card. The frame of the open Sources and a long name in Human or Machine? are mended.
 
 ## The experiments as cards, 30 December 2026
 
