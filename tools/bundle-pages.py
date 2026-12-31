@@ -183,6 +183,9 @@ for p in index["pieces"]:
     b = pages.get(p["url"])
     if b:
         p["hash"] = b["hash"]; p["bytes"] = os.path.getsize(os.path.join(OUT, b["name"])); n += 1
+    g = p.get("gallery")
+    if g and "hash" in g:   # the Gallery's own page, which the app draws itself: not bundled, and its hash stayed at that of 22 December for nine days
+        d = get(g["url"]); g["hash"] = hashlib.sha256(d).hexdigest(); g["bytes"] = len(d); n += 1
 json.dump(index, open("Starter/app.json", "w"), ensure_ascii=False, indent=1)
 
 json.dump({"made": "tools/bundle-pages.py from " + ("the site copy" if os.path.isdir(SRC) else "the live site"),

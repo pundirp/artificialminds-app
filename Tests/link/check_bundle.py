@@ -339,6 +339,9 @@ def main():
         for f, g in (("search-index.json", "Starter/search-index.json"),):
             a, b = open(g, "rb").read(), open(os.path.join(o.site, f), "rb").read()
             print(f"{f}: " + ("the site's own bytes" if a == b else f"{len(a)} bytes here, {len(b)} on the site"))
+        for g in [x["gallery"] for x in index["pieces"] if x.get("gallery")]:      # not bundled: the app draws the Gallery itself
+            d = open(os.path.join(o.site, key(g["url"])), "rb").read()
+            if (hashlib.sha256(d).hexdigest(), len(d)) != (g.get("hash"), g.get("bytes")): say("FAIL", "against the site", key(g["url"]), "app.json's hash or bytes are not the site's")
         links, theirs = "Website/apple-app-site-association", os.path.join(o.site, ".well-known/apple-app-site-association")
         if not os.path.isfile(theirs): say("FAIL", "against the site", links, "the site has no links file")
         elif open(links, "rb").read() != open(theirs, "rb").read(): say("FAIL", "against the site", links, "differs from the site's copy")

@@ -78,7 +78,7 @@ extension FingerCase {
         (function () {
           // Said anew every four seconds: the app's trace shows its newest lines alone, and a long page fills it.
           if (window.amCheck) return window.amCheck.said.replace('{', '{"at":' + Math.floor(Date.now() / 4000) + ',');
-          var P = window.amCheck = { said: '' }, faults = [], words = 0;
+          var P = window.amCheck = { said: '' }, faults = [], words = 0, longest = 0;
           function size(f) { if (window.__amReceive) window.__amReceive({ v: 1, type: 'text', factor: f }); else window.__amExperimentType(f); }
           function seen(s) { return Array.from(document.querySelectorAll(s)).filter(function (e) { return e.getClientRects().length > 0; }); }
           function left(s) { return seen(s)[0] ? Math.round(seen(s)[0].getBoundingClientRect().left) : -1; }
@@ -103,19 +103,38 @@ extension FingerCase {
             var set = new Set(all);
             return [row].concat(all.filter(function (e) { return !set.has(e.parentElement) && !row.contains(e); }));
           }
+          // A part is measured once it stands: one part alone is open, its frame has a size, its words are drawn, and all is in one place in two looks,
+          // a tenth of a second apart. A busy Mac needed more than half a second for that. After 3 seconds it is measured as it is, and an empty one is a
+          // fault. `longest`: the longest of these waits, in milliseconds.
+          function still(i, then) {
+            var began = Date.now(), last = '';
+            (function ask() {
+              var box = seen('.apx2-box')[0], b = box && box.getBoundingClientRect(), row = document.querySelectorAll('.apx2-open'), now = '';
+              if (row.length === 1 && row[0].contains(seen('.apx2-rowbtn')[i]) && b && b.width > 0 && b.height > 0) {
+                var drawn = inside(row[0]).slice(1).filter(function (e) { return e.textContent.trim() && e.getClientRects().length; });
+                // The site fades a part in, from nothing. Until that has ended its words count as not drawn.
+                var ended = drawn.every(function (e) { return e.getAnimations().every(function (a) { return a.playState === 'finished' || a.effect.getTiming().iterations === Infinity; }); });
+                if (drawn.length && ended) now = [b, drawn[0].getBoundingClientRect(), drawn[drawn.length - 1].getBoundingClientRect()].map(function (r) { return [r.top + scrollY, r.left, r.width, r.height].map(Math.round).join(' '); }).join('|');
+              }
+              var took = Date.now() - began;
+              if ((now && now === last) || took >= 3000) { longest = Math.max(longest, took); then(); return; }
+              last = now;
+              setTimeout(ask, 100);
+            })();
+          }
           function parts(at, then) {
             var rows = seen('.apx2-rowbtn'), before = words;       // an experiment has them on its last screen
             if (!rows.length) { then(false); return; }
             (function next(i) {
               if (i === rows.length) { if (rows[i - 1].getAttribute('aria-expanded') === 'true') rows[i - 1].click(); setTimeout(function () { then(true); }, 100); return; }
               rows[i].click();
-              setTimeout(function () {
+              still(i, function () {
                 var frame = seen('.apx2-box')[0], b = frame && frame.getBoundingClientRect();
                 if (seen('.apx2-open').length !== 1 || !b || b.left < 0 || b.right > document.documentElement.clientWidth) faults.push(at + ' part ' + (i + 1) + ' of the appendix does not stand open in its frame');
                 window.__measureOnly = inside(rows[i].closest('.apx2-row'));
                 before = words; look(at); delete window.__measureOnly; if (words < before + 20) faults.push(at + ' part ' + (i + 1) + ' of the appendix draws no words');
                 next(i + 1);
-              }, 550);
+              });
             })(0);
           }
           setTimeout(function () {
@@ -137,7 +156,7 @@ extension FingerCase {
                 look('135');
                 parts('135', function (any) {
                   size(1); open(false);
-                  function done() { var low = seen('main.frame .ways .am-soft').filter(function (e) { return e.checkVisibility({ visibilityProperty: true }); }).pop(); P.said = JSON.stringify({ path: location.pathname, lowest: low ? low.textContent.replace(/\s+/g, ' ').trim() : '', words: words, faults: faults.slice(0, 12) }); }
+                  function done() { var low = seen('main.frame .ways .am-soft').filter(function (e) { return e.checkVisibility({ visibilityProperty: true }); }).pop(); P.said = JSON.stringify({ path: location.pathname, lowest: low ? low.textContent.replace(/\s+/g, ' ').trim() : '', words: words, longest: longest, faults: faults.slice(0, 12) }); }
                   if (!any) { done(); return; }
                   // The rows were tapped far down, and there the app keeps the reader through a new size. A finger's scroll ends that.
                   setTimeout(function () { dispatchEvent(new WheelEvent('wheel')); scrollTo(0, 0); done(); }, 300);
@@ -157,7 +176,7 @@ extension FingerCase {
             said = pageSays(file: file, line: line)
             return (said["path"] as? String)?.hasSuffix(path) == true
         }
-        say("\(name): \(said["words"] ?? "no") pieces of text")
+        say("\(name): \(said["words"] ?? "no") pieces of text, the longest wait for a part of the appendix \(said["longest"] ?? "?") ms")
         XCTAssertGreaterThan(said["words"] as? Int ?? 0, 10, "\(name): its words were measured", file: file, line: line)
         XCTAssertEqual(said["faults"] as? [String] ?? ["no answer"], [], "\(name): faults at 100 and 135 percent", file: file, line: line)
         usleep(500_000)                      // the page has its first size again

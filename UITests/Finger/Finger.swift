@@ -240,7 +240,7 @@ extension FingerCase {
     /// keyboard or in the strip at the screen's foot is never in sight. Returns where it stands.
     /// A thing taller than 0.8 of its room, which three moves have not brought in whole, is good enough when its middle is in the room and in a
     /// finger's reach, though a part of it is cut off: the tool's drags glide on by more than the little way that is left to stop in (runs
-    /// 52877664318 and 52946065281).
+    /// 52877664318 and 52946065281). A list that moves no further is no such case: there the thing has to stand in sight whole.
     @discardableResult
     func bring(_ e: XCUIElement, _ what: String, in part: CGRect? = nil, file: StaticString = #filePath, line: UInt = #line) -> CGRect {
         let whole = part ?? readable, a = room(in: whole), clear = a.insetBy(dx: 0, dy: 12)
@@ -256,7 +256,7 @@ extension FingerCase {
         var gain: CGFloat = 1, before: CGFloat = 0, stuck = 0, down = true, turned = false, away = false, trail: [Int] = [], why: String?
         func isGood(_ f: CGRect) -> Bool {
             if f.minY >= clear.minY, f.maxY <= clear.maxY { return isInReach(e) }
-            guard f.height > clear.height || (f.height > a.height * 0.8 && trail.count >= 3), clear.contains(CGPoint(x: clear.midX, y: f.midY)), isInReach(e) else { return false }
+            guard f.height > clear.height || (f.height > a.height * 0.8 && trail.count >= 3 && stuck == 0), clear.contains(CGPoint(x: clear.midX, y: f.midY)), isInReach(e) else { return false }
             if f.height <= clear.height { say("\(what): \(Int(f.height)) points high in a room of \(Int(a.height)), its middle is in reach, \(Int(max(a.minY - f.minY, f.maxY - a.maxY, 0))) points of it are cut off") }
             return true
         }
