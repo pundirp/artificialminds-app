@@ -252,10 +252,11 @@ final class DuetHome {
         case "h-hand":  // by finger down, the status bar, past the top, a card
             for i in 0..<n {
                 toTop(); guard let f = toFoot() else { return "NO LIST" }
-                tap(CGPoint(x: wide * num(s, "sx", 0.5), y: num(s, "sy", 8))); nap(0.9); still(0.6); read(); var t = lastTouch(); let a = judge(since: t, id: f.id); dump("\(name)-\(i + 1)-status", t)
+                tap(CGPoint(x: wide * num(s, "sx", 0.5), y: num(s, "sy", 8))); nap(0.9); still(0.6); read(); var t = max(lastTouch(), clock - 3.2); let a = judge(since: t, id: f.id); dump("\(name)-\(i + 1)-status", t)
                 if !a.ok { shot("\(name)-\(i + 1)-status") }
                 slide(column, high * 0.35, high * 0.75, 0.35, hold: 0.25); nap(0.2); still(0.5); read(); t = lastTouch(); let m = all.filter { $0.id == f.id && $0.t > t - 1 }.map { $0.y + $0.top }.min() ?? 0, r = list(); dump("\(name)-\(i + 1)-pull", t)
-                let c = things().filter { $0.id.hasPrefix("band-") && $0.f.minY > 70 && $0.f.maxY < high - 84 }.sorted { $0.f.minY < $1.f.minY }; guard !c.isEmpty else { say("      no card in sight"); continue }
+                slide(column, high * 0.75, high * (i % 2 == 0 ? 0.45 : 0.25), 0.35, hold: 0.2); still(0.4)
+                let c = things().filter { $0.id.hasPrefix("band-") && !$0.id.hasPrefix("band-title") && $0.f.minY > 70 && $0.f.maxY < high - (duoOpen || wide > 450 ? 30 : 84) }.sorted { $0.f.minY < $1.f.minY }; guard !c.isEmpty else { say("      no card in sight"); continue }
                 let k = c[(i * 2 + 1) % c.count]; tap(CGPoint(x: k.f.minX + k.f.width * 0.7, y: k.f.midY)); nap(1.0); still(0.6); read(); t = lastTouch(); let j = judge(since: t, id: f.id); dump("\(name)-\(i + 1)-card", t)
                 let e = things().filter { $0.id.hasPrefix("open-card") }.map { "\($0.id.dropFirst(10))\(box($0.f))" }; shot("\(name)-\(i + 1)-card")
                 say("      hand \(i + 1): status bar \(a.ok ? "top" : "NOT AT ITS TOP"), \(a.text); pulled \(Int(-m)) past its top, back at \(r.map { "\(Int($0.y + $0.top))" } ?? "?"); card \(k.id) at \(Int(k.f.minY)) opened: \(j.text); now \(e.joined(separator: " "))")
@@ -304,6 +305,7 @@ final class DuetHome {
       A.log.push(Math.round(performance.now()) + ' watched, fonts ' + (document.fonts ? document.fonts.status : '?') + ', page ' + document.readyState);
       return 'watching'; })()
     """
+    private func bare(_ t: String) -> String { String(t.filter { !$0.isWhitespace && $0 != "\u{00A0}" }) }
     private static let whereAll = """
     (function(){ var out = []; document.querySelectorAll('h1,h2,h3,p,figcaption,li,.apx2-rowbtn').forEach(function (e) { if (!e.getClientRects().length) return; var t = e.textContent.replace(/\\s+/g, ' ').trim(); if (t.length < 8) return;
         var r = document.createRange(); r.selectNodeContents(e); var b = r.getClientRects()[0] || e.getBoundingClientRect(), B = e.getBoundingClientRect(); out.push([e.tagName + (e.className.indexOf && e.className.indexOf('apx2-rowbtn') >= 0 ? '*' : ''), t.slice(0, 40), Math.round(b.top * 10) / 10, Math.round(B.top * 10) / 10, Math.round(B.height * 10) / 10]); });
@@ -313,12 +315,12 @@ final class DuetHome {
     private func compare(_ say2: String) -> (last: Double, rows: [(String, CGRect, Double)]) {
         let a = ask(Self.whereAll); guard let d = (try? JSONSerialization.jsonObject(with: Data(a.utf8))) as? [String: Any], let list = d["list"] as? [[Any]] else { say("      \(say2): the page gave no list: \(a.prefix(120))"); return (0, []) }
         var seen: [(String, CGRect, XCUIElement.ElementType)] = []
-        if let snap = try? app.webViews.firstMatch.snapshot() { func go(_ e: XCUIElementSnapshot) { if !e.label.isEmpty { seen.append((e.label.replacingOccurrences(of: "\u{00A0}", with: " "), e.frame, e.elementType)) }; e.children.forEach(go) }; go(snap) }
+        if let snap = try? app.webViews.firstMatch.snapshot() { func go(_ e: XCUIElementSnapshot) { if !e.label.isEmpty { seen.append((bare(e.label), e.frame, e.elementType)) }; e.children.forEach(go) }; go(snap) }
         let y2 = (((try? JSONSerialization.jsonObject(with: Data(ask(Self.whereAll).utf8))) as? [String: Any])?["y"] as? NSNumber)?.doubleValue ?? 0, y1 = (d["y"] as? NSNumber)?.doubleValue ?? 0
         if abs(y1 - y2) > 0.5 { say("      \(say2): the page moved by \(y2 - y1) as it was read") }
         var last = 0.0, base = 0.0, told: [String] = [], n = 0, rows: [(String, CGRect, Double)] = []
         for r in list { guard let words = r[1] as? String, let top = (r[2] as? NSNumber)?.doubleValue, let box = (r[3] as? NSNumber)?.doubleValue, let high = (r[4] as? NSNumber)?.doubleValue, let tag = r[0] as? String else { continue }
-            let row = tag.hasSuffix("*"), want = (row ? box : top) + pageY, key = String(words.prefix(row ? 30 : 26))
+            let row = tag.hasSuffix("*"), want = (row ? box : top) + pageY, key = String(bare(words).prefix(22))
             guard let m = seen.filter({ $0.0.hasPrefix(key) && $0.1.height > 0 && (row ? $0.2 == .button : $0.2 != .button) }).min(by: { abs($0.1.minY - want - base - last) < abs($1.1.minY - want - base - last) }) else { continue }
             n += 1; if n == 1 { base = Double(m.1.minY) - want; last = 0 }
             let off = Double(m.1.minY) - want - base; if row { rows.append((words, m.1, off)) }
@@ -338,7 +340,7 @@ final class DuetHome {
     private func press(_ words: String) -> String {
         guard let sp = NSClassFromString("AMDuetSpeak") as? NSObject.Type, let snap = try? app.webViews.firstMatch.snapshot() else { return "none" }
         _ = sp.perform(NSSelectorFromString("start")); var hit: XCUIElementSnapshot?
-        func go(_ e: XCUIElementSnapshot) { if hit == nil, e.elementType == .button, e.label.replacingOccurrences(of: "\u{00A0}", with: " ").hasPrefix(words) { hit = e }; e.children.forEach(go) }
+        func go(_ e: XCUIElementSnapshot) { if hit == nil, e.elementType == .button, bare(e.label).hasPrefix(String(bare(words).prefix(20))) { hit = e }; e.children.forEach(go) }
         go(snap); guard let h = hit else { return "not found" }
         return String(((sp.perform(NSSelectorFromString("press:"), with: h)?.takeUnretainedValue() as? String) ?? "?").prefix(30))
     }
@@ -363,6 +365,34 @@ final class DuetHome {
             say("      ROW \(i + 1): \(bad ? "OFF" : "right"), rows off by \(String(format: "%.1f", c.last)); the press by VoiceOver's own way on '\(want)' (\(did)) opened '\(got)'; a finger on the middle of its frame, then off by \(String(format: "%.1f", c2.last)), opened '\(mid)'")
         }
         return "\(n) starts, rows off \(off), VoiceOver's press opened another \(wrongVO), a finger on the frame's middle opened another \(wrongTap)"
+    }
+    // The same rows in Safari, on the live page or on the copy here: the frames are drawn on the picture, and a press goes to one.
+    func safariRows(_ s: [String: Any], _ name: String) -> String {
+        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari"), path = s["path"] as? String ?? "", first = s["first"] as? String ?? "", near = s["near"] as? String ?? "", n = Int(num(s, "n", 6)); var wrongVO = 0, wrongTap = 0, none = 0
+        let screen = XCUIApplication(bundleIdentifier: "com.apple.springboard").frame; wide = Double(screen.width); high = Double(screen.height)
+        func rows() -> [XCUIElementSnapshot] {
+            guard let snap = try? safari.webViews.firstMatch.snapshot() else { return [] }; var all: [XCUIElementSnapshot] = [], on = false
+            func go(_ e: XCUIElementSnapshot) { if e.elementType == .button, !e.label.isEmpty { let l = e.label.replacingOccurrences(of: "\u{00A0}", with: " "); if l.hasPrefix(first) { on = true }; if on, e.frame.width > wide * 0.6, e.frame.height > 30, e.frame.height < 120, all.count < 6 { all.append(e) } }; e.children.forEach(go) }
+            go(snap); return all
+        }
+        func state() -> String { let r = rows(); guard r.count > 1 else { return "no rows" }   // the part that is open makes room under its row
+            for i in 0..<(r.count - 1) where r[i + 1].frame.minY - r[i].frame.maxY > 60 { return r[i].label.replacingOccurrences(of: "\u{00A0}", with: " ") }; return "nothing between the rows" }
+        for i in 0..<n {
+            safari.terminate(); nap(0.5); let went = host("\(s["live"] as? Bool ?? true ? "live" : "browse") \(path)\(near.isEmpty ? "" : "#" + near)"); _ = safari.webViews.firstMatch.waitForExistence(timeout: 20); nap(num(s, "wait", 5))
+            for b in ["Continue", "Not Now", "Close"] { let e = safari.buttons[b].firstMatch; if i == 0, e.exists, e.isHittable, e.frame.minY > high * 0.3 { e.tap(); nap(1) } }
+            var r = rows()
+            for _ in 0..<30 { guard let f = r.first?.frame else { break }; let d = f.midY - high * 0.42; if abs(d) < high * 0.14 { break }
+                if abs(d) > high * 1.5 { if d > 0 { safari.swipeUp(velocity: .fast) } else { safari.swipeDown(velocity: .fast) }; nap(0.8) } else {
+                    let k = max(-0.45, min(0.45, d / high)), y = k > 0 ? 0.72 : 0.3; safari.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: y)).press(forDuration: 0.02, thenDragTo: safari.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: y - k)), withVelocity: 500, thenHoldForDuration: 0.25); nap(0.7) }
+                r = rows() }
+            guard r.count > 1 else { none += 1; shot("\(name)-\(i + 1)-none"); say("      safari \(i + 1): no rows (\(went))"); continue }
+            nap(1); r = rows(); framed("\(name)-\(i + 1)", r.map { $0.frame }); let k = i % min(3, r.count), want = r[k].label.replacingOccurrences(of: "\u{00A0}", with: " "), all = r.map { "\(Int($0.frame.minY))+\(Int($0.frame.height))" }.joined(separator: " ")
+            _ = (NSClassFromString("AMDuetSpeak") as? NSObject.Type)?.perform(NSSelectorFromString("start"))
+            let did = String((((NSClassFromString("AMDuetSpeak") as? NSObject.Type)?.perform(NSSelectorFromString("press:"), with: r[k])?.takeUnretainedValue() as? String) ?? "?").prefix(14)); nap(1.5); let got = state(); shot("\(name)-\(i + 1)-vo"); if got != want { wrongVO += 1 }
+            var mid = "-"; let q = rows(); if let z = q.first(where: { $0.label == r[k].label }), z.frame.midY > 90, z.frame.midY < high - 90 { safari.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: z.frame.midX - safari.frame.minX, dy: z.frame.midY - safari.frame.minY)).tap(); nap(1.5); mid = state(); shot("\(name)-\(i + 1)-shut"); if mid.hasPrefix("nothing") == false { wrongTap += 1 } }
+            say("      safari \(i + 1): rows at \(all); VoiceOver's own press on '\(want.prefix(30))' (\(did)) opened '\(got.prefix(30))'; a finger on the middle of its frame then: '\(mid.prefix(30))'")
+        }
+        return "\(n) starts, no rows \(none), VoiceOver's press opened another \(wrongVO), the finger did not close it \(wrongTap)"
     }
     /// The screen with the frames that iOS gives drawn on it.
     var picture: () -> UIImage = { UIImage() }, keep: (UIImage, String) -> Void = { _, _ in }

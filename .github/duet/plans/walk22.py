@@ -33,6 +33,11 @@ P["real"]=[ALL(lambda side: half(side)+fing(side)+[KEEP("real")]),{"se":firsts()
  {"duo":turn()+quit(),"mini":calm(True)+[H("wheel","wheel",n=3),H("key","key",n=2)],"se":turn()+EXTRA,"max":firsts()+EXTRA}]
 P["second"]=[{"mini":forty(True)+rest(True,8)[2:],"duo":OPEN,"se":firsts()+quit()[0:]+EXTRA,"max":turn()+firsts()+quit()},
  {"duo":FOLD+turn()+quit(),"mini":calm(True)+firsts(True)+quit(True)+[H("wheel","wheel",n=3),H("key","key",n=2)],"se":calm()+turn(),"max":calm()+EXTRA}]
+CAM="lora-fine-tuning/same-camera-new-lens.html"; LIK="did-ai-write-this/a-likely-story.html"
+P["rows"]=[{"se":[H("rows","cam",title="Same Camera",n=12),KEEP("rows")],"max":[H("rows","cam",title="Same Camera",n=8)]},{"se":[H("rows","lik",title="A Likely Story",n=8),H("safari","live",path=CAM,near="conclusion",first="How the adapters",n=8)],"max":[H("safari","live",path=CAM,near="conclusion",first="How the adapters",n=4),H("rows","lik",title="A Likely Story",n=4)]},
+ {"se":[H("safari","livelik",path=LIK,first="Most-visited",n=4)],"max":[]}]
+def cmp(tag,side=False,n=24): return ([ROT("left")] if side else [])+[H("in",tag+"-in"),FILM(tag+"-film"),H("watch",tag+"-logo",n=2),H("watch",tag+"-tab",way="tab",n=2),CUT,H("loop",tag+"-l",way="logo",n=n,delays=[.1,.3,.5,2.0],secs=200),H("loop",tag+"-t",way="tab",n=n,delays=[.1,.3,.5,2.0],secs=200),KEEP(tag)]
+P["compare"]=[ALL(lambda side: cmp("new",side,4)),ALL(lambda side: [SWAP("b67")]+cmp("old",side)),ALL(lambda side: [SWAP("tip")]+cmp("tip",side)+[H("article","tippage",n=8,delays=[.3,.8,2]),KEEP("tip2")])]
 P["end"]=[{"end":[]}]
 def write(rounds,out):
     os.makedirs(out,exist_ok=True)

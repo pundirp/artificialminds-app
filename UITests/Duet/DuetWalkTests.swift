@@ -19,6 +19,7 @@ final class DuetWalkTests: XCTestCase {
         return a
     }
     private var probed = true
+    private lazy var icon = DuetIcon(say: { [unowned self] in say($0) }, shot: { [unowned self] in shot($0) }, close: { [unowned self] in full($0, $1) })
     private lazy var home = DuetHome(root: root, say: { [unowned self] in say($0) }, shot: { [unowned self] in shot($0) }, host: { [unowned self] in host($0) })
     private var swapped = false   // whether the app was started once in this test
     private let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
@@ -104,12 +105,15 @@ final class DuetWalkTests: XCTestCase {
             say(String(format: "%03d", count) + " \(verb) [\(name)] \(ms) ms: \(text)"); return
         }
         if verb == "probe22" { probed = (s["on"] as? Bool) ?? true; say("the probe is \(probed ? "on" : "off") from the next start on"); return }
+        if verb.hasPrefix("i-") {   // the icon, brief 22: the Home Screen, not the app
+            onBoard = true; let text = icon.perform(verb, s, name); say(String(format: "%03d", count) + " \(verb) [\(name)]: \(text)"); return
+        }
         if verb.hasPrefix("h-") {   // Home's list, brief 22
             home.app = app; home.duoOpen = duoOpen; home.dir = dir; home.start = { [unowned self] more in
                 if app.state != .notRunning { app.terminate() }
                 app = own(); app.launchArguments = ["-uiTestingSiteAt", port] + more; swapped = true; app.launch(); home.app = app }
             home.picture = { [unowned self] in picture() }; home.keep = { [unowned self] in shot($1, $0) }
-            let text = verb == "h-rows" ? home.rows(s, name) : home.perform(verb, s, name)
+            let text = verb == "h-rows" ? home.rows(s, name) : verb == "h-safari" ? home.safariRows(s, name) : home.perform(verb, s, name)
             say(String(format: "%03d", count) + " \(verb) [\(name)] \(Int(Date().timeIntervalSince(t0) * 1000)) ms: \(text)" + (issues.isEmpty ? "" : " | XCTest: " + issues.joined(separator: " / "))); return
         }
         // Never a tap while the system's share sheet is up: its "Open in Safari" would visit the live site.
