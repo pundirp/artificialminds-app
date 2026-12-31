@@ -18,6 +18,8 @@ Build the branch and try by finger on iPhone SE, iPhone 17 Pro Max, the closed a
 
 First line for this job: may this mend go into the app, yes or no.
 
+The commit to build is 035b44c8. What Claude could not see: a mini or an iPad on its side (on a 13-inch iPad upright all of Home fits, so nothing scrolls), a fold, a key, a scroll wheel, VoiceOver's own scroll, larger text in the middle of the movement, and 120 pictures a second. On the iPhone SE two taps on a card did not open it, once right after a start and once after a turn: please try that.
+
 ## Job 2. VoiceOver in an appendix
 
 In the app, the appendix of Same Camera, New Lens. In about one start of three iOS gives the rows of the appendix a place 22.9 points too low, about half a row. We measured it on iPhone SE, on the row "How the adapters were trained", 21 of 60 starts. The page itself does not move, and a finger that aims by eye meets the right row.
@@ -25,7 +27,11 @@ In the app, the appendix of Same Camera, New Lens. In about one start of three i
 2. Does the same happen in Safari on the live page? In the appendix of A Likely Story?
 3. From which heading on are the places off? That tells us the cause.
 
+Tools: branch fable/app-1231-m46-row (0e143071), the test testPlaces1 finds from which heading on the places are off. It has not run in its last form. Claude's guess, not proven: a line gets shorter when the font arrives, and iOS keeps the old places.
+
 ## Job 3. The search test that lost the app
+
+Tools: branch fable/tools-1231-spoken (686d12ad) has the 27 plays on three iPads, with the system's own lines on why the app ends in system.txt. It was never run. A push of that commit to a branch named fable/app-1231-m46-something starts it; you may make that branch.
 
 The test search-says-the-count on iPad Pro 13, full run 53000864087: in the middle of it the app was no longer running, with no crash report. The second try passed, and so did the next run. Play it 27 times on main (98d64d3d), and look at the system's log for the reason whenever the app's process ends. If all 27 pass, say so.
 
