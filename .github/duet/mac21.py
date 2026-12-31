@@ -95,6 +95,14 @@ def pics():   # the bare engine, where a picture of a page is not white: each ca
 JOBS=dict(pace=pace,stops=stops,resized=resized,zoomed=zoomed,back=back,motion=motion,pics=pics,calm=lambda: say("  reduce motion",js("return matchMedia('(prefers-reduced-motion:reduce)').matches")))
 def quietread(): window(0,25,1024,740); opened21(); [roll(300,pause=.3) for _ in range(20)]; heard("read with Reduce Motion"); say("  cards with a drawing of the script",js("return document.querySelectorAll('.pinned,.thread-pin').length"))
 JOBS["quietread"]=quietread
+def back2():   # another page and back, by a real press; then the page loaded anew
+    window(0,25,1024,740)
+    for r in range(3):
+        opened21()
+        for _ in range(8): roll(260,pause=.6)
+        roll(-120,pause=1); heard(f"round {r+1}, read on"); y=js("return scrollY"); top(); q=js("var e=document.querySelector('.am-band-home'),r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]"); H("go 200 "+P(*q),"w 100","d","w 40","u"); time.sleep(3); say("  now on",js("return location.pathname")); H("key 33 cmd"); time.sleep(2.5); say("  went at",y,"came back at",js("return [location.pathname,scrollY]")); heard("back"); H("m 500 400"); roll(500,pause=1); roll(500,pause=1); roll(-900,pause=1.5); heard("read on and up")
+        H("key 15 cmd"); time.sleep(4); heard("loaded anew"); roll(600,pause=1.5); heard("read on")
+JOBS["back2"]=back2
 if __name__=="__main__":
     start()
     for j in sys.argv[1:]:

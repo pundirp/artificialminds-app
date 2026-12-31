@@ -1,4 +1,3 @@
 Brief 21 in real Safari
-set: xcode-27 mac21.py pace stops back resized
-set: xcode-27 mac21.py calm quietread
-try 2
+set: xcode-27 mac21.py back2
+try 3
