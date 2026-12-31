@@ -1,7 +1,8 @@
-Brief 17: open Duo, voice, largest text, the large iPad
+Brief 16: quick taps on the live pages
 app: artificial-minds.org, live
-devices: se duo ipad mini
+devices: se duo max mini
 site: e2a408ebdadc69e6f416835865ac117331d887a3
-wait: 420
+wait: 5
 where: mac
-try: 030729
+also-publish: 52891447141
+try: 033029

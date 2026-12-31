@@ -90,6 +90,25 @@ P["zm"]=[{"max":SKIP+zoomto("z",3,(.71,.929))+[V("tapxy","z-close",x=.5,y=.12,se
 
 P["rest"]=[{"duo":P["duo"][0]["duo"],"se":SKIP+voices()+large()+quietly(),"mini":SKIP+voices()+large()+quietly(),"ipad":SKIP+contents17()+frame17()+zoomto("z",0,(0,0))}]
 
+def leak(ks=("feel","law","home"),ts=(.3,2,5),xs=(.97,.5)):   # a finger on the open menu soon after a page opens: does the page behind move?
+    a=[]
+    for k in ks:
+        for t in ts:
+            for x in xs:
+                n="k-%s-%d-%d"%(k,round(t*10),round(x*100))
+                a+=[V("live",n,path=AT[k][0],has=AT[k][1],settle=t),MENU(n+"-o",settle=.6,shot=False),DOWN(n+"-a",x1=x,x2=x,y1=.75,y2=.35,speed=700,settle=.8,shot=False),M(n+"-m"),DOWN(n+"-b",x1=x,x2=x,y1=.75,y2=.35,speed=700,settle=.8,shot=True),M(n+"-m2"),MENU(n+"-x",settle=.9,shot=True)]
+    return a
+P["leak"]=[{"all":SKIP+leak()}]
+
+def duoturn():   # the closed Duo turned to its side and back, on the page itself: is the page whole again, and at its place?
+    a=[]
+    for i,(k,p) in enumerate((("feel","#contents"),("feel","#contents"),("law","#contents"),("home",""),("truck",""))):
+        n="u%d-%s"%(i,k); a+=[V("live",n,path=AT[k][0]+p,has=AT[k][1],settle=2,shot=True)]+([DOWN(n+"-d",y1=.7,y2=.3,shot=True)] if not p else [])
+        for to in ("left","right"): a+=[dict(ROT(to,n+"-"+to),shot=True),dict(ROT("portrait",n+"-up-"+to),shot=True),V("wait","w",seconds=3),S(n+"-later-"+to)]
+        a+=[DOWN(n+"-then",y1=.6,y2=.5,shot=True)]
+    return a
+P["duoturn"]=[{"duo":duoturn(),"all":[S("rest")]}]
+
 # ---- brief 16: the five experiments, live. The steps of brief 15 on the live site, each second finger an event of its own ----
 def LIVED(steps): return [dict(x,do="live") if x.get("do")=="open" and x.get("path")!="duet-diag.html" else x for x in steps]
 WIDE=lambda n,*t: V("read",n,texts=list(t),settle=0)
