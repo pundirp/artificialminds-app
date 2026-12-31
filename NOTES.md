@@ -1309,6 +1309,11 @@ A picture is shared as an essay is: its name, and under it "artificial-minds.org
 iOS 27.3, since the system cuts the title to one line, but VoiceOver read it. By the owner's word it stands on the picture alone.
 The second line cannot hold "Still Point Gallery, artificial-minds.org". The one way to words of our own there is a made-up address of a file in `originalURL`, and the system passes that
 on to Messages. It was tried and left out: whatever stands in that field may leave the phone.
+## The pins of the witness cards, 31 December 2026
+
+The site commit 6239eff changed one page, Who Killed Aldous Finch?. As a card comes into sight a pin is fastened on it, once, and a pencil crosses out Ellen's first time. It is the page's
+own script and runs in the app as it is: nothing of it stands in Swift, `reader.js` or `reader.css`. With Reduce Motion it does nothing.
+Every page check opens the pages with Reduce Motion, so none of them saw this script. `kept-places.mjs` has one state with motion now (`PINS`).
 
 ## The dates of the list, 31 December 2026
 

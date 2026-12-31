@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-31T13:51:46Z",
+ "generated": "2026-12-31T17:54:45Z",
  "site": "https://artificial-minds.org/",
  "pieces": [
   {
@@ -709,8 +709,8 @@
    "project": "7",
    "status": "live",
    "lang": "en",
-   "hash": "d499145fd22fc865cda782fa4716fa038cc7319ec2db20b9d965ca79455b4124",
-   "bytes": 356363,
+   "hash": "e3cbb958269605ef085e93623e7befdd4f8dbd49d079c0e0b0a924628cf91718",
+   "bytes": 363272,
    "chapters": [
     {
      "num": "",
