@@ -422,4 +422,35 @@ final class HomeTests: FingerCase {
         XCTAssertGreaterThan(seen.min() ?? 0, 250, "no trace of the printed dots while they fly", line: line)
         dotsFly(over: at.air, "and they still fly then", line: line)
     }
+    private var told: String { any("sweep").exists ? any("sweep").label : "not there" }
+    func testLookFilm() {
+        ToolWaits.off()
+        launch(.fresh, environment: ["LOOK_FILM": "1"])
+        let end = Date().addingTimeInterval(90)
+        while Date() < end, !told.hasPrefix("done") { sleep(3) }
+        for part in told.components(separatedBy: " / ") { say("FILM " + part) }
+    }
+    func testLookStates() {
+        launch(.keeping, environment: ["LOOK_SLOW": "6", "LOOK_TICKS": "1"])
+        let first = any("band-1"), top = atRest(first).minY, logo = atRest(app.buttons["bar-title"].firstMatch)
+        func y() -> String { first.exists ? "\(Int(first.frame.minY - top))" : "none" }
+        func low() { tapWhere(atRest(card(.likelyStory))); sleep(6) }
+        ToolWaits.off()
+        low(); say("STATE a low card is open, the list at \(y()), \(told)")
+        tapWhere(logo); usleep(1_200_000)
+        say("STATE on the way \(y())"); drag(-90, speed: 600, hold: 0.2); usleep(300_000); let a = y(); sleep(5)
+        say("STATE a finger on the way: at \(a), five seconds later \(y()), \(told)")
+        tapWhere(logo); sleep(6); say("STATE at the top again \(y())")
+        drag(-120, speed: 300, hold: 0.3); usleep(500_000); say("STATE a finger from the top by 120: \(y())")
+        tapTheClock(); sleep(3); say("STATE the clock: \(y())")
+        drag(180, speed: 600, hold: 0.1); sleep(2); say("STATE a pull past the top: \(y())")
+        low(); tapWhere(logo); usleep(1_000_000)
+        let other = XCUIApplication(bundleIdentifier: "com.apple.Preferences"); other.launch(); sleep(6); app.activate(); sleep(3)
+        say("STATE another app on the way, and back: \(y()), \(told)"); sleep(2); say("STATE and then \(told)"); other.terminate()
+        low(); tapWhere(logo); usleep(1_000_000); XCUIDevice.shared.orientation = .landscapeLeft; sleep(5); XCUIDevice.shared.orientation = .portrait; sleep(3)
+        say("STATE a turn on the way, and back: \(y()), \(told)")
+        tapWhere(atRest(card(.likelyStory))); sleep(6); say("STATE a card opened after that: the list at \(y())")
+        tapWhere(logo); sleep(6)
+        quitAndComeBack(environment: ["LOOK_TICKS": "1"]); sleep(3); say("STATE after a quit \(y()), \(told)")
+    }
 }

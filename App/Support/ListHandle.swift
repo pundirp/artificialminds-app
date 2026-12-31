@@ -53,6 +53,9 @@ final class ListHandle {
     /// Every list notes its place, right before the website's newer list goes in. `rows`: what will still be there.
     static func holdAll(_ stays: Set<String>) { for list in all.allObjects { list.hold(stays) } }
 
+    var lookAt: CGFloat { view.map { $0.contentOffset.y + $0.adjustedContentInset.top } ?? -1 }
+    static let slow = Double(ProcessInfo.processInfo.environment["LOOK_SLOW"] ?? "") ?? 1
+    static var ticks = 0
     /// How far the list is scrolled past the top of this row.
     func past(_ id: String) -> CGFloat? {
         guard let view, let top = rows[id] else { return nil }
@@ -82,7 +85,8 @@ final class ListHandle {
         var from: CGFloat?
         way = Ticker { [weak self, weak view] now in
             guard let self, let view, view.window != nil else { return false }
-            let time = now - begins
+            let time = (now - begins) / Self.slow
+            Self.ticks += 1
             guard time >= 0 else { return true }
             guard !view.isTracking, !view.isDragging, !view.isDecelerating, !view.isScrollAnimating else { return false }
             if from == nil { from = view.contentOffset.y }

@@ -651,6 +651,7 @@ struct HomeBands: View {
                 .knownTo(list)
             }
             .modifier(NoteHomeTop(cards: cards))
+            .task { await filmNow(proxy) }
             .onAppear {
                 // Back to the band that was at the top before the layout changed (a turn of the phone, a relaunch).
                 if let top = model.homeTopCard { DispatchQueue.main.async { proxy.scrollTo(top, anchor: .top) } }
@@ -660,12 +661,59 @@ struct HomeBands: View {
                 // The logo: every card closed, and the top. A tap on Home when Home is shown: back to the introduction (review S-29).
                 if r.collapse { withAnimation(reduceMotion ? nil : Theme.change(HomeMotion.open)) { open = nil } }
                 model.homeTopCard = nil
+                if oldWay {
+                    DispatchQueue.main.async { withAnimation(r.collapse ? Theme.change(HomeMotion.open) : .default) { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }
+                    return
+                }
                 list.go(to: .top, reduceMotion ? .atOnce : r.collapse ? .withACard : .usual) { model.homeTopCard = nil }
             }
         }
         .onAppear {
             open = model.openHomeCard
             if !unrolled { unrolled = true }
+        }
+        .overlay(alignment: .topLeading) { Text(sweep).font(.system(size: 1)).frame(width: 2, height: 2).accessibilityIdentifier("sweep").accessibilityLabel(sweep) }
+        .task {
+            guard ProcessInfo.processInfo.environment["LOOK_TICKS"] != nil else { return }
+            while true { try? await Task.sleep(for: .milliseconds(500)); sweep = "ticks \(ListHandle.ticks) y \(Int(list.lookAt))" }
+        }
+    }
+    @State private var sweep = "none"
+    @State private var oldWay = false
+
+    private func filmNow(_ proxy: ScrollViewProxy) async {
+        guard ProcessInfo.processInfo.environment["LOOK_FILM"] != nil, sweep == "none" else { return }
+        sweep = "began"
+        try? await Task.sleep(for: .seconds(3))
+        var said: [String] = []
+        for k in 0..<12 {
+            let card = cards[7]
+            list.go(to: .row(cards[4].id), .atOnce)
+            try? await Task.sleep(for: .milliseconds(400))
+            toggle(card)
+            try? await Task.sleep(for: .milliseconds(1500))
+            oldWay = k % 2 == 1
+            let film = Film { [list] in list.lookAt }
+            if k % 4 < 2 { model.goHome() } else { model.backToTop = BackToTop(tab: .home, count: model.backToTop.count + 1) }
+            try? await Task.sleep(for: .milliseconds(1300))
+            said.append("\(k % 4 < 2 ? "logo" : "tab") \(oldWay ? "old" : "new") " + film.end())
+            oldWay = false
+            if open != nil { model.goHome(); try? await Task.sleep(for: .milliseconds(1200)) }
+        }
+        sweep = "done " + said.joined(separator: " / ")
+    }
+
+    @MainActor private final class Film: NSObject {
+        private var link: CADisplayLink?, points: [(Double, CGFloat)] = []
+        private let look: () -> CGFloat, began = CACurrentMediaTime()
+        init(_ look: @escaping () -> CGFloat) { self.look = look; super.init(); link = CADisplayLink(target: self, selector: #selector(tick)); link?.add(to: .main, forMode: .common) }
+        @objc private func tick(_ l: CADisplayLink) { points.append((CACurrentMediaTime() - began, look())) }
+        func end() -> String {
+            link?.invalidate()
+            let gaps = zip(points, points.dropFirst()).filter { $0.0 < 0.9 }.map { $1.0 - $0.0 }
+            let steps = stride(from: 0.0, through: 0.95, by: 0.05).map { t in points.last(where: { $0.0 <= t }).map { "\(Int($0.1))" } ?? "-" }
+            let stands = zip(points, points.dropFirst()).filter { $0.0 > 0.1 && $0.0 < 0.55 && $0.1 == $1.1 }.count
+            return steps.joined(separator: ",") + " longest gap \(Int((gaps.max() ?? 0) * 1000)) ms, \(gaps.count) pictures, \(stands) stood still"
         }
     }
 
