@@ -547,7 +547,7 @@ final class ReadingTests: FingerCase {
     private static let placesScript = """
     (function () {
       if (!document.querySelector('.apx2-rowbtn')) return '';
-      return 'PLACES ' + Math.round(scrollY) + ' ' + JSON.stringify(Array.from(document.querySelectorAll('main h1, main h2, main h3, main p, main figcaption, .apx2-rowbtn')).filter(function (e) { return e.getClientRects().length && e.textContent.trim().length > 12; }).map(function (e) { var r = document.createRange(); r.selectNodeContents(e); var b = r.getClientRects()[0]; return [e.tagName.toLowerCase(), e.textContent.replace(/\\s+/g, ' ').trim().slice(0, 22), Math.round(b.top), Math.round(e.getBoundingClientRect().height)]; }));
+      return 'PLACES ' + Math.round(scrollY) + ' ' + JSON.stringify(Array.from(document.querySelectorAll('main h1, main h2, main h3, main figcaption, .apx2-rowbtn')).filter(function (e) { return e.getClientRects().length && e.textContent.trim().length > 12; }).map(function (e) { var r = document.createRange(); r.selectNodeContents(e); var b = r.getClientRects()[0]; return [e.tagName[0] + e.tagName.slice(1, 2), e.textContent.replace(/\\s+/g, ' ').trim().slice(0, 15), Math.round(b.top), Math.round(e.getBoundingClientRect().height)]; }));
     })()
     """
     private func placesTries(_ n: Int, _ essay: Essay) {
