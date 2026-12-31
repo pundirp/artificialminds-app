@@ -1,6 +1,25 @@
 {
 "duo": [
 {
+"do": "live",
+"name": "q4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.9
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
 "do": "tap",
 "name": "y",
 "label": "Next picture",
@@ -54,6 +73,25 @@
 "The Stitched Movie"
 ],
 "settle": 0
+},
+{
+"do": "live",
+"name": "q4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.9
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
 },
 {
 "do": "tap",
@@ -111,6 +149,25 @@
 "settle": 0
 },
 {
+"do": "live",
+"name": "q4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.9
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
 "do": "tap",
 "name": "y",
 "label": "Next picture",
@@ -164,6 +221,25 @@
 "The Stitched Movie"
 ],
 "settle": 0
+},
+{
+"do": "live",
+"name": "q4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.9
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
 },
 {
 "do": "tap",
@@ -221,6 +297,25 @@
 "settle": 0
 },
 {
+"do": "live",
+"name": "q4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.9
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
 "do": "tap",
 "name": "y",
 "label": "Next picture",
@@ -274,6 +369,25 @@
 "The Stitched Movie"
 ],
 "settle": 0
+},
+{
+"do": "live",
+"name": "q4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.9
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
 },
 {
 "do": "tap",
@@ -331,6 +445,25 @@
 "settle": 0
 },
 {
+"do": "live",
+"name": "q4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.9
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
 "do": "tap",
 "name": "y",
 "label": "Next picture",
@@ -384,6 +517,25 @@
 "The Stitched Movie"
 ],
 "settle": 0
+},
+{
+"do": "live",
+"name": "q4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.9
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
 },
 {
 "do": "tap",
@@ -441,6 +593,25 @@
 "settle": 0
 },
 {
+"do": "live",
+"name": "q4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.9
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
 "do": "tap",
 "name": "y",
 "label": "Next picture",
@@ -494,6 +665,25 @@
 "The Stitched Movie"
 ],
 "settle": 0
+},
+{
+"do": "live",
+"name": "q4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.9
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
 },
 {
 "do": "tap",
@@ -551,38 +741,25 @@
 "settle": 0
 },
 {
-"do": "live",
-"name": "q4b",
+"do": "inapp",
+"name": "w4",
 "path": "can-artificial-minds-feel/c09-stitched-movie.html",
 "has": "The Stitched Movie",
-"settle": 1.2
+"settle": 1.5,
+"shot": true,
+"list": true
 },
 {
 "do": "tap",
 "name": "s",
 "label": "Start",
-"settle": 2
+"settle": 1.9
 },
 {
-"do": "pinch",
-"name": "q-pinch",
-"scale": 2.2,
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "read",
-"name": "q-pinch-z",
-"texts": [
-"What does this",
-"Start",
-"Show me",
-"Close all the gaps",
-"Go to part 2",
-"Next picture",
-"The Stitched Movie"
-],
-"settle": 0
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
 },
 {
 "do": "tap",
@@ -640,6 +817,27 @@
 "settle": 0
 },
 {
+"do": "inapp",
+"name": "w4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.9
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
 "do": "tap",
 "name": "y",
 "label": "Next picture",
@@ -693,6 +891,27 @@
 "The Stitched Movie"
 ],
 "settle": 0
+},
+{
+"do": "inapp",
+"name": "w4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.9
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
 },
 {
 "do": "tap",
@@ -750,6 +969,27 @@
 "settle": 0
 },
 {
+"do": "inapp",
+"name": "w4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.9
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
 "do": "tap",
 "name": "y",
 "label": "Next picture",
@@ -803,6 +1043,27 @@
 "The Stitched Movie"
 ],
 "settle": 0
+},
+{
+"do": "inapp",
+"name": "w4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.9
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
 },
 {
 "do": "tap",
@@ -860,6 +1121,27 @@
 "settle": 0
 },
 {
+"do": "inapp",
+"name": "w4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.9
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
 "do": "tap",
 "name": "y",
 "label": "Next picture",
@@ -913,6 +1195,27 @@
 "The Stitched Movie"
 ],
 "settle": 0
+},
+{
+"do": "inapp",
+"name": "w4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.9
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
 },
 {
 "do": "tap",
@@ -970,6 +1273,27 @@
 "settle": 0
 },
 {
+"do": "inapp",
+"name": "w4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.9
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
 "do": "tap",
 "name": "y",
 "label": "Next picture",
@@ -1023,6 +1347,27 @@
 "The Stitched Movie"
 ],
 "settle": 0
+},
+{
+"do": "inapp",
+"name": "w4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.9
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
 },
 {
 "do": "tap",
@@ -1080,6 +1425,27 @@
 "settle": 0
 },
 {
+"do": "inapp",
+"name": "w4",
+"path": "can-artificial-minds-feel/c09-stitched-movie.html",
+"has": "The Stitched Movie",
+"settle": 1.5,
+"shot": true,
+"list": true
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.9
+},
+{
+"do": "tap",
+"name": "x",
+"label": "Show me",
+"settle": 0.7
+},
+{
 "do": "tap",
 "name": "y",
 "label": "Next picture",
@@ -1123,42 +1489,6 @@
 {
 "do": "read",
 "name": "w-part9-z",
-"texts": [
-"What does this",
-"Start",
-"Show me",
-"Close all the gaps",
-"Go to part 2",
-"Next picture",
-"The Stitched Movie"
-],
-"settle": 0
-},
-{
-"do": "inapp",
-"name": "w4b",
-"path": "can-artificial-minds-feel/c09-stitched-movie.html",
-"has": "The Stitched Movie",
-"settle": 1.5,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 2
-},
-{
-"do": "pinch",
-"name": "w-pinch",
-"scale": 2.2,
-"settle": 1.4,
-"shot": true
-},
-{
-"do": "read",
-"name": "w-pinch-z",
 "texts": [
 "What does this",
 "Start",
