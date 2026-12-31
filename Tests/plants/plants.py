@@ -110,9 +110,8 @@ plant('sheet-with-a-title-of-its-own', 'sheets-shared-parts', 'Contents draws it
 
 # ---------------------------------------------------------------- the gate, on the Mac
 
-plant('logo-scrolls-by-swiftui', 'HomeTests/testHomeReachesItsTopWhileACardOpens', "The logo closes the card and asks SwiftUI for the scroll, which it now and then drops: the fault until 31 December",
-      ('App/Home/HomeView.swift', '                list.go(to: .top, reduceMotion ? .atOnce : r.collapse ? .withACard : .usual) { model.homeTopCard = nil }\n',
-       '                if TestSwitch.plant == "logo-scrolls-by-swiftui" {\n                    DispatchQueue.main.async { withAnimation(r.collapse ? Theme.change(HomeMotion.open) : .default) { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }\n                    return\n                }\n                list.go(to: .top, reduceMotion ? .atOnce : r.collapse ? .withACard : .usual) { model.homeTopCard = nil }\n'),
+plant('card-fetches-the-list-back', 'HomeTests/testHomeReachesItsTopWhileACardOpens', 'A card that has opened asks for its place again, and undoes a tap on the Home tab: the fault until 31 December, half a second later than it was',
+      ('App/Home/HomeView.swift', '            withAnimation(change) { open = id }\n', '            withAnimation(change) { open = id }\n            if TestSwitch.plant == "card-fetches-the-list-back" { DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { if open == id { list.go(to: .row(id), .withACard) } } }\n'),
       says='Home stands at its top after a tap', on=('se',))
 plant('home-words-dead', 'HomeTests/testACardOpensAndItsWordsOpenTheEssay', "A tap on the open card's words does nothing",
       ('App/Home/HomeView.swift', 'Button { drag.tap { open() } } label: { Color.clear', 'Button { drag.tap { if TestSwitch.plant != "home-words-dead" { open() } } } label: { Color.clear'),
