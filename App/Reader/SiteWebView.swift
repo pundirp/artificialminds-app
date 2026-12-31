@@ -454,7 +454,8 @@ struct SiteWebView: UIViewRepresentable {
           const field = document.activeElement;
           if (!field || field.tagName !== 'TEXTAREA') return;
           const at = field.getBoundingClientRect(), room = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-          const by = at.top < 0 ? at.top - 8 : at.bottom > room && at.height < room ? at.bottom - room + 8 : 0;
+          const gap = Math.max(0, Math.min(8, (room - at.height) / 2));     // in a low room 8 points over the field push it out below
+          const by = at.top < 0 ? at.top - gap : at.bottom > room && at.height < room ? at.bottom - room + gap : 0;
           if (by) window.scrollTo({top: window.scrollY + by, behavior: 'instant'});
         }, 400);
       }
