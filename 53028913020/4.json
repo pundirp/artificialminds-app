@@ -1,0 +1,526 @@
+{
+"se": [
+{
+"do": "host",
+"name": "motion-reduced",
+"ask": "motion reduced",
+"settle": 1.5
+},
+{
+"do": "open",
+"name": "se-r-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "readon",
+"name": "se-r",
+"settle": 0.8,
+"step": 0.6,
+"pause": 0.7,
+"pics": true
+},
+{
+"do": "spy",
+"name": "se-r",
+"settle": 0
+},
+{
+"do": "host",
+"name": "motion-full",
+"ask": "motion full",
+"settle": 1.5
+},
+{
+"do": "spy",
+"name": "se-r-full",
+"settle": 0
+},
+{
+"do": "open",
+"name": "se-q-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "park",
+"name": "se-q-c0",
+"card": 0,
+"part": 0.6,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "se-q-c1",
+"card": 1,
+"part": 0.5,
+"act": "portrait",
+"after": 0.15,
+"settle": 0,
+"shot": false
+},
+{
+"do": "host",
+"name": "motion-reduced",
+"ask": "motion reduced",
+"settle": 1.5
+},
+{
+"do": "shot",
+"name": "se-q-c1-cut",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-q-c1",
+"settle": 0
+},
+{
+"do": "park",
+"name": "se-q-c2",
+"card": 2,
+"part": 0.6,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "se-q-c3",
+"card": 3,
+"part": 0.333,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-q-c3",
+"settle": 0
+},
+{
+"do": "host",
+"name": "motion-full",
+"ask": "motion full",
+"settle": 1.5
+},
+{
+"do": "shot",
+"name": "se-q-c3-full",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "park",
+"name": "se-q-c4",
+"card": 4,
+"part": 0.6,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-q-c4",
+"settle": 0
+}
+],
+"max": [
+{
+"do": "host",
+"name": "motion-reduced",
+"ask": "motion reduced",
+"settle": 1.5
+},
+{
+"do": "open",
+"name": "max-r-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "readon",
+"name": "max-r",
+"settle": 0.8,
+"step": 0.6,
+"pause": 0.7,
+"pics": true
+},
+{
+"do": "spy",
+"name": "max-r",
+"settle": 0
+},
+{
+"do": "host",
+"name": "motion-full",
+"ask": "motion full",
+"settle": 1.5
+},
+{
+"do": "spy",
+"name": "max-r-full",
+"settle": 0
+},
+{
+"do": "open",
+"name": "max-q-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "park",
+"name": "max-q-c0",
+"card": 0,
+"part": 0.6,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "max-q-c1",
+"card": 1,
+"part": 0.5,
+"act": "portrait",
+"after": 0.15,
+"settle": 0,
+"shot": false
+},
+{
+"do": "host",
+"name": "motion-reduced",
+"ask": "motion reduced",
+"settle": 1.5
+},
+{
+"do": "shot",
+"name": "max-q-c1-cut",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "spy",
+"name": "max-q-c1",
+"settle": 0
+},
+{
+"do": "park",
+"name": "max-q-c2",
+"card": 2,
+"part": 0.6,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "max-q-c3",
+"card": 3,
+"part": 0.333,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "spy",
+"name": "max-q-c3",
+"settle": 0
+},
+{
+"do": "host",
+"name": "motion-full",
+"ask": "motion full",
+"settle": 1.5
+},
+{
+"do": "shot",
+"name": "max-q-c3-full",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "park",
+"name": "max-q-c4",
+"card": 4,
+"part": 0.6,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "spy",
+"name": "max-q-c4",
+"settle": 0
+}
+],
+"duo": [
+{
+"do": "host",
+"name": "motion-reduced",
+"ask": "motion reduced",
+"settle": 1.5
+},
+{
+"do": "open",
+"name": "duo-r-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "readon",
+"name": "duo-r",
+"settle": 0.8,
+"step": 0.6,
+"pause": 0.7,
+"pics": true
+},
+{
+"do": "spy",
+"name": "duo-r",
+"settle": 0
+},
+{
+"do": "host",
+"name": "motion-full",
+"ask": "motion full",
+"settle": 1.5
+},
+{
+"do": "spy",
+"name": "duo-r-full",
+"settle": 0
+},
+{
+"do": "open",
+"name": "duo-q-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "park",
+"name": "duo-q-c0",
+"card": 0,
+"part": 0.6,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "duo-q-c1",
+"card": 1,
+"part": 0.5,
+"act": "portrait",
+"after": 0.15,
+"settle": 0,
+"shot": false
+},
+{
+"do": "host",
+"name": "motion-reduced",
+"ask": "motion reduced",
+"settle": 1.5
+},
+{
+"do": "shot",
+"name": "duo-q-c1-cut",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "spy",
+"name": "duo-q-c1",
+"settle": 0
+},
+{
+"do": "park",
+"name": "duo-q-c2",
+"card": 2,
+"part": 0.6,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "duo-q-c3",
+"card": 3,
+"part": 0.333,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "spy",
+"name": "duo-q-c3",
+"settle": 0
+},
+{
+"do": "host",
+"name": "motion-full",
+"ask": "motion full",
+"settle": 1.5
+},
+{
+"do": "shot",
+"name": "duo-q-c3-full",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "park",
+"name": "duo-q-c4",
+"card": 4,
+"part": 0.6,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "spy",
+"name": "duo-q-c4",
+"settle": 0
+}
+],
+"mini": [
+{
+"do": "host",
+"name": "motion-reduced",
+"ask": "motion reduced",
+"settle": 1.5
+},
+{
+"do": "open",
+"name": "mini-r-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "readon",
+"name": "mini-r",
+"settle": 0.8,
+"step": 0.6,
+"pause": 0.7,
+"pics": true
+},
+{
+"do": "spy",
+"name": "mini-r",
+"settle": 0
+},
+{
+"do": "host",
+"name": "motion-full",
+"ask": "motion full",
+"settle": 1.5
+},
+{
+"do": "spy",
+"name": "mini-r-full",
+"settle": 0
+},
+{
+"do": "open",
+"name": "mini-q-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "park",
+"name": "mini-q-c0",
+"card": 0,
+"part": 0.6,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "mini-q-c1",
+"card": 1,
+"part": 0.5,
+"act": "portrait",
+"after": 0.15,
+"settle": 0,
+"shot": false
+},
+{
+"do": "host",
+"name": "motion-reduced",
+"ask": "motion reduced",
+"settle": 1.5
+},
+{
+"do": "shot",
+"name": "mini-q-c1-cut",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "spy",
+"name": "mini-q-c1",
+"settle": 0
+},
+{
+"do": "park",
+"name": "mini-q-c2",
+"card": 2,
+"part": 0.6,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "mini-q-c3",
+"card": 3,
+"part": 0.333,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "spy",
+"name": "mini-q-c3",
+"settle": 0
+},
+{
+"do": "host",
+"name": "motion-full",
+"ask": "motion full",
+"settle": 1.5
+},
+{
+"do": "shot",
+"name": "mini-q-c3-full",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "park",
+"name": "mini-q-c4",
+"card": 4,
+"part": 0.6,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "spy",
+"name": "mini-q-c4",
+"settle": 0
+}
+]
+}
