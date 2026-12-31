@@ -184,7 +184,7 @@ def _(s): s.sub(C09,'clock.textContent=mmss(res.ms)','clock.textContent=mmss(Mat
 @p('V12: Where the Light Begins: the open row of sources stands beside the window','site-experiments',C08)
 def _(s): css(s,C08,'@media (min-width:700px) and (max-width:1240px){body>.apx2-box{margin-left:24rem!important}}')
 @p('V13: Stitched Movie: in a low window the way on stands under the edge','site-experiments',C09,'webkit')
-def _(s): s.sub(C09,'settle();focus(next);reach();','settle();focus(next);')
+def _(s): s.sub(C09,'aside([next],reach(),true)','aside([next],0,true)')
 @p('V14: Stitched Movie: after the third picture the button says Next picture','site-cross',C09)
 def _(s): s.sub(C09,'foot(last?"Go to part 2":"Next picture"','foot("Next picture"')
 @p('V15: Mirror Search: the numeral bounces on the way back as well','site-experiments',C01)
