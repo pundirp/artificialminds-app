@@ -18,6 +18,7 @@ I built the app from that commit and walked it in the Simulator with iOS 27.3: i
 
 - **The sentence over an empty search.** When nothing is found, the whole list of the publication follows at once under "Nothing on Artificial Minds has this word." It looks like a list of results. A small heading such as "Everything there is" would tell the two apart.
 - **"Runs in the browser".** The essay says "Each experiment takes a few minutes and runs in the browser." In the app the experiment runs in the app.
+- **From The Stitched Movie to the gallery.** The box "Still Point Gallery" at the foot of the first screen opens the Gallery tab, and the swipe from the edge does not lead back to the experiment. I met it on iPhone SE, iPhone 17 Pro Max and iPad mini. A reader who only wanted a look has to find the experiment again.
 - **Human or Machine? with very large text on iPhone SE.** The two answers stand under the edge of the screen. A reader has to find out that there is something to press.
 - **Home on an iPad at the largest text size.** "Continue reading" and "Still Point Gallery" grow to twice their size, while the names of the articles on the left and the welcome keep theirs.
 - **The Menu at the largest text size.** In "Where the Light Begins" the second line starts under the number, and in a row with one line the name starts beside it.
@@ -82,7 +83,7 @@ I built the app from that commit and walked it in the Simulator with iOS 27.3: i
 | Windows on iPad Pro 13-inch and iPad mini | Half, a third and a small window: every tab, an article, Contents, a picture with its note, Search, Settings. Three experiments while the window changes its size | Nothing cut, nothing lost |
 | High contrast and dark mode | iPhone 17 Pro Max and iPhone SE: every tab, a card, the Menu, Search, Settings, Share, an article, an experiment, a picture | Everything can be read. The app stays light in dark mode, as the notes for Apple say |
 | A hardware keyboard | iPad Pro 13-inch: space, arrows, Page Down, Return and Escape on Home, in an article, over the Menu, a picture, Search, Settings and an experiment | One Escape closes the uppermost thing alone. The arrows turn the pictures, space moves the page. Tab moves nothing in the simulator, as in walk 8, so it has to be tried on a real iPad |
-| VoiceOver | All 425 stops of "A Likely Story" on iPhone SE, the first hundred of "Your Order Is on the Truck" and the Menu on iPhone 17 Pro Max, iPhone SE and iPad mini | Every stop has a name, and the order is the order of the page |
+| VoiceOver | All stops of three articles: 425 in "A Likely Story" on iPhone SE, 225 in "Can Artificial Minds Feel?" and 762 in "Your Order Is on the Truck" on iPhone 17 Pro Max. The Menu on iPhone 17 Pro Max, iPhone SE and iPad mini | The order is the order of the page, and every text, link and button has a name. My tool also lists seven small drawings in the figure "What to get right" and the thin line in the bar without a name. The page and the app mark them as hidden, so VoiceOver on a real device should pass them by |
 | Bold text, with less transparency | iPhone 17 Pro and iPad mini: every tab, a card, the Menu, Search, Settings, Share, an article, Contents, a picture, four experiments | No word is cut |
 | Spotlight | Four articles and two experiments, seven searches each on iPhone SE, iPhone 17 Pro and iPad mini | 20 of 21 list the page under "Artificial Minds", and a tap opens the right one. The first search for "Same Camera, New Lens" within a minute of installing shows websites alone. Later the article stands there too, so the system needs a moment |
 
@@ -115,3 +116,22 @@ I followed the eleven steps of `Submission/REVIEW-NOTES.md` after a fresh instal
 | Listing, the table of lengths | Description, 2588 characters | The description above it is 2881 long, as its own line says. This is for you and does not go to Apple |
 
 Everything else in both texts agreed with what I saw. I counted the covers in The AI-Future Canon, and there are 70. I cannot judge the sentences on how the essays are made. Nor did I look for a network connection that the app might make unseen.
+
+### Job 6: an hour without a plan
+
+I wandered through the app on iPhone SE, iPhone 17 Pro Max and iPad mini: up and down on Home, a card, another card, an article, back, Search, a picture zoomed with two taps, the Menu, Share, Settings. Then I went through the five experiments by their own buttons, "Next experiment" and "Back to the essay", and opened every folded part under them. Nothing broke, nothing stood empty and nothing was lost.
+
+What made me stop, wait or wonder:
+
+- The gallery without a way back to The Stitched Movie, which stands under the ideas.
+- "Continue reading" after an article read to its end names the next one, and I did not notice that at first. It is right, and the notes say so.
+- A clipping in "A Talking Machine of Your Own" opens large on iPad mini with a tap. Its "Close" stands at the top right, where the bar's buttons were a moment ago.
+
+## What I could not test
+
+- **A real device.** Everything above comes from the Simulator with iOS 27.3. How a press feels, the heat, the battery, the sound of VoiceOver and the speed of an old phone need a hand and a real iPhone.
+- **"Send" in the message form.** The form opens on the website in Safari, and nothing may be sent.
+- **Email, WhatsApp, LinkedIn, X and Bluesky in Share.** They would leave the app for somebody else's service.
+- **Tab on a hardware keyboard.** The Simulator does not pass it on.
+- **The system ending the app for want of memory.** I ended the page and the app myself.
+- **iPhone Duo with a real fold.** The Simulator shows it closed and open, and I did not fold it in the middle of an experiment.
