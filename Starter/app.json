@@ -28,8 +28,8 @@
    "project": "1",
    "status": "live",
    "lang": "en",
-   "hash": "ba48bc78fdc2b7d0ca580fa889ca7ed7183b0d4e5c618be84c4c8b1a614df15b",
-   "bytes": 271416,
+   "hash": "f9d3b496448e6f4e316251f15f51e85a2399c6743cba11a4cf913b20dc7e3e2d",
+   "bytes": 272411,
    "gallery": {
     "url": "https://artificial-minds.org/stillpoint/collection.html",
     "title": "The Collection",
@@ -62,8 +62,8 @@
    "project": "2",
    "status": "live",
    "lang": "en",
-   "hash": "c8ed18b74bab91e01601e1cbc8a97e6637d1e86d4b0ca432167e9467212f3e29",
-   "bytes": 737095,
+   "hash": "5ee474f8bca814ef8aa667fbb7fed42e78f9524b58c1def324e0d8995fca64e3",
+   "bytes": 739138,
    "chapters": [
     {
      "num": "I",
@@ -120,8 +120,8 @@
    "label": "Experiment 1",
    "status": "live",
    "lang": "en",
-   "hash": "2b4cd897cb3cdf549797ef6b7ea0e06a74fc51caa496508650630f1bf22977f6",
-   "bytes": 385635
+   "hash": "e8d9070c93658f77c9eb3126a0313d3da15e9fed11a3224a6db6225d640658f2",
+   "bytes": 388329
   },
   {
    "id": "human-or-machine",
@@ -149,8 +149,8 @@
    "label": "Experiment 2",
    "status": "live",
    "lang": "en",
-   "hash": "e58fb4d10d56dab01e9505ba98a9d0cd6afcd46c92fcf423482741609ec3592c",
-   "bytes": 358355
+   "hash": "08f5c66465d2a5a9fcb39d761b45e57525b9369d8fc4ee89dee7636d3770d458",
+   "bytes": 359350
   },
   {
    "id": "grammar-trap",
@@ -178,8 +178,8 @@
    "label": "Experiment 3",
    "status": "live",
    "lang": "en",
-   "hash": "b06b0692a5c526ef5f20deaaf30a4b60b59863ae2dc17b67254decb6635b100b",
-   "bytes": 340860
+   "hash": "aa351a2bf4444fba141fb4653971240361442836e7e073222de90c7fd7e0ace9",
+   "bytes": 341897
   },
   {
    "id": "stitched-movie",
@@ -207,8 +207,8 @@
    "label": "Experiment 4",
    "status": "live",
    "lang": "en",
-   "hash": "53b798282020a30741507091a2dd20d22e499b005816b90e419e69c9c23d485f",
-   "bytes": 376223
+   "hash": "762631cce41be92c07c5ced8f0cb52598c9dba4865fa9a26f8a7accb10574786",
+   "bytes": 378509
   },
   {
    "id": "where-the-light-begins",
@@ -236,8 +236,8 @@
    "label": "Experiment 5",
    "status": "live",
    "lang": "en",
-   "hash": "a74ec05e39016d16ef54bfd168b943443ccc50ba68bb9398a1fa25a03c6fc7ab",
-   "bytes": 377355
+   "hash": "c878220e7f6ff8d98f2fe0a32f7b42818e3e8e786e1365812f9093e306a306e2",
+   "bytes": 379143
   },
   {
    "id": "2b",
@@ -263,8 +263,8 @@
    "project": "3",
    "status": "live",
    "lang": "en",
-   "hash": "bbb3b7fafbba04553a05698d2c5328db34ae33fbef1d33075834ec703391e4d1",
-   "bytes": 607262,
+   "hash": "5421012804d48c7ba8d2386ae20e1f6d62a422577c49d9d58dfa0a77d6e1d89b",
+   "bytes": 609474,
    "chapters": [
     {
      "num": "1",
@@ -427,8 +427,8 @@
    "project": "4",
    "status": "live",
    "lang": "en",
-   "hash": "c5d9c90472a3a218ed32a2b974e9f1f00835c386ea8459e642535382c80d9496",
-   "bytes": 549596,
+   "hash": "24dd977f28c224f68dcad2bb34e5b95f200370da3f7e3d30040e864af382f0cc",
+   "bytes": 551639,
    "chapters": [
     {
      "num": "1",
@@ -500,8 +500,8 @@
    "project": "5",
    "status": "live",
    "lang": "en",
-   "hash": "851a69fef079a1b3b4b01fd46fa252fc44c77ca019d07d6098a1aba099e6b163",
-   "bytes": 964906,
+   "hash": "25e4010149e13db25ab2fb8bcb9d4a35442e71c9fb1ab9514dc3f42e9d210898",
+   "bytes": 967115,
    "chapters": [
     {
      "num": "1",
@@ -637,8 +637,8 @@
    "project": "6",
    "status": "live",
    "lang": "en",
-   "hash": "5bb0015d526bec3c606c6cd39f25c11a0490e2521aa32f02e98e11436a9bf068",
-   "bytes": 561296,
+   "hash": "1e4f1548ddc061ae7f91040d75f2b71ff7c34c7b671dcc20bfbe54bfacb75d6b",
+   "bytes": 563339,
    "chapters": [
     {
      "num": "1",
@@ -709,8 +709,8 @@
    "project": "7",
    "status": "live",
    "lang": "en",
-   "hash": "f203b153801438ac91db7ba98587515f7d06afa1802efcc3b2909c31332e3862",
-   "bytes": 354599,
+   "hash": "d499145fd22fc865cda782fa4716fa038cc7319ec2db20b9d965ca79455b4124",
+   "bytes": 356363,
    "chapters": [
     {
      "num": "",
@@ -774,8 +774,8 @@
    "project": "8",
    "status": "live",
    "lang": "en",
-   "hash": "34a666c56fd1927ec9bf3d2a2d46f8a2cb4da17b99e1d166ead7e32b90ec7744",
-   "bytes": 948090,
+   "hash": "e91f291b5a4aacfbafb65034d2c16752b837fc33efa8c28ff86c77c5333966bf",
+   "bytes": 950133,
    "chapters": [
     {
      "num": "1",
@@ -892,8 +892,8 @@
    "project": "9",
    "status": "live",
    "lang": "en",
-   "hash": "ad4e6acdd9e7297d2d7ecb8e970acbef02c68b9194236d8fb43dcefb4a891eb7",
-   "bytes": 747180,
+   "hash": "bed83963411aece102967718953dcb75efd419146946ef1f722728bfa5bf7656",
+   "bytes": 749155,
    "chapters": [
     {
      "num": "",
@@ -937,8 +937,8 @@
    "project": "10",
    "status": "live",
    "lang": "en",
-   "hash": "b75405ba2d1f01ca51d0d77b87c0bdf7061e090ba1bc0d7e7a94b04c7c96281c",
-   "bytes": 685268,
+   "hash": "59ecc668c07dfda97ed165d68b4e0298cd642cce19b317f9c739daa3243b6b3c",
+   "bytes": 687462,
    "chapters": [
     {
      "num": "1",
@@ -1033,8 +1033,8 @@
    "project": "11",
    "status": "live",
    "lang": "en",
-   "hash": "03cac1e6f60cc3c3a55571e499c8a53962df2f01c6c8434dc893161da94aa048",
-   "bytes": 689455,
+   "hash": "9bfb4574c27531e048f9521fefe681d19551c5a1268d946924ba4e07decca36f",
+   "bytes": 691498,
    "chapters": [
     {
      "num": "I",
@@ -1156,8 +1156,8 @@
    "project": "12",
    "status": "live",
    "lang": "en",
-   "hash": "e8f0f422d94fb16d5270af3b73971352130e4452cdaa3f60dfd67bd3c5c0ba8d",
-   "bytes": 488688,
+   "hash": "04aef11bfe7c675ff9c4fc863795f437febfe366b5d02ae9a99501fbe2cea646",
+   "bytes": 490731,
    "chapters": [
     {
      "num": "1",

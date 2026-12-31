@@ -34,6 +34,8 @@ const notYet = async (t, sel, when, places) => {
   return async () => { await t.expect(() => t.sees(sel), `${sel} does not come`); await t.rest(); await t.pause(250); const now = await spots(t, places), k = now.findIndex((x, i) => x.some((v, j) => j && Math.abs(v - was[i][j]) > 1.5)); await t.expect(k < 0, `"${(await t.words(sel))}" comes, and ${now[k]?.[0]} moves from ${was[k]?.slice(1).map(Math.round)} to ${now[k]?.slice(1).map(Math.round)}`, { key: `MOVES ${sel}` }); };
 };
 const type = (t, l) => t.p.evaluate((l) => l.map((q) => { const s = getComputedStyle(document.querySelector(q)); return [s.fontFamily, s.fontSize, s.fontWeight, s.fontStyle, s.color].join(' '); }), l);
+// Two taps on one place, 0.48 seconds from the first to the second: the page takes a second one away for 0.4 seconds, and holds a new button back for one.
+const twice = async (t, x, y) => { const at = Date.now(); await t.p.touchscreen.tap(x, y); await t.pause(Math.max(0, 480 - (Date.now() - at))); await t.p.touchscreen.tap(x, y); await t.pause(700); };
 const PLAY = {
   // Seven steps, each answered. One reader writes a line, the other keeps it.
   [C01]: { rule: mirror, first: '#first', async play(t, keys) {
@@ -116,11 +118,19 @@ const PLAY = {
   // Three pictures: one found, one found after two hints, one shown. Then three strips, one by one and all at once.
   [C09]: { rule: movie, first: '#open', async play(t, keys) {
     if (t.phone) await t.p.setViewportSize({ width: 375, height: 548 });          // an iPhone SE with Safari's bars
+    // First a hand that taps once more, half a second after Show me: the page moves up to bring the way on into sight, it lands
+    // there, and must not take the answer away unread. The page stands as Start left it, since a page that was moved before does not move again. Then a new visit.
+    if (t.phone && !keys) {
+      await push(t, '#start'); await t.pause(1500); const p = await middle(t, '#acts .show'); await twice(t, p.x, p.y);
+      await t.expect(async () => await t.words('#where') === 'Picture 1 of 3' && (await t.words('#ask')).startsWith('Here it is'), 'a second tap on "Show me", half a second later, falls on "Next picture", and the answer is gone before it is read', { key: 'SECOND TAP Show me' });
+      await t.arrived(); await t.open(); await t.p.setViewportSize({ width: 375, height: 548 }); await bounces(t);
+    }
     // The warning is read before Start, and belongs to it. On a phone it also stands over it.
     await t.expect(() => t.p.evaluate((phone) => { const w = document.getElementById('warn'), s = document.getElementById('start'); return !!(w.compareDocumentPosition(s) & 4) && s.getAttribute('aria-describedby') === 'warn' && (!phone || w.getBoundingClientRect().bottom <= s.getBoundingClientRect().top && s.getBoundingClientRect().bottom <= innerHeight); }, t.phone), 'the warning does not come before Start');
     await push(t, '#start', keys);
     for (const [i, c] of t.facts.changes.entries()) {
       await says(t, '#where', `Picture ${i + 1} of 3`, 'the three pictures'); const next = await notYet(t, '#next', `before picture ${i + 1} is solved`, ['#pic', '#ways']);
+      const show = t.phone && !keys && await t.p.evaluate(() => { const r = document.querySelector('#acts .show')?.getBoundingClientRect(); return r && { x: r.x, y: r.y, width: r.width, height: r.height }; });
       if (!i) { const l = await type(t, ['#what', '#where', '#clock']); await t.expect(new Set(l).size === 1, `the words over the picture have ${new Set(l).size} types: ${[...new Set(l)].join(' and ')}`); }
       await t.until((keys) => keys || document.getElementById('clock').textContent !== '0:00' || !document.getElementById('blank').hidden, keys); await t.pause(1200);
       if (i === 1) for (const w of ['half', 'quarter']) { await push(t, '#acts .hint', keys); await t.expect(async () => (await t.words('#say')).includes(w), `the hint about the ${w} does not come`); await t.pause(1100); }
@@ -137,7 +147,13 @@ const PLAY = {
         for (const later of [0, 385, 415]) { await t.p.evaluate((ms) => { window.siteTestTouch += ms; }, later); await t.p.touchscreen.tap(p.x, p.y); await t.pause(60); }
         await t.p.evaluate(() => { delete TouchEvent.prototype.timeStamp; }); await t.expect(() => t.p.evaluate(() => window.siteTestTaps.join() === 'false,true,false'), async () => `of three taps on one place, the second after 0.385 seconds and the third after 0.415, the page has to take away the second alone, or Safari zooms or a reader's tap is lost. It took away: ${(await t.p.evaluate(() => window.siteTestTaps)).map((x, i) => (x ? ['the first', 'the second', 'the third'][i] : '')).filter(Boolean).join(' and ') || 'none'}`);
       } else await push(t, '#acts .show', keys);
-      await says(t, '#ask', `${i < 2 ? 'You found it.' : 'Here it is.'} ${c.says}`, `picture ${i + 1}`); await next(); await t.expect(() => inView(t, '#next'), `picture ${i + 1} is solved, and the way on stands under the edge of the window`); await t.pause(400); await push(t, '#next', keys);
+      await says(t, '#ask', `${i < 2 ? 'You found it.' : 'Here it is.'} ${c.says}`, `picture ${i + 1}`); await next(); await t.expect(() => inView(t, '#next'), `picture ${i + 1} is solved, and the way on stands under the edge of the window`); await t.pause(400);
+      if (!show || i > 1) { await push(t, '#next', keys); continue; }
+      // A hand that taps once more: where the way on stood, Show me may come up. The finger falls where the two lie over each other, half a second
+      // later, since the page takes a second tap away for 0.4 seconds.
+      await t.reach('#next'); const n = await t.at('#next').boundingBox(), over = (a, b, c, d) => { const x = Math.max(a, c), y = Math.min(a + b, c + d); return y - x > 6 ? (x + y) / 2 : a + b / 2; }, x = over(n.x, n.width, show.x, show.width), y = over(n.y, n.height, show.y, show.height);
+      await twice(t, x, y);
+      await t.expect(async () => await t.words('#where') === `Picture ${i + 2} of 3` && !await t.at('#ring').isVisible() && !(await t.words('#ask')).startsWith('Here it is'), `a second tap on "Next picture", half a second later, falls on "Show me" and gives the answer to picture ${i + 2} away`, { key: 'SECOND TAP Next picture' });
     }
     await shows(t, '#part2'); await t.pause(400);
     // The gaps are closed when the pieces of a strip touch.

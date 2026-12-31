@@ -30,6 +30,7 @@ const SAYS = {
   HELD: () => 'the page is longer than the window and a finger cannot scroll it',
   JOINED: () => 'there is no space between one paragraph and the next',
   'NO-COPY': () => 'the words of the page cannot be selected or copied',
+  MARKS: (f) => `a finger that rests on the button marks its word${f.by > 1 ? `, and so on ${f.by} buttons` : ''}`,
   WIDE: () => 'the lines of the text are longer than 110 letters',
   TURNED: () => 'a picture stands upside down, on its side or mirrored',
   PURPLE: () => 'purple stands on the page',

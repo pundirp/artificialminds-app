@@ -32,6 +32,7 @@ test('site-outcomes', { pages: (s) => s.pages, on: [COMPUTER, PHONE], also: ['si
   const told = async (list, id, key) => { for (const r of list.slice(0, 12)) await t.fault(`${r.what}: ${r.says}`, { id, key: `${key} ${r.what} ${r.says}`.slice(0, 300), shot: false }); if (list.length > 12) await t.fault(`and ${list.length - 12} more like these`, { id, key: key + ' more', shot: false }); };
   t.did('site-outcomes', w.acts.length); t.did('site-reach', w.found); t.did('site-cross', w.acts.length); t.did('site-fits', 1 + w.boxes); t.did('site-hidden-text', w.acts.length);
   await told(w.not.filter((n) => !n.known).map((n) => ({ what: `the walk found ${n.what} and could not use it`, says: n.why })), 'site-reach', 'REACH');
+  if (w.lays && !w.boxes) await t.fault(`${w.lays} times something lay open over the page, and the walk never looked whether it lies whole in the window`, { id: 'site-fits', key: 'FITS never', shot: false });
   await told(w.rules, 'site-cross', 'CROSS'); await told(w.fits, 'site-fits', 'FITS');
   for (const u of w.unmet) await t.fault(`${u.letters} letters stand in the page and no act of a reader brings them out [${u.where} "${u.words.slice(0, 80)}"]`, { id: 'site-hidden-text', key: `NEVER ${u.where} "${u.words.slice(0, 40)}"`, shot: false });
   for (const n of w.notes) t.note(n, 'site-reach');
