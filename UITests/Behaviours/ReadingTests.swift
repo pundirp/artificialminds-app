@@ -93,14 +93,17 @@ final class ReadingTests: FingerCase {
         XCTAssertEqual(size, 1, accuracy: 0.02, "after the quit the letters are as large as the reader chose, not \(size) times that")
         standsWhereItStood(mark, "after the quit")
 
-        // The app ends in front, right after the page was thrown on. The place was told at rest alone and written every two seconds.
-        for _ in 0..<3 { flick() }
-        endInFrontAndComeBack()
+        // The app ends in front while the page still glides from one throw. The place was told at rest alone and written every two
+        // seconds. More throws would prove nothing: the page rests between them, and those places are kept anyway.
+        func end() -> CGFloat? { pageItems().first { $0.type == .staticText && $0.label == mark.label }?.frame.maxY }
+        guard let stood = end() else { return XCTFail("the paragraph from before the throw is on the page") }
+        flick()
+        endInFrontAndComeBack(after: 0.7)
         pageShown(.likelyStory, within: Self.patienceAtStart)
         sleep(1)
-        let left = pageItems().first { $0.type == .staticText && $0.label == mark.label }?.frame.maxY ?? 0
-        say("after an end in front the paragraph from before the throw ends at \(Int(left))")
-        XCTAssertLessThan(left, window.minY - window.height / 2, "the essay comes back where the page was thrown to, and not where it had stood before")
+        guard let left = end() else { return XCTFail("the paragraph from before the throw is on the page that came back") }
+        say("after an end in front the paragraph from before the throw ends at \(Int(left)), before it at \(Int(stood))")
+        XCTAssertGreaterThan(stood - left, window.height / 4, "the essay comes back where the page was thrown to, and not where it had stood before")
     }
 
     /// An update that changed an article keeps the reader's place in it. The reader of the Law stops at the heading

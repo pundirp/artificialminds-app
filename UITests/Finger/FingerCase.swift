@@ -121,8 +121,9 @@ class FingerCase: XCTestCase {
         launch(.comingBack, more, environment: environment)
     }
 
-    /// The app ends while it stands in front, as in a crash, and is started again.
-    func endInFrontAndComeBack() {
+    /// The app ends while it stands in front, as in a crash, so many seconds after the last movement, and is started again.
+    func endInFrontAndComeBack(after seconds: Double) {
+        Thread.sleep(forTimeInterval: seconds)
         app.terminate()
         launch(.comingBack)
     }
