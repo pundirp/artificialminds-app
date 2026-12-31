@@ -1,5 +1,4 @@
-The live menu on a Mac, brief 17: the widths once more, and Safari by hand
-set: mac17.py wide3840x1200 widest
-set: mac17.py safari hand
-set: mac17.py engine widths
-try 6
+The live menu on a Mac, brief 17: one small fault for a picture
+set: mac17.py engine side
+set: mac17.py safari side
+try 7

@@ -126,6 +126,12 @@ def wheel(w):   # the wheel of a mouse over the open menu, past both of its ends
         for dy,n in ((-12,20),(-30,40),(-30,40),(12,20),(30,60),(30,40)): subprocess.run([".duet/wheel","500","400",str(dy),str(n)]); time.sleep(.9); st(w,f"wheel {dy} x {n}")
         w.shot("wheel-"+k); burger(w); st(w,k+" shut")
         subprocess.run([".duet/wheel","500","400","-20","20"]); time.sleep(.7); st(w,"the page alone, wheel after it")
+def side(w):   # the same in the bare engine, for a picture; and the first opening at such a size, with no drawing at all
+    P="var m=document.getElementById('am-mini'),c=getComputedStyle(m);m.scrollLeft=99;var l=m.scrollLeft;return [l,c.paddingRight,m.offsetWidth-m.clientWidth,m.scrollHeight,m.clientHeight,innerWidth]"
+    for x in (1612,1836,1822):
+        for h in (range(702,716,2) if isinstance(w,E) else range(754,768,2)):
+            size(w,x+60,h); url(w,"home",1); burger(w); size(w,x,h); a=w.js(P); w.shot(f"side-{x}-{h}") if a and a[0]>0 else None
+            url(w,"home",1); burger(w); b=w.js(P); say("   ",x,h,"drawn narrower:",a,"opened there:",b)
 def stay(w):   # a width drawn quickly and let go: does the menu stay sideways?
     for k in ("home","law"):
         for more in (False,True):
@@ -154,8 +160,9 @@ def hand(w):   # Safari with no driver, a real pointer, pictures of its window. 
         for q in ("art","exp"):
             if a.get(q): H("glide",10,at(a[q])[1],*at(a[q])); time.sleep(.7); snap(f"hand-{k}-hover-{q}"); time.sleep(.6); snap(f"hand-{k}-hover-{q}2")
         if a.get("more"): H("click",*at(a["more"])); time.sleep(1); snap("hand-"+k+"-more")
-JOBS=dict(widest=widest,hand=hand,stay=stay,wheel=wheel,widths=widths,slow=slow,lifts=lifts,keys=keys,closing=closing,contents=contents,ends=ends)
+JOBS=dict(side=side,widest=widest,hand=hand,stay=stay,wheel=wheel,widths=widths,slow=slow,lifts=lifts,keys=keys,closing=closing,contents=contents,ends=ends)
 if __name__=="__main__":
+    if "side" in sys.argv and os.environ.get("RUNNER_ENVIRONMENT")=="github-hosted": subprocess.run(["defaults","write","-g","AppleShowScrollBars","-string","Always"])   # GitHub's own Mac, thrown away afterwards
     sys.argv[1].startswith("wide") and wide(*map(int,sys.argv[1][4:].split("x"))); w=E() if sys.argv[1]=="engine" else R(); say("Browser",w.js("return navigator.userAgent")); quiet(w)
     for j in sys.argv[2:]:
         say("JOB",j); t=time.time()
