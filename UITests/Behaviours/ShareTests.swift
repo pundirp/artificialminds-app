@@ -160,7 +160,9 @@ final class ShareTests: FingerCase {
         closeThePicture()
         tap(inFront(buttons("Search")), "the Search button")
         let copied = paste(into: app.textFields["search-field"].firstMatch, "the search field")
-        XCTAssertEqual(copied, Self.site + "stillpoint/collection.html#" + tile.id.dropFirst("gallery-loaded-".count), "the exact link of the picture is copied")
+        // What else a clipboard holds is nobody's business, and the logs are public.
+        XCTAssertTrue(copied == Self.site + "stillpoint/collection.html#" + tile.id.dropFirst("gallery-loaded-".count),
+                      "the exact link of the picture is copied, and not \(["file:", Self.site].contains { copied.hasPrefix($0) } ? copied : "something else")")
     }
 
     /// The two lines of the header of the system's sheet, as VoiceOver has them.
