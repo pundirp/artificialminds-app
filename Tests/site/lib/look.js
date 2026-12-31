@@ -134,8 +134,11 @@
   // are buttons too. A sentence of the text, a name or a title of a book that also listens can be marked, since a reader may want to copy it. Every
   // piece of text in a button is asked, also in one that is not in sight yet, and each kind of button is told once. Firefox and Chrome say "auto" for
   // a piece that has no word of its own: then the thing around it decides.
-  const marked = new Map(), marks = (e) => { for (; e; e = e.parentElement) { const s = style(e), v = s.userSelect || s.webkitUserSelect; if (v && v !== 'auto') return v !== 'none'; } return true; };
+  // Passed over is what no finger can meet: a button for the keyboard and a screen reader alone, 2 points wide or high at most, or clipped away.
+  const marked = new Map(), away = (e) => { const s = style(e), c = s.clipPath, r = e.getBoundingClientRect(); return /^inset\(50%/.test(c) || /^rect\(0/.test(s.clip) && s.position === 'absolute' || r.width > 0 && Math.min(r.width, r.height) <= 2; };
+  const marks = (e) => { for (; e; e = e.parentElement) { const s = style(e), v = s.userSelect || s.webkitUserSelect; if (v && v !== 'auto') return v !== 'none'; } return true; };
   for (const e of document.querySelectorAll('button,summary,#fig-map .fm-l')) {
+    if (away(e)) continue;
     const n = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let k, hit = '';
     while (!hit && (k = n.nextNode())) { let p = k.parentElement, off = false; if (!flat(k.data) || p.closest('script,style')) continue; for (; p !== e && !off; p = p.parentElement) off = style(p).display === 'none'; if (!off && marks(k.parentElement)) hit = flat(k.data).slice(0, 40); }
     if (!hit) continue; const name = e.localName + [...e.classList].slice(0, 2).map((c) => '.' + c).join('');

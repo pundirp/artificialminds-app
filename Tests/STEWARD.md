@@ -24,6 +24,7 @@ name is not enough. Most often a test is there and needs one more check or state
 
 The steward writes one line in DECISIONS.md. The one who asked writes the test and plants the fault. A second agent sees it
 fail with the fault in the app. When in doubt whether two behaviours are one, keep the older sentence and add a state.
+A change of the website's walk (`Tests/site/crawl/`) goes into main after all planted faults ran on its branch: `gh workflow run site.yml --ref <branch> -f plants=yes`.
 
 ## An example
 
