@@ -1,3 +1,392 @@
 {
-"end": []
+"se": [
+{
+"do": "live",
+"name": "m-f-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "shot",
+"name": "m-f-top",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "m-f-t0",
+"settle": 1.3,
+"shot": true,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tapxy",
+"name": "m-f-t0b",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "drag",
+"name": "m-f0-d",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 900,
+"shot": false,
+"settle": 1.2
+},
+{
+"do": "drag",
+"name": "m-f0-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "shot",
+"name": "m-f0-0",
+"settle": 1,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "m-f0-1",
+"settle": 1.3,
+"shot": true,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tapxy",
+"name": "m-f0-2",
+"settle": 1.3,
+"shot": true,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tapxy",
+"name": "m-f0-3",
+"settle": 1.3,
+"shot": true,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "drag",
+"name": "m-f1-d",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 900,
+"shot": false,
+"settle": 1.2
+},
+{
+"do": "drag",
+"name": "m-f1-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "shot",
+"name": "m-f1-0",
+"settle": 1,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "m-f1-1",
+"settle": 1.3,
+"shot": true,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tapxy",
+"name": "m-f1-2",
+"settle": 1.3,
+"shot": true,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tapxy",
+"name": "m-f1-3",
+"settle": 1.3,
+"shot": true,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "drag",
+"name": "m-f2-d",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 900,
+"shot": false,
+"settle": 1.2
+},
+{
+"do": "drag",
+"name": "m-f2-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "shot",
+"name": "m-f2-0",
+"settle": 1,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "m-f2-1",
+"settle": 1.3,
+"shot": true,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tapxy",
+"name": "m-f2-2",
+"settle": 1.3,
+"shot": true,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tapxy",
+"name": "m-f2-3",
+"settle": 1.3,
+"shot": true,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "live",
+"name": "m-c-o",
+"path": "AI-future-canon/ai-future-canon.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "shot",
+"name": "m-c-top",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "m-c-t0",
+"settle": 1.3,
+"shot": true,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tapxy",
+"name": "m-c-t0b",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "drag",
+"name": "m-c0-d",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 900,
+"shot": false,
+"settle": 1.2
+},
+{
+"do": "drag",
+"name": "m-c0-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "shot",
+"name": "m-c0-0",
+"settle": 1,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "m-c0-1",
+"settle": 1.3,
+"shot": true,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tapxy",
+"name": "m-c0-2",
+"settle": 1.3,
+"shot": true,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tapxy",
+"name": "m-c0-3",
+"settle": 1.3,
+"shot": true,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "drag",
+"name": "m-c1-d",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 900,
+"shot": false,
+"settle": 1.2
+},
+{
+"do": "drag",
+"name": "m-c1-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "shot",
+"name": "m-c1-0",
+"settle": 1,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "m-c1-1",
+"settle": 1.3,
+"shot": true,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tapxy",
+"name": "m-c1-2",
+"settle": 1.3,
+"shot": true,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tapxy",
+"name": "m-c1-3",
+"settle": 1.3,
+"shot": true,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "drag",
+"name": "m-c2-d",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 900,
+"shot": false,
+"settle": 1.2
+},
+{
+"do": "drag",
+"name": "m-c2-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "shot",
+"name": "m-c2-0",
+"settle": 1,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "m-c2-1",
+"settle": 1.3,
+"shot": true,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tapxy",
+"name": "m-c2-2",
+"settle": 1.3,
+"shot": true,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tapxy",
+"name": "m-c2-3",
+"settle": 1.3,
+"shot": true,
+"x": 0.908,
+"y": 0.0635
+}
+]
 }
