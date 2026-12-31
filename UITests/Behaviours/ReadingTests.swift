@@ -120,7 +120,7 @@ final class ReadingTests: FingerCase {
         quitAndComeBack(["-uiTestingEditedPage", Essay.law.address, String(decoding: try JSONEncoder().encode(edits), as: UTF8.self)])
         pageShown(.law, within: Self.patienceAtStart)
         let told = app.staticTexts.matching(NSPredicate(format: "identifier ENDSWITH 'trace'")).allElementsBoundByIndex.map(\.label).joined(separator: "\n").components(separatedBy: "\n")
-        for l in told where l.contains("served") || l.contains("index") || l.contains("list") { say("TRACE \(l.prefix(200))") }
+        for l in Array(Set(told)).sorted() where !l.contains("served") || l.contains(".html") || l.contains("json") { say("TRACE \(l.prefix(200))") }
         XCTAssertTrue(isThere(page.matching(NSPredicate(format: "label BEGINSWITH 'A paragraph that came with the update'")).firstMatch, within: 5), "the page is the changed one")
         XCTAssertFalse(words.exists, "the words at the place are other words now")
         standsWhereItStood(mark, "after the update")
