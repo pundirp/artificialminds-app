@@ -2,42 +2,16 @@
 "se": [
 {
 "do": "open",
-"name": "se-first",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spy",
-"name": "se-first",
-"settle": 0
-},
-{
-"do": "where",
-"name": "w"
-},
-{
-"do": "open",
 "name": "se-pace-o",
 "path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
 {
-"do": "film",
-"name": "film-pace",
-"settle": 0.5
-},
-{
 "do": "readon",
 "name": "se-pace",
 "settle": 0.8,
 "pics": true
-},
-{
-"do": "cut",
-"name": "cut",
-"settle": 0.2
 },
 {
 "do": "spy",
@@ -53,28 +27,6 @@
 {
 "do": "spy",
 "name": "se-again",
-"settle": 0
-},
-{
-"do": "open",
-"name": "se-fast-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "readon",
-"name": "se-fast",
-"settle": 0.8,
-"step": 0.6,
-"secs": 0.1,
-"hold": 0,
-"pause": 0.35,
-"pics": true
-},
-{
-"do": "spy",
-"name": "se-fast",
 "settle": 0
 },
 {
@@ -267,42 +219,16 @@
 "max": [
 {
 "do": "open",
-"name": "max-first",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spy",
-"name": "max-first",
-"settle": 0
-},
-{
-"do": "where",
-"name": "w"
-},
-{
-"do": "open",
 "name": "max-pace-o",
 "path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
 {
-"do": "film",
-"name": "film-pace",
-"settle": 0.5
-},
-{
 "do": "readon",
 "name": "max-pace",
 "settle": 0.8,
 "pics": true
-},
-{
-"do": "cut",
-"name": "cut",
-"settle": 0.2
 },
 {
 "do": "spy",
@@ -318,28 +244,6 @@
 {
 "do": "spy",
 "name": "max-again",
-"settle": 0
-},
-{
-"do": "open",
-"name": "max-fast-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "readon",
-"name": "max-fast",
-"settle": 0.8,
-"step": 0.6,
-"secs": 0.1,
-"hold": 0,
-"pause": 0.35,
-"pics": true
-},
-{
-"do": "spy",
-"name": "max-fast",
 "settle": 0
 },
 {
@@ -532,42 +436,16 @@
 "duo": [
 {
 "do": "open",
-"name": "duo-first",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spy",
-"name": "duo-first",
-"settle": 0
-},
-{
-"do": "where",
-"name": "w"
-},
-{
-"do": "open",
 "name": "duo-pace-o",
 "path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
 {
-"do": "film",
-"name": "film-pace",
-"settle": 0.5
-},
-{
 "do": "readon",
 "name": "duo-pace",
 "settle": 0.8,
 "pics": true
-},
-{
-"do": "cut",
-"name": "cut",
-"settle": 0.2
 },
 {
 "do": "spy",
@@ -583,28 +461,6 @@
 {
 "do": "spy",
 "name": "duo-again",
-"settle": 0
-},
-{
-"do": "open",
-"name": "duo-fast-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "readon",
-"name": "duo-fast",
-"settle": 0.8,
-"step": 0.6,
-"secs": 0.1,
-"hold": 0,
-"pause": 0.35,
-"pics": true
-},
-{
-"do": "spy",
-"name": "duo-fast",
 "settle": 0
 },
 {
@@ -797,42 +653,16 @@
 "mini": [
 {
 "do": "open",
-"name": "mini-first",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "spy",
-"name": "mini-first",
-"settle": 0
-},
-{
-"do": "where",
-"name": "w"
-},
-{
-"do": "open",
 "name": "mini-pace-o",
 "path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
 {
-"do": "film",
-"name": "film-pace",
-"settle": 0.5
-},
-{
 "do": "readon",
 "name": "mini-pace",
 "settle": 0.8,
 "pics": true
-},
-{
-"do": "cut",
-"name": "cut",
-"settle": 0.2
 },
 {
 "do": "spy",
@@ -848,28 +678,6 @@
 {
 "do": "spy",
 "name": "mini-again",
-"settle": 0
-},
-{
-"do": "open",
-"name": "mini-fast-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "readon",
-"name": "mini-fast",
-"settle": 0.8,
-"step": 0.6,
-"secs": 0.1,
-"hold": 0,
-"pause": 0.35,
-"pics": true
-},
-{
-"do": "spy",
-"name": "mini-fast",
 "settle": 0
 },
 {

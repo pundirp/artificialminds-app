@@ -173,7 +173,7 @@ final class DuetSafari: XCTestCase {
     private func pull(_ dy: Double, secs: Double, hold: Double, wait: Bool = true) {   // points; below 0 the page goes up
         let w = window, h = Double(w.height), most = h * 0.62, d = max(-most, min(most, dy))
         let a = CGPoint(x: w.midX, y: w.minY + CGFloat(h * (d < 0 ? 0.8 : 0.2))), b = CGPoint(x: a.x, y: a.y + CGFloat(d))
-        if duoOpen || XCUIDevice.shared.orientation.isLandscape { point(a).press(forDuration: 0.03, thenDragTo: point(b), withVelocity: XCUIGestureVelocity(rawValue: max(80, abs(d) / max(0.05, secs))), thenHoldForDuration: hold); return }
+        if hold > 0 || duoOpen || XCUIDevice.shared.orientation.isLandscape { point(a).press(forDuration: 0.03, thenDragTo: point(b), withVelocity: XCUIGestureVelocity(rawValue: max(80, abs(d) / max(0.05, secs))), thenHoldForDuration: hold); return }
         _ = fingers([path(a, b, start: 0, rest: 0, secs: secs, hold: hold)]); if wait { nap(secs + hold + 0.15) }
     }
 

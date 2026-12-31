@@ -12,7 +12,7 @@ PARK=lambda n,c,p,e="foot",**k: V("park",n,card=c,part=round(p,3),edge=e,**dict(
 TH=(1/3,1/2,2/3)
 def pace(k,n,go):   # by the finger, on the live site: reads on, a picture at each stop
     st=dict(se=(26,.78,.3),max=(24,.76,.28),duo=(26,.76,.3),mini=(22,.78,.3))[k]
-    return [go(n+"-open",shot=True)]+[DOWN(n+"-%02d"%i,y1=st[1],y2=st[2],secs=.45,hold=.12,settle=1.1,shot=True,plain=False) for i in range(1,st[0])]
+    return [go(n+"-open",shot=True)]+[DOWN(n+"-%02d"%i,y1=st[1],y2=st[2],speed=800,hold=.15,settle=1.0,shot=True) for i in range(1,st[0])]
 def flicks(k,n,go): return [go(n+"-open")]+[DOWN(n+"-%02d"%i,y1=.8,y2=.25,secs=.1,hold=0,settle=.55,shot=True,plain=False) for i in range(1,18)]
 def feet(n,parts=TH,h=H3): return [CO(n+"-o",h)]+[PARK(n+"-c%d"%i,i,parts[i%len(parts)]) for i in range(9)]+[SPY(n)]
 def tops(n,parts=TH): return [CO(n+"-o",H6)]+[PARK(n+"-c%d"%i,i,parts[i%len(parts)],"top") for i in range(8,-1,-1)]+[SPY(n)]
@@ -41,18 +41,20 @@ FIRST="The first read told the footman"
 def doors(k,go="open"):   # into chapter four from Search and from Contents; to another page and back
     a=[]
     for r in (1,2):
-        q=k+"-s%d"%r; a+=[V(go,q,path="site-map/site-map.html#search",has="Everything on Artificial Minds",settle=2.2,shot=r==1),T(q+"-field",type="field",settle=.8),V("type",q+"-t",text=("footman","second read")[r-1],settle=1.8,shot=True,list=r==1),T(q+"-to",has=FIRST,type="link",settle=1.2,shot=True),S(q+"-in",settle=1.2),SPY(q)]+[DOWN(q+"-d%d"%i,y1=.78,y2=.3,secs=.45,hold=.12,settle=1.1,plain=False,shot=True) for i in range(5)]+[SPY(q+"-on")]
-        q=k+"-m%d"%r; a+=[V(go,q,path="site-map/site-map.html",has="Everything on Artificial Minds",settle=2),T(q+"-to",has=FIRST,type="link",settle=1.2,shot=True),S(q+"-in",settle=1.2),SPY(q)]+[DOWN(q+"-u%d"%i,y1=.3,y2=.75,secs=.45,hold=.12,settle=1.1,plain=False,shot=True) for i in range(4)]+[SPY(q+"-up")]
-    q=k+"-b"; a+=[(CO if go=="open" else LI)(q+"-o")]+[DOWN(q+"-d%d"%i,y1=.78,y2=.3,secs=.45,hold=.12,settle=1.1,plain=False,shot=False) for i in range(5)]+[PULL(q),S(q+"-before"),MENU(q+"-menu",shot=False),IN(q+"-to","Can Artificial Minds Feel",type="link",settle=2.4),SBACK(q+"-back",settle=2),SPY(q)]+[DOWN(q+"-e%d"%i,y1=.78,y2=.3,secs=.45,hold=.12,settle=1.1,plain=False,shot=i<2) for i in range(5)]+[SPY(q+"-on")]
+        q=k+"-s%d"%r; a+=[V(go,q,path="site-map/site-map.html#search",has="Everything on Artificial Minds",settle=2.2,shot=r==1),T(q+"-field",type="field",settle=.8),V("type",q+"-t",text=("footman","second read")[r-1],settle=1.8,shot=True,list=r==1),T(q+"-to",has=FIRST,type="link",settle=1.2,shot=True),S(q+"-in",settle=1.2),SPY(q)]+[DOWN(q+"-d%d"%i,y1=.78,y2=.3,speed=800,hold=.15,settle=1.0,shot=True) for i in range(5)]+[SPY(q+"-on")]
+        q=k+"-m%d"%r; a+=[V(go,q,path="site-map/site-map.html",has="Everything on Artificial Minds",settle=2),T(q+"-to",has=FIRST,type="link",settle=1.2,shot=True),S(q+"-in",settle=1.2),SPY(q)]+[DOWN(q+"-u%d"%i,y1=.3,y2=.75,speed=800,hold=.15,settle=1.0,shot=True) for i in range(4)]+[SPY(q+"-up")]
+    q=k+"-b"; a+=[(CO if go=="open" else LI)(q+"-o")]+[DOWN(q+"-d%d"%i,y1=.78,y2=.3,speed=800,hold=.15,settle=1.0,shot=False) for i in range(5)]+[PULL(q),S(q+"-before"),MENU(q+"-menu",shot=False),IN(q+"-to","Can Artificial Minds Feel",type="link",settle=2.4),SBACK(q+"-back",settle=2),SPY(q)]+[DOWN(q+"-e%d"%i,y1=.78,y2=.3,speed=800,hold=.15,settle=1.0,shot=i<2) for i in range(5)]+[SPY(q+"-on")]
     return a
 ZP=[LI("z-o"),V("bar","z-menu",any=["MoreMenuButton","PageFormatMenuButton","Page Menu"],settle=1.6,shot=True),V("chrome","z-c1",settle=0),V("bar","z-zoom",any=["Page Zoom","Zoom","Text Size","TextSize"],settle=1.6,shot=True),V("chrome","z-c2",settle=0)]
 P["three"]=[{k:ZP+doors(k) for k in("se","max","duo","mini")}]
+def ones(k): return [CO(k+"-pace-o"),READ(k+"-pace",pics=True),SPY(k+"-pace"),READ(k+"-again",most=3),SPY(k+"-again")]+feet(k+"-foot")+tops(k+"-top")
+P["four"]=[{k:ones(k) for k in("se","max","duo","mini")},{k:ZP+doors(k) for k in("se","max","duo","mini")}]
 MID=lambda n,**k: V("middle",n,**dict(dict(settle=0,shot=True),**k))
 SWIPE=lambda n: V("edge",n,settle=2.2)
 def eight(k,page,has,frac,inline=None):   # the place that was left: five times the arrow, five times the swipe, twice with Safari closed in between
     q=k+"-8"+page; a=[V("live",q+"-o",path=AT[page][0],has=has,settle=2.5),V("goto",q+"-goto",part=frac,settle=1)]
     for i in range(12):
-        n=q+"-%02d"%i; a+=[DOWN(n+"-on",y1=.62,y2=.45,secs=.4,hold=.15,settle=1,plain=False,shot=False)] if i and not inline else []
+        n=q+"-%02d"%i; a+=[DOWN(n+"-on",y1=.62,y2=.45,speed=700,hold=.15,settle=1,shot=False)] if i and not inline else []
         if inline: a+=[V("spot",n+"-spot",**{"as":"l","bring":True,"settle":.8,"has":inline,"type":"link"}),MID(n+"-before"),SEQ(n+"-tap",at("#l",0),apart=True,settle=2.6)]
         else: a+=[PULL(n),MID(n+"-before"),MENU(n+"-menu",shot=False),IN(n+"-tap","Can Artificial Minds Feel",type="link",settle=2.6,shot=i==0)]
         if i>=10: a+=[V("quit","quit",settle=1.5),V("front","front",settle=3.5),SBACK(n+"-back",settle=5,shot=False)]

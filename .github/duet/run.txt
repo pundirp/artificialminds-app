@@ -1,8 +1,8 @@
-Brief 21: the cards of Aldous Finch, read, stopped at, by finger and live
+Brief 21: read at a steady pace, stopped at a third, half and two thirds; from Search and Contents
 app: artificial-minds.org, live
 devices: se max duo mini
 site: 6239efff2ba05d7d1c8c45ef1b21ae3c1c6dcacf
 wait: 420
 where: mac
 also-publish: 
-try: 193334
+try: 195433
