@@ -10,7 +10,7 @@
       "says": "A reader who follows an address comes out at the place it names, with that place in the window.",
       "tests": [{ "level": "site", "kind": "walk", "test": "Tests/site/crawl/outcomes.mjs#site-landings" }] },
     { "id": "web-menu",
-      "says": "The menu opens with every card whole and its end in reach, closes in four ways, and each row leads to its page.",
+      "says": "The menu opens with every card whole and its end in reach, holds as many articles in one row as fit in a wide window, none larger than in the menu of an article, closes in four ways, and each row leads to its page.",
       "tests": [],
       "why_none": "covered by site-loads (it opens at once and is looked at, on every page) and site-outcomes (the walk presses each row)" },
     { "id": "web-share-card",
