@@ -216,6 +216,15 @@ final class DuetSafari: XCTestCase {
         return CGPoint(x: red ? i.frame.maxX - 16 : i.frame.minX + 16, y: l.0 + l.1 * CGFloat(k))
     }
 
+    private var titles: [String] = []
+    /// The line under the large picture: its frame and the picture's number, and in words whether the name and the picture on show are that number's own.
+    private func markerNow(_ p: [Item]) -> ((CGRect, Int)?, String) {
+        guard let i = p.first(where: { $0.label.hasPrefix("Where you are in the collection") }), let n = i.value.components(separatedBy: CharacterSet.decimalDigits.inverted).first(where: { !$0.isEmpty }).flatMap({ Int($0) }) else { return (nil, "no marker on the page") }
+        let want = n <= titles.count ? titles[n - 1] : "?", w = window
+        let names = p.filter { $0.frame.intersects(w) && $0.frame.width > 20 && $0.kind == .staticText && want.hasPrefix(String($0.label.prefix(12))) && $0.label.count > 3 }, pic = p.first { ($0.id == "Zoom the picture" || $0.label.hasPrefix("Zoom") || $0.label.contains(want)) && $0.frame.height > 80 }
+        return ((i.frame, n), "\(i.value), line \(box(i.frame)), \(names.isEmpty ? "NOT ITS NAME, which is '\(want)'" : "its name '\(names[0].label.prefix(40))'"), picture '\(pic?.label.prefix(60) ?? "?")'")
+    }
+
     private func perform(_ verb: String, _ s: [String: Any], _ name: String) -> String {
         switch verb {
         case "burger":   // the Menu button, at its known place at the right of the site's band: no search through the page
@@ -258,6 +267,9 @@ final class DuetSafari: XCTestCase {
             else if verb == "twice" { let g = num(s, "gapp", 0.12); let r = fingers([[[0, c.x, c.y], [0.05, c.x, c.y]], [[0.05 + g, c.x, c.y], [0.1 + g, c.x, c.y]]]); nap(0.3 + g); return "two quick taps (\(r)) on \(line(i))\(note)" }
             else { point(c).tap() }
             return "\(verb) \(line(i))\(note)"
+        case "holdwords":   // a finger rests on a long piece of plain text
+            let c = clearPart(); guard let i = page().first(where: { $0.kind == .staticText && !$0.inside && $0.label.count > 90 && $0.frame.height > 50 && $0.frame.midY > c.minY + 40 && $0.frame.midY < c.maxY - 40 }) else { return "NOT FOUND a long text" }
+            point(CGPoint(x: i.frame.minX + i.frame.width * 0.4, y: i.frame.midY)).press(forDuration: num(s, "seconds", 1.1)); return "held \(line(i))"
         case "tapxy": let p = part(num(s, "x", 0.5), num(s, "y", 0.5)); point(p).tap(); return "tapped at \(Int(p.x)),\(Int(p.y))"
         case "seq":     // several things one after another in one breath: raw taps at given seconds, on places read before the first (or kept by "spot")
             var all: [[[Double]]] = [], last = 0.0; let p = page()
@@ -412,6 +424,27 @@ final class DuetSafari: XCTestCase {
             let w = window, short = w.height <= 520 && w.width >= 560, c = change(k, i.frame, narrow: w.width <= 760 && !short), p = CGPoint(x: c.x + num(s, "ox", 0), y: c.y + num(s, "oy", 0))
             if s["seconds"] != nil { point(p).press(forDuration: num(s, "seconds", 1.5)) } else { point(p).tap() }
             return "\(k): picture \(box(i.frame)), finger at \(Int(p.x)),\(Int(p.y))"
+
+        // Still Point, one picture large: the round marker under it
+        case "titles": titles = s["all"] as? [String] ?? []; return "\(titles.count) titles"
+        case "marker": return markerNow(page()).1
+        case "grip":    // a finger takes the marker and carries it. to: a picture; past: so many points past the right (or, below 0, the left) end; dx, dy; ox, oy: where on the marker; turn: the device turns with the finger down
+            let p = page(); guard let (f, n) = markerNow(p).0 else { return "NOT FOUND the marker" }
+            let run = f.width - 34, y0 = f.minY + 16.5, x0 = f.minX + 17 + run * CGFloat(n - 1) / 98, a = CGPoint(x: x0 + num(s, "ox", 0), y: y0 + num(s, "oy", 0))
+            var b = CGPoint(x: a.x + num(s, "dx", 0), y: a.y + num(s, "dy", 0))
+            if s["to"] != nil { b.x = f.minX + 17 + run * CGFloat(num(s, "to", 1) - 1) / 98 }
+            if s["past"] != nil { let q = num(s, "past", 0); b.x = q > 0 ? min(f.maxX + q, window.maxX - 3) : max(f.minX + q, window.minX + 3) }
+            let ox = a.x - x0, reach: CGFloat = (n == 1 && ox < 0) || (n == 99 && ox > 0) ? 28 : 22, off = abs(ox) <= reach ? -ox : 0
+            let secs = num(s, "secs", 0.5), h = num(s, "hold", 0.12), via = (s["via"] as? [[NSNumber]] ?? []).map { CGPoint(x: a.x + $0[0].doubleValue, y: a.y + $0[1].doubleValue) }; var r = ""
+            if let to = s["turn"] as? String {
+                r = fingers([path(a, b, start: 0, secs: 0.5, hold: 3)]); nap(1.0); shot(name + "-before-the-turn"); XCUIDevice.shared.orientation = ["left": .landscapeLeft, "right": .landscapeRight][to] ?? .portrait; nap(1.4); shot(name + "-turned"); nap(2.2); shot(name + "-let-go")
+                return "from \(n), turned to \(to) with the finger down (\(r)): \(markerNow(page()).1)"
+            }
+            if duoOpen || yes(s, "plain") { point(a).press(forDuration: 0.06, thenDragTo: point(b), withVelocity: XCUIGestureVelocity(rawValue: max(80, Double(hypot(b.x - a.x, b.y - a.y)) / secs)), thenHoldForDuration: h) }
+            else { r = fingers([path(a, b, start: 0, secs: secs, hold: h, via: via)]); if yes(s, "mid") { nap(0.06 + secs + min(h, 0.4)); shot(name + "-held"); nap(max(0, h - 0.4) + 0.3) } else { nap(0.1 + secs + h) } }
+            nap(num(s, "after", 0.9))
+            let place = min(run + 17, max(17, b.x + off - f.minX)), want = Int(((place - 17) / run * 98).rounded()) + 1, z = markerNow(page())
+            return "from \(n) at \(Int(a.x)),\(Int(a.y)) to \(Int(b.x)),\(Int(b.y)) \(r), finger let go at \(want): \(z.1) \(z.0 == nil ? "WRONG, THE VIEW IS GONE" : z.0!.1 == want ? "right" : "WRONG by \(z.0!.1 - want)")\(z.1.contains("NOT ITS NAME") ? " WRONG NAME" : "")"
 
         // Where the Light Begins
         case "lines": return linesNow(page())

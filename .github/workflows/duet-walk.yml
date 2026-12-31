@@ -66,7 +66,7 @@ jobs:
           mkdir -p .duet duet-out; rm -f .duet/over   # a run that was cancelled leaves its mark
           SITE="$(grep '^site:' .github/duet/run.txt | cut -d' ' -f2)"
           ( git init -q .duet/site && cd .duet/site && git fetch -q --depth 1 https://github.com/pundirp/artificialminds.git "$SITE" && git checkout -q FETCH_HEAD && rm -rf .git ) > /dev/null 2>&1 || { echo "DUET no copy of the site"; exit 1; }
-          for f in index.html about/about.html privacy/privacy.html can-artificial-minds-feel/can-artificial-minds-feel.html can-artificial-minds-feel/c0{1-mirror-search,3-two-reports,5-grammar-trap,9-stitched-movie,8-where-light-begins}.html artificial-minds-and-the-law/artificial-minds-and-the-law.html feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html; do
+          for f in index.html stillpoint/collection.html did-ai-write-this/a-likely-story.html AI-future-canon/ai-future-canon.html A-Salon-of-Witnesses/who-killed-aldous-finch.html artificial-mind-of-your-own/a-talking-machine-of-your-own.html about/about.html can-artificial-minds-feel/can-artificial-minds-feel.html can-artificial-minds-feel/c0{1-mirror-search,3-two-reports,5-grammar-trap,9-stitched-movie,8-where-light-begins}.html artificial-minds-and-the-law/artificial-minds-and-the-law.html feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html; do
             curl -sL --max-time 20 "https://artificial-minds.org/$f" | cmp -s - ".duet/site/$f" && echo "DUET live = $SITE: $f" || echo "DUET LIVE DIFFERS: $f"; done
           cp Duet14/diag.html .duet/site/duet-diag.html; cp Duet14/long.html .duet/site/duet-long.html
           echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"

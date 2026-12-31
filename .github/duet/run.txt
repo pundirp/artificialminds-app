@@ -1,8 +1,8 @@
-Brief 16: the app-like web view, what must be quiet
+Brief 19: a first look by finger
 app: artificial-minds.org, live
-devices: se max duo mini
-site: e2a408ebdadc69e6f416835865ac117331d887a3
-wait: 20
+devices: se duo
+site: 4792923b55847a1e6d7919b7707739ca18294eba
+wait: 900
 where: mac
 also-publish: 
-try: 043845
+try: 140228
