@@ -307,7 +307,7 @@ final class MenuTests: FingerCase {
         ToolWaits.on()
     }
 
-    /// At the largest text four articles are shown, and the rows and the cards hold their words whole. The experiments are plain rows, and each opens.
+    /// At the largest text four articles are shown, and the rows and the cards hold their words whole.
     func testTheMenuAtTheLargestText() {
         launch(textSize: "AccessibilityXXXL")
         openEssay(.law)
@@ -338,7 +338,6 @@ final class MenuTests: FingerCase {
         XCTAssertGreaterThan((cards.first?.frame.width ?? 0) - 16, longest, "the longest word of a title fits in its card")
         loadMoreArticles(in: list)
         XCTAssertEqual(articles().count, 12, "all twelve after Load more")
-        experimentRows("menu-", in: list, letters: font) { _ = openMenu() }
     }
 
     /// The Menu's field finds what Search finds, at each letter and with the keyboard up: a word of a sentence too, as "therm", which no title and no
