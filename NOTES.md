@@ -1312,7 +1312,7 @@ After Load more in the Menu no card takes a finger for 0.8 seconds (`MenuCards.s
   import, and writes `Tests/site/pinned.txt` too. It refuses an older commit, and a page that names a later day than the commit has.
 - The app takes the later of two lists by this date: its own or the kept one at a start (`loadStored`), and since today the one in use or the website's (`refresh`), so a list
   that the website publishes too late or twice replaces nothing newer. The form is `2026-12-31T13:51:46Z`, with no fraction of a second (Contract/app-json-v1.md). A list
-  in use that is dated more than an hour ahead keeps nothing out. "Now" is the Date line of the site's answer, and the phone's clock only where that line is missing.
+  in use that is dated more than an hour ahead keeps nothing out. "Now" is the Date line of the site's answer with its Age, and the phone's clock only where that line is missing.
 - `bundle-words` is red when a page has a later day or another month than the list, `bundle-complete` when the list has changed since it got its date.
 - **For the day the website publishes its `app.json`:** `tools/list-date.py` then takes `generated` from that file at the pinned commit, in place of the commit's own moment, or the
   app's list would look later than the website's own. And the website's list takes over our later days of `modified` (sixteen pages, above), or Latest would lose them.

@@ -371,10 +371,12 @@ final class DeepIndexDiffTests: XCTestCase {
             }
         }
         let day = "2026-12-31T13:51:46Z", earlier = "2026-12-31T13:51:45Z", later = "2027-01-10T11:00:00Z", ahead = "2027-01-10T12:59:00Z", farOff = "2027-01-10T13:01:00Z"
-        // The site says that it is noon on 10 January. The phone's clock is right, a year behind or a year ahead, and only counts when the site says nothing.
+        // The site says that it is noon on 10 January, once in an answer that was kept on the way for three hours. The phone's clock is right, a year
+        // behind or a year ahead, and only counts when the site says nothing.
         func phone(_ year: Int) -> Date { ISO8601DateFormatter().date(from: "\(year)-01-10T12:00:00Z")! }
-        let clocks: [(site: String?, phone: Date)] = [("Sun, 10 Jan 2027 12:00:00 GMT", phone(2027)), ("Sun, 10 Jan 2027 12:00:00 GMT", phone(2026)),
-                                                      ("Sun, 10 Jan 2027 12:00:00 GMT", phone(2028)), (nil, phone(2027))]
+        let noon = ["Date": "Sun, 10 Jan 2027 12:00:00 GMT"], clocks: [(site: [String: String], phone: Date)] = [
+            (noon, phone(2027)), (noon, phone(2026)), (noon, phone(2028)), ([:], phone(2027)),
+            (["Date": "Sun, 10 Jan 2027 09:00:00 GMT", "Age": "10800"], phone(2026))]
         for (used, came, taken, why) in [(day, later, true, "a later list"), (day, earlier, false, "a list that is a second older"),
                                          (day, day, true, "another list of the same moment"), (day, nil, true, "a list that names no moment"),
                                          (day, "2026-12-31T13:51:45.500Z", true, "a moment in another form is none"),
@@ -382,7 +384,7 @@ final class DeepIndexDiffTests: XCTestCase {
                                          (farOff, day, true, "a list in use from a wrong clock keeps nothing out")] as [(String, String?, Bool, String)] {
             for carried in [true, false] { for clock in clocks {
                 func answer(_ body: Data, _ tag: String) -> Result<HTTPResponse, NetError> {
-                    .success(HTTPResponse(status: 200, headers: ["ETag": tag].merging(clock.site.map { ["Date": $0] } ?? [:]) { a, _ in a }, body: body))
+                    .success(HTTPResponse(status: 200, headers: ["ETag": tag].merging(clock.site) { a, _ in a }, body: body))
                 }
                 let folder = tempDir(), net = DSSNet(), sync = IndexSync(client: net, folder: folder), mine = list(used, "in use"), its = list(came, "from the site")
                 if carried {
@@ -392,7 +394,7 @@ final class DeepIndexDiffTests: XCTestCase {
                     _ = await sync.refresh(now: clock.phone, force: true)
                 }
                 await net.on(IndexSync.address, answer(its, "\"its\""))
-                let said = await sync.refresh(now: clock.phone, force: true), what = "\(why), \(carried ? "over the app's own" : "over the site's"), site \(clock.site ?? "-"), phone \(clock.phone)"
+                let said = await sync.refresh(now: clock.phone, force: true), what = "\(why), \(carried ? "over the app's own" : "over the site's"), site \(clock.site), phone \(clock.phone)"
                 if case .updated = said { XCTAssertTrue(taken, what) } else { XCTAssertFalse(taken, "\(what): \(said)") }
                 func title(_ s: IndexSync) async -> String? { await s.current?.pieces.first { $0.id == "2b" }?.title }
                 let shown = await title(sync), again = IndexSync(client: DSSNet(), folder: folder)

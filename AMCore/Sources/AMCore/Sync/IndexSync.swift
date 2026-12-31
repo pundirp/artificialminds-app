@@ -127,13 +127,14 @@ public actor IndexSync {
         return new < old && old <= now.addingTimeInterval(3600)
     }
 
-    /// The moment in the Date line of the site's answer, "Thu, 31 Dec 2026 18:00:00 GMT".
+    /// The moment in the Date line of the site's answer, "Thu, 31 Dec 2026 18:00:00 GMT", and the seconds in its Age line, which an answer has that
+    /// was kept on the way.
     static func siteClock(_ response: HTTPResponse) -> Date? {
         let form = DateFormatter()
         form.locale = Locale(identifier: "en_US_POSIX")
         form.timeZone = TimeZone(identifier: "GMT")
         form.dateFormat = "EEE, dd MMM yyyy HH:mm:ss 'GMT'"
-        return response.headers["date"].flatMap(form.date(from:))
+        return response.headers["date"].flatMap(form.date(from:))?.addingTimeInterval(max(0, response.headers["age"].flatMap(TimeInterval.init) ?? 0))
     }
 
     /// Asks the website for a newer index, at most every 10 minutes unless `force`.
