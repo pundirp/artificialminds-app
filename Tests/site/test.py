@@ -148,7 +148,13 @@ def build(base, overlay, deleted, to):
     return changed
 
 
+def no_trial():
+    if os.environ.get("SITE_LOSE"):
+        raise Stop("SITE_LOSE is set. It loses files on purpose, to try the second visit, and its answer says nothing about the website: unset it")
+
+
 def prepublish(a):
+    no_trial()
     began, scratch, log = time.time(), tempfile.mkdtemp(prefix="site-prepublish-"), os.path.join(OUT, "run.log")
     try:
         new, n = os.path.join(scratch, "site"), 0
@@ -174,7 +180,7 @@ def prepublish(a):
         else:
             code, said = 0, [f"PASS: nothing is broken, and nothing is other for a reader. {what}."]
         said += (["Other for a reader:"] if faults and changes else []) + changes[:40] + ([f"and {len(changes) - 40} more, all in {os.path.join(OUT, 'changes.txt')}"] if len(changes) > 40 else [])
-        said += ["Made a second time, because the page gave no answer: " + x for x in stuck]
+        said += ["Made a second time: " + x for x in stuck]
     except Stop as e:
         code, said = 2, [f"STOP: the test could not run: {e}"]
     finally:
@@ -232,7 +238,7 @@ def join(a):
     out += ["- " + x for x in why]
     stuck = lines([c for p in parts for c in p.get("stuck", [])])
     if stuck:
-        out += ["", f"**{len(stuck)} visit(s) got no answer from the page and were made a second time.** If the same page stands here again, look at it:"] + ["- " + x for x in stuck]
+        out += ["", f"**{len(stuck)} visit(s) were made a second time, since the page gave no answer or the browser lost a file.** If the same page stands here again, look at it:"] + ["- " + x for x in stuck]
     if parts:
         out += ["", f"{len(rows)} tests, {sum(p['visits'] for p in parts)} visits, {len(faults)} fault(s), {len(known)} known, {len(changes)} change(s) for a reader. Machine time: {round(sum(p['seconds'] for p in parts) / 60)} minutes, the slowest {round(max(p['seconds'] for p in parts) / 60, 1)}."]
         for title, some in (("Other for a reader than in the last version that passed", changes), ("Known faults", known), ("Known faults that are gone: take these rows out of Tests/site/known-faults.json", gone)):
@@ -250,6 +256,7 @@ def join(a):
 
 
 def whole(a):
+    no_trial()
     if not a.site or not os.path.isfile(os.path.join(a.site, "index.html")):
         raise Stop("whole needs --site FOLDER, a copy of the website (its index.html is not there)")
     more = [x for k in ("old", "engines", "part", "only", "walks") if getattr(a, k) for x in ("--" + k, getattr(a, k))]
