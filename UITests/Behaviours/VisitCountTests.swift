@@ -46,7 +46,7 @@ final class VisitCountTests: FingerCase {
         count(1, Essay.searchMe.path, "after an essay")
         goToChapter("ch4")
         count(1, Essay.searchMe.path, "after a jump")
-        let link = app.webViews.links.matching(NSPredicate(format: "label CONTAINS 'Where the Light Begins'")).firstMatch
+        guard let link = lowestLink("Where the Light Begins") else { return XCTFail("the essay has no link to its experiment") }
         bring(link, "the essay's link to its experiment")
         tap(link, "the essay's link to its experiment")
         count(2, "can-artificial-minds-feel/c08-where-light-begins.html", "after an experiment")
