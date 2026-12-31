@@ -1,8 +1,8 @@
-Brief 19, job 5: a finger that rests, once more with a look before each
+Brief 19, job 5: a finger that rests, each on a page without its menu
 app: artificial-minds.org, live
 devices: se duo mini
 site: 4792923b55847a1e6d7919b7707739ca18294eba
 wait: 5
 where: mac
 also-publish: 
-try: 151318
+try: 152548

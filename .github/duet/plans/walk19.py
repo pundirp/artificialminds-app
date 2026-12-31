@@ -105,16 +105,16 @@ GAPS0="Go to part 2"
 P["last"]=[{k:SKIP+four()+jump() for k in("se","duo","mini")}]
 def hold7(k):   # each from a page of its own that never had its menu open
     a=[]; n=[0]
-    def new(key,h,q): n[0]+=1; return V("live",q+"-p",path=AT[key][0]+"?w=%d#%s"%(n[0],h),has=AT[key][1],settle=2.2)
-    for r,oy in enumerate((0,-12,10,0,-12,0),1): q="h7-hum%d"%r; a+=[new("story","humanizers",q),V("spot","spot-z",**{"as":"z","has":"Humanize Passage A","type":"button","bring":True,"settle":.6}),S(q+"-before",settle=.6),HOLD(q,has="Humanize Passage A",type="button",oy=oy),]
+    def new(key,h,q): return V("live",q+"-p",path=AT[key][0]+"#"+h,has=AT[key][1],settle=2.2)
+    for r,oy in enumerate((0,-12,10,0,-12,0),1): q="h7-hum%d"%r; a+=[HOME(),new("story","humanizers",q),V("spot","spot-z",**{"as":"z","has":"Humanize Passage A","type":"button","bring":True,"settle":.6}),S(q+"-before",settle=.6),HOLD(q,has="Humanize Passage A",type="button",oy=oy),]
     for r,key in enumerate(("law","story","canon"),1):
         q="h7-%s"%key
-        a+=[new(key,"cr-h",q),SPOT("Load more","m",type="button"),HOLD(q+"-more","Load more",type="button")]
-        a+=[new(key,"am-next",q),SPOT(None,"s",has="Share this article",nth=1),V("list",q+"-l",settle=0),HOLD(q+"-share",has="Share this article",nth=1)]
-        a+=[new(key,"appendix" if key=="law" else "am-next",q),SPOT(None,"b",has="Sources",type="button"),HOLD(q+"-sources",has="Sources",type="button")]
-        a+=[new("law","fig-map",q),HOLD(q+"-map",label=("Texas","Montana","Colorado")[r-1]),new("law","fig-map",q),HOLD(q+"-tile",has="Idaho",type="button")]
-        a+=[new("feel","experiments",q),DOWN(q+"-d",y1=.75,y2=.3),DOWN(q+"-d2",y1=.6,y2=.45),V("wait","w",seconds=.8),V("holdwords",q+"-words",seconds=1.1,settle=.6,shot=True)]
-    for g in (.3,.4,.5,.6,.7,.9,1.0,1.1): q="l7-menu%d"%round(g*100); a+=[new("law","top",q),MENU(q+"-o",shot=False),SPOT("Load more","more",type="button",zone="Site"),SEQ(q,at("#more",0),at("#more",g,ox=-60 if k!="mini" else 0),apart=True,settle=2,shot=g in(.3,.7,1.1)),V("url",q+"-u"),WHAT(q)]
+        a+=[HOME(),new(key,"cr-h",q),SPOT("Load more","m",type="button"),HOLD(q+"-more","Load more",type="button")]
+        a+=[HOME(),new(key,"am-next",q),SPOT(None,"s",has="Share this article",nth=1),V("list",q+"-l",settle=0),HOLD(q+"-share",has="Share this article",nth=1)]
+        a+=[HOME(),new(key,"appendix" if key=="law" else "am-next",q),SPOT(None,"b",has="Sources",type="button"),HOLD(q+"-sources",has="Sources",type="button")]
+        a+=[HOME(),new("law","fig-map",q),HOLD(q+"-map",label=("Texas","Montana","Colorado")[r-1]),HOME(),new("law","fig-map",q),HOLD(q+"-tile",has="Idaho",type="button")]
+        a+=[HOME(),new("feel","experiments",q),DOWN(q+"-d",y1=.75,y2=.3),DOWN(q+"-d2",y1=.6,y2=.45),V("wait","w",seconds=.8),V("holdwords",q+"-words",seconds=1.1,settle=.6,shot=True)]
+    for g in (.3,.4,.5,.6,.7,.9,1.0,1.1): q="l7-menu%d"%round(g*100); a+=[HOME(),GO("law"),MENU(q+"-o",shot=False),SPOT("Load more","more",type="button",zone="Site"),SEQ(q,at("#more",0),at("#more",g,ox=-60 if k!="mini" else 0),apart=True,settle=2,shot=g in(.3,.7,1.1)),V("url",q+"-u"),WHAT(q)]
     return a
 P["hold7"]=[{k:SKIP+hold7(k) for k in("se","duo","mini")}]
 # ---- job 3: the five from Start to the end, Back from each screen, no grey button ----

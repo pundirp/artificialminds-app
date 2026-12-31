@@ -9,8 +9,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-hum1-p",
-"path": "did-ai-write-this/a-likely-story.html?w=1#humanizers",
+"path": "did-ai-write-this/a-likely-story.html#humanizers",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -41,8 +48,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-hum2-p",
-"path": "did-ai-write-this/a-likely-story.html?w=2#humanizers",
+"path": "did-ai-write-this/a-likely-story.html#humanizers",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -73,8 +87,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-hum3-p",
-"path": "did-ai-write-this/a-likely-story.html?w=3#humanizers",
+"path": "did-ai-write-this/a-likely-story.html#humanizers",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -105,8 +126,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-hum4-p",
-"path": "did-ai-write-this/a-likely-story.html?w=4#humanizers",
+"path": "did-ai-write-this/a-likely-story.html#humanizers",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -137,8 +165,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-hum5-p",
-"path": "did-ai-write-this/a-likely-story.html?w=5#humanizers",
+"path": "did-ai-write-this/a-likely-story.html#humanizers",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -169,8 +204,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-hum6-p",
-"path": "did-ai-write-this/a-likely-story.html?w=6#humanizers",
+"path": "did-ai-write-this/a-likely-story.html#humanizers",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -201,8 +243,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-law-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=7#cr-h",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -226,8 +275,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-law-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=8#am-next",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#am-next",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -256,8 +312,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-law-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=9#appendix",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#appendix",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -281,8 +344,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-law-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=10#fig-map",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#fig-map",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -296,8 +366,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-law-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=11#fig-map",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#fig-map",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -312,8 +389,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-law-p",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html?w=12#experiments",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
 "has": "Can artificial minds feel",
 "settle": 2.2
 },
@@ -355,8 +439,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-story-p",
-"path": "did-ai-write-this/a-likely-story.html?w=13#cr-h",
+"path": "did-ai-write-this/a-likely-story.html#cr-h",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -380,8 +471,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-story-p",
-"path": "did-ai-write-this/a-likely-story.html?w=14#am-next",
+"path": "did-ai-write-this/a-likely-story.html#am-next",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -410,8 +508,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-story-p",
-"path": "did-ai-write-this/a-likely-story.html?w=15#am-next",
+"path": "did-ai-write-this/a-likely-story.html#am-next",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -435,8 +540,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-story-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=16#fig-map",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#fig-map",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -450,8 +562,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-story-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=17#fig-map",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#fig-map",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -466,8 +585,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-story-p",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html?w=18#experiments",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
 "has": "Can artificial minds feel",
 "settle": 2.2
 },
@@ -509,8 +635,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-canon-p",
-"path": "AI-future-canon/ai-future-canon.html?w=19#cr-h",
+"path": "AI-future-canon/ai-future-canon.html#cr-h",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -534,8 +667,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-canon-p",
-"path": "AI-future-canon/ai-future-canon.html?w=20#am-next",
+"path": "AI-future-canon/ai-future-canon.html#am-next",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -564,8 +704,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-canon-p",
-"path": "AI-future-canon/ai-future-canon.html?w=21#am-next",
+"path": "AI-future-canon/ai-future-canon.html#am-next",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -589,8 +736,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-canon-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=22#fig-map",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#fig-map",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -604,8 +758,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-canon-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=23#fig-map",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#fig-map",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -620,8 +781,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-canon-p",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html?w=24#experiments",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
 "has": "Can artificial minds feel",
 "settle": 2.2
 },
@@ -663,10 +831,17 @@
 },
 {
 "do": "live",
-"name": "l7-menu30-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=25#top",
+"name": "home",
+"path": "index.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 0.8
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
 },
 {
 "do": "burger",
@@ -714,10 +889,17 @@
 },
 {
 "do": "live",
-"name": "l7-menu40-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=26#top",
+"name": "home",
+"path": "index.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 0.8
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
 },
 {
 "do": "burger",
@@ -765,10 +947,17 @@
 },
 {
 "do": "live",
-"name": "l7-menu50-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=27#top",
+"name": "home",
+"path": "index.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 0.8
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
 },
 {
 "do": "burger",
@@ -816,10 +1005,17 @@
 },
 {
 "do": "live",
-"name": "l7-menu60-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=28#top",
+"name": "home",
+"path": "index.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 0.8
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
 },
 {
 "do": "burger",
@@ -867,10 +1063,17 @@
 },
 {
 "do": "live",
-"name": "l7-menu70-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=29#top",
+"name": "home",
+"path": "index.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 0.8
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
 },
 {
 "do": "burger",
@@ -918,10 +1121,17 @@
 },
 {
 "do": "live",
-"name": "l7-menu90-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=30#top",
+"name": "home",
+"path": "index.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 0.8
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
 },
 {
 "do": "burger",
@@ -969,10 +1179,17 @@
 },
 {
 "do": "live",
-"name": "l7-menu100-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=31#top",
+"name": "home",
+"path": "index.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 0.8
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
 },
 {
 "do": "burger",
@@ -1020,10 +1237,17 @@
 },
 {
 "do": "live",
-"name": "l7-menu110-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=32#top",
+"name": "home",
+"path": "index.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 0.8
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
 },
 {
 "do": "burger",
@@ -1080,8 +1304,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-hum1-p",
-"path": "did-ai-write-this/a-likely-story.html?w=1#humanizers",
+"path": "did-ai-write-this/a-likely-story.html#humanizers",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -1112,8 +1343,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-hum2-p",
-"path": "did-ai-write-this/a-likely-story.html?w=2#humanizers",
+"path": "did-ai-write-this/a-likely-story.html#humanizers",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -1144,8 +1382,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-hum3-p",
-"path": "did-ai-write-this/a-likely-story.html?w=3#humanizers",
+"path": "did-ai-write-this/a-likely-story.html#humanizers",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -1176,8 +1421,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-hum4-p",
-"path": "did-ai-write-this/a-likely-story.html?w=4#humanizers",
+"path": "did-ai-write-this/a-likely-story.html#humanizers",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -1208,8 +1460,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-hum5-p",
-"path": "did-ai-write-this/a-likely-story.html?w=5#humanizers",
+"path": "did-ai-write-this/a-likely-story.html#humanizers",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -1240,8 +1499,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-hum6-p",
-"path": "did-ai-write-this/a-likely-story.html?w=6#humanizers",
+"path": "did-ai-write-this/a-likely-story.html#humanizers",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -1272,8 +1538,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-law-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=7#cr-h",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -1297,8 +1570,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-law-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=8#am-next",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#am-next",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -1327,8 +1607,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-law-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=9#appendix",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#appendix",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -1352,8 +1639,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-law-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=10#fig-map",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#fig-map",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -1367,8 +1661,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-law-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=11#fig-map",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#fig-map",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -1383,8 +1684,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-law-p",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html?w=12#experiments",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
 "has": "Can artificial minds feel",
 "settle": 2.2
 },
@@ -1426,8 +1734,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-story-p",
-"path": "did-ai-write-this/a-likely-story.html?w=13#cr-h",
+"path": "did-ai-write-this/a-likely-story.html#cr-h",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -1451,8 +1766,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-story-p",
-"path": "did-ai-write-this/a-likely-story.html?w=14#am-next",
+"path": "did-ai-write-this/a-likely-story.html#am-next",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -1481,8 +1803,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-story-p",
-"path": "did-ai-write-this/a-likely-story.html?w=15#am-next",
+"path": "did-ai-write-this/a-likely-story.html#am-next",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -1506,8 +1835,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-story-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=16#fig-map",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#fig-map",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -1521,8 +1857,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-story-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=17#fig-map",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#fig-map",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -1537,8 +1880,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-story-p",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html?w=18#experiments",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
 "has": "Can artificial minds feel",
 "settle": 2.2
 },
@@ -1580,8 +1930,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-canon-p",
-"path": "AI-future-canon/ai-future-canon.html?w=19#cr-h",
+"path": "AI-future-canon/ai-future-canon.html#cr-h",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -1605,8 +1962,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-canon-p",
-"path": "AI-future-canon/ai-future-canon.html?w=20#am-next",
+"path": "AI-future-canon/ai-future-canon.html#am-next",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -1635,8 +1999,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-canon-p",
-"path": "AI-future-canon/ai-future-canon.html?w=21#am-next",
+"path": "AI-future-canon/ai-future-canon.html#am-next",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -1660,8 +2031,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-canon-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=22#fig-map",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#fig-map",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -1675,8 +2053,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-canon-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=23#fig-map",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#fig-map",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -1691,8 +2076,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-canon-p",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html?w=24#experiments",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
 "has": "Can artificial minds feel",
 "settle": 2.2
 },
@@ -1734,10 +2126,17 @@
 },
 {
 "do": "live",
-"name": "l7-menu30-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=25#top",
+"name": "home",
+"path": "index.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 0.8
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
 },
 {
 "do": "burger",
@@ -1785,10 +2184,17 @@
 },
 {
 "do": "live",
-"name": "l7-menu40-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=26#top",
+"name": "home",
+"path": "index.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 0.8
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
 },
 {
 "do": "burger",
@@ -1836,10 +2242,17 @@
 },
 {
 "do": "live",
-"name": "l7-menu50-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=27#top",
+"name": "home",
+"path": "index.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 0.8
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
 },
 {
 "do": "burger",
@@ -1887,10 +2300,17 @@
 },
 {
 "do": "live",
-"name": "l7-menu60-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=28#top",
+"name": "home",
+"path": "index.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 0.8
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
 },
 {
 "do": "burger",
@@ -1938,10 +2358,17 @@
 },
 {
 "do": "live",
-"name": "l7-menu70-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=29#top",
+"name": "home",
+"path": "index.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 0.8
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
 },
 {
 "do": "burger",
@@ -1989,10 +2416,17 @@
 },
 {
 "do": "live",
-"name": "l7-menu90-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=30#top",
+"name": "home",
+"path": "index.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 0.8
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
 },
 {
 "do": "burger",
@@ -2040,10 +2474,17 @@
 },
 {
 "do": "live",
-"name": "l7-menu100-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=31#top",
+"name": "home",
+"path": "index.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 0.8
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
 },
 {
 "do": "burger",
@@ -2091,10 +2532,17 @@
 },
 {
 "do": "live",
-"name": "l7-menu110-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=32#top",
+"name": "home",
+"path": "index.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 0.8
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
 },
 {
 "do": "burger",
@@ -2151,8 +2599,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-hum1-p",
-"path": "did-ai-write-this/a-likely-story.html?w=1#humanizers",
+"path": "did-ai-write-this/a-likely-story.html#humanizers",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -2183,8 +2638,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-hum2-p",
-"path": "did-ai-write-this/a-likely-story.html?w=2#humanizers",
+"path": "did-ai-write-this/a-likely-story.html#humanizers",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -2215,8 +2677,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-hum3-p",
-"path": "did-ai-write-this/a-likely-story.html?w=3#humanizers",
+"path": "did-ai-write-this/a-likely-story.html#humanizers",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -2247,8 +2716,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-hum4-p",
-"path": "did-ai-write-this/a-likely-story.html?w=4#humanizers",
+"path": "did-ai-write-this/a-likely-story.html#humanizers",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -2279,8 +2755,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-hum5-p",
-"path": "did-ai-write-this/a-likely-story.html?w=5#humanizers",
+"path": "did-ai-write-this/a-likely-story.html#humanizers",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -2311,8 +2794,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-hum6-p",
-"path": "did-ai-write-this/a-likely-story.html?w=6#humanizers",
+"path": "did-ai-write-this/a-likely-story.html#humanizers",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -2343,8 +2833,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-law-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=7#cr-h",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#cr-h",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -2368,8 +2865,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-law-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=8#am-next",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#am-next",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -2398,8 +2902,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-law-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=9#appendix",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#appendix",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -2423,8 +2934,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-law-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=10#fig-map",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#fig-map",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -2438,8 +2956,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-law-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=11#fig-map",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#fig-map",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -2454,8 +2979,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-law-p",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html?w=12#experiments",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
 "has": "Can artificial minds feel",
 "settle": 2.2
 },
@@ -2497,8 +3029,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-story-p",
-"path": "did-ai-write-this/a-likely-story.html?w=13#cr-h",
+"path": "did-ai-write-this/a-likely-story.html#cr-h",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -2522,8 +3061,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-story-p",
-"path": "did-ai-write-this/a-likely-story.html?w=14#am-next",
+"path": "did-ai-write-this/a-likely-story.html#am-next",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -2552,8 +3098,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-story-p",
-"path": "did-ai-write-this/a-likely-story.html?w=15#am-next",
+"path": "did-ai-write-this/a-likely-story.html#am-next",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -2577,8 +3130,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-story-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=16#fig-map",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#fig-map",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -2592,8 +3152,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-story-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=17#fig-map",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#fig-map",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -2608,8 +3175,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-story-p",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html?w=18#experiments",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
 "has": "Can artificial minds feel",
 "settle": 2.2
 },
@@ -2651,8 +3225,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-canon-p",
-"path": "AI-future-canon/ai-future-canon.html?w=19#cr-h",
+"path": "AI-future-canon/ai-future-canon.html#cr-h",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -2676,8 +3257,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-canon-p",
-"path": "AI-future-canon/ai-future-canon.html?w=20#am-next",
+"path": "AI-future-canon/ai-future-canon.html#am-next",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -2706,8 +3294,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-canon-p",
-"path": "AI-future-canon/ai-future-canon.html?w=21#am-next",
+"path": "AI-future-canon/ai-future-canon.html#am-next",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -2731,8 +3326,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-canon-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=22#fig-map",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#fig-map",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -2746,8 +3348,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-canon-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=23#fig-map",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#fig-map",
 "has": "Artificial Minds, home",
 "settle": 2.2
 },
@@ -2762,8 +3371,15 @@
 },
 {
 "do": "live",
+"name": "home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.8
+},
+{
+"do": "live",
 "name": "h7-canon-p",
-"path": "can-artificial-minds-feel/can-artificial-minds-feel.html?w=24#experiments",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#experiments",
 "has": "Can artificial minds feel",
 "settle": 2.2
 },
@@ -2805,10 +3421,17 @@
 },
 {
 "do": "live",
-"name": "l7-menu30-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=25#top",
+"name": "home",
+"path": "index.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 0.8
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
 },
 {
 "do": "burger",
@@ -2856,10 +3479,17 @@
 },
 {
 "do": "live",
-"name": "l7-menu40-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=26#top",
+"name": "home",
+"path": "index.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 0.8
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
 },
 {
 "do": "burger",
@@ -2907,10 +3537,17 @@
 },
 {
 "do": "live",
-"name": "l7-menu50-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=27#top",
+"name": "home",
+"path": "index.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 0.8
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
 },
 {
 "do": "burger",
@@ -2958,10 +3595,17 @@
 },
 {
 "do": "live",
-"name": "l7-menu60-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=28#top",
+"name": "home",
+"path": "index.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 0.8
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
 },
 {
 "do": "burger",
@@ -3009,10 +3653,17 @@
 },
 {
 "do": "live",
-"name": "l7-menu70-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=29#top",
+"name": "home",
+"path": "index.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 0.8
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
 },
 {
 "do": "burger",
@@ -3060,10 +3711,17 @@
 },
 {
 "do": "live",
-"name": "l7-menu90-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=30#top",
+"name": "home",
+"path": "index.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 0.8
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
 },
 {
 "do": "burger",
@@ -3111,10 +3769,17 @@
 },
 {
 "do": "live",
-"name": "l7-menu100-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=31#top",
+"name": "home",
+"path": "index.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 0.8
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
 },
 {
 "do": "burger",
@@ -3162,10 +3827,17 @@
 },
 {
 "do": "live",
-"name": "l7-menu110-p",
-"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html?w=32#top",
+"name": "home",
+"path": "index.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 0.8
+},
+{
+"do": "live",
+"name": "go-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
 },
 {
 "do": "burger",
