@@ -234,6 +234,12 @@ def again18():   # two quick taps on "Take the experiment again", at rest and ri
         a+=XP(5,"ag%d"%j)+conv([y.LQ("b","black",4),y.LQ("r","red",7),y.T("m",y.MEAN,settle=1.6)])+[PG("drag","ag%d-low"%j,y1=.8,y2=.2,speed=3000,settle=.2)]+([w.WAIT(ws)] if ws else [])+[PG("drag","ag%d-low2"%j,y1=.7,y2=.45,speed=900,settle=.3)]+([w.WAIT(ws)] if ws else [])+[PG("twice","ag%d-again"%j,label="Take the experiment again",gapp=g,settle=1.2,shot=True)]+conv([y.LS])
     return a+[w.ROOT]
 def sidelines(): return XP(5,"sl")+[w.ROT("left","sl-side")]+conv([y.LQ("sl-b%d"%k,"black",b,shot=True) for k,b in enumerate((4,2,6))]+[y.LQ("sl-r%d"%k,"red",r,shot=True) for k,r in enumerate((7,3,5))]+[y.LS,y.T("sl-m",y.MEAN,settle=1.5,shot=True)],side=True)+[w.ROT("portrait","sl-up"),w.ROOT]
+def keyturn():   # the keyboard up on step 7, the phone turned and turned back, then a letter
+    a=[]
+    for j in (1,2,3):
+        a+=XP(1,"kt%d"%j)+conv([y.T("s","Start",settle=1)]+y.steps1(6)+[y.T("kt%d-field"%j,type="field",settle=1.3),y.V("type","kt%d-t"%j,text="Half a line",settle=1,shot=True)])
+        a+=[w.ROT("left","kt%d-side"%j),w.S("kt%d-side2"%j,settle=1.5),w.ROT("portrait","kt%d-up"%j),w.S("kt%d-up2"%j,settle=2)]+conv([y.V("type","kt%d-more"%j,text=" and",settle=1.2,shot=True)])+[w.LIST("kt%d-l"%j)]
+    return a+[w.ROOT]
 UNF=[{"do":"duo","name":"unfold","degrees":180,"settle":3}]
 def firststart(): return sum([[w.FRESH,w.LAUNCH("fs-open%d"%j,settle=4,shot=False)]+XP(1,"fs%d"%j)+[w.FILM("home-firststart%d"%j),PG("tap","fs%d-start"%j,label="Start",settle=.4,shot=True),w.S("fs%d-later"%j,settle=.6),w.S("fs%d-later2"%j,settle=1),w.CUT] for j in (1,2,3)],[])
 P["xp2"]=[{"se":firststart()+conv(y.filmed("f"))+conv(y.keyb()),"max":A_+conv(y.keyb())+conv(y.blinks()),"duo":A_+UNF+conv(y.short5("o")),"mini":pad_(firststart()+conv(y.keyb())+conv(y.blinks()))},
@@ -241,7 +247,7 @@ P["xp2"]=[{"se":firststart()+conv(y.filmed("f"))+conv(y.keyb()),"max":A_+conv(y.
  {"se":nolink(),"max":ended(),"duo":ended(),"mini":ended()}]
 P["xp3"]=[{"se":A_+backs18(),"max":A_+backs18(),"duo":A_+backs18(),"mini":pad_(A_+backs18())},
  {"se":[w.HOST("textsize","accessibility-extra-extra-extra-large")]+conv(y.short5("z"))+[w.HOST("textsize","large")],"max":conv(y.short5("v",vo=True)),"duo":conv(y.keyb())+again18(),"mini":again18()+nolink()},
- {"se":[w.HOST("motion","reduced")]+conv(y.filmed("m"))+[w.HOST("motion","full")]+conv(y.blinks()),"max":sidelines()+conv(y.quiet()),"duo":UNF+again18()+conv(y.blinks()),"mini":[w.HOST("textsize","accessibility-large")]+conv(y.short5("y"))+[w.HOST("textsize","large")]}]
+ {"se":keyturn()+[w.HOST("motion","reduced")]+conv(y.filmed("m"))+[w.HOST("motion","full")]+conv(y.blinks()),"max":sidelines()+keyturn()+conv(y.quiet()),"duo":keyturn()+UNF+again18()+conv(y.blinks()),"mini":[w.HOST("textsize","accessibility-large")]+conv(y.short5("y"))+[w.HOST("textsize","large")]}]
 P["pad13"]=[{"ipad":pad_(A_+conv(y.short5("i"))+[w.ROT("left","tl",shot=False)]+conv(y.short5("is"),side=True)+[w.ROT("portrait","tu",shot=False)]+backs18())}]
 # ---- job 5: what Apple will do ----
 def nine(pad):   # step 9 as the note has it, on the page as it is now: the red line, then whatever could be the marker

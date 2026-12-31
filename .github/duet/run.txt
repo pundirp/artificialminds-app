@@ -1,8 +1,8 @@
-Brief 18: the experiments' keyboard, blinks, films, text sizes, no connection, the page ended
+Brief 18: Back at every step, the ways out, largest text, spoken words, quick taps, the keyboard turned
 app: e26bbc9c, build 66
 devices: se max duo mini
 commit: e26bbc9c526ebab9a28494e8f2358a5279f85706
 site: e2a408ebdadc69e6f416835865ac117331d887a3
 wait: 5
 where: mac
-try: 024735
+try: 025251

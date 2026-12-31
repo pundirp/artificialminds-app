@@ -10,10 +10,9 @@
 },
 {
 "do": "launch",
-"name": "fs-open1",
+"name": "a-open",
 "args": [],
-"settle": 4,
-"shot": false
+"settle": 4
 },
 {
 "do": "root",
@@ -23,276 +22,527 @@
 },
 {
 "do": "tap",
-"name": "e",
-"label": "Experiments",
+"name": "menu",
+"label": "Menu",
 "type": "button",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "fs1",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0
-},
-{
-"do": "film",
-"name": "home-firststart1",
 "shot": false,
-"settle": 0.8
+"settle": 1.0
 },
 {
-"do": "tap",
-"name": "fs1-start",
-"page": true,
-"label": "Start",
-"settle": 0.4,
-"shot": true
-},
-{
-"do": "shot",
-"name": "fs1-later",
-"settle": 0.6
-},
-{
-"do": "shot",
-"name": "fs1-later2",
-"settle": 1
-},
-{
-"do": "cut",
-"name": "cut",
+"do": "until",
+"id": "tile-2a",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2a",
 "shot": false,
 "settle": 0.3
 },
 {
-"do": "swap",
-"to": "this",
-"fresh": true,
-"name": "swap-this",
-"shot": false,
-"settle": 1.5
-},
-{
-"do": "launch",
-"name": "fs-open2",
-"args": [],
-"settle": 4,
+"do": "tap",
+"name": "b1-es-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "b1-es",
+"hit": true,
 "shot": false
 },
 {
-"do": "root",
-"name": "root",
+"do": "reach",
+"name": "b1-r",
 "shot": false,
-"settle": 0.8
+"settle": 0.6,
+"has": "Try to find the one doing",
+"type": "link",
+"web": true
 },
 {
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nn",
 "settle": 1.0,
 "shot": false
 },
 {
-"do": "tap",
-"name": "fs2",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0
+"do": "shot",
+"name": "b1-from",
+"settle": 0.5
 },
 {
-"do": "film",
-"name": "home-firststart2",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "fs2-start",
+"do": "mark",
+"name": "mark-b1",
 "page": true,
-"label": "Start",
-"settle": 0.4,
-"shot": true
-},
-{
-"do": "shot",
-"name": "fs2-later",
-"settle": 0.6
-},
-{
-"do": "shot",
-"name": "fs2-later2",
-"settle": 1
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "swap",
-"to": "this",
-"fresh": true,
-"name": "swap-this",
-"shot": false,
-"settle": 1.5
-},
-{
-"do": "launch",
-"name": "fs-open3",
-"args": [],
-"settle": 4,
-"shot": false
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "fs3",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0
-},
-{
-"do": "film",
-"name": "home-firststart3",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "fs3-start",
-"page": true,
-"label": "Start",
-"settle": 0.4,
-"shot": true
-},
-{
-"do": "shot",
-"name": "fs3-later",
-"settle": 0.6
-},
-{
-"do": "shot",
-"name": "fs3-later2",
-"settle": 1
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "f-first",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0,
-"shot": true
-},
-{
-"do": "list",
-"name": "f-first-l",
-"page": true,
+"as": "b1",
 "settle": 0
 },
 {
 "do": "tap",
+"name": "b1-in",
+"has": "Try to find the one doing",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "dump-only",
+"name": "b1-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "tap",
 "name": "s",
 "label": "Start",
+"settle": 1.0,
+"page": true
+},
+{
+"do": "tap",
+"name": "s1",
+"label": "Found it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s2",
+"label": "Can’t find it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s3",
+"label": "I’m not sure",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "b1-back1",
+"page": true,
+"label": "Back",
+"settle": 1.0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "b1-back2",
+"page": true,
+"label": "Back",
+"settle": 1.0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "b1-back3",
+"page": true,
+"label": "Back",
+"settle": 1.0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "b1-out",
+"label": "Close",
+"type": "button",
+"wait": 3,
+"settle": 1.6
+},
+{
+"do": "moved",
+"name": "b1-moved",
+"page": true,
+"as": "b1",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b1-in2",
+"has": "Try to find the one doing",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0,
+"page": true
+},
+{
+"do": "tap",
+"name": "s1",
+"label": "Found it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s2",
+"label": "Can’t find it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s3",
+"label": "I’m not sure",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "back",
+"name": "b1-swipe",
+"settle": 1.8
+},
+{
+"do": "moved",
+"name": "b1-moved",
+"page": true,
+"as": "b1",
+"settle": 0
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2a",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2a",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "b2-es-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "b2-es",
+"hit": true,
+"shot": false
+},
+{
+"do": "reach",
+"name": "b2-r",
+"shot": false,
+"settle": 0.6,
+"has": "Guess who wrote each one",
+"type": "link",
+"web": true
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nn",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "shot",
+"name": "b2-from",
+"settle": 0.5
+},
+{
+"do": "mark",
+"name": "mark-b2",
+"page": true,
+"as": "b2",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b2-in",
+"has": "Guess who wrote each one",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "dump-only",
+"name": "b2-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0,
+"page": true
+},
+{
+"do": "card",
+"name": "c",
+"want": "right",
+"settle": 1.4,
+"page": true
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.2,
+"page": true
+},
+{
+"do": "card",
+"name": "c",
+"want": "right",
+"settle": 1.4,
+"page": true
+},
+{
+"do": "tap",
+"name": "b2-back1",
+"page": true,
+"label": "Back",
+"settle": 1.0,
+"shot": true
+},
+{
+"do": "back",
+"name": "b2-out",
+"settle": 1.8
+},
+{
+"do": "moved",
+"name": "b2-moved",
+"page": true,
+"as": "b2",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b2-in2",
+"has": "Guess who wrote each one",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0,
+"page": true
+},
+{
+"do": "card",
+"name": "c",
+"want": "right",
+"settle": 1.4,
+"page": true
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.2,
+"page": true
+},
+{
+"do": "card",
+"name": "c",
+"want": "right",
+"settle": 1.4,
+"page": true
+},
+{
+"do": "back",
+"name": "b2-swipe",
+"settle": 1.8
+},
+{
+"do": "moved",
+"name": "b2-moved",
+"page": true,
+"as": "b2",
+"settle": 0
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2a",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2a",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "b3-es-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "b3-es",
+"hit": true,
+"shot": false
+},
+{
+"do": "reach",
+"name": "b3-r",
+"shot": false,
+"settle": 0.6,
+"has": "Take the word I out",
+"type": "link",
+"web": true
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nn",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "shot",
+"name": "b3-from",
+"settle": 0.5
+},
+{
+"do": "mark",
+"name": "mark-b3",
+"page": true,
+"as": "b3",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b3-in",
+"has": "Take the word I out",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "dump-only",
+"name": "b3-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "tap",
+"name": "w1",
+"label": "Lift out “It”",
 "settle": 1,
 "page": true
 },
 {
-"do": "film",
-"name": "film-f-mirror",
-"settle": 0.5,
-"shot": false
+"do": "tap",
+"name": "w2",
+"label": "Lift out “The lightning”",
+"settle": 1.2,
+"page": true
+},
+{
+"do": "key",
+"codes": [
+41
+],
+"name": "b3-out",
+"settle": 1.8,
+"ask": true
+},
+{
+"do": "moved",
+"name": "b3-moved",
+"page": true,
+"as": "b3",
+"settle": 0
 },
 {
 "do": "tap",
-"name": "f-a1",
-"label": "Found it",
-"settle": 1.7,
+"name": "b3-in2",
+"has": "Take the word I out",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "tap",
+"name": "w1",
+"label": "Lift out “It”",
+"settle": 1,
 "page": true
 },
 {
 "do": "tap",
-"name": "f-a2",
-"label": "Can’t find it",
-"settle": 1.7,
+"name": "w2",
+"label": "Lift out “The lightning”",
+"settle": 1.2,
 "page": true
 },
 {
-"do": "tap",
-"name": "f-a3",
-"label": "I’m not sure",
-"settle": 1.7,
-"page": true
+"do": "back",
+"name": "b3-swipe",
+"settle": 1.8
 },
 {
-"do": "tap",
-"name": "f-a4",
-"label": "Behind my eyes",
-"settle": 1.7,
-"page": true
-},
-{
-"do": "tap",
-"name": "f-a5",
-"label": "Can’t find it",
-"settle": 1.7,
-"page": true
-},
-{
-"do": "tap",
-"name": "f-a6",
-"label": "A thought",
-"settle": 1.7,
-"page": true
-},
-{
-"do": "cut",
-"name": "cut",
-"settle": 0.2,
-"shot": false
-},
-{
-"do": "count",
-"name": "f-s7",
-"settle": 0,
-"shot": true,
-"page": true
+"do": "moved",
+"name": "b3-moved",
+"page": true,
+"as": "b3",
+"settle": 0
 },
 {
 "do": "root",
@@ -302,102 +552,80 @@
 },
 {
 "do": "tap",
-"name": "e",
-"label": "Experiments",
+"name": "menu",
+"label": "Menu",
 "type": "button",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "c",
-"id": "experiment-human-or-machine",
-"wait": 5,
-"settle": 2.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1.0,
-"page": true
-},
-{
-"do": "film",
-"name": "film-f-cards",
-"settle": 0.5,
-"shot": false
-},
-{
-"do": "card",
-"name": "f-g1",
-"want": "right",
-"settle": 1.3,
-"page": true
-},
-{
-"do": "tap",
-"name": "f-n1",
-"label": "Next",
-"settle": 1.3,
-"page": true
-},
-{
-"do": "card",
-"name": "f-g2",
-"want": "right",
-"settle": 1.3,
-"page": true
-},
-{
-"do": "tap",
-"name": "f-n2",
-"label": "Next",
-"settle": 1.3,
-"page": true
-},
-{
-"do": "card",
-"name": "f-g3",
-"want": "right",
-"settle": 1.3,
-"page": true
-},
-{
-"do": "tap",
-"name": "f-n3",
-"label": "Next",
-"settle": 1.3,
-"page": true
-},
-{
-"do": "cut",
-"name": "cut",
-"settle": 0.2,
-"shot": false
-},
-{
-"do": "root",
-"name": "root",
 "shot": false,
-"settle": 0.8
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2a",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2a",
+"shot": false,
+"settle": 0.3
 },
 {
 "do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
+"name": "b4-es-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "b4-es",
+"hit": true,
+"shot": false
+},
+{
+"do": "reach",
+"name": "b4-r",
+"shot": false,
+"settle": 0.6,
+"has": "Check whether experience really",
+"type": "link",
+"web": true
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nn",
 "settle": 1.0,
 "shot": false
 },
 {
+"do": "shot",
+"name": "b4-from",
+"settle": 0.5
+},
+{
+"do": "mark",
+"name": "mark-b4",
+"page": true,
+"as": "b4",
+"settle": 0
+},
+{
 "do": "tap",
-"name": "c",
-"id": "experiment-stitched-movie",
-"wait": 5,
-"settle": 2.0,
-"shot": false
+"name": "b4-in",
+"has": "Check whether experience really",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "dump-only",
+"name": "b4-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
 },
 {
 "do": "tap",
@@ -407,65 +635,78 @@
 "page": true
 },
 {
-"do": "film",
-"name": "film-f-movie",
-"settle": 0.5,
-"shot": false
-},
-{
 "do": "tap",
-"name": "x",
-"label": "Show me",
+"name": "h",
+"label": "Give me a hint",
 "settle": 1.2,
 "page": true
 },
 {
 "do": "tap",
-"name": "f-p0",
-"label": "Next picture",
-"settle": 1.6,
+"name": "b4-back1",
+"page": true,
+"label": "Back",
+"settle": 1.0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "b4-back2",
+"page": true,
+"label": "Back",
+"settle": 1.0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "b4-out",
+"label": "Close",
+"type": "button",
+"wait": 3,
+"settle": 1.6
+},
+{
+"do": "moved",
+"name": "b4-moved",
+"page": true,
+"as": "b4",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b4-in2",
+"has": "Check whether experience really",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2,
 "page": true
 },
 {
 "do": "tap",
-"name": "x",
-"label": "Show me",
+"name": "h",
+"label": "Give me a hint",
 "settle": 1.2,
 "page": true
 },
 {
-"do": "tap",
-"name": "f-p1",
-"label": "Next picture",
-"settle": 1.6,
-"page": true
+"do": "back",
+"name": "b4-swipe",
+"settle": 1.8
 },
 {
-"do": "tap",
-"name": "x",
-"label": "Show me",
-"settle": 1.2,
-"page": true
-},
-{
-"do": "tap",
-"name": "f-p2",
-"label": "Go to part 2",
-"settle": 1.6,
-"page": true
-},
-{
-"do": "cut",
-"name": "cut",
-"settle": 0.2,
-"shot": false
-},
-{
-"do": "count",
-"name": "f-part2",
-"settle": 0,
-"shot": true,
-"page": true
+"do": "moved",
+"name": "b4-moved",
+"page": true,
+"as": "b4",
+"settle": 0
 },
 {
 "do": "root",
@@ -475,282 +716,150 @@
 },
 {
 "do": "tap",
-"name": "e",
-"label": "Experiments",
+"name": "menu",
+"label": "Menu",
 "type": "button",
-"settle": 1.0,
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2a",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2a",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "b5-es-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "b5-es",
+"hit": true,
 "shot": false
 },
 {
-"do": "tap",
-"name": "k1-first",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0,
-"shot": true
-},
-{
-"do": "list",
-"name": "k1-first-l",
-"page": true,
-"settle": 0
-},
-{
-"do": "tap",
-"name": "k1-start",
-"label": "Start",
-"settle": 0.7,
+"do": "reach",
+"name": "b5-r",
 "shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k1-s1",
-"label": "Found it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k1-s2",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k1-s3",
-"label": "I’m not sure",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k1-s4",
-"label": "Behind my eyes",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k1-s5",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k1-s6",
-"label": "A thought",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k1-field",
-"type": "field",
-"settle": 1.3,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "keyboard",
-"name": "k1-kb",
-"page": true
-},
-{
-"do": "type",
-"name": "k1-long",
-"text": "When I look for the one who is looking I only ever find another look, and then a small warm feeling somewhere behind my eyes that says hello.",
-"settle": 0.7,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "keyboard",
-"name": "k1-kb",
-"page": true
-},
-{
-"do": "type",
-"name": "k1-more",
-"text": " and more than the box takes",
-"settle": 0.5,
-"shot": true,
-"page": true
-},
-{
-"do": "tap",
-"name": "k1-both",
-"label": "See both lines",
-"settle": 1.4,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "drag",
-"name": "k1-end",
-"x1": 0.5,
-"y1": 0.75,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 600,
-"shot": true,
-"settle": 0.9,
-"page": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "k2-first",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0,
-"shot": true
-},
-{
-"do": "list",
-"name": "k2-first-l",
-"page": true,
-"settle": 0
-},
-{
-"do": "tap",
-"name": "k2-start",
-"label": "Start",
-"settle": 0.7,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k2-s1",
-"label": "Found it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k2-s2",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k2-s3",
-"label": "I’m not sure",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k2-s4",
-"label": "Behind my eyes",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k2-s5",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k2-s6",
-"label": "A thought",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k2-field",
-"type": "field",
-"settle": 1.3,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "keyboard",
-"name": "k2-kb",
-"page": true
-},
-{
-"do": "type",
-"name": "k2-type",
-"text": "I found 🙂 and 👩‍👩‍👧, twice 🙂🙂",
 "settle": 0.6,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "tap",
-"name": "k2-both",
-"label": "See both lines",
-"settle": 1.3,
-"shot": true,
-"list": true,
-"page": true
+"has": "Draw the line where feeling ends",
+"type": "link",
+"web": true
 },
 {
 "do": "drag",
-"name": "k2-end",
-"x1": 0.5,
-"y1": 0.75,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 600,
-"shot": true,
-"settle": 0.9,
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nn",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "shot",
+"name": "b5-from",
+"settle": 0.5
+},
+{
+"do": "mark",
+"name": "mark-b5",
+"page": true,
+"as": "b5",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b5-in",
+"has": "Draw the line where feeling ends",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "dump-only",
+"name": "b5-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "line",
+"name": "b",
+"which": "black",
+"to": 4,
+"settle": 0,
+"after": 0.45,
 "page": true
+},
+{
+"do": "line",
+"name": "r",
+"which": "red",
+"to": 7,
+"settle": 0,
+"after": 0.45,
+"page": true
+},
+{
+"do": "back",
+"name": "b5-out",
+"settle": 1.8
+},
+{
+"do": "moved",
+"name": "b5-moved",
+"page": true,
+"as": "b5",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b5-in2",
+"has": "Draw the line where feeling ends",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "line",
+"name": "b",
+"which": "black",
+"to": 4,
+"settle": 0,
+"after": 0.45,
+"page": true
+},
+{
+"do": "line",
+"name": "r",
+"which": "red",
+"to": 7,
+"settle": 0,
+"after": 0.45,
+"page": true
+},
+{
+"do": "back",
+"name": "b5-swipe",
+"settle": 1.8
+},
+{
+"do": "moved",
+"name": "b5-moved",
+"page": true,
+"as": "b5",
+"settle": 0
 },
 {
 "do": "root",
@@ -760,29 +869,76 @@
 },
 {
 "do": "tap",
-"name": "e",
-"label": "Experiments",
+"name": "menu",
+"label": "Menu",
 "type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2a",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2a",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "be-es-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "be-es",
+"hit": true,
+"shot": false
+},
+{
+"do": "reach",
+"name": "be-r",
+"shot": false,
+"settle": 0.6,
+"has": "Try to find the one doing",
+"type": "link",
+"web": true
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nn",
 "settle": 1.0,
 "shot": false
 },
 {
-"do": "tap",
-"name": "k3-first",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0,
-"shot": true
+"do": "shot",
+"name": "be-from",
+"settle": 0.5
 },
 {
-"do": "list",
-"name": "k3-first-l",
+"do": "mark",
+"name": "mark-be",
 "page": true,
+"as": "be",
 "settle": 0
 },
 {
 "do": "tap",
-"name": "k3-start",
+"name": "be-in",
+"has": "Try to find the one doing",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "tap",
+"name": "bm-start",
 "label": "Start",
 "settle": 0.7,
 "shot": false,
@@ -791,7 +947,7 @@
 },
 {
 "do": "tap",
-"name": "k3-s1",
+"name": "bm-s1",
 "label": "Found it",
 "settle": 1.0,
 "shot": false,
@@ -800,7 +956,7 @@
 },
 {
 "do": "tap",
-"name": "k3-s2",
+"name": "bm-s2",
 "label": "Can’t find it",
 "settle": 1.0,
 "shot": false,
@@ -809,7 +965,7 @@
 },
 {
 "do": "tap",
-"name": "k3-s3",
+"name": "bm-s3",
 "label": "I’m not sure",
 "settle": 1.0,
 "shot": false,
@@ -818,7 +974,7 @@
 },
 {
 "do": "tap",
-"name": "k3-s4",
+"name": "bm-s4",
 "label": "Behind my eyes",
 "settle": 1.0,
 "shot": false,
@@ -827,7 +983,7 @@
 },
 {
 "do": "tap",
-"name": "k3-s5",
+"name": "bm-s5",
 "label": "Can’t find it",
 "settle": 1.0,
 "shot": false,
@@ -836,7 +992,7 @@
 },
 {
 "do": "tap",
-"name": "k3-s6",
+"name": "bm-s6",
 "label": "A thought",
 "settle": 1.0,
 "shot": false,
@@ -845,7 +1001,7 @@
 },
 {
 "do": "tap",
-"name": "k3-keep",
+"name": "bm-keep",
 "label": "Keep it to myself",
 "settle": 1.2,
 "shot": true,
@@ -853,6 +1009,24 @@
 "page": true
 },
 {
+"do": "back",
+"name": "be-end-swipe",
+"settle": 1.8
+},
+{
+"do": "moved",
+"name": "be-moved",
+"page": true,
+"as": "be",
+"settle": 0
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
 "do": "root",
 "name": "root",
 "shot": false,
@@ -868,97 +1042,100 @@
 },
 {
 "do": "tap",
-"name": "k4-first",
+"name": "bt1",
 "id": "experiment-mirror-search",
 "wait": 5,
-"settle": 2.0,
-"shot": true
-},
-{
-"do": "list",
-"name": "k4-first-l",
-"page": true,
-"settle": 0
+"settle": 2.0
 },
 {
 "do": "tap",
-"name": "k4-start",
+"name": "s",
 "label": "Start",
-"settle": 0.7,
-"shot": false,
-"list": false,
+"settle": 1.0,
 "page": true
 },
 {
 "do": "tap",
-"name": "k4-s1",
+"name": "s1",
 "label": "Found it",
-"settle": 1.0,
-"shot": false,
-"list": false,
+"settle": 0.9,
 "page": true
 },
 {
 "do": "tap",
-"name": "k4-s2",
+"name": "s2",
 "label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false,
+"settle": 0.9,
 "page": true
 },
 {
 "do": "tap",
-"name": "k4-s3",
+"name": "s3",
 "label": "I’m not sure",
-"settle": 1.0,
-"shot": false,
-"list": false,
+"settle": 0.9,
 "page": true
+},
+{
+"do": "back",
+"name": "bt1-out",
+"settle": 1.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
 },
 {
 "do": "tap",
-"name": "k4-s4",
-"label": "Behind my eyes",
+"name": "e",
+"label": "Experiments",
+"type": "button",
 "settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
+"shot": false
 },
 {
 "do": "tap",
-"name": "k4-s5",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
+"name": "bt2",
+"id": "experiment-human-or-machine",
+"wait": 5,
+"settle": 2.0
 },
 {
 "do": "tap",
-"name": "k4-s6",
-"label": "A thought",
+"name": "s",
+"label": "Start",
 "settle": 1.0,
-"shot": false,
-"list": false,
 "page": true
 },
 {
-"do": "tap",
-"name": "k4-field",
-"type": "field",
-"settle": 1.3,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "type",
-"name": "k4-return",
-"text": "Return works\n",
+"do": "card",
+"name": "c",
+"want": "right",
 "settle": 1.4,
-"shot": true,
 "page": true
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.2,
+"page": true
+},
+{
+"do": "card",
+"name": "c",
+"want": "right",
+"settle": 1.4,
+"page": true
+},
+{
+"do": "tap",
+"name": "bt2-out",
+"label": "Close",
+"type": "button",
+"wait": 3,
+"settle": 1.6
 },
 {
 "do": "root",
@@ -976,89 +1153,42 @@
 },
 {
 "do": "tap",
-"name": "k5-first",
-"id": "experiment-mirror-search",
+"name": "bt5",
+"id": "experiment-where-the-light-begins",
 "wait": 5,
-"settle": 2.0,
-"shot": true
+"settle": 2.0
 },
 {
-"do": "list",
-"name": "k5-first-l",
-"page": true,
-"settle": 0
+"do": "line",
+"name": "b",
+"which": "black",
+"to": 4,
+"settle": 0,
+"after": 0.45,
+"page": true
+},
+{
+"do": "line",
+"name": "r",
+"which": "red",
+"to": 7,
+"settle": 0,
+"after": 0.45,
+"page": true
 },
 {
 "do": "tap",
-"name": "k5-start",
-"label": "Start",
-"settle": 0.7,
+"name": "bt5-out",
+"label": "Close",
+"type": "button",
+"wait": 3,
+"settle": 1.6
+},
+{
+"do": "root",
+"name": "root",
 "shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k5-s1",
-"label": "Found it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k5-s2",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k5-s3",
-"label": "I’m not sure",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k5-s4",
-"label": "Behind my eyes",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k5-s5",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k5-s6",
-"label": "A thought",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k5-empty",
-"label": "See both lines",
-"settle": 1.0,
-"shot": true,
-"list": true,
-"page": true
+"settle": 0.8
 }
 ],
 "max": [
@@ -1084,957 +1214,86 @@
 },
 {
 "do": "tap",
-"name": "e",
-"label": "Experiments",
+"name": "menu",
+"label": "Menu",
 "type": "button",
-"settle": 1.0,
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2a",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2a",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "b1-es-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "b1-es",
+"hit": true,
 "shot": false
 },
 {
-"do": "tap",
-"name": "k1-first",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0,
-"shot": true
-},
-{
-"do": "list",
-"name": "k1-first-l",
-"page": true,
-"settle": 0
-},
-{
-"do": "tap",
-"name": "k1-start",
-"label": "Start",
-"settle": 0.7,
+"do": "reach",
+"name": "b1-r",
 "shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k1-s1",
-"label": "Found it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k1-s2",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k1-s3",
-"label": "I’m not sure",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k1-s4",
-"label": "Behind my eyes",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k1-s5",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k1-s6",
-"label": "A thought",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k1-field",
-"type": "field",
-"settle": 1.3,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "keyboard",
-"name": "k1-kb",
-"page": true
-},
-{
-"do": "type",
-"name": "k1-long",
-"text": "When I look for the one who is looking I only ever find another look, and then a small warm feeling somewhere behind my eyes that says hello.",
-"settle": 0.7,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "keyboard",
-"name": "k1-kb",
-"page": true
-},
-{
-"do": "type",
-"name": "k1-more",
-"text": " and more than the box takes",
-"settle": 0.5,
-"shot": true,
-"page": true
-},
-{
-"do": "tap",
-"name": "k1-both",
-"label": "See both lines",
-"settle": 1.4,
-"shot": true,
-"list": true,
-"page": true
+"settle": 0.6,
+"has": "Try to find the one doing",
+"type": "link",
+"web": true
 },
 {
 "do": "drag",
-"name": "k1-end",
-"x1": 0.5,
-"y1": 0.75,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 600,
-"shot": true,
-"settle": 0.9,
-"page": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nn",
 "settle": 1.0,
 "shot": false
 },
 {
-"do": "tap",
-"name": "k2-first",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0,
-"shot": true
+"do": "shot",
+"name": "b1-from",
+"settle": 0.5
 },
 {
-"do": "list",
-"name": "k2-first-l",
+"do": "mark",
+"name": "mark-b1",
 "page": true,
+"as": "b1",
 "settle": 0
 },
 {
 "do": "tap",
-"name": "k2-start",
-"label": "Start",
-"settle": 0.7,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k2-s1",
-"label": "Found it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k2-s2",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k2-s3",
-"label": "I’m not sure",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k2-s4",
-"label": "Behind my eyes",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k2-s5",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k2-s6",
-"label": "A thought",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k2-field",
-"type": "field",
-"settle": 1.3,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "keyboard",
-"name": "k2-kb",
-"page": true
-},
-{
-"do": "type",
-"name": "k2-type",
-"text": "I found 🙂 and 👩‍👩‍👧, twice 🙂🙂",
-"settle": 0.6,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "tap",
-"name": "k2-both",
-"label": "See both lines",
-"settle": 1.3,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "drag",
-"name": "k2-end",
-"x1": 0.5,
-"y1": 0.75,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 600,
-"shot": true,
-"settle": 0.9,
-"page": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "k3-first",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0,
-"shot": true
-},
-{
-"do": "list",
-"name": "k3-first-l",
-"page": true,
-"settle": 0
-},
-{
-"do": "tap",
-"name": "k3-start",
-"label": "Start",
-"settle": 0.7,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k3-s1",
-"label": "Found it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k3-s2",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k3-s3",
-"label": "I’m not sure",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k3-s4",
-"label": "Behind my eyes",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k3-s5",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k3-s6",
-"label": "A thought",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k3-keep",
-"label": "Keep it to myself",
-"settle": 1.2,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "k4-first",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0,
-"shot": true
-},
-{
-"do": "list",
-"name": "k4-first-l",
-"page": true,
-"settle": 0
-},
-{
-"do": "tap",
-"name": "k4-start",
-"label": "Start",
-"settle": 0.7,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k4-s1",
-"label": "Found it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k4-s2",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k4-s3",
-"label": "I’m not sure",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k4-s4",
-"label": "Behind my eyes",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k4-s5",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k4-s6",
-"label": "A thought",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k4-field",
-"type": "field",
-"settle": 1.3,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "type",
-"name": "k4-return",
-"text": "Return works\n",
-"settle": 1.4,
-"shot": true,
-"page": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "k5-first",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0,
-"shot": true
-},
-{
-"do": "list",
-"name": "k5-first-l",
-"page": true,
-"settle": 0
-},
-{
-"do": "tap",
-"name": "k5-start",
-"label": "Start",
-"settle": 0.7,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k5-s1",
-"label": "Found it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k5-s2",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k5-s3",
-"label": "I’m not sure",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k5-s4",
-"label": "Behind my eyes",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k5-s5",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k5-s6",
-"label": "A thought",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k5-empty",
-"label": "See both lines",
-"settle": 1.0,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "b-first",
-"id": "experiment-stitched-movie",
-"wait": 5,
-"settle": 2.0,
-"shot": true
-},
-{
-"do": "list",
-"name": "b-first-l",
-"page": true,
-"settle": 0
-},
-{
-"do": "tap",
-"name": "b-start",
-"label": "Start",
-"settle": 0.1,
-"page": true
-},
-{
-"do": "film",
-"name": "film-blink",
-"settle": 9,
-"shot": false
-},
-{
-"do": "cut",
-"name": "c",
-"shot": false
-},
-{
-"do": "read",
-"name": "b-clock1",
-"texts": [
-"0:0",
-"0:1",
-"0:2"
-],
-"settle": 0,
-"page": true
-},
-{
-"do": "hold",
-"name": "b-hold",
-"type": "other",
-"has": "58 eggs in rows",
-"seconds": 2.5,
-"settle": 0.4,
-"shot": true,
-"page": true
-},
-{
-"do": "read",
-"name": "b-clock2",
-"texts": [
-"0:0",
-"0:1",
-"0:2"
-],
-"settle": 0,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-pause",
-"label": "Pause the blinking",
-"settle": 0.4,
-"shot": true,
-"page": true
-},
-{
-"do": "read",
-"name": "b-clock3",
-"texts": [
-"0:0",
-"0:1",
-"0:2"
-],
-"settle": 0,
-"page": true
-},
-{
-"do": "wait",
-"name": "w",
-"seconds": 3,
-"settle": 0,
-"shot": false
-},
-{
-"do": "read",
-"name": "b-clock4",
-"texts": [
-"0:0",
-"0:1",
-"0:2"
-],
-"settle": 0,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-go",
-"label": "Go on",
-"settle": 0.5,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-hint",
-"label": "Give me a hint",
-"settle": 1.6,
-"shot": true,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-hint2",
-"label": "Another hint",
-"settle": 1.6,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "change",
-"name": "b-eggs",
-"pic": "eggs",
-"settle": 2.4,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "film",
-"name": "film-flip",
-"settle": 0.2,
-"shot": false
-},
-{
-"do": "tap",
-"name": "b-out",
-"label": "Take the blinks out",
+"name": "b1-in",
+"has": "Try to find the one doing",
+"type": "link",
+"web": true,
+"wait": 3,
 "settle": 3,
-"shot": true,
-"page": true
+"hit": false
 },
 {
-"do": "tap",
-"name": "b-in",
-"label": "Put the blinks back",
-"settle": 3,
-"page": true
-},
-{
-"do": "cut",
-"name": "c",
-"shot": false
-},
-{
-"do": "hold",
-"name": "b-hold2",
-"has": "58 eggs in rows",
-"seconds": 1.8,
-"settle": 0.5,
-"shot": true,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-n1",
-"label": "Next picture",
-"settle": 2.0,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-early",
-"label": "Next picture",
-"settle": 0.5,
-"shot": true,
-"page": true
-},
-{
-"do": "tapxy",
-"name": "b-miss",
-"x": 0.3,
-"y": 0.52,
-"settle": 0.3,
-"shot": true,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-w-hint",
-"label": "Give me a hint",
-"settle": 1.4,
-"shot": true,
-"page": true
-},
-{
-"do": "change",
-"name": "b-word",
-"pic": "word",
-"settle": 1.4,
-"shot": true,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-n2",
-"label": "Next picture",
-"settle": 2.0,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-show",
-"label": "Show me",
-"settle": 1.6,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-n3",
-"label": "Go to part 2",
-"settle": 1.0,
-"page": true
-},
-{
-"do": "hold",
-"name": "b-strip-hold",
-"has": "Ten seconds of looking",
-"type": "button",
-"seconds": 1.6,
-"settle": 0.8,
-"shot": true,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-s2",
-"has": "Two days",
-"type": "button",
-"settle": 0.8,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-s3",
-"has": "Ten minutes of chat",
-"type": "button",
-"settle": 0.8,
-"shot": true,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-s1",
-"has": "Ten seconds of looking",
-"type": "button",
-"settle": 0.8,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-open",
-"label": "Open all the gaps",
-"settle": 1.0,
-"shot": true,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-mean",
-"label": "What does this mean?",
-"settle": 1.0,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "hold",
-"name": "b-res-hold",
-"has": "The egg",
-"seconds": 1.5,
-"oy": -60,
-"settle": 0.6,
-"shot": true,
-"page": true
-}
-],
-"duo": [
-{
-"do": "swap",
-"to": "this",
-"fresh": true,
-"name": "swap-this",
+"do": "dump-only",
+"name": "b1-l",
+"dump": true,
+"all": true,
 "shot": false,
-"settle": 1.5
-},
-{
-"do": "launch",
-"name": "a-open",
-"args": [],
-"settle": 4
-},
-{
-"do": "duo",
-"name": "unfold",
-"degrees": 180,
-"settle": 3
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "o1-first",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0,
-"shot": true
-},
-{
-"do": "list",
-"name": "o1-first-l",
-"page": true,
-"settle": 0
+"settle": 0.2
 },
 {
 "do": "tap",
 "name": "s",
 "label": "Start",
-"settle": 1,
-"shot": true,
+"settle": 1.0,
 "page": true
 },
 {
@@ -2059,86 +1318,93 @@
 "page": true
 },
 {
-"do": "shot",
-"name": "o1-s4",
-"settle": 0.3,
-"shot": true,
+"do": "tap",
+"name": "b1-back1",
+"page": true,
+"label": "Back",
+"settle": 1.0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "b1-back2",
+"page": true,
+"label": "Back",
+"settle": 1.0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "b1-back3",
+"page": true,
+"label": "Back",
+"settle": 1.0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "b1-out",
+"label": "Close",
+"type": "button",
+"wait": 3,
+"settle": 1.6
+},
+{
+"do": "moved",
+"name": "b1-moved",
+"page": true,
+"as": "b1",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b1-in2",
+"has": "Try to find the one doing",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0,
 "page": true
 },
 {
 "do": "tap",
-"name": "s4",
-"label": "Behind my eyes",
+"name": "s1",
+"label": "Found it",
 "settle": 0.9,
 "page": true
 },
 {
 "do": "tap",
-"name": "s5",
+"name": "s2",
 "label": "Can’t find it",
 "settle": 0.9,
 "page": true
 },
 {
 "do": "tap",
-"name": "s6",
-"label": "A thought",
+"name": "s3",
+"label": "I’m not sure",
 "settle": 0.9,
 "page": true
 },
 {
-"do": "shot",
-"name": "o1-s7",
-"settle": 0.3,
-"shot": true,
-"page": true
+"do": "back",
+"name": "b1-swipe",
+"settle": 1.8
 },
 {
-"do": "tap",
-"name": "k",
-"label": "Keep it to myself",
-"settle": 1.2,
-"shot": true,
-"page": true
-},
-{
-"do": "drag",
-"name": "o1e-d1",
-"x1": 0.5,
-"y1": 0.75,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 1200,
-"shot": true,
-"settle": 0.9,
-"page": true
-},
-{
-"do": "drag",
-"name": "o1e-d2",
-"x1": 0.5,
-"y1": 0.75,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 1200,
-"shot": true,
-"settle": 0.9,
-"page": true
-},
-{
-"do": "drag",
-"name": "o1e-d3",
-"x1": 0.5,
-"y1": 0.75,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 1200,
-"shot": true,
-"settle": 0.9,
-"page": true
+"do": "moved",
+"name": "b1-moved",
+"page": true,
+"as": "b1",
+"settle": 0
 },
 {
 "do": "root",
@@ -2148,195 +1414,178 @@
 },
 {
 "do": "tap",
-"name": "e",
-"label": "Experiments",
+"name": "menu",
+"label": "Menu",
 "type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2a",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2a",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "b2-es-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "b2-es",
+"hit": true,
+"shot": false
+},
+{
+"do": "reach",
+"name": "b2-r",
+"shot": false,
+"settle": 0.6,
+"has": "Guess who wrote each one",
+"type": "link",
+"web": true
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nn",
 "settle": 1.0,
 "shot": false
 },
 {
-"do": "tap",
-"name": "o2-first",
-"id": "experiment-human-or-machine",
-"wait": 5,
-"settle": 2.0,
-"shot": true
+"do": "shot",
+"name": "b2-from",
+"settle": 0.5
 },
 {
-"do": "list",
-"name": "o2-first-l",
+"do": "mark",
+"name": "mark-b2",
 "page": true,
+"as": "b2",
 "settle": 0
+},
+{
+"do": "tap",
+"name": "b2-in",
+"has": "Guess who wrote each one",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "dump-only",
+"name": "b2-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
 },
 {
 "do": "tap",
 "name": "s",
 "label": "Start",
-"settle": 1.2,
-"shot": true,
+"settle": 1.0,
 "page": true
 },
 {
 "do": "card",
-"name": "g",
-"want": "wrong",
+"name": "c",
+"want": "right",
 "settle": 1.4,
-"shot": true,
 "page": true
 },
 {
 "do": "tap",
 "name": "n",
 "label": "Next",
-"settle": 1.1,
-"page": true
-},
-{
-"do": "card",
-"name": "g",
-"want": "right",
-"settle": 1.35,
-"page": true
-},
-{
-"do": "tap",
-"name": "n",
-"label": "Next",
-"settle": 1.1,
-"page": true
-},
-{
-"do": "card",
-"name": "g",
-"want": "right",
-"settle": 1.35,
-"page": true
-},
-{
-"do": "tap",
-"name": "n",
-"label": "Next",
-"settle": 1.1,
-"page": true
-},
-{
-"do": "card",
-"name": "g",
-"want": "right",
-"settle": 1.35,
-"page": true
-},
-{
-"do": "tap",
-"name": "n",
-"label": "Next",
-"settle": 1.1,
-"page": true
-},
-{
-"do": "card",
-"name": "g",
-"want": "right",
-"settle": 1.35,
-"page": true
-},
-{
-"do": "tap",
-"name": "n",
-"label": "Next",
-"settle": 1.1,
-"page": true
-},
-{
-"do": "card",
-"name": "g",
-"want": "right",
-"settle": 1.35,
-"page": true
-},
-{
-"do": "tap",
-"name": "n",
-"label": "Next",
-"settle": 1.1,
-"page": true
-},
-{
-"do": "card",
-"name": "g",
-"want": "right",
-"settle": 1.35,
-"page": true
-},
-{
-"do": "tap",
-"name": "n",
-"label": "Next",
-"settle": 1.1,
-"page": true
-},
-{
-"do": "card",
-"name": "g",
-"want": "right",
-"settle": 1.35,
-"page": true
-},
-{
-"do": "tap",
-"name": "o2-end",
-"label": "See results",
 "settle": 1.2,
-"shot": true,
+"page": true
+},
+{
+"do": "card",
+"name": "c",
+"want": "right",
+"settle": 1.4,
 "page": true
 },
 {
 "do": "tap",
-"name": "o2-row",
-"has": "Hume, 1739",
-"type": "button",
-"settle": 1,
-"shot": true,
+"name": "b2-back1",
+"page": true,
+"label": "Back",
+"settle": 1.0,
+"shot": true
+},
+{
+"do": "back",
+"name": "b2-out",
+"settle": 1.8
+},
+{
+"do": "moved",
+"name": "b2-moved",
+"page": true,
+"as": "b2",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b2-in2",
+"has": "Guess who wrote each one",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0,
 "page": true
 },
 {
-"do": "drag",
-"name": "o2e-d1",
-"x1": 0.5,
-"y1": 0.75,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 1200,
-"shot": true,
-"settle": 0.9,
+"do": "card",
+"name": "c",
+"want": "right",
+"settle": 1.4,
 "page": true
 },
 {
-"do": "drag",
-"name": "o2e-d2",
-"x1": 0.5,
-"y1": 0.75,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 1200,
-"shot": true,
-"settle": 0.9,
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.2,
 "page": true
 },
 {
-"do": "drag",
-"name": "o2e-d3",
-"x1": 0.5,
-"y1": 0.75,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 1200,
-"shot": true,
-"settle": 0.9,
+"do": "card",
+"name": "c",
+"want": "right",
+"settle": 1.4,
 "page": true
+},
+{
+"do": "back",
+"name": "b2-swipe",
+"settle": 1.8
+},
+{
+"do": "moved",
+"name": "b2-moved",
+"page": true,
+"as": "b2",
+"settle": 0
 },
 {
 "do": "root",
@@ -2346,102 +1595,146 @@
 },
 {
 "do": "tap",
-"name": "e",
-"label": "Experiments",
+"name": "menu",
+"label": "Menu",
 "type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2a",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2a",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "b3-es-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "b3-es",
+"hit": true,
+"shot": false
+},
+{
+"do": "reach",
+"name": "b3-r",
+"shot": false,
+"settle": 0.6,
+"has": "Take the word I out",
+"type": "link",
+"web": true
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nn",
 "settle": 1.0,
 "shot": false
 },
 {
-"do": "tap",
-"name": "o3-first",
-"id": "experiment-grammar-trap",
-"wait": 5,
-"settle": 2.0,
-"shot": true
+"do": "shot",
+"name": "b3-from",
+"settle": 0.5
 },
 {
-"do": "list",
-"name": "o3-first-l",
+"do": "mark",
+"name": "mark-b3",
 "page": true,
+"as": "b3",
 "settle": 0
 },
 {
 "do": "tap",
-"name": "o3-w1",
+"name": "b3-in",
+"has": "Take the word I out",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "dump-only",
+"name": "b3-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "tap",
+"name": "w1",
 "label": "Lift out “It”",
-"settle": 1.1,
-"shot": true,
+"settle": 1,
 "page": true
 },
 {
 "do": "tap",
 "name": "w2",
 "label": "Lift out “The lightning”",
-"settle": 1.1,
-"page": true
-},
-{
-"do": "tap",
-"name": "w3",
-"label": "Lift out “I” from “I am reading this sentence”",
-"settle": 1.1,
-"page": true
-},
-{
-"do": "tap",
-"name": "o3-w4",
-"label": "Lift out “I” from “I am reading this sentence”",
-"settle": 1.5,
-"shot": true,
-"page": true
-},
-{
-"do": "tap",
-"name": "o3-mean",
-"label": "What does this mean?",
 "settle": 1.2,
-"shot": true,
 "page": true
 },
 {
-"do": "drag",
-"name": "o3e-d1",
-"x1": 0.5,
-"y1": 0.75,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 1200,
-"shot": true,
-"settle": 0.9,
+"do": "key",
+"codes": [
+41
+],
+"name": "b3-out",
+"settle": 1.8,
+"ask": true
+},
+{
+"do": "moved",
+"name": "b3-moved",
+"page": true,
+"as": "b3",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b3-in2",
+"has": "Take the word I out",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "tap",
+"name": "w1",
+"label": "Lift out “It”",
+"settle": 1,
 "page": true
 },
 {
-"do": "drag",
-"name": "o3e-d2",
-"x1": 0.5,
-"y1": 0.75,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 1200,
-"shot": true,
-"settle": 0.9,
+"do": "tap",
+"name": "w2",
+"label": "Lift out “The lightning”",
+"settle": 1.2,
 "page": true
 },
 {
-"do": "drag",
-"name": "o3e-d3",
-"x1": 0.5,
-"y1": 0.75,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 1200,
-"shot": true,
-"settle": 0.9,
-"page": true
+"do": "back",
+"name": "b3-swipe",
+"settle": 1.8
+},
+{
+"do": "moved",
+"name": "b3-moved",
+"page": true,
+"as": "b3",
+"settle": 0
 },
 {
 "do": "root",
@@ -2451,141 +1744,161 @@
 },
 {
 "do": "tap",
-"name": "e",
-"label": "Experiments",
+"name": "menu",
+"label": "Menu",
 "type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2a",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2a",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "b4-es-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "b4-es",
+"hit": true,
+"shot": false
+},
+{
+"do": "reach",
+"name": "b4-r",
+"shot": false,
+"settle": 0.6,
+"has": "Check whether experience really",
+"type": "link",
+"web": true
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nn",
 "settle": 1.0,
 "shot": false
 },
 {
-"do": "tap",
-"name": "o4-first",
-"id": "experiment-stitched-movie",
-"wait": 5,
-"settle": 2.0,
-"shot": true
+"do": "shot",
+"name": "b4-from",
+"settle": 0.5
 },
 {
-"do": "list",
-"name": "o4-first-l",
+"do": "mark",
+"name": "mark-b4",
 "page": true,
+"as": "b4",
 "settle": 0
 },
 {
 "do": "tap",
-"name": "o4-start",
+"name": "b4-in",
+"has": "Check whether experience really",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "dump-only",
+"name": "b4-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "tap",
+"name": "s",
 "label": "Start",
-"settle": 2.2,
-"shot": true,
-"page": true
-},
-{
-"do": "tap",
-"name": "o4-hint",
-"label": "Give me a hint",
-"settle": 1.4,
-"shot": true,
-"page": true
-},
-{
-"do": "tap",
-"name": "o4-show",
-"label": "Show me",
 "settle": 2,
-"shot": true,
 "page": true
 },
 {
 "do": "tap",
-"name": "n",
-"label": "Next picture",
-"settle": 1.8,
-"page": true
-},
-{
-"do": "tap",
-"name": "sh",
-"label": "Show me",
-"settle": 1.2,
-"shot": true,
-"page": true
-},
-{
-"do": "tap",
-"name": "n",
-"label": "Next picture",
-"settle": 1.8,
-"page": true
-},
-{
-"do": "tap",
-"name": "sh",
-"label": "Show me",
+"name": "h",
+"label": "Give me a hint",
 "settle": 1.2,
 "page": true
 },
 {
 "do": "tap",
-"name": "o4-strips",
-"label": "Go to part 2",
-"settle": 1.2,
-"shot": true,
+"name": "b4-back1",
+"page": true,
+"label": "Back",
+"settle": 1.0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "b4-back2",
+"page": true,
+"label": "Back",
+"settle": 1.0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "b4-out",
+"label": "Close",
+"type": "button",
+"wait": 3,
+"settle": 1.6
+},
+{
+"do": "moved",
+"name": "b4-moved",
+"page": true,
+"as": "b4",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b4-in2",
+"has": "Check whether experience really",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2,
 "page": true
 },
 {
 "do": "tap",
-"name": "o4-shut",
-"label": "Close all the gaps",
-"settle": 2.2,
-"shot": true,
-"page": true
-},
-{
-"do": "tap",
-"name": "o4-mean",
-"label": "What does this mean?",
+"name": "h",
+"label": "Give me a hint",
 "settle": 1.2,
-"shot": true,
 "page": true
 },
 {
-"do": "drag",
-"name": "o4e-d1",
-"x1": 0.5,
-"y1": 0.75,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 1200,
-"shot": true,
-"settle": 0.9,
-"page": true
+"do": "back",
+"name": "b4-swipe",
+"settle": 1.8
 },
 {
-"do": "drag",
-"name": "o4e-d2",
-"x1": 0.5,
-"y1": 0.75,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 1200,
-"shot": true,
-"settle": 0.9,
-"page": true
-},
-{
-"do": "drag",
-"name": "o4e-d3",
-"x1": 0.5,
-"y1": 0.75,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 1200,
-"shot": true,
-"settle": 0.9,
-"page": true
+"do": "moved",
+"name": "b4-moved",
+"page": true,
+"as": "b4",
+"settle": 0
 },
 {
 "do": "root",
@@ -2595,105 +1908,1671 @@
 },
 {
 "do": "tap",
-"name": "e",
-"label": "Experiments",
+"name": "menu",
+"label": "Menu",
 "type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2a",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2a",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "b5-es-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "b5-es",
+"hit": true,
+"shot": false
+},
+{
+"do": "reach",
+"name": "b5-r",
+"shot": false,
+"settle": 0.6,
+"has": "Draw the line where feeling ends",
+"type": "link",
+"web": true
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nn",
 "settle": 1.0,
 "shot": false
 },
 {
-"do": "tap",
-"name": "o5-first",
-"id": "experiment-where-the-light-begins",
-"wait": 5,
-"settle": 2.0,
-"shot": true
+"do": "shot",
+"name": "b5-from",
+"settle": 0.5
 },
 {
-"do": "list",
-"name": "o5-first-l",
+"do": "mark",
+"name": "mark-b5",
 "page": true,
+"as": "b5",
 "settle": 0
+},
+{
+"do": "tap",
+"name": "b5-in",
+"has": "Draw the line where feeling ends",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "dump-only",
+"name": "b5-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
 },
 {
 "do": "line",
-"name": "o5-b",
+"name": "b",
 "which": "black",
 "to": 4,
 "settle": 0,
 "after": 0.45,
-"shot": true,
 "page": true
 },
 {
 "do": "line",
-"name": "o5-r",
+"name": "r",
 "which": "red",
 "to": 7,
 "settle": 0,
 "after": 0.45,
-"shot": true,
+"page": true
+},
+{
+"do": "back",
+"name": "b5-out",
+"settle": 1.8
+},
+{
+"do": "moved",
+"name": "b5-moved",
+"page": true,
+"as": "b5",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b5-in2",
+"has": "Draw the line where feeling ends",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "line",
+"name": "b",
+"which": "black",
+"to": 4,
+"settle": 0,
+"after": 0.45,
+"page": true
+},
+{
+"do": "line",
+"name": "r",
+"which": "red",
+"to": 7,
+"settle": 0,
+"after": 0.45,
+"page": true
+},
+{
+"do": "back",
+"name": "b5-swipe",
+"settle": 1.8
+},
+{
+"do": "moved",
+"name": "b5-moved",
+"page": true,
+"as": "b5",
+"settle": 0
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2a",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2a",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "be-es-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "be-es",
+"hit": true,
+"shot": false
+},
+{
+"do": "reach",
+"name": "be-r",
+"shot": false,
+"settle": 0.6,
+"has": "Try to find the one doing",
+"type": "link",
+"web": true
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nn",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "shot",
+"name": "be-from",
+"settle": 0.5
+},
+{
+"do": "mark",
+"name": "mark-be",
+"page": true,
+"as": "be",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "be-in",
+"has": "Try to find the one doing",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "tap",
+"name": "bm-start",
+"label": "Start",
+"settle": 0.7,
+"shot": false,
+"list": false,
 "page": true
 },
 {
 "do": "tap",
-"name": "o5-mean",
-"label": "What does this mean?",
+"name": "bm-s1",
+"label": "Found it",
+"settle": 1.0,
+"shot": false,
+"list": false,
+"page": true
+},
+{
+"do": "tap",
+"name": "bm-s2",
+"label": "Can’t find it",
+"settle": 1.0,
+"shot": false,
+"list": false,
+"page": true
+},
+{
+"do": "tap",
+"name": "bm-s3",
+"label": "I’m not sure",
+"settle": 1.0,
+"shot": false,
+"list": false,
+"page": true
+},
+{
+"do": "tap",
+"name": "bm-s4",
+"label": "Behind my eyes",
+"settle": 1.0,
+"shot": false,
+"list": false,
+"page": true
+},
+{
+"do": "tap",
+"name": "bm-s5",
+"label": "Can’t find it",
+"settle": 1.0,
+"shot": false,
+"list": false,
+"page": true
+},
+{
+"do": "tap",
+"name": "bm-s6",
+"label": "A thought",
+"settle": 1.0,
+"shot": false,
+"list": false,
+"page": true
+},
+{
+"do": "tap",
+"name": "bm-keep",
+"label": "Keep it to myself",
+"settle": 1.2,
+"shot": true,
+"list": true,
+"page": true
+},
+{
+"do": "back",
+"name": "be-end-swipe",
+"settle": 1.8
+},
+{
+"do": "moved",
+"name": "be-moved",
+"page": true,
+"as": "be",
+"settle": 0
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "bt1",
+"id": "experiment-mirror-search",
+"wait": 5,
+"settle": 2.0
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0,
+"page": true
+},
+{
+"do": "tap",
+"name": "s1",
+"label": "Found it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s2",
+"label": "Can’t find it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s3",
+"label": "I’m not sure",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "back",
+"name": "bt1-out",
+"settle": 1.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "bt2",
+"id": "experiment-human-or-machine",
+"wait": 5,
+"settle": 2.0
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0,
+"page": true
+},
+{
+"do": "card",
+"name": "c",
+"want": "right",
 "settle": 1.4,
-"shot": true,
 "page": true
 },
 {
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.2,
+"page": true
+},
+{
+"do": "card",
+"name": "c",
+"want": "right",
+"settle": 1.4,
+"page": true
+},
+{
+"do": "tap",
+"name": "bt2-out",
+"label": "Close",
+"type": "button",
+"wait": 3,
+"settle": 1.6
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "bt5",
+"id": "experiment-where-the-light-begins",
+"wait": 5,
+"settle": 2.0
+},
+{
+"do": "line",
+"name": "b",
+"which": "black",
+"to": 4,
+"settle": 0,
+"after": 0.45,
+"page": true
+},
+{
+"do": "line",
+"name": "r",
+"which": "red",
+"to": 7,
+"settle": 0,
+"after": 0.45,
+"page": true
+},
+{
+"do": "tap",
+"name": "bt5-out",
+"label": "Close",
+"type": "button",
+"wait": 3,
+"settle": 1.6
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+}
+],
+"duo": [
+{
+"do": "swap",
+"to": "this",
+"fresh": true,
+"name": "swap-this",
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "launch",
+"name": "a-open",
+"args": [],
+"settle": 4
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2a",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2a",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "b1-es-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "b1-es",
+"hit": true,
+"shot": false
+},
+{
+"do": "reach",
+"name": "b1-r",
+"shot": false,
+"settle": 0.6,
+"has": "Try to find the one doing",
+"type": "link",
+"web": true
+},
+{
 "do": "drag",
-"name": "o5e-d1",
-"x1": 0.5,
-"y1": 0.75,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 1200,
-"shot": true,
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nn",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "shot",
+"name": "b1-from",
+"settle": 0.5
+},
+{
+"do": "mark",
+"name": "mark-b1",
+"page": true,
+"as": "b1",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b1-in",
+"has": "Try to find the one doing",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "dump-only",
+"name": "b1-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0,
+"page": true
+},
+{
+"do": "tap",
+"name": "s1",
+"label": "Found it",
 "settle": 0.9,
 "page": true
 },
 {
-"do": "drag",
-"name": "o5e-d2",
-"x1": 0.5,
-"y1": 0.75,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 1200,
-"shot": true,
+"do": "tap",
+"name": "s2",
+"label": "Can’t find it",
 "settle": 0.9,
 "page": true
 },
 {
-"do": "drag",
-"name": "o5e-d3",
-"x1": 0.5,
-"y1": 0.75,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 1200,
-"shot": true,
+"do": "tap",
+"name": "s3",
+"label": "I’m not sure",
 "settle": 0.9,
 "page": true
 },
 {
-"do": "drag",
-"name": "o5e-d4",
-"x1": 0.5,
-"y1": 0.75,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 1200,
-"shot": true,
+"do": "tap",
+"name": "b1-back1",
+"page": true,
+"label": "Back",
+"settle": 1.0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "b1-back2",
+"page": true,
+"label": "Back",
+"settle": 1.0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "b1-back3",
+"page": true,
+"label": "Back",
+"settle": 1.0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "b1-out",
+"label": "Close",
+"type": "button",
+"wait": 3,
+"settle": 1.6
+},
+{
+"do": "moved",
+"name": "b1-moved",
+"page": true,
+"as": "b1",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b1-in2",
+"has": "Try to find the one doing",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0,
+"page": true
+},
+{
+"do": "tap",
+"name": "s1",
+"label": "Found it",
 "settle": 0.9,
 "page": true
+},
+{
+"do": "tap",
+"name": "s2",
+"label": "Can’t find it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s3",
+"label": "I’m not sure",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "back",
+"name": "b1-swipe",
+"settle": 1.8
+},
+{
+"do": "moved",
+"name": "b1-moved",
+"page": true,
+"as": "b1",
+"settle": 0
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2a",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2a",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "b2-es-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "b2-es",
+"hit": true,
+"shot": false
+},
+{
+"do": "reach",
+"name": "b2-r",
+"shot": false,
+"settle": 0.6,
+"has": "Guess who wrote each one",
+"type": "link",
+"web": true
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nn",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "shot",
+"name": "b2-from",
+"settle": 0.5
+},
+{
+"do": "mark",
+"name": "mark-b2",
+"page": true,
+"as": "b2",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b2-in",
+"has": "Guess who wrote each one",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "dump-only",
+"name": "b2-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0,
+"page": true
+},
+{
+"do": "card",
+"name": "c",
+"want": "right",
+"settle": 1.4,
+"page": true
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.2,
+"page": true
+},
+{
+"do": "card",
+"name": "c",
+"want": "right",
+"settle": 1.4,
+"page": true
+},
+{
+"do": "tap",
+"name": "b2-back1",
+"page": true,
+"label": "Back",
+"settle": 1.0,
+"shot": true
+},
+{
+"do": "back",
+"name": "b2-out",
+"settle": 1.8
+},
+{
+"do": "moved",
+"name": "b2-moved",
+"page": true,
+"as": "b2",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b2-in2",
+"has": "Guess who wrote each one",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0,
+"page": true
+},
+{
+"do": "card",
+"name": "c",
+"want": "right",
+"settle": 1.4,
+"page": true
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.2,
+"page": true
+},
+{
+"do": "card",
+"name": "c",
+"want": "right",
+"settle": 1.4,
+"page": true
+},
+{
+"do": "back",
+"name": "b2-swipe",
+"settle": 1.8
+},
+{
+"do": "moved",
+"name": "b2-moved",
+"page": true,
+"as": "b2",
+"settle": 0
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2a",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2a",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "b3-es-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "b3-es",
+"hit": true,
+"shot": false
+},
+{
+"do": "reach",
+"name": "b3-r",
+"shot": false,
+"settle": 0.6,
+"has": "Take the word I out",
+"type": "link",
+"web": true
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nn",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "shot",
+"name": "b3-from",
+"settle": 0.5
+},
+{
+"do": "mark",
+"name": "mark-b3",
+"page": true,
+"as": "b3",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b3-in",
+"has": "Take the word I out",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "dump-only",
+"name": "b3-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "tap",
+"name": "w1",
+"label": "Lift out “It”",
+"settle": 1,
+"page": true
+},
+{
+"do": "tap",
+"name": "w2",
+"label": "Lift out “The lightning”",
+"settle": 1.2,
+"page": true
+},
+{
+"do": "key",
+"codes": [
+41
+],
+"name": "b3-out",
+"settle": 1.8,
+"ask": true
+},
+{
+"do": "moved",
+"name": "b3-moved",
+"page": true,
+"as": "b3",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b3-in2",
+"has": "Take the word I out",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "tap",
+"name": "w1",
+"label": "Lift out “It”",
+"settle": 1,
+"page": true
+},
+{
+"do": "tap",
+"name": "w2",
+"label": "Lift out “The lightning”",
+"settle": 1.2,
+"page": true
+},
+{
+"do": "back",
+"name": "b3-swipe",
+"settle": 1.8
+},
+{
+"do": "moved",
+"name": "b3-moved",
+"page": true,
+"as": "b3",
+"settle": 0
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2a",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2a",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "b4-es-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "b4-es",
+"hit": true,
+"shot": false
+},
+{
+"do": "reach",
+"name": "b4-r",
+"shot": false,
+"settle": 0.6,
+"has": "Check whether experience really",
+"type": "link",
+"web": true
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nn",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "shot",
+"name": "b4-from",
+"settle": 0.5
+},
+{
+"do": "mark",
+"name": "mark-b4",
+"page": true,
+"as": "b4",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b4-in",
+"has": "Check whether experience really",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "dump-only",
+"name": "b4-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2,
+"page": true
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Give me a hint",
+"settle": 1.2,
+"page": true
+},
+{
+"do": "tap",
+"name": "b4-back1",
+"page": true,
+"label": "Back",
+"settle": 1.0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "b4-back2",
+"page": true,
+"label": "Back",
+"settle": 1.0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "b4-out",
+"label": "Close",
+"type": "button",
+"wait": 3,
+"settle": 1.6
+},
+{
+"do": "moved",
+"name": "b4-moved",
+"page": true,
+"as": "b4",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b4-in2",
+"has": "Check whether experience really",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2,
+"page": true
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Give me a hint",
+"settle": 1.2,
+"page": true
+},
+{
+"do": "back",
+"name": "b4-swipe",
+"settle": 1.8
+},
+{
+"do": "moved",
+"name": "b4-moved",
+"page": true,
+"as": "b4",
+"settle": 0
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2a",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2a",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "b5-es-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "b5-es",
+"hit": true,
+"shot": false
+},
+{
+"do": "reach",
+"name": "b5-r",
+"shot": false,
+"settle": 0.6,
+"has": "Draw the line where feeling ends",
+"type": "link",
+"web": true
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nn",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "shot",
+"name": "b5-from",
+"settle": 0.5
+},
+{
+"do": "mark",
+"name": "mark-b5",
+"page": true,
+"as": "b5",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b5-in",
+"has": "Draw the line where feeling ends",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "dump-only",
+"name": "b5-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "line",
+"name": "b",
+"which": "black",
+"to": 4,
+"settle": 0,
+"after": 0.45,
+"page": true
+},
+{
+"do": "line",
+"name": "r",
+"which": "red",
+"to": 7,
+"settle": 0,
+"after": 0.45,
+"page": true
+},
+{
+"do": "back",
+"name": "b5-out",
+"settle": 1.8
+},
+{
+"do": "moved",
+"name": "b5-moved",
+"page": true,
+"as": "b5",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b5-in2",
+"has": "Draw the line where feeling ends",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "line",
+"name": "b",
+"which": "black",
+"to": 4,
+"settle": 0,
+"after": 0.45,
+"page": true
+},
+{
+"do": "line",
+"name": "r",
+"which": "red",
+"to": 7,
+"settle": 0,
+"after": 0.45,
+"page": true
+},
+{
+"do": "back",
+"name": "b5-swipe",
+"settle": 1.8
+},
+{
+"do": "moved",
+"name": "b5-moved",
+"page": true,
+"as": "b5",
+"settle": 0
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2a",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2a",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "be-es-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "be-es",
+"hit": true,
+"shot": false
+},
+{
+"do": "reach",
+"name": "be-r",
+"shot": false,
+"settle": 0.6,
+"has": "Try to find the one doing",
+"type": "link",
+"web": true
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nn",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "shot",
+"name": "be-from",
+"settle": 0.5
+},
+{
+"do": "mark",
+"name": "mark-be",
+"page": true,
+"as": "be",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "be-in",
+"has": "Try to find the one doing",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "tap",
+"name": "bm-start",
+"label": "Start",
+"settle": 0.7,
+"shot": false,
+"list": false,
+"page": true
+},
+{
+"do": "tap",
+"name": "bm-s1",
+"label": "Found it",
+"settle": 1.0,
+"shot": false,
+"list": false,
+"page": true
+},
+{
+"do": "tap",
+"name": "bm-s2",
+"label": "Can’t find it",
+"settle": 1.0,
+"shot": false,
+"list": false,
+"page": true
+},
+{
+"do": "tap",
+"name": "bm-s3",
+"label": "I’m not sure",
+"settle": 1.0,
+"shot": false,
+"list": false,
+"page": true
+},
+{
+"do": "tap",
+"name": "bm-s4",
+"label": "Behind my eyes",
+"settle": 1.0,
+"shot": false,
+"list": false,
+"page": true
+},
+{
+"do": "tap",
+"name": "bm-s5",
+"label": "Can’t find it",
+"settle": 1.0,
+"shot": false,
+"list": false,
+"page": true
+},
+{
+"do": "tap",
+"name": "bm-s6",
+"label": "A thought",
+"settle": 1.0,
+"shot": false,
+"list": false,
+"page": true
+},
+{
+"do": "tap",
+"name": "bm-keep",
+"label": "Keep it to myself",
+"settle": 1.2,
+"shot": true,
+"list": true,
+"page": true
+},
+{
+"do": "back",
+"name": "be-end-swipe",
+"settle": 1.8
+},
+{
+"do": "moved",
+"name": "be-moved",
+"page": true,
+"as": "be",
+"settle": 0
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "bt1",
+"id": "experiment-mirror-search",
+"wait": 5,
+"settle": 2.0
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0,
+"page": true
+},
+{
+"do": "tap",
+"name": "s1",
+"label": "Found it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s2",
+"label": "Can’t find it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s3",
+"label": "I’m not sure",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "back",
+"name": "bt1-out",
+"settle": 1.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "bt2",
+"id": "experiment-human-or-machine",
+"wait": 5,
+"settle": 2.0
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0,
+"page": true
+},
+{
+"do": "card",
+"name": "c",
+"want": "right",
+"settle": 1.4,
+"page": true
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.2,
+"page": true
+},
+{
+"do": "card",
+"name": "c",
+"want": "right",
+"settle": 1.4,
+"page": true
+},
+{
+"do": "tap",
+"name": "bt2-out",
+"label": "Close",
+"type": "button",
+"wait": 3,
+"settle": 1.6
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "bt5",
+"id": "experiment-where-the-light-begins",
+"wait": 5,
+"settle": 2.0
+},
+{
+"do": "line",
+"name": "b",
+"which": "black",
+"to": 4,
+"settle": 0,
+"after": 0.45,
+"page": true
+},
+{
+"do": "line",
+"name": "r",
+"which": "red",
+"to": 7,
+"settle": 0,
+"after": 0.45,
+"page": true
+},
+{
+"do": "tap",
+"name": "bt5-out",
+"label": "Close",
+"type": "button",
+"wait": 3,
+"settle": 1.6
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
 }
 ],
 "mini": [
@@ -2707,10 +3586,9 @@
 },
 {
 "do": "launch",
-"name": "fs-open1",
+"name": "a-open",
 "args": [],
-"settle": 4,
-"shot": false
+"settle": 4
 },
 {
 "do": "root",
@@ -2720,460 +3598,197 @@
 },
 {
 "do": "tap",
-"name": "e",
-"label": "Experiments",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "fs1",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0
-},
-{
-"do": "film",
-"name": "home-firststart1",
+"name": "menu",
+"label": "Menu",
+"type": "button",
 "shot": false,
-"settle": 0.8
+"settle": 1.0
 },
 {
-"do": "tap",
-"name": "fs1-start",
-"page": true,
-"label": "Start",
-"settle": 0.4,
-"shot": true
-},
-{
-"do": "shot",
-"name": "fs1-later",
-"settle": 0.6
-},
-{
-"do": "shot",
-"name": "fs1-later2",
-"settle": 1
-},
-{
-"do": "cut",
-"name": "cut",
+"do": "until",
+"id": "tile-2a",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2a",
 "shot": false,
 "settle": 0.3
 },
 {
-"do": "swap",
-"to": "this",
-"fresh": true,
-"name": "swap-this",
-"shot": false,
-"settle": 1.5
-},
-{
-"do": "launch",
-"name": "fs-open2",
-"args": [],
-"settle": 4,
+"do": "tap",
+"name": "b1-es-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "b1-es",
+"hit": true,
 "shot": false
 },
 {
-"do": "root",
-"name": "root",
+"do": "reach",
+"name": "b1-r",
 "shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "fs2",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0
-},
-{
-"do": "film",
-"name": "home-firststart2",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "fs2-start",
-"page": true,
-"label": "Start",
-"settle": 0.4,
-"shot": true
-},
-{
-"do": "shot",
-"name": "fs2-later",
-"settle": 0.6
-},
-{
-"do": "shot",
-"name": "fs2-later2",
-"settle": 1
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "swap",
-"to": "this",
-"fresh": true,
-"name": "swap-this",
-"shot": false,
-"settle": 1.5
-},
-{
-"do": "launch",
-"name": "fs-open3",
-"args": [],
-"settle": 4,
-"shot": false
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "fs3",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0
-},
-{
-"do": "film",
-"name": "home-firststart3",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "fs3-start",
-"page": true,
-"label": "Start",
-"settle": 0.4,
-"shot": true
-},
-{
-"do": "shot",
-"name": "fs3-later",
-"settle": 0.6
-},
-{
-"do": "shot",
-"name": "fs3-later2",
-"settle": 1
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "k1-first",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0,
-"shot": true
-},
-{
-"do": "list",
-"name": "k1-first-l",
-"page": true,
-"settle": 0
-},
-{
-"do": "tap",
-"name": "k1-start",
-"label": "Start",
-"settle": 0.7,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k1-s1",
-"label": "Found it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k1-s2",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k1-s3",
-"label": "I’m not sure",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k1-s4",
-"label": "Behind my eyes",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k1-s5",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k1-s6",
-"label": "A thought",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k1-field",
-"type": "field",
-"settle": 1.3,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "keyboard",
-"name": "k1-kb",
-"page": true
-},
-{
-"do": "type",
-"name": "k1-long",
-"text": "When I look for the one who is looking I only ever find another look, and then a small warm feeling somewhere behind my eyes that says hello.",
-"settle": 0.7,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "keyboard",
-"name": "k1-kb",
-"page": true
-},
-{
-"do": "type",
-"name": "k1-more",
-"text": " and more than the box takes",
-"settle": 0.5,
-"shot": true,
-"page": true
-},
-{
-"do": "tap",
-"name": "k1-both",
-"label": "See both lines",
-"settle": 1.4,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "drag",
-"name": "k1-end",
-"x1": 0.5,
-"y1": 0.75,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 600,
-"shot": true,
-"settle": 0.9,
-"page": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "k2-first",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0,
-"shot": true
-},
-{
-"do": "list",
-"name": "k2-first-l",
-"page": true,
-"settle": 0
-},
-{
-"do": "tap",
-"name": "k2-start",
-"label": "Start",
-"settle": 0.7,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k2-s1",
-"label": "Found it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k2-s2",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k2-s3",
-"label": "I’m not sure",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k2-s4",
-"label": "Behind my eyes",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k2-s5",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k2-s6",
-"label": "A thought",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k2-field",
-"type": "field",
-"settle": 1.3,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "keyboard",
-"name": "k2-kb",
-"page": true
-},
-{
-"do": "type",
-"name": "k2-type",
-"text": "I found 🙂 and 👩‍👩‍👧, twice 🙂🙂",
 "settle": 0.6,
-"shot": true,
-"list": true,
+"has": "Try to find the one doing",
+"type": "link",
+"web": true
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nn",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "shot",
+"name": "b1-from",
+"settle": 0.5
+},
+{
+"do": "mark",
+"name": "mark-b1",
+"page": true,
+"as": "b1",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b1-in",
+"has": "Try to find the one doing",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "dump-only",
+"name": "b1-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0,
 "page": true
 },
 {
 "do": "tap",
-"name": "k2-both",
-"label": "See both lines",
-"settle": 1.3,
-"shot": true,
-"list": true,
+"name": "s1",
+"label": "Found it",
+"settle": 0.9,
 "page": true
 },
 {
-"do": "drag",
-"name": "k2-end",
-"x1": 0.5,
-"y1": 0.75,
-"x2": 0.5,
-"y2": 0.25,
-"plain": true,
-"speed": 600,
-"shot": true,
+"do": "tap",
+"name": "s2",
+"label": "Can’t find it",
 "settle": 0.9,
 "page": true
+},
+{
+"do": "tap",
+"name": "s3",
+"label": "I’m not sure",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "b1-back1",
+"page": true,
+"label": "Back",
+"settle": 1.0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "b1-back2",
+"page": true,
+"label": "Back",
+"settle": 1.0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "b1-back3",
+"page": true,
+"label": "Back",
+"settle": 1.0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "b1-out",
+"label": "Close",
+"type": "button",
+"wait": 3,
+"settle": 1.6
+},
+{
+"do": "moved",
+"name": "b1-moved",
+"page": true,
+"as": "b1",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b1-in2",
+"has": "Try to find the one doing",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0,
+"page": true
+},
+{
+"do": "tap",
+"name": "s1",
+"label": "Found it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s2",
+"label": "Can’t find it",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "tap",
+"name": "s3",
+"label": "I’m not sure",
+"settle": 0.9,
+"page": true
+},
+{
+"do": "back",
+"name": "b1-swipe",
+"settle": 1.8
+},
+{
+"do": "moved",
+"name": "b1-moved",
+"page": true,
+"as": "b1",
+"settle": 0
 },
 {
 "do": "root",
@@ -3183,28 +3798,723 @@
 },
 {
 "do": "tap",
-"name": "e",
-"label": "Experiments",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2a",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2a",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "b2-es-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "b2-es",
+"hit": true,
+"shot": false
+},
+{
+"do": "reach",
+"name": "b2-r",
+"shot": false,
+"settle": 0.6,
+"has": "Guess who wrote each one",
+"type": "link",
+"web": true
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nn",
 "settle": 1.0,
 "shot": false
 },
 {
-"do": "tap",
-"name": "k3-first",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0,
-"shot": true
+"do": "shot",
+"name": "b2-from",
+"settle": 0.5
 },
 {
-"do": "list",
-"name": "k3-first-l",
+"do": "mark",
+"name": "mark-b2",
 "page": true,
+"as": "b2",
 "settle": 0
 },
 {
 "do": "tap",
-"name": "k3-start",
+"name": "b2-in",
+"has": "Guess who wrote each one",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "dump-only",
+"name": "b2-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0,
+"page": true
+},
+{
+"do": "card",
+"name": "c",
+"want": "right",
+"settle": 1.4,
+"page": true
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.2,
+"page": true
+},
+{
+"do": "card",
+"name": "c",
+"want": "right",
+"settle": 1.4,
+"page": true
+},
+{
+"do": "tap",
+"name": "b2-back1",
+"page": true,
+"label": "Back",
+"settle": 1.0,
+"shot": true
+},
+{
+"do": "back",
+"name": "b2-out",
+"settle": 1.8
+},
+{
+"do": "moved",
+"name": "b2-moved",
+"page": true,
+"as": "b2",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b2-in2",
+"has": "Guess who wrote each one",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 1.0,
+"page": true
+},
+{
+"do": "card",
+"name": "c",
+"want": "right",
+"settle": 1.4,
+"page": true
+},
+{
+"do": "tap",
+"name": "n",
+"label": "Next",
+"settle": 1.2,
+"page": true
+},
+{
+"do": "card",
+"name": "c",
+"want": "right",
+"settle": 1.4,
+"page": true
+},
+{
+"do": "back",
+"name": "b2-swipe",
+"settle": 1.8
+},
+{
+"do": "moved",
+"name": "b2-moved",
+"page": true,
+"as": "b2",
+"settle": 0
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2a",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2a",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "b3-es-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "b3-es",
+"hit": true,
+"shot": false
+},
+{
+"do": "reach",
+"name": "b3-r",
+"shot": false,
+"settle": 0.6,
+"has": "Take the word I out",
+"type": "link",
+"web": true
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nn",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "shot",
+"name": "b3-from",
+"settle": 0.5
+},
+{
+"do": "mark",
+"name": "mark-b3",
+"page": true,
+"as": "b3",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b3-in",
+"has": "Take the word I out",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "dump-only",
+"name": "b3-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "tap",
+"name": "w1",
+"label": "Lift out “It”",
+"settle": 1,
+"page": true
+},
+{
+"do": "tap",
+"name": "w2",
+"label": "Lift out “The lightning”",
+"settle": 1.2,
+"page": true
+},
+{
+"do": "key",
+"codes": [
+41
+],
+"name": "b3-out",
+"settle": 1.8,
+"ask": true
+},
+{
+"do": "moved",
+"name": "b3-moved",
+"page": true,
+"as": "b3",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b3-in2",
+"has": "Take the word I out",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "tap",
+"name": "w1",
+"label": "Lift out “It”",
+"settle": 1,
+"page": true
+},
+{
+"do": "tap",
+"name": "w2",
+"label": "Lift out “The lightning”",
+"settle": 1.2,
+"page": true
+},
+{
+"do": "back",
+"name": "b3-swipe",
+"settle": 1.8
+},
+{
+"do": "moved",
+"name": "b3-moved",
+"page": true,
+"as": "b3",
+"settle": 0
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2a",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2a",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "b4-es-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "b4-es",
+"hit": true,
+"shot": false
+},
+{
+"do": "reach",
+"name": "b4-r",
+"shot": false,
+"settle": 0.6,
+"has": "Check whether experience really",
+"type": "link",
+"web": true
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nn",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "shot",
+"name": "b4-from",
+"settle": 0.5
+},
+{
+"do": "mark",
+"name": "mark-b4",
+"page": true,
+"as": "b4",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b4-in",
+"has": "Check whether experience really",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "dump-only",
+"name": "b4-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2,
+"page": true
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Give me a hint",
+"settle": 1.2,
+"page": true
+},
+{
+"do": "tap",
+"name": "b4-back1",
+"page": true,
+"label": "Back",
+"settle": 1.0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "b4-back2",
+"page": true,
+"label": "Back",
+"settle": 1.0,
+"shot": true
+},
+{
+"do": "tap",
+"name": "b4-out",
+"label": "Close",
+"type": "button",
+"wait": 3,
+"settle": 1.6
+},
+{
+"do": "moved",
+"name": "b4-moved",
+"page": true,
+"as": "b4",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b4-in2",
+"has": "Check whether experience really",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Start",
+"settle": 2,
+"page": true
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Give me a hint",
+"settle": 1.2,
+"page": true
+},
+{
+"do": "back",
+"name": "b4-swipe",
+"settle": 1.8
+},
+{
+"do": "moved",
+"name": "b4-moved",
+"page": true,
+"as": "b4",
+"settle": 0
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2a",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2a",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "b5-es-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "b5-es",
+"hit": true,
+"shot": false
+},
+{
+"do": "reach",
+"name": "b5-r",
+"shot": false,
+"settle": 0.6,
+"has": "Draw the line where feeling ends",
+"type": "link",
+"web": true
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nn",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "shot",
+"name": "b5-from",
+"settle": 0.5
+},
+{
+"do": "mark",
+"name": "mark-b5",
+"page": true,
+"as": "b5",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b5-in",
+"has": "Draw the line where feeling ends",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "dump-only",
+"name": "b5-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
+},
+{
+"do": "line",
+"name": "b",
+"which": "black",
+"to": 4,
+"settle": 0,
+"after": 0.45,
+"page": true
+},
+{
+"do": "line",
+"name": "r",
+"which": "red",
+"to": 7,
+"settle": 0,
+"after": 0.45,
+"page": true
+},
+{
+"do": "back",
+"name": "b5-out",
+"settle": 1.8
+},
+{
+"do": "moved",
+"name": "b5-moved",
+"page": true,
+"as": "b5",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "b5-in2",
+"has": "Draw the line where feeling ends",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "line",
+"name": "b",
+"which": "black",
+"to": 4,
+"settle": 0,
+"after": 0.45,
+"page": true
+},
+{
+"do": "line",
+"name": "r",
+"which": "red",
+"to": 7,
+"settle": 0,
+"after": 0.45,
+"page": true
+},
+{
+"do": "back",
+"name": "b5-swipe",
+"settle": 1.8
+},
+{
+"do": "moved",
+"name": "b5-moved",
+"page": true,
+"as": "b5",
+"settle": 0
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2a",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2a",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "be-es-open",
+"id": "tile-2a",
+"settle": 2.5,
+"need": true,
+"group": "be-es",
+"hit": true,
+"shot": false
+},
+{
+"do": "reach",
+"name": "be-r",
+"shot": false,
+"settle": 0.6,
+"has": "Try to find the one doing",
+"type": "link",
+"web": true
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "nn",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "shot",
+"name": "be-from",
+"settle": 0.5
+},
+{
+"do": "mark",
+"name": "mark-be",
+"page": true,
+"as": "be",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "be-in",
+"has": "Try to find the one doing",
+"type": "link",
+"web": true,
+"wait": 3,
+"settle": 3,
+"hit": false
+},
+{
+"do": "tap",
+"name": "bm-start",
 "label": "Start",
 "settle": 0.7,
 "shot": false,
@@ -3213,7 +4523,7 @@
 },
 {
 "do": "tap",
-"name": "k3-s1",
+"name": "bm-s1",
 "label": "Found it",
 "settle": 1.0,
 "shot": false,
@@ -3222,7 +4532,7 @@
 },
 {
 "do": "tap",
-"name": "k3-s2",
+"name": "bm-s2",
 "label": "Can’t find it",
 "settle": 1.0,
 "shot": false,
@@ -3231,7 +4541,7 @@
 },
 {
 "do": "tap",
-"name": "k3-s3",
+"name": "bm-s3",
 "label": "I’m not sure",
 "settle": 1.0,
 "shot": false,
@@ -3240,7 +4550,7 @@
 },
 {
 "do": "tap",
-"name": "k3-s4",
+"name": "bm-s4",
 "label": "Behind my eyes",
 "settle": 1.0,
 "shot": false,
@@ -3249,7 +4559,7 @@
 },
 {
 "do": "tap",
-"name": "k3-s5",
+"name": "bm-s5",
 "label": "Can’t find it",
 "settle": 1.0,
 "shot": false,
@@ -3258,7 +4568,7 @@
 },
 {
 "do": "tap",
-"name": "k3-s6",
+"name": "bm-s6",
 "label": "A thought",
 "settle": 1.0,
 "shot": false,
@@ -3267,7 +4577,7 @@
 },
 {
 "do": "tap",
-"name": "k3-keep",
+"name": "bm-keep",
 "label": "Keep it to myself",
 "settle": 1.2,
 "shot": true,
@@ -3275,6 +4585,24 @@
 "page": true
 },
 {
+"do": "back",
+"name": "be-end-swipe",
+"settle": 1.8
+},
+{
+"do": "moved",
+"name": "be-moved",
+"page": true,
+"as": "be",
+"settle": 0
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
 "do": "root",
 "name": "root",
 "shot": false,
@@ -3289,97 +4617,43 @@
 },
 {
 "do": "tap",
-"name": "k4-first",
+"name": "bt1",
 "id": "experiment-mirror-search",
 "wait": 5,
-"settle": 2.0,
-"shot": true
-},
-{
-"do": "list",
-"name": "k4-first-l",
-"page": true,
-"settle": 0
+"settle": 2.0
 },
 {
 "do": "tap",
-"name": "k4-start",
+"name": "s",
 "label": "Start",
-"settle": 0.7,
-"shot": false,
-"list": false,
+"settle": 1.0,
 "page": true
 },
 {
 "do": "tap",
-"name": "k4-s1",
+"name": "s1",
 "label": "Found it",
-"settle": 1.0,
-"shot": false,
-"list": false,
+"settle": 0.9,
 "page": true
 },
 {
 "do": "tap",
-"name": "k4-s2",
+"name": "s2",
 "label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false,
+"settle": 0.9,
 "page": true
 },
 {
 "do": "tap",
-"name": "k4-s3",
+"name": "s3",
 "label": "I’m not sure",
-"settle": 1.0,
-"shot": false,
-"list": false,
+"settle": 0.9,
 "page": true
 },
 {
-"do": "tap",
-"name": "k4-s4",
-"label": "Behind my eyes",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k4-s5",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k4-s6",
-"label": "A thought",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k4-field",
-"type": "field",
-"settle": 1.3,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "type",
-"name": "k4-return",
-"text": "Return works\n",
-"settle": 1.4,
-"shot": true,
-"page": true
+"do": "back",
+"name": "bt1-out",
+"settle": 1.8
 },
 {
 "do": "root",
@@ -3396,89 +4670,46 @@
 },
 {
 "do": "tap",
-"name": "k5-first",
-"id": "experiment-mirror-search",
+"name": "bt2",
+"id": "experiment-human-or-machine",
 "wait": 5,
-"settle": 2.0,
-"shot": true
-},
-{
-"do": "list",
-"name": "k5-first-l",
-"page": true,
-"settle": 0
+"settle": 2.0
 },
 {
 "do": "tap",
-"name": "k5-start",
+"name": "s",
 "label": "Start",
-"settle": 0.7,
-"shot": false,
-"list": false,
+"settle": 1.0,
+"page": true
+},
+{
+"do": "card",
+"name": "c",
+"want": "right",
+"settle": 1.4,
 "page": true
 },
 {
 "do": "tap",
-"name": "k5-s1",
-"label": "Found it",
-"settle": 1.0,
-"shot": false,
-"list": false,
+"name": "n",
+"label": "Next",
+"settle": 1.2,
+"page": true
+},
+{
+"do": "card",
+"name": "c",
+"want": "right",
+"settle": 1.4,
 "page": true
 },
 {
 "do": "tap",
-"name": "k5-s2",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k5-s3",
-"label": "I’m not sure",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k5-s4",
-"label": "Behind my eyes",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k5-s5",
-"label": "Can’t find it",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k5-s6",
-"label": "A thought",
-"settle": 1.0,
-"shot": false,
-"list": false,
-"page": true
-},
-{
-"do": "tap",
-"name": "k5-empty",
-"label": "See both lines",
-"settle": 1.0,
-"shot": true,
-"list": true,
-"page": true
+"name": "bt2-out",
+"label": "Close",
+"type": "button",
+"wait": 3,
+"settle": 1.6
 },
 {
 "do": "root",
@@ -3495,299 +4726,42 @@
 },
 {
 "do": "tap",
-"name": "b-first",
-"id": "experiment-stitched-movie",
+"name": "bt5",
+"id": "experiment-where-the-light-begins",
 "wait": 5,
-"settle": 2.0,
-"shot": true
+"settle": 2.0
 },
 {
-"do": "list",
-"name": "b-first-l",
-"page": true,
-"settle": 0
-},
-{
-"do": "tap",
-"name": "b-start",
-"label": "Start",
-"settle": 0.1,
-"page": true
-},
-{
-"do": "film",
-"name": "film-blink",
-"settle": 9,
-"shot": false
-},
-{
-"do": "cut",
-"name": "c",
-"shot": false
-},
-{
-"do": "read",
-"name": "b-clock1",
-"texts": [
-"0:0",
-"0:1",
-"0:2"
-],
+"do": "line",
+"name": "b",
+"which": "black",
+"to": 4,
 "settle": 0,
+"after": 0.45,
 "page": true
 },
 {
-"do": "hold",
-"name": "b-hold",
-"type": "other",
-"has": "58 eggs in rows",
-"seconds": 2.5,
-"settle": 0.4,
-"shot": true,
-"page": true
-},
-{
-"do": "read",
-"name": "b-clock2",
-"texts": [
-"0:0",
-"0:1",
-"0:2"
-],
+"do": "line",
+"name": "r",
+"which": "red",
+"to": 7,
 "settle": 0,
+"after": 0.45,
 "page": true
 },
 {
 "do": "tap",
-"name": "b-pause",
-"label": "Pause the blinking",
-"settle": 0.4,
-"shot": true,
-"page": true
-},
-{
-"do": "read",
-"name": "b-clock3",
-"texts": [
-"0:0",
-"0:1",
-"0:2"
-],
-"settle": 0,
-"page": true
-},
-{
-"do": "wait",
-"name": "w",
-"seconds": 3,
-"settle": 0,
-"shot": false
-},
-{
-"do": "read",
-"name": "b-clock4",
-"texts": [
-"0:0",
-"0:1",
-"0:2"
-],
-"settle": 0,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-go",
-"label": "Go on",
-"settle": 0.5,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-hint",
-"label": "Give me a hint",
-"settle": 1.6,
-"shot": true,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-hint2",
-"label": "Another hint",
-"settle": 1.6,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "change",
-"name": "b-eggs",
-"pic": "eggs",
-"settle": 2.4,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "film",
-"name": "film-flip",
-"settle": 0.2,
-"shot": false
-},
-{
-"do": "tap",
-"name": "b-out",
-"label": "Take the blinks out",
-"settle": 3,
-"shot": true,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-in",
-"label": "Put the blinks back",
-"settle": 3,
-"page": true
-},
-{
-"do": "cut",
-"name": "c",
-"shot": false
-},
-{
-"do": "hold",
-"name": "b-hold2",
-"has": "58 eggs in rows",
-"seconds": 1.8,
-"settle": 0.5,
-"shot": true,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-n1",
-"label": "Next picture",
-"settle": 2.0,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-early",
-"label": "Next picture",
-"settle": 0.5,
-"shot": true,
-"page": true
-},
-{
-"do": "tapxy",
-"name": "b-miss",
-"x": 0.3,
-"y": 0.52,
-"settle": 0.3,
-"shot": true,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-w-hint",
-"label": "Give me a hint",
-"settle": 1.4,
-"shot": true,
-"page": true
-},
-{
-"do": "change",
-"name": "b-word",
-"pic": "word",
-"settle": 1.4,
-"shot": true,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-n2",
-"label": "Next picture",
-"settle": 2.0,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-show",
-"label": "Show me",
-"settle": 1.6,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-n3",
-"label": "Go to part 2",
-"settle": 1.0,
-"page": true
-},
-{
-"do": "hold",
-"name": "b-strip-hold",
-"has": "Ten seconds of looking",
+"name": "bt5-out",
+"label": "Close",
 "type": "button",
-"seconds": 1.6,
-"settle": 0.8,
-"shot": true,
-"page": true
+"wait": 3,
+"settle": 1.6
 },
 {
-"do": "tap",
-"name": "b-s2",
-"has": "Two days",
-"type": "button",
-"settle": 0.8,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-s3",
-"has": "Ten minutes of chat",
-"type": "button",
-"settle": 0.8,
-"shot": true,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-s1",
-"has": "Ten seconds of looking",
-"type": "button",
-"settle": 0.8,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-open",
-"label": "Open all the gaps",
-"settle": 1.0,
-"shot": true,
-"page": true
-},
-{
-"do": "tap",
-"name": "b-mean",
-"label": "What does this mean?",
-"settle": 1.0,
-"shot": true,
-"list": true,
-"page": true
-},
-{
-"do": "hold",
-"name": "b-res-hold",
-"has": "The egg",
-"seconds": 1.5,
-"oy": -60,
-"settle": 0.6,
-"shot": true,
-"page": true
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
 }
 ]
 }
