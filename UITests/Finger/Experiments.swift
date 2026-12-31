@@ -16,10 +16,9 @@ extension FingerCase {
       // The Mirror Search: the first answer to each question, in their order.
       var steps = Array.from(document.querySelectorAll('.step')).map(function (s) { return s.querySelector('[data-a]'); });
       if (steps.length) o.answers = steps.map(name);
-      // The button to take it again, which shows with the last screen, and the last button of a screen that runs.
-      var end = document.getElementById('over'), low = Array.from(document.querySelectorAll('main .ways .am-soft')).filter(function (e) { return e.checkVisibility(); }).pop();
+      // The button to take it again, which shows with the last screen.
+      var end = document.getElementById('over');
       if (end) o.again = name(end);
-      if (low) o.lowest = name(low);
       if (seen('#line')) o.box = true;
       if (seen('#after')) o.last = true;
       if (seen('#yours')) o.pair = [flat(document.getElementById('yours').textContent), flat(seen('.qbox.mind p').textContent)];
@@ -76,22 +75,32 @@ extension FingerCase {
 
     private func links(_ name: String) -> [XCUIElement] { app.webViews.links.matching(NSPredicate(format: "label CONTAINS %@", name)).allElementsBoundByIndex }
 
-    /// Presses a button of the experiment by its part: "start", "on" for the one that leads on, and so on (`experiment`).
-    func press(part: String, file: StaticString = #filePath, line: UInt = #line) {
+    /// Presses a button of the experiment by its part: "start", "on" for the one that leads on, and so on (`experiment`). `atOnce`: it has to be in
+    /// reach within 3 seconds as the page stands, with no scroll.
+    func press(part: String, atOnce: Bool = false, file: StaticString = #filePath, line: UInt = #line) {
         var name = ""
         until("the experiment has its part '\(part)'", within: 12, file: file, line: line) {
             name = pageSays(file: file, line: line)[part] as? String ?? ""
             return !name.isEmpty
+        }
+        if atOnce {
+            let b = pressable(name)
+            XCTAssertTrue(comes(within: 3) { isClear(b) }, "the experiment's part '\(part)' is in reach with no scroll: it is at \(b.frame) in \(window)", file: file, line: line)
         }
         press(named: name, "the experiment's part '\(part)'", file: file, line: line)
     }
 
     func press(named name: String, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
         let b = pressable(name)
-        // The pages fit themselves into the window, and on an iPhone SE their last row reaches into its lowest 30 points, which `bring` leaves free.
-        if !(comes(within: 3) { isInReach(b) } && window.contains(atRest(b))) { bring(b, what, file: file, line: line) }
+        if !(comes(within: 3) { isInReach(b) } && isClear(b)) { bring(b, what, file: file, line: line) }
         tap(b, what, file: file, line: line)
         usleep(1_200_000)                    // an experiment lets a second press go that comes too soon after the first
+    }
+
+    /// In reach, and clear of the home indicator. The pages fit themselves into the window, and on an iPhone SE their last row reaches into its lowest
+    /// 30 points, which `bring` leaves free. Where there is a home indicator the button has to stand clear of it, and `bring` says when it cannot.
+    private func isClear(_ b: XCUIElement) -> Bool {
+        isInReach(b) && window.divided(atDistance: window.height > 800 ? 20 : 0, from: .maxYEdge).remainder.contains(atRest(b))
     }
 
     /// The Mirror Search from its first screen to the box that takes a line. Start and the first answer to each question.

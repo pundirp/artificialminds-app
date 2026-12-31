@@ -13,7 +13,7 @@ import { heldBack, launch, open, openPart, setText, site } from './harness.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MEASURE = fs.readFileSync(path.join(HERE, 'measure.js'), 'utf8');
 // What belongs on one edge, as [what, points beside it]: an essay's ending on its last heading, the rows of its appendix on both edges of that ending, the Canon's in the middle of the page, and in
-// the experiments the link to the essay on the name, and the row of five on the buttons over it.
+// the experiments the link to the essay on the name. The row of five has its own rule.
 const EDGES = () => {
   const seen = (q) => [...document.querySelectorAll(q)].filter((e) => e.getClientRects().length), box = (q) => seen(q)[0]?.getBoundingClientRect(), out = [];
   const same = (q, on) => { const a = box(q), b = box(on); out.push([q, a && b ? Math.abs(a.left - b.left) : 99]); };
@@ -24,7 +24,11 @@ const EDGES = () => {
   const row = box('.apx2-row');
   if (row && !document.querySelector('main.frame')) out.push(['.apx2-row', end ? Math.max(Math.abs(row.left - end.left), Math.abs(row.right - end.right)) : 99]);
   if (box('.exphead') && box('.am-belongs')) same('.am-belongs', '.exphead');
-  if (document.querySelector('main.frame') && box('.five')) same('.five', '.end');      // the essay has a row of five of its own, under its Contents
+  // The row of five: on the buttons over it at the end of an experiment, and in the essay on both edges of its Contents, whose row it stands under.
+  const five = seen('.five li'), toc = !document.querySelector('main.frame') && box('nav.contents');
+  if (five.length && !toc) same('.five', '.end');
+  else if (five.length || /\/can-artificial-minds-feel\.html$/.test(location.pathname)) { const at = five.map((e) => e.getBoundingClientRect()), under = Math.min(...at.map((r) => r.top)) - toc.bottom;
+    out.push(['.five', five.length === 5 && under > 0 && under < 120 ? Math.max(Math.abs(Math.min(...at.map((r) => r.left)) - toc.left), Math.abs(Math.max(...at.map((r) => r.right)) - toc.right)) : 99]); }
   return out;
 };
 // No link of a page leaves the app with the owner's number at Amazon, and the sentence about earning by it is not there. Looked at on

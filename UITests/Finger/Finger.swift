@@ -183,6 +183,12 @@ extension FingerCase {
         at(p).press(forDuration: 0.2, thenDragTo: at(CGPoint(x: p.x + dx, y: p.y)), withVelocity: 60, thenHoldForDuration: 0.3)
     }
 
+    /// Several quick taps in the middle of a thing, in one go of the tool, so that a busy Mac cannot stretch the time between them.
+    func tapQuickly(_ e: XCUIElement, _ what: String, times: Int, file: StaticString = #filePath, line: UInt = #line) {
+        guard isThere(e, within: 10), comes(within: 3, { e.isHittable }) else { return XCTFail("\(what): it is not there to tap", file: file, line: line) }
+        e.tap(withNumberOfTaps: times, numberOfTouches: 1)
+    }
+
     /// Two quick taps in the middle of a thing.
     func tapTwice(_ e: XCUIElement, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
         guard isThere(e, within: 10) else { return XCTFail("\(what): it is not there to tap", file: file, line: line) }

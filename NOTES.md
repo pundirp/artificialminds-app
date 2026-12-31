@@ -1257,7 +1257,7 @@ Astra's button, on the website since that evening. A full refresh in the order a
 - The app's own button is `SoftPressStyle`, in the place of the black pill: Try again in three places, and Send on the message page, which is not in use. All four are the white
   one with the darker line. `SoftPress` in AMCore has every number, those of the website's `soft-press.json`. `Fixtures/soft-press.json` is a copy of that file, and
   SoftPressTests names each number that differs. The motion is held against the site's own script (`AMCore/Tests/tools/press-vectors.mjs`).
-- No place in the app asks for the black button, so there is none. If one does: under a pointer its letters gain .48 of ink in 150 ms, and nothing else changes.
+- No place in the app asks for the black button, so there is none. If one does: under a pointer and while it is pressed its face is #3a3a3a and its letters gain .7 of ink in 150 ms.
 - The button's paddings are whole points. With a part of a point the words "Try again" ended in three dots.
 - The site's script had a fault (run 52691779063): its clock ran from the tap, so on a page that stood still the press was over before the first picture of it. It is mended on the
   site since 6c1a41f, and the page check taps on a page that stands still for 0.4 seconds. The app's own button starts its clock with the first picture.
@@ -1285,6 +1285,23 @@ The same pages once more, later that day (site commit 308dd66), with one line of
 And the menu's publish of the same evening (site commit e2a408e). Every page changed in the website's own menu, which the app does not show. The essay of the experiments has
 a row of five cards under its Contents now, a `nav.five` of its own outside `data-am-toc`, so the app's Contents does not change. The row needs no style of the app's. Two tests
 took the first link to an experiment in that essay: one now takes the lowest, in the chapter, and one the card. The frame of the open Sources and a long name in Human or Machine? are mended.
+
+And the pages of 31 December (site commit 2c2e358): the five experiments, the site's button on every other page, and Still Point's own page, which the app does not show.
+- A way on that cannot be pressed yet is not there at all. The page keeps its place free, and the app's room for the home indicator stays with it.
+- A quick tap acts up to 0.15 seconds after the finger, so that the press is seen before the screen changes. The app's own button acts at once: what it does leaves it in sight.
+- The black button changed in `soft-press.json` (`black-ink`, `black-active`) and two times came, `shown` and `shown-most`. The app has no black button, so the copy alone changed.
+- With the keyboard up in The Mirror Search a turn left the field under the app's bar: WebKit moved the page once more after the last resize, 47 points on an iPhone SE.
+  `experimentType` in `SiteWebView.swift` brings the field back into sight once all is still. The page does it only now and then: it goes by `visualViewport.pageTop`, which can
+  still have an older place there (52918774493). On its side an iPhone SE has 23 points between its bar and the keyboard, so the field cannot stand there.
+
+After Load more in the Menu no card takes a finger for 0.8 seconds (`MenuCards.swift`). On an iPad the Menu grows from its middle, so one of the first cards comes under the finger.
+
+## A place that was never told, 31 December 2026
+
+A page that is busy after the reader's scroll sends its scroll event late. After 2.5 seconds `onScroll` took it for no scroll of the reader's, and if the page then stood still the app
+never heard of the place: after a quit the article came back where it was before. Three shadows on one drawing of Same Camera, New Lens keep WebKit busy for up to 1.7 seconds on a slow
+machine. The timer in `reader.js` that reads the place for a turn now tells the app too (`tellPolled`). A place that the app put there is not told, and a scroll like any other is told once.
+It tells only after a finger that moved, a wheel or a key: after a tap alone the page has moved by itself.
 
 ## The experiments as cards, 30 December 2026
 
