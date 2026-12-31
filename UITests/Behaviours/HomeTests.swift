@@ -185,6 +185,8 @@ final class HomeTests: FingerCase {
     private func aPhoneKeepsItsPlaceTurnAfterTurn() throws {
         // With a site that answers, as most readers have: the line that says there is no connection moves the cards and hid the fault.
         let first = ["-introDismissed", "NO", "-uiTestingSiteAt", try madeUpSite("AM_KEEP_PORT")]
+        // A folder of its own. In the one that the tests share, the made-up site's list stayed behind, and changed-page-keeps-place met it (52960077009).
+        let own = ["AM_SITE_TEST_ID": UUID().uuidString]
         let words = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Getting to know'")).firstMatch
         func turnThreeTimes(_ holds: (String) -> Void) {
             for n in 1...3 {
@@ -194,10 +196,10 @@ final class HomeTests: FingerCase {
                 holds("after \(n) turn\(n == 1 ? "" : "s") there and back")
             }
         }
-        launch(.keeping, first)
+        launch(.keeping, first, environment: own)
         let top = atRest(words).minY
         turnThreeTimes { XCTAssertEqual(atRest(words).minY, top, accuracy: 3, "the introduction stands at Home's top \($0), where \(topCard()) is the first card") }
-        quitAndComeBack(first)
+        quitAndComeBack(first, environment: own)
         appears(any("band-1"), "Home, at the next start", within: Self.patienceAtStart)
         settledLook(readable)
         XCTAssertEqual(atRest(words).minY, top, accuracy: 3, "and Home opens at its top at the next start, with \(topCard()) first")
@@ -207,7 +209,7 @@ final class HomeTests: FingerCase {
         let card = topCard()
         XCTAssertFalse(["band-1", "band-2", "none"].contains(card), "a finger has gone down the list, to \(card)")
         turnThreeTimes { XCTAssertEqual(topCard(), card, "the same card is the first one \($0)") }
-        quitAndComeBack(first)
+        quitAndComeBack(first, environment: own)
         appears(any("band-1"), "Home, at the next start", within: Self.patienceAtStart)
         settledLook(readable)
         XCTAssertEqual(topCard(), card, "and at the next start")
@@ -222,7 +224,7 @@ final class HomeTests: FingerCase {
         turn(.portrait)
         settledLook(readable)
         atItsTop("after the clock and a turn there and back")
-        quitAndComeBack(first)
+        quitAndComeBack(first, environment: own)
         appears(any("band-1"), "Home, at the next start", within: Self.patienceAtStart)
         settledLook(readable)
         atItsTop("after the clock and at the next start")
