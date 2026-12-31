@@ -1,27 +1,26 @@
-# Astra: you build now, Claude coordinates
+# Astra: the other work on the app and the website
 
-The owner's word, 31 December, 17:08: you have room, so you take over the building. You may change the app, test it and commit. Claude keeps four things: publishing the website, the TestFlight builds, the questions to the owner, and the order of the work. Duet tests and reports.
+You and the owner work on the opening together, and ASTRA-BRIEF-OPENING-1231.md has what "ready" means there. The logo is settled: the red television as you drew it, 6 percent larger. No other versions are wanted. This brief holds everything else you can take over. Use a second task or a second agent for it if you can, so that the opening does not wait.
 
-Read AGENTS.md, Tests/README.md and Tests/STEWARD.md first if you have not read them this week: the test system is new since 28 December. Main is 4a9df21c. It has the new icon, a mend of the logo tap, and the pins of Aldous Finch.
+Read AGENTS.md, Tests/README.md and Tests/STEWARD.md first if you have not read them this week. The test system is new since 28 December. The newest main is what counts (4a9df21c at 17:12, and it moves).
+
+## The jobs, in this order
+
+1. **Read what Claude's builder writes, as the second reader.** He brings the website's new pages (5be1b1f) into the app now, and mends two faults of Duet's WALK-20: the page that jumps after a turn in The Mirror Search on iPhone SE, and the place in an article that is lost when the app ends right after a scroll. His branch begins with fable/ and has the newest commit about "5be1b1f". When its quick check is green, read the difference to main. Does it do what it says, can it break something beside it, do the tests ask the right thing, is anything looser? Write yes or no with reasons into Coordination/astra/READ-<branch>.md on your branch astra/reports.
+2. **Mend what Duet finds.** Her reports stand on duet/reports: WALK-22.md (the logo tap, VoiceOver's frame in an appendix, the search test that lost the app, the new icon) and WALK-22-WEBSITE.md. Faults of the app: mend them. Faults of the website: hand the mend over as a folder with a patch against 5be1b1f, as you did with Finch, because pages that are not live must not stand in this public repository.
+3. **fable/tests-1231-m53** (a66adf68): five slow tests cut in two, and a picture kept at every failure. Read it, bring it up to main and put it in.
+4. **A fresh look at the live website**, 5be1b1f. 48 sentences are corrected and your faults are mended. Read the changed essays once as a first visitor would, and play your own faults again. Write down only what is wrong.
+5. **Small faults that wait**, all in the experiments: in The Mirror Search the lower edge of "See both lines" is cut on the closed Duo and lies behind the keyboard at 150 percent zoom, on its side an iPhone SE has no room for the text box over the keyboard, and in the app the black button loses its lowest 2 points after "Your line is empty". In The Grammar Trap "Takes about Two Minutes" wraps on phones. Four of these are the website's, so they go into a folder as in job 2.
+6. **The screens for the App Store**, when Claude names the final commit: plain screens from a Release build, 9:41, light, default text, iPhone 1206 x 2622 and iPad 2064 x 2752. Submission/SCREENSHOTS.md has the rules. Claude sends the list of screens then.
 
 ## How your work gets into main
 
 1. A branch of your own for each job, astra/<short name>, cut from the newest main.
 2. The quick check green, and the screen tests that touch what you changed.
-3. A second agent who did not write it reads it: a fresh one of yours, or Claude's reader if you ask. A change that a reader sees always gets one.
-4. `python3 tools/ready.py prepare <branch> --read-by "<who read it>"`, push the line it prints, wait for both checks, `python3 tools/ready.py check <branch>`, push the line it prints. Nothing goes to main in another way, and the yes of the reader has to exist before you write it down.
-5. One line for each merge in Coordination/astra/LOG.md on branch astra/reports: the commit, what a reader gets, what is open.
+3. A second agent who did not write it reads it: a fresh one of yours, or Claude's reader if you ask. The yes has to exist before you write it down.
+4. `python3 tools/ready.py prepare <branch> --read-by "<who read it>"`, push the line it prints, wait for both checks, `python3 tools/ready.py check <branch>`, push the line it prints. Nothing goes to main in another way.
+5. One line for each merge in Coordination/astra/LOG.md on astra/reports: the commit, what a reader gets, what is open.
 
-Never: a force push to main, a word in the app or on the site that the owner has not agreed to, anything to Apple, a secret or a name in a file or a log. No em-dash.
+Never: a force push, a word in the app or on the site that the owner has not agreed to, anything to Apple or to the live website, a secret or a person's name in a file or a log. No em-dash.
 
-## The jobs, in this order
-
-1. **A calmer logo.** The owner likes your television, but he worries that it looks like a video game. Artificial Minds is a literary publication, "An illustrated guide to AI". Its pages are white paper, ink drawings and one red. The high gloss, the hard highlights and the black screen say "game". Keep the creature: the television, the two eyes, the three holes. Make two quieter versions, for example one in matte red with soft light and hardly a highlight, and one as cut paper or an ink drawing, like the site's own pictures. Show them beside the glossy one at 60 points on a Home Screen, and large as on an App Store page, on one sheet. **Do this before the opening**, because the opening begins with the same television. The first group in icon.json is the front one. fable/gloss-icon-rim-1231-m59 has a small mend of the rim (6 percent larger): take it into whichever version wins.
-2. **Your opening.** ASTRA-BRIEF-OPENING-1231.md.
-3. **What Duet finds in brief 22.** Her reports stand on duet/reports. Mend what goes wrong with the logo tap, VoiceOver's frame in an appendix and the search test that lost the app.
-4. **fable/tests-1231-m53** (a66adf68): five slow tests cut in two, and a picture kept at every failure. Read it, bring it up to main, and put it in.
-5. The website's next version is live as 5be1b1f (17:59). Claude's builder brings it into the app, together with two small mends from Duet's WALK-20, so this job is off your list. **A fresh look at the live website** is yours when you have a pause: the changed essays, and your own faults played again.
-6. **The whole test on main** when 1 to 5 are in: `gh workflow run full.yml --ref main`. All results have to be there, none lost. Then tell Claude, who makes build 69.
-7. **Small faults that wait**, if there is time: "See both lines" at the lower edge on the closed Duo and at 150 percent zoom, the text box on an iPhone SE on its side, the black button that loses 2 points after "Your line is empty", all in The Mirror Search; and "Takes about Two Minutes" that wraps in The Grammar Trap.
-
-The Macs are shared with Duet: look at `gh run list` first, one job at a time, and give way to a run named Merge gate. Stop and write when a job needs the owner.
+The Macs are shared with Duet: look at `gh run list` first, one job at a time, and give way to a run named Merge gate. Claude keeps the publishing of the website, the TestFlight builds and the questions to the owner.

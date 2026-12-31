@@ -36,10 +36,6 @@ Every rule of the old opening holds: a finger, scroll, key or link ends it, Home
 
 Give your answer in Coordination/astra/OPENING-REPORT.md on your branch: what you changed, the films, and your one proposal for the white flash.
 
-## Job 2. The website's next version
-
-It comes this evening, and the owner tells you when it is live. It holds what came out of your report: 35 corrections and 13 more sentences that we found on the way, and mends of the faults you saw. Read the changed essays once as a first visitor would, and play your own faults again. Write down only what is still wrong or newly wrong.
-
 ## As always
 
 The repository is public: no name, address, place or home folder in a picture or a file. No em-dash. Nothing goes to Apple or to the live website from you. The Macs are shared, so one job at a time.
