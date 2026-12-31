@@ -13,10 +13,14 @@ const loose = (l) => sum(l.map((x) => / (set|drawing:) /.test(x) ? x.replace(/-?
 
 export class Walk {
   constructor(t) {
-    this.t = t; this.hints = hintsFor(t.page); this.acts = []; this.done = new Map(); this.paths = new Map();
+    this.t = t; this.hints = hintsFor(t.page); this.acts = []; this.done = new Map(); this.paths = new Map(); this.trails = new Map();
     this.info = new Map(); this.changed = new Map(); this.missed = new Map(); this.classes = new Map(); this.seenSigns = new Set(); this.closers = []; this.last = null; this.canvases = []; this.rules = []; this.fits = []; this.boxes = 0; this.counts = new Map(); this.began = Date.now(); this.met = new Set();
   }
   get p() { return this.t.p; }
+  // The last thing pressed, and with it every press since the page was loaded. A way on that takes several presses in any order, as the
+  // four words of The Grammar Trap, is reached by all of them alone.
+  get last() { return this.latest; }
+  set last(v) { this.latest = v; this.trail = v ? [...this.trail, v[0]] : []; }
   in(f, a) { return this.p.evaluate(f, a); }
   // What a reader has seen so far is kept over a new load of the page.
   async keep() { if (this.p && !this.p.isClosed() && this.walked) for (const x of await this.in(() => window.siteEyes ? siteEyes.met() : [])) this.met.add(x); this.walked = true; }
@@ -66,7 +70,7 @@ export class Walk {
   }
 
   // The things in sight. How each was reached is kept, so that it can be reached again.
-  async controls() { const l = await this.in(() => siteEyes.controls()); for (const c of l) { this.info.set(c.name, c); if (!this.paths.has(c.name)) this.paths.set(c.name, this.last ? [...(this.paths.get(this.last[0]) || []), ...Array(this.last[1]).fill(this.last[0])] : []); } return l; }
+  async controls() { const l = await this.in(() => siteEyes.controls()); for (const c of l) { this.info.set(c.name, c); if (!this.paths.has(c.name)) { this.paths.set(c.name, this.last ? [...(this.paths.get(this.last[0]) || []), ...Array(this.last[1]).fill(this.last[0])] : []); if (!this.trails.has(c.name)) this.trails.set(c.name, this.trail); } } return l; }
   // Left alone, with the reason. A rule with `few` takes the first ones of its kind and leaves the rest.
   skipped(name) { return this.hints.skip.find((s) => { if (s.touch && !this.t.touch || !new RegExp(s.what).test(name)) return false; if (!s.few || this.done.get(name)) return !s.few; const took = [...this.done.keys()].filter((x) => new RegExp(s.what).test(x)).length; return took >= s.few; }); }
 
@@ -132,8 +136,7 @@ async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); aw
     let r = await this.press(c.n, name, { link: kind === 'link', by: c });
     if (r.over) return this.over(c, r.over === 'it is gone' ? r.over : `${r.over} lies over it`);
     this.done.set(name, true);
-    if (kind === 'link' && !r.same) this.last = [name, 1];
-    if (kind === 'link' && (r.leaves || r.stands || r.same)) return;
+    if (kind === 'link' && (r.leaves || r.stands || r.same)) { if (!r.same) this.last = [name, 1]; return; }
     const did = r.lines.filter((l) => l !== 'nothing changes');
     if (did.length) { this.changed.set(name, new Set(did.map((l) => l.replace(/^(gone: |after [\d.]+ seconds: )/, '').split(/ (?:"|control|drawing|set|mark|picture|heard|canvas|a drawing)/)[0]).filter((x) => x.includes('#')))); }
     this.last = [name, 1];
@@ -262,17 +265,20 @@ async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); aw
       }
       if (fresh.length && stuck < 2 && (this.cleared = (this.cleared || 0) + 1) < 12) { stuck++; this.blocked = new Set(); if (await this.putAway()) stuck = 0; continue; }
       // Things that were in sight once and are not now: the way to them is walked again from the start.
-      const lost = [...this.info.keys()].find((name) => !this.done.has(name) && (replayed.get(name) || 0) < 4 && !this.skipped(name));
+      const lost = [...this.info.keys()].find((name) => !this.done.has(name) && (replayed.get(name) || 0) < (this.whole(name) ? 5 : 4) && !this.skipped(name));
       if (!lost) break;
       stuck = 0; this.blocked = new Set();
       if (await this.reopen(this.paths.get(lost), lost)) { this.wanted = lost; continue; }
       replayed.set(lost, (replayed.get(lost) || 0) + 1);
       // The bar that floats over an opened part of the appendix was perhaps first seen on another way: the part's own button knows the way.
       const twin = /^button "(Back to the essay|Close)"$/.test(lost) && [...this.paths].find(([x, p]) => /^#apx2-\w+ button "Back to the essay"$/.test(x) && p.length), path = this.paths.get(lost);
-      // Then: one step less; without waiting at each step, for what shows only until its time is over; and from the middle of the page.
-      const k = replayed.get(lost); await this.again(twin ? twin[1] : k === 2 ? path.slice(0, -1) : path, { patience: k === 3 ? 0 : 12000, down: k === 4 }); if (await this.lookFor(lost)) this.wanted = lost;
+      // Then: one step less; without waiting at each step, for what shows only until its time is over; from the middle of the page; and
+      // with every press that came before the thing was first in sight.
+      const k = replayed.get(lost); await this.again(k === 5 ? this.whole(lost) : twin ? twin[1] : k === 2 ? path.slice(0, -1) : path, { patience: k === 3 ? 0 : 12000, down: k === 4 }); if (await this.lookFor(lost)) this.wanted = lost;
     }
   }
+  // Every press since the page was loaded, where that is more than the way that was tried, and no more than sixty.
+  whole(name) { const t = this.trails.get(name) || []; return t.length && t.length <= 60 && t.join() !== (this.paths.get(name) || []).join() ? t : null; }
   // A panel that closed at the last press is opened again by the thing that opened it, once for each thing that is still in it.
   async reopen(path, lost) {
     if (!path.length || (this.tried ||= new Set()).has(lost)) return false;
