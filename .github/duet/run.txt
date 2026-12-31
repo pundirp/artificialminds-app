@@ -1,8 +1,8 @@
-Job 6: an hour without a plan, VoiceOver to the end
+The 13-inch iPad: largest text, VoiceOver, the five experiments
 app: e26bbc9c, build 66
-devices: se max mini
+devices: ipad
 commit: e26bbc9c526ebab9a28494e8f2358a5279f85706
 site: e2a408ebdadc69e6f416835865ac117331d887a3
 wait: 5
 where: mac
-try: 082428
+try: 083837
