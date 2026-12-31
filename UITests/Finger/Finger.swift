@@ -238,8 +238,12 @@ extension FingerCase {
     /// to its edge than that: where the list moves no further, a thing is in sight when all of it stands in `part`, nothing
     /// covers it and a finger can press it. Else the test fails and says which of these is not so. What lies under the
     /// keyboard or in the strip at the screen's foot is never in sight. Returns where it stands.
+    /// A thing taller than 0.8 of its room, which three moves have not brought in whole, is good enough when its middle is in the room and in a
+    /// finger's reach, though a part of it is cut off: the tool's drags glide on by more than the little way that is left to stop in (runs
+    /// 52877664318 and 52946065281). A list that moves no further is no such case: there the thing has to stand in sight whole. `whole`: it always has to,
+    /// since the caller goes on from where it stands.
     @discardableResult
-    func bring(_ e: XCUIElement, _ what: String, in part: CGRect? = nil, file: StaticString = #filePath, line: UInt = #line) -> CGRect {
+    func bring(_ e: XCUIElement, _ what: String, in part: CGRect? = nil, whole all: Bool = false, file: StaticString = #filePath, line: UInt = #line) -> CGRect {
         let whole = part ?? readable, a = room(in: whole), clear = a.insetBy(dx: 0, dy: 12)
         // The keyboard's row of suggestions stands over its keys and is no part of its frame: a finger starts above it.
         let hand = keyboardTop == nil ? a : CGRect(x: a.minX, y: a.minY, width: a.width, height: max(60, a.height - 50))
@@ -251,7 +255,14 @@ extension FingerCase {
         let column = f.isNull ? a.minX + a.width * 0.62 : min(max(f.midX, a.minX + 14), a.maxX - 14)
         // `gain`: how far the list went for each point of the last drag. On a busy machine it glides on a little.
         var gain: CGFloat = 1, before: CGFloat = 0, stuck = 0, down = true, turned = false, away = false, trail: [Int] = [], why: String?
-        while Date() < end, stuck < 4 {
+        func isGood(_ f: CGRect) -> Bool {
+            if f.minY >= clear.minY, f.maxY <= clear.maxY { return isInReach(e) }
+            guard f.height > clear.height || (!all && f.height > a.height * 0.8 && trail.count >= 3 && stuck == 0), clear.contains(CGPoint(x: clear.midX, y: f.midY)), isInReach(e) else { return false }
+            if f.height <= clear.height { say("\(what): \(Int(f.height)) points high in a room of \(Int(a.height)), its middle is in reach, \(Int(max(a.minY - f.minY, f.maxY - a.maxY, 0))) points of it are cut off") }
+            return true
+        }
+        // On a busy machine a long list and two moves took all of the 45 seconds. They end the search after five moves toward the thing.
+        while Date() < end || (!f.isNull && trail.count < 5), stuck < 4 {
             guard !f.isNull, f.height > 1 else {
                 // Not made yet: a long list makes its rows as they come near. Down to the list's end, then up once.
                 let before = look(a)
@@ -265,7 +276,7 @@ extension FingerCase {
                 continue
             }
             let inside = f.minY >= clear.minY && f.maxY <= clear.maxY
-            if inside || (f.height > clear.height && clear.contains(CGPoint(x: clear.midX, y: f.midY))), isInReach(e) { return f }
+            if isGood(f) { return f }
             trail.append(Int(f.midY))
             // Two drags toward it moved nothing, one over the thing and one in the margin: this is the list's end.
             if stuck >= 2 {
@@ -303,7 +314,7 @@ extension FingerCase {
         }
         f = e.exists ? e.frame : .null
         // The time ran out, and the last drag had brought it.
-        if !f.isNull, f.minY >= clear.minY, f.maxY <= clear.maxY, isInReach(e) { return f }
+        if !f.isNull, isGood(f) { return f }
         why = f.isNull ? "it is not in the list" : why ?? notInSight(e, f, whole) ?? "it is nearer than 12 points to the edge and the list still moves"
         let path = f.isNull ? "" : ", it stood at \(trail.suffix(8)), now \(f)"
         XCTFail("\(what): scrolling does not bring it into sight; \(why ?? "")\(path), the room is \(a)", file: file, line: line)
@@ -424,7 +435,7 @@ extension FingerCase {
     /// Brings something to the middle of the screen, or near it. Returns where it stands.
     @discardableResult
     func bringToTheMiddle(_ e: XCUIElement, _ what: String, x: CGFloat? = nil, file: StaticString = #filePath, line: UInt = #line) -> CGRect {
-        var f = bring(e, what, file: file, line: line)
+        var f = bring(e, what, whole: true, file: file, line: line)
         let end = Date().addingTimeInterval(20), room = readable
         while Date() < end, abs(f.midY - room.midY) > 60 {
             let gap = f.midY - room.midY

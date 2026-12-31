@@ -20,7 +20,7 @@ export class Reader {
     Object.assign(this, run, job); this.run = run; this.job = job;          // site, old, base, browser, engine, out, walks, report / test, page (a file name), width
     this.phone = this.width < 600;
     this.touch = this.phone && this.engine !== 'firefox';        // Playwright has no phone mode for Firefox
-    this.asked = []; this.trouble = []; this.outside = []; this.shots = 0;
+    this.count = {}; this.mine = new Map(); this.asked = []; this.trouble = []; this.outside = []; this.shots = 0;
   }
 
   // Refused messages and the like: what a test brings about on purpose is taken out of `trouble` by the words it names.
@@ -80,7 +80,7 @@ export class Reader {
     p.on('pageerror', (e) => / due to access control checks/.test(e.message) && e.message.includes(new URL(this.base).host) ? 0 : this.trouble.push(`a script on the page stopped with an error: ${String(e.message).slice(0, 160)}`));
     p.on('console', (m) => { if (m.type() === 'error' && !ours(m.location().url) && !/goatcounter|gc\.zgo\.at/.test(m.text())) this.trouble.push(`the browser reports an error: ${m.text().replaceAll(this.base, '/').slice(0, 160)}`); });
     p.on('response', (r) => { if (r.status() >= 400 && r.url().startsWith(this.base)) this.trouble.push(`a file the page asks for is not there: ${decodeURI(r.url().slice(this.base.length))}`); });
-    p.on('requestfailed', (r) => { if (r.url().startsWith(this.base) && !/abort|cancel|NS_BINDING/i.test(r.failure()?.errorText || '')) this.trouble.push(`a file did not load: ${decodeURI(r.url().slice(this.base.length))}`); });
+    p.on('requestfailed', (r) => { if (/encountered an internal error/i.test(r.failure()?.errorText || '')) this.broke = true; if (r.url().startsWith(this.base) && !/abort|cancel|NS_BINDING/i.test(r.failure()?.errorText || '')) this.trouble.push(`a file did not load: ${decodeURI(r.url().slice(this.base.length))}`); });
   }
 
   // A page that hangs may never answer its own closing: the run goes on without it.
@@ -104,7 +104,7 @@ export class Reader {
         f.shot = name;
       } catch { /* the picture is a help, the words are the report */ }
     }
-    this.report.faults.push(f);
+    this.add('faults', f);
   }
   // Something a reader expects. Given as a function it is asked again and again until it is so, because a busy machine shows
   // it late; it fails when it has not come true after a time in which any reader would have given up. `says` may be a function too:
@@ -127,11 +127,13 @@ export class Reader {
   same(a, b) { const f = (x) => String(x ?? '').normalize('NFKC').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\s\u00a0\u00ad\u200b\u2011\u2014-]+/g, '').toLowerCase(); return f(a) === f(b); }
   starts(a, b) { const f = (x) => String(x ?? '').normalize('NFKC').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\s\u00a0\u00ad\u200b\u2011\u2014-]+/g, '').toLowerCase(); return f(b).length > 0 && f(a).startsWith(f(b)); }
   // What is other for a reader than on the site as it was: news, and no fault.
-  change(says) { this.report.changes.push({ page: this.page, width: this.width, engine: this.engine, says }); }
+  change(says) { this.add('changes', { page: this.page, width: this.width, engine: this.engine, says }); }
+  // What this visit told, so that it can be taken back when the visit is made again.
+  add(list, x) { this.report[list].push(x); if (!this.mine.has(list)) this.mine.set(list, []); this.mine.get(list).push(x); }
   // The same reader at another copy of the site.
   twin(site, base) { return new Reader({ ...this.run, site, base, report: { did: {}, faults: [], notes: [], changes: [] } }, this.job); }
-  did(id = this.test.id, n = 1) { this.report.did[id] = (this.report.did[id] || 0) + n; }
-  note(says, id = this.test.id) { this.report.notes.push({ id, page: this.page, says }); }
+  did(id = this.test.id, n = 1) { this.report.did[id] = (this.report.did[id] || 0) + n; this.count[id] = (this.count[id] || 0) + n; }
+  note(says, id = this.test.id) { this.add('notes', { id, page: this.page, says }); }
 
   // Waits until something is true on the page. Returns whether it came true.
   async until(what, arg, ms = 5000) { return this.p.waitForFunction(what, arg, { timeout: ms * PATIENCE, polling: 60 }).then(() => true, () => false); }

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-09T07:34:26Z",
+ "generated": "2026-12-31T17:54:45Z",
  "site": "https://artificial-minds.org/",
  "pieces": [
   {
@@ -33,8 +33,8 @@
    "gallery": {
     "url": "https://artificial-minds.org/stillpoint/collection.html",
     "title": "The Collection",
-    "hash": "d945c8470dc955c2437db1efeb1544f0f19647216c795043fd53f530dbadf58e",
-    "bytes": 368864
+    "hash": "6317b89b755fed2765fad7801569fe4d79a1ca746d1b54a3b1e4874cca462ada",
+    "bytes": 555300
    }
   },
   {
@@ -245,7 +245,7 @@
    "title": "Artificial Minds and the Law",
    "url": "https://artificial-minds.org/artificial-minds-and-the-law/artificial-minds-and-the-law.html",
    "date": "2026-12-02",
-   "modified": "2026-12-02",
+   "modified": "2026-12-22",
    "description": "Can an AI own property, sue someone or be sued? Four US states have already passed laws saying no. Lawmakers in three more states have gone a step further and filed bills to declare by law that AI is not sentient.",
    "card": {
     "url": "https://artificial-minds.org/artificial-minds-and-the-law/ai-personhood-art/hero-cutter-white-740.webp",
@@ -709,8 +709,8 @@
    "project": "7",
    "status": "live",
    "lang": "en",
-   "hash": "d499145fd22fc865cda782fa4716fa038cc7319ec2db20b9d965ca79455b4124",
-   "bytes": 356363,
+   "hash": "e3cbb958269605ef085e93623e7befdd4f8dbd49d079c0e0b0a924628cf91718",
+   "bytes": 363272,
    "chapters": [
     {
      "num": "",

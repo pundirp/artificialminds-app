@@ -109,7 +109,9 @@ export async function cards(t, least, where, menu = false) {
   // The mouse still lies where the last press was, and a card may have come under it. It has to be down again before its place is taken.
   if (!t.touch) await t.p.mouse.move(3, await t.p.evaluate(() => innerHeight) - 3);
   await t.rest(); for (let last = '', same = 0, k = 0; same < 3 && k < 40; k++) { const now = await t.p.evaluate(() => [...document.querySelectorAll('a[href] img')].map((i) => { const a = i.closest('a'); return Math.round((i.getBoundingClientRect().top - a.getBoundingClientRect().top) * 10) + '.' + [...a.querySelectorAll('*')].filter((x) => x.getClientRects().length).length; }).join()); same = now === last ? same + 1 : 0; last = now; await t.pause(120); }
-  const found = await t.p.evaluate(FIND, menu), names = found.map((x) => x.name); t.did('site-cards', 1 + names.length);
+  const found = await t.p.evaluate(FIND, menu), names = found.map((x) => x.name); t.did('site-cards', names.length);
+  // A new essay is in no list here, and has its cards under Continue reading like the others.
+  if (!menu && !names.length && await t.p.evaluate(() => [...document.querySelectorAll('h2,h3')].some((h) => h.checkVisibility() && /^\s*continue reading\s*$/i.test(h.textContent)))) await t.fault('the page has the heading Continue reading, and no card was found there', { id: 'site-cards', key: 'CARDS never' });
   if (process.env.SITE_SHOW) console.log(`${names.length} cards ${where}: ${t.page} ${t.engine} ${t.width}`);
   await t.expect(names.length >= least, `${names.length} cards with a picture stand ${where}, and ${least} are meant`, { id: 'site-cards', key: `FEW ${where}` });
   if (t.width < 1000 || !names.length) return;
@@ -145,18 +147,18 @@ async function menuCards(t) {
 // The open menu, on every page: each word stays in its card, no card lies on another or runs out of the panel, each picture is there, and the end
 // can be reached. A line that folds, as Experiments, opens what it holds and closes it again.
 const FULL = async () => {
-  const m = document.getElementById('am-mini'), box = (e) => e.getBoundingClientRect(), name = (e) => e.textContent.replace(/\s+/g, ' ').trim().slice(0, 40), bad = new Set(), range = document.createRange(), p = box(m);
-  const items = [...m.querySelectorAll('li > *, button')].filter((e) => e.checkVisibility()), cards = items.filter((e) => e.localName !== 'button'); if (!cards.length) return ['it is empty'];
+  const m = document.getElementById('am-mini'), box = (e) => e.getBoundingClientRect(), name = (e) => e.textContent.replace(/\s+/g, ' ').trim().slice(0, 40), bad = new Set(), range = document.createRange(), p = box(m); let read = 0;
+  const items = [...m.querySelectorAll('li > *, button')].filter((e) => e.checkVisibility()), cards = items.filter((e) => e.localName !== 'button'); if (!cards.length) return { read, bad: ['it is empty'] };
   if (m.scrollWidth > m.clientWidth + 1) bad.add('it slides sideways');
   for (const e of items) {
     const r = box(e), walk = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); if (r.left < p.left - 1 || r.right > p.right + 1) bad.add(`"${name(e)}" runs out of it`);
-    for (let n; (n = walk.nextNode());) { if (!n.data.trim() || !n.parentElement.checkVisibility() || box(n.parentElement).width < 2) continue; range.selectNodeContents(n); for (const q of range.getClientRects()) if (q.width > 1 && (q.left < r.left - 1 || q.right > r.right + 1 || q.bottom > r.bottom + 4)) bad.add(`a word runs out of its card "${name(e)}"`); }
+    for (let n; (n = walk.nextNode());) { if (!n.data.trim() || !n.parentElement.checkVisibility() || box(n.parentElement).width < 2) continue; read++; range.selectNodeContents(n); for (const q of range.getClientRects()) if (q.width > 1 && (q.left < r.left - 1 || q.right > r.right + 1 || q.bottom > r.bottom + 4)) bad.add(`a word runs out of its card "${name(e)}"`); }
   }
   cards.forEach((e, i) => { const a = box(e); for (const f of cards.slice(i + 1)) { const b = box(f); if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2) bad.add(`"${name(e)}" and "${name(f)}" lie on each other`); } });
   const go = (y) => { m.scrollTo({ top: y, behavior: 'instant' }); return new Promise((f) => requestAnimationFrame(() => requestAnimationFrame(f))); }, at = m.scrollTop;
   await go(1e6); const low = items.reduce((a, b) => (box(b).bottom > box(a).bottom ? b : a)); if (box(low).bottom > Math.min(p.bottom, innerHeight) + 1) bad.add(`its end, "${name(low)}", cannot be reached`);
   for (const i of [...m.querySelectorAll('img')].filter((x) => x.checkVisibility())) { i.scrollIntoView({ block: 'nearest', behavior: 'instant' }); for (let k = 0; k < 60 && !(i.complete && i.naturalWidth); k++) await new Promise((f) => setTimeout(f, 100)); if (!i.naturalWidth) bad.add(`the picture ${(i.currentSrc || i.src).split('/').pop()} does not come`); }
-  await go(at); return [...bad];
+  await go(at); return { read, bad: [...bad] };
 };
 // The articles in the menu of a window of any width. Three stand in the row on a tablet and four on a small computer. From 1200 on nobody counts them:
 // the row holds as many as fit, and no card is wider than LARGEST, the width that it has in the menu of an article in a wide window (228.9 points, the
@@ -165,7 +167,7 @@ const FULL = async () => {
 const LARGEST = 230;
 const ROW = () => {
   const m = document.getElementById('am-mini'), box = (e) => e.getBoundingClientRect(), panel = m.querySelector('.am-mini-in'), list = m.querySelector('.amv-list'), all = [...list.children], gap = parseFloat(getComputedStyle(list).columnGap) || 0, r = all.filter((e) => e.getClientRects().length).map((e) => box(e.firstElementChild)), five = [...m.querySelectorAll('.five li > *')].filter((e) => e.checkVisibility()).map((e) => box(e).width);
-  return { all: all.length, on: r.length, rows: new Set(r.map((x) => Math.round(x.top))).size, card: Math.max(...r.map((x) => x.width)), least: Math.min(...r.map((x) => x.width)), room: box(panel).right - parseFloat(getComputedStyle(panel).paddingRight) - Math.max(...r.map((x) => x.right)) - gap, gap, more: m.querySelector('.am-more')?.checkVisibility() || false, five: Math.max(0, ...five) };
+  return { all: all.length, on: r.length, rows: new Set(r.map((x) => Math.round(x.top))).size, card: Math.max(...r.map((x) => x.width)), least: Math.min(...r.map((x) => x.width)), room: box(panel).right - parseFloat(getComputedStyle(panel).paddingRight) - Math.max(...r.map((x) => x.right)) - gap, gap, more: m.querySelector('.am-more')?.checkVisibility() || false, five: Math.max(0, ...five), folds: [...m.querySelectorAll('button[aria-expanded=false][aria-controls]')].some((e) => e.checkVisibility()) };
 };
 // The windows, and how many articles stand there where that is fixed. The widest is for the front page alone: all articles fit there.
 const WIDE = [[768, 1024, 3], [1024, 768, 4], [1512, 900], [1920, 1080], [2560, 1300]], WIDEST = [3440, 1440], ANY = [THREE[0], THREE[1], THREE[2], 'stillpoint/collection.html', 'site-map/site-map.html'];
@@ -178,18 +180,19 @@ async function wideMenu(t) {
     if (many) await tell(w.on === many, `shows ${w.on} articles in its row, and ${many} are meant`, 'many');
     await tell(w.on === w.all || w.room < w.least, `has room for one more article beside the ${w.on} that it shows`, 'room');
     await tell(w.more === w.on < w.all, w.more ? 'shows all articles, and Load more as well' : `shows ${w.on} of ${w.all} articles, and no Load more`, 'more');
+    await tell(w.five > 0 || w.folds, 'has no card of an experiment, and no line that opens them', 'no five');
     if (w.five && width > 900) await tell(w.five <= .8 * w.card, `has cards of experiments ${Math.round(w.five)} points wide beside articles of ${Math.round(w.card)}`, 'five');
     if (width >= 1200) await tell(w.card <= LARGEST, `has cards ${Math.round(w.card)} points wide, and ${LARGEST} is the largest`, 'card');
     if (width >= 1200 && w.on > 6 && w.on < w.all) await tell((w.on * w.card + w.gap) / (w.on - 1) > LARGEST - 2, `has ${w.on} cards of ${Math.round(w.card)} points, and one fewer would do`, 'small');
     if (w.more) { await t.press('#am-mini .am-more'); await t.rest(); const m = await t.p.evaluate(ROW); await tell(m.on === m.all && !m.more && Math.abs(m.card - w.card) < 1.5, `does not show all ${m.all} articles in the same size after Load more`, 'all'); }
-    for (const x of (await t.p.evaluate(FULL)).slice(0, 4)) await tell(false, `is open: ${x}`, x);
-    t.did('site-layout'); await t.key('Escape', 400);
+    const f = await t.p.evaluate(FULL); for (const x of f.bad.slice(0, 4)) await tell(false, `is open: ${x}`, x);
+    await tell(f.read > 0, 'is open, and none of its words was looked at', 'NEVER'); await t.key('Escape', 400);
     if (process.env.SITE_SHOW) console.log(`the menu of ${t.page} at ${width}: ${JSON.stringify(w)}`);
   }
   await t.p.setViewportSize(back); await t.band();
 }
 async function menu(t) {
-  const look = async (when) => { await t.rest(); const bad = await t.p.evaluate(FULL); t.did('site-layout'); for (const x of bad.slice(0, 6)) await t.fault(`the menu is open${when}: ${x}`, { id: 'site-layout', key: `MENU ${x}` }); };
+  const look = async (when) => { await t.rest(); const f = await t.p.evaluate(FULL); await t.expect(f.read > 0, `the menu is open${when}, and none of its words was looked at`, { id: 'site-layout', key: 'MENU never' }); for (const x of f.bad.slice(0, 6)) await t.fault(`the menu is open${when}: ${x}`, { id: 'site-layout', key: `MENU ${x}` }); };
   await look('');
   if (t.phone) { const w = await t.p.evaluate(ROW); await t.expect(w.on === 4 && w.rows === 2, `the menu on a phone shows ${w.on} articles in ${w.rows} rows, and two rows of two are meant`, { id: 'site-layout', key: 'PHONE rows' }); }
   // Every button but Load more is a line that folds. It says what it holds, or nobody could tell whether it does its work.
@@ -228,7 +231,10 @@ const BY_DESIGN = [['FAINT', '.hidden-line'], ['FAINT', '#fig-hidden-line > .hl-
 
 // Two engines at two widths, and Firefox once: layout is where the engines differ.
 const ALSO = ['site-layout', 'site-pictures', 'site-names', 'site-headings', 'site-contrast', 'site-way-back', 'site-hidden-text', 'site-cards'];
-test('site-loads', { pages: (s) => s.pages, on: [PHONE, 'webkit 1280', 'chromium 375', COMPUTER, 'firefox 1280'], also: ALSO }, async (t) => {
+// Where cards must stand on the page: the foot of each essay. The menu's are counted in two windows, and the experiments show theirs at the end.
+const HAVE_CARDS = ['stillpoint/collection.html', 'can-artificial-minds-feel/can-artificial-minds-feel.html', 'artificial-minds-and-the-law/artificial-minds-and-the-law.html', 'why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html', 'artificial-mind-of-your-own/a-talking-machine-of-your-own.html', 'did-ai-write-this/a-likely-story.html',
+  'A-Salon-of-Witnesses/who-killed-aldous-finch.html', 'A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html', 'feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html', 'folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html', 'AI-future-canon/ai-future-canon.html', THREE[1]];
+test('site-loads', { pages: (s) => s.pages, on: [PHONE, 'webkit 1280', 'chromium 375', COMPUTER, 'firefox 1280'], also: ALSO, must: { 'site-cards': HAVE_CARDS, 'site-pictures': ['index.html', ...HAVE_CARDS] } }, async (t) => {
   await t.open();
   const thrown = await t.readThrough(); if (thrown) await t.fault(`a reader who scrolls down is thrown back by ${thrown} points`, { key: 'THROWN' });
   // A picture that waits for the reader may have been passed too fast: go back to each and give it time.
@@ -254,8 +260,11 @@ test('site-loads', { pages: (s) => s.pages, on: [PHONE, 'webkit 1280', 'chromium
   const inkless = [];
   for (const f of seen.pale.slice(0, 12)) if (!await t.hasInk(f.box)) inkless.push(f);
   seen.pale = inkless;
-  t.did('site-pictures', seen.images + 1); t.did('site-names', seen.named); t.did('site-headings'); t.did('site-contrast', seen.texts);
+  t.did('site-pictures', seen.images); t.did('site-names', seen.named); t.did('site-headings', seen.heads); t.did('site-contrast', seen.texts);
   for (const [list, id] of [['pictures', 'site-pictures'], ['names', 'site-names'], ['headings', 'site-headings'], ['contrast', 'site-contrast'], ['odd', 'site-contrast'], ['pale', 'site-contrast'], ['type', 'site-layout']]) for (const f of seen[list]) if (!BY_DESIGN.some((x) => f.kind === x[0] && f.where.includes(x[1]))) await report(t, id, f);
+
+  if (t.page.startsWith('artificial-minds-and-the-law/')) await t.expect(seen.states === 50, `${seen.states} states of the map were asked whether a resting finger marks their letters, and 50 are meant`, { id: 'site-layout', key: 'STATES never' });
+  await t.expect(seen.asked > 0 || t.page === 'stats/stats.html', 'no button of the page was asked whether a resting finger marks its word', { id: 'site-layout', key: 'MARKS never' }); if (process.env.SITE_SHOW) console.log(`${seen.asked} buttons asked for marked words: ${t.page}`);
 
   // ---- words that stand in the page and that no reader sees
   await hiddenText(t);
@@ -265,7 +274,7 @@ test('site-loads', { pages: (s) => s.pages, on: [PHONE, 'webkit 1280', 'chromium
     seen: a.checkVisibility(), nav: !!a.closest('.am-band,#am-mini,#site-menu,#site-menu-all,nav,footer,.backlink,.backnav,.backend,.endlink,.topnav'), share: !!a.closest('#share-panel') })));
   const home = t.page.startsWith('can-artificial-minds-feel/c0') ? 'can-artificial-minds-feel/can-artificial-minds-feel.html' : 'index.html';
   const back = links.filter((l) => l.seen && inside(l.href, t.page)?.file === home);
-  t.did('site-way-back');
+  t.did('site-way-back', links.filter((l) => l.seen && !l.share).length);
   if (t.page !== 'index.html') await t.expect(back.length, `the page has no visible link back to ${home === 'index.html' ? 'the front page' : 'its essay'}`, { id: 'site-way-back' });
   for (const l of links) {
     if (l.share || !l.seen) continue;
@@ -277,7 +286,7 @@ test('site-loads', { pages: (s) => s.pages, on: [PHONE, 'webkit 1280', 'chromium
     if (l.nav && l.blank && to) t.note(`a link in a menu, a list of parts or a foot opens a new tab: "${l.words}"`, 'site-way-back');
   }
   // ---- loading. Errors, lost files and outside hosts are told after every visit, by run.mjs.
-  t.did('site-loads');
+  t.did('site-loads', await t.p.evaluate(() => document.body.innerText.trim().length));
   // How long the page could not answer while it opened. Chrome's engine alone tells.
   const stood = await t.p.evaluate(() => new Promise((f) => { let most = 0; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) most = Math.max(most, e.duration); }).observe({ type: 'longtask', buffered: true }); } catch { /* another engine */ } setTimeout(() => f(Math.round(most)), 60); }));
   if (process.env.SITE_SHOW) console.log(`stood still ${stood} ms: ${t.page} ${t.engine} ${t.width}`);

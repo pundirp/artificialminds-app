@@ -434,13 +434,13 @@ struct PictureViewer: View {
             Menu {
                 if let link = p.url {
                     // The system's share sheet, presented by UIKit from the More button (a popover there on an
-                    // iPad): the address alone is what is shared (Copy gives the link), and the header names the
-                    // picture with the artist's name as its second line, the one place besides the picture where the
-                    // owner lets that name stand (C retest R2-C-08). Not a ShareLink: inside the menu it presented
-                    // while the menu was closing, and on the iPad mini nothing came (B retest R2-B-02).
+                    // iPad): the address alone is what is shared (Copy gives the link), and the header is as for an essay:
+                    // the picture's name, and under it the site's, which the system writes by itself. The maker's name
+                    // stood in it, and a new reader does not know what "Fable 5.0 featuring Fable 5.2" is (the owner,
+                    // 31 December 2026); on the picture it stays. Not a ShareLink: inside the menu it presented while
+                    // the menu was closing, and on the iPad mini nothing came (B retest R2-B-02).
                     Button {
-                        var t = ShareTarget.make(model, url: link, title: p.title, picture: p.smallFile)
-                        t.heading = p.maker.map { "\(p.title)\n\($0)" } ?? p.title
+                        let t = ShareTarget.make(model, url: link, title: p.title, picture: p.smallFile)
                         model.trace("share asked at \(ShareAnchor.clock()) ms")
                         shareTarget = t
                     } label: { InkLabel(title: Words.share, icon: "am-share") }

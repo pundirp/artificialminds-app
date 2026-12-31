@@ -30,6 +30,10 @@
       "says": "After a quit, and after a look at another tab, each tab is where it was left, drawn at once.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ComingBackTests/testATabComesBackWhereItWasLeft", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "list-at-its-top-comes-back",
+      "says": "After a quit a list that was sent to its top comes back at its top, Home's too.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ComingBackTests/testAListSentToItsTopComesBackAtItsTop", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "open-screen-comes-back",
       "says": "After a quit a picture or About that was open comes back, and one that was closed does not.",
       "tests": [

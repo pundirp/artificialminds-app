@@ -31,7 +31,7 @@ const HINTS = {
       { name: 'a message with no telephone, and the box ticked', steps: [{ type: '#f-email', words: 'reader@example.com' }, { type: '#f-message', words: 'Hello there.\nTwo lines.' }, { press: '#f-public' }, { wait: 6000 }, '#f-send'] }] },
 };
 HINTS['AI-future-canon/ai-future-canon.html'] = { check: check.canon, skip: [{ what: '^#modal thing "modalBackdrop"|^thing "modalBackdrop"', why: 'the open book lies in a layer above it, so a press beside the book falls on that layer: the walk makes that press' }] };
-const five = (rule) => async (w, o) => [...(await rule(w, o) || []), ...await check.awake(w)];
+const five = (rule) => Object.assign(async (w, o) => [...(await rule(w, o) || []), ...await check.awake(w)], { parts: rule.parts });
 // The five experiments are played to their last screens. What shows there, and in the lists on the way, no press on the first screen brings out.
 const eight = (f) => ['#start', ...Array.from({ length: 8 }, (_, i) => [[`#pair [data-g=${f(i)}]`], '#next']).flat()], out = [1, 2, 3, 4].map((n) => [`#rows .row:nth-child(${n}) .tile`]), PART = '[id^=apx2-] [aria-expanded]';
 HINTS[FEEL + 'c01-mirror-search.html'] = { check: five(check.mirror), type: { line: ['only more looking, and then a second look that found the looking itself'] }, games: [

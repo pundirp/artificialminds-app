@@ -14,7 +14,7 @@ const loose = (l) => sum(l.map((x) => / (set|drawing:) /.test(x) ? x.replace(/-?
 export class Walk {
   constructor(t) {
     this.t = t; this.hints = hintsFor(t.page); this.acts = []; this.done = new Map(); this.paths = new Map(); this.trails = new Map(); this.away = new Set();
-    this.info = new Map(); this.changed = new Map(); this.missed = new Map(); this.classes = new Map(); this.seenSigns = new Set(); this.closers = []; this.last = null; this.canvases = []; this.rules = []; this.fits = []; this.boxes = 0; this.lays = 0; this.counts = new Map(); this.began = Date.now(); this.met = new Set();
+    this.info = new Map(); this.changed = new Map(); this.missed = new Map(); this.classes = new Map(); this.seenSigns = new Set(); this.closers = []; this.last = null; this.canvases = []; this.rules = []; this.fits = []; this.boxes = 0; this.lays = 0; this.read = 0; this.saw = new Set(); this.opened = new Set(); this.counts = new Map(); this.began = Date.now(); this.met = new Set();
   }
   get p() { return this.t.p; }
   // The last thing pressed, and with it every press since the page was loaded. A way on that takes several presses in any order, as the
@@ -97,7 +97,7 @@ export class Walk {
     return r;
   }
   // What opened over the page lies whole in the window. The same words cut in the same box are told once.
-  async whole(what) { const f = await this.in(() => siteEyes.fits()); if (!f) return; this.boxes++; for (const x of f.bad) { const says = `in ${f.box}, ${x}`; if (!this.fits.some((y) => y.says === says)) this.fits.push({ what, says }); } }
+  async whole(what) { const f = await this.in(() => siteEyes.fits()); if (!f) return; this.boxes++; this.read += f.read; if (f.read) this.opened.add(f.name); for (const x of f.bad) { const says = `in ${f.box}, ${x}`; if (!this.fits.some((y) => y.says === says)) this.fits.push({ what, says }); } }
   // The rules that need no memory: for every page that a link's place is there, and for some what crawl/checks.mjs knows of them.
   async check(what, by, r) {
     if (by?.kind === 'link' && by.href.includes('#') && r.stands && (r.stands.lost || r.stands.shut) && !/#(search|from-menu|q=|wk-)/.test(by.href)) this.rules.push({ what, says: r.stands.shut ? 'the part it names stays shut' : 'the place it names is not on the page' });
@@ -413,6 +413,6 @@ export class Walk {
   }
   async result(unmet) {
     const names = [...this.info.keys()], acted = names.filter((x) => this.done.get(x)), not = names.filter((x) => !this.done.get(x)).map((x) => { const k = this.skipped(x); return { what: x, why: k ? k.why : this.missed.get(x) || 'it went out of sight before it could be used', known: !!k }; });
-    return { seconds: Math.round((Date.now() - this.began) / 1000), acts: this.acts, found: names.length, acted: acted.length, not, notes: [...(this.notes || [])], rules: this.rules, fits: this.fits, boxes: this.boxes, lays: this.lays, unmet, canvases: this.canvases, trouble: this.t.trouble, outside: this.t.outside };
+    return { seconds: Math.round((Date.now() - this.began) / 1000), acts: this.acts, found: names.length, acted: acted.length, not, notes: [...(this.notes || [])], rules: this.rules, fits: this.fits, boxes: this.boxes, lays: this.lays, read: this.read, opened: [...this.opened], saw: [...this.saw], unmet, canvases: this.canvases, trouble: this.t.trouble, outside: this.t.outside };
   }
 }

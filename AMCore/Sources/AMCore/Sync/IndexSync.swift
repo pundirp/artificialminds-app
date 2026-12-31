@@ -42,7 +42,7 @@ public struct IndexDiff: Sendable, Equatable {
 public enum RefreshOutcome: Sendable, Equatable {
     /// Asked too recently (under 10 minutes); nothing sent.
     case skipped
-    /// 304, or the same bytes.
+    /// 304, the same bytes, or a list that is older than the one in use.
     case unchanged
     case updated(IndexDiff)
     /// The file arrived but failed its checks; the last good copy stays.
@@ -106,15 +106,35 @@ public actor IndexSync {
 
     /// Whether this list was made later than that one, by the moment that each names (`generated`), and can be read.
     static func isNewer(_ list: Data?, than kept: Data) -> Bool {
-        func made(_ d: Data) -> Date? {
+        func words(_ d: Data) -> String? {
             // Found in the bytes: this runs at each start, before the first screen, and nothing else of the second list is needed.
             guard let key = d.range(of: Data("\"generated\"".utf8)) else { return nil }
             let words = String(decoding: d[key.upperBound...].prefix(60), as: UTF8.self).split(separator: "\"", omittingEmptySubsequences: false)
             guard words.count > 2, words[0].allSatisfy({ $0 == ":" || $0.isWhitespace }) else { return nil }
-            return ISO8601DateFormatter().date(from: String(words[1]))
+            return String(words[1])
         }
-        guard let list, let new = made(list), let old = made(kept), new > old else { return false }
+        guard let list, let new = moment(words(list)), let old = moment(words(kept)), new > old else { return false }
         return (try? IndexDecoder.decode(list)) != nil
+    }
+
+    /// The moment that a list names, "2026-12-31T13:51:46Z". Any other form, a fraction of a second too, is no moment (Contract/app-json-v1.md).
+    static func moment(_ generated: String?) -> Date? { generated.flatMap { ISO8601DateFormatter().date(from: $0) } }
+
+    /// Whether the list in use was made later than the one that came. A list of more than an hour from now has a wrong clock: it keeps nothing out,
+    /// or no later list could ever take its place. `now` is the site's own (siteClock), since a phone's clock can be behind.
+    static func isOlder(_ came: ContentIndex, than used: ContentIndex?, now: Date) -> Bool {
+        guard let new = moment(came.generated), let old = moment(used?.generated) else { return false }
+        return new < old && old <= now.addingTimeInterval(3600)
+    }
+
+    /// The moment in the Date line of the site's answer, "Thu, 31 Dec 2026 18:00:00 GMT", and the seconds in its Age line, which an answer has that
+    /// was kept on the way.
+    static func siteClock(_ response: HTTPResponse) -> Date? {
+        let form = DateFormatter()
+        form.locale = Locale(identifier: "en_US_POSIX")
+        form.timeZone = TimeZone(identifier: "GMT")
+        form.dateFormat = "EEE, dd MMM yyyy HH:mm:ss 'GMT'"
+        return response.headers["date"].flatMap(form.date(from:))?.addingTimeInterval(max(0, response.headers["age"].flatMap(TimeInterval.init) ?? 0))
     }
 
     /// Asks the website for a newer index, at most every 10 minutes unless `force`.
@@ -153,6 +173,13 @@ public actor IndexSync {
         do { fresh = try IndexDecoder.decode(response.body) } catch let e as IndexError {
             return .rejected(e)
         } catch { return .rejected(.notJSON) }
+        // The website's list can be older than the one in use: the app carries a newer one, or an old file was published again. The one in use
+        // stays, with its own ETag, so the next question brings the site's list as it is then.
+        if Self.isOlder(fresh, than: current, now: Self.siteClock(response) ?? now) {
+            settled = number
+            meta.lastSuccess = now; saveMeta()
+            return .unchanged
+        }
         // A file that takes away more than half of what the app shows now is a half-built file, not an edit: refused,
         // and the last good copy stays (step "follow the site": every installed copy follows app.json at once).
         if let old = current {
