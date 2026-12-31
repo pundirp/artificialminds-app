@@ -21,6 +21,8 @@ import './visit.mjs';
 import './shared.mjs';
 import './pieces.mjs';
 
+// For a trial of the second visit: SITE_LOSE=once loses a file on the first visit of each page, SITE_LOSE=both on the second as well.
+const LOSE = process.env.SITE_LOSE;
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ENGINES = ['files', 'webkit', 'chromium', 'firefox'], AFTER = 'site-after-a-press', LIMIT = 300000, opt = {};
 function stop(why) { console.log('ERROR the website tests could not run: ' + why); process.exit(2); }
 for (let i = 2; i < process.argv.length; i += 2) {
@@ -105,23 +107,25 @@ async function run(engine) {
 async function visits(browser, engine, jobs, report, seconds) {
   for (let j; (j = jobs.shift());) {
     if (!browser.isConnected()) { report.faults.push({ id: j.test.id, page: 'the browser', width: 0, engine, says: `the browser closed itself, and ${jobs.length + 1} visits were not made`, key: 'CLOSED' }); jobs.length = 0; return; }
-    const t = new Reader({ site, old, base, browser, engine, out, walks, report }, j), then = Date.now(), had = report.faults.length; let clock;
+    const t = new Reader({ site, old, base, browser, engine, out, walks, report }, j), then = Date.now(); let clock, again = false;
     try {
       await Promise.race([j.test.run(t), new Promise((_, no) => { clock = setTimeout(() => no(Object.assign(new Error(`was not over after ${(j.test.limit || LIMIT) / 1000} seconds, waiting for: ${t.asking}`), { stuck: true })), j.test.limit || LIMIT); })]);
       // Each page answers for each test of the visit: what another page had to show is no answer for this one.
-      for (const id of j.ids) if (!t.count[id] && must(j, id) && !report.faults.slice(had).some((f) => f.id === id && f.page === j.page && f.width === j.width)) await t.fault(`${id} looked at nothing on this page${j.test.must[id] ? `. The list \`must\` of ${j.test.id} names the page (Tests/site/${j.test.id === 'site-outcomes' ? 'crawl/outcomes.mjs' : 'visit.mjs'}): take it out there if that is right now` : ''}`, { id, key: 'NOTHING', shot: false });
+      for (const id of j.ids) if (!t.count[id] && must(j, id) && !t.mine.get('faults')?.some((f) => f.id === id)) await t.fault(`${id} looked at nothing on this page${j.test.must[id] ? `. The list \`must\` of ${j.test.id} names the page (Tests/site/${j.test.id === 'site-outcomes' ? 'crawl/outcomes.mjs' : 'visit.mjs'}): take it out there if that is right now` : ''}`, { id, key: 'NOTHING', shot: false });
     } catch (e) {
       // A page that never answers is asked once more, in a new visit, and the summary says so. The second time it is a fault.
-      if (e.stuck && !j.again) { j.again = true; jobs.push(j); report.stuck.push({ page: j.page, engine, width: j.width, says: `${j.test.id} ${e.message}` }); console.log(`STUCK ${j.page}, ${engine} ${j.width}: ${j.test.id} ${e.message}`); continue; }
+      if (e.stuck && !j.second) { again = j.second = true; jobs.push(j); report.stuck.push({ page: j.page, engine, width: j.width, says: `${j.test.id} ${e.message}` }); console.log(`STUCK ${j.page}, ${engine} ${j.width}: ${j.test.id} ${e.message}`); continue; }
       const words = String(e.message).replace(/\u001b\[\d+m/g, '').split('\n').filter((x) => x.trim() && !/^Call log|^\s*- /.test(x)).slice(0, 2).join(' ').replaceAll(base, '/').slice(0, 260), line = (String(e.stack).match(/(\w[\w-]*\.mjs):(\d+)/g) || []).find((x) => !/^(reader|run)\.mjs/.test(x)) || '';
       await t.fault(`the test could not go on: ${words} (${line})`, { key: 'STUCK ' + line.split(':')[0] });
     } finally {
       clearTimeout(clock);
-      // Whatever the test did, no script may have stopped, no file may be lost and nobody outside may have been asked.
-      // A file that Safari's engine lost to an error of its own is no fault of the page: the visit is made once more, and what this one told is taken back.
-      if (t.broke && !j.again) {
-        j.again = true; jobs.push(j); for (const l of ['faults', 'changes', 'notes']) report[l] = report[l].filter((x) => t.mine.get(l)?.includes(x) !== true);
-        report.stuck.push({ page: j.page, engine, width: j.width, says: `${j.test.id} lost a file to an error inside the browser` }); console.log(`STUCK ${j.page}, ${engine} ${j.width}: ${j.test.id} lost a file to an error inside the browser`);
+      // Whatever the test did, no script may have stopped, no file may be lost and nobody outside may have been asked. A file that Safari's engine
+      // lost to an error of its own is no fault of the page: the visit is made once more, and what this one told is taken back, in sight of all.
+      if (LOSE && (LOSE === 'both' || !j.second)) { t.broke = true; t.trouble.push('a file did not load: lost on purpose by SITE_LOSE'); }
+      if (t.broke && (again || !j.second)) {
+        if (!again) { j.second = true; jobs.push(j); const says = `${j.test.id} lost a file to an error inside the browser`; report.stuck.push({ page: j.page, engine, width: j.width, says }); console.log(`STUCK ${j.page}, ${engine} ${j.width}: ${says}`); }
+        for (const f of t.mine.get('faults') || []) console.log(`TAKEN BACK ${f.page}, ${engine} ${f.width}: ${f.says} [${f.id}]`);
+        for (const l of ['faults', 'changes', 'notes']) report[l] = report[l].filter((x) => !t.mine.get(l)?.includes(x));
       } else { t.did(AFTER); for (const [says, key] of t.tell()) await t.fault(says, { id: AFTER, key, shot: false }); }
       await t.close();
     }

@@ -321,6 +321,37 @@ def _(s): s.sub('site-map/search.js',"a2.href = p.url + (l.frag ? '#' + l.frag :
 def _(s): s.sub(STORY,'rev1line','rev1words',all=True)
 @p('Stats: a year from now the numbers have five figures, and the label of the chart is cut at the left','site-stats-figures',STATS)
 def _(s): s.write(STATS,re.sub(r'l: Math\.max\(narrow \? 28 : 36, [^}]*\) \};','l: narrow ? 28 : 36 };',s.read(STATS)))
+# ---- the pins of the nine witnesses and Ellen's pencil: what a reader must never meet
+@p('Pins: a card in sight waits for ever, without its pin','site-moving-drawings',FINCH)
+def _(s): s.sub(FINCH,"  if(!c.classList.contains('waiting'))return;","  return;")
+@p('Pins: the drawn pin stays beside the one on the paper','site-moving-drawings',FINCH)
+def _(s): css(s,FINCH,'.col .placard .thread-pin{opacity:1!important;transform:translate(26px,8px)}'); s.sub(FINCH,"const gone=()=>{pin.remove();","const gone=()=>{")
+@p('Pins: the words of a card stand lower until its pin is in','site-moving-drawings',FINCH)
+def _(s): css(s,FINCH,'.col .placard.waiting{padding-top:calc(2.65rem + 5px)!important}')
+@p('Pins: the pencil never crosses out the wrong time','site-moving-drawings',FINCH)
+def _(s): css(s,FINCH,'@media screen{.pinned .struck path{stroke-dashoffset:1!important}}'); s.sub(FINCH,"{strokeDashoffset:'0'}","{strokeDashoffset:'1'}")
+@p('Pins: they move for a reader who asked for less motion','site-moving-drawings',FINCH)
+def _(s): s.sub(FINCH,"if(quiet.matches||","if("); s.sub(FINCH,'@media screen and (prefers-reduced-motion:no-preference){\n .placard.pinned','@media screen{\n .placard.pinned')
+@p('Pins: a card moves again when the reader comes back','site-moving-drawings',FINCH)
+def _(s): js(s,FINCH,'if(!matchMedia("(prefers-reduced-motion: reduce)").matches){var o=new IntersectionObserver(function(l){l.forEach(function(e){if(!e.isIntersecting)e.target.dataset.left=1;else if(e.target.dataset.left&&!e.target.matches(".waiting"))e.target.animate([{opacity:.8},{opacity:1}],300)})});document.querySelectorAll(".col .placard").forEach(function(c){o.observe(c)})}')
+@p('Pins: whoever comes by an address sees the closed pin open again','site-moving-drawings',FINCH)
+def _(s): s.sub(FINCH,"if(drawn&&inSight[i])continue;",""); s.sub(FINCH,"c.classList.add('pinned','waiting');io.observe(c);","io.observe(c);setTimeout(()=>c.classList.add('pinned','waiting'),0);"); s.sub(FINCH,"(()=>{\n const cards=","addEventListener('load',()=>setTimeout(()=>{\n const cards="); s.sub(FINCH," addEventListener('beforeprint',stop,{once:true});\n})();"," addEventListener('beforeprint',stop,{once:true});\n},300));")
+@p('Pins: on a phone on its side no card is fastened','site-moving-drawings',FINCH)
+def _(s): s.sub(FINCH,"  if(!c.classList.contains('waiting'))return;","  if(innerHeight<400||!c.classList.contains('waiting'))return;")
+@p('Pins: a card that rests at the foot of the window has no pin','site-moving-drawings',FINCH)
+def _(s): s.sub(FINCH,"else if(v.height)rest(c,place(r));","")
+@p('Pins: in a very low window no card is fastened','site-moving-drawings',FINCH)
+def _(s): s.sub(FINCH,"Math.min(r.height,innerHeight)/2","r.height*.8"); s.sub(FINCH,"else if(v.height)rest(c,place(r));","else if(v.height&&innerHeight>300)rest(c,place(r));")
+@p('Pins: the pencil starts before the pin is done','site-moving-drawings',FINCH)
+def _(s): s.sub(FINCH,"{duration:360,delay:655,","{duration:360,delay:300,")
+@p('Pins: in high contrast the cards move','site-moving-drawings',FINCH)
+def _(s): s.sub(FINCH,"matchMedia('(forced-colors: active)').matches||","")
+@p('Pins: without the script the wrong time has no line through it','site-moving-drawings',FINCH)
+def _(s): css(s,FINCH,'.placard .struck s{text-decoration:none!important}')
+@p('Pins: the blank paper lies beside the closed pin, and a waiting card shows it','site-moving-drawings',FINCH)
+def _(s): s.sub(FINCH,'<clipPath id="am-patch"><rect x="433"','<clipPath id="am-patch"><rect x="493"')
+@p('Pins: on paper the cards have no pin','site-moving-drawings',FINCH)
+def _(s): s.sub(FINCH,'@media screen and (prefers-reduced-motion:no-preference){\n .placard.pinned','@media (prefers-reduced-motion:no-preference){\n .placard.pinned'); s.sub(FINCH," addEventListener('beforeprint',stop,{once:true});\n","")
 @p('The open book cuts its story to one line','site-fits',CANON)
 def _(s): s.head(CANON,'<style>#modalSynopsis{white-space:nowrap!important;overflow:hidden!important}</style>')
 @p('Gallery address opens the picture 7 places on','site-landings',COL)
@@ -472,7 +503,7 @@ def main():
     untried = set(json.loads(subprocess.check_output([sys.executable, "-c", "import sys, json; sys.path.insert(0, sys.argv[1]); import test; print(json.dumps(list(test.tree())))", HERE]))) - {x[1] for x in P}
     print(f"{len(P)} plants" + (f"; no plant tries {', '.join(sorted(untried))}" if untried else ", one at least for each test"), flush=True)
     for k, (name, test, page, engine, other, change) in enumerate(P):
-        if k * parts // len(P) != part - 1 or f": {name} [" in had or a.words and not any(w.lower() in name.lower() for w in a.words):
+        if k % parts != part - 1 or f": {name} [" in had or a.words and not any(w.lower() in name.lower() for w in a.words):
             continue
         n, began, out, s, found = n + 1, time.time(), tempfile.mkdtemp(prefix="site-plant-out-"), None, []
         try:

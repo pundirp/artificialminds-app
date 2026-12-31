@@ -97,6 +97,8 @@ logic in Firefox alone; words that a window of 768 points alone shows wrong; the
 - A test that looked at nothing on a page is red there. For open boxes, cards and pictures only the pages in the test's `must` need them
   (`lib/tests.mjs`): a new page is no fault. A rule of `crawl/checks.mjs` names the parts it must meet (`parts`), and is red when a walk never met one:
   the page gave it another name, or has it no more, and then it goes out of `parts`.
+- `site-moving-drawings` plays the nine witness cards of Aldous Finch since 31 December 2026. That part is new and little tried: it takes pictures of a
+  movement of half a second, so look at its pictures before you trust a red.
 - `known-faults.json`: broken rules that the owner knows of, one row for one cause. They are printed and do not fail. One more of the same kind
   or a larger one is new. Never a row for what an act shows. `lib/known.mjs` explains the fields.
 - `crawl/honest.json`: links whose words and place differ for a good reason, each read by a person. `fixed.json`: what no file of the site can

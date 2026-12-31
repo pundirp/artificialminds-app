@@ -25,7 +25,7 @@
       "says": "What opens over a page lies whole in the window, with every word of it.",
       "tests": [{ "level": "site", "kind": "walk", "test": "Tests/site/crawl/outcomes.mjs#site-fits" }] },
     { "id": "web-drawings-move",
-      "says": "The drawing at the top of an essay moves, and stays still for a reader who asked for less motion.",
+      "says": "The drawing at the top of an essay moves, and stays still for a reader who asked for less motion. In the story of Aldous Finch each card of a witness is fastened once by its pin, and its words never move.",
       "tests": [{ "level": "site", "kind": "page", "test": "Tests/site/pieces.mjs#site-moving-drawings" }] },
     { "id": "web-globe",
       "says": "The globe on About turns from west to east with its dot on Brooklyn, and stays still for a reader who asked for less motion.",
