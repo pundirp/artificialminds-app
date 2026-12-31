@@ -1,4 +1,4 @@
-**Not finished yet: jobs 1 to 4 of six are nearly through. Nothing that I found so far holds build 66, but step 7 of the notes for Apple has to change (fault 1).** The first line says yes or no when all six jobs are done.
+**Not finished yet: jobs 1 to 5 of six are nearly through. Nothing that I found so far holds build 66, but step 7 of the notes for Apple has to change (fault 1).** The first line says yes or no when all six jobs are done.
 
 # WALK-18: the whole app, build 66 (`e26bbc9c`)
 
@@ -83,3 +83,33 @@ I built the app from that commit and walked it in the Simulator with iOS 27.3: i
 | High contrast and dark mode | iPhone 17 Pro Max and iPhone SE: every tab, a card, the Menu, Search, Settings, Share, an article, an experiment, a picture | Everything can be read. The app stays light in dark mode, as the notes for Apple say |
 | A hardware keyboard | iPad Pro 13-inch: space, arrows, Page Down, Return and Escape on Home, in an article, over the Menu, a picture, Search, Settings and an experiment | One Escape closes the uppermost thing alone. The arrows turn the pictures, space moves the page. Tab moves nothing in the simulator, as in walk 8, so it has to be tried on a real iPad |
 | VoiceOver | The first hundred stops of "Your Order Is on the Truck", and the Menu, on iPhone 17 Pro Max and iPhone SE | Every stop has a name, and the order is the order of the page |
+
+### Job 5: what Apple will do
+
+I followed the eleven steps of `Submission/REVIEW-NOTES.md` after a fresh install, on iPhone 17 Pro and iPad Pro 13-inch.
+
+| Step | iPhone | iPad | |
+|---|---|---|---|
+| 1. Offline | holds | holds | With no connection an article, an experiment and Search open |
+| 2. Home | holds | holds | |
+| 3. Reader | holds | holds | |
+| 4. Share | holds | holds | I pressed Copy link and More options, and none of the services |
+| 5. Menu | holds | holds | |
+| 6. Settings | holds | holds | I left "Send a message" alone |
+| 7. Search | **fails** | **fails** | Fault 1. "Nothing on Artificial Minds has this word." With "octopus" the step holds |
+| 8. Gallery | holds | holds | The question about Photos comes once, then "Saved to Photos" shows |
+| 9. Experiments | **half true** | **half true** | The red handle moves its line. There is no marker to drag any more |
+| 10. Widget | holds | holds | |
+| 11. Spotlight | holds | holds | On the iPhone the article stands below the websites, as the note says |
+
+**Sentences that are not true of this build**
+
+| Where | The sentence | What is so |
+|---|---|---|
+| Notes, step 7 | Type "thermostat" | [Search finds nothing](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-18/6-apple-steps.jpg) |
+| Notes, step 9 | "Drag the red handle on the line up or down, then drag the marker." | The page has [two lines, a black one and a red one](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-18/6-apple-steps.jpg), and no marker |
+| Notes, the list at the top | "A Today's picture widget in three sizes" | The system shows it as ["Artificial Minds: Still Point"](https://raw.githubusercontent.com/pundirp/artificialminds-app/duet/shots/walk-18/6-apple-widget.jpg). An iPad offers four sizes, an iPhone three |
+| Listing, the note on rights | "one essay shows a redrawn figure from Apple" | "A Likely Story" shows a second redrawn figure, "Redrawn from The Economist, 23 September 2026" |
+| Listing, the table of lengths | Description, 2588 characters | The description above it is 2881 long, as its own line says. This is for you and does not go to Apple |
+
+Everything else in both texts agreed with what I saw. I counted the covers in The AI-Future Canon, and there are 70. I cannot judge the sentences on how the essays are made. Nor did I look for a network connection that the app might make unseen.
