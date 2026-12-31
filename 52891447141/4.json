@@ -1,0 +1,386 @@
+{
+"duo": [
+{
+"do": "live",
+"name": "u0-feel",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#contents",
+"has": "Can artificial minds feel",
+"settle": 2,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "u0-feel-left",
+"to": "left",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "u0-feel-up-left",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "wait",
+"name": "w",
+"seconds": 3
+},
+{
+"do": "shot",
+"name": "u0-feel-later-left",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "u0-feel-right",
+"to": "right",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "u0-feel-up-right",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "wait",
+"name": "w",
+"seconds": 3
+},
+{
+"do": "shot",
+"name": "u0-feel-later-right",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "drag",
+"name": "u0-feel-then",
+"x1": 0.5,
+"y1": 0.6,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "live",
+"name": "u1-feel",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html#contents",
+"has": "Can artificial minds feel",
+"settle": 2,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "u1-feel-left",
+"to": "left",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "u1-feel-up-left",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "wait",
+"name": "w",
+"seconds": 3
+},
+{
+"do": "shot",
+"name": "u1-feel-later-left",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "u1-feel-right",
+"to": "right",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "u1-feel-up-right",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "wait",
+"name": "w",
+"seconds": 3
+},
+{
+"do": "shot",
+"name": "u1-feel-later-right",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "drag",
+"name": "u1-feel-then",
+"x1": 0.5,
+"y1": 0.6,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "live",
+"name": "u2-law",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html#contents",
+"has": "Artificial Minds, home",
+"settle": 2,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "u2-law-left",
+"to": "left",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "u2-law-up-left",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "wait",
+"name": "w",
+"seconds": 3
+},
+{
+"do": "shot",
+"name": "u2-law-later-left",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "u2-law-right",
+"to": "right",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "u2-law-up-right",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "wait",
+"name": "w",
+"seconds": 3
+},
+{
+"do": "shot",
+"name": "u2-law-later-right",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "drag",
+"name": "u2-law-then",
+"x1": 0.5,
+"y1": 0.6,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "live",
+"name": "u3-home",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 2,
+"shot": true
+},
+{
+"do": "drag",
+"name": "u3-home-d",
+"x1": 0.5,
+"y1": 0.7,
+"x2": 0.5,
+"y2": 0.3,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "rotate",
+"name": "u3-home-left",
+"to": "left",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "u3-home-up-left",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "wait",
+"name": "w",
+"seconds": 3
+},
+{
+"do": "shot",
+"name": "u3-home-later-left",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "u3-home-right",
+"to": "right",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "u3-home-up-right",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "wait",
+"name": "w",
+"seconds": 3
+},
+{
+"do": "shot",
+"name": "u3-home-later-right",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "drag",
+"name": "u3-home-then",
+"x1": 0.5,
+"y1": 0.6,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "live",
+"name": "u4-truck",
+"path": "feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html",
+"has": "Artificial Minds, home",
+"settle": 2,
+"shot": true
+},
+{
+"do": "drag",
+"name": "u4-truck-d",
+"x1": 0.5,
+"y1": 0.7,
+"x2": 0.5,
+"y2": 0.3,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+},
+{
+"do": "rotate",
+"name": "u4-truck-left",
+"to": "left",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "u4-truck-up-left",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "wait",
+"name": "w",
+"seconds": 3
+},
+{
+"do": "shot",
+"name": "u4-truck-later-left",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "u4-truck-right",
+"to": "right",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "rotate",
+"name": "u4-truck-up-right",
+"to": "portrait",
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "wait",
+"name": "w",
+"seconds": 3
+},
+{
+"do": "shot",
+"name": "u4-truck-later-right",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "drag",
+"name": "u4-truck-then",
+"x1": 0.5,
+"y1": 0.6,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.9
+}
+],
+"all": [
+{
+"do": "shot",
+"name": "rest",
+"settle": 0.3,
+"shot": true
+}
+]
+}
