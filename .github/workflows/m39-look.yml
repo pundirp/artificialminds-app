@@ -1,0 +1,84 @@
+# Scratch, never merge: the widget on a real Home Screen in simulators, on the owner's Mac. No secret.
+name: m39-look
+on:
+  push:
+    branches: ['fable/finger-1230-m39-*']
+    paths: ['.github/m39/**']
+permissions:
+  contents: read
+concurrency:
+  group: m39-${{ github.ref_name }}
+defaults:
+  run:
+    shell: bash
+jobs:
+  home:
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 29
+    steps:
+      - name: Get the commit
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          case "$RUNNER_NAME" in am-mac|am-mac-2|am-mac-3) ;; *) echo "M39 STOP: unknown runner"; exit 1;; esac
+          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} + || true
+          git init -q . > /dev/null
+          for x in "$GITHUB_SHA new"; do
+            read -r sha folder <<< "$x"
+            git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "$sha" > /dev/null || { echo "M39 cannot fetch"; exit 1; }
+            git worktree add -q --detach "$folder" FETCH_HEAD > /dev/null || exit 1
+          done
+          mkdir -p .gate m39-out; cp -R new/Tests .gate/tools; cp new/.github/m39/* .gate/; mkdir -p Tests; cp -R new/Tests/gate Tests/gate
+          echo "M39 the trees are ready"
+      - name: Simulators
+        timeout-minutes: 4
+        run: |
+          exec 2> /dev/null
+          {
+            python3 -I - $(cat .gate/sims-wanted.txt) > .gate/kinds.txt <<'PY'
+          import json, re, subprocess, sys
+          get = lambda w: json.loads(subprocess.check_output(["xcrun", "simctl", "list", "--json", w]))[w]
+          rts = sorted((r for r in get("runtimes") if r.get("isAvailable") and r["name"].startswith("iOS")), key=lambda r: [int(n) for n in re.findall(r"\d+", r["version"])], reverse=True)
+          types = get("devicetypes")
+          starts = {"se": "iPhone SE (3rd", "mini": "iPad mini", "max": "iPhone 17 Pro Max", "ipad": "iPad Pro 13-inch (", "duo": "iPhone Duo"}
+          for short in sys.argv[1:]:
+              named = [t for t in types if t["name"].startswith(starts[short])]
+              found = [(r["identifier"], t["identifier"], t["name"], r["version"]) for r in rts for t in reversed(named) if any(s.get("identifier") == t["identifier"] for s in r.get("supportedDeviceTypes", []))]
+              if found: print("|".join((short, *found[0])))
+          PY
+            while IFS="|" read -r short system type name version; do
+              id="$(xcrun simctl create "am-ci-${{ github.run_id }}-$short" "$type" "$system")" || { echo "::error::no simulator $short"; exit 1; }
+              echo "$short $id" >> .gate/sims.txt
+              xcrun simctl boot "$id" > /dev/null < /dev/null || true
+              bash Tests/gate/settle.sh "$short" "$id" < /dev/null > /dev/null &
+              echo "M39 simulator $short: $name, iOS $version"
+            done < .gate/kinds.txt
+          } | python3 -u Tests/gate/scrub.py
+      - name: Look
+        timeout-minutes: 25
+        run: |
+          exec 2> /dev/null
+          {
+            while read -r short id; do
+              for _ in $(seq 180); do [ ! -f ".gate/$short.up" ] || break; sleep 1; done
+            done < .gate/sims.txt
+            bash .gate/run.sh new
+          } | python3 -u Tests/gate/scrub.py
+      - name: Delete this job's simulators
+        if: always()
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          {
+            [ -f .gate/sims.txt ] || exit 0
+            while read -r short id; do
+              xcrun simctl shutdown "$id" > /dev/null || true
+              xcrun simctl delete "$id" > /dev/null && echo "M39 deleted the simulator $short" || echo "::error::$short not deleted"
+            done < .gate/sims.txt
+          } | python3 -u Tests/gate/scrub.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: m39
+          path: m39-out
+          if-no-files-found: warn

@@ -91,6 +91,7 @@ struct ContentsSheet: View {
                     .watchesDrags(drag)
                 }
                 .accessibilityIdentifier("contents-list")
+                .overlay(alignment: .top) { Theme.paper.frame(height: 40).allowsHitTesting(false).accessibilityHidden(true) }
                 .onScrollPhaseChange { _, phase in
                     browsing = phase != .idle
                     if phase == .interacting || phase == .decelerating { manuallyScrolled = true }
