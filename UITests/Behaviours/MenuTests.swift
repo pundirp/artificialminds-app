@@ -188,9 +188,12 @@ final class MenuTests: FingerCase {
         XCTAssertGreaterThanOrEqual(more.frame.height, 43.5, "a finger has room on Load more")
         XCTAssertEqual(more.frame.midX, list.midX, accuracy: 2, "Load more stands in the middle")
         XCTAssertGreaterThanOrEqual(more.frame.minY, (articles().last?.frame.maxY ?? .infinity) - 1, "Load more is under the cards")
+        let heading = app.staticTexts["menu-experiments"].firstMatch, first = app.buttons["tile-1"].firstMatch
+        XCTAssertEqual(heading.label, "Experiments")
+        let before = heading.frame.minY - first.frame.minY
         loadMoreArticles(in: list)
         check(Array(1...12), "after Load more")
-        let heading = app.staticTexts["menu-experiments"].firstMatch
+        XCTAssertGreaterThan(heading.frame.minY - first.frame.minY, before + 300, "Load more pushes the experiments down")
         XCTAssertGreaterThan(heading.exists ? heading.frame.minY : 0, articles().last?.frame.maxY ?? .infinity, "the experiments stand under all the articles")
         for card in articles() where list.contains(card.frame) {
             // The drawing fills the card's upper part, three to two, and the number and the title stand under it.
@@ -230,7 +233,7 @@ final class MenuTests: FingerCase {
         openMenu()
         check(Array(1...few), "over article 3, which is among the first")
         XCTAssertTrue(app.buttons["tile-" + Essay.law.id].firstMatch.isSelected, "the open article is marked")
-        experimentCards("menu-", inARow: 3, in: list, open: "where-the-light-begins")
+        experimentCards("menu-", inARow: 3, in: list, margins: list.minX...list.maxX) { _ = openMenu() }
     }
 
     /// Top of page takes a page that was read to its start and closes the Menu. Contents closes it and opens the contents,
@@ -384,15 +387,19 @@ final class MenuTests: FingerCase {
         tap(inFront(buttons("Close")), "Close in the Menu")
         goes(field, "the Menu, after Close")
 
-        // The first of the two is an experiment: over a tab Close leads back to the results, and to the tab under them.
+        // Over a tab Close in an experiment leads back to the results, and to the tab under them.
+        guard let (words, line) = try? Self.wordsOfAnExperiment() else { return XCTFail("no two words stand in one sentence of an experiment alone") }
         goTo("Latest")
-        finds(over: "Latest")
-        let row = found("search-row")
+        openMenu()
+        typeWords(words, into: field, "the Menu's search field over Latest")
+        let row = found("search-row", line)
+        appears(row, "a sentence of an experiment")
+        let few = resultCount.label
         bring(row, "a sentence of an experiment, over the keyboard", in: searchList)
         tap(row, "a sentence of an experiment, with the keyboard up")
         pageIsUp("the experiment of the sentence")
         tap(inFront(buttons("Close")), "Close in the experiment")
-        until("the results are back") { isInReach(row) && resultCount.label == count }
+        until("the results are back") { isInReach(row) && resultCount.label == few }
         XCTAssertFalse(app.keyboards.firstMatch.exists, "with no keyboard over them")
         closeSearch()
         XCTAssertTrue(tab("Latest").isSelected, "and Latest under them")

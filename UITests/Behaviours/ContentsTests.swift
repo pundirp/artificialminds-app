@@ -84,7 +84,8 @@ final class ContentsTests: FingerCase {
 
         launch(page: Essay.searchMe.path + "#ch2")
         list = openContents()
-        experimentCards("contents-", inARow: isPad ? 2 : 3, in: list.frame.intersection(window), open: "mirror-search")
+        let edges = atRest(list.buttons["contents-card"].firstMatch)
+        experimentCards("contents-", inARow: isPad ? 2 : 3, in: list.frame.intersection(window), margins: edges.minX...edges.maxX) { _ = openContents() }
     }
 
     /// A link that leads to a chapter has it marked in Contents, as a tap on its row has.

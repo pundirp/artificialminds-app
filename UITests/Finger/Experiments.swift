@@ -100,20 +100,41 @@ extension FingerCase {
         say("\(names.count - 1) questions are answered")
     }
 
+    /// Two words that stand together in one sentence of an experiment and in no other of the website's index, and that sentence. The index is asked, so that
+    /// the website may write its experiments anew.
+    static func wordsOfAnExperiment() throws -> (words: String, sentence: String) {
+        let file = try JSONSerialization.jsonObject(with: Data(contentsOf: repository.appendingPathComponent("Starter/search-index.json"))) as? [String: Any]
+        let pieces = file?["pieces"] as? [[String: Any]] ?? []
+        func lines(_ p: [String: Any]) -> [String] { ["s", "h"].flatMap { p[$0] as? [[Any]] ?? [] }.compactMap { $0.first as? String } + ["t", "b", "l"].compactMap { p[$0] as? String } }
+        let all = pieces.flatMap(lines).map { $0.lowercased() }
+        for sentence in pieces.filter({ $0["k"] as? String == "experiment" }).flatMap({ ($0["s"] as? [[Any]] ?? []).compactMap { $0.first as? String } }) {
+            // As they stand, in small letters: the finger types them so, and the page is asked for the first of them.
+            let words = sentence.split(separator: " ").map(String.init).filter { $0.count > 4 && $0.allSatisfy { ("a"..."z").contains($0) } }
+            for (i, a) in words.enumerated() {
+                for b in words[(i + 1)...] where a != b && all.filter({ $0.contains(a.prefix(5)) && $0.contains(b.prefix(5)) }).count == 1 { return (a + " " + b, sentence) }
+            }
+        }
+        throw XCTSkip("no such words")
+    }
+
     // MARK: The cards in Contents and in the Menu
 
     static let experimentIDs = ["mirror-search", "human-or-machine", "grammar-trap", "stitched-movie", "where-the-light-begins"]
 
-    /// The five cards, open, in their order and `n` in a row, each with its number, its drawing on the pale pink ground and its name. A tap on
-    /// one opens the experiment.
-    func experimentCards(_ prefix: String, inARow n: Int, in list: CGRect, open id: String, file: StaticString = #filePath, line: UInt = #line) {
+    /// The five cards, open, in their order and `n` in a row, each with its number, its drawing on the pale pink ground and its name, which
+    /// VoiceOver says. A tap on each opens its own experiment. `again` shows the cards once more after Close.
+    func experimentCards(_ prefix: String, inARow n: Int, in list: CGRect, margins: ClosedRange<CGFloat>, again: () -> Void, file: StaticString = #filePath, line: UInt = #line) {
         bring(app.buttons[prefix + (Self.experimentIDs.last ?? "")].firstMatch, "the last card of an experiment", in: list, file: file, line: line)
         let cards = Self.experimentIDs.map { app.buttons[prefix + $0].firstMatch }, places = cards.map { atRest($0) }
         say("the cards stand at \(places) in \(list)")
         XCTAssertEqual(cards.map { $0.value as? String ?? "" }, ["1", "2", "3", "4", "5"], "the numbers of the experiments", file: file, line: line)
+        let index = (try? JSONSerialization.jsonObject(with: Data(contentsOf: Self.repository.appendingPathComponent("Starter/app.json")))) as? [String: Any]
+        let pieces = index?["pieces"] as? [[String: Any]] ?? []
+        XCTAssertEqual(cards.map(\.label), Self.experimentIDs.map { id in pieces.first { $0["id"] as? String == id }?["title"] as? String ?? "?" }, "VoiceOver says the names", file: file, line: line)
+        XCTAssertEqual(places[0].minX, margins.lowerBound, accuracy: 1, "the cards start on the left margin", file: file, line: line)
+        XCTAssertEqual(places[n - 1].maxX, margins.upperBound, accuracy: 1, "and a row of them ends on the right one", file: file, line: line)
         for (k, f) in places.enumerated() {
             let name = cards[k].label, over = k >= n ? places[k - n] : f, left = k % n > 0 ? places[k - 1] : f
-            XCTAssertTrue(f.minX >= list.minX + 15 && f.maxX <= list.maxX - 15, "\(name) stands between the margins", file: file, line: line)
             XCTAssertEqual(f.minX, places[k % n].minX, accuracy: 1, "\(name): \(n) in a row", file: file, line: line)
             XCTAssertEqual(f.size.width, places[0].size.width, accuracy: 1, "\(name) is as wide as the others", file: file, line: line)
             if k >= n { XCTAssertGreaterThan(f.minY, over.maxY + 4, "\(name) stands clear of the card over it", file: file, line: line) }
@@ -129,10 +150,16 @@ extension FingerCase {
             XCTAssertGreaterThan(look(part.remainder).ink, 0.02, "\(name): its number and name", file: file, line: line)
         }
         XCTAssertTrue(places.last.map { list.contains($0) } == true, "the last card is in sight", file: file, line: line)
-        let card = app.buttons[prefix + id].firstMatch, name = card.label
-        bring(card, name, in: list, file: file, line: line)
-        tap(card, name, file: file, line: line)
-        appears(app.webViews.staticTexts[name].firstMatch, "\(name), by its card", file: file, line: line)
+        for (k, id) in Self.experimentIDs.enumerated() {
+            if k > 0 { again() }
+            let card = app.buttons[prefix + id].firstMatch, name = card.label, titles = app.webViews.staticTexts.matching(NSPredicate(format: "label == %@", name))
+            bring(card, name, in: list, file: file, line: line)
+            tap(card, name, file: file, line: line)
+            // An essay under it can have the name too, in a link. Only the page in front can be reached.
+            until("the card opens \(name)", within: Self.patience, file: file, line: line) { any("experiment-trace").exists && isInReach(inFront(titles)) }
+            tap(inFront(buttons("Close")), "Close in \(name)", file: file, line: line)
+            goes(any("experiment-trace"), "\(name), after Close", file: file, line: line)
+        }
     }
 
     // MARK: Where the Light Begins
