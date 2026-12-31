@@ -336,7 +336,7 @@ final class DeepIndexDiffTests: XCTestCase {
         smallest.report("IndexDiff")
     }
 
-    /// After an update of the app: its own list is the newer one, or the kept one is. The site's answer replaces either.
+    /// After an update of the app: its own list is the newer one, or the kept one is.
     func testTheNewerOfTheKeptAndTheCarriedListIsTaken() async throws {
         func list(_ made: String?, _ title: String) -> Data {
             Fixture.appJSON { top in
@@ -359,5 +359,45 @@ final class DeepIndexDiffTests: XCTestCase {
         XCTAssertEqual(taken, "kept", "as old as each other")
         taken = await title(kept: nil, carried: later)
         XCTAssertEqual(taken, "kept", "a list that does not say when it was made")
+    }
+
+    /// The website's list replaces the one in use, whether the app carried that one or got it from the site before, unless it was made earlier: then
+    /// nothing changes on the screen or on the device, now and after a restart.
+    func testAnOlderListOfTheSiteReplacesNothing() async throws {
+        func list(_ made: String?, _ title: String) -> Data {
+            Fixture.appJSON { top in
+                top["generated"] = made
+                Fixture.piece(&top, "2b") { $0["title"] = title }
+            }
+        }
+        let now = ISO8601DateFormatter().date(from: "2027-01-10T12:00:00Z")!
+        let day = "2026-12-31T13:51:46Z", earlier = "2026-12-31T13:51:45Z", later = "2027-01-10T11:00:00Z", farOff = "2099-01-01T00:00:00Z"
+        for (used, came, taken, why) in [(day, later, true, "a later list"), (day, earlier, false, "a list that is a second older"),
+                                         (day, day, true, "another list of the same moment"), (day, nil, true, "a list that names no moment"),
+                                         (day, "2026-12-31T13:51:45.500Z", true, "a moment in another form is none"),
+                                         (farOff, day, true, "a list in use from a wrong clock keeps nothing out")] as [(String, String?, Bool, String)] {
+            for carried in [true, false] {
+                let folder = tempDir(), net = DSSNet(), sync = IndexSync(client: net, folder: folder), mine = list(used, "in use"), its = list(came, "from the site")
+                if carried {
+                    await sync.loadStored(starter: mine)
+                } else {
+                    await net.on(IndexSync.address, dssOK(mine, etag: "\"mine\""))
+                    _ = await sync.refresh(now: now, force: true)
+                }
+                await net.on(IndexSync.address, dssOK(its, etag: "\"its\""))
+                let said = await sync.refresh(now: now, force: true), what = "\(why), \(carried ? "over the app's own" : "over the site's")"
+                if case .updated = said { XCTAssertTrue(taken, what) } else { XCTAssertFalse(taken, "\(what): \(said)") }
+                func title(_ s: IndexSync) async -> String? { await s.current?.pieces.first { $0.id == "2b" }?.title }
+                let shown = await title(sync), again = IndexSync(client: DSSNet(), folder: folder)
+                XCTAssertEqual(shown, taken ? "from the site" : "in use", what)
+                await again.loadStored(starter: carried ? mine : nil)
+                let after = await title(again)
+                if !(carried && used == farOff) { XCTAssertEqual(after, shown, "\(what), after a restart") }
+                let kept = try? Data(contentsOf: folder.appendingPathComponent("index.json"))
+                XCTAssertEqual(kept, taken ? its : carried ? nil : mine, "\(what), on the device")
+                let tag = await sync.meta.etag
+                XCTAssertEqual(tag, taken ? "\"its\"" : carried ? nil : "\"mine\"", "\(what), its ETag")
+            }
+        }
     }
 }

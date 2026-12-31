@@ -94,6 +94,9 @@ plant('a-book-pays-the-owner', 'layout-widths', "A book of the Canon opens the s
 plant('progress-runs-backwards', 'unit-logic', 'Continue reading counts what is left as what is read',
       ('AMCore/Sources/AMCore/Place/ReadingPlace.swift', 'min(1, max(0, progress))', 'min(1, max(0, 1 - progress))'),
       says='failed', needs='swift')
+plant('older-list-replaces', 'unit-logic', 'A list of the website that is older than the one in use replaces it',
+      ('AMCore/Sources/AMCore/Sync/IndexSync.swift', 'return new < old && old <= now', 'return false && new < old && old <= now'),
+      says='testAnOlderListOfTheSiteReplacesNothing', needs='swift')
 plant('search-forgets-stems', 'unit-search', 'Search finds only the exact word',
       ('AMCore/Sources/AMCore/Search/SearchEngine.swift', 'for y in stemOf[x].flatMap({ group[$0] }) ?? [] { add(y, wt) }', 'for y in [x] { add(y, wt) }'),
       says='failed', needs='swift')

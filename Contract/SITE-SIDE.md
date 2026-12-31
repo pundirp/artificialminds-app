@@ -29,7 +29,7 @@ Top level:
 | Field | Value | Where it comes from |
 |---|---|---|
 | `schema` | `"1.1"` | fixed. A version 1 app ignores `files` and reads the rest |
-| `generated` | ISO 8601 UTC time of the build, `"2026-12-18T10:00:00Z"` | the clock |
+| `generated` | UTC time of the build, exactly as `"2026-12-31T13:51:46Z"`: whole seconds, no fraction. New at each build, also when an old list is published again: the app does not take a list that is older than its own | the clock |
 | `site` | `"https://artificial-minds.org/"` | fixed |
 | `pieces` | one Piece per essay, experiment and the gallery, in the home page's order, including held and withdrawn ones | the home page's list and each page |
 | `moved` | `{old, new}` for each page that moved | the four redirect pages (`did-ai-write-this.html`, `feeding-an-ai-agent-the-facts.html`, `an-artificial-mind-of-your-own.html`, `why-so-much-data.html`) and any later one |

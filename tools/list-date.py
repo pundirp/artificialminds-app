@@ -29,6 +29,10 @@ def main(argv):
     if moment < index["generated"]:
         print(f"STOPPED: the list is of {index['generated']}, and this commit is older: {moment}. An app would take it for an older list")
         return 1
+    ahead = [f"{p['id']}: {p[k]}" for p in index["pieces"] for k in ("date", "modified") if (p.get(k) or "") > moment[:10]]
+    if ahead:
+        print(f"STOPPED: a page names a later day than the site's commit has, {moment[:10]}: " + ", ".join(ahead))
+        return 1
     index["generated"] = moment
     rest = {k: v for k, v in index.items() if k != "generated"}
     with open(INDEX, "w", encoding="utf-8") as f:
