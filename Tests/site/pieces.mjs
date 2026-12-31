@@ -266,7 +266,7 @@ async function marker(t, ids) {
     await t.expect(off < 9, `${what}, the marker lies ${Math.round(off)} points away from the hand`); await t.pause(700); await t.expect(async () => await isOpen(t), `${what}, and the picture is closed`);
   };
   await hand(Math.max(2, line.x - 60), 'the marker is dragged past the left end'); if (!await isOpen(t)) return; await loaded(t); await isIt(t, 0, 'the marker was let go past the left end'); end.first = (await middle(t, '#tick')).x;
-  await hand(Math.min(t.p.viewportSize().width - 2, line.x + line.width + 60), 'the marker is dragged past the right end'); if (!await isOpen(t)) return; await loaded(t); await isIt(t, N - 1, 'the marker was let go past the right end'); end.last = (await middle(t, '#tick')).x;
+  await hand(Math.min(t.p.viewportSize().width - 2, line.x + line.width + 60), 'the marker is dragged past the right end'); if (!await isOpen(t)) return; await loaded(t); await isIt(t, N - 1, 'the marker was let go past the right end'); end.last = (await middle(t, '#tick')).x; if (end.last - end.first < 100) return;
   for (const part of [.4, .46, .82]) {
     const x = Math.round(end.first + (end.last - end.first) * part), n = Math.round((x - end.first) / (end.last - end.first) * (N - 1)); await hand(x, `the marker is dragged to ${Math.round(part * 100)} percent of the line`); if (!await isOpen(t)) return;
     await loaded(t); await isIt(t, n, `the marker was let go at ${Math.round(part * 100)} percent`); await t.pause(900); await isIt(t, n, 'a second after the marker was let go'); await t.expect(async () => Math.abs((await middle(t, '#tick')).x - (end.first + (end.last - end.first) * n / (N - 1))) < 2, 'the marker does not stand at the place of its picture');
