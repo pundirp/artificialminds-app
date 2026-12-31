@@ -28,6 +28,19 @@
 "hold": 0.2
 },
 {
+"do": "drag",
+"name": "home-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
 "do": "shot",
 "name": "mark-home",
 "settle": 0.3,
@@ -229,6 +242,19 @@
 "speed": 500,
 "shot": false,
 "settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "drag",
+"name": "law-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
 "hold": 0.2
 },
 {
@@ -490,6 +516,19 @@
 "hold": 0.2
 },
 {
+"do": "drag",
+"name": "feel-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
 "do": "shot",
 "name": "mark-feel",
 "settle": 0.3,
@@ -694,6 +733,19 @@
 "hold": 0.2
 },
 {
+"do": "drag",
+"name": "c1-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
 "do": "shot",
 "name": "mark-c1",
 "settle": 0.3,
@@ -895,6 +947,19 @@
 "speed": 500,
 "shot": false,
 "settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "drag",
+"name": "truck-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
 "hold": 0.2
 },
 {

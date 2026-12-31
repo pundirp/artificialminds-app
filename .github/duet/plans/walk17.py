@@ -15,9 +15,10 @@ UPS=lambda n,k=1,**o: [DOWN(n+"-u%d"%i,**dict(dict(shot=i==k-1,settle=.7,x1=.5,x
 DNS=lambda n,k=1,**o: [DOWN(n+"-d%d"%i,**dict(dict(shot=False,settle=.7,y1=.25,y2=.55),**o)) for i in range(k)]
 MARK=lambda k: S("mark-"+k)     # the page before the menu, and after it: the two pictures are laid over each other here
 MOVED=lambda k,n: S(n,settle=.6)
+PULL=lambda k: DOWN(k+"-pull",y1=.35,y2=.5,speed=400,hold=.2,settle=.9,shot=False)     # the band goes away on the way down; a short pull brings it back
 def look(k,first=False):
     first=False   # one page: open, to the foot, the line, Load more, the last card, close with the X
-    a=[GO(k),DOWN(k+"-scroll",y1=.7,y2=.3,speed=500,hold=.2,settle=1.2,shot=False),MARK(k),MENU(k+"-open",list=first),M(k+"-m0")]+UPS(k+"-foot",2)+[M(k+"-m1")]
+    a=[GO(k),DOWN(k+"-scroll",y1=.7,y2=.3,speed=500,hold=.2,settle=1.2,shot=False),PULL(k),MARK(k),MENU(k+"-open",list=first),M(k+"-m0")]+UPS(k+"-foot",2)+[M(k+"-m1")]
     if k in ("law","truck","about"): a+=[EXPL(k+"-line"),M(k+"-m2")]+UPS(k+"-foot2",1)+[M(k+"-m3"),EXPL(k+"-line2"),M(k+"-m4")]
     a+=DNS(k+"-top",3)+[MORE(k+"-more"),M(k+"-m5")]
     if k in ("law","truck"): a+=[EXPL(k+"-line3")]
@@ -28,7 +29,7 @@ P["probe"]=[{"all":SKIP+look("home",True)+look("law",True)}]
 def ways():   # through a card and back, by the page's own cards
     a=[]
     for k,c,h in (("home","The Grammar Trap","The Grammar Trap"),("law","Where the Light Begins","Where the Light Begins"),("c1","Human or Machine?","Human or Machine?"),("feel","The Mirror Search","The Mirror Search")):
-        a+=[GO(k),DOWN(k+"-w-scroll",y1=.7,y2=.4,speed=500,hold=.2,settle=1,shot=False),MARK("w"+k),MENU(k+"-w-open",shot=False)]+([EXPL(k+"-w-line",shot=False)] if k=="law" else [])
+        a+=[GO(k),DOWN(k+"-w-scroll",y1=.75,y2=.3,speed=500,hold=.2,settle=1,shot=False),PULL(k+"-w"),MARK("w"+k),MENU(k+"-w-open",shot=False)]+([EXPL(k+"-w-line",shot=False)] if k=="law" else [])
         a+=[IN(k+"-w-card",c,type="link",settle=2.5),V("url",k+"-w-url"),V("read",k+"-w-read",texts=[h]),SBACK(k+"-w-back",settle=2),V("url",k+"-w-url2"),MOVED("w"+k,k+"-w-moved"),M(k+"-w-shut")]
         a+=[MENU(k+"-w-open2",shot=False),IN(k+"-w-art","Still Point Gallery",type="link",settle=2.5),SBACK(k+"-w-back2",settle=2),MOVED("w"+k,k+"-w-moved2"),M(k+"-w-shut2")]
     # Back while the menu is open; a press beside it
@@ -79,6 +80,7 @@ def ends17():
 def frame17():   # Where the Light Begins at Safari's larger pages, the Sources open
     end=[LQ("b","black",4),LQ("r","red",7),T("m",MEAN,settle=1.4),T("k-src","Sources",type="button",settle=1.5,shot=True),DOWN("k-d",speed=700,y1=.6,y2=.4),T("k-shut","Sources",type="button",settle=1)]
     return [V("live","k5",path=PAGE[5],has="Where the Light Begins",settle=2)]+end
+P["oneb"]=P["one"]+[{"all":contents17()}]
 P["j3"]=[{"all":SKIP+contents17(),"ipad":SKIP+contents17()+frame17()+ZOOM150()},{"all":ends17()}]
 
 # ---- brief 16: the five experiments, live. The steps of brief 15 on the live site, each second finger an event of its own ----
