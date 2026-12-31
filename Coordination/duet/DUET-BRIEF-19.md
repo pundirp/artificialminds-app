@@ -1,4 +1,4 @@
-GO: 2c2e358. Live since 31 December, 00:40 New York.
+GO: 2c2e358. Live since 31 December, 00:36 New York.
 
 # Duet, brief 19: buttons that answer, and the marker of Still Point
 
