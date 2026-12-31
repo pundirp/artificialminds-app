@@ -1,0 +1,2653 @@
+{
+"se": [
+{
+"do": "open",
+"name": "se-t0-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "park",
+"name": "se-t0-c0",
+"card": 0,
+"part": 0.5,
+"act": "left",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-t0-c0",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "se-t0-c0-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "se-t0-c1",
+"card": 1,
+"part": 0.5,
+"act": "right",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-t0-c1",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "se-t0-c1-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "se-t0-c2",
+"card": 2,
+"part": 0.5,
+"act": "left",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-t0-c2",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "se-t0-c2-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "se-t0-c3",
+"card": 3,
+"part": 0.5,
+"act": "right",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-t0-c3",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "se-t0-c3-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "se-t0-c4",
+"card": 4,
+"part": 0.5,
+"act": "left",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-t0-c4",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "se-t0-c4-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "se-t0-c5",
+"card": 5,
+"part": 0.5,
+"act": "right",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-t0-c5",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "se-t0-c5-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "se-t0-c6",
+"card": 6,
+"part": 0.5,
+"act": "left",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-t0-c6",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "se-t0-c6-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "se-t0-c7",
+"card": 7,
+"part": 0.5,
+"act": "right",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-t0-c7",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "se-t0-c7-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "se-t0-c8",
+"card": 8,
+"part": 0.5,
+"act": "left",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-t0-c8",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "se-t0-c8-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "open",
+"name": "se-t1-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "park",
+"name": "se-t1-c0",
+"card": 0,
+"part": 0.5,
+"act": "right",
+"after": 0.3,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-t1-c0",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "se-t1-c0-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "se-t1-c1",
+"card": 1,
+"part": 0.5,
+"act": "left",
+"after": 0.3,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-t1-c1",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "se-t1-c1-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "se-t1-c2",
+"card": 2,
+"part": 0.5,
+"act": "right",
+"after": 0.3,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-t1-c2",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "se-t1-c2-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "se-t1-c3",
+"card": 3,
+"part": 0.5,
+"act": "left",
+"after": 0.3,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-t1-c3",
+"settle": 0
+},
+{
+"do": "open",
+"name": "se-a-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "park",
+"name": "se-a-c0",
+"card": 0,
+"part": 0.5,
+"act": "home",
+"after": 0.25,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "front",
+"name": "front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "se-a-c0-back",
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "se-a-c0-later",
+"settle": 1,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-a-c0",
+"settle": 0
+},
+{
+"do": "park",
+"name": "se-a-c1",
+"card": 1,
+"part": 0.5,
+"act": "home",
+"after": 0.4,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "front",
+"name": "front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "se-a-c1-back",
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "se-a-c1-later",
+"settle": 1,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-a-c1",
+"settle": 0
+},
+{
+"do": "park",
+"name": "se-a-c2",
+"card": 2,
+"part": 0.5,
+"act": "app",
+"after": 0.3,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "front",
+"name": "front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "se-a-c2-back",
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "se-a-c2-later",
+"settle": 1,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-a-c2",
+"settle": 0
+},
+{
+"do": "park",
+"name": "se-a-c3",
+"card": 3,
+"part": 0.5,
+"act": "home",
+"after": 0.6,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "front",
+"name": "front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "se-a-c3-back",
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "se-a-c3-later",
+"settle": 1,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-a-c3",
+"settle": 0
+},
+{
+"do": "park",
+"name": "se-a-c4",
+"card": 4,
+"part": 0.5,
+"act": "app",
+"after": 0.5,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "front",
+"name": "front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "se-a-c4-back",
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "se-a-c4-later",
+"settle": 1,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-a-c4",
+"settle": 0
+},
+{
+"do": "park",
+"name": "se-a-c5",
+"card": 5,
+"part": 0.5,
+"act": "home",
+"after": 0.3,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "front",
+"name": "front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "se-a-c5-back",
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "se-a-c5-later",
+"settle": 1,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-a-c5",
+"settle": 0
+},
+{
+"do": "park",
+"name": "se-a-c6",
+"card": 6,
+"part": 0.5,
+"act": "home",
+"after": 0.35,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "front",
+"name": "front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "se-a-c6-back",
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "se-a-c6-later",
+"settle": 1,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-a-c6",
+"settle": 0
+},
+{
+"do": "park",
+"name": "se-a-c7",
+"card": 7,
+"part": 0.5,
+"act": "app",
+"after": 0.4,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "front",
+"name": "front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "se-a-c7-back",
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "se-a-c7-later",
+"settle": 1,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-a-c7",
+"settle": 0
+},
+{
+"do": "park",
+"name": "se-a-c8",
+"card": 8,
+"part": 0.5,
+"act": "home",
+"after": 0.5,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "front",
+"name": "front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "se-a-c8-back",
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "se-a-c8-later",
+"settle": 1,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-a-c8",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "open",
+"name": "se-sfoot-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "park",
+"name": "se-sfoot-c0",
+"card": 0,
+"part": 0.333,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "se-sfoot-c1",
+"card": 1,
+"part": 0.5,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "se-sfoot-c2",
+"card": 2,
+"part": 0.667,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "se-sfoot-c3",
+"card": 3,
+"part": 0.333,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "se-sfoot-c4",
+"card": 4,
+"part": 0.5,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "se-sfoot-c5",
+"card": 5,
+"part": 0.667,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "se-sfoot-c6",
+"card": 6,
+"part": 0.333,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "se-sfoot-c7",
+"card": 7,
+"part": 0.5,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "se-sfoot-c8",
+"card": 8,
+"part": 0.667,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-sfoot",
+"settle": 0
+},
+{
+"do": "open",
+"name": "se-stop-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#the-story-was-a-transformer-acted-out-in-a-country-house",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "park",
+"name": "se-stop-c8",
+"card": 8,
+"part": 0.667,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "se-stop-c7",
+"card": 7,
+"part": 0.5,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "se-stop-c6",
+"card": 6,
+"part": 0.333,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "se-stop-c5",
+"card": 5,
+"part": 0.667,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "se-stop-c4",
+"card": 4,
+"part": 0.5,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "se-stop-c3",
+"card": 3,
+"part": 0.333,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "se-stop-c2",
+"card": 2,
+"part": 0.667,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "se-stop-c1",
+"card": 1,
+"part": 0.5,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "se-stop-c0",
+"card": 0,
+"part": 0.333,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-stop",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+}
+],
+"max": [
+{
+"do": "open",
+"name": "max-t0-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "park",
+"name": "max-t0-c0",
+"card": 0,
+"part": 0.5,
+"act": "left",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "max-t0-c0",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "max-t0-c0-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "max-t0-c1",
+"card": 1,
+"part": 0.5,
+"act": "right",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "max-t0-c1",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "max-t0-c1-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "max-t0-c2",
+"card": 2,
+"part": 0.5,
+"act": "left",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "max-t0-c2",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "max-t0-c2-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "max-t0-c3",
+"card": 3,
+"part": 0.5,
+"act": "right",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "max-t0-c3",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "max-t0-c3-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "max-t0-c4",
+"card": 4,
+"part": 0.5,
+"act": "left",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "max-t0-c4",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "max-t0-c4-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "max-t0-c5",
+"card": 5,
+"part": 0.5,
+"act": "right",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "max-t0-c5",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "max-t0-c5-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "max-t0-c6",
+"card": 6,
+"part": 0.5,
+"act": "left",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "open",
+"name": "max-a-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "park",
+"name": "max-a-c0",
+"card": 0,
+"part": 0.5,
+"act": "home",
+"after": 0.25,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "front",
+"name": "front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "max-a-c0-back",
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "max-a-c0-later",
+"settle": 1,
+"shot": true
+},
+{
+"do": "spy",
+"name": "max-a-c0",
+"settle": 0
+},
+{
+"do": "park",
+"name": "max-a-c1",
+"card": 1,
+"part": 0.5,
+"act": "home",
+"after": 0.4,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "front",
+"name": "front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "max-a-c1-back",
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "max-a-c1-later",
+"settle": 1,
+"shot": true
+},
+{
+"do": "spy",
+"name": "max-a-c1",
+"settle": 0
+},
+{
+"do": "park",
+"name": "max-a-c2",
+"card": 2,
+"part": 0.5,
+"act": "app",
+"after": 0.3,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "front",
+"name": "front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "max-a-c2-back",
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "max-a-c2-later",
+"settle": 1,
+"shot": true
+},
+{
+"do": "spy",
+"name": "max-a-c2",
+"settle": 0
+},
+{
+"do": "park",
+"name": "max-a-c3",
+"card": 3,
+"part": 0.5,
+"act": "home",
+"after": 0.6,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "front",
+"name": "front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "max-a-c3-back",
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "max-a-c3-later",
+"settle": 1,
+"shot": true
+},
+{
+"do": "spy",
+"name": "max-a-c3",
+"settle": 0
+},
+{
+"do": "park",
+"name": "max-a-c4",
+"card": 4,
+"part": 0.5,
+"act": "app",
+"after": 0.5,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "front",
+"name": "front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "max-a-c4-back",
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "max-a-c4-later",
+"settle": 1,
+"shot": true
+},
+{
+"do": "spy",
+"name": "max-a-c4",
+"settle": 0
+},
+{
+"do": "park",
+"name": "max-a-c5",
+"card": 5,
+"part": 0.5,
+"act": "home",
+"after": 0.3,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "front",
+"name": "front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "max-a-c5-back",
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "max-a-c5-later",
+"settle": 1,
+"shot": true
+},
+{
+"do": "spy",
+"name": "max-a-c5",
+"settle": 0
+},
+{
+"do": "park",
+"name": "max-a-c6",
+"card": 6,
+"part": 0.5,
+"act": "home",
+"after": 0.35,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "front",
+"name": "front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "max-a-c6-back",
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "max-a-c6-later",
+"settle": 1,
+"shot": true
+},
+{
+"do": "spy",
+"name": "max-a-c6",
+"settle": 0
+},
+{
+"do": "park",
+"name": "max-a-c7",
+"card": 7,
+"part": 0.5,
+"act": "app",
+"after": 0.4,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "front",
+"name": "front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "max-a-c7-back",
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "max-a-c7-later",
+"settle": 1,
+"shot": true
+},
+{
+"do": "spy",
+"name": "max-a-c7",
+"settle": 0
+},
+{
+"do": "park",
+"name": "max-a-c8",
+"card": 8,
+"part": 0.5,
+"act": "home",
+"after": 0.5,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "front",
+"name": "front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "max-a-c8-back",
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "max-a-c8-later",
+"settle": 1,
+"shot": true
+},
+{
+"do": "spy",
+"name": "max-a-c8",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "open",
+"name": "max-sfoot-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "park",
+"name": "max-sfoot-c0",
+"card": 0,
+"part": 0.333,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "max-sfoot-c1",
+"card": 1,
+"part": 0.5,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "max-sfoot-c2",
+"card": 2,
+"part": 0.667,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "max-sfoot-c3",
+"card": 3,
+"part": 0.333,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "max-sfoot-c4",
+"card": 4,
+"part": 0.5,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "max-sfoot-c5",
+"card": 5,
+"part": 0.667,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "max-sfoot-c6",
+"card": 6,
+"part": 0.333,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "max-sfoot-c7",
+"card": 7,
+"part": 0.5,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "max-sfoot-c8",
+"card": 8,
+"part": 0.667,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "spy",
+"name": "max-sfoot",
+"settle": 0
+},
+{
+"do": "open",
+"name": "max-stop-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#the-story-was-a-transformer-acted-out-in-a-country-house",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "park",
+"name": "max-stop-c8",
+"card": 8,
+"part": 0.667,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "max-stop-c7",
+"card": 7,
+"part": 0.5,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "max-stop-c6",
+"card": 6,
+"part": 0.333,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "max-stop-c5",
+"card": 5,
+"part": 0.667,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "max-stop-c4",
+"card": 4,
+"part": 0.5,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "max-stop-c3",
+"card": 3,
+"part": 0.333,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "max-stop-c2",
+"card": 2,
+"part": 0.667,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "max-stop-c1",
+"card": 1,
+"part": 0.5,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "max-stop-c0",
+"card": 0,
+"part": 0.333,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "spy",
+"name": "max-stop",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+}
+],
+"mini": [
+{
+"do": "open",
+"name": "mini-t0-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "park",
+"name": "mini-t0-c0",
+"card": 0,
+"part": 0.5,
+"act": "left",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "mini-t0-c0",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "mini-t0-c0-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "mini-t0-c1",
+"card": 1,
+"part": 0.5,
+"act": "right",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "mini-t0-c1",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "mini-t0-c1-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "mini-t0-c2",
+"card": 2,
+"part": 0.5,
+"act": "left",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "mini-t0-c2",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "mini-t0-c2-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "mini-t0-c3",
+"card": 3,
+"part": 0.5,
+"act": "right",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "mini-t0-c3",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "mini-t0-c3-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "mini-t0-c4",
+"card": 4,
+"part": 0.5,
+"act": "left",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "mini-t0-c4",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "mini-t0-c4-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "mini-t0-c5",
+"card": 5,
+"part": 0.5,
+"act": "right",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "mini-t0-c5",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "mini-t0-c5-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "mini-t0-c6",
+"card": 6,
+"part": 0.5,
+"act": "left",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "open",
+"name": "mini-a-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "park",
+"name": "mini-a-c0",
+"card": 0,
+"part": 0.5,
+"act": "home",
+"after": 0.25,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "front",
+"name": "front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "mini-a-c0-back",
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "mini-a-c0-later",
+"settle": 1,
+"shot": true
+},
+{
+"do": "spy",
+"name": "mini-a-c0",
+"settle": 0
+},
+{
+"do": "park",
+"name": "mini-a-c1",
+"card": 1,
+"part": 0.5,
+"act": "home",
+"after": 0.4,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "front",
+"name": "front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "mini-a-c1-back",
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "mini-a-c1-later",
+"settle": 1,
+"shot": true
+},
+{
+"do": "spy",
+"name": "mini-a-c1",
+"settle": 0
+},
+{
+"do": "park",
+"name": "mini-a-c2",
+"card": 2,
+"part": 0.5,
+"act": "app",
+"after": 0.3,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "front",
+"name": "front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "mini-a-c2-back",
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "mini-a-c2-later",
+"settle": 1,
+"shot": true
+},
+{
+"do": "spy",
+"name": "mini-a-c2",
+"settle": 0
+},
+{
+"do": "park",
+"name": "mini-a-c3",
+"card": 3,
+"part": 0.5,
+"act": "home",
+"after": 0.6,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "front",
+"name": "front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "mini-a-c3-back",
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "mini-a-c3-later",
+"settle": 1,
+"shot": true
+},
+{
+"do": "spy",
+"name": "mini-a-c3",
+"settle": 0
+},
+{
+"do": "park",
+"name": "mini-a-c4",
+"card": 4,
+"part": 0.5,
+"act": "app",
+"after": 0.5,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "front",
+"name": "front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "mini-a-c4-back",
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "mini-a-c4-later",
+"settle": 1,
+"shot": true
+},
+{
+"do": "spy",
+"name": "mini-a-c4",
+"settle": 0
+},
+{
+"do": "park",
+"name": "mini-a-c5",
+"card": 5,
+"part": 0.5,
+"act": "home",
+"after": 0.3,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "front",
+"name": "front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "mini-a-c5-back",
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "mini-a-c5-later",
+"settle": 1,
+"shot": true
+},
+{
+"do": "spy",
+"name": "mini-a-c5",
+"settle": 0
+},
+{
+"do": "park",
+"name": "mini-a-c6",
+"card": 6,
+"part": 0.5,
+"act": "home",
+"after": 0.35,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "front",
+"name": "front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "mini-a-c6-back",
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "mini-a-c6-later",
+"settle": 1,
+"shot": true
+},
+{
+"do": "spy",
+"name": "mini-a-c6",
+"settle": 0
+},
+{
+"do": "park",
+"name": "mini-a-c7",
+"card": 7,
+"part": 0.5,
+"act": "app",
+"after": 0.4,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "front",
+"name": "front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "mini-a-c7-back",
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "mini-a-c7-later",
+"settle": 1,
+"shot": true
+},
+{
+"do": "spy",
+"name": "mini-a-c7",
+"settle": 0
+},
+{
+"do": "park",
+"name": "mini-a-c8",
+"card": 8,
+"part": 0.5,
+"act": "home",
+"after": 0.5,
+"settle": 1.8,
+"shot": false
+},
+{
+"do": "front",
+"name": "front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "mini-a-c8-back",
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "shot",
+"name": "mini-a-c8-later",
+"settle": 1,
+"shot": true
+},
+{
+"do": "spy",
+"name": "mini-a-c8",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "open",
+"name": "mini-sfoot-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "park",
+"name": "mini-sfoot-c0",
+"card": 0,
+"part": 0.333,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "mini-sfoot-c1",
+"card": 1,
+"part": 0.5,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "mini-sfoot-c2",
+"card": 2,
+"part": 0.667,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "mini-sfoot-c3",
+"card": 3,
+"part": 0.333,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "mini-sfoot-c4",
+"card": 4,
+"part": 0.5,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "mini-sfoot-c5",
+"card": 5,
+"part": 0.667,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "mini-sfoot-c6",
+"card": 6,
+"part": 0.333,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "mini-sfoot-c7",
+"card": 7,
+"part": 0.5,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "mini-sfoot-c8",
+"card": 8,
+"part": 0.667,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "spy",
+"name": "mini-sfoot",
+"settle": 0
+},
+{
+"do": "open",
+"name": "mini-stop-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#the-story-was-a-transformer-acted-out-in-a-country-house",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "park",
+"name": "mini-stop-c8",
+"card": 8,
+"part": 0.667,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "mini-stop-c7",
+"card": 7,
+"part": 0.5,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "mini-stop-c6",
+"card": 6,
+"part": 0.333,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "mini-stop-c5",
+"card": 5,
+"part": 0.667,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "mini-stop-c4",
+"card": 4,
+"part": 0.5,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "mini-stop-c3",
+"card": 3,
+"part": 0.333,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "mini-stop-c2",
+"card": 2,
+"part": 0.667,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "mini-stop-c1",
+"card": 1,
+"part": 0.5,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "mini-stop-c0",
+"card": 0,
+"part": 0.333,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "spy",
+"name": "mini-stop",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+}
+],
+"duo": [
+{
+"do": "duo",
+"name": "unfold",
+"degrees": 180,
+"settle": 2.5,
+"shot": true
+},
+{
+"do": "open",
+"name": "do-foot-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "park",
+"name": "do-foot-c0",
+"card": 0,
+"part": 0.333,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "do-foot-c1",
+"card": 1,
+"part": 0.5,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "do-foot-c2",
+"card": 2,
+"part": 0.667,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "do-foot-c3",
+"card": 3,
+"part": 0.333,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "do-foot-c4",
+"card": 4,
+"part": 0.5,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "do-foot-c5",
+"card": 5,
+"part": 0.667,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "do-foot-c6",
+"card": 6,
+"part": 0.333,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "do-foot-c7",
+"card": 7,
+"part": 0.5,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "do-foot-c8",
+"card": 8,
+"part": 0.667,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "spy",
+"name": "do-foot",
+"settle": 0
+},
+{
+"do": "open",
+"name": "do-top-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#the-story-was-a-transformer-acted-out-in-a-country-house",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "park",
+"name": "do-top-c8",
+"card": 8,
+"part": 0.667,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "do-top-c7",
+"card": 7,
+"part": 0.5,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "do-top-c6",
+"card": 6,
+"part": 0.333,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "do-top-c5",
+"card": 5,
+"part": 0.667,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "do-top-c4",
+"card": 4,
+"part": 0.5,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "do-top-c3",
+"card": 3,
+"part": 0.333,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "do-top-c2",
+"card": 2,
+"part": 0.667,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "do-top-c1",
+"card": 1,
+"part": 0.5,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "do-top-c0",
+"card": 0,
+"part": 0.333,
+"edge": "top",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "spy",
+"name": "do-top",
+"settle": 0
+},
+{
+"do": "open",
+"name": "do-t-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "park",
+"name": "do-t-c0",
+"card": 0,
+"part": 0.5,
+"act": "left",
+"after": 0.1,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "do-t-c0",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "do-t-c0-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "do-t-c1",
+"card": 1,
+"part": 0.5,
+"act": "right",
+"after": 0.1,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "do-t-c1",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "do-t-c1-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "do-t-c2",
+"card": 2,
+"part": 0.5,
+"act": "left",
+"after": 0.1,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "do-t-c2",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "do-t-c2-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "do-t-c3",
+"card": 3,
+"part": 0.5,
+"act": "right",
+"after": 0.1,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "do-t-c3",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "do-t-c3-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "rotate",
+"name": "turn-left",
+"to": "left",
+"settle": 1.8
+},
+{
+"do": "open",
+"name": "do-s-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "park",
+"name": "do-s-c0",
+"card": 0,
+"part": 0.333,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "do-s-c1",
+"card": 1,
+"part": 0.5,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "do-s-c2",
+"card": 2,
+"part": 0.667,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "do-s-c3",
+"card": 3,
+"part": 0.333,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "park",
+"name": "do-s-c4",
+"card": 4,
+"part": 0.5,
+"edge": "foot",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "spy",
+"name": "do-s",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "turn-portrait",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "open",
+"name": "do-f-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "park",
+"name": "do-f-c0",
+"card": 0,
+"part": 0.5,
+"act": "portrait",
+"after": 0.3,
+"settle": 0,
+"shot": false
+},
+{
+"do": "duo",
+"name": "do-f0",
+"degrees": 0,
+"settle": 1.6,
+"shot": true
+},
+{
+"do": "spy",
+"name": "do-f-c0",
+"settle": 0
+},
+{
+"do": "park",
+"name": "do-f-c1",
+"card": 1,
+"part": 0.5,
+"act": "portrait",
+"after": 0.3,
+"settle": 0,
+"shot": false
+},
+{
+"do": "duo",
+"name": "do-f1",
+"degrees": 180,
+"settle": 1.6,
+"shot": true
+},
+{
+"do": "spy",
+"name": "do-f-c1",
+"settle": 0
+},
+{
+"do": "park",
+"name": "do-f-c2",
+"card": 2,
+"part": 0.5,
+"act": "portrait",
+"after": 0.3,
+"settle": 0,
+"shot": false
+},
+{
+"do": "duo",
+"name": "do-f2",
+"degrees": 0,
+"settle": 1.6,
+"shot": true
+},
+{
+"do": "spy",
+"name": "do-f-c2",
+"settle": 0
+},
+{
+"do": "park",
+"name": "do-f-c3",
+"card": 3,
+"part": 0.5,
+"act": "portrait",
+"after": 0.3,
+"settle": 0,
+"shot": false
+},
+{
+"do": "duo",
+"name": "do-f3",
+"degrees": 180,
+"settle": 1.6,
+"shot": true
+},
+{
+"do": "spy",
+"name": "do-f-c3",
+"settle": 0
+},
+{
+"do": "duo",
+"name": "fold",
+"degrees": 0,
+"settle": 2
+},
+{
+"do": "open",
+"name": "duo-t0-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "park",
+"name": "duo-t0-c0",
+"card": 0,
+"part": 0.5,
+"act": "left",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "duo-t0-c0",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "duo-t0-c0-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "duo-t0-c1",
+"card": 1,
+"part": 0.5,
+"act": "right",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "duo-t0-c1",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "duo-t0-c1-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "duo-t0-c2",
+"card": 2,
+"part": 0.5,
+"act": "left",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "duo-t0-c2",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "duo-t0-c2-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "duo-t0-c3",
+"card": 3,
+"part": 0.5,
+"act": "right",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "duo-t0-c3",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "duo-t0-c3-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "duo-t0-c4",
+"card": 4,
+"part": 0.5,
+"act": "left",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "duo-t0-c4",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "duo-t0-c4-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "duo-t0-c5",
+"card": 5,
+"part": 0.5,
+"act": "right",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+},
+{
+"do": "spy",
+"name": "duo-t0-c5",
+"settle": 0
+},
+{
+"do": "rotate",
+"name": "duo-t0-c5-up",
+"to": "portrait",
+"settle": 1.8
+},
+{
+"do": "park",
+"name": "duo-t0-c6",
+"card": 6,
+"part": 0.5,
+"act": "left",
+"after": 0.18,
+"settle": 1.8,
+"shot": true
+}
+]
+}
