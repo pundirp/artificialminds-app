@@ -12,10 +12,13 @@ PATH={v:k for k,v in Y["PAGE"].items()}
 NATIVE={"rotate","duo","film","cut","home","wait","quit"}
 def XP(i,n,**k):   # an experiment from the list of the tab Experiments
     return [w.ROOT,dict(w.tab("Experiments","e",shot=False),settle=1.0),w.T(n,id="experiment-"+ID[i],wait=5,settle=2.0,**k)]
-def conv(steps,opener=XP):
+def conv(steps,opener=XP,side=False):
     out=[]
     for s in steps:
         d=s.get("do"); q=dict(s)
+        if d=="rotate": side=s.get("to")!="portrait"
+        if d=="line" and side: q["plain"]=True      # a raw finger lands elsewhere while the device lies on its side (WALK-14); XCTest's own does not
+        if d=="line" and s.get("name") in("b2","r2"): q["plain"]=True
         if d in("open","live","inapp"):
             i=PATH[s["path"]]
             if i==0: raise SystemExit("an essay cannot be opened by "+s["name"])
@@ -225,15 +228,21 @@ def backs18():   # Back at every step, and the ways out: the X, the edge, Escape
     a+=fromessay(1,"be")+conv(y.mirror("bm",line=None,each=False,look=False,start=False))+[SWB("be-end-swipe"),MOVED("be"),w.ROOT]
     for i,o in ((1,1),(2,0),(5,0)): a+=XP(i,"bt%d"%i)+conv(y.MID[i])+[out[o]("bt%d-out"%i)]
     return a+[w.ROOT]
+def again18():   # two quick taps on "Take the experiment again", at rest and right after a scroll
+    a=[]
+    for j,(g,ws) in enumerate(((.18,2),(.18,0),(.12,2),(.3,0),(.18,2),(.18,0))):
+        a+=XP(5,"ag%d"%j)+conv([y.LQ("b","black",4),y.LQ("r","red",7),y.T("m",y.MEAN,settle=1.6)])+[PG("drag","ag%d-low"%j,y1=.8,y2=.2,speed=3000,settle=.2)]+([w.WAIT(ws)] if ws else [])+[PG("drag","ag%d-low2"%j,y1=.7,y2=.45,speed=900,settle=.3)]+([w.WAIT(ws)] if ws else [])+[PG("twice","ag%d-again"%j,label="Take the experiment again",gapp=g,settle=1.2,shot=True)]+conv([y.LS])
+    return a+[w.ROOT]
+def sidelines(): return XP(5,"sl")+[w.ROT("left","sl-side")]+conv([y.LQ("sl-b%d"%k,"black",b,shot=True) for k,b in enumerate((4,2,6))]+[y.LQ("sl-r%d"%k,"red",r,shot=True) for k,r in enumerate((7,3,5))]+[y.LS,y.T("sl-m",y.MEAN,settle=1.5,shot=True)],side=True)+[w.ROT("portrait","sl-up"),w.ROOT]
 UNF=[{"do":"duo","name":"unfold","degrees":180,"settle":3}]
 def firststart(): return sum([[w.FRESH,w.LAUNCH("fs-open%d"%j,settle=4,shot=False)]+XP(1,"fs%d"%j)+[w.FILM("home-firststart%d"%j),PG("tap","fs%d-start"%j,label="Start",settle=.4,shot=True),w.S("fs%d-later"%j,settle=.6),w.S("fs%d-later2"%j,settle=1),w.CUT] for j in (1,2,3)],[])
 P["xp2"]=[{"se":firststart()+conv(y.filmed("f"))+conv(y.keyb()),"max":A_+conv(y.keyb())+conv(y.blinks()),"duo":A_+UNF+conv(y.short5("o")),"mini":pad_(firststart()+conv(y.keyb())+conv(y.blinks()))},
- {"se":[w.HOST("textsize","extra-extra-extra-large")]+conv(y.short5("x"))+[w.HOST("textsize","large")],"max":[w.HOST("textsize","accessibility-large")]+conv(y.short5("y"))+[w.HOST("textsize","large")],"duo":nolink(),"mini":[w.ROOT,w.ROT("left","tl",shot=False)]+conv(y.short5("n"))+[w.ROT("portrait","tu",shot=False)]},
+ {"se":[w.HOST("textsize","extra-extra-extra-large")]+conv(y.short5("x"))+[w.HOST("textsize","large")],"max":[w.HOST("textsize","accessibility-large")]+conv(y.short5("y"))+[w.HOST("textsize","large")],"duo":nolink(),"mini":[w.ROOT,w.ROT("left","tl",shot=False)]+conv(y.short5("n"),side=True)+[w.ROT("portrait","tu",shot=False)]},
  {"se":nolink(),"max":ended(),"duo":ended(),"mini":ended()}]
 P["xp3"]=[{"se":A_+backs18(),"max":A_+backs18(),"duo":A_+backs18(),"mini":pad_(A_+backs18())},
- {"se":[w.HOST("textsize","accessibility-extra-extra-extra-large")]+conv(y.short5("z"))+[w.HOST("textsize","large")],"max":conv(y.short5("v",vo=True)),"duo":conv(y.keyb()),"mini":nolink()},
- {"se":[w.HOST("motion","reduced")]+conv(y.filmed("m"))+[w.HOST("motion","full")]+conv(y.blinks()),"max":conv(y.quiet()),"duo":conv(y.blinks()),"mini":[w.HOST("textsize","accessibility-large")]+conv(y.short5("y"))+[w.HOST("textsize","large")]}]
-P["pad13"]=[{"ipad":pad_(A_+conv(y.short5("i"))+[w.ROT("left","tl",shot=False)]+conv(y.short5("is"))+[w.ROT("portrait","tu",shot=False)]+backs18())}]
+ {"se":[w.HOST("textsize","accessibility-extra-extra-extra-large")]+conv(y.short5("z"))+[w.HOST("textsize","large")],"max":conv(y.short5("v",vo=True)),"duo":conv(y.keyb())+again18(),"mini":again18()+nolink()},
+ {"se":[w.HOST("motion","reduced")]+conv(y.filmed("m"))+[w.HOST("motion","full")]+conv(y.blinks()),"max":sidelines()+conv(y.quiet()),"duo":UNF+again18()+conv(y.blinks()),"mini":[w.HOST("textsize","accessibility-large")]+conv(y.short5("y"))+[w.HOST("textsize","large")]}]
+P["pad13"]=[{"ipad":pad_(A_+conv(y.short5("i"))+[w.ROT("left","tl",shot=False)]+conv(y.short5("is"),side=True)+[w.ROT("portrait","tu",shot=False)]+backs18())}]
 # ---- job 5: what Apple will do ----
 def nine(pad):   # step 9 as the note has it, on the page as it is now: the red line, then whatever could be the marker
     a=[w.FRESH,w.LAUNCH("r9-first-open",settle=4)]+XP(5,"r9-in",shot=True)+[LS("r9-l")]

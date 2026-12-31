@@ -2997,6 +2997,7 @@
 "settle": 0,
 "after": 0.45,
 "shot": true,
+"plain": true,
 "page": true
 },
 {
@@ -3007,6 +3008,7 @@
 "settle": 0,
 "after": 0.45,
 "shot": true,
+"plain": true,
 "page": true
 },
 {
