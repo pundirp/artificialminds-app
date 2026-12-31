@@ -130,6 +130,14 @@
     before = e;
   }
   if (tight > gaps / 2) whole('JOINED', `${tight} of ${gaps} paragraphs`); if (copy > ps / 2) whole('NO-COPY', `${copy} of ${ps} paragraphs`); if (wide > ps / 3) whole('WIDE', `${wide} of ${ps} paragraphs`);
+  // A finger that rests on a button marks its word, and Safari brings up Copy and Look Up. A sentence of the text that also listens can be marked: it
+  // is no button of its own. Each kind of button is told once, also one that is not in sight yet.
+  const marked = new Map(); for (const e of document.querySelectorAll('button')) {
+    const n = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let k; while ((k = n.nextNode()) && !flat(k.data)); if (!k) continue;
+    const s = style(k.parentElement), name = 'button' + [...e.classList].slice(0, 2).map((c) => '.' + c).join(''); if (s.userSelect === 'none' || s.webkitUserSelect === 'none') continue;
+    if (marked.has(name)) marked.get(name).by++; else marked.set(name, { kind: 'MARKS', where: name, words: flat(k.data).slice(0, 40), by: 1 });
+  }
+  out.type.push(...marked.values());
   // A picture stands the way it was drawn. The back of a card is turned, and nobody sees it.
   for (const e of document.querySelectorAll('img,svg,canvas')) {
     if (!drawn(e)) continue; let m = new DOMMatrix(), back = false;
