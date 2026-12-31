@@ -1,0 +1,4 @@
+ContentsTests/testContentsOpensWithTheMarkedRowInSight
+FlashTests/testNoTabShowsBetweenSearchAndAResult
+HomeTests/testAnyPartOfTheOpenCardOpensTheEssay
+ReadingTests/testAChangedPageKeepsThePlace

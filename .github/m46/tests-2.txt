@@ -1,0 +1,4 @@
+ContentsTests/testAChapterOpenedByItsAddressIsMarked
+ContentsTests/testContentsHoldsTheArticlesCardAndItsParts
+ExperimentsTests/testTheStitchedMovieAnswersATapOnTheChange
+ReadingTests/testAChangedPageKeepsThePlace

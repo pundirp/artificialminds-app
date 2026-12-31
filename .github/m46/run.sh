@@ -14,9 +14,11 @@ cd "$root"; plan="$(ls "DD-$tag"/Build/Products/*.xctestrun | head -1)"
 (cd "$tag" && exec python3 Tests/full/servers.py "$root/.gate/sites" < /dev/null > /dev/null) & sites=$!
 for _ in $(seq 60); do [ ! -f .gate/sites/ports.env ] || break; sleep 1; done
 while IFS="=" read -r name port; do export "TEST_RUNNER_$name=$port"; done < .gate/sites/ports.env
-only=(); for t in $(cat .gate/tests.txt); do only+=("-only-testing:ArtificialMindsUITests/$t"); done
-while read -r short id; do
+n=0
+while read -r kind id; do
+  n=$((n+1)); short="$kind$n"
   (
+    only=(); for t in $(cat ".gate/tests-$n.txt"); do only+=("-only-testing:ArtificialMindsUITests/$t"); done
     out="$root/m46-out/$short"; mkdir -p "$out"
     TEST_RUNNER_M46_OUT="$out" perl -e 'alarm shift; exec @ARGV' 1200 \
       xcodebuild test-without-building -xctestrun "$plan" -destination "id=$id" -derivedDataPath "$root/.gate/d-$short" \
