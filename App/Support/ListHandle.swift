@@ -1,8 +1,9 @@
+import AMCore
 import SwiftUI
 import UIKit
 
-/// The scroll view under a list and where its rows stand in it, for the two moments in which a list moves by itself although the reader has
-/// not touched it: the website's newer list comes in and puts a row over the ones in sight or takes one away, and a list that lay behind
+/// The scroll view under a list and where its rows stand in it: for Home's ways to its top and to a card (`go`), and for the two moments in which a
+/// list moves by itself although the reader has not touched it: the website's newer list comes in and puts a row over the ones in sight or takes one away, and a list that lay behind
 /// another screen while the device turned there and back. SwiftUI keeps the distance from the list's top then, and other rows come into sight.
 @MainActor
 final class ListHandle {
@@ -64,6 +65,85 @@ final class ListHandle {
         let low = -view.adjustedContentInset.top, high = max(low, view.contentSize.height + view.adjustedContentInset.bottom - view.bounds.height)
         let y = min(high, max(low, above + top + past))
         if abs(view.contentOffset.y - y) > 0.5 { view.setContentOffset(CGPoint(x: view.contentOffset.x, y: y), animated: false) }
+    }
+
+    /// The list on its way to its top or to a row. At each picture of the screen its place follows from the time and from where the goal is then,
+    /// whatever else goes on in the list. SwiftUI's own way (ScrollViewReader, and ScrollPosition as well) was lost now and then while a card opened
+    /// or closed: 2 taps on the logo in 100 closed the card and left the list at its end (31 December 2026). So nothing on Home that moves goes
+    /// SwiftUI's way any more: two ways at once pulled the list to and fro. A newer way takes the place of an older one. A finger on the list, a
+    /// wheel and a scroll of the system's own end it. The logo is pressed over Home too, on a page that covers it whole: then the list is off the
+    /// screen for a moment, and stands at its goal as soon as it is back. `there`: the list has come to its goal.
+    func go(to goal: Goal, _ pace: Pace, after wait: Double = 0, there: @escaping () -> Void = {}) {
+        way?.end()
+        way = nil
+        guard let view else { return }
+        view.stopScrollingAndZooming()
+        if pace == .atOnce, wait == 0 { put(view, to: goal, left: 0, from: 0); return there() }
+        let begins = CACurrentMediaTime() + wait
+        var from: CGFloat?, late = false
+        way = Ticker { [weak self, weak view] now in
+            guard let self, let view else { return false }
+            guard view.window != nil else { late = true; return now < begins + 3 }
+            if case .row(let id) = goal, self.rows[id] == nil { return false }       // it is no longer in the list
+            let time = now - begins
+            guard time >= 0 else { return true }
+            guard !view.isTracking, !view.isDragging, !view.isDecelerating, !view.isScrollAnimating else { return false }
+            if from == nil { from = view.contentOffset.y }
+            let left = late ? 0 : pace.left(after: time), short = self.put(view, to: goal, left: left, from: from ?? 0)
+            // A card low in the list: the list is not long enough before the card has all of its height.
+            if left > 0 || (short && time < pace.lasts + 0.4) { return true }
+            there()
+            return false
+        }
+    }
+
+    private var way: Ticker?
+
+    /// So much of the way still to go, and no further than the list is long. Whether it is too short for the goal.
+    @discardableResult
+    private func put(_ view: UIScrollView, to goal: Goal, left: Double, from: CGFloat) -> Bool {
+        let top = -view.adjustedContentInset.top, end = max(top, view.contentSize.height + view.adjustedContentInset.bottom - view.bounds.height)
+        let aim = { if case .row(let id) = goal, let row = rows[id] { above + row } else { top } }()
+        let y = min(end, max(top, aim + (from - aim) * left))
+        if abs(view.contentOffset.y - y) > 0.05 { view.contentOffset.y = y }
+        return aim > end + 0.5
+    }
+
+    enum Goal { case top, row(String) }
+
+    enum Pace {
+        /// Reduce Motion.
+        case atOnce
+        /// As a card on Home opens and closes.
+        case withACard
+        /// The system's usual one, as it was measured on 31 December 2026: 0.3 seconds, slow at both ends.
+        case usual
+
+        var lasts: Double { self == .atOnce ? 0 : self == .withACard ? HomeMotion.open : 0.3 }
+
+        /// How much of the way is still to go, from 1 to 0.
+        func left(after time: Double) -> Double {
+            guard time < lasts else { return 0 }
+            if self == .usual { return 1 - UnitCurve.easeInOut.value(at: time / lasts) }
+            let c = HomeMotion.curve
+            return 1 - UnitCurve.bezier(startControlPoint: UnitPoint(x: c.0, y: c.1), endControlPoint: UnitPoint(x: c.2, y: c.3)).value(at: time / lasts)
+        }
+    }
+
+    /// Calls `step` for each picture of the screen until it says no.
+    private final class Ticker: NSObject {
+        private var link: CADisplayLink?
+        private var step: ((CFTimeInterval) -> Bool)?
+
+        init(_ step: @escaping (CFTimeInterval) -> Bool) {
+            self.step = step
+            super.init()
+            link = CADisplayLink(target: self, selector: #selector(tick))
+            link?.preferredFrameRateRange = CAFrameRateRange(minimum: 60, maximum: 120, preferred: 120)
+            link?.add(to: .main, forMode: .common)
+        }
+        @objc private func tick(_ link: CADisplayLink) { if step?(link.targetTimestamp) != true { end() } }
+        func end() { link?.invalidate(); link = nil; step = nil }
     }
 
     private func hold(_ stays: Set<String>) {

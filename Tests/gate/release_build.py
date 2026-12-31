@@ -21,6 +21,7 @@ BUILT = "DerivedData-release"
 # The compiler can put a name of up to 15 letters into the code itself, where no search finds it. The longer ones stay whole.
 SWITCHES = re.compile(rb"-uiTesting\w*")
 WIDGET = "PlugIns/TodaysPictureWidget.appex"
+ICON = "Gloss"          # Gloss.icon, by the name that project.yml gives in ASSETCATALOG_COMPILER_APPICON_NAME
 
 
 def build(root):
@@ -63,8 +64,12 @@ def look(app):
     if binaries < 2:
         faults.append(("no-switch", f"{binaries} program(s) found in the app, the app and its widget were expected"))
     try:
-        if not any(k.startswith("CFBundleIcon") for k in info(app)):
-            faults.append(("icon", "the app's Info.plist names no icon: Apple refuses it"))
+        for key, device in (("CFBundleIcons", "iPhone"), ("CFBundleIcons~ipad", "iPad")):
+            named = info(app).get(key, {}).get("CFBundlePrimaryIcon", {}).get("CFBundleIconName")
+            if not named:
+                faults.append(("icon", f"the app's Info.plist names no icon for the {device}: Apple refuses it"))
+            elif named != ICON:
+                faults.append(("icon", f"the app's icon for the {device} is {named}, not {ICON}"))
         if not os.path.isfile(os.path.join(app, "Assets.car")):
             faults.append(("icon", "the app has no Assets.car, so no icon"))
         if "NSExtensionPointIdentifier" not in info(os.path.join(app, WIDGET)).get("NSExtension", {}):

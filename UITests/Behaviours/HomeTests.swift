@@ -294,6 +294,35 @@ final class HomeTests: FingerCase {
                 CGRect(x: f.minX, y: top, width: f.width * 0.12, height: h))
     }
 
+    /// The logo and the Home tab bring Home to its top at any moment after a card was opened, and the card does not fetch the list back. Two taps on
+    /// the logo in 100 closed the card and left the list at its end, and a tap on the tab while the card was opening was undone in most tries.
+    func testHomeReachesItsTopWhileACardOpens() {
+        launch()
+        let first = any("band-1"), top = atRest(first).minY, low = atRest(card(.likelyStory)), logo = atRest(app.buttons["bar-title"].firstMatch), home = atRest(tab("Home"))
+        XCTAssertTrue(readable.contains(CGPoint(x: low.midX, y: low.midY)), "the fifth card is in sight on a new Home, at \(low) in \(readable)")
+        ToolWaits.off()                      // the tool would wait until the card has opened
+        func isAtItsTop() -> Bool { first.exists && abs(first.frame.minY - top) < 2 }
+        var lost: [String] = [], tries = 0, tabs = 0, opened = 0
+        let end = Date().addingTimeInterval(110)
+        while tries < 30, Date() < end {
+            let byTab = tries % 3 == 2, way = byTab ? "the Home tab" : "the logo"
+            tapWhere(low)
+            usleep(UInt32(tries % 5) * 90_000)
+            tapWhere(byTab ? home : logo)
+            let came = comes(within: 2.5) { isAtItsTop() }
+            usleep(500_000)                  // time enough for a card that would fetch the list back
+            if !came || !isAtItsTop() { lost.append("try \(tries + 1), \(way): the first card at \(first.exists ? "\(Int(first.frame.minY))" : "no place") and not at \(Int(top))") }
+            tries += 1
+            // After a tap on the tab the card stays open: so it is known that the first tap opened it.
+            if byTab { tabs += 1; opened += any("open-card-read").exists ? 1 : 0 }
+            if byTab || !lost.isEmpty { tapWhere(logo); comes(within: 3) { isAtItsTop() }; usleep(500_000) }
+        }
+        say("Home was sent to its top \(tries) times while a card opened, and \(lost.count) times it did not stand there; the card was open in \(opened) of \(tabs) looks")
+        XCTAssertEqual(lost, [], "Home stands at its top after a tap on the logo or on its tab")
+        XCTAssertGreaterThan(tries, 15, "tries in the time")
+        XCTAssertGreaterThan(opened * 2, tabs, "the first tap opened the card in most tries")
+    }
+
     /// So it does from an experiment over an essay, from Latest, from a search result and from About over Settings, and no sheet comes back.
     /// On Home itself it closes the open card and goes to the top.
     func testTheLogoGoesHomeFromEverywhereElse() {
