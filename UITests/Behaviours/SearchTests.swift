@@ -151,23 +151,6 @@ final class SearchTests: FingerCase {
         appears(app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'Ninety-Nine Works'")).firstMatch, "the Gallery's introduction, open")
     }
 
-    /// Two words that stand together in one sentence of an experiment and in no other of the website's index, and that sentence. The index is asked, so that
-    /// the website may write its experiments anew.
-    private static func wordsOfAnExperiment() throws -> (words: String, sentence: String) {
-        let file = try JSONSerialization.jsonObject(with: Data(contentsOf: repository.appendingPathComponent("Starter/search-index.json"))) as? [String: Any]
-        let pieces = file?["pieces"] as? [[String: Any]] ?? []
-        func lines(_ p: [String: Any]) -> [String] { ["s", "h"].flatMap { p[$0] as? [[Any]] ?? [] }.compactMap { $0.first as? String } + ["t", "b", "l"].compactMap { p[$0] as? String } }
-        let all = pieces.flatMap(lines).map { $0.lowercased() }
-        for sentence in pieces.filter({ $0["k"] as? String == "experiment" }).flatMap({ ($0["s"] as? [[Any]] ?? []).compactMap { $0.first as? String } }) {
-            // As they stand, in small letters: the finger types them so, and the page is asked for the first of them.
-            let words = sentence.split(separator: " ").map(String.init).filter { $0.count > 4 && $0.allSatisfy { ("a"..."z").contains($0) } }
-            for (i, a) in words.enumerated() {
-                for b in words[(i + 1)...] where a != b && all.filter({ $0.contains(a.prefix(5)) && $0.contains(b.prefix(5)) }).count == 1 { return (a + " " + b, sentence) }
-            }
-        }
-        throw XCTSkip("no such words")
-    }
-
     /// Each kind of find opens its own place: a figure's caption, tapped with the keyboard up, a picture's caption, a sentence of an
     /// experiment, one of the Home page and two of the Gallery's introduction. Back leads to the results, with no keyboard over them.
     func testEachKindOfFindOpensItsPlace() {
