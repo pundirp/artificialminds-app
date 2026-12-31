@@ -4,7 +4,7 @@ final class ExperimentsTests: FingerCase {
     /// The Mirror Search takes a line typed on the keyboard, after a pause to think too. The box and both buttons stand above the keyboard, after a turn
     /// there and back too, and once the lower one is pressed the last screen has the line, and beside it the one by an artificial mind.
     func testTheMirrorSearchTakesATypedLineAndFilesIt() {
-        launch(environment: ["AM_PROBE": Self.experiment])
+        launch(environment: ["AM_PROBE": Self.experiment.replacingOccurrences(of: "if (seen('#line')) o.box = true;", with: "if (seen('#line')) { o.box = true; o.mend = document.documentElement.dataset.amMend || ''; o.now = [scrollY, visualViewport.pageTop, innerHeight, visualViewport.height, document.getElementById('line').getBoundingClientRect().top].map(Math.round).join(','); }")])
         openExperiment("mirror-search")
         answerTheQuestions()
         let page = app.webViews, field = page.textViews.firstMatch, line = "blue sky"
@@ -23,11 +23,15 @@ final class ExperimentsTests: FingerCase {
         let over = window.divided(atDistance: foot, from: .minYEdge).remainder.divided(atDistance: max(4, keys.frame.minY - foot), from: .minYEdge).slice
         XCTAssertLessThan(share(of: over) { abs($0 - 252) < 3 && abs($1 - 238) < 3 && abs($2 - 235) < 3 }, 0.01, "no pink of a pulled page stands over the keyboard")
         // On its side a phone has hardly any room over the keyboard. Back upright all of it is in sight again, with no new letter.
-        for side in [UIDeviceOrientation.landscapeLeft, .portrait] {
-            turn(side)
-            usleep(2_000_000)                // WebKit moves the page once more when the turn seems over
+        for n in 1...3 {
+            for side in [UIDeviceOrientation.landscapeLeft, .portrait] {
+                turn(side)
+                usleep(2_000_000)
+            }
+            let ok = comes(within: 6) { parts.allSatisfy { stands($0.0.frame) } }, s = pageSays()
+            say("LOOK turn \(n): \(ok ? "in sight" : "OUT OF SIGHT"), the box \(field.frame), mend \(s["mend"] ?? "?"), now \(s["now"] ?? "?")")
+            XCTAssertTrue(ok, "turn \(n): out of sight")
         }
-        until("the box and both buttons stand above the keyboard after a turn there and back", within: 6) { parts.allSatisfy { stands($0.0.frame) } }
         press(part: "on")
         goes(keys, "the keyboard, on the last screen")
         let pair = pageSays()["pair"] as? [String] ?? []

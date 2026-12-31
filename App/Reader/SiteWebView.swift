@@ -455,6 +455,7 @@ struct SiteWebView: UIViewRepresentable {
           if (!field || field.tagName !== 'TEXTAREA') return;
           const at = field.getBoundingClientRect(), room = window.visualViewport ? window.visualViewport.height : window.innerHeight;
           const by = at.top < 0 ? at.top - 8 : at.bottom > room && at.height < room ? at.bottom - room + 8 : 0;
+          document.documentElement.dataset.amMend = ((document.documentElement.dataset.amMend || '') + ' ' + [Date.now() - turned, Math.round(at.top), Math.round(at.bottom), Math.round(room), Math.round(by), Math.round(window.scrollY), Math.round(window.visualViewport.pageTop)].join(',')).slice(-300);
           if (by) window.scrollTo({top: window.scrollY + by, behavior: 'instant'});
         }, 400);
       }
