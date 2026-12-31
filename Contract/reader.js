@@ -298,10 +298,11 @@
      times, whenever the page has moved since it was last kept and no scroll event has come in the meantime.
      The app is told of that place too. An event that came more than 2.5 s after the touch was no longer the reader's to
      onScroll, so the place was lost when the page then stood still (31 December 2026). atRest: where the page stood when
-     the reader touched it or the app put it there. A place there is not the reader's own, and is not told. */
-  var keptY = -1, scrollSeen = 0, pollT = 0, atRest = -9;
+     the reader touched it or the app put it there. A place there is not the reader's own, and is not told. byHand: a finger has
+     moved, or a wheel or a key came. After a tap alone the page has moved by itself. */
+  var keptY = -1, scrollSeen = 0, pollT = 0, atRest = -9, byHand = false;
   function tellPolled() {
-    if (!keptPlace || !movedSinceGoto || pendingLine || Math.abs(scrollY - atRest) <= 1) return;
+    if (!keptPlace || !movedSinceGoto || !byHand || pendingLine || Math.abs(scrollY - atRest) <= 1) return;
     if (settling || clippingJump || (clippingBack && clippingBack.returning) || (canonDetail && canonDetail.showing())) return;
     atRest = -9;
     post('place', keptPlace);
@@ -315,10 +316,11 @@
       poll(n - 1);
     }, 200);
   }
-  var userUntil = 0, byUser = function () {
+  var userUntil = 0, byUser = function (e) {
     if (clippingBack) yieldClipping();
     cancelLayout();
-    if (Date.now() > userUntil) atRest = scrollY;
+    if (Date.now() > userUntil) { atRest = scrollY; byHand = false; }
+    if (e && /move|wheel|key/.test(e.type)) byHand = true;
     userUntil = Date.now() + 2500;
     if (widthChanged()) scrolledSinceTurn = true;
     poll(14);
@@ -1385,7 +1387,7 @@
       case 'find': yieldClipping(); cancelLayout(); chosenUntil = Date.now() + 6500; find(m.words, m.prefix || 0, m.within || ''); break;
       /* a key in the app (B-19): a screen less the bar, or a line */
       case 'scroll': {
-        movedSinceGoto = true; byUser();
+        movedSinceGoto = true; byUser(); byHand = true;
         var top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--am-top')) || 0;
         var by = m.page ? Math.max(40, innerHeight - top - 48) : 48;
         if (canonDetail && canonDetail.showing()) { canonDetail.scroll(m.down ? by : -by); break; }

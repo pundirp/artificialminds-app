@@ -410,6 +410,7 @@ struct SiteWebView: UIViewRepresentable {
     body { padding-bottom: var(--am-bottom, 0px) !important; }
     body.running { padding-bottom: 0 !important; }
     body.running .ways { padding-bottom: var(--am-bottom, 0px); }
+    body.running .ways { position: relative; top: 140px; }
     """
 
     // Changes only the size of the type, and keeps the live page, its answers and the input focus.
@@ -458,7 +459,7 @@ struct SiteWebView: UIViewRepresentable {
       }
       window.addEventListener('resize', settle);
       window.addEventListener('scroll', settle, {passive: true});
-      window.addEventListener('touchstart', function() { turned = 0; clearTimeout(still); }, {passive: true});
+      for (const type of ['touchstart', 'wheel']) window.addEventListener(type, function() { turned = 0; clearTimeout(still); }, {passive: true});
       window.addEventListener('resize', function() { apply(factor); });
     })
     """
