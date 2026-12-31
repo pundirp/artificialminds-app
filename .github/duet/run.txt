@@ -1,8 +1,8 @@
-Job 4: articles, tabs, search, gallery
+Job 4: the other articles, settings, offline, first start
 app: e26bbc9c, build 66
 devices: se max mini ipad
 commit: e26bbc9c526ebab9a28494e8f2358a5279f85706
 site: e2a408ebdadc69e6f416835865ac117331d887a3
 wait: 5
 where: mac
-try: 063411
+try: 065236

@@ -334,6 +334,19 @@ P["w1b"]=[{k:padded(k,A_+arts(*(ART[2] if k in("se","mini") else ART[3]))) for k
 P["w2"]=P["whole2"][1:]
 P["mix6"]=[{"se":[],"max":A_+shareonly("10")+likely(),"duo":[w.QUIT("q"),w.HOST("motion","reduced")]+A_+shareonly("10")+likely("m")+[w.HOST("motion","full")]},
  {"se":A_+foot("8")+tryagain(),"max":[w.FRESH]+widget([0,1,2]),"duo":tryagain()+[w.LAUNCH("d2",settle=3)]+heldnext()}]
+def slideoff():   # Try again: down on it, the finger goes far away to the top, up: nothing may load
+    a=[]
+    for j in (1,2,3): a+=[w.LAUNCH("so-open","-uiTestingForce","NOLOAD",settle=3)]+w.newmenu(w.OPENP("8","so-in",shot=False))+[w.WAIT(33),FG("so%d"%j,[dict(label="Try again",type="button",down=0,up=1.6,dy=-260,slide=.5)],mid=.5),w.S("so%d-after"%j,settle=2.5),w.ROOT]
+    return a+[w.LAUNCH("so-end",settle=3)]
+P["w1b"][1]["se"]=P["w1b"][1]["se"]+slideoff()
+def padbig():   # iPad: Contents (open there from the start) at the largest size, and what VoiceOver finds in it
+    a=[w.ROOT]
+    for n,t in (("b0","large"),("b1","accessibility-extra-extra-extra-large")):
+        a+=[w.HOST("textsize",t),w.WAIT(1),w.LAUNCH(n+"-open",settle=3)]+w.H()+[w.MENU(),dict(w.UNTIL(n+"-to","tile-2a") if hasattr(w,"UNTIL") else {"do":"until","id":"tile-2a","dir":"down","name":n+"-to","max":10,"from":0.7,"to":0.35}),w.T(n+"-in",id="tile-2a",wait=2,settle=3,shot=True)]
+        a+=[CONT(n+"-cont",shot=True)] if n=="b1" else []
+        a+=[SPK(n+"-spoken"),dict(SEEC(E5[4],pre="contents-"),max=12),w.S(n+"-low"),LS(n+"-l"),w.T(n+"-go",id="contents-"+E5[1],wait=2,settle=2.6,shot=True),SHUTX(n+"-back")]
+    return a+[w.HOST("textsize","large"),w.ROOT]
+P["pad13"]=[{"ipad":pad_(A_+padbig())},P["pad13"][0]]
 def write(name,out,live=False):
     R=P[name]
     for k in R[0]:   # the first round opens the app
