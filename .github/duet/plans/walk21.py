@@ -108,6 +108,18 @@ def duo22():
     for c in range(6): n="do-g-c%d"%c; a+=[ACT(n,c,"portrait",.05,settle=0,shot=False),V("duo",n+"-fold",degrees=0 if c%2==0 else 180,settle=1.6,shot=True)]
     return a+[SPY("do-g"),V("duo","fold",degrees=0,settle=2)]+turned2("duo",(.3,))
 P["seven"]=[{"se":turned2("se")+away("se"),"max":turned2("max")+away("max"),"mini":turned2("mini")+away("mini"),"duo":duo22()[:44]},{k:calm21(k)+doors(k) for k in("se","max","duo","mini")},{"se":ZP+side("se"),"max":ZP+side("max"),"mini":ZP+side("mini"),"duo":OPENDUO+[CO("do-g-o")]+duo22()[45:]}]
+def ten(k,page,frac):   # point 8 again: the band is brought back before every tap on the Menu
+    q=k+"-t"+page; a=[V("live",q+"-o",path=AT[page][0],has="Artificial Minds, home",settle=2.5),V("goto",q+"-goto",part=frac,settle=1)]
+    for i in range(10):
+        n=q+"-%s%d"%("s" if i<5 else "a",i%5); a+=[PULL(n),MID(n+"-before"),TMENU(k,n+"-menu"),IN(n+"-tap","Can Artificial Minds Feel",type="link",settle=2.6,shot=False),S(n+"-there",settle=0),(SW(n+"-swipe") if i<5 else SBACK(n+"-back",settle=2.2,shot=False)),MID(n+"-after")]
+        if i%3==2: a+=[DOWN(n+"-on",y1=.7,y2=.4,speed=700,hold=.15,settle=1,shot=False)]
+    for i in range(2):
+        n=q+"-c%d"%i; a+=[PULL(n),MID(n+"-before"),TMENU(k,n+"-menu"),IN(n+"-tap","Can Artificial Minds Feel",type="link",settle=2.6,shot=False)]
+        for j,c in enumerate(CARDS4[:2]): a+=[DOWN(n+"-r%d"%j,y1=.75,y2=.35,speed=900,settle=1.4,shot=False),PULL(n+"-p%d"%j),TMENU(k,n+"-m%d"%j),IN(n+"-to%d"%j,c,type="link",settle=2.6,shot=True)]
+        for j in range(3): a+=[SBACK(n+"-b%d"%j,settle=2.6,shot=False)]
+        a+=[MID(n+"-after")]
+    return a
+P["ten"]=[{k:SKIP+ten(k,"still",.66) for k in("se","max")},{k:ten(k,"canon",.66) for k in("se","max")}]
 P["nine"][1]["se"]=P["film"][0]["se"]+P["nine"][1]["se"]   # the film comes first in that round
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
