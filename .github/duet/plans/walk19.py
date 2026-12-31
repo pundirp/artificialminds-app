@@ -52,7 +52,7 @@ def hold5():
     a=[GO("law"),MENU("h-o",shot=False),HOLD("h-menu-exp","Experiments",type="button",zone="Site"),HOLD("h-menu-more","Load more",type="button",zone="Site"),S("h-menu-after",settle=1)]
     a+=[PG("law","cr-h","h-p1"),V("list","h-l1",settle=0),HOLD("h-end-more","Load more",type="button"),HOLD("h-share",has="Share this article",type="button"),S("h-share-after",settle=1)]
     a+=[PG("law","appendix","h-p2"),V("list","h-l2",settle=0),HOLD("h-sources",has="Sources",type="button"),S("h-sources-after",settle=1)]
-    a+=[PG("law","fig-map","h-p3"),V("list","h-l3",settle=0,shot=True),HOLD("h-map",has="California",settle=.5),S("h-map-after",settle=1)]
+    a+=[PG("law","fig-map","h-p3"),V("list","h-l3",settle=0,shot=True),HOLD("h-map",has="California",settle=.5),HOLD("h-map2",label="Texas",settle=.5),S("h-map-after",settle=1)]
     a+=[PG("story","humanizers","h-p4"),V("list","h-l4",settle=0,shot=True),HOLD("h-humanize",has="Humanize",type="button"),S("h-humanize-after",settle=1.5)]
     a+=[PG("feel","experiments","h-p5"),DOWN("h-d",y1=.7,y2=.4),V("list","h-l5",settle=0),V("holdwords","h-words",seconds=1.1,settle=.6,shot=True)]
     return a

@@ -221,7 +221,7 @@ final class DuetSafari: XCTestCase {
     private func markerNow(_ p: [Item]) -> ((CGRect, Int)?, String) {
         guard let i = p.first(where: { $0.label.hasPrefix("Where you are in the collection") }), let n = i.value.components(separatedBy: CharacterSet.decimalDigits.inverted).first(where: { !$0.isEmpty }).flatMap({ Int($0) }) else { return (nil, "no marker on the page") }
         let want = n <= titles.count ? titles[n - 1] : "?", w = window
-        let names = p.filter { $0.frame.intersects(w) && $0.frame.width > 20 && $0.kind == .staticText && want.hasPrefix(String($0.label.prefix(12))) && $0.label.count > 3 }, pic = p.first { ($0.id == "Zoom the picture" || $0.label.hasPrefix("Zoom") || $0.label.contains(want)) && $0.frame.height > 80 }
+        let names = p.filter { $0.frame.intersects(w) && $0.frame.width > 20 && $0.kind == .staticText && !$0.label.hasPrefix("Picture ") && $0.label.count > 3 && want.replacingOccurrences(of: " ", with: "").contains(String($0.label.filter { !"“” ".contains($0) }.prefix(9))) }, pic = p.first { ($0.id == "Zoom the picture" || $0.label.hasPrefix("Zoom") || $0.label.contains(want)) && $0.frame.height > 80 }
         return ((i.frame, n), "\(i.value), line \(box(i.frame)), \(names.isEmpty ? "NOT ITS NAME, which is '\(want)'" : "its name '\(names[0].label.prefix(40))'"), picture '\(pic?.label.prefix(60) ?? "?")'")
     }
 
