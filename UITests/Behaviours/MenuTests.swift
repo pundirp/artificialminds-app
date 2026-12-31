@@ -172,7 +172,7 @@ final class MenuTests: FingerCase {
             tapQuickly(more, "Load more", times: times)
             let took = Date().timeIntervalSince(began)
             usleep(2_500_000)
-            say("LOOK \(times) taps, \(took) s: article \(app.readerLogo.exists), cards \(articles().count)")
+            say("LOOK \(times) taps, \(took) s: article \(app.readerLogo.exists), cards \(articles().count), \(app.staticTexts["probe"].firstMatch.label)")
         }
         XCTFail("a look")
     }

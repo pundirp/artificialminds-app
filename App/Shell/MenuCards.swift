@@ -23,6 +23,8 @@ struct MenuCards: View {
     @State private var pressing: InkRun?
     /// The new cards take no finger for 0.8 seconds. A second press on Load more opened the article that had come up under it (Duet, 31 December 2026).
     @State private var quiet = false
+    @State private var probe = ""
+    @State private var came: CFTimeInterval = 0
 
     var body: some View {
         let look = MenuCardLook(width: width, size: size, titles: pages.map(\.title))
@@ -51,6 +53,7 @@ struct MenuCards: View {
                     drag.tap {
                         all = true
                         quiet = true
+                        came = CACurrentMediaTime()
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { quiet = false }
                         if !InkPlay.still {
                             let run = InkRun(InkMotion.down.rawValue, InkMotion.down.milliseconds)
@@ -64,6 +67,8 @@ struct MenuCards: View {
                 }
             }
         }
+        .overlay(alignment: .top) { Text(verbatim: "P " + probe).font(.system(size: 6)).allowsHitTesting(false).accessibilityIdentifier("probe") }
+        .simultaneousGesture(DragGesture(minimumDistance: 0, coordinateSpace: .global).onChanged { v in if v.translation == .zero { probe += String(format: "down %.2f; ", CACurrentMediaTime() - came) } })
         .overlay(alignment: .top) {
             if let pressing { LoadMore.Pressing(run: pressing).offset(y: foot) }
         }
@@ -71,7 +76,7 @@ struct MenuCards: View {
 
     private func card(_ page: Piece, _ number: Int, _ look: MenuCardLook) -> some View {
         let active = current == page.id
-        return Button { drag.tap { select(page.url) } } label: {
+        return Button { probe += String(format: "lift %.2f quiet \(quiet) card \(number); ", CACurrentMediaTime() - came); drag.tap { probe += "opens; " } } label: {
             ArticleCard(number: String(number), title: name(page, look), drawing: SiteCard.drawing(for: page), fallback: page.listPicture?.url,
                         form: .upright, open: active)
         }
