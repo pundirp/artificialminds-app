@@ -1,0 +1,417 @@
+{
+"A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html": [
+{
+"n": 1,
+"t": "whether it comes second or tenth. So",
+"c": "second"
+},
+{
+"n": 2,
+"t": "weak. The rule brings the negative matches",
+"c": "brings"
+},
+{
+"n": 3,
+"t": "the negative matches close to zero. The matches",
+"c": "close to"
+},
+{
+"n": 4,
+"t": "ones. The rule brings the negative ones",
+"c": "brings"
+},
+{
+"n": 5,
+"t": "the negative ones close to zero, drawn",
+"c": "close"
+},
+{
+"n": 6,
+"t": "A transformer runs the same layers",
+"c": "runs"
+},
+{
+"n": 7,
+"t": "runs the same layers for every token.",
+"c": "layers"
+}
+],
+"A-Salon-of-Witnesses/who-killed-aldous-finch.html": [
+{
+"n": 8,
+"t": "the real next word. After each batch of guesses, the program adjusted a little.",
+"c": "word. After each batch of guesses, the program adjusted"
+},
+{
+"n": 9,
+"t": "guesses better, and in this first training, getting better at",
+"c": "in this first training,"
+},
+{
+"n": 10,
+"t": "thing it was asked to do.",
+"c": ""
+}
+],
+"AI-future-canon/ai-future-canon.html": [
+{
+"n": 11,
+"t": "a rich man's granddaughter, but it ends",
+"c": "granddaughter,"
+},
+{
+"n": 12,
+"t": "Afghanistan. He adds Stanislav Petrov's near miss. He",
+"c": "Stanislav Petrov's"
+},
+{
+"n": 13,
+"t": "when Patriot missiles shot down friendly aircraft.",
+"c": ""
+}
+],
+"artificial-mind-of-your-own/a-talking-machine-of-your-own.html": [
+{
+"n": 14,
+"t": "week's news, it has usually looked it up.",
+"c": "has usually"
+},
+{
+"n": 15,
+"t": "is what turned GPT-3.5 into ChatGPT, and",
+"c": "GPT-3.5"
+}
+],
+"artificial-minds-and-the-law/artificial-minds-and-the-law.html": [
+{
+"n": 16,
+"t": "Dec 2026 onward, a person injured by a faulty",
+"c": "a person injured"
+},
+{
+"n": 17,
+"t": "with an AI system, unless that is obvious.",
+"c": "system, unless that is obvious."
+}
+],
+"can-artificial-minds-feel/can-artificial-minds-feel.html": [
+{
+"n": 18,
+"t": "a self has failed again and again. Four short experiments",
+"c": "failed again and again."
+},
+{
+"n": 19,
+"t": "one sees only what it is handed.",
+"c": "what"
+},
+{
+"n": 20,
+"t": "and the result often comes back the same.",
+"c": "often comes"
+},
+{
+"n": 21,
+"t": "Hume and the Buddha report a version of",
+"c": "Hume and the Buddha report"
+},
+{
+"n": 22,
+"t": "left. The fourth shows how easily a change or a gap goes unnoticed. The rest of",
+"c": "shows how easily a change or a gap goes unnoticed."
+},
+{
+"n": 23,
+"t": "The Stitched Movie See how easily a change or a gap goes unnoticed.",
+"c": "See how easily a change or a gap goes unnoticed."
+},
+{
+"n": 24,
+"t": "lack the human cortex. Then a 2003 study found that trout with",
+"c": "cortex. Then a 2003 study found"
+},
+{
+"n": 25,
+"t": "took longer to start eating again.",
+"c": "start eating again."
+}
+],
+"did-ai-write-this/a-likely-story.html": [
+{
+"n": 26,
+"t": "such as Binoculars start from this idea and",
+"c": "start from"
+},
+{
+"n": 27,
+"t": "start from this idea and compare two simulators.",
+"c": "idea and compare two simulators."
+},
+{
+"n": 28,
+"t": "A simulator made one",
+"c": "A"
+},
+{
+"n": 29,
+"t": "The first design has known limits. The",
+"c": "first design has"
+},
+{
+"n": 30,
+"t": "design has known limits. The second design",
+"c": "limits."
+},
+{
+"n": 31,
+"t": "is not English. On average, the AI detectors flagged",
+"c": "On average, the"
+},
+{
+"n": 32,
+"t": "Both failures were found in AI detectors from",
+"c": "were found in"
+},
+{
+"n": 33,
+"t": "their own testing.",
+"c": ""
+},
+{
+"n": 34,
+"t": "share of the prose in one document",
+"c": "prose"
+},
+{
+"n": 35,
+"t": "fewer than 300 words of prose.",
+"c": "words of prose."
+},
+{
+"n": 36,
+"t": "to say so. The rule stops applying",
+"c": ""
+},
+{
+"n": 37,
+"t": "models. They must mark AI-written text in",
+"c": "mark"
+},
+{
+"n": 38,
+"t": "in 1887 to marking text by law",
+"c": "marking"
+},
+{
+"n": 39,
+"t": "European rule on marking AI-written text began",
+"c": "marking"
+},
+{
+"n": 40,
+"t": "rule requiring a mark on AI-written text",
+"c": "mark"
+}
+],
+"feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html": [
+{
+"n": 41,
+"t": "Before BM25, the simplest keyword scores weighed",
+"c": "the simplest"
+}
+],
+"folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html": [
+{
+"n": 42,
+"t": "The parameters change a little,",
+"c": "The parameters change"
+},
+{
+"n": 43,
+"t": "to make the loss smaller.",
+"c": "to make"
+},
+{
+"n": 44,
+"t": "make the loss smaller. Then repeat.",
+"c": ""
+},
+{
+"n": 45,
+"t": "update. After each batch of predictions, the parameters change a little, to",
+"c": "batch of predictions, the parameters change"
+},
+{
+"n": 46,
+"t": "make the loss smaller. This repeats millions",
+"c": ""
+},
+{
+"n": 47,
+"t": "is weighed against other pieces. The network",
+"c": ""
+},
+{
+"n": 48,
+"t": "weighed against other pieces. The network works",
+"c": "pieces."
+},
+{
+"n": 49,
+"t": "A transformer weighs the parts of its input",
+"c": "the parts"
+},
+{
+"n": 50,
+"t": "its input against one another. Here it weighs",
+"c": "one another."
+},
+{
+"n": 51,
+"t": "A transformer weighs the parts of its input",
+"c": "the parts"
+},
+{
+"n": 52,
+"t": "its input against one another. Here the input",
+"c": "one another."
+},
+{
+"n": 53,
+"t": "shape from the chain.",
+"c": "chain."
+},
+{
+"n": 54,
+"t": "place of the correct answer.",
+"c": "correct answer."
+},
+{
+"n": 55,
+"t": "place of the correct answer. The company has",
+"c": "correct answer."
+},
+{
+"n": 56,
+"t": "for about 10,000 hours, on shirts and dozens of other jobs, to make one,",
+"c": "hours, on shirts and dozens of other jobs,"
+},
+{
+"n": 57,
+"t": "out how much the loss would change if each parameter moved",
+"c": "the loss would change if"
+},
+{
+"n": 58,
+"t": "make the loss smaller.",
+"c": ""
+}
+],
+"lora-fine-tuning/same-camera-new-lens.html": [
+{
+"n": 59,
+"t": "full copies, and running them all at once would take ten",
+"c": "running them all at once"
+},
+{
+"n": 60,
+"t": "at once would take ten times the memory.",
+"c": "take ten times the memory."
+},
+{
+"n": 61,
+"t": "a rank of at most 16. LoRA is",
+"c": "at most"
+},
+{
+"n": 62,
+"t": "App makers who trained adapters for Apple’s",
+"c": "trained"
+},
+{
+"n": 63,
+"t": "for each version. Apple stopped supporting these adapters with iOS 27.",
+"c": "Apple stopped supporting these adapters with iOS 27."
+},
+{
+"n": 64,
+"t": "The cause is unknown.",
+"c": "unknown."
+},
+{
+"n": 65,
+"t": "model version”, and on iOS 26 app makers trained",
+"c": "on iOS 26"
+},
+{
+"n": 66,
+"t": "26 app makers trained a different adapter",
+"c": "trained"
+}
+],
+"privacy/privacy.html": [
+{
+"n": 67,
+"t": "Last updated: 31 December 2026",
+"c": "31"
+},
+{
+"n": 68,
+"t": "you use it. On your device, the app saves things such as your text size, your",
+"c": "On your device, the app saves things such as your"
+},
+{
+"n": 69,
+"t": "the pictures you keep. It never sends them to us.",
+"c": "keep. It never sends them to us."
+},
+{
+"n": 70,
+"t": "pictures from artificial-minds.org.",
+"c": ""
+},
+{
+"n": 71,
+"t": "does not collect any data.",
+"c": ""
+}
+],
+"site-map/site-map.html": [
+{
+"n": 72,
+"t": "4The Stitched MovieSee how easily a change or a gap goes unnoticed.",
+"c": "MovieSee how easily a change or a gap goes unnoticed."
+}
+],
+"stillpoint/collection.html": [
+{
+"n": 73,
+"t": "Still Point Gallery, artificial-minds.org",
+"c": "Still Point Gallery, artificial-minds.org"
+}
+],
+"stillpoint/stillpoint.html": [
+{
+"n": 74,
+"t": "of the turning world … there the dance",
+"c": "world …"
+}
+],
+"why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html": [
+{
+"n": 75,
+"t": "next word. After millions of guesses the weights shift",
+"c": "millions of guesses"
+},
+{
+"n": 76,
+"t": "a little, so later guesses come out better. Everything",
+"c": "later guesses come"
+},
+{
+"n": 77,
+"t": "a little after millions of guesses. In the fast",
+"c": "millions of guesses."
+}
+]
+}

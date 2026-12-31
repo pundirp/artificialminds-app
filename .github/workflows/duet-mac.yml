@@ -1,9 +1,9 @@
-# Duet, brief 21: real Safari on GitHub's Mac, on the live site. Runs only on a push to duet/walk21 that changes .github/duet/mac.txt.
+# Duet, brief 22, job 4: real Safari on GitHub's Mac, on the live site. Runs only on a push to duet/web22 that changes .github/duet/mac.txt.
 # What was seen goes out sealed and is looked at before any of it is shown.
-name: duet-mac21
+name: duet-web22-mac
 on:
   push:
-    branches: ['duet/walk21']
+    branches: ['duet/web22']
     paths: ['.github/duet/mac.txt']
 permissions:
   contents: read
@@ -16,7 +16,7 @@ jobs:
       - id: p
         run: |
           git init -q src && cd src && git fetch -q --depth 1 "https://github.com/${{ github.repository }}.git" "$GITHUB_SHA" && git checkout -q FETCH_HEAD -- .github/duet
-          python3 -c 'import json; print("sets="+json.dumps([{"n":i,"on":(l[5:].split()[0] if ".py" not in l[5:].split()[0] else "xcode-27"),"jobs":l[l.index("mac21.py"):].strip()} for i,l in enumerate([l for l in open(".github/duet/mac.txt") if l.startswith("set: ")],1)]))' | tee -a "$GITHUB_OUTPUT"
+          python3 -c 'import json; print("sets="+json.dumps([{"n":i,"on":(l[5:].split()[0] if ".py" not in l[5:].split()[0] else "xcode-27"),"jobs":l[l.index("mac22.py"):].strip()} for i,l in enumerate([l for l in open(".github/duet/mac.txt") if l.startswith("set: ")],1)]))' | tee -a "$GITHUB_OUTPUT"
   walk:
     name: Walk
     needs: plan
@@ -28,10 +28,11 @@ jobs:
         run: |
           git init -q . && git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "$GITHUB_SHA" && git checkout -q FETCH_HEAD
           mkdir -p .duet duet-out/round-1/mac
-          SITE=6239efff2ba05d7d1c8c45ef1b21ae3c1c6dcacf
+          SITE=5be1b1f48f1dbfb01d1e34dbb88e3b4a39bc69ff
           git init -q .duet/site && cd .duet/site && git fetch -q --depth 1 https://github.com/pundirp/artificialminds.git "$SITE" && git checkout -q FETCH_HEAD && rm -rf .git
           for f in stillpoint/collection.html stillpoint/data.js can-artificial-minds-feel/c0{1-mirror-search,3-two-reports,5-grammar-trap,9-stitched-movie,8-where-light-begins}.html did-ai-write-this/a-likely-story.html AI-future-canon/ai-future-canon.html A-Salon-of-Witnesses/who-killed-aldous-finch.html artificial-mind-of-your-own/a-talking-machine-of-your-own.html; do
             curl -sL --max-time 20 "https://artificial-minds.org/$f" | cmp -s - "$f" && echo "DUET live = $SITE: $f" || echo "DUET LIVE DIFFERS: $f"; done
+          cp ../../.github/duet/finds.json finds.json   # after the comparison
       - name: Walk
         timeout-minutes: 38
         run: |

@@ -15,6 +15,43 @@ def menu1(go,pages,spy=True,old=False):
         a+=[AX(k+"-ax")]
     return a
 P["menu1"]=[{"sea":menu1("live",["still"],False),"seb":menu1("open",["still"]),"sec":menu1("open",["canon"],True,True)}]
+FI=json.load(open(os.path.dirname(os.path.abspath(__file__))+"/../finds.json"))
+def words():   # the copy: each corrected place in the middle of the window, and what the page says of its place
+    a=[]
+    for f,l in FI.items():
+        for x in l: a+=[V("open","w%02d"%x["n"],path="%s#find-%d"%(f,x["n"]),settle=3,shot=True)]
+        a+=[SPY("w-"+f.split("/")[-1][:12].replace(".","-"))]
+    return a
+FIG9=max(x["n"] for x in FI["why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html"])
+def fig9(): return [V("open","fig9",path="why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#find-%d"%FIG9,settle=3,shot=True),DOWN("fig9-up",y1=.35,y2=.68,hold=.3,speed=700),V("tapxy","fig9-tap",x=.5,y=.45,settle=1.6,shot=True)]
+SPT=lambda l,**k: V("spot","spot-l",**dict({"as":"l","type":"link","bring":True,"settle":0},**(dict(label=l) if l else {}),**k))
+def mends(k):
+    a=[]
+    for r in(1,2):
+        for g in("law","canon","story"): q="h%d-%s"%(r,g); a+=[HOME(),GO(g),HOLD(q+"-share",has="Share this article"),S(q+"-share-later",settle=1),HOME(),GO(g),HOLD(q+"-lens",has="Search the site"),HOME(),GO(g),HOLD(q+"-menu","Menu",type="button")]
+    for l in("Fiction","Nonfiction"):
+        for g in(.2,.35,.5,.7,.9): n="j-%s%d"%(l[:3].lower(),round(g*100)); a+=[HOME(),GO("canon"),SPT(l),SEQ(n,at("#l",0),at("#l",g),apart=True,settle=1.6,shot=True)]
+        n="j-%s-honest"%l[:3].lower(); a+=[HOME(),GO("canon"),SPT(l),SEQ(n,at("#l",0),at("#l",1.35),apart=True,settle=1.6,shot=True)]
+    for h,w in(("Humanize Passage A","a"),("Humanize the mixed","m")):
+        for g in(.2,.35,.5,.8): n="z-%s%d"%(w,round(g*100)); a+=[HOME(),PG("story","humanizers",n+"-p"),SPT(None,has=h,type="button"),SEQ(n,at("#l",0),at("#l",g),apart=True,settle=1.8,shot=True)]
+    a+=[HOME(),PG("story","humanizers","z-hon-p"),SPT(None,has="Humanize Passage A",type="button"),S("z-hon-0"),SEQ("z-honest",at("#l",0),at("#l",1.35),apart=True,settle=1.8,shot=True)]
+    return a
+def human(k):
+    a=[LO(2,"d-open"),T("s","Start",settle=1.5,shot=True)]
+    for i in range(1,9): a+=[G("right" if i%3 else "wrong","d-g%d"%i,shot=True),T("d-n%d"%i,"Next" if i<8 else "See results",settle=1.4,shot=True)]
+    return a
+def turns(k,go="live"):
+    a=[]
+    for page in("still","canon"):
+        a+=[OP(go,page,"t-%s-o"%page)]
+        for f in(.35,.66,.88):
+            q="t-%s%d"%(page,round(f*100)); a+=[TO(q+"-goto",f),MID(q+"-0")]
+            for i,r in enumerate(("left","portrait","right","portrait"),1): a+=[ROT(r),MID(q+"-%d%s"%(i,r[0]))]
+        a+=[ROT("left"),DOWN("t-%s-read"%page,y1=.75,y2=.35,speed=600,hold=.2,settle=1.2,shot=False),MID("t-%s-r0"%page),ROT("portrait"),MID("t-%s-r1"%page),DOWN("t-%s-flick"%page,y1=.8,y2=.25,speed=2200,hold=0,settle=.1,shot=False),ROT("left"),MID("t-%s-f1"%page),ROT("portrait"),MID("t-%s-f2"%page)]
+        if k=="duo": a+=[V("duo","t-unfold",degrees=180,settle=2.5),MID("t-%s-open"%page),V("duo","t-fold",degrees=0,settle=2.5),MID("t-%s-shut"%page)]
+    a+=[SP("t-pic",37),S("t-pic0"),ROT("left"),S("t-pic1"),ROT("portrait"),S("t-pic2")]
+    return a
+P["words"]=[{k:words()+fig9() for k in("se","duo","mini")},{k:SKIP+mends(k)+human(k) for k in("se","duo","mini")},{k:turns(k) for k in("se","duo","mini")}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

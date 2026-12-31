@@ -1,3 +1,4 @@
-Brief 21 in real Safari
-set: xcode-27 mac21.py back2
-try 3
+Brief 22, job 4, in real Safari
+set: xcode-27 mac22.py second jump22 widths keys22
+set: xcode-27 mac22.py pics22
+try 1
