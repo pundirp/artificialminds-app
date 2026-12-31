@@ -3,7 +3,8 @@ import XCTest
 final class ExperimentsTests: FingerCase {
     /// The Mirror Search takes a line typed on the keyboard, after a pause to think too. The box and both buttons stand above the keyboard, after a turn
     /// there and back too, and once the lower one is pressed the last screen has the line, and beside it the one by an artificial mind.
-    func testTheMirrorSearchTakesATypedLineAndFilesIt() {
+    func testTheMirrorSearchTakesATypedLineAndFilesIt() { mirror(rest: 2) }
+    func mirror(rest: Double) {
         launch(environment: ["AM_PROBE": Self.experiment])
         openExperiment("mirror-search")
         answerTheQuestions()
@@ -25,7 +26,7 @@ final class ExperimentsTests: FingerCase {
         // On its side a phone has hardly any room over the keyboard. Back upright all of it is in sight again, with no new letter.
         for side in [UIDeviceOrientation.landscapeLeft, .portrait] {
             turn(side)
-            usleep(2_000_000)                // WebKit moves the page once more when the turn seems over
+            usleep(UInt32(rest * 1_000_000))                // WebKit moves the page once more when the turn seems over
         }
         until("the box and both buttons stand above the keyboard after a turn there and back", within: 6) { parts.allSatisfy { stands($0.0.frame) } }
         press(part: "on")
@@ -38,11 +39,11 @@ final class ExperimentsTests: FingerCase {
         until("words stand on the screen after a scroll") { !pageWordsInSight().isEmpty }
     }
 
-    func testTheMirrorSearchTakesATypedLineAndFilesIt2() { testTheMirrorSearchTakesATypedLineAndFilesIt() }
-    func testTheMirrorSearchTakesATypedLineAndFilesIt3() { testTheMirrorSearchTakesATypedLineAndFilesIt() }
-    func testTheMirrorSearchTakesATypedLineAndFilesIt4() { testTheMirrorSearchTakesATypedLineAndFilesIt() }
-    func testTheMirrorSearchTakesATypedLineAndFilesIt5() { testTheMirrorSearchTakesATypedLineAndFilesIt() }
-    func testTheMirrorSearchTakesATypedLineAndFilesIt6() { testTheMirrorSearchTakesATypedLineAndFilesIt() }
+    func testTheMirrorSearchTakesATypedLineAndFilesIt2() { mirror(rest: 3) }
+    func testTheMirrorSearchTakesATypedLineAndFilesIt3() { mirror(rest: 3) }
+    func testTheMirrorSearchTakesATypedLineAndFilesIt4() { mirror(rest: 4.5) }
+    func testTheMirrorSearchTakesATypedLineAndFilesIt5() { mirror(rest: 4.5) }
+    func testTheMirrorSearchTakesATypedLineAndFilesIt6() { mirror(rest: 7) }
 
     /// Close leaves an experiment and returns to its row in the list, where it stood. So does a swipe back. The button at an experiment's end opens
     /// the essay at the place of the experiments.
