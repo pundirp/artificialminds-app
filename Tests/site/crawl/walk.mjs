@@ -109,7 +109,7 @@ export class Walk {
     if (s.moved) { await this.in(() => siteClock.settle(200)); s = await this.in((n) => siteEyes.spot(n), n); }
     return s;
   }
-async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); await f(); this.heard = await this.in(([k, n]) => siteStep.arrived(k, n), [kind, n]); if (this.t.touch) await this.t.pause(50); }
+  async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); await f(); this.heard = await this.in(([k, n]) => siteStep.arrived(k, n), [kind, n]); if (this.t.touch) await this.t.pause(50); }
   key(k) { return this.sure('keydown', () => this.p.keyboard.press(k)); }
   click(x, y) { const m = this.p; return this.sure('click', async () => { if (this.t.touch) await this.tap(x, y); else { await m.mouse.move(x - 2, y - 1); await m.mouse.move(x, y); await m.mouse.down(); await m.mouse.up(); } }); }
   // Two taps on one place within 0.4 seconds are a double tap, for Safari and for a page that takes the second one away. Both go by the time of the
