@@ -1,4 +1,4 @@
-GO for jobs 1 to 3 now. Job 4 waits for a word: the website's new version is not live yet.
+GO for all jobs. The website's new version is live since 31 December, 17:59 New York, as 5be1b1f.
 
 # Duet, brief 22: four looks that Claude hands over to you
 
@@ -35,9 +35,9 @@ Tools: branch fable/tools-1231-spoken (686d12ad) has the 27 plays on three iPads
 
 The test search-says-the-count on iPad Pro 13, full run 53000864087: in the middle of it the app was no longer running, with no crash report. The second try passed, and so did the next run. Play it 27 times on main (98d64d3d), and look at the system's log for the reason whenever the app's process ends. If all 27 pass, say so.
 
-## Job 4. The website's next version (wait for the commit in the first line)
+## Job 4. The website's new version, 5be1b1f
 
-It has 48 corrected sentences, a new drawing in the toddler essay (Figure 9), and mends of the faults from WALK-19: the held icon in the top bar, Fiction and Nonfiction pressed twice, the second tap on Humanize, the second mouse button in a drag, the name "Human or Machine?" on the closed Duo. New as well: the place stays when a phone is turned in the Canon and in the Still Point collection. Try each of these on iPhone SE, the closed Duo and iPad mini, and in Safari on the Mac. Answer: may the app take these pages in, yes or no.
+It has 48 corrected sentences, a new drawing in the toddler essay (Figure 9), and mends of the faults from WALK-19: the held icon in the top bar, Fiction and Nonfiction pressed twice, the second tap on Humanize, the second mouse button in a drag, the name "Human or Machine?" on the closed Duo. New as well: the place stays when a phone is turned in the Canon and in the Still Point collection. Try each of these on iPhone SE, the closed Duo and iPad mini, and in Safari on the Mac. And the open question of your WALK-21: the Menu button on iPhone SE, deep in the Still Point collection and in the Canon, 17 of 20 taps without an answer. Try it with other tools, other heights of the finger, and with Safari's bar large and small: is it the page, Safari, or the tool? Answer: may the app take these pages in, yes or no.
 
 ## Job 5. The new icon (branch fable/gloss-icon-1231-m54, or the next TestFlight build)
 
