@@ -15,7 +15,8 @@ def pace(k,n,go):   # by the finger, on the live site: reads on, a picture at ea
     return [go(n+"-open",shot=True)]+[DOWN(n+"-%02d"%i,y1=st[1],y2=st[2],speed=800,hold=.15,settle=1.0,shot=True) for i in range(1,st[0])]
 def flicks(k,n,go): return [go(n+"-open")]+[DOWN(n+"-%02d"%i,y1=.8,y2=.25,secs=.1,hold=0,settle=.55,shot=True,plain=False) for i in range(1,18)]
 def feet(n,parts=TH,h=H3): return [CO(n+"-o",h)]+[PARK(n+"-c%d"%i,i,parts[i%len(parts)]) for i in range(9)]+[SPY(n)]
-def tops(n,parts=TH): return [CO(n+"-o",H6)]+[PARK(n+"-c%d"%i,i,parts[i%len(parts)],"top") for i in range(8,-1,-1)]+[SPY(n)]
+AWAY=V("open","away",path="index.html",has="Artificial Minds, home",settle=.6)
+def tops(n,parts=TH): return [AWAY,CO(n+"-o",H6)]+[PARK(n+"-c%d"%i,i,parts[i%len(parts)],"top") for i in range(8,-1,-1)]+[SPY(n)]
 def one(k):
     a=[CO(k+"-first"),SPY(k+"-first"),V("where","w")]
     a+=[CO(k+"-pace-o"),FILM("film-pace"),READ(k+"-pace",pics=True),CUT,SPY(k+"-pace"),READ(k+"-again",most=3),SPY(k+"-again")]
@@ -75,6 +76,7 @@ def calm21(k):
     return a
 P["five"]=[dict({k:(turned(k)[:20] if k!="se" else turned(k)[:40])+away(k)+side(k) for k in("se","max","mini")},duo=duo21()),{k:calm21(k) for k in("se","max","duo","mini")}]
 def slow(n,go=LI): return [go(n+"-o",settle=2.5)]+[DOWN(n+"-%d"%i,y1=.78,y2=.42,speed=600,hold=.2,settle=1.8) for i in range(6)]
+P["six"]=[dict({k:tops(k+"-top")+(turned(k)[:20] if k!="se" else turned(k)[:40]) for k in("se","max","mini")},duo=tops("duo-top")+duo21()),{k:away(k)+side(k) for k in("se","max","mini")},{k:calm21(k)+doors(k) for k in("se","max","duo","mini")},{k:ZP for k in("se","max","mini")}]
 P["film"]=[{"se":SKIP+[FILM("film-one")]+slow("f1")+slow("f2")+[CUT,CO("f3-o"),FILM("film-two"),PARK("f3-c0",0,.9),PARK("f3-c1",1,.9),PARK("f3-c5",5,.9),CUT,SPY("f3")]}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
