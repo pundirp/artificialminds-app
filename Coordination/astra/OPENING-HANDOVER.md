@@ -42,7 +42,7 @@ Seconds from the first growing window until the television begins to show, in tw
 - The white fills the whole window, and then the system fades it into the television in about 0.2 seconds.
 - With the red launch screen a start that goes back to an open picture is red, then white with the app's name, then the picture. That was filmed on the iPhone 17 Pro Max.
 - **The starts to an article, a link, the widget and with Reduce Motion were not filmed with the red or the television launch screen.** The films named so show the white
-  one, because the test tool puts the first build back on the simulator whenever a test starts the app itself. To film them, let the test only tap: no `app.launch()` and no
+  one. The likely cause, not proven: the test tool puts the first build back on the simulator when a test starts the app itself. To film them, let the test only tap: no `app.launch()` and no
   `app.open()` after `simctl install`. For a link that means a tap on a link in another app.
 - The launch storyboard (`App/Resources/LaunchTelevision.storyboard` on the look branch) puts the television where the app draws its first picture, on the iPhone and on the iPad upright.
   An iPad on its side was not filmed. In both mended versions the launch red is brighter
