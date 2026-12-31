@@ -252,16 +252,15 @@ extension FingerCase {
         // The finger goes down over the thing's own column: an iPad's Home has two lists side by side.
         let column = f.isNull ? a.minX + a.width * 0.62 : min(max(f.midX, a.minX + 14), a.maxX - 14)
         // `gain`: how far the list went for each point of the last drag. On a busy machine it glides on a little.
-        var gain: CGFloat = 1, before: CGFloat = 0, stuck = 0, moves = 0, down = true, turned = false, away = false, trail: [Int] = [], why: String?
+        var gain: CGFloat = 1, before: CGFloat = 0, stuck = 0, down = true, turned = false, away = false, trail: [Int] = [], why: String?
         func isGood(_ f: CGRect) -> Bool {
             if f.minY >= clear.minY, f.maxY <= clear.maxY { return isInReach(e) }
             guard f.height > a.height * 0.8, clear.contains(CGPoint(x: clear.midX, y: f.midY)), isInReach(e) else { return false }
             if f.height <= clear.height { say("\(what): \(Int(f.height)) points high in a room of \(Int(a.height)), its middle is in reach, \(Int(max(a.minY - f.minY, f.maxY - a.maxY, 0))) points of it are cut off") }
             return true
         }
-        // On a busy machine two moves took all of the 45 seconds. They end the search after five.
-        while Date() < end || moves < 5, stuck < 4 {
-            moves += 1
+        // On a busy machine a long list and two moves took all of the 45 seconds. They end the search after five moves toward the thing.
+        while Date() < end || (!f.isNull && trail.count < 5), stuck < 4 {
             guard !f.isNull, f.height > 1 else {
                 // Not made yet: a long list makes its rows as they come near. Down to the list's end, then up once.
                 let before = look(a)
