@@ -23,11 +23,13 @@ final class ExperimentsTests: FingerCase {
         let over = window.divided(atDistance: foot, from: .minYEdge).remainder.divided(atDistance: max(4, keys.frame.minY - foot), from: .minYEdge).slice
         XCTAssertLessThan(share(of: over) { abs($0 - 252) < 3 && abs($1 - 238) < 3 && abs($2 - 235) < 3 }, 0.01, "no pink of a pulled page stands over the keyboard")
         // On its side a phone has hardly any room over the keyboard. Back upright all of it is in sight again, with no new letter.
-        for side in [UIDeviceOrientation.landscapeLeft, .portrait] {
-            turn(side)
-            usleep(2_000_000)                // WebKit moves the page once more when the turn seems over
-        }
+        turn(.landscapeLeft)
+        let way = turnAndWatch(.portrait, field, for: 5)     // WebKit moves the page once more when the turn seems over
         until("the box and both buttons stand above the keyboard after a turn there and back", within: 6) { parts.allSatisfy { stands($0.0.frame) } }
+        // The box went under the app's bar for half a second there, and came back.
+        let last = field.frame, there = way.firstIndex { abs($0.minY - last.minY) < 2 && abs($0.width - last.width) < 2 } ?? way.count
+        say("the box in \(way.count) looks after the turn: \(way.map { Int($0.minY) })")
+        XCTAssertEqual(way[there...].filter { abs($0.minY - last.minY) > 2 }.map { Int($0.minY) }, [], "once the box stands at \(Int(last.minY)) after the turn it stays there")
         press(part: "on")
         goes(keys, "the keyboard, on the last screen")
         let pair = pageSays()["pair"] as? [String] ?? []

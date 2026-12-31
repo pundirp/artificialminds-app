@@ -6,6 +6,8 @@ import AMCore
 enum BridgeEvent {
     case ready(headings: [(id: String, text: String, level: Int)])
     case place(ReadingPlace)
+    /// Where the reader is while the page still moves.
+    case passing(ReadingPlace)
     case restoredPosition(headingID: String?, progress: Double)
     case book(Bool)
     /// A part of the appendix stands open, or none does.
@@ -443,21 +445,30 @@ struct SiteWebView: UIViewRepresentable {
       apply(initial);
       window.__amExperimentType = apply;
       // After a turn with the keyboard up WebKit moves the page once more, when the page has already put its field in sight and no resize
-      // comes: the field stood under the app's bar until the next letter. So once all is still the field is brought into sight here. The page
+      // comes: the field stood under the app's bar until the next letter. So the field is brought into sight here. The page
       // does not always do it: it goes by visualViewport.pageTop, which on an iPhone SE can still have an older place.
-      let turned = 0, still = 0, wide = window.innerWidth;
-      function settle() {
-        if (wide !== window.innerWidth) { wide = window.innerWidth; turned = Date.now(); }
+      // A field that stood in sight after the turn is put back at once, where it stood: after a wait it was seen to go and to come (31 December 2026).
+      // One that did not is brought there when all is still.
+      let turned = 0, still = 0, wide = window.innerWidth, stood = null, back = 0;
+      function settle(e) {
+        if (wide !== window.innerWidth) { wide = window.innerWidth; turned = Date.now(); stood = null; back = 0; }
         if (Date.now() - turned > 5000) return;
         clearTimeout(still);
-        still = setTimeout(function() {
-          const field = document.activeElement;
-          if (!field || field.tagName !== 'TEXTAREA') return;
+        const field = document.activeElement;
+        if (!field || field.tagName !== 'TEXTAREA') return;
+        function out() {
           const at = field.getBoundingClientRect(), room = window.visualViewport ? window.visualViewport.height : window.innerHeight;
           const gap = Math.max(0, Math.min(8, (room - at.height) / 2));     // in a low room 8 points over the field push it out below
-          const by = at.top < 0 ? at.top - gap : at.bottom > room && at.height < room ? at.bottom - room + gap : 0;
-          if (by) window.scrollTo({top: window.scrollY + by, behavior: 'instant'});
-        }, 400);
+          return at.top < 0 ? at.top - gap : at.bottom > room && at.height < room ? at.bottom - room + gap : 0;
+        }
+        const by = out();
+        if (!by) stood = field.getBoundingClientRect().top;
+        else if (e.type === 'scroll' && stood !== null && back < 5) {
+          back++;
+          window.scrollTo({top: window.scrollY + field.getBoundingClientRect().top - stood, behavior: 'instant'});
+          return;
+        }
+        still = setTimeout(function() { const by = out(); if (by) window.scrollTo({top: window.scrollY + by, behavior: 'instant'}); }, 400);
       }
       window.addEventListener('resize', settle);
       window.addEventListener('scroll', settle, {passive: true});
@@ -1156,7 +1167,7 @@ struct SiteWebView: UIViewRepresentable {
                                                     fraction: fraction, progress: progress)
                 }
                 lastPlace = place
-                parent.onEvent(.place(place))
+                parent.onEvent(body["moving"] as? Bool == true ? .passing(place) : .place(place))
             case "bars":
                 // Bars never hide while VoiceOver, Voice Control or Switch Control runs.
                 if UIAccessibility.isVoiceOverRunning || UIAccessibility.isSwitchControlRunning { return }

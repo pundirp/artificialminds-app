@@ -352,7 +352,7 @@
     p.fire('resize');
     p.advance(2500);
     const final = start + step * count;
-    const saves = p.posted.filter(m => m.type === 'place');
+    const saves = p.posted.filter(m => m.type === 'place' && !m.moving);
     const label = 'slow scroll by ' + step + ' px';
     check(label + ' after rotation', p.env.scrollY, final - 230);
     check(label + ' saved once after first place', saves.length, 2);
@@ -406,7 +406,9 @@
     check('no full scans during paragraph gaps', scans, 0);
     check('bounded geometry calls per frame', Number(reads <= 1200 && probes <= 1200), 1);
     p.advance(300);
-    const saves = p.posted.filter(m => m.type === 'place');
+    const saves = p.posted.filter(m => m.type === 'place' && !m.moving), onTheWay = p.posted.filter(m => m.type === 'place' && m.moving);
+    check('long glide tells its place on the way, at most every 0.4 seconds', onTheWay.length > 5 && onTheWay.length < 60, true);
+    check('and each time a later one', onTheWay.every((m, i) => !i || m.path[0] > onTheWay[i - 1].path[0]), true);
     check('long glide sends one final place', saves.length, 1);
     check('long glide saves the final paragraph', saves[0].path[0], Math.floor((21202 + 599 * 23 + 80) / 40));
     p.scroll(34995); // Reading line 35075 lies between paragraphs 876 and 877.

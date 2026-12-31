@@ -31,6 +31,9 @@ plant('uncarved-drawing-on-a-card', 'card-drawings', 'The card of article 2 has 
 plant('place-lost-under-picture-script', 'reader-place', 'The place is lost where a picture stands at the top: the fault of build 17',
       ('Contract/reader.js', 'Math.min(1, (readingLine - r.top) / r.height)', 'Math.min(1, Math.max(0, (readingLine - r.top) / r.height))'),
       says='FAIL')
+plant('place-told-at-rest-alone', 'kept-places', 'A page that goes on moving does not tell its place on the way',
+      ('Contract/reader.js', 'if (now - movingSince < 400 ||', 'if (now ||'),
+      says='tells its place 0 times on the way')
 plant('pin-stays-on-the-card', 'kept-places', "The pin that moves on a witness card is never taken away, and lies over the card's own",
       ('Pages/939ec25399a6ffa0ef99.html', 'pin.remove();if(!stroke)', 'if(!stroke)'),
       says='the pin still lies over card')
@@ -127,6 +130,9 @@ plant('a-stretch-is-not-drawn', 'ReadingTests/testAnEssayCanBeReadToItsEnd', 'A 
 plant('quit-loses-place', 'ReadingTests/testAQuitKeepsThePlaceAndTheTextSize', "The reader's place is gone after a quit",
       ('App/Shell/AppModel.swift', 'if let d = try? Data(contentsOf: AppPaths.places), let', 'if TestSwitch.plant != "quit-loses-place", let d = try? Data(contentsOf: AppPaths.places), let'),
       says='another height|is not on the page')
+plant('place-written-late', 'ReadingTests/testAQuitKeepsThePlaceAndTheTextSize', 'The place that was told is written five seconds later: an app that ends in front has lost it',
+      ('App/Shell/AppModel.swift', 'let wait = 0.5 - Date()', 'let wait = (TestSwitch.plant == "place-written-late" ? 5.0 : 0.5) - Date()'),
+      says='where the page was thrown to')
 plant('page-moves-a-point', 'ReadingTests/testAPageHoldsStillAfterItOpens', "The page moves by a point after it has opened: the owner's comment on build 11", says='with no finger on it', switches=('-uiTestingOld', 'NUDGE'))
 plant('back-is-60-points-off', 'LinksTests/testALinkToAnotherEssayComesBackToTheSamePoint', 'Coming back from a link, the page stands 60 points off',
       ('App/Reader/SiteWebView.swift', '            parent.onEvent(.navigate(route))\n            return .cancel\n', '            if TestSwitch.plant == "back-is-60-points-off" { webView.scrollView.contentOffset.y += 60 }\n            parent.onEvent(.navigate(route))\n            return .cancel\n'),

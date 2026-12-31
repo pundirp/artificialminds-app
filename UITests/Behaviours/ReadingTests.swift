@@ -92,6 +92,15 @@ final class ReadingTests: FingerCase {
         let size = growth(before, lineWidths())
         XCTAssertEqual(size, 1, accuracy: 0.02, "after the quit the letters are as large as the reader chose, not \(size) times that")
         standsWhereItStood(mark, "after the quit")
+
+        // The app ends in front, right after the page was thrown on. The place was told at rest alone and written every two seconds.
+        for _ in 0..<3 { flick() }
+        endInFrontAndComeBack()
+        pageShown(.likelyStory, within: Self.patienceAtStart)
+        sleep(1)
+        let left = pageItems().first { $0.type == .staticText && $0.label == mark.label }?.frame.maxY ?? 0
+        say("after an end in front the paragraph from before the throw ends at \(Int(left))")
+        XCTAssertLessThan(left, window.minY - window.height / 2, "the essay comes back where the page was thrown to, and not where it had stood before")
     }
 
     /// An update that changed an article keeps the reader's place in it. The reader of the Law stops at the heading

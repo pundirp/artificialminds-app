@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-31T17:54:45Z",
+ "generated": "2026-12-31T22:59:27Z",
  "site": "https://artificial-minds.org/",
  "pieces": [
   {
@@ -9,7 +9,7 @@
    "title": "Still Point Gallery",
    "url": "https://artificial-minds.org/stillpoint/stillpoint.html",
    "date": "2026-05",
-   "modified": "2026-12-08",
+   "modified": "2026-12-31",
    "description": "AI art to look at slowly: Still Point Gallery holds 99 pictures made by eight artificial minds, Opus 4.8, Fable 5.0, Fable 5.1, Fable 5.2, Astra, Astra 6.3, Opus 5.5 and Nano Banana, selected and ordered by Pundir.",
    "subtitle": "99 pictures made by eight AI models",
    "card": {
@@ -28,13 +28,13 @@
    "project": "1",
    "status": "live",
    "lang": "en",
-   "hash": "f9d3b496448e6f4e316251f15f51e85a2399c6743cba11a4cf913b20dc7e3e2d",
-   "bytes": 272411,
+   "hash": "5bba68e01629bc3a85496f8875ceee2fc363979470576584327b21cb1924e275",
+   "bytes": 273224,
    "gallery": {
     "url": "https://artificial-minds.org/stillpoint/collection.html",
     "title": "The Collection",
-    "hash": "6317b89b755fed2765fad7801569fe4d79a1ca746d1b54a3b1e4874cca462ada",
-    "bytes": 555300
+    "hash": "9e414b10f7fa4153ffbce2b992e5159a45e9db3de09834be36e96bea15d20214",
+    "bytes": 559227
    }
   },
   {
@@ -43,7 +43,7 @@
    "title": "Can Artificial Minds Feel? Search Me.",
    "url": "https://artificial-minds.org/can-artificial-minds-feel/can-artificial-minds-feel.html",
    "date": "2026-09",
-   "modified": "2026-12-09",
+   "modified": "2026-12-31",
    "description": "Can AI feel, and could anyone tell? An essay in four chapters on machine consciousness, AI sentience and motivation, with five experiments to run on yourself. Nobody knows yet, because every test available fails.",
    "subtitle": "An Essay on AI Consciousness and Sentience",
    "card": {
@@ -62,8 +62,8 @@
    "project": "2",
    "status": "live",
    "lang": "en",
-   "hash": "5ee474f8bca814ef8aa667fbb7fed42e78f9524b58c1def324e0d8995fca64e3",
-   "bytes": 739138,
+   "hash": "5f8d2cd2bd8edc8782937cbdd848afca6184c9f45b99c7018080c347932faa0d",
+   "bytes": 739955,
    "chapters": [
     {
      "num": "I",
@@ -120,8 +120,8 @@
    "label": "Experiment 1",
    "status": "live",
    "lang": "en",
-   "hash": "e8d9070c93658f77c9eb3126a0313d3da15e9fed11a3224a6db6225d640658f2",
-   "bytes": 388329
+   "hash": "502b346a3e74920708c470526da63dd17c7ec974f5aa003da8957a2a96205580",
+   "bytes": 389129
   },
   {
    "id": "human-or-machine",
@@ -149,8 +149,8 @@
    "label": "Experiment 2",
    "status": "live",
    "lang": "en",
-   "hash": "08f5c66465d2a5a9fcb39d761b45e57525b9369d8fc4ee89dee7636d3770d458",
-   "bytes": 359350
+   "hash": "669794666f976460366acf44192ec348b13db7e961e2be826b928eaeaf0e0d53",
+   "bytes": 360968
   },
   {
    "id": "grammar-trap",
@@ -178,8 +178,8 @@
    "label": "Experiment 3",
    "status": "live",
    "lang": "en",
-   "hash": "aa351a2bf4444fba141fb4653971240361442836e7e073222de90c7fd7e0ace9",
-   "bytes": 341897
+   "hash": "bca9b5c783befd200fd87c20583b9f42bb17cfafd29a5001f1738ceef4213cc2",
+   "bytes": 342697
   },
   {
    "id": "stitched-movie",
@@ -189,7 +189,7 @@
    "date": "2026-09",
    "modified": "2026-12-09",
    "description": "One thing in each picture comes and goes. Try to find it. Then close the gaps in three picture strips. It takes about three minutes.",
-   "subtitle": "Check whether experience really runs unbroken.",
+   "subtitle": "See how easily a change or a gap goes unnoticed.",
    "card": {
     "url": "https://artificial-minds.org/can-artificial-minds-feel/sketch-04-stitched-movie-r10.webp",
     "width": 623,
@@ -207,8 +207,8 @@
    "label": "Experiment 4",
    "status": "live",
    "lang": "en",
-   "hash": "762631cce41be92c07c5ced8f0cb52598c9dba4865fa9a26f8a7accb10574786",
-   "bytes": 378509
+   "hash": "4722fcb543f080f5d798cd695952d74be64609c4da8fa04493af4a162cde8c90",
+   "bytes": 379761
   },
   {
    "id": "where-the-light-begins",
@@ -236,8 +236,8 @@
    "label": "Experiment 5",
    "status": "live",
    "lang": "en",
-   "hash": "c878220e7f6ff8d98f2fe0a32f7b42818e3e8e786e1365812f9093e306a306e2",
-   "bytes": 379143
+   "hash": "5fd49dd235f9ef197cdaa1961cf0ca04ebf3fe2867a7d49834083ec8bf1b0099",
+   "bytes": 379943
   },
   {
    "id": "2b",
@@ -245,7 +245,7 @@
    "title": "Artificial Minds and the Law",
    "url": "https://artificial-minds.org/artificial-minds-and-the-law/artificial-minds-and-the-law.html",
    "date": "2026-12-02",
-   "modified": "2026-12-22",
+   "modified": "2026-12-31",
    "description": "Can an AI own property, sue someone or be sued? Four US states have already passed laws saying no. Lawmakers in three more states have gone a step further and filed bills to declare by law that AI is not sentient.",
    "card": {
     "url": "https://artificial-minds.org/artificial-minds-and-the-law/ai-personhood-art/hero-cutter-white-740.webp",
@@ -263,8 +263,8 @@
    "project": "3",
    "status": "live",
    "lang": "en",
-   "hash": "5421012804d48c7ba8d2386ae20e1f6d62a422577c49d9d58dfa0a77d6e1d89b",
-   "bytes": 609474,
+   "hash": "5c21053f463c05c5802ea4501a11fa5d59212846b3858aa5a6d9ac71b9d23bb0",
+   "bytes": 610332,
    "chapters": [
     {
      "num": "1",
@@ -408,7 +408,7 @@
    "title": "Who Learns Faster, a Toddler or a Chatbot?",
    "url": "https://artificial-minds.org/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html",
    "date": "2026-10-08",
-   "modified": "2026-11-28",
+   "modified": "2026-12-31",
    "description": "A toddler starts to talk after hearing about nine million words, and an AI model reads trillions. Inside one chat, though, the model learns a new skill in a minute. AI is slow to learn, quick to catch on.",
    "subtitle": "Why AI needs so much data",
    "card": {
@@ -427,8 +427,8 @@
    "project": "4",
    "status": "live",
    "lang": "en",
-   "hash": "24dd977f28c224f68dcad2bb34e5b95f200370da3f7e3d30040e864af382f0cc",
-   "bytes": 551639,
+   "hash": "c3dcaf173f4addd189d38063f10ceed5e39f62d08e6a92f1629e855fd7eae0b8",
+   "bytes": 552461,
    "chapters": [
     {
      "num": "1",
@@ -481,7 +481,7 @@
    "title": "A Likely Story",
    "url": "https://artificial-minds.org/did-ai-write-this/a-likely-story.html",
    "date": "2026-09-15",
-   "modified": "2026-11-28",
+   "modified": "2026-12-31",
    "description": "Can you tell if AI wrote this? Take the two-passage quiz, then see how accurate AI detectors are, how text watermarks such as SynthID work, and what an editing history really proves.",
    "subtitle": "Did AI Write This? A quiz, AI detectors and watermarks explained",
    "card": {
@@ -500,8 +500,8 @@
    "project": "5",
    "status": "live",
    "lang": "en",
-   "hash": "25e4010149e13db25ab2fb8bcb9d4a35442e71c9fb1ab9514dc3f42e9d210898",
-   "bytes": 967115,
+   "hash": "5fe0e00aaf09a18f2ef3d4f206a3bfc8cb1e0a0dcc7f46e7a6f2520712c7f663",
+   "bytes": 968444,
    "chapters": [
     {
      "num": "1",
@@ -618,7 +618,7 @@
    "title": "A Talking Machine of Your Own",
    "url": "https://artificial-minds.org/artificial-mind-of-your-own/a-talking-machine-of-your-own.html",
    "date": "2026-06",
-   "modified": "2026-12-07",
+   "modified": "2026-12-31",
    "description": "How do large language models work? A plain guide to tokens, weights, transformers and training, then how to run an open AI model free on your own laptop with Ollama or LM Studio.",
    "subtitle": "how LLMs work, run locally",
    "card": {
@@ -637,8 +637,8 @@
    "project": "6",
    "status": "live",
    "lang": "en",
-   "hash": "1e4f1548ddc061ae7f91040d75f2b71ff7c34c7b671dcc20bfbe54bfacb75d6b",
-   "bytes": 563339,
+   "hash": "5dc553abb76c745e5235635e650ad104a6ae108587a3074d86cda668ac4b7829",
+   "bytes": 564153,
    "chapters": [
     {
      "num": "1",
@@ -691,7 +691,7 @@
    "title": "Who Killed Aldous Finch? A Transformer Explainer",
    "url": "https://artificial-minds.org/A-Salon-of-Witnesses/who-killed-aldous-finch.html",
    "date": "2026-07-30",
-   "modified": "2026-11-10",
+   "modified": "2026-12-31",
    "description": "How transformers work, told as a country house murder mystery. Nine witnesses in a row stand for the machine behind ChatGPT, and in the reveal each clue is matched to attention, layers and next word prediction.",
    "card": {
     "url": "https://artificial-minds.org/img/home/16-aldous-finch-manor-700.webp",
@@ -709,8 +709,8 @@
    "project": "7",
    "status": "live",
    "lang": "en",
-   "hash": "e3cbb958269605ef085e93623e7befdd4f8dbd49d079c0e0b0a924628cf91718",
-   "bytes": 363272,
+   "hash": "323aca8c8a6f26edbf202f3882e6c11fbf033c59d064b6b31da3c48a0f4e8833",
+   "bytes": 364134,
    "chapters": [
     {
      "num": "",
@@ -755,7 +755,7 @@
    "title": "How Attention Works in a Transformer",
    "url": "https://artificial-minds.org/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html",
    "date": "2026-10-21",
-   "modified": "2026-12-01",
+   "modified": "2026-12-31",
    "description": "How does attention work in a transformer? A plain, step-by-step explanation of how GPT-2 predicts the next word, with diagrams and the real numbers from the model.",
    "subtitle": "GPT-2 Step by Step, with Real Numbers",
    "card": {
@@ -774,8 +774,8 @@
    "project": "8",
    "status": "live",
    "lang": "en",
-   "hash": "e91f291b5a4aacfbafb65034d2c16752b837fc33efa8c28ff86c77c5333966bf",
-   "bytes": 950133,
+   "hash": "72e199f2eec05a97e5e6b7b539221db044e22dd99cdb06cdf714b09c7247d8e6",
+   "bytes": 951093,
    "chapters": [
     {
      "num": "1",
@@ -873,7 +873,7 @@
    "title": "The AI-Future Canon",
    "url": "https://artificial-minds.org/AI-future-canon/ai-future-canon.html",
    "date": "2026-08",
-   "modified": "2026-11-28",
+   "modified": "2026-12-31",
    "description": "Seventy books that predicted AI, read and ranked by three artificial minds: 14 novels and 56 nonfiction, scored on how much of the AI future each one saw coming and how well it prepares you for it.",
    "subtitle": "70 Books That Predicted AI, Ranked",
    "card": {
@@ -892,8 +892,8 @@
    "project": "9",
    "status": "live",
    "lang": "en",
-   "hash": "bed83963411aece102967718953dcb75efd419146946ef1f722728bfa5bf7656",
-   "bytes": 749155,
+   "hash": "9334f64f736f636a0dca440317ac28a63fc0ec7d4b97ee19a91ff572754d65b3",
+   "bytes": 752792,
    "chapters": [
     {
      "num": "",
@@ -918,7 +918,7 @@
    "title": "Your Order Is on the Truck",
    "url": "https://artificial-minds.org/feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html",
    "date": "2026-10-29",
-   "modified": "2026-12-07",
+   "modified": "2026-12-31",
    "description": "A bakery's flour is late again! Its supplier, All You Knead, has a new AI agent answering customers. The agent says the flour is on a truck. There is no truck. What does it take to give an agent the right facts for a real job?",
    "subtitle": "how a company prepares its data for an AI agent",
    "card": {
@@ -937,8 +937,8 @@
    "project": "10",
    "status": "live",
    "lang": "en",
-   "hash": "59ecc668c07dfda97ed165d68b4e0298cd642cce19b317f9c739daa3243b6b3c",
-   "bytes": 687462,
+   "hash": "392dbaf14ea5056680c9e76b71929ef8bb4ce22ba6d0734d3d4c5c61c23b2080",
+   "bytes": 688306,
    "chapters": [
     {
      "num": "1",
@@ -1014,7 +1014,7 @@
    "title": "Folding a Protein, Folding a Shirt",
    "url": "https://artificial-minds.org/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html",
    "date": "2026-11-11",
-   "modified": "2026-11-28",
+   "modified": "2026-12-31",
    "description": "Deep learning’s most famous win is a folded protein. Its most stubborn chore is a folded shirt. In between, it names songs, forecasts weather and reads a scroll burnt in 79 AD. Look inside a dozen real deep learning networks and see how each one is built.",
    "subtitle": "a dozen deep learning networks and how they are built",
    "card": {
@@ -1033,8 +1033,8 @@
    "project": "11",
    "status": "live",
    "lang": "en",
-   "hash": "9bfb4574c27531e048f9521fefe681d19551c5a1268d946924ba4e07decca36f",
-   "bytes": 691498,
+   "hash": "935627749e12498b2a375acc289fbee1e983bfdc3ae86a2360228502d539b6e1",
+   "bytes": 692392,
    "chapters": [
     {
      "num": "I",
@@ -1138,7 +1138,7 @@
    "title": "Same Camera, New Lens LoRA Fine‑Tuning",
    "url": "https://artificial-minds.org/lora-fine-tuning/same-camera-new-lens.html",
    "date": "2026-11-30",
-   "modified": "2026-12-02",
+   "modified": "2026-12-31",
    "description": "LoRA uses a small adapter to change how an AI model answers. Every AI response shown here comes from fine-tuning runs done specifically for this article.",
    "card": {
     "url": "https://artificial-minds.org/img/home/27-lora-camera-700.webp",
@@ -1156,8 +1156,8 @@
    "project": "12",
    "status": "live",
    "lang": "en",
-   "hash": "04aef11bfe7c675ff9c4fc863795f437febfe366b5d02ae9a99501fbe2cea646",
-   "bytes": 490731,
+   "hash": "5ade7204594b36fb2b3a892f624cf90b1ce9f83b06ab1377ec4f794be2545ba3",
+   "bytes": 491464,
    "chapters": [
     {
      "num": "1",

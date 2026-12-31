@@ -123,6 +123,28 @@ final class PlaceTests: XCTestCase {
         XCTAssertNil(book.continueReading(router: LinkRouter(index: i)))
     }
 
+    /// A place on the way is kept in case the app ends there. A finished essay that the page flies back through is not begun again, one that it
+    /// flies through to its end is not finished, and the appendix does not take the place of the text.
+    func testAPlaceOnTheWayIsKeptAndReadsNothing() throws {
+        let piece = try XCTUnwrap(Fixture.index.pieces.first { $0.id == "3" }), key = SiteURL.key(piece.url)
+        func at(_ progress: Double, end: Bool = false, back: Bool = false) -> ReadingPlace {
+            var p = place(key, progress: progress, at: 1_000); p.atEnd = end; p.inBack = back; return p
+        }
+        let router = LinkRouter(index: Fixture.index)
+        for finished in [false, true] {
+            var book = PlaceBook()
+            book.opened(piece, at: Date(timeIntervalSince1970: 900))
+            book.save(at(0.6, end: finished))
+            var same = book
+            for p in [at(0.1), at(0.9, end: true), at(0.3)] { book.pass(p) }
+            XCTAssertEqual(book.places[key]?.progress, 0.3, "the last place on the way")
+            book.pass(at(0.95, back: true))
+            XCTAssertEqual(book.places[key]?.progress, 0.3, "the appendix does not take its place")
+            book.closed(at: Date(timeIntervalSince1970: 1_100)); same.closed(at: Date(timeIntervalSince1970: 1_100))
+            XCTAssertEqual(book.continueReading(router: router)?.piece.id, same.continueReading(router: router)?.piece.id, "read or not, as at the last rest")
+        }
+    }
+
     func testMovedPlaceFollowsTheNewAddress() {
         var book = PlaceBook()
         book.save(place("https://artificial-minds.org/did-ai-write-this/did-ai-write-this.html", progress: 0.4, at: 10))
