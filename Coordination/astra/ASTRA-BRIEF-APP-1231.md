@@ -4,6 +4,8 @@ You and the owner work on the opening together, and ASTRA-BRIEF-OPENING-1231.md 
 
 Read AGENTS.md, Tests/README.md and Tests/STEWARD.md first if you have not read them this week. The test system is new since 28 December. The newest main is what counts (4a9df21c at 17:12, and it moves).
 
+**Who has what, 31 December, 18:12, so that nothing is made twice.** Claude's app builder has the import of 5be1b1f, the page that jumps after a turn in The Mirror Search, and the place that is lost after a scroll, with their tests in kept-places and the screen tests. Please do not write those: a test of your own that shows the lost place before and after is welcome in your reading of his branch. Claude's website builder has Duet's faults of WALK-21: the late and the stretched pin in Finch, the bar behind the clock in the Canon, the top bar at 150 percent text, and the share card at double text. Everything in jobs 3 and 5 is yours, start there.
+
 ## The jobs, in this order
 
 1. **Read what Claude's builder writes, as the second reader.** He brings the website's new pages (5be1b1f) into the app now, and mends two faults of Duet's WALK-20: the page that jumps after a turn in The Mirror Search on iPhone SE, and the place in an article that is lost when the app ends right after a scroll. His branch begins with fable/ and has the newest commit about "5be1b1f". When its quick check is green, read the difference to main. Does it do what it says, can it break something beside it, do the tests ask the right thing, is anything looser? Write yes or no with reasons into Coordination/astra/READ-<branch>.md on your branch astra/reports.
