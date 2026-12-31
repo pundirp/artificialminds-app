@@ -13,6 +13,11 @@
       "tests": [
         {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testTheMirrorSearchTakesATypedLineAndFilesIt", "places": ["iPhone SE", "iPad Pro 13-inch"]},
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testTheMirrorSearchTakesATypedLineAndFilesIt", "places": ["iPhone Duo folded"]} ] },
+    { "id": "mirror-2", "says": "Scratch 2.", "tests": [ {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testTheMirrorSearchTakesATypedLineAndFilesIt2", "places": ["iPhone SE", "iPhone Duo folded"]} ] },
+    { "id": "mirror-3", "says": "Scratch 3.", "tests": [ {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testTheMirrorSearchTakesATypedLineAndFilesIt3", "places": ["iPhone SE", "iPhone Duo folded"]} ] },
+    { "id": "mirror-4", "says": "Scratch 4.", "tests": [ {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testTheMirrorSearchTakesATypedLineAndFilesIt4", "places": ["iPhone SE", "iPhone Duo folded"]} ] },
+    { "id": "mirror-5", "says": "Scratch 5.", "tests": [ {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testTheMirrorSearchTakesATypedLineAndFilesIt5", "places": ["iPhone SE", "iPhone Duo folded"]} ] },
+    { "id": "mirror-6", "says": "Scratch 6.", "tests": [ {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ExperimentsTests/testTheMirrorSearchTakesATypedLineAndFilesIt6", "places": ["iPhone SE", "iPhone Duo folded"]} ] },
     { "id": "light-begins-by-finger",
       "says": "In Where the Light Begins a finger that moves over the list answers nothing, and one that takes a line's knob carries the line, also in a throw and to the place of the other.",
       "tests": [

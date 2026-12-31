@@ -38,6 +38,12 @@ final class ExperimentsTests: FingerCase {
         until("words stand on the screen after a scroll") { !pageWordsInSight().isEmpty }
     }
 
+    func testTheMirrorSearchTakesATypedLineAndFilesIt2() { testTheMirrorSearchTakesATypedLineAndFilesIt() }
+    func testTheMirrorSearchTakesATypedLineAndFilesIt3() { testTheMirrorSearchTakesATypedLineAndFilesIt() }
+    func testTheMirrorSearchTakesATypedLineAndFilesIt4() { testTheMirrorSearchTakesATypedLineAndFilesIt() }
+    func testTheMirrorSearchTakesATypedLineAndFilesIt5() { testTheMirrorSearchTakesATypedLineAndFilesIt() }
+    func testTheMirrorSearchTakesATypedLineAndFilesIt6() { testTheMirrorSearchTakesATypedLineAndFilesIt() }
+
     /// Close leaves an experiment and returns to its row in the list, where it stood. So does a swipe back. The button at an experiment's end opens
     /// the essay at the place of the experiments.
     func testCloseReturnsToTheSameRow() {
