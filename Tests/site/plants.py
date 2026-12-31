@@ -5,7 +5,8 @@
 FOLDER is read and never changed. The short test's own run looks for each plant, against FOLDER as the site was; a test that the short
 test leaves to the run after a publish is asked by name. A plant that no longer fits says so: the site moved, so move the plant with it. Every
 test of Tests/tree/site/ has one at least. Those with a letter and a number began as the 39 wrong results of the second verifier, of which 32 passed the older tests.
-FAIL is a broken rule, READ a line that a person must read, MISSED nothing. Exit status 0: every plant was seen.
+FAIL is a broken rule, READ a line that a person must read, MISSED nothing. A fault that another test alone sees is not seen, unless the plant names
+that test. A line for a person counts on the planted page alone, since a walk has noise of its own on others. A test that says of itself that it looked at nothing has seen no plant. Exit status 0: every plant was seen.
 """
 import argparse
 import glob
@@ -57,8 +58,9 @@ class S:
 
 
 P=[]
-def p(name,test,page='',engine='chromium'):
-    def keep(f): P.append((name,test,page,engine,f)); return f
+# other: the test that sees the fault where its own test rightly does not. Any other one alone does not count.
+def p(name,test,page='',engine='chromium',other=''):
+    def keep(f): P.append((name,test,page,engine,other,f)); return f
     return keep
 
 # ---- the second verifier's 39 wrong results
@@ -117,9 +119,9 @@ def _(s): s.sub(ABOUT,'<option value="49" data-cc="DE">Germany (+49)','<option v
 def _(s): s.sub(ABOUT,"phone.dataset.e164 = '+' + cc + d;","phone.dataset.e164 = '+' + d;")
 @p('I1: Front page: each closed card shows the title of the card after it','site-outcomes',HOME)
 def _(s): s.sub(HOME,"a.textContent = tt.getAttribute('data-closed') || tt.textContent;","var nx = cols[(cols.indexOf(c) + 1) % cols.length].querySelector('.entry .tt'); a.textContent = nx.getAttribute('data-closed') || nx.textContent;")
-@p('J1: Search: the count of results is twice the number of results','site-outcomes',HOME)
+@p('J1: Search: the count of results is twice the number of results','site-cross',HOME)
 def _(s): s.sub('site-map/search.js',"WORDS.many(total)","WORDS.many(total * 2)")
-@p('J2: Search: the title over a group of results opens the front page of another article','site-outcomes',HOME)
+@p('J2: Search: the title over a group of results opens the front page of another article','site-cross',HOME)
 def _(s): s.sub('site-map/search.js',"    a.href = g.p.url;\n","    a.href = PAGE_OF(g.p.url);\n"); t=s.read('site-map/search.js'); i=t.index('  function group(g) {'); s.write('site-map/search.js',t[:i]+"  function PAGE_OF(u) { return /a-likely-story/.test(u) ? u : u.replace(/[^\\/]+\\/[^\\/]+$/, 'did-ai-write-this/a-likely-story.html'); }\n"+t[i:])
 @p('K1: Site map: two articles have exchanged their addresses','site-link-words',SM)
 def _(s): s.swap(SM,'<h2 class="pt"><a href="../stillpoint/stillpoint.html">','<h2 class="pt"><a href="../can-artificial-minds-feel/can-artificial-minds-feel.html">')
@@ -201,11 +203,11 @@ def _(s): s.sub(C03,"&&stage.classList.contains('turnable')","&&stage.classList.
 def _(s): s.sub(LORA,"    experiments(on);\n","    experiments(false);\n")
 @p('W4: Menu: the line Experiments does not say what it opens','site-layout',LORA)
 def _(s): s.sub(LORA,' aria-controls="am-exp"','')
-@p('W5: The menu is other on every page, and on one a script in it stops every key','site-outcomes',APP)
+@p('W5: The menu is other on every page, and on one a script in it stops every key','site-outcomes',ABOUT)
 def _(s):
     for f in glob.glob(s.d+'/**/*.html',recursive=True):
         f=os.path.relpath(f,s.d); t=s.read(f); a='<nav id="am-mini" class="am-mini"'
-        if a in t: s.write(f,t.replace(a,('<script>addEventListener("keydown",function(e){e.stopImmediatePropagation();e.preventDefault()},true)</script>' if f==APP else '')+a+' data-other="yes"'))
+        if a in t: s.write(f,t.replace(a,('<script>addEventListener("keydown",function(e){e.stopImmediatePropagation();e.preventDefault()},true)</script>' if f==ABOUT else '')+a+' data-other="yes"'))
 SIX='@media (min-width:1200px){#am-mini .am-mini-sec{--c:6!important;--cw:calc((100% - 5*var(--cg))/6)!important}.am-js #am-mini:not(.am-all) .amv-list li:nth-child(n+7){display:none!important}.am-js #am-mini:not(.am-all) .am-more{display:flex!important}/*more*/}'
 @p('W6: Menu: six giant cards on the front page of a wide window','site-layout',HOME)
 def _(s): css(s,HOME,SIX)
@@ -221,7 +223,7 @@ def _(s): css(s,LORA,'@media (min-width:1200px){#am-mini .amv-list li:nth-child(
 def _(s): css(s,HOME,'@media (min-width:1500px){#am-mini .am-more{display:none!important}}')
 @p('W11: Menu: the experiments are as wide as the articles','site-layout',HOME)
 def _(s): css(s,HOME,'@media (min-width:901px){#am-mini .five ol{grid-template-columns:repeat(auto-fill,var(--cw))!important}}')
-@p('W13: Cards: the five at the end of an experiment have a name that the script does not know','site-experiments',C05)
+@p('W13: Cards: the five at the end of an experiment have a name that the script does not know','site-cards',C05)
 def _(s):
     t=s.read(C05); a='<nav class="five" aria-label="The five experiments">'; assert t.count(a)==1
     t=re.sub(r'<style\b.*?</style>',lambda m:re.sub(r'\.five\b',':is(.five,.quint)',m[0]),t.replace(a,a.replace('five"','quint"',1)),flags=re.S); s.write(C05,t)
@@ -315,6 +317,41 @@ def _(s): s.head(ATT,'<style>@media(min-width:1500px){body p{transform:translate
 def _(s): s.head(MIND,'<script>if(matchMedia("(prefers-color-scheme"+": dark)").matches)document.documentElement.style.filter="invert(1)"</script>')
 @p('A search result opens the top of its page','site-search',SM)
 def _(s): s.sub('site-map/search.js',"a2.href = p.url + (l.frag ? '#' + l.frag : '');","a2.href = p.url;")
+@p('A Likely Story: the line of the answer has another name, and the rule that reads it finds nothing','site-cross',STORY)
+def _(s): s.sub(STORY,'rev1line','rev1words',all=True)
+@p('Stats: a year from now the numbers have five figures, and the label of the chart is cut at the left','site-stats-figures',STATS)
+def _(s): s.write(STATS,re.sub(r'l: Math\.max\(narrow \? 28 : 36, [^}]*\) \};','l: narrow ? 28 : 36 };',s.read(STATS)))
+# ---- the pins of the nine witnesses and Ellen's pencil: what a reader must never meet
+@p('Pins: a card in sight waits for ever, without its pin','site-moving-drawings',FINCH)
+def _(s): s.sub(FINCH,"  if(!c.classList.contains('waiting'))return;","  return;")
+@p('Pins: the drawn pin stays beside the one on the paper','site-moving-drawings',FINCH)
+def _(s): css(s,FINCH,'.col .placard .thread-pin{opacity:1!important;transform:translate(26px,8px)}'); s.sub(FINCH,"const gone=()=>{pin.remove();","const gone=()=>{")
+@p('Pins: the words of a card stand lower until its pin is in','site-moving-drawings',FINCH)
+def _(s): css(s,FINCH,'.col .placard.waiting{padding-top:calc(2.65rem + 5px)!important}')
+@p('Pins: the pencil never crosses out the wrong time','site-moving-drawings',FINCH)
+def _(s): css(s,FINCH,'@media screen{.pinned .struck path{stroke-dashoffset:1!important}}'); s.sub(FINCH,"{strokeDashoffset:'0'}","{strokeDashoffset:'1'}")
+@p('Pins: they move for a reader who asked for less motion','site-moving-drawings',FINCH)
+def _(s): s.sub(FINCH,"if(quiet.matches||","if("); s.sub(FINCH,'@media screen and (prefers-reduced-motion:no-preference){\n .placard.pinned','@media screen{\n .placard.pinned')
+@p('Pins: a card moves again when the reader comes back','site-moving-drawings',FINCH)
+def _(s): js(s,FINCH,'if(!matchMedia("(prefers-reduced-motion: reduce)").matches){var o=new IntersectionObserver(function(l){l.forEach(function(e){if(!e.isIntersecting)e.target.dataset.left=1;else if(e.target.dataset.left&&!e.target.matches(".waiting"))e.target.animate([{opacity:.8},{opacity:1}],300)})});document.querySelectorAll(".col .placard").forEach(function(c){o.observe(c)})}')
+@p('Pins: whoever comes by an address sees the closed pin open again','site-moving-drawings',FINCH)
+def _(s): s.sub(FINCH,"if(drawn&&inSight[i])continue;",""); s.sub(FINCH,"c.classList.add('pinned','waiting');io.observe(c);","io.observe(c);setTimeout(()=>c.classList.add('pinned','waiting'),0);"); s.sub(FINCH,"(()=>{\n const cards=","addEventListener('load',()=>setTimeout(()=>{\n const cards="); s.sub(FINCH," addEventListener('beforeprint',stop,{once:true});\n})();"," addEventListener('beforeprint',stop,{once:true});\n},300));")
+@p('Pins: on a phone on its side no card is fastened','site-moving-drawings',FINCH)
+def _(s): s.sub(FINCH,"  if(!c.classList.contains('waiting'))return;","  if(innerHeight<400||!c.classList.contains('waiting'))return;")
+@p('Pins: a card that rests at the foot of the window has no pin','site-moving-drawings',FINCH)
+def _(s): s.sub(FINCH,"else if(v.height)rest(c,place(r));","")
+@p('Pins: in a very low window no card is fastened','site-moving-drawings',FINCH)
+def _(s): s.sub(FINCH,"Math.min(r.height,innerHeight)/2","r.height*.8"); s.sub(FINCH,"else if(v.height)rest(c,place(r));","else if(v.height&&innerHeight>300)rest(c,place(r));")
+@p('Pins: the pencil starts before the pin is done','site-moving-drawings',FINCH)
+def _(s): s.sub(FINCH,"{duration:360,delay:655,","{duration:360,delay:300,")
+@p('Pins: in high contrast the cards move','site-moving-drawings',FINCH)
+def _(s): s.sub(FINCH,"matchMedia('(forced-colors: active)').matches||","")
+@p('Pins: without the script the wrong time has no line through it','site-moving-drawings',FINCH)
+def _(s): css(s,FINCH,'.placard .struck s{text-decoration:none!important}')
+@p('Pins: the blank paper lies beside the closed pin, and a waiting card shows it','site-moving-drawings',FINCH)
+def _(s): s.sub(FINCH,'<clipPath id="am-patch"><rect x="433"','<clipPath id="am-patch"><rect x="493"')
+@p('Pins: on paper the cards have no pin','site-moving-drawings',FINCH)
+def _(s): s.sub(FINCH,'@media screen and (prefers-reduced-motion:no-preference){\n .placard.pinned','@media (prefers-reduced-motion:no-preference){\n .placard.pinned'); s.sub(FINCH," addEventListener('beforeprint',stop,{once:true});\n","")
 @p('The open book cuts its story to one line','site-fits',CANON)
 def _(s): s.head(CANON,'<style>#modalSynopsis{white-space:nowrap!important;overflow:hidden!important}</style>')
 @p('Gallery address opens the picture 7 places on','site-landings',COL)
@@ -465,8 +502,8 @@ def main():
     later = set(re.findall(r"^test\('(site-[\w-]+)', \{.*\blater: true", code, re.M))
     untried = set(json.loads(subprocess.check_output([sys.executable, "-c", "import sys, json; sys.path.insert(0, sys.argv[1]); import test; print(json.dumps(list(test.tree())))", HERE]))) - {x[1] for x in P}
     print(f"{len(P)} plants" + (f"; no plant tries {', '.join(sorted(untried))}" if untried else ", one at least for each test"), flush=True)
-    for k, (name, test, page, engine, change) in enumerate(P):
-        if k * parts // len(P) != part - 1 or f": {name} [" in had or a.words and not any(w.lower() in name.lower() for w in a.words):
+    for k, (name, test, page, engine, other, change) in enumerate(P):
+        if k % parts != part - 1 or f": {name} [" in had or a.words and not any(w.lower() in name.lower() for w in a.words):
             continue
         n, began, out, s, found = n + 1, time.time(), tempfile.mkdtemp(prefix="site-plant-out-"), None, []
         try:
@@ -477,18 +514,19 @@ def main():
             for f in os.listdir(out):
                 if f.endswith(".json"):
                     x = json.load(open(os.path.join(out, f), encoding="utf-8"))
-                    found += [(y["id"], y["says"]) for y in x.get("faults", []) if "could not go on" not in y["says"] and y["key"] != "NOTHING"] + [("site-outcomes", y["says"]) for y in x.get("changes", [])]
+                    found += [(y["id"], y["says"]) for y in x.get("faults", []) if "could not go on" not in y["says"] and not re.search(r"^NOTHING$|\bnever$", y["key"], re.I)] + [("site-outcomes", y["says"]) for y in x.get("changes", []) if y["page"] == page or not page]
             if not os.path.exists(os.path.join(out, engine + ".json")):
                 raise ValueError("the browser did not run: " + (r.stderr or r.stdout).strip()[-300:])
             mine = [y for y in found if y[0] == test]
-            verdict, words = ("READ" if found and all(y[0] == "site-outcomes" for y in found) else "FAIL" if mine else "FAIL BY ANOTHER TEST" if found else "MISSED"), " || ".join(y[1][:230] for y in (mine or found)[:2]) or r.stdout.strip()[-300:]
+            ids = {y[0] for y in found}
+            verdict, words = (("READ" if ids == {"site-outcomes"} else "FAIL") if mine or other in ids else "ANOTHER TEST ALONE" if found else "MISSED"), " || ".join(y[1][:230] for y in (mine or found)[:2]) or r.stdout.strip()[-300:]
         except (AssertionError, AttributeError, ValueError, IndexError) as e:
             verdict, words = "DOES NOT FIT", str(e)[:300]
         finally:
             shutil.rmtree(out, ignore_errors=True)
             if s:
                 shutil.rmtree(s.d, ignore_errors=True)
-        if verdict in ("MISSED", "DOES NOT FIT"):
+        if verdict in ("MISSED", "ANOTHER TEST ALONE", "DOES NOT FIT"):
             bad.append(name)
         read += verdict == "READ"
         line = f"{verdict}: {name} [{', '.join(sorted({y[0] for y in found}))}] {words} ({time.time() - began:.0f} s)"

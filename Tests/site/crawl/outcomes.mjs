@@ -6,11 +6,12 @@ import path from 'node:path';
 import { COMPUTER, PHONE, test } from '../lib/tests.mjs';
 import { inside, parts, serve, signOf, tags } from '../lib/site.mjs';
 import { compare } from './compare.mjs';
+import { hintsFor, THREE } from './pages.mjs';
 import { EYES, Walk } from './walk.mjs';
 
 // A finished walk is kept under the sum of everything the page uses and of the walk's own files: the same page is never walked twice,
 // and a run that was cut off loses one page.
-const OWN = createHash('sha256'); for (const f of ['clock.js', 'eyes.js', 'diff.js', 'walk.mjs', 'pages.mjs', 'checks.mjs', 'stats-data.json', '../lib/reader.mjs', '../lib/facts.mjs', '../../pages/package-lock.json']) OWN.update(fs.readFileSync(new URL(f, import.meta.url)));
+const OWN = createHash('sha256'); for (const f of ['clock.js', 'eyes.js', 'diff.js', 'walk.mjs', 'pages.mjs', 'checks.mjs', 'stats-data.json', 'words.mjs', '../lib/reader.mjs', '../lib/facts.mjs', '../lib/site.mjs', '../files-more.mjs', '../fixed.json', '../../pages/package-lock.json']) OWN.update(fs.readFileSync(new URL(f, import.meta.url)));
 const own = OWN.digest('hex').slice(0, 8);
 export const nameOf = (site, page, engine, width) => `${page.replace(/\.html$/, '').replaceAll('/', '--')}-${engine}-${width}-${signOf(site, page)}-${own}.json`;
 async function walked(t, site, base) {
@@ -18,24 +19,33 @@ async function walked(t, site, base) {
   if (fs.existsSync(kept)) { const w = JSON.parse(fs.readFileSync(kept, 'utf8')); if (kept !== used) put(used, w); return w; }
   const r = base === t.base ? t : t.twin(site, base);
   const w = await new Walk(r).all(); if (r !== t) await r.close();
+  if (r.broke) { t.broke = true; return w; }          // a walk that lost a file to the browser itself is not kept
   put(kept, w); if (kept !== used) put(used, w);
   return w;
 }
 let old = null;                  // the site as it was, given out beside the new one while it is needed
 export const closeOld = () => old?.then((o) => o.close());
 
+// Where something must open over the page and be read. On any other page nothing need open; what does open is read all the same.
+const FEEL = 'can-artificial-minds-feel/', OPENS = [...THREE, 'AI-future-canon/ai-future-canon.html', 'stillpoint/collection.html', 'artificial-mind-of-your-own/a-talking-machine-of-your-own.html', 'artificial-minds-and-the-law/artificial-minds-and-the-law.html at 375'];
 const SECONDS = [[/likely/, 480, 230], [/truck/, 290, 150], [/folding/, 200, 75], [/collection|toddler/, 180, 70], [/law/, 120, 155], [/lora|attention/, 140, 65], [/canon/, 80, 70], [/^index/, 25, 100], [/talking/, 65, 35]];       // the long ones as a phone and as a computer, on GitHub's machines, to share them out
-test('site-outcomes', { pages: (s) => s.pages, on: [COMPUTER, PHONE], also: ['site-reach', 'site-cross', 'site-fits'], limit: 1300000, weight: (page, width) => SECONDS.find(([re]) => re.test(page))?.[width === 375 ? 1 : 2] || 30 }, async (t) => {
+test('site-outcomes', { pages: (s) => s.pages, on: [COMPUTER, PHONE], also: ['site-reach', 'site-cross', 'site-fits'], must: { 'site-fits': OPENS }, limit: 1300000, weight: (page, width) => SECONDS.find(([re]) => re.test(page))?.[width === 375 ? 1 : 2] || 30 }, async (t) => {
   // The page as it was, side by side with the page as it is.
   const other = t.old?.pages.includes(t.page) && signOf(t.old, t.page) !== signOf(t.site, t.page); if (other) old ||= serve(t.old);
   const [w, was] = await Promise.all([walked(t, t.site, t.base), other && old.then((o) => walked(t, t.old, o.base))]);
   const told = async (list, id, key) => { for (const r of list.slice(0, 12)) await t.fault(`${r.what}: ${r.says}`, { id, key: `${key} ${r.what} ${r.says}`.slice(0, 300), shot: false }); if (list.length > 12) await t.fault(`and ${list.length - 12} more like these`, { id, key: key + ' more', shot: false }); };
-  t.did('site-outcomes', w.acts.length); t.did('site-reach', w.found); t.did('site-cross', w.acts.length); t.did('site-fits', 1 + w.boxes); t.did('site-hidden-text', w.acts.length);
+  t.did('site-outcomes', w.acts.length); t.did('site-reach', w.found); t.did('site-cross', w.acts.length); t.did('site-fits', w.read); t.did('site-hidden-text', w.acts.length);
   await told(w.not.filter((n) => !n.known).map((n) => ({ what: `the walk found ${n.what} and could not use it`, says: n.why })), 'site-reach', 'REACH');
-  if (w.lays && !w.boxes) await t.fault(`${w.lays} times something lay open over the page, and the walk never looked whether it lies whole in the window`, { id: 'site-fits', key: 'FITS never', shot: false });
+  if (w.lays && !w.read) await t.fault(`${w.lays} times something lay open over the page, and the walk read no word of it`, { id: 'site-fits', key: 'FITS never', shot: false });
+  // On these three pages the walk opens the menu and Share: both lie over the page.
+  for (const [box, name] of [['#am-mini', 'the menu'], ['#share-panel', 'Share']]) if (THREE.includes(t.page) && !w.opened.includes(box)) await t.fault(`the walk opens ${name} on this page, and never read a word of it (${box}; it read ${w.opened.join(', ') || 'nothing'})`, { id: 'site-fits', key: `LAYS ${name} never`, shot: false });
+  // A rule that never met its part of the page has judged nothing, however long the walk was.
+  for (const part of hintsFor(t.page).check?.parts || []) if (!w.saw.includes(part)) await t.fault(`the rule for this page never met ${part}: it has another name, or if the page no longer has it, take it out of \`parts\` in crawl/checks.mjs`, { id: 'site-cross', key: `RULE never met ${part}`, shot: false });
   await told(w.rules, 'site-cross', 'CROSS'); await told(w.fits, 'site-fits', 'FITS');
   for (const u of w.unmet) await t.fault(`${u.letters} letters stand in the page and no act of a reader brings them out [${u.where} "${u.words.slice(0, 80)}"]`, { id: 'site-hidden-text', key: `NEVER ${u.where} "${u.words.slice(0, 40)}"`, shot: false });
   for (const n of w.notes) t.note(n, 'site-reach');
+  // How many controls each line of `skip` leaves alone: run.mjs prints the sum over all pages.
+  for (const x of w.not) if (x.known) { const k = (t.report.skips ||= {}); (k[x.why] ||= [0, []])[0]++; if (!k[x.why][1].includes(t.page)) k[x.why][1].push(t.page); }
   for (const x of w.trouble) if (!t.trouble.includes(x)) t.trouble.push(x);
   for (const o of w.outside) if (!t.outside.some((x) => x.host === o.host)) t.outside.push(o);
   const titles = t.facts.pages; if (was) for (const says of compare(was, w, (u) => titles[u]?.heading)) t.change(says);
