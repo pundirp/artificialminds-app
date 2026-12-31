@@ -17,7 +17,7 @@ for v in "$w"/*.icon; do
   r "$v" "$b-26" Default 1024 1 --design-generation 26
   for p in "60 3" "60 2" "29 2" "20 2"; do set -- $p; r "$v" "$b-Default-$1@$2" Default "$1" "$2"; done
 done
-for v in b-turned h-scaled; do
+for v in b-turned h-scaled j-scaled-more; do
   for st in Dark TintedLight TintedDark; do r "$w/$v.icon" "$v-$st" "$st" 1024 1; done
   for p in "76 2" "83.5 2" "40 3" "40 2" "29 3" "20 3"; do set -- $p; r "$w/$v.icon" "$v-Default-$1@$2" Default "$1" "$2"; done
   for st in Dark ClearLight ClearDark TintedLight TintedDark; do for p in "60 3" "29 2" "20 2"; do set -- $p; r "$w/$v.icon" "$v-$st-$1@$2" "$st" "$1" "$2"; done; done

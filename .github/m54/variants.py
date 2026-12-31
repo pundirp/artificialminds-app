@@ -22,7 +22,7 @@ def flat(d):
         g["specular"] = False
         for l in g["layers"]: l["glass"] = False
 V = {"a-came": lambda d: None, "b-turned": turn, "c-shell-off": spec(SHELL), "d-pupils-off": spec(PUPILS), "e-glass-off": spec(GLASS),
-     "f-shell-only": spec(PUPILS, GLASS), "g-glass-only": spec(PUPILS, SHELL), "h-scaled": scale(1.06), "i-scaled-shell-off": scale(1.06, SHELL), "j-scaled-pupils-off": scale(1.06, PUPILS), "z-flat": flat}
+     "f-shell-only": spec(PUPILS, GLASS), "g-glass-only": spec(PUPILS, SHELL), "h-scaled": scale(1.06), "i-scaled-shell-off": scale(1.06, SHELL), "j-scaled-more": scale(1.11), "z-flat": flat}
 if __name__ == "__main__":
     for n, f in V.items():
         d = copy.deepcopy(base); f(d)
