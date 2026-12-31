@@ -1,3 +1,5 @@
-The live menu on a Mac, brief 17: does it stay sideways, and the wheel of a mouse
-set: mac17.py wide3840x1200 stay wheel
-try 4
+The live menu on a Mac, brief 17: the widths once more, and Safari by hand
+set: mac17.py wide3840x1200 widths
+set: mac17.py safari hand
+set: mac17.py engine widths
+try 5

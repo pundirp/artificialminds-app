@@ -29,10 +29,10 @@ def burger(w,wait=.6): return press(w,".am-burger",0,wait)
 def scr(w): return w.js("return [screen.width,screen.height,devicePixelRatio]")
 def widths(w,sizes=None):
     s=scr(w); say("SCREEN",s)
-    for a,b in sizes or ((575,700),(820,700),(1024,740)) if s[0]<1200 else ((1280,800),(1440,900),(1920,1000),(2560,1100),(int(s[0]),int(s[1])-40)):
+    for a,b in sizes or ((575,700),(820,700),(1024,740)) if s[0]<1200 else ((1280,800),(1440,900),(1920,1000),(2560,1100),(3200,1100),(3840,1100)):
         size(w,a,b); say("WINDOW asked",a,b)
         for k in ("home","law","c1","truck"):
-            url(w,k); w.js("scrollTo({top:300,behavior:'instant'});return 1"); time.sleep(.3); burger(w); st(w,k+" opened"); w.shot(f"w{a}-{k}-open")
+            url(w,k); w.js("scrollTo({top:300,behavior:'instant'});return 1"); time.sleep(.3); w.js("scrollBy({top:-60,behavior:'instant'});return 1"); time.sleep(.5); burger(w); st(w,k+" opened"); w.shot(f"w{a}-{k}-open")
             if k in("law","truck"): press(w,".am-exp-line"); st(w,k+" line"); w.shot(f"w{a}-{k}-line")
             q=w.js("var m=document.querySelector('#am-mini .am-more');return m&&m.getBoundingClientRect().width>0"); 
             if q: press(w,".am-more"); st(w,k+" more"); w.shot(f"w{a}-{k}-more")
@@ -134,7 +134,26 @@ def stay(w):   # a width drawn quickly and let go: does the menu stay sideways?
                 w.do("POST","/window/rect",{"x":0,"y":25,"width":x,"height":760}); time.sleep(1.0); s=w.js(STATE); v=w.js("var m=document.getElementById('am-mini'),c=getComputedStyle(m);m.scrollLeft=99;var l=m.scrollLeft;m.scrollLeft=0;return [l,c.paddingRight,m.offsetWidth-m.clientWidth,document.documentElement.clientWidth]")
                 if s and (s['side']>0 or v[0]>0): say("    STAYS SIDEWAYS",k,more,s['w'],s['side'],"scrolls by, padding right, bar, page width:",v,s['art'],s['high'],s['room']); w.shot(f"sideways-{k}-{x}")
         say(" ",k,"done")
-JOBS=dict(stay=stay,wheel=wheel,widths=widths,slow=slow,lifts=lifts,keys=keys,closing=closing,contents=contents,ends=ends)
+def hand(w):   # Safari with no driver, a real pointer, pictures of its window. The places come from the driver's own session, in the same window
+    subprocess.run(["swiftc","-O",".github/duet/hand.swift","-o",".duet/hand"]); W0,H0=1020,720; plan=[]
+    P_="""var e=[].filter.call(document.querySelectorAll(arguments[0]),function(e){return e.getBoundingClientRect().width>0})[arguments[1]];if(!e)return null;var r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]"""
+    size(w,W0,H0); top=H0-(w.js("return innerHeight") or 0)+25
+    for k in ("home","law","feel","c1"):
+        url(w,k); a={"burger":w.js(P_,".am-burger",0)}; burger(w)
+        if k=="law": a["line"]=w.js(P_,".am-exp-line",0); press(w,".am-exp-line")
+        a["foot"]=w.js("return document.getElementById('am-mini').scrollTop"); a["art"]=w.js(P_,"#am-mini .amv-list a",1); a["exp"]=w.js(P_,"#am-mini .five a",2); a["more"]=w.js(P_,".am-more",0); plan.append((k,a))
+    say("  top of the page at",top,plan); w.do("DELETE",""); w.p.kill(); time.sleep(1); subprocess.run(["osascript","-e",'tell application "Safari" to quit']); time.sleep(2)
+    H=lambda *x: subprocess.run([".duet/hand",*[str(q) for q in x]]); at=lambda q: (q[0],q[1]+top)
+    def snap(n): mac14.snap(n)
+    subprocess.run(["open","-a","Safari",LIVE+"index.html#toggle-goatcounter"]); time.sleep(8); snap("hand-first"); say(osa('tell application "System Events" to key code 36')); time.sleep(1)
+    say(osa('tell application "System Events" to tell process "Safari" to set position of window 1 to {0, 25}'),osa('tell application "System Events" to tell process "Safari" to set size of window 1 to {%d, %d}'%(W0,H0)),osa('tell application "System Events" to tell process "Safari" to get {position, size} of window 1'))
+    for k,a in plan:
+        subprocess.run(["open","-a","Safari",LIVE+AT[k]]); time.sleep(5); H("click",*at(a["burger"])); time.sleep(1.2); snap("hand-"+k+"-open")
+        if a.get("line"): H("click",*at(a["line"])); time.sleep(1); snap("hand-"+k+"-line")
+        for q in ("art","exp"):
+            if a.get(q): H("glide",10,at(a[q])[1],*at(a[q])); time.sleep(.7); snap(f"hand-{k}-hover-{q}"); time.sleep(.6); snap(f"hand-{k}-hover-{q}2")
+        if a.get("more"): H("click",*at(a["more"])); time.sleep(1); snap("hand-"+k+"-more")
+JOBS=dict(hand=hand,stay=stay,wheel=wheel,widths=widths,slow=slow,lifts=lifts,keys=keys,closing=closing,contents=contents,ends=ends)
 if __name__=="__main__":
     sys.argv[1].startswith("wide") and wide(*map(int,sys.argv[1][4:].split("x"))); w=E() if sys.argv[1]=="engine" else R(); say("Browser",w.js("return navigator.userAgent")); quiet(w)
     for j in sys.argv[2:]:
@@ -142,5 +161,5 @@ if __name__=="__main__":
         try: JOBS[j](w)
         except Exception as e: say("  STOPPED",j,type(e).__name__,str(e)[:200])
         say("  took",round(time.time()-t),"s")
-    if not isinstance(w,E): w.do("DELETE","")
+    if not isinstance(w,E) and "hand" not in sys.argv: w.do("DELETE","")
     w.p.kill(); say("END")
