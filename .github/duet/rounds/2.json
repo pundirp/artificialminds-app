@@ -360,6 +360,16 @@
 "shot": false
 },
 {
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
+"shot": false
+},
+{
 "do": "tap",
 "name": "z3-first",
 "id": "experiment-grammar-trap",
@@ -462,6 +472,16 @@
 "label": "Experiments",
 "type": "button",
 "settle": 1.0,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
 "shot": false
 },
 {
@@ -606,6 +626,16 @@
 "label": "Experiments",
 "type": "button",
 "settle": 1.0,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
 "shot": false
 },
 {
@@ -1106,6 +1136,16 @@
 "shot": false
 },
 {
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
+"shot": false
+},
+{
 "do": "tap",
 "name": "v3-first",
 "id": "experiment-grammar-trap",
@@ -1226,6 +1266,16 @@
 "label": "Experiments",
 "type": "button",
 "settle": 1.0,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
 "shot": false
 },
 {
@@ -1400,6 +1450,16 @@
 "label": "Experiments",
 "type": "button",
 "settle": 1.0,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
 "shot": false
 },
 {
@@ -2124,6 +2184,16 @@
 "shot": false
 },
 {
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
+"shot": false
+},
+{
 "do": "tap",
 "name": "ag0",
 "id": "experiment-where-the-light-begins",
@@ -2217,6 +2287,16 @@
 "shot": false
 },
 {
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
+"shot": false
+},
+{
 "do": "tap",
 "name": "ag1",
 "id": "experiment-where-the-light-begins",
@@ -2293,6 +2373,16 @@
 "label": "Experiments",
 "type": "button",
 "settle": 1.0,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
 "shot": false
 },
 {
@@ -2389,6 +2479,16 @@
 "shot": false
 },
 {
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
+"shot": false
+},
+{
 "do": "tap",
 "name": "ag3",
 "id": "experiment-where-the-light-begins",
@@ -2465,6 +2565,16 @@
 "label": "Experiments",
 "type": "button",
 "settle": 1.0,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
 "shot": false
 },
 {
@@ -2558,6 +2668,16 @@
 "label": "Experiments",
 "type": "button",
 "settle": 1.0,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
 "shot": false
 },
 {
@@ -2648,6 +2768,16 @@
 "shot": false
 },
 {
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
+"shot": false
+},
+{
 "do": "tap",
 "name": "ag0",
 "id": "experiment-where-the-light-begins",
@@ -2741,6 +2871,16 @@
 "shot": false
 },
 {
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
+"shot": false
+},
+{
 "do": "tap",
 "name": "ag1",
 "id": "experiment-where-the-light-begins",
@@ -2817,6 +2957,16 @@
 "label": "Experiments",
 "type": "button",
 "settle": 1.0,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
 "shot": false
 },
 {
@@ -2913,6 +3063,16 @@
 "shot": false
 },
 {
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
+"shot": false
+},
+{
 "do": "tap",
 "name": "ag3",
 "id": "experiment-where-the-light-begins",
@@ -2989,6 +3149,16 @@
 "label": "Experiments",
 "type": "button",
 "settle": 1.0,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
 "shot": false
 },
 {
@@ -3082,6 +3252,16 @@
 "label": "Experiments",
 "type": "button",
 "settle": 1.0,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
 "shot": false
 },
 {
@@ -3515,6 +3695,16 @@
 "shot": false
 },
 {
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
+"shot": false
+},
+{
 "do": "tap",
 "name": "nl3-first",
 "id": "experiment-grammar-trap",
@@ -3617,6 +3807,16 @@
 "label": "Experiments",
 "type": "button",
 "settle": 1.0,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
 "shot": false
 },
 {
@@ -3761,6 +3961,16 @@
 "label": "Experiments",
 "type": "button",
 "settle": 1.0,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
 "shot": false
 },
 {
@@ -3993,6 +4203,16 @@
 "label": "Experiments",
 "type": "button",
 "settle": 1.0,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
 "shot": false
 },
 {

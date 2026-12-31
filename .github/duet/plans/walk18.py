@@ -11,7 +11,7 @@ PATH={v:k for k,v in Y["PAGE"].items()}
 # ---- a step of the website's walks as a step in the app ----
 NATIVE={"rotate","duo","film","cut","home","wait","quit"}
 def XP(i,n,**k):   # an experiment from the list of the tab Experiments
-    return [w.ROOT,dict(w.tab("Experiments","e",shot=False),settle=1.0),w.T(n,id="experiment-"+ID[i],wait=5,settle=2.0,**k)]
+    return [w.ROOT,dict(w.tab("Experiments","e",shot=False),settle=1.0)]+([{"do":"drag","y1":.7,"y2":.45,"seconds":.5,"hold":.2,"name":"up","settle":.6,"shot":False}] if i>2 else [])+[w.T(n,id="experiment-"+ID[i],wait=5,settle=2.0,**k)]
 def conv(steps,opener=XP,side=False):
     out=[]
     for s in steps:
@@ -268,6 +268,17 @@ def apple():
     return R
 P["apple"]=apple()
 P["apple"][3]["ipad"]=P["apple"][3]["ipad"]
+def nextafter():   # iPhone SE at the largest ordinary text: Next stands under the edge; a scroll by hand, a rest, then the press
+    a=[w.ROOT,w.HOST("textsize","extra-extra-extra-large"),w.WAIT(1)]+XP(2,"na")+conv([y.T("s","Start",settle=1)])
+    for j,r in enumerate((0,.4,1.0,2.0,0,1.0)):
+        a+=conv([y.V("card","na%d-g"%j,want="right",settle=1.6)])+[PG("dragfrom","na%d-up"%j,has="Who wrote this?",type="text",dy=-330,secs=.35,settle=r,shot=False) if False else PG("drag","na%d-up"%j,y1=.75,y2=.2,speed=1200,settle=r,shot=False),PG("quick","na%d-next"%j,label="Next",settle=1.3,shot=True),PG("read","na%d-r"%j,texts=["of 8"])]
+    return a+[w.ROOT,w.HOST("textsize","large")]
+def empty3():   # an empty line on the smallest phone
+    a=[]
+    for j in (1,2,3): a+=XP(1,"em%d"%j)+conv([y.T("s","Start",settle=1)]+y.steps1(6)+([y.T("em%d-field"%j,type="field",settle=1.3)] if j<3 else [])+[y.T("em%d-both"%j,"See both lines",settle=1.4,shot=True),y.V("list","em%d-l"%j,settle=0)])
+    return a+[w.ROOT]
+def solo(): return XP(4,"so")+conv([y.T("s","Start",settle=.1),y.V("film","film-solo",settle=12),y.V("cut","c")])
+P["cards2"]=[{"max":P["cards"][0]["max"],"duo":P["cards"][0]["duo"],"se":A_+nextafter()+empty3()},{"max":P["cards"][1]["max"],"duo":P["cards"][1]["duo"],"se":[]},{"max":P["cards"][2]["max"],"duo":P["cards"][2]["duo"],"se":[]},{"max":solo(),"duo":[],"se":[]},{"se":solo(),"max":[],"duo":[]}]
 def write(name,out,live=False):
     R=P[name]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)
