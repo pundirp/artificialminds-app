@@ -23,7 +23,7 @@ SITE = None
 
 F='can-artificial-minds-feel/'
 C01,C03,C05,C08,C09=[F+x+'.html' for x in ('c01-mirror-search','c03-two-reports','c05-grammar-trap','c08-where-light-begins','c09-stitched-movie')]
-CANON='AI-future-canon/ai-future-canon.html';COL='stillpoint/collection.html';SP='stillpoint/stillpoint.html';LAW='artificial-minds-and-the-law/artificial-minds-and-the-law.html'
+ESSAY=F+'can-artificial-minds-feel.html';CANON='AI-future-canon/ai-future-canon.html';COL='stillpoint/collection.html';SP='stillpoint/stillpoint.html';LAW='artificial-minds-and-the-law/artificial-minds-and-the-law.html'
 TRUCK='feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html';STORY='did-ai-write-this/a-likely-story.html';STATS='stats/stats.html';MIND='artificial-mind-of-your-own/a-talking-machine-of-your-own.html'
 FOLD='folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html';LORA='lora-fine-tuning/same-camera-new-lens.html';TOD='why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html'
 ATT='A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html';FINCH='A-Salon-of-Witnesses/who-killed-aldous-finch.html';PRIV='privacy/privacy.html';APP='app/app-support.html';ABOUT='about/about.html';HOME='index.html';SM='site-map/site-map.html'
@@ -217,6 +217,35 @@ def _(s): css(s,LORA,'@media (min-width:1200px){#am-mini .amv-list li:nth-child(
 def _(s): css(s,HOME,'@media (min-width:1500px){#am-mini .am-more{display:none!important}}')
 @p('W11: Menu: the experiments are as wide as the articles','site-layout',HOME)
 def _(s): css(s,HOME,'@media (min-width:901px){#am-mini .five ol{grid-template-columns:repeat(auto-fill,var(--cw))!important}}')
+@p('W13: Cards: the five at the end of an experiment have a name that the script does not know','site-experiments',C05)
+def _(s):
+    t=s.read(C05); a='<nav class="five" aria-label="The five experiments">'; assert t.count(a)==1
+    t=re.sub(r'<style\b.*?</style>',lambda m:re.sub(r'\.five\b',':is(.five,.quint)',m[0]),t.replace(a,a.replace('five"','quint"',1)),flags=re.S); s.write(C05,t)
+@p('W14: Cards: at the end of every article they stand still','site-cards',LORA)
+def _(s): s.sub(LORA,".cr .cr-list a[href], #am-mini","#am-mini")
+@p('W16: Cards: one list in the middle of the essay stands still','site-cards',ESSAY)
+def _(s): s.sub(ESSAY,", .cards:not(.solo) > a.card[href]","")
+@p('W15: Cards: they rise for a reader who asked for less motion','site-cards',LORA)
+def _(s): s.sub(LORA,"const still=matchMedia('print, (prefers-reduced-motion: reduce), (forced-colors: active)')","const still=matchMedia('print')"); s.sub(LORA,"@media print, (prefers-reduced-motion:reduce), (forced-colors:active) {\n  :is(#am-mini.am-mini a,a).pm-card {--pm-wall","@media print {\n  :is(#am-mini.am-mini a,a).pm-card {--pm-wall")
+# The night of 30 December: what the owner found, and no test had looked for.
+@p('Y1: Experiments: the black buttons do not answer to the mouse','site-experiments',C03)
+def _(s): css(s,C03,'main .am-soft.am-black::before{background:#141414!important}')
+@p('Y2: Experiments: a quick press is not seen before the screen changes','site-experiments',C03)
+def _(s): s.sub(C03,'if(again.has(e)||!e.isTrusted)return;','return;')
+@p('Y3: Experiments: the way on stands there grey before it can be pressed','site-experiments',C08)
+def _(s): css(s,C08,'.ways>[aria-disabled=true]{visibility:visible!important;opacity:.5!important}')
+@p('Y4: Human or Machine: Next takes its place when it comes, and the page moves','site-experiments',C03)
+def _(s): css(s,C03,'#next[aria-disabled=true]{display:none!important}.ways{min-height:0!important}#pair{margin-top:0}.board:has(#next[aria-disabled=true]) #pair{margin-top:12px!important}')
+@p('Y5: Human or Machine: the question stands over every card','site-experiments',C03)
+def _(s): s.sub(C03,"classList.toggle('asks',i===0)","classList.add('asks')")
+@p('Y6: Stitched Movie: the clock has a smaller type than the words beside it','site-experiments',C09)
+def _(s): css(s,C09,'#clock{font-size:14px!important}')
+@p('Y7: Gallery: the marker goes back when the window loses the focus for a moment','site-gallery-finger',COL)
+def _(s): s.sub(COL,"    function putDown(){","    window.addEventListener('blur', function(){ if(scrubbing){ letGo(); ghostOff(); } });\n    function putDown(){")
+@p('Y8: Gallery: a drag past the end of the line closes the picture','site-gallery-finger',COL)
+def _(s): s.sub(COL,"      var off = strayed(e);","      var off = false; strayed(e);")
+@p('Y9: Gallery: the marker stands one picture beside its place','site-gallery-finger',COL)
+def _(s): s.sub(COL,"calc(' + INSET + 'px + (100% - ' + (2 * INSET) + 'px) * ' + ((n - 1) / Math.max(1, TOTAL - 1)).toFixed(6)","calc(' + INSET + 'px + (100% - ' + (2 * INSET) + 'px) * ' + (Math.max(0, n - 2) / Math.max(1, TOTAL - 1)).toFixed(6)")
 @p('W2: The menu is other on every page, and on one a word outside of it as well','site-outcomes',APP)
 def _(s):
     for f in glob.glob(s.d+'/**/*.html',recursive=True):

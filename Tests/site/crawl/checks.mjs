@@ -222,6 +222,14 @@ export async function clipping(w) {
   const small = await w.in(() => { const b = document.getElementById('clip-box'); if (!b || !b.checkVisibility()) return 0; const s = b.querySelector('.clip-box-scroll'), i = s.querySelector('img'); return i.complete && (i.naturalWidth < 2000 || s.scrollWidth <= s.clientWidth) ? i.naturalWidth || 1 : 0; });
   if (small) return [`the old newspaper page opens ${small} points wide and not at its full size`];
 }
+// ---- The five experiments: a way on that cannot be pressed yet is not there. No button stands grey and dead, but for the two guesses while the
+// author of a card shows: the one that was not chosen is pale then (the owner, 30 December 2026).
+export async function awake(w) {
+  return w.in(() => { const pale = (e) => { let o = 1; for (let a = e; a && a !== document.body; a = a.parentElement) o *= +getComputedStyle(a).opacity; return o; };
+    // Words of a grey between #828282 and #ebebeb.
+    const grey = (e) => { const x = [...e.querySelectorAll('*'), e].find((y) => [...y.childNodes].some((n) => n.nodeType === 3 && n.data.trim())) || e, [r, g, b] = getComputedStyle(x).color.match(/[\d.]+/g).map(Number); return Math.max(r, g, b) - Math.min(r, g, b) < 12 && r >= 130 && r <= 235; };
+    return [...document.querySelectorAll('main button, #after button, #after a')].filter((e) => e.checkVisibility({ visibilityProperty: true }) && !(e.closest('#pair') && document.querySelector('#stage .card.back')) && (e.disabled || e.getAttribute('aria-disabled') === 'true' || pale(e) < .7 || grey(e)) && e.getBoundingClientRect().width > 2).map((e) => `the button "${e.textContent.replace(/\s+/g, ' ').trim().slice(0, 40)}" stands there and cannot be pressed`); });
+}
 // ---- The Mirror Search: each row of the last screen has a real answer to its step and what the page's own list says of that answer
 export async function mirror(w, { what }) {
   const typed = /, "([^"]+)"(?: \(\d+ letters\))? typed$/.exec(what)?.[1]; if (typed) w.typed = typed;
