@@ -38,7 +38,7 @@ jobs:
       - name: Seal what was seen
         if: always()
         run: |
-          N=${{ matrix.set.n }}; mkdir -p duet-out/seal; mv duet-out/round-1 "duet-out/round-$N"
+          N=${{ matrix.set.n }}; mkdir -p duet-out/seal; [ "$N" = 1 ] || mv duet-out/round-1 "duet-out/round-$N"
           tar -C duet-out -czf .duet/round.tgz "round-$N" && openssl smime -encrypt -aes256 -binary -outform DER -in .duet/round.tgz -out .duet/round.sealed .github/duet/lists.pem && split -b 40m .duet/round.sealed duet-out/seal/sealed-
       - uses: actions/upload-artifact@v7
         if: always()
