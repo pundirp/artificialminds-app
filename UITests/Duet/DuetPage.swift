@@ -288,7 +288,7 @@ final class DuetPage {
             guard let snap = try? ground.snapshot() else { return "no page" }
             var n = 0
             func go(_ e: XCUIElementSnapshot) {
-                if n > 110 { return }
+                if n >= Int(num(s, "max", 111)) { return }
                 let r = (sp.perform(NSSelectorFromString("look:"), with: e)?.takeUnretainedValue() as? String) ?? "?"
                 if r.hasPrefix("E") { n += 1; let v = (e.value as? String) ?? ""; say("      VO \(n) \(names[e.elementType] ?? "\(e.elementType.rawValue)") '\(e.label.replacingOccurrences(of: "\n", with: " / ").prefix(200))'\(v.isEmpty || v == e.label ? "" : " v='\(v.prefix(100))'") traits \(r.dropFirst())\(e.isEnabled ? "" : " OFF") \(box(e.frame))") }
                 e.children.forEach(go)

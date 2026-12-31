@@ -1,8 +1,8 @@
-Job 5: the eleven steps for Apple
+Job 4: bold text, Spotlight again, VoiceOver to the end
 app: e26bbc9c, build 66
-devices: pro ipad
+devices: se pro mini
 commit: e26bbc9c526ebab9a28494e8f2358a5279f85706
 site: e2a408ebdadc69e6f416835865ac117331d887a3
 wait: 5
 where: mac
-try: 073006
+try: 080953

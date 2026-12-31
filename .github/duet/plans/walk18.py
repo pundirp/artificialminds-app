@@ -362,6 +362,16 @@ def zooms():   # two fingers on a picture, three times each, and the swipe with 
     a+=[{"do":"pinch","scale":2.6,"name":"zo-side-big","settle":1.8},{"do":"pinch","scale":.25,"name":"zo-side-small","settle":1.8},w.ROT("portrait","zo-up"),w.T("zs",id="viewer-close",wait=2,settle=2)]
     return a+[w.ROOT]
 P["w2"][0]["mini"]=P["w2"][0]["mini"]+pad_(zooms()); P["w2"][1]["max"]=P["w2"][1]["max"]+zooms(); P["w2"][1]["ipad"]=P["w2"][1]["ipad"]+pad_(zooms())
+def spl(first=60):   # Spotlight again: five articles and two experiments, a minute after the first opening; ours is tapped
+    a=[w.LAUNCH("spl-open",settle=3),w.ROOT,w.WAIT(first)]
+    for n,q,has in (("a1","Same Camera, New Lens","LoRA"),("a2","Same Camera","LoRA"),("a3","A Likely Story","Two passages"),("a4","Your Order Is on the Truck","flour"),("a5","Aldous Finch","Who Killed"),("x1","The Stitched Movie","Check whether"),("x2","Mirror Search","Try to find")):
+        n="spl-"+n
+        a+=[{"do":"home","name":n+"-home","settle":2,"shot":False},w.SB({"do":"drag","x1":.5,"y1":.45,"x2":.5,"y2":.75,"seconds":.3,"hold":0,"name":n+"-pulled","settle":2,"shot":False}),w.SP(w.TYPE(q,n+"-typed",settle=6)),w.SP(w.LIST(n+"-l")),dict(w.SP(w.CELL(n+"-ours",has)),wait=1.5)]
+        a+=[w.SP({"do":"drag","x1":.5,"y1":.5,"x2":.5,"y2":.2,"seconds":.4,"hold":.1,"name":n+"-scrolled","settle":1.5}),{"do":"frames","name":n+"-then","settle":1},w.S(n+"-later",settle=2),w.LAUNCH("spl-again",settle=3,shot=False)]
+    return a
+P["whole3"]=[{"se":A_+spl(),"pro":P["whole3"][0]["pro"],"mini":P["whole3"][0]["mini"]},{"se":[],"pro":spl(20),"mini":pad_(spl(20))}]
+def vvall(i="4"): return w.newmenu(w.OPENP(i,"va-in",shot=False))+[AP("speak","va-all",settle=0,max=2500),w.ROOT]
+P["whole3"][0]["se"]=P["whole3"][0]["se"]+vvall("4"); P["free"][2]["max"]=P["free"][2]["max"]+vvall("2a")+vvall("8")
 def write(name,out,live=False):
     R=P[name]
     for k in R[0]:   # the first round opens the app
