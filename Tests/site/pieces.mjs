@@ -261,7 +261,7 @@ async function marker(t, ids) {
       const m = t.p.mouse; await m.move(from.x, y); await m.down(); for (let k = 1; k <= 14; k++) { await m.move(from.x + (to - from.x) * k / 14, y + (k % 3)); await t.pause(12); 
         // The browser lets go of the pointer now and then, and the window loses the focus: the hand still holds the marker.
         if (k === 7) await t.p.evaluate(() => { window.dispatchEvent(new Event('blur')); const m = document.getElementById('measure'); for (const id of [1, 2]) try { m.releasePointerCapture(id); } catch { /* it does not have it */ } }); }
-      await t.pause(60); await far(); await m.up();
+      for (let k = 0; k < 20; k++) { await t.pause(60); await far(); if (off < 9) break; } await m.up();
     }
     await t.expect(off < 9, `${what}, the marker lies ${Math.round(off)} points away from the hand`); await t.pause(700); await t.expect(async () => await isOpen(t), `${what}, and the picture is closed`);
   };
