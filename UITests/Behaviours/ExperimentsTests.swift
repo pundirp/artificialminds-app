@@ -1,6 +1,25 @@
 import XCTest
 
 final class ExperimentsTests: FingerCase {
+    func testTheEmptyLineWarningFitsWithBothButtons() {
+        launch(environment: ["AM_PROBE": Self.experiment])
+        openExperiment("mirror-search")
+        answerTheQuestions()
+        press(part: "on")
+        let keys = app.keyboards.firstMatch
+        appears(keys, "the keyboard after the empty answer")
+        let note = app.webViews.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Your line is empty")).firstMatch
+        appears(note, "the warning about the empty line")
+        let said = pageSays()
+        let parts = [note, app.webViews.textViews.firstMatch] + ["answer", "on"].map { pressable(said[$0] as? String ?? "?") }
+        for part in parts {
+            let frame = atRest(part)
+            XCTAssertFalse(frame.isEmpty)
+            XCTAssertGreaterThanOrEqual(frame.minY, readable.minY)
+            XCTAssertLessThanOrEqual(frame.maxY, keys.frame.minY, "the whole control stays above the keyboard")
+        }
+    }
+
     /// The Mirror Search takes a line typed on the keyboard, after a pause to think too. The box and both buttons stand above the keyboard, after a turn
     /// there and back too, and once the lower one is pressed the last screen has the line, and beside it the one by an artificial mind.
     func testTheMirrorSearchTakesATypedLineAndFilesIt() {
