@@ -1329,6 +1329,7 @@ Every page check opens the pages with Reduce Motion, so none of them saw this sc
 
 `Gloss.icon` at the top of the repository is Astra's red television, in the layered form of Apple's Icon Composer: seven pictures of 1024 by 1024 in four groups, and `icon.json`.
 `project.yml` names the file and the icon (`ASSETCATALOG_COMPILER_APPICON_NAME: Gloss`). The old set `AppIcon`, the paper brain on red, is out of the app: Xcode takes one
+All four groups are drawn 6 percent larger (`position`, scale 1.06): Apple's rounded mask is wider than the painted rim, and at its own size the rim was cut into four loose lines.
 icon by its name, and git keeps the other. Older drawings that these notes call the app icon are history.
 - **In `icon.json` the first group, and the first layer of a group, is the front one.** The file came with its lists the other way round. The black screen then lay over the eyes, and
   Apple's tools drew an empty television without a word. The lists were turned round, and no picture was changed.
