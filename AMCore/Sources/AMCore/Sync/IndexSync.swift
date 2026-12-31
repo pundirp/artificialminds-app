@@ -120,11 +120,20 @@ public actor IndexSync {
     /// The moment that a list names, "2026-12-31T13:51:46Z". Any other form, a fraction of a second too, is no moment (Contract/app-json-v1.md).
     static func moment(_ generated: String?) -> Date? { generated.flatMap { ISO8601DateFormatter().date(from: $0) } }
 
-    /// Whether the list in use was made later than the one that came. A list of more than a day from now has a wrong clock: it keeps nothing out,
-    /// or no later list could ever take its place.
+    /// Whether the list in use was made later than the one that came. A list of more than an hour from now has a wrong clock: it keeps nothing out,
+    /// or no later list could ever take its place. `now` is the site's own (siteClock), since a phone's clock can be behind.
     static func isOlder(_ came: ContentIndex, than used: ContentIndex?, now: Date) -> Bool {
         guard let new = moment(came.generated), let old = moment(used?.generated) else { return false }
-        return new < old && old <= now.addingTimeInterval(24 * 3600)
+        return new < old && old <= now.addingTimeInterval(3600)
+    }
+
+    /// The moment in the Date line of the site's answer, "Thu, 31 Dec 2026 18:00:00 GMT".
+    static func siteClock(_ response: HTTPResponse) -> Date? {
+        let form = DateFormatter()
+        form.locale = Locale(identifier: "en_US_POSIX")
+        form.timeZone = TimeZone(identifier: "GMT")
+        form.dateFormat = "EEE, dd MMM yyyy HH:mm:ss 'GMT'"
+        return response.headers["date"].flatMap(form.date(from:))
     }
 
     /// Asks the website for a newer index, at most every 10 minutes unless `force`.
@@ -165,7 +174,7 @@ public actor IndexSync {
         } catch { return .rejected(.notJSON) }
         // The website's list can be older than the one in use: the app carries a newer one, or an old file was published again. The one in use
         // stays, with its own ETag, so the next question brings the site's list as it is then.
-        if Self.isOlder(fresh, than: current, now: now) {
+        if Self.isOlder(fresh, than: current, now: Self.siteClock(response) ?? now) {
             settled = number
             meta.lastSuccess = now; saveMeta()
             return .unchanged

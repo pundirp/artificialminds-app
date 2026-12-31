@@ -1317,10 +1317,12 @@ writes the file's name. `ShareSheet.Item` puts the words there (`originalURL`). 
 - `generated`, the list's own date, is the moment of the site commit that the pages come from. It had stood at 9 December. `tools/list-date.py` sets it, as the last step of an
   import, and writes `Tests/site/pinned.txt` too. It refuses an older commit, and a page that names a later day than the commit has.
 - The app takes the later of two lists by this date: its own or the kept one at a start (`loadStored`), and since today the one in use or the website's (`refresh`), so a list
-  that the website publishes too late or twice replaces nothing newer. The form is `2026-12-31T13:51:46Z`, with no fraction of a second (Contract/app-json-v1.md).
+  that the website publishes too late or twice replaces nothing newer. The form is `2026-12-31T13:51:46Z`, with no fraction of a second (Contract/app-json-v1.md). A list
+  in use that is dated more than an hour ahead keeps nothing out. "Now" is the Date line of the site's answer, and the phone's clock only where that line is missing.
 - `bundle-words` is red when a page has a later day or another month than the list, `bundle-complete` when the list has changed since it got its date.
 - **For the day the website publishes its `app.json`:** `tools/list-date.py` then takes `generated` from that file at the pinned commit, in place of the commit's own moment, or the
   app's list would look later than the website's own. And the website's list takes over our later days of `modified` (sixteen pages, above), or Latest would lose them.
+  The website's publish tool stops when `generated` is more than a few minutes from the true UTC time, or is not later than that of the list that is live.
 
 ## A place that was never told, 31 December 2026
 
