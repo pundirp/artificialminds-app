@@ -73,8 +73,8 @@ export class Walk {
   // ---- acts
   async act(what, f, { link = false, ms = 1500, patience = 12000, quiet = false, by, anew = false } = {}) {
     await this.in((a) => siteStep.ready(a), anew);
-    this.sent = [];
-    await f();
+    this.sent = []; this.heard = true;
+    await f(); const heard = this.heard;
     let r = await this.in((o) => siteStep.done(o), { link, ms, patience });
     // Safari's engine takes a hundred new addresses from a page in half a minute and no more. No reader is that fast, and the walk is.
     if (this.t.engine === 'webkit' && (r.address || r.stands?.hash)) { const at = Date.now(); this.pace = [...(this.pace || []).filter((x) => at - x < 31000), at]; if (this.pace.length > 80) { await this.t.pause(31500 - (at - this.pace[0])); this.pace = []; } }
@@ -85,7 +85,7 @@ export class Walk {
     if (/\bkey \w+/.test(what) && r.stands && r.stands.hash === (this.hash || '')) r.stands = null; this.hash = r.stands ? r.stands.hash : this.hash;
     const lines = await this.in(([r, sent]) => siteStep.phrase(r, sent), [r, this.sent]);
     r.lines = lines;
-    if (!quiet || lines.length) this.write(what, lines.length ? lines : ['nothing changes']);
+    if (!quiet || lines.length) this.write(what, lines.length ? lines : [heard ? 'nothing changes' : 'the page never heard of it, and nothing changes']);
     if (r.stored && by && by.kind !== 'link') (this.keepers ||= new Set()).add(by.name);
     if (r.lay) await this.whole(what);
     await this.check(what, by, r);
@@ -104,7 +104,7 @@ export class Walk {
     if (s.moved) { await this.in(() => siteClock.settle(200)); s = await this.in((n) => siteEyes.spot(n), n); }
     return s;
   }
-async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); await f(); await this.in(([k, n]) => siteStep.arrived(k, n), [kind, n]); if (this.t.touch) await this.t.pause(50); }
+async sure(kind, f) { const n = await this.in((k) => siteStep.came[k], kind); await f(); this.heard = await this.in(([k, n]) => siteStep.arrived(k, n), [kind, n]); if (this.t.touch) await this.t.pause(50); }
   key(k) { return this.sure('keydown', () => this.p.keyboard.press(k)); }
   click(x, y) { const m = this.p; return this.sure('click', async () => { if (this.t.touch) await this.tap(x, y); else { await m.mouse.move(x - 2, y - 1); await m.mouse.move(x, y); await m.mouse.down(); await m.mouse.up(); } }); }
   // Two taps on one place within 0.4 seconds are a double tap, for Safari and for a page that takes the second one away. Both go by the time of the
