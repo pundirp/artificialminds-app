@@ -22,5 +22,5 @@ mkdir -p "$w/car"
 xcrun actool "$PWD/Gloss.icon" --compile "$w/car" --app-icon Gloss --output-partial-info-plist "$w/car/Icon.plist" --platform iphoneos --target-device iphone --target-device ipad --minimum-deployment-target 26.0 --output-format human-readable-text
 echo "M54 actool ended with $?"
 ls -l "$w/car"; plutil -p "$w/car/Icon.plist"; cp "$w/car"/*.png "$out/" 2> /dev/null
-xcrun assetutil --info "$w/car/Assets.car" > "$out/assets.json"
+xcrun assetutil --info "$w/car/Assets.car" | python3 -u Tests/gate/scrub.py > "$out/assets.json"
 xcrun clang -fobjc-arc -framework Foundation -framework CoreGraphics -framework ImageIO -F /System/Library/PrivateFrameworks -framework CoreUI .github/m54/car.m -o "$w/car.tool" && "$w/car.tool" "$w/car/Assets.car" "$out" Gloss
