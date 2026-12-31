@@ -569,45 +569,26 @@ final class ReadingTests: FingerCase {
     private func card(_ words: String) -> XCUIElement { app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch }
     private static let first = "Every other clock in", ellen = "I heard Mr Finch arguing"
 
-    func testPins1Motion() {
-        launch(.fresh, environment: ["AM_PROBE": Self.pinScript(0.06)])
-        openEssay(.finch)
-        for (n, words) in [("first", Self.first), ("ellen", Self.ellen)] {
-            bring(card(words), n)
-            for k in 0..<14 { shot("1-\(n)-\(k)") }
-            sleep(4); shot("1-\(n)-end")
-        }
+    private func full(_ name: String) {
+        let out = ProcessInfo.processInfo.environment["M46_OUT"] ?? "/tmp"
+        try? trace.write(toFile: out + "/" + name + ".txt", atomically: true, encoding: .utf8)
     }
-    func testPins2OpensAtACard() {
+    func testPins3Away() {
         launch(.keeping, environment: ["AM_PROBE": Self.pinScript(1)])
         openEssay(.finch)
         bringToTheMiddle(card(Self.ellen), "Ellen's card")
-        sleep(3); shot("2-before")
-        quitAndComeBack(environment: ["AM_PROBE": Self.pinScript(0.06)])
-        for k in 0..<12 { shot("2-back-\(k)") }
-        pageShown(.finch); sleep(6); shot("2-back-end")
-    }
-    func testPins3Interrupted() {
-        launch(.fresh, environment: ["AM_PROBE": Self.pinScript(0.06)])
-        openEssay(.finch)
-        bring(card(Self.first), "the first card"); shot("3-first")
-        openMenu(); shot("3-menu"); sleep(2)
-        tap(inFront(buttons("Close")), "Close"); shot("3-menu-closed"); sleep(12); shot("3-menu-end")
-        bring(card(Self.ellen), "Ellen's card"); shot("3-ellen")
-        leaveAndReturn(); shot("3-returned"); sleep(14); shot("3-returned-end")
+        quitAndComeBack(environment: ["AM_PROBE": Self.pinScript(0.03)])
+        pageShown(.finch)
+        for k in 0..<5 { shot("6-moves-\(k)") }
+        let other = XCUIApplication(bundleIdentifier: "com.apple.Preferences"); other.launch(); sleep(4); app.activate(); sleep(1)
+        for k in 0..<8 { shot("6-back-\(k)"); sleep(1) }
+        sleep(25); shot("6-end"); full("6-trace"); other.terminate()
     }
     func testPins4ProcessEnds() {
         launch(.fresh, ["-uiTestingKillWebOnce", "-uiTestingForce", "KILLFARDOWN"], environment: ["AM_PROBE": Self.pinScript(0.06)])
         openEssay(.finch)
         bringToTheMiddle(card(Self.ellen), "Ellen's card")
-        for k in 0..<10 { shot("4-\(k)"); usleep(400_000) }
-        sleep(12); shot("4-end")
-    }
-    func testPins5Largest() {
-        launch(.fresh, textSize: "AccessibilityXXXL", step: 1.35, environment: ["AM_PROBE": Self.pinScript(0.06)])
-        openEssay(.finch)
-        bring(card(Self.ellen), "Ellen's card")
-        for k in 0..<12 { shot("5-\(k)") }
-        sleep(12); shot("5-end")
+        for k in 0..<10 { shot("7-\(k)"); usleep(400_000) }
+        sleep(15); shot("7-end"); full("7-trace")
     }
 }

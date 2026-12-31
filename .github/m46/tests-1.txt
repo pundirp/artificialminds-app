@@ -1,5 +1,2 @@
-ReadingTests/testPins1Motion
-ReadingTests/testPins2OpensAtACard
-ReadingTests/testPins3Interrupted
+ReadingTests/testPins3Away
 ReadingTests/testPins4ProcessEnds
-ReadingTests/testPins5Largest
