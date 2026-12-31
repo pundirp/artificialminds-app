@@ -1,37 +1,147 @@
-{ "product": "app", "area": "Continue reading and return to place", "order": 11,
-  "behaviours": [
-    { "id": "continue-reading-follows",
-      "says": "Home offers the essay last read, and a tap opens it where it was left, also inside a picture.",
-      "tests": [
-        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ContinueReadingTests/testHomeOffersTheEssayLastReadWhereItWasLeft", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
-    { "id": "changed-page-keeps-place",
-      "says": "After an update that changed an article the reader is still at the same heading in it.",
-      "tests": [
-        {"level": "quick", "kind": "page", "test": "Tests/pages/kept-places.mjs"},
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testAChangedPageKeepsThePlace", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
-    { "id": "quit-and-come-back",
-      "says": "After a quit the app comes back to the same essay, line and text size.",
-      "tests": [
-        {"level": "gate", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testAQuitKeepsThePlaceAndTheTextSize", "places": ["iPhone SE", "iPad Pro 13-inch"]},
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ReadingTests/testAQuitKeepsThePlaceAndTheTextSize", "places": ["iPhone Duo folded"]} ] },
-    { "id": "place-found-again",
-      "says": "The reader's place is found again after a new text size, a turn or new content.",
-      "tests": [
-        {"level": "quick", "kind": "check", "test": "tools/test-reader-place.js"} ] },
-    { "id": "finished-essay-gives-way",
-      "says": "A finished essay gives way to the unfinished one before it, or to the next one not opened.",
-      "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ComingBackTests/testAFinishedEssayGivesWay", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
-    { "id": "search-look-leaves-no-place",
-      "says": "A glance at a search result takes neither Home's strip nor the place in the article.",
-      "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/SearchTests/testALookAtAResultLeavesNoPlaceInTheArticle", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
-    { "id": "tabs-come-back",
-      "says": "After a quit, and after a look at another tab, each tab is where it was left, drawn at once.",
-      "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ComingBackTests/testATabComesBackWhereItWasLeft", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
-    { "id": "open-screen-comes-back",
-      "says": "After a quit a picture or About that was open comes back, and one that was closed does not.",
-      "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ComingBackTests/testAScreenLeftOpenComesBack", "places": ["iPhone SE", "iPad Pro 13-inch"], "pictures": false} ] }
-  ] }
+{
+ "product": "app",
+ "area": "Continue reading and return to place",
+ "order": 11,
+ "behaviours": [
+  {
+   "id": "continue-reading-follows",
+   "says": "Home offers the essay last read, and a tap opens it where it was left, also inside a picture.",
+   "tests": [
+    {
+     "level": "gate",
+     "kind": "screen",
+     "test": "UITests/Behaviours/ContinueReadingTests/testHomeOffersTheEssayLastReadWhereItWasLeft",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch"
+     ]
+    },
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/ContinueReadingTests/testHomeOffersTheEssayLastReadWhereItWasLeft",
+     "places": [
+      "iPad mini"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "changed-page-keeps-place",
+   "says": "After an update that changed an article the reader is still at the same heading in it.",
+   "tests": [
+    {
+     "level": "quick",
+     "kind": "page",
+     "test": "Tests/pages/kept-places.mjs"
+    },
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/ReadingTests/testAChangedPageKeepsThePlace",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quit-and-come-back",
+   "says": "After a quit the app comes back to the same essay, line and text size.",
+   "tests": [
+    {
+     "level": "gate",
+     "kind": "screen",
+     "test": "UITests/Behaviours/ReadingTests/testAQuitKeepsThePlaceAndTheTextSize",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch"
+     ]
+    },
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/ReadingTests/testAQuitKeepsThePlaceAndTheTextSize",
+     "places": [
+      "iPhone Duo folded",
+      "iPad mini"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "place-found-again",
+   "says": "The reader's place is found again after a new text size, a turn or new content.",
+   "tests": [
+    {
+     "level": "quick",
+     "kind": "check",
+     "test": "tools/test-reader-place.js"
+    }
+   ]
+  },
+  {
+   "id": "finished-essay-gives-way",
+   "says": "A finished essay gives way to the unfinished one before it, or to the next one not opened.",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/ComingBackTests/testAFinishedEssayGivesWay",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "search-look-leaves-no-place",
+   "says": "A glance at a search result takes neither Home's strip nor the place in the article.",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/SearchTests/testALookAtAResultLeavesNoPlaceInTheArticle",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tabs-come-back",
+   "says": "After a quit, and after a look at another tab, each tab is where it was left, drawn at once.",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/ComingBackTests/testATabComesBackWhereItWasLeft",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch",
+      "iPad mini"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open-screen-comes-back",
+   "says": "After a quit a picture or About that was open comes back, and one that was closed does not.",
+   "tests": [
+    {
+     "level": "full",
+     "kind": "screen",
+     "test": "UITests/Behaviours/ComingBackTests/testAScreenLeftOpenComesBack",
+     "places": [
+      "iPhone SE",
+      "iPad Pro 13-inch"
+     ],
+     "pictures": false
+    }
+   ]
+  }
+ ]
+}
