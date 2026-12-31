@@ -1,870 +1,1054 @@
 {
 "se": [
 {
-"do": "open",
-"name": "se-pace-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"do": "live",
+"name": "first",
+"path": "index.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 2
 },
 {
-"do": "readon",
-"name": "se-pace",
+"do": "live",
+"name": "se-8talk-o",
+"path": "artificial-mind-of-your-own/a-talking-machine-of-your-own.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "goto",
+"name": "se-8talk-goto",
+"part": 0.84,
+"settle": 1
+},
+{
+"do": "spot",
+"name": "se-8talk-00-spot",
+"as": "l",
+"bring": true,
 "settle": 0.8,
-"pics": true
+"has": "Folding a Protein, Folding a Shirt",
+"type": "link"
 },
 {
-"do": "spy",
-"name": "se-pace",
-"settle": 0
+"do": "middle",
+"name": "se-8talk-00-before",
+"settle": 0,
+"shot": true
 },
 {
-"do": "readon",
-"name": "se-again",
+"do": "seq",
+"name": "se-8talk-00-tap",
+"taps": [
+{
+"spot": "l",
+"at": 0
+}
+],
+"settle": 2.6,
+"apart": true
+},
+{
+"do": "bar",
+"name": "se-8talk-00-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-8talk-00-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "spot",
+"name": "se-8talk-01-spot",
+"as": "l",
+"bring": true,
 "settle": 0.8,
-"most": 3
+"has": "Folding a Protein, Folding a Shirt",
+"type": "link"
 },
 {
-"do": "spy",
-"name": "se-again",
-"settle": 0
+"do": "middle",
+"name": "se-8talk-01-before",
+"settle": 0,
+"shot": true
 },
 {
-"do": "open",
-"name": "se-foot-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
-"has": "Artificial Minds, home",
+"do": "seq",
+"name": "se-8talk-01-tap",
+"taps": [
+{
+"spot": "l",
+"at": 0
+}
+],
+"settle": 2.6,
+"apart": true
+},
+{
+"do": "edge",
+"name": "se-8talk-01-swipe",
 "settle": 2.2
 },
 {
-"do": "park",
-"name": "se-foot-c0",
-"card": 0,
-"part": 0.333,
-"edge": "foot",
-"settle": 0.9,
+"do": "middle",
+"name": "se-8talk-01-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "se-foot-c1",
-"card": 1,
-"part": 0.5,
-"edge": "foot",
-"settle": 0.9,
+"do": "spot",
+"name": "se-8talk-02-spot",
+"as": "l",
+"bring": true,
+"settle": 0.8,
+"has": "Folding a Protein, Folding a Shirt",
+"type": "link"
+},
+{
+"do": "middle",
+"name": "se-8talk-02-before",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "se-foot-c2",
-"card": 2,
-"part": 0.667,
-"edge": "foot",
-"settle": 0.9,
+"do": "seq",
+"name": "se-8talk-02-tap",
+"taps": [
+{
+"spot": "l",
+"at": 0
+}
+],
+"settle": 2.6,
+"apart": true
+},
+{
+"do": "bar",
+"name": "se-8talk-02-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-8talk-02-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "se-foot-c3",
-"card": 3,
-"part": 0.333,
-"edge": "foot",
-"settle": 0.9,
+"do": "spot",
+"name": "se-8talk-03-spot",
+"as": "l",
+"bring": true,
+"settle": 0.8,
+"has": "Folding a Protein, Folding a Shirt",
+"type": "link"
+},
+{
+"do": "middle",
+"name": "se-8talk-03-before",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "se-foot-c4",
-"card": 4,
-"part": 0.5,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
+"do": "seq",
+"name": "se-8talk-03-tap",
+"taps": [
+{
+"spot": "l",
+"at": 0
+}
+],
+"settle": 2.6,
+"apart": true
 },
 {
-"do": "park",
-"name": "se-foot-c5",
-"card": 5,
-"part": 0.667,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "se-foot-c6",
-"card": 6,
-"part": 0.333,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "se-foot-c7",
-"card": 7,
-"part": 0.5,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "se-foot-c8",
-"card": 8,
-"part": 0.667,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "spy",
-"name": "se-foot",
-"settle": 0
-},
-{
-"do": "open",
-"name": "se-top-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#the-story-was-a-transformer-acted-out-in-a-country-house",
-"has": "Artificial Minds, home",
+"do": "edge",
+"name": "se-8talk-03-swipe",
 "settle": 2.2
 },
 {
-"do": "park",
-"name": "se-top-c8",
-"card": 8,
-"part": 0.667,
-"edge": "top",
-"settle": 0.9,
+"do": "middle",
+"name": "se-8talk-03-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "se-top-c7",
-"card": 7,
-"part": 0.5,
-"edge": "top",
-"settle": 0.9,
+"do": "spot",
+"name": "se-8talk-04-spot",
+"as": "l",
+"bring": true,
+"settle": 0.8,
+"has": "Folding a Protein, Folding a Shirt",
+"type": "link"
+},
+{
+"do": "middle",
+"name": "se-8talk-04-before",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "se-top-c6",
-"card": 6,
-"part": 0.333,
-"edge": "top",
-"settle": 0.9,
+"do": "seq",
+"name": "se-8talk-04-tap",
+"taps": [
+{
+"spot": "l",
+"at": 0
+}
+],
+"settle": 2.6,
+"apart": true
+},
+{
+"do": "bar",
+"name": "se-8talk-04-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-8talk-04-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "se-top-c5",
-"card": 5,
-"part": 0.667,
-"edge": "top",
-"settle": 0.9,
+"do": "spot",
+"name": "se-8talk-05-spot",
+"as": "l",
+"bring": true,
+"settle": 0.8,
+"has": "Folding a Protein, Folding a Shirt",
+"type": "link"
+},
+{
+"do": "middle",
+"name": "se-8talk-05-before",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "se-top-c4",
-"card": 4,
-"part": 0.5,
-"edge": "top",
-"settle": 0.9,
+"do": "seq",
+"name": "se-8talk-05-tap",
+"taps": [
+{
+"spot": "l",
+"at": 0
+}
+],
+"settle": 2.6,
+"apart": true
+},
+{
+"do": "edge",
+"name": "se-8talk-05-swipe",
+"settle": 2.2
+},
+{
+"do": "middle",
+"name": "se-8talk-05-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "se-top-c3",
-"card": 3,
-"part": 0.333,
-"edge": "top",
-"settle": 0.9,
+"do": "spot",
+"name": "se-8talk-06-spot",
+"as": "l",
+"bring": true,
+"settle": 0.8,
+"has": "Folding a Protein, Folding a Shirt",
+"type": "link"
+},
+{
+"do": "middle",
+"name": "se-8talk-06-before",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "se-top-c2",
-"card": 2,
-"part": 0.667,
-"edge": "top",
-"settle": 0.9,
+"do": "seq",
+"name": "se-8talk-06-tap",
+"taps": [
+{
+"spot": "l",
+"at": 0
+}
+],
+"settle": 2.6,
+"apart": true
+},
+{
+"do": "bar",
+"name": "se-8talk-06-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-8talk-06-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "se-top-c1",
-"card": 1,
-"part": 0.5,
-"edge": "top",
-"settle": 0.9,
+"do": "spot",
+"name": "se-8talk-07-spot",
+"as": "l",
+"bring": true,
+"settle": 0.8,
+"has": "Folding a Protein, Folding a Shirt",
+"type": "link"
+},
+{
+"do": "middle",
+"name": "se-8talk-07-before",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "se-top-c0",
-"card": 0,
-"part": 0.333,
-"edge": "top",
-"settle": 0.9,
+"do": "seq",
+"name": "se-8talk-07-tap",
+"taps": [
+{
+"spot": "l",
+"at": 0
+}
+],
+"settle": 2.6,
+"apart": true
+},
+{
+"do": "edge",
+"name": "se-8talk-07-swipe",
+"settle": 2.2
+},
+{
+"do": "middle",
+"name": "se-8talk-07-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "spy",
-"name": "se-top",
-"settle": 0
+"do": "spot",
+"name": "se-8talk-08-spot",
+"as": "l",
+"bring": true,
+"settle": 0.8,
+"has": "Folding a Protein, Folding a Shirt",
+"type": "link"
+},
+{
+"do": "middle",
+"name": "se-8talk-08-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "seq",
+"name": "se-8talk-08-tap",
+"taps": [
+{
+"spot": "l",
+"at": 0
+}
+],
+"settle": 2.6,
+"apart": true
+},
+{
+"do": "bar",
+"name": "se-8talk-08-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-8talk-08-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "spot",
+"name": "se-8talk-09-spot",
+"as": "l",
+"bring": true,
+"settle": 0.8,
+"has": "Folding a Protein, Folding a Shirt",
+"type": "link"
+},
+{
+"do": "middle",
+"name": "se-8talk-09-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "seq",
+"name": "se-8talk-09-tap",
+"taps": [
+{
+"spot": "l",
+"at": 0
+}
+],
+"settle": 2.6,
+"apart": true
+},
+{
+"do": "edge",
+"name": "se-8talk-09-swipe",
+"settle": 2.2
+},
+{
+"do": "middle",
+"name": "se-8talk-09-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "spot",
+"name": "se-8talk-10-spot",
+"as": "l",
+"bring": true,
+"settle": 0.8,
+"has": "Folding a Protein, Folding a Shirt",
+"type": "link"
+},
+{
+"do": "middle",
+"name": "se-8talk-10-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "seq",
+"name": "se-8talk-10-tap",
+"taps": [
+{
+"spot": "l",
+"at": 0
+}
+],
+"settle": 2.6,
+"apart": true
+},
+{
+"do": "quit",
+"name": "quit",
+"settle": 1.5
+},
+{
+"do": "front",
+"name": "front",
+"settle": 3.5
+},
+{
+"do": "bar",
+"name": "se-8talk-10-back",
+"any": [
+"BackButton"
+],
+"settle": 5,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-8talk-10-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "spot",
+"name": "se-8talk-11-spot",
+"as": "l",
+"bring": true,
+"settle": 0.8,
+"has": "Folding a Protein, Folding a Shirt",
+"type": "link"
+},
+{
+"do": "middle",
+"name": "se-8talk-11-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "seq",
+"name": "se-8talk-11-tap",
+"taps": [
+{
+"spot": "l",
+"at": 0
+}
+],
+"settle": 2.6,
+"apart": true
+},
+{
+"do": "quit",
+"name": "quit",
+"settle": 1.5
+},
+{
+"do": "front",
+"name": "front",
+"settle": 3.5
+},
+{
+"do": "bar",
+"name": "se-8talk-11-back",
+"any": [
+"BackButton"
+],
+"settle": 5,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-8talk-11-after",
+"settle": 0,
+"shot": true
 }
 ],
 "max": [
 {
-"do": "open",
-"name": "max-pace-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"do": "live",
+"name": "first",
+"path": "index.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 2
 },
 {
-"do": "readon",
-"name": "max-pace",
+"do": "live",
+"name": "max-8talk-o",
+"path": "artificial-mind-of-your-own/a-talking-machine-of-your-own.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "goto",
+"name": "max-8talk-goto",
+"part": 0.84,
+"settle": 1
+},
+{
+"do": "spot",
+"name": "max-8talk-00-spot",
+"as": "l",
+"bring": true,
 "settle": 0.8,
-"pics": true
+"has": "Folding a Protein, Folding a Shirt",
+"type": "link"
 },
 {
-"do": "spy",
-"name": "max-pace",
-"settle": 0
-},
-{
-"do": "readon",
-"name": "max-again",
-"settle": 0.8,
-"most": 3
-},
-{
-"do": "spy",
-"name": "max-again",
-"settle": 0
-},
-{
-"do": "open",
-"name": "max-foot-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "park",
-"name": "max-foot-c0",
-"card": 0,
-"part": 0.333,
-"edge": "foot",
-"settle": 0.9,
+"do": "middle",
+"name": "max-8talk-00-before",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "max-foot-c1",
-"card": 1,
-"part": 0.5,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
+"do": "seq",
+"name": "max-8talk-00-tap",
+"taps": [
 {
-"do": "park",
-"name": "max-foot-c2",
-"card": 2,
-"part": 0.667,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "max-foot-c3",
-"card": 3,
-"part": 0.333,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "max-foot-c4",
-"card": 4,
-"part": 0.5,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "max-foot-c5",
-"card": 5,
-"part": 0.667,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "max-foot-c6",
-"card": 6,
-"part": 0.333,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "max-foot-c7",
-"card": 7,
-"part": 0.5,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "max-foot-c8",
-"card": 8,
-"part": 0.667,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "spy",
-"name": "max-foot",
-"settle": 0
-},
-{
-"do": "open",
-"name": "max-top-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#the-story-was-a-transformer-acted-out-in-a-country-house",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "park",
-"name": "max-top-c8",
-"card": 8,
-"part": 0.667,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "max-top-c7",
-"card": 7,
-"part": 0.5,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "max-top-c6",
-"card": 6,
-"part": 0.333,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "max-top-c5",
-"card": 5,
-"part": 0.667,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "max-top-c4",
-"card": 4,
-"part": 0.5,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "max-top-c3",
-"card": 3,
-"part": 0.333,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "max-top-c2",
-"card": 2,
-"part": 0.667,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "max-top-c1",
-"card": 1,
-"part": 0.5,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "max-top-c0",
-"card": 0,
-"part": 0.333,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "spy",
-"name": "max-top",
-"settle": 0
+"spot": "l",
+"at": 0
 }
 ],
-"duo": [
-{
-"do": "open",
-"name": "duo-pace-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
-"has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 2.6,
+"apart": true
 },
 {
-"do": "readon",
-"name": "duo-pace",
+"do": "bar",
+"name": "max-8talk-00-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "max-8talk-00-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "spot",
+"name": "max-8talk-01-spot",
+"as": "l",
+"bring": true,
 "settle": 0.8,
-"pics": true
+"has": "Folding a Protein, Folding a Shirt",
+"type": "link"
 },
 {
-"do": "spy",
-"name": "duo-pace",
-"settle": 0
-},
-{
-"do": "readon",
-"name": "duo-again",
-"settle": 0.8,
-"most": 3
-},
-{
-"do": "spy",
-"name": "duo-again",
-"settle": 0
-},
-{
-"do": "open",
-"name": "duo-foot-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "park",
-"name": "duo-foot-c0",
-"card": 0,
-"part": 0.333,
-"edge": "foot",
-"settle": 0.9,
+"do": "middle",
+"name": "max-8talk-01-before",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "duo-foot-c1",
-"card": 1,
-"part": 0.5,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
+"do": "seq",
+"name": "max-8talk-01-tap",
+"taps": [
 {
-"do": "park",
-"name": "duo-foot-c2",
-"card": 2,
-"part": 0.667,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "duo-foot-c3",
-"card": 3,
-"part": 0.333,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "duo-foot-c4",
-"card": 4,
-"part": 0.5,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "duo-foot-c5",
-"card": 5,
-"part": 0.667,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "duo-foot-c6",
-"card": 6,
-"part": 0.333,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "duo-foot-c7",
-"card": 7,
-"part": 0.5,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "duo-foot-c8",
-"card": 8,
-"part": 0.667,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "spy",
-"name": "duo-foot",
-"settle": 0
-},
-{
-"do": "open",
-"name": "duo-top-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#the-story-was-a-transformer-acted-out-in-a-country-house",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "park",
-"name": "duo-top-c8",
-"card": 8,
-"part": 0.667,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "duo-top-c7",
-"card": 7,
-"part": 0.5,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "duo-top-c6",
-"card": 6,
-"part": 0.333,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "duo-top-c5",
-"card": 5,
-"part": 0.667,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "duo-top-c4",
-"card": 4,
-"part": 0.5,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "duo-top-c3",
-"card": 3,
-"part": 0.333,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "duo-top-c2",
-"card": 2,
-"part": 0.667,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "duo-top-c1",
-"card": 1,
-"part": 0.5,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "duo-top-c0",
-"card": 0,
-"part": 0.333,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "spy",
-"name": "duo-top",
-"settle": 0
+"spot": "l",
+"at": 0
 }
 ],
-"mini": [
+"settle": 2.6,
+"apart": true
+},
 {
-"do": "open",
-"name": "mini-pace-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
-"has": "Artificial Minds, home",
+"do": "edge",
+"name": "max-8talk-01-swipe",
 "settle": 2.2
 },
 {
-"do": "readon",
-"name": "mini-pace",
+"do": "middle",
+"name": "max-8talk-01-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "spot",
+"name": "max-8talk-02-spot",
+"as": "l",
+"bring": true,
 "settle": 0.8,
-"pics": true
+"has": "Folding a Protein, Folding a Shirt",
+"type": "link"
 },
 {
-"do": "spy",
-"name": "mini-pace",
-"settle": 0
+"do": "middle",
+"name": "max-8talk-02-before",
+"settle": 0,
+"shot": true
 },
 {
-"do": "readon",
-"name": "mini-again",
+"do": "seq",
+"name": "max-8talk-02-tap",
+"taps": [
+{
+"spot": "l",
+"at": 0
+}
+],
+"settle": 2.6,
+"apart": true
+},
+{
+"do": "bar",
+"name": "max-8talk-02-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "max-8talk-02-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "spot",
+"name": "max-8talk-03-spot",
+"as": "l",
+"bring": true,
 "settle": 0.8,
-"most": 3
+"has": "Folding a Protein, Folding a Shirt",
+"type": "link"
 },
 {
-"do": "spy",
-"name": "mini-again",
-"settle": 0
+"do": "middle",
+"name": "max-8talk-03-before",
+"settle": 0,
+"shot": true
 },
 {
-"do": "open",
-"name": "mini-foot-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
-"has": "Artificial Minds, home",
+"do": "seq",
+"name": "max-8talk-03-tap",
+"taps": [
+{
+"spot": "l",
+"at": 0
+}
+],
+"settle": 2.6,
+"apart": true
+},
+{
+"do": "edge",
+"name": "max-8talk-03-swipe",
 "settle": 2.2
 },
 {
-"do": "park",
-"name": "mini-foot-c0",
-"card": 0,
-"part": 0.333,
-"edge": "foot",
-"settle": 0.9,
+"do": "middle",
+"name": "max-8talk-03-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "mini-foot-c1",
-"card": 1,
-"part": 0.5,
-"edge": "foot",
-"settle": 0.9,
+"do": "spot",
+"name": "max-8talk-04-spot",
+"as": "l",
+"bring": true,
+"settle": 0.8,
+"has": "Folding a Protein, Folding a Shirt",
+"type": "link"
+},
+{
+"do": "middle",
+"name": "max-8talk-04-before",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "mini-foot-c2",
-"card": 2,
-"part": 0.667,
-"edge": "foot",
-"settle": 0.9,
+"do": "seq",
+"name": "max-8talk-04-tap",
+"taps": [
+{
+"spot": "l",
+"at": 0
+}
+],
+"settle": 2.6,
+"apart": true
+},
+{
+"do": "bar",
+"name": "max-8talk-04-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "max-8talk-04-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "mini-foot-c3",
-"card": 3,
-"part": 0.333,
-"edge": "foot",
-"settle": 0.9,
+"do": "spot",
+"name": "max-8talk-05-spot",
+"as": "l",
+"bring": true,
+"settle": 0.8,
+"has": "Folding a Protein, Folding a Shirt",
+"type": "link"
+},
+{
+"do": "middle",
+"name": "max-8talk-05-before",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "mini-foot-c4",
-"card": 4,
-"part": 0.5,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
+"do": "seq",
+"name": "max-8talk-05-tap",
+"taps": [
+{
+"spot": "l",
+"at": 0
+}
+],
+"settle": 2.6,
+"apart": true
 },
 {
-"do": "park",
-"name": "mini-foot-c5",
-"card": 5,
-"part": 0.667,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "mini-foot-c6",
-"card": 6,
-"part": 0.333,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "mini-foot-c7",
-"card": 7,
-"part": 0.5,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "mini-foot-c8",
-"card": 8,
-"part": 0.667,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "spy",
-"name": "mini-foot",
-"settle": 0
-},
-{
-"do": "open",
-"name": "mini-top-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#the-story-was-a-transformer-acted-out-in-a-country-house",
-"has": "Artificial Minds, home",
+"do": "edge",
+"name": "max-8talk-05-swipe",
 "settle": 2.2
 },
 {
-"do": "park",
-"name": "mini-top-c8",
-"card": 8,
-"part": 0.667,
-"edge": "top",
-"settle": 0.9,
+"do": "middle",
+"name": "max-8talk-05-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "mini-top-c7",
-"card": 7,
-"part": 0.5,
-"edge": "top",
-"settle": 0.9,
+"do": "spot",
+"name": "max-8talk-06-spot",
+"as": "l",
+"bring": true,
+"settle": 0.8,
+"has": "Folding a Protein, Folding a Shirt",
+"type": "link"
+},
+{
+"do": "middle",
+"name": "max-8talk-06-before",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "mini-top-c6",
-"card": 6,
-"part": 0.333,
-"edge": "top",
-"settle": 0.9,
+"do": "seq",
+"name": "max-8talk-06-tap",
+"taps": [
+{
+"spot": "l",
+"at": 0
+}
+],
+"settle": 2.6,
+"apart": true
+},
+{
+"do": "bar",
+"name": "max-8talk-06-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "max-8talk-06-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "mini-top-c5",
-"card": 5,
-"part": 0.667,
-"edge": "top",
-"settle": 0.9,
+"do": "spot",
+"name": "max-8talk-07-spot",
+"as": "l",
+"bring": true,
+"settle": 0.8,
+"has": "Folding a Protein, Folding a Shirt",
+"type": "link"
+},
+{
+"do": "middle",
+"name": "max-8talk-07-before",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "mini-top-c4",
-"card": 4,
-"part": 0.5,
-"edge": "top",
-"settle": 0.9,
+"do": "seq",
+"name": "max-8talk-07-tap",
+"taps": [
+{
+"spot": "l",
+"at": 0
+}
+],
+"settle": 2.6,
+"apart": true
+},
+{
+"do": "edge",
+"name": "max-8talk-07-swipe",
+"settle": 2.2
+},
+{
+"do": "middle",
+"name": "max-8talk-07-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "mini-top-c3",
-"card": 3,
-"part": 0.333,
-"edge": "top",
-"settle": 0.9,
+"do": "spot",
+"name": "max-8talk-08-spot",
+"as": "l",
+"bring": true,
+"settle": 0.8,
+"has": "Folding a Protein, Folding a Shirt",
+"type": "link"
+},
+{
+"do": "middle",
+"name": "max-8talk-08-before",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "mini-top-c2",
-"card": 2,
-"part": 0.667,
-"edge": "top",
-"settle": 0.9,
+"do": "seq",
+"name": "max-8talk-08-tap",
+"taps": [
+{
+"spot": "l",
+"at": 0
+}
+],
+"settle": 2.6,
+"apart": true
+},
+{
+"do": "bar",
+"name": "max-8talk-08-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "max-8talk-08-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "mini-top-c1",
-"card": 1,
-"part": 0.5,
-"edge": "top",
-"settle": 0.9,
+"do": "spot",
+"name": "max-8talk-09-spot",
+"as": "l",
+"bring": true,
+"settle": 0.8,
+"has": "Folding a Protein, Folding a Shirt",
+"type": "link"
+},
+{
+"do": "middle",
+"name": "max-8talk-09-before",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "mini-top-c0",
-"card": 0,
-"part": 0.333,
-"edge": "top",
-"settle": 0.9,
+"do": "seq",
+"name": "max-8talk-09-tap",
+"taps": [
+{
+"spot": "l",
+"at": 0
+}
+],
+"settle": 2.6,
+"apart": true
+},
+{
+"do": "edge",
+"name": "max-8talk-09-swipe",
+"settle": 2.2
+},
+{
+"do": "middle",
+"name": "max-8talk-09-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "spy",
-"name": "mini-top",
-"settle": 0
+"do": "spot",
+"name": "max-8talk-10-spot",
+"as": "l",
+"bring": true,
+"settle": 0.8,
+"has": "Folding a Protein, Folding a Shirt",
+"type": "link"
+},
+{
+"do": "middle",
+"name": "max-8talk-10-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "seq",
+"name": "max-8talk-10-tap",
+"taps": [
+{
+"spot": "l",
+"at": 0
+}
+],
+"settle": 2.6,
+"apart": true
+},
+{
+"do": "quit",
+"name": "quit",
+"settle": 1.5
+},
+{
+"do": "front",
+"name": "front",
+"settle": 3.5
+},
+{
+"do": "bar",
+"name": "max-8talk-10-back",
+"any": [
+"BackButton"
+],
+"settle": 5,
+"shot": false
+},
+{
+"do": "middle",
+"name": "max-8talk-10-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "spot",
+"name": "max-8talk-11-spot",
+"as": "l",
+"bring": true,
+"settle": 0.8,
+"has": "Folding a Protein, Folding a Shirt",
+"type": "link"
+},
+{
+"do": "middle",
+"name": "max-8talk-11-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "seq",
+"name": "max-8talk-11-tap",
+"taps": [
+{
+"spot": "l",
+"at": 0
+}
+],
+"settle": 2.6,
+"apart": true
+},
+{
+"do": "quit",
+"name": "quit",
+"settle": 1.5
+},
+{
+"do": "front",
+"name": "front",
+"settle": 3.5
+},
+{
+"do": "bar",
+"name": "max-8talk-11-back",
+"any": [
+"BackButton"
+],
+"settle": 5,
+"shot": false
+},
+{
+"do": "middle",
+"name": "max-8talk-11-after",
+"settle": 0,
+"shot": true
 }
 ]
 }

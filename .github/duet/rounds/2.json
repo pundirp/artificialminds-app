@@ -2,507 +2,20 @@
 "se": [
 {
 "do": "live",
-"name": "z-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"name": "se-8still-o",
+"path": "stillpoint/collection.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 2.5
 },
 {
-"do": "bar",
-"name": "z-menu",
-"any": [
-"MoreMenuButton",
-"PageFormatMenuButton",
-"Page Menu"
-],
-"settle": 1.6,
-"shot": true
-},
-{
-"do": "chrome",
-"name": "z-c1",
-"settle": 0
-},
-{
-"do": "bar",
-"name": "z-zoom",
-"any": [
-"Page Zoom",
-"Zoom",
-"Text Size",
-"TextSize"
-],
-"settle": 1.6,
-"shot": true
-},
-{
-"do": "chrome",
-"name": "z-c2",
-"settle": 0
-},
-{
-"do": "open",
-"name": "se-s1",
-"path": "site-map/site-map.html#search",
-"has": "Everything on Artificial Minds",
-"settle": 2.2,
-"shot": true
-},
-{
-"do": "tap",
-"name": "se-s1-field",
-"type": "field",
-"settle": 0.8
-},
-{
-"do": "type",
-"name": "se-s1-t",
-"text": "footman",
-"settle": 1.8,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "se-s1-to",
-"has": "The first read told the footman",
-"type": "link",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "shot",
-"name": "se-s1-in",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "spy",
-"name": "se-s1",
-"settle": 0
+"do": "goto",
+"name": "se-8still-goto",
+"part": 0.66,
+"settle": 1
 },
 {
 "do": "drag",
-"name": "se-s1-d0",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "se-s1-d1",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "se-s1-d2",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "se-s1-d3",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "se-s1-d4",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "spy",
-"name": "se-s1-on",
-"settle": 0
-},
-{
-"do": "open",
-"name": "se-m1",
-"path": "site-map/site-map.html",
-"has": "Everything on Artificial Minds",
-"settle": 2
-},
-{
-"do": "tap",
-"name": "se-m1-to",
-"has": "The first read told the footman",
-"type": "link",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "shot",
-"name": "se-m1-in",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "spy",
-"name": "se-m1",
-"settle": 0
-},
-{
-"do": "drag",
-"name": "se-m1-u0",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "se-m1-u1",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "se-m1-u2",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "se-m1-u3",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "spy",
-"name": "se-m1-up",
-"settle": 0
-},
-{
-"do": "open",
-"name": "se-s2",
-"path": "site-map/site-map.html#search",
-"has": "Everything on Artificial Minds",
-"settle": 2.2,
-"shot": false
-},
-{
-"do": "tap",
-"name": "se-s2-field",
-"type": "field",
-"settle": 0.8
-},
-{
-"do": "type",
-"name": "se-s2-t",
-"text": "second read",
-"settle": 1.8,
-"shot": true,
-"list": false
-},
-{
-"do": "tap",
-"name": "se-s2-to",
-"has": "The first read told the footman",
-"type": "link",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "shot",
-"name": "se-s2-in",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "spy",
-"name": "se-s2",
-"settle": 0
-},
-{
-"do": "drag",
-"name": "se-s2-d0",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "se-s2-d1",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "se-s2-d2",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "se-s2-d3",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "se-s2-d4",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "spy",
-"name": "se-s2-on",
-"settle": 0
-},
-{
-"do": "open",
-"name": "se-m2",
-"path": "site-map/site-map.html",
-"has": "Everything on Artificial Minds",
-"settle": 2
-},
-{
-"do": "tap",
-"name": "se-m2-to",
-"has": "The first read told the footman",
-"type": "link",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "shot",
-"name": "se-m2-in",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "spy",
-"name": "se-m2",
-"settle": 0
-},
-{
-"do": "drag",
-"name": "se-m2-u0",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "se-m2-u1",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "se-m2-u2",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "se-m2-u3",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "spy",
-"name": "se-m2-up",
-"settle": 0
-},
-{
-"do": "open",
-"name": "se-b-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "drag",
-"name": "se-b-d0",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": false,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "se-b-d1",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": false,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "se-b-d2",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": false,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "se-b-d3",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": false,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "se-b-d4",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": false,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "se-b-pull",
+"name": "se-8still-00-pull",
 "x1": 0.5,
 "y1": 0.35,
 "x2": 0.5,
@@ -514,615 +27,741 @@
 "hold": 0.2
 },
 {
-"do": "shot",
-"name": "se-b-before",
-"settle": 0.3,
+"do": "middle",
+"name": "se-8still-00-before",
+"settle": 0,
 "shot": true
 },
 {
 "do": "burger",
-"name": "se-b-menu",
+"name": "se-8still-00-menu",
 "settle": 0.9,
 "shot": false
 },
 {
 "do": "tap",
-"name": "se-b-to",
+"name": "se-8still-00-tap",
 "zone": "Site",
-"settle": 2.4,
+"settle": 2.6,
 "shot": true,
 "has": "Can Artificial Minds Feel",
 "type": "link"
 },
 {
 "do": "bar",
-"name": "se-b-back",
+"name": "se-8still-00-back",
 "any": [
 "BackButton"
 ],
-"settle": 2,
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-8still-00-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "spy",
-"name": "se-b",
-"settle": 0
-},
-{
 "do": "drag",
-"name": "se-b-e0",
+"name": "se-8still-01-on",
 "x1": 0.5,
-"y1": 0.78,
+"y1": 0.62,
 "x2": 0.5,
-"y2": 0.3,
+"y2": 0.45,
 "plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "se-b-e1",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "se-b-e2",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
+"speed": 700,
 "shot": false,
-"settle": 1.0,
+"settle": 1,
 "hold": 0.15
 },
 {
 "do": "drag",
-"name": "se-b-e3",
+"name": "se-8still-01-pull",
 "x1": 0.5,
-"y1": 0.78,
+"y1": 0.35,
 "x2": 0.5,
-"y2": 0.3,
+"y2": 0.5,
 "plain": true,
-"speed": 800,
+"speed": 400,
 "shot": false,
-"settle": 1.0,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-8still-01-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "burger",
+"name": "se-8still-01-menu",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "tap",
+"name": "se-8still-01-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "edge",
+"name": "se-8still-01-swipe",
+"settle": 2.2
+},
+{
+"do": "middle",
+"name": "se-8still-01-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-8still-02-on",
+"x1": 0.5,
+"y1": 0.62,
+"x2": 0.5,
+"y2": 0.45,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 1,
 "hold": 0.15
 },
 {
 "do": "drag",
-"name": "se-b-e4",
+"name": "se-8still-02-pull",
 "x1": 0.5,
-"y1": 0.78,
+"y1": 0.35,
 "x2": 0.5,
-"y2": 0.3,
+"y2": 0.5,
 "plain": true,
-"speed": 800,
+"speed": 400,
 "shot": false,
-"settle": 1.0,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-8still-02-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "burger",
+"name": "se-8still-02-menu",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "tap",
+"name": "se-8still-02-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "bar",
+"name": "se-8still-02-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-8still-02-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-8still-03-on",
+"x1": 0.5,
+"y1": 0.62,
+"x2": 0.5,
+"y2": 0.45,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 1,
 "hold": 0.15
 },
 {
-"do": "spy",
-"name": "se-b-on",
-"settle": 0
+"do": "drag",
+"name": "se-8still-03-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-8still-03-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "burger",
+"name": "se-8still-03-menu",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "tap",
+"name": "se-8still-03-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "edge",
+"name": "se-8still-03-swipe",
+"settle": 2.2
+},
+{
+"do": "middle",
+"name": "se-8still-03-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-8still-04-on",
+"x1": 0.5,
+"y1": 0.62,
+"x2": 0.5,
+"y2": 0.45,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 1,
+"hold": 0.15
+},
+{
+"do": "drag",
+"name": "se-8still-04-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-8still-04-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "burger",
+"name": "se-8still-04-menu",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "tap",
+"name": "se-8still-04-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "bar",
+"name": "se-8still-04-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-8still-04-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-8still-05-on",
+"x1": 0.5,
+"y1": 0.62,
+"x2": 0.5,
+"y2": 0.45,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 1,
+"hold": 0.15
+},
+{
+"do": "drag",
+"name": "se-8still-05-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-8still-05-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "burger",
+"name": "se-8still-05-menu",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "tap",
+"name": "se-8still-05-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "edge",
+"name": "se-8still-05-swipe",
+"settle": 2.2
+},
+{
+"do": "middle",
+"name": "se-8still-05-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-8still-06-on",
+"x1": 0.5,
+"y1": 0.62,
+"x2": 0.5,
+"y2": 0.45,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 1,
+"hold": 0.15
+},
+{
+"do": "drag",
+"name": "se-8still-06-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-8still-06-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "burger",
+"name": "se-8still-06-menu",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "tap",
+"name": "se-8still-06-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "bar",
+"name": "se-8still-06-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-8still-06-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-8still-07-on",
+"x1": 0.5,
+"y1": 0.62,
+"x2": 0.5,
+"y2": 0.45,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 1,
+"hold": 0.15
+},
+{
+"do": "drag",
+"name": "se-8still-07-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-8still-07-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "burger",
+"name": "se-8still-07-menu",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "tap",
+"name": "se-8still-07-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "edge",
+"name": "se-8still-07-swipe",
+"settle": 2.2
+},
+{
+"do": "middle",
+"name": "se-8still-07-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-8still-08-on",
+"x1": 0.5,
+"y1": 0.62,
+"x2": 0.5,
+"y2": 0.45,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 1,
+"hold": 0.15
+},
+{
+"do": "drag",
+"name": "se-8still-08-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-8still-08-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "burger",
+"name": "se-8still-08-menu",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "tap",
+"name": "se-8still-08-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "bar",
+"name": "se-8still-08-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-8still-08-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-8still-09-on",
+"x1": 0.5,
+"y1": 0.62,
+"x2": 0.5,
+"y2": 0.45,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 1,
+"hold": 0.15
+},
+{
+"do": "drag",
+"name": "se-8still-09-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-8still-09-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "burger",
+"name": "se-8still-09-menu",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "tap",
+"name": "se-8still-09-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "edge",
+"name": "se-8still-09-swipe",
+"settle": 2.2
+},
+{
+"do": "middle",
+"name": "se-8still-09-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-8still-10-on",
+"x1": 0.5,
+"y1": 0.62,
+"x2": 0.5,
+"y2": 0.45,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 1,
+"hold": 0.15
+},
+{
+"do": "drag",
+"name": "se-8still-10-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-8still-10-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "burger",
+"name": "se-8still-10-menu",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "tap",
+"name": "se-8still-10-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "quit",
+"name": "quit",
+"settle": 1.5
+},
+{
+"do": "front",
+"name": "front",
+"settle": 3.5
+},
+{
+"do": "bar",
+"name": "se-8still-10-back",
+"any": [
+"BackButton"
+],
+"settle": 5,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-8still-10-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-8still-11-on",
+"x1": 0.5,
+"y1": 0.62,
+"x2": 0.5,
+"y2": 0.45,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 1,
+"hold": 0.15
+},
+{
+"do": "drag",
+"name": "se-8still-11-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-8still-11-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "burger",
+"name": "se-8still-11-menu",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "tap",
+"name": "se-8still-11-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "quit",
+"name": "quit",
+"settle": 1.5
+},
+{
+"do": "front",
+"name": "front",
+"settle": 3.5
+},
+{
+"do": "bar",
+"name": "se-8still-11-back",
+"any": [
+"BackButton"
+],
+"settle": 5,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-8still-11-after",
+"settle": 0,
+"shot": true
 }
 ],
 "max": [
 {
 "do": "live",
-"name": "z-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"name": "max-8still-o",
+"path": "stillpoint/collection.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 2.5
 },
 {
-"do": "bar",
-"name": "z-menu",
-"any": [
-"MoreMenuButton",
-"PageFormatMenuButton",
-"Page Menu"
-],
-"settle": 1.6,
-"shot": true
-},
-{
-"do": "chrome",
-"name": "z-c1",
-"settle": 0
-},
-{
-"do": "bar",
-"name": "z-zoom",
-"any": [
-"Page Zoom",
-"Zoom",
-"Text Size",
-"TextSize"
-],
-"settle": 1.6,
-"shot": true
-},
-{
-"do": "chrome",
-"name": "z-c2",
-"settle": 0
-},
-{
-"do": "open",
-"name": "max-s1",
-"path": "site-map/site-map.html#search",
-"has": "Everything on Artificial Minds",
-"settle": 2.2,
-"shot": true
-},
-{
-"do": "tap",
-"name": "max-s1-field",
-"type": "field",
-"settle": 0.8
-},
-{
-"do": "type",
-"name": "max-s1-t",
-"text": "footman",
-"settle": 1.8,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "max-s1-to",
-"has": "The first read told the footman",
-"type": "link",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "shot",
-"name": "max-s1-in",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "spy",
-"name": "max-s1",
-"settle": 0
+"do": "goto",
+"name": "max-8still-goto",
+"part": 0.66,
+"settle": 1
 },
 {
 "do": "drag",
-"name": "max-s1-d0",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "max-s1-d1",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "max-s1-d2",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "max-s1-d3",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "max-s1-d4",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "spy",
-"name": "max-s1-on",
-"settle": 0
-},
-{
-"do": "open",
-"name": "max-m1",
-"path": "site-map/site-map.html",
-"has": "Everything on Artificial Minds",
-"settle": 2
-},
-{
-"do": "tap",
-"name": "max-m1-to",
-"has": "The first read told the footman",
-"type": "link",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "shot",
-"name": "max-m1-in",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "spy",
-"name": "max-m1",
-"settle": 0
-},
-{
-"do": "drag",
-"name": "max-m1-u0",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "max-m1-u1",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "max-m1-u2",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "max-m1-u3",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "spy",
-"name": "max-m1-up",
-"settle": 0
-},
-{
-"do": "open",
-"name": "max-s2",
-"path": "site-map/site-map.html#search",
-"has": "Everything on Artificial Minds",
-"settle": 2.2,
-"shot": false
-},
-{
-"do": "tap",
-"name": "max-s2-field",
-"type": "field",
-"settle": 0.8
-},
-{
-"do": "type",
-"name": "max-s2-t",
-"text": "second read",
-"settle": 1.8,
-"shot": true,
-"list": false
-},
-{
-"do": "tap",
-"name": "max-s2-to",
-"has": "The first read told the footman",
-"type": "link",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "shot",
-"name": "max-s2-in",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "spy",
-"name": "max-s2",
-"settle": 0
-},
-{
-"do": "drag",
-"name": "max-s2-d0",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "max-s2-d1",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "max-s2-d2",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "max-s2-d3",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "max-s2-d4",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "spy",
-"name": "max-s2-on",
-"settle": 0
-},
-{
-"do": "open",
-"name": "max-m2",
-"path": "site-map/site-map.html",
-"has": "Everything on Artificial Minds",
-"settle": 2
-},
-{
-"do": "tap",
-"name": "max-m2-to",
-"has": "The first read told the footman",
-"type": "link",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "shot",
-"name": "max-m2-in",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "spy",
-"name": "max-m2",
-"settle": 0
-},
-{
-"do": "drag",
-"name": "max-m2-u0",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "max-m2-u1",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "max-m2-u2",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "max-m2-u3",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "spy",
-"name": "max-m2-up",
-"settle": 0
-},
-{
-"do": "open",
-"name": "max-b-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "drag",
-"name": "max-b-d0",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": false,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "max-b-d1",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": false,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "max-b-d2",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": false,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "max-b-d3",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": false,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "max-b-d4",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": false,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "max-b-pull",
+"name": "max-8still-00-pull",
 "x1": 0.5,
 "y1": 0.35,
 "x2": 0.5,
@@ -1134,615 +773,57 @@
 "hold": 0.2
 },
 {
-"do": "shot",
-"name": "max-b-before",
-"settle": 0.3,
+"do": "middle",
+"name": "max-8still-00-before",
+"settle": 0,
 "shot": true
 },
 {
 "do": "burger",
-"name": "max-b-menu",
+"name": "max-8still-00-menu",
 "settle": 0.9,
 "shot": false
 },
 {
 "do": "tap",
-"name": "max-b-to",
+"name": "max-8still-00-tap",
 "zone": "Site",
-"settle": 2.4,
+"settle": 2.6,
 "shot": true,
 "has": "Can Artificial Minds Feel",
 "type": "link"
 },
 {
 "do": "bar",
-"name": "max-b-back",
+"name": "max-8still-00-back",
 "any": [
 "BackButton"
 ],
-"settle": 2,
-"shot": true
-},
-{
-"do": "spy",
-"name": "max-b",
-"settle": 0
-},
-{
-"do": "drag",
-"name": "max-b-e0",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "max-b-e1",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "max-b-e2",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": false,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "max-b-e3",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": false,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "max-b-e4",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": false,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "spy",
-"name": "max-b-on",
-"settle": 0
-}
-],
-"duo": [
-{
-"do": "live",
-"name": "z-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "bar",
-"name": "z-menu",
-"any": [
-"MoreMenuButton",
-"PageFormatMenuButton",
-"Page Menu"
-],
-"settle": 1.6,
-"shot": true
-},
-{
-"do": "chrome",
-"name": "z-c1",
-"settle": 0
-},
-{
-"do": "bar",
-"name": "z-zoom",
-"any": [
-"Page Zoom",
-"Zoom",
-"Text Size",
-"TextSize"
-],
-"settle": 1.6,
-"shot": true
-},
-{
-"do": "chrome",
-"name": "z-c2",
-"settle": 0
-},
-{
-"do": "open",
-"name": "duo-s1",
-"path": "site-map/site-map.html#search",
-"has": "Everything on Artificial Minds",
-"settle": 2.2,
-"shot": true
-},
-{
-"do": "tap",
-"name": "duo-s1-field",
-"type": "field",
-"settle": 0.8
-},
-{
-"do": "type",
-"name": "duo-s1-t",
-"text": "footman",
-"settle": 1.8,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "duo-s1-to",
-"has": "The first read told the footman",
-"type": "link",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "shot",
-"name": "duo-s1-in",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "spy",
-"name": "duo-s1",
-"settle": 0
-},
-{
-"do": "drag",
-"name": "duo-s1-d0",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "duo-s1-d1",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "duo-s1-d2",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "duo-s1-d3",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "duo-s1-d4",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "spy",
-"name": "duo-s1-on",
-"settle": 0
-},
-{
-"do": "open",
-"name": "duo-m1",
-"path": "site-map/site-map.html",
-"has": "Everything on Artificial Minds",
-"settle": 2
-},
-{
-"do": "tap",
-"name": "duo-m1-to",
-"has": "The first read told the footman",
-"type": "link",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "shot",
-"name": "duo-m1-in",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "spy",
-"name": "duo-m1",
-"settle": 0
-},
-{
-"do": "drag",
-"name": "duo-m1-u0",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "duo-m1-u1",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "duo-m1-u2",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "duo-m1-u3",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "spy",
-"name": "duo-m1-up",
-"settle": 0
-},
-{
-"do": "open",
-"name": "duo-s2",
-"path": "site-map/site-map.html#search",
-"has": "Everything on Artificial Minds",
 "settle": 2.2,
 "shot": false
 },
 {
-"do": "tap",
-"name": "duo-s2-field",
-"type": "field",
-"settle": 0.8
-},
-{
-"do": "type",
-"name": "duo-s2-t",
-"text": "second read",
-"settle": 1.8,
-"shot": true,
-"list": false
-},
-{
-"do": "tap",
-"name": "duo-s2-to",
-"has": "The first read told the footman",
-"type": "link",
-"settle": 1.2,
+"do": "middle",
+"name": "max-8still-00-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "shot",
-"name": "duo-s2-in",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "spy",
-"name": "duo-s2",
-"settle": 0
-},
-{
 "do": "drag",
-"name": "duo-s2-d0",
+"name": "max-8still-01-on",
 "x1": 0.5,
-"y1": 0.78,
+"y1": 0.62,
 "x2": 0.5,
-"y2": 0.3,
+"y2": 0.45,
 "plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "duo-s2-d1",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "duo-s2-d2",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "duo-s2-d3",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "duo-s2-d4",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "spy",
-"name": "duo-s2-on",
-"settle": 0
-},
-{
-"do": "open",
-"name": "duo-m2",
-"path": "site-map/site-map.html",
-"has": "Everything on Artificial Minds",
-"settle": 2
-},
-{
-"do": "tap",
-"name": "duo-m2-to",
-"has": "The first read told the footman",
-"type": "link",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "shot",
-"name": "duo-m2-in",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "spy",
-"name": "duo-m2",
-"settle": 0
-},
-{
-"do": "drag",
-"name": "duo-m2-u0",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "duo-m2-u1",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "duo-m2-u2",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "duo-m2-u3",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "spy",
-"name": "duo-m2-up",
-"settle": 0
-},
-{
-"do": "open",
-"name": "duo-b-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "drag",
-"name": "duo-b-d0",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
+"speed": 700,
 "shot": false,
-"settle": 1.0,
+"settle": 1,
 "hold": 0.15
 },
 {
 "do": "drag",
-"name": "duo-b-d1",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": false,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "duo-b-d2",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": false,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "duo-b-d3",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": false,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "duo-b-d4",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": false,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "duo-b-pull",
+"name": "max-8still-01-pull",
 "x1": 0.5,
 "y1": 0.35,
 "x2": 0.5,
@@ -1754,615 +835,53 @@
 "hold": 0.2
 },
 {
-"do": "shot",
-"name": "duo-b-before",
-"settle": 0.3,
+"do": "middle",
+"name": "max-8still-01-before",
+"settle": 0,
 "shot": true
 },
 {
 "do": "burger",
-"name": "duo-b-menu",
+"name": "max-8still-01-menu",
 "settle": 0.9,
 "shot": false
 },
 {
 "do": "tap",
-"name": "duo-b-to",
+"name": "max-8still-01-tap",
 "zone": "Site",
-"settle": 2.4,
-"shot": true,
+"settle": 2.6,
+"shot": false,
 "has": "Can Artificial Minds Feel",
 "type": "link"
 },
 {
-"do": "bar",
-"name": "duo-b-back",
-"any": [
-"BackButton"
-],
-"settle": 2,
-"shot": true
-},
-{
-"do": "spy",
-"name": "duo-b",
-"settle": 0
-},
-{
-"do": "drag",
-"name": "duo-b-e0",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "duo-b-e1",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "duo-b-e2",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": false,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "duo-b-e3",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": false,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "duo-b-e4",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": false,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "spy",
-"name": "duo-b-on",
-"settle": 0
-}
-],
-"mini": [
-{
-"do": "live",
-"name": "z-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
-"has": "Artificial Minds, home",
+"do": "edge",
+"name": "max-8still-01-swipe",
 "settle": 2.2
 },
 {
-"do": "bar",
-"name": "z-menu",
-"any": [
-"MoreMenuButton",
-"PageFormatMenuButton",
-"Page Menu"
-],
-"settle": 1.6,
+"do": "middle",
+"name": "max-8still-01-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "chrome",
-"name": "z-c1",
-"settle": 0
-},
-{
-"do": "bar",
-"name": "z-zoom",
-"any": [
-"Page Zoom",
-"Zoom",
-"Text Size",
-"TextSize"
-],
-"settle": 1.6,
-"shot": true
-},
-{
-"do": "chrome",
-"name": "z-c2",
-"settle": 0
-},
-{
-"do": "open",
-"name": "mini-s1",
-"path": "site-map/site-map.html#search",
-"has": "Everything on Artificial Minds",
-"settle": 2.2,
-"shot": true
-},
-{
-"do": "tap",
-"name": "mini-s1-field",
-"type": "field",
-"settle": 0.8
-},
-{
-"do": "type",
-"name": "mini-s1-t",
-"text": "footman",
-"settle": 1.8,
-"shot": true,
-"list": true
-},
-{
-"do": "tap",
-"name": "mini-s1-to",
-"has": "The first read told the footman",
-"type": "link",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "shot",
-"name": "mini-s1-in",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "spy",
-"name": "mini-s1",
-"settle": 0
-},
-{
 "do": "drag",
-"name": "mini-s1-d0",
+"name": "max-8still-02-on",
 "x1": 0.5,
-"y1": 0.78,
+"y1": 0.62,
 "x2": 0.5,
-"y2": 0.3,
+"y2": 0.45,
 "plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "mini-s1-d1",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "mini-s1-d2",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "mini-s1-d3",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "mini-s1-d4",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "spy",
-"name": "mini-s1-on",
-"settle": 0
-},
-{
-"do": "open",
-"name": "mini-m1",
-"path": "site-map/site-map.html",
-"has": "Everything on Artificial Minds",
-"settle": 2
-},
-{
-"do": "tap",
-"name": "mini-m1-to",
-"has": "The first read told the footman",
-"type": "link",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "shot",
-"name": "mini-m1-in",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "spy",
-"name": "mini-m1",
-"settle": 0
-},
-{
-"do": "drag",
-"name": "mini-m1-u0",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "mini-m1-u1",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "mini-m1-u2",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "mini-m1-u3",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "spy",
-"name": "mini-m1-up",
-"settle": 0
-},
-{
-"do": "open",
-"name": "mini-s2",
-"path": "site-map/site-map.html#search",
-"has": "Everything on Artificial Minds",
-"settle": 2.2,
-"shot": false
-},
-{
-"do": "tap",
-"name": "mini-s2-field",
-"type": "field",
-"settle": 0.8
-},
-{
-"do": "type",
-"name": "mini-s2-t",
-"text": "second read",
-"settle": 1.8,
-"shot": true,
-"list": false
-},
-{
-"do": "tap",
-"name": "mini-s2-to",
-"has": "The first read told the footman",
-"type": "link",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "shot",
-"name": "mini-s2-in",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "spy",
-"name": "mini-s2",
-"settle": 0
-},
-{
-"do": "drag",
-"name": "mini-s2-d0",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "mini-s2-d1",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "mini-s2-d2",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "mini-s2-d3",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "mini-s2-d4",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "spy",
-"name": "mini-s2-on",
-"settle": 0
-},
-{
-"do": "open",
-"name": "mini-m2",
-"path": "site-map/site-map.html",
-"has": "Everything on Artificial Minds",
-"settle": 2
-},
-{
-"do": "tap",
-"name": "mini-m2-to",
-"has": "The first read told the footman",
-"type": "link",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "shot",
-"name": "mini-m2-in",
-"settle": 1.2,
-"shot": true
-},
-{
-"do": "spy",
-"name": "mini-m2",
-"settle": 0
-},
-{
-"do": "drag",
-"name": "mini-m2-u0",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "mini-m2-u1",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "mini-m2-u2",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "mini-m2-u3",
-"x1": 0.5,
-"y1": 0.3,
-"x2": 0.5,
-"y2": 0.75,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "spy",
-"name": "mini-m2-up",
-"settle": 0
-},
-{
-"do": "open",
-"name": "mini-b-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "drag",
-"name": "mini-b-d0",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
+"speed": 700,
 "shot": false,
-"settle": 1.0,
+"settle": 1,
 "hold": 0.15
 },
 {
 "do": "drag",
-"name": "mini-b-d1",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": false,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "mini-b-d2",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": false,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "mini-b-d3",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": false,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "mini-b-d4",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": false,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "mini-b-pull",
+"name": "max-8still-02-pull",
 "x1": 0.5,
 "y1": 0.35,
 "x2": 0.5,
@@ -2374,109 +893,602 @@
 "hold": 0.2
 },
 {
-"do": "shot",
-"name": "mini-b-before",
-"settle": 0.3,
+"do": "middle",
+"name": "max-8still-02-before",
+"settle": 0,
 "shot": true
 },
 {
 "do": "burger",
-"name": "mini-b-menu",
+"name": "max-8still-02-menu",
 "settle": 0.9,
 "shot": false
 },
 {
 "do": "tap",
-"name": "mini-b-to",
+"name": "max-8still-02-tap",
 "zone": "Site",
-"settle": 2.4,
-"shot": true,
+"settle": 2.6,
+"shot": false,
 "has": "Can Artificial Minds Feel",
 "type": "link"
 },
 {
 "do": "bar",
-"name": "mini-b-back",
+"name": "max-8still-02-back",
 "any": [
 "BackButton"
 ],
-"settle": 2,
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "max-8still-02-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "spy",
-"name": "mini-b",
-"settle": 0
-},
-{
 "do": "drag",
-"name": "mini-b-e0",
+"name": "max-8still-03-on",
 "x1": 0.5,
-"y1": 0.78,
+"y1": 0.62,
 "x2": 0.5,
-"y2": 0.3,
+"y2": 0.45,
 "plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "mini-b-e1",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
-"shot": true,
-"settle": 1.0,
-"hold": 0.15
-},
-{
-"do": "drag",
-"name": "mini-b-e2",
-"x1": 0.5,
-"y1": 0.78,
-"x2": 0.5,
-"y2": 0.3,
-"plain": true,
-"speed": 800,
+"speed": 700,
 "shot": false,
-"settle": 1.0,
+"settle": 1,
 "hold": 0.15
 },
 {
 "do": "drag",
-"name": "mini-b-e3",
+"name": "max-8still-03-pull",
 "x1": 0.5,
-"y1": 0.78,
+"y1": 0.35,
 "x2": 0.5,
-"y2": 0.3,
+"y2": 0.5,
 "plain": true,
-"speed": 800,
+"speed": 400,
 "shot": false,
-"settle": 1.0,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "max-8still-03-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "burger",
+"name": "max-8still-03-menu",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "tap",
+"name": "max-8still-03-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "edge",
+"name": "max-8still-03-swipe",
+"settle": 2.2
+},
+{
+"do": "middle",
+"name": "max-8still-03-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "max-8still-04-on",
+"x1": 0.5,
+"y1": 0.62,
+"x2": 0.5,
+"y2": 0.45,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 1,
 "hold": 0.15
 },
 {
 "do": "drag",
-"name": "mini-b-e4",
+"name": "max-8still-04-pull",
 "x1": 0.5,
-"y1": 0.78,
+"y1": 0.35,
 "x2": 0.5,
-"y2": 0.3,
+"y2": 0.5,
 "plain": true,
-"speed": 800,
+"speed": 400,
 "shot": false,
-"settle": 1.0,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "max-8still-04-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "burger",
+"name": "max-8still-04-menu",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "tap",
+"name": "max-8still-04-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "bar",
+"name": "max-8still-04-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "max-8still-04-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "max-8still-05-on",
+"x1": 0.5,
+"y1": 0.62,
+"x2": 0.5,
+"y2": 0.45,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 1,
 "hold": 0.15
 },
 {
-"do": "spy",
-"name": "mini-b-on",
-"settle": 0
+"do": "drag",
+"name": "max-8still-05-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "max-8still-05-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "burger",
+"name": "max-8still-05-menu",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "tap",
+"name": "max-8still-05-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "edge",
+"name": "max-8still-05-swipe",
+"settle": 2.2
+},
+{
+"do": "middle",
+"name": "max-8still-05-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "max-8still-06-on",
+"x1": 0.5,
+"y1": 0.62,
+"x2": 0.5,
+"y2": 0.45,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 1,
+"hold": 0.15
+},
+{
+"do": "drag",
+"name": "max-8still-06-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "max-8still-06-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "burger",
+"name": "max-8still-06-menu",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "tap",
+"name": "max-8still-06-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "bar",
+"name": "max-8still-06-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "max-8still-06-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "max-8still-07-on",
+"x1": 0.5,
+"y1": 0.62,
+"x2": 0.5,
+"y2": 0.45,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 1,
+"hold": 0.15
+},
+{
+"do": "drag",
+"name": "max-8still-07-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "max-8still-07-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "burger",
+"name": "max-8still-07-menu",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "tap",
+"name": "max-8still-07-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "edge",
+"name": "max-8still-07-swipe",
+"settle": 2.2
+},
+{
+"do": "middle",
+"name": "max-8still-07-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "max-8still-08-on",
+"x1": 0.5,
+"y1": 0.62,
+"x2": 0.5,
+"y2": 0.45,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 1,
+"hold": 0.15
+},
+{
+"do": "drag",
+"name": "max-8still-08-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "max-8still-08-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "burger",
+"name": "max-8still-08-menu",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "tap",
+"name": "max-8still-08-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "bar",
+"name": "max-8still-08-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "max-8still-08-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "max-8still-09-on",
+"x1": 0.5,
+"y1": 0.62,
+"x2": 0.5,
+"y2": 0.45,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 1,
+"hold": 0.15
+},
+{
+"do": "drag",
+"name": "max-8still-09-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "max-8still-09-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "burger",
+"name": "max-8still-09-menu",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "tap",
+"name": "max-8still-09-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "edge",
+"name": "max-8still-09-swipe",
+"settle": 2.2
+},
+{
+"do": "middle",
+"name": "max-8still-09-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "max-8still-10-on",
+"x1": 0.5,
+"y1": 0.62,
+"x2": 0.5,
+"y2": 0.45,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 1,
+"hold": 0.15
+},
+{
+"do": "drag",
+"name": "max-8still-10-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "max-8still-10-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "burger",
+"name": "max-8still-10-menu",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "tap",
+"name": "max-8still-10-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "quit",
+"name": "quit",
+"settle": 1.5
+},
+{
+"do": "front",
+"name": "front",
+"settle": 3.5
+},
+{
+"do": "bar",
+"name": "max-8still-10-back",
+"any": [
+"BackButton"
+],
+"settle": 5,
+"shot": false
+},
+{
+"do": "middle",
+"name": "max-8still-10-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "max-8still-11-on",
+"x1": 0.5,
+"y1": 0.62,
+"x2": 0.5,
+"y2": 0.45,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 1,
+"hold": 0.15
+},
+{
+"do": "drag",
+"name": "max-8still-11-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "max-8still-11-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "burger",
+"name": "max-8still-11-menu",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "tap",
+"name": "max-8still-11-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "quit",
+"name": "quit",
+"settle": 1.5
+},
+{
+"do": "front",
+"name": "front",
+"settle": 3.5
+},
+{
+"do": "bar",
+"name": "max-8still-11-back",
+"any": [
+"BackButton"
+],
+"settle": 5,
+"shot": false
+},
+{
+"do": "middle",
+"name": "max-8still-11-after",
+"settle": 0,
+"shot": true
 }
 ]
 }

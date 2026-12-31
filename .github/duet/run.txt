@@ -1,8 +1,8 @@
-Brief 21: read at a steady pace, stopped at a third, half and two thirds; from Search and Contents
+Brief 21, point 8: Back in Safari, the place that was left
 app: artificial-minds.org, live
-devices: se max duo mini
+devices: se max
 site: 6239efff2ba05d7d1c8c45ef1b21ae3c1c6dcacf
 wait: 420
 where: mac
 also-publish: 
-try: 195433
+try: 200017

@@ -63,6 +63,19 @@ def eight(k,page,has,frac,inline=None):   # the place that was left: five times 
     return a
 AT.update({"still":("stillpoint/collection.html","")})
 P["eight"]=[{k:SKIP+eight(k,"talk","Artificial Minds, home",.84,"Folding a Protein, Folding a Shirt") for k in("se","max")},{k:eight(k,"still","Artificial Minds, home",.66) for k in("se","max")},{k:eight(k,"canon","Artificial Minds, home",.66) for k in("se","max")}]
+def duo21():
+    a=OPENDUO+feet("do-foot")+tops("do-top")+[CO("do-t-o")]
+    for c in range(4): a+=[ACT("do-t-c%d"%c,c,("left","right")[c%2],.1),SPY("do-t-c%d"%c),ROT("portrait","do-t-c%d-up"%c)]
+    a+=[ROT("left")]+[CO("do-s-o")]+[PARK("do-s-c%d"%i,i,TH[i%3]) for i in range(5)]+[SPY("do-s"),ROT("portrait"),CO("do-f-o")]
+    for c in range(4): a+=[ACT("do-f-c%d"%c,c,"portrait",.3,settle=0,shot=False),V("duo","do-f%d"%c,degrees=0 if c%2==0 else 180,settle=1.6,shot=True),SPY("do-f-c%d"%c)]
+    return a+[V("duo","fold",degrees=0,settle=2)]+turned("duo")[:20]
+def calm21(k):
+    a=[MO("reduced"),CO(k+"-r-o"),READ(k+"-r",step=.6,pause=.7,pics=True),SPY(k+"-r"),MO("full"),SPY(k+"-r-full"),CO(k+"-q-o"),PARK(k+"-q-c0",0,.6)]
+    a+=[ACT(k+"-q-c1",1,"portrait",.15,settle=0,shot=False),MO("reduced"),S(k+"-q-c1-cut"),SPY(k+"-q-c1"),PARK(k+"-q-c2",2,.6),PARK(k+"-q-c3",3,1/3),SPY(k+"-q-c3"),MO("full"),S(k+"-q-c3-full"),PARK(k+"-q-c4",4,.6),SPY(k+"-q-c4")]
+    return a
+P["five"]=[dict({k:(turned(k)[:20] if k!="se" else turned(k)[:40])+away(k)+side(k) for k in("se","max","mini")},duo=duo21()),{k:calm21(k) for k in("se","max","duo","mini")}]
+def slow(n,go=LI): return [go(n+"-o",settle=2.5)]+[DOWN(n+"-%d"%i,y1=.78,y2=.42,speed=600,hold=.2,settle=1.8) for i in range(6)]
+P["film"]=[{"se":SKIP+[FILM("film-one")]+slow("f1")+slow("f2")+[CUT,CO("f3-o"),FILM("film-two"),PARK("f3-c0",0,.9),PARK("f3-c1",1,.9),PARK("f3-c5",5,.9),CUT,SPY("f3")]}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)
