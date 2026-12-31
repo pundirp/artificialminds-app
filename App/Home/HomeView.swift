@@ -651,6 +651,7 @@ struct HomeBands: View {
                 .knownTo(list)
             }
             .modifier(NoteHomeTop(cards: cards))
+            .task { await sweepNow(proxy) }
             .onAppear {
                 // Back to the band that was at the top before the layout changed (a turn of the phone, a relaunch).
                 if let top = model.homeTopCard { DispatchQueue.main.async { proxy.scrollTo(top, anchor: .top) } }
@@ -673,6 +674,33 @@ struct HomeBands: View {
             open = model.openHomeCard
             if !unrolled { unrolled = true }
         }
+        .overlay(alignment: .topLeading) { Text(sweep).font(.system(size: 1)).frame(width: 2, height: 2).accessibilityIdentifier("sweep").accessibilityLabel(sweep) }
+    }
+    @State private var sweep = "none"
+
+    private func sweepNow(_ proxy: ScrollViewProxy) async {
+        guard let asked = ProcessInfo.processInfo.environment["LOOK_SWEEP"], sweep == "none" else { return }
+        let parts = asked.split(separator: ",").compactMap { Int($0) }                      // card, from, to, step
+        sweep = "began"
+        try? await Task.sleep(for: .seconds(3))
+        let card = cards[parts[0]]
+        var bad: [String] = [], n = 0
+        let began = Date()
+        for d in stride(from: parts[1], through: parts[2], by: parts[3]) {
+            proxy.scrollTo(card.id, anchor: .bottom)
+            try? await Task.sleep(for: .milliseconds(400))
+            toggle(card, proxy)
+            try? await Task.sleep(for: .milliseconds(d))
+            let before = list.lookAt.y
+            model.goHome()
+            try? await Task.sleep(for: .milliseconds(1700))
+            let at = list.lookAt
+            n += 1
+            if at.y > 1 || open != nil { bad.append("\(d)ms: from \(Int(before)) to \(Int(at.y)) of \(Int(at.length)) in \(Int(at.window)) open \(open ?? "no")") }
+            if open != nil { open = nil; model.openHomeCard = nil }
+            if Date().timeIntervalSince(began) > 140 { bad.append("stopped at \(d)"); break }
+        }
+        sweep = "done \(n) tries, card \(parts[0]), \(bad.count) wrong: " + bad.joined(separator: " / ")
     }
 
     /// The card opens with its picture there and its words after; closing, it goes at once, inside its shrinking place.

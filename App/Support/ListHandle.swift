@@ -52,6 +52,7 @@ final class ListHandle {
     /// Every list notes its place, right before the website's newer list goes in. `rows`: what will still be there.
     static func holdAll(_ stays: Set<String>) { for list in all.allObjects { list.hold(stays) } }
 
+    var lookAt: (y: CGFloat, length: CGFloat, window: CGFloat) { (view.map { $0.contentOffset.y + $0.adjustedContentInset.top } ?? -1, view?.contentSize.height ?? -1, view?.bounds.height ?? -1) }
     /// How far the list is scrolled past the top of this row.
     func past(_ id: String) -> CGFloat? {
         guard let view, let top = rows[id] else { return nil }

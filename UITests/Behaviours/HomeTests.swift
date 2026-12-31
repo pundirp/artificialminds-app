@@ -396,4 +396,16 @@ final class HomeTests: FingerCase {
         XCTAssertGreaterThan(seen.min() ?? 0, 250, "no trace of the printed dots while they fly", line: line)
         dotsFly(over: at.air, "and they still fly then", line: line)
     }
+
+    private func sweep(_ what: String) {
+        ToolWaits.off()
+        launch(.fresh, environment: ["LOOK_SWEEP": what])
+        let e = any("sweep"), end = Date().addingTimeInterval(168)
+        while Date() < end, !(e.exists && e.label.hasPrefix("done")) { sleep(2) }
+        say("SWEEP " + (e.exists ? e.label : "not there"))
+    }
+    func testSweep1() { sweep("7,0,1500,50") }
+    func testSweep2() { sweep("11,0,1500,50") }
+    func testSweep3() { sweep("7,600,1100,10") }
+    func testSweep4() { sweep("9,20,1500,37") }
 }
