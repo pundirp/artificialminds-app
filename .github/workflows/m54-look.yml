@@ -1,0 +1,40 @@
+# Scratch, never merge: the app icon with Apple's tools and in simulators, on the owner's Mac. No secret.
+name: m54-look
+on:
+  push:
+    branches: ['fable/gloss-icon-1231-m54-look']
+    paths: ['.github/m54/**']
+permissions:
+  contents: read
+concurrency:
+  group: m54-look
+defaults:
+  run:
+    shell: bash
+jobs:
+  look:
+    runs-on: [self-hosted, pundir-mac]
+    timeout-minutes: 25
+    steps:
+      - name: Get the commit
+        timeout-minutes: 3
+        run: |
+          exec 2> /dev/null
+          case "$RUNNER_NAME" in am-mac|am-mac-2|am-mac-3) ;; *) echo "M54 STOP: unknown runner"; exit 1;; esac
+          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} + || true
+          git init -q . > /dev/null
+          git fetch -q --depth 1 https://github.com/pundirp/artificialminds-app.git "$GITHUB_SHA" > /dev/null || { echo "M54 the commit cannot be fetched"; exit 1; }
+          git checkout -q FETCH_HEAD > /dev/null
+          mkdir -p .gate m54-out
+          echo "M54 the tree is ready"
+      - name: Render
+        timeout-minutes: 6
+        run: |
+          exec 2> /dev/null
+          if grep -q render .github/m54/mode; then bash .github/m54/render.sh | python3 -u Tests/gate/scrub.py; fi
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: m54
+          path: m54-out
+          if-no-files-found: warn
