@@ -347,6 +347,21 @@ def padbig():   # iPad: Contents (open there from the start) at the largest size
         a+=[SPK(n+"-spoken"),dict(SEEC(E5[4],pre="contents-"),max=12),w.S(n+"-low"),LS(n+"-l"),w.T(n+"-go",id="contents-"+E5[1],wait=2,settle=2.6,shot=True),SHUTX(n+"-back")]
     return a+[w.HOST("textsize","large"),w.ROOT]
 P["pad13"]=[{"ipad":pad_(A_+padbig())},P["pad13"][0]]
+def words():   # Search: words from inside the experiments, words from their first screens, one from an essay; the field emptied each time
+    a=[w.ROOT]+w.H()+[w.B("Search","sw",shot=False,settle=1.4),w.FIELD]
+    for n,q in (("in1","thermostat"),("in2","blackmore"),("in3","bacterium"),("in4","crow"),("first1","grammar"),("first2","strips"),("essay","octopus"),("name","Stitched Movie")):
+        a+=[dict(w.T("cl",has="Clear",type="button",wait=1,settle=.6,shot=False)),w.FIELD,w.TYPE(q,"w-"+n,settle=1.8),LS("w-"+n+"-l")]
+        if n in("first1","name","essay"): a+=[w.T("w-"+n+"-go",id="search-row",wait=2,settle=3),w.ROOT]+w.H()+[w.B("Search","sw",shot=False,settle=1.4),w.FIELD]
+    return a+[w.ROOT]
+P["w2"][0]["se"]=P["w2"][0]["se"]+words(); P["w2"][0]["mini"]=P["w2"][0]["mini"]+pad_(words())
+def zooms():   # two fingers on a picture, three times each, and the swipe with the device on its side
+    a=[w.ROOT,w.tab("Gallery","g",shot=False),w.tab("Gallery","g",shot=False,settle=2),w.T("zo-pic",id="gallery-today",wait=3,settle=2.5)]
+    for j,k in ((1,1.8),(2,2.6),(3,4)): a+=[{"do":"pinch","scale":k,"name":"zo%d"%j,"settle":1.8},{"do":"pinch","scale":.25,"name":"zo%d-small"%j,"settle":1.8}]
+    a+=[w.ROT("left","zo-side")]
+    for j in (1,2,3): a+=[{"do":"drag","x1":.3,"y1":.5,"x2":.05,"y2":.5,"rest":.05,"speed":1500,"name":"zo-side-n%d"%j,"settle":1.8}]
+    a+=[{"do":"pinch","scale":2.6,"name":"zo-side-big","settle":1.8},{"do":"pinch","scale":.25,"name":"zo-side-small","settle":1.8},w.ROT("portrait","zo-up"),w.T("zs",id="viewer-close",wait=2,settle=2)]
+    return a+[w.ROOT]
+P["w2"][0]["mini"]=P["w2"][0]["mini"]+pad_(zooms()); P["w2"][1]["max"]=P["w2"][1]["max"]+zooms(); P["w2"][1]["ipad"]=P["w2"][1]["ipad"]+pad_(zooms())
 def write(name,out,live=False):
     R=P[name]
     for k in R[0]:   # the first round opens the app

@@ -8,382 +8,6 @@
 },
 {
 "do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "st1",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1,
-"page": true
-},
-{
-"do": "tap",
-"name": "s1",
-"label": "Found it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s2",
-"label": "Can’t find it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s3",
-"label": "I’m not sure",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s4",
-"label": "Behind my eyes",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s5",
-"label": "Can’t find it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s6",
-"label": "A thought",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "st1-side",
-"settle": 2.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "st1-field",
-"type": "field",
-"settle": 1.5,
-"shot": true,
-"page": true
-},
-{
-"do": "type",
-"name": "st1-t",
-"text": "Half a line",
-"settle": 1.2,
-"shot": true,
-"page": true
-},
-{
-"do": "type",
-"name": "st1-t2",
-"text": " and then the rest of what I found when I looked",
-"settle": 1.2,
-"shot": true,
-"page": true
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "st1-up",
-"settle": 2.5
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "st2",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1,
-"page": true
-},
-{
-"do": "tap",
-"name": "s1",
-"label": "Found it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s2",
-"label": "Can’t find it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s3",
-"label": "I’m not sure",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s4",
-"label": "Behind my eyes",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s5",
-"label": "Can’t find it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s6",
-"label": "A thought",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "st2-side",
-"settle": 2.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "st2-field",
-"type": "field",
-"settle": 1.5,
-"shot": true,
-"page": true
-},
-{
-"do": "type",
-"name": "st2-t",
-"text": "Half a line",
-"settle": 1.2,
-"shot": true,
-"page": true
-},
-{
-"do": "type",
-"name": "st2-t2",
-"text": " and then the rest of what I found when I looked",
-"settle": 1.2,
-"shot": true,
-"page": true
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "st2-up",
-"settle": 2.5
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "st3",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1,
-"page": true
-},
-{
-"do": "tap",
-"name": "s1",
-"label": "Found it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s2",
-"label": "Can’t find it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s3",
-"label": "I’m not sure",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s4",
-"label": "Behind my eyes",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s5",
-"label": "Can’t find it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s6",
-"label": "A thought",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "st3-side",
-"settle": 2.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "st3-field",
-"type": "field",
-"settle": 1.5,
-"shot": true,
-"page": true
-},
-{
-"do": "type",
-"name": "st3-t",
-"text": "Half a line",
-"settle": 1.2,
-"shot": true,
-"page": true
-},
-{
-"do": "type",
-"name": "st3-t2",
-"text": " and then the rest of what I found when I looked",
-"settle": 1.2,
-"shot": true,
-"page": true
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "st3-up",
-"settle": 2.5
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false
-},
-{
-"do": "tap",
-"name": "e-set",
-"id": "menu-settings",
-"settle": 1.8
-},
-{
-"do": "dump-only",
-"name": "e-set-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "slider",
-"id": "size-slider",
-"how": "tap",
-"name": "e-size3",
-"settle": 0.8,
-"stop": 3
-},
-{
-"do": "slider",
-"id": "size-slider",
-"how": "tap",
-"name": "e-size0",
-"settle": 0.8,
-"stop": 0
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
 "name": "menu",
 "label": "Menu",
 "type": "button",
@@ -400,201 +24,125 @@
 },
 {
 "do": "until",
-"id": "tile-5",
+"id": "tile-8",
 "from": 0.62,
 "to": 0.4,
 "max": 14,
-"name": "menu-to-5",
+"name": "menu-to-8",
 "shot": false,
 "settle": 0.3
 },
 {
 "do": "tap",
-"name": "e-small-open",
-"id": "tile-5",
+"name": "vv-in-open",
+"id": "tile-8",
 "settle": 2.5,
 "need": true,
-"group": "e-small",
-"hit": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
+"group": "vv-in",
+"hit": true,
 "shot": false
 },
 {
-"do": "tap",
-"name": "e-set2",
-"id": "menu-settings",
-"settle": 1.8
-},
-{
-"do": "slider",
-"id": "size-slider",
-"how": "tap",
-"name": "e-size3",
-"settle": 0.8,
-"stop": 3
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-5",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-5",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "e-large-open",
-"id": "tile-5",
-"settle": 2.5,
-"need": true,
-"group": "e-large",
-"hit": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "e-xp",
-"id": "experiment-human-or-machine",
-"wait": 5,
-"settle": 2.0,
-"shot": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false
-},
-{
-"do": "tap",
-"name": "e-set3",
-"id": "menu-settings",
-"settle": 1.8
-},
-{
-"do": "slider",
-"id": "size-slider",
-"how": "tap",
-"name": "e-size1",
-"settle": 0.8,
-"stop": 1
-},
-{
-"do": "tap",
-"name": "e-keep",
-"id": "keep-gallery",
-"settle": 2
-},
-{
-"do": "wait",
-"seconds": 20,
-"name": "w",
-"shot": false,
+"do": "speak",
+"name": "vv-top",
+"page": true,
+"app": true,
 "settle": 0
 },
 {
-"do": "shot",
-"name": "e-kept"
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d",
+"settle": 0.9,
+"shot": false
 },
 {
-"do": "dump-only",
-"name": "e-kept-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "d2",
+"settle": 0.9,
+"shot": false
 },
 {
-"do": "terminate",
-"name": "q",
+"do": "speak",
+"name": "vv-mid",
+"page": true,
+"app": true,
+"settle": 0
+},
+{
+"do": "fling",
+"times": 45,
+"name": "vv-end",
+"settle": 1.5
+},
+{
+"do": "speak",
+"name": "vv-foot",
+"page": true,
+"app": true,
+"settle": 0
+},
+{
+"do": "root",
+"name": "root",
 "shot": false,
-"settle": 1
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.3,
+"wait": 2
+},
+{
+"do": "speak",
+"name": "vv-menu",
+"page": true,
+"app": true,
+"settle": 0
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "host",
+"what": "contrast",
+"to": "enabled",
+"name": "contrast-enabled",
+"settle": 1.5,
+"shot": false
 },
 {
 "do": "launch",
-"name": "e-off",
-"args": [
-"-uiTestingOffline"
-],
+"name": "t-open-contrast",
+"args": [],
 "settle": 4
 },
 {
@@ -605,19 +153,134 @@
 },
 {
 "do": "tap",
-"name": "e-off-gal",
-"label": "Gallery",
+"name": "t-home-contrast",
+"label": "Home",
 "type": "button",
 "settle": 2
 },
 {
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "e-off-gal1",
-"settle": 0.9
+"do": "until",
+"id": "band-4",
+"name": "b",
+"max": 7,
+"from": 0.7,
+"to": 0.45,
+"shot": false
+},
+{
+"do": "tap",
+"name": "t-card-contrast",
+"id": "band-4",
+"wait": 2,
+"settle": 1.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "t-latest-contrast",
+"label": "Latest",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "t-gal-contrast",
+"label": "Gallery",
+"type": "button",
+"settle": 2.5
+},
+{
+"do": "tap",
+"name": "t-exp-contrast",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "t-menu-contrast",
+"label": "Menu",
+"type": "button",
+"settle": 1.6
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Search",
+"type": "button",
+"shot": false,
+"settle": 1.4
+},
+{
+"do": "tap",
+"id": "search-field",
+"name": "f",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "type",
+"text": "memory",
+"name": "t-typed-contrast",
+"settle": 1.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "m",
+"label": "Menu",
+"type": "button",
+"shot": false
+},
+{
+"do": "tap",
+"name": "t-set-contrast",
+"id": "menu-settings",
+"settle": 1.8
+},
+{
+"do": "dump-only",
+"name": "t-set-l-contrast",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2
 },
 {
 "do": "drag",
@@ -625,8 +288,136 @@
 "y2": 0.3,
 "seconds": 0.5,
 "hold": 0.05,
-"name": "e-off-gal2",
+"name": "t-set-low-contrast",
 "settle": 0.9
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "t-share-contrast",
+"label": "Share",
+"type": "button",
+"settle": 1.6,
+"wait": 2
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2b",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2b",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "q-contrast-open",
+"id": "tile-2b",
+"settle": 2.5,
+"need": true,
+"group": "q-contrast",
+"hit": true
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "q-contrast-d1",
+"settle": 0.9,
+"group": "q-contrast"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "q-contrast-d2",
+"settle": 0.9,
+"group": "q-contrast"
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "q-contrast-n",
+"settle": 1.0,
+"group": "q-contrast"
+},
+{
+"do": "tap",
+"name": "q-contrast-contents",
+"label": "Contents",
+"type": "button",
+"wait": 2,
+"settle": 1.6,
+"group": "q-contrast"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8,
+"group": "q-contrast"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "q-contrastx-open",
+"has": "Where the Light Begins",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "q-contrastx"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
 },
 {
 "do": "tap",
@@ -638,18 +429,195 @@
 },
 {
 "do": "tap",
-"name": "e-off-pic",
+"name": "t-pic-contrast",
 "id": "gallery-today",
 "wait": 3,
+"settle": 2.5,
+"scroll": true
+},
+{
+"do": "tap",
+"name": "t-note-contrast",
+"id": "viewer-about",
+"wait": 1.5,
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "t-more-contrast",
+"label": "More",
+"type": "button",
+"settle": 1.4
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
+"shot": false
+},
+{
+"do": "tap",
+"name": "lk-x5",
+"id": "experiment-where-the-light-begins",
+"wait": 5,
+"settle": 2.0,
+"shot": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "host",
+"what": "contrast",
+"to": "disabled",
+"name": "contrast-disabled",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "host",
+"what": "appearance",
+"to": "dark",
+"name": "appearance-dark",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "launch",
+"name": "t-open-dark",
+"args": [],
+"settle": 4
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "t-home-dark",
+"label": "Home",
+"type": "button",
+"settle": 2
+},
+{
+"do": "until",
+"id": "band-4",
+"name": "b",
+"max": 7,
+"from": 0.7,
+"to": 0.45,
+"shot": false
+},
+{
+"do": "tap",
+"name": "t-card-dark",
+"id": "band-4",
+"wait": 2,
+"settle": 1.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "t-latest-dark",
+"label": "Latest",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "t-gal-dark",
+"label": "Gallery",
+"type": "button",
 "settle": 2.5
 },
 {
-"do": "dragel",
-"id": "viewer-line",
-"ox": 0,
-"dx": 0.3,
-"name": "e-off-far",
-"settle": 2.2
+"do": "tap",
+"name": "t-exp-dark",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"type": "button",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "t-menu-dark",
+"label": "Menu",
+"type": "button",
+"settle": 1.6
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "s",
+"label": "Search",
+"type": "button",
+"shot": false,
+"settle": 1.4
+},
+{
+"do": "tap",
+"id": "search-field",
+"name": "f",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "type",
+"text": "memory",
+"name": "t-typed-dark",
+"settle": 1.8
 },
 {
 "do": "root",
@@ -672,44 +640,46 @@
 },
 {
 "do": "tap",
-"name": "e-set4",
+"name": "t-set-dark",
 "id": "menu-settings",
 "settle": 1.8
 },
 {
-"do": "tap",
-"name": "e-keep-off",
-"id": "keep-gallery",
-"settle": 2.5
-},
-{
 "do": "dump-only",
-"name": "e-keep-off-l",
+"name": "t-set-l-dark",
 "dump": true,
 "all": true,
 "shot": false,
 "settle": 0.2
 },
 {
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "t-set-low-dark",
+"settle": 0.9
+},
+{
 "do": "root",
 "name": "root",
 "shot": false,
 "settle": 0.8
 },
 {
-"do": "launch",
-"name": "e-end",
-"args": [],
-"settle": 3
+"do": "tap",
+"name": "t-share-dark",
+"label": "Share",
+"type": "button",
+"settle": 1.6,
+"wait": 2
 },
 {
-"do": "launch",
-"name": "so-open",
-"args": [
-"-uiTestingForce",
-"NOLOAD"
-],
-"settle": 3
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
 },
 {
 "do": "root",
@@ -735,67 +705,91 @@
 },
 {
 "do": "until",
-"id": "tile-8",
+"id": "tile-4",
 "from": 0.62,
 "to": 0.4,
 "max": 14,
-"name": "menu-to-8",
+"name": "menu-to-4",
 "shot": false,
 "settle": 0.3
 },
 {
 "do": "tap",
-"name": "so-in-open",
-"id": "tile-8",
+"name": "q-dark-open",
+"id": "tile-4",
 "settle": 2.5,
 "need": true,
-"group": "so-in",
-"hit": true,
+"group": "q-dark",
+"hit": true
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "q-dark-d1",
+"settle": 0.9,
+"group": "q-dark"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "q-dark-d2",
+"settle": 0.9,
+"group": "q-dark"
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "q-dark-n",
+"settle": 1.0,
+"group": "q-dark"
+},
+{
+"do": "tap",
+"name": "q-dark-contents",
+"label": "Contents",
+"type": "button",
+"wait": 2,
+"settle": 1.6,
+"group": "q-dark"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8,
+"group": "q-dark"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.5,
 "shot": false
 },
 {
-"do": "wait",
-"seconds": 33,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "fingers",
-"fingers": [
-{
-"label": "Try again",
+"do": "tap",
+"name": "q-darkx-open",
+"has": "Where the Light Begins",
 "type": "button",
-"down": 0,
-"up": 1.6,
-"dy": -260,
-"slide": 0.5
-}
-],
-"name": "so1",
-"settle": 1.6,
-"shot": false,
-"mid": 0.5
-},
-{
-"do": "shot",
-"name": "so1-after",
-"settle": 2.5
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "launch",
-"name": "so-open",
-"args": [
-"-uiTestingForce",
-"NOLOAD"
-],
-"settle": 3
+"settle": 2,
+"need": true,
+"group": "q-darkx"
 },
 {
 "do": "root",
@@ -805,68 +799,61 @@
 },
 {
 "do": "tap",
-"name": "menu",
-"label": "Menu",
+"name": "g",
+"label": "Gallery",
 "type": "button",
-"shot": false,
-"settle": 1.0
+"settle": 1.5,
+"shot": false
 },
 {
 "do": "tap",
-"name": "menu-all",
-"id": "menu-more",
+"name": "t-pic-dark",
+"id": "gallery-today",
+"wait": 3,
+"settle": 2.5,
+"scroll": true
+},
+{
+"do": "tap",
+"name": "t-note-dark",
+"id": "viewer-about",
 "wait": 1.5,
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "t-more-dark",
+"label": "More",
+"type": "button",
+"settle": 1.4
+},
+{
+"do": "root",
+"name": "root",
 "shot": false,
 "settle": 0.8
 },
 {
-"do": "until",
-"id": "tile-8",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-8",
+"do": "root",
+"name": "root",
 "shot": false,
-"settle": 0.3
+"settle": 0.8
 },
 {
 "do": "tap",
-"name": "so-in-open",
-"id": "tile-8",
-"settle": 2.5,
-"need": true,
-"group": "so-in",
-"hit": true,
+"name": "e",
+"label": "Experiments",
+"type": "button",
+"settle": 1.0,
 "shot": false
 },
 {
-"do": "wait",
-"seconds": 33,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "fingers",
-"fingers": [
-{
-"label": "Try again",
-"type": "button",
-"down": 0,
-"up": 1.6,
-"dy": -260,
-"slide": 0.5
-}
-],
-"name": "so2",
-"settle": 1.6,
-"shot": false,
-"mid": 0.5
-},
-{
-"do": "shot",
-"name": "so2-after",
-"settle": 2.5
+"do": "tap",
+"name": "lk-x1",
+"id": "experiment-mirror-search",
+"wait": 5,
+"settle": 2.0,
+"shot": true
 },
 {
 "do": "root",
@@ -875,96 +862,12 @@
 "settle": 0.8
 },
 {
-"do": "launch",
-"name": "so-open",
-"args": [
-"-uiTestingForce",
-"NOLOAD"
-],
-"settle": 3
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-8",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-8",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "so-in-open",
-"id": "tile-8",
-"settle": 2.5,
-"need": true,
-"group": "so-in",
-"hit": true,
+"do": "host",
+"what": "appearance",
+"to": "light",
+"name": "appearance-light",
+"settle": 1.5,
 "shot": false
-},
-{
-"do": "wait",
-"seconds": 33,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "fingers",
-"fingers": [
-{
-"label": "Try again",
-"type": "button",
-"down": 0,
-"up": 1.6,
-"dy": -260,
-"slide": 0.5
-}
-],
-"name": "so3",
-"settle": 1.6,
-"shot": false,
-"mid": 0.5
-},
-{
-"do": "shot",
-"name": "so3-after",
-"settle": 2.5
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "launch",
-"name": "so-end",
-"args": [],
-"settle": 3
 }
 ],
 "max": [
@@ -976,532 +879,6 @@
 },
 {
 "do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "st1",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1,
-"page": true
-},
-{
-"do": "tap",
-"name": "s1",
-"label": "Found it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s2",
-"label": "Can’t find it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s3",
-"label": "I’m not sure",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s4",
-"label": "Behind my eyes",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s5",
-"label": "Can’t find it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s6",
-"label": "A thought",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "st1-side",
-"settle": 2.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "st1-field",
-"type": "field",
-"settle": 1.5,
-"shot": true,
-"page": true
-},
-{
-"do": "type",
-"name": "st1-t",
-"text": "Half a line",
-"settle": 1.2,
-"shot": true,
-"page": true
-},
-{
-"do": "type",
-"name": "st1-t2",
-"text": " and then the rest of what I found when I looked",
-"settle": 1.2,
-"shot": true,
-"page": true
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "st1-up",
-"settle": 2.5
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "st2",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1,
-"page": true
-},
-{
-"do": "tap",
-"name": "s1",
-"label": "Found it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s2",
-"label": "Can’t find it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s3",
-"label": "I’m not sure",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s4",
-"label": "Behind my eyes",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s5",
-"label": "Can’t find it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s6",
-"label": "A thought",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "st2-side",
-"settle": 2.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "st2-field",
-"type": "field",
-"settle": 1.5,
-"shot": true,
-"page": true
-},
-{
-"do": "type",
-"name": "st2-t",
-"text": "Half a line",
-"settle": 1.2,
-"shot": true,
-"page": true
-},
-{
-"do": "type",
-"name": "st2-t2",
-"text": " and then the rest of what I found when I looked",
-"settle": 1.2,
-"shot": true,
-"page": true
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "st2-up",
-"settle": 2.5
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
-"label": "Experiments",
-"type": "button",
-"settle": 1.0,
-"shot": false
-},
-{
-"do": "tap",
-"name": "st3",
-"id": "experiment-mirror-search",
-"wait": 5,
-"settle": 2.0
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Start",
-"settle": 1,
-"page": true
-},
-{
-"do": "tap",
-"name": "s1",
-"label": "Found it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s2",
-"label": "Can’t find it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s3",
-"label": "I’m not sure",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s4",
-"label": "Behind my eyes",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s5",
-"label": "Can’t find it",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "tap",
-"name": "s6",
-"label": "A thought",
-"settle": 0.9,
-"page": true
-},
-{
-"do": "rotate",
-"to": "left",
-"name": "st3-side",
-"settle": 2.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "st3-field",
-"type": "field",
-"settle": 1.5,
-"shot": true,
-"page": true
-},
-{
-"do": "type",
-"name": "st3-t",
-"text": "Half a line",
-"settle": 1.2,
-"shot": true,
-"page": true
-},
-{
-"do": "type",
-"name": "st3-t2",
-"text": " and then the rest of what I found when I looked",
-"settle": 1.2,
-"shot": true,
-"page": true
-},
-{
-"do": "rotate",
-"to": "portrait",
-"name": "st3-up",
-"settle": 2.5
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "host",
-"what": "net",
-"to": "none",
-"name": "net-none",
-"settle": 0.2,
-"shot": false
-},
-{
-"do": "host",
-"what": "site",
-"to": "site",
-"name": "site-site",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "swap",
-"to": "this",
-"fresh": true,
-"name": "swap-this",
-"shot": false,
-"settle": 1.5
-},
-{
-"do": "film",
-"name": "home-first-none",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "host",
-"what": "start",
-"to": "plain",
-"name": "fn",
-"settle": 0,
-"shot": false
-},
-{
-"do": "wait",
-"seconds": 6,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "shot",
-"name": "n1-open",
-"settle": 1
-},
-{
-"do": "dump-only",
-"name": "n1-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "n1-latest",
-"label": "Latest",
-"type": "button",
-"settle": 2
-},
-{
-"do": "tap",
-"name": "n1-exp",
-"label": "Experiments",
-"type": "button",
-"settle": 1.5
-},
-{
-"do": "tap",
-"name": "n1-gal",
-"label": "Gallery",
-"type": "button",
-"settle": 3
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "n1-gal1",
-"settle": 1.6
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "n1-gal2",
-"settle": 1.6
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "n1-gal3",
-"settle": 1.6
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "n1-gal4",
-"settle": 1.6
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "n1-gal5",
-"settle": 1.6
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "n1-gal6",
-"settle": 1.6
-},
-{
-"do": "tap",
-"name": "g",
-"label": "Gallery",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "n1-pic",
-"id": "gallery-today",
-"wait": 3,
-"settle": 3
-},
-{
-"do": "drag",
-"x1": 0.85,
-"y1": 0.4,
-"x2": 0.15,
-"y2": 0.4,
-"hold": 0,
-"seconds": 0.2,
-"name": "n1-next1",
-"settle": 2.5
-},
-{
-"do": "drag",
-"x1": 0.85,
-"y1": 0.4,
-"x2": 0.15,
-"y2": 0.4,
-"hold": 0,
-"seconds": 0.2,
-"name": "n1-next2",
-"settle": 2.5
-},
-{
-"do": "drag",
-"x1": 0.85,
-"y1": 0.4,
-"x2": 0.15,
-"y2": 0.4,
-"hold": 0,
-"seconds": 0.2,
-"name": "n1-next3",
-"settle": 2.5
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
 "name": "menu",
 "label": "Menu",
 "type": "button",
@@ -1518,27 +895,74 @@
 },
 {
 "do": "until",
-"id": "tile-5",
+"id": "tile-10",
 "from": 0.62,
 "to": 0.4,
 "max": 14,
-"name": "menu-to-5",
+"name": "menu-to-10",
 "shot": false,
 "settle": 0.3
 },
 {
 "do": "tap",
-"name": "n1-essay-open",
-"id": "tile-5",
+"name": "h-in-open",
+"id": "tile-10",
 "settle": 2.5,
 "need": true,
-"group": "n1-essay",
-"hit": true
+"group": "h-in",
+"hit": true,
+"shot": false
 },
 {
-"do": "walk",
-"name": "n1-essay",
-"max": 9
+"do": "tap",
+"name": "h-art",
+"label": "Share",
+"type": "button",
+"settle": 1.6,
+"wait": 2
+},
+{
+"do": "list",
+"name": "h-art-l",
+"page": true,
+"app": true,
+"settle": 0.2,
+"shot": true
+},
+{
+"do": "tap",
+"name": "h-copied",
+"label": "Copy link",
+"type": "button",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "sc",
+"id": "share-close",
+"wait": 2,
+"shot": false,
+"settle": 1
+},
+{
+"do": "tap",
+"name": "h2",
+"label": "Share",
+"type": "button",
+"settle": 1.4,
+"wait": 2,
+"shot": false
+},
+{
+"do": "tap",
+"name": "h-more",
+"label": "More options",
+"type": "button",
+"settle": 2.5
+},
+{
+"do": "unshare",
+"name": "away"
 },
 {
 "do": "root",
@@ -1557,137 +981,240 @@
 "name": "e",
 "label": "Experiments",
 "type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "n1-x4-open",
-"has": "The Stitched Movie",
-"type": "button",
-"settle": 2,
-"need": true,
-"group": "n1-x4"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "h",
-"label": "Home",
-"type": "button",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "s",
-"label": "Search",
-"type": "button",
-"shot": false,
-"settle": 1.4
-},
-{
-"do": "tap",
-"id": "search-field",
-"name": "f",
 "settle": 1.0,
 "shot": false
 },
 {
-"do": "type",
-"text": "thermostat",
-"name": "n1-typed",
-"settle": 1.8
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
+"shot": false
 },
 {
 "do": "tap",
-"name": "n1-found",
-"id": "search-row",
-"settle": 3
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
+"name": "h-xp",
+"id": "experiment-stitched-movie",
+"wait": 5,
+"settle": 2.0
 },
 {
 "do": "tap",
-"name": "m",
-"label": "Menu",
+"name": "h-xp-share",
+"label": "Share",
 "type": "button",
-"shot": false
+"settle": 1.6,
+"wait": 2
 },
 {
-"do": "tap",
-"name": "n1-set",
-"id": "menu-settings",
-"settle": 1.8
-},
-{
-"do": "tap",
-"name": "n1-keep",
-"id": "keep-gallery",
-"settle": 3
-},
-{
-"do": "wait",
-"seconds": 4,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "shot",
-"name": "n1-keep2"
-},
-{
-"do": "tap",
-"name": "n1-about-row",
-"has": "Privacy policy",
-"settle": 3
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "host",
-"what": "net",
-"to": "fast",
-"name": "net-fast",
+"do": "list",
+"name": "h-xp-l",
+"page": true,
+"app": true,
 "settle": 0.2,
-"shot": false
+"shot": true
+},
+{
+"do": "tap",
+"name": "h-xp-more",
+"label": "More options",
+"type": "button",
+"settle": 2.5
+},
+{
+"do": "unshare",
+"name": "away"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "launch",
+"name": "sp1-open",
+"args": [],
+"settle": 3
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
 },
 {
 "do": "wait",
-"seconds": 12,
+"seconds": 10,
 "name": "w",
 "shot": false,
 "settle": 0
 },
 {
+"do": "home",
+"name": "sp1-home",
+"settle": 2,
+"shot": false
+},
+{
+"do": "drag",
+"x1": 0.5,
+"y1": 0.45,
+"x2": 0.5,
+"y2": 0.75,
+"seconds": 0.3,
+"hold": 0,
+"name": "sp1-pulled",
+"settle": 2,
+"shot": false,
+"in": "springboard"
+},
+{
+"do": "type",
+"text": "Same Camera, New Lens",
+"name": "sp1-typed",
+"settle": 5,
+"in": "spotlight"
+},
+{
+"do": "dump-only",
+"name": "sp1-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2,
+"in": "spotlight"
+},
+{
+"do": "drag",
+"x1": 0.5,
+"y1": 0.5,
+"x2": 0.5,
+"y2": 0.2,
+"seconds": 0.4,
+"hold": 0.1,
+"name": "sp1-scrolled",
+"settle": 1.5,
+"in": "spotlight"
+},
+{
+"do": "tap",
+"type": "cell",
+"has": "Same Camera",
+"name": "sp1-ours",
+"settle": 5,
+"wait": 3,
+"in": "spotlight"
+},
+{
+"do": "frames",
+"name": "sp1-then",
+"settle": 2
+},
+{
 "do": "shot",
-"name": "n1-back"
+"name": "sp1-later",
+"settle": 2
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "launch",
+"name": "sp2-open",
+"args": [],
+"settle": 3
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "wait",
+"seconds": 10,
+"name": "w",
+"shot": false,
+"settle": 0
+},
+{
+"do": "home",
+"name": "sp2-home",
+"settle": 2,
+"shot": false
+},
+{
+"do": "drag",
+"x1": 0.5,
+"y1": 0.45,
+"x2": 0.5,
+"y2": 0.75,
+"seconds": 0.3,
+"hold": 0,
+"name": "sp2-pulled",
+"settle": 2,
+"shot": false,
+"in": "springboard"
+},
+{
+"do": "type",
+"text": "The Stitched Movie",
+"name": "sp2-typed",
+"settle": 5,
+"in": "spotlight"
+},
+{
+"do": "dump-only",
+"name": "sp2-l",
+"dump": true,
+"all": true,
+"shot": false,
+"settle": 0.2,
+"in": "spotlight"
+},
+{
+"do": "drag",
+"x1": 0.5,
+"y1": 0.5,
+"x2": 0.5,
+"y2": 0.2,
+"seconds": 0.4,
+"hold": 0.1,
+"name": "sp2-scrolled",
+"settle": 1.5,
+"in": "spotlight"
+},
+{
+"do": "tap",
+"type": "cell",
+"has": "Stitched Movie",
+"name": "sp2-ours",
+"settle": 5,
+"wait": 3,
+"in": "spotlight"
+},
+{
+"do": "frames",
+"name": "sp2-then",
+"settle": 2
+},
+{
+"do": "shot",
+"name": "sp2-later",
+"settle": 2
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
 },
 {
 "do": "root",
@@ -1697,47 +1224,126 @@
 },
 {
 "do": "tap",
-"name": "n1-gal-back",
+"name": "g",
 "label": "Gallery",
 "type": "button",
-"settle": 3
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "n1-gal-b1",
-"settle": 2
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "n1-gal-b2",
-"settle": 2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
+"settle": 1.5,
 "shot": false
 },
 {
 "do": "tap",
-"name": "n1-set2",
-"id": "menu-settings",
+"name": "g",
+"label": "Gallery",
+"type": "button",
+"settle": 2,
+"shot": false
+},
+{
+"do": "tap",
+"name": "zo-pic",
+"id": "gallery-today",
+"wait": 3,
+"settle": 2.5
+},
+{
+"do": "pinch",
+"scale": 1.8,
+"name": "zo1",
 "settle": 1.8
+},
+{
+"do": "pinch",
+"scale": 0.25,
+"name": "zo1-small",
+"settle": 1.8
+},
+{
+"do": "pinch",
+"scale": 2.6,
+"name": "zo2",
+"settle": 1.8
+},
+{
+"do": "pinch",
+"scale": 0.25,
+"name": "zo2-small",
+"settle": 1.8
+},
+{
+"do": "pinch",
+"scale": 4,
+"name": "zo3",
+"settle": 1.8
+},
+{
+"do": "pinch",
+"scale": 0.25,
+"name": "zo3-small",
+"settle": 1.8
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "zo-side",
+"settle": 2.5
+},
+{
+"do": "drag",
+"x1": 0.3,
+"y1": 0.5,
+"x2": 0.05,
+"y2": 0.5,
+"rest": 0.05,
+"speed": 1500,
+"name": "zo-side-n1",
+"settle": 1.8
+},
+{
+"do": "drag",
+"x1": 0.3,
+"y1": 0.5,
+"x2": 0.05,
+"y2": 0.5,
+"rest": 0.05,
+"speed": 1500,
+"name": "zo-side-n2",
+"settle": 1.8
+},
+{
+"do": "drag",
+"x1": 0.3,
+"y1": 0.5,
+"x2": 0.05,
+"y2": 0.5,
+"rest": 0.05,
+"speed": 1500,
+"name": "zo-side-n3",
+"settle": 1.8
+},
+{
+"do": "pinch",
+"scale": 2.6,
+"name": "zo-side-big",
+"settle": 1.8
+},
+{
+"do": "pinch",
+"scale": 0.25,
+"name": "zo-side-small",
+"settle": 1.8
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "zo-up",
+"settle": 2.5
+},
+{
+"do": "tap",
+"name": "zs",
+"id": "viewer-close",
+"wait": 2,
+"settle": 2
 },
 {
 "do": "root",
@@ -1748,68 +1354,25 @@
 ],
 "mini": [
 {
-"do": "host",
-"what": "net",
-"to": "none",
-"name": "net-none",
-"settle": 0.2,
+"do": "launch",
+"name": "n-open",
+"args": [],
+"settle": 4
+},
+{
+"do": "resize",
+"w": 2000,
+"h": 2000,
+"name": "full",
+"settle": 2,
 "shot": false
 },
 {
-"do": "host",
-"what": "site",
-"to": "site",
-"name": "site-site",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "swap",
-"to": "this",
-"fresh": true,
-"name": "swap-this",
-"shot": false,
-"settle": 1.5
-},
-{
-"do": "film",
-"name": "home-first-none",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "host",
-"what": "start",
-"to": "plain",
-"name": "fn",
-"settle": 0,
-"shot": false
-},
-{
-"do": "wait",
-"seconds": 6,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "cut",
-"name": "cut",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "shot",
-"name": "n1-open",
-"settle": 1
-},
-{
-"do": "dump-only",
-"name": "n1-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
+"do": "resize",
+"w": 600,
+"h": 1000,
+"name": "n-half-m",
+"settle": 2
 },
 {
 "do": "root",
@@ -1819,130 +1382,183 @@
 },
 {
 "do": "tap",
-"name": "n1-latest",
+"name": "u-home-half-m",
+"label": "Home",
+"settle": 1.8
+},
+{
+"do": "until",
+"id": "band-3",
+"name": "b",
+"max": 6,
+"from": 0.7,
+"to": 0.45,
+"shot": false
+},
+{
+"do": "tap",
+"name": "u-card-half-m",
+"id": "band-3",
+"wait": 4,
+"settle": 1.8
+},
+{
+"do": "tap",
+"name": "u-essay-half-m",
+"id": "open-card-read",
+"wait": 3,
+"settle": 3,
+"need": true,
+"group": "u-half-m"
+},
+{
+"do": "exists",
+"name": "u-bar",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "reader-home",
+"group": "u-half-m"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "u-essay-1-half-m",
+"settle": 0.9,
+"group": "u-half-m"
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "u-essay-2-half-m",
+"settle": 1.0,
+"group": "u-half-m"
+},
+{
+"do": "tap",
+"name": "u-contents-half-m",
+"label": "Contents",
+"type": "button",
+"settle": 1.6,
+"wait": 2,
+"group": "u-half-m"
+},
+{
+"do": "tap",
+"name": "u-contents-2-half-m",
+"label": "Contents",
+"type": "button",
+"settle": 1.4,
+"wait": 1,
+"group": "u-half-m"
+},
+{
+"do": "tap",
+"name": "u-share-half-m",
+"label": "Share",
+"type": "button",
+"settle": 1.6,
+"wait": 2,
+"group": "u-half-m"
+},
+{
+"do": "tap",
+"name": "shs",
+"id": "share-close",
+"wait": 2,
+"shot": false,
+"settle": 1.2,
+"group": "u-half-m"
+},
+{
+"do": "tap",
+"name": "u-emenu-half-m",
+"label": "Menu",
+"type": "button",
+"settle": 1.6,
+"wait": 2,
+"group": "u-half-m"
+},
+{
+"do": "tap",
+"name": "sm",
+"label": "Close",
+"wait": 2,
+"shot": false,
+"settle": 1,
+"group": "u-half-m"
+},
+{
+"do": "tap",
+"name": "u-logo-half-m",
+"id": "reader-home",
+"wait": 2,
+"settle": 1.8,
+"group": "u-half-m"
+},
+{
+"do": "exists",
+"name": "u-logo-went-home",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "reader-home",
+"group": "u-half-m"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "u-latest-half-m",
 "label": "Latest",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "u-gallery-half-m",
+"label": "Gallery",
 "settle": 2
 },
 {
 "do": "tap",
-"name": "n1-exp",
-"label": "Experiments",
+"name": "u-picture-half-m",
+"id": "gallery-today",
+"wait": 2,
+"settle": 2.5
+},
+{
+"do": "tap",
+"name": "u-note-half-m",
+"id": "viewer-about",
+"wait": 1.5,
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "u-pmore-half-m",
+"label": "More",
+"type": "button",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "vc",
+"id": "viewer-close",
+"wait": 2,
+"shot": false,
 "settle": 1.5
 },
 {
-"do": "tap",
-"name": "n1-gal",
-"label": "Gallery",
-"settle": 3
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "n1-gal1",
-"settle": 1.6
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "n1-gal2",
-"settle": 1.6
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "n1-gal3",
-"settle": 1.6
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "n1-gal4",
-"settle": 1.6
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "n1-gal5",
-"settle": 1.6
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "n1-gal6",
-"settle": 1.6
-},
-{
-"do": "tap",
-"name": "g",
-"label": "Gallery",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "n1-pic",
-"id": "gallery-today",
-"wait": 3,
-"settle": 3
-},
-{
-"do": "drag",
-"x1": 0.85,
-"y1": 0.4,
-"x2": 0.15,
-"y2": 0.4,
-"hold": 0,
-"seconds": 0.2,
-"name": "n1-next1",
-"settle": 2.5
-},
-{
-"do": "drag",
-"x1": 0.85,
-"y1": 0.4,
-"x2": 0.15,
-"y2": 0.4,
-"hold": 0,
-"seconds": 0.2,
-"name": "n1-next2",
-"settle": 2.5
-},
-{
-"do": "drag",
-"x1": 0.85,
-"y1": 0.4,
-"x2": 0.15,
-"y2": 0.4,
-"hold": 0,
-"seconds": 0.2,
-"name": "n1-next3",
-"settle": 2.5
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
 "do": "root",
 "name": "root",
 "shot": false,
@@ -1950,77 +1566,9 @@
 },
 {
 "do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "until",
-"id": "tile-5",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-5",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "n1-essay-open",
-"id": "tile-5",
-"settle": 2.5,
-"need": true,
-"group": "n1-essay",
-"hit": true
-},
-{
-"do": "walk",
-"name": "n1-essay",
-"max": 9
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "e",
+"name": "u-exp-half-m",
 "label": "Experiments",
-"settle": 1.5,
-"shot": false
-},
-{
-"do": "tap",
-"name": "n1-x4-open",
-"has": "The Stitched Movie",
-"type": "button",
-"settle": 2,
-"need": true,
-"group": "n1-x4"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
+"settle": 1.5
 },
 {
 "do": "root",
@@ -2037,11 +1585,10 @@
 },
 {
 "do": "tap",
-"name": "s",
+"name": "u-search-half-m",
 "label": "Search",
 "type": "button",
-"shot": false,
-"settle": 1.4
+"settle": 1.6
 },
 {
 "do": "tap",
@@ -2052,136 +1599,29 @@
 },
 {
 "do": "type",
-"text": "thermostat",
-"name": "n1-typed",
-"settle": 1.8
+"text": "memory",
+"name": "u-typed-half-m",
+"settle": 1.6
 },
 {
 "do": "tap",
-"name": "n1-found",
+"name": "u-result-half-m",
 "id": "search-row",
 "settle": 3
 },
 {
-"do": "root",
-"name": "root",
+"do": "exists",
+"name": "u-arrow",
+"wait": 0.8,
 "shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
+"settle": 0,
+"id": "reader-back"
 },
 {
 "do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false
-},
-{
-"do": "tap",
-"name": "n1-set",
-"id": "menu-settings",
-"settle": 1.8
-},
-{
-"do": "tap",
-"name": "n1-keep",
-"id": "keep-gallery",
-"settle": 3
-},
-{
-"do": "wait",
-"seconds": 4,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "shot",
-"name": "n1-keep2"
-},
-{
-"do": "tap",
-"name": "n1-about-row",
-"has": "Privacy policy",
-"settle": 3
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "host",
-"what": "net",
-"to": "fast",
-"name": "net-fast",
-"settle": 0.2,
-"shot": false
-},
-{
-"do": "wait",
-"seconds": 12,
-"name": "w",
-"shot": false,
-"settle": 0
-},
-{
-"do": "shot",
-"name": "n1-back"
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "n1-gal-back",
-"label": "Gallery",
-"settle": 3
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "n1-gal-b1",
-"settle": 2
-},
-{
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "n1-gal-b2",
-"settle": 2
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
-"shot": false
-},
-{
-"do": "tap",
-"name": "n1-set2",
-"id": "menu-settings",
+"name": "u-arrow-tapped-half-m",
+"id": "reader-back",
+"wait": 2,
 "settle": 1.8
 },
 {
@@ -2189,49 +1629,33 @@
 "name": "root",
 "shot": false,
 "settle": 0.8
-}
-],
-"ipad": [
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
 },
 {
 "do": "tap",
-"name": "m",
+"name": "u-menu-half-m",
 "label": "Menu",
 "type": "button",
-"shot": false
+"settle": 1.6
 },
 {
 "do": "tap",
-"name": "e-set",
+"name": "u-settings-half-m",
 "id": "menu-settings",
-"settle": 1.8
-},
-{
-"do": "dump-only",
-"name": "e-set-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
+"settle": 1.6
 },
 {
 "do": "slider",
 "id": "size-slider",
 "how": "tap",
-"name": "e-size3",
+"name": "u-size-half-m",
 "settle": 0.8,
-"stop": 3
+"stop": 2
 },
 {
 "do": "slider",
 "id": "size-slider",
 "how": "tap",
-"name": "e-size0",
+"name": "u-size0-half-m",
 "settle": 0.8,
 "stop": 0
 },
@@ -2242,6 +1666,13 @@
 "settle": 0.8
 },
 {
+"do": "resize",
+"w": 380,
+"h": 1000,
+"name": "n-third-m",
+"settle": 2
+},
+{
 "do": "root",
 "name": "root",
 "shot": false,
@@ -2249,77 +1680,295 @@
 },
 {
 "do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
+"name": "u-home-third-m",
+"label": "Home",
+"settle": 1.8
 },
 {
 "do": "until",
-"id": "tile-5",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-5",
-"shot": false,
-"settle": 0.3
-},
-{
-"do": "tap",
-"name": "e-small-open",
-"id": "tile-5",
-"settle": 2.5,
-"need": true,
-"group": "e-small",
-"hit": true
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "root",
-"name": "root",
-"shot": false,
-"settle": 0.8
-},
-{
-"do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
+"id": "band-3",
+"name": "b",
+"max": 6,
+"from": 0.7,
+"to": 0.45,
 "shot": false
 },
 {
 "do": "tap",
-"name": "e-set2",
-"id": "menu-settings",
+"name": "u-card-third-m",
+"id": "band-3",
+"wait": 4,
 "settle": 1.8
+},
+{
+"do": "tap",
+"name": "u-essay-third-m",
+"id": "open-card-read",
+"wait": 3,
+"settle": 3,
+"need": true,
+"group": "u-third-m"
+},
+{
+"do": "exists",
+"name": "u-bar",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "reader-home",
+"group": "u-third-m"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "u-essay-1-third-m",
+"settle": 0.9,
+"group": "u-third-m"
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "u-essay-2-third-m",
+"settle": 1.0,
+"group": "u-third-m"
+},
+{
+"do": "tap",
+"name": "u-contents-third-m",
+"label": "Contents",
+"type": "button",
+"settle": 1.6,
+"wait": 2,
+"group": "u-third-m"
+},
+{
+"do": "tap",
+"name": "u-contents-2-third-m",
+"label": "Contents",
+"type": "button",
+"settle": 1.4,
+"wait": 1,
+"group": "u-third-m"
+},
+{
+"do": "tap",
+"name": "u-share-third-m",
+"label": "Share",
+"type": "button",
+"settle": 1.6,
+"wait": 2,
+"group": "u-third-m"
+},
+{
+"do": "tap",
+"name": "shs",
+"id": "share-close",
+"wait": 2,
+"shot": false,
+"settle": 1.2,
+"group": "u-third-m"
+},
+{
+"do": "tap",
+"name": "u-emenu-third-m",
+"label": "Menu",
+"type": "button",
+"settle": 1.6,
+"wait": 2,
+"group": "u-third-m"
+},
+{
+"do": "tap",
+"name": "sm",
+"label": "Close",
+"wait": 2,
+"shot": false,
+"settle": 1,
+"group": "u-third-m"
+},
+{
+"do": "tap",
+"name": "u-logo-third-m",
+"id": "reader-home",
+"wait": 2,
+"settle": 1.8,
+"group": "u-third-m"
+},
+{
+"do": "exists",
+"name": "u-logo-went-home",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "reader-home",
+"group": "u-third-m"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "u-latest-third-m",
+"label": "Latest",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "u-gallery-third-m",
+"label": "Gallery",
+"settle": 2
+},
+{
+"do": "tap",
+"name": "u-picture-third-m",
+"id": "gallery-today",
+"wait": 2,
+"settle": 2.5
+},
+{
+"do": "tap",
+"name": "u-note-third-m",
+"id": "viewer-about",
+"wait": 1.5,
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "u-pmore-third-m",
+"label": "More",
+"type": "button",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "vc",
+"id": "viewer-close",
+"wait": 2,
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "u-exp-third-m",
+"label": "Experiments",
+"settle": 1.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "u-search-third-m",
+"label": "Search",
+"type": "button",
+"settle": 1.6
+},
+{
+"do": "tap",
+"id": "search-field",
+"name": "f",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "type",
+"text": "memory",
+"name": "u-typed-third-m",
+"settle": 1.6
+},
+{
+"do": "tap",
+"name": "u-result-third-m",
+"id": "search-row",
+"settle": 3
+},
+{
+"do": "exists",
+"name": "u-arrow",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "reader-back"
+},
+{
+"do": "tap",
+"name": "u-arrow-tapped-third-m",
+"id": "reader-back",
+"wait": 2,
+"settle": 1.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "u-menu-third-m",
+"label": "Menu",
+"type": "button",
+"settle": 1.6
+},
+{
+"do": "tap",
+"name": "u-settings-third-m",
+"id": "menu-settings",
+"settle": 1.6
 },
 {
 "do": "slider",
 "id": "size-slider",
 "how": "tap",
-"name": "e-size3",
+"name": "u-size-third-m",
 "settle": 0.8,
-"stop": 3
+"stop": 2
+},
+{
+"do": "slider",
+"id": "size-slider",
+"how": "tap",
+"name": "u-size0-third-m",
+"settle": 0.8,
+"stop": 0
 },
 {
 "do": "root",
 "name": "root",
 "shot": false,
 "settle": 0.8
+},
+{
+"do": "resize",
+"w": 380,
+"h": 500,
+"name": "n-small-m",
+"settle": 2
 },
 {
 "do": "root",
@@ -2329,44 +1978,296 @@
 },
 {
 "do": "tap",
-"name": "menu",
-"label": "Menu",
-"type": "button",
-"shot": false,
-"settle": 1.0
-},
-{
-"do": "tap",
-"name": "menu-all",
-"id": "menu-more",
-"wait": 1.5,
-"shot": false,
-"settle": 0.8
+"name": "u-home-small-m",
+"label": "Home",
+"settle": 1.8
 },
 {
 "do": "until",
-"id": "tile-5",
-"from": 0.62,
-"to": 0.4,
-"max": 14,
-"name": "menu-to-5",
-"shot": false,
-"settle": 0.3
+"id": "band-3",
+"name": "b",
+"max": 6,
+"from": 0.7,
+"to": 0.45,
+"shot": false
 },
 {
 "do": "tap",
-"name": "e-large-open",
-"id": "tile-5",
-"settle": 2.5,
+"name": "u-card-small-m",
+"id": "band-3",
+"wait": 4,
+"settle": 1.8
+},
+{
+"do": "tap",
+"name": "u-essay-small-m",
+"id": "open-card-read",
+"wait": 3,
+"settle": 3,
 "need": true,
-"group": "e-large",
-"hit": true
+"group": "u-small-m"
+},
+{
+"do": "exists",
+"name": "u-bar",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "reader-home",
+"group": "u-small-m"
+},
+{
+"do": "drag",
+"y1": 0.72,
+"y2": 0.3,
+"seconds": 0.5,
+"hold": 0.05,
+"name": "u-essay-1-small-m",
+"settle": 0.9,
+"group": "u-small-m"
+},
+{
+"do": "drag",
+"y1": 0.45,
+"y2": 0.56,
+"seconds": 0.4,
+"hold": 0.05,
+"name": "u-essay-2-small-m",
+"settle": 1.0,
+"group": "u-small-m"
+},
+{
+"do": "tap",
+"name": "u-contents-small-m",
+"label": "Contents",
+"type": "button",
+"settle": 1.6,
+"wait": 2,
+"group": "u-small-m"
+},
+{
+"do": "tap",
+"name": "u-contents-2-small-m",
+"label": "Contents",
+"type": "button",
+"settle": 1.4,
+"wait": 1,
+"group": "u-small-m"
+},
+{
+"do": "tap",
+"name": "u-share-small-m",
+"label": "Share",
+"type": "button",
+"settle": 1.6,
+"wait": 2,
+"group": "u-small-m"
+},
+{
+"do": "tap",
+"name": "shs",
+"id": "share-close",
+"wait": 2,
+"shot": false,
+"settle": 1.2,
+"group": "u-small-m"
+},
+{
+"do": "tap",
+"name": "u-emenu-small-m",
+"label": "Menu",
+"type": "button",
+"settle": 1.6,
+"wait": 2,
+"group": "u-small-m"
+},
+{
+"do": "tap",
+"name": "sm",
+"label": "Close",
+"wait": 2,
+"shot": false,
+"settle": 1,
+"group": "u-small-m"
+},
+{
+"do": "tap",
+"name": "u-logo-small-m",
+"id": "reader-home",
+"wait": 2,
+"settle": 1.8,
+"group": "u-small-m"
+},
+{
+"do": "exists",
+"name": "u-logo-went-home",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "reader-home",
+"group": "u-small-m"
 },
 {
 "do": "root",
 "name": "root",
 "shot": false,
 "settle": 0.8
+},
+{
+"do": "tap",
+"name": "u-latest-small-m",
+"label": "Latest",
+"settle": 1.5
+},
+{
+"do": "tap",
+"name": "u-gallery-small-m",
+"label": "Gallery",
+"settle": 2
+},
+{
+"do": "tap",
+"name": "u-picture-small-m",
+"id": "gallery-today",
+"wait": 2,
+"settle": 2.5
+},
+{
+"do": "tap",
+"name": "u-note-small-m",
+"id": "viewer-about",
+"wait": 1.5,
+"settle": 1.4
+},
+{
+"do": "tap",
+"name": "u-pmore-small-m",
+"label": "More",
+"type": "button",
+"settle": 1.2
+},
+{
+"do": "tap",
+"name": "vc",
+"id": "viewer-close",
+"wait": 2,
+"shot": false,
+"settle": 1.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "u-exp-small-m",
+"label": "Experiments",
+"settle": 1.5
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "u-search-small-m",
+"label": "Search",
+"type": "button",
+"settle": 1.6
+},
+{
+"do": "tap",
+"id": "search-field",
+"name": "f",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "type",
+"text": "memory",
+"name": "u-typed-small-m",
+"settle": 1.6
+},
+{
+"do": "tap",
+"name": "u-result-small-m",
+"id": "search-row",
+"settle": 3
+},
+{
+"do": "exists",
+"name": "u-arrow",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "reader-back"
+},
+{
+"do": "tap",
+"name": "u-arrow-tapped-small-m",
+"id": "reader-back",
+"wait": 2,
+"settle": 1.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "u-menu-small-m",
+"label": "Menu",
+"type": "button",
+"settle": 1.6
+},
+{
+"do": "tap",
+"name": "u-settings-small-m",
+"id": "menu-settings",
+"settle": 1.6
+},
+{
+"do": "slider",
+"id": "size-slider",
+"how": "tap",
+"name": "u-size-small-m",
+"settle": 0.8,
+"stop": 2
+},
+{
+"do": "slider",
+"id": "size-slider",
+"how": "tap",
+"name": "u-size0-small-m",
+"settle": 0.8,
+"stop": 0
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "resize",
+"w": 2000,
+"h": 2000,
+"name": "full",
+"settle": 2,
+"shot": false
 },
 {
 "do": "root",
@@ -2383,17 +2284,102 @@
 },
 {
 "do": "tap",
-"name": "e-xp",
+"name": "n-x1-m",
+"id": "experiment-mirror-search",
+"wait": 5,
+"settle": 2.0,
+"shot": true
+},
+{
+"do": "resize",
+"w": 380,
+"h": 1000,
+"name": "n-x1-third-m",
+"settle": 2
+},
+{
+"do": "resize",
+"w": 600,
+"h": 900,
+"name": "n-x1-half-m",
+"settle": 2
+},
+{
+"do": "resize",
+"w": 2000,
+"h": 2000,
+"name": "n-x1-full-m",
+"settle": 2
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "resize",
+"w": 2000,
+"h": 2000,
+"name": "full",
+"settle": 2,
+"shot": false
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "tap",
+"name": "n-x2-m",
 "id": "experiment-human-or-machine",
 "wait": 5,
 "settle": 2.0,
 "shot": true
 },
 {
+"do": "resize",
+"w": 380,
+"h": 1000,
+"name": "n-x2-third-m",
+"settle": 2
+},
+{
+"do": "resize",
+"w": 600,
+"h": 900,
+"name": "n-x2-half-m",
+"settle": 2
+},
+{
+"do": "resize",
+"w": 2000,
+"h": 2000,
+"name": "n-x2-full-m",
+"settle": 2
+},
+{
 "do": "root",
 "name": "root",
 "shot": false,
 "settle": 0.8
+},
+{
+"do": "resize",
+"w": 2000,
+"h": 2000,
+"name": "full",
+"settle": 2,
+"shot": false
 },
 {
 "do": "root",
@@ -2403,62 +2389,62 @@
 },
 {
 "do": "tap",
-"name": "m",
-"label": "Menu",
-"type": "button",
+"name": "e",
+"label": "Experiments",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "drag",
+"y1": 0.7,
+"y2": 0.45,
+"seconds": 0.5,
+"hold": 0.2,
+"name": "up",
+"settle": 0.6,
 "shot": false
 },
 {
 "do": "tap",
-"name": "e-set3",
-"id": "menu-settings",
-"settle": 1.8
+"name": "n-x5-m",
+"id": "experiment-where-the-light-begins",
+"wait": 5,
+"settle": 2.0,
+"shot": true
 },
 {
-"do": "slider",
-"id": "size-slider",
-"how": "tap",
-"name": "e-size1",
-"settle": 0.8,
-"stop": 1
-},
-{
-"do": "tap",
-"name": "e-keep",
-"id": "keep-gallery",
+"do": "resize",
+"w": 380,
+"h": 1000,
+"name": "n-x5-third-m",
 "settle": 2
 },
 {
-"do": "wait",
-"seconds": 20,
-"name": "w",
-"shot": false,
-"settle": 0
+"do": "resize",
+"w": 600,
+"h": 900,
+"name": "n-x5-half-m",
+"settle": 2
 },
 {
-"do": "shot",
-"name": "e-kept"
+"do": "resize",
+"w": 2000,
+"h": 2000,
+"name": "n-x5-full-m",
+"settle": 2
 },
 {
-"do": "dump-only",
-"name": "e-kept-l",
-"dump": true,
-"all": true,
+"do": "root",
+"name": "root",
 "shot": false,
-"settle": 0.2
-},
-{
-"do": "terminate",
-"name": "q",
-"shot": false,
-"settle": 1
-},
+"settle": 0.8
+}
+],
+"ipad": [
 {
 "do": "launch",
-"name": "e-off",
-"args": [
-"-uiTestingOffline"
-],
+"name": "k-open",
+"args": [],
 "settle": 4
 },
 {
@@ -2469,27 +2455,251 @@
 },
 {
 "do": "tap",
-"name": "e-off-gal",
-"label": "Gallery",
-"settle": 2
+"name": "h",
+"label": "Home",
+"settle": 1.5,
+"shot": false
 },
 {
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "e-off-gal1",
-"settle": 0.9
+"do": "key",
+"codes": [
+43
+],
+"name": "k-home-tab1",
+"settle": 0.8,
+"ask": true
 },
 {
-"do": "drag",
-"y1": 0.72,
-"y2": 0.3,
-"seconds": 0.5,
-"hold": 0.05,
-"name": "e-off-gal2",
-"settle": 0.9
+"do": "key",
+"codes": [
+43
+],
+"name": "k-home-tab2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-home-tab3",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+81
+],
+"name": "k-home-down",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+81
+],
+"name": "k-home-down2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+44
+],
+"name": "k-home-space",
+"settle": 2,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+40
+],
+"name": "k-home-ret",
+"settle": 3,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+41
+],
+"name": "k-home-esc",
+"settle": 2,
+"ask": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "menu",
+"label": "Menu",
+"type": "button",
+"shot": false,
+"settle": 1.0
+},
+{
+"do": "until",
+"id": "tile-2b",
+"from": 0.62,
+"to": 0.4,
+"max": 14,
+"name": "menu-to-2b",
+"shot": false,
+"settle": 0.3
+},
+{
+"do": "tap",
+"name": "ke-open",
+"id": "tile-2b",
+"settle": 2.5,
+"need": true,
+"group": "ke",
+"hit": true
+},
+{
+"do": "key",
+"codes": [
+44
+],
+"name": "k-essay-space",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+44
+],
+"name": "k-essay-space2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+225,
+44
+],
+"name": "k-essay-shiftspace",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+81
+],
+"name": "k-essay-down",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+78
+],
+"name": "k-essay-pgdn",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-essay-tab1",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-essay-tab2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-essay-tab3",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-essay-tab4",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "tap",
+"name": "kc",
+"label": "Contents",
+"type": "button",
+"wait": 2,
+"shot": false
+},
+{
+"do": "tap",
+"name": "kem",
+"label": "Menu",
+"type": "button",
+"wait": 2,
+"settle": 1.5
+},
+{
+"do": "key",
+"codes": [
+41
+],
+"name": "k-essay-menu-esc",
+"settle": 1.5,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+41
+],
+"name": "k-essay-esc",
+"settle": 2,
+"ask": true
+},
+{
+"do": "exists",
+"name": "k-left-essay",
+"wait": 0.8,
+"shot": false,
+"settle": 0,
+"id": "reader-home"
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
 },
 {
 "do": "tap",
@@ -2499,25 +2709,199 @@
 "shot": false
 },
 {
+"do": "key",
+"codes": [
+43
+],
+"name": "k-gal-tab1",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-gal-tab2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+79
+],
+"name": "k-gal-right",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+81
+],
+"name": "k-gal-down",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+44
+],
+"name": "k-gal-space",
+"settle": 2,
+"ask": true
+},
+{
 "do": "tap",
-"name": "e-off-pic",
+"name": "k-pic",
 "id": "gallery-today",
-"wait": 3,
+"wait": 2,
 "settle": 2.5
 },
 {
-"do": "dragel",
-"id": "viewer-line",
-"ox": 0,
-"dx": 0.3,
-"name": "e-off-far",
-"settle": 2.2
+"do": "key",
+"codes": [
+79
+],
+"name": "k-pic-right",
+"settle": 1.5,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+80
+],
+"name": "k-pic-left",
+"settle": 1.5,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-pic-tab",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-pic-tab2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+44
+],
+"name": "k-pic-space",
+"settle": 1.5,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+41
+],
+"name": "k-pic-esc",
+"settle": 2,
+"ask": true
 },
 {
 "do": "root",
 "name": "root",
 "shot": false,
 "settle": 0.8
+},
+{
+"do": "tap",
+"name": "h",
+"label": "Home",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "ks",
+"label": "Search",
+"type": "button",
+"shot": false,
+"settle": 1.6
+},
+{
+"do": "tap",
+"id": "search-field",
+"name": "f",
+"settle": 1.0,
+"shot": false
+},
+{
+"do": "type",
+"text": "memory",
+"name": "t",
+"settle": 1.3,
+"shot": false
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-search-tab",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-search-tab2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+81
+],
+"name": "k-search-down",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+81
+],
+"name": "k-search-down2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+40
+],
+"name": "k-search-ret",
+"settle": 3,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+41
+],
+"name": "k-search-esc",
+"settle": 2,
+"ask": true
 },
 {
 "do": "root",
@@ -2534,23 +2918,73 @@
 },
 {
 "do": "tap",
-"name": "e-set4",
+"name": "st",
 "id": "menu-settings",
-"settle": 1.8
+"settle": 1.6,
+"shot": false
 },
 {
-"do": "tap",
-"name": "e-keep-off",
-"id": "keep-gallery",
-"settle": 2.5
+"do": "key",
+"codes": [
+43
+],
+"name": "k-set-tab1",
+"settle": 0.8,
+"ask": true
 },
 {
-"do": "dump-only",
-"name": "e-keep-off-l",
-"dump": true,
-"all": true,
-"shot": false,
-"settle": 0.2
+"do": "key",
+"codes": [
+79
+],
+"name": "k-set-right",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-set-tab2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+44
+],
+"name": "k-set-space",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-set-tab3",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-set-tab4",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+41
+],
+"name": "k-set-esc",
+"settle": 1.5,
+"ask": true
 },
 {
 "do": "root",
@@ -2559,10 +2993,253 @@
 "settle": 0.8
 },
 {
-"do": "launch",
-"name": "e-end",
-"args": [],
-"settle": 3
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-exp-tab1",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+81
+],
+"name": "k-exp-down",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+40
+],
+"name": "k-exp-ret",
+"settle": 2.5,
+"ask": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "e",
+"label": "Experiments",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "kx-open",
+"has": "Where the Light Begins",
+"type": "button",
+"settle": 2,
+"need": true,
+"group": "kx"
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-light-tab1",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-light-tab2",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+81
+],
+"name": "k-light-down",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+43
+],
+"name": "k-light-tab3",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+82
+],
+"name": "k-light-up",
+"settle": 0.8,
+"ask": true
+},
+{
+"do": "key",
+"codes": [
+41
+],
+"name": "k-light-esc",
+"settle": 2,
+"ask": true
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "tap",
+"name": "g",
+"label": "Gallery",
+"settle": 1.5,
+"shot": false
+},
+{
+"do": "tap",
+"name": "g",
+"label": "Gallery",
+"settle": 2,
+"shot": false
+},
+{
+"do": "tap",
+"name": "zo-pic",
+"id": "gallery-today",
+"wait": 3,
+"settle": 2.5
+},
+{
+"do": "pinch",
+"scale": 1.8,
+"name": "zo1",
+"settle": 1.8
+},
+{
+"do": "pinch",
+"scale": 0.25,
+"name": "zo1-small",
+"settle": 1.8
+},
+{
+"do": "pinch",
+"scale": 2.6,
+"name": "zo2",
+"settle": 1.8
+},
+{
+"do": "pinch",
+"scale": 0.25,
+"name": "zo2-small",
+"settle": 1.8
+},
+{
+"do": "pinch",
+"scale": 4,
+"name": "zo3",
+"settle": 1.8
+},
+{
+"do": "pinch",
+"scale": 0.25,
+"name": "zo3-small",
+"settle": 1.8
+},
+{
+"do": "rotate",
+"to": "left",
+"name": "zo-side",
+"settle": 2.5
+},
+{
+"do": "drag",
+"x1": 0.3,
+"y1": 0.5,
+"x2": 0.05,
+"y2": 0.5,
+"rest": 0.05,
+"speed": 1500,
+"name": "zo-side-n1",
+"settle": 1.8
+},
+{
+"do": "drag",
+"x1": 0.3,
+"y1": 0.5,
+"x2": 0.05,
+"y2": 0.5,
+"rest": 0.05,
+"speed": 1500,
+"name": "zo-side-n2",
+"settle": 1.8
+},
+{
+"do": "drag",
+"x1": 0.3,
+"y1": 0.5,
+"x2": 0.05,
+"y2": 0.5,
+"rest": 0.05,
+"speed": 1500,
+"name": "zo-side-n3",
+"settle": 1.8
+},
+{
+"do": "pinch",
+"scale": 2.6,
+"name": "zo-side-big",
+"settle": 1.8
+},
+{
+"do": "pinch",
+"scale": 0.25,
+"name": "zo-side-small",
+"settle": 1.8
+},
+{
+"do": "rotate",
+"to": "portrait",
+"name": "zo-up",
+"settle": 2.5
+},
+{
+"do": "tap",
+"name": "zs",
+"id": "viewer-close",
+"wait": 2,
+"settle": 2
+},
+{
+"do": "root",
+"name": "root",
+"shot": false,
+"settle": 0.8
 }
 ]
 }

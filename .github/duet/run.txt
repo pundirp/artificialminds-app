@@ -1,8 +1,8 @@
-Job 4: the other articles, settings, offline, first start
+Job 4: words in Search, shares, Spotlight, looks, VoiceOver, windows
 app: e26bbc9c, build 66
 devices: se max mini ipad
 commit: e26bbc9c526ebab9a28494e8f2358a5279f85706
 site: e2a408ebdadc69e6f416835865ac117331d887a3
 wait: 5
 where: mac
-try: 065236
+try: 071046
