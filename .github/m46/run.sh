@@ -11,6 +11,9 @@ xcodebuild build-for-testing -project ArtificialMinds.xcodeproj -scheme Artifici
 echo "M46 build $tag ended with $?"
 grep -E "error:" "$root/.gate/build-$tag.log" | sort -u | head -20
 cd "$root"; plan="$(ls "DD-$tag"/Build/Products/*.xctestrun | head -1)"
+(cd "$tag" && exec python3 Tests/full/servers.py "$root/.gate/sites" < /dev/null > /dev/null) & sites=$!
+for _ in $(seq 60); do [ ! -f .gate/sites/ports.env ] || break; sleep 1; done
+while IFS="=" read -r name port; do export "TEST_RUNNER_$name=$port"; done < .gate/sites/ports.env
 only=(); for t in $(cat .gate/tests.txt); do only+=("-only-testing:ArtificialMindsUITests/$t"); done
 while read -r short id; do
   (
@@ -22,4 +25,5 @@ while read -r short id; do
     grep -hE "^Test Case .*(passed|failed)|: error: |FINGER" ".gate/$short.log" | sed "s/^/$short /" | cut -c1-420
   ) < /dev/null &
 done < .gate/sims.txt
-wait
+for j in $(jobs -p); do [ "$j" = "$sites" ] || wait "$j"; done
+kill "$sites"
