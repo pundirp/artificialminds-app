@@ -1,5 +1,4 @@
 Brief 19 on a Mac: the marker of Still Point in real Safari
-set: mac19.py probe small ground broken
-set: mac19.py probe arrows beside full wide full film
-set: mac19.py probe black twice
-try 3
+set: xcode-27 mac19.py probe small ground broken
+set: macos-26 mac19.py probe small ground broken
+try 4

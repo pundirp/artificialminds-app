@@ -16,12 +16,12 @@ jobs:
       - id: p
         run: |
           git init -q src && cd src && git fetch -q --depth 1 "https://github.com/${{ github.repository }}.git" "$GITHUB_SHA" && git checkout -q FETCH_HEAD -- .github/duet
-          python3 -c 'import json; print("sets="+json.dumps([{"n":i,"jobs":l[5:].strip()} for i,l in enumerate([l for l in open(".github/duet/mac.txt") if l.startswith("set: ")],1)]))' | tee -a "$GITHUB_OUTPUT"
+          python3 -c 'import json; print("sets="+json.dumps([{"n":i,"on":(l[5:].split()[0] if ".py" not in l[5:].split()[0] else "xcode-27"),"jobs":l[l.index("mac19.py"):].strip()} for i,l in enumerate([l for l in open(".github/duet/mac.txt") if l.startswith("set: ")],1)]))' | tee -a "$GITHUB_OUTPUT"
   walk:
     name: Walk
     needs: plan
     strategy: { fail-fast: false, matrix: { set: "${{ fromJSON(needs.plan.outputs.sets) }}" } }
-    runs-on: xcode-27
+    runs-on: ${{ matrix.set.on }}
     timeout-minutes: 45
     steps:
       - name: Get this commit
