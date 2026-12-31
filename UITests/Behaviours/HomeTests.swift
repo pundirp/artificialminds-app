@@ -397,15 +397,17 @@ final class HomeTests: FingerCase {
         dotsFly(over: at.air, "and they still fly then", line: line)
     }
 
-    private func sweep(_ what: String) {
+    private func sweep(_ way: String, _ what: String) {
         ToolWaits.off()
-        launch(.fresh, environment: ["LOOK_SWEEP": what])
+        launch(.fresh, environment: ["LOOK_SWEEP": what, "LOOK_WAY": way])
         let e = any("sweep"), end = Date().addingTimeInterval(168)
         while Date() < end, !(e.exists && e.label.hasPrefix("done")) { sleep(2) }
-        say("SWEEP " + (e.exists ? e.label : "not there"))
+        say("SWEEP \(way) " + (e.exists ? e.label : "not there"))
     }
-    func testSweep1() { sweep("7,0,1500,50") }
-    func testSweep2() { sweep("11,0,1500,50") }
-    func testSweep3() { sweep("7,600,1100,10") }
-    func testSweep4() { sweep("9,20,1500,37") }
+    func testSweep1() { sweep("old", "7,150,1500,27") }
+    func testSweep2() { sweep("again", "7,150,1500,27") }
+    func testSweep3() { sweep("edge", "7,150,1500,27") }
+    func testSweep4() { sweep("edgelater", "7,150,1500,27") }
+    func testSweep5() { sweep("together", "7,150,1500,27") }
+    func testSweep6() { sweep("tab", "7,150,1500,27") }
 }

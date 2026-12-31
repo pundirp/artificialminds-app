@@ -2,3 +2,5 @@ HomeTests/testSweep1
 HomeTests/testSweep2
 HomeTests/testSweep3
 HomeTests/testSweep4
+HomeTests/testSweep5
+HomeTests/testSweep6

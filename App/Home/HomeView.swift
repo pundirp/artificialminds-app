@@ -650,6 +650,7 @@ struct HomeBands: View {
                 .watchesDrags(drag)
                 .knownTo(list)
             }
+            .modifier(MaybePlaced(place: $place))
             .modifier(NoteHomeTop(cards: cards))
             .task { await sweepNow(proxy) }
             .onAppear {
@@ -657,6 +658,33 @@ struct HomeBands: View {
                 if let top = model.homeTopCard { DispatchQueue.main.async { proxy.scrollTo(top, anchor: .top) } }
             }
             .onChange(of: model.backToTop) { _, r in
+                let way = ProcessInfo.processInfo.environment["LOOK_WAY"] ?? "old"
+                if r.tab == .home && r.collapse && way == "again" {
+                    let touches = drag.touches
+                    withAnimation(Theme.change(HomeMotion.open), completionCriteria: .logicallyComplete) { open = nil } completion: {
+                        guard open == nil, drag.touches == touches else { return }
+                        withAnimation(Theme.change(HomeMotion.sliceFade)) { proxy.scrollTo(BackToTop.anchor, anchor: .top) }
+                    }
+                    DispatchQueue.main.async { withAnimation(Theme.change(HomeMotion.open)) { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }
+                    model.homeTopCard = nil
+                    return
+                }
+                if r.tab == .home && r.collapse && way == "edge" {
+                    withAnimation(Theme.change(HomeMotion.open)) { open = nil; place.scrollTo(edge: .top) }
+                    model.homeTopCard = nil
+                    return
+                }
+                if r.tab == .home && r.collapse && way == "edgelater" {
+                    withAnimation(Theme.change(HomeMotion.open)) { open = nil }
+                    DispatchQueue.main.async { withAnimation(Theme.change(HomeMotion.open)) { place.scrollTo(edge: .top) } }
+                    model.homeTopCard = nil
+                    return
+                }
+                if r.tab == .home && r.collapse && way == "together" {
+                    withAnimation(Theme.change(HomeMotion.open)) { open = nil; proxy.scrollTo(BackToTop.anchor, anchor: .top) }
+                    model.homeTopCard = nil
+                    return
+                }
                 if r.tab == .home && r.collapse {
                     // The logo: every card closed, then the top. The scroll waits a turn, as in `toggle`.
                     withAnimation(reduceMotion ? nil : Theme.change(HomeMotion.open)) { open = nil }
@@ -677,6 +705,7 @@ struct HomeBands: View {
         .overlay(alignment: .topLeading) { Text(sweep).font(.system(size: 1)).frame(width: 2, height: 2).accessibilityIdentifier("sweep").accessibilityLabel(sweep) }
     }
     @State private var sweep = "none"
+    @State private var place = ScrollPosition()
 
     private func sweepNow(_ proxy: ScrollViewProxy) async {
         guard let asked = ProcessInfo.processInfo.environment["LOOK_SWEEP"], sweep == "none" else { return }
@@ -692,11 +721,12 @@ struct HomeBands: View {
             toggle(card, proxy)
             try? await Task.sleep(for: .milliseconds(d))
             let before = list.lookAt.y
-            model.goHome()
-            try? await Task.sleep(for: .milliseconds(1700))
+            if ProcessInfo.processInfo.environment["LOOK_WAY"] == "tab" { model.backToTop = BackToTop(tab: .home, count: model.backToTop.count + 1) } else { model.goHome() }
+            var path: [Int] = []
+            for _ in 0..<17 { try? await Task.sleep(for: .milliseconds(100)); path.append(Int(list.lookAt.y)) }
             let at = list.lookAt
             n += 1
-            if at.y > 1 || open != nil { bad.append("\(d)ms: from \(Int(before)) to \(Int(at.y)) of \(Int(at.length)) in \(Int(at.window)) open \(open ?? "no")") }
+            if at.y > 1 || (open != nil && ProcessInfo.processInfo.environment["LOOK_WAY"] != "tab") { bad.append("\(d)ms: from \(Int(before)) to \(Int(at.y)) of \(Int(at.length)) in \(Int(at.window)) open \(open ?? "no") path \(path.prefix(12))") }
             if open != nil { open = nil; model.openHomeCard = nil }
             if Date().timeIntervalSince(began) > 140 { bad.append("stopped at \(d)"); break }
         }
@@ -982,5 +1012,12 @@ struct NoteHomeTop: ViewModifier {
         guard let first = rest.first else { return }
         let top = first == cards.first?.id ? nil : first
         if model.homeTopCard != top { model.homeTopCard = top }
+    }
+}
+
+private struct MaybePlaced: ViewModifier {
+    @Binding var place: ScrollPosition
+    func body(content: Content) -> some View {
+        if (ProcessInfo.processInfo.environment["LOOK_WAY"] ?? "").hasPrefix("edge") { content.scrollPosition($place) } else { content }
     }
 }
