@@ -11,8 +11,8 @@ M=lambda n,**k: V("menu",n,**dict(dict(settle=0),**k))
 IN=lambda n,h=None,**k: T(n,zone="Site",**dict(dict(settle=.9,shot=True),**(dict(has=h) if h else {}),**k))
 EXPL=lambda n,**k: IN(n,"Experiments",type="button",**k)
 MORE=lambda n,**k: IN(n,"Load more",type="button",**k)
-UPS=lambda n,k=1,**o: [DOWN(n+"-u%d"%i,**dict(dict(shot=i==k-1,settle=.7,x1=.5,x2=.5,y1=.72,y2=.22),**o)) for i in range(k)]
-DNS=lambda n,k=1,**o: [DOWN(n+"-d%d"%i,**dict(dict(shot=False,settle=.7,y1=.3,y2=.8),**o)) for i in range(k)]
+UPS=lambda n,k=1,**o: [DOWN(n+"-u%d"%i,**dict(dict(shot=i==k-1,settle=.7,x1=.5,x2=.5,y1=.5,y2=.12),**o)) for i in range(k)]
+DNS=lambda n,k=1,**o: [DOWN(n+"-d%d"%i,**dict(dict(shot=False,settle=.7,y1=.25,y2=.55),**o)) for i in range(k)]
 MARK=lambda k: S("mark-"+k)     # the page before the menu, and after it: the two pictures are laid over each other here
 MOVED=lambda k,n: S(n,settle=.6)
 def look(k,first=False):
@@ -32,15 +32,15 @@ def ways():   # through a card and back, by the page's own cards
         a+=[IN(k+"-w-card",c,type="link",settle=2.5),V("url",k+"-w-url"),V("read",k+"-w-read",texts=[h]),SBACK(k+"-w-back",settle=2),V("url",k+"-w-url2"),MOVED("w"+k,k+"-w-moved"),M(k+"-w-shut")]
         a+=[MENU(k+"-w-open2",shot=False),IN(k+"-w-art","Still Point Gallery",type="link",settle=2.5),SBACK(k+"-w-back2",settle=2),MOVED("w"+k,k+"-w-moved2"),M(k+"-w-shut2")]
     # Back while the menu is open; a press beside it
-    a+=[GO("home"),GO("law"),MENU("b-open"),SBACK("b-back",settle=2),V("url","b-url"),M("b-m")]
+    a+=[GO("home"),MENU("b-o",shot=False),IN("b-to","Artificial Minds and the Law",type="link",settle=2.5),MENU("b-open"),SBACK("b-back",settle=2),V("url","b-url"),M("b-m")]
     a+=[GO("truck"),MARK("b"),MENU("b2-open",shot=False),V("tapxy","b2-beside",x=.5,y=.86,settle=1.2,shot=True),M("b2-m"),V("url","b2-url")]
     return a
 def turns():
     a=[]
     for k in ("home","law"):
-        a+=[GO(k),MENU(k+"-t-open"),M(k+"-t0")]+[dict(ROT("left",k+"-t-left"),shot=True),M(k+"-t1")]+UPS(k+"-t-f",2,y1=.8,y2=.35)+[M(k+"-t1b"),MORE(k+"-t-more"),M(k+"-t2")]
+        a+=[GO(k),MENU(k+"-t-open"),M(k+"-t0")]+[dict(ROT("left",k+"-t-left"),shot=True),M(k+"-t1")]+UPS(k+"-t-f",2,y1=.6,y2=.2)+[M(k+"-t1b"),MORE(k+"-t-more"),M(k+"-t2")]
         if k=="law": a+=[EXPL(k+"-t-line"),M(k+"-t3")]
-        a+=UPS(k+"-t-g",3,y1=.8,y2=.3)+[M(k+"-t4"),dict(ROT("portrait",k+"-t-up"),shot=True),M(k+"-t5"),dict(ROT("right",k+"-t-right"),shot=True),M(k+"-t6"),MENU(k+"-t-x"),dict(ROT("portrait",k+"-t-end"),shot=True),M(k+"-t7")]
+        a+=UPS(k+"-t-g",3,y1=.6,y2=.2)+[M(k+"-t4"),dict(ROT("portrait",k+"-t-up"),shot=True),M(k+"-t5"),dict(ROT("right",k+"-t-right"),shot=True),M(k+"-t6"),MENU(k+"-t-x"),dict(ROT("portrait",k+"-t-end"),shot=True),M(k+"-t7")]
     return a
 ALLOF=lambda n: V("list",n,all=True,settle=0)
 P["probe2"]=[{"all":SKIP+[GO("law"),MENU("q-open"),M("q-m"),ALLOF("q-l"),V("chrome","q-c",settle=0),DOWN("q-up",y1=.45,y2=.25),S("q-up2"),EXPL("q-line"),M("q-m2"),MORE("q-more"),M("q-m3"),V("speak","q-s",settle=0),GO("home"),MENU("q-hopen"),M("q-hm"),ALLOF("q-hl")]}]
@@ -61,6 +61,25 @@ def quietly():
     for k in ("home","law"): a+=[GO(k),FILM("film-rm-"+k),MENU(k+"-r-open"),MORE(k+"-r-more")]+([EXPL(k+"-r-line"),EXPL(k+"-r-line2")] if k=="law" else [])+[MENU(k+"-r-x"),CUT]
     return a+[MO("full")]
 P["two"]=[{"all":SKIP+voices()+large()+quietly()},{"all":ZOOM150()}]
+
+# ---- brief 17, job 3: the five cards under the chapters, and at the end of each experiment ----
+FIVE="The five experiments"
+F5=lambda n,**k: V("menu",n,**dict(dict(settle=0,zone=FIVE),**k))
+def contents17():
+    a=[V("live","j-feel",path=PAGE[0]+"#contents",has="Can artificial minds feel",settle=2,shot=True),F5("j-m0")]
+    for i,c in enumerate(("The Mirror Search","Human or Machine?","The Grammar Trap","The Stitched Movie","Where the Light Begins"),1):
+        a+=[V("tap","j-card%d"%i,has=c,type="link",zone=FIVE,settle=2.5,shot=True),V("url","j-u%d"%i),SBACK("j-back%d"%i,settle=2),V("url","j-v%d"%i),F5("j-m%d"%i)]
+    return a+[dict(ROT("left","j-left"),shot=True),F5("j-side"),dict(ROT("portrait","j-up"),shot=True),F5("j-up-m")]
+def ends17():
+    a=[]; L5=[dict(x,do="live") if x.get("do")=="open" else x for x in short5("e")]
+    for x,y in zip(L5,L5[1:]+[{}]):
+        a.append(x)
+        if x["do"]=="drag" and y.get("do")!="drag": a.append(F5(x["name"]+"-five"))
+    return a
+def frame17():   # Where the Light Begins at Safari's larger pages, the Sources open
+    end=[LQ("b","black",4),LQ("r","red",7),T("m",MEAN,settle=1.4),T("k-src","Sources",type="button",settle=1.5,shot=True),DOWN("k-d",speed=700,y1=.6,y2=.4),T("k-shut","Sources",type="button",settle=1)]
+    return [V("live","k5",path=PAGE[5],has="Where the Light Begins",settle=2)]+end
+P["j3"]=[{"all":SKIP+contents17(),"ipad":SKIP+contents17()+frame17()+ZOOM150()},{"all":ends17()}]
 
 # ---- brief 16: the five experiments, live. The steps of brief 15 on the live site, each second finger an event of its own ----
 def LIVED(steps): return [dict(x,do="live") if x.get("do")=="open" and x.get("path")!="duet-diag.html" else x for x in steps]

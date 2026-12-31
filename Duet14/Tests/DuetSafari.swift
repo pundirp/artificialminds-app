@@ -53,7 +53,8 @@ final class DuetSafari: XCTestCase {
     struct Item { var kind: XCUIElement.ElementType, label: String, value: String, id: String, frame: CGRect, on: Bool, chosen: Bool, inside: Bool, zone: String = "" }
     private let names: [XCUIElement.ElementType: String] = [.button: "button", .link: "link", .staticText: "text", .image: "image", .slider: "slider", .textView: "field", .textField: "field", .other: "other", .webView: "web", .searchField: "search", .toggle: "toggle", .cell: "cell", .table: "table", .menuItem: "menuitem"]
     private func gather(_ e: XCUIElementSnapshot, _ out: inout [Item], _ inside: Bool = false, skipWeb: Bool = false, zone: String = "") {
-        let zone = ["Site", "The five experiments", "Contents"].contains(e.label) && e.elementType != .staticText && e.elementType != .button && e.elementType != .link ? e.label : zone
+        let own = e.label.components(separatedBy: ", ").first ?? ""   // Safari adds ", navigation" or ", region" to a landmark's name
+        let zone = ["Site", "The five experiments", "Contents"].contains(own) && e.elementType != .staticText && e.elementType != .button && e.elementType != .link ? own : zone
         if skipWeb && e.elementType == .webView { return }
         let v = (e.value as? String) ?? (e.value as? NSNumber)?.stringValue ?? ""
         if !e.label.isEmpty || !v.isEmpty || !e.identifier.isEmpty || [.button, .link, .slider, .textView, .textField].contains(e.elementType) {
@@ -75,7 +76,7 @@ final class DuetSafari: XCTestCase {
     /// The open menu alone: its own branch of the tree, so that a long essay behind it costs no time.
     private func sheet(_ z: String) -> [Item] {
         for _ in 0..<2 {
-            let q = webview().descendants(matching: .other).matching(NSPredicate(format: "label == %@", z)).firstMatch
+            let q = webview().descendants(matching: .other).matching(NSPredicate(format: "label == %@ OR label BEGINSWITH %@", z, z + ", ")).firstMatch
             if q.exists, let s = try? q.snapshot() { var out: [Item] = []; gather(s, &out, zone: z); if !out.isEmpty { return out } }; nap(0.3)
         }
         return []
@@ -218,8 +219,8 @@ final class DuetSafari: XCTestCase {
     private func perform(_ verb: String, _ s: [String: Any], _ name: String) -> String {
         switch verb {
         case "burger":   // the Menu button, at its known place at the right of the site's band: no search through the page
-            let b = webview().buttons["Menu"].firstMatch; guard b.waitForExistence(timeout: 6) else { return "NOT FOUND Menu" }
-            let i = Item(kind: .button, label: "Menu", value: "", id: "", frame: b.frame, on: true, chosen: false, inside: false)
+            let b = webview().buttons.matching(NSPredicate(format: "label == 'Menu' OR label == 'Close menu'")).firstMatch; guard b.waitForExistence(timeout: 6) else { return "NOT FOUND Menu" }
+            let i = Item(kind: .button, label: b.label, value: "", id: "", frame: b.frame, on: true, chosen: false, inside: false)
             kept = nil; let c = clearNow(); if i.frame.midY < c.minY { return "THE BAND IS AWAY \(line(i)), clear \(box(c))" }
             point(CGPoint(x: i.frame.midX, y: i.frame.midY)).tap(); return "tap \(line(i)), clear part \(box(c))"
         case "open", "live":

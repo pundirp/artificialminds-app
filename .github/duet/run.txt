@@ -1,7 +1,7 @@
-Brief 17: what the open menu holds
+Brief 17: the live menu by finger
 app: artificial-minds.org, live
-devices: se mini
+devices: se max duo mini
 site: e2a408ebdadc69e6f416835865ac117331d887a3
-wait: 5
+wait: 240
 where: mac
-try: 021214
+try: 021806
