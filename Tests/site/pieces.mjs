@@ -325,29 +325,35 @@ const HEROES = { 'artificial-minds-and-the-law/artificial-minds-and-the-law.html
 // Who Killed Aldous Finch?: each of the nine cards of the witnesses is fastened once by its pin when it comes into sight, and on Ellen's a pencil crosses out
 // the wrong time. The page for a reader who asked for less motion is the yardstick: there the drawing on the paper has the pin, and nothing moves. When the
 // movement is over each card has to look the same, point by point. No name of a class of the movement stands here.
-const FINCH = 'A-Salon-of-Witnesses/who-killed-aldous-finch.html', CARDS = '.col .placard', STRUCK = 1;
+const FINCH = 'A-Salon-of-Witnesses/who-killed-aldous-finch.html', CARDS = '.col .placard', STRUCK = 1, NEAR = 400;
 // Runs in the page from its first moment: how often something begins to move in each card, and how far a letter of it is ever from its place in the card.
 const PINS = () => {
-  const w = window.siteTestPins = { runs: [], off: [], was: [], home: [], touched: [], shut: [] };
+  const w = window.siteTestPins = { runs: [], off: [], home: [], touched: [], shut: [], calls: [] };
+  // Each beginning of a movement is a call of animate. Calls within a tenth of a second belong to one beginning.
+  const own = Element.prototype.animate; if (own) Element.prototype.animate = function (...a) { const c = this.closest('.col .placard'), i = [...document.querySelectorAll('.col .placard')].indexOf(c); if (i >= 0) { const now = performance.now(), l = w.calls[i] ||= []; if (!(now - l.at(-1) < 100)) w.runs[i] = (w.runs[i] || 0) + 1; l.push(now); } return own.apply(this, a); };
   const letters = (c) => { const o = c.getBoundingClientRect(), l = [o.width, o.height], k = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), r = document.createRange(); for (let n; (n = k.nextNode());) if (n.data.trim() && !n.parentElement.closest('svg')) { r.selectNodeContents(n); for (const b of r.getClientRects()) l.push(b.left - o.left, b.top - o.top, b.width, b.height); } return l; };
   w.letters = letters;
   const look = () => {
     document.querySelectorAll('.col .placard').forEach((c, i) => {
-      const on = c.getAnimations({ subtree: true }).some((a) => a.playState !== 'finished'); if (on && !w.was[i]) w.runs[i] = (w.runs[i] || 0) + 1; w.was[i] = on;
+      const on = c.getAnimations({ subtree: true }).some((a) => a.playState !== 'finished'); 
       // On Ellen's card the drawn pin is gone before the pencil starts.
       if (i === 1) for (const a of c.getAnimations({ subtree: true })) { const k = a.effect.getComputedTiming(); if (a.currentTime >= k.delay && a.currentTime < k.delay + k.duration) { if (a.effect.target.closest('.struck')) w.pencil ??= performance.now(); else w.pin = performance.now(); } }
       const l = letters(c), key = innerWidth + 'x' + innerHeight; if (w.home[i]?.key !== key) w.home[i] = { key, l }; else if (on || !w.runs[i]) w.off[i] = Math.max(w.off[i] || 0, l.length === w.home[i].l.length ? Math.max(...l.map((x, k) => Math.abs(x - w.home[i].l[k]))) : 99);
     });
     requestAnimationFrame(look);
   };
-  // In how many pictures a card stood in sight with its closed pin before the script came to it.
-  const early = () => { document.querySelectorAll('.col .placard').forEach((c, i) => { const r = c.getBoundingClientRect(); if (w.touched[i] === undefined && r.bottom > 0 && r.top < innerHeight) w.shut[i] = (w.shut[i] || 0) + 1; }); if (performance.now() < 4000) requestAnimationFrame(early); }; requestAnimationFrame(early);
+  // How long a card stood in sight with its closed pin before the script came to it, from the first moment that anything was drawn.
+  const early = () => { const now = performance.now(); if (performance.getEntriesByType('paint').length) document.querySelectorAll('.col .placard').forEach((c, i) => { const r = c.getBoundingClientRect(); if (w.touched[i] === undefined && r.bottom > 0 && r.top < innerHeight) { const l = w.shut[i] ||= [now, 0]; l[1] = now - l[0]; } }); if (performance.now() < 4000) requestAnimationFrame(early); }; requestAnimationFrame(early);
   // When something is first added to a card or changed on it.
   new MutationObserver((l) => { const all = [...document.querySelectorAll('.col .placard')]; for (const m of l) { const i = all.indexOf(m.target); if (i >= 0 && (m.type === 'attributes' || [...m.addedNodes].some((x) => x.nodeType === 1 && !x.matches('.struck')))) w.touched[i] ??= performance.now(); } }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
   addEventListener('DOMContentLoaded', () => document.fonts.ready.then(look));
 };
 // How far across the struck words a dark line runs, in percent: the letters leave gaps, and a line has none.
 const LINE = async (a) => { const i = new Image(); i.src = 'data:image/png;base64,' + a; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data; let n = 0; for (let x = 0; x < c.width; x++) for (let y = Math.round(c.height * .3); y < c.height * .72; y++) { const k = (y * c.width + x) * 4; if (d[k] + d[k + 1] + d[k + 2] < 390) { n++; break; } } return Math.round(n / c.width * 100); };
+// Dark points in the place of the pin, at the head of the card.
+const INK = async (a) => { const i = new Image(); i.src = 'data:image/png;base64,' + a; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(c.width * .36 | 0, 0, c.width * .24 | 0, c.height * .32 | 0).data; let n = 0; for (let k = 0; k < d.length; k += 4) n += d[k] + d[k + 1] + d[k + 2] < 300; return n; };
+// An observer that never calls back by itself: the cards wait, and the test starts one by hand.
+const WAIT = () => { window.siteTestSeen = []; window.IntersectionObserver = class { constructor(f) { this.f = f; this.on = new Set(); window.siteTestSeen.push(this); } observe(e) { this.on.add(e); } unobserve(e) { this.on.delete(e); } disconnect() { this.on.clear(); } takeRecords() { return []; } }; };
 async function pins(t) {
   const n = await t.p.locator(CARDS).count(), W = [[1280, 800, ''], [375, 667, ' on a phone'], [667, 375, ' on a phone on its side']], name = (i) => `witness card ${i + 1}`;
   await t.expect(n === 9, `${n} cards of witnesses stand in the story, and nine are meant`);
@@ -362,7 +368,7 @@ async function pins(t) {
   const runs = () => t.p.evaluate((n) => Array.from({ length: n }, (_, i) => window.siteTestPins.runs[i] || 0), n);
   t.before = PINS; const paper = {};
   // Less motion: nothing moves, and pin and stroke are there at once.
-  for (const [width, height, where] of W) { await t.open(t.page, { calm: true }); await t.p.setViewportSize({ width, height }); await t.again(); paper[width] = await all(); await t.expect((await runs()).every((x) => !x), `a card of a witness moves although the reader asked for less motion${where}`, { key: `CALM${where}` }); if (width === 1280) { const ink = await t.p.evaluate(async (a) => { const i = new Image(); i.src = 'data:image/png;base64,' + a; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(c.width * .36 | 0, 0, c.width * .24 | 0, c.height * .32 | 0).data; let n = 0; for (let k = 0; k < d.length; k += 4) n += d[k] + d[k + 1] + d[k + 2] < 300; return n; }, paper[1280][0][0]); await t.expect(ink > 60, `with less motion the paper of a card has no pin: ${ink} dark points stand in its place`, { key: 'CALM pin' }); } }
+  for (const [width, height, where] of W) { await t.open(t.page, { calm: true }); await t.p.setViewportSize({ width, height }); await t.again(); paper[width] = await all(); await t.expect((await runs()).every((x) => !x), `a card of a witness moves although the reader asked for less motion${where}`, { key: `CALM${where}` }); if (width === 1280) { const ink = await t.p.evaluate(INK, paper[1280][0][0]); await t.expect(ink > 60, `with less motion the paper of a card has no pin: ${ink} dark points stand in its place`, { key: 'CALM pin' }); } }
   for (const [width, height, where] of W) {
     await t.open(); await t.p.setViewportSize({ width, height }); await t.again(); await t.p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await t.pause(400);
     // One card after the other. On the third the reader scrolls away in the middle of it, and on Ellen's while the pencil draws.
@@ -373,12 +379,22 @@ async function pins(t) {
     const twice = await runs(); await t.expect(twice.join() === once.join(), `a card moves again when the reader comes back to it${where}: ${twice.join(', ')} times`, { key: `AGAIN${where}` });
     const off = await t.p.evaluate(() => Math.max(0, ...window.siteTestPins.off.filter(Boolean))); await t.expect(off < .6, `the words of a card move by ${off.toFixed(1)} points while it is fastened${where}`, { key: `MOVES${where}` });
   }
+  // Before and in the middle of it. While a card waits its paper shows no pin at all. Just before the drawn pin fades it lies on the one on the paper.
+  for (const [width, height, where] of W) {
+    t.before = '(' + PINS + ')(); (' + WAIT + ')();'; await t.open(); await t.p.setViewportSize({ width, height }); await t.again(); const l = [];
+    for (let i = 0; i < n; i++) { await go(i, 150); l.push(await t.p.evaluate(INK, await shot(i))); }
+    await t.expect(l.every((x) => x <= 12), `a card that waits for its pin shows one already${where}: ${l.join(', ')} dark points stand in its place`, { key: `WAITS${where}` });
+    await go(0, 200); await t.p.evaluate((q) => { const c = document.querySelector(q), r = c.getBoundingClientRect(); for (const o of window.siteTestSeen) if (o.on.has(c)) o.f([{ target: c, isIntersecting: true, intersectionRatio: 1, boundingClientRect: r, intersectionRect: r }], o); for (const a of c.getAnimations({ subtree: true })) { a.pause(); a.currentTime = 484; } }, CARDS); await t.pause(250);
+    const by = await t.p.evaluate(OTHER, [paper[width][0][0], await shot(0), true]); if (process.env.SITE_SHOW) console.log(`pins ${width} ${t.engine}: waiting ${l.join(',')}, at 484 ms ${by} points other`);
+    await t.expect(by <= NEAR, `the drawn pin is not on the one on the paper when it is closed${where}: ${by} points are other`, { key: `CLOSED${where}` });
+  }
+  t.before = PINS;
   // Straight into the chapter of the last three cards, by its address, as a search result leads there. What stands in sight is fastened without a scroll.
   const place = await t.p.evaluate((q) => { const c = document.querySelectorAll(q)[6]; return [...document.querySelectorAll('h2[id]')].filter((h) => h.compareDocumentPosition(c) & 4).at(-1).id; }, CARDS);
   await t.open(`${t.page}#${place}`); await t.p.setViewportSize({ width: 1280, height: 992 }); await t.again(); await t.pause(1800);
   const near = await t.p.evaluate((q) => [...document.querySelectorAll(q)].map((c, i) => { const r = c.getBoundingClientRect(); return Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) >= r.height * .6 ? i : -1; }).filter((i) => i >= 0), CARDS), ran = await runs();
   // Such a card may have been drawn before the script came. Then it keeps its closed pin and does not play: a pin that opens under the reader's eye is a fault.
-  const early = await t.p.evaluate((l) => l.filter((i) => window.siteTestPins.runs[i] && window.siteTestPins.shut[i] > 1), near);
+  const early = await t.p.evaluate((l) => l.filter((i) => window.siteTestPins.runs[i] && window.siteTestPins.shut[i]?.[1] >= 100), near);
   await t.expect(!early.length, `a reader who comes by the address #${place} sees the closed pin of ${early.map(name).join(' and ')} open again`, { key: 'ADDRESS early' });
   await t.expect(near.length > 0 && ran.every((x) => x <= 1), `a reader who comes by the address #${place} has ${near.length} cards in sight, and they moved ${ran.join(', ')} times`, { key: 'ADDRESS' });
   const there = []; for (const i of near) there.push([i, await t.p.evaluate(([q, i]) => { const c = document.querySelectorAll(q)[i], x = [...c.children].filter((e) => e.localName === 'svg' && e.checkVisibility()); return x.length; }, [CARDS, i])]); await t.expect(there.every(([, k]) => !k), `a reader who comes by the address #${place} sees ${there.filter(([, k]) => k).map(([i]) => name(i)).join(' and ')} without its pin`, { key: 'ADDRESS pin' });

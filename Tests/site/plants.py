@@ -342,6 +342,8 @@ def _(s): s.sub(FINCH,"{duration:360,delay:655,","{duration:360,delay:300,")
 def _(s): s.sub(FINCH,"matchMedia('(forced-colors: active)').matches||","")
 @p('Pins: without the script the wrong time has no line through it','site-moving-drawings',FINCH)
 def _(s): css(s,FINCH,'.placard .struck s{text-decoration:none!important}')
+@p('Pins: the blank paper lies beside the closed pin, and a waiting card shows it','site-moving-drawings',FINCH)
+def _(s): s.sub(FINCH,'<clipPath id="am-patch"><rect x="433"','<clipPath id="am-patch"><rect x="493"')
 @p('Pins: on paper the cards have no pin','site-moving-drawings',FINCH)
 def _(s): s.sub(FINCH,'@media screen and (prefers-reduced-motion:no-preference){\n .placard.pinned','@media (prefers-reduced-motion:no-preference){\n .placard.pinned'); s.sub(FINCH," addEventListener('beforeprint',stop,{once:true});\n","")
 @p('The open book cuts its story to one line','site-fits',CANON)
@@ -495,7 +497,7 @@ def main():
     untried = set(json.loads(subprocess.check_output([sys.executable, "-c", "import sys, json; sys.path.insert(0, sys.argv[1]); import test; print(json.dumps(list(test.tree())))", HERE]))) - {x[1] for x in P}
     print(f"{len(P)} plants" + (f"; no plant tries {', '.join(sorted(untried))}" if untried else ", one at least for each test"), flush=True)
     for k, (name, test, page, engine, change) in enumerate(P):
-        if k * parts // len(P) != part - 1 or f": {name} [" in had or a.words and not any(w.lower() in name.lower() for w in a.words):
+        if k % parts != part - 1 or f": {name} [" in had or a.words and not any(w.lower() in name.lower() for w in a.words):
             continue
         n, began, out, s, found = n + 1, time.time(), tempfile.mkdtemp(prefix="site-plant-out-"), None, []
         try:

@@ -94,6 +94,8 @@ logic in Firefox alone; words that a window of 768 points alone shows wrong; the
   bar, the search. `pieces.mjs`: acts that the walk cannot make, such as a finger's drag, and the five experiments, each played to its last screen.
 - `crawl/`: the walk. `clock.js`, `eyes.js` and `diff.js` run in the page. `pages.mjs` holds what the walk must be told of a page: words to type,
   games to play, what is left alone and why. `compare.mjs` puts two walks side by side.
+- `site-moving-drawings` plays the nine witness cards of Aldous Finch since 31 December 2026. That part is new and little tried: it takes pictures of a
+  movement of half a second, so look at its pictures before you trust a red.
 - `known-faults.json`: broken rules that the owner knows of, one row for one cause. They are printed and do not fail. One more of the same kind
   or a larger one is new. Never a row for what an act shows. `lib/known.mjs` explains the fields.
 - `crawl/honest.json`: links whose words and place differ for a good reason, each read by a person. `fixed.json`: what no file of the site can
