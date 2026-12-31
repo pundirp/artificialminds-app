@@ -2,7 +2,7 @@
 var id=Math.random().toString(36).slice(2,6),T=function(){return performance.now()},q=[],N={},C=[],W={},file=location.pathname.split('/').pop().slice(0,12);
 function put(k,v){q.push(JSON.stringify([id,Math.round(T()),k].concat(v||[])))}
 function send(){if(!q.length)return;var b=q.join('\n');q=[];try{navigator.sendBeacon('/__spy',b)}catch(e){}}
-setInterval(send,250);
+setInterval(send,40);
 function r1(x){return Math.round(x*10)/10}
 function band(){var b=document.querySelector('.am-band');if(!b)return 0;var r=b.getBoundingClientRect();return Math.max(0,r1(r.bottom))}
 function mid(){var o=[];[.35,.5,.65].forEach(function(k){var e=document.elementFromPoint(innerWidth*.5,innerHeight*k);while(e&&e!==document.body&&!/^(P|H1|H2|H3|LI|FIGURE|FIGCAPTION|ARTICLE|IMG|BUTTON|A)$/.test(e.tagName))e=e.parentElement;if(!e||e===document.body){o.push('-');return}var r=e.getBoundingClientRect(),t=(e.textContent||e.alt||'').replace(/\s+/g,' ').trim().slice(0,46)||(e.querySelector&&e.querySelector('img')||{}).alt||'';o.push(e.tagName+':'+t+'@'+Math.round(r.top))});return o}

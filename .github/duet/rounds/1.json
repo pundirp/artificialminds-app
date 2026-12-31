@@ -1,6 +1,282 @@
 {
 "se": [
 {
+"do": "app",
+"name": "warm",
+"settle": 1.5
+},
+{
+"do": "front",
+"name": "warm-front",
+"settle": 1
+},
+{
+"do": "open",
+"name": "se-w-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "host",
+"name": "se-w-c0-arm",
+"ask": "away onplay",
+"settle": 0
+},
+{
+"do": "park",
+"name": "se-w-c0",
+"card": 0,
+"part": 0.45,
+"edge": "foot",
+"settle": 1.6,
+"shot": false
+},
+{
+"do": "front",
+"name": "se-w-c0-front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "se-w-c0-back",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "shot",
+"name": "se-w-c0-later",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-w-c0",
+"settle": 0
+},
+{
+"do": "host",
+"name": "se-w-c1-arm",
+"ask": "away onplay",
+"settle": 0
+},
+{
+"do": "park",
+"name": "se-w-c1",
+"card": 1,
+"part": 0.45,
+"edge": "foot",
+"settle": 1.6,
+"shot": false
+},
+{
+"do": "front",
+"name": "se-w-c1-front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "se-w-c1-back",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "shot",
+"name": "se-w-c1-later",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-w-c1",
+"settle": 0
+},
+{
+"do": "host",
+"name": "se-w-c2-arm",
+"ask": "away onplay",
+"settle": 0
+},
+{
+"do": "park",
+"name": "se-w-c2",
+"card": 2,
+"part": 0.45,
+"edge": "foot",
+"settle": 1.6,
+"shot": false
+},
+{
+"do": "front",
+"name": "se-w-c2-front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "se-w-c2-back",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "shot",
+"name": "se-w-c2-later",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-w-c2",
+"settle": 0
+},
+{
+"do": "host",
+"name": "se-w-c3-arm",
+"ask": "away onplay",
+"settle": 0
+},
+{
+"do": "park",
+"name": "se-w-c3",
+"card": 3,
+"part": 0.45,
+"edge": "foot",
+"settle": 1.6,
+"shot": false
+},
+{
+"do": "front",
+"name": "se-w-c3-front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "se-w-c3-back",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "shot",
+"name": "se-w-c3-later",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-w-c3",
+"settle": 0
+},
+{
+"do": "host",
+"name": "se-w-c4-arm",
+"ask": "away onplay",
+"settle": 0
+},
+{
+"do": "park",
+"name": "se-w-c4",
+"card": 4,
+"part": 0.45,
+"edge": "foot",
+"settle": 1.6,
+"shot": false
+},
+{
+"do": "front",
+"name": "se-w-c4-front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "se-w-c4-back",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "shot",
+"name": "se-w-c4-later",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-w-c4",
+"settle": 0
+},
+{
+"do": "host",
+"name": "se-w-c5-arm",
+"ask": "away onplay",
+"settle": 0
+},
+{
+"do": "park",
+"name": "se-w-c5",
+"card": 5,
+"part": 0.45,
+"edge": "foot",
+"settle": 1.6,
+"shot": false
+},
+{
+"do": "front",
+"name": "se-w-c5-front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "se-w-c5-back",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "shot",
+"name": "se-w-c5-later",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-w-c5",
+"settle": 0
+},
+{
+"do": "host",
+"name": "se-w-c6-arm",
+"ask": "away onplay",
+"settle": 0
+},
+{
+"do": "park",
+"name": "se-w-c6",
+"card": 6,
+"part": 0.45,
+"edge": "foot",
+"settle": 1.6,
+"shot": false
+},
+{
+"do": "front",
+"name": "se-w-c6-front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "se-w-c6-back",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "shot",
+"name": "se-w-c6-later",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "spy",
+"name": "se-w-c6",
+"settle": 0
+},
+{
 "do": "live",
 "name": "first",
 "path": "index.html",
@@ -932,6 +1208,282 @@
 }
 ],
 "max": [
+{
+"do": "app",
+"name": "warm",
+"settle": 1.5
+},
+{
+"do": "front",
+"name": "warm-front",
+"settle": 1
+},
+{
+"do": "open",
+"name": "max-w-o",
+"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"has": "Artificial Minds, home",
+"settle": 2.2
+},
+{
+"do": "host",
+"name": "max-w-c0-arm",
+"ask": "away onplay",
+"settle": 0
+},
+{
+"do": "park",
+"name": "max-w-c0",
+"card": 0,
+"part": 0.45,
+"edge": "foot",
+"settle": 1.6,
+"shot": false
+},
+{
+"do": "front",
+"name": "max-w-c0-front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "max-w-c0-back",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "shot",
+"name": "max-w-c0-later",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "spy",
+"name": "max-w-c0",
+"settle": 0
+},
+{
+"do": "host",
+"name": "max-w-c1-arm",
+"ask": "away onplay",
+"settle": 0
+},
+{
+"do": "park",
+"name": "max-w-c1",
+"card": 1,
+"part": 0.45,
+"edge": "foot",
+"settle": 1.6,
+"shot": false
+},
+{
+"do": "front",
+"name": "max-w-c1-front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "max-w-c1-back",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "shot",
+"name": "max-w-c1-later",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "spy",
+"name": "max-w-c1",
+"settle": 0
+},
+{
+"do": "host",
+"name": "max-w-c2-arm",
+"ask": "away onplay",
+"settle": 0
+},
+{
+"do": "park",
+"name": "max-w-c2",
+"card": 2,
+"part": 0.45,
+"edge": "foot",
+"settle": 1.6,
+"shot": false
+},
+{
+"do": "front",
+"name": "max-w-c2-front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "max-w-c2-back",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "shot",
+"name": "max-w-c2-later",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "spy",
+"name": "max-w-c2",
+"settle": 0
+},
+{
+"do": "host",
+"name": "max-w-c3-arm",
+"ask": "away onplay",
+"settle": 0
+},
+{
+"do": "park",
+"name": "max-w-c3",
+"card": 3,
+"part": 0.45,
+"edge": "foot",
+"settle": 1.6,
+"shot": false
+},
+{
+"do": "front",
+"name": "max-w-c3-front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "max-w-c3-back",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "shot",
+"name": "max-w-c3-later",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "spy",
+"name": "max-w-c3",
+"settle": 0
+},
+{
+"do": "host",
+"name": "max-w-c4-arm",
+"ask": "away onplay",
+"settle": 0
+},
+{
+"do": "park",
+"name": "max-w-c4",
+"card": 4,
+"part": 0.45,
+"edge": "foot",
+"settle": 1.6,
+"shot": false
+},
+{
+"do": "front",
+"name": "max-w-c4-front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "max-w-c4-back",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "shot",
+"name": "max-w-c4-later",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "spy",
+"name": "max-w-c4",
+"settle": 0
+},
+{
+"do": "host",
+"name": "max-w-c5-arm",
+"ask": "away onplay",
+"settle": 0
+},
+{
+"do": "park",
+"name": "max-w-c5",
+"card": 5,
+"part": 0.45,
+"edge": "foot",
+"settle": 1.6,
+"shot": false
+},
+{
+"do": "front",
+"name": "max-w-c5-front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "max-w-c5-back",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "shot",
+"name": "max-w-c5-later",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "spy",
+"name": "max-w-c5",
+"settle": 0
+},
+{
+"do": "host",
+"name": "max-w-c6-arm",
+"ask": "away onplay",
+"settle": 0
+},
+{
+"do": "park",
+"name": "max-w-c6",
+"card": 6,
+"part": 0.45,
+"edge": "foot",
+"settle": 1.6,
+"shot": false
+},
+{
+"do": "front",
+"name": "max-w-c6-front",
+"settle": 0
+},
+{
+"do": "shot",
+"name": "max-w-c6-back",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "shot",
+"name": "max-w-c6-later",
+"settle": 1.2,
+"shot": true
+},
+{
+"do": "spy",
+"name": "max-w-c6",
+"settle": 0
+},
 {
 "do": "live",
 "name": "first",

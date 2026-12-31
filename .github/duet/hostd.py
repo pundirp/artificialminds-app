@@ -2,7 +2,7 @@
 # job's simulator only. Usage: hostd.py UDID FOLDER PORT. Ends when FOLDER/host.stop exists.
 # A film whose name begins with "private-" goes to FOLDER/private, which is never copied out of the job: round.sh measures
 # the movement in it on this machine and deletes it.
-import json, os, re, signal, subprocess, sys, time
+import json, os, re, signal, subprocess, sys, threading, time
 udid, d, port = sys.argv[1], sys.argv[2], sys.argv[3]
 SIZES = {"extra-small", "small", "medium", "large", "extra-large", "extra-extra-large", "extra-extra-extra-large", "accessibility-medium",
          "accessibility-large", "accessibility-extra-large", "accessibility-extra-extra-large", "accessibility-extra-extra-extra-large"}
@@ -77,6 +77,15 @@ while not os.path.exists(d + "/host.stop"):
         ok = subprocess.run(["xcrun", "simctl", "openurl", udid, f"http://127.0.0.1:{port}/" + ask[1].replace(".html", f".html?n={int(time.time() * 10) % 10**7}", 1)], capture_output=True).returncode == 0
     elif len(ask) == 2 and ask[0] == "live" and re.fullmatch(r"([A-Za-z0-9_/-]+\.html(#[A-Za-z0-9_-]+)?)?", ask[1]):   # a page of the live site
         ok = subprocess.run(["xcrun", "simctl", "openurl", udid, "https://artificial-minds.org/" + ask[1]], capture_output=True).returncode == 0
+    elif ask == ["away", "onplay"]:   # brings another app to the front as soon as the page tells that a card has begun
+        def leave(start=os.path.getsize(d + "/spy.log") if os.path.exists(d + "/spy.log") else 0):
+            for _ in range(1500):
+                time.sleep(.02)
+                try:
+                    with open(d + "/spy.log", "rb") as f: f.seek(start); new = f.read()
+                except OSError: continue
+                if b'"PLAY"' in new: subprocess.run(["xcrun", "simctl", "launch", udid, "com.apple.Preferences"], capture_output=True); return
+        threading.Thread(target=leave, daemon=True).start(); ok = True
     elif ask == ["busy", "apps"]:   # other apps of this simulator start one after another, while the page is in use
         for b in ("com.apple.Maps", "com.apple.mobileslideshow", "com.apple.Preferences", "com.apple.mobilecal", "com.apple.Health"):
             subprocess.Popen(["xcrun", "simctl", "spawn", udid, "launchctl", "print", "system"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

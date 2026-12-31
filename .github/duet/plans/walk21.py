@@ -119,7 +119,11 @@ def ten(k,page,frac):   # point 8 again: the band is brought back before every t
         for j in range(3): a+=[SBACK(n+"-b%d"%j,settle=2.6,shot=False)]
         a+=[MID(n+"-after")]
     return a
-P["ten"]=[{k:SKIP+ten(k,"still",.66) for k in("se","max")},{k:ten(k,"canon",.66) for k in("se","max")}]
+def leave2(k):   # Safari put away by the machine, not by the finger, as soon as a card begins; six cards, the last twice at rest
+    a=[V("app","warm",settle=1.5),V("front","warm-front",settle=1),CO(k+"-w-o")]
+    for c in range(7): n=k+"-w-c%d"%c; a+=[V("host",n+"-arm",ask="away onplay",settle=0),PARK(n,c,.45,shot=False,settle=1.6),V("front",n+"-front",settle=0),S(n+"-back",settle=.3),S(n+"-later",settle=1.2),SPY(n)]
+    return a
+P["ten"]=[{k:leave2(k)+SKIP+ten(k,"still",.66) for k in("se","max")},{k:ten(k,"canon",.66) for k in("se","max")}]
 P["nine"][1]["se"]=P["film"][0]["se"]+P["nine"][1]["se"]   # the film comes first in that round
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
