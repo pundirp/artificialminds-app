@@ -1,3 +1,5 @@
-The live menu on a Mac, brief 17: closing, keys, hover once more
-set: mac17.py safari closing keys lifts
-try 2
+The live menu on a Mac, brief 17: a wide screen, and pictures of the screen itself
+set: mac17.py wide3840x1200 widths
+set: mac17.py wide3840x1200 slow
+set: mac17.py safari contents lifts ends
+try 3

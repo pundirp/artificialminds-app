@@ -58,6 +58,52 @@ def quietly():
     for k in ("home","law"): a+=[GO(k),FILM("film-rm-"+k),MENU(k+"-r-open"),MORE(k+"-r-more")]+([EXPL(k+"-r-line"),EXPL(k+"-r-line2")] if k=="law" else [])+[MENU(k+"-r-x"),CUT]
     return a+[MO("full")]
 P["two"]=[{"all":SKIP+voices()+large()+quietly()},{"all":ZOOM150()}]
+
+# ---- brief 16: the five experiments, live. The steps of brief 15 on the live site, each second finger an event of its own ----
+def LIVED(steps): return [dict(x,do="live") if x.get("do")=="open" and x.get("path")!="duet-diag.html" else x for x in steps]
+WIDE=lambda n,*t: V("read",n,texts=list(t),settle=0)
+GAPS10=(.07,.1,.12,.15,.18,.22,.26,.3,.34,.38)
+def zoom16(op,p,which=("start","show","part")):
+    a=[]; Zz=lambda n: WIDE(n+"-z","What does this","Start","Show me","Close all the gaps","The Stitched Movie")
+    if "start" in which: a+=[x for i,g in enumerate(GAPS10) for x in [op(4,p+"4"),V("twice",p+"-start%d"%i,label="Start",gapp=g,settle=1.6,shot=i in(0,5,9)),Zz(p+"-start%d"%i)]]
+    if "show" in which:
+        for i,g in enumerate(GAPS10):
+            if i%3==0: a+=[op(4,p+"4"),T("s","Start",settle=2)]
+            else: a+=[T("n","Next picture",settle=1.6)]
+            a+=[V("twice",p+"-show%d"%i,label="Show me",gapp=g,settle=1.4,shot=i in(0,4,8)),Zz(p+"-show%d"%i)]
+    if "part" in which:
+        for i,g in enumerate(GAPS10): a+=[op(4,p+"4"),T("s","Start",settle=1.8)]+[T("x","Show me",settle=.8),T("y","Next picture",settle=1.4),T("x","Show me",settle=.8),T("y","Next picture",settle=1.4),T("x","Show me",settle=.8)]+[V("twice",p+"-part%d"%i,label=GAPS,gapp=g,settle=1.4,shot=i in(0,5,9)),Zz(p+"-part%d"%i)]
+    return a+[op(4,p+"4b"),T("s","Start",settle=2),APART(p+"-two-fingers",list=False),Zz(p+"-two-fingers")]
+def guard16():   # does the page ever keep a tap that a reader meant?
+    a=[]
+    for t in (.35,.45,.55,.7,.9): n="g-m%d"%round(t*100); a+=MS(1)+[SEQ(n,*[at(A1[1+i],i*t) for i in range(4)],apart=True,settle=1.6),C(n+"-c")]
+    a+=[REOPEN(2,"c"),START("s")]
+    for t in (.4,.5,.6,.8): n="g-h%d"%round(t*100); a+=[SEQ(n,at("Human",0),at("Next",t),apart=True,settle=1.4),C(n+"-c")]
+    for t in (.35,.5,.65): n="g-n%d"%round(t*100); a+=[G("right"),SEQ(n,at("Next",0),at("Machine",t),apart=True,settle=1.4),C(n+"-c"),NX()] if t<.6 else [G("right"),SEQ(n,at("Next",0),at("Machine",t),apart=True,settle=1.4),C(n+"-c")]
+    a+=[REOPEN(4,"c4"),T("s","Start",settle=2),T("x","Show me",settle=1.2)]
+    for i,t in enumerate((.5,.5,.45,.6)): a+=[SEQ("g-pause%d"%i,at("Pause the blinking",0),at("Pause the blinking" if False else "Pause the blinking",t),apart=True,settle=.8,shot=True),WIDE("g-pause%d-r"%i,"Pause","Go on"),T("go","Go on",wait=1,settle=.6)]
+    a+=[T("y","Next picture",settle=1.6),T("x","Show me",settle=1),T("y","Next picture",settle=1.6),T("x","Show me",settle=1),T("y",GAPS,settle=1.2)]
+    S2=lambda t: [dict({"has":"Two days","type":"button"},at=0),dict({"has":"Two days","type":"button"},at=t)]
+    for i,t in enumerate((.5,.5,.45,.6)): a+=[S("g-strip%d-0"%i),V("seq","g-strip%d"%i,taps=S2(t),apart=True,settle=1.4,shot=True,list=i==0),WIDE("g-strip%d-r"%i,"Two days","Ten seconds","Close all")]
+    return a
+def lines16(p,op): return typing(p,op)
+def row16():   # Human or Machine? on the smallest phone: the row of numbers after a guess and after a tap on a small portrait
+    a=[REOPEN(2,"n"),START("n-s")]
+    for i in range(3): a+=[G("right","n-g%d"%i,shot=True,list=True),NX("n-n%d"%i,shot=True)]
+    a+=[G("wrong","n-g3",shot=True),T("n-portrait",has="2009",type="button",settle=1.3,shot=True,list=True),PASS("n-again"),G("right","n-new",shot=True,list=True),T("n-backto",has="Back to card",wait=2,settle=1.2,shot=True,list=True)]
+    return a
+def inout16():
+    a=[]
+    for i in (1,2,3,4,5):
+        w=HEAD[i].rstrip("?"); a+=[V("live","io",path=PAGE[0]+"#experiments",has="run on themselves",settle=1.5),T("io-in%d"%i,has=w,type="link",nth=2 if i<5 else 1,settle=2.5,shot=True),V("url","io-u%d"%i),SBACK("io-back%d"%i,settle=1.8),V("url","io-v%d"%i)]
+    a+=[V("live","fi",path="A-Salon-of-Witnesses/who-killed-aldous-finch.html",has="Artificial Minds, home",settle=2),WIDE("fi-line","He came down")]
+    return a
+INLIVE=REOPEN
+P["z1"]=[{"all":SKIP+LIVED(zoom16(REOPEN,"z"))},{"se":LIVED(typing("y",REOPEN)+row16()),"max":LIVED(typing("y",REOPEN)+row16()),"duo":LIVED(typing("y",REOPEN)+row16()),"mini":LIVED(typing("y",REOPEN)+guard16())}]
+P["z2"]=[{"all":SKIP+zoom16(INAPP,"q")+typing("q",INAPP)+[V("insafari","back")]},{"all":LIVED(guard16())+inout16()}]
+P["mv1"]=[{"se":SKIP+LIVED(filmed("f")),"mini":[S("rest")]},{"mini":SKIP+LIVED(filmed("f")),"se":[S("rest")]},{"all":LIVED(taps())}]
+P["mv2"]=[{"all":SKIP+LIVED(breakfly())},{"all":LIVED(quiet())}]
+P["mv3"]=[{"all":SKIP+LIVED(breakcount())},{"all":[MO("reduced")]+LIVED(filmed("m"))+[MO("full")]}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

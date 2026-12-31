@@ -13,6 +13,10 @@ return {open:m.matches(':popover-open'),w:innerWidth,h:innerHeight,art:rows('.am
 def st(w,n):
     s=w.js(STATE); s and say(f"    {n}: {s['w']}x{s['h']} open {s['open']} articles {s['art']} experiments {s['exp']} Load more {s['more']} line {s['line']} high {s['high']} of {s['room']} at {s['at']} page at {s['page']} sideways {s['side']}"+(f" OUT {s['out']}" if s['out'] else "")); return s
 def url(w,k,wait=1.6): w.do("POST","/url",{"url":LIVE+AT.get(k,k)}); time.sleep(wait)
+def wide(a,b):   # GitHub's own Mac alone
+    subprocess.run(["clang","-fobjc-arc","-framework","Foundation","-framework","CoreGraphics",".github/duet/wide.m","-o",".duet/wide"]); p=subprocess.Popen([".duet/wide",str(a),str(b)],stdout=subprocess.PIPE,text=True); say(p.stdout.readline().strip()); time.sleep(2)
+class R(W):   # what a driver photographs of this Safari is white, so the screen itself is photographed
+    def shot(s,name,win=True): return W.shot(s,name,True)
 def quiet(w):   # the site's visit counter skips this browser
     w.do("POST","/url",{"url":LIVE+"robots.txt"}); time.sleep(1); say("counter off:",w.js("localStorage.setItem('skipgc','t');return localStorage.getItem('skipgc')"))
 def size(w,a,b): w.do("POST","/window/rect",{"x":0,"y":0 if isinstance(w,E) else 25,"width":a,"height":b}); time.sleep(.6)
@@ -25,7 +29,7 @@ def burger(w,wait=.6): return press(w,".am-burger",0,wait)
 def scr(w): return w.js("return [screen.width,screen.height,devicePixelRatio]")
 def widths(w,sizes=None):
     s=scr(w); say("SCREEN",s)
-    for a,b in sizes or ((575,700),(820,700),(1024,640),(1280,800),(int(s[0]),int(s[1]))):
+    for a,b in sizes or ((575,700),(820,700),(1024,740)) if s[0]<1200 else ((1280,800),(1440,900),(1920,1000),(2560,1100),(int(s[0]),int(s[1])-40)):
         size(w,a,b); say("WINDOW asked",a,b)
         for k in ("home","law","c1","truck"):
             url(w,k); w.js("scrollTo({top:300,behavior:'instant'});return 1"); time.sleep(.3); burger(w); st(w,k+" opened"); w.shot(f"w{a}-{k}-open")
@@ -38,7 +42,7 @@ def slow(w):   # the width drawn slowly with the menu open: every 6 points, and 
     s=scr(w); top=int(s[0])
     for k,more,line in (("home",False,False),("law",False,True),("law",True,True)):
         size(w,top,760); url(w,k); burger(w); line and press(w,".am-exp-line"); more and press(w,".am-more"); last=None; bad=0; n=0
-        for x in list(range(top,574,-6))+list(range(575,top,14)):
+        for x in list(range(top,574,-6 if top<1200 else -14))+list(range(575,top,14 if top<1200 else 34)):
             w.do("POST","/window/rect",{"x":0,"y":0 if isinstance(w,E) else 25,"width":x,"height":760}); time.sleep(.03); v=w.js(STATE); n+=1
             if not v: continue
             shape=(len(v['art']),[int(q.split('x')[0]) for q in v['art']],[int(q.split('x')[0]) for q in v['exp']],v['more'],v['line'],v['open'])
@@ -114,7 +118,7 @@ def f4(w):
 mac14.FIN[4]=f4
 JOBS=dict(widths=widths,slow=slow,lifts=lifts,keys=keys,closing=closing,contents=contents,ends=ends)
 if __name__=="__main__":
-    w=E() if sys.argv[1]=="engine" else W(); say("Browser",w.js("return navigator.userAgent")); quiet(w)
+    sys.argv[1].startswith("wide") and wide(*map(int,sys.argv[1][4:].split("x"))); w=E() if sys.argv[1]=="engine" else R(); say("Browser",w.js("return navigator.userAgent")); quiet(w)
     for j in sys.argv[2:]:
         say("JOB",j); t=time.time()
         try: JOBS[j](w)
