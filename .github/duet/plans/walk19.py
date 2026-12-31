@@ -90,6 +90,13 @@ def hold6():
     return a
 P["rest2"]=[{k:SKIP+fast6()+more6(k)+hold6() for k in("se","duo","mini")}]
 
+def four():   # The Stitched Movie to its last screen, and Back in its second part
+    a=[LO(4),T("s","Start",settle=1.9)]
+    for i in range(3): a+=[T("4-show%d"%i,"Show me",wait=4,settle=1.4),T("4-n%d"%i,"Next picture" if i<2 else GAPS0,settle=1.8,shot=i==2,list=i==2)]
+    a+=[T("4-back","Back",settle=1.5,shot=True),WHAT("4-back"),T("4-show","Show me",wait=4,settle=1.4,shot=True),T("4-again",GAPS0,wait=4,settle=1.8,shot=True),T("4-gaps","Close all the gaps",wait=4,settle=1.6,shot=True,list=True),T("4-m",MEAN,wait=4,settle=1.6,shot=True),SBACK("4-sback"),WHAT("4-sb")]
+    return a
+GAPS0="Go to part 2"
+P["last"]=[{k:SKIP+four() for k in("se","duo","mini")}]
 # ---- job 3: the five from Start to the end, Back from each screen, no grey button ----
 def full(p):
     BK=lambda n: [T(n+"-back","Back",settle=1.4,shot=True),WHAT(n+"-back")]

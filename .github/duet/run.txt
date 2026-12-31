@@ -1,8 +1,8 @@
-Brief 19, job 5: answers one after another, Load more twice, a finger that rests
+Brief 19, job 3: The Stitched Movie to its last screen, and Back in its second part
 app: artificial-minds.org, live
 devices: se duo mini
 site: 4792923b55847a1e6d7919b7707739ca18294eba
 wait: 5
 where: mac
 also-publish: 
-try: 144310
+try: 144856
