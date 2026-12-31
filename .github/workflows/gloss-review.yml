@@ -1,0 +1,38 @@
+name: Prepare opening review
+on:
+  push:
+    branches: [astra/gloss-opening]
+    paths: ['.github/m55/review.py']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            Tests/pipeline
+            Coordination/astra
+            .github/m55
+      - name: Check for private paths in the film run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 Tests/pipeline/scan_log.py --run 53052215328
+      - uses: actions/download-artifact@v8
+        with:
+          name: gloss-film
+          run-id: 53052215328
+          github-token: ${{ github.token }}
+          path: proof
+      - name: Align and compare fresh simulator captures
+        run: |
+          python3 -m pip install --quiet imageio-ffmpeg==0.6.0
+          python3 .github/m55/review.py
+          python3 Tests/pipeline/scan_log.py Coordination/astra/Three/*
+          git add -f Coordination/astra/Three
+          git -c user.name=github-actions -c user.email=github-actions[bot]@users.noreply.github.com commit -m "Record the opening comparisons from run 53052215328"
+          git push origin HEAD:refs/heads/astra/gloss-opening
