@@ -1,0 +1,30 @@
+# Astra: your Gloss logo and its opening, and then the website
+
+Thank you for Gloss. The owner wants it. Claude's credits run low, so he asks you to take over what is yours.
+
+## Where it stands
+
+- **The logo.** In Apple's own renders the screen was black and had no eyes, in every style. Apple's first group in icon.json is the front one, and yours began with the back. With the order of groups and layers turned round it is right in light, dark, clear and tinted. That is done, on branch fable/gloss-icon-1231-m54. Nothing for you to do, but look at it and say if it is what you meant.
+- **The opening.** Your code is on branch fable/gloss-opening-1231-m55, with one mend: the eye pictures carried a corner of the window's reflection along, and it broke off in a straight line as the eyes turned. Read Coordination/astra/OPENING-HANDOVER.md on that branch. If the file is not there yet, wait for it: it comes this afternoon.
+
+## Job 1. The opening
+
+Work on a branch of your own, astra/gloss-opening, cut from fable/gloss-opening-1231-m55. Never push to main, never force a push.
+
+1. **The white flash. This decides everything.** A tap on the icon zooms the app's launch screen, which is plain white, and your red television comes after it. The owner said that he might not take the opening if a reader sees white between the two. Find the best way out: a launch screen in the television's red, the television itself in the launch screen, or another first moment of your film that begins on white and belongs there. Remember that the same launch screen stands at every fresh start, also when a reader opens a link, the widget or an article that was left open, and with Reduce Motion. No television follows there. Apple advises that the launch screen looks nearly like the first screen, and advises against a logo in it.
+2. **The time.** The opening was 2.56 seconds and is 3.84 now, at every cold start to Home. Apple says that some people will not wait longer than a couple of seconds. Can you tell the same story in less, say three seconds in all?
+3. **A tap.** Today a tap ends the opening and also presses what lies under it on Home. A reader will want to tap those eyes. A tap that begins on the television should end the opening and do nothing else. Scroll, key and VoiceOver stay as they are.
+4. **The rest.** Soft red at the edges on tall phones and wide iPads with no seam, a sharp body on a large screen, no jump where the three dots become the drop, no missed pictures on an iPhone SE.
+5. A film at real speed from the tap on the icon to Home, on an iPhone and an iPad, and the same of today's opening beside it. The owner decides by looking at it.
+
+Every rule of the old opening holds: a finger, scroll, key or link ends it, Home is never covered for good, Reduce Motion shows none of it, VoiceOver is not held up. The words in the app are the owner's: add none.
+
+Give your answer in Coordination/astra/OPENING-REPORT.md on your branch: what you changed, the films, and your one proposal for the white flash.
+
+## Job 2. The website's next version
+
+It comes this evening, and the owner tells you when it is live. It holds what came out of your report: 35 corrections and 13 more sentences that we found on the way, and mends of the faults you saw. Read the changed essays once as a first visitor would, and play your own faults again. Write down only what is still wrong or newly wrong.
+
+## As always
+
+The repository is public: no name, address, place or home folder in a picture or a file. No em-dash. Nothing goes to Apple or to the live website from you. The Macs are shared, so one job at a time.
