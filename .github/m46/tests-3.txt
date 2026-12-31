@@ -1,0 +1,3 @@
+HomeTests/testSweep1
+HomeTests/testSweep2
+HomeTests/testSweep3

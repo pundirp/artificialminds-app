@@ -396,4 +396,31 @@ final class HomeTests: FingerCase {
         XCTAssertGreaterThan(seen.min() ?? 0, 250, "no trace of the printed dots while they fly", line: line)
         dotsFly(over: at.air, "and they still fly then", line: line)
     }
+    private func sweep(_ way: String, _ seconds: Int) {
+        ToolWaits.off()
+        launch(.fresh, environment: ["LOOK_SWEEP": "7,\(seconds)", "LOOK_WAY": way])
+        let e = any("sweep"), end = Date().addingTimeInterval(Double(seconds) + 30)
+        while Date() < end, !(e.exists && e.label.hasPrefix("done")) { sleep(3) }
+        say("SWEEP \(way) " + (e.exists ? e.label : "not there"))
+    }
+    func testSweep1() { sweep("logo", 240) }
+    func testSweep2() { sweep("tab", 90) }
+    func testSweep3() {
+        ToolWaits.off()
+        launch(.fresh)
+        var said: [String] = [], n = 0
+        let began = Date(), tops = ["Latest": app.buttons["latest-" + Essay.law.id].firstMatch, "Gallery": app.buttons["gallery-today"].firstMatch]
+        while Date().timeIntervalSince(began) < 150 {
+            let name = n % 2 == 0 ? "Latest" : "Gallery", top = tops[name]!
+            tab(name).tap()
+            _ = top.waitForExistence(timeout: 5)
+            app.swipeUp(velocity: 2500)
+            if n % 4 < 2 { usleep(700_000) }
+            tab(name).tap()
+            usleep(1_500_000)
+            n += 1
+            if !top.isHittable { said.append("\(n) \(name) at \(Int(top.frame.minY))") }
+        }
+        say("TABS \(n) tries, wrong \(said)")
+    }
 }
