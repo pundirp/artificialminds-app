@@ -20,7 +20,7 @@ def measure(device,variant):
             if min(r,g,b)>235:white+=1
         stats.append((red/2304,white/2304))
     # Ignore SpringBoard swipes in the first part of the recording.
-    i=next(i for i in range(max(0,len(stats)-360),len(stats)-10) if all(max(r/.28,w/.82)>1 for r,w in stats[i:i+6]))
+    i=next(i for i in range(max(0,len(stats)-510),len(stats)-10) if all(max(r/.28,w/.82)>1 for r,w in stats[i:i+6]))
     still=frames[max(0,i-21)]
     def diff(fr):return sum(abs(x-y) for x,y in zip(fr,still))/len(fr)
     onset=next((k for k in range(max(0,i-16),i) if diff(frames[k])>9 and diff(frames[k+1])>9),i)
@@ -38,9 +38,11 @@ def measure(device,variant):
             print('%.3f,%.4f,%.4f,%d,%d'%((k-onset)/30,r,w,channel(7),channel(56)),file=f)
     return path,start/30
 for d in ('se','ipad','max'):
- for v in ('tv','today'):
-    p=Path('proof')/(d+'-'+v+'.mp4')
-    frames=read(p)
-    print(d,v,"length",len(frames)/30,"peak red / white",flush=True)
-    print([(i//30,int(100*sum(1 for r,g,b in zip(x[::3],x[1::3],x[2::3]) if r>110 and max(g,b)<68)/2304),int(100*sum(1 for r,g,b in zip(x[::3],x[1::3],x[2::3]) if min(r,g,b)>235)/2304)) for i,x in enumerate(frames) if i%30==0][-25:],flush=True)
-    subprocess.run([ff,'-loglevel','error','-y','-sseof','-13','-i',str(p),'-vf','fps=2,scale=-2:170,tile=6x5','-frames:v','1','-q:v','2',str(out/(d+'-'+v+'.jpg'))],check=True)
+    a,at=measure(d,'today')
+    b,bt=measure(d,'tv')
+    dest=str(out/(d+'.mp4'))
+    # No change of speed. Hold the last frame only if the recording ends early.
+    subprocess.run([ff,'-loglevel','error','-y','-ss',str(at),'-i',str(a),'-ss',str(bt),'-i',str(b),'-filter_complex',
+        '[0:v]fps=30,scale=-2:960,pad=iw+6:ih:0:0:black,tpad=stop_mode=clone:stop_duration=2[a];[1:v]fps=30,scale=-2:960,tpad=stop_mode=clone:stop_duration=2[b];[a][b]hstack=inputs=2,setsar=1[v]',
+        '-map','[v]','-map_metadata','-1','-an','-t','7','-vcodec','libx264','-preset','fast','-crf','19','-pix_fmt','yuv420p','-movflags','+faststart',dest],check=True)
+    subprocess.run([ff,'-loglevel','error','-y','-i',dest,'-vf','fps=5,scale=-2:190,tile=5x7','-frames:v','1','-q:v','3',str(out/(d+'.jpg'))],check=True)
