@@ -1,8 +1,8 @@
-Brief 16: quick taps, films, the turned Duo
+Brief 16: the app-like web view, what must be quiet
 app: artificial-minds.org, live
 devices: se max duo mini
 site: e2a408ebdadc69e6f416835865ac117331d887a3
-wait: 60
+wait: 20
 where: mac
 also-publish: 
-try: 041816
+try: 043845

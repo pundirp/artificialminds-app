@@ -217,6 +217,8 @@ P["go1"]=[{"se":SKIP+creep()+LIVED(zoom16b(REOPEN,"q")),"max":SKIP+LIVED(zoom16b
  {"se":LIVED(filmed("f")),"mini":LIVED(guard17()),"max":LIVED(typing("y",REOPEN)+guard17()),"duo":LIVED(guard17())}]
 P["go2"]=[{"all":SKIP+LIVED(breakfly())},{"all":LIVED(breakcount())+inout16()}]
 P["go3"]=[{"all":SKIP+zoom16b(INAPP,"w",gaps=GAPS10[::2])+typing("q",INAPP)+[V("insafari","back")]}]
+P["go4"]=[{"se":SKIP+zoom16b(INAPP,"w")+typing("q",INAPP)+[V("insafari","back")],"max":SKIP+zoom16b(INAPP,"w")+typing("q",INAPP)+[V("insafari","back")],"duo":SKIP+zoom16b(INAPP,"w",("start","show"))+typing("q",INAPP)+[V("insafari","back")],"mini":SKIP+LIVED(quiet())+[MO("reduced")]+LIVED(filmed("m"))+[MO("full")]},
+ {"se":LIVED(quiet())+[MO("reduced")]+LIVED(filmed("m"))+[MO("full")],"max":LIVED(quiet())}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)
