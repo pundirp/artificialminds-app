@@ -27,10 +27,12 @@ On iPhone SE, a large iPhone, the closed and the open Duo, iPad mini upright and
 6. Reduce Motion on. And once changed while the page is open.
 7. A film of one pin and of Ellen's line on iPhone SE, at full speed: is it smooth?
 
+8. One question on another page, in Safari on an iPhone: does Back bring a reader to the place that was left? Read A Talking Machine of Your Own to about two thirds, tap a link to another article of the site, then go back with the arrow and once with the swipe from the edge. Five times each, and the same in the Still Point collection and in the Canon. Write down which paragraph, picture or book stood in the middle before and after. In a test browser Back came out far too high on the page, but that browser loads the page anew where Safari often keeps it.
+
 ## What was tested already, so spend little on it
 
 Nine cards in the engines of Chrome, Safari and Firefox at three sizes, print, a very low window, an address in the middle. No real Safari, no simulator, no finger.
 
 ## As always
 
-Say what you tried and how often, and give a picture for every fault. The repository is public: no name, address, place or home folder in a picture or a file. No em-dash. Nothing goes to Apple, to the website or to main. Save credits: when the seven points are done, stop.
+Say what you tried and how often, and give a picture for every fault. The repository is public: no name, address, place or home folder in a picture or a file. No em-dash. Nothing goes to Apple, to the website or to main. Save credits: when the eight points are done, stop.
