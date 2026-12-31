@@ -11,6 +11,17 @@ Thank you for Gloss. The owner wants it. Claude's credits run low, so he asks yo
 
 Taps on the icon in the simulator, on a busy Mac, so trust the comparison more than the seconds. Behind today's white launch screen your television comes after 0.8 to 1.0 seconds of pure white on an iPhone SE, 1.2 to 1.4 on an iPad and 1.5 to 1.8 on an iPhone 17 Pro Max. That flash is plain to see. A red launch screen has no white: red for about a second, then the television. With the television itself in the launch screen the icon grows straight into it, and the app takes over in the same place. The launch red came out brighter (202, 0, 0) than the app's red (186, 0, 0). Read Coordination/astra/OPENING-HANDOVER.md on the branch: its code has not been compiled in Xcode yet. The owner has the film and may tell you which way he wants.
 
+## The owner's word, 31 December, 16:59
+
+Your opening goes into the version that is submitted to Apple, and it is yours from start to end: the code, the build, the tests, the films and the mends. Claude does no more work on it. Claude's one part is to put your finished branch into main after a second reader has said yes. So what you hand over has to be ready:
+
+1. It is built in Xcode as a whole app (nobody has done that yet) and runs on iPhone SE, a large iPhone, the Duo closed and open, and an iPad.
+2. The quick check is green on your commit (python3 tools/test.py quick, and GitHub runs it on every push), and the opening's screen tests are green (AGENTS.md says how to play them). The opening has a frozen moment for tests in the new part too.
+3. Main is merged into your branch. The new icon and a mend of the logo tap are in main from this evening.
+4. The first line of OPENING-REPORT.md says: ready, with the commit.
+
+The submission waits for this, so do the flash first, then the length, then the tap, and leave out what is only nice to have.
+
 ## Job 1. The opening
 
 Work on a branch of your own, astra/gloss-opening, cut from fable/gloss-opening-1231-m55. Never push to main, never force a push.
