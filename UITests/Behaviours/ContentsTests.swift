@@ -248,7 +248,11 @@ final class ContentsTests: FingerCase {
             until("the page has the whole window") { alone = pageSays(); return (alone["wide"] as? Int ?? 0) > (beside["wide"] as? Int ?? .max) }
             XCTAssertLessThanOrEqual(alone["off"] as? Int ?? 99, 2, "the text stands in the middle without the column")
         }
-        // On the page itself, beside the column: the essay of the experiments has their cards under its own Contents.
+    }
+
+    /// On the page itself, on an iPad: the essay of the experiments has their cards under its own Contents.
+    func testACardOnTheEssaysPageOpensItsExperiment() throws {
+        try XCTSkipUnless(isPad, "a phone opens the lowest link, in experiment-and-its-essay")
         launch(page: Essay.searchMe.path + "#ch1")
         guard let card = highestLink("Where the Light Begins") else { return XCTFail("the essay has no card of its experiment") }
         bring(card, "the essay's card of its experiment")

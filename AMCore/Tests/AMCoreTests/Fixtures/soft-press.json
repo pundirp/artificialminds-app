@@ -49,7 +49,7 @@
     "line-height": 1.24,
     "outline": 1,
     "outline-active": 0.45,
-    "black-ink": 0.48,
+    "black-ink": 0.7,
     "black-ink-time": 150,
     "finger": 44.5,
     "disabled": 0.5,
@@ -64,11 +64,13 @@
     "words": "#222",
     "text-words": "#555",
     "black": "#151515",
-    "black-active": "#000",
+    "black-active": "#3a3a3a",
     "black-words": "#fff"
   },
   "motion": {
     "press": 85,
+    "shown": 110,
+    "shown-most": 150,
     "face-back": 202,
     "label-delay": 16,
     "label-back": 255,
