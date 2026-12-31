@@ -1,7 +1,7 @@
-Brief 16: quick taps on the live pages, small phone and Duo
+Brief 16: quick taps on the live pages, large phone and iPad
 app: artificial-minds.org, live
-devices: se duo
+devices: max mini
 site: e2a408ebdadc69e6f416835865ac117331d887a3
 wait: 90
 where: hosted
-try: 023809
+try: 023819
