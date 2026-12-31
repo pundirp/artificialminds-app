@@ -203,6 +203,8 @@ private struct OpeningPicture: View {
                 if opening.arrival < Opening.lead {
                     arrivalView(opening, name: name)
                         .frame(width: window.width, height: window.height)
+                        // Settle onto the actual SwiftUI drop during the last two frames, including its pixel rounding.
+                        .opacity(1 - LogoOpening.portion(opening.arrival, Opening.lead - 48, Opening.lead))
                 }
             }
             .frame(width: window.width, height: window.height)

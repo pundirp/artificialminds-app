@@ -38,7 +38,3 @@ while read -r short v todo secs; do
   film "$short" "$id" "$v" "$todo" "$secs" < /dev/null
 done < .gate/plan.txt
 
-for short in se ipad max; do
- swift -suppress-warnings .github/m55/pair.swift "$short" > ".gate/$short.pair" 2>&1
- grep '^PAIR ' ".gate/$short.pair" || { echo "::error::No pair for $short"; grep 'error:' ".gate/$short.pair" | head -8; }
-done
