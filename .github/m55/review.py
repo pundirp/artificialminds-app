@@ -6,7 +6,7 @@ ff=imageio_ffmpeg.get_ffmpeg_exe()
 out=Path('Coordination/astra/Films')
 out.mkdir(parents=True,exist_ok=True)
 def read(path):
-    raw=subprocess.check_output([ff,'-loglevel','error','-i',str(path),'-an','-vf','fps=30,scale=36:64','-pix_fmt','rgb24','-f','rawvideo','-'])
+    raw=subprocess.check_output([ff,'-loglevel','error','-i',str(path),'-an','-vf','setpts=PTS-STARTPTS,fps=30,scale=36:64','-pix_fmt','rgb24','-f','rawvideo','-'])
     n=36*64*3
     return [raw[i:i+n] for i in range(0,len(raw),n)]
 def measure(device,variant):
@@ -27,7 +27,7 @@ def measure(device,variant):
     start=max(0,onset-15)
     first_red=next((k for k in range(start,len(stats)) if stats[k][0]>.29),None)
     end_red=next((k for k in range(first_red or start,len(stats)) if stats[k][1]>.8),None)
-    if variant=='tv' and first_red is None:raise ValueError('No TV in '+device)
+    if variant=='tv' and first_red is None:print('No TV in '+device)
     lead=stats[start:(end_red if variant=='tv' else onset+60)]
     print(device,variant,'first expansion',onset/30,'red',first_red,'paper',end_red,'near-white samples',sum(w>.90 for r,w in lead),'of',len(lead),flush=True)
     with (out/(device+'-'+variant+'.csv')).open('w') as f:
@@ -35,14 +35,14 @@ def measure(device,variant):
         for k in range(start,min(start+225,len(frames))):
             fr=frames[k];r,w=stats[k]
             def channel(y):return statistics.median(fr[y*108+24:y*108+84:3])
-            print('%.3f,%.4f,%.4f,%d,%d'%((k-onset)/30,r,w,channel(7),channel(56)),file=f)
-    return path,start/30
+            print('%.3f,%.4f,%.4f,%d,%d'%((k-onset)/30,r,w,channel(2),channel(61)),file=f)
+    return path,start
 for d in ('se','ipad','max'):
     a,at=measure(d,'today')
     b,bt=measure(d,'tv')
     dest=str(out/(d+'.mp4'))
     # No change of speed. Hold the last frame only if the recording ends early.
-    subprocess.run([ff,'-loglevel','error','-y','-ss',str(at),'-i',str(a),'-ss',str(bt),'-i',str(b),'-filter_complex',
-        '[0:v]fps=30,scale=-2:960,pad=iw+6:ih:0:0:black,tpad=stop_mode=clone:stop_duration=2[a];[1:v]fps=30,scale=-2:960,tpad=stop_mode=clone:stop_duration=2[b];[a][b]hstack=inputs=2,setsar=1[v]',
+    subprocess.run([ff,'-loglevel','error','-y','-i',str(a),'-i',str(b),'-filter_complex',
+        f'[0:v]setpts=PTS-STARTPTS,fps=30,trim=start_frame={at},setpts=PTS-STARTPTS,scale=-2:960,pad=iw+6:ih:0:0:black,tpad=stop_mode=clone:stop_duration=2[a];[1:v]setpts=PTS-STARTPTS,fps=30,trim=start_frame={bt},setpts=PTS-STARTPTS,scale=-2:960,tpad=stop_mode=clone:stop_duration=2[b];[a][b]hstack=inputs=2,setsar=1[v]',
         '-map','[v]','-map_metadata','-1','-an','-t','7','-vcodec','libx264','-preset','fast','-crf','19','-pix_fmt','yuv420p','-movflags','+faststart',dest],check=True)
-    subprocess.run([ff,'-loglevel','error','-y','-i',dest,'-vf','fps=5,scale=-2:190,tile=5x7','-frames:v','1','-q:v','3',str(out/(d+'.jpg'))],check=True)
+    subprocess.run([ff,'-loglevel','error','-y','-i',dest,'-vf','fps=5,scale=-2:150,tile=5x7','-frames:v','1','-q:v','3',str(out/(d+'.jpg'))],check=True)
