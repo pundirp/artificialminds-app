@@ -1,3 +1,4 @@
+import AMCore
 import SwiftUI
 import UIKit
 
@@ -64,6 +65,69 @@ final class ListHandle {
         let low = -view.adjustedContentInset.top, high = max(low, view.contentSize.height + view.adjustedContentInset.bottom - view.bounds.height)
         let y = min(high, max(low, above + top + past))
         if abs(view.contentOffset.y - y) > 0.5 { view.setContentOffset(CGPoint(x: view.contentOffset.x, y: y), animated: false) }
+    }
+
+    /// The list on its way to its top: the place at each moment follows from the time alone, whatever else goes on in the list. SwiftUI's own way
+    /// (ScrollViewReader, and ScrollPosition as well) was lost now and then when a card closed, and so shortened the list, or another scroll was
+    /// still under way: 2 taps on the logo in 100 closed the card and left the list at its end (31 December 2026). A finger on the list ends it.
+    func toTop(_ pace: Pace) {
+        way?.invalidate()
+        way = nil
+        guard let view else { return }
+        let from = view.contentOffset.y, began = CACurrentMediaTime()
+        guard pace != .atOnce, view.window != nil else { return put(view, 0) }
+        way = Ticker { [weak self, weak view] now in
+            guard let self, let view, !view.isTracking else { return false }
+            let time = now - began, left = pace.left(after: time)
+            self.put(view, left * (from + view.adjustedContentInset.top))
+            return left > 0
+        }
+    }
+
+    /// Something else goes on with the list: a card opens.
+    func endTheWay() { way?.invalidate(); way = nil }
+
+    private var way: Ticker?
+
+    /// So far under its top, and no further than it is long.
+    private func put(_ view: UIScrollView, _ under: CGFloat) {
+        let top = -view.adjustedContentInset.top, high = max(top, view.contentSize.height + view.adjustedContentInset.bottom - view.bounds.height)
+        view.contentOffset.y = min(high, top + under)
+    }
+
+    enum Pace {
+        /// Reduce Motion.
+        case atOnce
+        /// As a card on Home opens and closes.
+        case withACard
+        /// The system's usual one.
+        case usual
+
+        /// How much of the way is still to go, 1 to 0.
+        func left(after time: Double) -> Double {
+            switch self {
+            case .atOnce: return 0
+            case .withACard:
+                let c = HomeMotion.curve
+                return time >= HomeMotion.open ? 0 : 1 - UnitCurve.bezier(startControlPoint: UnitPoint(x: c.0, y: c.1), endControlPoint: UnitPoint(x: c.2, y: c.3)).value(at: time / HomeMotion.open)
+            case .usual: return time >= 0.9 ? 0 : 1 - Spring.smooth.value(target: 1, time: time)
+            }
+        }
+    }
+
+    /// Calls `step` for each picture of the screen until it says no.
+    private final class Ticker: NSObject {
+        private var link: CADisplayLink?
+        private let step: (CFTimeInterval) -> Bool
+
+        init(_ step: @escaping (CFTimeInterval) -> Bool) {
+            self.step = step
+            super.init()
+            link = CADisplayLink(target: self, selector: #selector(tick))
+            link?.add(to: .main, forMode: .common)
+        }
+        @objc private func tick(_ link: CADisplayLink) { if !step(link.targetTimestamp) { invalidate() } }
+        func invalidate() { link?.invalidate(); link = nil }
     }
 
     private func hold(_ stays: Set<String>) {

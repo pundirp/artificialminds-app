@@ -656,17 +656,11 @@ struct HomeBands: View {
                 if let top = model.homeTopCard { DispatchQueue.main.async { proxy.scrollTo(top, anchor: .top) } }
             }
             .onChange(of: model.backToTop) { _, r in
-                if r.tab == .home && r.collapse {
-                    // The logo: every card closed, then the top. The scroll waits a turn, as in `toggle`.
-                    withAnimation(reduceMotion ? nil : Theme.change(HomeMotion.open)) { open = nil }
-                    DispatchQueue.main.async {
-                        withAnimation(reduceMotion ? nil : Theme.change(HomeMotion.open)) { proxy.scrollTo(BackToTop.anchor, anchor: .top) }
-                    }
-                    model.homeTopCard = nil
-                    return
-                }
-                // A tap on Home when Home is shown: back to the introduction (review S-29).
-                if r.tab == .home { withAnimation(reduceMotion ? nil : .default) { proxy.scrollTo(BackToTop.anchor, anchor: .top) }; model.homeTopCard = nil }
+                guard r.tab == .home else { return }
+                // The logo: every card closed, and the top. A tap on Home when Home is shown: back to the introduction (review S-29).
+                if r.collapse { withAnimation(reduceMotion ? nil : Theme.change(HomeMotion.open)) { open = nil } }
+                list.toTop(reduceMotion ? .atOnce : r.collapse ? .withACard : .usual)
+                model.homeTopCard = nil
             }
         }
         .onAppear {
@@ -701,6 +695,7 @@ struct HomeBands: View {
     /// at once, with no travel.
     func toggle(_ card: HomeCard, _ proxy: ScrollViewProxy) {
         let closing = open == card.id
+        list.endTheWay()
         if reduceMotion {
             open = closing ? nil : card.id
             model.openHomeCard = open
@@ -715,13 +710,14 @@ struct HomeBands: View {
         if closing {
             withAnimation(change.delay(HomeMotion.closeDelay)) { open = nil }
         } else {
-            let id = card.id, touches = drag.touches
+            let id = card.id, touches = drag.touches, asked = model.backToTop.count
             // The whole card in view once it has opened. A scroll can go no further than the page is long at that moment,
             // so a card low in the list, tapped before the page had grown, stayed where it was, its title and Read under
             // the screen. When the card has its full height the scroll is asked for again; it moves nothing where the first
-            // one reached the card, and it leaves a list alone that a finger has touched since.
+            // one reached the card, and it leaves a list alone that a finger has touched since, or that was sent to its top: the list went
+            // there and came back to the card.
             withAnimation(change, completionCriteria: .logicallyComplete) { open = card.id } completion: {
-                guard open == id, drag.touches == touches else { return }
+                guard open == id, drag.touches == touches, model.backToTop.count == asked else { return }
                 withAnimation(Theme.change(HomeMotion.sliceFade)) { proxy.scrollTo(id, anchor: .top) }
             }
             // As on the website: the scroll goes with the opening. It starts a moment later, once the new layout (one card
@@ -729,7 +725,7 @@ struct HomeBands: View {
             // and the two transitions fought, and once a band stood half drawn for 14 seconds (blind A01, run 4's video,
             // frames 329 to 357).
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
-                guard open == id, drag.touches == touches else { return }
+                guard open == id, drag.touches == touches, model.backToTop.count == asked else { return }
                 withAnimation(change) { proxy.scrollTo(id, anchor: .top) }
             }
         }
@@ -796,7 +792,7 @@ struct HomeSplit: View {
                 // The logo: no card chosen, the introduction beside the list, both at their tops.
                 guard r.tab == .home, r.collapse else { return }
                 withAnimation(reduceMotion ? nil : Theme.change()) { open = nil; closed += 1 }
-                DispatchQueue.main.async { withAnimation(reduceMotion ? nil : Theme.change()) { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }
+                list.toTop(reduceMotion ? .atOnce : .withACard)
                 model.homeTopCard = nil
             }
             }
