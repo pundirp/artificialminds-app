@@ -295,20 +295,31 @@
   /* WebKit sends scroll events only from its rendering updates. Before its first ones (a cold start) or while the
      page is busy, the reader's scroll has moved the page and no event has come, so a turn put back the place kept
      at load: 2a's title (step 6, D2-08). After the reader's own input the place is also read on a timer, a few
-     times, whenever the page has moved since it was last kept and no scroll event has come in the meantime. */
-  var keptY = -1, scrollSeen = 0, pollT = 0;
+     times, whenever the page has moved since it was last kept and no scroll event has come in the meantime.
+     The app is told of that place too. An event that came more than 2.5 s after the touch was no longer the reader's to
+     onScroll, so the place was lost when the page then stood still (31 December 2026). atRest: where the page stood when
+     the reader touched it or the app put it there. A place there is not the reader's own, and is not told. */
+  var keptY = -1, scrollSeen = 0, pollT = 0, atRest = -9;
+  function tellPolled() {
+    if (!keptPlace || !movedSinceGoto || pendingLine || Math.abs(scrollY - atRest) <= 1) return;
+    if (settling || clippingJump || (clippingBack && clippingBack.returning) || (canonDetail && canonDetail.showing())) return;
+    atRest = -9;
+    post('place', keptPlace);
+  }
   function poll(n) {
     clearTimeout(pollT);
     if (n <= 0) return;
     pollT = setTimeout(function () {
       if (!lastW) rememberWidth();
-      if (!widthChanged() && Math.abs(scrollY - keptY) > 1 && Date.now() - scrollSeen > 150) keep();
+      if (!widthChanged() && Math.abs(scrollY - keptY) > 1 && Date.now() - scrollSeen > 150) { keep(); tellPolled(); }
       poll(n - 1);
     }, 200);
   }
   var userUntil = 0, byUser = function () {
     if (clippingBack) yieldClipping();
-    cancelLayout(); userUntil = Date.now() + 2500;
+    cancelLayout();
+    if (Date.now() > userUntil) atRest = scrollY;
+    userUntil = Date.now() + 2500;
     if (widthChanged()) scrolledSinceTurn = true;
     poll(14);
   };
@@ -339,7 +350,7 @@
     }
     if (el && el.isConnected && el.getClientRects().length) scrollToEl(el, p.fraction);
     else applySteps([{ kind: 'path', path: p.path, fraction: p.fraction }]);
-    keptPlace = p; keptEl = el; keptY = scrollY;
+    keptPlace = p; keptEl = el; keptY = atRest = scrollY;
   }
   function retainThroughLayout() {
     clearTimeout(keepT);
@@ -1355,6 +1366,7 @@
             lastY = scrollY;
           }
           keep(chapter);
+          atRest = scrollY;
           if ((m.tint || m.chosen) && keptPlace) post('place', keptPlace);
           else if (m.restore && keptPlace) {
             // Update the visible chapter without making a layout retry a new reading place.
@@ -1426,6 +1438,7 @@
     keptPlace = currentPlace(sample);
     keptEl = sample.el;
     keptY = sample.y;
+    atRest = -9;
     if (keptPlace) post('place', keptPlace);
   }
   function onScroll() {
