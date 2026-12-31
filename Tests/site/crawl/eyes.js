@@ -245,7 +245,7 @@
     if (r.left < -1 || r.right > W + 1) bad.push('it stands partly beside the window');
     if ((r.top < -1 || r.bottom > innerHeight + 2) && !slides(box, 'Y') && ![...box.querySelectorAll('*')].some((e) => /auto|scroll/.test(getComputedStyle(e).overflowY))) bad.push('its end cannot be reached');
     for (const i of root.querySelectorAll('img')) if (visible(i) && i.complete && !i.naturalWidth && (i.currentSrc || i.src)) bad.push(`its picture ${file(i.currentSrc || i.src)} does not show`);
-    return { box: place(root), bad, read };
+    return { box: place(root), name: root.id ? '#' + root.id : place(root), bad, read };
   };
   window.siteEyes = { covered, type, met: () => [...met], unmet, fits, named, overlays, see, controls: () => controls().map(describe), describe: (n) => { const e = find(n); return e && describe(e); }, find, spot, landing, canvases, visible, short, own, hash, words, place };
 })();

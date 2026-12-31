@@ -476,13 +476,13 @@ test('site-stats-figures', { pages: ['stats/stats.html'] }, async (t) => {
   }
   for (const c of ['c-time', 'c-projects', 'c-countries', 'c-browsers', 'c-systems', 'c-sizes', 'c-referrers']) await t.expect(async () => await t.p.evaluate((i) => { const e = document.getElementById(i); return e.getBoundingClientRect().height > 30 && !!e.querySelector('svg rect,svg path,svg line,div'); }, c), `the chart ${c} is empty`);
   await t.expect(async () => /^updated \w/i.test(await t.words('#updated')) && !/no data/i.test(await t.words('#updated')), 'the page does not say when its numbers were made');
-  // The numbers grow without a publish. With ten and a hundred times as many readers every number still stands whole in its place.
-  const body = (k) => JSON.stringify(JSON.parse(t.site.text('stats/data.json'), (key, v) => typeof v === 'number' && /^(views|visits|visitors|no_source)/.test(key) ? v * k : v)); let k = 10;
-  t.early = () => t.context.route('**/stats/data.json*', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: body(k) }));
-  for (k of [10, 100]) for (const [width, height] of [[1280, 800], [375, 667], [320, 568]]) {
-    await t.open(); await t.p.setViewportSize({ width, height }); await t.again(); await t.expect(async () => await t.words('#t-views-all') === num(T.views_all * k), `with ${k} times as many readers the page does not show ${num(T.views_all * k)} page views`); await t.rest();
+  // The numbers grow without a publish. With 20,000 and 200,000 page views every number still stands whole in its place.
+  const body = (many) => JSON.stringify(JSON.parse(t.site.text('stats/data.json'), (key, v) => typeof v === 'number' && /^(views|visits|visitors|no_source)/.test(key) ? Math.round(v * many / T.views_all) : v)); let many = 20000;
+  t.early = () => t.context.route('**/stats/data.json*', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: body(many) }));
+  for (many of [20000, 200000]) for (const [width, height] of [[1280, 800], [375, 667], [320, 568]]) {
+    await t.open(); await t.p.setViewportSize({ width, height }); await t.again(); await t.expect(async () => await t.words('#t-views-all') === num(many), `with ${num(many)} page views in the data the page does not show them`); await t.rest();
     const cut = await t.p.evaluate(() => { const l = [...document.querySelectorAll('main svg text, .wrap svg text, svg text')].filter((e) => e.checkVisibility() && e.textContent.trim()), bad = []; for (const e of new Set(l)) { const r = e.getBoundingClientRect(), b = e.ownerSVGElement.getBoundingClientRect(), by = Math.max(b.left - r.left, r.right - b.right, b.top - r.top, r.bottom - b.bottom, r.right - innerWidth, -r.left); if (by > 1.5) bad.push(`"${e.textContent.trim().slice(0, 30)}" by ${Math.round(by * 10) / 10}`); } return { n: l.length, bad, slides: document.documentElement.scrollWidth > innerWidth + 1 }; });
-    await t.expect(cut.n > 20 && !cut.bad.length && !cut.slides, `with ${k} times as many readers, in a window ${width} wide, ${cut.bad.length ? `words of the charts are cut: ${cut.bad.slice(0, 3).join(', ')}` : cut.slides ? 'the page slides sideways' : 'the charts have no words'}`, { key: `GROWN ${k} ${width}` });
+    await t.expect(cut.n > 20 && !cut.bad.length && !cut.slides, `with ${num(many)} page views, in a window ${width} wide, ${cut.bad.length ? `words of the charts are cut: ${cut.bad.slice(0, 3).join(', ')}` : cut.slides ? 'the page slides sideways' : 'the charts have no words'}`, { key: `GROWN ${many} ${width}` });
   }
   t.did();
 });

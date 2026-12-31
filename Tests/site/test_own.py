@@ -170,28 +170,29 @@ class Tools(unittest.TestCase):
 
     # A second function, key or table of the same name takes the place of the first without a word. On 31 December 2026 that made the look at open boxes blind.
     TWICE = r"""
-      const { parse } = require('internal/deps/acorn/acorn/dist/acorn'), fs = require('node:fs'), found = [];
+      const { parse } = require('node:module').createRequire(process.argv[1])('acorn'), fs = require('node:fs'), found = [];
       const file = (name, text) => {
-        const twice = (list, what) => { const had = new Set(); for (const k of list) { if (had.has(k)) found.push(`${name}: ${what} ${k}`); had.add(k); } }, key = (p) => p.computed ? null : (p.static ? 'static ' : '') + (/^[gs]et$/.test(p.kind) ? p.kind + ' ' : '') + (p.key.name ?? p.key.value);
+        const twice = (list, what) => { const had = new Set(); for (const k of list) { if (had.has(k)) found.push(`${name}: ${what} ${k}`); had.add(k); } }, key = (p) => p.computed ? null : (p.static ? 'static ' : '') + (/^[gs]et$/.test(p.kind) ? p.kind + ' ' : '') + (p.key.type === 'PrivateIdentifier' ? '#' : '') + (p.key.name ?? p.key.value);
         const look = (n) => {
           if (!n || typeof n !== 'object') return; if (Array.isArray(n)) return n.forEach(look);
           if (n.type === 'ClassBody') twice(n.body.filter((p) => p.key).map(key).filter((k) => k !== null), 'the class has twice');
           if (n.type === 'ObjectExpression') twice(n.properties.filter((p) => p.type === 'Property').map(key).filter((k) => k !== null), 'an object has twice the key');
           if (n.type === 'Program' || n.type === 'BlockStatement') { twice(n.body.filter((x) => x.type === 'FunctionDeclaration').map((x) => x.id.name), 'a script has twice the function'); }
-          if (n.type === 'Program') twice(n.body.flatMap((x) => x.type === 'ExpressionStatement' && x.expression.type === 'AssignmentExpression' && x.expression.operator === '=' ? [text.slice(x.expression.left.start, x.expression.left.end)] : x.type === 'ExpressionStatement' && x.expression.type === 'SequenceExpression' ? x.expression.expressions.filter((y) => y.type === 'AssignmentExpression').map((y) => text.slice(y.left.start, y.left.end)) : []), 'a script fills twice');
+          // A table that is filled twice under one name in brackets, as HINTS['index.html'] = ... . To give a name another value is right.
+          if (n.type === 'Program') twice(n.body.filter((x) => x.type === 'ExpressionStatement').flatMap((x) => x.expression.type === 'SequenceExpression' ? x.expression.expressions : [x.expression]).filter((x) => x.type === 'AssignmentExpression' && x.operator === '=' && x.left.type === 'MemberExpression' && x.left.computed).map((x) => text.slice(x.left.start, x.left.end)), 'a script fills twice');
           for (const k in n) if (k !== 'type' && typeof n[k] === 'object') look(n[k]);
         };
         look(parse(text, { ecmaVersion: 'latest', sourceType: name.endsWith('.mjs') ? 'module' : 'script' }));
       };
-      for (const f of process.argv.slice(1)) file(f, fs.readFileSync(f, 'utf8'));
+      for (const f of process.argv.slice(2)) file(f, fs.readFileSync(f, 'utf8'));
       console.log(JSON.stringify(found));"""
 
     def test_no_name_twice(self):
         here = os.path.dirname(os.path.abspath(__file__))
 
         def twice(*files):
-            return json.loads(subprocess.check_output(["node", "--expose-internals", "-e", self.TWICE, *files], text=True))
-        for words, says in (("class A { get last() {} set last(v) {} async whole(what) {} whole(name) {} }", "whole"), ("const a = { b: 1, 'b': 2 };", "key b"), ("(() => { function c() {} function c() {} })();", "function c"), ("const H = {}; H['x'] = 1; H['x'] = 2;", "H['x']"), ("class A { get last() {} set last(v) {} } const a = { get b() {}, set b(v) {} };", None)):
+            return json.loads(subprocess.check_output(["node", "-e", self.TWICE, os.path.join(here, "../pages/package.json"), *files], text=True))
+        for words, says in (("class A { get last() {} set last(v) {} async whole(what) {} whole(name) {} }", "whole"), ("const a = { b: 1, 'b': 2 };", "key b"), ("(() => { function c() {} function c() {} })();", "function c"), ("const H = {}; H['x'] = 1; H['x'] = 2;", "H['x']"), ("class A { get last() {} set last(v) {} #run() {} run() {} } const a = { get b() {}, set b(v) {} }; let c = 1; c = 2; c = 3; a.b = 1; a.b = 2;", None)):
             found = twice(self.put("a.js", words))
             self.assertEqual(len(found), 1 if says else 0, (words, found))
             self.assertIn(says or "", "".join(found))

@@ -47,8 +47,8 @@ if (opt.cut) {
 }
 if (opt.page) { pages = opt.page.split(','); for (const p of pages) if (!site.pages.includes(p)) stop(`the site has no page ${p}`); }
 
-// Whether the page rightly has nothing for this test (lib/tests.mjs, none).
-function none(j, id) { return (j.test.none[id] || []).some((p) => p === j.page || p === `${j.page} at ${j.width}`); }
+// Whether this test must find something on this page (lib/tests.mjs, must).
+function must(j, id) { return !j.test.must[id] || j.test.must[id].some((p) => p === j.page || p === `${j.page} at ${j.width}`); }
 
 const { base, close } = await serve(site); let failed = false;
 if (os.availableParallelism() >= 8) failed = (await Promise.all(engines.map(run))).includes(false); else for (const e of engines) failed = !await run(e) || failed;
@@ -72,7 +72,7 @@ async function run(engine) {
     // Long visits first, each to the machine that has the least so far. All machines reckon alike.
     const heavy = (j) => j.test.weight?.(j.page, j.width) || 8; jobs.sort((a, b) => heavy(b) - heavy(a));
     jobs.splice(0, jobs.length, ...jobs.filter((j) => { const k = load.indexOf(Math.min(...load)); load[k] += heavy(j); return k === part - 1; }));
-    for (const j of jobs) for (const x of j.ids) if (!none(j, x)) planned.add(x);
+    for (const j of jobs) for (const x of j.ids) if (must(j, x)) planned.add(x);
     if (jobs.length) planned.add(AFTER); count = jobs.length;
   }
   if (jobs.length) {
@@ -96,6 +96,8 @@ async function run(engine) {
   fs.writeFileSync(path.join(out, engine + '.json'), JSON.stringify(r, null, 1));
   for (const f of faults) console.log(`FAULT ${f.page}: ${f.says}, at ${f.widths.join(', ') || 'any width'}, ${engine} [${f.id}]${f.shot ? ` (${f.shot})` : ''}`);
   for (const c of r.changes) console.log(`CHANGE ${c.page}, ${c.engine} ${c.width}: ${c.says}`);
+  // What the walk leaves alone, and why: one line of `skip` in crawl/pages.mjs each.
+  for (const [why, [n, on]] of Object.entries(report.skips || {})) console.log(`LEFT ALONE, ${engine}: ${n} control(s) on ${on.length} page(s): ${why}`);
   console.log(`${faults.length ? 'FAIL' : 'PASS'} website, ${engine} ${version}: ${pages.length} pages, ${count} visits, ${planned.size} tests, ${faults.length} fault(s), ${r.known.length} known, ${r.changes.length} change(s) for a reader, ${r.seconds} s`);
   return !faults.length;
 }
@@ -107,7 +109,7 @@ async function visits(browser, engine, jobs, report, seconds) {
     try {
       await Promise.race([j.test.run(t), new Promise((_, no) => { clock = setTimeout(() => no(Object.assign(new Error(`was not over after ${(j.test.limit || LIMIT) / 1000} seconds, waiting for: ${t.asking}`), { stuck: true })), j.test.limit || LIMIT); })]);
       // Each page answers for each test of the visit: what another page had to show is no answer for this one.
-      for (const id of j.ids) if (!t.count[id] && !report.faults.slice(had).some((f) => f.id === id) && !none(j, id)) await t.fault(`${id} looked at nothing on this page`, { id, key: 'NOTHING', shot: false });
+      for (const id of j.ids) if (!t.count[id] && must(j, id) && !report.faults.slice(had).some((f) => f.id === id && f.page === j.page && f.width === j.width)) await t.fault(`${id} looked at nothing on this page${j.test.must[id] ? `. The list \`must\` of ${j.test.id} names the page (Tests/site/${j.test.id === 'site-outcomes' ? 'crawl/outcomes.mjs' : 'visit.mjs'}): take it out there if that is right now` : ''}`, { id, key: 'NOTHING', shot: false });
     } catch (e) {
       // A page that never answers is asked once more, in a new visit, and the summary says so. The second time it is a fault.
       if (e.stuck && !j.again) { j.again = true; jobs.push(j); report.stuck.push({ page: j.page, engine, width: j.width, says: `${j.test.id} ${e.message}` }); console.log(`STUCK ${j.page}, ${engine} ${j.width}: ${j.test.id} ${e.message}`); continue; }
@@ -116,7 +118,11 @@ async function visits(browser, engine, jobs, report, seconds) {
     } finally {
       clearTimeout(clock);
       // Whatever the test did, no script may have stopped, no file may be lost and nobody outside may have been asked.
-      t.did(AFTER); for (const [says, key] of t.tell()) await t.fault(says, { id: AFTER, key, shot: false });
+      // A file that Safari's engine lost to an error of its own is no fault of the page: the visit is made once more, and what this one told is taken back.
+      if (t.broke && !j.again) {
+        j.again = true; jobs.push(j); for (const l of ['faults', 'changes', 'notes']) report[l] = report[l].filter((x) => t.mine.get(l)?.includes(x) !== true);
+        report.stuck.push({ page: j.page, engine, width: j.width, says: `${j.test.id} lost a file to an error inside the browser` }); console.log(`STUCK ${j.page}, ${engine} ${j.width}: ${j.test.id} lost a file to an error inside the browser`);
+      } else { t.did(AFTER); for (const [says, key] of t.tell()) await t.fault(says, { id: AFTER, key, shot: false }); }
       await t.close();
     }
     seconds[j.test.id] = Math.round(((seconds[j.test.id] || 0) + (Date.now() - then) / 1000) * 10) / 10;

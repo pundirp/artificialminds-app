@@ -79,6 +79,7 @@ jobs:
           ALWAYS: ${{ !inputs.publish && '--always' || '' }}
           NOW: ${{ hashFiles('Tests/site/**', 'Tests/pages/lib/**', 'Tests/pages/package-lock.json') }}
         run: |
+          (cd Tests/pages && npm ci --ignore-scripts --no-audit --no-fund)
           python3 Tests/site/test_own.py
           python3 Tests/site/test.py tree
           git clone -q --filter=blob:none --no-checkout "$SITE" clone

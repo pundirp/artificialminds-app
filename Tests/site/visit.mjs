@@ -110,6 +110,7 @@ export async function cards(t, least, where, menu = false) {
   if (!t.touch) await t.p.mouse.move(3, await t.p.evaluate(() => innerHeight) - 3);
   await t.rest(); for (let last = '', same = 0, k = 0; same < 3 && k < 40; k++) { const now = await t.p.evaluate(() => [...document.querySelectorAll('a[href] img')].map((i) => { const a = i.closest('a'); return Math.round((i.getBoundingClientRect().top - a.getBoundingClientRect().top) * 10) + '.' + [...a.querySelectorAll('*')].filter((x) => x.getClientRects().length).length; }).join()); same = now === last ? same + 1 : 0; last = now; await t.pause(120); }
   const found = await t.p.evaluate(FIND, menu), names = found.map((x) => x.name); t.did('site-cards', names.length);
+  const foot = await t.p.evaluate((m) => [...document.querySelectorAll('a[href] img')].filter((i) => i.checkVisibility() && !!i.closest('#am-mini') === m && !!i.closest('ol,ul') && !i.closest('#share-panel')).length, menu); if (!names.length && foot > 3) await t.fault(`${foot} links with a picture stand in lists ${where}, and none was taken for a card`, { id: 'site-cards', key: `CARDS never ${where}` });
   if (process.env.SITE_SHOW) console.log(`${names.length} cards ${where}: ${t.page} ${t.engine} ${t.width}`);
   await t.expect(names.length >= least, `${names.length} cards with a picture stand ${where}, and ${least} are meant`, { id: 'site-cards', key: `FEW ${where}` });
   if (t.width < 1000 || !names.length) return;
@@ -165,7 +166,7 @@ const FULL = async () => {
 const LARGEST = 230;
 const ROW = () => {
   const m = document.getElementById('am-mini'), box = (e) => e.getBoundingClientRect(), panel = m.querySelector('.am-mini-in'), list = m.querySelector('.amv-list'), all = [...list.children], gap = parseFloat(getComputedStyle(list).columnGap) || 0, r = all.filter((e) => e.getClientRects().length).map((e) => box(e.firstElementChild)), five = [...m.querySelectorAll('.five li > *')].filter((e) => e.checkVisibility()).map((e) => box(e).width);
-  return { all: all.length, on: r.length, rows: new Set(r.map((x) => Math.round(x.top))).size, card: Math.max(...r.map((x) => x.width)), least: Math.min(...r.map((x) => x.width)), room: box(panel).right - parseFloat(getComputedStyle(panel).paddingRight) - Math.max(...r.map((x) => x.right)) - gap, gap, more: m.querySelector('.am-more')?.checkVisibility() || false, five: Math.max(0, ...five) };
+  return { all: all.length, on: r.length, rows: new Set(r.map((x) => Math.round(x.top))).size, card: Math.max(...r.map((x) => x.width)), least: Math.min(...r.map((x) => x.width)), room: box(panel).right - parseFloat(getComputedStyle(panel).paddingRight) - Math.max(...r.map((x) => x.right)) - gap, gap, more: m.querySelector('.am-more')?.checkVisibility() || false, five: Math.max(0, ...five), folds: [...m.querySelectorAll('button[aria-expanded=false][aria-controls]')].some((e) => e.checkVisibility()) };
 };
 // The windows, and how many articles stand there where that is fixed. The widest is for the front page alone: all articles fit there.
 const WIDE = [[768, 1024, 3], [1024, 768, 4], [1512, 900], [1920, 1080], [2560, 1300]], WIDEST = [3440, 1440], ANY = [THREE[0], THREE[1], THREE[2], 'stillpoint/collection.html', 'site-map/site-map.html'];
@@ -178,6 +179,7 @@ async function wideMenu(t) {
     if (many) await tell(w.on === many, `shows ${w.on} articles in its row, and ${many} are meant`, 'many');
     await tell(w.on === w.all || w.room < w.least, `has room for one more article beside the ${w.on} that it shows`, 'room');
     await tell(w.more === w.on < w.all, w.more ? 'shows all articles, and Load more as well' : `shows ${w.on} of ${w.all} articles, and no Load more`, 'more');
+    await tell(w.five > 0 || w.folds, 'has no card of an experiment, and no line that opens them', 'no five');
     if (w.five && width > 900) await tell(w.five <= .8 * w.card, `has cards of experiments ${Math.round(w.five)} points wide beside articles of ${Math.round(w.card)}`, 'five');
     if (width >= 1200) await tell(w.card <= LARGEST, `has cards ${Math.round(w.card)} points wide, and ${LARGEST} is the largest`, 'card');
     if (width >= 1200 && w.on > 6 && w.on < w.all) await tell((w.on * w.card + w.gap) / (w.on - 1) > LARGEST - 2, `has ${w.on} cards of ${Math.round(w.card)} points, and one fewer would do`, 'small');
@@ -228,10 +230,10 @@ const BY_DESIGN = [['FAINT', '.hidden-line'], ['FAINT', '#fig-hidden-line > .hl-
 
 // Two engines at two widths, and Firefox once: layout is where the engines differ.
 const ALSO = ['site-layout', 'site-pictures', 'site-names', 'site-headings', 'site-contrast', 'site-way-back', 'site-hidden-text', 'site-cards'];
-// Pages with no card on the page itself: the menu's are looked at in two windows, with a number that must be there. The experiments show theirs at
-// the end, and the stats page has no menu, no button and no picture.
-const NO_CARDS = ['404.html', 'index.html', 'about/about.html', 'app/app-support.html', 'privacy/privacy.html', 'site-map/site-map.html', 'stats/stats.html', 'stillpoint/stillpoint.html', ...['c01-mirror-search', 'c03-two-reports', 'c05-grammar-trap', 'c08-where-light-begins', 'c09-stitched-movie'].map((x) => `can-artificial-minds-feel/${x}.html`)];
-test('site-loads', { pages: (s) => s.pages, on: [PHONE, 'webkit 1280', 'chromium 375', COMPUTER, 'firefox 1280'], also: ALSO, none: { 'site-cards': NO_CARDS, 'site-pictures': ['stats/stats.html'] } }, async (t) => {
+// Where cards must stand on the page: the foot of each essay. The menu's are counted in two windows, and the experiments show theirs at the end.
+const HAVE_CARDS = ['stillpoint/collection.html', 'can-artificial-minds-feel/can-artificial-minds-feel.html', 'artificial-minds-and-the-law/artificial-minds-and-the-law.html', 'why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html', 'artificial-mind-of-your-own/a-talking-machine-of-your-own.html', 'did-ai-write-this/a-likely-story.html',
+  'A-Salon-of-Witnesses/who-killed-aldous-finch.html', 'A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html', 'feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html', 'folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html', 'AI-future-canon/ai-future-canon.html', THREE[1]];
+test('site-loads', { pages: (s) => s.pages, on: [PHONE, 'webkit 1280', 'chromium 375', COMPUTER, 'firefox 1280'], also: ALSO, must: { 'site-cards': HAVE_CARDS, 'site-pictures': ['index.html', ...HAVE_CARDS] } }, async (t) => {
   await t.open();
   const thrown = await t.readThrough(); if (thrown) await t.fault(`a reader who scrolls down is thrown back by ${thrown} points`, { key: 'THROWN' });
   // A picture that waits for the reader may have been passed too fast: go back to each and give it time.
@@ -260,6 +262,7 @@ test('site-loads', { pages: (s) => s.pages, on: [PHONE, 'webkit 1280', 'chromium
   t.did('site-pictures', seen.images); t.did('site-names', seen.named); t.did('site-headings', seen.heads); t.did('site-contrast', seen.texts);
   for (const [list, id] of [['pictures', 'site-pictures'], ['names', 'site-names'], ['headings', 'site-headings'], ['contrast', 'site-contrast'], ['odd', 'site-contrast'], ['pale', 'site-contrast'], ['type', 'site-layout']]) for (const f of seen[list]) if (!BY_DESIGN.some((x) => f.kind === x[0] && f.where.includes(x[1]))) await report(t, id, f);
 
+  if (t.page.startsWith('artificial-minds-and-the-law/')) await t.expect(seen.states === 50, `${seen.states} states of the map were asked whether a resting finger marks their letters, and 50 are meant`, { id: 'site-layout', key: 'STATES never' });
   await t.expect(seen.asked > 0 || t.page === 'stats/stats.html', 'no button of the page was asked whether a resting finger marks its word', { id: 'site-layout', key: 'MARKS never' }); if (process.env.SITE_SHOW) console.log(`${seen.asked} buttons asked for marked words: ${t.page}`);
 
   // ---- words that stand in the page and that no reader sees
