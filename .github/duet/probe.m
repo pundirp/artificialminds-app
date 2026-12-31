@@ -42,7 +42,7 @@ static void asked(void) {
         NSNumber *n = objc_getAssociatedObject(v, &KEY); if (!n) { n = @(++next); objc_setAssociatedObject(v, &KEY, n, OBJC_ASSOCIATION_RETAIN); }
         char f[8]; snprintf(f, 8, "%s%s%s", v.isTracking ? "t" : "", v.isDragging ? "d" : "", v.isDecelerating ? "g" : "");
         if (@available(iOS 17.4, *)) if (v.isScrollAnimating) strlcat(f, "a", 8);
-        NSString *line = [NSString stringWithFormat:@"%.2f %.1f %.1f %.1f %.1f %.1f %s %d %s", v.contentOffset.y, v.contentSize.height, v.bounds.size.height, v.adjustedContentInset.top, v.adjustedContentInset.bottom, v.bounds.size.width, f[0] ? f : "-", v.window != nil, class_getName(v.class)];
+        NSString *line = [NSString stringWithFormat:@"%.2f %.1f %.1f %.1f %.1f %.1f %s %d %s %.0f", v.contentOffset.y, v.contentSize.height, v.bounds.size.height, v.adjustedContentInset.top, v.adjustedContentInset.bottom, v.bounds.size.width, f[0] ? f : "-", v.window != nil, class_getName(v.class), v.window ? [v convertPoint:CGPointMake(v.contentOffset.x, v.contentOffset.y) toView:nil].x : 0];
         if ([line isEqualToString:objc_getAssociatedObject(v, &LAST)]) continue;
         objc_setAssociatedObject(v, &LAST, line, OBJC_ASSOCIATION_RETAIN);
         fprintf(out, "S %.4f %d %s\n", now, n.intValue, line.UTF8String);

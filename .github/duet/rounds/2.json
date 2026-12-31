@@ -1,10 +1,67 @@
 {
 "se": [
-{"do": "h-rows", "name": "lik", "title": "A Likely Story", "n": 8},
-{"do": "h-safari", "name": "live", "path": "lora-fine-tuning/same-camera-new-lens.html", "near": "conclusion", "first": "How the adapters", "n": 8}
+{"do": "swap", "to": "b67", "name": "swap-b67", "settle": 1, "shot": false},
+{"do": "h-in", "name": "oldin"},
+{"do": "h-turn", "name": "oldturn", "n": 8},
+{"do": "h-turn", "name": "oldturntab", "way": "tab", "n": 4},
+{"do": "h-quit", "name": "oldquit", "n": 4},
+{"do": "h-quit", "name": "oldquittab", "way": "tab", "n": 3},
+{"do": "h-hand", "name": "oldhand", "n": 4},
+{"do": "h-keep", "name": "oldmid"},
+{"do": "h-in", "name": "old-in"},
+{"do": "h-watch", "name": "old-logo", "n": 2},
+{"do": "h-watch", "name": "old-tab", "way": "tab", "n": 2},
+{"do": "h-loop", "name": "old-l", "way": "logo", "n": 20, "delays": [0.1, 0.1, 0.2, 0.3, 0.5], "secs": 200},
+{"do": "h-loop", "name": "old-t", "way": "tab", "n": 20, "delays": [0.1, 0.1, 0.2, 0.3, 0.5], "secs": 200},
+{"do": "h-keep", "name": "old"}
 ],
 "max": [
-{"do": "h-safari", "name": "live", "path": "lora-fine-tuning/same-camera-new-lens.html", "near": "conclusion", "first": "How the adapters", "n": 4},
-{"do": "h-rows", "name": "lik", "title": "A Likely Story", "n": 4}
+{"do": "swap", "to": "b67", "name": "swap-b67", "settle": 1, "shot": false},
+{"do": "h-in", "name": "oldin"},
+{"do": "h-turn", "name": "oldturn", "n": 8},
+{"do": "h-turn", "name": "oldturntab", "way": "tab", "n": 4},
+{"do": "h-quit", "name": "oldquit", "n": 4},
+{"do": "h-quit", "name": "oldquittab", "way": "tab", "n": 3},
+{"do": "h-hand", "name": "oldhand", "n": 4},
+{"do": "h-keep", "name": "oldmid"},
+{"do": "h-in", "name": "old-in"},
+{"do": "h-watch", "name": "old-logo", "n": 2},
+{"do": "h-watch", "name": "old-tab", "way": "tab", "n": 2},
+{"do": "h-loop", "name": "old-l", "way": "logo", "n": 20, "delays": [0.1, 0.1, 0.2, 0.3, 0.5], "secs": 200},
+{"do": "h-loop", "name": "old-t", "way": "tab", "n": 20, "delays": [0.1, 0.1, 0.2, 0.3, 0.5], "secs": 200},
+{"do": "h-keep", "name": "old"}
+],
+"mini": [
+{"do": "rotate", "to": "portrait", "name": "turn-portrait", "settle": 2, "shot": false},
+{"do": "swap", "to": "b67", "name": "swap-b67", "settle": 1, "shot": false},
+{"do": "h-in", "name": "oldin"},
+{"do": "h-turn", "name": "oldturn", "n": 4},
+{"do": "h-turn", "name": "oldturntab", "way": "tab", "n": 4},
+{"do": "rotate", "to": "left", "name": "turn-left", "settle": 2, "shot": false},
+{"do": "h-in", "name": "old-in"},
+{"do": "h-watch", "name": "old-logo", "n": 2},
+{"do": "h-watch", "name": "old-tab", "way": "tab", "n": 2},
+{"do": "h-loop", "name": "old-l", "way": "logo", "n": 20, "delays": [0.1, 0.1, 0.2, 0.3, 0.5], "secs": 200},
+{"do": "h-loop", "name": "old-t", "way": "tab", "n": 20, "delays": [0.1, 0.1, 0.2, 0.3, 0.5], "secs": 200},
+{"do": "h-keep", "name": "old"}
+],
+"duo": [
+{"do": "swap", "to": "b67", "name": "swap-b67", "settle": 1, "shot": false},
+{"do": "h-in", "name": "oldin"},
+{"do": "h-turn", "name": "oldturn", "n": 4},
+{"do": "h-turn", "name": "oldturntab", "way": "tab", "n": 4},
+{"do": "h-quit", "name": "oldquit", "n": 4},
+{"do": "h-in", "name": "oldf0"},
+{"do": "h-fold", "name": "oldopen1", "to": 180, "g": 0.2},
+{"do": "h-in", "name": "oldf1", "start": false},
+{"do": "h-fold", "name": "oldshut1", "to": 0, "g": 0.2},
+{"do": "h-in", "name": "oldf2", "start": false},
+{"do": "h-fold", "name": "oldopen2", "to": 180, "g": 0.35},
+{"do": "h-in", "name": "oldf3", "start": false},
+{"do": "h-fold", "name": "oldshut2", "to": 0, "g": 0.35},
+{"do": "h-in", "name": "oldf4", "start": false},
+{"do": "h-fold", "name": "oldopen3", "to": 180, "g": 0.05, "way": "tab"},
+{"do": "duo", "degrees": 0, "name": "hinge-0", "settle": 1.5, "shot": true},
+{"do": "h-keep", "name": "oldfold"}
 ]
 }

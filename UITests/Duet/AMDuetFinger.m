@@ -6,6 +6,7 @@
 #import <objc/runtime.h>
 @interface AMDuetFinger : NSObject
 @end
+static long long glass = -1;
 @implementation AMDuetFinger
 /// d: x, from, to, swipe (seconds), gap (seconds), tapX, tapY, hold (seconds). Points of the screen, portrait.
 + (NSString *)swipeThenTap:(NSDictionary *)d {
@@ -44,6 +45,26 @@
     BOOL ok = ((BOOL (*)(id, SEL, NSError **))objc_msgSend)(r, go, &e);
     return ok ? @"done" : [NSString stringWithFormat:@"refused: %@", e.localizedDescription];
 }
+/// One finger that comes down again and again, each time at its own second: a list of touches, each a list of [seconds, x, y]. In one path XCTest
+/// keeps the time between two touches; between two paths it does not.
++ (NSString *)again:(NSArray *)all {
+    if (![NSProcessInfo.processInfo.environment[@"DUET_DIR"] length]) return @"not here";
+    Class P = NSClassFromString(@"XCPointerEventPath"), R = NSClassFromString(@"XCSynthesizedEventRecord"), D = NSClassFromString(@"XCUIDevice");
+    id synth = ((id (*)(id, SEL))objc_msgSend)(((id (*)(id, SEL))objc_msgSend)(D, NSSelectorFromString(@"sharedDevice")), NSSelectorFromString(@"eventSynthesizer")), one = nil;
+    SEL move = NSSelectorFromString(@"moveToPoint:atOffset:"), lift = NSSelectorFromString(@"liftUpAtOffset:"), down = NSSelectorFromString(@"pressDownAtOffset:");
+    for (NSArray *f in all) {
+        double t = [f[0][0] doubleValue]; CGPoint p = CGPointMake([f[0][1] doubleValue], [f[0][2] doubleValue]);
+        if (!one) one = ((id (*)(id, SEL, CGPoint, double))objc_msgSend)([P alloc], NSSelectorFromString(@"initForTouchAtPoint:offset:"), p, t);
+        else { ((void (*)(id, SEL, CGPoint, double))objc_msgSend)(one, move, p, t - 0.002); ((void (*)(id, SEL, double))objc_msgSend)(one, down, t); }
+        for (NSUInteger i = 1; i < f.count; i++) ((void (*)(id, SEL, CGPoint, double))objc_msgSend)(one, move, CGPointMake([f[i][1] doubleValue], [f[i][2] doubleValue]), [f[i][0] doubleValue]);
+        ((void (*)(id, SEL, double))objc_msgSend)(one, lift, [f.lastObject[0] doubleValue] + 0.004);
+    }
+    SEL two = NSSelectorFromString(@"initWithName:displayID:interfaceOrientation:");
+    id r = glass >= 0 && [R instancesRespondToSelector:two] ? ((id (*)(id, SEL, NSString *, long long, long long))objc_msgSend)([R alloc], two, @"again", glass, 1) : ((id (*)(id, SEL, NSString *, long long))objc_msgSend)([R alloc], NSSelectorFromString(@"initWithName:interfaceOrientation:"), @"again", 1);
+    ((void (*)(id, SEL, id))objc_msgSend)(r, NSSelectorFromString(@"addPointerEventPath:"), one);
+    ((void (*)(id, SEL, id, id))objc_msgSend)(synth, NSSelectorFromString(@"synthesizeEvent:completion:"), r, ^(BOOL yes, NSError *why) { });
+    return @"asked";
+}
 /// Several fingers in one event that goes out at once, while the test goes on: each finger is a list of [seconds, x, y], the first where it
 /// comes down, the last where it lifts. Points of the screen. "asked" when the event is on its way.
 + (NSString *)fingers:(NSArray *)all { return [self fingers:all side:@1]; }
@@ -54,7 +75,6 @@
         [t appendFormat:@"%@: ", c]; for (unsigned i = 0; i < n; i++) [t appendFormat:@"%@ ", NSStringFromSelector(method_getName(m[i]))]; free(m); }
     return t;
 }
-static long long glass = -1;
 /// The display that the next events go to, where the Duo has two. -1: XCTest's own choice.
 + (NSString *)signs { Method m = class_getInstanceMethod(NSClassFromString(@"XCSynthesizedEventRecord"), NSSelectorFromString(@"initWithName:displayID:interfaceOrientation:")); return m ? @(method_getTypeEncoding(m)) : @"none"; }
 + (void)glass:(NSNumber *)n { glass = n.longLongValue; }

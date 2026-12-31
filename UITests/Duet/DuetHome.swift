@@ -3,7 +3,7 @@ import XCTest
 /// duet/app22, brief 22, job 1: Home's list under a finger. The unchanged app is started with a small library beside it (.github/duet/probe.m) that
 /// writes down where each list stands at each picture of the screen, and when a finger comes down. Here the fingers are sent, and the lines are read.
 final class DuetHome {
-    struct S { var t = 0.0, id = 0, y = 0.0, h = 0.0, bh = 0.0, top = 0.0, bot = 0.0, w = 0.0, flags = "", on = false, cls = "" }
+    struct S { var t = 0.0, id = 0, y = 0.0, h = 0.0, bh = 0.0, top = 0.0, bot = 0.0, w = 0.0, flags = "", on = false, cls = "", x = 0.0 }
     var app: XCUIApplication!, duoOpen = false, dir = "", start: ([String]) -> Void = { _ in }
     private let root: String, say: (String) -> Void, shot: (String) -> Void, host: (String) -> String
     private var from: UInt64 = 0, half = "", all: [S] = [], now: [Int: S] = [:], touches: [(t: Double, phase: Int, x: Double, y: Double)] = [], gaps: [(Double, Double)] = [], wide = 0.0, high = 0.0
@@ -25,7 +25,7 @@ final class DuetHome {
             switch p[0] {
             case "N": now = [:]
             case "S": guard p.count > 11 else { continue }
-                let s = S(t: t, id: Int(n(2)), y: n(3), h: n(4), bh: n(5), top: n(6), bot: n(7), w: n(8), flags: String(p[9]), on: p[10] == "1", cls: String(p[11])); all.append(s); now[s.id] = s
+                let s = S(t: t, id: Int(n(2)), y: n(3), h: n(4), bh: n(5), top: n(6), bot: n(7), w: n(8), flags: String(p[9]), on: p[10] == "1", cls: String(p[11]), x: n(12)); all.append(s); now[s.id] = s
             case "E": touches.append((t, Int(n(2)), n(3), n(4)))
             case "G": gaps.append((t, n(2)))
             case "B": wide = n(2); high = n(3)
@@ -36,6 +36,7 @@ final class DuetHome {
     /// Home's list as it stands: on a wide screen the narrow one at the left, otherwise the longest.
     private func list() -> S? {
         let c = now.values.filter { $0.on && !$0.cls.contains("WK") && !$0.cls.contains("WebView") && $0.bh > 200 && $0.w >= 280 && $0.h > 300 }
+        if wide >= 600, middle > 0, let l = c.filter({ $0.x <= middle && $0.x + $0.w >= middle && $0.w < 560 }).max(by: { $0.h < $1.h }) { return l }
         return wide >= 600 ? c.min { $0.w < $1.w } : c.max { $0.h < $1.h }
     }
     private var clock: Double { CACurrentMediaTime() }
@@ -53,6 +54,12 @@ final class DuetHome {
         let way = s ?? side, sent = paths.map { $0.map { q in way == 0 ? q : way == 1 ? [q[0], high - q[2], q[1]] : [q[0], q[2], wide - q[1]] } }
         _ = h.perform(NSSelectorFromString("fingers:side:"), with: sent as NSArray, with: NSNumber(value: 1))
     }
+    /// One finger that comes down again and again, at exact seconds.
+    private func again(_ touches: [[[Double]]]) {
+        guard let h = NSClassFromString("AMDuetFinger") as? NSObject.Type else { return }
+        let sent = touches.map { $0.map { q in side == 0 ? q : side == 1 ? [q[0], high - q[2], q[1]] : [q[0], q[2], wide - q[1]] } }
+        _ = h.perform(NSSelectorFromString("again:"), with: sent as NSArray)
+    }
     private func glass(_ n: Int) { (NSClassFromString("AMDuetFinger") as? NSObject.Type)?.perform(NSSelectorFromString("glass:"), with: NSNumber(value: n)) }
     private func at(_ p: CGPoint) -> XCUICoordinate {
         if duoOpen { let e = app.scrollViews.firstMatch, f = e.frame; return e.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: p.x - f.minX, dy: p.y - f.minY)) }
@@ -62,10 +69,9 @@ final class DuetHome {
     /// Two taps, the second `d` seconds after the first lifted; then, when asked, a third finger that rests on the list.
     private func taps(_ a: CGPoint, _ b: CGPoint, _ d: Double, third: (CGPoint, Double, Double)? = nil) {
         if raw {
-            // One event for each finger, sent at its time: XCTest leaves out the time between two fingers of one event.
-            let t = clock; hand([[[0, a.x, a.y], [0.05, a.x, a.y]]]); nap(0.05 + d - (clock - t)); hand([[[0, b.x, b.y], [0.05, b.x, b.y]]])
-            if let c = third { nap(0.1 + d + c.1 - (clock - t)); hand([[[0, c.0.x, c.0.y], [c.2, c.0.x, c.0.y]]]); nap(c.2) }
-            nap(0.1 + d + (third.map { $0.1 + $0.2 } ?? 0) - (clock - t))
+            var p = [[[0, a.x, a.y], [0.05, a.x, a.y]], [[0.05 + d, b.x, b.y], [0.1 + d, b.x, b.y]]]
+            if let c = third { p.append([[0.1 + d + c.1, c.0.x, c.0.y], [0.1 + d + c.1 + c.2, c.0.x, c.0.y]]) }
+            again(p); nap(0.1 + d + (third.map { $0.1 + $0.2 } ?? 0))
         } else { let t = clock; at(a).tap(); nap(d - (clock - t) + 0.15); at(b).tap(); if let c = third { at(c.0).press(forDuration: c.2) } }
     }
     private func slide(_ x: Double, _ y1: Double, _ y2: Double, _ secs: Double, hold: Double = 0) {
@@ -203,8 +209,8 @@ final class DuetHome {
                 toTop(); guard let f = toFoot() else { return "NO LIST" }
                 let g = 0.15 + 0.1 * Double(i % 4), c = CGPoint(x: column, y: high * 0.5)
                 if (s["drag"] as? Bool) ?? false, raw {
-                    let y = high * 0.6, up = (0...12).map { [Double($0) * 0.016, column, y - Double($0) * 10] }
-                    taps(low, logo, 0.5); nap(g); hand([up]); nap(0.5)
+                    let y = high * 0.6, up = (0...12).map { [0.6 + g + Double($0) * 0.016, column, y - Double($0) * 10] }
+                    again([[[0, low.x, low.y], [0.05, low.x, low.y]], [[0.55, logo.x, logo.y], [0.6, logo.x, logo.y]], up]); nap(1.4 + g)
                 } else { taps(low, way == "tab" ? tab : logo, 0.5, third: (c, g, 0.8)) }
                 still(0.8); read()
                 let down = touches.last { $0.phase == 0 }?.t ?? 0, lift = touches.last { $0.phase == 3 || $0.phase == 4 }?.t ?? 0, mine = all.filter { $0.id == f.id }
@@ -217,11 +223,11 @@ final class DuetHome {
         case "h-turn", "h-fold", "h-size", "h-key", "h-wheel":
             for i in 0..<n {
                 toTop(); guard let f = toFoot() else { return "NO LIST" }
-                let g = 0.1 + 0.15 * Double(i % 4), d = num(s, "d", 0.5); var note = ""
+                let g = s["g"] == nil ? 0.1 + 0.15 * Double(i % 4) : num(s, "g", 0.3), d = num(s, "d", 0.5); var note = ""
                 if verb == "h-fold" {   // the hinge takes a second before it moves
                     let to = num(s, "to", 180); DispatchQueue.global().async { (NSClassFromString("AMDuetPose") as? NSObject.Type)?.perform(NSSelectorFromString("pose:"), with: NSNumber(value: to)) }
                     nap(max(0, 1.0 - d - 0.1 - g)); taps(low, way == "tab" ? tab : logo, d); nap(5)
-                    duoOpen = to > 90
+                    duoOpen = to > 90; middle = 0; nap(0.5); _ = places(things())
                 } else if verb == "h-size" {
                     let to = i % 2 == 0 ? "extra-extra-extra-large" : "large"; let q = DispatchQueue(label: "size"); q.async { note = self.host("textsize \(to)") }
                     nap(max(0, 0.45 - g)); taps(low, logo, d); q.sync {}; note = "text \(to) \(note), "
@@ -231,10 +237,10 @@ final class DuetHome {
                     if verb == "h-key" { (NSClassFromString("AMDuetKeys") as? NSObject.Type)?.perform(NSSelectorFromString("press:"), with: (s["codes"] as? [NSNumber] ?? [81]) as NSArray) }
                     if verb == "h-wheel" { at(CGPoint(x: column, y: high * 0.5)).scroll(byDeltaX: 0, deltaY: CGFloat(num(s, "dy", -120))) }
                 }
-                nap(1.5); still(0.8); read(); let t = lastTouch(), j = judge(since: t, id: list()?.id)
+                nap(1.5); if verb == "h-turn" { middle = 0; read(); _ = places(things()) }; still(0.8); read(); let t = lastTouch(), j = judge(since: t, id: list()?.id)
                 shot("\(name)-\(i + 1)-then"); dump("\(name)-\(i + 1)", t)
-                say("      \(verb) \(i + 1), \(String(format: "%.2f", g)) s into it: \(note)window \(Int(wide))x\(Int(high)), list \(f.id) then \(list()?.id ?? 0): \(j.ok ? "top" : "NOT AT ITS TOP"), \(j.text), long \(Int((list()?.h ?? 0)))")
-                if verb == "h-turn" { XCUIDevice.shared.orientation = .portrait; nap(1.6); still(0.6); read(); let l = list(); shot("\(name)-\(i + 1)-back"); say("        turned back: \(l.map { "\(Int($0.y + $0.top)) of \(Int($0.h))" } ?? "no list")") }
+                say("      \(verb) \(i + 1), \(String(format: "%.2f", g)) s into it: \(note)window \(Int(wide))x\(Int(high)), the list went on for \(String(format: "%.2f", (all.last { $0.id == f.id && abs($0.y - f.y) > 1 }?.t ?? t) - t)) s and had \(Int((all.last { $0.id == f.id }?.y ?? 0) + f.top)) to go, list \(f.id) then \(list()?.id ?? 0): \(j.ok ? "top" : "NOT AT ITS TOP"), \(j.text), long \(Int((list()?.h ?? 0)))")
+                if verb == "h-turn" { XCUIDevice.shared.orientation = .portrait; middle = 0; nap(1.8); _ = places(things()); still(0.6); read(); let l = list(); shot("\(name)-\(i + 1)-back"); say("        turned back: \(l.map { "\(Int($0.y + $0.top)) of \(Int($0.h))" } ?? "no list")") }
                 if verb == "h-size" { closed = 0; nap(0.5); tap(logo); nap(1); let l = still(0.6); closed = l?.h ?? 0; if let e = toFoot() { foot = e.y; nap(0.3); let b = things(); _ = places(b); let v = b.filter { $0.id.hasPrefix("band-") && $0.f.minY > 70 && $0.f.maxY < high - 84 }.sorted { $0.f.minY < $1.f.minY }; if let z = v.last { low = CGPoint(x: z.f.minX + z.f.width * 0.7, y: z.f.midY) } } }
                 if verb == "h-fold" { break }
             }
@@ -242,7 +248,7 @@ final class DuetHome {
         case "h-quit":  // the logo or the tab, then the end of the app, then a new start
             for i in 0..<n {
                 toTop(); guard toFoot() != nil else { return "NO LIST" }
-                let g = [0.0, 0.2, 0.5, 1.0][i % 4]; taps(low, way == "tab" ? tab : logo, 0.6); nap(g)
+                let g = [0.35, 0.5, 0.7, 1.0][i % 4]; taps(low, way == "tab" ? tab : logo, 0.6); nap(g)
                 let how = s["how"] as? String ?? "home"; if how == "home" { XCUIDevice.shared.press(.home); nap(1.7) }
                 read(); let l0 = list(); start([]); _ = app.buttons["bar-title"].firstMatch.waitForExistence(timeout: 20); nap(1.2); still(0.6); read()
                 let l = list(), open = app.buttons["open-card-read"].firstMatch.exists; shot("\(name)-\(i + 1)")
@@ -263,18 +269,22 @@ final class DuetHome {
             }
             return "done"
         case "h-first":  // one tap on a card right after a start, or right after a turn there and back
-            var dead = 0; let turn = (s["turn"] as? Bool) ?? false
+            var dead = 0; let turn = (s["turn"] as? Bool) ?? false; var known = CGPoint.zero
+            func sight() -> CGPoint? { nap(1); still(0.5); let k = things().filter { $0.id.hasPrefix("band-") && !$0.id.hasPrefix("band-title") && $0.f.minY > 75 && $0.f.maxY < high - 90 }.sorted { $0.f.minY < $1.f.minY }; return k.isEmpty ? nil : CGPoint(x: k[k.count / 2].f.minX + k[k.count / 2].f.width * 0.7, y: k[k.count / 2].f.midY) }
+            func away() { guard list() != nil else { return }; toTop(); slide(column, high * 0.75, high * 0.3, 0.3, hold: 0.25); nap(0.5); slide(column, high * 0.75, high * 0.35, 0.3, hold: 0.25); still(0.5) }
+            away(); if turn { XCUIDevice.shared.orientation = .landscapeLeft; nap(1.8); XCUIDevice.shared.orientation = .portrait } else { XCUIDevice.shared.press(.home); nap(2); start([]); nap(2) }
+            guard let kn = sight() else { shot(name + "-none"); return "no card in sight" }; known = kn
             for i in 0..<n {
                 let g = delays[i % delays.count]; var p = CGPoint.zero
                 if turn {
-                    toTop(); if let k = things().filter({ $0.id.hasPrefix("band-") && $0.f.minY > 70 && $0.f.maxY < high - 84 }).last { p = CGPoint(x: k.f.minX + k.f.width * 0.7, y: k.f.midY) }
+                    away(); p = known
                     XCUIDevice.shared.orientation = i % 2 == 0 ? .landscapeLeft : .landscapeRight; nap(1.6); XCUIDevice.shared.orientation = .portrait; nap(g)
-                } else { p = s["y"] == nil ? low : CGPoint(x: wide * 0.6, y: high * num(s, "y", 0.6)); let f0 = now.keys.max() ?? 0; start([]); let e = clock + 8; while clock < e { read(); if list() != nil, now.keys.max() ?? 0 != f0 || clock > e - 7.5 { break }; nap(0.01) }; nap(g) }
+                } else { away(); XCUIDevice.shared.press(.home); nap(2); p = known; let f0 = now.keys.max() ?? 0; start([]); let e = clock + 8; while clock < e { read(); if list() != nil, now.keys.max() ?? 0 != f0 || clock > e - 7.5 { break }; nap(0.01) }; nap(g) }
                 read(); let h0 = list()?.h ?? 0; tap(p); nap(1.4); still(0.4); read()
                 let t = touches.last { $0.phase == 3 }?.t ?? 0, l = list(), open = app.buttons["open-card-read"].firstMatch.exists, came = clock - t < 4
                 if !open { dead += 1; shot("\(name)-\(i + 1)-dead"); dump("\(name)-\(i + 1)", t) }
                 say("      first \(i + 1), \(g) s: \(open ? "opened" : "DID NOT OPEN"), finger \(came ? "came down" : "NEVER CAME"), long \(Int(h0)) then \(Int(l?.h ?? 0)), touches \(touches.suffix(2).map { "\($0.phase) \(Int($0.x)),\(Int($0.y))" })")
-                if turn { tap(logo); nap(1) }
+                tap(logo); nap(1.2)
             }
             return "\(n) taps, \(dead) opened nothing"
         case "h-watch":  // how the list goes down to a card and back up, its places alone, for the look beside another build

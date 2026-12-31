@@ -38,6 +38,19 @@ P["rows"]=[{"se":[H("rows","cam",title="Same Camera",n=12),KEEP("rows")],"max":[
  {"se":[H("safari","livelik",path=LIK,first="Most-visited",n=4)],"max":[]}]
 def cmp(tag,side=False,n=24): return ([ROT("left")] if side else [])+[H("in",tag+"-in"),FILM(tag+"-film"),H("watch",tag+"-logo",n=2),H("watch",tag+"-tab",way="tab",n=2),CUT,H("loop",tag+"-l",way="logo",n=n,delays=[.1,.3,.5,2.0],secs=200),H("loop",tag+"-t",way="tab",n=n,delays=[.1,.3,.5,2.0],secs=200),KEEP(tag)]
 P["compare"]=[ALL(lambda side: cmp("new",side,4)),ALL(lambda side: [SWAP("b67")]+cmp("old",side)),ALL(lambda side: [SWAP("tip")]+cmp("tip",side)+[H("article","tippage",n=8,delays=[.3,.8,2]),KEEP("tip2")])]
+OLD=lambda side,n=20: [SWAP("b67")]+cmp("old",side,n)
+TIP=lambda side,n=20: [SWAP("tip")]+cmp("tip",side,n)+[H("article","tippage",n=8,delays=[.3,.8,2]),KEEP("tip2")]
+nofilm=lambda a:[x for x in a if x["do"] not in("film","cut")]
+P["fourth"]=[{"duo":OPEN,**{q:nofilm(TIP(q=="mini")) for q in("se","max","mini")}},{"duo":FOLD,**{q:nofilm(OLD(q=="mini")) for q in("se","max","mini")}},{"duo":nofilm(TIP(False)),"se":turn()+EXTRA,"max":firsts()+EXTRA,"mini":calm(True)+[H("wheel","wheel",n=3),H("key","key",n=2)]}]
+I=lambda duo=False: ([DUO(180)] if duo else [])+[w_LAUNCH,dict(do="i-home",name="i-default"),dict(do="i-style",name="i-dark",to="Dark"),dict(do="i-style",name="i-clear",to="Clear"),dict(do="i-style",name="i-tinted",to="Tinted",slide=[.02,.95]),dict(do="i-style",name="i-tinted2",to="Tinted",slide=[.6,.95]),dict(do="i-style",name="i-back",to="Default"),dict(do="i-switcher",name="i-switcher"),dict(do="i-spotlight",name="i-spotlight"),dict(do="i-settings",name="i-settings"),dict(do="i-list",name="i-list")]
+w_LAUNCH={"do":"launch","name":"open","settle":3,"shot":False}
+P["icon"]=[{"max":I(),"mini":I(),"duo":I(True)}]
+def folds(tag): return [H("in",tag+"f0"),H("fold",tag+"open1",to=180,g=.2),H("in",tag+"f1",start=False),H("fold",tag+"shut1",to=0,g=.2),H("in",tag+"f2",start=False),H("fold",tag+"open2",to=180,g=.35),H("in",tag+"f3",start=False),H("fold",tag+"shut2",to=0,g=.35),H("in",tag+"f4",start=False),H("fold",tag+"open3",to=180,g=.05,way="tab"),DUO(0),KEEP(tag+"fold")]
+def mid(tag,n=8,side=False): return [H("in",tag+"in"),H("turn",tag+"turn",n=n),H("turn",tag+"turntab",way="tab",n=4),H("quit",tag+"quit",n=4),H("quit",tag+"quittab",way="tab",n=3),H("hand",tag+"hand",n=4),KEEP(tag+"mid")]
+SHORT=lambda tag,side=False,n=20: ([ROT("left")] if side else [])+[H("in",tag+"-in"),H("watch",tag+"-logo",n=2),H("watch",tag+"-tab",way="tab",n=2),H("loop",tag+"-l",way="logo",n=n,delays=[.1,.1,.2,.3,.5],secs=200),H("loop",tag+"-t",way="tab",n=n,delays=[.1,.1,.2,.3,.5],secs=200),KEEP(tag)]
+P["fifth"]=[{"se":[SWAP("tip")]+mid("tip"),"max":[SWAP("tip")]+mid("tip"),"mini":[SWAP("tip")]+mid("tip",4)[:3]+[ROT("left")]+SHORT("tip")[0:],"duo":[SWAP("tip")]+mid("tip",4)[:4]+folds("tip")},
+ {"se":[SWAP("b67")]+mid("old")+SHORT("old"),"max":[SWAP("b67")]+mid("old")+SHORT("old"),"mini":[ROT("portrait"),SWAP("b67")]+mid("old",4)[:3]+[ROT("left")]+SHORT("old"),"duo":[SWAP("b67")]+mid("old",4)[:4]+folds("old")},
+ {"se":[SWAP("tip")]+SHORT("tip")+firsts()+EXTRA,"max":[SWAP("tip")]+SHORT("tip")+calm(),"mini":[ROT("left"),SWAP("tip")]+calm(True)+rest(True,8)[1:]+[H("wheel","wheel",n=3),H("key","key",n=2)],"duo":[SWAP("tip")]+SHORT("tip")+OPEN}]
 P["end"]=[{"end":[]}]
 def write(rounds,out):
     os.makedirs(out,exist_ok=True)

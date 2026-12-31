@@ -1,9 +1,54 @@
 {
 "se": [
-{"do": "h-rows", "name": "cam", "title": "Same Camera", "n": 12},
-{"do": "h-keep", "name": "rows"}
+{"do": "swap", "to": "tip", "name": "swap-tip", "settle": 1, "shot": false},
+{"do": "h-in", "name": "tipin"},
+{"do": "h-turn", "name": "tipturn", "n": 8},
+{"do": "h-turn", "name": "tipturntab", "way": "tab", "n": 4},
+{"do": "h-quit", "name": "tipquit", "n": 4},
+{"do": "h-quit", "name": "tipquittab", "way": "tab", "n": 3},
+{"do": "h-hand", "name": "tiphand", "n": 4},
+{"do": "h-keep", "name": "tipmid"}
 ],
 "max": [
-{"do": "h-rows", "name": "cam", "title": "Same Camera", "n": 8}
+{"do": "swap", "to": "tip", "name": "swap-tip", "settle": 1, "shot": false},
+{"do": "h-in", "name": "tipin"},
+{"do": "h-turn", "name": "tipturn", "n": 8},
+{"do": "h-turn", "name": "tipturntab", "way": "tab", "n": 4},
+{"do": "h-quit", "name": "tipquit", "n": 4},
+{"do": "h-quit", "name": "tipquittab", "way": "tab", "n": 3},
+{"do": "h-hand", "name": "tiphand", "n": 4},
+{"do": "h-keep", "name": "tipmid"}
+],
+"mini": [
+{"do": "swap", "to": "tip", "name": "swap-tip", "settle": 1, "shot": false},
+{"do": "h-in", "name": "tipin"},
+{"do": "h-turn", "name": "tipturn", "n": 4},
+{"do": "h-turn", "name": "tipturntab", "way": "tab", "n": 4},
+{"do": "rotate", "to": "left", "name": "turn-left", "settle": 2, "shot": false},
+{"do": "h-in", "name": "tip-in"},
+{"do": "h-watch", "name": "tip-logo", "n": 2},
+{"do": "h-watch", "name": "tip-tab", "way": "tab", "n": 2},
+{"do": "h-loop", "name": "tip-l", "way": "logo", "n": 20, "delays": [0.1, 0.1, 0.2, 0.3, 0.5], "secs": 200},
+{"do": "h-loop", "name": "tip-t", "way": "tab", "n": 20, "delays": [0.1, 0.1, 0.2, 0.3, 0.5], "secs": 200},
+{"do": "h-keep", "name": "tip"}
+],
+"duo": [
+{"do": "swap", "to": "tip", "name": "swap-tip", "settle": 1, "shot": false},
+{"do": "h-in", "name": "tipin"},
+{"do": "h-turn", "name": "tipturn", "n": 4},
+{"do": "h-turn", "name": "tipturntab", "way": "tab", "n": 4},
+{"do": "h-quit", "name": "tipquit", "n": 4},
+{"do": "h-in", "name": "tipf0"},
+{"do": "h-fold", "name": "tipopen1", "to": 180, "g": 0.2},
+{"do": "h-in", "name": "tipf1", "start": false},
+{"do": "h-fold", "name": "tipshut1", "to": 0, "g": 0.2},
+{"do": "h-in", "name": "tipf2", "start": false},
+{"do": "h-fold", "name": "tipopen2", "to": 180, "g": 0.35},
+{"do": "h-in", "name": "tipf3", "start": false},
+{"do": "h-fold", "name": "tipshut2", "to": 0, "g": 0.35},
+{"do": "h-in", "name": "tipf4", "start": false},
+{"do": "h-fold", "name": "tipopen3", "to": 180, "g": 0.05, "way": "tab"},
+{"do": "duo", "degrees": 0, "name": "hinge-0", "settle": 1.5, "shot": true},
+{"do": "h-keep", "name": "tipfold"}
 ]
 }
