@@ -3,6 +3,7 @@
 #import <Foundation/Foundation.h>
 #import <CoreGraphics/CoreGraphics.h>
 #import <objc/message.h>
+#import <objc/runtime.h>
 @interface AMDuetFinger : NSObject
 @end
 @implementation AMDuetFinger
@@ -46,6 +47,16 @@
 /// Several fingers in one event that goes out at once, while the test goes on: each finger is a list of [seconds, x, y], the first where it
 /// comes down, the last where it lifts. Points of the screen. "asked" when the event is on its way.
 + (NSString *)fingers:(NSArray *)all { return [self fingers:all side:@1]; }
+/// What this XCTest's event classes can do, for the log.
++ (NSString *)kinds {
+    NSMutableString *t = [NSMutableString string];
+    for (NSString *c in @[@"XCSynthesizedEventRecord", @"XCPointerEventPath"]) { unsigned n = 0; Method *m = class_copyMethodList(NSClassFromString(c), &n);
+        [t appendFormat:@"%@: ", c]; for (unsigned i = 0; i < n; i++) [t appendFormat:@"%@ ", NSStringFromSelector(method_getName(m[i]))]; free(m); }
+    return t;
+}
+static long long glass = -1;
+/// The display that the next events go to, where the Duo has two. -1: XCTest's own choice.
++ (void)glass:(NSNumber *)n { glass = n.longLongValue; }
 + (NSString *)fingers:(NSArray *)all side:(NSNumber *)side {
     if (![NSProcessInfo.processInfo.environment[@"DUET_DIR"] length]) return @"not here";
     Class P = NSClassFromString(@"XCPointerEventPath"), R = NSClassFromString(@"XCSynthesizedEventRecord"), D = NSClassFromString(@"XCUIDevice");
@@ -58,6 +69,7 @@
     id synth = ((id (*)(id, SEL))objc_msgSend)(dev, maker);
     if (![synth respondsToSelector:send]) return @"no way to send the event here";
     id r = ((id (*)(id, SEL, NSString *, long long))objc_msgSend)([R alloc], make, @"fingers", side.longLongValue);
+    if (glass >= 0) { SEL d = NSSelectorFromString(@"setDisplayID:"); if ([r respondsToSelector:d]) ((void (*)(id, SEL, long long))objc_msgSend)(r, d, glass); }
     for (NSArray *f in all) {
         NSArray *a = f.firstObject, *z = f.lastObject;
         id one = ((id (*)(id, SEL, CGPoint, double))objc_msgSend)([P alloc], begin, CGPointMake([a[1] doubleValue], [a[2] doubleValue]), [a[0] doubleValue]);

@@ -1,6 +1,6 @@
 import XCTest
 
-/// duet/app20: a hands-on walk of the unchanged app, driven by step files (Coordination/duet/DUET-BRIEF-20.md).
+/// duet/app22: a hands-on walk of the unchanged app, driven by step files (Coordination/duet/DUET-BRIEF-22.md).
 ///
 /// One long test. It waits for DUET_DIR/in/<n>.json (a list of steps), performs each step with real taps, swipes and
 /// typing, saves a picture after each to DUET_DIR/out/<n>/, and writes DUET_DIR/out/<n>/DONE. It ends when
@@ -13,7 +13,13 @@ final class DuetWalkTests: XCTestCase {
     private var app: XCUIApplication!
     /// By its name and not as the test's own target, because Xcode puts the target's own build back at each launch, and an
     /// older build that was installed to be updated would be gone.
-    private func own() -> XCUIApplication { XCUIApplication(bundleIdentifier: "org.artificial-minds.app") }
+    private func own() -> XCUIApplication {
+        let a = XCUIApplication(bundleIdentifier: "org.artificial-minds.app")
+        if !root.isEmpty, probed, FileManager.default.fileExists(atPath: root + "/../probe.dylib") { a.launchEnvironment = ["DYLD_INSERT_LIBRARIES": root + "/../probe.dylib", "DUET_PROBE": root + "/probe.txt"] }
+        return a
+    }
+    private var probed = true
+    private lazy var home = DuetHome(root: root, say: { [unowned self] in say($0) }, shot: { [unowned self] in shot($0) }, host: { [unowned self] in host($0) })
     private var swapped = false   // whether the app was started once in this test
     private let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     private var onBoard = false                    // this step looks at the Home Screen, not at the app
@@ -96,6 +102,14 @@ final class DuetWalkTests: XCTestCase {
             if app.state != .runningForeground { text += " | APP NOT IN FRONT (state \(app.state.rawValue))" }
             if !issues.isEmpty { text += " | XCTest: " + issues.joined(separator: " / ") }
             say(String(format: "%03d", count) + " \(verb) [\(name)] \(ms) ms: \(text)"); return
+        }
+        if verb == "probe22" { probed = (s["on"] as? Bool) ?? true; say("the probe is \(probed ? "on" : "off") from the next start on"); return }
+        if verb.hasPrefix("h-") {   // Home's list, brief 22
+            home.app = app; home.duoOpen = duoOpen; home.dir = dir; home.start = { [unowned self] more in
+                if app.state != .notRunning { app.terminate() }
+                app = own(); app.launchArguments = ["-uiTestingSiteAt", port] + more; swapped = true; app.launch(); home.app = app }
+            let text = home.perform(verb, s, name)
+            say(String(format: "%03d", count) + " \(verb) [\(name)] \(Int(Date().timeIntervalSince(t0) * 1000)) ms: \(text)" + (issues.isEmpty ? "" : " | XCTest: " + issues.joined(separator: " / "))); return
         }
         // Never a tap while the system's share sheet is up: its "Open in Safari" would visit the live site.
         var text = ""

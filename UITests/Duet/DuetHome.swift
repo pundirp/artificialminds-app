@@ -1,0 +1,273 @@
+import XCTest
+
+/// duet/app22, brief 22, job 1: Home's list under a finger. The unchanged app is started with a small library beside it (.github/duet/probe.m) that
+/// writes down where each list stands at each picture of the screen, and when a finger comes down. Here the fingers are sent, and the lines are read.
+final class DuetHome {
+    struct S { var t = 0.0, id = 0, y = 0.0, h = 0.0, bh = 0.0, top = 0.0, bot = 0.0, w = 0.0, flags = "", on = false, cls = "" }
+    var app: XCUIApplication!, duoOpen = false, dir = "", start: ([String]) -> Void = { _ in }
+    private let root: String, say: (String) -> Void, shot: (String) -> Void, host: (String) -> String
+    private var from: UInt64 = 0, half = "", all: [S] = [], now: [Int: S] = [:], touches: [(t: Double, phase: Int, x: Double, y: Double)] = [], gaps: [(Double, Double)] = [], wide = 0.0, high = 0.0
+    private var raw = false, side = 1, low = CGPoint.zero, more: [CGPoint] = [], logo = CGPoint.zero, tab = CGPoint.zero, foot = 0.0, closed = 0.0
+    init(root: String, say: @escaping (String) -> Void, shot: @escaping (String) -> Void, host: @escaping (String) -> String) { self.root = root; self.say = say; self.shot = shot; self.host = host }
+    private func nap(_ t: Double) { if t > 0 { Thread.sleep(forTimeInterval: t) } }
+    private func num(_ s: [String: Any], _ k: String, _ d: Double) -> Double { (s[k] as? NSNumber)?.doubleValue ?? d }
+
+    // MARK: what the probe wrote
+    private func read() {
+        guard let f = FileHandle(forReadingAtPath: root + "/probe.txt") else { return }
+        defer { try? f.close() }
+        try? f.seek(toOffset: from); guard let d = try? f.readToEnd(), !d.isEmpty else { return }
+        from += UInt64(d.count)
+        var rows = (half + (String(data: d, encoding: .utf8) ?? "")).components(separatedBy: "\n"); half = rows.removeLast()
+        for r in rows {
+            let p = r.split(separator: " "); guard p.count > 1, let t = Double(p[1]) else { continue }
+            func n(_ i: Int) -> Double { i < p.count ? Double(p[i]) ?? 0 : 0 }
+            switch p[0] {
+            case "N": now = [:]
+            case "S": guard p.count > 11 else { continue }
+                let s = S(t: t, id: Int(n(2)), y: n(3), h: n(4), bh: n(5), top: n(6), bot: n(7), w: n(8), flags: String(p[9]), on: p[10] == "1", cls: String(p[11])); all.append(s); now[s.id] = s
+            case "E": touches.append((t, Int(n(2)), n(3), n(4)))
+            case "G": gaps.append((t, n(2)))
+            case "B": wide = n(2); high = n(3)
+            default: break
+            }
+        }
+    }
+    /// Home's list as it stands: on a wide screen the narrow one at the left, otherwise the longest.
+    private func list() -> S? {
+        let c = now.values.filter { $0.on && !$0.cls.contains("WK") && !$0.cls.contains("WebView") && $0.bh > 200 && $0.w >= 280 && $0.h > 300 }
+        return wide >= 600 ? c.min { $0.w < $1.w } : c.max { $0.h < $1.h }
+    }
+    private var clock: Double { CACurrentMediaTime() }
+    /// Waits until the list has not moved for `quiet` seconds.
+    @discardableResult private func still(_ quiet: Double = 0.4, most: Double = 5) -> S? {
+        let end = clock + most
+        while clock < end { read(); if let l = list(), clock - l.t > quiet, !l.flags.contains("t") { return l }; nap(0.03) }
+        return list()
+    }
+
+    // MARK: fingers
+    private func hand(_ paths: [[[Double]]], _ s: Int? = nil) { guard let h = NSClassFromString("AMDuetFinger") as? NSObject.Type else { return }; _ = h.perform(NSSelectorFromString("fingers:side:"), with: paths as NSArray, with: NSNumber(value: s ?? side)) }
+    private func glass(_ n: Int) { (NSClassFromString("AMDuetFinger") as? NSObject.Type)?.perform(NSSelectorFromString("glass:"), with: NSNumber(value: n)) }
+    private func at(_ p: CGPoint) -> XCUICoordinate {
+        if duoOpen { let e = app.scrollViews.firstMatch, f = e.frame; return e.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: p.x - f.minX, dy: p.y - f.minY)) }
+        let f = app.frame; return app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: p.x - f.minX, dy: p.y - f.minY))
+    }
+    private func tap(_ p: CGPoint) { if raw { hand([[[0, p.x, p.y], [0.05, p.x, p.y]]]) } else { at(p).tap() } }
+    /// Two taps, the second `d` seconds after the first lifted; then, when asked, a third finger that rests on the list.
+    private func taps(_ a: CGPoint, _ b: CGPoint, _ d: Double, third: (CGPoint, Double, Double)? = nil) {
+        if raw {
+            var p = [[[0, a.x, a.y], [0.05, a.x, a.y]], [[0.05 + d, b.x, b.y], [0.1 + d, b.x, b.y]]]
+            if let c = third { p.append([[0.1 + d + c.1, c.0.x, c.0.y], [0.1 + d + c.1 + c.2, c.0.x, c.0.y]]) }
+            hand(p); nap(0.1 + d + (third.map { $0.1 + $0.2 } ?? 0))
+        } else { let t = clock; at(a).tap(); nap(d - (clock - t) + 0.15); at(b).tap(); if let c = third { at(c.0).press(forDuration: c.2) } }
+    }
+    private func slide(_ x: Double, _ y1: Double, _ y2: Double, _ secs: Double, hold: Double = 0) {
+        if raw {
+            let n = max(4, Int(secs / 0.016)); var p: [[Double]] = [[0, x, y1]]
+            for i in 1...n { let k = Double(i) / Double(n); p.append([secs * k, x, y1 + (y2 - y1) * k]) }
+            if hold > 0 { p.append([secs + hold, x, y2]) }
+            hand([p]); nap(secs + hold + 0.03)
+        } else { at(CGPoint(x: x, y: y1)).press(forDuration: 0.02, thenDragTo: at(CGPoint(x: x, y: y2)), withVelocity: XCUIGestureVelocity(rawValue: abs(y2 - y1) / secs), thenHoldForDuration: hold) }
+    }
+    private var column: Double { wide >= 600 ? 16 + (list()?.w ?? 300) * 0.4 : wide * 0.5 }
+    /// Which way a finger of my own has to be sent, so that it comes down where it should.
+    private func learn() -> String {
+        let p = CGPoint(x: column + 20, y: high * 0.55); var said: [String] = []; raw = true
+        for g in duoOpen ? [-1, 1, 2, 3] : [-1] { glass(g)
+            for s in [1, 3, 4, 2] {
+                read(); let n = touches.count
+                hand([[[0, p.x, p.y], [0.08, p.x, p.y + 14], [0.16, p.x, p.y + 30]]], s); nap(0.55); read()
+                guard touches.count > n else { said.append("\(g)/\(s): none"); continue }
+                let q = touches[n]; said.append("\(g)/\(s): \(Int(q.x)),\(Int(q.y))")
+                if abs(q.x - p.x) < 6, abs(q.y - p.y) < 6 { side = s; return "own finger, way \(g)/\(s)" }
+            } }
+        glass(-1); raw = false
+        return "XCTest's finger, since mine for \(Int(p.x)),\(Int(p.y)) came down at " + said.joined(separator: " ")
+    }
+
+    // MARK: places
+    private struct Thing { var id: String, label: String, f: CGRect, kind: XCUIElement.ElementType, chosen: Bool }
+    private func things() -> [Thing] {
+        guard let snap = try? app.snapshot() else { return [] }
+        var o: [Thing] = []
+        func go(_ e: XCUIElementSnapshot) { if !e.identifier.isEmpty || (e.elementType == .button && !e.label.isEmpty) { o.append(Thing(id: e.identifier, label: e.label, f: e.frame, kind: e.elementType, chosen: e.isSelected)) }; e.children.forEach(go) }
+        go(snap); return o
+    }
+    private func box(_ f: CGRect) -> String { "[\(Int(f.minX)),\(Int(f.minY)) \(Int(f.width))x\(Int(f.height))]" }
+    private func places(_ t: [Thing]) -> String {
+        if let l = t.first(where: { $0.id == "bar-title" }) { logo = CGPoint(x: l.f.midX, y: l.f.midY) }
+        if let h = t.first(where: { $0.label == "Home" && $0.kind == .button && $0.id != "bar-title" && $0.id != "reader-home" && $0.f.width > 10 }) { tab = CGPoint(x: h.f.midX, y: h.f.midY) }
+        return "logo \(Int(logo.x)),\(Int(logo.y)) Home tab \(Int(tab.x)),\(Int(tab.y))"
+    }
+    private func toFoot() -> S? {
+        for _ in 0..<6 {
+            guard let l = still(0.12) else { break }
+            if l.y >= l.h + l.bot - l.bh - 1.5 { return l }
+            slide(column, high * 0.78, high * 0.24, 0.12)
+        }
+        return still(0.2)
+    }
+    /// Every card closed and the list at its top, by the logo.
+    private func toTop() { for _ in 0..<3 { guard let l = still(0.2) else { return }; if abs(l.y + l.top) < 1, l.h < closed + 5 { return }; tap(logo); nap(0.9) }; still(0.3) }
+
+    // MARK: one movement
+    /// What the list did from the end of the last tap on.
+    private func judge(since t: Double, id: Int?) -> (ok: Bool, text: String) {
+        let mine = all.filter { $0.id == id && $0.t > t - 0.02 }
+        guard let l = list() else { return (false, "NO LIST") }
+        var was = all.last { $0.id == id && $0.t <= t - 0.02 }?.y ?? mine.first?.y ?? 0, first = 0.0, last = 0.0, back = 0.0, falls = false, stops = 0, peak = was, most = 0.0, at = 0.0
+        let begin = was
+        for s in mine { let d = s.y - was; if abs(d) < 0.3 { was = s.y; continue }
+            if first == 0 { first = s.t } else if s.t - at > 0.1 { stops += 1 }
+            if d < 0 { falls = true; most = max(most, -d) } else if falls, d > 1 { back += d }
+            peak = max(peak, s.y); at = s.t; last = s.t; was = s.y }
+        let ok = abs(l.y + l.top) < 1.01, g = gaps.filter { $0.0 > t && $0.0 < last + 0.1 }.map { Int($0.1) }.max() ?? 0
+        return (ok, String(format: "from %.0f to %.0f%@%@%@, begins %.2f, lasts %.2f, largest step %.0f, held %d ms", begin + l.top, l.y + l.top, peak > begin + 2 ? String(format: " (over %.0f)", peak + l.top) : "", back > 0 ? String(format: " BACK UP BY %.0f", back) : "", stops > 0 ? " STOPS \(stops)" : "", first == 0 ? -1 : first - t, last - first, most, g))
+    }
+    private func dump(_ name: String, _ t: Double) {
+        let rows = all.filter { $0.t > t - 0.3 }.map { String(format: "%.3f %d y %.1f long %.0f %@", $0.t - t, $0.id, $0.y, $0.h, $0.flags) } + touches.filter { $0.t > t - 3 }.map { String(format: "%.3f finger %d %.0f,%.0f", $0.t - t, $0.phase, $0.x, $0.y) }
+        try? rows.joined(separator: "\n").write(toFile: dir + "/moves-" + name + ".txt", atomically: true, encoding: .utf8)
+    }
+    private func lastTouch() -> Double { touches.last { $0.phase == 3 }?.t ?? clock }
+
+    func perform(_ verb: String, _ s: [String: Any], _ name: String) -> String {
+        let n = Int(num(s, "n", 10)), delays = (s["delays"] as? [NSNumber] ?? [0.1, 0.5, 2.0]).map(\.doubleValue), way = s["way"] as? String ?? "logo"
+        switch verb {
+        case "h-kinds": return ((NSClassFromString("AMDuetFinger") as? NSObject.Type)?.perform(NSSelectorFromString("kinds"))?.takeUnretainedValue() as? String) ?? "none"
+        case "h-in":    // starts the app, learns the finger, and notes where the logo, the tab and the low cards are
+            if (s["start"] as? Bool) ?? true { start(s["args"] as? [String] ?? []); _ = app.buttons["bar-title"].firstMatch.waitForExistence(timeout: 20); nap(1.5) }
+            read(); raw = false; closed = 0
+            guard list() != nil else { shot(name + "-none"); return "NO LIST among \(now.values.map { "\($0.cls) \(Int($0.w))x\(Int($0.bh)) long \(Int($0.h)) \($0.on)" })" }
+            let how = learn(); nap(0.8); let top = still(0.5)!; closed = top.h
+            let a = things(), words = places(a); shot(name + "-top")
+            let cards = a.filter { $0.id.hasPrefix("band-") }.map { "\($0.id)\(box($0.f))" }
+            guard let end = toFoot() else { return "NO FOOT" }
+            nap(0.4); foot = end.y; let b = things(), words2 = places(b); shot(name + "-foot")
+            var seen: [String: CGRect] = [:]; for t in b where t.id.hasPrefix("band-") && t.f.minY > 70 && t.f.maxY < high - (wide >= 700 ? 24 : 84) && t.f.height > 20 { seen[t.id] = t.f }
+            let order = seen.sorted { $0.value.minY < $1.value.minY }
+            if let z = order.last { low = CGPoint(x: z.value.minX + z.value.width * 0.7, y: z.value.midY) }
+            more = order.map { CGPoint(x: $0.value.minX + $0.value.width * 0.7, y: $0.value.midY) }
+            tap(logo); let up = still(0.6)
+            return "\(how); window \(Int(wide))x\(Int(high)); list \(top.id) \(Int(top.w))x\(Int(top.bh)) long \(Int(top.h)), insets \(top.top) \(top.bot), foot \(Int(foot + top.top)); at the top \(words) \(cards.joined(separator: " ")); at the foot \(words2) \(order.map { $0.key + box($0.value) }.joined(separator: " ")); low card \(low); the logo brought it to \(Int((up?.y ?? 0) + (up?.top ?? 0)))"
+        case "h-loop":  // down to the foot, a low card, then the logo or the Home tab
+            var bad = 0, opened = 0, odd = 0; let t0 = clock
+            for i in 0..<n {
+                if clock - t0 > num(s, "secs", 400) { say("      time is up after \(i)"); return "\(i) times, NOT AT ITS TOP \(bad), odd \(odd), the card had opened \(opened)" }
+                toTop(); guard let f = toFoot() else { return "NO LIST" }
+                let d = delays[i % delays.count], id = f.id, card = (s["any"] as? Bool ?? false) && !more.isEmpty ? more[i % more.count] : low
+                taps(card, way == "tab" ? tab : logo, d); nap(1.0); still(0.75); read()
+                let t = lastTouch(), j = judge(since: t, id: id), grew = all.contains { $0.id == id && $0.t > t - d - 0.3 && $0.h > f.h + 5 }
+                opened += grew ? 1 : 0; if !j.ok { bad += 1 }; let o = j.text.contains("BACK") || j.text.contains("STOPS"); if o { odd += 1 }
+                say("      \(way) \(i + 1), \(d) s: \(j.ok ? "top" : "NOT AT ITS TOP"), \(j.text)\(grew ? "" : ", card not seen to open")\(abs(f.y - foot) > 2 ? ", began at \(Int(f.y + f.top))" : "")")
+                if !j.ok || o || i < delays.count { dump("\(name)-\(i + 1)", t); if !j.ok { shot("\(name)-\(i + 1)-lost") } }
+            }
+            return "\(n) times, NOT AT ITS TOP \(bad), odd \(odd), the card had opened \(opened)"
+        case "h-article":   // the low card, its Read, the page, then the page's logo
+            var bad = 0, done = 0
+            for i in 0..<n {
+                toTop(); guard let f = toFoot() else { return "NO LIST" }
+                let card = more.isEmpty ? low : more[i % more.count]
+                tap(card); nap(1.3); still(0.3)
+                let r = app.buttons["open-card-read"].firstMatch
+                guard r.waitForExistence(timeout: 3) else { say("      \(i + 1): no Read"); continue }
+                let q = CGPoint(x: r.frame.midX, y: r.frame.midY); tap(q)
+                let h = app.buttons["reader-home"].firstMatch
+                guard h.waitForExistence(timeout: 8) else { say("      \(i + 1): no page"); shot("\(name)-\(i + 1)-nopage"); continue }
+                nap(delays[i % delays.count]); let g = h.frame; read(); let was = list()
+                tap(CGPoint(x: g.midX, y: g.midY)); nap(1.2)
+                if h.exists { nap(0.8) }
+                still(0.75); read(); done += 1
+                let t = lastTouch(), l = list(), ok = l.map { abs($0.y + $0.top) < 1.01 && $0.h < closed + 5 } ?? false
+                if !ok { bad += 1; shot("\(name)-\(i + 1)-lost") }
+                let there = h.exists, moves = judge(since: t, id: l?.id)
+                say("      page \(i + 1), \(delays[i % delays.count]) s: \(ok ? "top" : "NOT AT ITS TOP"), was \(was.map { "\($0.on ? "on" : "off") \(Int($0.y + $0.top))" } ?? "no list") foot \(Int(f.y)), \(moves.text)\(there ? ", THE PAGE IS STILL THERE" : "")")
+                if there { tap(CGPoint(x: h.frame.midX, y: h.frame.midY)); nap(1.5) }
+                if !ok || i < 2 { dump("\(name)-\(i + 1)", t) }
+            }
+            return "\(done) pages left by the logo, NOT AT ITS TOP \(bad)"
+        case "h-finger":    // a finger that rests on the list while it goes to its top, or a second scroll there
+            var out: [String] = []
+            for i in 0..<n {
+                toTop(); guard let f = toFoot() else { return "NO LIST" }
+                let g = 0.15 + 0.1 * Double(i % 4), c = CGPoint(x: column, y: high * 0.5)
+                if (s["drag"] as? Bool) ?? false, raw {
+                    let y = high * 0.6, up = (0...12).map { [0.6 + g + Double($0) * 0.016, column, y - Double($0) * 10] }
+                    hand([[[0, low.x, low.y], [0.05, low.x, low.y]], [[0.5, logo.x, logo.y], [0.55, logo.x, logo.y]], up]); nap(1.9)
+                } else { taps(low, way == "tab" ? tab : logo, 0.5, third: (c, g, 0.8)) }
+                still(0.8); read()
+                let down = touches.last { $0.phase == 0 }?.t ?? 0, lift = touches.last { $0.phase == 3 || $0.phase == 4 }?.t ?? 0, mine = all.filter { $0.id == f.id }
+                let yd = mine.last { $0.t <= down }?.y ?? 0, held = mine.filter { $0.t > down + 0.03 && $0.t < lift }, after = mine.filter { $0.t >= lift }, l = list()
+                out.append(String(format: "%.2f s: stood at %.0f, moved under the finger %.0f, after it %.0f, rests at %.0f, long %.0f", g, yd + f.top, held.map { abs($0.y - yd) }.max() ?? 0, after.map { abs($0.y - (held.last?.y ?? yd)) }.max() ?? 0, (l?.y ?? 0) + f.top, (l?.h ?? 0) - closed))
+                if i < 2 { shot("\(name)-\(i + 1)") }; dump("\(name)-\(i + 1)", down)
+            }
+            for o in out { say("      finger " + o) }
+            return "\(n) times"
+        case "h-turn", "h-fold", "h-size", "h-key", "h-wheel":
+            for i in 0..<n {
+                toTop(); guard let f = toFoot() else { return "NO LIST" }
+                let g = 0.1 + 0.15 * Double(i % 4), d = num(s, "d", 0.5); var note = ""
+                if verb == "h-fold" {   // the hinge takes a second before it moves
+                    let to = num(s, "to", 180); DispatchQueue.global().async { (NSClassFromString("AMDuetPose") as? NSObject.Type)?.perform(NSSelectorFromString("pose:"), with: NSNumber(value: to)) }
+                    nap(max(0, 1.0 - d - 0.1 - g)); taps(low, way == "tab" ? tab : logo, d); nap(5)
+                    duoOpen = to > 90
+                } else if verb == "h-size" {
+                    let to = i % 2 == 0 ? "extra-extra-extra-large" : "large"; let q = DispatchQueue(label: "size"); q.async { note = self.host("textsize \(to)") }
+                    nap(max(0, 0.45 - g)); taps(low, logo, d); q.sync {}; note = "text \(to) \(note), "
+                } else {
+                    taps(low, way == "tab" ? tab : logo, d); nap(g)
+                    if verb == "h-turn" { XCUIDevice.shared.orientation = i % 2 == 0 ? .landscapeLeft : .landscapeRight }
+                    if verb == "h-key" { (NSClassFromString("AMDuetKeys") as? NSObject.Type)?.perform(NSSelectorFromString("press:"), with: (s["codes"] as? [NSNumber] ?? [81]) as NSArray) }
+                    if verb == "h-wheel" { at(CGPoint(x: column, y: high * 0.5)).scroll(byDeltaX: 0, deltaY: CGFloat(num(s, "dy", -120))) }
+                }
+                nap(1.5); still(0.8); read(); let t = lastTouch(), j = judge(since: t, id: list()?.id)
+                shot("\(name)-\(i + 1)-then"); dump("\(name)-\(i + 1)", t)
+                say("      \(verb) \(i + 1), \(String(format: "%.2f", g)) s into it: \(note)window \(Int(wide))x\(Int(high)), list \(f.id) then \(list()?.id ?? 0): \(j.ok ? "top" : "NOT AT ITS TOP"), \(j.text), long \(Int((list()?.h ?? 0)))")
+                if verb == "h-turn" { XCUIDevice.shared.orientation = .portrait; nap(1.6); still(0.6); read(); let l = list(); shot("\(name)-\(i + 1)-back"); say("        turned back: \(l.map { "\(Int($0.y + $0.top)) of \(Int($0.h))" } ?? "no list")") }
+                if verb == "h-size" { closed = 0; nap(0.5); tap(logo); nap(1); let l = still(0.6); closed = l?.h ?? 0; if let e = toFoot() { foot = e.y; nap(0.3); let b = things(); _ = places(b); let v = b.filter { $0.id.hasPrefix("band-") && $0.f.minY > 70 && $0.f.maxY < high - 84 }.sorted { $0.f.minY < $1.f.minY }; if let z = v.last { low = CGPoint(x: z.f.minX + z.f.width * 0.7, y: z.f.midY) } } }
+                if verb == "h-fold" { break }
+            }
+            return "done"
+        case "h-quit":  // the logo or the tab, then the end of the app, then a new start
+            for i in 0..<n {
+                toTop(); guard toFoot() != nil else { return "NO LIST" }
+                let g = [0.0, 0.2, 0.5, 1.0][i % 4]; taps(low, way == "tab" ? tab : logo, 0.6); nap(g)
+                let how = s["how"] as? String ?? "home"; if how == "home" { XCUIDevice.shared.press(.home); nap(1.7) }
+                read(); let l0 = list(); start([]); _ = app.buttons["bar-title"].firstMatch.waitForExistence(timeout: 20); nap(1.2); still(0.6); read()
+                let l = list(), open = app.buttons["open-card-read"].firstMatch.exists; shot("\(name)-\(i + 1)")
+                say("      quit \(i + 1), \(g) s after the tap, \(how): stood at \(l0.map { "\(Int($0.y + $0.top))" } ?? "?"), new start at \(l.map { "\(Int($0.y + $0.top)) of \(Int($0.h))" } ?? "no list"), a card is \(open ? "OPEN" : "closed")")
+            }
+            return "done"
+        case "h-hand":  // by finger down, the status bar, past the top, a card
+            for i in 0..<n {
+                toTop(); guard let f = toFoot() else { return "NO LIST" }
+                tap(CGPoint(x: wide * num(s, "sx", 0.5), y: num(s, "sy", 8))); nap(0.9); still(0.6); read(); var t = lastTouch(); let a = judge(since: t, id: f.id); dump("\(name)-\(i + 1)-status", t)
+                if !a.ok { shot("\(name)-\(i + 1)-status") }
+                slide(column, high * 0.35, high * 0.75, 0.35, hold: 0.25); nap(0.2); still(0.5); read(); t = lastTouch(); let m = all.filter { $0.id == f.id && $0.t > t - 1 }.map { $0.y + $0.top }.min() ?? 0, r = list(); dump("\(name)-\(i + 1)-pull", t)
+                let c = things().filter { $0.id.hasPrefix("band-") && $0.f.minY > 70 && $0.f.maxY < high - 84 }.sorted { $0.f.minY < $1.f.minY }; guard !c.isEmpty else { say("      no card in sight"); continue }
+                let k = c[(i * 2 + 1) % c.count]; tap(CGPoint(x: k.f.minX + k.f.width * 0.7, y: k.f.midY)); nap(1.0); still(0.6); read(); t = lastTouch(); let j = judge(since: t, id: f.id); dump("\(name)-\(i + 1)-card", t)
+                let e = things().filter { $0.id.hasPrefix("open-card") }.map { "\($0.id.dropFirst(10))\(box($0.f))" }; shot("\(name)-\(i + 1)-card")
+                say("      hand \(i + 1): status bar \(a.ok ? "top" : "NOT AT ITS TOP"), \(a.text); pulled \(Int(-m)) past its top, back at \(r.map { "\(Int($0.y + $0.top))" } ?? "?"); card \(k.id) at \(Int(k.f.minY)) opened: \(j.text); now \(e.joined(separator: " "))")
+            }
+            return "done"
+        case "h-first":  // one tap on a card right after a start, or right after a turn there and back
+            var dead = 0; let turn = (s["turn"] as? Bool) ?? false
+            for i in 0..<n {
+                let g = delays[i % delays.count]; var p = CGPoint.zero
+                if turn {
+                    toTop(); if let k = things().filter({ $0.id.hasPrefix("band-") && $0.f.minY > 70 && $0.f.maxY < high - 84 }).last { p = CGPoint(x: k.f.minX + k.f.width * 0.7, y: k.f.midY) }
+                    XCUIDevice.shared.orientation = i % 2 == 0 ? .landscapeLeft : .landscapeRight; nap(1.6); XCUIDevice.shared.orientation = .portrait; nap(g)
+                } else { p = s["y"] == nil ? low : CGPoint(x: wide * 0.6, y: high * num(s, "y", 0.6)); let f0 = now.keys.max() ?? 0; start([]); let e = clock + 8; while clock < e { read(); if list() != nil, now.keys.max() ?? 0 != f0 || clock > e - 7.5 { break }; nap(0.01) }; nap(g) }
+                read(); let h0 = list()?.h ?? 0; tap(p); nap(1.4); still(0.4); read()
+                let t = touches.last { $0.phase == 3 }?.t ?? 0, l = list(), open = app.buttons["open-card-read"].firstMatch.exists, came = clock - t < 4
+                if !open { dead += 1; shot("\(name)-\(i + 1)-dead"); dump("\(name)-\(i + 1)", t) }
+                say("      first \(i + 1), \(g) s: \(open ? "opened" : "DID NOT OPEN"), finger \(came ? "came down" : "NEVER CAME"), long \(Int(h0)) then \(Int(l?.h ?? 0)), touches \(touches.suffix(2).map { "\($0.phase) \(Int($0.x)),\(Int($0.y))" })")
+                if turn { tap(logo); nap(1) }
+            }
+            return "\(n) taps, \(dead) opened nothing"
+        case "h-keep":  // the probe's own lines go out with the round, sealed
+            try? FileManager.default.removeItem(atPath: dir + "/probe-\(name).txt"); try? FileManager.default.copyItem(atPath: root + "/probe.txt", toPath: dir + "/probe-\(name).txt"); return "kept"
+        default: return "UNKNOWN VERB"
+        }
+    }
+}

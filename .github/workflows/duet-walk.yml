@@ -1,5 +1,5 @@
-# Duet's walk for brief 20 of the unchanged app (the rules of Coordination/duet/DUET-BRIEF-20.md).
-# Runs only on a push to duet/app20 that changes .github/duet/run.txt, or by hand; never on pull_request. No secret, no
+# Duet's walk for brief 22 of the unchanged app (the rules of Coordination/duet/DUET-BRIEF-22.md).
+# Runs only on a push to duet/app22 that changes .github/duet/run.txt, or by hand; never on pull_request. No secret, no
 # certificate, nothing uploaded to Apple. Pattern of gate/dd24f65 (6362b7a) and of Astra's walkthrough: a quiet fetch, every
 # printed line through a filter, everything inside the job's workspace, simulators named am-ci-<run id>-<key>, only
 # those deleted. run.txt names the commit of the app that is walked; this branch lends it only UITests/Duet and .github/duet.
@@ -7,11 +7,11 @@
 # "where: mac" is the owner's Mac (a job under 30 minutes, one at a time); "where: hosted" is GitHub's own Mac.
 # The builds are signed for this machine alone ("-", no certificate), so that the app and its widget share their folder as on
 # a phone; pictures and lists go out sealed, and are looked at before any is shown; the entitlement for links from the live site is taken out, so no simulator asks about that site.
-name: duet-app20
+name: duet-app22
 
 on:
   push:
-    branches: ['duet/app20']
+    branches: ['duet/app22']
     paths: ['.github/duet/run.txt']
   workflow_dispatch:
 
@@ -39,7 +39,7 @@ jobs:
     runs-on: ${{ fromJSON(needs.plan.outputs.on) }}
     timeout-minutes: ${{ fromJSON(needs.plan.outputs.minutes) }}
     concurrency:
-      group: duet-app20-${{ needs.plan.outputs.where }}
+      group: duet-app22-${{ needs.plan.outputs.where }}
       cancel-in-progress: false
     env:
       WHERE: ${{ needs.plan.outputs.where }}
@@ -169,6 +169,7 @@ jobs:
             rm -rf ".duet/dd-$TAG"
           done
           codesign -d --entitlements - .duet/apps/this.app 2> /dev/null | grep -c 'group.org' | sed 's/^/DUET lines that name the shared folder: /' || true
+          xcrun --sdk iphonesimulator clang -dynamiclib -fobjc-arc -arch arm64 -mios-simulator-version-min=17.0 -framework UIKit -framework QuartzCore -framework Foundation .github/duet/probe.m -o .duet/probe.dylib > .duet/probe.log 2>&1 && codesign -f -s - .duet/probe.dylib && echo "DUET probe built" || { echo "DUET the probe did not build"; grep error: .duet/probe.log | head -12 | python3 -I -u .github/duet/scrub.py; }
           xcrun --sdk macosx swiftc -O .github/duet/shift.swift -o .duet/shift > .duet/shift.log 2>&1 && echo "DUET measuring tool built" || { echo "DUET the measuring tool did not build"; grep error: .duet/shift.log | head -12 | python3 -I -u .github/duet/scrub.py; }
           exit "$rc"
 
