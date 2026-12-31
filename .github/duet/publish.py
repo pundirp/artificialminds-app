@@ -39,7 +39,9 @@ def setup():
     git("config", "user.email", "noreply@anthropic.com")
     git("config", "http.https://github.com/.extraheader", "AUTHORIZATION: basic " +
         __import__("base64").b64encode(("x-access-token:" + token).encode()).decode())
-    if git("fetch", "-q", "--depth", "1", "origin", "duet/shots", ok=False).returncode == 0:
+    git("config", "remote.origin.promisor", "true"); git("config", "remote.origin.partialclonefilter", "blob:none")   # the branch is large: only this run's own folder is brought
+    git("sparse-checkout", "set", "--no-cone", f"/{run}/")
+    if git("fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", "duet/shots", ok=False).returncode == 0:
         git("reset", "-q", "--hard", "FETCH_HEAD")
 
 
@@ -107,7 +109,7 @@ def take(name, art):
     for _ in range(6):
         if git("push", "-q", "origin", "HEAD:refs/heads/duet/shots", ok=False).returncode == 0:
             print("DUET published", name, made, "pictures", flush=True); return
-        git("fetch", "-q", "--depth", "1", "origin", "duet/shots", ok=False)
+        git("fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", "duet/shots", ok=False)
         # Only this round's folder goes on top of what is there now, so nothing that was taken out comes back.
         here = git("rev-parse", "HEAD").stdout.strip()
         git("reset", "-q", "--hard", "FETCH_HEAD"); git("checkout", here, "--", f"{run}/{name}"); git("add", "-A")

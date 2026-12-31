@@ -73,6 +73,9 @@ def snap(name,rect=None):
 def start():
     global H
     say(sh("swiftc","-swift-version","5","-O",".github/duet/hand19.swift","-o",".duet/hand19",t=200)); H=Hand(); serve()
+    calm="calm" in sys.argv[1:]   # GitHub's Macs come with Reduce Motion on: off, but for the job that wants it
+    for d,k in(("com.apple.universalaccess","reduceMotion"),("com.apple.Accessibility","ReduceMotionEnabled")): r=sh("defaults","write",d,k,"-bool","true" if calm else "false"); r and say("  ",d,r)
+    sh("killall","cfprefsd"); sh("notifyutil","-p","com.apple.accessibility.cache.reduce.motion"); time.sleep(1)
 LOCAL=f"http://127.0.0.1:{PORT}/"
 def front(): osa('tell application "System Events" to set frontmost of process "Safari" to true')
 def visit(path,wait=1.6,has=None):   # a page in the window that is there: its address is typed, as a person does
@@ -203,9 +206,9 @@ def broken():   # something else happens in the middle of a drag
             H("m "+P(x0-30,y0-70),"w 40","go 120 "+P(x0,y0),"w 120","d","w 50","go 350 "+P(x0+80,y0))
             if kind=="second": H("rd","w 60","ru","w 300")
             else: H(act(kind),"w 1300")
-            m1=js(ST); front=osa('tell application "System Events" to get name of first process whose frontmost is true'); rnd==0 and snap(nme+"-in-the-middle")
+            m1=js(ST); fr=osa('tell application "System Events" to get name of first process whose frontmost is true'); rnd==0 and snap(nme+"-in-the-middle")
             H("go 400 "+P(x0-70,y0-10)); m2=js(ST); H("w 60","u"); time.sleep(.9); z=js(ST); a=js(TAKE)
-            say(f"    in front: {front}. After it: held {m1['held']}, marker at {m1['gx']-x0:+.0f} for a hand at +80. After the next move: held {m2['held']}, marker at {m2['gx']-x0:+.0f} for a hand at -70"); judge(nme,s,a,z,0,x0-70)
+            say(f"    in front: {fr}. After it: held {m1['held']}, marker at {m1['gx']-x0:+.0f} for a hand at +80. After the next move: held {m2['held']}, marker at {m2['gx']-x0:+.0f} for a hand at -70"); judge(nme,s,a,z,0,x0-70)
             rnd==0 and snap(nme+"-after"); H("key 53") if kind=="second" else None; time.sleep(.3)
             if not js(ST)["open"]: opened()
     sh("pkill","TextEdit")
@@ -233,7 +236,154 @@ def film():   # a film of eight drags, for the eye
     window(180,110,760,560); opened(); f=os.path.abspath(OUT+"drags.mov"); q=subprocess.Popen(["screencapture","-v","-V","24","-C","-x","-R","180,110,760,560",f]); time.sleep(2.5)
     for nme,st,at,pa in (("f1","middle",(0,0),[(1500,90,0)]),("f2","same",(0,0),[(300,-160,0)]),("f3","same",(0,0),[(900,200,-150)]),("f4","same",(24,0),[(600,-120,0)]),("f5","same",(0,0),[(400,("r",120),0)]),("f6","same",(0,0),[(1200,("l",17),0)])): drag(nme,st,at,pa)
     q.wait(); say(sh("ls","-la",f)); sh("avconvert","--source",f,"--preset","PresetHighestQuality","--output",f.replace(".mov",".mp4"),"--replace",t=120)
-JOBS=dict(probe=probe,small=small,full=full,wide=wide,ground=ground,broken=broken,arrows=arrows,beside=beside,film=film)
+# ---------------------------------------------------------------- jobs 2 and 4, the black buttons under a real mouse and real keys
+F_="can-artificial-minds-feel/"; EXP5={1:"c01-mirror-search",2:"c03-two-reports",3:"c05-grammar-trap",4:"c09-stitched-movie",5:"c08-where-light-begins"}
+BREC=r"""
+if(window.__b)return 'there';
+var B=window.__b={f:[],b:null,on:false,e:[]};
+B.vis=function(e){var r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!='hidden'};
+B.words=function(e){return (e.getAttribute('aria-label')||e.textContent).replace(/\s+/g,' ').trim()};
+B.sig=function(){var o=[];[].forEach.call(document.querySelectorAll('main button,main a.am-soft'),function(e){if(B.vis(e)&&!e.closest('.apx')&&!e.closest('.vh')&&!e.matches('.vh,.peek'))o.push(B.words(e).slice(0,26))});var n=[];[].forEach.call(document.querySelectorAll('#where,#what,main h2'),function(e){if(B.vis(e)&&e.textContent.trim())n.push(e.textContent.replace(/\s+/g,' ').trim().slice(0,40))});return n.join(' / ')+' | '+o.join(', ')};
+B.quick=function(){var h=0,s=0;[].forEach.call(document.querySelectorAll('main button,main a.am-soft'),function(e){if(B.vis(e)&&!e.closest('.apx')){var r=e.getBoundingClientRect();s=(s*31+Math.round(r.width)+B.words(e).length*7)%1e9}});return s+(document.querySelector('#where')||{textContent:''}).textContent};
+['pointerdown','pointerup','click','keydown','keyup'].forEach(function(n){window.addEventListener(n,function(e){if(B.on)B.e.push([Math.round(performance.now()*10)/10,n,e.isTrusted?1:0,e.key||''])},true)});
+(function look(t){requestAnimationFrame(look);if(!B.on||!B.b)return;var b=B.b,l=b.querySelector('.am-label'),m=(b.style.getPropertyValue('--am-face-motion').match(/,([\d.]+)\)/)||[0,1])[1],c=getComputedStyle(b,'::before').backgroundColor;
+ B.f.push([Math.round(performance.now()*10)/10,b.isConnected&&B.vis(b)?1:0,b.classList.contains('am-over')?1:0,b.classList.contains('am-held')?1:0,+m,c,l?getComputedStyle(l).webkitTextStrokeWidth:'',B.quick(),+getComputedStyle(b).opacity])})(0);
+return 'laid'"""
+FIND=r"""
+var w=arguments[0],k=arguments[1]||0,B=window.__b,l=[].filter.call(document.querySelectorAll('button,a,[role=button]'),function(e){return B.vis(e)&&B.words(e).indexOf(w)==0&&!e.matches(':disabled,[aria-disabled=true]')&&!e.inert&&getComputedStyle(e).opacity>.95&&!e.classList.contains('spent')});var e=l[k];if(!e)return null;
+var r=e.getBoundingClientRect(),far=r.top<4||r.bottom>innerHeight-4;if(far){e.scrollIntoView({block:'center',behavior:'instant'});r=e.getBoundingClientRect()}B.b=e;
+return {x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,h:r.height,far:far,black:e.classList.contains('am-black'),soft:e.classList.contains('am-soft'),over:e.classList.contains('am-over'),bg:getComputedStyle(e,'::before').backgroundColor,ink:e.querySelector('.am-label')?getComputedStyle(e.querySelector('.am-label')).webkitTextStrokeWidth:'',focus:document.activeElement===e,ring:e.matches(':focus-visible'),t:B.words(e),top:screenY+outerHeight-innerHeight,left:screenX,go:e.tagName=='A'}"""
+GREY="var B=window.__b,o=[];[].forEach.call(document.querySelectorAll('main button,main a.am-soft'),function(e){if(B.vis(e)&&!e.closest('.apx')&&(e.matches(':disabled,[aria-disabled=true]')||+getComputedStyle(e).opacity<.9))o.push(B.words(e)+' '+getComputedStyle(e).opacity)});return o"
+PLACES="var o=[];[].forEach.call(document.querySelectorAll('main h1,main h2,main p,main button,main img,main li,main .pic,main .card,main .board'),function(e,i){if(!e.__i)e.__i=i+1;if(__b.vis(e)){var r=e.getBoundingClientRect();o.push([e.__i,Math.round(r.left),Math.round(r.top+scrollY),Math.round(r.width),(e.id||e.className||e.tagName)+':'+e.textContent.replace(/\\s+/g,' ').trim().slice(0,22)])}});return o"
+def moved(a,b): m={x[0]:x for x in b}; return [f"{x[4]} by {m[x[0]][1]-x[1]},{m[x[0]][2]-x[2]}" for x in a if x[0] in m and (abs(m[x[0]][1]-x[1])>1 or abs(m[x[0]][2]-x[2])>1)][:6]
+def at_(p): return "%d %d"%(round(p["left"]+p["x"]),round(p["top"]+p["y"]))
+def wait_for(w,t=4,k=0):
+    end=time.time()+t
+    while time.time()<end:
+        try: p=js(FIND,w,k)
+        except JSError: p=None; js(BREC)
+        if p: return p
+        time.sleep(.03)
+    return None
+SEEN=[]
+def tell(F,E,name,p,kind):
+    """the way of one press: when it is seen, when the screen changes"""
+    d=[e[0] for e in E if e[1] in("pointerdown","keydown")]; 
+    if not d or not F: say(f"    {name}: nothing heard"); return
+    t0=d[0]; base=F[0][7]; held=[f[0]-t0 for f in F if f[0]>=t0 and (f[4]<.96 or f[3]) and f[1]]; deep=min([f[4] for f in F if f[0]>=t0 and f[1]] or [1]); ch=[f[0]-t0 for f in F if f[0]>t0 and (f[7]!=base or not f[1])]
+    before=[x for x in held if not ch or x<ch[0]]; SEEN.append((kind,len(before),held[0] if held else None,ch[0] if ch else None))
+    say(f"    press '{name}': seen after {held[0]:.0f} ms, {len(before)} frames before the change, face down to {deep:.2f}, screen changes after {ch[0]:.0f} ms" if held and ch else f"    press '{name}': seen {held[:1]} {len(before)} frames, face {deep:.2f}, change {ch[:1]}","" if before else "NOT SEEN BEFORE THE CHANGE")
+def press2(w,how="click",k=0,careful=True,hold=35,note=True):
+    p=wait_for(w,k=k)
+    if not p: say("    NOT FOUND",w,"|",js("return __b.sig()")); snap("not-found"); return None
+    if careful:
+        a=js(FIND,w,k); H("m %d %d"%(p["left"]+max(4,p["x"]-p["w"]/2-25),p["top"]+p["y"]+p["h"]/2+18),"w 60"); js("__b.b.blur&&0;return 1"); H("go 90 "+at_(p),"w 260"); h=js(FIND,w,k) or p
+        if p["black"]: say(f"    mouse on '{p['t'][:30]}': over {h['over']}, color {p['bg']} to {h['bg']}, ink {p['ink']} to {h['ink']}","" if h["over"] and h["bg"]!="rgb(21, 21, 21)" else "THE MOUSE IS NOT SEEN")
+    elif how!="same": H("m "+at_(p))
+    js("__b.f=[];__b.e=[];__b.on=true;return 1")
+    if how=="double": H("d","w 25","u","w 70","d 2","w 25","u 2")
+    elif how=="triple": H("d","w 25","u","w 70","d 2","w 25","u 2","w 70","d 3","w 25","u 3")
+    else: H("d",f"w {hold}","u")
+    return p
+def after(name,p,kind,wait=.75):
+    time.sleep(wait)
+    try: r=js("var B=window.__b;if(!B)return null;B.on=false;return [B.f,B.e]")
+    except JSError: r=None
+    if r is None: js(BREC); say(f"    press '{name}': a new page, {js('return document.title')[:50]}"); return None
+    if kind and p and p["black"]: tell(r[0],r[1],name,p,kind)
+    return r
+SEQ5={1:["Start","Found it","Can’t find it","I’m not sure","Behind my eyes","Can’t find it","A thought","#line","See both lines"],2:["Start"]+["Human","Next","Machine","Next"]*3+["Human","Next","Machine","See results"],3:["Lift out “It”","Lift out “The lightning”","Lift out “I” from “I am","Lift out “I” from “I feel","What does this mean?"],4:["Start","Show me","Next picture","Show me","Next picture","Show me","Go to part 2","Close all the gaps","What does this mean?"],5:["#black","#red","What does this mean?"]}
+COMES=("Human","Machine","Lift out “I” from “I feel","Show me","Close all the gaps","#red")
+def lines5(which,to):
+    p=js("var s=document.getElementById('stage'),k=document.getElementById(arguments[0]).querySelector('.knob').getBoundingClientRect(),t=s.getBoundingClientRect(),c=getComputedStyle(s),a=parseFloat(c.paddingTop),b=parseFloat(c.paddingBottom);if(k.top<0||t.bottom>innerHeight)s.scrollIntoView({block:'center',behavior:'instant'});k=document.getElementById(arguments[0]).querySelector('.knob').getBoundingClientRect();t=s.getBoundingClientRect();return [k.left+k.width/2,k.top+k.height/2,t.top+a+(t.height-a-b)*arguments[1]/10,screenX,screenY+outerHeight-innerHeight]",which,to)
+    H("m %d %d"%(p[3]+p[0],p[4]+p[1]),"w 120","d","w 40","go 300 %d %d"%(p[3]+p[0],p[4]+p[2]),"w 60","u"); time.sleep(.5)
+def go5(i,mode,pics=False):
+    """mode careful, fast, double, triple: one experiment from Start to its last screen, and the black button at the end"""
+    visit(F_+EXP5[i]+".html",1.6); js(BREC); say(f"  EXPERIMENT {i}, {mode}"); sigs=[js("return __b.sig()")]; g=js(GREY); g and say("    GREY",g)
+    for k,w in enumerate(SEQ5[i]):
+        if w=="#line":
+            time.sleep(.5); q=js("var r=document.getElementById('line').getBoundingClientRect();return [screenX+r.left+60,screenY+outerHeight-innerHeight+r.top+r.height/2]"); H("m %d %d"%tuple(q),"d","w 40","u","w 250",*[f"key {c}" for c in(34,49,3,31,32,45,2)]); time.sleep(.3); continue   # I found
+        if w[0]=="#": pl=js(PLACES); lines5(w[1:],4 if w=="#black" else 7); time.sleep(.6); m=moved(pl,js(PLACES)); mode=="careful" and m and say(f"    after {w} moved:",m); g=js(GREY); g and say("    GREY after",w,g); continue
+        black=w in("Start","Next","See results","Next picture","Go to part 2","What does this mean?","See both lines")
+        pl=js(PLACES) if mode=="careful" and w in COMES else None
+        p=press2(w,mode if mode in("double","triple") and black else "click",careful=mode=="careful" and black)
+        if not p: return
+        r=after(w,p,mode if black else None,{"careful":.9,"fast":.0,"double":1.15,"triple":1.3}[mode] if mode!="fast" else .22)
+        if mode!="fast": sigs.append(js("return __b.sig()"))
+        if mode=="careful":
+            g=js(GREY); g and say(f"    GREY after '{w}':",g)
+            if pl: time.sleep(.7); m=moved(pl,js(PLACES)); m and say(f"    after '{w}' moved:",m)
+            if pics or w in("Start",): snap(f"x{i}-{k:02d}")
+            o=js("var e=document.elementFromPoint(arguments[0],arguments[1]);e=e&&e.closest('button,a.am-soft');return e?[__b.words(e),e.classList.contains('am-over'),e.classList.contains('am-black')]:null",p["x"],p["y"])
+            if o: H("m %d %d"%(p["left"]+p["x"]+2,p["top"]+p["y"]+1),"w 180"); say(f"    under the resting mouse now '{o[0][:24]}' over {o[1]}, after a small move",js("var e=document.elementFromPoint(arguments[0],arguments[1]);e=e&&e.closest('button,a.am-soft');return e?e.classList.contains('am-over'):null",p["x"]+2,p["y"]+1))
+    time.sleep(.8); end=js("return __b.sig()"); say("    END:",end[:230]); snap(f"x{i}-{mode}-end")
+    w="Back to the essay" if i==5 else "Next experiment"
+    p=press2(w,"double" if mode in("double","triple") else "click",careful=mode=="careful"); 
+    if p: say(f"    '{p['t'][:44]}' at {round(p['y'])}, needed a scroll {p['far']}"); time.sleep(1.8 if mode!="fast" else 1.2); say("    then:",js("return location.pathname.split('/').pop()+location.hash+' '+document.title.slice(0,40)")); js(BREC)
+    return sigs
+def black():
+    window(0,25,1024,740)
+    A={i:go5(i,"careful",True) for i in (1,2,3,4,5)}; norm=lambda s: re.sub(r"\d:\d\d","",s)
+    globals()["CARE"]=A; say("  seen:",len([x for x in SEEN if x[1]]),"of",len(SEEN))
+def quickly():
+    window(0,25,1024,740)
+    for i in (1,2,3,4,5):
+        for r in range(2): go5(i,"fast")
+    say("  fast presses seen before the change:",len([x for x in SEEN if x[1]]),"of",len(SEEN),"| first frame, ms:",sorted(round(x[2]) for x in SEEN if x[2]),"| change, ms:",sorted(round(x[3]) for x in SEEN if x[3]))
+def twice():   # a double click must never skip a screen: the screens of the double walk beside those of the careful one
+    window(0,25,1024,740)
+    for i in (1,2,3,4,5):
+        a=go5(i,"careful"); 
+        for m in("double","triple"):
+            b=go5(i,m)
+            if a and b:
+                for k,(x,y) in enumerate(zip(a,b)):
+                    if re.sub(r"\d:\d\d|\d+\.\d+","",x)!=re.sub(r"\d:\d\d|\d+\.\d+","",y): say(f"    {m} DIFFERS at {k}: '{x[:150]}' against '{y[:150]}'")
+                say(f"    {m}: {len(b)} screens compared")
+def tab_to(w,most=60):
+    """Tab until the button has the ring. The ring that a page puts there itself counts as nought steps."""
+    for i in range(most):
+        p=js("var e=document.activeElement;return [window.__b?__b.words(e).slice(0,60):'',e.matches(':focus-visible'),e.tagName]")
+        if p[0].startswith(w) or (w[0]=="#" and js("return document.activeElement.id")==w[1:]): return i,p[1]
+        H("key 48 alt" if ALTTAB else "key 48"); time.sleep(.07)
+    return None,None
+ALTTAB=True
+def bykeys():
+    global ALTTAB
+    window(0,25,1024,740); visit(F_+EXP5[1]+".html",1.5); js(BREC); H("m 600 600","m 620 500"); seen=[]
+    for alt in(False,True):
+        for i in range(5): H("key 48 alt" if alt else "key 48"); time.sleep(.1); seen.append(js("return document.activeElement.tagName+':'+__b.words(document.activeElement).slice(0,20)"))
+        say("  Tab"+(" with Option" if alt else ""),seen); seen=[]
+    for key,code in(("Enter",36),("Space",49)):
+        for i in (1,2,3,4,5):
+            visit(F_+EXP5[i]+".html",1.5); js(BREC); say(f"  EXPERIMENT {i} by keys, {key}")
+            for w in SEQ5[i]:
+                if w=="#line": H(*[f"key {c}" for c in(34,49,3,31,32,45,2)]) if js("return document.activeElement.id")=="line" else (tab_to("#line"),H("key 34","key 45")); time.sleep(.3); continue
+                n,ring=tab_to(w if w[0]!="#" else w)
+                if n is None: say("    NOT REACHED by Tab:",w,"| on",js("return document.activeElement.outerHTML.slice(0,90)")); snap("keys-lost"); break
+                if w[0]=="#": H(*[f"key {125 if w=='#black' else 126}"]*3); time.sleep(.5); continue
+                p=js("var e=document.activeElement;__b.b=e;__b.f=[];__b.e=[];__b.on=true;return {black:e.classList.contains('am-black')}"); H(f"key {code}"); say(f"    '{w[:26]}' after {n} steps, ring {ring}"+("" if ring else " NO RING")); after(w,p,"keys",.95)
+            time.sleep(.6); say("    END:",js("return __b.sig()")[:160])
+    say("  key presses seen before the change:",len([x for x in SEEN if x[1]]),"of",len(SEEN))
+def filmb():   # a film of one round, for the eye
+    window(0,25,1024,740); f=os.path.abspath(OUT+"buttons.mov"); visit(F_+EXP5[4]+".html",1.5); js(BREC); q=subprocess.Popen(["screencapture","-v","-V","26","-C","-x",f]); time.sleep(2)
+    for w in SEQ5[4]+["Next experiment"]: press2(w); time.sleep(1.1)
+    q.wait(); sh("avconvert","--source",f,"--preset","PresetHighestQuality","--output",f.replace(".mov",".mp4"),"--replace",t=120)
+# job 4
+OTHER={"story":("did-ai-write-this/a-likely-story.html","humanizers","Humanize"),"talk":("artificial-mind-of-your-own/a-talking-machine-of-your-own.html","",""),"finch":("A-Salon-of-Witnesses/who-killed-aldous-finch.html","",""),"canon":("AI-future-canon/ai-future-canon.html","","")}
+def other():
+    window(0,25,1024,740)
+    for k,(path,h,b) in OTHER.items():
+        visit(path+("#"+h if h else ""),2.5); js(BREC); say("  PAGE",k); say("    its soft buttons:",js("var o={};[].forEach.call(document.querySelectorAll('.am-soft'),function(e){var t=__b.words(e).slice(0,34)+(__b.vis(e)?'':' (hidden)')+(e.classList.contains('am-black')?' BLACK':'');o[t]=(o[t]||0)+1});return o"))
+        say("    all buttons with Load more or Share:",js("var o=[];[].forEach.call(document.querySelectorAll('button'),function(e){var t=__b.words(e);if(/^(Load more|Share)/.test(t))o.push(t+' '+e.className+' '+(__b.vis(e)?'shown':'hidden'))});return o"))
+        for w in ["Load more","Share this"]+([b] if b else []):
+            for how in("click","double"):
+                c0=js("return [document.querySelectorAll('main li,.cr li,#readon li').length,[].filter.call(document.querySelectorAll('.cr-card,.cr li,li'),__b.vis).length,!!document.querySelector('#share-panel:popover-open')]"); p=press2(w,how)
+                if not p: continue
+                r=after(w,p,None,1.4); c1=js("return [document.querySelectorAll('main li,.cr li,#readon li').length,[].filter.call(document.querySelectorAll('.cr-card,.cr li,li'),__b.vis).length,!!document.querySelector('#share-panel:popover-open'),location.pathname.split('/').pop()]"); cl=len([e for e in (r or [[],[]])[1] if e[1]=="click"]); say(f"    {w} {how}: clicks {cl}, before {c0}, after {c1}"); snap(f"{k}-{w[:5]}-{how}")
+                H("key 53"); time.sleep(.6)
+                if not js("return location.pathname").endswith(path.split("/")[-1]): say("      LEFT THE PAGE"); visit(path,2.5); js(BREC)
+JOBS=dict(probe=probe,small=small,full=full,wide=wide,ground=ground,broken=broken,arrows=arrows,beside=beside,film=film,black=black,quickly=quickly,twice=twice,bykeys=bykeys,filmb=filmb,calm=lambda: say('  reduce motion',js("return matchMedia('(prefers-reduced-motion:reduce)').matches")),other=other)
 if __name__=="__main__":
     start()
     for j in sys.argv[1:]:
