@@ -130,12 +130,12 @@ plant('a-stretch-is-not-drawn', 'ReadingTests/testAnEssayCanBeReadToItsEnd', 'A 
 plant('quit-loses-place', 'ReadingTests/testAQuitKeepsThePlaceAndTheTextSize', "The reader's place is gone after a quit",
       ('App/Shell/AppModel.swift', 'if let d = try? Data(contentsOf: AppPaths.places), let', 'if TestSwitch.plant != "quit-loses-place", let d = try? Data(contentsOf: AppPaths.places), let'),
       says='another height|is not on the page')
-plant('place-written-late', 'ReadingTests/testAQuitKeepsThePlaceAndTheTextSize', 'The place that was told is written five seconds later: an app that ends in front has lost it',
-      ('App/Shell/AppModel.swift', 'let wait = 0.5 - Date()', 'let wait = (TestSwitch.plant == "place-written-late" ? 5.0 : 0.5) - Date()'),
+plant('place-on-the-way-is-dropped', 'ReadingTests/testAQuitKeepsThePlaceAndTheTextSize', 'The app keeps no place that the page tells on its way: one that ends in front right after a throw comes back where it stood before',
+      ('App/Reader/ReaderView.swift', '            model.places.pass(p)\n', '            if TestSwitch.plant != "place-on-the-way-is-dropped" { model.places.pass(p) }\n'),
       says='where the page was thrown to')
 plant('box-comes-back-late', 'ExperimentsTests/testTheMirrorSearchTakesATypedLineAndFilesIt', 'After a turn back the box of The Mirror Search goes under the bar, and is put back when all has been still for a while: the fault until 31 December',
       ('App/Reader/SiteWebView.swift', "stood !== null && back < 5)", 'stood !== null && back < \\(TestSwitch.plant == "box-comes-back-late" ? 0 : 5))'),
-      says='it stays there', on=('se',))
+      says='comes to rest once', on=('se',))
 plant('page-moves-a-point', 'ReadingTests/testAPageHoldsStillAfterItOpens', "The page moves by a point after it has opened: the owner's comment on build 11", says='with no finger on it', switches=('-uiTestingOld', 'NUDGE'))
 plant('back-is-60-points-off', 'LinksTests/testALinkToAnotherEssayComesBackToTheSamePoint', 'Coming back from a link, the page stands 60 points off',
       ('App/Reader/SiteWebView.swift', '            parent.onEvent(.navigate(route))\n            return .cancel\n', '            if TestSwitch.plant == "back-is-60-points-off" { webView.scrollView.contentOffset.y += 60 }\n            parent.onEvent(.navigate(route))\n            return .cancel\n'),
