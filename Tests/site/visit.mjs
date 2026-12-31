@@ -90,6 +90,57 @@ export async function hiddenText(t, id = 'site-hidden-text') {
   for (const x of r.lost.filter((y) => y.letters >= 12).slice(0, 8)) await t.fault(x.letters === 9999 ? `something over the page ${x.why} [${x.where} "${x.words}"]` : `${x.letters} of the page's ${r.letters} letters cannot be seen: this part ${x.why} [${x.where} "${x.words}"]`, { id, key: `UNSEEN ${x.why.replace(/\d+ percent/, '')} ${x.where} "${x.words.slice(0, 40)}"`, by: x.letters === 9999 ? undefined : x.letters, box: x.box });
 }
 
+// ---- the cards. Under the mouse and with the keyboard the picture of a card rises out of a paper pocket. A script finds the cards by the names of
+// their lists, and it says nothing where it finds none: on 30 December 2026 the five at the end of the experiments stood still for ten hours. So here a
+// card is what a reader sees, a framed link with a picture on the pink ground, and each page has a number that must be there at least.
+const FIND = (menu) => {
+  const pink = (c) => { const [r, g, b, a = 1] = c.match(/[\d.]+/g).map(Number); return a > .5 && r > 245 && r - g >= 4 && r - g < 20 && g > 230 && Math.abs(g - b) < 8; }, box = (e) => e.getBoundingClientRect(), drawn = (e) => [...e.querySelectorAll('*')].filter((x) => x.getClientRects().length).length;
+  const list = [...document.querySelectorAll('a[href]')].filter((e) => {
+    const img = e.querySelector('img'), s = getComputedStyle(e); if (!img || !!e.closest('#am-mini') !== menu || !e.checkVisibility() || !img.checkVisibility() || parseFloat(s.borderTopWidth) < .5 || s.borderTopStyle === 'none' || parseFloat(s.borderTopLeftRadius) < 6 || box(e).width < 60) return false;
+    for (let a = img.parentElement; a && a !== e.parentElement; a = a.parentElement) if (pink(getComputedStyle(a).backgroundColor)) return true; return false;
+  });
+  const at = (e) => box(e.querySelector('img')).top - box(e).top, rest = list.map((e) => [at(e), drawn(e)]);
+  window.siteTestCards = { list, up: (i) => at(list[i]) < rest[i][0] - 2 && drawn(list[i]) > rest[i][1], still: (i) => Math.abs(at(list[i]) - rest[i][0]) < .6 && drawn(list[i]) === rest[i][1] };
+  // The list nearest around each card: the script knows the cards by their lists, so a list rises or stands still as a whole.
+  const lists = [], near = (e) => e.closest('ol,ul') || e.parentElement; return list.map((e) => { const l = near(e); if (!lists.includes(l)) lists.push(l); return { name: e.textContent.replace(/\s+/g, ' ').trim().slice(0, 40), list: lists.indexOf(l) }; });
+};
+export async function cards(t, least, where, menu = false) {
+  // The mouse still lies where the last press was, and a card may have come under it. It has to be down again before its place is taken.
+  if (!t.touch) await t.p.mouse.move(3, await t.p.evaluate(() => innerHeight) - 3);
+  await t.rest(); for (let last = '', same = 0, k = 0; same < 3 && k < 40; k++) { const now = await t.p.evaluate(() => [...document.querySelectorAll('a[href] img')].map((i) => { const a = i.closest('a'); return Math.round((i.getBoundingClientRect().top - a.getBoundingClientRect().top) * 10) + '.' + [...a.querySelectorAll('*')].filter((x) => x.getClientRects().length).length; }).join()); same = now === last ? same + 1 : 0; last = now; await t.pause(120); }
+  const found = await t.p.evaluate(FIND, menu), names = found.map((x) => x.name); t.did('site-cards', 1 + names.length);
+  if (process.env.SITE_SHOW) console.log(`${names.length} cards ${where}: ${t.page} ${t.engine} ${t.width}`);
+  await t.expect(names.length >= least, `${names.length} cards with a picture stand ${where}, and ${least} are meant`, { id: 'site-cards', key: `FEW ${where}` });
+  if (t.width < 1000 || !names.length) return;
+  // The first, the middle and the last of each list. On two pages the mouse goes to every card.
+  const three = [...new Set(found.map((x) => x.list))].flatMap((l) => { const of = [...names.keys()].filter((i) => found[i].list === l); return [...new Set([of[0], of[of.length >> 1], of.at(-1)])]; }), all = EACH.includes(t.page) ? [...names.keys()] : three;
+  const go = (i) => t.p.evaluate((i) => { const e = siteTestCards.list[i]; e.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height * .7]; }, i), is = (how, i) => t.until(([how, i]) => window.siteTestCards[how](i), [how, i], 2500);
+  const away = async () => { await t.p.evaluate(() => document.activeElement?.blur()); await t.p.mouse.move(3, await t.p.evaluate(() => innerHeight) - 3); }, bad = { lift: [], down: [], key: [], move: [] };
+  const calm = await t.p.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const quiet = async () => { for (const i of three) { await t.p.mouse.move(...await go(i)); await t.pause(450); if (!await t.p.evaluate((i) => window.siteTestCards.still(i), i)) bad.move.push(names[i]); } await away(); };
+  if (!calm) {
+    for (const [k, i] of all.entries()) { await t.p.mouse.move(...await go(i), { steps: 2 }); if (!await is('up', i)) bad.lift.push(names[i]); if (k && !await is('still', all[k - 1])) bad.down.push(names[all[k - 1]]); if (bad.lift.length > 4) break; }
+    await away(); if (!bad.lift.length && !await is('still', all.at(-1))) bad.down.push(names[all.at(-1)]);
+    // The same for a reader with a keyboard.
+    if (!bad.lift.length) { await t.key('Tab', 120); for (const i of three) { await t.p.evaluate((i) => { document.documentElement.removeAttribute('data-ptr'); window.siteTestCards.list[i].focus(); }, i); if (!await is('up', i)) bad.key.push(names[i]); if (bad.key.length > 4) break; } await away(); await is('still', three.at(-1)); }
+    await t.p.emulateMedia({ reducedMotion: 'reduce' });
+  }
+  await quiet(); if (!calm) await t.p.emulateMedia({ reducedMotion: 'no-preference' });
+  for (const [k, says] of [['lift', 'does not rise under the mouse'], ['down', 'does not go down again when the mouse has left it'], ['key', 'does not rise for the keyboard'], ['move', 'moves for a reader who asked for less motion']]) for (const n of bad[k].slice(0, 5)) await t.fault(`the card "${n}" ${where} ${says}`, { id: 'site-cards', key: `${k} ${where} "${n}"` });
+}
+// How many cards a page has at least, once Load more was pressed: eleven articles at its end. Two pages have cards in the text as well. The menu has
+// seventeen, and sixteen where the page itself is one of them. The experiments show their four on the last screen: site-experiments goes there.
+const LEAST = { 'can-artificial-minds-feel/can-artificial-minds-feel.html': 20, 'folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html': 23 }, EACH = [THREE[1], 'can-artificial-minds-feel/can-artificial-minds-feel.html'];
+async function pageCards(t) {
+  const more = t.p.locator('button:visible').filter({ hasText: /^\s*Load more/ }).first(); if (await more.count()) { await t.press(more); await t.pause(500); }
+  await cards(t, LEAST[t.page] || (await t.at('.cr-list').count() ? 11 : 0), 'on the page');
+}
+async function menuCards(t) {
+  const more = t.at('#am-mini .am-more'); if (await more.isVisible()) await t.press(more);
+  const line = t.at('#am-mini button[aria-expanded="false"]'); if (await line.count() && await line.isVisible()) { await t.press(line); await t.pause(400); }
+  await cards(t, await t.at('#am-mini [aria-current=page]').count() ? 16 : 17, 'in the menu', true);
+}
+
 // The open menu, on every page: each word stays in its card, no card lies on another or runs out of the panel, each picture is there, and the end
 // can be reached. A line that folds, as Experiments, opens what it holds and closes it again.
 const FULL = async () => {
@@ -165,6 +216,7 @@ async function hands(t) {
     if (!await t.expect(ms < 1000, `${name} was pressed and ${ms === Infinity ? 'nothing opens' : `it opens only after ${Math.round(ms / 100) / 10} seconds`}`, { key: `SLOW ${name}` })) return;
     if (id === 'share-panel') { await t.press('#share-panel .sp-copy'); const own = ADDRESS + (t.page === 'index.html' ? '' : t.page), is = await t.p.evaluate(() => window.siteTestBar.copied); await t.expect(is === own, `Copy link copies ${is ? is.slice(0, 120) : 'nothing'}, and the page is ${own}`, { key: 'COPY' }); }
     if (id === 'am-mini' && [PHONE, COMPUTER].includes(`${t.engine} ${t.width}`)) await menu(t);
+    if (id === 'am-mini') await menuCards(t);
     await t.key('Escape', 400);
     if (id === 'am-mini' && `${t.engine} ${t.width}` === COMPUTER && ANY.includes(t.page)) await wideMenu(t);
   }
@@ -174,7 +226,7 @@ async function hands(t) {
 const BY_DESIGN = [['FAINT', '.hidden-line'], ['FAINT', '#fig-hidden-line > .hl-nw']];
 
 // Two engines at two widths, and Firefox once: layout is where the engines differ.
-const ALSO = ['site-layout', 'site-pictures', 'site-names', 'site-headings', 'site-contrast', 'site-way-back', 'site-hidden-text'];
+const ALSO = ['site-layout', 'site-pictures', 'site-names', 'site-headings', 'site-contrast', 'site-way-back', 'site-hidden-text', 'site-cards'];
 test('site-loads', { pages: (s) => s.pages, on: [PHONE, 'webkit 1280', 'chromium 375', COMPUTER, 'firefox 1280'], also: ALSO }, async (t) => {
   await t.open();
   const thrown = await t.readThrough(); if (thrown) await t.fault(`a reader who scrolls down is thrown back by ${thrown} points`, { key: 'THROWN' });
@@ -230,6 +282,7 @@ test('site-loads', { pages: (s) => s.pages, on: [PHONE, 'webkit 1280', 'chromium
   if (process.env.SITE_SHOW) console.log(`stood still ${stood} ms: ${t.page} ${t.engine} ${t.width}`);
   await t.expect(stood < 2000, `the page stood still for ${Math.round(stood / 100) / 10} seconds and answered nothing`, { key: 'FROZEN' });
   if ([PHONE, COMPUTER].includes(`${t.engine} ${t.width}`)) await hands(t);
+  await pageCards(t);
   if (t.asked.length > 2) await t.fault(`the visit counter was asked ${t.asked.length} times on one visit`, { shot: false });
 });
 
