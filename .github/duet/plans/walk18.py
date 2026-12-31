@@ -130,7 +130,7 @@ def likely(p=""):
 SHUTP=[w.T("sc",id="share-close",wait=2,settle=1,shot=False)]
 def foot(i="8",p="",rows=("Sources",)):
     a=w.newmenu(w.OPENP(i,p+"f-in",shot=False))+[w.END("ff",45,shot=False,settle=1.5)]
-    a+=one_(p+"share",shut=SHUTP,has="Share this article",type="button")
+    a+=one_(p+"share",shut=SHUTP,has="Share this article")
     for r in rows: a+=one_(p+"ap",rd=("Close",r),has=r,type="button")
     return a+one_(p+"load",has="Load more",type="button",quick=False)+[w.ROOT]
 def tryagain():
@@ -145,7 +145,14 @@ def widget(sizes,pad=False):
 P["press"]=[{"se":A_+likely(),"max":A_+foot(),"mini":pad_(A_+likely()),"duo":A_+foot()},
  {"se":foot("8")+tryagain(),"max":likely()+tryagain(),"mini":pad_(foot())+tryagain(),"duo":still_()},
  {"se":[w.FRESH]+widget([0,1]),"max":[w.FRESH]+widget([0,1,2]),"mini":pad_([w.FRESH]+widget([0,1,2,3])),"duo":[]}]
+def shareonly(i="4",p="s"): return w.newmenu(w.OPENP(i,p+"-in",shot=False))+[w.END("ff",45,shot=False,settle=1.5)]+one_(p+"share",shut=SHUTP,has="Share this article")
+P["mix4"]=[{"max":A_+shareonly()+likely(),"mini":pad_(A_+shareonly())+foot("8","n"),"duo":[w.QUIT("q"),w.HOST("motion","reduced")]+A_+shareonly()+likely("m")+[w.HOST("motion","full")]},
+ {"max":[w.FRESH]+widget([0,1,2]),"mini":[],"duo":tryagain()}]
 # ---- job 4: the whole app once more ----
+def sidetype():   # step 7 with the phone on its side from the start: is what one types in sight?
+    a=[]
+    for j in (1,2,3): a+=XP(1,"st%d"%j)+conv([y.T("s","Start",settle=1)]+y.steps1(6))+[w.ROT("left","st%d-side"%j,shot=False)]+conv([y.T("st%d-field"%j,type="field",settle=1.5,shot=True),y.V("type","st%d-t"%j,text="Half a line",settle=1.2,shot=True),y.V("type","st%d-t2"%j,text=" and then the rest of what I found when I looked",settle=1.2,shot=True)],side=True)+[w.ROT("portrait","st%d-up"%j)]
+    return a+[w.ROOT]
 def article(i,first=False):   # opened, read a little, left, opened again (the place kept), to its end, left, opened again
     n="a"+i; o=lambda m,**k: w.newmenu(w.OPENP(i,m,**k))
     return o(n+"-top")+[w.DOWN(n+"-d%d"%k,shot=False,settle=1.2) for k in range(4)]+[w.NUDGE(n+"-place",settle=1),w.ROOT]+o(n+"-kept")+[w.END(n+"-end",45,settle=1.8),w.ROOT]+o(n+"-again")+[w.ROOT]
@@ -182,7 +189,7 @@ D4=("se","max","mini","ipad")
 padded=lambda k,s: pad_(s) if k in("mini","ipad") else s
 P["whole1"]=[{k:padded(k,A_+arts(*(ART[0]+ART[2] if k in("se","mini") else ART[1]+ART[3]))) for k in D4},
  {k:padded(k,(tabsplace()+searches()) if k in("se","ipad") else (tabsplace()+gallery(k=="mini"))) for k in D4},
- {k:padded(k,gallery(k=="ipad") if k in("se","ipad") else searches()) for k in D4}]
+ {k:padded(k,gallery(k=="ipad") if k in("se","ipad") else searches()) for k in D4},{"se":sidetype(),"max":sidetype(),"mini":[],"ipad":[]}]
 def shares():
     a=w.newmenu(w.OPENP("10","h-in",shot=False))+[w.B("Share","h-art",settle=1.6,wait=2),LS("h-art-l"),w.B("Copy link","h-copied",settle=1.2),w.T("sc",id="share-close",wait=2,shot=False,settle=1),w.B("Share","h2",settle=1.4,wait=2,shot=False),w.B("More options","h-more",settle=2.5),{"do":"unshare","name":"away"},w.ROOT]
     a+=XP(4,"h-xp")+[w.B("Share","h-xp-share",settle=1.6,wait=2),LS("h-xp-l"),w.B("More options","h-xp-more",settle=2.5),{"do":"unshare","name":"away"},w.ROOT]
