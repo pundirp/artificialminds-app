@@ -5,7 +5,7 @@ out="$PWD/m54-out"; w="$PWD/.gate/w"; mkdir -p "$out" "$w"
 xcodebuild -version
 tool="$(xcode-select -p)/../Applications/Icon Composer.app/Contents/Executables/ictool"
 [ -x "$tool" ] || { echo "M54 no ictool"; exit 1; }
-"$tool" --version | head -5; "$tool" --help | head -80; "$tool" "$PWD/Gloss.icon" --export-image --help | head -80
+"$tool" --version | head -5; 
 python3 .github/m54/variants.py "$PWD/Gloss.icon" "$w"
 r() {  # ICON OUT STYLE W SCALE more...
   local icon="$1" name="$2" style="$3" n="$4" s="$5"; shift 5
@@ -13,13 +13,18 @@ r() {  # ICON OUT STYLE W SCALE more...
 }
 for v in "$w"/*.icon; do
   b="$(basename "$v" .icon)"
-  for st in Default Dark ClearLight ClearDark TintedLight TintedDark; do r "$v" "$b-$st" "$st" 1024 1; done
-  for p in "60 3" "60 2" "76 2" "83.5 2" "40 3" "40 2" "29 3" "29 2" "20 3" "20 2"; do set -- $p; r "$v" "$b-Default-$1@$2" Default "$1" "$2"; done
-  for a in 0 45 90 135 180 225 270 315; do r "$v" "$b-angle$a" Default 1024 1 --light-angle "$a"; done
+  for st in Default ClearLight ClearDark; do r "$v" "$b-$st" "$st" 1024 1; done
+  r "$v" "$b-26" Default 1024 1 --design-generation 26
+  for p in "60 3" "60 2" "29 2" "20 2"; do set -- $p; r "$v" "$b-Default-$1@$2" Default "$1" "$2"; done
 done
-for st in Dark ClearLight ClearDark TintedLight TintedDark; do for p in "60 3" "29 2"; do set -- $p; r "$w/a.icon" "a-$st-$1@$2" "$st" "$1" "$2"; done; done
+for v in b-turned h-scaled; do
+  for st in Dark TintedLight TintedDark; do r "$w/$v.icon" "$v-$st" "$st" 1024 1; done
+  for p in "76 2" "83.5 2" "40 3" "40 2" "29 3" "20 3"; do set -- $p; r "$w/$v.icon" "$v-Default-$1@$2" Default "$1" "$2"; done
+  for st in Dark ClearLight ClearDark TintedLight TintedDark; do for p in "60 3" "29 2" "20 2"; do set -- $p; r "$w/$v.icon" "$v-$st-$1@$2" "$st" "$1" "$2"; done; done
+done
+mkdir -p "$w/x"; cp -R "$w/b-turned.icon" "$w/x/Gloss.icon"
 mkdir -p "$w/car"
-xcrun actool "$PWD/Gloss.icon" --compile "$w/car" --app-icon Gloss --output-partial-info-plist "$w/car/Icon.plist" --platform iphoneos --target-device iphone --target-device ipad --minimum-deployment-target 26.0 --output-format human-readable-text
+xcrun actool "$w/x/Gloss.icon" --compile "$w/car" --app-icon Gloss --output-partial-info-plist "$w/car/Icon.plist" --platform iphoneos --target-device iphone --target-device ipad --minimum-deployment-target 26.0 --output-format human-readable-text
 echo "M54 actool ended with $?"
 ls -l "$w/car"; plutil -p "$w/car/Icon.plist"; cp "$w/car"/*.png "$out/" 2> /dev/null
 xcrun assetutil --info "$w/car/Assets.car" | python3 -u Tests/gate/scrub.py > "$out/assets.json"
