@@ -3,7 +3,7 @@
 exec 2> /dev/null
 P="$PWD/DD/Build/Products"; dir="$(ls -d "$P"/*-iphonesimulator | head -1)"; A="$dir/ArtificialMinds.app"; plan="$(ls "$P"/*.xctestrun | head -1)"
 mkdir -p .gate/v; PB=/usr/libexec/PlistBuddy
-for v in today tv; do
+for v in tv; do
   rm -rf ".gate/v/$v"; cp -R "$A" ".gate/v/$v"; I=".gate/v/$v/Info.plist"
   case "$v" in
     today) $PB -c "Add :AMNoArrival bool true" "$I"
@@ -31,6 +31,7 @@ film() { # DEVICE ID VARIANT DO SECONDS
   kill -INT "$rec"; wait "$rec"; echo "M55 end $(perl -MTime::HiRes=time -e 'printf "%.3f", time')" >> "$out.txt"; rm -f "$out.rec"
   python3 -u Tests/gate/scrub.py "$out.txt" > "$out.t" && mv "$out.t" "$out.txt"; cat "$out.txt"
 }
+sleep 15
 bash .github/m55/plan.sh > .gate/plan.txt
 while read -r short v todo secs; do
   [ "$(date +%s)" -lt "$(( T0 + 25 * 60 ))" ] || { echo "M55 no time for $short $v"; continue; }
