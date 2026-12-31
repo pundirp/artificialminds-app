@@ -1,7 +1,7 @@
-Brief 17: larger text in Safari
+Brief 17: the live menu by finger, second walk
 app: artificial-minds.org, live
-devices: max se ipad mini
+devices: se max duo mini
 site: e2a408ebdadc69e6f416835865ac117331d887a3
-wait: 900
-where: hosted
-try: 025219
+wait: 60
+where: mac
+try: 025334

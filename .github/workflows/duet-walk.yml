@@ -35,7 +35,7 @@ jobs:
     runs-on: ${{ fromJSON(needs.plan.outputs.on) }}
     timeout-minutes: ${{ fromJSON(needs.plan.outputs.minutes) }}
     concurrency:
-      group: duet-walk-${{ needs.plan.outputs.where }}
+      group: duet-web-${{ needs.plan.outputs.where }}
       cancel-in-progress: false
     env:
       WHERE: ${{ needs.plan.outputs.where }}
