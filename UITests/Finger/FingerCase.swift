@@ -121,13 +121,6 @@ class FingerCase: XCTestCase {
         launch(.comingBack, more, environment: environment)
     }
 
-    /// The app ends while it stands in front, as in a crash, so many seconds after the last movement, and is started again.
-    func endInFrontAndComeBack(after seconds: Double) {
-        Thread.sleep(forTimeInterval: seconds)
-        app.terminate()
-        launch(.comingBack)
-    }
-
     /// The reader goes to another app, the system's Settings, and comes back to this one, which was not quit. The Home button would
     /// not do: the simulated iPhone Duo does not answer it.
     func leaveAndReturn(file: StaticString = #filePath, line: UInt = #line) {

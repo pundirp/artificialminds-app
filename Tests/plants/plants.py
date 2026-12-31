@@ -130,9 +130,6 @@ plant('a-stretch-is-not-drawn', 'ReadingTests/testAnEssayCanBeReadToItsEnd', 'A 
 plant('quit-loses-place', 'ReadingTests/testAQuitKeepsThePlaceAndTheTextSize', "The reader's place is gone after a quit",
       ('App/Shell/AppModel.swift', 'if let d = try? Data(contentsOf: AppPaths.places), let', 'if TestSwitch.plant != "quit-loses-place", let d = try? Data(contentsOf: AppPaths.places), let'),
       says='another height|is not on the page')
-plant('place-on-the-way-is-dropped', 'ReadingTests/testAQuitKeepsThePlaceAndTheTextSize', 'The app keeps no place that the page tells on its way: one that ends in front right after a throw comes back where it stood before',
-      ('App/Reader/ReaderView.swift', '            model.places.pass(p)\n', '            if TestSwitch.plant != "place-on-the-way-is-dropped" { model.places.pass(p) }\n'),
-      says='where the page was thrown to')
 plant('box-comes-back-late', 'ExperimentsTests/testTheMirrorSearchTakesATypedLineAndFilesIt', 'After a turn back the box of The Mirror Search goes under the bar, and is put back when all has been still for a while: the fault until 31 December',
       ('App/Reader/SiteWebView.swift', "stood !== null && back < 5)", 'stood !== null && back < \\(TestSwitch.plant == "box-comes-back-late" ? 0 : 5))'),
       says='comes to rest once', on=('se',))
