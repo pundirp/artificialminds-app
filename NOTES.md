@@ -529,7 +529,7 @@ What the workflow does (`.github/workflows/testflight.yml`, run by hand only, un
 Needed from the owner:
 1. A **team** App Store Connect API key with the **Admin** role, as three repository secrets: `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`. The steps are in sitting 4, "TestFlight lane".
 2. The app record in App Store Connect (bundle ID `org.artificial-minds.app`, name Artificial Minds), unless it exists.
-3. The final app icon (1024 by 1024, no transparency). The stand-in is the website's brain drawing on white.
+3. The final app icon (1024 by 1024, no transparency). The stand-in is the website's brain drawing on white. (Since 31 December 2026 it is Gloss: see "The app icon is Gloss".)
 4. Then: Actions, TestFlight, Run workflow. The build appears in TestFlight after Apple's processing (internal testers need no review).
 
 Already in place:
@@ -548,7 +548,7 @@ Not yet done:
 
 1. **The iPhone Duo keeps Apple's own side rail (option A).** No longer provisional.
 2. **"Send a message" opens the About page's form in Safari.** Final. The privacy label stays "Data Not Collected" (version 1 counts no visits, the owner's decision of 15 December 2026; "Data Not Linked to You" is kept in APP-PRIVACY.md, section D, for the release that turns counting on). On a device the row opens Safari whatever the counting line says; test builds open nothing (BuildFlags' `openMessageForm`). The app's own form (`MessageView`) stays in the code behind `Provisional.messageRoute = .inApp`, unused.
-3. **The brain drawing is the app icon.** Approved. The icon set was checked: light, dark and tinted, each 1024 by 1024 RGB with no alpha, in one single-size set (`App/Resources/Assets.xcassets/AppIcon.appiconset`). The dark one is the drawing in light lines on black; the tinted one is grey lines on black, which the system tints. Apple forbids transparency in the light icon only; none of the three has an alpha channel.
+3. **The brain drawing was the app icon** until Astra's paper brain on red, and since 31 December 2026 it is Gloss (see "The app icon is Gloss"). At that time: approved. The icon set was checked: light, dark and tinted, each 1024 by 1024 RGB with no alpha, in one single-size set (`App/Resources/Assets.xcassets/AppIcon.appiconset`). The dark one is the drawing in light lines on black; the tinted one is grey lines on black, which the system tints. Apple forbids transparency in the light icon only; none of the three has an alpha channel.
 
 **TestFlight, checked against the workflow:**
 - Bundle IDs: `org.artificial-minds.app` and `org.artificial-minds.app.widget`.
@@ -1314,6 +1314,20 @@ on to Messages. It was tried and left out: whatever stands in that field may lea
 The site commit 6239eff changed one page, Who Killed Aldous Finch?. As a card comes into sight a pin is fastened on it, once, and a pencil crosses out Ellen's first time. It is the page's
 own script and runs in the app as it is: nothing of it stands in Swift, `reader.js` or `reader.css`. With Reduce Motion it does nothing.
 Every page check opens the pages with Reduce Motion, so none of them saw this script. `kept-places.mjs` has one state with motion now (`PINS`).
+
+## The app icon is Gloss, 31 December 2026
+
+`Gloss.icon` at the top of the repository is Astra's red television, in the layered form of Apple's Icon Composer: seven pictures of 1024 by 1024 in four groups, and `icon.json`.
+`project.yml` names the file and the icon (`ASSETCATALOG_COMPILER_APPICON_NAME: Gloss`). The old set `AppIcon`, the paper brain on red, is out of the app: Xcode takes one
+icon by its name, and git keeps the other. Older drawings that these notes call the app icon are history.
+- **In `icon.json` the first group, and the first layer of a group, is the front one.** The file came with its lists the other way round. The black screen then lay over the eyes, and
+  Apple's tools drew an empty television without a word. The lists were turned round, and no picture was changed.
+- To see it as Apple draws it, on a Mac: `ictool`, inside Xcode in `Contents/Applications/Icon Composer.app/Contents/Executables`, takes `Gloss.icon --export-image --platform iOS
+  --rendition Default --width 1024 --height 1024 --scale 1 --output-file <file>`. The other renditions are Dark, ClearLight, ClearDark, TintedLight and TintedDark. `--design-generation 26`
+  shows iOS 26. The pictures are in Display P3: a viewer that passes over the profile shows the red too pale.
+- Xcode makes the rest from the same file: flat pictures of 1024 without transparency for light, dark and tinted, which the App Store takes, and the small ones.
+- The system moves the light on the edges of the glass layers when an iPhone is tilted. The highlights that are painted on the shell and the screen, the eyes and the pupils stand still.
+  No setting of ours steers it, a simulator does not show it, and Reduce Motion or Low Power Mode may stop it.
 
 ## The dates of the list, 31 December 2026
 

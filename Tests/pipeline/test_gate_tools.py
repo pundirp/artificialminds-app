@@ -177,11 +177,12 @@ class ScanRun(unittest.TestCase):
 class ReleaseBuild(Folder):
     PROGRAM = b"\xcf\xfa\xed\xfe" + b"\0" * 20
 
-    def app(self, main=b"code", icon=True):
+    def app(self, main=b"code", icon="Gloss", pad="Gloss"):
         app = os.path.join(self.root, "A.app")
         self.put("A.app/ArtificialMinds", self.PROGRAM + main)
         self.put("A.app/" + release_build.WIDGET + "/TodaysPictureWidget", self.PROGRAM)
-        self.put("A.app/Info.plist", plistlib.dumps({"CFBundleIcons": {}} if icon else {"A": 1}))
+        self.put("A.app/Info.plist", plistlib.dumps({key: {"CFBundlePrimaryIcon": {"CFBundleIconName": name}} if name else {}
+                                                        for key, name in (("CFBundleIcons", icon), ("CFBundleIcons~ipad", pad))}))
         self.put("A.app/" + release_build.WIDGET + "/Info.plist", plistlib.dumps({"NSExtension": {"NSExtensionPointIdentifier": "w"}}))
         self.put("A.app/Assets.car", b"x")
         for name in ("posters.json", "Assets.car"):
@@ -202,7 +203,13 @@ class ReleaseBuild(Folder):
         self.assertIn("ArtificialMinds holds the test switch -uiTestingOffline", out)
 
     def test_no_icon_and_no_program(self):
-        self.assertIn("names no icon", self.look(self.app(icon=False))[1])
+        self.assertIn("names no icon for the iPhone", self.look(self.app(icon=None))[1])
+        status, out = self.look(self.app(pad=None))
+        self.assertEqual((status, out.count("names no icon")), (1, 1), out)
+        self.assertIn("names no icon for the iPad", out)
+        status, out = self.look(self.app(icon="AppIcon"))
+        self.assertEqual(status, 1)
+        self.assertIn("the app's icon for the iPhone is AppIcon, not Gloss", out)
         app = self.app()
         os.remove(os.path.join(app, "Assets.car"))
         os.remove(os.path.join(app, release_build.WIDGET, "TodaysPictureWidget"))
