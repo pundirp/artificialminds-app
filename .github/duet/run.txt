@@ -1,9 +1,9 @@
-Brief 22, job 1: the first look
+Brief 22, job 1: the first look, on GitHub's Mac
 app: 035b44c
-devices: se max duo mini
+devices: se mini
 commit: 035b44c80794aa531682536c53b823200746749d
 site: 2c2e3588185cf8874196ac2c2dd738f9b0e0c07e
-wait: 420
-where: mac
+wait: 900
+where: hosted
 apps: tip=3a905e3ed10aab24a0a1a3533e2954d8d8e73f61
-try: 215548
+try: 215626
