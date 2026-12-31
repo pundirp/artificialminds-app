@@ -113,7 +113,7 @@ plant('sheet-with-a-title-of-its-own', 'sheets-shared-parts', 'Contents draws it
 plant('logo-scrolls-by-swiftui', 'HomeTests/testHomeReachesItsTopWhileACardOpens', "The logo closes the card and asks SwiftUI for the scroll, which it now and then drops: the fault until 31 December",
       ('App/Home/HomeView.swift', '                list.go(to: .top, reduceMotion ? .atOnce : r.collapse ? .withACard : .usual) { model.homeTopCard = nil }\n',
        '                if TestSwitch.plant == "logo-scrolls-by-swiftui" {\n                    DispatchQueue.main.async { withAnimation(r.collapse ? Theme.change(HomeMotion.open) : .default) { proxy.scrollTo(BackToTop.anchor, anchor: .top) } }\n                    return\n                }\n                list.go(to: .top, reduceMotion ? .atOnce : r.collapse ? .withACard : .usual) { model.homeTopCard = nil }\n'),
-      says='Home stands at its top after a tap')
+      says='Home stands at its top after a tap', on=('se',))
 plant('home-words-dead', 'HomeTests/testACardOpensAndItsWordsOpenTheEssay', "A tap on the open card's words does nothing",
       ('App/Home/HomeView.swift', 'Button { drag.tap { open() } } label: { Color.clear', 'Button { drag.tap { if TestSwitch.plant != "home-words-dead" { open() } } } label: { Color.clear'),
       says='it did not come')
