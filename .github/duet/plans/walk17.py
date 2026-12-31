@@ -6,16 +6,17 @@ AT={"home":("index.html","Artificial Minds, home"),"feel":(PAGE[0],"Can artifici
  "truck":("feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html","Artificial Minds, home"),"c1":(PAGE[1],"Artificial Minds, home"),"c5":(PAGE[5],"Artificial Minds, home"),"about":("about/about.html","Artificial Minds, home")}
 def GO(k,n=None,**k2): return V("live",n or "go-"+k,path=AT[k][0],has=AT[k][1],settle=1.6,**k2)
 SKIP=[V("live","skip",path="index.html#toggle-goatcounter",settle=3,shot=True),V("chrome","skip-l",settle=0),V("bar","skip-close",any=["Close","OK"],wait=5,settle=1)]
-MENU=lambda n,**k: T(n,"Menu",type="button",**dict(dict(settle=.9,shot=True),**k))
+MENU=lambda n,**k: V("burger",n,**dict(dict(settle=.9,shot=True),**k))
 M=lambda n,**k: V("menu",n,**dict(dict(settle=0),**k))
 IN=lambda n,h=None,**k: T(n,zone="Site",**dict(dict(settle=.9,shot=True),**(dict(has=h) if h else {}),**k))
 EXPL=lambda n,**k: IN(n,"Experiments",type="button",**k)
 MORE=lambda n,**k: IN(n,"Load more",type="button",**k)
 UPS=lambda n,k=1,**o: [DOWN(n+"-u%d"%i,**dict(dict(shot=i==k-1,settle=.7,x1=.5,x2=.5,y1=.72,y2=.22),**o)) for i in range(k)]
 DNS=lambda n,k=1,**o: [DOWN(n+"-d%d"%i,**dict(dict(shot=False,settle=.7,y1=.3,y2=.8),**o)) for i in range(k)]
-MARK=lambda k: V("mark","mark",**{"as":k})
-MOVED=lambda k,n: V("moved",n,**{"as":k})
-def look(k,first=False):   # one page: open, to the foot, the line, Load more, the last card, close with the X
+MARK=lambda k: S("mark-"+k)     # the page before the menu, and after it: the two pictures are laid over each other here
+MOVED=lambda k,n: S(n,settle=.6)
+def look(k,first=False):
+    first=False   # one page: open, to the foot, the line, Load more, the last card, close with the X
     a=[GO(k),DOWN(k+"-scroll",y1=.7,y2=.3,speed=500,hold=.2,settle=1.2,shot=False),MARK(k),MENU(k+"-open",list=first),M(k+"-m0")]+UPS(k+"-foot",2)+[M(k+"-m1")]
     if k in ("law","truck","about"): a+=[EXPL(k+"-line"),M(k+"-m2")]+UPS(k+"-foot2",1)+[M(k+"-m3"),EXPL(k+"-line2"),M(k+"-m4")]
     a+=DNS(k+"-top",3)+[MORE(k+"-more"),M(k+"-m5")]

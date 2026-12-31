@@ -72,6 +72,16 @@ final class DuetSafari: XCTestCase {
         for _ in 0..<3 { if let s = try? webview().snapshot() { gather(s, &out); if !out.isEmpty { return out } }; nap(0.4) }
         return out
     }
+    /// The open menu alone: its own branch of the tree, so that a long essay behind it costs no time.
+    private func sheet(_ z: String) -> [Item] {
+        for _ in 0..<2 {
+            let q = webview().descendants(matching: .other).matching(NSPredicate(format: "label == %@", z)).firstMatch
+            if q.exists, let s = try? q.snapshot() { var out: [Item] = []; gather(s, &out, zone: z); if !out.isEmpty { return out } }; nap(0.3)
+        }
+        return []
+    }
+    private var kept: CGRect?
+    private func clearNow() -> CGRect { if let k = kept { return k }; let c = clearPart(); kept = c; return c }
     private func chrome() -> [Item] { var out: [Item] = []; if let s = try? safari.snapshot() { gather(s, &out, skipWeb: true) }; return out }
     private var window: CGRect { duoOpen ? webview().frame : safari.frame }
     /// The part of the window that no bar of Safari lies on, and no keyboard.
@@ -104,7 +114,7 @@ final class DuetSafari: XCTestCase {
     private func spec(_ s: [String: Any]) -> String { ["label", "has", "type", "nth"].compactMap { k in s[k].map { "\(k)=\($0)" } }.joined(separator: " ") }
     private func find(_ s: [String: Any]) -> Item? {
         let end = Date().addingTimeInterval(num(s, "wait", 5)), nth = Int(num(s, "nth", 0))
-        repeat { let r = match(s, page()); if r.count > nth { return r[nth] }; nap(0.25) } while Date() < end
+        repeat { let r = match(s, (s["zone"] as? String).map(sheet) ?? page()); if r.count > nth { return r[nth] }; nap(0.25) } while Date() < end
         return nil
     }
 
@@ -139,7 +149,7 @@ final class DuetSafari: XCTestCase {
     private func bring(_ s: [String: Any], _ i: Item) -> (Item, String) {
         var it = i, words = ""
         for k in 0..<8 {
-            let c = clearPart(), y = it.frame.midY
+            let c = s["zone"] == nil ? clearPart() : clearNow(), y = it.frame.midY
             if y > c.minY + 4 && y < c.maxY - 4 { return (it, words) }
             if k == 0 { words = " | NEEDED A SCROLL: \(box(it.frame)), clear part \(box(c))" }
             scrollDrag(c.midY - y); guard let again = find(s) else { break }; it = again
@@ -207,7 +217,13 @@ final class DuetSafari: XCTestCase {
 
     private func perform(_ verb: String, _ s: [String: Any], _ name: String) -> String {
         switch verb {
+        case "burger":   // the Menu button, at its known place at the right of the site's band: no search through the page
+            let b = webview().buttons["Menu"].firstMatch; guard b.waitForExistence(timeout: 6) else { return "NOT FOUND Menu" }
+            let i = Item(kind: .button, label: "Menu", value: "", id: "", frame: b.frame, on: true, chosen: false, inside: false)
+            kept = nil; let c = clearNow(); if i.frame.midY < c.minY { return "THE BAND IS AWAY \(line(i)), clear \(box(c))" }
+            point(CGPoint(x: i.frame.midX, y: i.frame.midY)).tap(); return "tap \(line(i)), clear part \(box(c))"
         case "open", "live":
+            kept = nil
             let t = s["path"] as? String ?? ""
             let r = host((verb == "open" ? "browse " : "live ") + t)
             _ = safari.wait(for: .runningForeground, timeout: 15)
@@ -267,7 +283,7 @@ final class DuetSafari: XCTestCase {
             if let w = s["bar"] as? String { guard let i = chrome().first(where: { $0.id == w && $0.frame.width > 4 }) else { return "NOT FOUND in the bars" }; spots[k] = CGPoint(x: i.frame.midX, y: i.frame.midY); return "\(k) at \(box(i.frame))" }
             guard let i = find(s) else { return "NOT FOUND \(spec(s))" }; spots[k] = CGPoint(x: i.frame.midX, y: i.frame.midY); return "\(k): \(line(i))"
         case "menu":    // the open menu, or the five cards of a page: every row of cards, the line, Load more, and what lies under a bar
-            let z = s["zone"] as? String ?? "Site", all = page().filter { $0.zone == z }, w = window, c = clearPart()
+            let z = s["zone"] as? String ?? "Site", all = sheet(z), w = window, c = clearNow()
             if all.isEmpty { return "NO '\(z)' on the page" }
             var seen = Set<String>(), rows: [(CGFloat, [Item])] = []
             for i in all where i.frame.width > 1 && i.frame.height > 1 && (i.kind == .link || i.label.contains("You are here") || (i.inside == false && i.kind == .other && i.on && i.frame.height > 60 && i.frame.width < 260 && !i.label.isEmpty)) {
@@ -322,10 +338,10 @@ final class DuetSafari: XCTestCase {
         case "clear": safari.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: Int(num(s, "n", 30)))); return "cleared"
         case "keyboard": let k = safari.keyboards.firstMatch; return k.exists ? "up \(box(k.frame)), clear part \(box(clearPart()))" : "NOT up"
         case "rotate":
-            let o: [String: UIDeviceOrientation] = ["portrait": .portrait, "left": .landscapeLeft, "right": .landscapeRight]
+            kept = nil; let o: [String: UIDeviceOrientation] = ["portrait": .portrait, "left": .landscapeLeft, "right": .landscapeRight]
             XCUIDevice.shared.orientation = o[s["to"] as? String ?? "portrait"] ?? .portrait; return "turned to \(s["to"] ?? "")"
         case "duo":
-            guard let pose = NSClassFromString("AMDuetPose") as? NSObject.Type else { return "no pose helper" }
+            kept = nil; guard let pose = NSClassFromString("AMDuetPose") as? NSObject.Type else { return "no pose helper" }
             _ = pose.perform(NSSelectorFromString("pose:"), with: NSNumber(value: num(s, "degrees", 180))); duoOpen = num(s, "degrees", 180) > 90
             return "hinge \(num(s, "degrees", 180)), window \(box(window)), \(XCUIScreen.screens.count) screens"
         case "words": return ((NSClassFromString("AMDuetFinger") as? NSObject.Type)?.perform(NSSelectorFromString("words"))?.takeUnretainedValue() as? String) ?? "none"

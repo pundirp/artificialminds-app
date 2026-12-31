@@ -43,18 +43,17 @@
 "hold": 0.2
 },
 {
-"do": "mark",
-"name": "mark",
-"as": "home"
+"do": "shot",
+"name": "mark-home",
+"settle": 0.3,
+"shot": true
 },
 {
-"do": "tap",
+"do": "burger",
 "name": "home-open",
-"label": "Menu",
-"type": "button",
 "settle": 0.9,
 "shot": true,
-"list": true
+"list": false
 },
 {
 "do": "menu",
@@ -194,17 +193,16 @@
 "settle": 0.7
 },
 {
-"do": "tap",
+"do": "burger",
 "name": "home-x",
-"label": "Menu",
-"type": "button",
 "settle": 0.9,
 "shot": true
 },
 {
-"do": "moved",
+"do": "shot",
 "name": "home-moved",
-"as": "home"
+"settle": 0.6,
+"shot": true
 },
 {
 "do": "menu",
@@ -212,10 +210,8 @@
 "settle": 0
 },
 {
-"do": "tap",
+"do": "burger",
 "name": "home-again",
-"label": "Menu",
-"type": "button",
 "settle": 0.9,
 "shot": true
 },
@@ -225,10 +221,8 @@
 "settle": 0
 },
 {
-"do": "tap",
+"do": "burger",
 "name": "home-x2",
-"label": "Menu",
-"type": "button",
 "settle": 0.9,
 "shot": false
 },
@@ -253,18 +247,17 @@
 "hold": 0.2
 },
 {
-"do": "mark",
-"name": "mark",
-"as": "law"
+"do": "shot",
+"name": "mark-law",
+"settle": 0.3,
+"shot": true
 },
 {
-"do": "tap",
+"do": "burger",
 "name": "law-open",
-"label": "Menu",
-"type": "button",
 "settle": 0.9,
 "shot": true,
-"list": true
+"list": false
 },
 {
 "do": "menu",
@@ -458,17 +451,16 @@
 "settle": 0.7
 },
 {
-"do": "tap",
+"do": "burger",
 "name": "law-x",
-"label": "Menu",
-"type": "button",
 "settle": 0.9,
 "shot": true
 },
 {
-"do": "moved",
+"do": "shot",
 "name": "law-moved",
-"as": "law"
+"settle": 0.6,
+"shot": true
 },
 {
 "do": "menu",
@@ -476,10 +468,8 @@
 "settle": 0
 },
 {
-"do": "tap",
+"do": "burger",
 "name": "law-again",
-"label": "Menu",
-"type": "button",
 "settle": 0.9,
 "shot": true
 },
@@ -489,10 +479,674 @@
 "settle": 0
 },
 {
-"do": "tap",
+"do": "burger",
 "name": "law-x2",
-"label": "Menu",
-"type": "button",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "live",
+"name": "go-feel",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html",
+"has": "Can artificial minds feel",
+"settle": 1.6
+},
+{
+"do": "drag",
+"name": "feel-scroll",
+"x1": 0.5,
+"y1": 0.7,
+"x2": 0.5,
+"y2": 0.3,
+"plain": true,
+"speed": 500,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "shot",
+"name": "mark-feel",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "burger",
+"name": "feel-open",
+"settle": 0.9,
+"shot": true,
+"list": false
+},
+{
+"do": "menu",
+"name": "feel-m0",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "feel-foot-u0",
+"x1": 0.5,
+"y1": 0.72,
+"x2": 0.5,
+"y2": 0.22,
+"plain": true,
+"speed": 1200,
+"shot": false,
+"settle": 0.7
+},
+{
+"do": "drag",
+"name": "feel-foot-u1",
+"x1": 0.5,
+"y1": 0.72,
+"x2": 0.5,
+"y2": 0.22,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.7
+},
+{
+"do": "menu",
+"name": "feel-m1",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "feel-top-d0",
+"x1": 0.5,
+"y1": 0.3,
+"x2": 0.5,
+"y2": 0.8,
+"plain": true,
+"speed": 1200,
+"shot": false,
+"settle": 0.7
+},
+{
+"do": "drag",
+"name": "feel-top-d1",
+"x1": 0.5,
+"y1": 0.3,
+"x2": 0.5,
+"y2": 0.8,
+"plain": true,
+"speed": 1200,
+"shot": false,
+"settle": 0.7
+},
+{
+"do": "drag",
+"name": "feel-top-d2",
+"x1": 0.5,
+"y1": 0.3,
+"x2": 0.5,
+"y2": 0.8,
+"plain": true,
+"speed": 1200,
+"shot": false,
+"settle": 0.7
+},
+{
+"do": "tap",
+"name": "feel-more",
+"zone": "Site",
+"settle": 0.9,
+"shot": true,
+"has": "Load more",
+"type": "button"
+},
+{
+"do": "menu",
+"name": "feel-m5",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "feel-foot3-u0",
+"x1": 0.5,
+"y1": 0.72,
+"x2": 0.5,
+"y2": 0.22,
+"plain": true,
+"speed": 1200,
+"shot": false,
+"settle": 0.7
+},
+{
+"do": "drag",
+"name": "feel-foot3-u1",
+"x1": 0.5,
+"y1": 0.72,
+"x2": 0.5,
+"y2": 0.22,
+"plain": true,
+"speed": 1200,
+"shot": false,
+"settle": 0.7
+},
+{
+"do": "drag",
+"name": "feel-foot3-u2",
+"x1": 0.5,
+"y1": 0.72,
+"x2": 0.5,
+"y2": 0.22,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.7
+},
+{
+"do": "menu",
+"name": "feel-m6",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "feel-past-u0",
+"x1": 0.5,
+"y1": 0.72,
+"x2": 0.5,
+"y2": 0.22,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.7
+},
+{
+"do": "burger",
+"name": "feel-x",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "shot",
+"name": "feel-moved",
+"settle": 0.6,
+"shot": true
+},
+{
+"do": "menu",
+"name": "feel-shut",
+"settle": 0
+},
+{
+"do": "burger",
+"name": "feel-again",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "menu",
+"name": "feel-m7",
+"settle": 0
+},
+{
+"do": "burger",
+"name": "feel-x2",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "live",
+"name": "go-c1",
+"path": "can-artificial-minds-feel/c01-mirror-search.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "drag",
+"name": "c1-scroll",
+"x1": 0.5,
+"y1": 0.7,
+"x2": 0.5,
+"y2": 0.3,
+"plain": true,
+"speed": 500,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "shot",
+"name": "mark-c1",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "burger",
+"name": "c1-open",
+"settle": 0.9,
+"shot": true,
+"list": false
+},
+{
+"do": "menu",
+"name": "c1-m0",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "c1-foot-u0",
+"x1": 0.5,
+"y1": 0.72,
+"x2": 0.5,
+"y2": 0.22,
+"plain": true,
+"speed": 1200,
+"shot": false,
+"settle": 0.7
+},
+{
+"do": "drag",
+"name": "c1-foot-u1",
+"x1": 0.5,
+"y1": 0.72,
+"x2": 0.5,
+"y2": 0.22,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.7
+},
+{
+"do": "menu",
+"name": "c1-m1",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "c1-top-d0",
+"x1": 0.5,
+"y1": 0.3,
+"x2": 0.5,
+"y2": 0.8,
+"plain": true,
+"speed": 1200,
+"shot": false,
+"settle": 0.7
+},
+{
+"do": "drag",
+"name": "c1-top-d1",
+"x1": 0.5,
+"y1": 0.3,
+"x2": 0.5,
+"y2": 0.8,
+"plain": true,
+"speed": 1200,
+"shot": false,
+"settle": 0.7
+},
+{
+"do": "drag",
+"name": "c1-top-d2",
+"x1": 0.5,
+"y1": 0.3,
+"x2": 0.5,
+"y2": 0.8,
+"plain": true,
+"speed": 1200,
+"shot": false,
+"settle": 0.7
+},
+{
+"do": "tap",
+"name": "c1-more",
+"zone": "Site",
+"settle": 0.9,
+"shot": true,
+"has": "Load more",
+"type": "button"
+},
+{
+"do": "menu",
+"name": "c1-m5",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "c1-foot3-u0",
+"x1": 0.5,
+"y1": 0.72,
+"x2": 0.5,
+"y2": 0.22,
+"plain": true,
+"speed": 1200,
+"shot": false,
+"settle": 0.7
+},
+{
+"do": "drag",
+"name": "c1-foot3-u1",
+"x1": 0.5,
+"y1": 0.72,
+"x2": 0.5,
+"y2": 0.22,
+"plain": true,
+"speed": 1200,
+"shot": false,
+"settle": 0.7
+},
+{
+"do": "drag",
+"name": "c1-foot3-u2",
+"x1": 0.5,
+"y1": 0.72,
+"x2": 0.5,
+"y2": 0.22,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.7
+},
+{
+"do": "menu",
+"name": "c1-m6",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "c1-past-u0",
+"x1": 0.5,
+"y1": 0.72,
+"x2": 0.5,
+"y2": 0.22,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.7
+},
+{
+"do": "burger",
+"name": "c1-x",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "shot",
+"name": "c1-moved",
+"settle": 0.6,
+"shot": true
+},
+{
+"do": "menu",
+"name": "c1-shut",
+"settle": 0
+},
+{
+"do": "burger",
+"name": "c1-again",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "menu",
+"name": "c1-m7",
+"settle": 0
+},
+{
+"do": "burger",
+"name": "c1-x2",
+"settle": 0.9,
+"shot": false
+},
+{
+"do": "live",
+"name": "go-truck",
+"path": "feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html",
+"has": "Artificial Minds, home",
+"settle": 1.6
+},
+{
+"do": "drag",
+"name": "truck-scroll",
+"x1": 0.5,
+"y1": 0.7,
+"x2": 0.5,
+"y2": 0.3,
+"plain": true,
+"speed": 500,
+"shot": false,
+"settle": 1.2,
+"hold": 0.2
+},
+{
+"do": "shot",
+"name": "mark-truck",
+"settle": 0.3,
+"shot": true
+},
+{
+"do": "burger",
+"name": "truck-open",
+"settle": 0.9,
+"shot": true,
+"list": false
+},
+{
+"do": "menu",
+"name": "truck-m0",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "truck-foot-u0",
+"x1": 0.5,
+"y1": 0.72,
+"x2": 0.5,
+"y2": 0.22,
+"plain": true,
+"speed": 1200,
+"shot": false,
+"settle": 0.7
+},
+{
+"do": "drag",
+"name": "truck-foot-u1",
+"x1": 0.5,
+"y1": 0.72,
+"x2": 0.5,
+"y2": 0.22,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.7
+},
+{
+"do": "menu",
+"name": "truck-m1",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "truck-line",
+"zone": "Site",
+"settle": 0.9,
+"shot": true,
+"has": "Experiments",
+"type": "button"
+},
+{
+"do": "menu",
+"name": "truck-m2",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "truck-foot2-u0",
+"x1": 0.5,
+"y1": 0.72,
+"x2": 0.5,
+"y2": 0.22,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.7
+},
+{
+"do": "menu",
+"name": "truck-m3",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "truck-line2",
+"zone": "Site",
+"settle": 0.9,
+"shot": true,
+"has": "Experiments",
+"type": "button"
+},
+{
+"do": "menu",
+"name": "truck-m4",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "truck-top-d0",
+"x1": 0.5,
+"y1": 0.3,
+"x2": 0.5,
+"y2": 0.8,
+"plain": true,
+"speed": 1200,
+"shot": false,
+"settle": 0.7
+},
+{
+"do": "drag",
+"name": "truck-top-d1",
+"x1": 0.5,
+"y1": 0.3,
+"x2": 0.5,
+"y2": 0.8,
+"plain": true,
+"speed": 1200,
+"shot": false,
+"settle": 0.7
+},
+{
+"do": "drag",
+"name": "truck-top-d2",
+"x1": 0.5,
+"y1": 0.3,
+"x2": 0.5,
+"y2": 0.8,
+"plain": true,
+"speed": 1200,
+"shot": false,
+"settle": 0.7
+},
+{
+"do": "tap",
+"name": "truck-more",
+"zone": "Site",
+"settle": 0.9,
+"shot": true,
+"has": "Load more",
+"type": "button"
+},
+{
+"do": "menu",
+"name": "truck-m5",
+"settle": 0
+},
+{
+"do": "tap",
+"name": "truck-line3",
+"zone": "Site",
+"settle": 0.9,
+"shot": true,
+"has": "Experiments",
+"type": "button"
+},
+{
+"do": "drag",
+"name": "truck-foot3-u0",
+"x1": 0.5,
+"y1": 0.72,
+"x2": 0.5,
+"y2": 0.22,
+"plain": true,
+"speed": 1200,
+"shot": false,
+"settle": 0.7
+},
+{
+"do": "drag",
+"name": "truck-foot3-u1",
+"x1": 0.5,
+"y1": 0.72,
+"x2": 0.5,
+"y2": 0.22,
+"plain": true,
+"speed": 1200,
+"shot": false,
+"settle": 0.7
+},
+{
+"do": "drag",
+"name": "truck-foot3-u2",
+"x1": 0.5,
+"y1": 0.72,
+"x2": 0.5,
+"y2": 0.22,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.7
+},
+{
+"do": "menu",
+"name": "truck-m6",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "truck-past-u0",
+"x1": 0.5,
+"y1": 0.72,
+"x2": 0.5,
+"y2": 0.22,
+"plain": true,
+"speed": 1200,
+"shot": true,
+"settle": 0.7
+},
+{
+"do": "burger",
+"name": "truck-x",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "shot",
+"name": "truck-moved",
+"settle": 0.6,
+"shot": true
+},
+{
+"do": "menu",
+"name": "truck-shut",
+"settle": 0
+},
+{
+"do": "burger",
+"name": "truck-again",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "menu",
+"name": "truck-m7",
+"settle": 0
+},
+{
+"do": "burger",
+"name": "truck-x2",
 "settle": 0.9,
 "shot": false
 }

@@ -1,7 +1,7 @@
-Brief 17: first look at the live menu
+Brief 17: the live menu by finger
 app: artificial-minds.org, live
-devices: se mini
+devices: se max duo mini
 site: e2a408ebdadc69e6f416835865ac117331d887a3
 wait: 5
 where: mac
-try: 014646
+try: 021137
