@@ -1,4 +1,3 @@
-Brief 19 on a Mac: keys without Option held, as fast as the page takes it, the other pages from fresh
-set: xcode-27 mac19.py probe keys2 fastest
-set: xcode-27 mac19.py probe own2
-try 8
+Brief 19 on a Mac: Humanize once, twice and three times quickly
+set: xcode-27 mac19.py probe hum
+try 9

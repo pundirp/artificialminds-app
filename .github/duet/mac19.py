@@ -460,7 +460,10 @@ def own2():   # the same buttons on the four other pages, each from a fresh page
     say("  PAGE story, its own"); one("Humanize",OTHER["story"][0],"Humanize")
 def keys2():
     globals()["SEEN"].clear(); bykeys()
-JOBS=dict(fastest=fastest,own2=own2,keys2=keys2,own=own,probe=probe,small=small,full=full,wide=wide,ground=ground,broken=broken,arrows=arrows,second=second,beside=beside,film=film,live=live,heldpic=heldpic,black=black,quickly=quickly,twice=twice,bykeys=bykeys,filmb=filmb,calm=lambda: say('  reduce motion',js("return matchMedia('(prefers-reduced-motion:reduce)').matches")),other=other)
+def hum():
+    window(0,25,1024,740); p=OTHER["story"][0]+"#humanizers"
+    for w in ("Humanize Passage A","Humanize the mixed"): one(w,p,w)
+JOBS=dict(hum=hum,fastest=fastest,own2=own2,keys2=keys2,own=own,probe=probe,small=small,full=full,wide=wide,ground=ground,broken=broken,arrows=arrows,second=second,beside=beside,film=film,live=live,heldpic=heldpic,black=black,quickly=quickly,twice=twice,bykeys=bykeys,filmb=filmb,calm=lambda: say('  reduce motion',js("return matchMedia('(prefers-reduced-motion:reduce)').matches")),other=other)
 if __name__=="__main__":
     start()
     for j in sys.argv[1:]:

@@ -95,8 +95,14 @@ def four():   # The Stitched Movie to its last screen, and Back in its second pa
     for i in range(3): a+=[T("4-show%d"%i,"Show me",wait=4,settle=1.4),T("4-n%d"%i,"Next picture" if i<2 else GAPS0,settle=1.8,shot=i==2,list=i==2)]
     a+=[T("4-back","Back",settle=1.5,shot=True),WHAT("4-back"),T("4-show","Show me",wait=4,settle=1.4,shot=True),T("4-again",GAPS0,wait=4,settle=1.8,shot=True),T("4-gaps","Close all the gaps",wait=4,settle=1.6,shot=True,list=True),T("4-m",MEAN,wait=4,settle=1.6,shot=True),SBACK("4-sback"),WHAT("4-sb")]
     return a
+def jump():   # two quick taps on a link that jumps down the page, and on Humanize
+    a=[]
+    for l in ("Fiction","Nonfiction"):
+        for g in (.2,.35,.5): n="j-%s%d"%(l[:3].lower(),round(g*100)); a+=[HOME(),GO("canon"),V("spot","spot-l",**{"as":"l","label":l,"type":"link","bring":True,"settle":0}),SEQ(n,at("#l",0),at("#l",g),apart=True,settle=1.6,shot=True),V("url",n+"-u"),WHAT(n)]
+    for g in (.2,.35,.5): n="j-hum%d"%round(g*100); a+=[HOME(),PG("story","humanizers",n+"-p"),V("spot","spot-z",**{"as":"z","has":"Humanize Passage A","type":"button","bring":True,"settle":0}),SEQ(n,at("#z",0),at("#z",g),apart=True,settle=1.8,shot=True)]
+    return a
 GAPS0="Go to part 2"
-P["last"]=[{k:SKIP+four() for k in("se","duo","mini")}]
+P["last"]=[{k:SKIP+four()+jump() for k in("se","duo","mini")}]
 # ---- job 3: the five from Start to the end, Back from each screen, no grey button ----
 def full(p):
     BK=lambda n: [T(n+"-back","Back",settle=1.4,shot=True),WHAT(n+"-back")]
