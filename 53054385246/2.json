@@ -1,0 +1,1346 @@
+{
+"sea": [
+{
+"do": "live",
+"name": "first",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 2
+},
+{
+"do": "live",
+"name": "se-tstill-o",
+"path": "stillpoint/collection.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "goto",
+"name": "se-tstill-goto",
+"part": 0.66,
+"settle": 1
+},
+{
+"do": "drag",
+"name": "se-tstill-s0-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-tstill-s0-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-tstill-s0-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tstill-s0-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-tstill-s0-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "edge",
+"name": "se-tstill-s0-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
+},
+{
+"do": "middle",
+"name": "se-tstill-s0-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-tstill-s1-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-tstill-s1-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-tstill-s1-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tstill-s1-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-tstill-s1-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "edge",
+"name": "se-tstill-s1-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
+},
+{
+"do": "middle",
+"name": "se-tstill-s1-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-tstill-s2-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-tstill-s2-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-tstill-s2-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tstill-s2-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-tstill-s2-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "edge",
+"name": "se-tstill-s2-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
+},
+{
+"do": "middle",
+"name": "se-tstill-s2-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-tstill-s2-on",
+"x1": 0.5,
+"y1": 0.7,
+"x2": 0.5,
+"y2": 0.4,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 1,
+"hold": 0.15
+},
+{
+"do": "drag",
+"name": "se-tstill-s3-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-tstill-s3-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-tstill-s3-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tstill-s3-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-tstill-s3-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "edge",
+"name": "se-tstill-s3-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
+},
+{
+"do": "middle",
+"name": "se-tstill-s3-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-tstill-s4-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-tstill-s4-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-tstill-s4-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tstill-s4-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-tstill-s4-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "edge",
+"name": "se-tstill-s4-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
+},
+{
+"do": "middle",
+"name": "se-tstill-s4-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-tstill-a0-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-tstill-a0-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-tstill-a0-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tstill-a0-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-tstill-a0-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "se-tstill-a0-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-tstill-a0-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-tstill-a0-on",
+"x1": 0.5,
+"y1": 0.7,
+"x2": 0.5,
+"y2": 0.4,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 1,
+"hold": 0.15
+},
+{
+"do": "drag",
+"name": "se-tstill-a1-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-tstill-a1-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-tstill-a1-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tstill-a1-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-tstill-a1-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "se-tstill-a1-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-tstill-a1-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-tstill-a2-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-tstill-a2-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-tstill-a2-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tstill-a2-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-tstill-a2-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "se-tstill-a2-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-tstill-a2-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-tstill-a3-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-tstill-a3-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-tstill-a3-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tstill-a3-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-tstill-a3-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "se-tstill-a3-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-tstill-a3-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-tstill-a3-on",
+"x1": 0.5,
+"y1": 0.7,
+"x2": 0.5,
+"y2": 0.4,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 1,
+"hold": 0.15
+},
+{
+"do": "drag",
+"name": "se-tstill-a4-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-tstill-a4-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-tstill-a4-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tstill-a4-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-tstill-a4-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "se-tstill-a4-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-tstill-a4-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-tstill-c0-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-tstill-c0-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-tstill-c0-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tstill-c0-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "drag",
+"name": "se-tstill-c0-r0",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 900,
+"shot": false,
+"settle": 1.4
+},
+{
+"do": "drag",
+"name": "se-tstill-c0-p0-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "tapxy",
+"name": "se-tstill-c0-m0",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tstill-c0-to0",
+"zone": "Site",
+"settle": 2.6,
+"shot": true,
+"has": "Artificial Minds and the Law",
+"type": "link"
+},
+{
+"do": "drag",
+"name": "se-tstill-c0-r1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 900,
+"shot": false,
+"settle": 1.4
+},
+{
+"do": "drag",
+"name": "se-tstill-c0-p1-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "tapxy",
+"name": "se-tstill-c0-m1",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tstill-c0-to1",
+"zone": "Site",
+"settle": 2.6,
+"shot": true,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "bar",
+"name": "se-tstill-c0-b0",
+"any": [
+"BackButton"
+],
+"settle": 2.6,
+"shot": false
+},
+{
+"do": "bar",
+"name": "se-tstill-c0-b1",
+"any": [
+"BackButton"
+],
+"settle": 2.6,
+"shot": false
+},
+{
+"do": "bar",
+"name": "se-tstill-c0-b2",
+"any": [
+"BackButton"
+],
+"settle": 2.6,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-tstill-c0-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "drag",
+"name": "se-tstill-c1-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-tstill-c1-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-tstill-c1-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tstill-c1-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "drag",
+"name": "se-tstill-c1-r0",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 900,
+"shot": false,
+"settle": 1.4
+},
+{
+"do": "drag",
+"name": "se-tstill-c1-p0-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "tapxy",
+"name": "se-tstill-c1-m0",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tstill-c1-to0",
+"zone": "Site",
+"settle": 2.6,
+"shot": true,
+"has": "Artificial Minds and the Law",
+"type": "link"
+},
+{
+"do": "drag",
+"name": "se-tstill-c1-r1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 900,
+"shot": false,
+"settle": 1.4
+},
+{
+"do": "drag",
+"name": "se-tstill-c1-p1-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "tapxy",
+"name": "se-tstill-c1-m1",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-tstill-c1-to1",
+"zone": "Site",
+"settle": 2.6,
+"shot": true,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "bar",
+"name": "se-tstill-c1-b0",
+"any": [
+"BackButton"
+],
+"settle": 2.6,
+"shot": false
+},
+{
+"do": "bar",
+"name": "se-tstill-c1-b1",
+"any": [
+"BackButton"
+],
+"settle": 2.6,
+"shot": false
+},
+{
+"do": "bar",
+"name": "se-tstill-c1-b2",
+"any": [
+"BackButton"
+],
+"settle": 2.6,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-tstill-c1-after",
+"settle": 0,
+"shot": true
+}
+],
+"seb": [
+{
+"do": "open",
+"name": "still-h-o",
+"path": "stillpoint/collection.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "goto",
+"name": "still-h-goto",
+"part": 0.66,
+"settle": 1.5
+},
+{
+"do": "tries",
+"name": "still-y23",
+"tool": "press",
+"times": 4,
+"settle": 0,
+"x": 347,
+"y": 23
+},
+{
+"do": "tries",
+"name": "still-y28",
+"tool": "press",
+"times": 4,
+"settle": 0,
+"x": 347,
+"y": 28
+},
+{
+"do": "tries",
+"name": "still-y34",
+"tool": "press",
+"times": 4,
+"settle": 0,
+"x": 347,
+"y": 34
+},
+{
+"do": "tries",
+"name": "still-y42",
+"tool": "press",
+"times": 4,
+"settle": 0,
+"x": 347,
+"y": 42.3
+},
+{
+"do": "tries",
+"name": "still-y50",
+"tool": "press",
+"times": 4,
+"settle": 0,
+"x": 347,
+"y": 50
+},
+{
+"do": "tries",
+"name": "still-y58",
+"tool": "press",
+"times": 4,
+"settle": 0,
+"x": 347,
+"y": 58
+},
+{
+"do": "tries",
+"name": "still-y64",
+"tool": "press",
+"times": 4,
+"settle": 0,
+"x": 347,
+"y": 64
+},
+{
+"do": "tries",
+"name": "still-x327",
+"tool": "press",
+"times": 3,
+"settle": 0,
+"x": 327,
+"y": 43
+},
+{
+"do": "tries",
+"name": "still-x335",
+"tool": "press",
+"times": 3,
+"settle": 0,
+"x": 335,
+"y": 43
+},
+{
+"do": "tries",
+"name": "still-x358",
+"tool": "press",
+"times": 3,
+"settle": 0,
+"x": 358,
+"y": 43
+},
+{
+"do": "tries",
+"name": "still-x367",
+"tool": "press",
+"times": 3,
+"settle": 0,
+"x": 367,
+"y": 43
+},
+{
+"do": "spy",
+"name": "still-h",
+"settle": 0
+},
+{
+"do": "open",
+"name": "still-b-o",
+"path": "stillpoint/collection.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "goto",
+"name": "still-b-goto",
+"part": 0.66,
+"settle": 1.5
+},
+{
+"do": "tries",
+"name": "still-b-small",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"dy": 22,
+"speed": 60,
+"hold": 0.4
+},
+{
+"do": "spy",
+"name": "still-b-small",
+"settle": 0
+},
+{
+"do": "tries",
+"name": "still-b-mid",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"dy": 60,
+"speed": 120,
+"hold": 0.3
+},
+{
+"do": "spy",
+"name": "still-b-mid",
+"settle": 0
+},
+{
+"do": "tries",
+"name": "still-b-large",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"dy": 260,
+"speed": 700,
+"hold": 0.3
+},
+{
+"do": "spy",
+"name": "still-b-large",
+"settle": 0
+},
+{
+"do": "tries",
+"name": "still-b-soon",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"rest": 0.15
+},
+{
+"do": "spy",
+"name": "still-b-soon",
+"settle": 0
+},
+{
+"do": "tries",
+"name": "still-b-late",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"rest": 3
+},
+{
+"do": "spy",
+"name": "still-b-late",
+"settle": 0
+}
+],
+"sec": [
+{
+"do": "host",
+"name": "site-site",
+"ask": "site site",
+"settle": 0
+},
+{
+"do": "open",
+"name": "canon-h-o",
+"path": "AI-future-canon/ai-future-canon.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "goto",
+"name": "canon-h-goto",
+"part": 0.66,
+"settle": 1.5
+},
+{
+"do": "tries",
+"name": "canon-y23",
+"tool": "press",
+"times": 4,
+"settle": 0,
+"x": 347,
+"y": 23
+},
+{
+"do": "tries",
+"name": "canon-y28",
+"tool": "press",
+"times": 4,
+"settle": 0,
+"x": 347,
+"y": 28
+},
+{
+"do": "tries",
+"name": "canon-y34",
+"tool": "press",
+"times": 4,
+"settle": 0,
+"x": 347,
+"y": 34
+},
+{
+"do": "tries",
+"name": "canon-y42",
+"tool": "press",
+"times": 4,
+"settle": 0,
+"x": 347,
+"y": 42.3
+},
+{
+"do": "tries",
+"name": "canon-y50",
+"tool": "press",
+"times": 4,
+"settle": 0,
+"x": 347,
+"y": 50
+},
+{
+"do": "tries",
+"name": "canon-y58",
+"tool": "press",
+"times": 4,
+"settle": 0,
+"x": 347,
+"y": 58
+},
+{
+"do": "tries",
+"name": "canon-y64",
+"tool": "press",
+"times": 4,
+"settle": 0,
+"x": 347,
+"y": 64
+},
+{
+"do": "tries",
+"name": "canon-x327",
+"tool": "press",
+"times": 3,
+"settle": 0,
+"x": 327,
+"y": 43
+},
+{
+"do": "tries",
+"name": "canon-x335",
+"tool": "press",
+"times": 3,
+"settle": 0,
+"x": 335,
+"y": 43
+},
+{
+"do": "tries",
+"name": "canon-x358",
+"tool": "press",
+"times": 3,
+"settle": 0,
+"x": 358,
+"y": 43
+},
+{
+"do": "tries",
+"name": "canon-x367",
+"tool": "press",
+"times": 3,
+"settle": 0,
+"x": 367,
+"y": 43
+},
+{
+"do": "spy",
+"name": "canon-h",
+"settle": 0
+},
+{
+"do": "open",
+"name": "canon-b-o",
+"path": "AI-future-canon/ai-future-canon.html",
+"has": "Artificial Minds, home",
+"settle": 2.5
+},
+{
+"do": "goto",
+"name": "canon-b-goto",
+"part": 0.66,
+"settle": 1.5
+},
+{
+"do": "tries",
+"name": "canon-b-small",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"dy": 22,
+"speed": 60,
+"hold": 0.4
+},
+{
+"do": "spy",
+"name": "canon-b-small",
+"settle": 0
+},
+{
+"do": "tries",
+"name": "canon-b-mid",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"dy": 60,
+"speed": 120,
+"hold": 0.3
+},
+{
+"do": "spy",
+"name": "canon-b-mid",
+"settle": 0
+},
+{
+"do": "tries",
+"name": "canon-b-large",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"dy": 260,
+"speed": 700,
+"hold": 0.3
+},
+{
+"do": "spy",
+"name": "canon-b-large",
+"settle": 0
+},
+{
+"do": "tries",
+"name": "canon-b-soon",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"rest": 0.15
+},
+{
+"do": "spy",
+"name": "canon-b-soon",
+"settle": 0
+},
+{
+"do": "tries",
+"name": "canon-b-late",
+"tool": "press",
+"times": 6,
+"settle": 0,
+"rest": 3
+},
+{
+"do": "spy",
+"name": "canon-b-late",
+"settle": 0
+}
+]
+}
