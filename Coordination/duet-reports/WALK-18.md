@@ -82,7 +82,9 @@ I built the app from that commit and walked it in the Simulator with iOS 27.3: i
 | Windows on iPad Pro 13-inch and iPad mini | Half, a third and a small window: every tab, an article, Contents, a picture with its note, Search, Settings. Three experiments while the window changes its size | Nothing cut, nothing lost |
 | High contrast and dark mode | iPhone 17 Pro Max and iPhone SE: every tab, a card, the Menu, Search, Settings, Share, an article, an experiment, a picture | Everything can be read. The app stays light in dark mode, as the notes for Apple say |
 | A hardware keyboard | iPad Pro 13-inch: space, arrows, Page Down, Return and Escape on Home, in an article, over the Menu, a picture, Search, Settings and an experiment | One Escape closes the uppermost thing alone. The arrows turn the pictures, space moves the page. Tab moves nothing in the simulator, as in walk 8, so it has to be tried on a real iPad |
-| VoiceOver | The first hundred stops of "Your Order Is on the Truck", and the Menu, on iPhone 17 Pro Max and iPhone SE | Every stop has a name, and the order is the order of the page |
+| VoiceOver | All 425 stops of "A Likely Story" on iPhone SE, the first hundred of "Your Order Is on the Truck" and the Menu on iPhone 17 Pro Max, iPhone SE and iPad mini | Every stop has a name, and the order is the order of the page |
+| Bold text, with less transparency | iPhone 17 Pro and iPad mini: every tab, a card, the Menu, Search, Settings, Share, an article, Contents, a picture, four experiments | No word is cut |
+| Spotlight | Four articles and two experiments on iPhone SE, one minute after the first opening | All six are listed under "Artificial Minds", and a tap opens the right page. For the exact words "Same Camera, New Lens" the system shows websites about lenses alone on iPhone SE and iPad mini, and the article too on iPhone 17 Pro Max. "Same Camera" finds it everywhere. That order is the system's |
 
 ### Job 5: what Apple will do
 
