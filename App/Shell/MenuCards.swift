@@ -50,7 +50,6 @@ struct MenuCards: View {
                 LoadMore {
                     drag.tap {
                         all = true
-                        quiet = true
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { quiet = false }
                         if !InkPlay.still {
                             let run = InkRun(InkMotion.down.rawValue, InkMotion.down.milliseconds)
