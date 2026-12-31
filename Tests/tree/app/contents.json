@@ -29,6 +29,10 @@
       "says": "A finger that scrolls over a row of an article's own contents leaves no mark on it.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ContentsTests/testAFingerThatScrollsOverARowLeavesNoMark", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
+    { "id": "experiment-row-stays-plain",
+      "says": "A finger that scrolls over a button on an experiment's last screen leaves no mark on it.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ContentsTests/testAFingerThatScrollsOverAnExperimentsRowLeavesNoMark", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "contents-column-closes",
       "says": "Closing the iPad's column keeps the chapter, and the text stands in the middle with it and without it.",
       "tests": [

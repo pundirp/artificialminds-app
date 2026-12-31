@@ -263,14 +263,17 @@ final class ContentsTests: FingerCase {
     }
 
     /// Duet's third walk, N4: a row of an article's own list of contents stayed underlined after a finger had scrolled over
-    /// it, as if it had been chosen. In an experiment it stayed red as well.
+    /// it, as if it had been chosen.
     func testAFingerThatScrollsOverARowLeavesNoMark() {
         launch(.fresh, environment: ["AM_PROBE": Self.rowsScript])
         openEssay(.toddler)
         let words = "45 million words against"
         let article = rowsAfterAFinger(over: app.webViews.links.matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch, words, trace: "reader-trace-tail")
         XCTAssertTrue(article.hasSuffix("changed: none"), "a row of the article looks other than before the finger scrolled over it: \(article)")
-        leaveTheReader()
+    }
+
+    /// In an experiment the row stayed red as well.
+    func testAFingerThatScrollsOverAnExperimentsRowLeavesNoMark() {
         // The last screen of The Grammar Trap is long, and the line under its button to take it again gets darker under a mouse.
         launch(.fresh, environment: ["AM_PROBE": "(function () { return document.body.classList.contains('done') ? \(Self.rowsScript.trimmingCharacters(in: .whitespacesAndNewlines)) : \(Self.experiment.trimmingCharacters(in: .whitespacesAndNewlines)); })()"])
         openExperiment("grammar-trap")

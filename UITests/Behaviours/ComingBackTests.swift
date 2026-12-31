@@ -58,7 +58,7 @@ final class ComingBackTests: FingerCase {
     }
 
     /// After a quit each tab comes back at the pictures or rows that were in sight, drawn at once. So do Latest and the Gallery after a look at
-    /// another tab. A list that was sent to its top stays there, Home's too.
+    /// another tab.
     func testATabComesBackWhereItWasLeft() {
         launch(.keeping, [Self.namedPictures])
         for (name, prefix) in [("Latest", "latest-"), ("Gallery", "gallery-loaded-"), ("Experiments", "experiment-")] {
@@ -86,6 +86,16 @@ final class ComingBackTests: FingerCase {
             XCTAssertTrue(comes(within: 1) { look(readable).ink > 0.03 }, "\(name) is drawn at once after a look at Home")
             until("\(name) stands where it was, at \(before.sorted())", within: 3) { inSight(prefix) == before }
         }
+    }
+
+    /// A list that was sent to its top stays there after a quit, Home's too.
+    func testAListSentToItsTopComesBackAtItsTop() {
+        launch(.keeping, [Self.namedPictures])
+        goTo("Gallery")
+        flick()
+        flick()
+        settledLook(readable)
+        XCTAssertFalse(isInReach(app.buttons["gallery-today"].firstMatch), "the Gallery is far down")
         tap(tab("Gallery"), "the Gallery tab once more")
         let today = app.buttons["gallery-today"].firstMatch
         until("the Gallery is at its top") { isInReach(today) }
