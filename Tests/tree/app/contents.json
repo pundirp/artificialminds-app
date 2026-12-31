@@ -32,5 +32,9 @@
     { "id": "contents-column-closes",
       "says": "Closing the iPad's column keeps the chapter, and the text stands in the middle with it and without it.",
       "tests": [
-        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ContentsTests/testClosingTheColumnKeepsTheChapter", "places": ["iPad Pro 13-inch"]} ] }
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ContentsTests/testClosingTheColumnKeepsTheChapter", "places": ["iPad Pro 13-inch"]} ] },
+    { "id": "essay-card-opens-its-experiment",
+      "says": "On an iPad a card of an experiment under the Contents of its essay opens it, and Close leads back to the card.",
+      "tests": [
+        {"level": "full", "kind": "screen", "test": "UITests/Behaviours/ContentsTests/testACardOnTheEssaysPageOpensItsExperiment", "places": ["iPad Pro 13-inch"]} ] }
   ] }

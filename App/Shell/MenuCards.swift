@@ -21,6 +21,9 @@ struct MenuCards: View {
     /// Where Load more stood: its point still presses down there for a moment while the new cards come in.
     @State private var foot: CGFloat = 0
     @State private var pressing: InkRun?
+    /// After Load more no card takes a finger for 0.8 seconds. A second press on Load more opened the article that had come up under it (Duet,
+    /// 31 December 2026). On an iPad that is one of the first cards, since the Menu grows and stands in the middle of the window.
+    @State private var quiet = false
 
     var body: some View {
         let look = MenuCardLook(width: width, size: size, titles: pages.map(\.title))
@@ -42,11 +45,14 @@ struct MenuCards: View {
                     }.fixedSize(horizontal: false, vertical: true)
                 }
             }
+            .allowsHitTesting(!quiet)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { if !all { foot = $0 } }
             if shown.count < pages.count {
                 LoadMore {
                     drag.tap {
                         all = true
+                        quiet = true
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { quiet = false }
                         if !InkPlay.still {
                             let run = InkRun(InkMotion.down.rawValue, InkMotion.down.milliseconds)
                             pressing = run
@@ -97,7 +103,7 @@ private struct LoadMore: View {
     private static var words: some View { Text(verbatim: Words.loadMore.lowercased()).accessibilityLabel(Text(Words.loadMore)) }
 
     /// The same line with its chevron alone, which presses down, flattens and springs back, and is gone by the end. The cards
-    /// are there already and take every tap.
+    /// are there already, and take a finger a moment later.
     struct Pressing: View {
         var run: InkRun
         var body: some View {
