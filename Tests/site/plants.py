@@ -202,6 +202,21 @@ def _(s):
     for f in glob.glob(s.d+'/**/*.html',recursive=True):
         f=os.path.relpath(f,s.d); t=s.read(f); a='<nav id="am-mini" class="am-mini"'
         if a in t: s.write(f,t.replace(a,('<script>addEventListener("keydown",function(e){e.stopImmediatePropagation();e.preventDefault()},true)</script>' if f==APP else '')+a+' data-other="yes"'))
+SIX='@media (min-width:1200px){#am-mini .am-mini-sec{--c:6!important;--cw:calc((100% - 5*var(--cg))/6)!important}.am-js #am-mini:not(.am-all) .amv-list li:nth-child(n+7){display:none!important}.am-js #am-mini:not(.am-all) .am-more{display:flex!important}/*more*/}'
+@p('W6: Menu: six giant cards on the front page of a wide window','site-layout',HOME)
+def _(s): css(s,HOME,SIX)
+@p('W7: Menu: the cards grow with the window in an article too','site-layout',LORA)
+def _(s): css(s,LORA,SIX.replace('/*more*/','.am-mini-in{max-width:none!important}'))
+@p('W8: Menu: the row stops at six with half the panel empty','site-layout',HOME)
+def _(s): css(s,HOME,SIX.replace('/*more*/','#am-mini .amv-list{max-width:1440px}'))
+@p('W12: Menu: twelve small cards on the front page where eight would do','site-layout',HOME)
+def _(s): css(s,HOME,'@media (min-width:1800px){#am-mini .am-mini-sec{--c:12!important}.am-js #am-mini:not(.am-all) .amv-list li:nth-child(-n+11){display:flex!important}.am-js #am-mini:not(.am-all) .am-more{display:flex!important}}')
+@p('W9: Menu: a second row of articles before Load more','site-layout',LORA)
+def _(s): css(s,LORA,'@media (min-width:1200px){#am-mini .amv-list li:nth-child(7){display:flex!important}}')
+@p('W10: Menu: articles are out of sight and Load more is gone','site-layout',HOME)
+def _(s): css(s,HOME,'@media (min-width:1500px){#am-mini .am-more{display:none!important}}')
+@p('W11: Menu: the experiments are as wide as the articles','site-layout',HOME)
+def _(s): css(s,HOME,'@media (min-width:901px){#am-mini .five ol{grid-template-columns:repeat(auto-fill,var(--cw))!important}}')
 @p('W2: The menu is other on every page, and on one a word outside of it as well','site-outcomes',APP)
 def _(s):
     for f in glob.glob(s.d+'/**/*.html',recursive=True):
