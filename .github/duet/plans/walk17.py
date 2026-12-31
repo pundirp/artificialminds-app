@@ -161,7 +161,21 @@ def leak2():   # the same on a page that has been scrolled and still loads, as i
         n="l%d-%s"%(i,k); a+=[GO(k,n),DOWN(n+"-s",y1=.75,y2=.3,speed=500,hold=.2,settle=1,shot=False),PULL(n),S(n+"-mark"),MENU(n+"-o",settle=.6,shot=False)]
         a+=[DOWN(n+"-a",x1=.72 if i%2 else .97,x2=.72 if i%2 else .97,y1=.8,y2=.42,speed=700,hold=.25,settle=.8,shot=False),M(n+"-m"),DOWN(n+"-b",y1=.8,y2=.42,speed=700,hold=.25,settle=.8,shot=True),M(n+"-m2"),MENU(n+"-x",settle=.9,shot=True)]
     return a
-P["mvA"]=[{"se":SKIP+leak2(),"max":SKIP+leak2(),"duo":SKIP+duoturn(),"mini":SKIP+LIVED(filmed("f"))},{"se":SKIP+LIVED(filmed("f")),"all":LIVED(breakfly())},{"all":LIVED(breakcount())}]
+END3=[V("live","e3",path=PAGE[3],has=HEAD[3],settle=1.5),T("w1",WORDS[0],settle=1),T("w2",WORDS[1],settle=1),T("w3",WORDS[2],settle=1),T("w4",WORDS[3],settle=1.5,shot=True),T("m",MEAN,settle=1.3),DOWN("e3-d1"),DOWN("e3-d2"),DOWN("e3-d3"),F5("e3-five")]
+P["mvA"]=[{"se":SKIP+leak2(),"max":SKIP+leak2(),"duo":SKIP+duoturn(),"mini":SKIP+LIVED(filmed("f"))},{"se":LIVED(filmed("f")),"all":END3+LIVED(breakfly())},{"all":LIVED(breakcount())}]
+
+def duoturn2():   # is it the page or Safari? a bare page of my own beside two of the site's, and a press on Menu afterwards
+    a=[]
+    for i,(d,p,h) in enumerate((("open","duet-diag.html",None),("live",AT["law"][0],AT["law"][1]),("open","duet-diag.html",None),("live",AT["home"][0],AT["home"][1]),("live",AT["feel"][0],AT["feel"][1]))):
+        n="v%d"%i; a+=[V(d,n,path=p,settle=2,shot=True,**({"has":h} if h else {})),dict(ROT("left",n+"-left"),shot=True),dict(ROT("portrait",n+"-up"),shot=True)]
+        if d=="live": a+=[DOWN(n+"-pull",y1=.35,y2=.5,speed=400,hold=.2,settle=1,shot=True),V("burger",n+"-menu",settle=1,shot=True),M(n+"-m"),V("wait","w",seconds=8),S(n+"-later")]
+        a+=[dict(ROT("right",n+"-right"),shot=False),dict(ROT("portrait",n+"-up2"),shot=True)]
+    return a
+P["mvA"]=[dict(P["mvA"][0],duo=SKIP+duoturn2())]+P["mvA"][1:]
+
+ZL=lambda: look("home")+look("law")+contents17()
+P["last"]=[{"se":SKIP+leak2(),"max":SKIP+zoomto("z",3,(.71,.929))+[V("tapxy","z-close",x=.5,y=.12,settle=1.2,shot=True)]+ZL(),"duo":SKIP+duoturn2(),
+ "mini":SKIP+[V("chrome","z-c0",settle=0),V("tapxy","z-pill",x=.29,y=.048,settle=1.6,shot=True),V("chrome","z-c1",settle=0),V("bar","z-zoom",any=["Page Zoom","Zoom"],settle=1.6,shot=True),V("chrome","z-c2",settle=0)]}]
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)

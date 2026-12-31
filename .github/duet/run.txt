@@ -1,8 +1,8 @@
-Brief 16: quick taps on the live pages
+Brief 17: 150 percent, the turned Duo, once more
 app: artificial-minds.org, live
-devices: se duo max mini
+devices: se max duo mini
 site: e2a408ebdadc69e6f416835865ac117331d887a3
-wait: 5
+wait: 300
 where: mac
-also-publish: 52891447141
-try: 033029
+also-publish: 
+try: 034200
