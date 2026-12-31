@@ -34,6 +34,22 @@ final class M37Look: FingerCase {
         print("M37 \(name): \(Self.experimentIDs.map { app.buttons["menu-" + $0].firstMatch.frame })")
     }
     func testContents() { contents(nil, "contents") }
+    /// The end of the test of Contents alone: the cards, on an iPad mini on its side.
+    func testCardsInContents() {
+        name5 = "cards"; n = 0
+        launch(page: Essay.searchMe.path + "#ch2")
+        let list = openContents(), edges = atRest(list.buttons["contents-card"].firstMatch)
+        shot("contents")
+        experimentCards("contents-", inARow: isPad ? 2 : 3, in: list.frame.intersection(window), margins: edges.minX...edges.maxX) { _ = openContents() }
+    }
+    /// The step that went red there: the article's card, brought back to the top.
+    func testCardAtTheTop() {
+        name5 = "top"; n = 0
+        launch(page: Essay.likelyStory.path)
+        let list = openContents(), card = list.buttons["contents-card"].firstMatch
+        goToChapter("who-watermarks"); _ = openContents(); shot("before")
+        bring(card, "the article's card", in: list.frame.intersection(window)); shot("after")
+    }
     func testContentsLarge() { contents("XXXL", "contents-xxxl") }
     func testContentsLargest() { contents("AccessibilityXXXL", "contents-ax") }
     func testMenu() { menu(nil, "menu") }
