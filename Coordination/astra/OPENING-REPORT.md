@@ -1,3 +1,34 @@
+# Three dots, three letters
+
+**Use the three dots already on the television.** Keep the red housing. The eyes glance up, white opens behind the three holes and each one leaves for its own letter. The middle dot goes highest and arrives last. The original two smaller rebounds, the compression of each i and the lift to Home are unchanged in shape.
+
+## Watch the new cut
+
+[Motion at 60 fps](Three/motion.mp4) uses the app's Swift positions, artwork and landing curves rendered against a captured Home screen. This timing study starts at the first animated frame, with no system loading time. The drawing approximates the dot outlines and final Home placement.
+
+In these Release simulator recordings, the previous Gloss cut is on the left and this one is on the right. Playback is at original speed, aligned by the first window growth. Capture clock resets were corrected before alignment. The SE shows the change most clearly.
+
+| Film | First mostly white picture | Home reveal underway |
+|---|---|---|
+| [iPhone SE](Three/se.mp4) | 2.13 s | about 3.3 s |
+| [iPhone 17 Pro Max](Three/max.mp4) | 3.27 s | about 4.3 s |
+| [iPad Pro](Three/ipad.mp4) | 2.77 s | about 4.7 s |
+
+Times above include the system launch and simulator stalls. In all three the window opens straight into red. The larger simulators paused long enough to erase the time saving on those takes. The slight change in red at handoff is still there. Test on hardware before judging launch speed. The same still can show briefly on a cold start to a link or restored article and with Reduce Motion. Those paths skip the animation.
+
+## Clock and verification
+
+- Starting when the app animates, white begins at 0.296 seconds and fills the window by 0.463. The dots leave at 0.533 seconds. They land at 1.01, 1.07 and 1.03 seconds from left to right. Home begins to appear at 1.54 seconds. Total motion is 1.93 seconds, previously 3.00.
+- The TV takes 1280 drawing milliseconds at 2.4x. The name starts directly at 600 drawing milliseconds and continues at 1.4x. The single drop and connecting necks never render. The reference motion remains available in AMCore. The TV still consumes a touch that starts on it, including an initial drag.
+- Run 53052215328 built Release and passed all three opening UI tests in Debug on SE. The unchanged 0.0003 image tolerance passed at the handoff. The screen test now checks all three positions. Unit checks follow separation and the existing response after impact. The test changes received independent review. No thresholds were relaxed.
+- The separate 1.06 icon scale recommendation stands. No website change or submission.
+
+---
+
+## Historical comparison only
+
+The report below describes the superseded three-second cut. Its films compare the white launch with the first Gloss implementation.
+
 # Gloss opening | 31 December
 
 **Use the television itself for the first frame.** It grows out of the tapped icon. The eyes can wait while the app loads. The first white belongs to the middle hole, where the reader can see what made it.
