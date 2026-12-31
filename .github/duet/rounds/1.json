@@ -1,1580 +1,2613 @@
 {
 "se": [
 {
-"do": "open",
-"name": "away",
-"path": "index.html",
+"do": "live",
+"name": "se-9still-o",
+"path": "stillpoint/collection.html",
 "has": "Artificial Minds, home",
-"settle": 0.6
+"settle": 2.5
 },
 {
-"do": "open",
-"name": "se-top-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#the-story-was-a-transformer-acted-out-in-a-country-house",
+"do": "goto",
+"name": "se-9still-goto",
+"part": 0.66,
+"settle": 1
+},
+{
+"do": "drag",
+"name": "se-9still-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-9still-s0-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-9still-s0-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-9still-s0-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-9still-s0-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "edge",
+"name": "se-9still-s0-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
+},
+{
+"do": "middle",
+"name": "se-9still-s0-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "middle",
+"name": "se-9still-s1-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-9still-s1-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-9still-s1-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-9still-s1-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "edge",
+"name": "se-9still-s1-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
+},
+{
+"do": "middle",
+"name": "se-9still-s1-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "middle",
+"name": "se-9still-s2-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-9still-s2-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-9still-s2-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-9still-s2-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "edge",
+"name": "se-9still-s2-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
+},
+{
+"do": "middle",
+"name": "se-9still-s2-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "middle",
+"name": "se-9still-s3-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-9still-s3-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-9still-s3-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-9still-s3-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "edge",
+"name": "se-9still-s3-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
+},
+{
+"do": "middle",
+"name": "se-9still-s3-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "middle",
+"name": "se-9still-s4-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-9still-s4-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-9still-s4-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-9still-s4-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "edge",
+"name": "se-9still-s4-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
+},
+{
+"do": "middle",
+"name": "se-9still-s4-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "middle",
+"name": "se-9still-a0-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-9still-a0-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-9still-a0-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-9still-a0-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "se-9still-a0-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-9still-a0-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "middle",
+"name": "se-9still-a1-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-9still-a1-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-9still-a1-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-9still-a1-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "se-9still-a1-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-9still-a1-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "middle",
+"name": "se-9still-a2-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-9still-a2-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-9still-a2-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-9still-a2-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "se-9still-a2-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-9still-a2-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "middle",
+"name": "se-9still-a3-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-9still-a3-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-9still-a3-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-9still-a3-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "se-9still-a3-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-9still-a3-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "middle",
+"name": "se-9still-a4-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-9still-a4-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-9still-a4-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-9still-a4-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "se-9still-a4-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-9still-a4-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "middle",
+"name": "se-9still-c0-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-9still-c0-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-9still-c0-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "drag",
+"name": "se-9still-c0-r0",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 900,
+"shot": false,
+"settle": 1.4
+},
+{
+"do": "drag",
+"name": "se-9still-c0-p0-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "tapxy",
+"name": "se-9still-c0-m0",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-9still-c0-to0",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Artificial Minds and the Law",
+"type": "link"
+},
+{
+"do": "drag",
+"name": "se-9still-c0-r1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 900,
+"shot": false,
+"settle": 1.4
+},
+{
+"do": "drag",
+"name": "se-9still-c0-p1-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "tapxy",
+"name": "se-9still-c0-m1",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-9still-c0-to1",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "drag",
+"name": "se-9still-c0-r2",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 900,
+"shot": false,
+"settle": 1.4
+},
+{
+"do": "drag",
+"name": "se-9still-c0-p2-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "tapxy",
+"name": "se-9still-c0-m2",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-9still-c0-to2",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "A Likely Story",
+"type": "link"
+},
+{
+"do": "bar",
+"name": "se-9still-c0-b0",
+"any": [
+"BackButton"
+],
+"settle": 2.6,
+"shot": false
+},
+{
+"do": "bar",
+"name": "se-9still-c0-b1",
+"any": [
+"BackButton"
+],
+"settle": 2.6,
+"shot": false
+},
+{
+"do": "bar",
+"name": "se-9still-c0-b2",
+"any": [
+"BackButton"
+],
+"settle": 2.6,
+"shot": false
+},
+{
+"do": "bar",
+"name": "se-9still-c0-b3",
+"any": [
+"BackButton"
+],
+"settle": 2.6,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-9still-c0-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "live",
+"name": "se-9canon-o",
+"path": "AI-future-canon/ai-future-canon.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 2.5
 },
 {
-"do": "park",
-"name": "se-top-c8",
-"card": 8,
-"part": 0.667,
-"edge": "top",
+"do": "goto",
+"name": "se-9canon-goto",
+"part": 0.66,
+"settle": 1
+},
+{
+"do": "drag",
+"name": "se-9canon-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
 "settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "se-9canon-s0-before",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "se-top-c7",
-"card": 7,
-"part": 0.5,
-"edge": "top",
+"do": "tapxy",
+"name": "se-9canon-s0-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-9canon-s0-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-9canon-s0-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "edge",
+"name": "se-9canon-s0-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
+},
+{
+"do": "middle",
+"name": "se-9canon-s0-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "middle",
+"name": "se-9canon-s1-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-9canon-s1-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-9canon-s1-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-9canon-s1-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "edge",
+"name": "se-9canon-s1-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
+},
+{
+"do": "middle",
+"name": "se-9canon-s1-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "middle",
+"name": "se-9canon-s2-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-9canon-s2-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-9canon-s2-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-9canon-s2-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "edge",
+"name": "se-9canon-s2-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
+},
+{
+"do": "middle",
+"name": "se-9canon-s2-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "middle",
+"name": "se-9canon-s3-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-9canon-s3-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-9canon-s3-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-9canon-s3-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "edge",
+"name": "se-9canon-s3-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
+},
+{
+"do": "middle",
+"name": "se-9canon-s3-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "middle",
+"name": "se-9canon-s4-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-9canon-s4-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-9canon-s4-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-9canon-s4-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "edge",
+"name": "se-9canon-s4-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
+},
+{
+"do": "middle",
+"name": "se-9canon-s4-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "middle",
+"name": "se-9canon-a0-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-9canon-a0-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-9canon-a0-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-9canon-a0-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "se-9canon-a0-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-9canon-a0-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "middle",
+"name": "se-9canon-a1-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-9canon-a1-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-9canon-a1-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-9canon-a1-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "se-9canon-a1-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-9canon-a1-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "middle",
+"name": "se-9canon-a2-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-9canon-a2-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-9canon-a2-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-9canon-a2-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "se-9canon-a2-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-9canon-a2-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "middle",
+"name": "se-9canon-a3-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-9canon-a3-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-9canon-a3-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-9canon-a3-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "se-9canon-a3-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-9canon-a3-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "middle",
+"name": "se-9canon-a4-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-9canon-a4-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-9canon-a4-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "se-9canon-a4-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "se-9canon-a4-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-9canon-a4-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "middle",
+"name": "se-9canon-c0-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "se-9canon-c0-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-9canon-c0-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "drag",
+"name": "se-9canon-c0-r0",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 900,
+"shot": false,
+"settle": 1.4
+},
+{
+"do": "drag",
+"name": "se-9canon-c0-p0-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
 "settle": 0.9,
-"shot": true
+"hold": 0.2
 },
 {
-"do": "park",
-"name": "se-top-c6",
-"card": 6,
-"part": 0.333,
-"edge": "top",
+"do": "tapxy",
+"name": "se-9canon-c0-m0",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-9canon-c0-to0",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Artificial Minds and the Law",
+"type": "link"
+},
+{
+"do": "drag",
+"name": "se-9canon-c0-r1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 900,
+"shot": false,
+"settle": 1.4
+},
+{
+"do": "drag",
+"name": "se-9canon-c0-p1-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
 "settle": 0.9,
-"shot": true
+"hold": 0.2
 },
 {
-"do": "park",
-"name": "se-top-c5",
-"card": 5,
-"part": 0.667,
-"edge": "top",
+"do": "tapxy",
+"name": "se-9canon-c0-m1",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-9canon-c0-to1",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "drag",
+"name": "se-9canon-c0-r2",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 900,
+"shot": false,
+"settle": 1.4
+},
+{
+"do": "drag",
+"name": "se-9canon-c0-p2-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
 "settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "tapxy",
+"name": "se-9canon-c0-m2",
+"settle": 1.3,
+"shot": false,
+"x": 0.908,
+"y": 0.0635
+},
+{
+"do": "tap",
+"name": "se-9canon-c0-to2",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "A Likely Story",
+"type": "link"
+},
+{
+"do": "bar",
+"name": "se-9canon-c0-b0",
+"any": [
+"BackButton"
+],
+"settle": 2.6,
+"shot": false
+},
+{
+"do": "bar",
+"name": "se-9canon-c0-b1",
+"any": [
+"BackButton"
+],
+"settle": 2.6,
+"shot": false
+},
+{
+"do": "bar",
+"name": "se-9canon-c0-b2",
+"any": [
+"BackButton"
+],
+"settle": 2.6,
+"shot": false
+},
+{
+"do": "bar",
+"name": "se-9canon-c0-b3",
+"any": [
+"BackButton"
+],
+"settle": 2.6,
+"shot": false
+},
+{
+"do": "middle",
+"name": "se-9canon-c0-after",
+"settle": 0,
 "shot": true
-},
-{
-"do": "park",
-"name": "se-top-c4",
-"card": 4,
-"part": 0.5,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "se-top-c3",
-"card": 3,
-"part": 0.333,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "se-top-c2",
-"card": 2,
-"part": 0.667,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "se-top-c1",
-"card": 1,
-"part": 0.5,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "se-top-c0",
-"card": 0,
-"part": 0.333,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "spy",
-"name": "se-top",
-"settle": 0
-},
-{
-"do": "open",
-"name": "se-t0-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "park",
-"name": "se-t0-c0",
-"card": 0,
-"part": 0.5,
-"act": "left",
-"after": 0.18,
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "spy",
-"name": "se-t0-c0",
-"settle": 0
-},
-{
-"do": "rotate",
-"name": "se-t0-c0-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "park",
-"name": "se-t0-c1",
-"card": 1,
-"part": 0.5,
-"act": "right",
-"after": 0.18,
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "spy",
-"name": "se-t0-c1",
-"settle": 0
-},
-{
-"do": "rotate",
-"name": "se-t0-c1-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "park",
-"name": "se-t0-c2",
-"card": 2,
-"part": 0.5,
-"act": "left",
-"after": 0.18,
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "spy",
-"name": "se-t0-c2",
-"settle": 0
-},
-{
-"do": "rotate",
-"name": "se-t0-c2-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "park",
-"name": "se-t0-c3",
-"card": 3,
-"part": 0.5,
-"act": "right",
-"after": 0.18,
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "spy",
-"name": "se-t0-c3",
-"settle": 0
-},
-{
-"do": "rotate",
-"name": "se-t0-c3-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "park",
-"name": "se-t0-c4",
-"card": 4,
-"part": 0.5,
-"act": "left",
-"after": 0.18,
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "spy",
-"name": "se-t0-c4",
-"settle": 0
-},
-{
-"do": "rotate",
-"name": "se-t0-c4-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "park",
-"name": "se-t0-c5",
-"card": 5,
-"part": 0.5,
-"act": "right",
-"after": 0.18,
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "spy",
-"name": "se-t0-c5",
-"settle": 0
-},
-{
-"do": "rotate",
-"name": "se-t0-c5-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "park",
-"name": "se-t0-c6",
-"card": 6,
-"part": 0.5,
-"act": "left",
-"after": 0.18,
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "spy",
-"name": "se-t0-c6",
-"settle": 0
-},
-{
-"do": "rotate",
-"name": "se-t0-c6-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "park",
-"name": "se-t0-c7",
-"card": 7,
-"part": 0.5,
-"act": "right",
-"after": 0.18,
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "spy",
-"name": "se-t0-c7",
-"settle": 0
-},
-{
-"do": "rotate",
-"name": "se-t0-c7-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "park",
-"name": "se-t0-c8",
-"card": 8,
-"part": 0.5,
-"act": "left",
-"after": 0.18,
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "spy",
-"name": "se-t0-c8",
-"settle": 0
-},
-{
-"do": "rotate",
-"name": "se-t0-c8-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "open",
-"name": "se-t1-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "park",
-"name": "se-t1-c0",
-"card": 0,
-"part": 0.5,
-"act": "right",
-"after": 0.3,
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "spy",
-"name": "se-t1-c0",
-"settle": 0
-},
-{
-"do": "rotate",
-"name": "se-t1-c0-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "park",
-"name": "se-t1-c1",
-"card": 1,
-"part": 0.5,
-"act": "left",
-"after": 0.3,
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "spy",
-"name": "se-t1-c1",
-"settle": 0
-},
-{
-"do": "rotate",
-"name": "se-t1-c1-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "park",
-"name": "se-t1-c2",
-"card": 2,
-"part": 0.5,
-"act": "right",
-"after": 0.3,
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "spy",
-"name": "se-t1-c2",
-"settle": 0
-},
-{
-"do": "rotate",
-"name": "se-t1-c2-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "park",
-"name": "se-t1-c3",
-"card": 3,
-"part": 0.5,
-"act": "left",
-"after": 0.3,
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "spy",
-"name": "se-t1-c3",
-"settle": 0
 }
 ],
 "max": [
 {
-"do": "open",
-"name": "away",
-"path": "index.html",
+"do": "live",
+"name": "max-9still-o",
+"path": "stillpoint/collection.html",
 "has": "Artificial Minds, home",
-"settle": 0.6
+"settle": 2.5
 },
 {
-"do": "open",
-"name": "max-top-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#the-story-was-a-transformer-acted-out-in-a-country-house",
-"has": "Artificial Minds, home",
-"settle": 2.2
+"do": "goto",
+"name": "max-9still-goto",
+"part": 0.66,
+"settle": 1
 },
 {
-"do": "park",
-"name": "max-top-c8",
-"card": 8,
-"part": 0.667,
-"edge": "top",
+"do": "drag",
+"name": "max-9still-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
 "settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "max-9still-s0-before",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "max-top-c7",
-"card": 7,
-"part": 0.5,
-"edge": "top",
-"settle": 0.9,
+"do": "tapxy",
+"name": "max-9still-s0-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.92,
+"y": 0.0886
+},
+{
+"do": "tap",
+"name": "max-9still-s0-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "max-9still-s0-there",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "max-top-c6",
-"card": 6,
-"part": 0.333,
-"edge": "top",
-"settle": 0.9,
+"do": "edge",
+"name": "max-9still-s0-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
+},
+{
+"do": "middle",
+"name": "max-9still-s0-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "max-top-c5",
-"card": 5,
-"part": 0.667,
-"edge": "top",
-"settle": 0.9,
+"do": "middle",
+"name": "max-9still-s1-before",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "max-top-c4",
-"card": 4,
-"part": 0.5,
-"edge": "top",
-"settle": 0.9,
+"do": "tapxy",
+"name": "max-9still-s1-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.92,
+"y": 0.0886
+},
+{
+"do": "tap",
+"name": "max-9still-s1-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "max-9still-s1-there",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "max-top-c3",
-"card": 3,
-"part": 0.333,
-"edge": "top",
-"settle": 0.9,
+"do": "edge",
+"name": "max-9still-s1-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
+},
+{
+"do": "middle",
+"name": "max-9still-s1-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "max-top-c2",
-"card": 2,
-"part": 0.667,
-"edge": "top",
-"settle": 0.9,
+"do": "middle",
+"name": "max-9still-s2-before",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "max-top-c1",
-"card": 1,
-"part": 0.5,
-"edge": "top",
-"settle": 0.9,
+"do": "tapxy",
+"name": "max-9still-s2-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.92,
+"y": 0.0886
+},
+{
+"do": "tap",
+"name": "max-9still-s2-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "max-9still-s2-there",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "max-top-c0",
-"card": 0,
-"part": 0.333,
-"edge": "top",
-"settle": 0.9,
+"do": "edge",
+"name": "max-9still-s2-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
+},
+{
+"do": "middle",
+"name": "max-9still-s2-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "spy",
-"name": "max-top",
-"settle": 0
-},
-{
-"do": "open",
-"name": "max-t0-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "park",
-"name": "max-t0-c0",
-"card": 0,
-"part": 0.5,
-"act": "left",
-"after": 0.18,
-"settle": 1.8,
+"do": "middle",
+"name": "max-9still-s3-before",
+"settle": 0,
 "shot": true
 },
 {
-"do": "spy",
-"name": "max-t0-c0",
-"settle": 0
+"do": "tapxy",
+"name": "max-9still-s3-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.92,
+"y": 0.0886
 },
 {
-"do": "rotate",
-"name": "max-t0-c0-up",
-"to": "portrait",
-"settle": 1.8
+"do": "tap",
+"name": "max-9still-s3-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
 },
 {
-"do": "park",
-"name": "max-t0-c1",
-"card": 1,
-"part": 0.5,
-"act": "right",
-"after": 0.18,
-"settle": 1.8,
+"do": "shot",
+"name": "max-9still-s3-there",
+"settle": 0,
 "shot": true
 },
 {
-"do": "spy",
-"name": "max-t0-c1",
-"settle": 0
+"do": "edge",
+"name": "max-9still-s3-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
 },
 {
-"do": "rotate",
-"name": "max-t0-c1-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "park",
-"name": "max-t0-c2",
-"card": 2,
-"part": 0.5,
-"act": "left",
-"after": 0.18,
-"settle": 1.8,
+"do": "middle",
+"name": "max-9still-s3-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "spy",
-"name": "max-t0-c2",
-"settle": 0
-},
-{
-"do": "rotate",
-"name": "max-t0-c2-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "park",
-"name": "max-t0-c3",
-"card": 3,
-"part": 0.5,
-"act": "right",
-"after": 0.18,
-"settle": 1.8,
+"do": "middle",
+"name": "max-9still-s4-before",
+"settle": 0,
 "shot": true
 },
 {
-"do": "spy",
-"name": "max-t0-c3",
-"settle": 0
+"do": "tapxy",
+"name": "max-9still-s4-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.92,
+"y": 0.0886
 },
 {
-"do": "rotate",
-"name": "max-t0-c3-up",
-"to": "portrait",
-"settle": 1.8
+"do": "tap",
+"name": "max-9still-s4-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
 },
 {
-"do": "park",
-"name": "max-t0-c4",
-"card": 4,
-"part": 0.5,
-"act": "left",
-"after": 0.18,
-"settle": 1.8,
+"do": "shot",
+"name": "max-9still-s4-there",
+"settle": 0,
 "shot": true
 },
 {
-"do": "spy",
-"name": "max-t0-c4",
-"settle": 0
+"do": "edge",
+"name": "max-9still-s4-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
 },
 {
-"do": "rotate",
-"name": "max-t0-c4-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "park",
-"name": "max-t0-c5",
-"card": 5,
-"part": 0.5,
-"act": "right",
-"after": 0.18,
-"settle": 1.8,
+"do": "middle",
+"name": "max-9still-s4-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "spy",
-"name": "max-t0-c5",
-"settle": 0
-},
-{
-"do": "rotate",
-"name": "max-t0-c5-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "park",
-"name": "max-t0-c6",
-"card": 6,
-"part": 0.5,
-"act": "left",
-"after": 0.18,
-"settle": 1.8,
+"do": "middle",
+"name": "max-9still-a0-before",
+"settle": 0,
 "shot": true
-}
+},
+{
+"do": "tapxy",
+"name": "max-9still-a0-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.92,
+"y": 0.0886
+},
+{
+"do": "tap",
+"name": "max-9still-a0-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "max-9still-a0-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "max-9still-a0-back",
+"any": [
+"BackButton"
 ],
-"mini": [
-{
-"do": "open",
-"name": "away",
-"path": "index.html",
-"has": "Artificial Minds, home",
-"settle": 0.6
+"settle": 2.2,
+"shot": false
 },
 {
-"do": "open",
-"name": "mini-top-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#the-story-was-a-transformer-acted-out-in-a-country-house",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "park",
-"name": "mini-top-c8",
-"card": 8,
-"part": 0.667,
-"edge": "top",
-"settle": 0.9,
+"do": "middle",
+"name": "max-9still-a0-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "mini-top-c7",
-"card": 7,
-"part": 0.5,
-"edge": "top",
-"settle": 0.9,
+"do": "middle",
+"name": "max-9still-a1-before",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "mini-top-c6",
-"card": 6,
-"part": 0.333,
-"edge": "top",
-"settle": 0.9,
+"do": "tapxy",
+"name": "max-9still-a1-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.92,
+"y": 0.0886
+},
+{
+"do": "tap",
+"name": "max-9still-a1-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "max-9still-a1-there",
+"settle": 0,
 "shot": true
 },
 {
-"do": "park",
-"name": "mini-top-c5",
-"card": 5,
-"part": 0.667,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "mini-top-c4",
-"card": 4,
-"part": 0.5,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "mini-top-c3",
-"card": 3,
-"part": 0.333,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "mini-top-c2",
-"card": 2,
-"part": 0.667,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "mini-top-c1",
-"card": 1,
-"part": 0.5,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "mini-top-c0",
-"card": 0,
-"part": 0.333,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "spy",
-"name": "mini-top",
-"settle": 0
-},
-{
-"do": "open",
-"name": "mini-t0-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "park",
-"name": "mini-t0-c0",
-"card": 0,
-"part": 0.5,
-"act": "left",
-"after": 0.18,
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "spy",
-"name": "mini-t0-c0",
-"settle": 0
-},
-{
-"do": "rotate",
-"name": "mini-t0-c0-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "park",
-"name": "mini-t0-c1",
-"card": 1,
-"part": 0.5,
-"act": "right",
-"after": 0.18,
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "spy",
-"name": "mini-t0-c1",
-"settle": 0
-},
-{
-"do": "rotate",
-"name": "mini-t0-c1-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "park",
-"name": "mini-t0-c2",
-"card": 2,
-"part": 0.5,
-"act": "left",
-"after": 0.18,
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "spy",
-"name": "mini-t0-c2",
-"settle": 0
-},
-{
-"do": "rotate",
-"name": "mini-t0-c2-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "park",
-"name": "mini-t0-c3",
-"card": 3,
-"part": 0.5,
-"act": "right",
-"after": 0.18,
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "spy",
-"name": "mini-t0-c3",
-"settle": 0
-},
-{
-"do": "rotate",
-"name": "mini-t0-c3-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "park",
-"name": "mini-t0-c4",
-"card": 4,
-"part": 0.5,
-"act": "left",
-"after": 0.18,
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "spy",
-"name": "mini-t0-c4",
-"settle": 0
-},
-{
-"do": "rotate",
-"name": "mini-t0-c4-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "park",
-"name": "mini-t0-c5",
-"card": 5,
-"part": 0.5,
-"act": "right",
-"after": 0.18,
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "spy",
-"name": "mini-t0-c5",
-"settle": 0
-},
-{
-"do": "rotate",
-"name": "mini-t0-c5-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "park",
-"name": "mini-t0-c6",
-"card": 6,
-"part": 0.5,
-"act": "left",
-"after": 0.18,
-"settle": 1.8,
-"shot": true
-}
+"do": "bar",
+"name": "max-9still-a1-back",
+"any": [
+"BackButton"
 ],
-"duo": [
-{
-"do": "open",
-"name": "away",
-"path": "index.html",
-"has": "Artificial Minds, home",
-"settle": 0.6
-},
-{
-"do": "open",
-"name": "duo-top-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#the-story-was-a-transformer-acted-out-in-a-country-house",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "park",
-"name": "duo-top-c8",
-"card": 8,
-"part": 0.667,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "duo-top-c7",
-"card": 7,
-"part": 0.5,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "duo-top-c6",
-"card": 6,
-"part": 0.333,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "duo-top-c5",
-"card": 5,
-"part": 0.667,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "duo-top-c4",
-"card": 4,
-"part": 0.5,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "duo-top-c3",
-"card": 3,
-"part": 0.333,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "duo-top-c2",
-"card": 2,
-"part": 0.667,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "duo-top-c1",
-"card": 1,
-"part": 0.5,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "duo-top-c0",
-"card": 0,
-"part": 0.333,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "spy",
-"name": "duo-top",
-"settle": 0
-},
-{
-"do": "duo",
-"name": "unfold",
-"degrees": 180,
-"settle": 2.5,
-"shot": true
-},
-{
-"do": "open",
-"name": "do-foot-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "park",
-"name": "do-foot-c0",
-"card": 0,
-"part": 0.333,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "do-foot-c1",
-"card": 1,
-"part": 0.5,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "do-foot-c2",
-"card": 2,
-"part": 0.667,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "do-foot-c3",
-"card": 3,
-"part": 0.333,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "do-foot-c4",
-"card": 4,
-"part": 0.5,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "do-foot-c5",
-"card": 5,
-"part": 0.667,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "do-foot-c6",
-"card": 6,
-"part": 0.333,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "do-foot-c7",
-"card": 7,
-"part": 0.5,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "do-foot-c8",
-"card": 8,
-"part": 0.667,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "spy",
-"name": "do-foot",
-"settle": 0
-},
-{
-"do": "open",
-"name": "away",
-"path": "index.html",
-"has": "Artificial Minds, home",
-"settle": 0.6
-},
-{
-"do": "open",
-"name": "do-top-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#the-story-was-a-transformer-acted-out-in-a-country-house",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "park",
-"name": "do-top-c8",
-"card": 8,
-"part": 0.667,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "do-top-c7",
-"card": 7,
-"part": 0.5,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "do-top-c6",
-"card": 6,
-"part": 0.333,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "do-top-c5",
-"card": 5,
-"part": 0.667,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "do-top-c4",
-"card": 4,
-"part": 0.5,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "do-top-c3",
-"card": 3,
-"part": 0.333,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "do-top-c2",
-"card": 2,
-"part": 0.667,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "do-top-c1",
-"card": 1,
-"part": 0.5,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "do-top-c0",
-"card": 0,
-"part": 0.333,
-"edge": "top",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "spy",
-"name": "do-top",
-"settle": 0
-},
-{
-"do": "open",
-"name": "do-t-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "park",
-"name": "do-t-c0",
-"card": 0,
-"part": 0.5,
-"act": "left",
-"after": 0.1,
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "spy",
-"name": "do-t-c0",
-"settle": 0
-},
-{
-"do": "rotate",
-"name": "do-t-c0-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "park",
-"name": "do-t-c1",
-"card": 1,
-"part": 0.5,
-"act": "right",
-"after": 0.1,
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "spy",
-"name": "do-t-c1",
-"settle": 0
-},
-{
-"do": "rotate",
-"name": "do-t-c1-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "park",
-"name": "do-t-c2",
-"card": 2,
-"part": 0.5,
-"act": "left",
-"after": 0.1,
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "spy",
-"name": "do-t-c2",
-"settle": 0
-},
-{
-"do": "rotate",
-"name": "do-t-c2-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "park",
-"name": "do-t-c3",
-"card": 3,
-"part": 0.5,
-"act": "right",
-"after": 0.1,
-"settle": 1.8,
-"shot": true
-},
-{
-"do": "spy",
-"name": "do-t-c3",
-"settle": 0
-},
-{
-"do": "rotate",
-"name": "do-t-c3-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "rotate",
-"name": "turn-left",
-"to": "left",
-"settle": 1.8
-},
-{
-"do": "open",
-"name": "do-s-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "park",
-"name": "do-s-c0",
-"card": 0,
-"part": 0.333,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "do-s-c1",
-"card": 1,
-"part": 0.5,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "do-s-c2",
-"card": 2,
-"part": 0.667,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "do-s-c3",
-"card": 3,
-"part": 0.333,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "park",
-"name": "do-s-c4",
-"card": 4,
-"part": 0.5,
-"edge": "foot",
-"settle": 0.9,
-"shot": true
-},
-{
-"do": "spy",
-"name": "do-s",
-"settle": 0
-},
-{
-"do": "rotate",
-"name": "turn-portrait",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "open",
-"name": "do-f-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
-"has": "Artificial Minds, home",
-"settle": 2.2
-},
-{
-"do": "park",
-"name": "do-f-c0",
-"card": 0,
-"part": 0.5,
-"act": "portrait",
-"after": 0.3,
-"settle": 0,
+"settle": 2.2,
 "shot": false
 },
 {
-"do": "duo",
-"name": "do-f0",
-"degrees": 0,
-"settle": 1.6,
+"do": "middle",
+"name": "max-9still-a1-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "spy",
-"name": "do-f-c0",
-"settle": 0
+"do": "middle",
+"name": "max-9still-a2-before",
+"settle": 0,
+"shot": true
 },
 {
-"do": "park",
-"name": "do-f-c1",
-"card": 1,
-"part": 0.5,
-"act": "portrait",
-"after": 0.3,
+"do": "tapxy",
+"name": "max-9still-a2-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.92,
+"y": 0.0886
+},
+{
+"do": "tap",
+"name": "max-9still-a2-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "max-9still-a2-there",
 "settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "max-9still-a2-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
 "shot": false
 },
 {
-"do": "duo",
-"name": "do-f1",
-"degrees": 180,
-"settle": 1.6,
+"do": "middle",
+"name": "max-9still-a2-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "spy",
-"name": "do-f-c1",
-"settle": 0
+"do": "middle",
+"name": "max-9still-a3-before",
+"settle": 0,
+"shot": true
 },
 {
-"do": "park",
-"name": "do-f-c2",
-"card": 2,
-"part": 0.5,
-"act": "portrait",
-"after": 0.3,
+"do": "tapxy",
+"name": "max-9still-a3-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.92,
+"y": 0.0886
+},
+{
+"do": "tap",
+"name": "max-9still-a3-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "max-9still-a3-there",
 "settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "max-9still-a3-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
 "shot": false
 },
 {
-"do": "duo",
-"name": "do-f2",
-"degrees": 0,
-"settle": 1.6,
+"do": "middle",
+"name": "max-9still-a3-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "spy",
-"name": "do-f-c2",
-"settle": 0
+"do": "middle",
+"name": "max-9still-a4-before",
+"settle": 0,
+"shot": true
 },
 {
-"do": "park",
-"name": "do-f-c3",
-"card": 3,
-"part": 0.5,
-"act": "portrait",
-"after": 0.3,
+"do": "tapxy",
+"name": "max-9still-a4-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.92,
+"y": 0.0886
+},
+{
+"do": "tap",
+"name": "max-9still-a4-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "max-9still-a4-there",
 "settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "max-9still-a4-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
 "shot": false
 },
 {
-"do": "duo",
-"name": "do-f3",
-"degrees": 180,
-"settle": 1.6,
+"do": "middle",
+"name": "max-9still-a4-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "spy",
-"name": "do-f-c3",
-"settle": 0
+"do": "middle",
+"name": "max-9still-c0-before",
+"settle": 0,
+"shot": true
 },
 {
-"do": "duo",
-"name": "fold",
-"degrees": 0,
-"settle": 2
+"do": "tapxy",
+"name": "max-9still-c0-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.92,
+"y": 0.0886
 },
 {
-"do": "open",
-"name": "duo-t0-o",
-"path": "A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more",
+"do": "tap",
+"name": "max-9still-c0-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "drag",
+"name": "max-9still-c0-r0",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 900,
+"shot": false,
+"settle": 1.4
+},
+{
+"do": "drag",
+"name": "max-9still-c0-p0-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "tapxy",
+"name": "max-9still-c0-m0",
+"settle": 1.3,
+"shot": false,
+"x": 0.92,
+"y": 0.0886
+},
+{
+"do": "tap",
+"name": "max-9still-c0-to0",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Artificial Minds and the Law",
+"type": "link"
+},
+{
+"do": "drag",
+"name": "max-9still-c0-r1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 900,
+"shot": false,
+"settle": 1.4
+},
+{
+"do": "drag",
+"name": "max-9still-c0-p1-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "tapxy",
+"name": "max-9still-c0-m1",
+"settle": 1.3,
+"shot": false,
+"x": 0.92,
+"y": 0.0886
+},
+{
+"do": "tap",
+"name": "max-9still-c0-to1",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "drag",
+"name": "max-9still-c0-r2",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 900,
+"shot": false,
+"settle": 1.4
+},
+{
+"do": "drag",
+"name": "max-9still-c0-p2-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "tapxy",
+"name": "max-9still-c0-m2",
+"settle": 1.3,
+"shot": false,
+"x": 0.92,
+"y": 0.0886
+},
+{
+"do": "tap",
+"name": "max-9still-c0-to2",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "A Likely Story",
+"type": "link"
+},
+{
+"do": "bar",
+"name": "max-9still-c0-b0",
+"any": [
+"BackButton"
+],
+"settle": 2.6,
+"shot": false
+},
+{
+"do": "bar",
+"name": "max-9still-c0-b1",
+"any": [
+"BackButton"
+],
+"settle": 2.6,
+"shot": false
+},
+{
+"do": "bar",
+"name": "max-9still-c0-b2",
+"any": [
+"BackButton"
+],
+"settle": 2.6,
+"shot": false
+},
+{
+"do": "bar",
+"name": "max-9still-c0-b3",
+"any": [
+"BackButton"
+],
+"settle": 2.6,
+"shot": false
+},
+{
+"do": "middle",
+"name": "max-9still-c0-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "live",
+"name": "max-9canon-o",
+"path": "AI-future-canon/ai-future-canon.html",
 "has": "Artificial Minds, home",
-"settle": 2.2
+"settle": 2.5
 },
 {
-"do": "park",
-"name": "duo-t0-c0",
-"card": 0,
-"part": 0.5,
-"act": "left",
-"after": 0.18,
-"settle": 1.8,
+"do": "goto",
+"name": "max-9canon-goto",
+"part": 0.66,
+"settle": 1
+},
+{
+"do": "drag",
+"name": "max-9canon-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "middle",
+"name": "max-9canon-s0-before",
+"settle": 0,
 "shot": true
 },
 {
-"do": "spy",
-"name": "duo-t0-c0",
-"settle": 0
+"do": "tapxy",
+"name": "max-9canon-s0-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.92,
+"y": 0.0886
 },
 {
-"do": "rotate",
-"name": "duo-t0-c0-up",
-"to": "portrait",
-"settle": 1.8
+"do": "tap",
+"name": "max-9canon-s0-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
 },
 {
-"do": "park",
-"name": "duo-t0-c1",
-"card": 1,
-"part": 0.5,
-"act": "right",
-"after": 0.18,
-"settle": 1.8,
+"do": "shot",
+"name": "max-9canon-s0-there",
+"settle": 0,
 "shot": true
 },
 {
-"do": "spy",
-"name": "duo-t0-c1",
-"settle": 0
+"do": "edge",
+"name": "max-9canon-s0-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
 },
 {
-"do": "rotate",
-"name": "duo-t0-c1-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "park",
-"name": "duo-t0-c2",
-"card": 2,
-"part": 0.5,
-"act": "left",
-"after": 0.18,
-"settle": 1.8,
+"do": "middle",
+"name": "max-9canon-s0-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "spy",
-"name": "duo-t0-c2",
-"settle": 0
-},
-{
-"do": "rotate",
-"name": "duo-t0-c2-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "park",
-"name": "duo-t0-c3",
-"card": 3,
-"part": 0.5,
-"act": "right",
-"after": 0.18,
-"settle": 1.8,
+"do": "middle",
+"name": "max-9canon-s1-before",
+"settle": 0,
 "shot": true
 },
 {
-"do": "spy",
-"name": "duo-t0-c3",
-"settle": 0
+"do": "tapxy",
+"name": "max-9canon-s1-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.92,
+"y": 0.0886
 },
 {
-"do": "rotate",
-"name": "duo-t0-c3-up",
-"to": "portrait",
-"settle": 1.8
+"do": "tap",
+"name": "max-9canon-s1-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
 },
 {
-"do": "park",
-"name": "duo-t0-c4",
-"card": 4,
-"part": 0.5,
-"act": "left",
-"after": 0.18,
-"settle": 1.8,
+"do": "shot",
+"name": "max-9canon-s1-there",
+"settle": 0,
 "shot": true
 },
 {
-"do": "spy",
-"name": "duo-t0-c4",
-"settle": 0
+"do": "edge",
+"name": "max-9canon-s1-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
 },
 {
-"do": "rotate",
-"name": "duo-t0-c4-up",
-"to": "portrait",
-"settle": 1.8
-},
-{
-"do": "park",
-"name": "duo-t0-c5",
-"card": 5,
-"part": 0.5,
-"act": "right",
-"after": 0.18,
-"settle": 1.8,
+"do": "middle",
+"name": "max-9canon-s1-after",
+"settle": 0,
 "shot": true
 },
 {
-"do": "spy",
-"name": "duo-t0-c5",
-"settle": 0
+"do": "middle",
+"name": "max-9canon-s2-before",
+"settle": 0,
+"shot": true
 },
 {
-"do": "rotate",
-"name": "duo-t0-c5-up",
-"to": "portrait",
-"settle": 1.8
+"do": "tapxy",
+"name": "max-9canon-s2-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.92,
+"y": 0.0886
 },
 {
-"do": "park",
-"name": "duo-t0-c6",
-"card": 6,
-"part": 0.5,
-"act": "left",
-"after": 0.18,
-"settle": 1.8,
+"do": "tap",
+"name": "max-9canon-s2-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "max-9canon-s2-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "edge",
+"name": "max-9canon-s2-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
+},
+{
+"do": "middle",
+"name": "max-9canon-s2-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "middle",
+"name": "max-9canon-s3-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "max-9canon-s3-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.92,
+"y": 0.0886
+},
+{
+"do": "tap",
+"name": "max-9canon-s3-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "max-9canon-s3-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "edge",
+"name": "max-9canon-s3-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
+},
+{
+"do": "middle",
+"name": "max-9canon-s3-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "middle",
+"name": "max-9canon-s4-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "max-9canon-s4-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.92,
+"y": 0.0886
+},
+{
+"do": "tap",
+"name": "max-9canon-s4-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "max-9canon-s4-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "edge",
+"name": "max-9canon-s4-swipe",
+"mode": "raw",
+"x": 1,
+"secs": 0.3,
+"settle": 2.4
+},
+{
+"do": "middle",
+"name": "max-9canon-s4-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "middle",
+"name": "max-9canon-a0-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "max-9canon-a0-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.92,
+"y": 0.0886
+},
+{
+"do": "tap",
+"name": "max-9canon-a0-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "max-9canon-a0-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "max-9canon-a0-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "max-9canon-a0-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "middle",
+"name": "max-9canon-a1-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "max-9canon-a1-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.92,
+"y": 0.0886
+},
+{
+"do": "tap",
+"name": "max-9canon-a1-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "max-9canon-a1-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "max-9canon-a1-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "max-9canon-a1-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "middle",
+"name": "max-9canon-a2-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "max-9canon-a2-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.92,
+"y": 0.0886
+},
+{
+"do": "tap",
+"name": "max-9canon-a2-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "max-9canon-a2-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "max-9canon-a2-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "max-9canon-a2-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "middle",
+"name": "max-9canon-a3-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "max-9canon-a3-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.92,
+"y": 0.0886
+},
+{
+"do": "tap",
+"name": "max-9canon-a3-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "max-9canon-a3-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "max-9canon-a3-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "max-9canon-a3-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "middle",
+"name": "max-9canon-a4-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "max-9canon-a4-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.92,
+"y": 0.0886
+},
+{
+"do": "tap",
+"name": "max-9canon-a4-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "shot",
+"name": "max-9canon-a4-there",
+"settle": 0,
+"shot": true
+},
+{
+"do": "bar",
+"name": "max-9canon-a4-back",
+"any": [
+"BackButton"
+],
+"settle": 2.2,
+"shot": false
+},
+{
+"do": "middle",
+"name": "max-9canon-a4-after",
+"settle": 0,
+"shot": true
+},
+{
+"do": "middle",
+"name": "max-9canon-c0-before",
+"settle": 0,
+"shot": true
+},
+{
+"do": "tapxy",
+"name": "max-9canon-c0-menu",
+"settle": 1.3,
+"shot": false,
+"x": 0.92,
+"y": 0.0886
+},
+{
+"do": "tap",
+"name": "max-9canon-c0-tap",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "drag",
+"name": "max-9canon-c0-r0",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 900,
+"shot": false,
+"settle": 1.4
+},
+{
+"do": "drag",
+"name": "max-9canon-c0-p0-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "tapxy",
+"name": "max-9canon-c0-m0",
+"settle": 1.3,
+"shot": false,
+"x": 0.92,
+"y": 0.0886
+},
+{
+"do": "tap",
+"name": "max-9canon-c0-to0",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Artificial Minds and the Law",
+"type": "link"
+},
+{
+"do": "drag",
+"name": "max-9canon-c0-r1",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 900,
+"shot": false,
+"settle": 1.4
+},
+{
+"do": "drag",
+"name": "max-9canon-c0-p1-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "tapxy",
+"name": "max-9canon-c0-m1",
+"settle": 1.3,
+"shot": false,
+"x": 0.92,
+"y": 0.0886
+},
+{
+"do": "tap",
+"name": "max-9canon-c0-to1",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "Can Artificial Minds Feel",
+"type": "link"
+},
+{
+"do": "drag",
+"name": "max-9canon-c0-r2",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 900,
+"shot": false,
+"settle": 1.4
+},
+{
+"do": "drag",
+"name": "max-9canon-c0-p2-pull",
+"x1": 0.5,
+"y1": 0.35,
+"x2": 0.5,
+"y2": 0.5,
+"plain": true,
+"speed": 400,
+"shot": false,
+"settle": 0.9,
+"hold": 0.2
+},
+{
+"do": "tapxy",
+"name": "max-9canon-c0-m2",
+"settle": 1.3,
+"shot": false,
+"x": 0.92,
+"y": 0.0886
+},
+{
+"do": "tap",
+"name": "max-9canon-c0-to2",
+"zone": "Site",
+"settle": 2.6,
+"shot": false,
+"has": "A Likely Story",
+"type": "link"
+},
+{
+"do": "bar",
+"name": "max-9canon-c0-b0",
+"any": [
+"BackButton"
+],
+"settle": 2.6,
+"shot": false
+},
+{
+"do": "bar",
+"name": "max-9canon-c0-b1",
+"any": [
+"BackButton"
+],
+"settle": 2.6,
+"shot": false
+},
+{
+"do": "bar",
+"name": "max-9canon-c0-b2",
+"any": [
+"BackButton"
+],
+"settle": 2.6,
+"shot": false
+},
+{
+"do": "bar",
+"name": "max-9canon-c0-b3",
+"any": [
+"BackButton"
+],
+"settle": 2.6,
+"shot": false
+},
+{
+"do": "middle",
+"name": "max-9canon-c0-after",
+"settle": 0,
 "shot": true
 }
 ]

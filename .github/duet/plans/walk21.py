@@ -96,6 +96,7 @@ def nine(k,page,frac,inline=None,go="live"):   # five times the swipe; then thro
     return a
 P["nine"]=[{k:nine(k,"still",.66)+nine(k,"canon",.66) for k in("se","max")},{k:nine(k,"talk",.87,"Folding a Protein, Folding a Shirt") for k in("se","max")},{k:nine(k,"talk",.66,go="open")+nine(k,"still",.66,go="open")+nine(k,"canon",.66,go="open") for k in("se","max")}]
 P["film"]=[{"se":SKIP+[FILM("film-one")]+slow("f1")+slow("f2")+[CUT,CO("f3-o"),FILM("film-two"),PARK("f3-c0",0,.9),PARK("f3-c1",1,.9),PARK("f3-c5",5,.9),CUT,SPY("f3")]}]
+P["nine"][1]["se"]=P["film"][0]["se"]+P["nine"][1]["se"]   # the film comes first in that round
 if __name__=="__main__":
     R=P[sys.argv[1]]; out=sys.argv[2]; os.makedirs(out,exist_ok=True)
     for f in os.listdir(out): os.remove(out+"/"+f)
