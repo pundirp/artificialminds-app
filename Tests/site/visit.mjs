@@ -106,22 +106,22 @@ const FULL = async () => {
   for (const i of [...m.querySelectorAll('img')].filter((x) => x.checkVisibility())) { i.scrollIntoView({ block: 'nearest', behavior: 'instant' }); for (let k = 0; k < 60 && !(i.complete && i.naturalWidth); k++) await new Promise((f) => setTimeout(f, 100)); if (!i.naturalWidth) bad.add(`the picture ${(i.currentSrc || i.src).split('/').pop()} does not come`); }
   await go(at); return [...bad];
 };
-// The articles in the menu of a wide window, however many there are: they stand in one row, the row holds as many as fit, Load more is there as
+// The articles in the menu of a window from 561 points on, however many there are: they stand in one row, the row holds as many as fit, Load more is there as
 // long as one is out of sight and brings all of them, and the cards of the experiments are the smaller ones.
 const ROW = () => {
   const m = document.getElementById('am-mini'), list = m.querySelector('.amv-list'), all = [...list.children], on = all.filter((e) => e.getClientRects().length), box = (e) => e.getBoundingClientRect(), r = on.map((e) => box(e.firstElementChild)), more = m.querySelector('.am-more')?.checkVisibility() || false, five = [...m.querySelectorAll('.five li > *')].filter((e) => e.checkVisibility()).map((e) => box(e).width);
   const s = getComputedStyle(list), room = box(list).right - parseFloat(s.paddingRight) - Math.max(...r.map((x) => x.right)), gap = parseFloat(s.columnGap) || 0;
   return { all: all.length, on: on.length, rows: new Set(r.map((x) => Math.round(x.top))).size, card: Math.max(...r.map((x) => x.width)), least: Math.min(...r.map((x) => x.width)), room: room - gap, more, five: Math.max(0, ...five) };
 };
-const WIDE = [[1512, 900], [1920, 1080], [2560, 1300]];
+const WIDE = [[768, 1024], [1024, 768], [1512, 900], [1920, 1080], [2560, 1300]], WIDEST = [3440, 1440];          // the widest on the front page alone: all articles may fit there
 async function wideMenu(t) {
   const back = t.p.viewportSize(), open = async (p, burger) => { await burger(); await t.p.waitForTimeout(700); return p.evaluate(ROW); };
-  for (const [width, height] of WIDE) {
+  for (const [width, height] of t.page === THREE[0] ? [...WIDE, WIDEST] : WIDE) {
     await t.p.setViewportSize({ width, height }); await t.band(); const w = await open(t.p, () => t.press('.am-burger')), at = `in a window ${width} wide the menu`, tell = (ok, says, key) => t.expect(ok, `${at} ${says}`, { id: 'site-layout', key: `WIDE ${width} ${key}` });
     await tell(w.rows === 1, `has its articles in ${w.rows} rows before anybody presses Load more`, 'rows');
     await tell(w.on === w.all || w.room < w.least, `has room for one more article beside the ${w.on} that it shows`, 'room');
     await tell(w.more === w.on < w.all, w.more ? 'shows all articles, and Load more as well' : `shows ${w.on} of ${w.all} articles, and no Load more`, 'more');
-    if (w.five) await tell(w.five < w.card, `has cards of experiments ${Math.round(w.five)} points wide beside articles of ${Math.round(w.card)}`, 'five');
+    if (w.five && width > 900) await tell(w.five < w.card, `has cards of experiments ${Math.round(w.five)} points wide beside articles of ${Math.round(w.card)}`, 'five');
     // No card is wider than in the menu of an article.
     if (t.page === THREE[0]) { const p = await t.context.newPage(); await p.setViewportSize({ width, height }); await p.goto(t.base + THREE[1], { waitUntil: 'load' }); const a = await open(p, () => p.locator('.am-burger').click()); await p.close(); await tell(w.card <= a.card + 1, `has cards ${Math.round(w.card)} points wide, and in the menu of an article they are ${Math.round(a.card)}`, 'card'); }
     if (w.more) { await t.press('#am-mini .am-more'); await t.rest(); const m = await t.p.evaluate(ROW); await tell(m.on === m.all && !m.more && Math.abs(m.card - w.card) < 1.5, `does not show all ${m.all} articles in the same size after Load more`, 'all'); }
