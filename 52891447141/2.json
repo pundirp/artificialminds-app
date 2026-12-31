@@ -1,0 +1,965 @@
+{
+"all": [
+{
+"do": "live",
+"name": "first",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 2
+},
+{
+"do": "live",
+"name": "k-feel-3-97",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html",
+"has": "Can artificial minds feel",
+"settle": 0.3
+},
+{
+"do": "burger",
+"name": "k-feel-3-97-o",
+"settle": 0.6,
+"shot": false
+},
+{
+"do": "drag",
+"name": "k-feel-3-97-a",
+"x1": 0.97,
+"y1": 0.75,
+"x2": 0.97,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-feel-3-97-m",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "k-feel-3-97-b",
+"x1": 0.97,
+"y1": 0.75,
+"x2": 0.97,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": true,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-feel-3-97-m2",
+"settle": 0
+},
+{
+"do": "burger",
+"name": "k-feel-3-97-x",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "live",
+"name": "k-feel-3-50",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html",
+"has": "Can artificial minds feel",
+"settle": 0.3
+},
+{
+"do": "burger",
+"name": "k-feel-3-50-o",
+"settle": 0.6,
+"shot": false
+},
+{
+"do": "drag",
+"name": "k-feel-3-50-a",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-feel-3-50-m",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "k-feel-3-50-b",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": true,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-feel-3-50-m2",
+"settle": 0
+},
+{
+"do": "burger",
+"name": "k-feel-3-50-x",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "live",
+"name": "k-feel-20-97",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html",
+"has": "Can artificial minds feel",
+"settle": 2
+},
+{
+"do": "burger",
+"name": "k-feel-20-97-o",
+"settle": 0.6,
+"shot": false
+},
+{
+"do": "drag",
+"name": "k-feel-20-97-a",
+"x1": 0.97,
+"y1": 0.75,
+"x2": 0.97,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-feel-20-97-m",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "k-feel-20-97-b",
+"x1": 0.97,
+"y1": 0.75,
+"x2": 0.97,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": true,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-feel-20-97-m2",
+"settle": 0
+},
+{
+"do": "burger",
+"name": "k-feel-20-97-x",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "live",
+"name": "k-feel-20-50",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html",
+"has": "Can artificial minds feel",
+"settle": 2
+},
+{
+"do": "burger",
+"name": "k-feel-20-50-o",
+"settle": 0.6,
+"shot": false
+},
+{
+"do": "drag",
+"name": "k-feel-20-50-a",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-feel-20-50-m",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "k-feel-20-50-b",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": true,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-feel-20-50-m2",
+"settle": 0
+},
+{
+"do": "burger",
+"name": "k-feel-20-50-x",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "live",
+"name": "k-feel-50-97",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html",
+"has": "Can artificial minds feel",
+"settle": 5
+},
+{
+"do": "burger",
+"name": "k-feel-50-97-o",
+"settle": 0.6,
+"shot": false
+},
+{
+"do": "drag",
+"name": "k-feel-50-97-a",
+"x1": 0.97,
+"y1": 0.75,
+"x2": 0.97,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-feel-50-97-m",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "k-feel-50-97-b",
+"x1": 0.97,
+"y1": 0.75,
+"x2": 0.97,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": true,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-feel-50-97-m2",
+"settle": 0
+},
+{
+"do": "burger",
+"name": "k-feel-50-97-x",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "live",
+"name": "k-feel-50-50",
+"path": "can-artificial-minds-feel/can-artificial-minds-feel.html",
+"has": "Can artificial minds feel",
+"settle": 5
+},
+{
+"do": "burger",
+"name": "k-feel-50-50-o",
+"settle": 0.6,
+"shot": false
+},
+{
+"do": "drag",
+"name": "k-feel-50-50-a",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-feel-50-50-m",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "k-feel-50-50-b",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": true,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-feel-50-50-m2",
+"settle": 0
+},
+{
+"do": "burger",
+"name": "k-feel-50-50-x",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "live",
+"name": "k-law-3-97",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 0.3
+},
+{
+"do": "burger",
+"name": "k-law-3-97-o",
+"settle": 0.6,
+"shot": false
+},
+{
+"do": "drag",
+"name": "k-law-3-97-a",
+"x1": 0.97,
+"y1": 0.75,
+"x2": 0.97,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-law-3-97-m",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "k-law-3-97-b",
+"x1": 0.97,
+"y1": 0.75,
+"x2": 0.97,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": true,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-law-3-97-m2",
+"settle": 0
+},
+{
+"do": "burger",
+"name": "k-law-3-97-x",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "live",
+"name": "k-law-3-50",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 0.3
+},
+{
+"do": "burger",
+"name": "k-law-3-50-o",
+"settle": 0.6,
+"shot": false
+},
+{
+"do": "drag",
+"name": "k-law-3-50-a",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-law-3-50-m",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "k-law-3-50-b",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": true,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-law-3-50-m2",
+"settle": 0
+},
+{
+"do": "burger",
+"name": "k-law-3-50-x",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "live",
+"name": "k-law-20-97",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 2
+},
+{
+"do": "burger",
+"name": "k-law-20-97-o",
+"settle": 0.6,
+"shot": false
+},
+{
+"do": "drag",
+"name": "k-law-20-97-a",
+"x1": 0.97,
+"y1": 0.75,
+"x2": 0.97,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-law-20-97-m",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "k-law-20-97-b",
+"x1": 0.97,
+"y1": 0.75,
+"x2": 0.97,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": true,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-law-20-97-m2",
+"settle": 0
+},
+{
+"do": "burger",
+"name": "k-law-20-97-x",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "live",
+"name": "k-law-20-50",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 2
+},
+{
+"do": "burger",
+"name": "k-law-20-50-o",
+"settle": 0.6,
+"shot": false
+},
+{
+"do": "drag",
+"name": "k-law-20-50-a",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-law-20-50-m",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "k-law-20-50-b",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": true,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-law-20-50-m2",
+"settle": 0
+},
+{
+"do": "burger",
+"name": "k-law-20-50-x",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "live",
+"name": "k-law-50-97",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 5
+},
+{
+"do": "burger",
+"name": "k-law-50-97-o",
+"settle": 0.6,
+"shot": false
+},
+{
+"do": "drag",
+"name": "k-law-50-97-a",
+"x1": 0.97,
+"y1": 0.75,
+"x2": 0.97,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-law-50-97-m",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "k-law-50-97-b",
+"x1": 0.97,
+"y1": 0.75,
+"x2": 0.97,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": true,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-law-50-97-m2",
+"settle": 0
+},
+{
+"do": "burger",
+"name": "k-law-50-97-x",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "live",
+"name": "k-law-50-50",
+"path": "artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+"has": "Artificial Minds, home",
+"settle": 5
+},
+{
+"do": "burger",
+"name": "k-law-50-50-o",
+"settle": 0.6,
+"shot": false
+},
+{
+"do": "drag",
+"name": "k-law-50-50-a",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-law-50-50-m",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "k-law-50-50-b",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": true,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-law-50-50-m2",
+"settle": 0
+},
+{
+"do": "burger",
+"name": "k-law-50-50-x",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "live",
+"name": "k-home-3-97",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.3
+},
+{
+"do": "burger",
+"name": "k-home-3-97-o",
+"settle": 0.6,
+"shot": false
+},
+{
+"do": "drag",
+"name": "k-home-3-97-a",
+"x1": 0.97,
+"y1": 0.75,
+"x2": 0.97,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-home-3-97-m",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "k-home-3-97-b",
+"x1": 0.97,
+"y1": 0.75,
+"x2": 0.97,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": true,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-home-3-97-m2",
+"settle": 0
+},
+{
+"do": "burger",
+"name": "k-home-3-97-x",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "live",
+"name": "k-home-3-50",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 0.3
+},
+{
+"do": "burger",
+"name": "k-home-3-50-o",
+"settle": 0.6,
+"shot": false
+},
+{
+"do": "drag",
+"name": "k-home-3-50-a",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-home-3-50-m",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "k-home-3-50-b",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": true,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-home-3-50-m2",
+"settle": 0
+},
+{
+"do": "burger",
+"name": "k-home-3-50-x",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "live",
+"name": "k-home-20-97",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 2
+},
+{
+"do": "burger",
+"name": "k-home-20-97-o",
+"settle": 0.6,
+"shot": false
+},
+{
+"do": "drag",
+"name": "k-home-20-97-a",
+"x1": 0.97,
+"y1": 0.75,
+"x2": 0.97,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-home-20-97-m",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "k-home-20-97-b",
+"x1": 0.97,
+"y1": 0.75,
+"x2": 0.97,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": true,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-home-20-97-m2",
+"settle": 0
+},
+{
+"do": "burger",
+"name": "k-home-20-97-x",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "live",
+"name": "k-home-20-50",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 2
+},
+{
+"do": "burger",
+"name": "k-home-20-50-o",
+"settle": 0.6,
+"shot": false
+},
+{
+"do": "drag",
+"name": "k-home-20-50-a",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-home-20-50-m",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "k-home-20-50-b",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": true,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-home-20-50-m2",
+"settle": 0
+},
+{
+"do": "burger",
+"name": "k-home-20-50-x",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "live",
+"name": "k-home-50-97",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 5
+},
+{
+"do": "burger",
+"name": "k-home-50-97-o",
+"settle": 0.6,
+"shot": false
+},
+{
+"do": "drag",
+"name": "k-home-50-97-a",
+"x1": 0.97,
+"y1": 0.75,
+"x2": 0.97,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-home-50-97-m",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "k-home-50-97-b",
+"x1": 0.97,
+"y1": 0.75,
+"x2": 0.97,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": true,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-home-50-97-m2",
+"settle": 0
+},
+{
+"do": "burger",
+"name": "k-home-50-97-x",
+"settle": 0.9,
+"shot": true
+},
+{
+"do": "live",
+"name": "k-home-50-50",
+"path": "index.html",
+"has": "Artificial Minds, home",
+"settle": 5
+},
+{
+"do": "burger",
+"name": "k-home-50-50-o",
+"settle": 0.6,
+"shot": false
+},
+{
+"do": "drag",
+"name": "k-home-50-50-a",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": false,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-home-50-50-m",
+"settle": 0
+},
+{
+"do": "drag",
+"name": "k-home-50-50-b",
+"x1": 0.5,
+"y1": 0.75,
+"x2": 0.5,
+"y2": 0.35,
+"plain": true,
+"speed": 700,
+"shot": true,
+"settle": 0.8
+},
+{
+"do": "menu",
+"name": "k-home-50-50-m2",
+"settle": 0
+},
+{
+"do": "burger",
+"name": "k-home-50-50-x",
+"settle": 0.9,
+"shot": true
+}
+]
+}
