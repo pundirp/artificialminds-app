@@ -397,17 +397,15 @@ final class HomeTests: FingerCase {
         dotsFly(over: at.air, "and they still fly then", line: line)
     }
 
-    private func sweep(_ way: String, _ what: String) {
+    private func sweep(_ way: String, _ seconds: Int) {
         ToolWaits.off()
-        launch(.fresh, environment: ["LOOK_SWEEP": what, "LOOK_WAY": way])
-        let e = any("sweep"), end = Date().addingTimeInterval(168)
-        while Date() < end, !(e.exists && e.label.hasPrefix("done")) { sleep(2) }
+        launch(.fresh, environment: ["LOOK_SWEEP": "7,\(seconds)", "LOOK_WAY": way])
+        let e = any("sweep"), end = Date().addingTimeInterval(Double(seconds) + 30)
+        while Date() < end, !(e.exists && e.label.hasPrefix("done")) { sleep(3) }
         say("SWEEP \(way) " + (e.exists ? e.label : "not there"))
     }
-    func testSweep1() { sweep("old", "7,150,1500,27") }
-    func testSweep2() { sweep("again", "7,150,1500,27") }
-    func testSweep3() { sweep("edge", "7,150,1500,27") }
-    func testSweep4() { sweep("edgelater", "7,150,1500,27") }
-    func testSweep5() { sweep("together", "7,150,1500,27") }
-    func testSweep6() { sweep("tab", "7,150,1500,27") }
+    func testSweep1() { sweep("plain", 130) }
+    func testSweep2() { sweep("halt", 130) }
+    func testSweep3() { sweep("again", 130) }
+    func testSweep4() { sweep("tab", 60) }
 }
