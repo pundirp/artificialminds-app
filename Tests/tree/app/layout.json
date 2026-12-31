@@ -10,11 +10,11 @@
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/LargestTextTests/testWhatOpensOverATabFitsAtTheLargestText", "places": ["iPhone SE", "iPad Pro 13-inch"], "pictures": false} ] },
     { "id": "menu-largest-text",
-      "says": "At the largest text the Menu shows four articles, and its rows hold their words whole.",
+      "says": "At the largest text the Menu shows four articles, and its rows hold their words whole. At the largest ordinary size each experiment's card holds its name whole and opens it.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/MenuTests/testTheMenuAtTheLargestText", "places": ["iPhone SE", "iPad Pro 13-inch"]} ] },
     { "id": "no-word-broken",
-      "says": "No title on Home or in the Menu breaks inside a word, a one-line title stands level with its picture, and the experiments in the Menu have their names whole, in cards and in plain rows.",
+      "says": "No title on Home or in the Menu breaks inside a word, a one-line title stands level with its picture, and at an accessibility size the experiments in the Menu are plain rows with their names whole.",
       "tests": [
         {"level": "full", "kind": "screen", "test": "UITests/Behaviours/LargestTextTests/testNoTitleIsBrokenInsideAWord", "places": ["iPhone SE", "iPad Pro 13-inch", "iPhone Duo folded"]} ] },
     { "id": "ipad-tabs-stay",
