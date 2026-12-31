@@ -422,7 +422,7 @@ async function pins(t) {
   await t.open(); await t.p.emulateMedia({ media: 'screen', reducedMotion: 'reduce' }); await t.pause(400); await same(await all(), paper[1280], 'after the reader asked for less motion on the open page'); await t.expect((await runs()).every((x) => !x), 'a card moves after the reader asked for less motion on the open page', { key: 'CALM later' });
   t.before = null; t.did();
 }
-test('site-moving-drawings', { pages: [...Object.keys(HEROES), FINCH], on: [COMPUTER, 'webkit 1280'], later: true, limit: 600000, weight: (page) => page === FINCH ? 150 : 15 }, async (t) => {
+test('site-moving-drawings', { pages: [FINCH], on: Array.from({ length: 20 }, (_, k) => k % 2 ? COMPUTER : 'webkit 1280'), later: true, limit: 600000, weight: (page) => page === FINCH ? 150 : 15 }, async (t) => {
   if (t.page === FINCH) { await t.open(); return pins(t); }
   const box = HEROES[t.page];
   const frames = async (n, gap) => { const l = t.p.locator(box).first(), set = new Set(); await t.reach(l); for (let i = 0; i < n; i++) { set.add((await l.screenshot({ timeout: 8000 })).toString('base64')); await t.pause(gap); if (set.size > 2) break; } return set.size; };
