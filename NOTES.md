@@ -1303,6 +1303,13 @@ And the package of the same day (site commit 4792923), another full refresh:
 
 After Load more in the Menu no card takes a finger for 0.8 seconds (`MenuCards.swift`). On an iPad the Menu grows from its middle, so one of the first cards comes under the finger.
 
+## The header of the system's share sheet, 31 December 2026
+
+A picture is shared as an essay is: its name, and under it "artificial-minds.org", which the system writes by itself. The maker's name was in the header until today. Nobody saw it on
+iOS 27.3, since the system cuts the title to one line, but VoiceOver read it. By the owner's word it stands on the picture alone.
+The second line cannot hold "Still Point Gallery, artificial-minds.org". The one way to words of our own there is a made-up address of a file in `originalURL`, and the system passes that
+on to Messages. It was tried and left out: whatever stands in that field may leave the phone.
+
 ## The dates of the list, 31 December 2026
 
 `Starter/app.json` follows the site in two dates more. Its words, hashes and sizes were renewed at each import already.
