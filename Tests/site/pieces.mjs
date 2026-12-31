@@ -387,7 +387,7 @@ async function pins(t) {
     await t.expect(l.every((x) => x <= 12), `a card that waits for its pin shows one already${where}: ${l.join(', ')} dark points stand in its place`, { key: `WAITS${where}` });
     await go(0, 200); await t.p.evaluate((q) => { const c = document.querySelector(q), r = c.getBoundingClientRect(); for (const o of window.siteTestSeen) if (o.on.has(c)) o.f([{ target: c, isIntersecting: true, intersectionRatio: 1, boundingClientRect: r, intersectionRect: r }], o); for (const a of c.getAnimations({ subtree: true })) { a.pause(); a.currentTime = 484; } }, CARDS); await t.pause(250);
     const ink = await t.p.evaluate(INK, [paper[width][0][0]]), by = await t.p.evaluate(INK, [paper[width][0][0], await shot(0)]); console.log(`pins ${width} ${t.engine}: waiting ${l.join(',')}, the pin on the paper has ${ink}, at 484 ms ${by} of them are other`);
-    await t.expect(by <= ink * .85, `the drawn pin does not lie on the one on the paper when it is closed${where}: ${by} dark points are other, and the pin has ${ink}`, { key: `CLOSED${where}` });
+    await t.expect(by <= ink * (width === 375 ? .55 : .35), `the drawn pin does not lie on the one on the paper when it is closed${where}: ${by} dark points are other, and the pin has ${ink}`, { key: `CLOSED${where}` });
   }
   t.before = PINS;
   // Straight into the chapter of the last three cards, by its address, as a search result leads there. What stands in sight is fastened without a scroll.
@@ -404,7 +404,8 @@ async function pins(t) {
   // A card that comes to rest with less than half of it in sight, but with the place of its pin, and a card in a window too low to hold half of one.
   await t.open(); await t.p.evaluate(([q, i]) => { const r = document.querySelectorAll(q)[i].getBoundingClientRect(); scrollTo({ top: r.top + scrollY - innerHeight + r.height * .42, behavior: 'instant' }); }, [CARDS, 3]); await t.pause(1800);
   await t.expect((await runs())[3] === 1, `${name(3)} rests at the foot of the window with the place of its pin in sight, and has no pin`, { key: 'REST' });
-  // With a little less in sight the place of the pin is still under the edge. The card may wait there, and is fastened once when the reader goes on.
+  // With 31 percent in sight the place of the pin, which ends at 29, is in sight and empty until the reader goes on: a small known gap of the page. Then
+  // the card is fastened, and once.
   await t.open(); await t.p.evaluate(([q, i]) => { const r = document.querySelectorAll(q)[i].getBoundingClientRect(); scrollTo({ top: r.top + scrollY - innerHeight + r.height * .31, behavior: 'instant' }); }, [CARDS, 3]); await t.pause(1800); const low = (await runs())[3]; await go(3, 1500);
   await t.expect((await runs())[3] === 1, `${name(3)} rested with 31 percent in sight and moved ${low} times, and ${(await runs())[3]} times when the reader went on`, { key: 'REST low' });
   await t.open(); await t.p.setViewportSize({ width: 667, height: 110 }); await t.again(); for (const i of [0, STRUCK]) await go(i, 1500); await t.expect((await runs()).slice(0, 2).every((x) => x === 1), 'in a very low window, as with large letters on a phone on its side, a card is never fastened', { key: 'LOW' });
